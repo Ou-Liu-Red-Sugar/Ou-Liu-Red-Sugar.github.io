@@ -59,21 +59,21 @@
       ]
     },
     {
+      "id": "allocation",
+      "title": "综合应用",
+      "rows": [
+        [
+          "M"
+        ]
+      ]
+    },
+    {
       "id": "agents",
       "title": "Agent 辅助与持续改进",
       "rows": [
         [
           "I",
           "J"
-        ]
-      ]
-    },
-    {
-      "id": "allocation",
-      "title": "综合应用",
-      "rows": [
-        [
-          "M"
         ]
       ]
     }
@@ -105,9 +105,15 @@
     },
     {
       "from": "F",
+      "to": "M",
+      "kind": "main",
+      "label": "将单票路径价值、索取权边界与对手盘反证带入账户组合取舍与双层保护"
+    },
+    {
+      "from": "M",
       "to": "I",
       "kind": "main",
-      "label": "将单票路径、估值与反证框架交由 Agent 研究实验验证"
+      "label": "人的组合配置与双层保护立稳后，进入判断与记账分离的 Agent 研究实验"
     },
     {
       "from": "P",
@@ -119,13 +125,13 @@
       "from": "I",
       "to": "J",
       "kind": "main",
-      "label": "用前向基本面检验与多视角复核迭代 Agent 研究方法"
+      "label": "用前向基本面检验、防火墙复盘与排雷迭代 Agent 研究方法"
     },
     {
       "from": "J",
       "to": "M",
-      "kind": "main",
-      "label": "将前向复盘经验反馈到后续组合配置与持续跟踪"
+      "kind": "research",
+      "label": "将前向复盘经验与防火墙教训反馈到后续组合配置与持续跟踪"
     },
     {
       "from": "A",
@@ -721,7 +727,7 @@
       "id": "F",
       "title": "业务路径、估值与投资判断",
       "short": "定价与判断",
-      "description": "从业务模型推出未来 1–3 年路径与现金流价值，以现价解读市场预期，并按前向证据与反方复核更新判断。"
+      "description": "从业务模型推出未来 1–3 年路径与显式余量，用双口径 Minsky 姿态完成索取权桥接，以现价反读市场押注并通过对手盘钢人博弈与四分法防火墙更新判断。"
     },
     {
       "id": "P",
@@ -730,22 +736,22 @@
       "description": "以 P01 建立多资产与风险制衡的组合总图作为主线地基；P02 至 P05（四类机构对冲范式）与 B03（保证金与盯市实操）归为按需进阶专题，衔接后续组合配置。"
     },
     {
+      "id": "M",
+      "title": "组合配置与持续资本取舍",
+      "short": "组合配置",
+      "description": "承接 P01 的组合基础与单票估值判断，围绕反赌徒生存底线与风险收益守恒，完成账户筛选门槛、常态零权利金＋警示期双层保护及持续再平衡。"
+    },
+    {
       "id": "I",
       "title": "Agent 研究与方法边界",
       "short": "Agent 研究",
-      "description": "界定 Agent 判断与记账工具的职责边界，诚实记录路径森林与 Market Graph 等仍在演化的实验框架。"
+      "description": "界定 Agent 判断与 TOML/JSONL 声明式工具记账的职责边界，诚实记录 Market Graph 2.0 市场三张图、生态位隔离与 AI 资本开支全图实验样本。"
     },
     {
       "id": "J",
       "title": "前向检验与方法演化",
       "short": "前向检验",
-      "description": "通过事前冻结、多视角复核与前向基本面验证暴露模型盲区，持续迭代研究方法。"
-    },
-    {
-      "id": "M",
-      "title": "组合配置与持续资本取舍",
-      "short": "组合配置",
-      "description": "承接 P01 的组合基础与单票估值判断，回归纯投资视角的账户比较、共同暴露权衡与持续再平衡。"
+      "description": "通过事前冻结、对手盘防火墙裁判复盘、数据／代码伪影排雷与前向基本面验证暴露模型盲区，持续迭代研究方法。"
     },
     {
       "id": "N",
@@ -1123,13 +1129,13 @@
       "id": "NB-A01",
       "node": "A",
       "title": "Agent 时代的基本面投资",
-      "goal": "作为整套笔记的总起，从资金用途说明投资方向，通过业务与事件认识基本面研究，并交代 Agent 的作用及学习路径。",
+      "goal": "作为整套笔记的总起，从一则订单的垫资低谷与市场计价立起三条底层哲学、Agent 路径森林研究目标与两层保护边界，无偏见对照八类主流投资流派的机理与禀赋，并展开全书 80 篇路线。",
       "status": "available",
       "url": "/zh/notebook/investment-returns/",
       "reading_profile": {
         "difficulty": "入门",
         "depth": "概览",
-        "note": "用单项业务建立基本面研究路径，再浏览资产与工具；主要作用是定向，不要求预先掌握财务计算。"
+        "note": "建立反赌徒单路径生存底线、风险收益守恒、Agent 路径森林分工、主流投资流派生态版图与资产概览，主要作用是全书定向。"
       }
     },
     {
@@ -1331,7 +1337,7 @@
       "id": "NB-D04",
       "node": "D",
       "title": "竞争、定价权与替代",
-      "goal": "沿客户可选方案判断企业能否持续取得收入和利润。",
+      "goal": "沿客户任务与可替代方案判断企业能否持续留住定价权，区分短期产能紧缺溢价与长期竞争壁垒。",
       "status": "planned",
       "url": null
     },
@@ -1339,23 +1345,33 @@
       "id": "NB-D05",
       "node": "D",
       "title": "上下游分工与利润分配",
-      "goal": "解释需求和投入经过哪些企业，以及利润为何留在不同环节。",
-      "status": "planned",
-      "url": null
+      "goal": "解释需求、现金流与信用风险如何在产业链上下游跨公司三张报表间传递，辨明控制点利润归属与隐性风险倒灌。",
+      "status": "available",
+      "url": "/zh/notebook/value-chain-profit-allocation/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "围绕 2026 年 AI 资本开支五层价值链，拆解利润池分配、客户预付款 1–4 季提前兑现、表外租赁担保与厂商融资回流机制。"
+      }
     },
     {
       "id": "NB-D06",
       "node": "D",
       "title": "需求、库存与产能周期",
-      "goal": "区分最终使用、采购库存与扩产时滞形成的不同增长路径。",
-      "status": "planned",
-      "url": null
+      "goal": "区分终端消费、买方短周期弹性投入、表外长周期承诺棘轮与卖方五层传导时滞，识别现金流先于收入拐头的周期信号。",
+      "status": "available",
+      "url": "/zh/notebook/demand-inventory-capacity-cycles/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "以 2026 年 AI 算力投资链为样本，拆解短周期服务器弹性与 1.34 万亿表外租赁棘轮的冲突、五档买方跑道分层、卖方 0–8 季传导时滞与多业务周期错位。"
+      }
     },
     {
       "id": "NB-D07",
       "node": "D",
       "title": "技术创新与商业化",
-      "goal": "判断技术进步经过哪些工程和客户条件才能改变经营结果。",
+      "goal": "判断技术进步经过哪些工程良率、物理基础设施瓶颈与资本回收条件，才能真正转化为企业现金流。",
       "status": "planned",
       "url": null
     },
@@ -1363,7 +1379,7 @@
       "id": "NB-D08",
       "node": "D",
       "title": "业务集合与共享资源",
-      "goal": "划分研究业务并说明它们共享哪些客户、技术、成本和资本。",
+      "goal": "划分同一家公司内部不同周期阶段的经营业务，核验多业务周期错配与金融子公司隔离边界，为合并与分拆估值定接口。",
       "status": "planned",
       "url": null
     },
@@ -1423,15 +1439,20 @@
       "id": "NB-A05",
       "node": "A",
       "title": "事实、判断与“价格不进权重”",
-      "goal": "区分事实、推断与判断，用共识与现价反读市场押注，同时守住权重只凭非价格证据的边界。",
-      "status": "planned",
-      "url": null
+      "goal": "严格区分可核对事实、推断与判断，用现价与共识反读市场押注，同时守住路径权重只凭非价格证据的防火墙。",
+      "status": "available",
+      "url": "/zh/notebook/facts-judgments-price-firewall/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "建立可核对事实、确定性计算与判断的三层账本纪律，界定现价进入研究模型的四条合法通道与“价格不进权重”防火墙，并明确不预设 Bull/Base/Bear/Tail 与不做回测的事后基本面验证边界。"
+      }
     },
     {
       "id": "NB-F02",
       "node": "F",
       "title": "业务路径、关键驱动与余量",
-      "goal": "从业务模型长出未来 1–3 年的演化路径，对最敏感判断给出分布，并用显式余量承认未知。",
+      "goal": "告别预设四档涨跌情景模板，从业务模型长出未来 1–3 年演化路径、敏感判断分布、生态位共因与显式余量。",
       "status": "planned",
       "url": null
     },
@@ -1439,55 +1460,70 @@
       "id": "NB-F03",
       "node": "F",
       "title": "价值构成、分阶段折现率与倍数反推",
-      "goal": "用资产寿命、再投资回报与分阶段折现率推出路径现金流价值，并用隐含倍数作结果核验。",
+      "goal": "用资产寿命、再投资回报与分阶段折现率推出路径现金流价值，并用具名无风险／信用收益率及隐含倍数做结果核验。",
       "status": "planned",
       "url": null
     },
     {
       "id": "NB-F04",
       "node": "F",
-      "title": "索取权桥接、融资窗口与普通股所得",
-      "goal": "把企业级路径价值经全部表内外索取权、融资姿态与净股数变化桥接到普通股每股结果。",
-      "status": "planned",
-      "url": null
+      "title": "索取权桥接、Minsky 融资姿态与普通股所得",
+      "goal": "把企业级路径价值经表内外全部索取权、双口径 Minsky 融资姿态与净股数变化桥接到普通股每股结果。",
+      "status": "available",
+      "url": "/zh/notebook/claims-bridge-minsky-posture/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，说明扣 CapEx 后投机或庞氏公司的融资节点与窗口分层约束。"
+      }
     },
     {
       "id": "NB-F05",
       "node": "F",
       "title": "价格位置、Risk-Reward 与替代比较",
-      "goal": "把现价放进路径价值区间反读市场押注，并与现实替代资产比较年化回报与亏损边界。",
+      "goal": "把现价放进路径价值区间反读市场押注与对手盘结构，并与具名现实替代比较年化条件回报与亏损边界。",
       "status": "planned",
       "url": null
     },
     {
       "id": "NB-F06",
       "node": "F",
-      "title": "反证、多视角复核与前向更新",
-      "goal": "事前写清改主意的信号，借助挑战者与多视角核查暴露盲区，并按前向基本面事实更新与复盘。",
-      "status": "planned",
-      "url": null
+      "title": "对手盘分析、四分法防火墙与前向更新",
+      "goal": "用客观核查与对手盘博弈双轨替代传统单边反方，按 A/B/C/D 序贯瀑布拆解现价与我方价值差额，由独立防火墙裁判守住权重红线并按前向事实更新。",
+      "status": "available",
+      "url": "/zh/notebook/counterparty-analysis-firewall/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "拆解对手盘纯非价格钢人论证、A/B/C/D 序贯归因瀑布、独立防火墙裁判纠偏及 moves 隔离规则，说明如何在不触碰权重的前提下完成前向更新与事后基本面复盘。"
+      }
     },
     {
       "id": "NB-M02",
       "node": "M",
       "title": "从账户目标与研究到资本取舍",
-      "goal": "从真实账户的持仓、可用现金与资金义务出发，按统一口径比较保留、加仓、替换与等待。",
+      "goal": "确立宽漏斗高拒绝率筛选门槛：进攻性候选股票的预期风险调整补偿必须覆盖保护成本与税费／交易摩擦，否则保留干粉。",
       "status": "planned",
       "url": null
     },
     {
       "id": "NB-M03",
       "node": "M",
-      "title": "组合共同暴露、生态位共因与配置方案",
-      "goal": "识别跨公司共享的生态位变量与系统边界，在共同经营情景下确定仓位上限与缓冲结构。",
-      "status": "planned",
-      "url": null
+      "title": "反赌徒组合、生态位上限与双层保护",
+      "goal": "立足反赌徒生存底线与风险收益守恒，构建“常态零权利金防御＋警示期战术对冲”的双层保护组合架构，并以生态位共因上限约束实际暴露。",
+      "status": "available",
+      "url": "/zh/notebook/portfolio-two-layer-protection/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "基于生态位共同暴露、生息短债干火药与路径森林价值锚点，建立反赌徒组合的常态零保费防线与警戒期战术对冲规则，并严守研究输出与组合执行的边界。"
+      }
     },
     {
       "id": "NB-M05",
       "node": "M",
       "title": "组合再平衡、持续跟踪与复盘",
-      "goal": "区分价格漂移与基本面变化，按新事实与资金需要执行再平衡，并建立长期决策复盘闭环。",
+      "goal": "明确机械再平衡与让拐点赢家奔跑的边界规则，区分价格漂移、基本面升级与逻辑证伪，建立长周期组合复盘闭环。",
       "status": "planned",
       "url": null
     },
@@ -1495,25 +1531,35 @@
       "id": "NB-I01",
       "node": "I",
       "title": "判断交给 Agent，记账交给工具",
-      "goal": "界定 Agent 与确定性程序在基本面研究中的职责分工，用材料冻结、读数质量与自动对账兜住底线。",
+      "goal": "界定 Agent 与确定性程序在基本面研究中的职责分工，用声明式配置分离、材料冻结、读数质量与防泄漏校验兜住底线。",
       "status": "planned",
       "url": null
     },
     {
       "id": "NB-I02",
       "node": "I",
-      "title": "路径森林与 Market Graph：开放实验框架",
-      "goal": "以仍在演化的 `investing-forest` 为真实样本，拆解公司路径森林、生态位与全市场关系图的设计思路及当前未解难题。",
-      "status": "planned",
-      "url": null
+      "title": "Market Graph 2.0、市场三张图与路径森林实验",
+      "goal": "以演化至 Market Graph 2.0 的 investing-forest 为真实样本，拆解“市场三张图＋跨表勾稽”的声明式 TOML/JSONL + SQLite 架构、生态位隔离及 AI 资本开支全图样本。",
+      "status": "available",
+      "url": "/zh/notebook/market-graph-three-statements/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "以 Market Graph 2.0（v37）与 AI CapEx 全图研究为真实样本，拆解四表分片、SQLite 编译存储、未知与 known_at 口径锁及读数层升级。"
+      }
     },
     {
       "id": "NB-J03",
       "node": "J",
-      "title": "前向检验、多视角复核与方法迭代",
-      "goal": "说明为何不靠已知答案回测证明研究能力，如何用事前冻结、多视角反方复核与前向基本面验证持续改方法。",
-      "status": "planned",
-      "url": null
+      "title": "前向检验、对手盘防火墙复盘与数据排雷",
+      "goal": "用事前冻结、对手盘防火墙裁判复盘、数据与代码伪影排雷及事后基本面价值验证持续迭代方法，避开回测幻觉。",
+      "status": "available",
+      "url": "/zh/notebook/post-mortem-firewall-debugging/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "结合 AMZN、CAT、UNH 对手盘复盘与六类真实代码、XBRL 及财报口径除错案例，建立从单次纠错到四视角审计规则固化的完整前向迭代闭环。"
+      }
     },
     {
       "id": "NB-P02",
@@ -1765,7 +1811,7 @@
       "id": "NB-G05",
       "node": "G",
       "title": "备兑与期权持仓的取舍",
-      "goal": "比较备兑卖出、保护性持仓与直接持股的权利、机会和成本。",
+      "goal": "比较备兑卖出、保护性持仓与直接持股的权利、机会与成本，并接入路径森林价值区间作为行权价与期限锚定接口。",
       "status": "planned",
       "url": null
     },
@@ -1773,7 +1819,7 @@
       "id": "NB-G06",
       "node": "G",
       "title": "价差组合与策略选择",
-      "goal": "按价格判断和持有目的比较多腿期权的净结果与执行条件。",
+      "goal": "按路径价值区间、Market Graph × IV 警示信号与持有目的，比较 Put Spread、Collar 与 Seagull 等多腿期权的净结果与执行约束。",
       "status": "planned",
       "url": null
     },
@@ -1903,13 +1949,13 @@
         "id": "NB-A01",
         "number": 1,
         "title": "Agent 时代的基本面投资",
-        "note": "从资金用途和公司业务认识基本面投资，并了解 Agent 怎样参与持续研究。",
+        "note": "从 GEV 订单与单路径生存底线出发，确立风险收益守恒、Agent 路径森林分工、两层保护边界、八大流派机理对照与全书 80 篇路线。",
         "status": "available",
         "url": "/zh/notebook/investment-returns/",
         "reading_profile": {
           "difficulty": "入门",
           "depth": "概览",
-          "note": "用单项业务建立基本面研究路径，再浏览资产与工具；主要作用是定向，不要求预先掌握财务计算。"
+          "note": "建立反赌徒单路径生存底线、风险收益守恒、Agent 路径森林分工、主流投资流派生态版图与资产概览，主要作用是全书定向。"
         }
       },
       {
@@ -2112,11 +2158,11 @@
       "id": "NB-D04",
       "number": 17,
       "title": "竞争、定价权与替代",
-      "note": "沿客户可选方案判断企业能否持续取得收入和利润。",
+      "note": "沿客户可选方案判断企业能否持续留住定价权，区分短期产能紧缺溢价与长期壁垒。",
       "status": "planned",
       "url": null
     },
-    "available_count": 27,
+    "available_count": 35,
     "intro_available_count": 16,
     "navigation": {
       "NB-A01": {
@@ -2124,13 +2170,13 @@
           "id": "NB-A01",
           "number": 1,
           "title": "Agent 时代的基本面投资",
-          "note": "从资金用途和公司业务认识基本面投资，并了解 Agent 怎样参与持续研究。",
+          "note": "从 GEV 订单与单路径生存底线出发，确立风险收益守恒、Agent 路径森林分工、两层保护边界、八大流派机理对照与全书 80 篇路线。",
           "status": "available",
           "url": "/zh/notebook/investment-returns/",
           "reading_profile": {
             "difficulty": "入门",
             "depth": "概览",
-            "note": "用单项业务建立基本面研究路径，再浏览资产与工具；主要作用是定向，不要求预先掌握财务计算。"
+            "note": "建立反赌徒单路径生存底线、风险收益守恒、Agent 路径森林分工、主流投资流派生态版图与资产概览，主要作用是全书定向。"
           }
         },
         "previous": null,
@@ -2166,13 +2212,13 @@
           "id": "NB-A01",
           "number": 1,
           "title": "Agent 时代的基本面投资",
-          "note": "从资金用途和公司业务认识基本面投资，并了解 Agent 怎样参与持续研究。",
+          "note": "从 GEV 订单与单路径生存底线出发，确立风险收益守恒、Agent 路径森林分工、两层保护边界、八大流派机理对照与全书 80 篇路线。",
           "status": "available",
           "url": "/zh/notebook/investment-returns/",
           "reading_profile": {
             "difficulty": "入门",
             "depth": "概览",
-            "note": "用单项业务建立基本面研究路径，再浏览资产与工具；主要作用是定向，不要求预先掌握财务计算。"
+            "note": "建立反赌徒单路径生存底线、风险收益守恒、Agent 路径森林分工、主流投资流派生态版图与资产概览，主要作用是全书定向。"
           }
         },
         "next": {
@@ -2753,7 +2799,79 @@
           "id": "NB-D04",
           "number": 17,
           "title": "竞争、定价权与替代",
-          "note": "沿客户可选方案判断企业能否持续取得收入和利润。",
+          "note": "沿客户可选方案判断企业能否持续留住定价权，区分短期产能紧缺溢价与长期壁垒。",
+          "status": "planned",
+          "url": null
+        }
+      },
+      "NB-D05": {
+        "current": {
+          "id": "NB-D05",
+          "number": 18,
+          "title": "上下游分工与利润分配",
+          "note": "解释需求、现金流与表外信用风险如何在产业链上下游跨公司三张报表间传递。",
+          "status": "available",
+          "url": "/zh/notebook/value-chain-profit-allocation/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "围绕 2026 年 AI 资本开支五层价值链，拆解利润池分配、客户预付款 1–4 季提前兑现、表外租赁担保与厂商融资回流机制。"
+          }
+        },
+        "previous": {
+          "id": "NB-D04",
+          "number": 17,
+          "title": "竞争、定价权与替代",
+          "note": "沿客户可选方案判断企业能否持续留住定价权，区分短期产能紧缺溢价与长期壁垒。",
+          "status": "planned",
+          "url": null
+        },
+        "next": {
+          "id": "NB-D06",
+          "number": 19,
+          "title": "需求、库存与产能周期",
+          "note": "区分终端使用、短周期 CapEx、表外租赁棘轮与卖方五层时滞，识别现金流先于收入拐头的周期信号。",
+          "status": "available",
+          "url": "/zh/notebook/demand-inventory-capacity-cycles/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "以 2026 年 AI 算力投资链为样本，拆解短周期服务器弹性与 1.34 万亿表外租赁棘轮的冲突、五档买方跑道分层、卖方 0–8 季传导时滞与多业务周期错位。"
+          }
+        }
+      },
+      "NB-D06": {
+        "current": {
+          "id": "NB-D06",
+          "number": 19,
+          "title": "需求、库存与产能周期",
+          "note": "区分终端使用、短周期 CapEx、表外租赁棘轮与卖方五层时滞，识别现金流先于收入拐头的周期信号。",
+          "status": "available",
+          "url": "/zh/notebook/demand-inventory-capacity-cycles/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "以 2026 年 AI 算力投资链为样本，拆解短周期服务器弹性与 1.34 万亿表外租赁棘轮的冲突、五档买方跑道分层、卖方 0–8 季传导时滞与多业务周期错位。"
+          }
+        },
+        "previous": {
+          "id": "NB-D05",
+          "number": 18,
+          "title": "上下游分工与利润分配",
+          "note": "解释需求、现金流与表外信用风险如何在产业链上下游跨公司三张报表间传递。",
+          "status": "available",
+          "url": "/zh/notebook/value-chain-profit-allocation/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "围绕 2026 年 AI 资本开支五层价值链，拆解利润池分配、客户预付款 1–4 季提前兑现、表外租赁担保与厂商融资回流机制。"
+          }
+        },
+        "next": {
+          "id": "NB-D07",
+          "number": 20,
+          "title": "技术创新与商业化",
+          "note": "判断技术进步经过哪些工程良率、物理瓶颈与资本回收条件，才能改变经营现金流。",
           "status": "planned",
           "url": null
         }
@@ -2776,7 +2894,7 @@
           "id": "NB-D08",
           "number": 21,
           "title": "业务集合与共享资源",
-          "note": "划分研究业务并说明它们共享哪些客户、技术、成本和资本。",
+          "note": "拆清同一家公司内部的多业务周期错配、共享成本与金融子公司隔离边界，为 NB-E04 合并定接口。",
           "status": "planned",
           "url": null
         },
@@ -2907,7 +3025,213 @@
           "id": "NB-A05",
           "number": 26,
           "title": "事实、判断与“价格不进权重”",
-          "note": "区分事实与判断，用价格反读市场预期，并守住权重只凭非价格证据的纪律。",
+          "note": "区分事实与判断，用价格反读市场预期，并守住权重只凭非价格证据及反身性双通道边界。",
+          "status": "available",
+          "url": "/zh/notebook/facts-judgments-price-firewall/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "建立可核对事实、确定性计算与判断的三层账本纪律，界定现价进入研究模型的四条合法通道与“价格不进权重”防火墙，并明确不预设 Bull/Base/Bear/Tail 与不做回测的事后基本面验证边界。"
+          }
+        }
+      },
+      "NB-A05": {
+        "current": {
+          "id": "NB-A05",
+          "number": 26,
+          "title": "事实、判断与“价格不进权重”",
+          "note": "区分事实与判断，用价格反读市场预期，并守住权重只凭非价格证据及反身性双通道边界。",
+          "status": "available",
+          "url": "/zh/notebook/facts-judgments-price-firewall/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "建立可核对事实、确定性计算与判断的三层账本纪律，界定现价进入研究模型的四条合法通道与“价格不进权重”防火墙，并明确不预设 Bull/Base/Bear/Tail 与不做回测的事后基本面验证边界。"
+          }
+        },
+        "previous": {
+          "id": "NB-E07",
+          "number": 25,
+          "title": "资本配置、激励与每股结果",
+          "note": "按实际经营与股东结果评价再投资、并购、回购和融资的取舍。",
+          "status": "available",
+          "url": "/zh/notebook/capital-allocation-incentives-per-share/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "围绕 ROE、DuPont、ROIC 与 ROIIC 建立完整的资本回报判别体系，结合五家上市公司最新 SEC 年报与委托书拆解杠杆失真、并购商誉、再投资跑道与管理层激励，并配单屏五年推演器。"
+          }
+        },
+        "next": {
+          "id": "NB-F02",
+          "number": 27,
+          "title": "业务路径、关键驱动与余量",
+          "note": "由业务模型长出 1–3 年非预设演化路径、敏感判断分布、生态位共因与显式余量。",
+          "status": "planned",
+          "url": null
+        }
+      },
+      "NB-F04": {
+        "current": {
+          "id": "NB-F04",
+          "number": 29,
+          "title": "索取权桥接、Minsky 融资姿态与普通股所得",
+          "note": "按全部表内外索取权、双口径 Minsky 姿态与分档融资节点精准桥接到普通股每股所得。",
+          "status": "available",
+          "url": "/zh/notebook/claims-bridge-minsky-posture/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，说明扣 CapEx 后投机或庞氏公司的融资节点与窗口分层约束。"
+          }
+        },
+        "previous": {
+          "id": "NB-F03",
+          "number": 28,
+          "title": "价值构成、分阶段折现率与倍数反推",
+          "note": "用现金流、再投资回报与分阶段折现率推出价值区间，把倍数留作结果反推校验。",
+          "status": "planned",
+          "url": null
+        },
+        "next": {
+          "id": "NB-F05",
+          "number": 30,
+          "title": "价格位置、Risk-Reward 与替代比较",
+          "note": "把现价放进路径价值区间反读市场预期与对手盘立场，并与现实替代比较 Risk-Reward。",
+          "status": "planned",
+          "url": null
+        }
+      },
+      "NB-F06": {
+        "current": {
+          "id": "NB-F06",
+          "number": 31,
+          "title": "对手盘分析、四分法防火墙与前向更新",
+          "note": "用双轨核查、对手盘钢人博弈、A/B/C/D 序贯归因瀑布与独立防火墙裁判守住权重红线并按前向事实更新。",
+          "status": "available",
+          "url": "/zh/notebook/counterparty-analysis-firewall/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "拆解对手盘纯非价格钢人论证、A/B/C/D 序贯归因瀑布、独立防火墙裁判纠偏及 moves 隔离规则，说明如何在不触碰权重的前提下完成前向更新与事后基本面复盘。"
+          }
+        },
+        "previous": {
+          "id": "NB-F05",
+          "number": 30,
+          "title": "价格位置、Risk-Reward 与替代比较",
+          "note": "把现价放进路径价值区间反读市场预期与对手盘立场，并与现实替代比较 Risk-Reward。",
+          "status": "planned",
+          "url": null
+        },
+        "next": {
+          "id": "NB-M02",
+          "number": 32,
+          "title": "从账户目标与研究到资本取舍",
+          "note": "用宽漏斗高拒绝率门槛把单票判断放回真实账户：预期补偿必须覆盖保护成本与税费摩擦，否则保留短债干粉。",
+          "status": "planned",
+          "url": null
+        }
+      },
+      "NB-M03": {
+        "current": {
+          "id": "NB-M03",
+          "number": 33,
+          "title": "反赌徒组合、生态位上限与双层保护",
+          "note": "建立反赌徒生存底线下的双层保护组合（常态零权利金防御＋警示期战术对冲）与生态位共因上限。",
+          "status": "available",
+          "url": "/zh/notebook/portfolio-two-layer-protection/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "基于生态位共同暴露、生息短债干火药与路径森林价值锚点，建立反赌徒组合的常态零保费防线与警戒期战术对冲规则，并严守研究输出与组合执行的边界。"
+          }
+        },
+        "previous": {
+          "id": "NB-M02",
+          "number": 32,
+          "title": "从账户目标与研究到资本取舍",
+          "note": "用宽漏斗高拒绝率门槛把单票判断放回真实账户：预期补偿必须覆盖保护成本与税费摩擦，否则保留短债干粉。",
+          "status": "planned",
+          "url": null
+        },
+        "next": {
+          "id": "NB-M05",
+          "number": 34,
+          "title": "组合再平衡、持续跟踪与复盘",
+          "note": "明确机械再平衡与让拐点赢家奔跑的边界判据，建立带事前理由记录的持续复盘闭环。",
+          "status": "planned",
+          "url": null
+        }
+      },
+      "NB-I02": {
+        "current": {
+          "id": "NB-I02",
+          "number": 36,
+          "title": "Market Graph 2.0、市场三张图与路径森林实验",
+          "note": "解剖 Market Graph 2.0 市场三张图＋跨表勾稽的声明式架构与 AI 资本开支全图压力测试样本。",
+          "status": "available",
+          "url": "/zh/notebook/market-graph-three-statements/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "以 Market Graph 2.0（v37）与 AI CapEx 全图研究为真实样本，拆解四表分片、SQLite 编译存储、未知与 known_at 口径锁及读数层升级。"
+          }
+        },
+        "previous": {
+          "id": "NB-I01",
+          "number": 35,
+          "title": "判断交给 Agent，记账交给工具",
+          "note": "理清 Agent 判断与 TOML/JSONL 声明式工具记账的分工边界，用 known_at、读数标签与防火墙校验守住底线。",
+          "status": "planned",
+          "url": null
+        },
+        "next": {
+          "id": "NB-J03",
+          "number": 37,
+          "title": "前向检验、对手盘防火墙复盘与数据排雷",
+          "note": "通过事前冻结、对手盘防火墙裁判复盘与数据／代码伪影排雷，按前向基本面价值持续迭代方法。",
+          "status": "available",
+          "url": "/zh/notebook/post-mortem-firewall-debugging/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "结合 AMZN、CAT、UNH 对手盘复盘与六类真实代码、XBRL 及财报口径除错案例，建立从单次纠错到四视角审计规则固化的完整前向迭代闭环。"
+          }
+        }
+      },
+      "NB-J03": {
+        "current": {
+          "id": "NB-J03",
+          "number": 37,
+          "title": "前向检验、对手盘防火墙复盘与数据排雷",
+          "note": "通过事前冻结、对手盘防火墙裁判复盘与数据／代码伪影排雷，按前向基本面价值持续迭代方法。",
+          "status": "available",
+          "url": "/zh/notebook/post-mortem-firewall-debugging/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "结合 AMZN、CAT、UNH 对手盘复盘与六类真实代码、XBRL 及财报口径除错案例，建立从单次纠错到四视角审计规则固化的完整前向迭代闭环。"
+          }
+        },
+        "previous": {
+          "id": "NB-I02",
+          "number": 36,
+          "title": "Market Graph 2.0、市场三张图与路径森林实验",
+          "note": "解剖 Market Graph 2.0 市场三张图＋跨表勾稽的声明式架构与 AI 资本开支全图压力测试样本。",
+          "status": "available",
+          "url": "/zh/notebook/market-graph-three-statements/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "以 Market Graph 2.0（v37）与 AI CapEx 全图研究为真实样本，拆解四表分片、SQLite 编译存储、未知与 known_at 口径锁及读数层升级。"
+          }
+        },
+        "next": {
+          "id": "NB-N01",
+          "number": 38,
+          "title": "消费品与零售：渠道库存、同店增长与会员利润引擎",
+          "note": "研究消费与零售公司时选读，打通渠道动销、同店拆分与会员利润机制。",
           "status": "planned",
           "url": null
         }
@@ -3198,13 +3522,13 @@
             "id": "NB-A01",
             "number": 1,
             "title": "Agent 时代的基本面投资",
-            "note": "从资金用途和公司业务认识基本面投资，并了解 Agent 怎样参与持续研究。",
+            "note": "从 GEV 订单与单路径生存底线出发，确立风险收益守恒、Agent 路径森林分工、两层保护边界、八大流派机理对照与全书 80 篇路线。",
             "status": "available",
             "url": "/zh/notebook/investment-returns/",
             "reading_profile": {
               "difficulty": "入门",
               "depth": "概览",
-              "note": "用单项业务建立基本面研究路径，再浏览资产与工具；主要作用是定向，不要求预先掌握财务计算。"
+              "note": "建立反赌徒单路径生存底线、风险收益守恒、Agent 路径森林分工、主流投资流派生态版图与资产概览，主要作用是全书定向。"
             }
           },
           {
@@ -3439,7 +3763,7 @@
             "id": "NB-D04",
             "number": 17,
             "title": "竞争、定价权与替代",
-            "note": "沿客户可选方案判断企业能否持续取得收入和利润。",
+            "note": "沿客户可选方案判断企业能否持续留住定价权，区分短期产能紧缺溢价与长期壁垒。",
             "status": "planned",
             "url": null
           },
@@ -3447,23 +3771,33 @@
             "id": "NB-D05",
             "number": 18,
             "title": "上下游分工与利润分配",
-            "note": "解释需求和投入经过哪些企业，以及利润为何留在不同环节。",
-            "status": "planned",
-            "url": null
+            "note": "解释需求、现金流与表外信用风险如何在产业链上下游跨公司三张报表间传递。",
+            "status": "available",
+            "url": "/zh/notebook/value-chain-profit-allocation/",
+            "reading_profile": {
+              "difficulty": "进阶",
+              "depth": "详解",
+              "note": "围绕 2026 年 AI 资本开支五层价值链，拆解利润池分配、客户预付款 1–4 季提前兑现、表外租赁担保与厂商融资回流机制。"
+            }
           },
           {
             "id": "NB-D06",
             "number": 19,
             "title": "需求、库存与产能周期",
-            "note": "区分最终使用、采购库存与扩产时滞形成的不同增长路径。",
-            "status": "planned",
-            "url": null
+            "note": "区分终端使用、短周期 CapEx、表外租赁棘轮与卖方五层时滞，识别现金流先于收入拐头的周期信号。",
+            "status": "available",
+            "url": "/zh/notebook/demand-inventory-capacity-cycles/",
+            "reading_profile": {
+              "difficulty": "进阶",
+              "depth": "详解",
+              "note": "以 2026 年 AI 算力投资链为样本，拆解短周期服务器弹性与 1.34 万亿表外租赁棘轮的冲突、五档买方跑道分层、卖方 0–8 季传导时滞与多业务周期错位。"
+            }
           },
           {
             "id": "NB-D07",
             "number": 20,
             "title": "技术创新与商业化",
-            "note": "判断技术进步经过哪些工程和客户条件才能改变经营结果。",
+            "note": "判断技术进步经过哪些工程良率、物理瓶颈与资本回收条件，才能改变经营现金流。",
             "status": "planned",
             "url": null
           },
@@ -3471,12 +3805,12 @@
             "id": "NB-D08",
             "number": 21,
             "title": "业务集合与共享资源",
-            "note": "划分研究业务并说明它们共享哪些客户、技术、成本和资本。",
+            "note": "拆清同一家公司内部的多业务周期错配、共享成本与金融子公司隔离边界，为 NB-E04 合并定接口。",
             "status": "planned",
             "url": null
           }
         ],
-        "available_count": 1,
+        "available_count": 3,
         "total": 6
       },
       {
@@ -3549,7 +3883,7 @@
       {
         "id": "judgment",
         "title": "路径、估值与投资判断",
-        "goal": "守住“价格不进权重”边界，由业务模型长出未来 1–3 年路径与余量，以分阶段折现率推出价值区间并用倍数反推核对，完成单票 Risk-Reward 与反证更新。",
+        "goal": "守住“价格不进权重”边界，由业务模型长出未来 1–3 年路径与余量，以分阶段折现率推出价值区间并用倍数反推核对，完成双口径 Minsky 融资姿态桥接、对手盘钢人博弈与四分法防火墙更新。",
         "entry_ids": [
           "NB-A05",
           "NB-F02",
@@ -3563,15 +3897,20 @@
             "id": "NB-A05",
             "number": 26,
             "title": "事实、判断与“价格不进权重”",
-            "note": "区分事实与判断，用价格反读市场预期，并守住权重只凭非价格证据的纪律。",
-            "status": "planned",
-            "url": null
+            "note": "区分事实与判断，用价格反读市场预期，并守住权重只凭非价格证据及反身性双通道边界。",
+            "status": "available",
+            "url": "/zh/notebook/facts-judgments-price-firewall/",
+            "reading_profile": {
+              "difficulty": "进阶",
+              "depth": "详解",
+              "note": "建立可核对事实、确定性计算与判断的三层账本纪律，界定现价进入研究模型的四条合法通道与“价格不进权重”防火墙，并明确不预设 Bull/Base/Bear/Tail 与不做回测的事后基本面验证边界。"
+            }
           },
           {
             "id": "NB-F02",
             "number": 27,
             "title": "业务路径、关键驱动与余量",
-            "note": "由业务模型长出 1–3 年演化路径、敏感判断分布与显式余量。",
+            "note": "由业务模型长出 1–3 年非预设演化路径、敏感判断分布、生态位共因与显式余量。",
             "status": "planned",
             "url": null
           },
@@ -3586,35 +3925,45 @@
           {
             "id": "NB-F04",
             "number": 29,
-            "title": "索取权桥接、融资窗口与普通股所得",
-            "note": "把全部表内外索取权、融资窗口与净股数变化精准桥接到普通股每股所得。",
-            "status": "planned",
-            "url": null
+            "title": "索取权桥接、Minsky 融资姿态与普通股所得",
+            "note": "按全部表内外索取权、双口径 Minsky 姿态与分档融资节点精准桥接到普通股每股所得。",
+            "status": "available",
+            "url": "/zh/notebook/claims-bridge-minsky-posture/",
+            "reading_profile": {
+              "difficulty": "进阶",
+              "depth": "详解",
+              "note": "建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，说明扣 CapEx 后投机或庞氏公司的融资节点与窗口分层约束。"
+            }
           },
           {
             "id": "NB-F05",
             "number": 30,
             "title": "价格位置、Risk-Reward 与替代比较",
-            "note": "把现价放进路径价值区间反读市场预期，并与现实替代比较 Risk-Reward。",
+            "note": "把现价放进路径价值区间反读市场预期与对手盘立场，并与现实替代比较 Risk-Reward。",
             "status": "planned",
             "url": null
           },
           {
             "id": "NB-F06",
             "number": 31,
-            "title": "反证、多视角复核与前向更新",
-            "note": "事前设好改主意信号，用多视角反方复核与前向基本面事实检验并更新判断。",
-            "status": "planned",
-            "url": null
+            "title": "对手盘分析、四分法防火墙与前向更新",
+            "note": "用双轨核查、对手盘钢人博弈、A/B/C/D 序贯归因瀑布与独立防火墙裁判守住权重红线并按前向事实更新。",
+            "status": "available",
+            "url": "/zh/notebook/counterparty-analysis-firewall/",
+            "reading_profile": {
+              "difficulty": "进阶",
+              "depth": "详解",
+              "note": "拆解对手盘纯非价格钢人论证、A/B/C/D 序贯归因瀑布、独立防火墙裁判纠偏及 moves 隔离规则，说明如何在不触碰权重的前提下完成前向更新与事后基本面复盘。"
+            }
           }
         ],
-        "available_count": 0,
+        "available_count": 3,
         "total": 6
       },
       {
         "id": "portfolio_allocation",
         "title": "从单票回到组合与资本取舍",
-        "goal": "在 P01 的组合地基与单票判断之上，回到纯投资视角的账户约束、生态位共同暴露、仓位替换与持续再平衡。",
+        "goal": "在 P01 的组合地基与单票判断之上，围绕反赌徒生存底线与风险收益守恒，建立高拒绝率筛选门槛、常态零权利金＋警示期战术双层保护、生态位共因上限及机械再平衡与拐点赢家边界。",
         "entry_ids": [
           "NB-M02",
           "NB-M03",
@@ -3625,34 +3974,39 @@
             "id": "NB-M02",
             "number": 32,
             "title": "从账户目标与研究到资本取舍",
-            "note": "把单票判断放回真实账户，按统一口径比较持仓、候选与现金的资本取舍。",
+            "note": "用宽漏斗高拒绝率门槛把单票判断放回真实账户：预期补偿必须覆盖保护成本与税费摩擦，否则保留短债干粉。",
             "status": "planned",
             "url": null
           },
           {
             "id": "NB-M03",
             "number": 33,
-            "title": "组合共同暴露、生态位共因与配置方案",
-            "note": "按生态位与共同系统边界合并真实暴露，在联合情景下确定仓位与缓冲。",
-            "status": "planned",
-            "url": null
+            "title": "反赌徒组合、生态位上限与双层保护",
+            "note": "建立反赌徒生存底线下的双层保护组合（常态零权利金防御＋警示期战术对冲）与生态位共因上限。",
+            "status": "available",
+            "url": "/zh/notebook/portfolio-two-layer-protection/",
+            "reading_profile": {
+              "difficulty": "进阶",
+              "depth": "详解",
+              "note": "基于生态位共同暴露、生息短债干火药与路径森林价值锚点，建立反赌徒组合的常态零保费防线与警戒期战术对冲规则，并严守研究输出与组合执行的边界。"
+            }
           },
           {
             "id": "NB-M05",
             "number": 34,
             "title": "组合再平衡、持续跟踪与复盘",
-            "note": "区分价格漂移与基本面变化，建立带复盘记录的组合再平衡与持续跟踪纪律。",
+            "note": "明确机械再平衡与让拐点赢家奔跑的边界判据，建立带事前理由记录的持续复盘闭环。",
             "status": "planned",
             "url": null
           }
         ],
-        "available_count": 0,
+        "available_count": 1,
         "total": 3
       },
       {
         "id": "agent_research",
         "title": "Agent 基本面研究实验模块",
-        "goal": "厘清“判断交给 Agent，记账交给工具”的边界，诚实记录路径森林与 Market Graph 实验框架及前向检验方法。",
+        "goal": "厘清“判断交给 Agent，记账交给工具”的边界，诚实记录路径森林与 Market Graph 2.0 市场三张图实验框架，以及对手盘防火墙复盘和伪影排雷方法。",
         "entry_ids": [
           "NB-I01",
           "NB-I02",
@@ -3663,28 +4017,38 @@
             "id": "NB-I01",
             "number": 35,
             "title": "判断交给 Agent，记账交给工具",
-            "note": "理清 Agent 判断与确定性工具记账的分工边界，用冻结来源与自动校验守住研究底线。",
+            "note": "理清 Agent 判断与 TOML/JSONL 声明式工具记账的分工边界，用 known_at、读数标签与防火墙校验守住底线。",
             "status": "planned",
             "url": null
           },
           {
             "id": "NB-I02",
             "number": 36,
-            "title": "路径森林与 Market Graph：开放实验框架",
-            "note": "解剖仍在演化的路径森林与 Market Graph 实验框架，既看设计逻辑也直面未解难题。",
-            "status": "planned",
-            "url": null
+            "title": "Market Graph 2.0、市场三张图与路径森林实验",
+            "note": "解剖 Market Graph 2.0 市场三张图＋跨表勾稽的声明式架构与 AI 资本开支全图压力测试样本。",
+            "status": "available",
+            "url": "/zh/notebook/market-graph-three-statements/",
+            "reading_profile": {
+              "difficulty": "进阶",
+              "depth": "详解",
+              "note": "以 Market Graph 2.0（v37）与 AI CapEx 全图研究为真实样本，拆解四表分片、SQLite 编译存储、未知与 known_at 口径锁及读数层升级。"
+            }
           },
           {
             "id": "NB-J03",
             "number": 37,
-            "title": "前向检验、多视角复核与方法迭代",
-            "note": "用事前冻结、多视角反方复核与前向基本面检验持续迭代研究方法，避开回测幻觉。",
-            "status": "planned",
-            "url": null
+            "title": "前向检验、对手盘防火墙复盘与数据排雷",
+            "note": "通过事前冻结、对手盘防火墙裁判复盘与数据／代码伪影排雷，按前向基本面价值持续迭代方法。",
+            "status": "available",
+            "url": "/zh/notebook/post-mortem-firewall-debugging/",
+            "reading_profile": {
+              "difficulty": "进阶",
+              "depth": "详解",
+              "note": "结合 AMZN、CAT、UNH 对手盘复盘与六类真实代码、XBRL 及财报口径除错案例，建立从单次纠错到四视角审计规则固化的完整前向迭代闭环。"
+            }
           }
         ],
-        "available_count": 0,
+        "available_count": 2,
         "total": 3
       },
       {
@@ -4136,7 +4500,7 @@
             "id": "NB-G05",
             "number": 74,
             "title": "备兑与期权持仓的取舍",
-            "note": "按相应工具或判断问题选读。比较备兑卖出、保护性持仓与直接持股的权利、机会和成本。",
+            "note": "按相应工具或判断问题选读。把备兑卖 Call 与保护性 Put 的行权价锚定到路径价值区间，并与 NB-M03 常态零权利金／警示期保护接口衔接。",
             "status": "planned",
             "url": null
           },
@@ -4144,7 +4508,7 @@
             "id": "NB-G06",
             "number": 75,
             "title": "价差组合与策略选择",
-            "note": "按相应工具或判断问题选读。按价格判断和持有目的比较多腿期权的净结果与执行条件。",
+            "note": "按相应工具或判断问题选读。在路径价值区间与跨表张力 × IV 框架下比较 Put Spread、Collar 与 Seagull 等多腿战术对冲结构。",
             "status": "planned",
             "url": null
           }

@@ -111,7 +111,7 @@
   <text x="24" y="186" font-size="12.5" font-weight="700" fill="#b5483a">时间窗、群体与分母全错位，两数不可相减</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="msft" hidden aria-label="MSFT FY2026 与 SNOW 配套指标对照：MSFT M365 商业席位仅增 6%，但靠 E5 与 Copilot 提单价拉动 M365 商业云增 17%，Azure 及其他云受 AI 负载拉动增 41%；同期 SNOW 百万美元级大客户增 30% 至 654 家。">
+<div class="rel-svg-wrap business-exchange" data-ff-only="msft" hidden aria-label="MSFT FY2026 与 SNOW 配套指标对照：MSFT M365 商业席位仅增 6%，但靠 E5 与 Copilot 提单价拉动 M365 商业云增 17%，Azure 及其他云受 AI 负载拉动增 41%；同期 SNOW 1 M 美元级大客户增 30% 至 654 家。">
 <svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">MSFT FY2026：席位慢增也能靠提价与云消耗提速</text>
   <text x="24" y="78" font-size="13.5" font-weight="700" fill="#5e6d65">M365 付费席位</text>
@@ -125,7 +125,7 @@
   <text x="640" y="162" font-size="14" font-weight="700" fill="#8f6033">+41%</text>
 </svg>
 </div>
-<figcaption>点击切换 SNOW 与 MSFT 视图。SNOW 同季 RPO 增 33% 至 69.3 亿美元、百万美元级大客户增 30% 至 654 家。数据来自 SNOW Q2 FY2026 10-Q 与 MSFT FY2026 10-K。</figcaption>
+<figcaption>点击切换 SNOW 与 MSFT 视图。SNOW 同季 RPO 增 33% 至 69.3 亿美元、1 M 美元级大客户增 30% 至 654 家。数据来自 SNOW Q2 FY2026 10-Q 与 MSFT FY2026 10-K。</figcaption>
 </figure>
 
 <span data-text-versions id="nb-d02-software-text-1">Snowflake（SNOW）的净收入留存率（NRR）125%，打包反映了选定老客群体扩用、缩减与停用退出后的净扩张<span data-text-detail>（本次口径选取 2023 年 8 月在网且签有容量合同的客户，对比 2023.08–2024.07 与 2024.08–2025.07 两个 12 个月窗口；停用客户保留在群体中、后一年记零。同季 10-Q 另披露约 98% 收入来自既有容量客户，属存量结构占比，同样不能拿来替代新客增长拆解）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>实务里最容易犯的算数错，是拿当季产品收入同比 32% 减去 25% 声称新客贡献了 7%——两把尺子的时间窗口、客户池和分母全部错位。

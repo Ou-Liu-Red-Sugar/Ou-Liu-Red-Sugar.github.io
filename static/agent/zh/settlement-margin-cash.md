@@ -9,7 +9,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-从200000美元假设资金、VOO100份、AMZN200股、GOOGL100股及现金出发。保留9/20公司研究快照与9/25观察价的不同身份，不将2029条件价格用于30日行情。用真实AdjClose和French RF讲beta/alpha/Sharpe；统一样本截至8/28，日频一年250、两年499、周频两年104。结合R²解释beta对冲范围：个股约.28，按当前权重合成组合约.60；样本内抵销市场分量后波动率降幅不是实际MES策略效果。Agent承担语义理解、经营机制、状态判断、假设及策略取舍，程序核算；不宣称前瞻beta或Agent优越性已验证。按既定beta目标.45比较2和3MES，三张约.366；E是2MES加一张Put，不能套用忽略Put的组合beta。五种策略先在同一时点建立再走未来路径；结果来自明确价格/波动率/费用设定，无联合概率。普通保证金、风险扫描和期货维持分清；扫描不是实际PM。现金按节点结算及分部划转；累计补入不是费用或最大单次。T+0回转与T+1交收分开，旧PDT不进入。详细Greeks留后续。先解释读者需要的机制再使用图表，简明/详细版沿全文内容。计算源见/notebook/portfolio-hedging/inputs.json、history.csv、model.py和calculation-results.csv。
+从200000美元假设资金、VOO100份、AMZN200股、GOOGL100股及现金出发。区分1–3年非预设公司路径价值锚（权重与余量合计为1，仅凭非价格证据设定，不预设四档情景标签）与9/25 30日战术对冲路径，不将长期路径锚点搬进30日行情。用真实AdjClose和French RF讲beta/alpha/Sharpe；统一样本截至8/28，日频一年250、两年499、周频两年104。结合R²解释beta对冲范围：个股约.28，按当前权重合成组合约.60；样本内抵销市场分量后波动率降幅不是实际MES策略效果。Agent承担语义理解、经营机制、状态判断、假设及策略取舍，程序核算；不宣称前瞻beta或Agent优越性已验证。按既定beta目标.45比较2和3MES，三张约.366；E是2MES加一张Put，不能套用忽略Put的组合beta。五种策略先在同一时点建立再走未来路径；结果来自明确价格/波动率/费用设定，无联合概率。普通保证金、风险扫描和期货维持分清；扫描不是实际PM。现金按节点结算及分部划转；累计补入不是费用或最大单次。T+0回转与T+1交收分开，旧PDT不进入。详细Greeks留后续。先解释读者需要的机制再使用图表，简明/详细版沿全文内容。计算源见/notebook/portfolio-hedging/inputs.json、history.csv、model.py和calculation-results.csv。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -163,15 +163,15 @@ This is reference material for the learner's current request. Use the supplied e
         "uri": "/notebook/portfolio-hedging/research-snapshot.md"
       },
       "required_unit": {
-        "locator": "本项目 2026-09-20 研究快照及采用范围，AMZN 与 GOOGL 的条件结果、粗权重与反向检验；该快照为研究判断，非发行人指引。",
-        "scope": "本项目 2026-09-20 研究快照及采用范围，AMZN 与 GOOGL 的条件结果、粗权重与反向检验；该快照为研究判断，非发行人指引。",
-        "purpose": "读取本篇实际采用的业务、收益估计、对冲及资金规则。"
+        "locator": "AMZN 与 GOOGL 路径森林与双层保护教学输入（不预设四档涨跌情景标签，权重与余量合计为 1，价格不进权重），对应 2026 Q2 申报与 2026-09-25 观察价位置。",
+        "scope": "AMZN 与 GOOGL 路径森林与双层保护教学输入（不预设四档涨跌情景标签，权重与余量合计为 1，价格不进权重），对应 2026 Q2 申报与 2026-09-25 观察价位置；为教学示例输入，非发行人指引。",
+        "purpose": "读取本篇实际采用的业务路径锚点、双层保护分工、对冲及资金规则。"
       },
-      "title": "本项目 2026-09-20 研究快照及采用范围",
+      "title": "AMZN 与 GOOGL：路径森林与双层保护教学输入",
       "authors": [
-        "本项目 2026-09-20 研究快照及采用范围"
+        "本项目教学示例输入"
       ],
-      "version": "本篇材料核对：2026-09-26；历史样本、研究及情景时点分别见正文"
+      "version": "本篇材料核对：2026-11-28；历史样本与观察时点分别见正文"
     },
     {
       "source_id": "nb-b03-integrated-voo-1",
@@ -670,48 +670,48 @@ VOO 用来承接较广泛的股票市场，两只个股则需要各自的持仓�
 
 GOOGL 同样要先为基础设施付出现金，但云托管服务与 TPU 系统交付在收入确认、库存和利润结构上各有不同。第二季度资本购买支出约 449 亿美元，超过了同期约 391 亿美元的经营现金流；6 月的普通股与强制可转优先股融资，也改变了集团资金与普通股权利。Agent 因而要持续追踪资本付款与融资条款，判断更高收入最终能给普通股股东留下多少。[^googl]
 
-我们可以请 Agent 综合财报、业绩会、上下游材料与外部研究逐项核实业务判断，再推演较好、中性、较差及严重不利四类情景，结合经营结果、资金投入与股数变化，估计各情景下每股可能对应的价格。下面采用 9 月 20 日完成的两份研究快照，对照这两家面临相近行业机会的公司，为何会引出不同的仓位取舍。
+我们可以请 Agent 沿 Market Graph 读清两件事：业务此刻站在产业链哪一环、市场现价又押在哪段演化区间上。按照路径森林方法，不再预设四档涨跌情景标签，而是由真实经营分歧长出 1–3 年演化路径与显式余量（路径权重只凭非价格证据设定，且权重与余量合计为 1），再从生态位（niches/）共因检查 VOO、AMZN 与 GOOGL 的叠加暴露，决定第一层常态零权利金保护该如何设上限与留干粉。
 
-下图把四类情景依次记作 Bull、Base、Bear、Tail，标出各自的条件价格、相对参考收盘价的涨跌幅度与粗概率权重，再汇总到加权期末每股所得和年化换算：
+下图以教学示例路径结构对照两家公司，标出各条非预设路径的价值锚点、非价格权重、显式余量，以及 9 月 25 日观察价落在哪个区间：
 
 <figure class="flow-figure g4-scenario-dist" id="nb-b03-research-snapshot">
-<div class="ff-head"><p class="ff-title">9 月 20 日研究快照：AMZN 与 GOOGL 的情景分布与期望</p><p class="ff-legend"><span style="--c:#23695a">Bull</span><span style="--c:#5a9582">Base</span><span style="--c:#c68b53">Bear</span><span style="--c:#8f562e">Tail</span></p></div>
-<div class="g4-sd-panels business-exchange" aria-label="9 月 20 日研究快照（金额单位美元每股，观察终点 2029 年末）：AMZN 参考收盘价 253.71 美元（9 月 18 日）；Bull 556.44 美元（31%）、Base 347.45 美元（44%）、Bear 170.38 美元（20%）、Tail 39.57 美元（5%），四种情景加权期末每股所得 361.43 美元，相对参考股价年化换算约 11.4%，原研究判断为有条件上行，依赖 AWS 兑现与资本约束。GOOGL 参考收盘价 349.54 美元（9 月 18 日）；Bull 623.74 美元（20%）、Base 432.65 美元（45%）、Bear 257.93 美元（25%）、Tail 106.66 美元（10%），加权期末每股所得 397.45 美元，相对参考股价年化换算约 4.0%，原研究判断为增长仍强，参考价格下补偿较薄。">
+<div class="ff-head"><p class="ff-title">教学示例路径森林：AMZN 与 GOOGL 的 1–3 年路径锚点与显式余量</p><p class="ff-legend"><span style="--c:#23695a">路径 P1/G1</span><span style="--c:#5a9582">路径 P2/G2</span><span style="--c:#c68b53">路径 P3/G3</span><span style="--c:#8f562e">余量（未覆盖）</span></p></div>
+<div class="g4-sd-panels business-exchange" aria-label="教学示例路径结构（不构成实盘预测，金额单位美元／股，对照 9 月 25 日观察价）：AMZN 观察价 250.39 美元；P1 算力兑现 480.00 美元（权重 0.35，+92%）、P2 稳步扩表 335.00 美元（权重 0.35，+34%）、P3 投入超前 175.00 美元（权重 0.20，−30%）、显式余量 0.10（反垄断及未覆盖风险，不设伪均值代表点），现价落于 P2 与 P3 之间，仍具条件补偿。GOOGL 观察价 343.79 美元；G1 云与 TPU 放量 520.00 美元（权重 0.30，+51%）、G2 资本吞吐平衡 385.00 美元（权重 0.40，+12%）、G3 搜索分流承压 245.00 美元（权重 0.20，−29%）、显式余量 0.10（不设代表点），现价贴近 G2 锚点，条件补偿偏薄且与 AMZN 同处 AI 生态位。">
 <div class="g4-sd-card">
-<div class="g4-sd-head"><strong>AMZN</strong><span>9 月 18 日参考价 253.71 美元</span></div>
-<div class="g4-sd-probs" aria-hidden="true"><i style="--w:31%;--c:#23695a">31%</i><i style="--w:44%;--c:#5a9582">44%</i><i style="--w:20%;--c:#c68b53">20%</i><i style="--w:5%;--c:#8f562e">5%</i></div>
+<div class="g4-sd-head"><strong>AMZN</strong><span>9 月 25 日观察价 250.39 美元</span></div>
+<div class="g4-sd-probs" aria-hidden="true"><i style="--w:35%;--c:#23695a">0.35</i><i style="--w:35%;--c:#5a9582">0.35</i><i style="--w:20%;--c:#c68b53">0.20</i><i style="--w:10%;--c:#8f562e">0.10</i></div>
 <div class="g4-sd-rows">
-<div class="g4-sd-row"><span class="g4-sd-key">Bull <small>31%</small></span><div class="g4-sd-track"><i class="g4-sd-bar g4-up" style="--w:53.03%;--c:#23695a"></i></div><span class="g4-sd-price">556.44<small class="g4-pos">+119%</small></span></div>
-<div class="g4-sd-row"><span class="g4-sd-key">Base <small>44%</small></span><div class="g4-sd-track"><i class="g4-sd-bar g4-up" style="--w:16.42%;--c:#5a9582"></i></div><span class="g4-sd-price">347.45<small class="g4-pos">+37%</small></span></div>
-<div class="g4-sd-row"><span class="g4-sd-key">Bear <small>20%</small></span><div class="g4-sd-track"><i class="g4-sd-bar g4-down" style="--w:14.60%;--c:#c68b53"></i></div><span class="g4-sd-price">170.38<small class="g4-neg">−33%</small></span></div>
-<div class="g4-sd-row"><span class="g4-sd-key">Tail <small>5%</small></span><div class="g4-sd-track"><i class="g4-sd-bar g4-down" style="--w:37.51%;--c:#8f562e"></i></div><span class="g4-sd-price">39.57<small class="g4-neg">−84%</small></span></div>
+<div class="g4-sd-row"><span class="g4-sd-key">P1 <small>0.35</small></span><div class="g4-sd-track"><i class="g4-sd-bar g4-up" style="--w:40.76%;--c:#23695a"></i></div><span class="g4-sd-price">480.00<small class="g4-pos">+92%</small></span></div>
+<div class="g4-sd-row"><span class="g4-sd-key">P2 <small>0.35</small></span><div class="g4-sd-track"><i class="g4-sd-bar g4-up" style="--w:15.02%;--c:#5a9582"></i></div><span class="g4-sd-price">335.00<small class="g4-pos">+34%</small></span></div>
+<div class="g4-sd-row"><span class="g4-sd-key">P3 <small>0.20</small></span><div class="g4-sd-track"><i class="g4-sd-bar g4-down" style="--w:13.38%;--c:#c68b53"></i></div><span class="g4-sd-price">175.00<small class="g4-neg">−30%</small></span></div>
+<div class="g4-sd-row"><span class="g4-sd-key">余量 <small>0.10</small></span><div class="g4-sd-track" aria-hidden="true"></div><span class="g4-sd-price"><small>不设代表点</small></span></div>
 </div>
 <div class="g4-sd-axis" aria-hidden="true"><div class="g4-sd-ticks"><span class="g4-sd-t0">−100%</span><span class="g4-sd-tref">现价</span><span class="g4-sd-t1">+125%</span></div></div>
 <div class="g4-sd-bridge">
-<div class="g4-sd-result"><span>加权期末 <strong>361.43</strong> 美元</span><span class="g4-sd-pill">年化约 11.4%</span></div>
-<p class="g4-sd-verdict">原研究判断：有条件上行，依赖 AWS 兑现与资本约束。</p>
+<div class="g4-sd-result"><span>价值区间 <strong>175–480</strong> 美元</span><span class="g4-sd-pill">余量 0.10</span></div>
+<p class="g4-sd-verdict">现价落于 P2 与 P3 之间，仍具条件补偿（需跟踪 AWS 现金回收）。</p>
 </div>
 </div>
 <div class="g4-sd-card">
-<div class="g4-sd-head"><strong>GOOGL</strong><span>9 月 18 日参考价 349.54 美元</span></div>
-<div class="g4-sd-probs" aria-hidden="true"><i style="--w:20%;--c:#23695a">20%</i><i style="--w:45%;--c:#5a9582">45%</i><i style="--w:25%;--c:#c68b53">25%</i><i style="--w:10%;--c:#8f562e">10%</i></div>
+<div class="g4-sd-head"><strong>GOOGL</strong><span>9 月 25 日观察价 343.79 美元</span></div>
+<div class="g4-sd-probs" aria-hidden="true"><i style="--w:30%;--c:#23695a">0.30</i><i style="--w:40%;--c:#5a9582">0.40</i><i style="--w:20%;--c:#c68b53">0.20</i><i style="--w:10%;--c:#8f562e">0.10</i></div>
 <div class="g4-sd-rows">
-<div class="g4-sd-row"><span class="g4-sd-key">Bull <small>20%</small></span><div class="g4-sd-track"><i class="g4-sd-bar g4-up" style="--w:34.87%;--c:#23695a"></i></div><span class="g4-sd-price">623.74<small class="g4-pos">+78%</small></span></div>
-<div class="g4-sd-row"><span class="g4-sd-key">Base <small>45%</small></span><div class="g4-sd-track"><i class="g4-sd-bar g4-up" style="--w:10.57%;--c:#5a9582"></i></div><span class="g4-sd-price">432.65<small class="g4-pos">+24%</small></span></div>
-<div class="g4-sd-row"><span class="g4-sd-key">Bear <small>25%</small></span><div class="g4-sd-track"><i class="g4-sd-bar g4-down" style="--w:11.65%;--c:#c68b53"></i></div><span class="g4-sd-price">257.93<small class="g4-neg">−26%</small></span></div>
-<div class="g4-sd-row"><span class="g4-sd-key">Tail <small>10%</small></span><div class="g4-sd-track"><i class="g4-sd-bar g4-down" style="--w:30.88%;--c:#8f562e"></i></div><span class="g4-sd-price">106.66<small class="g4-neg">−69%</small></span></div>
+<div class="g4-sd-row"><span class="g4-sd-key">G1 <small>0.30</small></span><div class="g4-sd-track"><i class="g4-sd-bar g4-up" style="--w:22.78%;--c:#23695a"></i></div><span class="g4-sd-price">520.00<small class="g4-pos">+51%</small></span></div>
+<div class="g4-sd-row"><span class="g4-sd-key">G2 <small>0.40</small></span><div class="g4-sd-track"><i class="g4-sd-bar g4-up" style="--w:5.33%;--c:#5a9582"></i></div><span class="g4-sd-price">385.00<small class="g4-pos">+12%</small></span></div>
+<div class="g4-sd-row"><span class="g4-sd-key">G3 <small>0.20</small></span><div class="g4-sd-track"><i class="g4-sd-bar g4-down" style="--w:12.77%;--c:#c68b53"></i></div><span class="g4-sd-price">245.00<small class="g4-neg">−29%</small></span></div>
+<div class="g4-sd-row"><span class="g4-sd-key">余量 <small>0.10</small></span><div class="g4-sd-track" aria-hidden="true"></div><span class="g4-sd-price"><small>不设代表点</small></span></div>
 </div>
 <div class="g4-sd-axis" aria-hidden="true"><div class="g4-sd-ticks"><span class="g4-sd-t0">−100%</span><span class="g4-sd-tref">现价</span><span class="g4-sd-t1">+125%</span></div></div>
 <div class="g4-sd-bridge">
-<div class="g4-sd-result"><span>加权期末 <strong>397.45</strong> 美元</span><span class="g4-sd-pill g4-thin">年化约 4.0%</span></div>
-<p class="g4-sd-verdict">原研究判断：增长仍强，参考价格下补偿较薄。</p>
+<div class="g4-sd-result"><span>价值区间 <strong>245–520</strong> 美元</span><span class="g4-sd-pill g4-thin">余量 0.10</span></div>
+<p class="g4-sd-verdict">现价贴近 G2 锚点，条件补偿偏薄（且同处 AI 资本开支生态位）。</p>
 </div>
 </div>
 </div>
-<figcaption>上部彩条为各情景的粗概率权重，中部双向条为 2029 年末条件价相对 9 月 18 日参考收盘价的涨跌幅度；金额单位为美元／股。</figcaption>
+<figcaption>上部彩条为非价格路径权重与显式余量（合计 1.00），中部双向条为 1–3 年教学路径锚点相对 9 月 25 日观察价的偏离幅度；金额单位为美元／股。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-b03-text-2">按这组研究设定算下来，GOOGL 相对当时股价的预期回报偏薄，所以“少买一点 GOOGL、多留些现金”就值得放进备选方案里比一比。AMZN 的预期回报空间更大，但还得靠 AWS 兑现业绩，我们也得继续盯着它的资本开支压力<span data-text-detail>（两份研究的信息截止日均为 2026 年 9 月 20 日、观察终点为 2029 年 12 月 31 日；没有将其回报改称 9 月 25 日买入的回报。GOOGL 终财富含原模型预计的 2.86 美元分红，AMZN 模型未设股息。权重是当时有依据的粗略研究判断，代表点不等于类内均值；完整状态和替代结果见研究快照。两家公司各自的同名状态也不能直接拼成组合的联合概率）</span>。[^research]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-b03-text-2">对照这组路径位置，GOOGL 观察价已贴近 G2 锚点、上行条件补偿偏薄，又与 AMZN 及 VOO 同处 AI 资本开支生态位。按照两层保护的第一层（常态零权利金防御），先靠生态位仓位上限、减持偏贵个股（方案 B）与现金干粉降低共因暴露；只有当跨表张力与波动率（IV）升高时，才进一步启用第二层 30 日战术对冲（方案 C–E）<span data-text-detail>（此处路径价值锚为对应 2026 Q2 申报与 2026 年 9 月 25 日观察价的教学示例输入，非未来预测或实盘估值：权重只凭非价格证据设定且权重＋余量＝1，余量不强行折算成单一代表点；1–3 年路径锚点不搬进后文 30 日行情，两家公司各自的路径权重也不能直接相乘拼成组合的联合概率，完整输入见配套说明）</span>。[^research]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 同样一个持仓判断，投入多少还会改变它对账户的影响。AMZN 从 200 股减为 100 股，相关价格变化带来的盈亏也减半，同时多留约 25,039 美元现金；代价是少参与一半的后续上涨。再看 GOOGL，100 股与 50 股之间相差约 17,190 美元。Agent 还要判断这些潜在回报是否值得投入相应资金，共同下跌会带来多大损失，剩余现金又能否满足用钱需要。
 
@@ -792,7 +792,7 @@ beta 降低多少，还不能直接告诉我们总波动会减少多少。一年
 
 以 AI 基础设施建设这轮行业变化为例，短期可能同时出现订单乐观、资本先付和投资者重新衡量回报的情形；长期结果则取决于设备能否投用、客户能否持续使用，以及增长能留下多少利润和现金。Agent 需要沿这些关系判断历史 beta 还能用到哪里，提出有条件的市场敏感度看法，并说明什么新证据会改变判断。增长前景和市场联动仍要分别研究，看好企业并不能直接给出一个更高或更低的 beta。
 
-<span data-text-versions id="nb-b03-text-4">准备对冲时，还要分别写明收益采样间隔、历史估计窗口、保护期限和调整频率。本例有较长的业务持有理由，但未来一个月还希望留有 20,000 美元现金；因此，这次先为这段时间选择保护，判断哪些暴露值得保留、哪些需要减轻<span data-text-detail>（研究已经发现收益间隔和对冲期限可能影响估计结果，条件 beta 方法也允许联动随状态变化；这些文献没有为本组合指定唯一窗口。本文把历史估计用于数量参照，短期情景幅度另行设定，既不将 2029 年条件价格搬进一个月的路径，也不宣称 Agent 的前瞻 beta 已得到验证）</span>。[^horizon]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-b03-text-4">准备对冲时，还要分别写明收益采样间隔、历史估计窗口、保护期限和调整频率。本例有较长的业务持有理由，但未来一个月还希望留有 20,000 美元现金；因此，这次先为这段时间选择保护，判断哪些暴露值得保留、哪些需要减轻<span data-text-detail>（研究已经发现收益间隔和对冲期限可能影响估计结果，条件 beta 方法也允许联动随状态变化；这些文献没有为本组合指定唯一窗口。本文把历史估计用于数量参照，短期情景幅度另行设定，既不将 1–3 年路径价值锚搬进一个月的路径，也不宣称 Agent 的前瞻 beta 已得到验证）</span>。[^horizon]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## Agent 的情景判断与对冲选择 {#nb-b03-hedging}
 
@@ -960,7 +960,7 @@ MES 则放在期货分部，需要留出履约保证金，并结算持有期间�
 
 在我们设定的共同市场回落中，C 和 E 都显著减轻损失；市场上涨时，E 留下的收益多于 C。再把共同压力扩大到 VOO −25%、AMZN −40%、GOOGL −35%，并提高期货保证金参考，A 的损失约为 49,825 美元，C 约为 20,580 美元，E 约为 16,153 美元。Put 在更低价格下的作用，也使 E 的结果与固定比例对冲逐渐拉开。
 
-这里比较的 30 日路径，是一组共同条件下的保护效果。若进一步计算整个组合的期望回报，还要研究共同情景的概率、各类状态中的结果差异及合理替代权重。前面两家公司各自的研究概率可以提供依据，不能直接相乘或平均来代替这一步。完整 Risk-Reward 需要把这些判断实际用于财富、亏损与 Tail 比较；缺少联合依据时，先保留眼前已经能够解释的条件结果。
+这里比较的 30 日路径，是一组共同压力条件下的保护效果。回到两层保护分工：常态先靠生态位暴露上限与现金／短债垫控制共同风险，再在跨表张力与波动率（IV）抬升时，对照个股路径价值锚点决定是减持个股（B）还是启用期货与期权战术对冲（C–E）。两家公司各自的路径权重只是非价格经营判断，不是概率，也不能直接相乘拼成组合联合分布；缺少联合情景依据时，先保留当前可核对的条件结果与下限亏损比较。
 
 新的信息到来以后，Agent 会先找出它改变了哪项判断。如果客户使用与现金兑现仍支持原来的经营路径，而市场压力开始缓和，就重新衡量继续对冲的成本；若订单转化、利润或资金条件已经改变了持仓理由，就重新评估股票本身。仍然有效的研究继续复用，再按受影响的业务关系更新条件价格、风险和资金需求。
 
@@ -980,7 +980,7 @@ MES 则放在期货分部，需要留出履约保证金，并结算持有期间�
 [^quotes]: [Yahoo Finance：VOO](https://finance.yahoo.com/quote/VOO/)、[AMZN](https://finance.yahoo.com/quote/AMZN/)、[GOOGL](https://finance.yahoo.com/quote/GOOGL/)、[MESZ26.CME](https://finance.yahoo.com/quote/MESZ26.CME/)；[Cboe VOO 期权快照](https://cdn.cboe.com/api/global/delayed_quotes/options/VOO.json)。正文使用 2026-09-25 13:06 EDT 分钟观察，Put 的实际成交发生于 13:06:43，当日仅成交 1 张；历史观察与模型情景的身份分别保留。
 [^amzn]: [Amazon Q2 2026 Results](https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Second-Quarter-Results/default.aspx?mode=light)，2026-07-30，季度分部表及过去十二个月现金流说明。
 [^googl]: [Alphabet Q2 2026 Earnings Release](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm)，资本付款、经营现金与融资；[2026-06-30 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000071/goog-20260630.htm)，财报页 11—12 的托管、TPU 与库存，页 27 的未投用资产。
-[^research]: [本项目 2026-09-20 研究快照及采用范围](/notebook/portfolio-hedging/research-snapshot.md)，AMZN 与 GOOGL 的条件结果、粗权重与反向检验；该快照为研究判断，非发行人指引。
+[^research]: [AMZN 与 GOOGL 路径森林与双层保护教学输入](/notebook/portfolio-hedging/research-snapshot.md)，列示非预设业务路径、非价格权重、显式余量与 9 月 25 日观察价位置；为教学示范输入，非发行人指引。
 [^voo]: [Vanguard：VOO Portfolio Composition](https://investor.vanguard.com/investment-products/etfs/profile/voo#portfolio-composition)，基金穿透持股用于识别与直接持股的重叠；正文未采用一个未经同步核对的固定持仓百分比。
 [^beta-data]: [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html)，2026 年 8 月文件中的日频 RF；该文件将一月国库券利率折为日收益。股票总回报近似来自 Yahoo 调整收盘价，回归基准为 VOO，没有采用 French 市场因子替代 VOO。
 [^horizon]: [Handa、Kothari、Wasley，1989](https://doi.org/10.1016/0304-405X%2889%2990006-8)，收益间隔与 beta；[Chen、Lee、Shrestha，2004](https://ir.lib.nycu.edu.tw/server/api/core/bitstreams/35c195a6-adc8-4e07-8f16-132758488eb9/content)，正文 363—365 页的对冲期限与估计；[Engle，Dynamic Conditional Beta](https://www.frbsf.org/wp-content/uploads/Thu_1340_Engle.pdf)，第 1—5 页的条件协方差与时变参数。
@@ -1020,7 +1020,7 @@ MES 则放在期货分部，需要留出履约保证金，并结算持有期间�
 - [Bybit：Margin Modes](https://www.bybit.com/en/help-center/article/Differences-Between-the-Margin-Modes-Under-the-Unified-Trading-Account): Bybit：Margin Modes 与 Funding Fee Calculation，逐仓、全仓及资金费；10,000 USDT 与 0.01% 为本文的一次收付设定。
 - [AMZN](https://finance.yahoo.com/quote/AMZN/): Yahoo Finance：VOO、AMZN、GOOGL、MESZ26.CME；Cboe VOO 期权快照。正文使用 2026-09-25 13:06 EDT 分钟观察，Put 的实际成交发生于 13:06:43，当日仅成交 1 张；历史观察与模型情景的身份分别保留。
 - [GOOGL](https://finance.yahoo.com/quote/GOOGL/): Yahoo Finance：VOO、AMZN、GOOGL、MESZ26.CME；Cboe VOO 期权快照。正文使用 2026-09-25 13:06 EDT 分钟观察，Put 的实际成交发生于 13:06:43，当日仅成交 1 张；历史观察与模型情景的身份分别保留。
-- [本项目 2026-09-20 研究快照及采用范围](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/research-snapshot.md): 本项目 2026-09-20 研究快照及采用范围，AMZN 与 GOOGL 的条件结果、粗权重与反向检验；该快照为研究判断，非发行人指引。
+- [AMZN 与 GOOGL：路径森林与双层保护教学输入](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/research-snapshot.md): AMZN 与 GOOGL 路径森林与双层保护教学输入（不预设四档涨跌情景标签，权重与余量合计为 1，价格不进权重），对齐 2026-09-25 观察价与 2026 Q2 公开财务披露；为教学示例输入，非发行人指引。
 - [Vanguard：VOO Portfolio Composition](https://investor.vanguard.com/investment-products/etfs/profile/voo#portfolio-composition): Vanguard：VOO Portfolio Composition，基金穿透持股用于识别与直接持股的重叠；正文未采用一个未经同步核对的固定持仓百分比。
 - [IBKR：US Futures Margin](https://portal.interactivebrokers.com/en/trading/margin-futures-fops.php?ex=us&hm=us&pm=0&rgt=0&rsk=1&rst=101004110808): IBKR：US Futures Margin，2026-09-26 读取的 MES 空头隔夜初始 2,875.64 美元、维持 2,614.22 美元，本文固定为参考参数。
 - [OIC：The Impact of T+1 on Options](https://www.optionseducation.org/news/understanding-t-1-conversion): OIC：The Impact of T+1 on Options，交易权利金与行权交收；OIC：All Strategies，现金担保看跌等资金关系。

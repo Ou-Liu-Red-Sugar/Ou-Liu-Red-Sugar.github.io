@@ -47,6 +47,30 @@
       "zh": "行业研究与商业模式深潜",
       "en": "Industry deep dives and business mechanics",
       "desc_zh": "按行业原生指标、资产负债表特征与周期机制，逐个深拆核心板块的分析框架。"
+    },
+    {
+      "id": "topic-F",
+      "zh": "业务路径、估值与投资判断",
+      "en": "Business paths, valuation and judgment",
+      "desc_zh": "从业务模型推出未来 1–3 年演化路径、索取权桥接、价格反读与反方校验。"
+    },
+    {
+      "id": "topic-M",
+      "zh": "组合配置与持续资本取舍",
+      "en": "Portfolio allocation and ongoing capital trade-offs",
+      "desc_zh": "承接 P01 组合基础与单票估值判断，围绕反赌徒生存底线与风险收益守恒，完成账户筛选门槛、常态零权利金＋警示期双层保护及持续再平衡。"
+    },
+    {
+      "id": "topic-I",
+      "zh": "Agent 研究与方法边界",
+      "en": "Agent research and method boundaries",
+      "desc_zh": "界定 Agent 判断与 TOML/JSONL 声明式工具记账的职责边界，诚实记录 Market Graph 2.0 市场三张图、生态位隔离与 AI 资本开支全图实验样本。"
+    },
+    {
+      "id": "topic-J",
+      "zh": "前向检验与方法演化",
+      "en": "Forward testing and method evolution",
+      "desc_zh": "通过事前冻结、对手盘防火墙裁判复盘、数据／代码伪影排雷与前向基本面验证暴露模型盲区，持续迭代研究方法。"
     }
   ],
   "sources": [
@@ -1582,12 +1606,12 @@
     },
     {
       "source_id": "nb-b03-integrated-research-1",
-      "title": "本项目 2026-09-20 研究快照及采用范围",
+      "title": "AMZN 与 GOOGL：路径森林与双层保护教学输入",
       "url": "/notebook/portfolio-hedging/research-snapshot.md",
-      "body": "本项目 2026-09-20 研究快照及采用范围，AMZN 与 GOOGL 的条件结果、粗权重与反向检验；该快照为研究判断，非发行人指引。",
-      "version": "本篇材料核对：2026-09-26；历史样本、研究及情景时点分别见正文",
+      "body": "AMZN 与 GOOGL 路径森林与双层保护教学输入（不预设四档涨跌情景标签，权重与余量合计为 1，价格不进权重），对齐 2026-09-25 观察价与 2026 Q2 公开财务披露；为教学示例输入，非发行人指引。",
+      "version": "本篇材料核对：2026-11-28；历史样本与观察时点分别见正文",
       "authors": [
-        "本项目 2026-09-20 研究快照及采用范围"
+        "本项目教学示例输入"
       ]
     },
     {
@@ -3693,6 +3717,552 @@
       "version": "FY2025 (ended 2025-12-31)",
       "authors": [
         "The Progressive Corporation"
+      ]
+    },
+    {
+      "source_id": "nb-m3-amzn-10q-26q3",
+      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+      "body": "Amazon 2026 年第三季度 Form 10-Q（2026-10-30 提交 SEC）：截至 2026-09-30，现金及有价证券 114,226 M 美元、长期债务面值 180,887 M、融资租赁 17,955 M、融资义务 11,565 M、未归属 RSU 223.3 M 股；披露表外未起租租赁承诺 1,649.2 亿美元、设备与无条件采购承诺 1,596.4 亿美元、TTM 未付 PP&E 变动 +267.8 亿美元，以及 2,988.0 亿美元三级流动性 AI 实验室投资（含 Anthropic 与 OpenAI 优先股及可转债）对应 5,780 亿美元 AWS RPO。",
+      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Amazon.com, Inc."
+      ],
+      "published": "2026-10-30"
+    },
+    {
+      "source_id": "nb-m3-googl-10q-26q3",
+      "title": "Alphabet Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+      "body": "Alphabet 2026 年第三季度 Form 10-Q（2026-10-29 提交 SEC）：截至 2026-09-30，TTM 经营现金流 1,795.5 亿、CapEx 1,598.0 亿、利息 30.8 亿、资本化利息 11.8 亿、12 个月到期债务 10.2 亿美元；Note 4 披露表外未起租租赁承诺 1,305.0 亿美元，Note 5 披露股权出资承诺 219.0 亿美元，非重叠表外兜底合计 985 亿美元（数据中心 757 亿、能源设备 162 亿及 TPU 回购担保 66 亿美元），并列示 904.0 亿美元权益证券。",
+      "version": "2026-10-29 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Alphabet Inc."
+      ],
+      "published": "2026-10-29"
+    },
+    {
+      "source_id": "nb-m3-meta-10q-26q3",
+      "title": "Meta Platforms, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+      "body": "Meta Platforms 2026 年第三季度 Form 10-Q（2026-10-22 提交 SEC）：截至 2026-09-30，现金及有价证券 82,449 M 美元、TTM 经营现金流 1,330.9 亿、CapEx 1,044.4 亿、利息 25.9 亿、12 个月到期债务 27.5 亿美元；披露表外未起租租赁承诺 3,557.3 亿美元、总不可撤销承诺 4,545.2 亿美元（含 2027 年 1,214.1 亿美元），并说明 Q3 非 GAAP CapEx 349.1 亿美元已包含 9.64 亿美元融资租赁本金（对应 GAAP CapEx 339.42 亿美元）。",
+      "version": "2026-10-22 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Meta Platforms, Inc."
+      ],
+      "published": "2026-10-22"
+    },
+    {
+      "source_id": "nb-m3-orcl-10q-q1fy27",
+      "title": "Oracle Corporation：FY2027 Q1 Form 10-Q（截至 2026-08-31）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+      "body": "Oracle 2027 财年第一季度 Form 10-Q（2026-09-11 提交 SEC）：截至 2026-08-31，TTM 经营现金流 469.4 亿（含 160.0 亿美元客户押金流入）、CapEx 756.6 亿、利息 51.0 亿、12 个月到期债务 76.2 亿美元，扣 CapEx 后覆盖倍数 −2.26 倍（庞氏姿态）；Q1 经营现金流 231.0 亿美元含客户押金及递延收入净流入 153.6 亿美元（66.5%），并披露表外未起租租赁承诺 2,880.0 亿美元（TTM CapEx 的 3.81 倍，FY27Q2 至 FY29 陆续起租）。",
+      "version": "2026-09-11 提交（截至 2026-08-31）；2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Oracle Corporation"
+      ],
+      "published": "2026-09-11"
+    },
+    {
+      "source_id": "nb-m3-crwv-10q-26q2",
+      "title": "CoreWeave, Inc.：2026 年 Q2 Form 10-Q（截至 2026-06-30）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm",
+      "body": "CoreWeave 2026 年第二季度 Form 10-Q（2026-08-12 提交 SEC）：截至 2026-06-30，现金及有价证券 5,539 M 美元、总债务 35,551 M 美元、12 个月到期债务 7,513 M 美元（区分追索与非追索部分，对应 XBRL 年报代理口径 6,180 M）、TTM 经营现金流 69.1 亿（含递延收入流入 47.96 亿，占比 69.4%；期末递延收入 96.92 亿美元）、CapEx 205.7 亿、表外未起租租赁 355.0 亿美元（另有 147.0 亿 393 MW 容量上限），以及单季前三大客户集中度（36%、26%、10%）。",
+      "version": "2026-08-12 提交（截至 2026-06-30）；2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "CoreWeave, Inc."
+      ],
+      "published": "2026-08-12"
+    },
+    {
+      "source_id": "nb-m3-cat-10q-26q3",
+      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm",
+      "body": "Caterpillar 2026 年第三季度 Form 10-Q（2026-11-04 提交 SEC）：截至 2026-09-30，客户预付款与合同负债升至 8,706 M 美元（环比 +19.6%、同比 +96.8%，前 9 个月净流入 4,002 M 美元占 MP&E 经营现金流 11,534 M 约 35%）；发电板块高景气（Q3 +30%、积压 780 亿美元）与工程机械 Q4 16 亿美元经销商去库形成周期背离；MP&E 制造口径外部净债务 775 M、TTM 经营现金流 16,067 M、CapEx 2,831 M、利息 525 M、一年到期本金 36 M（双口径覆盖 28.64 倍 / 23.59 倍，对照合并 13,035 M 一年到期债务中 99.7% 属 Cat Financial）；质保准备 1,794 M、未执行回购授权 7,192 M 美元，Rail 由 P&E 内部分部重分类至 RI。",
+      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Caterpillar Inc."
+      ],
+      "published": "2026-11-04"
+    },
+    {
+      "source_id": "nb-d05-nvda-8k-202608",
+      "title": "NVIDIA Corporation：2026-08-17 Form 8-K（OpenAI / SB Energy 4.25 GW 租赁担保）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm",
+      "body": "NVIDIA 2026-08-17 提交的 Form 8-K：披露为 SB Energy Portsmouth 4.25 GW 园区向 OpenAI 关联主体提供的最高 1,050 亿美元租赁担保（预计 FY2029 起租），约定当承租方取得投资级信用评级时担保终止，展示下游信用风险如何通过表外担保回流算力芯片供应商。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "NVIDIA Corporation"
+      ],
+      "published": "2026-08-17"
+    },
+    {
+      "source_id": "nb-d05-nvda-10q-q2fy27",
+      "title": "NVIDIA Corporation：FY2027 Q2 Form 10-Q（截至 2026-07-26）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+      "body": "NVIDIA 2027 财年第二季度 Form 10-Q（2026-08-26 提交 SEC）：披露表外担保合计 1,085 亿美元（含 1,050 亿美元 Portsmouth 担保与 35 亿美元 AI 云租赁担保）、额外云协议与第三方租赁承诺 560 亿美元、供应与产能承诺 2,790 亿美元，以及现金及等价物 224.43 亿美元加流动有价债务证券 341.43 亿美元（合计 565.86 亿美元，净现金 +232.20 亿美元）。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "NVIDIA Corporation"
+      ],
+      "published": "2026-08-26"
+    },
+    {
+      "source_id": "nb-d05-avgo-8k-202610",
+      "title": "Broadcom Inc.：2026-10-27 Form 8-K（SPV AI 机柜租赁残值担保）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm",
+      "body": "Broadcom 2026-10-27 提交的 Form 8-K：披露与 SPV 相关的约 430 亿美元未折现残值兜底安排，约定客户违约时对 AI 机柜未偿租赁余额 72.5% 以下的残值缺口提供支持，使芯片龙头表外租赁残值兜底合计约 1,480 亿美元（含其他担保总计约 1,515 亿美元）。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Broadcom Inc."
+      ],
+      "published": "2026-10-27"
+    },
+    {
+      "source_id": "nb-d05-avgo-10q-q3fy26",
+      "title": "Broadcom Inc.：FY2026 Q3 Form 10-Q（截至 2026-08-02）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm",
+      "body": "Broadcom 2026 财年第三季度 Form 10-Q（2026-09-10 提交 SEC）：披露单一分销商占比 50%、前五大终端客户占比 55% 的客户集中度，以及 TTM 自由现金流对利息和 12 个月到期债务 7.34 倍的覆盖水平。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Broadcom Inc."
+      ],
+      "published": "2026-09-10"
+    },
+    {
+      "source_id": "nb-d05-dell-10q-q2fy27",
+      "title": "Dell Technologies Inc.：FY2027 Q2 Form 10-Q（截至 2026-07-31）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm",
+      "body": "Dell Technologies 2027 财年第二季度 Form 10-Q（2026-09-08 提交 SEC）：披露 DFS 净融资应收款 6 个月内跳升 43.1% 至 204.30 亿美元（短期 128.05 亿美元、长期 76.25 亿美元），因销售型租赁前置确认收入与利润、现金跨年回收，拖累前 6 个月经营现金流 64.04 亿美元（Q2 单季拖累 66.67 亿美元）。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Dell Technologies Inc."
+      ],
+      "published": "2026-09-08"
+    },
+    {
+      "source_id": "nb-d05-asml-6k-q326",
+      "title": "ASML Holding N.V.：2026 年 Q3 Form 6-K（US GAAP 合并财务报表）",
+      "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/financial_statementsxusx.htm",
+      "body": "ASML 2026 年第三季度 Form 6-K（2026-10-14 提交 SEC）：截至 2026-09-27 非流动合同负债增至 93.0 亿欧元（Q3 单季增加 57.3 亿欧元），营运资金流入占 Q3 经营现金流的 59.4%；Q3 TTM 自由现金流对利息及短期债务覆盖率升至 11.42 倍（高于 FY25 20-F 的 6.16 倍）。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "ASML Holding N.V."
+      ],
+      "published": "2026-10-14"
+    },
+    {
+      "source_id": "nb-d05-tsmc-6k-q226",
+      "title": "Taiwan Semiconductor Manufacturing Company Limited：2026 年 Q2 Form 6-K（合并财报与附注 20c）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000541/a2026q2consolidatedreport-.htm",
+      "body": "TSMC 2026 年第二季度 Form 6-K（2026-08-14 提交 SEC）：Note 20c 披露截至 2026-06-30 客户产能预付款（暂收客户款）达 2,342.3 亿新台币（流动 1,418.5 亿、非流动 923.7 亿，非流动项半年翻倍以上），同时明确写明经双方同意可退回或抵扣应收账款。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Taiwan Semiconductor Manufacturing Company Limited"
+      ],
+      "published": "2026-08-14"
+    },
+    {
+      "source_id": "nb-d06-meta-8k-202610",
+      "title": "Meta Platforms, Inc.：2026-10-29 Form 8-K（资本与融资补充披露）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526438017/d183592d8k.htm",
+      "body": "Meta Platforms 2026-10-29 提交的 Form 8-K：披露季后 125.0 亿美元优先股融资安排，用于对照防守方口径下买方现金流跑道（从严苛冻结口径 59.5–60.7 个月延展至 82.0–84.2 个月）与资本窗口依赖。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Meta Platforms, Inc."
+      ],
+      "published": "2026-10-29"
+    },
+    {
+      "source_id": "nb-d06-crwv-8k-202609",
+      "title": "CoreWeave, Inc.：2026-09-22 Form 8-K（2033 年可转债与融资更新）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000432/crwv-20260917.htm",
+      "body": "CoreWeave 2026-09-22 提交的 Form 8-K：披露 41.37 亿美元净募资规模的 2033 年可转债，展示高杠杆算力买方在 2.0 个月严苛跑道约束下如何借助资本市场融资延展至 5.0–5.1 个月防守跑道。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "CoreWeave, Inc."
+      ],
+      "published": "2026-09-22"
+    },
+    {
+      "source_id": "nb-d06-mu-10k-fy26",
+      "title": "Micron Technology, Inc.：FY2026 Form 10-K（截至 2026-09-03）",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+      "body": "Micron Technology 2026 财年 Form 10-K（2026-10-09 提交 SEC）：记录 HBM 与存储景气高峰期的高毛利率与扩产承诺，配合约 1,340 亿美元 RPO 及 FY27 超 500 亿美元资本开支计划，说明 L3 存储层在 1–4 季传导时滞下的盈利与资本开支剧烈摆动。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Micron Technology, Inc."
+      ],
+      "published": "2026-10-09"
+    },
+    {
+      "source_id": "nb-d06-cmi-10q-q326",
+      "title": "Cummins Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "url": "https://www.sec.gov/Archives/edgar/data/26172/000002617226000037/cmi-20260930.htm",
+      "body": "Cummins 2026 年第三季度 Form 10-Q（2026-11-05 提交 SEC）：披露动力系统分部前 9 个月 EBITDA 利润率 26.3%、在手 RPO 81 亿美元（数据中心业务收入由 35 亿美元迈向约 50 亿美元），同时记录北美 Class 8 重卡需求放缓、Accelera 年度亏损及多州数据中心环保许可对 L5 交付时滞的约束。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Cummins Inc."
+      ],
+      "published": "2026-11-05"
+    },
+    {
+      "source_id": "nb-d06-fred-z1-nfc",
+      "title": "Federal Reserve / FRED（BOGZ1FU104122005Q）：美国非金融企业债券净发行",
+      "url": "https://fred.stlouisfed.org/series/BOGZ1FU104122005Q",
+      "body": "美联储 Z.1 金融账户季度序列（BOGZ1FU104122005Q）：统计美国非金融企业公司债净发行总额，截至 2026-06-30 单季/滚动统计基数达 3,654.56 亿美元，用以衡量五家核心 AI 买方 2,259.77 亿美元净发债（占比 61.8%）对宏观信用市场的挤占程度。",
+      "version": "2026-11-28 核对 FRED",
+      "authors": [
+        "Board of Governors of the Federal Reserve System",
+        "Federal Reserve Bank of St. Louis"
+      ]
+    },
+    {
+      "source_id": "nb-d06-fred-baa10y",
+      "title": "Moody's / FRED（BAA10Y）：Moody's Seasoned Baa 企业债与 10 年期国债利差",
+      "url": "https://fred.stlouisfed.org/series/BAA10Y",
+      "body": "Moody's Baa 级企业债对 10 年期美国国债信用利差日频指标（2026-11-28 研究中处于 1.538% 低分位），与 CoreWeave 2032 债约 15.0% 收益率形成信用分层对照，并作为触发紧缩边界（如 >= 2.134%）的观测锚点。",
+      "version": "2026-11-28 核对 FRED",
+      "authors": [
+        "Moody's",
+        "Federal Reserve Bank of St. Louis"
+      ]
+    },
+    {
+      "source_id": "nb-a05-sec-regfd",
+      "title": "SEC Final Rule Release No. 33-7881：Selective Disclosure and Insider Trading（Regulation FD & Rule 10b5-1）",
+      "url": "https://www.sec.gov/rules/final/33-7881.htm",
+      "body": "美国证监会（SEC）公平披露规则（Regulation FD）与 10b5-1 预先交易计划规则终稿，界定上市公司重大非公开信息的对称公开要求及高管按预设 10b5-1 计划减持的监管边界。",
+      "version": "2000-08-15",
+      "authors": [
+        "U.S. Securities and Exchange Commission"
+      ]
+    },
+    {
+      "source_id": "nb-a05-fred-dtb3",
+      "title": "FRED（DTB3）：3-Month Treasury Bill Secondary Market Rate, Discount Basis",
+      "url": "https://fred.stlouisfed.org/series/DTB3",
+      "body": "圣路易斯联储 FRED 公布的 3 个月美国国库券二级市场贴现收益率基准序列，用于折算无风险短债替代收益与组合防线机会成本。",
+      "version": "截至 2026-11-28",
+      "authors": [
+        "Board of Governors of the Federal Reserve System"
+      ]
+    },
+    {
+      "source_id": "nb-f04-minsky-1992",
+      "title": "Hyman P. Minsky（1992）：The Financial Instability Hypothesis（Working Paper No. 74）",
+      "url": "https://www.levyinstitute.org/pubs/wp74.pdf",
+      "body": "Hyman P. Minsky 提出的金融不稳定假说原文，以经营现金流对利息及到期本金的覆盖关系将融资单元划为对冲（Hedge）、投机（Speculative）与庞氏（Ponzi）三种姿态。",
+      "version": "Working Paper No. 74（1992-05）",
+      "authors": [
+        "Hyman P. Minsky"
+      ]
+    },
+    {
+      "source_id": "nb-f04-cat-10k-25",
+      "title": "Caterpillar Inc.：FY2025 Form 10-K（截至 2025-12-31）",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+      "body": "Caterpillar 2025 财年年报（2026-02-13 提交）：披露退休金与 OPEB 资金状况净额 −1,844 M（税后净索取权 1,420 M）、其他离职后福利 861 M（税后 663 M）、经营租赁负债 728 M 美元，以及 MP&E 与 Cat Financial 历史分部重述基础。",
+      "version": "2026-02-13 提交（截至 2025-12-31）",
+      "authors": [
+        "Caterpillar Inc."
+      ]
+    },
+    {
+      "source_id": "nb-f04-intc-10q-26q3",
+      "title": "Intel Corporation：2026 年第三季度 Form 10-Q（截至 2026-09-26）",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm",
+      "body": "Intel 2026 年第三季度报告（2026-10-30 提交）：截至 2026-09-26，TTM 经营现金流 174.7 亿、CapEx 137.0 亿、费用化利息 11.9 亿、资本化利息 10.4 亿、一年内到期债务 38.2 亿美元，OCF 口径覆盖 3.49 倍（对冲），扣 CapEx 后降至 0.75 倍（计入资本化利息 0.62 倍），跨入投机姿态。",
+      "version": "2026-10-30 提交（截至 2026-09-26）",
+      "authors": [
+        "Intel Corporation"
+      ]
+    },
+    {
+      "source_id": "nb-f04-amzn-def14a-26",
+      "title": "Amazon.com, Inc.：2026 Form DEF 14A（股东大会委托书）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
+      "body": "Amazon 2026 年股东大会委托书（2026-04-09 提交）：披露管理层 RSU 长期授予周期、股本稀释政策及高管薪酬与股东利益一致性结构。",
+      "version": "2026-04-09 提交",
+      "authors": [
+        "Amazon.com, Inc."
+      ]
+    },
+    {
+      "source_id": "nb-f06-cat-def14a-26",
+      "title": "Caterpillar Inc.：2026 Form DEF 14A（股东大会委托书）",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000130817926000358/cat014496-def14a.htm",
+      "body": "Caterpillar 2026 年股东大会委托书（2026-04-30 提交）：披露高管年度激励（调整后营业利润与 OPACC 合计占 50%–66%、服务收入占其余）及长期激励（三年平均 ROIC 与相对 TSR 各半），未设置股票回购价格纪律上限。",
+      "version": "2026-04-30 提交",
+      "authors": [
+        "Caterpillar Inc."
+      ]
+    },
+    {
+      "source_id": "nb-m03-fred-dtb3",
+      "title": "FRED：3-Month Treasury Bill Secondary Market Rate, Discount Basis（DTB3）",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2007-01-01&coed=2026-10-31",
+      "body": "美联储圣路易斯分行 FRED 3 个月美国国库券二级市场银行贴现率（DTB3）：2026-10-29 观测值为 4.00%（银行贴现口径），按票息等价收益率公式 365·dr/(360−91·dr)×100 折算为 4.097%，于观测日次一工作日（T−1 日历日滞后规则）进入研究可知基准。",
+      "version": "2026-11-28 核对 FRED",
+      "authors": [
+        "Board of Governors of the Federal Reserve System",
+        "Federal Reserve Bank of St. Louis"
+      ]
+    },
+    {
+      "source_id": "nb-m03-fred-dgs2",
+      "title": "FRED：Market Yield on U.S. Treasury Securities at 2-Year Constant Maturity（DGS2）",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2007-01-01&coed=2026-10-31",
+      "body": "美联储圣路易斯分行 FRED 2 年期固定期限美国国债收益率（DGS2）：2026-10-29 观测值为 4.61%，用作短中期无违约机会成本对照基准。",
+      "version": "2026-11-28 核对 FRED",
+      "authors": [
+        "Board of Governors of the Federal Reserve System",
+        "Federal Reserve Bank of St. Louis"
+      ]
+    },
+    {
+      "source_id": "nb-m03-fred-dgs10",
+      "title": "FRED：Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity（DGS10）",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2007-01-01&coed=2026-10-31",
+      "body": "美联储圣路易斯分行 FRED 10 年期固定期限美国国债收益率（DGS10）：2026-10-29 观测值为 4.98%，用作长久期无风险收益率与股权风险溢价对照基准。",
+      "version": "2026-11-28 核对 FRED",
+      "authors": [
+        "Board of Governors of the Federal Reserve System",
+        "Federal Reserve Bank of St. Louis"
+      ]
+    },
+    {
+      "source_id": "nb-m03-fred-daaa",
+      "title": "FRED：Moody's Seasoned Aaa Corporate Bond Yield（DAAA）",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DAAA&cosd=2007-01-01&coed=2026-10-31",
+      "body": "美联储圣路易斯分行 FRED Moody's Aaa 级企业债收益率（DAAA）：2026-10-29 观测值为 5.98%，用于比较高等级企业债与股权预期回报。",
+      "version": "2026-11-28 核对 FRED",
+      "authors": [
+        "Moody's",
+        "Federal Reserve Bank of St. Louis"
+      ]
+    },
+    {
+      "source_id": "nb-m03-fred-dbaa",
+      "title": "FRED：Moody's Seasoned Baa Corporate Bond Yield（DBAA）",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DBAA&cosd=2007-01-01&coed=2026-10-31",
+      "body": "美联储圣路易斯分行 FRED Moody's Baa 级企业债收益率（DBAA）：2026-10-29 观测值为 6.47%，用于对照信用下沉门槛与股权风险溢价补偿。",
+      "version": "2026-11-28 核对 FRED",
+      "authors": [
+        "Moody's",
+        "Federal Reserve Bank of St. Louis"
+      ]
+    },
+    {
+      "source_id": "nb-m03-damodaran-erp",
+      "title": "Aswath Damodaran：Implied Equity Risk Premium（November 2026）",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPNov26.xlsx",
+      "body": "NYU Stern Aswath Damodaran 2026 年 11 月隐含股权风险溢价（ERP）数据表与求解框架，对应 S&P 500 指数隐含 ERP（约 3.92%）与稳态增长率参数。",
+      "version": "2026-11-28 核对公开数据",
+      "authors": [
+        "Aswath Damodaran"
+      ]
+    },
+    {
+      "source_id": "nb-m03-tsm-q3-26",
+      "title": "Taiwan Semiconductor Manufacturing Company：Q3 2026 Form 6-K 业绩简报",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26presentatione.htm",
+      "body": "TSMC 2026 年第 3 季度 Form 6-K 业绩简报（2026-10-15 提交 SEC）：披露先进制程占比、晶圆产能爬坡、毛利率表现及客户预收货款与长期产能安排。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Taiwan Semiconductor Manufacturing Company Limited"
+      ]
+    },
+    {
+      "source_id": "nb-m03-asml-q3-26",
+      "title": "ASML Holding N.V.：Q3 2026 Form 6-K US GAAP 财务报表",
+      "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/financial_statementsxusx.htm",
+      "body": "ASML 2026 年第 3 季度 Form 6-K 报表（2026-10-14 提交 SEC）：披露 EUV 与 High-NA 光刻系统交付、非流动合同负债（93.0 亿欧元，单季增 57.3 亿欧元）与营运资金对现金流的影响。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "ASML Holding N.V."
+      ]
+    },
+    {
+      "source_id": "nb-m03-intc-q3-26",
+      "title": "Intel Corporation：Q3 2026 Form 10-Q（截至 2026-09-26）",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm",
+      "body": "Intel 2026 年第 3 季度 Form 10-Q（2026-10-30 提交 SEC）：披露美国本土先进制程晶圆厂建设进度、代工分部损益及在地缘冲突情景下作为美国本土替代产能的定位。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Intel Corporation"
+      ]
+    },
+    {
+      "source_id": "nb-m03-amzn-q3-26",
+      "title": "Amazon.com, Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+      "body": "Amazon 2026 年第 3 季度 Form 10-Q（2026-10-30 提交 SEC）：披露 AWS 营业利润率、资本开支与未起租数据中心租赁承诺，用于检验路径森林 A1–A4 假设及对手盘复盘。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Amazon.com, Inc."
+      ]
+    },
+    {
+      "source_id": "nb-i02-googl-q3-26",
+      "title": "Alphabet Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+      "body": "Alphabet 2026 年第 3 季度 Form 10-Q（2026-10-29 提交 SEC）：披露数据中心信用衍生与合资兜底（757 亿美元）、能源设备担保（162 亿美元）与 TPU 回购担保（66 亿美元），v37 去重后非重叠表外兜底总计 985 亿美元。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Alphabet Inc."
+      ]
+    },
+    {
+      "source_id": "nb-i02-meta-q3-26",
+      "title": "Meta Platforms, Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+      "body": "Meta Platforms 2026 年第 3 季度 Form 10-Q（2026-10-22 提交 SEC）：披露 Q3 非 GAAP 资本开支 349.1 亿美元已包含约 9.64 亿美元融资租赁本金支付（对应 GAAP 资本开支 339.42 亿美元），并披露未起租表外租赁承诺 3,557.3 亿美元。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Meta Platforms, Inc."
+      ]
+    },
+    {
+      "source_id": "nb-i02-orcl-q1fy27",
+      "title": "Oracle Corporation：Q1 FY2027 Form 10-Q（截至 2026-08-31）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+      "body": "Oracle 2027 财年第 1 季度 Form 10-Q（2026-09-11 提交 SEC）：披露资本开支大幅扩张、TTM 客户押金净流入（160.0 亿美元）、未起租数据中心租赁承诺（2,880.0 亿美元）与资本开支后融资缺口。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Oracle Corporation"
+      ]
+    },
+    {
+      "source_id": "nb-i02-crwv-q2-26",
+      "title": "CoreWeave, Inc.：Q2 2026 Form 10-Q（截至 2026-06-30）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm",
+      "body": "CoreWeave 2026 年第 2 季度 Form 10-Q（2026-08-12 提交 SEC）：披露单一大客户收入占比已由 2025 年报的 67.0% 降至 Q2 的 36%（客户 B 占 26%、客户 C 占 10%），并披露有追索权与无追索权 12 个月到期债务合计 75.13 亿美元及递延收入 96.92 亿美元。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "CoreWeave, Inc."
+      ]
+    },
+    {
+      "source_id": "nb-i02-nvda-q2fy27",
+      "title": "NVIDIA Corporation：Q2 FY2027 Form 10-Q（截至 2026-07-26）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+      "body": "NVIDIA 2027 财年第 2 季度 Form 10-Q（2026-08-26 提交 SEC）：合并资产负债表将 341.43 亿美元短期可变现债务证券记入 DebtSecuritiesCurrent（叠加 224.43 亿美元现金及等价物后现金及短期投资总额达 565.86 亿美元），并披露 AI 云业务租赁担保（35 亿美元）与额外采购/投资承诺。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "NVIDIA Corporation"
+      ]
+    },
+    {
+      "source_id": "nb-i02-nvda-8k-lease",
+      "title": "NVIDIA Corporation：Form 8-K（2026-08-17 SB Energy / Portsmouth 租赁担保公告）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm",
+      "body": "NVIDIA 2026-08-17 提交的 Form 8-K：披露规模最高 1,050 亿美元的数据中心基础设施租赁兜底担保安排，属资产负债表外存量或有负债。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "NVIDIA Corporation"
+      ]
+    },
+    {
+      "source_id": "nb-i02-avgo-8k-spv",
+      "title": "Broadcom Inc.：Form 8-K（2026-10-27 SPV 机柜残值担保公告）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm",
+      "body": "Broadcom 2026-10-27 提交的 Form 8-K：披露针对机柜融资 SPV 的 72.5% 残值担保（约 430 亿美元），揭示上游芯片卖方通过表外担保承接下游客户融资信用风险。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Broadcom Inc."
+      ]
+    },
+    {
+      "source_id": "nb-i02-cat-q3-26",
+      "title": "Caterpillar Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm",
+      "body": "Caterpillar 2026 年第 3 季度 Form 10-Q（2026-11-04 提交 SEC）：披露发电设备客户预付款达 87.06 亿美元（环比 +19.6%）、Rail 分部由 Power & Energy 重分类至 Resource Industries（9M26 外部收入 24.71 亿美元）及 1.5GW 发动机产能计划重启而非已交付口径。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Caterpillar Inc."
+      ]
+    },
+    {
+      "source_id": "nb-i02-dell-q2fy27",
+      "title": "Dell Technologies Inc.：Q2 FY2027 Form 10-Q（截至 2026-07-31）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm",
+      "body": "Dell Technologies 2027 财年第 2 季度 Form 10-Q（2026-09-08 提交 SEC）：披露 Dell Financial Services（DFS）融资应收款半年增长 43.1% 至 204.3 亿美元，半年形成 −64.04 亿美元（−6,404 M 美元）经营现金流净拖累。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Dell Technologies Inc."
+      ]
+    },
+    {
+      "source_id": "nb-i02-fed-z1",
+      "title": "Federal Reserve Z.1：Nonfinancial Corporate Business Debt Securities Net Issuance（BOGZ1FU104122005Q）",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BOGZ1FU104122005Q&cosd=1990-01-01&coed=2026-11-01",
+      "body": "美联储 Z.1 资金流量表美国非金融企业净债券发行数据（截至 2026-06-30）：用于测算 5 家大型 AI 买家净发债占全美非金融企业净发债的挤出比例（2,259.77 亿 / 3,654.56 亿美元 = 61.83%）。",
+      "version": "2026-11-28 核对 Federal Reserve / FRED",
+      "authors": [
+        "Board of Governors of the Federal Reserve System"
+      ]
+    },
+    {
+      "source_id": "nb-i02-fed-ebp",
+      "title": "Federal Reserve Board：Excess Bond Premium（EBP）",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv",
+      "body": "美联储超额债券溢价（EBP）序列：剔除违约概率预期后的信用利差风险偏好指标，截至 2026-11-28 读数为 −0.3919%（历史第 9.3 百分位），刻画宽松信用环境。",
+      "version": "2026-11-28 核对 Federal Reserve",
+      "authors": [
+        "Board of Governors of the Federal Reserve System"
+      ]
+    },
+    {
+      "source_id": "nb-i02-fred-nfci",
+      "title": "FRED：Chicago Fed National Financial Conditions Index（NFCI）",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI&cosd=1970-01-01&coed=2026-11-01",
+      "body": "芝加哥联储全国金融状况指数（NFCI）：用于监测美国货币市场、债券市场与银行体系综合融资松紧度（信号 C4，读数 −0.459）。",
+      "version": "2026-11-28 核对 FRED",
+      "authors": [
+        "Federal Reserve Bank of Chicago",
+        "Federal Reserve Bank of St. Louis"
+      ]
+    },
+    {
+      "source_id": "nb-i02-fred-baa10y",
+      "title": "FRED：Moody's Seasoned Baa Corporate Bond Yield Relative to Yield on 10-Year Treasury（BAA10Y）",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y&cosd=1990-01-01&coed=2026-10-31",
+      "body": "Moody's Baa 企业债相对 10 年期美债信用利差（BAA10Y）：信号 C1 监测指标，读数 1.538%（历史第 8.8 百分位）。",
+      "version": "2026-11-28 核对 FRED",
+      "authors": [
+        "Moody's",
+        "Federal Reserve Bank of St. Louis"
+      ]
+    },
+    {
+      "source_id": "nb-j03-unh-q3-26",
+      "title": "UnitedHealth Group Incorporated：Q3 2026 Form 10-Q（截至 2026-09-30）",
+      "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm",
+      "body": "UnitedHealth Group 2026 年第 3 季度 Form 10-Q（2026-11-03 提交 SEC）：用于核对 UNH 路径森林 facts.json 与对手盘防火墙中 9 个幽灵 F-* 事实编号的校验拦截。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "UnitedHealth Group Incorporated"
+      ]
+    },
+    {
+      "source_id": "nb-j03-crwv-10k-25",
+      "title": "CoreWeave, Inc.：FY2025 Form 10-K（截至 2025-12-31）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm",
+      "body": "CoreWeave 2025 财年年报（2026-03-02 提交 SEC）：披露年度客户集中度 67.0%，与 2026 年 Q2 Form 10-Q 的 36% 形成年报—季报频率错配除错样本。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "CoreWeave, Inc."
+      ]
+    },
+    {
+      "source_id": "nb-j03-cat-q2-26",
+      "title": "Caterpillar Inc.：Q2 2026 Form 10-Q（截至 2026-06-30）",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000046/cat-20260630.htm",
+      "body": "Caterpillar 2026 年第 2 季度 Form 10-Q（2026-08-05 提交 SEC）：配合 Q3 Form 10-Q 核对 Rail 分部重分类与产能重启时态表述，验证对手盘“剥离”误读与裁判修正。",
+      "version": "2026-11-28 核对 SEC EDGAR",
+      "authors": [
+        "Caterpillar Inc."
       ]
     }
   ],

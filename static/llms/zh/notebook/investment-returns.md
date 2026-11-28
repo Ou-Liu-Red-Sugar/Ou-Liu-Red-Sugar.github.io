@@ -1,22 +1,20 @@
 # Agent 时代的基本面投资
 
-从一则订单公告出发，看清业务、现金与每股所得、事件计价和 Agent 辅助研究，再回到资金安排与学习路线。
+从一则订单的垫资低谷与市场计价出发，立起单路径生存底线、风险收益守恒与宽漏斗高拒绝率的拐点定价；明确 Agent 在路径森林中的两大研究目标、非价格防火墙与两层组合保护边界，并以无偏见视角对照八类主流投资流派的机理、禀赋与有舍有得，展开全书 80 篇路线。
 
 网页 / HTML: [Agent 时代的基本面投资](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)
 
-语言 / Language: zh · 更新 / Revised: 2026-11-27
+语言 / Language: zh · 更新 / Revised: 2026-11-28
 
 ## 从一则订单公告读起 {#nb-a01-order}
 
-2023 年 11 月，GE Vernova（GEV）宣布取得德国能源公司 EnBW（EBK，德国）的两项燃气发电设备订单。两个项目都要替换燃煤机组，同时供电和供热；GEV 与工程合作方一起提供燃气轮机、配套发电机等设备，以及工程建设和此后十年的维护服务。[^gev-order]，[^enbw-share]
+2023 年 11 月，GE Vernova（GEV）宣布取得德国能源公司 EnBW（EBK，德国）的两项燃气发电设备订单，涵盖燃气轮机、发电机、工程建设与此后十年的维护服务。[^gev-order]，[^enbw-share] 一笔真实资本投入面对的问题远不止“这是不是利好”：交付前要先垫多少现金、眼前的股价已经反映了几分预期，以及一旦经营或市场在回款之前走偏，自己的账户能否扛过这条唯一的现实路径而不被迫出局。
 
-假如我们正在考虑买入 GEV 的股票，这条消息意味着什么？公告写清了设备和服务的范围，持股人更关心的几件事却还没着落：这笔生意要先垫多少钱，什么时候变成利润，最后又有多少落到每一股上；市场在公告前又是不是早就料到了，眼前的股价里已经反映了多少。基本面研究要做的，就是把一条消息放回企业的经营里去看，再拿来和眼前的价格比较。[^stocks]
-
-顺着这笔订单往深处追，就能串起基本面研究最常面对的几个问题：业务怎样运转、利润和现金怎样落到每股、消息怎样进入价格，以及 Agent 能怎样帮我们把研究持续做下去。看清这些以后，再回到自己的资金安排，浏览股票以外的常见工具，并看看整套笔记接下来的路线。
+本篇沿这笔订单立起整套笔记的共同出发点：先由业务运转、现金低谷与预期计价明确三条底层约束——单路径生存底线、风险收益守恒与宽漏斗高拒绝率的拐点定价；再把 Agent 接入 `investing-forest` 路径森林研究，划清它与组合层两层保护的职责边界；随后不带偏见地对照八类主流投资流派的机理与禀赋，说明这套独立资金路径如何有舍有得，最后浏览十三类常见资产与全书 80 篇路线。
 
 ## 企业与业务 {#nb-a01-business}
 
-买入股票，就等于持有了企业的一部分股份。一家公司常常同时经营多项业务，各项业务的客户、竞争者和资金需要各不相同，研究时一般可以先拆出一项业务，弄清它为谁提供什么、怎样收费，再放回公司整体来看。把 GEV 燃气发电设备业务中的几方排开，上下游的联系就很清楚：
+买入股票，就等于持有一家企业的一部分股权，分享它的经营剩余也承担经营波动。[^stocks] 多元化公司往往同时经营多项业务，分析时通常先拆出一条主线业务，顺着采购、交付与收费排开上下游关系，再放回公司整体核算：
 
 GEV 燃气发电设备业务的上下游
 
@@ -47,15 +45,11 @@ GEV 向电厂项目与运营商提供设备和服务；客户依约下单并付�
 
 **订单与付款沿相应交易关系反向发生；图中省去工程合作方与电力交易环节。**
 
-图里只画出最直接的买卖双方，省去了工程合作方和中间的电力交易环节：客户向 GEV 采购设备和服务，GEV 也要向上游供应商采购材料和零部件，订单和付款各沿对应的交易反向流回。[^gev-suppliers]
-
-GEV 的设备需求最终来自客户的建设计划。一般而言，电厂采购新机组，要么为了新增供电能力，要么为了替换老旧机组，EBK 这两个项目就属于后者；客户的建设进度、资金安排和技术要求，又决定了采购哪些设备、何时交货。判断这项业务的前景时，顺着往客户一侧看，就得弄清他们在建什么、为什么建，以及项目能否按计划落地。
-
-设备投入使用以后，GEV 还会继续提供服务。EBK 订单就包含十年的维护和服务；已经装好的设备需要长期保养、检修和更换零部件，能持续带来服务收入。新设备销售跟着客户的建设周期起落，服务收入则取决于已装机设备的数量和运行时间，两块的稳定程度明显不同。[^gev-order]，[^gev-annual]
+GEV 的设备需求跟着电厂建设计划起落，EBK 这两套机组就用于替代老旧燃煤设施；配套的十年运维服务则依附已装机数量与运行时长，现金流稳定性与新机交付明显不同。[^gev-suppliers]，[^gev-order]，[^gev-annual] 同时，上下游往来还会把账期、信用与资本开支周期传导给彼此——买方的预付款或扩产承诺直接左右卖方的现金与盈利弹性，这条跨公司传导链会在第二幕[《上下游分工与利润分配》](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)展开。
 
 ## 收入、现金与每股所得 {#nb-a01-money}
 
-拿到订单以后，GEV 要组织采购、制造和交付，并按合同履约进度确认收入，把相应金额记入财务报表。不过，客户付款、向上游付款与报表上确认收入，常常并不落在同一时间。[^gev-annual]下面用一笔假设的订单，比较两种收款安排下的资金走向：
+签下合同以后，企业按履约进度确认收入，但客户付款、向供应商付款与会计利润很少落在同一天。[^gev-annual] 下面用一笔简化订单，对照两种收款条款下的资金低谷：
 
 一笔订单的利润与现金（示意）
 
@@ -89,9 +83,9 @@ GEV 的设备需求最终来自客户的建设计划。一般而言，电厂采�
 
 **合同额 100、成本 80 和各期付款都是假设数字，不代表 GEV 的实际合同条款。虚线标出交付并确认收入的月份。**
 
-两种安排下，利润表都在交付时记下同样的收入和利润，订单带来的现金却走出了不同的路径。客户分期预付时，GEV 最多只需先垫入 30；等到交付后再收款，GEV 就得先垫入 80，而且一垫就是一年左右。看一项业务时，既要看收入减成本能赚多少，也要沿着收付款节奏，算清要先垫多少资金、占用多久。
+利润表在交付时记下同样的 20 利润，现金路径却截然不同：交付后收款迫使企业连续十多个月先垫出 80 的资金缺口。投资账户同样运行在**单条不可重来的时间路径**上，平均回报再诱人，只要中间一次现金断裂或杠杆追保迫使人在低谷出局，后续复利便无从谈起（形式上，算术期望 \(\mathbb{E}[R] > 0\) 并不自动保证单路径安全；在存在杠杆、集中敞口或刚性短期用款约束时，单期深亏通过几何复利衰减会直接摧毁持有能力）。反赌徒的生存底线要求先排除不可逆归零与被迫强平，再谈进攻回报；资金期限与持有能力的具体界线见[《投资期限与现金需要》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/)与[《亏损、波动与持有能力》](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)。
 
-这项业务最终能给股东留下多少，还要放回公司整体来看。其他业务是赚是亏、公司总部花掉多少共同费用、交了多少税，都会影响整体盈利；最后留下的钱，一部分拿去还债和再投资，一部分通过分红、回购分给股东。把这笔账合在一起，再按股份总数摊到每一股上，得到的才是每股所得，也才好拿来和买入价格比较：[^stocks]
+单项业务的盈余还要经过全公司共同费用、偿债支出与资本配置决定，才按股数摊到每一股上：
 
 从一项业务到每股所得
 
@@ -113,9 +107,7 @@ GEV 的设备需求最终来自客户的建设计划。一般而言，电厂采�
 
 ## 事件、预期与市场计价 {#nb-a01-events}
 
-回到开头的问题：一笔新订单会让 GEV 的股票更值钱吗？先得看它怎样改变经营——这笔订单反映的是客户需求扩大，还是偶发采购？GEV 能否用现有产能交付，还是要追加资本投入？上游供货、人工和服务成本会不会跟着抬高？订单金额只代表交易规模，最终能留下多少利润、占用多少资金，都要放回这些经营条件里判断。
-
-即使订单确实改善了经营，股价也未必跟着上涨，因为还要看市场原本的预期。投资者按对未来的判断出价，消息公布之前，一部分预期常常已经写进股价里了。如果市场早就料到这笔订单，公告落地往往只是兑现预期；反过来，当订单透露出需求、定价或交付条件上的新变化，买卖双方才有理由重新调整出价。财报季也是同样道理：公司交出好业绩时，市场还会把它跟此前的预期，以及公司对未来的展望放在一起对照。[^earnings]
+回到开头的订单：哪怕它确实改善了经营，股价也未必在公告当天上涨。买方按未来前景出价，市场早就料到的部分往往在公告前就已经计入价格；只有当新条款改变需求持续度、定价权或资本消耗时，市场才需要重新定价，财报季的盈余意外同样如此。[^earnings]
 
 订单公告前后的股价（示意）
 
@@ -123,30 +115,52 @@ GEV 的设备需求最终来自客户的建设计划。一般而言，电厂采�
 
 **示意图，不对应某家公司的实际股价。公告以后的价格还会受到同期其他消息的影响。**
 
-做研究时，我们往往一边核对已经落地的经营结果，一边借新材料修正对需求、竞争、盈利和资金周转的判断，再拿这个判断去权衡眼前的价格——买进去可能赚多少、又可能亏多少。随着新的财报和行业消息不断出现，这份判断也要持续更新。
+这也引出第二条约束——**风险收益守恒**。风险不会凭空消失，它只会在对手盘之间转移，或在不同风险形态之间切换：卖方拿到客户预付定金压低了垫资风险，买方就得承担预付锁定与需求回落风险；投资者用多空对冲或深度虚值期权压住股市回撤，就得相应付出融资利息、对冲偏度或常态保费磨损。既然公开共识已经按常态风险给出常态回报率，主动研究就没有理由到处出手，而应走**宽漏斗、高拒绝率**路线：淘汰掉赔率平庸的多数标的，只在非共识基本面出现拐点，且预期超额补偿足以同时覆盖底层风险、保护成本与交易税费摩擦时才配置仓位（参见主线第四幕关于资本取舍与过关门槛的推进安排，详见[组合资本取舍](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-M)；关于不同回报口径的严格计算基础见[^returns]）。
+
+主线框架：三条底层哲学与两层组合保护
+
+主线三条底层哲学：一、反赌徒生存底线：资本只在单一时间路径运行，先排除不可逆归零与低谷强平，再追求期望回报；二、风险收益守恒：风险不会凭空消失，只在对手盘之间转移或换形，进攻预期补偿必须覆盖风险、保护成本与交易摩擦；三、宽漏斗高拒绝拐点定价：多数已计价标的赔率不足以覆盖全成本，靠 Agent 跨公司研读淘汰绝大多数机会，只在非共识拐点出手。
+
+两层组合保护分工：第一层常态零保费结构防御，包含 niches/ 生态位上限限制共同驱动变量隐性超配、以 SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等短期国库券赚正票息保留干火药，以及核对资产负债表缓冲避开借新还旧脆性结构；第二层预警态战术对冲，当 Market Graph 跨表勾稽张力走阔且预期拥挤时进入警戒，按隐含波动率（IV）与路径森林价值锚点选用 Put Spread、Collar、海鸥结构或股指期货空头，并在张力收敛或价格回落至安全价值锚点时撤防平仓以防全年虚值期权失血。
+
+**点击切换底层哲学与两层保护视角。investing-forest 负责前段研究、生态位与市场图张力读数，不直接授权交易或仓位；组合上限与战术对冲属于本笔记第四幕配置框架。**
 
 ## Agent 辅助的持续研究 {#nb-a01-agents}
 
-要把这套判断持续做下去，就得不断获取和核对材料。线索分散在公司披露、客户项目进展、供应商资料和竞争对手信息里，顺着业务关系查下去，又常常冒出新的问题。Agent 很适合承担这部分工作：围绕具体问题检索、交叉对照并持续更新材料，同时把出处和当时的判断留档。
+支撑高拒绝率研究，Agent 围绕 `investing-forest`（`methods/forest.md`）两项核心目标做一手研读与结构化推理：**读清楚业务现在在哪里**，以及**市场现在押在哪条路径上**。前者锚定近期事实、在手合同、量价成本联动、管理层兑现记录与跨公司三表链条（[《路径森林与 Market Graph 2.0：开放实验框架》](https://ou-liu-red-sugar.github.io/zh/notebook/market-graph-three-statements/)、[《上下游分工与利润分配》](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)）；后者推演未来 1–3 年路径与价值区间，反读现价正押注哪一条。
 
-仍拿 GEV 这笔订单来说，我们可以请 Agent 去查 EBK 的建设计划，弄清采购用途和工期；再核对上游供货与产能情况，看清按期交付需要满足哪些条件；同时对照其他设备供应商的产品与服务，评估客户还有哪些备选。材料汇总回来以后，判断仍要由我们结合业务来做：客户的项目进度能否撑起原先估计的需求，供货与产能又会怎样左右交付节奏和成本。
+这套推演守住两道边界。第一，路径按实际经营瓶颈长出，不预设 `Bull/Base/Bear/Tail` 四桶情景，且**股票价格绝不进入路径权重**——价格只用来读出市场押注、计算前瞻回报、设定再融资条款以及检验对手盘分歧，路径权重只能依据非价格的经营与信用证据分配。第二，**不做股价回测**，检验只在当下研究完成后等待事实揭晓，用事后实现的基本面价值而非短期股价去复核当初的区间判断是否站得住（记账细节上，各条路径权重并非主观概率，存活路径权重之和加上显式保留给未知情形的余量 `residual` 恒等于 1；日期截断、来源哈希、算术恒等式与防火墙规则交由确定性工具核对，而研究输出本身只给出条件估值，不直接授权交易或仓位，详见[《事实、判断与“价格不进权重”》](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)、[《对手盘分析、四分法防火墙与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)与[《对手盘复盘、数据除错与前向迭代》](https://ou-liu-red-sugar.github.io/zh/notebook/post-mortem-firewall-debugging/)）。
 
-整理材料时，还要把三类信息分开：已经发生的事实、公司给出的预期，以及研究里自己设定的假设，并核对不同来源能否相互印证。等到新的财报或项目进展公布，回头对照当初留下的依据，就能看清哪些认识得到了验证、哪些需要修正，也能顺势定出下一步要查的问题：
+Agent 时代的研究与保护闭环
 
-Agent 参与的研究循环
+1. Agent + 宽漏斗 **锚定业务现状** 事实、在手合同、管理层兑现与跨公司链条
+2. Agent（非价格） **推演 1–3 年路径** 实际路径与权重加余量等于 1，不预设四桶
+3. 工具 + 现价反读 **识别市场押注** price 只进回报、融资条款与对手盘归因
+4. 组合两层保护 **过门槛再出手** 补偿覆盖全成本，配生态位上限与预警对冲
 
-1. 我们 **提出经营问题** 例如客户的项目安排是否支持设备需求
-2. Agent **查找与对照材料** 公司披露、客户项目、供应商与竞争者
-3. 一起 **区分依据** 已发生的事实、公司的预期、研究假设
-4. Agent **保留来源与判断** 记下当时的依据和结论
+新事实到来或跨表张力触发：先重估基本面路径与现价落点，再调整保护层与仓位
 
-新的财报或项目消息出现：对照原先依据，调整判断，提出下一步问题
+按风险收益守恒，常态防线设在零保费结构上才能避开全年滚动买入虚值看跌期权的持续权利金磨损，同时借 SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等短期国债保有正票息与逆势补仓机动性；只有当跨表勾稽张力与市场拥挤度同步走高时，才在限定窗口把深亏风险转移给期权或期货对手盘，张力收敛即撤防。[^bil]，[^aqr-puts]，[^universa-2020] 在权责分工上，`investing-forest` 只负责交出路径区间、生态位变量与张力读数，不直接授权交易或仓位；干火药比例、生态位硬上限及按隐含波动率（IV）切换的对冲执行均归属本笔记第四幕组合框架（具体分别在[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)、[《组合共同暴露、生态位共因与两层防线》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)、[《信用与尾部风险对冲》](https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/)与[期权专题](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-G)展开）。
 
-## 投资目标与资金安排 {#nb-a01-goals}
+## 投资目标、流派版图与资金匹配 {#nb-a01-goals}
 
-把研究落到自己的资金上，先要想清楚这笔钱准备用来做什么、什么时候动用。想靠投资补充日常开支，就会更在意现金何时到账；为多年后的支出攒钱，则更看重长期的财富增长。几个月后要交的学费和十年后才用的养老钱，适合的安排并不相同，[《投资期限与现金需要》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/)会专门展开。
+把方法落进个人账户，先要看清资金何时动用与承受底线。几年内要用到的刚性支出与可放十年以上的闲钱，容错空间截然不同，具体分层见[《投资期限与现金需要》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/)。
 
-资金体量、愿意投入的时间和手头的工具，同样会影响方法的取舍。资金量较大时，要考虑市场能否承接、会不会把成交价买高或卖低；打算频繁交易，就得留出足够的盯盘与研究时间。常见方法各有侧重：短线交易捕捉短期买卖机会，量化投资靠数据和规则驱动判断与执行，价值投资看重企业价值与买入价格之间的差距，实际操作中也可以结合。这套笔记以股票基本面研究为主线，走的正是前面 GEV 例子里的路径。
+各流派之所以能在竞争市场里长期存续，是因为它们用真实的收益机理匹配了特定从业者的资金体量、负债与赎回约束、交易基础设施以及心性禀赋。下面先把市场里的主要流派与本笔记路径放在同一坐标系里对照：
+
+主要投资流派的机理、禀赋与边界对照
+
+第一组对比交易、统计与中性平台流派：一、短线与流动性交易靠买卖价差、订单流失衡与事件窗口回归获利，适配低延迟与低摩擦中小活跃资金，受限于容量天花板与应税换手成本；二、统计与量化投资如 Jim Simons 借数千标的微弱可重复统计规律与大数定律复利，需要干净数据库与严格去过拟合纪律，边界在于因子拥挤与同业去杠杆踩踏如 2007 年 8 月事件；三、市场中性多策略平台如 Millennium 与 Citadel 通过净敞口对冲剔除大盘与行业暴露后，依托中央净额清算叠加总杠杆，适配大型多团队机构风控体系，边界在于多层费用与硬性止损导致的平仓踩踏及无法持有 1 至 3 年慢变量拐点。
+
+第二组对比三类基本面经典范式：一、深度价值与清算安全边际如 Benjamin Graham 与 Seth Klarman 以显著低于可验证有形资产或清偿底线的折价买入，靠机构强制抛售定价错误获利，需无赎回压力资金与破产条款功底，边界在于繁荣期标的稀缺与价值陷阱；二、护城河长期复利如 Warren Buffett 与 Charlie Munger 寻找高投入资本回报率（ROIC）与强定价权生意长期持有，靠企业税后留存并推迟投资者层面资本利得税实现达成长期复利，依托永续资本或保险浮存金，边界在于高估值消化期与技术监管拐点；三、供给侧资本周期如 Marathon Asset Management 与 Edward Chancellor 追踪产能建设滞后与出清后的定价权抬升，适配多年期逆向资金与全产业链跟踪，边界在于过早看对的等待煎熬与需求永久萎缩行业。
+
+第三组对比宏观配置与本笔记定位：一、多资产风险平价如 Ray Dalio 按增长与通胀四象限分配等风险预算并用温和债券杠杆平衡回撤，化解传统 60/40 组合波动九成由股票主导的失衡，边界在于股债相关性翻正与加息融资成本抬升如 2022 年；二、宏观集中赔率如 Stanley Druckenmiller 结合跨资产视角与基本面拐点重仓高赔率标的并快速认错止损，边界在于依赖极高流动性和严格纠错纪律；三、本笔记 Agent 时代独立资金路径匹配无千亿美元体量拖累、无高频或机构场外衍生品（OTC）台且需守单路径生存的独立或家族资金，用 Agent 降维研读成本聚焦 1 至 3 年拐点并配两层保护，明确放弃日内微结构价差与数千标的统计平滑、多团队低净敞口加总杠杆换取的平滑月度曲线、不计估值的永久持有与资本利得税递延、逐笔硬资产清算兜底，以及滞胀期多资产自动均衡。
+
+**点击切换三组流派视角。每个流派都以特定机理匹配特定资本禀赋与约束，差异在于有舍有得。**
+
+每一种长期存续的流派，都是把特定资本禀赋发挥到极致的生态解：资金体量、赎回期限、通道与融资成本一旦改变，占优方法随之切换（例如高频统计与量化因子在低摩擦下依大数定律复利，但受制于同业去杠杆踩踏与样本内过拟合，如 2007 年 8 月事件，见[《报价、订单与实际成交》](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/)、[《指标与趋势交易》](https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/)、[《股票多空与市场中性》](https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/)与[量化检验专题](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-B)；而风险平价以温和债券杠杆平抑 60/40 波动时，也会在股债相关性翻正与急加息周期如 2022 年遭遇双杀，见[《风险平价与全天候配置》](https://ou-liu-red-sugar.github.io/zh/notebook/risk-parity-all-weather/)与[《全球宏观与跨资产配置》](https://ou-liu-red-sugar.github.io/zh/notebook/global-macro-cross-asset/)）。[^quant-2007]，[^bailey-1]，[^bridgewater-aw]，[^aqr-2012] 同一冲击在不同账户里也会带来相反结果：季度硬止损逼迫多策略平台砍掉慢变量仓位，却为无赎回约束的长期资本砸出折价窗口；同样看基本面，靠低换手递延资本利得税实现复利，依赖永续资本、低成本浮存金与稳固护城河，而靠清算折价或产能出清获利，则要忍受多年估值消化期或低迷期煎熬（具体来说，深度价值依清偿顺位与抵押品兜底，见[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)与[债务线索](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-E)；长期复利借助企业税后留存并推迟投资者层面资本利得税实现，见[《复利、通胀与机会成本》](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/)与[《保险业：浮存金、综合成本率与准备金》](https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/)；供给侧资本周期跟踪建厂交期与行业出清时滞，见[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)）。[^buffett-1989]，[^munger-1994]
+
+本笔记主线贴合 Agent 时代独立或家族资金的现实禀赋：既无千亿美元容量拖累与季度赎回压力，也无高频或机构场外衍生品台，遂借 Agent 压低研读成本，聚焦 1–3 年拐点并吸收 Stanley Druckenmiller 的赔率与快认错纪律。[^druck-wizards]，[^druck-losttree] 这种定位有舍有得：追求单路径生存下的基本面胜率，主动放弃日内价差与多团队总杠杆平滑月度曲线、不计估值轮动的永久持有与资本利得税递延、逐笔硬资产清算兜底，以及滞胀期多资产自动均衡（即主动让渡短线／量化／市场中性平台的统计广度与低波动 Sharpe 曲线、Buffett 与 Munger 永续持仓下的递延税负优势、Graham 与 Klarman 逐笔清算安全垫，以及 Dalio 风险平价的宏观四象限自动平抑）。
 
 ## 主要资产与投资工具 {#nb-a01-assets}
 
@@ -394,30 +408,40 @@ REITs（房地产投资信托）提供参与经营性房地产或房地产融资
 
 ## 这套笔记的路线 {#nb-a01-path}
 
-顺着 GEV 的例子往外推，整套笔记的顺序也就清楚了：看懂订单，要了解客户为什么采购、企业怎样满足这些需要；分清收入、利润和现金，要学习它们怎样进入财务报表；判断当前股价值不值得买，还要学会比较可能的回报与损失。整套笔记按下面的主线展开：
+顺着 GEV 的业务拆解、三支柱约束与多流派比较，整套笔记按主线五幕（按学习计划细分为七卷）与十组按需专题展开：
 
 这套笔记的主线
 
-共 71 篇，主线 37 篇
+共 80 篇，主线 37 篇
 
 1. 10 篇 **认识股票、市场与组合** 本篇所在的起点
 2. 15 篇 **生意与财报双螺旋** 收入现金、产业壁垒与资本配置
-3. 6 篇 **路径、估值与投资判断** 价格不进权重、折现估值与反证
-4. 3 篇 **回到组合与资本取舍** 共同暴露、仓位替换与再平衡
-5. 3 篇 **Agent 研究实验模块** 判断与记账分工、前向迭代
+3. 6 篇 **路径、估值与投资判断** 非价格权重、Minsky 姿态与对手盘
+4. 3 篇 **回到组合与两层保护** 生态位上限、干火药与预警对冲
+5. 3 篇 **Agent 研究实验模块** Market Graph 2.0、记账与复盘
 
-**按需专题 34 篇** 机构组合与对冲范式 金融条件与替代资产 基金跟踪与业绩比较 趋势规则与量化检验 保证金、对冲与股票合约 实物资产与期货 期权价格与策略 永续机制与持有结果 预测市场与经营判断
+**按需专题 43 篇** 行业研究与商业模式深潜 机构组合与对冲范式 金融条件与替代资产 基金跟踪与业绩比较 趋势规则与量化检验 保证金、对冲与股票合约 实物资产与期货 期权价格与策略 永续机制与持有结果 预测市场与经营判断
 
 **主线按顺序读；按需专题在实际用到时再读。完整篇目见[阅读路线](https://ou-liu-red-sugar.github.io/zh/notebook/reading-route/)。**
 
-进入企业分析之前，基础部分先弄清我们买到的是什么、持有时会遇到什么：一股代表公司的哪一部分，股份怎样发行和流通，公司又怎样通过分红、回购与增发改变每股所得；接着认识指数与基金、报价与成交，再看回报如何随时间累积、资金何时动用、亏损和波动怎样考验持有能力，最后把多笔持仓放进同一个组合。保证金、对冲以及期权、期货等合约工具收在按需专题里，用到时再翻。下一篇[《股票、公司与股价》](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/)从买入一股股票讲起，看持有人究竟拥有什么，股价和市值又怎样连回公司经营。
+第一幕基础十篇从股份权利、交易成交、期限与持有能力一直搭到跨资产组合底座；第二幕与第三幕随后打通生意、三张报表与路径估值；第四幕把生态位上限、短债干火药与预警对冲合回账户；第五幕落入可核查的 Agent 实验记录。十组按需专题收在主线之外，随具体问题取用。下一篇[《股票、公司与股价》](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/)从买入一股股票开始，拆解每股所有权与市值如何连回公司经营。
 
 [^stocks]: [FINRA：Stocks](https://www.finra.org/investors/investing/investment-products/stocks)。
 [^gev-order]: [GE Vernova：2023年 EnBW 发电项目订单公告](https://www.gevernova.com/news/press-releases/ge-vernova-secures-two-h-class-combined-cycle-equipment-orders-hydrogen-capability)。
 [^gev-suppliers]: [GE Vernova：Gas Power Suppliers](https://www.gevernova.com/gas-power/about/suppliers)。
 [^gev-annual]: [GE Vernova：2025年报](https://www.gevernova.com/sites/default/files/gevernova_2025_annual_report.pdf#page=56)，Note 2，报告内页44–45（PDF 第56–57页）：设备与服务的收入确认、开票及收款安排。
 [^earnings]: [FINRA：What Is Earnings Season?](https://syndication.finra.org/content/what-earnings-season)，“How Does Earnings Season Impact Stocks?”。
+[^bil]: State Street Global Advisors，[SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）摘要招募说明书](https://www.sec.gov/Archives/edgar/data/1064642/000119312525256752/d50862d497k.htm)，2025-10-31，跟踪 1 至 3 个月美国短期国库券指数。
+[^aqr-puts]: Roni Israelov（AQR Capital Management），[Pathetic Protection: The Elusive Benefits of Protective Puts](https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts)，The Journal of Alternative Investments，2018，实证检验保护性 Put 的波动率风险溢价与路径依赖局限。
+[^universa-2020]: Mark Spitznagel（Universa Investments），[2020 年 8 月公开访谈记录](https://www.cnbc.com/2020/08/17/universas-mark-spitznagel-on-the-hedge-funds-4000percent-return.html)，关于尾部期权预算与崩盘抄底现金的公开说明。
+[^quant-2007]: Amir E. Khandani & Andrew W. Lo，[What Happened to the Quants in August 2007?](https://econpapers.repec.org/article/eeefinmar/v_3a14_3ay_3a2011_3ai_3a1_3ap_3a1-46.htm)，Journal of Financial Markets，2011，记录多因子量化策略因同业去杠杆引发流动性踩踏的实证过程。
+[^bailey-1]: David H. Bailey、Jonathan M. Borwein、Marcos López de Prado & Qiji Jim Zhu，[Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance](https://scholarworks.wmich.edu/math_pubs/40/)，Notices of the AMS，2014，论证高频与量化策略样本内回测过拟合的统计陷阱。
+[^buffett-1989]: Warren Buffett，[Berkshire Hathaway 1989 年股东信](https://www.berkshirehathaway.com/letters/1989.html)，阐述长期企业所有权、保险浮存金与经济护城河复利逻辑。
+[^munger-1994]: Charlie Munger，[A Lesson on Elementary, Worldly Wisdom As It Relates To Investment Management & Business](https://www.rbcbluebay.com/globalassets/documents/whats-a-share-price-worth.pdf)，1994，阐述企业高资本回报率长期复利与多学科模型边界。
+[^bridgewater-aw]: Bridgewater Associates，[The All Weather Story](https://www.bridgewater.com/resources/all-weather-story.pdf)，2012，阐述增长与通胀四象限的跨资产风险平衡原理。
+[^aqr-2012]: Clifford S. Asness、Andrea Frazzini & Lasse Heje Pedersen，[Leverage Aversion and Risk Parity](https://www.aqr.com/-/media/AQR/Documents/Insights/Journal-Article/Leverage-Aversion-and-Risk-Parity.pdf)，Financial Analysts Journal，2012，检验风险平价依赖温和债券杠杆平衡组合波动的理论机制与融资边界。
+[^druck-wizards]: Jack D. Schwager，[《The New Market Wizards》— Stanley Druckenmiller 访谈（1992）](https://chian.io/projects/stanley-druckenmiller/sources/new-market-wizards-1992)，阐述决定长期回报的是看对赚多少与看错亏多少及迅速认错纪律。
+[^druck-losttree]: Stanley Druckenmiller，[Lost Tree Club 演讲与问答（2015 年 1 月）](https://www.danielscrivner.com/stanley-druckenmiller-rare-lost-tree-club-lecture/)，关于集中赔率、流动性与宏观拐点识别的公开记录。
 [^asset-overview]: 现金与存款：[FINRA—Bank Products](https://www.finra.org/investors/investing/investment-products/bank-products)；债券：[FINRA—Bonds](https://www.finra.org/investors/investing/investment-products/bonds)，尤其是 Total Return 与 Zero-Coupon Bond 词条；股权：[FINRA—Stocks](https://www.finra.org/investors/investing/investment-products/stocks)；房地产：[ASIC Moneysmart—Buying an investment property](https://moneysmart.gov.au/property-investment/buying-an-investment-property)；商品：[FINRA—Futures and Commodities](https://www.finra.org/investors/investing/investment-products/futures-and-commodities)；黄金：[World Gold Council—Gold Demand Sectors](https://www.gold.org/about-gold/gold-demand/by-sector)、[The challenge](https://www.gold.org/goldhub/research/golds-long-term-expected-returns/the-challenge) 开篇关于实物黄金现金流的说明，以及 [FINRA/CFTC 实物贵金属说明](https://syndication.finra.org/content/investor-bulletin-10-things-ask-buying-physical-gold-silver-or-other-metals)第5–8项；数字资产：[FINRA—Crypto Assets](https://www.finra.org/investors/investing/investment-products/crypto-assets)、[Ethereum.org—Staking](https://ethereum.org/staking/) 中的“What is staking?”及 [Investor.gov—Crypto Asset Interest-bearing Accounts](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/investor-bulletin-crypto-asset-interest-bearing-accounts)；外币：[Investor.gov—International Investing](https://www.investor.gov/introduction-investing/investing-basics/investment-products/international-investing) 中的汇率变化说明；基金与 ETF：[FINRA—Exchange-Traded Funds and Products](https://www.finra.org/investors/investing/investment-products/exchange-traded-funds-and-products)；REITs：[Investor.gov—Real Estate Investment Trusts](https://www.investor.gov/introduction-investing/investing-basics/investment-products/real-estate-investment-trusts-reits)；期权：[FINRA—Options](https://www.finra.org/investors/investing/investment-products/options)；期货：[CFTC—Basics of Futures Trading](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/FuturesMarketBasics/index.htm) 及 [CME—Margin: Know What's Needed](https://www.cmegroup.com/education/courses/introduction-to-futures/margin-know-what-is-needed)；永续合约：[Coinbase—Understand perpetuals trading](https://www.coinbase.com/advanced-perpetuals) 及 [Funding rates](https://help.coinbase.com/en/coinbase/derivatives/funding-rate)；预测市场：[CFTC—Understanding Prediction Markets and Event Contracts](https://www.cftc.gov/LearnandProtect/PredictionMarkets)。
 [^returns]: [FINRA：Return and Rate of Return](https://syndication.finra.org/content/key-concepts-return-and-rate-return)。
-
 [^enbw-share]: [EnBW：Share](https://www.enbw.com/investors/share/)，Key figures of the EnBW share，德国市场代码 EBK。
