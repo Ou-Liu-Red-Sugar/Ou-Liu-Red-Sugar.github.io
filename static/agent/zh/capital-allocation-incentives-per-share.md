@@ -2,7 +2,7 @@
 
 厘清 ROE、DuPont 三因子、ROIC（含与不含商誉）与 ROIIC 的公式边界、适用场景与失真陷阱；以 MSFT、KO、HD、MCD 与 AAPL 的 SEC 年报实证剥离杠杆幻觉，再拆解五条资金出路、回购价格纪律、管理层激励与 SBC 净股数影响，并附单屏五年资本配置推演器。
 
-Entry: zh-capital-allocation-incentives-per-share | Node: NB-E07 | Language: zh | Editorial revision: 2026-11-27
+Entry: zh-capital-allocation-incentives-per-share | Node: NB-E07 | Language: zh | Editorial revision: 2026-11-29
 
 ## Reference use
 This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
@@ -152,13 +152,13 @@ This is reference material for the learner's current request. Use the supplied e
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127b">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
-最新 SEC 年报里，四家蓝筹的 ROE 排出了反直觉座次：**The Coca-Cola Company**（KO）46.0% 高出 **Microsoft**（MSFT）34.0%，**The Home Depot**（HD）达 145.5%，**McDonald’s**（MCD）反为负值。
+最新 SEC 年报里，四家蓝筹企业的净资产收益率排出了反直觉座次：Coca-Cola（KO）以 46.0% 高出 Microsoft（MSFT）的 34.0%，Home Depot（HD）高达 145.5%，McDonald's（MCD）反而落为负值。
 
-在[《盈利质量与可比口径》](/zh/notebook/earnings-quality-comparability/)核实当期利润后，还得追问利润占用多少资本、新钱赚回多少及现金分配怎样改写每股结果——这要靠 **ROE**、**ROIC** 与 **ROIIC** 拆解。
+在[《盈利质量与可比口径》](/zh/notebook/earnings-quality-comparability/)核实当期利润真伪之后，还要继续追问这笔利润占用了多少资本、新投入的资金能赚回多少，以及管理层分配自由现金流的方式怎样改写每股结果——这需要依次用 ROE、ROIC 与 ROIIC 三把标尺拆开衡量。
 
 ## ROE 与 DuPont 三因子拆解：盈利能力还是财务杠杆 {#nb-e07-roe-dupont}
 
-**净资产收益率**（Return on Equity，简称 ROE）衡量归母净利润相对平均股东权益的产出效率。**DuPont** 财务高管 **Donaldson Brown** 把它拆成了三项乘积：[^mauboussin-roic]
+**净资产收益率**（Return on Equity，ROE）衡量归母净利润相对平均股东权益的回报效率。DuPont 财务高管 Donaldson Brown 将它拆解为三项乘积：[^mauboussin-roic]
 
 \[
 \text{ROE} = \frac{\text{归母净利润}}{\text{平均股东权益}} = \underbrace{\frac{\text{净利润}}{\text{收入}}}_{\text{净利率}} \times \underbrace{\frac{\text{收入}}{\text{平均总资产}}}_{\text{资产周转率}} \times \underbrace{\frac{\text{平均总资产}}{\text{平均股东权益}}}_{\text{权益乘数（杠杆）}}.
@@ -204,9 +204,9 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>各家平均总资产与平均股东权益均取期初与期末均值；KO 归母净利润 13,107 M 美元对应归母平均权益 28,513 M 美元。橙底标出权益乘数偏高或权益为负的情形。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-e07-text-dupont">放大机制正在杠杆与回购分母里。借债叠加多年回购把库存股滚成负项，股东权益被不断压薄甚至压负，正常利润除以极小分母就会顶高或失真 ROE——**Apple**（AAPL）同样如此<span data-text-detail>（SEC 年报明细，单位亿美元：KO 454.92 债务与 −564.23 库存股压薄权益至 285；HD 收入 1,646.83、净利 141.56，−959.71 库存股与 557.72 债务令平均权益仅余 97.27；AAPL FY26 回购 863.90，4.11× 杠杆对应 142.3% ROE；MCD 净利 85.63［营业利润率 46.1%］，−793.16 库存股与 399.73 长债致权益落为 −37.97→−17.91）</span>。[^msft-fy26]<sup>，</sup>[^ko-fy25]<sup>，</sup>[^hd-fy25]<sup>，</sup>[^aapl-fy26]<sup>，</sup>[^mcd-fy25]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e07-text-dupont">放大效应来自负债与回购对分母的压缩：长期举债叠加持续回购令资产负债表上的库存股累积为大额负项，股东权益被不断压薄乃至归负，稳健利润除以极小分母便推高甚至扭曲了 ROE，Apple（AAPL）同样呈现这一特征<span data-text-detail>（据各家最新 Form 10-K，金额折合亿美元：KO 总债务 454.92 亿叠加库存股 −564.23 亿，将平均归母权益压至 285.13 亿；HD 累计库存股 −959.71 亿与总债务 557.72 亿使平均权益仅剩 97.27 亿；AAPL FY2026 单年回购 863.90 亿，4.11 倍权益乘数将 ROE 推至 142.3%；MCD 营业利润率高达 46.1%、净利润 85.63 亿，但 −793.16 亿库存股与 399.73 亿长债令期末股东权益从 −37.97 亿延续为 −17.91 亿，分母为负导致 ROE 失效）</span>。[^msft-fy26]<sup>，</sup>[^ko-fy25]<sup>，</sup>[^hd-fy25]<sup>，</sup>[^aapl-fy26]<sup>，</sup>[^mcd-fy25]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-因此 ROE 适用于存款和保单本身就是经营原料的金融业——如 **Michael J. Mauboussin** 所言，ROE 之于金融业相当于 ROIC 之于实体企业；在实体行业里，单看高 ROE 容易把杠杆错当护城河。[^mauboussin-roic]
+正因如此，ROE 更适合存款与保单负债本身就是经营原料的银行和保险业——如 Michael J. Mauboussin 所言，ROE 之于金融业相当于 ROIC 之于实体企业；在非金融行业里，单看高 ROE 很容易把财务杠杆错当成经营护城河。[^mauboussin-roic]
 
 ## ROIC：剥离财务杠杆后的生意底色 {#nb-e07-roic}
 
@@ -252,7 +252,7 @@ This is reference material for the learner's current request. Use the supplied e
 分母还要切出**含商誉**与**不含商誉**两种口径：[^mckinsey-roic] 保留商誉给管理层历次并购算总账，扣掉商誉则检验原厂内生业务的资本效率。放进这套标尺，四家公司的排序立刻反转：
 
 <figure class="flow-figure e07-reversal" id="nb-e07-reversal-fig">
-<div class="ff-head"><p class="ff-title">含商誉 ROIC → 账面 ROE 排名反转（四家公司 10-K 实证）</p><span class="ff-sub">绿条为含商誉 ROIC（剥离杠杆）· 琥珀条为账面 ROE（含杠杆与回购）</span></div>
+<div class="ff-head"><p class="ff-title">含商誉 ROIC 与账面 ROE 的排名反转（四家公司 10-K 实证）</p><span class="ff-sub">绿条为含商誉 ROIC（剥离杠杆）· 琥珀条为账面 ROE（含杠杆与回购）</span></div>
 <div class="rel-svg-wrap business-exchange" aria-label="四家公司含商誉 ROIC 到账面 ROE 排名反转：MSFT ROIC 35.2% 居首而 ROE 34.0%；KO ROIC 18.5% 靠 3.6 倍杠杆放大至 ROE 46.0%；HD ROIC 24.7% 靠回购压薄权益飙至 ROE 145.5%；MCD ROIC 27.1% 因负权益令 ROE 失效。">
 <svg viewBox="0 0 720 215" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <text x="20" y="28" font-size="12.5" font-weight="700" fill="#5e6d65">公司</text>
@@ -285,9 +285,9 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>不含商誉 ROIC：MSFT 53.1%、HD 36.6%、MCD 29.7%、KO 25.5%。比较实体公司质地须先剥离杠杆看 ROIC。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-e07-text-roic">剥掉杠杆后，MSFT 的 ROIC 接近 KO 两倍，MCD 也显出特许加盟底色；HD 披露的 ROIC 从 FY2023 的 36.7% 降至 FY2025 的 **25.7%**，正因并购 SRS 与 GMS 垫高商誉，扣掉商誉后原厂仍有 **36.6%**，双口径把并购账和原厂账切开<span data-text-detail>（统一融资侧明细，M 美元：MSFT FY26 含商誉 35.2%／不含 53.1%，有效税率 19.40%、NOPAT 125,127，期初期末有息债务 43,151→40,294、权益 343,479→442,387、现金及短期投资 94,565→76,843，平均投入资本 355,087、商誉 119,580；KO FY25 含商誉 18.5%／不含 25.5%，有效税率 17.88%、NOPAT 11,301，总债务 44,522→45,492、权益 26,372→34,275、现金及有价证券 14,571→15,806，投入资本 61,092、商誉 16,815［扣 129 亿商标达 36.0%］；HD FY25 含商誉 24.7%／不含 36.6%，有效税率 23.90%、NOPAT 15,897，总债务 53,383→55,772、权益 6,640→12,813、期末现金 1,389 低于收入 2% 故零超额现金，投入资本 64,304、商誉约 209 亿；MCD FY25 含商誉 27.1%／不含 29.7%，有效税率 21.42%、NOPAT 9,739，投入资本 36,003［并入 142 亿租约约 19%–20%］。另注意两项边界：Mauboussin 2022 报告指出研发与品牌费用若资本化会压低高研发企业表观 ROIC；AAPL FY26 应付账款与其他流动负债 1,484 亿、现金及有价证券 1,369 亿高于总债务 801 亿，负营运资本压薄投入资本至 566 亿，令表观 ROIC 超 230%，宜结合 FCF 研判）</span>。[^hd-fy25]<sup>，</sup>[^mcd-fy25]<sup>，</sup>[^mauboussin-roic]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e07-text-roic">剥掉财务杠杆后，MSFT 的含商誉 ROIC 接近 KO 两倍，MCD 也显出特许加盟生意的真实回报；HD 公司口径 ROIC 从 FY2023 的 36.7% 回落至 FY2025 的 25.7%，根源在于收购 SRS 与 GMS 新增了大额商誉，剔除商誉后原厂内生回报仍达 36.6%，双口径把外延并购账与原厂经营账清楚分开<span data-text-detail>（统一融资侧口径折算为亿美元：MSFT FY2026 有效税率 19.40%、NOPAT 1,251.27 亿，平均投入资本 3,550.87 亿［含商誉 1,195.80 亿］；KO FY2025 有效税率 17.88%、NOPAT 113.01 亿，平均投入资本 610.92 亿［含商誉 168.15 亿，若再扣除 129 亿无限期商标则达 36.0%］；HD FY2025 有效税率 23.90%、NOPAT 158.97 亿，期末现金 13.89 亿低于年收入的 2% 故无超额现金扣减，平均投入资本 643.04 亿；MCD FY2025 有效税率 21.42%、NOPAT 97.39 亿，平均投入资本 360.03 亿［若并入 142 亿经营租赁负债则 ROIC 约为 19%–20%］。此外需留意两类会计边界：高研发与品牌费用当期费用化会抬高轻资产公司的表观 ROIC；AAPL FY2026 因 1,484 亿应付及流动负债形成大额负营运资本，将投入资本压至 566 亿、表观 ROIC 推高至 230% 以上，实务中需结合自由现金流交叉判断）</span>。[^hd-fy25]<sup>，</sup>[^mcd-fy25]<sup>，</sup>[^mauboussin-roic]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-算清 ROIC 再减去**加权平均资本成本**（WACC），便得到**经济利润** \((\text{ROIC} - \text{WACC}) \times \text{投入资本}\)：**Michael J. Mauboussin** 的“一美元测试”划出底线——若资本成本 8%，投入 10,000 美元年赚 500 美元（ROIC 5%）仅值 6,250 美元，越扩越亏；赚 800 美元不增厚；唯有赚 1,100 美元（11%），增长才真正创造价值。[^mauboussin-roic]
+用 ROIC 减去**加权平均资本成本**（WACC），即得到**经济利润** \((\text{ROIC} - \text{WACC}) \times \text{投入资本}\)。按 Mauboussin 的“一美元测试”，若资本成本为 8%，把 10,000 美元投进年赚 500 美元（ROIC 5%）的项目只值 6,250 美元，越扩产越毁灭价值；年赚 800 美元仅打平成本；只有年赚 1,100 美元（11%）以上，扩产增长才真正增厚股东财富。[^mauboussin-roic]
 
 ## ROIIC：存量护城河与未来复利跑道 {#nb-e07-roiic}
 
@@ -297,7 +297,7 @@ This is reference material for the learner's current request. Use the supplied e
 \text{ROIIC} = \frac{\Delta \text{NOPAT}}{\Delta \text{投入资本}}.
 \]
 
-<span data-text-versions id="nb-e07-text-roiic-lag">建厂、扩算力或并购会在当年先垫高分母，盈利常滞后一至三年释放。**Michael J. Mauboussin** 建议采用 **3 至 5 年滚动窗口**，并将投入资本变动向前滞后一年对齐时滞<span data-text-detail>（用第 3 年减第 0 年的 NOPAT 变动，除以第 2 年减第 −1 年的投入资本变动，让先期 CapEx 与爬坡盈利对齐）</span>，再乘上利润留存比例即得长期复利增速。[^mauboussin-roic]<sup>，</sup>[^mauboussin-capalloc]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e07-text-roiic-lag">建厂、扩算力或并购会在当年先垫高分母，新增盈利往往滞后一至三年才逐步释放。Mauboussin 因此建议采用 **3 至 5 年滚动窗口**，并将投入资本变动向前平移一年对齐建设时滞<span data-text-detail>（即用第 3 年减第 0 年的 NOPAT 增量，除以第 2 年减第 −1 年的投入资本增量，使先期资本开支与爬坡后的盈利窗口匹配）</span>，再乘以利润再投资率即可估算内生复利增速。[^mauboussin-roic]<sup>，</sup>[^mauboussin-capalloc]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure e07-metrics-map" id="nb-e07-metrics-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">ROE、ROIC 与 ROIIC 判别图谱：定义、适用场景与陷阱</p><div class="ff-switch" role="group" aria-label="切换指标" hidden><button type="button" data-ff-view-choice="roe" aria-pressed="true">ROE · 股东账面</button><button type="button" data-ff-view-choice="roic" aria-pressed="false">ROIC · 存量底色</button><button type="button" data-ff-view-choice="roiic" aria-pressed="false">ROIIC · 增量跑道</button></div></div>
@@ -325,15 +325,15 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>点击切换三把回报尺子。实务宜三指标联读：DuPont 查杠杆，ROIC 看存量质地，3–5 年滚动 ROIIC 看未来跑道。</figcaption>
 </figure>
 
-1994 年 **Charlie Munger** 点明：长期持有一只股票的回报终会向企业资本回报率收敛——只赚 6% 的生意拿满四十年仍落回 6%，而 18% 复利拿二三十年哪怕买贵也有可观回报——前提是兼有高 ROIC 与足够宽的跑道。[^munger-1994] <span data-text-versions id="nb-e07-text-roiic-calc">按存量 ROIC 与增量 ROIIC 的组合，高盈利企业会走上三条分化路径<span data-text-detail>（三年滚动核算：KO FY22→FY25 NOPAT 89.35→113.01 亿，投入资本 542.04→649.20 亿［+107.16 亿］，ROIIC 约 22.1%，FY25 CapEx 21.12 亿；MSFT FY23→FY26 NOPAT 717.23→1,251.27 亿［+534.04 亿］，滞后投入资本 +1,821.68 亿对应 29.3%，同期 +2,660.39 亿对应 20.1%）</span>：<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+1994 年 Charlie Munger 指出，长期持有一只股票的年化回报终会向企业自身的资本回报率靠拢——前提是企业既拥有高存量回报，又具备持续把增量利润按高回报投出去的跑道。[^munger-1994] <span data-text-versions id="nb-e07-text-roiic-calc">按存量 ROIC 与增量 ROIIC 的组合，高盈利企业会分化出三种典型形态<span data-text-detail>（三年滚动测算，单位亿美元：KO 从 FY2022 到 FY2025 NOPAT 由 89.35 亿增至 113.01 亿，投入资本由 542.04 亿增至 649.20 亿，对应 ROIIC 约 22.1%；MSFT 从 FY2023 到 FY2026 NOPAT 由 717.23 亿增至 1,251.27 亿［净增 534.04 亿］，按滞后一年投入资本增量 1,821.68 亿测算 ROIIC 为 29.3%，按同期投入资本增量 2,660.39 亿测算则为 20.1%）</span>：<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-- **窄跑道现金牛**：KO 三年 ROIIC 稳健，但行业用量空间有限，CapEx 仅占收入 4.4%，遂把 87.79 亿美元派息还给股东。[^ko-fy25]<sup>，</sup>[^ko-fy23]
-- **宽跑道扩产型**：MSFT 云业务滞后三年 ROIIC 高企，但 FY26 单年 AI CapEx 飙至 1,159.48 亿美元把同期窗口拉回 20.1%，分歧全押在新算力能否跨过 WACC。[^msft-fy26]<sup>，</sup>[^msft-fy23]
-- **增量失血陷阱**：存量 ROIC 达 30% 却硬把新现金投向 5% 回报的跨界扩张，存量报表短期仍好看，滚动 ROIIC 会提前告警。[^mckinsey-roic]
+- **窄跑道现金牛**：KO 边际回报稳健但行业销量空间有限，资本开支仅占收入 4.4%，遂将 87.79 亿美元用于现金分红。[^ko-fy25]<sup>，</sup>[^ko-fy23]
+- **宽跑道扩产型**：MSFT 云业务滞后三年 ROIIC 达 29.3%，FY2026 单年资本开支跃升至 1,159.48 亿美元使同期口径回落至 20.1%，估值分歧集中在新算力回报能否持续跨过 WACC。[^msft-fy26]<sup>，</sup>[^msft-fy23]
+- **增量失血陷阱**：存量业务 ROIC 高达 30%，管理层却将新增现金投入回报仅 5% 的跨界扩张；存量均值短期依然体面，滚动 ROIIC 则会率先亮起红灯。[^mckinsey-roic]
 
 ## 资本配置的五条出路、回购价格与管理层激励 {#nb-e07-allocation-incentives}
 
-留存自由现金流落进管理层手里共有五条出路。**Warren Buffett** 在 2012 年股东信定下准则：先满足主业高于资本成本的扩张，剩余资金跨路径比价，投向风险调整后最增厚每股内在价值的去处：[^berkshire-2012]<sup>，</sup>[^mauboussin-capalloc]
+留存自由现金流交到管理层手里共有五条出路。Warren Buffett 在 2012 年股东信中概括过配置次序：先满足主业回报高于资本成本的内生扩张，剩余资金在并购、还债、回购与分红之间横向比价，流向风险调整后最能增厚每股内在价值的去处：[^berkshire-2012]<sup>，</sup>[^mauboussin-capalloc]
 
 <figure class="flow-figure e07-alloc-tree" id="nb-e07-alloc-tree-fig">
 <div class="ff-head"><p class="ff-title">1 美元留存自由现金流的五条出路：增厚还是毁灭每股价值</p><span class="ff-sub">统一标尺：风险调整后的每股长期内在价值变化</span></div>
@@ -367,15 +367,13 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>资本配置没有固定套路：高回报跑道充足时优先内生再投资，跑道收窄或负债偏高时转向降债、分红或折价回购。</figcaption>
 </figure>
 
-并购与偿债藏着两处常见误判：**McKinsey** 指出，只要标的盈利盖过税后债息，即使全价回报低于 WACC、毁灭价值，首年 EPS 照样“增厚”。[^mckinsey-roic] 溢价并购垫高杠杆后暂停回购降债更守纪律——HD 收购 SRS 后即暂停回购，保留 36.79 亿 CapEx 与 91.52 亿美元分红。[^hd-fy25]
+并购与偿债藏着两处常见误区：McKinsey 的实证指出，只要被收购标的的盈利盖过举债税后利息，哪怕全价投资回报率低于 WACC、实质毁灭价值，首年每股收益（EPS）账面上照样会显示“增厚”。[^mckinsey-roic] 溢价并购推高负债后主动停掉回购优先降杠杆，反而更能守住信用底线——HD 收购 SRS 后便暂停股票回购，仅保留 36.79 亿美元资本开支与 91.52 亿美元分红。[^hd-fy25]
 
-分红与回购效果并不对称：[《股东回报：分红、回购与增发》](/zh/notebook/shareholder-returns-buybacks-issuance/)指出逾六成 CFO 宁舍好项目也不减股息[^mauboussin-capalloc]，回购灵活却只改写股权切分，成败全看买价是否低于每股内在价值。[^berkshire-2012] 以 10 股资产 900 加现金 100 美元（每股 100 美元）的公司为例，用 100 美元按 **75 美元**注销 1.333 股令余股升至 **103.85 美元**（+3.8%），按 **140 美元**追买仅注销 0.714 股反降至 **96.92 美元**（−3.1%）。
+分红与回购对每股价值的改写并不对称：调查显示逾六成 CFO 宁可放弃好项目也不愿削减刚性股息[^mauboussin-capalloc]；股票回购虽更灵活，成败却完全取决于买入价与每股内在价值的对比（详见[《股东回报：分红、回购与增发》](/zh/notebook/shareholder-returns-buybacks-issuance/)）。[^berkshire-2012] 假设一家公司拥有 900 美元经营资产与 100 美元现金、共 10 股（每股内在价值 100 美元）：拿 100 美元现金按 75 美元折价回购注销 1.333 股，留存每股价值升至 103.85 美元（+3.8%）；若按 140 美元高价追买，仅注销 0.714 股，留存每股价值反而跌至 96.92 美元（−3.1%）。
 
-### 管理层激励与 SBC 净股数核对
+<span data-text-versions id="nb-e07-text-incentives">管理层为何偏离最优配置，答案往往写在股东大会委托书（Form DEF 14A）的薪酬考核表里：奖金若只挂钩营收规模或调整后 EBITDA，极易诱发冲规模的低效并购；当长期绩效股像 HD 那样把 50% 权重绑定三年平均 ROIC，或像 KO 那样纳入三年累计自由现金流，高管取舍才会同长期股东对齐<span data-text-detail>（据 FW Cook 对美股前 250 家大公司长期激励的统计，采用相对股东总回报 TSR 的占 73%、利润指标占 53%，而挂钩 ROIC 等资本效率指标的仅占 34%、现金流指标占 16%。HD 2026 DEF 14A 披露 FY2023–FY2025 平均 ROIC 目标为 39.2%、实际完成 37.4%，绩效股最终按 70.1% 折减兑现；KO 2025–2027 期绩效股则挂钩三年累计 358 亿美元自由现金流目标）</span>。[^hd-def14a]<sup>，</sup>[^ko-def14a]<sup>，</sup>[^mauboussin-capalloc]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-<span data-text-versions id="nb-e07-text-incentives">激励条款（Form DEF 14A）常解释配置偏移：奖金挂钩收入或 Adjusted EBITDA 诱发冲规模并购；唯有像 HD 将 **50%** 绩效股绑定三年 ROIC（未达标折减至 70.1%），或像 KO 挂钩三年累计 FCF，高管利益才靠向股东<span data-text-detail>（FW Cook Top 250 统计：TSR 占 73%、利润占 53%、资本效率占 34%、收入占 25%、现金流占 16%。HD DEF 14A 披露 FY23–25 平均 ROIC 目标 39.2%／实际 37.4%，营业利润 228.4／211.5 亿，兑现 70.1%；KO 25–27 PSU 挂钩有机营收、EPS 与三年累计 FCF 358 亿美元及 TSR 调节）</span>。[^hd-def14a]<sup>，</sup>[^ko-def14a]<sup>，</sup>[^mauboussin-capalloc]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
-
-<span data-text-versions id="nb-e07-text-sbc">结合[《股票的类型、发行与交易形式》](/zh/notebook/stock-types-issuance-trading/)核对 **SBC** 摊薄：MSFT 回购 222.71 亿对冲 124.05 亿 SBC，稀释股数仅微降 **0.16%**；AAPL 回购 863.90 亿远超 137.89 亿 SBC，期末股本净缩 **1.63%**，切实增厚股份<span data-text-detail>（2024 美股 SBC 合计 3,140 亿、总回购 1.1 万亿美元。FY26 年报：MSFT 稀释股数 7,465→7,453 M 股；AAPL 期末流通股 14,773→14,532 M 股）</span>。[^mauboussin-capalloc]<sup>，</sup>[^msft-fy26]<sup>，</sup>[^aapl-fy26]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e07-text-sbc">最后还要结合[《股票的类型、发行与交易形式》](/zh/notebook/stock-types-issuance-trading/)，将股票回购与股权激励（SBC）放在一起核对**期末净股数**：MSFT FY2026 斥资 222.71 亿美元回购，但大半用于抵消 124.05 亿美元 SBC 新发股份，全年稀释股数仅微降 0.16%；AAPL 同年回购 863.90 亿美元远超 137.89 亿美元 SBC，期末流通股本净缩减 1.63%，真正提高了每一股背后的权益份额<span data-text-detail>（2024 年标普成分股 SBC 总额达 3,140 亿美元，对照约 1.1 万亿美元总回购。按 FY2026 年报股数表核对：MSFT 加权稀释股数由 74.65 亿股微降至 74.53 亿股；AAPL 期末实际流通股数则由 147.73 亿股净减至 145.32 亿股）</span>。[^mauboussin-capalloc]<sup>，</sup>[^msft-fy26]<sup>，</sup>[^aapl-fy26]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure e07-roic-lab" id="nb-e07-roic-lab" data-e07-roic>
 <div class="ff-head"><p class="ff-title">ROE / ROIC / ROIIC 与五年资本配置推演器</p><span class="ff-sub">期初投入资本 100 美元/股 · 税后债务利率 4.5% · 资本成本 WACC 8.0%</span></div>

@@ -13,16 +13,16 @@
 
 两家经营侧企业价值（EV）完全相同的公司，落到普通股每股内在价值时，却可能差出几成。原因出在企业价值与普通股股东之间隔着一整张资产负债表与融资契约：债务本金、融资租赁、金融子公司负债、未起租的长期合约，以及在亏损或扩产期低价增发的股本，都会改写普通股最终分到的份额。
 
-前文在[《分部、共同成本与合并》](/zh/notebook/segments-shared-costs-consolidation/)拆开了母子公司边界，在[《债务、融资与现金低谷》](/zh/notebook/debt-financing-cash-troughs/)读过到期墙，并在[《价值构成、分阶段折现率与倍数反推》](/zh/notebook/#topic-F)推出各路径经营企业价值；本篇把桥接链条走到底——清点表内外索取权、测出双口径 `Minsky` 融资脆弱度，并沿净股数路径算出普通股每股所得。
+承接[《分部、共同成本与合并》](/zh/notebook/segments-shared-costs-consolidation/)的母子公司拆分与[《债务、融资与现金低谷》](/zh/notebook/debt-financing-cash-troughs/)的到期墙分析，本篇将企业价值向普通股的桥接走到底：清点表内外索取权、测算双口径 Minsky 融资姿态，并沿净股数路径核定每股所得。
 
 ## 从企业价值到普通股：完整索取权清单 {#nb-f04-claims-bridge}
 
-从 EV 桥接到普通股股权价值，最忌讳两件事：一是漏掉表面藏在附注里的硬索取权，二是把已经在未来利润表或现金流里扣过一次的支出，又在资产负债表桥里再扣一遍。按经济归属把全部表内外项目划入四个抽屉，就能同时堵住漏算与重算：
+从企业价值桥接到普通股权益，最怕漏掉藏在附注里的硬负债，或是把未来现金流已经扣过的支出在资产负债桥里再扣一遍。按经济归属把表内外项目分入四个抽屉，即可同时堵住漏算与重算：
 
-1. **进净索取权桥**：加回非受限现金及可随时变现的有价债务证券；扣除有息债务（按到期偿还面值或保守账面值）、融资租赁负债、融资义务、税后退休金与 OPEB 净缺口，以及优先股和少数股东权益。
-2. **金融子公司单独计价**：拥有大型金融子公司的工业企业，如果把金融子公司外部债务直接塞进母公司净债务，等于把别人对应融资应收款的杠杆算进制造业估值。**Caterpillar Inc.**（CAT）2026 年三季报就是一个标准样本：[^cat-10q-26q3]<sup>，</sup>[^cat-10k-25] 金融产品部门（Cat Financial）外部债达 34,551 M 美元，但其对应着等量级融资应收款与投资现金回收，因此单独按账面权益（5,431 M 美元）与行业盈利能力计价，制造端（MP&E）桥接只扣自身 775 M 美元外部净债务与 2,083 M 美元税后退休后福利。
-3. **留在经营利润率与营运资本**：经营租赁（如 CAT 728 M 美元）、未起租数据中心租约（如 **Amazon.com, Inc.**（AMZN）164,922 M 美元，AI 链条六家核心买方合计达 1.34 万亿美元）、未付款设备采购义务（AMZN 159,640 M 美元）、客户预付款（CAT 8,706 M 美元）与质保准备（CAT 1,794 M 美元）。[^amzn-10q-26q3]<sup>，</sup>[^cat-10q-26q3] 这些义务将在未来年份变成营业费用、资本开支或营运资本回吐，已经进入各路径现金流模型，绝不在 EV 桥里重复扣减。
-4. **或有边界备忘**：担保上限与未决退税／诉讼单独记为敏感边界或情景压力项，仅在承租方或交易对手方触发违约赔付的路径里按实付现金折现进桥，不在基线净债务里直接扣减。例如 CAT 担保上限 631 M 美元；在 AI 算力链条中，**NVIDIA Corporation**（NVDA）承担 1,085 亿美元表外租赁担保，**Broadcom Inc.**（AVGO）提供约 430 亿美元 SPV 机柜残值担保，而 **Alphabet Inc.**（GOOGL）经剔重后的非重叠表外兜底合计 985 亿美元——这类或有责任若未触发便维持零现金流出，一旦触发则转化为对应下行路径的硬索取权。[^nvda-guarantees]<sup>，</sup>[^avgo-8k]<sup>，</sup>[^googl-10q-26q3]
+1. **进净索取权桥**：加回非受限现金及流动有价债务证券；扣除有息债务面值、融资租赁负债、融资义务、税后退休金缺口及优先股与少数股东权益。
+2. **金融子公司单独计价**：工业龙头旗下的金融部门借债对应着客户融资应收款，不能混入制造业净债务。例如 Caterpillar（CAT）旗下 Cat Financial 外部债务达 345.5 亿美元，应按其 54.3 亿美元账面权益独立计价，制造端（MP&E）桥接仅扣自身 7.75 亿美元外部净债务。[^cat-10q-26q3]<sup>，</sup>[^cat-10k-25]
+3. **留在经营流不重扣**：经营租赁、未起租数据中心租约（如 Amazon（AMZN）1,649.2 亿美元，六家核心算力买方合计 1.34 万亿美元）、设备采购承诺与客户预付款，未来会逐期进入营业费用、资本开支或营运资本，不在净债务桥里重复扣减。[^amzn-10q-26q3]
+4. **或有担保单列备忘**：租赁担保与诉讼仅在触发违约的承压路径里折现进桥，基线净债务不预先扣除——例如 NVIDIA（NVDA）1,085 亿美元租赁担保、Broadcom（AVGO）约 430 亿美元残值支持及 Alphabet（GOOGL）剔重后 985 亿美元表外兜底。[^nvda-guarantees]<sup>，</sup>[^avgo-8k]<sup>，</sup>[^googl-10q-26q3]
 
 <figure class="flow-figure" id="nb-f04-bridge-fig">
 <div class="ff-head"><p class="ff-title">从企业价值（EV）到每股普通股的四抽屉桥接规则</p><span class="ff-sub">先按经济归属分流，再沿路径净股数得出普通股每股价值</span></div>
@@ -64,10 +64,10 @@
   <text x="647" y="140" text-anchor="middle" font-size="10.5" fill="#d7e8df">只计一次 · 零漏算</text>
 </svg>
 </div>
-<figcaption>或有担保（如 CAT 631 M 美元）与未决诉讼单列为边界备忘，仅当触发概率进入特定演化路径时按实收／实付折现。</figcaption>
+<figcaption>或有担保（如 CAT 6.31 亿美元）与未决诉讼单列为边界备忘，仅当触发赔付进入特定路径时按实付现金折现。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-f04-text-claims">以 AMZN 截至 2026 年 9 月 30 日的资本表为例，精确拆解才能避免把表外承诺当成即时债务再扣一次<span data-text-detail>（AMZN 净索取权桥计入 180,887 M 美元长期债务面值、17,955 M 融资租赁与 11,565 M 融资义务，减去 114,226 M 现金及有价证券；164,922 M 未起租租约起租后约每年 120 亿美元进运营成本，159,640 M 采购义务留在路径 CapEx，298,800 M 三级投资与 223.3 M 未归属 RSU 单独核算）</span>。[^amzn-10q-26q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-f04-text-claims">以 AMZN 截至 2026 年三季末的资产负债表为例，把四类抽屉对平口径，就能避免将远期租约与采购承诺当成即时债务双扣<span data-text-detail>（折合亿美元：AMZN 净索取权桥计入长期债务面值 1,808.9 亿、融资租赁 179.6 亿与融资义务 115.7 亿，冲抵现金及有价证券 1,142.3 亿；1,649.2 亿未起租租约交房起租后每年约以 120 亿进入运营成本，1,596.4 亿设备采购承诺留在各路径资本开支中，另有 2,988.0 亿三级流动性 AI 实验室投资与 2.23 亿股未归属 RSU 分别计入非经营资产与股数分母。CAT 制造端另含 20.8 亿税后退休福利、7.28 亿经营租赁、87.06 亿客户预付款与 17.94 亿质保准备，同样各归其位）</span>。[^amzn-10q-26q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 双口径 Minsky 姿态：OCF vs. 扣除 CapEx {#nb-f04-minsky-dual}
 
@@ -145,9 +145,9 @@
 <figcaption>点击切换买方与卖方对照。双口径把“靠客户存款或外部融资撑住资本开支”的公司从表面稳健里分离出来，并避免金融子公司短债误伤制造业评估。</figcaption>
 </figure>
 
-仅看 `OCF` 常生虚假安全感，因为扩产期企业无法把 `CapEx` 一夜砍零，因此需要并行测算经营现金流口径（`OCF`）与扣除资本开支后的自由现金流口径（`OCF − CapEx`），并纳入资本化利息敏感度：计入 10.4 亿美元资本化利息令 **Intel Corporation**（INTC）扣 `CapEx` 覆盖降至 `0.62×`，MSFT、META 及芯片卖方 NVDA、AVGO 稳居对冲区，ORCL 与 **CoreWeave, Inc.**（CRWV）则跌入庞氏区。
+单看经营现金流（OCF）容易产生虚假安全感，因为重资本周期里的扩产支出无法一夜归零。并列测算 OCF 与扣除资本开支（OCF − CapEx）两套口径后，分化立现：Microsoft（MSFT）、Meta Platforms（META）与芯片卖方 NVDA、AVGO 双口径均稳居对冲区；Intel（INTC）计入 10.4 亿美元资本化利息后扣 CapEx 覆盖率降至 0.62 倍的投机区；AMZN、Oracle（ORCL）与 CoreWeave（CRWV）扣 CapEx 后则落入庞氏区。
 
-<span data-text-versions id="nb-f04-text-minsky-edge">实务读表还要防住三类口径假象：ORCL 近四季 469.4 亿美元 OCF 内含 160.0 亿美元客户存款流入，CRWV 二季报区分追索与非追索后一年内到期债务为 7,513 M 美元（高于年报代理读数 6,180 M）[^orcl-10q-q1fy27]<sup>，</sup>[^crwv-10q-26q2]，而金融子公司与结转周期规则同样会改写覆盖率读数<span data-text-detail>（季报未更新年度到期表时设 400 天结转窗口顺延读取；CAT 合并口径 13,035 M 美元一年到期债务中 12,999 M 属 Cat Financial 滚动短债，对应 11,051 M 一年到期融资应收款与 15,774 M 投资回款，因此制造业姿态改按 MP&amp;E 的 525 M 利息与 36 M 到期本金核算）</span>。[^cat-10q-26q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-f04-text-minsky-edge">实务核表还需排掉三处口径假象：ORCL 近四季 469.4 亿美元 OCF 内含 160.0 亿美元客户押金流入，CRWV 二季报合并追索与非追索口径后的一年内到期债务实为 75.13 亿美元（高于主表简项 61.80 亿美元）[^orcl-10q-q1fy27]<sup>，</sup>[^crwv-10q-26q2]，而工业企业的金融子公司短债更需提前剥离<span data-text-detail>（例如 CAT 合并报表 130.35 亿美元一年内到期债务中，有 129.99 亿美元属于 Cat Financial 滚动短债，资产端对应着 110.51 亿美元一年到期融资应收款与 157.74 亿美元投资回款；改按制造端 MP&amp;E 自身的 5.25 亿美元利息与 0.36 亿美元到期本金核算，覆盖率即从合并层面的 1.26 倍还原为 23.59 倍强对冲）</span>。[^cat-10q-26q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 投机与庞氏路径的融资节点与窗口分层 {#nb-f04-financing-window}
 
@@ -157,7 +157,7 @@
 
 <figure class="flow-figure" id="nb-f04-crwv-window">
 <div class="ff-head"><p class="ff-title">CRWV 三态融资窗口传导链：筹资渠道、发行条款与非价格权重隔离</p><span class="ff-sub">股价与利差用于测算新债票息和增发稀释股数，窗口开合权重仍依据债务契约与到期结构判断</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="CRWV 融资窗口三态传导图：开（P1/P4）走 DDTL 与高收益债再融资；收窄（P2/P5）无担保高收益债约 15% YTM 与 5 年 CDS 1194.5bp，迫使部分依赖股权增发；关上（P3）无担保市场闭门，仅靠已承诺 DDTL（SOFR+5.5%）撑至在建 2.3 GW 停产或 15 美元低价救援增发。">
+<div class="rel-svg-wrap business-exchange" aria-label="CRWV 融资窗口三态传导图：开（P1/P4）走 DDTL 与高收益债再融资；收窄（P2/P5）无担保高收益债约 15% YTM 与 5 年 CDS 1,194.5 bp，迫使部分依赖股权增发；关上（P3）无担保市场闭门，仅靠已承诺 DDTL（SOFR + 5.5%）撑至在建 2.3 GW 停产或 15 美元低价救援增发。">
 <svg viewBox="0 0 720 205" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <rect x="12" y="20" width="220" height="165" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
   <text x="122" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">窗口状态一：开（P1 / P4）</text>
@@ -171,12 +171,12 @@
   <text x="258" y="72" font-size="10.5" fill="#3c4c44">· 渠道：发债昂贵，切换 ATM 增发</text>
   <text x="258" y="94" font-size="10.5" fill="#3c4c44">· 筹资条款：2032 债 15% YTM · $50</text>
   <text x="258" y="116" font-size="10.5" fill="#3c4c44">· 产能：建设递延但未停摆</text>
-  <text x="258" y="144" font-size="10.5" font-weight="600" fill="#8f6033">权重依据：5Y CDS 1,194.5bp、</text>
+  <text x="258" y="144" font-size="10.5" font-weight="600" fill="#8f6033">权重依据：5Y CDS 1,194.5 bp、</text>
   <text x="258" y="162" font-size="10.5" font-weight="600" fill="#8f6033">交付延误与 CapEx 超支史</text>
   <rect x="484" y="20" width="220" height="165" rx="9" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
   <text x="594" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b5483a">窗口状态三：关上（P3 强制）</text>
   <text x="494" y="72" font-size="10.5" fill="#3c4c44">· 渠道：无担保关门，只剩救援</text>
-  <text x="494" y="94" font-size="10.5" fill="#3c4c44">· 筹资条款：SOFR+5.5% · $15 增发</text>
+  <text x="494" y="94" font-size="10.5" fill="#3c4c44">· 筹资条款：SOFR + 5.5% · $15 增发</text>
   <text x="494" y="116" font-size="10.5" fill="#3c4c44">· 产能：停在 2.3 GW，空房付租</text>
   <text x="494" y="144" font-size="10.5" font-weight="600" fill="#b5483a">权重依据：非投资级客户、现金</text>
   <text x="494" y="162" font-size="10.5" font-weight="600" fill="#b5483a">陷阱契约与 355 亿未起租租约</text>
@@ -185,7 +185,7 @@
 <figcaption>每条路径内部按对应局面的筹资条款重算利息支出、股权增发量与资本开支上限，同时严守窗口权重只来自契约与非价格事实。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-f04-text-atm">融资节点里增发价格的设定，同样要防住偷懒照抄现价的偏差<span data-text-detail>（近期已在执行的 ATM 市价增发，发行价可以锚定当前市价；但如果是推演未来 1–3 年面临信用或盈利冲击时的救援增发，发行价必须跟着那条路径自身的经营基本面与估值结果走——例如 CRWV 停产收缩路径里按 15 美元发行救援股本募资 3,000 M 美元，而不是仍按 53 美元以上市价虚构低稀释筹资）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-f04-text-atm">融资节点里增发价格的设定，同样要防住偷懒照抄现价的偏差<span data-text-detail>（近期已在执行的 ATM 市价增发，发行价可以锚定当前市价；但如果是推演未来 1–3 年面临信用或盈利冲击时的救援增发，发行价必须跟着那条路径自身的经营基本面与估值结果走——例如 CRWV 停产收缩路径里按 15 美元发行救援股本募资 30.0 亿美元，而不是仍按 53 美元以上市价虚构低稀释筹资）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 净股数路径与管理层一致性校验 {#nb-f04-dilution-alignment}
 
@@ -193,18 +193,18 @@
 
 <figure class="flow-figure" id="nb-f04-dilution-fig">
 <div class="ff-head"><p class="ff-title">净股数路径与管理层一致性校验：只计一次铁律与两类极端样本</p><span class="ff-sub">期末净股数 ＝ 期初 − 回购 + RSU/期权归属 + 路径融资增发；SBC 不在利润表与分母重复扣减</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="净股数路径与管理层一致性对照：左侧 CAT（2026 DEF 14A / Q3 10-Q）考核挂钩营业利润、OPACC、3Y ROIC 与相对 TSR，无回购价格上限，前三季以约 773 美元/股执行回购并剩 7,192 M 美元授权；右侧 AMZN（2026 DEF 14A / Q3 10-Q）自 2023 年起零普通股回购，期末未归属 RSU 达 223.3 M 股（2027 年计划归属 99.4 M 股），固定美元授予包在低股价期会反向放大股数稀释。">
+<div class="rel-svg-wrap business-exchange" aria-label="净股数路径与管理层一致性对照：左侧 CAT（2026 DEF 14A / Q3 10-Q）考核挂钩营业利润、OPACC、3Y ROIC 与相对 TSR，无回购价格上限，前三季以约 773 美元/股执行回购并剩 71.92 亿美元授权；右侧 AMZN（2026 DEF 14A / Q3 10-Q）自 2023 年起零普通股回购，期末未归属 RSU 达 2.23 亿股（2027 年计划归属 0.99 亿股），固定美元授予包在低股价期会反向放大股数稀释。">
 <svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="18" width="330" height="138" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="181" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">CAT：有 ROIC 考核，但无回购价限</text>
   <text x="34" y="72" font-size="11.5" fill="#3c4c44">• 薪酬锚定：OPACC ＋ 3 年 ROIC ＋ 相对 TSR</text>
   <text x="34" y="94" font-size="11.5" fill="#3c4c44">• 回购纪律：无回购价位上限约束</text>
-  <text x="34" y="116" font-size="11.5" fill="#8f6033">• 2026 前三季均价 ~$773/股 · 余授权 7,192 M</text>
+  <text x="34" y="116" font-size="11.5" fill="#8f6033">• 2026 前三季均价 ~$773/股 · 余授权 71.92 亿美元</text>
   <text x="34" y="140" font-size="10.5" fill="#5e6d65">→ 高位执行消耗现金，需单独校验估值赔率</text>
   <rect x="374" y="18" width="330" height="138" rx="9" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
   <text x="539" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">AMZN：零回购叠加固定美元包 RSU</text>
   <text x="392" y="72" font-size="11.5" fill="#3c4c44">• 回购状态：自 2023 年起普通股回购为零</text>
-  <text x="392" y="94" font-size="11.5" fill="#3c4c44">• 未归属 RSU：223.3 M 股（2027 年归属 99.4 M）</text>
+  <text x="392" y="94" font-size="11.5" fill="#3c4c44">• 未归属 RSU：2.23 亿股（2027 年归属 0.99 亿股）</text>
   <text x="392" y="116" font-size="11.5" fill="#b5483a">• 风险：股价低迷时固定美元包反向扩大授予股数</text>
   <text x="392" y="140" font-size="10.5" fill="#5e6d65">→ 利润表已扣费用，分母只计未抵扣净新增股数</text>
 </svg>
@@ -214,7 +214,7 @@
 
 回购价格与管理层激励结构，直接决定净股数路径最终增厚还是摊薄留存股东价值，这正是[《资本配置、激励与每股结果》](/zh/notebook/capital-allocation-incentives-per-share/)与管理层利益一致性核查的落脚点。[^cat-def14a-26]<sup>，</sup>[^cat-10q-26q3] 当高管考核只锚定营业利润、ROIC 与相对 TSR 而不设回购价位上限时，高位回购仍会消耗现金；而零回购叠加固定美元包股权激励，在股价低迷期则会反向放大未来授予股数。[^amzn-10q-26q3]<sup>，</sup>[^amzn-def14a-26]
 
-把索取权桥接、双口径 `Minsky` 姿态与净股数路径全部锁定后，我们才拿到真正站得住脚的“我方每股价值”。接下来把当前市价放回这套价值区间，一旦两者拉出明显缺口，就要进入[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)，请出站在对面交易的对手盘来检验我们的盲区。
+把索取权桥接、双口径 Minsky 姿态与净股数路径全部锁定后，我们才拿到真正站得住脚的“我方每股价值”。接下来把当前市价放回这套价值区间，一旦两者拉出明显缺口，就要进入[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)，请出站在对面交易的对手盘来检验我们的盲区。
 
 [^minsky-1992]: Hyman P. Minsky，[The Financial Instability Hypothesis（Working Paper No. 74）](https://www.levyinstitute.org/pubs/wp74.pdf)，Jerome Levy Economics Institute，1992 年 5 月。
 [^amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），债务面值、融资租赁、未起租租约、设备采购义务、对外投资及未归属 RSU 明细。

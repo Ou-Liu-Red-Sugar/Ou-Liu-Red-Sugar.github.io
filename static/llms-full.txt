@@ -10,15 +10,15 @@
 
 网页 / HTML: [资本配置、激励与每股结果](https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/)
 
-语言 / Language: zh · 更新 / Revised: 2026-11-27
+语言 / Language: zh · 更新 / Revised: 2026-11-29
 
-最新 SEC 年报里，四家蓝筹的 ROE 排出了反直觉座次：**The Coca-Cola Company**（KO）46.0% 高出 **Microsoft**（MSFT）34.0%，**The Home Depot**（HD）达 145.5%，**McDonald’s**（MCD）反为负值。
+最新 SEC 年报里，四家蓝筹企业的净资产收益率排出了反直觉座次：Coca-Cola（KO）以 46.0% 高出 Microsoft（MSFT）的 34.0%，Home Depot（HD）高达 145.5%，McDonald's（MCD）反而落为负值。
 
-在[《盈利质量与可比口径》](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)核实当期利润后，还得追问利润占用多少资本、新钱赚回多少及现金分配怎样改写每股结果——这要靠 **ROE**、**ROIC** 与 **ROIIC** 拆解。
+在[《盈利质量与可比口径》](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)核实当期利润真伪之后，还要继续追问这笔利润占用了多少资本、新投入的资金能赚回多少，以及管理层分配自由现金流的方式怎样改写每股结果——这需要依次用 ROE、ROIC 与 ROIIC 三把标尺拆开衡量。
 
 ## ROE 与 DuPont 三因子拆解：盈利能力还是财务杠杆 {#nb-e07-roe-dupont}
 
-**净资产收益率**（Return on Equity，简称 ROE）衡量归母净利润相对平均股东权益的产出效率。**DuPont** 财务高管 **Donaldson Brown** 把它拆成了三项乘积：[^zh-capital-allocation-incentives-per-share--mauboussin-roic]
+**净资产收益率**（Return on Equity，ROE）衡量归母净利润相对平均股东权益的回报效率。DuPont 财务高管 Donaldson Brown 将它拆解为三项乘积：[^zh-capital-allocation-incentives-per-share--mauboussin-roic]
 
 \[
 \text{ROE} = \frac{\text{归母净利润}}{\text{平均股东权益}} = \underbrace{\frac{\text{净利润}}{\text{收入}}}_{\text{净利率}} \times \underbrace{\frac{\text{收入}}{\text{平均总资产}}}_{\text{资产周转率}} \times \underbrace{\frac{\text{平均总资产}}{\text{平均股东权益}}}_{\text{权益乘数（杠杆）}}.
@@ -34,9 +34,9 @@ DuPont 三因子拆解：四家公司账面 ROE 为何拉出巨大落差
 
 **各家平均总资产与平均股东权益均取期初与期末均值；KO 归母净利润 13,107 M 美元对应归母平均权益 28,513 M 美元。橙底标出权益乘数偏高或权益为负的情形。**
 
-放大机制正在杠杆与回购分母里。借债叠加多年回购把库存股滚成负项，股东权益被不断压薄甚至压负，正常利润除以极小分母就会顶高或失真 ROE——**Apple**（AAPL）同样如此（SEC 年报明细，单位亿美元：KO 454.92 债务与 −564.23 库存股压薄权益至 285；HD 收入 1,646.83、净利 141.56，−959.71 库存股与 557.72 债务令平均权益仅余 97.27；AAPL FY26 回购 863.90，4.11× 杠杆对应 142.3% ROE；MCD 净利 85.63［营业利润率 46.1%］，−793.16 库存股与 399.73 长债致权益落为 −37.97→−17.91）。[^zh-capital-allocation-incentives-per-share--msft-fy26]，[^zh-capital-allocation-incentives-per-share--ko-fy25]，[^zh-capital-allocation-incentives-per-share--hd-fy25]，[^zh-capital-allocation-incentives-per-share--aapl-fy26]，[^zh-capital-allocation-incentives-per-share--mcd-fy25]
+放大效应来自负债与回购对分母的压缩：长期举债叠加持续回购令资产负债表上的库存股累积为大额负项，股东权益被不断压薄乃至归负，稳健利润除以极小分母便推高甚至扭曲了 ROE，Apple（AAPL）同样呈现这一特征（据各家最新 Form 10-K，金额折合亿美元：KO 总债务 454.92 亿叠加库存股 −564.23 亿，将平均归母权益压至 285.13 亿；HD 累计库存股 −959.71 亿与总债务 557.72 亿使平均权益仅剩 97.27 亿；AAPL FY2026 单年回购 863.90 亿，4.11 倍权益乘数将 ROE 推至 142.3%；MCD 营业利润率高达 46.1%、净利润 85.63 亿，但 −793.16 亿库存股与 399.73 亿长债令期末股东权益从 −37.97 亿延续为 −17.91 亿，分母为负导致 ROE 失效）。[^zh-capital-allocation-incentives-per-share--msft-fy26]，[^zh-capital-allocation-incentives-per-share--ko-fy25]，[^zh-capital-allocation-incentives-per-share--hd-fy25]，[^zh-capital-allocation-incentives-per-share--aapl-fy26]，[^zh-capital-allocation-incentives-per-share--mcd-fy25]
 
-因此 ROE 适用于存款和保单本身就是经营原料的金融业——如 **Michael J. Mauboussin** 所言，ROE 之于金融业相当于 ROIC 之于实体企业；在实体行业里，单看高 ROE 容易把杠杆错当护城河。[^zh-capital-allocation-incentives-per-share--mauboussin-roic]
+正因如此，ROE 更适合存款与保单负债本身就是经营原料的银行和保险业——如 Michael J. Mauboussin 所言，ROE 之于金融业相当于 ROIC 之于实体企业；在非金融行业里，单看高 ROE 很容易把财务杠杆错当成经营护城河。[^zh-capital-allocation-incentives-per-share--mauboussin-roic]
 
 ## ROIC：剥离财务杠杆后的生意底色 {#nb-e07-roic}
 
@@ -58,7 +58,7 @@ ROIC 剥离资本结构看生意底色 · ROE 叠加借债与回购杠杆
 
 分母还要切出**含商誉**与**不含商誉**两种口径：[^zh-capital-allocation-incentives-per-share--mckinsey-roic] 保留商誉给管理层历次并购算总账，扣掉商誉则检验原厂内生业务的资本效率。放进这套标尺，四家公司的排序立刻反转：
 
-含商誉 ROIC → 账面 ROE 排名反转（四家公司 10-K 实证）
+含商誉 ROIC 与账面 ROE 的排名反转（四家公司 10-K 实证）
 
 绿条为含商誉 ROIC（剥离杠杆）· 琥珀条为账面 ROE（含杠杆与回购）
 
@@ -66,9 +66,9 @@ ROIC 剥离资本结构看生意底色 · ROE 叠加借债与回购杠杆
 
 **不含商誉 ROIC：MSFT 53.1%、HD 36.6%、MCD 29.7%、KO 25.5%。比较实体公司质地须先剥离杠杆看 ROIC。**
 
-剥掉杠杆后，MSFT 的 ROIC 接近 KO 两倍，MCD 也显出特许加盟底色；HD 披露的 ROIC 从 FY2023 的 36.7% 降至 FY2025 的 **25.7%**，正因并购 SRS 与 GMS 垫高商誉，扣掉商誉后原厂仍有 **36.6%**，双口径把并购账和原厂账切开（统一融资侧明细，M 美元：MSFT FY26 含商誉 35.2%／不含 53.1%，有效税率 19.40%、NOPAT 125,127，期初期末有息债务 43,151→40,294、权益 343,479→442,387、现金及短期投资 94,565→76,843，平均投入资本 355,087、商誉 119,580；KO FY25 含商誉 18.5%／不含 25.5%，有效税率 17.88%、NOPAT 11,301，总债务 44,522→45,492、权益 26,372→34,275、现金及有价证券 14,571→15,806，投入资本 61,092、商誉 16,815［扣 129 亿商标达 36.0%］；HD FY25 含商誉 24.7%／不含 36.6%，有效税率 23.90%、NOPAT 15,897，总债务 53,383→55,772、权益 6,640→12,813、期末现金 1,389 低于收入 2% 故零超额现金，投入资本 64,304、商誉约 209 亿；MCD FY25 含商誉 27.1%／不含 29.7%，有效税率 21.42%、NOPAT 9,739，投入资本 36,003［并入 142 亿租约约 19%–20%］。另注意两项边界：Mauboussin 2022 报告指出研发与品牌费用若资本化会压低高研发企业表观 ROIC；AAPL FY26 应付账款与其他流动负债 1,484 亿、现金及有价证券 1,369 亿高于总债务 801 亿，负营运资本压薄投入资本至 566 亿，令表观 ROIC 超 230%，宜结合 FCF 研判）。[^zh-capital-allocation-incentives-per-share--hd-fy25]，[^zh-capital-allocation-incentives-per-share--mcd-fy25]，[^zh-capital-allocation-incentives-per-share--mauboussin-roic]
+剥掉财务杠杆后，MSFT 的含商誉 ROIC 接近 KO 两倍，MCD 也显出特许加盟生意的真实回报；HD 公司口径 ROIC 从 FY2023 的 36.7% 回落至 FY2025 的 25.7%，根源在于收购 SRS 与 GMS 新增了大额商誉，剔除商誉后原厂内生回报仍达 36.6%，双口径把外延并购账与原厂经营账清楚分开（统一融资侧口径折算为亿美元：MSFT FY2026 有效税率 19.40%、NOPAT 1,251.27 亿，平均投入资本 3,550.87 亿［含商誉 1,195.80 亿］；KO FY2025 有效税率 17.88%、NOPAT 113.01 亿，平均投入资本 610.92 亿［含商誉 168.15 亿，若再扣除 129 亿无限期商标则达 36.0%］；HD FY2025 有效税率 23.90%、NOPAT 158.97 亿，期末现金 13.89 亿低于年收入的 2% 故无超额现金扣减，平均投入资本 643.04 亿；MCD FY2025 有效税率 21.42%、NOPAT 97.39 亿，平均投入资本 360.03 亿［若并入 142 亿经营租赁负债则 ROIC 约为 19%–20%］。此外需留意两类会计边界：高研发与品牌费用当期费用化会抬高轻资产公司的表观 ROIC；AAPL FY2026 因 1,484 亿应付及流动负债形成大额负营运资本，将投入资本压至 566 亿、表观 ROIC 推高至 230% 以上，实务中需结合自由现金流交叉判断）。[^zh-capital-allocation-incentives-per-share--hd-fy25]，[^zh-capital-allocation-incentives-per-share--mcd-fy25]，[^zh-capital-allocation-incentives-per-share--mauboussin-roic]
 
-算清 ROIC 再减去**加权平均资本成本**（WACC），便得到**经济利润** \((\text{ROIC} - \text{WACC}) \times \text{投入资本}\)：**Michael J. Mauboussin** 的“一美元测试”划出底线——若资本成本 8%，投入 10,000 美元年赚 500 美元（ROIC 5%）仅值 6,250 美元，越扩越亏；赚 800 美元不增厚；唯有赚 1,100 美元（11%），增长才真正创造价值。[^zh-capital-allocation-incentives-per-share--mauboussin-roic]
+用 ROIC 减去**加权平均资本成本**（WACC），即得到**经济利润** \((\text{ROIC} - \text{WACC}) \times \text{投入资本}\)。按 Mauboussin 的“一美元测试”，若资本成本为 8%，把 10,000 美元投进年赚 500 美元（ROIC 5%）的项目只值 6,250 美元，越扩产越毁灭价值；年赚 800 美元仅打平成本；只有年赚 1,100 美元（11%）以上，扩产增长才真正增厚股东财富。[^zh-capital-allocation-incentives-per-share--mauboussin-roic]
 
 ## ROIIC：存量护城河与未来复利跑道 {#nb-e07-roiic}
 
@@ -78,7 +78,7 @@ ROIC 剥离资本结构看生意底色 · ROE 叠加借债与回购杠杆
 \text{ROIIC} = \frac{\Delta \text{NOPAT}}{\Delta \text{投入资本}}.
 \]
 
-建厂、扩算力或并购会在当年先垫高分母，盈利常滞后一至三年释放。**Michael J. Mauboussin** 建议采用 **3 至 5 年滚动窗口**，并将投入资本变动向前滞后一年对齐时滞（用第 3 年减第 0 年的 NOPAT 变动，除以第 2 年减第 −1 年的投入资本变动，让先期 CapEx 与爬坡盈利对齐），再乘上利润留存比例即得长期复利增速。[^zh-capital-allocation-incentives-per-share--mauboussin-roic]，[^zh-capital-allocation-incentives-per-share--mauboussin-capalloc]
+建厂、扩算力或并购会在当年先垫高分母，新增盈利往往滞后一至三年才逐步释放。Mauboussin 因此建议采用 **3 至 5 年滚动窗口**，并将投入资本变动向前平移一年对齐建设时滞（即用第 3 年减第 0 年的 NOPAT 增量，除以第 2 年减第 −1 年的投入资本增量，使先期资本开支与爬坡后的盈利窗口匹配），再乘以利润再投资率即可估算内生复利增速。[^zh-capital-allocation-incentives-per-share--mauboussin-roic]，[^zh-capital-allocation-incentives-per-share--mauboussin-capalloc]
 
 ROE、ROIC 与 ROIIC 判别图谱：定义、适用场景与陷阱
 
@@ -86,15 +86,15 @@ ROE、ROIC 与 ROIIC 判别对照：ROE 适用金融业与低杠杆公司，警�
 
 **点击切换三把回报尺子。实务宜三指标联读：DuPont 查杠杆，ROIC 看存量质地，3–5 年滚动 ROIIC 看未来跑道。**
 
-1994 年 **Charlie Munger** 点明：长期持有一只股票的回报终会向企业资本回报率收敛——只赚 6% 的生意拿满四十年仍落回 6%，而 18% 复利拿二三十年哪怕买贵也有可观回报——前提是兼有高 ROIC 与足够宽的跑道。[^zh-capital-allocation-incentives-per-share--munger-1994] 按存量 ROIC 与增量 ROIIC 的组合，高盈利企业会走上三条分化路径（三年滚动核算：KO FY22→FY25 NOPAT 89.35→113.01 亿，投入资本 542.04→649.20 亿［+107.16 亿］，ROIIC 约 22.1%，FY25 CapEx 21.12 亿；MSFT FY23→FY26 NOPAT 717.23→1,251.27 亿［+534.04 亿］，滞后投入资本 +1,821.68 亿对应 29.3%，同期 +2,660.39 亿对应 20.1%）：
+1994 年 Charlie Munger 指出，长期持有一只股票的年化回报终会向企业自身的资本回报率靠拢——前提是企业既拥有高存量回报，又具备持续把增量利润按高回报投出去的跑道。[^zh-capital-allocation-incentives-per-share--munger-1994] 按存量 ROIC 与增量 ROIIC 的组合，高盈利企业会分化出三种典型形态（三年滚动测算，单位亿美元：KO 从 FY2022 到 FY2025 NOPAT 由 89.35 亿增至 113.01 亿，投入资本由 542.04 亿增至 649.20 亿，对应 ROIIC 约 22.1%；MSFT 从 FY2023 到 FY2026 NOPAT 由 717.23 亿增至 1,251.27 亿［净增 534.04 亿］，按滞后一年投入资本增量 1,821.68 亿测算 ROIIC 为 29.3%，按同期投入资本增量 2,660.39 亿测算则为 20.1%）：
 
-- **窄跑道现金牛**：KO 三年 ROIIC 稳健，但行业用量空间有限，CapEx 仅占收入 4.4%，遂把 87.79 亿美元派息还给股东。[^zh-capital-allocation-incentives-per-share--ko-fy25]，[^zh-capital-allocation-incentives-per-share--ko-fy23]
-- **宽跑道扩产型**：MSFT 云业务滞后三年 ROIIC 高企，但 FY26 单年 AI CapEx 飙至 1,159.48 亿美元把同期窗口拉回 20.1%，分歧全押在新算力能否跨过 WACC。[^zh-capital-allocation-incentives-per-share--msft-fy26]，[^zh-capital-allocation-incentives-per-share--msft-fy23]
-- **增量失血陷阱**：存量 ROIC 达 30% 却硬把新现金投向 5% 回报的跨界扩张，存量报表短期仍好看，滚动 ROIIC 会提前告警。[^zh-capital-allocation-incentives-per-share--mckinsey-roic]
+- **窄跑道现金牛**：KO 边际回报稳健但行业销量空间有限，资本开支仅占收入 4.4%，遂将 87.79 亿美元用于现金分红。[^zh-capital-allocation-incentives-per-share--ko-fy25]，[^zh-capital-allocation-incentives-per-share--ko-fy23]
+- **宽跑道扩产型**：MSFT 云业务滞后三年 ROIIC 达 29.3%，FY2026 单年资本开支跃升至 1,159.48 亿美元使同期口径回落至 20.1%，估值分歧集中在新算力回报能否持续跨过 WACC。[^zh-capital-allocation-incentives-per-share--msft-fy26]，[^zh-capital-allocation-incentives-per-share--msft-fy23]
+- **增量失血陷阱**：存量业务 ROIC 高达 30%，管理层却将新增现金投入回报仅 5% 的跨界扩张；存量均值短期依然体面，滚动 ROIIC 则会率先亮起红灯。[^zh-capital-allocation-incentives-per-share--mckinsey-roic]
 
 ## 资本配置的五条出路、回购价格与管理层激励 {#nb-e07-allocation-incentives}
 
-留存自由现金流落进管理层手里共有五条出路。**Warren Buffett** 在 2012 年股东信定下准则：先满足主业高于资本成本的扩张，剩余资金跨路径比价，投向风险调整后最增厚每股内在价值的去处：[^zh-capital-allocation-incentives-per-share--berkshire-2012]，[^zh-capital-allocation-incentives-per-share--mauboussin-capalloc]
+留存自由现金流交到管理层手里共有五条出路。Warren Buffett 在 2012 年股东信中概括过配置次序：先满足主业回报高于资本成本的内生扩张，剩余资金在并购、还债、回购与分红之间横向比价，流向风险调整后最能增厚每股内在价值的去处：[^zh-capital-allocation-incentives-per-share--berkshire-2012]，[^zh-capital-allocation-incentives-per-share--mauboussin-capalloc]
 
 1 美元留存自由现金流的五条出路：增厚还是毁灭每股价值
 
@@ -104,15 +104,13 @@ ROE、ROIC 与 ROIIC 判别对照：ROE 适用金融业与低杠杆公司，警�
 
 **资本配置没有固定套路：高回报跑道充足时优先内生再投资，跑道收窄或负债偏高时转向降债、分红或折价回购。**
 
-并购与偿债藏着两处常见误判：**McKinsey** 指出，只要标的盈利盖过税后债息，即使全价回报低于 WACC、毁灭价值，首年 EPS 照样“增厚”。[^zh-capital-allocation-incentives-per-share--mckinsey-roic] 溢价并购垫高杠杆后暂停回购降债更守纪律——HD 收购 SRS 后即暂停回购，保留 36.79 亿 CapEx 与 91.52 亿美元分红。[^zh-capital-allocation-incentives-per-share--hd-fy25]
+并购与偿债藏着两处常见误区：McKinsey 的实证指出，只要被收购标的的盈利盖过举债税后利息，哪怕全价投资回报率低于 WACC、实质毁灭价值，首年每股收益（EPS）账面上照样会显示“增厚”。[^zh-capital-allocation-incentives-per-share--mckinsey-roic] 溢价并购推高负债后主动停掉回购优先降杠杆，反而更能守住信用底线——HD 收购 SRS 后便暂停股票回购，仅保留 36.79 亿美元资本开支与 91.52 亿美元分红。[^zh-capital-allocation-incentives-per-share--hd-fy25]
 
-分红与回购效果并不对称：[《股东回报：分红、回购与增发》](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/)指出逾六成 CFO 宁舍好项目也不减股息[^zh-capital-allocation-incentives-per-share--mauboussin-capalloc]，回购灵活却只改写股权切分，成败全看买价是否低于每股内在价值。[^zh-capital-allocation-incentives-per-share--berkshire-2012] 以 10 股资产 900 加现金 100 美元（每股 100 美元）的公司为例，用 100 美元按 **75 美元**注销 1.333 股令余股升至 **103.85 美元**（+3.8%），按 **140 美元**追买仅注销 0.714 股反降至 **96.92 美元**（−3.1%）。
+分红与回购对每股价值的改写并不对称：调查显示逾六成 CFO 宁可放弃好项目也不愿削减刚性股息[^zh-capital-allocation-incentives-per-share--mauboussin-capalloc]；股票回购虽更灵活，成败却完全取决于买入价与每股内在价值的对比（详见[《股东回报：分红、回购与增发》](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/)）。[^zh-capital-allocation-incentives-per-share--berkshire-2012] 假设一家公司拥有 900 美元经营资产与 100 美元现金、共 10 股（每股内在价值 100 美元）：拿 100 美元现金按 75 美元折价回购注销 1.333 股，留存每股价值升至 103.85 美元（+3.8%）；若按 140 美元高价追买，仅注销 0.714 股，留存每股价值反而跌至 96.92 美元（−3.1%）。
 
-### 管理层激励与 SBC 净股数核对
+管理层为何偏离最优配置，答案往往写在股东大会委托书（Form DEF 14A）的薪酬考核表里：奖金若只挂钩营收规模或调整后 EBITDA，极易诱发冲规模的低效并购；当长期绩效股像 HD 那样把 50% 权重绑定三年平均 ROIC，或像 KO 那样纳入三年累计自由现金流，高管取舍才会同长期股东对齐（据 FW Cook 对美股前 250 家大公司长期激励的统计，采用相对股东总回报 TSR 的占 73%、利润指标占 53%，而挂钩 ROIC 等资本效率指标的仅占 34%、现金流指标占 16%。HD 2026 DEF 14A 披露 FY2023–FY2025 平均 ROIC 目标为 39.2%、实际完成 37.4%，绩效股最终按 70.1% 折减兑现；KO 2025–2027 期绩效股则挂钩三年累计 358 亿美元自由现金流目标）。[^zh-capital-allocation-incentives-per-share--hd-def14a]，[^zh-capital-allocation-incentives-per-share--ko-def14a]，[^zh-capital-allocation-incentives-per-share--mauboussin-capalloc]
 
-激励条款（Form DEF 14A）常解释配置偏移：奖金挂钩收入或 Adjusted EBITDA 诱发冲规模并购；唯有像 HD 将 **50%** 绩效股绑定三年 ROIC（未达标折减至 70.1%），或像 KO 挂钩三年累计 FCF，高管利益才靠向股东（FW Cook Top 250 统计：TSR 占 73%、利润占 53%、资本效率占 34%、收入占 25%、现金流占 16%。HD DEF 14A 披露 FY23–25 平均 ROIC 目标 39.2%／实际 37.4%，营业利润 228.4／211.5 亿，兑现 70.1%；KO 25–27 PSU 挂钩有机营收、EPS 与三年累计 FCF 358 亿美元及 TSR 调节）。[^zh-capital-allocation-incentives-per-share--hd-def14a]，[^zh-capital-allocation-incentives-per-share--ko-def14a]，[^zh-capital-allocation-incentives-per-share--mauboussin-capalloc]
-
-结合[《股票的类型、发行与交易形式》](https://ou-liu-red-sugar.github.io/zh/notebook/stock-types-issuance-trading/)核对 **SBC** 摊薄：MSFT 回购 222.71 亿对冲 124.05 亿 SBC，稀释股数仅微降 **0.16%**；AAPL 回购 863.90 亿远超 137.89 亿 SBC，期末股本净缩 **1.63%**，切实增厚股份（2024 美股 SBC 合计 3,140 亿、总回购 1.1 万亿美元。FY26 年报：MSFT 稀释股数 7,465→7,453 M 股；AAPL 期末流通股 14,773→14,532 M 股）。[^zh-capital-allocation-incentives-per-share--mauboussin-capalloc]，[^zh-capital-allocation-incentives-per-share--msft-fy26]，[^zh-capital-allocation-incentives-per-share--aapl-fy26]
+最后还要结合[《股票的类型、发行与交易形式》](https://ou-liu-red-sugar.github.io/zh/notebook/stock-types-issuance-trading/)，将股票回购与股权激励（SBC）放在一起核对**期末净股数**：MSFT FY2026 斥资 222.71 亿美元回购，但大半用于抵消 124.05 亿美元 SBC 新发股份，全年稀释股数仅微降 0.16%；AAPL 同年回购 863.90 亿美元远超 137.89 亿美元 SBC，期末流通股本净缩减 1.63%，真正提高了每一股背后的权益份额（2024 年标普成分股 SBC 总额达 3,140 亿美元，对照约 1.1 万亿美元总回购。按 FY2026 年报股数表核对：MSFT 加权稀释股数由 74.65 亿股微降至 74.53 亿股；AAPL 期末实际流通股数则由 147.73 亿股净减至 145.32 亿股）。[^zh-capital-allocation-incentives-per-share--mauboussin-capalloc]，[^zh-capital-allocation-incentives-per-share--msft-fy26]，[^zh-capital-allocation-incentives-per-share--aapl-fy26]
 
 ROE / ROIC / ROIIC 与五年资本配置推演器
 
@@ -160,16 +158,16 @@ ROE / ROIC / ROIIC 与五年资本配置推演器
 
 两家经营侧企业价值（EV）完全相同的公司，落到普通股每股内在价值时，却可能差出几成。原因出在企业价值与普通股股东之间隔着一整张资产负债表与融资契约：债务本金、融资租赁、金融子公司负债、未起租的长期合约，以及在亏损或扩产期低价增发的股本，都会改写普通股最终分到的份额。
 
-前文在[《分部、共同成本与合并》](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/)拆开了母子公司边界，在[《债务、融资与现金低谷》](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/)读过到期墙，并在[《价值构成、分阶段折现率与倍数反推》](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-F)推出各路径经营企业价值；本篇把桥接链条走到底——清点表内外索取权、测出双口径 `Minsky` 融资脆弱度，并沿净股数路径算出普通股每股所得。
+承接[《分部、共同成本与合并》](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/)的母子公司拆分与[《债务、融资与现金低谷》](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/)的到期墙分析，本篇将企业价值向普通股的桥接走到底：清点表内外索取权、测算双口径 Minsky 融资姿态，并沿净股数路径核定每股所得。
 
 ## 从企业价值到普通股：完整索取权清单 {#nb-f04-claims-bridge}
 
-从 EV 桥接到普通股股权价值，最忌讳两件事：一是漏掉表面藏在附注里的硬索取权，二是把已经在未来利润表或现金流里扣过一次的支出，又在资产负债表桥里再扣一遍。按经济归属把全部表内外项目划入四个抽屉，就能同时堵住漏算与重算：
+从企业价值桥接到普通股权益，最怕漏掉藏在附注里的硬负债，或是把未来现金流已经扣过的支出在资产负债桥里再扣一遍。按经济归属把表内外项目分入四个抽屉，即可同时堵住漏算与重算：
 
-1. **进净索取权桥**：加回非受限现金及可随时变现的有价债务证券；扣除有息债务（按到期偿还面值或保守账面值）、融资租赁负债、融资义务、税后退休金与 OPEB 净缺口，以及优先股和少数股东权益。
-2. **金融子公司单独计价**：拥有大型金融子公司的工业企业，如果把金融子公司外部债务直接塞进母公司净债务，等于把别人对应融资应收款的杠杆算进制造业估值。**Caterpillar Inc.**（CAT）2026 年三季报就是一个标准样本：[^zh-claims-bridge-minsky-posture--cat-10q-26q3]，[^zh-claims-bridge-minsky-posture--cat-10k-25] 金融产品部门（Cat Financial）外部债达 34,551 M 美元，但其对应着等量级融资应收款与投资现金回收，因此单独按账面权益（5,431 M 美元）与行业盈利能力计价，制造端（MP&E）桥接只扣自身 775 M 美元外部净债务与 2,083 M 美元税后退休后福利。
-3. **留在经营利润率与营运资本**：经营租赁（如 CAT 728 M 美元）、未起租数据中心租约（如 **Amazon.com, Inc.**（AMZN）164,922 M 美元，AI 链条六家核心买方合计达 1.34 万亿美元）、未付款设备采购义务（AMZN 159,640 M 美元）、客户预付款（CAT 8,706 M 美元）与质保准备（CAT 1,794 M 美元）。[^zh-claims-bridge-minsky-posture--amzn-10q-26q3]，[^zh-claims-bridge-minsky-posture--cat-10q-26q3] 这些义务将在未来年份变成营业费用、资本开支或营运资本回吐，已经进入各路径现金流模型，绝不在 EV 桥里重复扣减。
-4. **或有边界备忘**：担保上限与未决退税／诉讼单独记为敏感边界或情景压力项，仅在承租方或交易对手方触发违约赔付的路径里按实付现金折现进桥，不在基线净债务里直接扣减。例如 CAT 担保上限 631 M 美元；在 AI 算力链条中，**NVIDIA Corporation**（NVDA）承担 1,085 亿美元表外租赁担保，**Broadcom Inc.**（AVGO）提供约 430 亿美元 SPV 机柜残值担保，而 **Alphabet Inc.**（GOOGL）经剔重后的非重叠表外兜底合计 985 亿美元——这类或有责任若未触发便维持零现金流出，一旦触发则转化为对应下行路径的硬索取权。[^zh-claims-bridge-minsky-posture--nvda-guarantees]，[^zh-claims-bridge-minsky-posture--avgo-8k]，[^zh-claims-bridge-minsky-posture--googl-10q-26q3]
+1. **进净索取权桥**：加回非受限现金及流动有价债务证券；扣除有息债务面值、融资租赁负债、融资义务、税后退休金缺口及优先股与少数股东权益。
+2. **金融子公司单独计价**：工业龙头旗下的金融部门借债对应着客户融资应收款，不能混入制造业净债务。例如 Caterpillar（CAT）旗下 Cat Financial 外部债务达 345.5 亿美元，应按其 54.3 亿美元账面权益独立计价，制造端（MP&E）桥接仅扣自身 7.75 亿美元外部净债务。[^zh-claims-bridge-minsky-posture--cat-10q-26q3]，[^zh-claims-bridge-minsky-posture--cat-10k-25]
+3. **留在经营流不重扣**：经营租赁、未起租数据中心租约（如 Amazon（AMZN）1,649.2 亿美元，六家核心算力买方合计 1.34 万亿美元）、设备采购承诺与客户预付款，未来会逐期进入营业费用、资本开支或营运资本，不在净债务桥里重复扣减。[^zh-claims-bridge-minsky-posture--amzn-10q-26q3]
+4. **或有担保单列备忘**：租赁担保与诉讼仅在触发违约的承压路径里折现进桥，基线净债务不预先扣除——例如 NVIDIA（NVDA）1,085 亿美元租赁担保、Broadcom（AVGO）约 430 亿美元残值支持及 Alphabet（GOOGL）剔重后 985 亿美元表外兜底。[^zh-claims-bridge-minsky-posture--nvda-guarantees]，[^zh-claims-bridge-minsky-posture--avgo-8k]，[^zh-claims-bridge-minsky-posture--googl-10q-26q3]
 
 从企业价值（EV）到每股普通股的四抽屉桥接规则
 
@@ -177,9 +175,9 @@ ROE / ROIC / ROIIC 与五年资本配置推演器
 
 EV 到普通股每股价值四抽屉桥接图：左侧经营 EV 加上现金与非经营投资，减去进净索取权桥的债务、融资租赁与税后退休金，独立加回金融子公司权益，严禁把留在经营利润率与 CapEx 里的未起租租约和采购义务重复进桥，最后除以含回购、RSU 与融资增发的净股数得出每股价值。
 
-**或有担保（如 CAT 631 M 美元）与未决诉讼单列为边界备忘，仅当触发概率进入特定演化路径时按实收／实付折现。**
+**或有担保（如 CAT 6.31 亿美元）与未决诉讼单列为边界备忘，仅当触发赔付进入特定路径时按实付现金折现。**
 
-以 AMZN 截至 2026 年 9 月 30 日的资本表为例，精确拆解才能避免把表外承诺当成即时债务再扣一次（AMZN 净索取权桥计入 180,887 M 美元长期债务面值、17,955 M 融资租赁与 11,565 M 融资义务，减去 114,226 M 现金及有价证券；164,922 M 未起租租约起租后约每年 120 亿美元进运营成本，159,640 M 采购义务留在路径 CapEx，298,800 M 三级投资与 223.3 M 未归属 RSU 单独核算）。[^zh-claims-bridge-minsky-posture--amzn-10q-26q3]
+以 AMZN 截至 2026 年三季末的资产负债表为例，把四类抽屉对平口径，就能避免将远期租约与采购承诺当成即时债务双扣（折合亿美元：AMZN 净索取权桥计入长期债务面值 1,808.9 亿、融资租赁 179.6 亿与融资义务 115.7 亿，冲抵现金及有价证券 1,142.3 亿；1,649.2 亿未起租租约交房起租后每年约以 120 亿进入运营成本，1,596.4 亿设备采购承诺留在各路径资本开支中，另有 2,988.0 亿三级流动性 AI 实验室投资与 2.23 亿股未归属 RSU 分别计入非经营资产与股数分母。CAT 制造端另含 20.8 亿税后退休福利、7.28 亿经营租赁、87.06 亿客户预付款与 17.94 亿质保准备，同样各归其位）。[^zh-claims-bridge-minsky-posture--amzn-10q-26q3]
 
 ## 双口径 Minsky 姿态：OCF vs. 扣除 CapEx {#nb-f04-minsky-dual}
 
@@ -197,9 +195,9 @@ AI 基建周期里的双口径 Minsky 融资姿态分化（截至 2026-11 实证
 
 **点击切换买方与卖方对照。双口径把“靠客户存款或外部融资撑住资本开支”的公司从表面稳健里分离出来，并避免金融子公司短债误伤制造业评估。**
 
-仅看 `OCF` 常生虚假安全感，因为扩产期企业无法把 `CapEx` 一夜砍零，因此需要并行测算经营现金流口径（`OCF`）与扣除资本开支后的自由现金流口径（`OCF − CapEx`），并纳入资本化利息敏感度：计入 10.4 亿美元资本化利息令 **Intel Corporation**（INTC）扣 `CapEx` 覆盖降至 `0.62×`，MSFT、META 及芯片卖方 NVDA、AVGO 稳居对冲区，ORCL 与 **CoreWeave, Inc.**（CRWV）则跌入庞氏区。
+单看经营现金流（OCF）容易产生虚假安全感，因为重资本周期里的扩产支出无法一夜归零。并列测算 OCF 与扣除资本开支（OCF − CapEx）两套口径后，分化立现：Microsoft（MSFT）、Meta Platforms（META）与芯片卖方 NVDA、AVGO 双口径均稳居对冲区；Intel（INTC）计入 10.4 亿美元资本化利息后扣 CapEx 覆盖率降至 0.62 倍的投机区；AMZN、Oracle（ORCL）与 CoreWeave（CRWV）扣 CapEx 后则落入庞氏区。
 
-实务读表还要防住三类口径假象：ORCL 近四季 469.4 亿美元 OCF 内含 160.0 亿美元客户存款流入，CRWV 二季报区分追索与非追索后一年内到期债务为 7,513 M 美元（高于年报代理读数 6,180 M）[^zh-claims-bridge-minsky-posture--orcl-10q-q1fy27]，[^zh-claims-bridge-minsky-posture--crwv-10q-26q2]，而金融子公司与结转周期规则同样会改写覆盖率读数（季报未更新年度到期表时设 400 天结转窗口顺延读取；CAT 合并口径 13,035 M 美元一年到期债务中 12,999 M 属 Cat Financial 滚动短债，对应 11,051 M 一年到期融资应收款与 15,774 M 投资回款，因此制造业姿态改按 MP&E 的 525 M 利息与 36 M 到期本金核算）。[^zh-claims-bridge-minsky-posture--cat-10q-26q3]
+实务核表还需排掉三处口径假象：ORCL 近四季 469.4 亿美元 OCF 内含 160.0 亿美元客户押金流入，CRWV 二季报合并追索与非追索口径后的一年内到期债务实为 75.13 亿美元（高于主表简项 61.80 亿美元）[^zh-claims-bridge-minsky-posture--orcl-10q-q1fy27]，[^zh-claims-bridge-minsky-posture--crwv-10q-26q2]，而工业企业的金融子公司短债更需提前剥离（例如 CAT 合并报表 130.35 亿美元一年内到期债务中，有 129.99 亿美元属于 Cat Financial 滚动短债，资产端对应着 110.51 亿美元一年到期融资应收款与 157.74 亿美元投资回款；改按制造端 MP&E 自身的 5.25 亿美元利息与 0.36 亿美元到期本金核算，覆盖率即从合并层面的 1.26 倍还原为 23.59 倍强对冲）。[^zh-claims-bridge-minsky-posture--cat-10q-26q3]
 
 ## 投机与庞氏路径的融资节点与窗口分层 {#nb-f04-financing-window}
 
@@ -211,11 +209,11 @@ CRWV 三态融资窗口传导链：筹资渠道、发行条款与非价格权重
 
 股价与利差用于测算新债票息和增发稀释股数，窗口开合权重仍依据债务契约与到期结构判断
 
-CRWV 融资窗口三态传导图：开（P1/P4）走 DDTL 与高收益债再融资；收窄（P2/P5）无担保高收益债约 15% YTM 与 5 年 CDS 1194.5bp，迫使部分依赖股权增发；关上（P3）无担保市场闭门，仅靠已承诺 DDTL（SOFR+5.5%）撑至在建 2.3 GW 停产或 15 美元低价救援增发。
+CRWV 融资窗口三态传导图：开（P1/P4）走 DDTL 与高收益债再融资；收窄（P2/P5）无担保高收益债约 15% YTM 与 5 年 CDS 1,194.5 bp，迫使部分依赖股权增发；关上（P3）无担保市场闭门，仅靠已承诺 DDTL（SOFR + 5.5%）撑至在建 2.3 GW 停产或 15 美元低价救援增发。
 
 **每条路径内部按对应局面的筹资条款重算利息支出、股权增发量与资本开支上限，同时严守窗口权重只来自契约与非价格事实。**
 
-融资节点里增发价格的设定，同样要防住偷懒照抄现价的偏差（近期已在执行的 ATM 市价增发，发行价可以锚定当前市价；但如果是推演未来 1–3 年面临信用或盈利冲击时的救援增发，发行价必须跟着那条路径自身的经营基本面与估值结果走——例如 CRWV 停产收缩路径里按 15 美元发行救援股本募资 3,000 M 美元，而不是仍按 53 美元以上市价虚构低稀释筹资）。
+融资节点里增发价格的设定，同样要防住偷懒照抄现价的偏差（近期已在执行的 ATM 市价增发，发行价可以锚定当前市价；但如果是推演未来 1–3 年面临信用或盈利冲击时的救援增发，发行价必须跟着那条路径自身的经营基本面与估值结果走——例如 CRWV 停产收缩路径里按 15 美元发行救援股本募资 30.0 亿美元，而不是仍按 53 美元以上市价虚构低稀释筹资）。
 
 ## 净股数路径与管理层一致性校验 {#nb-f04-dilution-alignment}
 
@@ -225,13 +223,13 @@ CRWV 融资窗口三态传导图：开（P1/P4）走 DDTL 与高收益债再融�
 
 期末净股数 ＝ 期初 − 回购 + RSU/期权归属 + 路径融资增发；SBC 不在利润表与分母重复扣减
 
-净股数路径与管理层一致性对照：左侧 CAT（2026 DEF 14A / Q3 10-Q）考核挂钩营业利润、OPACC、3Y ROIC 与相对 TSR，无回购价格上限，前三季以约 773 美元/股执行回购并剩 7,192 M 美元授权；右侧 AMZN（2026 DEF 14A / Q3 10-Q）自 2023 年起零普通股回购，期末未归属 RSU 达 223.3 M 股（2027 年计划归属 99.4 M 股），固定美元授予包在低股价期会反向放大股数稀释。
+净股数路径与管理层一致性对照：左侧 CAT（2026 DEF 14A / Q3 10-Q）考核挂钩营业利润、OPACC、3Y ROIC 与相对 TSR，无回购价格上限，前三季以约 773 美元/股执行回购并剩 71.92 亿美元授权；右侧 AMZN（2026 DEF 14A / Q3 10-Q）自 2023 年起零普通股回购，期末未归属 RSU 达 2.23 亿股（2027 年计划归属 0.99 亿股），固定美元授予包在低股价期会反向放大股数稀释。
 
 **来源：CAT 与 AMZN 2026 年 DEF 14A 股东大会委托书及 Q3 2026 Form 10-Q；任何路径里的融资增发与 RSU 归属均只计一次。**
 
 回购价格与管理层激励结构，直接决定净股数路径最终增厚还是摊薄留存股东价值，这正是[《资本配置、激励与每股结果》](https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/)与管理层利益一致性核查的落脚点。[^zh-claims-bridge-minsky-posture--cat-def14a-26]，[^zh-claims-bridge-minsky-posture--cat-10q-26q3] 当高管考核只锚定营业利润、ROIC 与相对 TSR 而不设回购价位上限时，高位回购仍会消耗现金；而零回购叠加固定美元包股权激励，在股价低迷期则会反向放大未来授予股数。[^zh-claims-bridge-minsky-posture--amzn-10q-26q3]，[^zh-claims-bridge-minsky-posture--amzn-def14a-26]
 
-把索取权桥接、双口径 `Minsky` 姿态与净股数路径全部锁定后，我们才拿到真正站得住脚的“我方每股价值”。接下来把当前市价放回这套价值区间，一旦两者拉出明显缺口，就要进入[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)，请出站在对面交易的对手盘来检验我们的盲区。
+把索取权桥接、双口径 Minsky 姿态与净股数路径全部锁定后，我们才拿到真正站得住脚的“我方每股价值”。接下来把当前市价放回这套价值区间，一旦两者拉出明显缺口，就要进入[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)，请出站在对面交易的对手盘来检验我们的盲区。
 
 [^zh-claims-bridge-minsky-posture--minsky-1992]: Hyman P. Minsky，[The Financial Instability Hypothesis（Working Paper No. 74）](https://www.levyinstitute.org/pubs/wp74.pdf)，Jerome Levy Economics Institute，1992 年 5 月。
 [^zh-claims-bridge-minsky-posture--amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），债务面值、融资租赁、未起租租约、设备采购义务、对外投资及未归属 RSU 明细。
@@ -516,7 +514,7 @@ COST 走了另一条路。它主动把商品加价压到极薄，采购与门店
 
 许多投研讨论之所以吵不出结果，是因为把“报表算没算错”和“未来怎么看”混在一锅里争辩。更清晰的办法是把复核拆成互不干扰的两条轨道：
 
-- **客观账目核查轨**：专门检查会计恒等式、附注口径、折现公式与单位换算有没有硬伤，不掺杂多空立场，按`成立`、`部分成立`、`不成立`如实勘误。
+- **客观账目核查轨**：专门检查会计恒等式、附注口径、折现公式与单位换算有没有硬伤，不掺杂多空立场，按成立、部分成立或不成立如实勘误。
 - **对手盘博弈轨**：强制站到今天按现价与我方反向交易的一侧——若我方估值高于现价就替卖出者立论，低于现价就替买入者立论，两者接近则双向拆解“同价不同梦”——再由未参与建模的独立复核视角逐条对照原始财报检验真伪。
 
 双轨复核与纯非价格钢人论证（Steelman）
@@ -527,18 +525,18 @@ COST 走了另一条路。它主动把商品加价压到极薄，采购与门店
 
 **把算账勘误与多空交锋分开后，既能及时修补己方计算疏漏，又能看清市场分歧究竟落在哪项经营假设上。**
 
-对手盘分析按两步推进。第一步先给交易对手画像，把**基本面对手盘**同受产品规则或考核约束的**结构性资金**区分开：前者围绕服务器折旧年限、新产能消化或利润率中枢与你得出相反判断；后者则受制于指数与主题 ETF 申赎、剔除负自由现金流标的的选股过滤器、高管 10b5-1 预设减持，或公司自身不设价格上限的加速股份回购（例如 **Caterpillar Inc.**（CAT）股价升至高位后对 AI 发电主题篮子的联动系数升至 \(\beta = 0.50\)，而对传统农机龙头 **Deere & Company**（DE）仅 \(0.06\)）。第二步构建**钢人论证**（Steelman），要求替基本面对手盘拼出逻辑最严密的反方经营路径，且每一条论据都只能引用已公开的非价格事实，不能拿“市场共识就是这么看”同义反复。
+对手盘分析分两步展开。第一步先区分**基本面对手盘**与受制度约束的**结构性资金**：前者围绕折旧年限、产能消化或稳态利润率得出相反结论；后者则受制于主题 ETF 申赎、剔除负自由现金流标的的风控筛选，或公司自身不设价格上限的加速回购（例如 Caterpillar（CAT）高位股价对 AI 发电主题篮子的联动 beta 升至 0.50，对传统农机同行 Deere（DE）仅 0.06）。第二步构建**钢人论证**（Steelman），替基本面对手盘搭出逻辑最严密的反方路径，且每条论据只准引用已公开的非价格事实。
 
 用 Agent 辅助撰写反方钢人论证时，尤需核查两类常见失真（一是为了增强反驳气势而张冠李戴乃至凭空捏造财报附注数据，故每一条反方论据都要回查原始披露页码与表项；二是把近期资金流向、卖方目标价或估值倍数扩张悄悄混进基本面段落，这类交易层线索应严格归入结构性供需与资金流项下单独评估）。
 
 ## 四步序贯价差拆解与反垃圾桶原则 {#nb-f06-waterfall}
 
-搭好钢人论证后，下一步是按固定先后顺序把 `当前市价 − 我方加权价值` 这一总价差拆进四个抽屉（A、B、C、D），逐项闭合 \(\sum A + \sum B + \sum C + D = \text{现价} - \text{我方价值}\)：
+搭好钢人论证后，下一步按固定顺序将现价与我方加权价值的总差额拆进四个抽屉，逐项闭合 \(\sum A + \sum B + \sum C + D = \text{现价} - \text{我方价值}\)：
 
-1. **A 类（己方漏算或口径差错）**：遗漏已披露的财报事实、跨表口径未对齐或计算公式出错；一经核实，直接修正己方底稿。
-2. **B 类（真实基本面分歧）**：面对同一批非价格事实，买卖双方对商业演化机制得出相反判断。此时**维持己方原有路径权重不变**，同时为每项分歧写下双方认输的可核验观察指标与截止日期（例如某分部未来两年的收入或营业利润率门槛），纳入后续跟踪清单。
-3. **C 类（估值参数分歧）**：合理范围内的风险折价系数 \(\lambda\)、竞争优势持续期或稳态增长率差异；只用于看清市场隐含的久期定价，绝不拿现价倒推修改己方中心参数。
-4. **D 类（制度约束与资金流）**：由被动篮子权重、回购执行、股权稀释或机构持仓限制引起的供需溢价或折价。此处严守**反垃圾桶原则**——凡归入 D 类的金额，都要附上可核实的交易或制度线索（或坦诚标明数据缺口），不能把解释不通的基本面价差随手扫进“市场情绪与资金面”。
+1. **A 类 · 口径或算术待修**：遗漏已披露附注、跨表口径错位或算式有误；核实后直接修补底稿。
+2. **B 类 · 真实基本面分歧**：基于同一批事实对商业演化得出相反判断；**维持原路径权重不变**，同步写明带截止日的双向观察路标。
+3. **C 类 · 估值参数分歧**：合理区间内的风险系数 \(\lambda\) 或稳态增速差异；用于读出市场隐含久期，不拿现价倒推己方参数。
+4. **D 类 · 制度约束与资金流**：被动篮子申赎、无价限回购或持仓限制带来的供需折溢价；严守**反垃圾桶原则**，每笔归因均须附上可核实的交易或制度线索。
 
 A / B / C / D 四步序贯价差拆解（AMZN 与 CAT 财报实证）
 
@@ -554,7 +552,7 @@ CAT 买方对手盘序贯归因瀑布：我方同日期望 340.20 美元，经�
 
 替交易对手写钢人论证时，分析者或 Agent 同样可能为了“把价差凑圆”而夸大事实、弄混披露时态，甚至读错分部重分类附注。因此还需一道**独立原件复核**——不看双方的辩论摘要，直接翻回 SEC Form 10-K、10-Q 与委托书原文逐项验算。[^zh-counterparty-analysis-firewall--cat-10q-26q3]
 
-**Amazon.com, Inc.**（AMZN）与 CAT 的复核过程清楚展现了这道把关的分量：[^zh-counterparty-analysis-firewall--amzn-10q-26q3]，[^zh-counterparty-analysis-firewall--cat-10k-25] 在 CAT 上，原件核查发现反方草稿将铁路业务从动力与能源（P&E）重分类至资源工业（RI）误当成了“资产剥离”，还把远期产能扩建计划写成了当季已交付量；剔除失实指控后，己方真正需要修补的 A 类误差从每股 `+26.04 美元`大幅回落至 `+5.51 美元`。反过来在 AMZN 上，原件核查坐实了己方初稿把 10% 纯下行未知余量直接除以 `0.90` 抹平、导致期望价值虚高 `14.86 美元/股`（A1），同时指出各路径漏掉了联邦贸易委员会（FTC）广告反垄断诉讼的观察节点（B3）。
+Amazon（AMZN）与 CAT 的实证复核直观体现了原件把关的作用：[^zh-counterparty-analysis-firewall--amzn-10q-26q3]，[^zh-counterparty-analysis-firewall--cat-10k-25] 在 CAT 上，翻回季报分部附注即发现反方草稿把铁路业务的内部重划误读成“资产剥离”，剔除这类时态与口径失实后，己方真正待修的 A 类偏差从草稿的 +26.04 美元/股大幅压回 +5.51 美元/股；而在 AMZN 上，复核坐实了初稿将 10% 纯下行余量直接归一化抹平（导致估值虚高 14.86 美元/股），并补齐了反垄断诉讼跟踪路标。
 
 原件复核与权重隔离门：修补事实疏漏，锁住非价格权重
 
@@ -564,7 +562,7 @@ CAT 买方对手盘序贯归因瀑布：我方同日期望 340.20 美元，经�
 
 **即便企业自身现金充裕（如 CAT 制造业），复核时也要同步检查下游买方融资条件恶化对预付款的传导，以及高位无价限回购对每股价值的反噬。**
 
-复核 B 类分歧时，还要重点检查预先设定的观察路标是否**双向对称**。如果看空判断只写了“利润率跌破某条线证明我对”，却没写“收入与利润率连续守住哪条线说明买方对手盘看对了”（例如 CAT 2027–2028 年合并收入维持 `≥ 820 亿美元`且扣重组营业利润率 `≥ 21.0%`，或 AMZN AWS 营业利润率跌破 `31.0%` 与守住 `34.0%` 的对称标尺），跟踪过程就会变成只找有利证据的单向确证。[^zh-counterparty-analysis-firewall--cat-def14a-26]
+复核 B 类分歧时，还要核查观察路标是否**双向对称**。若看空判断只写“利润率跌破某条线算我对”，却不写“收入与利润率守住哪条线算买方对手盘看对”（如 CAT 2027–2028 年合并收入守住 820 亿美元以上且营业利润率不低于 21.0%，或 AMZN AWS 营业利润率跌破 31.0% 与守住 34.0% 的对称门槛），后续跟踪就会退化成单向找证据。[^zh-counterparty-analysis-firewall--cat-def14a-26]
 
 一旦复核揪出了牵动路径结构或权重的真问题（比如漏掉了市场共识对应的经营路径，或下行余量处理不当），稳妥的纪律是先单独登记待办，留到下一轮屏蔽股价的纯基本面重估中修改，而不在盯着盘面价差做拆解的当下顺手拨动权重（把“看着现价找盲区”和“凭非价格证据定权重”从时间与工序上彻底隔开，既能把对手盘暴露出来的真疏漏逐一修好，又能防止分析者在潜意识里把权重调到离现价更近的舒适区）。
 
@@ -582,7 +580,7 @@ CAT 买方对手盘序贯归因瀑布：我方同日期望 340.20 美元，经�
 
 **事前留档配合到期基本面复核，把每一次研究偏差转化为下一轮跨公司研究的防错经验。**
 
-等到最初设定的 1–3 年观察期满，检验研究质量的标尺并非当天的二级市场股价，而是把期间真正实现的营业收入、利润率、资本开支与净股数代回当年的估值框架，重算“按事后真实经营结果看，当初那家公司到底值多少钱”。每一处显著偏差都可以归结为`当初没问到这个问题`、`问到了没查全材料`、`材料在手却漏想了传导链`或`财报口径算错`四类原因，这套复盘与常见财报口径排雷会在第五幕[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)集中展开。
+等到 1–3 年观察期满，检验研究质量的标尺并非到期当天的股价，而是把实际兑现的收入、利润率、资本开支与净股数代回原估值框架，重算“按真实经营结果看当初到底值多少”。显著偏差可归入没问到关键问题、没查全材料、漏想了传导链或算错财报口径四类，具体排雷与复盘方法在第五幕[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)展开。
 
 [^zh-counterparty-analysis-firewall--amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），三级 AI 实验室投资、AWS 积压、未起租租约、FTC 广告诉讼与未归属 RSU 明细。
 [^zh-counterparty-analysis-firewall--cat-10q-26q3]: Caterpillar Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交（截至 2026-09-30），确定积压、合同负债、Rail 分部内部重分类与 ASR 回购执行。
@@ -707,7 +705,7 @@ CDS 赔付之所以严格依赖标准合同，是因为历史上曾出现过围�
 
 只盯住一家公司的财报做研究，容易被管理层的口径选择牵着走；可一旦把上下游二三十家企业和宏观信用数据同时摊开，零散的行业新闻与财务比率又很容易乱成一团麻。真正能够让多公司研究立得住的抓手，依然是复式记账背后的朴素公理：**甲公司的资本开支，必然对应乙公司的营业收入或合同负债；下游买方的资金缺口，迟早会在债券净发行、表外租约或上游厂商担保里现出原形。**
 
-承接第二幕的[《上下游分工与利润分配》](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)、[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)与[《判断交给 Agent，记账交给工具》](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-I)的人机分工思路，本篇展示怎样用 Agent 辅助搭建一张**跨公司三表对账网**，把分散在各家 SEC 财报里的利润、存量承诺与现金流串成可客观核验的产业链全景，并为第四幕[《组合共同暴露、共因上限与两层防线》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)提供扎实的预警依据。
+承接[《上下游分工与利润分配》](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)与[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)，本篇介绍如何借 Agent 搭建**跨公司三表对账网**，把散落在上下游几十份财报里的利润、存量承诺与现金流连成可核验的产业链账本，为[《组合共同暴露、共因上限与两层防线》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)提供客观预警信号。
 
 ## 从单家财报到跨公司四层对账网 {#nb-i02-four-statements}
 
@@ -715,7 +713,7 @@ CDS 赔付之所以严格依赖标准合同，是因为历史上曾出现过围�
 
 为了让几十家企业的几百项财务指标井然有序，最自然的办法是顺着会计骨架，把跨公司信息分层归入四个层面：
 
-前三个层面对应大家熟悉的三张财务报表——**利润传导层**追踪终端景气、量价联动与领先滞后指标，**资产负债存量层**清点积压订单、债务到期墙、未起租租约与或有担保，**现金流与筹资层**监测经营现金流、自由现金流及双口径 `Minsky` 偿债姿态；第四层单独设立**跨表勾稽对账层**，专门把买方的支出与卖方的收款、利润表的应计增长与现金表的真金白银摆到一起核对差额（分置四层之后，Agent 检索与人工复核都能各司其职：查景气拐点看利润传导层的领先订单，查隐性杠杆看资产负债存量层的附注承诺，查断裂风险看现金流层的跑道覆盖，而一旦上下游增速或利润与现金拉出异常裂口，全部在对账层集中亮灯）。
+前三个层面对应大家熟悉的三张财务报表——**利润传导层**追踪终端景气、量价联动与领先滞后指标，**资产负债存量层**清点积压订单、债务到期墙、未起租租约与或有担保，**现金流与筹资层**监测经营现金流、自由现金流及双口径 Minsky 偿债姿态；第四层单独设立**跨表勾稽对账层**，专门把买方的支出与卖方的收款、利润表的应计增长与现金表的真金白银摆到一起核对差额（分置四层之后，Agent 检索与人工复核都能各司其职：查景气拐点看利润传导层的领先订单，查隐性杠杆看资产负债存量层的附注承诺，查断裂风险看现金流层的跑道覆盖，而一旦上下游增速或利润与现金拉出异常裂口，全部在对账层集中亮灯）。
 
 跨公司四层对账结构：从单家三表披露到产业链勾稽
 
@@ -731,7 +729,7 @@ CDS 赔付之所以严格依赖标准合同，是因为历史上曾出现过围�
 
 把多家公司的报表拉到同一张表上比较很方便，可一旦忽略会计属性差异，很容易算出貌似惊人、实则荒谬的结论。跨公司数据整理需要提前立下三道防错规矩：
 
-第一，严格区分**流量（Flow）、存量（Stock）与价格（Price）**：例如 **NVIDIA Corporation**（NVDA）披露的 1,085 亿美元数据中心租赁与云担保上限，以及 **Broadcom Inc.**（AVGO）约 430 亿美元的机柜残值支持，都是横跨十余年的**资产负债表外或有存量敞口**，只能跟它们的账面净现金或长期资产存量对照，绝不能拿去和单季或单年的利润表流量直接加减；第二，**未披露科目绝不静默当成零**：不同公司财报颗粒度不一，某家企业从未在报表里单列客户预收款或分部订单积压时，必须老实记为`未披露`，一旦在表格里随手填上 `0`，就会凭空捏造出对账缺口或虚假安全垫；第三，**严守历史披露时点**：横向复盘过去某个季度的产业状态时，只能调用截至当天已经公开的财报和供应链关系，不能拿两年后才曝光的大客户依赖去倒推当时的已知风险（以 NVDA 与 AVGO 为例，把约 1,515 亿美元的表外担保总上限明确定位在存量或有负债层后，分析问题才会准确落在“一旦 2028 年后下游非投资级租户违约，年化赔付流出占上游自由现金流几成”，避免出现拿十年担保总额直接冲减当年净利润的量纲错误）。[^zh-cross-company-three-statements--nvda-8k]，[^zh-cross-company-three-statements--avgo-8k]
+第一，严格区分**流量、存量与价格**：跨越十余年的表外租赁担保上限属于存量或有义务，只能同净现金等存量对照，不能同单年营收或利润混减；第二，**未单列科目不补零**：财报颗粒度不一时应显式标为未披露，随手填零会凭空制造对账缺口；第三，**严守文件公开日**：复盘历史截面只调用当日已披露的原件，防止事后视角穿越（例如 NVIDIA（NVDA）1,085 亿美元数据中心及云担保上限与 Broadcom（AVGO）约 430 亿美元机柜残值支持，合计约 1,515 亿美元均归入资产负债存量层；分析焦点因而落在“若 2028 年后非投资级租户违约，年化赔付占当期自由现金流几成”，避免拿多年担保总额直接冲减单年利润的量纲错误）。[^zh-cross-company-three-statements--nvda-8k]，[^zh-cross-company-three-statements--avgo-8k]
 
 跨公司对账的三道底层数据纪律
 
@@ -747,7 +745,7 @@ CDS 赔付之所以严格依赖标准合同，是因为历史上曾出现过围�
 
 在干净的底层报表之上观察行业周期，还需要处理三个常见的统计盲点：同一行业内不同指标的反应时差、公司会计重分类造成的历史断层，以及企业体量悬殊带来的加权扭曲。
 
-首先，把同一产业链指标按**领先、同步与滞后**分层对照，才能在总营收见顶前抓到拐点——比如民航客运周转量往往领先于航空制造工业产出，军工新签合同订单领先于国防财政实际拨付，上游设备商的新增客户预付款领先于其交付确认收入；其次，遇到公司调整统计口径（如 **Cummins Inc.**（CMI）调整剩余履约义务披露边界）或新上市企业基数极低（如 **CoreWeave, Inc.**（CRWV）上市初期），应从新口径起点切开重算，避免硬拼失真同比；最后，跨公司汇总上下游增速时，**必须采用美元总金额加权而非简单等权平均**（以 2026 年 AI 基础设施买卖双方对账为例：把 **Oracle Corporation**（ORCL）与 CRWV 纳入买方后，6 家买方合计资本开支 7,115.81 亿美元，2 家核心算力芯片卖方合计相关收入 3,920.73 亿美元。若按简单等权平均计算，买方平均增速高达 +110.60%，对比卖方 +66.03% 会拉出 +44.57 个百分点的虚假警报；一旦改按美元总规模加权同比计算，买方整体增速为 +94.56%、卖方为 +74.14%，增速差收敛至 +20.41 个百分点的正常设备交付与基建配套区间）。[^zh-cross-company-three-statements--orcl-q1]，[^zh-cross-company-three-statements--crwv-q2]
+一是将同链条指标按**领先、同步与滞后**分层，用新签合同与客户预收款的拐点提前预警滞后交付收入；二是遇到企业重划统计边界（如 Cummins（CMI）调整剩余履约义务口径）或新股低基数（如 CoreWeave（CRWV）上市初期）时切开断点重算；三是跨公司汇总上下游增速时**按美元总金额加权**，避免小基数样本拉偏行业均值（以 2026 年 AI 基础设施对账为例：纳入 Oracle（ORCL）与 CRWV 后，6 家买方合计资本开支 7,115.81 亿美元，对比 2 家芯片卖方相关收入 3,920.73 亿美元；简单等权平均会报出 +44.57 个百分点的虚假撕裂，改按美元总规模加权后，买方 +94.56% 对卖方 +74.14%，增速差收敛至 +20.41 个百分点的正常配套区间）。[^zh-cross-company-three-statements--orcl-q1]，[^zh-cross-company-three-statements--crwv-q2]
 
 跨公司周期校准：领先滞后背离识别与美元规模加权对账
 
@@ -763,17 +761,17 @@ AI 基础设施买卖双方增速对账：按简单等权算术平均计算，6 
 
 把这套四层对账方法放到 2026 年三季报后的 AI 算力与供电基础设施链条上，就能一次看清宏观债市、下游买方与上游卖方三环之间真实的资金紧绷点。
 
-我们将美国企业债市场利差与净发行量，同 **Alphabet Inc.**（GOOGL）、**Amazon.com, Inc.**（AMZN）、**Microsoft Corporation**（MSFT）、**Meta Platforms, Inc.**（META）、ORCL、CRWV 六家买方的现金流及表外承诺，以及 **Caterpillar Inc.**（CAT）、**ASML Holding N.V.**（ASML）、**Taiwan Semiconductor Manufacturing Company Limited**（TSM）、NVDA、AVGO、**Dell Technologies Inc.**（DELL）六家卖方的预收款、表外担保与融资应收放在同一张面板上核对（全景核对同样需要坦白标出公开数据的盲区：例如非公开长协的传统存储芯片交割价拐点，以及各州电网与环保机构尚未集中汇编的数据中心排放许可积压，都应如实列为“待补充观察项”，不用二手传闻勉强填数）。[^zh-cross-company-three-statements--fed-z1]，[^zh-cross-company-three-statements--googl-q3]，[^zh-cross-company-three-statements--cat-q3]
+我们将全美企业债净发行与信用利差，同六家核心算力买方的现金流及表外租约、六家关键芯片与设备卖方的预收款及表外兜底并排对账，集中定位资金链最紧绷的环节（买方涵盖 Alphabet（GOOGL）、Amazon（AMZN）、Microsoft（MSFT）、Meta Platforms（META）、ORCL 与 CRWV；卖方涵盖 Caterpillar（CAT）、ASML Holding（ASML）、TSMC（TSM）、NVDA、AVGO 与 Dell Technologies（DELL）。同时如实单列公开披露盲区，如非公开存储长协交割价与各州环评积压，不用传闻勉强填数）。[^zh-cross-company-three-statements--fed-z1]，[^zh-cross-company-three-statements--googl-q3]，[^zh-cross-company-three-statements--cat-q3]
 
 AI 基础设施资金链全景对账：宏观信用、买方缺口与卖方担保
 
 三环并置可见：公开债市整体仍宽，但高杠杆买方缺口已借预收与担保传回上游
 
-AI 基础设施资金链三环对账图（2026Q3 财报截面）：第一环宏观信用与发债底座显示 Moody's Baa 利差 1.538% 与美联储超额债券溢价 EBP −0.39% 仍处宽松位，但五家买方已吸纳全美非金融企业净发债（Fed Z.1）的 61.8%，且 CRWV 2032 债券收益率达约 15.0%；第二环买方现金与表外承诺显示四巨头资本开支与经营现金流增速差达 +60.5 个百分点，六家买方未起租租赁合计 1.34 万亿美元，AMZN、ORCL、CRWV 三家扣 CapEx 后呈 Minsky 庞氏姿态，GOOGL 去重后表外兜底达 985 亿美元；第三环卖方预收与信用回流显示 CAT、ASML、TSM 预收款领先收入 1 至 4 季，同时 NVDA（1,085 亿美元）与 AVGO（约 430 亿美元）合计背负约 1,515 亿美元表外租赁与残值担保，DELL 厂商融资半年拖累经营现金流 64.04 亿美元。
+AI 基础设施资金链三环对账图（2026 Q3 财报截面）：第一环宏观信用与发债底座显示 Moody's Baa 利差 1.538% 与美联储超额债券溢价 EBP −0.39% 仍处宽松位，但五家买方已吸纳全美非金融企业净发债（Fed Z.1）的 61.8%，且 CRWV 2032 债券收益率达约 15.0%；第二环买方现金与表外承诺显示四巨头资本开支与经营现金流增速差达 +60.5 个百分点，六家买方未起租租赁合计 1.34 万亿美元，AMZN、ORCL、CRWV 三家扣 CapEx 后呈 Minsky 庞氏姿态，GOOGL 去重后表外兜底达 985 亿美元；第三环卖方预收与信用回流显示 CAT、ASML、TSM 预收款领先收入 1 至 4 季，同时 NVDA（1,085 亿美元）与 AVGO（约 430 亿美元）合计背负约 1,515 亿美元表外租赁与残值担保，DELL 厂商融资半年拖累经营现金流 64.04 亿美元。
 
 **单看上游利润率一片繁荣，拉通三环对账后才能看清下游发债挤出与上游担保回流怎样绑在同一根信用绳索上。**
 
-把三环拼成一张整图后，跨公司三表印证的实战价值便一目了然：它不替投资者拍脑袋预测下季度哪只股票涨跌，而是把看似分散在十几份 10-Q 与宏观统计里的信用利差、未起租租约和上游兜底连成一条清晰的传导链，直接告诉账户管理人“此刻哪些持仓共享着同一根资金绷弦、什么时候该收紧共同暴露或评估阶段性对冲”。当然，跨公司拉通的数据越多，读错附注口径、漏抓财报标签或重算租赁支出的风险也随之放大——主线最后一篇[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)就来系统拆解这些实战排雷经验与前向复盘闭环。
+三环并置后，分散在十几份季报与宏观统计里的发债挤出、表外租约棘轮和上游担保回流便连成同一条传导链，直接提示组合层“哪些持仓正绑在同一根信用绳索上、何时需收紧共同暴露或评估阶段性对冲”。跨公司汇总的数据越多，附注重算与标签漏抓的风险也随之放大，主线收束篇[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)接着拆解口径排雷与前向复盘闭环。
 
 [^zh-cross-company-three-statements--nvda-8k]: NVIDIA Corporation，[Form 8-K（2026-08-17 SB Energy / Portsmouth 租赁担保公告）](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm) 及 [Q2 FY2027 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm)，合计 1,085 亿美元长期租赁及云担保上限归属存量或有义务。
 [^zh-cross-company-three-statements--avgo-8k]: Broadcom Inc.，[Form 8-K（2026-10-27 SPV 机柜残值担保公告）](https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm)，72.5% SPV 机柜残值支持敞口约 430 亿美元。
@@ -1221,9 +1219,9 @@ Boeing FY2024–FY2025（M 美元）：2024 FCF −14,310，被迫于 2024 年 1
 
 语言 / Language: zh · 更新 / Revised: 2026-11-29
 
-需求加速扩张时，产业链的资金账目往往先于利润表露出裂口。截至 2026 年三季报，**Microsoft Corporation**（MSFT）、**Meta Platforms, Inc.**（META）、**Alphabet Inc.**（GOOGL）与 **Amazon.com, Inc.**（AMZN）过去十二个月（TTM）资本开支合计达 6,153.6 亿美元（同比 +86.61%），同期经营现金流（OCF）仅增长 26.10%，资本开支与经营现金流的增速剪刀差拉开到 60.51 个百分点；再把 **Oracle Corporation**（ORCL）与 **CoreWeave, Inc.**（CRWV）算进来，六家买方 TTM 资本开支扩至 7,115.8 亿美元（同比 +94.56%），对照 7,306.7 亿美元经营现金流，合计自由现金流缓冲已压缩至 +190.9 亿美元。
+需求加速扩张时，产业链的资金账目往往先于利润表露出裂口。截至 2026 年三季报，Microsoft（MSFT）、Meta Platforms（META）、Alphabet（GOOGL）与 Amazon（AMZN）过去十二个月（TTM）资本开支升至 6,153.6 亿美元（同比 +86.61%），经营现金流（OCF）仅增 26.10%，增速剪刀差达 60.51 个百分点；纳入 Oracle（ORCL）与 CoreWeave（CRWV）后，六家买方 TTM 资本开支达 7,115.8 亿美元，相对 7,306.7 亿美元 OCF，自由现金流缓冲已压薄至 +190.9 亿美元。
 
-截至 2026 年 6 月 30 日，美国非金融企业公司债净发行 3,654.56 亿美元中，五家跟踪买方净发债 2,259.77 亿美元、占比 61.8%[^zh-demand-inventory-capacity-cycles--fred-z1]。承接[《收入增长与市场预期》](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/)、[《成本结构与经营杠杆》](https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/)与[《上下游分工与利润分配》](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)，本篇沿时间轴追踪表外租约锁死、买方跑道分层与卖方 0–8 季时滞。
+外部债市同样显出集中吸金迹象：截至 2026 年二季度末，全美非金融企业公司债净发行 3,654.56 亿美元中，五家算力买方即占去 2,259.77 亿美元（61.8%）[^zh-demand-inventory-capacity-cycles--fred-z1]。承接[《上下游分工与利润分配》](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)，本篇沿时间轴拆解表外租约棘轮、买方现金跑道分层与卖方 0–8 季传导时滞。
 
 ## 短周期服务器弹性与 1.34 万亿表外租赁棘轮 {#nb-d06-capex-vs-ratchet}
 
@@ -1245,7 +1243,7 @@ Boeing FY2024–FY2025（M 美元）：2024 FCF −14,310，被迫于 2024 年 1
 
 外部资金一旦收紧，六家 AI 买方不会在同一季度集体停止下单，原因在于它们自身的**资金跑道**（Cash Runway）拉开了五档落差。若做一次严苛冻结压力测试——假设外部发债窗口突然关闭，账面现金扣除依赖于继续扩产的客户押金、扣除 12 个月到期债务再扣除三级流动性 AI 实验室股权——高杠杆的算力租户会最先撞墙，而完全内生自足的软件巨头则几乎不受外部利率摆布。
 
-信用利差与权益回撤已提前反映分层：投资级基准 Moody's Baa 利差（`BAA10Y`）尚处 1.538% 低位[^zh-demand-inventory-capacity-cycles--fred-baa]，而 CRWV 2032 无担保债收益率升至约 15.0%、五年期 CDS 达 1,194.5 bp，GOOGL 股价亦曾回撤 29.27%。严苛冻结跑道与防守方融资跑道的落差及其对[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/) `Minsky` 分级的传导，可切换下图对比：
+债市定价已提前映射这五档分化：投资级基准 Moody's Baa 利差（`BAA10Y`）仍处 1.538% 低位[^zh-demand-inventory-capacity-cycles--fred-baa]，CRWV 2032 年无担保债收益率却已升至约 15.0%、五年期 CDS 走阔至 1,194.5 bp。严苛冻结口径与防守方融资口径的跑道落差（及其与[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)的衔接）见下图：
 
 买方现金流跑道五档分层：严苛冻结口径 vs. 防守方融资口径
 
@@ -1259,9 +1257,9 @@ Boeing FY2024–FY2025（M 美元）：2024 FCF −14,310，被迫于 2024 年 1
 
 ## 卖方五层传导时滞（0–8 季）与双业务周期错位 {#nb-d06-seller-lags}
 
-买方分批刹车后，收缩沿“订单—排产—预收—交付—折旧”横跨 0 至 8 季传遍卖方：按周交付的 L1 整机 **Dell Technologies Inc.**（DELL）、WIWYNN 与随现货定价的 L3 存储 Nanya、**Micron Technology, Inc.**（MU）、SK hynix 在 0–4 季率先遇冷；上游 **NVIDIA Corporation**（NVDA）、**Broadcom Inc.**（AVGO）、ASML、TSM、INTC 与 L5 电力设备则因 2028 年后担保尾盘或厚积压订单，砍单初季 GAAP 收入仍可能新高。
+买方分批踩刹车后，紧缩冲击会沿“订单—排产—预收—交付”跨越 0 至 8 个季度逐层上传：短交期的 L1 整机组装 Dell Technologies（DELL）、Wiwynn（6669，台湾）与高价格弹性的 L3 存储 Nanya Technology（2408，台湾）、Micron Technology（MU）、SK hynix（000660，韩国）在 0–4 季率先降温；而 L2 芯片 NVIDIA（NVDA）、Broadcom（AVGO）、L4 光刻代工 ASML Holding（ASML）、TSMC（TSM）、Intel（INTC）及 L5 重型电力设备因积压深厚，买方砍单初季的 GAAP 营收往往仍在创新高。
 
-这种时间差常被单一公司内部多条业务线的周期背离掩盖：**Caterpillar Inc.**（CAT）发电分部 Q3 增 30% 且握有 780 亿美元积压订单，工程机械却面临 Q4 16 亿美元经销商去库存[^zh-demand-inventory-capacity-cycles--cat-10q]；**Cummins Inc.**（CMI）动力系统握有 81 亿美元 RPO，却同时受北美重卡萎缩与零排放亏损拖累[^zh-demand-inventory-capacity-cycles--cmi-10q]，详见[《业务集合与共享资源》](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-D)。
+单家工业龙头内部的多业务周期错位还会掩盖真实拐点：Caterpillar（CAT）发电业务三季度增长 30% 并握有 780 亿美元积压，工程机械却面临四季度 16 亿美元经销商去库存[^zh-demand-inventory-capacity-cycles--cat-10q]；Cummins（CMI）动力系统手握 81 亿美元 RPO，同时承受北美重卡萎缩与零排放部门亏损[^zh-demand-inventory-capacity-cycles--cmi-10q]（多业务合并分析见[《分部、共同成本与合并》](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/)）。
 
 卖方五层传导时滞（0–8 季）：从整机与存储到光刻代工与电力交付
 
@@ -1275,7 +1273,7 @@ Boeing FY2024–FY2025（M 美元）：2024 FCF −14,310，被迫于 2024 年 1
 
 ## 周期测量的口径陷阱与可证伪阈值 {#nb-d06-measurement-falsification}
 
-监测跨企业库存与资本开支周期时，**未加权算数平均**最易制造假警报：纳入 ORCL（+176.0%）与 CRWV（+139.9%）后，六家买方等权算术平均把增速拉至 +110.60%，相对芯片卖方（+66.03%）甩出 +44.57 pp 假张力；改用总规模**美元加权**后，+94.56% 对 +74.14% 使张力收敛至 +20.41 pp（覆盖率 55.1%），尚未越过红线。
+监测跨企业库存与资本开支周期时，**简单等权平均**极易制造假警报：纳入体量较小但翻倍扩产的 ORCL 与 CRWV 后，六家买方等权平均增速被拉高至 +110.60%，相对芯片卖方（+66.03%）甩出 +44.57 个百分点的假性裂口；改按总规模**美元加权**后，买方 +94.56% 对卖方 +74.14%，增速差收敛至 +20.41 个百分点（体量覆盖率 55.1%）。
 
 同样地，追踪高成长算力租户时，若沿用上年底 10-K 的 67.0% 客户集中度而忽略 Q2 10-Q 单季已降至 36%（第二、三大客户分别为 26% 与 10%），或漏读 12 个月到期债务在 XBRL（61.8 亿美元）与附注全口径（75.13 亿美元）之间的差异，就会得出相反结论；这类排雷细节将在[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)展开。
 
@@ -1283,11 +1281,11 @@ Boeing FY2024–FY2025（M 美元）：2024 FCF −14,310，被迫于 2024 年 1
 
 先清理聚合权重与报告频率口径坑，再以信用利差与预收流向设定退出边界
 
-周期测量除噪与双向证伪图：左侧口径除噪显示等权算术平均报出 +44.57 pp 假警报，美元加权收敛为 +20.41 pp（覆盖率 55.1%），CRWV 集中度须用 10-Q 36% 替代 10-K 67.0%、12M 债务按 75.13 亿取代 XBRL 61.8 亿；右侧双向证伪显示紧缩兑现（BAA10Y >= 2.134% 或 HY-IG >= 3.50pp 且 CAT/ASML/TSM 预收转负）对比宽松消化（资本开支与 OCF 增速差回落至 25 个百分点以内且高杠杆租户利差收窄）。
+周期测量除噪与双向证伪图：左侧口径除噪显示等权算术平均报出 +44.57 pp 假警报，美元加权收敛为 +20.41 pp（覆盖率 55.1%），CRWV 集中度须用 10-Q 36% 替代 10-K 67.0%、12M 债务按 75.13 亿取代 XBRL 61.8 亿；右侧双向证伪显示紧缩兑现（BAA10Y >= 2.134% 或 HY-IG >= 3.50 pp 且 CAT/ASML/TSM 预收转负）对比宽松消化（资本开支与 OCF 增速差回落至 25 个百分点以内且高杠杆租户利差收窄）。
 
 **先用美元加权和最新季报排掉测量噪音，再以利差与预收净流向作为多空假设的事前证伪门槛。**
 
-收束周期判断时，还要预先设定使多空假设失效的双向可证伪边界。当信用利差走阔（`BAA10Y >= 2.134%` 或高收益与投资级利差 `HY - IG >= 3.50 个百分点`）且 CAT、ASML、TSM 单季预收账款环比转为净流出时，意味着紧缩波正穿过 L4/L5 兑现；反之，若买方经营现金流加速追赶、把资本开支与 OCF 的同比增速剪刀差压回 25 个百分点以内，同时高杠杆算力租户的信用利差显著收窄，则表明内生现金回收重新跟上了扩产步伐（对账基础数值参考：4 家云厂商基期资本开支合计 6,153.6 亿美元，加上 ORCL 756.6 亿美元与 CRWV 205.7 亿美元后六家买方合计 7,115.8 亿美元；对比 NVDA 与 AVGO 合计 3,920.7 亿美元，买卖双方体量覆盖率为 0.551）。
+收束周期判断时，还要预先设定使多空假设失效的双向可证伪边界。当信用利差明显走阔（`BAA10Y` 升至 2.134% 以上，或高收益与投资级利差走阔至 3.50 个百分点以上）且 CAT、ASML、TSM 单季预收款环比转为净流出时，意味着紧缩波正穿过 L4/L5 兑现；反之，若买方经营现金流加速追赶、把资本开支与 OCF 的同比增速剪刀差压回 25 个百分点以内，同时高杠杆算力租户的信用利差显著收窄，则表明内生现金回收重新跟上了扩产步伐（对账基础数值参考：4 家云厂商基期资本开支合计 6,153.6 亿美元，加上 ORCL 756.6 亿美元与 CRWV 205.7 亿美元后六家买方合计 7,115.8 亿美元；对比 NVDA 与 AVGO 合计 3,920.7 亿美元，买卖双方体量覆盖率为 0.551）。
 
 [^zh-demand-inventory-capacity-cycles--fred-z1]: Board of Governors of the Federal Reserve System / FRED，[BOGZ1FU104122005Q：美国非金融企业公司债净发行](https://fred.stlouisfed.org/series/BOGZ1FU104122005Q)，截至 2026-06-30 基数 3,654.56 亿美元；五家跟踪买方净发债合计 2,259.77 亿美元（占比 61.8%）。
 [^zh-demand-inventory-capacity-cycles--amzn-10q]: Amazon.com, Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交，未起租租赁 1,649.2 亿美元、设备采购承诺 1,596.4 亿美元及 TTM 未付 PP&E 变动 +267.8 亿美元（服务器占比取自 FY2025 Form 10-K）。
@@ -1450,15 +1448,15 @@ GAAP 盈利质量的三道体检：现金、折旧与分母
 
 财报季盘后同一份公告发出，股价常在几分钟内跳涨或重挫 10% 以上。面对同一段刚公布的营收、毛利率与资本开支，第一种做法是先盯住盘面涨跌，再用股价反推“市场一定知道了什么”，顺手下调或上调自己的信念；第二种做法先把截至研究日的一切申报与通话记录冻结成事实底稿，再独立对照经营假设与市场报价。[^zh-facts-judgments-price-firewall--finra-earnings]
 
-前文在[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)确立了“读清楚业务现在在哪里、市场现在押在哪条路径上”两个核心问题，在[《盈利质量与可比口径》](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)梳理了财报数字的口径陷阱。要把大规模 Agent 研究真正接进组合决策，必须先把事实与判断拆成两本账，并把市场价格挡在路径权重之外。
+前文在[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)确立了“读清楚业务现在在哪里、市场现在押在哪条路径上”两个核心问题，在[《盈利质量与可比口径》](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)梳理了财报数字的口径陷阱。要把大规模 Agent 研究接进组合决策，需要先将事实与判断拆成两本账，并把市场价格挡在路径权重之外。
 
 ## 事实、推断与判断的账本分层 {#nb-a05-layers}
 
 研究里最常见的问题，是把原始记录、推算结果和主观猜测揉进同一句话里。一旦后续新消息落地，读者根本分不清究竟是原始数据看错了、公式算错了，还是对竞争格局的判断错了。按信息性质把每一项输入拆进三层账本，能把可核查部分与可证伪部分彻底分开：
 
-1. **可核对事实**：截至研究时点已公开的一手记录，例如 SEC Form 10-K / 10-Q 报表科目、依据 Regulation FD 同步公开的业绩电话会原话、行业出货量或利率序列。[^zh-facts-judgments-price-firewall--sec-regfd] 每条事实标明出处与披露日期，不混入研究日之后才揭晓的后见信息。
-2. **定量推算**：由已核实的事实与明确公式直接算出的周转率、增速、覆盖倍数与折现现值，任何人拿同一组输入都能复算出完全一致的结果。
-3. **显式机制判断**：结合产业竞争与经营规律对未来作出的因果推演，包括路径分叉条件、关键敏感变量区间与证据权重，并同步写下“未来看到什么具体经营信号就修正这一判断”。
+1. **可核对事实**：截至研究日已公开的 SEC 报表科目、Regulation FD 电话会原话与宏观序列，逐条标明出处与披露日，隔绝后见信息。[^zh-facts-judgments-price-firewall--sec-regfd]
+2. **定量推算**：由已核实的事实与公开公式直接算出的周转率、覆盖倍数与折现现值，同一组输入可精确复算。
+3. **显式机制判断**：对业务演化路径、敏感区间与权重的因果推演，同步写明未来触发改主意的经营信号。
 
 四层隔离与“价格不进权重”防火墙
 
@@ -1476,10 +1474,10 @@ GAAP 盈利质量的三道体检：现金、折旧与分母
 
 守住“价格不是基本面”，并不意味着研究过程要蒙上眼睛假装看不见股价和信用利差。真正有效的纪律，是把价格、卖方一致预期和资金流严格收束在四条有明确边界的合法通道里：
 
-- **第一条通道：回报计算与现价位置读法**。拿到每条路径推出的 1–3 年终点价值后，现价才作为分母进入条件回报计算，并与国库券（如 `DTB3`）或同级信用债收益率横向对比；[^zh-facts-judgments-price-firewall--fred-dtb3] 现价落在哪两条路径之间，用来读出市场正在押注哪一种经营形态。
-- **第二条通道：共识世界覆盖检验**。当研究完成路径分叉时，可用卖方一致预期的营收或盈利反查“推演出的几条路径里，有没有一条能够容纳市场共识描绘的经营局面”。如果最高路径仍远低于共识，说明模型漏掉了一种可能的世界，需要按非价格经营逻辑补全路径，但新路径能否分到权重依然只看客户、产能与合约证据。
-- **第三条通道：对手盘分析与价差归因**。现价与我方加权价值拉出大幅缺口时，通过[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)站在反向交易侧拆解缺口；这一步可以揪出我方漏算的事实或公式错误，却严禁把资金流或现价本身当作调整权重的理由。
-- **第四条通道：折现率与再融资条款**。无风险利率曲线、股权风险溢价与公司二级市场债券利差决定了资本成本；对于[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)识别出的 `Minsky` 投机或庞氏型企业，二级市场债息与当前股价还会直接决定新发债票息与股权增发所需的稀释股数。
+- **条件回报与位置反读**：拿到各路径终点价值后，现价作为分母计算条件回报并与短期国库券（`DTB3`）横向对比，同时标出市场正押注哪一段经营区间。[^zh-facts-judgments-price-firewall--fred-dtb3]
+- **共识世界覆盖检验**：用卖方一致预期反查现有路径是否漏掉了市场共识描绘的经营世界；若漏掉则按非价格逻辑补出分支，权重仍只看订单与产能证据。
+- **对手盘价差拆解**：现价与加权价值拉出明显裂口时，经[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)排查己方漏算，不拿现价或资金流本身挪动权重。
+- **折现率与再融资条款**：债市利差与股价经[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)进入折现率，并决定 Minsky 投机或庞氏型企业的新债票息与增发稀释股数。
 
 反身性例外边界：股价波动与债务融资窗口的隔离门
 
@@ -1511,15 +1509,15 @@ GAAP 盈利质量的三道体检：现金、折旧与分母
 
 ## 财报落地后的真实边界校验 {#nb-a05-empirical}
 
-把防火墙规则放到两家 2026 年三季报后的真实公司上，可以直观看到“该进权重”和“不该进权重”怎样划清界线。2026 年 11 月初，**Amazon.com, Inc.**（AMZN）收盘价为 250.69 美元，低于按非价格经营证据推算的同日加权期望价值 292.68 美元；同期 **Caterpillar Inc.**（CAT）收盘价为 623.94 美元，远高于其同日加权期望价值 340.20 美元。[^zh-facts-judgments-price-firewall--amzn-10q-26q3]，[^zh-facts-judgments-price-firewall--cat-10q-26q3]
+把防火墙规则放到 2026 年三季报后的两家真实公司上，可以直观看到边界如何运转。2026 年 11 月初，Amazon（AMZN）收盘价 250.69 美元，低于非价格经营证据推算的同日加权价值 292.68 美元；同期 Caterpillar（CAT）收盘价 623.94 美元，显著高于其同日加权价值 340.20 美元。[^zh-facts-judgments-price-firewall--amzn-10q-26q3]，[^zh-facts-judgments-price-firewall--cat-10q-26q3]
 
-2026Q3 财报后的防火墙隔离实证：AMZN 负价差 vs. CAT 正价差
+2026 Q3 财报后的防火墙隔离实证：AMZN 负价差 vs. CAT 正价差
 
-AMZN 防火墙隔离实证：2026 年 11 月初现价 250.69 美元低于同日加权期望 292.68 美元，价差 -41.99 美元。左侧路径权重仅锚定 114,226 M 美元现金及有价证券、5 年期服务器折旧缩短、164,922 M 美元未起租租约及 159,640 M 美元设备采购义务；右侧 250.69 美元现价进入通道三对手盘分析，票据公允价值约为面值 89.5% 对应的 5.5%–6.5% 收益率进入通道四折现率与融资条件。
+AMZN 防火墙隔离实证：2026 年 11 月初现价 250.69 美元低于同日加权期望 292.68 美元，价差 −41.99 美元。左侧路径权重仅锚定 1,142.3 亿美元现金及有价证券、5 年期服务器折旧缩短、1,649.2 亿美元未起租租约及 1,596.4 亿美元设备采购义务；右侧 250.69 美元现价进入通道三对手盘分析，票据公允价值约为面值 89.5% 对应的 5.5%–6.5% 收益率进入通道四折现率与融资条件。
 
-CAT 防火墙隔离实证：2026 年 11 月初现价 623.94 美元大幅高于同日加权期望 340.20 美元，价差 +283.74 美元。左侧非价格证据保留 8,706 M 美元合同负债与历史周期波动；右侧 AI 电力主题资金流、约 773 美元/股无上限 ASR 回购均价与 T+47bp 长债利差严禁上调长周期权重，仅分别进通道三对手盘与通道四折现率校核。
+CAT 防火墙隔离实证：2026 年 11 月初现价 623.94 美元大幅高于同日加权期望 340.20 美元，价差 +283.74 美元。左侧非价格证据保留 87.06 亿美元合同负债与历史周期波动；右侧 AI 电力主题资金流、约 773 美元/股无上限 ASR 回购均价与 T + 47 bp 长债利差严禁上调长周期权重，仅分别进通道三对手盘与通道四折现率校核。
 
-**点击切换两家实证。正负价差都只触发受控通道检查，不反向改写非价格证据支持的路径权重。**
+**点击切换两家实证（金额单位：亿美元；每股价值单位：美元）。正负价差都只触发受控通道检查，不反向改写路径权重。**
 
 面对 41.99 美元的折价，对 AMZN 的基本面推演并不为了迎合盘面报价而下调路径权重，而是通过第三条通道进入对手盘拆解，同时将同一份 10-Q 披露的票据公允价值与二级市场收益率留在第四条通道核算资金成本。对称地，CAT 出现 283.74 美元正价差时，主题资金流与无价格上限回购均价也不得污染长周期权重，其余价差拆给带截止日的裁判信号与资金流读法。[^zh-facts-judgments-price-firewall--amzn-fy25]，[^zh-facts-judgments-price-firewall--amzn-10q-26q3]，[^zh-facts-judgments-price-firewall--cat-10q-26q3]
 
@@ -1551,13 +1549,13 @@ CAT 防火墙隔离实证：2026 年 11 月初现价 623.94 美元大幅高于�
 
 把多路径推演与对手盘拆解落到具体公司时，最容易放过三类看似合理、实则扭曲估值的失误：数学上的尾部抹平、财报附注的时态与语义误读，以及二手摘录的凭空拼凑。
 
-以三家大型美股的一手研读为例：在评估 **Amazon.com, Inc.**（AMZN）时，如果保留了 10% 尚未完整建模的纯下行风险余量，却按日常习惯把其余 90% 路径的权重除以 `0.90` 做“归一化加权”，就会把尾部拖累凭空抹平，令每股期望价值虚高 `14.86 美元`（由 277.82 美元抬升至 292.68 美元）；在拆解 **Caterpillar Inc.**（CAT）的买方逻辑时，若未细读分部附注，很容易把 2026 年 3 月铁路业务从动力与能源（P&E）调入资源工业（RI）的内部重划误读成“剥离低毛利铁路资产”，还把远期 1.5GW 扩产规划误写成“当季已发运”，仅这两处误读就会虚增逾 `20 美元/股`的估值调整；而在梳理 **UnitedHealth Group Incorporated**（UNH）这类附注极度复杂的医疗保险财报时，Agent 在汇总反方论点时甚至可能拼凑出原件里并不存在的条款编号，唯有逐条核对 SEC 原始披露位置才能当场识破（AMZN 的原件核查同时堵住了另外三处细微偏差：将某条路径独有的硬件成本让利假设隔离在该路径内部［每股影响约 −1.93 至 −2.15 美元，避免误作全路径通扣 −7.63 美元］、对齐最新季末信用利差观测日，并防止企业价值桥与利润表重复扣除经营租赁；CAT 经回查 10-Q Note 16 核实铁路业务前三季外部收入仍达 24.71 亿美元、分文未卖，将真正成立的模型待修项从每股 +26.04 美元大幅核减至 +5.51 美元）。[^zh-forward-review-accounting-traps--amzn-q3]，[^zh-forward-review-accounting-traps--cat-q3]，[^zh-forward-review-accounting-traps--unh-q3]
+三家大型美股的原件复核浓缩了这类失真的典型形态：评估 Amazon（AMZN）时，把已知路径权重直接除以（1 − 余量）做归一化，会不知不觉抹平纯下行未知余量的尾部拖累；拆解 Caterpillar（CAT）买方逻辑时，漏看分部附注与电话会时态，会把内部分部调拨误读成资产剥离、把远期扩产计划当成已发运业绩；而在梳理 UnitedHealth Group（UNH）这类准备金附注繁杂的保险财报时，Agent 汇总反方摘要易出现张冠李戴乃至编造条款出处，唯有逐条定位 SEC 原件才能拦下（对应下图三组勘误明细：AMZN 保留 10% 纯下行余量后基准期望由虚高的 292.68 美元回落 14.86 美元至 277.82 美元，并将单分支硬件让利隔离在对应路径内［−1.93 美元而非全局通扣 −7.63 美元］；CAT 回查 10-Q Note 16 证实铁路业务前三季外部收入仍达 24.71 亿美元、仅由 P&E 调入 RI 分部，将真正成立的模型待修项从初稿声称的 +26.04 美元/股核减 79% 至 +5.51 美元/股）。[^zh-forward-review-accounting-traps--amzn-q3]，[^zh-forward-review-accounting-traps--cat-q3]，[^zh-forward-review-accounting-traps--unh-q3]
 
 估值与反方研读的三类典型失真及原件勘误
 
 AMZN 研读勘误：一、将 90% 已知路径权重除以 0.90 归一化抹平了 10% 纯下行未知余量，导致期望价值从 277.82 美元虚高 14.86 美元至 292.68 美元；二、检查是否遗漏市场一致预期对应的盈利路径；三、将单路径硬件让利假设严格限制在该分支内（每股影响 −1.93 美元），防止跨路径误扣，同时避免企业价值桥与利润表双重扣除经营租赁。
 
-CAT 研读勘误：初稿误把铁路业务由动力与能源分部调入资源工业分部（前三季外部收入 24.71 亿美元）当成“剥离铁路”，又把 1.5GW 远期扩产计划写成“2026Q4 已交付”，虚报 +26.04 美元/股修正额。回查 10-Q Note 16 与电话会原文后否决失实指控，真实口径微调仅 +5.51 美元/股。
+CAT 研读勘误：初稿误把铁路业务由动力与能源分部调入资源工业分部（前三季外部收入 24.71 亿美元）当成“剥离铁路”，又把 1.5 GW 远期扩产计划写成“2026 Q4 已交付”，虚报 +26.04 美元/股修正额。回查 10-Q Note 16 与电话会原文后否决失实指控，真实口径微调仅 +5.51 美元/股。
 
 UNH 复杂财报出处核验：面对业务条线与准备金科目繁多的财报，Agent 生成高强度反驳时容易拼凑不存在的附注编号或混用外部转述。建立逐条回查 SEC 原始表项与行号的硬规矩后，凡无法在原件定位的数字一律不得进入估值依据。
 
@@ -1569,7 +1567,7 @@ UNH 复杂财报出处核验：面对业务条线与准备金科目繁多的财�
 
 用电子表格或脚本批量拉取行情与 SEC XBRL 财报数据时，工具不会像人那样“觉得数字不对劲”——只要取数口径漏掉一个新科目或少接一段行情，它就会面不改色地输出差出几百亿美元的结果。
 
-实战中最值得警惕三类静默取数盲区：第一是**分批行情未续接最新窗口**——例如在跟踪 **Alphabet Inc.**（GOOGL）财报后走势时，若回撤计算停留在旧批次收盘价而漏接最新交易周序列，会把真实最大回撤 `29.27%` 误报成温和的 `19.31%`；第二是 **SEC XBRL 会计标签换代**——**NVIDIA Corporation**（NVDA）将 341.43 亿美元高流动性短期债券记在 `DebtSecuritiesCurrent`（流动有价债务证券）科目下，若取数模板只抓取传统的 `CashAndCashEquivalents`（224.43 亿美元）去对比 333.66 亿美元总债务，就会把一家手握 `+232.20 亿美元`净现金的企业倒算成净负债 `109.2 亿美元`；第三则是上一篇拆解过的**跨公司简单等权平均扭曲**，把小体量翻倍扩产企业与万亿美元巨头等权相加，平白造出 `+44.57 个百分点`的虚假供需裂口（排查这类取数盲区最简明的办法是做“资产负债表常识抽检”：但凡自动拉出来的净债务、最大回撤或行业增速跟季报首页摘要出现数量级反差，先回查原始资产负债表流动资产前四行与行情截止日期，九成以上都能抓到科目换代或日期截断遗漏）。[^zh-forward-review-accounting-traps--nvda-q2]，[^zh-forward-review-accounting-traps--googl-q3]
+实操中尤需防备三处静默取数盲区：一是**分批行情漏接最新窗口**，如跟踪 Alphabet（GOOGL）财报后走势时停在旧批次收盘价，直接截断后续深跌回撤；二是 **XBRL 会计标签换代**，如 NVIDIA（NVDA）将大额高流动性短期债券单列于 `DebtSecuritiesCurrent` 科目，若脚本只抓传统现金科目就会把净现金龙头倒算成净负债；三是前篇剖析过的**跨公司简单等权平均**，被小基数翻倍扩产样本拉出虚假的行业撕裂警报（对应下图三组数值对照：GOOGL 补齐最新交易周后真实最大回撤由 19.31% 还原为 29.27%；NVDA 在 224.43 亿美元现金及等价物之外补回 341.43 亿美元流动有价债务证券后，广义现金达 565.86 亿美元，相对 333.66 亿美元总债务实为净现金 +232.20 亿美元；但凡自动化读数与季报首页常识相悖，先查资产负债表流动资产前四行与序列截止日即可定位）。[^zh-forward-review-accounting-traps--nvda-q2]，[^zh-forward-review-accounting-traps--googl-q3]
 
 批量取数的三类静默盲区：失真读数与核对原件后的真值
 
@@ -1585,13 +1583,13 @@ UNH 复杂财报出处核验：面对业务条线与准备金科目繁多的财�
 
 就算每一个单独数字都取对了，把管理层业绩新闻稿（Non-GAAP）、季报（10-Q）和年报（10-K）拼在一起算现金跑道或表外负债时，依然容易掉进“同一笔钱扣两次”或“拿去年年报覆盖今年季报”的口径陷阱。
 
-三家算力买方的附注核对提供了清晰的判别样本：第一，**Meta Platforms, Inc.**（META）在业绩表里披露的非 GAAP 资本开支（2026Q3 为 349.1 亿美元）已经把当季偿付的 9.64 亿美元融资租赁本金算在了里面（对应 GAAP 资本开支为 339.42 亿美元），若测算现金流时在非 GAAP 资本开支之上再扣一遍过去十二个月 35.23 亿美元的融资租赁本金，就会把同一笔租赁支出扣两次；第二，**CoreWeave, Inc.**（CRWV）在 2025 年报（10-K）里的第一大客户收入占比高达 67.0%，而到了 2026 年二季报（10-Q）单季已分散至 36%（第二、三大客户分别为 26% 与 10%），同时其一年内到期债务在标准 XBRL 主表行显示为 61.8 亿美元，翻进附注合并追索与非追索短债后实为 75.13 亿美元；第三，GOOGL 在 2026Q3 讨论中分别提及数据中心兜底 757 亿美元、能源与硬件担保 228 亿美元以及其中包含的 TPU 回购担保 66 亿美元，若不看包涵关系直接相加就会多算出 66 亿美元，去重后真实非重叠表外兜底应为 985 亿美元（对齐上述口径后，META 在严苛压力测试下的现金跑道无论按“GAAP 资本开支加融资租赁本金”还是“非 GAAP 资本开支不重复扣租赁”均一致落在约 60 个月；CRWV 补齐 75.13 亿美元短债全口径后严苛跑道定格在 2.0 个月；GOOGL 的非重叠表外承诺则清晰拆分为 757 亿美元数据中心兜底、162 亿美元能源设备担保与 66 亿美元 TPU 回购担保）。[^zh-forward-review-accounting-traps--meta-q3]，[^zh-forward-review-accounting-traps--crwv-10k]，[^zh-forward-review-accounting-traps--crwv-q2]
+三家算力买方的附注核对提供了清晰的清洗示范：Meta Platforms（META）披露的非 GAAP 资本开支已将当季偿付的融资租赁本金并入其中，测算自由现金流时不能在非 GAAP 口径之上再扣一遍租赁本金；CoreWeave（CRWV）既需区分旧年报与最新季报的客户集中度频率变化，又要翻进债务附注把追索与非追索一年到期债务合并算全；GOOGL 管理层讨论中的能源与硬件担保总额原本已包含子项 TPU 回购担保，直接相加就会重复计入（对应下图三组清洗账目：META 非 GAAP 资本开支 349.1 亿美元 ＝ GAAP 339.42 亿美元 ＋ 当季融资租赁 9.64 亿美元，去重后严苛现金跑道稳定在约 60 个月；CRWV 第一大客户占比由 2025 年报的 67.0% 降至 2026 Q2 单季 36%［第二、三大为 26% 与 10%］，补齐附注 75.13 亿美元短债后严苛跑道为 2.0 个月；GOOGL 剔除 66 亿美元重叠项后非重叠表外兜底定标为 985 亿美元）。[^zh-forward-review-accounting-traps--meta-q3]，[^zh-forward-review-accounting-traps--crwv-10k]，[^zh-forward-review-accounting-traps--crwv-q2]
 
 跨附注口径清洗：META、CRWV 与 GOOGL 三类常见重算与错配
 
 混拼 GAAP 与非 GAAP、混用 10-K 与 10-Q 频率或漏看附注包涵关系都会扭曲底线测算
 
-三项财报附注口径清洗：一、META：GAAP 资本开支 339.42 亿美元加当季融资租赁本金 9.64 亿美元等于非 GAAP 资本开支 349.1 亿美元，测算自由现金流时不得在非 GAAP 口径上重复扣除融资租赁；二、CRWV：区分 2025 年报 67.0% 与 2026Q2 季报 36% 的客户集中度报告期差异，并用债务附注全口径 75.13 亿美元一年到期债务替代主表简项 61.8 亿美元；三、GOOGL：66 亿美元 TPU 回购担保原本已包含在 228 亿美元 MD&A 担保总额内，剔除重复后非重叠表外兜底由 1,051 亿美元校准为 985 亿美元。
+三项财报附注口径清洗：一、META：GAAP 资本开支 339.42 亿美元加当季融资租赁本金 9.64 亿美元等于非 GAAP 资本开支 349.1 亿美元，测算自由现金流时不得在非 GAAP 口径上重复扣除融资租赁；二、CRWV：区分 2025 年报 67.0% 与 2026 Q2 季报 36% 的客户集中度报告期差异，并用债务附注全口径 75.13 亿美元一年到期债务替代主表简项 61.8 亿美元；三、GOOGL：66 亿美元 TPU 回购担保原本已包含在 228 亿美元 MD&A 担保总额内，剔除重复后非重叠表外兜底由 1,051 亿美元校准为 985 亿美元。
 
 **凡涉及非 GAAP 调节项、年报与季报混读或管理层讨论（MD&A）汇总口径，定稿前均应回到附注明细表核对勾稽关系。**
 
@@ -1611,7 +1609,7 @@ UNH 复杂财报出处核验：面对业务条线与准备金科目繁多的财�
 
 封存底稿之后的最终检验，始终遵循那条不迎合短期行情的准则：**不做历史股价回测，也不拿事后答案回头修饰旧报告**。每份研究都在完成日把事实、推算与路径权重原样留档；等到一至三年观察期走完、真实财报尘埃落定时，再把这几年企业实际兑现的营业收入、利润率、资本开支与净股数代回当年的估值框架，按**事后实现的基本面价值**去复核当初的价值区间判断是否站得住脚，而不拿短期二级市场的估值泡沫或恐慌抛售充当对错裁判。
 
-回望整套笔记主线：从开篇[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)立下的单路径生存底线与风险收益守恒出发，穿过商业模式与[三张财务报表](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/)的经营肌理，走过[多路径索取权桥接与 Minsky 融资姿态](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)、[对手盘钢人拆解](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)与[账户两层组合防线](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)，最后收束于跨公司三表对账与前向基本面复盘——投资世界里没有一劳永逸的必胜公式，真正能够伴随独立资金穿越周期的，是守住不归零底线的克制、算清每一份风险代价的诚实，以及把每一次读表排雷都化作下一轮认知护栏的耐心。
+回望整套主线，从[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)确立的单路径生存底线与风险收益守恒出发，经由商业模式与[三张财务报表](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/)，走到[索取权桥接与 Minsky 融资姿态](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)、[对手盘四分法拆解](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)与[两层组合防线](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)，最终落回跨公司三表对账与前向基本面复盘：先排除低谷强平的生存风险，再靠可核验的一手账目与事前留档积累认知复利。
 
 [^zh-forward-review-accounting-traps--amzn-q3]: Amazon.com, Inc.，[Q3 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)（2026-10-30）及 [FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm)，关于 AWS 分部利润率、服务器折旧年限、经营租赁与表外承诺的原始披露。
 [^zh-forward-review-accounting-traps--cat-q3]: Caterpillar Inc.，[Q3 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)（2026-11-04，Note 16 分部重分类披露）与 [Q2 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000046/cat-20260630.htm)。
@@ -2619,7 +2617,7 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 
 把合同条款与二级市场定价合在一起看，还会碰上第二条硬约束——**风险收益守恒**。风险不会凭空消失，它只会在交易对手之间转移，或在不同代价形态之间切换：设备商拿到客户预付定金压低了垫资风险，电厂买方就要承担资金提前锁定与需求落空的风险；投资人想用空头或虚值看跌期权截断股市大跌，平时就得付出融资利差、上行封顶或持续的权利金损耗。既然公开共识已经按常态风险给出了常态回报，主动选股就没有必要到处出手，更适合走**宽漏斗、高拒绝率**的路子：借广谱研究淘汰掉绝大多数赔率平庸或已被充分计价的标的，只在基本面出现非共识拐点、且潜在回报足以同时覆盖经营风险、保护成本与交易税费摩擦时才下重注（关于组合层资本过关门槛与取舍见第四幕[组合资本配置](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-M)；不同回报口径的计算规则见[^zh-investment-returns--returns]）。
 
-同样受制于风险收益守恒，账户防守不能靠全年滚动买入虚值看跌期权硬扛——常态市场里的波动率溢价会不断侵蚀复利。更克制的做法是把保护拆成日常与非常态两道防线：平时采用不花持续权利金的结构防线，限制多只持仓在同一下游周期或瓶颈上的共同暴露，用 SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等短期国库券赚取正票息并留足逆势补仓现金，同时避开依赖借新还旧的脆弱资产负债表；等到上下游财报显现资金裂痕、市场预期又高度拥挤时，再结合当时的期权隐含波动率（IV）水平，阶段性启用风险封顶的期权组合或股指期货空头把深亏风险转出去，警报解除便及时撤防（具体工具取舍见第四幕[《组合共同暴露、共因上限与两层防线》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)、按需专题[《信用与尾部风险对冲》](https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/)、[《保证金、对冲与期间现金》](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)及[期权策略专题](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-G)）。[^zh-investment-returns--bil]，[^zh-investment-returns--aqr-puts]，[^zh-investment-returns--universa-2020]
+同样受制于风险收益守恒，账户防守不能靠全年滚动买入虚值看跌期权硬扛——常态市场里的波动率溢价会持续侵蚀复利。更克制的做法是把保护拆成两道防线：平时依靠不付持续权利金的仓位上限、SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等计息短债储备与稳健资产负债表抗震；等到上下游账目浮现裂痕且预期高度拥挤时，再按隐含波动率（IV）高低阶段性启用期权组合或期货空头，风险释放后及时撤防（两层防线的分工见下图，具体工具取舍见第四幕[《组合共同暴露、共因上限与两层防线》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)、按需专题[《信用与尾部风险对冲》](https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/)、[《保证金、对冲与期间现金》](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)及[期权策略专题](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-G)）。[^zh-investment-returns--bil]，[^zh-investment-returns--aqr-puts]，[^zh-investment-returns--universa-2020]
 
 底层原则与两层组合防线
 
@@ -2633,7 +2631,7 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 
 要把“宽漏斗、高拒绝率”真正做起来，最费功夫的是持续搜集与核对分散的一手材料。一家企业的真实处境散落在自身财报、客户项目进度、上游供应商排产与竞争对手报价里，顺着业务链条追查又会不断冒出新问题。Agent 很适合承担这部分广谱检索、交叉印证与资料留档工作：仍拿开头的 GEV 订单来说，我们可以请 Agent 去查 EBK 替换燃煤电厂的建设工期与预算来源，核对上游耐高温涡轮叶片与锻件的产能交期，再横向比对其他燃气轮机厂商的在手订单与服务条款。过去只够粗看一两份摘要的时间，如今可以把上下游多家公司的一手披露摊在一张桌面上逐项核实，从而更快筛掉经不起推敲的平庸机会。
 
-材料汇总回来以后，判断始终围绕两件事展开：**企业的业务现在究竟处在什么位置**，以及**眼前的股价正押注哪一种未来**。顺着在手合同、产能瓶颈、成本传导和客户付款能力往下推，未来一到三年往往会走出几种不同的经营局面——例如电厂按期并网带动高毛利长协服务放量、关键零部件卡脖子拖慢交付并吃掉预收现金，或是欧洲电力投资放缓压低后续新签订单，同时留出一块承认“现有材料还看不清”的余地，不必硬套好、中、差三档机械模板。为了防止被市场情绪带着走，推算这几种局面的权重时只看订单、产能、现金流与偿债条件等非价格证据，绝不因为近期股价涨得猛就反过来给乐观剧本加码；股价留到下一步使用，拿它跟推算出的各路径价值区间摆在一起，看清市场此刻正在为哪一种局面出价（整理材料时同步把已发生的事实、管理层的公开指引与研究假设分开记账，正是为了堵住“拿股价热度倒推基本面”的循环论证；这套区分以及如何拆解交易对手盘的隐含理由，见第三幕[《事实、判断与“价格不进权重”》](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)与[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)）。
+材料汇总回来以后，判断始终围绕两件事展开：**业务现在处在什么位置**，以及**眼前的股价正押注哪一种未来**。顺着在手合同、产能瓶颈与客户付款能力往下推，无需硬套好、中、差机械模板，直接按真实瓶颈列出未来一到三年的几种经营走向并留出未知余量（如电厂按期并网带动长协服务放量、叶片交付卡顿吃掉预收现金，或欧洲电力投资放缓压低新单；整理时把既成事实、管理层指引与研究假设分开记账，见第三幕[《事实、判断与“价格不进权重”》](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)与[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)）。分配各走向权重时只看订单、产能与偿债条件等非价格证据，不因近期股价大涨就给乐观剧本加码；股价留到下一步同价值区间比对，用来辨认市场正在为哪一种局面出价。
 
 Agent 参与的持续研究循环
 
@@ -2662,9 +2660,9 @@ Agent 参与的持续研究循环
 
 **点击切换三组流派视角。每种长期存续的流派都以真实收益机理匹配特定资金约束，差别落在各自的取舍边界上。**
 
-把这几类范式并排摆开就能看出，长期有效的方法都是特定资本禀赋与制度约束下的生态解：资金规模、负债久期、融资成本或技术设施一旦改变，占优打法随之切换（例如高频做市与统计套利在低摩擦环境下依大数定律复利，却受制于策略容量与同业去杠杆踩踏，如 2007 年 8 月量化回撤事件，详见[《报价、订单与实际成交》](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/)、[《指标与趋势交易》](https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/)、[《股票多空与市场中性》](https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/)与[量化检验专题](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-B)；风险平价用温和杠杆放大低波动债券的风险权重，遇到 2022 年通胀急升、股债同跌与融资利率跳涨时也会双向受挤，详见[《风险平价与全天候配置》](https://ou-liu-red-sugar.github.io/zh/notebook/risk-parity-all-weather/)与[《全球宏观与跨资产配置》](https://ou-liu-red-sugar.github.io/zh/notebook/global-macro-cross-asset/)）。[^zh-investment-returns--quant-2007]，[^zh-investment-returns--bailey-1]，[^zh-investment-returns--bridgewater-aw]，[^zh-investment-returns--aqr-2012] 同一次市场冲击在不同账户结构里甚至指向相反动作：季度硬止损逼着高杠杆多策略平台砍掉短期不兑现的仓位，恰恰为没有赎回压力的长期资金砸出折价买点；同样做基本面投资，Buffett 与 Munger 依托低成本保险浮存金与永续资本，看重企业税后留存与递延资本利得税的数十年复利，而深度价值与供给侧资本周期打法则分别仰仗破产清偿条款功底或熬过数年产能出清的逆向耐心（清偿顺位、Minsky 融资姿态与资本周期的财务刻画，分别在[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)、[《复利、通胀与机会成本》](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/)、[《保险业：浮存金、综合成本率与准备金》](https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/)及[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)展开）。[^zh-investment-returns--buffett-1989]，[^zh-investment-returns--munger-1994]
+把几类范式并排摆开就能看出，长期有效的方法都是特定资本禀赋与制度约束下的生态解：资金体量、负债久期或交易设施一旦改变，占优打法随之切换（例如高频与统计套利受制于容量与同业去杠杆踩踏，见[《报价、订单与实际成交》](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/)、[《指标与趋势交易》](https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/)、[《股票多空与市场中性》](https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/)与[量化检验专题](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-B)；风险平价在 2022 年股债同跌与加息中双向承压，见[《风险平价与全天候配置》](https://ou-liu-red-sugar.github.io/zh/notebook/risk-parity-all-weather/)与[《全球宏观与跨资产配置》](https://ou-liu-red-sugar.github.io/zh/notebook/global-macro-cross-asset/)）。[^zh-investment-returns--quant-2007]，[^zh-investment-returns--bailey-1]，[^zh-investment-returns--bridgewater-aw]，[^zh-investment-returns--aqr-2012] 同一次波动在不同账户里甚至触发相反动作：季度硬止损逼高杠杆平台砍仓，恰为无赎回压力的长期资金让出折价买点；同样看基本面，Buffett 与 Munger 依托永续浮存金赚取数十年税后留存复利，深度价值与资本周期则分别仰仗清偿条款功底与熬过产能出清的耐心（分别见[《复利、通胀与机会成本》](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/)、[《保险业：浮存金、综合成本率与准备金》](https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/)、[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)及[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)）。[^zh-investment-returns--buffett-1989]，[^zh-investment-returns--munger-1994]
 
-这套笔记选择的主线，贴合 Agent 时代独立或家族长期资金的现实条件：手里没有高频通道、主经纪商中央净额授信与千亿美元浮存金，同时也不必背负机构季末排名、短期赎回与容量桎梏。借助 Agent 把跨公司一手财报和产业链研读的门槛大幅拉低，独立投资者得以集中精力寻找 1–3 年维度的基本面二阶拐点，并吸收 Stanley Druckenmiller 看重赔率与看错快退的风控意识，用日常零保费仓位约束加非常态合约对冲守住单路径生存底线。[^zh-investment-returns--druck-wizards]，[^zh-investment-returns--druck-losttree] 认清自身位置，也就坦然接受相应的取舍：不去赚日内微结构价差与多团队高杠杆平滑出来的月度曲线，也不强求在任何估值水平下永久死拿或靠单一公式自动适应所有宏观象限（换言之，主动让渡短线／统计量化／多策略中性平台的截面广度与高频 Sharpe 曲线、永续持仓的极端税负递延、逐笔硬资产清算安全垫，以及全天候组合在滞胀期的自动商品缓冲）。
+本系列选择的主线，对应 Agent 时代独立或家族长期资金的现实条件：没有高频机房、中央净额授信与低成本浮存金，也不背负季末排名、短期赎回与容量包袱。借助 Agent 大幅压低跨公司一手财报与产业链对账的研读门槛，独立账户可以专注捕捉 1–3 年基本面拐点，结合 Stanley Druckenmiller 重视非对称赔率与看错快退的纪律，用两层防线守住单路径生存底线（同时坦然让渡日内价差与数千标的统计广度、多团队杠杆换取的平滑月度曲线、不问估值的永续持仓递延税优势，以及全天候组合的自动跨象限缓冲）。[^zh-investment-returns--druck-wizards]，[^zh-investment-returns--druck-losttree]
 
 ## 主要资产与投资工具 {#nb-a01-assets}
 
@@ -2931,9 +2929,9 @@ REITs（房地产投资信托）提供参与经营性房地产或房地产融资
 第一幕基础十篇从股份权利、交易成交、期限与持有能力一直搭到跨资产组合底座；第二幕与第三幕随后打通商业模式、三张财务报表与多路径估值判断；第四幕把共同暴露上限、短债现金储备与阶段性衍生品对冲合回账户；第五幕收束于 Agent 辅助的跨公司三表印证、事前留档与前向基本面复盘。十组按需专题留在主线之外，随具体工具、行业或流派问题随时调阅。下一篇[《股票、公司与股价》](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/)从买入一股股票开始，拆解每股所有权与市值怎样连回公司经营。
 
 [^zh-investment-returns--stocks]: [FINRA：Stocks](https://www.finra.org/investors/investing/investment-products/stocks)。
-[^zh-investment-returns--gev-order]: [GE Vernova：2023年 EnBW 发电项目订单公告](https://www.gevernova.com/news/press-releases/ge-vernova-secures-two-h-class-combined-cycle-equipment-orders-hydrogen-capability)。
+[^zh-investment-returns--gev-order]: [GE Vernova：2023 年 EnBW 发电项目订单公告](https://www.gevernova.com/news/press-releases/ge-vernova-secures-two-h-class-combined-cycle-equipment-orders-hydrogen-capability)。
 [^zh-investment-returns--gev-suppliers]: [GE Vernova：Gas Power Suppliers](https://www.gevernova.com/gas-power/about/suppliers)。
-[^zh-investment-returns--gev-annual]: [GE Vernova：2025年报](https://www.gevernova.com/sites/default/files/gevernova_2025_annual_report.pdf#page=56)，Note 2，报告内页44–45（PDF 第56–57页）：设备与服务的收入确认、开票及收款安排。
+[^zh-investment-returns--gev-annual]: [GE Vernova：2025 年报](https://www.gevernova.com/sites/default/files/gevernova_2025_annual_report.pdf#page=56)，Note 2，报告内页 44–45（PDF 第 56–57 页）：设备与服务的收入确认、开票及收款安排。
 [^zh-investment-returns--earnings]: [FINRA：What Is Earnings Season?](https://syndication.finra.org/content/what-earnings-season)，“How Does Earnings Season Impact Stocks?”。
 [^zh-investment-returns--bil]: State Street Global Advisors，[SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）摘要招募说明书](https://www.sec.gov/Archives/edgar/data/1064642/000119312525256752/d50862d497k.htm)，2025-10-31，跟踪 1 至 3 个月美国短期国库券指数。
 [^zh-investment-returns--aqr-puts]: Roni Israelov（AQR Capital Management），[Pathetic Protection: The Elusive Benefits of Protective Puts](https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts)，The Journal of Alternative Investments，2018，实证检验保护性 Put 的波动率风险溢价与路径依赖局限。
@@ -2946,7 +2944,7 @@ REITs（房地产投资信托）提供参与经营性房地产或房地产融资
 [^zh-investment-returns--aqr-2012]: Clifford S. Asness、Andrea Frazzini & Lasse Heje Pedersen，[Leverage Aversion and Risk Parity](https://www.aqr.com/-/media/AQR/Documents/Insights/Journal-Article/Leverage-Aversion-and-Risk-Parity.pdf)，Financial Analysts Journal，2012，检验风险平价依赖温和债券杠杆平衡组合波动的理论机制与融资边界。
 [^zh-investment-returns--druck-wizards]: Jack D. Schwager，[《The New Market Wizards》— Stanley Druckenmiller 访谈（1992）](https://chian.io/projects/stanley-druckenmiller/sources/new-market-wizards-1992)，阐述决定长期回报的是看对赚多少与看错亏多少及迅速认错纪律。
 [^zh-investment-returns--druck-losttree]: Stanley Druckenmiller，[Lost Tree Club 演讲与问答（2015 年 1 月）](https://www.danielscrivner.com/stanley-druckenmiller-rare-lost-tree-club-lecture/)，关于集中赔率、流动性与宏观拐点识别的公开记录。
-[^zh-investment-returns--asset-overview]: 现金与存款：[FINRA—Bank Products](https://www.finra.org/investors/investing/investment-products/bank-products)；债券：[FINRA—Bonds](https://www.finra.org/investors/investing/investment-products/bonds)，尤其是 Total Return 与 Zero-Coupon Bond 词条；股权：[FINRA—Stocks](https://www.finra.org/investors/investing/investment-products/stocks)；房地产：[ASIC Moneysmart—Buying an investment property](https://moneysmart.gov.au/property-investment/buying-an-investment-property)；商品：[FINRA—Futures and Commodities](https://www.finra.org/investors/investing/investment-products/futures-and-commodities)；黄金：[World Gold Council—Gold Demand Sectors](https://www.gold.org/about-gold/gold-demand/by-sector)、[The challenge](https://www.gold.org/goldhub/research/golds-long-term-expected-returns/the-challenge) 开篇关于实物黄金现金流的说明，以及 [FINRA/CFTC 实物贵金属说明](https://syndication.finra.org/content/investor-bulletin-10-things-ask-buying-physical-gold-silver-or-other-metals)第5–8项；数字资产：[FINRA—Crypto Assets](https://www.finra.org/investors/investing/investment-products/crypto-assets)、[Ethereum.org—Staking](https://ethereum.org/staking/) 中的“What is staking?”及 [Investor.gov—Crypto Asset Interest-bearing Accounts](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/investor-bulletin-crypto-asset-interest-bearing-accounts)；外币：[Investor.gov—International Investing](https://www.investor.gov/introduction-investing/investing-basics/investment-products/international-investing) 中的汇率变化说明；基金与 ETF：[FINRA—Exchange-Traded Funds and Products](https://www.finra.org/investors/investing/investment-products/exchange-traded-funds-and-products)；REITs：[Investor.gov—Real Estate Investment Trusts](https://www.investor.gov/introduction-investing/investing-basics/investment-products/real-estate-investment-trusts-reits)；期权：[FINRA—Options](https://www.finra.org/investors/investing/investment-products/options)；期货：[CFTC—Basics of Futures Trading](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/FuturesMarketBasics/index.htm) 及 [CME—Margin: Know What's Needed](https://www.cmegroup.com/education/courses/introduction-to-futures/margin-know-what-is-needed)；永续合约：[Coinbase—Understand perpetuals trading](https://www.coinbase.com/advanced-perpetuals) 及 [Funding rates](https://help.coinbase.com/en/coinbase/derivatives/funding-rate)；预测市场：[CFTC—Understanding Prediction Markets and Event Contracts](https://www.cftc.gov/LearnandProtect/PredictionMarkets)。
+[^zh-investment-returns--asset-overview]: 现金与存款：[FINRA—Bank Products](https://www.finra.org/investors/investing/investment-products/bank-products)；债券：[FINRA—Bonds](https://www.finra.org/investors/investing/investment-products/bonds)，尤其是 Total Return 与 Zero-Coupon Bond 词条；股权：[FINRA—Stocks](https://www.finra.org/investors/investing/investment-products/stocks)；房地产：[ASIC Moneysmart—Buying an investment property](https://moneysmart.gov.au/property-investment/buying-an-investment-property)；商品：[FINRA—Futures and Commodities](https://www.finra.org/investors/investing/investment-products/futures-and-commodities)；黄金：[World Gold Council—Gold Demand Sectors](https://www.gold.org/about-gold/gold-demand/by-sector)、[The challenge](https://www.gold.org/goldhub/research/golds-long-term-expected-returns/the-challenge) 开篇关于实物黄金现金流的说明，以及 [FINRA/CFTC 实物贵金属说明](https://syndication.finra.org/content/investor-bulletin-10-things-ask-buying-physical-gold-silver-or-other-metals)第 5–8 项；数字资产：[FINRA—Crypto Assets](https://www.finra.org/investors/investing/investment-products/crypto-assets)、[Ethereum.org—Staking](https://ethereum.org/staking/) 中的“What is staking?”及 [Investor.gov—Crypto Asset Interest-bearing Accounts](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/investor-bulletin-crypto-asset-interest-bearing-accounts)；外币：[Investor.gov—International Investing](https://www.investor.gov/introduction-investing/investing-basics/investment-products/international-investing) 中的汇率变化说明；基金与 ETF：[FINRA—Exchange-Traded Funds and Products](https://www.finra.org/investors/investing/investment-products/exchange-traded-funds-and-products)；REITs：[Investor.gov—Real Estate Investment Trusts](https://www.investor.gov/introduction-investing/investing-basics/investment-products/real-estate-investment-trusts-reits)；期权：[FINRA—Options](https://www.finra.org/investors/investing/investment-products/options)；期货：[CFTC—Basics of Futures Trading](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/FuturesMarketBasics/index.htm) 及 [CME—Margin: Know What's Needed](https://www.cmegroup.com/education/courses/introduction-to-futures/margin-know-what-is-needed)；永续合约：[Coinbase—Understand perpetuals trading](https://www.coinbase.com/advanced-perpetuals) 及 [Funding rates](https://help.coinbase.com/en/coinbase/derivatives/funding-rate)；预测市场：[CFTC—Understanding Prediction Markets and Event Contracts](https://www.cftc.gov/LearnandProtect/PredictionMarkets)。
 [^zh-investment-returns--returns]: [FINRA：Return and Rate of Return](https://syndication.finra.org/content/key-concepts-return-and-rate-return)。
 [^zh-investment-returns--enbw-share]: [EnBW：Share](https://www.enbw.com/investors/share/)，Key figures of the EnBW share，德国市场代码 EBK。
 
@@ -3426,7 +3424,7 @@ Yahoo Finance 调整后收盘价（含分红）· 共同标尺 −40% 至 +25%
 
 ## 日常防线一：共同暴露上限与一致产业情景 {#nb-m03-niche-caps}
 
-分别评估 **Taiwan Semiconductor Manufacturing Company Limited**（TSM）、**ASML Holding N.V.**（ASML）与 **Intel Corporation**（INTC）时，很容易落入一个隐蔽误区：在给 TSM 估值时重仓押注先进制程长期紧缺，转头给 ASML 或 INTC 建模时又假定另一套截然不同的行业扩产与份额替代节奏。这种跨公司假设打架，往往会让账户在不知不觉间对同一个半导体资本开支周期叠加上倍数的隐性敞口。
+分别评估 TSMC（TSM）、ASML Holding（ASML）与 Intel（INTC）时，很容易落入隐蔽误区：给 TSM 估值时重仓押注先进制程长期紧缺，转头给 ASML 或 INTC 建模又套用另一套扩产与份额替代假设。跨公司前提打架，常令账户不知不觉对同一轮半导体资本开支周期叠加上倍数的隐性敞口。
 
 消除这种矛盾的办法，是先把同处一条核心赛道的企业放进统一的**产业共同情景**里：先根据晶圆长协、设备交期、下游算力预算与出口管制等非价格事实，定出行业层面的几条共享情景权重与未覆盖余量，再在每条行业情景下分别推算各家公司内部的条件权重，使单家公司的路径权重严格等于“行业情景权重 × 公司条件权重”（且同一行业情景下公司条件权重之和为 1）（统一产业底座还包括使用同一条无风险利率曲线与股票市场隐含风险溢价 ERP 作折现基准，避免因建模日期或折现率口径不一制造虚假的相对便宜假象；同时各家公司的具体利润率与估值仍按各自财报独立测算）。[^zh-portfolio-two-layer-protection--tsm-q3]，[^zh-portfolio-two-layer-protection--asml-q3]，[^zh-portfolio-two-layer-protection--intc-q3]
 
@@ -3436,15 +3434,15 @@ Yahoo Finance 调整后收盘价（含分红）· 共同标尺 −40% 至 +25%
 
 0.05 地缘冲突余量下的三家公司估值分化：TSM 单独冲突估值跌至 18.65 美元（拉低整体期望 16.66 美元至 335.34 美元）；ASML 单独冲突估值 862.74 美元（拉低 14.98 美元至 1,147.35 美元）；INTC 因拥有美国本土先进制程替代产能，冲突估值反升至 53.35 美元（拉升整体期望 1.38 美元至 27.04 美元）。
 
-**口径说明：三家公司置于同一组 2026Q3 财报后行业情景与折现基准（S&P 500 隐含 ERP 3.92%）下对照，切换右侧标签可见极端供应链冲击下的反向对冲特征。**
+**口径说明：三家公司置于同一组 2026 Q3 财报后行业情景与折现基准（S&P 500 隐含 ERP 3.92%）下对照，切换右侧标签可见极端供应链冲击下的反向对冲特征。**
 
 把三家公司放在同一组行业权重下对照，组合风控立刻有了抓手：TSM 与 ASML 虽然一处晶圆代工、一处光刻设备，但在常规景气周期（N1–N4）里高度同向起伏，建仓时应当合并计入**同一个共同暴露上限**，不能当成两笔互不相关的分散持仓；反观 INTC，在常规情景下估值远低于现价，唯有在 5% 地缘供应链中断余量里呈现本土替代产能价值，这说明它在组合里至多承担特定极端情景的偏斜对冲角色，不宜当作常规基本面主仓。
 
 ## 日常防线二：生息短债储备与资产负债表缓冲 {#nb-m03-dry-powder}
 
-共同暴露上限管住了“同向买太多”，但当市场整体高估、多数标的赔率不够厚时，账户自然会留出一笔未投出的等待资金。如果把这笔钱长期停在零息现金里，通胀会悄悄侵蚀购买力；如果拿去买长久期国债博高息，碰上 2022 年那样的急剧加息周期又会先在防守仓位上亏掉本金。日常防线因此把待命现金停放在 1—3 个月美国短期国库券（如直接持有 T-Bills 或 **SPDR Bloomberg 1–3 Month T-Bill ETF**（BIL）[^zh-portfolio-two-layer-protection--bil]），既拿到完整的短端无风险票息，又把利率久期风险压到接近于零。
+共同暴露上限管住了“同向买太多”，而当多数标的赔率偏薄时，账户留出的等待资金也需妥善停放：存活期会被通胀侵蚀，买长久期国债又可能在急剧加息周期里先亏本金。日常防线因此将待命储备停在 1–3 个月短期国库券（如直接持有 T-Bills 或 SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）[^zh-portfolio-two-layer-protection--bil]），兼顾无风险正票息与近零久期波动。
 
-衡量一笔股票潜在回报值不值得动用这笔储备时，可以用美联储 FRED 公布的五档国债与企业债收益率作机会成本标尺。需要注意报价口径换算：二级市场 3 个月国库券（`DTB3`）按 360 天银行贴现率报价，与全年 365 天计息的国债或企业债对比前，要先按 \(\text{票息等价收益率} = \frac{365 \cdot dr}{360 - 91 \cdot dr} \times 100\%\)（其中 \(dr = \text{DTB3}/100\)）还原成同口径年化收益（以 2026 年 10 月末公开读数为例，`DTB3` 银行贴现率为 4.00%，折算后票息等价收益率为 4.097%；同期 2 年期美债 `DGS2` 为 4.61%、10 年期美债 `DGS10` 为 4.98%、Moody's Aaa 级企业债 `DAAA` 为 5.98%、Baa 级企业债 `DBAA` 为 6.47%。任何权益仓位不仅要承担经营不确定性，还得先跨过这组无风险与信用机会成本标尺）。[^zh-portfolio-two-layer-protection--fred-dtb3]，[^zh-portfolio-two-layer-protection--fred-dgs10]
+判断一笔股票赔率是否值得动用储备时，可对照美联储 FRED 的国债与企业债收益率标尺。需先对齐报价惯例：3 个月国库券（`DTB3`）按 360 天银行贴现率报价，同 365 天计息债券比较前，应按 \(\text{票息等价收益率} = \frac{365 \cdot dr}{360 - 91 \cdot dr} \times 100\%\)（\(dr = \text{DTB3}/100\)）还原同口径年化收益（以 2026 年 10 月末读数为例，`DTB3` 贴现率 4.00% 折合票息等价收益率 4.097%，同期 `DGS2` 4.61%、`DGS10` 4.98%、Moody's Aaa 企业债 `DAAA` 5.98%、Baa 企业债 `DBAA` 6.47%；权益预期回报须明确跨过这组机会成本）。[^zh-portfolio-two-layer-protection--fred-dtb3]，[^zh-portfolio-two-layer-protection--fred-dgs10]
 
 生息短债储备与五档机会成本标尺（2026-11 研究截面）
 
@@ -3458,7 +3456,7 @@ Yahoo Finance 调整后收盘价（含分红）· 共同标尺 −40% 至 +25%
 
 ## 阶段性战术对冲：跨表裂痕、波动率水位与价值锚点 {#nb-m03-tactical-hedge}
 
-日常防线之上，什么时候才值得额外掏钱动用期权或期货做第二层对冲？触发开关设在**跨公司三表账目出现实质裂痕且市场预期高度拥挤**之时——例如下游买方资本开支增速远超经营现金流、上游卖方表外担保与融资应收急剧膨胀，或客户预收款边际转弱而二级市场估值仍停在乐观高位（完整跨表监测见第五幕[《跨公司三表印证与产业链对账》](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/)）。进入戒备窗口后，具体选哪种合约工具取决于当时的期权隐含波动率（IV）水位与成本赔率关系，即 \(\mathbb{E}[\text{对冲赔付}] > \text{权利金或基差成本} + \text{交易与税费摩擦}\)（实操中，期权行权价可直接锚定个股多路径推演的价值分位：以 **Amazon.com, Inc.**（AMZN）2026Q3 后的多路径分布为例，256 次参数抽样给出的价值分布第 10 百分位 `p10` 约为 154.40 美元、中位数 `p50` 约 293.30 美元、第 90 百分位 `p90` 约 419.97 美元，现价 250.69 美元处于第 35.8 百分位；阶段性看跌价差的下端行权价与上端卖出认购行权价，即可参照基本面分布的 `p10` 与 `p90` 区间设定，并在跨表裂痕收敛或股价跌回深度安全区后及时平仓撤防）。[^zh-portfolio-two-layer-protection--amzn-q3]，[^zh-portfolio-two-layer-protection--oic-strat]
+日常防线之上，只有当**跨公司三表账目浮现裂痕且市场预期拥挤**时（如下游资本开支远超经营现金流、上游表外担保急剧膨胀而估值仍处高位，详见[《跨公司三表印证与产业链对账》](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/)），才进入第二层阶段性对冲窗口。工具选择取决于当时的期权隐含波动率（IV）水位与成本赔率约束 \(\mathbb{E}[\text{对冲赔付}] > \text{权利金或基差成本} + \text{交易与税费摩擦}\)（期权行权价可直接锚定个股多路径价值分位：以 Amazon（AMZN）2026 Q3 后的参数抽样分布为例，第 10、50、90 百分位价值分别约为 154.40 美元、293.30 美元与 419.97 美元，现价 250.69 美元位于第 35.8 百分位；看跌价差下沿与远端卖出认购行权价即可参照 p10 与 p90 设定，待账目裂痕收敛或跌回深度安全区即平仓撤防）。[^zh-portfolio-two-layer-protection--amzn-q3]，[^zh-portfolio-two-layer-protection--oic-strat]
 
 阶段性合约对冲选择矩阵：隐含波动率（IV）水位 × 上行取舍 × 价值锚点
 
@@ -3468,7 +3466,7 @@ Yahoo Finance 调整后收盘价（含分红）· 共同标尺 −40% 至 +25%
 
 **期权权利金封顶与期货逐日盯市的现金流差异见《保证金、对冲与期间现金》；各多腿期权结构的定价细节见期权专题。**
 
-执行层面还要守住一条果断的分界：如果原先设定的**基本面证伪条件已经触发**（例如核心业务连续两季跌破关键利润率底线或大客户流失），应直接减仓乃至清仓退出，绝不能给逻辑已经坏掉的持仓套上 `Collar` 拖延认错。阶段性衍生品对冲只服务于“长期经营逻辑依然完好、但短期跨表信用裂痕或估值拥挤度逼近临界区”的过渡窗口（吸收 Stanley Druckenmiller 看错快砍、看对拿住的仓位纪律[^zh-portfolio-two-layer-protection--druck-wizards]，[^zh-portfolio-two-layer-protection--druck-losttree]）。期权敏感度与保证金交收细则可进一步选读[期权策略专题](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-G)与[《保证金、对冲与期间现金》](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)；至于正常持仓期间如何权衡机械再平衡与让拐点赢家继续奔跑，则在[组合再平衡篇](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-M)接着展开。
+执行时还需划清**战术缓冲与逻辑证伪**的界线：一旦核心利润率或客户留存触发预先设定的证伪门槛，应直接减仓退出，不能给逻辑已坏的持仓套上 Collar 领口期权拖延认错（呼应 Stanley Druckenmiller 看错快砍的仓位纪律[^zh-portfolio-two-layer-protection--druck-wizards]，[^zh-portfolio-two-layer-protection--druck-losttree]）。阶段性对冲只用于长期逻辑完好但短期账目与拥挤度逼近临界点的过渡期；合约交收与期权定价细则见[《保证金、对冲与期间现金》](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)与[期权策略专题](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-G)。
 
 [^zh-portfolio-two-layer-protection--aqr-puts]: Roni Israelov（AQR Capital Management），[Pathetic Protection: The Elusive Benefits of Protective Puts](https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts)，2018，实证机械滚动买入保护性看跌期权的波动率风险溢价损耗。
 [^zh-portfolio-two-layer-protection--aqr-fastslow]: AQR Capital Management，[Tail Risk Hedging: Contrasting Put and Trend Strategies](https://www.aqr.com/Insights/Research/White-Papers/Tail-Risk-Hedging-Contrasting-Put-and-Trend-Strategies)，2020/2022，快跌闪崩与持续慢跌行情下保护性期权的表现边界。
@@ -4602,7 +4600,7 @@ Put 提供另一种安排。这里使用 2026 年 12 月 18 日到期、行权�
 
 到期时，这张 Put 与 100 份 VOO 配在一起，为这部分持仓设下了保护：VOO 低于 685 美元后，进一步下跌由 Put 的到期所得抵补；高于行权价时，股票继续参与上涨，组合承担已经付出的权利金（只看这 100 份 VOO 和 1 张 Put，以本例买入价及另设的 1 美元期权费用计算，到期损益下限约为 −3,586 美元；其他税费、执行差异、股息和融资均不计入。本张期权是美式、实物交付。该保护针对 VOO，AMZN 与 GOOGL 的个股风险仍单独保留）。
 
-![100份VOO在到期时的损益：直接持有与加买一张685美元Put的比较](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/payoff.svg?v=20261126)
+![100 份 VOO 在到期时的损益：直接持有与加买一张 685 美元 Put 的比较](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/payoff.svg?v=20261126)
 
 在到期之前，Put 需要按当时的标的价格、剩余期限和波动率估值。E 中的两张 MES 用来降低一部分共同市场暴露，Put 则保护 VOO 这部分持仓；每换一个情景，就要重新计算各项持仓的价值，才能算出整个组合的盈亏。
 
@@ -5370,15 +5368,15 @@ Coca-Cola（KO）FY2025（M 美元）：营收 47,941、合并净利润 13,137�
 
 语言 / Language: zh · 更新 / Revised: 2026-11-29
 
-沿着 AI 算力投资链条把上下游财报并排摆开，会出现一幅反直觉的对照：站在扩产前沿的三家买方——**Amazon.com, Inc.**（AMZN）、**Oracle Corporation**（ORCL）与 **CoreWeave, Inc.**（CRWV），自由现金流对利息及一年内到期本金覆盖率分别为 -4.01 倍、-2.26 倍与 -1.75 倍，处于 `Minsky` 庞氏区；而上游算力芯片、光刻代工与电力设备卖方，却留存了高企营业利润与充沛现金流。
+沿着 AI 算力投资链条把上下游财报并排摆开，会出现一幅反直觉的对照：站在扩产前沿的 Amazon（AMZN）、Oracle（ORCL）与 CoreWeave（CRWV），扣除资本开支后的自由现金流对利息及一年内到期本金覆盖率分别为 −4.01 倍、−2.26 倍与 −1.75 倍，连当期本息都无法靠内生自由现金流覆盖（落入借新还旧也填不上缺口的 Minsky 庞氏区）；而上游芯片、光刻代工与电力设备卖方，却留存了丰厚的营业利润与当期现金流。
 
-把[《客户、产品与收费方式》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/)与[《成本结构与经营杠杆》](https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/)的视角放进上下游网络，问题便落到三笔跨企业账目：利润为何停在少数卡位？卖方经营现金流有多少来自买方预付合同负债，又有多少是通过表外担保和厂商融资把下游信用风险背回自己肩上？围绕[《竞争、定价权与替代》](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-D)的议价边界，本篇沿三张报表追查产业链内部的利润、现金与风险再分配。
+承接[《客户、产品与收费方式》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/)与[《成本结构与经营杠杆》](https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/)，本篇沿三张报表追查三笔跨企业账目：利润为何停在少数瓶颈环节，买方预付款怎样提前转移现金流，以及表外担保和厂商融资又怎样把下游信用风险背回上游肩上。
 
 ## 利润池为什么停在少数卡位 {#nb-d05-margin-pool}
 
-同一笔基础设施预算流经不同环节，能否截留超额利润，取决于买方当期是否有第二供应源可切及扩产跨越多少工程门槛：处于标准化整机组装（L1）的 **Wiwynn Corporation**（WIWYNN）与 **Dell Technologies Inc.**（DELL）虽握有庞大订单积压却因易替代而利润承压；而占据 L2 算力芯片的 **NVIDIA Corporation**（NVDA）与 **Broadcom Inc.**（AVGO）、凭良率与独家光刻守住 L4 的 **ASML Holding N.V.**（ASML）与 **Taiwan Semiconductor Manufacturing Company Limited**（TSM），以及依托交付壁垒卡住 L5 电力环节的 **Caterpillar Inc.**（CAT）与 **Cummins Inc.**（CMI）则截留了高毛利池。
+同一笔基础设施预算流经不同环节，谁能截留超额利润，取决于买方当期有没有第二供应源可切，以及对手扩产要跨过多少工程与交期门槛。标准化程度高的整机组装（L1）如 Wiwynn（6669，台湾）与 Dell Technologies（DELL）虽握有庞大积压订单，却因易替代而利润微薄；相反，卡住软件生态的算力芯片（L2）NVIDIA（NVDA）与 Broadcom（AVGO）、独占极紫外光刻与先进良率的（L4）ASML Holding（ASML）与 TSMC（TSM／2330），以及受制于重型燃机交期的（L5）Caterpillar（CAT）与 Cummins（CMI），则稳稳截留了产业链利润池。
 
-同样录得高利润率的 L3 高带宽存储，持久度却明显更低。**Micron Technology, Inc.**（MU）与 **SK hynix Inc.**（SK hynix）在紧缺期也能拿到七成以上的营业利润率，但其定价更多来自阶段性产能错配而非不可复制的技术独占（参考 MU FY2026 年报披露的产能爬坡与约 1,340 亿美元 RPO；一旦高价吸引跨周期资本开支集中落地，存储环节的毛利弹性会比先进光刻与代工更快回吐）。
+同样在紧缺期录得高利润率的 L3 高带宽存储，持久度却明显偏弱。Micron Technology（MU）与 SK hynix（000660，韩国）峰值营业利润率虽能越过七成，但议价权更多来自阶段性产能错配而非独占工艺（参考 MU FY2026 年报披露的产能爬坡与约 1,340 亿美元剩余履约义务 RPO；一旦高价吸引跨周期资本开支集中落地，存储环节的毛利弹性会比先进光刻与代工更快回吐）。
 
 AI 算力价值链五层卡位：营业利润率与壁垒来源对照
 
@@ -5386,9 +5384,9 @@ AI 算力价值链五层卡位：营业利润率与壁垒来源对照
 
 五层价值链营业利润率对照：L1 整机组装 WIWYNN 仅 5.6% 至 7.3%；L5 电力设备 CMI 动力系统 EBITDA 利润率 26.3%、CAT 动力及能源高景气配 780 亿美元积压订单；L4 先进代工与光刻 TSM 营业利润率 50.8%、ASML 具独家 EUV 壁垒；L3 存储器在紧缺周期高峰 MU 达 75%（毛利率 81%）、SK hynix 达 80%；L2 算力芯片 NVDA 与 AVGO 占据核心计算卡位，分别拥有 86.81 倍与 7.34 倍 FCF 覆盖。
 
-**口径说明（金额单位：亿美元）：WIWYNN 取 2025Q4–2026Q2 区间，CMI 为 2026 前 9 个月动力系统分部，TSM 为 FY2025 合并营业利润率，MU 与 SK hynix 反映高带宽存储紧缺期峰值，L2 兼受生态主导权与客户自研替代约束。**
+**口径说明（金额单位：亿美元）：Wiwynn 取 2025 Q4–2026 Q2 营业利润率区间，CMI 为 2026 前 9 个月动力系统 EBITDA 利润率，TSM 为 FY2025 合并营业利润率，MU 与 SK hynix 反映高带宽存储紧缺期营业利润率峰值，L2 兼受生态主导权与客户自研替代约束。**
 
-高利润卡位并非高枕无忧，买方规模集中到一定程度后会主动重构分工边界。当少数云厂商同时吃掉供应链半数以上产能时，自研专用芯片（例如 **Alphabet Inc.**（GOOGL）的 TPU 与 AMZN 的 Trainium）与多供应商认证便成为压低 L2 算力芯片长期超额租金的杠杆[^zh-value-chain-profit-allocation--googl-10q]；哪怕短期尚未撼动通用芯片生态，只要自研方案具备可验证的单位算力成本优势，上游在续约定价与付款条件上的让步压力就会提前出现。
+高利润卡位并非高枕无忧，买方规模集中到一定程度后会主动重构分工边界。当少数云厂商同时吃掉供应链半数以上产能时，自研专用芯片（例如 Alphabet（GOOGL）的 TPU 与 AMZN 的 Trainium）与多供应商认证便成为压低 L2 算力芯片长期超额租金的杠杆[^zh-value-chain-profit-allocation--googl-10q]；哪怕短期尚未撼动通用芯片生态，只要自研方案具备可验证的单位算力成本优势，上游在续约定价与付款条件上的让步压力就会提前出现。
 
 ## 预收款与合同负债：现金流怎样提前 1–4 季转移 {#nb-d05-advances-ocf}
 
@@ -5404,9 +5402,9 @@ ASML 合同负债传导：截至 2026-09-27 非流动合同负债升至 93.0 亿
 
 TSM Note 20c 客户预付款：截至 2026-06-30 客户产能预付款合计 2,342.3 亿新台币，其中流动部分 1,418.5 亿、非流动部分 923.7 亿（上半年非流动部分较 433.0 亿翻倍以上），且附注明文规定经双方同意可退回或抵扣应收账款。
 
-ORCL 与 CRWV 客户押金及递延收入：ORCL 过去 12 个月客户押金流入 160.0 亿美元，FY27Q1 单季连同递延收入净流入 153.6 亿美元，占 Q1 经营现金流 231.0 亿美元的 66.5%；CRWV 期末递延收入 96.92 亿美元，过去 12 个月净流入 47.96 亿美元，占 TTM 经营现金流 69.1 亿美元的 69.4%。
+ORCL 与 CRWV 客户押金及递延收入：ORCL 过去 12 个月客户押金流入 160.0 亿美元，FY27 Q1 单季连同递延收入净流入 153.6 亿美元，占 Q1 经营现金流 231.0 亿美元的 66.5%；CRWV 期末递延收入 96.92 亿美元，过去 12 个月净流入 47.96 亿美元，占 TTM 经营现金流 69.1 亿美元的 69.4%。
 
-**口径说明：CAT 取 2026Q3 10-Q，ASML 取 2026Q3 6-K，TSM 取 2026Q2 6-K 附注 20c，ORCL 与 CRWV 分别取 FY27Q1 及 Q2 2026 10-Q；当下游扩产停步时，正流入会率先熄火。**
+**口径说明：CAT 取 2026 Q3 10-Q，ASML 取 2026 Q3 6-K，TSM 取 2026 Q2 6-K 附注 20c，ORCL 与 CRWV 分别取 FY27 Q1 及 Q2 2026 10-Q；当下游扩产停步时，正流入会率先熄火。**
 
 核对预收款现金含量时，不能只看现金流量表那一行的增额，还要翻进附注核查退还条款与对手方质量。TSM 2026 年二季报附注 20c 约定，客户预付款经双方同意可退回或抵扣应收账款[^zh-value-chain-profit-allocation--tsm-6k]；云租赁侧的 ORCL 押金与 CRWV 递延收入已占当期 OCF 三分之二以上[^zh-value-chain-profit-allocation--orcl-10q][^zh-value-chain-profit-allocation--crwv-10q]，将其视作内生盈利会高估偿债能力（在 XBRL 现金流量标签中，ORCL 把客户押金单列为 `ProceedsFromDepositsFromCustomers`，过去 12 个月达 160.0 亿美元；测算买方资金跑道时要把这笔依赖续约流水的押金与内生 OCF 剥离开，避免重复计入长期偿债来源）。
 
@@ -5422,15 +5420,15 @@ ORCL 与 CRWV 客户押金及递延收入：ORCL 过去 12 个月客户押金流
 
 OEM 厂商融资与买方闭环投资：DELL 旗下 DFS 净融资应收款 6 个月跳升 43.1% 至 204.30 亿美元，拖累 6 个月 OCF 64.04 亿美元（Q2 单季拖累 66.67 亿美元）；AMZN 账面 2,988.0 亿美元三级流动性 AI 实验室投资对应 5,780 亿美元 AWS RPO；GOOGL 剔重后非重叠表外兜底合计 985 亿美元（757 亿美元数据中心兜底加 162 亿美元能源设备担保加 66 亿美元 TPU 回购担保），独立于 1,305.0 亿美元未起租租赁与 219.0 亿美元股权承诺。
 
-**口径说明（金额单位：亿美元）：NVDA 取 FY27Q2 10-Q 与 2026-08-17 8-K，AVGO 取 2026-10-27 8-K 与 FY26Q3 10-Q，DELL 取 FY27Q2 10-Q，AMZN 与 GOOGL 取 2026Q3 10-Q。**
+**口径说明（金额单位：亿美元）：NVDA 取 FY27 Q2 10-Q 与 2026-08-17 8-K，AVGO 取 2026-10-27 8-K 与 FY26 Q3 10-Q，DELL 取 FY27 Q2 10-Q，AMZN 与 GOOGL 取 2026 Q3 10-Q。**
 
-第三条通道出现在买方与前沿模型实验室之间：买方以股权或可转债注资大模型公司，再签回多年云算力采购合约，形成投资与剩余履约义务（RPO）相互支撑的闭环[^zh-value-chain-profit-allocation--amzn-10q]。即便是表内稳健的云厂商，也会通过信用衍生品与回购条款把部分电力和芯片风险留在表外；这些或有负债在企业索取权桥接与 `Minsky` 分级中的扣除方式，会在[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)进一步展开。
+第三条通道出现在买方与前沿模型实验室之间：买方以股权或可转债注资大模型公司，再签回多年云算力采购合约，形成投资与剩余履约义务（RPO）相互支撑的闭环[^zh-value-chain-profit-allocation--amzn-10q]。即便是表内稳健的云厂商，也会通过信用衍生品与回购条款把部分电力和芯片风险留在表外；这些或有负债在企业索取权桥接与 Minsky 分级中的扣除方式，会在[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)进一步展开。
 
-对比表外担保与表内流动性时，容易在两个财报口径上失手。一是 XBRL 标签变更：NVDA 自 2025 年 10 月停用旧有价证券标签后，若只读现金及等价物会漏计流动有价债务证券[^zh-value-chain-profit-allocation--nvda-10q]；二是附注跨表重复加总，例如把已包含子项的 MD&A 汇总金额与明细项再加一遍（以 NVDA 为例，FY27Q2 现金及等价物 224.43 亿美元加流动有价债务证券 `DebtSecuritiesCurrent` 341.43 亿美元合计 565.86 亿美元，扣除 333.66 亿美元有息债务后净现金为 +232.20 亿美元，且另持有 427.83 亿美元有价股权投资；而 GOOGL 2026Q3 MD&A 披露的 228 亿美元能源与硬件担保已包含 66 亿美元 TPU 担保，剔除重复后非重叠表外兜底应为 985 亿美元而非 1,051 亿美元）。
+对比表外担保与表内流动性时，容易在两个财报口径上失手。一是 XBRL 标签变更：NVDA 自 2025 年 10 月停用旧有价证券标签后，若只读现金及等价物会漏计流动有价债务证券[^zh-value-chain-profit-allocation--nvda-10q]；二是附注跨表重复加总，例如把已包含子项的 MD&A 汇总金额与明细项再加一遍（以 NVDA 为例，FY27 Q2 现金及等价物 224.43 亿美元加流动有价债务证券 `DebtSecuritiesCurrent` 341.43 亿美元合计 565.86 亿美元，扣除 333.66 亿美元有息债务后净现金为 +232.20 亿美元，且另持有 427.83 亿美元有价股权投资；而 GOOGL 2026 Q3 MD&A 披露的 228 亿美元能源与硬件担保已包含 66 亿美元 TPU 担保，剔除重复后非重叠表外兜底应为 985 亿美元而非 1,051 亿美元）。
 
 ## 判断边界：区分真壁垒与赊销兜底 {#nb-d05-boundaries}
 
-面对账面高增长、高利润的上游企业，单看当期利润率很容易把预收透支或赊销兜底错当成长期壁垒。要把真实定价权与脆弱增长区分开来，必须沿三张财报同步核查现金转换效率、合同负债边际变化率与表外担保敞口：
+面对账面高增长、高利润的上游企业，单看当期利润率很容易把预收透支或赊销兜底错当成长期壁垒。要把真实定价权与脆弱增长区分开来，需沿三张财报同步核查现金转换效率、合同负债边际变化率与表外担保敞口：
 
 三道跨表核查边界：区分真实产业壁垒与赊销透支
 
@@ -5440,7 +5438,7 @@ OEM 厂商融资与买方闭环投资：DELL 旗下 DFS 净融资应收款 6 个
 
 **单看毛利率或营业利润率容易误判卡位质量，三道跨表边界把资金占用与或有赔付拉回同一把标尺。**
 
-结构性利润池与脆弱赊销之间的分水岭，同样需要预先写明可证伪触发条件：只要下游承租方凭商业化现金流跨过投资级门槛、卖方预收款随新产能落地平滑转化为收入，高利润卡位就属于真实溢价；反之，若关键租户信用恶化触发担保赔付事件，或厂商融资减值损失明显抬头，上游卖方就会遭遇跨周期反噬（在 2026 年样本中，可把 OpenAI 关联实体取得投资级评级从而终止 NVDA 1,050 亿美元担保视为正向证伪条件；负向边界则观察是否出现 Form 8-K 担保触发事件，或 DELL 金融应收款减值损失率突破 2% 且单期超 400 M 美元）。
+结构性利润池与脆弱赊销之间的分水岭，同样需要预先写明可证伪触发条件：只要下游承租方凭商业化现金流跨过投资级门槛、卖方预收款随新产能落地平滑转化为收入，高利润卡位就属于真实溢价；反之，若关键租户信用恶化触发担保赔付事件，或厂商融资减值损失明显抬头，上游卖方就会遭遇跨周期反噬（在 2026 年样本中，可把 OpenAI 关联实体取得投资级评级从而终止 NVDA 1,050 亿美元担保视为正向证伪条件；负向边界则观察是否出现 Form 8-K 担保触发事件，或 DELL 金融应收款减值损失率突破 2% 且单期超 4.0 亿美元）。
 
 弄清利润、预收现金与信用兜底怎样在上下游企业间横向搬运之后，接下来需要回答时间维度的问题：当买方资本开支突然收手时，不同层级为什么不会在同一季度踩下刹车？这正是下一篇[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)以及[《跨公司三表印证与产业链对账》](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/)要接手追踪的跨期时滞与全景对账。
 

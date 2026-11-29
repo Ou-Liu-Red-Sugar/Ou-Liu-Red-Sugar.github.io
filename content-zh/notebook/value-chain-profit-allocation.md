@@ -11,29 +11,29 @@
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
-沿着 AI 算力投资链条把上下游财报并排摆开，会出现一幅反直觉的对照：站在扩产前沿的三家买方——**Amazon.com, Inc.**（AMZN）、**Oracle Corporation**（ORCL）与 **CoreWeave, Inc.**（CRWV），自由现金流对利息及一年内到期本金覆盖率分别为 -4.01 倍、-2.26 倍与 -1.75 倍，处于 `Minsky` 庞氏区；而上游算力芯片、光刻代工与电力设备卖方，却留存了高企营业利润与充沛现金流。
+沿着 AI 算力投资链条把上下游财报并排摆开，会出现一幅反直觉的对照：站在扩产前沿的 Amazon（AMZN）、Oracle（ORCL）与 CoreWeave（CRWV），扣除资本开支后的自由现金流对利息及一年内到期本金覆盖率分别为 −4.01 倍、−2.26 倍与 −1.75 倍，连当期本息都无法靠内生自由现金流覆盖（落入借新还旧也填不上缺口的 Minsky 庞氏区）；而上游芯片、光刻代工与电力设备卖方，却留存了丰厚的营业利润与当期现金流。
 
-把[《客户、产品与收费方式》](/zh/notebook/customers-products-pricing/)与[《成本结构与经营杠杆》](/zh/notebook/cost-structure-operating-leverage/)的视角放进上下游网络，问题便落到三笔跨企业账目：利润为何停在少数卡位？卖方经营现金流有多少来自买方预付合同负债，又有多少是通过表外担保和厂商融资把下游信用风险背回自己肩上？围绕[《竞争、定价权与替代》](/zh/notebook/#topic-D)的议价边界，本篇沿三张报表追查产业链内部的利润、现金与风险再分配。
+承接[《客户、产品与收费方式》](/zh/notebook/customers-products-pricing/)与[《成本结构与经营杠杆》](/zh/notebook/cost-structure-operating-leverage/)，本篇沿三张报表追查三笔跨企业账目：利润为何停在少数瓶颈环节，买方预付款怎样提前转移现金流，以及表外担保和厂商融资又怎样把下游信用风险背回上游肩上。
 
 ## 利润池为什么停在少数卡位 {#nb-d05-margin-pool}
 
-同一笔基础设施预算流经不同环节，能否截留超额利润，取决于买方当期是否有第二供应源可切及扩产跨越多少工程门槛：处于标准化整机组装（L1）的 **Wiwynn Corporation**（WIWYNN）与 **Dell Technologies Inc.**（DELL）虽握有庞大订单积压却因易替代而利润承压；而占据 L2 算力芯片的 **NVIDIA Corporation**（NVDA）与 **Broadcom Inc.**（AVGO）、凭良率与独家光刻守住 L4 的 **ASML Holding N.V.**（ASML）与 **Taiwan Semiconductor Manufacturing Company Limited**（TSM），以及依托交付壁垒卡住 L5 电力环节的 **Caterpillar Inc.**（CAT）与 **Cummins Inc.**（CMI）则截留了高毛利池。
+同一笔基础设施预算流经不同环节，谁能截留超额利润，取决于买方当期有没有第二供应源可切，以及对手扩产要跨过多少工程与交期门槛。标准化程度高的整机组装（L1）如 Wiwynn（6669，台湾）与 Dell Technologies（DELL）虽握有庞大积压订单，却因易替代而利润微薄；相反，卡住软件生态的算力芯片（L2）NVIDIA（NVDA）与 Broadcom（AVGO）、独占极紫外光刻与先进良率的（L4）ASML Holding（ASML）与 TSMC（TSM／2330），以及受制于重型燃机交期的（L5）Caterpillar（CAT）与 Cummins（CMI），则稳稳截留了产业链利润池。
 
-<span data-text-versions id="nb-d05-text-pool">同样录得高利润率的 L3 高带宽存储，持久度却明显更低。**Micron Technology, Inc.**（MU）与 **SK hynix Inc.**（SK hynix）在紧缺期也能拿到七成以上的营业利润率，但其定价更多来自阶段性产能错配而非不可复制的技术独占<span data-text-detail>（参考 MU FY2026 年报披露的产能爬坡与约 1,340 亿美元 RPO；一旦高价吸引跨周期资本开支集中落地，存储环节的毛利弹性会比先进光刻与代工更快回吐）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-d05-text-pool">同样在紧缺期录得高利润率的 L3 高带宽存储，持久度却明显偏弱。Micron Technology（MU）与 SK hynix（000660，韩国）峰值营业利润率虽能越过七成，但议价权更多来自阶段性产能错配而非独占工艺<span data-text-detail>（参考 MU FY2026 年报披露的产能爬坡与约 1,340 亿美元剩余履约义务 RPO；一旦高价吸引跨周期资本开支集中落地，存储环节的毛利弹性会比先进光刻与代工更快回吐）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure" id="nb-d05-chain-bars-fig">
 <div class="ff-head"><p class="ff-title">AI 算力价值链五层卡位：营业利润率与壁垒来源对照</p><span class="ff-sub">同一产业周期下，标准化集成与瓶颈环节截留的利润率相差逾十倍</span></div>
 <div class="ff-bars business-exchange" aria-label="五层价值链营业利润率对照：L1 整机组装 WIWYNN 仅 5.6% 至 7.3%；L5 电力设备 CMI 动力系统 EBITDA 利润率 26.3%、CAT 动力及能源高景气配 780 亿美元积压订单；L4 先进代工与光刻 TSM 营业利润率 50.8%、ASML 具独家 EUV 壁垒；L3 存储器在紧缺周期高峰 MU 达 75%（毛利率 81%）、SK hynix 达 80%；L2 算力芯片 NVDA 与 AVGO 占据核心计算卡位，分别拥有 86.81 倍与 7.34 倍 FCF 覆盖。">
-<span class="fb-name">L1 整机组装<small>WIWYNN · DELL 承压</small></span><span class="fb-bar"><i style="--w:9%;--c:#a8743f"></i></span><span class="fb-val">5.6%–7.3% OM</span>
-<span class="fb-name">L5 电力设备<small>CMI 动力 · CAT 780 亿美元积压</small></span><span class="fb-bar"><i style="--w:33%;--c:#6b9f8c"></i></span><span class="fb-val">26.3% EBITDA</span>
-<span class="fb-name">L4 光刻代工<small>TSM · ASML 工艺独占</small></span><span class="fb-bar"><i style="--w:64%"></i></span><span class="fb-val">50.8% OM</span>
-<span class="fb-name">L3 高带宽存储<small>MU · SK hynix 峰值</small></span><span class="fb-bar"><i style="--w:94%;--c:#8f6033"></i></span><span class="fb-val">75%–80% OM</span>
-<span class="fb-name">L2 算力芯片<small>NVDA · AVGO 生态锁定</small></span><span class="fb-bar"><i style="--w:100%"></i></span><span class="fb-val">生态主导卡位</span>
+<span class="fb-name">L1 整机组装<small>6669 · DELL 承压</small></span><span class="fb-bar"><i style="--w:9%;--c:#a8743f"></i></span><span class="fb-val">5.6%–7.3%</span>
+<span class="fb-name">L5 电力设备<small>CMI 动力 EBITDA · CAT 积压</small></span><span class="fb-bar"><i style="--w:33%;--c:#6b9f8c"></i></span><span class="fb-val">26.3%</span>
+<span class="fb-name">L4 光刻代工<small>TSM · ASML 工艺独占</small></span><span class="fb-bar"><i style="--w:64%"></i></span><span class="fb-val">50.8%</span>
+<span class="fb-name">L3 高带宽存储<small>MU · 000660 峰值</small></span><span class="fb-bar"><i style="--w:94%;--c:#8f6033"></i></span><span class="fb-val">75%–80%</span>
+<span class="fb-name">L2 算力芯片<small>NVDA · AVGO 生态锁定</small></span><span class="fb-bar"><i style="--w:100%"></i></span><span class="fb-val">生态主导</span>
 </div>
-<figcaption>口径说明（金额单位：亿美元）：WIWYNN 取 2025Q4–2026Q2 区间，CMI 为 2026 前 9 个月动力系统分部，TSM 为 FY2025 合并营业利润率，MU 与 SK hynix 反映高带宽存储紧缺期峰值，L2 兼受生态主导权与客户自研替代约束。</figcaption>
+<figcaption>口径说明（金额单位：亿美元）：Wiwynn 取 2025 Q4–2026 Q2 营业利润率区间，CMI 为 2026 前 9 个月动力系统 EBITDA 利润率，TSM 为 FY2025 合并营业利润率，MU 与 SK hynix 反映高带宽存储紧缺期营业利润率峰值，L2 兼受生态主导权与客户自研替代约束。</figcaption>
 </figure>
 
-高利润卡位并非高枕无忧，买方规模集中到一定程度后会主动重构分工边界。当少数云厂商同时吃掉供应链半数以上产能时，自研专用芯片（例如 **Alphabet Inc.**（GOOGL）的 TPU 与 AMZN 的 Trainium）与多供应商认证便成为压低 L2 算力芯片长期超额租金的杠杆[^googl-10q]；哪怕短期尚未撼动通用芯片生态，只要自研方案具备可验证的单位算力成本优势，上游在续约定价与付款条件上的让步压力就会提前出现。
+高利润卡位并非高枕无忧，买方规模集中到一定程度后会主动重构分工边界。当少数云厂商同时吃掉供应链半数以上产能时，自研专用芯片（例如 Alphabet（GOOGL）的 TPU 与 AMZN 的 Trainium）与多供应商认证便成为压低 L2 算力芯片长期超额租金的杠杆[^googl-10q]；哪怕短期尚未撼动通用芯片生态，只要自研方案具备可验证的单位算力成本优势，上游在续约定价与付款条件上的让步压力就会提前出现。
 
 ## 预收款与合同负债：现金流怎样提前 1–4 季转移 {#nb-d05-advances-ocf}
 
@@ -100,7 +100,7 @@
   <text x="606" y="124" text-anchor="middle" font-size="11.5" fill="#5e6d65">并非无条件永久现金沉淀</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="orcl" hidden aria-label="ORCL 与 CRWV 客户押金及递延收入：ORCL 过去 12 个月客户押金流入 160.0 亿美元，FY27Q1 单季连同递延收入净流入 153.6 亿美元，占 Q1 经营现金流 231.0 亿美元的 66.5%；CRWV 期末递延收入 96.92 亿美元，过去 12 个月净流入 47.96 亿美元，占 TTM 经营现金流 69.1 亿美元的 69.4%。">
+<div class="rel-svg-wrap business-exchange" data-ff-only="orcl" hidden aria-label="ORCL 与 CRWV 客户押金及递延收入：ORCL 过去 12 个月客户押金流入 160.0 亿美元，FY27 Q1 单季连同递延收入净流入 153.6 亿美元，占 Q1 经营现金流 231.0 亿美元的 66.5%；CRWV 期末递延收入 96.92 亿美元，过去 12 个月净流入 47.96 亿美元，占 TTM 经营现金流 69.1 亿美元的 69.4%。">
 <svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d05-orcl-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker></defs>
   <rect x="20" y="24" width="324" height="142" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
@@ -115,7 +115,7 @@
   <text x="538" y="142" text-anchor="middle" font-size="11.5" fill="#b5483a">期末递延总额达 96.92 亿美元</text>
 </svg>
 </div>
-<figcaption>口径说明：CAT 取 2026Q3 10-Q，ASML 取 2026Q3 6-K，TSM 取 2026Q2 6-K 附注 20c，ORCL 与 CRWV 分别取 FY27Q1 及 Q2 2026 10-Q；当下游扩产停步时，正流入会率先熄火。</figcaption>
+<figcaption>口径说明：CAT 取 2026 Q3 10-Q，ASML 取 2026 Q3 6-K，TSM 取 2026 Q2 6-K 附注 20c，ORCL 与 CRWV 分别取 FY27 Q1 及 Q2 2026 10-Q；当下游扩产停步时，正流入会率先熄火。</figcaption>
 </figure>
 
 <span data-text-versions id="nb-d05-text-note20c">核对预收款现金含量时，不能只看现金流量表那一行的增额，还要翻进附注核查退还条款与对手方质量。TSM 2026 年二季报附注 20c 约定，客户预付款经双方同意可退回或抵扣应收账款[^tsm-6k]；云租赁侧的 ORCL 押金与 CRWV 递延收入已占当期 OCF 三分之二以上[^orcl-10q][^crwv-10q]，将其视作内生盈利会高估偿债能力<span data-text-detail>（在 XBRL 现金流量标签中，ORCL 把客户押金单列为 `ProceedsFromDepositsFromCustomers`，过去 12 个月达 160.0 亿美元；测算买方资金跑道时要把这笔依赖续约流水的押金与内生 OCF 剥离开，避免重复计入长期偿债来源）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
@@ -184,16 +184,16 @@
   <text x="595" y="170" text-anchor="middle" font-size="11" fill="#5e6d65">及 219 亿 Note 5 股权承诺</text>
 </svg>
 </div>
-<figcaption>口径说明（金额单位：亿美元）：NVDA 取 FY27Q2 10-Q 与 2026-08-17 8-K，AVGO 取 2026-10-27 8-K 与 FY26Q3 10-Q，DELL 取 FY27Q2 10-Q，AMZN 与 GOOGL 取 2026Q3 10-Q。</figcaption>
+<figcaption>口径说明（金额单位：亿美元）：NVDA 取 FY27 Q2 10-Q 与 2026-08-17 8-K，AVGO 取 2026-10-27 8-K 与 FY26 Q3 10-Q，DELL 取 FY27 Q2 10-Q，AMZN 与 GOOGL 取 2026 Q3 10-Q。</figcaption>
 </figure>
 
-第三条通道出现在买方与前沿模型实验室之间：买方以股权或可转债注资大模型公司，再签回多年云算力采购合约，形成投资与剩余履约义务（RPO）相互支撑的闭环[^amzn-10q]。即便是表内稳健的云厂商，也会通过信用衍生品与回购条款把部分电力和芯片风险留在表外；这些或有负债在企业索取权桥接与 `Minsky` 分级中的扣除方式，会在[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)进一步展开。
+第三条通道出现在买方与前沿模型实验室之间：买方以股权或可转债注资大模型公司，再签回多年云算力采购合约，形成投资与剩余履约义务（RPO）相互支撑的闭环[^amzn-10q]。即便是表内稳健的云厂商，也会通过信用衍生品与回购条款把部分电力和芯片风险留在表外；这些或有负债在企业索取权桥接与 Minsky 分级中的扣除方式，会在[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)进一步展开。
 
-<span data-text-versions id="nb-d05-text-nvdacash">对比表外担保与表内流动性时，容易在两个财报口径上失手。一是 XBRL 标签变更：NVDA 自 2025 年 10 月停用旧有价证券标签后，若只读现金及等价物会漏计流动有价债务证券[^nvda-10q]；二是附注跨表重复加总，例如把已包含子项的 MD&A 汇总金额与明细项再加一遍<span data-text-detail>（以 NVDA 为例，FY27Q2 现金及等价物 224.43 亿美元加流动有价债务证券 `DebtSecuritiesCurrent` 341.43 亿美元合计 565.86 亿美元，扣除 333.66 亿美元有息债务后净现金为 +232.20 亿美元，且另持有 427.83 亿美元有价股权投资；而 GOOGL 2026Q3 MD&A 披露的 228 亿美元能源与硬件担保已包含 66 亿美元 TPU 担保，剔除重复后非重叠表外兜底应为 985 亿美元而非 1,051 亿美元）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-d05-text-nvdacash">对比表外担保与表内流动性时，容易在两个财报口径上失手。一是 XBRL 标签变更：NVDA 自 2025 年 10 月停用旧有价证券标签后，若只读现金及等价物会漏计流动有价债务证券[^nvda-10q]；二是附注跨表重复加总，例如把已包含子项的 MD&A 汇总金额与明细项再加一遍<span data-text-detail>（以 NVDA 为例，FY27 Q2 现金及等价物 224.43 亿美元加流动有价债务证券 `DebtSecuritiesCurrent` 341.43 亿美元合计 565.86 亿美元，扣除 333.66 亿美元有息债务后净现金为 +232.20 亿美元，且另持有 427.83 亿美元有价股权投资；而 GOOGL 2026 Q3 MD&A 披露的 228 亿美元能源与硬件担保已包含 66 亿美元 TPU 担保，剔除重复后非重叠表外兜底应为 985 亿美元而非 1,051 亿美元）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 判断边界：区分真壁垒与赊销兜底 {#nb-d05-boundaries}
 
-面对账面高增长、高利润的上游企业，单看当期利润率很容易把预收透支或赊销兜底错当成长期壁垒。要把真实定价权与脆弱增长区分开来，必须沿三张财报同步核查现金转换效率、合同负债边际变化率与表外担保敞口：
+面对账面高增长、高利润的上游企业，单看当期利润率很容易把预收透支或赊销兜底错当成长期壁垒。要把真实定价权与脆弱增长区分开来，需沿三张财报同步核查现金转换效率、合同负债边际变化率与表外担保敞口：
 
 <figure class="flow-figure" id="nb-d05-boundary-fig">
 <div class="ff-head"><p class="ff-title">三道跨表核查边界：区分真实产业壁垒与赊销透支</p><span class="ff-sub">利润表须同时经过现金转换、预收斜率与表外兜底三关核验</span></div>
@@ -222,7 +222,7 @@
 <figcaption>单看毛利率或营业利润率容易误判卡位质量，三道跨表边界把资金占用与或有赔付拉回同一把标尺。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-d05-text-boundary">结构性利润池与脆弱赊销之间的分水岭，同样需要预先写明可证伪触发条件：只要下游承租方凭商业化现金流跨过投资级门槛、卖方预收款随新产能落地平滑转化为收入，高利润卡位就属于真实溢价；反之，若关键租户信用恶化触发担保赔付事件，或厂商融资减值损失明显抬头，上游卖方就会遭遇跨周期反噬<span data-text-detail>（在 2026 年样本中，可把 OpenAI 关联实体取得投资级评级从而终止 NVDA 1,050 亿美元担保视为正向证伪条件；负向边界则观察是否出现 Form 8-K 担保触发事件，或 DELL 金融应收款减值损失率突破 2% 且单期超 400 M 美元）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-d05-text-boundary">结构性利润池与脆弱赊销之间的分水岭，同样需要预先写明可证伪触发条件：只要下游承租方凭商业化现金流跨过投资级门槛、卖方预收款随新产能落地平滑转化为收入，高利润卡位就属于真实溢价；反之，若关键租户信用恶化触发担保赔付事件，或厂商融资减值损失明显抬头，上游卖方就会遭遇跨周期反噬<span data-text-detail>（在 2026 年样本中，可把 OpenAI 关联实体取得投资级评级从而终止 NVDA 1,050 亿美元担保视为正向证伪条件；负向边界则观察是否出现 Form 8-K 担保触发事件，或 DELL 金融应收款减值损失率突破 2% 且单期超 4.0 亿美元）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 弄清利润、预收现金与信用兜底怎样在上下游企业间横向搬运之后，接下来需要回答时间维度的问题：当买方资本开支突然收手时，不同层级为什么不会在同一季度踩下刹车？这正是下一篇[《需求、库存与产能周期》](/zh/notebook/demand-inventory-capacity-cycles/)以及[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)要接手追踪的跨期时滞与全景对账。
 

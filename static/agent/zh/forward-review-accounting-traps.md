@@ -9,7 +9,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线收束篇 NB-J03《事前留档、口径排雷与前向基本面复盘》，承接 NB-F06 对手盘拆解与 NB-I02 跨公司三表对账，系统总结真实财报研读与批量取数中的九类典型陷阱及前向复盘闭环：（1）估值与反方研读三类失真（#nb-j03-counterparty-postmortem）：AMZN 将 90% 路径除以 0.90 归一化抹平 10% 纯下行余量导致每股虚高 14.86 美元；CAT 反方初稿误把铁路业务由 P&E 调入 RI 的内部重划当成资产剥离、把远期 1.5GW 扩产规划当成已交付，经 10-Q 原件勘误将待修差额从 +26.04 压回 +5.51 美元/股；UNH 等复杂财报研读中防范 Agent 二手摘录张冠李戴，要求逐项回查 SEC 原件定位。（2）批量取数三处隐蔽盲区（#nb-j03-code-bugs）：分批行情漏接最新交易周掩盖 GOOGL 真实最大回撤（29.27% 误算为 19.31%）；SEC XBRL 科目换代漏抓 DebtSecuritiesCurrent（341.43 亿美元）将 NVDA 净现金 +232.20 亿美元误算成净负债；跨公司简单等权平均制造虚假增速剪刀差。（3）跨附注口径清洗（#nb-j03-filing-dedup）：META 非 GAAP CapEx（349.1 亿美元）已含 9.64 亿美元融资租赁本金，防重复扣除；CRWV 区分 10-K（67%）与 Q2 10-Q（36%）客户集中度频率错配及补齐附注 75.13 亿美元一年到期短债；GOOGL 剔除含在 228 亿美元担保总额内的 66 亿美元 TPU 回购重叠，定标 985 亿美元非重叠表外兜底。（4）四维事前自检与前向基本面复盘（#nb-j03-forward-review）：封存前核查本案逻辑、跨案宿疾、口径链路与研究纪律，不做历史股价回测，待 1–3 年期满代入实际经营结果重算基本面价值检验判断。
+本篇为主线收束篇 NB-J03《事前留档、口径排雷与前向基本面复盘》，承接 NB-F06 对手盘拆解与 NB-I02 跨公司三表对账，系统总结真实财报研读与批量取数中的九类典型陷阱及前向复盘闭环：（1）估值与反方研读三类失真（#nb-j03-counterparty-postmortem）：AMZN 将 90% 路径除以 0.90 归一化抹平 10% 纯下行余量导致每股虚高 14.86 美元；CAT 反方初稿误把铁路业务由 P&E 调入 RI 的内部重划当成资产剥离、把远期 1.5 GW 扩产规划当成已交付，经 10-Q 原件勘误将待修差额从 +26.04 压回 +5.51 美元/股；UNH 等复杂财报研读中防范 Agent 二手摘录张冠李戴，要求逐项回查 SEC 原件定位。（2）批量取数三处隐蔽盲区（#nb-j03-code-bugs）：分批行情漏接最新交易周掩盖 GOOGL 真实最大回撤（29.27% 误算为 19.31%）；SEC XBRL 科目换代漏抓 DebtSecuritiesCurrent（341.43 亿美元）将 NVDA 净现金 +232.20 亿美元误算成净负债；跨公司简单等权平均制造虚假增速剪刀差。（3）跨附注口径清洗（#nb-j03-filing-dedup）：META 非 GAAP CapEx（349.1 亿美元）已含 9.64 亿美元融资租赁本金，防重复扣除；CRWV 区分 10-K（67%）与 Q2 10-Q（36%）客户集中度频率错配及补齐附注 75.13 亿美元一年到期短债；GOOGL 剔除含在 228 亿美元担保总额内的 66 亿美元 TPU 回购重叠，定标 985 亿美元非重叠表外兜底。（4）四维事前自检与前向基本面复盘（#nb-j03-forward-review）：封存前核查本案逻辑、跨案宿疾、口径链路与研究纪律，不做历史股价回测，待 1–3 年期满代入实际经营结果重算基本面价值检验判断。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -27,7 +27,7 @@ This is reference material for the learner's current request. Use the supplied e
         "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
       },
       "required_unit": {
-        "locator": "Note 16 Segment Information（Rail 业务由 Power & Energy 调入 Resource Industries，9M26 外部收入 24.71 亿美元）及 MD&A 1.5GW 产能计划表述。",
+        "locator": "Note 16 Segment Information（Rail 业务由 Power & Energy 调入 Resource Industries，9M26 外部收入 24.71 亿美元）及 MD&A 1.5 GW 产能计划表述。",
         "scope": "核对 CAT 申报文件对分部重分类与产能重启时态的原始措辞，与对手盘声称“剥离”及“已交付”的 7 项失真对照。",
         "purpose": "演示回查原始 10-Q 附注如何澄清分部内部重分类与产能时态误读，将虚假估值修正从 +26.04 压回 +5.51 美元/股。"
       },
@@ -107,7 +107,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 把多路径推演与对手盘拆解落到具体公司时，最容易放过三类看似合理、实则扭曲估值的失误：数学上的尾部抹平、财报附注的时态与语义误读，以及二手摘录的凭空拼凑。
 
-<span data-text-versions id="nb-j03-text-cp">以三家大型美股的一手研读为例：在评估 **Amazon.com, Inc.**（AMZN）时，如果保留了 10% 尚未完整建模的纯下行风险余量，却按日常习惯把其余 90% 路径的权重除以 `0.90` 做“归一化加权”，就会把尾部拖累凭空抹平，令每股期望价值虚高 `14.86 美元`（由 277.82 美元抬升至 292.68 美元）；在拆解 **Caterpillar Inc.**（CAT）的买方逻辑时，若未细读分部附注，很容易把 2026 年 3 月铁路业务从动力与能源（P&amp;E）调入资源工业（RI）的内部重划误读成“剥离低毛利铁路资产”，还把远期 1.5GW 扩产规划误写成“当季已发运”，仅这两处误读就会虚增逾 `20 美元/股`的估值调整；而在梳理 **UnitedHealth Group Incorporated**（UNH）这类附注极度复杂的医疗保险财报时，Agent 在汇总反方论点时甚至可能拼凑出原件里并不存在的条款编号，唯有逐条核对 SEC 原始披露位置才能当场识破<span data-text-detail>（AMZN 的原件核查同时堵住了另外三处细微偏差：将某条路径独有的硬件成本让利假设隔离在该路径内部［每股影响约 −1.93 至 −2.15 美元，避免误作全路径通扣 −7.63 美元］、对齐最新季末信用利差观测日，并防止企业价值桥与利润表重复扣除经营租赁；CAT 经回查 10-Q Note 16 核实铁路业务前三季外部收入仍达 24.71 亿美元、分文未卖，将真正成立的模型待修项从每股 +26.04 美元大幅核减至 +5.51 美元）</span>。[^amzn-q3]<sup>，</sup>[^cat-q3]<sup>，</sup>[^unh-q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-j03-text-cp">三家大型美股的原件复核浓缩了这类失真的典型形态：评估 Amazon（AMZN）时，把已知路径权重直接除以（1 − 余量）做归一化，会不知不觉抹平纯下行未知余量的尾部拖累；拆解 Caterpillar（CAT）买方逻辑时，漏看分部附注与电话会时态，会把内部分部调拨误读成资产剥离、把远期扩产计划当成已发运业绩；而在梳理 UnitedHealth Group（UNH）这类准备金附注繁杂的保险财报时，Agent 汇总反方摘要易出现张冠李戴乃至编造条款出处，唯有逐条定位 SEC 原件才能拦下<span data-text-detail>（对应下图三组勘误明细：AMZN 保留 10% 纯下行余量后基准期望由虚高的 292.68 美元回落 14.86 美元至 277.82 美元，并将单分支硬件让利隔离在对应路径内［−1.93 美元而非全局通扣 −7.63 美元］；CAT 回查 10-Q Note 16 证实铁路业务前三季外部收入仍达 24.71 亿美元、仅由 P&amp;E 调入 RI 分部，将真正成立的模型待修项从初稿声称的 +26.04 美元/股核减 79% 至 +5.51 美元/股）</span>。[^amzn-q3]<sup>，</sup>[^cat-q3]<sup>，</sup>[^unh-q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure" id="nb-j03-fig-counterparty" data-ff-views>
 <div class="ff-head"><p class="ff-title">估值与反方研读的三类典型失真及原件勘误</p><div class="ff-switch" role="group" aria-label="切换公司案例" hidden><button type="button" data-ff-view-choice="amzn" aria-pressed="true">AMZN · 余量抹平陷阱</button><button type="button" data-ff-view-choice="cat" aria-pressed="false">CAT · 分部与时态误读</button><button type="button" data-ff-view-choice="unh" aria-pressed="false">UNH · 原件出处核验</button></div></div>
@@ -129,20 +129,20 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="288" y="152" font-size="11.5" fill="#8f6033">4. 补入 FTC 广告诉讼与融资窗口收窄的后续跟踪路标</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="cat" hidden aria-label="CAT 研读勘误：初稿误把铁路业务由动力与能源分部调入资源工业分部（前三季外部收入 24.71 亿美元）当成“剥离铁路”，又把 1.5GW 远期扩产计划写成“2026Q4 已交付”，虚报 +26.04 美元/股修正额。回查 10-Q Note 16 与电话会原文后否决失实指控，真实口径微调仅 +5.51 美元/股。">
+<div class="rel-svg-wrap business-exchange" data-ff-only="cat" hidden aria-label="CAT 研读勘误：初稿误把铁路业务由动力与能源分部调入资源工业分部（前三季外部收入 24.71 亿美元）当成“剥离铁路”，又把 1.5 GW 远期扩产计划写成“2026 Q4 已交付”，虚报 +26.04 美元/股修正额。回查 10-Q Note 16 与电话会原文后否决失实指控，真实口径微调仅 +5.51 美元/股。">
 <svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="j03-f1-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="16" y="20" width="248" height="150" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
   <text x="140" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">CAT 反方初稿误读（+26.04/股）</text>
   <text x="30" y="76" font-size="11.5" fill="#3c4c44">• 误把铁路分部内部调拨当“剥离”</text>
-  <text x="30" y="100" font-size="11.5" fill="#3c4c44">• 误把 1.5GW 远期规划写“已交付”</text>
+  <text x="30" y="100" font-size="11.5" fill="#3c4c44">• 误把 1.5 GW 远期规划写“已交付”</text>
   <text x="30" y="124" font-size="11.5" fill="#3c4c44">• 混入截止日后数据并高估分布凸性</text>
   <text x="30" y="150" font-size="11.5" fill="#b5483a">声称己方低估：+26.04 美元/股</text>
   <line x1="264" y1="95" x2="306" y2="95" stroke="#23695a" stroke-width="2" marker-end="url(#j03-f1-b)"/>
   <rect x="312" y="20" width="392" height="150" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
   <text x="508" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">回查 10-Q 附注与电话会原件后（+5.51/股）</text>
   <text x="330" y="76" font-size="12" fill="#22392f">1. Note 16 证实铁路仅调入 RI（9M26 收入 24.71 亿），零剥离</text>
-  <text x="330" y="102" font-size="12" fill="#22392f">2. 1.5GW 系重启产能计划，2026Q4 刚起步、2027 年爬坡</text>
+  <text x="330" y="102" font-size="12" fill="#22392f">2. 1.5 GW 系重启产能计划，2026 Q4 刚起步、2027 年爬坡</text>
   <text x="330" y="128" font-size="12" fill="#22392f">3. 剔除夸大后真实口径修正缩减 79%，仅 +5.51 美元/股</text>
   <text x="330" y="152" font-size="11.5" fill="#5e6d65">注：参数抽样实测分布凸性为 +4.23 美元（低于初稿声称的 +6.21）</text>
 </svg>
@@ -172,7 +172,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 用电子表格或脚本批量拉取行情与 SEC XBRL 财报数据时，工具不会像人那样“觉得数字不对劲”——只要取数口径漏掉一个新科目或少接一段行情，它就会面不改色地输出差出几百亿美元的结果。
 
-<span data-text-versions id="nb-j03-text-bugs">实战中最值得警惕三类静默取数盲区：第一是**分批行情未续接最新窗口**——例如在跟踪 **Alphabet Inc.**（GOOGL）财报后走势时，若回撤计算停留在旧批次收盘价而漏接最新交易周序列，会把真实最大回撤 `29.27%` 误报成温和的 `19.31%`；第二是 **SEC XBRL 会计标签换代**——**NVIDIA Corporation**（NVDA）将 341.43 亿美元高流动性短期债券记在 `DebtSecuritiesCurrent`（流动有价债务证券）科目下，若取数模板只抓取传统的 `CashAndCashEquivalents`（224.43 亿美元）去对比 333.66 亿美元总债务，就会把一家手握 `+232.20 亿美元`净现金的企业倒算成净负债 `109.2 亿美元`；第三则是上一篇拆解过的**跨公司简单等权平均扭曲**，把小体量翻倍扩产企业与万亿美元巨头等权相加，平白造出 `+44.57 个百分点`的虚假供需裂口<span data-text-detail>（排查这类取数盲区最简明的办法是做“资产负债表常识抽检”：但凡自动拉出来的净债务、最大回撤或行业增速跟季报首页摘要出现数量级反差，先回查原始资产负债表流动资产前四行与行情截止日期，九成以上都能抓到科目换代或日期截断遗漏）</span>。[^nvda-q2]<sup>，</sup>[^googl-q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-j03-text-bugs">实操中尤需防备三处静默取数盲区：一是**分批行情漏接最新窗口**，如跟踪 Alphabet（GOOGL）财报后走势时停在旧批次收盘价，直接截断后续深跌回撤；二是 **XBRL 会计标签换代**，如 NVIDIA（NVDA）将大额高流动性短期债券单列于 `DebtSecuritiesCurrent` 科目，若脚本只抓传统现金科目就会把净现金龙头倒算成净负债；三是前篇剖析过的**跨公司简单等权平均**，被小基数翻倍扩产样本拉出虚假的行业撕裂警报<span data-text-detail>（对应下图三组数值对照：GOOGL 补齐最新交易周后真实最大回撤由 19.31% 还原为 29.27%；NVDA 在 224.43 亿美元现金及等价物之外补回 341.43 亿美元流动有价债务证券后，广义现金达 565.86 亿美元，相对 333.66 亿美元总债务实为净现金 +232.20 亿美元；但凡自动化读数与季报首页常识相悖，先查资产负债表流动资产前四行与序列截止日即可定位）</span>。[^nvda-q2]<sup>，</sup>[^googl-q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure" id="nb-j03-fig-bugs">
 <div class="ff-head"><p class="ff-title">批量取数的三类静默盲区：失真读数与核对原件后的真值</p><span class="ff-sub">行情续接遗漏、XBRL 科目换代与等权平均最易制造无声的数量级偏差</span></div>
@@ -187,7 +187,7 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="350" y="57" text-anchor="middle" font-size="11" fill="#5e6d65">同期标普回撤仅显 0.79%</text>
   <line x1="450" y1="43" x2="486" y2="43" stroke="#23695a" stroke-width="2" marker-end="url(#j03-f2-s)"/>
   <rect x="492" y="16" width="214" height="54" rx="8" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="599" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">真实回撤 29.27%（差 9.96pp）</text>
+  <text x="599" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">真实回撤 29.27%（差 9.96 pp）</text>
   <text x="599" y="57" text-anchor="middle" font-size="11" fill="#3c4c44">对齐最新收盘 · 标普回撤 5.95%</text>
   <rect x="14" y="80" width="222" height="54" rx="8" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.2"/>
   <text x="28" y="102" font-size="12" font-weight="700" fill="#22392f">② XBRL 科目换代漏抓短投</text>
@@ -220,11 +220,11 @@ This is reference material for the learner's current request. Use the supplied e
 
 就算每一个单独数字都取对了，把管理层业绩新闻稿（Non-GAAP）、季报（10-Q）和年报（10-K）拼在一起算现金跑道或表外负债时，依然容易掉进“同一笔钱扣两次”或“拿去年年报覆盖今年季报”的口径陷阱。
 
-<span data-text-versions id="nb-j03-text-dedup">三家算力买方的附注核对提供了清晰的判别样本：第一，**Meta Platforms, Inc.**（META）在业绩表里披露的非 GAAP 资本开支（2026Q3 为 349.1 亿美元）已经把当季偿付的 9.64 亿美元融资租赁本金算在了里面（对应 GAAP 资本开支为 339.42 亿美元），若测算现金流时在非 GAAP 资本开支之上再扣一遍过去十二个月 35.23 亿美元的融资租赁本金，就会把同一笔租赁支出扣两次；第二，**CoreWeave, Inc.**（CRWV）在 2025 年报（10-K）里的第一大客户收入占比高达 67.0%，而到了 2026 年二季报（10-Q）单季已分散至 36%（第二、三大客户分别为 26% 与 10%），同时其一年内到期债务在标准 XBRL 主表行显示为 61.8 亿美元，翻进附注合并追索与非追索短债后实为 75.13 亿美元；第三，GOOGL 在 2026Q3 讨论中分别提及数据中心兜底 757 亿美元、能源与硬件担保 228 亿美元以及其中包含的 TPU 回购担保 66 亿美元，若不看包涵关系直接相加就会多算出 66 亿美元，去重后真实非重叠表外兜底应为 985 亿美元<span data-text-detail>（对齐上述口径后，META 在严苛压力测试下的现金跑道无论按“GAAP 资本开支加融资租赁本金”还是“非 GAAP 资本开支不重复扣租赁”均一致落在约 60 个月；CRWV 补齐 75.13 亿美元短债全口径后严苛跑道定格在 2.0 个月；GOOGL 的非重叠表外承诺则清晰拆分为 757 亿美元数据中心兜底、162 亿美元能源设备担保与 66 亿美元 TPU 回购担保）</span>。[^meta-q3]<sup>，</sup>[^crwv-10k]<sup>，</sup>[^crwv-q2]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-j03-text-dedup">三家算力买方的附注核对提供了清晰的清洗示范：Meta Platforms（META）披露的非 GAAP 资本开支已将当季偿付的融资租赁本金并入其中，测算自由现金流时不能在非 GAAP 口径之上再扣一遍租赁本金；CoreWeave（CRWV）既需区分旧年报与最新季报的客户集中度频率变化，又要翻进债务附注把追索与非追索一年到期债务合并算全；GOOGL 管理层讨论中的能源与硬件担保总额原本已包含子项 TPU 回购担保，直接相加就会重复计入<span data-text-detail>（对应下图三组清洗账目：META 非 GAAP 资本开支 349.1 亿美元 ＝ GAAP 339.42 亿美元 ＋ 当季融资租赁 9.64 亿美元，去重后严苛现金跑道稳定在约 60 个月；CRWV 第一大客户占比由 2025 年报的 67.0% 降至 2026 Q2 单季 36%［第二、三大为 26% 与 10%］，补齐附注 75.13 亿美元短债后严苛跑道为 2.0 个月；GOOGL 剔除 66 亿美元重叠项后非重叠表外兜底定标为 985 亿美元）</span>。[^meta-q3]<sup>，</sup>[^crwv-10k]<sup>，</sup>[^crwv-q2]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure" id="nb-j03-fig-dedup">
 <div class="ff-head"><p class="ff-title">跨附注口径清洗：META、CRWV 与 GOOGL 三类常见重算与错配</p><span class="ff-sub">混拼 GAAP 与非 GAAP、混用 10-K 与 10-Q 频率或漏看附注包涵关系都会扭曲底线测算</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="三项财报附注口径清洗：一、META：GAAP 资本开支 339.42 亿美元加当季融资租赁本金 9.64 亿美元等于非 GAAP 资本开支 349.1 亿美元，测算自由现金流时不得在非 GAAP 口径上重复扣除融资租赁；二、CRWV：区分 2025 年报 67.0% 与 2026Q2 季报 36% 的客户集中度报告期差异，并用债务附注全口径 75.13 亿美元一年到期债务替代主表简项 61.8 亿美元；三、GOOGL：66 亿美元 TPU 回购担保原本已包含在 228 亿美元 MD&amp;A 担保总额内，剔除重复后非重叠表外兜底由 1,051 亿美元校准为 985 亿美元。">
+<div class="rel-svg-wrap business-exchange" aria-label="三项财报附注口径清洗：一、META：GAAP 资本开支 339.42 亿美元加当季融资租赁本金 9.64 亿美元等于非 GAAP 资本开支 349.1 亿美元，测算自由现金流时不得在非 GAAP 口径上重复扣除融资租赁；二、CRWV：区分 2025 年报 67.0% 与 2026 Q2 季报 36% 的客户集中度报告期差异，并用债务附注全口径 75.13 亿美元一年到期债务替代主表简项 61.8 亿美元；三、GOOGL：66 亿美元 TPU 回购担保原本已包含在 228 亿美元 MD&amp;A 担保总额内，剔除重复后非重叠表外兜底由 1,051 亿美元校准为 985 亿美元。">
 <svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="20" width="214" height="150" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="123" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">META · 防租赁本金双扣</text>
@@ -268,7 +268,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 封存底稿之后的最终检验，始终遵循那条不迎合短期行情的准则：**不做历史股价回测，也不拿事后答案回头修饰旧报告**。每份研究都在完成日把事实、推算与路径权重原样留档；等到一至三年观察期走完、真实财报尘埃落定时，再把这几年企业实际兑现的营业收入、利润率、资本开支与净股数代回当年的估值框架，按**事后实现的基本面价值**去复核当初的价值区间判断是否站得住脚，而不拿短期二级市场的估值泡沫或恐慌抛售充当对错裁判。
 
-回望整套笔记主线：从开篇[《Agent 时代的基本面投资》](/zh/notebook/investment-returns/)立下的单路径生存底线与风险收益守恒出发，穿过商业模式与[三张财务报表](/zh/notebook/three-financial-statements/)的经营肌理，走过[多路径索取权桥接与 Minsky 融资姿态](/zh/notebook/claims-bridge-minsky-posture/)、[对手盘钢人拆解](/zh/notebook/counterparty-analysis-firewall/)与[账户两层组合防线](/zh/notebook/portfolio-two-layer-protection/)，最后收束于跨公司三表对账与前向基本面复盘——投资世界里没有一劳永逸的必胜公式，真正能够伴随独立资金穿越周期的，是守住不归零底线的克制、算清每一份风险代价的诚实，以及把每一次读表排雷都化作下一轮认知护栏的耐心。
+回望整套主线，从[《Agent 时代的基本面投资》](/zh/notebook/investment-returns/)确立的单路径生存底线与风险收益守恒出发，经由商业模式与[三张财务报表](/zh/notebook/three-financial-statements/)，走到[索取权桥接与 Minsky 融资姿态](/zh/notebook/claims-bridge-minsky-posture/)、[对手盘四分法拆解](/zh/notebook/counterparty-analysis-firewall/)与[两层组合防线](/zh/notebook/portfolio-two-layer-protection/)，最终落回跨公司三表对账与前向基本面复盘：先排除低谷强平的生存风险，再靠可核验的一手账目与事前留档积累认知复利。
 
 [^amzn-q3]: Amazon.com, Inc.，[Q3 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)（2026-10-30）及 [FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm)，关于 AWS 分部利润率、服务器折旧年限、经营租赁与表外承诺的原始披露。
 [^cat-q3]: Caterpillar Inc.，[Q3 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)（2026-11-04，Note 16 分部重分类披露）与 [Q2 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000046/cat-20260630.htm)。

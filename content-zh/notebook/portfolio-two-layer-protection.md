@@ -56,7 +56,7 @@
 
 ## 日常防线一：共同暴露上限与一致产业情景 {#nb-m03-niche-caps}
 
-分别评估 **Taiwan Semiconductor Manufacturing Company Limited**（TSM）、**ASML Holding N.V.**（ASML）与 **Intel Corporation**（INTC）时，很容易落入一个隐蔽误区：在给 TSM 估值时重仓押注先进制程长期紧缺，转头给 ASML 或 INTC 建模时又假定另一套截然不同的行业扩产与份额替代节奏。这种跨公司假设打架，往往会让账户在不知不觉间对同一个半导体资本开支周期叠加上倍数的隐性敞口。
+分别评估 TSMC（TSM）、ASML Holding（ASML）与 Intel（INTC）时，很容易落入隐蔽误区：给 TSM 估值时重仓押注先进制程长期紧缺，转头给 ASML 或 INTC 建模又套用另一套扩产与份额替代假设。跨公司前提打架，常令账户不知不觉对同一轮半导体资本开支周期叠加上倍数的隐性敞口。
 
 <span data-text-versions id="nb-m03-text-niche">消除这种矛盾的办法，是先把同处一条核心赛道的企业放进统一的**产业共同情景**里：先根据晶圆长协、设备交期、下游算力预算与出口管制等非价格事实，定出行业层面的几条共享情景权重与未覆盖余量，再在每条行业情景下分别推算各家公司内部的条件权重，使单家公司的路径权重严格等于“行业情景权重 × 公司条件权重”（且同一行业情景下公司条件权重之和为 1）<span data-text-detail>（统一产业底座还包括使用同一条无风险利率曲线与股票市场隐含风险溢价 ERP 作折现基准，避免因建模日期或折现率口径不一制造虚假的相对便宜假象；同时各家公司的具体利润率与估值仍按各自财报独立测算）</span>。[^tsm-q3]<sup>，</sup>[^asml-q3]<sup>，</sup>[^intc-q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
@@ -107,16 +107,16 @@
   <text x="595" y="142" text-anchor="middle" font-size="11.5" fill="#5e6d65">常态区间 9.73 — 66.61</text>
 </svg>
 </div>
-<figcaption>口径说明：三家公司置于同一组 2026Q3 财报后行业情景与折现基准（S&amp;P 500 隐含 ERP 3.92%）下对照，切换右侧标签可见极端供应链冲击下的反向对冲特征。</figcaption>
+<figcaption>口径说明：三家公司置于同一组 2026 Q3 财报后行业情景与折现基准（S&amp;P 500 隐含 ERP 3.92%）下对照，切换右侧标签可见极端供应链冲击下的反向对冲特征。</figcaption>
 </figure>
 
 把三家公司放在同一组行业权重下对照，组合风控立刻有了抓手：TSM 与 ASML 虽然一处晶圆代工、一处光刻设备，但在常规景气周期（N1–N4）里高度同向起伏，建仓时应当合并计入**同一个共同暴露上限**，不能当成两笔互不相关的分散持仓；反观 INTC，在常规情景下估值远低于现价，唯有在 5% 地缘供应链中断余量里呈现本土替代产能价值，这说明它在组合里至多承担特定极端情景的偏斜对冲角色，不宜当作常规基本面主仓。
 
 ## 日常防线二：生息短债储备与资产负债表缓冲 {#nb-m03-dry-powder}
 
-共同暴露上限管住了“同向买太多”，但当市场整体高估、多数标的赔率不够厚时，账户自然会留出一笔未投出的等待资金。如果把这笔钱长期停在零息现金里，通胀会悄悄侵蚀购买力；如果拿去买长久期国债博高息，碰上 2022 年那样的急剧加息周期又会先在防守仓位上亏掉本金。日常防线因此把待命现金停放在 1—3 个月美国短期国库券（如直接持有 T-Bills 或 **SPDR Bloomberg 1–3 Month T-Bill ETF**（BIL）[^bil]），既拿到完整的短端无风险票息，又把利率久期风险压到接近于零。
+共同暴露上限管住了“同向买太多”，而当多数标的赔率偏薄时，账户留出的等待资金也需妥善停放：存活期会被通胀侵蚀，买长久期国债又可能在急剧加息周期里先亏本金。日常防线因此将待命储备停在 1–3 个月短期国库券（如直接持有 T-Bills 或 SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）[^bil]），兼顾无风险正票息与近零久期波动。
 
-<span data-text-versions id="nb-m03-text-yield">衡量一笔股票潜在回报值不值得动用这笔储备时，可以用美联储 FRED 公布的五档国债与企业债收益率作机会成本标尺。需要注意报价口径换算：二级市场 3 个月国库券（`DTB3`）按 360 天银行贴现率报价，与全年 365 天计息的国债或企业债对比前，要先按 \(\text{票息等价收益率} = \frac{365 \cdot dr}{360 - 91 \cdot dr} \times 100\%\)（其中 \(dr = \text{DTB3}/100\)）还原成同口径年化收益<span data-text-detail>（以 2026 年 10 月末公开读数为例，`DTB3` 银行贴现率为 4.00%，折算后票息等价收益率为 4.097%；同期 2 年期美债 `DGS2` 为 4.61%、10 年期美债 `DGS10` 为 4.98%、Moody's Aaa 级企业债 `DAAA` 为 5.98%、Baa 级企业债 `DBAA` 为 6.47%。任何权益仓位不仅要承担经营不确定性，还得先跨过这组无风险与信用机会成本标尺）</span>。[^fred-dtb3]<sup>，</sup>[^fred-dgs10]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-m03-text-yield">判断一笔股票赔率是否值得动用储备时，可对照美联储 FRED 的国债与企业债收益率标尺。需先对齐报价惯例：3 个月国库券（`DTB3`）按 360 天银行贴现率报价，同 365 天计息债券比较前，应按 \(\text{票息等价收益率} = \frac{365 \cdot dr}{360 - 91 \cdot dr} \times 100\%\)（\(dr = \text{DTB3}/100\)）还原同口径年化收益<span data-text-detail>（以 2026 年 10 月末读数为例，`DTB3` 贴现率 4.00% 折合票息等价收益率 4.097%，同期 `DGS2` 4.61%、`DGS10` 4.98%、Moody's Aaa 企业债 `DAAA` 5.98%、Baa 企业债 `DBAA` 6.47%；权益预期回报须明确跨过这组机会成本）</span>。[^fred-dtb3]<sup>，</sup>[^fred-dgs10]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure" id="nb-m03-fig-yields">
 <div class="ff-head"><p class="ff-title">生息短债储备与五档机会成本标尺（2026-11 研究截面）</p><span class="ff-sub">待命资金停在 3 个月短债赚取约 4.1% 票息，权益出手的预期回报需显著跨过债市替代基准</span></div>
@@ -152,7 +152,7 @@
 
 ## 阶段性战术对冲：跨表裂痕、波动率水位与价值锚点 {#nb-m03-tactical-hedge}
 
-<span data-text-versions id="nb-m03-text-hurdle">日常防线之上，什么时候才值得额外掏钱动用期权或期货做第二层对冲？触发开关设在**跨公司三表账目出现实质裂痕且市场预期高度拥挤**之时——例如下游买方资本开支增速远超经营现金流、上游卖方表外担保与融资应收急剧膨胀，或客户预收款边际转弱而二级市场估值仍停在乐观高位（完整跨表监测见第五幕[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)）。进入戒备窗口后，具体选哪种合约工具取决于当时的期权隐含波动率（IV）水位与成本赔率关系，即 \(\mathbb{E}[\text{对冲赔付}] > \text{权利金或基差成本} + \text{交易与税费摩擦}\)<span data-text-detail>（实操中，期权行权价可直接锚定个股多路径推演的价值分位：以 **Amazon.com, Inc.**（AMZN）2026Q3 后的多路径分布为例，256 次参数抽样给出的价值分布第 10 百分位 `p10` 约为 154.40 美元、中位数 `p50` 约 293.30 美元、第 90 百分位 `p90` 约 419.97 美元，现价 250.69 美元处于第 35.8 百分位；阶段性看跌价差的下端行权价与上端卖出认购行权价，即可参照基本面分布的 `p10` 与 `p90` 区间设定，并在跨表裂痕收敛或股价跌回深度安全区后及时平仓撤防）</span>。[^amzn-q3]<sup>，</sup>[^oic-strat]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-m03-text-hurdle">日常防线之上，只有当**跨公司三表账目浮现裂痕且市场预期拥挤**时（如下游资本开支远超经营现金流、上游表外担保急剧膨胀而估值仍处高位，详见[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)），才进入第二层阶段性对冲窗口。工具选择取决于当时的期权隐含波动率（IV）水位与成本赔率约束 \(\mathbb{E}[\text{对冲赔付}] > \text{权利金或基差成本} + \text{交易与税费摩擦}\)<span data-text-detail>（期权行权价可直接锚定个股多路径价值分位：以 Amazon（AMZN）2026 Q3 后的参数抽样分布为例，第 10、50、90 百分位价值分别约为 154.40 美元、293.30 美元与 419.97 美元，现价 250.69 美元位于第 35.8 百分位；看跌价差下沿与远端卖出认购行权价即可参照 p10 与 p90 设定，待账目裂痕收敛或跌回深度安全区即平仓撤防）</span>。[^amzn-q3]<sup>，</sup>[^oic-strat]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure" id="nb-m03-fig-hedge">
 <div class="ff-head"><p class="ff-title">阶段性合约对冲选择矩阵：隐含波动率（IV）水位 × 上行取舍 × 价值锚点</p><span class="ff-sub">同样的下行保护需求，在低 IV 与高 IV 环境下划算的合约结构截然不同</span></div>
@@ -189,7 +189,7 @@
 <figcaption>期权权利金封顶与期货逐日盯市的现金流差异见《保证金、对冲与期间现金》；各多腿期权结构的定价细节见期权专题。</figcaption>
 </figure>
 
-执行层面还要守住一条果断的分界：如果原先设定的**基本面证伪条件已经触发**（例如核心业务连续两季跌破关键利润率底线或大客户流失），应直接减仓乃至清仓退出，绝不能给逻辑已经坏掉的持仓套上 `Collar` 拖延认错。阶段性衍生品对冲只服务于“长期经营逻辑依然完好、但短期跨表信用裂痕或估值拥挤度逼近临界区”的过渡窗口（吸收 Stanley Druckenmiller 看错快砍、看对拿住的仓位纪律[^druck-wizards]<sup>，</sup>[^druck-losttree]）。期权敏感度与保证金交收细则可进一步选读[期权策略专题](/zh/notebook/#topic-G)与[《保证金、对冲与期间现金》](/zh/notebook/settlement-margin-cash/)；至于正常持仓期间如何权衡机械再平衡与让拐点赢家继续奔跑，则在[组合再平衡篇](/zh/notebook/#topic-M)接着展开。
+执行时还需划清**战术缓冲与逻辑证伪**的界线：一旦核心利润率或客户留存触发预先设定的证伪门槛，应直接减仓退出，不能给逻辑已坏的持仓套上 Collar 领口期权拖延认错（呼应 Stanley Druckenmiller 看错快砍的仓位纪律[^druck-wizards]<sup>，</sup>[^druck-losttree]）。阶段性对冲只用于长期逻辑完好但短期账目与拥挤度逼近临界点的过渡期；合约交收与期权定价细则见[《保证金、对冲与期间现金》](/zh/notebook/settlement-margin-cash/)与[期权策略专题](/zh/notebook/#topic-G)。
 
 [^aqr-puts]: Roni Israelov（AQR Capital Management），[Pathetic Protection: The Elusive Benefits of Protective Puts](https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts)，2018，实证机械滚动买入保护性看跌期权的波动率风险溢价损耗。
 [^aqr-fastslow]: AQR Capital Management，[Tail Risk Hedging: Contrasting Put and Trend Strategies](https://www.aqr.com/Insights/Research/White-Papers/Tail-Risk-Hedging-Contrasting-Put-and-Trend-Strategies)，2020/2022，快跌闪崩与持续慢跌行情下保护性期权的表现边界。
