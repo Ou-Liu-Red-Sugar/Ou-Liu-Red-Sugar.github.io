@@ -1,0 +1,202 @@
+{
+  "title": "跨公司三表印证与产业链对账",
+  "description": "把单家公司的三张财务报表扩展为产业链跨公司对账网络：按利润传导、资产负债存量、现金流筹资与跨表勾稽四层组织多主体关系，守住存量流量分离、缺失不补零与披露时点三道数据纪律，并以 2026 年 AI 资本开支链条演示领先滞后背离、美元规模加权与系统性资金裂痕识别。",
+  "layout": "entry",
+  "notebookid": "zh-cross-company-three-statements",
+  "math": true,
+  "body_format": "markdown",
+  "translationKey": "zh-cross-company-three-statements"
+}
+
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
+<script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
+
+只盯住一家公司的财报做研究，容易被管理层的口径选择牵着走；可一旦把上下游二三十家企业和宏观信用数据同时摊开，零散的行业新闻与财务比率又很容易乱成一团麻。真正能够让多公司研究立得住的抓手，依然是复式记账背后的朴素公理：**甲公司的资本开支，必然对应乙公司的营业收入或合同负债；下游买方的资金缺口，迟早会在债券净发行、表外租约或上游厂商担保里现出原形。**
+
+承接第二幕的[《上下游分工与利润分配》](/zh/notebook/value-chain-profit-allocation/)、[《需求、库存与产能周期》](/zh/notebook/demand-inventory-capacity-cycles/)与[《判断交给 Agent，记账交给工具》](/zh/notebook/#topic-I)的人机分工思路，本篇展示怎样用 Agent 辅助搭建一张**跨公司三表对账网**，把分散在各家 SEC 财报里的利润、存量承诺与现金流串成可客观核验的产业链全景，并为第四幕[《组合共同暴露、共因上限与两层防线》](/zh/notebook/portfolio-two-layer-protection/)提供扎实的预警依据。
+
+## 从单家财报到跨公司四层对账网 {#nb-i02-four-statements}
+
+搭建跨公司产业图景时，首先要管住“替各家公司自动算命”的冲动：跨公司网络只记录可核对的财务读数、业务上下游方向与传导时滞，不存放主观目标价，也不做“下游预算砍 20% 就把所有供应商收入自动减 20%”的机械外推——因为不同环节的议价权、在手积压与客户多元度截然不同，具体影响仍需回到单家公司的业务模型里独立推算。
+
+为了让几十家企业的几百项财务指标井然有序，最自然的办法是顺着会计骨架，把跨公司信息分层归入四个层面：
+
+<span data-text-versions id="nb-i02-text-shard">前三个层面对应大家熟悉的三张财务报表——**利润传导层**追踪终端景气、量价联动与领先滞后指标，**资产负债存量层**清点积压订单、债务到期墙、未起租租约与或有担保，**现金流与筹资层**监测经营现金流、自由现金流及双口径 `Minsky` 偿债姿态；第四层单独设立**跨表勾稽对账层**，专门把买方的支出与卖方的收款、利润表的应计增长与现金表的真金白银摆到一起核对差额<span data-text-detail>（分置四层之后，Agent 检索与人工复核都能各司其职：查景气拐点看利润传导层的领先订单，查隐性杠杆看资产负债存量层的附注承诺，查断裂风险看现金流层的跑道覆盖，而一旦上下游增速或利润与现金拉出异常裂口，全部在对账层集中亮灯）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+
+<figure class="flow-figure" id="nb-i02-fig-arch">
+<div class="ff-head"><p class="ff-title">跨公司四层对账结构：从单家三表披露到产业链勾稽</p><span class="ff-sub">只汇总客观披露与结构传导方向，与个股主观估值权重严格隔离</span></div>
+<div class="rel-svg-wrap business-exchange" aria-label="跨公司四层对账结构流向：左侧统一会计科目口径词典与上下游实体清单（买方、卖方、竞争对手与宏观信用序列）汇入中间四个报表层面，即一、利润传导层（景气驱动、单价毛利与领先滞后角色），二、资产负债存量层（积压订单、未起租租约、表外担保与债务到期墙），三、现金流与筹资层（经营与自由现金流、客户预收流向与 Minsky 融资姿态），四、跨表勾稽对账层（买卖双方收支核对、应计利润与现金流剪刀差）。右侧输出客观状态面板，供个股深度研究与组合防线独立调用。">
+<svg viewBox="0 0 720 218" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="i02-f1-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
+  </defs>
+  <rect x="14" y="18" width="172" height="86" rx="8" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.3"/>
+  <text x="100" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#22392f">科目口径对齐</text>
+  <text x="100" y="63" text-anchor="middle" font-size="11" fill="#5e6d65">SEC XBRL 与附注定义</text>
+  <text x="100" y="83" text-anchor="middle" font-size="11" fill="#5e6d65">财年月份 · 币种 · 滞后日</text>
+  <rect x="14" y="116" width="172" height="86" rx="8" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.3"/>
+  <text x="100" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#22392f">产业链主体与关系</text>
+  <text x="100" y="161" text-anchor="middle" font-size="11" fill="#5e6d65">下游买方 · 各级供应商</text>
+  <text x="100" y="181" text-anchor="middle" font-size="11" fill="#5e6d65">信用基准 · 传导时滞</text>
+  <line x1="186" y1="61" x2="226" y2="95" stroke="#23695a" stroke-width="1.8" marker-end="url(#i02-f1-s)"/>
+  <line x1="186" y1="159" x2="226" y2="125" stroke="#23695a" stroke-width="1.8" marker-end="url(#i02-f1-s)"/>
+  <rect x="232" y="16" width="266" height="188" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
+  <text x="365" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">跨公司三表与勾稽四层</text>
+  <rect x="246" y="52" width="238" height="32" rx="6" fill="#ffffff" stroke="#c8dad0" stroke-width="1"/>
+  <text x="256" y="72" font-size="11.5" fill="#22392f"><tspan font-weight="700">1. 利润传导层</tspan> · 需求、毛利与领先信号</text>
+  <rect x="246" y="90" width="238" height="32" rx="6" fill="#ffffff" stroke="#c8dad0" stroke-width="1"/>
+  <text x="256" y="110" font-size="11.5" fill="#22392f"><tspan font-weight="700">2. 资产负债层</tspan> · 积压、租约与表外担保</text>
+  <rect x="246" y="128" width="238" height="32" rx="6" fill="#ffffff" stroke="#c8dad0" stroke-width="1"/>
+  <text x="256" y="148" font-size="11.5" fill="#22392f"><tspan font-weight="700">3. 现金筹资层</tspan> · 预收转移与 Minsky 覆盖</text>
+  <rect x="246" y="166" width="238" height="32" rx="6" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1"/>
+  <text x="256" y="186" font-size="11.5" fill="#8f6033"><tspan font-weight="700">4. 跨表对账层</tspan> · 买卖收支与应计现金核对</text>
+  <line x1="498" y1="110" x2="538" y2="110" stroke="#23695a" stroke-width="2" marker-end="url(#i02-f1-s)"/>
+  <rect x="544" y="44" width="162" height="132" rx="10" fill="#23695a"/>
+  <text x="625" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">客观全景读数</text>
+  <text x="625" y="98" text-anchor="middle" font-size="11.5" fill="#d7e8df">定位产业链资金紧绷点</text>
+  <text x="625" y="122" text-anchor="middle" font-size="11.5" fill="#e5efe9">提示个股追查重点</text>
+  <text x="625" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">衔接组合两层防线</text>
+</svg>
+</div>
+<figcaption>跨公司对账只负责把上下游真实账目摆平、暴露结构性张力，不把主观估值假设混入底层事实库。</figcaption>
+</figure>
+
+按这四层归拢材料后，阅读多家公司财报就有了清晰的动线：看到上游利润高涨（第一层），立刻去资产负债层（第二层）核对有没有大额表外担保或融资应收膨胀，去现金筹资层（第三层）看买方是不是靠举债和押金硬撑，最后在跨表对账层（第四层）检验买卖双方披露的总盘子是否吻合。
+
+## 跨公司数据的三道防错纪律 {#nb-i02-data-discipline}
+
+把多家公司的报表拉到同一张表上比较很方便，可一旦忽略会计属性差异，很容易算出貌似惊人、实则荒谬的结论。跨公司数据整理需要提前立下三道防错规矩：
+
+<span data-text-versions id="nb-i02-text-discipline">第一，严格区分**流量（Flow）、存量（Stock）与价格（Price）**：例如 **NVIDIA Corporation**（NVDA）披露的 1,085 亿美元数据中心租赁与云担保上限，以及 **Broadcom Inc.**（AVGO）约 430 亿美元的机柜残值支持，都是横跨十余年的**资产负债表外或有存量敞口**，只能跟它们的账面净现金或长期资产存量对照，绝不能拿去和单季或单年的利润表流量直接加减；第二，**未披露科目绝不静默当成零**：不同公司财报颗粒度不一，某家企业从未在报表里单列客户预收款或分部订单积压时，必须老实记为`未披露`，一旦在表格里随手填上 `0`，就会凭空捏造出对账缺口或虚假安全垫；第三，**严守历史披露时点**：横向复盘过去某个季度的产业状态时，只能调用截至当天已经公开的财报和供应链关系，不能拿两年后才曝光的大客户依赖去倒推当时的已知风险<span data-text-detail>（以 NVDA 与 AVGO 为例，把约 1,515 亿美元的表外担保总上限明确定位在存量或有负债层后，分析问题才会准确落在“一旦 2028 年后下游非投资级租户违约，年化赔付流出占上游自由现金流几成”，避免出现拿十年担保总额直接冲减当年净利润的量纲错误）</span>。[^nvda-8k]<sup>，</sup>[^avgo-8k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+
+<figure class="flow-figure" id="nb-i02-fig-discipline">
+<div class="ff-head"><p class="ff-title">跨公司对账的三道底层数据纪律</p><span class="ff-sub">先对齐量纲属性、缺失标记与可知时点，再解读跨表差额</span></div>
+<div class="rel-svg-wrap business-exchange" aria-label="三道数据防错纪律对照：一、存量与流量混算陷阱（如把十余年表外担保总额当成单年费用）通过显式区分流量、存量与价格属性解决；二、未披露科目填零陷阱（扭曲行业加总与恒等式）通过严格保留未披露未知状态解决；三、事后视角穿越陷阱（拿后来才披露的客户或担保关系评估历史时点）通过严守原始文件发布日解决。">
+<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="16" width="214" height="152" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
+  <text x="123" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">① 防存量与流量混算</text>
+  <text x="123" y="68" text-anchor="middle" font-size="11.5" fill="#3c4c44">误把多年担保上限比单年利润</text>
+  <line x1="34" y1="86" x2="212" y2="86" stroke="#e4c2bc" stroke-width="1"/>
+  <text x="123" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">流量 · 存量 · 价格分栏</text>
+  <text x="123" y="136" text-anchor="middle" font-size="11.5" fill="#5e6d65">期间发生额只对期间发生额</text>
+  <text x="123" y="154" text-anchor="middle" font-size="11" fill="#5e6d65">NVDA / AVGO 担保归入存量</text>
+  <rect x="253" y="16" width="214" height="152" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
+  <text x="360" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">② 防缺失数据补零</text>
+  <text x="360" y="68" text-anchor="middle" font-size="11.5" fill="#3c4c44">未单列科目填 0 扭曲对账</text>
+  <line x1="271" y1="86" x2="449" y2="86" stroke="#ead9c4" stroke-width="1"/>
+  <text x="360" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">未披露显式标“未知”</text>
+  <text x="360" y="136" text-anchor="middle" font-size="11.5" fill="#5e6d65">区分“确认为零”与“未单列”</text>
+  <text x="360" y="154" text-anchor="middle" font-size="11" fill="#5e6d65">如实暴露产业链统计覆盖率</text>
+  <rect x="490" y="16" width="214" height="152" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
+  <text x="597" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">③ 防事后视角穿越</text>
+  <text x="597" y="68" text-anchor="middle" font-size="11.5" fill="#3c4c44">误用后期披露解释早期行情</text>
+  <line x1="508" y1="86" x2="686" y2="86" stroke="#c8dad0" stroke-width="1"/>
+  <text x="597" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">严守文件公开披露日</text>
+  <text x="597" y="136" text-anchor="middle" font-size="11.5" fill="#5e6d65">按财报实际提交日对齐截面</text>
+  <text x="597" y="154" text-anchor="middle" font-size="11" fill="#23695a">保证历史复盘真实可检验</text>
+</svg>
+</div>
+<figcaption>把“未知”和“量纲差异”摆在明处，跨公司对账亮起的警报才代表真实的经济张力而非统计错觉。</figcaption>
+</figure>
+
+守住这三道门槛后，研究者才不会被表面平静或虚假红灯误导——只有当买卖双方都真实披露了可比口径、且金额或增速依然对不上账时，才值得顺藤摸瓜深挖背后的库存积压或表外融资。
+
+## 行业读数的三项校准：领跑背离、口径断点与金额加权 {#nb-i02-reading-layer}
+
+在干净的底层报表之上观察行业周期，还需要处理三个常见的统计盲点：同一行业内不同指标的反应时差、公司会计重分类造成的历史断层，以及企业体量悬殊带来的加权扭曲。
+
+<span data-text-versions id="nb-i02-text-reading">首先，把同一产业链指标按**领先、同步与滞后**分层对照，才能在总营收见顶前抓到拐点——比如民航客运周转量往往领先于航空制造工业产出，军工新签合同订单领先于国防财政实际拨付，上游设备商的新增客户预付款领先于其交付确认收入；其次，遇到公司调整统计口径（如 **Cummins Inc.**（CMI）调整剩余履约义务披露边界）或新上市企业基数极低（如 **CoreWeave, Inc.**（CRWV）上市初期），应从新口径起点切开重算，避免硬拼失真同比；最后，跨公司汇总上下游增速时，**必须采用美元总金额加权而非简单等权平均**<span data-text-detail>（以 2026 年 AI 基础设施买卖双方对账为例：把 **Oracle Corporation**（ORCL）与 CRWV 纳入买方后，6 家买方合计资本开支 7,115.81 亿美元，2 家核心算力芯片卖方合计相关收入 3,920.73 亿美元。若按简单等权平均计算，买方平均增速高达 +110.60%，对比卖方 +66.03% 会拉出 +44.57 个百分点的虚假警报；一旦改按美元总规模加权同比计算，买方整体增速为 +94.56%、卖方为 +74.14%，增速差收敛至 +20.41 个百分点的正常设备交付与基建配套区间）</span>。[^orcl-q1]<sup>，</sup>[^crwv-q2]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+
+<figure class="flow-figure" id="nb-i02-fig-reading" data-ff-views>
+<div class="ff-head"><p class="ff-title">跨公司周期校准：领先滞后背离识别与美元规模加权对账</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="monsoon" aria-pressed="true">领先与滞后早期背离</button><button type="button" data-ff-view-choice="weighted" aria-pressed="false">美元金额加权对账</button></div></div>
+<div class="rel-svg-wrap business-exchange" data-ff-only="monsoon" aria-label="行业指标领先与滞后分层：同一条产业链指标按领先、同步与滞后区分，当领先端走弱而滞后端因在手积压仍处高位时提示早期背离。代表性场景包括航空出行链条中美国客运周转量（领先）与航空制造产出（滞后）的方向分化，以及防务链条中新签装备订单（领先）与实际国防拨付支出（滞后）的时差。">
+<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <rect x="18" y="22" width="212" height="140" rx="10" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.3"/>
+  <text x="124" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">行业指标时序分层</text>
+  <text x="36" y="76" font-size="12" fill="#23695a">• 领先信号（新签订单／预付款）</text>
+  <text x="36" y="100" font-size="12" fill="#3c4c44">• 同步景气（产能利用率／出货）</text>
+  <text x="36" y="124" font-size="12" fill="#5e6d65">• 滞后确认（完工交付／折旧）</text>
+  <text x="36" y="148" font-size="11" fill="#8f6033">+ 会计重划处切开断点起算</text>
+  <rect x="254" y="22" width="214" height="140" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
+  <text x="361" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">民航与航空制造链</text>
+  <text x="361" y="82" text-anchor="middle" font-size="12" fill="#22392f">领先：航司客运周转量（RPM）</text>
+  <text x="361" y="106" text-anchor="middle" font-size="12" fill="#b5483a">⇅ 需求先变、交付滞后</text>
+  <text x="361" y="130" text-anchor="middle" font-size="12" fill="#5e6d65">滞后：航空装备工业产出</text>
+  <rect x="492" y="22" width="210" height="140" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
+  <text x="597" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">防务与重型装备链</text>
+  <text x="597" y="82" text-anchor="middle" font-size="12" fill="#22392f">领先：新签合同与客户订金</text>
+  <text x="597" y="106" text-anchor="middle" font-size="12" fill="#b5483a">⇅ 积压厚掩盖新单放缓</text>
+  <text x="597" y="130" text-anchor="middle" font-size="12" fill="#5e6d65">滞后：财政拨付与完工营收</text>
+</svg>
+</div>
+<div class="rel-svg-wrap business-exchange" data-ff-only="weighted" hidden aria-label="AI 基础设施买卖双方增速对账：按简单等权算术平均计算，6 家买方资本开支平均增速 +110.60%、2 家芯片卖方收入增速 +66.03%，差值 +44.57 个百分点误报严重撕裂；改按美元总规模加权计算，买方合计 7,115.81 亿美元增速 +94.56%、卖方合计 3,920.73 亿美元增速 +74.14%，差值收敛至 +20.41 个百分点。">
+<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <rect x="18" y="24" width="326" height="138" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
+  <text x="181" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">失真口径：简单等权算术平均</text>
+  <text x="181" y="84" text-anchor="middle" font-size="12.5" fill="#22392f">6 家买方 +110.60% vs 2 家卖方 +66.03%</text>
+  <text x="181" y="114" text-anchor="middle" font-size="16" font-weight="700" fill="#b5483a">差值 +44.57 pp · 虚假撕裂警报</text>
+  <text x="181" y="140" text-anchor="middle" font-size="11.5" fill="#5e6d65">被体量较小、翻倍扩产的 ORCL / CRWV 拉偏</text>
+  <rect x="374" y="24" width="328" height="138" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
+  <text x="538" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">校准口径：美元总金额加权同比</text>
+  <text x="538" y="84" text-anchor="middle" font-size="11.5" fill="#22392f">买方 7,115.8 亿 +94.56% vs 卖方 3,920.7 亿 +74.14%</text>
+  <text x="538" y="114" text-anchor="middle" font-size="16" font-weight="700" fill="#23695a">差值 +20.41 pp · 上下游规模闭合</text>
+  <text x="538" y="140" text-anchor="middle" font-size="11.5" fill="#5e6d65">按合计美元盘子度量产业链真实资金吞吐</text>
+</svg>
+</div>
+<figcaption>点击切换时序背离与规模加权视角。剔除小基数等权噪音后，才能把注意力集中到真正紧绷的表外租赁与信用传导上。</figcaption>
+</figure>
+
+经过这三项校准，许多表面热闹的假信号便自动退场：既不会在重型设备交付高峰期误以为新需求还在加速，也不会因为一两家小体量新贵翻倍扩产就误判全行业供需失控。
+
+## 全景案例：AI 资本开支链条的三环对账 {#nb-i02-ai-capex-study}
+
+把这套四层对账方法放到 2026 年三季报后的 AI 算力与供电基础设施链条上，就能一次看清宏观债市、下游买方与上游卖方三环之间真实的资金紧绷点。
+
+<span data-text-versions id="nb-i02-text-study">我们将美国企业债市场利差与净发行量，同 **Alphabet Inc.**（GOOGL）、**Amazon.com, Inc.**（AMZN）、**Microsoft Corporation**（MSFT）、**Meta Platforms, Inc.**（META）、ORCL、CRWV 六家买方的现金流及表外承诺，以及 **Caterpillar Inc.**（CAT）、**ASML Holding N.V.**（ASML）、**Taiwan Semiconductor Manufacturing Company Limited**（TSM）、NVDA、AVGO、**Dell Technologies Inc.**（DELL）六家卖方的预收款、表外担保与融资应收放在同一张面板上核对<span data-text-detail>（全景核对同样需要坦白标出公开数据的盲区：例如非公开长协的传统存储芯片交割价拐点，以及各州电网与环保机构尚未集中汇编的数据中心排放许可积压，都应如实列为“待补充观察项”，不用二手传闻勉强填数）</span>。[^fed-z1]<sup>，</sup>[^googl-q3]<sup>，</sup>[^cat-q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+
+<figure class="flow-figure" id="nb-i02-fig-study">
+<div class="ff-head"><p class="ff-title">AI 基础设施资金链全景对账：宏观信用、买方缺口与卖方担保</p><span class="ff-sub">三环并置可见：公开债市整体仍宽，但高杠杆买方缺口已借预收与担保传回上游</span></div>
+<div class="rel-svg-wrap business-exchange" aria-label="AI 基础设施资金链三环对账图（2026Q3 财报截面）：第一环宏观信用与发债底座显示 Moody's Baa 利差 1.538% 与美联储超额债券溢价 EBP −0.39% 仍处宽松位，但五家买方已吸纳全美非金融企业净发债（Fed Z.1）的 61.8%，且 CRWV 2032 债券收益率达约 15.0%；第二环买方现金与表外承诺显示四巨头资本开支与经营现金流增速差达 +60.5 个百分点，六家买方未起租租赁合计 1.34 万亿美元，AMZN、ORCL、CRWV 三家扣 CapEx 后呈 Minsky 庞氏姿态，GOOGL 去重后表外兜底达 985 亿美元；第三环卖方预收与信用回流显示 CAT、ASML、TSM 预收款领先收入 1 至 4 季，同时 NVDA（1,085 亿美元）与 AVGO（约 430 亿美元）合计背负约 1,515 亿美元表外租赁与残值担保，DELL 厂商融资半年拖累经营现金流 64.04 亿美元。">
+<svg viewBox="0 0 720 218" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="i02-f4-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
+    <marker id="i02-f4-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker>
+  </defs>
+  <rect x="14" y="18" width="214" height="180" rx="10" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
+  <text x="121" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">一、宏观信用与债市容量</text>
+  <text x="28" y="68" font-size="11.5" fill="#3c4c44">• Baa 利差 1.538% / EBP −0.39%</text>
+  <text x="28" y="90" font-size="11.5" fill="#3c4c44">• 金融条件指数 NFCI −0.459</text>
+  <text x="28" y="112" font-size="11.5" fill="#b5483a">• CRWV 2032 债收益率 ~15.0%</text>
+  <text x="28" y="134" font-size="11.5" fill="#5e6d65">• 边缘租户与投资级巨头明显分层</text>
+  <text x="28" y="166" font-size="11" fill="#8f6033">挤出：5 家买方占全美净发债 61.8%</text>
+  <line x1="228" y1="108" x2="252" y2="108" stroke="#a8743f" stroke-width="2" marker-end="url(#i02-f4-a)"/>
+  <rect x="258" y="18" width="214" height="180" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
+  <text x="365" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">二、买方现金缺口与表外棘轮</text>
+  <text x="272" y="68" font-size="11.5" fill="#3c4c44">• 四巨头 CapEx−OCF 差 +60.5pp</text>
+  <text x="272" y="90" font-size="11.5" fill="#3c4c44">• 6 买方未起租租赁 1.34 万亿美元</text>
+  <text x="272" y="112" font-size="11.5" fill="#b5483a">• 3/6 扣 CapEx 落入庞氏区间</text>
+  <text x="272" y="134" font-size="11.5" fill="#5e6d65">  （AMZN / ORCL / CRWV）</text>
+  <text x="272" y="166" font-size="11" fill="#b5483a">GOOGL 非重叠表外兜底 985 亿美元</text>
+  <line x1="472" y1="80" x2="496" y2="80" stroke="#a8743f" stroke-width="2" marker-end="url(#i02-f4-a)"/>
+  <line x1="496" y1="146" x2="472" y2="146" stroke="#b5483a" stroke-width="2" marker-end="url(#i02-f4-r)"/>
+  <rect x="502" y="18" width="204" height="180" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
+  <text x="604" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">三、卖方预收与信用风险回流</text>
+  <text x="516" y="68" font-size="11.5" fill="#3c4c44">• CAT / ASML / TSM 预收款充沛</text>
+  <text x="516" y="90" font-size="11.5" fill="#3c4c44">• NVDA 1,085 亿 + AVGO 430 亿</text>
+  <text x="516" y="112" font-size="11.5" fill="#b5483a">  表外租赁与残值担保 ~1,515 亿</text>
+  <text x="516" y="134" font-size="11.5" fill="#8f6033">• DELL 融资应收拖累 OCF −64 亿</text>
+  <text x="516" y="166" font-size="11" fill="#5e6d65">盲区备案：非公开合约价与环评</text>
+</svg>
+</div>
+<figcaption>单看上游利润率一片繁荣，拉通三环对账后才能看清下游发债挤出与上游担保回流怎样绑在同一根信用绳索上。</figcaption>
+</figure>
+
+把三环拼成一张整图后，跨公司三表印证的实战价值便一目了然：它不替投资者拍脑袋预测下季度哪只股票涨跌，而是把看似分散在十几份 10-Q 与宏观统计里的信用利差、未起租租约和上游兜底连成一条清晰的传导链，直接告诉账户管理人“此刻哪些持仓共享着同一根资金绷弦、什么时候该收紧共同暴露或评估阶段性对冲”。当然，跨公司拉通的数据越多，读错附注口径、漏抓财报标签或重算租赁支出的风险也随之放大——主线最后一篇[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/)就来系统拆解这些实战排雷经验与前向复盘闭环。
+
+[^nvda-8k]: NVIDIA Corporation，[Form 8-K（2026-08-17 SB Energy / Portsmouth 租赁担保公告）](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm) 及 [Q2 FY2027 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm)，合计 1,085 亿美元长期租赁及云担保上限归属存量或有义务。
+[^avgo-8k]: Broadcom Inc.，[Form 8-K（2026-10-27 SPV 机柜残值担保公告）](https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm)，72.5% SPV 机柜残值支持敞口约 430 亿美元。
+[^orcl-q1]: Oracle Corporation，[Q1 FY2027 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm)，2026-09-11 提交，披露过去十二个月客户押金 160.0 亿美元与 2,880.0 亿美元未起租租赁承诺。
+[^crwv-q2]: CoreWeave, Inc.，[Q2 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm)，2026-08-12 提交；及 [Q2 2026 业绩电话会记录](https://s205.q4cdn.com/133937190/files/doc_financials/2026/q2/CRWV-US-CORRECTED-TRANSCRIPT-CoreWeave-Q2-2026-Earnings-Call-11August2026.pdf)。
+[^fed-z1]: Board of Governors of the Federal Reserve System，[Z.1 非金融企业净债券发行（BOGZ1FU104122005Q）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=BOGZ1FU104122005Q&cosd=1990-01-01&coed=2026-11-01)，截至 2026-06-30 季度数据；另结合 [Federal Reserve EBP](https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv)、[NFCI](https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI&cosd=1970-01-01&coed=2026-11-01) 与 [BAA10Y](https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y&cosd=1990-01-01&coed=2026-10-31)。
+[^googl-q3]: Alphabet Inc.，[Q3 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm)，2026-10-29 提交，剔除内部包含项后的非重叠表外兜底合计 985 亿美元。
+[^cat-q3]: Caterpillar Inc.，[Q3 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交；Dell 金融服务应收款现金流拖累见 [Dell Q2 FY2027 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm)。

@@ -2,7 +2,7 @@
 
 以 2026 年 AI 资本开支链条为例，拆解产业五层卡位如何分配利润池、客户预付款如何提前 1–4 季转移经营现金流，以及表外担保与厂商融资如何把下游庞氏融资风险逆向回流到上游资产负债表。
 
-Entry: zh-value-chain-profit-allocation | Node: NB-D05 | Language: zh | Editorial revision: 2026-11-28
+Entry: zh-value-chain-profit-allocation | Node: NB-D05 | Language: zh | Editorial revision: 2026-11-29
 
 ## Reference use
 This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
@@ -397,7 +397,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 <span data-text-versions id="nb-d05-text-boundary">结构性利润池与脆弱赊销之间的分水岭，同样需要预先写明可证伪触发条件：只要下游承租方凭商业化现金流跨过投资级门槛、卖方预收款随新产能落地平滑转化为收入，高利润卡位就属于真实溢价；反之，若关键租户信用恶化触发担保赔付事件，或厂商融资减值损失明显抬头，上游卖方就会遭遇跨周期反噬<span data-text-detail>（在 2026 年样本中，可把 OpenAI 关联实体取得投资级评级从而终止 NVDA 1,050 亿美元担保视为正向证伪条件；负向边界则观察是否出现 Form 8-K 担保触发事件，或 DELL 金融应收款减值损失率突破 2% 且单期超 400 M 美元）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-弄清利润、预收现金与信用兜底怎样在上下游企业间横向搬运之后，接下来需要回答时间维度的问题：当买方资本开支突然收手时，不同层级为什么不会在同一季度踩下刹车？这正是下一篇[《需求、库存与产能周期》](/zh/notebook/demand-inventory-capacity-cycles/)以及[《路径森林与 Market Graph 2.0：开放实验框架》](/zh/notebook/market-graph-three-statements/)要接手追踪的跨期时滞与监测图谱。
+弄清利润、预收现金与信用兜底怎样在上下游企业间横向搬运之后，接下来需要回答时间维度的问题：当买方资本开支突然收手时，不同层级为什么不会在同一季度踩下刹车？这正是下一篇[《需求、库存与产能周期》](/zh/notebook/demand-inventory-capacity-cycles/)以及[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)要接手追踪的跨期时滞与全景对账。
 
 [^googl-10q]: Alphabet Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm)，2026-10-29 提交，Note 4（1,305.0 亿美元未起租租赁）、Note 5（219.0 亿美元股权出资承诺）及 MD&A 数据中心、能源设备与 TPU 回购表外兜底披露。
 [^e02-wc]: 营运资金与预收款如何改变当期经营现金流的基础分录机制，见[《收入、回款与营运资本》](/zh/notebook/revenue-collections-working-capital/)；资本开支与自由现金流扣减见[《利润、资本开支与现金》](/zh/notebook/profit-capex-cash/)。

@@ -1,15 +1,15 @@
 # Agent 时代的基本面投资
 
-从一则订单的垫资低谷与市场计价出发，立起单路径生存底线、风险收益守恒与宽漏斗高拒绝率的拐点定价；明确 Agent 在路径森林中的两大研究目标、非价格防火墙与两层组合保护边界，并以无偏见视角对照八类主流投资流派的机理、禀赋与有舍有得，展开全书 80 篇路线。
+从一则燃气发电设备订单的垫资低谷与市场计价出发，建立单路径生存底线、风险收益守恒与宽漏斗拐点选股三条基本原则；顺着业务链条说明 Agent 如何辅助跨公司一手研究与多路径推演，客观对照八类主流投资流派的收益机理、禀赋匹配与有舍有得，并展开常见资产工具与全书 80 篇路线。
 
-Entry: zh-investment-returns | Node: NB-A01 | Language: zh | Editorial revision: 2026-11-28
+Entry: zh-investment-returns | Node: NB-A01 | Language: zh | Editorial revision: 2026-11-29
 
 ## Reference use
 This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-这是整套笔记的总起篇（NB-A01）。按读者问题讲清：一、三条底层哲学——单实现路径上的反赌徒生存底线、风险收益守恒，以及宽漏斗高拒绝率的拐点定价；二、GEV 与 EnBW（EBK）订单案例保留在业务链、现金错期与预期差层面，区分订单、收入、利润和垫资低谷；三、Agent 研究围绕 investing-forest（methods/forest.md）的两大核心目标（读清楚业务现在在哪里、市场现在押在哪条路径上），严守不预设 Bull/Base/Bear/Tail、股票价格不进权重及不做回测（只按事后基本面价值复核）边界；四、明确研究边界与组合层两层保护（常态零保费生态位上限、短债干火药与资产负债表缓冲；预警态由 Market Graph 跨表张力 × IV 触发 Put Spread/Collar/海鸥/股指期货空头）之间的分工——investing-forest 只做研究估值，不直接授权交易或仓位；五、客观、全面、无偏见地介绍短线、量化、多策略中性平台、深度价值、护城河复利、资本周期、风险平价与宏观集中赔率等八类主流流派的收益机理、禀赋匹配与真实边界，再定位本笔记的有舍有得；六、对应 80 篇目录（主线 37 篇 + 10 组按需专题 43 篇）。共同资料先读，流派与 13 类资产按提问展开对应分支。
+这是整套笔记的总起篇（NB-A01）。按读者问题讲清：一、从 GEV 取得 EnBW（EBK）燃气发电设备订单切入，区分订单金额、收入确认、会计利润与垫资现金低谷；二、由现金低谷与预期计价自然引出三条底层原则——单条实现路径上的反赌徒生存底线、风险收益守恒，以及宽漏斗高拒绝率的非共识拐点定价；三、说明日常零权利金结构防线（共同暴露上限、短期国库券现金储备、资产负债表缓冲）与阶段性合约对冲（上下游账目出现裂痕时按隐含波动率选用封顶期权或期货空头）的分工；四、顺着 GEV 订单说明 Agent 如何辅助跨公司一手材料核对，围绕“业务现在在哪里”和“现价正在押注哪条路径”做多路径推演，坚持非价格证据决定路径权重、事前留档并以事后基本面价值复核判断；五、不带主观偏见地介绍短线流动性交易、统计量化、市场中性多策略平台、深度价值、护城河长期复利、供给侧资本周期、多资产风险平价与宏观集中赔率八类流派的机理、适配禀赋与边界，说明本笔记面向独立资金的有舍有得；六、浏览 13 类常见资产工具与全书 80 篇学习路线（主线 37 篇 + 10 组按需专题 43 篇）。共同资料先读，流派与 13 类资产按提问展开对应分支。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -133,7 +133,7 @@ This is reference material for the learner's current request. Use the supplied e
       "required_unit": {
         "locator": "摘要与结论：保护性 Put 的波动率风险溢价损耗",
         "scope": "核对全年滚动虚值 Put 的常态保费拖累实证",
-        "purpose": "支撑两层保护区分常态零保费结构防御与预警态战术对冲的理由"
+        "purpose": "支撑日常零权利金结构防线与阶段性衍生品对冲的分工理由"
       },
       "title": "Roni Israelov（AQR，2018）：Pathetic Protection: The Elusive Benefits of Protective Puts",
       "authors": [
@@ -627,7 +627,7 @@ This is reference material for the learner's current request. Use the supplied e
         "required_unit": {
           "locator": "摘要与回测过拟合主要定理",
           "scope": "仅核对样本内多重检验过拟合风险边界",
-          "purpose": "支撑量化流派边界与路径森林不做回测的依据"
+          "purpose": "支撑量化流派过拟合边界与基本面研究不靠股价回测论对错的讨论"
         },
         "title": "Bailey, Borwein, López de Prado & Zhu：Pseudo-Mathematics and Financial Charlatanism",
         "authors": [
@@ -649,7 +649,7 @@ This is reference material for the learner's current request. Use the supplied e
         "required_unit": {
           "locator": "Principal Investment Strategies（1–3 个月国库券）",
           "scope": "核对超短国债的零保费生息与低久期特征",
-          "purpose": "核对第一层干火药保护工具"
+          "purpose": "核对短期国库券作为日常生息现金储备的特征"
         },
         "title": "State Street SPDR：Bloomberg 1–3 Month T-Bill ETF（BIL）摘要招募说明书",
         "authors": [
@@ -666,7 +666,7 @@ This is reference material for the learner's current request. Use the supplied e
         "required_unit": {
           "locator": "尾部凸性对冲与复利讨论部分",
           "scope": "仅核对极端危机下尾部期权的干火药作用",
-          "purpose": "对照两层保护中第二层战术对冲的期权视角"
+          "purpose": "对照阶段性尾部对冲与极端行情下现金储备的配合视角"
         },
         "title": "Mark Spitznagel / Universa Investments（2020）：尾部风险对冲与复利增长公开讨论记录",
         "authors": [
@@ -724,13 +724,15 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## 从一则订单公告读起 {#nb-a01-order}
 
-2023 年 11 月，GE Vernova（GEV）宣布取得德国能源公司 EnBW（EBK，德国）的两项燃气发电设备订单，涵盖燃气轮机、发电机、工程建设与此后十年的维护服务。[^gev-order]<sup>，</sup>[^enbw-share] 一笔真实资本投入面对的问题远不止“这是不是利好”：交付前要先垫多少现金、眼前的股价已经反映了几分预期，以及一旦经营或市场在回款之前走偏，自己的账户能否扛过这条唯一的现实路径而不被迫出局。
+2023 年 11 月，GE Vernova（GEV）宣布取得德国能源公司 EnBW（EBK，德国）的两项燃气发电设备订单。两个项目都要替换燃煤机组，同时供电和供热；GEV 与工程合作方一起提供燃气轮机、配套发电机、工程建设以及此后十年的维护服务。[^gev-order]<sup>，</sup>[^enbw-share]
 
-本篇沿这笔订单立起整套笔记的共同出发点：先由业务运转、现金低谷与预期计价明确三条底层约束——单路径生存底线、风险收益守恒与宽漏斗高拒绝率的拐点定价；再把 Agent 接入 `investing-forest` 路径森林研究，划清它与组合层两层保护的职责边界；随后不带偏见地对照八类主流投资流派的机理与禀赋，说明这套独立资金路径如何有舍有得，最后浏览十三类常见资产与全书 80 篇路线。
+假如我们正在考虑买入 GEV 的股票，这则利好消息离真正下注还隔着三道现实问题：设备交付前要先垫多少现金，眼前的股价在公告前已经反映了多少预期，以及万一项目延期或市场在回款之前剧烈震荡，自己的账户能否安稳度过低谷而不被迫在底部出局。[^stocks]
+
+顺着这笔订单往深处追，就能串起整套笔记关心的脉络：企业怎样通过上下游把合同变成现金流与每股所得，预期与风险怎样在市场价格里换算，Agent 能怎样帮我们把一手研究持续做宽做深，以及面对市场上各有所长的投资流派与金融工具，一笔独立资金该如何有舍有得地安排进攻与防守。
 
 ## 企业与业务 {#nb-a01-business}
 
-买入股票，就等于持有一家企业的一部分股权，分享它的经营剩余也承担经营波动。[^stocks] 多元化公司往往同时经营多项业务，分析时通常先拆出一条主线业务，顺着采购、交付与收费排开上下游关系，再放回公司整体核算：
+买入股票，就等于持有一家企业的一部分股份，分享它的经营剩余也承担经营起伏。[^stocks] 一家大公司常常同时经营多项业务，各块的客户、竞争格局与资金占用差异很大；动手分析时一般先拆出一项主业，顺着采购、交付与收费排开上下游关系，再放回公司整体核算：
 
 <figure class="business-chain" aria-labelledby="gev-business-caption">
   <div class="bc-head">
@@ -770,11 +772,11 @@ This is reference material for the learner's current request. Use the supplied e
   <figcaption class="business-chain-return">订单与付款沿相应交易关系反向发生；图中省去工程合作方与电力交易环节。</figcaption>
 </figure>
 
-GEV 的设备需求跟着电厂建设计划起落，EBK 这两套机组就用于替代老旧燃煤设施；配套的十年运维服务则依附已装机数量与运行时长，现金流稳定性与新机交付明显不同。[^gev-suppliers]<sup>，</sup>[^gev-order]<sup>，</sup>[^gev-annual] 同时，上下游往来还会把账期、信用与资本开支周期传导给彼此——买方的预付款或扩产承诺直接左右卖方的现金与盈利弹性，这条跨公司传导链会在第二幕[《上下游分工与利润分配》](/zh/notebook/value-chain-profit-allocation/)展开。
+GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用于替换老旧燃煤电厂；配套的十年维护服务则依附于已装机数量和运行时长，现金流的持续度比新机销售稳得多。[^gev-suppliers]<sup>，</sup>[^gev-order]<sup>，</sup>[^gev-annual] 同时，上下游往来还会把账期、信用与资本开支压力传导给彼此——买方的预付款比例或扩产节奏，直接决定卖方手里的现金缓冲与产能利用率，这条跨公司传导链会在第二幕[《上下游分工与利润分配》](/zh/notebook/value-chain-profit-allocation/)专门拆开。
 
 ## 收入、现金与每股所得 {#nb-a01-money}
 
-签下合同以后，企业按履约进度确认收入，但客户付款、向供应商付款与会计利润很少落在同一天。[^gev-annual] 下面用一笔简化订单，对照两种收款条款下的资金低谷：
+签下合同以后，企业按履约进度在利润表上确认收入，但客户打款、向供应商付款与确认会计利润很少落在同一天。[^gev-annual] 下面用一笔简化订单，比较两种收款安排下的资金走向：
 
 <figure class="flow-figure cash-timeline" id="nb-a01-cash-timeline" data-ff-views>
 <div class="ff-head"><p class="ff-title">一笔订单的利润与现金（示意）</p><div class="ff-switch" role="group" aria-label="选择客户付款安排" hidden><button type="button" data-ff-view-choice="advance" aria-pressed="true">预收进度款</button><button type="button" data-ff-view-choice="after" aria-pressed="false">交付后收款</button></div></div>
@@ -798,9 +800,9 @@ GEV 的设备需求跟着电厂建设计划起落，EBK 这两套机组就用于
 <figcaption>合同额 100、成本 80 和各期付款都是假设数字，不代表 GEV 的实际合同条款。虚线标出交付并确认收入的月份。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-a01-text-survival">利润表在交付时记下同样的 20 利润，现金路径却截然不同：交付后收款迫使企业连续十多个月先垫出 80 的资金缺口。投资账户同样运行在**单条不可重来的时间路径**上，平均回报再诱人，只要中间一次现金断裂或杠杆追保迫使人在低谷出局，后续复利便无从谈起<span data-text-detail>（形式上，算术期望 \(\mathbb{E}[R] > 0\) 并不自动保证单路径安全；在存在杠杆、集中敞口或刚性短期用款约束时，单期深亏通过几何复利衰减会直接摧毁持有能力）</span>。反赌徒的生存底线要求先排除不可逆归零与被迫强平，再谈进攻回报；资金期限与持有能力的具体界线见[《投资期限与现金需要》](/zh/notebook/investment-horizon-cash/)与[《亏损、波动与持有能力》](/zh/notebook/loss-volatility-holding-capacity/)。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-survival">两种安排在利润表上都记下 20 的利润，现金却走出完全不同的轨迹：交付后收款迫使企业连续一年先垫出最高 80 的资金缺口。投资账户同样运行在**单条不可重来的时间路径**上——哪怕一项策略的长期算术平均回报很诱人，只要中途一次现金挤兑、刚性开支或保证金追缴逼迫人在低谷砍仓，后面的复利增长便与自己无关了<span data-text-detail>（形式上，算术期望 \(\mathbb{E}[R] > 0\) 并不保证单路径安全；存在高杠杆、过度集中或短期刚性支出时，单次深幅回撤通过几何复利衰减会直接打断持有能力）</span>。反赌徒的第一条底线，就是先把不可逆归零与低谷强平排除在外，再去谈进攻回报；资金期限与风险承受边界见[《投资期限与现金需要》](/zh/notebook/investment-horizon-cash/)与[《亏损、波动与持有能力》](/zh/notebook/loss-volatility-holding-capacity/)。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-单项业务的盈余还要经过全公司共同费用、偿债支出与资本配置决定，才按股数摊到每一股上：
+单项业务赚到的钱还要放回公司整体，扣掉共同费用、税款与偿债安排，再按总股数摊到每一股上，才是股东真正能够拿来与买入价比较的每股所得：[^stocks]
 
 <figure class="flow-figure step-chain" id="nb-a01-per-share">
 <div class="ff-head"><p class="ff-title">从一项业务到每股所得</p></div>
@@ -817,7 +819,7 @@ GEV 的设备需求跟着电厂建设计划起落，EBK 这两套机组就用于
 
 ## 事件、预期与市场计价 {#nb-a01-events}
 
-回到开头的订单：哪怕它确实改善了经营，股价也未必在公告当天上涨。买方按未来前景出价，市场早就料到的部分往往在公告前就已经计入价格；只有当新条款改变需求持续度、定价权或资本消耗时，市场才需要重新定价，财报季的盈余意外同样如此。[^earnings]
+回到开头的订单：哪怕它确实改善了经营，股价也未必在公告当天上涨。买方按对未来的判断出价，市场早就料到的部分往往在消息落地前就已经写进价格；当合同条款透露出需求持续度、定价能力或资金周转上的超预期变化时，买卖双方才有理由重新定价，财报季的业绩反应也是同样道理。[^earnings]
 
 <figure class="flow-figure expect-path g1-expect-polish" id="nb-a01-expectation">
 <div class="ff-head"><p class="ff-title">订单公告前后的股价（示意）</p></div>
@@ -837,65 +839,67 @@ GEV 的设备需求跟着电厂建设计划起落，EBK 这两套机组就用于
 <figcaption>示意图，不对应某家公司的实际股价。公告以后的价格还会受到同期其他消息的影响。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-a01-text-conservation">这也引出第二条约束——**风险收益守恒**。风险不会凭空消失，它只会在对手盘之间转移，或在不同风险形态之间切换：卖方拿到客户预付定金压低了垫资风险，买方就得承担预付锁定与需求回落风险；投资者用多空对冲或深度虚值期权压住股市回撤，就得相应付出融资利息、对冲偏度或常态保费磨损。既然公开共识已经按常态风险给出常态回报率，主动研究就没有理由到处出手，而应走**宽漏斗、高拒绝率**路线：淘汰掉赔率平庸的多数标的，只在非共识基本面出现拐点，且预期超额补偿足以同时覆盖底层风险、保护成本与交易税费摩擦时才配置仓位<span data-text-detail>（参见主线第四幕关于资本取舍与过关门槛的推进安排，详见[组合资本取舍](/zh/notebook/#topic-M)；关于不同回报口径的严格计算基础见[^returns]）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-conservation">把合同条款与二级市场定价合在一起看，还会碰上第二条硬约束——**风险收益守恒**。风险不会凭空消失，它只会在交易对手之间转移，或在不同代价形态之间切换：设备商拿到客户预付定金压低了垫资风险，电厂买方就要承担资金提前锁定与需求落空的风险；投资人想用空头或虚值看跌期权截断股市大跌，平时就得付出融资利差、上行封顶或持续的权利金损耗。既然公开共识已经按常态风险给出了常态回报，主动选股就没有必要到处出手，更适合走**宽漏斗、高拒绝率**的路子：借广谱研究淘汰掉绝大多数赔率平庸或已被充分计价的标的，只在基本面出现非共识拐点、且潜在回报足以同时覆盖经营风险、保护成本与交易税费摩擦时才下重注<span data-text-detail>（关于组合层资本过关门槛与取舍见第四幕[组合资本配置](/zh/notebook/#topic-M)；不同回报口径的计算规则见[^returns]）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+
+<span data-text-versions id="nb-a01-text-protection">同样受制于风险收益守恒，账户防守不能靠全年滚动买入虚值看跌期权硬扛——常态市场里的波动率溢价会不断侵蚀复利。更克制的做法是把保护拆成日常与非常态两道防线：平时采用不花持续权利金的结构防线，限制多只持仓在同一下游周期或瓶颈上的共同暴露，用 SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等短期国库券赚取正票息并留足逆势补仓现金，同时避开依赖借新还旧的脆弱资产负债表；等到上下游财报显现资金裂痕、市场预期又高度拥挤时，再结合当时的期权隐含波动率（IV）水平，阶段性启用风险封顶的期权组合或股指期货空头把深亏风险转出去，警报解除便及时撤防<span data-text-detail>（具体工具取舍见第四幕[《组合共同暴露、共因上限与两层防线》](/zh/notebook/portfolio-two-layer-protection/)、按需专题[《信用与尾部风险对冲》](/zh/notebook/credit-tail-risk-hedging/)、[《保证金、对冲与期间现金》](/zh/notebook/settlement-margin-cash/)及[期权策略专题](/zh/notebook/#topic-G)）</span>。[^bil]<sup>，</sup>[^aqr-puts]<sup>，</sup>[^universa-2020]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure p05-cds-flow" id="nb-a01-philosophy-frame" data-ff-views>
-<div class="ff-head"><p class="ff-title">主线框架：三条底层哲学与两层组合保护</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="pillars" aria-pressed="true">三条底层哲学</button><button type="button" data-ff-view-choice="layers" aria-pressed="false">两层组合保护</button></div></div>
-<div data-ff-only="pillars" class="business-exchange" aria-label="主线三条底层哲学：一、反赌徒生存底线：资本只在单一时间路径运行，先排除不可逆归零与低谷强平，再追求期望回报；二、风险收益守恒：风险不会凭空消失，只在对手盘之间转移或换形，进攻预期补偿必须覆盖风险、保护成本与交易摩擦；三、宽漏斗高拒绝拐点定价：多数已计价标的赔率不足以覆盖全成本，靠 Agent 跨公司研读淘汰绝大多数机会，只在非共识拐点出手。">
+<div class="ff-head"><p class="ff-title">底层原则与两层组合防线</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="pillars" aria-pressed="true">三条底层原则</button><button type="button" data-ff-view-choice="layers" aria-pressed="false">两层组合防线</button></div></div>
+<div data-ff-only="pillars" class="business-exchange" aria-label="三条底层原则：一、单路径生存底线：账户只在单一时间路径上运行，先排除不可逆归零与低谷强平，再谈长期回报；二、风险收益守恒：风险只会转移给对手盘或换形为保费与折价，进攻潜在补偿需覆盖底层风险、保护成本与交易摩擦；三、宽漏斗拐点选股：多数已计价标的赔率平庸，靠广谱一手研究筛掉绝大多数机会，只在非共识基本面拐点集中配置。">
 <div class="p05-flane">
-<div class="p05-fhead"><strong>三条底层哲学</strong><span>先守住不归零，再评估赔率与出手门槛</span></div>
+<div class="p05-fhead"><strong>三条底层原则</strong><span>先守住不归零，再衡量赔率与出手门槛</span></div>
 <div class="p05-fsteps">
-<div class="p05-fbox"><b>① 反赌徒生存底线</b>资本只在单一实现路径上运行；哪怕平均期望为正，一次低谷断流也会终结复利。</div>
-<div class="p05-fbox"><b>② 风险收益守恒</b>风险只会转移给对手盘或换形为保费与折价；进攻补偿须覆盖风险、对冲与摩擦。</div>
-<div class="p05-fbox"><b>③ 宽漏斗高拒绝拐点定价</b>借 Agent 广谱研读拒绝赔率平庸的多数标的，只在非共识基本面拐点配置仓位。</div>
+<div class="p05-fbox"><b>① 单路径生存底线</b>账户只在唯一现实路径上运行；哪怕平均期望为正，一次低谷强平也会终结复利。</div>
+<div class="p05-fbox"><b>② 风险收益守恒</b>风险只会转移给对手盘或换形为保费与折价；进攻补偿须覆盖风险、保护与摩擦。</div>
+<div class="p05-fbox"><b>③ 宽漏斗拐点选股</b>用广谱一手研究筛掉赔率平庸的多数标的，只在非共识基本面拐点下重注。</div>
 </div>
 </div>
 </div>
-<div data-ff-only="layers" hidden class="business-exchange" aria-label="两层组合保护分工：第一层常态零保费结构防御，包含 niches/ 生态位上限限制共同驱动变量隐性超配、以 SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等短期国库券赚正票息保留干火药，以及核对资产负债表缓冲避开借新还旧脆性结构；第二层预警态战术对冲，当 Market Graph 跨表勾稽张力走阔且预期拥挤时进入警戒，按隐含波动率（IV）与路径森林价值锚点选用 Put Spread、Collar、海鸥结构或股指期货空头，并在张力收敛或价格回落至安全价值锚点时撤防平仓以防全年虚值期权失血。">
+<div data-ff-only="layers" hidden class="business-exchange" aria-label="两层组合防线分工：第一层日常零权利金结构防线，包含限制多只股票在同一周期驱动上的共同暴露上限、以 SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等短期国库券赚正票息保留补仓现金，以及核对资产负债表缓冲避开借新还旧脆弱公司；第二层阶段性合约对冲，当上下游现金流与订单账目出现背离且市场预期拥挤时进入警戒，按隐含波动率（IV）与基本面价值区间选用看跌价差（Put Spread）、领口（Collar）或股指期货空头，并在风险释放或价格回到安全区间后撤防平仓。">
 <div class="p05-flane">
-<div class="p05-fhead"><strong>第一层：常态零保费结构防御</strong><span>不付持续权利金 · 靠生态位、干火药与资产负债表抗震</span></div>
+<div class="p05-fhead"><strong>第一层：日常零权利金结构防线</strong><span>不付持续保费 · 靠仓位结构、短债储备与资产负债表抗震</span></div>
 <div class="p05-fsteps">
-<div class="p05-fbox"><b>① niches/ 生态位上限</b>识别跨标的共享变量，防止多只代码隐性押注同一周期驱动。</div>
-<div class="p05-fbox"><b>② 计息短债干火药</b>以 SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等短期国库券赚正票息，急跌时提供不割肉的补仓现金。</div>
-<div class="p05-fbox"><b>③ 资产负债表缓冲</b>核对债务到期与自由现金流覆盖，远离靠借新还旧维系的脆性筹资结构。</div>
+<div class="p05-fbox"><b>① 共同暴露上限</b>识别跨公司的共同下游与瓶颈，防止多只代码隐性押注同一周期。</div>
+<div class="p05-fbox"><b>② 计息短债储备</b>以 BIL 等短期国库券获取正票息，急跌时提供无需割肉的补仓现金。</div>
+<div class="p05-fbox"><b>③ 资产负债表缓冲</b>核对债务到期与自由现金流覆盖，远离靠借新还旧维持的脆弱企业。</div>
 </div>
 </div>
 <div class="p05-flane">
-<div class="p05-fhead"><strong>第二层：预警态战术对冲</strong><span>跨表张力 × IV 触发 · 用路径价值区间锚定执行</span></div>
+<div class="p05-fhead"><strong>第二层：阶段性合约对冲</strong><span>基本面裂痕 × 波动率定价 · 锚定价值区间有进有退</span></div>
 <div class="p05-fsteps">
-<div class="p05-fbox"><b>① Market Graph 张力预警</b>利润、资产负债、现金流与三表勾稽裂口走阔且预期拥挤时进入警戒。</div>
-<div class="p05-fbox"><b>② 按 IV 与路径锚定工具</b>低 IV 偏斜下用 Put Spread、Collar 或海鸥结构；高 IV 时改用股指期货空头。</div>
-<div class="p05-fbox"><b>③ 条件解除即撤防</b>张力收敛或价格回落到安全价值锚点后平掉战术腿，避免全年虚值期权失血。</div>
+<div class="p05-fbox"><b>① 跨公司账目预警</b>下游现金流转紧、上游扩产不止且市场预期高度拥挤时进入戒备。</div>
+<div class="p05-fbox"><b>② 按波动率选工具</b>隐含波动率偏低时用封顶期权组合；波动率高企时改用股指期货空头。</div>
+<div class="p05-fbox"><b>③ 风险释放即撤防</b>账目裂口收敛或股价回到安全价值区间后平掉对冲腿，避免长期保费失血。</div>
 </div>
 </div>
 </div>
-<figcaption>点击切换底层哲学与两层保护视角。<code>investing-forest</code> 负责前段研究、生态位与市场图张力读数，不直接授权交易或仓位；组合上限与战术对冲属于本笔记第四幕配置框架。</figcaption>
+<figcaption>点击切换底层原则与组合防线。日常靠仓位上限与短债储备零保费抗震，出现跨公司基本面裂痕时再阶段性启用衍生品保护。</figcaption>
 </figure>
 
 ## Agent 辅助的持续研究 {#nb-a01-agents}
 
-支撑高拒绝率研究，Agent 围绕 `investing-forest`（`methods/forest.md`）两项核心目标做一手研读与结构化推理：**读清楚业务现在在哪里**，以及**市场现在押在哪条路径上**。前者锚定近期事实、在手合同、量价成本联动、管理层兑现记录与跨公司三表链条（[《路径森林与 Market Graph 2.0：开放实验框架》](/zh/notebook/market-graph-three-statements/)、[《上下游分工与利润分配》](/zh/notebook/value-chain-profit-allocation/)）；后者推演未来 1–3 年路径与价值区间，反读现价正押注哪一条。
+要把“宽漏斗、高拒绝率”真正做起来，最费功夫的是持续搜集与核对分散的一手材料。一家企业的真实处境散落在自身财报、客户项目进度、上游供应商排产与竞争对手报价里，顺着业务链条追查又会不断冒出新问题。Agent 很适合承担这部分广谱检索、交叉印证与资料留档工作：仍拿开头的 GEV 订单来说，我们可以请 Agent 去查 EBK 替换燃煤电厂的建设工期与预算来源，核对上游耐高温涡轮叶片与锻件的产能交期，再横向比对其他燃气轮机厂商的在手订单与服务条款。过去只够粗看一两份摘要的时间，如今可以把上下游多家公司的一手披露摊在一张桌面上逐项核实，从而更快筛掉经不起推敲的平庸机会。
 
-<span data-text-versions id="nb-a01-text-firewall">这套推演守住两道边界。第一，路径按实际经营瓶颈长出，不预设 `Bull/Base/Bear/Tail` 四桶情景，且**股票价格绝不进入路径权重**——价格只用来读出市场押注、计算前瞻回报、设定再融资条款以及检验对手盘分歧，路径权重只能依据非价格的经营与信用证据分配。第二，**不做股价回测**，检验只在当下研究完成后等待事实揭晓，用事后实现的基本面价值而非短期股价去复核当初的区间判断是否站得住<span data-text-detail>（记账细节上，各条路径权重并非主观概率，存活路径权重之和加上显式保留给未知情形的余量 `residual` 恒等于 1；日期截断、来源哈希、算术恒等式与防火墙规则交由确定性工具核对，而研究输出本身只给出条件估值，不直接授权交易或仓位，详见[《事实、判断与“价格不进权重”》](/zh/notebook/facts-judgments-price-firewall/)、[《对手盘分析、四分法防火墙与前向更新》](/zh/notebook/counterparty-analysis-firewall/)与[《对手盘复盘、数据除错与前向迭代》](/zh/notebook/post-mortem-firewall-debugging/)）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-firewall">材料汇总回来以后，判断始终围绕两件事展开：**企业的业务现在究竟处在什么位置**，以及**眼前的股价正押注哪一种未来**。顺着在手合同、产能瓶颈、成本传导和客户付款能力往下推，未来一到三年往往会走出几种不同的经营局面——例如电厂按期并网带动高毛利长协服务放量、关键零部件卡脖子拖慢交付并吃掉预收现金，或是欧洲电力投资放缓压低后续新签订单，同时留出一块承认“现有材料还看不清”的余地，不必硬套好、中、差三档机械模板。为了防止被市场情绪带着走，推算这几种局面的权重时只看订单、产能、现金流与偿债条件等非价格证据，绝不因为近期股价涨得猛就反过来给乐观剧本加码；股价留到下一步使用，拿它跟推算出的各路径价值区间摆在一起，看清市场此刻正在为哪一种局面出价<span data-text-detail>（整理材料时同步把已发生的事实、管理层的公开指引与研究假设分开记账，正是为了堵住“拿股价热度倒推基本面”的循环论证；这套区分以及如何拆解交易对手盘的隐含理由，见第三幕[《事实、判断与“价格不进权重”》](/zh/notebook/facts-judgments-price-firewall/)与[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure research-loop" id="nb-a01-research-loop">
-<div class="ff-head"><p class="ff-title">Agent 时代的研究与保护闭环</p></div>
+<div class="ff-head"><p class="ff-title">Agent 参与的持续研究循环</p></div>
 <ol class="rl-steps">
-<li><span class="rl-who rl-who-agent">Agent + 宽漏斗</span><strong>锚定业务现状</strong><small>事实、在手合同、管理层兑现与跨公司链条</small></li>
-<li><span class="rl-who rl-who-agent">Agent（非价格）</span><strong>推演 1–3 年路径</strong><small>实际路径与权重加余量等于 1，不预设四桶</small></li>
-<li><span class="rl-who rl-who-both">工具 + 现价反读</span><strong>识别市场押注</strong><small>price 只进回报、融资条款与对手盘归因</small></li>
-<li><span class="rl-who g1-who-human">组合两层保护</span><strong>过门槛再出手</strong><small>补偿覆盖全成本，配生态位上限与预警对冲</small></li>
+<li><span class="rl-who rl-who-agent">Agent 广谱检索</span><strong>核对上下游一手材料</strong><small>公司财报、客户工期、上游产能与同行备选</small></li>
+<li><span class="rl-who g1-who-human">非价格经营证据</span><strong>推演 1–3 年几种走向</strong><small>按真实业务瓶颈展开路径，留出未知余量</small></li>
+<li><span class="rl-who rl-who-both">对照当前市价</span><strong>辨认市场正在押注什么</strong><small>比较现价落点，衡量潜在补偿能否覆盖全成本</small></li>
+<li><span class="rl-who rl-who-agent">事前留档复盘</span><strong>按后续经营事实校准</strong><small>新财报落地后核对基本面兑现，调整判断与防线</small></li>
 </ol>
-<div class="rl-return"><span>新事实到来或跨表张力触发：先重估基本面路径与现价落点，再调整保护层与仓位</span></div>
+<div class="rl-return"><span>新的财报、订单或信用信号出现：对照原先留档的依据更新业务路径，再决定是否调整仓位或保护</span></div>
 </figure>
 
-<span data-text-versions id="nb-a01-text-protection">按风险收益守恒，常态防线设在零保费结构上才能避开全年滚动买入虚值看跌期权的持续权利金磨损，同时借 SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等短期国债保有正票息与逆势补仓机动性；只有当跨表勾稽张力与市场拥挤度同步走高时，才在限定窗口把深亏风险转移给期权或期货对手盘，张力收敛即撤防。[^bil]<sup>，</sup>[^aqr-puts]<sup>，</sup>[^universa-2020] 在权责分工上，`investing-forest` 只负责交出路径区间、生态位变量与张力读数，不直接授权交易或仓位；干火药比例、生态位硬上限及按隐含波动率（IV）切换的对冲执行均归属本笔记第四幕组合框架<span data-text-detail>（具体分别在[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)、[《组合共同暴露、生态位共因与两层防线》](/zh/notebook/portfolio-two-layer-protection/)、[《信用与尾部风险对冲》](/zh/notebook/credit-tail-risk-hedging/)与[期权专题](/zh/notebook/#topic-G)展开）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-review">等到新的季报、客户工期或上游排产数据公布，回头翻出当初留档的事实与推演依据，就能看清哪些判断得到了经营结果验证、哪一环假设需要修正，也能顺势定出下一步追查的问题。基本面研究不靠在历史股价上反复微调参数去凑回测曲线，判断对错的标尺是一至三年后企业实际兑现的现金流与基本面价值，而非短期股价的情绪起伏<span data-text-detail>（为什么多轮参数寻优容易落入回测过拟合，以及如何通过跨公司三表对账与事前留档排掉财报口径陷阱，分别见[量化检验专题](/zh/notebook/#topic-B)、第五幕[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)与[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/)）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 投资目标、流派版图与资金匹配 {#nb-a01-goals}
 
-把方法落进个人账户，先要看清资金何时动用与承受底线。几年内要用到的刚性支出与可放十年以上的闲钱，容错空间截然不同，具体分层见[《投资期限与现金需要》](/zh/notebook/investment-horizon-cash/)。
+把方法落进具体账户，先要看清这笔钱什么时候动用、最多能承受多大回撤。几年内要付的刚性开支与十年以上不用的长期资金，容错空间截然不同，具体分层见[《投资期限与现金需要》](/zh/notebook/investment-horizon-cash/)。
 
-各流派之所以能在竞争市场里长期存续，是因为它们用真实的收益机理匹配了特定从业者的资金体量、负债与赎回约束、交易基础设施以及心性禀赋。下面先把市场里的主要流派与本笔记路径放在同一坐标系里对照：
+放眼整个金融市场，不同投资流派之所以能长期并存，是因为它们各自抓住了一类真实的收益来源，并同从业者的资金规模、负债与赎回期限、交易基础设施及性格禀赋严密咬合。下面先把八类代表性流派与本笔记的定位放在同一坐标系里对照：
 
 <figure class="flow-figure p05-access" id="nb-a01-schools" data-ff-views>
 <div class="ff-head"><p class="ff-title">主要投资流派的机理、禀赋与边界对照</p><div class="ff-switch" role="group" aria-label="切换流派组" hidden><button type="button" data-ff-view-choice="trade-quant" aria-pressed="true">交易、统计与中性平台</button><button type="button" data-ff-view-choice="value-cycle" aria-pressed="false">三类基本面经典范式</button><button type="button" data-ff-view-choice="macro-ours" aria-pressed="false">宏观配置与本笔记定位</button></div></div>
@@ -903,25 +907,25 @@ GEV 的设备需求跟着电厂建设计划起落，EBK 这两套机组就用于
 <div class="p05-acard" style="--p05-c:#5986a1">
 <div class="p05-ahead"><strong>短线与流动性交易</strong><span>高频／日内</span></div>
 <dl>
-<div><dt>核心机制</dt><dd>提供即时流动性，赚取买卖价差、订单流失衡与短窗口定价偏离。</dd></div>
-<div><dt>保留的道理</dt><dd>急迫与被动成交持续存在，极短持仓把隔夜跳空与长周期误判压到极低。</dd></div>
-<div><dt>禀赋与边界</dt><dd>需低延迟通道与极低费率；受容量天花板、冲击成本与个人应税摩擦约束。</dd></div>
+<div><dt>收益机理</dt><dd>向急迫交易者提供即时流动性，赚取买卖价差、订单簿失衡与短窗口定价偏离。</dd></div>
+<div><dt>成立逻辑</dt><dd>被动调仓与急迫成交持续存在，极短持仓期避开了隔夜跳空与长周期宏观误判。</dd></div>
+<div><dt>禀赋与边界</dt><dd>仰赖低延迟通道与极低费率；受制于策略容量上限、冲击成本与高换手税负。</dd></div>
 </dl>
 </div>
 <div class="p05-acard" style="--p05-c:#23695a">
 <div class="p05-ahead"><strong>统计与量化投资</strong><span>如 Jim Simons</span></div>
 <dl>
-<div><dt>核心机制</dt><dd>在广谱标的中挖掘微弱但可重复的微结构与截面统计规律，借大数定律复利。</dd></div>
-<div><dt>保留的道理</dt><dd>行为偏差与指数调仓会留下可度量足迹，程序化执行剥离情绪犹豫。</dd></div>
-<div><dt>禀赋与边界</dt><dd>依赖顶尖工程数据团队与因子中性引擎；面对容量与 Sharpe 权衡、过拟合及同业踩踏。</dd></div>
+<div><dt>收益机理</dt><dd>在数千标的中挖掘微弱但可重复的微结构与截面统计规律，借大数定律高频复利。</dd></div>
+<div><dt>成立逻辑</dt><dd>投资者行为偏差与规则化资金调仓会留下统计足迹，程序化执行排除了临盘情绪干扰。</dd></div>
+<div><dt>禀赋与边界</dt><dd>依赖顶尖数据工程团队与因子风控引擎；面临容量与 Sharpe 权衡、样本过拟合及同业去杠杆踩踏。</dd></div>
 </dl>
 </div>
 <div class="p05-acard p05-aotc" style="--p05-c:#a8743f">
 <div class="p05-ahead"><strong>市场中性多策略平台</strong><span>Millennium / Citadel</span></div>
 <dl>
-<div><dt>核心机制</dt><dd>对市场与行业实施净敞口对冲后，依托中央净额清算把风险额度切给多团队并叠加总杠杆。</dd></div>
-<div><dt>保留的道理</dt><dd>用机构级净额清算与实时风控把离散基本面与量化超额合成高 Sharpe 曲线。</dd></div>
-<div><dt>禀赋与边界</dt><dd>需主经纪商授信与中央止损体系；多层费用较高，硬止损难熬 1 至 3 年慢变量拐点。</dd></div>
+<div><dt>收益机理</dt><dd>剔除大盘与行业净敞口后，依托中央净额清算把风险预算切给多团队并叠加总杠杆。</dd></div>
+<div><dt>成立逻辑</dt><dd>用机构级净额清算与实时风控把互不相关的选股与交易超额合成为平稳收益曲线。</dd></div>
+<div><dt>禀赋与边界</dt><dd>需主经纪商批发授信与严格回撤止损线；多层费率较高，紧止损机制难以容纳 1–3 年慢变量兑现。</dd></div>
 </dl>
 </div>
 </div>
@@ -929,60 +933,60 @@ GEV 的设备需求跟着电厂建设计划起落，EBK 这两套机组就用于
 <div class="p05-acard" style="--p05-c:#a8743f">
 <div class="p05-ahead"><strong>深度价值与清算边际</strong><span>Graham / Klarman</span></div>
 <dl>
-<div><dt>核心机制</dt><dd>以低于有形净资产或清算底线的折价买入，赚估值修复、变现与重组催化的钱。</dd></div>
-<div><dt>保留的道理</dt><dd>机构评级下调与强制抛售常砸穿资产底线，下行由抵押品与清偿顺位兜底。</dd></div>
-<div><dt>禀赋与边界</dt><dd>需无赎回压力的耐心资金与财报条款功底；繁荣期标的稀缺，须防资产贬值陷阱。</dd></div>
+<div><dt>收益机理</dt><dd>以显著低于有形净资产或清偿底线的折价买入，赚取估值修复、资产变现与债务重组收益。</dd></div>
+<div><dt>成立逻辑</dt><dd>评级下调与机构合规抛售常把价格砸穿资产清算价值，下行由抵押品与清偿顺位兜底。</dd></div>
+<div><dt>禀赋与边界</dt><dd>需无赎回压力的耐心资金与债务条款功底；牛市标的稀缺，需防备经营恶化侵蚀账面净值。</dd></div>
 </dl>
 </div>
 <div class="p05-acard" style="--p05-c:#23695a">
 <div class="p05-ahead"><strong>护城河长期复利</strong><span>Buffett / Munger</span></div>
 <dl>
-<div><dt>核心机制</dt><dd>持有网络效应、转换成本与高投入资本回报率（ROIC）生意，靠企业税后留存并推迟投资者层面资本利得税实现，达成长期复利。</dd></div>
-<div><dt>保留的道理</dt><dd>降低换手可减少税负与交易损耗，时间站在稳固定价权的所有者一边。</dd></div>
-<div><dt>禀赋与边界</dt><dd>依托永续资本或低成本浮存金；高估值买入面临多年消化期，护城河也可能被颠覆。</dd></div>
+<div><dt>收益机理</dt><dd>长期持有高投入资本回报率（ROIC）与强定价权企业，靠利润留存再投资并递延个人资本利得税复利。</dd></div>
+<div><dt>成立逻辑</dt><dd>极低换手率省去摩擦与途中税款损耗，时间站在能够持续把增量资本投出高回报的企业一边。</dd></div>
+<div><dt>禀赋与边界</dt><dd>仰赖永续资本或低成本保险浮存金；买价过高会遭遇多年估值消化期，护城河也可能被技术变迁侵蚀。</dd></div>
 </dl>
 </div>
 <div class="p05-acard" style="--p05-c:#5986a1">
 <div class="p05-ahead"><strong>供给侧资本周期</strong><span>Marathon / Chancellor</span></div>
 <dl>
-<div><dt>核心机制</dt><dd>利用资本开支盲目扩张到产能出清的数年时滞，在供给收缩转折点布局幸存者。</dd></div>
-<div><dt>保留的道理</dt><dd>设备交期与在建产能比短期需求更容易追踪，资本纪律变化往往先于利润爆发。</dd></div>
-<div><dt>禀赋与边界</dt><dd>需多年期逆向忍耐与跨产业链深挖能力；僵尸产能靠廉价信用续命时兑现较慢。</dd></div>
+<div><dt>收益机理</dt><dd>追踪行业扩产狂热到亏损出清的数年时滞，在供给收缩、资本开支冻结的拐点布局幸存龙头。</dd></div>
+<div><dt>成立逻辑</dt><dd>建厂周期与设备交期比远期需求更容易核实，供给端恢复克制往往先于行业利润率回升。</dd></div>
+<div><dt>禀赋与边界</dt><dd>需多年期逆向定力与全产业链跟踪能力；若宽松信用持续给亏损产能输血，出清周期会被拉长。</dd></div>
 </dl>
 </div>
 </div>
-<div data-ff-only="macro-ours" hidden class="p05-agrid business-exchange" aria-label="第三组对比宏观配置与本笔记定位：一、多资产风险平价如 Ray Dalio 按增长与通胀四象限分配等风险预算并用温和债券杠杆平衡回撤，化解传统 60/40 组合波动九成由股票主导的失衡，边界在于股债相关性翻正与加息融资成本抬升如 2022 年；二、宏观集中赔率如 Stanley Druckenmiller 结合跨资产视角与基本面拐点重仓高赔率标的并快速认错止损，边界在于依赖极高流动性和严格纠错纪律；三、本笔记 Agent 时代独立资金路径匹配无千亿美元体量拖累、无高频或机构场外衍生品（OTC）台且需守单路径生存的独立或家族资金，用 Agent 降维研读成本聚焦 1 至 3 年拐点并配两层保护，明确放弃日内微结构价差与数千标的统计平滑、多团队低净敞口加总杠杆换取的平滑月度曲线、不计估值的永久持有与资本利得税递延、逐笔硬资产清算兜底，以及滞胀期多资产自动均衡。">
+<div data-ff-only="macro-ours" hidden class="p05-agrid business-exchange" aria-label="第三组对比宏观配置与本笔记定位：一、多资产风险平价如 Ray Dalio 按增长与通胀四象限分配等风险预算并用温和债券杠杆平衡回撤，化解传统 60/40 组合波动九成由股票主导的失衡，边界在于股债相关性翻正与加息融资成本抬升如 2022 年；二、宏观集中赔率如 Stanley Druckenmiller 结合跨资产视角与基本面拐点重仓高赔率标的并快速认错止损，边界在于依赖极高流动性和严格纠错纪律；三、本笔记 Agent 时代独立资金路径匹配无千亿美元体量拖累、无高频或机构场外衍生品（OTC）台且需守单路径生存的独立或家族资金，用 Agent 压低一手研读成本聚焦 1 至 3 年拐点并配两层防线，明确放弃日内微结构价差与数千标的统计平滑、多团队低净敞口加总杠杆换取的平滑月度曲线、不计估值的永久持有与资本利得税递延、逐笔硬资产清算兜底，以及滞胀期多资产自动均衡。">
 <div class="p05-acard" style="--p05-c:#5986a1">
 <div class="p05-ahead"><strong>多资产风险平价</strong><span>如 Ray Dalio</span></div>
 <dl>
-<div><dt>核心机制</dt><dd>按增长与通胀四象限分配等风险预算，辅以温和债券杠杆均衡跨体制波动。</dd></div>
-<div><dt>保留的道理</dt><dd>化解传统 60/40 组合波动九成由股票主导的结构失衡，平稳满足机构受托约束。</dd></div>
-<div><dt>禀赋与边界</dt><dd>需低成本回购融资与衍生品通道；股债相关性翻正及急加息（如 2022）会双杀。</dd></div>
+<div><dt>收益机理</dt><dd>按经济增长与通胀四象限均衡配置股票、国债与抗通胀资产的风险贡献，辅以温和债券杠杆拉齐回报。</dd></div>
+<div><dt>成立逻辑</dt><dd>改变传统 60/40 股债组合九成波动仍由股票主导的失衡，让大体量受托资金平稳穿越宏观周期。</dd></div>
+<div><dt>禀赋与边界</dt><dd>需低成本机构回购融资与衍生品通道；遭遇急剧加息且股债相关性转正（如 2022 年）时会同步承压。</dd></div>
 </dl>
 </div>
 <div class="p05-acard" style="--p05-c:#a8743f">
 <div class="p05-ahead"><strong>宏观集中赔率</strong><span>如 Stanley Druckenmiller</span></div>
 <dl>
-<div><dt>核心机制</dt><dd>在流动性与基本面拐点出现非对称赔率时集中下注，看错时立即退出保留本金。</dd></div>
-<div><dt>保留的道理</dt><dd>长期决定业绩的是看对赚多少、看错亏多少，平庸分散只会稀释高把握研究。</dd></div>
-<div><dt>禀赋与边界</dt><dd>高度依赖流动市场退出通道、宏观敏感度与不受账面亏损捆绑的纠错纪律。</dd></div>
+<div><dt>收益机理</dt><dd>在流动性环境与行业基本面共振出现二阶拐点且赔率悬殊时集中下注，逻辑证伪时果断砍仓保本。</dd></div>
+<div><dt>成立逻辑</dt><dd>长期拉开差距的是看对时赚足幅度、看错时迅速截断亏损，平庸分散反而稀释高把握机会。</dd></div>
+<div><dt>禀赋与边界</dt><dd>高度依赖充沛的市场退出流动性、跨市场敏感度与不被沉没成本捆绑的纠错纪律。</dd></div>
 </dl>
 </div>
 <div class="p05-acard" style="--p05-c:#23695a">
 <div class="p05-ahead"><strong>本笔记：Agent 时代独立资金</strong><span>有舍有得</span></div>
 <dl>
-<div><dt>核心机制</dt><dd>借 Agent 宽漏斗定位 1 至 3 年非共识拐点，并以两层保护与非价格防火墙控下行。</dd></div>
-<div><dt>适配禀赋</dt><dd>无千亿美元容量拖累与季度赎回止损，也无高频或机构场外衍生品（OTC）台，专守单路径生存。</dd></div>
-<div><dt>主动所舍</dt><dd>放弃日内价差捕捉、数千标的统计广度、多团队低净敞口加总杠杆换取的平滑月度 Sharpe，以及永续持有税负递延、逐笔硬资产清算兜底与全天候多资产自动均衡。</dd></div>
+<div><dt>收益机理</dt><dd>借 Agent 压低跨公司一手研读成本，聚焦 1–3 年非共识拐点，配合日常仓位缓冲与阶段性衍生品对冲守住底线。</dd></div>
+<div><dt>适配禀赋</dt><dd>无千亿美元容量拖累与季度赎回止损，也无高频机房或机构场外衍生品（OTC）台，专守单路径复利生存。</dd></div>
+<div><dt>主动所舍</dt><dd>放弃日内价差捕捉、数千标的统计广度、多团队净额杠杆换来的平滑月度曲线，以及不计估值的永续持仓递延税优势、逐笔清算折价兜底与全天候自动均衡。</dd></div>
 </dl>
 </div>
 </div>
-<figcaption>点击切换三组流派视角。每个流派都以特定机理匹配特定资本禀赋与约束，差异在于有舍有得。</figcaption>
+<figcaption>点击切换三组流派视角。每种长期存续的流派都以真实收益机理匹配特定资金约束，差别落在各自的取舍边界上。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-a01-text-endowment">每一种长期存续的流派，都是把特定资本禀赋发挥到极致的生态解：资金体量、赎回期限、通道与融资成本一旦改变，占优方法随之切换<span data-text-detail>（例如高频统计与量化因子在低摩擦下依大数定律复利，但受制于同业去杠杆踩踏与样本内过拟合，如 2007 年 8 月事件，见[《报价、订单与实际成交》](/zh/notebook/quotes-orders-execution/)、[《指标与趋势交易》](/zh/notebook/indicators-trend-trading/)、[《股票多空与市场中性》](/zh/notebook/long-short-market-neutral/)与[量化检验专题](/zh/notebook/#topic-B)；而风险平价以温和债券杠杆平抑 60/40 波动时，也会在股债相关性翻正与急加息周期如 2022 年遭遇双杀，见[《风险平价与全天候配置》](/zh/notebook/risk-parity-all-weather/)与[《全球宏观与跨资产配置》](/zh/notebook/global-macro-cross-asset/)）</span>。[^quant-2007]<sup>，</sup>[^bailey-1]<sup>，</sup>[^bridgewater-aw]<sup>，</sup>[^aqr-2012] 同一冲击在不同账户里也会带来相反结果：季度硬止损逼迫多策略平台砍掉慢变量仓位，却为无赎回约束的长期资本砸出折价窗口；同样看基本面，靠低换手递延资本利得税实现复利，依赖永续资本、低成本浮存金与稳固护城河，而靠清算折价或产能出清获利，则要忍受多年估值消化期或低迷期煎熬<span data-text-detail>（具体来说，深度价值依清偿顺位与抵押品兜底，见[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)与[债务线索](/zh/notebook/#topic-E)；长期复利借助企业税后留存并推迟投资者层面资本利得税实现，见[《复利、通胀与机会成本》](/zh/notebook/compounding-inflation-opportunity-cost/)与[《保险业：浮存金、综合成本率与准备金》](/zh/notebook/industry-insurance-float/)；供给侧资本周期跟踪建厂交期与行业出清时滞，见[《需求、库存与产能周期》](/zh/notebook/demand-inventory-capacity-cycles/)）</span>。[^buffett-1989]<sup>，</sup>[^munger-1994]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-endowment">把这几类范式并排摆开就能看出，长期有效的方法都是特定资本禀赋与制度约束下的生态解：资金规模、负债久期、融资成本或技术设施一旦改变，占优打法随之切换<span data-text-detail>（例如高频做市与统计套利在低摩擦环境下依大数定律复利，却受制于策略容量与同业去杠杆踩踏，如 2007 年 8 月量化回撤事件，详见[《报价、订单与实际成交》](/zh/notebook/quotes-orders-execution/)、[《指标与趋势交易》](/zh/notebook/indicators-trend-trading/)、[《股票多空与市场中性》](/zh/notebook/long-short-market-neutral/)与[量化检验专题](/zh/notebook/#topic-B)；风险平价用温和杠杆放大低波动债券的风险权重，遇到 2022 年通胀急升、股债同跌与融资利率跳涨时也会双向受挤，详见[《风险平价与全天候配置》](/zh/notebook/risk-parity-all-weather/)与[《全球宏观与跨资产配置》](/zh/notebook/global-macro-cross-asset/)）</span>。[^quant-2007]<sup>，</sup>[^bailey-1]<sup>，</sup>[^bridgewater-aw]<sup>，</sup>[^aqr-2012] 同一次市场冲击在不同账户结构里甚至指向相反动作：季度硬止损逼着高杠杆多策略平台砍掉短期不兑现的仓位，恰恰为没有赎回压力的长期资金砸出折价买点；同样做基本面投资，Buffett 与 Munger 依托低成本保险浮存金与永续资本，看重企业税后留存与递延资本利得税的数十年复利，而深度价值与供给侧资本周期打法则分别仰仗破产清偿条款功底或熬过数年产能出清的逆向耐心<span data-text-detail>（清偿顺位、Minsky 融资姿态与资本周期的财务刻画，分别在[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)、[《复利、通胀与机会成本》](/zh/notebook/compounding-inflation-opportunity-cost/)、[《保险业：浮存金、综合成本率与准备金》](/zh/notebook/industry-insurance-float/)及[《需求、库存与产能周期》](/zh/notebook/demand-inventory-capacity-cycles/)展开）</span>。[^buffett-1989]<sup>，</sup>[^munger-1994]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-<span data-text-versions id="nb-a01-text-positioning">本笔记主线贴合 Agent 时代独立或家族资金的现实禀赋：既无千亿美元容量拖累与季度赎回压力，也无高频或机构场外衍生品台，遂借 Agent 压低研读成本，聚焦 1–3 年拐点并吸收 Stanley Druckenmiller 的赔率与快认错纪律。[^druck-wizards]<sup>，</sup>[^druck-losttree] 这种定位有舍有得：追求单路径生存下的基本面胜率，主动放弃日内价差与多团队总杠杆平滑月度曲线、不计估值轮动的永久持有与资本利得税递延、逐笔硬资产清算兜底，以及滞胀期多资产自动均衡<span data-text-detail>（即主动让渡短线／量化／市场中性平台的统计广度与低波动 Sharpe 曲线、Buffett 与 Munger 永续持仓下的递延税负优势、Graham 与 Klarman 逐笔清算安全垫，以及 Dalio 风险平价的宏观四象限自动平抑）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-positioning">这套笔记选择的主线，贴合 Agent 时代独立或家族长期资金的现实条件：手里没有高频通道、主经纪商中央净额授信与千亿美元浮存金，同时也不必背负机构季末排名、短期赎回与容量桎梏。借助 Agent 把跨公司一手财报和产业链研读的门槛大幅拉低，独立投资者得以集中精力寻找 1–3 年维度的基本面二阶拐点，并吸收 Stanley Druckenmiller 看重赔率与看错快退的风控意识，用日常零保费仓位约束加非常态合约对冲守住单路径生存底线。[^druck-wizards]<sup>，</sup>[^druck-losttree] 认清自身位置，也就坦然接受相应的取舍：不去赚日内微结构价差与多团队高杠杆平滑出来的月度曲线，也不强求在任何估值水平下永久死拿或靠单一公式自动适应所有宏观象限<span data-text-detail>（换言之，主动让渡短线／统计量化／多策略中性平台的截面广度与高频 Sharpe 曲线、永续持仓的极端税负递延、逐笔硬资产清算安全垫，以及全天候组合在滞胀期的自动商品缓冲）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 主要资产与投资工具 {#nb-a01-assets}
 
@@ -1117,22 +1121,22 @@ GEV 的设备需求跟着电厂建设计划起落，EBK 这两套机组就用于
 
 ## 这套笔记的路线 {#nb-a01-path}
 
-顺着 GEV 的业务拆解、三支柱约束与多流派比较，整套笔记按主线五幕（按学习计划细分为七卷）与十组按需专题展开：
+顺着 GEV 的订单拆解、底层风控原则与多流派对照，整套笔记按主线五幕与十组按需专题推进：
 
 <figure class="flow-figure research-loop route-strip" id="nb-a01-route">
 <div class="ff-head"><p class="ff-title">这套笔记的主线</p><span class="ff-sub">共 80 篇，主线 37 篇</span></div>
 <ol class="rl-steps">
 <li class="rs-here"><span class="rl-who rl-who-agent">10 篇</span><strong>认识股票、市场与组合</strong><small>本篇所在的起点</small></li>
 <li><span class="rl-who">15 篇</span><strong>生意与财报双螺旋</strong><small>收入现金、产业壁垒与资本配置</small></li>
-<li><span class="rl-who">6 篇</span><strong>路径、估值与投资判断</strong><small>非价格权重、Minsky 姿态与对手盘</small></li>
-<li><span class="rl-who">3 篇</span><strong>回到组合与两层保护</strong><small>生态位上限、干火药与预警对冲</small></li>
-<li><span class="rl-who">3 篇</span><strong>Agent 研究实验模块</strong><small>Market Graph 2.0、记账与复盘</small></li>
+<li><span class="rl-who">6 篇</span><strong>路径、估值与投资判断</strong><small>非价格证据、融资底线与对手盘</small></li>
+<li><span class="rl-who">3 篇</span><strong>回到组合与两层防线</strong><small>共同暴露上限、短债储备与阶段对冲</small></li>
+<li><span class="rl-who">3 篇</span><strong>跨公司印证与前向复盘</strong><small>产业链三表对账、Agent 协作与复盘</small></li>
 </ol>
 <p class="rs-optional"><strong>按需专题 43 篇</strong><span>行业研究与商业模式深潜</span><span>机构组合与对冲范式</span><span>金融条件与替代资产</span><span>基金跟踪与业绩比较</span><span>趋势规则与量化检验</span><span>保证金、对冲与股票合约</span><span>实物资产与期货</span><span>期权价格与策略</span><span>永续机制与持有结果</span><span>预测市场与经营判断</span></p>
-<figcaption>主线按顺序读；按需专题在实际用到时再读。完整篇目见<a href="/zh/notebook/reading-route/">阅读路线</a>。</figcaption>
+<figcaption>主线按顺序读；按需专题在实际用到时选读。完整篇目见<a href="/zh/notebook/reading-route/">阅读路线</a>。</figcaption>
 </figure>
 
-第一幕基础十篇从股份权利、交易成交、期限与持有能力一直搭到跨资产组合底座；第二幕与第三幕随后打通生意、三张报表与路径估值；第四幕把生态位上限、短债干火药与预警对冲合回账户；第五幕落入可核查的 Agent 实验记录。十组按需专题收在主线之外，随具体问题取用。下一篇[《股票、公司与股价》](/zh/notebook/stocks-company-price/)从买入一股股票开始，拆解每股所有权与市值如何连回公司经营。
+第一幕基础十篇从股份权利、交易成交、期限与持有能力一直搭到跨资产组合底座；第二幕与第三幕随后打通商业模式、三张财务报表与多路径估值判断；第四幕把共同暴露上限、短债现金储备与阶段性衍生品对冲合回账户；第五幕收束于 Agent 辅助的跨公司三表印证、事前留档与前向基本面复盘。十组按需专题留在主线之外，随具体工具、行业或流派问题随时调阅。下一篇[《股票、公司与股价》](/zh/notebook/stocks-company-price/)从买入一股股票开始，拆解每股所有权与市值怎样连回公司经营。
 
 <script type="module" src="/notebook/intro-interactions.js"></script>
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>

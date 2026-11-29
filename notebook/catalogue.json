@@ -62,15 +62,15 @@
     },
     {
       "id": "topic-I",
-      "zh": "Agent 研究与方法边界",
-      "en": "Agent research and method boundaries",
-      "desc_zh": "界定 Agent 判断与 TOML/JSONL 声明式工具记账的职责边界，诚实记录 Market Graph 2.0 市场三张图、生态位隔离与 AI 资本开支全图实验样本。"
+      "zh": "跨公司印证与 Agent 协作",
+      "en": "Cross-company verification and Agent workflows",
+      "desc_zh": "厘清人机在基本面研究中的判断与核对分工，建立跨公司三表印证与产业链全景对账方法。"
     },
     {
       "id": "topic-J",
-      "zh": "前向检验与方法演化",
-      "en": "Forward testing and method evolution",
-      "desc_zh": "通过事前冻结、对手盘防火墙裁判复盘、数据／代码伪影排雷与前向基本面验证暴露模型盲区，持续迭代研究方法。"
+      "zh": "事前留档与前向基本面复盘",
+      "en": "Ex-ante archiving and forward fundamental review",
+      "desc_zh": "通过事前留档、财报口径排雷与到期按实际经营价值复核，持续校准基本面研究方法。"
     }
   ],
   "sources": [
@@ -1606,9 +1606,9 @@
     },
     {
       "source_id": "nb-b03-integrated-research-1",
-      "title": "AMZN 与 GOOGL：路径森林与双层保护教学输入",
+      "title": "AMZN 与 GOOGL：演化路径与两层防线教学输入",
       "url": "/notebook/portfolio-hedging/research-snapshot.md",
-      "body": "AMZN 与 GOOGL 路径森林与双层保护教学输入（不预设四档涨跌情景标签，权重与余量合计为 1，价格不进权重），对齐 2026-09-25 观察价与 2026 Q2 公开财务披露；为教学示例输入，非发行人指引。",
+      "body": "AMZN 与 GOOGL 演化路径与两层防线教学输入（按真实经营分歧展开多条路径并保留显式余量，权重与余量合计为 1，价格不进权重），对齐 2026-09-25 观察价与 2026 Q2 公开财务披露；为教学示例输入，非发行人指引。",
       "version": "本篇材料核对：2026-11-28；历史样本与观察时点分别见正文",
       "authors": [
         "本项目教学示例输入"
@@ -4097,7 +4097,7 @@
       "source_id": "nb-m03-amzn-q3-26",
       "title": "Amazon.com, Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）",
       "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
-      "body": "Amazon 2026 年第 3 季度 Form 10-Q（2026-10-30 提交 SEC）：披露 AWS 营业利润率、资本开支与未起租数据中心租赁承诺，用于检验路径森林 A1–A4 假设及对手盘复盘。",
+      "body": "Amazon 2026 年第 3 季度 Form 10-Q（2026-10-30 提交 SEC）：披露 AWS 营业利润率、资本开支与未起租数据中心租赁承诺，用于核对多路径假设、阶段性对冲锚点与对手盘价差拆解。",
       "version": "2026-11-28 核对 SEC EDGAR",
       "authors": [
         "Amazon.com, Inc."
@@ -4107,7 +4107,7 @@
       "source_id": "nb-i02-googl-q3-26",
       "title": "Alphabet Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）",
       "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
-      "body": "Alphabet 2026 年第 3 季度 Form 10-Q（2026-10-29 提交 SEC）：披露数据中心信用衍生与合资兜底（757 亿美元）、能源设备担保（162 亿美元）与 TPU 回购担保（66 亿美元），v37 去重后非重叠表外兜底总计 985 亿美元。",
+      "body": "Alphabet 2026 年第 3 季度 Form 10-Q（2026-10-29 提交 SEC）：披露数据中心信用衍生与合资兜底（757 亿美元）、能源设备担保（162 亿美元）与 TPU 回购担保（66 亿美元），剔除包涵重复后非重叠表外兜底总计 985 亿美元。",
       "version": "2026-11-28 核对 SEC EDGAR",
       "authors": [
         "Alphabet Inc."
@@ -4239,7 +4239,7 @@
       "source_id": "nb-j03-unh-q3-26",
       "title": "UnitedHealth Group Incorporated：Q3 2026 Form 10-Q（截至 2026-09-30）",
       "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm",
-      "body": "UnitedHealth Group 2026 年第 3 季度 Form 10-Q（2026-11-03 提交 SEC）：用于核对 UNH 路径森林 facts.json 与对手盘防火墙中 9 个幽灵 F-* 事实编号的校验拦截。",
+      "body": "UnitedHealth Group 2026 年第 3 季度 Form 10-Q（2026-11-03 提交 SEC）：用于说明复杂分部与准备金附注研读中逐条回查 SEC 原始披露定位、防范二手摘录失真的核验方法。",
       "version": "2026-11-28 核对 SEC EDGAR",
       "authors": [
         "UnitedHealth Group Incorporated"

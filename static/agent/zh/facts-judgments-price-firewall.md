@@ -1,15 +1,15 @@
 # 事实、判断与“价格不进权重”
 
-建立可核对事实、确定性计算与显式判断的三层账本纪律，界定现价、共识与资金流进入研究模型的四条合法通道及“价格不进权重”防火墙，并说明不预设 Bull/Base/Bear/Tail、不做历史回测而按事后基本面价值验证的完整边界。
+建立可核对事实、定量计算与显式判断的三层研究底稿，界定现价、市场共识与资金流进入估值分析的四条受控通道及“价格不进权重”原则，并说明为何用多路径加显式余量替代机械四档情景、用事后基本面价值复核替代股价回测。
 
-Entry: zh-facts-judgments-price-firewall | Node: NB-A05 | Language: zh | Editorial revision: 2026-11-28
+Entry: zh-facts-judgments-price-firewall | Node: NB-A05 | Language: zh | Editorial revision: 2026-11-29
 
 ## Reference use
 This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线核心篇 NB-A05《事实、判断与“价格不进权重”》，承接 NB-A01 的哲学主线、NB-A03 的预期对照、NB-P01 的组合边界及 NB-E06 的盈利质量体检，为第三幕路径森林（NB-F02–F06）奠定信息独立性与价格防火墙纪律。全篇分四节：一、账本分层（#nb-a05-layers）：区分冻结事实（fact，as_of ≤ 截止日，依 SEC Reg FD 对称披露）、确定性计算（calc）与显式判断（judgment），警示同源转引伪装独立印证，并配四层隔离与价格防火墙示意图。二、价格不进权重（#nb-a05-price-channels）：明确现价、共识与资金流进入研究模型的四条合法通道——（1）条件回报计算与 DTB3 等替代收益对照；（2）共识世界覆盖完整性检验；（3）对手盘价差拆解；（4）折现率（不含 β）与投机／庞氏公司融资条件（financing.terms），并厘清间接 facts 指针溯源与 Soros 反身性例外（仅经融资窗口影响物理经营，不因情绪波动调权重）。三、反对机械预设与历史回测（#nb-a05-anti-preset）：解释为何放弃 Bull/Base/Bear/Tail 四桶模板而改由经营驱动长出 1–3 年路径加显式余量（∑w_i + r = 1），并用双视角切换图对比“不做历史回测（防未来信息泄漏与过拟合）”与“事后基本面价值验证闭环（按实际经营数字重算当时应值多少，而非按未来股价判对错）”。四、实证边界校验（#nb-a05-empirical）：以 AMZN（现价 250.69 美元 vs 加权价值 292.68 美元，二级市场新债收益率进资金成本而权重锁在现金、5 年折旧与表外承诺）与 CAT（623.94 美元 vs 340.20 美元，AI 主题资金流与 773 美元 ASR 回购不进权重）展示边界的真实运转。
+本篇为主线核心篇 NB-A05《事实、判断与“价格不进权重”》，承接 NB-A01 的研究方法、NB-A03 的预期对照、NB-P01 的组合边界及 NB-E06 的盈利质量体检，为第三幕多路径估值与投资判断奠定证据分层与价格隔离纪律。全篇分四节：一、账本分层（#nb-a05-layers）：区分可核对事实（严守研究截止日，依 SEC Reg FD 对称披露）、定量推算与显式机制判断，警示多家机构同源转引伪装成独立印证，并配四层隔离与价格防火墙图。二、价格不进权重（#nb-a05-price-channels）：明确现价、共识与资金流进入估值分析的四条合法受控通道——（1）条件回报计算与 DTB3 短债等替代收益对照；（2）卖方共识经营局面覆盖完整性检验；（3）对手盘价差拆解；（4）折现率与 Minsky 投机／庞氏型企业的再融资条款，并区分二级市场情绪波动与融资反身性约束。三、告别固定情景模板与历史回测（#nb-a05-anti-preset）：解释为何不用机械四档情景模板而改由真实经营瓶颈展开 1–3 年路径加显式余量（∑w_i + r = 1），并用切换图对比历史股价回测的过拟合陷阱与事后基本面价值复核闭环。四、财报实证（#nb-a05-empirical）：以 AMZN（现价 250.69 美元对比加权价值 292.68 美元）与 CAT（现价 623.94 美元对比加权价值 340.20 美元）演示非价格事实与价格通道的隔离运用。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -141,9 +141,9 @@ This is reference material for the learner's current request. Use the supplied e
 
 研究里最常见的问题，是把原始记录、推算结果和主观猜测揉进同一句话里。一旦后续新消息落地，读者根本分不清究竟是原始数据看错了、公式算错了，还是对竞争格局的判断错了。按信息性质把每一项输入拆进三层账本，能把可核查部分与可证伪部分彻底分开：
 
-1. **冻结事实**（`fact`）：截至研究日 `as_of` 已公开的原件记录，例如 SEC Form 10-K / 10-Q 报表行、依据 Regulation FD 同步公开的业绩电话会原文、行业出货或利率序列。[^sec-regfd] 每条事实自带来源编号与披露日，绝不引用研究日之后的未来信息。
-2. **确定性计算**（`calc`）：只依赖已冻结事实或上游变量、经脚本可重复复算的比率、增长率与折现公式，容错空间为零。
-3. **显式判断**（`judgment`）：由研究者或 Agent 综合事实拼出的前向机制推演，包括路径分叉、敏感变量区间与置信度，必须同时写明“什么可观察信号出现时我会改主意”。
+1. **可核对事实**：截至研究时点已公开的一手记录，例如 SEC Form 10-K / 10-Q 报表科目、依据 Regulation FD 同步公开的业绩电话会原话、行业出货量或利率序列。[^sec-regfd] 每条事实标明出处与披露日期，不混入研究日之后才揭晓的后见信息。
+2. **定量推算**：由已核实的事实与明确公式直接算出的周转率、增速、覆盖倍数与折现现值，任何人拿同一组输入都能复算出完全一致的结果。
+3. **显式机制判断**：结合产业竞争与经营规律对未来作出的因果推演，包括路径分叉条件、关键敏感变量区间与证据权重，并同步写下“未来看到什么具体经营信号就修正这一判断”。
 
 <figure class="flow-figure" id="nb-a05-firewall-fig">
 <div class="ff-head"><p class="ff-title">四层隔离与“价格不进权重”防火墙</p><span class="ff-sub">左端非价格事实驱动权重，右端价格与共识仅通过四条受控通道进入</span></div>
@@ -156,11 +156,11 @@ This is reference material for the learner's current request. Use the supplied e
   </defs>
   <rect x="12" y="22" width="160" height="176" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
   <text x="92" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">1. 冻结事实库</text>
-  <text x="92" y="70" text-anchor="middle" font-size="11.5" fill="#3c4c44">as_of ≤ 研究截止日</text>
+  <text x="92" y="70" text-anchor="middle" font-size="11.5" fill="#3c4c44">严守研究截止日</text>
   <text x="92" y="98" text-anchor="middle" font-size="11.5" fill="#5e6d65">· 10-K / 10-Q / 8-K</text>
   <text x="92" y="120" text-anchor="middle" font-size="11.5" fill="#5e6d65">· 电话会原话与行号</text>
   <text x="92" y="142" text-anchor="middle" font-size="11.5" fill="#5e6d65">· 上下游与宏观序列</text>
-  <text x="92" y="174" text-anchor="middle" font-size="10.5" font-weight="600" fill="#23695a">calc 可复算 · 零未来信息</text>
+  <text x="92" y="174" text-anchor="middle" font-size="10.5" font-weight="600" fill="#23695a">公式可复算 · 零后见信息</text>
   <line x1="172" y1="110" x2="198" y2="110" stroke="#23695a" stroke-width="2" marker-end="url(#a05-fw-g)"/>
   <rect x="204" y="22" width="172" height="176" rx="9" fill="#ffffff" stroke="#23695a" stroke-width="1.6"/>
   <text x="290" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">2. 模型与路径权重</text>
@@ -190,7 +190,7 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>价格类来源绝不参与路径权重分配，也不直接修改经营假设；四条受控通道让市场定价只服务于读懂押注、计算回报与检验盲区。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-a05-text-bookkeeping">一般而言，工具应当只承担“记账”职责——检查日期有没有穿越截止日、来源编号是否真实存在、加减乘除与权重加总是否闭合；机制理解与路径权重的取舍完全留给研究者本人<span data-text-detail>（在 `investing-forest` 的结构化文件里，每个路径数字的 `why` 字段都会显式拆成 `fact`、`calc` 与 `judgment` 三部分；自动化核对脚本会追溯每条 `facts:<id>` 指针的真实出处与发布日期，防止引错版本或编造幽灵编号，同时拒绝对市场规则做机械量化硬编码）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a05-text-bookkeeping">在人机协作分工里，程序与电子表格适合承担严格的“记账”工作——核对资料披露日期是否早于研究时点、引用的财报数字能否在原件里定位、加减乘除与路径权重加总是否闭合；至于一门生意的壁垒强弱和各条路径的权重分配，则留给研究者根据商业逻辑拍板<span data-text-detail>（把事实出处、公式步骤与机制假设拆开留档，等到一两年后财报揭晓时，就能一眼看清当初的偏差究竟出在读错附注口径、算错资本成本，还是高估了客户留存，不至于用模糊的事后印象掩盖真实错因）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 同源转引伪装成独立印证，是事实层最隐蔽的失真：十家券商研报与八篇媒体快讯同时转述同一句管理层指引时，独立证据依然只有一条；只有当客户订单、上游设备预付款或监管文件从不同主体的原件里指向同一变化时，才构成额外的证据增量。把这套核验交给程序后，Agent 才能真正承担宽漏斗筛查，研究者则把注意力集中在辨认竞争解释与决定何时改主意上。
 
@@ -199,13 +199,13 @@ This is reference material for the learner's current request. Use the supplied e
 守住“价格不是基本面”，并不意味着研究过程要蒙上眼睛假装看不见股价和信用利差。真正有效的纪律，是把价格、卖方一致预期和资金流严格收束在四条有明确边界的合法通道里：
 
 - **第一条通道：回报计算与现价位置读法**。拿到每条路径推出的 1–3 年终点价值后，现价才作为分母进入条件回报计算，并与国库券（如 `DTB3`）或同级信用债收益率横向对比；[^fred-dtb3] 现价落在哪两条路径之间，用来读出市场正在押注哪一种经营形态。
-- **第二条通道：共识世界覆盖检验**。当研究完成路径分叉时，可用卖方共识盈利或营收反查“森林里至少有没有一条路径能容纳共识描绘的经营世界”。如果最高路径仍远低于共识，说明模型漏掉了一种可能的世界，需要按非价格经营逻辑补全路径，但新路径能否分到权重依然只看客户、产能与合约证据。
-- **第三条通道：对手盘分析与价差归因**。现价与我方加权价值拉出大幅缺口时，通过[《对手盘分析、四分法防火墙与前向更新》](/zh/notebook/counterparty-analysis-firewall/)站在反向交易侧拆解缺口；这一步可以揪出我方漏算的事实或公式错误，却严禁把资金流或现价本身当作调整权重的理由。
-- **第四条通道：折现率与融资条件**（`terms`）。无风险利率曲线、股票风险溢价与公司二级市场债券利差决定了资金成本；对于[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)识别出的 `Minsky` 投机或庞氏型公司，二级市场债息与股价还会作为 `financing.terms` 决定新债息票与股权增发稀释股数。
+- **第二条通道：共识世界覆盖检验**。当研究完成路径分叉时，可用卖方一致预期的营收或盈利反查“推演出的几条路径里，有没有一条能够容纳市场共识描绘的经营局面”。如果最高路径仍远低于共识，说明模型漏掉了一种可能的世界，需要按非价格经营逻辑补全路径，但新路径能否分到权重依然只看客户、产能与合约证据。
+- **第三条通道：对手盘分析与价差归因**。现价与我方加权价值拉出大幅缺口时，通过[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)站在反向交易侧拆解缺口；这一步可以揪出我方漏算的事实或公式错误，却严禁把资金流或现价本身当作调整权重的理由。
+- **第四条通道：折现率与再融资条款**。无风险利率曲线、股权风险溢价与公司二级市场债券利差决定了资本成本；对于[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)识别出的 `Minsky` 投机或庞氏型企业，二级市场债息与当前股价还会直接决定新发债票息与股权增发所需的稀释股数。
 
 <figure class="flow-figure" id="nb-a05-reflexivity-fig">
 <div class="ff-head"><p class="ff-title">反身性例外边界：股价波动与债务融资窗口的隔离门</p><span class="ff-sub">情绪摆动不改权重，唯有投机／庞氏主体的实际筹资条件进入路径内物理约束</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="反身性边界对照图：左侧对充裕现金与自筹资金公司，股价下跌只进入回报分母与对手盘分析，严禁调高衰退权重；右侧对扣 CapEx 为投机或庞氏的公司，利差飙升或股价腰斩通过第四条通道改写 financing.terms 息票与稀释股数并收紧扩产上限，而窗口开合概率权重仍由到期表、授信契约与预付款决定。">
+<div class="rel-svg-wrap business-exchange" aria-label="反身性边界对照图：左侧对充裕现金与自筹资金公司，股价下跌只进入回报分母与对手盘分析，严禁调高衰退权重；右侧对扣 CapEx 为投机或庞氏的公司，利差飙升或股价腰斩通过第四条通道改写新债票息与增发稀释股数并收紧扩产上限，而窗口开合概率权重仍由到期表、授信契约与预付款决定。">
 <svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="a05-rx-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
@@ -220,23 +220,23 @@ This is reference material for the learner's current request. Use the supplied e
   <rect x="374" y="20" width="330" height="136" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="539" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">反身性例外：投机／庞氏融资约束</text>
   <text x="392" y="74" font-size="11.5" fill="#3c4c44">• 触发：债息跳升或股价比价腰斩收窄筹资窗口</text>
-  <text x="392" y="96" font-size="11.5" fill="#3c4c44">• 通道：经通道④改写 financing.terms 与稀释</text>
+  <text x="392" y="96" font-size="11.5" fill="#3c4c44">• 通道：经通道④改写新债利率与增发稀释股数</text>
   <text x="392" y="122" font-size="11.5" font-weight="700" fill="#23695a">✓ 窗口开合权重仍依契约与到期表分配</text>
   <text x="392" y="142" font-size="10.5" fill="#5e6d65">改变路径内物理 CapEx 上限与增发股数</text>
 </svg>
 </div>
-<figcaption>工程穿透检验与反身性边界共同守住“价格只进受控条款，不进路径概率权重”的铁律。</figcaption>
+<figcaption>区分普通情绪波动与再融资约束，才能既看清股债成本对扩产企业的真实制约，又不让股价涨跌篡改基本面权重。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-a05-text-taint">在工程校验上，仅仅禁止在权重日志里直接引用股价文件还不够，必须顺着事实指针做间接穿透追踪<span data-text-detail>（如果某条 `facts:<id>` 记录虽然看似在描述盈利或资产，其原始出处 `source` 却被归类为“价格”“共识”或“资金”，那么这条指针同样带有价格污染标记。只要它出现在 `/weights`、`/residual` 或路径一般经营数字里，而未标注 `enters: "折现率"` 或未放在 `financing.terms` 下，校验脚本就会直接报错拦截）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a05-text-taint">实际研究里，除了直接看 K 线图改预期，更隐蔽的干扰来自披着基本面外衣的间接价格信号<span data-text-detail>（例如某篇行业评论看似在论证下游景气高涨，细查其核心依据却只是“板块估值倍数集体抬升”或“多家券商上调目标价”。一旦把这类由二级市场情绪派生的二手结论当成经营证据塞进模型，表面上在做独立推演，实质上仍是顺着近期涨跌随波逐流）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 这里最容易混淆的是 George Soros 讨论的**反身性**（Reflexivity）例外。股价下跌通常只是投资人情绪摆动，绝不应该让一家现金充裕、自筹资金扩张的公司突然调高衰退路径权重；然而当企业高度依赖外部股债续命时，债券利差跳升或股价腰斩会真实收窄它的融资窗口，迫使管理层削减资本开支或折价增发。反身性改变的是路径内的资金成本与物理投入约束，而融资窗口本身开合的概率权重，仍由债务到期表、银行授信契约与客户现金预付等非价格事实决定。
 
-## 为什么不预设 Bull/Base/Bear/Tail，也不做回测 {#nb-a05-anti-preset}
+## 为什么不套固定情景模板，也不做股价回测 {#nb-a05-anti-preset}
 
-传统券商模型常先划好四个固定抽屉——`Bull`、`Base`、`Bear`、`Tail`，再往里填数字并配一个看似稳妥的“基准 50%”权重。这套模板有三处结构性毛病：第一，真实商业分叉往往沿着特定变量展开，比如技术路线切换或大客户履约，硬塞进四档对称桶会磨平因果主线；第二，把所有极端风险扫进 5% 的 `Tail` 抽屉，会让人误以为未知风险已经定量打包；第三，面对一个叫 `Base` 的名字，研究者极易下意识向当前股价和市场共识靠拢。
+传统卖方报告习惯先摆好乐观、基准、悲观、极端（Bull / Base / Bear / Tail）四个固定抽屉，再往里填增速并配上一组“基准 50%、乐观与悲观各 20%”的对称权重。这套模板有三处硬伤：第一，企业的真实商业分叉往往卡在具体瓶颈上——比如大客户续约、良率爬坡或监管审批，硬塞进对称抽屉会抹掉因果链条；第二，把所有极端情形扫进一个 5% 的尾部抽屉，容易让人产生“未知风险已经算清楚了”的错觉；第三，一旦某条路径被命名为“基准情景”，分析者很容易不自觉地往当前股价和市场共识上凑数字。
 
-取代四档预设的做法，是从[《业务路径、关键驱动与余量》](/zh/notebook/#topic-F)出发，由真实经营驱动长出未来 1–3 年的多条演化路径，并保留一项显式**余量**（`residual`），满足 \(\sum w_i + r = 1\)。路径权重度量当前冻结证据对不同经营世界线的支持分配，余量则坦率标明“哪些世界尚未被任何路径完整刻画”，不拿虚构的全知比例自欺欺人。
+更贴合经营现实的做法，是从[《业务路径、关键驱动与余量》](/zh/notebook/#topic-F)出发，顺着具体业务瓶颈推演未来 1–3 年的几条演化路径，同时单列一项显式**余量** \(r\)，满足 \(\sum w_i + r = 1\)。路径权重度量当前冻结证据对不同经营世界线的支持分配，余量则坦率标明“哪些世界尚未被任何路径完整刻画”，不拿虚构的全知比例自欺欺人。
 
 <figure class="flow-figure" id="nb-a05-verify-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">不做历史回测，按事后基本面价值验证研究质量</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="nobacktest" aria-pressed="true">为何不做历史回测</button><button type="button" data-ff-view-choice="expost" aria-pressed="false">事后基本面验证闭环</button></div></div>
@@ -263,7 +263,7 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="606" y="138" text-anchor="middle" font-size="11" fill="#f7d6d0">→ 禁止回测，只做前向冻结</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="expost" hidden aria-label="事后基本面验证闭环图：冻结研究日 as_of 的模型与路径区间，等待 1–3 年后实际财报落地，将真实经营数字代回原估值结构核对当时应值多少，严禁拿事后股价涨跌反推研究对错。">
+<div class="rel-svg-wrap business-exchange" data-ff-only="expost" hidden aria-label="事后基本面验证闭环图：冻结研究时点的模型与路径区间，等待 1–3 年后实际财报落地，将真实经营数字代回原估值结构核对当时应值多少，严禁拿事后股价涨跌反推研究对错。">
 <svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="a05-ep-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="16" y="32" width="158" height="120" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
@@ -298,7 +298,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## 财报落地后的真实边界校验 {#nb-a05-empirical}
 
-把防火墙规则放到两家 2026 年三季报后的真实公司上，可以直观看到“该进权重”和“不该进权重”怎样划清界线。2026 年 11 月初，**Amazon.com, Inc.**（AMZN）收盘价为 250.69 美元，低于路径森林按非价格证据推出的同日加权期望价值 292.68 美元；同期 **Caterpillar Inc.**（CAT）收盘价为 623.94 美元，远高于其同日加权期望价值 340.20 美元。[^amzn-10q-26q3]<sup>，</sup>[^cat-10q-26q3]
+把防火墙规则放到两家 2026 年三季报后的真实公司上，可以直观看到“该进权重”和“不该进权重”怎样划清界线。2026 年 11 月初，**Amazon.com, Inc.**（AMZN）收盘价为 250.69 美元，低于按非价格经营证据推算的同日加权期望价值 292.68 美元；同期 **Caterpillar Inc.**（CAT）收盘价为 623.94 美元，远高于其同日加权期望价值 340.20 美元。[^amzn-10q-26q3]<sup>，</sup>[^cat-10q-26q3]
 
 <figure class="flow-figure" id="nb-a05-empirical-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">2026Q3 财报后的防火墙隔离实证：AMZN 负价差 vs. CAT 正价差</p><div class="ff-switch" role="group" aria-label="切换公司样本" hidden><button type="button" data-ff-view-choice="amzn" aria-pressed="true">AMZN · 负价差 −$41.99</button><button type="button" data-ff-view-choice="cat" aria-pressed="false">CAT · 正价差 +$283.74</button></div></div>
@@ -337,9 +337,9 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>点击切换两家实证。正负价差都只触发受控通道检查，不反向改写非价格证据支持的路径权重。</figcaption>
 </figure>
 
-面对 41.99 美元的负价差，AMZN 路径森林并不把权重往悲观端挪动去“迎合”盘面报价，而是触发第三条通道进入对手盘分析，并将同一份 10-Q 的票据公允价值与收益率严格留给第四条通道。对称地，CAT 出现 283.74 美元正价差时，主题资金流与无价格上限回购均价也不得污染长周期权重，其余价差拆给带截止日的裁判信号与资金流读法。[^amzn-fy25]<sup>，</sup>[^amzn-10q-26q3]<sup>，</sup>[^cat-10q-26q3]
+面对 41.99 美元的折价，对 AMZN 的基本面推演并不为了迎合盘面报价而下调路径权重，而是通过第三条通道进入对手盘拆解，同时将同一份 10-Q 披露的票据公允价值与二级市场收益率留在第四条通道核算资金成本。对称地，CAT 出现 283.74 美元正价差时，主题资金流与无价格上限回购均价也不得污染长周期权重，其余价差拆给带截止日的裁判信号与资金流读法。[^amzn-fy25]<sup>，</sup>[^amzn-10q-26q3]<sup>，</sup>[^cat-10q-26q3]
 
-这些冻结后的事实与跨表关系最终会沉淀进[《路径森林与 Market Graph 2.0：开放实验框架》](/zh/notebook/market-graph-three-statements/)与[《对手盘复盘、数据除错与前向迭代》](/zh/notebook/post-mortem-firewall-debugging/)，下一篇继续看如何把企业级价值经完整索取权桥接到每一股普通股。
+当单家公司的事实底稿与跨公司上下游账目连成一体时，这套隔离原则还会延伸到第五幕[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)与[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/)；接下来先看如何把企业级经营价值经完整索取权桥接到每一股普通股。
 
 [^finra-earnings]: FINRA，[What Is Earnings Season?](https://syndication.finra.org/content/what-earnings-season)，2026-09-23 查阅，关于季度财报披露与市场预期重估的说明。
 [^sec-regfd]: U.S. Securities and Exchange Commission，[Final Rule Release No. 33-7881：Selective Disclosure and Insider Trading（Regulation FD & Rule 10b5-1）](https://www.sec.gov/rules/final/33-7881.htm)，2000-08-15 发布。
@@ -375,4 +375,4 @@ This is reference material for the learner's current request. Use the supplied e
 - [盈利质量与可比口径](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)
 - [投资组合：分散、多资产与风险制衡](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/)
 - [索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)
-- [对手盘分析、四分法防火墙与前向更新](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)
+- [对手盘分析、四分法拆解与前向更新](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)

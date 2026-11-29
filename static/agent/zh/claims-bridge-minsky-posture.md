@@ -2,14 +2,14 @@
 
 建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，界定重算边界与禁止重复扣减准则，并说明扣 CapEx 后处于投机或庞氏姿态的公司如何在每条路径显式配置融资节点与窗口分层。
 
-Entry: zh-claims-bridge-minsky-posture | Node: NB-F04 | Language: zh | Editorial revision: 2026-11-28
+Entry: zh-claims-bridge-minsky-posture | Node: NB-F04 | Language: zh | Editorial revision: 2026-11-29
 
 ## Reference use
 This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线核心篇 NB-F04《索取权桥接、Minsky 融资姿态与普通股所得》，承接 NB-E04 合并与分部边界、NB-E05 债务与现金低谷、NB-E07 资本配置与每股结果及 NB-F03 企业价值分解，完成从企业级价值向普通股每股内在价值的精准桥接。全篇分四节：一、完整索取权清单（#nb-f04-claims-bridge）：将表内外项目划入（1）进净索取权桥（现金及有价债、债务面值、融资租赁与融资义务、税后退休金/OPEB、优先股与少数股东权益）、（2）金融子公司单独计价（如 CAT 将 Cat Financial 34,551 M 外部债与制造业 MP&E 775 M 外部净债务剥离）、（3）留在经营利润率与营运资本（如 AMZN 164,922 M 未起租租约与 AI 六家买方合计 1.34 万亿美元表外未起租租赁、AMZN 159,640 M 设备采购义务、CAT 8,706 M 合同负债与 1,794 M 质保）及（4）或有边界备忘（CAT 631 M、NVDA 1,085 亿美元、AVGO 约 430 亿美元、GOOGL 985 亿美元非重叠兜底，未触发不进基线净债务），配四抽屉桥接图。二、双口径 Minsky 融资姿态（#nb-f04-minsky-dual）：给出 OCF 与 OCF − CapEx 对 Interest + Principal_12M 的对冲/投机/庞氏三态定义及资本化利息备忘，以双视角切换图对比 6 家 AI 买方（MSFT 25.73x/7.87x、META 24.93x/5.37x、GOOGL 43.88x/4.83x、AMZN 14.40x/−4.01x 庞氏、ORCL 3.69x/−2.26x 庞氏、CRWV 0.89x/−1.75x）与卖方及 CAT 口径对照组（NVDA、AVGO、INTC 3.49x/0.75x、CAT 合并 1.58x/1.26x vs MP&E 28.64x/23.59x），并揭示 ORCL 160 亿客户存款与 CRWV 追索到期债务的口径坑。三、融资节点与窗口分层（#nb-f04-financing-window）：说明扣 CapEx 为投机或庞氏的公司在每条活着的路径必写 financing 节点（gap、channels、terms、window）且至少一条路径窗口收窄或关上（或写 window_residual），配 CRWV 三态融资窗口图并明确 ATM 锚现价与远期增发随路径定价的纪律。四、净股数路径与管理层一致性（#nb-f04-dilution-alignment）：明确回购、RSU 归属与增发的净股数“只计一次”纪律，并用 CAT 无价格上限 773 美元/股回购与 AMZN 223.3 M 未归属 RSU 校准管理层路径行为。
+本篇为主线核心篇 NB-F04《索取权桥接、Minsky 融资姿态与普通股所得》，承接 NB-E04 合并与分部边界、NB-E05 债务与现金低谷、NB-E07 资本配置与每股结果及 NB-F03 企业价值分解，完成从企业级价值向普通股每股内在价值的精准桥接。全篇分四节：一、完整索取权清单（#nb-f04-claims-bridge）：将表内外项目划入（1）进净索取权桥（现金及有价债、债务面值、融资租赁与融资义务、税后退休金/OPEB、优先股与少数股东权益）、（2）金融子公司单独计价（如 CAT 将 Cat Financial 34,551 M 外部债与制造业 MP&E 775 M 外部净债务剥离）、（3）留在经营利润率与营运资本（如 AMZN 164,922 M 未起租租约与 AI 六家买方合计 1.34 万亿美元表外未起租租赁、AMZN 159,640 M 设备采购义务、CAT 8,706 M 合同负债与 1,794 M 质保）及（4）或有边界备忘（CAT 631 M、NVDA 1,085 亿美元、AVGO 约 430 亿美元、GOOGL 985 亿美元非重叠兜底，未触发不进基线净债务），配四抽屉桥接图。二、双口径 Minsky 融资姿态（#nb-f04-minsky-dual）：给出 OCF 与 OCF − CapEx 对 Interest + Principal_12M 的对冲/投机/庞氏三态定义及资本化利息备忘，以双视角切换图对比 6 家 AI 买方（MSFT 25.73x/7.87x、META 24.93x/5.37x、GOOGL 43.88x/4.83x、AMZN 14.40x/−4.01x 庞氏、ORCL 3.69x/−2.26x 庞氏、CRWV 0.89x/−1.75x）与卖方及 CAT 口径对照组（NVDA、AVGO、INTC 3.49x/0.75x、CAT 合并 1.58x/1.26x vs MP&E 28.64x/23.59x），并揭示 ORCL 160 亿客户存款与 CRWV 追索到期债务的口径坑。三、融资节点与窗口分层（#nb-f04-financing-window）：说明扣 CapEx 为投机或庞氏的公司在每条活着的路径显式列明外部资金缺口、筹资渠道、发行条款与融资窗口开合状态，并纳入窗口收窄或关闭的承压情形，配 CRWV 三态融资窗口图并明确 ATM 锚现价与远期增发随路径定价的纪律。四、净股数路径与管理层一致性（#nb-f04-dilution-alignment）：明确回购、RSU 归属与增发的净股数“只计一次”纪律，并用 CAT 无价格上限 773 美元/股回购与 AMZN 223.3 M 未归属 RSU 校准管理层路径行为。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -267,44 +267,44 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>点击切换买方与卖方对照。双口径把“靠客户存款或外部融资撑住资本开支”的公司从表面稳健里分离出来，并避免金融子公司短债误伤制造业评估。</figcaption>
 </figure>
 
-仅看 `OCF` 常生虚假安全感，因为扩产期企业无法把 `CapEx` 一夜砍零，故须并行测算 `OCF`（`ocf_basis`）与 `OCF − CapEx`（`fcf_basis`），并纳入资本化利息敏感度：计入 10.4 亿美元资本化利息令 **Intel Corporation**（INTC）扣 `CapEx` 覆盖降至 `0.62×`，MSFT、META 及芯片卖方 NVDA、AVGO 稳居对冲区，ORCL 与 **CoreWeave, Inc.**（CRWV）则跌入庞氏区。
+仅看 `OCF` 常生虚假安全感，因为扩产期企业无法把 `CapEx` 一夜砍零，因此需要并行测算经营现金流口径（`OCF`）与扣除资本开支后的自由现金流口径（`OCF − CapEx`），并纳入资本化利息敏感度：计入 10.4 亿美元资本化利息令 **Intel Corporation**（INTC）扣 `CapEx` 覆盖降至 `0.62×`，MSFT、META 及芯片卖方 NVDA、AVGO 稳居对冲区，ORCL 与 **CoreWeave, Inc.**（CRWV）则跌入庞氏区。
 
 <span data-text-versions id="nb-f04-text-minsky-edge">实务读表还要防住三类口径假象：ORCL 近四季 469.4 亿美元 OCF 内含 160.0 亿美元客户存款流入，CRWV 二季报区分追索与非追索后一年内到期债务为 7,513 M 美元（高于年报代理读数 6,180 M）[^orcl-10q-q1fy27]<sup>，</sup>[^crwv-10q-26q2]，而金融子公司与结转周期规则同样会改写覆盖率读数<span data-text-detail>（季报未更新年度到期表时设 400 天结转窗口顺延读取；CAT 合并口径 13,035 M 美元一年到期债务中 12,999 M 属 Cat Financial 滚动短债，对应 11,051 M 一年到期融资应收款与 15,774 M 投资回款，因此制造业姿态改按 MP&amp;E 的 525 M 利息与 36 M 到期本金核算）</span>。[^cat-10q-26q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 投机与庞氏路径的融资节点与窗口分层 {#nb-f04-financing-window}
 
-一旦一家公司在扣 `CapEx` 口径落入`投机`或`庞氏`姿态（例如 AMZN、ORCL、CRWV 与 INTC），资本开支就不再是自由裁量的外生参数，股价与信用利差立刻变成它能否继续扩产的物理约束。按照分层义务规则：**每条活着的路径都必须显式写明 `financing` 融资节点**，包括这条路径的资金缺口（`gap`）、筹资渠道与对应市场（`channels`）、进入估值数字的资金条件（`terms`），以及该渠道的**窗口状态**（`开`、`收窄`或`关上`）。
+一旦一家公司在扣除资本开支后落入投机或庞氏姿态（例如 AMZN、ORCL、CRWV 与 INTC），扩产节奏就不再完全由管理层自己说了算，债券利差与二级市场股价会直接变成能否继续拿地建厂的现实约束。推演这类公司的未来路径时，**每条演化路径都要把外部筹资账单列清楚**：未来两三年的累计资金缺口有多大、准备通过资产抵押授信还是高收益债或股权增发补缺口、对应的发债利率或增发价格是多少，以及当时的外部融资窗口处在**畅通**、**收窄**还是**关闭**状态。
 
-为了防止研究团队只写满口乐观的扩张剧本，分层纪律附加了一道强制约束：凡扣 `CapEx` 为投机或庞氏的公司，整个路径森林里**至少必须有一条活着的路径把窗口设为“收窄”或“关上”**；实在找不到材料单独支起一条路径的，也必须在余量说明（`window_residual`）里交代那个世界被归入余量的哪一侧。[^crwv-10q-26q2]
+为了避免只顺着景气高点推演一路绿灯的扩张剧本，面对扣除资本开支后依赖外部输血的企业，多路径推演中应当明确纳入融资窗口收窄或关闭的承压路径；即便短期债务尚未到期、暂不足以单列完整路径，也需在未知余量里标明外部融资受阻时的下行风险敞口。[^crwv-10q-26q2]
 
 <figure class="flow-figure" id="nb-f04-crwv-window">
-<div class="ff-head"><p class="ff-title">CRWV 三态融资窗口传导链：渠道、价格条款（terms）与非价格权重隔离</p><span class="ff-sub">价格与利差只进 terms 算融资成本和增发股数，窗口开合权重只看合约与资产层到期</span></div>
+<div class="ff-head"><p class="ff-title">CRWV 三态融资窗口传导链：筹资渠道、发行条款与非价格权重隔离</p><span class="ff-sub">股价与利差用于测算新债票息和增发稀释股数，窗口开合权重仍依据债务契约与到期结构判断</span></div>
 <div class="rel-svg-wrap business-exchange" aria-label="CRWV 融资窗口三态传导图：开（P1/P4）走 DDTL 与高收益债再融资；收窄（P2/P5）无担保高收益债约 15% YTM 与 5 年 CDS 1194.5bp，迫使部分依赖股权增发；关上（P3）无担保市场闭门，仅靠已承诺 DDTL（SOFR+5.5%）撑至在建 2.3 GW 停产或 15 美元低价救援增发。">
 <svg viewBox="0 0 720 205" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <rect x="12" y="20" width="220" height="165" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
   <text x="122" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">窗口状态一：开（P1 / P4）</text>
   <text x="22" y="72" font-size="10.5" fill="#3c4c44">· 渠道：资产层 DDTL ＋ 无担保债</text>
-  <text x="22" y="94" font-size="10.5" fill="#3c4c44">· terms：SPV SOFR + 2.25%–5.5%</text>
+  <text x="22" y="94" font-size="10.5" fill="#3c4c44">· 筹资条款：SPV SOFR + 2.25%–5.5%</text>
   <text x="22" y="116" font-size="10.5" fill="#3c4c44">· 产能：按合同履约推进 4.2 GW</text>
   <text x="22" y="144" font-size="10.5" font-weight="600" fill="#23695a">权重依据：积压合同、已承诺额度、</text>
   <text x="22" y="162" font-size="10.5" font-weight="600" fill="#23695a">2029 年前无母公司大额到期</text>
   <rect x="248" y="20" width="220" height="165" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="358" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">窗口状态二：收窄（P2 / P5）</text>
   <text x="258" y="72" font-size="10.5" fill="#3c4c44">· 渠道：发债昂贵，切换 ATM 增发</text>
-  <text x="258" y="94" font-size="10.5" fill="#3c4c44">· terms：2032 债 15% YTM · $50</text>
+  <text x="258" y="94" font-size="10.5" fill="#3c4c44">· 筹资条款：2032 债 15% YTM · $50</text>
   <text x="258" y="116" font-size="10.5" fill="#3c4c44">· 产能：建设递延但未停摆</text>
   <text x="258" y="144" font-size="10.5" font-weight="600" fill="#8f6033">权重依据：5Y CDS 1,194.5bp、</text>
   <text x="258" y="162" font-size="10.5" font-weight="600" fill="#8f6033">交付延误与 CapEx 超支史</text>
   <rect x="484" y="20" width="220" height="165" rx="9" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
   <text x="594" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b5483a">窗口状态三：关上（P3 强制）</text>
   <text x="494" y="72" font-size="10.5" fill="#3c4c44">· 渠道：无担保关门，只剩救援</text>
-  <text x="494" y="94" font-size="10.5" fill="#3c4c44">· terms：SOFR+5.5% · $15 增发</text>
+  <text x="494" y="94" font-size="10.5" fill="#3c4c44">· 筹资条款：SOFR+5.5% · $15 增发</text>
   <text x="494" y="116" font-size="10.5" fill="#3c4c44">· 产能：停在 2.3 GW，空房付租</text>
   <text x="494" y="144" font-size="10.5" font-weight="600" fill="#b5483a">权重依据：非投资级客户、现金</text>
   <text x="494" y="162" font-size="10.5" font-weight="600" fill="#b5483a">陷阱契约与 355 亿未起租租约</text>
 </svg>
 </div>
-<figcaption>每条路径内部按各自世界的融资条件（terms）重算利息、股权增发量与资本开支上限，同时严守窗口权重只来自契约与非价格事实。</figcaption>
+<figcaption>每条路径内部按对应局面的筹资条款重算利息支出、股权增发量与资本开支上限，同时严守窗口权重只来自契约与非价格事实。</figcaption>
 </figure>
 
 <span data-text-versions id="nb-f04-text-atm">融资节点里增发价格的设定，同样要防住偷懒照抄现价的偏差<span data-text-detail>（近期已在执行的 ATM 市价增发，发行价可以锚定当前市价；但如果是推演未来 1–3 年面临信用或盈利冲击时的救援增发，发行价必须跟着那条路径自身的经营基本面与估值结果走——例如 CRWV 停产收缩路径里按 15 美元发行救援股本募资 3,000 M 美元，而不是仍按 53 美元以上市价虚构低稀释筹资）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
@@ -334,9 +334,9 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>来源：CAT 与 AMZN 2026 年 DEF 14A 股东大会委托书及 Q3 2026 Form 10-Q；任何路径里的融资增发与 RSU 归属均只计一次。</figcaption>
 </figure>
 
-回购价格与管理层激励结构，直接决定净股数路径最终增厚还是摊薄留存股东价值，这正是[《资本配置、激励与每股结果》](/zh/notebook/capital-allocation-incentives-per-share/)与管理层一致性（`alignment`）核查的落脚点。[^cat-def14a-26]<sup>，</sup>[^cat-10q-26q3] 当高管考核只锚定营业利润、ROIC 与相对 TSR 而不设回购价位上限时，高位回购仍会消耗现金；而零回购叠加固定美元包股权激励，在股价低迷期则会反向放大未来授予股数。[^amzn-10q-26q3]<sup>，</sup>[^amzn-def14a-26]
+回购价格与管理层激励结构，直接决定净股数路径最终增厚还是摊薄留存股东价值，这正是[《资本配置、激励与每股结果》](/zh/notebook/capital-allocation-incentives-per-share/)与管理层利益一致性核查的落脚点。[^cat-def14a-26]<sup>，</sup>[^cat-10q-26q3] 当高管考核只锚定营业利润、ROIC 与相对 TSR 而不设回购价位上限时，高位回购仍会消耗现金；而零回购叠加固定美元包股权激励，在股价低迷期则会反向放大未来授予股数。[^amzn-10q-26q3]<sup>，</sup>[^amzn-def14a-26]
 
-把索取权桥接、双口径 `Minsky` 姿态与净股数路径全部锁定后，我们才拿到真正站得住脚的“我方每股价值”。接下来把当前市价放回这套价值区间，一旦两者拉出明显缺口，就要进入[《对手盘分析、四分法防火墙与前向更新》](/zh/notebook/counterparty-analysis-firewall/)，请出站在对面交易的对手盘来检验我们的盲区。
+把索取权桥接、双口径 `Minsky` 姿态与净股数路径全部锁定后，我们才拿到真正站得住脚的“我方每股价值”。接下来把当前市价放回这套价值区间，一旦两者拉出明显缺口，就要进入[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)，请出站在对面交易的对手盘来检验我们的盲区。
 
 [^minsky-1992]: Hyman P. Minsky，[The Financial Instability Hypothesis（Working Paper No. 74）](https://www.levyinstitute.org/pubs/wp74.pdf)，Jerome Levy Economics Institute，1992 年 5 月。
 [^amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），债务面值、融资租赁、未起租租约、设备采购义务、对外投资及未归属 RSU 明细。
@@ -392,4 +392,4 @@ This is reference material for the learner's current request. Use the supplied e
 - [资本配置、激励与每股结果](https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/)
 - [上下游分工与利润分配](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)
 - [事实、判断与“价格不进权重”](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)
-- [对手盘分析、四分法防火墙与前向更新](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)
+- [对手盘分析、四分法拆解与前向更新](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)

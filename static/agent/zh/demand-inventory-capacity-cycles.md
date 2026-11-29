@@ -2,14 +2,14 @@
 
 从 2026 年 AI 买方资本开支与经营现金流剪刀差出发，拆解短周期服务器弹性与 1.34 万亿美元表外未起租租赁棘轮的冲突、买方现金跑道分层、卖方 0–8 季五层时滞，以及双业务周期错位与加权口径陷阱。
 
-Entry: zh-demand-inventory-capacity-cycles | Node: NB-D06 | Language: zh | Editorial revision: 2026-11-28
+Entry: zh-demand-inventory-capacity-cycles | Node: NB-D06 | Language: zh | Editorial revision: 2026-11-29
 
 ## Reference use
 This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线核心篇 NB-D06《需求、库存与产能周期》，以 NB-D02、NB-D03、NB-D05 与 NB-E02 为前置基础，建立从买方资本开支失衡到卖方多层级阶梯传导的完整供需周期分析框架。全篇包含四个核心板块：一、短周期硬件弹性与 1.34 万亿美元表外租赁棘轮的冲突：拆解买方 47%–65% 服务器采购可在 1–2 季内压缩的表面弹性，与 MSFT（3,646.0 亿美元）、META（3,557.3 亿美元）、ORCL（2,880.0 亿美元）、AMZN（1,649.2 亿美元）、GOOGL（1,305.0 亿美元）、CRWV（355.0 亿美元）合计 13,392.5 亿美元未起租租赁及 META 非 GAAP CapEx 含融资租赁本金的口径边界。二、买方现金跑道五档分层：对照外部债市冻结且剔除客户押金与三级资产后的严苛跑道（CRWV 2.0 月、ORCL 4.6 月、AMZN 9.2 月、GOOGL 40.7 月、META 59.5–60.7 月、MSFT 内生盈余 +440.4 亿美元/年）与计入季后股权/可转债后的防守方跑道，解释为什么不同买方不会在同一季度刹车。三、卖方五层传导时滞（0–8 季）与双业务错位：绘制 L1 整机（0–2 季）、L3 存储（1–4 季，MU 81% GM / 75% OM / 约 1,340 亿美元 RPO）、L2 芯片（1–3 季营收加 2028+ 担保尾盘）、L4 光刻代工（2–4 季 OCF / 4–6 季营收）与 L5 电力设备（0–3 季预收 / 4–8 季 GAAP 收入及 48% 环评冻结）波次传导，并用 CAT（发电 +30% vs 机械去库 16 亿美元）与 CMI（动力系统 26.3% EBITDA vs 重卡订单萎缩）演示单公司内部周期错位。四、周期测量陷阱与双向证伪线：对比等权 fmean（+44.57pp 假性张力）与美元加权（+20.41pp），提醒 10-K 与 10-Q 集中度及 12 个月到期债务口径差，给出信用利差与预收流向双向证伪阈值。
+本篇为主线核心篇 NB-D06《需求、库存与产能周期》，以 NB-D02、NB-D03、NB-D05 与 NB-E02 为前置基础，建立从买方资本开支失衡到卖方多层级阶梯传导的完整供需周期分析框架。全篇包含四个核心板块：一、短周期硬件弹性与 1.34 万亿美元表外租赁棘轮的冲突：拆解买方 47%–65% 服务器采购可在 1–2 季内压缩的表面弹性，与 MSFT（3,646.0 亿美元）、META（3,557.3 亿美元）、ORCL（2,880.0 亿美元）、AMZN（1,649.2 亿美元）、GOOGL（1,305.0 亿美元）、CRWV（355.0 亿美元）合计 13,392.5 亿美元未起租租赁及 META 非 GAAP CapEx 含融资租赁本金的口径边界。二、买方现金跑道五档分层：对照外部债市冻结且剔除客户押金与三级资产后的严苛跑道（CRWV 2.0 月、ORCL 4.6 月、AMZN 9.2 月、GOOGL 40.7 月、META 59.5–60.7 月、MSFT 内生盈余 +440.4 亿美元/年）与计入季后股权/可转债后的防守方跑道，解释为什么不同买方不会在同一季度刹车。三、卖方五层传导时滞（0–8 季）与双业务错位：绘制 L1 整机（0–2 季）、L3 存储（1–4 季，MU 81% GM / 75% OM / 约 1,340 亿美元 RPO）、L2 芯片（1–3 季营收加 2028+ 担保尾盘）、L4 光刻代工（2–4 季 OCF / 4–6 季营收）与 L5 电力设备（0–3 季预收 / 4–8 季 GAAP 收入及 48% 环评冻结）波次传导，并用 CAT（发电 +30% vs 机械去库 16 亿美元）与 CMI（动力系统 26.3% EBITDA vs 重卡订单萎缩）演示单公司内部周期错位。四、周期测量陷阱与双向证伪线：对比等权算术平均（+44.57pp 假性张力）与美元加权（+20.41pp），提醒 10-K 与 10-Q 集中度及 12 个月到期债务口径差，给出信用利差与预收流向双向证伪阈值。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -203,7 +203,7 @@ This is reference material for the learner's current request. Use the supplied e
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
-需求加速时供应链却率先现出裂口。2026 年 11 月 `MS.AI-CAPEX` 维持 `+5/5`，**Microsoft Corporation**（MSFT）、**Meta Platforms, Inc.**（META）、**Alphabet Inc.**（GOOGL）与 **Amazon.com, Inc.**（AMZN）TTM CapEx 达 6,153.6 亿美元（+86.61%）、OCF 仅 +26.10%，`B.AI.CAPEX-OCF-SCISSORS` 达 +0.6051；计入 **Oracle Corporation**（ORCL）与 **CoreWeave, Inc.**（CRWV）后，六家 CapEx 扩至 7,115.8 亿美元（+94.56%）对 7,306.7 亿美元 OCF，FCF 缓冲缩至 +190.9 亿美元。
+需求加速扩张时，产业链的资金账目往往先于利润表露出裂口。截至 2026 年三季报，**Microsoft Corporation**（MSFT）、**Meta Platforms, Inc.**（META）、**Alphabet Inc.**（GOOGL）与 **Amazon.com, Inc.**（AMZN）过去十二个月（TTM）资本开支合计达 6,153.6 亿美元（同比 +86.61%），同期经营现金流（OCF）仅增长 26.10%，资本开支与经营现金流的增速剪刀差拉开到 60.51 个百分点；再把 **Oracle Corporation**（ORCL）与 **CoreWeave, Inc.**（CRWV）算进来，六家买方 TTM 资本开支扩至 7,115.8 亿美元（同比 +94.56%），对照 7,306.7 亿美元经营现金流，合计自由现金流缓冲已压缩至 +190.9 亿美元。
 
 截至 2026 年 6 月 30 日，美国非金融企业公司债净发行 3,654.56 亿美元中，五家跟踪买方净发债 2,259.77 亿美元、占比 61.8%[^fred-z1]。承接[《收入增长与市场预期》](/zh/notebook/revenue-growth-expectations/)、[《成本结构与经营杠杆》](/zh/notebook/cost-structure-operating-leverage/)与[《上下游分工与利润分配》](/zh/notebook/value-chain-profit-allocation/)，本篇沿时间轴追踪表外租约锁死、买方跑道分层与卖方 0–8 季时滞。
 
@@ -313,17 +313,17 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## 周期测量的口径陷阱与可证伪阈值 {#nb-d06-measurement-falsification}
 
-监测跨企业库存与资本开支周期时，**未加权算数平均**最易制造假警报：纳入 ORCL（+176.0%）与 CRWV（+139.9%）后，六家买方等权均值（`fmean`）把增速拉至 +110.60%，相对芯片卖方（+66.03%）甩出 +44.57 pp 假张力；改用总规模**美元加权**后，+94.56% 对 +74.14% 使张力收敛至 +20.41 pp（覆盖率 55.1%），尚未越过红线。
+监测跨企业库存与资本开支周期时，**未加权算数平均**最易制造假警报：纳入 ORCL（+176.0%）与 CRWV（+139.9%）后，六家买方等权算术平均把增速拉至 +110.60%，相对芯片卖方（+66.03%）甩出 +44.57 pp 假张力；改用总规模**美元加权**后，+94.56% 对 +74.14% 使张力收敛至 +20.41 pp（覆盖率 55.1%），尚未越过红线。
 
-同样地，追踪高成长算力租户时，若沿用上年底 10-K 的 67.0% 客户集中度而忽略 Q2 10-Q 单季已降至 36%（第二、三大客户分别为 26% 与 10%），或漏读 12 个月到期债务在 XBRL（61.8 亿美元）与附注全口径（75.13 亿美元）之间的差异，就会得出相反结论；这类排雷细节将在[《对手盘复盘、数据除错与前向迭代》](/zh/notebook/post-mortem-firewall-debugging/)展开。
+同样地，追踪高成长算力租户时，若沿用上年底 10-K 的 67.0% 客户集中度而忽略 Q2 10-Q 单季已降至 36%（第二、三大客户分别为 26% 与 10%），或漏读 12 个月到期债务在 XBRL（61.8 亿美元）与附注全口径（75.13 亿美元）之间的差异，就会得出相反结论；这类排雷细节将在[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/)展开。
 
 <figure class="flow-figure" id="nb-d06-falsification-fig">
 <div class="ff-head"><p class="ff-title">周期测量除噪与双向可证伪红绿灯</p><span class="ff-sub">先清理聚合权重与报告频率口径坑，再以信用利差与预收流向设定退出边界</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="周期测量除噪与双向证伪图：左侧口径除噪显示等权均值 fmean 报出 +44.57 pp 假张力，美元加权收敛为 +20.41 pp（覆盖率 55.1%），CRWV 集中度须用 10-Q 36% 替代 10-K 67.0%、12M 债务按 75.13 亿取代 XBRL 61.8 亿；右侧双向证伪显示紧缩兑现（BAA10Y >= 2.134% 或 HY-IG >= 3.50pp 且 CAT/ASML/TSM 预收转负）对比宽松消化（CAPEX-OCF-SCISSORS 回落至 +0.25 以下且高杠杆租户利差收窄）。">
+<div class="rel-svg-wrap business-exchange" aria-label="周期测量除噪与双向证伪图：左侧口径除噪显示等权算术平均报出 +44.57 pp 假警报，美元加权收敛为 +20.41 pp（覆盖率 55.1%），CRWV 集中度须用 10-Q 36% 替代 10-K 67.0%、12M 债务按 75.13 亿取代 XBRL 61.8 亿；右侧双向证伪显示紧缩兑现（BAA10Y >= 2.134% 或 HY-IG >= 3.50pp 且 CAT/ASML/TSM 预收转负）对比宽松消化（资本开支与 OCF 增速差回落至 25 个百分点以内且高杠杆租户利差收窄）。">
 <svg viewBox="0 0 720 180" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="18" width="330" height="144" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="181" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">口径除噪：防止拐点前假警报</text>
-  <text x="32" y="72" font-size="11.5" fill="#3c4c44">• 聚合权重：等权 fmean +44.57pp（假警报）</text>
+  <text x="32" y="72" font-size="11.5" fill="#3c4c44">• 聚合权重：等权平均 +44.57pp（假警报）</text>
   <text x="32" y="92" font-size="11.5" font-weight="700" fill="#23695a">  → 美元加权收敛至 +20.41pp（覆盖率 55.1%）</text>
   <text x="32" y="118" font-size="11.5" fill="#3c4c44">• CRWV 频率：10-Q 集中度 36%（非 10-K 67.0%）</text>
   <text x="32" y="140" font-size="11.5" fill="#5e6d65">• 12M 债务：附注全口径 75.13 亿（非 XBRL 61.8 亿）</text>
@@ -332,13 +332,13 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="390" y="72" font-size="11.5" font-weight="700" fill="#b5483a">紧缩兑现（向下穿过 L4/L5）：</text>
   <text x="390" y="92" font-size="11" fill="#3c4c44">BAA10Y ≥ 2.134% 或 HY−IG ≥ 3.50pp ＋ 预收净流出</text>
   <text x="390" y="120" font-size="11.5" font-weight="700" fill="#23695a">宽松消化（内生盈利追上扩产）：</text>
-  <text x="390" y="140" font-size="11" fill="#3c4c44">CAPEX-OCF-SCISSORS &lt; +0.25 ＋ 高杠杆租户缩利差</text>
+  <text x="390" y="140" font-size="11" fill="#3c4c44">CapEx−OCF 增速差 &lt; 25pp ＋ 高杠杆租户缩利差</text>
 </svg>
 </div>
 <figcaption>先用美元加权和最新季报排掉测量噪音，再以利差与预收净流向作为多空假设的事前证伪门槛。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-d06-text-reconcile">收束周期判断时，还要预先设定使多空假设失效的双向可证伪边界。当信用利差走阔（`BAA10Y >= 2.134%` 或高收益与投资级利差 `HY - IG >= 3.50 个百分点`）且 CAT、ASML、TSM 单季预收账款环比转为净流出时，意味着紧缩波正穿过 L4/L5 兑现；反之，若买方 OCF 扩张把 `B.AI.CAPEX-OCF-SCISSORS` 压回 +0.25 以下且高杠杆租户利差显著收窄，则表明内生盈利赶上了扩产步伐<span data-text-detail>（对账基础数值参考：4 家云厂商基期资本开支合计 6,153.6 亿美元，加上 ORCL 756.6 亿美元与 CRWV 205.7 亿美元后六家买方合计 7,115.8 亿美元；对比 NVDA 与 AVGO 合计 3,920.7 亿美元，买卖双方体量覆盖率为 0.551）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-d06-text-reconcile">收束周期判断时，还要预先设定使多空假设失效的双向可证伪边界。当信用利差走阔（`BAA10Y >= 2.134%` 或高收益与投资级利差 `HY - IG >= 3.50 个百分点`）且 CAT、ASML、TSM 单季预收账款环比转为净流出时，意味着紧缩波正穿过 L4/L5 兑现；反之，若买方经营现金流加速追赶、把资本开支与 OCF 的同比增速剪刀差压回 25 个百分点以内，同时高杠杆算力租户的信用利差显著收窄，则表明内生现金回收重新跟上了扩产步伐<span data-text-detail>（对账基础数值参考：4 家云厂商基期资本开支合计 6,153.6 亿美元，加上 ORCL 756.6 亿美元与 CRWV 205.7 亿美元后六家买方合计 7,115.8 亿美元；对比 NVDA 与 AVGO 合计 3,920.7 亿美元，买卖双方体量覆盖率为 0.551）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 [^fred-z1]: Board of Governors of the Federal Reserve System / FRED，[BOGZ1FU104122005Q：美国非金融企业公司债净发行](https://fred.stlouisfed.org/series/BOGZ1FU104122005Q)，截至 2026-06-30 基数 3,654.56 亿美元；五家跟踪买方净发债合计 2,259.77 亿美元（占比 61.8%）。
 [^amzn-10q]: Amazon.com, Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交，未起租租赁 1,649.2 亿美元、设备采购承诺 1,596.4 亿美元及 TTM 未付 PP&E 变动 +267.8 亿美元（服务器占比取自 FY2025 Form 10-K）。
