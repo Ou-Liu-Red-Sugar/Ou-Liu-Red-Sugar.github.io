@@ -1338,8 +1338,13 @@
       "node": "D",
       "title": "竞争、定价权与替代",
       "goal": "沿客户任务与可替代方案判断企业能否持续留住定价权，区分短期产能紧缺溢价与长期竞争壁垒。",
-      "status": "planned",
-      "url": null
+      "status": "available",
+      "url": "/zh/notebook/competition-pricing-power-substitution/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "沿客户任务、全生命周期总成本（TCO）与买方自研反制界定真实定价权，区分短期缺货暴利与跨周期竞争壁垒。"
+      }
     },
     {
       "id": "NB-D05",
@@ -1372,16 +1377,26 @@
       "node": "D",
       "title": "技术创新与商业化",
       "goal": "判断技术进步经过哪些工程良率、物理基础设施瓶颈与资本回收条件，才能真正转化为企业现金流。",
-      "status": "planned",
-      "url": null
+      "status": "available",
+      "url": "/zh/notebook/tech-innovation-commercialization/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "拆解技术突破从样机参数走向股东自由现金流的四道关卡：客户 TCO 平价、良率与并网物理卡口、硬件折旧时钟及三级证据核验。"
+      }
     },
     {
       "id": "NB-D08",
       "node": "D",
       "title": "业务集合与共享资源",
       "goal": "划分同一家公司内部不同周期阶段的经营业务，核验多业务周期错配与金融子公司隔离边界，为合并与分拆估值定接口。",
-      "status": "planned",
-      "url": null
+      "status": "available",
+      "url": "/zh/notebook/business-portfolios-shared-resources/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "穿透单一股票代码拆解多业务集团内部的周期错位、专属金融子公司独立账本与底层共享资源边界，衔接合并财务报表分析。"
+      }
     },
     {
       "id": "NB-E04",
@@ -1453,16 +1468,26 @@
       "node": "F",
       "title": "业务路径、关键驱动与余量",
       "goal": "告别机械四档涨跌情景模板，从具体业务瓶颈展开未来 1–3 年演化路径、敏感驱动分布、共享产业情景与显式余量。",
-      "status": "planned",
-      "url": null
+      "status": "available",
+      "url": "/zh/notebook/business-paths-drivers-remainder/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "掌握从在手合同与物理瓶颈构建 1–3 年演化路径、校准敏感驱动凸性、保留显式余量及统合跨公司共享行业情景的完整方法。"
+      }
     },
     {
       "id": "NB-F03",
       "node": "F",
       "title": "价值构成、分阶段折现率与倍数反推",
       "goal": "用资产寿命、再投资回报与分阶段折现率推出路径现金流价值，并用具名无风险／信用收益率及隐含倍数做结果核验。",
-      "status": "planned",
-      "url": null
+      "status": "available",
+      "url": "/zh/notebook/value-composition-staged-discount-multiples/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "掌握企业价值三层拆解、基于国债曲线与隐含 ERP 的分阶段折现率、非价格风险系数 λ 校核，以及隐含倍数输出反推检验。"
+      }
     },
     {
       "id": "NB-F04",
@@ -2159,10 +2184,15 @@
       "number": 17,
       "title": "竞争、定价权与替代",
       "note": "沿客户可选方案判断企业能否持续留住定价权，区分短期产能紧缺溢价与长期壁垒。",
-      "status": "planned",
-      "url": null
+      "status": "available",
+      "url": "/zh/notebook/competition-pricing-power-substitution/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "沿客户任务、全生命周期总成本（TCO）与买方自研反制界定真实定价权，区分短期缺货暴利与跨周期竞争壁垒。"
+      }
     },
-    "available_count": 35,
+    "available_count": 40,
     "intro_available_count": 16,
     "navigation": {
       "NB-A01": {
@@ -2800,8 +2830,54 @@
           "number": 17,
           "title": "竞争、定价权与替代",
           "note": "沿客户可选方案判断企业能否持续留住定价权，区分短期产能紧缺溢价与长期壁垒。",
-          "status": "planned",
-          "url": null
+          "status": "available",
+          "url": "/zh/notebook/competition-pricing-power-substitution/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "沿客户任务、全生命周期总成本（TCO）与买方自研反制界定真实定价权，区分短期缺货暴利与跨周期竞争壁垒。"
+          }
+        }
+      },
+      "NB-D04": {
+        "current": {
+          "id": "NB-D04",
+          "number": 17,
+          "title": "竞争、定价权与替代",
+          "note": "沿客户可选方案判断企业能否持续留住定价权，区分短期产能紧缺溢价与长期壁垒。",
+          "status": "available",
+          "url": "/zh/notebook/competition-pricing-power-substitution/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "沿客户任务、全生命周期总成本（TCO）与买方自研反制界定真实定价权，区分短期缺货暴利与跨周期竞争壁垒。"
+          }
+        },
+        "previous": {
+          "id": "NB-D03",
+          "number": 16,
+          "title": "成本结构与经营杠杆",
+          "note": "解释收入变化怎样通过成本和产能形成不同利润结果。",
+          "status": "available",
+          "url": "/zh/notebook/cost-structure-operating-leverage/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "承接客户收费、收入增长与三张财报，拆解变动成本、固定成本、阶梯费用与供给约束如何通过经营杠杆决定营业利润，并配单屏经营杠杆推演器与 TSM、INTC、COST 三家公司切换对照。"
+          }
+        },
+        "next": {
+          "id": "NB-D05",
+          "number": 18,
+          "title": "上下游分工与利润分配",
+          "note": "解释需求、现金流与表外信用风险如何在产业链上下游跨公司三张报表间传递。",
+          "status": "available",
+          "url": "/zh/notebook/value-chain-profit-allocation/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "围绕 2026 年 AI 资本开支五层价值链，拆解利润池分配、客户预付款 1–4 季提前兑现、表外租赁担保与厂商融资回流机制。"
+          }
         }
       },
       "NB-D05": {
@@ -2823,8 +2899,13 @@
           "number": 17,
           "title": "竞争、定价权与替代",
           "note": "沿客户可选方案判断企业能否持续留住定价权，区分短期产能紧缺溢价与长期壁垒。",
-          "status": "planned",
-          "url": null
+          "status": "available",
+          "url": "/zh/notebook/competition-pricing-power-substitution/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "沿客户任务、全生命周期总成本（TCO）与买方自研反制界定真实定价权，区分短期缺货暴利与跨周期竞争壁垒。"
+          }
         },
         "next": {
           "id": "NB-D06",
@@ -2872,8 +2953,95 @@
           "number": 20,
           "title": "技术创新与商业化",
           "note": "判断技术进步经过哪些工程良率、物理瓶颈与资本回收条件，才能改变经营现金流。",
-          "status": "planned",
-          "url": null
+          "status": "available",
+          "url": "/zh/notebook/tech-innovation-commercialization/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "拆解技术突破从样机参数走向股东自由现金流的四道关卡：客户 TCO 平价、良率与并网物理卡口、硬件折旧时钟及三级证据核验。"
+          }
+        }
+      },
+      "NB-D07": {
+        "current": {
+          "id": "NB-D07",
+          "number": 20,
+          "title": "技术创新与商业化",
+          "note": "判断技术进步经过哪些工程良率、物理瓶颈与资本回收条件，才能改变经营现金流。",
+          "status": "available",
+          "url": "/zh/notebook/tech-innovation-commercialization/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "拆解技术突破从样机参数走向股东自由现金流的四道关卡：客户 TCO 平价、良率与并网物理卡口、硬件折旧时钟及三级证据核验。"
+          }
+        },
+        "previous": {
+          "id": "NB-D06",
+          "number": 19,
+          "title": "需求、库存与产能周期",
+          "note": "区分终端使用、短周期 CapEx、表外租赁棘轮与卖方五层时滞，识别现金流先于收入拐头的周期信号。",
+          "status": "available",
+          "url": "/zh/notebook/demand-inventory-capacity-cycles/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "以 2026 年 AI 算力投资链为样本，拆解短周期服务器弹性与 1.34 万亿表外租赁棘轮的冲突、五档买方跑道分层、卖方 0–8 季传导时滞与多业务周期错位。"
+          }
+        },
+        "next": {
+          "id": "NB-D08",
+          "number": 21,
+          "title": "业务集合与共享资源",
+          "note": "拆清同一家公司内部的多业务周期错配、共享成本与金融子公司隔离边界，为 NB-E04 合并定接口。",
+          "status": "available",
+          "url": "/zh/notebook/business-portfolios-shared-resources/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "穿透单一股票代码拆解多业务集团内部的周期错位、专属金融子公司独立账本与底层共享资源边界，衔接合并财务报表分析。"
+          }
+        }
+      },
+      "NB-D08": {
+        "current": {
+          "id": "NB-D08",
+          "number": 21,
+          "title": "业务集合与共享资源",
+          "note": "拆清同一家公司内部的多业务周期错配、共享成本与金融子公司隔离边界，为 NB-E04 合并定接口。",
+          "status": "available",
+          "url": "/zh/notebook/business-portfolios-shared-resources/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "穿透单一股票代码拆解多业务集团内部的周期错位、专属金融子公司独立账本与底层共享资源边界，衔接合并财务报表分析。"
+          }
+        },
+        "previous": {
+          "id": "NB-D07",
+          "number": 20,
+          "title": "技术创新与商业化",
+          "note": "判断技术进步经过哪些工程良率、物理瓶颈与资本回收条件，才能改变经营现金流。",
+          "status": "available",
+          "url": "/zh/notebook/tech-innovation-commercialization/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "拆解技术突破从样机参数走向股东自由现金流的四道关卡：客户 TCO 平价、良率与并网物理卡口、硬件折旧时钟及三级证据核验。"
+          }
+        },
+        "next": {
+          "id": "NB-E04",
+          "number": 22,
+          "title": "分部、共同成本与合并",
+          "note": "利用分部披露把业务判断接回公司整体，处理共同项目与内部交易。",
+          "status": "available",
+          "url": "/zh/notebook/segments-shared-costs-consolidation/",
+          "reading_profile": {
+            "difficulty": "入门",
+            "depth": "详解",
+            "note": "围绕 KO 与 GOOGL 真实 10-K 分部表与合并调节，逐层建立 CODM 分部口径、内部交易抵销、总部共同成本与三档持股并表边界的核算直觉。"
+          }
         }
       },
       "NB-E04": {
@@ -2895,8 +3063,13 @@
           "number": 21,
           "title": "业务集合与共享资源",
           "note": "拆清同一家公司内部的多业务周期错配、共享成本与金融子公司隔离边界，为 NB-E04 合并定接口。",
-          "status": "planned",
-          "url": null
+          "status": "available",
+          "url": "/zh/notebook/business-portfolios-shared-resources/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "穿透单一股票代码拆解多业务集团内部的周期错位、专属金融子公司独立账本与底层共享资源边界，衔接合并财务报表分析。"
+          }
         },
         "next": {
           "id": "NB-E05",
@@ -3067,8 +3240,95 @@
           "number": 27,
           "title": "业务路径、关键驱动与余量",
           "note": "由真实业务瓶颈展开 1–3 年演化路径、敏感驱动分布、共享产业情景与显式余量。",
-          "status": "planned",
-          "url": null
+          "status": "available",
+          "url": "/zh/notebook/business-paths-drivers-remainder/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "掌握从在手合同与物理瓶颈构建 1–3 年演化路径、校准敏感驱动凸性、保留显式余量及统合跨公司共享行业情景的完整方法。"
+          }
+        }
+      },
+      "NB-F02": {
+        "current": {
+          "id": "NB-F02",
+          "number": 27,
+          "title": "业务路径、关键驱动与余量",
+          "note": "由真实业务瓶颈展开 1–3 年演化路径、敏感驱动分布、共享产业情景与显式余量。",
+          "status": "available",
+          "url": "/zh/notebook/business-paths-drivers-remainder/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "掌握从在手合同与物理瓶颈构建 1–3 年演化路径、校准敏感驱动凸性、保留显式余量及统合跨公司共享行业情景的完整方法。"
+          }
+        },
+        "previous": {
+          "id": "NB-A05",
+          "number": 26,
+          "title": "事实、判断与“价格不进权重”",
+          "note": "区分事实、推算与判断，明确现价进入分析的四条受控通道与反身性边界，不用固定情景模板与股价回测。",
+          "status": "available",
+          "url": "/zh/notebook/facts-judgments-price-firewall/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "建立可核对事实、定量推算与机制判断的三层底稿纪律，厘清现价进入估值分析的四条受控通道与反身性边界，并说明多路径加显式余量及事后基本面复核的原理。"
+          }
+        },
+        "next": {
+          "id": "NB-F03",
+          "number": 28,
+          "title": "价值构成、分阶段折现率与倍数反推",
+          "note": "用现金流、再投资回报与分阶段折现率推出价值区间，把倍数留作结果反推校验。",
+          "status": "available",
+          "url": "/zh/notebook/value-composition-staged-discount-multiples/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "掌握企业价值三层拆解、基于国债曲线与隐含 ERP 的分阶段折现率、非价格风险系数 λ 校核，以及隐含倍数输出反推检验。"
+          }
+        }
+      },
+      "NB-F03": {
+        "current": {
+          "id": "NB-F03",
+          "number": 28,
+          "title": "价值构成、分阶段折现率与倍数反推",
+          "note": "用现金流、再投资回报与分阶段折现率推出价值区间，把倍数留作结果反推校验。",
+          "status": "available",
+          "url": "/zh/notebook/value-composition-staged-discount-multiples/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "掌握企业价值三层拆解、基于国债曲线与隐含 ERP 的分阶段折现率、非价格风险系数 λ 校核，以及隐含倍数输出反推检验。"
+          }
+        },
+        "previous": {
+          "id": "NB-F02",
+          "number": 27,
+          "title": "业务路径、关键驱动与余量",
+          "note": "由真实业务瓶颈展开 1–3 年演化路径、敏感驱动分布、共享产业情景与显式余量。",
+          "status": "available",
+          "url": "/zh/notebook/business-paths-drivers-remainder/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "掌握从在手合同与物理瓶颈构建 1–3 年演化路径、校准敏感驱动凸性、保留显式余量及统合跨公司共享行业情景的完整方法。"
+          }
+        },
+        "next": {
+          "id": "NB-F04",
+          "number": 29,
+          "title": "索取权桥接、Minsky 融资姿态与普通股所得",
+          "note": "按全部表内外索取权、双口径 Minsky 姿态与分档融资节点精准桥接到普通股每股所得。",
+          "status": "available",
+          "url": "/zh/notebook/claims-bridge-minsky-posture/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，说明扣 CapEx 后投机或庞氏公司的融资节点与窗口分层约束。"
+          }
         }
       },
       "NB-F04": {
@@ -3090,8 +3350,13 @@
           "number": 28,
           "title": "价值构成、分阶段折现率与倍数反推",
           "note": "用现金流、再投资回报与分阶段折现率推出价值区间，把倍数留作结果反推校验。",
-          "status": "planned",
-          "url": null
+          "status": "available",
+          "url": "/zh/notebook/value-composition-staged-discount-multiples/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "掌握企业价值三层拆解、基于国债曲线与隐含 ERP 的分阶段折现率、非价格风险系数 λ 校核，以及隐含倍数输出反推检验。"
+          }
         },
         "next": {
           "id": "NB-F05",
@@ -3764,8 +4029,13 @@
             "number": 17,
             "title": "竞争、定价权与替代",
             "note": "沿客户可选方案判断企业能否持续留住定价权，区分短期产能紧缺溢价与长期壁垒。",
-            "status": "planned",
-            "url": null
+            "status": "available",
+            "url": "/zh/notebook/competition-pricing-power-substitution/",
+            "reading_profile": {
+              "difficulty": "进阶",
+              "depth": "详解",
+              "note": "沿客户任务、全生命周期总成本（TCO）与买方自研反制界定真实定价权，区分短期缺货暴利与跨周期竞争壁垒。"
+            }
           },
           {
             "id": "NB-D05",
@@ -3798,19 +4068,29 @@
             "number": 20,
             "title": "技术创新与商业化",
             "note": "判断技术进步经过哪些工程良率、物理瓶颈与资本回收条件，才能改变经营现金流。",
-            "status": "planned",
-            "url": null
+            "status": "available",
+            "url": "/zh/notebook/tech-innovation-commercialization/",
+            "reading_profile": {
+              "difficulty": "进阶",
+              "depth": "详解",
+              "note": "拆解技术突破从样机参数走向股东自由现金流的四道关卡：客户 TCO 平价、良率与并网物理卡口、硬件折旧时钟及三级证据核验。"
+            }
           },
           {
             "id": "NB-D08",
             "number": 21,
             "title": "业务集合与共享资源",
             "note": "拆清同一家公司内部的多业务周期错配、共享成本与金融子公司隔离边界，为 NB-E04 合并定接口。",
-            "status": "planned",
-            "url": null
+            "status": "available",
+            "url": "/zh/notebook/business-portfolios-shared-resources/",
+            "reading_profile": {
+              "difficulty": "进阶",
+              "depth": "详解",
+              "note": "穿透单一股票代码拆解多业务集团内部的周期错位、专属金融子公司独立账本与底层共享资源边界，衔接合并财务报表分析。"
+            }
           }
         ],
-        "available_count": 3,
+        "available_count": 6,
         "total": 6
       },
       {
@@ -3911,16 +4191,26 @@
             "number": 27,
             "title": "业务路径、关键驱动与余量",
             "note": "由真实业务瓶颈展开 1–3 年演化路径、敏感驱动分布、共享产业情景与显式余量。",
-            "status": "planned",
-            "url": null
+            "status": "available",
+            "url": "/zh/notebook/business-paths-drivers-remainder/",
+            "reading_profile": {
+              "difficulty": "进阶",
+              "depth": "详解",
+              "note": "掌握从在手合同与物理瓶颈构建 1–3 年演化路径、校准敏感驱动凸性、保留显式余量及统合跨公司共享行业情景的完整方法。"
+            }
           },
           {
             "id": "NB-F03",
             "number": 28,
             "title": "价值构成、分阶段折现率与倍数反推",
             "note": "用现金流、再投资回报与分阶段折现率推出价值区间，把倍数留作结果反推校验。",
-            "status": "planned",
-            "url": null
+            "status": "available",
+            "url": "/zh/notebook/value-composition-staged-discount-multiples/",
+            "reading_profile": {
+              "difficulty": "进阶",
+              "depth": "详解",
+              "note": "掌握企业价值三层拆解、基于国债曲线与隐含 ERP 的分阶段折现率、非价格风险系数 λ 校核，以及隐含倍数输出反推检验。"
+            }
           },
           {
             "id": "NB-F04",
@@ -3957,7 +4247,7 @@
             }
           }
         ],
-        "available_count": 3,
+        "available_count": 5,
         "total": 6
       },
       {

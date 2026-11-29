@@ -236,7 +236,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 传统卖方报告习惯先摆好乐观、基准、悲观、极端（Bull / Base / Bear / Tail）四个固定抽屉，再往里填增速并配上一组“基准 50%、乐观与悲观各 20%”的对称权重。这套模板有三处硬伤：第一，企业的真实商业分叉往往卡在具体瓶颈上——比如大客户续约、良率爬坡或监管审批，硬塞进对称抽屉会抹掉因果链条；第二，把所有极端情形扫进一个 5% 的尾部抽屉，容易让人产生“未知风险已经算清楚了”的错觉；第三，一旦某条路径被命名为“基准情景”，分析者很容易不自觉地往当前股价和市场共识上凑数字。
 
-更贴合经营现实的做法，是从[《业务路径、关键驱动与余量》](/zh/notebook/#topic-F)出发，顺着具体业务瓶颈推演未来 1–3 年的几条演化路径，同时单列一项显式**余量** \(r\)，满足 \(\sum w_i + r = 1\)。路径权重度量当前冻结证据对不同经营世界线的支持分配，余量则坦率标明“哪些世界尚未被任何路径完整刻画”，不拿虚构的全知比例自欺欺人。
+更贴合经营现实的做法，是从[《业务路径、关键驱动与余量》](/zh/notebook/business-paths-drivers-remainder/)出发，顺着具体业务瓶颈推演未来 1–3 年的几条演化路径，同时单列一项显式**余量** \(r\)，满足 \(\sum w_i + r = 1\)。路径权重度量当前冻结证据对不同经营世界线的支持分配，余量则坦率标明“哪些世界尚未被任何路径完整刻画”，不拿虚构的全知比例自欺欺人。
 
 <figure class="flow-figure" id="nb-a05-verify-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">不做历史回测，按事后基本面价值验证研究质量</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="nobacktest" aria-pressed="true">为何不做历史回测</button><button type="button" data-ff-view-choice="expost" aria-pressed="false">事后基本面验证闭环</button></div></div>
@@ -374,5 +374,6 @@ This is reference material for the learner's current request. Use the supplied e
 - [亏损、波动与持有能力](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)
 - [盈利质量与可比口径](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)
 - [投资组合：分散、多资产与风险制衡](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/)
+- [业务路径、关键驱动与余量](https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/)
 - [索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)
 - [对手盘分析、四分法拆解与前向更新](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)

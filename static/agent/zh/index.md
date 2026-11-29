@@ -1,8 +1,11 @@
 # Agent notebook
 
 - [符号与单位](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [业务路径、关键驱动与余量](https://ou-liu-red-sugar.github.io/agent/zh/business-paths-drivers-remainder.md)
+- [业务集合与共享资源](https://ou-liu-red-sugar.github.io/agent/zh/business-portfolios-shared-resources.md)
 - [资本配置、激励与每股结果](https://ou-liu-red-sugar.github.io/agent/zh/capital-allocation-incentives-per-share.md)
 - [索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-red-sugar.github.io/agent/zh/claims-bridge-minsky-posture.md)
+- [竞争、定价权与替代](https://ou-liu-red-sugar.github.io/agent/zh/competition-pricing-power-substitution.md)
 - [复利、通胀与机会成本](https://ou-liu-red-sugar.github.io/agent/zh/compounding-inflation-opportunity-cost.md)
 - [成本结构与经营杠杆](https://ou-liu-red-sugar.github.io/agent/zh/cost-structure-operating-leverage.md)
 - [对手盘分析、四分法拆解与前向更新](https://ou-liu-red-sugar.github.io/agent/zh/counterparty-analysis-firewall.md)
@@ -34,5 +37,7 @@
 - [股东回报：分红、回购与增发](https://ou-liu-red-sugar.github.io/agent/zh/shareholder-returns-buybacks-issuance.md)
 - [股票的类型、发行与交易形式](https://ou-liu-red-sugar.github.io/agent/zh/stock-types-issuance-trading.md)
 - [股票、公司与股价](https://ou-liu-red-sugar.github.io/agent/zh/stocks-company-price.md)
+- [技术创新与商业化](https://ou-liu-red-sugar.github.io/agent/zh/tech-innovation-commercialization.md)
 - [三张财报与经营活动](https://ou-liu-red-sugar.github.io/agent/zh/three-financial-statements.md)
 - [上下游分工与利润分配](https://ou-liu-red-sugar.github.io/agent/zh/value-chain-profit-allocation.md)
+- [价值构成、分阶段折现率与倍数反推](https://ou-liu-red-sugar.github.io/agent/zh/value-composition-staged-discount-multiples.md)

@@ -6,8 +6,11 @@
 
 ## 正文 Markdown / Full-text Markdown
 
+- [业务路径、关键驱动与余量](https://ou-liu-red-sugar.github.io/llms/zh/notebook/business-paths-drivers-remainder.md): 告别好、中、差对称情景抽屉，从在手合同、产能交期与管理层兑现记录出发，顺着具体商业瓶颈展开未来 1–3 年演化路径与显式余量；区分敏感驱动的点估计与偏斜分布均值，防范将纯下行余量归一化抹平，并建立同周期企业的共享情景条件权重与市场共识覆盖检验。
+- [业务集合与共享资源](https://ou-liu-red-sugar.github.io/llms/zh/notebook/business-portfolios-shared-resources.md): 把单一股票代码还原为多条周期方向各异的业务集合：以 CAT 与 CMI 实证拆解高景气数据中心动力与传统建筑重卡周期的内部对冲，建立制造主业与金融子公司的独立核算防火墙，并界定共享研发与渠道资源交回合并报表的接口。
 - [资本配置、激励与每股结果](https://ou-liu-red-sugar.github.io/llms/zh/notebook/capital-allocation-incentives-per-share.md): 厘清 ROE、DuPont 三因子、ROIC（含与不含商誉）与 ROIIC 的公式边界、适用场景与失真陷阱；以 MSFT、KO、HD、MCD 与 AAPL 的 SEC 年报实证剥离杠杆幻觉，再拆解五条资金出路、回购价格纪律、管理层激励与 SBC 净股数影响，并附单屏五年资本配置推演器。
 - [索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-red-sugar.github.io/llms/zh/notebook/claims-bridge-minsky-posture.md): 建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，界定重算边界与禁止重复扣减准则，并说明扣 CapEx 后处于投机或庞氏姿态的公司如何在每条路径显式配置融资节点与窗口分层。
+- [竞争、定价权与替代](https://ou-liu-red-sugar.github.io/llms/zh/notebook/competition-pricing-power-substitution.md): 从客户待完成的任务与全生命周期成本（TCO）出发，界定切换成本、装机后市场锁定与大客户自研替代的议价边界，区分产能紧缺期的阶段性提价与可跨周期维持的长期定价权，并给出四类可核验的非价格竞争证据。
 - [复利、通胀与机会成本](https://ou-liu-red-sugar.github.io/llms/zh/notebook/compounding-inflation-opportunity-cost.md): 从 10,000 美元十年间持有 VOO 的名义金额与购买力出发，用复利、指数与对数、年化和物价换算理解持有回报，再与同期短债比较机会成本，并引入 Sharpe。
 - [成本结构与经营杠杆](https://ou-liu-red-sugar.github.io/llms/zh/notebook/cost-structure-operating-leverage.md): 把收入到营业利润的转化拆成变动成本、边际贡献、固定成本与阶梯费用；以单屏经营杠杆推演器与 TSM、INTC、COST 三家最新 SEC 财报实证，对照正向产能摊薄、反向开工不足、高变动稳态，以及提价、扩量与供给端成本通胀对利润的不对称冲击。
 - [对手盘分析、四分法拆解与前向更新](https://ou-liu-red-sugar.github.io/llms/zh/notebook/counterparty-analysis-firewall.md): 从内部自洽挑刺走向交易对手盘视角：站在当前市价反向交易一侧构建纯非价格钢人论证，按四步序贯瀑布拆解现价与内在价值的差额，结合原件复核、融资反身性校验与前向路径更新，在 AMZN 与 CAT 财报案例中守住“拆解价差而不迎合股价改权重”的底线。
@@ -39,8 +42,10 @@
 - [股东回报：分红、回购与增发](https://ou-liu-red-sugar.github.io/llms/zh/notebook/shareholder-returns-buybacks-issuance.md): 从 100 股 AAPL 的一个季度出发，比较分红与回购怎样把同样的现金交给股东，再看增发、稀释和成交价格怎样改变继续持有者的每股价值。
 - [股票的类型、发行与交易形式](https://ou-liu-red-sugar.github.io/llms/zh/notebook/stock-types-issuance-trading.md): 从同样一股 RDDT 的钱流向谁说起，理解股份类别与权利、新股与旧股、员工股份的归属与解禁，再看 ADR 怎样对应境外原股。
 - [股票、公司与股价](https://ou-liu-red-sugar.github.io/llms/zh/notebook/stocks-company-price.md): 从一笔 100 股 AAPL 的持仓出发，理解股权份额、分红、股价与市值，再看拆股、分拆和存托凭证怎样改变持有的形式。
+- [技术创新与商业化](https://ou-liu-red-sugar.github.io/llms/zh/notebook/tech-innovation-commercialization.md): 拆解实验室技术突破到股东自由现金流之间的四道现实关卡：客户单位经济（TCO）平价、晶圆良率与电网许可等物理瓶颈、短寿命硬件折旧时钟下的资金低谷，以及多技术路线并行期的一手商业化证据分级。
 - [三张财报与经营活动](https://ou-liu-red-sugar.github.io/llms/zh/notebook/three-financial-statements.md): 区分时点快照与期间录像，借一家简化制造厂的六笔交易联动看懂利润表、资产负债表与现金流量表怎样同步改写；再以 Microsoft（MSFT）FY26 与 Coca-Cola（KO）FY25 真实财报拆解“利润不等于现金”的两种方向，并厘清财年、自然年与报告时滞。
 - [上下游分工与利润分配](https://ou-liu-red-sugar.github.io/llms/zh/notebook/value-chain-profit-allocation.md): 以 2026 年 AI 资本开支链条为例，拆解产业五层卡位如何分配利润池、客户预付款如何提前 1–4 季转移经营现金流，以及表外担保与厂商融资如何把下游庞氏融资风险逆向回流到上游资产负债表。
+- [价值构成、分阶段折现率与倍数反推](https://ou-liu-red-sugar.github.io/llms/zh/notebook/value-composition-staged-discount-multiples.md): 拆穿直接套用历史或同业估值倍数的利率与资本密集度幻觉；将路径企业价值分解为存量资产寿命期现金流、竞争优势期再投资超额价值与稳态终值边界，用近期国债曲线衔接稳态利率、S&P 500 隐含风险溢价与非价格相对风险系数 λ 构建分阶段折现率，并把隐含 P/E 与 EV/NOPAT 严格留作输出核验。
 - [符号与单位](https://ou-liu-red-sugar.github.io/llms/zh/notebook/notation.md): 共用符号与单位 / Shared notation and units
 - [Notation and units](https://ou-liu-red-sugar.github.io/llms/en/notebook/notation.md): 共用符号与单位 / Shared notation and units
 
