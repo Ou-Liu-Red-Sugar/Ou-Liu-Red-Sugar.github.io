@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{ $zh := eq .Lang "zh" }}
+<section class="search-page-shell" id="search-page-studio" data-search-page aria-labelledby="search-page-title">
+  <header class="search-page-head">
+    <p class="kicker">{{ if $zh }}SEARCH · 全站模糊检索与知识关联{{ else }}SEARCH · FUZZY INDEX & RELATIONS{{ end }}</p>
+    <h1 id="search-page-title">{{ if $zh }}搜索笔记、讲义与知识图谱{{ else }}Search notes, lectures & graph{{ end }}</h1>
+    <p class="search-page-lead">{{ if $zh }}支持中文模糊子序列、拼音首字母、英文代码与拼写容错，并在右侧实时展开本篇小节与上下游知识关联。{{ else }}Fuzzy matching across investment notes, mathematics lectures, Blog posts, and topic graph relations.{{ end }}</p>
+  </header>
+
+  <div class="search-studio-card">
+    <div class="search-bar">
+      <label class="search-input-wrap" for="page-search-query">
+        <svg aria-hidden="true"><use href="/notebook/brand/icons.svg#search"></use></svg>
+        <input id="page-search-query" type="text" inputmode="search" enterkeyhint="search" autofocus autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="page-search-results" aria-label="{{ if $zh }}搜索全站内容{{ else }}Search site content{{ end }}" data-search-input placeholder="{{ if $zh }}输入关键词、股票代码、拼音首字母或概念（如：现金流 / FCF / AMZN / 随机过程）…{{ else }}Type a concept, ticker, or topic (e.g., valuation, FCF, stochastic)…{{ end }}">
+        <button type="button" class="search-clear-btn" data-search-clear hidden aria-label="{{ if $zh }}清空输入{{ else }}Clear query{{ end }}">×</button>
+      </label>
+      <select id="page-search-lang" class="search-lang-select" data-search-lang aria-label="{{ if $zh }}搜索语言{{ else }}Search language{{ end }}">
+        <option value="zh" {{ if $zh }}selected{{ end }}>中文</option>
+        <option value="en" {{ if not $zh }}selected{{ end }}>EN</option>
+        <option value="all">{{ if $zh }}双语{{ else }}All{{ end }}</option>
+      </select>
+    </div>
+
+    <div class="search-filter-row">
+      <div class="search-type-filters" role="group" aria-label="{{ if $zh }}内容分类{{ else }}Content type{{ end }}">
+        <button type="button" data-search-kind="all" aria-pressed="true">{{ if $zh }}全部{{ else }}All{{ end }}</button>
+        <button type="button" data-search-kind="notebook" aria-pressed="false">{{ if $zh }}投资笔记{{ else }}Notes{{ end }}</button>
+        <button type="button" data-search-kind="topic" aria-pressed="false">{{ if $zh }}知识节点{{ else }}Topics{{ end }}</button>
+        <button type="button" data-search-kind="lecture" aria-pressed="false">{{ if $zh }}数学讲义{{ else }}Math{{ end }}</button>
+        <button type="button" data-search-kind="blog" aria-pressed="false">Blog</button>
+        <button type="button" data-search-kind="planned" aria-pressed="false">{{ if $zh }}规划大纲{{ else }}Planned{{ end }}</button>
+      </div>
+      <p class="search-status-text" data-search-status role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="search-panes is-page">
+      <div id="page-search-results" class="search-results-pane" role="listbox" aria-label="{{ if $zh }}搜索结果列表{{ else }}Search results{{ end }}" data-search-results></div>
+      <aside class="search-inspector-pane" aria-label="{{ if $zh }}关联预览与小节导航{{ else }}Preview and graph relations{{ end }}" data-search-inspector></aside>
+    </div>
+  </div>
+</section>
+{{ end }}

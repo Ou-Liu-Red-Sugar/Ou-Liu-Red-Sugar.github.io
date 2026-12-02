@@ -1,27 +1,41 @@
 {{ $zh := eq .Lang "zh" }}
-<dialog id="search-dialog" class="reader-dialog" aria-labelledby="search-title">
-  <div class="dialog-top">
-    <div><span class="dialog-kicker">{{ if $zh }}全站搜索{{ else }}SEARCH{{ end }}</span><h2 id="search-title">{{ if $zh }}搜索笔记、讲义与 Blog{{ else }}Search notes & Blog{{ end }}</h2></div>
+<dialog id="search-dialog" class="reader-dialog search-studio-dialog" closedby="any" aria-labelledby="search-title">
+  <h2 id="search-title" class="sr-only">{{ if $zh }}全站搜索与知识关联{{ else }}Site search and knowledge relations{{ end }}</h2>
+  <div class="search-bar">
+    <label class="search-input-wrap" for="search-query">
+      <svg aria-hidden="true"><use href="/notebook/brand/icons.svg#search"></use></svg>
+      <input id="search-query" type="text" inputmode="search" enterkeyhint="search" autofocus autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="search-results" aria-label="{{ if $zh }}搜索笔记、概念、股票代码、讲义与 Blog{{ else }}Search notes, concepts, tickers, lectures and Blog{{ end }}" aria-describedby="search-keyboard-hint" data-search-input placeholder="{{ if $zh }}搜索概念、代码、财报指标、数学讲义（支持模糊与中英互搜）…{{ else }}Search concepts, tickers, lectures, Blog (fuzzy & bilingual)…{{ end }}">
+      <button type="button" class="search-clear-btn" data-search-clear hidden aria-label="{{ if $zh }}清空输入{{ else }}Clear query{{ end }}">×</button>
+    </label>
+    <select id="search-lang" class="search-lang-select" data-search-lang aria-label="{{ if $zh }}搜索语言{{ else }}Search language{{ end }}">
+      <option value="zh" {{ if $zh }}selected{{ end }}>中文</option>
+      <option value="en" {{ if not $zh }}selected{{ end }}>EN</option>
+      <option value="all">{{ if $zh }}双语{{ else }}All{{ end }}</option>
+    </select>
     <button class="dialog-close" type="button" data-close-dialog aria-label="{{ if $zh }}关闭搜索{{ else }}Close search{{ end }}"><svg aria-hidden="true"><use href="/notebook/brand/icons.svg#close"></use></svg></button>
   </div>
-  <div class="search-fields">
-    <label class="search-input-wrap"><svg aria-hidden="true"><use href="/notebook/brand/icons.svg#search"></use></svg><input id="search-query" type="search" autocomplete="off" spellcheck="false" placeholder="{{ if $zh }}主题、公司、讲义、文章…{{ else }}Topic, company, lecture, or article…{{ end }}" aria-label="{{ if $zh }}搜索笔记、讲义和 Blog{{ else }}Search notes, lectures and Blog{{ end }}" aria-controls="search-results" aria-describedby="search-keyboard-hint"></label>
-    <select id="search-lang" aria-label="{{ if $zh }}搜索语言{{ else }}Search language{{ end }}"><option value="zh" {{ if $zh }}selected{{ end }}>中文</option><option value="en" {{ if not $zh }}selected{{ end }}>English</option><option value="all">{{ if $zh }}全部语言{{ else }}All languages{{ end }}</option></select>
-  </div>
   <div class="search-filter-row">
-    <div class="search-type-filters" role="group" aria-label="{{ if $zh }}内容类型{{ else }}Content type{{ end }}">
+    <div class="search-type-filters" role="group" aria-label="{{ if $zh }}内容分类{{ else }}Content type{{ end }}">
       <button type="button" data-search-kind="all" aria-pressed="true">{{ if $zh }}全部{{ else }}All{{ end }}</button>
-      <button type="button" data-search-kind="notebook" aria-pressed="false">{{ if $zh }}投资笔记{{ else }}Investment notes{{ end }}</button>
-      <button type="button" data-search-kind="lecture" aria-pressed="false">{{ if $zh }}笔记与讲义{{ else }}Notes & lectures{{ end }}</button>
+      <button type="button" data-search-kind="notebook" aria-pressed="false">{{ if $zh }}投资笔记{{ else }}Notes{{ end }}</button>
+      <button type="button" data-search-kind="topic" aria-pressed="false">{{ if $zh }}知识节点{{ else }}Topics{{ end }}</button>
+      <button type="button" data-search-kind="lecture" aria-pressed="false">{{ if $zh }}数学讲义{{ else }}Math{{ end }}</button>
       <button type="button" data-search-kind="blog" aria-pressed="false">Blog</button>
+      <button type="button" data-search-kind="planned" aria-pressed="false">{{ if $zh }}规划大纲{{ else }}Planned{{ end }}</button>
     </div>
-    <p id="search-status" role="status" aria-live="polite"></p>
+    <p id="search-status" data-search-status role="status" aria-live="polite"></p>
   </div>
-  <nav id="search-results" aria-label="{{ if $zh }}搜索结果{{ else }}Search results{{ end }}"></nav>
-  <div class="search-footer"><span id="search-keyboard-hint"><kbd>↑</kbd><kbd>↓</kbd> {{ if $zh }}选择{{ else }}choose{{ end }} <kbd>↵</kbd> {{ if $zh }}打开{{ else }}open{{ end }}</span><span><kbd>esc</kbd> {{ if $zh }}关闭{{ else }}close{{ end }}</span></div>
+  <div class="search-panes">
+    <div id="search-results" class="search-results-pane" role="listbox" aria-label="{{ if $zh }}搜索结果列表{{ else }}Search results{{ end }}" data-search-results></div>
+    <aside id="search-inspector" class="search-inspector-pane" aria-label="{{ if $zh }}关联预览与小节导航{{ else }}Preview and graph relations{{ end }}" data-search-inspector></aside>
+  </div>
+  <div class="search-footer">
+    <span id="search-keyboard-hint"><kbd>↑</kbd><kbd>↓</kbd> {{ if $zh }}切换与预览{{ else }}navigate{{ end }} <kbd>↵</kbd> {{ if $zh }}打开{{ else }}open{{ end }} <kbd>Esc</kbd> {{ if $zh }}关闭{{ else }}close{{ end }}</span>
+    <a class="search-fullpage-link" href="/{{ .Lang }}/search/" data-search-fullpage>{{ if $zh }}独立搜索页 ↗{{ else }}Full search page ↗{{ end }}</a>
+  </div>
 </dialog>
 
-<dialog id="teach-dialog" class="reader-dialog" aria-labelledby="teach-title">
+<dialog id="teach-dialog" class="reader-dialog" closedby="any" aria-labelledby="teach-title">
   <div class="dialog-top">
     <div><span class="dialog-kicker">{{ if $zh }}开始学习{{ else }}START LEARNING{{ end }}</span><h2 id="teach-title">{{ if $zh }}教学 Prompt{{ else }}Teaching prompt{{ end }}</h2></div>
     <button class="dialog-close" type="button" data-close-dialog aria-label="{{ if $zh }}关闭教学材料{{ else }}Close teaching material{{ end }}"><svg aria-hidden="true"><use href="/notebook/brand/icons.svg#close"></use></svg></button>
@@ -30,7 +44,7 @@
   <p id="teach-preview-note" hidden>{{ if $zh }}本地改动发布后，Chat 才能从公开链接读取；当前可粘贴所需正文段落。{{ else }}Chat can read local changes from public links after publication; for now, paste the passage you need.{{ end }}</p>
   <div class="teach-material-label"><label for="teach-copy-text">{{ if $zh }}开课指令与网页入口{{ else }}Learning request and web links{{ end }}</label><a id="teach-reference-link" href="#">{{ if $zh }}完整 Agent 参考材料{{ else }}Complete Agent reference material{{ end }}</a></div>
   <textarea id="teach-copy-text" readonly aria-label="{{ if $zh }}简短开课指令{{ else }}Short learning request{{ end }}"></textarea>
-  <div class="teach-footer"><a class="teach-guide-button" href="/zh/notebook/teaching-guide/" target="_blank" rel="noopener">{{ if $zh }}Agent 教学指南{{ else }}Teaching guide (Chinese){{ end }} <span aria-hidden="true">↗</span></a><p id="copy-status" role="status" aria-live="polite"></p><button class="primary-button" type="button" id="copy-teaching">{{ if $zh }}复制开课指令{{ else }}Copy learning request{{ end }} <span aria-hidden="true">↗</span></button></div>
+  <div class="teach-footer"><a class="teach-guide-button" href="/zh/notebook/teaching-guide/" target="_blank" rel="noopener">{{ if $zh }}Agent 教学指南{{ else }}Teaching guide (Chinese){{ end }} <span aria-hidden="true">↗</span></a><p id="copy-status" role="status" aria-live="polite"></p><button class="primary-button" type="button" id="copy-teaching" autofocus>{{ if $zh }}复制开课指令{{ else }}Copy learning request{{ end }} <span aria-hidden="true">↗</span></button></div>
 </dialog>
 
 <div id="reference-backdrop" aria-hidden="true" hidden></div>

@@ -12,7 +12,7 @@ function setup(config) {
   const zh = config.lang === 'zh';
   const t = (a, b) => zh ? a : b;
   const origin = 'https://giscus.app';
-  let selected, returnFocus, script, loaded = false;
+  let selected, script, loaded = false;
 
   // The logical node and explicit source anchor survive title and URL changes.
   // Language variants have independent conversations because their text differs.
@@ -88,9 +88,8 @@ function setup(config) {
     container.append(script);
   }
 
-  function open(section, trigger) {
+  function open(section) {
     selected = thread(section);
-    if (!dialog.open) returnFocus = trigger;
     title.textContent = selected.title;
     scope.textContent = selected.section ? t('章说 · 就这一节讨论', 'Discuss this section') : t('本篇讨论', 'Entry discussion');
     context.textContent = selected.section ? config.title : t('提出疑问、补充资料，或分享你的推演。', 'Ask a question, contribute a source, or share your reasoning.');
@@ -102,10 +101,20 @@ function setup(config) {
     loadThread();
   }
 
-  document.querySelectorAll('[data-discuss-entry]').forEach(button => button.addEventListener('click', () => open(null, button)));
+  document.querySelectorAll('[data-discuss-entry]').forEach(button => button.addEventListener('click', () => open(null)));
   dialog.querySelector('[data-close-discussion]').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => returnFocus?.focus({preventScroll: true}));
-  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const isOutside = event => {
+      const r = dialog.getBoundingClientRect();
+      return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', event => { pressedOutside = isOutside(event); });
+    dialog.addEventListener('pointerup', event => {
+      if (pressedOutside && isOutside(event)) dialog.close();
+      pressedOutside = false;
+    });
+  }
   dialog.querySelector('[data-copy-discussion-link]').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(selected.url);
@@ -140,7 +149,7 @@ function setup(config) {
     button.setAttribute('aria-label', t('讨论这一节：', 'Discuss this section: ') + section.title);
     button.setAttribute('aria-haspopup', 'dialog');
     button.dataset.discussionAnchor = anchor.id;
-    button.addEventListener('click', () => open(section, button));
+    button.addEventListener('click', () => open(section));
     block.append(button);
   }
 

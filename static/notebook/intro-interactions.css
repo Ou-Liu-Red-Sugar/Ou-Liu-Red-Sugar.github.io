@@ -15,7 +15,7 @@
   padding: 18px 18px 16px;
   border: 1px solid var(--ao-rule);
   border-radius: 10px;
-  background: #fbfbf6;
+  background: #f8f9fb;
   font-family: var(--sans, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft Yahei", "Noto Sans SC", sans-serif);
   color: var(--ao-text);
   line-height: 1.6;
@@ -314,7 +314,7 @@
   padding: 18px 18px 14px;
   border: 1px solid var(--bc-rule);
   border-radius: 10px;
-  background: #fbfbf6;
+  background: #f8f9fb;
   container-type: inline-size;
   font-family: var(--sans, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft Yahei", "Noto Sans SC", sans-serif);
 }

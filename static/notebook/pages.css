@@ -30,7 +30,7 @@
 .lecture.tone-2 .lecture-cover { background:#283330; }
 .lecture.tone-3 .lecture-cover { background:#86672d; }
 .lecture-meta { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin:0 0 8px; font-size:13px; color:var(--muted); }
-.lecture-meta>span+span::before { content:"·"; margin-right:12px; color:var(--muted-2); }
+.lecture-meta>span+span::before { content:"·"; content:"·" / ""; margin-right:12px; color:var(--muted-2); }
 .lecture-badge { padding:1px 9px; border-radius:999px; background:var(--seal-soft); color:var(--seal-deep); font-size:12px; font-weight:500; }
 .lecture-meta>.lecture-badge::before { content:none; }
 .lecture h3 { margin:0; font:600 24px/1.4 var(--serif); letter-spacing:.02em; }

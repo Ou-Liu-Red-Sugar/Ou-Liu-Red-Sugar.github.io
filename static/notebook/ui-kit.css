@@ -1,5 +1,5 @@
 /* Shared interaction kit: one look for buttons, segmented choices, menus and inline detail toggles. */
-:root{--nb-accent:var(--accent);--nb-accent-ink:#fff;--nb-accent-hover:var(--accent-deep);--nb-soft:var(--accent-soft);--nb-line:var(--rule);--nb-line-strong:var(--rule-strong);--nb-card:var(--surface);--nb-panel:#faf7f1;--nb-text:var(--ink);--nb-muted:var(--muted);--nb-shadow:0 10px 28px rgba(26,32,28,.11);--nb-radius:6px}
+:root{--nb-accent:var(--accent);--nb-accent-ink:#fff;--nb-accent-hover:var(--accent-deep);--nb-soft:var(--accent-soft);--nb-line:var(--rule);--nb-line-strong:var(--rule-strong);--nb-card:var(--surface);--nb-panel:#f3f5f7;--nb-text:var(--ink);--nb-muted:var(--muted);--nb-shadow:0 10px 28px rgba(17,22,24,.09);--nb-radius:6px}
 html[data-theme=dark]{--nb-accent:#90c7a8;--nb-accent-ink:#16201b;--nb-accent-hover:#a8d6bb;--nb-soft:#314d3c;--nb-line:#42564a;--nb-line-strong:#55695c;--nb-card:#26302b;--nb-panel:#202925;--nb-text:#e0e9df;--nb-muted:#adbbb1;--nb-shadow:0 10px 28px rgba(0,0,0,.35)}
 
 /* Focus is always visible for keyboard users. */
@@ -42,8 +42,8 @@ html[data-theme=dark]{--nb-accent:#90c7a8;--nb-accent-ink:#16201b;--nb-accent-ho
 
 /* Inline detail toggle */
 .notebook-app .entry-article button.text-version-toggle{display:inline-flex;align-items:center;gap:3px;margin:0 0 0 6px;padding:0 8px;border:1px solid var(--nb-line);border-radius:999px;background:var(--nb-card);color:var(--nb-accent);font:500 12px/1.7 Inter,system-ui,"Microsoft YaHei",sans-serif;vertical-align:1px;cursor:pointer;text-decoration:none}
-.notebook-app .entry-article button.text-version-toggle::before{content:"+";font-weight:600;font-size:13px;line-height:1}
-.notebook-app .entry-article button.text-version-toggle[aria-expanded=true]::before{content:"\2212"}
+.notebook-app .entry-article button.text-version-toggle::before{content:"+";content:"+" / "";font-weight:600;font-size:13px;line-height:1}
+.notebook-app .entry-article button.text-version-toggle[aria-expanded=true]::before{content:"\2212";content:"\2212" / ""}
 .notebook-app .entry-article button.text-version-toggle:hover{background:var(--nb-soft);border-color:var(--nb-line-strong)}
 
 /* Industry branch switcher */
@@ -272,9 +272,9 @@ html[data-theme=dark]{--nb-blue-soft:#2c3c47;--nb-warm-soft:#4b392b;--nb-later:#
   .notebook-app .entry-mobile-toc{margin:0 0 40px;padding:0 16px;border:1px solid var(--nb-line);border-radius:12px;background:var(--nb-card)}
   .notebook-app .entry-mobile-toc>summary{display:flex;align-items:center;justify-content:space-between;padding:12px 0;list-style:none;color:var(--nb-text);font-size:13px;font-weight:500}
   .notebook-app .entry-mobile-toc>summary::-webkit-details-marker{display:none}
-  .notebook-app .entry-mobile-toc>summary::after{content:"+";color:var(--nb-accent);font-size:18px;font-weight:400;line-height:1}
+  .notebook-app .entry-mobile-toc>summary::after{content:"+";content:"+" / "";color:var(--nb-accent);font-size:18px;font-weight:400;line-height:1}
   .notebook-app .entry-mobile-toc[open]>summary{border-bottom:1px solid var(--nb-line)}
-  .notebook-app .entry-mobile-toc[open]>summary::after{content:"\2212"}
+  .notebook-app .entry-mobile-toc[open]>summary::after{content:"\2212";content:"\2212" / ""}
   .notebook-app .entry-mobile-toc>div{padding:8px 0 12px}
 }
 /* Narrow layouts: back link and the notebook contents share one row. */
@@ -291,8 +291,12 @@ html[data-theme=dark]{--nb-blue-soft:#2c3c47;--nb-warm-soft:#4b392b;--nb-later:#
   .notebook-app .sequence-neighbour+.sequence-neighbour{margin-top:0;padding-top:16px;border-top:1px solid var(--nb-line)}
 }
 @media (prefers-reduced-motion:reduce){
-  .notebook-app .sequence-neighbour{transition:none}
   .notebook-app .sequence-neighbour:has(>a):hover{transform:none}
+}
+@media (forced-colors:active){
+  .notebook-app .entry-detail-switch::before{border:1.5px solid CanvasText;background:Canvas}
+  .notebook-app .entry-detail-switch[aria-pressed=true]::before{background:Highlight;border-color:Highlight;forced-color-adjust:none}
+  .notebook-app .reading-branch-controls button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}
 }
 
 @media (max-width:760px){

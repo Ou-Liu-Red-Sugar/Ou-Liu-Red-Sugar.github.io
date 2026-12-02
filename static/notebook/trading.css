@@ -1,11 +1,11 @@
 .trade-figure {
-  --trade-bg: #fbfbf6;
-  --trade-card: #fdfdfa;
-  --trade-panel: #f1f4ec;
-  --trade-text: #22392f;
-  --trade-body: #3c4c44;
-  --trade-muted: #7a8780;
-  --trade-line: #e2e7df;
+  --trade-bg: #f8f9fb;
+  --trade-card: #ffffff;
+  --trade-panel: #f1f4f7;
+  --trade-text: #111618;
+  --trade-body: #2c3539;
+  --trade-muted: #5b666d;
+  --trade-line: #dde3e8;
   --trade-btn-line: #c3cfbf;
   --trade-buy: #23695a;
   --trade-sell: #a55035;

@@ -8,7 +8,10 @@
   const tabs = [...root.querySelectorAll('[role="tab"][data-nb-tab]')];
   const panels = [...root.querySelectorAll('[role="tabpanel"][data-nb-panel]')];
 
-  function activateTab(name, moveFocus) {
+  const tablist = root.querySelector(".nb-tablist");
+  const scrollBehavior = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+
+  function activateTab(name, moveFocus, revealTab = false) {
     let activeTab = null;
     for (const tab of tabs) {
       const selected = tab.dataset.nbTab === name;
@@ -24,6 +27,9 @@
         panel.setAttribute("hidden", "until-found");
       }
     }
+    if (revealTab && activeTab && tablist && tablist.scrollWidth > tablist.clientWidth + 2) {
+      activeTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
     if (moveFocus && activeTab) {
       activeTab.focus({ preventScroll: true });
     }
@@ -35,7 +41,7 @@
   }
 
   tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => activateTab(tab.dataset.nbTab, false));
+    tab.addEventListener("click", () => activateTab(tab.dataset.nbTab, false, true));
     tab.addEventListener("keydown", (event) => {
       let next = -1;
       if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
@@ -44,7 +50,7 @@
       else if (event.key === "End") next = tabs.length - 1;
       if (next >= 0) {
         event.preventDefault();
-        activateTab(tabs[next].dataset.nbTab, true);
+        activateTab(tabs[next].dataset.nbTab, true, true);
       }
     });
   });
@@ -55,7 +61,7 @@
       event.preventDefault();
       activateTab("graph", false);
       history.replaceState(null, "", "#nb-graph");
-      document.getElementById("nb-graph")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("nb-graph")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
     });
   });
 
@@ -67,7 +73,7 @@
       activateTab("graph", false);
       requestAnimationFrame(() => {
         root.dispatchEvent(new CustomEvent("nb:select-node", { detail: { id } }));
-        document.getElementById("nb-graph")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("nb-graph")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
       });
       return;
     }
@@ -79,7 +85,7 @@
       if (target) {
         if (target.tagName === "DETAILS") target.open = true;
         history.replaceState(null, "", `#${phaseId}`);
-        requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "start" }));
+        requestAnimationFrame(() => target.scrollIntoView({ behavior: scrollBehavior(), block: "start" }));
       }
     }
   });

@@ -1,12 +1,12 @@
 /* Site identity: palette, type, masthead, colophon and the shared page shell. */
 :root {
-  /* Forest green identity on ivory paper, cinnabar for small highlights. Chart colours stay in charts/nb-chart.css. */
-  --paper:#f6f3eb; --paper-deep:#ede7da; --surface:#fffcf6;
-  --ink:#1a201c; --ink-soft:#2f3732; --muted:#5d665f; --muted-2:#8b928b;
-  --rule:#ddd6c8; --rule-strong:#c8bfae;
-  --accent:#1f5546; --accent-deep:#163f34; --accent-soft:#e3eadf; --accent-wash:#edf0e6; --accent-line:#9fb3a2;
-  --seal:#b5432a; --seal-deep:#93341f; --seal-soft:#f3e1d7;
-  --night:#14302a; --night-raised:#1d3c34; --night-ink:#f3eee2; --night-muted:#a9bbb0; --night-rule:rgba(243,238,226,.15); --night-seal:#ec8d6d;
+  /* Forest green identity on crisp cool-neutral paper, cinnabar for small highlights. Chart colours stay in charts/nb-chart.css. */
+  --paper:#f7f8fa; --paper-deep:#eef1f4; --surface:#ffffff;
+  --ink:#111618; --ink-soft:#2c3539; --muted:#5b666d; --muted-2:#7f8a92;
+  --rule:#dde2e7; --rule-strong:#c5cdd4;
+  --accent:#145343; --accent-deep:#0e3d31; --accent-soft:#e7f2ee; --accent-wash:#f2f8f5; --accent-line:#89afa2;
+  --seal:#b5432a; --seal-deep:#93341f; --seal-soft:#f9eae6;
+  --night:#142822; --night-raised:#1c352d; --night-ink:#f4f6f8; --night-muted:#a9bbb0; --night-rule:rgba(244,246,248,.15); --night-seal:#ec8d6d;
   --warm:var(--seal);
   --shadow-soft:0 1px 2px rgba(26,32,28,.04),0 8px 24px rgba(26,32,28,.06);
   --shadow-lift:0 2px 4px rgba(26,32,28,.05),0 18px 44px rgba(26,32,28,.11);
@@ -131,7 +131,7 @@ body.notebook-app { font-family:var(--sans); background:var(--paper); color:var(
   .legacy-page .post-single { padding-top:34px; }
   .legacy-page .post-content { font-size:16px; }
 }
-@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto!important; } .btn:hover .ui-icon,.arrow-link:hover .ui-icon { transform:none; } }
 
 /* Secondary collections use the same typography as the main catalogue. */
 .company-catalogue { max-width:1200px; padding:0 40px; }

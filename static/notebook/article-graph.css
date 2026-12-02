@@ -41,7 +41,7 @@
   border: 1px solid var(--rule);
   border-top: 2.5px solid var(--accent, #145343);
   border-radius: var(--radius-md, 10px);
-  background: var(--surface, #fffefb);
+  background: var(--surface, #ffffff);
   box-shadow: var(--shadow-card);
   scroll-margin-top: 5rem;
 }
@@ -286,12 +286,18 @@
 }
 
 .notebook-app .ag-node-card:hover,
-.notebook-app .ag-node-card:focus-visible,
 .notebook-app .ag-node-card.is-active {
   border-color: var(--accent, #145343);
   background: var(--accent-wash, #f3f7f5);
   box-shadow: 0 2px 8px rgba(20, 83, 67, 0.08);
-  outline: none;
+}
+
+.notebook-app .ag-node-card:focus-visible {
+  border-color: var(--accent, #145343);
+  background: var(--accent-wash, #f3f7f5);
+  box-shadow: 0 2px 8px rgba(20, 83, 67, 0.08);
+  outline: 2px solid var(--accent, #145343);
+  outline-offset: 2px;
 }
 
 .notebook-app .ag-node-card.is-dimmed {

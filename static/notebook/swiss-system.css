@@ -6,36 +6,36 @@
 
 /* --- TOKENS --- */
 :root {
-  /* Warm archival ivory palette + restrained forest emerald & vermilion (unified with homepage) */
-  --paper: #f7f5ef;
-  --paper-deep: #eeebe2;
-  --surface: #fffefb;
-  --surface-subtle: #f2efe6;
+  /* Crisp cool-neutral gallery paper + restrained forest emerald & vermilion */
+  --paper: #f7f8fa;
+  --paper-deep: #eef1f4;
+  --surface: #ffffff;
+  --surface-subtle: #f3f5f7;
 
-  --ink: #151816;
-  --ink-soft: #2e3430;
-  --muted: #5a635e;
-  --muted-2: #7e8681;
+  --ink: #111618;
+  --ink-soft: #2c3539;
+  --muted: #5b666d;
+  --muted-2: #7f8a92;
 
-  --rule: rgba(21, 24, 22, 0.095);
-  --rule-strong: rgba(21, 24, 22, 0.17);
-  --rule-ink: rgba(21, 24, 22, 0.42);
+  --rule: rgba(17, 22, 24, 0.085);
+  --rule-strong: rgba(17, 22, 24, 0.155);
+  --rule-ink: rgba(17, 22, 24, 0.36);
 
   --accent: #145343;
   --accent-deep: #0e3d31;
-  --accent-soft: #e6f0ec;
-  --accent-wash: #eff5f2;
+  --accent-soft: #e7f2ee;
+  --accent-wash: #f2f8f5;
   --accent-line: #89afa2;
 
   --seal: #b5432a;
   --seal-deep: #8f2b19;
-  --seal-soft: #f6e7e2;
+  --seal-soft: #f9eae6;
 
   --night: #142822;
   --night-raised: #1c352d;
-  --night-ink: #f4f2eb;
+  --night-ink: #f4f6f8;
   --night-muted: #9eb0a7;
-  --night-rule: rgba(244, 242, 235, 0.14);
+  --night-rule: rgba(244, 246, 248, 0.14);
   --night-seal: #e27a64;
 
   --nb-accent: var(--accent);
@@ -75,6 +75,7 @@
 
 html {
   scrollbar-gutter: stable;
+  scroll-padding-top: calc(4.75rem + env(safe-area-inset-top, 0px));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -93,7 +94,7 @@ body.notebook-app {
 }
 
 /* --- SHELL --- */
-/* Warm scroll-reactive frosted masthead shared across all pages */
+/* Crisp scroll-reactive frosted masthead shared across all pages */
 .notebook-app .masthead {
   position: sticky;
   top: 0;
@@ -101,18 +102,18 @@ body.notebook-app {
   display: block;
   max-inline-size: none;
   min-block-size: 3.625rem;
-  padding: 0;
-  background: rgba(247, 245, 239, 0.8);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-block-end: 1px solid rgba(21, 24, 22, 0.05);
+  padding: env(safe-area-inset-top, 0px) 0 0;
+  background: rgba(247, 248, 250, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-block-end: 1px solid rgba(17, 22, 24, 0.05);
   transition: background-color 0.24s var(--ease-out), border-color 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out);
 }
 
 .notebook-app .masthead.is-scrolled {
-  background: rgba(247, 245, 239, 0.94);
+  background: rgba(247, 248, 250, 0.95);
   border-block-end-color: var(--rule);
-  box-shadow: 0 1px 10px rgba(21, 24, 22, 0.04);
+  box-shadow: 0 1px 10px rgba(17, 22, 24, 0.04);
 }
 
 .notebook-app .masthead::before {
@@ -128,6 +129,29 @@ body.notebook-app {
   opacity: var(--read-progress-visible, 0);
   pointer-events: none;
   transition: opacity 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes nb-read-progress {
+      from {
+        transform: scaleX(0);
+        opacity: 0;
+      }
+      4% {
+        opacity: 1;
+      }
+      to {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+    }
+
+    body.notebook-app:has(.entry-article) .masthead::before {
+      animation: nb-read-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
 }
 
 .notebook-app .masthead::after {
@@ -299,6 +323,10 @@ body.notebook-app {
 }
 
 @media (max-width: 760px) {
+  html {
+    scroll-padding-top: calc(6rem + env(safe-area-inset-top, 0px));
+  }
+
   .notebook-app .masthead {
     min-block-size: 0;
   }
@@ -447,7 +475,7 @@ body.notebook-app {
 .notebook-app .rel-svg-wrap {
   border-color: var(--rule);
   border-radius: var(--radius-sm);
-  background: #fbfaf6;
+  background: #f8f9fb;
 }
 
 /* --- HOME --- */
@@ -767,20 +795,26 @@ body.notebook-app {
   border-color: var(--accent);
 }
 
+.notebook-app .nb-volume::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.notebook-app .nb-volume:not([open])::details-content {
+  block-size: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .notebook-app .nb-volume > summary::before {
     transition: transform 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
   }
 
   .notebook-app .nb-volume::details-content {
-    interpolate-size: allow-keywords;
-    overflow: clip;
-    contain: layout;
-    transition: block-size 0.22s var(--ease-out), content-visibility 0.22s allow-discrete;
-  }
-
-  .notebook-app .nb-volume:not([open])::details-content {
-    block-size: 0;
+    transition-property: block-size, content-visibility;
+    transition-duration: 0.22s;
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
   }
 }
 
@@ -1367,10 +1401,11 @@ html[lang^="zh"] .notebook-app .entry-article .prose {
   to { opacity: 1; }
 }
 
-/* Right TOC with active scroll-spy emerald bar */
+/* Right TOC with native scroll-target-group scroll-spy + aria-current fallback */
 .notebook-app .entry-toc {
   padding-inline-start: 0.875rem;
   border-inline-start: 1px solid var(--rule);
+  scroll-target-group: auto;
 }
 
 .notebook-app .entry-toc .eyebrow {
@@ -1411,8 +1446,7 @@ html[lang^="zh"] .notebook-app .entry-article .prose {
   border-inline-start-color: var(--rule-strong);
 }
 
-.notebook-app .entry-toc nav a[aria-current="location"],
-.notebook-app .entry-toc > a[aria-current="location"] {
+.notebook-app .entry-toc :is(nav a, > a):is(:target-current, .target-current) {
   color: var(--accent);
   font-weight: 600;
   border-inline-start-color: var(--accent);
@@ -1580,4 +1614,87 @@ html[lang^="zh"] .notebook-app .entry-article .prose {
   font-family: var(--serif);
   font-weight: 700;
   font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.375rem);
+}
+
+/* Touch target comfort on coarse pointers (WCAG 2.5.5 / 2.5.8) */
+@media (pointer: coarse) {
+  .notebook-app .masthead-nav a,
+  .notebook-app .masthead-search,
+  .notebook-app .masthead-language,
+  .notebook-app .nb-chip,
+  .notebook-app .nb-tablist [role="tab"],
+  .notebook-app .ag-filter,
+  .notebook-app .nb-node-jump {
+    min-block-size: 40px;
+  }
+
+  .notebook-app .entry-actions > button,
+  .notebook-app .entry-actions > a,
+  .notebook-app .entry-actions > button:last-child,
+  .notebook-app .entry-more > summary {
+    min-block-size: 38px;
+  }
+}
+
+/* Reduced motion: disable spatial transforms and animations while preserving calm color feedback */
+@media (prefers-reduced-motion: reduce) {
+  .notebook-app .masthead-nav a:active,
+  .notebook-app .masthead-search:active,
+  .notebook-app .masthead-language:active,
+  .notebook-app .btn:active,
+  .notebook-app .nb-btn:active,
+  .notebook-app .nb-chip:active,
+  .notebook-app .entry-actions > button:active,
+  .notebook-app .entry-actions > a:active,
+  .notebook-app .entry-more > summary:active,
+  .notebook-app .entry-article button.text-version-toggle:active,
+  .notebook-app .sequence-neighbour:has(>a):hover,
+  .notebook-app .sequence-neighbour:has(>a):active,
+  .notebook-app .teaching-card .primary-button:active {
+    transform: none;
+  }
+
+  .notebook-app .entry-article [data-text-detail]:not([hidden]) {
+    animation: none;
+  }
+}
+
+/* Forced Colors Mode (Windows High Contrast) structural indicators */
+@media (forced-colors: active) {
+  .notebook-app .masthead.is-scrolled {
+    border-block-end: 1px solid CanvasText;
+  }
+
+  .notebook-app .masthead::before {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .notebook-app .masthead-nav a[aria-current]::after,
+  .notebook-app .nb-tablist [role="tab"][aria-selected="true"]::after {
+    border-block-end-color: Highlight;
+  }
+
+  .notebook-app .entry-toc :is(nav a, > a):is(:target-current, .target-current) {
+    border-inline-start-color: Highlight;
+  }
+
+  .notebook-app .nb-row.is-current > a {
+    border-inline-start: 3px solid Highlight;
+  }
+
+  .notebook-app .nb-chip[aria-pressed="true"],
+  .notebook-app .ag-filter[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .notebook-app .nb-vol-meter {
+    border: 1px solid CanvasText;
+  }
+
+  .notebook-app .nb-vol-meter i {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
 }

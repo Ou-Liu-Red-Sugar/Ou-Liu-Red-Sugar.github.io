@@ -25,10 +25,10 @@
     <div class="home-sec-tools">
       <div class="home-tabs" role="tablist" aria-label="{{ if $zh }}切换投资学笔记视图{{ else }}Switch investment notebook view{{ end }}">
         <span class="home-tab-thumb" aria-hidden="true"></span>
-        <button type="button" role="tab" id="home-nb-tab-volumes" data-home-tab="volumes" aria-controls="home-nb-panel-volumes" aria-selected="true" tabindex="0">{{ if $zh }}主线七卷{{ else }}7 Volumes{{ end }}</button>
-        <button type="button" role="tab" id="home-nb-tab-graph" data-home-tab="graph" aria-controls="home-nb-panel-graph" aria-selected="false" tabindex="-1">{{ if $zh }}知识图谱{{ else }}Topic Graph{{ end }}</button>
-        <button type="button" role="tab" id="home-nb-tab-recent" data-home-tab="recent" aria-controls="home-nb-panel-recent" aria-selected="false" tabindex="-1">{{ if $zh }}最近更新{{ else }}Recent{{ end }}</button>
-        <button type="button" role="tab" id="home-nb-tab-start" data-home-tab="start" aria-controls="home-nb-panel-start" aria-selected="false" tabindex="-1">{{ if $zh }}从头开始{{ else }}Start here{{ end }}</button>
+        <button type="button" role="tab" id="home-nb-tab-volumes" data-home-tab="volumes" aria-selected="true" tabindex="0">{{ if $zh }}主线七卷{{ else }}7 Volumes{{ end }}</button>
+        <button type="button" role="tab" id="home-nb-tab-graph" data-home-tab="graph" aria-selected="false" tabindex="-1">{{ if $zh }}知识图谱{{ else }}Topic Graph{{ end }}</button>
+        <button type="button" role="tab" id="home-nb-tab-recent" data-home-tab="recent" aria-selected="false" tabindex="-1">{{ if $zh }}最近更新{{ else }}Recent{{ end }}</button>
+        <button type="button" role="tab" id="home-nb-tab-start" data-home-tab="start" aria-selected="false" tabindex="-1">{{ if $zh }}从头开始{{ else }}Start here{{ end }}</button>
       </div>
     </div>
   </header>
@@ -68,7 +68,7 @@
     </ol>
   </div>
 
-  <div class="home-tab-panel" role="tabpanel" id="home-nb-panel-graph" data-home-panel="graph" aria-labelledby="home-nb-tab-graph" hidden>
+  <div class="home-tab-panel" role="tabpanel" id="home-nb-panel-graph" data-home-panel="graph" aria-labelledby="home-nb-tab-graph" hidden="until-found">
     <div class="home-nb-graph" data-home-graph data-default-node="{{ $defId }}">
       <div class="home-graph-canvas" data-hg-canvas>
         <svg class="home-graph-svg" data-hg-svg aria-hidden="true" focusable="false"></svg>
@@ -115,7 +115,7 @@
     </div>
   </div>
 
-  <div class="home-tab-panel" role="tabpanel" id="home-nb-panel-recent" data-home-panel="recent" aria-labelledby="home-nb-tab-recent" hidden>
+  <div class="home-tab-panel" role="tabpanel" id="home-nb-panel-recent" data-home-panel="recent" aria-labelledby="home-nb-tab-recent" hidden="until-found">
     <ol class="home-nb-grid">
       {{ range $recent }}
       <li class="home-nb-card" data-article="{{ .id }}">
@@ -136,7 +136,7 @@
     </ol>
   </div>
 
-  <div class="home-tab-panel" role="tabpanel" id="home-nb-panel-start" data-home-panel="start" aria-labelledby="home-nb-tab-start" hidden>
+  <div class="home-tab-panel" role="tabpanel" id="home-nb-panel-start" data-home-panel="start" aria-labelledby="home-nb-tab-start" hidden="until-found">
     <ol class="home-nb-grid">
       {{ range $starter }}
       <li class="home-nb-card" data-article="{{ .id }}">

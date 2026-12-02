@@ -606,10 +606,32 @@ def compile_notebook(source_root=ROOT, output_root=None):
                         translationKey=min(entry["id"], entry.get("translation", entry["id"])))
         folder = "content-zh" if lang == "zh" else "content"
         page(Path(folder) / "notebook" / (entry["slug"] + ".md"), metadata, public_body)
-        search.append(dict(id=entry["id"], node_id=entry.get("node_id", ""), lang=lang,
-                           title=entry["title"], summary=entry["summary"], url=entry["url"],
-                           text=" ".join(entry.get("aliases", [])) + " " + search_body,
-                           subject=entry.get("subject"), topic=entry.get("topic"), kind=entry["kind"]))
+        if entry["body_format"] == "markdown":
+            entry_headings = extract_search_headings(raw_body)
+        else:
+            entry_headings = [dict(id=s["id"], title=s["title"], level=2) for s in entry.get("sections", [])[:16]]
+        search_row = dict(
+            id=entry["id"],
+            node_id=entry.get("node_id", ""),
+            lang=lang,
+            title=entry["title"],
+            summary=entry["summary"],
+            url=entry["url"],
+            aliases=list(entry.get("aliases", [])),
+            headings=entry_headings,
+            text=clean_search_text(" ".join(entry.get("aliases", [])) + " " + search_body),
+            subject=entry.get("subject"),
+            topic=entry.get("topic"),
+            kind=entry["kind"],
+        )
+        if entry.get("reading_profile"):
+            search_row["reading_profile"] = {
+                "difficulty": entry["reading_profile"].get("difficulty", ""),
+                "depth": entry["reading_profile"].get("depth", ""),
+            }
+        if entry.get("study_time"):
+            search_row["study_time"] = entry["study_time"]
+        search.append(search_row)
 
     edge_endpoints = {edge[key] for edge in graph_edges for key in ("from", "to")}
     graph_nodes = []
@@ -665,6 +687,37 @@ def compile_notebook(source_root=ROOT, output_root=None):
         target.write_text(value, encoding="utf-8")
     prune_obsolete_markdown(output_root, files)
     return book
+
+
+def extract_search_headings(raw_markdown):
+    """Extract section headings with explicit {#id} anchors for direct search jumps."""
+    headings = []
+    for match in re.finditer(r'(?m)^(#{2,3})\s+(.+?)\s*\{#([A-Za-z0-9_-]+)\}\s*$', raw_markdown or ""):
+        title = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', match.group(2))
+        title = re.sub(r'[*_`]+', '', title).strip()
+        if title:
+            headings.append(dict(id=match.group(3), title=title, level=len(match.group(1))))
+        if len(headings) >= 16:
+            break
+    return headings
+
+
+def clean_search_text(raw):
+    """Strip embedded SVG/HTML markup and Markdown noise so search.json stays compact and clean."""
+    text = raw or ""
+    text = re.sub(r'<script\b[^>]*>[\s\S]*?</script>', ' ', text, flags=re.I)
+    text = re.sub(r'<style\b[^>]*>[\s\S]*?</style>', ' ', text, flags=re.I)
+    text = re.sub(r'<svg\b[^>]*>[\s\S]*?</svg>', ' ', text, flags=re.I)
+    text = re.sub(r'<!--[\s\S]*?-->', ' ', text)
+    text = re.sub(r'<[^>]+>', ' ', text)
+    text = re.sub(r'(?m)^\[\^[^\]]+\]:.*$', ' ', text)
+    text = re.sub(r'\[\^[^\]]+\]', '', text)
+    text = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text)
+    text = re.sub(r'\{#[A-Za-z0-9_-]+\}', '', text)
+    text = re.sub(r'\\[()\[\]]', ' ', text)
+    text = re.sub(r'[#*`_>|~]+', ' ', text)
+    text = re.sub(r'\s+', ' ', text).strip()
+    return text
 
 
 def main():

@@ -15,6 +15,7 @@
       {{ if eq .Section "notes" }}{{ $link = printf "/%s/notes/" $other }}{{ end }}
       {{ if eq .Section "notebook" }}{{ $link = printf "/%s/notebook/" $other }}{{ end }}
       {{ if $isAbout }}{{ $link = printf "/%s/about/" $other }}{{ end }}
+      {{ if eq .Layout "search" }}{{ $link = printf "/%s/search/" $other }}{{ end }}
       {{ with .Params.notebookid }}{{ range where site.Data.notebook.entries "id" . }}{{ with .translation_url }}{{ $link = . }}{{ end }}{{ end }}{{ end }}
       <a class="masthead-language" href="{{ $link }}" lang="{{ $other }}" aria-label="{{ if $zh }}English version{{ else }}中文版{{ end }}" title="{{ if $zh }}切换到英文；无译文时进入英文目录{{ else }}Switch to Chinese; unpaired entries lead to the Chinese index{{ end }}">{{ if $zh }}EN{{ else }}中{{ end }}</a>
     </div>

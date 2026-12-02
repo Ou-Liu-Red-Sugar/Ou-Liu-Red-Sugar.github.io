@@ -9,7 +9,7 @@
   margin: 24px 0 28px;
   border: 1px solid var(--line, #e2e7df);
   border-radius: 10px;
-  background: #fbfbf6;
+  background: #f8f9fb;
 }
 
 .entry-body .reading-branch-controls > span {
@@ -43,7 +43,7 @@
   padding: 16px 18px 14px;
   border: 1px solid #e2e7df;
   border-radius: 10px;
-  background: #fbfbf6;
+  background: #f8f9fb;
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft Yahei", "Noto Sans SC", sans-serif;
   font-variant-numeric: lining-nums tabular-nums;
   color: #3c4c44;

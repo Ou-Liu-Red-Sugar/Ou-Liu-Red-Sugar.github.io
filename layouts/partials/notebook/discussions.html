@@ -15,8 +15,8 @@
   <div class="discussion-entry-actions"><button type="button" class="primary-button" data-discuss-entry aria-haspopup="dialog" aria-controls="discussion-dialog">{{ if $zh }}查看评论{{ else }}View comments{{ end }} <span aria-hidden="true">↗</span></button><span>{{ if $zh }}使用 GitHub 账号参与{{ else }}Join with your GitHub account{{ end }}</span></div>
   <noscript><p><a href="https://github.com/{{ $settings.repo }}/discussions">{{ if $zh }}到 GitHub 查看讨论{{ else }}View discussions on GitHub{{ end }} ↗</a></p></noscript>
 </section>
-<dialog id="discussion-dialog" class="discussion-dialog" aria-labelledby="discussion-title">
-  <div class="discussion-panel-header"><p class="eyebrow" id="discussion-scope">{{ if $zh }}本篇讨论{{ else }}Entry discussion{{ end }}</p><button type="button" data-close-discussion aria-label="{{ if $zh }}关闭讨论，继续阅读{{ else }}Close discussion and resume reading{{ end }}">×</button></div>
+<dialog id="discussion-dialog" class="discussion-dialog" closedby="any" aria-labelledby="discussion-title">
+  <div class="discussion-panel-header"><p class="eyebrow" id="discussion-scope">{{ if $zh }}本篇讨论{{ else }}Entry discussion{{ end }}</p><button type="button" data-close-discussion autofocus aria-label="{{ if $zh }}关闭讨论，继续阅读{{ else }}Close discussion and resume reading{{ end }}">×</button></div>
   <div class="discussion-panel-body">
     <h2 id="discussion-title"></h2>
     <p class="discussion-context" id="discussion-context"></p>

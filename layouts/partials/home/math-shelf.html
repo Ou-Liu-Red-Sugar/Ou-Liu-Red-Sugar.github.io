@@ -16,11 +16,11 @@
     </div>
     <div class="home-sec-tools">
       {{ if $hasOnline }}
-      <div class="home-tabs" role="tablist" aria-label="Filter mathematics notes">
+      <div class="home-tabs" role="group" aria-label="Filter mathematics notes">
         <span class="home-tab-thumb" aria-hidden="true"></span>
-        <button type="button" role="tab" id="home-math-tab-all" data-filter-tab="all" aria-selected="true" tabindex="0">All <span>{{ add (len $pdfs) (len $online) }}</span></button>
-        <button type="button" role="tab" id="home-math-tab-pdf" data-filter-tab="pdf" aria-selected="false" tabindex="-1">PDFs <span>{{ len $pdfs }}</span></button>
-        <button type="button" role="tab" id="home-math-tab-online" data-filter-tab="online" aria-selected="false" tabindex="-1">Online <span>{{ len $online }}</span></button>
+        <button type="button" id="home-math-tab-all" data-filter-tab="all" aria-pressed="true">All <span>{{ add (len $pdfs) (len $online) }}</span></button>
+        <button type="button" id="home-math-tab-pdf" data-filter-tab="pdf" aria-pressed="false">PDFs <span>{{ len $pdfs }}</span></button>
+        <button type="button" id="home-math-tab-online" data-filter-tab="online" aria-pressed="false">Online <span>{{ len $online }}</span></button>
       </div>
       {{ else }}
       <a class="home-sec-link is-strong" href="/{{ $lang }}/notes/">{{ if $zh }}全部讲义{{ else }}All notes{{ end }}<span class="home-arrow" aria-hidden="true">→</span></a>

@@ -1,4 +1,5 @@
 import {callOutcome, informationCell, conditionalMean} from './math.js';
+import {mountSearchUI, clearSearchHighlights} from './search-engine.js';
 const zh = document.documentElement.lang.startsWith('zh');
 const q = (s,root=document)=>root.querySelector(s);
 const qa = (s,root=document)=>[...root.querySelectorAll(s)];
@@ -6,52 +7,99 @@ const t=(a,b)=>zh?a:b;
 const searchShortcut=q('[data-search-shortcut]');
 if(searchShortcut)searchShortcut.textContent=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K';
 
-// Global scroll-reactive frosted masthead + whisper-thin reading progress hairline + TOC active tracking.
+// Global scroll-reactive frosted masthead + native-first reading progress hairline + native-first TOC scroll-spy.
 {
   const masthead=q('.masthead');
   const article=q('.entry-article');
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const supportsScrollTimeline=window.CSS?.supports?.('animation-timeline','scroll()')??false;
+  const supportsScrollTargetGroup=window.CSS?.supports?.('scroll-target-group: auto')??false;
+
+  // Masthead frosted state via top sentinel IntersectionObserver (zero scroll listeners on modern browsers).
+  if(masthead&&window.IntersectionObserver){
+    const sentinel=document.createElement('div');
+    sentinel.setAttribute('aria-hidden','true');
+    sentinel.style.cssText='position:absolute;top:0;left:0;width:1px;height:8px;pointer-events:none;';
+    document.body.prepend(sentinel);
+    new IntersectionObserver(([entry])=>{
+      masthead.classList.toggle('is-scrolled',!entry.isIntersecting);
+    }).observe(sentinel);
+  }else if(masthead){
+    const syncMasthead=()=>masthead.classList.toggle('is-scrolled',window.scrollY>8);
+    syncMasthead();
+    window.addEventListener('scroll',syncMasthead,{passive:true});
+  }
+
+  // Right TOC links: ensure target headings/sections can receive keyboard focus on fragment jump.
   const tocLinks=article?qa('.entry-toc a[href^="#"]'):[];
   const tocPairs=tocLinks.map(link=>{
     let id='';try{id=decodeURIComponent(link.hash.slice(1));}catch{}
+    if(id){
+      const target=document.getElementById(id);
+      if(target&&!target.hasAttribute('tabindex')&&!target.matches('a[href],button,input,select,textarea,summary')){
+        target.setAttribute('tabindex','-1');
+      }
+    }
     return {link,id};
   }).filter(item=>item.id);
-  let scrollTicking=false;
-  const syncScrollChrome=()=>{
-    scrollTicking=false;
-    const y=window.scrollY;
-    if(masthead){
-      masthead.classList.toggle('is-scrolled',y>8);
-      if(article){
+
+  // When native scroll-target-group is supported, CSS :target-current handles visual highlight;
+  // mirror it to aria-current="location" on load and scrollend for assistive technologies.
+  if(tocPairs.length&&supportsScrollTargetGroup){
+    const syncNativeTocAria=()=>{
+      let current=null;
+      try{current=q('.entry-toc a:target-current');}catch{}
+      if(!current){
+        current=tocPairs.find(pair=>!pair.link.hidden&&!pair.link.closest('li')?.hidden)?.link||null;
+      }
+      for(const pair of tocPairs){
+        if(pair.link===current)pair.link.setAttribute('aria-current','location');
+        else pair.link.removeAttribute('aria-current');
+      }
+    };
+    syncNativeTocAria();
+    document.addEventListener('scrollend',syncNativeTocAria,{passive:true});
+    window.addEventListener('hashchange',()=>requestAnimationFrame(syncNativeTocAria));
+  }
+
+  // Fallback scroll/resize listener ONLY for capabilities not handled natively by CSS.
+  const needJsProgress=Boolean(masthead&&article&&!supportsScrollTimeline&&!reducedMotion);
+  const needJsToc=Boolean(tocPairs.length&&!supportsScrollTargetGroup);
+  if(needJsProgress||needJsToc){
+    let scrollTicking=false;
+    const syncScrollFallback=()=>{
+      scrollTicking=false;
+      const y=window.scrollY;
+      if(needJsProgress){
         const rect=article.getBoundingClientRect();
         const total=Math.max(1,article.offsetHeight-window.innerHeight*0.72);
         const passed=Math.max(0,Math.min(1,(-rect.top+96)/total));
         masthead.style.setProperty('--read-progress',passed.toFixed(4));
         masthead.style.setProperty('--read-progress-visible',y>28?'1':'0');
       }
-    }
-    if(tocPairs.length){
-      const nearBottom=window.innerHeight+y>=document.documentElement.scrollHeight-48;
-      let active=null;
-      for(const pair of tocPairs){
-        if(pair.link.hidden||pair.link.closest('li')?.hidden)continue;
-        const target=document.getElementById(pair.id);
-        if(!target||!target.getClientRects().length)continue;
-        if(nearBottom||target.getBoundingClientRect().top<=148)active=pair.link;
-        else if(!active)active=pair.link;
+      if(needJsToc){
+        const nearBottom=window.innerHeight+y>=document.documentElement.scrollHeight-48;
+        let active=null;
+        for(const pair of tocPairs){
+          if(pair.link.hidden||pair.link.closest('li')?.hidden)continue;
+          const target=document.getElementById(pair.id);
+          if(!target||!target.getClientRects().length)continue;
+          if(nearBottom||target.getBoundingClientRect().top<=148)active=pair.link;
+          else if(!active)active=pair.link;
+        }
+        for(const pair of tocPairs){
+          const isAct=pair.link===active;
+          pair.link.classList.toggle('target-current',isAct);
+          if(isAct)pair.link.setAttribute('aria-current','location');
+          else pair.link.removeAttribute('aria-current');
+        }
       }
-      for(const pair of tocPairs){
-        if(pair.link===active)pair.link.setAttribute('aria-current','location');
-        else pair.link.removeAttribute('aria-current');
-      }
-    }
-  };
-  syncScrollChrome();
-  window.addEventListener('scroll',()=>{
-    if(!scrollTicking){scrollTicking=true;requestAnimationFrame(syncScrollChrome);}
-  },{passive:true});
-  window.addEventListener('resize',()=>{
-    if(!scrollTicking){scrollTicking=true;requestAnimationFrame(syncScrollChrome);}
-  },{passive:true});
+    };
+    syncScrollFallback();
+    const queueSync=()=>{if(!scrollTicking){scrollTicking=true;requestAnimationFrame(syncScrollFallback);}};
+    window.addEventListener('scroll',queueSync,{passive:true});
+    window.addEventListener('resize',queueSync,{passive:true});
+  }
 }
 
 // Small preferences survive between pages on this device only.
@@ -432,7 +480,9 @@ function isSheetMode(){
   return referenceMobile.matches||!canHover.matches;
 }
 function syncOverlayScroll(){
-  document.body.classList.toggle('has-reader-dialog',!!q('.reader-dialog[open]')||(!panel.hidden&&pinned&&isSheetMode()));
+  // Only lock root scroll for the non-<dialog> mobile #reference-panel sheet.
+  // Native modal <dialog> uses pure-CSS overscroll-behavior containment without mutating body overflow.
+  document.body.classList.toggle('has-reader-dialog',!panel.hidden&&pinned&&isSheetMode());
 }
 function positionReferencePanel(anchor=origin){
   if(panel.hidden)return;
@@ -902,10 +952,8 @@ q('#reference-close').addEventListener('click',()=>closeReference(true));
 referenceBackdrop.addEventListener('click',()=>closeReference(true));
 q('#reference-back').addEventListener('click',()=>{if(stack.length<2)return;stack.pop();showReference(stack.at(-1),null,true,false);});
 document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'){
-    if(!panel.hidden){event.preventDefault();closeReference(true);return;}
-    const openDialog=q('.reader-dialog[open]');
-    if(openDialog){event.preventDefault();openDialog.close();return;}
+  if(event.key==='Escape'&&!panel.hidden){
+    event.preventDefault();closeReference(true);return;
   }
   if(event.key==='Tab'&&!panel.hidden&&pinned&&isSheetMode()){
     const focusable=qa('a[href],button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary,[tabindex="0"]',panel).filter(el=>el.getClientRects().length),first=focusable[0],last=focusable.at(-1);
@@ -913,6 +961,40 @@ document.addEventListener('keydown',event=>{
     else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
   }
 });
+
+// Top-layer exit animation fallback when native overlay + discrete display transitions are unavailable.
+let supportsDisplayTransition;
+function canTransitionDisplay(){
+  if(supportsDisplayTransition!==undefined)return supportsDisplayTransition;
+  if(!window.CSS?.supports?.('transition-behavior','allow-discrete')||!document.body)return false;
+  const probe=document.createElement('div');
+  probe.style.cssText='transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display='none';
+  supportsDisplayTransition=getComputedStyle(probe).display==='block';
+  probe.remove();
+  return supportsDisplayTransition;
+}
+function supportsTopLayerExit(){
+  return Boolean(window.CSS?.supports?.('overlay','auto')&&canTransitionDisplay());
+}
+async function closeTopLayer(dialog){
+  if(!dialog?.open)return;
+  if(!supportsTopLayerExit()){
+    dialog.setAttribute('data-closing','');
+    const animations=dialog.getAnimations({subtree:true});
+    if(animations.length){
+      await Promise.race([
+        Promise.allSettled(animations.map(a=>a.finished)),
+        new Promise(r=>setTimeout(r,600))
+      ]);
+    }
+    if(!dialog.hasAttribute('data-closing'))return;
+    dialog.removeAttribute('data-closing');
+  }
+  dialog.close();
+}
 
 // Copy the learner's request; complete reference material stays behind its own link.
 qa('[data-teach]').forEach(b=>b.addEventListener('click',()=>{
@@ -922,7 +1004,10 @@ qa('[data-teach]').forEach(b=>b.addEventListener('click',()=>{
   q('#teach-copy-text').value=context.value;
   q('#teach-reference-link').href=context.dataset.agentUrl;
   q('#teach-preview-note').hidden=location.protocol!=='file:'&&!['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-  q('#copy-status').textContent='';q('#teach-dialog').showModal();syncOverlayScroll();
+  q('#copy-status').textContent='';
+  const teachDialog=q('#teach-dialog');
+  teachDialog.removeAttribute('data-closing');
+  teachDialog.showModal();
   q('#copy-teaching').focus();
 }));
 q('#copy-teaching').addEventListener('click',async()=>{
@@ -930,120 +1015,75 @@ q('#copy-teaching').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(text.value);q('#copy-status').textContent=t('开课指令已复制。','Learning request copied.');}
   catch{ text.focus();text.select();q('#copy-status').textContent=t('开课指令已选中，按 Ctrl/⌘C 复制。','Learning request selected. Press Ctrl/⌘C to copy.');}
 });
-qa('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+qa('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>closeTopLayer(b.closest('dialog'))));
 qa('.reader-dialog').forEach(dialog=>{
-  dialog.addEventListener('close',syncOverlayScroll);
-  dialog.addEventListener('click',event=>{
-    if(event.target!==dialog)return;
-    const bounds=dialog.getBoundingClientRect();
-    if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)dialog.close();
+  dialog.addEventListener('cancel',event=>{
+    if(!supportsTopLayerExit()){event.preventDefault();closeTopLayer(dialog);}
   });
 });
+// Fallback for browsers without native <dialog closedby="any"> support (e.g., Safari).
+if(!('closedBy' in HTMLDialogElement.prototype)){
+  const isOutside=(e,dialog)=>{
+    const r=dialog.getBoundingClientRect();
+    return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;
+  };
+  qa('dialog.reader-dialog[closedby="any"]').forEach(dialog=>{
+    let pressedOutside=false;
+    dialog.addEventListener('pointerdown',e=>{pressedOutside=isOutside(e,dialog);});
+    dialog.addEventListener('pointerup',e=>{
+      if(pressedOutside&&isOutside(e,dialog))closeTopLayer(dialog);
+      pressedOutside=false;
+    });
+  });
+}
 qa('[data-print]').forEach(b=>b.addEventListener('click',()=>window.print()));
 
-// Unicode substring matching supports Chinese terms and explicit aliases.
-let searchIndex=null,indexRequest=null,indexIncomplete=false,searchKind='all';
-const searchDialog=q('#search-dialog'),searchInput=q('#search-query'),searchLang=q('#search-lang');
-const normalize=s=>String(s||'').normalize('NFKC').toLocaleLowerCase();
-const searchResults=q('#search-results'),searchStatus=q('#search-status');
-function readingSearchPages(){
-  try{const pages=JSON.parse(q('#reading-search-pages')?.textContent||'[]');return Array.isArray(pages)?pages:[];}catch{return [];}
-}
-async function loadIndex(){
-  if(searchIndex&&!indexIncomplete)return searchIndex;
-  if(indexRequest)return indexRequest;
-  const fetchJSON=async path=>{const response=await fetch(path);if(!response.ok)throw new Error('Search index unavailable');return response.json();};
-  indexRequest=(async()=>{
-    const resources=await Promise.allSettled([
-      fetchJSON('/notebook/search.json'),
-      ...['zh','en'].map(async lang=>(await fetchJSON('/'+lang+'/index.json')).filter(e=>!new URL(e.permalink,location.origin).pathname.includes('/notebook/')).map(e=>({
-        lang,title:e.title,summary:new DOMParser().parseFromString(e.summary||'','text/html').body.textContent.trim().slice(0,180),text:e.content,url:new URL(e.permalink,location.origin).pathname,
-        kind:new URL(e.permalink,location.origin).pathname.includes('/notes/')?'lecture':new URL(e.permalink,location.origin).pathname.includes('/blog/')?'blog':'page'
-      })))
-    ]);
-    indexIncomplete=resources.some(result=>result.status==='rejected');
-    const entries=[...resources.flatMap(result=>result.status==='fulfilled'&&Array.isArray(result.value)?result.value:[]),...readingSearchPages()];
-    if(!entries.length&&indexIncomplete)throw new Error('Search index unavailable');
-    const unique=new Map();
-    for(const entry of entries){
-      if(!entry.url||!entry.title)continue;
-      const url=new URL(entry.url,location.origin),key=url.href;
-      const merged={...unique.get(key),...entry};
-      merged.lang=merged.lang||url.pathname.split('/')[1];
-      merged._title=normalize(merged.title);merged._summary=normalize(merged.summary);
-      merged._text=normalize([merged.title,merged.summary,merged.text,merged.node_id,merged.id].join(' '));
-      unique.set(key,merged);
-    }
-    searchIndex=[...unique.values()];return searchIndex;
-  })();
-  try{return await indexRequest;}finally{indexRequest=null;}
-}
-const kindLabel=kind=>({blog:'Blog',lecture:t('笔记与讲义','Notes & lectures'),company:t('公司资料','Company'),research:t('研究记录','Research'),reference:t('基础参考','Reference'),page:t('页面','Page')}[kind]||t('投资学笔记','Investment note'));
-const subjectLabel=subject=>({markets:t('金融市场与工具','Markets & instruments'),business:t('企业经营与财务','Business & finance'),industry:t('经济与行业','Economy & industries'),portfolio:t('投资与组合','Investing & portfolios'),quant:t('数学、统计与计算','Mathematics & computation'),mathematics:t('数学','Mathematics')}[subject]||'');
-function search(){
-  const terms=normalize(searchInput.value.trim()).split(/\s+/).filter(Boolean),lang=searchLang.value;
-  const score=e=>terms.reduce((total,term)=>total+(e._title===term?60:e._title.includes(term)?20:e._summary.includes(term)?4:1),0);
-  const rows=(searchIndex||[]).filter(e=>(lang==='all'||e.lang===lang)&&(searchKind==='all'||(searchKind==='notebook'?e.url.includes('/notebook/'):e.kind===searchKind))&&terms.every(term=>e._text.includes(term))).sort((a,b)=>score(b)-score(a));
-  searchResults.replaceChildren(...rows.map(e=>{
-    const a=document.createElement('a');a.href=e.url;a.className='search-result';
-    const meta=document.createElement('span');meta.className='search-result-meta';
-    const kind=document.createElement('span');kind.className='search-result-kind';kind.textContent=kindLabel(e.kind);meta.append(kind);
-    const detail=[e.node_id,e.format,subjectLabel(e.subject),lang==='all'?(e.lang==='zh'?'中文':'English'):''].filter(Boolean);
-    if(detail.length){const info=document.createElement('span');info.textContent=detail.join(' · ');meta.append(info);}
-    const title=document.createElement('strong');title.textContent=e.title;
-    const desc=document.createElement('p');desc.textContent=e.summary||'';
-    const arrow=document.createElement('span');arrow.className='search-result-arrow';arrow.textContent=e.format==='PDF'?'↗':'→';arrow.setAttribute('aria-hidden','true');
-    a.append(meta,title,desc,arrow);return a;
-  }));
-  if(!rows.length&&searchIndex){
-    const empty=document.createElement('div');empty.className='search-empty';
-    const title=document.createElement('strong');title.textContent=t('没有找到匹配内容','No matching results');
-    const hint=document.createElement('p');hint.textContent=t('试试更短的关键词，或切换内容类型与语言.','Try a shorter keyword, or change the content type or language.');
-    empty.append(title,hint);searchResults.append(empty);
+// Unified fuzzy search & knowledge-graph relation studio (modal command palette + standalone /search/ page).
+const searchDialog=q('#search-dialog'),searchInput=q('#search-query');
+const searchDialogUI=searchDialog?mountSearchUI(searchDialog,{
+  zh,
+  mode:'dialog',
+  onNavigate(url){
+    searchDialog.close();
+    location.href=url;
   }
-  searchStatus.textContent=t(rows.length+' 项内容',rows.length+' results')+(indexIncomplete?t(' · 部分索引未载入',' · Some indexes unavailable'):'');
-  searchResults.scrollTop=0;
+}):null;
+if(searchDialog){
+  searchDialog.addEventListener('close',clearSearchHighlights);
 }
 async function openSearch(){
+  if(!searchDialog||!searchDialogUI)return;
   closeReference();
-  q('#teach-dialog').close();
+  q('#teach-dialog')?.close();
+  searchDialog.removeAttribute('data-closing');
   if(!searchDialog.open)searchDialog.showModal();
-  syncOverlayScroll();searchInput.focus();
-  searchStatus.textContent=t('正在载入…','Loading…');
-  try{await loadIndex();search();}catch{searchStatus.textContent=t('搜索暂时不可用，请从目录继续阅读.','Search is unavailable. Please use the catalogue.');}
+  searchInput?.focus();
+  await searchDialogUI.ensureLoaded();
 }
 qa('[data-open-search]').forEach(b=>b.addEventListener('click',openSearch));
-['input','search','change'].forEach(evt=>searchInput.addEventListener(evt,search));
-searchLang.addEventListener('change',search);
-qa('[data-search-kind]').forEach(button=>button.addEventListener('click',()=>{
-  searchKind=button.dataset.searchKind;
-  qa('[data-search-kind]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));search();
-}));
-searchDialog.addEventListener('keydown',event=>{
-  if(event.isComposing||event.altKey||event.ctrlKey||event.metaKey)return;
-  const results=qa('a.search-result',searchResults),index=results.indexOf(document.activeElement);
-  let next=null;
-  if(event.target===searchInput&&(event.key==='ArrowDown'||event.key==='ArrowUp'))next=event.key==='ArrowDown'?0:results.length-1;
-  else if(index!==-1){
-    if(event.key==='ArrowDown')next=Math.min(index+1,results.length-1);
-    if(event.key==='ArrowUp'){if(index===0){event.preventDefault();searchInput.focus();return;}next=index-1;}
-    if(event.key==='Home')next=0;
-    if(event.key==='End')next=results.length-1;
-  }
-  if(next!==null&&results[next]){event.preventDefault();results[next].focus({preventScroll:true});results[next].scrollIntoView({block:'nearest'});}
-  if(event.target===searchInput&&event.key==='Enter'&&results[0]){event.preventDefault();results[0].click();}
-});
 document.addEventListener('keydown',event=>{
-  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'&&!event.altKey){event.preventDefault();openSearch();}
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'&&!event.altKey){
+    const pageStudio=q('[data-search-page] [data-search-input]');
+    if(pageStudio){event.preventDefault();pageStudio.focus();pageStudio.select();return;}
+    event.preventDefault();openSearch();
+  }
 });
+
+const searchPageRoot=q('[data-search-page]');
+if(searchPageRoot){
+  const pageUI=mountSearchUI(searchPageRoot,{zh,mode:'page'});
+  const params=new URLSearchParams(location.search);
+  pageUI?.ensureLoaded(params.get('q')||'', params.get('kind')||'all', params.get('lang')||null);
+}
 
 // The company library searches the profiles already present in this language.
 const companyQuery=q('[data-company-query]');
 if(companyQuery){
+  const normCompany=s=>String(s||'').normalize('NFKC').toLocaleLowerCase();
   const cards=qa('[data-company-cards] .entry-card'),status=q('[data-company-status]');
   companyQuery.addEventListener('input',()=>{
-    const terms=normalize(companyQuery.value.trim()).split(/\s+/).filter(Boolean);let count=0;
-    for(const card of cards){card.hidden=!terms.every(term=>normalize(card.textContent).includes(term));if(!card.hidden)count++;}
+    const terms=normCompany(companyQuery.value.trim()).split(/\s+/).filter(Boolean);let count=0;
+    for(const card of cards){card.hidden=!terms.every(term=>normCompany(card.textContent).includes(term));if(!card.hidden)count++;}
     status.textContent=t(count+' 份公司资料',count+' company profiles');
   });
 }

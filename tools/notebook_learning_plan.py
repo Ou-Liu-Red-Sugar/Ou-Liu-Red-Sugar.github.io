@@ -363,15 +363,68 @@ def outline_markdown(plan):
     return "\n".join(lines).rstrip() + "\n"
 
 
+def compile_search_graph(plan, learning_map):
+    """Build a compact graph + roadmap payload for the site's fuzzy search & relation inspector."""
+    phase_by_entry = {}
+    phases = []
+    for idx, phase in enumerate(plan["phases"], 1):
+        is_opt = phase["id"].startswith("optional_")
+        phases.append(dict(id=phase["id"], title=phase["title"], goal=phase["goal"], optional=is_opt))
+        for eid in phase["entry_ids"]:
+            phase_by_entry[eid] = (phase["id"], phase["title"], is_opt)
+    seq_pos = {eid: i for i, eid in enumerate(plan["sequence"], 1)}
+    planned_by_id = {e["id"]: e for e in plan["entries"]}
+    nodes = [
+        dict(
+            id=node["id"],
+            title=node["title"],
+            short=node["short"],
+            description=node["depth"],
+            topics=list(node.get("topics", [])),
+            url=f"/zh/notebook/#topic-{node['id']}",
+        )
+        for node in plan["nodes"]
+    ]
+    entries = []
+    for row in learning_map["entries"]:
+        eid = row["id"]
+        src = planned_by_id[eid]
+        pid, ptitle, is_opt = phase_by_entry.get(eid, ("", "", False))
+        item = dict(
+            id=eid,
+            node=row["node"],
+            title=row["title"],
+            goal=row["goal"],
+            scope=list(src.get("scope", [])),
+            example=src.get("example", ""),
+            status=row["status"],
+            url=row["url"] or f"/zh/notebook/#phase-{pid}",
+            phase_id=pid,
+            phase_title=ptitle,
+            optional=is_opt,
+            number=seq_pos.get(eid, 0),
+            prerequisites=list(src.get("prerequisites", [])),
+        )
+        if "reading_profile" in row:
+            item["reading_profile"] = {
+                "difficulty": row["reading_profile"].get("difficulty", ""),
+                "depth": row["reading_profile"].get("depth", ""),
+            }
+        entries.append(item)
+    return dict(nodes=nodes, edges=copy.deepcopy(plan["edges"]), phases=phases, entries=entries)
+
+
 def learning_plan_outputs(source_root, published_entries):
     path = Path(source_root) / "notebook/learning-plan.json"
     if not path.exists():
         return {}
     plan = validate_learning_plan(json.loads(path.read_text(encoding="utf-8-sig")))
     learning_map = compile_learning_map(plan, published_entries)
+    search_graph = compile_search_graph(plan, learning_map)
     outputs = {
         "data/notebook_map.json": json.dumps(learning_map,
                                             ensure_ascii=False, indent=2) + "\n",
+        "static/notebook/search-graph.json": json.dumps(search_graph, ensure_ascii=False),
         "docs/investment-notebook-outline.md": outline_markdown(plan),
     }
     by_id = {entry["id"]: entry for entry in plan["entries"]}

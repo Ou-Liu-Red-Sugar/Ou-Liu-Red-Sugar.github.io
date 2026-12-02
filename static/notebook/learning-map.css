@@ -46,7 +46,7 @@
   padding: 0.3rem 0.78rem;
   border: 1px solid var(--rule-strong);
   border-radius: var(--radius-sm, 7px);
-  background: var(--surface, #fffefb);
+  background: var(--surface, #ffffff);
   color: var(--ink-soft);
   font-size: 0.76rem;
   font-weight: 550;
@@ -82,7 +82,7 @@
   padding: 0.22rem 0.62rem;
   border: 1px solid var(--rule);
   border-radius: 999px;
-  background: var(--surface, #fffefb);
+  background: var(--surface, #ffffff);
   color: var(--muted);
   font-size: 0.72rem;
   font-weight: 500;
@@ -123,7 +123,7 @@
 .learning-map-graph {
   position: relative;
   padding: 16px;
-  background: #fbfaf6;
+  background: #f8f9fb;
 }
 
 .learning-map-group {
@@ -178,7 +178,7 @@
 
 .learning-map-node[data-state="planned"] {
   border-color: var(--rule);
-  background: #f7f5ef;
+  background: #f7f8fa;
   color: var(--muted);
 }
 
@@ -302,7 +302,7 @@
 
 .learning-map.is-enhanced .learning-map-node[data-layout-role="peripheral"],
 .learning-map.is-enhanced .learning-map-node.is-hover-dim {
-  background: var(--paper-deep, #eeebe2);
+  background: var(--paper-deep, #eef1f4);
   border-color: var(--rule);
   color: var(--muted-2, #7e8681);
   box-shadow: none;

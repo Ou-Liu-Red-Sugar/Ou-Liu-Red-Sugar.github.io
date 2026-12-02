@@ -4,10 +4,13 @@
 const zh = document.documentElement.lang.startsWith("zh");
 
 // Helper: bind sliding thumb + keyboard navigation to any .home-tabs group
+// Supports both ARIA tablists ([role="tab"] + aria-selected) and segmented filter groups (button + aria-pressed).
 function bindSegmentedTabs(tablist, onSelect) {
-  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+  const isTablist = tablist.getAttribute("role") === "tablist";
+  const tabs = [...tablist.querySelectorAll(isTablist ? '[role="tab"]' : "button")];
+  const stateAttr = isTablist ? "aria-selected" : "aria-pressed";
   const thumb = tablist.querySelector(".home-tab-thumb");
-  if (!tabs.length) return;
+  if (!tabs.length) return null;
 
   const moveThumb = (tab, instant = false) => {
     if (!thumb || !tab) return;
@@ -25,43 +28,50 @@ function bindSegmentedTabs(tablist, onSelect) {
   };
 
   const activate = (tab, moveFocus = false, instant = false) => {
+    if (!tab) return;
     for (const item of tabs) {
       const active = item === tab;
-      item.setAttribute("aria-selected", String(active));
-      item.tabIndex = active ? 0 : -1;
+      item.setAttribute(stateAttr, String(active));
+      if (isTablist) item.tabIndex = active ? 0 : -1;
     }
     moveThumb(tab, instant);
+    if (!instant && tablist.scrollWidth > tablist.clientWidth + 2) {
+      tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
     onSelect(tab);
     if (moveFocus) tab.focus({ preventScroll: true });
   };
 
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => activate(tab, false, false));
-    tab.addEventListener("keydown", (event) => {
-      let next = -1;
-      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
-      else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
-      else if (event.key === "Home") next = 0;
-      else if (event.key === "End") next = tabs.length - 1;
-      if (next >= 0) {
-        event.preventDefault();
-        activate(tabs[next], true, false);
-      }
-    });
+    if (isTablist) {
+      tab.addEventListener("keydown", (event) => {
+        let next = -1;
+        if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        if (next >= 0) {
+          event.preventDefault();
+          activate(tabs[next], true, false);
+        }
+      });
+    }
   });
 
   const syncCurrent = () => {
-    const active = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];
+    const active = tabs.find((t) => t.getAttribute(stateAttr) === "true") || tabs[0];
     moveThumb(active, true);
   };
 
   syncCurrent();
   document.fonts?.ready?.then(syncCurrent);
   if (window.ResizeObserver) {
-    new ResizeObserver(syncCurrent).observe(tablist);
+    new ResizeObserver(() => requestAnimationFrame(syncCurrent)).observe(tablist);
   } else {
     window.addEventListener("resize", syncCurrent);
   }
+  return { tabs, activate };
 }
 
 // 2. Investment Notebook view tabs (7 Volumes / Topic Graph / Recent / Start here)
@@ -70,11 +80,15 @@ for (const section of document.querySelectorAll("[data-home-tabs]")) {
   const panels = [...section.querySelectorAll("[data-home-panel]")];
   if (!tablist || !panels.length) continue;
 
-  bindSegmentedTabs(tablist, (tab) => {
+  const ctrl = bindSegmentedTabs(tablist, (tab) => {
     const target = tab.dataset.homeTab;
     for (const panel of panels) {
       const show = panel.dataset.homePanel === target;
-      panel.hidden = !show;
+      if (show) {
+        panel.hidden = false;
+      } else {
+        panel.setAttribute("hidden", "until-found");
+      }
       panel.classList.remove("is-entering");
       if (show) {
         void panel.offsetWidth;
@@ -83,6 +97,16 @@ for (const section of document.querySelectorAll("[data-home-tabs]")) {
     }
     section.dispatchEvent(new CustomEvent("home:tab-change", { detail: { target } }));
   });
+
+  // Sync browser Find-in-Page matches inside hidden="until-found" homepage tab panels.
+  if (ctrl) {
+    panels.forEach((panel) => {
+      panel.addEventListener("beforematch", () => {
+        const matchTab = ctrl.tabs.find((t) => t.dataset.homeTab === panel.dataset.homePanel);
+        if (matchTab) ctrl.activate(matchTab, false, true);
+      });
+    });
+  }
 }
 
 // 3. Mathematics filter tabs on EN homepage (All / PDFs / Online)
