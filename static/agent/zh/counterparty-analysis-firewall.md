@@ -125,7 +125,7 @@ This is reference material for the learner's current request. Use the supplied e
 许多投研讨论之所以吵不出结果，是因为把“报表算没算错”和“未来怎么看”混在一锅里争辩。更清晰的办法是把复核拆成互不干扰的两条轨道：
 
 - **客观账目核查轨**：专门检查会计恒等式、附注口径、折现公式与单位换算有没有硬伤，不掺杂多空立场，按成立、部分成立或不成立如实勘误。
-- **对手盘博弈轨**：强制站到今天按现价与我方反向交易的一侧——若我方估值高于现价就替卖出者立论，低于现价就替买入者立论，两者接近则双向拆解“同价不同梦”——再由未参与建模的独立复核视角逐条对照原始财报检验真伪。
+- **对手盘博弈轨**：强制站到今天按现价与自己反向交易的一侧——若独立估值高于现价就替卖出者立论，低于现价就替买入者立论，两者接近则双向拆解“同价不同梦”——再由未参与建模的独立复核视角逐条对照原始财报检验真伪。
 
 <figure class="flow-figure" id="nb-f06-dualtrack-fig">
 <div class="ff-head"><p class="ff-title">双轨复核与纯非价格钢人论证（Steelman）</p><span class="ff-sub">先拆开“客观算账勘误”与“对手盘立论”，再用非价格事实锁定争论边界</span></div>
@@ -154,9 +154,9 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## 四步序贯价差拆解与反垃圾桶原则 {#nb-f06-waterfall}
 
-先用一笔 **100 元对 140 元的四步小瀑布**跑通整个拆解流程：假设我方算出某公司加权价值 100 元、今日市价 140 元（溢价 +40 元）。按固定顺序逐一过筛——**A 步**复核财报发现漏算 6 元现金，我方先诚实把估值调到 106 元（剩余价差 +34 元）；**B 步**读出买方对手盘赌新产线满产更早、对应 +22 元真实经营分歧（保留原权重并立下两季后产能观察路标）；**C 步**发现市场用的折现率略低、解释 +8 元参数分歧；**D 步**最后只剩 +4 元归入指数被动资金流入。四笔相加 \(6 + 22 + 8 + 4 = +40\) 元精确闭合，既修了硬伤，又没把没想明白的 40 元一股脑倒进“市场疯狂”的垃圾桶。
+先用一笔 **100 元对 140 元的四步小瀑布**跑通整个拆解流程：假设我们算出某公司加权价值 100 元、今日市价 140 元（溢价 +40 元）。按固定顺序逐一过筛——**A 步**复核财报发现漏算 6 元现金，我们先诚实把估值调到 106 元（剩余价差 +34 元）；**B 步**读出买方对手盘赌新产线满产更早、对应 +22 元真实经营分歧（保留原权重并立下两季后产能观察路标）；**C 步**发现市场用的折现率略低、解释 +8 元参数分歧；**D 步**最后只剩 +4 元归入指数被动资金流入。四笔相加 \(6 + 22 + 8 + 4 = +40\) 元精确闭合，既修了硬伤，又没把没想明白的 40 元一股脑倒进“市场疯狂”的垃圾桶。
 
-搭好钢人论证后，对真实大公司同样按固定顺序将现价与我方加权价值的总差额拆进四个抽屉，逐项闭合 \(\sum A + \sum B + \sum C + D = \text{现价} - \text{我方价值}\)：
+搭好钢人论证后，对真实大公司同样按固定顺序将现价与独立加权价值的总差额拆进四个抽屉，逐项闭合 \(\sum A + \sum B + \sum C + D = \text{现价} - \text{独立底稿价值}\)：
 
 1. **A 类 · 口径或算术待修**：遗漏已披露附注、跨表口径错位或算式有误；核实后直接修补底稿。
 2. **B 类 · 真实基本面分歧**：基于同一批事实对商业演化得出相反判断；**维持原路径权重不变**，同步写明带截止日的双向观察路标。
@@ -164,100 +164,65 @@ This is reference material for the learner's current request. Use the supplied e
 4. **D 类 · 制度约束与资金流**：被动篮子申赎、无价限回购或持仓限制带来的供需折溢价；严守**反垃圾桶原则**，每笔归因均须附上可核实的交易或制度线索。
 
 <figure class="flow-figure" id="nb-f06-waterfall-fig" data-ff-views>
-<div class="ff-head"><p class="ff-title">A / B / C / D 四步序贯价差拆解（AMZN 与 CAT 财报实证）</p><div class="ff-switch" role="group" aria-label="切换公司案例" hidden><button type="button" data-ff-view-choice="amzn" aria-pressed="true">AMZN · 卖方对手盘（−41.99 美元）</button><button type="button" data-ff-view-choice="cat" aria-pressed="false">CAT · 买方对手盘（+283.74 美元）</button></div></div>
+<div class="ff-head"><p class="ff-title">A / B / C / D 四步序贯价差真比例瀑布（AMZN 与 CAT 实证）</p><div class="ff-switch" role="group" aria-label="切换公司案例" hidden><button type="button" data-ff-view-choice="amzn" aria-pressed="true">AMZN · 卖方对手盘（−41.99 美元）</button><button type="button" data-ff-view-choice="cat" aria-pressed="false">CAT · 买方对手盘（+283.74 美元）</button></div></div>
 <div class="rel-svg-wrap business-exchange" data-ff-only="amzn">
-<svg viewBox="0 0 720 215" role="img" aria-label="AMZN 卖方对手盘序贯归因瀑布：我方同日期望 292.68 美元，经 A 类建模待修 −16.88（40.2%）、B 类基本面真分歧 −15.42（36.7%）、C 类估值参数 −6.34（15.1%）与 D 类资金供给约束 −3.35（8.0%），精确闭合至现价 250.69 美元，总差额 −41.99 美元。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="f06-az-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
-  <rect x="10" y="34" width="84" height="146" rx="8" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="52" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#23695a">我方期望</text>
-  <text x="52" y="106" text-anchor="middle" font-size="15" font-weight="700" fill="#22392f">$292.68</text>
-  <text x="52" y="132" text-anchor="middle" font-size="10" fill="#5e6d65">2026-11-03</text>
-  <text x="52" y="152" text-anchor="middle" font-size="10" fill="#5e6d65">扩产融资期</text>
-  <line x1="94" y1="107" x2="104" y2="107" stroke="#b5483a" stroke-width="1.8" marker-end="url(#f06-az-r)"/>
-  <rect x="108" y="24" width="142" height="166" rx="8" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="179" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b5483a">A. 口径待修 −$16.88</text>
-  <text x="179" y="68" text-anchor="middle" font-size="10" fill="#5e6d65">占价差 40.2%</text>
-  <text x="118" y="92" font-size="10" fill="#3c4c44">A1 −$14.86 余量抹平</text>
-  <text x="118" y="112" font-size="10" fill="#3c4c44">A2 −$1.93 硬件让利</text>
-  <text x="118" y="132" font-size="10" fill="#3c4c44">A3 −$0.09 窗口收窄</text>
-  <text x="118" y="152" font-size="10" fill="#3c4c44">A4 $0.00 共识覆盖</text>
-  <text x="179" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#b5483a">余 $275.80</text>
-  <line x1="250" y1="107" x2="260" y2="107" stroke="#b5483a" stroke-width="1.8" marker-end="url(#f06-az-r)"/>
-  <rect x="264" y="24" width="146" height="166" rx="8" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="337" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8f6033">B. 经营分歧 −$15.42</text>
-  <text x="337" y="68" text-anchor="middle" font-size="10" fill="#5e6d65">占价差 36.7%</text>
-  <text x="274" y="94" font-size="10" fill="#3c4c44">B1 −$8.17 AWS 5 年折旧</text>
-  <text x="274" y="114" font-size="10" fill="#3c4c44">B2 −$3.00 2,988 亿投资</text>
-  <text x="274" y="134" font-size="10" fill="#3c4c44">B3 −$4.25 FTC 广告诉讼</text>
-  <text x="274" y="154" font-size="9.5" fill="#8f6033">均附带截止日观察指标</text>
-  <text x="337" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#8f6033">余 $260.38</text>
-  <line x1="410" y1="107" x2="420" y2="107" stroke="#b5483a" stroke-width="1.8" marker-end="url(#f06-az-r)"/>
-  <rect x="424" y="34" width="96" height="146" rx="8" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.3"/>
-  <text x="472" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#22392f">C. −$6.34</text>
-  <text x="472" y="80" text-anchor="middle" font-size="10" fill="#5e6d65">占 15.1%</text>
-  <text x="433" y="106" font-size="10" fill="#3c4c44">λ 0.96 至 0.975</text>
-  <text x="433" y="126" font-size="10" fill="#3c4c44">稳态回报微调</text>
-  <text x="472" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#22392f">余 $254.04</text>
-  <line x1="520" y1="107" x2="530" y2="107" stroke="#b5483a" stroke-width="1.8" marker-end="url(#f06-az-r)"/>
-  <rect x="534" y="34" width="88" height="146" rx="8" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.3"/>
-  <text x="578" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#5e6d65">D. −$3.35</text>
-  <text x="578" y="80" text-anchor="middle" font-size="10" fill="#5e6d65">占 8.0%</text>
-  <text x="543" y="106" font-size="9.5" fill="#3c4c44">零回购 RSU</text>
-  <text x="543" y="126" font-size="9.5" fill="#3c4c44">负 FCF 筛选</text>
-  <text x="578" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#22392f">闭合 $0.00</text>
-  <rect x="630" y="52" width="80" height="110" rx="8" fill="#22392f"/>
-  <text x="670" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#d7e8df">当日现价</text>
-  <text x="670" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">$250.69</text>
-  <text x="670" y="138" text-anchor="middle" font-size="10" fill="#d7e8df">差 −$41.99</text>
+<svg viewBox="0 0 720 218" role="img" aria-label="AMZN 真比例四步价差瀑布图（单位美元/股，横轴比例 220 至 310）：从非价格初稿 292.68 出发，A 步原件复核剔除余量归一化误差扣除 14.86 降至审定基准 277.82；B 步卖方基本面分歧（AWS 折旧与未起租租约担忧）下压 19.60 至 258.22；C 步折现参数分歧下压 5.10 至 253.12；D 步情绪与资金流余项下压 2.43，精确闭合至同日收盘价 250.69。" xmlns="http://www.w3.org/2000/svg">
+  <line x1="176" y1="30" x2="680" y2="30" stroke="#dfe5dc"/>
+  <text x="176" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$220</text>
+  <text x="344" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$250</text>
+  <text x="512" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$280</text>
+  <text x="680" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$310</text>
+  <text x="16" y="57" font-size="12" font-weight="700" fill="#22392f">初稿加权估值</text>
+  <rect x="176" y="42" width="407" height="22" rx="4" fill="#4e8777"/>
+  <text x="590" y="57" font-size="12" font-weight="700" fill="#23695a">$292.68</text>
+  <line x1="583" y1="64" x2="583" y2="74" stroke="#9aa89f" stroke-dasharray="3 2"/>
+  <text x="16" y="90" font-size="12" fill="#3c4c44">A · 余量修补</text>
+  <rect x="500" y="75" width="83" height="22" rx="4" fill="#b5483a"/>
+  <text x="492" y="90" text-anchor="end" font-size="11.5" font-weight="700" fill="#b5483a">−$14.86（→$277.82）</text>
+  <line x1="500" y1="97" x2="500" y2="107" stroke="#9aa89f" stroke-dasharray="3 2"/>
+  <text x="16" y="123" font-size="12" fill="#3c4c44">B · 基本面分歧</text>
+  <rect x="390" y="108" width="110" height="22" rx="4" fill="#a8743f"/>
+  <text x="382" y="123" text-anchor="end" font-size="11.5" font-weight="700" fill="#8f6033">−$19.60（折旧/租约）</text>
+  <line x1="390" y1="130" x2="390" y2="140" stroke="#9aa89f" stroke-dasharray="3 2"/>
+  <text x="16" y="156" font-size="12" fill="#3c4c44">C＋D · 参数与资金</text>
+  <rect x="348" y="141" width="42" height="22" rx="4" fill="#c79e6e"/>
+  <text x="340" y="156" text-anchor="end" font-size="11.5" fill="#5e6d65">−$7.53（参数 −5.10 / 流 −2.43）</text>
+  <line x1="348" y1="163" x2="348" y2="173" stroke="#9aa89f" stroke-dasharray="3 2"/>
+  <text x="16" y="189" font-size="12" font-weight="700" fill="#145343">同日收盘现价</text>
+  <rect x="176" y="174" width="172" height="22" rx="4" fill="#145343"/>
+  <text x="356" y="189" font-size="12" font-weight="700" fill="#145343">$250.69（较审定基准折价 −$27.13）</text>
 </svg>
 </div>
 <div class="rel-svg-wrap business-exchange" data-ff-only="cat" hidden>
-<svg viewBox="0 0 720 215" role="img" aria-label="CAT 买方对手盘序贯归因瀑布：我方同日期望 340.20 美元，经原件核实将 A 类草稿 +26.04 压减纠偏至 +5.51（1.9%）、B 类基本面真分歧 +139.15（49.0%）、C 类估值参数 +101.70（35.8%）与 D 类主题篮子及无价格纪律回购 +37.38（13.2%），精确闭合至现价 623.94 美元，总差额 +283.74 美元。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="f06-ct-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="10" y="34" width="84" height="146" rx="8" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="52" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#23695a">我方期望</text>
-  <text x="52" y="106" text-anchor="middle" font-size="15" font-weight="700" fill="#22392f">$340.20</text>
-  <text x="52" y="132" text-anchor="middle" font-size="10" fill="#5e6d65">2026-11-03</text>
-  <text x="52" y="152" text-anchor="middle" font-size="10" fill="#5e6d65">制造业稳健</text>
-  <line x1="94" y1="107" x2="104" y2="107" stroke="#23695a" stroke-width="1.8" marker-end="url(#f06-ct-g)"/>
-  <rect x="108" y="24" width="142" height="166" rx="8" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="179" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#23695a">A. 口径待修 +$5.51</text>
-  <text x="179" y="68" text-anchor="middle" font-size="10" fill="#5e6d65">仅占 1.9%（已勘误）</text>
-  <text x="118" y="92" font-size="10" fill="#3c4c44">A1 +$2.83 收入基数</text>
-  <text x="118" y="112" font-size="10" fill="#3c4c44">A2 +$1.79 分部重分类</text>
-  <text x="118" y="132" font-size="10" fill="#3c4c44">A3 +$4.23 分布凸性</text>
-  <text x="118" y="152" font-size="10" fill="#3c4c44">A4 −$3.34 余量下界</text>
-  <text x="179" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#23695a">升至 $345.71</text>
-  <line x1="250" y1="107" x2="260" y2="107" stroke="#23695a" stroke-width="1.8" marker-end="url(#f06-ct-g)"/>
-  <rect x="264" y="24" width="146" height="166" rx="8" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="337" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8f6033">B. 经营分歧 +$139.15</text>
-  <text x="337" y="68" text-anchor="middle" font-size="10" fill="#5e6d65">占价差 49.0%</text>
-  <text x="274" y="94" font-size="10" fill="#3c4c44">B1 +$72.20 发电利润中枢</text>
-  <text x="274" y="114" font-size="10" fill="#3c4c44">B2 +$28.96 主电源周期</text>
-  <text x="274" y="134" font-size="10" fill="#3c4c44">B3 +$37.99 建筑矿业</text>
-  <text x="274" y="154" font-size="9.5" fill="#8f6033">均附 2027–28 观察门槛</text>
-  <text x="337" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#8f6033">升至 $484.86</text>
-  <line x1="410" y1="107" x2="420" y2="107" stroke="#23695a" stroke-width="1.8" marker-end="url(#f06-ct-g)"/>
-  <rect x="424" y="34" width="96" height="146" rx="8" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.3"/>
-  <text x="472" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#22392f">C. +$101.70</text>
-  <text x="472" y="80" text-anchor="middle" font-size="10" fill="#5e6d65">占 35.8%</text>
-  <text x="433" y="106" font-size="10" fill="#3c4c44">λ 1.00 至 0.86</text>
-  <text x="433" y="126" font-size="10" fill="#3c4c44">g 2.5% 至 3.1%</text>
-  <text x="472" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#22392f">升至 $586.56</text>
-  <line x1="520" y1="107" x2="530" y2="107" stroke="#23695a" stroke-width="1.8" marker-end="url(#f06-ct-g)"/>
-  <rect x="534" y="34" width="88" height="146" rx="8" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.3"/>
-  <text x="578" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#5e6d65">D. +$37.38</text>
-  <text x="578" y="80" text-anchor="middle" font-size="10" fill="#5e6d65">占 13.2%</text>
-  <text x="543" y="106" font-size="9.5" fill="#3c4c44">电力 β 0.50</text>
-  <text x="543" y="126" font-size="9.5" fill="#3c4c44">$773 ASR 回购</text>
-  <text x="578" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#22392f">闭合 $0.00</text>
-  <rect x="630" y="52" width="80" height="110" rx="8" fill="#23695a"/>
-  <text x="670" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#d7e8df">当日现价</text>
-  <text x="670" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">$623.94</text>
-  <text x="670" y="138" text-anchor="middle" font-size="10" fill="#d7e8df">差 +$283.74</text>
+<svg viewBox="0 0 720 218" role="img" aria-label="CAT 真比例四步价差瀑布图（单位美元/股，横轴比例 300 至 660）：从跨周期非价格估值 340.20 出发，A 步附注口径微调加 5.51 至 345.71；B 步买方基本面分歧（发电利润率外溢叠加低回撤假设）加 139.15 至 484.86；C 步折现参数与终值久期差异加 82.10 至 566.96；D 步主题资金流与无价限回购余项加 56.98，精确闭合至同日收盘价 623.94。" xmlns="http://www.w3.org/2000/svg">
+  <line x1="176" y1="30" x2="680" y2="30" stroke="#dfe5dc"/>
+  <text x="176" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$300</text>
+  <text x="344" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$420</text>
+  <text x="512" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$540</text>
+  <text x="680" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$660</text>
+  <text x="16" y="57" font-size="12" font-weight="700" fill="#22392f">跨周期非价格估值</text>
+  <rect x="176" y="42" width="56" height="22" rx="4" fill="#145343"/>
+  <text x="240" y="57" font-size="12" font-weight="700" fill="#145343">$340.20</text>
+  <line x1="232" y1="64" x2="232" y2="74" stroke="#9aa89f" stroke-dasharray="3 2"/>
+  <text x="16" y="90" font-size="12" fill="#3c4c44">A · 附注微调</text>
+  <rect x="232" y="75" width="8" height="22" rx="3" fill="#4e8777"/>
+  <text x="248" y="90" font-size="11.5" font-weight="700" fill="#23695a">+$5.51（剔除误读后仅微调）</text>
+  <line x1="240" y1="97" x2="240" y2="107" stroke="#9aa89f" stroke-dasharray="3 2"/>
+  <text x="16" y="123" font-size="12" fill="#3c4c44">B · 基本面分歧</text>
+  <rect x="240" y="108" width="195" height="22" rx="4" fill="#a8743f"/>
+  <text x="443" y="123" font-size="11.5" font-weight="700" fill="#8f6033">+$139.15（发电持续＋周期不跌）</text>
+  <line x1="435" y1="130" x2="435" y2="140" stroke="#9aa89f" stroke-dasharray="3 2"/>
+  <text x="16" y="156" font-size="12" fill="#3c4c44">C · 参数 / D · 资金</text>
+  <rect x="435" y="141" width="115" height="22" rx="4" fill="#c79e6e"/>
+  <rect x="550" y="141" width="80" height="22" rx="4" fill="#b5483a"/>
+  <text x="427" y="156" text-anchor="end" font-size="11" fill="#5e6d65">C +$82.10 · D +$56.98</text>
+  <line x1="630" y1="163" x2="630" y2="173" stroke="#9aa89f" stroke-dasharray="3 2"/>
+  <text x="16" y="189" font-size="12" font-weight="700" fill="#b5483a">同日收盘现价</text>
+  <rect x="176" y="174" width="454" height="22" rx="4" fill="#b5483a"/>
+  <text x="636" y="189" font-size="12" font-weight="700" fill="#b5483a">$623.94</text>
 </svg>
 </div>
-<figcaption>点击切换两家实证案例。AMZN 的负价差中有四成来自己方待修口径偏差，而 CAT 的正价差有九成八来自长期景气外推、稳态折现参数与主题资金流。</figcaption>
+<figcaption>点击切换两家公司真比例瀑布：每一级条形严格按美元宽度接续上一级终点，直观暴露最大分歧究竟落在口径勘误（A）、经营分歧（B）、久期参数（C）还是资金流（D）。</figcaption>
 </figure>
 
 <span data-text-versions id="nb-f06-text-seq">坚持按 A、B、C、D 先后顺序逐步推进，是因为终值折现公式存在非线性乘数效应：前一步盈利基数改变后，同一组折现率与稳态增长率变动对应的每股金额也会跟着放大或缩小<span data-text-detail>（例如在 CAT 原盈利基线上单独调整风险系数 \(\lambda\) 与稳态增长率，每股变动为 +71.06 美元；当 A、B 两步先把远期盈利基数抬高后，同一组参数经 \(1/(r_{\text{ss}} - g_{\text{steady}})\) 乘数作用，序贯增量升至 +101.70 美元/股。AMZN 的硬件让利项单独测算为 −2.15 美元/股，放在 A1 修正之后序贯测算则为 −1.93 美元/股）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>

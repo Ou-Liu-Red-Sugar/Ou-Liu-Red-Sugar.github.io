@@ -135,7 +135,7 @@
 <figure class="flow-figure" id="nb-d08-interface-fig">
 <div class="ff-head"><p class="ff-title">从经济业务集合交接至合并财务报表的三步清单</p><span class="ff-sub">拆开独立景气驱动，隔离金融账本，诚实保留不可分割的共享底座成本</span></div>
 <div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 170" role="img" aria-label="交接合并报表三步清单：第一步按终端客户周期拆分经营分部收入与专用产能，拒绝单一倍数外推；第二步将专属金融子公司资产负债与损益整体剥离，单独按 ROE 与拨备充足率计价；第三步识别底层共用网络与未分摊总部研发及管理费用，严禁在分部加总估值（SOTP）中漏扣共享成本或假想无损分拆。" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 170" role="img" aria-label="交接合并报表三步清单：第一步按终端客户周期拆分经营分部收入与专用产能，拒绝单一倍数外推；第二步将专属金融子公司资产负债与损益整体剥离，单独按 ROE 与拨备充足率计价；第三步识别底层共用网络与未分摊总部研发及管理费用，不要在分部加总估值（SOTP）中漏扣共享成本或假想无损分拆。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d08-i-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="14" y="20" width="212" height="130" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
   <text x="120" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">1. 分周期推演经营业务</text>

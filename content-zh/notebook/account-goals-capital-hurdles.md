@@ -9,6 +9,7 @@
 }
 
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
+<link rel="stylesheet" href="/notebook/labs/lab-base.css?v=20261202a">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 拿到一份经过对手盘拆解与原件核验的单票研究后，最容易迈错的一步，是把“这只股票低估了 15%”直接等同于“现在就该买进 15% 仓位”。股票的合理价值由企业现金流决定，但一笔钱能不能投进去、该配多深、值不值得卖掉旧持仓去换它，还要过账户自身这把尺子。
@@ -65,9 +66,11 @@
 
 遵循风险收益守恒，组合里任何一笔进攻性股票仓位都不能只拿名义预期涨幅去跟 0% 比较，须先严格扣除三道现实成本，再检验剩下的**净进攻补偿**：
 
-$$\text{净进攻补偿} = \mathbb{E}[\text{毛年化回报}] - r_{\text{短债}} - c_{\text{保护}} - c_{\text{税费与换仓}}$$
+\[
+\text{净进攻补偿} = \mathbb{E}[\text{毛年化回报}] - r_{\text{短债}} - c_{\text{保护}} - c_{\text{税费与换仓}}
+\]
 
-其中 \(r_{\text{短债}}\) 锚定同币种无风险基准（如 2026-10 末 `DTB3` 票息等价 4.097%），[^fred-dtb3] \(c_{\text{保护}}\) 计入日常低波动结构储备拖拽或警戒期看跌价差与领口期权的摊销保费预算（呼应 AQR 关于保护成本不可免费取得的实证），[^aqr-puts] \(c_{\text{税费与换仓}}\) 则涵盖买卖价差、市场冲击、股息预扣以及实现资本利得税。一旦净进攻补偿过薄，哪怕故事再动听也直接放进拒绝名单。
+<span data-text-versions id="nb-m02-text-hurdle">三道扣除项分别对应同币种无风险短债基准 \(r_{\text{短债}}\)、组合保护成本 \(c_{\text{保护}}\) 以及交易与换仓税费 \(c_{\text{税费与换仓}}\)<span data-text-detail>（以美元账户 2026-10 末截面作参考：\(r_{\text{短债}}\) 锚定 DTB3 票息等价 4.097%；\(c_{\text{保护}}\) 计入日常低波动储备拖拽或警戒期看跌价差与领口期权的摊销保费预算，呼应 AQR 关于保护成本不可免费取得的实证；\(c_{\text{税费与换仓}}\) 涵盖买卖价差、市场冲击、股息预扣以及卖出旧仓触发的实现资本利得税）</span>。一旦净进攻补偿过薄，哪怕故事再动听也直接放进拒绝名单。[^fred-dtb3]<sup>，</sup>[^aqr-puts]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure" id="nb-m02-waterfall-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">宽漏斗高拒绝率过关门槛瀑布（2 年持有期年化口径）</p><div class="ff-switch" role="group" aria-label="切换候选案例" hidden><button type="button" data-ff-view-choice="pass" aria-pressed="true">过关样本：毛回报 +14.5%</button><button type="button" data-ff-view-choice="reject" aria-pressed="false">拦截样本：毛回报 +8.5%（含换仓税）</button></div></div>
@@ -140,6 +143,39 @@ $$\text{净进攻补偿} = \mathbb{E}[\text{毛年化回报}] - r_{\text{短债}
 
 <span data-text-versions id="nb-m02-text-taxbasis">严谨核算应税账户时，需要将股票与短债替代同时折成**税后同口径**再相减<span data-text-detail>（例如美债利息需按联邦普通所得税率缴纳，但豁免美国州及地方所得税；持有满一年的股票资本利得适用较低的长期联邦税率［0%、15% 或 20%］，持有未满一年则按普通税率计征［IRS Publication 550 与 Topic 409］。若卖出一只已有大幅未实现浮盈的老仓去换新股，相当于把本可递延多年的税款提前今天交掉，这笔提前流出的本金在未来几年损失的复利同样属于换仓门槛）</span>。[^irs-pub550]<sup>，</sup>[^irs-tc409]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
+<figure class="flow-figure nb-lab" id="nb-m02-hurdle-lab" data-m02-hurdle-lab>
+<div class="ff-head"><p class="ff-title">互动门槛瀑布：扣除短债基准、保护预算与应税换仓利得税</p><span class="ff-sub">拖动毛回报、短债利率与旧仓浮盈比例，实时检验换股后净进攻补偿是否仍能过关</span></div>
+<div class="lab-presets" role="group" aria-label="选择账户税务结构" hidden>
+  <button type="button" data-m02-preset="ira" aria-pressed="false">免税退休账户（0% 税）</button>
+  <button type="button" data-m02-preset="ltcg" aria-pressed="true">应税长期浮盈换仓（23.8%）</button>
+  <button type="button" data-m02-preset="stcg" aria-pressed="false">应税短期换仓（37%）</button>
+</div>
+<div class="lab-grid">
+  <div class="lab-panel">
+    <div class="lab-presets"><button type="button" class="lab-toggle-btn" data-m02-toggle="hedge" aria-pressed="true">计入警戒期期权保护预算（−1.5 pp）</button></div>
+    <div class="lab-ctrl"><label for="m02-gross">新候选毛年化预期回报</label><output data-m02-out="gross">15.0%</output><input id="m02-gross" type="range" min="5" max="28" step="0.5" value="15" data-m02-in="gross" disabled></div>
+    <div class="lab-ctrl"><label for="m02-rf">短债无风险基准（DTB3）</label><output data-m02-out="rf">4.1%</output><input id="m02-rf" type="range" min="0.5" max="5.5" step="0.2" value="4.1" data-m02-in="rf" disabled></div>
+    <div class="lab-ctrl"><label for="m02-gain">拟卖出旧仓账面浮盈</label><output data-m02-out="gain">60%</output><input id="m02-gain" type="range" min="0" max="100" step="5" value="60" data-m02-in="gain" disabled></div>
+  </div>
+  <div class="lab-output">
+    <div class="lab-kpis">
+      <div class="lab-kpi"><span>保护成本拖拽</span><strong data-m02-out="hedge-drag">−1.5 pp</strong></div>
+      <div class="lab-kpi"><span>换仓税费年化拖拽</span><strong class="is-neg" data-m02-out="tax-drag">−4.7 pp</strong></div>
+      <div class="lab-kpi"><span>净进攻补偿</span><strong class="is-warn" data-m02-out="net">+4.7 pp</strong></div>
+    </div>
+    <div class="lab-bars">
+      <div class="lab-bar-row"><span>毛预期回报</span><div class="lab-bar-track"><div class="lab-bar-fill" data-m02-bar="gross" style="width:60%;background:#4e8777"></div></div><span class="lab-bar-val">起点</span></div>
+      <div class="lab-bar-row"><span>扣短债基准</span><div class="lab-bar-track"><div class="lab-bar-fill" data-m02-bar="rf" style="width:16.4%;background:#a8743f"></div></div><span class="lab-bar-val">机会成本</span></div>
+      <div class="lab-bar-row"><span>扣保护＋税</span><div class="lab-bar-track"><div class="lab-bar-fill" data-m02-bar="cost" style="width:24.8%;background:#b5483a"></div></div><span class="lab-bar-val">摩擦项</span></div>
+      <div class="lab-bar-row"><span>净进攻补偿</span><div class="lab-bar-track"><div class="lab-bar-fill" data-m02-bar="net" style="width:18.8%;background:#a8743f"></div></div><span class="lab-bar-val">余量</span></div>
+    </div>
+    <div class="lab-kpi"><span>漏斗判定结果</span><strong class="is-warn" data-m02-out="verdict">灰区偏薄 · 暂留短债观察</strong></div>
+    <p class="lab-note" data-m02-note aria-live="polite">税务锁仓效应显著：卖出浮盈 60% 旧仓的即期税单折合两年期年化拖拽 −4.7 pp，新标的必须具备远高于旧仓的赔率优势才值得换仓。</p>
+  </div>
+</div>
+<figcaption>同一只 15% 毛回报候选，在免税账户净补偿高达 +9.2 pp，在应税长期浮盈换仓下却被压缩至 +4.7 pp 灰区；把短债基准拖到 1.0% 以下可同步查看负实际利率底仓提示。</figcaption>
+</figure>
+
 ## 锁定决定性未知：研究预算不平均用力 {#nb-m02-decisive-unknowns}
 
 宽漏斗意味着每考察二十家公司，最后真正过关建仓的往往不到两三家。如果对每一家初筛候选都把几百页 10-K、全部次要子分部和十年历史新闻平均读一遍，研究时间很快会被耗干，却仍没摸清真正决定买不买的那一两颗螺丝。
@@ -177,7 +213,7 @@ $$\text{净进攻补偿} = \mathbb{E}[\text{毛年化回报}] - r_{\text{短债}
 
 ## 仓位分层与持有短债干粉的默认态 {#nb-m02-dry-powder-default}
 
-许多公募或相对收益经理之所以在估值高位依然满仓硬扛，是因为基金契约强迫他们贴近指数基准，手里留三成现金就会被质疑“收管理费却不干活”。独立个人或灵活资金最大的制度优势，恰恰在于可以把**“拒绝交易、持有附息短期国债”设为合法且高频的默认结果**（现实替代阶梯详见卷五[《价格位置、Risk-Reward 与替代比较》](/zh/notebook/price-position-risk-reward-alternatives/)）。这里只需补上一条跨宏观周期的边界约束：当短期国债扣除通胀后的**真实收益率长期逼近零甚至为负**（例如 2010–2021 年多数年份）时，100% 停在现金会持续丧失购买力并造成多年踏空；因此在负实际利率体制下，账户可预先划定一笔**核心宽基指数或高现金流复利底仓**承担保值底盘，其余增量进攻资金与高估值阶段才继续严守宽漏斗与短债等待纪律。
+许多公募或相对收益经理之所以在估值高位依然满仓硬扛，是因为基金契约强迫他们贴近指数基准，手里留三成现金就会被质疑“收管理费却不干活”。独立个人或灵活资金最大的制度优势，恰恰在于可以把**“拒绝交易、持有附息短期国债”设为合法且高频的默认结果**（现实替代阶梯详见卷五[《价格位置、Risk-Reward 与替代比较》](/zh/notebook/price-position-risk-reward-alternatives/)）。<span data-text-versions id="nb-m02-text-floor">这里还要留一条跨宏观周期的边界约束：当短期国债扣除通胀后的**真实收益率长期逼近零甚至为负**时，全仓停在现金会持续丧失购买力，账户宜预先划定一笔**核心宽基指数或高现金流复利底仓**承担保值底盘<span data-text-detail>（例如 2010–2021 年多数年份美债短端名义利率接近 0%–2%、扣除通胀后实际收益率为负，一味等待绝对高票息容易造成多年踏空；留住核心复利底仓后，其余增量进攻资金与高估值阶段再继续严守宽漏斗与短债等待纪律）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 把账户资本按赔率厚度、下行底线与资产负债表稳健度划进四个清晰层级，既能像 Stanley Druckenmiller 强调的那样把重仓留给赔率极度倾斜的少数拐点，又能避免为了凑满仓位把平庸标的塞进组合：[^druck-wizards]
 
@@ -218,6 +254,8 @@ $$\text{净进攻补偿} = \mathbb{E}[\text{毛年化回报}] - r_{\text{短债}
 
 不过，哪怕每一只入选核心仓的个股单独看都跨过了门槛，如果三四只股票恰好绑在同一条半导体或算力资本开支周期上，整个账户依然会暴露在单一共因回撤之下。下一篇[《组合共同暴露、共因上限与两层防线》](/zh/notebook/portfolio-two-layer-protection/)接着解决跨标的共同暴露上限，以及何时从日常零保费防线切换至阶段性衍生品保护。
 
+
+<script src="/notebook/capital-hurdles/ui.js?v=20261202a" defer></script>
 [^sec-alloc]: U.S. Securities and Exchange Commission（Investor.gov），[Beginners' Guide to Asset Allocation, Diversification, and Rebalancing](https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset-allocation-diversification-rebalancing)，关于投资期限、风险承受力与资产配置约束的基础说明。
 [^irs-tc409]: Internal Revenue Service，[Tax Topic No. 409: Capital Gains and Losses](https://www.irs.gov/taxtopics/tc409)，2026-12-02 查阅，短期与长期资本利得税率分层规则。
 [^fred-dtb3]: Federal Reserve Bank of St. Louis FRED，[3-Month Treasury Bill Secondary Market Rate（DTB3）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2007-01-01&coed=2026-10-31)，2026-10-29 观测值 4.00%（票息等价折算 4.097%），及同期 DGS10（4.98%）与 DBAA（6.47%）。

@@ -52,7 +52,7 @@
   <text x="404" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#b5483a">防火墙</text>
   <path d="M498 54 C476 54 476 104 462 104" fill="none" stroke="#b5483a" stroke-width="1.6" stroke-dasharray="3 3"/>
   <line x1="464" y1="104" x2="434" y2="104" stroke="#b5483a" stroke-width="2" marker-end="url(#a05-fw-r)"/>
-  <text x="438" y="84" text-anchor="start" font-size="10.5" font-weight="700" fill="#b5483a">严禁入权重</text>
+  <text x="438" y="84" text-anchor="start" font-size="10.5" font-weight="700" fill="#b5483a">不进路径权重</text>
   <rect x="498" y="18" width="208" height="52" rx="8" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
   <text x="602" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">3. 现价、共识与资金流</text>
   <text x="602" y="58" text-anchor="middle" font-size="10.5" fill="#5e6d65">收盘价 · 共识 · 利差 · 资金流</text>
@@ -85,7 +85,7 @@
 <figure class="flow-figure" id="nb-a05-reflexivity-fig">
 <div class="ff-head"><p class="ff-title">反身性例外边界：股价波动与债务融资窗口的隔离门</p><span class="ff-sub">情绪摆动不改权重，唯有投机／庞氏主体的实际筹资条件进入路径内物理约束</span></div>
 <div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 175" role="img" aria-label="反身性边界对照图：左侧对充裕现金与自筹资金公司，股价下跌只进入回报分母与对手盘分析，严禁调高衰退权重；右侧对扣 CapEx 为投机或庞氏的公司，利差飙升或股价腰斩通过第四条通道改写新债票息与增发稀释股数并收紧扩产上限，而窗口开合概率权重仍由到期表、授信契约与预付款决定。" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 175" role="img" aria-label="反身性边界对照图：左侧对充裕现金与自筹资金公司，股价下跌只进入回报分母与对手盘分析，不随跌势调高衰退权重；右侧对扣 CapEx 为投机或庞氏的公司，利差飙升或股价腰斩通过第四条通道改写新债票息与增发稀释股数并收紧扩产上限，而窗口开合概率权重仍由到期表、授信契约与预付款决定。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="a05-rx-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
     <marker id="a05-rx-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
@@ -94,7 +94,7 @@
   <text x="181" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">常规情形：内生自筹公司股价波动</text>
   <text x="34" y="74" font-size="11.5" fill="#3c4c44">• 触发：二级市场情绪抛售或风格轮动下跌</text>
   <text x="34" y="96" font-size="11.5" fill="#3c4c44">• 通道：仅进回报分母（①）与对手盘归因（③）</text>
-  <text x="34" y="122" font-size="11.5" font-weight="700" fill="#b5483a">✕ 严禁顺势调高衰退路径权重</text>
+  <text x="34" y="122" font-size="11.5" font-weight="700" fill="#b5483a">✕ 切忌顺势调高衰退路径权重</text>
   <text x="34" y="142" font-size="10.5" fill="#5e6d65">权重仍锁死于订单、产能与资产负债表</text>
   <rect x="374" y="20" width="330" height="136" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="539" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">反身性例外：投机／庞氏融资约束</text>
@@ -143,7 +143,7 @@
 </svg>
 </div>
 <div class="rel-svg-wrap business-exchange" data-ff-only="expost" hidden>
-<svg viewBox="0 0 720 185" role="img" aria-label="事后基本面验证闭环图：冻结研究时点的模型与路径区间，等待 1–3 年后实际财报落地，将真实经营数字代回原估值结构核对当时应值多少，严禁拿事后股价涨跌反推研究对错。" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 185" role="img" aria-label="事后基本面验证闭环图：冻结研究时点的模型与路径区间，等待 1–3 年后实际财报落地，将真实经营数字代回原估值结构核对当时应值多少，切忌拿事后股价涨跌反推研究对错。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="a05-ep-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="16" y="32" width="158" height="120" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
   <text x="95" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">T₀ 冻结研究输出</text>
@@ -198,7 +198,7 @@
 </svg>
 </div>
 <div class="rel-svg-wrap business-exchange" data-ff-only="cat" hidden>
-<svg viewBox="0 0 720 185" role="img" aria-label="CAT 防火墙隔离实证：2026 年 11 月初现价 623.94 美元大幅高于同日加权期望 340.20 美元，价差 +283.74 美元。左侧非价格证据保留 87.06 亿美元合同负债与历史周期波动；右侧 AI 电力主题资金流、约 773 美元/股无上限 ASR 回购均价与 同期限美债收益率 + 47 bp 长债利差严禁上调长周期权重，仅分别进通道三对手盘与通道四折现率校核。" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 185" role="img" aria-label="CAT 防火墙隔离实证：2026 年 11 月初现价 623.94 美元大幅高于同日加权期望 340.20 美元，价差 +283.74 美元。左侧非价格证据保留 87.06 亿美元合同负债与历史周期波动；右侧 AI 电力主题资金流、约 773 美元/股无上限 ASR 回购均价与 同期限美债收益率 + 47 bp 长债利差切忌上调长周期权重，仅分别进通道三对手盘与通道四折现率校核。" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="20" width="330" height="145" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
   <text x="181" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">留在路径权重内（非价格 10-K/10-Q 事实）</text>
   <text x="34" y="74" font-size="11.5" fill="#3c4c44">• 合同负债／客户预付款：87.06 亿美元</text>

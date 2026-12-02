@@ -126,7 +126,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 孤立报出一个“目标价 278 美元”用处有限，因为单个期望数字抹平了分叉路径的宽度与尾部。把当前市价直接放进完整的路径价值标尺里，通常能立刻读出两层信息：其一，市价正卡在**哪两条具体路径的价值之间**，也就是二级市场此刻默认定价了怎样的经营兑现程度；其二，市价距离下行底线（如第 10 百分位与显式余量）和上行空间（如第 90 百分位）各自留出了多宽的缓冲。
 
-当现价落在已知路径区间内部时，读法直截了当；真正考验研究纪律的，是**现价彻底落出全部路径上沿或下沿**的极端局面。此时第一反应严禁顺着股价去改路径权重，而应立即触发三步排查清单：先核查算术与附注口径有无硬伤（例如漏算现金或重扣租约），再核查是否漏掉了市场正在交易的一条合法经营路径（呼应共识世界覆盖检验），最后辨认推动价格越界的是不是脱离基本面的结构性资金。
+当现价落在已知路径区间内部时，读法直截了当；真正考验研究纪律的，是**现价彻底落出全部路径上沿或下沿**的极端局面。此时第一反应切忌顺着股价去改路径权重，而应立即触发三步排查清单：先核查算术与附注口径有无硬伤（例如漏算现金或重扣租约），再核查是否漏掉了市场正在交易的一条合法经营路径（呼应共识世界覆盖检验），最后辨认推动价格越界的是不是脱离基本面的结构性资金。
 
 <figure class="flow-figure" id="nb-f05-ruler-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">现价在路径价值标尺上的位置读法（2026-11-03 截面）</p><div class="ff-switch" role="group" aria-label="切换公司标尺" hidden><button type="button" data-ff-view-choice="amzn" aria-pressed="true">AMZN · 区间偏下（第 35.8 分位）</button><button type="button" data-ff-view-choice="cat" aria-pressed="false">CAT · 落出常规路径上沿</button></div></div>
@@ -176,30 +176,30 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## 按价格落点初绘反向交易对手盘 {#nb-f05-counterparty-sketch}
 
-每一笔二级市场成交背后，都有一个按同样价格做反向动作的对手盘。只要把现价与我方路径中枢摆在同一把标尺上，对手盘的站位与核心诉求立刻浮出水面——而这正是把单票估值过渡到下一篇完整四步拆解的桥梁。
+每一笔二级市场成交背后，都有一个按同样价格做反向动作的对手盘。只要把现价与独立推算的路径中枢摆在同一把标尺上，对手盘的站位与核心诉求立刻浮出水面——而这正是把单票估值过渡到下一篇完整四步拆解的桥梁。
 
 具体来看，价格落点会对应三类截然不同的反向对手盘情景，每一类都需要先分清对面站的是**基本面分歧者**还是受规则约束的**结构性资金**：
 
 <figure class="flow-figure" id="nb-f05-counterparty-fig">
 <div class="ff-head"><p class="ff-title">由价格位置初绘反向对手盘：三类落点与两类资金动机</p><span class="ff-sub">先识别对面是谁、凭什么交易，再进入 NB-F06 完整钢人论证与四步价差闭合</span></div>
 <div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 198" role="img" aria-label="三类价格落点对应的反向交易对手盘画像：左侧现价低于我方估值时面对卖方对手盘（如 AMZN 折价），基本面卖方担忧折旧压利或竞争恶化，结构性卖方受负自由现金流筛选或高管定期减持约束；中间现价接近我方估值时呈现双向同价不同梦，表面价差小但可能因相反的经营与折现率假设相互抵消；右侧现价高于我方估值时面对买方对手盘（如 CAT 溢价），基本面买方押注长周期景气迁移，结构性买方受主题 ETF 申赎或无价限加速回购驱动。" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 198" role="img" aria-label="三类价格落点对应的反向交易对手盘画像：左侧现价低于独立推算的价值时面对卖方对手盘（如 AMZN 折价），基本面卖方担忧折旧压利或竞争恶化，结构性卖方受负自由现金流筛选或高管定期减持约束；中间现价接近独立推算的价值时呈现双向同价不同梦，表面价差小但可能因相反的经营与折现率假设相互抵消；右侧现价高于独立推算的价值时面对买方对手盘（如 CAT 溢价），基本面买方押注长周期景气迁移，结构性买方受主题 ETF 申赎或无价限加速回购驱动。" xmlns="http://www.w3.org/2000/svg">
   <rect x="14" y="18" width="218" height="162" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="123" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">现价 ＜ 我方中枢（卖方对手盘）</text>
+  <text x="123" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">现价 ＜ 研究底稿中枢（卖方对手盘）</text>
   <text x="28" y="68" font-size="11" fill="#22392f"><tspan font-weight="700">基本面卖方：</tspan>押注毛利下台阶、</text>
   <text x="28" y="86" font-size="11" fill="#3c4c44">折旧吃掉现金流或监管重罚</text>
   <text x="28" y="114" font-size="11" fill="#8f6033"><tspan font-weight="700">结构性卖方：</tspan>剔除负 FCF 筛选、</text>
   <text x="28" y="132" font-size="11" fill="#5e6d65">无回购期 RSU 供给、季度止损</text>
   <text x="123" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="#23695a">代表：AMZN 折价区</text>
   <rect x="251" y="18" width="218" height="162" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="360" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">现价 ≈ 我方中枢（双向对手盘）</text>
+  <text x="360" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">现价 ≈ 研究底稿中枢（双向对手盘）</text>
   <text x="265" y="68" font-size="11" fill="#22392f"><tspan font-weight="700">表象：</tspan>价差极窄，看似达成共识</text>
   <text x="265" y="92" font-size="11" fill="#3c4c44"><tspan font-weight="700">盲区：</tspan>“同价不同梦”——</text>
   <text x="265" y="110" font-size="11" fill="#3c4c44">高盈利假设配高折现率，与低盈</text>
   <text x="265" y="128" font-size="11" fill="#3c4c44">利配低折现率恰好碰出同一现价</text>
   <text x="360" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8f6033">动作：仍需核查驱动分歧</text>
   <rect x="488" y="18" width="218" height="162" rx="9" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="597" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b5483a">现价 ＞ 我方中枢（买方对手盘）</text>
+  <text x="597" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b5483a">现价 ＞ 研究底稿中枢（买方对手盘）</text>
   <text x="502" y="68" font-size="11" fill="#22392f"><tspan font-weight="700">基本面买方：</tspan>押注周期永久上移、</text>
   <text x="502" y="86" font-size="11" fill="#3c4c44">新赛道放量且折现参数下移</text>
   <text x="502" y="114" font-size="11" fill="#8f6033"><tspan font-weight="700">结构性买方：</tspan>主题 ETF 资金流入、</text>
@@ -218,7 +218,9 @@ This is reference material for the learner's current request. Use the supplied e
 
 正确口径应把每条路径滚动至未来 \(T\) 年的终点普通股价值 \(V_{T,i}\)，加上期间实得税后净分红 \(D_{\text{net},i}\)，再相对含买入价差与佣金的实际建仓成本 \(P_0(1 + c_{\text{buy}})\) 折算同期限、同币种的年化复利回报；同时必须对两项现实摩擦留出安全折算：一是**估值收敛系数 \(\theta \in [0, 1]\)**——如果缺乏硬催化剂（如大额回购注销、分拆或周期反转兑现），市场未必在 24 个月内 100% 填平折价，无催化剂的深度价值股应将终点市价按 \(P_{T,i} = P_0 + \theta(V_{T,i} - P_0)\)（例如取 \(\theta = 0.5\)）或拉长收敛期折算，防止把“慢修复”高估成年化暴利；二是**税后不对称与几何复利视角**——应税账户盈利须缴资本利得税而年度资本亏损抵税存在上限，且大幅回撤对单路径复利（对数效用 \(\mathbb{E}[\ln(1+R)]\)）的伤害远大于同等幅度的算术均值收益：[^irs-tc409]
 
-$$\text{CAGR}_i(P_0) = \left(\frac{V_{T,i} + D_{\text{net},i}}{P_0(1 + c_{\text{buy}})}\right)^{1/T} - 1$$
+\[
+\text{CAGR}_i(P_0) = \left(\frac{V_{T,i} + D_{\text{net},i}}{P_0(1 + c_{\text{buy}})}\right)^{1/T} - 1
+\]
 
 <span data-text-versions id="nb-f05-text-rollforward">照这条公式算下来，哪怕现价 \(P_0\) 恰好等于今日内在价值 \(V_0\)，只要公司按预期路径兑现且估值未恶化，持有 \(T\) 年的税前期望回报就约等于折现率 \(r\) 本身，而非 0%<span data-text-detail>（以无现金分红、稳态折现率 \(r = 7.94\%\) 的 AMZN 教学分布为例：若某条路径今日折现值为 \(V_0\)，两年后未扭曲的终点价值约为 \(V_2 = V_0 \times 1.0794^2 \approx 1.1651\,V_0\)。因此按今日中枢 278 美元买入时，扣 0.20% 交易摩擦后的两年加权年化约为 +7.8%；只有在买价低于 278 美元、额外叠加估值回归收益时，年化回报才会显著甩开折现率与企业债门槛。若涉及跨境持仓，还须同步换算至生活或账户主币种，并按 IRS Publication 550 与 Topic 409 区分持有未满一年的短期利得与满一年的长期利得税率）</span>。[^irs-pub550]<sup>，</sup>[^irs-tc409]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 

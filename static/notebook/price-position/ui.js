@@ -68,7 +68,7 @@
     return {
       zone: "落出全部路径上沿（>$370）",
       counterparty: "买方对手盘（区间外）",
-      action: "触发遗漏与口径核查，严禁迎合市价上调权重",
+      action: "触发遗漏与口径核查，不迎合市价上调权重",
       tone: "neg",
       pinColor: "#b5483a"
     };

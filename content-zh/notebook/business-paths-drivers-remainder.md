@@ -144,51 +144,53 @@ Amazon（AMZN）与 Caterpillar（CAT）在 2026 年三季报披露的两组账�
 比凸性误差更普遍也更危险的算术陷阱，是随手把已知路径加权和除以 \((1 - r)\) 做**归一化抹平**。当已知路径权重之和为 \(1 - r\) 时，强行除以 \((1 - r)\) 等于暗中假设“那块未建模的余量世界，平均也能卖出与正常路径一模一样的高估值”。一旦余量实质上承载的是反垄断重罚、地缘断供或技术路线颠覆等纯下行冲击，这种归一化就会凭空抹掉尾部拖累。
 
 <figure class="flow-figure" id="nb-f02-convexity-fig" data-ff-views>
-<div class="ff-head"><p class="ff-title">分布凸性修正与纯下行余量防抹平纪律</p><div class="ff-switch" role="group" aria-label="切换算术校验" hidden><button type="button" data-ff-view-choice="remainder" aria-pressed="true">AMZN · 禁除以 (1 − r) 抹平余量</button><button type="button" data-ff-view-choice="convexity" aria-pressed="false">CAT · 敏感驱动偏斜与分布凸性</button></div></div>
+<div class="ff-head"><p class="ff-title">显式余量防抹平条形对照 &amp; 非线性凸性（Jensen 不等式）曲线</p><div class="ff-switch" role="group" aria-label="切换算术校验" hidden><button type="button" data-ff-view-choice="remainder" aria-pressed="true">AMZN · 删余量归一化虚增对照</button><button type="button" data-ff-view-choice="convexity" aria-pressed="false">非线性凸性曲线：E[V(x)] ≠ V(E[x])</button></div></div>
 <div class="rel-svg-wrap business-exchange" data-ff-only="remainder">
-<svg viewBox="0 0 720 190" role="img" aria-label="AMZN 余量抹平偏差对照：已知路径权重合计 0.90，另含 0.10 纯下行未知余量。若错误地将已知路径加权值除以 0.90 归一化，会把 10% 下行余量抬高至正常路径均值，虚增估值 +14.86 美元/股至 292.68 美元；正确做法是保留 0.10 显式余量权重并单列下行承压值，含余量基准回归 277.82 美元/股。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="f02-rm-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="16" y="22" width="298" height="146" rx="9" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="165" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b5483a">错误归一化：直接除以 (1 − r) = 0.90</text>
-  <text x="32" y="76" font-size="11.5" fill="#3c4c44">• 已知路径 ∑w_i = 0.90 · 纯下行余量 r = 0.10</text>
-  <text x="32" y="100" font-size="11.5" fill="#3c4c44">• 除以 0.90 默认下行余量也值 292.68 美元</text>
-  <text x="32" y="126" font-size="12" font-weight="700" fill="#b5483a">✕ 凭空虚增期望 +14.86 美元/股</text>
-  <text x="32" y="150" font-size="10.5" fill="#5e6d65">把真实存在的尾部拖累从数学上抹得一干二净</text>
-  <line x1="314" y1="95" x2="354" y2="95" stroke="#23695a" stroke-width="2" marker-end="url(#f02-rm-g)"/>
-  <rect x="360" y="22" width="344" height="146" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
-  <text x="532" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">合规报法：保留显式余量权重与上下界</text>
-  <text x="378" y="76" font-size="11.5" fill="#22392f">1. 不将已知路径权重强行放大凑成 100%</text>
-  <text x="378" y="100" font-size="11.5" fill="#22392f">2. 按下行承压值计入 10% 余量：基准 277.82 美元/股</text>
-  <text x="378" y="124" font-size="11.5" fill="#22392f">3. 并列展示极端清零下界（r · 0）与含余量参考值</text>
-  <text x="378" y="150" font-size="10.5" font-weight="600" fill="#23695a">让组合风控层清楚看见未建模尾部的最大敞口</text>
+<svg viewBox="0 0 720 186" role="img" aria-label="余量防抹平真比例条形对照图：AMZN 审定含 10% 纯下行余量基准为 277.82 美元，若直接删去余量除以 0.9 重新归一化则会虚增 14.86 美元至 292.68 美元；下方对照百元三路径小账，含余量真实期望 98.00 元，错误归一化虚增 6.44 元至 104.44 元。" xmlns="http://www.w3.org/2000/svg">
+  <text x="18" y="30" font-size="12.5" font-weight="700" fill="#22392f">Amazon（AMZN）每股价值：删去 10% 余量凭空虚增 +$14.86</text>
+  <text x="18" y="60" font-size="12" fill="#3c4c44">含 10% 余量审定基准</text>
+  <rect x="170" y="46" width="380" height="20" rx="4" fill="#145343"/>
+  <text x="558" y="60" font-size="12" font-weight="700" fill="#145343">$277.82</text>
+  <text x="18" y="90" font-size="12" fill="#3c4c44">错误除以 (1−r) 初稿</text>
+  <rect x="170" y="76" width="380" height="20" rx="4" fill="#6b9f8c"/>
+  <rect x="550" y="76" width="48" height="20" rx="0 4 4 0" fill="#b5483a"/>
+  <text x="606" y="90" font-size="12" font-weight="700" fill="#b5483a">$292.68（+$14.86）</text>
+  <line x1="18" y1="112" x2="700" y2="112" stroke="#dfe5dc" stroke-dasharray="4 3"/>
+  <text x="18" y="136" font-size="12" fill="#3c4c44">百元小账 · 含余量</text>
+  <rect x="170" y="122" width="340" height="18" rx="4" fill="#23695a"/>
+  <text x="518" y="136" font-size="12" font-weight="700" fill="#23695a">98.00 元</text>
+  <text x="18" y="164" font-size="12" fill="#3c4c44">百元小账 · 删余量</text>
+  <rect x="170" y="150" width="340" height="18" rx="4" fill="#7ba895"/>
+  <rect x="510" y="150" width="36" height="18" rx="0 4 4 0" fill="#b5483a"/>
+  <text x="554" y="164" font-size="12" font-weight="700" fill="#b5483a">104.44 元（+6.44）</text>
 </svg>
 </div>
 <div class="rel-svg-wrap business-exchange" data-ff-only="convexity" hidden>
-<svg viewBox="0 0 720 190" role="img" aria-label="CAT 敏感驱动偏斜与凸性校验：针对发电设备利润率、经销商库存恢复与稳态资本回报等敏感驱动设定带偏斜区间并做参数抽样，分布期望较众数单点估计高出 +4.23 美元/股，同时单列余量下界拖累 −3.34 美元/股，避免单点插值失真。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="f02-cv-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="16" y="22" width="214" height="146" rx="9" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
-  <text x="123" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#22392f">3–5 个高敏感驱动（CAT）</text>
-  <text x="30" y="76" font-size="11" fill="#3c4c44">• 发电分部营业利润率区间</text>
-  <text x="30" y="98" font-size="11" fill="#3c4c44">• 工程机械与矿业补库斜率</text>
-  <text x="30" y="120" font-size="11" fill="#3c4c44">• 增量产能资本回报率</text>
-  <text x="30" y="146" font-size="10.5" fill="#5e6d65">逐项写明上下沿与偏斜理由</text>
-  <line x1="230" y1="95" x2="266" y2="95" stroke="#23695a" stroke-width="2" marker-end="url(#f02-cv-g)"/>
-  <rect x="272" y="22" width="206" height="146" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="375" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">单点代入 vs. 分布抽样</text>
-  <text x="288" y="76" font-size="11" fill="#3c4c44">• 众数单点：V(E[x]) 线性插值</text>
-  <text x="288" y="100" font-size="11" fill="#23695a">• 分布均值：E[V(x)] 实测抽样</text>
-  <text x="288" y="126" font-size="11.5" font-weight="700" fill="#23695a">凸性修正：+4.23 美元/股</text>
-  <text x="288" y="148" font-size="10.5" fill="#5e6d65">同时单列余量下界 −3.34 美元</text>
-  <line x1="478" y1="95" x2="514" y2="95" stroke="#23695a" stroke-width="2" marker-end="url(#f02-cv-g)"/>
-  <rect x="520" y="22" width="184" height="146" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
-  <text x="612" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">输出完整价值分布</text>
-  <text x="612" y="78" text-anchor="middle" font-size="11.5" fill="#22392f">p10 / p50 / p90 分位</text>
-  <text x="612" y="102" text-anchor="middle" font-size="11.5" fill="#22392f">＋ 含余量期望区间</text>
-  <text x="612" y="130" text-anchor="middle" font-size="10.5" fill="#5e6d65">供下游赔率比较与</text>
-  <text x="612" y="148" text-anchor="middle" font-size="10.5" fill="#5e6d65">期权行权价直接调用</text>
+<svg viewBox="0 0 720 206" role="img" aria-label="非线性价值曲线与 Jensen 不等式示意图：横轴为关键经营驱动 x（如产能利用率或长期增速），纵轴为企业价值 V(x)。因高经营杠杆与折现分母 (r−g) 的倒数放大，V(x) 呈向上弯曲的凸曲线；连接低位 x1 与高位 x2 的割线中点 E[V(x)] 明显高于均值代入点 V(E[x])，若驱动分布向下偏斜（凹形风险）则 E[V(x)] 显著低于 V(E[x])。" xmlns="http://www.w3.org/2000/svg">
+  <line x1="70" y1="172" x2="430" y2="172" stroke="#5e6d65" stroke-width="1.5"/>
+  <line x1="70" y1="22" x2="70" y2="172" stroke="#5e6d65" stroke-width="1.5"/>
+  <text x="434" y="176" font-size="11.5" fill="#3c4c44">关键驱动 x</text>
+  <text x="20" y="34" font-size="11.5" fill="#3c4c44">价值 V(x)</text>
+  <path d="M90 160 Q 250 148 400 32" fill="none" stroke="#145343" stroke-width="2.8"/>
+  <line x1="130" y1="152" x2="370" y2="56" stroke="#a8743f" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <circle cx="130" cy="152" r="4.5" fill="#8f6033"/>
+  <circle cx="370" cy="56" r="4.5" fill="#8f6033"/>
+  <line x1="250" y1="104" x2="250" y2="172" stroke="#9aa89f" stroke-dasharray="3 2"/>
+  <circle cx="250" cy="104" r="5" fill="#b5483a"/>
+  <circle cx="250" cy="122" r="5" fill="#145343"/>
+  <line x1="250" y1="104" x2="250" y2="122" stroke="#b5483a" stroke-width="2.5"/>
+  <text x="250" y="188" text-anchor="middle" font-size="11.5" font-weight="700" fill="#22392f">E[x]（均值输入）</text>
+  <text x="262" y="102" font-size="11.5" font-weight="700" fill="#b5483a">E[V(x)]（分布期望）</text>
+  <text x="262" y="130" font-size="11.5" font-weight="700" fill="#145343">V(E[x])（单点代入）</text>
+  <rect x="466" y="34" width="236" height="136" rx="8" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
+  <text x="584" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#145343">为什么必须算分布期望</text>
+  <text x="480" y="84" font-size="11.5" fill="#3c4c44">• 折现分母 1/(r−g) 与杠杆</text>
+  <text x="488" y="102" font-size="11.5" fill="#3c4c44">让估值对驱动呈非线性弯曲</text>
+  <text x="480" y="126" font-size="11.5" fill="#3c4c44">• 仅代单点均值会漏掉凸性</text>
+  <text x="488" y="146" font-size="11.5" font-weight="700" fill="#b5483a">  右偏低估上行，左偏低估断崖</text>
 </svg>
 </div>
-<figcaption>点击切换两项算术校验。既要接住关键驱动非对称分布带来的凸性差额，也要守住不除以（1 − 余量）抹平下行风险的底线。</figcaption>
+<figcaption>第一页用真比例条形展示删除纯下行余量的虚增幅度；第二页画出非线性估值曲线，直观呈现单点代入 V(E[x]) 与分布期望 E[V(x)] 之间的 Jensen 落差。</figcaption>
 </figure>
 
 <span data-text-versions id="nb-f02-text-isolation">多分支建模还要严防**单分支假设跨路径串味**：某条竞争恶化分支里的让利或减值假设，只能作用于那条特定分支的利润表，不能误写成全局通扣去压低顺畅履约路径的现金流<span data-text-detail>（例如在 AMZN 路径树中，自研芯片向大客户让利属于特定竞争分支内的毛利率折让，按该分支权重折算对整体每股价值的影响为 −1.93 美元；若在汇总脚本里误写成全路径统一扣减，就会把影响夸大近四倍至 −7.63 美元/股）</span>。[^amzn-10q-26q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
@@ -198,39 +200,33 @@ Amazon（AMZN）与 Caterpillar（CAT）在 2026 年三季报披露的两组账�
 当组合同时跟踪同一条产业链上的多家公司时，各自独立拍脑袋定权重很容易闹出左右互搏的矛盾：一边在晶圆代工龙头模型里给“先进制程持续紧缺”配七成权重，转头又在光刻机或本土代工追赶者模型里按“明年行业全面过剩”定基准。消除跨公司假设打架的纪律，是先在赛道层面依据非价格供需证据统一定出**行业共享情景权重** \(w_{N_k}\) 与行业显式余量 \(r_N\)，再在每条行业情景内部拆出各家公司的执行分支与**条件权重** \(w_{i \mid N_k}\)（满足同一行业情景下 \(\sum_i w_{i \mid N_k} = 1\)），使单家公司的最终路径权重严格等于 \(w_{N_k} \times w_{i \mid N_k}\)。
 
 <figure class="flow-figure" id="nb-f02-shared-fig">
-<div class="ff-head"><p class="ff-title">同周期共享情景一致性：行业权重 × 公司条件权重（先进制程示例）</p><span class="ff-sub">先锁定统一的产业周期底盘，再在同一情景下区分各家公司的良率与份额条件概率</span></div>
+<div class="ff-head"><p class="ff-title">同周期共享情景面积树：行业权重 × 公司条件权重（先进制程示例）</p><span class="ff-sub">各列宽度严格按行业概率等比绘制（总和 1.00），避免跨公司假设左右互搏</span></div>
 <div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 205" role="img" aria-label="先进制程赛道共享情景分解图：左侧先定统一行业权重 N1 紧缺延续 0.42、N2 产能消化 0.33、N3 出口管制 0.15、N4 超级周期 0.05 与地缘冲突余量 0.05（加总 1.00）；中间以 N1（0.42）为例分解 INTC 内部条件权重：外部代工良率达标放量占 0.30（最终路径权重 0.42×0.30=0.126），良率滞后仅自用占 0.70（最终路径权重 0.42×0.70=0.294）；右侧同步衔接市场共识世界覆盖检验。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="f02-sh-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="14" y="18" width="218" height="168" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
-  <text x="123" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">1. 统一行业情景（先进制程）</text>
-  <text x="28" y="68" font-size="11" fill="#22392f">• N1 紧缺延续：w = 0.42</text>
-  <text x="28" y="90" font-size="11" fill="#22392f">• N2 2027H2 消化：w = 0.33</text>
-  <text x="28" y="112" font-size="11" fill="#22392f">• N3 管制升级：w = 0.15</text>
-  <text x="28" y="134" font-size="11" fill="#22392f">• N4 超级周期：w = 0.05</text>
-  <text x="28" y="156" font-size="11" font-weight="700" fill="#b5483a">• 地缘冲突余量：r_N = 0.05</text>
-  <text x="123" y="176" text-anchor="middle" font-size="10" fill="#5e6d65">行业底盘 ∑w_N + r_N = 1.00</text>
-  <line x1="232" y1="68" x2="266" y2="68" stroke="#23695a" stroke-width="2" marker-end="url(#f02-sh-g)"/>
-  <rect x="272" y="18" width="228" height="168" rx="9" fill="#ffffff" stroke="#23695a" stroke-width="1.4"/>
-  <text x="386" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#22392f">2. 条件分支（N1 下 INTC）</text>
-  <rect x="286" y="56" width="200" height="50" rx="6" fill="#fbfbf6" stroke="#b9d0c2" stroke-width="1.2"/>
-  <text x="296" y="76" font-size="10.5" font-weight="700" fill="#23695a">分支 A：外部客户良率达标（0.30）</text>
-  <text x="296" y="96" font-size="10.5" fill="#3c4c44">单票权重 = 0.42 × 0.30 = 0.126</text>
-  <rect x="286" y="116" width="200" height="50" rx="6" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.2"/>
-  <text x="296" y="136" font-size="10.5" font-weight="700" fill="#8f6033">分支 B：外部滞后仅内部自用（0.70）</text>
-  <text x="296" y="156" font-size="10.5" fill="#3c4c44">单票权重 = 0.42 × 0.70 = 0.294</text>
-  <line x1="500" y1="102" x2="532" y2="102" stroke="#23695a" stroke-width="2" marker-end="url(#f02-sh-g)"/>
-  <rect x="538" y="18" width="168" height="168" rx="9" fill="#fcf8f3" stroke="#a8743f" stroke-width="1.4"/>
-  <text x="622" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">3. 共识世界覆盖检验</text>
-  <text x="550" y="70" font-size="10.5" fill="#3c4c44">• 核查卖方一致预期对应</text>
-  <text x="550" y="88" font-size="10.5" fill="#3c4c44">  的营收与利润率落点</text>
-  <text x="550" y="112" font-size="10.5" fill="#23695a">• 若现有路径未覆盖，补</text>
-  <text x="550" y="130" font-size="10.5" fill="#23695a">  出对应经营分支防盲区</text>
-  <text x="550" y="156" font-size="10.5" font-weight="700" fill="#b5483a">• 权重仍只凭非价格证据</text>
-  <text x="550" y="172" font-size="10" fill="#5e6d65">  共识不自动获高权重</text>
+<svg viewBox="0 0 720 198" role="img" aria-label="先进制程共享情景等比面积树：总宽 660 像素按权重严格分割——N1 紧缺延续占 42%（内部再垂直拆出 INTC 代工良率达标 0.30 即全概率 12.6% 与良率爬坡偏慢 0.70 即 29.4%）、N2 产能消化占 33%、N3 出口管制占 15%、N4 超级周期占 5%、地缘冲突显式余量占 5%，五块之和严格等于 1.00。" xmlns="http://www.w3.org/2000/svg">
+  <text x="30" y="22" font-size="11.5" font-weight="700" fill="#22392f">行业共享情景层（水平宽度 ＝ 行业权重 w_Nk，合计 100%）</text>
+  <rect x="30" y="34" width="275" height="44" rx="4" fill="#145343"/>
+  <text x="167" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">N1 紧缺 (42%) × 达标 30% = 12.6%</text>
+  <text x="167" y="70" text-anchor="middle" font-size="10.5" fill="#d7ede2">INTC 外部代工顺利放量</text>
+  <rect x="30" y="82" width="275" height="84" rx="4" fill="#3a7d6a"/>
+  <text x="167" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">N1 紧缺 (42%) × 偏慢 70% = 29.4%</text>
+  <text x="167" y="138" text-anchor="middle" font-size="11" fill="#e6f2ec">TSM 稳收紧缺红利 · INTC 良率承压</text>
+  <rect x="309" y="34" width="216" height="132" rx="4" fill="#7ba895"/>
+  <text x="417" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">N2 产能消化</text>
+  <text x="417" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">33%</text>
+  <text x="417" y="132" text-anchor="middle" font-size="10.5" fill="#f3f8f4">扩产放缓 · 稼动回落</text>
+  <rect x="529" y="34" width="98" height="132" rx="4" fill="#a8743f"/>
+  <text x="578" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">N3 管制</text>
+  <text x="578" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">15%</text>
+  <rect x="631" y="34" width="28" height="132" rx="3" fill="#4e8777"/>
+  <text x="645" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">5%</text>
+  <rect x="663" y="34" width="28" height="132" rx="3" fill="#b5483a"/>
+  <text x="677" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">r5%</text>
+  <text x="645" y="184" text-anchor="middle" font-size="10.5" fill="#3c4c44">N4</text>
+  <text x="677" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b5483a">余量</text>
+  <text x="30" y="184" font-size="11" fill="#5e6d65">同一行业底盘下，任意公司所有路径面积之和严格闭合为 1.00</text>
 </svg>
 </div>
-<figcaption>行业景气同源而企业兑现各异：共享底盘直接服务于下游《组合共同暴露、共因上限与两层防线》的同因仓位汇总。</figcaption>
+<figcaption>等比面积图把抽象的联合概率 \(w_{N_k} \cdot w_{i|N_k}\) 变成肉眼可比的面积块：每家公司只在各自的垂直条带内拆分执行概率，行业底盘完全统一。</figcaption>
 </figure>
 
 收束整棵路径树前，还需走完最后一道防盲区工序——**市场共识覆盖检验**（呼应前篇受控通道二）。拿卖方一致预期的未来两年营收与营业利润率去对照已建好的路径集合：如果全部路径都偏在悲观一侧、连市场共识所描绘的经营局面都容纳不下，说明路径树漏掉了主流多头正在交易的世界线，应当按实现该业绩所需的物理产能与定价条件补出对应分支；但补出分支之后，给它分配多少权重依然只看在手订单、交期与竞争证据，绝不因为它是“市场共识”就顺手奉上最高权重。[^tsm-q3-26]

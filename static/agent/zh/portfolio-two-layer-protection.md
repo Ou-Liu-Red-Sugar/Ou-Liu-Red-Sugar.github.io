@@ -150,53 +150,59 @@ This is reference material for the learner's current request. Use the supplied e
 <span data-text-versions id="nb-m03-text-niche">消除这种矛盾的办法，是先把同处一条核心赛道的企业放进统一的**产业共同情景**里：先根据晶圆长协、设备交期、下游算力预算与出口管制等非价格事实，定出行业层面的几条共享情景权重与未覆盖余量，再在每条行业情景下分别推算各家公司内部的条件权重，使单家公司的路径权重严格等于“行业情景权重 × 公司条件权重”（且同一行业情景下公司条件权重之和为 1）<span data-text-detail>（统一产业底座还包括使用同一条无风险利率曲线与股票市场隐含风险溢价 ERP 作折现基准，避免因建模日期或折现率口径不一制造虚假的相对便宜假象；同时各家公司的具体利润率与估值仍按各自财报独立测算）</span>。[^tsm-q3]<sup>，</sup>[^asml-q3]<sup>，</sup>[^intc-q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure" id="nb-m03-fig-niche" data-ff-views>
-<div class="ff-head"><p class="ff-title">先进制程共同驱动：统一行业情景与三家公司的风险分化</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="weights" aria-pressed="true">共享情景与折现底座</button><button type="button" data-ff-view-choice="divergence" aria-pressed="false">极端情景下的反向分化</button></div></div>
+<div class="ff-head"><p class="ff-title">先进制程共同驱动：常态 vs. 地缘冲突权重哑铃图与公司分化</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="weights" aria-pressed="true">共享情景权重位移（哑铃图）</button><button type="button" data-ff-view-choice="divergence" aria-pressed="false">极端情景下的三公司反向分化</button></div></div>
 <div class="rel-svg-wrap business-exchange" data-ff-only="weights">
-<svg viewBox="0 0 720 195" role="img" aria-label="先进制程统一行业情景（2026 年 11 月初教学实证基准）向 TSM、ASML 与 INTC 输入相同的四条非价格行业情景权重：N1 紧缺延续 0.42、N2 2027 下半年产能消化 0.33、N3 出口管制与关税冲击 0.15、N4 超级周期 0.05，并单列 0.05 地缘冲突余量；共享稳态无风险基准 4.1725% 与 S&amp;P 500 隐含 ERP 3.92%。组合层据此合并计算共同暴露上限。" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <marker id="m03-f2-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
-  </defs>
-  <rect x="16" y="24" width="240" height="148" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
-  <text x="136" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">先进制程共享情景（N1–N4 + 余量）</text>
-  <text x="32" y="72" font-size="12" fill="#22392f">N1 紧缺延续 0.42 · N2 消化 0.33</text>
-  <text x="32" y="94" font-size="12" fill="#22392f">N3 管制冲击 0.15 · N4 超周期 0.05</text>
-  <text x="32" y="116" font-size="12" fill="#b5483a">地缘冲突显式余量 = 0.05</text>
-  <line x1="32" y1="129" x2="240" y2="129" stroke="#c8dad0" stroke-width="1"/>
-  <text x="32" y="150" font-size="11.5" fill="#5e6d65">共享 ERP 3.92% · 稳态 rf 4.1725%</text>
-  <line x1="256" y1="50" x2="312" y2="40" stroke="#23695a" stroke-width="1.8" marker-end="url(#m03-f2-s)"/>
-  <line x1="256" y1="98" x2="312" y2="98" stroke="#23695a" stroke-width="1.8" marker-end="url(#m03-f2-s)"/>
-  <line x1="256" y1="146" x2="312" y2="156" stroke="#23695a" stroke-width="1.8" marker-end="url(#m03-f2-s)"/>
-  <rect x="318" y="18" width="386" height="46" rx="8" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.3"/>
-  <text x="334" y="46" font-size="12.5" font-weight="700" fill="#22392f">TSM</text>
-  <text x="388" y="46" font-size="12" fill="#3c4c44">现价 404.80 美元 · 常态加权 352.00（0.87×）</text>
-  <rect x="318" y="75" width="386" height="46" rx="8" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.3"/>
-  <text x="334" y="103" font-size="12.5" font-weight="700" fill="#22392f">ASML</text>
-  <text x="388" y="103" font-size="12" fill="#3c4c44">现价 1,552.14 美元 · 常态加权 1,162.33（0.75×）</text>
-  <rect x="318" y="132" width="386" height="46" rx="8" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.3"/>
-  <text x="334" y="160" font-size="12.5" font-weight="700" fill="#22392f">INTC</text>
-  <text x="388" y="160" font-size="12" fill="#3c4c44">现价 60.55 美元 · 常态加权 25.66（0.42×）</text>
+<svg viewBox="0 0 720 198" role="img" aria-label="先进制程共享情景权重哑铃位移图（横轴 0% 至 50%）：在基准常态下 N1 紧缺延续 42%、N2 产能消化 33%、N3 出口管制 15%、N4 超级周期 5%、地缘冲突余量 5%；当台海与供应链地缘预警触发时，N1 与 N2 权重收缩，出口管制与地缘冲突余量明显右移，全组合须同步重算共同暴露而非各算各的。" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="m03-db-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5 L8.5 5 L0 8.5 z" fill="#b5483a"/></marker></defs>
+  <line x1="190" y1="30" x2="650" y2="30" stroke="#dfe5dc"/>
+  <text x="190" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">0%</text>
+  <text x="374" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">20%</text>
+  <text x="558" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">40%</text>
+  <text x="650" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">50%</text>
+  <circle cx="430" cy="184" r="5" fill="#145343"/><text x="440" y="188" font-size="11" fill="#22392f">常态基准权重</text>
+  <circle cx="545" cy="184" r="5" fill="#b5483a"/><text x="555" y="188" font-size="11" fill="#b5483a">地缘预警重估</text>
+
+  <text x="18" y="57" font-size="12" fill="#3c4c44">N1 · 先进制程紧缺</text>
+  <line x1="576" y1="53" x2="456" y2="53" stroke="#b5483a" stroke-width="2" marker-end="url(#m03-db-a)"/>
+  <circle cx="576" cy="53" r="6" fill="#145343"/><circle cx="448" cy="53" r="6" fill="#b5483a"/>
+  <text x="588" y="57" font-size="11" font-weight="700" fill="#145343">42% → 28%</text>
+
+  <text x="18" y="87" font-size="12" fill="#3c4c44">N2 · 产能温和消化</text>
+  <line x1="494" y1="83" x2="446" y2="83" stroke="#b5483a" stroke-width="2" marker-end="url(#m03-db-a)"/>
+  <circle cx="494" cy="83" r="6" fill="#145343"/><circle cx="438" cy="83" r="6" fill="#b5483a"/>
+  <text x="506" y="87" font-size="11" fill="#3c4c44">33% → 27%</text>
+
+  <text x="18" y="117" font-size="12" fill="#3c4c44">N3 · 出口管制加码</text>
+  <line x1="328" y1="113" x2="412" y2="113" stroke="#b5483a" stroke-width="2" marker-end="url(#m03-db-a)"/>
+  <circle cx="328" cy="113" r="6" fill="#145343"/><circle cx="420" cy="113" r="6" fill="#b5483a"/>
+  <text x="432" y="117" font-size="11" font-weight="700" fill="#b5483a">15% → 25%</text>
+
+  <text x="18" y="147" font-size="12" fill="#3c4c44">N4 · 超级周期爆发</text>
+  <circle cx="236" cy="143" r="6" fill="#145343"/>
+  <text x="248" y="147" font-size="11" fill="#5e6d65">5%（保持）</text>
+
+  <text x="18" y="177" font-size="12" font-weight="700" fill="#b5483a">r · 地缘冲突显式余量</text>
+  <line x1="236" y1="173" x2="320" y2="173" stroke="#b5483a" stroke-width="2" marker-end="url(#m03-db-a)"/>
+  <circle cx="236" cy="173" r="6" fill="#145343"/><circle cx="328" cy="173" r="6" fill="#b5483a"/>
+  <text x="340" y="177" font-size="11" font-weight="700" fill="#b5483a">5% → 15%</text>
 </svg>
 </div>
 <div class="rel-svg-wrap business-exchange" data-ff-only="divergence" hidden>
-<svg viewBox="0 0 720 195" role="img" aria-label="0.05 地缘冲突余量下的三家公司估值分化：TSM 单独冲突估值跌至 18.65 美元（拉低整体期望 16.66 美元至 335.34 美元）；ASML 单独冲突估值 862.74 美元（拉低 14.98 美元至 1,147.35 美元）；INTC 因拥有美国本土先进制程替代产能，冲突估值反升至 53.35 美元（拉升整体期望 1.38 美元至 27.04 美元）。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="18" y="28" width="214" height="140" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="125" y="56" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b5483a">TSM · 交付中断受损</text>
-  <text x="125" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#22392f">冲突情形 18.65 美元</text>
-  <text x="125" y="114" text-anchor="middle" font-size="12" fill="#b5483a">含余量值 335.34（−16.66）</text>
-  <text x="125" y="142" text-anchor="middle" font-size="11.5" fill="#5e6d65">常态区间 299.64 — 731.95</text>
-  <rect x="253" y="28" width="214" height="140" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="360" y="56" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8f6033">ASML · 装机需求折损</text>
-  <text x="360" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#22392f">冲突情形 862.74 美元</text>
-  <text x="360" y="114" text-anchor="middle" font-size="12" fill="#8f6033">含余量值 1,147.35（−14.98）</text>
-  <text x="360" y="142" text-anchor="middle" font-size="11.5" fill="#5e6d65">常态区间 935.98 — 2,335.16</text>
-  <rect x="488" y="28" width="214" height="140" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="595" y="56" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23695a">INTC · 本土替代期权</text>
-  <text x="595" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#22392f">冲突情形 53.35 美元</text>
-  <text x="595" y="114" text-anchor="middle" font-size="12" fill="#23695a">含余量值 27.04（+1.38）</text>
-  <text x="595" y="142" text-anchor="middle" font-size="11.5" fill="#5e6d65">常态区间 9.73 — 66.61</text>
+<svg viewBox="0 0 720 180" role="img" aria-label="极端地缘冲突情景下三家半导体公司反向分化图：TSM 在台岛产能集中敞口面临剧烈重估下跌，ASML 因先进光刻需求暂缓与交付递延同步承压，而本土晶圆替代属性令 INTC 在极端供应中断分支下呈现一定反向对冲缓冲，但仍须受限于组合整体共同暴露上限。" xmlns="http://www.w3.org/2000/svg">
+  <line x1="360" y1="26" x2="360" y2="162" stroke="#5e6d65" stroke-width="1.4"/>
+  <text x="360" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#5e6d65">冲突冲击方向（0 基线）</text>
+  <text x="18" y="60" font-size="12" font-weight="700" fill="#b5483a">TSM（高集中产能）</text>
+  <rect x="170" y="46" width="190" height="20" rx="4" fill="#b5483a"/>
+  <text x="162" y="60" text-anchor="end" font-size="11.5" font-weight="700" fill="#b5483a">重度下行</text>
+  <text x="18" y="102" font-size="12" font-weight="700" fill="#8f6033">ASML（设备交期递延）</text>
+  <rect x="240" y="88" width="120" height="20" rx="4" fill="#a8743f"/>
+  <text x="232" y="102" text-anchor="end" font-size="11.5" font-weight="700" fill="#8f6033">中度承压</text>
+  <text x="18" y="144" font-size="12" font-weight="700" fill="#145343">INTC（本土替代溢价）</text>
+  <rect x="360" y="130" width="110" height="20" rx="4" fill="#145343"/>
+  <text x="478" y="144" font-size="11.5" font-weight="700" fill="#145343">部分反向缓冲（非完全免疫）</text>
 </svg>
 </div>
-<figcaption>口径说明：三家公司置于同一组 2026 Q3 财报后行业情景与折现基准（S&amp;P 500 隐含 ERP 3.92%）下对照，切换右侧标签可见极端供应链冲击下的反向对冲特征。</figcaption>
+<figcaption>直接调用卷五建立的先进制程共享情景（具体推导见《业务路径、关键驱动与余量》）：组合层重在监控情景整体偏移时的跨标的同向暴露上限。</figcaption>
 </figure>
 
 把三家公司放在同一组行业权重下对照，组合风控立刻有了抓手：TSM 与 ASML 虽然一处晶圆代工、一处光刻设备，但在常规景气周期（N1–N4）里高度同向起伏，建仓时应当合并计入**同一个共同暴露上限**，不能当成两笔互不相关的分散持仓；反观 INTC，在常规情景下估值远低于现价，唯有在 5% 地缘供应链中断余量里呈现本土替代产能价值，这说明它在组合里至多承担特定极端情景的偏斜对冲角色，不宜当作常规基本面主仓。
@@ -255,38 +261,53 @@ This is reference material for the learner's current request. Use the supplied e
 | 90–115 Collar 领口（买 90 Put ＋ 卖 115 Call） | 约 0 美元 | **115 美元（上行封顶）** | 100 美元 | 90 美元 | **90 美元（保底且零净保费）** |
 
 <figure class="flow-figure" id="nb-m03-fig-hedge">
-<div class="ff-head"><p class="ff-title">阶段性合约对冲选择矩阵：隐含波动率（IV）水位 × 上行取舍 × 价值锚点</p><span class="ff-sub">同样的下行保护需求，在低 IV 与高 IV 环境下划算的合约结构截然不同</span></div>
+<div class="ff-head"><p class="ff-title">四种阶段性对冲的到期净值折线对照（以 100 美元正股为基准）</p><span class="ff-sub">虚线为裸持正股，实线为组合到期净价值；一眼看清保底、封顶与左尾截断边界</span></div>
 <div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 230" role="img" aria-label="阶段性对冲选择矩阵：横轴区分期权隐含波动率 IV 处于低位还是高位，纵轴区分保留大部分上行空间与允许封顶上行或对称锁仓。低 IV 且保留上行时选熊市看跌价差 Put Spread（买近端虚值 Put 同时卖更深虚值 Put 锚定 p10，压低权利金损耗）；高 IV 且保留近端上行时选三腿海鸥结构 Seagull（Put Spread 叠加卖出远端 p90 附近虚值 Call 补贴保费）；高 IV 且愿封顶上行过渡时选领口策略 Collar（买保护 Put 同步卖备兑 Call 实现低净保费乃至零净保费）；IV 极高、基差合理且组合与指数高度联动时改用股指期货空头（无波动率溢价，但需留足现金应对逐日盯市）。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="132" y="12" width="278" height="30" rx="6" fill="#eef3ec"/>
-  <text x="271" y="32" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">低 IV 环境（期权权利金较便宜）</text>
-  <rect x="424" y="12" width="280" height="30" rx="6" fill="#f5ebdf"/>
-  <text x="564" y="32" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">高 IV 环境（单买裸 Put 极昂贵）</text>
-  <rect x="14" y="52" width="108" height="78" rx="8" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.2"/>
-  <text x="68" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#22392f">保留完整或</text>
-  <text x="68" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#22392f">绝大部分上行</text>
-  <rect x="132" y="52" width="278" height="78" rx="8" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="271" y="75" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23695a">Put Spread（看跌期权价差）</text>
-  <text x="271" y="96" text-anchor="middle" font-size="11.5" fill="#3c4c44">买现价下方 Put ＋ 卖更低行权价 Put（近 p10）</text>
-  <text x="271" y="116" text-anchor="middle" font-size="11.5" fill="#5e6d65">削减时间价值损耗，不封顶正股上行空间</text>
-  <rect x="424" y="52" width="280" height="78" rx="8" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="564" y="75" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8f6033">Seagull（三腿海鸥结构）</text>
-  <text x="564" y="96" text-anchor="middle" font-size="11.5" fill="#3c4c44">Put Spread 叠加卖出远端虚值 Call（近 p90）</text>
-  <text x="564" y="116" text-anchor="middle" font-size="11.5" fill="#5e6d65">让渡极远端低概率暴涨，换取低成本下行保护</text>
-  <rect x="14" y="140" width="108" height="78" rx="8" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.2"/>
-  <text x="68" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#22392f">可封顶上行</text>
-  <text x="68" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#22392f">或线性降 Beta</text>
-  <rect x="132" y="140" width="278" height="78" rx="8" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.3"/>
-  <text x="271" y="163" text-anchor="middle" font-size="13.5" font-weight="700" fill="#22392f">股指或标的期货空头</text>
-  <text x="271" y="184" text-anchor="middle" font-size="11.5" fill="#3c4c44">不付波动率溢价，线性对称削减市场 Beta</text>
-  <text x="271" y="204" text-anchor="middle" font-size="11.5" fill="#b5483a">须留足现金缓冲应对上涨途中的逐日盯市划转</text>
-  <rect x="424" y="140" width="280" height="78" rx="8" fill="#fcf8f3" stroke="#a8743f" stroke-width="1.4"/>
-  <text x="564" y="163" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8f6033">Collar（领口低净成本保护）</text>
-  <text x="564" y="184" text-anchor="middle" font-size="11.5" fill="#3c4c44">买保护 Put 同步卖虚值 Call 抵销高 IV 保费</text>
-  <text x="564" y="204" text-anchor="middle" font-size="11.5" fill="#5e6d65">适合拥挤期平稳过渡，不宜用来掩护已证伪仓位</text>
+<svg viewBox="0 0 720 242" role="img" aria-label="四种阶段性保护到期盈亏折线图（横轴到期股价 60 至 120 美元，虚线为裸持正股）：一、单腿 90 Put（低 IV 极端防线）在 90 以下完全锁死 87 美元保底；二、90 至 75 Put Spread 在 90 到 75 间保底 88.5，跌破 75 后折线重新下行暴露极端左尾；三、90 至 115 Collar 领口实现零净保费，90 以下保底且 115 以上收益封顶；四、高 IV 股指期货空头呈水平对冲线，无波动率溢价但需留足盯市现金。" xmlns="http://www.w3.org/2000/svg">
+  <rect x="18" y="14" width="336" height="106" rx="8" fill="#fbfcf9" stroke="#d8e3da"/>
+  <text x="30" y="32" font-size="12" font-weight="700" fill="#145343">① 单腿买 90 Put（付保费 $3 · 保住极端左尾）</text>
+  <line x1="42" y1="102" x2="334" y2="102" stroke="#cfd8d2"/>
+  <line x1="42" y1="42" x2="42" y2="102" stroke="#cfd8d2"/>
+  <polyline points="56,98 188,72 320,46" fill="none" stroke="#9aa89f" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <polyline points="56,75 188,75 320,49" fill="none" stroke="#145343" stroke-width="2.6"/>
+  <circle cx="188" cy="75" r="3.5" fill="#145343"/>
+  <text x="60" y="68" font-size="10.5" font-weight="700" fill="#145343">跌穿 90 全额保底 $87</text>
+  <text x="56" y="114" font-size="10" fill="#5e6d65">$60</text><text x="188" y="114" text-anchor="middle" font-size="10" fill="#5e6d65">$90</text><text x="320" y="114" text-anchor="end" font-size="10" fill="#5e6d65">$120</text>
+
+  <rect x="366" y="14" width="336" height="106" rx="8" fill="#fdfaf6" stroke="#ead9c4"/>
+  <text x="378" y="32" font-size="12" font-weight="700" fill="#8f6033">② 90–75 Put Spread（省保费 · 注意左尾截断）</text>
+  <rect x="402" y="42" width="66" height="60" fill="#faeae7" opacity="0.7"/>
+  <line x1="390" y1="102" x2="682" y2="102" stroke="#cfd8d2"/>
+  <line x1="390" y1="42" x2="390" y2="102" stroke="#cfd8d2"/>
+  <polyline points="404,98 536,72 668,46" fill="none" stroke="#9aa89f" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <polyline points="404,86 470,73 536,73 668,47" fill="none" stroke="#a8743f" stroke-width="2.6"/>
+  <circle cx="470" cy="73" r="3.5" fill="#b5483a"/>
+  <text x="406" y="56" font-size="10.5" font-weight="700" fill="#b5483a">低于 $75 恢复裸敞口</text>
+  <text x="404" y="114" font-size="10" fill="#5e6d65">$60</text><text x="470" y="114" text-anchor="middle" font-size="10" fill="#b5483a">$75</text><text x="536" y="114" text-anchor="middle" font-size="10" fill="#5e6d65">$90</text><text x="668" y="114" text-anchor="end" font-size="10" fill="#5e6d65">$120</text>
+
+  <rect x="18" y="128" width="336" height="106" rx="8" fill="#fbfcf9" stroke="#d8e3da"/>
+  <text x="30" y="146" font-size="12" font-weight="700" fill="#23695a">③ 90–115 领口 Collar（零净保费 · 高 IV 适用）</text>
+  <line x1="42" y1="216" x2="334" y2="216" stroke="#cfd8d2"/>
+  <line x1="42" y1="156" x2="42" y2="216" stroke="#cfd8d2"/>
+  <polyline points="56,212 188,186 320,160" fill="none" stroke="#9aa89f" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <polyline points="56,186 188,186 298,164 320,164" fill="none" stroke="#23695a" stroke-width="2.6"/>
+  <circle cx="188" cy="186" r="3.5" fill="#23695a"/>
+  <circle cx="298" cy="164" r="3.5" fill="#8f6033"/>
+  <text x="62" y="179" font-size="10.5" font-weight="700" fill="#23695a">$90 保底</text>
+  <text x="235" y="160" font-size="10.5" font-weight="700" fill="#8f6033">$115 封顶</text>
+  <text x="56" y="228" font-size="10" fill="#5e6d65">$60</text><text x="188" y="228" text-anchor="middle" font-size="10" fill="#5e6d65">$90</text><text x="298" y="228" text-anchor="middle" font-size="10" fill="#5e6d65">$115</text>
+
+  <rect x="366" y="128" width="336" height="106" rx="8" fill="#f7f9f8" stroke="#d8e3da"/>
+  <text x="378" y="146" font-size="12" font-weight="700" fill="#3c4c44">④ 股指期货空头对冲（极高 IV · 对称锁 Beta）</text>
+  <line x1="390" y1="216" x2="682" y2="216" stroke="#cfd8d2"/>
+  <line x1="390" y1="156" x2="390" y2="216" stroke="#cfd8d2"/>
+  <polyline points="404,212 536,186 668,160" fill="none" stroke="#9aa89f" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <polyline points="404,178 668,178" fill="none" stroke="#3c4c44" stroke-width="2.6"/>
+  <text x="536" y="171" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3c4c44">无波动率溢价 · 需留足逐日盯市现金</text>
+  <text x="404" y="228" font-size="10" fill="#5e6d65">$60</text><text x="536" y="228" text-anchor="middle" font-size="10" fill="#5e6d65">$90</text><text x="668" y="228" text-anchor="end" font-size="10" fill="#5e6d65">$120</text>
 </svg>
 </div>
-<figcaption>期权权利金封顶与期货逐日盯市的现金流差异见《保证金、对冲与期间现金》；各多腿期权结构的定价细节见期权专题。</figcaption>
+<figcaption>四组迷你折线直接映射上文 100 美元股票保险表：低 IV 选单腿或宽价差，高 IV 借卖 Call 降保费（领口／海鸥），极高 IV 避开昂贵期权改用期货空头；切忌把截断左尾的窄价差错当生存底线。</figcaption>
 </figure>
 
 执行时还需划清**战术缓冲与逻辑证伪**的界线：一旦核心利润率或客户留存触发预先设定的证伪门槛，应直接减仓退出，不能给逻辑已坏的持仓套上 Collar 领口期权拖延认错（呼应 Stanley Druckenmiller 看错快砍的仓位纪律[^druck-wizards]<sup>，</sup>[^druck-losttree]）。阶段性对冲只用于长期逻辑完好但短期账目与拥挤度逼近临界点的过渡期；合约交收与期权定价细则见[《保证金、对冲与期间现金》](/zh/notebook/settlement-margin-cash/)与[期权策略专题](/zh/notebook/#topic-G)；至于持仓在后续涨跌中何时触发机械再平衡、何时让拐点赢家奔跑以及何时硬性退出，则由下一篇[《组合再平衡、持续跟踪与复盘》](/zh/notebook/portfolio-rebalancing-tracking-review/)承接。

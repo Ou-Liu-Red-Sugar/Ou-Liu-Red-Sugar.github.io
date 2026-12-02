@@ -201,6 +201,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261202a">
+<link rel="stylesheet" href="/notebook/labs/lab-base.css?v=20261202a">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 判断周期股为什么常在利润最靓丽时见顶、亏损最惨烈时见底，先看一家 **100 元奶茶杯厂的四季牛鞭小账**：第 1 季度终端奶茶销量只多卖了 10%（100 → 110），门店为了防止旺季断货把安全库存从 10 补到 30，交给杯厂的订单立刻跳涨 30%（100 → 130）；第 2 季度杯厂按高景气再扩一条产线，却在第 3 季度遇上终端销量回稳（110 → 110）——门店停止补库甚至反手消化多备的 20 个库存，杯厂订单瞬间跌到 90（环比 −31%），固定折旧与过剩存货同时砸穿利润表。
@@ -313,6 +314,37 @@ This is reference material for the learner's current request. Use the supplied e
 
 <span data-text-versions id="nb-d06-text-cmi-cat">评估 L5 电力设备的真实周期位置，需同时拆开非 AI 传统分部的对冲拖累与电网并网瓶颈<span data-text-detail>（CAT 工程机械在北美住宅建设同比降 8.8%、美国整体建设降 2.7% 的背景下存在 20%–31% 下行经营杠杆，使合并层面 Minsky 覆盖率仅 1.58 倍 OCF / 1.26 倍 FCF，与制造业务单独口径的 28.64 倍 / 23.59 倍形成鲜明反差；CMI 则面对动力系统前 9 个月 EBITDA 利润率 26.3% 及数据中心收入由 35 亿美元迈向约 50 亿美元的同时，北美 Class 8 重卡 10 月订单同比降 36%（FTR）/ 45%（ACT）、Accelera 每年亏损 2.6–2.9 亿美元，且德州 TCEQ 等多州环评冻结冲击 2028 年 62.2 GW 管线中 48% 项目的进度上限）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
+<figure class="flow-figure nb-lab" id="nb-d06-cycle-lab" data-d06-cycle-lab>
+<div class="ff-head"><p class="ff-title">互动波形器：牛鞭效应四季放大与买方不可撤销租约跑道压力</p><span class="ff-sub">拖动终端需求变动、渠道安全库存倍数与刚性租约占比，直观看清上游订单怎样剧烈反转</span></div>
+<div class="lab-presets" role="group" aria-label="选择周期情景预设" hidden>
+  <button type="button" data-d06-preset="tea" aria-pressed="false">奶茶杯厂温和补库</button>
+  <button type="button" data-d06-preset="memory" aria-pressed="true">存储芯片周期（MU 镜鉴）</button>
+  <button type="button" data-d06-preset="ai" aria-pressed="false">高租约棘轮算力扩产</button>
+</div>
+<div class="lab-grid">
+  <div class="lab-panel">
+    <div class="lab-ctrl"><label for="d06-shock">Q1 终端真实需求跳变</label><output data-d06-out="shock">+20%</output><input id="d06-shock" type="range" min="-15" max="25" step="5" value="20" data-d06-in="shock" disabled></div>
+    <div class="lab-ctrl"><label for="d06-mult">渠道安全库存放大倍数</label><output data-d06-out="mult">2.2×</output><input id="d06-mult" type="range" min="0.5" max="2.5" step="0.1" value="2.2" data-d06-in="mult" disabled></div>
+    <div class="lab-ctrl"><label for="d06-rigid">买方不可撤销租约／承诺占比</label><output data-d06-out="rigid">45%</output><input id="d06-rigid" type="range" min="10" max="70" step="5" value="45" data-d06-in="rigid" disabled></div>
+  </div>
+  <div class="lab-output">
+    <div class="lab-kpis">
+      <div class="lab-kpi"><span>上游 Q1 订单冲高</span><strong class="is-warn" data-d06-out="peak">+64%</strong></div>
+      <div class="lab-kpi"><span>Q3 高点回撤</span><strong class="is-neg" data-d06-out="drop">−59%</strong></div>
+      <div class="lab-kpi"><span>紧缩期现金跑道</span><strong data-d06-out="runway">17 个月</strong></div>
+    </div>
+    <div class="lab-bars">
+      <div class="lab-bar-row"><span>Q1 抢货补库</span><div class="lab-bar-track"><div class="lab-bar-fill" data-d06-bar="q1" style="width:100%;background:#a8743f"></div></div><span class="lab-bar-val" data-d06-val="q1">164（终120）</span></div>
+      <div class="lab-bar-row"><span>Q2 高位延续</span><div class="lab-bar-track"><div class="lab-bar-fill" data-d06-bar="q2" style="width:84%;background:#a8743f"></div></div><span class="lab-bar-val" data-d06-val="q2">138（终120）</span></div>
+      <div class="lab-bar-row"><span>Q3 急刹去库</span><div class="lab-bar-track"><div class="lab-bar-fill" data-d06-bar="q3" style="width:41%;background:#b5483a"></div></div><span class="lab-bar-val" data-d06-val="q3">68（终108）</span></div>
+      <div class="lab-bar-row"><span>Q4 探底出清</span><div class="lab-bar-track"><div class="lab-bar-fill" data-d06-bar="q4" style="width:50%;background:#b5483a"></div></div><span class="lab-bar-val" data-d06-val="q4">82（终100）</span></div>
+    </div>
+    <p class="lab-note" data-d06-note aria-live="polite">终端仅变动 +20%，经 2.2× 安全库存放大后，上游 Q1 订单冲至 164、Q3 急跌至 68（高点回撤 −59%）；在不可撤销租约占 45% 下，紧缩期现金跑道约 17 个月。</p>
+  </div>
+</div>
+<figcaption>模拟基准：终端与上游初始指数均为 100；括号内“终”表示同期终端真实需求指数。即使终端需求仅仅放缓并未跌破期初 100，去库存叠加高租约棘轮仍会让上游订单腰斩。</figcaption>
+</figure>
+
 ## 历史闭环对照与周期转折的先导信号 {#nb-d06-measurement-falsification}
 
 把 2001 年 CSCO、2022–2024 年 MU 与 2026 年 AI 算力链放到同一张标尺上，决定一轮资本开支周期是温和消化还是剧烈出清，要盯住可事前追踪的物理与账目边界：
@@ -342,6 +374,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 产业周期放大了产能投放与需求波动的错位，但有些变化会直接改写整条产业链的成本曲线与产品形态。接下来在[《技术创新与商业化》](/zh/notebook/tech-innovation-commercialization/)检验一项新技术怎样跨过单位经济、良率爬坡与配套瓶颈，才算真正转化为股东自由现金流。
 
+
+<script src="/notebook/cycle-bullwhip/ui.js?v=20261202a" defer></script>
 [^fred-z1]: Board of Governors of the Federal Reserve System / FRED，[BOGZ1FU104122005Q：美国非金融企业公司债净发行](https://fred.stlouisfed.org/series/BOGZ1FU104122005Q)，截至 2026-06-30 基数 3,654.56 亿美元；五家跟踪买方净发债合计 2,259.77 亿美元（占比 61.8%）。
 [^amzn-10q]: Amazon.com, Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交，未起租租赁 1,649.2 亿美元、设备采购承诺 1,596.4 亿美元及 TTM 未付 PP&E 变动 +267.8 亿美元（服务器占比取自 FY2025 Form 10-K）。
 [^googl-10q]: Alphabet Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm)，2026-10-29 提交，Note 4（1,305.0 亿美元未起租租赁）、Note 5（219.0 亿美元股权出资承诺）及资本开支结构。

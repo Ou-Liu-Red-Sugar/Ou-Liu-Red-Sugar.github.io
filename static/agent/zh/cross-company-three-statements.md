@@ -220,17 +220,29 @@ This is reference material for the learner's current request. Use the supplied e
 </svg>
 </div>
 <div class="rel-svg-wrap business-exchange" data-ff-only="weighted" hidden>
-<svg viewBox="0 0 720 185" role="img" aria-label="AI 基础设施买卖双方增速对账：按简单等权算术平均计算，6 家买方资本开支平均增速 +110.60%、2 家芯片卖方收入增速 +66.03%，差值 +44.57 个百分点误报严重撕裂；改按美元总规模加权计算，买方合计 7,115.81 亿美元增速 +94.56%、卖方合计 3,920.73 亿美元增速 +74.14%，差值收敛至 +20.41 个百分点。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="18" y="24" width="326" height="138" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="181" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">失真口径：简单等权算术平均</text>
-  <text x="181" y="84" text-anchor="middle" font-size="12.5" fill="#22392f">6 家买方 +110.60% vs 2 家卖方 +66.03%</text>
-  <text x="181" y="114" text-anchor="middle" font-size="16" font-weight="700" fill="#b5483a">差值 +44.57 pp · 虚假撕裂警报</text>
-  <text x="181" y="140" text-anchor="middle" font-size="11.5" fill="#5e6d65">被体量较小、翻倍扩产的 ORCL / CRWV 拉偏</text>
-  <rect x="374" y="24" width="328" height="138" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
-  <text x="538" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">校准口径：美元总金额加权同比</text>
-  <text x="538" y="84" text-anchor="middle" font-size="11.5" fill="#22392f">买方 7,115.8 亿 +94.56% vs 卖方 3,920.7 亿 +74.14%</text>
-  <text x="538" y="114" text-anchor="middle" font-size="16" font-weight="700" fill="#23695a">差值 +20.41 pp · 上下游规模闭合</text>
-  <text x="538" y="140" text-anchor="middle" font-size="11.5" fill="#5e6d65">按合计美元盘子度量产业链真实资金吞吐</text>
+<svg viewBox="0 0 720 198" role="img" aria-label="简单等权平均对比美元规模加权双柱图（横轴增速 0% 至 120%）：左侧简单等权平均因纳入小体量高增速样本，报出买方资本开支同比正 110.6%、卖方收入同比正 66.0%，制造出正 44.6 个百分点假性裂口警报；右侧改按美元总金额加权后，买方同比正 94.6% 对比卖方正 74.1%，真实增速差大幅收敛至约 20 个百分点。" xmlns="http://www.w3.org/2000/svg">
+  <line x1="184" y1="30" x2="680" y2="30" stroke="#dfe5dc"/>
+  <text x="184" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">0%</text>
+  <text x="349" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">40%</text>
+  <text x="515" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">80%</text>
+  <text x="680" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">120%</text>
+  <text x="18" y="54" font-size="12" font-weight="700" fill="#b5483a">简单等权（易失真）</text>
+  <text x="18" y="74" font-size="11" fill="#5e6d65">6 买方 CapEx vs 卖方</text>
+  <rect x="184" y="40" width="457" height="17" rx="3" fill="#b5483a"/>
+  <text x="647" y="53" font-size="11.5" font-weight="700" fill="#b5483a">+110.6%</text>
+  <rect x="184" y="61" width="273" height="17" rx="3" fill="#c79e6e"/>
+  <text x="464" y="74" font-size="11.5" font-weight="700" fill="#8f6033">+66.0%（假警报差 +44.6 pp）</text>
+
+  <line x1="18" y1="100" x2="700" y2="100" stroke="#dfe5dc" stroke-dasharray="4 3"/>
+
+  <text x="18" y="130" font-size="12" font-weight="700" fill="#145343">美元规模加权（真实）</text>
+  <text x="18" y="150" font-size="11" fill="#5e6d65">总金额对账 · 覆盖 55%</text>
+  <rect x="184" y="116" width="391" height="17" rx="3" fill="#145343"/>
+  <text x="582" y="129" font-size="11.5" font-weight="700" fill="#145343">+94.6%</text>
+  <rect x="184" y="137" width="306" height="17" rx="3" fill="#4e8777"/>
+  <text x="498" y="150" font-size="11.5" font-weight="700" fill="#23695a">+74.1%（真实差约 +20 pp）</text>
+
+  <text x="184" y="182" font-size="11" fill="#5e6d65">注：跨公司财年截止月不同且存在 ODM 交付时滞，增速差宜看整数级量级而非两位小数</text>
 </svg>
 </div>
 <figcaption>点击切换时序背离与规模加权视角。剔除小基数等权噪音后，才能把注意力集中到真正紧绷的表外租赁与信用传导上。</figcaption>
@@ -247,40 +259,39 @@ This is reference material for the learner's current request. Use the supplied e
 <span data-text-versions id="nb-i02-text-study">我们将全美企业债净发行与信用利差，同六家核心算力买方的现金流及表外租约、六家关键芯片与设备卖方的预收款及表外兜底并排对账，集中定位资金链最紧绷的环节<span data-text-detail>（买方涵盖 Alphabet（GOOGL）、Amazon（AMZN）、Microsoft（MSFT）、Meta Platforms（META）、ORCL 与 CRWV；卖方涵盖 Caterpillar（CAT）、ASML Holding（ASML）、TSMC（TSM）、NVDA、AVGO 与 Dell Technologies（DELL）。同时如实单列公开披露盲区，如非公开存储长协交割价与各州环评积压，不用传闻勉强填数）</span>。[^fed-z1]<sup>，</sup>[^googl-q3]<sup>，</sup>[^cat-q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure" id="nb-i02-fig-study">
-<div class="ff-head"><p class="ff-title">AI 基础设施资金链全景对账：宏观信用、买方缺口与卖方担保</p><span class="ff-sub">三环并置可见：公开债市整体仍宽，但高杠杆买方缺口已借预收与担保传回上游</span></div>
+<div class="ff-head"><p class="ff-title">AI 基础设施资金链三环桑基流图（2026 Q3 压力截面）</p><span class="ff-sub">连线粗细映射资金体量，一眼追踪债市资金经买方资本开支与租约流向上游、再借担保逆向回流</span></div>
 <div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 218" role="img" aria-label="AI 基础设施资金链三环对账图（2026 Q3 财报截面）：第一环宏观信用与发债底座显示 Moody's Baa 利差 1.538% 与美联储超额债券溢价 EBP −0.39% 仍处宽松位，但五家买方已吸纳全美非金融企业净发债（Fed Z.1）的 61.8%，且 CRWV 2032 债券收益率达约 15.0%；第二环买方现金与表外承诺显示四巨头资本开支与经营现金流增速差达 +60.5 个百分点，六家买方未起租租赁合计 1.34 万亿美元，AMZN、ORCL、CRWV 三家扣 CapEx 后呈 Minsky 庞氏姿态，GOOGL 去重后表外兜底达 985 亿美元；第三环卖方预收与信用回流显示 CAT、ASML、TSM 预收款领先收入 1 至 4 季，同时 NVDA（1,085 亿美元）与 AVGO（约 430 亿美元）合计背负约 1,515 亿美元表外租赁与残值担保，DELL 厂商融资半年拖累经营现金流 64.04 亿美元。" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <marker id="i02-f4-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
-    <marker id="i02-f4-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker>
-  </defs>
-  <rect x="14" y="18" width="214" height="180" rx="10" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
-  <text x="121" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">一、宏观信用与债市容量</text>
-  <text x="28" y="68" font-size="11.5" fill="#3c4c44">• Baa 利差 1.538% / EBP −0.39%</text>
-  <text x="28" y="90" font-size="11.5" fill="#3c4c44">• 金融条件指数 NFCI −0.459</text>
-  <text x="28" y="112" font-size="11.5" fill="#b5483a">• CRWV 2032 债收益率 ~15.0%</text>
-  <text x="28" y="134" font-size="11.5" fill="#5e6d65">• 边缘租户与投资级巨头明显分层</text>
-  <text x="28" y="166" font-size="11" fill="#8f6033">挤出：5 家买方占全美净发债 61.8%</text>
-  <line x1="228" y1="108" x2="252" y2="108" stroke="#a8743f" stroke-width="2" marker-end="url(#i02-f4-a)"/>
-  <rect x="258" y="18" width="214" height="180" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="365" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">二、买方现金缺口与表外棘轮</text>
-  <text x="272" y="68" font-size="11.5" fill="#3c4c44">• 四巨头 CapEx−OCF 差 +60.5 pp</text>
-  <text x="272" y="90" font-size="11.5" fill="#3c4c44">• 6 买方未起租租赁 1.34 万亿美元</text>
-  <text x="272" y="112" font-size="11.5" fill="#b5483a">• 3/6 扣 CapEx 落入庞氏区间</text>
-  <text x="272" y="134" font-size="11.5" fill="#5e6d65">  （AMZN / ORCL / CRWV）</text>
-  <text x="272" y="166" font-size="11" fill="#b5483a">GOOGL 非重叠表外兜底 985 亿美元</text>
-  <line x1="472" y1="80" x2="496" y2="80" stroke="#a8743f" stroke-width="2" marker-end="url(#i02-f4-a)"/>
-  <line x1="496" y1="146" x2="472" y2="146" stroke="#b5483a" stroke-width="2" marker-end="url(#i02-f4-r)"/>
-  <rect x="502" y="18" width="204" height="180" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="604" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">三、卖方预收与信用风险回流</text>
-  <text x="516" y="68" font-size="11.5" fill="#3c4c44">• CAT / ASML / TSM 预收款充沛</text>
-  <text x="516" y="90" font-size="11.5" fill="#3c4c44">• NVDA 1,085 亿 + AVGO 430 亿</text>
-  <text x="516" y="112" font-size="11.5" fill="#b5483a">  表外租赁与残值担保 ~1,515 亿</text>
-  <text x="516" y="134" font-size="11.5" fill="#8f6033">• DELL 融资应收拖累 OCF −64 亿</text>
-  <text x="516" y="166" font-size="11" fill="#5e6d65">盲区备案：非公开合约价与环评</text>
+<svg viewBox="0 0 720 220" role="img" aria-label="AI 基础设施资金链三环双向桑基流图：左侧第一环美国非金融企业债市净发行 3,655 亿美元中有 61.8%（2,260 亿美元）流向五家算力买方；中间第二环六家买方 TTM 资本开支达 7,116 亿美元（OCF 7,307 亿）并背负 1.34 万亿美元表外未起租租赁承诺，资金大动脉流向右侧第三环芯片与设备卖方（NVDA 与 AVGO 合计 3,921 亿，覆盖 55%）；同时下方红色回流带标注上游芯片商签下约 1,515 亿美元表外租赁担保与循环投资，将下游信用敞口逆向带回卖方。" xmlns="http://www.w3.org/2000/svg">
+  <path d="M186 78 C 228 78, 228 78, 266 78" fill="none" stroke="#a8743f" stroke-opacity="0.38" stroke-width="24"/>
+  <path d="M454 78 C 496 78, 496 72, 534 72" fill="none" stroke="#145343" stroke-opacity="0.32" stroke-width="34"/>
+  <path d="M534 164 C 494 188, 494 188, 454 164" fill="none" stroke="#b5483a" stroke-opacity="0.45" stroke-width="14"/>
+  <text x="494" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#b5483a">← $1,515 亿担保／循环回流</text>
+  <text x="226" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#8f6033">占净发债 61.8%</text>
+  <text x="494" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#145343">芯片/设备订单＋预收 →</text>
+
+  <rect x="16" y="24" width="170" height="150" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
+  <text x="101" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">一环 · 宏观信用</text>
+  <text x="28" y="76" font-size="11.5" fill="#3c4c44">• Baa 利差 1.54%</text>
+  <text x="28" y="98" font-size="11.5" fill="#3c4c44">• EBP −0.39%（宽松）</text>
+  <text x="28" y="122" font-size="11.5" font-weight="700" fill="#8f6033">• 5 买方净发债 $2,260 亿</text>
+  <text x="28" y="146" font-size="11" fill="#b5483a">• 边缘租户债息 ~15%</text>
+
+  <rect x="266" y="24" width="188" height="150" rx="9" fill="#ffffff" stroke="#145343" stroke-width="1.6"/>
+  <text x="360" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#145343">二环 · 六家买方</text>
+  <text x="278" y="76" font-size="11.5" fill="#3c4c44">• TTM CapEx $7,116 亿</text>
+  <text x="278" y="98" font-size="11.5" fill="#3c4c44">• OCF $7,307 亿（薄缓冲）</text>
+  <text x="278" y="122" font-size="11.5" font-weight="700" fill="#b5483a">• 未起租租赁 $1.34 万亿</text>
+  <text x="278" y="146" font-size="11" fill="#5e6d65">• 剔除循环融资重算真需求</text>
+
+  <rect x="534" y="24" width="170" height="150" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
+  <text x="619" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">三环 · 六家卖方</text>
+  <text x="546" y="76" font-size="11.5" fill="#3c4c44">• 芯片覆 55%（$3,921 亿）</text>
+  <text x="546" y="98" font-size="11.5" fill="#3c4c44">• CAT 积压 $780 亿</text>
+  <text x="546" y="122" font-size="11.5" font-weight="700" fill="#23695a">• 预收提前 1–4 季转移</text>
+  <text x="546" y="146" font-size="11" font-weight="700" fill="#b5483a">• 表外担保 $1,515 亿</text>
 </svg>
 </div>
-<figcaption>单看上游利润率一片繁荣，拉通三环对账后才能看清下游发债挤出与上游担保回流怎样绑在同一根信用绳索上。</figcaption>
+<figcaption>与 2001 年 CSCO 供应商融资历史闭环对照：上方绿色主干流向上游确认收入，下方红色回流带一旦遇下游融资收缩就会反向转为表内赔付与存货减值。</figcaption>
 </figure>
 
 三环并置后，分散在十几份季报与宏观统计里的发债挤出、表外租约棘轮和上游担保回流便连成同一条传导链，直接提示组合层“哪些持仓正绑在同一根信用绳索上、何时需收紧共同暴露或评估阶段性对冲”。跨公司汇总的数据越多，附注重算与标签漏抓的风险也随之放大，主线收束篇[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/)接着拆解口径排雷与前向复盘闭环。

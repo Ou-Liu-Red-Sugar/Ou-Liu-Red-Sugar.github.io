@@ -31,14 +31,14 @@
   <text x="28" y="94" font-size="11" fill="#22392f">• 界定路径分叉与竞争壁垒</text>
   <text x="28" y="116" font-size="11" fill="#22392f">• 凭非价格事实定权重与余量</text>
   <text x="28" y="138" font-size="11" fill="#22392f">• 拍板账户门槛与仓位取舍</text>
-  <text x="123" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#23695a">严禁外包给因子打分表</text>
+  <text x="123" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#23695a">不允许外包给因子打分表</text>
   <rect x="251" y="18" width="218" height="166" rx="9" fill="#fcf8f3" stroke="#a8743f" stroke-width="1.4"/>
   <text x="360" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">Agent · 广谱一手检索</text>
   <text x="265" y="72" font-size="11" fill="#22392f">• 批量扫描多公司 SEC 原件</text>
   <text x="265" y="94" font-size="11" fill="#22392f">• 抽取表外租约、担保与口径差</text>
   <text x="265" y="116" font-size="11" fill="#22392f">• 定位电话会原话与发言时态</text>
   <text x="265" y="138" font-size="11" fill="#22392f">• 依据原件起草对手盘钢人稿</text>
-  <text x="360" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b5483a">严禁凭记忆裸算财务比率</text>
+  <text x="360" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b5483a">不允许凭记忆裸算财务比率</text>
   <rect x="488" y="18" width="218" height="166" rx="9" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
   <text x="597" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">确定性程序 · 算术与时间门</text>
   <text x="502" y="72" font-size="11" fill="#22392f">• 按提交日硬过滤防后见穿越</text>
@@ -57,7 +57,7 @@
 
 传统单文件研究报告把原始数据、计算过程和投资观点揉在同一段散文里。一旦让 Agent 照这种格式“一键生成”复杂公司分析，哪怕文中混进了一个错误的附注数字或一处过时的会计口径，流畅的修辞也会把它严密包住，肉眼通读极难察觉。
 
-真正防错的做法，是把单家公司的研究底稿物理拆成**三层独立文件**：第一层为**一手原件摘录层**，每条数据强制绑定 SEC EDGAR 申报文件、具体附注编号、会计期间与原文定位，严禁二手媒体或券商转述混入；第二层为**确定性程序验算层**，依据统一会计词典自动重算资产负债表平衡、自由现金流调节、索取权桥接与路径加权期望，任何恒等式偏差直接报错停机；第三层为**机制判断留档层**，专供研究者记录路径推演、权重分配依据与双向证伪指标。[^sec-ixbrl]
+<span data-text-versions id="nb-i01-text-dossier">更稳妥的防错做法，是把单家公司的研究底稿物理拆成**三层独立文件**——一手原件摘录层、确定性程序验算层与机制判断留档层——让出处核对、数学复算与商业推理各自独立验收<span data-text-detail>（第一层每条数据强制绑定 SEC EDGAR 申报文件、附注编号、会计期间与原文定位，隔绝二手媒体转述；第二层依据统一 Inline XBRL 词典自动重算资产负债表平衡、自由现金流调节、索取权桥接与路径加权期望，恒等式偏差直接报错停机；第三层专供研究者留档路径权重依据与双向证伪指标）</span>。[^sec-ixbrl]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure" id="nb-i01-workflow-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">复杂财报协作实证：直接让 Agent 写综合研报 vs. 三层结构化底稿</p><div class="ff-switch" role="group" aria-label="切换协作模式" hidden><button type="button" data-ff-view-choice="monolith" aria-pressed="true">高风险做法：一键裸写综合研报</button><button type="button" data-ff-view-choice="layered" aria-pressed="false">稳健做法：原件定位＋程序验算＋机制留档</button></div></div>
@@ -115,7 +115,7 @@
 
 在跨公司或多时点研究里，两类技术隐患最容易在无声中破坏可信度：**后见信息穿越**与**口径颗粒度混为一谈**。
 
-先说时间边界。每一份 SEC 申报与业绩电话会都有两个截然不同的日期——**会计期末**（`period_end`，例如 `2026-09-30`）与**公开提交日**（`filing_date`，例如 Amazon（AMZN）三季报为 `2026-10-30`，CAT 为 `2026-11-04`）。依据美国 SEC **Regulation FD**（公平信息披露规则，禁止上市公司向少数机构私下提前泄露重大未公开经营信息）的对称公开原则，确定性程序必须按 `filing_date <= 研究截止日` 设立硬性过滤门：在 10 月中旬做截面研究时，即便三季度早已在 9 月 30 日结束，系统也绝不能把 11 月初才提交的季报读入底稿。[^sec-regfd]<sup>，</sup>[^finra-earnings]
+<span data-text-versions id="nb-i01-text-regfd">先说时间边界。每一份 SEC 申报都有两个不同日期——**会计期末**（`period_end`）与**公开提交日**（`filing_date`）；确定性程序一律按 `filing_date <= 研究截止日` 设立硬过滤门，绝不提前读入尚未公开的报表<span data-text-detail>（例如同样截至 `2026-09-30` 的三季报，Amazon（AMZN）提交日为 `2026-10-30`，CAT 为 `2026-11-04`；依据美国 SEC Regulation FD 公平信息披露规则，上市公司不得向少数机构提前泄露重大未公开信息，因此在 10 月中旬做截面研究时，即便三季度已结束，系统也须拦截 11 月初才披露的季报）</span>。[^sec-regfd]<sup>，</sup>[^finra-earnings]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 再说披露质量。现实财报从来不是整齐划一的数据库，各家公司在客户集中度、债务到期拆分或细分毛利上的披露深度千差万别。让 Agent 和脚本在入库时给每一条数值显式贴上**五档质量标记**，就能防止模糊代理伪装成精确事实：
 

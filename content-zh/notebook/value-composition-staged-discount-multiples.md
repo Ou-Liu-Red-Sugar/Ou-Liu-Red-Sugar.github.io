@@ -9,6 +9,7 @@
 }
 
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
+<link rel="stylesheet" href="/notebook/labs/lab-base.css?v=20261202a">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 日常股票讨论里最省事的估值办法，是算出明年每股收益，再乘上一个“过去十年平均 25 倍 P/E”或“同业平均 15 倍 EV/EBITDA”得出目标价。这套捷径把估值倍数当成了脱离宏观利率与资产寿命独立存在的常数：一旦无风险利率从零利率时代抬升三百多个基点，或者企业为了保住市场份额不得不加大重资产投入、缩短设备折旧年限，照搬旧倍数就会把原本亏钱的买卖算成便宜货。
@@ -27,7 +28,9 @@ V_0 = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \frac{C}{(1+r)^3} + \cdots = \frac{C/(
 
 回到上市公司财报口径，任何市盈率或企业价值倍数，背后同样是这三个变量压缩后的简写。设企业下一期税后净营业利润为 \(\text{NOPAT}_1\)、长期稳态增长率为 \(g\)、增量投入资本回报率为 \(\text{ROIIC}\)（为实现增长 \(g\) 所需的净再投资率为 \(b = g / \text{ROIIC}\)）、资本成本为 \(r\)，自由现金流永续折现恒等式直接给出合理倍数中枢：[^mauboussin-roic]
 
-$$\frac{\text{EV}}{\text{NOPAT}_1} = \frac{1 - g / \text{ROIIC}}{r - g}$$
+\[
+\frac{\text{EV}}{\text{NOPAT}_1} = \frac{1 - g / \text{ROIIC}}{r - g}
+\]
 
 这道分式直接挑明了跨周期照搬历史均值倍数的两处盲区：其一，分母 \(r - g\) 对无风险利率底盘高度敏感——即便企业的商业护城河、增量回报率与永续增速分毫未损，单是国债收益率中枢上移百余个基点，合理倍数就会大幅收缩；其二，倘若行业扩产内卷令下一代项目的 \(\text{ROIIC}\) 跌回资本成本 \(r\)，分式分子与分母直接约分退化为 \(1 / r\)，此后再高的营收增速也不再增厚每股价值。
 
@@ -169,6 +172,43 @@ $$\frac{\text{EV}}{\text{NOPAT}_1} = \frac{1 - g / \text{ROIIC}}{r - g}$$
 
 <span data-text-versions id="nb-f03-text-riskdouble">设置 \(\lambda\) 时还需守住**风险不重复惩罚**的边界：既然公司特有的合同流失、扩产超支或地缘管制已经在前一篇的多条承压路径与显式余量里扣减了分子现金流，分母上的 \(\lambda\) 就只度量无法靠组合分散消除的宏观周期与经营杠杆敏感度，不能把同一件坏事在分子和分母里各砍一刀<span data-text-detail>（至于 `DTB3` 短债报价的口径转换，沿用 \(365 \cdot d_r / (360 - 91 \cdot d_r)\) 将 4.00% 银行贴现率折算为 4.097% 票息等价收益率，与 365 天计息的 `DGS2`、`DGS10` 及 `DAAA`、`DBAA` 保持严密同口径）</span>。[^fred-dtb3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
+<figure class="flow-figure nb-lab" id="nb-f03-dcf-lab" data-f03-dcf-lab>
+<div class="ff-head"><p class="ff-title">互动推演：分阶段折现率、增量 ROIIC 与三层企业价值敏感度</p><span class="ff-sub">拖动无风险利率、无杠杆风险系数 λ 与再投资效率，实时观察隐含 EV/NOPAT 倍数与终值占比</span></div>
+<div class="lab-presets" role="group" aria-label="选择企业范式预设" hidden>
+  <button type="button" data-f03-preset="cafe" aria-pressed="false">街角咖啡馆（低增长）</button>
+  <button type="button" data-f03-preset="compounder" aria-pressed="true">高 ROIIC 轻资产复利</button>
+  <button type="button" data-f03-preset="heavy" aria-pressed="false">重资产扩产期</button>
+</div>
+<div class="lab-grid">
+  <div class="lab-panel">
+    <div class="lab-ctrl"><label for="f03-rf">近端无风险利率 r_f</label><output data-f03-out="rf">4.5%</output><input id="f03-rf" type="range" min="2.5" max="6.0" step="0.5" value="4.5" data-f03-in="rf" disabled></div>
+    <div class="lab-ctrl"><label for="f03-lam">无杠杆经营风险 λ_u（ERP 3.92%）</label><output data-f03-out="lam">0.85</output><input id="f03-lam" type="range" min="0.5" max="1.5" step="0.05" value="0.85" data-f03-in="lam" disabled></div>
+    <div class="lab-ctrl"><label for="f03-roiic">竞争优势期增量 ROIIC</label><output data-f03-out="roiic">30%</output><input id="f03-roiic" type="range" min="8" max="35" step="1" value="30" data-f03-in="roiic" disabled></div>
+    <div class="lab-ctrl"><label for="f03-g">优势期年化增速 g</label><output data-f03-out="g">14%</output><input id="f03-g" type="range" min="2" max="20" step="1" value="14" data-f03-in="g" disabled></div>
+    <div class="lab-ctrl"><label for="f03-tc">竞争优势持续年限 T_c</label><output data-f03-out="tc">8 年</output><input id="f03-tc" type="range" min="3" max="10" step="1" value="8" data-f03-in="tc" disabled></div>
+  </div>
+  <div class="lab-output">
+    <div class="lab-kpis">
+      <div class="lab-kpi"><span>无杠杆资本成本 k_u</span><strong data-f03-out="ku">7.83%</strong></div>
+      <div class="lab-kpi"><span>所需再投资率 b</span><strong data-f03-out="reinv">47%</strong></div>
+      <div class="lab-kpi"><span>隐含 EV/NOPAT</span><strong class="is-pos" data-f03-out="mult">25.7×</strong></div>
+    </div>
+    <div class="lab-stack" aria-label="企业价值三层占比条">
+      <i data-f03-seg="l1" style="width:19.8%;background:#4e8777">存量 20%</i>
+      <i data-f03-seg="l2" style="width:0%;background:#145343"></i>
+      <i data-f03-seg="l3" style="width:80.2%;background:#a8743f">终值 80%</i>
+    </div>
+    <div class="lab-kpis">
+      <div class="lab-kpi"><span>基期 10 元对应 EV</span><strong data-f03-out="ev">292.7 元</strong></div>
+      <div class="lab-kpi"><span>稳态终值占比</span><strong class="is-warn" data-f03-out="tv-share">80%</strong></div>
+      <div class="lab-kpi"><span>稳态永续假设</span><strong>g 2.5% / ROIIC 12%</strong></div>
+    </div>
+    <p class="lab-note" data-f03-note aria-live="polite">高久期警示：稳态终值占全部企业价值的 80%（隐含 25.7× EV/NOPAT）。无风险利率或 λ 稍上移，远期现值就会剧烈收缩。</p>
+  </div>
+</div>
+<figcaption>以基期 NOPAT = 10 元演示三层折现：只有当增量 ROIIC 显著高于无杠杆资本成本 k_u 时，拉高增速才真正抬升合理 EV/NOPAT 倍数；无脚本环境保留默认高复利预设读数。</figcaption>
+</figure>
+
 ## 倍数只作输出校验：反推隐含倍数排查盲区 {#nb-f03-implied-multiples}
 
 把倍数请出输入端，并不妨碍它在估值收尾时充当直观的**结果校验仪**。当各条路径的经营现金流经分阶段折现得出企业价值（并经下一篇索取权桥接折算为每股价值）后，立即把折现结果除以正常化 NOPAT 或每股收益，反算出**内在价值隐含倍数**，再与**现价隐含倍数**及行业周期中枢并列排雷：
@@ -179,7 +219,7 @@ $$\frac{\text{EV}}{\text{NOPAT}_1} = \frac{1 - g / \text{ROIIC}}{r - g}$$
 <figure class="flow-figure" id="nb-f03-check-fig">
 <div class="ff-head"><p class="ff-title">隐含倍数反推校验台：区分“周期峰值透支”与“前置折旧压制”</p><span class="ff-sub">现金流折现决定价值，隐含 P/E 与 EV/NOPAT 反向检验预期落差来源</span></div>
 <div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 190" role="img" aria-label="隐含倍数输出校验对照图：左侧 CAT 我方价值 340.20 美元对应正常化中枢约 16 倍利润（λ=1.00, g=2.5%），而现价 623.94 美元隐含近 29 倍中枢利润，反推暴露出市场同时押注景气峰值永续与折现参数下移；右侧 AMZN 当期会计利润受 5 年服务器前置折旧压制令静态 P/E 表观偏高，而按路径现金流折现推出的 277.82 美元（含余量基准）对应产能消化后约 19 至 21 倍隐含 EV/NOPAT，澄清静态倍数假象。" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 190" role="img" aria-label="隐含倍数输出校验对照图：左侧 CAT 模型推算的价值 340.20 美元对应正常化中枢约 16 倍利润（λ=1.00, g=2.5%），而现价 623.94 美元隐含近 29 倍中枢利润，反推暴露出市场同时押注景气峰值永续与折现参数下移；右侧 AMZN 当期会计利润受 5 年服务器前置折旧压制令静态 P/E 表观偏高，而按路径现金流折现推出的 277.82 美元（含余量基准）对应产能消化后约 19 至 21 倍隐含 EV/NOPAT，澄清静态倍数假象。" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="18" width="332" height="154" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="182" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">CAT：现价倍数暴露周期与折现双重透支</text>
   <text x="32" y="72" font-size="11.5" fill="#3c4c44">• 折现价值 340.20 美元 → 隐含中枢 ~16× NOPAT</text>
@@ -199,6 +239,8 @@ $$\frac{\text{EV}}{\text{NOPAT}_1} = \frac{1 - g / \text{ROIIC}}{r - g}$$
 
 拿到各条路径的企业级内在价值（EV）之后，距离普通股股东真正能装进口袋的每股价值还隔着整张资产负债表与融资契约——债务本金、金融子公司负债、表外未起租租约、扩产期外部发债或增发稀释，将在下一篇[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)逐一完成桥接。
 
+
+<script src="/notebook/staged-valuation/ui.js?v=20261202a" defer></script>
 [^mauboussin-roic]: Michael J. Mauboussin & Dan Callahan，[Return on Invested Capital: How to Calculate ROIC and Handle Common Issues](https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_returnoninvestedcapital.pdf)，Morgan Stanley Investment Management，关于 NOPAT、ROIIC 与稳态估值倍数恒等式的推导。
 [^amzn-fy25]: Amazon.com, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm)，2026-02-06 提交，Note 1 服务器与网络设备折旧年限缩短至 5 年。
 [^ko-fy25]: The Coca-Cola Company，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/21344/000002134426000016/ko-20251231.htm)，浓缩液轻资产模式与资本开支强度对照。
