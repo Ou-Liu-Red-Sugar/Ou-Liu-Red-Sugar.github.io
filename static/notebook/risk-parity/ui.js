@@ -1,6 +1,12 @@
 (function () {
   var SIGMA_S = 0.172; /* 2011-2020 SPY annualized vol */
-  var SIGMA_B = 0.059; /* 2011-2020 IEF annualized vol */
+  var DEFAULT_SIGMA_B = 0.059; /* 2011-2020 IEF annualized vol */
+
+  function syncSlider(el) {
+    el.style.setProperty("--attr-min", el.min || "0");
+    el.style.setProperty("--attr-max", el.max || "100");
+    el.style.setProperty("--control-value", el.value);
+  }
 
   function fmtSigned(v, digits) {
     var d = typeof digits === "number" ? digits : 1;
@@ -35,6 +41,7 @@
     var rcBVal = root.querySelector("[data-p04-rc-b-val]");
 
     var volEl = root.querySelector("[data-p04-vol]");
+    var sigmasEl = root.querySelector("[data-p04-sigmas]");
     var noteEl = root.querySelector("[data-p04-note]");
 
     if (!wIn || !cIn) return;
@@ -42,23 +49,31 @@
     cIn.disabled = false;
     if (presetsWrap) presetsWrap.hidden = false;
 
+    var sigmaB = DEFAULT_SIGMA_B;
+
     function render() {
+      syncSlider(wIn);
+      syncSlider(cIn);
       var wsPct = parseFloat(wIn.value);
       var ws = wsPct / 100;
       var wb = 1 - ws;
       var rho = parseFloat(cIn.value);
 
       var vs = ws * ws * SIGMA_S * SIGMA_S;
-      var vb = wb * wb * SIGMA_B * SIGMA_B;
-      var cov = ws * wb * rho * SIGMA_S * SIGMA_B;
+      var vb = wb * wb * sigmaB * sigmaB;
+      var cov = ws * wb * rho * SIGMA_S * sigmaB;
       var pVar = Math.max(vs + vb + 2 * cov, 1e-8);
       var pVol = Math.sqrt(pVar) * 100;
 
       var rcS = ((vs + cov) / pVar) * 100;
       var rcB = 100 - rcS;
 
-      if (wOut) wOut.textContent = wsPct.toFixed(1).replace(/\.0$/, "") + "% / " + (100 - wsPct).toFixed(1).replace(/\.0$/, "") + "%";
-      if (cOut) cOut.textContent = fmtCorr(rho);
+      var wTxt = wsPct.toFixed(1).replace(/\.0$/, "") + "% / " + (100 - wsPct).toFixed(1).replace(/\.0$/, "") + "%";
+      var cTxt = fmtCorr(rho);
+      if (wOut) wOut.textContent = wTxt;
+      if (cOut) cOut.textContent = cTxt;
+      wIn.setAttribute("aria-valuetext", "股票 " + wsPct.toFixed(1).replace(/\.0$/, "") + "%，债券 " + (100 - wsPct).toFixed(1).replace(/\.0$/, "") + "%");
+      cIn.setAttribute("aria-valuetext", cTxt);
 
       if (capSBar) capSBar.style.width = wsPct.toFixed(1) + "%";
       if (capBBar) capBBar.style.width = (100 - wsPct).toFixed(1) + "%";
@@ -73,9 +88,18 @@
       if (rcSVal) rcSVal.textContent = fmtSigned(rcS, 1);
       if (rcBVal) rcBVal.textContent = fmtSigned(rcB, 1);
       if (volEl) volEl.textContent = pVol.toFixed(1) + "%";
+      if (sigmasEl) {
+        sigmasEl.textContent =
+          "股票 17.2% · 债券 " + (sigmaB * 100).toFixed(1) + "%" + (sigmaB > 0.07 ? "（2022 债波跳升）" : "");
+      }
 
       if (noteEl) {
-        if (rcB < -0.5) {
+        if (sigmaB > 0.07) {
+          noteEl.textContent =
+            "2022 债波跳升至 " + (sigmaB * 100).toFixed(1) + "% 后，沿用平静期权重会让债券贡献 " +
+            fmtSigned(rcB, 1) + " 风险（股票 " + fmtSigned(rcS, 1) + "），组合总波动跃至 " +
+            pVol.toFixed(1) + "%——说明波动率体制切换会直接打破静态 50/50 风险平价。";
+        } else if (rcB < -0.5) {
           noteEl.textContent =
             "\u80a1\u7968\u4ec5\u5360 " + wsPct.toFixed(1).replace(/\.0$/, "") + "% \u8d44\u91d1\uff0c\u5374\u8d21\u732e\u4e86 " +
             fmtSigned(rcS, 1) + " \u7684\u6ce2\u52a8\uff1b\u503a\u5238\u56e0\u8d1f\u76f8\u5173\u5448\u73b0 " + fmtSigned(rcB, 1) +
@@ -95,9 +119,12 @@
         }
       }
 
-      var key = wsPct.toFixed(1) + "," + rho.toFixed(2);
+      var key2 = wsPct.toFixed(1) + "," + rho.toFixed(2);
+      var key3 = key2 + "," + (sigmaB * 100).toFixed(1);
       presets.forEach(function (btn) {
-        btn.setAttribute("aria-pressed", btn.getAttribute("data-p04-preset") === key ? "true" : "false");
+        var pv = btn.getAttribute("data-p04-preset") || "";
+        var match = pv.split(",").length === 3 ? pv === key3 : (Math.abs(sigmaB - DEFAULT_SIGMA_B) < 0.001 && pv === key2);
+        btn.setAttribute("aria-pressed", match ? "true" : "false");
       });
     }
 
@@ -106,9 +133,10 @@
     presets.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var parts = (btn.getAttribute("data-p04-preset") || "").split(",");
-        if (parts.length !== 2) return;
+        if (parts.length < 2) return;
         wIn.value = parts[0];
         cIn.value = parts[1];
+        sigmaB = parts.length >= 3 ? parseFloat(parts[2]) / 100 : DEFAULT_SIGMA_B;
         render();
       });
     });

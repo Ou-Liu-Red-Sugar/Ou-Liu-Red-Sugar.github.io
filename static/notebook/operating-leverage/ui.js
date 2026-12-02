@@ -52,7 +52,7 @@
 
     var PRESETS = {
       highfix: {
-        name: "高固定成本（软件／晶圆厂型）",
+        name: "高固定成本（晶圆厂／重资产型）",
         baseRev: 100,
         vcRatio: 0.20,
         fixed: 60,
@@ -113,7 +113,18 @@
       if (el) el.style.width = Math.max(0, Math.min(100, pct)).toFixed(1) + "%";
     }
 
+    function syncSlider(el) {
+      if (!el) return;
+      el.style.setProperty("--attr-min", el.min || "0");
+      el.style.setProperty("--attr-max", el.max || "100");
+      el.style.setProperty("--control-value", el.value);
+    }
+
     function update() {
+      [slVol, slPrice, slCost].forEach(syncSlider);
+      if (slVol) slVol.setAttribute("aria-valuetext", fmtSigned(state.vol, 0, "%"));
+      if (slPrice) slPrice.setAttribute("aria-valuetext", fmtSigned(state.price, 0, "%"));
+      if (slCost) slCost.setAttribute("aria-valuetext", fmtSigned(state.cost, 0, "%"));
       var p = PRESETS[state.presetKey];
       var baseRev = p.baseRev;
       var baseVc = baseRev * p.vcRatio;
@@ -179,8 +190,8 @@
             fmt(baseEbit, 1) + " M 翻转为 " + fmt(newEbit, 1) + " M 亏损。";
         } else if (state.price > 0 && state.vol === 0 && state.cost === 0) {
           msg =
-            "纯提价通道：提价 " + fmtSigned(state.price, 0, "%") + " 不产生额外变动成本，新增的 " +
-            fmt(newRev - baseRev, 1) + " M 收入 100% 转化为营业利润（利润 " + fmtSigned(ebitChg, 1, "%") +
+            "纯提价通道（假设具备定价权不掉量，且无按销售额抽成的渠道佣金或支付费率）：提价 " + fmtSigned(state.price, 0, "%") + " 不增加单位实物变动成本，新增的 " +
+            fmt(newRev - baseRev, 1) + " M 收入直接沉淀为营业利润（利润 " + fmtSigned(ebitChg, 1, "%") +
             "），弹性远高于同等幅度的扩量。";
         } else if (state.cost > 0 && state.vol === 0 && state.price === 0) {
           msg =

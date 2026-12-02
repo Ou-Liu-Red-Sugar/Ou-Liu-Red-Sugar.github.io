@@ -72,7 +72,7 @@ V_0 = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \frac{C}{(1+r)^3} + \cdots = \frac{C/(
 
 1. **存量资产寿命期现金流**：现有厂房、机队、软件订阅客群与在手合同在剩余物理或商业寿命期内产生的经营现金流（仅扣维持性投入），其中前 1–3 年直接取自上一篇推演出的显式路径现金流。
 2. **竞争优势期 \(T_c\) 内的增量再投资价值**：企业把留存现金投向下一代产能或新产品时，只有在 \(\text{ROIIC} > r\) 的竞争优势窗口 \(T_c\) 内才能创造正净现值；若 \(\text{ROIIC} < r\)（如盲目扩建低良率产线），投得越多反而毁灭越多价值。[^mckinsey-roic]
-3. **稳态终值边界**：竞争优势期结束后，行业模仿与替代使**新增投资**的边际回报率向资本成本收敛，永续稳态增长率 \(g_{\text{steady}}\) 亦受长期名义经济增速硬约束（通常不超过 \(2.5\%\text{–}3.0\%\)），防止把阶段性高景气当成永动机折现。
+3. **稳态终值边界**：竞争优势期结束后，行业模仿与替代使**新增投资**的边际回报率向资本成本收敛，永续稳态增长率 \(g_{\text{steady}}\) 亦受长期名义经济增速约束（长期名义 GDP 约 4%–5%，对成熟单家企业通常采取更保守的 \(2.5\%\text{–}3.0\%\) 上限），防止把阶段性高景气当成永动机折现。
 
 <figure class="flow-figure" id="nb-f03-layers-fig">
 <div class="ff-head"><p class="ff-title">单条路径企业价值（EV）的三层经济构成</p><span class="ff-sub">拆开存量回本、优势期超额再投资与稳态收敛，终值不再依赖外生拍定的退出倍数</span></div>
@@ -97,7 +97,7 @@ V_0 = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \frac{C}{(1+r)^3} + \cdots = \frac{C/(
   <text x="494" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#22392f">③ 稳态终值边界</text>
   <text x="494" y="74" text-anchor="middle" font-size="10.5" fill="#3c4c44">• 边际新投回报收敛向 r</text>
   <text x="494" y="96" text-anchor="middle" font-size="10.5" fill="#3c4c44">• g_steady 受名义经济约束</text>
-  <text x="494" y="118" text-anchor="middle" font-size="10.5" fill="#5e6d65">• 按 1 / (r_ss − g) 闭合</text>
+  <text x="494" y="118" text-anchor="middle" font-size="10.5" fill="#5e6d65">• FCF/(r_ss−g)；ROIIC=r 为 1/r_ss</text>
   <text x="494" y="148" text-anchor="middle" font-size="10.5" font-weight="600" fill="#22392f">阻断永续超额复利幻觉</text>
   <line x1="572" y1="97" x2="594" y2="97" stroke="#23695a" stroke-width="2" marker-end="url(#f03-ly-g)"/>
   <rect x="600" y="42" width="108" height="110" rx="9" fill="#23695a"/>
@@ -106,10 +106,10 @@ V_0 = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \frac{C}{(1+r)^3} + \cdots = \frac{C/(
   <text x="654" y="128" text-anchor="middle" font-size="10" fill="#d7e8df">交下一篇索取权桥</text>
 </svg>
 </div>
-<figcaption>三层拆开后，读者能一眼看清估值究竟压在手头已有资产上，还是赌在十年后的未知高回报扩产上。</figcaption>
+<figcaption>三层拆开后，能直观分清企业价值由存量零增长底座、优势期高 ROIIC 再投资和稳态超额永续各自贡献多少，以及现金流久期有多长。</figcaption>
 </figure>
 
-把价值拆成三层，还能直接测量估值的“久期脆弱度”：当一家公司当前估值有八成以上压在第三层远期终值与长 \(T_c\) 假设上时，哪怕近两季财报平稳，远端折现率或技术替代预期的轻微风吹草动也会引发剧烈重估。
+把价值拆成三层，也能把**合理的长久期成长**同**拍脑袋的终值投机**区分开：优质高成长或前置研发企业在扩张期自由现金流偏薄甚至为负（再投资率 \(b > 100\%\)），其现值天然大头落在优势期后的远期现金流里（现金流久期偏长，对折现率与 \(\lambda_u\) 敏感），但这只要由第二层优势期 `ROIIC > k_u` 实打实创造，就不同于靠抬高稳态永续增速硬撑出来的终值幻觉。
 
 ## 分阶段折现率与不用价格 β 的风险系数 λ {#nb-f03-staged-discount}
 
@@ -167,7 +167,7 @@ V_0 = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \frac{C}{(1+r)^3} + \cdots = \frac{C/(
   <text x="384" y="148" font-size="10.5" fill="#5e6d65">依据：长债利差 同期限美债收益率 + 47 bp 极稳，但资本品需求具宏观周期弹性</text>
 </svg>
 </div>
-<figcaption>点击切换折现率结构与 λ 校核。债权人排在普通股之前受偿，故任何企业普通股的稳态折现率都必须高于其自身长期发债收益率。</figcaption>
+<figcaption>点击切换折现率结构与 λ 校核。债权人排在普通股之前受偿，故任何企业普通股的稳态折现率都须高于其自身长期直债收益率；对无发债的净现金成长股或发行 0%–1% 低息可转债（内嵌转股期权压低票息）的公司，应改按同业直债曲线（DAAA／DBAA 或高收益债）叠加四维经营特征标定。</figcaption>
 </figure>
 
 <span data-text-versions id="nb-f03-text-riskdouble">设置 \(\lambda\) 时还需守住**风险不重复惩罚**的边界：既然公司特有的合同流失、扩产超支或地缘管制已经在前一篇的多条承压路径与显式余量里扣减了分子现金流，分母上的 \(\lambda\) 就只度量无法靠组合分散消除的宏观周期与经营杠杆敏感度，不能把同一件坏事在分子和分母里各砍一刀<span data-text-detail>（至于 `DTB3` 短债报价的口径转换，沿用 \(365 \cdot d_r / (360 - 91 \cdot d_r)\) 将 4.00% 银行贴现率折算为 4.097% 票息等价收益率，与 365 天计息的 `DGS2`、`DGS10` 及 `DAAA`、`DBAA` 保持严密同口径）</span>。[^fred-dtb3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
@@ -177,6 +177,7 @@ V_0 = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \frac{C}{(1+r)^3} + \cdots = \frac{C/(
 <div class="lab-presets" role="group" aria-label="选择企业范式预设" hidden>
   <button type="button" data-f03-preset="cafe" aria-pressed="false">街角咖啡馆（低增长）</button>
   <button type="button" data-f03-preset="compounder" aria-pressed="true">高 ROIIC 轻资产复利</button>
+  <button type="button" data-f03-preset="growth" aria-pressed="false">早期高成长（负 FCF 扩产）</button>
   <button type="button" data-f03-preset="heavy" aria-pressed="false">重资产扩产期</button>
 </div>
 <div class="lab-grid">
@@ -184,7 +185,7 @@ V_0 = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \frac{C}{(1+r)^3} + \cdots = \frac{C/(
     <div class="lab-ctrl"><label for="f03-rf">近端无风险利率 r_f</label><output data-f03-out="rf">4.5%</output><input id="f03-rf" type="range" min="2.5" max="6.0" step="0.5" value="4.5" data-f03-in="rf" disabled></div>
     <div class="lab-ctrl"><label for="f03-lam">无杠杆经营风险 λ_u（ERP 3.92%）</label><output data-f03-out="lam">0.85</output><input id="f03-lam" type="range" min="0.5" max="1.5" step="0.05" value="0.85" data-f03-in="lam" disabled></div>
     <div class="lab-ctrl"><label for="f03-roiic">竞争优势期增量 ROIIC</label><output data-f03-out="roiic">30%</output><input id="f03-roiic" type="range" min="8" max="35" step="1" value="30" data-f03-in="roiic" disabled></div>
-    <div class="lab-ctrl"><label for="f03-g">优势期年化增速 g</label><output data-f03-out="g">14%</output><input id="f03-g" type="range" min="2" max="20" step="1" value="14" data-f03-in="g" disabled></div>
+    <div class="lab-ctrl"><label for="f03-g">优势期年化增速 g</label><output data-f03-out="g">14%</output><input id="f03-g" type="range" min="2" max="26" step="1" value="14" data-f03-in="g" disabled></div>
     <div class="lab-ctrl"><label for="f03-tc">竞争优势持续年限 T_c</label><output data-f03-out="tc">8 年</output><input id="f03-tc" type="range" min="3" max="10" step="1" value="8" data-f03-in="tc" disabled></div>
   </div>
   <div class="lab-output">
@@ -194,19 +195,19 @@ V_0 = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \frac{C}{(1+r)^3} + \cdots = \frac{C/(
       <div class="lab-kpi"><span>隐含 EV/NOPAT</span><strong class="is-pos" data-f03-out="mult">25.7×</strong></div>
     </div>
     <div class="lab-stack" aria-label="企业价值三层占比条">
-      <i data-f03-seg="l1" style="width:19.8%;background:#4e8777">存量 20%</i>
-      <i data-f03-seg="l2" style="width:0%;background:#145343"></i>
-      <i data-f03-seg="l3" style="width:80.2%;background:#a8743f">终值 80%</i>
+      <i data-f03-seg="l1" style="width:43.6%;background:#4e8777">存量底座 44%</i>
+      <i data-f03-seg="l2" style="width:43.3%;background:#145343">优势再投 43%</i>
+      <i data-f03-seg="l3" style="width:13.1%;background:#a8743f">稳态超额</i>
     </div>
     <div class="lab-kpis">
       <div class="lab-kpi"><span>基期 10 元对应 EV</span><strong data-f03-out="ev">292.7 元</strong></div>
-      <div class="lab-kpi"><span>稳态终值占比</span><strong class="is-warn" data-f03-out="tv-share">80%</strong></div>
+      <div class="lab-kpi"><span>T_c 后现金流久期</span><strong class="is-warn" data-f03-out="tv-share">81%</strong></div>
       <div class="lab-kpi"><span>稳态永续假设</span><strong>g 2.5% / ROIIC 12%</strong></div>
     </div>
-    <p class="lab-note" data-f03-note aria-live="polite">高久期警示：稳态终值占全部企业价值的 80%（隐含 25.7× EV/NOPAT）。无风险利率或 λ 稍上移，远期现值就会剧烈收缩。</p>
+    <p class="lab-note" data-f03-note aria-live="polite">增量 ROIIC 跑赢资本成本 +22.2 pp：优势期再投资实打实贡献 43% 企业价值（稳态超额永续仅占 13%），合理 EV/NOPAT 为 25.7×；因 81% 现金流落在 T_c 之后，仍对利率与 λ_u 变动敏感。</p>
   </div>
 </div>
-<figcaption>以基期 NOPAT = 10 元演示三层折现：只有当增量 ROIIC 显著高于无杠杆资本成本 k_u 时，拉高增速才真正抬升合理 EV/NOPAT 倍数；无脚本环境保留默认高复利预设读数。</figcaption>
+<figcaption>以基期 NOPAT = 10 元按经济构成拆分三层（存量零增长底座 NOPAT₀/k_u、优势期再投资净增与稳态超额永续），并单列 T_c 后现金流久期占比；切至“早期高成长”可体验再投资率 b > 100%、当期 FCF 为负仍创造正价值的机制。</figcaption>
 </figure>
 
 ## 倍数只作输出校验：反推隐含倍数排查盲区 {#nb-f03-implied-multiples}
@@ -214,7 +215,7 @@ V_0 = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \frac{C}{(1+r)^3} + \cdots = \frac{C/(
 把倍数请出输入端，并不妨碍它在估值收尾时充当直观的**结果校验仪**。当各条路径的经营现金流经分阶段折现得出企业价值（并经下一篇索取权桥接折算为每股价值）后，立即把折现结果除以正常化 NOPAT 或每股收益，反算出**内在价值隐含倍数**，再与**现价隐含倍数**及行业周期中枢并列排雷：
 
 - **查己方模型是否暗藏激进终值**：若一家重资产周期股算出的折现价值折合正常化利润高达 30 倍以上，往往暴露出终值阶段误把景气高点利润率当成了永续稳态，或者填入了超越名义经济增速的 \(g_{\text{steady}}\)。
-- **查现价倍数究竟贵在透支还是错在折旧**：对比 Caterpillar（CAT）与 AMZN 即可看清两种相反表象——CAT 现价对应的跨周期中枢倍数远超重型工业常态，反推可知买方同时押注了发电利润率永久上台阶与更低的稳态折现率；而 AMZN 在投建高峰期受短折旧年限压制当期会计利润，静态 P/E 看似偏高，折算为机房利用率爬满后的隐含 EV/NOPAT 则回落至常态区间。[^cat-10q-26q3]<sup>，</sup>[^amzn-10q-26q3]
+- **查现价倍数究竟贵在透支还是错在折旧**：对比 Caterpillar（CAT）与 AMZN 即可看清两种相反表象——CAT 现价对应的跨周期中枢倍数远超重型工业常态，反推可知买方同时押注了发电利润率永久上台阶与更低的稳态折现率；而 AMZN 在投建高峰期受短折旧年限压制当期会计利润，静态 P/E 看似偏高，折算为机房利用率爬满后的隐含 EV/NOPAT 则回落至常态区间。[^cat-10q-26q3]<sup>，</sup>[^amzn-10q-26q3] 对尚在研发与获客爬坡、当期自由现金流为负的早期成长股更是如此——当期静态 P/E 或 FCF 收益率完全失灵，反推隐含倍数须锚定**稳态规模下按单位经济正常化的远期 EV/NOPAT**，检验市场是否要求了脱离现实的远期市占率与稳态利润率。
 
 <figure class="flow-figure" id="nb-f03-check-fig">
 <div class="ff-head"><p class="ff-title">隐含倍数反推校验台：区分“周期峰值透支”与“前置折旧压制”</p><span class="ff-sub">现金流折现决定价值，隐含 P/E 与 EV/NOPAT 反向检验预期落差来源</span></div>
@@ -240,7 +241,7 @@ V_0 = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \frac{C}{(1+r)^3} + \cdots = \frac{C/(
 拿到各条路径的企业级内在价值（EV）之后，距离普通股股东真正能装进口袋的每股价值还隔着整张资产负债表与融资契约——债务本金、金融子公司负债、表外未起租租约、扩产期外部发债或增发稀释，将在下一篇[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)逐一完成桥接。
 
 
-<script src="/notebook/staged-valuation/ui.js?v=20261202a" defer></script>
+<script src="/notebook/staged-valuation/ui.js?v=20261202b" defer></script>
 [^mauboussin-roic]: Michael J. Mauboussin & Dan Callahan，[Return on Invested Capital: How to Calculate ROIC and Handle Common Issues](https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_returnoninvestedcapital.pdf)，Morgan Stanley Investment Management，关于 NOPAT、ROIIC 与稳态估值倍数恒等式的推导。
 [^amzn-fy25]: Amazon.com, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm)，2026-02-06 提交，Note 1 服务器与网络设备折旧年限缩短至 5 年。
 [^ko-fy25]: The Coca-Cola Company，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/21344/000002134426000016/ko-20251231.htm)，浓缩液轻资产模式与资本开支强度对照。

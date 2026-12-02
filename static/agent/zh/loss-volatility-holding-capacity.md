@@ -321,7 +321,7 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>FISV 相对支付行业 ETF IPAY 的明显落后。虚线标出几次公司披露，区间末的数字为相对期初的价格变化；<a href="/notebook/holding/fiserv-underperformance.csv">查看数据</a>。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-a03-text-1">一般而言，同业齐跌且持仓大致同步时，不必单凭浮亏怀疑公司出了独有毛病；相反，持续明显跑输行业时，就该重点检查需求、竞争位置和盈利预期是否已经相对转弱<span data-text-detail>（KO 图观察 2023 年 9 月 29 日至 12 月 29 日，KO 从 55.98 跌至 10 月 5 日的 52.38、年底收于 58.93 美元；FISV 图观察 2025 年 1 月 2 日至 2026 年 9 月 24 日。两图均用拆股调整后收盘价，期初定为 100，不含分红。XLP 与 IPAY 的业务范围均比对应单一公司更广；相对股价还受起始估值和市场预期变化影响）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a03-text-1">一般而言，同业齐跌且持仓大致同步时，能初步排除公司独有的经营毛病，但仍需核查整个行业是否正遭遇结构性技术替代、监管改写或估值泡沫整体出清；相反，持续明显跑输行业时，就该重点检查需求、竞争位置和盈利预期是否已经相对转弱<span data-text-detail>（KO 图观察 2023 年 9 月 29 日至 12 月 29 日，KO 从 55.98 跌至 10 月 5 日的 52.38、年底收于 58.93 美元；FISV 图观察 2025 年 1 月 2 日至 2026 年 9 月 24 日。两图均用拆股调整后收盘价，期初定为 100，不含分红。XLP 与 IPAY 的业务范围均比对应单一公司更广；相对股价还受起始估值和市场预期变化影响）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 基本面变化与 Risk-Reward {#nb-a03-risk-reward}
 
@@ -403,14 +403,14 @@ This is reference material for the learner's current request. Use the supplied e
 <input id="nb-a03-price" type="range" min="70" max="140" step="1" value="100" disabled>
 <div class="cc-presets" hidden><button type="button" data-cc-price="80">80</button><button type="button" data-cc-price="100" aria-pressed="true">100</button><button type="button" data-cc-price="130">130</button></div>
 </div>
-<div class="cc-table business-exchange" aria-label="两年后三种经营情景的持有回报计算链（期间累计分红 2 美元）：顺利情景年 EPS 6 美元乘以 25 倍得期末股价 150 美元，加分红共 152 美元；中性情景 5 美元乘以 20 倍得 100 美元，加分红共 102 美元；不利情景 3 美元乘以 20 倍得 60 美元，加分红共 62 美元。当前股价 100 美元时，三者回报分别为 +52.0%、+2.0%、−38.0%，上行比下行约 1.37 比 1；当前股价 80 美元时上行 +90.0%、下行 −22.5%；130 美元时上行约 +16.9%、下行约 −52.3%。">
+<div class="cc-table business-exchange" aria-label="两年后三种经营情景的持有回报计算链（期间累计分红 2 美元）：顺利情景年 EPS 6 美元乘以 25 倍得期末股价 150 美元，加分红共 152 美元；中性情景 5 美元乘以 20 倍得 100 美元，加分红共 102 美元；不利情景盈利下修伴随估值压缩，按 3 美元乘以 12 倍（戴维斯双杀）得 36 美元，加分红共 38 美元。当前股价 100 美元时，三者回报分别为 +52.0%、+2.0%、−62.0%，上行比下行约 0.84 比 1；当前股价 80 美元时上行 +90.0%、下行 −52.5%（约 1.71 比 1）；130 美元时上行约 +16.9%、下行约 −70.8%。">
 <div class="cc-head" aria-hidden="true"><span>两年后的经营情景</span><span>年每股收益 × 市盈率</span><span>期末股价</span><span>＋分红</span><span>＝每股所得</span><span>相对当前股价</span></div>
 <div class="cc-lane" data-cc-outcome="152" data-cc-role="up"><div class="cc-name"><strong>顺利</strong><small>需求增加，利润增长</small></div><div class="cc-step cc-eps">6 <em>美元</em> × 25 <em>倍</em></div><div class="cc-step cc-price">150</div><div class="cc-step cc-div cc-step-cash">＋2</div><div class="cc-step cc-total cc-step-total">152</div><div class="cc-return" data-cc-return><div class="cc-bar cc-up" style="width:43.3%"></div><span class="cc-value cc-up" style="left:calc(50% + 21.7% + 6px)">+52.0%</span></div></div>
 <div class="cc-lane" data-cc-outcome="102"><div class="cc-name"><strong>中性</strong><small>业务大致维持</small></div><div class="cc-step cc-eps">5 <em>美元</em> × 20 <em>倍</em></div><div class="cc-step cc-price">100</div><div class="cc-step cc-div cc-step-cash">＋2</div><div class="cc-step cc-total cc-step-total">102</div><div class="cc-return" data-cc-return><div class="cc-bar cc-up" style="width:1.7%"></div><span class="cc-value cc-up" style="left:calc(50% + 0.8% + 6px)">+2.0%</span></div></div>
-<div class="cc-lane" data-cc-outcome="62" data-cc-role="down"><div class="cc-name"><strong>不利</strong><small>需求转弱，利润下降</small></div><div class="cc-step cc-eps">3 <em>美元</em> × 20 <em>倍</em></div><div class="cc-step cc-price">60</div><div class="cc-step cc-div cc-step-cash">＋2</div><div class="cc-step cc-total cc-step-total">62</div><div class="cc-return" data-cc-return><div class="cc-bar cc-down" style="width:31.7%"></div><span class="cc-value cc-down" style="right:calc(50% + 15.8% + 6px)">−38.0%</span></div></div>
+<div class="cc-lane" data-cc-outcome="38" data-cc-role="down"><div class="cc-name"><strong>不利</strong><small>盈利下修兼估值压缩</small></div><div class="cc-step cc-eps">3 <em>美元</em> × 12 <em>倍</em></div><div class="cc-step cc-price">36</div><div class="cc-step cc-div cc-step-cash">＋2</div><div class="cc-step cc-total cc-step-total">38</div><div class="cc-return" data-cc-return><div class="cc-bar cc-down" style="width:51.7%"></div><span class="cc-value cc-down" style="right:calc(50% + 25.8% + 6px)">−62.0%</span></div></div>
 </div>
-<div class="cc-foot"><span>每股所得 ÷ 当前股价 − 1，即从今天起的情景回报；金额单位为美元／股。</span><span>上行∶下行 = <strong data-cc-ratio>1.37∶1</strong></span></div>
-<figcaption>简化教学设定：观察两年，期间每股分红合计 2 美元并留作现金；三个情景没有指定概率。</figcaption>
+<div class="cc-foot"><span>每股所得 ÷ 当前股价 − 1，即从今天起的情景回报；金额单位为美元／股。</span><span>上行∶下行 = <strong data-cc-ratio>0.84∶1</strong></span></div>
+<figcaption>教学设定（未指定概率）：不利情景按盈利下滑叠加估值压缩（戴维斯双杀）折算，防止按静态 20 倍低估下行幅度；未盈利或高投入成长股不能直接套用两年 GAAP 市盈率，需改按稳态利润率与远期现金流折现锚定（见卷五）。</figcaption>
 </figure>
 
 把滑块在 80、100、130 美元之间来回拖动可以看到，哪怕公司经营分毫未变，价格涨太高时减仓同样顺理成章。反过来，如果中性情景的年每股收益本身从 5 美元下修到 4 美元（仍按 20 倍计，期末股价降到 80 美元），即便眼前股价同步跌到 80 美元，中性两年回报也只剩分红带来的 2.5%——过去跌掉的那一截，不会自动变成从今天算起的上行空间。
@@ -466,7 +466,7 @@ This is reference material for the learner's current request. Use the supplied e
   <line x1="166" y1="70" x2="188" y2="70" stroke="#23695a" stroke-width="1.8" marker-end="url(#a03-ck-s)"/>
   <rect x="194" y="22" width="154" height="96" rx="9" fill="#ffffff" stroke="#c8d6ce" stroke-width="1.3"/>
   <text x="271" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">02 对照行业</text>
-  <text x="271" y="80" text-anchor="middle" font-size="12" fill="#3c4c44">板块同跌先稳住</text>
+  <text x="271" y="80" text-anchor="middle" font-size="12" fill="#3c4c44">板块同跌查行业大势</text>
   <text x="271" y="102" text-anchor="middle" font-size="12" fill="#5e6d65">独自跑输立刻查</text>
   <line x1="348" y1="70" x2="370" y2="70" stroke="#23695a" stroke-width="1.8" marker-end="url(#a03-ck-s)"/>
   <rect x="376" y="22" width="154" height="96" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>

@@ -38,7 +38,7 @@
 <figcaption>浅色区间从下跌前的高点画到价格重新回到这一高点的那一天。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-a02-text-1">“任选一个交易日买入”，意思是把这十年里的每个交易日都当作一次起点，各自往后看一年或五年。下图把这些买入日沿时间排开：横轴是买入那天，纵轴是从那天起持有一年或五年后的含分红回报，落进下方浅褐阴影的便是亏损。持有一年时，亏损集中在几段特定的买入窗口——2019 年 3 月以及 2021 年年中到 2022 年 4 月买入的，一年后正好赶上大跌；拉长到五年，同一段数据里则没有一个买入日以亏损结束<span data-text-detail>（持有期按日历日计算：从每个交易日起，取一年或五年后首个交易日的调整后收盘价作比较，一年期共 2,266 个起点，五年期共 1,261 个起点；调整后收盘价含分红与拆股调整，不计税费）</span>。不过，这十年大体是美国股市走得比较顺的阶段，它说明等价格修复常常需要一两年，却不能当作“持有五年就一定不会亏”的保证。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a02-text-1">“任选一个交易日买入”，意思是把这十年里的每个交易日都当作一次起点，各自往后看一年或五年。下图把这些买入日沿时间排开：横轴是买入那天，纵轴是从那天起持有一年或五年后的含分红回报，落进下方浅褐阴影的便是亏损。持有一年时，亏损集中在几段特定的买入窗口——2019 年 3 月以及 2021 年年中到 2022 年 4 月买入的，一年后正好赶上大跌；拉长到五年，同一段数据里则没有一个买入日以亏损结束<span data-text-detail>（持有期按日历日计算：从每个交易日起，取一年或五年后首个交易日的调整后收盘价作比较，一年期共 2,266 个起点，五年期共 1,261 个起点；调整后收盘价含分红与拆股调整，不计税费）</span>。不过，这十年恰逢美股历史上少见的顺风窗口，不能把“持有五年全部盈利、最低 +51.1%”当成常态——拉回 2000–2009 年的 S&P 500（按扣通胀实际回报甚至拖到 2013 年才解套），或看日经 225、恒生指数等非美市场，持有五至十年依然账面持平或亏损的窗口并不罕见。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure path-chart rolling g3-rolling-tune" id="nb-a02-holding-periods">
 <div class="ff-head"><p class="ff-title">哪天买入 VOO，持有一年或五年后的结果</p><span class="ff-sub">横轴：买入日期 · 纵轴：含分红回报 · 阴影：亏损</span></div>
@@ -76,9 +76,9 @@
 <figure class="flow-figure g3-liquidity-map" id="nb-a02-liquidity-map">
 <div class="ff-head"><p class="ff-title">三种停放方式的取舍：金额确定度、变现链路与提前取用代价</p><span class="ff-sub">绿色表示确定或即时 · 暖褐表示波动、等待或亏损代价</span></div>
 <div class="g3-lm-head" aria-hidden="true"><span>资金停放方式</span><span>付款日金额确定度</span><span>多快可以使用（变现链路）</span><span>提前取用要付出什么</span></div>
-<div class="g3-lm-rows business-exchange" aria-label="比较三种常见资金停放方式：一、现金与活期存款：付款日金额确定；按账户约定随时支取；提前取用代价为利息按账户约定，物价上涨时购买力会减少。二、到期日早于付款日的短期国债：持有到期时收回约定的面值；在到期日收回；到期前卖出按当时市场价格成交。三、股票与股票基金：付款日能拿到多少取决于卖出那天的价格；交易日卖出后还需经历 T+1 交收与转出银行才可使用；价格低于买入价时，卖出把浮亏变成实际亏损。">
+<div class="g3-lm-rows business-exchange" aria-label="比较三种常见资金停放方式：一、现金、货币市场基金与高息活期：付款日金额确定或高度稳定；按账户约定随时或 T+0/T+1 支取；提前取用代价为票息随利率体制变动，低利率或高通胀期购买力会减少。二、到期日早于付款日的短期国债：持有到期时收回约定的面值；在到期日收回；到期前卖出按当时市场价格成交。三、股票与股票基金：付款日能拿到多少取决于卖出那天的价格；交易日卖出后还需经历 T+1 交收与转出银行才可使用；价格低于买入价时，卖出把浮亏变成实际亏损。">
 <div class="g3-lm-row">
-<div class="g3-lm-tool"><strong>现金与活期存款</strong><small>日常支出与备用金</small></div>
+<div class="g3-lm-tool"><strong>现金、货基与高息活期</strong><small>日常支出与备用金</small></div>
 <div class="g3-lm-cert"><span class="g3-lm-label">付款日金额确定度</span><div class="g3-lm-meter" aria-hidden="true"><i class="g3-lm-fill" style="--w:100%"></i></div><span>金额确定</span></div>
 <div class="g3-lm-speed"><span class="g3-lm-label">变现链路</span><div class="g3-lm-steps"><span class="g3-lm-step">账户内</span><span class="g3-lm-sep">→</span><span class="g3-lm-step g3-lm-step-fast">随时支取</span></div><small>按账户约定即时可用</small></div>
 <div class="g3-lm-cost"><span class="g3-lm-label">提前取用代价</span><span class="g3-lm-tag">购买力磨损</span><br>利息按账户约定；物价上涨时，购买力会减少</div>
@@ -137,7 +137,7 @@
 
 ## 借钱周转与还款日 {#nb-a02-borrowing}
 
-<span data-text-versions id="nb-a02-text-3">还有一种做法是先不卖股票，借钱付款，以后再还。同样从全部买入 VOO 出发，假设 2022 年底借入 2,000 美元付清款项，一年后连本带息归还 2,160 美元<span data-text-detail>（年利率 8% 为本例设定，到期一次还本付息，没有其他费用和抵押要求）</span>。2023 年 VOO 含分红涨了约 26%，到 2023 年 12 月 29 日卖出份额还清借款后，账户里还剩约 8,177 美元的 VOO，拿到 2025 年底约为 12,040 美元。这一次，借钱的结果好于在低位卖出，也接近提前预留现金的安排。[^voo-data]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a02-text-3">还有一种做法是先不卖股票，借钱付款，以后再还。同样从全部买入 VOO 出发，假设 2022 年底借入 2,000 美元付清款项，一年后连本带息归还 2,160 美元<span data-text-detail>（年利率 8% 为本例设定，到期一次还本付息，无其他费用和抵押要求；实操中证券融资利率随基准利率上行浮动，加息熊市期间往往水涨船高，无抵押消费贷年化则常高于 8%）</span>。2023 年 VOO 含分红涨了约 26%，到 2023 年 12 月 29 日卖出份额还清借款后，账户里还剩约 8,177 美元的 VOO，拿到 2025 年底约为 12,040 美元。这一次，借钱的结果好于在低位卖出，也接近提前预留现金的安排。[^voo-data]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 不过，这个好结果依赖一个前提：在还款日到来之前，价格已经涨回来了。借钱周转，等于把“按今天的价格卖出”换成了“在约定日期归还一笔固定金额，并额外付息”。假如 VOO 在 2023 年一直停在 2022 年底的价位，到期卖出份额还完 2,160 美元，手里只剩约 6,023 美元，比当初直接卖出还少约 160 美元，少掉的正是那笔利息；要是价格继续往下跌，缺口还会拉得更大。回看 2022 年那轮下跌，从高点到恢复花了将近两年，期限更短的借款，很可能在价格仍处低位时就到期了。
 

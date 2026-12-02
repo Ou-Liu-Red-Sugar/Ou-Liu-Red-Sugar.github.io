@@ -67,12 +67,12 @@
 
 关于再平衡最常见的误解，是以为频繁“高抛低吸”能稳赚一笔额外超额收益。Vanguard 针对多资产组合的长期实证早已给出了冷静结论：再平衡的核心职责是**把组合风险拉回预设目标，防止资产漂移让账户暗中变成高波动单边押注**，而非刻意追逐收益增强。[^vanguard-rebal]
 
-当业务演化路径与共同暴露上限都未发生变化，仅仅因为行情起伏导致某类资产或某只个股权重越过偏离阈值（常见实操为相对目标权重偏离 ±5 个百分点，或触及单一产业链共同暴露硬红线）时，就该启动机械再平衡。[^sec-alloc] 执行时切忌不看税费一刀切卖出，应严守从零摩擦到低摩擦的三阶顺序：
+当业务演化路径与共同暴露上限都未发生变化，仅仅因为行情起伏导致某类资产或某只个股权重越过偏离阈值（常见实操为相对目标权重偏离 ±5 个百分点，或触及单一产业链共同暴露硬红线）时，就该启动机械再平衡。[^sec-alloc] 执行顺序因账户税务形态而异：在免利得税账户、免征个人股票资本利得税的辖区（如 A 股、港股、新加坡）或卖出持平／浮亏批次时，低／零佣金时代大盘标的的执行价差极轻（约 0.05%），直接调仓阻力很小（港股／A 股另计印花税）；而在美股等应税账户面临厚重浮盈时，即期资本利得税才是大头，宜按如下三阶顺序压低税负：
 
 <figure class="flow-figure" id="nb-m05-rebal-order-fig">
 <div class="ff-head"><p class="ff-title">机械再平衡的三阶低摩擦执行梯队</p><span class="ff-sub">先用新增现金流与股息自然冲淡偏离，确需卖出时再严控税负与冲击成本</span></div>
 <div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 186" role="img" aria-label="低摩擦机械再平衡三阶梯队：第一梯队零卖出摩擦，把新增存入资金、股息分红与到期短期国债优先投入低配端，自然拉回权重比例；第二梯队低税负调仓，优先在免税或递延退休账户内卖出超配资产，不触发即期资本利得税；第三梯队应税账户阈值卖出，配合年度或半年度检视与约 5 个百分点偏离门槛，优先挑选持有满一年适用长期税率的批次或配对已实现亏损冲抵，避免每月无阈值调仓反复缴税。" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 186" role="img" aria-label="低摩擦机械再平衡三阶梯队：第一梯队零卖出摩擦，把新增存入资金、股息分红与到期短期国债优先投入低配端，自然拉回权重比例；第二梯队零实现税调仓，优先在免税／递延退休账户或免利得税市场内卖出超配资产，低佣下纯价差摩擦极轻；第三梯队应税账户阈值卖出，配合年度或半年度检视与约 5 个百分点偏离门槛，优先挑选持有满一年适用长期税率的批次或配对已实现亏损冲抵，避免每月无阈值调仓反复缴税。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="m05-rb-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="14" y="20" width="210" height="146" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
   <text x="119" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">第一优先：现金流冲淡</text>
@@ -82,9 +82,9 @@
   <text x="119" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#23695a">零卖出税负 · 零双边滑点</text>
   <line x1="224" y1="93" x2="250" y2="93" stroke="#23695a" stroke-width="2" marker-end="url(#m05-rb-g)"/>
   <rect x="256" y="20" width="208" height="146" rx="9" fill="#fbfbf6" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="360" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#22392f">第二优先：免税账户先调</text>
-  <text x="270" y="74" font-size="11" fill="#3c4c44">• 在 IRA／401(k) 等税优账户</text>
-  <text x="270" y="96" font-size="11" fill="#3c4c44">  内卖出超配资产调回目标</text>
+  <text x="360" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#22392f">第二优先：免税／无税先调</text>
+  <text x="270" y="74" font-size="11" fill="#3c4c44">• 税优账户、免利得税辖区或</text>
+  <text x="270" y="96" font-size="11" fill="#3c4c44">  持平／浮亏批次（零实现税）</text>
   <text x="270" y="118" font-size="11" fill="#3c4c44">• 从整体家庭资产表看权重</text>
   <text x="360" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#22392f">跨账户协同 · 延迟税单兑现</text>
   <line x1="464" y1="93" x2="490" y2="93" stroke="#23695a" stroke-width="2" marker-end="url(#m05-rb-g)"/>
@@ -96,16 +96,16 @@
   <text x="601" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8f6033">仅当风险超界时才付税卖出</text>
 </svg>
 </div>
-<figcaption>按三阶梯队执行，既守住了目标风险敞口与共同暴露红线，又不至于为了微小的权重抖动反复向税务局和做市商交“过路费”。</figcaption>
+<figcaption>对美股等应税大额浮盈账户，三阶梯队能显著延迟税单兑现；在免利得税且低／零佣金的账户里，设 ±5% 偏离阈值则主要为了避免过早截断趋势、减少频繁操作失误以及控制非美市场印花税。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-m05-text-freq">在检视频率上，高频盯盘调仓往往得不偿失<span data-text-detail>（Vanguard 研究测算显示，月度、季度与年度再平衡在风险调整后表现上差异甚微，但月度无阈值调仓会制造数倍于年度加 5% 阈值方案的换手笔数与税负摩擦；在应税账户里，参考 IRS Topic 409 与 Publication 550，将调仓节奏锚定在半年度／年度例检或偏离超 5 个百分点触发，并优先动用持有超一年的低税率批次，能大幅减少复利漏损）</span>。[^vanguard-rebal]<sup>，</sup>[^irs-tc409]<sup>，</sup>[^irs-pub550]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-m05-text-freq">在检视频率上，高频无阈值调仓往往得不偿失——即便免佣金免利得税，频繁小幅逆向调仓也会过早切掉中期动量并诱发情绪化操作<span data-text-detail>（Vanguard 研究测算显示，月度、季度与年度再平衡在风险调整后表现上差异甚微，月度无阈值调仓却会制造数倍换手；在应税高浮盈账户里叠加密集税单损耗尤甚，在应税账户里，参考 IRS Topic 409 与 Publication 550，将调仓节奏锚定在半年度／年度例检或偏离超 5 个百分点触发，并优先动用持有超一年的低税率批次，能大幅减少复利漏损）</span>。[^vanguard-rebal]<sup>，</sup>[^irs-tc409]<sup>，</sup>[^irs-pub550]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 让拐点赢家奔跑与硬性退出红线 {#nb-m05-let-winners-run}
 
 机械再平衡一旦被生搬硬套到少数真正迎来商业拐点的成长龙头上，就会犯下投资者最痛惜的错误——**在企业基本面加速改善的中途，仅因股价翻倍就一刀刀把最好的筹码卖光**。反过来，若对所有大涨持仓都喊着“长期持有”，又会在周期股泡沫顶部坐完过山车。
 
-区分“估值透支该减仓”与**“让拐点赢家奔跑（Let Winner Run）”**，只需要逐项核对三条硬判据：第一，推动上涨的究竟是倍数膨胀，还是新增订单预收、产能良率或市场份额等**非价格事实**把路径价值中枢实质抬上了新台阶；第二，用现价对照上移后的新价值区间，扣完 `DTB3` 短债基准与保护成本后，是否依然留出充足净进攻补偿；第三，该持仓加同周期关联标的仍未突破账户单路径生存红线。
+区分“估值透支该减仓”与**“让拐点赢家奔跑（Let Winner Run）”**，只需要逐项核对三条硬判据：第一，推动上涨的究竟是倍数膨胀，还是新增订单预收、产能良率或市场份额等**非价格事实**把路径价值中枢实质抬上了新台阶；第二，用现价对照上移后的新价值区间，扣完当期 `DTB3` 短债或替代基准（2026-10 截面约 4.1%，随利率体制平移）与保护成本后，是否依然留出充足净进攻补偿；第三，该持仓加同周期关联标的仍未突破账户单路径生存红线。这里最隐蔽的陷阱是**把周期顶部的短暂盈利暴增误判成结构性拐点**：缺芯涨价、疫情需求透支或大宗商品冲顶期，当季财报同样会亮出翻倍的利润率与现金流，因此即便经营数字跳升，仍要严守单票与同周期共因仓位上限，并用上下游产能扩建与库存周期交叉校验持续性。
 
 <figure class="flow-figure" id="nb-m05-winners-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">两类大涨重仓股分化与逻辑证伪后的硬性退出纪律</p><div class="ff-switch" role="group" aria-label="切换情景" hidden><button type="button" data-ff-view-choice="run" aria-pressed="true">估值扩张 vs. 拐点赢家奔跑</button><button type="button" data-ff-view-choice="exit" aria-pressed="false">证伪红线：告别回本锚定</button></div></div>

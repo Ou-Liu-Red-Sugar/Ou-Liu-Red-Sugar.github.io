@@ -678,7 +678,7 @@ ETF 的市价由买卖盘撮合决定，一旦高出每份资产价值，同样�
 <figcaption>差价足以覆盖成本时，AP 才有动力这样交易。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-v01-text-6">两条路径打通了份额与底层资产的互换，把市价拉回净值附近<span data-text-detail>（图中采用实物申赎的简化路径，实际篮子也可能包含现金，部分产品使用现金申赎。正式 NAV 通常在日终计算，盘中例子用的是同期资产价值估算；海外市场休市、交易成本和对冲条件会影响套利空间，因此价差仍可能存在）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-v01-text-6">两条路径打通了份额与底层资产的互换，把市价拉回净值附近<span data-text-detail>（图中采用实物申赎的简化路径，实际篮子也可能包含现金，部分产品使用现金申赎。正式 NAV 通常在日终计算，盘中例子用的是同期资产价值估算；海外市场休市、交易成本和对冲条件会影响套利空间，因此价差仍可能存在；像 VOO、SPY 这类高流动性本土宽基 ETF 常态折溢价通常仅在 0.01%–0.05% 以内，1% 以上明显偏离多出现在跨时区海外基金、冷门债券／主题产品或极端波动时段）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 指数跟踪、主动管理与主题投资 {#nb-v01-management}
 
@@ -720,23 +720,23 @@ ETF 说的是“在交易所交易”的形式，并不自动等于被动跟踪�
 除持有期间的持续费用外，买入和退出两个节点也可能扣费，完整持有一轮的成本结构如下：[^aivsx]
 
 <figure class="flow-figure stage-lanes rs-3" id="nb-v01-fee-stages">
-<div class="ff-head"><p class="ff-title">一段完整持有过程中的收费</p><span class="ff-sub">以 AIVSX Class A 最高前端费为例</span></div>
-<div class="rs-grid business-exchange" aria-label="买入时，部分场外基金份额收取销售费用，ETF 有交易佣金与买卖价差；持有时，基金承担年度持续费用，渠道还可能另收账户或投顾费用；卖出或赎回时，可能有赎回费或后端销售费，ETF 有交易佣金与买卖价差。AIVSX Class A 例：投入 10,000 美元，按最高前端销售费 5.75% 先付 575 美元，买入份额的资金为 9,425 美元；持有期间每年持续费用 0.55%，从基金资产中扣除；该份额属于前端收费 Class A，常规赎回不另收后端销售费，具体按份额条款与销售安排确定。">
+<div class="ff-head"><p class="ff-title">一段完整持有过程中的收费</p><span class="ff-sub">以传统投顾渠道 AIVSX Class A 最高前端费作对比</span></div>
+<div class="rs-grid business-exchange" aria-label="买入时，部分传统渠道场外份额收取销售费用，ETF 主要面临买卖价差（主流美股券商多零佣金，部分市场另有低佣或印花税）；持有时，基金承担年度持续费用，渠道还可能另收账户或投顾费用；卖出或赎回时，可能有赎回费或后端销售费，ETF 同样主要是买卖价差及部分市场低佣或印花税。AIVSX Class A 例：投入 10,000 美元，按最高前端销售费 5.75% 先付 575 美元，买入份额的资金为 9,425 美元；持有期间每年持续费用 0.55%，从基金资产中扣除；该份额属于前端收费 Class A，常规赎回不另收后端销售费，具体按份额条款与销售安排确定。">
 <div class="rs-stage" style="--c:2"><strong>买入</strong></div>
 <div class="rs-stage" style="--c:3"><strong>持有</strong></div>
 <div class="rs-stage" style="--c:4"><strong>卖出、赎回</strong></div>
 <div class="rs-lane" style="--lane:2">可能的收费</div>
-<div class="rs-lane" style="--lane:3">AIVSX 例</div>
-<div class="rs-cell rs-list" style="--c:2;--lane:2"><ul><li>部分场外份额的销售费用</li><li>ETF 交易佣金与买卖价差</li></ul></div>
+<div class="rs-lane" style="--lane:3">传统前端收费例</div>
+<div class="rs-cell rs-list" style="--c:2;--lane:2"><ul><li>部分传统渠道场外份额的销售费用</li><li>ETF 买卖价差（美股多零佣；部分市场另有低佣／印花税）</li></ul></div>
 <div class="rs-cell rs-list" style="--c:3;--lane:2"><ul><li>基金年度持续费用，已从净值中扣除</li><li>渠道另收的账户或投顾费用</li></ul></div>
-<div class="rs-cell rs-list" style="--c:4;--lane:2"><ul><li>适用的赎回费或后端销售费</li><li>ETF 交易佣金与买卖价差</li></ul></div>
+<div class="rs-cell rs-list" style="--c:4;--lane:2"><ul><li>适用的赎回费或后端销售费</li><li>ETF 买卖价差（美股多零佣；部分市场另有低佣／印花税）</li></ul></div>
 <div class="rs-cell rs-step rs-lock" style="--c:2;--lane:3">投入 10,000 美元<small>最高销售费 5.75%：先付 575，买入 9,425</small></div>
 <div class="rs-cell rs-step" style="--c:3;--lane:3">每年持续费用 0.55%<small>从基金资产中扣除</small></div>
 <div class="rs-cell rs-step rs-wait" style="--c:4;--lane:3">前端收费 Class A<small>常规赎回不另收后端销售费，具体按份额条款</small></div>
 </div>
 </figure>
 
-<span data-text-versions id="nb-v01-text-8">一次性销售费直接削减起投本金，年度持续费则每年按资产比例滚扣，两者发生时点与分母不同，不能简单相加；同一只基金在不同份额类别和销售渠道下的成本也可能相差很大<span data-text-detail>（The Investment Company of America Class A（AIVSX）年度持续费用 0.55% 含 0.23% 管理费、0.08% 其他费用和 0.24% 持续销售服务费 12b-1，取自产品页标注的 2026 年 3 月 1 日招募书；5.75% 为最高前端销售费，具体折扣、豁免及合并账户资格依销售安排确定，不能与 0.55% 相加称作每年 6.30%）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span> 场外申赎本身也不必然昂贵：Vanguard 自家共同基金不收前后端销售费（少数产品另设特定买入或赎回费）；而场内 ETF 即便“免佣金”，也仍存在持续费用与买卖价差。[^vanguard-fees]<sup>，</sup>[^fee-rules]
+<span data-text-versions id="nb-v01-text-8">一次性销售费直接削减起投本金，年度持续费则每年按资产比例滚扣，两者发生时点与分母不同，不能简单相加；同一只基金在不同份额类别和销售渠道下的成本也可能相差很大<span data-text-detail>（The Investment Company of America Class A（AIVSX）年度持续费用 0.55% 含 0.23% 管理费、0.08% 其他费用和 0.24% 持续销售服务费 12b-1，取自产品页标注的 2026 年 3 月 1 日招募书；5.75% 为最高前端销售费，具体折扣、豁免及合并账户资格依销售安排确定，不能与 0.55% 相加称作每年 6.30%）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span> 上述 5.75% 属于传统投顾或银行代销份额（Class A）的最高标牌前端费，并非如今自助投资的常态：个人直接购买无销售费（No-Load）指数基金（如 Vanguard 自家共同基金不收前后端销售费，国内三方平台申购费也常打折至约 0.1%–0.15%）或零佣金场内 ETF 已非常普遍，只需重点盯住年度持续费率与场内买卖价差即可。[^vanguard-fees]<sup>，</sup>[^fee-rules]
 
 真正下单买入 VOO 时，屏幕报价怎样变成实际成交价、买卖价差又从何而来，下一篇[《报价、订单与实际成交》](/zh/notebook/quotes-orders-execution/)接着展开。
 

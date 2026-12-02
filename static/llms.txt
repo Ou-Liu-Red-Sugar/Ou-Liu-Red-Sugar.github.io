@@ -48,7 +48,7 @@
 - [股票、公司与股价](https://ou-liu-red-sugar.github.io/llms/zh/notebook/stocks-company-price.md): 从一笔 100 股 AAPL 的持仓出发，理解股权份额、分红、股价与市值，再看拆股、分拆和存托凭证怎样改变持有的形式。
 - [技术创新与商业化](https://ou-liu-red-sugar.github.io/llms/zh/notebook/tech-innovation-commercialization.md): 拆解实验室技术突破到股东自由现金流之间的四道现实关卡：客户单位经济（TCO）平价、晶圆良率与电网许可等物理瓶颈、短寿命硬件折旧时钟下的资金低谷，以及多技术路线并行期的一手商业化证据分级。
 - [三张财报与经营活动](https://ou-liu-red-sugar.github.io/llms/zh/notebook/three-financial-statements.md): 区分时点快照与期间录像，借一家简化制造厂的六笔交易联动看懂利润表、资产负债表与现金流量表怎样同步改写；再以 Microsoft（MSFT）FY26 与 Coca-Cola（KO）FY25 真实财报拆解“利润不等于现金”的两种方向，并厘清财年、自然年与报告时滞。
-- [上下游分工与利润分配](https://ou-liu-red-sugar.github.io/llms/zh/notebook/value-chain-profit-allocation.md): 以 2026 年 AI 资本开支链条为例，拆解产业五层卡位如何分配利润池、客户预付款如何提前 1–4 季转移经营现金流，以及表外担保与厂商融资如何把下游庞氏融资风险逆向回流到上游资产负债表。
+- [上下游分工与利润分配](https://ou-liu-red-sugar.github.io/llms/zh/notebook/value-chain-profit-allocation.md): 以 2026 年 AI 资本开支链条为例，拆解产业五层卡位如何分配利润池、客户预付款如何提前 1–4 季转移经营现金流，以及表外担保与厂商融资如何把下游高杠杆信用风险逆向回流到上游资产负债表。
 - [价值构成、分阶段折现率与倍数反推](https://ou-liu-red-sugar.github.io/llms/zh/notebook/value-composition-staged-discount-multiples.md): 拆穿直接套用历史或同业估值倍数的利率与资本密集度幻觉；将路径企业价值分解为存量资产寿命期现金流、竞争优势期再投资超额价值与稳态终值边界，用近期国债曲线衔接稳态利率、S&P 500 隐含风险溢价与非价格相对风险系数 λ 构建分阶段折现率，并把隐含 P/E 与 EV/NOPAT 严格留作输出核验。
 - [符号与单位](https://ou-liu-red-sugar.github.io/llms/zh/notebook/notation.md): 共用符号与单位 / Shared notation and units
 - [Notation and units](https://ou-liu-red-sugar.github.io/llms/en/notebook/notation.md): 共用符号与单位 / Shared notation and units

@@ -122,7 +122,7 @@ Last 只记录过去，定不了下一笔买卖的价格；8 月 24 日开盘前
 </figure>
 <!-- /B02:stop -->
 
-<span data-text-versions id="nb-b02-text-4">95 美元只决定何时启动，不保证按 95 美元成交；在 8 月 24 日那样的大幅跳空行情里，止损市价单触发后同样只能按当时盘口能接住的买价卖出<span data-text-detail>（图中假定 94 美元买量足以承接示意订单；实际触发基准、有效时段和平台处理规则依券商设定）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-b02-text-4">95 美元只决定何时启动，不保证按 95 美元成交；在 8 月 24 日那样的大幅跳空行情里，止损市价单触发后同样只能按当时盘口能接住的买价卖出<span data-text-detail>（图中假定 94 美元买量足以承接示意订单；实际触发基准、有效时段和平台处理规则依券商设定；常规美股止损单与移动止损单大多仅在常规交易时段监测触发，盘前盘后财报跳空期间通常不会自动成交，开盘时才按跳空后的盘口执行）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 若让止损线跟着股价新高同步上移、回落时锁住不降，就是**移动止损**（可按固定金额或百分比设置）：[^linked]
 
@@ -182,7 +182,7 @@ Last 只记录过去，定不了下一笔买卖的价格；8 月 24 日开盘前
 </div>
 </figure>
 
-因此，一笔交易的真实成本由两部分组成：藏在成交价里的**隐含成本**（买卖价差 + 逐档滑点），以及按账户另收的**显性成本**（佣金与规费）。回到前面市价买入 300 股的例子，拆开来看非常直观：
+因此，一笔交易的真实成本由两部分组成：藏在成交价里的**隐含成本**（买卖价差 + 逐档滑点），以及按账户另收的**显性成本**（佣金、规费与特定市场税费）。在今天主流美股线上券商普遍实行零佣金或极低佣金后，高流动大盘股的常态买卖价差常仅 0.01%–0.05%，显性支出反倒主要来自非美市场的印花税（如港股、A 股卖出印花税）、期权按张收费及跨境换汇点差。回到前面市价买入 300 股的例子，拆开来看非常直观：
 
 <figure class="flow-figure" id="nb-b02-cost-split">
 <div class="ff-head"><p class="ff-title">真实成交成本 = 隐含价差与滑点 + 显性佣金规费</p><span class="ff-sub">市价买入 300 股例 · 报价中点 100.00 美元</span></div>
@@ -201,7 +201,7 @@ Last 只记录过去，定不了下一笔买卖的价格；8 月 24 日开盘前
   <rect x="504" y="18" width="200" height="98" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
   <text x="604" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">显性费用（账单列示）</text>
   <text x="604" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#23695a">佣金 ＋ 交易规费</text>
-  <text x="604" y="100" text-anchor="middle" font-size="12" fill="#5e6d65">极端行情隐含成本远大</text>
+  <text x="604" y="100" text-anchor="middle" font-size="12" fill="#5e6d65">美股多零佣 · 跨境看印花税换汇</text>
 </svg>
 </div>
 <figcaption>拆单或限价单可收紧隐含成本，代价是可能漏单；2015-08-24 低位卖出 IVV 承担的巨大偏离，即便几分钟后恢复也无法追回。</figcaption>

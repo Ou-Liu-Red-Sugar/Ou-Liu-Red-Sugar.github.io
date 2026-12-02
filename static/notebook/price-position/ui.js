@@ -1,7 +1,7 @@
 (function () {
   var R_COST = 0.0794;
   var FACTOR_2Y = Math.pow(1 + R_COST, 2);
-  var FRICTION = 0.002;
+  var FRICTION = 0.0005;
   var DTB3_CEY = 4.097;
   var DBAA_YLD = 6.47;
   var MIN_P = 150;
@@ -102,10 +102,12 @@
       syncProgress(price);
       var pEff = price * (1 + FRICTION);
       var ev2 = 0;
+      var eLog2 = 0;
 
       PATHS.forEach(function (item) {
         var v2 = item.v0 * FACTOR_2Y;
         ev2 += item.w * v2;
+        eLog2 += item.w * Math.log(v2 / pEff);
         var cagr = (Math.pow(v2 / pEff, 0.5) - 1) * 100;
         var row = root.querySelector('[data-f05-path="' + item.key + '"]');
         if (!row) return;
@@ -133,6 +135,7 @@
       });
 
       var wCagr = (Math.pow(ev2 / pEff, 0.5) - 1) * 100;
+      var logCagr = (Math.exp(eLog2 / 2) - 1) * 100;
       var spBill = wCagr - DTB3_CEY;
       var spBaa = wCagr - DBAA_YLD;
       var regime = classifyRegime(price);
@@ -153,7 +156,7 @@
         wCagrEl.className = "f05-kpi-val " + (regime.tone === "pos" ? "is-pos" : regime.tone === "warn" ? "is-warn" : "is-neg");
       }
       if (spreadEl) {
-        spreadEl.textContent = "相对 DTB3 " + fmtPp(spBill) + " · 相对 DBAA " + fmtPp(spBaa);
+        spreadEl.textContent = "对数复利 " + fmtPct(logCagr) + " · 相对 DTB3 " + fmtPp(spBill) + " · DBAA " + fmtPp(spBaa);
       }
       if (cpEl) {
         cpEl.textContent = regime.counterparty;
@@ -164,7 +167,7 @@
 
       slider.setAttribute(
         "aria-valuetext",
-        price + " 美元，" + regime.zone + "，2 年加权年化 " + fmtPct(wCagr)
+        price + " 美元，" + regime.zone + "，算术年化 " + fmtPct(wCagr) + "，对数复利 " + fmtPct(logCagr)
       );
 
       presetBtns.forEach(function (btn) {

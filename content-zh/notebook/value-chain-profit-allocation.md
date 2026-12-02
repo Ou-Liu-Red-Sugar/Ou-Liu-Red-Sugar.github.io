@@ -1,6 +1,6 @@
 {
   "title": "上下游分工与利润分配",
-  "description": "以 2026 年 AI 资本开支链条为例，拆解产业五层卡位如何分配利润池、客户预付款如何提前 1–4 季转移经营现金流，以及表外担保与厂商融资如何把下游庞氏融资风险逆向回流到上游资产负债表。",
+  "description": "以 2026 年 AI 资本开支链条为例，拆解产业五层卡位如何分配利润池、客户预付款如何提前 1–4 季转移经营现金流，以及表外担保与厂商融资如何把下游高杠杆信用风险逆向回流到上游资产负债表。",
   "layout": "entry",
   "notebookid": "zh-value-chain-profit-allocation",
   "math": true,
@@ -24,15 +24,15 @@
 <span data-text-versions id="nb-d05-text-pool">同样在紧缺期录得高利润率的 L3 高带宽存储，持久度却明显偏弱。Micron Technology（MU）与 SK hynix（000660，韩国）峰值营业利润率虽能越过七成，但议价权更多来自阶段性产能错配而非独占工艺<span data-text-detail>（参考 MU FY2026 年报披露的产能爬坡与约 1,340 亿美元剩余履约义务 RPO；一旦高价吸引跨周期资本开支集中落地，存储环节的毛利弹性会比先进光刻与代工更快回吐）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure" id="nb-d05-chain-bars-fig">
-<div class="ff-head"><p class="ff-title">AI 算力价值链五层卡位：营业利润率与壁垒来源对照</p><span class="ff-sub">同一产业周期下，标准化集成与瓶颈环节截留的利润率相差逾十倍</span></div>
+<div class="ff-head"><p class="ff-title">AI 算力价值链五层卡位：各环节利润率与壁垒来源对照</p><span class="ff-sub">对比每美元收入截留幅度（注意 CMI 按分部 EBITDA 口径列示，最终盈利质量还须对照资本周转率与 ROIC）</span></div>
 <div class="ff-bars business-exchange" aria-label="五层价值链营业利润率对照：L1 整机组装 WIWYNN 仅 5.6% 至 7.3%；L5 电力设备 CMI 动力系统 EBITDA 利润率 26.3%、CAT 动力及能源高景气配 780 亿美元积压订单；L4 先进代工与光刻 TSM 营业利润率 50.8%、ASML 具独家 EUV 壁垒；L3 存储器在紧缺周期高峰 MU 达 75%（毛利率 81%）、SK hynix 达 80%；L2 算力芯片 NVDA 与 AVGO 占据核心计算卡位，分别拥有 86.81 倍与 7.34 倍 FCF 覆盖。">
 <span class="fb-name">L1 整机组装<small>6669 · DELL 承压</small></span><span class="fb-bar"><i style="--w:9%;--c:#a8743f"></i></span><span class="fb-val">5.6%–7.3%</span>
-<span class="fb-name">L5 电力设备<small>CMI 动力 EBITDA · CAT 积压</small></span><span class="fb-bar"><i style="--w:33%;--c:#6b9f8c"></i></span><span class="fb-val">26.3%</span>
+<span class="fb-name">L5 电力设备<small>CMI 动力 EBITDA 口径 · CAT 积压</small></span><span class="fb-bar"><i style="--w:33%;--c:#6b9f8c;opacity:0.78"></i></span><span class="fb-val">26.3% (EBITDA)</span>
 <span class="fb-name">L4 光刻代工<small>TSM · ASML 工艺独占</small></span><span class="fb-bar"><i style="--w:64%"></i></span><span class="fb-val">50.8%</span>
 <span class="fb-name">L3 高带宽存储<small>MU · 000660 峰值</small></span><span class="fb-bar"><i style="--w:94%;--c:#8f6033"></i></span><span class="fb-val">75%–80%</span>
 <span class="fb-name">L2 算力芯片<small>NVDA · AVGO 生态锁定</small></span><span class="fb-bar"><span class="fb-badge">生态壁垒 · 利润率居链首</span></span><span class="fb-val">软硬锁定</span>
 </div>
-<figcaption>口径说明（金额单位：亿美元）：Wiwynn 取 2025 Q4–2026 Q2 营业利润率区间，CMI 为 2026 前 9 个月动力系统 EBITDA 利润率，TSM 为 FY2025 合并营业利润率，MU 与 SK hynix 反映高带宽存储紧缺期营业利润率峰值，L2 兼受生态主导权与客户自研替代约束。</figcaption>
+<figcaption>口径说明（金额单位：亿美元）：Wiwynn 取 2025 Q4–2026 Q2 营业利润率区间，CMI 为 2026 前 9 个月动力系统 EBITDA 利润率，TSM 为 FY2025 合并营业利润率，MU 与 SK hynix 反映高带宽存储紧缺期营业利润率峰值，L2 兼受生态主导权与客户自研替代约束。另须注意利润率高低不等同于资本回报优劣：低利润率但高周转轻资产的整机组装仍可实现较高 ROIC，而高利润率代工须匹配巨额资本开支；CMI 动力分部披露为 EBITDA 利润率，扣除折旧后营业利润率略低。</figcaption>
 </figure>
 
 高利润卡位并非高枕无忧，买方规模集中到一定程度后会主动重构分工边界。当少数云厂商同时吃掉供应链半数以上产能时，自研专用芯片（例如 Alphabet（GOOGL）的 TPU 与 AMZN 的 Trainium）与多供应商认证便成为压低 L2 算力芯片长期超额租金的杠杆[^googl-10q]；哪怕短期尚未撼动通用芯片生态，只要自研方案具备可验证的单位算力成本优势，上游在续约定价与付款条件上的让步压力就会提前出现。

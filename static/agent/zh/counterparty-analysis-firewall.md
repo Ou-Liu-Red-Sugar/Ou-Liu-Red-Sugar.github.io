@@ -161,7 +161,7 @@ This is reference material for the learner's current request. Use the supplied e
 1. **A 类 · 口径或算术待修**：遗漏已披露附注、跨表口径错位或算式有误；核实后直接修补底稿。
 2. **B 类 · 真实基本面分歧**：基于同一批事实对商业演化得出相反判断；**维持原路径权重不变**，同步写明带截止日的双向观察路标。
 3. **C 类 · 估值参数分歧**：合理区间内的风险系数 \(\lambda\) 或稳态增速差异；用于读出市场隐含久期，不拿现价倒推己方参数。
-4. **D 类 · 制度约束与资金流**：被动篮子申赎、无价限回购或持仓限制带来的供需折溢价；严守**反垃圾桶原则**，每笔归因均须附上可核实的交易或制度线索。
+4. **D 类 · 制度约束与资金流**：被动篮子申赎、无价限回购或持仓限制带来的供需折溢价；严守**反垃圾桶原则**，每笔归因均须附上可核实的交易或制度线索。另外，当价差主要落在 C 类估值体制或 D 类资金流折价时，即使己方 3 年经营预测完全准确，若缺乏回购注销、分红、并购、指数纳入或治理改善等**价值兑现催化剂**，折价也可能延续多年，仓位与持有期限须匹配催化节奏。
 
 <figure class="flow-figure" id="nb-f06-waterfall-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">A / B / C / D 四步序贯价差真比例瀑布（AMZN 与 CAT 实证）</p><div class="ff-switch" role="group" aria-label="切换公司案例" hidden><button type="button" data-ff-view-choice="amzn" aria-pressed="true">AMZN · 卖方对手盘（−41.99 美元）</button><button type="button" data-ff-view-choice="cat" aria-pressed="false">CAT · 买方对手盘（+283.74 美元）</button></div></div>
@@ -194,7 +194,7 @@ This is reference material for the learner's current request. Use the supplied e
 </svg>
 </div>
 <div class="rel-svg-wrap business-exchange" data-ff-only="cat" hidden>
-<svg viewBox="0 0 720 218" role="img" aria-label="CAT 真比例四步价差瀑布图（单位美元/股，横轴比例 300 至 660）：从跨周期非价格估值 340.20 出发，A 步附注口径微调加 5.51 至 345.71；B 步买方基本面分歧（发电利润率外溢叠加低回撤假设）加 139.15 至 484.86；C 步折现参数与终值久期差异加 82.10 至 566.96；D 步主题资金流与无价限回购余项加 56.98，精确闭合至同日收盘价 623.94。" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 218" role="img" aria-label="CAT 真比例四步价差瀑布图（单位美元/股，横轴比例 300 至 660）：从跨周期非价格估值 340.20 出发，A 步附注口径微调加 5.51 至 345.71；B 步买方基本面分歧（发电利润率外溢叠加低回撤假设）加 139.15 至 484.86；C 步折现参数与终值久期差异加 101.70 至 586.56；D 步主题资金流与无价限回购余项加 37.38，精确闭合至同日收盘价 623.94。" xmlns="http://www.w3.org/2000/svg">
   <line x1="176" y1="30" x2="680" y2="30" stroke="#dfe5dc"/>
   <text x="176" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$300</text>
   <text x="344" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$420</text>
@@ -213,9 +213,9 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="443" y="123" font-size="11.5" font-weight="700" fill="#8f6033">+$139.15（发电持续＋周期不跌）</text>
   <line x1="435" y1="130" x2="435" y2="140" stroke="#9aa89f" stroke-dasharray="3 2"/>
   <text x="16" y="156" font-size="12" fill="#3c4c44">C · 参数 / D · 资金</text>
-  <rect x="435" y="141" width="115" height="22" rx="4" fill="#c79e6e"/>
-  <rect x="550" y="141" width="80" height="22" rx="4" fill="#b5483a"/>
-  <text x="427" y="156" text-anchor="end" font-size="11" fill="#5e6d65">C +$82.10 · D +$56.98</text>
+  <rect x="435" y="141" width="142" height="22" rx="4" fill="#c79e6e"/>
+  <rect x="577" y="141" width="53" height="22" rx="4" fill="#b5483a"/>
+  <text x="427" y="156" text-anchor="end" font-size="11" fill="#5e6d65">C +$101.70 · D +$37.38</text>
   <line x1="630" y1="163" x2="630" y2="173" stroke="#9aa89f" stroke-dasharray="3 2"/>
   <text x="16" y="189" font-size="12" font-weight="700" fill="#b5483a">同日收盘现价</text>
   <rect x="176" y="174" width="454" height="22" rx="4" fill="#b5483a"/>

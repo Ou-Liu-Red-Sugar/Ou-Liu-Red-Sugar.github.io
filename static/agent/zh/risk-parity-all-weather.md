@@ -117,23 +117,23 @@ RC_i = w_i \frac{\partial \sigma_p}{\partial w_i} = \frac{w_i (\Sigma \mathbf{w}
 
 <figure class="flow-figure p04-rc-lab" id="nb-p04-rc-lab" data-p04-rc>
 <div class="ff-head"><p class="ff-title">60/40 资金权重 vs 真实风险贡献（Euler 波动分解）</p><span class="ff-sub">采用 2011—2020 实测年化波动：SPY 17.2% · IEF 5.9%</span></div>
-<div class="p04-presets" hidden><button type="button" data-p04-preset="60.0,0.20" aria-pressed="true">60/40 · 正相关 (+0.20)</button><button type="button" data-p04-preset="60.0,-0.45">60/40 · 2011—2020 (−0.45)</button><button type="button" data-p04-preset="25.5,-0.45">两资产风险平价 (25.5/74.5)</button><button type="button" data-p04-preset="25.5,0.19">风险平价遇 2022 (+0.19)</button></div>
+<div class="p04-presets" hidden><button type="button" data-p04-preset="60.0,0.20" aria-pressed="true">60/40 · 正相关 (+0.20)</button><button type="button" data-p04-preset="60.0,-0.45">60/40 · 2011—2020 (−0.45)</button><button type="button" data-p04-preset="25.5,-0.45">两资产风险平价 (25.5/74.5)</button><button type="button" data-p04-preset="25.5,0.19,9.5">风险平价遇 2022 (+0.19 · 债波跳升)</button></div>
 <div class="p04-sliders">
 <div class="p04-srow"><label for="nb-p04-w">股票 / 债券资金权重 <output for="nb-p04-w" data-p04-w-out>60% / 40%</output></label><input id="nb-p04-w" data-p04-w-in type="range" min="10" max="90" step="0.5" value="60" disabled></div>
 <div class="p04-srow"><label for="nb-p04-c">股债相关性 ρ <output for="nb-p04-c" data-p04-c-out>+0.20</output></label><input id="nb-p04-c" data-p04-c-in type="range" min="-0.50" max="0.50" step="0.01" value="0.20" disabled></div>
 </div>
-<div class="p04-bars-grid business-exchange" aria-label="比较 SPY（年化波动 17.2%）与 IEF（年化波动 5.9%）在不同资金权重和相关性下的风险贡献：默认 60/40 配比在相关性 +0.20 时，股票占 60% 资金却贡献 91.4% 风险、债券仅占 8.6%，组合总波动 11.0%；在 2011 至 2020 年负相关 −0.45 下，股票贡献 106.0% 风险、债券贡献 −6.0%，组合总波动 9.5%。切换至波动倒数配比 25.5% 股票与 74.5% 债券后，无论相关性为 −0.45 还是 +0.19，两类资产风险贡献均严格各占 50.0%，但组合年化总波动从 4.6% 抬升至 6.8%。">
+<div class="p04-bars-grid business-exchange" aria-label="比较 SPY（年化波动 17.2%）与 IEF（年化波动 5.9%）在不同资金权重和相关性下的风险贡献：默认 60/40 配比在相关性 +0.20 时，股票占 60% 资金却贡献 91.4% 风险、债券仅占 8.6%，组合总波动 11.0%；在 2011 至 2020 年负相关 −0.45 下，股票贡献 106.0% 风险、债券贡献 −6.0%，组合总波动 9.5%。切换至波动倒数配比 25.5% 股票与 74.5% 债券后，若债券波动率停在 5.9%，相关性翻正至 +0.19 时两腿风险占比仍为 50/50 而总波动升至 6.8%；但 2022 年 IEF 实际波动率跳升至约 9.5%，固定 25.5/74.5 权重的债券风险贡献随之飙升至 69.0%，组合总波动跃至 9.0%。">
 <div class="p04-bars">
 <div class="p04-brow"><div class="p04-bhead"><strong>资金权重（账面占比）</strong><span>股票 <em data-p04-cap-s-val>60%</em> · 债券 <b data-p04-cap-b-val>40%</b></span></div><div class="p04-stack"><i class="p04-seg-s" data-p04-cap-s style="width:60%"></i><i class="p04-seg-b" data-p04-cap-b style="width:40%"></i></div></div>
 <div class="p04-brow"><div class="p04-bhead"><strong>真实风险贡献（波动占比）</strong><span>股票 <em data-p04-rc-s-val>91.4%</em> · 债券 <b data-p04-rc-b-val>8.6%</b></span></div><div class="p04-stack"><i class="p04-seg-s" data-p04-rc-s style="width:91.4%"></i><i class="p04-seg-b" data-p04-rc-b style="width:8.6%"></i></div></div>
 </div>
-<div class="p04-volbox"><span>组合年化波动率</span><strong data-p04-vol>11.0%</strong><small>股票 17.2% · 债券 5.9%</small></div>
+<div class="p04-volbox"><span>组合年化波动率</span><strong data-p04-vol>11.0%</strong><small data-p04-sigmas>股票 17.2% · 债券 5.9%</small></div>
 </div>
 <p class="p04-note" data-p04-note>虽然资金像是分散配置，股票仍占据 91.4% 的组合风险，组合年化波动为 11.0%。</p>
 <figcaption>采用 Euler 波动分解计算；切到“两资产风险平价”后再切换相关性，可观察风险占比恒定 50/50 时，相关性翻正怎样把总波动从 4.6% 推高到 6.8%。</figcaption>
 </figure>
 
-按波动率倒数把资金配成 **25.5% SPY ＋ 74.5% IEF** 时，两腿各自承担的独立波动（\(w_i \sigma_i\)）恰好相等，股债风险贡献在任何相关性下都维持在 **50% / 50%**。不过，光有股票和名义国债两腿，依然防不住 1970 年代或 2022 年那种通胀飙升的冲击。
+按波动率倒数把资金配成 **25.5% SPY ＋ 74.5% IEF** 时，只要两腿各自波动率比值 \(\sigma_S / \sigma_B\) 保持不变，股债风险贡献在任何相关性下都维持在 **50% / 50%**。但实盘存在两重容易被忽略的脆弱性：第一，**波动率体制会突变**——2022 年急加息把 IEF 波动率从 5.9% 推升至近 9.5%（点击上方第 4 组预设可见），沿用平静期权重会让重仓债券瞬间贡献近七成风险，而机械按动态波动率降仓又容易在冲击后顺周期砍在低位；第二，**纯倒数波动率对起始估值盲视**——长债收益率跌到 0.5%–1.5% 历史极低位、赔率高度不对称时，模型反而会给债券塞进最大资金与杠杆。同时，光有股票和名义国债两腿也防不住 1970 年代或 2022 年那种通胀飙升冲击。
 
 ## 增长 × 通胀四象限与全天候制衡 {#nb-p04-quadrants}
 
@@ -250,7 +250,7 @@ RC_i = w_i \frac{\partial \sigma_p}{\partial w_i} = \frac{w_i (\Sigma \mathbf{w}
 
 下一篇[《信用与尾部风险对冲》](/zh/notebook/credit-tail-risk-hedging/)将进入最后一条对冲范式，拆解信用利差、CDS 与深度虚值期权怎样在极端崩盘时提供凸性赔付，以及个人账户的现实替代方案。
 
-<script src="/notebook/risk-parity/ui.js?v=20261126" defer></script>
+<script src="/notebook/risk-parity/ui.js?v=20261202b" defer></script>
 
 [^qian-2005]: Edward E. Qian（PanAgora Asset Management），[Risk Parity Portfolios: Efficient Portfolios Through True Diversification](https://www.panagora.com/assets/PanAgora-Risk-Parity-Portfolios-Efficient-Portfolios-Through-True-Diversification.pdf)，2005 年 9 月，提出风险平价概念并以 1983—2004 年 Russell 1000 与 Lehman Aggregate 证明 60/40 组合 93% 的风险和 95.6% 的大额月度损失来自股票。
 [^bridgewater-aw]: Bridgewater Associates，[The All Weather Story](https://www.bridgewater.com/resources/all-weather-story.pdf)，2012，记录 1996 年全天候策略创立背景与增长／通胀四象限各 25% 风险预算映射。

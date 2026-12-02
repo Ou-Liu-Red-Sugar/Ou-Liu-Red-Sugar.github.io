@@ -52,7 +52,7 @@
 <figcaption>日常靠仓位结构与生息短债零损耗运行；当产业链账目与市场拥挤度同时拉响警报时，再启用带明确退出线的衍生品对冲。</figcaption>
 </figure>
 
-两层拆开以后，账户在绝大多数平静月份无需白交期权时间价值，闲置资金还能稳拿短债利息等待市场砸出好价格；等到系统性逆风真正积聚时，手头既有清晰的价值锚点来挑选行权价，也不会因恐慌而在波动率最高点盲目追买昂贵保险。
+两层拆开以后，账户在绝大多数平静月份无需白交期权时间价值，闲置资金在正利率环境里还能拿到短债票息、保留逆势补仓弹药（低或负实际利率体制下则须搭配核心宽基底仓防购买力缩水）；等到系统性逆风真正积聚时，手头既有清晰的价值锚点来挑选行权价，也不会因恐慌而在波动率最高点盲目追买昂贵保险。
 
 ## 日常防线一：共同暴露上限与一致产业情景 {#nb-m03-niche-caps}
 
@@ -120,12 +120,12 @@
 
 ## 日常防线二：生息短债储备与资产负债表缓冲 {#nb-m03-dry-powder}
 
-共同暴露上限管住了“同向买太多”，而当多数标的赔率偏薄时，账户留出的等待资金也需妥善停放：存活期会被通胀侵蚀，买长久期国债又可能在急剧加息周期里先亏本金——2023 年 3 月 **Silicon Valley Bank**（SIVB）的倒闭就是最鲜活的已闭环教训：该行把短期可随时撤离的高集中度存款投入 **913 亿美元**长久期持有至到期（HTM）债券，利率飙升后产生逾 **150 亿美元**未实现亏损，3 月 9 日遭遇单日 **420 亿美元**挤兑后次日即告关闭。[^svb-fed] 日常防线因此把待命储备严格锁在 1–3 个月短期国库券（如直接持有 T-Bills 或 SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）[^bil]），兼顾无风险正票息与近零久期波动。
+共同暴露上限管住了“同向买太多”，而当多数标的赔率偏薄时，账户留出的等待资金也需妥善停放：存活期会被通胀侵蚀，买长久期国债又可能在急剧加息周期里先亏本金——2023 年 3 月 **Silicon Valley Bank**（SIVB）的倒闭就是最鲜活的已闭环教训：该行把短期可随时撤离的高集中度存款投入 **913 亿美元**长久期持有至到期（HTM）债券，利率飙升后产生逾 **150 亿美元**未实现亏损，3 月 9 日遭遇单日 **420 亿美元**挤兑后次日即告关闭。[^svb-fed] 日常防线因此把待命储备锁在 1–3 个月短期国库券（如直接持有 T-Bills 或 SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）[^bil]），优先换取近零久期波动与即时流动性。不过短债票息随货币周期摆动：2026 年 10 月末约 4.1% 属于正实际利率窗口；回到 2010–2021 年名义利率接近 0% 的低实际利率体制时，全仓久留短债会承受购买力磨损与踏空代价，须配合[《从账户目标与研究到资本取舍》](/zh/notebook/account-goals-capital-hurdles/#nb-m02-dry-powder-default)提到的核心宽基复利底仓平衡。
 
 <span data-text-versions id="nb-m03-text-yield">判断一笔股票赔率是否值得动用储备时，可对照美联储 FRED 的国债与企业债收益率标尺。需先对齐报价惯例：3 个月国库券（`DTB3`）按 360 天银行贴现率报价，同 365 天计息债券比较前，应按 \(\text{票息等价收益率} = \frac{365 \cdot dr}{360 - 91 \cdot dr} \times 100\%\)（\(dr = \text{DTB3}/100\)）还原同口径年化收益<span data-text-detail>（以 2026 年 10 月末读数为例，`DTB3` 贴现率 4.00% 折合票息等价收益率 4.097%，同期 `DGS2` 4.61%、`DGS10` 4.98%、Moody's Aaa 企业债 `DAAA` 5.98%、Baa 企业债 `DBAA` 6.47%；权益预期回报须明确跨过这组机会成本）</span>。[^fred-dtb3]<sup>，</sup>[^fred-dgs10]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure" id="nb-m03-fig-yields">
-<div class="ff-head"><p class="ff-title">生息短债储备与五档机会成本标尺（2026-11 研究截面）</p><span class="ff-sub">待命资金停在 3 个月短债赚取约 4.1% 票息，权益出手的预期回报需显著跨过债市替代基准</span></div>
+<div class="ff-head"><p class="ff-title">生息短债储备与五档机会成本标尺（2026-11 研究截面）</p><span class="ff-sub">2026-10 截面 3 个月短债票息约 4.1%（利率体制切换时标尺同步平移），权益出手须跨过当期债市替代基准</span></div>
 <div class="rel-svg-wrap business-exchange">
 <svg viewBox="0 0 720 185" role="img" aria-label="五档收益率机会成本基准（截至 2026 年 10 月末公开观测）：DTB3 3 个月国库券票息等价 4.097%（由银行贴现率 4.00% 折算）；DGS2 2 年期美债 4.61%；DGS10 10 年期美债 4.98%；DAAA 级企业债 5.98%；DBAA 级企业债 6.47%。配合持仓公司自身的资产负债表偿债缓冲，构成日常零保费防线。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="32" font-size="12.5" font-weight="700" fill="#22392f">债券与现金替代标尺</text>
@@ -169,12 +169,12 @@
 | 不买保险（裸持正股） | 0 美元 | 120 美元 | 100 美元 | 85 美元 | 60 美元 |
 | 单腿买 90 Put（全额保底） | 付 3 美元 | 117 美元 | 97 美元 | 87 美元 | **87 美元（保住极端左尾）** |
 | 90–75 Put Spread（买 90 Put ＋ 卖 75 Put） | 付 1.5 美元 | 118.5 美元 | 98.5 美元 | 88.5 美元 | **73.5 美元（低于 75 后恢复敞口）** |
-| 90–115 Collar 领口（买 90 Put ＋ 卖 115 Call） | 约 0 美元 | **115 美元（上行封顶）** | 100 美元 | 90 美元 | **90 美元（保底且零净保费）** |
+| 90–108 Collar 领口（买 90 Put ＋ 卖 108 Call） | 约 0 美元 | **108 美元（因 Put Skew 更早封顶）** | 100 美元 | 90 美元 | **90 美元（保底且近零净保费）** |
 
 <figure class="flow-figure" id="nb-m03-fig-hedge">
 <div class="ff-head"><p class="ff-title">四种阶段性对冲的到期净值折线对照（以 100 美元正股为基准）</p><span class="ff-sub">虚线为裸持正股，实线为组合到期净价值；一眼看清保底、封顶与左尾截断边界</span></div>
 <div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 242" role="img" aria-label="四种阶段性保护到期盈亏折线图（横轴到期股价 60 至 120 美元，虚线为裸持正股）：一、单腿 90 Put（低 IV 极端防线）在 90 以下完全锁死 87 美元保底；二、90 至 75 Put Spread 在 90 到 75 间保底 88.5，跌破 75 后折线重新下行暴露极端左尾；三、90 至 115 Collar 领口实现零净保费，90 以下保底且 115 以上收益封顶；四、高 IV 股指期货空头呈水平对冲线，无波动率溢价但需留足盯市现金。" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 242" role="img" aria-label="四种阶段性保护到期盈亏折线图（横轴到期股价 60 至 120 美元，虚线为裸持正股）：一、单腿 90 Put（低 IV 极端防线）在 90 以下完全锁死 87 美元保底；二、90 至 75 Put Spread 在 90 到 75 间保底 88.5，跌破 75 后折线重新下行暴露极端左尾；三、90 至 108 Collar 领口受股票看跌偏度影响需更贴近现价卖出 Call 方可接近零净保费，90 以下保底且 108 以上收益封顶；四、高 IV 股指期货空头呈水平对冲线，无波动率溢价但需留足盯市现金。" xmlns="http://www.w3.org/2000/svg">
   <rect x="18" y="14" width="336" height="106" rx="8" fill="#fbfcf9" stroke="#d8e3da"/>
   <text x="30" y="32" font-size="12" font-weight="700" fill="#145343">① 单腿买 90 Put（付保费 $3 · 保住极端左尾）</text>
   <line x1="42" y1="102" x2="334" y2="102" stroke="#cfd8d2"/>
@@ -197,16 +197,16 @@
   <text x="404" y="114" font-size="10" fill="#5e6d65">$60</text><text x="470" y="114" text-anchor="middle" font-size="10" fill="#b5483a">$75</text><text x="536" y="114" text-anchor="middle" font-size="10" fill="#5e6d65">$90</text><text x="668" y="114" text-anchor="end" font-size="10" fill="#5e6d65">$120</text>
 
   <rect x="18" y="128" width="336" height="106" rx="8" fill="#fbfcf9" stroke="#d8e3da"/>
-  <text x="30" y="146" font-size="12" font-weight="700" fill="#23695a">③ 90–115 领口 Collar（零净保费 · 高 IV 适用）</text>
+  <text x="30" y="146" font-size="12" font-weight="700" fill="#23695a">③ 90–108 领口 Collar（近零保费 · Put Skew）</text>
   <line x1="42" y1="216" x2="334" y2="216" stroke="#cfd8d2"/>
   <line x1="42" y1="156" x2="42" y2="216" stroke="#cfd8d2"/>
   <polyline points="56,212 188,186 320,160" fill="none" stroke="#9aa89f" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <polyline points="56,186 188,186 298,164 320,164" fill="none" stroke="#23695a" stroke-width="2.6"/>
+  <polyline points="56,186 188,186 267,170 320,170" fill="none" stroke="#23695a" stroke-width="2.6"/>
   <circle cx="188" cy="186" r="3.5" fill="#23695a"/>
-  <circle cx="298" cy="164" r="3.5" fill="#8f6033"/>
+  <circle cx="267" cy="170" r="3.5" fill="#8f6033"/>
   <text x="62" y="179" font-size="10.5" font-weight="700" fill="#23695a">$90 保底</text>
-  <text x="235" y="160" font-size="10.5" font-weight="700" fill="#8f6033">$115 封顶</text>
-  <text x="56" y="228" font-size="10" fill="#5e6d65">$60</text><text x="188" y="228" text-anchor="middle" font-size="10" fill="#5e6d65">$90</text><text x="298" y="228" text-anchor="middle" font-size="10" fill="#5e6d65">$115</text>
+  <text x="236" y="163" font-size="10.5" font-weight="700" fill="#8f6033">$108 封顶</text>
+  <text x="56" y="228" font-size="10" fill="#5e6d65">$60</text><text x="188" y="228" text-anchor="middle" font-size="10" fill="#5e6d65">$90</text><text x="267" y="228" text-anchor="middle" font-size="10" fill="#5e6d65">$108</text>
 
   <rect x="366" y="128" width="336" height="106" rx="8" fill="#f7f9f8" stroke="#d8e3da"/>
   <text x="378" y="146" font-size="12" font-weight="700" fill="#3c4c44">④ 股指期货空头对冲（极高 IV · 对称锁 Beta）</text>
@@ -221,6 +221,13 @@
 <figcaption>四组迷你折线直接映射上文 100 美元股票保险表：低 IV 选单腿或宽价差，高 IV 借卖 Call 降保费（领口／海鸥），极高 IV 避开昂贵期权改用期货空头；切忌把截断左尾的窄价差错当生存底线。</figcaption>
 </figure>
 
+实操阶段性期权对冲时，还有四条买方交易台须写进风控单的**微结构、时滞与税务红线**：
+
+1. **高偏度（Put Skew）下的左尾截断与领口让利**：股票期权普遍存在陡峭的看跌偏度（虚值 Put 隐含波动率高于等距 Call，恐慌高 IV 期尤甚），因此 10% 虚值 `90 Put` 通常要卖出更贴近现价的 `106–108 Call` 才能接近零净保费，无法对称让渡上行；若为省保费再卖出更深虚值 `75 Put` 组成看跌价差或海鸥结构，一旦股灾跌穿下沿行权价，保护赔付立刻封顶，账户重新暴露在极端左尾中，只适合防守温和回撤。
+2. **预警时滞与高 IV 滞后入场**：跨公司财报裂痕常常早于股价拐点 4–8 个季度显现，过早买 Put 或卖 Call 会在持续冲顶行情里反复损耗展期保费甚至打穿卖出 Call；反过来等到财报彻底坐实再入场，IV 又常已拉高，因此阶段性对冲须分批择机，而非指望精准卡点。
+3. **个股期权流动性滑点与展期风险**：中小盘或远月个股期权买卖价差极大，多腿结构往返滑点可能吞掉大半保护收益，流动性不足时宁可缩减正股仓位或改用高流动性宽基指数期权／期货；使用领口（Collar）时若股价急涨打穿卖出 Call 行权价，强行平仓展期会造成现金亏损或被迫交出股票。
+4. **应税账户的持股期重置与推定出售税雷**：对美国应税证券账户而言，在持有未满一年的浮盈股票上叠加深度保护性 Put 或窄幅领口，可能触发联邦税法 **IRC Section 1092（Straddle 跨式规则）**导致长期资本利得持股期暂停或重置、损失被递延，极端窄领口更可能触及 **IRC Section 1259（Constructive Sale 推定出售）**当期立刻确认应税利得；[^irs-pub550] 动用期权保护前先核对账户税务属性。
+
 执行时还需划清**战术缓冲与逻辑证伪**的界线：一旦核心利润率或客户留存触发预先设定的证伪门槛，应直接减仓退出，不能给逻辑已坏的持仓套上 Collar 领口期权拖延认错（呼应 Stanley Druckenmiller 看错快砍的仓位纪律[^druck-wizards]<sup>，</sup>[^druck-losttree]）。阶段性对冲只用于长期逻辑完好但短期账目与拥挤度逼近临界点的过渡期；合约交收与期权定价细则见[《保证金、对冲与期间现金》](/zh/notebook/settlement-margin-cash/)与[期权策略专题](/zh/notebook/#topic-G)；至于持仓在后续涨跌中何时触发机械再平衡、何时让拐点赢家奔跑以及何时硬性退出，则由下一篇[《组合再平衡、持续跟踪与复盘》](/zh/notebook/portfolio-rebalancing-tracking-review/)承接。
 
 [^aqr-puts]: Roni Israelov（AQR Capital Management），[Pathetic Protection: The Elusive Benefits of Protective Puts](https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts)，2018，实证机械滚动买入保护性看跌期权的波动率风险溢价损耗。
@@ -231,12 +238,6 @@
 [^bil]: State Street Global Advisors，[SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）摘要招募说明书](https://www.sec.gov/Archives/edgar/data/1064642/000119312525256752/d50862d497k.htm)，2025-10-31。
 [^fred-dtb3]: Federal Reserve Bank of St. Louis FRED，[3-Month Treasury Bill Secondary Market Rate（DTB3）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2007-01-01&coed=2026-10-31)，2026-10-29 观测值 4.00%（票息等价折算 4.097%），及同期 2 年期国债收益率 DGS2（4.61%）。
 [^fred-dgs10]: Federal Reserve Bank of St. Louis FRED，[10-Year Treasury Yield（DGS10）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2007-01-01&coed=2026-10-31)，2026-10-29 观测值 4.98%，及同期 Moody's Aaa（5.98%）与 Baa（6.47%）企业债收益率。
-实操阶段性期权对冲时，还有三条买方交易台必须写进风控单的**微结构与税务红线**：
-
-1. **高偏度（Put Skew）下的左尾截断陷阱**：从上表最右列一眼可见，为了省保费而卖出更深虚值 Put 组成的看跌价差（Put Spread）或海鸥结构（Seagull），一旦发生系统性股灾跌穿下沿行权价（如 75 美元），保护赔付立刻封顶，账户重新暴露在极端左尾中——它只适合防守温和回撤，不能替代真正的生存底线。
-2. **个股期权流动性滑点与展期打穿 Call 风险**：中小盘或远月个股期权买卖价差极大，三腿结构往返滑点可能直接吞掉大半保护收益，流动性不足时宁可缩减正股仓位或改用高流动性宽基指数期权／期货；使用领口（Collar）时若股价急涨打穿卖出 Call 的行权价，强行平仓展期会造成现金亏损或被迫交出股票。
-3. **应税账户的持股期重置与推定出售税雷**：对美国应税证券账户而言，在持有未满一年的浮盈股票上叠加深度保护性 Put 或窄幅领口，可能触发联邦税法 **IRC Section 1092（Straddle 跨式规则）**导致长期资本利得持股期暂停或重置、损失被递延，极端窄领口更可能触及 **IRC Section 1259（Constructive Sale 推定出售）**当期立刻确认应税利得；[^irs-pub550] 动用期权保护前务必先核对账户税务属性。
-
 [^amzn-q3]: Amazon.com, Inc.，[Q3 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交，AWS 分部利润率与表外承诺披露；文内多路径价值分位（p10 / p50 / p90）为基于该期披露构建的教学演算示例。
 [^oic-strat]: Options Industry Council（OIC），[All Strategies](https://prd-web.optionseducation.org/strategies/all-strategies-en)，Put Spread、Collar 与保护性期权行权及盈亏结构；期货与保证金规则另见 OCC 与 CME 公开说明书。
 [^druck-wizards]: Jack D. Schwager，[《The New Market Wizards》— Stanley Druckenmiller 访谈（1992）](https://chian.io/projects/stanley-druckenmiller/sources/new-market-wizards-1992)，关于非对称赔率与逻辑证伪时果断止损退出的讨论。

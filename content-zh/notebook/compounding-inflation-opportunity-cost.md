@@ -124,7 +124,7 @@ R_{\text{累计}}=\exp\!\left(\sum_t g_t\right)-1.
 </div>
 </figure>
 
-这里按物价换算的是最终能买到的商品数量，前面贴现则是按利率把金额换到同一时点，两者各答各的问题。<span data-text-versions id="nb-a04-text-7">开头 VOO 期末 39,747 美元除以十年 CPI-U 物价因子 1.370 得 29,011 美元（十年下来同样金额少买约 27% 的东西），把[上图切到“金额与购买力”](#nb-a04-history)即可逐月对照；取对数后，这步除法同样化成 \(\ln(1+R)-\ln(1+\pi)\)<span data-text-detail>（普通实际回报为 \((1+R)/(1+\pi)-1\)，常用的 \(R-\pi\) 是小变幅近似。图中采用美国 CPI-U 全项目未季调序列 CUUR0000SA0，2015 年 12 月 236.525、2025 年 12 月 324.054；不同消费币种和结构需相应调整）</span>。[^cpi]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+这里按物价换算的是最终能买到的商品数量，前面贴现则是按利率把金额换到同一时点，两者各答各的问题。<span data-text-versions id="nb-a04-text-7">开头 VOO 期末 39,747 美元除以十年 CPI-U 物价因子 1.370 得 29,011 美元（十年下来同样金额少买约 27% 的东西），把[上图切到“金额与购买力”](#nb-a04-history)即可逐月对照；取对数后，这步除法同样化成 \(\ln(1+R)-\ln(1+\pi)\)<span data-text-detail>（普通实际回报为 \((1+R)/(1+\pi)-1\)，常用的 \(R-\pi\) 是小变幅近似。图中采用美国 CPI-U 全项目未季调序列 CUUR0000SA0，2015 年 12 月 236.525、2025 年 12 月 324.054；不同消费币种和结构需相应调整；另外在应税账户里，分红与卖出利得通常按名义金额而非扣通胀后的实际增幅征税，高通胀期会进一步放大税后购买力折损）</span>。[^cpi]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <span data-text-versions id="nb-a04-text-8">美联储追求最大就业与价格稳定，长期通胀目标为总体个人消费支出价格指数（PCE）年涨 2%：哪怕通胀回落到目标附近，正通胀仍意味着物价继续温和攀升，只是涨得慢了；而利率变动又会直接改写现金、短债与股票之间的比较（政策工具见[《美联储与货币政策》](/zh/notebook/federal-reserve-monetary-policy/)）<span data-text-detail>（美联储目标按总体 PCE 衡量，前文购买力采用 CPI-U，两者统计口径不同；长期目标也不代表每年恰好停在 2%）</span>。[^fed]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
@@ -143,7 +143,7 @@ R_{\text{累计}}=\exp\!\left(\sum_t g_t\right)-1.
 <figcaption>短债每 100 美元面值的价格为 95.015：用 9,976.60 美元买入 10,500 美元面值，另留 23.40 美元现金。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-a04-text-9">机会成本必须站在做决定的当时衡量：短债到期收回 10,523.40 美元在 2023 年买入那一刻就已锁定，VOO 的 12,444 美元则是事后结果。有短债确定收益垫底，去买股票自然需要足够的超额预期回报来补偿波动；保留现金少赚利息，换取的是随时可取的灵活性<span data-text-detail>（短债 CUSIP 912797FS1，364 天，按每 100 美元面值认购、留存现金不计息、不计税费；拍卖结果中的 5.208% Investment Rate 为等价票息口径。VOO 按起止日调整后收盘价比例估算，采用事后数据）</span>。[^bill]<sup>，</sup>[^voo-data]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a04-text-9">机会成本必须站在做决定的当时衡量：短债到期收回 10,523.40 美元在 2023 年买入那一刻就已锁定，VOO 的 12,444 美元则是事后结果。在 2023–2024 年这类高利率窗口，短债确定票息把股票的机会成本抬高了不少；回到 2010–2021 年多数年份短债接近 0%、扣除通胀实际为负的体制时，长期把钱停在现金或短债上反会持续折损购买力。另外，灵活现金并不必然等于 0% 活期——转入货币市场基金或高息活期账户可兼顾日内取用与随行就市的票息，但要留心部分券商默认现金扫账（sweep）利率极低的陷阱<span data-text-detail>（短债 CUSIP 912797FS1，364 天，按每 100 美元面值认购、留存现金不计息、不计税费；拍卖结果中的 5.208% Investment Rate 为等价票息口径。VOO 按起止日调整后收盘价比例估算，采用事后数据）</span>。[^bill]<sup>，</sup>[^voo-data]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 若想以无风险收益为共同基准，直接比较“每承担一单位波动多赚了多少超额收益”，就需要用到 **Sharpe 比率**：[^sharpe]
 
@@ -175,7 +175,7 @@ R_{\text{累计}}=\exp\!\left(\sum_t g_t\right)-1.
 <figcaption>虚线从无风险资产经过 Y，斜率就是 Y 的 Sharpe 比率 0.25；同一 10% 波动下，半仓组合比 X 高出 0.5 个百分点。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-a04-text-10">Sharpe 提供了收益与波动的比较尺，落回真实决策时还要一并看基本面前景、价格与资金取用时间<span data-text-detail>（标准 Sharpe 使用同频普通超额收益，不能直接把复合年化或平均对数收益代入分子。原文设无风险收益固定、无交易成本；历史样本常用样本均值与样本标准差，换算年度口径还需处理收益相关性）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a04-text-10">Sharpe 提供了收益与波动的比较尺，但它把上行波动与下行暴跌同等计入分母，难以识别“平时平稳、极端崩盘”的负偏度策略（如卖波动率），且图示用无风险利率加杠杆沿直线外推的前提在个人账户里并不成立——真实融资利率明显高于无风险短债；落回决策时还须一并看基本面前景、价格与资金取用时间<span data-text-detail>（标准 Sharpe 使用同频普通超额收益，不能直接把复合年化或平均对数收益代入分子。原文设无风险收益固定、无交易成本；历史样本常用样本均值与样本标准差，换算年度口径还需处理收益相关性）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 资金什么时候要用，决定了一笔钱能投入多久、期间要不要预留付款。下一篇[《投资期限与现金需要》](/zh/notebook/investment-horizon-cash/#nb-a02-layers)就从资金用途与付款时间线展开。
 

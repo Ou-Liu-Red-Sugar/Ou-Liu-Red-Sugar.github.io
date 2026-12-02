@@ -104,12 +104,12 @@
 
 <figure class="flow-figure p01-risk-matrix" id="nb-p01-risk-matrix">
 <div class="ff-head"><p class="ff-title">四种宏观状态下，跨资产与合约工具的风险制衡地图</p><p class="ff-legend"><span class="p01-k-up">通常受益 / 提供对冲</span><span class="p01-k-mid">中性缓冲 / 视条款</span><span class="p01-k-dn">通常承压</span></p></div>
-<div class="p01-rm-grid business-exchange" aria-label="四种宏观状态下的多资产与合约制衡地图：一、温和增长：股票受益，短债中性，长债中性，黄金与商品中性，期货空头承压，保护性期权与 CDS 消耗保费或息差。二、衰退降息：股票承压，短债中性缓冲，长久期国债受益对冲，黄金偏稳而需求型商品承压，股指期货空头受益，保护性 Put 受益。三、通胀加息：股票与长久期国债同步承压，短债受益于票息重定价，黄金与大宗商品受益对冲，利率与股指期货空头受益，债基或股指 Put 受益。四、信用收缩：股票与高收益债承压，短债受益于流动性避风港，长债避险受益但在极端美元挤兑日亦可能短线遭抛售，黄金因变现最快常在追保潮里先被抛售套现、待恐慌缓和后再修复，股指期货空头受益，CDS 与高收益债 Put 产生凸性赔付。">
+<div class="p01-rm-grid business-exchange" aria-label="四种宏观状态下的多资产与合约制衡地图：一、温和增长：股票受益，短债中性，长债中性，黄金与商品中性，期货空头承压，保护性期权与 CDS 消耗保费或息差。二、衰退降息：股票承压，短债中性缓冲，长久期国债受益对冲，黄金偏稳而需求型商品承压，股指期货空头受益，保护性 Put 受益。三、通胀加息：股票与长久期国债同步承压，短债无久期损伤相对抗跌但高通胀期实际回报仍可能为负，能源与大宗商品受益而黄金受实际利率急升压制表现偏平，利率与股指期货空头受益，债基或股指 Put 受益。四、信用收缩：股票与高收益债承压，短债受益于流动性避风港，长债避险受益但在极端美元挤兑日亦可能短线遭抛售，黄金因变现最快常在追保潮里先被抛售套现、待恐慌缓和后再修复，股指期货空头受益，CDS 与高收益债 Put 产生凸性赔付。">
 <span></span><div class="p01-rm-col">温和增长<small>盈利扩张、利率稳</small></div><div class="p01-rm-col">衰退降息<small>盈利下滑、利率降</small></div><div class="p01-rm-col">通胀加息<small>物价升、利率急升</small></div><div class="p01-rm-col">信用收缩<small>利差飙升、违约增</small></div>
 <div class="p01-rm-rowname">股票<small>如 VOO、个股</small></div><div class="p01-rm-cell p01-up"><b>主要引擎</b><span>分享盈利增长</span></div><div class="p01-rm-cell p01-dn"><b>明显承压</b><span>盈利与估值下修</span></div><div class="p01-rm-cell p01-dn"><b>承压</b><span>贴现率上行压估值</span></div><div class="p01-rm-cell p01-dn"><b>承压</b><span>融资收紧、高杠杆领跌</span></div>
-<div class="p01-rm-rowname">短债与现金<small>如 BIL、短债</small></div><div class="p01-rm-cell p01-mid"><b>稳健缓冲</b><span>有轻微机会成本</span></div><div class="p01-rm-cell p01-mid"><b>守住本金</b><span>降息后票息渐降</span></div><div class="p01-rm-cell p01-up"><b>票息抬升</b><span>几乎无久期损伤</span></div><div class="p01-rm-cell p01-up"><b>流动性避风港</b><span>保留低位加仓余粮</span></div>
+<div class="p01-rm-rowname">短债与现金<small>如 BIL、短债</small></div><div class="p01-rm-cell p01-mid"><b>稳健缓冲</b><span>低利率期机会成本高</span></div><div class="p01-rm-cell p01-mid"><b>守住本金</b><span>降息后票息渐降</span></div><div class="p01-rm-cell p01-mid"><b>相对抗跌</b><span>无久期伤但实际回报偏薄</span></div><div class="p01-rm-cell p01-up"><b>流动性避风港</b><span>保留低位加仓余粮</span></div>
 <div class="p01-rm-rowname">长久期国债<small>如 TLT</small></div><div class="p01-rm-cell p01-mid"><b>票息贡献</b><span>价格大致平稳</span></div><div class="p01-rm-cell p01-up"><b>强力对冲</b><span>利率下行推高债价</span></div><div class="p01-rm-cell p01-dn"><b>与股同跌</b><span>高久期放大跌价</span></div><div class="p01-rm-cell p01-up"><b>避险受益</b><span>资金回流无违约国债</span></div>
-<div class="p01-rm-rowname">黄金与商品<small>如 GLD、DBC</small></div><div class="p01-rm-cell p01-mid"><b>无票息</b><span>随供需分化</span></div><div class="p01-rm-cell p01-mid"><b>先挤兑后分化</b><span>急跌期易变现、商品承压</span></div><div class="p01-rm-cell p01-up"><b>通胀对冲</b><span>能源与实物受益</span></div><div class="p01-rm-cell p01-mid"><b>先抛售后修复</b><span>变现最快、追保期先套现</span></div>
+<div class="p01-rm-rowname">黄金与商品<small>如 GLD、DBC</small></div><div class="p01-rm-cell p01-mid"><b>无票息</b><span>随供需分化</span></div><div class="p01-rm-cell p01-mid"><b>先挤兑后分化</b><span>急跌期易变现、商品承压</span></div><div class="p01-rm-cell p01-mid"><b>分化对冲</b><span>商品受益、黄金看实际利率</span></div><div class="p01-rm-cell p01-mid"><b>先抛售后修复</b><span>变现最快、追保期先套现</span></div>
 <div class="p01-rm-rowname">期货空头<small>股指 / 利率期货</small></div><div class="p01-rm-cell p01-dn"><b>反向拖累</b><span>上涨需付盯市现金</span></div><div class="p01-rm-cell p01-up"><b>线性抵补</b><span>股指空头对冲跌幅</span></div><div class="p01-rm-cell p01-up"><b>精准制衡</b><span>债期空头对冲加息</span></div><div class="p01-rm-cell p01-up"><b>抵补大盘</b><span>个股信用风险仍留存</span></div>
 <div class="p01-rm-rowname">期权与 CDS<small>Put / 信用保护</small></div><div class="p01-rm-cell p01-dn"><b>保费损耗</b><span>持续付权利金/息差</span></div><div class="p01-rm-cell p01-up"><b>截断下行</b><span>股指 Put 触发保护</span></div><div class="p01-rm-cell p01-up"><b>定向保护</b><span>利率/债基 Put 对冲</span></div><div class="p01-rm-cell p01-up"><b>凸性赔付</b><span>CDS / HYG Put 跳涨</span></div>
 </div>
@@ -166,9 +166,9 @@
 
 <figure class="flow-figure p01-rebalance" id="nb-p01-rebalance">
 <div class="ff-head"><p class="ff-title">再平衡的两种执行方式与一个基本面前提</p><span class="ff-sub">先区分“价格偏离”还是“基本面改写”</span></div>
-<div class="business-exchange" aria-label="再平衡的两种常见执行方式：一、卖出超配买入低配，可快速恢复目标权重，但在应税账户可能触发资本利得税与交易成本；二、新增现金流再平衡，用新投入资金或分红优先买入低配资产，减少卖出与税费摩擦。再平衡前需要先核查下跌标的的基本面：若经营稳健、仅受情绪或阶段波动拖累（如 2023 年秋的 KO），补仓恢复权重可摊薄买入成本；若经营与指引已经恶化（如 2025 至 2026 年的 FISV），机械再平衡只会不断向变坏仓位追加资金，应先重估去留。">
+<div class="business-exchange" aria-label="再平衡的两种常见执行方式：一、卖出超配买入低配，可快速恢复目标权重，在美股等应税账户卖出大幅浮盈仓位时会提前触发资本利得税（免利得税账户或零佣金下大盘标的执行价差极轻，非美市场另留意印花税）；二、新增现金流再平衡，用新投入资金或分红优先买入低配资产，减少卖出与税费摩擦。再平衡前需要先核查下跌标的的基本面：若经营稳健、仅受情绪或阶段波动拖累（如 2023 年秋的 KO），补仓恢复权重可摊薄买入成本；若经营与指引已经恶化（如 2025 至 2026 年的 FISV），机械再平衡只会不断向变坏仓位追加资金，应先重估去留。">
 <div class="p01-rb-top">
-<div class="p01-rb-box"><strong>方式一：卖出超配 → 买入低配</strong>直接减持大涨仓位、补足低配资产，权重一次拉回目标。<br><span class="p01-rb-tag p01-warm">留意应税账户资本利得税与交易成本</span></div>
+<div class="p01-rb-box"><strong>方式一：卖出超配 → 买入低配</strong>直接减持大涨仓位、补足低配资产，权重一次拉回目标。<br><span class="p01-rb-tag p01-warm">应税浮盈仓防利得税（免税零佣大盘价差很轻）</span></div>
 <div class="p01-rb-box"><strong>方式二：用新增资金 / 分红补低配</strong>不卖原有盈利仓位，把新到账的收入或分红投向权重变轻的一侧。<br><span class="p01-rb-tag">减少卖出摩擦，适合持续有现金流流入的账户</span></div>
 </div>
 <p class="p01-rb-fork-title">补仓前的关键检查：这笔仓位为什么跌成了低配？</p>

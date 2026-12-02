@@ -1,9 +1,10 @@
 /* Interactive claims bridge & Minsky financing-window dilution sandbox for NB-F04. */
 (function () {
   var PRESETS = {
-    shop: { ev: 1000, cash: 150, debtFace: 250, debtFv: 240, lease: 100, finDebt: 0, shares: 10, gap: 0, disc: 15, ocf: 120, maint: 35, due: 45, fvMode: false, stripFin: true, win: "open" },
-    tech: { ev: 2800, cash: 400, debtFace: 500, debtFv: 445, lease: 180, finDebt: 0, shares: 20, gap: 120, disc: 10, ocf: 380, maint: 90, due: 110, fvMode: true, stripFin: true, win: "open" },
-    levered: { ev: 1400, cash: 100, debtFace: 550, debtFv: 460, lease: 250, finDebt: 180, shares: 12, gap: 240, disc: 45, ocf: 140, maint: 95, due: 130, fvMode: false, stripFin: false, win: "closed" }
+    shop: { ev: 1000, cash: 150, debtFace: 250, debtFv: 240, lease: 100, finDebt: 0, shares: 10, gap: 0, disc: 15, ocf: 120, maint: 35, due: 45, fvMode: false, stripFin: true, win: "open", minOpCash: 40 },
+    tech: { ev: 2800, cash: 400, debtFace: 500, debtFv: 445, lease: 180, finDebt: 0, shares: 20, gap: 120, disc: 10, ocf: 380, maint: 90, due: 110, fvMode: true, stripFin: true, win: "open", minOpCash: 80 },
+    growth: { ev: 2400, cash: 520, debtFace: 120, debtFv: 115, lease: 40, finDebt: 0, shares: 20, gap: 180, disc: 10, ocf: 150, maint: 40, due: 30, fvMode: false, stripFin: true, win: "open", minOpCash: 60 },
+    levered: { ev: 1400, cash: 100, debtFace: 550, debtFv: 460, lease: 250, finDebt: 180, shares: 12, gap: 240, disc: 45, ocf: 140, maint: 95, due: 130, fvMode: false, stripFin: false, win: "closed", minOpCash: 60 }
   };
 
   function syncSlider(el) {
@@ -47,14 +48,19 @@
       var eqBefore = Math.max(0, state.ev + state.cash - debtDeduct - state.lease - finDeduct);
       var basePerShare = eqBefore / state.shares;
 
-      // Financing window share dilution
+      // Net-cash buffer above minimum operating cash absorbs expansion deficit before external equity rescue
+      var freeNetCash = Math.max(0, state.cash - state.debtFace - (state.minOpCash || 60));
+      var extGap = Math.max(0, state.gap - freeNetCash);
+
+      // Financing window share dilution (conserving equity value: raising eqRaise cash increases post-money equity to eqBefore + eqRaise;
+      // at 0% discount perShare === basePerShare; at distressed discount existing holders suffer true economic dilution)
       var eqShareFrac = state.win === "open" ? 0.0 : state.win === "narrow" ? 0.5 : 1.0;
-      var eqRaise = state.gap * eqShareFrac;
+      var eqRaise = extGap * eqShareFrac;
       var issuePrice = Math.max(10, basePerShare * (1 - state.disc / 100));
       var newShares = eqRaise > 0 ? eqRaise / issuePrice : 0;
       var totalShares = state.shares + newShares;
-      // Under narrow/closed windows, debt-funded gap increases net debt; equity-funded gap brings in cash used for deficit
-      var perShare = (eqBefore) / totalShares;
+      var eqAfter = eqBefore + eqRaise;
+      var perShare = eqAfter / totalShares;
       var dilPct = ((totalShares - state.shares) / state.shares) * 100;
 
       // Dual Minsky check
@@ -81,14 +87,16 @@
 
       var noteEl = root.querySelector("[data-f04-note]");
       if (noteEl) {
-        if (state.win === "closed" && state.gap > 0) {
-          noteEl.textContent = "窗口关闭触发救援增发：按 " + state.disc + "% 折价增发 " + newShares.toFixed(2) + " 股填平 " + state.gap + " 元缺口，老股东每股价值由 " + basePerShare.toFixed(1) + " 元摊薄至 " + perShare.toFixed(1) + " 元（信用违约期旧债强制按面值扣除）。";
+        if (freeNetCash > 0 && extGap === 0 && state.gap > 0) {
+          noteEl.textContent = "净现金成长缓冲：扣除最低营运现金后仍有 " + freeNetCash + " 元自由净现金，足以全额覆盖 " + state.gap + " 元扩产缺口——即便外部窗口" + (state.win === "closed" ? "关闭" : "收窄") + "也触发 0 股救援稀释，每股净得稳守 " + perShare.toFixed(1) + " 元。";
+        } else if (state.win === "closed" && extGap > 0) {
+          noteEl.textContent = "窗口关闭触发救援增发：按 " + state.disc + "% 折价增发 " + newShares.toFixed(2) + " 股填平 " + extGap + " 元外部缺口（募资计入权益后总权益 " + eqAfter.toFixed(0) + " 元），老股东每股价值由 " + basePerShare.toFixed(1) + " 元摊薄至 " + perShare.toFixed(1) + " 元（信用违约期旧债强制按面值扣除）。";
         } else if (!state.stripFin && state.finDebt > 0) {
           noteEl.textContent = "口径警示：未剥离金融子公司债务 " + state.finDebt + " 元，导致工业权益被错误压低，每股价值少算 " + (state.finDebt / totalShares).toFixed(1) + " 元。";
         } else if (state.fvMode && state.debtFace > state.debtFv) {
           noteEl.textContent = "久期折价校准：低息旧债按公允价值 " + state.debtFv + " 元而非面值 " + state.debtFace + " 元扣除，归还了低利率锁息创造的 +" + (state.debtFace - state.debtFv) + " 元股东价值；维持性 Minsky 覆盖 " + rigidCov.toFixed(2) + "×。";
         } else {
-          noteEl.textContent = "当前窗口" + (state.win === "open" ? "畅通（债权续贷，0 增发稀释）" : "收窄（半股半债补缺口）") + "，每股净得 " + perShare.toFixed(1) + " 元；维持性刚性覆盖 " + rigidCov.toFixed(2) + "×。";
+          noteEl.textContent = "当前窗口" + (state.win === "open" ? "畅通（债权续贷，0 增发稀释）" : "收窄（半股半债补外部缺口 " + extGap + " 元）") + "，每股净得 " + perShare.toFixed(1) + " 元；维持性刚性覆盖 " + rigidCov.toFixed(2) + "×。";
         }
       }
 

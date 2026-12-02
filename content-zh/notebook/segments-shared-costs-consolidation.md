@@ -127,7 +127,7 @@
 <figcaption>点击切换两家巨头 2025 财年勾稽桥。细分大区与营业外调节项可在下方互动合并桥逐项开关核对。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-e04-text-corp">对照上图，做分部加总估值（SOTP）常在三处算偏：漏扣总部费用会让 KO 与 GOOGL 营业利润双双虚高约 13%；顺手略去亏损孵化项（如 Other Bets），偏差接近两成；若再漏算 KO 近三成总部资本开支或 GOOGL 集中计提的通用 AI 研发，主业利润率与自由现金流都会失真<span data-text-detail>（KO FY2025 总部 −1,816 M 美元亏损由全球战略、平台服务、法务与重组相关的 1,915 M 美元 SG&A 和 216 M 美元其他营业费用构成，被少量收入与成本贷项部分冲抵，总部 CapEx 585 M 美元占全公司 2,112 M 美元的 27.7%；GOOGL 的 Alphabet-level 未分配亏损则从 2023 年的 −9,186、2024 年的 −10,541 扩至 2025 年的 −16,760 M 美元，主要承载全集团共享的前沿 AI 研发薪酬与算力折旧）</span>。[^ko-10k]<sup>，</sup>[^googl-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e04-text-corp">对照上图，做分部加总估值（SOTP）常在三处算偏：漏扣维持核心业务运转的永续总部费用（如 KO 总部管理费与 GOOGL 共享 AI 研发）会让营业利润双双虚高约 13%，在 SOTP 中必须按负价值资本化扣除；对可独立分拆的亏损孵化项（如 Other Bets／Waymo），合并损益表上不可视而不见，但在 SOTP 估值里也不应直接套用成熟主业的高倍市盈率算成巨额负资产，而应按独立期权或外部融资估值扣除至盈亏平衡前的预计现金投入单独计价；若再漏算 KO 近三成总部资本开支或 GOOGL 集中计提的通用 AI 研发，主业利润率与自由现金流都会失真<span data-text-detail>（KO FY2025 总部 −1,816 M 美元亏损由全球战略、平台服务、法务与重组相关的 1,915 M 美元 SG&A 和 216 M 美元其他营业费用构成，被少量收入与成本贷项部分冲抵，总部 CapEx 585 M 美元占全公司 2,112 M 美元的 27.7%；GOOGL 的 Alphabet-level 未分配亏损则从 2023 年的 −9,186、2024 年的 −10,541 扩至 2025 年的 −16,760 M 美元，主要承载全集团共享的前沿 AI 研发薪酬与算力折旧）</span>。[^ko-10k]<sup>，</sup>[^googl-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 互动分部合并桥：漏扣哪一层，数字高估多少 {#nb-e04-bridge-section}
 

@@ -110,21 +110,21 @@
 
 看清价格位置后，要把“现价折价 10%”翻译成可以跨资产横向对比的**年化条件回报分布**。实务里最常踩错的一步，是拿“今日折现后的内在价值 \(V_0\) 直接除以现价 \(P_0\)”再开 \(T\) 次方——这种算法漏掉了 \(T\) 年持有期间原本就包含在折现率 \(r\) 里的复利积累。
 
-正确口径应把每条路径滚动至未来 \(T\) 年的终点普通股价值 \(V_{T,i}\)，加上期间实得税后净分红 \(D_{\text{net},i}\)，再相对含买入价差与佣金的实际建仓成本 \(P_0(1 + c_{\text{buy}})\) 折算同期限、同币种的年化复利回报；同时必须对两项现实摩擦留出安全折算：一是**估值收敛系数 \(\theta \in [0, 1]\)**——如果缺乏硬催化剂（如大额回购注销、分拆或周期反转兑现），市场未必在 24 个月内 100% 填平折价，无催化剂的深度价值股应将终点市价按 \(P_{T,i} = P_0 + \theta(V_{T,i} - P_0)\)（例如取 \(\theta = 0.5\)）或拉长收敛期折算，防止把“慢修复”高估成年化暴利；二是**税后不对称与几何复利视角**——应税账户盈利须缴资本利得税而年度资本亏损抵税存在上限，且大幅回撤对单路径复利（对数效用 \(\mathbb{E}[\ln(1+R)]\)）的伤害远大于同等幅度的算术均值收益：[^irs-tc409]
+正确口径应把每条路径滚动至未来 \(T\) 年的终点普通股价值 \(V_{T,i}\)，加上期间实得税后净分红 \(D_{\text{net},i}\)，再相对含买入价差与佣金的实际建仓成本 \(P_0(1 + c_{\text{buy}})\) 折算同期限、同币种的年化复利回报；同时必须对两项现实摩擦留出安全折算：一是**估值收敛系数 \(\theta \in [0, 1]\)**——如果缺乏硬催化剂（如大额回购注销、分拆或周期反转兑现），市场未必在 24 个月内 100% 填平折价，无催化剂的深度价值股应将终点市价按 \(P_{T,i} = P_0 + \theta(V_{T,i} - P_0)\)（例如取 \(\theta = 0.5\)）或拉长收敛期折算，防止把“慢修复”高估成年化暴利；二是**税后不对称与几何复利视角**——在美股等应税账户中，盈利须缴资本利得税，而净资本亏损在全额冲抵同类资本利得后，每年抵扣普通所得存在上限（免税退休账户或免征个人股票利得税的辖区则无此不对称）；此外，大幅回撤对单路径复利（对数效用 \(\mathbb{E}[\ln(1+R)]\)）的伤害远大于同等幅度的算术均值收益：[^irs-tc409]
 
 \[
 \text{CAGR}_i(P_0) = \left(\frac{V_{T,i} + D_{\text{net},i}}{P_0(1 + c_{\text{buy}})}\right)^{1/T} - 1
 \]
 
-<span data-text-versions id="nb-f05-text-rollforward">照这条公式算下来，哪怕现价 \(P_0\) 恰好等于今日内在价值 \(V_0\)，只要公司按预期路径兑现且估值未恶化，持有 \(T\) 年的税前期望回报就约等于折现率 \(r\) 本身，而非 0%<span data-text-detail>（以无现金分红、稳态折现率 \(r = 7.94\%\) 的 AMZN 教学分布为例：若某条路径今日折现值为 \(V_0\)，两年后未扭曲的终点价值约为 \(V_2 = V_0 \times 1.0794^2 \approx 1.1651\,V_0\)。因此按今日中枢 278 美元买入时，扣 0.20% 交易摩擦后的两年加权年化约为 +7.8%；只有在买价低于 278 美元、额外叠加估值回归收益时，年化回报才会显著甩开折现率与企业债门槛。若涉及跨境持仓，还须同步换算至生活或账户主币种，并按 IRS Publication 550 与 Topic 409 区分持有未满一年的短期利得与满一年的长期利得税率）</span>。[^irs-pub550]<sup>，</sup>[^irs-tc409]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-f05-text-rollforward">照这条公式算下来，哪怕现价 \(P_0\) 恰好等于今日内在价值 \(V_0\)，只要公司按预期路径兑现且估值未恶化，持有 \(T\) 年的税前期望回报就约等于折现率 \(r\) 本身，而非 0%<span data-text-detail>（以无现金分红、稳态折现率 \(r = 7.94\%\) 的 AMZN 教学分布为例：若某条路径今日折现值为 \(V_0\)，两年后未扭曲的终点价值约为 \(V_2 = V_0 \times 1.0794^2 \approx 1.1651\,V_0\)。因此按今日中枢 278 美元买入时，扣 0.05% 大盘建仓价差后的两年加权年化约为 +7.9%（低／零佣金时代美股高流动大盘股买卖价差极窄；若涉及跨境换汇、非美市场印花税或中小盘滑点，可把 `c_buy` 相应调高至 0.2%–0.5%）。只有在买价低于 278 美元、额外叠加估值回归收益时，年化回报才会显著甩开折现率与企业债门槛。若涉及跨境持仓或美国应税账户，还须换算至账户主币种，并按 IRS Publication 550 与 Topic 409 区分短期与长期利得税率）</span>。[^irs-pub550]<sup>，</sup>[^irs-tc409]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 滑动下方买入价格，或直接点选预设价位，观察同一组路径分布下各分支 2 年期年化回报、对手盘站位以及相对无风险短债（`DTB3`）与投资级企业债（`DBAA`）的超额利差如何同步重排：
 
 <figure class="flow-figure f05-sim" id="nb-f05-slider-fig" data-f05-sim>
-<div class="ff-head"><p class="ff-title">价格位置、2 年期年化条件回报与对手盘站位推演器</p><span class="ff-sub">教学分布锚定 AMZN 折现框架（r = 7.94%、零分红、0.20% 交易摩擦，含余量今日中枢 $278）</span></div>
+<div class="ff-head"><p class="ff-title">价格位置、2 年期年化条件回报与对手盘站位推演器</p><span class="ff-sub">教学分布锚定 AMZN 折现框架（r = 7.94%、零分红、0.05% 低佣大盘价差，θ = 1.0，含余量今日中枢 $278）</span></div>
 <div class="f05-controls">
   <label for="nb-f05-price-in">假设买入价 <output for="nb-f05-price-in" data-f05-price-out>$250</output></label>
-  <input id="nb-f05-price-in" type="range" min="150" max="410" step="2" value="250" aria-valuetext="250 美元，位于承压与中枢之间，2 年加权年化 +13.7%" disabled>
+  <input id="nb-f05-price-in" type="range" min="150" max="410" step="2" value="250" aria-valuetext="250 美元，位于承压与中枢之间，算术年化 +13.8%，对数复利 +11.3%" disabled>
   <div class="f05-presets" hidden>
     <button type="button" data-f05-preset="190">$190</button>
     <button type="button" data-f05-preset="250" aria-pressed="true">$250</button>
@@ -147,33 +147,33 @@
     <div class="f05-path-name"><strong>上行 · 积压顺畅兑现</strong><small>今日 V₀ $370 → 2 年终点 $431.1</small></div>
     <div class="f05-num">权重 30%</div>
     <div class="f05-num">2 年年化</div>
-    <div class="f05-bar-cell"><div class="f05-bar-track"><div class="f05-bar-zero"></div><div class="f05-bar-fill" data-f05-bar style="left:44%;width:31.8%;background:#145343"></div></div><span class="f05-cagr-val is-pos" data-f05-cagr>+31.2%</span></div>
+    <div class="f05-bar-cell"><div class="f05-bar-track"><div class="f05-bar-zero"></div><div class="f05-bar-fill" data-f05-bar style="left:44%;width:31.8%;background:#145343"></div></div><span class="f05-cagr-val is-pos" data-f05-cagr>+31.3%</span></div>
   </div>
   <div class="f05-row" data-f05-path="mid">
     <div class="f05-path-name"><strong>中枢 · 折旧前置消化</strong><small>今日 V₀ $285 → 2 年终点 $332.1</small></div>
     <div class="f05-num">权重 40%</div>
     <div class="f05-num">2 年年化</div>
-    <div class="f05-bar-cell"><div class="f05-bar-track"><div class="f05-bar-zero"></div><div class="f05-bar-fill" data-f05-bar style="left:44%;width:15.4%;background:#145343"></div></div><span class="f05-cagr-val is-pos" data-f05-cagr>+15.1%</span></div>
+    <div class="f05-bar-cell"><div class="f05-bar-track"><div class="f05-bar-zero"></div><div class="f05-bar-fill" data-f05-bar style="left:44%;width:15.4%;background:#145343"></div></div><span class="f05-cagr-val is-pos" data-f05-cagr>+15.2%</span></div>
   </div>
   <div class="f05-row" data-f05-path="stress">
     <div class="f05-path-name"><strong>承压 · 利润率与融资收窄</strong><small>今日 V₀ $195 → 2 年终点 $227.2</small></div>
     <div class="f05-num">权重 20%</div>
     <div class="f05-num">2 年年化</div>
-    <div class="f05-bar-cell"><div class="f05-bar-track"><div class="f05-bar-zero"></div><div class="f05-bar-fill" data-f05-bar style="left:38.7%;width:5.3%;background:#b5483a"></div></div><span class="f05-cagr-val is-neg" data-f05-cagr>−4.8%</span></div>
+    <div class="f05-bar-cell"><div class="f05-bar-track"><div class="f05-bar-zero"></div><div class="f05-bar-fill" data-f05-bar style="left:38.7%;width:5.3%;background:#b5483a"></div></div><span class="f05-cagr-val is-neg" data-f05-cagr>−4.7%</span></div>
   </div>
   <div class="f05-row f05-row-rem" data-f05-path="rem">
     <div class="f05-path-name"><strong>显式余量 · 体制或诉讼下行</strong><small>今日 V₀ $140 → 2 年终点 $163.1</small></div>
     <div class="f05-num">余量 10%</div>
     <div class="f05-num">2 年年化</div>
-    <div class="f05-bar-cell"><div class="f05-bar-track"><div class="f05-bar-zero"></div><div class="f05-bar-fill" data-f05-bar style="left:22.8%;width:21.2%;background:#b5483a"></div></div><span class="f05-cagr-val is-neg" data-f05-cagr>−19.3%</span></div>
+    <div class="f05-bar-cell"><div class="f05-bar-track"><div class="f05-bar-zero"></div><div class="f05-bar-fill" data-f05-bar style="left:22.8%;width:21.2%;background:#b5483a"></div></div><span class="f05-cagr-val is-neg" data-f05-cagr>−19.2%</span></div>
   </div>
 </div>
 <div class="f05-kpis">
-  <div class="f05-kpi"><span class="f05-kpi-label">2 年加权期望年化（税前净摩擦）</span><strong class="f05-kpi-val is-pos" data-f05-wcagr>+13.7% / 年</strong><span class="f05-kpi-sub" data-f05-spread>相对 DTB3 +9.6 pp · 相对 DBAA +7.2 pp</span></div>
+  <div class="f05-kpi"><span class="f05-kpi-label">2 年加权期望年化（税前净摩擦）</span><strong class="f05-kpi-val is-pos" data-f05-wcagr>+13.8% / 年</strong><span class="f05-kpi-sub" data-f05-spread>对数复利 +11.3% · 相对 DTB3 +9.7 pp · DBAA +7.3 pp</span></div>
   <div class="f05-kpi"><span class="f05-kpi-label">价格落点与对手盘站位</span><strong class="f05-kpi-val is-pos" data-f05-cp>卖方对手盘（折价区）</strong><span class="f05-kpi-sub" data-f05-zone>位于承压与中枢之间</span></div>
   <div class="f05-kpi"><span class="f05-kpi-label">本步决策提示</span><strong class="f05-kpi-val" style="font-size:12.5px" data-f05-action>条件回报显著跨过 DTB3 与 DBAA，进入对手盘深挖</strong><span class="f05-kpi-sub">切换至 $390 可见区间外触发规则</span></div>
 </div>
-<figcaption>静默默认显示 $250 读数（无脚本与打印完整保留）。向左拉至 $190 时连承压路径均转正（+9.2%/年）；向右越过 $370 上沿后仅上行路径勉强打平国债，触发遗漏核查。</figcaption>
+<figcaption>静默默认显示 $250 读数（按 θ = 1.0 完全收敛演示；无脚本与打印完整保留）。上方主值按算术期望终点折算，副栏同步给出对数复利期望折算值以暴露左尾拖累；向左拉至 $190 时连承压路径均转正（+9.3%/年），向右越过 $370 后触发遗漏核查。</figcaption>
 </figure>
 
 把滑块从 190 美元拉到 390 美元，能一眼看出**上行凸性与下行底线**怎样被价格重塑：在 250 美元处，只要不撞上 10% 极端余量，承压路径两年累计回撤不过个位数，而中枢与上行分支分别给出 15% 与 31% 的年化空间；一旦追涨到 340 美元以上，中枢分支立刻翻负，买方实质上只剩三成权重的单一上行剧本能跑赢企业债，赔率结构完全倒挂。
@@ -185,7 +185,7 @@
 <figure class="flow-figure" id="nb-f05-alternatives-fig">
 <div class="ff-head"><p class="ff-title">2026-11 截面现实替代收益阶梯与单票进攻过关区</p><span class="ff-sub">单票条件回报须在扣减税费与组合保护成本后，显著跨过债市与宽基基准</span></div>
 <div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 212" role="img" aria-label="现实替代收益率阶梯图（2026-10 末至 11 月初公开基准）：第一级 3 个月短期国库券 DTB3 票息等价收益率 4.097%（如 BIL 扣费后约 3.96%）；第二级 2 年期美债 DGS2 4.61%；第三级 10 年期美债 DGS10 4.98%；第四级 Moody's Aaa 企业债 5.98% 与 Baa 企业债 6.47%；第五级 S&amp;P 500 宽基指数稳态隐含预期回报 8.09%（4.1725% 稳态无风险率加 3.92% 隐含 ERP）。单票进攻需额外覆盖单票尾部波动、组合双层保护与税费摩擦，回报区间落入 12% 以上才具备清晰替代优势；若仅在 6% 至 9% 区间则通常不如持有短债或宽基等待。" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 212" role="img" aria-label="现实替代收益率阶梯图（2026-10 末至 11 月初公开基准）：第一级 3 个月短期国库券 DTB3 票息等价收益率 4.097%（如 BIL 扣费后约 3.96%）；第二级 2 年期美债 DGS2 4.61%；第三级 10 年期美债 DGS10 4.98%；第四级 Moody's Aaa 企业债 5.98% 与 Baa 企业债 6.47%；第五级 S&amp;P 500 宽基指数稳态隐含预期回报 8.09%（4.1725% 稳态无风险率加 3.92% 隐含 ERP）。单票进攻需额外覆盖单票尾部波动、组合双层保护与税费摩擦，回报须相对当期短债、企业债与宽基留出清晰超额利差（在 2026-11 截面约落入 12% 以上；利率体制下移时绝对台阶同步平移）。" xmlns="http://www.w3.org/2000/svg">
   <text x="22" y="26" font-size="12" font-weight="700" fill="#22392f">公开现实替代（美元同币种）</text>
   <text x="698" y="26" text-anchor="end" font-size="11" fill="#5e6d65">年化收益率 ／ 隐含预期基准</text>
   <text x="22" y="56" font-size="11.5" fill="#3c4c44">DTB3（3M 短债等价）</text>
@@ -205,7 +205,7 @@
   <rect x="186" y="165" width="259" height="18" rx="4" fill="#eef3ec"/>
   <rect x="445" y="165" width="120" height="18" rx="4" fill="#145343"/>
   <text x="573" y="178" font-size="11.5" font-weight="700" fill="#145343">跨过宽基＋保护税费</text>
-  <text x="186" y="199" font-size="10.5" fill="#5e6d65">单票加权回报若落在 5%–9% 灰区，往往赔率不足以补偿个体下行风险，宁留短债等待</text>
+  <text x="186" y="199" font-size="10.5" fill="#5e6d65">本截面下落在 5%–9%（相对当期宽基利差偏薄）多属灰区，宜留短债或宽基等待</text>
 </svg>
 </div>
 <figcaption>口径：FRED 2026-10-29 国债与 Moody's 企业债收益率、Aswath Damodaran 2026-11 S&amp;P 500 隐含 ERP（3.92%）及 BIL／VOO 公开招募说明书。</figcaption>
@@ -213,9 +213,11 @@
 
 把单只股票摆到这五级阶梯旁，许多看似“便宜 10%”的买点会立刻露怯。既然持有 3 个月美国国库券或短期国债 ETF（SPDR Bloomberg 1–3 Month T-Bill ETF，BIL）几乎无需承受久期与信用波动就能拿到约 4% 的正票息[^fred-dtb3]<sup>，</sup>[^bil]，买进一篮子高度分散的标普 500 指数基金（如 Vanguard S&P 500 ETF，VOO）也能在同截面隐含约 8.1% 的长期回报[^damodaran-erp]<sup>，</sup>[^voo-prospectus]，一只承担着单家企业折旧、诉讼与融资尾部的个股，如果预期年化只比国债多出两三个百分点，根本不值得动用稀缺的风险预算。
 
-因此，**“算完以后选择不买、继续拿短债等更好价格”本身就是完整的研究产出**。只有当个股同时满足三项条件——年化期望显著跨过现实替代、下行底线贴合资金期限与持有能力（衔接[《亏损、波动与持有能力》](/zh/notebook/loss-volatility-holding-capacity/)），且上行不对称性足以覆盖后续保护与税费摩擦——才值得推进到单票研究的最后一步：进入[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)，让站在盘面对面的反向交易方把我们可能漏掉的硬伤全部摊在桌上。
+需要留意利率体制的迁移：2026-11 截面的 `DTB3` 约 4.1% 提供了正实际票息，等待现金不至于白白贬值；若处在 2010–2021 年那样的零利率或负实际利率时期，长期满仓停在短债会持续折损购买力并踏空复利，默认等待底座应向核心宽基指数偏移，个股出手门槛始终看**相对当期基准的超额利差**而非写死的绝对数字。
 
-<script src="/notebook/price-position/ui.js?v=20261202a" defer></script>
+因此，**“算完以后选择不买、继续停在当期合适的低风险或宽基替代里等更好价格”本身就是完整的研究产出**。只有当个股同时满足三项条件——年化期望显著跨过现实替代、下行底线贴合资金期限与持有能力（衔接[《亏损、波动与持有能力》](/zh/notebook/loss-volatility-holding-capacity/)），且上行不对称性足以覆盖后续保护与税费摩擦——才值得推进到单票研究的最后一步：进入[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)，让站在盘面对面的反向交易方把我们可能漏掉的硬伤全部摊在桌上。
+
+<script src="/notebook/price-position/ui.js?v=20261202b" defer></script>
 
 [^amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），业务与资产负债底稿用于构建 2026-11-03 截面路径价值分布教学示例。
 [^cat-10q-26q3]: Caterpillar Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交（截至 2026-09-30），对比 2026-11-03 截面 623.94 美元市价与 340.20 美元跨周期加权估值。

@@ -68,7 +68,7 @@
 
 外部资金一旦收紧，六家 AI 买方不会在同一季度集体停止下单，原因在于它们自身的**资金跑道**（Cash Runway）拉开了五档落差。若做一次严苛冻结压力测试——假设外部发债窗口突然关闭，账面现金扣除依赖于继续扩产的客户押金、扣除 12 个月到期债务再扣除三级流动性 AI 实验室股权——高杠杆的算力租户会最先撞墙，而完全内生自足的软件巨头则几乎不受外部利率摆布。
 
-债市定价已提前映射这五档分化：投资级基准 Moody's Baa 利差（`BAA10Y`）仍处 1.538% 低位[^fred-baa]，CRWV 2032 年无担保债收益率却已升至约 15.0%、五年期 CDS 走阔至 1,194.5 bp。严苛冻结口径与防守方融资口径的跑道落差（及其与[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)的衔接）见下图：
+债市定价已提前映射这五档分化：投资级基准 Moody's Baa 利差（`BAA10Y`）仍处 1.538% 低位[^fred-baa]，CRWV 2032 年无担保债收益率却已升至约 15.0%、五年期 CDS 走阔至 1,194.5 bp。严苛冻结口径与防守方融资口径的跑道落差（及其与[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)的衔接）见下图。读图时需守住一条物理边界：**严苛冻结口径测的是“假设维持峰值扩产不减速且外部债市冰封，账面现金能撑几个月”，并不等同于企业真实生存跑道**——像 AMZN 这类核心主业现金流厚实且近半 CapEx 为短周期服务器的巨头，一旦信用收紧可在 1–2 个季度内主动砍单转正 FCF，与 CRWV 等背负刚性债墙与不可撤销长租、停扩仍持续失血的借款人不可混为一谈：
 
 <figure class="flow-figure" id="nb-d06-runway-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">买方现金流跑道五档分层：严苛冻结口径 vs. 防守方融资口径</p><div class="ff-switch" role="group" aria-label="切换跑道口径" hidden><button type="button" data-ff-view-choice="skeptic" aria-pressed="true">严苛冻结口径</button><button type="button" data-ff-view-choice="defender" aria-pressed="false">防守方融资口径</button></div></div>
@@ -142,10 +142,10 @@
       <div class="lab-kpi"><span>紧缩期现金跑道</span><strong data-d06-out="runway">17 个月</strong></div>
     </div>
     <div class="lab-bars">
-      <div class="lab-bar-row"><span>Q1 抢货补库</span><div class="lab-bar-track"><div class="lab-bar-fill" data-d06-bar="q1" style="width:100%;background:#a8743f"></div></div><span class="lab-bar-val" data-d06-val="q1">164（终120）</span></div>
-      <div class="lab-bar-row"><span>Q2 高位延续</span><div class="lab-bar-track"><div class="lab-bar-fill" data-d06-bar="q2" style="width:84%;background:#a8743f"></div></div><span class="lab-bar-val" data-d06-val="q2">138（终120）</span></div>
-      <div class="lab-bar-row"><span>Q3 急刹去库</span><div class="lab-bar-track"><div class="lab-bar-fill" data-d06-bar="q3" style="width:41%;background:#b5483a"></div></div><span class="lab-bar-val" data-d06-val="q3">68（终108）</span></div>
-      <div class="lab-bar-row"><span>Q4 探底出清</span><div class="lab-bar-track"><div class="lab-bar-fill" data-d06-bar="q4" style="width:50%;background:#b5483a"></div></div><span class="lab-bar-val" data-d06-val="q4">82（终100）</span></div>
+      <div class="lab-bar-row"><span data-d06-lbl="q1">Q1 抢货补库</span><div class="lab-bar-track"><div class="lab-bar-fill" data-d06-bar="q1" style="width:100%;background:#a8743f"></div></div><span class="lab-bar-val" data-d06-val="q1">164（终120）</span></div>
+      <div class="lab-bar-row"><span data-d06-lbl="q2">Q2 高位延续</span><div class="lab-bar-track"><div class="lab-bar-fill" data-d06-bar="q2" style="width:84%;background:#a8743f"></div></div><span class="lab-bar-val" data-d06-val="q2">138（终120）</span></div>
+      <div class="lab-bar-row"><span data-d06-lbl="q3">Q3 急刹去库</span><div class="lab-bar-track"><div class="lab-bar-fill" data-d06-bar="q3" style="width:41%;background:#b5483a"></div></div><span class="lab-bar-val" data-d06-val="q3">68（终108）</span></div>
+      <div class="lab-bar-row"><span data-d06-lbl="q4">Q4 探底出清</span><div class="lab-bar-track"><div class="lab-bar-fill" data-d06-bar="q4" style="width:50%;background:#b5483a"></div></div><span class="lab-bar-val" data-d06-val="q4">82（终100）</span></div>
     </div>
     <p class="lab-note" data-d06-note aria-live="polite">终端仅变动 +20%，经 2.2× 安全库存放大后，上游 Q1 订单冲至 164、Q3 急跌至 68（高点回撤 −59%）；在不可撤销租约占 45% 下，紧缩期现金跑道约 17 个月。</p>
   </div>
@@ -155,7 +155,7 @@
 
 ## 历史闭环对照与周期转折的先导信号 {#nb-d06-measurement-falsification}
 
-把 2001 年 CSCO、2022–2024 年 MU 与 2026 年 AI 算力链放到同一张标尺上，决定一轮资本开支周期是温和消化还是剧烈出清，要盯住可事前追踪的物理与账目边界：
+把 2001 年 CSCO、2022–2024 年 MU 与 2026 年 AI 算力链放到同一张标尺上，决定一轮资本开支周期是温和消化还是剧烈出清，要盯住可事前追踪的物理与账目边界。实操中不要指望靠公开季报库存与预付款精准踩点抄底逃顶：二级市场股价通常会抢跑公开财报时滞 2–4 个季度，紧缺期的重复下单与可取消积压会在拐点同步蒸发，且宏观信用冻结往往让 L1 至 L5 并行急刹而非按 0–8 季整齐接力：
 
 <figure class="flow-figure" id="nb-d06-falsification-fig">
 <div class="ff-head"><p class="ff-title">已闭环历史周期 vs. 当代周期转折先导信号</p><span class="ff-sub">先拿走完周期的历史样本校验机制，再给正在展开的周期设定双向证伪门槛</span></div>
@@ -183,7 +183,7 @@
 产业周期放大了产能投放与需求波动的错位，但有些变化会直接改写整条产业链的成本曲线与产品形态。接下来在[《技术创新与商业化》](/zh/notebook/tech-innovation-commercialization/)检验一项新技术怎样跨过单位经济、良率爬坡与配套瓶颈，才算真正转化为股东自由现金流。
 
 
-<script src="/notebook/cycle-bullwhip/ui.js?v=20261202a" defer></script>
+<script src="/notebook/cycle-bullwhip/ui.js?v=20261202b" defer></script>
 [^fred-z1]: Board of Governors of the Federal Reserve System / FRED，[BOGZ1FU104122005Q：美国非金融企业公司债净发行](https://fred.stlouisfed.org/series/BOGZ1FU104122005Q)，截至 2026-06-30 基数 3,654.56 亿美元；五家跟踪买方净发债合计 2,259.77 亿美元（占比 61.8%）。
 [^amzn-10q]: Amazon.com, Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交，未起租租赁 1,649.2 亿美元、设备采购承诺 1,596.4 亿美元及 TTM 未付 PP&E 变动 +267.8 亿美元（服务器占比取自 FY2025 Form 10-K）。
 [^googl-10q]: Alphabet Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm)，2026-10-29 提交，Note 4（1,305.0 亿美元未起租租赁）、Note 5（219.0 亿美元股权出资承诺）及资本开支结构。

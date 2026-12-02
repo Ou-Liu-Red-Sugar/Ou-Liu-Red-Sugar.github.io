@@ -93,7 +93,7 @@
 
 <span data-text-versions id="nb-s01-text-2">以一拆十为例，股东原来持有的 1 股会变成 10 股，公司总股数也同步扩大到原来的十倍。持股比例等于持有股数除以公司总股数，分子和分母同时乘以十，比例自然不变。并股则沿相反方向调整：股东的持股数与公司总股数同比例减少，每一股所代表的份额相应扩大<span data-text-detail>（这里比较拆股、并股的比例调整本身，市场交易仍会使价格变化；GE 并股后不足一股的部分，登记股东按方案取得现金替代，经纪商托管账户依其具体安排处理）</span>。同样的公司权益，只是换了一套股份计量单位。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-<span data-text-versions id="nb-s01-text-6">那为什么还要拆股呢？对每股价格较高的股票来说，拆股之后，买入一整股所需的资金就会降下来。一拆十会把这笔金额压到原来的十分之一，小额资金更容易参与，投资者也更方便按较小金额分批买卖和调整仓位。NVDA 公布这次拆股时，就说明希望让员工和投资者更容易持有公司股票。[^nvda-split] 一般而言，拆股也有助于改善流动性，让买卖更顺畅，并减轻较大订单对价格的冲击<span data-text-detail>（观察流动性是否改善，可以看买卖价差相对股价的大小、成交金额，或相同交易金额造成的价格影响；比较成交股数时，要先换到相同的股份计量单位）</span>。[^split-liquidity]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-s01-text-6">那为什么还要拆股呢？在今天主流美股券商普遍支持**碎股（fractional shares）**之后，单股股价高已不再像过去那样拦住小额现货买入或分批调仓。不过拆股在四类场景下仍具实质作用：一是标准股票期权每张对应 100 股，一拆十会把一手期权的名义门槛降为十分之一；二是港股、A 股、日股等按“整手”交易的市场及不支持碎股的券商与员工购股计划（NVDA 公告即提及方便员工与投资者持有）；三是像道琼斯工业平均指数（DJIA）这类按股价加权的指数，拆股降低了高价股的纳入障碍。[^nvda-split] 一般而言，拆股也有助于改善流动性，让买卖更顺畅，并减轻较大订单对价格的冲击<span data-text-detail>（观察流动性是否改善，可以看买卖价差相对股价的大小、成交金额，或相同交易金额造成的价格影响；比较成交股数时，要先换到相同的股份计量单位）</span>。[^split-liquidity]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <span data-text-versions id="nb-s01-text-7">并股的目的又有所不同。GE 此前陆续剥离了多项业务，在外股数仍维持在早年的体量上。于是公司在 2021 年实施八合一，让在外股数与转型后的公司规模和业务范围更加相称<span data-text-detail>（这次并股于 7 月 30 日完成，自 8 月 2 日起按调整后的股份单位交易）</span>。[^ge-reverse] 另一些公司则会在股价过低时借助并股提高每股报价，争取重新满足交易所的最低报价要求，以维持上市。[^reverse-purpose]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
@@ -137,7 +137,7 @@
 <span class="pc-name">SKHY 盘中价</span><span class="pc-bar"><i class="pc-base" style="--w:76.95%"></i><i class="pc-gap-part" style="--from:76.95%"></i></span><span class="pc-val">160.69 美元</span>
 <span class="pc-gap">高出 37.04 美元，<strong>约 30%</strong></span>
 </div>
-<figcaption>韩股取前次收盘价，SKHY 为美股盘中价，两地存在交易时差；该价差不代表同一时点可直接兑现的套利收益。</figcaption>
+<figcaption>韩股取前次收盘价，SKHY 为美股盘中价，除交易时差外，ADR 创设额度受限、外资准入与跨境融券套利壁垒也会导致两地长期存在明显溢价；该价差不代表同一时点可直接兑现的套利收益。</figcaption>
 </figure>
 
 统一股数和币种以后，SKHY 当时的盘中价格比韩国普通股前一次收盘价高出约 30%。因此，即使已经认出了同一家公司，我们也还要看看通过什么证券、在哪个市场买入，会付出怎样的价格。

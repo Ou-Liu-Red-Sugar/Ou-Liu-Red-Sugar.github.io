@@ -24,6 +24,12 @@
     return Math.round(v).toLocaleString("en-US") + " \u7f8e\u5143";
   }
 
+  function syncSlider(el) {
+    el.style.setProperty("--attr-min", el.min || "0");
+    el.style.setProperty("--attr-max", el.max || "100");
+    el.style.setProperty("--control-value", el.value);
+  }
+
   function initTailLab(root) {
     var eqIn = root.querySelector("[data-p05-eq-in]");
     var bgIn = root.querySelector("[data-p05-bg-in]");
@@ -50,9 +56,16 @@
     var activePreset = "2020";
 
     function render(customMult, customNote) {
+      syncSlider(eqIn);
+      syncSlider(bgIn);
       var eq = parseFloat(eqIn.value);
       var budget = parseFloat(bgIn.value);
       var mult = typeof customMult === "number" ? customMult : estimateMult(eq);
+
+      var eqLabel = (eq > 0 ? "+" : eq < 0 ? "\u2212" : "") + Math.abs(eq) + "%";
+      var bgLabel = budget.toFixed(1).replace(/\.0$/, "") + "%";
+      eqIn.setAttribute("aria-valuetext", eqLabel);
+      bgIn.setAttribute("aria-valuetext", bgLabel);
 
       var eqFactor = 1 + eq / 100;
       var cashFactor = 1.03; /* ~3% illustrative T-bill carry */
@@ -100,8 +113,8 @@
       if (rebEl) {
         if (eq <= -25) {
           rebEl.textContent =
-            "\u82e5\u628a\u671f\u6743\u53d8\u73b0\u73b0\u91d1\u5728\u4f4e\u4f4d\u518d\u5e73\u8861\u56de\u80a1\u7968\uff0c\u540e\u7eed\u53cd\u5f39 +40% \u540e\u51c0\u503c\u53ef\u8fbe " +
-            fmtUsd(rebTail) + "\uff08\u7eaf\u80a1\u7968\u4e3a " + fmtUsd(reb100) + "\uff09\u3002";
+            "单年理想化快照：若精准在低位兑现期权并满仓抄底，后续反弹 +40% 后净值可达 " +
+            fmtUsd(rebTail) + "（纯股票为 " + fmtUsd(reb100) + "）；此数未扣除崩盘前多年保费累计损耗及低位执行时点偏差。";
         } else if (eq < 0) {
           rebEl.textContent =
             "\u6e29\u548c\u4e0b\u8dcc\u672a\u89e6\u53d1\u6df1\u5ea6\u865a\u503c Put \u51f8\u6027\u7206\u53d1\uff0c20% \u77ed\u503a\u7f13\u51b2\u7684\u9632\u5fa1\u6548\u679c\u66f4\u7a33\u5b9a\u3002";

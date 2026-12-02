@@ -118,9 +118,9 @@
 更贴合经营现实的做法，是从[《业务路径、关键驱动与余量》](/zh/notebook/business-paths-drivers-remainder/)出发，顺着具体业务瓶颈推演未来 1–3 年的几条演化路径，同时单列一项显式**余量** \(r\)，满足 \(\sum w_i + r = 1\)。路径权重度量当前冻结证据对不同经营世界线的支持分配，余量则坦率标明“哪些世界尚未被任何路径完整刻画”，不拿虚构的全知比例自欺欺人。
 
 <figure class="flow-figure" id="nb-a05-verify-fig" data-ff-views>
-<div class="ff-head"><p class="ff-title">不做历史回测，按事后基本面价值验证研究质量</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="nobacktest" aria-pressed="true">为何不做历史回测</button><button type="button" data-ff-view-choice="expost" aria-pressed="false">事后基本面验证闭环</button></div></div>
+<div class="ff-head"><p class="ff-title">拒绝事后拟合股价回测，按事后基本面价值验证研究质量</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="nobacktest" aria-pressed="true">为何拒绝事后拟合回测</button><button type="button" data-ff-view-choice="expost" aria-pressed="false">事后基本面验证闭环</button></div></div>
 <div class="rel-svg-wrap business-exchange" data-ff-only="nobacktest">
-<svg viewBox="0 0 720 185" role="img" aria-label="不做历史回测原因图：左侧历史 K 线与旧财报叠加事后已经发生的宏观答案，导致未来信息泄漏、单一货币环境过拟合，以及把一次偶然猜对当成可复制规则。" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 185" role="img" aria-label="拒绝事后调参股价回测原因图：左侧历史 K 线与旧财报叠加事后已经发生的宏观答案，导致未来信息泄漏、单一货币环境过拟合，以及把一次偶然猜对当成可复制规则；仅严格按公开提交日截断的历史基本面盲测与前向冻结具备检验价值。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="a05-nb-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
   <rect x="18" y="32" width="186" height="120" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="111" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">历史截面回测</text>
@@ -139,7 +139,7 @@
   <text x="606" y="68" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fce8e5">虚幻的预测自信</text>
   <text x="606" y="96" text-anchor="middle" font-size="12" fill="#ffffff">一旦利率或行业体制切换</text>
   <text x="606" y="118" text-anchor="middle" font-size="12" fill="#ffffff">样本外同步失灵</text>
-  <text x="606" y="138" text-anchor="middle" font-size="11" fill="#f7d6d0">→ 禁止回测，只做前向冻结</text>
+  <text x="606" y="138" text-anchor="middle" font-size="11" fill="#f7d6d0">→ 禁事后拟合，只做截断盲测／前向</text>
 </svg>
 </div>
 <div class="rel-svg-wrap business-exchange" data-ff-only="expost" hidden>
@@ -170,10 +170,10 @@
   <text x="652" y="134" text-anchor="middle" font-size="11.5" fill="#d7e8df">写回研究日志</text>
 </svg>
 </div>
-<figcaption>点击切换视角。股票通常定价未来 1–3 年，路径是当下的推演而非算命；检验只能在真实经营数据落地后用事后基本面价值完成。</figcaption>
+<figcaption>点击切换视角。市场既对未来 1–3 年经营兑现高频重定价，也会在长久期成长股上把远期格局与利率变动一次性折回当下，路径是当下的推演而非算命；检验只能在真实经营数据落地后用事后基本面价值完成。</figcaption>
 </figure>
 
-同样重要的一条边界是**不做回测**。拿过去十年的股价和财报在事后调参，大脑和代码都会无意间偷看已经发生的宏观结局，把单一低利率时代有效的经验当成铁律。真正可靠的检验方式是前向冻结：先在当下写清路径、价值区间与改主意条件，等 1–3 年后实际财报落地，再把实际经营数字代回原来的估值结构，核对“当初那家公司按实际结果算到底值多少钱”，借此把误差归类为没问到、没搜到还是读了没想到。
+同样重要的一条边界是**拒绝事后调参的股价拟合回测**。拿过去十年的股价和财报反复调参，大脑和代码都会无意间偷看已经发生的宏观结局，把单一低利率时代有效的经验当成铁律；若要借助历史周期训练框架，只允许严格按财报公开提交日（`filing_date`）截断输入、屏蔽后续信息的**历史闭环基本面盲测**（详见卷七[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/#nb-j03-forward-review)）。日常研究则坚持前向冻结：先在当下写清路径、价值区间与改主意条件，等 1–3 年后实际财报落地，再把实际经营数字代回原来的估值结构，核对“当初那家公司按实际结果算到底值多少钱”，借此把误差归类为没问到、没搜到还是读了没想到。
 
 ## 财报落地后的真实边界校验 {#nb-a05-empirical}
 

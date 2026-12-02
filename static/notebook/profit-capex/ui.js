@@ -32,9 +32,16 @@
     return r < 0 ? "\u2212" + Math.abs(r) + "%" : r + "%";
   }
 
+  function syncSlider(el) {
+    if (!el) return;
+    el.style.setProperty("--attr-min", el.min || "0");
+    el.style.setProperty("--attr-max", el.max || "100");
+    el.style.setProperty("--control-value", el.value);
+  }
+
   function diagnose(da, mult, growth, oe, fcf, maintCapex, growthCapex) {
-    if (fcf < 0 && oe > 25) {
-      return "\u8d26\u9762 FCF \u5df2\u8f6c\u8d1f\uff08" + fmtNum(fcf) + "\uff09\uff0c\u4f46 Owner Earnings \u4ecd\u6709 " + fmtNum(oe) + "\uff1a\u73b0\u91d1\u7f3a\u53e3\u4e3b\u8981\u6765\u81ea " + fmtNum(growthCapex) + " \u7684\u6269\u5f20\u6295\u5165\uff0c\u5355\u5e74 FCF \u4f1a\u6682\u65f6\u4f4e\u4f30\u73b0\u6709\u4e1a\u52a1\u9020\u8840\u529b\uff0c\u6210\u8d25\u53d6\u51b3\u4e8e\u65b0\u589e\u4ea7\u80fd\u6295\u4ea7\u540e\u7684\u5229\u7528\u7387\u4e0e\u56de\u62a5\u7387\u3002";
+    if (fcf < 0 && oe > 0) {
+      return "\u8d26\u9762 FCF \u5df2\u8f6c\u8d1f\uff08" + fmtNum(fcf) + "\uff09\uff0c\u4f46 Owner Earnings \u4ecd\u4e3a\u6b63\uff08" + fmtNum(oe) + "\uff09\uff1a\u73b0\u91d1\u7f3a\u53e3\u6765\u81ea " + fmtNum(growthCapex) + " \u7684\u6269\u5f20\u6295\u5165\u800c\u975e\u65e5\u5e38\u8fd0\u8f6c\u5931\u8840\uff0c\u5355\u5e74 FCF \u4f1a\u6682\u65f6\u4f4e\u4f30\u73b0\u6709\u4e1a\u52a1\u9020\u8840\u529b\uff0c\u6210\u8d25\u53d6\u51b3\u4e8e\u65b0\u589e\u4ea7\u80fd\u6295\u4ea7\u540e\u7684\u5229\u7528\u7387\u4e0e\u56de\u62a5\u7387\u3002";
     }
     if (fcf < 0) {
       return "\u7ef4\u6301\u6027\u8d44\u672c\u5f00\u652f\uff08" + fmtNum(maintCapex) + "\uff09\u4e0e\u6269\u5f20\u652f\u51fa\u53e0\u52a0\u540e\u8d85\u8fc7\u7ecf\u8425\u73b0\u91d1\u6d41\uff0cEBITDA \u4ecd\u663e\u793a 100.0\uff0c\u5b9e\u9645\u5374\u9700\u5bf9\u5916\u878d\u8d44\u6216\u6d88\u8017\u5b58\u91cf\u73b0\u91d1\u624d\u80fd\u7ef4\u7cfb\u8fd0\u8f6c\u3002";
@@ -101,9 +108,14 @@
     }
 
     function render(activePreset) {
+      [inDa, inMult, inGrowth].forEach(syncSlider);
       var da = parseFloat(inDa.value);
       var mult = parseFloat(inMult.value);
       var growth = parseFloat(inGrowth.value);
+
+      if (inDa) inDa.setAttribute("aria-valuetext", da + "%");
+      if (inMult) inMult.setAttribute("aria-valuetext", mult.toFixed(1) + "\u00d7");
+      if (inGrowth) inGrowth.setAttribute("aria-valuetext", growth + "%");
 
       if (outDa) outDa.textContent = da + "%";
       if (outMult) outMult.textContent = mult.toFixed(1) + "\u00d7";

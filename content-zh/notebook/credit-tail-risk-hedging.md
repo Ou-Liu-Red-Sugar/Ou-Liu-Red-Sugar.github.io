@@ -105,8 +105,8 @@
 <div class="p05-pcard"><small>80% 股票 ＋ 20% 短债</small><strong class="p05-neg" data-p05-r80>−27.4%</strong><span data-p05-v80>72,600 美元</span></div>
 <div class="p05-pcard p05-phi"><small>股票 ＋ 尾部 Put 预算</small><strong class="p05-neg" data-p05-rtail>−1.0%</strong><span data-p05-vtail>99,050 美元</span><span data-p05-dry>期权变现 36,000 美元（12.0×）</span></div>
 </div>
-<p class="p05-rebound"><strong data-p05-note>2020-03 极速闪崩示意：股市急跌 −35%、VIX 爆炸，深度虚值 Put 价值假设跳升 12 倍。</strong> <span data-p05-rebound>若把期权变现现金在低位再平衡回股票，后续反弹 +40% 后净值可达 138,670 美元（纯股票为 91,000 美元）。</span></p>
-<figcaption>期权赔付倍数为教学设定，真实结果高度依赖行权价选择、到期时点、隐含波动率斜率与展期执行成本；短债假设年收益 3%。</figcaption>
+<p class="p05-rebound"><strong data-p05-note>2020-03 极速闪崩示意：股市急跌 −35%、VIX 爆炸，深度虚值 Put 价值假设跳升 12 倍。</strong> <span data-p05-rebound>单年理想化快照：若精准在低位兑现期权并满仓抄底，后续反弹 +40% 后净值可达 138,670 美元（纯股票为 91,000 美元）；此数未扣除崩盘前多年保费累计损耗及低位执行时点偏差。</span></p>
+<figcaption>图示为单次危机年份的静态教学截面，未计入崩盘前 5–9 年连续展期的累计保费磨损，也未计入低位变现过早或踏空的择时风险；短债 3% 仅作正利率环境示意（2011–2015 与 2020–2021 年美债短端实际接近 0%）。</figcaption>
 </figure>
 
 切到“慢熊阴跌（−20%）”和“常态慢牛（+12%）”，可以看到深度虚值 Put 并非在所有下跌里都占便宜。当市场温和回撤或常年慢牛时，**不花保费、还能赚正利息的短债缓冲**（80/20）反而比持续扣血的期权对冲更省心；只有遇到极速、深度的恐慌崩盘，高凸性期权才会拉开压倒性差距——前提还是投资者在连续亏掉几年保费后没有中途放弃，且真在崩盘谷底敢把期权变现的现金买回股票。
@@ -133,14 +133,14 @@
 <dl>
 <div><dt>准入与门槛</dt><dd>交易所标准挂牌，买方最大亏损锁死在权利金，无追保。</dd></div>
 <div><dt>适用方式</dt><dd>用于特定高风险窗口或已知事件保护，而非无脑全年重仓滚动。</dd></div>
-<div><dt>主要摩擦</dt><dd>波动率溢价损耗、买卖价差与慢熊（如 2022）下失效。</dd></div>
+<div><dt>主要摩擦</dt><dd>波动率溢价损耗、慢熊（如 2022）失效；HYG 期权盘口显著薄于 SPY／SPX，价差与展期摩擦更高。</dd></div>
 </dl>
 </div>
 <div class="p05-acard" style="--p05-c:#23695a">
 <div class="p05-ahead"><strong>降信用暴露 ＋ 超短美债</strong><span>个人零损耗</span></div>
 <dl>
 <div><dt>准入与门槛</dt><dd>普通证券账户直接配置 BIL 等超短国债，远离高负债垃圾债。</dd></div>
-<div><dt>主要优势</dt><dd>零保费磨损且赚正票息，在信用冻结期天然保留抄底现金。</dd></div>
+<div><dt>主要优势</dt><dd>零保费磨损，正利率期可拿短债票息（零利率期须权衡购买力折损），信用冻结期保留低位弹药。</dd></div>
 <div><dt>主要取舍</dt><dd>牛市里让渡对应比例的股票上行弹性，不产生衍生品倍增赔付。</dd></div>
 </dl>
 </div>
@@ -152,7 +152,7 @@
 
 到这里，机构组合与对冲范式四篇专题（股票多空、全球宏观、风险平价与信用尾部对冲）已经完整收束。回到基本面主线可接读[《客户、产品与收费方式》](/zh/notebook/customers-products-pricing/)进入企业经营研究；需要把保证金、盯市与期权／期货实操落进账户时，可接读[《保证金、对冲与期间现金》](/zh/notebook/settlement-margin-cash/)。
 
-<script src="/notebook/credit-tail/ui.js?v=20261126" defer></script>
+<script src="/notebook/credit-tail/ui.js?v=20261202b" defer></script>
 
 [^credit-data]: [Yahoo Finance：SPY、HYG、LQD、TLT、BIL 与 VIX 历史行情](https://finance.yahoo.com/quote/HYG/history/)，2026-11-26 读取 2007-06-01 至 2026-01-09 共 4,683 个交易日的调整后收盘价与 VIX 收盘价。完整复算数列见[信用与尾部风险日频数据](/notebook/credit-tail/credit-tail-daily.csv)。
 [^fred-hyoas]: ICE Data Indices / FRED，[ICE BofA US High Yield Index Option-Adjusted Spread（BAMLH0A0HYM2）](https://fred.stlouisfed.org/series/BAMLH0A0HYM2)，美国高收益企业债相对国债曲线的期权调整利差口径；全样本历史低点为 2007-06-01 的 2.41%，峰值分别为 2008-12-15 的 21.82% 与 2020-03-23 的 10.87%。
