@@ -6,6 +6,8 @@
 
 ## 正文 Markdown / Full-text Markdown
 
+- [从账户目标与研究到资本取舍](https://ou-liu-red-sugar.github.io/llms/zh/notebook/account-goals-capital-hurdles.md): 承接多资产组合地基与单票价格位置分析，把账户期限、币种、税务与生存底线放进同一决策表；用宽漏斗高拒绝率瀑布把名义预期回报剥皮至净进攻补偿，锁定能改写仓位的决定性未知，并将“拒绝并持有附息短债干粉”确立为合法且常见的默认结果。
+- [Agent 协作分工：机制判断与事实核对](https://ou-liu-red-sugar.github.io/llms/zh/notebook/agent-collaboration-judgment-verification.md): 界定研究者、Agent 与确定性程序在广谱一手基本面研究中的职责边界：拆开原始摘录、程序验算与主观判断三层底稿，建立按 SEC 提交日截断的防穿越机制、五档披露读数质量标记、电话会原话时态核验与价格污染清理门，衔接跨公司三表对账。
 - [业务路径、关键驱动与余量](https://ou-liu-red-sugar.github.io/llms/zh/notebook/business-paths-drivers-remainder.md): 告别好、中、差对称情景抽屉，从在手合同、产能交期与管理层兑现记录出发，顺着具体商业瓶颈展开未来 1–3 年演化路径与显式余量；区分敏感驱动的点估计与偏斜分布均值，防范将纯下行余量归一化抹平，并建立同周期企业的共享情景条件权重与市场共识覆盖检验。
 - [业务集合与共享资源](https://ou-liu-red-sugar.github.io/llms/zh/notebook/business-portfolios-shared-resources.md): 把单一股票代码还原为多条周期方向各异的业务集合：以 CAT 与 CMI 实证拆解高景气数据中心动力与传统建筑重卡周期的内部对冲，建立制造主业与金融子公司的独立核算防火墙，并界定共享研发与渠道资源交回合并报表的接口。
 - [资本配置、激励与每股结果](https://ou-liu-red-sugar.github.io/llms/zh/notebook/capital-allocation-incentives-per-share.md): 厘清 ROE、DuPont 三因子、ROIC（含与不含商誉）与 ROIIC 的公式边界、适用场景与失真陷阱；以 MSFT、KO、HD、MCD 与 AAPL 的 SEC 年报实证剥离杠杆幻觉，再拆解五条资金出路、回购价格纪律、管理层激励与 SBC 净股数影响，并附单屏五年资本配置推演器。
@@ -31,7 +33,9 @@
 - [股票多空与市场中性](https://ou-liu-red-sugar.github.io/llms/zh/notebook/long-short-market-neutral.md): 拆分总敞口与净敞口，用 WMT/TGT 与 KO/PEP 实测辨别美元中性与 beta 中性，再拆解卖空利息回扣、借券费、轧空与 2007 年量化因子拥挤踩踏。
 - [亏损、波动与持有能力](https://ou-liu-red-sugar.github.io/llms/zh/notebook/loss-volatility-holding-capacity.md): 从 FISV 财报后暴跌、又继续下跌的持有经历出发，对照 KO 的修复，结合行业比较、Risk–Reward、重新定价和资金安排，理解持有与退出。
 - [投资组合：分散、多资产与风险制衡](https://ou-liu-red-sugar.github.io/llms/zh/notebook/portfolio-diversification-hedging.md): 从仓位大小与 VOO 穿透重叠出发，用 2020 与 2022 两段真实行情看清跨资产制衡与相关性翻转，再建立期货、期权与 CDS 的合约对冲地图，并落回组合现金与再平衡。
+- [组合再平衡、持续跟踪与复盘](https://ou-liu-red-sugar.github.io/llms/zh/notebook/portfolio-rebalancing-tracking-review.md): 在真实持仓波动中划清机械再平衡、让拐点赢家奔跑（Let Winner Run）与硬性退出三条边界：区分纯价格漂移、非价格基本面路径升级与逻辑证伪，按低摩擦税费顺序执行再平衡，并以事前调仓日志分离决策过程质量与短期市场噪音。
 - [组合共同暴露、共因上限与两层防线](https://ou-liu-red-sugar.github.io/llms/zh/notebook/portfolio-two-layer-protection.md): 以单路径生存底线与风险收益守恒统筹组合风控：日常依靠共同暴露仓位上限、生息短债现金储备与企业资产负债表缓冲实现零保费抗震；当跨公司三表对账亮起裂痕且预期拥挤时，再按隐含波动率（IV）水位与基本面价值分位启用看跌价差、领口、海鸥或期货空头做阶段性保护。
+- [价格位置、Risk-Reward 与替代比较](https://ou-liu-red-sugar.github.io/llms/zh/notebook/price-position-risk-reward-alternatives.md): 把当前市价放进已桥接好的普通股路径价值区间，反读市场押注位置与反向交易对手盘立场；说明现价落出全部路径区间时的排查纪律，将 1–3 年终点所得折算为同期限、同币种、含费税的年化条件回报分布，并与 DTB3 短债、国债、企业债与宽基指数基准横向取舍。
 - [利润、资本开支与现金](https://ou-liu-red-sugar.github.io/llms/zh/notebook/profit-capex-cash.md): 拆解资本化与费用化的会计分叉、折旧摊销的投产时滞，系统界定 EBIT、EBITDA、Owner Earnings 与自由现金流（FCF）的计算桥、适用场景与失真陷阱；借互动推演器与 KO、T、MSFT、TSMC 四家公司真实 SEC 披露，把账面利润与可分配现金的落差讲透。
 - [报价、订单与实际成交](https://ou-liu-red-sugar.github.io/llms/zh/notebook/quotes-orders-execution.md): 从 2015 年 8 月 24 日开盘几分钟里 IVV 的成交价出发，读懂报价、盘口与流动性，再看市价、限价和触发订单怎样决定成交，以及成交对手、交易成本和 T+1 交收。
 - [收入、回款与营运资本](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-collections-working-capital.md): 承接三表勾稽，拆解应收账款、存货、应付账款与预收／未实现收入如何组成净营运资本与现金转换周期（CCC）；借互动推演器与 NVIDIA（NVDA）、Costco（COST）、Microsoft（MSFT）等真实 FY2026 SEC 披露，对照正负营运资本在扩张与退坡时的反向现金效应。

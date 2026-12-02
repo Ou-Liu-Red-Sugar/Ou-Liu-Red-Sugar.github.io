@@ -1507,8 +1507,13 @@
       "node": "F",
       "title": "价格位置、Risk-Reward 与替代比较",
       "goal": "把现价放进路径价值区间反读市场押注与对手盘结构，并与具名现实替代比较年化条件回报与亏损边界。",
-      "status": "planned",
-      "url": null
+      "status": "available",
+      "url": "/zh/notebook/price-position-risk-reward-alternatives/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "掌握价格位置标尺读法、落出区间排查纪律、反向对手盘初步画像、同期限含费税年化条件回报折算与五档现实替代比较。"
+      }
     },
     {
       "id": "NB-F06",
@@ -1528,8 +1533,13 @@
       "node": "M",
       "title": "从账户目标与研究到资本取舍",
       "goal": "围绕风险收益守恒与宽漏斗高拒绝率原则，建立覆盖经营风险、保护成本与税费摩擦的账户选股过关门槛及仓位分层规则。",
-      "status": "planned",
-      "url": null
+      "status": "available",
+      "url": "/zh/notebook/account-goals-capital-hurdles/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "建立账户约束决策表、扣除短债基准与保护税费摩擦的净进攻补偿门槛瀑布、决定性未知筛查及短债干粉默认态。"
+      }
     },
     {
       "id": "NB-M03",
@@ -1549,16 +1559,26 @@
       "node": "M",
       "title": "组合再平衡、持续跟踪与复盘",
       "goal": "明确机械再平衡与让拐点赢家奔跑的边界规则，区分价格漂移、基本面升级与逻辑证伪，建立长周期组合复盘闭环。",
-      "status": "planned",
-      "url": null
+      "status": "available",
+      "url": "/zh/notebook/portfolio-rebalancing-tracking-review/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "划清纯价格漂移触发的低摩擦机械再平衡、基本面中枢上移后的赢家奔跑与逻辑证伪后的硬性退出边界，建立事前日志复盘闭环。"
+      }
     },
     {
       "id": "NB-I01",
       "node": "I",
       "title": "Agent 协作分工：机制判断与事实核对",
       "goal": "界定研究者、Agent 与确定性程序在广谱一手研究中的职责边界，建立材料截止日冻结、披露质量标记与非价格隔离工作流。",
-      "status": "planned",
-      "url": null
+      "status": "available",
+      "url": "/zh/notebook/agent-collaboration-judgment-verification/",
+      "reading_profile": {
+        "difficulty": "进阶",
+        "depth": "详解",
+        "note": "厘清研究者、Agent 与确定性程序在广谱一手研究中的职责边界，建立三层结构化底稿、提交日冻结、五档披露质量标记与电话会原话价格隔离流程。"
+      }
     },
     {
       "id": "NB-I02",
@@ -2192,7 +2212,7 @@
         "note": "沿客户任务、全生命周期总成本（TCO）与买方自研反制界定真实定价权，区分短期缺货暴利与跨周期竞争壁垒。"
       }
     },
-    "available_count": 40,
+    "available_count": 44,
     "intro_available_count": 16,
     "navigation": {
       "NB-A01": {
@@ -3363,8 +3383,54 @@
           "number": 30,
           "title": "价格位置、Risk-Reward 与替代比较",
           "note": "把现价放进路径价值区间反读市场预期与对手盘立场，并与现实替代比较 Risk-Reward。",
-          "status": "planned",
-          "url": null
+          "status": "available",
+          "url": "/zh/notebook/price-position-risk-reward-alternatives/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "掌握价格位置标尺读法、落出区间排查纪律、反向对手盘初步画像、同期限含费税年化条件回报折算与五档现实替代比较。"
+          }
+        }
+      },
+      "NB-F05": {
+        "current": {
+          "id": "NB-F05",
+          "number": 30,
+          "title": "价格位置、Risk-Reward 与替代比较",
+          "note": "把现价放进路径价值区间反读市场预期与对手盘立场，并与现实替代比较 Risk-Reward。",
+          "status": "available",
+          "url": "/zh/notebook/price-position-risk-reward-alternatives/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "掌握价格位置标尺读法、落出区间排查纪律、反向对手盘初步画像、同期限含费税年化条件回报折算与五档现实替代比较。"
+          }
+        },
+        "previous": {
+          "id": "NB-F04",
+          "number": 29,
+          "title": "索取权桥接、Minsky 融资姿态与普通股所得",
+          "note": "按全部表内外索取权、双口径 Minsky 姿态与分档融资节点精准桥接到普通股每股所得。",
+          "status": "available",
+          "url": "/zh/notebook/claims-bridge-minsky-posture/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，说明扣 CapEx 后投机或庞氏公司的融资节点与窗口分层约束。"
+          }
+        },
+        "next": {
+          "id": "NB-F06",
+          "number": 31,
+          "title": "对手盘分析、四分法拆解与前向更新",
+          "note": "用双轨复核、对手盘非价格钢人论证、A/B/C/D 四步序贯价差拆解与原件核查检验盲区并前向更新。",
+          "status": "available",
+          "url": "/zh/notebook/counterparty-analysis-firewall/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "建立站在交易对手盘一侧的非价格钢人论证、A/B/C/D 四步序贯价差拆解、原件勘误与前向基本面复盘方法。"
+          }
         }
       },
       "NB-F06": {
@@ -3386,16 +3452,67 @@
           "number": 30,
           "title": "价格位置、Risk-Reward 与替代比较",
           "note": "把现价放进路径价值区间反读市场预期与对手盘立场，并与现实替代比较 Risk-Reward。",
-          "status": "planned",
-          "url": null
+          "status": "available",
+          "url": "/zh/notebook/price-position-risk-reward-alternatives/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "掌握价格位置标尺读法、落出区间排查纪律、反向对手盘初步画像、同期限含费税年化条件回报折算与五档现实替代比较。"
+          }
         },
         "next": {
           "id": "NB-M02",
           "number": 32,
           "title": "从账户目标与研究到资本取舍",
           "note": "用宽漏斗高拒绝率门槛把单票判断放回真实账户：预期补偿必须覆盖保护成本与税费摩擦，否则保留短债干粉。",
-          "status": "planned",
-          "url": null
+          "status": "available",
+          "url": "/zh/notebook/account-goals-capital-hurdles/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "建立账户约束决策表、扣除短债基准与保护税费摩擦的净进攻补偿门槛瀑布、决定性未知筛查及短债干粉默认态。"
+          }
+        }
+      },
+      "NB-M02": {
+        "current": {
+          "id": "NB-M02",
+          "number": 32,
+          "title": "从账户目标与研究到资本取舍",
+          "note": "用宽漏斗高拒绝率门槛把单票判断放回真实账户：预期补偿必须覆盖保护成本与税费摩擦，否则保留短债干粉。",
+          "status": "available",
+          "url": "/zh/notebook/account-goals-capital-hurdles/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "建立账户约束决策表、扣除短债基准与保护税费摩擦的净进攻补偿门槛瀑布、决定性未知筛查及短债干粉默认态。"
+          }
+        },
+        "previous": {
+          "id": "NB-F06",
+          "number": 31,
+          "title": "对手盘分析、四分法拆解与前向更新",
+          "note": "用双轨复核、对手盘非价格钢人论证、A/B/C/D 四步序贯价差拆解与原件核查检验盲区并前向更新。",
+          "status": "available",
+          "url": "/zh/notebook/counterparty-analysis-firewall/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "建立站在交易对手盘一侧的非价格钢人论证、A/B/C/D 四步序贯价差拆解、原件勘误与前向基本面复盘方法。"
+          }
+        },
+        "next": {
+          "id": "NB-M03",
+          "number": 33,
+          "title": "组合共同暴露、共因上限与两层防线",
+          "note": "建立单路径生存底线下的两层组合防线（日常零权利金结构防线＋阶段性合约对冲）与共同暴露上限。",
+          "status": "available",
+          "url": "/zh/notebook/portfolio-two-layer-protection/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "围绕单路径生存底线与风险收益守恒，建立共同暴露上限、生息短债储备与阶段性期权／期货对冲相结合的两层组合防线。"
+          }
         }
       },
       "NB-M03": {
@@ -3417,16 +3534,108 @@
           "number": 32,
           "title": "从账户目标与研究到资本取舍",
           "note": "用宽漏斗高拒绝率门槛把单票判断放回真实账户：预期补偿必须覆盖保护成本与税费摩擦，否则保留短债干粉。",
-          "status": "planned",
-          "url": null
+          "status": "available",
+          "url": "/zh/notebook/account-goals-capital-hurdles/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "建立账户约束决策表、扣除短债基准与保护税费摩擦的净进攻补偿门槛瀑布、决定性未知筛查及短债干粉默认态。"
+          }
         },
         "next": {
           "id": "NB-M05",
           "number": 34,
           "title": "组合再平衡、持续跟踪与复盘",
           "note": "明确机械再平衡与让拐点赢家奔跑的边界判据，建立带事前理由记录的持续复盘闭环。",
-          "status": "planned",
-          "url": null
+          "status": "available",
+          "url": "/zh/notebook/portfolio-rebalancing-tracking-review/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "划清纯价格漂移触发的低摩擦机械再平衡、基本面中枢上移后的赢家奔跑与逻辑证伪后的硬性退出边界，建立事前日志复盘闭环。"
+          }
+        }
+      },
+      "NB-M05": {
+        "current": {
+          "id": "NB-M05",
+          "number": 34,
+          "title": "组合再平衡、持续跟踪与复盘",
+          "note": "明确机械再平衡与让拐点赢家奔跑的边界判据，建立带事前理由记录的持续复盘闭环。",
+          "status": "available",
+          "url": "/zh/notebook/portfolio-rebalancing-tracking-review/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "划清纯价格漂移触发的低摩擦机械再平衡、基本面中枢上移后的赢家奔跑与逻辑证伪后的硬性退出边界，建立事前日志复盘闭环。"
+          }
+        },
+        "previous": {
+          "id": "NB-M03",
+          "number": 33,
+          "title": "组合共同暴露、共因上限与两层防线",
+          "note": "建立单路径生存底线下的两层组合防线（日常零权利金结构防线＋阶段性合约对冲）与共同暴露上限。",
+          "status": "available",
+          "url": "/zh/notebook/portfolio-two-layer-protection/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "围绕单路径生存底线与风险收益守恒，建立共同暴露上限、生息短债储备与阶段性期权／期货对冲相结合的两层组合防线。"
+          }
+        },
+        "next": {
+          "id": "NB-I01",
+          "number": 35,
+          "title": "Agent 协作分工：机制判断与事实核对",
+          "note": "厘清研究者、Agent 与程序在广谱一手研究中的判断与核对分工，守住截止日冻结与原件定位底线。",
+          "status": "available",
+          "url": "/zh/notebook/agent-collaboration-judgment-verification/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "厘清研究者、Agent 与确定性程序在广谱一手研究中的职责边界，建立三层结构化底稿、提交日冻结、五档披露质量标记与电话会原话价格隔离流程。"
+          }
+        }
+      },
+      "NB-I01": {
+        "current": {
+          "id": "NB-I01",
+          "number": 35,
+          "title": "Agent 协作分工：机制判断与事实核对",
+          "note": "厘清研究者、Agent 与程序在广谱一手研究中的判断与核对分工，守住截止日冻结与原件定位底线。",
+          "status": "available",
+          "url": "/zh/notebook/agent-collaboration-judgment-verification/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "厘清研究者、Agent 与确定性程序在广谱一手研究中的职责边界，建立三层结构化底稿、提交日冻结、五档披露质量标记与电话会原话价格隔离流程。"
+          }
+        },
+        "previous": {
+          "id": "NB-M05",
+          "number": 34,
+          "title": "组合再平衡、持续跟踪与复盘",
+          "note": "明确机械再平衡与让拐点赢家奔跑的边界判据，建立带事前理由记录的持续复盘闭环。",
+          "status": "available",
+          "url": "/zh/notebook/portfolio-rebalancing-tracking-review/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "划清纯价格漂移触发的低摩擦机械再平衡、基本面中枢上移后的赢家奔跑与逻辑证伪后的硬性退出边界，建立事前日志复盘闭环。"
+          }
+        },
+        "next": {
+          "id": "NB-I02",
+          "number": 36,
+          "title": "跨公司三表印证与产业链对账",
+          "note": "把多家上下游企业的三张财报连成产业链四层对账网，结合美元规模加权与三环对账识别系统性资金裂痕。",
+          "status": "available",
+          "url": "/zh/notebook/cross-company-three-statements/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "讲解如何把多家上下游企业的利润表、资产负债表与现金流量表连成可客观核验的产业链对账网，并以 AI 资本开支资金链演示跨表风险识别。"
+          }
         }
       },
       "NB-I02": {
@@ -3448,8 +3657,13 @@
           "number": 35,
           "title": "Agent 协作分工：机制判断与事实核对",
           "note": "厘清研究者、Agent 与程序在广谱一手研究中的判断与核对分工，守住截止日冻结与原件定位底线。",
-          "status": "planned",
-          "url": null
+          "status": "available",
+          "url": "/zh/notebook/agent-collaboration-judgment-verification/",
+          "reading_profile": {
+            "difficulty": "进阶",
+            "depth": "详解",
+            "note": "厘清研究者、Agent 与确定性程序在广谱一手研究中的职责边界，建立三层结构化底稿、提交日冻结、五档披露质量标记与电话会原话价格隔离流程。"
+          }
         },
         "next": {
           "id": "NB-J03",
@@ -4230,8 +4444,13 @@
             "number": 30,
             "title": "价格位置、Risk-Reward 与替代比较",
             "note": "把现价放进路径价值区间反读市场预期与对手盘立场，并与现实替代比较 Risk-Reward。",
-            "status": "planned",
-            "url": null
+            "status": "available",
+            "url": "/zh/notebook/price-position-risk-reward-alternatives/",
+            "reading_profile": {
+              "difficulty": "进阶",
+              "depth": "详解",
+              "note": "掌握价格位置标尺读法、落出区间排查纪律、反向对手盘初步画像、同期限含费税年化条件回报折算与五档现实替代比较。"
+            }
           },
           {
             "id": "NB-F06",
@@ -4247,7 +4466,7 @@
             }
           }
         ],
-        "available_count": 5,
+        "available_count": 6,
         "total": 6
       },
       {
@@ -4265,8 +4484,13 @@
             "number": 32,
             "title": "从账户目标与研究到资本取舍",
             "note": "用宽漏斗高拒绝率门槛把单票判断放回真实账户：预期补偿必须覆盖保护成本与税费摩擦，否则保留短债干粉。",
-            "status": "planned",
-            "url": null
+            "status": "available",
+            "url": "/zh/notebook/account-goals-capital-hurdles/",
+            "reading_profile": {
+              "difficulty": "进阶",
+              "depth": "详解",
+              "note": "建立账户约束决策表、扣除短债基准与保护税费摩擦的净进攻补偿门槛瀑布、决定性未知筛查及短债干粉默认态。"
+            }
           },
           {
             "id": "NB-M03",
@@ -4286,11 +4510,16 @@
             "number": 34,
             "title": "组合再平衡、持续跟踪与复盘",
             "note": "明确机械再平衡与让拐点赢家奔跑的边界判据，建立带事前理由记录的持续复盘闭环。",
-            "status": "planned",
-            "url": null
+            "status": "available",
+            "url": "/zh/notebook/portfolio-rebalancing-tracking-review/",
+            "reading_profile": {
+              "difficulty": "进阶",
+              "depth": "详解",
+              "note": "划清纯价格漂移触发的低摩擦机械再平衡、基本面中枢上移后的赢家奔跑与逻辑证伪后的硬性退出边界，建立事前日志复盘闭环。"
+            }
           }
         ],
-        "available_count": 1,
+        "available_count": 3,
         "total": 3
       },
       {
@@ -4308,8 +4537,13 @@
             "number": 35,
             "title": "Agent 协作分工：机制判断与事实核对",
             "note": "厘清研究者、Agent 与程序在广谱一手研究中的判断与核对分工，守住截止日冻结与原件定位底线。",
-            "status": "planned",
-            "url": null
+            "status": "available",
+            "url": "/zh/notebook/agent-collaboration-judgment-verification/",
+            "reading_profile": {
+              "difficulty": "进阶",
+              "depth": "详解",
+              "note": "厘清研究者、Agent 与确定性程序在广谱一手研究中的职责边界，建立三层结构化底稿、提交日冻结、五档披露质量标记与电话会原话价格隔离流程。"
+            }
           },
           {
             "id": "NB-I02",
@@ -4338,7 +4572,7 @@
             }
           }
         ],
-        "available_count": 2,
+        "available_count": 3,
         "total": 3
       },
       {

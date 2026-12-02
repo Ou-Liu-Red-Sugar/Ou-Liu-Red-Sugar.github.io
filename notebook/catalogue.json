@@ -4264,6 +4264,36 @@
       "authors": [
         "Caterpillar Inc."
       ]
+    },
+    {
+      "source_id": "nb-m02-irs-tc409",
+      "title": "IRS Tax Topic No. 409：Capital Gains and Losses",
+      "url": "https://www.irs.gov/taxtopics/tc409",
+      "body": "美国国税局（IRS）关于短期与长期资本利得税率分层、持有满一年门槛及资本亏损年度抵扣限额的公开税则说明。",
+      "version": "2026-12-02 核对 IRS",
+      "authors": [
+        "Internal Revenue Service"
+      ]
+    },
+    {
+      "source_id": "nb-m05-vanguard-rebal",
+      "title": "Vanguard Research：Rational Rebalancing: An Analytical Approach to Multiasset Portfolio Rebalancing Decisions and Insights",
+      "url": "https://corporate.vanguard.com/content/dam/corp/research/pdf/rational_rebalancing_analytical_approach_to_multiasset_portfolio_rebalancing.pdf",
+      "body": "Vanguard 关于多资产组合再平衡的研究论文，论证再平衡的首要职责是控制目标风险漂移而非追逐超额收益，并评估频率、阈值与交易及税费成本的权衡。",
+      "version": "2026-12-02 核对 Vanguard",
+      "authors": [
+        "Vanguard Research"
+      ]
+    },
+    {
+      "source_id": "nb-i01-sec-ixbrl",
+      "title": "SEC：Inline XBRL Structured Data Overview",
+      "url": "https://www.sec.gov/structureddata/inline-xbrl",
+      "body": "美国证券交易委员会（SEC）关于 Inline XBRL 结构化财务申报规范、机读标签与人读原件统一及 EDGAR 检索口径的官方说明。",
+      "version": "2026-12-02 核对 SEC",
+      "authors": [
+        "U.S. Securities and Exchange Commission"
+      ]
     }
   ],
   "paths": []

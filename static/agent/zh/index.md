@@ -1,6 +1,8 @@
 # Agent notebook
 
 - [符号与单位](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [从账户目标与研究到资本取舍](https://ou-liu-red-sugar.github.io/agent/zh/account-goals-capital-hurdles.md)
+- [Agent 协作分工：机制判断与事实核对](https://ou-liu-red-sugar.github.io/agent/zh/agent-collaboration-judgment-verification.md)
 - [业务路径、关键驱动与余量](https://ou-liu-red-sugar.github.io/agent/zh/business-paths-drivers-remainder.md)
 - [业务集合与共享资源](https://ou-liu-red-sugar.github.io/agent/zh/business-portfolios-shared-resources.md)
 - [资本配置、激励与每股结果](https://ou-liu-red-sugar.github.io/agent/zh/capital-allocation-incentives-per-share.md)
@@ -26,7 +28,9 @@
 - [股票多空与市场中性](https://ou-liu-red-sugar.github.io/agent/zh/long-short-market-neutral.md)
 - [亏损、波动与持有能力](https://ou-liu-red-sugar.github.io/agent/zh/loss-volatility-holding-capacity.md)
 - [投资组合：分散、多资产与风险制衡](https://ou-liu-red-sugar.github.io/agent/zh/portfolio-diversification-hedging.md)
+- [组合再平衡、持续跟踪与复盘](https://ou-liu-red-sugar.github.io/agent/zh/portfolio-rebalancing-tracking-review.md)
 - [组合共同暴露、共因上限与两层防线](https://ou-liu-red-sugar.github.io/agent/zh/portfolio-two-layer-protection.md)
+- [价格位置、Risk-Reward 与替代比较](https://ou-liu-red-sugar.github.io/agent/zh/price-position-risk-reward-alternatives.md)
 - [利润、资本开支与现金](https://ou-liu-red-sugar.github.io/agent/zh/profit-capex-cash.md)
 - [报价、订单与实际成交](https://ou-liu-red-sugar.github.io/agent/zh/quotes-orders-execution.md)
 - [收入、回款与营运资本](https://ou-liu-red-sugar.github.io/agent/zh/revenue-collections-working-capital.md)

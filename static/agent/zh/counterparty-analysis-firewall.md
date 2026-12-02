@@ -118,7 +118,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 自己给自己的研究报告挑刺，很容易流于表面自洽：只要模型备忘录里提过一句“已考虑行业周期波动”或“利润率已留保守余地”，内部复核往往就会放行，却漏掉了模型估值与二级市场现价之间高达三四成的巨大裂口。真正能逼出盲区的问题只有一个——**今天在盘面上按现价跟你做反向交易的那批人，手里究竟握着什么证据，或者受制于什么制度约束？**
 
-承接[《事实、判断与“价格不进权重”》](/zh/notebook/facts-judgments-price-firewall/)的证据隔离原则与[《价格位置、Risk-Reward 与替代比较》](/zh/notebook/#topic-F)的反读起点，本篇把投资判断的最后一道复核拆成**对手盘钢人论证**与**独立原件核查**：既强迫自己用最硬的非价格事实替交易对手辩护，又守住不因股价涨跌而暗中迎合市场调权重的底线。
+承接[《事实、判断与“价格不进权重”》](/zh/notebook/facts-judgments-price-firewall/)的证据隔离原则与[《价格位置、Risk-Reward 与替代比较》](/zh/notebook/price-position-risk-reward-alternatives/)的反读起点，本篇把投资判断的最后一道复核拆成**对手盘钢人论证**与**独立原件核查**：既强迫自己用最硬的非价格事实替交易对手辩护，又守住不因股价涨跌而暗中迎合市场调权重的底线。
 
 ## 为什么内部挑刺不够：对手盘钢人论证 {#nb-f06-steelman}
 
@@ -370,6 +370,9 @@ Amazon（AMZN）与 CAT 的实证复核直观体现了原件把关的作用：[^
 ## Related entries
 - [事实、判断与“价格不进权重”](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)
 - [索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)
+- [价格位置、Risk-Reward 与替代比较](https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/)
+- [从账户目标与研究到资本取舍](https://ou-liu-red-sugar.github.io/zh/notebook/account-goals-capital-hurdles/)
+- [组合再平衡、持续跟踪与复盘](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-rebalancing-tracking-review/)
 - [投资组合：分散、多资产与风险制衡](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/)
 - [保证金、对冲与期间现金](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)
 - [资本配置、激励与每股结果](https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/)

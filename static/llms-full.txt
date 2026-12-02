@@ -4,6 +4,341 @@
 
 ---
 
+# 从账户目标与研究到资本取舍
+
+承接多资产组合地基与单票价格位置分析，把账户期限、币种、税务与生存底线放进同一决策表；用宽漏斗高拒绝率瀑布把名义预期回报剥皮至净进攻补偿，锁定能改写仓位的决定性未知，并将“拒绝并持有附息短债干粉”确立为合法且常见的默认结果。
+
+网页 / HTML: [从账户目标与研究到资本取舍](https://ou-liu-red-sugar.github.io/zh/notebook/account-goals-capital-hurdles/)
+
+语言 / Language: zh · 更新 / Revised: 2026-12-02
+
+拿到一份经过对手盘拆解与原件核验的单票研究后，最容易迈错的一步，是把“这只股票低估了 15%”直接等同于“现在就该买进 15% 仓位”。股票的合理价值由企业现金流决定，但一笔钱能不能投进去、该配多深、值不值得卖掉旧持仓去换它，还要过账户自身这把尺子。
+
+承接第一幕[《投资组合：分散、多资产与风险制衡》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/)与第三幕[《价格位置、Risk-Reward 与替代比较》](https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/)，本篇正式从单家公司回到真实账户：先立起约束决策表，再用**宽漏斗高拒绝率**门槛瀑布筛掉赔率偏薄的候选，集中精力补齐决定性未知，并确立持有附息短债等待的默认态。
+
+## 先立账户约束表：期限、币种、税务与底线 {#nb-m02-account-ledger}
+
+同一只经过严密核验的股票，交到两位投资人手里可能得出完全相反的操作结论。研究部门产出的路径区间与条件回报是客观输入，真正把研究转成交易指令的，是账户自身的四项物理约束：[^zh-account-goals-capital-hurdles--sec-alloc]
+
+1. **近期刚性付款与期限**：未来 12–24 个月内确定要用的购房、缴税或经营支出，呼应[《投资期限与现金需要》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/)，必须提前划出股票风险池，防止在周期低谷被迫变现。
+2. **生活用币与资产币种**：资产以美元计价而支出以人民币、欧元或日元结算时，单票回报要叠加跨币种波动与换汇成本。
+3. **账户税务结构**：免税或递延退休账户内部换仓无即期资本利得税，而应税证券账户卖出浮盈持仓会立刻触发联邦与地方税单，显著拉高换股门槛。[^zh-account-goals-capital-hurdles--irs-tc409]
+4. **单路径生存底线**：先反推全部进攻仓位同时撞上承压路径（p10 与余量）时的账户总回撤，确保最坏情形下仍不触及追加保证金、生活断流或心理崩盘。
+
+从单票研究到账户指令：四道账户约束过滤门
+
+客观研究负责给出价值区间与风险边界，账户约束决定资金上限与能否入场
+
+单票研究客观输出
+• 年化条件回报分布
+• p10 与余量下行底线
+• Minsky 双口径姿态
+• 所属赛道共同暴露
+账户四道约束决策表
+① 期限与付款
+刚性现金提前剥离
+② 币种与汇率
+对齐消费计价币种
+③ 税务账户形态
+应税换仓计入利得税
+④ 单路径底线
+锁死低谷最大回撤
+账户资本决策
+• 个人专属过关门槛
+• 单票与赛道上限
+• 入选或留短债干粉
+
+**把账户约束摆在桌面最前面，才能避免盲目照抄公开机构或他人持仓比例而承受超出自身期限的波动。**
+
+## 宽漏斗高拒绝率：从毛回报到净进攻补偿 {#nb-m02-hurdle-waterfall}
+
+遵循风险收益守恒，组合里任何一笔进攻性股票仓位都不能只拿名义预期涨幅去跟 0% 比较，须先严格扣除三道现实成本，再检验剩下的**净进攻补偿**：
+
+$$\text{净进攻补偿} = \mathbb{E}[\text{毛年化回报}] - r_{\text{短债}} - c_{\text{保护}} - c_{\text{税费与换仓}}$$
+
+其中 \(r_{\text{短债}}\) 锚定同币种无风险基准（如 2026-10 末 `DTB3` 票息等价 4.097%），[^zh-account-goals-capital-hurdles--fred-dtb3] \(c_{\text{保护}}\) 计入日常低波动结构储备拖拽或警戒期看跌价差与领口期权的摊销保费预算（呼应 AQR 关于保护成本不可免费取得的实证），[^zh-account-goals-capital-hurdles--aqr-puts] \(c_{\text{税费与换仓}}\) 则涵盖买卖价差、市场冲击、股息预扣以及实现资本利得税。一旦净进攻补偿过薄，哪怕故事再动听也直接放进拒绝名单。
+
+宽漏斗高拒绝率过关门槛瀑布（2 年持有期年化口径）
+
+毛预期年化
++14.5%
+含余量折价买点
+① 扣短债基准
+−4.1%
+DTB3 票息等价
+余 +10.4%
+② 扣保护成本
+−1.4%
+阶段对冲＋缓冲
+余 +9.0%
+③ 扣税费摩擦
+−2.2%
+利得税＋买卖冲击
+余 +6.8%
+净进攻补偿
++6.8%
+✓ 跨过门槛准入
+
+毛预期年化
++8.5%
+温和折价候选
+① 扣短债与保护
+−5.5%
+4.1% + 1.4%
+余 +3.0%
+② 扣常规税费
+−1.5%
+新资金净余 +1.5%
+仍低于门槛
+③ 换仓实现税
+−1.8%
+卖浮盈旧仓触发
+换仓反亏
+换仓净补偿
+−0.3%
+✕ 拒绝留短债／原仓
+
+**点击切换过关与拦截对照。在应税账户里，卖掉浮盈老仓换进新标的时，新标的必须多跨过一道即期兑现的税单门槛。**
+
+严谨核算应税账户时，需要将股票与短债替代同时折成**税后同口径**再相减（例如美债利息需按联邦普通所得税率缴纳，但豁免美国州及地方所得税；持有满一年的股票资本利得适用较低的长期联邦税率［0%、15% 或 20%］，持有未满一年则按普通税率计征［IRS Publication 550 与 Topic 409］。若卖出一只已有大幅未实现浮盈的老仓去换新股，相当于把本可递延多年的税款提前今天交掉，这笔提前流出的本金在未来几年损失的复利同样属于换仓门槛）。[^zh-account-goals-capital-hurdles--irs-pub550]，[^zh-account-goals-capital-hurdles--irs-tc409]
+
+## 锁定决定性未知：研究预算不平均用力 {#nb-m02-decisive-unknowns}
+
+宽漏斗意味着每考察二十家公司，最后真正过关建仓的往往不到两三家。如果对每一家初筛候选都把几百页 10-K、全部次要子分部和十年历史新闻平均读一遍，研究时间很快会被耗干，却仍没摸清真正决定买不买的那一两颗螺丝。
+
+更高效的排兵布阵，是在初读路径价值区间与价格位置后，先标出**决定性未知**（Decisive Unknowns）——也就是“只要答案往相反方向挪一步，就会直接推翻建仓或拒绝结论”的那 1–2 个核心卡点。先把全部调研火力压在决定性未知上，一旦证伪就干脆停止深挖、立刻转下一家，绝不因为已经花了两天功夫而强行买进。
+
+决定性未知筛查：把调研深度压在改写仓位的那一颗卡点上
+
+先查能直接翻转买／不买结论的硬瓶颈，其余次要细节留待入围后再补齐
+
+AMZN · 决定性未知
+1. 5 年服务器折旧爬坡后，
+AWS 利润率能否守住 33%
+2. 扩产期债市融资成本变动
+→ 直接决定能否进核心仓
+CAT · 决定性未知
+1. 发电利润率中枢能否永久
+跃升以对冲传统机械周期
+2. 现价已透支多半上行
+→ 无需深算细枝末节，先等
+CRWV · 决定性未知
+1. 12 个月 75.13 亿到期债与
+15% 债息下融资窗口开合
+2. 现金陷阱契约与 355 亿租约
+→ 一票否决核心仓，防低谷稀释
+
+**先用决定性未知做快速剪枝：像 CoreWeave（CRWV）在扣 CapEx 庞氏姿态下的融资窗口问题，一旦触及生存红线就直接排除出核心重仓。**
+
+像 Amazon（AMZN）、Caterpillar（CAT）与 CoreWeave（CRWV）的对照正说明了不平均用力的价值：面对现价远高于路径中枢的 CAT，或者扣 CapEx 落入庞氏且短期偿债紧绷的 CRWV，研究者先用半天摸清核心卡点就足以做出“等待”或“排除”的资本决定，把最充裕的时间留给真正接近过关门槛的折价候选。[^zh-account-goals-capital-hurdles--amzn-10q-26q3]，[^zh-account-goals-capital-hurdles--cat-10q-26q3]，[^zh-account-goals-capital-hurdles--crwv-10q-26q2]
+
+## 仓位分层与持有短债干粉的默认态 {#nb-m02-dry-powder-default}
+
+许多公募或相对收益经理之所以在估值高位依然满仓硬扛，是因为基金契约强迫他们贴近指数基准，手里留三成现金就会被质疑“收管理费却不干活”。独立个人或灵活资金最大的制度优势，恰恰在于可以把**“拒绝交易、持有附息短期国债”设为合法且高频的默认结果**。
+
+把账户资本按赔率厚度、下行底线与资产负债表稳健度划进四个清晰层级，既能像 Stanley Druckenmiller 强调的那样把重仓留给赔率极度倾斜的少数拐点，又能避免为了凑满仓位把平庸标的塞进组合：[^zh-account-goals-capital-hurdles--druck-wizards]
+
+账户四档仓位分层与默认附息短债底座
+
+多数候选项落在拒绝清单，待命资金停在 1–3 个月国库券赚取正票息等待好球
+
+① 核心进攻仓
+• 净补偿远超门槛
+• 资产负债表稳健
+• 通过对手盘核查
+受单票与共因上限约束
+② 观察试探仓
+• 赔率已进入过关边沿
+• 关键卡点待季报兑现
+• 保持跟踪触觉
+轻仓占位，不冒充重仓
+③ 极端偏斜对冲仓
+• 常规路径赔率不足
+• 特定余量下具高赔付
+• 仅作特定尾部平衡
+严格控占比，防常规失血
+④ 默认短债干粉
+• 1–3M 国库券 ／ BIL
+• 稳拿 ~4.1% 票息
+• 承接全部未过关资金
+默认合法态 · 逆势弹药
+
+**没有达到净进攻补偿门槛的资金自然停在 1–3 个月短债（如 SPDR Bloomberg 1–3 Month T-Bill ETF，BIL）中，既不闲置也不降格以求。**
+
+把短债干粉设为默认底座以后，账户的容错率与从容度截然不同：当市场狂热把绝大多数标的推到门槛上方时，现金比例自然抬高，既省下保费又锁定正票息；当恐慌把基本面稳健的龙头砸回折价区时，手头现成的短债立刻变身无杠杆逆势弹药。[^zh-account-goals-capital-hurdles--bil]
+
+不过，哪怕每一只入选核心仓的个股单独看都跨过了门槛，如果三四只股票恰好绑在同一条半导体或算力资本开支周期上，整个账户依然会暴露在单一共因回撤之下。下一篇[《组合共同暴露、共因上限与两层防线》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)接着解决跨标的共同暴露上限，以及何时从日常零保费防线切换至阶段性衍生品保护。
+
+[^zh-account-goals-capital-hurdles--sec-alloc]: U.S. Securities and Exchange Commission（Investor.gov），[Beginners' Guide to Asset Allocation, Diversification, and Rebalancing](https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset-allocation-diversification-rebalancing)，关于投资期限、风险承受力与资产配置约束的基础说明。
+[^zh-account-goals-capital-hurdles--irs-tc409]: Internal Revenue Service，[Tax Topic No. 409: Capital Gains and Losses](https://www.irs.gov/taxtopics/tc409)，2026-12-02 查阅，短期与长期资本利得税率分层规则。
+[^zh-account-goals-capital-hurdles--fred-dtb3]: Federal Reserve Bank of St. Louis FRED，[3-Month Treasury Bill Secondary Market Rate（DTB3）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2007-01-01&coed=2026-10-31)，2026-10-29 观测值 4.00%（票息等价折算 4.097%），及同期 DGS10（4.98%）与 DBAA（6.47%）。
+[^zh-account-goals-capital-hurdles--aqr-puts]: Roni Israelov（AQR Capital Management），[Pathetic Protection: The Elusive Benefits of Protective Puts](https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts)，2018，关于组合下行保护显性成本的长期实证。
+[^zh-account-goals-capital-hurdles--irs-pub550]: Internal Revenue Service，[Publication 550: Investment Income and Expenses](https://www.irs.gov/publications/p550)，美债利息联邦／州税区别与证券投资资本利得计税规则。
+[^zh-account-goals-capital-hurdles--amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交，AWS 分部利润率与资本开支承诺。
+[^zh-account-goals-capital-hurdles--cat-10q-26q3]: Caterpillar Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交，发电与工程机械板块分化及合同负债。
+[^zh-account-goals-capital-hurdles--crwv-10q-26q2]: CoreWeave, Inc.，[2026 年第二季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm)，2026-08-12 提交，一年内到期债务 75.13 亿美元及未起租租约 355 亿美元。
+[^zh-account-goals-capital-hurdles--druck-wizards]: Jack D. Schwager，[《The New Market Wizards》— Stanley Druckenmiller 访谈（1992）](https://chian.io/projects/stanley-druckenmiller/sources/new-market-wizards-1992)，关于高选择度与把重仓留给极少数非对称赔率机会的讨论。
+[^zh-account-goals-capital-hurdles--bil]: State Street Global Advisors，[SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）摘要招募说明书](https://www.sec.gov/Archives/edgar/data/1064642/000119312525256752/d50862d497k.htm)，2025-10-31。
+
+
+---
+
+# Agent 协作分工：机制判断与事实核对
+
+界定研究者、Agent 与确定性程序在广谱一手基本面研究中的职责边界：拆开原始摘录、程序验算与主观判断三层底稿，建立按 SEC 提交日截断的防穿越机制、五档披露读数质量标记、电话会原话时态核验与价格污染清理门，衔接跨公司三表对账。
+
+网页 / HTML: [Agent 协作分工：机制判断与事实核对](https://ou-liu-red-sugar.github.io/zh/notebook/agent-collaboration-judgment-verification/)
+
+语言 / Language: zh · 更新 / Revised: 2026-12-02
+
+沿着前四幕建立的方法，评估一家大型公司往往要同时翻阅它和上下游七八家企业的年报、季报、重大事项公告与电话会记录。单靠个人肉眼精读，很容易因为精力耗尽只盯住熟悉的两三家公司；可一旦把研究交给自动化工具，又常滑向两种极端——要么把商业壁垒压缩成死板的量化打分公式，要么直接扔一句“帮我写一份深度投研报告”给 Agent，换回一篇行文流畅、却暗藏编造附注与算术硬伤的二手拼贴稿。
+
+承接[《事实、判断与“价格不进权重”》](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)的证据分层、[《盈利质量与可比口径》](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)的财报清洗，以及[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)的复核框架，本篇作为第五幕的起点，明确界定**研究者、Agent 与确定性程序**在广谱一手研究里的职责边界。
+
+## 研究者、Agent 与确定性程序的三方分工 {#nb-i01-triad-boundary}
+
+在基本面研究里，把人类、Agent 与确定性代码混成一团使用，往往会把三者各自的短板叠加在一起：语言模型擅长跨文档阅读与抽取结构，却容易在多步加减乘除与长串附注页码上出现幻觉；程序代码算得零误差且严守时间截断，却读不懂新合同条款里的议价权转移；研究者善于洞察商业机制与取舍赔率，覆盖宽度却远不及工具。
+
+让三方各守一摊、互不越界，广谱研究才能同时兼顾覆盖面与可核查精度：
+
+广谱一手研究的三方协作契约：机制判断、广谱检索与确定性验算
+
+每类工作交给最不容易出错的执行者，不把商业推理交给公式，也不把算账交给语言模型
+
+研究者 · 机制与决策
+• 提出决定性商业卡点问题
+• 界定路径分叉与竞争壁垒
+• 凭非价格事实定权重与余量
+• 拍板账户门槛与仓位取舍
+严禁外包给因子打分表
+Agent · 广谱一手检索
+• 批量扫描多公司 SEC 原件
+• 抽取表外租约、担保与口径差
+• 定位电话会原话与发言时态
+• 依据原件起草对手盘钢人稿
+严禁凭记忆裸算财务比率
+确定性程序 · 算术与时间门
+• 按提交日硬过滤防后见穿越
+• 解析 Inline XBRL 科目与单位
+• 复算三表恒等式与 Minsky 覆盖
+• 核对 ∑w_i + r = 1 与瀑布闭合
+同输入必得完全相同复算值
+
+**把“找原件”“做算术”“下判断”拆给三类执行者后，研究扩展到数十家上下游公司时依然能逐笔回溯。**
+
+按这张契约运转，Agent 承担的是把十份 10-K 与电话会摊平到研究者案头的“广谱调研员”，确定性脚本充当冷酷无情的“复算会计”，而关于一门生意护城河深浅、产能消化节奏和该不该扣动交易扳机的最终主权，始终掌握在研究者手里。
+
+## 结构化三层底稿与裸写研报实证对照 {#nb-i01-layered-dossier}
+
+传统单文件研究报告把原始数据、计算过程和投资观点揉在同一段散文里。一旦让 Agent 照这种格式“一键生成”复杂公司分析，哪怕文中混进了一个错误的附注数字或一处过时的会计口径，流畅的修辞也会把它严密包住，肉眼通读极难察觉。
+
+真正防错的做法，是把单家公司的研究底稿物理拆成**三层独立文件**：第一层为**一手原件摘录层**，每条数据强制绑定 SEC EDGAR 申报文件、具体附注编号、会计期间与原文定位，严禁二手媒体或券商转述混入；第二层为**确定性程序验算层**，依据统一会计词典自动重算资产负债表平衡、自由现金流调节、索取权桥接与路径加权期望，任何恒等式偏差直接报错停机；第三层为**机制判断留档层**，专供研究者记录路径推演、权重分配依据与双向证伪指标。[^zh-agent-collaboration-judgment-verification--sec-ixbrl]
+
+复杂财报协作实证：直接让 Agent 写综合研报 vs. 三层结构化底稿
+
+单一指令裸写研报
+事实、心算比率、观点
+混在同一篇流畅散文里
+读着顺畅 · 极难验错
+UNH 复杂附注失真：二手摘要拼凑，容易张冠李戴乃至编造无法定位的附注出处
+缺少行号与申报表项绑定，审稿时难辨真假
+CAT 分部与时态误读：把铁路内部分部重划写成“资产剥离”，夸大估值偏差
+反方论述为了凑圆价差顺手模糊时态
+NVDA 科目漏算：漏读 341.43 亿流动有价债，将净现金龙头误判为净负债
+缺少资产负债表前四行交叉恒等式校核
+
+第一层：一手原件底稿
+• 绑定 10-K / 10-Q / 8-K
+• 注明表名、附注与期间
+• 查无原件定位一律退回
+拦下 UNH 幻觉与 CAT 误读
+第二层：程序验算底稿
+• 自动复算三表恒等式
+• 校验广义现金与全口径债
+• 验算 ∑w_i + r = 1 闭合
+补回 NVDA 341.4 亿短投
+第三层：机制判断底稿
+• 因果路径与瓶颈权重
+• 带截止日双向证伪线
+• 事前冻结供 1–3 年复盘
+错因可精确落到具体哪一层
+
+**点击切换两种协作流程。UnitedHealth Group（UNH）、Caterpillar（CAT）与 NVIDIA（NVDA）的实证纠错均源于把原件定位与程序复算从散文中独立拆出。**
+
+这三层分开以后，审核效率反而成倍提高：研究者不再需要逐字怀疑一篇两万字长文里的每个百分比，只需抽检第一层的原件链接与第二层的恒等式报警，就能把主要精力收回第三层的商业机制推演上。[^zh-agent-collaboration-judgment-verification--unh-q3]，[^zh-agent-collaboration-judgment-verification--cat-q3]，[^zh-agent-collaboration-judgment-verification--nvda-q2]
+
+## 截止日冻结与五档披露质量标记 {#nb-i01-cutoff-quality}
+
+在跨公司或多时点研究里，两类技术隐患最容易在无声中破坏可信度：**后见信息穿越**与**口径颗粒度混为一谈**。
+
+先说时间边界。每一份 SEC 申报与业绩电话会都有两个截然不同的日期——**会计期末**（`period_end`，例如 `2026-09-30`）与**公开提交日**（`filing_date`，例如 Amazon（AMZN）三季报为 `2026-10-30`，CAT 为 `2026-11-04`）。依据 SEC Regulation FD 的对称公开原则，确定性程序必须按 `filing_date <= 研究截止日` 设立硬性过滤门：在 10 月中旬做截面研究时，即便三季度早已在 9 月 30 日结束，系统也绝不能把 11 月初才提交的季报读入底稿。[^zh-agent-collaboration-judgment-verification--sec-regfd]，[^zh-agent-collaboration-judgment-verification--finra-earnings]
+
+再说披露质量。现实财报从来不是整齐划一的数据库，各家公司在客户集中度、债务到期拆分或细分毛利上的披露深度千差万别。让 Agent 和脚本在入库时给每一条数值显式贴上**五档质量标记**，就能防止模糊代理伪装成精确事实：
+
+披露读数五档质量标记谱系：从直接申报到“未知不补零”
+
+程序与 Agent 入库时必须显式标注数据成色，禁止静默用零或粗糙代理冒充一手直出
+
+① 直接申报（Reported）
+主表或附注原文直出，绑定提交日与表项名称 → 直接进入恒等式复算
+② 口径代理（Proxy）
+显式写明替代公式与偏差方向（例：CRWV 主表短债 61.8 亿 vs 附注全口径 75.13 亿）
+③ 年度／滚动折算（TTM）
+跨季报年报拼接必标频率，防旧年报口径覆盖新季报（例：CRWV 67% vs 36%）
+④ 重分类断点（Break）
+分部或口径变更处强制切断前后同比（例：CAT 铁路业务从 P&E 调入 RI）
+⑤ 未单列披露（Unknown）
+严守“未知绝不按 0 填补”，如实记录披露盲区并输出行业覆盖率
+
+**把五档质量标签固化在数据表字段里，后续做跨公司汇总与异常预警时，就能一眼看清缺口究竟来自真风险还是统计盲区。**
+
+其中最容易被忽视的是第二档与第五档的交叉隐患（以 CoreWeave（CRWV）为例：若自动化脚本只读取主表 XBRL 简项标签，会抓到 61.8 亿美元的一年内到期债务代理值，漏掉债务附注 Note 10 中追索与非追索合并后的 75.13 亿美元全口径；而一旦在程序里强制标注“主表代理，待附注核实”，研究者在触碰偿债红线前就会立刻翻开附注补齐 13.33 亿美元差额。同样地，某家供应商未披露客户预付款时保留“未单列”标记，才能避免跨公司汇总把缺数当成零预收）。[^zh-agent-collaboration-judgment-verification--crwv-q2]，[^zh-agent-collaboration-judgment-verification--crwv-10k]
+
+## 电话会原话定位与价格隔离核查 {#nb-i01-transcript-firewall}
+
+除正式财务报表外，业绩电话会问答是捕捉产能交期、涨价阻力与客户心态变化的重要窗口。可管理层在口头表达里常常夹杂修饰与远期愿景，Agent 摘要一不小心就会把“我们正在筹划 2027 年爬坡的新产线”浓缩成“新增产能已开始贡献营收”。
+
+让电话会材料安全进入研究流程，需要过两道闸门：第一道是**原话与时态核验**——每条电话会摘录必须保留逐字原话、发言人职位、明确的时态标签（区分`已确认交付`、`在建爬坡`与`远期意向`），并标明它能否在 10-Q 预付款、资本开支或采购承诺里找到报表印证（例如核查 CAT 1.5 GW 发动机扩产计划尚处起步爬坡阶段，并未在当季完成交付）；第二道是**价格污染隔离检查**——在把 Agent 整理的简报与反方钢人初稿交给研究者定权重之前，程序与人工先扫除所有混入正文的卖方目标价、估值倍数变化、资金流猜测及近期股价涨跌幅表述，只留纯非价格一手事实。
+
+电话会原话核验与入权前价格隔离清洗门
+
+先锁死原话时态与报表勾稽，再剔除价格信号污染，才能把干净材料交给权重与跨表环节
+
+原始口头与公开文本
+• Reg FD 业绩电话会
+• 投资者日与 8-K 简报
+• 上下游同行口径对比
+闸门一：原话与时态
+1. 逐字原话＋发言人职位
+2. 区分已交付／在建／意向
+3. 核对 10-Q 预收或采购
+防远期规划混成即期业绩
+闸门二：价格清理
+✕ 剥离卖方目标价
+✕ 剥离近期涨跌叙事
+✕ 剥离倍数扩张点评
+守住非价格权重红线
+洁净事实包
+入路径权重
+入反方钢人
+入跨表对账
+
+**先验原话时态、再清价格污染，能保证交给研究者和反方钢人论证的每一条线索都既真实可溯，又不夹带盘面情绪。**
+
+至此，单家公司从 SEC 原件抽取、程序复算、质量标定到电话会清洗的人机协作规矩全部立稳。下一篇[《跨公司三表印证与产业链对账》](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/)将把这套分工一次性扩展到整条上下游产业链，用几十份财报织成客观的跨公司对账网，最后在[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)完成全书收束。
+
+[^zh-agent-collaboration-judgment-verification--sec-ixbrl]: U.S. Securities and Exchange Commission，[Inline XBRL Structured Data Overview](https://www.sec.gov/structureddata/inline-xbrl)，2026-12-02 查阅，关于机读 XBRL 标签与人读财务报表统一披露及 EDGAR 数据核对的官方规范。
+[^zh-agent-collaboration-judgment-verification--unh-q3]: UnitedHealth Group Incorporated，[Q3 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm)，2026-11-03 提交，复杂医疗保险分部消抵与准备金附注结构。
+[^zh-agent-collaboration-judgment-verification--cat-q3]: Caterpillar Inc.，[Q3 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)（2026-11-04，Note 16 分部重分类与 1.5 GW 产能计划）及 [Q2 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000046/cat-20260630.htm)。
+[^zh-agent-collaboration-judgment-verification--nvda-q2]: NVIDIA Corporation，[Q2 FY2027 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm)，2026-08-26 提交，资产负债表现金及等价物（224.43 亿美元）与流动有价债务证券（341.43 亿美元）。
+[^zh-agent-collaboration-judgment-verification--sec-regfd]: U.S. Securities and Exchange Commission，[Final Rule Release No. 33-7881：Selective Disclosure and Insider Trading（Regulation FD）](https://www.sec.gov/rules/final/33-7881.htm)，2000-08-15 发布。
+[^zh-agent-collaboration-judgment-verification--finra-earnings]: FINRA，[What Is Earnings Season?](https://syndication.finra.org/content/what-earnings-season)，2026-09-23 查阅，关于季度财报公布日与市场重估时序的说明。
+[^zh-agent-collaboration-judgment-verification--crwv-q2]: CoreWeave, Inc.，[Q2 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm)，2026-08-12 提交，Note 2（Q2 单季客户集中度 36%）与 Note 10（合并追索与非追索一年内到期债务 75.13 亿美元）。
+[^zh-agent-collaboration-judgment-verification--crwv-10k]: CoreWeave, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm)，2026-03-02 提交，2025 年度客户集中度 67.0%，与季报口径对照。
+
+
+---
+
 # 业务路径、关键驱动与余量
 
 告别好、中、差对称情景抽屉，从在手合同、产能交期与管理层兑现记录出发，顺着具体商业瓶颈展开未来 1–3 年演化路径与显式余量；区分敏感驱动的点估计与偏斜分布均值，防范将纯下行余量归一化抹平，并建立同周期企业的共享情景条件权重与市场共识覆盖检验。
@@ -400,7 +735,7 @@ CRWV 融资窗口三态传导图：开（P1/P4）走 DDTL 与高收益债再融�
 
 回购价格与管理层激励结构，直接决定净股数路径最终增厚还是摊薄留存股东价值，这正是[《资本配置、激励与每股结果》](https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/)与管理层利益一致性核查的落脚点。[^zh-claims-bridge-minsky-posture--cat-def14a-26]，[^zh-claims-bridge-minsky-posture--cat-10q-26q3] 当高管考核只锚定营业利润、ROIC 与相对 TSR 而不设回购价位上限时，高位回购仍会消耗现金；而零回购叠加固定美元包股权激励，在股价低迷期则会反向放大未来授予股数。[^zh-claims-bridge-minsky-posture--amzn-10q-26q3]，[^zh-claims-bridge-minsky-posture--amzn-def14a-26]
 
-把索取权桥接、双口径 Minsky 姿态与净股数路径全部锁定后，我们才拿到真正站得住脚的“我方每股价值”。接下来把当前市价放回这套价值区间，一旦两者拉出明显缺口，就要进入[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)，请出站在对面交易的对手盘来检验我们的盲区。
+把索取权桥接、双口径 Minsky 姿态与净股数路径全部锁定后，我们才拿到真正站得住脚的“我方每股价值”。接下来进入[《价格位置、Risk-Reward 与替代比较》](https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/)把当前市价放回这套价值区间做现实替代对照，一旦两者拉出明显缺口，再进入[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)请出站在对面交易的对手盘检验盲区。
 
 [^zh-claims-bridge-minsky-posture--minsky-1992]: Hyman P. Minsky，[The Financial Instability Hypothesis（Working Paper No. 74）](https://www.levyinstitute.org/pubs/wp74.pdf)，Jerome Levy Economics Institute，1992 年 5 月。
 [^zh-claims-bridge-minsky-posture--amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），债务面值、融资租赁、未起租租约、设备采购义务、对外投资及未归属 RSU 明细。
@@ -774,7 +1109,7 @@ COST 走了另一条路。它主动把商品加价压到极薄，采购与门店
 
 自己给自己的研究报告挑刺，很容易流于表面自洽：只要模型备忘录里提过一句“已考虑行业周期波动”或“利润率已留保守余地”，内部复核往往就会放行，却漏掉了模型估值与二级市场现价之间高达三四成的巨大裂口。真正能逼出盲区的问题只有一个——**今天在盘面上按现价跟你做反向交易的那批人，手里究竟握着什么证据，或者受制于什么制度约束？**
 
-承接[《事实、判断与“价格不进权重”》](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)的证据隔离原则与[《价格位置、Risk-Reward 与替代比较》](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-F)的反读起点，本篇把投资判断的最后一道复核拆成**对手盘钢人论证**与**独立原件核查**：既强迫自己用最硬的非价格事实替交易对手辩护，又守住不因股价涨跌而暗中迎合市场调权重的底线。
+承接[《事实、判断与“价格不进权重”》](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)的证据隔离原则与[《价格位置、Risk-Reward 与替代比较》](https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/)的反读起点，本篇把投资判断的最后一道复核拆成**对手盘钢人论证**与**独立原件核查**：既强迫自己用最硬的非价格事实替交易对手辩护，又守住不因股价涨跌而暗中迎合市场调权重的底线。
 
 ## 为什么内部挑刺不够：对手盘钢人论证 {#nb-f06-steelman}
 
@@ -971,7 +1306,7 @@ CDS 赔付之所以严格依赖标准合同，是因为历史上曾出现过围�
 
 只盯住一家公司的财报做研究，容易被管理层的口径选择牵着走；可一旦把上下游二三十家企业和宏观信用数据同时摊开，零散的行业新闻与财务比率又很容易乱成一团麻。真正能够让多公司研究立得住的抓手，依然是复式记账背后的朴素公理：**甲公司的资本开支，必然对应乙公司的营业收入或合同负债；下游买方的资金缺口，迟早会在债券净发行、表外租约或上游厂商担保里现出原形。**
 
-承接[《上下游分工与利润分配》](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)与[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)，本篇介绍如何借 Agent 搭建**跨公司三表对账网**，把散落在上下游几十份财报里的利润、存量承诺与现金流连成可核验的产业链账本，为[《组合共同暴露、共因上限与两层防线》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)提供客观预警信号。
+承接[《上下游分工与利润分配》](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)、[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)与上一篇[《Agent 协作分工：机制判断与事实核对》](https://ou-liu-red-sugar.github.io/zh/notebook/agent-collaboration-judgment-verification/)，本篇介绍如何借 Agent 搭建**跨公司三表对账网**，把散落在上下游几十份财报里的利润、存量承诺与现金流连成可核验的产业链账本，为[《组合共同暴露、共因上限与两层防线》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)提供客观预警信号。
 
 ## 从单家财报到跨公司四层对账网 {#nb-i02-four-statements}
 
@@ -2881,7 +3216,7 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 
 **示意图，不对应某家公司的实际股价。公告以后的价格还会受到同期其他消息的影响。**
 
-把合同条款与二级市场定价合在一起看，还会碰上第二条硬约束——**风险收益守恒**。风险不会凭空消失，它只会在交易对手之间转移，或在不同代价形态之间切换：设备商拿到客户预付定金压低了垫资风险，电厂买方就要承担资金提前锁定与需求落空的风险；投资人想用空头或虚值看跌期权截断股市大跌，平时就得付出融资利差、上行封顶或持续的权利金损耗。既然公开共识已经按常态风险给出了常态回报，主动选股就没有必要到处出手，更适合走**宽漏斗、高拒绝率**的路子：借广谱研究淘汰掉绝大多数赔率平庸或已被充分计价的标的，只在基本面出现非共识拐点、且潜在回报足以同时覆盖经营风险、保护成本与交易税费摩擦时才下重注（关于组合层资本过关门槛与取舍见第四幕[组合资本配置](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-M)；不同回报口径的计算规则见[^zh-investment-returns--returns]）。
+把合同条款与二级市场定价合在一起看，还会碰上第二条硬约束——**风险收益守恒**。风险不会凭空消失，它只会在交易对手之间转移，或在不同代价形态之间切换：设备商拿到客户预付定金压低了垫资风险，电厂买方就要承担资金提前锁定与需求落空的风险；投资人想用空头或虚值看跌期权截断股市大跌，平时就得付出融资利差、上行封顶或持续的权利金损耗。既然公开共识已经按常态风险给出了常态回报，主动选股就没有必要到处出手，更适合走**宽漏斗、高拒绝率**的路子：借广谱研究淘汰掉绝大多数赔率平庸或已被充分计价的标的，只在基本面出现非共识拐点、且潜在回报足以同时覆盖经营风险、保护成本与交易税费摩擦时才下重注（关于组合层资本过关门槛与取舍见第四幕[《从账户目标与研究到资本取舍》](https://ou-liu-red-sugar.github.io/zh/notebook/account-goals-capital-hurdles/)；不同回报口径的计算规则见[^zh-investment-returns--returns]）。
 
 同样受制于风险收益守恒，账户防守不能靠全年滚动买入虚值看跌期权硬扛——常态市场里的波动率溢价会持续侵蚀复利。更克制的做法是把保护拆成两道防线：平时依靠不付持续权利金的仓位上限、SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等计息短债储备与稳健资产负债表抗震；等到上下游账目浮现裂痕且预期高度拥挤时，再按隐含波动率（IV）高低阶段性启用期权组合或期货空头，风险释放后及时撤防（两层防线的分工见下图，具体工具取舍见第四幕[《组合共同暴露、共因上限与两层防线》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)、按需专题[《信用与尾部风险对冲》](https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/)、[《保证金、对冲与期间现金》](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)及[期权策略专题](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-G)）。[^zh-investment-returns--bil]，[^zh-investment-returns--aqr-puts]，[^zh-investment-returns--universa-2020]
 
@@ -3660,6 +3995,155 @@ Yahoo Finance 调整后收盘价（含分红）· 共同标尺 −40% 至 +25%
 
 ---
 
+# 组合再平衡、持续跟踪与复盘
+
+在真实持仓波动中划清机械再平衡、让拐点赢家奔跑（Let Winner Run）与硬性退出三条边界：区分纯价格漂移、非价格基本面路径升级与逻辑证伪，按低摩擦税费顺序执行再平衡，并以事前调仓日志分离决策过程质量与短期市场噪音。
+
+网页 / HTML: [组合再平衡、持续跟踪与复盘](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-rebalancing-tracking-review/)
+
+语言 / Language: zh · 更新 / Revised: 2026-12-02
+
+建好组合只是起点。真正拉开长期复利差距的时刻，往往出现在某只重仓股半年翻倍、仓位冲破上限，或者连续两季财报不及预期、浮亏逼近三成之后。民间投资里流传最广的两句口诀——“涨了一倍先卖一半落袋为安”与“跌了 20% 越跌越买摊低成本”——恰好把三种性质完全不同的经济变化混为一谈。
+
+承接[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)的双向观察路标与上一篇[《组合共同暴露、共因上限与两层防线》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)的仓位上限规则，本篇为第四幕收官：先拆清调仓三叉决策树，再划定**机械再平衡**、**让拐点赢家奔跑**与**硬性退出**的明确边界，并建立把过程质量同短期噪音拆开的长期复盘闭环。
+
+## 价格漂移、路径升级与证伪：三叉决策树 {#nb-m05-three-way-fork}
+
+股价本身只是一面不断晃动的报价牌，单凭“涨了 60%”或“跌了 25%”根本无法决定该加仓还是减仓。每当单票或同周期赛道权重偏离预设边界，或者财报季触发剧烈重估时，首要动作是回到冻结后的非价格事实与事前写死的双向观察指标，把眼前的变化分进三条互不混淆的岔路：
+
+持仓变动三叉决策树：先查非价格事实，再定调仓动作
+
+同样是权重超限或剧烈波动，纯价格漂移、基本面升级与逻辑证伪对应截然不同的处理
+
+权重偏离或剧烈波动
+先对照非价格事实
+与事前双向观察线
+① 纯价格漂移（路径与中枢未变）
+仅估值扩张推高占比，条件回报压薄
+② 基本面路径升级（中枢实质抬升）
+新事实抬高估值区间，赔率仍厚且未破上限
+③ 逻辑证伪（击穿路标或融资断裂）
+利润率塌方或 Minsky 姿态失血恶化
+机械再平衡
+优先现金流冲淡／控税减回上限
+让拐点赢家奔跑
+上移估值锚 · 必要时配阶段保护
+硬性减仓或清仓
+斩断回本锚定 · 回收现金
+
+**把“涨多了”拆分成估值透支还是盈利中枢升级，把“跌多了”拆分成情绪错杀还是逻辑证伪，调仓才不会沦为条件反射。**
+
+拆开这三条分支之后，很多困扰持仓者的两难就解开了：机械再平衡只管“经营没变、比例飘了”，让赢家奔跑只留给“非价格事实改写了估值天花板”，而硬性退出则兜住“原来那套商业剧本已经失效”的下行底线。
+
+## 机械再平衡的边界与低摩擦执行次序 {#nb-m05-mechanical-rebalance}
+
+关于再平衡最常见的误解，是以为频繁“高抛低吸”能稳赚一笔额外超额收益。Vanguard 针对多资产组合的长期实证早已给出了冷静结论：再平衡的核心职责是**把组合风险拉回预设目标，防止资产漂移让账户暗中变成高波动单边押注**，而非刻意追逐收益增强。[^zh-portfolio-rebalancing-tracking-review--vanguard-rebal]
+
+当业务演化路径与共同暴露上限都未发生变化，仅仅因为行情起伏导致某类资产或某只个股权重越过偏离阈值（常见实操为相对目标权重偏离 ±5 个百分点，或触及单一产业链共同暴露硬红线）时，就该启动机械再平衡。[^zh-portfolio-rebalancing-tracking-review--sec-alloc] 执行时切忌不看税费一刀切卖出，应严守从零摩擦到低摩擦的三阶顺序：
+
+机械再平衡的三阶低摩擦执行梯队
+
+先用新增现金流与股息自然冲淡偏离，确需卖出时再严控税负与冲击成本
+
+第一优先：现金流冲淡
+• 新增薪资／存入资金
+• 持仓股息与到期短债回款
+• 定向补入低配资产或短债
+零卖出税负 · 零双边滑点
+第二优先：免税账户先调
+• 在 IRA／401(k) 等税优账户
+内卖出超配资产调回目标
+• 从整体家庭资产表看权重
+跨账户协同 · 延迟税单兑现
+第三顺位：应税阈值卖出
+• 触及 ±5% 阈值或集中红线
+• 优先挑满一年长期税率批次
+• 结合亏损仓冲抵应税利得
+仅当风险超界时才付税卖出
+
+**按三阶梯队执行，既守住了目标风险敞口与共同暴露红线，又不至于为了微小的权重抖动反复向税务局和做市商交“过路费”。**
+
+在检视频率上，高频盯盘调仓往往得不偿失（Vanguard 研究测算显示，月度、季度与年度再平衡在风险调整后表现上差异甚微，但月度无阈值调仓会制造数倍于年度加 5% 阈值方案的换手笔数与税负摩擦；在应税账户里，参考 IRS Topic 409 与 Publication 550，将调仓节奏锚定在半年度／年度例检或偏离超 5 个百分点触发，并优先动用持有超一年的低税率批次，能大幅减少复利漏损）。[^zh-portfolio-rebalancing-tracking-review--vanguard-rebal]，[^zh-portfolio-rebalancing-tracking-review--irs-tc409]，[^zh-portfolio-rebalancing-tracking-review--irs-pub550]
+
+## 让拐点赢家奔跑与硬性退出红线 {#nb-m05-let-winners-run}
+
+机械再平衡一旦被生搬硬套到少数真正迎来商业拐点的成长龙头上，就会犯下投资者最痛惜的错误——**在企业基本面加速改善的中途，仅因股价翻倍就一刀刀把最好的筹码卖光**。反过来，若对所有大涨持仓都喊着“长期持有”，又会在周期股泡沫顶部坐完过山车。
+
+区分“估值透支该减仓”与**“让拐点赢家奔跑（Let Winner Run）”**，只需要逐项核对三条硬判据：第一，推动上涨的究竟是倍数膨胀，还是新增订单预收、产能良率或市场份额等**非价格事实**把路径价值中枢实质抬上了新台阶；第二，用现价对照上移后的新价值区间，扣完 `DTB3` 短债基准与保护成本后，是否依然留出充足净进攻补偿；第三，该持仓加同周期关联标的仍未突破账户单路径生存红线。
+
+两类大涨重仓股分化与逻辑证伪后的硬性退出纪律
+
+甲股：纯估值扩张（如 CAT $623.94）
+• 非价格路径中枢仍锚定 ~$340，涨幅由倍数推动
+• 未来 2 年条件回报远低于 DTB3 4.10% 基准
+• 买方对手盘拥挤于单一电力主题与无价限回购
+动作：触发再平衡减仓，收回现金转短债等待
+乙股：基本面路径升级（拐点赢家）
+• 新签长协、预收款与产能拐点实质抬升估值中枢
+• 现价相对新中枢仍留出厚实净进攻补偿与凸性
+• 单票与同周期总敞口仍严守账户单路径生存上限
+动作：保留赢家 · 上移估值锚，必要时配阶段保护
+
+致命误区：回本锚定与假对冲拖延
+• 盯住买入成本，幻想“等涨回原价就卖”
+• 把事前证伪线改成“再多看两个季度试试”
+• 给逻辑已坏的持仓套 Collar 掩耳盗铃
+后果：浪费机会成本并在融资恶化期承受永久减记
+硬性退出双红线（触线即切）
+1. 经营证伪：击穿事前双向观察指标截止线
+（如 AMZN AWS 利润率持续跌破核心门槛）
+2. 融资断裂：扣 CapEx 无缓冲滑入庞氏窗口关闭
+（如 CRWV 面临无担保闭门与低价救援稀释）
+→ 呼应 Stanley Druckenmiller：逻辑证伪即刻清仓
+
+**点击切换两类大涨对照与硬性退出红线。让赢家奔跑的前提是基本面中枢同步抬升且未破生存边界；一旦核心路标证伪则零妥协退出。**
+
+对照 Caterpillar（CAT）与先进制程等真正经历产能和订单上修的龙头，差异一目了然：当股价上涨只靠主题溢价拉高倍数、把未来两年的条件回报压到短期国债以下时，及时再平衡锁住利润并回补短债干粉，是在兑现纪律；[^zh-portfolio-rebalancing-tracking-review--cat-10q-26q3]，[^zh-portfolio-rebalancing-tracking-review--fred-dtb3] 相反，若持续攀升的客户预收款与产能利用率让企业内在价值中枢逐季上移（如 TSMC（TSM）长协与高毛利兑现阶段），守住赢家仓位并在行业账目出现过热拥挤时改用 `NB-M03` 的警示期看跌价差或领口保护，才能真正吃到复利的长尾。[^zh-portfolio-rebalancing-tracking-review--tsm-q3]
+
+另一端的**硬性退出纪律**同样不容讨价还价。呼应[《亏损、波动与持有能力》](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)对回本锚定的剖析，以及 Stanley Druckenmiller 反复强调的“看错逻辑立刻认赔离场”原则，[^zh-portfolio-rebalancing-tracking-review--druck-wizards]，[^zh-portfolio-rebalancing-tracking-review--druck-losttree] 一旦财报证实核心盈利前提崩塌（如 Amazon（AMZN）核心云利润率长期跌穿预设底线），或高杠杆标的在扣 CapEx 庞氏状态下撞上融资窗口关闭（如 CoreWeave（CRWV）被迫低价增发），唯一正确的动作是直接减仓清仓，绝不靠买看跌期权替失效逻辑续命。[^zh-portfolio-rebalancing-tracking-review--amzn-10q-26q3]，[^zh-portfolio-rebalancing-tracking-review--crwv-10q-26q2]
+
+## 事前调仓日志与过程、结果分离复盘 {#nb-m05-decision-journal}
+
+二级市场短期走势夹杂着大量估值情绪波动，这给复盘埋下了一颗天然暗雷：**如果只按半年后股价涨没涨来打分，坏习惯常常会被好运气奖赏，好纪律反倒容易被短期踏空惩罚**。为了避免事后诸葛亮篡改记忆，每一次加仓、减仓、再平衡或启用对冲之前，都应先留下一份不可事后涂改的**事前调仓日志**：写清触发分支（漂移／升级／证伪）、当时看到的非价格事实出处、更新后的路径价值区间、税费与替代资产测算，以及下一季的双向观察路标。
+
+决策过程质量 × 短期行情结果的四象限复盘矩阵
+
+事前留档锁住当下依据，防止好运掩盖风控漏洞，也防止卖飞泡沫否定正确纪律
+
+短期行情有利（账面盈利／卖在高点）
+短期行情不利（账面回撤／卖后继续涨）
+过程合规
+事实＋门槛完备
+可复制复利
+验证路径与门槛有效，记录关键驱动供复用
+合理损耗 ／ 短期市场噪音
+减仓后错失泡沫尾部属正常代价，绝不破坏规则
+过程越界
+情绪／拍脑袋
+最危险的“运气奖赏”
+超限硬扛碰巧赚大钱，易放大下次单路径爆仓风险
+系统性漏洞暴露
+拆清漏查事实还是忽视红线，直接修补账户纪律
+
+**每隔一至三年再把事前日志里的经营预期同实际兑现的财报结果对账，才能持续打磨真正站得住脚的组合能力。**
+
+到了这一步，从资金期限、单家企业生意与财报、多路径估值到真实账户的组合筛选、两层防线与再平衡，整套基本面投资骨架已经全部合拢。可真正要把这套方法落到几十家上下游企业、每季度上百份 SEC 申报与电话会原件的持续跟踪上，纯靠人工翻表很快会撞上带宽天花板。进入最后第五幕的第一篇[《Agent 协作分工：机制判断与事实核对》](https://ou-liu-red-sugar.github.io/zh/notebook/agent-collaboration-judgment-verification/)，我们来看怎样把广谱原件检索与算术验算安全地交给 Agent 与确定性程序，而把商业机制判断牢牢留在研究者手里。
+
+[^zh-portfolio-rebalancing-tracking-review--vanguard-rebal]: Vanguard Research，[Rational Rebalancing: An Analytical Approach to Multiasset Portfolio Rebalancing Decisions and Insights](https://corporate.vanguard.com/content/dam/corp/research/pdf/rational_rebalancing_analytical_approach_to_multiasset_portfolio_rebalancing.pdf)，2026-12-02 查阅，关于再平衡风险控制目标、频率与阈值及交易税费成本权衡的实证研究。
+[^zh-portfolio-rebalancing-tracking-review--sec-alloc]: U.S. Securities and Exchange Commission（Investor.gov），[Beginners' Guide to Asset Allocation, Diversification, and Rebalancing](https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset-allocation-diversification-rebalancing)，关于利用新增资金、股息与偏离阈值执行组合再平衡的官方指引。
+[^zh-portfolio-rebalancing-tracking-review--irs-tc409]: Internal Revenue Service，[Tax Topic No. 409: Capital Gains and Losses](https://www.irs.gov/taxtopics/tc409)，2026-12-02 查阅，长短期资本利得持有期限分界与亏损抵扣规则。
+[^zh-portfolio-rebalancing-tracking-review--irs-pub550]: Internal Revenue Service，[Publication 550: Investment Income and Expenses](https://www.irs.gov/publications/p550)，投资账户税务批次与资本利得计算口径。
+[^zh-portfolio-rebalancing-tracking-review--cat-10q-26q3]: Caterpillar Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交，对照 623.94 美元现价与 340.20 美元跨周期估值中枢。
+[^zh-portfolio-rebalancing-tracking-review--fred-dtb3]: Federal Reserve Bank of St. Louis FRED，[3-Month Treasury Bill Secondary Market Rate（DTB3）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2007-01-01&coed=2026-10-31)，2026-10-29 票息等价收益率 4.097%。
+[^zh-portfolio-rebalancing-tracking-review--tsm-q3]: Taiwan Semiconductor Manufacturing Company，[Q3 2026 Form 6-K 业绩简报](https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26presentatione.htm)，2026-10-15 提交，先进制程需求与毛利率兑现参照。
+[^zh-portfolio-rebalancing-tracking-review--druck-wizards]: Jack D. Schwager，[《The New Market Wizards》— Stanley Druckenmiller 访谈（1992）](https://chian.io/projects/stanley-druckenmiller/sources/new-market-wizards-1992)，关于紧握基本面兑现的赢家与看错逻辑时迅速离场的仓位纪律。
+[^zh-portfolio-rebalancing-tracking-review--druck-losttree]: Stanley Druckenmiller，[Lost Tree Club 演讲与问答（2015 年 1 月）](https://www.danielscrivner.com/stanley-druckenmiller-rare-lost-tree-club-lecture/)，关于集中持仓风险控制与回撤管理的公开讨论。
+[^zh-portfolio-rebalancing-tracking-review--amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交，AWS 分部营业利润率观察基线。
+[^zh-portfolio-rebalancing-tracking-review--crwv-10q-26q2]: CoreWeave, Inc.，[2026 年第二季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm)，2026-08-12 提交，高杠杆扩张下的偿债覆盖与融资窗口边界。
+
+
+---
+
 # 组合共同暴露、共因上限与两层防线
 
 以单路径生存底线与风险收益守恒统筹组合风控：日常依靠共同暴露仓位上限、生息短债现金储备与企业资产负债表缓冲实现零保费抗震；当跨公司三表对账亮起裂痕且预期拥挤时，再按隐含波动率（IV）水位与基本面价值分位启用看跌价差、领口、海鸥或期货空头做阶段性保护。
@@ -3674,7 +4158,7 @@ Yahoo Finance 调整后收盘价（含分红）· 共同标尺 −40% 至 +25%
 
 ## 单路径底线与研究、配置两道工序 {#nb-m03-two-layer-architecture}
 
-风险收益守恒意味着任何保护都有标价。反赌徒的账户设计放弃靠单次重仓赌赢翻倍的侥幸，先把“不在低谷被迫出局”放在第一位，再把有限的风险预算留给赔率足够厚的基本面拐点（详见[组合筛选门槛](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-M)）。落到日常运作上，前段个股研究与后段组合管理承担着不同职责：
+风险收益守恒意味着任何保护都有标价。反赌徒的账户设计放弃靠单次重仓赌赢翻倍的侥幸，先把“不在低谷被迫出局”放在第一位，再把有限的风险预算留给赔率足够厚的基本面拐点（详见[《从账户目标与研究到资本取舍》](https://ou-liu-red-sugar.github.io/zh/notebook/account-goals-capital-hurdles/)）。落到日常运作上，前段个股研究与后段组合管理承担着不同职责：
 
 前段基本面与产业链研究只回答客观的条件问题——业务当下处在什么周期位置、未来一至三年几条演化路径各自对应什么价值区间、与无风险国库券相比留出了多少条件回报，以及看到什么经营信号说明原先判断错了；至于单类主题最多配几成仓位、账户留多少生息短债做储备、什么时候动用期权或期货锁下行，则由账户自身的资金期限、回撤承受力与组合防线规则拍板（把“这只股票值多少钱”与“我的账户该买多少、需不需要对冲”拆成前后两道工序，能够防止研究者因为手头仓位过重而美化基本面假设，也能避免仅仅因为某只股票存在温和低估就把整个账户暴露在单一产业周期之下）。
 
@@ -3732,7 +4216,7 @@ Yahoo Finance 调整后收盘价（含分红）· 共同标尺 −40% 至 +25%
 
 **期权权利金封顶与期货逐日盯市的现金流差异见《保证金、对冲与期间现金》；各多腿期权结构的定价细节见期权专题。**
 
-执行时还需划清**战术缓冲与逻辑证伪**的界线：一旦核心利润率或客户留存触发预先设定的证伪门槛，应直接减仓退出，不能给逻辑已坏的持仓套上 Collar 领口期权拖延认错（呼应 Stanley Druckenmiller 看错快砍的仓位纪律[^zh-portfolio-two-layer-protection--druck-wizards]，[^zh-portfolio-two-layer-protection--druck-losttree]）。阶段性对冲只用于长期逻辑完好但短期账目与拥挤度逼近临界点的过渡期；合约交收与期权定价细则见[《保证金、对冲与期间现金》](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)与[期权策略专题](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-G)。
+执行时还需划清**战术缓冲与逻辑证伪**的界线：一旦核心利润率或客户留存触发预先设定的证伪门槛，应直接减仓退出，不能给逻辑已坏的持仓套上 Collar 领口期权拖延认错（呼应 Stanley Druckenmiller 看错快砍的仓位纪律[^zh-portfolio-two-layer-protection--druck-wizards]，[^zh-portfolio-two-layer-protection--druck-losttree]）。阶段性对冲只用于长期逻辑完好但短期账目与拥挤度逼近临界点的过渡期；合约交收与期权定价细则见[《保证金、对冲与期间现金》](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)与[期权策略专题](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-G)；至于持仓在后续涨跌中何时触发机械再平衡、何时让拐点赢家奔跑以及何时硬性退出，则由下一篇[《组合再平衡、持续跟踪与复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-rebalancing-tracking-review/)承接。
 
 [^zh-portfolio-two-layer-protection--aqr-puts]: Roni Israelov（AQR Capital Management），[Pathetic Protection: The Elusive Benefits of Protective Puts](https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts)，2018，实证机械滚动买入保护性看跌期权的波动率风险溢价损耗。
 [^zh-portfolio-two-layer-protection--aqr-fastslow]: AQR Capital Management，[Tail Risk Hedging: Contrasting Put and Trend Strategies](https://www.aqr.com/Insights/Research/White-Papers/Tail-Risk-Hedging-Contrasting-Put-and-Trend-Strategies)，2020/2022，快跌闪崩与持续慢跌行情下保护性期权的表现边界。
@@ -3746,6 +4230,187 @@ Yahoo Finance 调整后收盘价（含分红）· 共同标尺 −40% 至 +25%
 [^zh-portfolio-two-layer-protection--oic-strat]: Options Industry Council（OIC），[All Strategies](https://prd-web.optionseducation.org/strategies/all-strategies-en)，Put Spread、Collar 与保护性期权行权及盈亏结构；期货与保证金规则另见 OCC 与 CME 公开说明书。
 [^zh-portfolio-two-layer-protection--druck-wizards]: Jack D. Schwager，[《The New Market Wizards》— Stanley Druckenmiller 访谈（1992）](https://chian.io/projects/stanley-druckenmiller/sources/new-market-wizards-1992)，关于非对称赔率与逻辑证伪时果断止损退出的讨论。
 [^zh-portfolio-two-layer-protection--druck-losttree]: Stanley Druckenmiller，[Lost Tree Club 演讲与问答（2015 年 1 月）](https://www.danielscrivner.com/stanley-druckenmiller-rare-lost-tree-club-lecture/)，关于集中仓位、流动性敏感度与错误控制的公开记录。
+
+
+---
+
+# 价格位置、Risk-Reward 与替代比较
+
+把当前市价放进已桥接好的普通股路径价值区间，反读市场押注位置与反向交易对手盘立场；说明现价落出全部路径区间时的排查纪律，将 1–3 年终点所得折算为同期限、同币种、含费税的年化条件回报分布，并与 DTB3 短债、国债、企业债与宽基指数基准横向取舍。
+
+网页 / HTML: [价格位置、Risk-Reward 与替代比较](https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/)
+
+语言 / Language: zh · 更新 / Revised: 2026-12-02
+
+沿着前四篇把路径、折现率、索取权与净股数全部算平后，手里终于握住了每一条经营世界对应的普通股每股价值。到这一步，股票究竟该不该买依然没有答案——只要买入价格一变，同一门生意在未来两年的条件回报与盈亏不对称性就会彻底反转。
+
+承接[《事实、判断与“价格不进权重”》](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)的受控通道一与上一篇[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)输出的每股价值分布，本篇正式打开市场报价：先看现价落在路径标尺的哪一格、初步辨认今天站在对面的交易对手盘，再把 1–3 年终点所得折算为含费税的年化条件回报，同具名现实替代逐档对照。
+
+## 价格位置读法与落出区间触发纪律 {#nb-f05-price-ruler}
+
+孤立报出一个“目标价 278 美元”用处有限，因为单个期望数字抹平了分叉路径的宽度与尾部。把当前市价直接放进完整的路径价值标尺里，通常能立刻读出两层信息：其一，市价正卡在**哪两条具体路径的价值之间**，也就是二级市场此刻默认定价了怎样的经营兑现程度；其二，市价距离下行底线（如第 10 百分位与显式余量）和上行空间（如第 90 百分位）各自留出了多宽的缓冲。
+
+当现价落在已知路径区间内部时，读法直截了当；真正考验研究纪律的，是**现价彻底落出全部路径上沿或下沿**的极端局面。此时第一反应严禁顺着股价去改路径权重，而应立即触发三步排查清单：先核查算术与附注口径有无硬伤（例如漏算现金或重扣租约），再核查是否漏掉了市场正在交易的一条合法经营路径（呼应共识世界覆盖检验），最后辨认推动价格越界的是不是脱离基本面的结构性资金。
+
+现价在路径价值标尺上的位置读法（2026-11-03 截面）
+
+p10 · $154.40
+承压下行底线
+含余量基准 $277.82
+p50 $293.30
+p90 · $419.97
+积压顺畅上沿
+现价 $250.69（35.8%）
+读法：现价落入区间偏下位置（折价 −$27.13 相对含余量基准），保留非价格权重不变，优先深挖卖方担忧的折旧与诉讼风险。
+
+跨周期加权 $340.20
+λ = 1.00 · g = 2.5%
+常规周期上沿边界
+未假设永续峰值利润率
+现价 $623.94（区间外）
+触发纪律：现价落出全部常规路径（+$283.74）→ 先核查分部附注有无漏算，再单列长期景气与主题资金溢价，绝不迎合调权重。
+
+**点击切换两家实证标尺。Amazon（AMZN）与 Caterpillar（CAT）在同日呈现相反落点，分别指向不同的核查起点与等待纪律。**
+
+对比 Amazon（AMZN）与 Caterpillar（CAT）在 2026 年三季报后的落点，能直观看出“区间内折价”与“区间外越界”的处理差异（AMZN 现价 250.69 美元落在第 35.8 百分位，距含余量基准 277.82 美元留出折价，核查重心放在确认 5 年服务器折旧与反垄断诉讼是否被低估；CAT 现价 623.94 美元冲出常规周期上沿，先按排查清单回查 10-Q 分部重分类排除漏算，确认无硬伤后再将大幅正价差交由下一篇拆解给长期发电景气假设、较低稳态折现率与电力主题资金流）。[^zh-price-position-risk-reward-alternatives--amzn-10q-26q3]，[^zh-price-position-risk-reward-alternatives--cat-10q-26q3]
+
+## 按价格落点初绘反向交易对手盘 {#nb-f05-counterparty-sketch}
+
+每一笔二级市场成交背后，都有一个按同样价格做反向动作的对手盘。只要把现价与我方路径中枢摆在同一把标尺上，对手盘的站位与核心诉求立刻浮出水面——而这正是把单票估值过渡到下一篇完整四步拆解的桥梁。
+
+具体来看，价格落点会对应三类截然不同的反向对手盘情景，每一类都需要先分清对面站的是**基本面分歧者**还是受规则约束的**结构性资金**：
+
+由价格位置初绘反向对手盘：三类落点与两类资金动机
+
+先识别对面是谁、凭什么交易，再进入 NB-F06 完整钢人论证与四步价差闭合
+
+现价 ＜ 我方中枢（卖方对手盘）
+基本面卖方：押注毛利下台阶、
+折旧吃掉现金流或监管重罚
+结构性卖方：剔除负 FCF 筛选、
+无回购期 RSU 供给、季度止损
+代表：AMZN 折价区
+现价 ≈ 我方中枢（双向对手盘）
+表象：价差极窄，看似达成共识
+盲区：“同价不同梦”——
+高盈利假设配高折现率，与低盈
+利配低折现率恰好碰出同一现价
+动作：仍需核查驱动分歧
+现价 ＞ 我方中枢（买方对手盘）
+基本面买方：押注周期永久上移、
+新赛道放量且折现参数下移
+结构性买方：主题 ETF 资金流入、
+指数被动配置、无价限加速回购
+代表：CAT 溢价区
+
+**把“对面是不是因为制度限制在交易”先单列出来，既防把被动抛压错当成基本面坍塌，也防把主题拥挤错当成长期盈利护城河。**
+
+区分基本面分歧与结构性资金，直接决定接下来该问什么问题。如果卖方主要是因为某家公司处于重资本扩产期、当期自由现金流转负而触碰了某些基金的红线被迫卖出，只要资产负债表与融资窗口稳健，这种供给错位反而可能留出赔率；反之，如果卖方手里握着真实的客户流失或折旧悬崖线索，表面便宜的折扣就可能是估值陷阱。完整的反方钢人论证与序贯价差闭合，会在下一篇[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)展开。
+
+## 同期限年化条件回报与价格滑块推演 {#nb-f05-annualized-rr}
+
+看清价格位置后，要把“现价折价 10%”翻译成可以跨资产横向对比的**年化条件回报分布**。实务里最常踩错的一步，是拿“今日折现后的内在价值 \(V_0\) 直接除以现价 \(P_0\)”再开 \(T\) 次方——这种算法漏掉了 \(T\) 年持有期间原本就包含在折现率 \(r\) 里的复利积累。
+
+正确口径应把每条路径滚动至未来 \(T\) 年的终点普通股价值 \(V_{T,i}\)，加上期间实得税后净分红 \(D_{\text{net},i}\)，再相对含买入价差与佣金的实际建仓成本 \(P_0(1 + c_{\text{buy}})\)（必要时扣除终点卖出税费）折算同期限、同币种的年化复利回报：[^zh-price-position-risk-reward-alternatives--irs-tc409]
+
+$$\text{CAGR}_i(P_0) = \left(\frac{V_{T,i} + D_{\text{net},i}}{P_0(1 + c_{\text{buy}})}\right)^{1/T} - 1$$
+
+照这条公式算下来，哪怕现价 \(P_0\) 恰好等于今日内在价值 \(V_0\)，只要公司按预期路径兑现且估值未恶化，持有 \(T\) 年的税前期望回报就约等于折现率 \(r\) 本身，而非 0%（以无现金分红、稳态折现率 \(r = 7.94\%\) 的 AMZN 教学分布为例：若某条路径今日折现值为 \(V_0\)，两年后未扭曲的终点价值约为 \(V_2 = V_0 \times 1.0794^2 \approx 1.1651\,V_0\)。因此按今日中枢 278 美元买入时，扣 0.20% 交易摩擦后的两年加权年化约为 +7.8%；只有在买价低于 278 美元、额外叠加估值回归收益时，年化回报才会显著甩开折现率与企业债门槛。若涉及跨境持仓，还须同步换算至生活或账户主币种，并按 IRS Publication 550 与 Topic 409 区分持有未满一年的短期利得与满一年的长期利得税率）。[^zh-price-position-risk-reward-alternatives--irs-pub550]，[^zh-price-position-risk-reward-alternatives--irs-tc409]
+
+滑动下方买入价格，或直接点选预设价位，观察同一组路径分布下各分支 2 年期年化回报、对手盘站位以及相对无风险短债（`DTB3`）与投资级企业债（`DBAA`）的超额利差如何同步重排：
+
+价格位置、2 年期年化条件回报与对手盘站位推演器
+
+教学分布锚定 AMZN 折现框架（r = 7.94%、零分红、0.20% 交易摩擦，含余量今日中枢 $278）
+
+假设买入价 $250
+
+承压 $195
+
+中枢 $278
+
+上行 $370
+
+现价 $250
+
+**上行 · 积压顺畅兑现** 今日 V₀ $370 → 2 年终点 $431.1
+
+权重 30%
+
+2 年年化
+
++31.2%
+
+**中枢 · 折旧前置消化** 今日 V₀ $285 → 2 年终点 $332.1
+
+权重 40%
+
+2 年年化
+
++15.1%
+
+**承压 · 利润率与融资收窄** 今日 V₀ $195 → 2 年终点 $227.2
+
+权重 20%
+
+2 年年化
+
+−4.8%
+
+**显式余量 · 体制或诉讼下行** 今日 V₀ $140 → 2 年终点 $163.1
+
+余量 10%
+
+2 年年化
+
+−19.3%
+
+2 年加权期望年化（税前净摩擦） **+13.7% / 年** 相对 DTB3 +9.6 pp · 相对 DBAA +7.2 pp
+
+价格落点与对手盘站位 **卖方对手盘（折价区）** 位于承压与中枢之间
+
+本步决策提示 **条件回报显著跨过 DTB3 与 DBAA，进入对手盘深挖** 切换至 $390 可见区间外触发规则
+
+**静默默认显示 $250 读数（无脚本与打印完整保留）。向左拉至 $190 时连承压路径均转正（+9.2%/年）；向右越过 $370 上沿后仅上行路径勉强打平国债，触发遗漏核查。**
+
+把滑块从 190 美元拉到 390 美元，能一眼看出**上行凸性与下行底线**怎样被价格重塑：在 250 美元处，只要不撞上 10% 极端余量，承压路径两年累计回撤不过个位数，而中枢与上行分支分别给出 15% 与 31% 的年化空间；一旦追涨到 340 美元以上，中枢分支立刻翻负，买方实质上只剩三成权重的单一上行剧本能跑赢企业债，赔率结构完全倒挂。
+
+## 横向对照现实替代：建仓还是持短债等待 {#nb-f05-alternatives-hurdle}
+
+算出单只股票的年化条件回报分布后，不能只在“正收益还是负收益”里打转，而要把它放进投资人当天真正买得到的**现实替代阶梯**里比划——呼应[《复利、通胀与机会成本》](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/)确立的机会成本尺子。对美元投资账户而言，手头的现金至少摆着五级无需承担单票经营风险的公开去处：
+
+2026-11 截面现实替代收益阶梯与单票进攻过关区
+
+单票条件回报须在扣减税费与组合保护成本后，显著跨过债市与宽基基准
+
+公开现实替代（美元同币种）
+年化收益率 ／ 隐含预期基准
+DTB3（3M 短债等价）
+4.10%（零久期待命底座）
+DGS2 ／ DGS10 国债
+4.61% — 4.98%
+DAAA ／ DBAA 企业债
+5.98% — 6.47%（优先受偿）
+S&P 500 宽基稳态
+8.09%（分散指数基准）
+单票进攻候选区
+跨过宽基＋保护税费
+单票加权回报若落在 5%–9% 灰区，往往赔率不足以补偿个体下行风险，宁留短债等待
+
+**口径：FRED 2026-10-29 国债与 Moody's 企业债收益率、Aswath Damodaran 2026-11 S&P 500 隐含 ERP（3.92%）及 BIL／VOO 公开招募说明书。**
+
+把单只股票摆到这五级阶梯旁，许多看似“便宜 10%”的买点会立刻露怯。既然持有 3 个月美国国库券或短期国债 ETF（SPDR Bloomberg 1–3 Month T-Bill ETF，BIL）几乎无需承受久期与信用波动就能拿到约 4% 的正票息[^zh-price-position-risk-reward-alternatives--fred-dtb3]，[^zh-price-position-risk-reward-alternatives--bil]，买进一篮子高度分散的标普 500 指数基金（如 Vanguard S&P 500 ETF，VOO）也能在同截面隐含约 8.1% 的长期回报[^zh-price-position-risk-reward-alternatives--damodaran-erp]，[^zh-price-position-risk-reward-alternatives--voo-prospectus]，一只承担着单家企业折旧、诉讼与融资尾部的个股，如果预期年化只比国债多出两三个百分点，根本不值得动用稀缺的风险预算。
+
+因此，**“算完以后选择不买、继续拿短债等更好价格”本身就是完整的研究产出**。只有当个股同时满足三项条件——年化期望显著跨过现实替代、下行底线贴合资金期限与持有能力（衔接[《亏损、波动与持有能力》](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)），且上行不对称性足以覆盖后续保护与税费摩擦——才值得推进到单票研究的最后一步：进入[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)，让站在盘面对面的反向交易方把我们可能漏掉的硬伤全部摊在桌上。
+
+[^zh-price-position-risk-reward-alternatives--amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），业务与资产负债底稿用于构建 2026-11-03 截面路径价值分布教学示例。
+[^zh-price-position-risk-reward-alternatives--cat-10q-26q3]: Caterpillar Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交（截至 2026-09-30），对比 2026-11-03 截面 623.94 美元市价与 340.20 美元跨周期加权估值。
+[^zh-price-position-risk-reward-alternatives--irs-tc409]: Internal Revenue Service，[Tax Topic No. 409: Capital Gains and Losses](https://www.irs.gov/taxtopics/tc409)，2026-12-02 查阅，短期与长期资本利得持有满一年门槛与税率分层。
+[^zh-price-position-risk-reward-alternatives--irs-pub550]: Internal Revenue Service，[Publication 550: Investment Income and Expenses](https://www.irs.gov/publications/p550)，投资利息、分红与资本利得计税规则。
+[^zh-price-position-risk-reward-alternatives--fred-dtb3]: Federal Reserve Bank of St. Louis FRED，[3-Month Treasury Bill Secondary Market Rate（DTB3）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2007-01-01&coed=2026-10-31)（2026-10-29 贴现率 4.00%，票息等价 4.097%），及同期 [DGS2（4.61%）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2007-01-01&coed=2026-10-31)、[DGS10（4.98%）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2007-01-01&coed=2026-10-31)、[DAAA（5.98%）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DAAA&cosd=2007-01-01&coed=2026-10-31)与 [DBAA（6.47%）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DBAA&cosd=2007-01-01&coed=2026-10-31)。
+[^zh-price-position-risk-reward-alternatives--bil]: State Street Global Advisors，[SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）摘要招募说明书](https://www.sec.gov/Archives/edgar/data/1064642/000119312525256752/d50862d497k.htm)，2025-10-31。
+[^zh-price-position-risk-reward-alternatives--damodaran-erp]: Aswath Damodaran，[Implied Equity Risk Premium（November 2026）](https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPNov26.xlsx)，NYU Stern，S&P 500 指数隐含股权风险溢价（3.92%，配合稳态无风险率 4.1725% 得出 8.0925% 宽基基准）。
+[^zh-price-position-risk-reward-alternatives--voo-prospectus]: The Vanguard Group，[Vanguard S&P 500 ETF（VOO）Summary Prospectus](https://www.sec.gov/Archives/edgar/data/36405/000003640526000183/f44783d1.htm)，低费率宽基股票替代参照。
 
 
 ---

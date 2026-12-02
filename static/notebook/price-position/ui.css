@@ -1,0 +1,373 @@
+/* Interactive price-position & annualized return simulator for NB-F05.
+   Single-screen compact layout; static markup remains complete without JS. */
+.f05-sim {
+  --f05-track: #cfd8d2;
+  --f05-fill: #145343;
+  --f05-warn: #a8743f;
+  --f05-danger: #b5483a;
+}
+
+.f05-sim .f05-controls {
+  display: grid;
+  grid-template-columns: auto minmax(140px, 1fr) auto;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f1f4ec;
+  font-size: 13px;
+}
+
+.f05-sim .f05-controls label {
+  font-weight: 600;
+  color: var(--ff-ink);
+  white-space: nowrap;
+}
+
+.f05-sim .f05-controls output {
+  font-weight: 700;
+  color: var(--ff-share);
+}
+
+.f05-sim input[type="range"] {
+  --slider-track-size: 0.42rem;
+  --slider-thumb-size: 1.15rem;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 50%;
+  --slider-track-color: var(--f05-track);
+  --slider-fill-color: var(--f05-fill);
+  --slider-thumb-color: var(--f05-fill);
+  --slider-direction: to right;
+  --attr-min: attr(min type(<number>), 150);
+  --attr-max: attr(max type(<number>), 410);
+  --control-value: attr(value type(<number>), 250);
+  --slider-progress: calc(
+    progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%
+  );
+
+  appearance: none;
+  inline-size: 100%;
+  block-size: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@supports not (opacity: progress(1, 0, 100)) {
+  .f05-sim input[type="range"] {
+    --slider-progress: calc(
+      (var(--control-value) - var(--attr-min)) /
+      (var(--attr-max) - var(--attr-min)) * 100%
+    );
+  }
+}
+
+.f05-sim input[type="range"]::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(
+    var(--slider-direction),
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+
+.f05-sim input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc(
+    (var(--slider-track-size) - var(--slider-thumb-size)) / 2
+  );
+  border: 2px solid #ffffff;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  box-shadow: 0 1px 3px rgba(21, 24, 22, 0.25);
+}
+
+.f05-sim input[type="range"]::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+
+.f05-sim input[type="range"]::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+
+.f05-sim input[type="range"]::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 2px solid #ffffff;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  box-shadow: 0 1px 3px rgba(21, 24, 22, 0.25);
+}
+
+.f05-sim input[type="range"]:focus-visible {
+  outline: 2px solid var(--slider-fill-color);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.f05-sim .f05-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.f05-sim .f05-presets button {
+  min-block-size: 30px;
+  min-inline-size: 46px;
+  padding: 4px 10px;
+  border: 1px solid #c3cfbf;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--ff-share);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.f05-sim .f05-presets button:hover {
+  border-color: var(--ff-share);
+  background: var(--ff-share-bg);
+}
+
+.f05-sim .f05-presets button[aria-pressed="true"] {
+  background: var(--ff-share);
+  border-color: var(--ff-share);
+  color: #ffffff;
+}
+
+.f05-sim .f05-presets button:focus-visible {
+  outline: 2px solid var(--ff-share);
+  outline-offset: 2px;
+}
+
+/* Price ruler bar */
+.f05-sim .f05-ruler {
+  position: relative;
+  margin: 4px 0 14px;
+  padding: 20px 6px 22px;
+  border: 1px solid var(--ff-rule);
+  border-radius: 8px;
+  background: #fbfbf6;
+}
+
+.f05-sim .f05-ruler-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: #e4eae4;
+}
+
+.f05-sim .f05-ruler-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 17.3%;
+  width: 67.3%;
+  border-radius: 999px;
+  background: #cfe3d8;
+}
+
+.f05-sim .f05-tick {
+  position: absolute;
+  top: -4px;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 18px;
+  background: #6c8075;
+}
+
+.f05-sim .f05-tick span {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10.5px;
+  color: var(--ff-muted);
+  white-space: nowrap;
+}
+
+.f05-sim .f05-pin {
+  position: absolute;
+  top: -6px;
+  left: 38.5%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--f05-fill);
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(21, 24, 22, 0.28);
+  transition: left 0.14s ease, background-color 0.14s ease;
+}
+
+.f05-sim .f05-pin-tag {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: var(--f05-fill);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+/* Path CAGR rows */
+.f05-sim .f05-rows {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.f05-sim .f05-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.45fr) 54px 78px minmax(110px, 1.35fr);
+  align-items: center;
+  gap: 8px 10px;
+  padding: 6px 8px;
+  border: 1px solid var(--ff-rule);
+  border-radius: 7px;
+  background: #ffffff;
+  font-size: 12.5px;
+}
+
+.f05-sim .f05-row-rem {
+  background: #fcf8f3;
+  border-color: #ead9c4;
+}
+
+.f05-sim .f05-path-name strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ff-ink);
+}
+
+.f05-sim .f05-path-name small {
+  display: block;
+  font-size: 11px;
+  color: var(--ff-muted);
+}
+
+.f05-sim .f05-num {
+  text-align: right;
+  font-size: 12px;
+  color: var(--ff-text);
+  white-space: nowrap;
+}
+
+.f05-sim .f05-bar-cell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 58px;
+  align-items: center;
+  gap: 8px;
+}
+
+.f05-sim .f05-bar-track {
+  position: relative;
+  height: 16px;
+  border-radius: 4px;
+  background: #f0f3ef;
+  overflow: hidden;
+}
+
+.f05-sim .f05-bar-zero {
+  position: absolute;
+  left: 44%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #9aa89f;
+}
+
+.f05-sim .f05-bar-fill {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 2px;
+  transition: left 0.14s ease, width 0.14s ease, background-color 0.14s ease;
+}
+
+.f05-sim .f05-cagr-val {
+  text-align: right;
+  font-weight: 700;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.f05-sim .is-pos { color: var(--f05-fill); }
+.f05-sim .is-warn { color: var(--f05-warn); }
+.f05-sim .is-neg { color: var(--f05-danger); }
+
+/* Summary KPI strip */
+.f05-sim .f05-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.f05-sim .f05-kpi {
+  padding: 8px 10px;
+  border: 1px solid var(--ff-rule);
+  border-radius: 7px;
+  background: #f8faf8;
+}
+
+.f05-sim .f05-kpi-label {
+  display: block;
+  font-size: 11px;
+  color: var(--ff-muted);
+}
+
+.f05-sim .f05-kpi-val {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ff-ink);
+}
+
+.f05-sim .f05-kpi-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--ff-text);
+}
+
+@media (max-width: 680px) {
+  .f05-sim .f05-controls {
+    grid-template-columns: 1fr;
+  }
+  .f05-sim .f05-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .f05-sim .f05-bar-cell {
+    grid-column: 1 / -1;
+  }
+  .f05-sim .f05-kpis {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (forced-colors: active) {
+  .f05-sim .f05-presets button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
