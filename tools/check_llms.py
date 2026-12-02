@@ -45,9 +45,10 @@ class Evidence(HTMLParser):
             self.panel_ids.append(attrs["data-asset-panel"])
         if tag == "td":
             self.cell_count += 1
-        if "business-exchange" in attrs.get("class", "").split() and attrs.get("aria-label"):
-            self.texts.append(attrs["aria-label"])
-            self.exchange_depth = len(self.stack)
+        if ("business-exchange" in attrs.get("class", "").split() or tag == "svg") and attrs.get("aria-label"):
+            if self.exchange_depth is None:
+                self.texts.append(attrs["aria-label"])
+                self.exchange_depth = len(self.stack)
 
     def handle_endtag(self, tag):
         for index in range(len(self.stack) - 1, -1, -1):

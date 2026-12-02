@@ -106,7 +106,7 @@
   <text x="604" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d7e8df">错因可精确落到具体哪一层</text>
 </svg>
 </div>
-<figcaption>点击切换两种协作流程。UnitedHealth Group（UNH）、Caterpillar（CAT）与 NVIDIA（NVDA）的实证纠错均源于把原件定位与程序复算从散文中独立拆出（具体九类财报口径排雷细案集中收在收官篇[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/)，本篇聚焦分工契约本身）。</figcaption>
+<figcaption>点击切换两种协作流程。UnitedHealth Group（UNH）、Caterpillar（CAT）与 NVIDIA（NVDA）的实证纠错均源于把原件定位与程序复算从散文中独立拆出（具体九类财报口径排雷细案集中收在收官篇<a href="/zh/notebook/forward-review-accounting-traps/">《事前留档、口径排雷与前向基本面复盘》</a>，本篇聚焦分工契约本身）。</figcaption>
 </figure>
 
 这三层分开以后，审核效率反而成倍提高：研究者不再需要逐字怀疑一篇两万字长文里的每个百分比，只需抽检第一层的原件链接与第二层的恒等式报警，就能把主要精力收回第三层的商业机制推演上。[^unh-q3]<sup>，</sup>[^cat-q3]<sup>，</sup>[^nvda-q2]

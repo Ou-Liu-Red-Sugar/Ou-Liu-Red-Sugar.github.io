@@ -113,6 +113,30 @@ class MarkdownExportTests(unittest.TestCase):
         self.assertIn("供方给公司设备；公司给供方付款", result)
         self.assertIn("生态图", result)
 
+    def test_labeled_svg_exports_aria_label_and_passes_evidence_check(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            build = root / "site"
+            (root / "data").mkdir()
+            body = '<figure id="f1"><div class="rel-svg-wrap business-exchange"><svg viewBox="0 0 100 50" role="img" aria-label="完整 SVG 说明文本"><text x="10" y="20">短标签</text></svg></div><figcaption>图注</figcaption></figure>'
+            exported = "# Example\n\n" + plain_markdown(body, PAGE) + "\n"
+            self.assertIn("完整 SVG 说明文本", exported)
+            self.assertNotIn("短标签", exported)
+            entry = dict(id="zh-svg", title="Example", markdown="/llms/zh/notebook/svg.md", body_markdown=body)
+            (root / "data/notebook.json").write_text(json.dumps({"entries": [entry]}), encoding="utf-8")
+            documents = {"llms/zh/notebook/svg.md": exported,
+                         "llms/zh/notebook/notation.md": "# Notation\n",
+                         "llms/en/notebook/notation.md": "# Notation\n"}
+            for name, text in documents.items():
+                target = build / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(text, encoding="utf-8")
+            (build / "llms.txt").write_text("尚未转换全文；历史归档不纳入。\n" +
+                                           "\n".join(f"[Text](/{name})" for name in documents), encoding="utf-8")
+            (build / "llms-full.txt").write_text(exported, encoding="utf-8")
+            report = check(build, root)
+            self.assertTrue(report["passed"], report["errors"])
+
     def test_bundle_namespaces_footnotes_without_rewriting_code(self):
         body = "正文[^a].\n\n[^a]: 来源\n\n`[^a]`\n"
         result = namespace_footnotes(body, "zh-one")
