@@ -89,7 +89,7 @@ This is reference material for the learner's current request. Use the supplied e
       "version": "2026-11-28 核对 SEC EDGAR"
     },
     {
-      "source_id": "nb-m03-asml-q3-26",
+      "source_id": "nb-d05-asml-6k-q326",
       "access": {
         "kind": "selected_chapters",
         "uri": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/financial_statementsxusx.htm"
@@ -99,14 +99,14 @@ This is reference material for the learner's current request. Use the supplied e
         "scope": "核对光刻机交付交期与客户定金对共享半导体资本开支情景的交叉印证。",
         "purpose": "核对上游光刻设备商在共享行业情景下的条件权重联动。"
       },
-      "title": "ASML Holding N.V.：Q3 2026 Form 6-K US GAAP 财务报表",
+      "title": "ASML Holding N.V.：2026 年 Q3 Form 6-K（US GAAP 合并财务报表）",
       "authors": [
         "ASML Holding N.V."
       ],
       "version": "2026-11-28 核对 SEC EDGAR"
     },
     {
-      "source_id": "nb-m03-intc-q3-26",
+      "source_id": "nb-f04-intc-10q-26q3",
       "access": {
         "kind": "selected_chapters",
         "uri": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm"
@@ -116,11 +116,11 @@ This is reference material for the learner's current request. Use the supplied e
         "scope": "核对外部代工良率与客户导入滞后记录，以及在地缘冲突余量下美国本土晶圆厂的替代定位。",
         "purpose": "演示同一行业情景下如何根据管理层兑现记录分配差异化的公司条件权重。"
       },
-      "title": "Intel Corporation：Q3 2026 Form 10-Q（截至 2026-09-26）",
+      "title": "Intel Corporation：2026 年第三季度 Form 10-Q（截至 2026-09-26）",
       "authors": [
         "Intel Corporation"
       ],
-      "version": "2026-11-28 核对 SEC EDGAR"
+      "version": "2026-10-30 提交（截至 2026-09-26）"
     }
   ],
   "runtime_reading_log": [],
@@ -253,7 +253,15 @@ Amazon（AMZN）与 Caterpillar（CAT）在 2026 年三季报披露的两组账�
 
 即便在同一条经营路径内部，估值对不同输入变量的敏感度也高度悬殊。与其给几十个次要科目逐一编造随机数，不如聚焦最牵动现金流的 3–5 个关键驱动——如满产附近的产能利用率、净定价、核心良率或维持性资本开支强度——逐一写明合理区间与上下偏斜理由。
 
-区分**单点估计代入值** \(V(\mathbb{E}[x])\) 与**参数分布期望值** \(\mathbb{E}[V(x)]\)，能避免漏掉经营杠杆与折现公式自带的凸性差异（Jensen 不等式）。当固定成本已经被在手订单覆盖、增量涨价高比例落入营业利润，或者稳态增长率靠近折现率分母形成右偏放大时，分布均值会高于众数单点估计；反过来，当产能利用率逼近债务契约违约线或面临折旧断崖时，左偏亏损则会把分布均值拉到单点估计下方。
+先用一笔 **100 元三路径心算小账**看清余量漏算与非线性凸性怎样扭曲结论：假设某小厂未来三条具名路径的每股现值分别是 140 元（权重 30%）、100 元（40%）与 60 元（20%），另留 **10% 纯下行未知余量**（落至 40 元）。按完整概率求加权期望：
+
+\[
+140\times 0.30 + 100\times 0.40 + 60\times 0.20 + 40\times 0.10 = 98.0 \text{ 元}.
+\]
+
+如果图省事把 10% 余量直接删掉、将前三条路径除以 \(0.9\) 重新归一化（权重变成 33.3%／44.4%／22.2%），算出的加权期望会凭空跳升至 **104.44 元**（虚增 +6.44 元）——因为原本属于“最差 10%”的权重被按比例分给了 140 元的乐观路径。下文 AMZN 从初稿 292.68 美元回落至审定基准 277.82 美元，正是同一笔算术。
+
+在单条路径内部，区分**单点估计代入值** \(V(\mathbb{E}[x])\) 与**参数分布期望值** \(\mathbb{E}[V(x)]\)，能避免漏掉经营杠杆与折现公式自带的凸性差异（Jensen 不等式）。当固定成本已经被在手订单覆盖、增量涨价高比例落入营业利润，或者稳态增长率靠近折现率分母形成右偏放大时，分布均值会高于众数单点估计；反过来，当产能利用率逼近债务契约违约线或面临折旧断崖时，左偏亏损则会把分布均值拉到单点估计下方。
 
 比凸性误差更普遍也更危险的算术陷阱，是随手把已知路径加权和除以 \((1 - r)\) 做**归一化抹平**。当已知路径权重之和为 \(1 - r\) 时，强行除以 \((1 - r)\) 等于暗中假设“那块未建模的余量世界，平均也能卖出与正常路径一模一样的高估值”。一旦余量实质上承载的是反垄断重罚、地缘断供或技术路线颠覆等纯下行冲击，这种归一化就会凭空抹掉尾部拖累。
 
@@ -362,16 +370,16 @@ Amazon（AMZN）与 Caterpillar（CAT）在 2026 年三季报披露的两组账�
 
 ## Sources
 - [Amazon.com, Inc. FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm): Amazon.com, Inc.
-- [ASML Holding N.V. FY2025 Form 20-F](https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm): ASML Holding N.V.
-- [Taiwan Semiconductor Manufacturing Company FY2025 Form 20-F](https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm): TSMC
 - [Intel Corporation：Q4 & Full-Year 2025 业绩公告（Form 8-K EX-99.1，截至 2025-12-27）](https://www.sec.gov/Archives/edgar/data/50863/000005086326000009/q425earningsrelease.htm): Intel 2025 财年业绩公告（2026-01-22 提交 SEC）：FY2025 净收入 52,853 M 美元（FY2024 为 53,101 M）、毛利率 34.8%（FY2024 为 32.7%）、研发与管销费用合计 18,398 M（FY2024 为 22,053 M）、重组及其他费用 2,191 M（FY2024 为 6,970 M）、合并 GAAP 营业亏损 −2,214 M（FY2024 为 −11,678 M）。分部层面，FY2025 Intel Products 营业利润 +12,739 M（营业利润率 25.9%），而晶圆代工部门 Intel Foundry 收入 17,826 M、成本与费用 28,144 M、营业亏损 −10,318 M（FY2024 亏损 −13,291 M），期末不动产厂房及设备净值 105,414 M 美元。
+- [ASML Holding N.V.：2026 年 Q3 Form 6-K（US GAAP 合并财务报表）](https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/financial_statementsxusx.htm): ASML 2026 年第三季度 Form 6-K（2026-10-14 提交 SEC）：截至 2026-09-27 非流动合同负债增至 93.0 亿欧元（Q3 单季增加 57.3 亿欧元），营运资金流入占 Q3 经营现金流的 59.4%；Q3 TTM 自由现金流对利息及短期债务覆盖率升至 11.42 倍（高于 FY25 20-F 的 6.16 倍）。
 - [Taiwan Semiconductor Manufacturing Company Limited：2026 年 Q2 Form 6-K（合并财报与附注 20c）](https://www.sec.gov/Archives/edgar/data/1046179/000104617926000541/a2026q2consolidatedreport-.htm): TSMC 2026 年第二季度 Form 6-K（2026-08-14 提交 SEC）：Note 20c 披露截至 2026-06-30 客户产能预付款（暂收客户款）达 2,342.3 亿新台币（流动 1,418.5 亿、非流动 923.7 亿，非流动项半年翻倍以上），同时明确写明经双方同意可退回或抵扣应收账款。
+- [Taiwan Semiconductor Manufacturing Company Limited：FY2025 Form 20-F（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm): TSMC 2025 财年 Form 20-F（2026 年 4 月 16 日提交 SEC，IFRS 口径）：净营收 3,809,054 M 新台币（约 121,423 M 美元，毛利率 59.9%）、营业利润 1,936,092 M 新台币（61,718 M 美元）、折旧与摊销 688,096 M 新台币（折旧 679,684 加摊销 8,412）、经营现金流 2,274,976 M 新台币、资本开支 1,272,411 M 新台币（期末折算 40,561 M 美元，Item 4 按加权平均汇率折算 40,895 M 美元；2026 年指引 520—560 亿美元）；期末在建工程与安装中设备（EUI/CIP）达 1,518,996 M 新台币，占自用固定资产净值 41.2%，达预定可使用状态前不计提折旧，投用后机器设备按 5 年直线法折旧。
 - [Caterpillar Inc.：FY2025 Form 10-K（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm): Caterpillar 2025 财年年报（2026-02-13 提交）：披露退休金与 OPEB 资金状况净额 −1,844 M（税后净索取权 1,420 M）、其他离职后福利 861 M（税后 663 M）、经营租赁负债 728 M 美元，以及 MP&E 与 Cat Financial 历史分部重述基础。
-- [ASML Holding N.V.：Q3 2026 Form 6-K US GAAP 财务报表](https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/financial_statementsxusx.htm): ASML 2026 年第 3 季度 Form 6-K 报表（2026-10-14 提交 SEC）：披露 EUV 与 High-NA 光刻系统交付、非流动合同负债（93.0 亿欧元，单季增 57.3 亿欧元）与营运资金对现金流的影响。
-- [Intel Corporation：Q3 2026 Form 10-Q（截至 2026-09-26）](https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm): Intel 2026 年第 3 季度 Form 10-Q（2026-10-30 提交 SEC）：披露美国本土先进制程晶圆厂建设进度、代工分部损益及在地缘冲突情景下作为美国本土替代产能的定位。
+- [Intel Corporation：2026 年第三季度 Form 10-Q（截至 2026-09-26）](https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm): Intel 2026 年第三季度报告（2026-10-30 提交）：截至 2026-09-26，TTM 经营现金流 174.7 亿、CapEx 137.0 亿、费用化利息 11.9 亿、资本化利息 10.4 亿、一年内到期债务 38.2 亿美元，OCF 口径覆盖 3.49 倍（对冲），扣 CapEx 后降至 0.75 倍（计入资本化利息 0.62 倍），跨入投机姿态。
 - [Taiwan Semiconductor Manufacturing Company：Q3 2026 Form 6-K 业绩简报](https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26presentatione.htm): TSMC 2026 年第 3 季度 Form 6-K 业绩简报（2026-10-15 提交 SEC）：披露先进制程占比、晶圆产能爬坡、毛利率表现及客户预收货款与长期产能安排。
 - [Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm): Amazon 2026 年第三季度 Form 10-Q（2026-10-30 提交 SEC）：截至 2026-09-30，现金及有价证券 114,226 M 美元、长期债务面值 180,887 M、融资租赁 17,955 M、融资义务 11,565 M、未归属 RSU 223.3 M 股；披露表外未起租租赁承诺 1,649.2 亿美元、设备与无条件采购承诺 1,596.4 亿美元、TTM 未付 PP&E 变动 +267.8 亿美元，以及 2,988.0 亿美元三级流动性 AI 实验室投资（含 Anthropic 与 OpenAI 优先股及可转债）对应 5,780 亿美元 AWS RPO。
 - [Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm): Caterpillar 2026 年第三季度 Form 10-Q（2026-11-04 提交 SEC）：截至 2026-09-30，客户预付款与合同负债升至 8,706 M 美元（环比 +19.6%、同比 +96.8%，前 9 个月净流入 4,002 M 美元占 MP&E 经营现金流 11,534 M 约 35%）；发电板块高景气（Q3 +30%、积压 780 亿美元）与工程机械 Q4 16 亿美元经销商去库形成周期背离；MP&E 制造口径外部净债务 775 M、TTM 经营现金流 16,067 M、CapEx 2,831 M、利息 525 M、一年到期本金 36 M（双口径覆盖 28.64 倍 / 23.59 倍，对照合并 13,035 M 一年到期债务中 99.7% 属 Cat Financial）；质保准备 1,794 M、未执行回购授权 7,192 M 美元，Rail 由 P&E 内部分部重分类至 RI。
+- [ASML Holding N.V.：FY2025 Form 20-F 年度报告](https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm): ASML 2025 财年 Form 20-F（2026-02-25 提交）：披露 2025 年总净销售额 326.67 亿欧元（2024 年 282.63 亿欧元），其中中国大陆收入由 2024 年 101.95 亿欧元（36.1%）降至 2025 年 95.20 亿欧元（29.1%），台湾 25.5%、韩国 25.0%，并详述荷美对 EUV、特定 DUV 与量测设备的出口许可管制。
 
 ## Content relations
 ```json

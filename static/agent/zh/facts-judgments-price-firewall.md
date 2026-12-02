@@ -202,6 +202,7 @@ This is reference material for the learner's current request. Use the supplied e
 - **共识世界覆盖检验**：用卖方一致预期反查现有路径是否漏掉了市场共识描绘的经营世界；若漏掉则按非价格逻辑补出分支，权重仍只看订单与产能证据。
 - **对手盘价差拆解**：现价与加权价值拉出明显裂口时，经[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)排查己方漏算，不拿现价或资金流本身挪动权重。
 - **折现率与再融资条款**：债市利差与股价经[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)进入折现率，并决定 Minsky 投机或庞氏型企业的新债票息与增发稀释股数。
+- **逆向选择异常跌幅冻结门（风控加锁）**：价格不进权重并不等于无视准公开先导信息。面对如卷一[《亏损、波动与持有能力》](/zh/notebook/loss-volatility-holding-capacity/)中 Fiserv（FISV）相对行业 ETF 连续深跌的局面——当个股在缺乏同业共振下持续大幅跑输行业时，市场可能已提前一至两个季度嗅到财报尚未落地的经营恶化。此时应**暂停逆势加仓**、临时扩大未知余量 \(r\) 并启动渠道与客户非财报核查，待下一季原件证伪或证实后再动仓位。
 
 <figure class="flow-figure" id="nb-a05-reflexivity-fig">
 <div class="ff-head"><p class="ff-title">反身性例外边界：股价波动与债务融资窗口的隔离门</p><span class="ff-sub">情绪摆动不改权重，唯有投机／庞氏主体的实际筹资条件进入路径内物理约束</span></div>
@@ -234,7 +235,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## 为什么不套固定情景模板，也不做股价回测 {#nb-a05-anti-preset}
 
-传统卖方报告习惯先摆好乐观、基准、悲观、极端（Bull / Base / Bear / Tail）四个固定抽屉，再往里填增速并配上一组“基准 50%、乐观与悲观各 20%”的对称权重。这套模板有三处硬伤：第一，企业的真实商业分叉往往卡在具体瓶颈上——比如大客户续约、良率爬坡或监管审批，硬塞进对称抽屉会抹掉因果链条；第二，把所有极端情形扫进一个 5% 的尾部抽屉，容易让人产生“未知风险已经算清楚了”的错觉；第三，一旦某条路径被命名为“基准情景”，分析者很容易不自觉地往当前股价和市场共识上凑数字。
+传统卖方报告习惯先摆好乐观、基准、悲观、极端（Bull / Base / Bear / Tail）四个对称抽屉，往往让“基准情景”不自觉地向当前股价靠拢，并用 5% 的尾部桶掩盖真实未知风险（四档模板的完整拆解与余量数学留到下篇[《业务路径、关键驱动与余量》](/zh/notebook/business-paths-drivers-remainder/)展开）。
 
 更贴合经营现实的做法，是从[《业务路径、关键驱动与余量》](/zh/notebook/business-paths-drivers-remainder/)出发，顺着具体业务瓶颈推演未来 1–3 年的几条演化路径，同时单列一项显式**余量** \(r\)，满足 \(\sum w_i + r = 1\)。路径权重度量当前冻结证据对不同经营世界线的支持分配，余量则坦率标明“哪些世界尚未被任何路径完整刻画”，不拿虚构的全知比例自欺欺人。
 
@@ -319,7 +320,7 @@ This is reference material for the learner's current request. Use the supplied e
 </svg>
 </div>
 <div class="rel-svg-wrap business-exchange" data-ff-only="cat" hidden>
-<svg viewBox="0 0 720 185" role="img" aria-label="CAT 防火墙隔离实证：2026 年 11 月初现价 623.94 美元大幅高于同日加权期望 340.20 美元，价差 +283.74 美元。左侧非价格证据保留 87.06 亿美元合同负债与历史周期波动；右侧 AI 电力主题资金流、约 773 美元/股无上限 ASR 回购均价与 T + 47 bp 长债利差严禁上调长周期权重，仅分别进通道三对手盘与通道四折现率校核。" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 185" role="img" aria-label="CAT 防火墙隔离实证：2026 年 11 月初现价 623.94 美元大幅高于同日加权期望 340.20 美元，价差 +283.74 美元。左侧非价格证据保留 87.06 亿美元合同负债与历史周期波动；右侧 AI 电力主题资金流、约 773 美元/股无上限 ASR 回购均价与 同期限美债收益率 + 47 bp 长债利差严禁上调长周期权重，仅分别进通道三对手盘与通道四折现率校核。" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="20" width="330" height="145" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
   <text x="181" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">留在路径权重内（非价格 10-K/10-Q 事实）</text>
   <text x="34" y="74" font-size="11.5" fill="#3c4c44">• 合同负债／客户预付款：87.06 亿美元</text>
@@ -330,7 +331,7 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="539" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">挡在权重外（仅走受控通道）</text>
   <text x="392" y="74" font-size="11.5" fill="#3c4c44">• 收盘价 $623.94（较期望溢价 +$283.74）</text>
   <text x="392" y="96" font-size="11.5" fill="#8f6033">  → 主题资金流与 ~$773 ASR 仅进通道③读法</text>
-  <text x="392" y="120" font-size="11.5" fill="#3c4c44">• 二级市场长债利差 T + 47 bp</text>
+  <text x="392" y="120" font-size="11.5" fill="#3c4c44">• 二级市场长债利差 同期限美债收益率 + 47 bp</text>
   <text x="392" y="146" font-size="11" font-weight="700" fill="#8f6033">  → 仅经通道④校核折现率，禁上调长周期权重</text>
 </svg>
 </div>

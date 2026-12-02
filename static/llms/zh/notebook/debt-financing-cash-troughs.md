@@ -25,6 +25,8 @@
 \text{净债务} = \text{总有息债务} - \text{非受限现金及短期投资}.
 \]
 
+两段刚走完的真实历史案例说明了忽略表外刚性义务与期限错配的代价：共享办公平台 **WeWork Inc.**（WE）在 FY2022 Form 10-K 资产负债表上背负 **16,496 M 美元**经营租赁负债，附注披露的未来未折现最低租赁承诺更达 **279 亿美元**，长期刚性租金与灵活短租收入的期限错配最终引发 2023 年 11 月 Chapter 11 破产重组；[^we-10k-22] 同年 3 月，**Silicon Valley Bank**（SIVB）则因把高集中度无保险活期存款配置进 **913 亿美元**长久期持有至到期（HTM）债券（2022 年末未实现亏损逾 **150 亿美元**），在加息与恐慌中遭遇单日 **420 亿美元**存款挤兑而于次日关闭。[^svb-fed]
+
 算减项时有一条硬边界：**受限现金**（Restricted Cash）不能算进来。托管保证金、偿债专户存款虽会并入现金流量表期末余额，企业却无法挪去偿还一般债务——如 **The Boeing Company**（BA）与 **AT&T Inc.**（T）2025 年末便分别剔除了 7.4 亿与 2.9 亿美元。[^ba-10k]，[^t-10k] 把三家公司的四层口径并排摊开，账面与真实的落差就很清楚：
 
 债务与流动性的四层拆解：从账面净债务到表外承诺
@@ -146,6 +148,8 @@ Boeing FY2024–FY2025（M 美元）：2024 FCF −14,310，被迫于 2024 年 1
 
 这轮巨额融资帮 BA 跨过了 2024 年末的流动性悬崖，债务存量本身依然压在账上。2025 年主业自由现金流仍未转正，2026 年迎面又是一道 **83.5 亿美元**债墙（其中逾七成是 2.20%–2.50% 的低息旧债），每年逾 31 亿美元的利息与优先股息依旧沉重；老股东保住了公司存续，代价是把未来复苏后超过五分之一的每股收益永久分给了增发资金。[^ba-10k]
 
+把上述两把偿债标尺与现金低谷合在一起，就可以借经济学家 Hyman Minsky 的三分法给任何非金融企业的融资姿态定档，作为后续卷五估值桥接的共同语言：**对冲型（Hedge）**指内生现金流足以同时覆盖利息与当期到期本金（如净现金充裕的 MSFT）；**投机型（Speculative）**指现金流够付利息，但到期本金需要借新还旧（多数正常发债企业）；**庞氏型（Ponzi）**指连当期刚性本息都必须依赖持续新增外部融资或变卖资产才能填平（如流动性收紧前的 WE，或陷入现金低谷时的 BA）。这套三分法会在卷五[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)接进普通股稀释与融资窗口测算。
+
 读 BA 的 FY2025 利润表时，还要警惕一个误导偿债判断的细节：账面营业利润看似转正至 **+4,281 M 美元**，仿佛足以覆盖当年利息；翻开现金流量表才会发现，其中包含 **9,672 M 美元**一次性资产处置收益，剔除后主业盈利与自由现金流均仍为负值。[^ba-10k] 怎样把一次性项目、非 GAAP 调整与经常性盈利拆干净，正是下一篇[《盈利质量与可比口径》](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)要解决的问题。
 
 [^msft-10k]: Microsoft Corporation，[FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm)（2026-07-29 提交，截至 2026-06-30），Consolidated Balance Sheets、Other Income (Expense), Net、Note 10 Debt 与 Note 13 Leases（含 66,594 M 美元融资租赁、21,925 M 美元经营租赁及 3,291 亿美元未起租数据中心等租赁承诺）。
@@ -153,3 +157,6 @@ Boeing FY2024–FY2025（M 美元）：2024 FCF −14,310，被迫于 2024 年 1
 [^t-10k]: AT&T Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/732717/000073271726000120/t-20251231.htm)（2026-02-09 提交，截至 2025-12-31），Consolidated Statements、Debt（含 120 亿美元循环信贷 3.75 倍净债务／EBITDA 契约、2026–2030 年到期利率阶梯及 2025–2026 年新发债票息）、Leases 与 Restricted Cash 附注。
 [^ba-10k]: The Boeing Company，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm)（2026-01-30 提交，含 FY2023–FY2025 三年比较报表），Consolidated Statements、Debt（含 100 亿美元循环信贷与 2026–2030 年到期表）、Leases、Cash Flows（含 742 M 美元受限现金及 9,672 M 美元资产处置收益）与 Shareholders’ Equity（含 2024 年 10 月普通股与 6.00% A 系列强制可转优先股发行条款）。
 [^hyoas]: ICE Data Indices / FRED，[ICE BofA US High Yield Index Option-Adjusted Spread（BAMLH0A0HYM2）](https://fred.stlouisfed.org/series/BAMLH0A0HYM2)，美国高收益企业债期权调整利差基准（2008 年 12 月峰值 21.82%、2020 年 3 月峰值 10.87%）。
+
+[^we-10k-22]: WeWork Inc.，[FY2022 Form 10-K（截至 2022-12-31）](https://www.sec.gov/Archives/edgar/data/1813756/000181375623000016/we-20221231.htm)，2023-03-29 提交，合并资产负债表经营租赁负债（16,496 M 美元）及附注未来未折现最低租赁承诺（279 亿美元）。
+[^svb-fed]: Board of Governors of the Federal Reserve System，[Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank](https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf)，2023-04-28，关于 2022 年末 913 亿美元 HTM 债券、逾 150 亿美元未实现亏损与 2023-03-09 单日 420 亿美元存款挤兑的官方复盘。

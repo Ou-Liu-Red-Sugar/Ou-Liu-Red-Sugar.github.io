@@ -184,9 +184,11 @@ This is reference material for the learner's current request. Use the supplied e
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261202a">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
-沿着 AI 算力投资链条把上下游财报并排摆开，会出现一幅反直觉的对照：站在扩产前沿的 Amazon（AMZN）、Oracle（ORCL）与 CoreWeave（CRWV），扣除资本开支后的自由现金流对利息及一年内到期本金覆盖率分别为 −4.01 倍、−2.26 倍与 −1.75 倍，连当期本息都无法靠内生自由现金流覆盖（落入借新还旧也填不上缺口的 Minsky 庞氏区）；而上游芯片、光刻代工与电力设备卖方，却留存了丰厚的营业利润与当期现金流。
+2000 至 2001 年电信基础设施投资热潮退去时，网络设备龙头 **Cisco Systems**（CSCO）在 2001 财年第三季度一次性计提了 **22.49 亿美元**过剩存货减值（直接计入销售成本），紧接着 2002 财年营收从 22,293 M 美元回落 15.2% 至 18,915 M 美元。[^csco-10k] 景气高点时，上游设备厂账面毛利丰厚，甚至通过旗下金融部门（Cisco Systems Capital）向高杠杆新兴电信运营商放贷促成设备采购；一旦下游买方外部融资断裂，卖方账上的利润不仅迅速回吐，前期锁定在供应链里的不可撤销采购承诺和融资应收款也一并回流成真实损失。
 
-承接[《客户、产品与收费方式》](/zh/notebook/customers-products-pricing/)与[《成本结构与经营杠杆》](/zh/notebook/cost-structure-operating-leverage/)，本篇沿三张报表追查三笔跨企业账目：利润为何停在少数瓶颈环节，买方预付款怎样提前转移现金流，以及表外担保和厂商融资又怎样把下游信用风险背回上游肩上。
+这一历史闭环揭示了产业链研究的重心：单看一家公司财报很难辨明利润的持久度，必须把上下游报表并排对齐。先用一笔 **100 元算力机房小账**建立直觉——假设买方花 100 元新建机房：其中 55 元买独占芯片（卖方拿走 30 元营业利润）、30 元买电力与机柜（卖方拿走 7 元）、15 元交给标准化组装厂（卖方只留 1 元）；若买方还提前打给设备厂 20 元订金（买方现金流出提前、卖方经营现金流 OCF 即前文所称 CFO 提前增厚），同时上游芯片商为了促成交易又替买方担保了 15 元机房租约，账面上的利润、现金流与信用风险便彻底分了家。
+
+承接[《客户、产品与收费方式》](/zh/notebook/customers-products-pricing/)与[《成本结构与经营杠杆》](/zh/notebook/cost-structure-operating-leverage/)，下面以 CSCO 历史周期为镜，再把这套三表追踪框架放进 2026 年三季报截面的 AI 算力扩产链做当代压力检验（下游买方自由现金流转负的融资底线分析留到卷四[《债务、融资与现金低谷》](/zh/notebook/debt-financing-cash-troughs/)与卷五[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)系统展开）。
 
 ## 利润池为什么停在少数卡位 {#nb-d05-margin-pool}
 
@@ -293,9 +295,9 @@ This is reference material for the learner's current request. Use the supplied e
 
 <span data-text-versions id="nb-d05-text-note20c">核对预收款现金含量时，不能只看现金流量表那一行的增额，还要翻进附注核查退还条款与对手方质量。TSM 2026 年二季报附注 20c 约定，客户预付款经双方同意可退回或抵扣应收账款[^tsm-6k]；云租赁侧的 ORCL 押金与 CRWV 递延收入已占当期 OCF 三分之二以上[^orcl-10q]<sup>，</sup>[^crwv-10q]，将其视作内生盈利会高估偿债能力<span data-text-detail>（在 XBRL 现金流量标签中，ORCL 把客户押金单列为 `ProceedsFromDepositsFromCustomers`，过去 12 个月达 160.0 亿美元；测算买方资金跑道时要把这笔依赖续约流水的押金与内生 OCF 剥离开，避免重复计入长期偿债来源）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-## 表外担保与厂商融资：下游庞氏风险怎样逆向回流 {#nb-d05-guarantees-vendor}
+## 表外担保与厂商融资：下游资金风险怎样逆向回流 {#nb-d05-guarantees-vendor}
 
-比预付款时间错位更隐蔽的，是信用风险的逆向传导。常规理解里，上游卖方卖出高毛利芯片或设备后风险即告结束，下游买方背着负自由现金流去外部市场举债即可。但当算力基础设施的单体投资额跨越百亿乃至千亿美元、而部分云与模型客户尚未取得投资级信用评级时，项目方与贷方往往拒绝独自承担租赁违约风险，转而要求最上游、资产负债表最干净的芯片供应商签下兜底合约。
+比预付款时间错位更隐蔽的，是信用风险的逆向传导。常规理解里，上游卖方卖出高毛利芯片或设备后风险即告结束，下游买方背着负自由现金流去外部市场举债即可。但 CSCO 在 2001 年已经给出反例：当供应商为了维持订单增速亲自向高杠杆客户放贷或担保时，卖方实际上是在替自己兜底应收款。但当算力基础设施的单体投资额跨越百亿乃至千亿美元、而部分云与模型客户尚未取得投资级信用评级时，项目方与贷方往往拒绝独自承担租赁违约风险，转而要求最上游、资产负债表最干净的芯片供应商签下兜底合约。
 
 这种逆向回流首先走通了两条卖方通道：一是**表外租赁与残值担保**——NVDA 与 AVGO 报表正文几乎不见沉重有息债务，却在附注与 Form 8-K 合计签下约 1,515 亿美元表外担保[^nvda-8k]<sup>，</sup>[^avgo-8k]，一旦下游利用率不及预期或非投资级租户违约即转为真实赔付；二是**厂商融资应收款膨胀**——DELL 旗下金融服务部门向买方提供销售型租赁，交货当季照常确认整机收入与利润，现金却被锁进多年分期应收款并直接拖累当期 OCF[^dell-10q]。
 
@@ -410,6 +412,8 @@ This is reference material for the learner's current request. Use the supplied e
 [^amzn-10q]: Amazon.com, Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交，AI 实验室投资余额与 AWS RPO 披露。
 [^nvda-10q]: NVIDIA Corporation，[FY2027 Q2 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm)，2026-08-26 提交，资产负债表有价债务证券及 Commitments and Contingencies 附注。
 
+[^csco-10k]: Cisco Systems, Inc.，[FY2001–FY2002 Form 10-K（SEC EDGAR 档案）](https://www.sec.gov/edgar/browse/?CIK=0000858877)，2001 财年第三季度 22.49 亿美元过剩存货减值、Cisco Systems Capital 供应商融资与不可撤销采购承诺，以及 FY2001（22,293 M 美元）至 FY2002（18,915 M 美元）营收回落 15.2%。
+
 
 ## Sources
 - [ASML Holding N.V.：2026 年 Q3 Form 6-K（US GAAP 合并财务报表）](https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/financial_statementsxusx.htm): ASML 2026 年第三季度 Form 6-K（2026-10-14 提交 SEC）：截至 2026-09-27 非流动合同负债增至 93.0 亿欧元（Q3 单季增加 57.3 亿欧元），营运资金流入占 Q3 经营现金流的 59.4%；Q3 TTM 自由现金流对利息及短期债务覆盖率升至 11.42 倍（高于 FY25 20-F 的 6.16 倍）。
@@ -420,6 +424,7 @@ This is reference material for the learner's current request. Use the supplied e
 - [NVIDIA Corporation：2026-08-17 Form 8-K（OpenAI / SB Energy 4.25 GW 租赁担保）](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm): NVIDIA 2026-08-17 提交的 Form 8-K：披露为 SB Energy Portsmouth 4.25 GW 园区向 OpenAI 关联主体提供的最高 1,050 亿美元租赁担保（预计 FY2029 起租），约定当承租方取得投资级信用评级时担保终止，展示下游信用风险如何通过表外担保回流算力芯片供应商。
 - [Taiwan Semiconductor Manufacturing Company Limited：2026 年 Q2 Form 6-K（合并财报与附注 20c）](https://www.sec.gov/Archives/edgar/data/1046179/000104617926000541/a2026q2consolidatedreport-.htm): TSMC 2026 年第二季度 Form 6-K（2026-08-14 提交 SEC）：Note 20c 披露截至 2026-06-30 客户产能预付款（暂收客户款）达 2,342.3 亿新台币（流动 1,418.5 亿、非流动 923.7 亿，非流动项半年翻倍以上），同时明确写明经双方同意可退回或抵扣应收账款。
 - [Micron Technology, Inc.：FY2026 Form 10-K（截至 2026-09-03）](https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm): Micron Technology 2026 财年 Form 10-K（2026-10-09 提交 SEC）：记录 HBM 与存储景气高峰期的高毛利率与扩产承诺，配合约 1,340 亿美元 RPO 及 FY27 超 500 亿美元资本开支计划，说明 L3 存储层在 1–4 季传导时滞下的盈利与资本开支剧烈摆动。
+- [Cisco Systems, Inc.：FY2001–FY2002 Form 10-K（SEC EDGAR 档案，CIK 0000858877）](https://www.sec.gov/edgar/browse/?CIK=0000858877): Cisco Systems FY2001（截至 2001-07-28）与 FY2002（截至 2002-07-27）Form 10-K 档案：Q3 FY2001 计入销售成本的 22.49 亿美元过剩存货减值、Cisco Systems Capital 供应商融资与不可撤销采购承诺，以及营收由 22,293 M 美元回落 15.2% 至 18,915 M 美元的历史闭环记录。
 - [Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm): Amazon 2026 年第三季度 Form 10-Q（2026-10-30 提交 SEC）：截至 2026-09-30，现金及有价证券 114,226 M 美元、长期债务面值 180,887 M、融资租赁 17,955 M、融资义务 11,565 M、未归属 RSU 223.3 M 股；披露表外未起租租赁承诺 1,649.2 亿美元、设备与无条件采购承诺 1,596.4 亿美元、TTM 未付 PP&E 变动 +267.8 亿美元，以及 2,988.0 亿美元三级流动性 AI 实验室投资（含 Anthropic 与 OpenAI 优先股及可转债）对应 5,780 亿美元 AWS RPO。
 - [Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm): Caterpillar 2026 年第三季度 Form 10-Q（2026-11-04 提交 SEC）：截至 2026-09-30，客户预付款与合同负债升至 8,706 M 美元（环比 +19.6%、同比 +96.8%，前 9 个月净流入 4,002 M 美元占 MP&E 经营现金流 11,534 M 约 35%）；发电板块高景气（Q3 +30%、积压 780 亿美元）与工程机械 Q4 16 亿美元经销商去库形成周期背离；MP&E 制造口径外部净债务 775 M、TTM 经营现金流 16,067 M、CapEx 2,831 M、利息 525 M、一年到期本金 36 M（双口径覆盖 28.64 倍 / 23.59 倍，对照合并 13,035 M 一年到期债务中 99.7% 属 Cat Financial）；质保准备 1,794 M、未执行回购授权 7,192 M 美元，Rail 由 P&E 内部分部重分类至 RI。
 - [CoreWeave, Inc.：2026 年 Q2 Form 10-Q（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm): CoreWeave 2026 年第二季度 Form 10-Q（2026-08-12 提交 SEC）：截至 2026-06-30，现金及有价证券 5,539 M 美元、总债务 35,551 M 美元、12 个月到期债务 7,513 M 美元（区分追索与非追索部分，对应 XBRL 年报代理口径 6,180 M）、TTM 经营现金流 69.1 亿（含递延收入流入 47.96 亿，占比 69.4%；期末递延收入 96.92 亿美元）、CapEx 205.7 亿、表外未起租租赁 355.0 亿美元（另有 147.0 亿 393 MW 容量上限），以及单季前三大客户集中度（36%、26%、10%）。

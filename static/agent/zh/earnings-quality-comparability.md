@@ -38,7 +38,7 @@ This is reference material for the learner's current request. Use the supplied e
       "version": "2026-11-27 核对 SEC.gov"
     },
     {
-      "source_id": "nb-e06-snow-fy26",
+      "source_id": "nb-e02-snow-fy26",
       "access": {
         "kind": "html_full_text",
         "uri": "https://www.sec.gov/Archives/edgar/data/1640147/000162828026011631/fy2026q4earnings.htm"
@@ -48,7 +48,7 @@ This is reference material for the learner's current request. Use the supplied e
         "scope": "核对 SNOW 总收入 4,683.9 M、GAAP 归属净亏损 −1,331.6 M（337.5 M 股，EPS −3.95）、SBC 相关加回 +1,710.7 M、无形资产摊销 +110.1 M、退租减值 +108.6 M、税项调节 −138.2 M、Non-GAAP 归属净利润 +465.9 M（372.3 M 稀释股，EPS 1.25）、CFO +1,221.9 M 及融资回购+归属税流出 −1,546.4 M。",
         "purpose": "核对高 SBC 公司借调节表扭亏、反稀释股数跃升及现金流回购对冲实证。"
       },
-      "title": "Snowflake Inc.：FY2026 Q4 及全财年业绩公告（EX-99.1）与 Form 10-K（截至 2026-01-31）",
+      "title": "Snowflake Inc.：FY2026 Q4 及全财年业绩公告（EX-99.1，截至 2026-01-31）",
       "authors": [
         "Snowflake Inc."
       ],
@@ -321,6 +321,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 **Richard G. Sloan** 在 1996 年检验了三十年间四万余个美股公司年度样本后发现，靠应收账款激增、存货积压或费用资本化撑起的“高应计盈利”，次年持续性明显弱于有现金流托底的盈利；市场常常只盯利润数字，导致高应计公司随后一年普遍跑输。[^sloan-1996]
 
+有两类跨准则与并购期常见失真，光看当期利润表很难察觉：一是**研发与软件资本化差异**——在国际财务报告准则（IFRS IAS 38）或美股内部开发软件准则（ASC 350-40）下，把原本该计入当期费用的研发支出资本化为无形资产，会同时抬高当期营业利润与经营现金流（流出被挪进了投资现金流），横向对比时必须把资本化研发支出重新还原；二是**连续并购积累的商誉与品牌减值风险**——例如 **The Kraft Heinz Company**（KHC）在激进并购整合后多年呈现高账面利润率，却在 FY2018 Form 10-K 中一次性确认约 **154 亿美元**第四季度（全年累计 **159 亿美元**，含约 70 亿美元商誉与 89 亿美元 Kraft、Oscar Mayer 等商标）非现金减值，暴露出长期压缩品牌投入换取短期利润的真实代价。[^khc-10k-18]
+
 不过，这一比值切忌机械照套，双向背离都得顺着现金流量表查明原因。CFO 远低于净利，有时只因偶发大额付款，例如 KO FY25 付清一次性 fairlife 尾款，还原后便回到 1 倍以上；[^ko-fy25] CFO 远高于净利，则要分清是 MSFT 式折旧与预收款支撑（仍须对照[《利润、资本开支与现金》](/zh/notebook/profit-capex-cash/)查资本开支），还是 SNOW 式被巨额 SBC 加回撑胖的假象。[^msft-fy26]<sup>，</sup>[^snow-fy26]
 
 **第二道体检**查**会计估计变动**。一台数据中心服务器到底能用 4 年、5.5 年还是 6 年，并没有固定物理标准，全凭管理层估计。近年来算力开支大增，**Meta Platforms**（META）与 **Alphabet**（GOOGL）等云巨头陆续拉长了服务器折旧年限：[^meta-10k-25]<sup>，</sup>[^googl-10k-23] 账面折旧一降，当期 GAAP 利润立刻变厚，可公司银行账户并没有多进一分钱。
@@ -354,7 +356,9 @@ This is reference material for the learner's current request. Use the supplied e
 
 **第三道体检**核对**基本股数与稀释股数**（Basic vs Diluted）。盈利质量不只看分子，分母变动同样决定每一股能分到多少利润。基本股数只算已发行普通股，稀释股数还会计入尚未归属的 RSU、价内期权和可转债等潜在新股。
 
-<span data-text-versions id="nb-e06-text-estimate">常被忽略的陷阱叫**反稀释规则**（Anti-dilution）：公司在 GAAP 亏损时，把潜在新股放进分母反而会把每股亏损除小，因此准则规定亏损期一律跳过潜在稀释股份。结果一朝转盈，这些潜伏股份会瞬间涌进分母——SNOW FY26 的股数就在转盈口径下猛跳 **10.3%**，而成熟巨头 MSFT 的基本与稀释股数几乎重合<span data-text-detail>（实务中还有三项会计细则直接影响可比性：一、依 ASC 250，折旧年限调整属于“会计估计变更”，只用未来适用法把剩余账面净值摊到拉长后的剩余年限，不追溯重述上年，因此变更首年的同比增速会被垫高；二、税务折旧按税法加速折旧表独立申报，账面延寿不改变当期实付现金税，只改变递延所得税负债；三、稀释股数计算中，期权与 RSU 通常按库存股法 Treasury Stock Method 扣减行权款可购回股数，可转债采用假设转换法 If-Converted Method，同时在分子加回税后债息并在分母加上全部可转股份。股数实证：SNOW FY26 亏损期反稀释锁在 337.5 M 股，转入 Non-GAAP 盈利后计入 23.7 M 股员工股权激励与 14.6 M 股可转债潜在转股、扣减 3.5 M 股看涨期权上限对冲 Capped Calls，跳升至 372.3 M 股，将 EPS 从 1.38 美元压低至 1.25 美元；MSFT FY26 基本股数 7,429 M 对稀释股数 7,453 M，差幅仅 0.3%）</span>。[^snow-fy26]<sup>，</sup>[^msft-fy26]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e06-text-depr-rule">折旧年限调整在准则上属于“会计估计变更”，只向前摊薄剩余账面净值而不重述上年，且不影响税法折旧下的当期实付现金税<span data-text-detail>（依 ASC 250，延寿变更首年的营业利润同比增速会被机械垫高；税务端仍按加速折旧表申报，账税差异只变动递延所得税负债，一分钱现金也没多进账）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+
+<span data-text-versions id="nb-e06-text-estimate">常被忽略的股数陷阱叫**反稀释规则**（Anti-dilution）：公司在 GAAP 亏损时，把潜在新股放进分母反而会把每股亏损除小，因此准则规定亏损期一律跳过潜在稀释股份。结果一朝转盈，这些潜伏股份会瞬间涌进分母——SNOW FY26 的股数就在转盈口径下猛跳 **10.3%**，而成熟巨头 MSFT 的基本与稀释股数几乎重合<span data-text-detail>（计算规则上，期权与 RSU 按库存股法 Treasury Stock Method 扣减行权款可购回股数，可转债按假设转换法 If-Converted Method 在分子加回税后债息并在分母计入全部转股。SNOW FY26 亏损期反稀释锁在 337.5 M 股，转盈后计入 23.7 M 股员工股权激励与 14.6 M 股可转债、扣减 3.5 M 股 Capped Calls，跳升至 372.3 M 股，将 EPS 从 1.38 美元压低至 1.25 美元；MSFT FY26 基本 7,429 M 对稀释 7,453 M 股，差幅仅 0.3%）</span>。[^snow-fy26]<sup>，</sup>[^msft-fy26]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure e06-quality-panel" id="nb-e06-quality-panel" data-ff-views>
 <div class="ff-head"><p class="ff-title">GAAP 盈利质量的三道体检：现金、折旧与分母</p><div class="ff-switch" role="group" aria-label="切换体检项" hidden><button type="button" data-ff-view-choice="cash" aria-pressed="true">① 现金印证</button><button type="button" data-ff-view-choice="dep" aria-pressed="false">② 折旧延寿</button><button type="button" data-ff-view-choice="shares" aria-pressed="false">③ 分母稀释</button></div></div>
@@ -406,10 +410,13 @@ This is reference material for the learner's current request. Use the supplied e
 [^meta-10k-25]: Meta Platforms, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm)，截至 2025-12-31，Note 1（Use of Estimates）关于服务器与网络资产延至 5.5 年减少折旧 2.92 B、增加净利润 2.59 B 美元（稀释 EPS +1.00 美元）的披露。
 [^googl-10k-23]: Alphabet Inc.，[FY2023 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm)，2024-01-31 提交，Note 1（Use of Estimates）关于服务器折旧由 4 年延至 6 年减少折旧 3.9 B、增加净利润 3.0 B 美元（每股 +0.24 美元）的披露。
 
+[^khc-10k-18]: The Kraft Heinz Company，[FY2018 Form 10-K（截至 2018-12-29）](https://www.sec.gov/Archives/edgar/data/1637459/000163745919000049/0001637459-19-000049-index.htm)，2019-06-07 提交，Item 7 与 Note 10 Goodwill and Intangible Assets（第四季度约 154 亿美元、全年累计 159 亿美元商誉与无形资产减值）。
+
 
 ## Sources
 - [The Coca-Cola Company：FY2025 全年业绩与 Form 10-K（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm): Coca-Cola 2025 财年（截至 2025 年 12 月 31 日，Form 10-K 于 2026 年 2 月 20 日提交）三张主表：净营业收入 47,941 M 美元、营业利润 13,762 M 美元、合并净利润 13,137 M 美元（归属股东 13,107）；因支付 6,069 M 美元 fairlife 或有对价尾款，GAAP 经营现金流为 7,408 M 美元，资本开支 −2,112 M 美元，现金股息 −8,779 M 美元；期末总资产 104,816、总负债 70,541、总权益 34,275。
 - [Microsoft Corporation：FY2026 Q4 及全财年业绩公告与 Form 10-K（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm): Microsoft 2026 年 7 月 29 日披露之 2026 财年（截至 2026 年 6 月 30 日）三张主表：总收入 331,839 M 美元、营业利润 155,237 M 美元、净利润 133,749 M 美元；经营现金流 182,935 M 美元、固定资产资本开支 −115,948 M 美元、投资现金流 −139,500 M 美元、融资现金流 −52,546 M 美元；期末总资产 758,376 M 美元（固定资产净值 313,076、现金及等价物 20,935）、总负债 315,989、股东权益 442,387。
+- [Snowflake Inc.：FY2026 Q4 及全财年业绩公告（EX-99.1，截至 2026-01-31）](https://www.sec.gov/Archives/edgar/data/1640147/000162828026011631/fy2026q4earnings.htm): Snowflake 2026 财年（截至 2026 年 1 月 31 日，2026 年 2 月 25 日发布；对应经审计 Form 10-K 于 2026 年 3 月 20 日提交）：总收入 4,683.9 M 美元（+29.2%）、营业成本 1,537.8、GAAP 净亏损 −1,329.0，零存货；期末应收账款 1,303.7（上年 922.8）、应付账款 145.6（上年 169.8）、短期递延收入 3,347.0（上年 2,580.0，占全年收入 71.5%）；全年经营现金流 +1,221.9 M 美元，其中递延收入净增贡献 +755.2 M 美元现金流入。
 - [Warren Buffett：Berkshire Hathaway 2015 Shareholder Letter](https://www.berkshirehathaway.com/letters/2015ltr.pdf): Warren Buffett 2015 年致股东信（2016-02-27 发布）关于无形资产摊销、股权激励费用与折旧 / EBITDA 的讨论：区分收购记账形成的客户关系摊销与软件等真实耗损摊销，反驳将股权激励（Stock-based compensation）剔除出盈利的做法，并警示折旧通常是真实经济成本、不可用 EBITDA 作为重资产估值替代。
 - [Alphabet Inc.：FY2023 Form 10-K（截至 2023-12-31）](https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm): Alphabet 2023 财年年报（2024-01-31 提交）Note 1（Use of Estimates）与主表：自 2023 财年起将服务器预计使用年限由 4 年延至 6 年、部分网络设备由 5 年延至 6 年，2023 全年因此减少 GAAP 折旧费用 3.9 B 美元，增加 GAAP 净利润 3.0 B 美元或每股基本及稀释收益 0.24 美元；全年营业利润 84,293 M、净利润 73,795 M、经营现金流 101,746 M 美元。
 - [HP Inc.：FY2025 与 FY2024 全财年业绩公告（EX-99.1，截至 2025-10-31）](https://www.sec.gov/Archives/edgar/data/47217/000004721725000068/hp103125exhibit991q425.htm): HP Inc. 2025 年 11 月 25 日披露 FY2025 业绩公告（并对照 2024-11-26 披露之 FY2024 业绩公告）：FY25 GAAP 净利润 2,529 M 美元（稀释 EPS 2.65 美元，稀释股数 953 M），Non-GAAP 净利润 2,972 M 美元（稀释 EPS 3.12 美元）；调节项含重组及其他费用 +405 M、并购无形资产摊销 +345 M、特定专利诉讼 +88 M、并购处置费 +45 M、非经营退休金贷项 −13 M 及税务调节 −427 M（Non-GAAP 有效税率 16.0%）。FY23、FY24、FY25 连续三年剔除重组及其他费用分别为 527 M、301 M、405 M 美元，且同日宣布 FY26—FY28 新转型计划，预计再发生约 650 M 美元重组费用（FY26 约 250 M）。
@@ -418,7 +425,7 @@ This is reference material for the learner's current request. Use the supplied e
 - [SEC Financial Reporting Manual Topic 8：Regulation G 与 Regulation S-K Item 10(e)](https://www.sec.gov/about/divisions-offices/division-corporation-finance/financial-reporting-manual/frm-topic-8): SEC 财务报告手册第 8 章（依据 Final Rule 33-8176）：对照列出 Regulation G（适用于全部公开披露，要求最接近 GAAP 对照、定量调节表与反误导条款 Rule 100(b)）与 Regulation S-K Item 10(e)（适用于 10-K / 10-Q / 8-K 等申报材料，要求 GAAP 同等或更高突出度、禁止将过去或未来两年可能重复发生的项目标为非经常性、禁止在 GAAP 主表或附注表内混列 Non-GAAP 指标）。
 - [SEC：Non-GAAP Financial Measures — Compliance & Disclosure Interpretations（C&DI）](https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures): 美国证监会公司金融部非 GAAP 财务指标官方合规与披露解释（最近更新 2022-12-13）：涵盖 Question 100.01（禁止剔除维持业务必需的正常、经常性现金经营费用，不规律间隔发生仍视作经常性）、100.02（跨期一致）、100.03（禁止只剔除费用不剔除收益）、100.04（禁止量身定制的确认与计量口径）、102.03（两年红线）、102.05 / 102.07（禁止每股流动性与每股自由现金流指标）、102.10(a)–(c)（同等或更高突出度与禁止完整 Non-GAAP 利润表）、102.11（税项须单列）及 103.01 / 103.02（EBIT / EBITDA 定义与须调节至 GAAP 净利润）。
 - [Richard G. Sloan（1996）：Do Stock Prices Fully Reflect Information in Accruals and Cash Flows About Future Earnings?](https://publications.aaahq.org/accounting-review/issue/71/3): 发表于 The Accounting Review（Vol. 71, No. 3, pp. 289–315）：以 1962—1991 年 40,679 个美股公司年度样本检验盈利拆解后的现金流成分与应计项成分，发现应计项驱动的盈利持续性显著低于现金流驱动的盈利，而股票市场常过度锚定账面盈利导致高应计公司次年回报落后。
-- [Snowflake Inc.：FY2026 Q4 及全财年业绩公告（EX-99.1）与 Form 10-K（截至 2026-01-31）](https://www.sec.gov/Archives/edgar/data/1640147/000162828026011631/fy2026q4earnings.htm): Snowflake 2026 财年（截至 2026-01-31，2026-02-25 披露 EX-99.1，同期提交 Form 10-K）报表与 GAAP—Non-GAAP 调节表：总收入 4,683.9 M 美元，GAAP 营业亏损 −1,435.2 M、归属股东 GAAP 净亏损 −1,331.6 M（稀释 EPS −3.95 美元，反稀释加权股数 337.5 M）；加回股权激励及相关薪资税 +1,710.7 M（含 1,599.5 M SBC 与约 69.6 M 雇主薪资税）、并购无形资产摊销 +110.1 M、San Mateo 办公退租减值 +108.6 M、并购与债务发行成本等净额 +6.3 M 及扣除所得税效应 −138.2 M 后，Non-GAAP 营业利润 +489.7 M、归属股东 Non-GAAP 净利润 +465.9 M（稀释股数升至 372.3 M，稀释 EPS 1.25 美元）；经营现金流 +1,221.9 M、非 GAAP 自由现金流 +1,120.3 M，但融资现金流项下回购普通股 −873.5 M 与员工股权归属代缴净额结算税 −672.9 M 合计流出 1,546.4 M 美元。
+- [The Kraft Heinz Company：FY2018 Form 10-K（截至 2018-12-29，2019-06-07 提交）](https://www.sec.gov/Archives/edgar/data/1637459/000163745919000049/0001637459-19-000049-index.htm): Kraft Heinz FY2018 Form 10-K（Item 7 与 Note 10 Goodwill and Intangible Assets）：并购整合后于 2018 财年确认约 154 亿美元（全年累计 159 亿美元，含商誉约 70 亿美元及 Kraft、Oscar Mayer 等无固定期限商标约 89 亿美元）非现金减值损失，呈现连续并购商誉积累后的盈利质量与资本配置反例。
 
 ## Content relations
 ```json

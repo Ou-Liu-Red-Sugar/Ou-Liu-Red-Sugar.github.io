@@ -19,12 +19,12 @@
     "zh-investment-horizon-cash"
   ],
   "sources": [
-    "nb-v01-voo-sheet-1",
+    "nb-a04-voo-1",
     "nb-p01-sec-alloc",
     "nb-p01-finra-div",
     "nb-p01-druck-wizards",
     "nb-p01-druck-losttree",
-    "nb-p01-prices",
+    "nb-a04-voo-data-1",
     "nb-p01-tlt",
     "nb-p01-bil",
     "nb-p01-gld",
@@ -38,7 +38,7 @@
   "agent_packet": {
     "required_readings": [
       {
-        "source_id": "nb-v01-voo-sheet-1",
+        "source_id": "nb-a04-voo-1",
         "access": {
           "kind": "selected_chapters",
           "uri": "https://fund-docs.vanguard.com/F0968.pdf"
@@ -50,7 +50,7 @@
         }
       },
       {
-        "source_id": "nb-p01-prices",
+        "source_id": "nb-a04-voo-data-1",
         "access": {
           "kind": "site_full_text",
           "uri": "/notebook/portfolio-basics/cross-asset-daily.csv"
@@ -135,8 +135,8 @@
       "2020 疫情冲击 vs 2022 加息全年：TLT 从 +14.2% 翻转为 −31.2%，传统 60/40 在 2022 年跌 −23.4% 深于全仓 VOO 的 −18.2%，五类多资产组合则收窄至 −9.8%。"
     ],
     "source_ids": [
-      "nb-v01-voo-sheet-1",
-      "nb-p01-prices",
+      "nb-a04-voo-1",
+      "nb-a04-voo-data-1",
       "nb-p01-sec-alloc",
       "nb-p01-cds-fed"
     ]

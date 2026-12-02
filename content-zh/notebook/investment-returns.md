@@ -128,9 +128,9 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 <figcaption>示意图，不对应某家公司的实际股价。公告以后的价格还会受到同期其他消息的影响。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-a01-text-conservation">把合同条款与二级市场定价合在一起看，还会碰上第二条硬约束——**风险收益守恒**。风险不会凭空消失，它只会在交易对手之间转移，或在不同代价形态之间切换：设备商拿到客户预付定金压低了垫资风险，电厂买方就要承担资金提前锁定与需求落空的风险；投资人想用空头或虚值看跌期权截断股市大跌，平时就得付出融资利差、上行封顶或持续的权利金损耗。既然公开共识已经按常态风险给出了常态回报，主动选股就没有必要到处出手，更适合走**宽漏斗、高拒绝率**的路子：借广谱研究淘汰掉绝大多数赔率平庸或已被充分计价的标的，只在基本面出现非共识拐点、且潜在回报足以同时覆盖经营风险、保护成本与交易税费摩擦时才下重注<span data-text-detail>（关于组合层资本过关门槛与取舍见卷六[《从账户目标与研究到资本取舍》](/zh/notebook/account-goals-capital-hurdles/)；不同回报口径的计算规则见[^returns]）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-conservation">把合同条款与二级市场定价合在一起看，还会碰上第二条硬约束——**风险收益守恒**。风险不会凭空消失，它只会在交易对手之间转移，或在不同代价形态之间切换：设备商拿到客户预付定金压低了垫资风险，电厂买方就要承担资金提前锁定与需求落空的风险；投资人想用做空或保险型期权合约截断股市大跌，平时就得付出融资利差、放弃一部分上涨空间，或持续支付保费损耗。既然公开共识已经按常态风险给出了常态回报，主动选股就没有必要到处出手，更适合走**宽漏斗、高拒绝率**的路子：借广谱研究淘汰掉绝大多数赔率平庸或已被充分计价的标的，只在基本面出现非共识拐点、且潜在回报足以同时覆盖经营风险、保护成本与交易税费摩擦时才下重注<span data-text-detail>（关于组合层资本过关门槛与取舍见卷六[《从账户目标与研究到资本取舍》](/zh/notebook/account-goals-capital-hurdles/)；不同回报口径的计算规则见[^returns]）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-<span data-text-versions id="nb-a01-text-protection">同样受制于风险收益守恒，账户防守不能靠全年滚动买入虚值看跌期权硬扛——常态市场里的波动率溢价会持续侵蚀复利。更克制的做法是把保护拆成两道防线：平时依靠不付持续权利金的仓位上限、SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等计息短债储备与稳健资产负债表抗震；等到上下游账目浮现裂痕且预期高度拥挤时，再按隐含波动率（IV）高低阶段性启用期权组合或期货空头，风险释放后及时撤防<span data-text-detail>（两层防线的分工见下图，具体工具取舍见卷六[《组合共同暴露、共因上限与两层防线》](/zh/notebook/portfolio-two-layer-protection/)、按需专题[《信用与尾部风险对冲》](/zh/notebook/credit-tail-risk-hedging/)、[《保证金、对冲与期间现金》](/zh/notebook/settlement-margin-cash/)及[期权策略专题](/zh/notebook/#topic-G)）</span>。[^bil]<sup>，</sup>[^aqr-puts]<sup>，</sup>[^universa-2020]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-protection">同样受制于风险收益守恒，账户防守不能靠全年不间断地买下跌保险硬扛——常态市场里偏贵的保费会持续侵蚀复利<span data-text-detail>（实务中即全年滚动买入虚值看跌期权，在平静市场里持续支付隐含波动率溢价与时间价值损耗）</span>。更克制的做法是把保护拆成两道防线：平时依靠不付持续权利金的仓位上限、SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等计息短债储备与稳健资产负债表抗震；等到上下游账目浮现裂痕且预期高度拥挤时，再按隐含波动率（IV）高低阶段性启用期权组合或期货空头，风险释放后及时撤防<span data-text-detail>（两层防线的分工见下图，具体工具取舍见卷六[《组合共同暴露、共因上限与两层防线》](/zh/notebook/portfolio-two-layer-protection/)、按需专题[《信用与尾部风险对冲》](/zh/notebook/credit-tail-risk-hedging/)、[《保证金、对冲与期间现金》](/zh/notebook/settlement-margin-cash/)及[期权策略专题](/zh/notebook/#topic-G)）</span>。[^bil]<sup>，</sup>[^aqr-puts]<sup>，</sup>[^universa-2020]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure p05-cds-flow" id="nb-a01-philosophy-frame" data-ff-views>
 <div class="ff-head"><p class="ff-title">底层原则与两层组合防线</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="pillars" aria-pressed="true">三条底层原则</button><button type="button" data-ff-view-choice="layers" aria-pressed="false">两层组合防线</button></div></div>
@@ -212,7 +212,7 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 <div class="p05-acard p05-aotc" style="--p05-c:#a8743f">
 <div class="p05-ahead"><strong>市场中性多策略平台</strong><span>Millennium / Citadel</span></div>
 <dl>
-<div><dt>收益机理</dt><dd>剔除大盘与行业净敞口后，依托中央净额清算把风险预算切给多团队并叠加总杠杆。</dd></div>
+<div><dt>收益机理</dt><dd>同时做多看好股票、做空同类对照股以抵消大盘涨跌，再由后台统一轧差清算并放大资金倍数。</dd></div>
 <div><dt>成立逻辑</dt><dd>用机构级净额清算与实时风控把互不相关的选股与交易超额合成为平稳收益曲线。</dd></div>
 <div><dt>禀赋与边界</dt><dd>需主经纪商批发授信与严格回撤止损线；多层费率较高，紧止损机制难以容纳 1–3 年慢变量兑现。</dd></div>
 </dl>
@@ -230,7 +230,7 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 <div class="p05-acard" style="--p05-c:#23695a">
 <div class="p05-ahead"><strong>护城河长期复利</strong><span>Buffett / Munger</span></div>
 <dl>
-<div><dt>收益机理</dt><dd>长期持有高投入资本回报率（ROIC）与强定价权企业，靠利润留存再投资并递延个人资本利得税复利。</dd></div>
+<div><dt>收益机理</dt><dd>长期持有能把留存利润持续投出高回报、且具备定价权的企业，让利润留在公司内部滚雪球并推迟卖出缴税。</dd></div>
 <div><dt>成立逻辑</dt><dd>极低换手率省去摩擦与途中税款损耗，时间站在能够持续把增量资本投出高回报的企业一边。</dd></div>
 <div><dt>禀赋与边界</dt><dd>仰赖永续资本或低成本保险浮存金；买价过高会遭遇多年估值消化期，护城河也可能被技术变迁侵蚀。</dd></div>
 </dl>
@@ -265,7 +265,7 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 <div class="p05-ahead"><strong>本笔记：Agent 时代独立资金</strong><span>有舍有得</span></div>
 <dl>
 <div><dt>收益机理</dt><dd>借 Agent 压低跨公司一手研读成本，聚焦 1–3 年非共识拐点，配合日常仓位缓冲与阶段性衍生品对冲守住底线。</dd></div>
-<div><dt>适配禀赋</dt><dd>无千亿美元容量拖累与季度赎回止损，也无高频机房或机构场外衍生品（OTC）台，专守单路径复利生存。</dd></div>
+<div><dt>适配禀赋</dt><dd>无千亿美元容量拖累与季度赎回止损，也没有高频机房或机构定制场外衍生品柜台，专守单路径复利生存。</dd></div>
 <div><dt>主动所舍</dt><dd>放弃日内价差捕捉、数千标的统计广度、多团队净额杠杆换来的平滑月度曲线，以及不计估值的永续持仓递延税优势、逐笔清算折价兜底与全天候自动均衡。</dd></div>
 </dl>
 </div>

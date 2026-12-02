@@ -20,8 +20,8 @@
   "sources": [
     "nb-e04-fasb-asc280",
     "nb-e04-ko-10k-fy25",
-    "nb-e04-googl-10k-fy25",
-    "nb-e04-msft-10k-fy26"
+    "nb-b01-source-alphabet",
+    "nb-e02-msft-10k-fy26"
   ],
   "agent_packet": {
     "required_readings": [
@@ -50,7 +50,7 @@
         }
       },
       {
-        "source_id": "nb-e04-googl-10k-fy25",
+        "source_id": "nb-b01-source-alphabet",
         "access": {
           "kind": "selected_chapters",
           "uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
@@ -62,7 +62,7 @@
         }
       },
       {
-        "source_id": "nb-e04-msft-10k-fy26",
+        "source_id": "nb-e02-msft-10k-fy26",
         "access": {
           "kind": "selected_chapters",
           "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
@@ -119,8 +119,8 @@
     "source_ids": [
       "nb-e04-fasb-asc280",
       "nb-e04-ko-10k-fy25",
-      "nb-e04-googl-10k-fy25",
-      "nb-e04-msft-10k-fy26"
+      "nb-b01-source-alphabet",
+      "nb-e02-msft-10k-fy26"
     ]
   },
   "reading_profile": {

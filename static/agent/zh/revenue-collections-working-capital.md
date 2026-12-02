@@ -21,7 +21,7 @@ This is reference material for the learner's current request. Use the supplied e
 {
   "required_readings": [
     {
-      "source_id": "nb-e01-nvda-fy26",
+      "source_id": "nb-d01-nvda",
       "access": {
         "kind": "selected_chapters",
         "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
@@ -31,11 +31,11 @@ This is reference material for the learner's current request. Use the supplied e
         "scope": "核对 NVDA 收入 215,938、营业成本 62,475、净利润 120,067、CFO 102,718、应收 23,065→38,466（前三大直接客户占 56%）、存货 10,080→21,403、应付 6,310→9,812（M 美元），以及 Q1 FY26 H20 45 亿美元与全年 72 亿美元存货及采购准备。",
         "purpose": "核对正 CCC 重备货硬件扩张期吞噬现金及需求骤停期存货减值的真实案例。"
       },
-      "title": "NVIDIA Corporation：FY2026 Form 10-K（截至 2026-01-25）",
+      "title": "NVIDIA FY2026 Form 10-K — Markets, Manufacturing and Customers",
       "authors": [
-        "NVIDIA Corporation"
+        "NVIDIA"
       ],
-      "version": "2026-11-26 核对 SEC EDGAR"
+      "version": "财年截至 2026-01-25"
     },
     {
       "source_id": "nb-e02-cost-fy26",
@@ -460,8 +460,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 
 ## Sources
+- [NVIDIA FY2026 Form 10-K — Markets, Manufacturing and Customers](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm): NVDA 的计算平台可以以机架系统、子系统、模块及相关软件服务交付。；直接采购者与实际部署使用者可以不同。；公司采用晶圆代工和合同制造，明确提到 TSMC 制造晶圆与 CoWoS 封装技术。
 - [Microsoft Corporation：FY2026 Q4 及全财年业绩公告与 Form 10-K（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm): Microsoft 2026 年 7 月 29 日披露之 2026 财年（截至 2026 年 6 月 30 日）三张主表：总收入 331,839 M 美元、营业利润 155,237 M 美元、净利润 133,749 M 美元；经营现金流 182,935 M 美元、固定资产资本开支 −115,948 M 美元、投资现金流 −139,500 M 美元、融资现金流 −52,546 M 美元；期末总资产 758,376 M 美元（固定资产净值 313,076、现金及等价物 20,935）、总负债 315,989、股东权益 442,387。
-- [NVIDIA Corporation：FY2026 Form 10-K（截至 2026-01-25）](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm): NVIDIA 2026 财年年报（2026 年 2 月 25 日提交 SEC）：财年截止于每年一月最后一个周日（2026 财年截至 2026 年 1 月 25 日），展示跨自然年财年与季度编号的典型错位。
 - [Costco Wholesale Corporation：FY2026 Form 10-K（截至 2026-08-30）](https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm): Costco 2026 财年（52 周截至 2026 年 8 月 30 日，2026 年 10 月 7 日提交 SEC）经审计三张主表：总收入 303,154 M 美元（商品净销售 297,247 加会员费 5,907）、商品成本 264,279、净利润 9,226；期末应收账款净额 3,959（上年 3,203）、商品存货 19,324（上年 18,116）、应付账款 22,591（上年 19,783）、递延会员费 3,006（上年 2,854）；经营现金流 15,817 M 美元，其中存货变动 −1,153、应付账款变动 +2,755、其他经营资产负债净变动 +718。
 - [Microsoft Corporation：FY2026 Form 10-K（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm): Microsoft 2026 财年经审计年报（2026 年 7 月 29 日提交 SEC）：总收入 331,839、营业成本 106,374、期末应收账款净额 80,876（上年 69,905）、存货 1,397（上年 938）、应付账款 42,416（上年 27,724）、短期未实现收入 72,965（上年 64,555）及长期未实现收入 2,747（合计 75,712）。Note 6 披露截至 2026-06-30 尚计入应付账款的固定资产资本开支采购达 267 亿美元（上年 69 亿美元）；Note 12 披露全年新增递延收入 194,184、当期确认 185,737（M 美元）。
 - [Microsoft Corporation：FY2027 Q1 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm): Microsoft 2027 财年第一季报（截至 2026 年 9 月 30 日）：期末应收账款由 2026-06-30 的 80,876 回落至 62,084 M 美元，单季经营现金流因应收回款流入 +17,104 M 美元；Note 11 披露未实现收入当季新增递延 44,007、确认 50,156，验证企业级软件年末集中开票与次季回款的季节性结构。

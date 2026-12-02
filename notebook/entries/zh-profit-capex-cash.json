@@ -20,7 +20,7 @@
   "sources": [
     "nb-e01-msft-fy26",
     "nb-e01-ko-fy25",
-    "nb-e03-msft-10k-fy26",
+    "nb-e02-msft-10k-fy26",
     "nb-e03-att-10k-fy25",
     "nb-e03-tsmc-20f-fy25",
     "nb-e03-buffett-1986",
@@ -78,7 +78,7 @@
         }
       },
       {
-        "source_id": "nb-e03-msft-10k-fy26",
+        "source_id": "nb-e02-msft-10k-fy26",
         "access": {
           "kind": "selected_chapters",
           "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
@@ -173,7 +173,7 @@
       "nb-e03-buffett-2000",
       "nb-e03-munger-2003",
       "nb-e01-msft-fy26",
-      "nb-e03-msft-10k-fy26",
+      "nb-e02-msft-10k-fy26",
       "nb-e01-ko-fy25",
       "nb-e03-att-10k-fy25",
       "nb-e03-tsmc-20f-fy25"

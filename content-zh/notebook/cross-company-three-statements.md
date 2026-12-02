@@ -19,6 +19,8 @@
 
 搭建跨公司产业图景时，首先要管住“替各家公司自动算命”的冲动：跨公司网络只记录可核对的财务读数、业务上下游方向与传导时滞，不存放主观目标价，也不做“下游预算砍 20% 就把所有供应商收入自动减 20%”的机械外推——因为不同环节的议价权、在手积压与客户多元度截然不同，具体影响仍需回到单家公司的业务模型里独立推算。
 
+先用一笔 **两家公司的 100 元跨表对账小账**建立直觉：下游买方甲花 **100 元**采购设备并提前打给上游卖方乙 **20 元**订金——在甲的报表上，投资现金流记资本开支 100 元、资产负债表记预付款 20 元；在乙的报表上，利润表记收入 100 元、资产负债表记合同负债（预收款）20 元。两张报表一对齐，立刻能抓出两类单看一家看不到的异动：其一，若乙声称高增长，甲的资本开支或全行业采购总额却没同步涨，说明需求可能只是渠道压货或一次性挪移；其二，若乙为了促成这 100 元订单，暗中替甲担保了 **15 元**机房租约或向甲注资 15 元再让甲回头买货，这 15 元就属于**循环融资（Round-Tripping）**，必须先从双方合并有效需求里剔重，再谈真实景气度。
+
 为了让几十家企业的几百项财务指标井然有序，最自然的办法是顺着会计骨架，把跨公司信息分层归入四个层面：
 
 <span data-text-versions id="nb-i02-text-shard">前三个层面对应大家熟悉的三张财务报表——**利润传导层**追踪终端景气、量价联动与领先滞后指标，**资产负债存量层**清点积压订单、债务到期墙、未起租租约与或有担保，**现金流与筹资层**监测经营现金流、自由现金流及双口径 Minsky 偿债姿态；第四层单独设立**跨表勾稽对账层**，专门把买方的支出与卖方的收款、利润表的应计增长与现金表的真金白银摆到一起核对差额<span data-text-detail>（分置四层之后，Agent 检索与人工复核都能各司其职：查景气拐点看利润传导层的领先订单，查隐性杠杆看资产负债存量层的附注承诺，查断裂风险看现金流层的跑道覆盖，而一旦上下游增速或利润与现金拉出异常裂口，全部在对账层集中亮灯）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
@@ -150,7 +152,9 @@
 
 ## 全景案例：AI 资本开支链条的三环对账 {#nb-i02-ai-capex-study}
 
-把这套四层对账方法放到 2026 年三季报后的 AI 算力与供电基础设施链条上，就能一次看清宏观债市、下游买方与上游卖方三环之间真实的资金紧绷点。
+拿历史已经走完的周期先做一次校验，最直观的标尺是 2000 至 2002 年电信设备投资链：**Cisco Systems**（CSCO）与多家网络设备商在行业顶峰一边确认创纪录设备收入，一边通过厂商融资部门向资金链单薄的电信新秀提供购机贷款；等到外部高收益债市场收紧、下游买方现金流断档，CSCO 在 FY2001 第三季度一次性计提 **22.49 亿美元**过剩存货减值，次年营收回落 15.2%（由 22,293 M 降至 18,915 M 美元）。[^csco-10k] 这段已闭环的历史提醒我们：在跨公司对账时，必须额外执行两条剔噪规则——一是**循环融资剔重**（供应商向客户股权注资、提供表外租赁兜底或反租算力形成的闭环收入，应单独扣减再评估终端真实需求）；二是**财年错位与 ODM 渠道时滞警示**（各家公司财年截止月不同，例如 NVDA 止于 1 月、MSFT 止于 6 月、GOOGL 止于 12 月，且芯片常先发给台湾组装厂 ODM 再交付云厂商，因此跨公司同比增速差只看整数级方向与量级，切忌迷信小数点后两位的表面精确）。
+
+带着 CSCO 历史闭环与上述两条剔噪规则，再把四层对账方法放进尚未走完的 2026 年三季报 AI 算力与供电链条做当代压力检验，就能一次看清宏观债市、下游买方与上游卖方三环之间真实的资金紧绷点。
 
 <span data-text-versions id="nb-i02-text-study">我们将全美企业债净发行与信用利差，同六家核心算力买方的现金流及表外租约、六家关键芯片与设备卖方的预收款及表外兜底并排对账，集中定位资金链最紧绷的环节<span data-text-detail>（买方涵盖 Alphabet（GOOGL）、Amazon（AMZN）、Microsoft（MSFT）、Meta Platforms（META）、ORCL 与 CRWV；卖方涵盖 Caterpillar（CAT）、ASML Holding（ASML）、TSMC（TSM）、NVDA、AVGO 与 Dell Technologies（DELL）。同时如实单列公开披露盲区，如非公开存储长协交割价与各州环评积压，不用传闻勉强填数）</span>。[^fed-z1]<sup>，</sup>[^googl-q3]<sup>，</sup>[^cat-q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
@@ -200,3 +204,5 @@
 [^fed-z1]: Board of Governors of the Federal Reserve System，[Z.1 非金融企业净债券发行（BOGZ1FU104122005Q）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=BOGZ1FU104122005Q&cosd=1990-01-01&coed=2026-11-01)，截至 2026-06-30 季度数据；另结合 [Federal Reserve EBP](https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv)、[NFCI](https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI&cosd=1970-01-01&coed=2026-11-01) 与 [BAA10Y](https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y&cosd=1990-01-01&coed=2026-10-31)。
 [^googl-q3]: Alphabet Inc.，[Q3 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm)，2026-10-29 提交，剔除内部包含项后的非重叠表外兜底合计 985 亿美元。
 [^cat-q3]: Caterpillar Inc.，[Q3 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交；Dell 金融服务应收款现金流拖累见 [Dell Q2 FY2027 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm)。
+
+[^csco-10k]: Cisco Systems, Inc.，[FY2001–FY2002 Form 10-K（SEC EDGAR 档案）](https://www.sec.gov/edgar/browse/?CIK=0000858877)，2001 财年第三季度 22.49 亿美元过剩存货减值、Cisco Systems Capital 供应商融资，以及 FY2001 至 FY2002 营收由 22,293 M 美元回落至 18,915 M 美元。

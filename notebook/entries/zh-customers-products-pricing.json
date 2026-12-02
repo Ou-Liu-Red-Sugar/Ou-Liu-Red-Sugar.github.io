@@ -49,10 +49,10 @@
     "nb-d01-xom",
     "nb-d01-kmi",
     "nb-d01-cma",
-    "nb-d01-msft-fy26",
+    "nb-e02-msft-10k-fy26",
     "nb-d01-amzn-fy25",
-    "nb-d01-tsm-20f",
-    "nb-d01-asml-20f",
+    "nb-e03-tsmc-20f-fy25",
+    "nb-p03-asml-20f",
     "nb-d01-isrg-fy25",
     "nb-d01-hca-10k",
     "nb-d01-jpm-10k",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "source_id": "nb-d01-msft-fy26",
+          "source_id": "nb-e02-msft-10k-fy26",
           "access": {
             "kind": "selected_chapters",
             "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
@@ -312,7 +312,7 @@
           }
         },
         {
-          "source_id": "nb-d01-tsm-20f",
+          "source_id": "nb-e03-tsmc-20f-fy25",
           "access": {
             "kind": "selected_chapters",
             "uri": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm"
@@ -324,7 +324,7 @@
           }
         },
         {
-          "source_id": "nb-d01-asml-20f",
+          "source_id": "nb-p03-asml-20f",
           "access": {
             "kind": "selected_chapters",
             "uri": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm"

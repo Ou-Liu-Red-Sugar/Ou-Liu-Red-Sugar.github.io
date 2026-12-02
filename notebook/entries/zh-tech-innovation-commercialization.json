@@ -24,12 +24,12 @@
     "nb-d01-talen",
     "nb-e03-tsmc-20f-fy25",
     "nb-d03-intc-fy25",
-    "nb-d01-asml-20f",
+    "nb-p03-asml-20f",
     "nb-d06-cmi-10q-q326",
     "nb-m3-cat-10q-26q3",
     "nb-d01-amzn-fy25",
     "nb-m3-amzn-10q-26q3",
-    "nb-e04-googl-10k-fy25"
+    "nb-b01-source-alphabet"
   ],
   "agent_packet": {
     "required_readings": [
@@ -82,7 +82,7 @@
         }
       },
       {
-        "source_id": "nb-e04-googl-10k-fy25",
+        "source_id": "nb-b01-source-alphabet",
         "access": {
           "kind": "selected_chapters",
           "uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
@@ -143,7 +143,7 @@
       "nb-d03-intc-fy25",
       "nb-d06-cmi-10q-q326",
       "nb-d01-amzn-fy25",
-      "nb-e04-googl-10k-fy25"
+      "nb-b01-source-alphabet"
     ]
   },
   "reading_profile": {

@@ -21,7 +21,7 @@ This is reference material for the learner's current request. Use the supplied e
 {
   "required_readings": [
     {
-      "source_id": "nb-p02-pair-data",
+      "source_id": "nb-b05-prices-1",
       "access": {
         "kind": "site_full_text",
         "uri": "/notebook/market-neutral/pair-daily.csv"
@@ -31,11 +31,11 @@ This is reference material for the learner's current request. Use the supplied e
         "scope": "计算两组同行业配对的 2022 年 beta、相关性、年化波动率与区间价差。",
         "purpose": "复算美元中性与 beta 中性的实证对照。"
       },
-      "title": "Yahoo Finance：SPY、WMT、TGT、KO、PEP 与 GME 历史行情（2020—2026）",
+      "title": "Yahoo Finance：SPY 历史行情",
       "authors": [
         "Yahoo Finance"
       ],
-      "version": "2026-11-26 读取"
+      "version": "本篇核对日期：2026-10-12；采用期间见正文脚注"
     },
     {
       "source_id": "nb-p02-ibkr-borrow",
@@ -299,12 +299,12 @@ This is reference material for the learner's current request. Use the supplied e
 
 
 ## Sources
+- [Yahoo Finance：SPY 历史行情](https://finance.yahoo.com/quote/SPY/history/): Yahoo Finance：SPY 2020-01-02 至 2026-10-09 日线 OHLCV 与分红，价格未按分红调整。2026-01-27、03-30、06-02、10-09 收盘分别为 695.49、631.97、759.57、778.57 美元；2022-01-03 开盘 476.30、收盘 477.71 美元，2022-10-12 收盘 356.56 美元，2022-12-30 收盘 382.43 美元。指标自 2020-01-02 起算，数列见数据表。
 - [Stanley Druckenmiller：TomorrowX Summit 访谈记录（2026-11-18）](https://longbridge.com/en/news/306050958): Stanley Druckenmiller 于 2026 年 11 月 18 日在奥斯汀 TomorrowX Summit 与摩根士丹利 Iliana Bouzali 对话的公开记录：阐述在前景不明时保持空仓观望（flat）以及“先买后研”（掌握约 15% 传统研究信息时先建一笔能感到疼的初始仓位、再由团队深挖两三周决定加仓或清仓）的决策机制。
 - [FINRA：Know What Triggers a Margin Call](https://www.finra.org/investors/insights/margin-calls): FINRA 投资者说明：解释券商可在任意时点提高特定股票或板块的 house 维持保证金要求，并可在未提前通知时强行处置账户证券。
 - [Interactive Brokers Securities Lending Desk：The Risks of Shorting Series, Part II: Borrow Fees](https://www.interactivebrokers.com/campus/traders-insight/securities/short-selling/the-risks-of-shorting-series-part-ii-borrow-fees/): IBKR 融券台文章（2025-06-18）：对比普通抵押股（如 AAPL）与难借股（如 BYND，文中费率达 54%，且 2024 年 11 月曾在三天内由 34% 跃升至 195%），说明借券费按日历日浮动计收而非开仓锁定。
 - [Interactive Brokers FAQ：What is the Fee Rate?](https://www.interactivebrokers.com/support/faq/content/fee-rate-28221944): IBKR 官方说明：借券费率与出借方对卖空现金抵押再投资后返还的部分利息回扣（Short Sales Proceeds Interest），并指出许多零售券商不向个人账户返还这部分回扣。
 - [Interactive Brokers FAQ：USD Debit Interest vs USD Net Short Stock Interest](https://www.interactivebrokers.com/support/faq/content/difference-between-usd-debit-interest-41559475): IBKR 官方说明：卖空所得现金必须作为股票出借方的抵押品，不能直接用来顶替新买单的保证金；账户账单将卖空抵押利息回扣与借券费轧差列示为 Net Short Stock Interest。
-- [Yahoo Finance：SPY、WMT、TGT、KO、PEP 与 GME 历史行情（2020—2026）](https://finance.yahoo.com/quote/SPY/history/): Yahoo Finance 调整后收盘价（含分红与拆股调整），覆盖 2020-12-21 至 2026-10-14 共 1,460 个共同交易日；配对复算数据保留于 /notebook/market-neutral/pair-daily.csv。
 - [Khandani & Lo：What Happened to the Quants in August 2007?](https://econpapers.repec.org/article/eeefinmar/v_3a14_3ay_3a2011_3ai_3a1_3ap_3a1-46.htm): Amir E. Khandani 与 Andrew W. Lo（2007 工作论文，Journal of Financial Markets 14(1)，2011）：实证复盘 2007 年 8 月 6—10 日多家低净敞口量化市场中性基金重挫 −5% 至 −30%、随后于 8 月 10 日大幅反弹的拥挤去杠杆链条。
 - [SEC：Staff Report on Equity and Options Market Structure Conditions in Early 2021](https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf): SEC 工作人员正式报告（2021 年 10 月）：记录 GameStop（GME）在 2021 年 1 月空头比例达流通股本 122.97%、卖空保证金要求及回补买盘放大的轧空机制。
 - [SEC Investor.gov：Investor Bulletin — An Introduction to Short Sales](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-51): SEC Investor.gov 投资者公告（2026-09-09 更新）：说明卖空的借股流程、股息补偿义务（向出借人支付分红）、保证金账户要求以及理论亏损无上限的特征。

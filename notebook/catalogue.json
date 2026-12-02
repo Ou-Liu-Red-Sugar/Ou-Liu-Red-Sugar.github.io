@@ -326,47 +326,6 @@
       ]
     },
     {
-      "source_id": "nb-a02-source-bond-terms",
-      "title": "SEC：What Are Corporate Bonds?",
-      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/what-are",
-      "authors": [
-        "SEC Office of Investor Education and Advocacy"
-      ],
-      "version": "本篇实际阅读日期：2026-09-24",
-      "body": "债券面值、票息、还本时点及履约和提前赎回条件；本文数值为独立教学设定。",
-      "locators": [
-        "What are the financial terms of a bond?；Credit/default Risk；Call Risk"
-      ],
-      "published": "2013-06-04"
-    },
-    {
-      "source_id": "nb-a02-source-credit",
-      "title": "FINRA：Securities-Backed Lines of Credit Explained",
-      "url": "https://www.finra.org/investors/insights/securities-backed-lines-credit",
-      "authors": [
-        "FINRA"
-      ],
-      "version": "本篇实际阅读日期：2026-09-24",
-      "body": "保留资产取得现金仍有融资成本和合同要求。SBLOC不得用于购买或交易证券；本文借款为独立教学设定。",
-      "locators": [
-        "What Are SBLOCs?；Interest Rates and Repayment；问题4、8"
-      ],
-      "published": "2024-01-03"
-    },
-    {
-      "source_id": "nb-a02-source-long-call",
-      "title": "OIC：Long Call",
-      "url": "https://www.optionseducation.org/strategies/all-strategies/long-call",
-      "authors": [
-        "Options Industry Council / OCC"
-      ],
-      "version": "本篇实际阅读日期：2026-09-24",
-      "body": "买入看涨期权的权利金、有限有效期、到期失效与行权购股资金。",
-      "locators": [
-        "Description；Max Loss；Profit/Loss；Expiration Risk"
-      ]
-    },
-    {
       "source_id": "nb-a02-source-settlement",
       "title": "SEC：New T+1 Settlement Cycle – What Investors Need To Know",
       "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin",
@@ -645,76 +604,6 @@
       ]
     },
     {
-      "source_id": "nb-b01-source-xstocks",
-      "title": "Apple xStock 产品页",
-      "url": "https://assets.backed.fi/products/apple-xstock",
-      "body": "Apple xStock 产品页；Apple xStock Final Terms and Summary，2026-05-08，发行者、参考资产及 Rights attached / Collateralization 条款。",
-      "version": "本篇材料核查日期：2026-09-24；具体版本与采用范围见正文脚注。",
-      "authors": [
-        "Backed Assets (JE) Limited"
-      ]
-    },
-    {
-      "source_id": "nb-b01-source-xstocks-2",
-      "title": "Apple xStock Final Terms and Summary",
-      "url": "https://sppdownloaddocumentservice.l-p-a.com/api/DownloadDocument/UPI/CH1436219187/BF%20Final%20Terms%20AND%20Summary%20%28PDF%29",
-      "body": "Apple xStock 产品页；Apple xStock Final Terms and Summary，2026-05-08，发行者、参考资产及 Rights attached / Collateralization 条款。",
-      "version": "本篇材料核查日期：2026-09-24；具体版本与采用范围见正文脚注。",
-      "authors": [
-        "Backed Assets (JE) Limited"
-      ]
-    },
-    {
-      "source_id": "nb-b01-source-xstocks-dividends",
-      "title": "Kraken：xStocks FAQ",
-      "url": "https://support.kraken.com/articles/xstocks-faq",
-      "body": "Kraken：xStocks FAQ，2026-09-18 更新，Multiplier、Price and dividends。本文采用净分红再投资及有效余额调整机制。",
-      "version": "本篇材料核查日期：2026-09-24；具体版本与采用范围见正文脚注。",
-      "authors": [
-        "Kraken"
-      ]
-    },
-    {
-      "source_id": "nb-b01-source-cme",
-      "title": "CME：Single Stock Futures FAQ",
-      "url": "https://www.cmegroup.com/articles/faqs/faq-single-stock-futures.html",
-      "body": "CME：Single Stock Futures FAQ，2026-09-24 读取，第 1、3、5、7–11、14–15、19 问；合约资料卡，第 1 页规格、第 2 页 SAAPL。每股变动 1 美元用于展示乘数计算，未采用当前股价。",
-      "version": "本篇材料核查日期：2026-09-24；具体版本与采用范围见正文脚注。",
-      "authors": [
-        "CME Group"
-      ]
-    },
-    {
-      "source_id": "nb-b01-source-cme-2",
-      "title": "合约资料卡",
-      "url": "https://www.cmegroup.com/markets/equities/files/single-stock-futures-fact-card.pdf",
-      "body": "CME：Single Stock Futures FAQ，2026-09-24 读取，第 1、3、5、7–11、14–15、19 问；合约资料卡，第 1 页规格、第 2 页 SAAPL。每股变动 1 美元用于展示乘数计算，未采用当前股价。",
-      "version": "本篇材料核查日期：2026-09-24；具体版本与采用范围见正文脚注。",
-      "authors": [
-        "CME Group"
-      ]
-    },
-    {
-      "source_id": "nb-b01-source-perpetual",
-      "title": "Kraken：What are xStocks perps?",
-      "url": "https://www.kraken.com/learn/futures-trading-what-are-xstocks-perps",
-      "body": "Kraken：What are xStocks perps?，定义、AAPLx、参考价格、保证金及现金结算说明。",
-      "version": "本篇材料核查日期：2026-09-24；具体版本与采用范围见正文脚注。",
-      "authors": [
-        "Kraken"
-      ]
-    },
-    {
-      "source_id": "nb-b01-source-perpetual-spec",
-      "title": "Kraken：Multi-Collateral Derivatives Contract Specifications",
-      "url": "https://support.kraken.com/in/articles/4844359082772-linear-multi-collateral-derivatives-contract-specifications",
-      "body": "Kraken：Multi-Collateral Derivatives Contract Specifications，2026-09-08 更新，PF_AAPLXUSD、Perpetual Contract Funding Rate Information、PnL 与抵押物说明；采用其通用规格。",
-      "version": "本篇材料核查日期：2026-09-24；具体版本与采用范围见正文脚注。",
-      "authors": [
-        "Kraken"
-      ]
-    },
-    {
       "source_id": "nb-s02-source-apple-1",
       "title": "Apple：2026 财年第一季度 Form 10-Q",
       "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/aapl-20251227.htm",
@@ -785,46 +674,6 @@
       ]
     },
     {
-      "source_id": "nb-a03-source-bands-1",
-      "title": "Fidelity：Bollinger Bands",
-      "url": "https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/bollinger-bands",
-      "body": "Fidelity：Bollinger Bands，Description、How this indicator works、Calculation。本文采用 20 个交易日均值及上下 2 倍标准差，不将指标当成情绪的直接测量或反弹保证。",
-      "version": "本篇查阅日期：2026-09-25；历史事实日期见采用范围",
-      "authors": [
-        "Fidelity"
-      ]
-    },
-    {
-      "source_id": "nb-a03-source-macd-1",
-      "title": "Fidelity：MACD",
-      "url": "https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/macd",
-      "body": "Fidelity：MACD，Description、Calculation，采用趋势、动量与 12／26／9 常见参数的说明。",
-      "version": "本篇查阅日期：2026-09-25；历史事实日期见采用范围",
-      "authors": [
-        "Fidelity"
-      ]
-    },
-    {
-      "source_id": "nb-a03-source-kdj-1",
-      "title": "Moomoo：KDJ 随机指标",
-      "url": "https://www.moomoo.com/ca/hans/support/topic3_142",
-      "body": "Moomoo：KDJ 随机指标，简介与计算公式，采用近期高低价、收盘位置、K／D 平滑及 J 的关系。",
-      "version": "本篇查阅日期：2026-09-25；历史事实日期见采用范围",
-      "authors": [
-        "Moomoo"
-      ]
-    },
-    {
-      "source_id": "nb-a03-source-settlement-1",
-      "title": "SEC：T+1 交收实施公告",
-      "url": "https://www.sec.gov/newsroom/press-releases/2024-62",
-      "body": "SEC：T+1 交收实施公告，2024-05-21，说明美国多数证券交易自 2024-05-28 由 T+2 转为 T+1。",
-      "version": "本篇查阅日期：2026-09-25；历史事实日期见采用范围",
-      "authors": [
-        "SEC"
-      ]
-    },
-    {
       "source_id": "nb-a03-source-margin-1",
       "title": "FINRA：Brokerage Accounts",
       "url": "https://www.finra.org/investors/investing/investment-accounts/brokerage-accounts",
@@ -865,16 +714,6 @@
       ]
     },
     {
-      "source_id": "nb-a03-complete-prices-ko-2",
-      "title": "PEP",
-      "url": "https://finance.yahoo.com/quote/PEP/history/",
-      "body": "Yahoo Finance：KO、PEP、XLP，2023-09-29 至 2023-12-29 日收盘价。KO 三个文中时点分别为 55.98、52.38、58.93 美元，其中 52.38 为 10 月 5 日收盘价。数列见数据表。",
-      "version": "本篇核对日期：2026-09-25；采用期间见正文脚注",
-      "authors": [
-        "PEP"
-      ]
-    },
-    {
       "source_id": "nb-a03-complete-prices-ko-3",
       "title": "XLP",
       "url": "https://finance.yahoo.com/quote/XLP/history/",
@@ -892,26 +731,6 @@
       "version": "本篇核对日期：2026-09-25；采用期间见正文脚注",
       "authors": [
         "FISV"
-      ]
-    },
-    {
-      "source_id": "nb-a03-complete-prices-fisv-2",
-      "title": "FIS",
-      "url": "https://finance.yahoo.com/quote/FIS/history/",
-      "body": "Yahoo Finance：FISV、FIS、GPN，观察期为 2025-01-02 至 2026-09-24，按共同有报价的交易日比较。FISV 在 2025-10-28、10-29 与 2026-09-24 的收盘价分别为 126.17、70.60 与 45.98 美元，对应单日约 −44.0% 及其后约 −34.9%。数列见数据表。",
-      "version": "本篇核对日期：2026-09-25；采用期间见正文脚注",
-      "authors": [
-        "FIS"
-      ]
-    },
-    {
-      "source_id": "nb-a03-complete-prices-fisv-3",
-      "title": "GPN",
-      "url": "https://finance.yahoo.com/quote/GPN/history/",
-      "body": "Yahoo Finance：FISV、FIS、GPN，观察期为 2025-01-02 至 2026-09-24，按共同有报价的交易日比较。FISV 在 2025-10-28、10-29 与 2026-09-24 的收盘价分别为 126.17、70.60 与 45.98 美元，对应单日约 −44.0% 及其后约 −34.9%。数列见数据表。",
-      "version": "本篇核对日期：2026-09-25；采用期间见正文脚注",
-      "authors": [
-        "GPN"
       ]
     },
     {
@@ -965,16 +784,6 @@
       ]
     },
     {
-      "source_id": "nb-a03-complete-volume-1",
-      "title": "Charles Schwab：How to Use Volume-Weighted Indicators in Trading",
-      "url": "https://www.schwab.com/learn/story/how-to-use-volume-weighted-indicators-trading",
-      "body": "Charles Schwab：How to Use Volume-Weighted Indicators in Trading，日内 VWAP 的成交量权重与计算时段。",
-      "version": "本篇核对日期：2026-09-25；采用期间见正文脚注",
-      "authors": [
-        "Charles Schwab"
-      ]
-    },
-    {
       "source_id": "nb-a03-complete-msft-results-1",
       "title": "Microsoft：FY26 Q4 业绩公告",
       "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2026-q4/press-release-webcast",
@@ -1022,26 +831,6 @@
       "version": "本篇核对日期：2026-09-26；采用期间见正文脚注",
       "authors": [
         "IPAY"
-      ]
-    },
-    {
-      "source_id": "nb-a03-complete-indicator-data-1",
-      "title": "Yahoo Finance：SPY 历史行情",
-      "url": "https://finance.yahoo.com/quote/SPY/history/",
-      "body": "Yahoo Finance：SPY 历史行情。采用日线 OHLCV，计算起点为 2026-01-02，图中展示 7 月 13 日至 8 月 21 日结果；计算参数见各段详细版。指数均线以首个收盘价初始化，K、D 初值为 50，从首个完整九日窗口开始更新。日线输入与指标数列保留计算结果。",
-      "version": "本篇核对日期：2026-09-26；采用期间见正文脚注",
-      "authors": [
-        "Yahoo Finance"
-      ]
-    },
-    {
-      "source_id": "nb-a03-complete-spy-1",
-      "title": "State Street：SPDR S&P 500 ETF Trust（SPY）",
-      "url": "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy",
-      "body": "State Street：SPDR S&P 500 ETF Trust（SPY），基金目标为跟踪 S&P 500 指数的价格与收益表现。",
-      "version": "本篇核对日期：2026-09-26；采用期间见正文脚注",
-      "authors": [
-        "State Street"
       ]
     },
     {
@@ -1285,46 +1074,6 @@
       ]
     },
     {
-      "source_id": "nb-b02-hedge-1",
-      "title": "Cboe 作者 Ross Pullen：How ETF market making works",
-      "url": "https://www.stockbrokers.org.au/industry-insights/how-etf-market-making-works",
-      "body": "Cboe 作者 Ross Pullen：How ETF market making works，2023-03-23，ETF 库存、股指期货对冲及库存出售后的头寸调整；采用其机制，未移用澳大利亚准入和申赎规则。CME：E-mini S&P 500 Futures，ES 产品身份。",
-      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注",
-      "authors": [
-        "Cboe 作者 Ross Pullen"
-      ]
-    },
-    {
-      "source_id": "nb-b02-hedge-2",
-      "title": "CME：E-mini S&P 500 Futures",
-      "url": "https://www.cmegroup.com/markets/equities/sp/e-mini-sandp500.contractSpecs.html",
-      "body": "Cboe 作者 Ross Pullen：How ETF market making works，2023-03-23，ETF 库存、股指期货对冲及库存出售后的头寸调整；采用其机制，未移用澳大利亚准入和申赎规则。CME：E-mini S&P 500 Futures，ES 产品身份。",
-      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注",
-      "authors": [
-        "CME"
-      ]
-    },
-    {
-      "source_id": "nb-b02-single-1",
-      "title": "CME：Single Stock Futures",
-      "url": "https://www.cmegroup.com/markets/equities/single-stock-futures",
-      "body": "CME：Single Stock Futures，2026-09-26 核读的产品页和 FAQ，单只美股期货已上线及 TSLA、MSFT 示例。",
-      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注",
-      "authors": [
-        "CME"
-      ]
-    },
-    {
-      "source_id": "nb-b02-margin-1",
-      "title": "CME：The Benefits of Futures Margins",
-      "url": "https://www.cmegroup.com/education/courses/understanding-the-benefits-of-futures/the-benefits-of-futures-margins",
-      "body": "CME：The Benefits of Futures Margins，初始与维持保证金；CME：Money Calculations for Futures and Options，期货盯市盈亏的每日现金收付。",
-      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注",
-      "authors": [
-        "CME"
-      ]
-    },
-    {
       "source_id": "nb-b02-margin-2",
       "title": "CME：Money Calculations for Futures and Options",
       "url": "https://www.cmegroup.com/education/articles-and-reports/money-calculations-for-futures-and-options",
@@ -1335,16 +1084,6 @@
       ]
     },
     {
-      "source_id": "nb-b02-stock-margin-1",
-      "title": "FINRA：Rule 2264 — Margin Disclosure Statement",
-      "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2264",
-      "body": "FINRA：Rule 2264 — Margin Disclosure Statement，融资买入中的券商借款、抵押和账户权益要求。",
-      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注",
-      "authors": [
-        "FINRA"
-      ]
-    },
-    {
       "source_id": "nb-b03-quotes-1",
       "title": "Yahoo Finance：VOO",
       "url": "https://finance.yahoo.com/quote/VOO/",
@@ -1352,16 +1091,6 @@
       "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文",
       "authors": [
         "Yahoo Finance"
-      ]
-    },
-    {
-      "source_id": "nb-b03-quotes-2",
-      "title": "VOO261218P00685000",
-      "url": "https://finance.yahoo.com/quote/VOO261218P00685000/",
-      "body": "Yahoo Finance：VOO、VOO261218P00685000、MESZ26.CME；Cboe：VOO 期权公开快照。本篇保存的 2026-09-25 13:06 EDT 分钟输入与 Put 13:06:43 成交对应，动态网页的后续报价会变化。",
-      "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文",
-      "authors": [
-        "VOO261218P00685000"
       ]
     },
     {
@@ -1399,16 +1128,6 @@
       "title": "CME：Micro E-mini FAQ",
       "url": "https://www.cmegroup.com/articles/faqs/micro-e-mini-equity-index-futures-frequently-asked-questions.html",
       "body": "OCC：ETF Options，标准合约单位、美式行权与实物交付；CME：Micro E-mini FAQ，MES 每点 5 美元及合约月份。",
-      "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文",
-      "authors": [
-        "CME"
-      ]
-    },
-    {
-      "source_id": "nb-b03-futures-2",
-      "title": "CME：Performance Bonds FAQ",
-      "url": "https://www.cmegroup.com/solutions/risk-management/performance-bonds-margins/faq-performance-bonds-margins.html",
-      "body": "CME：Money Calculations for Futures and Options；CME：Performance Bonds FAQ，盯市收付、初始与维持要求。",
       "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文",
       "authors": [
         "CME"
@@ -1485,16 +1204,6 @@
       ]
     },
     {
-      "source_id": "nb-b03-accounts-3",
-      "title": "Portfolio Margin Account Summary",
-      "url": "https://www.ibkrguides.com/reportingreference/reportguide/marginsummaryportfoliomarginaccounts.htm",
-      "body": "IBKR：Account Balances、Available for Trading、Portfolio Margin Account Summary，权益口径、证券与期货分部；Excess Funds Sweep，分部划转。",
-      "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文",
-      "authors": [
-        "Portfolio Margin Account Summary"
-      ]
-    },
-    {
       "source_id": "nb-b03-accounts-4",
       "title": "Excess Funds Sweep",
       "url": "https://www.ibkrguides.com/brokerportal/excessfundssweep.htm",
@@ -1532,26 +1241,6 @@
       "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文",
       "authors": [
         "Bybit"
-      ]
-    },
-    {
-      "source_id": "nb-b03-settlement-2",
-      "title": "DTCC：CNS",
-      "url": "https://www.dtcc.com/products-and-services/clearing-settlement-services/equities-clearing/cns",
-      "body": "SEC Investor.gov：T+1 Settlement，营业日交收；DTCC：CNS，清算、净额与 DTC 簿记交付；上交所投资者问答，仅取 T+0 回转交易术语。",
-      "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文",
-      "authors": [
-        "DTCC"
-      ]
-    },
-    {
-      "source_id": "nb-b03-settlement-3",
-      "title": "上交所投资者问答",
-      "url": "https://edu.sse.com.cn/best/article/mcontent/c/4731123.shtml",
-      "body": "SEC Investor.gov：T+1 Settlement，营业日交收；DTCC：CNS，清算、净额与 DTC 簿记交付；上交所投资者问答，仅取 T+0 回转交易术语。",
-      "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文",
-      "authors": [
-        "上交所投资者问答"
       ]
     },
     {
@@ -1715,16 +1404,6 @@
       ]
     },
     {
-      "source_id": "nb-v01-index-math-1",
-      "title": "S&P U.S. Indices Methodology",
-      "url": "https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-us-indices.pdf",
-      "body": "S&P Dow Jones Indices，S&P U.S. Indices Methodology，2026 年 7 月，第 16 页 Index Calculations、第 21 页 Calculation Return Types，指数计算与价格、总回报口径。",
-      "version": "2026-09-27 核对；持仓、方法与招募书日期分别见正文",
-      "authors": [
-        "S&P U.S. Indices Methodology"
-      ]
-    },
-    {
       "source_id": "nb-v01-equal-1",
       "title": "S&P 500 Equal Weight Index",
       "url": "https://www.spglobal.com/spdji/en/indices/equity/sp-500-equal-weight-index/",
@@ -1742,16 +1421,6 @@
       "version": "2026-09-27 核对；持仓、方法与招募书日期分别见正文",
       "authors": [
         "等权指数 FAQ"
-      ]
-    },
-    {
-      "source_id": "nb-v01-voo-sheet-1",
-      "title": "VOO 官方季度资料",
-      "url": "https://fund-docs.vanguard.com/F0968.pdf",
-      "body": "Vanguard，VOO 官方季度资料，2026-06-30，第 2 页持仓公司与行业分布。前十大公司合计 37.9% 采用源表合计。图表输入和设定计算见本篇数据与计算结果。",
-      "version": "2026-09-27 核对；持仓、方法与招募书日期分别见正文",
-      "authors": [
-        "VOO 官方季度资料"
       ]
     },
     {
@@ -2442,16 +2111,6 @@
       ]
     },
     {
-      "source_id": "nb-d02-mrvl-guidance",
-      "title": "Marvell FY2026 Q4 earnings release / FY2027 Q1 outlook",
-      "url": "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001835632-26-000006/q426_8kx1312026ex-991.htm",
-      "body": "读取全公司收入指引2,400 M 美元±5%、预计包括两项新收购、数据中心增长方向及前季Data center实际1,651.3 M 美元。",
-      "version": "2026-03-05",
-      "authors": [
-        "Marvell Technology"
-      ]
-    },
-    {
       "source_id": "nb-d02-mrvl-guidance-deck",
       "title": "Marvell FY26 and Q4 FY26 Financial and Business Results",
       "url": "https://d1io3yog0oux5.cloudfront.net/_6b3a348c4b3086f910c6504b5c8068c0/marvell/db/3735/35341/file/2026_03_05_Marvell_Q4_FY26_financial_business_results_FINAL.pdf",
@@ -2459,16 +2118,6 @@
       "version": "2026-03-05",
       "authors": [
         "Marvell Technology"
-      ]
-    },
-    {
-      "source_id": "nb-d02-pm-price-doc",
-      "title": "Polymarket Prices & Orderbook",
-      "url": "https://docs.polymarket.com/concepts/prices-orderbook",
-      "body": "读取显示价格与实际成交区分；此一般显示说明不被冒充某个历史p点的明确构造证明。",
-      "version": "Official documentation retrieved 2026-09-27",
-      "authors": [
-        "Polymarket"
       ]
     },
     {
@@ -2739,16 +2388,6 @@
       ]
     },
     {
-      "source_id": "nb-p01-prices",
-      "title": "Yahoo Finance：跨资产 ETF 与个股历史行情（2020 与 2022 年窗口）",
-      "url": "https://finance.yahoo.com/quote/VOO/history/",
-      "body": "Yahoo Finance 调整后收盘价（含分红与拆股调整），覆盖 VOO、TLT、BIL、GLD、DBC、HYG、NVDA、AMZN、MSFT、KO 在 2019-12-20 至 2023-01-09 共 768 个共同交易日；完整复算数据保留于 /notebook/portfolio-basics/cross-asset-daily.csv。",
-      "version": "2026-11-26 读取",
-      "authors": [
-        "Yahoo Finance"
-      ]
-    },
-    {
       "source_id": "nb-p01-tlt",
       "title": "BlackRock iShares：iShares 20+ Year Treasury Bond ETF（TLT）产品资料与久期说明",
       "url": "https://www.blackrock.com/us/financial-professionals/products/239454/ishares-20-year-treasury-bond-etf",
@@ -2887,16 +2526,6 @@
       "authors": [
         "Amir E. Khandani",
         "Andrew W. Lo"
-      ]
-    },
-    {
-      "source_id": "nb-p02-pair-data",
-      "title": "Yahoo Finance：SPY、WMT、TGT、KO、PEP 与 GME 历史行情（2020—2026）",
-      "url": "https://finance.yahoo.com/quote/SPY/history/",
-      "body": "Yahoo Finance 调整后收盘价（含分红与拆股调整），覆盖 2020-12-21 至 2026-10-14 共 1,460 个共同交易日；配对复算数据保留于 /notebook/market-neutral/pair-daily.csv。",
-      "version": "2026-11-26 读取",
-      "authors": [
-        "Yahoo Finance"
       ]
     },
     {
@@ -3166,16 +2795,6 @@
       ]
     },
     {
-      "source_id": "nb-e01-nvda-fy26",
-      "title": "NVIDIA Corporation：FY2026 Form 10-K（截至 2026-01-25）",
-      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
-      "body": "NVIDIA 2026 财年年报（2026 年 2 月 25 日提交 SEC）：财年截止于每年一月最后一个周日（2026 财年截至 2026 年 1 月 25 日），展示跨自然年财年与季度编号的典型错位。",
-      "version": "2026-11-26 核对 SEC EDGAR",
-      "authors": [
-        "NVIDIA Corporation"
-      ]
-    },
-    {
       "source_id": "nb-e02-cost-fy26",
       "title": "Costco Wholesale Corporation：FY2026 Form 10-K（截至 2026-08-30）",
       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
@@ -3297,16 +2916,6 @@
       ]
     },
     {
-      "source_id": "nb-e03-msft-10k-fy26",
-      "title": "Microsoft Corporation：FY2026 Form 10-K 附注与三年现金流表（截至 2026-06-30）",
-      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
-      "body": "Microsoft FY2026 Form 10-K（2026 年 7 月 29 日提交 SEC）Note 1 会计政策、三年现金流量表与 Note 6 固定资产附注：FY2024 至 FY2026 固定资产资本开支依次为 44,477、64,551、115,948 M 美元，同期固定资产折旧费用为 152 亿、220 亿、343 亿美元（现金流量表折旧摊销及其他项为 20,958、29,433、38,534 M 美元）；服务器与网络设备折旧年限 2—6 年（期末原值 215,874 M 美元）、建筑与改良 5—15 年、内部使用软件 3 年；期末计入应付账款的未付固定资产采购达 267 亿美元，新数据中心建设资本承诺 346 亿美元。",
-      "version": "2026-11-27 核对 SEC EDGAR",
-      "authors": [
-        "Microsoft Corporation"
-      ]
-    },
-    {
       "source_id": "nb-e04-fasb-asc280",
       "title": "FASB：ASC Topic 280 Segment Reporting 与 ASU 2023-07（Improvements to Reportable Segment Disclosures）",
       "url": "https://fasb.org/projects/recently-completed-projects/segment-reporting",
@@ -3324,46 +2933,6 @@
       "version": "2026-11-27 核对 SEC EDGAR",
       "authors": [
         "The Coca-Cola Company"
-      ]
-    },
-    {
-      "source_id": "nb-e04-googl-10k-fy25",
-      "title": "Alphabet Inc.：FY2025 Form 10-K（Consolidated Statements、Note 3、Note 7、Note 10 与 Note 15）",
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
-      "body": "Alphabet 2025 财年年报（2026 年 2 月 5 日提交 SEC）：Note 15 明确 CODM 为 CEO Sundar Pichai，按 Google Services（收入 342,721、营业利润 139,404）、Google Cloud（58,705 / 13,910）与 Other Bets（1,537 / −7,515）三块披露；未分配外汇套保损益 −127 调节出合并总收入 402,836，未分配 Alphabet-level activities（主要为通用前沿 AI 共享研发及总部费用）亏损 −16,760 调节出合并营业利润 129,039；Note 3 与 Note 7 披露其他收益净额 29,787 含非上市及上市股权证券公允价值净收益 24,080（期末替代法非上市股权账面 641 亿美元）、权益法收益 281，合并净利润 132,170；Note 10 披露 Waymo 等并表子公司期末少数股东权益 34 亿美元。",
-      "version": "2026-11-27 核对 SEC EDGAR",
-      "authors": [
-        "Alphabet Inc."
-      ]
-    },
-    {
-      "source_id": "nb-e04-msft-10k-fy26",
-      "title": "Microsoft Corporation：FY2026 Form 10-K（Item 7 Other Income (Expense), Net）",
-      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
-      "body": "Microsoft 2026 财年年报（2026 年 7 月 29 日提交 SEC，截至 2026 年 6 月 30 日）：Item 7 披露对 OpenAI 的股权投资按权益法（ASC 323）核算并计入营业利润下方的 Other income (expense), net，FY2026 因 OpenAI 资本重组产生稀释收益录得 65 亿美元税前净收益（拉高净利润 50 亿美元、稀释 EPS 0.67 美元），FY2025 同口径为 −48 亿美元税前净亏损（拉低净利润 36 亿美元）。",
-      "version": "2026-11-27 核对 SEC EDGAR",
-      "authors": [
-        "Microsoft Corporation"
-      ]
-    },
-    {
-      "source_id": "nb-e05-msft-10k-fy26",
-      "title": "Microsoft Corporation：FY2026 Form 10-K（Balance Sheets、Other Income、Note 10 Debt 与 Note 13 Leases）",
-      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
-      "body": "Microsoft 2026 财年年报（2026 年 7 月 29 日提交 SEC，截至 2026 年 6 月 30 日）：现金及等价物 20,935 M 美元、短期投资 55,908 M 美元（合计非受限现金及短投 76,843 M 美元）；账面一年内到期长债 9,227 与长期债务 31,067（总有息债务 40,294、面值 46,136，其中 34,385 M 美元于 FY2031 后到期）；营业利润 155,237、折旧摊销及其他 38,534、利息支出 3,051、利息及股息收入 3,301；Note 13 披露账内经营租赁负债 21,925（流动 5,393 ＋ 非流动 16,532）与融资租赁负债 66,594（流动 4,290 ＋ 非流动 62,304），另有 3,291 亿美元尚未起租数据中心等租赁承诺将于 FY2027 至 FY2033 生效；期末流通普通股 7,427 百万股（FY2025 为 7,434 百万股）。",
-      "version": "2026-11-27 核对 SEC EDGAR",
-      "authors": [
-        "Microsoft Corporation"
-      ]
-    },
-    {
-      "source_id": "nb-e05-t-10k-fy25",
-      "title": "AT&T Inc.：FY2025 Form 10-K（Consolidated Statements、Debt、Leases 与 Restricted Cash）",
-      "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271726000120/t-20251231.htm",
-      "body": "AT&T 2025 财年年报（2026 年 2 月 9 日提交 SEC，截至 2025 年 12 月 31 日）：营业收入 125,648、营业利润 24,162、折旧摊销 20,886（EBITDA 45,048）、利息支出 6,804、经营现金流 40,284、资本开支 20,842（M 美元）；非受限现金及等价物 18,234（另披露受限现金 293，含流动 157 与非流动 136）；一年内到期债务 9,011 ＋ 长期债务 127,089 ＝ 总债务 136,100（含融资租赁 1,382），账面净债务 117,866，另载经营租赁负债 22,524（流动 3,581 ＋ 非流动 18,943）；2025 年 11 月续签 120 亿美元循环信贷协议与 175 亿美元延迟提款定期贷款，设季度末净债务／EBITDA 不超 3.75 倍契约；2026–2030 年到期长债分别为 8,652（加权利率 3.1%）、8,953（3.8%）、6,905（3.2%）、6,918（4.6%）、7,020（4.3%），而 2025 年新发 14,111 长债加权利率 5.0%、2026 年 2 月 5 日新发 6,500 全球债票息 5.2%。",
-      "version": "2026-11-27 核对 SEC EDGAR",
-      "authors": [
-        "AT&T Inc."
       ]
     },
     {
@@ -3394,16 +2963,6 @@
       "version": "2026-11-27 核对 SEC.gov",
       "authors": [
         "U.S. Securities and Exchange Commission"
-      ]
-    },
-    {
-      "source_id": "nb-e06-snow-fy26",
-      "title": "Snowflake Inc.：FY2026 Q4 及全财年业绩公告（EX-99.1）与 Form 10-K（截至 2026-01-31）",
-      "url": "https://www.sec.gov/Archives/edgar/data/1640147/000162828026011631/fy2026q4earnings.htm",
-      "body": "Snowflake 2026 财年（截至 2026-01-31，2026-02-25 披露 EX-99.1，同期提交 Form 10-K）报表与 GAAP—Non-GAAP 调节表：总收入 4,683.9 M 美元，GAAP 营业亏损 −1,435.2 M、归属股东 GAAP 净亏损 −1,331.6 M（稀释 EPS −3.95 美元，反稀释加权股数 337.5 M）；加回股权激励及相关薪资税 +1,710.7 M（含 1,599.5 M SBC 与约 69.6 M 雇主薪资税）、并购无形资产摊销 +110.1 M、San Mateo 办公退租减值 +108.6 M、并购与债务发行成本等净额 +6.3 M 及扣除所得税效应 −138.2 M 后，Non-GAAP 营业利润 +489.7 M、归属股东 Non-GAAP 净利润 +465.9 M（稀释股数升至 372.3 M，稀释 EPS 1.25 美元）；经营现金流 +1,221.9 M、非 GAAP 自由现金流 +1,120.3 M，但融资现金流项下回购普通股 −873.5 M 与员工股权归属代缴净额结算税 −672.9 M 合计流出 1,546.4 M 美元。",
-      "version": "2026-11-27 核对 SEC EDGAR",
-      "authors": [
-        "Snowflake Inc."
       ]
     },
     {
@@ -3589,16 +3148,6 @@
       ]
     },
     {
-      "source_id": "nb-d01-msft-fy26",
-      "title": "Microsoft Corporation FY2026 Form 10-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
-      "body": "Microsoft Corporation",
-      "version": "FY2026 (ended 2026-06-30)",
-      "authors": [
-        "Microsoft Corporation"
-      ]
-    },
-    {
       "source_id": "nb-d01-amzn-fy25",
       "title": "Amazon.com, Inc. FY2025 Form 10-K",
       "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
@@ -3606,26 +3155,6 @@
       "version": "FY2025 (ended 2025-12-31)",
       "authors": [
         "Amazon.com, Inc."
-      ]
-    },
-    {
-      "source_id": "nb-d01-tsm-20f",
-      "title": "Taiwan Semiconductor Manufacturing Company FY2025 Form 20-F",
-      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
-      "body": "TSMC",
-      "version": "FY2025 (ended 2025-12-31)",
-      "authors": [
-        "Taiwan Semiconductor Manufacturing Company Limited"
-      ]
-    },
-    {
-      "source_id": "nb-d01-asml-20f",
-      "title": "ASML Holding N.V. FY2025 Form 20-F",
-      "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm",
-      "body": "ASML Holding N.V.",
-      "version": "FY2025 (ended 2025-12-31)",
-      "authors": [
-        "ASML Holding N.V."
       ]
     },
     {
@@ -4074,126 +3603,6 @@
       ]
     },
     {
-      "source_id": "nb-m03-asml-q3-26",
-      "title": "ASML Holding N.V.：Q3 2026 Form 6-K US GAAP 财务报表",
-      "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/financial_statementsxusx.htm",
-      "body": "ASML 2026 年第 3 季度 Form 6-K 报表（2026-10-14 提交 SEC）：披露 EUV 与 High-NA 光刻系统交付、非流动合同负债（93.0 亿欧元，单季增 57.3 亿欧元）与营运资金对现金流的影响。",
-      "version": "2026-11-28 核对 SEC EDGAR",
-      "authors": [
-        "ASML Holding N.V."
-      ]
-    },
-    {
-      "source_id": "nb-m03-intc-q3-26",
-      "title": "Intel Corporation：Q3 2026 Form 10-Q（截至 2026-09-26）",
-      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm",
-      "body": "Intel 2026 年第 3 季度 Form 10-Q（2026-10-30 提交 SEC）：披露美国本土先进制程晶圆厂建设进度、代工分部损益及在地缘冲突情景下作为美国本土替代产能的定位。",
-      "version": "2026-11-28 核对 SEC EDGAR",
-      "authors": [
-        "Intel Corporation"
-      ]
-    },
-    {
-      "source_id": "nb-m03-amzn-q3-26",
-      "title": "Amazon.com, Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）",
-      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
-      "body": "Amazon 2026 年第 3 季度 Form 10-Q（2026-10-30 提交 SEC）：披露 AWS 营业利润率、资本开支与未起租数据中心租赁承诺，用于核对多路径假设、阶段性对冲锚点与对手盘价差拆解。",
-      "version": "2026-11-28 核对 SEC EDGAR",
-      "authors": [
-        "Amazon.com, Inc."
-      ]
-    },
-    {
-      "source_id": "nb-i02-googl-q3-26",
-      "title": "Alphabet Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）",
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
-      "body": "Alphabet 2026 年第 3 季度 Form 10-Q（2026-10-29 提交 SEC）：披露数据中心信用衍生与合资兜底（757 亿美元）、能源设备担保（162 亿美元）与 TPU 回购担保（66 亿美元），剔除包涵重复后非重叠表外兜底总计 985 亿美元。",
-      "version": "2026-11-28 核对 SEC EDGAR",
-      "authors": [
-        "Alphabet Inc."
-      ]
-    },
-    {
-      "source_id": "nb-i02-meta-q3-26",
-      "title": "Meta Platforms, Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）",
-      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
-      "body": "Meta Platforms 2026 年第 3 季度 Form 10-Q（2026-10-22 提交 SEC）：披露 Q3 非 GAAP 资本开支 349.1 亿美元已包含约 9.64 亿美元融资租赁本金支付（对应 GAAP 资本开支 339.42 亿美元），并披露未起租表外租赁承诺 3,557.3 亿美元。",
-      "version": "2026-11-28 核对 SEC EDGAR",
-      "authors": [
-        "Meta Platforms, Inc."
-      ]
-    },
-    {
-      "source_id": "nb-i02-orcl-q1fy27",
-      "title": "Oracle Corporation：Q1 FY2027 Form 10-Q（截至 2026-08-31）",
-      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
-      "body": "Oracle 2027 财年第 1 季度 Form 10-Q（2026-09-11 提交 SEC）：披露资本开支大幅扩张、TTM 客户押金净流入（160.0 亿美元）、未起租数据中心租赁承诺（2,880.0 亿美元）与资本开支后融资缺口。",
-      "version": "2026-11-28 核对 SEC EDGAR",
-      "authors": [
-        "Oracle Corporation"
-      ]
-    },
-    {
-      "source_id": "nb-i02-crwv-q2-26",
-      "title": "CoreWeave, Inc.：Q2 2026 Form 10-Q（截至 2026-06-30）",
-      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm",
-      "body": "CoreWeave 2026 年第 2 季度 Form 10-Q（2026-08-12 提交 SEC）：披露单一大客户收入占比已由 2025 年报的 67.0% 降至 Q2 的 36%（客户 B 占 26%、客户 C 占 10%），并披露有追索权与无追索权 12 个月到期债务合计 75.13 亿美元及递延收入 96.92 亿美元。",
-      "version": "2026-11-28 核对 SEC EDGAR",
-      "authors": [
-        "CoreWeave, Inc."
-      ]
-    },
-    {
-      "source_id": "nb-i02-nvda-q2fy27",
-      "title": "NVIDIA Corporation：Q2 FY2027 Form 10-Q（截至 2026-07-26）",
-      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
-      "body": "NVIDIA 2027 财年第 2 季度 Form 10-Q（2026-08-26 提交 SEC）：合并资产负债表将 341.43 亿美元短期可变现债务证券记入 DebtSecuritiesCurrent（叠加 224.43 亿美元现金及等价物后现金及短期投资总额达 565.86 亿美元），并披露 AI 云业务租赁担保（35 亿美元）与额外采购/投资承诺。",
-      "version": "2026-11-28 核对 SEC EDGAR",
-      "authors": [
-        "NVIDIA Corporation"
-      ]
-    },
-    {
-      "source_id": "nb-i02-nvda-8k-lease",
-      "title": "NVIDIA Corporation：Form 8-K（2026-08-17 SB Energy / Portsmouth 租赁担保公告）",
-      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm",
-      "body": "NVIDIA 2026-08-17 提交的 Form 8-K：披露规模最高 1,050 亿美元的数据中心基础设施租赁兜底担保安排，属资产负债表外存量或有负债。",
-      "version": "2026-11-28 核对 SEC EDGAR",
-      "authors": [
-        "NVIDIA Corporation"
-      ]
-    },
-    {
-      "source_id": "nb-i02-avgo-8k-spv",
-      "title": "Broadcom Inc.：Form 8-K（2026-10-27 SPV 机柜残值担保公告）",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm",
-      "body": "Broadcom 2026-10-27 提交的 Form 8-K：披露针对机柜融资 SPV 的 72.5% 残值担保（约 430 亿美元），揭示上游芯片卖方通过表外担保承接下游客户融资信用风险。",
-      "version": "2026-11-28 核对 SEC EDGAR",
-      "authors": [
-        "Broadcom Inc."
-      ]
-    },
-    {
-      "source_id": "nb-i02-cat-q3-26",
-      "title": "Caterpillar Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）",
-      "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm",
-      "body": "Caterpillar 2026 年第 3 季度 Form 10-Q（2026-11-04 提交 SEC）：披露发电设备客户预付款达 87.06 亿美元（环比 +19.6%）、Rail 分部由 Power & Energy 重分类至 Resource Industries（9M26 外部收入 24.71 亿美元）及 1.5GW 发动机产能计划重启而非已交付口径。",
-      "version": "2026-11-28 核对 SEC EDGAR",
-      "authors": [
-        "Caterpillar Inc."
-      ]
-    },
-    {
-      "source_id": "nb-i02-dell-q2fy27",
-      "title": "Dell Technologies Inc.：Q2 FY2027 Form 10-Q（截至 2026-07-31）",
-      "url": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm",
-      "body": "Dell Technologies 2027 财年第 2 季度 Form 10-Q（2026-09-08 提交 SEC）：披露 Dell Financial Services（DFS）融资应收款半年增长 43.1% 至 204.3 亿美元，半年形成 −64.04 亿美元（−6,404 M 美元）经营现金流净拖累。",
-      "version": "2026-11-28 核对 SEC EDGAR",
-      "authors": [
-        "Dell Technologies Inc."
-      ]
-    },
-    {
       "source_id": "nb-i02-fed-z1",
       "title": "Federal Reserve Z.1：Nonfinancial Corporate Business Debt Securities Net Issuance（BOGZ1FU104122005Q）",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BOGZ1FU104122005Q&cosd=1990-01-01&coed=2026-11-01",
@@ -4294,6 +3703,48 @@
       "authors": [
         "U.S. Securities and Exchange Commission"
       ]
+    },
+    {
+      "source_id": "nb-hist-csco-10k",
+      "title": "Cisco Systems, Inc.：FY2001–FY2002 Form 10-K（SEC EDGAR 档案，CIK 0000858877）",
+      "url": "https://www.sec.gov/edgar/browse/?CIK=0000858877",
+      "body": "Cisco Systems FY2001（截至 2001-07-28）与 FY2002（截至 2002-07-27）Form 10-K 档案：Q3 FY2001 计入销售成本的 22.49 亿美元过剩存货减值、Cisco Systems Capital 供应商融资与不可撤销采购承诺，以及营收由 22,293 M 美元回落 15.2% 至 18,915 M 美元的历史闭环记录。"
+    },
+    {
+      "source_id": "nb-hist-svb-fed-2023",
+      "title": "Board of Governors of the Federal Reserve System：Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank（2023-04-28）",
+      "url": "https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf",
+      "body": "美联储 2023 年 4 月官方复盘报告：Silicon Valley Bank（SIVB）2022 年末 913 亿美元持有至到期（HTM）长久期债券与逾 150 亿美元未实现亏损、高集中度无保险存款、2023 年 3 月 8 日出售 210 亿美元 AFS 债券确认 18 亿美元亏损，以及 3 月 9 日单日 420 亿美元存款挤兑与次日关闭。"
+    },
+    {
+      "source_id": "nb-hist-we-10k-22",
+      "title": "WeWork Inc.：FY2022 Form 10-K（截至 2022-12-31，2023-03-29 提交）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1813756/000181375623000016/we-20221231.htm",
+      "body": "WeWork FY2022 Form 10-K 合并资产负债表与租赁附注：账内经营租赁负债 16,496 M 美元（流动 931 M 美元、非流动 15,565 M 美元，含融资租赁共 16,534 M 美元），未来未折现最低租赁承诺 279 亿美元，长租短收错配最终引发 2023 年 11 月 6 日 Chapter 11 破产重组。"
+    },
+    {
+      "source_id": "nb-hist-mu-10k-24",
+      "title": "Micron Technology, Inc.：FY2024 Form 10-K（截至 2024-08-29，2024-10-04 提交）",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312524000027/mu-20240829.htm",
+      "body": "Micron Technology FY2024 Form 10-K 三年比较利润表与存货附注：完整记录存储芯片下行与反转闭环——FY2022 营收 30,758 M 美元、营业利润 +9,702 M 美元；FY2023 营收 15,540 M 美元、营业亏损 −5,745 M 美元（含 1,831 M 美元存货跌价至可变现净值计提）；FY2024 营收 25,111 M 美元、营业利润转正至 +1,304 M 美元。"
+    },
+    {
+      "source_id": "nb-hist-meta-10k-24",
+      "title": "Meta Platforms, Inc.：FY2024 Form 10-K（截至 2024-12-31，2025-01-30 提交）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "body": "Meta Platforms FY2024 Form 10-K 完整三年比较报表：FY2022–FY2024 营收 116,609 → 134,902 → 164,501 M 美元；营业利润 28,944（24.8%）→ 46,751（34.7%）→ 69,380 M 美元（42.2%）；经营现金流 50,475 → 71,113 → 91,328 M 美元；资本开支 31,189 → 27,046 → 37,256 M 美元（2024 年另付融资租赁本金 1,969 M 美元，FCF 52,103 M 美元）；稀释股数 2,629 → 2,614 → 2,574 M 股。"
+    },
+    {
+      "source_id": "nb-hist-khc-10k-18",
+      "title": "The Kraft Heinz Company：FY2018 Form 10-K（截至 2018-12-29，2019-06-07 提交）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745919000049/0001637459-19-000049-index.htm",
+      "body": "Kraft Heinz FY2018 Form 10-K（Item 7 与 Note 10 Goodwill and Intangible Assets）：并购整合后于 2018 财年确认约 154 亿美元（全年累计 159 亿美元，含商誉约 70 亿美元及 Kraft、Oscar Mayer 等无固定期限商标约 89 亿美元）非现金减值损失，呈现连续并购商誉积累后的盈利质量与资本配置反例。"
+    },
+    {
+      "source_id": "nb-m03-irs-pub550",
+      "title": "Internal Revenue Service：Publication 550（Investment Income and Expenses — Straddles & Constructive Sales）",
+      "url": "https://www.irs.gov/publications/p550",
+      "body": "美国国税局 IRS Publication 550 关于跨式对冲（IRC Section 1092 Straddles）导致持股期暂停或重置、损失递延，以及推定出售（IRC Section 1259 Constructive Sales）触发应税确认的联邦税法规则。"
     }
   ],
   "paths": []

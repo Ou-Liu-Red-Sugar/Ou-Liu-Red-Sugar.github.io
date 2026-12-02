@@ -25,13 +25,13 @@
     "nb-p02-ibkr-borrow",
     "nb-p02-sec-gme",
     "nb-p02-quant-2007",
-    "nb-p02-pair-data",
+    "nb-b05-prices-1",
     "nb-p02-druck-2026"
   ],
   "agent_packet": {
     "required_readings": [
       {
-        "source_id": "nb-p02-pair-data",
+        "source_id": "nb-b05-prices-1",
         "access": {
           "kind": "site_full_text",
           "uri": "/notebook/market-neutral/pair-daily.csv"
@@ -129,7 +129,7 @@
       "两类尾部失效：2021 年 1 月 GME 空头比例 122.97% 的单票轧空 vs 2007 年 8 月量化市场中性基金高 Gross 拥挤踩踏。"
     ],
     "source_ids": [
-      "nb-p02-pair-data",
+      "nb-b05-prices-1",
       "nb-p02-ibkr-borrow",
       "nb-p02-sec-gme",
       "nb-p02-quant-2007"

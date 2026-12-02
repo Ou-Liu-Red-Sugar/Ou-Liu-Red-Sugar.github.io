@@ -90,7 +90,7 @@ This is reference material for the learner's current request. Use the supplied e
       "version": "2026-11-26 核对 SEC EDGAR"
     },
     {
-      "source_id": "nb-e03-msft-10k-fy26",
+      "source_id": "nb-e02-msft-10k-fy26",
       "access": {
         "kind": "selected_chapters",
         "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
@@ -100,7 +100,7 @@ This is reference material for the learner's current request. Use the supplied e
         "scope": "核对 MSFT 三年 CapEx（44,477 → 64,551 → 115,948）与固定资产折旧（152 → 220 → 343 亿美元）的滞后爬坡，及服务器 2—6 年折旧年限、267 亿美元未付采购与 346 亿美元建设承诺。",
         "purpose": "核对本篇资本开支领先折旧的实证数据。"
       },
-      "title": "Microsoft Corporation：FY2026 Form 10-K 附注与三年现金流表（截至 2026-06-30）",
+      "title": "Microsoft Corporation：FY2026 Form 10-K（截至 2026-06-30）",
       "authors": [
         "Microsoft Corporation"
       ],
@@ -450,10 +450,10 @@ EBITDA 的陷阱是把年年重置的设备磨损当成不算成本。Warren Buf
 ## Sources
 - [The Coca-Cola Company：FY2025 全年业绩与 Form 10-K（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm): Coca-Cola 2025 财年（截至 2025 年 12 月 31 日，Form 10-K 于 2026 年 2 月 20 日提交）三张主表：净营业收入 47,941 M 美元、营业利润 13,762 M 美元、合并净利润 13,137 M 美元（归属股东 13,107）；因支付 6,069 M 美元 fairlife 或有对价尾款，GAAP 经营现金流为 7,408 M 美元，资本开支 −2,112 M 美元，现金股息 −8,779 M 美元；期末总资产 104,816、总负债 70,541、总权益 34,275。
 - [Microsoft Corporation：FY2026 Q4 及全财年业绩公告与 Form 10-K（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm): Microsoft 2026 年 7 月 29 日披露之 2026 财年（截至 2026 年 6 月 30 日）三张主表：总收入 331,839 M 美元、营业利润 155,237 M 美元、净利润 133,749 M 美元；经营现金流 182,935 M 美元、固定资产资本开支 −115,948 M 美元、投资现金流 −139,500 M 美元、融资现金流 −52,546 M 美元；期末总资产 758,376 M 美元（固定资产净值 313,076、现金及等价物 20,935）、总负债 315,989、股东权益 442,387。
+- [Microsoft Corporation：FY2026 Form 10-K（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm): Microsoft 2026 财年经审计年报（2026 年 7 月 29 日提交 SEC）：总收入 331,839、营业成本 106,374、期末应收账款净额 80,876（上年 69,905）、存货 1,397（上年 938）、应付账款 42,416（上年 27,724）、短期未实现收入 72,965（上年 64,555）及长期未实现收入 2,747（合计 75,712）。Note 6 披露截至 2026-06-30 尚计入应付账款的固定资产资本开支采购达 267 亿美元（上年 69 亿美元）；Note 12 披露全年新增递延收入 194,184、当期确认 185,737（M 美元）。
 - [AT&T Inc.：FY2025 Form 10-K（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/732717/000073271726000120/t-20251231.htm): AT&T 2025 财年年报（2026 年 2 月 9 日提交 SEC）主表与 Note 22 附注：营业收入 125,648 M 美元、营业利润 24,162 M 美元、折旧与摊销 20,886 M 美元（EBITDA 45,048 M 美元，利润率 35.9%）、利息费用 6,804 M 美元、净利润 23,386 M 美元；经营现金流 40,284 M 美元、资本开支 20,842 M 美元（CapEx / D&A 约 1.00 倍），标准 FCF 为 19,442 M 美元；Note 22 另披露全年在融资现金流项下支付 1,181 M 美元供应商融资款（Vendor Financing）。
 - [Warren Buffett：1986 年 Berkshire Hathaway 股东信附录《Purchase-Price Accounting Adjustments and the “Cash Flow” Fallacy》](https://www.berkshirehathaway.com/letters/1986.html): 1987 年 2 月 27 日发表。以收购 Scott Fetzer 的会计重估差异引出“所有者盈余”（Owner Earnings）定义：报告净利润加上折旧、折耗、摊销及其他非现金费用，减去企业为充分维持长期竞争地位与销量所需的年均资本开支及必要增量营运资本；并批驳只加回折旧摊销、不扣维持性资本开支的所谓“现金流”误区。
 - [Warren Buffett：2000 年 Berkshire Hathaway 股东信《Full and Fair Reporting》](https://www.berkshirehathaway.com/2000ar/2000letter.html): 2001 年 2 月 28 日发表。以 FlightSafety 每年须投入与折旧相当的 2.72 亿美元更新飞行模拟器才能维持竞争地位为例说明折旧属于真实成本，并在“充分与公平披露”一节指出“References to EBITDA make us shudder — does management think the tooth fairy pays for capital expenditures?”。
-- [Microsoft Corporation：FY2026 Form 10-K 附注与三年现金流表（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm): Microsoft FY2026 Form 10-K（2026 年 7 月 29 日提交 SEC）Note 1 会计政策、三年现金流量表与 Note 6 固定资产附注：FY2024 至 FY2026 固定资产资本开支依次为 44,477、64,551、115,948 M 美元，同期固定资产折旧费用为 152 亿、220 亿、343 亿美元（现金流量表折旧摊销及其他项为 20,958、29,433、38,534 M 美元）；服务器与网络设备折旧年限 2—6 年（期末原值 215,874 M 美元）、建筑与改良 5—15 年、内部使用软件 3 年；期末计入应付账款的未付固定资产采购达 267 亿美元，新数据中心建设资本承诺 346 亿美元。
 - [Warren Buffett & Charlie Munger：2003 年 Berkshire Hathaway 股东大会下午场问答实录](https://buffett.cnbc.com/video/2003/05/03/afternoon-session---2003-berkshire-hathaway-annual-meeting.html): 2003 年 5 月 3 日 CNBC Berkshire Hathaway Archive 实录。Warren Buffett 指出折旧是最糟糕的一类真实成本（“reverse float”，现金在收入到来前就已先付出去，只是延迟记账），并点名电信业曾借 EBITDA 掩盖持续资本消耗；Charlie Munger 补充每当在演示材料中看到 EBITDA 时，都应直接替换为“bullshit earnings”。
 - [Taiwan Semiconductor Manufacturing Company Limited：FY2025 Form 20-F（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm): TSMC 2025 财年 Form 20-F（2026 年 4 月 16 日提交 SEC，IFRS 口径）：净营收 3,809,054 M 新台币（约 121,423 M 美元，毛利率 59.9%）、营业利润 1,936,092 M 新台币（61,718 M 美元）、折旧与摊销 688,096 M 新台币（折旧 679,684 加摊销 8,412）、经营现金流 2,274,976 M 新台币、资本开支 1,272,411 M 新台币（期末折算 40,561 M 美元，Item 4 按加权平均汇率折算 40,895 M 美元；2026 年指引 520—560 亿美元）；期末在建工程与安装中设备（EUI/CIP）达 1,518,996 M 新台币，占自用固定资产净值 41.2%，达预定可使用状态前不计提折旧，投用后机器设备按 5 年直线法折旧。
 

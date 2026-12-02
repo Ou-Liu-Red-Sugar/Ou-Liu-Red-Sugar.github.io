@@ -72,7 +72,7 @@ This is reference material for the learner's current request. Use the supplied e
       "version": "2026-11-26 核对 SEC EDGAR"
     },
     {
-      "source_id": "nb-e01-nvda-fy26",
+      "source_id": "nb-d01-nvda",
       "access": {
         "kind": "selected_chapters",
         "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
@@ -82,11 +82,11 @@ This is reference material for the learner's current request. Use the supplied e
         "scope": "对照 KO（12 月底）、MSFT（6 月底）与 NVDA（1 月底）的财年与自然年差异。",
         "purpose": "核对本篇财年与季度编号时间线。"
       },
-      "title": "NVIDIA Corporation：FY2026 Form 10-K（截至 2026-01-25）",
+      "title": "NVIDIA FY2026 Form 10-K — Markets, Manufacturing and Customers",
       "authors": [
-        "NVIDIA Corporation"
+        "NVIDIA"
       ],
-      "version": "2026-11-26 核对 SEC EDGAR"
+      "version": "财年截至 2026-01-25"
     }
   ],
   "runtime_reading_log": [],
@@ -316,9 +316,9 @@ This is reference material for the learner's current request. Use the supplied e
 
 
 ## Sources
+- [NVIDIA FY2026 Form 10-K — Markets, Manufacturing and Customers](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm): NVDA 的计算平台可以以机架系统、子系统、模块及相关软件服务交付。；直接采购者与实际部署使用者可以不同。；公司采用晶圆代工和合同制造，明确提到 TSMC 制造晶圆与 CoWoS 封装技术。
 - [The Coca-Cola Company：FY2025 全年业绩与 Form 10-K（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm): Coca-Cola 2025 财年（截至 2025 年 12 月 31 日，Form 10-K 于 2026 年 2 月 20 日提交）三张主表：净营业收入 47,941 M 美元、营业利润 13,762 M 美元、合并净利润 13,137 M 美元（归属股东 13,107）；因支付 6,069 M 美元 fairlife 或有对价尾款，GAAP 经营现金流为 7,408 M 美元，资本开支 −2,112 M 美元，现金股息 −8,779 M 美元；期末总资产 104,816、总负债 70,541、总权益 34,275。
 - [Microsoft Corporation：FY2026 Q4 及全财年业绩公告与 Form 10-K（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm): Microsoft 2026 年 7 月 29 日披露之 2026 财年（截至 2026 年 6 月 30 日）三张主表：总收入 331,839 M 美元、营业利润 155,237 M 美元、净利润 133,749 M 美元；经营现金流 182,935 M 美元、固定资产资本开支 −115,948 M 美元、投资现金流 −139,500 M 美元、融资现金流 −52,546 M 美元；期末总资产 758,376 M 美元（固定资产净值 313,076、现金及等价物 20,935）、总负债 315,989、股东权益 442,387。
-- [NVIDIA Corporation：FY2026 Form 10-K（截至 2026-01-25）](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm): NVIDIA 2026 财年年报（2026 年 2 月 25 日提交 SEC）：财年截止于每年一月最后一个周日（2026 财年截至 2026 年 1 月 25 日），展示跨自然年财年与季度编号的典型错位。
 - [SEC Final Rule 33-8644：Periodic Report Filing Deadlines（Form 10-K / 10-Q）](https://www.sec.gov/files/rules/final/33-8644.pdf): SEC 定期报告提交期限规则：大型加速申报人（Large Accelerated Filer）年报 Form 10-K 须在财年结束后 60 个自然日内提交，季报 Form 10-Q 须在季度结束后 40 个自然日内提交；加速申报人为 75 / 40 日，非加速申报人为 90 / 45 日。
 - [SEC：Beginners’ Guide to Financial Statements](https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements): 美国证监会官方财务报表入门指南：界定资产负债表（时点快照与恒等式 Assets = Liabilities + Shareholders’ Equity）、利润表（期间收入费用与净利润）、现金流量表（经营、投资与融资三类现金流）及股东权益变动表的分工。
 

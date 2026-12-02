@@ -22,7 +22,7 @@
     "nb-e01-sec-deadlines",
     "nb-e01-msft-fy26",
     "nb-e01-ko-fy25",
-    "nb-e01-nvda-fy26"
+    "nb-d01-nvda"
   ],
   "agent_packet": {
     "required_readings": [
@@ -63,7 +63,7 @@
         }
       },
       {
-        "source_id": "nb-e01-nvda-fy26",
+        "source_id": "nb-d01-nvda",
         "access": {
           "kind": "selected_chapters",
           "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
@@ -121,7 +121,7 @@
       "nb-e01-sec-guide",
       "nb-e01-msft-fy26",
       "nb-e01-ko-fy25",
-      "nb-e01-nvda-fy26"
+      "nb-d01-nvda"
     ]
   },
   "reading_profile": {

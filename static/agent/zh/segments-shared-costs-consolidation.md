@@ -55,7 +55,7 @@ This is reference material for the learner's current request. Use the supplied e
       "version": "2026-11-27 核对 SEC EDGAR"
     },
     {
-      "source_id": "nb-e04-googl-10k-fy25",
+      "source_id": "nb-b01-source-alphabet",
       "access": {
         "kind": "selected_chapters",
         "uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
@@ -65,14 +65,14 @@ This is reference material for the learner's current request. Use the supplied e
         "scope": "核对 GOOGL FY2025 CODM（Sundar Pichai）、Google Services（342,721 / 139,404）、Google Cloud（58,705 / 13,910）、Other Bets（1,537 / −7,515）、Hedging −127、合并收入 402,836、Alphabet-level activities −16,760、合并营业利润 129,039、股权证券公允价值净收益 24,080、合并净利润 132,170 及期末 NCI 34 亿美元。",
         "purpose": "核对科技集团共享 AI 研发总部成本、单分部合并多产品线以及财务投资公允价值重估的双案例对照。"
       },
-      "title": "Alphabet Inc.：FY2025 Form 10-K（Consolidated Statements、Note 3、Note 7、Note 10 与 Note 15）",
+      "title": "Alphabet 2025 Form 10-K",
       "authors": [
-        "Alphabet Inc."
+        "Alphabet"
       ],
-      "version": "2026-11-27 核对 SEC EDGAR"
+      "version": "本篇材料核查日期：2026-09-24；具体版本与采用范围见正文脚注。"
     },
     {
-      "source_id": "nb-e04-msft-10k-fy26",
+      "source_id": "nb-e02-msft-10k-fy26",
       "access": {
         "kind": "selected_chapters",
         "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
@@ -82,7 +82,7 @@ This is reference material for the learner's current request. Use the supplied e
         "scope": "核对 MSFT FY2026 因 OpenAI 资本重组确认 65 亿美元税前权益法净收益（增厚净利润 50 亿美元、稀释 EPS 0.67 美元），上年同口径为 −48 亿美元税前净亏损。",
         "purpose": "核对大型战略联营投资按权益法进营业外收益、剧烈摆动净利润的真实案例。"
       },
-      "title": "Microsoft Corporation：FY2026 Form 10-K（Item 7 Other Income (Expense), Net）",
+      "title": "Microsoft Corporation：FY2026 Form 10-K（截至 2026-06-30）",
       "authors": [
         "Microsoft Corporation"
       ],
@@ -367,10 +367,10 @@ This is reference material for the learner's current request. Use the supplied e
 
 
 ## Sources
+- [Alphabet 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm): Alphabet 2025 Form 10-K，Item 5、Note 11、Note 12；股份权利说明，Voting Rights、Liquidation Rights、Conversion。
+- [Microsoft Corporation：FY2026 Form 10-K（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm): Microsoft 2026 财年经审计年报（2026 年 7 月 29 日提交 SEC）：总收入 331,839、营业成本 106,374、期末应收账款净额 80,876（上年 69,905）、存货 1,397（上年 938）、应付账款 42,416（上年 27,724）、短期未实现收入 72,965（上年 64,555）及长期未实现收入 2,747（合计 75,712）。Note 6 披露截至 2026-06-30 尚计入应付账款的固定资产资本开支采购达 267 亿美元（上年 69 亿美元）；Note 12 披露全年新增递延收入 194,184、当期确认 185,737（M 美元）。
 - [FASB：ASC Topic 280 Segment Reporting 与 ASU 2023-07（Improvements to Reportable Segment Disclosures）](https://fasb.org/projects/recently-completed-projects/segment-reporting): 美国财务会计准则委员会（FASB）分部报告准则 ASC 280 及 2023 年 11 月发布的 ASU 2023-07：确立首席经营决策者（CODM）管理视角、10% 数量门槛与 75% 外部收入覆盖要求，并新增披露 CODM 职位身份及常规向 CODM 汇报的重要分部费用（significant segment expenses）。
-- [Alphabet Inc.：FY2025 Form 10-K（Consolidated Statements、Note 3、Note 7、Note 10 与 Note 15）](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm): Alphabet 2025 财年年报（2026 年 2 月 5 日提交 SEC）：Note 15 明确 CODM 为 CEO Sundar Pichai，按 Google Services（收入 342,721、营业利润 139,404）、Google Cloud（58,705 / 13,910）与 Other Bets（1,537 / −7,515）三块披露；未分配外汇套保损益 −127 调节出合并总收入 402,836，未分配 Alphabet-level activities（主要为通用前沿 AI 共享研发及总部费用）亏损 −16,760 调节出合并营业利润 129,039；Note 3 与 Note 7 披露其他收益净额 29,787 含非上市及上市股权证券公允价值净收益 24,080（期末替代法非上市股权账面 641 亿美元）、权益法收益 281，合并净利润 132,170；Note 10 披露 Waymo 等并表子公司期末少数股东权益 34 亿美元。
 - [The Coca-Cola Company：FY2025 Form 10-K（Item 1、Note 6 与 Note 20）](https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm): Coca-Cola 2025 财年年报（2026 年 2 月 20 日提交 SEC）：Item 1 披露自 2025 年 1 月 1 日起撤销 Global Ventures 分部并改组至地理大区；Note 20 披露五个经营分部加 Corporate 收入 48,950 M 美元、分部间抵销 −1,009、合并净营收 47,941，五个经营分部营业利润之和 15,578、Corporate 营业亏损 −1,816、合并营业利润 13,762，以及 Corporate 资本开支 585（占全年 2,112 的 27.7%）；Note 6 与主表披露联营企业合计收入 102,800、负债 64,339，KO 录得权益法投资收益 2,031、实收联营现金分红 993（经营现金流扣除未收现差额 −1,038），合并净利润 13,137、少数股东损益 30、归母净利润 13,107，期末少数股东权益 2,106。
-- [Microsoft Corporation：FY2026 Form 10-K（Item 7 Other Income (Expense), Net）](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm): Microsoft 2026 财年年报（2026 年 7 月 29 日提交 SEC，截至 2026 年 6 月 30 日）：Item 7 披露对 OpenAI 的股权投资按权益法（ASC 323）核算并计入营业利润下方的 Other income (expense), net，FY2026 因 OpenAI 资本重组产生稀释收益录得 65 亿美元税前净收益（拉高净利润 50 亿美元、稀释 EPS 0.67 美元），FY2025 同口径为 −48 亿美元税前净亏损（拉低净利润 36 亿美元）。
 
 ## Content relations
 ```json

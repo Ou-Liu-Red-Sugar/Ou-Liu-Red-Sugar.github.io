@@ -21,7 +21,7 @@ This is reference material for the learner's current request. Use the supplied e
 {
   "required_readings": [
     {
-      "source_id": "nb-v01-voo-sheet-1",
+      "source_id": "nb-a04-voo-1",
       "access": {
         "kind": "selected_chapters",
         "uri": "https://fund-docs.vanguard.com/F0968.pdf"
@@ -31,14 +31,14 @@ This is reference material for the learner's current request. Use the supplied e
         "scope": "用于计算 VOO 与直持个股合并后的穿透暴露。",
         "purpose": "核对本篇 100,000 美元组合穿透计算的官方持仓权重。"
       },
-      "title": "VOO 官方季度资料",
+      "title": "VOO 官方资料",
       "authors": [
-        "VOO 官方季度资料"
+        "VOO 官方资料"
       ],
-      "version": "2026-09-27 核对；持仓、方法与招募书日期分别见正文"
+      "version": "本篇核对日期：2026-09-26；历史期间见正文脚注"
     },
     {
-      "source_id": "nb-p01-prices",
+      "source_id": "nb-a04-voo-data-1",
       "access": {
         "kind": "site_full_text",
         "uri": "/notebook/portfolio-basics/cross-asset-daily.csv"
@@ -48,11 +48,11 @@ This is reference material for the learner's current request. Use the supplied e
         "scope": "VOO、TLT、BIL、GLD、DBC、HYG 及四只个股的两段真实区间回报与日相关性计算。",
         "purpose": "复算本篇跨资产制衡与股债相关性翻转数据。"
       },
-      "title": "Yahoo Finance：跨资产 ETF 与个股历史行情（2020 与 2022 年窗口）",
+      "title": "Yahoo Finance：VOO 历史行情",
       "authors": [
         "Yahoo Finance"
       ],
-      "version": "2026-11-26 读取"
+      "version": "本篇核对日期：2026-09-26；历史期间见正文脚注"
     },
     {
       "source_id": "nb-p01-sec-alloc",
@@ -289,6 +289,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 
 ## Sources
+- [VOO 官方资料](https://fund-docs.vanguard.com/F0968.pdf): Vanguard，VOO 官方资料，基金跟踪对象及分配再投资、税前与扣除基金费用后的业绩口径。本文历史曲线采用下一条列明的市场数据。
+- [Yahoo Finance：VOO 历史行情](https://finance.yahoo.com/quote/VOO/history/): Yahoo Finance：VOO 历史行情，读取于 2026-09-26。2015-12-31 至 2025-12-31，调整后收盘价由 156.8276978 至 623.3413696，累计增长约 297.47%；2023-06-15 至 2024-06-13 的对应值为 389.5532837、484.7463074，增长约 24.44%。每日输入与月末资金路径及购买力计算供复算。
 - [OCC：ETF Options](https://www.theocc.com/clearance-and-settlement/clearing/etf-options): OCC：ETF Options，标准合约单位、美式行权与实物交付；CME：Micro E-mini FAQ，MES 每点 5 美元及合约月份。
 - [CME：Micro E-mini FAQ](https://www.cmegroup.com/articles/faqs/micro-e-mini-equity-index-futures-frequently-asked-questions.html): OCC：ETF Options，标准合约单位、美式行权与实物交付；CME：Micro E-mini FAQ，MES 每点 5 美元及合约月份。
 - [State Street SPDR：Bloomberg 1–3 Month T-Bill ETF（BIL）摘要招募说明书](https://www.sec.gov/Archives/edgar/data/1064642/000119312525256752/d50862d497k.htm): SEC EDGAR 披露的 BIL 摘要招募说明书（2025-10-31）：跟踪剩余期限 1 至 3 个月的美国短期国库券指数，总费用率约 0.14%。
@@ -300,10 +302,8 @@ This is reference material for the learner's current request. Use the supplied e
 - [FINRA：Asset Allocation and Diversification](https://www.finra.org/investors/investing/investing-basics/asset-allocation-diversification): FINRA 投资者教育说明，解释集中度风险、低相关性资产在不同宏观环境中的互补作用，以及为何持有集合基金仍需核查底层分散程度。
 - [SPDR Gold Trust（GLD）招募说明书](https://www.sec.gov/Archives/edgar/data/1222333/000119312522257655/d236982d424b3.htm): SEC EDGAR 披露的 GLD 招募说明书（2022-10-04）：以实物金条支持份额，反映扣除信托费用后的黄金价格表现，本身不产生利息或股息。
 - [BlackRock iShares：iShares iBoxx USD High Yield Corporate Bond ETF（HYG）](https://www.ishares.com/us/products/239565/ishares-iboxx-high-yield-corporate-bond-etf): iShares 官方 HYG 产品说明：跟踪美元计价的高收益（非投资级）企业债指数，同时承受利率变化与企业信用利差风险。
-- [Yahoo Finance：跨资产 ETF 与个股历史行情（2020 与 2022 年窗口）](https://finance.yahoo.com/quote/VOO/history/): Yahoo Finance 调整后收盘价（含分红与拆股调整），覆盖 VOO、TLT、BIL、GLD、DBC、HYG、NVDA、AMZN、MSFT、KO 在 2019-12-20 至 2023-01-09 共 768 个共同交易日；完整复算数据保留于 /notebook/portfolio-basics/cross-asset-daily.csv。
 - [SEC Investor.gov：Beginners’ Guide to Asset Allocation, Diversification, and Rebalancing](https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset): SEC Investor.gov 投资者指南，说明资产配置、类别间与类别内两层分散、定期或偏离阈值再平衡，以及用新增资金买入低配资产以减少税费摩擦。
 - [BlackRock iShares：iShares 20+ Year Treasury Bond ETF（TLT）产品资料与久期说明](https://www.blackrock.com/us/financial-professionals/products/239454/ishares-20-year-treasury-bond-etf): iShares 官方 TLT 产品说明：跟踪剩余期限 20 年以上的美国国债指数，有效久期约 14.7 年，对长端利率变动高度敏感；利率与久期基础另见 iShares Bond Duration 101。
-- [VOO 官方季度资料](https://fund-docs.vanguard.com/F0968.pdf): Vanguard，VOO 官方季度资料，2026-06-30，第 2 页持仓公司与行业分布。前十大公司合计 37.9% 采用源表合计。图表输入和设定计算见本篇数据与计算结果。
 
 ## Content relations
 ```json

@@ -21,7 +21,7 @@ This is reference material for the learner's current request. Use the supplied e
 {
   "required_readings": [
     {
-      "source_id": "nb-i02-cat-q3-26",
+      "source_id": "nb-m3-cat-10q-26q3",
       "access": {
         "kind": "selected_chapters",
         "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
@@ -31,11 +31,11 @@ This is reference material for the learner's current request. Use the supplied e
         "scope": "核对 CAT 申报文件对分部重分类与产能重启时态的原始措辞，与对手盘声称“剥离”及“已交付”的 7 项失真对照。",
         "purpose": "演示回查原始 10-Q 附注如何澄清分部内部重分类与产能时态误读，将虚假估值修正从 +26.04 压回 +5.51 美元/股。"
       },
-      "title": "Caterpillar Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）",
+      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
       "authors": [
         "Caterpillar Inc."
       ],
-      "version": "2026-11-28 核对 SEC EDGAR"
+      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
     },
     {
       "source_id": "nb-j03-unh-q3-26",
@@ -55,7 +55,7 @@ This is reference material for the learner's current request. Use the supplied e
       "version": "2026-11-28 核对 SEC EDGAR"
     },
     {
-      "source_id": "nb-i02-nvda-q2fy27",
+      "source_id": "nb-d05-nvda-10q-q2fy27",
       "access": {
         "kind": "selected_chapters",
         "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
@@ -65,14 +65,14 @@ This is reference material for the learner's current request. Use the supplied e
         "scope": "核对遗漏 DebtSecuritiesCurrent（341.43 亿美元流动有价债务证券）时如何将 NVDA 误判为净负债，补齐后现金及短期投资达 565.86 亿美元（净现金 +232.20 亿美元）。",
         "purpose": "揭示 SEC XBRL 会计标签换代在批量取数中引发的百亿美元级口径偏差。"
       },
-      "title": "NVIDIA Corporation：Q2 FY2027 Form 10-Q（截至 2026-07-26）",
+      "title": "NVIDIA Corporation：FY2027 Q2 Form 10-Q（截至 2026-07-26）",
       "authors": [
         "NVIDIA Corporation"
       ],
       "version": "2026-11-28 核对 SEC EDGAR"
     },
     {
-      "source_id": "nb-i02-meta-q3-26",
+      "source_id": "nb-m3-meta-10q-26q3",
       "access": {
         "kind": "selected_chapters",
         "uri": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"
@@ -82,11 +82,11 @@ This is reference material for the learner's current request. Use the supplied e
         "scope": "核对非 GAAP CapEx 已包含当季 9.64 亿美元融资租赁本金，再重复扣除 35.23 亿美元 TTM 融资租赁会造成双重计算。",
         "purpose": "建立跨口径自由现金流与现金跑道测算的防重复纪律。"
       },
-      "title": "Meta Platforms, Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）",
+      "title": "Meta Platforms, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
       "authors": [
         "Meta Platforms, Inc."
       ],
-      "version": "2026-11-28 核对 SEC EDGAR"
+      "version": "2026-10-22 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
     }
   ],
   "runtime_reading_log": [],
@@ -253,7 +253,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 排掉一两次具体错误并不难，难的是不让同类疏漏换一家公司又卷土重来。每次做完一轮深度研究，在把底稿封存归档之前，值得用四个互相独立的检查视角过一遍筛子：
 
-<span data-text-versions id="nb-j03-text-retro">第一看**本案闭环**——各路径假设、对手盘四步拆解与双向证伪指标是否严丝合缝；第二看**跨案宿疾**——对照自己以往踩过的坑，检查这次有没有重犯高估周期峰值或漏算稀释的老毛病；第三看**数据与附注链路**——抽检关键现金、短债、租赁与加权口径是否直通 SEC 原件；第四看**研究纪律**——核实全过程有没有偷看后见信息、有没有因为近期股价大涨大跌而暗中挪动路径权重<span data-text-detail>（把每次复核抓出的共性疏漏记进自己的研究检查清单——例如“查科技硬件必核对流动有价债券科目”“查高扩产买方必核对非 GAAP 资本开支是否已含融资租赁”——下次遇到同行业公司时就能在动笔前直接避坑）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-j03-text-retro">第一看**本案闭环**——各路径假设、对手盘四步拆解与双向证伪指标是否彼此闭合；第二看**跨案宿疾**——对照自己以往踩过的坑，检查这次有没有重犯高估周期峰值或漏算稀释的老毛病；第三看**数据与附注链路**——抽检关键现金、短债、租赁与加权口径是否直通 SEC 原件；第四看**研究纪律**——核实全过程有没有偷看后见信息、有没有因为近期股价大涨大跌而暗中挪动路径权重<span data-text-detail>（把每次复核抓出的共性疏漏记进自己的研究检查清单——例如“查科技硬件必核对流动有价债券科目”“查高扩产买方必核对非 GAAP 资本开支是否已含融资租赁”——下次遇到同行业公司时就能在动笔前直接避坑）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure research-loop" id="nb-j03-fig-retro">
 <div class="ff-head"><p class="ff-title">研究封存前的四维自检与前向基本面复盘闭环</p><span class="ff-sub">事前留档锁住当下依据，一至三年期满按实际经营结果检验方法成色</span></div>
@@ -266,7 +266,22 @@ This is reference material for the learner's current request. Use the supplied e
 <div class="rl-return"><span>事前冻结底稿 · 1–3 年到期按实际经营结果重算基本面价值，把真教训写进下一轮防错清单</span></div>
 </figure>
 
-封存底稿之后的最终检验，始终遵循那条不迎合短期行情的准则：**不做历史股价回测，也不拿事后答案回头修饰旧报告**。每份研究都在完成日把事实、推算与路径权重原样留档；等到一至三年观察期走完、真实财报尘埃落定时，再把这几年企业实际兑现的营业收入、利润率、资本开支与净股数代回当年的估值框架，按**事后实现的基本面价值**去复核当初的价值区间判断是否站得住脚，而不拿短期二级市场的估值泡沫或恐慌抛售充当对错裁判。
+封存底稿之后的最终检验，始终遵循一条核心纪律：**反对拿历史 K 线做过拟合参数回测，也不拿事后答案回头修饰旧报告**；但完全欢迎且鼓励拿**已经走完 2–3 年的历史周期**（严格按当年 `filing_date` 冻结可见信息，不偷看后续财报）做**跨周期盲测与事后基本面价值复盘**。
+
+为了让这套复盘方法不止停在纸面，下面直接用 **Meta Platforms**（META）FY2022 至 FY2024 已经完全闭环的三年 10-K 实证走完一整套到期核验（对照 2022 年末封存的经营担忧与随后两年实际兑现的财报）：[^meta-10k-24]
+
+| 复盘核对维度（金额单位：M 美元，股数：M 股） | 2022 年底封存基期（FY2022 实绩） | 第 1 年兑现（FY2023 实绩） | 第 2 年兑现（FY2024 实绩） | 事后基本面复盘归因 |
+| :--- | :---: | :---: | :---: | :--- |
+| 营业收入（Revenue） | 116,609 | 134,902（+15.7%） | 164,501（+21.9%） | 广告定价与推荐算法修复，推翻“流量见顶”悲观路径 |
+| 营业利润与利润率 | 28,944（24.8%） | 46,751（34.7%） | 69,380（42.2%） | 费用收缩叠加规模杠杆，利润率两年跳升 +17.4 个百分点 |
+| 经营现金流（OCF） | 50,475 | 71,113 | 91,328 | 盈利含金量极高，现金回收同步翻倍 |
+| 资本开支与融资租赁本金 | 31,189（纯 CapEx） | 27,046（纯 CapEx） | 37,256（另付租约本金 1,969） | 2023 先收后放，2024 全口径自由现金流达 **52,103 M 美元** |
+| 加权稀释股数（Diluted Shares） | 2,629 | 2,614 | 2,574 | 回购净缩股 −2.1%，彻底跑赢股权激励稀释 |
+
+把这张表拆成两层来读，就能避开事后复盘最隐蔽的盲点：
+
+- **硬验证层（前 1–3 年实际经营兑现）**：营收、营业利润率、资本开支、自由现金流与稀释股数在到期日已是 SEC 审计定案的客观硬数。若 2022 年末的旧底稿给 META 设定的高概率路径把 2024 年营业利润率压死在 25% 以下，且未将“费用纪律与 AI 推荐提效”列为独立分支，复盘就能一针见血地归因到“没问到管理层费用弹性”或“把短期情绪当成永久衰退”，而不是怪“市场情绪太狂热”。
+- **终值敏感度层（第 3 年末不可直接观测的 \(TV_3\)）**：即便第 3 年底前三年现金流全部落袋，第 3 年末对未来永续现金流的终值估值 \(TV_3\) 依然无法像历史收入那样唯一观测。因此事后重算“当初到底值多少”时，不能只代一个固定退出倍数，而应把已实现的三年自由现金流加上一组**稳态终值倍数敏感度区间**（例如 12×–18× 稳态 NOPAT），检验当初的买入价是否即便落在偏保守终值下沿仍具备厚实安全边际——唯有在硬验证层与终值敏感度层同时站稳，才算一次真正经得起跨周期考验的独立判断。
 
 回望整套主线，从[《Agent 时代的基本面投资》](/zh/notebook/investment-returns/)确立的单路径生存底线与风险收益守恒出发，经由商业模式与[三张财务报表](/zh/notebook/three-financial-statements/)，走到[索取权桥接与 Minsky 融资姿态](/zh/notebook/claims-bridge-minsky-posture/)、[对手盘四分法拆解](/zh/notebook/counterparty-analysis-firewall/)与[两层组合防线](/zh/notebook/portfolio-two-layer-protection/)，最终落回跨公司三表对账与前向基本面复盘：先排除低谷强平的生存风险，再靠可核验的一手账目与事前留档积累认知复利。
 
@@ -279,20 +294,23 @@ This is reference material for the learner's current request. Use the supplied e
 [^crwv-10k]: CoreWeave, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm)（2026-03-02），2025 年度客户集中度披露（67.0%）。
 [^crwv-q2]: CoreWeave, Inc.，[Q2 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm)（2026-08-12），Note 2（Q2 单季前三大客户占比 36%、26%、10%）及 Note 10（合并追索与非追索一年内到期债务合计 75.13 亿美元）。
 
+[^meta-10k-24]: Meta Platforms, Inc.，[FY2024 Form 10-K（截至 2024-12-31）](https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm)，2025-01-30 提交，Consolidated Statements of Income、Consolidated Statements of Cash Flows（含 Free Cash Flow 调节）及加权稀释股数。
+
 
 ## Sources
 - [Amazon.com, Inc. FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm): Amazon.com, Inc.
-- [NVIDIA Corporation：FY2026 Form 10-K（截至 2026-01-25）](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm): NVIDIA 2026 财年年报（2026 年 2 月 25 日提交 SEC）：财年截止于每年一月最后一个周日（2026 财年截至 2026 年 1 月 25 日），展示跨自然年财年与季度编号的典型错位。
-- [Caterpillar Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm): Caterpillar 2026 年第 3 季度 Form 10-Q（2026-11-04 提交 SEC）：披露发电设备客户预付款达 87.06 亿美元（环比 +19.6%）、Rail 分部由 Power & Energy 重分类至 Resource Industries（9M26 外部收入 24.71 亿美元）及 1.5GW 发动机产能计划重启而非已交付口径。
-- [CoreWeave, Inc.：Q2 2026 Form 10-Q（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm): CoreWeave 2026 年第 2 季度 Form 10-Q（2026-08-12 提交 SEC）：披露单一大客户收入占比已由 2025 年报的 67.0% 降至 Q2 的 36%（客户 B 占 26%、客户 C 占 10%），并披露有追索权与无追索权 12 个月到期债务合计 75.13 亿美元及递延收入 96.92 亿美元。
-- [Alphabet Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm): Alphabet 2026 年第 3 季度 Form 10-Q（2026-10-29 提交 SEC）：披露数据中心信用衍生与合资兜底（757 亿美元）、能源设备担保（162 亿美元）与 TPU 回购担保（66 亿美元），剔除包涵重复后非重叠表外兜底总计 985 亿美元。
-- [Meta Platforms, Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm): Meta Platforms 2026 年第 3 季度 Form 10-Q（2026-10-22 提交 SEC）：披露 Q3 非 GAAP 资本开支 349.1 亿美元已包含约 9.64 亿美元融资租赁本金支付（对应 GAAP 资本开支 339.42 亿美元），并披露未起租表外租赁承诺 3,557.3 亿美元。
-- [NVIDIA Corporation：Q2 FY2027 Form 10-Q（截至 2026-07-26）](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm): NVIDIA 2027 财年第 2 季度 Form 10-Q（2026-08-26 提交 SEC）：合并资产负债表将 341.43 亿美元短期可变现债务证券记入 DebtSecuritiesCurrent（叠加 224.43 亿美元现金及等价物后现金及短期投资总额达 565.86 亿美元），并披露 AI 云业务租赁担保（35 亿美元）与额外采购/投资承诺。
-- [Oracle Corporation：Q1 FY2027 Form 10-Q（截至 2026-08-31）](https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm): Oracle 2027 财年第 1 季度 Form 10-Q（2026-09-11 提交 SEC）：披露资本开支大幅扩张、TTM 客户押金净流入（160.0 亿美元）、未起租数据中心租赁承诺（2,880.0 亿美元）与资本开支后融资缺口。
+- [NVIDIA FY2026 Form 10-K — Markets, Manufacturing and Customers](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm): NVDA 的计算平台可以以机架系统、子系统、模块及相关软件服务交付。；直接采购者与实际部署使用者可以不同。；公司采用晶圆代工和合同制造，明确提到 TSMC 制造晶圆与 CoWoS 封装技术。
+- [NVIDIA Corporation：FY2027 Q2 Form 10-Q（截至 2026-07-26）](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm): NVIDIA 2027 财年第二季度 Form 10-Q（2026-08-26 提交 SEC）：披露表外担保合计 1,085 亿美元（含 1,050 亿美元 Portsmouth 担保与 35 亿美元 AI 云租赁担保）、额外云协议与第三方租赁承诺 560 亿美元、供应与产能承诺 2,790 亿美元，以及现金及等价物 224.43 亿美元加流动有价债务证券 341.43 亿美元（合计 565.86 亿美元，净现金 +232.20 亿美元）。
+- [Meta Platforms, Inc.：FY2024 Form 10-K（截至 2024-12-31，2025-01-30 提交）](https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm): Meta Platforms FY2024 Form 10-K 完整三年比较报表：FY2022–FY2024 营收 116,609 → 134,902 → 164,501 M 美元；营业利润 28,944（24.8%）→ 46,751（34.7%）→ 69,380 M 美元（42.2%）；经营现金流 50,475 → 71,113 → 91,328 M 美元；资本开支 31,189 → 27,046 → 37,256 M 美元（2024 年另付融资租赁本金 1,969 M 美元，FCF 52,103 M 美元）；稀释股数 2,629 → 2,614 → 2,574 M 股。
 - [Caterpillar Inc.：Q2 2026 Form 10-Q（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/18230/000001823026000046/cat-20260630.htm): Caterpillar 2026 年第 2 季度 Form 10-Q（2026-08-05 提交 SEC）：配合 Q3 Form 10-Q 核对 Rail 分部重分类与产能重启时态表述，验证对手盘“剥离”误读与裁判修正。
 - [CoreWeave, Inc.：FY2025 Form 10-K（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm): CoreWeave 2025 财年年报（2026-03-02 提交 SEC）：披露年度客户集中度 67.0%，与 2026 年 Q2 Form 10-Q 的 36% 形成年报—季报频率错配除错样本。
 - [UnitedHealth Group Incorporated：Q3 2026 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm): UnitedHealth Group 2026 年第 3 季度 Form 10-Q（2026-11-03 提交 SEC）：用于说明复杂分部与准备金附注研读中逐条回查 SEC 原始披露定位、防范二手摘录失真的核验方法。
-- [Amazon.com, Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm): Amazon 2026 年第 3 季度 Form 10-Q（2026-10-30 提交 SEC）：披露 AWS 营业利润率、资本开支与未起租数据中心租赁承诺，用于核对多路径假设、阶段性对冲锚点与对手盘价差拆解。
+- [Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm): Amazon 2026 年第三季度 Form 10-Q（2026-10-30 提交 SEC）：截至 2026-09-30，现金及有价证券 114,226 M 美元、长期债务面值 180,887 M、融资租赁 17,955 M、融资义务 11,565 M、未归属 RSU 223.3 M 股；披露表外未起租租赁承诺 1,649.2 亿美元、设备与无条件采购承诺 1,596.4 亿美元、TTM 未付 PP&E 变动 +267.8 亿美元，以及 2,988.0 亿美元三级流动性 AI 实验室投资（含 Anthropic 与 OpenAI 优先股及可转债）对应 5,780 亿美元 AWS RPO。
+- [Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm): Caterpillar 2026 年第三季度 Form 10-Q（2026-11-04 提交 SEC）：截至 2026-09-30，客户预付款与合同负债升至 8,706 M 美元（环比 +19.6%、同比 +96.8%，前 9 个月净流入 4,002 M 美元占 MP&E 经营现金流 11,534 M 约 35%）；发电板块高景气（Q3 +30%、积压 780 亿美元）与工程机械 Q4 16 亿美元经销商去库形成周期背离；MP&E 制造口径外部净债务 775 M、TTM 经营现金流 16,067 M、CapEx 2,831 M、利息 525 M、一年到期本金 36 M（双口径覆盖 28.64 倍 / 23.59 倍，对照合并 13,035 M 一年到期债务中 99.7% 属 Cat Financial）；质保准备 1,794 M、未执行回购授权 7,192 M 美元，Rail 由 P&E 内部分部重分类至 RI。
+- [CoreWeave, Inc.：2026 年 Q2 Form 10-Q（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm): CoreWeave 2026 年第二季度 Form 10-Q（2026-08-12 提交 SEC）：截至 2026-06-30，现金及有价证券 5,539 M 美元、总债务 35,551 M 美元、12 个月到期债务 7,513 M 美元（区分追索与非追索部分，对应 XBRL 年报代理口径 6,180 M）、TTM 经营现金流 69.1 亿（含递延收入流入 47.96 亿，占比 69.4%；期末递延收入 96.92 亿美元）、CapEx 205.7 亿、表外未起租租赁 355.0 亿美元（另有 147.0 亿 393 MW 容量上限），以及单季前三大客户集中度（36%、26%、10%）。
+- [Alphabet Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm): Alphabet 2026 年第三季度 Form 10-Q（2026-10-29 提交 SEC）：截至 2026-09-30，TTM 经营现金流 1,795.5 亿、CapEx 1,598.0 亿、利息 30.8 亿、资本化利息 11.8 亿、12 个月到期债务 10.2 亿美元；Note 4 披露表外未起租租赁承诺 1,305.0 亿美元，Note 5 披露股权出资承诺 219.0 亿美元，非重叠表外兜底合计 985 亿美元（数据中心 757 亿、能源设备 162 亿及 TPU 回购担保 66 亿美元），并列示 904.0 亿美元权益证券。
+- [Meta Platforms, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm): Meta Platforms 2026 年第三季度 Form 10-Q（2026-10-22 提交 SEC）：截至 2026-09-30，现金及有价证券 82,449 M 美元、TTM 经营现金流 1,330.9 亿、CapEx 1,044.4 亿、利息 25.9 亿、12 个月到期债务 27.5 亿美元；披露表外未起租租赁承诺 3,557.3 亿美元、总不可撤销承诺 4,545.2 亿美元（含 2027 年 1,214.1 亿美元），并说明 Q3 非 GAAP CapEx 349.1 亿美元已包含 9.64 亿美元融资租赁本金（对应 GAAP CapEx 339.42 亿美元）。
+- [Oracle Corporation：FY2027 Q1 Form 10-Q（截至 2026-08-31）](https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm): Oracle 2027 财年第一季度 Form 10-Q（2026-09-11 提交 SEC）：截至 2026-08-31，TTM 经营现金流 469.4 亿（含 160.0 亿美元客户押金流入）、CapEx 756.6 亿、利息 51.0 亿、12 个月到期债务 76.2 亿美元，扣 CapEx 后覆盖倍数 −2.26 倍（庞氏姿态）；Q1 经营现金流 231.0 亿美元含客户押金及递延收入净流入 153.6 亿美元（66.5%），并披露表外未起租租赁承诺 2,880.0 亿美元（TTM CapEx 的 3.81 倍，FY27Q2 至 FY29 陆续起租）。
 
 ## Content relations
 ```json

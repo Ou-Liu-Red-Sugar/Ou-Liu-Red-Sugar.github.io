@@ -20,10 +20,9 @@
   "sources": [
     "nb-v01-sp-method-1",
     "nb-v01-msci-1",
-    "nb-v01-index-math-1",
     "nb-v01-equal-1",
     "nb-v01-equal-2",
-    "nb-v01-voo-sheet-1",
+    "nb-a04-voo-1",
     "nb-v01-voo-sheet-2",
     "nb-v01-voo-sheet-3",
     "nb-v01-voo-prospectus-1",
@@ -73,7 +72,7 @@
         }
       },
       {
-        "source_id": "nb-v01-index-math-1",
+        "source_id": "nb-v01-sp-method-1",
         "access": {
           "kind": "selected_chapters",
           "uri": "https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-us-indices.pdf"
@@ -109,7 +108,7 @@
         }
       },
       {
-        "source_id": "nb-v01-voo-sheet-1",
+        "source_id": "nb-a04-voo-1",
         "access": {
           "kind": "selected_chapters",
           "uri": "https://fund-docs.vanguard.com/F0968.pdf"

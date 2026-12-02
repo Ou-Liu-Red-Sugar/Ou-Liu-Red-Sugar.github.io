@@ -199,6 +199,8 @@
 
 **Richard G. Sloan** 在 1996 年检验了三十年间四万余个美股公司年度样本后发现，靠应收账款激增、存货积压或费用资本化撑起的“高应计盈利”，次年持续性明显弱于有现金流托底的盈利；市场常常只盯利润数字，导致高应计公司随后一年普遍跑输。[^sloan-1996]
 
+有两类跨准则与并购期常见失真，光看当期利润表很难察觉：一是**研发与软件资本化差异**——在国际财务报告准则（IFRS IAS 38）或美股内部开发软件准则（ASC 350-40）下，把原本该计入当期费用的研发支出资本化为无形资产，会同时抬高当期营业利润与经营现金流（流出被挪进了投资现金流），横向对比时必须把资本化研发支出重新还原；二是**连续并购积累的商誉与品牌减值风险**——例如 **The Kraft Heinz Company**（KHC）在激进并购整合后多年呈现高账面利润率，却在 FY2018 Form 10-K 中一次性确认约 **154 亿美元**第四季度（全年累计 **159 亿美元**，含约 70 亿美元商誉与 89 亿美元 Kraft、Oscar Mayer 等商标）非现金减值，暴露出长期压缩品牌投入换取短期利润的真实代价。[^khc-10k-18]
+
 不过，这一比值切忌机械照套，双向背离都得顺着现金流量表查明原因。CFO 远低于净利，有时只因偶发大额付款，例如 KO FY25 付清一次性 fairlife 尾款，还原后便回到 1 倍以上；[^ko-fy25] CFO 远高于净利，则要分清是 MSFT 式折旧与预收款支撑（仍须对照[《利润、资本开支与现金》](/zh/notebook/profit-capex-cash/)查资本开支），还是 SNOW 式被巨额 SBC 加回撑胖的假象。[^msft-fy26]<sup>，</sup>[^snow-fy26]
 
 **第二道体检**查**会计估计变动**。一台数据中心服务器到底能用 4 年、5.5 年还是 6 年，并没有固定物理标准，全凭管理层估计。近年来算力开支大增，**Meta Platforms**（META）与 **Alphabet**（GOOGL）等云巨头陆续拉长了服务器折旧年限：[^meta-10k-25]<sup>，</sup>[^googl-10k-23] 账面折旧一降，当期 GAAP 利润立刻变厚，可公司银行账户并没有多进一分钱。
@@ -232,7 +234,9 @@
 
 **第三道体检**核对**基本股数与稀释股数**（Basic vs Diluted）。盈利质量不只看分子，分母变动同样决定每一股能分到多少利润。基本股数只算已发行普通股，稀释股数还会计入尚未归属的 RSU、价内期权和可转债等潜在新股。
 
-<span data-text-versions id="nb-e06-text-estimate">常被忽略的陷阱叫**反稀释规则**（Anti-dilution）：公司在 GAAP 亏损时，把潜在新股放进分母反而会把每股亏损除小，因此准则规定亏损期一律跳过潜在稀释股份。结果一朝转盈，这些潜伏股份会瞬间涌进分母——SNOW FY26 的股数就在转盈口径下猛跳 **10.3%**，而成熟巨头 MSFT 的基本与稀释股数几乎重合<span data-text-detail>（实务中还有三项会计细则直接影响可比性：一、依 ASC 250，折旧年限调整属于“会计估计变更”，只用未来适用法把剩余账面净值摊到拉长后的剩余年限，不追溯重述上年，因此变更首年的同比增速会被垫高；二、税务折旧按税法加速折旧表独立申报，账面延寿不改变当期实付现金税，只改变递延所得税负债；三、稀释股数计算中，期权与 RSU 通常按库存股法 Treasury Stock Method 扣减行权款可购回股数，可转债采用假设转换法 If-Converted Method，同时在分子加回税后债息并在分母加上全部可转股份。股数实证：SNOW FY26 亏损期反稀释锁在 337.5 M 股，转入 Non-GAAP 盈利后计入 23.7 M 股员工股权激励与 14.6 M 股可转债潜在转股、扣减 3.5 M 股看涨期权上限对冲 Capped Calls，跳升至 372.3 M 股，将 EPS 从 1.38 美元压低至 1.25 美元；MSFT FY26 基本股数 7,429 M 对稀释股数 7,453 M，差幅仅 0.3%）</span>。[^snow-fy26]<sup>，</sup>[^msft-fy26]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e06-text-depr-rule">折旧年限调整在准则上属于“会计估计变更”，只向前摊薄剩余账面净值而不重述上年，且不影响税法折旧下的当期实付现金税<span data-text-detail>（依 ASC 250，延寿变更首年的营业利润同比增速会被机械垫高；税务端仍按加速折旧表申报，账税差异只变动递延所得税负债，一分钱现金也没多进账）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+
+<span data-text-versions id="nb-e06-text-estimate">常被忽略的股数陷阱叫**反稀释规则**（Anti-dilution）：公司在 GAAP 亏损时，把潜在新股放进分母反而会把每股亏损除小，因此准则规定亏损期一律跳过潜在稀释股份。结果一朝转盈，这些潜伏股份会瞬间涌进分母——SNOW FY26 的股数就在转盈口径下猛跳 **10.3%**，而成熟巨头 MSFT 的基本与稀释股数几乎重合<span data-text-detail>（计算规则上，期权与 RSU 按库存股法 Treasury Stock Method 扣减行权款可购回股数，可转债按假设转换法 If-Converted Method 在分子加回税后债息并在分母计入全部转股。SNOW FY26 亏损期反稀释锁在 337.5 M 股，转盈后计入 23.7 M 股员工股权激励与 14.6 M 股可转债、扣减 3.5 M 股 Capped Calls，跳升至 372.3 M 股，将 EPS 从 1.38 美元压低至 1.25 美元；MSFT FY26 基本 7,429 M 对稀释 7,453 M 股，差幅仅 0.3%）</span>。[^snow-fy26]<sup>，</sup>[^msft-fy26]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure e06-quality-panel" id="nb-e06-quality-panel" data-ff-views>
 <div class="ff-head"><p class="ff-title">GAAP 盈利质量的三道体检：现金、折旧与分母</p><div class="ff-switch" role="group" aria-label="切换体检项" hidden><button type="button" data-ff-view-choice="cash" aria-pressed="true">① 现金印证</button><button type="button" data-ff-view-choice="dep" aria-pressed="false">② 折旧延寿</button><button type="button" data-ff-view-choice="shares" aria-pressed="false">③ 分母稀释</button></div></div>
@@ -283,3 +287,5 @@
 [^sloan-1996]: Richard G. Sloan，[Do Stock Prices Fully Reflect Information in Accruals and Cash Flows About Future Earnings?](https://publications.aaahq.org/accounting-review/issue/71/3)，*The Accounting Review*，Vol. 71, No. 3（1996 年 7 月），pp. 289–315。
 [^meta-10k-25]: Meta Platforms, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm)，截至 2025-12-31，Note 1（Use of Estimates）关于服务器与网络资产延至 5.5 年减少折旧 2.92 B、增加净利润 2.59 B 美元（稀释 EPS +1.00 美元）的披露。
 [^googl-10k-23]: Alphabet Inc.，[FY2023 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm)，2024-01-31 提交，Note 1（Use of Estimates）关于服务器折旧由 4 年延至 6 年减少折旧 3.9 B、增加净利润 3.0 B 美元（每股 +0.24 美元）的披露。
+
+[^khc-10k-18]: The Kraft Heinz Company，[FY2018 Form 10-K（截至 2018-12-29）](https://www.sec.gov/Archives/edgar/data/1637459/000163745919000049/0001637459-19-000049-index.htm)，2019-06-07 提交，Item 7 与 Note 10 Goodwill and Intangible Assets（第四季度约 154 亿美元、全年累计 159 亿美元商誉与无形资产减值）。

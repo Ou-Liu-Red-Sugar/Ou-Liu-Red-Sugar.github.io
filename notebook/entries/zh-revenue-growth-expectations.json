@@ -39,10 +39,10 @@
     "nb-d02-dbs-ko-multiple",
     "nb-d02-mrvl-q1fy2027-10q",
     "nb-d01-nke",
-    "nb-d01-msft-fy26",
+    "nb-e02-msft-10k-fy26",
     "nb-d01-amzn-fy25",
     "nb-d01-bkng",
-    "nb-d01-asml-20f",
+    "nb-p03-asml-20f",
     "nb-d01-nvda",
     "nb-d02-otis-call",
     "nb-d01-jnj",
@@ -215,7 +215,7 @@
           }
         },
         {
-          "source_id": "nb-d01-msft-fy26",
+          "source_id": "nb-e02-msft-10k-fy26",
           "access": {
             "kind": "selected_chapters",
             "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
@@ -279,7 +279,7 @@
           }
         },
         {
-          "source_id": "nb-d01-asml-20f",
+          "source_id": "nb-p03-asml-20f",
           "access": {
             "kind": "selected_chapters",
             "uri": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm"

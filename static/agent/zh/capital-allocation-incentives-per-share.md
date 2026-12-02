@@ -216,7 +216,7 @@ This is reference material for the learner's current request. Use the supplied e
 \text{ROIC} = \frac{\text{NOPAT}}{\text{平均投入资本}}, \qquad \text{NOPAT} = \text{EBIT} \times (1 - \text{有效税率}).
 \]
 
-<span data-text-versions id="nb-e07-text-ic">分子 **NOPAT** 只算主营息税后营业利润，不计债息与闲置现金利息；分母**投入资本**仅计入经营所需资金，必须扣掉超出日常运转所需的**超额现金**<span data-text-detail>（经营侧 ＝ 净营运资本 ＋ 固定资产净值 ＋ 商誉及无形资产 ＋ 其他经营资产；融资侧 ＝ 有息债务 ＋ 含少数股东总权益 − 超额现金及有价证券，两头等价。成熟公司日常经营通常仅需约占年收入 2% 的现金，多出部分不参与运营，不扣除会压低现金充沛公司的 ROIC）</span>——扣掉超额现金后，**股票回购不改变 ROIC**，因为权益减少会被超额现金同步减少或新增债务等额补齐，分母与 NOPAT 皆不动，借债回购在此失去放大效果。[^mauboussin-roic]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e07-text-ic">分子 **NOPAT** 只算主营息税后营业利润（按常态边际税率扣除所得税，不计债息与闲置现金利息）；分母**投入资本**（Invested Capital）衡量真正锁在经营里的净资本——从资产端看等于“净营运资本 ＋ 固定资产净值 ＋ 表内经营租赁使用权资产 ＋ 商誉与无形资产”，从资金端等价于“有息债务 ＋ 租赁负债 ＋ 总股东权益 − 超额现金及有价证券”<span data-text-detail>（两头会计恒等：成熟公司日常运营通常仅留约占年收入 2% 的运营现金，多出的超额现金不参与主营产出，不扣除会压低现金充沛企业的 ROIC；同时务必把 ASC 842 确认的经营租赁资产与负债同步纳入，避免租店或租机房的公司表面 ROIC 虚高）</span>。扣掉超额现金后，**股票回购不改变 ROIC**，因为权益减少会被超额现金减少或新增债务等额抵消，借债回购在此彻底失去放大幻觉。[^mauboussin-roic]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure e07-roic-bridge" id="nb-e07-roic-fig">
 <div class="ff-head"><p class="ff-title">跨表勾稽：从投入资本与 NOPAT 算到 ROIC，再叠出账面 ROE</p><span class="ff-sub">ROIC 剥离资本结构看生意底色 · ROE 叠加借债与回购杠杆</span></div>
@@ -298,6 +298,8 @@ This is reference material for the learner's current request. Use the supplied e
 \]
 
 <span data-text-versions id="nb-e07-text-roiic-lag">建厂、扩算力或并购会在当年先垫高分母，新增盈利往往滞后一至三年才逐步释放。Mauboussin 因此建议采用 **3 至 5 年滚动窗口**，并将投入资本变动向前平移一年对齐建设时滞<span data-text-detail>（即用第 3 年减第 0 年的 NOPAT 增量，除以第 2 年减第 −1 年的投入资本增量，使先期资本开支与爬坡后的盈利窗口匹配）</span>，再乘以利润再投资率即可估算内生复利增速。[^mauboussin-roic]<sup>，</sup>[^mauboussin-capalloc]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+
+使用 ROIIC 时必须防备一个极易算错的归因陷阱：**存量业务波动污染**。如果某公司过去三年几乎没新增多少资本（分母 \(\Delta \text{投入资本}\) 很小），但恰好赶上存量老业务全线提价或行业景气从低谷反弹，分子 \(\Delta \text{NOPAT}\) 大幅跳升就会算出 80% 甚至 150% 的虚高 ROIIC——这笔增量利润其实来自老盘子顺风，并不能推导出“再投一笔新钱也能赚 80%”。因此检验 ROIIC 时，要先把存量业务维持常态利润率后的自然贡献扣掉，再核算真正由新增产能、新店或并购带来的增量回报；连续并购体还要在分母中保留商誉全额（不可剔除商誉算“有形 ROIC”自欺欺人——如 Kraft Heinz 在 FY2018 一次性计提 154 亿美元第四季度商誉与商标减值，正是收购溢价透支真实回报后的延迟清算[^khc-10k-18]）。
 
 <figure class="flow-figure e07-metrics-map" id="nb-e07-metrics-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">ROE、ROIC 与 ROIIC 判别图谱：定义、适用场景与陷阱</p><div class="ff-switch" role="group" aria-label="切换指标" hidden><button type="button" data-ff-view-choice="roe" aria-pressed="true">ROE · 股东账面</button><button type="button" data-ff-view-choice="roic" aria-pressed="false">ROIC · 存量底色</button><button type="button" data-ff-view-choice="roiic" aria-pressed="false">ROIIC · 增量跑道</button></div></div>
@@ -457,6 +459,8 @@ This is reference material for the learner's current request. Use the supplied e
 [^aapl-fy26]: Apple Inc.，[FY2026 Form 10-K（截至 2026-09-26）](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm)，2026-11-03 提交，净利润、股东权益、股票回购、SBC 费用与期末流通股变动。
 [^ko-def14a]: The Coca-Cola Company，[2026 Form DEF 14A](https://www.sec.gov/Archives/edgar/data/21344/000110465926028215/ko-20260429xdef14a.htm)，2026-03-16 提交，2025—2027 周期 PSU 业绩指标与三年累计自由现金流目标（358 亿美元）。
 
+[^khc-10k-18]: The Kraft Heinz Company，[FY2018 Form 10-K（截至 2018-12-29）](https://www.sec.gov/Archives/edgar/data/1637459/000163745919000049/0001637459-19-000049-index.htm)，2019-06-07 提交，Item 7 与 Note 10 商誉与无形资产减值披露。
+
 
 ## Sources
 - [The Coca-Cola Company：FY2025 全年业绩与 Form 10-K（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm): Coca-Cola 2025 财年（截至 2025 年 12 月 31 日，Form 10-K 于 2026 年 2 月 20 日提交）三张主表：净营业收入 47,941 M 美元、营业利润 13,762 M 美元、合并净利润 13,137 M 美元（归属股东 13,107）；因支付 6,069 M 美元 fairlife 或有对价尾款，GAAP 经营现金流为 7,408 M 美元，资本开支 −2,112 M 美元，现金股息 −8,779 M 美元；期末总资产 104,816、总负债 70,541、总权益 34,275。
@@ -472,6 +476,7 @@ This is reference material for the learner's current request. Use the supplied e
 - [McKinsey & Company：Merger valuation: Time to jettison EPS 与 Why bad multiples happen to good companies](https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/merger-valuation-time-to-jettison-eps): McKinsey 企业估值与资本配置研究（Tim Koller 估值框架）：区分不含商誉 ROIC（衡量原厂经营资产效率）与含商誉 ROIC（将并购溢价计入分母检验历史并购资本效率），指出商誉不再摊销后多数低回报并购仍能制造首年 EPS 增厚幻觉，唯有收购回报高于加权平均资本成本（WACC）才真正创造股东价值。
 - [Microsoft Corporation：FY2023 Form 10-K（截至 2023-06-30）](https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm): Microsoft 2023 财年年报（截至 2023-06-30）：FY2023 收入 211,915、营业利润 88,523、税前利润 89,311、所得税 16,950、净利润 72,361 M 美元；2023 年 6 月 30 日总债务 47,237（2022 年 49,781）、股东权益 206,223（2022 年 166,542）、现金及短期投资 111,262（2022 年 104,757），与 FY2026 年报联算三年滚动滞后 ROIIC（29.3%）与同期三年 ROIIC（20.1%）。
 - [Charlie Munger（1994）：A Lesson on Elementary, Worldly Wisdom As It Relates To Investment Management & Business](https://www.rbcbluebay.com/globalassets/documents/whats-a-share-price-worth.pdf): Charlie Munger 1994 年在南加州大学商学院演讲核心论断：长期持有股票的年化回报终将趋近于底层企业的资本回报率——若企业四十年资本回报率仅 6%，即便大幅折价买入也难逃约 6% 回报；反之若能持续数十年以 18% 复利再投资，即便买入价偏贵仍能取得可观复利结果。
+- [The Kraft Heinz Company：FY2018 Form 10-K（截至 2018-12-29，2019-06-07 提交）](https://www.sec.gov/Archives/edgar/data/1637459/000163745919000049/0001637459-19-000049-index.htm): Kraft Heinz FY2018 Form 10-K（Item 7 与 Note 10 Goodwill and Intangible Assets）：并购整合后于 2018 财年确认约 154 亿美元（全年累计 159 亿美元，含商誉约 70 亿美元及 Kraft、Oscar Mayer 等无固定期限商标约 89 亿美元）非现金减值损失，呈现连续并购商誉积累后的盈利质量与资本配置反例。
 - [Berkshire Hathaway：2012 年股东信](https://www.berkshirehathaway.com/letters/2012ltr.pdf): Berkshire Hathaway：2012 年股东信，Dividends 部分，讨论业务投入、收购、回购价格与股东分配的取舍；本文采用资金用途与回购价格的比较关系，不沿用其中的估值假设或历史回购门槛。
 
 ## Content relations

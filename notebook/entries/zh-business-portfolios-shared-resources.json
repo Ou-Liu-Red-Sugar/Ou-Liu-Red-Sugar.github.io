@@ -25,7 +25,7 @@
     "nb-d06-cmi-10q-q326",
     "nb-d05-dell-10q-q2fy27",
     "nb-d01-amzn-fy25",
-    "nb-e04-googl-10k-fy25"
+    "nb-b01-source-alphabet"
   ],
   "agent_packet": {
     "required_readings": [
@@ -126,7 +126,7 @@
       "nb-d06-cmi-10q-q326",
       "nb-d05-dell-10q-q2fy27",
       "nb-d01-amzn-fy25",
-      "nb-e04-googl-10k-fy25"
+      "nb-b01-source-alphabet"
     ]
   },
   "reading_profile": {

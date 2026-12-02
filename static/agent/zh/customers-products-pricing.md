@@ -161,7 +161,7 @@ This is reference material for the learner's current request. Use the supplied e
         "version": "2025-07-31 报告；公布版 2025-08-01"
       },
       {
-        "source_id": "nb-d01-msft-fy26",
+        "source_id": "nb-e02-msft-10k-fy26",
         "access": {
           "kind": "selected_chapters",
           "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
@@ -171,11 +171,11 @@ This is reference material for the learner's current request. Use the supplied e
           "scope": "M365 Commercial 1,020 亿美元（云收入 +17%、席位 +6%）、PBP 递延收入 579 亿与商业 RPO 6,780 亿美元。",
           "purpose": "核对本行业分支采用的 2025/2026 财报收入拆解、收费口径与经营机制。"
         },
-        "title": "Microsoft Corporation FY2026 Form 10-K",
+        "title": "Microsoft Corporation：FY2026 Form 10-K（截至 2026-06-30）",
         "authors": [
           "Microsoft Corporation"
         ],
-        "version": "FY2026 (ended 2026-06-30)"
+        "version": "2026-11-27 核对 SEC EDGAR"
       },
       {
         "source_id": "nb-d01-amzn-fy25",
@@ -369,7 +369,7 @@ This is reference material for the learner's current request. Use the supplied e
         "version": "2025-10-01"
       },
       {
-        "source_id": "nb-d01-tsm-20f",
+        "source_id": "nb-e03-tsmc-20f-fy25",
         "access": {
           "kind": "selected_chapters",
           "uri": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm"
@@ -379,14 +379,14 @@ This is reference material for the learner's current request. Use the supplied e
           "scope": "2025 营收 3.81 万亿新台币、HPC 占 58%、≤7nm 占晶圆 74%、CapEx 409 亿美元及 2026 指引 520–560 亿美元。",
           "purpose": "核对本行业分支采用的 2025/2026 财报收入拆解、收费口径与经营机制。"
         },
-        "title": "Taiwan Semiconductor Manufacturing Company FY2025 Form 20-F",
+        "title": "Taiwan Semiconductor Manufacturing Company Limited：FY2025 Form 20-F（截至 2025-12-31）",
         "authors": [
           "Taiwan Semiconductor Manufacturing Company Limited"
         ],
-        "version": "FY2025 (ended 2025-12-31)"
+        "version": "2026-11-27 核对 SEC EDGAR"
       },
       {
-        "source_id": "nb-d01-asml-20f",
+        "source_id": "nb-p03-asml-20f",
         "access": {
           "kind": "selected_chapters",
           "uri": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm"
@@ -396,11 +396,11 @@ This is reference material for the learner's current request. Use the supplied e
           "scope": "2025 总净销售 326.7 亿欧元：新系统 74.9% 与装机服务及现场选件 25.1%。",
           "purpose": "核对本行业分支采用的 2025/2026 财报收入拆解、收费口径与经营机制。"
         },
-        "title": "ASML Holding N.V. FY2025 Form 20-F",
+        "title": "ASML Holding N.V.：FY2025 Form 20-F 年度报告",
         "authors": [
           "ASML Holding N.V."
         ],
-        "version": "FY2025 (ended 2025-12-31)"
+        "version": "2026-11-26 核对"
       }
     ],
     "industrial": [
@@ -1362,7 +1362,6 @@ Agent 核对能源与原材料需求时，应按业务类型切分证据：看�
 - [Alphabet 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm): Alphabet 2025 Form 10-K，Item 5、Note 11、Note 12；股份权利说明，Voting Rights、Liquidation Rights、Conversion。
 - [Amazon.com, Inc. FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm): Amazon.com, Inc.
 - [ASML — About the company](https://www.asml.com/en/company): ASML 为芯片制造商提供在硅片上制造图案所用的光刻设备、软件和服务。
-- [ASML Holding N.V. FY2025 Form 20-F](https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm): ASML Holding N.V.
 - [AWS Product and Service Pricing](https://aws.amazon.com/pricing/): AWS 多数云服务采用按用量计费，也有固定套餐和承诺安排。；客户具体工作负载、所用资源和购买安排共同影响账单。
 - [Amazon Q1 2026 Earnings Release — AI chip deployment highlights](https://s2.q4cdn.com/299287126/files/doc_earnings/2026/q1/earnings-result/AMZN-Q1-2026-Earnings-Release.pdf): AWS 同时使用自研 Trainium 并公开宣布从 2026 年开始部署更多 NVIDIA GPU 的安排。；云客户增加计算服务时，采购可以落到不同类型的芯片。
 - [Booking Holdings 2025 Form 10-K — Marketing](https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/bkng-20251231.htm): BKNG 披露其效果营销主要使用搜索引擎，尤其 Google，以及联盟、比价和社交渠道。；其营销效率受点击成本、转化、取消和渠道组合等影响。
@@ -1384,7 +1383,6 @@ Agent 核对能源与原材料需求时，应按业务类型切分证据：看�
 - [Kinder Morgan — Products Pipelines; Condensate Processing Facility](https://www.kindermorgan.com/Operations/Products/Index): KMI 提供成品油等运输、储存与调和服务。；其 Galena Park 附近凝析油加工设施由与 BP North America 的长期收费协议支持。；同样处理能源商品，企业也可以通过提供加工服务取得收费。
 - [Kinder Morgan, Inc. FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm): Kinder Morgan, Inc.
 - [Microsoft 2025 Annual Report — Microsoft 365 and Licensing Options](https://www.microsoft.com/investor/reports/ar25/index.html): Microsoft 365 商业云、Office 本地许可和持续服务对应不同交付。；企业可以在批量许可协议下购买多份软件许可和云服务；用户数量、购买功能及使用范围需要区别。；软件保障可以提供合同期内的新版本、升级和支持权益。
-- [Microsoft Corporation FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm): Microsoft Corporation
 - [Netflix consolidates relational database infrastructure on Amazon Aurora, achieving up to 75% improved performance](https://aws.amazon.com/blogs/database/netflix-consolidates-relational-database-infrastructure-on-amazon-aurora-achieving-up-to-75-improved-performance/): Netflix ODS 团队此前在 AWS EC2 上自管 PostgreSQL 兼容数据库，随后把若干应用迁到 Aurora PostgreSQL。；案例将降低许可和维护负担、简化运行管理与成本效率联系起来；客户降本可以伴随同一云商内部的服务组合变化。
 - [NIKE FY2025 Form 10-K — Business and Revenue Recognition](https://www.sec.gov/Archives/edgar/data/320187/000032018725000047/nke-20250531.htm): NKE 设计、开发及销售商品，绝大部分产品由独立承包商制造。；自有门店和数字渠道直营与批发并存；批发交货和消费者购入是不同交易阶段。；批发与直营的控制转移、付款和退货折扣安排存在差别。
 - [NVIDIA FY2026 Form 10-K — Markets, Manufacturing and Customers](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm): NVDA 的计算平台可以以机架系统、子系统、模块及相关软件服务交付。；直接采购者与实际部署使用者可以不同。；公司采用晶圆代工和合同制造，明确提到 TSMC 制造晶圆与 CoWoS 封装技术。
@@ -1392,7 +1390,6 @@ Agent 核对能源与原材料需求时，应按业务类型切分证据：看�
 - [Sell on Amazon — How much does it cost to sell on Amazon?](https://sell.amazon.com/pricing/): 第三方商家向平台购买销售服务，可能另选平台仓储配送。；商家服务费用与消费者购买商品的价款是不同交易关系。
 - [Talen Energy Expands Nuclear Energy Relationship with Amazon; Q2 2026 AWS PPA update](https://ir.talenenergy.com/static-files/90cce90c-e281-42c6-b686-ed6010dd8699): 2025 年扩展 PPA 约定供电随时间分阶段增加。；原公告把输电改造与供电结构转换相连，后续 10-Q 确认修订 PPA 于 2026 年 4 月转换。；合同、具体供电节点和客户机房可用容量应分别核对。
 - [Talen Q2 2026 Form 10-Q](https://talenenergy.gcs-web.com/static-files/649bfa16-a54e-4997-914b-a8a5d2e00900): PDF 第 46 页 AWS PPA
-- [Taiwan Semiconductor Manufacturing Company FY2025 Form 20-F](https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm): TSMC
 - [TSMC 2025 Annual Report Website — About TSMC and Shareholder Letter](https://investor.tsmc.com/static/annualReports/2025/english/index.html): TSMC 以制造客户产品的纯代工模式经营，并提供先进封装等技术。；制造和封装需要公司进行相应技术及产能投入。；2330 为台湾上市股票代码，TSM 为美国存托股份交易代码。
 - [Visa FY2025 Form 10-K — Network Model and Transaction Processing](https://www.sec.gov/Archives/edgar/data/1403161/000140316125000089/v-20250930.htm): V 向支付体系参与者提供网络处理服务，本身不发卡或向持卡人授信。；交换费一般由收单方向发卡方支付，商户收单费用与 V 对机构收取的费用需区分。；网络流经金额不等同 V 的营业收入。
 - [Wyoming Interstate Company — Black Hills Negotiated Rate Agreement Update](https://pipeline2.kindermorgan.com/Documents/WIC/RP25-1193-000_Negotiated_Rate_Agreement_Update_-_Black_Hills_2025-20250930164903.pdf): Wyoming Interstate Company, L.L.C.
@@ -1400,6 +1397,9 @@ Agent 核对能源与原材料需求时，应按业务类型切分证据：看�
 - [ExxonMobil — Business divisions](https://corporate.exxonmobil.com/who-we-are/our-global-organization/business-divisions): XOM 同时有油气生产、下游燃料及化工业务，最终服务不同用途。；从开采、加工及商品销售切面识别业务，有助于分别研究产品价格和加工关系。
 - [Exxon Mobil Corporation FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm): Exxon Mobil Corporation
 - [Chubb Limited Annual Report 2025 — Premiums; Financial Highlights](https://www.chubb.com/content/dam/annual-corporate-governance/2026/a-chubb-limited/chubb-limited-annual-report-2025.pdf): 保费定义跨页完整读取，经营增长说明读取对应段落；其他命中页只作定位上下文，不作为新增研究内容。未称304页全文已审读。
+- [Microsoft Corporation：FY2026 Form 10-K（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm): Microsoft 2026 财年经审计年报（2026 年 7 月 29 日提交 SEC）：总收入 331,839、营业成本 106,374、期末应收账款净额 80,876（上年 69,905）、存货 1,397（上年 938）、应付账款 42,416（上年 27,724）、短期未实现收入 72,965（上年 64,555）及长期未实现收入 2,747（合计 75,712）。Note 6 披露截至 2026-06-30 尚计入应付账款的固定资产资本开支采购达 267 亿美元（上年 69 亿美元）；Note 12 披露全年新增递延收入 194,184、当期确认 185,737（M 美元）。
+- [Taiwan Semiconductor Manufacturing Company Limited：FY2025 Form 20-F（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm): TSMC 2025 财年 Form 20-F（2026 年 4 月 16 日提交 SEC，IFRS 口径）：净营收 3,809,054 M 新台币（约 121,423 M 美元，毛利率 59.9%）、营业利润 1,936,092 M 新台币（61,718 M 美元）、折旧与摊销 688,096 M 新台币（折旧 679,684 加摊销 8,412）、经营现金流 2,274,976 M 新台币、资本开支 1,272,411 M 新台币（期末折算 40,561 M 美元，Item 4 按加权平均汇率折算 40,895 M 美元；2026 年指引 520—560 亿美元）；期末在建工程与安装中设备（EUI/CIP）达 1,518,996 M 新台币，占自用固定资产净值 41.2%，达预定可使用状态前不计提折旧，投用后机器设备按 5 年直线法折旧。
+- [ASML Holding N.V.：FY2025 Form 20-F 年度报告](https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm): ASML 2025 财年 Form 20-F（2026-02-25 提交）：披露 2025 年总净销售额 326.67 亿欧元（2024 年 282.63 亿欧元），其中中国大陆收入由 2024 年 101.95 亿欧元（36.1%）降至 2025 年 95.20 亿欧元（29.1%），台湾 25.5%、韩国 25.0%，并详述荷美对 EUV、特定 DUV 与量测设备的出口许可管制。
 
 ## Content relations
 ```json

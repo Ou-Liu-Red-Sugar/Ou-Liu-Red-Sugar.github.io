@@ -55,7 +55,7 @@ This is reference material for the learner's current request. Use the supplied e
       "version": "2026-09-27 核对；持仓、方法与招募书日期分别见正文"
     },
     {
-      "source_id": "nb-v01-index-math-1",
+      "source_id": "nb-v01-sp-method-1",
       "access": {
         "kind": "selected_chapters",
         "uri": "https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-us-indices.pdf"
@@ -106,7 +106,7 @@ This is reference material for the learner's current request. Use the supplied e
       "version": "2026-09-27 核对；持仓、方法与招募书日期分别见正文"
     },
     {
-      "source_id": "nb-v01-voo-sheet-1",
+      "source_id": "nb-a04-voo-1",
       "access": {
         "kind": "selected_chapters",
         "uri": "https://fund-docs.vanguard.com/F0968.pdf"
@@ -116,11 +116,11 @@ This is reference material for the learner's current request. Use the supplied e
         "scope": "Vanguard，VOO 官方季度资料，2026-06-30，第 2 页持仓公司与行业分布。前十大公司合计 37.9% 采用源表合计。图表输入和设定计算见本篇数据与计算结果。",
         "purpose": "核回本文采用的指数规则、基金机制、产品费用与明确设定的计算。"
       },
-      "title": "VOO 官方季度资料",
+      "title": "VOO 官方资料",
       "authors": [
-        "VOO 官方季度资料"
+        "VOO 官方资料"
       ],
-      "version": "2026-09-27 核对；持仓、方法与招募书日期分别见正文"
+      "version": "本篇核对日期：2026-09-26；历史期间见正文脚注"
     },
     {
       "source_id": "nb-v01-voo-sheet-2",
@@ -767,6 +767,7 @@ ETF 说的是“在交易所交易”的形式，并不自动等于被动跟踪�
 
 
 ## Sources
+- [VOO 官方资料](https://fund-docs.vanguard.com/F0968.pdf): Vanguard，VOO 官方资料，基金跟踪对象及分配再投资、税前与扣除基金费用后的业绩口径。本文历史曲线采用下一条列明的市场数据。
 - [AIVSX 产品与费用表](https://www.capitalgroup.com/individual/investments/mutual-funds/details/ica-a): Capital Group，AIVSX 产品与费用表，产品页标注最近招募书日期为 2026-03-01，费用数据取自该页；Class A 销售费及折扣。最高前端费 5.75%，持续总费用 0.55%，适用收费依销售安排和资格确定。
 - [Class A 销售费及折扣](https://www.capitalgroup.com/individual/investments/share-class-information/reducing-sales-charges.html): Capital Group，AIVSX 产品与费用表，产品页标注最近招募书日期为 2026-03-01，费用数据取自该页；Class A 销售费及折扣。最高前端费 5.75%，持续总费用 0.55%，适用收费依销售安排和资格确定。
 - [CGDV Summary Prospectus](https://www.sec.gov/Archives/edgar/data/1870128/000005193126000736/cgdv497k.htm): Capital Group，CGDV Summary Prospectus，2026-08-01，投资目标、主动持仓与 0.33% 总费用率；CGDV 产品资料，主要业绩比较基准为 S&P 500。
@@ -778,7 +779,6 @@ ETF 说的是“在交易所交易”的形式，并不自动等于被动跟踪�
 - [Mutual Fund and ETF Fees and Expenses](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/mutual-fund-and-etf-fees-and-expenses-investor-bulletin): SEC Investor.gov，Mutual Fund and ETF Fees and Expenses，2025-07-23，持续费用、销售费用、基金资产扣费及费率表外的交易和中介成本。
 - [Characteristics of Mutual Funds and Exchange-Traded Funds](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/characteristics-mutual-funds-exchange-traded-funds): SEC Investor.gov，Characteristics of Mutual Funds and Exchange-Traded Funds，2025-04-29，份额买卖及定价；申请后定价的机制另见 SEC 共同基金定价规则背景说明，只采用其对 forward pricing 的背景解释。
 - [共同基金定价规则背景说明](https://www.sec.gov/rules-regulations/2003/12/amendments-rules-governing-pricing-mutual-fund-shares): SEC Investor.gov，Characteristics of Mutual Funds and Exchange-Traded Funds，2025-04-29，份额买卖及定价；申请后定价的机制另见 SEC 共同基金定价规则背景说明，只采用其对 forward pricing 的背景解释。
-- [S&P U.S. Indices Methodology](https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-us-indices.pdf): S&P Dow Jones Indices，S&P U.S. Indices Methodology，2026 年 7 月，第 16 页 Index Calculations、第 21 页 Calculation Return Types，指数计算与价格、总回报口径。
 - [MSCI World Index factsheet](https://www.msci.com/documents/10199/255599/msci-world-index-usd-net.pdf): MSCI，MSCI World Index factsheet，2026-08-31，23 个发达市场的大中盘范围及覆盖比例。
 - [Net Asset Value](https://www.investor.gov/introduction-investing/investing-basics/glossary/net-asset-value): SEC Investor.gov，Net Asset Value，净资产及每份净值定义，2026-09-27 查阅。
 - [CHAT](https://www.roundhillinvestments.com/etf/chat/): Roundhill，CHAT、HUMN、OZEM产品页，主题与主动管理身份，2026-09-27 查阅；例中持仓采用网页标注的 2026-06-30 Top 5 Holdings，HUMN/Optimus 对应其官网业务说明。
@@ -791,7 +791,6 @@ ETF 说的是“在交易所交易”的形式，并不自动等于被动跟踪�
 - [URTH 产品资料](https://www.ishares.com/us/products/239696/URTH): iShares，URTH 产品资料，跟踪发达市场股票指数的目标，2026-09-27 查阅。
 - [共同基金费用与最低投资额](https://investor.vanguard.com/investment-products/mutual-funds/fees): Vanguard，共同基金费用与最低投资额，不收前后端销售负担，持续费用及部分买入/赎回费用另列，2026-09-27 查阅。
 - [VOO Summary Prospectus](https://www.sec.gov/Archives/edgar/data/36405/000003640526000183/f44783d1.htm): Vanguard，VOO Summary Prospectus，2026-04-28，投资目标、策略和费用表：管理 0.02%、其他 0.01%、合计 0.03%。
-- [VOO 官方季度资料](https://fund-docs.vanguard.com/F0968.pdf): Vanguard，VOO 官方季度资料，2026-06-30，第 2 页持仓公司与行业分布。前十大公司合计 37.9% 采用源表合计。图表输入和设定计算见本篇数据与计算结果。
 - [本篇数据](https://ou-liu-red-sugar.github.io/notebook/index-funds/inputs.json): Vanguard，VOO 官方季度资料，2026-06-30，第 2 页持仓公司与行业分布。前十大公司合计 37.9% 采用源表合计。图表输入和设定计算见本篇数据与计算结果。
 - [计算结果](https://ou-liu-red-sugar.github.io/notebook/index-funds/calculations.csv): Vanguard，VOO 官方季度资料，2026-06-30，第 2 页持仓公司与行业分布。前十大公司合计 37.9% 采用源表合计。图表输入和设定计算见本篇数据与计算结果。
 

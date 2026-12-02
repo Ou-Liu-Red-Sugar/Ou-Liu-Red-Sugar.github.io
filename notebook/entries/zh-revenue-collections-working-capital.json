@@ -18,7 +18,7 @@
     "zh-investment-returns"
   ],
   "sources": [
-    "nb-e01-nvda-fy26",
+    "nb-d01-nvda",
     "nb-e01-msft-fy26",
     "nb-e02-cost-fy26",
     "nb-e02-wmt-fy26",
@@ -31,7 +31,7 @@
   "agent_packet": {
     "required_readings": [
       {
-        "source_id": "nb-e01-nvda-fy26",
+        "source_id": "nb-d01-nvda",
         "access": {
           "kind": "selected_chapters",
           "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
@@ -183,7 +183,7 @@
       "Target（TGT）FY2025 退坡反噬：净销售额下滑 1.7%，清库存收回 +436 M 美元却被应付账款收缩 −501 M 美元完全吞没，与 FY2024 扩张期应付反哺 +1,008 M 美元形成对称反转。"
     ],
     "source_ids": [
-      "nb-e01-nvda-fy26",
+      "nb-d01-nvda",
       "nb-e02-cost-fy26",
       "nb-e02-msft-10k-fy26",
       "nb-e02-tgt-fy25"

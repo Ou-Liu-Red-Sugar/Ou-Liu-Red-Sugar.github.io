@@ -110,7 +110,7 @@
 <figure class="flow-figure" id="nb-m05-winners-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">两类大涨重仓股分化与逻辑证伪后的硬性退出纪律</p><div class="ff-switch" role="group" aria-label="切换情景" hidden><button type="button" data-ff-view-choice="run" aria-pressed="true">估值扩张 vs. 拐点赢家奔跑</button><button type="button" data-ff-view-choice="exit" aria-pressed="false">证伪红线：告别回本锚定</button></div></div>
 <div class="rel-svg-wrap business-exchange" data-ff-only="run">
-<svg viewBox="0 0 720 198" role="img" aria-label="两只大涨重仓股处理对照：左侧为纯估值扩张（以 CAT 在 623.94 美元对照 340.20 美元跨周期中枢为例），传统周期路径中枢未同步抬升、条件回报跌破短债基准且主题资金拥挤，应果断触发机械再平衡减仓落袋并转回短债；右侧为基本面路径升级（拐点赢家，例如先进制程预收款、产能利用率与壁垒兑现实质抬高路径中枢），现价相对新中枢仍有厚实净补偿且未破生存底线，不因涨多机械止盈，改为同步上移估值锚并在账目拥挤期配合阶段性期权保护过渡。" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 198" role="img" aria-label="两只大涨重仓股处理对照：左侧为纯估值扩张（以 CAT 在 623.94 美元对照 340.20 美元跨周期中枢为例），传统周期路径中枢未同步抬升、条件回报跌破短债基准且主题资金拥挤，应果断触发机械再平衡减仓落袋并转回短债；右侧为已闭环的历史拐点赢家实证（Meta Platforms 2022 至 2024 财年营收由 1,166 亿美元增至 1,645 亿美元、营业利润由 289 亿美元增至 694 亿美元、营业利润率由 24.8% 跃升至 42.2% 且稀释股数缩减至 25.74 亿股），现价相对新中枢仍有厚实净补偿且未破生存底线，不因涨多机械止盈，改为同步上移估值锚并在账目拥挤期配合阶段性期权保护过渡。" xmlns="http://www.w3.org/2000/svg">
   <rect x="14" y="18" width="334" height="162" rx="9" fill="#fcf8f3" stroke="#a8743f" stroke-width="1.4"/>
   <text x="181" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">甲股：纯估值扩张（如 CAT $623.94）</text>
   <text x="30" y="72" font-size="11.5" fill="#3c4c44">• 非价格路径中枢仍锚定 ~$340，涨幅由倍数推动</text>
@@ -119,8 +119,8 @@
   <rect x="30" y="136" width="302" height="30" rx="6" fill="#faeae7"/>
   <text x="181" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b5483a">动作：触发再平衡减仓，收回现金转短债等待</text>
   <rect x="372" y="18" width="334" height="162" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
-  <text x="539" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">乙股：基本面路径升级（拐点赢家）</text>
-  <text x="388" y="72" font-size="11.5" fill="#3c4c44">• 新签长协、预收款与产能拐点实质抬升估值中枢</text>
+  <text x="539" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">META（FY22–24）：基本面升级（拐点赢家）</text>
+  <text x="388" y="72" font-size="11.5" fill="#3c4c44">• 2022–24 营收 1,166→1,645 亿 · 营业利润率 25%→42%</text>
   <text x="388" y="96" font-size="11.5" fill="#23695a">• 现价相对新中枢仍留出厚实净进攻补偿与凸性</text>
   <text x="388" y="120" font-size="11.5" fill="#3c4c44">• 单票与同周期总敞口仍严守账户单路径生存上限</text>
   <rect x="388" y="136" width="302" height="30" rx="6" fill="#23695a"/>
@@ -149,7 +149,9 @@
 
 对照 Caterpillar（CAT）与先进制程等真正经历产能和订单上修的龙头，差异一目了然：当股价上涨只靠主题溢价拉高倍数、把未来两年的条件回报压到短期国债以下时，及时再平衡锁住利润并回补短债干粉，是在兑现纪律；[^cat-10q-26q3]<sup>，</sup>[^fred-dtb3] 相反，若持续攀升的客户预收款与产能利用率让企业内在价值中枢逐季上移（如 TSMC（TSM）长协与高毛利兑现阶段），守住赢家仓位并在行业账目出现过热拥挤时改用[《组合共同暴露、共因上限与两层防线》](/zh/notebook/portfolio-two-layer-protection/)的警示期看跌价差或领口保护，才能真正吃到复利的长尾。[^tsm-q3]
 
-另一端的**硬性退出纪律**同样不容讨价还价。呼应[《亏损、波动与持有能力》](/zh/notebook/loss-volatility-holding-capacity/)对回本锚定的剖析，以及 Stanley Druckenmiller 反复强调的“看错逻辑立刻认赔离场”原则，[^druck-wizards]<sup>，</sup>[^druck-losttree] 一旦财报证实核心盈利前提崩塌（如 Amazon（AMZN）核心云利润率长期跌穿预设底线），或高杠杆标的在扣 CapEx 庞氏状态下撞上融资窗口关闭（如 CoreWeave（CRWV）被迫低价增发），唯一正确的动作是直接减仓清仓，绝不靠买看跌期权替失效逻辑续命。[^amzn-10q-26q3]<sup>，</sup>[^crwv-10q-26q2]
+另一端的**硬性退出纪律**同样不容讨价还价。呼应[《亏损、波动与持有能力》](/zh/notebook/loss-volatility-holding-capacity/)对回本锚定的剖析，以及 Stanley Druckenmiller 反复强调的“看错逻辑立刻认赔离场”原则，[^druck-wizards]<sup>，</sup>[^druck-losttree] 一旦财报证实核心盈利前提崩塌（如 Amazon（AMZN）核心云利润率长期跌穿预设底线），或高杠杆标的在扣 CapEx 庞氏状态下撞上融资窗口关闭（如 CoreWeave（CRWV）被迫低价增发），此时应果断减仓或清仓，绝不靠买看跌期权替失效逻辑续命。
+
+历史上走完完整周期的拐点赢家正例，可以看 **Meta Platforms**（META）2022 至 2024 财年的经营跃迁：2022 年底市场担忧元宇宙烧钱与广告放缓，当年营收 116,609 M 美元、营业利润 28,944 M 美元（营业利润率 24.8%）、经营现金流 50,475 M 美元；随后两年公司收紧费用并借助 AI 推荐提效，2023 与 2024 财年营收先后攀升至 134,902 M 与 164,501 M 美元，营业利润翻倍有余至 **69,380 M 美元**（营业利润率升至 **42.2%**），自由现金流达 **52,103 M 美元**，稀释股数亦从 2,629 M 股稳步降至 2,574 M 股。[^meta-10k-24] 若在 2023 年股价刚反弹 40% 时就机械触发再平衡卖光，就会错失随后由盈利与自由现金流驱动的主升段；相反，只有当赢家市值涨破**单票或同周期生存上限**时，才启动**分档减仓阶梯**（例如超限 5 个百分点先减超额部分的一半、保留核心仓位继续吃复利），同时在应税账户里逐笔核算 **税务锁仓效应（Tax Lock-in）**——只有当新替代标的的预期年化超额收益足以覆盖卖出浮盈旧仓当期立刻缴纳的资本利得税拖拽时，换仓才真正合算。[^amzn-10q-26q3]<sup>，</sup>[^crwv-10q-26q2]
 
 ## 事前调仓日志与过程、结果分离复盘 {#nb-m05-decision-journal}
 
@@ -199,3 +201,5 @@
 [^druck-losttree]: Stanley Druckenmiller，[Lost Tree Club 演讲与问答（2015 年 1 月）](https://www.danielscrivner.com/stanley-druckenmiller-rare-lost-tree-club-lecture/)，关于集中持仓风险控制与回撤管理的公开讨论。
 [^amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交，AWS 分部营业利润率观察基线。
 [^crwv-10q-26q2]: CoreWeave, Inc.，[2026 年第二季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm)，2026-08-12 提交，高杠杆扩张下的偿债覆盖与融资窗口边界。
+
+[^meta-10k-24]: Meta Platforms, Inc.，[FY2024 Form 10-K（截至 2024-12-31）](https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm)，2025-01-30 提交，FY2022–FY2024 三年比较利润表、现金流量表（2024 年经营现金流 91,328 M 美元、FCF 52,103 M 美元）及加权稀释股数。

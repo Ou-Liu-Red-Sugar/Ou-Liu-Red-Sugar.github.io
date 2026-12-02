@@ -55,7 +55,7 @@ This is reference material for the learner's current request. Use the supplied e
       "version": "2000-08-15"
     },
     {
-      "source_id": "nb-i02-cat-q3-26",
+      "source_id": "nb-m3-cat-10q-26q3",
       "access": {
         "kind": "selected_chapters",
         "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
@@ -65,14 +65,14 @@ This is reference material for the learner's current request. Use the supplied e
         "scope": "核对重分类断点标记与电话会／MD&A 时态核验（区分远期规划与已交付产出）。",
         "purpose": "演示 Agent 裸写综合报告时常见的重分类误读与时态混淆如何被结构化工作流拦下。"
       },
-      "title": "Caterpillar Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）",
+      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
       "authors": [
         "Caterpillar Inc."
       ],
-      "version": "2026-11-28 核对 SEC EDGAR"
+      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
     },
     {
-      "source_id": "nb-i02-nvda-q2fy27",
+      "source_id": "nb-d05-nvda-10q-q2fy27",
       "access": {
         "kind": "selected_chapters",
         "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
@@ -82,7 +82,7 @@ This is reference material for the learner's current request. Use the supplied e
         "scope": "核对程序自动恒等式与人工原件抽检如何发现 XBRL 科目遗漏导致的净现金误判。",
         "purpose": "说明确定性脚本须同原始报表首页核对才能守住广谱研究精度。"
       },
-      "title": "NVIDIA Corporation：Q2 FY2027 Form 10-Q（截至 2026-07-26）",
+      "title": "NVIDIA Corporation：FY2027 Q2 Form 10-Q（截至 2026-07-26）",
       "authors": [
         "NVIDIA Corporation"
       ],
@@ -129,7 +129,7 @@ This is reference material for the learner's current request. Use the supplied e
 <figure class="flow-figure" id="nb-i01-triad-fig">
 <div class="ff-head"><p class="ff-title">广谱一手研究的三方协作契约：机制判断、广谱检索与确定性验算</p><span class="ff-sub">每类工作交给最不容易出错的执行者，不把商业推理交给公式，也不把算账交给语言模型</span></div>
 <div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 202" role="img" aria-label="三方协作边界图：左侧研究者负责提出决定性商业问题、定义 1 至 3 年路径瓶颈、分配非价格权重、敲定双向证伪门槛与账户仓位决策；中间 Agent 负责广谱检索 SEC 10-K/10-Q/8-K/DEF 14A 原件、定位表外租约与担保附注、摘录电话会原话并起草反方钢人论证；右侧确定性程序负责按披露日硬截断防穿越、依 Inline XBRL 词典抓取结构化字段、自动复算三表恒等式与权重加总、执行美元加权汇总与价差闭合验算。" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 202" role="img" aria-label="三方协作边界图：左侧研究者负责提出决定性商业问题、定义 1 至 3 年路径瓶颈、分配非价格权重、敲定双向证伪门槛与账户仓位决策；中间 Agent 负责广谱检索 SEC 10-K/10-Q/8-K/DEF 14A 原件、定位表外租约与担保附注、摘录电话会原话并起草反方钢人论证；右侧确定性程序负责按披露日硬截断防穿越、依 Inline XBRL（内嵌式可扩展商业报告语言，将人读财报与机读标签合一）词典抓取结构化字段、自动复算三表恒等式与权重加总、执行美元加权汇总与价差闭合验算。" xmlns="http://www.w3.org/2000/svg">
   <rect x="14" y="18" width="218" height="166" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
   <text x="123" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">研究者 · 机制与决策</text>
   <text x="28" y="72" font-size="11" fill="#22392f">• 提出决定性商业卡点问题</text>
@@ -211,7 +211,7 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="604" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d7e8df">错因可精确落到具体哪一层</text>
 </svg>
 </div>
-<figcaption>点击切换两种协作流程。UnitedHealth Group（UNH）、Caterpillar（CAT）与 NVIDIA（NVDA）的实证纠错均源于把原件定位与程序复算从散文中独立拆出。</figcaption>
+<figcaption>点击切换两种协作流程。UnitedHealth Group（UNH）、Caterpillar（CAT）与 NVIDIA（NVDA）的实证纠错均源于把原件定位与程序复算从散文中独立拆出（具体九类财报口径排雷细案集中收在收官篇[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/)，本篇聚焦分工契约本身）。</figcaption>
 </figure>
 
 这三层分开以后，审核效率反而成倍提高：研究者不再需要逐字怀疑一篇两万字长文里的每个百分比，只需抽检第一层的原件链接与第二层的恒等式报警，就能把主要精力收回第三层的商业机制推演上。[^unh-q3]<sup>，</sup>[^cat-q3]<sup>，</sup>[^nvda-q2]
@@ -220,7 +220,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 在跨公司或多时点研究里，两类技术隐患最容易在无声中破坏可信度：**后见信息穿越**与**口径颗粒度混为一谈**。
 
-先说时间边界。每一份 SEC 申报与业绩电话会都有两个截然不同的日期——**会计期末**（`period_end`，例如 `2026-09-30`）与**公开提交日**（`filing_date`，例如 Amazon（AMZN）三季报为 `2026-10-30`，CAT 为 `2026-11-04`）。依据 SEC Regulation FD 的对称公开原则，确定性程序必须按 `filing_date <= 研究截止日` 设立硬性过滤门：在 10 月中旬做截面研究时，即便三季度早已在 9 月 30 日结束，系统也绝不能把 11 月初才提交的季报读入底稿。[^sec-regfd]<sup>，</sup>[^finra-earnings]
+先说时间边界。每一份 SEC 申报与业绩电话会都有两个截然不同的日期——**会计期末**（`period_end`，例如 `2026-09-30`）与**公开提交日**（`filing_date`，例如 Amazon（AMZN）三季报为 `2026-10-30`，CAT 为 `2026-11-04`）。依据美国 SEC **Regulation FD**（公平信息披露规则，禁止上市公司向少数机构私下提前泄露重大未公开经营信息）的对称公开原则，确定性程序必须按 `filing_date <= 研究截止日` 设立硬性过滤门：在 10 月中旬做截面研究时，即便三季度早已在 9 月 30 日结束，系统也绝不能把 11 月初才提交的季报读入底稿。[^sec-regfd]<sup>，</sup>[^finra-earnings]
 
 再说披露质量。现实财报从来不是整齐划一的数据库，各家公司在客户集中度、债务到期拆分或细分毛利上的披露深度千差万别。让 Agent 和脚本在入库时给每一条数值显式贴上**五档质量标记**，就能防止模糊代理伪装成精确事实：
 
@@ -306,14 +306,14 @@ This is reference material for the learner's current request. Use the supplied e
 ## Sources
 - [FINRA：What Is Earnings Season?](https://syndication.finra.org/content/what-earnings-season): 本篇采用的公开资料：FINRA：What Is Earnings Season?。具体采用范围见文章脚注与 Agent 阅读材料。
 - [SEC Final Rule Release No. 33-7881：Selective Disclosure and Insider Trading（Regulation FD & Rule 10b5-1）](https://www.sec.gov/rules/final/33-7881.htm): 美国证监会（SEC）公平披露规则（Regulation FD）与 10b5-1 预先交易计划规则终稿，界定上市公司重大非公开信息的对称公开要求及高管按预设 10b5-1 计划减持的监管边界。
+- [NVIDIA Corporation：FY2027 Q2 Form 10-Q（截至 2026-07-26）](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm): NVIDIA 2027 财年第二季度 Form 10-Q（2026-08-26 提交 SEC）：披露表外担保合计 1,085 亿美元（含 1,050 亿美元 Portsmouth 担保与 35 亿美元 AI 云租赁担保）、额外云协议与第三方租赁承诺 560 亿美元、供应与产能承诺 2,790 亿美元，以及现金及等价物 224.43 亿美元加流动有价债务证券 341.43 亿美元（合计 565.86 亿美元，净现金 +232.20 亿美元）。
 - [SEC：Inline XBRL Structured Data Overview](https://www.sec.gov/structureddata/inline-xbrl): 美国证券交易委员会（SEC）关于 Inline XBRL 结构化财务申报规范、机读标签与人读原件统一及 EDGAR 检索口径的官方说明。
-- [Caterpillar Inc.：Q3 2026 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm): Caterpillar 2026 年第 3 季度 Form 10-Q（2026-11-04 提交 SEC）：披露发电设备客户预付款达 87.06 亿美元（环比 +19.6%）、Rail 分部由 Power & Energy 重分类至 Resource Industries（9M26 外部收入 24.71 亿美元）及 1.5GW 发动机产能计划重启而非已交付口径。
-- [CoreWeave, Inc.：Q2 2026 Form 10-Q（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm): CoreWeave 2026 年第 2 季度 Form 10-Q（2026-08-12 提交 SEC）：披露单一大客户收入占比已由 2025 年报的 67.0% 降至 Q2 的 36%（客户 B 占 26%、客户 C 占 10%），并披露有追索权与无追索权 12 个月到期债务合计 75.13 亿美元及递延收入 96.92 亿美元。
-- [NVIDIA Corporation：Q2 FY2027 Form 10-Q（截至 2026-07-26）](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm): NVIDIA 2027 财年第 2 季度 Form 10-Q（2026-08-26 提交 SEC）：合并资产负债表将 341.43 亿美元短期可变现债务证券记入 DebtSecuritiesCurrent（叠加 224.43 亿美元现金及等价物后现金及短期投资总额达 565.86 亿美元），并披露 AI 云业务租赁担保（35 亿美元）与额外采购/投资承诺。
 - [Caterpillar Inc.：Q2 2026 Form 10-Q（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/18230/000001823026000046/cat-20260630.htm): Caterpillar 2026 年第 2 季度 Form 10-Q（2026-08-05 提交 SEC）：配合 Q3 Form 10-Q 核对 Rail 分部重分类与产能重启时态表述，验证对手盘“剥离”误读与裁判修正。
 - [CoreWeave, Inc.：FY2025 Form 10-K（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm): CoreWeave 2025 财年年报（2026-03-02 提交 SEC）：披露年度客户集中度 67.0%，与 2026 年 Q2 Form 10-Q 的 36% 形成年报—季报频率错配除错样本。
 - [UnitedHealth Group Incorporated：Q3 2026 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm): UnitedHealth Group 2026 年第 3 季度 Form 10-Q（2026-11-03 提交 SEC）：用于说明复杂分部与准备金附注研读中逐条回查 SEC 原始披露定位、防范二手摘录失真的核验方法。
 - [Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm): Amazon 2026 年第三季度 Form 10-Q（2026-10-30 提交 SEC）：截至 2026-09-30，现金及有价证券 114,226 M 美元、长期债务面值 180,887 M、融资租赁 17,955 M、融资义务 11,565 M、未归属 RSU 223.3 M 股；披露表外未起租租赁承诺 1,649.2 亿美元、设备与无条件采购承诺 1,596.4 亿美元、TTM 未付 PP&E 变动 +267.8 亿美元，以及 2,988.0 亿美元三级流动性 AI 实验室投资（含 Anthropic 与 OpenAI 优先股及可转债）对应 5,780 亿美元 AWS RPO。
+- [Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm): Caterpillar 2026 年第三季度 Form 10-Q（2026-11-04 提交 SEC）：截至 2026-09-30，客户预付款与合同负债升至 8,706 M 美元（环比 +19.6%、同比 +96.8%，前 9 个月净流入 4,002 M 美元占 MP&E 经营现金流 11,534 M 约 35%）；发电板块高景气（Q3 +30%、积压 780 亿美元）与工程机械 Q4 16 亿美元经销商去库形成周期背离；MP&E 制造口径外部净债务 775 M、TTM 经营现金流 16,067 M、CapEx 2,831 M、利息 525 M、一年到期本金 36 M（双口径覆盖 28.64 倍 / 23.59 倍，对照合并 13,035 M 一年到期债务中 99.7% 属 Cat Financial）；质保准备 1,794 M、未执行回购授权 7,192 M 美元，Rail 由 P&E 内部分部重分类至 RI。
+- [CoreWeave, Inc.：2026 年 Q2 Form 10-Q（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm): CoreWeave 2026 年第二季度 Form 10-Q（2026-08-12 提交 SEC）：截至 2026-06-30，现金及有价证券 5,539 M 美元、总债务 35,551 M 美元、12 个月到期债务 7,513 M 美元（区分追索与非追索部分，对应 XBRL 年报代理口径 6,180 M）、TTM 经营现金流 69.1 亿（含递延收入流入 47.96 亿，占比 69.4%；期末递延收入 96.92 亿美元）、CapEx 205.7 亿、表外未起租租赁 355.0 亿美元（另有 147.0 亿 393 MW 容量上限），以及单季前三大客户集中度（36%、26%、10%）。
 
 ## Content relations
 ```json
