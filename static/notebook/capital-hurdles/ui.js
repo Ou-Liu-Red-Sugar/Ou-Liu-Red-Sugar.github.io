@@ -1,9 +1,9 @@
-/* Interactive hurdle waterfall & taxable switching-tax simulator for NB-M02. */
+/* Interactive hurdle waterfall & switching-friction simulator for NB-M02. */
 (function () {
   var PRESETS = {
-    ira: { gross: 15.0, rf: 4.1, gain: 0, taxRate: 0.0, hedge: true, label: "免税退休账户" },
-    ltcg: { gross: 15.0, rf: 4.1, gain: 60, taxRate: 0.238, hedge: true, label: "应税长期浮盈换仓" },
-    stcg: { gross: 15.0, rf: 4.1, gain: 60, taxRate: 0.37, hedge: true, label: "应税短期换仓" }
+    notax: { gross: 14.5, rf: 4.1, gain: 60, taxRate: 0.0, hedge: true, label: "零佣免利得税账户" },
+    ltcg: { gross: 15.0, rf: 4.1, gain: 60, taxRate: 0.238, hedge: true, label: "美股应税长期浮盈换仓" },
+    stcg: { gross: 15.0, rf: 4.1, gain: 60, taxRate: 0.37, hedge: true, label: "美股应税短期换仓" }
   };
 
   function syncSlider(el) {
@@ -24,7 +24,7 @@
     var presetBtns = root.querySelectorAll("[data-m02-preset]");
     var hedgeBtn = root.querySelector('[data-m02-toggle="hedge"]');
 
-    var state = Object.assign({ key: "ltcg" }, PRESETS.ltcg);
+    var state = Object.assign({ key: "notax" }, PRESETS.notax);
 
     function setOut(k, v) {
       var el = root.querySelector('[data-m02-out="' + k + '"]');
@@ -41,24 +41,27 @@
       setOut("rf", state.rf.toFixed(1) + "%");
       setOut("gain", state.gain + "%");
 
-      var hedgeCost = state.hedge ? 1.5 : 0.0;
-      // Embedded gain fraction g/(1+g) taxed at taxRate, amortized over a 2-year holding horizon + 0.2% trading friction
+      var hedgeCost = state.hedge ? 1.4 : 0.0;
+      // Low/zero-commission liquid equity execution spread ~0.05% annualized;
+      // embedded gain fraction g/(1+g) taxed at taxRate, amortized over 2-year holding horizon.
+      var execFriction = 0.05;
       var gainFrac = state.gain / (100 + state.gain);
-      var switchTaxDrag = (gainFrac * state.taxRate * 100) / 2 + 0.2;
-      var netSpread = state.gross - state.rf - hedgeCost - switchTaxDrag;
+      var realizedTaxDrag = (gainFrac * state.taxRate * 100) / 2;
+      var switchDrag = realizedTaxDrag + execFriction;
+      var netSpread = state.gross - state.rf - hedgeCost - switchDrag;
 
-      setOut("hedge-drag", "−" + hedgeCost.toFixed(1) + " pp");
-      setOut("tax-drag", "−" + switchTaxDrag.toFixed(1) + " pp");
+      setOut("hedge-drag", "\u2212" + hedgeCost.toFixed(1) + " pp");
+      setOut("tax-drag", "\u2212" + switchDrag.toFixed(2) + " pp");
       var netEl = root.querySelector('[data-m02-out="net"]');
       if (netEl) {
-        netEl.textContent = (netSpread >= 0 ? "+" : "−") + Math.abs(netSpread).toFixed(1) + " pp";
+        netEl.textContent = (netSpread >= 0 ? "+" : "\u2212") + Math.abs(netSpread).toFixed(1) + " pp";
         netEl.className = netSpread >= 5.0 ? "is-pos" : netSpread >= 2.0 ? "is-warn" : "is-neg";
       }
 
       var verdictEl = root.querySelector('[data-m02-out="verdict"]');
       var verdict, cls;
       if (netSpread >= 5.0) {
-        verdict = "跨过宽漏斗 · 可进核心/试探仓";
+        verdict = "跨过宽漏斗 · 可进核心/成长弹性仓";
         cls = "is-pos";
       } else if (netSpread >= 2.0) {
         verdict = "灰区偏薄 · 暂留短债观察";
@@ -82,17 +85,19 @@
       }
       paintBar("gross", state.gross, "#4e8777");
       paintBar("rf", state.rf, "#a8743f");
-      paintBar("cost", hedgeCost + switchTaxDrag, "#b5483a");
+      paintBar("cost", hedgeCost + switchDrag, "#b5483a");
       paintBar("net", Math.max(0, netSpread), netSpread >= 5 ? "#145343" : netSpread >= 2 ? "#a8743f" : "#b5483a");
 
       var noteEl = root.querySelector("[data-m02-note]");
       if (noteEl) {
         if (state.rf <= 1.0) {
-          noteEl.textContent = "低实际利率提示：短债票息仅 " + state.rf.toFixed(1) + "%，账户宜保留核心宽基/复利底仓防长期踏空，增量资金仍须对照净补偿 " + (netSpread >= 0 ? "+" : "−") + Math.abs(netSpread).toFixed(1) + " pp 决策。";
-        } else if (switchTaxDrag > 3.5) {
-          noteEl.textContent = "税务锁仓效应显著：卖出浮盈 " + state.gain + "% 旧仓的即期税单折合两年期年化拖拽 −" + switchTaxDrag.toFixed(1) + " pp，新标的必须具备远高于旧仓的赔率优势才值得换仓。";
+          noteEl.textContent = "低实际利率提示：短债票息仅 " + state.rf.toFixed(1) + "%，账户宜保留核心宽基/复利底仓防长期踏空，增量资金仍须对照净补偿 " + (netSpread >= 0 ? "+" : "\u2212") + Math.abs(netSpread).toFixed(1) + " pp 决策。";
+        } else if (realizedTaxDrag === 0) {
+          noteEl.textContent = "低／零佣金且无即期资本利得税：换仓执行价差摩擦仅约 \u22120.05 pp，几乎不构成换股阻力，只要新标的净进攻补偿（" + (netSpread >= 0 ? "+" : "\u2212") + Math.abs(netSpread).toFixed(1) + " pp）明显更优即可果断调仓。";
+        } else if (realizedTaxDrag > 3.0) {
+          noteEl.textContent = "税务锁仓效应显著：低佣金下真正构成门槛的是卖出浮盈 " + state.gain + "% 旧仓触发的即期利得税（折合两年期年化拖拽 \u2212" + realizedTaxDrag.toFixed(1) + " pp），新标的赔率须明显高出一截才值得换仓。";
         } else {
-          noteEl.textContent = "从 " + state.gross.toFixed(1) + "% 毛回报扣除短债基准（" + state.rf.toFixed(1) + "%）、保护预算（" + hedgeCost.toFixed(1) + " pp）与税费摩擦（" + switchTaxDrag.toFixed(1) + " pp）后，净进攻补偿为 " + (netSpread >= 0 ? "+" : "−") + Math.abs(netSpread).toFixed(1) + " pp。";
+          noteEl.textContent = "从 " + state.gross.toFixed(1) + "% 毛回报扣除短债基准（" + state.rf.toFixed(1) + "%）、保护预算（" + hedgeCost.toFixed(1) + " pp）与税费摩擦（" + switchDrag.toFixed(2) + " pp）后，净进攻补偿为 " + (netSpread >= 0 ? "+" : "\u2212") + Math.abs(netSpread).toFixed(1) + " pp。";
         }
       }
 
