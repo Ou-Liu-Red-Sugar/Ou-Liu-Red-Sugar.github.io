@@ -71,7 +71,7 @@ R_{\text{累计}}=\exp\!\left(\sum_t g_t\right)-1.
 
 回到开头那笔 VOO 投资：十年含分红再投资增至约 3.975 倍，复合年化约 14.8%（若只算股价变化，期末约 33,549 美元，差额体现分红再投资的复利作用）。[^voo]，[^voo-data]，[^voo-adjustment] 切换下方视图，同时对照“实际波动 vs 平滑年化”与“名义金额 vs 实际购买力”：
 
-[![VOO从2015年底至2025年底的月末含分红再投资回报估计，与同起点同终点的等效年化路径比较；初始1万美元，期末约39747美元。](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-nominal.svg?v=20261126)](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-nominal.svg?v=20261126)
+[![VOO 从 2015 年底至 2025 年底的月末含分红再投资回报估计，与同起点同终点的等效年化路径比较；初始1万美元，期末约39747美元。](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-nominal.svg?v=20261126)](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-nominal.svg?v=20261126)
 
 **按含分红再投资口径估算的月末路径与等效年化路径，十年后都到达约 39,747 美元。  大图：[实际路径与年化](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-nominal.svg?v=20261126) · [金额与购买力](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-real.svg?v=20261126)；[查看数据](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-growth-purchasing-power.csv)。**
 

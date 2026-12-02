@@ -135,7 +135,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 2026 年 2 月 25 日，**Snowflake**（SNOW）发布 2026 财年业绩，同一份公告摆出两份相反成绩单：按美国公认会计准则（GAAP），全年净亏损 **13.32 亿美元**（每股 −3.95 美元）；按**非 GAAP**（Non-GAAP）口径，公司反而盈利 **4.66 亿美元**（每股 1.25 美元，按次日收盘 173.06 美元算约 138.3 倍市盈率）。[^snow-fy26]<sup>，</sup>[^market-closes]
 
-同一家公司、同一段十二个月的经营，为什么既能写成“巨亏 13.3 亿”，又能写成“盈利 4.7 亿”？承接[《三张财报与经营活动》](/zh/notebook/three-financial-statements/)与[《利润、资本开支与现金》](/zh/notebook/profit-capex-cash/)建立的财务底盘，真要拿利润去比较两家公司或算市盈率，还得把管理层的调整口径拆开，再用现金流、折旧估计和稀释股数做一轮体检。
+同一家公司、同一段十二个月的经营，为什么既能写成“巨亏 13.3 亿”，又能写成“盈利 4.7 亿”？就像上篇[《债务、融资与现金低谷》](/zh/notebook/debt-financing-cash-troughs/)末尾看到的 BA 账面营业利润混入了 9,672 M 美元一次性资产处置收益一样，真要拿利润去比较两家公司、判断偿债能力或算市盈率，还得把一次性项和管理层的调整口径拆开，再用现金流、折旧估计和稀释股数做一轮体检。
 
 ## GAAP 与 Non-GAAP：监管护栏与常见调整指标 {#nb-e06-gaap-nongaap}
 
@@ -198,8 +198,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure e06-sbc-loop" id="nb-e06-sbc-loop-fig">
 <div class="ff-head"><p class="ff-title">为什么“SBC 是非现金费用”只是错觉（SNOW FY2026）</p><span class="ff-sub">不回购就摊薄每股现金流，回购对冲就把工资搬进融资现金流</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="SNOW FY2026 股权激励双路径真相：发出 16.0 亿美元股票报酬（含税加回 17.1 亿、占收入 36.5%），路径一不回购则转盈稀释股数跳升 10.3%、摊薄每股 FCF；路径二回购对冲则融资端流出 15.5 亿美元（超全年 11.2 亿 FCF），实为挪到融资端的真实工资。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 190" role="img" aria-label="SNOW FY2026 股权激励双路径真相：发出 16.0 亿美元股票报酬（含税加回 17.1 亿、占收入 36.5%），路径一不回购则转盈稀释股数跳升 10.3%、摊薄每股 FCF；路径二回购对冲则融资端流出 15.5 亿美元（超全年 11.2 亿 FCF），实为挪到融资端的真实工资。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="e06-s-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker></defs>
   <rect x="16" y="42" width="176" height="106" rx="10" fill="#fcf8f3" stroke="#dfb98d" stroke-width="1.4"/>
   <text x="104" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">SNOW 股票报酬</text>
@@ -327,8 +327,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure e06-dep-illusion" id="nb-e06-dep-illusion-fig">
 <div class="ff-head"><p class="ff-title">延长服务器折旧年限：账面利润瞬间增厚，现金流一分未变</p><span class="ff-sub">META FY25（延至 5.5 年）与 GOOGL FY23（4→6 年）10-K 附注实证</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="服务器折旧延寿双向效应：会计估计变更（未来适用法）使利润表折旧骤降、GAAP 净利润瞬增约 4.1%–4.3%（META +25.9 亿 / GOOGL +30.0 亿），但现金流量表中 CFO 与 FCF 变动均为 0。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 185" role="img" aria-label="服务器折旧延寿双向效应：会计估计变更（未来适用法）使利润表折旧骤降、GAAP 净利润瞬增约 4.1%–4.3%（META +25.9 亿 / GOOGL +30.0 亿），但现金流量表中 CFO 与 FCF 变动均为 0。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="e06-d-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
     <marker id="e06-d-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>

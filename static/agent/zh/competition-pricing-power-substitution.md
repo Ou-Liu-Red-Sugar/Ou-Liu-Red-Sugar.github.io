@@ -9,7 +9,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线第二幕核心篇 NB-D04《竞争、定价权与替代》，承接 NB-D01 客户收费方式与 NB-D03 成本结构与经营杠杆，并为 NB-D05 上下游利润分配奠定微观议价基础。全篇分四节：一、客户任务与全生命周期成本 TCO（#nb-d04-job-tco）：说明供应商定价权上限由客户次优替代方案的 TCO 加一次性切换成本共同决定，并以 OTIS FY2025 10-K 对比前端新梯竞标薄利（营业利润率约 5.6%）与后端 240 万台井道维保高锁定（营业利润率 24.9%，贡献 88% 分部利润）。二、切换摩擦与大客户自研反制（#nb-d04-switching-selfbuild）：结合英国 CMA 云市场调查（数据迁出费与接口重写）、ISRG 与 ASML 拆解嵌入式工作流与法规锁定，同时揭示买方高度集中时（如 AVGO 前五大终端占 55%），GOOGL TPU 与 AMZN Trainium 等买方自研如何无需全面取代即可封顶上游长期溢价。三、短期紧缺溢价 vs 跨周期长期定价权（#nb-d04-scarcity-vs-moat）：以存储芯片（MU 峰值高毛利诱发全行业巨额扩产与标准化接口回归）对照先进制程代工（TSM 良率学习曲线与中立生态 vs INTC 代工巨亏 103.2 亿美元）和品牌浓缩液（KO），给出产品替代性、砸钱可复制性与退坡表现三项试金石。四、四类可核验非价格竞争证据（#nb-d04-nonprice-evidence）：在毛利率下滑前，通过净实现价格与返利、账期拉长与表外担保让步、同行及客户自研扩产密度、存量 NRR 与维保续约率识别壁垒变化，衔接 NB-D05。
+本篇为主线卷三核心篇 NB-D04《竞争、定价权与替代》，承接 NB-D01 客户收费方式与 NB-D03 成本结构与经营杠杆，并为 NB-D05 上下游利润分配奠定微观议价基础。全篇分四节：一、客户任务与全生命周期成本 TCO（#nb-d04-job-tco）：说明供应商定价权上限由客户次优替代方案的 TCO 加一次性切换成本共同决定，并以 OTIS FY2025 10-K 对比前端新梯竞标薄利（营业利润率约 5.6%）与后端 240 万台井道维保高锁定（营业利润率 24.9%，贡献 88% 分部利润）。二、切换摩擦与大客户自研反制（#nb-d04-switching-selfbuild）：结合英国 CMA 云市场调查（数据迁出费与接口重写）、ISRG 与 ASML 拆解嵌入式工作流与法规锁定，同时揭示买方高度集中时（如 AVGO 前五大终端占 55%），GOOGL TPU 与 AMZN Trainium 等买方自研如何无需全面取代即可封顶上游长期溢价。三、短期紧缺溢价 vs 跨周期长期定价权（#nb-d04-scarcity-vs-moat）：以存储芯片（MU 峰值高毛利诱发全行业巨额扩产与标准化接口回归）对照先进制程代工（TSM 良率学习曲线与中立生态 vs INTC 代工巨亏 103.2 亿美元）和品牌浓缩液（KO），给出产品替代性、砸钱可复制性与退坡表现三项试金石。四、四类可核验非价格竞争证据（#nb-d04-nonprice-evidence）：在毛利率下滑前，通过净实现价格与返利、账期拉长与表外担保让步、同行及客户自研扩产密度、存量 NRR 与维保续约率识别壁垒变化，衔接 NB-D05。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -28,7 +28,7 @@ This is reference material for the learner's current request. Use the supplied e
       },
       "required_unit": {
         "locator": "Item 1 Business（New Equipment vs Service）与 Item 7 Segment Results（FY2025 Form 10-K）。",
-        "scope": "核对新梯销售在开发商招投标阶段的低利润率竞争，对比约 240 万台维保装机底座在安全年检与高密度路线下贡献绝大部分营业利润的锁定结构。",
+        "scope": "核对新梯销售在开发商招投标阶段的低利润率竞争，对比约 250 万台维保装机底座在安全年检与高密度路线下贡献绝大部分营业利润的锁定结构。",
         "purpose": "说明同家企业内部前端竞标业务与装机后市场业务为何拥有截然不同的定价权。"
       },
       "title": "Otis Worldwide 2025 Form 10-K — New Equipment and Service",
@@ -124,12 +124,12 @@ This is reference material for the learner's current request. Use the supplied e
 
 客户采购一项产品或服务，图的是以可接受的代价完成一项具体经营任务，而非单为参数表买单——电厂买燃气轮机是为了稳定发出低度电成本的电力，医院买手术机器人是为了缩短住院天数与降低并发症，企业买云数据库是为了高并发不宕机。因此，供应商定价权的硬天花板，始终由客户眼里的**次优替代方案**决定。
 
-衡量替代方案贵不贵，老练的商业买方不只比对采购目录单价，而是核算**全生命周期总成本**（Total Cost of Ownership，TCO）：把初始购置费、安装与员工重训、运行能耗、耗材维保，以及一旦出故障停机造成的业务损失全部折算进同一把尺子。只要核心部件占客户总成本比重不高、但故障停机代价极高，客户对单价上浮就会天然钝感。
+衡量替代方案贵不贵，老练的商业买方会跳过表面的采购目录单价，直接核算**全生命周期总成本**（Total Cost of Ownership，TCO）：把初始购置费、安装与员工重训、运行能耗、耗材维保，以及一旦出故障停机造成的业务损失全部折算进同一把尺子。只要核心部件占客户总成本比重不高、但故障停机代价极高，客户对单价上浮就会天然钝感。
 
 <figure class="flow-figure" id="nb-d04-tco-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">定价权从哪来：客户全生命周期成本（TCO）与前后市场分化</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="tco" aria-pressed="true">替代方案与溢价上限</button><button type="button" data-ff-view-choice="otis" aria-pressed="false">前端让利 vs 后市场锁定</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="tco" aria-label="定价权上限推导图：客户次优替代方案的全生命周期成本（竞品单价加能耗运维加故障风险）加上迁移切换成本（接口重写、停机认证与数据迁出费），共同构成现供应商的最高可持续收费上限；高于现供应商自身单位成本但低于该上限的差额，即为可持续定价权空间。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="tco">
+<svg viewBox="0 0 720 190" role="img" aria-label="定价权上限推导图：客户次优替代方案的全生命周期成本（竞品单价加能耗运维加故障风险）加上迁移切换成本（接口重写、停机认证与数据迁出费），共同构成现供应商的最高可持续收费上限；高于现供应商自身单位成本但低于该上限的差额，即为可持续定价权空间。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d04-t-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="18" y="24" width="206" height="142" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="121" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">1. 次优替代方案 TCO</text>
@@ -154,8 +154,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="610" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#f5e6d3">留有余地比榨干溢价更长久</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="otis" hidden aria-label="Otis Worldwide（OTIS）FY2025 前后市场定价权分化：前端新梯销售面对地产商多品牌同时比价，营业利润率薄且随建筑周期起伏；后端维保与更新改造依托全球约 240 万台装机底座、法定特种设备安全年检与高密度技师路线，贡献全公司绝大部分营业利润并保持高续约率。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="otis" hidden>
+<svg viewBox="0 0 720 190" role="img" aria-label="Otis Worldwide（OTIS）FY2025 前后市场定价权分化：前端新梯销售面对地产商多品牌同时比价，营业利润率薄且随建筑周期起伏；后端维保与更新改造依托全球约 250 万台装机底座、法定特种设备安全年检与高密度技师路线，贡献全公司绝大部分营业利润并保持高续约率。" xmlns="http://www.w3.org/2000/svg">
   <rect x="18" y="24" width="326" height="142" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="181" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8f6033">前端：新梯设备竞标（New Equipment）</text>
   <text x="36" y="80" font-size="11.5" fill="#3c4c44">• 买方状态：开发商建楼时无历史包袱，多家同台压价</text>
@@ -163,17 +163,17 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="36" y="130" font-size="12" font-weight="700" fill="#b5483a">→ 设备毛利偏薄，主要承担“装机入口”角色</text>
   <text x="36" y="152" font-size="10.5" fill="#5e6d65">受新建地产开工周期波动直接冲击</text>
   <rect x="376" y="24" width="326" height="142" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
-  <text x="539" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23695a">后端：维保与改造（Service · 约 240 万台底座）</text>
+  <text x="539" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23695a">后端：维保与改造（Service · 约 250 万台底座）</text>
   <text x="394" y="80" font-size="11.5" fill="#3c4c44">• 买方状态：电梯已封入井道，楼宇停梯遭租户投诉</text>
   <text x="394" y="104" font-size="11.5" fill="#3c4c44">• 锁定机制：原厂备件 ＋ 法定年检 ＋ 站点密度</text>
-  <text x="394" y="130" font-size="12" font-weight="700" fill="#23695a">→ 顺畅传导人工通胀，贡献公司逾八成营业利润</text>
+  <text x="394" y="130" font-size="12" font-weight="700" fill="#23695a">→ 顺畅传导人工通胀，贡献公司逾九成营业利润</text>
   <text x="394" y="152" font-size="10.5" fill="#5e6d65">来源：Otis Worldwide FY2025 Form 10-K 分部披露</text>
 </svg>
 </div>
 <figcaption>点击切换一般机制与工业装机实例。同一家公司的不同收费环节，因客户所处决策时点不同而拥有悬殊的议价权。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-d04-text-otis">切到上图第二页，Otis Worldwide（OTIS）的年报把这种前后反差展现得很透彻：开发商盖新楼招标时还没有任何路径依赖，几家电梯厂同台竞价把新设备利润率压得很薄；一旦电梯装进楼宇井道，后续二十年的法定安全维保与老梯改造便转入高黏性后市场，支撑起全公司绝大部分营业利润[^otis-10k]<span data-text-detail>（据 OTIS FY2025 Form 10-K，New Equipment 分部收入 54.4 亿美元、分部营业利润率仅约 5.6%，而 Service 分部收入 90.0 亿美元、分部营业利润率高达 24.9%，单靠后市场便贡献了全部分部营业利润的 88%。燃气轮机、商用航空发动机与手术机器人耗材均遵循同一“低毛利卡装机、高毛利收后市场”的生命周期定价逻辑）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-d04-text-otis">切到上图第二页，Otis Worldwide（OTIS）的年报把这种前后反差展现得很透彻：开发商盖新楼招标时还没有任何路径依赖，几家电梯厂同台竞价把新设备利润率压得很薄；一旦电梯装进楼宇井道，后续二十年的法定安全维保与老梯改造便转入高黏性后市场，支撑起全公司绝大部分营业利润[^otis-10k]<span data-text-detail>（据 OTIS FY2025 Form 10-K，New Equipment 分部收入 49.9 亿美元、分部营业利润率仅约 4.8%，而 Service 分部收入 94.4 亿美元、分部营业利润率高达 25.1%，单靠后市场便贡献了全部分部营业利润的 90.8%。燃气轮机、商用航空发动机与手术机器人耗材均遵循同一“低毛利卡装机、高毛利收后市场”的生命周期定价逻辑）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 切换摩擦、装机锁定与大客户自研反制 {#nb-d04-switching-selfbuild}
 
@@ -183,8 +183,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d04-lockin-fig">
 <div class="ff-head"><p class="ff-title">切换壁垒与买方集中度制衡：何时锁定客户，何时触发自研</p><span class="ff-sub">客户越分散越易维持溢价；买方高度集中且负载标准化时，自建与双源采购会给提价封顶</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="三类锁定与买方反制对照：左侧生态与配方锁定（如 NVDA CUDA 软件栈、ASML 光刻工艺协同）及法规与装机锁定（如 ISRG 外科培训、OTIS 井道维保）在分散客户群中维持强定价权；右侧当少数超大买方占需求过半且单一推理或内部负载规模够大时，买方可通过自研专用芯片（如 GOOGL TPU、AMZN Trainium）与多源认证摊薄固定研发成本，给通用供应商的长期毛利率封顶。">
-<svg viewBox="0 0 720 195" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 195" role="img" aria-label="三类锁定与买方反制对照：左侧生态与配方锁定（如 NVDA CUDA 软件栈、ASML 光刻工艺协同）及法规与装机锁定（如 ISRG 外科培训、OTIS 井道维保）在分散客户群中维持强定价权；右侧当少数超大买方占需求过半且单一推理或内部负载规模够大时，买方可通过自研专用芯片（如 GOOGL TPU、AMZN Trainium）与多源认证摊薄固定研发成本，给通用供应商的长期毛利率封顶。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d04-l-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
   <rect x="16" y="20" width="214" height="154" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
   <text x="123" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">生态与工艺配方锁定</text>
@@ -220,8 +220,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d04-moat-vs-scarcity-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">高毛利的两种命运：短期紧缺溢价 vs. 跨周期长期壁垒</p><div class="ff-switch" role="group" aria-label="切换对照" hidden><button type="button" data-ff-view-choice="scarcity" aria-pressed="true">紧缺溢价自毁回路</button><button type="button" data-ff-view-choice="matrix" aria-pressed="false">四维判别标尺</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="scarcity" aria-label="短期紧缺溢价自毁回路（以存储芯片为例）：需求脉冲叠加前期减产令现货与长协价暴涨（如 MU 紧缺期毛利率冲向约 81%），高回报随即诱发全行业每年逾 500 亿美元资本开支扩产；因颗粒接口标准化，4 至 6 个季度新晶圆产能集中落地后，价格与毛利率顺势向现金成本回落。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="scarcity">
+<svg viewBox="0 0 720 185" role="img" aria-label="短期紧缺溢价自毁回路（以存储芯片为例）：需求脉冲叠加前期减产令现货与长协价暴涨（如 MU 紧缺期毛利率冲向约 81%），高回报随即诱发全行业每年逾 500 亿美元资本开支扩产；因颗粒接口标准化，4 至 6 个季度新晶圆产能集中落地后，价格与毛利率顺势向现金成本回落。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d04-s-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker><marker id="d04-s-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
   <rect x="16" y="34" width="154" height="116" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="93" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">1. 供需错配缺货</text>
@@ -248,8 +248,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="639" y="136" text-anchor="middle" font-size="10.5" fill="#f7d6d0">不可按峰值给永续估值</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="matrix" hidden aria-label="短期紧缺溢价与长期竞争壁垒四维对比：产品接口维度，标准化颗粒或航运舱位易互换，对比专有生态或品牌心智；扩产门槛维度，买设备即可扩产对比良率学习曲线与独家供应链；低谷期表现维度，跌破盈亏平衡对比仍保持正自由现金流与稳健利润率；实证样本分别为 MU 存储周期 vs TSM 先进制程、ASML EUV 及 KO 浓缩液。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="matrix" hidden>
+<svg viewBox="0 0 720 190" role="img" aria-label="短期紧缺溢价与长期竞争壁垒四维对比：产品接口维度，标准化颗粒或航运舱位易互换，对比专有生态或品牌心智；扩产门槛维度，买设备即可扩产对比良率学习曲线与独家供应链；低谷期表现维度，跌破盈亏平衡对比仍保持正自由现金流与稳健利润率；实证样本分别为 MU 存储周期 vs TSM 先进制程、ASML EUV 及 KO 浓缩液。" xmlns="http://www.w3.org/2000/svg">
   <text x="22" y="28" font-size="12" font-weight="700" fill="#5e6d65">判别维度</text>
   <text x="195" y="28" font-size="12" font-weight="700" fill="#b5483a">短期产能紧缺溢价（如存储／航运）</text>
   <text x="465" y="28" font-size="12" font-weight="700" fill="#23695a">跨周期长期定价权（如光刻／代工／品牌）</text>
@@ -270,7 +270,7 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>点击切换传导回路与四维标尺。紧缺期赚的是时间差的钱，长期壁垒赚的是对手明知暴利却造不出来的钱。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-d04-text-tsm-mu">对照两组半导体财报最为清晰：Micron Technology（MU）在高带宽存储紧缺高峰期毛利率冲上八成，但存储颗粒遵循行业统一标准，高盈利立刻吸引三大原厂同步投入巨额资本开支扩产[^mu-10k]；反观 TSMC（TSM），即便竞争对手 Intel（INTC）账面投入逾千亿美元厂房设备，代工分部仍在 2025 年录得 103.2 亿美元营业亏损[^tsm-20f]<sup>，</sup>[^intc-fy25]<span data-text-detail>（TSM 的护城河并非“有钱买光刻机”，而是数千名客户芯片流片积累的良率学习曲线、第三方 IP 核生态以及“绝不与客户自研芯片争利”的中立信任；同样在消费品端，Coca-Cola（KO）无需巨额扩产，单靠全球冷饮陈列网络与品牌习惯便能在通胀期提价保住约 60% 毛利率）</span>。[^ko-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-d04-text-tsm-mu">对照两组半导体财报最为清晰：Micron Technology（MU）在高带宽存储紧缺高峰期毛利率冲上八成，但存储颗粒遵循行业统一标准，高盈利立刻吸引三大原厂同步投入巨额资本开支扩产[^mu-10k]；反观 TSMC（TSM），即便竞争对手 Intel（INTC）账面投入逾千亿美元厂房设备，代工分部仍在 2025 年录得 103.2 亿美元营业亏损[^tsm-20f]<sup>，</sup>[^intc-fy25]<span data-text-detail>（有钱买下光刻机并不等于跨过 TSM 的护城河，真正卡住追赶者的是数千名客户芯片流片积累的良率学习曲线、第三方 IP 核生态以及“绝不与客户自研芯片争利”的中立信任；同样在消费品端，Coca-Cola（KO）无需巨额扩产，单靠全球冷饮陈列网络与品牌习惯便能在通胀期提价保住约 60% 毛利率）</span>。[^ko-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 壁垒松动前兆：四类可核验的非价格证据 {#nb-d04-nonprice-evidence}
 
@@ -280,8 +280,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d04-evidence-fig">
 <div class="ff-head"><p class="ff-title">检验竞争壁垒成色的四类一手非价格证据</p><span class="ff-sub">不看二级市场股价涨跌，在利润表恶化前从量价、条款、扩产与留存率核查真相</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="四类非价格竞争证据核查面板：一、净价与销量配合（提价后销量与份额稳住为真定价权，靠加大返利折让或硬件打包让利保收入为松动信号）；二、合同与信用条款（预收订金增加代表卖方强势，放宽账期、厂商融资膨胀或签巨额表外租赁兜底代表暗中让步）；三、供给侧资本开支密度（核查同行扩产总额与下游大客户自研流片进度）；四、存量留存与后市场续约（追踪软件净留存率 NRR 与工业维保合同流失率）。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 190" role="img" aria-label="四类非价格竞争证据核查面板：一、净价与销量配合（提价后销量与份额稳住为真定价权，靠加大返利折让或硬件打包让利保收入为松动信号）；二、合同与信用条款（预收订金增加代表卖方强势，放宽账期、厂商融资膨胀或签巨额表外租赁兜底代表暗中让步）；三、供给侧资本开支密度（核查同行扩产总额与下游大客户自研流片进度）；四、存量留存与后市场续约（追踪软件净留存率 NRR 与工业维保合同流失率）。" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="16" width="332" height="72" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
   <text x="32" y="40" font-size="12.5" font-weight="700" fill="#23695a">① 净实现价格与返利折让（Gross-to-Net）</text>
   <text x="32" y="62" font-size="11.5" fill="#3c4c44">核查目录提价有否被渠道返利、云消费抵扣券或</text>
@@ -307,7 +307,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 看清单一环节的替代边界与议价筹码之后，把视野拉升到整条产业链就会浮现下一个问题：当一笔千亿美元级的终端投资流经上游五六个环节时，利润池、预收现金和表外信用风险究竟怎样在上下游公司的三张报表之间横向搬运？下一篇[《上下游分工与利润分配》](/zh/notebook/value-chain-profit-allocation/)接着展开。
 
-[^otis-10k]: Otis Worldwide Corporation，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1781335/000178133526000011/otis-20251231.htm)，Item 1 Business 与 Item 7 Segment Results（New Equipment 与 Service 分部收入、营业利润率及全球约 240 万台维保组合）。
+[^otis-10k]: Otis Worldwide Corporation，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1781335/000178133526000011/otis-20251231.htm)，Item 1 Business 与 Item 7 Segment Results（New Equipment 与 Service 分部收入、营业利润率及全球约 250 万台维保组合）。
 [^cma-cloud]: UK Competition and Markets Authority（CMA），[Cloud Infrastructure Services Market Investigation — Final Decision Report](https://assets.publishing.service.gov.uk/media/688b8891fdde2b8f73469544/final_decision_report.pdf)，2025，关于公有云数据迁出费（egress fees）与专有技术接口切换壁垒的实证调查。
 [^isrg-10k]: Intuitive Surgical, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1035267/000103526726000010/isrg-20251231.htm)，关于手术系统装机底座、医生培训生态与经常性器械耗材收入结构的披露。
 [^asml-20f]: ASML Holding N.V.，[FY2025 Form 20-F](https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm)，关于极紫外（EUV）光刻系统技术独占性、客户晶圆厂装机协同及长周期服务收入的说明。

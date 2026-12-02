@@ -201,8 +201,8 @@ $$\text{CAGR}_i(P_0) = \left(\frac{V_{T,i} + D_{\text{net},i}}{P_0(1 + c_{\text{
   <line x1="186" y1="154" x2="698" y2="154" stroke="#dfe5dc" stroke-dasharray="4 3"/>
   <text x="22" y="178" font-size="11.5" font-weight="700" fill="#145343">单票进攻候选区</text>
   <rect x="186" y="165" width="259" height="18" rx="4" fill="#eef3ec"/>
-  <rect x="445" y="165" width="175" height="18" rx="4" fill="#145343"/>
-  <text x="628" y="178" font-size="11.5" font-weight="700" fill="#145343">跨过宽基＋保护税费</text>
+  <rect x="445" y="165" width="120" height="18" rx="4" fill="#145343"/>
+  <text x="573" y="178" font-size="11.5" font-weight="700" fill="#145343">跨过宽基＋保护税费</text>
   <text x="186" y="199" font-size="10.5" fill="#5e6d65">单票加权回报若落在 5%–9% 灰区，往往赔率不足以补偿个体下行风险，宁留短债等待</text>
 </svg>
 </div>

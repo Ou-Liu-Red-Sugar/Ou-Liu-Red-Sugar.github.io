@@ -264,8 +264,8 @@ EBITDA 的陷阱是把年年重置的设备磨损当成不算成本。Warren Buf
 
 <figure class="flow-figure e03-rulers" id="nb-e03-rulers-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">四把盈利尺子：MSFT FY2026 勾稽落差与适用边界</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="bridge" aria-pressed="true">MSFT 尺子落差</button><button type="button" data-ff-view-choice="guide" aria-pressed="false">四把尺子边界</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="bridge" aria-label="Microsoft（MSFT）FY2026 四把盈利尺子对照（亿美元）：EBITDA 1,938 亿（58.4%）、营业利润 EBIT 1,552 亿（46.8%）、经营现金流 CFO 1,829 亿，扣除 1,159 亿总资本开支后，账面自由现金流 FCF 落至 670 亿，仅占 EBITDA 的 34.6%。">
-<svg viewBox="0 0 720 215" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="bridge">
+<svg viewBox="0 0 720 215" role="img" aria-label="Microsoft（MSFT）FY2026 四把盈利尺子对照（亿美元）：EBITDA 1,938 亿（58.4%）、营业利润 EBIT 1,552 亿（46.8%）、经营现金流 CFO 1,829 亿，扣除 1,159 亿总资本开支后，账面自由现金流 FCF 落至 670 亿，仅占 EBITDA 的 34.6%。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="30" font-size="14" font-weight="700" fill="#22392f">MSFT FY2026：EBITDA 到 FCF 缩水三分之二</text>
   <text x="24" y="68" font-size="13.5" font-weight="700" fill="#3b5a70">EBITDA</text>
   <rect x="132" y="50" width="388" height="22" rx="4" fill="#6b8ea6"/>
@@ -281,8 +281,8 @@ EBITDA 的陷阱是把年年重置的设备磨损当成不算成本。Warren Buf
   <text x="280" y="181" font-size="13.5" font-weight="700" fill="#8f6033">670 亿（扣 CapEx 1,159 · 仅占 34.6%）</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="guide" hidden aria-label="四把盈利尺子的核心定位与误用红线：EBIT 比较同业经营效率，须警惕折旧年限差异；EBITDA 剥离折旧看短期偿息，重资产切忌当现金流；Owner Earnings 扣维持性 CapEx 做估值，难点在于拆分口径；FCF 检验长期造血，扩产高峰期会被压低。">
-<svg viewBox="0 0 720 205" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="guide" hidden>
+<svg viewBox="0 0 720 205" role="img" aria-label="四把盈利尺子的核心定位与误用红线：EBIT 比较同业经营效率，须警惕折旧年限差异；EBITDA 剥离折旧看短期偿息，重资产切忌当现金流；Owner Earnings 扣维持性 CapEx 做估值，难点在于拆分口径；FCF 检验长期造血，扩产高峰期会被压低。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" font-size="12.5" font-weight="700" fill="#5e6d65">盈利尺子</text>
   <text x="196" y="28" font-size="12.5" font-weight="700" fill="#23695a">核心用途</text>
   <text x="456" y="28" font-size="12.5" font-weight="700" fill="#b5483a">失真陷阱</text>
@@ -315,8 +315,8 @@ EBITDA 的陷阱是把年年重置的设备磨损当成不算成本。Warren Buf
 
 <figure class="flow-figure e03-capex-split" id="nb-e03-capex-split-fig">
 <div class="ff-head"><p class="ff-title">同一笔资本开支的两条去向：维持性 vs 扩张性 CapEx</p><span class="ff-sub">财报只合报一行现金流出，经济属性与估值后果截然相反</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="资本开支分叉图：财报中同一行投资现金流出按经济属性分为维持性 CapEx（补磨损守份额，等价于刚性成本，如 T CapEx/D&amp;A 为 1.00 倍）与扩张性 CapEx（建增量产能争未来回报，建设期压低 FCF，成败看 ROIIC，如 MSFT 3.01 倍与 TSMC 1.85 倍）。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 190" role="img" aria-label="资本开支分叉图：财报中同一行投资现金流出按经济属性分为维持性 CapEx（补磨损守份额，等价于刚性成本，如 T CapEx/D&amp;A 为 1.00 倍）与扩张性 CapEx（建增量产能争未来回报，建设期压低 FCF，成败看 ROIIC，如 MSFT 3.01 倍与 TSMC 1.85 倍）。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="e03-c-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
     <marker id="e03-c-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>

@@ -9,7 +9,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线第四幕收官篇 NB-M05《组合再平衡、持续跟踪与复盘》，承接 NB-M03 两层防线与 NB-F06 双向观察路标，建立持仓动态管理与长周期复盘闭环。全篇分四节：一、持仓变动三叉决策树（#nb-m05-three-way-fork）：拒绝按“涨 50% 卖一半”或“跌 20% 补仓”等机械百分比操作，将持仓波动拆分为纯价格漂移、基本面路径升级与逻辑证伪三条分支。二、机械再平衡边界与低摩擦执行次序（#nb-m05-mechanical-rebalance）：援引 Vanguard 实证研究与 SEC 官方指引，明确再平衡的核心职能是控制目标风险漂移，适用条件为业务路径与共同暴露上限未变而权重超偏离阈值（约 ±5%）；执行按“新增资金／股息冲淡 → 免税账户先调 → 应税账户挑满一年长期税率批次或亏损冲抵卖出”三阶次序推进。三、让拐点赢家奔跑与硬性退出纪律（#nb-m05-let-winners-run）：以切换图对照纯估值扩张（如 CAT 在 623.94 美元）与非价格事实抬升价值中枢的拐点赢家（如先进制程订单与毛利上修），明确保留赢家须同时满足新中枢上移、净补偿仍厚与未破生存底线；另一端确立触碰经营证伪线或融资姿态滑入庞氏断裂时的硬性退出纪律，斩断回本锚定，不替失效逻辑套领口期权续命。四、事前调仓日志与过程／结果分离复盘（#nb-m05-decision-journal）：通过 2×2 复盘矩阵警惕“坏过程撞上好运气”，坚持调仓前冻结书面理由与替代测算，衔接第五幕 NB-I01。
+本篇为主线卷六收官篇 NB-M05《组合再平衡、持续跟踪与复盘》，承接 NB-M03 两层防线与 NB-F06 双向观察路标，建立持仓动态管理与长周期复盘闭环。全篇分四节：一、持仓变动三叉决策树（#nb-m05-three-way-fork）：拒绝按“涨 50% 卖一半”或“跌 20% 补仓”等机械百分比操作，将持仓波动拆分为纯价格漂移、基本面路径升级与逻辑证伪三条分支。二、机械再平衡边界与低摩擦执行次序（#nb-m05-mechanical-rebalance）：援引 Vanguard 实证研究与 SEC 官方指引，明确再平衡的核心职能是控制目标风险漂移，适用条件为业务路径与共同暴露上限未变而权重超偏离阈值（约 ±5%）；执行按“新增资金／股息冲淡 → 免税账户先调 → 应税账户挑满一年长期税率批次或亏损冲抵卖出”三阶次序推进。三、让拐点赢家奔跑与硬性退出纪律（#nb-m05-let-winners-run）：以切换图对照纯估值扩张（如 CAT 在 623.94 美元）与非价格事实抬升价值中枢的拐点赢家（如先进制程订单与毛利上修），明确保留赢家须同时满足新中枢上移、净补偿仍厚与未破生存底线；另一端确立触碰经营证伪线或融资姿态滑入庞氏断裂时的硬性退出纪律，斩断回本锚定，不替失效逻辑套领口期权续命。四、事前调仓日志与过程／结果分离复盘（#nb-m05-decision-journal）：通过 2×2 复盘矩阵警惕“坏过程撞上好运气”，坚持调仓前冻结书面理由与替代测算，衔接卷七 NB-I01。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -102,7 +102,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 建好组合只是起点。真正拉开长期复利差距的时刻，往往出现在某只重仓股半年翻倍、仓位冲破上限，或者连续两季财报不及预期、浮亏逼近三成之后。民间投资里流传最广的两句口诀——“涨了一倍先卖一半落袋为安”与“跌了 20% 越跌越买摊低成本”——恰好把三种性质完全不同的经济变化混为一谈。
 
-承接[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)的双向观察路标与上一篇[《组合共同暴露、共因上限与两层防线》](/zh/notebook/portfolio-two-layer-protection/)的仓位上限规则，本篇为第四幕收官：先拆清调仓三叉决策树，再划定**机械再平衡**、**让拐点赢家奔跑**与**硬性退出**的明确边界，并建立把过程质量同短期噪音拆开的长期复盘闭环。
+承接[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)的双向观察路标与上一篇[《组合共同暴露、共因上限与两层防线》](/zh/notebook/portfolio-two-layer-protection/)的仓位上限规则，本篇为卷六收官：先拆清调仓三叉决策树，再划定**机械再平衡**、**让拐点赢家奔跑**与**硬性退出**的明确边界，并建立把过程质量同短期噪音拆开的长期复盘闭环。
 
 ## 价格漂移、路径升级与证伪：三叉决策树 {#nb-m05-three-way-fork}
 
@@ -199,7 +199,7 @@ This is reference material for the learner's current request. Use the supplied e
 <figure class="flow-figure" id="nb-m05-winners-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">两类大涨重仓股分化与逻辑证伪后的硬性退出纪律</p><div class="ff-switch" role="group" aria-label="切换情景" hidden><button type="button" data-ff-view-choice="run" aria-pressed="true">估值扩张 vs. 拐点赢家奔跑</button><button type="button" data-ff-view-choice="exit" aria-pressed="false">证伪红线：告别回本锚定</button></div></div>
 <div class="rel-svg-wrap business-exchange" data-ff-only="run">
-<svg viewBox="0 0 720 198" role="img" aria-label="两只大涨重仓股处理对照：左侧为纯估值扩张（以 CAT 在 623.94 美元对照 340.20 美元跨周期中枢为例），传统周期路径中枢未同步抬升、条件回报跌破短债基准且主题资金拥挤，应果断触发机械再平衡减仓落袋并转回短债；右侧为基本面路径升级（拐点赢家，例如先进制程预收款、产能利用率与壁垒兑现实质抬高路径中枢），现价相对新中枢仍有厚实净补偿且未破生存底线，不因涨多机械止盈，改为同步上移估值锚并在账目拥挤期配合 NB-M03 阶段性期权保护过渡。" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 198" role="img" aria-label="两只大涨重仓股处理对照：左侧为纯估值扩张（以 CAT 在 623.94 美元对照 340.20 美元跨周期中枢为例），传统周期路径中枢未同步抬升、条件回报跌破短债基准且主题资金拥挤，应果断触发机械再平衡减仓落袋并转回短债；右侧为基本面路径升级（拐点赢家，例如先进制程预收款、产能利用率与壁垒兑现实质抬高路径中枢），现价相对新中枢仍有厚实净补偿且未破生存底线，不因涨多机械止盈，改为同步上移估值锚并在账目拥挤期配合阶段性期权保护过渡。" xmlns="http://www.w3.org/2000/svg">
   <rect x="14" y="18" width="334" height="162" rx="9" fill="#fcf8f3" stroke="#a8743f" stroke-width="1.4"/>
   <text x="181" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">甲股：纯估值扩张（如 CAT $623.94）</text>
   <text x="30" y="72" font-size="11.5" fill="#3c4c44">• 非价格路径中枢仍锚定 ~$340，涨幅由倍数推动</text>
@@ -236,7 +236,7 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>点击切换两类大涨对照与硬性退出红线。让赢家奔跑的前提是基本面中枢同步抬升且未破生存边界；一旦核心路标证伪则零妥协退出。</figcaption>
 </figure>
 
-对照 Caterpillar（CAT）与先进制程等真正经历产能和订单上修的龙头，差异一目了然：当股价上涨只靠主题溢价拉高倍数、把未来两年的条件回报压到短期国债以下时，及时再平衡锁住利润并回补短债干粉，是在兑现纪律；[^cat-10q-26q3]<sup>，</sup>[^fred-dtb3] 相反，若持续攀升的客户预收款与产能利用率让企业内在价值中枢逐季上移（如 TSMC（TSM）长协与高毛利兑现阶段），守住赢家仓位并在行业账目出现过热拥挤时改用 `NB-M03` 的警示期看跌价差或领口保护，才能真正吃到复利的长尾。[^tsm-q3]
+对照 Caterpillar（CAT）与先进制程等真正经历产能和订单上修的龙头，差异一目了然：当股价上涨只靠主题溢价拉高倍数、把未来两年的条件回报压到短期国债以下时，及时再平衡锁住利润并回补短债干粉，是在兑现纪律；[^cat-10q-26q3]<sup>，</sup>[^fred-dtb3] 相反，若持续攀升的客户预收款与产能利用率让企业内在价值中枢逐季上移（如 TSMC（TSM）长协与高毛利兑现阶段），守住赢家仓位并在行业账目出现过热拥挤时改用[《组合共同暴露、共因上限与两层防线》](/zh/notebook/portfolio-two-layer-protection/)的警示期看跌价差或领口保护，才能真正吃到复利的长尾。[^tsm-q3]
 
 另一端的**硬性退出纪律**同样不容讨价还价。呼应[《亏损、波动与持有能力》](/zh/notebook/loss-volatility-holding-capacity/)对回本锚定的剖析，以及 Stanley Druckenmiller 反复强调的“看错逻辑立刻认赔离场”原则，[^druck-wizards]<sup>，</sup>[^druck-losttree] 一旦财报证实核心盈利前提崩塌（如 Amazon（AMZN）核心云利润率长期跌穿预设底线），或高杠杆标的在扣 CapEx 庞氏状态下撞上融资窗口关闭（如 CoreWeave（CRWV）被迫低价增发），唯一正确的动作是直接减仓清仓，绝不靠买看跌期权替失效逻辑续命。[^amzn-10q-26q3]<sup>，</sup>[^crwv-10q-26q2]
 
@@ -275,7 +275,7 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>每隔一至三年再把事前日志里的经营预期同实际兑现的财报结果对账，才能持续打磨真正站得住脚的组合能力。</figcaption>
 </figure>
 
-到了这一步，从资金期限、单家企业生意与财报、多路径估值到真实账户的组合筛选、两层防线与再平衡，整套基本面投资骨架已经全部合拢。可真正要把这套方法落到几十家上下游企业、每季度上百份 SEC 申报与电话会原件的持续跟踪上，纯靠人工翻表很快会撞上带宽天花板。进入最后第五幕的第一篇[《Agent 协作分工：机制判断与事实核对》](/zh/notebook/agent-collaboration-judgment-verification/)，我们来看怎样把广谱原件检索与算术验算安全地交给 Agent 与确定性程序，而把商业机制判断牢牢留在研究者手里。
+到了这一步，从资金期限、单家企业生意与财报、多路径估值到真实账户的组合筛选、两层防线与再平衡，整套基本面投资骨架已经全部合拢。可真正要把这套方法落到几十家上下游企业、每季度上百份 SEC 申报与电话会原件的持续跟踪上，纯靠人工翻表很快会撞上带宽天花板。进入最后卷七的第一篇[《Agent 协作分工：机制判断与事实核对》](/zh/notebook/agent-collaboration-judgment-verification/)，我们来看怎样把广谱原件检索与算术验算安全地交给 Agent 与确定性程序，而把商业机制判断牢牢留在研究者手里。
 
 [^vanguard-rebal]: Vanguard Research，[Rational Rebalancing: An Analytical Approach to Multiasset Portfolio Rebalancing Decisions and Insights](https://corporate.vanguard.com/content/dam/corp/research/pdf/rational_rebalancing_analytical_approach_to_multiasset_portfolio_rebalancing.pdf)，2026-12-02 查阅，关于再平衡风险控制目标、频率与阈值及交易税费成本权衡的实证研究。
 [^sec-alloc]: U.S. Securities and Exchange Commission（Investor.gov），[Beginners' Guide to Asset Allocation, Diversification, and Rebalancing](https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset-allocation-diversification-rebalancing)，关于利用新增资金、股息与偏离阈值执行组合再平衡的官方指引。

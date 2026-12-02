@@ -9,7 +9,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线第五幕核心篇 NB-I02《跨公司三表印证与产业链对账》，承接 NB-D05、NB-D06、NB-A05 与 NB-M03，讲解如何把单家企业三表分析升级为跨公司产业链全景对账。全篇分四部分：一、跨公司四层对账结构（#nb-i02-four-statements）：按利润传导层、资产负债存量层、现金流与筹资层、跨表勾稽对账层组织几十家上下游企业的一手披露，只记录客观读数与传导时滞，不混入主观目标价。二、三道数据防错纪律（#nb-i02-data-discipline）：区分流量、存量与价格属性（如 NVDA 1,085 亿美元与 AVGO 约 430 亿美元长期表外担保归属存量或有义务），未单列科目严格标记“未披露”而不静默补零，严守原始文件公开披露日防止事后视角穿越。三、三项行业读数校准（#nb-i02-reading-layer）：区分领先、同步与滞后指标的早期背离（如民航客运周转量对航空制造产出、新签合同对完工收入），切开会计重分类与新股基数断点，以及用美元总规模加权替代简单等权平均（6 家买方 7,115.8 亿美元 +94.56% 对 2 家卖方 3,920.7 亿美元 +74.14%，消除等权平均 +44.57 个百分点的虚假警报）。四、AI 资本开支三环对账全景案例（#nb-i02-ai-capex-study）：贯通宏观债市挤出（5 家买方占全美非金融净发债 61.8%）、买方现金缺口与 1.34 万亿美元未起租租赁棘轮，以及卖方预收款与约 1,515 亿美元表外担保回流，衔接组合两层防线预警。
+本篇为主线卷七核心篇 NB-I02《跨公司三表印证与产业链对账》，承接 NB-D05、NB-D06、NB-A05 与 NB-M03，讲解如何把单家企业三表分析升级为跨公司产业链全景对账。全篇分四部分：一、跨公司四层对账结构（#nb-i02-four-statements）：按利润传导层、资产负债存量层、现金流与筹资层、跨表勾稽对账层组织几十家上下游企业的一手披露，只记录客观读数与传导时滞，不混入主观目标价。二、三道数据防错纪律（#nb-i02-data-discipline）：区分流量、存量与价格属性（如 NVDA 1,085 亿美元与 AVGO 约 430 亿美元长期表外担保归属存量或有义务），未单列科目严格标记“未披露”而不静默补零，严守原始文件公开披露日防止事后视角穿越。三、三项行业读数校准（#nb-i02-reading-layer）：区分领先、同步与滞后指标的早期背离（如民航客运周转量对航空制造产出、新签合同对完工收入），切开会计重分类与新股基数断点，以及用美元总规模加权替代简单等权平均（6 家买方 7,115.8 亿美元 +94.56% 对 2 家卖方 3,920.7 亿美元 +74.14%，消除等权平均 +44.57 个百分点的虚假警报）。四、AI 资本开支三环对账全景案例（#nb-i02-ai-capex-study）：贯通宏观债市挤出（5 家买方占全美非金融净发债 61.8%）、买方现金缺口与 1.34 万亿美元未起租租赁棘轮，以及卖方预收款与约 1,515 亿美元表外担保回流，衔接组合两层防线预警。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -113,8 +113,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-i02-fig-arch">
 <div class="ff-head"><p class="ff-title">跨公司四层对账结构：从单家三表披露到产业链勾稽</p><span class="ff-sub">只汇总客观披露与结构传导方向，与个股主观估值权重严格隔离</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="跨公司四层对账结构流向：左侧统一会计科目口径词典与上下游实体清单（买方、卖方、竞争对手与宏观信用序列）汇入中间四个报表层面，即一、利润传导层（景气驱动、单价毛利与领先滞后角色），二、资产负债存量层（积压订单、未起租租约、表外担保与债务到期墙），三、现金流与筹资层（经营与自由现金流、客户预收流向与 Minsky 融资姿态），四、跨表勾稽对账层（买卖双方收支核对、应计利润与现金流剪刀差）。右侧输出客观状态面板，供个股深度研究与组合防线独立调用。">
-<svg viewBox="0 0 720 218" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 218" role="img" aria-label="跨公司四层对账结构流向：左侧统一会计科目口径词典与上下游实体清单（买方、卖方、竞争对手与宏观信用序列）汇入中间四个报表层面，即一、利润传导层（景气驱动、单价毛利与领先滞后角色），二、资产负债存量层（积压订单、未起租租约、表外担保与债务到期墙），三、现金流与筹资层（经营与自由现金流、客户预收流向与 Minsky 融资姿态），四、跨表勾稽对账层（买卖双方收支核对、应计利润与现金流剪刀差）。右侧输出客观状态面板，供个股深度研究与组合防线独立调用。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="i02-f1-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
   </defs>
@@ -159,8 +159,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-i02-fig-discipline">
 <div class="ff-head"><p class="ff-title">跨公司对账的三道底层数据纪律</p><span class="ff-sub">先对齐量纲属性、缺失标记与可知时点，再解读跨表差额</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="三道数据防错纪律对照：一、存量与流量混算陷阱（如把十余年表外担保总额当成单年费用）通过显式区分流量、存量与价格属性解决；二、未披露科目填零陷阱（扭曲行业加总与恒等式）通过严格保留未披露未知状态解决；三、事后视角穿越陷阱（拿后来才披露的客户或担保关系评估历史时点）通过严守原始文件发布日解决。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 185" role="img" aria-label="三道数据防错纪律对照：一、存量与流量混算陷阱（如把十余年表外担保总额当成单年费用）通过显式区分流量、存量与价格属性解决；二、未披露科目填零陷阱（扭曲行业加总与恒等式）通过严格保留未披露未知状态解决；三、事后视角穿越陷阱（拿后来才披露的客户或担保关系评估历史时点）通过严守原始文件发布日解决。" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="16" width="214" height="152" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
   <text x="123" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">① 防存量与流量混算</text>
   <text x="123" y="68" text-anchor="middle" font-size="11.5" fill="#3c4c44">误把多年担保上限比单年利润</text>
@@ -197,8 +197,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-i02-fig-reading" data-ff-views>
 <div class="ff-head"><p class="ff-title">跨公司周期校准：领先滞后背离识别与美元规模加权对账</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="monsoon" aria-pressed="true">领先与滞后早期背离</button><button type="button" data-ff-view-choice="weighted" aria-pressed="false">美元金额加权对账</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="monsoon" aria-label="行业指标领先与滞后分层：同一条产业链指标按领先、同步与滞后区分，当领先端走弱而滞后端因在手积压仍处高位时提示早期背离。代表性场景包括航空出行链条中美国客运周转量（领先）与航空制造产出（滞后）的方向分化，以及防务链条中新签装备订单（领先）与实际国防拨付支出（滞后）的时差。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="monsoon">
+<svg viewBox="0 0 720 185" role="img" aria-label="行业指标领先与滞后分层：同一条产业链指标按领先、同步与滞后区分，当领先端走弱而滞后端因在手积压仍处高位时提示早期背离。代表性场景包括航空出行链条中美国客运周转量（领先）与航空制造产出（滞后）的方向分化，以及防务链条中新签装备订单（领先）与实际国防拨付支出（滞后）的时差。" xmlns="http://www.w3.org/2000/svg">
   <rect x="18" y="22" width="212" height="140" rx="10" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.3"/>
   <text x="124" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">行业指标时序分层</text>
   <text x="36" y="76" font-size="12" fill="#23695a">• 领先信号（新签订单／预付款）</text>
@@ -217,8 +217,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="597" y="130" text-anchor="middle" font-size="12" fill="#5e6d65">滞后：财政拨付与完工营收</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="weighted" hidden aria-label="AI 基础设施买卖双方增速对账：按简单等权算术平均计算，6 家买方资本开支平均增速 +110.60%、2 家芯片卖方收入增速 +66.03%，差值 +44.57 个百分点误报严重撕裂；改按美元总规模加权计算，买方合计 7,115.81 亿美元增速 +94.56%、卖方合计 3,920.73 亿美元增速 +74.14%，差值收敛至 +20.41 个百分点。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="weighted" hidden>
+<svg viewBox="0 0 720 185" role="img" aria-label="AI 基础设施买卖双方增速对账：按简单等权算术平均计算，6 家买方资本开支平均增速 +110.60%、2 家芯片卖方收入增速 +66.03%，差值 +44.57 个百分点误报严重撕裂；改按美元总规模加权计算，买方合计 7,115.81 亿美元增速 +94.56%、卖方合计 3,920.73 亿美元增速 +74.14%，差值收敛至 +20.41 个百分点。" xmlns="http://www.w3.org/2000/svg">
   <rect x="18" y="24" width="326" height="138" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
   <text x="181" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">失真口径：简单等权算术平均</text>
   <text x="181" y="84" text-anchor="middle" font-size="12.5" fill="#22392f">6 家买方 +110.60% vs 2 家卖方 +66.03%</text>
@@ -244,8 +244,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-i02-fig-study">
 <div class="ff-head"><p class="ff-title">AI 基础设施资金链全景对账：宏观信用、买方缺口与卖方担保</p><span class="ff-sub">三环并置可见：公开债市整体仍宽，但高杠杆买方缺口已借预收与担保传回上游</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="AI 基础设施资金链三环对账图（2026 Q3 财报截面）：第一环宏观信用与发债底座显示 Moody's Baa 利差 1.538% 与美联储超额债券溢价 EBP −0.39% 仍处宽松位，但五家买方已吸纳全美非金融企业净发债（Fed Z.1）的 61.8%，且 CRWV 2032 债券收益率达约 15.0%；第二环买方现金与表外承诺显示四巨头资本开支与经营现金流增速差达 +60.5 个百分点，六家买方未起租租赁合计 1.34 万亿美元，AMZN、ORCL、CRWV 三家扣 CapEx 后呈 Minsky 庞氏姿态，GOOGL 去重后表外兜底达 985 亿美元；第三环卖方预收与信用回流显示 CAT、ASML、TSM 预收款领先收入 1 至 4 季，同时 NVDA（1,085 亿美元）与 AVGO（约 430 亿美元）合计背负约 1,515 亿美元表外租赁与残值担保，DELL 厂商融资半年拖累经营现金流 64.04 亿美元。">
-<svg viewBox="0 0 720 218" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 218" role="img" aria-label="AI 基础设施资金链三环对账图（2026 Q3 财报截面）：第一环宏观信用与发债底座显示 Moody's Baa 利差 1.538% 与美联储超额债券溢价 EBP −0.39% 仍处宽松位，但五家买方已吸纳全美非金融企业净发债（Fed Z.1）的 61.8%，且 CRWV 2032 债券收益率达约 15.0%；第二环买方现金与表外承诺显示四巨头资本开支与经营现金流增速差达 +60.5 个百分点，六家买方未起租租赁合计 1.34 万亿美元，AMZN、ORCL、CRWV 三家扣 CapEx 后呈 Minsky 庞氏姿态，GOOGL 去重后表外兜底达 985 亿美元；第三环卖方预收与信用回流显示 CAT、ASML、TSM 预收款领先收入 1 至 4 季，同时 NVDA（1,085 亿美元）与 AVGO（约 430 亿美元）合计背负约 1,515 亿美元表外租赁与残值担保，DELL 厂商融资半年拖累经营现金流 64.04 亿美元。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="i02-f4-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
     <marker id="i02-f4-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker>

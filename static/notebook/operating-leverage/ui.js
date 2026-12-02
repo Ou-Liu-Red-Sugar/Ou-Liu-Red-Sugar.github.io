@@ -99,6 +99,9 @@
     var slVol = root.querySelector("[data-d03-sl='vol']");
     var slPrice = root.querySelector("[data-d03-sl='price']");
     var slCost = root.querySelector("[data-d03-sl='cost']");
+    if (slVol) slVol.disabled = false;
+    if (slPrice) slPrice.disabled = false;
+    if (slCost) slCost.disabled = false;
 
     function setEl(key, text) {
       var el = root.querySelector("[data-d03-out='" + key + "']");

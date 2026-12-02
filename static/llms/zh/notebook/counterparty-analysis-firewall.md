@@ -80,7 +80,7 @@ Amazon（AMZN）与 CAT 的实证复核直观体现了原件把关的作用：[^
 
 **事前留档配合到期基本面复核，把每一次研究偏差转化为下一轮跨公司研究的防错经验。**
 
-等到 1–3 年观察期满，检验研究质量的标尺并非到期当天的股价，而是把实际兑现的收入、利润率、资本开支与净股数代回原估值框架，重算“按真实经营结果看当初到底值多少”。显著偏差可归入没问到关键问题、没查全材料、漏想了传导链或算错财报口径四类，具体排雷与复盘方法在第五幕[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)展开。
+等到 1–3 年观察期满，检验研究质量看的是真实经营结果，不看到期当天的股价：把实际兑现的收入、利润率、资本开支与净股数代回原估值框架，重算“按真实经营结果看当初到底值多少”（详细口径排雷与事后复核流程留到卷七[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)展开）。单家公司的多路径估值、融资底线与对手盘复核走到这里已经闭合，接下来进入卷六[《从账户目标与研究到资本取舍》](https://ou-liu-red-sugar.github.io/zh/notebook/account-goals-capital-hurdles/)，把通过检验的候选放回真实账户的税费、保护成本与替代基准里做取舍。
 
 [^amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），三级 AI 实验室投资、AWS 积压、未起租租约、FTC 广告诉讼与未归属 RSU 明细。
 [^cat-10q-26q3]: Caterpillar Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交（截至 2026-09-30），确定积压、合同负债、Rail 分部内部重分类与 ASR 回购执行。

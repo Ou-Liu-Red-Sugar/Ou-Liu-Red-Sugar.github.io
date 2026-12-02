@@ -200,7 +200,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261202a">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 需求加速扩张时，产业链的资金账目往往先于利润表露出裂口。截至 2026 年三季报，Microsoft（MSFT）、Meta Platforms（META）、Alphabet（GOOGL）与 Amazon（AMZN）过去十二个月（TTM）资本开支升至 6,153.6 亿美元（同比 +86.61%），经营现金流（OCF）仅增 26.10%，增速剪刀差达 60.51 个百分点；纳入 Oracle（ORCL）与 CoreWeave（CRWV）后，六家买方 TTM 资本开支达 7,115.8 亿美元，相对 7,306.7 亿美元 OCF，自由现金流缓冲已压薄至 +190.9 亿美元。
@@ -209,7 +209,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## 短周期服务器弹性与 1.34 万亿表外租赁棘轮 {#nb-d06-capex-vs-ratchet}
 
-从表内折旧结构看，云厂商的资本开支似乎保有随时收手的调节阀。自建资产里，折旧期仅 4 至 6 年的服务器与网络硬件占到 47%–65%（AMZN 2025 年毛 PP&E 新增中服务器占 46.9%，GOOGL 资本开支中约 65% 为服务器与网络、35% 为数据中心基建）[^amzn-10q][^googl-10q]。一旦终端商业化放缓，买方削减服务器订单理论上只需 1 至 2 个季度就能起效。
+从表内折旧结构看，云厂商的资本开支似乎保有随时收手的调节阀。自建资产里，折旧期仅 4 至 6 年的服务器与网络硬件占到 47%–65%（AMZN 2025 年毛 PP&E 新增中服务器占 46.9%，GOOGL 资本开支中约 65% 为服务器与网络、35% 为数据中心基建）[^amzn-10q]<sup>，</sup>[^googl-10q]。一旦终端商业化放缓，买方削减服务器订单理论上只需 1 至 2 个季度就能起效。
 
 封死下行退路的，是附注里的**未起租长期租赁承诺**（Uncommenced Leases）与不可撤销采购合约。六家核心买方累计背负 13,392.5 亿美元（约 1.34 万亿美元）表外未起租租赁，外加 AMZN 267.8 亿美元未付 PP&E 增量及 1,596.4 亿美元采购承诺、META 2027 年 1,214.1 亿美元承诺[^meta-10q]。合约自 2027 年起租后即转为表内租赁负债，形成只进不退的固定成本棘轮。
 
@@ -223,8 +223,8 @@ This is reference material for the learner's current request. Use the supplied e
 <span class="fb-name">GOOGL<small>另 219 亿美元承诺</small></span><span class="fb-bar"><i style="--w:35.8%;--c:#6b9f8c"></i></span><span class="fb-val">1,305.0 亿</span>
 <span class="fb-name">CRWV<small>TTM CapEx 1.73×</small></span><span class="fb-bar"><i style="--w:9.7%;--c:#b5483a"></i></span><span class="fb-val">355.0 亿</span>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="capex-mix" hidden aria-label="资本开支可调性与固定成本棘轮结构图：表内自建 CapEx 中 47%–65% 为短周期服务器与网络设备，停扩时可在 1–2 季内迅速调降，35%–53% 为数据中心与配电工程；表外则有 13,392.5 亿美元未起租租赁在 2027–2031 年陆续交房起租，形成无法单边撤销的固定成本棘轮。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="capex-mix" hidden>
+<svg viewBox="0 0 720 185" role="img" aria-label="资本开支可调性与固定成本棘轮结构图：表内自建 CapEx 中 47%–65% 为短周期服务器与网络设备，停扩时可在 1–2 季内迅速调降，35%–53% 为数据中心与配电工程；表外则有 13,392.5 亿美元未起租租赁在 2027–2031 年陆续交房起租，形成无法单边撤销的固定成本棘轮。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d06-mix-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker><marker id="d06-mix-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
   <rect x="18" y="26" width="214" height="60" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
   <text x="125" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">短周期 IT 服务器（47%–65%）</text>
@@ -267,7 +267,7 @@ This is reference material for the learner's current request. Use the supplied e
 <span class="fb-name">AMZN<small>剔 2,988 亿美元资产</small></span><span class="fb-bar"><i style="--w:15.3%;--c:#a8743f"></i></span><span class="fb-val">9.2 个月</span>
 <span class="fb-name">GOOGL<small>剔 904 亿美元权益</small></span><span class="fb-bar"><i style="--w:67.8%;--c:#6b9f8c"></i></span><span class="fb-val">40.7 个月</span>
 <span class="fb-name">META<small>严防 FL 重复扣减</small></span><span class="fb-bar"><i style="--w:100%"></i></span><span class="fb-val">59.5–60.7 月</span>
-<span class="fb-name">MSFT<small>扣 43.9 亿美元短债</small></span><span class="fb-bar"><i style="--w:100%"></i></span><span class="fb-val">+440.4 亿/年</span>
+<span class="fb-name">MSFT<small>扣 43.9 亿美元短债</small></span><span class="fb-bar"><span class="fb-badge">内生盈余 · 无耗尽期</span></span><span class="fb-val">+440.4 亿/年</span>
 </div>
 <div class="ff-bars business-exchange" data-ff-only="defender" hidden aria-label="防守方口径（计入季后股权/可转债融资、TTM 平滑与未提授信）下跑道：CRWV 5.0–5.1 个月（Q2×4 含 41.37 亿美元 2033 净可转债）或 8.5 个月（TTM）加逾 100 亿美元未提授信；ORCL 12.7 个月（TTM）或 16.0 个月（含押金）；AMZN 28.2 个月（TTM）；GOOGL 61.7–63.0 个月（含权益）；META 82.0–84.2 个月（加 125.0 亿美元优先股）或 86.5–106.2 个月（加 249.2 亿美元远期股权）；MSFT 内生自足（TTM +294.6 亿美元/年）。">
 <span class="fb-name">CRWV<small>含 41.4 亿美元可转债</small></span><span class="fb-bar"><i style="--w:5.0%;--c:#b5483a"></i></span><span class="fb-val">5.1–8.5 月</span>
@@ -275,7 +275,7 @@ This is reference material for the learner's current request. Use the supplied e
 <span class="fb-name">AMZN<small>TTM 现金流平滑</small></span><span class="fb-bar"><i style="--w:26.6%;--c:#a8743f"></i></span><span class="fb-val">28.2 个月</span>
 <span class="fb-name">GOOGL<small>含 904 亿美元权益</small></span><span class="fb-bar"><i style="--w:59.3%;--c:#6b9f8c"></i></span><span class="fb-val">61.7–63.0 月</span>
 <span class="fb-name">META<small>含 125 亿美元优先股</small></span><span class="fb-bar"><i style="--w:100%"></i></span><span class="fb-val">82.0–106.2 月</span>
-<span class="fb-name">MSFT<small>TTM 自由现金流盈余</small></span><span class="fb-bar"><i style="--w:100%"></i></span><span class="fb-val">+294.6 亿/年</span>
+<span class="fb-name">MSFT<small>TTM 自由现金流盈余</small></span><span class="fb-bar"><span class="fb-badge">内生盈余 · 无耗尽期</span></span><span class="fb-val">+294.6 亿/年</span>
 </div>
 <figcaption>口径说明：严苛冻结口径把账面现金除以“年化烧钱速率”（现金与债务金额单位：亿美元）；MSFT 自由现金流为正，不存在跑道耗尽时间。切换按钮可比较季后融资（CRWV 8-K、META 8-K）带来的缓冲差。</figcaption>
 </figure>
@@ -319,8 +319,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d06-falsification-fig">
 <div class="ff-head"><p class="ff-title">周期测量除噪与双向可证伪红绿灯</p><span class="ff-sub">先清理聚合权重与报告频率口径坑，再以信用利差与预收流向设定退出边界</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="周期测量除噪与双向证伪图：左侧口径除噪显示等权算术平均报出 +44.57 pp 假警报，美元加权收敛为 +20.41 pp（覆盖率 55.1%），CRWV 集中度须用 10-Q 36% 替代 10-K 67.0%、12M 债务按 75.13 亿取代 XBRL 61.8 亿；右侧双向证伪显示紧缩兑现（BAA10Y >= 2.134% 或 HY-IG >= 3.50 pp 且 CAT/ASML/TSM 预收转负）对比宽松消化（资本开支与 OCF 增速差回落至 25 个百分点以内且高杠杆租户利差收窄）。">
-<svg viewBox="0 0 720 180" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 180" role="img" aria-label="周期测量除噪与双向证伪图：左侧口径除噪显示等权算术平均报出 +44.57 pp 假警报，美元加权收敛为 +20.41 pp（覆盖率 55.1%），CRWV 集中度须用 10-Q 36% 替代 10-K 67.0%、12M 债务按 75.13 亿取代 XBRL 61.8 亿；右侧双向证伪显示紧缩兑现（BAA10Y >= 2.134% 或 HY-IG >= 3.50 pp 且 CAT/ASML/TSM 预收转负）对比宽松消化（资本开支与 OCF 增速差回落至 25 个百分点以内且高杠杆租户利差收窄）。" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="18" width="330" height="144" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="181" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">口径除噪：防止拐点前假警报</text>
   <text x="32" y="72" font-size="11.5" fill="#3c4c44">• 聚合权重：等权平均 +44.57 pp（假警报）</text>
@@ -339,6 +339,8 @@ This is reference material for the learner's current request. Use the supplied e
 </figure>
 
 <span data-text-versions id="nb-d06-text-reconcile">收束周期判断时，还要预先设定使多空假设失效的双向可证伪边界。当信用利差明显走阔（`BAA10Y` 升至 2.134% 以上，或高收益与投资级利差走阔至 3.50 个百分点以上）且 CAT、ASML、TSM 单季预收款环比转为净流出时，意味着紧缩波正穿过 L4/L5 兑现；反之，若买方经营现金流加速追赶、把资本开支与 OCF 的同比增速剪刀差压回 25 个百分点以内，同时高杠杆算力租户的信用利差显著收窄，则表明内生现金回收重新跟上了扩产步伐<span data-text-detail>（对账基础数值参考：4 家云厂商基期资本开支合计 6,153.6 亿美元，加上 ORCL 756.6 亿美元与 CRWV 205.7 亿美元后六家买方合计 7,115.8 亿美元；对比 NVDA 与 AVGO 合计 3,920.7 亿美元，买卖双方体量覆盖率为 0.551）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+
+产业周期放大了产能投放与需求波动的错位，但有些变化会直接改写整条产业链的成本曲线与产品形态。接下来在[《技术创新与商业化》](/zh/notebook/tech-innovation-commercialization/)检验一项新技术怎样跨过单位经济、良率爬坡与配套瓶颈，才算真正转化为股东自由现金流。
 
 [^fred-z1]: Board of Governors of the Federal Reserve System / FRED，[BOGZ1FU104122005Q：美国非金融企业公司债净发行](https://fred.stlouisfed.org/series/BOGZ1FU104122005Q)，截至 2026-06-30 基数 3,654.56 亿美元；五家跟踪买方净发债合计 2,259.77 亿美元（占比 61.8%）。
 [^amzn-10q]: Amazon.com, Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交，未起租租赁 1,649.2 亿美元、设备采购承诺 1,596.4 亿美元及 TTM 未付 PP&E 变动 +267.8 亿美元（服务器占比取自 FY2025 Form 10-K）。

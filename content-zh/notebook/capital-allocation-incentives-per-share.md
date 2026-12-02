@@ -79,8 +79,8 @@
 
 <figure class="flow-figure e07-roic-bridge" id="nb-e07-roic-fig">
 <div class="ff-head"><p class="ff-title">跨表勾稽：从投入资本与 NOPAT 算到 ROIC，再叠出账面 ROE</p><span class="ff-sub">ROIC 剥离资本结构看生意底色 · ROE 叠加借债与回购杠杆</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="三步勾稽路径：分子税后营业利润 NOPAT 除以分母平均投入资本（经营侧与融资侧等价）得到 ROIC（ROIC 高于 WACC 创造价值）；再叠加借债杠杆与回购压薄权益，得到账面 ROE。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 185" role="img" aria-label="三步勾稽路径：分子税后营业利润 NOPAT 除以分母平均投入资本（经营侧与融资侧等价）得到 ROIC（ROIC 高于 WACC 创造价值）；再叠加借债杠杆与回购压薄权益，得到账面 ROE。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="e07-r-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
     <marker id="e07-r-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
@@ -112,8 +112,8 @@
 
 <figure class="flow-figure e07-reversal" id="nb-e07-reversal-fig">
 <div class="ff-head"><p class="ff-title">含商誉 ROIC 与账面 ROE 的排名反转（四家公司 10-K 实证）</p><span class="ff-sub">绿条为含商誉 ROIC（剥离杠杆）· 琥珀条为账面 ROE（含杠杆与回购）</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="四家公司含商誉 ROIC 到账面 ROE 排名反转：MSFT ROIC 35.2% 居首而 ROE 34.0%；KO ROIC 18.5% 靠 3.6 倍杠杆放大至 ROE 46.0%；HD ROIC 24.7% 靠回购压薄权益飙至 ROE 145.5%；MCD ROIC 27.1% 因负权益令 ROE 失效。">
-<svg viewBox="0 0 720 215" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 215" role="img" aria-label="四家公司含商誉 ROIC 到账面 ROE 排名反转：MSFT ROIC 35.2% 居首而 ROE 34.0%；KO ROIC 18.5% 靠 3.6 倍杠杆放大至 ROE 46.0%；HD ROIC 24.7% 靠回购压薄权益飙至 ROE 145.5%；MCD ROIC 27.1% 因负权益令 ROE 失效。" xmlns="http://www.w3.org/2000/svg">
   <text x="20" y="28" font-size="12.5" font-weight="700" fill="#5e6d65">公司</text>
   <text x="128" y="28" font-size="12.5" font-weight="700" fill="#23695a">含商誉 ROIC</text>
   <text x="364" y="28" font-size="12.5" font-weight="700" fill="#8f6033">账面 ROE</text>
@@ -196,8 +196,8 @@
 
 <figure class="flow-figure e07-alloc-tree" id="nb-e07-alloc-tree-fig">
 <div class="ff-head"><p class="ff-title">1 美元留存自由现金流的五条出路：增厚还是毁灭每股价值</p><span class="ff-sub">统一标尺：风险调整后的每股长期内在价值变化</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="留存自由现金流的五条出路增厚与毁灭条件对照：一、内生再投资：ROIIC 高于 WACC 加速复利，低于则越扩越亏；二、外部并购：全价含商誉回报超 WACC 增厚，高溢价并购拉低 ROIC；三、偿还债务：高息或近债墙优先止血，过度去杠杆浪费效率；四、股票回购：折价低于内在价值增厚，高估追买或仅抵 SBC 则转移价值；五、现金分红：跑道耗尽还钱避囤积，错失高 ROIIC 扩张则伤复利。">
-<svg viewBox="0 0 720 225" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 225" role="img" aria-label="留存自由现金流的五条出路增厚与毁灭条件对照：一、内生再投资：ROIIC 高于 WACC 加速复利，低于则越扩越亏；二、外部并购：全价含商誉回报超 WACC 增厚，高溢价并购拉低 ROIC；三、偿还债务：高息或近债墙优先止血，过度去杠杆浪费效率；四、股票回购：折价低于内在价值增厚，高估追买或仅抵 SBC 则转移价值；五、现金分红：跑道耗尽还钱避囤积，错失高 ROIIC 扩张则伤复利。" xmlns="http://www.w3.org/2000/svg">
   <text x="20" y="26" font-size="12.5" font-weight="700" fill="#5e6d65">资金出路</text>
   <text x="176" y="26" font-size="12.5" font-weight="700" fill="#23695a">增厚每股价值</text>
   <text x="454" y="26" font-size="12.5" font-weight="700" fill="#b5483a">毁灭每股价值</text>
@@ -245,15 +245,15 @@
 <div class="e07-sliders">
 <div class="e07-sbox">
 <div class="e07-shead"><label for="e07-sl-lev">财务杠杆（债务/权益）</label><output for="e07-sl-lev" data-e07-out="lev">0.2×</output></div>
-<input id="e07-sl-lev" type="range" min="0" max="4" step="0.2" value="0.2" data-e07-input="lev" aria-valuetext="0.2 倍（债务 / 权益）">
+<input id="e07-sl-lev" type="range" min="0" max="4" step="0.2" value="0.2" data-e07-input="lev" aria-valuetext="0.2 倍（债务 / 权益）" disabled>
 </div>
 <div class="e07-sbox">
 <div class="e07-shead"><label for="e07-sl-reinv">利润再投资率</label><output for="e07-sl-reinv" data-e07-out="reinv">70%</output></div>
-<input id="e07-sl-reinv" type="range" min="0" max="90" step="5" value="70" data-e07-input="reinv" aria-valuetext="70%">
+<input id="e07-sl-reinv" type="range" min="0" max="90" step="5" value="70" data-e07-input="reinv" aria-valuetext="70%" disabled>
 </div>
 <div class="e07-sbox">
 <div class="e07-shead"><label for="e07-sl-roiic">增量回报率 ROIIC</label><output for="e07-sl-roiic" data-e07-out="roiic">28%</output></div>
-<input id="e07-sl-roiic" type="range" min="4" max="35" step="1" value="28" data-e07-input="roiic" aria-valuetext="28%">
+<input id="e07-sl-roiic" type="range" min="4" max="35" step="1" value="28" data-e07-input="roiic" aria-valuetext="28%" disabled>
 </div>
 </div>
 </div>
@@ -297,9 +297,9 @@
 <figcaption>杠杆恒等式：ROE ＝ ROIC ＋（债务 ÷ 权益）×（ROIC − 税后债务利率）。把预设切到“③ 借债拉高 ROE 但 ROIC 平庸型”后，试着拖动“财务杠杆”与“利润再投资率”，可以直观看到加杠杆只抬高 ROE、不增加一分经营现金流，而把低回报再投资率降到 0% 反而止住价值毁灭。</figcaption>
 </figure>
 
-到这里，从三表勾稽、营运资本、盈利质量到回报指标与资本配置已全盘合拢。如何把这份历史体检转成未来路径判断与赔率取舍，接下来在[《事实、判断与“价格不进权重”》](/zh/notebook/facts-judgments-price-firewall/)和[《业务路径、估值与投资判断》](/zh/notebook/#topic-F)继续展开。
+到这里，从三表勾稽、营运资本、盈利质量到回报指标与资本配置已全盘合拢。如何把这份历史体检转成未来路径判断与赔率取舍，接下来进入卷五，先从[《事实、判断与“价格不进权重”》](/zh/notebook/facts-judgments-price-firewall/)立住证据与报价的防火墙，再沿[《业务路径、关键驱动与余量》](/zh/notebook/business-paths-drivers-remainder/)展开未来经营推演。
 
-<script src="/notebook/capital-allocation/ui.js?v=20261127b" defer></script>
+<script src="/notebook/capital-allocation/ui.js?v=20261202a" defer></script>
 
 [^mauboussin-roic]: Michael J. Mauboussin & Dan Callahan，[Return on Invested Capital: How to Calculate ROIC and Handle Common Issues](https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_returnoninvestedcapital.pdf)，Morgan Stanley Counterpoint Global Insights，2022-10-06。
 [^mauboussin-capalloc]: Michael J. Mauboussin & Dan Callahan，[Capital Allocation: Results, Analysis, and Assessment](https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_capitalallocation.pdf)，Morgan Stanley Counterpoint Global Insights，2025-11-05。

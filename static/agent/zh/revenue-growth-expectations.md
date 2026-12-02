@@ -620,8 +620,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d02-consumer-bridge" data-ff-views>
 <div class="ff-head"><p class="ff-title">消费品与零售：渠道量价、发货时点与老店拆解（2025）</p><div class="ff-switch" role="group" aria-label="切换消费案例" hidden><button type="button" data-ff-view-choice="nke" aria-pressed="true">NKE 渠道降速</button><button type="button" data-ff-view-choice="ko" aria-pressed="false">KO 发货时点差</button><button type="button" data-ff-view-choice="wmt" aria-pressed="false">WMT 老店与会费</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="nke" aria-label="NKE FY2025 渠道增速分化：批发由 277.6 亿降至 258.8 亿美元（−7%，剔汇率 −6%），直营 NIKE Direct 由 215.2 亿降至 187.8 亿美元（−13%，其中线上 −20%）；鞋类销量降 8%、每双均价再拖累约 3 个百分点。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="nke">
+<svg viewBox="0 0 720 190" role="img" aria-label="NKE FY2025 渠道增速分化：批发由 277.6 亿降至 258.8 亿美元（−7%，剔汇率 −6%），直营 NIKE Direct 由 215.2 亿降至 187.8 亿美元（−13%，其中线上 −20%）；鞋类销量降 8%、每双均价再拖累约 3 个百分点。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="32" font-size="14" font-weight="700" fill="#22392f">NKE FY2025：直营跌幅几乎是批发两倍</text>
   <text x="696" y="32" text-anchor="end" font-size="12.5" fill="#5e6d65">灰色 FY24 · 彩色 FY25</text>
   <text x="24" y="76" font-size="13.5" font-weight="700" fill="#22392f">批发渠道</text>
@@ -635,8 +635,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="24" y="176" font-size="12.5" fill="#8f6033">鞋类口径：销量 −8% · 均价拖累 −3 pct</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="ko" hidden aria-label="KO 2025 Q2 亚太地区两个箱数指标差异：贴近下游动销的标准箱销量 −3%，KO 向装瓶厂发货的浓缩液销量 −5%，两者相差 2 个百分点，主因跨季发货时点错位。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="ko" hidden>
+<svg viewBox="0 0 720 175" role="img" aria-label="KO 2025 Q2 亚太地区两个箱数指标差异：贴近下游动销的标准箱销量 −3%，KO 向装瓶厂发货的浓缩液销量 −5%，两者相差 2 个百分点，主因跨季发货时点错位。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">KO 2025 Q2 亚太：两个“箱数”相差 2 pct</text>
   <line x1="560" y1="54" x2="560" y2="146" stroke="#b7c3b9" stroke-width="1.5"/>
   <text x="560" y="164" text-anchor="middle" font-size="12" fill="#5e6d65">0%</text>
@@ -649,8 +649,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="580" y="106" font-size="12.5" fill="#8f6033">主因跨季发货时点</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="wmt" hidden aria-label="WMT U.S. FY2025 净销售增 4.7%（4,418 亿至 4,624 亿美元），可比老店销售增 4.8%（交易次数与件数拉动）；全集团按 12 个月摊销的纯会员费由 31 亿增至 38 亿美元（+22.6%）。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="wmt" hidden>
+<svg viewBox="0 0 720 175" role="img" aria-label="WMT U.S. FY2025 净销售增 4.7%（4,418 亿至 4,624 亿美元），可比老店销售增 4.8%（交易次数与件数拉动）；全集团按 12 个月摊销的纯会员费由 31 亿增至 38 亿美元（+22.6%）。" xmlns="http://www.w3.org/2000/svg">
   <rect x="20" y="34" width="212" height="108" rx="10" fill="#f7faf8" stroke="#c8dad0" stroke-width="1.3"/>
   <text x="126" y="64" text-anchor="middle" font-size="13" fill="#5e6d65">WMT U.S. 净销售</text>
   <text x="126" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#22392f">+4.7%</text>
@@ -682,8 +682,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d02-software-bridge" data-ff-views>
 <div class="ff-head"><p class="ff-title">软件与云服务：老客留存口径错位（SNOW）与席位／云分化（MSFT）</p><div class="ff-switch" role="group" aria-label="切换软件视图" hidden><button type="button" data-ff-view-choice="snow" aria-pressed="true">SNOW 口径错位</button><button type="button" data-ff-view-choice="msft" aria-pressed="false">MSFT 席位 vs 云</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="snow" aria-label="SNOW Q2 FY2026 两把尺子时间窗与人群错位：单季产品收入同比 +32%（1,090.5 M 美元）覆盖 2025 年 5 至 7 月全体新老客户；净收入留存率 NRR 125%（+25%）比较的是 2023 年 8 月在网老客连续两个 12 个月滚动窗口，不可拿 32% 减 25% 倒推新客贡献。">
-<svg viewBox="0 0 720 195" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="snow">
+<svg viewBox="0 0 720 195" role="img" aria-label="SNOW Q2 FY2026 两把尺子时间窗与人群错位：单季产品收入同比 +32%（1,090.5 M 美元）覆盖 2025 年 5 至 7 月全体新老客户；净收入留存率 NRR 125%（+25%）比较的是 2023 年 8 月在网老客连续两个 12 个月滚动窗口，不可拿 32% 减 25% 倒推新客贡献。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">SNOW Q2 FY26：两把尺子不能相减</text>
   <rect x="24" y="54" width="672" height="50" rx="8" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
   <text x="42" y="84" font-size="13.5" font-weight="700" fill="#23695a">产品收入 +32%</text>
@@ -694,8 +694,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="24" y="186" font-size="12.5" font-weight="700" fill="#b5483a">时间窗、群体与分母全错位，两数不可相减</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="msft" hidden aria-label="MSFT FY2026 与 SNOW 配套指标对照：MSFT M365 商业席位仅增 6%，但靠 E5 与 Copilot 提单价拉动 M365 商业云增 17%，Azure 及其他云受 AI 负载拉动增 41%；同期 SNOW 1 M 美元级大客户增 30% 至 654 家。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="msft" hidden>
+<svg viewBox="0 0 720 190" role="img" aria-label="MSFT FY2026 与 SNOW 配套指标对照：MSFT M365 商业席位仅增 6%，但靠 E5 与 Copilot 提单价拉动 M365 商业云增 17%，Azure 及其他云受 AI 负载拉动增 41%；同期 SNOW 1 M 美元级大客户增 30% 至 654 家。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">MSFT FY2026：席位慢增也能靠提价与云消耗提速</text>
   <text x="24" y="78" font-size="13.5" font-weight="700" fill="#5e6d65">M365 付费席位</text>
   <rect x="176" y="60" width="66" height="24" rx="4" fill="#9fb2a8"/>
@@ -725,8 +725,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d02-platform-bridge" data-ff-views>
 <div class="ff-head"><p class="ff-title">互联网平台与广告：搜索量价乘积与增长质量核验（2025）</p><div class="ff-switch" role="group" aria-label="切换平台视角" hidden><button type="button" data-ff-view-choice="googl" aria-pressed="true">GOOGL 搜索量×价</button><button type="button" data-ff-view-choice="bkng" aria-pressed="false">BKNG 获客核验</button><button type="button" data-ff-view-choice="amzn" aria-pressed="false">AMZN 3P 服务</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="googl" aria-label="GOOGL 2025 搜索点击驱动增长公式：付费点击量 +6% 乘以平均 CPC +7% 约等于 +13.4%，对应 Search & other 收入由 1,980.8 亿增至 2,245.3 亿美元；同期 YouTube 广告 +11.7%，Google Network −1.9%。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="googl">
+<svg viewBox="0 0 720 185" role="img" aria-label="GOOGL 2025 搜索点击驱动增长公式：付费点击量 +6% 乘以平均 CPC +7% 约等于 +13.4%，对应 Search & other 收入由 1,980.8 亿增至 2,245.3 亿美元；同期 YouTube 广告 +11.7%，Google Network −1.9%。" xmlns="http://www.w3.org/2000/svg">
   <rect x="24" y="34" width="180" height="96" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
   <text x="114" y="64" text-anchor="middle" font-size="13" fill="#5e6d65">付费点击量</text>
   <text x="114" y="102" text-anchor="middle" font-size="24" font-weight="700" fill="#23695a">+6%</text>
@@ -741,8 +741,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="24" y="164" font-size="12.5" fill="#5e6d65">YouTube +11.7% · Network −1.9%</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="bkng" hidden aria-label="BKNG 2025 广告买方增长核验：总预订额 +12.4%、收入 +13.4%、营销费用 +12.5%，营销增速未跑赢收入，占收比稳在 30.4%，支撑投放延续性。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="bkng" hidden>
+<svg viewBox="0 0 720 190" role="img" aria-label="BKNG 2025 广告买方增长核验：总预订额 +12.4%、收入 +13.4%、营销费用 +12.5%，营销增速未跑赢收入，占收比稳在 30.4%，支撑投放延续性。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">BKNG 2025：营销增速未跑赢收入，投放站得住脚</text>
   <text x="24" y="78" font-size="13.5" font-weight="700" fill="#22392f">总预订额</text>
   <rect x="136" y="60" width="372" height="24" rx="4" fill="#6b9f8c"/>
@@ -755,8 +755,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="525" y="162" font-size="14" font-weight="700" fill="#8f6033">+12.5%（占收比稳在 30.4%）</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="amzn" hidden aria-label="AMZN 2025 平台变现双引擎：3P 第三方卖家服务由 1,561 亿增至 1,722 亿美元（+10.3%，含成交量与 FBA 履约渗透），站内广告服务单独增 22.1% 至 686 亿美元。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="amzn" hidden>
+<svg viewBox="0 0 720 175" role="img" aria-label="AMZN 2025 平台变现双引擎：3P 第三方卖家服务由 1,561 亿增至 1,722 亿美元（+10.3%，含成交量与 FBA 履约渗透），站内广告服务单独增 22.1% 至 686 亿美元。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">AMZN 2025：履约渗透与广告单独放大平台收入</text>
   <text x="24" y="84" font-size="13.5" font-weight="700" fill="#23695a">3P 卖家服务</text>
   <rect x="150" y="66" width="344" height="26" rx="5" fill="#23695a"/>
@@ -783,8 +783,8 @@ GOOGL 的拆解给出了一个极好的核对示范：付费点击 +6% 乘以平
 
 <figure class="flow-figure" id="nb-d02-semi-bridge" data-ff-views>
 <div class="ff-head"><p class="ff-title">半导体与硬件：结构迁移（ASML）与整柜配套爆发（NVDA）</p><div class="ff-switch" role="group" aria-label="切换半导体视角" hidden><button type="button" data-ff-view-choice="asml" aria-pressed="true">ASML 台数跌、收入涨</button><button type="button" data-ff-view-choice="nvda" aria-pressed="false">NVDA 网络配套翻倍</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="asml" aria-label="ASML 2025 代际结构迁移：全年确认系统总数从 583 台降至 535 台（−8.2%），净系统销售额反从 217.7 亿增至 244.7 亿欧元（+12.4%），原因在于低价 KrF 减 74 台仅少 9.9 亿欧元，而高价 NXE 仅增 2 台收入增 25.9 亿、EXE 增 2 台收入增 6.9 亿欧元。">
-<svg viewBox="0 0 720 200" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="asml">
+<svg viewBox="0 0 720 200" role="img" aria-label="ASML 2025 代际结构迁移：全年确认系统总数从 583 台降至 535 台（−8.2%），净系统销售额反从 217.7 亿增至 244.7 亿欧元（+12.4%），原因在于低价 KrF 减 74 台仅少 9.9 亿欧元，而高价 NXE 仅增 2 台收入增 25.9 亿、EXE 增 2 台收入增 6.9 亿欧元。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="32" font-size="14" font-weight="700" fill="#22392f">ASML 2025：台数 −8.2%，收入 +12.4%</text>
   <line x1="280" y1="50" x2="280" y2="176" stroke="#b7c3b9" stroke-width="1.4"/>
   <text x="24" y="80" font-size="13.5" font-weight="700" fill="#23695a">NXE 极紫外（+2 台）</text>
@@ -798,8 +798,8 @@ GOOGL 的拆解给出了一个极好的核对示范：付费点击 +6% 乘以平
   <text x="292" y="164" font-size="13" font-weight="700" fill="#b5483a">−9.9 亿欧（压不动总额）</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="nvda" hidden aria-label="NVDA FY2026 数据中心营收由 1,152 亿跃至 1,937 亿美元（+68%）：计算 Compute 增 59% 至 1,624 亿美元，高速网络 Networking 暴增 142% 至 314 亿美元。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="nvda" hidden>
+<svg viewBox="0 0 720 185" role="img" aria-label="NVDA FY2026 数据中心营收由 1,152 亿跃至 1,937 亿美元（+68%）：计算 Compute 增 59% 至 1,624 亿美元，高速网络 Networking 暴增 142% 至 314 亿美元。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">NVDA FY2026 数据中心（+68%）</text>
   <text x="696" y="34" text-anchor="end" font-size="12.5" fill="#5e6d65">1,152 → 1,937 亿美元</text>
   <text x="24" y="84" font-size="13.5" font-weight="700" fill="#23695a">计算 Compute</text>
@@ -829,8 +829,8 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
 
 <figure class="flow-figure" id="nb-d02-industrial-bridge" data-ff-views>
 <div class="ff-head"><p class="ff-title">工业设备与工程服务：新梯订单错位与服务存量双推（OTIS 2025）</p><div class="ff-switch" role="group" aria-label="切换板块视图" hidden><button type="button" data-ff-view-choice="ne" aria-pressed="true">新设备：订单 vs 收入</button><button type="button" data-ff-view-choice="svc" aria-pressed="false">服务：存量双引擎</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="ne" aria-label="OTIS 2025 新设备三项指标不同步：全年新签订单持平 0%，年末在手待履约 Backlog 按固定汇率增 2%（实际汇率 +6%），但当年确认收入反降 7%（53.7 亿降至 49.9 亿美元），反映施工排期错位。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="ne">
+<svg viewBox="0 0 720 175" role="img" aria-label="OTIS 2025 新设备三项指标不同步：全年新签订单持平 0%，年末在手待履约 Backlog 按固定汇率增 2%（实际汇率 +6%），但当年确认收入反降 7%（53.7 亿降至 49.9 亿美元），反映施工排期错位。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d02-in-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#7a8780"/></marker></defs>
   <rect x="20" y="34" width="196" height="106" rx="10" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.3"/>
   <text x="118" y="64" text-anchor="middle" font-size="13" fill="#5e6d65">1. 全年新签订单</text>
@@ -848,8 +848,8 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
   <text x="602" y="122" text-anchor="middle" font-size="12" fill="#5e6d65">49.9 亿 · 施工延至下季</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="svc" hidden aria-label="OTIS 2025 服务业务 94.4 亿美元（有机 +5%）双引擎：在保电梯池增 4% 至约 250 万台，带动维护与维修达 75.8 亿（有机 +4%），老旧梯现代化改造提速至 18.6 亿（有机 +9%）。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="svc" hidden>
+<svg viewBox="0 0 720 185" role="img" aria-label="OTIS 2025 服务业务 94.4 亿美元（有机 +5%）双引擎：在保电梯池增 4% 至约 250 万台，带动维护与维修达 75.8 亿（有机 +4%），老旧梯现代化改造提速至 18.6 亿（有机 +9%）。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">OTIS 服务：94.4 亿（有机 +5%）</text>
   <text x="696" y="34" text-anchor="end" font-size="12.5" fill="#5e6d65">在保梯约 250 万台</text>
   <text x="24" y="84" font-size="13.5" font-weight="700" fill="#23695a">维护与维修</text>
@@ -875,8 +875,8 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
 
 <figure class="flow-figure" id="nb-d02-healthcare-bridge" data-ff-views>
 <div class="ff-head"><p class="ff-title">医药与医疗服务：三种生意的增长方程（2025）</p><div class="ff-switch" role="group" aria-label="切换医疗样本" hidden><button type="button" data-ff-view-choice="jnj" aria-pressed="true">JNJ 新旧接力</button><button type="button" data-ff-view-choice="isrg" aria-pressed="false">ISRG 手术复购</button><button type="button" data-ff-view-choice="hca" aria-pressed="false">HCA 医院量价</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="jnj" aria-label="JNJ 2025 创新药新旧切换：重磅药 STELARA 失专利大减 42.8 亿美元（−41.3%），但 DARZALEX 增 26.8 亿（+23%）、TREMFYA 增 14.9 亿（+41%）、CARVYKTI 增 9.3 亿（+96%）完成对冲，板块合计仍增 6.0%。">
-<svg viewBox="0 0 720 205" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="jnj">
+<svg viewBox="0 0 720 205" role="img" aria-label="JNJ 2025 创新药新旧切换：重磅药 STELARA 失专利大减 42.8 亿美元（−41.3%），但 DARZALEX 增 26.8 亿（+23%）、TREMFYA 增 14.9 亿（+41%）、CARVYKTI 增 9.3 亿（+96%）完成对冲，板块合计仍增 6.0%。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="30" font-size="14" font-weight="700" fill="#22392f">JNJ 2025 创新药：核心产品单年增减额（亿美元）</text>
   <line x1="330" y1="46" x2="330" y2="188" stroke="#b7c3b9" stroke-width="1.4"/>
   <text x="24" y="72" font-size="13" font-weight="700" fill="#b5483a">STELARA（失专利）</text>
@@ -893,8 +893,8 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
   <text x="376" y="180" font-size="13" font-weight="700" fill="#8f6033">+9.3 亿（+96%）</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="isrg" hidden aria-label="ISRG 2025 手术量带动三线复购：da Vinci 手术超 310 万例（+18%）与 Ion 活检 +51% 驱动总收入增 20.5% 至 100.6 亿美元，其中系统 +26%、器械附件 +19%、维保服务 +20%。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="isrg" hidden>
+<svg viewBox="0 0 720 185" role="img" aria-label="ISRG 2025 手术量带动三线复购：da Vinci 手术超 310 万例（+18%）与 Ion 活检 +51% 驱动总收入增 20.5% 至 100.6 亿美元，其中系统 +26%、器械附件 +19%、维保服务 +20%。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">ISRG 2025：手术量（+18%）带动三线同步放大</text>
   <text x="24" y="78" font-size="13.5" font-weight="700" fill="#22392f">系统装机</text>
   <rect x="128" y="60" width="364" height="22" rx="4" fill="#9fb2a8"/>
@@ -907,8 +907,8 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
   <text x="422" y="152" font-size="13.5" font-weight="700" fill="#8f6033">+20%（15.7 亿）</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="hca" hidden aria-label="HCA 2025 营收由 706.0 亿增至 756.0 亿美元（+7.1%），拆解为折合住院人次 +2.9%（399 万至 411 万）乘以单次均价 +4.0%（含病例复杂度与 Medicaid 州补充支付由 55 亿增至 62 亿美元）。">
-<svg viewBox="0 0 720 180" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="hca" hidden>
+<svg viewBox="0 0 720 180" role="img" aria-label="HCA 2025 营收由 706.0 亿增至 756.0 亿美元（+7.1%），拆解为折合住院人次 +2.9%（399 万至 411 万）乘以单次均价 +4.0%（含病例复杂度与 Medicaid 州补充支付由 55 亿增至 62 亿美元）。" xmlns="http://www.w3.org/2000/svg">
   <rect x="24" y="34" width="180" height="96" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
   <text x="114" y="64" text-anchor="middle" font-size="13" fill="#5e6d65">折合住院人次</text>
   <text x="114" y="102" text-anchor="middle" font-size="24" font-weight="700" fill="#23695a">+2.9%</text>
@@ -940,8 +940,8 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
 
 <figure class="flow-figure" id="nb-d02-fin-revenue" data-ff-views>
 <div class="ff-head"><p class="ff-title">金融业收入增长：规模基数怎样落进损益表（2025）</p><div class="ff-switch" role="group" aria-label="切换金融样本" hidden><button type="button" data-ff-view-choice="jpm" aria-pressed="true">银行 · JPM</button><button type="button" data-ff-view-choice="v" aria-pressed="false">支付 · Visa</button><button type="button" data-ff-view-choice="cb" aria-pressed="false">财险 · Chubb</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="jpm" aria-label="JPM 2025 净利息收入逆势增长桥：利息收入同比微降 5.9 亿美元，但存款与融资利息支出大降 34.5 亿美元，两相抵消后净利息收入反增 28.6 亿美元至 954.4 亿美元（+3.1%）。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="jpm">
+<svg viewBox="0 0 720 185" role="img" aria-label="JPM 2025 净利息收入逆势增长桥：利息收入同比微降 5.9 亿美元，但存款与融资利息支出大降 34.5 亿美元，两相抵消后净利息收入反增 28.6 亿美元至 954.4 亿美元（+3.1%）。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">JPM 2025：息差净额反增 +28.6 亿</text>
   <line x1="250" y1="54" x2="250" y2="172" stroke="#b7c3b9" stroke-width="1.4"/>
   <text x="24" y="82" font-size="13.5" font-weight="700" fill="#b5483a">利息收入变动</text>
@@ -955,8 +955,8 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
   <text x="464" y="162" font-size="13.5" font-weight="700" fill="#23695a">+28.6 亿（954.4 亿 · +3.1%）</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="v" hidden aria-label="Visa FY2025 增速对照：名义支付额 +7%（滞后一季计服务费 +9%），处理笔数 +10%（同期计处理费 +13%），客户激励跳升 +14%（157.5 亿），净收入增 11% 至 400.0 亿美元。">
-<svg viewBox="0 0 720 195" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="v" hidden>
+<svg viewBox="0 0 720 195" role="img" aria-label="Visa FY2025 增速对照：名义支付额 +7%（滞后一季计服务费 +9%），处理笔数 +10%（同期计处理费 +13%），客户激励跳升 +14%（157.5 亿），净收入增 11% 至 400.0 亿美元。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="30" font-size="14" font-weight="700" fill="#22392f">Visa FY25：激励（+14%）跑赢净收入</text>
   <text x="24" y="70" font-size="13" fill="#3c4c44">支付额（滞后一季）</text>
   <rect x="178" y="54" width="168" height="20" rx="4" fill="#9fb2a8"/>
@@ -972,8 +972,8 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
   <text x="456" y="178" font-size="13.5" font-weight="700" fill="#8f6033">+11%（400.0 亿美元）</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="cb" hidden aria-label="Chubb 2025 财险签单到已赚分摊示意：全年财险净签单保费 +5.4%（475.6 亿），净已赚保费 +5.1%；一张 10 月生效的 1,200 美元年单，当年仅确认 3/12 即 300 美元，余下 900 美元滞后到次年确认。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="cb" hidden>
+<svg viewBox="0 0 720 175" role="img" aria-label="Chubb 2025 财险签单到已赚分摊示意：全年财险净签单保费 +5.4%（475.6 亿），净已赚保费 +5.1%；一张 10 月生效的 1,200 美元年单，当年仅确认 3/12 即 300 美元，余下 900 美元滞后到次年确认。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">Chubb：10 月签下的 1,200 年单</text>
   <rect x="24" y="56" width="168" height="44" rx="6" fill="#23695a"/>
   <rect x="196" y="56" width="500" height="44" rx="6" fill="#e5efe9" stroke="#23695a" stroke-dasharray="4 3"/>
@@ -998,8 +998,8 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
 
 <figure class="flow-figure" id="nb-d02-energy-bridge" data-ff-views>
 <div class="ff-head"><p class="ff-title">能源与原材料：油价弹性（XOM）vs 固定预留费托底（KMI WIC）</p><div class="ff-switch" role="group" aria-label="切换能源视角" hidden><button type="button" data-ff-view-choice="xom" aria-pressed="true">XOM 量增价跌</button><button type="button" data-ff-view-choice="kmi" aria-pressed="false">KMI 管输费率</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="xom" aria-label="XOM 2025 合并量价背离：原油日产量增 7.2%（1,858 升至 1,992 千桶每日，含 Pioneer 全年并表），但自产原油销售均价跌 14.3%（76.57 降至 65.64 美元每桶），合并销售收入由 3,392 亿降至 3,239 亿美元（−4.5%）。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="xom">
+<svg viewBox="0 0 720 185" role="img" aria-label="XOM 2025 合并量价背离：原油日产量增 7.2%（1,858 升至 1,992 千桶每日，含 Pioneer 全年并表），但自产原油销售均价跌 14.3%（76.57 降至 65.64 美元每桶），合并销售收入由 3,392 亿降至 3,239 亿美元（−4.5%）。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="32" font-size="14" font-weight="700" fill="#22392f">XOM 2025：产量上升盖不住油价走弱</text>
   <line x1="360" y1="50" x2="360" y2="170" stroke="#b7c3b9" stroke-width="1.4"/>
   <text x="24" y="78" font-size="13.5" font-weight="700" fill="#23695a">原油日产量</text>
@@ -1013,8 +1013,8 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
   <text x="374" y="160" font-size="13.5" font-weight="700" fill="#8f6033">−4.5%（3,392 → 3,239 亿）</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="kmi" hidden aria-label="KMI 旗下 WIC 管输协议在同月同容量下用量翻倍对比：日输 1 万 Dth 时月账单为固定预留费 2.57 万加追加费 3.38 万合计 5.94 万美元；日输翻倍至 2 万 Dth 时预留费仍为 2.57 万，追加费翻倍至 6.75 万，合计 9.32 万美元，仅增 56.8%。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="kmi" hidden>
+<svg viewBox="0 0 720 185" role="img" aria-label="KMI 旗下 WIC 管输协议在同月同容量下用量翻倍对比：日输 1 万 Dth 时月账单为固定预留费 2.57 万加追加费 3.38 万合计 5.94 万美元；日输翻倍至 2 万 Dth 时预留费仍为 2.57 万，追加费翻倍至 6.75 万，合计 9.32 万美元，仅增 56.8%。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">WIC 协议：输量翻倍，账单仅 +56.8%</text>
   <text x="24" y="84" font-size="13.5" font-weight="700" fill="#22392f">日输 1 万 Dth</text>
   <rect x="150" y="64" width="118" height="28" rx="4" fill="#23695a"/>
@@ -1043,7 +1043,7 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
 
 回到开篇 KO 2025 年第二季度的案例：报表净营收仅增 1%，剔除 −3% 汇率拖累及结构变动后的**有机收入**实为 +5%，其中价格与组合（`price/mix`）贡献 +6%，浓缩液与标准箱销量双双小幅回落 −1%。[^ko-growth]
 
-<figure><img src="/notebook/revenue-growth/ko-growth.svg?v=20261126" alt="KO 2025年第二季度报告净营收增长1%、有机收入增长5%、price/mix增长6%，浓缩液销量和标准箱销量均下降1%；不同指标分别比较。" loading="lazy"><figcaption>KO 2025 年第二季度。报表收入、有机收入及量价指标按各自定义列示；横向比较方向与幅度。</figcaption></figure>
+<figure id="nb-d02-ko-growth"><img src="/notebook/revenue-growth/ko-growth.svg?v=20261126" alt="KO 2025年第二季度报告净营收增长1%、有机收入增长5%、price/mix增长6%，浓缩液销量和标准箱销量均下降1%；不同指标分别比较。" loading="lazy"><figcaption>KO 2025 年第二季度。报表收入、有机收入及量价指标按各自定义列示；横向比较方向与幅度。</figcaption></figure>
 
 <span data-text-versions id="nb-d02-comparison-text-1">这一季的增长主要由价格与组合推高，汇率换算拉低了报表表象<span data-text-detail>（公司将汇率影响列为 −3%；price/mix 包含提价、包装、渠道与地区结构，不可全部归为提价；各项披露值经过取整，未必严格相加）</span>。判断这类有机增长能不能延续，仍须回查终端动销与补货节奏，不能直接线性外推。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
@@ -1051,8 +1051,8 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
 
 <figure class="flow-figure" id="nb-d02-rpo-flow">
 <div class="ff-head"><p class="ff-title">合同签约、实际消耗与报表收入如何错开（SNOW Q2 FY2026）</p><span class="ff-sub">RPO 反映账外待履约池，实际落进哪一季由客户消耗速度决定</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="SNOW 容量合同三阶段转化：客户签署多年期容量合同进入 RPO 池（69.3 亿美元，+33%），再随平台计算与存储消耗节奏，逐季确认成产品收入（Q2 FY2026 确认 1,090.5 M 美元，+32%）。">
-<svg viewBox="0 0 720 165" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 165" role="img" aria-label="SNOW 容量合同三阶段转化：客户签署多年期容量合同进入 RPO 池（69.3 亿美元，+33%），再随平台计算与存储消耗节奏，逐季确认成产品收入（Q2 FY2026 确认 1,090.5 M 美元，+32%）。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d02-rpo-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="20" y="28" width="196" height="106" rx="10" fill="#f7faf8" stroke="#c8dad0" stroke-width="1.3"/>
   <text x="118" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">1. 签约入 RPO 池</text>
@@ -1113,7 +1113,7 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
 
 <span data-text-versions id="nb-d02-pm-text-1">这两组价格取自财报前一日同一时刻的历史成交序列，直观标出了门槛每抬高 0.5 亿美元时市场过线把握的衰减<span data-text-detail>（观察时点为 2026-05-26 16:00:04 UTC 官方历史序列，未还原当时盘口买卖价差与深度，不视作可即时成交价；两道门槛可同时成立，并非互斥区间；结算按官方原始金额判定）</span>。[^pm-history]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-<figure><img src="/notebook/revenue-growth/mrvl-expectations.svg?v=20261126" alt="2026年3月5日MRVL给出公司展望，5月26日记录数据中心收入门槛的预测市场事前价格，5月27日报告实际收入18.327亿美元，两项门槛均未超过。" loading="lazy"><figcaption>先留档事前指引与事件报价，再与财报公布后的同口径实数对照。</figcaption></figure>
+<figure id="nb-d02-mrvl-expect"><img src="/notebook/revenue-growth/mrvl-expectations.svg?v=20261126" alt="2026年3月5日MRVL给出公司展望，5月26日记录数据中心收入门槛的预测市场事前价格，5月27日报告实际收入18.327亿美元，两项门槛均未超过。" loading="lazy"><figcaption>先留档事前指引与事件报价，再与财报公布后的同口径实数对照。</figcaption></figure>
 
 5 月 27 日财报落地，MRVL 数据中心收入录得 18.327 亿美元（同比 +27.2%），距 18.5 亿仅差 0.173 亿美元，两张合约双双结为 NO。[^mrvl]27% 以上的增速本身并不慢，但在交易层面依然落在事前门槛之下。回看 3 月 5 日公司展望时，更要守住口径边界：管理层提到的约 40% 增速针对的是 FY2027 **全年**数据中心收入，24 亿美元（±5%）则是下一季**全公司**指引，哪一个都不能直接套用单季数据中心门槛。<span data-text-versions id="nb-d02-pm-text-2">实操复核还要把并购并表范围拆清楚<span data-text-detail>（本期指引与实际收入均已自收购日起并入 Celestial AI 与 XConn 两笔交易，此处同比为报告口径，尚未剥离并购贡献）</span>。[^mrvl-outlook]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
@@ -1147,7 +1147,7 @@ R_{\mathrm{要求}}=\frac{PN}{Mm}.
 
 <div data-experiment-slot="nb-d02-price-lab"></div>
 
-固定净利率与股数、只把 PE 从 26 倍压到 22 倍，KO 需要增长约 19.2% 才能托住当前股价；若市场给到 30 倍，哪怕收入回落约 12.6% 也能站稳。反推的价值不在于猜出唯一市场共识，而在于把不同估值假设对应的经营成绩单摊到桌面上，交给前面拆过的销量、净价、渠道与留存证据逐条检验。
+固定净利率与股数、只把 PE 从 26 倍压到 22 倍，KO 需要增长约 19.2% 才能托住当前股价；若市场给到 30 倍，哪怕收入回落约 12.6% 也能站稳。反推的价值是把不同估值假设对应的经营成绩单摊到桌面上，不用去猜唯一市场共识，交给前面拆过的销量、净价、渠道与留存证据逐条检验。
 
 ## 从增长到盈利 {#nb-d02-next}
 

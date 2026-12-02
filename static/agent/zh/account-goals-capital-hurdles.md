@@ -9,7 +9,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线第四幕开篇 NB-M02《从账户目标与研究到资本取舍》，承接 NB-P01 多资产组合地基与 NB-F05 价格位置及现实替代比较，围绕风险收益守恒与宽漏斗高拒绝率建立账户级资本配置门槛。全篇分四节：一、账户约束决策表（#nb-m02-account-ledger）：把期限与近期付款隔离、生活用币与资产币种、应税与免税账户税务形态及单路径生存底线放进同一决策表。二、宽漏斗高拒绝率门槛瀑布（#nb-m02-hurdle-waterfall）：将名义毛预期年化回报依次扣除无风险短债基准（DTB3 票息等价 4.097%）、双层组合保护预算与交易／利得税摩擦（换仓时叠加卖出浮盈旧仓即期触发的资本利得税），以过关样本（+14.5% → +6.8% 净进攻补偿）对比拦截样本（+8.5% → 新资金 +1.5%／换仓 −0.3%），并在详细版说明美债与股票长短期利得的税后同口径比较。三、锁定决定性未知（#nb-m02-decisive-unknowns）：在广谱筛查中先查会直接翻转买／不买结论的 1–2 个决定性未知（对照 AMZN、CAT 与 CRWV），不平均分配调研时间。四、仓位分层与持有短债干粉的默认态（#nb-m02-dry-powder-default）：划分核心进攻仓、观察试探仓、极端偏斜对冲仓与默认附息短债干粉（T-Bills / BIL），确立高拒绝率下持短债等待的合法常态，交接至 NB-M03。
+本篇为主线卷六开篇 NB-M02《从账户目标与研究到资本取舍》，承接 NB-P01 多资产组合地基与 NB-F05 价格位置及现实替代比较，围绕风险收益守恒与宽漏斗高拒绝率建立账户级资本配置门槛。全篇分四节：一、账户约束决策表（#nb-m02-account-ledger）：把期限与近期付款隔离、生活用币与资产币种、应税与免税账户税务形态及单路径生存底线放进同一决策表。二、宽漏斗高拒绝率门槛瀑布（#nb-m02-hurdle-waterfall）：将名义毛预期年化回报依次扣除无风险短债基准（DTB3 票息等价 4.097%）、双层组合保护预算与交易／利得税摩擦（换仓时叠加卖出浮盈旧仓即期触发的资本利得税），以过关样本（+14.5% → +6.8% 净进攻补偿）对比拦截样本（+8.5% → 新资金 +1.5%／换仓 −0.3%），并在详细版说明美债与股票长短期利得的税后同口径比较。三、锁定决定性未知（#nb-m02-decisive-unknowns）：在广谱筛查中先查会直接翻转买／不买结论的 1–2 个决定性未知（对照 AMZN、CAT 与 CRWV），不平均分配调研时间。四、仓位分层与持有短债干粉的默认态（#nb-m02-dry-powder-default）：划分核心进攻仓、观察试探仓、极端偏斜对冲仓与默认附息短债干粉（T-Bills / BIL），确立高拒绝率下持短债等待的合法常态，交接至 NB-M03。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -102,7 +102,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 拿到一份经过对手盘拆解与原件核验的单票研究后，最容易迈错的一步，是把“这只股票低估了 15%”直接等同于“现在就该买进 15% 仓位”。股票的合理价值由企业现金流决定，但一笔钱能不能投进去、该配多深、值不值得卖掉旧持仓去换它，还要过账户自身这把尺子。
 
-承接第一幕[《投资组合：分散、多资产与风险制衡》](/zh/notebook/portfolio-diversification-hedging/)与第三幕[《价格位置、Risk-Reward 与替代比较》](/zh/notebook/price-position-risk-reward-alternatives/)，本篇正式从单家公司回到真实账户：先立起约束决策表，再用**宽漏斗高拒绝率**门槛瀑布筛掉赔率偏薄的候选，集中精力补齐决定性未知，并确立持有附息短债等待的默认态。
+承接卷一[《投资组合：分散、多资产与风险制衡》](/zh/notebook/portfolio-diversification-hedging/)与卷五[《价格位置、Risk-Reward 与替代比较》](/zh/notebook/price-position-risk-reward-alternatives/)，本篇正式从单家公司回到真实账户：先立起约束决策表，再用**宽漏斗高拒绝率**门槛瀑布筛掉赔率偏薄的候选，集中精力补齐决定性未知，并确立持有附息短债等待的默认态。
 
 ## 先立账户约束表：期限、币种、税务与底线 {#nb-m02-account-ledger}
 

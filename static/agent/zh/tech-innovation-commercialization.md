@@ -9,7 +9,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线第二幕核心篇 NB-D07《技术创新与商业化》，承接 NB-D04 客户 TCO 替代边界、NB-D05/D06 产业链时滞与 NB-E03 资本开支回收周期，拆解技术进步转化为股东自由现金流的四道现实关卡。全篇分四节：一、单位经济平价关（#nb-d07-spec-vs-tco）：区分工程可行与商业可采纳，以 GEV 与 EnBW Heilbronn 热电联产项目（具备燃氢能力但须先烧天然气、等待氢能管网与成本平价）及商业化四关漏斗图建立框架。二、工程良率与物理卡口（#nb-d07-yield-physical）：说明放量速度取决于链条最慢短板，双视角对照晶圆良率与 CoWoS 先进封装（TSM 59.9% 毛利率 vs INTC 代工亏损 103.2 亿美元）以及数据中心电网并网与环评许可（CAT 780 亿美元积压、2028 年 62.2 GW 管线近半数受环评进度制约，以及 AMZN 签约 TLN 核电 PPA 买并网时间）。三、资本密度与折旧时钟（#nb-d07-capex-payback）：揭示重资产商业化中芯片 18–24 个月快速换代如何压缩旧设备寿命（如 AMZN 将服务器折旧期由 6 年缩至 5 年），并以 GOOGL Other Bets（亏损 −75.15 亿美元）与 CMI Accelera 对比主业造血托底与独立融资断档风险。四、多路线并行与三级商业化证据阶梯（#nb-d07-parallel-routes）：区分样机意向 MOU、带预付款合同负债与客户复购毛利转正三级一手证据，衔接 NB-D08。
+本篇为主线卷三核心篇 NB-D07《技术创新与商业化》，承接 NB-D04 客户 TCO 替代边界、NB-D05/D06 产业链时滞与 NB-E03 资本开支回收周期，拆解技术进步转化为股东自由现金流的四道现实关卡。全篇分四节：一、单位经济平价关（#nb-d07-spec-vs-tco）：区分工程可行与商业可采纳，以 GEV 与 EnBW Heilbronn 热电联产项目（具备燃氢能力但须先烧天然气、等待氢能管网与成本平价）及商业化四关漏斗图建立框架。二、工程良率与物理卡口（#nb-d07-yield-physical）：说明放量速度取决于链条最慢短板，双视角对照晶圆良率与 CoWoS 先进封装（TSM 59.9% 毛利率 vs INTC 代工亏损 103.2 亿美元）以及数据中心电网并网与环评许可（CAT 780 亿美元积压、2028 年 62.2 GW 管线近半数受环评进度制约，以及 AMZN 签约 TLN 核电 PPA 买并网时间）。三、资本密度与折旧时钟（#nb-d07-capex-payback）：揭示重资产商业化中芯片 18–24 个月快速换代如何压缩旧设备寿命（如 AMZN 将服务器折旧期由 6 年缩至 5 年），并以 GOOGL Other Bets（亏损 −75.15 亿美元）与 CMI Accelera 对比主业造血托底与独立融资断档风险。四、多路线并行与三级商业化证据阶梯（#nb-d07-parallel-routes）：区分样机意向 MOU、带预付款合同负债与客户复购毛利转正三级一手证据，衔接 NB-D08。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -118,7 +118,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 每逢新一代芯片、清洁能源或自动驾驶技术发布惊艳的演示参数，二级市场常把“十年后的潜在市场总量”一口气折算进当下的市值里。然而翻开多年后的财务报表就会发现，改写人类生活方式的技术突破，未必都能变成早期股东口袋里的自由现金流。
 
-承接[《竞争、定价权与替代》](/zh/notebook/competition-pricing-power-substitution/)的客户成本视角与[《利润、资本开支与现金》](/zh/notebook/profit-capex-cash/)的投入回收时间线，一项新技术从实验室样机走到报表上的持续盈利，中间横亘着四道硬关卡：客户单位经济平价、工程良率爬坡、物理基础设施配套，以及技术快速迭代下的资本回收时钟。
+承接[《竞争、定价权与替代》](/zh/notebook/competition-pricing-power-substitution/)的客户成本视角与上篇[《需求、库存与产能周期》](/zh/notebook/demand-inventory-capacity-cycles/)的资本开支回收约束，一项新技术从实验室样机走到报表上的持续盈利，中间横亘着四道硬关卡：客户单位经济平价、工程良率爬坡、物理基础设施配套，以及技术快速迭代下的资本回收时钟。
 
 ## 实验室参数不等于生意：单位经济平价关 {#nb-d07-spec-vs-tco}
 
@@ -128,8 +128,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d07-bridge-fig">
 <div class="ff-head"><p class="ff-title">从技术突破到股东现金流的四道现实关卡</p><span class="ff-sub">任何一关未打通，账面技术领先都只会停留在研发费用或低毛利样机阶段</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="技术商业化四关漏斗图：第一关实验室参数突破（原理跑通与样机演示）；第二关工程良率与配套供应链（规模化良品率与关键辅料产能）；第三关物理基础设施与监管许可（电网接入、输气管网、临床或环评审批）；第四关单位经济平价与资本回收（客户 TCO 胜过旧方案，且在下一代技术淘汰前收回前期 CapEx）。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 185" role="img" aria-label="技术商业化四关漏斗图：第一关实验室参数突破（原理跑通与样机演示）；第二关工程良率与配套供应链（规模化良品率与关键辅料产能）；第三关物理基础设施与监管许可（电网接入、输气管网、临床或环评审批）；第四关单位经济平价与资本回收（客户 TCO 胜过旧方案，且在下一代技术淘汰前收回前期 CapEx）。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d07-f-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="14" y="28" width="154" height="128" rx="9" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
   <text x="91" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#22392f">1. 参数演示突破</text>
@@ -167,8 +167,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d07-bottlenecks-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">两类典型商业化卡口：晶圆制造良率 vs. 电网与环评许可</p><div class="ff-switch" role="group" aria-label="切换瓶颈案例" hidden><button type="button" data-ff-view-choice="yield" aria-pressed="true">晶圆良率与封装瓶颈</button><button type="button" data-ff-view-choice="grid" aria-pressed="false">电网并网与环评冻结</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="yield" aria-label="晶圆良率与先进封装瓶颈对照：同样投入重金建设先进节点，TSM 依托高良率与 CoWoS 先进封装扩产实现 59.9% 毛利率；INTC 虽在实验室跑通节点设计，但因量产良率爬坡慢与外部客户导入滞后，代工分部 FY2025 营业亏损达 103.2 亿美元。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="yield">
+<svg viewBox="0 0 720 185" role="img" aria-label="晶圆良率与先进封装瓶颈对照：同样投入重金建设先进节点，TSM 依托高良率与 CoWoS 先进封装扩产实现 59.9% 毛利率；INTC 虽在实验室跑通节点设计，但因量产良率爬坡慢与外部客户导入滞后，代工分部 FY2025 营业亏损达 103.2 亿美元。" xmlns="http://www.w3.org/2000/svg">
   <rect x="18" y="22" width="326" height="142" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
   <text x="181" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">良率跑通：有效好片摊薄折旧（TSM）</text>
   <text x="36" y="76" font-size="11.5" fill="#3c4c44">• 单片晶圆加工成本固定，良率 85% vs 50% 意味着</text>
@@ -183,8 +183,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="394" y="146" font-size="11.5" font-weight="700" fill="#b5483a">→ 代工分部 FY2025 营业亏损 −103.2 亿美元</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="grid" hidden aria-label="数据中心供电与州级环保许可瓶颈：买方虽可提前采购服务器芯片，但变电站并网排队耗时数年，自备燃气轮机与柴油备用机组又面临德州等多州空气质量许可审查趋严，影响 2028 年约 62.2 GW 管线中的近半数项目进度。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="grid" hidden>
+<svg viewBox="0 0 720 185" role="img" aria-label="数据中心供电与州级环保许可瓶颈：买方虽可提前采购服务器芯片，但变电站并网排队耗时数年，自备燃气轮机与柴油备用机组又面临德州等多州空气质量许可审查趋严，影响 2028 年约 62.2 GW 管线中的近半数项目进度。" xmlns="http://www.w3.org/2000/svg">
   <rect x="18" y="22" width="214" height="142" rx="10" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
   <text x="125" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">快变量：芯片与机柜</text>
   <text x="125" y="80" text-anchor="middle" font-size="12" fill="#3c4c44">服务器采购周期 1–2 季</text>
@@ -215,8 +215,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d07-jcurve-fig">
 <div class="ff-head"><p class="ff-title">商业化现金流 J 曲线与硬件折旧时钟赛跑</p><span class="ff-sub">必须在上一代设备经济淘汰之前跑通客户付费闭环，否则将陷入“赚利润、亏现金”的永续重投</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="商业化现金流 J 曲线示意图：第 0 至 2 年研发与重资产购置先造成深幅负自由现金流低谷；若第 2 至 4 年客户付费迅速放量，累计现金流跨过零轴收回投资（绿线）；若硬件技术每 2 至 3 年快速换代迫使老设备在 4 至 5 年内贬值淘汰，而终端商业化变现滞后，公司将被迫在收回前款之前投入下一代 CapEx，自由现金流长期趴在水下（红虚线）。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 190" role="img" aria-label="商业化现金流 J 曲线示意图：第 0 至 2 年研发与重资产购置先造成深幅负自由现金流低谷；若第 2 至 4 年客户付费迅速放量，累计现金流跨过零轴收回投资（绿线）；若硬件技术每 2 至 3 年快速换代迫使老设备在 4 至 5 年内贬值淘汰，而终端商业化变现滞后，公司将被迫在收回前款之前投入下一代 CapEx，自由现金流长期趴在水下（红虚线）。" xmlns="http://www.w3.org/2000/svg">
   <line x1="70" y1="92" x2="680" y2="92" stroke="#9da39e" stroke-width="1.3"/>
   <line x1="70" y1="22" x2="70" y2="170" stroke="#9da39e" stroke-width="1.3"/>
   <text x="60" y="34" text-anchor="end" font-size="11.5" fill="#23695a">+ 净现金</text>
@@ -235,7 +235,7 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>重资产商业化最怕“技术进步归客户，折旧账单归股东”——评估回报时需对照设备真实经济寿命而非宽松会计年限。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-d07-text-bets">对商业化周期长达十年的前沿探索，能否熬过水下烧钱期直接取决于母公司的现金输血能力：Alphabet（GOOGL）旗下包含自动驾驶业务 Waymo 的 `Other Bets` 分部，在 2025 年已实现 15.37 亿美元收入的情况下仍录得 75.15 亿美元营业亏损，靠核心搜索与云业务每年逾千亿美元营业利润及外部少数股东融资从容托底[^googl-10k]；若换作没有主业造血、单靠二级市场发债维持的独立初创公司，在跨越单位经济拐点前就可能先撞上融资断档<span data-text-detail>（同样地，CMI 旗下的零排放氢能与电驱部门 Accelera 每年亏损约 2.6–2.9 亿美元，亦仰赖传统发动机与发电业务充沛的经营现金流反哺，并随下游商用车电动化采纳放缓主动收缩亏损节奏）</span>。[^cmi-10q]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-d07-text-bets">对商业化周期长达十年的前沿探索，能否熬过水下烧钱期直接取决于母公司的现金输血能力：Alphabet（GOOGL）旗下包含自动驾驶业务 Waymo 的 Other Bets 分部，在 2025 年已实现 15.37 亿美元收入的情况下仍录得 75.15 亿美元营业亏损，靠核心搜索与云业务每年逾千亿美元营业利润及外部少数股东融资从容托底[^googl-10k]；若换作没有主业造血、单靠二级市场发债维持的独立初创公司，在跨越单位经济拐点前就可能先撞上融资断档<span data-text-detail>（同样地，CMI 旗下的零排放氢能与电驱部门 Accelera 每年亏损约 2.6–2.9 亿美元，亦仰赖传统发动机与发电业务充沛的经营现金流反哺，并随下游商用车电动化采纳放缓主动收缩亏损节奏）</span>。[^cmi-10q]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 多路线并行与商业化一手证据分级 {#nb-d07-parallel-routes}
 
@@ -245,8 +245,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d07-ladder-fig">
 <div class="ff-head"><p class="ff-title">技术商业化的一手证据三级阶梯</p><span class="ff-sub">从发布会叙事走向财报科目兑现，每一级对应不同的确定性与路径权重</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="商业化证据三级阶梯：第一级弱证据为技术发布会参数、战略合作备忘录（MOU）与意向订单（无违约金约束，随时可撤）；第二级中强证据为带不可退预付款的确定积压订单（进入资产负债表合同负债）及关键物理许可证获批；第三级强证据为首批客户跑通单位经济后的扩量复购、分部毛利率转正及经营现金流自我造血。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 175" role="img" aria-label="商业化证据三级阶梯：第一级弱证据为技术发布会参数、战略合作备忘录（MOU）与意向订单（无违约金约束，随时可撤）；第二级中强证据为带不可退预付款的确定积压订单（进入资产负债表合同负债）及关键物理许可证获批；第三级强证据为首批客户跑通单位经济后的扩量复购、分部毛利率转正及经营现金流自我造血。" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="96" width="216" height="62" rx="8" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
   <text x="124" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5e6d65">一级 · 样机演示与意向 MOU</text>
   <text x="124" y="144" text-anchor="middle" font-size="11" fill="#5e6d65">无违约金约束 · 仅证明工程可行</text>

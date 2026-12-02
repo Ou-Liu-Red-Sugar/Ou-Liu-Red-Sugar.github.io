@@ -380,6 +380,17 @@ class Validator:
                 rendered = [node for node in page.elements if node.tag == "a" and (node.attrs.get("role") == "doc-noteref" or "footnote-ref" in node.attrs.get("class", "").split())]
                 self.require(len(rendered) == len(refs), "FOOTNOTE_RENDER_COUNT", eid, f"Source occurrences {len(refs)}, rendered {len(rendered)}")
                 self.stats["footnote_references"] += len(rendered)
+                for fig_match in re.finditer(r"<figure\b([^>]*)>", clean):
+                    self.require("id=" in fig_match.group(1), "MISSING_FIGURE_ID", eid, fig_match.group(0)[:80])
+                for svg_node in page.elements:
+                    if svg_node.tag == "svg" and svg_node.attrs.get("role") == "img" and svg_node.attrs.get("aria-hidden") == "true":
+                        self.issue("SVG_ARIA_CONFLICT", eid, "SVG carries both role='img' and aria-hidden='true'")
+                for leaked in re.findall(r"`NB-[A-Z]\d\d`", clean):
+                    self.issue("INTERNAL_NODE_ID_LEAK", eid, f"Inline internal node ID in prose: {leaked}")
+                for svg_block in re.findall(r"<svg\b[^>]*>[\s\S]*?</svg>", clean):
+                    for text_block in re.findall(r"<text\b[^>]*>([\s\S]*?)</text>", svg_block):
+                        for leaked in re.findall(r"NB-[A-Z]\d\d", text_block):
+                            self.issue("INTERNAL_NODE_ID_LEAK", eid, f"Internal node ID inside SVG text: {leaked}")
             else:
                 self.stats["legacy_entries"] += 1
                 for section in entry.get("sections", []):

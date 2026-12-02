@@ -8,7 +8,7 @@
 
 把 **The Coca-Cola Company**（KO）2025 财年各分部加总部的收入直接相加，总额是 48,950 M 美元，合并利润表却只报 47,941 M 美元；再把五个经营分部营业利润加总，总额是 15,578 M 美元，合并营业利润却只剩 13,762 M 美元——收入少了 1,009 M 美元，利润少了 1,816 M 美元。[^ko-10k]
 
-前面两篇[《三张财报与经营活动》](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/)与[《利润、资本开支与现金》](https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/)都站在公司整体读账。拆解多业务集团时，把各条业务线拼回母公司股东真正享有的合并报表，绕不开三道关口：分部口径怎么切、内部交易与总部共同成本怎么扣，以及不同持股比例的外部实体怎样并表。
+卷二在[《三张财报与经营活动》](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/)与[《利润、资本开支与现金》](https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/)站在公司整体读账，上篇[《业务集合与共享资源》](https://ou-liu-red-sugar.github.io/zh/notebook/business-portfolios-shared-resources/)又把多业务集团拆成周期各异的业务线与专属金融子公司。真要把这些拆出来的板块重新拼回母公司股东真正享有的合并报表，绕不开三道关口：分部口径怎么切、内部交易与总部共同成本怎么扣，以及不同持股比例（含表内金融子公司）的外部实体怎样并表。
 
 ## 披露分部与研究口径：为什么分部不等于产品线 {#nb-e04-segment-scope}
 

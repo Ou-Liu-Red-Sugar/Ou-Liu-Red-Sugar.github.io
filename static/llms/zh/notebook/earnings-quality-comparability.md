@@ -8,7 +8,7 @@
 
 2026 年 2 月 25 日，**Snowflake**（SNOW）发布 2026 财年业绩，同一份公告摆出两份相反成绩单：按美国公认会计准则（GAAP），全年净亏损 **13.32 亿美元**（每股 −3.95 美元）；按**非 GAAP**（Non-GAAP）口径，公司反而盈利 **4.66 亿美元**（每股 1.25 美元，按次日收盘 173.06 美元算约 138.3 倍市盈率）。[^snow-fy26]，[^market-closes]
 
-同一家公司、同一段十二个月的经营，为什么既能写成“巨亏 13.3 亿”，又能写成“盈利 4.7 亿”？承接[《三张财报与经营活动》](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/)与[《利润、资本开支与现金》](https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/)建立的财务底盘，真要拿利润去比较两家公司或算市盈率，还得把管理层的调整口径拆开，再用现金流、折旧估计和稀释股数做一轮体检。
+同一家公司、同一段十二个月的经营，为什么既能写成“巨亏 13.3 亿”，又能写成“盈利 4.7 亿”？就像上篇[《债务、融资与现金低谷》](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/)末尾看到的 BA 账面营业利润混入了 9,672 M 美元一次性资产处置收益一样，真要拿利润去比较两家公司、判断偿债能力或算市盈率，还得把一次性项和管理层的调整口径拆开，再用现金流、折旧估计和稀释股数做一轮体检。
 
 ## GAAP 与 Non-GAAP：监管护栏与常见调整指标 {#nb-e06-gaap-nongaap}
 

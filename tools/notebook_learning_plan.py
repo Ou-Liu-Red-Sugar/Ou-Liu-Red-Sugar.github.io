@@ -215,7 +215,7 @@ def compile_learning_map(plan, published_entries):
         if actual and "reading_profile" in actual:
             profile = actual["reading_profile"]
             require(isinstance(profile, dict), f"{planned['id']}: reading_profile must be an object")
-            require(profile.get("difficulty") in {"入门", "进阶"}, f"{planned['id']}: unknown reading difficulty")
+            require(profile.get("difficulty") in {"入门", "进阶", "深度实务"}, f"{planned['id']}: unknown reading difficulty")
             require(profile.get("depth") in {"概览", "详解"}, f"{planned['id']}: unknown reading depth")
             text(profile.get("note"), f"{planned['id']}: reading profile explanation")
             row["reading_profile"] = copy.deepcopy(profile)

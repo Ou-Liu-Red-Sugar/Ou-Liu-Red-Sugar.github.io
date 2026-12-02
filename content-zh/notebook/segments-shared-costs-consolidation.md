@@ -13,7 +13,7 @@
 
 把 **The Coca-Cola Company**（KO）2025 财年各分部加总部的收入直接相加，总额是 48,950 M 美元，合并利润表却只报 47,941 M 美元；再把五个经营分部营业利润加总，总额是 15,578 M 美元，合并营业利润却只剩 13,762 M 美元——收入少了 1,009 M 美元，利润少了 1,816 M 美元。[^ko-10k]
 
-前面两篇[《三张财报与经营活动》](/zh/notebook/three-financial-statements/)与[《利润、资本开支与现金》](/zh/notebook/profit-capex-cash/)都站在公司整体读账。拆解多业务集团时，把各条业务线拼回母公司股东真正享有的合并报表，绕不开三道关口：分部口径怎么切、内部交易与总部共同成本怎么扣，以及不同持股比例的外部实体怎样并表。
+卷二在[《三张财报与经营活动》](/zh/notebook/three-financial-statements/)与[《利润、资本开支与现金》](/zh/notebook/profit-capex-cash/)站在公司整体读账，上篇[《业务集合与共享资源》](/zh/notebook/business-portfolios-shared-resources/)又把多业务集团拆成周期各异的业务线与专属金融子公司。真要把这些拆出来的板块重新拼回母公司股东真正享有的合并报表，绕不开三道关口：分部口径怎么切、内部交易与总部共同成本怎么扣，以及不同持股比例（含表内金融子公司）的外部实体怎样并表。
 
 ## 披露分部与研究口径：为什么分部不等于产品线 {#nb-e04-segment-scope}
 
@@ -78,8 +78,8 @@
 <figure class="flow-figure e04-dual-compare" id="nb-e04-dual-compare-fig" data-e04-dual-tabs>
 <div class="ff-head"><p class="ff-title">从分部加总到合并利润：漏扣总部成本高估约 13%（FY2025）</p><span class="ff-sub">切换公司查看单家勾稽桥 · 单位：M 美元</span></div>
 <div class="e04-dual-tabs" role="group" aria-label="切换公司案例" hidden><button type="button" class="e04-dual-tab" data-e04-dual-tab="ko" aria-pressed="true">Coca-Cola · FY2025</button><button type="button" class="e04-dual-tab" data-e04-dual-tab="googl" aria-pressed="false">Alphabet · FY2025</button></div>
-<div class="rel-svg-wrap business-exchange" data-e04-dual-panel="ko" aria-label="KO FY2025 合并勾稽桥（M 美元）：五大经营分部营业利润相加 15,578，扣除总部未分配 −1,816 得合并营业利润 13,762（漏扣高估 +13.2%），再经联营权益法 +2,031、利息税项 −2,656 与少数股东 −30 得归母净利润 13,107。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-e04-dual-panel="ko">
+<svg viewBox="0 0 720 175" role="img" aria-label="KO FY2025 合并勾稽桥（M 美元）：五大经营分部营业利润相加 15,578，扣除总部未分配 −1,816 得合并营业利润 13,762（漏扣高估 +13.2%），再经联营权益法 +2,031、利息税项 −2,656 与少数股东 −30 得归母净利润 13,107。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="e04-k-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
     <marker id="e04-k-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
@@ -101,8 +101,8 @@
   <text x="602" y="118" text-anchor="middle" font-size="12" fill="#5e6d65">联营 +2,031 · NCI −30</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-e04-dual-panel="googl" hidden aria-label="GOOGL FY2025 合并勾稽桥（M 美元）：三大分部营业利润净额 145,799（含 Other Bets −7,515），扣除 Alphabet-level 未分配共同成本 −16,760 得合并营业利润 129,039（漏扣高估 +13.0%），加股权公允重估 +24,080 等得合并净利润 132,170。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-e04-dual-panel="googl" hidden>
+<svg viewBox="0 0 720 175" role="img" aria-label="GOOGL FY2025 合并勾稽桥（M 美元）：三大分部营业利润净额 145,799（含 Other Bets −7,515），扣除 Alphabet-level 未分配共同成本 −16,760 得合并营业利润 129,039（漏扣高估 +13.0%），加股权公允重估 +24,080 等得合并净利润 132,170。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="e04-g-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
     <marker id="e04-g-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
@@ -197,8 +197,8 @@
 
 <figure class="flow-figure e04-ownership-matrix" id="nb-e04-ownership-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">持股边界与三表并账路径：控制权决定怎么进表</p><div class="ff-switch" role="group" aria-label="切换并账类别" hidden><button type="button" data-ff-view-choice="ctrl" aria-pressed="true">控股合并（＞50%）</button><button type="button" data-ff-view-choice="eq" aria-pressed="false">权益法（20–50%）</button><button type="button" data-ff-view-choice="fin" aria-pressed="false">财务投资（＜20%）</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="ctrl" aria-label="控股合并（＞50% 或 VIE 主受益人，ASC 810）：资产负债表 100% 全额并入并在总权益下单列少数股东 NCI；利润表全额进营业利润、底端扣减少数股东损益得归母净利；现金流量表 100% 并入经营与资本现金流。">
-<svg viewBox="0 0 720 180" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="ctrl">
+<svg viewBox="0 0 720 180" role="img" aria-label="控股合并（＞50% 或 VIE 主受益人，ASC 810）：资产负债表 100% 全额并入并在总权益下单列少数股东 NCI；利润表全额进营业利润、底端扣减少数股东损益得归母净利；现金流量表 100% 并入经营与资本现金流。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="e04-o-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="20" y="24" width="196" height="106" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
   <text x="118" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">资产负债表</text>
@@ -217,8 +217,8 @@
   <text x="24" y="162" font-size="12.5" fill="#23695a">实例：KO 扣 NCI 30 M · GOOGL Waymo NCI 34 亿</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="eq" hidden aria-label="权益法投资（20%–50% 具重大影响，ASC 323）：资产负债表不并表收入与债务，资产端仅挂一行权益法投资；利润表在营业利润下方单行按比例确认联营净利；现金流量表只认实收分红，未收现差额须从 CFO 扣回。">
-<svg viewBox="0 0 720 180" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="eq" hidden>
+<svg viewBox="0 0 720 180" role="img" aria-label="权益法投资（20%–50% 具重大影响，ASC 323）：资产负债表不并表收入与债务，资产端仅挂一行权益法投资；利润表在营业利润下方单行按比例确认联营净利；现金流量表只认实收分红，未收现差额须从 CFO 扣回。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="e04-o-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker></defs>
   <rect x="20" y="24" width="196" height="106" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
   <text x="118" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">资产负债表</text>
@@ -237,8 +237,8 @@
   <text x="24" y="162" font-size="12.5" fill="#8f6033">实例：KO 联营 2,031 M vs 分红 993 M</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="fin" hidden aria-label="财务投资（＜20% 无重大影响，ASC 321）：收入与债务不并表，资产端记金融投资；市价或同轮融资重估损益直接进营业外 OI&amp;E；未实现重估零现金流。">
-<svg viewBox="0 0 720 180" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="fin" hidden>
+<svg viewBox="0 0 720 180" role="img" aria-label="财务投资（＜20% 无重大影响，ASC 321）：收入与债务不并表，资产端记金融投资；市价或同轮融资重估损益直接进营业外 OI&amp;E；未实现重估零现金流。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="e04-o-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#4a738c"/></marker></defs>
   <rect x="20" y="24" width="196" height="106" rx="10" fill="#f2f6f9" stroke="#b7cfde" stroke-width="1.3"/>
   <text x="118" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#3b5a70">资产负债表</text>

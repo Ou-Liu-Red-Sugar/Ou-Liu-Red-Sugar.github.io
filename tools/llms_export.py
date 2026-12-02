@@ -171,6 +171,8 @@ class Markdown:
         if tag in BLOCKS:
             return "\n\n" + content.strip() + "\n\n"
         if tag == "svg":
+            if node.attrs.get("aria-label"):
+                return "\n\n" + node.attrs["aria-label"].strip() + "\n\n"
             titles = [self.children(item).strip() for item in descendants(node) if item.tag in {"title", "desc", "text"}]
             if not titles:
                 raise ValueError("LLMS SVG needs an authored title, description or text equivalent")

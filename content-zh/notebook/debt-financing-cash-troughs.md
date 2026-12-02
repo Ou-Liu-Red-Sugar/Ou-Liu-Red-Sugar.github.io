@@ -142,8 +142,8 @@
 
 <figure class="flow-figure e05-refi-chain" id="nb-e05-refi-chain-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">流动性危机的四步传导链与反周期对照</p><div class="ff-switch" role="group" aria-label="切换路径" hidden><button type="button" data-ff-view-choice="crisis" aria-pressed="true">危机四步传导</button><button type="button" data-ff-view-choice="buffer" aria-pressed="false">净现金反周期对照</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="crisis" aria-label="高杠杆危机四步传导链：第一步旧债到期与回款推迟撞车形成现金低谷；第二步触发净债务/EBITDA 银行契约红线；第三步银行顺周期冻结循环信贷额度；第四步普通股被迫承受高息续借或低谷折价增发（如 BA 2024 年 10 月增发令股本增 22.9%）。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="crisis">
+<svg viewBox="0 0 720 175" role="img" aria-label="高杠杆危机四步传导链：第一步旧债到期与回款推迟撞车形成现金低谷；第二步触发净债务/EBITDA 银行契约红线；第三步银行顺周期冻结循环信贷额度；第四步普通股被迫承受高息续借或低谷折价增发（如 BA 2024 年 10 月增发令股本增 22.9%）。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="e05-c-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
   <rect x="14" y="34" width="154" height="106" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
   <text x="91" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">1. 流出撞车</text>
@@ -166,8 +166,8 @@
   <text x="636" y="116" text-anchor="middle" font-size="12" fill="#f7d6d0">BA 股本 +22.9%</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="buffer" hidden aria-label="净现金反周期对照路径（如 MSFT）：74.5% 债务锁定在 FY31 后、远离契约红线与再融资挤兑，在重资本低谷期依然从容投资与回购、流通股数反降。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="buffer" hidden>
+<svg viewBox="0 0 720 175" role="img" aria-label="净现金反周期对照路径（如 MSFT）：74.5% 债务锁定在 FY31 后、远离契约红线与再融资挤兑，在重资本低谷期依然从容投资与回购、流通股数反降。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="e05-c-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="20" y="34" width="196" height="106" rx="10" fill="#f7faf8" stroke="#c8dad0" stroke-width="1.3"/>
   <text x="118" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">1. 净现金＋长久期</text>
@@ -202,8 +202,8 @@
 <div class="e05-kpi"><span>期末现金 / 债务</span><strong data-e05-k="end">+177 / 450 M</strong></div>
 <div class="e05-kpi"><span>流动性判定</span><strong class="e05-t-bad" data-e05-k="status">击穿零线 · 被迫稀释或违约</strong></div>
 </div>
-<div class="e05-chart-wrap business-exchange" aria-label="12 季度企业可动用现金余额轨迹对比（单位：M 美元；期初现金 180，总债务 800，三年累计息前自由现金流同为 +465，到期本金同为 400）：情景一梯度分散到期（每三季左右到期 100，前期平价续借、后期现金清偿），全程现金最低 +179（Y1 Q2），期末现金 +354、债务降至 600，完全安全；情景二第 2 年集中债墙（Y2 Q2 单季到期 400、仅续借 100 须净还本 300），尽管逐季经营现金流与情景一相同，Y2 Q2 现金仍跌破零线至 −83、Y2 Q3 为 −44，但若契约未违约可由 120 M 循环信贷过桥脱险（最低可用 +37）；情景三高息再融资叠加回款延迟（105 M 回款由 Y1 Q4–Y2 Q2 推迟至 Y3 Q1–Q3，400 M 浮息债务利率由 4% 跳至 8%，Y2 Q2 仅续借 50），现金暴跌至 −254 且连续四个季度为负，即使叠加 120 M 循环信贷仍短缺 134 并面临契约冻结，在第 3 年盈利到来前即被迫折价增发或重组。">
-<svg class="e05-svg" viewBox="0 0 600 196" role="img" aria-hidden="true">
+<div class="e05-chart-wrap business-exchange">
+<svg class="e05-svg" viewBox="0 0 600 196" role="img" aria-label="12 季度企业可动用现金余额轨迹对比（单位：M 美元；期初现金 180，总债务 800，三年累计息前自由现金流同为 +465，到期本金同为 400）：情景一梯度分散到期（每三季左右到期 100，前期平价续借、后期现金清偿），全程现金最低 +179（Y1 Q2），期末现金 +354、债务降至 600，完全安全；情景二第 2 年集中债墙（Y2 Q2 单季到期 400、仅续借 100 须净还本 300），尽管逐季经营现金流与情景一相同，Y2 Q2 现金仍跌破零线至 −83、Y2 Q3 为 −44，但若契约未违约可由 120 M 循环信贷过桥脱险（最低可用 +37）；情景三高息再融资叠加回款延迟（105 M 回款由 Y1 Q4–Y2 Q2 推迟至 Y3 Q1–Q3，400 M 浮息债务利率由 4% 跳至 8%，Y2 Q2 仅续借 50），现金暴跌至 −254 且连续四个季度为负，即使叠加 120 M 循环信贷仍短缺 134 并面临契约冻结，在第 3 年盈利到来前即被迫折价增发或重组。">
 <rect class="e05-danger-bg" x="40" y="102.9" width="540" height="65.1"/>
 <line class="e05-grid" x1="40" y1="37.7" x2="580" y2="37.7"/>
 <line class="e05-grid" x1="40" y1="70.3" x2="580" y2="70.3"/>

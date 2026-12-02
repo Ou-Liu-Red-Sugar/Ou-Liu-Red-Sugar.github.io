@@ -94,8 +94,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d03-cost-split-fig">
 <div class="ff-head"><p class="ff-title">收入怎样流向营业利润：变动成本、边际贡献与盈亏平衡</p><span class="ff-sub">先扣随量变动的支出，再用边际贡献填满固定成本池</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="收入分流示意图：营业收入先扣除随销量同步增减的变动成本，余下边际贡献优先填满短期刚性的固定成本池，跨过盈亏平衡线后的溢出部分直接转化为营业利润 EBIT。">
-<svg viewBox="0 0 720 195" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 195" role="img" aria-label="收入分流示意图：营业收入先扣除随销量同步增减的变动成本，余下边际贡献优先填满短期刚性的固定成本池，跨过盈亏平衡线后的溢出部分直接转化为营业利润 EBIT。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="d03-cs-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
     <marker id="d03-cs-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
@@ -146,9 +146,9 @@ This is reference material for the learner's current request. Use the supplied e
 <button type="button" class="d03-pill is-sc" data-d03-scenario="cost_up" aria-pressed="false">变动成本 +10%</button>
 </div>
 <div class="d03-sliders">
-<label class="d03-sbox"><span class="d03-shead"><span>销量变动</span><b data-d03-out="vol-lbl">+10%</b></span><input type="range" min="-30" max="40" step="5" value="10" data-d03-sl="vol"></label>
-<label class="d03-sbox"><span class="d03-shead"><span>平均售价变动</span><b data-d03-out="price-lbl">0%</b></span><input type="range" min="-15" max="15" step="1" value="0" data-d03-sl="price"></label>
-<label class="d03-sbox"><span class="d03-shead"><span>单位变动成本变动</span><b data-d03-out="cost-lbl">0%</b></span><input type="range" min="-10" max="20" step="1" value="0" data-d03-sl="cost"></label>
+<label class="d03-sbox"><span class="d03-shead"><span>销量变动</span><b data-d03-out="vol-lbl">+10%</b></span><input type="range" min="-30" max="40" step="5" value="10" data-d03-sl="vol" disabled></label>
+<label class="d03-sbox"><span class="d03-shead"><span>平均售价变动</span><b data-d03-out="price-lbl">0%</b></span><input type="range" min="-15" max="15" step="1" value="0" data-d03-sl="price" disabled></label>
+<label class="d03-sbox"><span class="d03-shead"><span>单位变动成本变动</span><b data-d03-out="cost-lbl">0%</b></span><input type="range" min="-10" max="20" step="1" value="0" data-d03-sl="cost" disabled></label>
 </div>
 <div class="d03-stage business-exchange" aria-label="单屏经营杠杆推演器默认展示高固定成本型（基期营收 100 M、变动成本 20 M、固定成本 60 M、基期 EBIT 20 M、DOL 4.0 倍、盈亏平衡收入 75 M）：销量上涨 10% 时营收升至 110 M、变动成本 22 M、固定成本锁在 60 M、EBIT 跃升至 28 M（+40%，营业利润率升至 25.5%）。另可切换均衡型（变动 50 M、固定 30 M、DOL 2.5 倍）与高变动型（变动 80 M、固定 10 M、DOL 2.0 倍），并比较提价 +10%、退坡 −20% 与单位变动成本 +10% 四种情景。">
 <div class="d03-panel">
@@ -173,7 +173,7 @@ This is reference material for the learner's current request. Use the supplied e
 <div class="d03-note" data-d03-out="note" aria-live="polite">纯销量杠杆：基期 DOL 为 4.0×，销量 +10% 令营业利润 +40%（营业利润率由 20% 变为 25.5%），且固定成本仍锁定在 60 M。</div>
 <figcaption>教学模型假设固定成本在当前产能区间内不发生台阶跃迁；点击上方快捷情景，可直观对照提价、扩量、退坡与原料涨价四条传导链。</figcaption>
 </figure>
-<script defer src="/notebook/operating-leverage/ui.js?v=20261127d"></script>
+<script defer src="/notebook/operating-leverage/ui.js?v=20261202a"></script>
 
 这组模拟把三种经营状态划清了界限。**增长期**里，只要产能尚有空余，高固定成本业务会释放极高的**增量营业利润率**（新增营业利润 ÷ 新增营收）；**保持期**里，营收零增长并不保证利润稳住，薪资与能耗随通胀微升就会悄悄侵蚀利润率；到了**退坡期**，高变动企业可顺手压缩进货保住微利，高固定企业却被折旧研发锁死，销量跌两成便逼近亏损。
 
@@ -188,8 +188,8 @@ This is reference material for the learner's current request. Use the supplied e
 <button type="button" class="d03-tab" data-d03-tab="intc" aria-pressed="false">INTC · 反向杠杆</button>
 <button type="button" class="d03-tab" data-d03-tab="cost" aria-pressed="false">COST · 高变动稳态</button>
 </div>
-<div class="rel-svg-wrap business-exchange" data-d03-panel="tsm" aria-label="TSM FY2023 至 FY2025 正向经营杠杆：营收增至 3.81 万亿新台币（FY25 +31.6%），固定折旧与研发被充分摊薄，毛利率升至 59.9%、费用率降至 9.1%，营业利润跃至 19,361 亿（+46.4%，增量营业利润率 67.1%）。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-d03-panel="tsm">
+<svg viewBox="0 0 720 175" role="img" aria-label="TSM FY2023 至 FY2025 正向经营杠杆：营收增至 3.81 万亿新台币（FY25 +31.6%），固定折旧与研发被充分摊薄，毛利率升至 59.9%、费用率降至 9.1%，营业利润跃至 19,361 亿（+46.4%，增量营业利润率 67.1%）。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d03-t-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="20" y="34" width="196" height="106" rx="10" fill="#f7faf8" stroke="#c8dad0" stroke-width="1.3"/>
   <text x="118" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">1. 营收量价齐升</text>
@@ -207,8 +207,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="602" y="118" text-anchor="middle" font-size="12" fill="#d7e8df">增量营业利润率 67.1%</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-d03-panel="intc" hidden aria-label="INTC FY2025 反向经营杠杆：设计分部赚 127.4 亿美元，但晶圆代工分部背负重资产、亏损 103.2 亿美元，期末厂房设备净值高达 1,054 亿而合并毛利率仅 34.8%，合并营业亏损 22.1 亿美元。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-d03-panel="intc" hidden>
+<svg viewBox="0 0 720 185" role="img" aria-label="INTC FY2025 反向经营杠杆：设计分部赚 127.4 亿美元，但晶圆代工分部背负重资产、亏损 103.2 亿美元，期末厂房设备净值高达 1,054 亿而合并毛利率仅 34.8%，合并营业亏损 22.1 亿美元。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d03-i-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
   <rect x="20" y="20" width="200" height="64" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
   <text x="120" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">设计分部 Products</text>
@@ -228,8 +228,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="603" y="124" text-anchor="middle" font-size="12" fill="#f7d6d0">两年重组费 91.6 亿</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-d03-panel="cost" hidden aria-label="COST FY2024 至 FY2026 高变动稳态：总收入增至 3,031.5 亿美元（+10.1%），商品成本稳占 87.2%、SG&amp;A 稳占 9.0%，营业利润 116.9 亿（+12.5%，杠杆仅约 1.2 倍），59.1 亿会员费贡献 50.6% 营业利润。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-d03-panel="cost" hidden>
+<svg viewBox="0 0 720 175" role="img" aria-label="COST FY2024 至 FY2026 高变动稳态：总收入增至 3,031.5 亿美元（+10.1%），商品成本稳占 87.2%、SG&amp;A 稳占 9.0%，营业利润 116.9 亿（+12.5%，杠杆仅约 1.2 倍），59.1 亿会员费贡献 50.6% 营业利润。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d03-c-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker></defs>
   <rect x="20" y="34" width="196" height="106" rx="10" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.3"/>
   <text x="118" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">1. 总收入稳增</text>
@@ -262,8 +262,8 @@ COST 走了另一条路。它主动把商品加价压到极薄，采购与门店
 
 <figure class="flow-figure" id="nb-d03-step-costs-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">扩张期两道转折：阶梯固定成本与同等 10% 冲击弹性</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="step" aria-pressed="true">阶梯固定成本</button><button type="button" data-ff-view-choice="shock" aria-pressed="false">同等 10% 冲击落差</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="step" aria-label="阶梯固定成本示意图：随着产能触顶建二期新厂或扩建三期，固定成本向上跃升台阶，跨台阶瞬间利润率短暂回落，直至新产能被订单填满。">
-<svg viewBox="0 0 720 195" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="step">
+<svg viewBox="0 0 720 195" role="img" aria-label="阶梯固定成本示意图：随着产能触顶建二期新厂或扩建三期，固定成本向上跃升台阶，跨台阶瞬间利润率短暂回落，直至新产能被订单填满。" xmlns="http://www.w3.org/2000/svg">
   <line x1="76" y1="160" x2="670" y2="160" stroke="#9da39e" stroke-width="1.4"/>
   <line x1="76" y1="160" x2="76" y2="24" stroke="#9da39e" stroke-width="1.4"/>
   <text x="66" y="36" text-anchor="end" font-size="12" fill="#5e6d65">成本</text>
@@ -279,8 +279,8 @@ COST 走了另一条路。它主动把商品加价压到极薄，采购与门店
   <text x="550" y="90" text-anchor="middle" font-size="12" fill="#5e6d65">跨台阶瞬间利润率回落</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="shock" hidden aria-label="同等 10% 冲击对均衡型业务营业利润的落差（基准营收 100、变动 50、固定 30、EBIT 20）：提价 +10% 令 EBIT 跃升 +50%，扩量 +10% 令 EBIT 升 +25%，单位变动成本涨 10% 令 EBIT 降 −25%。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="shock" hidden>
+<svg viewBox="0 0 720 190" role="img" aria-label="同等 10% 冲击对均衡型业务营业利润的落差（基准营收 100、变动 50、固定 30、EBIT 20）：提价 +10% 令 EBIT 跃升 +50%，扩量 +10% 令 EBIT 升 +25%，单位变动成本涨 10% 令 EBIT 降 −25%。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="30" font-size="13.5" font-weight="700" fill="#22392f">基准：营收 100 · 变动 50 · 固定 30 → EBIT 20</text>
   <line x1="330" y1="48" x2="330" y2="176" stroke="#b7c3b9" stroke-width="1.4"/>
   <text x="24" y="76" font-size="13.5" font-weight="700" fill="#23695a">提价 +10%（零新增变动）</text>

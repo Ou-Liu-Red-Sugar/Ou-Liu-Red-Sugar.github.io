@@ -8,7 +8,7 @@
 
 二级市场习惯给每只股票贴上一张单一主题标签——把重型机械龙头当成“AI 发电股”，或把零售与云巨头当成纯算力标的，再给整家公司的合并盈利套上同一个高景气估值倍数。可打开年报就会看到，绝大多数成熟上市公司都是一组**周期位置、资本密度与竞争壁垒截然不同的业务集合**。
 
-承接开篇[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)“先拆出一项主业，再放回公司整体”的脉络，以及[《成本结构与经营杠杆》](https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/)与[《技术创新与商业化》](https://ou-liu-red-sugar.github.io/zh/notebook/tech-innovation-commercialization/)的分析工具，本篇作为第二幕经营侧的收束篇，解决进入合并财务报表前的最后一道实务问题：怎样把一家复杂集团拆成可独立推演的经济单元，同时守住金融子公司隔离与底层共享资源的边界。
+承接开篇[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)“先拆出一项主业，再放回公司整体”的脉络，以及[《成本结构与经营杠杆》](https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/)与[《技术创新与商业化》](https://ou-liu-red-sugar.github.io/zh/notebook/tech-innovation-commercialization/)的分析工具，本篇作为卷三经营侧的收束篇，解决进入合并财务报表前的最后一道实务问题：怎样把一家复杂集团拆成可独立推演的经济单元，同时守住金融子公司隔离与底层共享资源的边界。
 
 ## 穿透单一代码：按客户驱动与资产池切分业务 {#nb-d08-unit-split}
 
@@ -36,7 +36,7 @@ CMI 2026 Q3 内部业务周期错位：上行端 Power Systems 前 9 个月 EBIT
 
 **点击切换 CAT 与 CMI 分部全景。按分部各自所处的周期位置独立建模，才能算准整家公司穿越周期的真实盈利中枢。**
 
-把两家公司的内部账本摊开，估值方法便不言自明：无论是 CAT 还是 CMI，都不能因为发电分部订单饱满，就把整家公司重估成没有周期波动的稳态成长股；稳妥的做法是给发电业务按在手积压与环评交期单独推演产能爬坡，同时给建筑机械或重卡发动机保留完整的历史下行周期回撤弹性[^cat-10q]，[^cat-10k]，[^cmi-10q]（例如在[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)的 CAT 案例中，二级市场买方对手盘之所以给出 623.94 美元高价，很大一部分分歧［B1–B3 合计 +139.15 美元/股］正是假定发电高利润率外溢的同时，建筑与矿业板块不再重演历史周期回撤）。
+把两家公司的内部账本摊开，估值方法便不言自明：无论是 CAT 还是 CMI，都不能因为发电分部订单饱满，就把整家公司重估成没有周期波动的稳态成长股；稳妥的做法是给发电业务按在手积压与环评交期单独推演产能爬坡，同时给建筑机械或重卡发动机保留完整的历史下行周期回撤弹性[^cat-10q]，[^cat-10k]，[^cmi-10q]（例如在[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)的 CAT 案例中，二级市场买方对手盘之所以给出 623.94 美元高价，很大一部分估值溢价分歧（合计约 +139.15 美元/股）正是假定发电高利润率外溢的同时，建筑与矿业板块不再重演历史周期回撤）。
 
 ## 制造主业与金融子公司的防火墙隔离 {#nb-d08-captive-finance}
 
@@ -52,7 +52,7 @@ CMI 2026 Q3 内部业务周期错位：上行端 Power Systems 前 9 个月 EBIT
 
 **凡附注提供补充合并分拆表（Supplemental Consolidating Data）的工业公司，估值与偿债测试一律先拆开制造端与金融端。**
 
-隔离核算同时守住两头：对 CAT 这类客户资信分散、不良率常年温和的设备龙头，把金融子公司的滚动短债（占合并一年内到期债务 130.35 亿美元中的 129.99 亿美元）从制造端剥离出去，才能看清制造主业极度稳健的现金缓冲[^cat-10q]；反过来对 DELL 这类在服务器竞争激烈期用金融服务替买方垫资的公司，单盯住 DFS 净融资应收款半年暴增 43.1% 至 204.30 亿美元、拖累合并经营现金流 64.04 亿美元，就能及时识破“利润前置入表、信用风险留给未来”的增长代价[^dell-10q]（在企业价值桥接中，金融子公司按独立金融机构的账面净资产与合理市净率单独计价后加回普通股权益，绝不把金融子公司的外部债务塞进制造业 EV 净债务桥，详见第三幕[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)）。
+隔离核算同时守住两头：对 CAT 这类客户资信分散、不良率常年温和的设备龙头，把金融子公司的滚动短债（占合并一年内到期债务 130.35 亿美元中的 129.99 亿美元）从制造端剥离出去，才能看清制造主业极度稳健的现金缓冲[^cat-10q]；反过来对 DELL 这类在服务器竞争激烈期用金融服务替买方垫资的公司，单盯住 DFS 净融资应收款半年暴增 43.1% 至 204.30 亿美元、拖累合并经营现金流 64.04 亿美元，就能及时识破“利润前置入表、信用风险留给未来”的增长代价[^dell-10q]（在企业价值桥接中，金融子公司按独立金融机构的账面净资产与合理市净率单独计价后加回普通股权益，绝不把金融子公司的外部债务塞进制造业 EV 净债务桥，详见卷五[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)）。
 
 ## 共享资源池与交接合并报表的三道规则 {#nb-d08-shared-interface}
 
@@ -68,7 +68,7 @@ CMI 2026 Q3 内部业务周期错位：上行端 Power Systems 前 9 个月 EBIT
 
 **分部加总估值（SOTP）最忌“只挑肥肉加总、忘扣共享骨架”——不可分割的底座费用必须在集团层面足额扣回。**
 
-到这里，第二幕经营侧从客户收费、成本杠杆、替代定价权、上下游利润分配、库存产能周期、技术商业化到多业务集合已经全部跑通。接下来带着这套分清主次与共享边界的业务拆解图回到会计准则一侧，在下一篇[《分部、共同成本与合并》](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/)里逐项核对分部间内部交易抵销、总部未分配成本与少数股东权益怎样合拢为归母净利润。
+到这里，卷二与卷三经营侧从客户收费、成本杠杆、替代定价权、上下游利润分配、库存产能周期、技术商业化到多业务集合已经全部跑通。接下来带着这套分清主次与共享边界的业务拆解图回到会计准则一侧，在下一篇[《分部、共同成本与合并》](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/)里逐项核对分部间内部交易抵销、总部未分配成本与少数股东权益怎样合拢为归母净利润。
 
 [^cat-10q]: Caterpillar Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交，Note 16 分部业绩与铁路业务内部重划、780 亿美元积压、建筑工程机械去库存，以及 MP&E 与 Cat Financial 补充合并分拆数据。
 [^cat-10k]: Caterpillar Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm)，历史分部周期营业利润率与下行经营杠杆基准。

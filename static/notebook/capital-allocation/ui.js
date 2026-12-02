@@ -53,6 +53,9 @@
     var levInput = root.querySelector('[data-e07-input="lev"]');
     var reinvInput = root.querySelector('[data-e07-input="reinv"]');
     var roiicInput = root.querySelector('[data-e07-input="roiic"]');
+    if (levInput) levInput.disabled = false;
+    if (reinvInput) reinvInput.disabled = false;
+    if (roiicInput) roiicInput.disabled = false;
 
     var state = {
       presetKey: "compounder",

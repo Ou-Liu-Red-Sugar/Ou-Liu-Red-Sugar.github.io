@@ -1361,6 +1361,11 @@
 .route-strip .rs-optional strong { margin-right: 6px; color: var(--ff-ink); }
 .route-strip .rs-optional span { display: inline-block; margin: 2px 4px 2px 0; padding: 0 7px; border-radius: 9px; background: #eef0eb; font-size: 11.5px; }
 .route-strip .rs-here { border-color: #b9d0c2 !important; background: #f3f8f4 !important; }
+.route-strip.route-strip-7 .rl-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 14px; row-gap: 12px; }
+.route-strip.route-strip-7 .rl-steps li + li::before,
+.route-strip.route-strip-7 .rl-steps li + li::after { display: none; }
+.ff-bars .fb-badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; background: #eaf3ed; color: #145343; font-size: 11.5px; font-weight: 650; }
+.ff-bars .fb-badge-amber { background: #fbf1e4; color: #8f6033; }
 
 /* Fan-out: one holding read three ways. */
 .fan-out .fo-grid { display: grid; grid-template-columns: minmax(0, .75fr) 48px minmax(0, 1.7fr); align-items: stretch; }

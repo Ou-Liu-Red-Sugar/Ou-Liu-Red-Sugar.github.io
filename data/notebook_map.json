@@ -869,7 +869,8 @@
       "NB-A01",
       "NB-A03",
       "NB-P01",
-      "NB-E06"
+      "NB-E06",
+      "NB-E07"
     ],
     "NB-F02": [
       "NB-A05",
@@ -903,7 +904,8 @@
     ],
     "NB-M02": [
       "NB-F05",
-      "NB-P01"
+      "NB-P01",
+      "NB-F06"
     ],
     "NB-M03": [
       "NB-M02",
@@ -1159,9 +1161,9 @@
       "status": "available",
       "url": "/zh/notebook/stock-types-issuance-trading/",
       "reading_profile": {
-        "difficulty": "进阶",
+        "difficulty": "入门",
         "depth": "详解",
-        "note": "需同时区分股份权利、授予与出售时点，以及存托证券与原股的对应关系，正文用多个真实安排展开这些联系。"
+        "note": "先辨认普通股、优先股、多类表决权与存托证券的基础权利和交易形式，不预设复杂财报或估值训练。"
       }
     },
     {
@@ -1250,9 +1252,9 @@
       "status": "available",
       "url": "/zh/notebook/portfolio-diversification-hedging/",
       "reading_profile": {
-        "difficulty": "入门",
+        "difficulty": "进阶",
         "depth": "详解",
-        "note": "从单票仓位和 VOO 穿透出发，结合两段真实宏观冲击数据建立跨资产与合约对冲的直觉，不涉及复杂回归或衍生品定价计算。"
+        "note": "从单票仓位和 VOO 穿透出发，结合两段真实宏观冲击数据串联相关性漂移、跨资产分散与对冲权衡，需要综合风险暴露视角。"
       }
     },
     {
@@ -1354,7 +1356,7 @@
       "status": "available",
       "url": "/zh/notebook/value-chain-profit-allocation/",
       "reading_profile": {
-        "difficulty": "进阶",
+        "difficulty": "深度实务",
         "depth": "详解",
         "note": "围绕 2026 年 AI 资本开支五层价值链，拆解利润池分配、客户预付款 1–4 季提前兑现、表外租赁担保与厂商融资回流机制。"
       }
@@ -1367,7 +1369,7 @@
       "status": "available",
       "url": "/zh/notebook/demand-inventory-capacity-cycles/",
       "reading_profile": {
-        "difficulty": "进阶",
+        "difficulty": "深度实务",
         "depth": "详解",
         "note": "以 2026 年 AI 算力投资链为样本，拆解短周期服务器弹性与 1.34 万亿表外租赁棘轮的冲突、五档买方跑道分层、卖方 0–8 季传导时滞与多业务周期错位。"
       }
@@ -1406,9 +1408,9 @@
       "status": "available",
       "url": "/zh/notebook/segments-shared-costs-consolidation/",
       "reading_profile": {
-        "difficulty": "入门",
+        "difficulty": "进阶",
         "depth": "详解",
-        "note": "围绕 KO 与 GOOGL 真实 10-K 分部表与合并调节，逐层建立 CODM 分部口径、内部交易抵销、总部共同成本与三档持股并表边界的核算直觉。"
+        "note": "承接多业务集团拆分，围绕 KO 与 GOOGL 真实 10-K 分部表梳理 CODM 划界、内部交易消抵与权益法并表，需要具备三表与分部阅读基础。"
       }
     },
     {
@@ -1459,7 +1461,7 @@
       "url": "/zh/notebook/facts-judgments-price-firewall/",
       "reading_profile": {
         "difficulty": "进阶",
-        "depth": "详解",
+        "depth": "概览",
         "note": "建立可核对事实、定量推算与机制判断的三层底稿纪律，厘清现价进入估值分析的四条受控通道与反身性边界，并说明多路径加显式余量及事后基本面复核的原理。"
       }
     },
@@ -1471,7 +1473,7 @@
       "status": "available",
       "url": "/zh/notebook/business-paths-drivers-remainder/",
       "reading_profile": {
-        "difficulty": "进阶",
+        "difficulty": "深度实务",
         "depth": "详解",
         "note": "掌握从在手合同与物理瓶颈构建 1–3 年演化路径、校准敏感驱动凸性、保留显式余量及统合跨公司共享行业情景的完整方法。"
       }
@@ -1484,7 +1486,7 @@
       "status": "available",
       "url": "/zh/notebook/value-composition-staged-discount-multiples/",
       "reading_profile": {
-        "difficulty": "进阶",
+        "difficulty": "深度实务",
         "depth": "详解",
         "note": "掌握企业价值三层拆解、基于国债曲线与隐含 ERP 的分阶段折现率、非价格风险系数 λ 校核，以及隐含倍数输出反推检验。"
       }
@@ -1497,7 +1499,7 @@
       "status": "available",
       "url": "/zh/notebook/claims-bridge-minsky-posture/",
       "reading_profile": {
-        "difficulty": "进阶",
+        "difficulty": "深度实务",
         "depth": "详解",
         "note": "建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，说明扣 CapEx 后投机或庞氏公司的融资节点与窗口分层约束。"
       }
@@ -1523,7 +1525,7 @@
       "status": "available",
       "url": "/zh/notebook/counterparty-analysis-firewall/",
       "reading_profile": {
-        "difficulty": "进阶",
+        "difficulty": "深度实务",
         "depth": "详解",
         "note": "建立站在交易对手盘一侧的非价格钢人论证、A/B/C/D 四步序贯价差拆解、原件勘误与前向基本面复盘方法。"
       }
@@ -1537,7 +1539,7 @@
       "url": "/zh/notebook/account-goals-capital-hurdles/",
       "reading_profile": {
         "difficulty": "进阶",
-        "depth": "详解",
+        "depth": "概览",
         "note": "建立账户约束决策表、扣除短债基准与保护税费摩擦的净进攻补偿门槛瀑布、决定性未知筛查及短债干粉默认态。"
       }
     },
@@ -1549,7 +1551,7 @@
       "status": "available",
       "url": "/zh/notebook/portfolio-two-layer-protection/",
       "reading_profile": {
-        "difficulty": "进阶",
+        "difficulty": "深度实务",
         "depth": "详解",
         "note": "围绕单路径生存底线与风险收益守恒，建立共同暴露上限、生息短债储备与阶段性期权／期货对冲相结合的两层组合防线。"
       }
@@ -1576,7 +1578,7 @@
       "url": "/zh/notebook/agent-collaboration-judgment-verification/",
       "reading_profile": {
         "difficulty": "进阶",
-        "depth": "详解",
+        "depth": "概览",
         "note": "厘清研究者、Agent 与确定性程序在广谱一手研究中的职责边界，建立三层结构化底稿、提交日冻结、五档披露质量标记与电话会原话价格隔离流程。"
       }
     },
@@ -1588,7 +1590,7 @@
       "status": "available",
       "url": "/zh/notebook/cross-company-three-statements/",
       "reading_profile": {
-        "difficulty": "进阶",
+        "difficulty": "深度实务",
         "depth": "详解",
         "note": "讲解如何把多家上下游企业的利润表、资产负债表与现金流量表连成可客观核验的产业链对账网，并以 AI 资本开支资金链演示跨表风险识别。"
       }
@@ -2024,9 +2026,9 @@
         "status": "available",
         "url": "/zh/notebook/stock-types-issuance-trading/",
         "reading_profile": {
-          "difficulty": "进阶",
+          "difficulty": "入门",
           "depth": "详解",
-          "note": "需同时区分股份权利、授予与出售时点，以及存托证券与原股的对应关系，正文用多个真实安排展开这些联系。"
+          "note": "先辨认普通股、优先股、多类表决权与存托证券的基础权利和交易形式，不预设复杂财报或估值训练。"
         }
       },
       {
@@ -2115,9 +2117,9 @@
         "status": "available",
         "url": "/zh/notebook/portfolio-diversification-hedging/",
         "reading_profile": {
-          "difficulty": "入门",
+          "difficulty": "进阶",
           "depth": "详解",
-          "note": "从单票仓位和 VOO 穿透出发，结合两段真实宏观冲击数据建立跨资产与合约对冲的直觉，不涉及复杂回归或衍生品定价计算。"
+          "note": "从单票仓位和 VOO 穿透出发，结合两段真实宏观冲击数据串联相关性漂移、跨资产分散与对冲权衡，需要综合风险暴露视角。"
         }
       },
       {
@@ -2279,9 +2281,9 @@
           "status": "available",
           "url": "/zh/notebook/stock-types-issuance-trading/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "入门",
             "depth": "详解",
-            "note": "需同时区分股份权利、授予与出售时点，以及存托证券与原股的对应关系，正文用多个真实安排展开这些联系。"
+            "note": "先辨认普通股、优先股、多类表决权与存托证券的基础权利和交易形式，不预设复杂财报或估值训练。"
           }
         }
       },
@@ -2294,9 +2296,9 @@
           "status": "available",
           "url": "/zh/notebook/stock-types-issuance-trading/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "入门",
             "depth": "详解",
-            "note": "需同时区分股份权利、授予与出售时点，以及存托证券与原股的对应关系，正文用多个真实安排展开这些联系。"
+            "note": "先辨认普通股、优先股、多类表决权与存托证券的基础权利和交易形式，不预设复杂财报或估值训练。"
           }
         },
         "previous": {
@@ -2348,9 +2350,9 @@
           "status": "available",
           "url": "/zh/notebook/stock-types-issuance-trading/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "入门",
             "depth": "详解",
-            "note": "需同时区分股份权利、授予与出售时点，以及存托证券与原股的对应关系，正文用多个真实安排展开这些联系。"
+            "note": "先辨认普通股、优先股、多类表决权与存托证券的基础权利和交易形式，不预设复杂财报或估值训练。"
           }
         },
         "next": {
@@ -2566,9 +2568,9 @@
           "status": "available",
           "url": "/zh/notebook/portfolio-diversification-hedging/",
           "reading_profile": {
-            "difficulty": "入门",
+            "difficulty": "进阶",
             "depth": "详解",
-            "note": "从单票仓位和 VOO 穿透出发，结合两段真实宏观冲击数据建立跨资产与合约对冲的直觉，不涉及复杂回归或衍生品定价计算。"
+            "note": "从单票仓位和 VOO 穿透出发，结合两段真实宏观冲击数据串联相关性漂移、跨资产分散与对冲权衡，需要综合风险暴露视角。"
           }
         }
       },
@@ -2581,9 +2583,9 @@
           "status": "available",
           "url": "/zh/notebook/portfolio-diversification-hedging/",
           "reading_profile": {
-            "difficulty": "入门",
+            "difficulty": "进阶",
             "depth": "详解",
-            "note": "从单票仓位和 VOO 穿透出发，结合两段真实宏观冲击数据建立跨资产与合约对冲的直觉，不涉及复杂回归或衍生品定价计算。"
+            "note": "从单票仓位和 VOO 穿透出发，结合两段真实宏观冲击数据串联相关性漂移、跨资产分散与对冲权衡，需要综合风险暴露视角。"
           }
         },
         "previous": {
@@ -2635,9 +2637,9 @@
           "status": "available",
           "url": "/zh/notebook/portfolio-diversification-hedging/",
           "reading_profile": {
-            "difficulty": "入门",
+            "difficulty": "进阶",
             "depth": "详解",
-            "note": "从单票仓位和 VOO 穿透出发，结合两段真实宏观冲击数据建立跨资产与合约对冲的直觉，不涉及复杂回归或衍生品定价计算。"
+            "note": "从单票仓位和 VOO 穿透出发，结合两段真实宏观冲击数据串联相关性漂移、跨资产分散与对冲权衡，需要综合风险暴露视角。"
           }
         },
         "next": {
@@ -2894,7 +2896,7 @@
           "status": "available",
           "url": "/zh/notebook/value-chain-profit-allocation/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "围绕 2026 年 AI 资本开支五层价值链，拆解利润池分配、客户预付款 1–4 季提前兑现、表外租赁担保与厂商融资回流机制。"
           }
@@ -2909,7 +2911,7 @@
           "status": "available",
           "url": "/zh/notebook/value-chain-profit-allocation/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "围绕 2026 年 AI 资本开支五层价值链，拆解利润池分配、客户预付款 1–4 季提前兑现、表外租赁担保与厂商融资回流机制。"
           }
@@ -2935,7 +2937,7 @@
           "status": "available",
           "url": "/zh/notebook/demand-inventory-capacity-cycles/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "以 2026 年 AI 算力投资链为样本，拆解短周期服务器弹性与 1.34 万亿表外租赁棘轮的冲突、五档买方跑道分层、卖方 0–8 季传导时滞与多业务周期错位。"
           }
@@ -2950,7 +2952,7 @@
           "status": "available",
           "url": "/zh/notebook/demand-inventory-capacity-cycles/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "以 2026 年 AI 算力投资链为样本，拆解短周期服务器弹性与 1.34 万亿表外租赁棘轮的冲突、五档买方跑道分层、卖方 0–8 季传导时滞与多业务周期错位。"
           }
@@ -2963,7 +2965,7 @@
           "status": "available",
           "url": "/zh/notebook/value-chain-profit-allocation/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "围绕 2026 年 AI 资本开支五层价值链，拆解利润池分配、客户预付款 1–4 季提前兑现、表外租赁担保与厂商融资回流机制。"
           }
@@ -3004,7 +3006,7 @@
           "status": "available",
           "url": "/zh/notebook/demand-inventory-capacity-cycles/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "以 2026 年 AI 算力投资链为样本，拆解短周期服务器弹性与 1.34 万亿表外租赁棘轮的冲突、五档买方跑道分层、卖方 0–8 季传导时滞与多业务周期错位。"
           }
@@ -3058,9 +3060,9 @@
           "status": "available",
           "url": "/zh/notebook/segments-shared-costs-consolidation/",
           "reading_profile": {
-            "difficulty": "入门",
+            "difficulty": "进阶",
             "depth": "详解",
-            "note": "围绕 KO 与 GOOGL 真实 10-K 分部表与合并调节，逐层建立 CODM 分部口径、内部交易抵销、总部共同成本与三档持股并表边界的核算直觉。"
+            "note": "承接多业务集团拆分，围绕 KO 与 GOOGL 真实 10-K 分部表梳理 CODM 划界、内部交易消抵与权益法并表，需要具备三表与分部阅读基础。"
           }
         }
       },
@@ -3073,9 +3075,9 @@
           "status": "available",
           "url": "/zh/notebook/segments-shared-costs-consolidation/",
           "reading_profile": {
-            "difficulty": "入门",
+            "difficulty": "进阶",
             "depth": "详解",
-            "note": "围绕 KO 与 GOOGL 真实 10-K 分部表与合并调节，逐层建立 CODM 分部口径、内部交易抵销、总部共同成本与三档持股并表边界的核算直觉。"
+            "note": "承接多业务集团拆分，围绕 KO 与 GOOGL 真实 10-K 分部表梳理 CODM 划界、内部交易消抵与权益法并表，需要具备三表与分部阅读基础。"
           }
         },
         "previous": {
@@ -3127,9 +3129,9 @@
           "status": "available",
           "url": "/zh/notebook/segments-shared-costs-consolidation/",
           "reading_profile": {
-            "difficulty": "入门",
+            "difficulty": "进阶",
             "depth": "详解",
-            "note": "围绕 KO 与 GOOGL 真实 10-K 分部表与合并调节，逐层建立 CODM 分部口径、内部交易抵销、总部共同成本与三档持股并表边界的核算直觉。"
+            "note": "承接多业务集团拆分，围绕 KO 与 GOOGL 真实 10-K 分部表梳理 CODM 划界、内部交易消抵与权益法并表，需要具备三表与分部阅读基础。"
           }
         },
         "next": {
@@ -3223,7 +3225,7 @@
           "url": "/zh/notebook/facts-judgments-price-firewall/",
           "reading_profile": {
             "difficulty": "进阶",
-            "depth": "详解",
+            "depth": "概览",
             "note": "建立可核对事实、定量推算与机制判断的三层底稿纪律，厘清现价进入估值分析的四条受控通道与反身性边界，并说明多路径加显式余量及事后基本面复核的原理。"
           }
         }
@@ -3238,7 +3240,7 @@
           "url": "/zh/notebook/facts-judgments-price-firewall/",
           "reading_profile": {
             "difficulty": "进阶",
-            "depth": "详解",
+            "depth": "概览",
             "note": "建立可核对事实、定量推算与机制判断的三层底稿纪律，厘清现价进入估值分析的四条受控通道与反身性边界，并说明多路径加显式余量及事后基本面复核的原理。"
           }
         },
@@ -3263,7 +3265,7 @@
           "status": "available",
           "url": "/zh/notebook/business-paths-drivers-remainder/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "掌握从在手合同与物理瓶颈构建 1–3 年演化路径、校准敏感驱动凸性、保留显式余量及统合跨公司共享行业情景的完整方法。"
           }
@@ -3278,7 +3280,7 @@
           "status": "available",
           "url": "/zh/notebook/business-paths-drivers-remainder/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "掌握从在手合同与物理瓶颈构建 1–3 年演化路径、校准敏感驱动凸性、保留显式余量及统合跨公司共享行业情景的完整方法。"
           }
@@ -3292,7 +3294,7 @@
           "url": "/zh/notebook/facts-judgments-price-firewall/",
           "reading_profile": {
             "difficulty": "进阶",
-            "depth": "详解",
+            "depth": "概览",
             "note": "建立可核对事实、定量推算与机制判断的三层底稿纪律，厘清现价进入估值分析的四条受控通道与反身性边界，并说明多路径加显式余量及事后基本面复核的原理。"
           }
         },
@@ -3304,7 +3306,7 @@
           "status": "available",
           "url": "/zh/notebook/value-composition-staged-discount-multiples/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "掌握企业价值三层拆解、基于国债曲线与隐含 ERP 的分阶段折现率、非价格风险系数 λ 校核，以及隐含倍数输出反推检验。"
           }
@@ -3319,7 +3321,7 @@
           "status": "available",
           "url": "/zh/notebook/value-composition-staged-discount-multiples/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "掌握企业价值三层拆解、基于国债曲线与隐含 ERP 的分阶段折现率、非价格风险系数 λ 校核，以及隐含倍数输出反推检验。"
           }
@@ -3332,7 +3334,7 @@
           "status": "available",
           "url": "/zh/notebook/business-paths-drivers-remainder/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "掌握从在手合同与物理瓶颈构建 1–3 年演化路径、校准敏感驱动凸性、保留显式余量及统合跨公司共享行业情景的完整方法。"
           }
@@ -3345,7 +3347,7 @@
           "status": "available",
           "url": "/zh/notebook/claims-bridge-minsky-posture/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，说明扣 CapEx 后投机或庞氏公司的融资节点与窗口分层约束。"
           }
@@ -3360,7 +3362,7 @@
           "status": "available",
           "url": "/zh/notebook/claims-bridge-minsky-posture/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，说明扣 CapEx 后投机或庞氏公司的融资节点与窗口分层约束。"
           }
@@ -3373,7 +3375,7 @@
           "status": "available",
           "url": "/zh/notebook/value-composition-staged-discount-multiples/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "掌握企业价值三层拆解、基于国债曲线与隐含 ERP 的分阶段折现率、非价格风险系数 λ 校核，以及隐含倍数输出反推检验。"
           }
@@ -3414,7 +3416,7 @@
           "status": "available",
           "url": "/zh/notebook/claims-bridge-minsky-posture/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，说明扣 CapEx 后投机或庞氏公司的融资节点与窗口分层约束。"
           }
@@ -3427,7 +3429,7 @@
           "status": "available",
           "url": "/zh/notebook/counterparty-analysis-firewall/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "建立站在交易对手盘一侧的非价格钢人论证、A/B/C/D 四步序贯价差拆解、原件勘误与前向基本面复盘方法。"
           }
@@ -3442,7 +3444,7 @@
           "status": "available",
           "url": "/zh/notebook/counterparty-analysis-firewall/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "建立站在交易对手盘一侧的非价格钢人论证、A/B/C/D 四步序贯价差拆解、原件勘误与前向基本面复盘方法。"
           }
@@ -3469,7 +3471,7 @@
           "url": "/zh/notebook/account-goals-capital-hurdles/",
           "reading_profile": {
             "difficulty": "进阶",
-            "depth": "详解",
+            "depth": "概览",
             "note": "建立账户约束决策表、扣除短债基准与保护税费摩擦的净进攻补偿门槛瀑布、决定性未知筛查及短债干粉默认态。"
           }
         }
@@ -3484,7 +3486,7 @@
           "url": "/zh/notebook/account-goals-capital-hurdles/",
           "reading_profile": {
             "difficulty": "进阶",
-            "depth": "详解",
+            "depth": "概览",
             "note": "建立账户约束决策表、扣除短债基准与保护税费摩擦的净进攻补偿门槛瀑布、决定性未知筛查及短债干粉默认态。"
           }
         },
@@ -3496,7 +3498,7 @@
           "status": "available",
           "url": "/zh/notebook/counterparty-analysis-firewall/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "建立站在交易对手盘一侧的非价格钢人论证、A/B/C/D 四步序贯价差拆解、原件勘误与前向基本面复盘方法。"
           }
@@ -3509,7 +3511,7 @@
           "status": "available",
           "url": "/zh/notebook/portfolio-two-layer-protection/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "围绕单路径生存底线与风险收益守恒，建立共同暴露上限、生息短债储备与阶段性期权／期货对冲相结合的两层组合防线。"
           }
@@ -3524,7 +3526,7 @@
           "status": "available",
           "url": "/zh/notebook/portfolio-two-layer-protection/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "围绕单路径生存底线与风险收益守恒，建立共同暴露上限、生息短债储备与阶段性期权／期货对冲相结合的两层组合防线。"
           }
@@ -3538,7 +3540,7 @@
           "url": "/zh/notebook/account-goals-capital-hurdles/",
           "reading_profile": {
             "difficulty": "进阶",
-            "depth": "详解",
+            "depth": "概览",
             "note": "建立账户约束决策表、扣除短债基准与保护税费摩擦的净进攻补偿门槛瀑布、决定性未知筛查及短债干粉默认态。"
           }
         },
@@ -3578,7 +3580,7 @@
           "status": "available",
           "url": "/zh/notebook/portfolio-two-layer-protection/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "围绕单路径生存底线与风险收益守恒，建立共同暴露上限、生息短债储备与阶段性期权／期货对冲相结合的两层组合防线。"
           }
@@ -3592,7 +3594,7 @@
           "url": "/zh/notebook/agent-collaboration-judgment-verification/",
           "reading_profile": {
             "difficulty": "进阶",
-            "depth": "详解",
+            "depth": "概览",
             "note": "厘清研究者、Agent 与确定性程序在广谱一手研究中的职责边界，建立三层结构化底稿、提交日冻结、五档披露质量标记与电话会原话价格隔离流程。"
           }
         }
@@ -3607,7 +3609,7 @@
           "url": "/zh/notebook/agent-collaboration-judgment-verification/",
           "reading_profile": {
             "difficulty": "进阶",
-            "depth": "详解",
+            "depth": "概览",
             "note": "厘清研究者、Agent 与确定性程序在广谱一手研究中的职责边界，建立三层结构化底稿、提交日冻结、五档披露质量标记与电话会原话价格隔离流程。"
           }
         },
@@ -3632,7 +3634,7 @@
           "status": "available",
           "url": "/zh/notebook/cross-company-three-statements/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "讲解如何把多家上下游企业的利润表、资产负债表与现金流量表连成可客观核验的产业链对账网，并以 AI 资本开支资金链演示跨表风险识别。"
           }
@@ -3647,7 +3649,7 @@
           "status": "available",
           "url": "/zh/notebook/cross-company-three-statements/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "讲解如何把多家上下游企业的利润表、资产负债表与现金流量表连成可客观核验的产业链对账网，并以 AI 资本开支资金链演示跨表风险识别。"
           }
@@ -3661,7 +3663,7 @@
           "url": "/zh/notebook/agent-collaboration-judgment-verification/",
           "reading_profile": {
             "difficulty": "进阶",
-            "depth": "详解",
+            "depth": "概览",
             "note": "厘清研究者、Agent 与确定性程序在广谱一手研究中的职责边界，建立三层结构化底稿、提交日冻结、五档披露质量标记与电话会原话价格隔离流程。"
           }
         },
@@ -3701,7 +3703,7 @@
           "status": "available",
           "url": "/zh/notebook/cross-company-three-statements/",
           "reading_profile": {
-            "difficulty": "进阶",
+            "difficulty": "深度实务",
             "depth": "详解",
             "note": "讲解如何把多家上下游企业的利润表、资产负债表与现金流量表连成可客观核验的产业链对账网，并以 AI 资本开支资金链演示跨表风险识别。"
           }
@@ -4031,9 +4033,9 @@
             "status": "available",
             "url": "/zh/notebook/stock-types-issuance-trading/",
             "reading_profile": {
-              "difficulty": "进阶",
+              "difficulty": "入门",
               "depth": "详解",
-              "note": "需同时区分股份权利、授予与出售时点，以及存托证券与原股的对应关系，正文用多个真实安排展开这些联系。"
+              "note": "先辨认普通股、优先股、多类表决权与存托证券的基础权利和交易形式，不预设复杂财报或估值训练。"
             }
           },
           {
@@ -4122,9 +4124,9 @@
             "status": "available",
             "url": "/zh/notebook/portfolio-diversification-hedging/",
             "reading_profile": {
-              "difficulty": "入门",
+              "difficulty": "进阶",
               "depth": "详解",
-              "note": "从单票仓位和 VOO 穿透出发，结合两段真实宏观冲击数据建立跨资产与合约对冲的直觉，不涉及复杂回归或衍生品定价计算。"
+              "note": "从单票仓位和 VOO 穿透出发，结合两段真实宏观冲击数据串联相关性漂移、跨资产分散与对冲权衡，需要综合风险暴露视角。"
             }
           }
         ],
@@ -4259,7 +4261,7 @@
             "status": "available",
             "url": "/zh/notebook/value-chain-profit-allocation/",
             "reading_profile": {
-              "difficulty": "进阶",
+              "difficulty": "深度实务",
               "depth": "详解",
               "note": "围绕 2026 年 AI 资本开支五层价值链，拆解利润池分配、客户预付款 1–4 季提前兑现、表外租赁担保与厂商融资回流机制。"
             }
@@ -4272,7 +4274,7 @@
             "status": "available",
             "url": "/zh/notebook/demand-inventory-capacity-cycles/",
             "reading_profile": {
-              "difficulty": "进阶",
+              "difficulty": "深度实务",
               "depth": "详解",
               "note": "以 2026 年 AI 算力投资链为样本，拆解短周期服务器弹性与 1.34 万亿表外租赁棘轮的冲突、五档买方跑道分层、卖方 0–8 季传导时滞与多业务周期错位。"
             }
@@ -4326,9 +4328,9 @@
             "status": "available",
             "url": "/zh/notebook/segments-shared-costs-consolidation/",
             "reading_profile": {
-              "difficulty": "入门",
+              "difficulty": "进阶",
               "depth": "详解",
-              "note": "围绕 KO 与 GOOGL 真实 10-K 分部表与合并调节，逐层建立 CODM 分部口径、内部交易抵销、总部共同成本与三档持股并表边界的核算直觉。"
+              "note": "承接多业务集团拆分，围绕 KO 与 GOOGL 真实 10-K 分部表梳理 CODM 划界、内部交易消抵与权益法并表，需要具备三表与分部阅读基础。"
             }
           },
           {
@@ -4396,7 +4398,7 @@
             "url": "/zh/notebook/facts-judgments-price-firewall/",
             "reading_profile": {
               "difficulty": "进阶",
-              "depth": "详解",
+              "depth": "概览",
               "note": "建立可核对事实、定量推算与机制判断的三层底稿纪律，厘清现价进入估值分析的四条受控通道与反身性边界，并说明多路径加显式余量及事后基本面复核的原理。"
             }
           },
@@ -4408,7 +4410,7 @@
             "status": "available",
             "url": "/zh/notebook/business-paths-drivers-remainder/",
             "reading_profile": {
-              "difficulty": "进阶",
+              "difficulty": "深度实务",
               "depth": "详解",
               "note": "掌握从在手合同与物理瓶颈构建 1–3 年演化路径、校准敏感驱动凸性、保留显式余量及统合跨公司共享行业情景的完整方法。"
             }
@@ -4421,7 +4423,7 @@
             "status": "available",
             "url": "/zh/notebook/value-composition-staged-discount-multiples/",
             "reading_profile": {
-              "difficulty": "进阶",
+              "difficulty": "深度实务",
               "depth": "详解",
               "note": "掌握企业价值三层拆解、基于国债曲线与隐含 ERP 的分阶段折现率、非价格风险系数 λ 校核，以及隐含倍数输出反推检验。"
             }
@@ -4434,7 +4436,7 @@
             "status": "available",
             "url": "/zh/notebook/claims-bridge-minsky-posture/",
             "reading_profile": {
-              "difficulty": "进阶",
+              "difficulty": "深度实务",
               "depth": "详解",
               "note": "建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，说明扣 CapEx 后投机或庞氏公司的融资节点与窗口分层约束。"
             }
@@ -4460,7 +4462,7 @@
             "status": "available",
             "url": "/zh/notebook/counterparty-analysis-firewall/",
             "reading_profile": {
-              "difficulty": "进阶",
+              "difficulty": "深度实务",
               "depth": "详解",
               "note": "建立站在交易对手盘一侧的非价格钢人论证、A/B/C/D 四步序贯价差拆解、原件勘误与前向基本面复盘方法。"
             }
@@ -4488,7 +4490,7 @@
             "url": "/zh/notebook/account-goals-capital-hurdles/",
             "reading_profile": {
               "difficulty": "进阶",
-              "depth": "详解",
+              "depth": "概览",
               "note": "建立账户约束决策表、扣除短债基准与保护税费摩擦的净进攻补偿门槛瀑布、决定性未知筛查及短债干粉默认态。"
             }
           },
@@ -4500,7 +4502,7 @@
             "status": "available",
             "url": "/zh/notebook/portfolio-two-layer-protection/",
             "reading_profile": {
-              "difficulty": "进阶",
+              "difficulty": "深度实务",
               "depth": "详解",
               "note": "围绕单路径生存底线与风险收益守恒，建立共同暴露上限、生息短债储备与阶段性期权／期货对冲相结合的两层组合防线。"
             }
@@ -4541,7 +4543,7 @@
             "url": "/zh/notebook/agent-collaboration-judgment-verification/",
             "reading_profile": {
               "difficulty": "进阶",
-              "depth": "详解",
+              "depth": "概览",
               "note": "厘清研究者、Agent 与确定性程序在广谱一手研究中的职责边界，建立三层结构化底稿、提交日冻结、五档披露质量标记与电话会原话价格隔离流程。"
             }
           },
@@ -4553,7 +4555,7 @@
             "status": "available",
             "url": "/zh/notebook/cross-company-three-statements/",
             "reading_profile": {
-              "difficulty": "进阶",
+              "difficulty": "深度实务",
               "depth": "详解",
               "note": "讲解如何把多家上下游企业的利润表、资产负债表与现金流量表连成可客观核验的产业链对账网，并以 AI 资本开支资金链演示跨表风险识别。"
             }

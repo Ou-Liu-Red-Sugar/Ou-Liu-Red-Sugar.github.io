@@ -89,8 +89,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-n08-float-cycle">
 <div class="ff-head"><p class="ff-title">保险双引擎闭环：先收保费沉淀浮存金，承保决定资金成本（BRK 2025）</p><span class="ff-sub">承保盈利 94.6 亿 ÷ 平均浮存金 1,735 亿 ≈ 负 5.5% 资金成本</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="BRK 2025 保险双引擎闭环：投保人预缴保费沉淀为 1,760 亿美元浮存金池，一端产生 94.6 亿美元税前承保盈利（税后 72.6 亿），使浮存金成本约为 −5.5%，另一端投入资产组合产生 125.1 亿美元税后投资收益。">
-<svg viewBox="0 0 720 205" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 205" role="img" aria-label="BRK 2025 保险双引擎闭环：投保人预缴保费沉淀为 1,760 亿美元浮存金池，一端产生 94.6 亿美元税前承保盈利（税后 72.6 亿），使浮存金成本约为 −5.5%，另一端投入资产组合产生 125.1 亿美元税后投资收益。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="n08-m-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
     <marker id="n08-m-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
@@ -130,8 +130,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-n08-combined-ratio" data-ff-views>
 <div class="ff-head"><p class="ff-title">综合成本率透视镜：剥离巨灾与渠道费用结构（2025）</p><div class="ff-switch" role="group" aria-label="切换保险公司视图" hidden><button type="button" data-ff-view-choice="cb" aria-pressed="true">CB 85.7% 拆解</button><button type="button" data-ff-view-choice="brk" aria-pressed="false">BRK 渠道对照</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="cb" aria-label="Chubb 2025 财险综合成本率 85.7% 瀑布拆解：当年剔巨灾正常赔付 55.3%，加巨灾赔付 6.3%，减往年准备金有利释放 2.5%，得报告赔付率 59.1%；加保单获取与管理费用率 26.6%，合计 85.7%，距 100% 盈亏线留出 14.3% 承保利润。">
-<svg viewBox="0 0 720 225" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="cb">
+<svg viewBox="0 0 720 225" role="img" aria-label="Chubb 2025 财险综合成本率 85.7% 瀑布拆解：当年剔巨灾正常赔付 55.3%，加巨灾赔付 6.3%，减往年准备金有利释放 2.5%，得报告赔付率 59.1%；加保单获取与管理费用率 26.6%，合计 85.7%，距 100% 盈亏线留出 14.3% 承保利润。" xmlns="http://www.w3.org/2000/svg">
   <line x1="566" y1="22" x2="566" y2="196" stroke="#b5483a" stroke-width="1.5" stroke-dasharray="4 3"/>
   <text x="566" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#b5483a">100% 盈亏线</text>
   <text x="20" y="42" font-size="13" fill="#3c4c44">当年正常赔付</text>
@@ -152,8 +152,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="578" y="181" font-size="13.5" font-weight="700" fill="#23695a">赚 14.3%</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="brk" hidden aria-label="BRK 2025 直销车险 GEICO 与商业直保 BH Primary 综合成本率构成对照：GEICO 赔付率 72.3% 加极低直销费用率 12.4% 合计 84.7%（税前赚 68.2 亿）；BH Primary 赔付率 66.9% 加商业经纪费用率 28.9% 合计 95.8%（税前赚 7.9 亿）。">
-<svg viewBox="0 0 720 195" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="brk" hidden>
+<svg viewBox="0 0 720 195" role="img" aria-label="BRK 2025 直销车险 GEICO 与商业直保 BH Primary 综合成本率构成对照：GEICO 赔付率 72.3% 加极低直销费用率 12.4% 合计 84.7%（税前赚 68.2 亿）；BH Primary 赔付率 66.9% 加商业经纪费用率 28.9% 合计 95.8%（税前赚 7.9 亿）。" xmlns="http://www.w3.org/2000/svg">
   <line x1="566" y1="22" x2="566" y2="165" stroke="#b5483a" stroke-width="1.5" stroke-dasharray="4 3"/>
   <text x="566" y="183" text-anchor="middle" font-size="12" font-weight="700" fill="#b5483a">100%</text>
   <rect x="166" y="16" width="14" height="12" rx="2" fill="#23695a"/>
@@ -191,8 +191,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-n08-tail-reserves">
 <div class="ff-head"><p class="ff-title">短尾车险 vs 长尾责任险：理赔跨度决定准备金风险何时暴露</p><span class="ff-sub">短尾一年内结清、报错快；长尾横跨五至十年，少提准备金会延迟引爆</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="短尾与长尾赔付时间轴对比：上轨短尾车险（GEICO 与 PGR）绝大多数赔案在第 1 年内结清，定价失误迅速暴露；下轨长尾商业责任与再保（CB 账上背负 880 亿未付赔款）赔付延续至第 3 年、第 5 年乃至 10 年以上，易受通胀与诉讼推高。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 190" role="img" aria-label="短尾与长尾赔付时间轴对比：上轨短尾车险（GEICO 与 PGR）绝大多数赔案在第 1 年内结清，定价失误迅速暴露；下轨长尾商业责任与再保（CB 账上背负 880 亿未付赔款）赔付延续至第 3 年、第 5 年乃至 10 年以上，易受通胀与诉讼推高。" xmlns="http://www.w3.org/2000/svg">
   <line x1="168" y1="154" x2="690" y2="154" stroke="#cbd5ce" stroke-width="1.4"/>
   <text x="196" y="176" text-anchor="middle" font-size="12" fill="#5e6d65">第 1 年</text>
   <text x="340" y="176" text-anchor="middle" font-size="12" fill="#5e6d65">第 2–3 年</text>
@@ -229,8 +229,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-n08-pb-roe">
 <div class="ff-head"><p class="ff-title">保险股估值路径：从承保纪律与投资杠杆落回 P/B 与 ROE（CB 2025）</p><span class="ff-sub">单年 P/E 易受巨灾与股票浮盈扰动，净资产复利与跨周期 ROE 才是硬尺子</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="保险股三步估值路径：第一步跨周期承保纪律（CB 2025 CAY 剔巨灾综合成本率 81.9%），第二步稳健投资杠杆（1,687 亿投资资产除以 738 亿股东权益约 2.29 倍），共同驱动第三步每股净资产复利与跨周期 ROE（CB 2025 BVPS 188.59 美元、剔 AOCI 201.31 美元、ROE 15.0%／核心 ROTE 20.5%）以锚定合理 P/B。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 175" role="img" aria-label="保险股三步估值路径：第一步跨周期承保纪律（CB 2025 CAY 剔巨灾综合成本率 81.9%），第二步稳健投资杠杆（1,687 亿投资资产除以 738 亿股东权益约 2.29 倍），共同驱动第三步每股净资产复利与跨周期 ROE（CB 2025 BVPS 188.59 美元、剔 AOCI 201.31 美元、ROE 15.0%／核心 ROTE 20.5%）以锚定合理 P/B。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="n08-v-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="20" y="34" width="196" height="106" rx="10" fill="#f7faf8" stroke="#c8dad0" stroke-width="1.3"/>
   <text x="118" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">1. 跨周期承保</text>

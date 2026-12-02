@@ -9,7 +9,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线第三幕核心篇 NB-F05《价格位置、Risk-Reward 与替代比较》，承接 NB-A04 机会成本、NB-A03 亏损与持有能力及 NB-F02–F04 多路径估值与索取权桥接，完成打开二级市场报价后的位置反读、对手盘初绘与现实替代对比。全篇分四节：一、价格位置读法与落出区间触发纪律（#nb-f05-price-ruler）：把现价放进路径价值分布标尺辨认市场押注（对比 AMZN 现价 250.69 美元落在第 35.8 百分位 vs CAT 现价 623.94 美元落出常规周期路径上沿）；阐明现价落出全部路径区间时按算术口径→遗漏路径→结构性资金顺序核查，严禁迎合市价改动权重。二、初绘反向交易对手盘（#nb-f05-counterparty-sketch）：区分卖方对手盘、买方对手盘与“同价不同梦”的双向对手盘，并把基本面分歧者与制度约束型结构资金分开，为 NB-F06 四步价差拆解铺路。三、同期限年化条件回报与价格滑块推演（#nb-f05-annualized-rr）：纠正用今日折现现值直接除以现价算 CAGR 而遗漏折现率复利积累的误区，按终点价值加税后分红对含摩擦买价折算同期限同币种年化条件回报，配 2 年期交互价格滑块（150–410 美元，含 $190/$250/$278/$340/$390 预设）动态展示各分支年化、对手盘站位与相对 DTB3/DBAA 利差。四、现实替代横向比较（#nb-f05-alternatives-hurdle）：对齐 2026-11 截面 DTB3（票息等价 4.097%／BIL）、DGS2（4.61%）、DGS10（4.98%）、DAAA（5.98%）、DBAA（6.47%）与 S&P 500 稳态预期（8.09%），确立赔率不足时继续持有生息短债等待的纪律，并交棒 NB-F06。
+本篇为主线卷五核心篇 NB-F05《价格位置、Risk-Reward 与替代比较》，承接 NB-A04 机会成本、NB-A03 亏损与持有能力及 NB-F02–F04 多路径估值与索取权桥接，完成打开二级市场报价后的位置反读、对手盘初绘与现实替代对比。全篇分四节：一、价格位置读法与落出区间触发纪律（#nb-f05-price-ruler）：把现价放进路径价值分布标尺辨认市场押注（对比 AMZN 现价 250.69 美元落在第 35.8 百分位 vs CAT 现价 623.94 美元落出常规周期路径上沿）；阐明现价落出全部路径区间时按算术口径→遗漏路径→结构性资金顺序核查，严禁迎合市价改动权重。二、初绘反向交易对手盘（#nb-f05-counterparty-sketch）：区分卖方对手盘、买方对手盘与“同价不同梦”的双向对手盘，并把基本面分歧者与制度约束型结构资金分开，为 NB-F06 四步价差拆解铺路。三、同期限年化条件回报与价格滑块推演（#nb-f05-annualized-rr）：纠正用今日折现现值直接除以现价算 CAGR 而遗漏折现率复利积累的误区，按终点价值加税后分红对含摩擦买价折算同期限同币种年化条件回报，配 2 年期交互价格滑块（150–410 美元，含 $190/$250/$278/$340/$390 预设）动态展示各分支年化、对手盘站位与相对 DTB3/DBAA 利差。四、现实替代横向比较（#nb-f05-alternatives-hurdle）：对齐 2026-11 截面 DTB3（票息等价 4.097%／BIL）、DGS2（4.61%）、DGS10（4.98%）、DAAA（5.98%）、DBAA（6.47%）与 S&P 500 稳态预期（8.09%），确立赔率不足时继续持有生息短债等待的纪律，并交棒 NB-F06。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -307,8 +307,8 @@ $$\text{CAGR}_i(P_0) = \left(\frac{V_{T,i} + D_{\text{net},i}}{P_0(1 + c_{\text{
   <line x1="186" y1="154" x2="698" y2="154" stroke="#dfe5dc" stroke-dasharray="4 3"/>
   <text x="22" y="178" font-size="11.5" font-weight="700" fill="#145343">单票进攻候选区</text>
   <rect x="186" y="165" width="259" height="18" rx="4" fill="#eef3ec"/>
-  <rect x="445" y="165" width="175" height="18" rx="4" fill="#145343"/>
-  <text x="628" y="178" font-size="11.5" font-weight="700" fill="#145343">跨过宽基＋保护税费</text>
+  <rect x="445" y="165" width="120" height="18" rx="4" fill="#145343"/>
+  <text x="573" y="178" font-size="11.5" font-weight="700" fill="#145343">跨过宽基＋保护税费</text>
   <text x="186" y="199" font-size="10.5" fill="#5e6d65">单票加权回报若落在 5%–9% 灰区，往往赔率不足以补偿个体下行风险，宁留短债等待</text>
 </svg>
 </div>

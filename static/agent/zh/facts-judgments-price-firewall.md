@@ -9,7 +9,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线核心篇 NB-A05《事实、判断与“价格不进权重”》，承接 NB-A01 的研究方法、NB-A03 的预期对照、NB-P01 的组合边界及 NB-E06 的盈利质量体检，为第三幕多路径估值与投资判断奠定证据分层与价格隔离纪律。全篇分四节：一、账本分层（#nb-a05-layers）：区分可核对事实（严守研究截止日，依 SEC Reg FD 对称披露）、定量推算与显式机制判断，警示多家机构同源转引伪装成独立印证，并配四层隔离与价格防火墙图。二、价格不进权重（#nb-a05-price-channels）：明确现价、共识与资金流进入估值分析的四条合法受控通道——（1）条件回报计算与 DTB3 短债等替代收益对照；（2）卖方共识经营局面覆盖完整性检验；（3）对手盘价差拆解；（4）折现率与 Minsky 投机／庞氏型企业的再融资条款，并区分二级市场情绪波动与融资反身性约束。三、告别固定情景模板与历史回测（#nb-a05-anti-preset）：解释为何不用机械四档情景模板而改由真实经营瓶颈展开 1–3 年路径加显式余量（∑w_i + r = 1），并用切换图对比历史股价回测的过拟合陷阱与事后基本面价值复核闭环。四、财报实证（#nb-a05-empirical）：以 AMZN（现价 250.69 美元对比加权价值 292.68 美元）与 CAT（现价 623.94 美元对比加权价值 340.20 美元）演示非价格事实与价格通道的隔离运用。
+本篇为主线核心篇 NB-A05《事实、判断与“价格不进权重”》，承接 NB-A01 的研究方法、NB-A03 的预期对照、NB-P01 的组合边界及 NB-E06 的盈利质量体检，为卷五多路径估值与投资判断奠定证据分层与价格隔离纪律。全篇分四节：一、账本分层（#nb-a05-layers）：区分可核对事实（严守研究截止日，依 SEC Reg FD 对称披露）、定量推算与显式机制判断，警示多家机构同源转引伪装成独立印证，并配四层隔离与价格防火墙图。二、价格不进权重（#nb-a05-price-channels）：明确现价、共识与资金流进入估值分析的四条合法受控通道——（1）条件回报计算与 DTB3 短债等替代收益对照；（2）卖方共识经营局面覆盖完整性检验；（3）对手盘价差拆解；（4）折现率与 Minsky 投机／庞氏型企业的再融资条款，并区分二级市场情绪波动与融资反身性约束。三、告别固定情景模板与历史回测（#nb-a05-anti-preset）：解释为何不用机械四档情景模板而改由真实经营瓶颈展开 1–3 年路径加显式余量（∑w_i + r = 1），并用切换图对比历史股价回测的过拟合陷阱与事后基本面价值复核闭环。四、财报实证（#nb-a05-empirical）：以 AMZN（现价 250.69 美元对比加权价值 292.68 美元）与 CAT（现价 623.94 美元对比加权价值 340.20 美元）演示非价格事实与价格通道的隔离运用。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -135,7 +135,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 财报季盘后同一份公告发出，股价常在几分钟内跳涨或重挫 10% 以上。面对同一段刚公布的营收、毛利率与资本开支，第一种做法是先盯住盘面涨跌，再用股价反推“市场一定知道了什么”，顺手下调或上调自己的信念；第二种做法先把截至研究日的一切申报与通话记录冻结成事实底稿，再独立对照经营假设与市场报价。[^finra-earnings]
 
-前文在[《Agent 时代的基本面投资》](/zh/notebook/investment-returns/)确立了“读清楚业务现在在哪里、市场现在押在哪条路径上”两个核心问题，在[《盈利质量与可比口径》](/zh/notebook/earnings-quality-comparability/)梳理了财报数字的口径陷阱。要把大规模 Agent 研究接进组合决策，需要先将事实与判断拆成两本账，并把市场价格挡在路径权重之外。
+前文在[《Agent 时代的基本面投资》](/zh/notebook/investment-returns/)确立了“读清楚业务现在在哪里、市场现在押在哪条路径上”两个核心问题，在[《盈利质量与可比口径》](/zh/notebook/earnings-quality-comparability/)与[《资本配置、激励与每股结果》](/zh/notebook/capital-allocation-incentives-per-share/)完成了财务口径清洗与每股回报体检。要把大规模 Agent 研究接进组合决策，需要先将事实与判断拆成两本账，并把市场价格挡在路径权重之外。
 
 ## 事实、推断与判断的账本分层 {#nb-a05-layers}
 
@@ -147,8 +147,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-a05-firewall-fig">
 <div class="ff-head"><p class="ff-title">四层隔离与“价格不进权重”防火墙</p><span class="ff-sub">左端非价格事实驱动权重，右端价格与共识仅通过四条受控通道进入</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="四层隔离示意图：第一层冻结事实库在研究日截止，第二层业务模型与路径判断仅接收非价格事实，中间红线价格防火墙严格阻断股价、卖方共识与资金流进入路径权重与余量，第四层价格仅经回报计算、共识世界覆盖校验、对手盘分析以及折现率与融资条件四条受控通道接入。">
-<svg viewBox="0 0 720 220" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 220" role="img" aria-label="四层隔离示意图：第一层冻结事实库在研究日截止，第二层业务模型与路径判断仅接收非价格事实，中间红线价格防火墙严格阻断股价、卖方共识与资金流进入路径权重与余量，第四层价格仅经回报计算、共识世界覆盖校验、对手盘分析以及折现率与融资条件四条受控通道接入。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="a05-fw-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
     <marker id="a05-fw-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker>
@@ -172,12 +172,12 @@ This is reference material for the learner's current request. Use the supplied e
   <line x1="404" y1="14" x2="404" y2="206" stroke="#b5483a" stroke-width="2.2" stroke-dasharray="6 4"/>
   <rect x="378" y="92" width="52" height="24" rx="5" fill="#faeae7" stroke="#b5483a" stroke-width="1.2"/>
   <text x="404" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#b5483a">防火墙</text>
-  <line x1="434" y1="104" x2="380" y2="104" stroke="#b5483a" stroke-width="2" marker-end="url(#a05-fw-r)"/>
-  <text x="434" y="84" text-anchor="start" font-size="10.5" font-weight="700" fill="#b5483a">严禁入权重</text>
+  <path d="M498 54 C476 54 476 104 462 104" fill="none" stroke="#b5483a" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <line x1="464" y1="104" x2="434" y2="104" stroke="#b5483a" stroke-width="2" marker-end="url(#a05-fw-r)"/>
+  <text x="438" y="84" text-anchor="start" font-size="10.5" font-weight="700" fill="#b5483a">严禁入权重</text>
   <rect x="498" y="18" width="208" height="52" rx="8" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
   <text x="602" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">3. 现价、共识与资金流</text>
   <text x="602" y="58" text-anchor="middle" font-size="10.5" fill="#5e6d65">收盘价 · 共识 · 利差 · 资金流</text>
-  <path d="M498 54 C466 54 466 104 436 104" fill="none" stroke="#b5483a" stroke-width="1.6" stroke-dasharray="3 3"/>
   <line x1="602" y1="70" x2="602" y2="96" stroke="#a8743f" stroke-width="2" marker-end="url(#a05-fw-a)"/>
   <rect x="498" y="102" width="208" height="100" rx="9" fill="#fbfbf6" stroke="#a8743f" stroke-width="1.4"/>
   <text x="602" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">4. 四条合法受控通道</text>
@@ -205,8 +205,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-a05-reflexivity-fig">
 <div class="ff-head"><p class="ff-title">反身性例外边界：股价波动与债务融资窗口的隔离门</p><span class="ff-sub">情绪摆动不改权重，唯有投机／庞氏主体的实际筹资条件进入路径内物理约束</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="反身性边界对照图：左侧对充裕现金与自筹资金公司，股价下跌只进入回报分母与对手盘分析，严禁调高衰退权重；右侧对扣 CapEx 为投机或庞氏的公司，利差飙升或股价腰斩通过第四条通道改写新债票息与增发稀释股数并收紧扩产上限，而窗口开合概率权重仍由到期表、授信契约与预付款决定。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 175" role="img" aria-label="反身性边界对照图：左侧对充裕现金与自筹资金公司，股价下跌只进入回报分母与对手盘分析，严禁调高衰退权重；右侧对扣 CapEx 为投机或庞氏的公司，利差飙升或股价腰斩通过第四条通道改写新债票息与增发稀释股数并收紧扩产上限，而窗口开合概率权重仍由到期表、授信契约与预付款决定。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="a05-rx-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
     <marker id="a05-rx-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
@@ -240,8 +240,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-a05-verify-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">不做历史回测，按事后基本面价值验证研究质量</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="nobacktest" aria-pressed="true">为何不做历史回测</button><button type="button" data-ff-view-choice="expost" aria-pressed="false">事后基本面验证闭环</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="nobacktest" aria-label="不做历史回测原因图：左侧历史K线与旧财报叠加事后已经发生的宏观答案，导致未来信息泄漏、单一货币环境过拟合，以及把一次偶然猜对当成可复制规则。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="nobacktest">
+<svg viewBox="0 0 720 185" role="img" aria-label="不做历史回测原因图：左侧历史 K 线与旧财报叠加事后已经发生的宏观答案，导致未来信息泄漏、单一货币环境过拟合，以及把一次偶然猜对当成可复制规则。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="a05-nb-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
   <rect x="18" y="32" width="186" height="120" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="111" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">历史截面回测</text>
@@ -263,8 +263,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="606" y="138" text-anchor="middle" font-size="11" fill="#f7d6d0">→ 禁止回测，只做前向冻结</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="expost" hidden aria-label="事后基本面验证闭环图：冻结研究时点的模型与路径区间，等待 1–3 年后实际财报落地，将真实经营数字代回原估值结构核对当时应值多少，严禁拿事后股价涨跌反推研究对错。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="expost" hidden>
+<svg viewBox="0 0 720 185" role="img" aria-label="事后基本面验证闭环图：冻结研究时点的模型与路径区间，等待 1–3 年后实际财报落地，将真实经营数字代回原估值结构核对当时应值多少，严禁拿事后股价涨跌反推研究对错。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="a05-ep-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="16" y="32" width="158" height="120" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
   <text x="95" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">T₀ 冻结研究输出</text>
@@ -298,18 +298,18 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## 财报落地后的真实边界校验 {#nb-a05-empirical}
 
-把防火墙规则放到 2026 年三季报后的两家真实公司上，可以直观看到边界如何运转。2026 年 11 月初，Amazon（AMZN）收盘价 250.69 美元，低于非价格经营证据推算的同日加权价值 292.68 美元；同期 Caterpillar（CAT）收盘价 623.94 美元，显著高于其同日加权价值 340.20 美元。[^amzn-10q-26q3]<sup>，</sup>[^cat-10q-26q3]
+把防火墙规则放到 2026 年三季报后的两家真实公司上，可以直观看到边界如何运转。2026 年 11 月初，Amazon（AMZN）收盘价 250.69 美元，低于非价格经营证据推算的同日加权初稿 292.68 美元（下篇[《业务路径、关键驱动与余量》](/zh/notebook/business-paths-drivers-remainder/)补扣 10% 未知余量后的审定基准为 277.82 美元，依然高于同日现价）；同期 Caterpillar（CAT）收盘价 623.94 美元，显著高于其同日加权价值 340.20 美元。[^amzn-10q-26q3]<sup>，</sup>[^cat-10q-26q3]
 
 <figure class="flow-figure" id="nb-a05-empirical-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">2026 Q3 财报后的防火墙隔离实证：AMZN 负价差 vs. CAT 正价差</p><div class="ff-switch" role="group" aria-label="切换公司样本" hidden><button type="button" data-ff-view-choice="amzn" aria-pressed="true">AMZN · 负价差 −41.99 美元</button><button type="button" data-ff-view-choice="cat" aria-pressed="false">CAT · 正价差 +283.74 美元</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="amzn" aria-label="AMZN 防火墙隔离实证：2026 年 11 月初现价 250.69 美元低于同日加权期望 292.68 美元，价差 −41.99 美元。左侧路径权重仅锚定 1,142.3 亿美元现金及有价证券、5 年期服务器折旧缩短、1,649.2 亿美元未起租租约及 1,596.4 亿美元设备采购义务；右侧 250.69 美元现价进入通道三对手盘分析，票据公允价值约为面值 89.5% 对应的 5.5%–6.5% 收益率进入通道四折现率与融资条件。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="amzn">
+<svg viewBox="0 0 720 185" role="img" aria-label="AMZN 防火墙隔离实证：2026 年 11 月初现价 250.69 美元低于同日加权初稿 292.68 美元（补扣 10% 余量后审定基准 277.82 美元），按初稿计价差 −41.99 美元。左侧路径权重仅锚定 1,142.3 亿美元现金及有价证券、5 年期服务器折旧缩短、1,649.2 亿美元未起租租约及 1,596.4 亿美元设备采购义务；右侧 250.69 美元现价进入通道三对手盘分析，票据公允价值约为面值 89.5% 对应的 5.5%–6.5% 收益率进入通道四折现率与融资条件。" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="20" width="330" height="145" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
   <text x="181" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">留在路径权重内（非价格 10-K/10-Q 事实）</text>
   <text x="34" y="74" font-size="11.5" fill="#3c4c44">• 现金及有价证券：1,142.3 亿美元</text>
   <text x="34" y="96" font-size="11.5" fill="#3c4c44">• 服务器与网络设备折旧年限缩短至 5 年</text>
   <text x="34" y="118" font-size="11.5" fill="#3c4c44">• 未起租租约 1,649.2 亿 ＋ 设备采购 1,596.4 亿</text>
-  <text x="34" y="146" font-size="11" font-weight="700" fill="#23695a">→ 得出同日加权期望价值 $292.68</text>
+  <text x="34" y="146" font-size="11" font-weight="700" fill="#23695a">→ 加权初稿 $292.68（补扣余量后 $277.82）</text>
   <rect x="374" y="20" width="330" height="145" rx="9" fill="#fcf8f3" stroke="#a8743f" stroke-width="1.4"/>
   <text x="539" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">挡在权重外（仅走受控通道）</text>
   <text x="392" y="74" font-size="11.5" fill="#3c4c44">• 收盘价 $250.69（较期望折价 −$41.99）</text>
@@ -318,8 +318,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="392" y="146" font-size="11" font-weight="700" fill="#8f6033">  → 仅经通道④进入折现率与融资条款</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="cat" hidden aria-label="CAT 防火墙隔离实证：2026 年 11 月初现价 623.94 美元大幅高于同日加权期望 340.20 美元，价差 +283.74 美元。左侧非价格证据保留 87.06 亿美元合同负债与历史周期波动；右侧 AI 电力主题资金流、约 773 美元/股无上限 ASR 回购均价与 T + 47 bp 长债利差严禁上调长周期权重，仅分别进通道三对手盘与通道四折现率校核。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="cat" hidden>
+<svg viewBox="0 0 720 185" role="img" aria-label="CAT 防火墙隔离实证：2026 年 11 月初现价 623.94 美元大幅高于同日加权期望 340.20 美元，价差 +283.74 美元。左侧非价格证据保留 87.06 亿美元合同负债与历史周期波动；右侧 AI 电力主题资金流、约 773 美元/股无上限 ASR 回购均价与 T + 47 bp 长债利差严禁上调长周期权重，仅分别进通道三对手盘与通道四折现率校核。" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="20" width="330" height="145" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
   <text x="181" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">留在路径权重内（非价格 10-K/10-Q 事实）</text>
   <text x="34" y="74" font-size="11.5" fill="#3c4c44">• 合同负债／客户预付款：87.06 亿美元</text>
@@ -339,7 +339,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 面对 41.99 美元的折价，对 AMZN 的基本面推演并不为了迎合盘面报价而下调路径权重，而是通过第三条通道进入对手盘拆解，同时将同一份 10-Q 披露的票据公允价值与二级市场收益率留在第四条通道核算资金成本。对称地，CAT 出现 283.74 美元正价差时，主题资金流与无价格上限回购均价也不得污染长周期权重，其余价差拆给带截止日的裁判信号与资金流读法。[^amzn-fy25]<sup>，</sup>[^amzn-10q-26q3]<sup>，</sup>[^cat-10q-26q3]
 
-当单家公司的事实底稿与跨公司上下游账目连成一体时，这套隔离原则还会延伸到第五幕[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)与[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/)；接下来先看如何把企业级经营价值经完整索取权桥接到每一股普通股。
+当单家公司的事实底稿与跨公司上下游账目连成一体时，这套隔离原则还会延伸到卷七[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)与[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/)；守住非价格证据防火墙后，接下来在[《业务路径、关键驱动与余量》](/zh/notebook/business-paths-drivers-remainder/)拆解如何从在手合同与物理瓶颈展开 1–3 年业务演化路径，并为未知风险保留显式余量。
 
 [^finra-earnings]: FINRA，[What Is Earnings Season?](https://syndication.finra.org/content/what-earnings-season)，2026-09-23 查阅，关于季度财报披露与市场预期重估的说明。
 [^sec-regfd]: U.S. Securities and Exchange Commission，[Final Rule Release No. 33-7881：Selective Disclosure and Insider Trading（Regulation FD & Rule 10b5-1）](https://www.sec.gov/rules/final/33-7881.htm)，2000-08-15 发布。

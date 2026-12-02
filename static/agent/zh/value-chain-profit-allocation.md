@@ -181,7 +181,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261202a">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 沿着 AI 算力投资链条把上下游财报并排摆开，会出现一幅反直觉的对照：站在扩产前沿的 Amazon（AMZN）、Oracle（ORCL）与 CoreWeave（CRWV），扣除资本开支后的自由现金流对利息及一年内到期本金覆盖率分别为 −4.01 倍、−2.26 倍与 −1.75 倍，连当期本息都无法靠内生自由现金流覆盖（落入借新还旧也填不上缺口的 Minsky 庞氏区）；而上游芯片、光刻代工与电力设备卖方，却留存了丰厚的营业利润与当期现金流。
@@ -201,7 +201,7 @@ This is reference material for the learner's current request. Use the supplied e
 <span class="fb-name">L5 电力设备<small>CMI 动力 EBITDA · CAT 积压</small></span><span class="fb-bar"><i style="--w:33%;--c:#6b9f8c"></i></span><span class="fb-val">26.3%</span>
 <span class="fb-name">L4 光刻代工<small>TSM · ASML 工艺独占</small></span><span class="fb-bar"><i style="--w:64%"></i></span><span class="fb-val">50.8%</span>
 <span class="fb-name">L3 高带宽存储<small>MU · 000660 峰值</small></span><span class="fb-bar"><i style="--w:94%;--c:#8f6033"></i></span><span class="fb-val">75%–80%</span>
-<span class="fb-name">L2 算力芯片<small>NVDA · AVGO 生态锁定</small></span><span class="fb-bar"><i style="--w:100%"></i></span><span class="fb-val">生态主导</span>
+<span class="fb-name">L2 算力芯片<small>NVDA · AVGO 生态锁定</small></span><span class="fb-bar"><span class="fb-badge">生态壁垒 · 利润率居链首</span></span><span class="fb-val">软硬锁定</span>
 </div>
 <figcaption>口径说明（金额单位：亿美元）：Wiwynn 取 2025 Q4–2026 Q2 营业利润率区间，CMI 为 2026 前 9 个月动力系统 EBITDA 利润率，TSM 为 FY2025 合并营业利润率，MU 与 SK hynix 反映高带宽存储紧缺期营业利润率峰值，L2 兼受生态主导权与客户自研替代约束。</figcaption>
 </figure>
@@ -216,8 +216,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d05-advances-tabs-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">跨公司三表传导：卖方客户预付款怎样提前推高当期 OCF</p><div class="ff-switch" role="group" aria-label="切换公司案例" hidden><button type="button" data-ff-view-choice="cat" aria-pressed="true">CAT · 电力预收</button><button type="button" data-ff-view-choice="asml" aria-pressed="false">ASML · 合同负债</button><button type="button" data-ff-view-choice="tsm" aria-pressed="false">TSM · 附注 20c</button><button type="button" data-ff-view-choice="orcl" aria-pressed="false">ORCL · CRWV 押金</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="cat" aria-label="CAT 客户预付款传导：截至 2026-09-30 客户预付款与合同负债达 87.06 亿美元（环比 +19.6%、同比 +96.8%），前 9 个月净流入 40.02 亿美元，贡献制造业务 MP&amp;E 经营现金流 115.34 亿美元的约 35%（合并口径约 38%），与云厂商资本开支呈 3 季滞后正相关（r=0.61）。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="cat">
+<svg viewBox="0 0 720 190" role="img" aria-label="CAT 客户预付款传导：截至 2026-09-30 客户预付款与合同负债达 87.06 亿美元（环比 +19.6%、同比 +96.8%），前 9 个月净流入 40.02 亿美元，贡献制造业务 MP&amp;E 经营现金流 115.34 亿美元的约 35%（合并口径约 38%），与云厂商资本开支呈 3 季滞后正相关（r=0.61）。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d05-cat-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker><marker id="d05-cat-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="18" y="36" width="192" height="112" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="114" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">1. 买方排产锁机位</text>
@@ -235,8 +235,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="606" y="124" text-anchor="middle" font-size="11.5" fill="#d7e8df">滞后云 CapEx 3 季 r=0.61</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="asml" hidden aria-label="ASML 合同负债传导：截至 2026-09-27 非流动合同负债升至 93.0 亿欧元，仅 Q3 单季即跳升 57.3 亿欧元，营运资金流入占 Q3 经营现金流的 59.4%，推动 Q3 TTM 自由现金流覆盖率从 FY25 20-F 的 6.16 倍跃升至 11.42 倍。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="asml" hidden>
+<svg viewBox="0 0 720 190" role="img" aria-label="ASML 合同负债传导：截至 2026-09-27 非流动合同负债升至 93.0 亿欧元，仅 Q3 单季即跳升 57.3 亿欧元，营运资金流入占 Q3 经营现金流的 59.4%，推动 Q3 TTM 自由现金流覆盖率从 FY25 20-F 的 6.16 倍跃升至 11.42 倍。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d05-asml-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker><marker id="d05-asml-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="18" y="36" width="192" height="112" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="114" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">1. Q3 单季大额订金</text>
@@ -254,8 +254,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="606" y="124" text-anchor="middle" font-size="11.5" fill="#d7e8df">TTM FCF 覆盖升至 11.42×</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="tsm" hidden aria-label="TSM Note 20c 客户预付款：截至 2026-06-30 客户产能预付款合计 2,342.3 亿新台币，其中流动部分 1,418.5 亿、非流动部分 923.7 亿（上半年非流动部分较 433.0 亿翻倍以上），且附注明文规定经双方同意可退回或抵扣应收账款。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="tsm" hidden>
+<svg viewBox="0 0 720 190" role="img" aria-label="TSM Note 20c 客户预付款：截至 2026-06-30 客户产能预付款合计 2,342.3 亿新台币，其中流动部分 1,418.5 亿、非流动部分 923.7 亿（上半年非流动部分较 433.0 亿翻倍以上），且附注明文规定经双方同意可退回或抵扣应收账款。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d05-tsm-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker><marker id="d05-tsm-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
   <rect x="18" y="36" width="192" height="112" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="114" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">1. 流动＋非流动预收</text>
@@ -273,8 +273,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="606" y="124" text-anchor="middle" font-size="11.5" fill="#5e6d65">并非无条件永久现金沉淀</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="orcl" hidden aria-label="ORCL 与 CRWV 客户押金及递延收入：ORCL 过去 12 个月客户押金流入 160.0 亿美元，FY27 Q1 单季连同递延收入净流入 153.6 亿美元，占 Q1 经营现金流 231.0 亿美元的 66.5%；CRWV 期末递延收入 96.92 亿美元，过去 12 个月净流入 47.96 亿美元，占 TTM 经营现金流 69.1 亿美元的 69.4%。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="orcl" hidden>
+<svg viewBox="0 0 720 190" role="img" aria-label="ORCL 与 CRWV 客户押金及递延收入：ORCL 过去 12 个月客户押金流入 160.0 亿美元，FY27 Q1 单季连同递延收入净流入 153.6 亿美元，占 Q1 经营现金流 231.0 亿美元的 66.5%；CRWV 期末递延收入 96.92 亿美元，过去 12 个月净流入 47.96 亿美元，占 TTM 经营现金流 69.1 亿美元的 69.4%。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d05-orcl-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker></defs>
   <rect x="20" y="24" width="324" height="142" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="182" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#8f6033">ORCL（算力租赁卖方视角）</text>
@@ -291,18 +291,18 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>口径说明：CAT 取 2026 Q3 10-Q，ASML 取 2026 Q3 6-K，TSM 取 2026 Q2 6-K 附注 20c，ORCL 与 CRWV 分别取 FY27 Q1 及 Q2 2026 10-Q；当下游扩产停步时，正流入会率先熄火。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-d05-text-note20c">核对预收款现金含量时，不能只看现金流量表那一行的增额，还要翻进附注核查退还条款与对手方质量。TSM 2026 年二季报附注 20c 约定，客户预付款经双方同意可退回或抵扣应收账款[^tsm-6k]；云租赁侧的 ORCL 押金与 CRWV 递延收入已占当期 OCF 三分之二以上[^orcl-10q][^crwv-10q]，将其视作内生盈利会高估偿债能力<span data-text-detail>（在 XBRL 现金流量标签中，ORCL 把客户押金单列为 `ProceedsFromDepositsFromCustomers`，过去 12 个月达 160.0 亿美元；测算买方资金跑道时要把这笔依赖续约流水的押金与内生 OCF 剥离开，避免重复计入长期偿债来源）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-d05-text-note20c">核对预收款现金含量时，不能只看现金流量表那一行的增额，还要翻进附注核查退还条款与对手方质量。TSM 2026 年二季报附注 20c 约定，客户预付款经双方同意可退回或抵扣应收账款[^tsm-6k]；云租赁侧的 ORCL 押金与 CRWV 递延收入已占当期 OCF 三分之二以上[^orcl-10q]<sup>，</sup>[^crwv-10q]，将其视作内生盈利会高估偿债能力<span data-text-detail>（在 XBRL 现金流量标签中，ORCL 把客户押金单列为 `ProceedsFromDepositsFromCustomers`，过去 12 个月达 160.0 亿美元；测算买方资金跑道时要把这笔依赖续约流水的押金与内生 OCF 剥离开，避免重复计入长期偿债来源）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 表外担保与厂商融资：下游庞氏风险怎样逆向回流 {#nb-d05-guarantees-vendor}
 
 比预付款时间错位更隐蔽的，是信用风险的逆向传导。常规理解里，上游卖方卖出高毛利芯片或设备后风险即告结束，下游买方背着负自由现金流去外部市场举债即可。但当算力基础设施的单体投资额跨越百亿乃至千亿美元、而部分云与模型客户尚未取得投资级信用评级时，项目方与贷方往往拒绝独自承担租赁违约风险，转而要求最上游、资产负债表最干净的芯片供应商签下兜底合约。
 
-这种逆向回流首先走通了两条卖方通道：一是**表外租赁与残值担保**——NVDA 与 AVGO 报表正文几乎不见沉重有息债务，却在附注与 Form 8-K 合计签下约 1,515 亿美元表外担保[^nvda-8k][^avgo-8k]，一旦下游利用率不及预期或非投资级租户违约即转为真实赔付；二是**厂商融资应收款膨胀**——DELL 旗下金融服务部门向买方提供销售型租赁，交货当季照常确认整机收入与利润，现金却被锁进多年分期应收款并直接拖累当期 OCF[^dell-10q]。
+这种逆向回流首先走通了两条卖方通道：一是**表外租赁与残值担保**——NVDA 与 AVGO 报表正文几乎不见沉重有息债务，却在附注与 Form 8-K 合计签下约 1,515 亿美元表外担保[^nvda-8k]<sup>，</sup>[^avgo-8k]，一旦下游利用率不及预期或非投资级租户违约即转为真实赔付；二是**厂商融资应收款膨胀**——DELL 旗下金融服务部门向买方提供销售型租赁，交货当季照常确认整机收入与利润，现金却被锁进多年分期应收款并直接拖累当期 OCF[^dell-10q]。
 
 <figure class="flow-figure" id="nb-d05-credit-boomerang-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">信用风险回流双通道：表外租赁兜底与厂商融资／闭环投资</p><div class="ff-switch" role="group" aria-label="切换回流通道" hidden><button type="button" data-ff-view-choice="guarantees" aria-pressed="true">算力芯片表外兜底</button><button type="button" data-ff-view-choice="vendor-loop" aria-pressed="false">OEM 融资与闭环投资</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="guarantees" aria-label="算力芯片表外担保回流：NVDA 账面现金及流动有价债务证券 565.86 亿美元（净现金 +232.20 亿美元），但表外担保达 1,085 亿美元（含 SB Energy Portsmouth OpenAI 4.25 GW 1,050 亿美元上限及 35 亿美元 AI 云担保），另加 560 亿美元额外云协议与第三方租赁承诺；AVGO 提供约 430 亿美元 SPV AI 机柜 72.5% 残值兜底，且单一分销商占 50%、前五大终端占 55%；两家核心租赁残值兜底合计约 1,480 亿美元（总担保约 1,515 亿美元）。">
-<svg viewBox="0 0 720 205" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="guarantees">
+<svg viewBox="0 0 720 205" role="img" aria-label="算力芯片表外担保回流：NVDA 账面现金及流动有价债务证券 565.86 亿美元（净现金 +232.20 亿美元），但表外担保达 1,085 亿美元（含 SB Energy Portsmouth OpenAI 4.25 GW 1,050 亿美元上限及 35 亿美元 AI 云担保），另加 560 亿美元额外云协议与第三方租赁承诺；AVGO 提供约 430 亿美元 SPV AI 机柜 72.5% 残值兜底，且单一分销商占 50%、前五大终端占 55%；两家核心租赁残值兜底合计约 1,480 亿美元（总担保约 1,515 亿美元）。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d05-g-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker><marker id="d05-g-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="18" y="22" width="212" height="162" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
   <text x="124" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23695a">NVDA 表内流动性</text>
@@ -332,8 +332,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="617" y="172" text-anchor="middle" font-size="11" fill="#b5483a">违约即触发上游赔付</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="vendor-loop" hidden aria-label="OEM 厂商融资与买方闭环投资：DELL 旗下 DFS 净融资应收款 6 个月跳升 43.1% 至 204.30 亿美元，拖累 6 个月 OCF 64.04 亿美元（Q2 单季拖累 66.67 亿美元）；AMZN 账面 2,988.0 亿美元三级流动性 AI 实验室投资对应 5,780 亿美元 AWS RPO；GOOGL 剔重后非重叠表外兜底合计 985 亿美元（757 亿美元数据中心兜底加 162 亿美元能源设备担保加 66 亿美元 TPU 回购担保），独立于 1,305.0 亿美元未起租租赁与 219.0 亿美元股权承诺。">
-<svg viewBox="0 0 720 205" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="vendor-loop" hidden>
+<svg viewBox="0 0 720 205" role="img" aria-label="OEM 厂商融资与买方闭环投资：DELL 旗下 DFS 净融资应收款 6 个月跳升 43.1% 至 204.30 亿美元，拖累 6 个月 OCF 64.04 亿美元（Q2 单季拖累 66.67 亿美元）；AMZN 账面 2,988.0 亿美元三级流动性 AI 实验室投资对应 5,780 亿美元 AWS RPO；GOOGL 剔重后非重叠表外兜底合计 985 亿美元（757 亿美元数据中心兜底加 162 亿美元能源设备担保加 66 亿美元 TPU 回购担保），独立于 1,305.0 亿美元未起租租赁与 219.0 亿美元股权承诺。" xmlns="http://www.w3.org/2000/svg">
   <rect x="18" y="22" width="214" height="162" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
   <text x="125" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b5483a">DELL：厂商融资抽血</text>
   <text x="125" y="78" text-anchor="middle" font-size="15.5" font-weight="700" fill="#22392f">DFS 应收 204.30 亿</text>
@@ -370,8 +370,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d05-boundary-fig">
 <div class="ff-head"><p class="ff-title">三道跨表核查边界：区分真实产业壁垒与赊销透支</p><span class="ff-sub">利润表须同时经过现金转换、预收斜率与表外兜底三关核验</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="三道跨表边界核查图：一、现金转换率核查经营现金流与营业利润是否同步，警惕融资应收款大幅膨胀拖累现金；二、合同负债边际斜率追踪新增预收款何时放缓或转负，将当年增量从内生现金流单独剥离；三、表外担保摆在净现金旁边，若对非投资级租户担保远超表内净现金则上下游共享同一条偿债曲线。">
-<svg viewBox="0 0 720 170" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 170" role="img" aria-label="三道跨表边界核查图：一、现金转换率核查经营现金流与营业利润是否同步，警惕融资应收款大幅膨胀拖累现金；二、合同负债边际斜率追踪新增预收款何时放缓或转负，将当年增量从内生现金流单独剥离；三、表外担保摆在净现金旁边，若对非投资级租户担保远超表内净现金则上下游共享同一条偿债曲线。" xmlns="http://www.w3.org/2000/svg">
   <rect x="14" y="18" width="220" height="134" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
   <text x="124" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">边界一 · 现金转换率</text>
   <text x="28" y="72" font-size="11.5" fill="#3c4c44">对照 OCF 与营业利润方向</text>

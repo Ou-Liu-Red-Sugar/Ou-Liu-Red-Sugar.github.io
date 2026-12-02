@@ -225,6 +225,20 @@ class LearningPlanTests(unittest.TestCase):
         self.assertEqual(route["credits"][1], {"label": "第 2 篇", "writer": "Chat 模式"})
         self.assertEqual([phase["available_count"] for phase in route["phases"]], [1, 1])
 
+    def test_reading_profile_supports_three_tiers_and_rejects_unknown(self):
+        self.add_reading_route(count=2)
+        deep_profile = {"difficulty": "深度实务", "depth": "详解", "note": "涉及多路径估值与跨公司对账。"}
+        self.compile([
+            article_fixture(reading_profile={"difficulty": "进阶", "depth": "概览", "note": "建立机制框架。"}),
+            article_fixture("NB-S01", slug="actual-stock", reading_profile=deep_profile),
+        ])
+        entries = {row["id"]: row for row in self.generated_map()["entries"]}
+        self.assertEqual(entries["NB-A01"]["reading_profile"]["difficulty"], "进阶")
+        self.assertEqual(entries["NB-S01"]["reading_profile"]["difficulty"], "深度实务")
+        bad_profile = {"difficulty": "专家", "depth": "详解", "note": "非法档位。"}
+        with self.assertRaisesRegex(ValueError, "unknown reading difficulty"):
+            self.compile([article_fixture(reading_profile=bad_profile)])
+
     def test_credit_labels_collapse_consecutive_article_numbers(self):
         ids = [f"NB-A0{number}" for number in range(1, 6)]
         plan = {"sequence": ids, "phases": [], "entries": [{"id": eid, "reading_note": "衔接"} for eid in ids],

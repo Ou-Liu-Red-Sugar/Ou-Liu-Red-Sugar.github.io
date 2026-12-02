@@ -148,8 +148,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-f04-bridge-fig">
 <div class="ff-head"><p class="ff-title">从企业价值（EV）到每股普通股的四抽屉桥接规则</p><span class="ff-sub">先按经济归属分流，再沿路径净股数得出普通股每股价值</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="EV 到普通股每股价值四抽屉桥接图：左侧经营 EV 加上现金与非经营投资，减去进净索取权桥的债务、融资租赁与税后退休金，独立加回金融子公司权益，严禁把留在经营利润率与 CapEx 里的未起租租约和采购义务重复进桥，最后除以含回购、RSU 与融资增发的净股数得出每股价值。">
-<svg viewBox="0 0 720 215" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 215" role="img" aria-label="EV 到普通股每股价值四抽屉桥接图：左侧经营 EV 加上现金与非经营投资，减去进净索取权桥的债务、融资租赁与税后退休金，独立加回金融子公司权益，严禁把留在经营利润率与 CapEx 里的未起租租约和采购义务重复进桥，最后除以含回购、RSU 与融资增发的净股数得出每股价值。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="f04-br-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
     <marker id="f04-br-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
@@ -201,8 +201,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-f04-minsky-matrix" data-ff-views>
 <div class="ff-head"><p class="ff-title">AI 基建周期里的双口径 Minsky 融资姿态分化（截至 2026-11 实证）</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="buyers" aria-pressed="true">买方（六家 AI 花费者）</button><button type="button" data-ff-view-choice="sellers" aria-pressed="false">卖方与金融子公司对照</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="buyers" aria-label="六家 AI 买方双口径 Minsky 对照：MSFT（OCF 25.73x / 扣 CapEx 7.87x 对冲）、META（24.93x / 5.37x 对冲）、GOOGL（43.88x / 4.83x 对冲）；而 AMZN（14.40x 对冲 / −4.01x 庞氏）、ORCL（3.69x 对冲 / −2.26x 庞氏）、CRWV（0.89x 投机 / −1.75x 庞氏）已依赖外部债市或股市。">
-<svg viewBox="0 0 720 225" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="buyers">
+<svg viewBox="0 0 720 225" role="img" aria-label="六家 AI 买方双口径 Minsky 对照：MSFT（OCF 25.73x / 扣 CapEx 7.87x 对冲）、META（24.93x / 5.37x 对冲）、GOOGL（43.88x / 4.83x 对冲）；而 AMZN（14.40x 对冲 / −4.01x 庞氏）、ORCL（3.69x 对冲 / −2.26x 庞氏）、CRWV（0.89x 投机 / −1.75x 庞氏）已依赖外部债市或股市。" xmlns="http://www.w3.org/2000/svg">
   <text x="20" y="26" font-size="12" font-weight="700" fill="#22392f">公司（最新季报截至日）</text>
   <text x="270" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">OCF 口径覆盖</text>
   <text x="460" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#8f6033">扣 CapEx 后覆盖</text>
@@ -235,8 +235,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="635" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="#b5483a">股债双向窗口锁定</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="sellers" hidden aria-label="卖方与金融子公司对照：NVDA（91.84x / 86.81x 对冲）、AVGO（7.57x / 7.34x 对冲）；INTC（OCF 3.49x 对冲 / 扣 CapEx 0.75x 投机，含资本化利息 0.62x）；CAT 合并口径因 Cat Financial 仅 1.58x / 1.26x，剥离金融子公司后制造端 MP&amp;E 实为 28.64x / 23.59x 强对冲。">
-<svg viewBox="0 0 720 195" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="sellers" hidden>
+<svg viewBox="0 0 720 195" role="img" aria-label="卖方与金融子公司对照：NVDA（91.84x / 86.81x 对冲）、AVGO（7.57x / 7.34x 对冲）；INTC（OCF 3.49x 对冲 / 扣 CapEx 0.75x 投机，含资本化利息 0.62x）；CAT 合并口径因 Cat Financial 仅 1.58x / 1.26x，剥离金融子公司后制造端 MP&amp;E 实为 28.64x / 23.59x 强对冲。" xmlns="http://www.w3.org/2000/svg">
   <text x="20" y="26" font-size="12" font-weight="700" fill="#22392f">公司 ／ 口径</text>
   <text x="270" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">OCF 口径覆盖</text>
   <text x="460" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#8f6033">扣 CapEx 后覆盖</text>
@@ -279,24 +279,24 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-f04-crwv-window">
 <div class="ff-head"><p class="ff-title">CRWV 三态融资窗口传导链：筹资渠道、发行条款与非价格权重隔离</p><span class="ff-sub">股价与利差用于测算新债票息和增发稀释股数，窗口开合权重仍依据债务契约与到期结构判断</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="CRWV 融资窗口三态传导图：开（P1/P4）走 DDTL 与高收益债再融资；收窄（P2/P5）无担保高收益债约 15% YTM 与 5 年 CDS 1,194.5 bp，迫使部分依赖股权增发；关上（P3）无担保市场闭门，仅靠已承诺 DDTL（SOFR + 5.5%）撑至在建 2.3 GW 停产或 15 美元低价救援增发。">
-<svg viewBox="0 0 720 205" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 205" role="img" aria-label="CRWV 融资窗口三态传导图：畅通（正常续贷）走 DDTL 与高收益债再融资；收窄（高息增发）无担保高收益债约 15% YTM 与 5 年 CDS 1,194.5 bp，迫使部分依赖股权增发；关闭（救援承压）无担保市场闭门，仅靠已承诺 DDTL（SOFR + 5.5%）撑至在建 2.3 GW 停产或 15 美元低价救援增发。" xmlns="http://www.w3.org/2000/svg">
   <rect x="12" y="20" width="220" height="165" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="122" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">窗口状态一：开（P1 / P4）</text>
+  <text x="122" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">窗口状态一：畅通（正常续贷）</text>
   <text x="22" y="72" font-size="10.5" fill="#3c4c44">· 渠道：资产层 DDTL ＋ 无担保债</text>
   <text x="22" y="94" font-size="10.5" fill="#3c4c44">· 筹资条款：SPV SOFR + 2.25%–5.5%</text>
   <text x="22" y="116" font-size="10.5" fill="#3c4c44">· 产能：按合同履约推进 4.2 GW</text>
   <text x="22" y="144" font-size="10.5" font-weight="600" fill="#23695a">权重依据：积压合同、已承诺额度、</text>
   <text x="22" y="162" font-size="10.5" font-weight="600" fill="#23695a">2029 年前无母公司大额到期</text>
   <rect x="248" y="20" width="220" height="165" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="358" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">窗口状态二：收窄（P2 / P5）</text>
+  <text x="358" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">窗口状态二：收窄（高息增发）</text>
   <text x="258" y="72" font-size="10.5" fill="#3c4c44">· 渠道：发债昂贵，切换 ATM 增发</text>
   <text x="258" y="94" font-size="10.5" fill="#3c4c44">· 筹资条款：2032 债 15% YTM · $50</text>
   <text x="258" y="116" font-size="10.5" fill="#3c4c44">· 产能：建设递延但未停摆</text>
   <text x="258" y="144" font-size="10.5" font-weight="600" fill="#8f6033">权重依据：5Y CDS 1,194.5 bp、</text>
   <text x="258" y="162" font-size="10.5" font-weight="600" fill="#8f6033">交付延误与 CapEx 超支史</text>
   <rect x="484" y="20" width="220" height="165" rx="9" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="594" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b5483a">窗口状态三：关上（P3 强制）</text>
+  <text x="594" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b5483a">窗口状态三：关闭（救援承压，必含）</text>
   <text x="494" y="72" font-size="10.5" fill="#3c4c44">· 渠道：无担保关门，只剩救援</text>
   <text x="494" y="94" font-size="10.5" fill="#3c4c44">· 筹资条款：SOFR + 5.5% · $15 增发</text>
   <text x="494" y="116" font-size="10.5" fill="#3c4c44">· 产能：停在 2.3 GW，空房付租</text>
@@ -315,8 +315,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-f04-dilution-fig">
 <div class="ff-head"><p class="ff-title">净股数路径与管理层一致性校验：只计一次铁律与两类极端样本</p><span class="ff-sub">期末净股数 ＝ 期初 − 回购 + RSU/期权归属 + 路径融资增发；SBC 不在利润表与分母重复扣减</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="净股数路径与管理层一致性对照：左侧 CAT（2026 DEF 14A / Q3 10-Q）考核挂钩营业利润、OPACC、3Y ROIC 与相对 TSR，无回购价格上限，前三季以约 773 美元/股执行回购并剩 71.92 亿美元授权；右侧 AMZN（2026 DEF 14A / Q3 10-Q）自 2023 年起零普通股回购，期末未归属 RSU 达 2.23 亿股（2027 年计划归属 0.99 亿股），固定美元授予包在低股价期会反向放大股数稀释。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 175" role="img" aria-label="净股数路径与管理层一致性对照：左侧 CAT（2026 DEF 14A / Q3 10-Q）考核挂钩营业利润、OPACC、3Y ROIC 与相对 TSR，无回购价格上限，前三季以约 773 美元/股执行回购并剩 71.92 亿美元授权；右侧 AMZN（2026 DEF 14A / Q3 10-Q）自 2023 年起零普通股回购，期末未归属 RSU 达 2.23 亿股（2027 年计划归属 0.99 亿股），固定美元授予包在低股价期会反向放大股数稀释。" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="18" width="330" height="138" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="181" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">CAT：有 ROIC 考核，但无回购价限</text>
   <text x="34" y="72" font-size="11.5" fill="#3c4c44">• 薪酬锚定：OPACC ＋ 3 年 ROIC ＋ 相对 TSR</text>

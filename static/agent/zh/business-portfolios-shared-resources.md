@@ -9,7 +9,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线第二幕经营侧收束篇 NB-D08《业务集合与共享资源》，承接 NB-D01、NB-D03、NB-D06、NB-D07，并为 NB-E04《分部、共同成本与合并》与 NB-F04 索取权桥接确定经济拆分接口。全篇分四节：一、经济业务单元切分（#nb-d08-unit-split）：按终端需求驱动、收费模式与资产负债性质切分业务集合，警示组织架构重划（如 CAT 2026 年 3 月将前三季收入 24.71 亿美元的铁路业务由动力与能源调入资源工业）带来的表面口径错觉。二、同一屋檐下的周期错位（#nb-d08-cycle-mismatch）：以切换图实证对照 CAT（发电 Q3 +30% 与 780 亿美元积压上行 vs 建筑工程机械 Q4 约 16 亿美元去库存及 20%–31% 历史下行经营杠杆）与 CMI（Power Systems 26.3% EBITDA 利润率与 81 亿美元 RPO vs 北美 Class 8 重卡新单同比降 36%–45% 及 Accelera 年亏 2.6–2.9 亿美元），说明为何不能给合并总收入套单一高景气倍数。三、制造主业与专属金融子公司防火墙隔离（#nb-d08-captive-finance）：对照 CAT MP&E（外部净债务仅 7.75 亿美元、扣 CapEx 覆盖率 23.59 倍）与 Cat Financial（占合并 130.35 亿美元一年内到期债中的 129.99 亿美元，对应客户应收款，按 54.3 亿美元净资产独立估值），并警示 DELL DFS 融资应收激增拖累主业现金流。四、共享资源池与合并接口（#nb-d08-shared-interface）：以 AMZN 仓储履约支持高毛利广告、GOOGL 未分配共享 AI 研发（−167.6 亿美元）为例，明确不可硬拆底座与 SOTP 扣实总部费用的交接规则。
+本篇为主线卷三收束篇 NB-D08《业务集合与共享资源》，承接 NB-D01、NB-D03、NB-D06、NB-D07，并为 NB-E04《分部、共同成本与合并》与 NB-F04 索取权桥接确定经济拆分接口。全篇分四节：一、经济业务单元切分（#nb-d08-unit-split）：按终端需求驱动、收费模式与资产负债性质切分业务集合，警示组织架构重划（如 CAT 2026 年 3 月将前三季收入 24.71 亿美元的铁路业务由动力与能源调入资源工业）带来的表面口径错觉。二、同一屋檐下的周期错位（#nb-d08-cycle-mismatch）：以切换图实证对照 CAT（发电 Q3 +30% 与 780 亿美元积压上行 vs 建筑工程机械 Q4 约 16 亿美元去库存及 20%–31% 历史下行经营杠杆）与 CMI（Power Systems 26.3% EBITDA 利润率与 81 亿美元 RPO vs 北美 Class 8 重卡新单同比降 36%–45% 及 Accelera 年亏 2.6–2.9 亿美元），说明为何不能给合并总收入套单一高景气倍数。三、制造主业与专属金融子公司防火墙隔离（#nb-d08-captive-finance）：对照 CAT MP&E（外部净债务仅 7.75 亿美元、扣 CapEx 覆盖率 23.59 倍）与 Cat Financial（占合并 130.35 亿美元一年内到期债中的 129.99 亿美元，对应客户应收款，按 54.3 亿美元净资产独立估值），并警示 DELL DFS 融资应收激增拖累主业现金流。四、共享资源池与合并接口（#nb-d08-shared-interface）：以 AMZN 仓储履约支持高毛利广告、GOOGL 未分配共享 AI 研发（−167.6 亿美元）为例，明确不可硬拆底座与 SOTP 扣实总部费用的交接规则。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -101,7 +101,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 二级市场习惯给每只股票贴上一张单一主题标签——把重型机械龙头当成“AI 发电股”，或把零售与云巨头当成纯算力标的，再给整家公司的合并盈利套上同一个高景气估值倍数。可打开年报就会看到，绝大多数成熟上市公司都是一组**周期位置、资本密度与竞争壁垒截然不同的业务集合**。
 
-承接开篇[《Agent 时代的基本面投资》](/zh/notebook/investment-returns/)“先拆出一项主业，再放回公司整体”的脉络，以及[《成本结构与经营杠杆》](/zh/notebook/cost-structure-operating-leverage/)与[《技术创新与商业化》](/zh/notebook/tech-innovation-commercialization/)的分析工具，本篇作为第二幕经营侧的收束篇，解决进入合并财务报表前的最后一道实务问题：怎样把一家复杂集团拆成可独立推演的经济单元，同时守住金融子公司隔离与底层共享资源的边界。
+承接开篇[《Agent 时代的基本面投资》](/zh/notebook/investment-returns/)“先拆出一项主业，再放回公司整体”的脉络，以及[《成本结构与经营杠杆》](/zh/notebook/cost-structure-operating-leverage/)与[《技术创新与商业化》](/zh/notebook/tech-innovation-commercialization/)的分析工具，本篇作为卷三经营侧的收束篇，解决进入合并财务报表前的最后一道实务问题：怎样把一家复杂集团拆成可独立推演的经济单元，同时守住金融子公司隔离与底层共享资源的边界。
 
 ## 穿透单一代码：按客户驱动与资产池切分业务 {#nb-d08-unit-split}
 
@@ -111,8 +111,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d08-unit-map-fig">
 <div class="ff-head"><p class="ff-title">经济业务单元的三把切分标尺</p><span class="ff-sub">先按需求周期、收费模式与资产属性拆开看清机理，再回到合并表核对抵销</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="经济业务单元切分标尺图：面对同一家上市公司代码，依次按一、终端景气驱动（如数据中心资本开支 vs 住宅基建开工 vs 重卡货运量），二、收费与利润率结构（一次性设备竞标 vs 高毛利后市场维保 vs 订阅抽佣），三、资本与负债属性（重资产制造厂房 vs 高杠杆客户金融子公司 vs 烧钱研发孵化）切分为独立研究单元。">
-<svg viewBox="0 0 720 180" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 180" role="img" aria-label="经济业务单元切分标尺图：面对同一家上市公司代码，依次按一、终端景气驱动（如数据中心资本开支 vs 住宅基建开工 vs 重卡货运量），二、收费与利润率结构（一次性设备竞标 vs 高毛利后市场维保 vs 订阅抽佣），三、资本与负债属性（重资产制造厂房 vs 高杠杆客户金融子公司 vs 烧钱研发孵化）切分为独立研究单元。" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="20" width="214" height="140" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
   <text x="123" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">标尺一 · 终端需求周期</text>
   <text x="32" y="74" font-size="11.5" fill="#3c4c44">• 买方预算来自哪条宏观链条？</text>
@@ -142,8 +142,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d08-mismatch-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">单家龙头内部的多业务周期错位：上行明星分部 vs. 下行传统底盘</p><div class="ff-switch" role="group" aria-label="切换公司案例" hidden><button type="button" data-ff-view-choice="cat" aria-pressed="true">CAT · 发电扩张 vs 建筑去库</button><button type="button" data-ff-view-choice="cmi" aria-pressed="false">CMI · 电力景气 vs 重卡与氢能</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="cat" aria-label="CAT 2026 Q3 内部业务周期错位：上行端发电业务三季度收入同比增长 30%，带动全集团确定积压订单达 780 亿美元并排期至 2029–2030 年；下行端传统建筑工程机械受北美住宅建设同比降 8.8%、美国整体建筑支出降 2.7% 拖累，四季度面临约 16 亿美元经销商去库存，且历史上建筑矿业下行期存在 20%–31% 的反向经营杠杆。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="cat">
+<svg viewBox="0 0 720 190" role="img" aria-label="CAT 2026 Q3 内部业务周期错位：上行端发电业务三季度收入同比增长 30%，带动全集团确定积压订单达 780 亿美元并排期至 2029–2030 年；下行端传统建筑工程机械受北美住宅建设同比降 8.8%、美国整体建筑支出降 2.7% 拖累，四季度面临约 16 亿美元经销商去库存，且历史上建筑矿业下行期存在 20%–31% 的反向经营杠杆。" xmlns="http://www.w3.org/2000/svg">
   <rect x="18" y="22" width="326" height="146" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
   <text x="181" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">上行引擎：数据中心与主电源发电</text>
   <text x="36" y="76" font-size="11.5" fill="#3c4c44">• Q3 发电业务同比 +30%，客户预付款升至 87.06 亿美元</text>
@@ -158,8 +158,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="394" y="150" font-size="10.5" fill="#5e6d65">给合并总营收套纯电力高倍数会严重漏算底盘回撤</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="cmi" hidden aria-label="CMI 2026 Q3 内部业务周期错位：上行端 Power Systems 前 9 个月 EBITDA 利润率达 26.3% 并握有 81 亿美元 RPO；中段传统北美 Class 8 重卡 10 月订单同比萎缩 36% 至 45% 压制发动机与零部件销量；远期端 Accelera 零排放部门每年仍录得约 2.6 至 2.9 亿美元孵化亏损。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="cmi" hidden>
+<svg viewBox="0 0 720 190" role="img" aria-label="CMI 2026 Q3 内部业务周期错位：上行端 Power Systems 前 9 个月 EBITDA 利润率达 26.3% 并握有 81 亿美元 RPO；中段传统北美 Class 8 重卡 10 月订单同比萎缩 36% 至 45% 压制发动机与零部件销量；远期端 Accelera 零排放部门每年仍录得约 2.6 至 2.9 亿美元孵化亏损。" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="22" width="216" height="146" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
   <text x="124" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">1. Power Systems（繁荣期）</text>
   <text x="32" y="76" font-size="11.5" fill="#3c4c44">• 9M EBITDA 利润率 26.3%</text>
@@ -183,7 +183,7 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>点击切换 CAT 与 CMI 分部全景。按分部各自所处的周期位置独立建模，才能算准整家公司穿越周期的真实盈利中枢。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-d08-text-mismatch">把两家公司的内部账本摊开，估值方法便不言自明：无论是 CAT 还是 CMI，都不能因为发电分部订单饱满，就把整家公司重估成没有周期波动的稳态成长股；稳妥的做法是给发电业务按在手积压与环评交期单独推演产能爬坡，同时给建筑机械或重卡发动机保留完整的历史下行周期回撤弹性[^cat-10q]<sup>，</sup>[^cat-10k]<sup>，</sup>[^cmi-10q]<span data-text-detail>（例如在[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)的 CAT 案例中，二级市场买方对手盘之所以给出 623.94 美元高价，很大一部分分歧［B1–B3 合计 +139.15 美元/股］正是假定发电高利润率外溢的同时，建筑与矿业板块不再重演历史周期回撤）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-d08-text-mismatch">把两家公司的内部账本摊开，估值方法便不言自明：无论是 CAT 还是 CMI，都不能因为发电分部订单饱满，就把整家公司重估成没有周期波动的稳态成长股；稳妥的做法是给发电业务按在手积压与环评交期单独推演产能爬坡，同时给建筑机械或重卡发动机保留完整的历史下行周期回撤弹性[^cat-10q]<sup>，</sup>[^cat-10k]<sup>，</sup>[^cmi-10q]<span data-text-detail>（例如在[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)的 CAT 案例中，二级市场买方对手盘之所以给出 623.94 美元高价，很大一部分估值溢价分歧（合计约 +139.15 美元/股）正是假定发电高利润率外溢的同时，建筑与矿业板块不再重演历史周期回撤）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 制造主业与金融子公司的防火墙隔离 {#nb-d08-captive-finance}
 
@@ -193,8 +193,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d08-captive-fig">
 <div class="ff-head"><p class="ff-title">制造主业 vs. 专属金融子公司的双账本隔离规则</p><span class="ff-sub">制造业赚的是产品价差与 ROIC，金融子公司赚的是借短放长的利差与 ROE</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="制造主业与金融子公司隔离对照：左侧制造主业（如 CAT MP&amp;E）剥离金融债务后外部净债务仅 7.75 亿美元，扣除资本开支后 Minsky 偿债覆盖率高达 23.59 倍（若误用未分拆合并口径则因计入 Cat Financial 129.99 亿美元一年内到期短债，覆盖率被压扁至 1.26 倍）；右侧金融子公司（Cat Financial 外部债务 345.5 亿美元对应客户融资应收款，或 DELL DFS 净融资应收款 204.30 亿美元）应独立按账面净资产 ROE、不良率与对经营现金流的占用（DELL 半年拖累 −64.04 亿美元）评估。">
-<svg viewBox="0 0 720 195" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 195" role="img" aria-label="制造主业与金融子公司隔离对照：左侧制造主业（如 CAT MP&amp;E）剥离金融债务后外部净债务仅 7.75 亿美元，扣除资本开支后 Minsky 偿债覆盖率高达 23.59 倍（若误用未分拆合并口径则因计入 Cat Financial 129.99 亿美元一年内到期短债，覆盖率被压扁至 1.26 倍）；右侧金融子公司（Cat Financial 外部债务 345.5 亿美元对应客户融资应收款，或 DELL DFS 净融资应收款 204.30 亿美元）应独立按账面净资产 ROE、不良率与对经营现金流的占用（DELL 半年拖累 −64.04 亿美元）评估。" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="20" width="330" height="154" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
   <text x="181" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">账本 A：制造与经营主业（如 CAT MP&amp;E）</text>
   <text x="34" y="74" font-size="11.5" fill="#3c4c44">• 评价标尺：投入资本回报率（ROIC）与自由现金流</text>
@@ -212,7 +212,7 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>凡附注提供补充合并分拆表（Supplemental Consolidating Data）的工业公司，估值与偿债测试一律先拆开制造端与金融端。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-d08-text-captive">隔离核算同时守住两头：对 CAT 这类客户资信分散、不良率常年温和的设备龙头，把金融子公司的滚动短债（占合并一年内到期债务 130.35 亿美元中的 129.99 亿美元）从制造端剥离出去，才能看清制造主业极度稳健的现金缓冲[^cat-10q]；反过来对 DELL 这类在服务器竞争激烈期用金融服务替买方垫资的公司，单盯住 DFS 净融资应收款半年暴增 43.1% 至 204.30 亿美元、拖累合并经营现金流 64.04 亿美元，就能及时识破“利润前置入表、信用风险留给未来”的增长代价[^dell-10q]<span data-text-detail>（在企业价值桥接中，金融子公司按独立金融机构的账面净资产与合理市净率单独计价后加回普通股权益，绝不把金融子公司的外部债务塞进制造业 EV 净债务桥，详见第三幕[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-d08-text-captive">隔离核算同时守住两头：对 CAT 这类客户资信分散、不良率常年温和的设备龙头，把金融子公司的滚动短债（占合并一年内到期债务 130.35 亿美元中的 129.99 亿美元）从制造端剥离出去，才能看清制造主业极度稳健的现金缓冲[^cat-10q]；反过来对 DELL 这类在服务器竞争激烈期用金融服务替买方垫资的公司，单盯住 DFS 净融资应收款半年暴增 43.1% 至 204.30 亿美元、拖累合并经营现金流 64.04 亿美元，就能及时识破“利润前置入表、信用风险留给未来”的增长代价[^dell-10q]<span data-text-detail>（在企业价值桥接中，金融子公司按独立金融机构的账面净资产与合理市净率单独计价后加回普通股权益，绝不把金融子公司的外部债务塞进制造业 EV 净债务桥，详见卷五[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 共享资源池与交接合并报表的三道规则 {#nb-d08-shared-interface}
 
@@ -222,8 +222,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d08-interface-fig">
 <div class="ff-head"><p class="ff-title">从经济业务集合交接至合并财务报表的三步清单</p><span class="ff-sub">拆开独立景气驱动，隔离金融账本，诚实保留不可分割的共享底座成本</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="交接合并报表三步清单：第一步按终端客户周期拆分经营分部收入与专用产能，拒绝单一倍数外推；第二步将专属金融子公司资产负债与损益整体剥离，单独按 ROE 与拨备充足率计价；第三步识别底层共用网络与未分摊总部研发及管理费用，严禁在分部加总估值（SOTP）中漏扣共享成本或假想无损分拆。">
-<svg viewBox="0 0 720 170" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 170" role="img" aria-label="交接合并报表三步清单：第一步按终端客户周期拆分经营分部收入与专用产能，拒绝单一倍数外推；第二步将专属金融子公司资产负债与损益整体剥离，单独按 ROE 与拨备充足率计价；第三步识别底层共用网络与未分摊总部研发及管理费用，严禁在分部加总估值（SOTP）中漏扣共享成本或假想无损分拆。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d08-i-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="14" y="20" width="212" height="130" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
   <text x="120" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">1. 分周期推演经营业务</text>
@@ -241,13 +241,13 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="600" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">3. 扣实共享底座交接合并</text>
   <text x="508" y="74" font-size="11.5" fill="#e5efe9">• 保留共用履约网与基础研发池</text>
   <text x="508" y="96" font-size="11.5" fill="#e5efe9">• 扣除内部交易抵销与总部开支</text>
-  <text x="508" y="124" font-size="11" font-weight="700" fill="#f5e6d3">→ 无缝接入 NB-E04 合并报表桥</text>
+  <text x="508" y="124" font-size="11" font-weight="700" fill="#f5e6d3">→ 接入卷四《分部、共同成本与合并》</text>
 </svg>
 </div>
 <figcaption>分部加总估值（SOTP）最忌“只挑肥肉加总、忘扣共享骨架”——不可分割的底座费用必须在集团层面足额扣回。</figcaption>
 </figure>
 
-到这里，第二幕经营侧从客户收费、成本杠杆、替代定价权、上下游利润分配、库存产能周期、技术商业化到多业务集合已经全部跑通。接下来带着这套分清主次与共享边界的业务拆解图回到会计准则一侧，在下一篇[《分部、共同成本与合并》](/zh/notebook/segments-shared-costs-consolidation/)里逐项核对分部间内部交易抵销、总部未分配成本与少数股东权益怎样合拢为归母净利润。
+到这里，卷二与卷三经营侧从客户收费、成本杠杆、替代定价权、上下游利润分配、库存产能周期、技术商业化到多业务集合已经全部跑通。接下来带着这套分清主次与共享边界的业务拆解图回到会计准则一侧，在下一篇[《分部、共同成本与合并》](/zh/notebook/segments-shared-costs-consolidation/)里逐项核对分部间内部交易抵销、总部未分配成本与少数股东权益怎样合拢为归母净利润。
 
 [^cat-10q]: Caterpillar Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交，Note 16 分部业绩与铁路业务内部重划、780 亿美元积压、建筑工程机械去库存，以及 MP&E 与 Cat Financial 补充合并分拆数据。
 [^cat-10k]: Caterpillar Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm)，历史分部周期营业利润率与下行经营杠杆基准。

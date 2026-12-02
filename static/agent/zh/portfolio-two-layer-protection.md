@@ -9,7 +9,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线第四幕核心篇 NB-M03《组合共同暴露、共因上限与两层防线》，承接 NB-P01、NB-B03、NB-F04 与 NB-F06，构建单路径生存底线与风险收益守恒下的两层组合风控框架。全篇分四节：一、两道工序与两层防线（#nb-m03-two-layer-architecture）：区分前段客观条件估值研究与后段账户风险配置，建立日常零保费防线加非常态阶段性合约对冲的分工。二、日常防线一：共同暴露上限与一致产业情景（#nb-m03-niche-caps）：通过统一产业周期情景权重乘以公司条件权重防止跨标的自相矛盾假设，以先进制程三家代表公司 TSM、ASML、INTC 对照展示常规周期同向共振（须合并共同暴露上限）与 5% 地缘冲突余量下的替代期权分化。三、日常防线二：生息短债储备与资产负债表缓冲（#nb-m03-dry-powder）：将待命现金停在 1–3 个月超短美债（如 BIL 或 DTB3，4.00% 银行贴现率按 365·dr/(360−91·dr) 折算为 4.097% 票息等价收益），对照 DGS2（4.61%）、DGS10（4.98%）、DAAA（5.98%）、DBAA（6.47%）机会成本标尺，并结合 Minsky 融资姿态筛除短债滚续脆弱标的。四、非常态阶段性对冲（#nb-m03-tactical-hedge）：当跨公司三表账目出现裂痕且预期拥挤时进入戒备，按隐含波动率（IV）水位与个股价值分位（p10 / p90）在 Put Spread、Seagull、Collar 与期货空头之间取舍，且明确区分阶段性风险缓冲与基本面证伪后的直接减仓退出。
+本篇为主线卷六核心篇 NB-M03《组合共同暴露、共因上限与两层防线》，承接 NB-P01、NB-B03、NB-F04 与 NB-F06，构建单路径生存底线与风险收益守恒下的两层组合风控框架。全篇分四节：一、两道工序与两层防线（#nb-m03-two-layer-architecture）：区分前段客观条件估值研究与后段账户风险配置，建立日常零保费防线加非常态阶段性合约对冲的分工。二、日常防线一：共同暴露上限与一致产业情景（#nb-m03-niche-caps）：通过统一产业周期情景权重乘以公司条件权重防止跨标的自相矛盾假设，以先进制程三家代表公司 TSM、ASML、INTC 对照展示常规周期同向共振（须合并共同暴露上限）与 5% 地缘冲突余量下的替代期权分化。三、日常防线二：生息短债储备与资产负债表缓冲（#nb-m03-dry-powder）：将待命现金停在 1–3 个月超短美债（如 BIL 或 DTB3，4.00% 银行贴现率按 365·dr/(360−91·dr) 折算为 4.097% 票息等价收益），对照 DGS2（4.61%）、DGS10（4.98%）、DAAA（5.98%）、DBAA（6.47%）机会成本标尺，并结合 Minsky 融资姿态筛除短债滚续脆弱标的。四、非常态阶段性对冲（#nb-m03-tactical-hedge）：当跨公司三表账目出现裂痕且预期拥挤时进入戒备，按隐含波动率（IV）水位与个股价值分位（p10 / p90）在 Put Spread、Seagull、Collar 与期货空头之间取舍，且明确区分阶段性风险缓冲与基本面证伪后的直接减仓退出。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -112,8 +112,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-m03-fig-architecture">
 <div class="ff-head"><p class="ff-title">两层组合防线：从基本面与跨表信号到账户风控执行</p><span class="ff-sub">前段研究提供价值区间与上下游账目状态，组合层在日常零保费与非常态合约对冲间切换</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="两层防线分工图：左侧前段基本面与跨表研究提供共享产业情景权重、个股路径价值分位（p10/p50/p90）与证伪观察指标、DTB3 至 DBAA 基准利率标尺，以及上下游三表对账信号。右侧组合风控层分为第一层日常零权利金防线（共同暴露仓位上限、生息短债储备、资产负债表偿债缓冲）与第二层非常态阶段性对冲（由跨表裂痕与隐含波动率 IV 水位联动选择 Put Spread、Collar、Seagull 或期货空头，且潜在赔付需覆盖保护成本与摩擦）。">
-<svg viewBox="0 0 720 210" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 210" role="img" aria-label="两层防线分工图：左侧前段基本面与跨表研究提供共享产业情景权重、个股路径价值分位（p10/p50/p90）与证伪观察指标、DTB3 至 DBAA 基准利率标尺，以及上下游三表对账信号。右侧组合风控层分为第一层日常零权利金防线（共同暴露仓位上限、生息短债储备、资产负债表偿债缓冲）与第二层非常态阶段性对冲（由跨表裂痕与隐含波动率 IV 水位联动选择 Put Spread、Collar、Seagull 或期货空头，且潜在赔付需覆盖保护成本与摩擦）。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="m03-f1-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
     <marker id="m03-f1-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
@@ -151,8 +151,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-m03-fig-niche" data-ff-views>
 <div class="ff-head"><p class="ff-title">先进制程共同驱动：统一行业情景与三家公司的风险分化</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="weights" aria-pressed="true">共享情景与折现底座</button><button type="button" data-ff-view-choice="divergence" aria-pressed="false">极端情景下的反向分化</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="weights" aria-label="先进制程统一行业情景（2026 年 11 月初教学实证基准）向 TSM、ASML 与 INTC 输入相同的四条非价格行业情景权重：N1 紧缺延续 0.42、N2 2027 下半年产能消化 0.33、N3 出口管制与关税冲击 0.15、N4 超级周期 0.05，并单列 0.05 地缘冲突余量；共享稳态无风险基准 4.1725% 与 S&amp;P 500 隐含 ERP 3.92%。组合层据此合并计算共同暴露上限。">
-<svg viewBox="0 0 720 195" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="weights">
+<svg viewBox="0 0 720 195" role="img" aria-label="先进制程统一行业情景（2026 年 11 月初教学实证基准）向 TSM、ASML 与 INTC 输入相同的四条非价格行业情景权重：N1 紧缺延续 0.42、N2 2027 下半年产能消化 0.33、N3 出口管制与关税冲击 0.15、N4 超级周期 0.05，并单列 0.05 地缘冲突余量；共享稳态无风险基准 4.1725% 与 S&amp;P 500 隐含 ERP 3.92%。组合层据此合并计算共同暴露上限。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="m03-f2-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
   </defs>
@@ -177,8 +177,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="388" y="160" font-size="12" fill="#3c4c44">现价 60.55 美元 · 常态加权 25.66（0.42×）</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="divergence" hidden aria-label="0.05 地缘冲突余量下的三家公司估值分化：TSM 单独冲突估值跌至 18.65 美元（拉低整体期望 16.66 美元至 335.34 美元）；ASML 单独冲突估值 862.74 美元（拉低 14.98 美元至 1,147.35 美元）；INTC 因拥有美国本土先进制程替代产能，冲突估值反升至 53.35 美元（拉升整体期望 1.38 美元至 27.04 美元）。">
-<svg viewBox="0 0 720 195" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="divergence" hidden>
+<svg viewBox="0 0 720 195" role="img" aria-label="0.05 地缘冲突余量下的三家公司估值分化：TSM 单独冲突估值跌至 18.65 美元（拉低整体期望 16.66 美元至 335.34 美元）；ASML 单独冲突估值 862.74 美元（拉低 14.98 美元至 1,147.35 美元）；INTC 因拥有美国本土先进制程替代产能，冲突估值反升至 53.35 美元（拉升整体期望 1.38 美元至 27.04 美元）。" xmlns="http://www.w3.org/2000/svg">
   <rect x="18" y="28" width="214" height="140" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
   <text x="125" y="56" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b5483a">TSM · 交付中断受损</text>
   <text x="125" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#22392f">冲突情形 18.65 美元</text>
@@ -209,24 +209,24 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-m03-fig-yields">
 <div class="ff-head"><p class="ff-title">生息短债储备与五档机会成本标尺（2026-11 研究截面）</p><span class="ff-sub">待命资金停在 3 个月短债赚取约 4.1% 票息，权益出手的预期回报需显著跨过债市替代基准</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="五档收益率机会成本基准（截至 2026 年 10 月末公开观测）：DTB3 3个月国库券票息等价 4.097%（由银行贴现率 4.00% 折算）；DGS2 2年期美债 4.61%；DGS10 10年期美债 4.98%；DAAA 级企业债 5.98%；DBAA 级企业债 6.47%。配合持仓公司自身的资产负债表偿债缓冲，构成日常零保费防线。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 185" role="img" aria-label="五档收益率机会成本基准（截至 2026 年 10 月末公开观测）：DTB3 3 个月国库券票息等价 4.097%（由银行贴现率 4.00% 折算）；DGS2 2 年期美债 4.61%；DGS10 10 年期美债 4.98%；DAAA 级企业债 5.98%；DBAA 级企业债 6.47%。配合持仓公司自身的资产负债表偿债缓冲，构成日常零保费防线。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="32" font-size="12.5" font-weight="700" fill="#22392f">债券与现金替代标尺</text>
   <text x="24" y="64" font-size="12" fill="#3c4c44">DTB3（3M 短债）</text>
-  <rect x="164" y="50" width="246" height="18" rx="4" fill="#23695a"/>
-  <text x="420" y="64" font-size="12.5" font-weight="700" fill="#23695a">4.097%（短债现金储备底座）</text>
+  <rect x="164" y="50" width="190" height="18" rx="4" fill="#23695a"/>
+  <text x="362" y="64" font-size="12" font-weight="700" fill="#23695a">4.097%（短债储备底座）</text>
   <text x="24" y="92" font-size="12" fill="#3c4c44">DGS2（2Y 国债）</text>
-  <rect x="164" y="78" width="277" height="18" rx="4" fill="#518778"/>
-  <text x="451" y="92" font-size="12.5" font-weight="700" fill="#3c4c44">4.61%</text>
+  <rect x="164" y="78" width="214" height="18" rx="4" fill="#518778"/>
+  <text x="386" y="92" font-size="12" font-weight="700" fill="#3c4c44">4.61%</text>
   <text x="24" y="120" font-size="12" fill="#3c4c44">DGS10（10Y 国债）</text>
-  <rect x="164" y="106" width="299" height="18" rx="4" fill="#7ba895"/>
-  <text x="473" y="120" font-size="12.5" font-weight="700" fill="#3c4c44">4.98%</text>
+  <rect x="164" y="106" width="232" height="18" rx="4" fill="#7ba895"/>
+  <text x="404" y="120" font-size="12" font-weight="700" fill="#3c4c44">4.98%</text>
   <text x="24" y="148" font-size="12" fill="#3c4c44">DAAA（Aaa 企业债）</text>
-  <rect x="164" y="134" width="359" height="18" rx="4" fill="#c2925e"/>
-  <text x="533" y="148" font-size="12.5" font-weight="700" fill="#8f6033">5.98%</text>
+  <rect x="164" y="134" width="278" height="18" rx="4" fill="#c2925e"/>
+  <text x="450" y="148" font-size="12" font-weight="700" fill="#8f6033">5.98%</text>
   <text x="24" y="176" font-size="12" fill="#3c4c44">DBAA（Baa 企业债）</text>
-  <rect x="164" y="162" width="388" height="18" rx="4" fill="#a8743f"/>
-  <text x="562" y="176" font-size="12.5" font-weight="700" fill="#8f6033">6.47%</text>
+  <rect x="164" y="162" width="302" height="18" rx="4" fill="#a8743f"/>
+  <text x="474" y="176" font-size="12" font-weight="700" fill="#8f6033">6.47%</text>
   <rect x="576" y="22" width="130" height="82" rx="8" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.2"/>
   <text x="641" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">标尺用途</text>
   <text x="641" y="64" text-anchor="middle" font-size="11" fill="#3c4c44">衡量真实机会成本</text>
@@ -245,8 +245,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-m03-fig-hedge">
 <div class="ff-head"><p class="ff-title">阶段性合约对冲选择矩阵：隐含波动率（IV）水位 × 上行取舍 × 价值锚点</p><span class="ff-sub">同样的下行保护需求，在低 IV 与高 IV 环境下划算的合约结构截然不同</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="阶段性对冲选择矩阵：横轴区分期权隐含波动率 IV 处于低位还是高位，纵轴区分保留大部分上行空间与允许封顶上行或对称锁仓。低 IV 且保留上行时选熊市看跌价差 Put Spread（买近端虚值 Put 同时卖更深虚值 Put 锚定 p10，压低权利金损耗）；高 IV 且保留近端上行时选三腿海鸥结构 Seagull（Put Spread 叠加卖出远端 p90 附近虚值 Call 补贴保费）；高 IV 且愿封顶上行过渡时选领口策略 Collar（买保护 Put 同步卖备兑 Call 实现低净保费乃至零净保费）；IV 极高、基差合理且组合与指数高度联动时改用股指期货空头（无波动率溢价，但需留足现金应对逐日盯市）。">
-<svg viewBox="0 0 720 230" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 230" role="img" aria-label="阶段性对冲选择矩阵：横轴区分期权隐含波动率 IV 处于低位还是高位，纵轴区分保留大部分上行空间与允许封顶上行或对称锁仓。低 IV 且保留上行时选熊市看跌价差 Put Spread（买近端虚值 Put 同时卖更深虚值 Put 锚定 p10，压低权利金损耗）；高 IV 且保留近端上行时选三腿海鸥结构 Seagull（Put Spread 叠加卖出远端 p90 附近虚值 Call 补贴保费）；高 IV 且愿封顶上行过渡时选领口策略 Collar（买保护 Put 同步卖备兑 Call 实现低净保费乃至零净保费）；IV 极高、基差合理且组合与指数高度联动时改用股指期货空头（无波动率溢价，但需留足现金应对逐日盯市）。" xmlns="http://www.w3.org/2000/svg">
   <rect x="132" y="12" width="278" height="30" rx="6" fill="#eef3ec"/>
   <text x="271" y="32" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">低 IV 环境（期权权利金较便宜）</text>
   <rect x="424" y="12" width="280" height="30" rx="6" fill="#f5ebdf"/>

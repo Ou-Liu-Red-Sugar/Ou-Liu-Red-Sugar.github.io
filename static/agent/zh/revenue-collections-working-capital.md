@@ -221,8 +221,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure e02-cycle-map" id="nb-e02-cycle-map-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">现金转换周期与四科目现金流方向</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="timeline" aria-pressed="true">CCC 时间轴</button><button type="button" data-ff-view-choice="impact" aria-pressed="false">四科目增减方向</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="timeline" aria-label="现金转换周期时间轴：从采购入库到交付为存货天数 DIO，交付到收款为应收天数 DSO；采购到付供应商款为应付天数 DPO，剩余付款到回款的真实垫资窗口即 CCC 等于 DIO 加 DSO 减 DPO。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="timeline">
+<svg viewBox="0 0 720 190" role="img" aria-label="现金转换周期时间轴：从采购入库到交付为存货天数 DIO，交付到收款为应收天数 DSO；采购到付供应商款为应付天数 DPO，剩余付款到回款的真实垫资窗口即 CCC 等于 DIO 加 DSO 减 DPO。" xmlns="http://www.w3.org/2000/svg">
   <rect x="28" y="24" width="320" height="32" rx="5" fill="#f5e9da" stroke="#dfb98d"/>
   <text x="188" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">存货周转天数 DIO</text>
   <rect x="352" y="24" width="340" height="32" rx="5" fill="#faeae7" stroke="#e4c2bc"/>
@@ -242,8 +242,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="465" y="148" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">净垫资窗口 CCC ＝ DIO ＋ DSO − DPO</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="impact" hidden aria-label="营运资本四科目余额上升时的间接法经营现金流方向：资产类存货与应收账款增加记现金流出，负债类应付账款与预收递延收入增加记现金流入。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="impact" hidden>
+<svg viewBox="0 0 720 185" role="img" aria-label="营运资本四科目余额上升时的间接法经营现金流方向：资产类存货与应收账款增加记现金流出，负债类应付账款与预收递延收入增加记现金流入。" xmlns="http://www.w3.org/2000/svg">
   <rect x="20" y="20" width="328" height="144" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
   <text x="184" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#b5483a">经营资产 ↑ ＝ 现金流出 (−)</text>
   <line x1="42" y1="66" x2="326" y2="66" stroke="#ead9c4"/>
@@ -368,8 +368,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure e02-deferred-flow" id="nb-e02-deferred-flow-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">订阅预收“蓄水池”：MSFT 递延流转与 SNOW 对照（FY2026）</p><div class="ff-switch" role="group" aria-label="切换样本" hidden><button type="button" data-ff-view-choice="msft" aria-pressed="true">MSFT 蓄水池</button><button type="button" data-ff-view-choice="snow" aria-pressed="false">SNOW 亏损正现</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="msft" aria-label="MSFT FY2026 未实现收入蓄水池流转（M 美元）：当年新签预收 +194,184 注入蓄水池，按月履约确认 −185,737 滴入利润表，期末递延余额由 67,265 升至 75,712，现金流量表净增现金 +9,361 M 美元。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="msft">
+<svg viewBox="0 0 720 175" role="img" aria-label="MSFT FY2026 未实现收入蓄水池流转（M 美元）：当年新签预收 +194,184 注入蓄水池，按月履约确认 −185,737 滴入利润表，期末递延余额由 67,265 升至 75,712，现金流量表净增现金 +9,361 M 美元。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="e02-d-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
     <marker id="e02-d-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
@@ -391,8 +391,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="602" y="118" text-anchor="middle" font-size="12" fill="#5e6d65">按月履约确认、不进现</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="snow" hidden aria-label="SNOW FY2026 纯预收对照：GAAP 净亏损 −13.3 亿美元，靠 33.5 亿美元短期递延收入（当年新增现金 +755 M 美元）与非现金项撑出经营现金流 +12.2 亿美元。">
-<svg viewBox="0 0 720 180" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="snow" hidden>
+<svg viewBox="0 0 720 180" role="img" aria-label="SNOW FY2026 纯预收对照：GAAP 净亏损 −13.3 亿美元，靠 33.5 亿美元短期递延收入（当年新增现金 +755 M 美元）与非现金项撑出经营现金流 +12.2 亿美元。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="32" font-size="14" font-weight="700" fill="#22392f">SNOW FY2026：账面巨亏却有强正经营现金流</text>
   <line x1="340" y1="50" x2="340" y2="164" stroke="#b7c3b9" stroke-width="1.4"/>
   <text x="24" y="76" font-size="13.5" font-weight="700" fill="#b5483a">GAAP 净利润</text>

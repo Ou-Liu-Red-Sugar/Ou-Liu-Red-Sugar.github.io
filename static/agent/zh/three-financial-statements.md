@@ -120,8 +120,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure e01-link-map" id="nb-e01-link-map">
 <div class="ff-head"><p class="ff-title">三张报表的两条硬勾稽：现金流与留存收益</p><span class="ff-sub">单位：美元 · 沿用下方制造厂 Q1 账本（详细科目见下方互动账本）</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="三张报表核心勾稽图：左侧 1 月 1 日期初资产负债表现金 0；中间上方一季度现金流量表（经营 +20,000、投资 −60,000、融资 +145,000）汇出期末现金 105,000，直连右侧 3 月 31 日期末资产负债表资产端；中间下方一季度利润表（收入 75,000 到净利润 17,000）扣除分红 5,000 后留存 12,000，直连右侧期末股东权益（负债 90,000 加权益 112,000 等于总资产 202,000）。">
-<svg viewBox="0 0 720 225" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 225" role="img" aria-label="三张报表核心勾稽图：左侧 1 月 1 日期初资产负债表现金 0；中间上方一季度现金流量表（经营 +20,000、投资 −60,000、融资 +145,000）汇出期末现金 105,000，直连右侧 3 月 31 日期末资产负债表资产端；中间下方一季度利润表（收入 75,000 到净利润 17,000）扣除分红 5,000 后留存 12,000，直连右侧期末股东权益（负债 90,000 加权益 112,000 等于总资产 202,000）。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="e01-m-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
     <marker id="e01-m-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>

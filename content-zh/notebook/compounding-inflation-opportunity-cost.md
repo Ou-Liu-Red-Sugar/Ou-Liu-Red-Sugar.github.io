@@ -40,8 +40,8 @@
 
 <figure class="flow-figure" id="nb-a04-compound-discount">
 <div class="ff-head"><p class="ff-title">复利与贴现是同一条时间轴的两个方向</p><span class="ff-sub">示例：连续复利率 \(r = 5\%\)，时长 \(t = 1\) 年</span></div>
-<div class="business-exchange" aria-label="在连续复利率 5%、时长 1 年的同一时间轴上：今天 95.12 美元向后复利乘以 exp(+0.05) 得到一年后的 100.00 美元；反过来，一年后的 100.00 美元向前贴现乘以 exp(-0.05) 折回今天的现值约 95.12 美元。">
-<svg viewBox="0 0 720 144" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+<div class="business-exchange">
+<svg viewBox="0 0 720 144" role="img" aria-label="在连续复利率 5%、时长 1 年的同一时间轴上：今天 95.12 美元向后复利乘以 exp(+0.05) 得到一年后的 100.00 美元；反过来，一年后的 100.00 美元向前贴现乘以 exp(-0.05) 折回今天的现值约 95.12 美元。" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
   <defs>
     <marker id="a04-arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1 1.5 L9 5 L1 8.5 Z" fill="#145343"/></marker>
     <marker id="a04-arr-w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1 1.5 L9 5 L1 8.5 Z" fill="#a8743f"/></marker>
@@ -81,7 +81,7 @@ R_{\text{累计}}=\exp\!\left(\sum_t g_t\right)-1.
 
 <span data-text-versions id="nb-a04-text-3">无论把每日数据接成月，还是把各月接成年，走的都是这套“对数相加、指数还原”的步骤；当涨跌幅很小、时间很短时（例如两次 1% 累计 2.01%），才有 \(\exp(x)\approx 1+x\) 与 \(\ln(1+R)\approx R\) 的线性近似<span data-text-detail>（两期 10% 的每期对数收益为 \(\ln(1.1)\approx 0.09531\)，相加还原得 \(\exp(2\ln 1.1)-1=21\%\)；对数收益为零对应不变，负值对应减少）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span> 切换下图时长，就能直观看见线性近似在短期几乎重合、长期却被复利迅速甩开：
 
-<figure class="comp-figure" data-compound-demo>
+<figure class="comp-figure" id="nb-a04-compound-demo" data-compound-demo>
 <div class="comp-controls" aria-label="选择观察时长"><button type="button" data-horizon="month" aria-pressed="false">一个月</button><button type="button" data-horizon="ten" aria-pressed="true">十年</button><button type="button" data-horizon="thirty" aria-pressed="false">三十年</button></div>
 <a data-compound-full href="/notebook/compounding/compound-ten.svg?v=20261126" target="_blank" rel="noopener" aria-label="打开复利图大图"><img data-compound-image src="/notebook/compounding/compound-ten.svg?v=20261126" width="720" height="380" alt="固定连续复利率5%，比较初始1万美元在十年内的指数累积与线性近似。指数结果约16487美元，线性结果15000美元。" loading="lazy"></a>
 <figcaption><span data-compound-caption aria-live="polite">十年后，指数累积约 16,487 美元，线性近似为 15,000 美元，相差约 1,487 美元。</span> 点击图可查看大图。</figcaption>
@@ -93,7 +93,7 @@ R_{\text{累计}}=\exp\!\left(\sum_t g_t\right)-1.
 
 <figure class="comp-figure" id="nb-a04-history" data-growth-demo>
 <div class="comp-controls" aria-label="选择资金观察方式"><button type="button" data-growth-view="nominal" aria-pressed="true">实际路径与年化</button><button type="button" data-growth-view="real" aria-pressed="false">金额与购买力</button></div>
-<a data-growth-full href="/notebook/compounding/voo-nominal.svg?v=20261126" target="_blank" rel="noopener" aria-label="打开 VOO 回报大图"><img data-growth-image src="/notebook/compounding/voo-nominal.svg?v=20261126" width="720" height="380" alt="VOO从2015年底至2025年底的月末含分红再投资回报估计，与同起点同终点的等效年化路径比较；初始1万美元，期末约39747美元。" loading="lazy"></a>
+<a data-growth-full href="/notebook/compounding/voo-nominal.svg?v=20261126" target="_blank" rel="noopener" aria-label="打开 VOO 回报大图"><img data-growth-image src="/notebook/compounding/voo-nominal.svg?v=20261126" width="720" height="380" alt="VOO 从 2015 年底至 2025 年底的月末含分红再投资回报估计，与同起点同终点的等效年化路径比较；初始1万美元，期末约39747美元。" loading="lazy"></a>
 <figcaption><span data-growth-caption aria-live="polite">按含分红再投资口径估算的月末路径与等效年化路径，十年后都到达约 39,747 美元。</span> 大图：<a href="/notebook/compounding/voo-nominal.svg?v=20261126" target="_blank" rel="noopener">实际路径与年化</a> · <a href="/notebook/compounding/voo-real.svg?v=20261126" target="_blank" rel="noopener">金额与购买力</a>；<a href="/notebook/compounding/voo-growth-purchasing-power.csv">查看数据</a>。</figcaption>
 </figure>
 

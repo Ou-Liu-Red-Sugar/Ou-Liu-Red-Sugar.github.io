@@ -818,8 +818,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d01-consumer-flow" data-ff-views>
 <div class="ff-head"><p class="ff-title">消费品与零售：两种截然不同的赚钱结构（FY2025）</p><div class="ff-switch" role="group" aria-label="切换公司视图" hidden><button type="button" data-ff-view-choice="nke" aria-pressed="true">NKE 渠道双轨</button><button type="button" data-ff-view-choice="wmt" aria-pressed="false">Sam's Club 会员利润</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="nke" aria-label="NKE FY2025 品牌收入 447.1 亿美元拆分：批发占 57.9%（258.8 亿美元），交货后零售商承担库存与租金；NIKE Direct 直营占 42.0%（187.8 亿美元），品牌拿到全额零售价但自担门店与打折清库风险。集团毛利率 42.7%，期末自有存货 74.9 亿美元。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="nke">
+<svg viewBox="0 0 720 185" role="img" aria-label="NKE FY2025 品牌收入 447.1 亿美元拆分：批发占 57.9%（258.8 亿美元），交货后零售商承担库存与租金；NIKE Direct 直营占 42.0%（187.8 亿美元），品牌拿到全额零售价但自担门店与打折清库风险。集团毛利率 42.7%，期末自有存货 74.9 亿美元。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">NKE FY2025 品牌收入：447.1 亿美元</text>
   <text x="696" y="34" text-anchor="end" font-size="13" fill="#5e6d65">毛利率 42.7% · 自有存货 74.9 亿</text>
   <rect x="24" y="54" width="390" height="44" rx="7" fill="#23695a"/>
@@ -834,8 +834,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="557" y="164" text-anchor="middle" font-size="12" fill="#5e6d65">风险：打折清库直接砸毛利率</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="wmt" hidden aria-label="WMT Sam's Club FY2025 利润构成瀑布：商品净销售 902 亿美元带来毛利 102.0 亿，扣除门店运营费 101.2 亿后卖货仅剩 0.8 亿美元；会员及其他收入 23.2 亿美元撑起 24.0 亿美元分部营业利润的约 97%。">
-<svg viewBox="0 0 720 205" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="wmt" hidden>
+<svg viewBox="0 0 720 205" role="img" aria-label="WMT Sam's Club FY2025 利润构成瀑布：商品净销售 902 亿美元带来毛利 102.0 亿，扣除门店运营费 101.2 亿后卖货仅剩 0.8 亿美元；会员及其他收入 23.2 亿美元撑起 24.0 亿美元分部营业利润的约 97%。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="32" font-size="14" font-weight="700" fill="#22392f">Sam's Club FY2025：利润从哪来</text>
   <text x="696" y="32" text-anchor="end" font-size="12.5" fill="#5e6d65">商品净销售 902 亿美元</text>
   <text x="24" y="70" font-size="13" fill="#3c4c44">商品毛利（11.3%）</text>
@@ -879,8 +879,8 @@ Amazon（AMZN）的 AWS 与 Snowflake（SNOW）则按**实际消耗的底层资�
 
 <figure class="flow-figure" id="nb-d01-software-flow" data-ff-views>
 <div class="ff-head"><p class="ff-title">软件与云服务：席位订阅与资源用量两条计费管道</p><div class="ff-switch" role="group" aria-label="切换计费模式" hidden><button type="button" data-ff-view-choice="seat" aria-pressed="true">席位订阅 · MSFT</button><button type="button" data-ff-view-choice="usage" aria-pressed="false">资源用量 · AWS</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="seat" aria-label="MSFT M365 商业订阅三步流向：企业先按付费席位与套餐档位采购（FY2026 席位增 6%、云收入增 17%），预收年费进入递延收入（PBP 达 579 亿美元），再随服务期按月确认收入（FY2026 达 1,020 亿美元，商业 RPO 6,780 亿）。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="seat">
+<svg viewBox="0 0 720 175" role="img" aria-label="MSFT M365 商业订阅三步流向：企业先按付费席位与套餐档位采购（FY2026 席位增 6%、云收入增 17%），预收年费进入递延收入（PBP 达 579 亿美元），再随服务期按月确认收入（FY2026 达 1,020 亿美元，商业 RPO 6,780 亿）。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d01-sw-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="20" y="34" width="196" height="106" rx="10" fill="#f7faf8" stroke="#c8dad0" stroke-width="1.3"/>
   <text x="118" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23695a">1. 付费席位 × 档位</text>
@@ -898,8 +898,8 @@ Amazon（AMZN）的 AWS 与 Snowflake（SNOW）则按**实际消耗的底层资�
   <text x="602" y="120" text-anchor="middle" font-size="12" fill="#d7e8df">FY26 M365 商业云 +17%</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="usage" hidden aria-label="AMZN AWS 资源用量三步流向：先前置重资本建机房与签电力（AMZN 2025 资本开支 1,318 亿美元），再按秒级算力与 GB-月计量消耗，形成 1,287 亿美元营收（营业利润率 35.4%）与 2,440 亿美元长期 RPO（平均剩余 4.1 年）。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="usage" hidden>
+<svg viewBox="0 0 720 175" role="img" aria-label="AMZN AWS 资源用量三步流向：先前置重资本建机房与签电力（AMZN 2025 资本开支 1,318 亿美元），再按秒级算力与 GB-月计量消耗，形成 1,287 亿美元营收（营业利润率 35.4%）与 2,440 亿美元长期 RPO（平均剩余 4.1 年）。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d01-sw-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker></defs>
   <rect x="20" y="34" width="196" height="106" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
   <text x="118" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8f6033">1. 前置机房与电力</text>
@@ -920,7 +920,7 @@ Amazon（AMZN）的 AWS 与 Snowflake（SNOW）则按**实际消耗的底层资�
 <figcaption>点击切换两种计费模型。数据来自 MSFT FY2026 Form 10-K 与 AMZN FY2025 Form 10-K（AWS 长期 RPO 平均剩余期限 4.1 年）。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-d01-software-text-1">两种模式在现金流与收入确认上的时间差也各不相同<span data-text-detail>（本地软件许可与持续升级支持可在同一企业协议下分别确认；云订阅通常预收年费并先计入递延收入，随后按月摊销。在微软 MCA 账单账户下，减少席位受购买或续订后 7 日窗口约束，窗口外通常要等下一次续约才生效）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span><span data-text-versions id="nb-d01-software-text-2">看云厂商的长期合同承诺（RPO）时，也要把签约额与实际消耗区分开<span data-text-detail>（以 AWS 一年期无预付 Compute Savings Plan 为例，客户承诺每小时最低美元消费以换取优惠费率，未用满仍须按小时保底付款，但该计划本身不预留物理容量，也不覆盖 S3 存储等其他服务；RPO 何时转成当期收入，最终仍取决于客户工作负载何时真实跑起来）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-d01-software-text-1">两种模式在现金流与收入确认上的时间差也各不相同<span data-text-detail>（本地软件许可与持续升级支持可在同一企业协议下分别确认；云订阅通常预收年费并先计入递延收入，随后按月摊销。在 MSFT MCA 账单账户下，减少席位受购买或续订后 7 日窗口约束，窗口外通常要等下一次续约才生效）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span><span data-text-versions id="nb-d01-software-text-2">看云厂商的长期合同承诺（RPO）时，也要把签约额与实际消耗区分开<span data-text-detail>（以 AWS 一年期无预付 Compute Savings Plan 为例，客户承诺每小时最低美元消费以换取优惠费率，未用满仍须按小时保底付款，但该计划本身不预留物理容量，也不覆盖 S3 存储等其他服务；RPO 何时转成当期收入，最终仍取决于客户工作负载何时真实跑起来）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ### 把客户需求与供给条件接起来 {#nb-d01-software-demand}
 
@@ -944,8 +944,8 @@ Amazon（AMZN）的 AWS 与 Snowflake（SNOW）则按**实际消耗的底层资�
 
 <figure class="flow-figure" id="nb-d01-platform-flow" data-ff-views>
 <div class="ff-head"><p class="ff-title">互联网平台与广告：电商分账口径与广告获客闭环（2025）</p><div class="ff-switch" role="group" aria-label="切换平台视图" hidden><button type="button" data-ff-view-choice="amzn" aria-pressed="true">AMZN 三口径分账</button><button type="button" data-ff-view-choice="ad" aria-pressed="false">BKNG → GOOGL 资金链</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="amzn" aria-label="AMZN 2025 三种零售相关收入口径对照：1P 线上自营按商品全额入账 2,693 亿美元，3P 第三方卖家服务仅按佣金与 FBA 履约仓储入账 1,722 亿美元，站内广告服务单独入账 686 亿美元（+22.1%）。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="amzn">
+<svg viewBox="0 0 720 190" role="img" aria-label="AMZN 2025 三种零售相关收入口径对照：1P 线上自营按商品全额入账 2,693 亿美元，3P 第三方卖家服务仅按佣金与 FBA 履约仓储入账 1,722 亿美元，站内广告服务单独入账 686 亿美元（+22.1%）。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">AMZN 2025：同一购物页背后的三种记账口径</text>
   <text x="24" y="76" font-size="13" font-weight="600" fill="#22392f">1P 自营（商品全额）</text>
   <rect x="196" y="58" width="380" height="26" rx="5" fill="#6b9f8c"/>
@@ -958,8 +958,8 @@ Amazon（AMZN）的 AWS 与 Snowflake（SNOW）则按**实际消耗的底层资�
   <text x="305" y="160" font-size="14" font-weight="700" fill="#8f6033">686 亿（+22.1%）</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="ad" hidden aria-label="2025 年 BKNG 与 GOOGL 广告资金传导：BKNG 总预订额 1,861 亿美元经 14.5% 变现率形成 269 亿收入，其中 30.4%（81.9 亿）投向营销获客；GOOGL 广告总收入 2,947 亿美元（Search 2,245 亿），需扣除 599 亿美元流量获取成本 TAC（20.3%）。">
-<svg viewBox="0 0 720 180" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="ad" hidden>
+<svg viewBox="0 0 720 180" role="img" aria-label="2025 年 BKNG 与 GOOGL 广告资金传导：BKNG 总预订额 1,861 亿美元经 14.5% 变现率形成 269 亿收入，其中 30.4%（81.9 亿）投向营销获客；GOOGL 广告总收入 2,947 亿美元（Search 2,245 亿），需扣除 599 亿美元流量获取成本 TAC（20.3%）。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d01-pl-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker></defs>
   <rect x="16" y="38" width="146" height="100" rx="9" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.3"/>
   <text x="89" y="66" text-anchor="middle" font-size="12.5" fill="#5e6d65">BKNG 总预订</text>
@@ -1007,8 +1007,8 @@ AI 算力热潮里，大家常把云厂、芯片设计商、晶圆代工厂和�
 
 <figure class="flow-figure" id="nb-d01-semi-chain">
 <div class="ff-head"><p class="ff-title">半导体与硬件：算力资本开支的四层产业链分工（2025/2026）</p><span class="ff-sub">同一笔算力需求沿四层传导，严禁跨层重复加总</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="四层半导体产业链：终端云厂（如 AMZN 2025 资本开支 1,318 亿美元）向设计商 NVDA（FY2026 营收 2,159 亿、数据中心占 90%、前两大直接客户占 36%）采购芯片与整柜，上游由 TSM 纯代工与封装（2025 营收 3.81 万亿新台币、HPC 占 58%、CapEx 409 亿），最上游由 ASML 交付光刻系统（2025 营收 327 亿欧元，装机服务占 25%）。">
-<svg viewBox="0 0 720 180" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 180" role="img" aria-label="四层半导体产业链：终端云厂（如 AMZN 2025 资本开支 1,318 亿美元）向设计商 NVDA（FY2026 营收 2,159 亿、数据中心占 90%、前两大直接客户占 36%）采购芯片与整柜，上游由 TSM 纯代工与封装（2025 营收 3.81 万亿新台币、HPC 占 58%、CapEx 409 亿），最上游由 ASML 交付光刻系统（2025 营收 327 亿欧元，装机服务占 25%）。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d01-sm-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="14" y="28" width="154" height="122" rx="10" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.3"/>
   <text x="91" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5e6d65">终端云厂</text>
@@ -1058,8 +1058,8 @@ AI 算力热潮里，大家常把云厂、芯片设计商、晶圆代工厂和�
 
 <figure class="flow-figure" id="nb-d01-industrial-flow" data-ff-views>
 <div class="ff-head"><p class="ff-title">工业设备与工程服务：后市场利润翻转与合同风险切分（2025）</p><div class="ff-switch" role="group" aria-label="切换工业视角" hidden><button type="button" data-ff-view-choice="otis" aria-pressed="true">OTIS 利润翻转</button><button type="button" data-ff-view-choice="flr" aria-pressed="false">FLR 合同风险</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="otis" aria-label="OTIS 2025 收入与分部营业利润占比翻转：新设备占分部收入 34.6%（49.9 亿美元），却仅贡献分部营业利润 9.2%（2.4 亿美元、利润率 4.8%）；服务业务占收入 65.4%（94.4 亿美元），贡献了 90.8% 的分部营业利润（23.7 亿美元、利润率 25.1%）。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="otis">
+<svg viewBox="0 0 720 185" role="img" aria-label="OTIS 2025 收入与分部营业利润占比翻转：新设备占分部收入 34.6%（49.9 亿美元），却仅贡献分部营业利润 9.2%（2.4 亿美元、利润率 4.8%）；服务业务占收入 65.4%（94.4 亿美元），贡献了 90.8% 的分部营业利润（23.7 亿美元、利润率 25.1%）。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="13.5" font-weight="700" fill="#22392f">分部收入合计 144.3 亿美元</text>
   <rect x="24" y="46" width="232" height="36" rx="5" fill="#9fb2a8"/>
   <rect x="260" y="46" width="436" height="36" rx="5" fill="#23695a"/>
@@ -1072,8 +1072,8 @@ AI 算力热潮里，大家常把云厂、芯片设计商、晶圆代工厂和�
   <text x="393" y="153" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">服务占 90.8%（23.7 亿 · 25.1%）</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="flr" hidden aria-label="FLR 2025 年末在手订单 255.4 亿美元合同结构：可报销合同占 81%（207.1 亿），成本超支主要留在业主端；总价与最高限价合同占 19%（48.2 亿），成本超支直接冲击承包商利润（2025 年能源板块录得亏损 4.14 亿美元）。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="flr" hidden>
+<svg viewBox="0 0 720 175" role="img" aria-label="FLR 2025 年末在手订单 255.4 亿美元合同结构：可报销合同占 81%（207.1 亿），成本超支主要留在业主端；总价与最高限价合同占 19%（48.2 亿），成本超支直接冲击承包商利润（2025 年能源板块录得亏损 4.14 亿美元）。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">FLR 2025 年末在手订单：255.4 亿美元</text>
   <rect x="24" y="54" width="542" height="44" rx="6" fill="#23695a"/>
   <rect x="570" y="54" width="126" height="44" rx="6" fill="#b5483a"/>
@@ -1109,8 +1109,8 @@ HCA Healthcare（HCA）经营医院与门诊网络，赚的是组织医护、床
 
 <figure class="flow-figure" id="nb-d01-healthcare-flow" data-ff-views>
 <div class="ff-head"><p class="ff-title">医药与医疗服务：支付错配、高集中分销与机器人复购（2025）</p><div class="ff-switch" role="group" aria-label="切换医疗视图" hidden><button type="button" data-ff-view-choice="hca" aria-pressed="true">HCA 支付错配</button><button type="button" data-ff-view-choice="jnj" aria-pressed="false">JNJ 分销与利润</button><button type="button" data-ff-view-choice="isrg" aria-pressed="false">ISRG 复购结构</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="hca" aria-label="HCA 2025 营收 756.0 亿美元支付方错配：商业与管理式保险仅占 32% 住院人次却贡献 48.9% 净收入，Medicare 占 46% 住院人次仅贡献 32.7% 净收入，Medicaid 占 15% 住院人次贡献 12.7% 净收入。">
-<svg viewBox="0 0 720 215" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="hca">
+<svg viewBox="0 0 720 215" role="img" aria-label="HCA 2025 营收 756.0 亿美元支付方错配：商业与管理式保险仅占 32% 住院人次却贡献 48.9% 净收入，Medicare 占 46% 住院人次仅贡献 32.7% 净收入，Medicaid 占 15% 住院人次贡献 12.7% 净收入。" xmlns="http://www.w3.org/2000/svg">
   <rect x="24" y="18" width="14" height="12" rx="2" fill="#9fb2a8"/>
   <text x="46" y="29" font-size="12.5" fill="#5e6d65">住院人次占比</text>
   <rect x="160" y="18" width="14" height="12" rx="2" fill="#23695a"/>
@@ -1132,8 +1132,8 @@ HCA Healthcare（HCA）经营医院与门诊网络，赚的是组织医护、床
   <text x="238" y="202" font-size="13" font-weight="600" fill="#3c4c44">12.7% 收入（96.0 亿）</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="jnj" hidden aria-label="JNJ 2025 总销售 941.9 亿美元：创新药 604.0 亿（税前利润率 36.9%），医疗器械 337.9 亿（税前利润率 12.2%）；前三大医药批发商包揽 48.4% 总毛收入。">
-<svg viewBox="0 0 720 180" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="jnj" hidden>
+<svg viewBox="0 0 720 180" role="img" aria-label="JNJ 2025 总销售 941.9 亿美元：创新药 604.0 亿（税前利润率 36.9%），医疗器械 337.9 亿（税前利润率 12.2%）；前三大医药批发商包揽 48.4% 总毛收入。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">JNJ 2025：双板块规模与利润率</text>
   <text x="696" y="34" text-anchor="end" font-size="12.5" fill="#5e6d65">总销售 941.9 亿美元</text>
   <text x="24" y="76" font-size="13.5" font-weight="700" fill="#23695a">创新药</text>
@@ -1145,8 +1145,8 @@ HCA Healthcare（HCA）经营医院与门诊网络，赚的是组织医护、床
   <text x="24" y="162" font-size="13" font-weight="700" fill="#b5483a">前三大医药批发商占总毛收入 48.4%</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="isrg" hidden aria-label="ISRG 2025 手术机器人总收入 100.6 亿美元结构：系统装机仅占 24.6%（24.7 亿），配套器械附件 59.8%（60.2 亿）与维保服务 15.6%（15.7 亿）合计占 75.4% 持续性复购收入。">
-<svg viewBox="0 0 720 170" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="isrg" hidden>
+<svg viewBox="0 0 720 170" role="img" aria-label="ISRG 2025 手术机器人总收入 100.6 亿美元结构：系统装机仅占 24.6%（24.7 亿），配套器械附件 59.8%（60.2 亿）与维保服务 15.6%（15.7 亿）合计占 75.4% 持续性复购收入。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">ISRG 2025 手术机器人收入：100.6 亿美元</text>
   <rect x="24" y="56" width="164" height="44" rx="6" fill="#9fb2a8"/>
   <rect x="192" y="56" width="400" height="44" rx="6" fill="#23695a"/>
@@ -1183,8 +1183,8 @@ Visa（V）则完全不向持卡人放贷，也不承担消费信贷违约风险
 
 <figure class="flow-figure" id="nb-d01-finance-flow" data-ff-views>
 <div class="ff-head"><p class="ff-title">银行、支付与保险：经手资金规模如何落成公司收入（2025）</p><div class="ff-switch" role="group" aria-label="切换金融业态" hidden><button type="button" data-ff-view-choice="jpm" aria-pressed="true">银行 · JPM</button><button type="button" data-ff-view-choice="v" aria-pressed="false">支付 · Visa</button><button type="button" data-ff-view-choice="cb" aria-pressed="false">保险 · Chubb</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="jpm" aria-label="JPM 2025 银行三步流向：1.49 万亿美元总贷款属资产负债表本金，利息收入 1,933 亿减利息支出 979 亿得净利息收入 954 亿，加非息收入 870 亿形成总净收入 1,824 亿美元，同时需计提 142 亿信用损失拨备。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="jpm">
+<svg viewBox="0 0 720 175" role="img" aria-label="JPM 2025 银行三步流向：1.49 万亿美元总贷款属资产负债表本金，利息收入 1,933 亿减利息支出 979 亿得净利息收入 954 亿，加非息收入 870 亿形成总净收入 1,824 亿美元，同时需计提 142 亿信用损失拨备。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d01-fn-j" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="20" y="34" width="196" height="106" rx="10" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.3"/>
   <text x="118" y="64" text-anchor="middle" font-size="12.5" fill="#5e6d65">表内本金（非收入）</text>
@@ -1202,8 +1202,8 @@ Visa（V）则完全不向持卡人放贷，也不承担消费信贷违约风险
   <text x="602" y="120" text-anchor="middle" font-size="12" fill="#5e6d65">同比 +33% · 净核销 98.5 亿</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="v" hidden aria-label="Visa FY2025 支付网络三步流向：13.89 万亿美元刷卡流水不是收入，网络毛收入 557.5 亿美元扣除 157.5 亿客户激励（28.3%）后，净收入为 400.0 亿美元，仅占流水的约 0.29%。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="v" hidden>
+<svg viewBox="0 0 720 175" role="img" aria-label="Visa FY2025 支付网络三步流向：13.89 万亿美元刷卡流水不是收入，网络毛收入 557.5 亿美元扣除 157.5 亿客户激励（28.3%）后，净收入为 400.0 亿美元，仅占流水的约 0.29%。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d01-fn-v" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker></defs>
   <rect x="20" y="34" width="196" height="106" rx="10" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.3"/>
   <text x="118" y="64" text-anchor="middle" font-size="12.5" fill="#5e6d65">刷卡流水（非收入）</text>
@@ -1221,8 +1221,8 @@ Visa（V）则完全不向持卡人放贷，也不承担消费信贷违约风险
   <text x="602" y="120" text-anchor="middle" font-size="12" fill="#f5e6d3">仅占流水约 0.29%</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="cb" hidden aria-label="Chubb 2025 保险三步流向：当期净签单保费 548.4 亿美元，随保障期转为净已赚保费 530.1 亿美元（财险综合成本率 85.7%），资产负债表同时背负 880.2 亿美元未付赔款准备金与 262.8 亿未赚保费。">
-<svg viewBox="0 0 720 175" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="cb" hidden>
+<svg viewBox="0 0 720 175" role="img" aria-label="Chubb 2025 保险三步流向：当期净签单保费 548.4 亿美元，随保障期转为净已赚保费 530.1 亿美元（财险综合成本率 85.7%），资产负债表同时背负 880.2 亿美元未付赔款准备金与 262.8 亿未赚保费。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="d01-fn-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="20" y="34" width="196" height="106" rx="10" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.3"/>
   <text x="118" y="64" text-anchor="middle" font-size="12.5" fill="#5e6d65">当期净签单保费</text>
@@ -1265,8 +1265,8 @@ Kinder Morgan（KMI）则示范了第四条路径：自己不赌货价涨跌，�
 
 <figure class="flow-figure" id="nb-d01-energy-flow" data-ff-views>
 <div class="ff-head"><p class="ff-title">能源与原材料：同一年原油跌 14%，三种生意的盈利分化（2025）</p><div class="ff-switch" role="group" aria-label="切换能源视角" hidden><button type="button" data-ff-view-choice="xom" aria-pressed="true">XOM 三条盈利曲线</button><button type="button" data-ff-view-choice="kmi" aria-pressed="false">KMI 管输过路费</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="xom" aria-label="XOM 2025 在自产原油销售均价下降 14.3% 下三大板块税后盈利分化：上游开采 213.5 亿美元（−15.9%），炼化能源产品 74.2 亿美元（+84.1%），化工产品 8.0 亿美元（−69.0%）。">
-<svg viewBox="0 0 720 195" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="xom">
+<svg viewBox="0 0 720 195" role="img" aria-label="XOM 2025 在自产原油销售均价下降 14.3% 下三大板块税后盈利分化：上游开采 213.5 亿美元（−15.9%），炼化能源产品 74.2 亿美元（+84.1%），化工产品 8.0 亿美元（−69.0%）。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">XOM 2025 税后分部盈利</text>
   <text x="696" y="34" text-anchor="end" font-size="12.5" fill="#b5483a">背景：自产原油均价 −14.3%</text>
   <text x="24" y="78" font-size="13.5" font-weight="700" fill="#22392f">上游开采</text>
@@ -1280,8 +1280,8 @@ Kinder Morgan（KMI）则示范了第四条路径：自己不赌货价涨跌，�
   <text x="150" y="166" font-size="13.5" font-weight="700" fill="#b5483a">8.0 亿（−69.0% · ROCE 2.7%）</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="kmi" hidden aria-label="KMI 2025 客户合同收入结构：固定照付不议 Firm Services 53.4 亿美元（+7.8%，即使未运仍收预留费），按量计费 Fee-Based 27.2 亿美元（+4.7%），另须与随油气现价起伏的商品过手销售 72.6 亿美元分开核算。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="kmi" hidden>
+<svg viewBox="0 0 720 190" role="img" aria-label="KMI 2025 客户合同收入结构：固定照付不议 Firm Services 53.4 亿美元（+7.8%，即使未运仍收预留费），按量计费 Fee-Based 27.2 亿美元（+4.7%），另须与随油气现价起伏的商品过手销售 72.6 亿美元分开核算。" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">KMI 2025 收入拆解：稳健管输费 vs 过手商品</text>
   <text x="24" y="78" font-size="13" font-weight="700" fill="#23695a">固定照付不议（Firm）</text>
   <rect x="200" y="60" width="268" height="26" rx="5" fill="#23695a"/>

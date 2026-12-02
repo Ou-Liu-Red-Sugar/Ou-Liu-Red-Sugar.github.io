@@ -720,7 +720,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/intro-interactions.css?v=20261126">
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261126">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261202a">
 
 ## 从一则订单公告读起 {#nb-a01-order}
 
@@ -734,7 +734,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 买入股票，就等于持有一家企业的一部分股份，分享它的经营剩余也承担经营起伏。[^stocks] 一家大公司常常同时经营多项业务，各块的客户、竞争格局与资金占用差异很大；动手分析时一般先拆出一项主业，顺着采购、交付与收费排开上下游关系，再放回公司整体核算：
 
-<figure class="business-chain" aria-labelledby="gev-business-caption">
+<figure class="business-chain" id="nb-a01-gev-chain" aria-labelledby="gev-business-caption">
   <div class="bc-head">
     <p class="bc-title" id="gev-business-caption">GEV 燃气发电设备业务的上下游</p>
     <p class="bc-legend"><span class="bc-key-share">设备与服务</span><span class="bc-key-cash">订单与付款</span></p>
@@ -772,7 +772,7 @@ This is reference material for the learner's current request. Use the supplied e
   <figcaption class="business-chain-return">订单与付款沿相应交易关系反向发生；图中省去工程合作方与电力交易环节。</figcaption>
 </figure>
 
-GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用于替换老旧燃煤电厂；配套的十年维护服务则依附于已装机数量和运行时长，现金流的持续度比新机销售稳得多。[^gev-suppliers]<sup>，</sup>[^gev-order]<sup>，</sup>[^gev-annual] 同时，上下游往来还会把账期、信用与资本开支压力传导给彼此——买方的预付款比例或扩产节奏，直接决定卖方手里的现金缓冲与产能利用率，这条跨公司传导链会在第二幕[《上下游分工与利润分配》](/zh/notebook/value-chain-profit-allocation/)专门拆开。
+GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用于替换老旧燃煤电厂；配套的十年维护服务则依附于已装机数量和运行时长，现金流的持续度比新机销售稳得多。[^gev-suppliers]<sup>，</sup>[^gev-order]<sup>，</sup>[^gev-annual] 同时，上下游往来还会把账期、信用与资本开支压力传导给彼此——买方的预付款比例或扩产节奏，直接决定卖方手里的现金缓冲与产能利用率，这条跨公司传导链会在卷三[《上下游分工与利润分配》](/zh/notebook/value-chain-profit-allocation/)专门拆开。
 
 ## 收入、现金与每股所得 {#nb-a01-money}
 
@@ -839,9 +839,9 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 <figcaption>示意图，不对应某家公司的实际股价。公告以后的价格还会受到同期其他消息的影响。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-a01-text-conservation">把合同条款与二级市场定价合在一起看，还会碰上第二条硬约束——**风险收益守恒**。风险不会凭空消失，它只会在交易对手之间转移，或在不同代价形态之间切换：设备商拿到客户预付定金压低了垫资风险，电厂买方就要承担资金提前锁定与需求落空的风险；投资人想用空头或虚值看跌期权截断股市大跌，平时就得付出融资利差、上行封顶或持续的权利金损耗。既然公开共识已经按常态风险给出了常态回报，主动选股就没有必要到处出手，更适合走**宽漏斗、高拒绝率**的路子：借广谱研究淘汰掉绝大多数赔率平庸或已被充分计价的标的，只在基本面出现非共识拐点、且潜在回报足以同时覆盖经营风险、保护成本与交易税费摩擦时才下重注<span data-text-detail>（关于组合层资本过关门槛与取舍见第四幕[《从账户目标与研究到资本取舍》](/zh/notebook/account-goals-capital-hurdles/)；不同回报口径的计算规则见[^returns]）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-conservation">把合同条款与二级市场定价合在一起看，还会碰上第二条硬约束——**风险收益守恒**。风险不会凭空消失，它只会在交易对手之间转移，或在不同代价形态之间切换：设备商拿到客户预付定金压低了垫资风险，电厂买方就要承担资金提前锁定与需求落空的风险；投资人想用空头或虚值看跌期权截断股市大跌，平时就得付出融资利差、上行封顶或持续的权利金损耗。既然公开共识已经按常态风险给出了常态回报，主动选股就没有必要到处出手，更适合走**宽漏斗、高拒绝率**的路子：借广谱研究淘汰掉绝大多数赔率平庸或已被充分计价的标的，只在基本面出现非共识拐点、且潜在回报足以同时覆盖经营风险、保护成本与交易税费摩擦时才下重注<span data-text-detail>（关于组合层资本过关门槛与取舍见卷六[《从账户目标与研究到资本取舍》](/zh/notebook/account-goals-capital-hurdles/)；不同回报口径的计算规则见[^returns]）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-<span data-text-versions id="nb-a01-text-protection">同样受制于风险收益守恒，账户防守不能靠全年滚动买入虚值看跌期权硬扛——常态市场里的波动率溢价会持续侵蚀复利。更克制的做法是把保护拆成两道防线：平时依靠不付持续权利金的仓位上限、SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等计息短债储备与稳健资产负债表抗震；等到上下游账目浮现裂痕且预期高度拥挤时，再按隐含波动率（IV）高低阶段性启用期权组合或期货空头，风险释放后及时撤防<span data-text-detail>（两层防线的分工见下图，具体工具取舍见第四幕[《组合共同暴露、共因上限与两层防线》](/zh/notebook/portfolio-two-layer-protection/)、按需专题[《信用与尾部风险对冲》](/zh/notebook/credit-tail-risk-hedging/)、[《保证金、对冲与期间现金》](/zh/notebook/settlement-margin-cash/)及[期权策略专题](/zh/notebook/#topic-G)）</span>。[^bil]<sup>，</sup>[^aqr-puts]<sup>，</sup>[^universa-2020]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-protection">同样受制于风险收益守恒，账户防守不能靠全年滚动买入虚值看跌期权硬扛——常态市场里的波动率溢价会持续侵蚀复利。更克制的做法是把保护拆成两道防线：平时依靠不付持续权利金的仓位上限、SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等计息短债储备与稳健资产负债表抗震；等到上下游账目浮现裂痕且预期高度拥挤时，再按隐含波动率（IV）高低阶段性启用期权组合或期货空头，风险释放后及时撤防<span data-text-detail>（两层防线的分工见下图，具体工具取舍见卷六[《组合共同暴露、共因上限与两层防线》](/zh/notebook/portfolio-two-layer-protection/)、按需专题[《信用与尾部风险对冲》](/zh/notebook/credit-tail-risk-hedging/)、[《保证金、对冲与期间现金》](/zh/notebook/settlement-margin-cash/)及[期权策略专题](/zh/notebook/#topic-G)）</span>。[^bil]<sup>，</sup>[^aqr-puts]<sup>，</sup>[^universa-2020]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure p05-cds-flow" id="nb-a01-philosophy-frame" data-ff-views>
 <div class="ff-head"><p class="ff-title">底层原则与两层组合防线</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="pillars" aria-pressed="true">三条底层原则</button><button type="button" data-ff-view-choice="layers" aria-pressed="false">两层组合防线</button></div></div>
@@ -880,7 +880,7 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 
 要把“宽漏斗、高拒绝率”真正做起来，最费功夫的是持续搜集与核对分散的一手材料。一家企业的真实处境散落在自身财报、客户项目进度、上游供应商排产与竞争对手报价里，顺着业务链条追查又会不断冒出新问题。Agent 很适合承担这部分广谱检索、交叉印证与资料留档工作：仍拿开头的 GEV 订单来说，我们可以请 Agent 去查 EBK 替换燃煤电厂的建设工期与预算来源，核对上游耐高温涡轮叶片与锻件的产能交期，再横向比对其他燃气轮机厂商的在手订单与服务条款。过去只够粗看一两份摘要的时间，如今可以把上下游多家公司的一手披露摊在一张桌面上逐项核实，从而更快筛掉经不起推敲的平庸机会。
 
-<span data-text-versions id="nb-a01-text-firewall">材料汇总回来以后，判断始终围绕两件事展开：**业务现在处在什么位置**，以及**眼前的股价正押注哪一种未来**。顺着在手合同、产能瓶颈与客户付款能力往下推，无需硬套好、中、差机械模板，直接按真实瓶颈列出未来一到三年的几种经营走向并留出未知余量<span data-text-detail>（如电厂按期并网带动长协服务放量、叶片交付卡顿吃掉预收现金，或欧洲电力投资放缓压低新单；整理时把既成事实、管理层指引与研究假设分开记账，见第三幕[《事实、判断与“价格不进权重”》](/zh/notebook/facts-judgments-price-firewall/)与[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)）</span>。分配各走向权重时只看订单、产能与偿债条件等非价格证据，不因近期股价大涨就给乐观剧本加码；股价留到下一步同价值区间比对，用来辨认市场正在为哪一种局面出价。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-firewall">材料汇总回来以后，判断始终围绕两件事展开：**业务现在处在什么位置**，以及**眼前的股价正押注哪一种未来**。顺着在手合同、产能瓶颈与客户付款能力往下推，无需硬套好、中、差机械模板，直接按真实瓶颈列出未来一到三年的几种经营走向并留出未知余量<span data-text-detail>（如电厂按期并网带动长协服务放量、叶片交付卡顿吃掉预收现金，或欧洲电力投资放缓压低新单；整理时把既成事实、管理层指引与研究假设分开记账，见卷五[《事实、判断与“价格不进权重”》](/zh/notebook/facts-judgments-price-firewall/)与[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)）</span>。分配各走向权重时只看订单、产能与偿债条件等非价格证据，不因近期股价大涨就给乐观剧本加码；股价留到下一步同价值区间比对，用来辨认市场正在为哪一种局面出价。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure research-loop" id="nb-a01-research-loop">
 <div class="ff-head"><p class="ff-title">Agent 参与的持续研究循环</p></div>
@@ -893,7 +893,7 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 <div class="rl-return"><span>新的财报、订单或信用信号出现：对照原先留档的依据更新业务路径，再决定是否调整仓位或保护</span></div>
 </figure>
 
-<span data-text-versions id="nb-a01-text-review">等到新的季报、客户工期或上游排产数据公布，回头翻出当初留档的事实与推演依据，就能看清哪些判断得到了经营结果验证、哪一环假设需要修正，也能顺势定出下一步追查的问题。基本面研究不靠在历史股价上反复微调参数去凑回测曲线，判断对错的标尺是一至三年后企业实际兑现的现金流与基本面价值，而非短期股价的情绪起伏<span data-text-detail>（为什么多轮参数寻优容易落入回测过拟合，以及如何通过跨公司三表对账与事前留档排掉财报口径陷阱，分别见[量化检验专题](/zh/notebook/#topic-B)、第五幕[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)与[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/)）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-review">等到新的季报、客户工期或上游排产数据公布，回头翻出当初留档的事实与推演依据，就能看清哪些判断得到了经营结果验证、哪一环假设需要修正，也能顺势定出下一步追查的问题。基本面研究不靠在历史股价上反复微调参数去凑回测曲线，判断对错的标尺是一至三年后企业实际兑现的现金流与基本面价值，而非短期股价的情绪起伏<span data-text-detail>（为什么多轮参数寻优容易落入回测过拟合，以及如何通过跨公司三表对账与事前留档排掉财报口径陷阱，分别见[量化检验专题](/zh/notebook/#topic-B)、卷七[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)与[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/)）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 投资目标、流派版图与资金匹配 {#nb-a01-goals}
 
@@ -1121,22 +1121,24 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 
 ## 这套笔记的路线 {#nb-a01-path}
 
-顺着 GEV 的订单拆解、底层风控原则与多流派对照，整套笔记按主线五幕与十组按需专题推进：
+顺着 GEV 的订单拆解、底层风控原则与多流派对照，整套笔记按主线七卷与十组按需专题推进：
 
-<figure class="flow-figure research-loop route-strip" id="nb-a01-route">
-<div class="ff-head"><p class="ff-title">这套笔记的主线</p><span class="ff-sub">共 80 篇，主线 37 篇</span></div>
+<figure class="flow-figure research-loop route-strip route-strip-7" id="nb-a01-route">
+<div class="ff-head"><p class="ff-title">这套笔记的主线七卷</p><span class="ff-sub">共 80 篇，主线 37 篇</span></div>
 <ol class="rl-steps">
-<li class="rs-here"><span class="rl-who rl-who-agent">10 篇</span><strong>认识股票、市场与组合</strong><small>本篇所在的起点</small></li>
-<li><span class="rl-who">15 篇</span><strong>生意与财报双螺旋</strong><small>收入现金、产业壁垒与资本配置</small></li>
-<li><span class="rl-who">6 篇</span><strong>路径、估值与投资判断</strong><small>非价格证据、融资底线与对手盘</small></li>
-<li><span class="rl-who">3 篇</span><strong>回到组合与两层防线</strong><small>共同暴露上限、短债储备与阶段对冲</small></li>
-<li><span class="rl-who">3 篇</span><strong>跨公司印证与前向复盘</strong><small>产业链三表对账、Agent 协作与复盘</small></li>
+<li class="rs-here"><span class="rl-who rl-who-agent">卷一 · 10 篇</span><strong>认识股票、市场与组合</strong><small>本篇所在的地基起点</small></li>
+<li><span class="rl-who">卷二 · 5 篇</span><strong>生意、收入与现金底座</strong><small>收费模式、收入与三张财报</small></li>
+<li><span class="rl-who">卷三 · 6 篇</span><strong>成本、壁垒与产业周期</strong><small>经营杠杆、定价权与供给周期</small></li>
+<li><span class="rl-who">卷四 · 4 篇</span><strong>合并口径与资本配置</strong><small>分部合并、债务低谷与每股回报</small></li>
+<li><span class="rl-who">卷五 · 6 篇</span><strong>路径、估值与投资判断</strong><small>非价格防火墙、融资底线与对手盘</small></li>
+<li><span class="rl-who">卷六 · 3 篇</span><strong>回到组合与资本取舍</strong><small>过关门槛、两层防线与再平衡</small></li>
+<li><span class="rl-who">卷七 · 3 篇</span><strong>跨公司印证与复盘</strong><small>Agent 协作、三表对账与到期复核</small></li>
 </ol>
 <p class="rs-optional"><strong>按需专题 43 篇</strong><span>行业研究与商业模式深潜</span><span>机构组合与对冲范式</span><span>金融条件与替代资产</span><span>基金跟踪与业绩比较</span><span>趋势规则与量化检验</span><span>保证金、对冲与股票合约</span><span>实物资产与期货</span><span>期权价格与策略</span><span>永续机制与持有结果</span><span>预测市场与经营判断</span></p>
-<figcaption>主线按顺序读；按需专题在实际用到时选读。完整篇目见<a href="/zh/notebook/reading-route/">阅读路线</a>。</figcaption>
+<figcaption>主线七卷按顺序读；按需专题在实际用到时选读。完整篇目见<a href="/zh/notebook/reading-route/">阅读路线</a>。</figcaption>
 </figure>
 
-第一幕基础十篇从股份权利、交易成交、期限与持有能力一直搭到跨资产组合底座；第二幕与第三幕随后打通商业模式、三张财务报表与多路径估值判断；第四幕把共同暴露上限、短债现金储备与阶段性衍生品对冲合回账户；第五幕收束于 Agent 辅助的跨公司三表印证、事前留档与前向基本面复盘。十组按需专题留在主线之外，随具体工具、行业或流派问题随时调阅。下一篇[《股票、公司与股价》](/zh/notebook/stocks-company-price/)从买入一股股票开始，拆解每股所有权与市值怎样连回公司经营。
+卷一基础十篇从股份权利、交易成交、期限与持有能力一直搭到跨资产组合底座；卷二至卷四沿“生意与财报双螺旋”依次打通收入现金底座、成本壁垒与产业周期、合并口径与资本配置；卷五完成多路径估值、融资底线与对手盘检验；卷六把共同暴露上限、短债现金储备与阶段性衍生品对冲合回账户；卷七收束于 Agent 辅助的跨公司三表印证、事前留档与前向基本面复盘。十组按需专题留在主线之外，随具体工具、行业或流派问题随时调阅。下一篇[《股票、公司与股价》](/zh/notebook/stocks-company-price/)从买入一股股票开始，拆解每股所有权与市值怎样连回公司经营。
 
 <script type="module" src="/notebook/intro-interactions.js"></script>
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>

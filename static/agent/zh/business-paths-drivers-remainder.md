@@ -9,7 +9,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线第三幕核心篇 NB-F02《业务路径、关键驱动与余量》，承接 NB-A05 价格隔离原则、NB-D06 产能库存周期、NB-D07 技术商业化良率门槛与 NB-E05 现金低谷分析，构建 1–3 年经营演化路径引擎。全篇分四节：一、从具体经营瓶颈长出路径与显式余量（#nb-f02-bottleneck-paths）：剖析乐观／基准／悲观／尾部固定四档模板的三处失真，改为顺着 2–3 个真实物理或契约卡点展开 1–3 年路径并保留显式余量 r（∑w_i + r = 1），界定承压路径与体制断裂余量的划分标准。二、锚定在手信息（#nb-f02-anchor-backlog）：以 CAT（780 亿美元积压、87.06 亿美元预付款对比建筑机械 16 亿美元经销商去库与 1.5 GW 跨年爬坡）与 AMZN（5,780 亿美元 AWS RPO 对比 1,649.2 亿未起租租约、1,596.4 亿采购承诺与 5 年服务器折旧）演示如何先核对在手合同与交期，并对比 TSM、ASML 与 INTC 的管理层历史兑现记录。三、敏感驱动偏斜、凸性与余量防抹平（#nb-f02-drivers-convexity）：聚焦 3–5 个高敏感驱动区分单点估计 V(E[x]) 与偏斜分布均值 E[V(x)]（如 CAT +4.23 美元/股凸性修正），严禁将已知路径除以 (1 − r) 归一化抹平纯下行余量（如 AMZN 10% 余量被抹平会虚增 14.86 美元/股），并防止单分支假设跨路径通扣。四、共享产业情景与市场共识覆盖检验（#nb-f02-shared-niche-consensus）：同一赛道先定行业情景权重与余量（如先进制程 N1=0.42、N2=0.33、N3=0.15、N4=0.05 + 0.05 余量），单家路径权重 = 行业情景权重 × 公司条件权重，最后核查路径集合是否覆盖卖方共识对应的经营世界且不因共识身份高配权重。
+本篇为主线卷五核心篇 NB-F02《业务路径、关键驱动与余量》，承接 NB-A05 价格隔离原则、NB-D06 产能库存周期、NB-D07 技术商业化良率门槛与 NB-E05 现金低谷分析，构建 1–3 年经营演化路径引擎。全篇分四节：一、从具体经营瓶颈长出路径与显式余量（#nb-f02-bottleneck-paths）：剖析乐观／基准／悲观／尾部固定四档模板的三处失真，改为顺着 2–3 个真实物理或契约卡点展开 1–3 年路径并保留显式余量 r（∑w_i + r = 1），界定承压路径与体制断裂余量的划分标准。二、锚定在手信息（#nb-f02-anchor-backlog）：以 CAT（780 亿美元积压、87.06 亿美元预付款对比建筑机械 16 亿美元经销商去库与 1.5 GW 跨年爬坡）与 AMZN（5,780 亿美元 AWS RPO 对比 1,649.2 亿未起租租约、1,596.4 亿采购承诺与 5 年服务器折旧）演示如何先核对在手合同与交期，并对比 TSM、ASML 与 INTC 的管理层历史兑现记录。三、敏感驱动偏斜、凸性与余量防抹平（#nb-f02-drivers-convexity）：聚焦 3–5 个高敏感驱动区分单点估计 V(E[x]) 与偏斜分布均值 E[V(x)]（如 CAT +4.23 美元/股凸性修正），严禁将已知路径除以 (1 − r) 归一化抹平纯下行余量（如 AMZN 10% 余量被抹平会虚增 14.86 美元/股），并防止单分支假设跨路径通扣。四、共享产业情景与市场共识覆盖检验（#nb-f02-shared-niche-consensus）：同一赛道先定行业情景权重与余量（如先进制程 N1=0.42、N2=0.33、N3=0.15、N4=0.05 + 0.05 余量），单家路径权重 = 行业情景权重 × 公司条件权重，最后核查路径集合是否覆盖卖方共识对应的经营世界且不因共识身份高配权重。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -145,8 +145,8 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-f02-fork-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">机械四档情景模板 vs. 从真实瓶颈长出的路径与显式余量</p><div class="ff-switch" role="group" aria-label="切换路径构建方式" hidden><button type="button" data-ff-view-choice="preset" aria-pressed="true">传统机械四档模板</button><button type="button" data-ff-view-choice="bottleneck" aria-pressed="false">瓶颈生长路径＋余量（AMZN 示例）</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="preset" aria-label="传统机械四档情景模板缺陷：预先设定乐观 25%、基准 50%、悲观 20% 与尾部 5% 四个固定抽屉，基准列隐性锚定卖方共识与现价，机械加减增速掩盖折旧与融资断崖，且强行凑满 100% 掩饰认知盲区。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="preset">
+<svg viewBox="0 0 720 190" role="img" aria-label="传统机械四档情景模板缺陷：预先设定乐观 25%、基准 50%、悲观 20% 与尾部 5% 四个固定抽屉，基准列隐性锚定卖方共识与现价，机械加减增速掩盖折旧与融资断崖，且强行凑满 100% 掩饰认知盲区。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="f02-pr-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
   <rect x="16" y="34" width="176" height="122" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
   <text x="104" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">先摆四个固定抽屉</text>
@@ -168,8 +168,8 @@ This is reference material for the learner's current request. Use the supplied e
   <text x="610" y="140" text-anchor="middle" font-size="10.5" fill="#f7d6d0">极易沦为目标价倒推工具</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="bottleneck" hidden aria-label="从真实商业瓶颈生长路径（AMZN 2026Q3 结构）：左侧锚定 5,780 亿美元 AWS RPO、5 年服务器折旧与 3,245.6 亿美元租约及采购承诺；中间按算力利用率爬坡、自研芯片让利与外部融资窗口分叉为多条可建模路径（权重合计 0.90），另单列 0.10 显式下行余量，严格闭合 ∑w_i + r = 1.00。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="bottleneck" hidden>
+<svg viewBox="0 0 720 190" role="img" aria-label="从真实商业瓶颈生长路径（AMZN 2026Q3 结构）：左侧锚定 5,780 亿美元 AWS RPO、5 年服务器折旧与 3,245.6 亿美元租约及采购承诺；中间按算力利用率爬坡、自研芯片让利与外部融资窗口分叉为多条可建模路径（权重合计 0.90），另单列 0.10 显式下行余量，严格闭合 ∑w_i + r = 1.00。" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="f02-bn-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
     <marker id="f02-bn-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#8f6033"/></marker>
@@ -212,8 +212,8 @@ Amazon（AMZN）与 Caterpillar（CAT）在 2026 年三季报披露的两组账�
 
 <figure class="flow-figure" id="nb-f02-anchor-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">在手合同、交期与折旧承诺的双向锁定（2026 Q3 财报实证）</p><div class="ff-switch" role="group" aria-label="切换公司样本" hidden><button type="button" data-ff-view-choice="cat" aria-pressed="true">CAT · 积压底垫与交期约束</button><button type="button" data-ff-view-choice="amzn" aria-pressed="false">AMZN · 云积压与前置折旧</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="cat" aria-label="CAT 在手信息锚定：左侧需求底垫含全集团确定积压 780 亿美元、客户预付款及合同负债 87.06 亿美元（同比 +96.8%）及发电板块单季 +30% 增长；右侧物理与周期约束含建筑机械四季度约 16 亿美元经销商去库存，以及 1.5 GW 往复式发动机扩产尚处 2026 年末起步、2027 年爬坡阶段。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="cat">
+<svg viewBox="0 0 720 185" role="img" aria-label="CAT 在手信息锚定：左侧需求底垫含全集团确定积压 780 亿美元、客户预付款及合同负债 87.06 亿美元（同比 +96.8%）及发电板块单季 +30% 增长；右侧物理与周期约束含建筑机械四季度约 16 亿美元经销商去库存，以及 1.5 GW 往复式发动机扩产尚处 2026 年末起步、2027 年爬坡阶段。" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="18" width="332" height="148" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
   <text x="182" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">在手需求底垫（10-Q 已核实事实）</text>
   <text x="32" y="72" font-size="11.5" fill="#3c4c44">• 全集团确定积压：780 亿美元</text>
@@ -228,8 +228,8 @@ Amazon（AMZN）与 Caterpillar（CAT）在 2026 年三季报披露的两组账�
   <text x="388" y="146" font-size="10.5" font-weight="600" fill="#8f6033">防把跨年扩产规划误当即期已交付收入</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="amzn" hidden aria-label="AMZN 在手信息锚定：左侧需求底垫为 AWS 剩余履约义务 5,780 亿美元；右侧前置硬承诺包含未起租数据中心租约 1,649.2 亿美元、设备及无条件采购承诺 1,596.4 亿美元，叠加服务器与网络设备折旧年限缩短至 5 年。">
-<svg viewBox="0 0 720 185" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="amzn" hidden>
+<svg viewBox="0 0 720 185" role="img" aria-label="AMZN 在手信息锚定：左侧需求底垫为 AWS 剩余履约义务 5,780 亿美元；右侧前置硬承诺包含未起租数据中心租约 1,649.2 亿美元、设备及无条件采购承诺 1,596.4 亿美元，叠加服务器与网络设备折旧年限缩短至 5 年。" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="18" width="332" height="148" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
   <text x="182" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">在手需求底垫（10-Q 已核实事实）</text>
   <text x="32" y="72" font-size="11.5" fill="#3c4c44">• AWS 剩余履约义务（RPO）：5,780 亿美元</text>
@@ -259,8 +259,8 @@ Amazon（AMZN）与 Caterpillar（CAT）在 2026 年三季报披露的两组账�
 
 <figure class="flow-figure" id="nb-f02-convexity-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">分布凸性修正与纯下行余量防抹平纪律</p><div class="ff-switch" role="group" aria-label="切换算术校验" hidden><button type="button" data-ff-view-choice="remainder" aria-pressed="true">AMZN · 禁除以 (1 − r) 抹平余量</button><button type="button" data-ff-view-choice="convexity" aria-pressed="false">CAT · 敏感驱动偏斜与分布凸性</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="remainder" aria-label="AMZN 余量抹平偏差对照：已知路径权重合计 0.90，另含 0.10 纯下行未知余量。若错误地将已知路径加权值除以 0.90 归一化，会把 10% 下行余量抬高至正常路径均值，虚增估值 +14.86 美元/股至 292.68 美元；正确做法是保留 0.10 显式余量权重并单列下行承压值，含余量基准回归 277.82 美元/股。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="remainder">
+<svg viewBox="0 0 720 190" role="img" aria-label="AMZN 余量抹平偏差对照：已知路径权重合计 0.90，另含 0.10 纯下行未知余量。若错误地将已知路径加权值除以 0.90 归一化，会把 10% 下行余量抬高至正常路径均值，虚增估值 +14.86 美元/股至 292.68 美元；正确做法是保留 0.10 显式余量权重并单列下行承压值，含余量基准回归 277.82 美元/股。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="f02-rm-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="16" y="22" width="298" height="146" rx="9" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
   <text x="165" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b5483a">错误归一化：直接除以 (1 − r) = 0.90</text>
@@ -277,8 +277,8 @@ Amazon（AMZN）与 Caterpillar（CAT）在 2026 年三季报披露的两组账�
   <text x="378" y="150" font-size="10.5" font-weight="600" fill="#23695a">让组合风控层清楚看见未建模尾部的最大敞口</text>
 </svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="convexity" hidden aria-label="CAT 敏感驱动偏斜与凸性校验：针对发电设备利润率、经销商库存恢复与稳态资本回报等敏感驱动设定带偏斜区间并做参数抽样，分布期望较众数单点估计高出 +4.23 美元/股，同时单列余量下界拖累 −3.34 美元/股，避免单点插值失真。">
-<svg viewBox="0 0 720 190" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange" data-ff-only="convexity" hidden>
+<svg viewBox="0 0 720 190" role="img" aria-label="CAT 敏感驱动偏斜与凸性校验：针对发电设备利润率、经销商库存恢复与稳态资本回报等敏感驱动设定带偏斜区间并做参数抽样，分布期望较众数单点估计高出 +4.23 美元/股，同时单列余量下界拖累 −3.34 美元/股，避免单点插值失真。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="f02-cv-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="16" y="22" width="214" height="146" rx="9" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
   <text x="123" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#22392f">3–5 个高敏感驱动（CAT）</text>
@@ -313,8 +313,8 @@ Amazon（AMZN）与 Caterpillar（CAT）在 2026 年三季报披露的两组账�
 
 <figure class="flow-figure" id="nb-f02-shared-fig">
 <div class="ff-head"><p class="ff-title">同周期共享情景一致性：行业权重 × 公司条件权重（先进制程示例）</p><span class="ff-sub">先锁定统一的产业周期底盘，再在同一情景下区分各家公司的良率与份额条件概率</span></div>
-<div class="rel-svg-wrap business-exchange" aria-label="先进制程赛道共享情景分解图：左侧先定统一行业权重 N1 紧缺延续 0.42、N2 产能消化 0.33、N3 出口管制 0.15、N4 超级周期 0.05 与地缘冲突余量 0.05（加总 1.00）；中间以 N1（0.42）为例分解 INTC 内部条件权重：外部代工良率达标放量占 0.30（最终路径权重 0.42×0.30=0.126），良率滞后仅自用占 0.70（最终路径权重 0.42×0.70=0.294）；右侧同步衔接市场共识世界覆盖检验。">
-<svg viewBox="0 0 720 205" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="rel-svg-wrap business-exchange">
+<svg viewBox="0 0 720 205" role="img" aria-label="先进制程赛道共享情景分解图：左侧先定统一行业权重 N1 紧缺延续 0.42、N2 产能消化 0.33、N3 出口管制 0.15、N4 超级周期 0.05 与地缘冲突余量 0.05（加总 1.00）；中间以 N1（0.42）为例分解 INTC 内部条件权重：外部代工良率达标放量占 0.30（最终路径权重 0.42×0.30=0.126），良率滞后仅自用占 0.70（最终路径权重 0.42×0.70=0.294）；右侧同步衔接市场共识世界覆盖检验。" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="f02-sh-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
   <rect x="14" y="18" width="218" height="168" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
   <text x="123" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">1. 统一行业情景（先进制程）</text>
