@@ -77,32 +77,27 @@ Last 只记录过去，定不了下一笔买卖的价格；8 月 24 日开盘前
 
 <figure class="flow-figure" id="nb-b02-order-matrix" data-ff-views>
 <div class="ff-head"><p class="ff-title">下单前先定两件事：价格条件 × 有效时长</p><div class="ff-switch" role="group" aria-label="切换维度" hidden><button type="button" data-ff-view-choice="price" aria-pressed="true">① 价格条件</button><button type="button" data-ff-view-choice="tif" aria-pressed="false">② 有效时长</button></div></div>
-<div class="business-exchange" data-ff-only="price">
-<svg viewBox="0 0 720 165" role="img" aria-label="价格条件对照：市价单不设底线、优先换取成交（2015-08-24 NYSE Arca 重开竞价卖方未匹配量 94% 来自市价单）；限价单守住价格边界、允许分层挂单，代价是未到价不成交。" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
-  <rect x="20" y="20" width="328" height="124" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="40" y="52" font-size="14" font-weight="700" fill="#b5483a">市价单（Market）</text>
-  <text x="40" y="82" font-size="13" font-weight="600" fill="#22392f">优先确定成交 · 不设价格底线</text>
-  <text x="40" y="110" font-size="12.5" fill="#5e6d65">盘口薄时一路滑档（8/24 占 94%）</text>
-  <rect x="372" y="20" width="328" height="124" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="392" y="52" font-size="14" font-weight="700" fill="#23695a">限价单（Limit）</text>
-  <text x="392" y="82" font-size="13" font-weight="600" fill="#22392f">守住买价上限／卖价下限</text>
-  <text x="392" y="110" font-size="12.5" fill="#5e6d65">可分层挂单，代价是未到价不成交</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="price">
+<div class="nb-cols">
+  <div class="nb-step is-risk">
+    <p class="nb-step-title">市价单（Market）</p>
+    <p class="nb-step-text"><strong>优先确定成交 · 不设价格底线</strong></p>
+    <p class="nb-step-foot">盘口薄时一路滑档（2015-08-24 NYSE Arca 重开竞价：未匹配卖方数量中 94% 来自市价单）</p>
+  </div>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">限价单（Limit）</p>
+    <p class="nb-step-text"><strong>守住买价上限／卖价下限</strong></p>
+    <p class="nb-step-foot">可分层挂单，代价是未到价不成交</p>
+  </div>
 </div>
-<div class="business-exchange" data-ff-only="tif" hidden>
-<svg viewBox="0 0 720 175" role="img" aria-label="四种有效时长：Day 当日收盘失效，GTC 跨日保留，IOC 立即成交可执行部分并撤余量，FOK 必须立即全部成交否则整笔取消。" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
-  <text x="24" y="42" font-size="14" font-weight="700" fill="#23695a">Day</text>
-  <text x="116" y="42" font-size="13" fill="#22392f">当日有效，收盘后未成交自动失效</text>
-  <line x1="24" y1="56" x2="696" y2="56" stroke="#eef1ec"/>
-  <text x="24" y="84" font-size="14" font-weight="700" fill="#23695a">GTC</text>
-  <text x="116" y="84" font-size="13" fill="#22392f">跨交易日保留，直至成交、撤销或到期</text>
-  <line x1="24" y1="98" x2="696" y2="98" stroke="#eef1ec"/>
-  <text x="24" y="126" font-size="14" font-weight="700" fill="#8f6033">IOC</text>
-  <text x="116" y="126" font-size="13" fill="#22392f">立刻成交可执行部分，余量马上取消</text>
-  <line x1="24" y1="140" x2="696" y2="140" stroke="#eef1ec"/>
-  <text x="24" y="164" font-size="14" font-weight="700" fill="#b5483a">FOK</text>
-  <text x="116" y="164" font-size="13" fill="#22392f">必须立刻全部成交，否则整笔取消</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="tif" hidden>
+<div class="nb-matrix">
+  <div class="nb-m-row" style="--row-c:#23695a"><strong style="color:#23695a">Day</strong><span>当日有效，收盘后未成交自动失效</span></div>
+  <div class="nb-m-row" style="--row-c:#23695a"><strong style="color:#23695a">GTC</strong><span>跨交易日保留，直至成交、撤销或到期</span></div>
+  <div class="nb-m-row" style="--row-c:#a8743f"><strong style="color:#8f6033">IOC</strong><span>立刻成交可执行部分，余量马上取消</span></div>
+  <div class="nb-m-row" style="--row-c:#b5483a"><strong style="color:#b5483a">FOK</strong><span>必须立刻全部成交，否则整笔取消</span></div>
+</div>
 </div>
 <figcaption>点击切换价格条件与有效时长。限价单可拆成 99 / 98 / 97 美元分层挂单控制成交价，但要接受部分或完全漏单。</figcaption>
 </figure>
@@ -113,7 +108,33 @@ Last 只记录过去，定不了下一笔买卖的价格；8 月 24 日开盘前
 
 <figure class="trade-figure" id="nb-b02-stop-orders">
 <div class="trade-heading"><h3>触发价与成交价</h3><span class="trade-kicker">持仓卖出 · 价格单位：美元 / 股</span></div>
-<svg class="trade-path business-exchange" viewBox="0 0 560 212" role="img" aria-labelledby="nb-b02-stop-title nb-b02-stop-desc" aria-label="价格从 100 跌到 96，再直接跳到 94，越过 95 的止损触发位。触发后，止损市价单可在 94 美元的买单成交；止损限价单因设了 94.50 美元的卖出下限，高于眼前的 94 美元买价，继续等待后续报价。"><title id="nb-b02-stop-title">价格从 100 跌到 96，再跳到 94，跨过 95 的触发价。</title><desc id="nb-b02-stop-desc">前两笔价格未触发止损；下一笔跳价到 94，直接跳过 95 并触发止损。右侧标出止损限价单的 94.50 下限高于眼前 94.00 买价。</desc><rect class="trade-zone-trigger" x="16" y="140" width="528" height="44" rx="4"></rect><line class="trade-grid-line" x1="16" y1="40" x2="544" y2="40"></line><line class="trade-grid-line" x1="16" y1="120" x2="544" y2="120"></line><line class="trade-trigger" x1="16" y1="140" x2="544" y2="140"></line><text class="trade-trigger-label" x="20" y="132">95.00 止损触发线</text><path class="trade-path-line" d="M 76 40 L 224 120"></path><path class="trade-path-gap" d="M 224 120 L 370 160"></path><circle class="trade-path-skip" cx="297" cy="140" r="4.5"></circle><text class="trade-skip-label" x="308" y="129">跳价越过 95（无成交）</text><line class="trade-limit-line" x1="384" y1="150" x2="438" y2="150"></line><text class="trade-limit-label" x="444" y="154">限价下限 94.50</text><line class="trade-bid-line" x1="378" y1="160" x2="438" y2="171"></line><text class="trade-skip-label" x="444" y="175">眼前买价 94.00</text><circle class="trade-path-dot" cx="76" cy="40" r="5.5"></circle><circle class="trade-path-dot" cx="224" cy="120" r="5.5"></circle><circle class="trade-path-last" cx="370" cy="160" r="6.5"></circle><text class="trade-price-label" x="76" y="26" text-anchor="middle">100</text><text class="trade-price-label" x="224" y="106" text-anchor="middle">96</text><text class="trade-price-last" x="362" y="181" text-anchor="middle">94</text><text class="trade-stage-label" x="76" y="203" text-anchor="middle">第 1 笔 · 起点</text><text class="trade-stage-label" x="224" y="203" text-anchor="middle">第 2 笔 · 未触发</text><text class="trade-stage-label" x="370" y="203" text-anchor="middle">第 3 笔 · 跳价后触发</text></svg>
+<div class="trade-path-shell">
+  <div class="trade-path-meta">
+    <span class="is-trig">--- 95.00 止损触发线（跳价越过、无成交）</span>
+    <span class="is-lim">··· 限价下限 94.50 ＞ 眼前买价 94.00</span>
+  </div>
+  <svg class="trade-path" viewBox="0 0 360 128" role="img" aria-labelledby="nb-b02-stop-title nb-b02-stop-desc" aria-label="价格从 100 跌到 96，再直接跳到 94，越过 95 的止损触发位。触发后，止损市价单可在 94 美元的买单成交；止损限价单因设了 94.50 美元的卖出下限，高于眼前的 94 美元买价，继续等待后续报价。">
+    <title id="nb-b02-stop-title">价格从 100 跌到 96，再跳到 94，跨过 95 的触发价。</title>
+    <desc id="nb-b02-stop-desc">前两笔价格未触发止损；下一笔跳价到 94，直接跳过 95 并触发止损。止损限价单的 94.50 下限高于眼前 94.00 买价。</desc>
+    <rect class="trade-zone-trigger" x="12" y="86" width="336" height="34" rx="4"/>
+    <line class="trade-grid-line" x1="12" y1="16" x2="348" y2="16"/>
+    <line class="trade-grid-line" x1="12" y1="72" x2="348" y2="72"/>
+    <line class="trade-trigger" x1="12" y1="86" x2="348" y2="86"/>
+    <path class="trade-path-line" d="M 50 16 L 156 72"/>
+    <path class="trade-path-gap" d="M 156 72 L 262 100"/>
+    <circle class="trade-path-skip" cx="209" cy="86" r="4"/>
+    <line class="trade-limit-line" x1="274" y1="93" x2="342" y2="93"/>
+    <line class="trade-bid-line" x1="274" y1="100" x2="342" y2="100"/>
+    <circle class="trade-path-dot" cx="50" cy="16" r="4.5"/>
+    <circle class="trade-path-dot" cx="156" cy="72" r="4.5"/>
+    <circle class="trade-path-last" cx="262" cy="100" r="5.5"/>
+  </svg>
+  <div class="trade-x-ticks">
+    <span style="--x:13.89%">第 1 笔 · 100</span>
+    <span style="--x:43.33%">第 2 笔 · 96</span>
+    <span class="is-last" style="--x:72.78%">第 3 笔 · 94 触发</span>
+  </div>
+</div>
 <div class="trade-pair">
 <div class="trade-card trade-execution"><span class="trade-card-label">卖出止损市价单 · Stop-market</span><strong>触发后，按市价卖出</strong><p>若此时 94 美元的买单数量足够，就可以在 94 美元成交。</p></div>
 <div class="trade-card trade-waiting"><span class="trade-card-label">卖出止损限价单 · Stop-limit</span><strong>触发后，限价 94.50</strong><p>若最高买价只有 94 美元，便不满足卖价下限，订单继续等待后续报价。</p></div>
@@ -129,7 +150,7 @@ Last 只记录过去，定不了下一笔买卖的价格；8 月 24 日开盘前
 <figure class="flow-figure path-chart g2-trailing" id="nb-b02-trailing">
 <div class="ff-head"><p class="ff-title">移动止损：触发线只随高点上移（示意）</p><p class="ff-legend"><span>价格</span><span class="ff-key-cash">止损触发线（高点 − 5）</span></p></div>
 <div class="pc-plot business-exchange">
-<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="示意：多头持仓采用距价格高点 5 美元的移动止损。价格从 100 美元涨到 110 美元，触发线从 95 美元随高点上移到 105 美元；价格随后回落，触发线留在 105 美元，价格跌到 105 美元以下时触发。"><polyline class="pc-grid" points="0,89.47 100,89.47"/><polyline class="pc-grid" points="0,63.16 100,63.16"/><polyline class="pc-grid" points="0,36.84 100,36.84"/><polyline class="pc-grid" points="0,10.53 100,10.53"/><polyline class="pc-fixed" points="0,89.47 100,89.47"/><polyline class="pc-stop" points="0,89.47 10,89.47 10,78.95 20,78.95 30,78.95 30,63.16 40,63.16 40,52.63 50,52.63 60,52.63 60,36.84 70,36.84 80,36.84 90,36.84 100,36.84"/><polyline class="pc-price" points="0,63.16 10,52.63 20,55.26 30,36.84 40,26.32 50,31.58 60,10.53 70,18.42 80,26.32 90,34.21 100,38.95"/></svg>
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="示意：多头持仓采用距价格高点 5 美元的移动止损。价格从 100 美元涨到 110 美元，触发线从 95 美元随高点上移到 105 美元；价格随后回落，触发线留在 105 美元，价格跌到 105 美元以下时触发。"><polyline class="pc-grid" points="0,89.47 100,89.47"/><polyline class="pc-grid" points="0,63.16 100,63.16"/><polyline class="pc-grid" points="0,36.84 100,36.84"/><polyline class="pc-grid" points="0,10.53 100,10.53"/><polyline class="pc-fixed" points="0,89.47 100,89.47"/><polyline class="pc-stop" points="0,89.47 10,89.47 10,78.95 20,78.95 30,78.95 30,63.16 40,63.16 40,52.63 50,52.63 60,52.63 60,36.84 70,36.84 80,36.84 90,36.84 100,36.84"/><polyline class="pc-price" points="0,63.16 10,52.63 20,55.26 30,36.84 40,26.32 50,31.58 60,10.53 70,18.42 80,26.32 90,34.21 100,38.95"/></svg>
 <span class="pc-y" style="top:89.47%">95</span><span class="pc-y" style="top:63.16%">100</span><span class="pc-y" style="top:36.84%">105</span><span class="pc-y" style="top:10.53%">110</span>
 <span class="pc-dot" style="left:60%;top:10.53%"></span>
 <span class="pc-note" style="left:calc(60% - 34px);top:calc(10.53% - 26px)"><strong>高点 110</strong></span>
@@ -186,23 +207,14 @@ Last 只记录过去，定不了下一笔买卖的价格；8 月 24 日开盘前
 
 <figure class="flow-figure" id="nb-b02-cost-split">
 <div class="ff-head"><p class="ff-title">真实成交成本 = 隐含价差与滑点 + 显性佣金规费</p><span class="ff-sub">市价买入 300 股例 · 报价中点 100.00 美元</span></div>
-<div class="business-exchange">
-<svg viewBox="0 0 720 135" role="img" aria-label="报价中点 100.00 美元参照下，市价买 300 股成交均价 100.04 美元，隐含成本每股 0.04 共 12 美元，再加显性佣金与交易规费。" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
-  <rect x="16" y="18" width="184" height="98" rx="9" fill="#fbfbf6" stroke="#c8d6ce" stroke-width="1.3"/>
-  <text x="108" y="46" text-anchor="middle" font-size="12" fill="#5e6d65">报价中点基准</text>
-  <text x="108" y="76" text-anchor="middle" font-size="18" font-weight="700" fill="#22392f">100.00 美元</text>
-  <text x="108" y="100" text-anchor="middle" font-size="12" fill="#5e6d65">99.98 / 100.02</text>
-  <text x="220" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="#8f6033">+</text>
-  <rect x="240" y="18" width="224" height="98" rx="9" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="352" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#b5483a">隐含成本（藏在成交价）</text>
-  <text x="352" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#b5483a">0.04 × 300 ＝ 12 美元</text>
-  <text x="352" y="100" text-anchor="middle" font-size="12" fill="#5e6d65">半价差 0.02 ＋ 滑点 0.02</text>
-  <text x="484" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="#5e6d65">+</text>
-  <rect x="504" y="18" width="200" height="98" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="604" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">显性费用（账单列示）</text>
-  <text x="604" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#23695a">佣金 ＋ 交易规费</text>
-  <text x="604" y="100" text-anchor="middle" font-size="12" fill="#5e6d65">美股多零佣 · 跨境看印花税换汇</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-flow has-lbl">
+  <div class="nb-step"><p class="nb-step-title">报价中点基准</p><p class="nb-kpi-big" style="color:#22392f">100.00 美元</p><p class="nb-step-foot">99.98 / 100.02</p></div>
+  <span class="nb-arrow-lbl" style="--lbl-c:#8f6033">＋</span>
+  <div class="nb-step is-risk"><p class="nb-step-title">隐含成本（藏在成交价）</p><p class="nb-kpi-big">0.04 × 300 ＝ 12 美元</p><p class="nb-step-foot">半价差 0.02 ＋ 滑点 0.02</p></div>
+  <span class="nb-arrow-lbl" style="--lbl-c:#5e6d65">＋</span>
+  <div class="nb-step is-core"><p class="nb-step-title">显性费用（账单列示）</p><p class="nb-kpi-big">佣金 ＋ 交易规费</p><p class="nb-step-foot">美股多零佣 · 跨境看印花税换汇</p></div>
+</div>
 </div>
 <figcaption>拆单或限价单可收紧隐含成本，代价是可能漏单；2015-08-24 低位卖出 IVV 承担的巨大偏离，即便几分钟后恢复也无法追回。</figcaption>
 </figure>
@@ -231,9 +243,9 @@ Last 只记录过去，定不了下一笔买卖的价格；8 月 24 日开盘前
 
 有了实际成交价、交易成本与资金交收起点，回报计算才算脚踏实地。下一篇[《复利、通胀与机会成本》](/zh/notebook/compounding-inflation-opportunity-cost/)接着看回报怎样跨年滚动，又要扣掉哪些购买力折损。
 
-<link rel="stylesheet" href="/notebook/trading.css?v=20261126">
+<link rel="stylesheet" href="/notebook/trading.css?v=20261203p6">
 <script src="/notebook/trading.js?v=20261126" defer></script>
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261126">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p6">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 [^aug24]: SEC Division of Trading and Markets 分析与研究办公室工作人员，[Research Note: Equity Market Volatility on August 24, 2015](https://www.sec.gov/marketstructure/research/equity_market_volatility.pdf)，2015 年 12 月，PDF 第 1、3–5 页摘要（SPY 开盘与最低价、SPY 净值、开盘成交量与报价深度、市价单在 NYSE Arca 重新开盘竞价中的占比）与第 16 页（IVV 最低价及 9:43 前后恢复）。研究说明只提供数据，不对当天波动的原因作出结论。

@@ -250,7 +250,7 @@ RC_i = w_i \frac{\partial \sigma_p}{\partial w_i} = \frac{w_i (\Sigma \mathbf{w}
 
 下一篇[《信用与尾部风险对冲》](/zh/notebook/credit-tail-risk-hedging/)将进入最后一条对冲范式，拆解信用利差、CDS 与深度虚值期权怎样在极端崩盘时提供凸性赔付，以及个人账户的现实替代方案。
 
-<script src="/notebook/risk-parity/ui.js?v=20261202b" defer></script>
+<script src="/notebook/risk-parity/ui.js?v=20261203d" defer></script>
 
 [^qian-2005]: Edward E. Qian（PanAgora Asset Management），[Risk Parity Portfolios: Efficient Portfolios Through True Diversification](https://www.panagora.com/assets/PanAgora-Risk-Parity-Portfolios-Efficient-Portfolios-Through-True-Diversification.pdf)，2005 年 9 月，提出风险平价概念并以 1983—2004 年 Russell 1000 与 Lehman Aggregate 证明 60/40 组合 93% 的风险和 95.6% 的大额月度损失来自股票。
 [^bridgewater-aw]: Bridgewater Associates，[The All Weather Story](https://www.bridgewater.com/resources/all-weather-story.pdf)，2012，记录 1996 年全天候策略创立背景与增长／通胀四象限各 25% 风险预算映射。

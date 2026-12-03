@@ -79,7 +79,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p6">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 同样卖芯片、同样背着千亿美元级晶圆厂，两家半导体龙头在 2025 财年却交出了截然相反的利润表：**Taiwan Semiconductor Manufacturing Company**（TSM）营收增长 31.6%，营业利润跃升 46.4%[^tsmc-20f]；同期 **Intel Corporation**（INTC）设计部门赚走 127.4 亿美元，自建晶圆代工部门却因产能填不满巨亏 103.2 亿美元，拖累全公司合并营业利润转负[^intc-fy25]。
@@ -94,32 +94,31 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d03-cost-split-fig">
 <div class="ff-head"><p class="ff-title">收入怎样流向营业利润：变动成本、边际贡献与盈亏平衡</p><span class="ff-sub">先扣随量变动的支出，再用边际贡献填满固定成本池</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 195" role="img" aria-label="收入分流示意图：营业收入先扣除随销量同步增减的变动成本，余下边际贡献优先填满短期刚性的固定成本池，跨过盈亏平衡线后的溢出部分直接转化为营业利润 EBIT。" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <marker id="d03-cs-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
-    <marker id="d03-cs-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
-  </defs>
-  <rect x="16" y="54" width="152" height="86" rx="10" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
-  <text x="92" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#22392f">营业收入</text>
-  <text x="92" y="114" text-anchor="middle" font-size="12.5" fill="#5e6d65">均价 P × 销量 Q</text>
-  <path d="M168 80 C200 80 202 52 232 52" fill="none" stroke="#a8743f" stroke-width="2" marker-end="url(#d03-cs-a)"/>
-  <path d="M168 114 C200 114 202 142 232 142" fill="none" stroke="#23695a" stroke-width="2" marker-end="url(#d03-cs-s)"/>
-  <rect x="238" y="18" width="204" height="68" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="340" y="46" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8f6033">变动成本</text>
-  <text x="340" y="69" text-anchor="middle" font-size="12" fill="#5e6d65">原料、运费、抽佣（随 Q 变）</text>
-  <rect x="238" y="106" width="204" height="72" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
-  <text x="340" y="135" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23695a">边际贡献</text>
-  <text x="340" y="160" text-anchor="middle" font-size="12" fill="#3c4c44">先填固定成本 · 盈亏平衡线</text>
-  <path d="M442 126 C472 126 474 62 504 62" fill="none" stroke="#a8743f" stroke-width="2" marker-end="url(#d03-cs-a)"/>
-  <path d="M442 154 L504 154" fill="none" stroke="#23695a" stroke-width="2.2" marker-end="url(#d03-cs-s)"/>
-  <rect x="510" y="24" width="194" height="70" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="607" y="52" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b5483a">固定成本池</text>
-  <text x="607" y="76" text-anchor="middle" font-size="12" fill="#5e6d65">折旧、研发 · 未填满即亏</text>
-  <rect x="510" y="114" width="194" height="66" rx="10" fill="#23695a"/>
-  <text x="607" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">营业利润 EBIT</text>
-  <text x="607" y="164" text-anchor="middle" font-size="12" fill="#d7e8df">跨线溢出 · 放大弹性</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-fork is-2stage">
+  <div class="nb-step">
+    <p class="nb-step-title">营业收入</p>
+    <p class="nb-step-text">均价 P × 销量 Q</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-branches">
+    <div class="nb-step is-warn">
+      <p class="nb-step-title">分支一：变动成本</p>
+      <p class="nb-step-text">原料、运费、抽佣（随 Q 同步增减）</p>
+    </div>
+    <div class="nb-fork is-2stage">
+      <div class="nb-step is-core">
+        <p class="nb-step-title">分支二：边际贡献</p>
+        <p class="nb-step-text">先填固定成本 · 盈亏平衡线</p>
+      </div>
+      <span class="nb-arrow" aria-hidden="true"></span>
+      <div class="nb-branches">
+        <div class="nb-step is-risk"><p class="nb-step-title">固定成本池</p><p class="nb-step-text">折旧、研发 · 未填满即亏</p></div>
+        <div class="nb-step is-solid-core"><p class="nb-step-title">营业利润 EBIT</p><p class="nb-step-text">跨线溢出 · 放大弹性</p></div>
+      </div>
+    </div>
+  </div>
+</div>
 </div>
 <figcaption>经营杠杆系数 DOL ＝ 边际贡献 ÷ 营业利润。固定成本占比越高、越贴近盈亏平衡线，收入每变动 1% 引发的利润振幅就越陡。</figcaption>
 </figure>
@@ -173,7 +172,7 @@ This is reference material for the learner's current request. Use the supplied e
 <div class="d03-note" data-d03-out="note" aria-live="polite">纯销量杠杆：基期 DOL 为 4.0×，销量 +10% 令营业利润 +40%（营业利润率由 20% 变为 25.5%），且固定成本仍锁定在 60 M。</div>
 <figcaption>教学模型假设固定成本在当前产能区间内不发生台阶跃迁；点击上方快捷情景，可直观对照提价、扩量、退坡与原料涨价四条传导链。</figcaption>
 </figure>
-<script defer src="/notebook/operating-leverage/ui.js?v=20261202b"></script>
+<script defer src="/notebook/operating-leverage/ui.js?v=20261203d"></script>
 
 这组模拟把三种经营状态划清了界限。**增长期**里，只要产能尚有空余，高固定成本业务会释放极高的**增量营业利润率**（新增营业利润 ÷ 新增营收）；**保持期**里，营收零增长并不保证利润稳住，薪资与能耗随通胀微升就会悄悄侵蚀利润率；到了**退坡期**，高变动企业可顺手压缩进货保住微利，重资产高固定企业却被沉没折旧与长租锁死，销量跌两成便逼近亏损。这里须把**不可逆物理沉没固定成本**（晶圆厂折旧、机队租约）同**可裁量经营固定费用**（软件研发扩招、效果广告与获客团队）区分开：同样账面固定费用占比高，软件企业在需求放缓时往往能在 1–2 个季度内冻结招聘、压减推广费以保护自由现金流，物理晶圆厂却无法在停工期把光刻机折旧关掉。
 
@@ -188,64 +187,67 @@ This is reference material for the learner's current request. Use the supplied e
 <button type="button" class="d03-tab" data-d03-tab="intc" aria-pressed="false">INTC · 反向杠杆</button>
 <button type="button" class="d03-tab" data-d03-tab="cost" aria-pressed="false">COST · 高变动稳态</button>
 </div>
-<div class="rel-svg-wrap business-exchange" data-d03-panel="tsm">
-<svg viewBox="0 0 720 175" role="img" aria-label="TSM FY2023 至 FY2025 正向经营杠杆：营收增至 3.81 万亿新台币（FY25 +31.6%），固定折旧与研发被充分摊薄，毛利率升至 59.9%、费用率降至 9.1%，营业利润跃至 19,361 亿（+46.4%，增量营业利润率 67.1%）。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="d03-t-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="20" y="34" width="196" height="106" rx="10" fill="#f7faf8" stroke="#c8dad0" stroke-width="1.3"/>
-  <text x="118" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">1. 营收量价齐升</text>
-  <text x="118" y="94" text-anchor="middle" font-size="17" font-weight="700" fill="#22392f">3.81 万亿台币</text>
-  <text x="118" y="118" text-anchor="middle" font-size="12" fill="#5e6d65">FY25 +31.6% · 1,502 万片</text>
-  <line x1="216" y1="87" x2="256" y2="87" stroke="#23695a" stroke-width="2" marker-end="url(#d03-t-s)"/>
-  <rect x="262" y="34" width="196" height="106" rx="10" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.3"/>
-  <text x="360" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">2. 折旧与研发摊薄</text>
-  <text x="360" y="94" text-anchor="middle" font-size="17" font-weight="700" fill="#23695a">毛利率 59.9%</text>
-  <text x="360" y="118" text-anchor="middle" font-size="12" fill="#5e6d65">费用率 11.8% → 9.1%</text>
-  <line x1="458" y1="87" x2="498" y2="87" stroke="#23695a" stroke-width="2" marker-end="url(#d03-t-s)"/>
-  <rect x="504" y="34" width="196" height="106" rx="10" fill="#23695a"/>
-  <text x="602" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#e5efe9">3. 利润大跑赢营收</text>
-  <text x="602" y="94" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">19,361 亿 (+46%)</text>
-  <text x="602" y="118" text-anchor="middle" font-size="12" fill="#d7e8df">增量营业利润率 67.1%</text>
-</svg>
+<div class="nb-fig-stage" data-d03-panel="tsm">
+<div class="nb-flow">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">1. 营收量价齐升</p>
+    <p class="nb-kpi-big" style="color:#22392f">3.81 万亿台币</p>
+    <p class="nb-step-foot">FY25 +31.6% · 1,502 万片</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step">
+    <p class="nb-step-title">2. 折旧与研发摊薄</p>
+    <p class="nb-kpi-big">毛利率 59.9%</p>
+    <p class="nb-step-foot">费用率 11.8% → 9.1%</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-solid-core">
+    <p class="nb-step-title">3. 利润大跑赢营收</p>
+    <p class="nb-kpi-big">19,361 亿 (+46.4%)</p>
+    <p class="nb-step-foot">增量营业利润率 67.1%</p>
+  </div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-d03-panel="intc" hidden>
-<svg viewBox="0 0 720 185" role="img" aria-label="INTC FY2025 反向经营杠杆：设计分部赚 127.4 亿美元，但晶圆代工分部背负重资产、亏损 103.2 亿美元，期末厂房设备净值高达 1,054 亿而合并毛利率仅 34.8%，合并营业亏损 22.1 亿美元。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="d03-i-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
-  <rect x="20" y="20" width="200" height="64" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="120" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">设计分部 Products</text>
-  <text x="120" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#23695a">盈利 +127.4 亿</text>
-  <rect x="20" y="100" width="200" height="64" rx="9" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="120" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b5483a">代工分部 Foundry</text>
-  <text x="120" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="#b5483a">亏损 −103.2 亿</text>
-  <line x1="220" y1="92" x2="262" y2="92" stroke="#b5483a" stroke-width="2" marker-end="url(#d03-i-r)"/>
-  <rect x="268" y="38" width="194" height="108" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="365" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">重资产压低利用率</text>
-  <text x="365" y="96" text-anchor="middle" font-size="16" font-weight="700" fill="#22392f">厂房设备 1,054 亿</text>
-  <text x="365" y="122" text-anchor="middle" font-size="12" fill="#b5483a">合并毛利率仅 34.8%</text>
-  <line x1="462" y1="92" x2="500" y2="92" stroke="#b5483a" stroke-width="2" marker-end="url(#d03-i-r)"/>
-  <rect x="506" y="38" width="194" height="108" rx="10" fill="#b5483a"/>
-  <text x="603" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#fce8e5">合并仍处亏损区</text>
-  <text x="603" y="98" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">−22.1 亿美元</text>
-  <text x="603" y="124" text-anchor="middle" font-size="12" fill="#f7d6d0">两年重组费 91.6 亿</text>
-</svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-d03-panel="cost" hidden>
-<svg viewBox="0 0 720 175" role="img" aria-label="COST FY2024 至 FY2026 高变动稳态：总收入增至 3,031.5 亿美元（+10.1%），商品成本稳占 87.2%、SG&amp;A 稳占 9.0%，营业利润 116.9 亿（+12.5%，杠杆仅约 1.2 倍），59.1 亿会员费贡献 50.6% 营业利润。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="d03-c-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker></defs>
-  <rect x="20" y="34" width="196" height="106" rx="10" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.3"/>
-  <text x="118" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">1. 总收入稳增</text>
-  <text x="118" y="94" text-anchor="middle" font-size="17" font-weight="700" fill="#22392f">3,032 亿美元</text>
-  <text x="118" y="118" text-anchor="middle" font-size="12" fill="#5e6d65">FY26 +10.1% · 会费 59 亿</text>
-  <line x1="216" y1="87" x2="256" y2="87" stroke="#a8743f" stroke-width="2" marker-end="url(#d03-c-a)"/>
-  <rect x="262" y="34" width="196" height="106" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="360" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">2. 成本紧贴营收</text>
-  <text x="360" y="94" text-anchor="middle" font-size="16" font-weight="700" fill="#8f6033">商品成本 87.2%</text>
-  <text x="360" y="118" text-anchor="middle" font-size="12" fill="#5e6d65">SG&amp;A 稳在 9.0%</text>
-  <line x1="458" y1="87" x2="498" y2="87" stroke="#a8743f" stroke-width="2" marker-end="url(#d03-c-a)"/>
-  <rect x="504" y="34" width="196" height="106" rx="10" fill="#23695a"/>
-  <text x="602" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#e5efe9">3. 弱杠杆高确定性</text>
-  <text x="602" y="94" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">116.9 亿 (+12.5%)</text>
-  <text x="602" y="118" text-anchor="middle" font-size="12" fill="#d7e8df">利润率 3.85% · 杠杆 1.2×</text>
-</svg>
+<div class="nb-fig-stage" data-d03-panel="intc" hidden>
+<div class="nb-fork">
+  <div class="nb-branches">
+    <div class="nb-step is-core"><p class="nb-step-title">设计分部 Products</p><p class="nb-kpi-big">盈利 +127.4 亿</p></div>
+    <div class="nb-step is-risk"><p class="nb-step-title">代工分部 Foundry</p><p class="nb-kpi-big">亏损 −103.2 亿</p></div>
+  </div>
+  <span class="nb-arrow is-risk" aria-hidden="true"></span>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">重资产压低利用率</p>
+    <p class="nb-kpi-big" style="color:#22392f">厂房设备 1,054 亿</p>
+    <p class="nb-step-foot" style="color:#b5483a">合并毛利率仅 34.8%</p>
+  </div>
+  <span class="nb-arrow is-risk" aria-hidden="true"></span>
+  <div class="nb-step is-solid-risk">
+    <p class="nb-step-title">合并仍处亏损区</p>
+    <p class="nb-kpi-big">−22.1 亿美元</p>
+    <p class="nb-step-foot">两年重组费 91.6 亿</p>
+  </div>
+</div>
+</div>
+<div class="nb-fig-stage" data-d03-panel="cost" hidden>
+<div class="nb-flow">
+  <div class="nb-step">
+    <p class="nb-step-title">1. 总收入稳增</p>
+    <p class="nb-kpi-big" style="color:#22392f">3,031.5 亿美元</p>
+    <p class="nb-step-foot">FY26 +10.1% · 会费 59.1 亿</p>
+  </div>
+  <span class="nb-arrow is-warn" aria-hidden="true"></span>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">2. 成本紧贴营收</p>
+    <p class="nb-kpi-big">商品成本 87.2%</p>
+    <p class="nb-step-foot">SG&amp;A 稳在 9.0%</p>
+  </div>
+  <span class="nb-arrow is-warn" aria-hidden="true"></span>
+  <div class="nb-step is-solid-core">
+    <p class="nb-step-title">3. 弱杠杆高确定性</p>
+    <p class="nb-kpi-big">116.9 亿 (+12.5%)</p>
+    <p class="nb-step-foot">利润率 3.85% · 杠杆 1.2×</p>
+  </div>
+</div>
 </div>
 <figcaption>口径说明：TSM 取自 FY2025 20-F（新台币）；INTC 取自 FY2025 8-K 业绩公告（含内部抵销及总部费用）；COST 取自 FY2026 10-K（会员费贡献 50.6% 营业利润）。</figcaption>
 </figure>
@@ -262,37 +264,38 @@ COST 走了另一条路。它主动把商品加价压到极薄，占比近九成
 
 <figure class="flow-figure" id="nb-d03-step-costs-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">扩张期两道转折：阶梯固定成本与同等 10% 冲击弹性</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="step" aria-pressed="true">阶梯固定成本</button><button type="button" data-ff-view-choice="shock" aria-pressed="false">同等 10% 冲击落差</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="step">
-<svg viewBox="0 0 720 195" role="img" aria-label="阶梯固定成本示意图：随着产能触顶建二期新厂或扩建三期，固定成本向上跃升台阶，跨台阶瞬间利润率短暂回落，直至新产能被订单填满。" xmlns="http://www.w3.org/2000/svg">
-  <line x1="76" y1="160" x2="670" y2="160" stroke="#9da39e" stroke-width="1.4"/>
-  <line x1="76" y1="160" x2="76" y2="24" stroke="#9da39e" stroke-width="1.4"/>
-  <text x="66" y="36" text-anchor="end" font-size="12" fill="#5e6d65">成本</text>
-  <text x="670" y="182" text-anchor="end" font-size="12" fill="#5e6d65">业务规模 ／ 产能</text>
-  <path d="M76 144 L650 30" fill="none" stroke="#23695a" stroke-width="2.2" stroke-dasharray="6 4"/>
-  <text x="650" y="24" text-anchor="end" font-size="12.5" font-weight="700" fill="#23695a">营业收入线</text>
-  <path d="M76 138 L256 138 L256 102 L452 102 L452 66 L646 66" fill="none" stroke="#a8743f" stroke-width="2.8"/>
-  <circle cx="256" cy="102" r="4.5" fill="#b5483a"/>
-  <circle cx="452" cy="66" r="4.5" fill="#b5483a"/>
-  <text x="166" y="154" text-anchor="middle" font-size="12" fill="#8f6033">一期固定成本</text>
-  <text x="246" y="94" text-anchor="end" font-size="12" font-weight="700" fill="#b5483a">建二期新厂</text>
-  <text x="442" y="58" text-anchor="end" font-size="12" font-weight="700" fill="#b5483a">扩建三期</text>
-  <text x="550" y="90" text-anchor="middle" font-size="12" fill="#5e6d65">跨台阶瞬间利润率回落</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="step">
+<div class="nb-plot-split">
+  <div class="nb-coord-wrap">
+    <div class="nb-legend-row" style="margin-block-end:4px">
+      <span class="nb-legend-item"><i class="nb-swatch" style="--c:#23695a"></i>营业收入线（虚线）</span>
+      <span class="nb-legend-item"><i class="nb-swatch" style="--c:#a8743f"></i>阶梯固定成本</span>
+      <span class="nb-legend-item">纵轴：成本／收入</span>
+    </div>
+    <svg class="nb-coord-svg" viewBox="0 0 360 132" role="img" aria-label="阶梯固定成本坐标曲线：横轴为业务规模与产能、纵轴为成本与收入；收入线沿斜线上升，固定成本在一期保持水平，建二期新厂与扩建三期时分两级向上跃升台阶，跨台阶瞬间利润率短暂回落。" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="120" x2="348" y2="120" stroke="#9da39e" stroke-width="1.3"/>
+      <line x1="16" y1="10" x2="16" y2="120" stroke="#9da39e" stroke-width="1.3"/>
+      <path d="M16 108 L340 16" fill="none" stroke="#23695a" stroke-width="2.2" stroke-dasharray="6 4"/>
+      <path d="M16 104 L126 104 L126 74 L236 74 L236 44 L340 44" fill="none" stroke="#a8743f" stroke-width="2.6"/>
+      <circle cx="126" cy="74" r="4" fill="#b5483a"/>
+      <circle cx="236" cy="44" r="4" fill="#b5483a"/>
+    </svg>
+    <div class="nb-x-ticks"><span class="is-start" style="--x:4.4%">一期</span><span class="is-warn" style="--x:35.0%">建二期新厂</span><span class="is-warn" style="--x:65.56%">扩建三期</span><span class="is-end" style="--x:96.7%">产能 →</span></div>
+  </div>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">跨台阶瞬间的节奏错位</p>
+    <p class="nb-step-text">产能触顶建二期、三期新厂时，折旧与厂务费用一次性跳升，利润率在订单填满新产线前会短暂回落。</p>
+  </div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="shock" hidden>
-<svg viewBox="0 0 720 190" role="img" aria-label="同等 10% 冲击对均衡型业务营业利润的落差（基准营收 100、变动 50、固定 30、EBIT 20）：提价 +10% 令 EBIT 跃升 +50%，扩量 +10% 令 EBIT 升 +25%，单位变动成本涨 10% 令 EBIT 降 −25%。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="30" font-size="13.5" font-weight="700" fill="#22392f">基准：营收 100 · 变动 50 · 固定 30 → EBIT 20</text>
-  <line x1="330" y1="48" x2="330" y2="176" stroke="#b7c3b9" stroke-width="1.4"/>
-  <text x="24" y="76" font-size="13.5" font-weight="700" fill="#23695a">提价 +10%（无掉量无抽成）</text>
-  <rect x="330" y="58" width="280" height="24" rx="5" fill="#23695a"/>
-  <text x="624" y="76" font-size="14" font-weight="700" fill="#23695a">+50%</text>
-  <text x="24" y="120" font-size="13.5" font-weight="700" fill="#3c4c44">扩量 +10%（变动同增）</text>
-  <rect x="330" y="102" width="140" height="24" rx="5" fill="#6b9f8c"/>
-  <text x="484" y="120" font-size="14" font-weight="700" fill="#23695a">+25%</text>
-  <text x="24" y="164" font-size="13.5" font-weight="700" fill="#b5483a">单位变动成本 +10%</text>
-  <rect x="190" y="146" width="140" height="24" rx="5" fill="#b5483a"/>
-  <text x="344" y="164" font-size="14" font-weight="700" fill="#b5483a">−25%</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="shock" hidden>
+<div class="nb-wf">
+  <p class="nb-hbar-hd">基准：营收 100 · 变动 50 · 固定 30 → EBIT 20（同等 10% 冲击）</p>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">提价 +10%</span><span class="nb-wf-meta"><strong>+50%</strong><span>无掉量无抽成</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:33.33%"></i><i class="nb-wf-bar" style="--start:33.33%;--len:55.56%;--bar-c:#23695a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">扩量 +10%</span><span class="nb-wf-meta"><strong>+25%</strong><span>变动成本同增</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:33.33%"></i><i class="nb-wf-bar" style="--start:33.33%;--len:27.78%;--bar-c:#6b9f8c"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#b5483a">单位变动成本 +10%</span><span class="nb-wf-meta"><strong class="is-neg">−25%</strong></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:33.33%"></i><i class="nb-wf-bar" style="--start:5.56%;--len:27.78%;--bar-c:#b5483a"></i></div></div>
+  <div class="nb-wf-scale-wrap"><div class="nb-div-scale" aria-hidden="true"><span style="left:0%;transform:none">−30%</span><span style="left:33.33%">0%</span><span style="left:66.67%">+30%</span><span style="left:100%;transform:translateX(-100%)">+60%</span></div></div>
+</div>
 </div>
 <figcaption>点击切换阶梯固定成本与量价冲击视图。阶梯固定成本制造的是扩张期节奏错位，而提价转嫁能力决定利润率中枢去向。</figcaption>
 </figure>

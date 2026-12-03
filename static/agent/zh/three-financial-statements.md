@@ -96,7 +96,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127b">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p3">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 前两篇[《客户、产品与收费方式》](/zh/notebook/customers-products-pricing/)与[《收入增长与市场预期》](/zh/notebook/revenue-growth-expectations/)把公司怎么收钱、收入怎样增长拆清了，下一个问题立刻落到账本上：像[《Agent 时代的基本面投资》](/zh/notebook/investment-returns/)里的 GE Vernova（GEV）燃气轮机订单，签单、交付确认收入与收到货款往往不在同一天；[《亏损、波动与持有能力》](/zh/notebook/loss-volatility-holding-capacity/)里提到的 Microsoft（MSFT）在 2026 年 7 月 29 日就发了 **FY26 Q4** 财报，为何刚过七月就结束了“2026 财年”？
@@ -120,39 +120,36 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure e01-link-map" id="nb-e01-link-map">
 <div class="ff-head"><p class="ff-title">三张报表的两条硬勾稽：现金流与留存收益</p><span class="ff-sub">单位：美元 · 沿用下方制造厂 Q1 账本（详细科目见下方互动账本）</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 225" role="img" aria-label="三张报表核心勾稽图：左侧 1 月 1 日期初资产负债表现金 0；中间上方一季度现金流量表（经营 +20,000、投资 −60,000、融资 +145,000）汇出期末现金 105,000，直连右侧 3 月 31 日期末资产负债表资产端；中间下方一季度利润表（收入 75,000 到净利润 17,000）扣除分红 5,000 后留存 12,000，直连右侧期末股东权益（负债 90,000 加权益 112,000 等于总资产 202,000）。" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <marker id="e01-m-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
-    <marker id="e01-m-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
-    <marker id="e01-m-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#7a8780"/></marker>
-  </defs>
-  <rect x="14" y="66" width="130" height="92" rx="10" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.3"/>
-  <text x="79" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">期初资产负债表</text>
-  <text x="79" y="118" text-anchor="middle" font-size="12" fill="#5e6d65">1 月 1 日时点</text>
-  <text x="79" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#5e6d65">现金 0 · 权益 0</text>
-  <path d="M144 96 L186 72" fill="none" stroke="#7a8780" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#e01-m-g)"/>
-  <rect x="192" y="18" width="230" height="86" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="307" y="44" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23695a">现金流量表（Q1 期间）</text>
-  <text x="307" y="68" text-anchor="middle" font-size="12" fill="#3c4c44">CFO +20k · CFI −60k · CFF +145k</text>
-  <text x="307" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#23695a">期末现金 ＝ 105,000</text>
-  <rect x="192" y="122" width="230" height="86" rx="10" fill="#fcf8f3" stroke="#a8743f" stroke-width="1.4"/>
-  <text x="307" y="148" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8f6033">利润表（Q1 权责期间）</text>
-  <text x="307" y="172" text-anchor="middle" font-size="12" fill="#3c4c44">收入 75,000 → EBIT 22,000</text>
-  <text x="307" y="196" text-anchor="middle" font-size="14" font-weight="700" fill="#8f6033">净利润 17,000（分红 5,000）</text>
-  <path d="M422 62 L490 62" fill="none" stroke="#23695a" stroke-width="2.2" marker-end="url(#e01-m-s)"/>
-  <text x="456" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">相等</text>
-  <path d="M422 164 L490 164" fill="none" stroke="#a8743f" stroke-width="2.2" marker-end="url(#e01-m-a)"/>
-  <text x="456" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#8f6033">留存 +12k</text>
-  <rect x="496" y="18" width="210" height="190" rx="10" fill="#ffffff" stroke="#23695a" stroke-width="1.5"/>
-  <text x="601" y="44" text-anchor="middle" font-size="13.5" font-weight="700" fill="#22392f">期末资产负债表 (3/31)</text>
-  <text x="601" y="76" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23695a">现金 105,000</text>
-  <text x="601" y="100" text-anchor="middle" font-size="12.5" fill="#3c4c44">总资产 ＝ 202,000</text>
-  <line x1="518" y1="118" x2="684" y2="118" stroke="#dfe5dc" stroke-width="1.2"/>
-  <text x="601" y="144" text-anchor="middle" font-size="12.5" fill="#3c4c44">负债 90,000 ＋ 权益 112,000</text>
-  <text x="601" y="172" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8f6033">含留存收益 12,000</text>
-  <text x="601" y="196" text-anchor="middle" font-size="12" fill="#5e6d65">投入 100k ＋ 留存 12k</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-fork">
+  <div class="nb-step">
+    <p class="nb-step-title">期初资产负债表</p>
+    <p class="nb-step-text">1 月 1 日时点</p>
+    <p class="nb-step-foot" style="font-weight:700">现金 0 · 权益 0</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-branches">
+    <div class="nb-step is-core">
+      <p class="nb-step-title">现金流量表（Q1 期间）</p>
+      <p class="nb-step-text">CFO +20k · CFI −60k · CFF +145k</p>
+      <p class="nb-step-foot" style="color:#145343;font-weight:700">期末现金 ＝ 105,000（直连期末资产端）</p>
+    </div>
+    <div class="nb-step is-warn">
+      <p class="nb-step-title">利润表（Q1 权责期间）</p>
+      <p class="nb-step-text">收入 75,000 → EBIT 22,000 · 净利润 17,000（分红 5,000）</p>
+      <p class="nb-step-foot" style="color:#8f6033;font-weight:700">留存收益 +12k（直连期末权益端）</p>
+    </div>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">期末资产负债表 (3/31)</p>
+    <ul class="nb-step-list">
+      <li class="is-em"><strong>现金 105,000</strong> · 总资产 ＝ 202,000</li>
+      <li>负债 90,000 ＋ 权益 112,000</li>
+      <li class="is-warn"><strong>含留存收益 12,000</strong>（投入 100k ＋ 留存 12k）</li>
+    </ul>
+  </div>
+</div>
 </div>
 <figcaption>先抓这两条跨表硬桥，下一节的互动账本可以逐笔回放应收 30k、存货 10k、设备净值 57k、应付 40k 与借款 50k 的完整变动。</figcaption>
 </figure>

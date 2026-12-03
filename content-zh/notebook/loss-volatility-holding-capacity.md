@@ -21,7 +21,7 @@
 <figure class="flow-figure path-chart g3-cost-bases" id="nb-a03-cost-bases">
 <div class="ff-head"><p class="ff-title">同一个现价，三种买入成本</p><span class="ff-sub">FISV 收盘价，美元／股 · 高点 237.79 美元起回撤 −80.7%</span></div>
 <div class="pc-plot business-exchange">
-<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="FISV 拆股调整后收盘价，2025 年 1 月 2 日 至 2026 年 9 月 24 日。2025 年 3 月 3 日 达到高点 237.79 美元，2025 年 10 月 28 日 收盘 126.17 美元，2025 年 10 月 29 日 财报后收盘 70.60 美元，2026 年 9 月 24 日 为 45.98 美元。年初以 205.98 美元买入的人亏损约 77.7%，财报前一天以 126.17 美元买入的人亏损约 63.6%，暴跌当天收盘以 70.60 美元买入的人亏损约 34.9%；从高点算起回撤约 80.7%。此后三人持有的是同一只 45.98 美元的股票，接下来的涨跌相同。"><polyline class="pc-grid" points="0,80.77 100,80.77"/><polyline class="pc-grid" points="0,61.54 100,61.54"/><polyline class="pc-grid" points="0,42.31 100,42.31"/><polyline class="pc-grid" points="0,23.08 100,23.08"/><polyline class="pc-grid" points="0,3.85 100,3.85"/><polyline class="pc-fixed" points="0.00,20.78 100,20.78"/><polyline class="pc-fixed" points="47.46,51.47 100,51.47"/><polyline class="pc-fixed" points="47.62,72.85 100,72.85"/><polyline class="pc-price" points="0.00,20.78 0.16,19.78 1.27,22.88 2.38,19.78 3.49,19.68 4.60,16.91 5.71,11.52 6.83,11.31 7.94,10.64 9.05,9.35 10.16,16.14 11.27,17.46 12.38,16.12 13.49,16.87 14.60,23.62 15.71,19.95 16.67,19.75 17.94,31.72 19.05,29.09 20.16,29.20 21.27,35.90 22.38,38.72 23.49,37.39 24.60,35.88 25.71,37.30 26.83,37.16 27.94,33.72 28.89,32.48 30.16,36.34 31.27,36.25 32.38,45.37 33.49,47.95 34.60,48.75 35.71,47.42 36.83,46.28 37.94,46.85 39.05,48.06 40.16,48.34 41.27,49.31 42.38,50.17 43.49,50.94 44.60,52.83 45.71,53.21 46.83,51.86 47.46,51.47 47.62,72.85 47.94,74.35 49.05,75.50 50.16,75.61 51.27,76.60 52.38,76.36 53.49,74.51 54.60,73.56 55.71,73.87 56.83,74.04 57.94,74.77 59.05,73.13 60.16,74.50 61.27,74.02 62.38,75.49 63.49,76.92 64.60,77.17 65.71,76.36 66.83,76.04 67.94,75.73 69.05,78.18 70.16,78.05 71.27,79.27 72.22,78.40 73.49,78.43 74.60,75.40 75.71,76.60 76.83,76.10 77.94,78.66 79.05,78.72 80.16,78.03 81.27,78.25 82.38,79.07 83.49,79.32 84.44,81.59 85.71,80.98 86.67,79.87 87.94,80.60 89.05,80.53 90.16,80.38 91.27,79.25 92.38,79.84 93.49,79.08 94.60,79.78 95.71,79.55 96.83,79.62 97.94,80.16 99.05,81.85 100.00,82.32"/></svg>
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="FISV 拆股调整后收盘价，2025 年 1 月 2 日 至 2026 年 9 月 24 日。2025 年 3 月 3 日 达到高点 237.79 美元，2025 年 10 月 28 日 收盘 126.17 美元，2025 年 10 月 29 日 财报后收盘 70.60 美元，2026 年 9 月 24 日 为 45.98 美元。年初以 205.98 美元买入的人亏损约 77.7%，财报前一天以 126.17 美元买入的人亏损约 63.6%，暴跌当天收盘以 70.60 美元买入的人亏损约 34.9%；从高点算起回撤约 80.7%。此后三人持有的是同一只 45.98 美元的股票，接下来的涨跌相同。"><polyline class="pc-grid" points="0,80.77 100,80.77"/><polyline class="pc-grid" points="0,61.54 100,61.54"/><polyline class="pc-grid" points="0,42.31 100,42.31"/><polyline class="pc-grid" points="0,23.08 100,23.08"/><polyline class="pc-grid" points="0,3.85 100,3.85"/><polyline class="pc-fixed" points="0.00,20.78 100,20.78"/><polyline class="pc-fixed" points="47.46,51.47 100,51.47"/><polyline class="pc-fixed" points="47.62,72.85 100,72.85"/><polyline class="pc-price" points="0.00,20.78 0.16,19.78 1.27,22.88 2.38,19.78 3.49,19.68 4.60,16.91 5.71,11.52 6.83,11.31 7.94,10.64 9.05,9.35 10.16,16.14 11.27,17.46 12.38,16.12 13.49,16.87 14.60,23.62 15.71,19.95 16.67,19.75 17.94,31.72 19.05,29.09 20.16,29.20 21.27,35.90 22.38,38.72 23.49,37.39 24.60,35.88 25.71,37.30 26.83,37.16 27.94,33.72 28.89,32.48 30.16,36.34 31.27,36.25 32.38,45.37 33.49,47.95 34.60,48.75 35.71,47.42 36.83,46.28 37.94,46.85 39.05,48.06 40.16,48.34 41.27,49.31 42.38,50.17 43.49,50.94 44.60,52.83 45.71,53.21 46.83,51.86 47.46,51.47 47.62,72.85 47.94,74.35 49.05,75.50 50.16,75.61 51.27,76.60 52.38,76.36 53.49,74.51 54.60,73.56 55.71,73.87 56.83,74.04 57.94,74.77 59.05,73.13 60.16,74.50 61.27,74.02 62.38,75.49 63.49,76.92 64.60,77.17 65.71,76.36 66.83,76.04 67.94,75.73 69.05,78.18 70.16,78.05 71.27,79.27 72.22,78.40 73.49,78.43 74.60,75.40 75.71,76.60 76.83,76.10 77.94,78.66 79.05,78.72 80.16,78.03 81.27,78.25 82.38,79.07 83.49,79.32 84.44,81.59 85.71,80.98 86.67,79.87 87.94,80.60 89.05,80.53 90.16,80.38 91.27,79.25 92.38,79.84 93.49,79.08 94.60,79.78 95.71,79.55 96.83,79.62 97.94,80.16 99.05,81.85 100.00,82.32"/></svg>
 <span class="pc-y" style="top:80.77%">50</span><span class="pc-y" style="top:61.54%">100</span><span class="pc-y" style="top:42.31%">150</span><span class="pc-y" style="top:23.08%">200</span><span class="pc-y" style="top:3.85%">250</span><span class="pc-xlab" style="left:28.57%">2025.07</span><span class="pc-xlab" style="left:57.78%">2026.01</span><span class="pc-xlab" style="left:86.51%">2026.07</span>
 <span class="pc-dot" style="left:9.52%;top:8.54%"></span><span class="pc-note" style="left:calc(9.52% + 8px);top:calc(8.54% - 22px)">高点 237.79</span><span class="pc-dot" style="left:0.00%;top:20.78%"></span><span class="pc-note cb-mark" style="left:calc(0.00% + 4px);top:calc(20.78% + 6px)">①</span><span class="pc-dot" style="left:47.46%;top:51.47%"></span><span class="pc-note cb-mark" style="left:calc(47.46% + 8px);top:calc(51.47% - 20px)">②</span><span class="pc-dot" style="left:47.62%;top:72.85%;--c:var(--ff-cash)"></span><span class="pc-note cb-mark pc-warm" style="left:calc(47.62% - 22px);top:calc(72.85% + 4px)">③</span><span class="pc-dot" style="left:100.00%;top:82.32%;--c:var(--ff-cash)"></span><span class="pc-note" style="right:0;top:calc(20.78% - 18px);text-align:right">① <strong>−77.7%</strong></span><span class="pc-note" style="right:0;top:calc(51.47% - 18px);text-align:right">② <strong>−63.6%</strong></span><span class="pc-note pc-warm" style="right:0;top:calc(72.85% - 18px);text-align:right">③ <strong>−34.9%</strong></span><span class="pc-note pc-warm" style="right:0;top:calc(82.32% + 8px);text-align:right">现价 45.98</span>
 </div>
@@ -54,43 +54,23 @@
 
 <figure class="flow-figure" id="nb-a03-diagnosis-map" data-ff-views>
 <div class="ff-head"><p class="ff-title">财报核验怎样区分“虚惊修复”与“预期改写”</p><div class="ff-switch" role="group" aria-label="切换案例" hidden><button type="button" data-ff-view-choice="ko" aria-pressed="true">KO · 虚惊修复</button><button type="button" data-ff-view-choice="fisv" aria-pressed="false">FISV · 预期改写</button></div></div>
-<div class="business-exchange" data-ff-only="ko">
-<svg viewBox="0 0 720 155" role="img" aria-label="KO 2023 秋财报核验：市场担忧 GLP-1 压缩销量、股价随 XLP 下跌，但 2023 Q3 财报全球销量 +2%、营业利润 +6% 并上调全年有机指引至 10%–11%，底盘未转弱，年底收复失地。" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
-  <defs><marker id="a03-k-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="20" y="28" width="196" height="98" rx="10" fill="#f7faf8" stroke="#c8dad0" stroke-width="1.3"/>
-  <text x="118" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23695a">KO · 2023 秋</text>
-  <text x="118" y="86" text-anchor="middle" font-size="12.5" fill="#22392f">担忧 GLP-1 压销量</text>
-  <text x="118" y="108" text-anchor="middle" font-size="12" fill="#5e6d65">走势贴近板块 XLP</text>
-  <line x1="216" y1="77" x2="256" y2="77" stroke="#23695a" stroke-width="2" marker-end="url(#a03-k-s)"/>
-  <rect x="262" y="28" width="196" height="98" rx="10" fill="#fbfbf6" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="360" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">2023 Q3 财报证伪</text>
-  <text x="360" y="86" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23695a">销量 +2% · 利润 +6%</text>
-  <text x="360" y="108" text-anchor="middle" font-size="12" fill="#5e6d65">有机指引上调至 10%–11%</text>
-  <line x1="458" y1="77" x2="498" y2="77" stroke="#23695a" stroke-width="2" marker-end="url(#a03-k-s)"/>
-  <rect x="504" y="28" width="196" height="98" rx="10" fill="#23695a"/>
-  <text x="602" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="#e5efe9">底盘未转弱</text>
-  <text x="602" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">随板块收复失地</text>
-  <text x="602" y="108" text-anchor="middle" font-size="12" fill="#d7e8df">KO +5.3% vs XLP +4.7%</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="ko">
+<div class="nb-flow">
+  <div class="nb-step is-core"><p class="nb-step-title">KO · 2023 秋</p><p class="nb-step-text">担忧 GLP-1 压销量 · 走势贴近板块 XLP</p></div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step"><p class="nb-step-title">2023 Q3 财报证伪</p><p class="nb-kpi-big">销量 +2% · 利润 +6%</p><p class="nb-step-foot">有机指引上调至 10%–11%</p></div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-solid-core"><p class="nb-step-title">底盘未转弱</p><p class="nb-kpi-big">随板块收复失地</p><p class="nb-step-foot">KO +5.3% vs XLP +4.7%</p></div>
 </div>
-<div class="business-exchange" data-ff-only="fisv" hidden>
-<svg viewBox="0 0 720 155" role="img" aria-label="FISV 2025–2026 财报核验：大幅跑输支付 ETF（−77.7% vs IPAY −18.1%），随后 25Q3 指引重设、26Q2 有机收入 −5% 且调整后 EPS −26%，原有增长路径已改写。" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
-  <defs><marker id="a03-f-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
-  <rect x="20" y="28" width="196" height="98" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="118" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b5483a">FISV · 2025–26</text>
-  <text x="118" y="86" text-anchor="middle" font-size="12.5" fill="#22392f">独自大跑输行业</text>
-  <text x="118" y="108" text-anchor="middle" font-size="12" fill="#b5483a">−77.7% vs IPAY −18.1%</text>
-  <line x1="216" y1="77" x2="256" y2="77" stroke="#b5483a" stroke-width="2" marker-end="url(#a03-f-r)"/>
-  <rect x="262" y="28" width="196" height="98" rx="10" fill="#fbfbf6" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="360" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">指引下修、逆风延续</text>
-  <text x="360" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">26Q2 调整 EPS −26%</text>
-  <text x="360" y="108" text-anchor="middle" font-size="12" fill="#5e6d65">有机收入同比 −5%</text>
-  <line x1="458" y1="77" x2="498" y2="77" stroke="#b5483a" stroke-width="2" marker-end="url(#a03-f-r)"/>
-  <rect x="504" y="28" width="196" height="98" rx="10" fill="#b5483a"/>
-  <text x="602" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fce8e5">增长路径已改写</text>
-  <text x="602" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">持有依据须重写</text>
-  <text x="602" y="108" text-anchor="middle" font-size="12" fill="#f7d6d0">旧预期失效、不靠等回本</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="fisv" hidden>
+<div class="nb-flow">
+  <div class="nb-step is-risk"><p class="nb-step-title">FISV · 2025–26</p><p class="nb-step-text">独自大跑输行业</p><p class="nb-step-foot" style="color:#b5483a;font-weight:700">−77.7% vs IPAY −18.1%</p></div>
+  <span class="nb-arrow is-risk" aria-hidden="true"></span>
+  <div class="nb-step is-risk"><p class="nb-step-title">指引下修、逆风延续</p><p class="nb-kpi-big">26Q2 调整 EPS −26%</p><p class="nb-step-foot">有机收入同比 −5%</p></div>
+  <span class="nb-arrow is-risk" aria-hidden="true"></span>
+  <div class="nb-step is-solid-risk"><p class="nb-step-title">增长路径已改写</p><p class="nb-kpi-big">持有依据须重写</p><p class="nb-step-foot">旧预期失效、不靠等回本</p></div>
+</div>
 </div>
 <figcaption>点击切换 KO 与 FISV 案例。落子做决定时看不到事后的股价曲线，手里能倚仗的只有已披露经营事实与审慎估计。</figcaption>
 </figure>
@@ -128,14 +108,14 @@
 <input id="nb-a03-price" type="range" min="70" max="140" step="1" value="100" disabled>
 <div class="cc-presets" hidden><button type="button" data-cc-price="80">80</button><button type="button" data-cc-price="100" aria-pressed="true">100</button><button type="button" data-cc-price="130">130</button></div>
 </div>
-<div class="cc-table business-exchange" aria-label="两年后三种经营情景的持有回报计算链（期间累计分红 2 美元）：顺利情景年 EPS 6 美元乘以 25 倍得期末股价 150 美元，加分红共 152 美元；中性情景 5 美元乘以 20 倍得 100 美元，加分红共 102 美元；不利情景盈利下修伴随估值压缩，按 3 美元乘以 12 倍（戴维斯双杀）得 36 美元，加分红共 38 美元。当前股价 100 美元时，三者回报分别为 +52.0%、+2.0%、−62.0%，上行比下行约 0.84 比 1；当前股价 80 美元时上行 +90.0%、下行 −52.5%（约 1.71 比 1）；130 美元时上行约 +16.9%、下行约 −70.8%。">
+<div class="cc-table business-exchange" aria-label="两年后三种经营情景的持有回报计算链（期间累计分红 2 美元）：顺利情景年 EPS 6 美元乘以 25 倍得期末股价 150 美元，加分红共 152 美元；中性情景 5 美元乘以 20 倍得 100 美元，加分红共 102 美元；不利情景盈利下修伴随估值压缩，按 3 美元乘以 12 倍得 36 美元，加分红共 38 美元。当前股价 100 美元时，三者回报分别为 +52.0%、+2.0%、−62.0%，上行比下行约 0.84 比 1；当前股价 80 美元时上行 +90.0%、下行 −52.5%（约 1.71 比 1）；130 美元时上行约 +16.9%、下行约 −70.8%。">
 <div class="cc-head" aria-hidden="true"><span>两年后的经营情景</span><span>年每股收益 × 市盈率</span><span>期末股价</span><span>＋分红</span><span>＝每股所得</span><span>相对当前股价</span></div>
 <div class="cc-lane" data-cc-outcome="152" data-cc-role="up"><div class="cc-name"><strong>顺利</strong><small>需求增加，利润增长</small></div><div class="cc-step cc-eps">6 <em>美元</em> × 25 <em>倍</em></div><div class="cc-step cc-price">150</div><div class="cc-step cc-div cc-step-cash">＋2</div><div class="cc-step cc-total cc-step-total">152</div><div class="cc-return" data-cc-return><div class="cc-bar cc-up" style="width:43.3%"></div><span class="cc-value cc-up" style="left:calc(50% + 21.7% + 6px)">+52.0%</span></div></div>
 <div class="cc-lane" data-cc-outcome="102"><div class="cc-name"><strong>中性</strong><small>业务大致维持</small></div><div class="cc-step cc-eps">5 <em>美元</em> × 20 <em>倍</em></div><div class="cc-step cc-price">100</div><div class="cc-step cc-div cc-step-cash">＋2</div><div class="cc-step cc-total cc-step-total">102</div><div class="cc-return" data-cc-return><div class="cc-bar cc-up" style="width:1.7%"></div><span class="cc-value cc-up" style="left:calc(50% + 0.8% + 6px)">+2.0%</span></div></div>
 <div class="cc-lane" data-cc-outcome="38" data-cc-role="down"><div class="cc-name"><strong>不利</strong><small>盈利下修兼估值压缩</small></div><div class="cc-step cc-eps">3 <em>美元</em> × 12 <em>倍</em></div><div class="cc-step cc-price">36</div><div class="cc-step cc-div cc-step-cash">＋2</div><div class="cc-step cc-total cc-step-total">38</div><div class="cc-return" data-cc-return><div class="cc-bar cc-down" style="width:51.7%"></div><span class="cc-value cc-down" style="right:calc(50% + 25.8% + 6px)">−62.0%</span></div></div>
 </div>
 <div class="cc-foot"><span>每股所得 ÷ 当前股价 − 1，即从今天起的情景回报；金额单位为美元／股。</span><span>上行∶下行 = <strong data-cc-ratio>0.84∶1</strong></span></div>
-<figcaption>教学设定（未指定概率）：不利情景按盈利下滑叠加估值压缩（戴维斯双杀）折算，防止按静态 20 倍低估下行幅度；未盈利或高投入成长股不能直接套用两年 GAAP 市盈率，需改按稳态利润率与远期现金流折现锚定（见卷五）。</figcaption>
+<figcaption>教学设定（未指定概率）：不利情景按盈利下滑叠加估值压缩折算，防止按静态 20 倍低估下行幅度；未盈利或高投入成长股不能直接套用两年 GAAP 市盈率，需改按稳态利润率与远期现金流折现锚定（见卷五）。</figcaption>
 </figure>
 
 把滑块在 80、100、130 美元之间来回拖动可以看到，哪怕公司经营分毫未变，价格涨太高时减仓同样顺理成章。反过来，如果中性情景的年每股收益本身从 5 美元下修到 4 美元（仍按 20 倍计，期末股价降到 80 美元），即便眼前股价同步跌到 80 美元，中性两年回报也只剩分红带来的 2.5%——过去跌掉的那一截，不会自动变成从今天算起的上行空间。
@@ -181,35 +161,22 @@
 
 <figure class="flow-figure" id="nb-a03-hold-checklist">
 <div class="ff-head"><p class="ff-title">面对浮亏时的四步持有检查</p><span class="ff-sub">按顺序回答，不靠“等回本”拍板</span></div>
-<div class="business-exchange">
-<svg viewBox="0 0 720 140" role="img" aria-label="面对浮亏的四步检查：01 忘掉买入成本，以现价为起点；02 相对行业排雷，辨别板块同跌还是独自跑输；03 重算现价 Risk-Reward，前提变了就调整；04 守住现金期限与杠杆安全线。" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
-  <defs><marker id="a03-ck-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="12" y="22" width="154" height="96" rx="9" fill="#ffffff" stroke="#c8d6ce" stroke-width="1.3"/>
-  <text x="89" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">01 忘掉成本</text>
-  <text x="89" y="80" text-anchor="middle" font-size="12" fill="#3c4c44">历史价只记账</text>
-  <text x="89" y="102" text-anchor="middle" font-size="12" fill="#5e6d65">现价才是起点</text>
-  <line x1="166" y1="70" x2="188" y2="70" stroke="#23695a" stroke-width="1.8" marker-end="url(#a03-ck-s)"/>
-  <rect x="194" y="22" width="154" height="96" rx="9" fill="#ffffff" stroke="#c8d6ce" stroke-width="1.3"/>
-  <text x="271" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">02 对照行业</text>
-  <text x="271" y="80" text-anchor="middle" font-size="12" fill="#3c4c44">板块同跌查行业大势</text>
-  <text x="271" y="102" text-anchor="middle" font-size="12" fill="#5e6d65">独自跑输立刻查</text>
-  <line x1="348" y1="70" x2="370" y2="70" stroke="#23695a" stroke-width="1.8" marker-end="url(#a03-ck-s)"/>
-  <rect x="376" y="22" width="154" height="96" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="453" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">03 重算赔率</text>
-  <text x="453" y="80" text-anchor="middle" font-size="12" fill="#22392f">核对财报与预期</text>
-  <text x="453" y="102" text-anchor="middle" font-size="12" fill="#5e6d65">前提变了就调整</text>
-  <line x1="530" y1="70" x2="552" y2="70" stroke="#23695a" stroke-width="1.8" marker-end="url(#a03-ck-s)"/>
-  <rect x="558" y="22" width="150" height="96" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="633" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">04 守住现金</text>
-  <text x="633" y="80" text-anchor="middle" font-size="12" fill="#3c4c44">避开用款与追保</text>
-  <text x="633" y="102" text-anchor="middle" font-size="12" fill="#5e6d65">撑到预期兑现</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-flow-4">
+  <div class="nb-step"><p class="nb-step-title">01 忘掉成本</p><p class="nb-step-text">历史价只记账 · 现价才是起点</p></div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step"><p class="nb-step-title">02 对照行业</p><p class="nb-step-text">板块同跌查大势 · 独自跑输立刻查</p></div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-core"><p class="nb-step-title">03 重算赔率</p><p class="nb-step-text">核对财报与预期 · 前提变了就调整</p></div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-warn"><p class="nb-step-title">04 守住现金</p><p class="nb-step-text">避开用款与追保 · 撑到预期兑现</p></div>
+</div>
 </div>
 </figure>
 
 以上讨论针对的是单笔持仓；当手里同时握有几只股票和基金时，它们常常会同涨同跌，现金也得在多项持仓之间统筹安排。下一篇[《投资组合：分散、多资产与风险制衡》](/zh/notebook/portfolio-diversification-hedging/#nb-p01-sizing)会把这些持仓合在一起来看；若需要进一步了解保证金与衍生工具实务，可接读按需专题[《保证金、对冲与期间现金》](/zh/notebook/settlement-margin-cash/)。
 
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261126">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p6">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 <link rel="stylesheet" href="/notebook/holding.css?v=20261126">
 <script src="/notebook/holding.js" defer></script>

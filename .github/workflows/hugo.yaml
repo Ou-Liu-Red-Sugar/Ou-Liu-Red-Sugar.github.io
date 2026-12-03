@@ -33,7 +33,7 @@ jobs:
       - name: Compile notebook content and Agent exports
         run: python3 tools/build_notebook.py
       - name: Check interactive calculations
-        run: node --test tools/notebook-math.test.mjs tools/notebook-number-format.test.cjs
+        run: node --test tools/notebook-math.test.mjs tools/notebook-number-format.test.cjs tools/notebook-labs-regression.test.mjs
       - name: Check Markdown export preservation
         run: python3 -m unittest discover -s tools -p test_llms_export.py
       - name: Build with Hugo

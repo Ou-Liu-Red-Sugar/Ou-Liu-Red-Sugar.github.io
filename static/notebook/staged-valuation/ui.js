@@ -30,6 +30,20 @@
     var presetWrap = root.querySelector(".lab-presets");
     if (presetWrap) presetWrap.hidden = false;
     var presetBtns = root.querySelectorAll("[data-f03-preset]");
+    var evLbl = root.querySelector("[data-f03-ev-lbl]");
+    var evOutEl = root.querySelector('[data-f03-out="ev"]');
+    var multOutEl = root.querySelector('[data-f03-out="mult"]');
+    var stackEl = root.querySelector(".lab-stack");
+    var legendEl = root.querySelector(".lab-stack-legend");
+    var defaultLegendHtml = legendEl ? legendEl.innerHTML : "";
+
+    function fmtVal(v) {
+      return (v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(1);
+    }
+
+    function fmtSigned(v) {
+      return (v < 0 ? "\u2212" : "+") + Math.abs(v).toFixed(1);
+    }
 
     function setOut(k, v) {
       var el = root.querySelector('[data-f03-out="' + k + '"]');
@@ -74,57 +88,95 @@
       }
       var bSs = G_SS / ROIIC_SS;
       var fcfTerm1 = nopat * (1 + G_SS / 100) * (1 - bSs);
-      var tv = fcfTerm1 / Math.max(0.025, kuSs - G_SS / 100);
-      var pvTv = tv / Math.pow(1 + ku, tc);
+      var denom = kuSs - G_SS / 100;
+      var nonConv = denom <= 0;
+      var dfTc = Math.pow(1 + ku, tc);
+      var tv = nonConv ? NaN : fcfTerm1 / denom;
+      var pvTv = nonConv ? NaN : tv / dfTc;
 
-      var ev = Math.max(1, pvTotalExp + pvTv);
-      var evMult = ev / (nopat0 * (1 + g / 100));
+      // Raw signed path present value (never clamped to fake positive EV)
+      var ev = nonConv ? NaN : pvTotalExp + pvTv;
 
       // True economic 3-layer decomposition (McKinsey/Mauboussin):
       // Layer 1 = zero-growth franchise base (NOPAT_0 perpetuity);
-      // Layer 2 = NPV of reinvestment during competitive-advantage window T_c (assuming steady-state no-excess-return terminal value);
-      // Layer 3 = incremental terminal value from steady-state ROIIC_SS > ku_ss after T_c.
-      var dfTc = Math.pow(1 + ku, tc);
+      // Layer 2 = NPV of reinvestment during competitive-advantage window T_c;
+      // Layer 3 = incremental terminal value from steady-state ROIIC_SS vs ku_ss after T_c.
       var vBase = pvBaseExp + (nopat0 / kuSs) / dfTc;
       var vNoExcessTerm = pvTotalExp + (nopat / kuSs) / dfTc;
       var vMoat = vNoExcessTerm - vBase;
-      var vTermExcess = ev - vNoExcessTerm;
-      var tvDurationPct = (pvTv / ev) * 100;
-
-      var l1Pct, l2Pct, l3Pct;
-      if (vMoat >= 0) {
-        l1Pct = Math.max(0, Math.min(100, (vBase / ev) * 100));
-        l3Pct = Math.max(0, Math.min(100 - l1Pct, (Math.max(0, vTermExcess) / ev) * 100));
-        l2Pct = Math.max(0, 100 - l1Pct - l3Pct);
-      } else {
-        // Growth destroys value (ROIIC < k_u): show base + steady excess cleanly without negative CSS width
-        l2Pct = 0;
-        l3Pct = Math.max(0, Math.min(40, (Math.max(0, vTermExcess) / ev) * 100));
-        l1Pct = 100 - l3Pct;
-      }
+      var vTermExcess = nonConv ? NaN : ev - vNoExcessTerm;
 
       setOut("ku", (ku * 100).toFixed(2) + "%");
-      setOut("reinv", (b * 100).toFixed(0) + "%" + (b > 1 ? "（负 FCF）" : ""));
-      setOut("mult", evMult.toFixed(1) + "×");
-      setOut("ev", ev.toFixed(1) + " 元");
-      setOut("tv-share", tvDurationPct.toFixed(0) + "%");
-
-      var s1 = root.querySelector('[data-f03-seg="l1"]');
-      var s2 = root.querySelector('[data-f03-seg="l2"]');
-      var s3 = root.querySelector('[data-f03-seg="l3"]');
-      if (s1) { s1.style.width = l1Pct.toFixed(1) + "%"; s1.textContent = l1Pct > 18 ? "存量底座 " + l1Pct.toFixed(0) + "%" : ""; }
-      if (s2) { s2.style.width = l2Pct.toFixed(1) + "%"; s2.textContent = l2Pct > 18 ? "优势再投 " + l2Pct.toFixed(0) + "%" : ""; }
-      if (s3) { s3.style.width = l3Pct.toFixed(1) + "%"; s3.textContent = l3Pct > 15 ? "稳态超额 " + l3Pct.toFixed(0) + "%" : l3Pct > 9 ? "稳态超额" : ""; }
+      setOut("reinv", (b * 100).toFixed(0) + "%" + (b > 1 ? " 负 FCF" : ""));
 
       var spread = roiic - ku * 100;
       var noteEl = root.querySelector("[data-f03-note]");
-      if (noteEl) {
-        if (vMoat < -0.5 || spread <= 0.5) {
-          noteEl.textContent = "增量 ROIIC（" + roiic + "%）几乎不高于无杠杆资本成本 " + (ku * 100).toFixed(1) + "%：增长吞噬资本（再投资率 " + (b * 100).toFixed(0) + "%），优势期再投资净现值为 " + vMoat.toFixed(1) + " 元，合理 EV/NOPAT 压低至 " + evMult.toFixed(1) + "×。";
-        } else if (b > 1.0) {
-          noteEl.textContent = "早期高成长负 FCF 阶段（再投资率 " + (b * 100).toFixed(0) + "%）：显式期自由现金流为负，但因增量 ROIIC（" + roiic + "%）大幅跑赢资本成本 " + (ku * 100).toFixed(1) + "%，优势期再投资创造 " + l2Pct.toFixed(0) + "% 企业价值（隐含 " + evMult.toFixed(1) + "×）；此时当期 P/E 失灵，且长久期（T_c 后占比 " + tvDurationPct.toFixed(0) + "%）对利率高度敏感。";
+
+      if (nonConv || ev <= 0) {
+        if (evLbl) evLbl.textContent = "既定路径净现值";
+        setOut("ev", nonConv ? "不收敛" : fmtVal(ev) + " 元");
+        if (evOutEl) evOutEl.className = "is-neg";
+        setOut("mult", "—");
+        if (multOutEl) multOutEl.className = "is-neg";
+        setOut("tv-share", "—");
+        if (stackEl) stackEl.hidden = true;
+        if (legendEl) {
+          legendEl.textContent = nonConv
+            ? "稳态折现率不高于永续增速，终值不收敛。"
+            : "底座 " + fmtVal(vBase) + " · 再投 " + fmtSigned(vMoat) + " · 稳态 " + fmtSigned(vTermExcess) + " ＝ " + fmtVal(ev) + " 元";
+        }
+        if (noteEl) {
+          noteEl.textContent = nonConv
+            ? "稳态折现率 k_u,ss（" + (kuSs * 100).toFixed(2) + "%）不高于永续增速（" + G_SS + "%），永续终值不收敛。"
+            : "增量 ROIIC（" + roiic + "%）低于 k_u（" + (ku * 100).toFixed(1) + "%）且高再投资率（" + (b * 100).toFixed(0) + "%）持续吞噬现金流，既定路径净现值为 " + fmtVal(ev) + " 元，正向市场倍数与构成占比不适用。";
+        }
+      } else {
+        var evMult = ev / (nopat0 * (1 + g / 100));
+        var tvDurationPct = (pvTv / ev) * 100;
+        if (evLbl) evLbl.textContent = "基期 10 元 EV";
+        setOut("ev", ev.toFixed(1) + " 元");
+        if (evOutEl) evOutEl.className = "";
+        setOut("mult", evMult.toFixed(1) + "×");
+        if (multOutEl) multOutEl.className = vMoat < 0 ? "is-warn" : "is-pos";
+        setOut("tv-share", tvDurationPct.toFixed(0) + "%");
+
+        var hasNegLayer = vMoat < 0 || vTermExcess < 0;
+        if (hasNegLayer) {
+          if (stackEl) stackEl.hidden = true;
+          if (legendEl) {
+            legendEl.textContent = "底座 " + fmtVal(vBase) + " · 再投 " + fmtSigned(vMoat) + " · 稳态 " + fmtSigned(vTermExcess) + " ＝ " + ev.toFixed(1) + " 元";
+          }
         } else {
-          noteEl.textContent = "增量 ROIIC 跑赢资本成本 +" + spread.toFixed(1) + " pp：优势期再投资实打实贡献 " + l2Pct.toFixed(0) + "% 企业价值（稳态超额永续仅占 " + l3Pct.toFixed(0) + "%），合理 EV/NOPAT 为 " + evMult.toFixed(1) + "×；因 " + tvDurationPct.toFixed(0) + "% 现金流落在 T_c 之后，仍对利率与 λ_u 变动敏感。";
+          var l1Pct = Math.max(0, Math.min(100, (vBase / ev) * 100));
+          var l3Pct = Math.max(0, Math.min(100 - l1Pct, (vTermExcess / ev) * 100));
+          var l2Pct = Math.max(0, 100 - l1Pct - l3Pct);
+          if (stackEl) stackEl.hidden = false;
+          if (legendEl) legendEl.innerHTML = defaultLegendHtml;
+          var s1 = root.querySelector('[data-f03-seg="l1"]');
+          var s2 = root.querySelector('[data-f03-seg="l2"]');
+          var s3 = root.querySelector('[data-f03-seg="l3"]');
+          if (s1) {
+            s1.style.width = l1Pct.toFixed(1) + "%";
+            s1.textContent = l1Pct >= 28 ? "存量底座 " + l1Pct.toFixed(0) + "%" : l1Pct >= 18 ? "存量 " + l1Pct.toFixed(0) + "%" : l1Pct >= 10 ? l1Pct.toFixed(0) + "%" : "";
+          }
+          if (s2) {
+            s2.style.width = l2Pct.toFixed(1) + "%";
+            s2.textContent = l2Pct >= 28 ? "优势再投 " + l2Pct.toFixed(0) + "%" : l2Pct >= 18 ? "优势 " + l2Pct.toFixed(0) + "%" : l2Pct >= 10 ? l2Pct.toFixed(0) + "%" : "";
+          }
+          if (s3) {
+            s3.style.width = l3Pct.toFixed(1) + "%";
+            s3.textContent = l3Pct >= 28 ? "稳态超额 " + l3Pct.toFixed(0) + "%" : l3Pct >= 18 ? "超额 " + l3Pct.toFixed(0) + "%" : l3Pct >= 10 ? l3Pct.toFixed(0) + "%" : "";
+          }
+        }
+
+        if (noteEl) {
+          if (vMoat < -0.5 || spread <= 0.5) {
+            noteEl.textContent = "增量 ROIIC（" + roiic + "%）几乎不高于 k_u（" + (ku * 100).toFixed(1) + "%）：再投资率 " + (b * 100).toFixed(0) + "% 吞噬资本，优势再投净现值 " + fmtSigned(vMoat) + " 元，合理 EV/NOPAT 压低至 " + evMult.toFixed(1) + "×。";
+          } else if (b > 1.0) {
+            noteEl.textContent = "高成长负 FCF 期（b = " + (b * 100).toFixed(0) + "%）：ROIIC（" + roiic + "%）跑赢 k_u（" + (ku * 100).toFixed(1) + "%），优势再投占 EV " + ((vMoat / ev) * 100).toFixed(0) + "%（" + evMult.toFixed(1) + "×）；当期 P/E 失灵，终值现值占 EV " + tvDurationPct.toFixed(0) + "%，对利率敏感。";
+          } else {
+            noteEl.textContent = "增量 ROIIC 跑赢 k_u +" + spread.toFixed(1) + " pp：优势再投贡献 " + ((vMoat / ev) * 100).toFixed(0) + "% EV（稳态超额 " + ((vTermExcess / ev) * 100).toFixed(0) + "%），隐含 " + evMult.toFixed(1) + "×；终值现值占 EV " + tvDurationPct.toFixed(0) + "%，对利率与 λ_u 敏感。";
+          }
         }
       }
 

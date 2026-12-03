@@ -94,11 +94,21 @@
       }
 
       if (noteEl) {
-        if (sigmaB > 0.07) {
+        if (sigmaB > 0.07 && Math.abs(wsPct - 25.5) <= 2 && Math.abs(rcS - 50) > 2.5) {
           noteEl.textContent =
             "2022 债波跳升至 " + (sigmaB * 100).toFixed(1) + "% 后，沿用平静期权重会让债券贡献 " +
             fmtSigned(rcB, 1) + " 风险（股票 " + fmtSigned(rcS, 1) + "），组合总波动跃至 " +
             pVol.toFixed(1) + "%——说明波动率体制切换会直接打破静态 50/50 风险平价。";
+        } else if (sigmaB > 0.07 && Math.abs(rcS - 50) <= 2.5) {
+          noteEl.textContent =
+            "2022 债波跳升至 " + (sigmaB * 100).toFixed(1) + "% 下，当前权重（" + wTxt +
+            "）已将股债风险贡献重调回约 " + fmtSigned(rcS, 1) + " / " + fmtSigned(rcB, 1) +
+            "，但底层债波抬升仍使组合总波动维持在 " + pVol.toFixed(1) + "%。";
+        } else if (sigmaB > 0.07) {
+          noteEl.textContent =
+            "2022 债波跳升至 " + (sigmaB * 100).toFixed(1) + "% 下，当前权重（" + wTxt +
+            "）对应股票贡献 " + fmtSigned(rcS, 1) + " 风险、债券贡献 " + fmtSigned(rcB, 1) +
+            " 风险，组合总波动为 " + pVol.toFixed(1) + "%。";
         } else if (rcB < -0.5) {
           noteEl.textContent =
             "\u80a1\u7968\u4ec5\u5360 " + wsPct.toFixed(1).replace(/\.0$/, "") + "% \u8d44\u91d1\uff0c\u5374\u8d21\u732e\u4e86 " +

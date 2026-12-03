@@ -8,7 +8,7 @@
   "translationKey": "zh-facts-judgments-price-firewall"
 }
 
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p1">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 财报季盘后同一份公告发出，股价常在几分钟内跳涨或重挫 10% 以上。面对同一段刚公布的营收、毛利率与资本开支，第一种做法是先盯住盘面涨跌，再用股价反推“市场一定知道了什么”，顺手下调或上调自己的信念；第二种做法先把截至研究日的一切申报与通话记录冻结成事实底稿，再独立对照经营假设与市场报价。[^finra-earnings]
@@ -24,46 +24,44 @@
 3. **显式机制判断**：对业务演化路径、敏感区间与权重的因果推演，同步写明未来触发改主意的经营信号。
 
 <figure class="flow-figure" id="nb-a05-firewall-fig">
-<div class="ff-head"><p class="ff-title">四层隔离与“价格不进权重”防火墙</p><span class="ff-sub">左端非价格事实驱动权重，右端价格与共识仅通过四条受控通道进入</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 220" role="img" aria-label="四层隔离示意图：第一层冻结事实库在研究日截止，第二层业务模型与路径判断仅接收非价格事实，中间红线价格防火墙严格阻断股价、卖方共识与资金流进入路径权重与余量，第四层价格仅经回报计算、共识世界覆盖校验、对手盘分析以及折现率与融资条件四条受控通道接入。" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <marker id="a05-fw-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
-    <marker id="a05-fw-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker>
-    <marker id="a05-fw-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
-  </defs>
-  <rect x="12" y="22" width="160" height="176" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="92" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">1. 冻结事实库</text>
-  <text x="92" y="70" text-anchor="middle" font-size="11.5" fill="#3c4c44">严守研究截止日</text>
-  <text x="92" y="98" text-anchor="middle" font-size="11.5" fill="#5e6d65">· 10-K / 10-Q / 8-K</text>
-  <text x="92" y="120" text-anchor="middle" font-size="11.5" fill="#5e6d65">· 电话会原话与行号</text>
-  <text x="92" y="142" text-anchor="middle" font-size="11.5" fill="#5e6d65">· 上下游与宏观序列</text>
-  <text x="92" y="174" text-anchor="middle" font-size="10.5" font-weight="600" fill="#23695a">公式可复算 · 零后见信息</text>
-  <line x1="172" y1="110" x2="198" y2="110" stroke="#23695a" stroke-width="2" marker-end="url(#a05-fw-g)"/>
-  <rect x="204" y="22" width="172" height="176" rx="9" fill="#ffffff" stroke="#23695a" stroke-width="1.6"/>
-  <text x="290" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">2. 模型与路径权重</text>
-  <text x="290" y="70" text-anchor="middle" font-size="11.5" fill="#3c4c44">1–3 年演化与余量</text>
-  <text x="290" y="98" text-anchor="middle" font-size="11.5" fill="#5e6d65">· 路径权重 ∑w + r = 1</text>
-  <text x="290" y="120" text-anchor="middle" font-size="11.5" fill="#5e6d65">· 敏感判断分布</text>
-  <text x="290" y="142" text-anchor="middle" font-size="11.5" fill="#5e6d65">· 事前改主意信号</text>
-  <text x="290" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#23695a">仅凭非价格证据</text>
-  <line x1="404" y1="14" x2="404" y2="206" stroke="#b5483a" stroke-width="2.2" stroke-dasharray="6 4"/>
-  <rect x="378" y="92" width="52" height="24" rx="5" fill="#faeae7" stroke="#b5483a" stroke-width="1.2"/>
-  <text x="404" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#b5483a">防火墙</text>
-  <path d="M498 54 C476 54 476 104 462 104" fill="none" stroke="#b5483a" stroke-width="1.6" stroke-dasharray="3 3"/>
-  <line x1="464" y1="104" x2="434" y2="104" stroke="#b5483a" stroke-width="2" marker-end="url(#a05-fw-r)"/>
-  <text x="438" y="84" text-anchor="start" font-size="10.5" font-weight="700" fill="#b5483a">不进路径权重</text>
-  <rect x="498" y="18" width="208" height="52" rx="8" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="602" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">3. 现价、共识与资金流</text>
-  <text x="602" y="58" text-anchor="middle" font-size="10.5" fill="#5e6d65">收盘价 · 共识 · 利差 · 资金流</text>
-  <line x1="602" y1="70" x2="602" y2="96" stroke="#a8743f" stroke-width="2" marker-end="url(#a05-fw-a)"/>
-  <rect x="498" y="102" width="208" height="100" rx="9" fill="#fbfbf6" stroke="#a8743f" stroke-width="1.4"/>
-  <text x="602" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">4. 四条合法受控通道</text>
-  <text x="512" y="145" font-size="11" fill="#3c4c44">① 条件回报计算与替代收益对照</text>
-  <text x="512" y="163" font-size="11" fill="#3c4c44">② 共识经营世界覆盖完整性检验</text>
-  <text x="512" y="181" font-size="11" fill="#3c4c44">③ 对手盘价差拆解（只查不改权重）</text>
-  <text x="512" y="197" font-size="11" fill="#3c4c44">④ 折现率与投机／庞氏融资条件</text>
-</svg>
+<div class="ff-head"><p class="ff-title">四层隔离与“价格不进权重”防火墙</p><span class="ff-sub">非价格事实驱动权重；价格与共识仅通过四条受控通道进入</span></div>
+<div class="nb-fig-stage">
+<div class="nb-branches">
+  <div class="nb-flow-2">
+    <div class="nb-step is-core">
+      <p class="nb-step-title">1. 冻结事实库（严守研究截止日）</p>
+      <ul class="nb-step-list">
+        <li>10-K / 10-Q / 8-K 与电话会原话行号</li>
+        <li>上下游与宏观序列 · 公式可复算、零后见信息</li>
+      </ul>
+    </div>
+    <span class="nb-arrow" aria-hidden="true"></span>
+    <div class="nb-step is-core">
+      <p class="nb-step-title">2. 模型与路径权重（1–3 年演化与余量）</p>
+      <ul class="nb-step-list">
+        <li>路径权重 ∑w + r = 1 · 敏感判断分布</li>
+        <li class="is-em">事前改主意信号 · 仅凭非价格证据</li>
+      </ul>
+    </div>
+  </div>
+  <div class="nb-firewall"><span>防火墙：现价、卖方共识与资金流不进路径权重</span></div>
+  <div class="nb-flow-2">
+    <div class="nb-step is-warn">
+      <p class="nb-step-title">3. 现价、共识与资金流</p>
+      <p class="nb-step-text">收盘价 · 卖方共识 · 债市利差 · 资金流</p>
+    </div>
+    <span class="nb-arrow is-warn" aria-hidden="true"></span>
+    <div class="nb-step is-warn">
+      <p class="nb-step-title">4. 四条合法受控通道</p>
+      <ul class="nb-step-list">
+        <li>① 条件回报计算与替代收益对照</li>
+        <li>② 共识经营世界覆盖完整性检验</li>
+        <li>③ 对手盘价差拆解（只查不改权重）</li>
+        <li>④ 折现率与投机／庞氏融资条件</li>
+      </ul>
+    </div>
+  </div>
+</div>
 </div>
 <figcaption>价格类来源绝不参与路径权重分配，也不直接修改经营假设；四条受控通道让市场定价只服务于读懂押注、计算回报与检验盲区。</figcaption>
 </figure>
@@ -84,25 +82,27 @@
 
 <figure class="flow-figure" id="nb-a05-reflexivity-fig">
 <div class="ff-head"><p class="ff-title">反身性例外边界：股价波动与债务融资窗口的隔离门</p><span class="ff-sub">情绪摆动不改权重，唯有投机／庞氏主体的实际筹资条件进入路径内物理约束</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 175" role="img" aria-label="反身性边界对照图：左侧对充裕现金与自筹资金公司，股价下跌只进入回报分母与对手盘分析，不随跌势调高衰退权重；右侧对扣 CapEx 为投机或庞氏的公司，利差飙升或股价腰斩通过第四条通道改写新债票息与增发稀释股数并收紧扩产上限，而窗口开合概率权重仍由到期表、授信契约与预付款决定。" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <marker id="a05-rx-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
-    <marker id="a05-rx-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
-  </defs>
-  <rect x="16" y="20" width="330" height="136" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="181" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">常规情形：内生自筹公司股价波动</text>
-  <text x="34" y="74" font-size="11.5" fill="#3c4c44">• 触发：二级市场情绪抛售或风格轮动下跌</text>
-  <text x="34" y="96" font-size="11.5" fill="#3c4c44">• 通道：仅进回报分母（①）与对手盘归因（③）</text>
-  <text x="34" y="122" font-size="11.5" font-weight="700" fill="#b5483a">✕ 切忌顺势调高衰退路径权重</text>
-  <text x="34" y="142" font-size="10.5" fill="#5e6d65">权重仍锁死于订单、产能与资产负债表</text>
-  <rect x="374" y="20" width="330" height="136" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="539" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">反身性例外：投机／庞氏融资约束</text>
-  <text x="392" y="74" font-size="11.5" fill="#3c4c44">• 触发：债息跳升或股价比价腰斩收窄筹资窗口</text>
-  <text x="392" y="96" font-size="11.5" fill="#3c4c44">• 通道：经通道④改写新债利率与增发稀释股数</text>
-  <text x="392" y="122" font-size="11.5" font-weight="700" fill="#23695a">✓ 窗口开合权重仍依契约与到期表分配</text>
-  <text x="392" y="142" font-size="10.5" fill="#5e6d65">改变路径内物理 CapEx 上限与增发股数</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-cols">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">常规情形：内生自筹公司股价波动</p>
+    <ul class="nb-step-list">
+      <li>触发：二级市场情绪抛售或风格轮动下跌</li>
+      <li>通道：仅进回报分母（①）与对手盘归因（③）</li>
+      <li style="font-weight:700;color:#b5483a">✕ 切忌顺势调高衰退路径权重</li>
+    </ul>
+    <p class="nb-step-foot">权重仍锁死于订单、产能与资产负债表</p>
+  </div>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">反身性例外：投机／庞氏融资约束</p>
+    <ul class="nb-step-list">
+      <li>触发：债息跳升或股价比价腰斩收窄筹资窗口</li>
+      <li>通道：经通道④改写新债利率与增发稀释股数</li>
+      <li class="is-em">✓ 窗口开合权重仍依契约与到期表分配</li>
+    </ul>
+    <p class="nb-step-foot">改变路径内物理 CapEx 上限与增发股数</p>
+  </div>
+</div>
 </div>
 <figcaption>区分普通情绪波动与再融资约束，才能既看清股债成本对扩产企业的真实制约，又不让股价涨跌篡改基本面权重。</figcaption>
 </figure>
@@ -118,57 +118,51 @@
 更贴合经营现实的做法，是从[《业务路径、关键驱动与余量》](/zh/notebook/business-paths-drivers-remainder/)出发，顺着具体业务瓶颈推演未来 1–3 年的几条演化路径，同时单列一项显式**余量** \(r\)，满足 \(\sum w_i + r = 1\)。路径权重度量当前冻结证据对不同经营世界线的支持分配，余量则坦率标明“哪些世界尚未被任何路径完整刻画”，不拿虚构的全知比例自欺欺人。
 
 <figure class="flow-figure" id="nb-a05-verify-fig" data-ff-views>
-<div class="ff-head"><p class="ff-title">拒绝事后拟合股价回测，按事后基本面价值验证研究质量</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="nobacktest" aria-pressed="true">为何拒绝事后拟合回测</button><button type="button" data-ff-view-choice="expost" aria-pressed="false">事后基本面验证闭环</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="nobacktest">
-<svg viewBox="0 0 720 185" role="img" aria-label="拒绝事后调参股价回测原因图：左侧历史 K 线与旧财报叠加事后已经发生的宏观答案，导致未来信息泄漏、单一货币环境过拟合，以及把一次偶然猜对当成可复制规则；仅严格按公开提交日截断的历史基本面盲测与前向冻结具备检验价值。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="a05-nb-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
-  <rect x="18" y="32" width="186" height="120" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="111" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">历史截面回测</text>
-  <text x="111" y="88" text-anchor="middle" font-size="11.5" fill="#5e6d65">站在已知结局的历史时点</text>
-  <text x="111" y="108" text-anchor="middle" font-size="11.5" fill="#5e6d65">挑选解释得通的指标权重</text>
-  <text x="111" y="132" text-anchor="middle" font-size="11" font-weight="600" fill="#b5483a">大脑无法真正抹掉事后记忆</text>
-  <line x1="204" y1="92" x2="244" y2="92" stroke="#b5483a" stroke-width="2" marker-end="url(#a05-nb-r)"/>
-  <rect x="250" y="18" width="214" height="46" rx="8" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="357" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#b5483a">1. 未来信息泄漏（选股幸存偏差）</text>
-  <rect x="250" y="70" width="214" height="46" rx="8" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="357" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#b5483a">2. 单一利率／景气制度过拟合</text>
-  <rect x="250" y="122" width="214" height="46" rx="8" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="357" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#b5483a">3. 把机械规则误当市场规律</text>
-  <line x1="464" y1="92" x2="504" y2="92" stroke="#b5483a" stroke-width="2" marker-end="url(#a05-nb-r)"/>
-  <rect x="510" y="32" width="192" height="120" rx="9" fill="#b5483a"/>
-  <text x="606" y="68" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fce8e5">虚幻的预测自信</text>
-  <text x="606" y="96" text-anchor="middle" font-size="12" fill="#ffffff">一旦利率或行业体制切换</text>
-  <text x="606" y="118" text-anchor="middle" font-size="12" fill="#ffffff">样本外同步失灵</text>
-  <text x="606" y="138" text-anchor="middle" font-size="11" fill="#f7d6d0">→ 禁事后拟合，只做截断盲测／前向</text>
-</svg>
+<div class="ff-head"><p class="ff-title">拒绝事后拟合股价回测，按事后基本面价值验证研究质量</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="nobacktest" aria-pressed="true">拒绝事后拟合回测</button><button type="button" data-ff-view-choice="expost" aria-pressed="false">事后基本面验证闭环</button></div></div>
+<div class="nb-fig-stage" data-ff-only="nobacktest">
+<div class="nb-fork">
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">历史截面回测</p>
+    <p class="nb-step-text">站在已知结局的历史时点挑选解释得通的指标权重</p>
+    <p class="nb-step-foot" style="color:#b5483a">大脑无法真正抹掉事后记忆</p>
+  </div>
+  <span class="nb-arrow is-risk" aria-hidden="true"></span>
+  <div class="nb-branches">
+    <div class="nb-step is-risk"><p class="nb-step-title" style="margin:0">1. 未来信息泄漏（选股幸存偏差）</p></div>
+    <div class="nb-step is-risk"><p class="nb-step-title" style="margin:0">2. 单一利率／景气制度过拟合</p></div>
+    <div class="nb-step is-risk"><p class="nb-step-title" style="margin:0">3. 把机械规则误当市场规律</p></div>
+  </div>
+  <span class="nb-arrow is-risk" aria-hidden="true"></span>
+  <div class="nb-step is-solid-risk">
+    <p class="nb-step-title">虚幻的预测自信</p>
+    <p class="nb-step-text">一旦利率或行业体制切换，样本外同步失灵</p>
+    <p class="nb-step-foot">禁事后拟合，只做截断盲测／前向</p>
+  </div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="expost" hidden>
-<svg viewBox="0 0 720 185" role="img" aria-label="事后基本面验证闭环图：冻结研究时点的模型与路径区间，等待 1–3 年后实际财报落地，将真实经营数字代回原估值结构核对当时应值多少，切忌拿事后股价涨跌反推研究对错。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="a05-ep-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="16" y="32" width="158" height="120" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="95" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">T₀ 冻结研究输出</text>
-  <text x="95" y="90" text-anchor="middle" font-size="11.5" fill="#3c4c44">路径集合 ＋ 权重</text>
-  <text x="95" y="110" text-anchor="middle" font-size="11.5" fill="#3c4c44">当时价值区间</text>
-  <text x="95" y="132" text-anchor="middle" font-size="11" fill="#5e6d65">改主意信号 ＋ 截止日</text>
-  <line x1="174" y1="92" x2="208" y2="92" stroke="#23695a" stroke-width="2" marker-end="url(#a05-ep-g)"/>
-  <rect x="214" y="32" width="164" height="120" rx="9" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.4"/>
-  <text x="296" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">T₁ 实际经营落地</text>
-  <text x="296" y="90" text-anchor="middle" font-size="11.5" fill="#3c4c44">1–3 年后实际收入、</text>
-  <text x="296" y="110" text-anchor="middle" font-size="11.5" fill="#3c4c44">利润率、CapEx 与稀释</text>
-  <text x="296" y="132" text-anchor="middle" font-size="11" font-weight="600" fill="#8f6033">不拿 T₁ 股价判对错</text>
-  <line x1="378" y1="92" x2="412" y2="92" stroke="#23695a" stroke-width="2" marker-end="url(#a05-ep-g)"/>
-  <rect x="418" y="32" width="144" height="120" rx="9" fill="#ffffff" stroke="#23695a" stroke-width="1.5"/>
-  <text x="490" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">重算“当时值多少”</text>
-  <text x="490" y="90" text-anchor="middle" font-size="11.5" fill="#3c4c44">将实际经营数字</text>
-  <text x="490" y="110" text-anchor="middle" font-size="11.5" fill="#3c4c44">代回原估值结构</text>
-  <text x="490" y="132" text-anchor="middle" font-size="11" fill="#5e6d65">核对价值区间落点</text>
-  <line x1="562" y1="92" x2="592" y2="92" stroke="#23695a" stroke-width="2" marker-end="url(#a05-ep-g)"/>
-  <rect x="598" y="32" width="108" height="120" rx="9" fill="#23695a"/>
-  <text x="652" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#e5efe9">归因复盘</text>
-  <text x="652" y="94" text-anchor="middle" font-size="11.5" fill="#ffffff">没问到／没搜到</text>
-  <text x="652" y="114" text-anchor="middle" font-size="11.5" fill="#ffffff">读了没想到</text>
-  <text x="652" y="134" text-anchor="middle" font-size="11.5" fill="#d7e8df">写回研究日志</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="expost" hidden>
+<div class="nb-flow-4">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">T₀ 冻结研究输出</p>
+    <p class="nb-step-text">路径集合＋权重、当时价值区间、改主意信号与截止日</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step">
+    <p class="nb-step-title">T₁ 实际经营落地</p>
+    <p class="nb-step-text">1–3 年后实际收入、利润率、CapEx 与稀释</p>
+    <p class="nb-step-foot" style="color:#8f6033">不拿 T₁ 股价判对错</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">重算“当时值多少”</p>
+    <p class="nb-step-text">将实际经营数字代回原估值结构，核对价值区间落点</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-solid-core">
+    <p class="nb-step-title">归因复盘</p>
+    <p class="nb-step-text">没问到／没搜到／读了没想到，写回研究日志</p>
+  </div>
+</div>
 </div>
 <figcaption>点击切换视角。市场既对未来 1–3 年经营兑现高频重定价，也会在长久期成长股上把远期格局与利率变动一次性折回当下，路径是当下的推演而非算命；检验只能在真实经营数据落地后用事后基本面价值完成。</figcaption>
 </figure>
@@ -179,39 +173,47 @@
 
 把防火墙规则放到 2026 年三季报后的两家真实公司上，可以直观看到边界如何运转。2026 年 11 月初，Amazon（AMZN）收盘价 250.69 美元，低于非价格经营证据推算的同日加权初稿 292.68 美元（下篇[《业务路径、关键驱动与余量》](/zh/notebook/business-paths-drivers-remainder/)补扣 10% 未知余量后的审定基准为 277.82 美元，依然高于同日现价）；同期 Caterpillar（CAT）收盘价 623.94 美元，显著高于其同日加权价值 340.20 美元。[^amzn-10q-26q3]<sup>，</sup>[^cat-10q-26q3]
 
-<figure class="flow-figure" id="nb-a05-empirical-fig" data-ff-views>
-<div class="ff-head"><p class="ff-title">2026 Q3 财报后的防火墙隔离实证：AMZN 负价差 vs. CAT 正价差</p><div class="ff-switch" role="group" aria-label="切换公司样本" hidden><button type="button" data-ff-view-choice="amzn" aria-pressed="true">AMZN · 负价差 −41.99 美元</button><button type="button" data-ff-view-choice="cat" aria-pressed="false">CAT · 正价差 +283.74 美元</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="amzn">
-<svg viewBox="0 0 720 185" role="img" aria-label="AMZN 防火墙隔离实证：2026 年 11 月初现价 250.69 美元低于同日加权初稿 292.68 美元（补扣 10% 余量后审定基准 277.82 美元），按初稿计价差 −41.99 美元。左侧路径权重仅锚定 1,142.3 亿美元现金及有价证券、5 年期服务器折旧缩短、1,649.2 亿美元未起租租约及 1,596.4 亿美元设备采购义务；右侧 250.69 美元现价进入通道三对手盘分析，票据公允价值约为面值 89.5% 对应的 5.5%–6.5% 收益率进入通道四折现率与融资条件。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="16" y="20" width="330" height="145" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="181" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">留在路径权重内（非价格 10-K/10-Q 事实）</text>
-  <text x="34" y="74" font-size="11.5" fill="#3c4c44">• 现金及有价证券：1,142.3 亿美元</text>
-  <text x="34" y="96" font-size="11.5" fill="#3c4c44">• 服务器与网络设备折旧年限缩短至 5 年</text>
-  <text x="34" y="118" font-size="11.5" fill="#3c4c44">• 未起租租约 1,649.2 亿 ＋ 设备采购 1,596.4 亿</text>
-  <text x="34" y="146" font-size="11" font-weight="700" fill="#23695a">→ 加权初稿 $292.68（补扣余量后 $277.82）</text>
-  <rect x="374" y="20" width="330" height="145" rx="9" fill="#fcf8f3" stroke="#a8743f" stroke-width="1.4"/>
-  <text x="539" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">挡在权重外（仅走受控通道）</text>
-  <text x="392" y="74" font-size="11.5" fill="#3c4c44">• 收盘价 $250.69（较期望折价 −$41.99）</text>
-  <text x="392" y="96" font-size="11.5" fill="#8f6033">  → 触发通道③对手盘归因，不向下迎合调权</text>
-  <text x="392" y="120" font-size="11.5" fill="#3c4c44">• 票据公允价值约面值 89.5%（5.5%–6.5% 利率）</text>
-  <text x="392" y="146" font-size="11" font-weight="700" fill="#8f6033">  → 仅经通道④进入折现率与融资条款</text>
-</svg>
+<figure class="flow-figure tex2jax_ignore" id="nb-a05-empirical-fig" data-ff-views>
+<div class="ff-head"><p class="ff-title">2026 Q3 财报后的防火墙隔离实证：AMZN 负价差 vs. CAT 正价差</p><div class="ff-switch" role="group" aria-label="切换公司样本" hidden><button type="button" data-ff-view-choice="amzn" aria-pressed="true">AMZN（−41.99 美元）</button><button type="button" data-ff-view-choice="cat" aria-pressed="false">CAT（+283.74 美元）</button></div></div>
+<div class="nb-fig-stage" data-ff-only="amzn">
+<div class="nb-cols">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">留在路径权重内（非价格 10-K/10-Q 事实）</p>
+    <ul class="nb-step-list">
+      <li>现金及有价证券：1,142.3 亿美元</li>
+      <li>部分服务器与网络设备折旧缩至 5 年</li>
+      <li>未起租租约 1,649.2 亿＋设备采购 1,596.4 亿</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#145343;font-weight:700">→ 加权初稿 $292.68（补扣余量后 $277.82）</p>
+  </div>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">挡在权重外（仅走受控通道）</p>
+    <ul class="nb-step-list">
+      <li>收盘价 $250.69（较期望折价 −$41.99）→ 触发通道③对手盘归因，不向下迎合调权</li>
+      <li>票据公允价值约面值 89.5%（5.5%–6.5% 利率）→ 仅经通道④进入折现率与融资条款</li>
+    </ul>
+  </div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="cat" hidden>
-<svg viewBox="0 0 720 185" role="img" aria-label="CAT 防火墙隔离实证：2026 年 11 月初现价 623.94 美元大幅高于同日加权期望 340.20 美元，价差 +283.74 美元。左侧非价格证据保留 87.06 亿美元合同负债与历史周期波动；右侧 AI 电力主题资金流、约 773 美元/股无上限 ASR 回购均价与 同期限美债收益率 + 47 bp 长债利差切忌上调长周期权重，仅分别进通道三对手盘与通道四折现率校核。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="16" y="20" width="330" height="145" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="181" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">留在路径权重内（非价格 10-K/10-Q 事实）</text>
-  <text x="34" y="74" font-size="11.5" fill="#3c4c44">• 合同负债／客户预付款：87.06 亿美元</text>
-  <text x="34" y="96" font-size="11.5" fill="#3c4c44">• 电力积压与工程机械历史周期波动</text>
-  <text x="34" y="118" font-size="11.5" fill="#3c4c44">• 高管薪酬考核未设回购价格上限（DEF 14A）</text>
-  <text x="34" y="146" font-size="11" font-weight="700" fill="#23695a">→ 得出同日加权期望价值 $340.20</text>
-  <rect x="374" y="20" width="330" height="145" rx="9" fill="#fcf8f3" stroke="#a8743f" stroke-width="1.4"/>
-  <text x="539" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">挡在权重外（仅走受控通道）</text>
-  <text x="392" y="74" font-size="11.5" fill="#3c4c44">• 收盘价 $623.94（较期望溢价 +$283.74）</text>
-  <text x="392" y="96" font-size="11.5" fill="#8f6033">  → 主题资金流与 ~$773 ASR 仅进通道③读法</text>
-  <text x="392" y="120" font-size="11.5" fill="#3c4c44">• 二级市场长债利差 同期限美债收益率 + 47 bp</text>
-  <text x="392" y="146" font-size="11" font-weight="700" fill="#8f6033">  → 仅经通道④校核折现率，禁上调长周期权重</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="cat" hidden>
+<div class="nb-cols">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">留在路径权重内（非价格 10-K/10-Q 事实）</p>
+    <ul class="nb-step-list">
+      <li>合同负债／客户预付款：87.06 亿美元</li>
+      <li>电力积压与工程机械历史周期波动</li>
+      <li>高管薪酬考核未设回购价格上限（DEF 14A）</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#145343;font-weight:700">→ 得出同日加权期望价值 $340.20</p>
+  </div>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">挡在权重外（仅走受控通道）</p>
+    <ul class="nb-step-list">
+      <li>收盘价 $623.94（较期望溢价 +$283.74）→ 主题资金流与 ~$773 ASR 仅进通道③读法</li>
+      <li>二级市场长债利差 同期限美债收益率 + 47 bp → 仅经通道④校核折现率，禁上调长周期权重</li>
+    </ul>
+  </div>
+</div>
 </div>
 <figcaption>点击切换两家实证（金额单位：亿美元；每股价值单位：美元）。正负价差都只触发受控通道检查，不反向改写路径权重。</figcaption>
 </figure>

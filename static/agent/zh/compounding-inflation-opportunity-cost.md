@@ -315,25 +315,24 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-a04-compound-discount">
 <div class="ff-head"><p class="ff-title">复利与贴现是同一条时间轴的两个方向</p><span class="ff-sub">示例：连续复利率 \(r = 5\%\)，时长 \(t = 1\) 年</span></div>
-<div class="business-exchange">
-<svg viewBox="0 0 720 144" role="img" aria-label="在连续复利率 5%、时长 1 年的同一时间轴上：今天 95.12 美元向后复利乘以 exp(+0.05) 得到一年后的 100.00 美元；反过来，一年后的 100.00 美元向前贴现乘以 exp(-0.05) 折回今天的现值约 95.12 美元。" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
-  <defs>
-    <marker id="a04-arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1 1.5 L9 5 L1 8.5 Z" fill="#145343"/></marker>
-    <marker id="a04-arr-w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1 1.5 L9 5 L1 8.5 Z" fill="#a8743f"/></marker>
-  </defs>
-  <rect x="16" y="24" width="176" height="96" rx="9" fill="#f3f7f5" stroke="#8fb3a7" stroke-width="1.3"/>
-  <text x="104" y="50" text-anchor="middle" font-size="12.5" font-weight="650" fill="#145343">今天（现值 t = 0）</text>
-  <text x="104" y="82" text-anchor="middle" font-size="19" font-weight="700" fill="#18241e">95.12 美元</text>
-  <text x="104" y="106" text-anchor="middle" font-size="12" fill="#58605c">V(0)</text>
-  <path d="M 198 52 Q 360 16 520 52" fill="none" stroke="#145343" stroke-width="2" marker-end="url(#a04-arr-g)"/>
-  <text x="360" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="#145343">复利滚存：× exp(+rt) = 1.0513</text>
-  <path d="M 522 92 Q 360 128 200 92" fill="none" stroke="#a8743f" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#a04-arr-w)"/>
-  <text x="360" y="130" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">贴现折回：× exp(−rt) = 0.9512</text>
-  <rect x="528" y="24" width="176" height="96" rx="9" fill="#fbf9f5" stroke="#d5c2a8" stroke-width="1.3"/>
-  <text x="616" y="50" text-anchor="middle" font-size="12.5" font-weight="650" fill="#8f6033">一年后（终值 t = 1）</text>
-  <text x="616" y="82" text-anchor="middle" font-size="19" font-weight="700" fill="#18241e">100.00 美元</text>
-  <text x="616" y="106" text-anchor="middle" font-size="12" fill="#58605c">V(1)</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-ret-pair">
+  <div class="nb-ret-nodes">
+    <div class="nb-step is-core">
+      <p class="nb-step-title">今天（现值 t = 0）</p>
+      <p class="nb-kpi-big" style="color:#18241e">95.12 美元</p>
+      <p class="nb-step-foot">V(0)</p>
+    </div>
+    <span class="nb-arrow-lbl" style="--lbl-c:#145343">复利滚存 × exp(+rt) = 1.0513</span>
+    <div class="nb-step is-warn">
+      <p class="nb-step-title">一年后（终值 t = 1）</p>
+      <p class="nb-kpi-big" style="color:#18241e">100.00 美元</p>
+      <p class="nb-step-foot">V(1)</p>
+    </div>
+  </div>
+  <div class="nb-ret-bracket" style="--wire-c:#a8743f" aria-hidden="true"></div>
+  <span class="nb-ret-tag" style="--wire-c:#8f6033">↩ 贴现折回（t = 1 → t = 0）：× exp(−rt) = 0.9512</span>
+</div>
 </div>
 </figure>
 
@@ -456,7 +455,7 @@ R_{\text{累计}}=\exp\!\left(\sum_t g_t\right)-1.
 
 <link rel="stylesheet" href="/notebook/compounding.css?v=20261126">
 <script src="/notebook/compounding.js?v=20261126" defer></script>
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261126">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p6">
 
 [^buffett-1989]: Warren Buffett，[Berkshire Hathaway 1989 年股东信](https://www.berkshirehathaway.com/letters/1989.html)，Mistakes of the First Twenty-five Years：优秀企业、合理价格与时间的关系。
 [^buffett-2022]: Warren Buffett，[2022 年股东信](https://www.berkshirehathaway.com/letters/2022ltr.pdf)，The Secret Sauce：KO 长期持股与年度现金股息。文中金额为 Berkshire 收到的年度分红，分别对应 1994 年与 2022 年。

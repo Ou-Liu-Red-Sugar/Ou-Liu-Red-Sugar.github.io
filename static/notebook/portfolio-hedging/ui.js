@@ -25,9 +25,10 @@
   let clipIndex = 0;
   function frame(host, title, xDomain, yDomain, xLabel, yLabel, xTicks, yFormat) {
     const width = Math.max(210, Math.floor(host.clientWidth || 600));
-    const height = width < 420 ? 250 : 272;
-    const left = yLabel.includes('净值') ? 76 : 58;
-    const right = 18, top = 16, bottom = 48;
+    const isNav = yLabel.includes('净值');
+    const height = width < 420 ? (isNav ? 190 : 210) : (isNav ? 210 : 245);
+    const left = isNav ? (width < 420 ? 78 : 84) : (width < 420 ? 54 : 60);
+    const right = 16, top = 12, bottom = 46;
     const plotWidth = width - left - right, plotHeight = height - top - bottom;
     const sx = value => left + (value - xDomain[0]) / (xDomain[1] - xDomain[0]) * plotWidth;
     const sy = value => top + plotHeight - (value - yDomain[0]) / (yDomain[1] - yDomain[0]) * plotHeight;
@@ -44,11 +45,11 @@
       const x = sx(value);
       svg.append(svgNode('line', { x1:x, y1:top, x2:x, y2:height-bottom, class:'ph-grid' }));
       const anchor = value === xDomain[0] ? 'start' : value === xDomain[1] ? 'end' : 'middle';
-      svg.append(svgNode('text', { x, y:height-bottom+21, 'text-anchor':anchor }, label));
+      svg.append(svgNode('text', { x, y:height-bottom+18, 'text-anchor':anchor }, label));
     });
     if (xDomain[0] < 0 && xDomain[1] > 0) svg.append(svgNode('line', { x1:sx(0), y1:top, x2:sx(0), y2:height-bottom, class:'ph-zero' }));
     if (yDomain[0] < 0 && yDomain[1] > 0) svg.append(svgNode('line', { x1:left, y1:sy(0), x2:width-right, y2:sy(0), class:'ph-zero' }));
-    svg.append(svgNode('text', { x:left+plotWidth/2, y:height-9, 'text-anchor':'middle', class:'ph-axis-label' }, xLabel));
+    svg.append(svgNode('text', { x:left+plotWidth/2, y:height-7, 'text-anchor':'middle', class:'ph-axis-label' }, xLabel));
     svg.append(svgNode('text', { x:0, y:0, transform:`translate(13 ${top+plotHeight/2}) rotate(-90)`, 'text-anchor':'middle', class:'ph-axis-label' }, yLabel));
     const clipId = `ph-clip-${++clipIndex}`;
     const defs = svgNode('defs'), clip = svgNode('clipPath', { id:clipId });

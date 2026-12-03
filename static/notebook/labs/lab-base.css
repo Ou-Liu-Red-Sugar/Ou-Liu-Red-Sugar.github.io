@@ -1,8 +1,9 @@
 /* Shared single-screen interactive lab styling for Vol 3-6 notebooks.
-   Follows modern-web-guidance: container queries (size-aware-styling),
+   Follows modern-web-guidance: named container queries (form-factor-adaptation, size-aware-styling),
    separated WebKit/Firefox range slider rules (slider), and accessible focus/target sizes (accessibility). */
 .nb-lab {
-  container-type: inline-size;
+  container: nb-lab / inline-size;
+  scroll-margin-top: 7.25rem;
   --lab-track: #cfd8d2;
   --lab-fill: #145343;
   --lab-mid: #4e8777;
@@ -73,7 +74,7 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
-  @container (min-width: 560px) {
+  @container nb-lab (min-width: 560px) {
     .nb-lab .lab-grid {
       grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.22fr);
     }
@@ -213,17 +214,19 @@
   margin-bottom: 10px;
 }
 
-@container (max-width: 440px) {
+@container nb-lab (max-width: 260px) {
   .nb-lab .lab-kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .nb-lab .lab-kpi {
+  min-inline-size: 0;
   padding: 6px 8px;
   border: 1px solid var(--ff-rule, #dfe5dc);
   border-radius: 6px;
   background: #f9fbf9;
+  overflow-wrap: break-word;
 }
 
 .nb-lab .lab-kpi span {
@@ -260,6 +263,30 @@
   white-space: nowrap;
   overflow: hidden;
   transition: width 0.14s ease;
+}
+
+.nb-lab .lab-stack-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: -3px 0 8px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ff-muted, #5e6d65);
+}
+
+.nb-lab .lab-stack-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nb-lab .lab-stack-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex: none;
 }
 
 .nb-lab .lab-bars {
@@ -314,6 +341,144 @@
 .nb-lab .is-pos { color: var(--lab-fill) !important; }
 .nb-lab .is-warn { color: var(--lab-warn) !important; }
 .nb-lab .is-neg { color: var(--lab-danger) !important; }
+
+/* Compact single-screen mobile layout for narrow screens and stacked containers.
+   Outer figure chrome is removed so the lab integrates directly into editorial prose. */
+@media (max-width: 640px) {
+  .flow-figure.nb-lab {
+    margin: 20px 0 24px;
+    padding: 0;
+  }
+
+  .flow-figure.nb-lab figcaption {
+    margin-top: 8px;
+    font-size: 12.5px;
+    line-height: 1.52;
+  }
+}
+
+@container nb-lab (max-width: 559px) {
+  .flow-figure.nb-lab .ff-head {
+    gap: 2px 8px;
+    margin-bottom: 6px;
+  }
+
+  .flow-figure.nb-lab .ff-title {
+    font-size: 13px;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  .flow-figure.nb-lab .ff-sub {
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+
+  .nb-lab .lab-presets {
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .nb-lab .lab-presets button,
+  .nb-lab .lab-toggle-btn {
+    min-block-size: 28px;
+    min-inline-size: 36px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+
+  .nb-lab .lab-grid {
+    gap: 7px;
+  }
+
+  .nb-lab .lab-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px 10px;
+    align-items: end;
+    padding: 7px 9px;
+  }
+
+  .nb-lab .lab-panel > :not(.lab-ctrl) {
+    grid-column: 1 / -1;
+    margin-bottom: 2px;
+  }
+
+  .nb-lab .lab-panel > .lab-ctrl {
+    min-inline-size: 0;
+    margin-bottom: 0;
+    gap: 1px 4px;
+  }
+
+  .nb-lab .lab-panel > .lab-ctrl:last-child:nth-child(odd of .lab-ctrl) {
+    grid-column: 1 / -1;
+  }
+
+  .nb-lab .lab-ctrl label,
+  .nb-lab .lab-ctrl output {
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+
+  .nb-lab .lab-ctrl input[type="range"] {
+    --slider-thumb-size: 1rem;
+    block-size: 1.6rem;
+  }
+
+  .nb-lab .lab-output {
+    padding: 7px 9px;
+  }
+
+  .nb-lab .lab-kpis {
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .nb-lab .lab-kpi {
+    padding: 4px 6px;
+  }
+
+  .nb-lab .lab-kpi span {
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+
+  .nb-lab .lab-kpi strong {
+    margin-top: 1px;
+    font-size: 12.5px;
+    line-height: 1.25;
+  }
+
+  .nb-lab .lab-stack {
+    height: 20px;
+    margin-bottom: 5px;
+  }
+
+  .nb-lab .lab-stack-legend {
+    margin: -1px 0 5px;
+    gap: 2px 8px;
+    font-size: 10.5px;
+  }
+
+  .nb-lab .lab-bars {
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .nb-lab .lab-bar-row {
+    grid-template-columns: 76px minmax(0, 1fr) 56px;
+    gap: 6px;
+    font-size: 11.5px;
+  }
+
+  .nb-lab .lab-note {
+    margin-top: 6px;
+    padding: 5px 8px;
+    font-size: 11.5px;
+    line-height: 1.45;
+  }
+}
 
 @media (pointer: coarse) {
   .nb-lab .lab-presets button,

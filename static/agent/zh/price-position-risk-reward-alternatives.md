@@ -114,8 +114,8 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
-<link rel="stylesheet" href="/notebook/price-position/ui.css?v=20261202a">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p1">
+<link rel="stylesheet" href="/notebook/price-position/ui.css?v=20261203n">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 沿着前四篇把路径、折现率、索取权与净股数全部算平后，手里终于握住了每一条经营世界对应的普通股每股价值。到这一步，股票究竟该不该买依然没有答案——只要买入价格一变，同一门生意在未来两年的条件回报与盈亏不对称性就会彻底反转。
@@ -128,51 +128,43 @@ This is reference material for the learner's current request. Use the supplied e
 
 当现价落在已知路径区间内部时，读法直截了当；真正考验研究纪律的，是**现价彻底落出全部路径上沿或下沿**的极端局面。此时第一反应切忌顺着股价去改路径权重，而应立即触发三步排查清单：先核查算术与附注口径有无硬伤（例如漏算现金或重扣租约），再核查是否漏掉了市场正在交易的一条合法经营路径（呼应共识世界覆盖检验），最后辨认推动价格越界的是不是脱离基本面的结构性资金。
 
-<figure class="flow-figure" id="nb-f05-ruler-fig" data-ff-views>
-<div class="ff-head"><p class="ff-title">现价在路径价值标尺上的位置读法（2026-11-03 截面）</p><div class="ff-switch" role="group" aria-label="切换公司标尺" hidden><button type="button" data-ff-view-choice="amzn" aria-pressed="true">AMZN · 区间偏下（第 35.8 分位）</button><button type="button" data-ff-view-choice="cat" aria-pressed="false">CAT · 落出常规路径上沿</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="amzn">
-<svg viewBox="0 0 720 190" role="img" aria-label="AMZN 价格位置标尺（2026-11-03）：左侧 p10 下沿 154.40 美元，含 10% 下行余量基准 277.82 美元，中位 p50 为 293.30 美元，右侧 p90 上沿 419.97 美元。当日收盘价 250.69 美元落在区间第 35.8 百分位，位于承压路径与含余量基准之间，触发卖方对手盘核查而非向下调权重。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="48" y="76" width="624" height="14" rx="7" fill="#e8eee9"/>
-  <rect x="126" y="76" width="470" height="14" rx="7" fill="#cfe3d8"/>
-  <line x1="126" y1="66" x2="126" y2="100" stroke="#8f6033" stroke-width="2"/>
-  <text x="126" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#8f6033">p10 · $154.40</text>
-  <text x="126" y="118" text-anchor="middle" font-size="10.5" fill="#5e6d65">承压下行底线</text>
-  <line x1="346" y1="66" x2="346" y2="100" stroke="#23695a" stroke-width="2"/>
-  <text x="346" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#23695a">含余量基准 $277.82</text>
-  <text x="346" y="118" text-anchor="middle" font-size="10.5" fill="#5e6d65">p50 $293.30</text>
-  <line x1="596" y1="66" x2="596" y2="100" stroke="#23695a" stroke-width="2"/>
-  <text x="596" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#23695a">p90 · $419.97</text>
-  <text x="596" y="118" text-anchor="middle" font-size="10.5" fill="#5e6d65">积压顺畅上沿</text>
-  <rect x="286" y="68" width="16" height="30" rx="4" fill="#145343" stroke="#ffffff" stroke-width="2"/>
-  <rect x="226" y="18" width="136" height="26" rx="13" fill="#145343"/>
-  <text x="294" y="35" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">现价 $250.69（35.8%）</text>
-  <line x1="294" y1="44" x2="294" y2="68" stroke="#145343" stroke-width="1.6"/>
-  <rect x="48" y="138" width="624" height="36" rx="7" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.2"/>
-  <text x="360" y="160" text-anchor="middle" font-size="11.5" fill="#22392f">读法：现价落入区间偏下位置（折价 −$27.13 相对含余量基准），保留非价格权重不变，优先深挖卖方担忧的折旧与诉讼风险。</text>
-</svg>
+<figure class="flow-figure tex2jax_ignore" id="nb-f05-ruler-fig" data-ff-views>
+<div class="ff-head"><p class="ff-title">现价在路径价值标尺上的位置读法（2026-11-03 截面）</p><div class="ff-switch" role="group" aria-label="切换公司标尺" hidden><button type="button" data-ff-view-choice="amzn" aria-pressed="true">AMZN · 区间偏下</button><button type="button" data-ff-view-choice="cat" aria-pressed="false">CAT · 区间外</button></div></div>
+<div class="nb-fig-stage" data-ff-only="amzn">
+<div class="nb-ruler-box">
+  <div class="nb-ruler-bar">
+    <i class="nb-ruler-zone" style="--start:15.1%;--len:73.8%;--c:#cfe3d8" aria-hidden="true"></i>
+    <i class="nb-wf-mark" style="--x:15.1%;--mark-c:#8f6033" aria-hidden="true"></i>
+    <i class="nb-wf-mark" style="--x:49.4%;--mark-c:#23695a" aria-hidden="true"></i>
+    <i class="nb-wf-mark" style="--x:88.9%;--mark-c:#23695a" aria-hidden="true"></i>
+    <span class="nb-ruler-pin" style="--x:41.9%;--c:#145343"><span class="nb-ruler-tag">现价 $250.69（35.8%）</span></span>
+  </div>
+  <div class="nb-x-ticks" style="margin-block-start:-18px"><span style="--x:15.1%">p10 $154.40</span><span style="--x:49.4%">基准 $277.82</span><span class="is-end" style="--x:94%">p90 $419.97</span></div>
+  <div class="nb-step is-core">
+    <p class="nb-step-text"><strong>区间坐标：</strong>p10 承压底线 $154.40 · 含余量基准 $277.82（p50 $293.30）· p90 顺畅上沿 $419.97。</p>
+    <p class="nb-step-foot" style="color:#22392f">读法：现价落入区间偏下（较含余量基准折价 −$27.13），保留非价格权重不变，优先深挖卖方担忧的折旧与诉讼风险。</p>
+  </div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="cat" hidden>
-<svg viewBox="0 0 720 190" role="img" aria-label="CAT 价格位置标尺（2026-11-03）：左侧正常周期路径与加权中枢 340.20 美元居于区间内部，而当日收盘价 623.94 美元大幅越出常规路径上沿（正价差 +283.74 美元），强制触发口径遗漏核查、发电长周期分歧归因与主题资金流排查，不随市价上调周期权重。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="48" y="76" width="624" height="14" rx="7" fill="#faeae7"/>
-  <rect x="84" y="76" width="292" height="14" rx="7" fill="#cfe3d8"/>
-  <line x1="224" y1="66" x2="224" y2="100" stroke="#23695a" stroke-width="2"/>
-  <text x="224" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#23695a">跨周期加权 $340.20</text>
-  <text x="224" y="118" text-anchor="middle" font-size="10.5" fill="#5e6d65">λ = 1.00 · g = 2.5%</text>
-  <line x1="376" y1="66" x2="376" y2="100" stroke="#8f6033" stroke-width="2" stroke-dasharray="3 2"/>
-  <text x="376" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#8f6033">常规周期上沿边界</text>
-  <text x="376" y="118" text-anchor="middle" font-size="10.5" fill="#5e6d65">未假设永续峰值利润率</text>
-  <rect x="588" y="68" width="16" height="30" rx="4" fill="#b5483a" stroke="#ffffff" stroke-width="2"/>
-  <rect x="512" y="18" width="164" height="26" rx="13" fill="#b5483a"/>
-  <text x="594" y="35" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">现价 $623.94（区间外）</text>
-  <line x1="596" y1="44" x2="596" y2="68" stroke="#b5483a" stroke-width="1.6"/>
-  <rect x="48" y="138" width="624" height="36" rx="7" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.2"/>
-  <text x="360" y="160" text-anchor="middle" font-size="11.5" fill="#b5483a">触发纪律：现价落出全部常规路径（+$283.74）→ 先核查分部附注有无漏算，再单列长期景气与主题资金溢价，绝不迎合调权重。</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="cat" hidden>
+<div class="nb-ruler-box">
+  <div class="nb-ruler-bar" style="background:#faeae7">
+    <i class="nb-ruler-zone" style="--start:4.5%;--len:50.0%;--c:#cfe3d8" aria-hidden="true"></i>
+    <i class="nb-wf-mark" style="--x:27.3%;--mark-c:#23695a" aria-hidden="true"></i>
+    <i class="nb-wf-mark" style="--x:54.5%;--mark-c:#8f6033" aria-hidden="true"></i>
+    <span class="nb-ruler-pin is-edge-r" style="--x:91.8%;--c:#b5483a"><span class="nb-ruler-tag">现价 $623.94（区间外）</span></span>
+  </div>
+  <div class="nb-x-ticks" style="margin-block-start:-18px"><span style="--x:27.3%">加权 $340.20</span><span style="--x:54.5%">常规上沿</span><span class="is-end is-warn" style="--x:96%">+$283.74</span></div>
+  <div class="nb-step is-risk">
+    <p class="nb-step-text"><strong>区间坐标：</strong>跨周期加权 $340.20（λ = 1.00 · g = 2.5%），常规周期上沿未假设永续峰值利润率。</p>
+    <p class="nb-step-foot" style="color:#b5483a">触发纪律：现价落出全部常规路径（+$283.74）→ 先核查分部附注有无漏算，再单列长期景气与主题资金溢价，绝不迎合调权重。</p>
+  </div>
+</div>
 </div>
 <figcaption>点击切换两家实证标尺。Amazon（AMZN）与 Caterpillar（CAT）在同日呈现相反落点，分别指向不同的核查起点与等待纪律。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-f05-text-outofrange">对比 Amazon（AMZN）与 Caterpillar（CAT）在 2026 年三季报后的落点，能直观看出“区间内折价”与“区间外越界”的处理差异<span data-text-detail>（AMZN 现价 250.69 美元落在第 35.8 百分位，距含余量基准 277.82 美元留出折价，核查重心放在确认 5 年服务器折旧与反垄断诉讼是否被低估；CAT 现价 623.94 美元冲出常规周期上沿，先按排查清单回查 10-Q 分部重分类排除漏算，确认无硬伤后再将大幅正价差交由下一篇拆解给长期发电景气假设、较低稳态折现率与电力主题资金流）</span>。[^amzn-10q-26q3]<sup>，</sup>[^cat-10q-26q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-f05-text-outofrange">对比 Amazon（AMZN）与 Caterpillar（CAT）在 2026 年三季报后的落点，能直观看出“区间内折价”与“区间外越界”的处理差异<span data-text-detail>（AMZN 现价 250.69 美元落在第 35.8 百分位，距含余量基准 277.82 美元留出折价，核查重心放在确认部分服务器 5 年折旧与反垄断诉讼是否被低估；CAT 现价 623.94 美元冲出常规周期上沿，先按排查清单回查 10-Q 分部重分类排除漏算，确认无硬伤后再将大幅正价差交由下一篇拆解给长期发电景气假设、较低稳态折现率与电力主题资金流）</span>。[^amzn-10q-26q3]<sup>，</sup>[^cat-10q-26q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 按价格落点初绘反向交易对手盘 {#nb-f05-counterparty-sketch}
 
@@ -181,31 +173,34 @@ This is reference material for the learner's current request. Use the supplied e
 具体来看，价格落点会对应三类截然不同的反向对手盘情景，每一类都需要先分清对面站的是**基本面分歧者**还是受规则约束的**结构性资金**：
 
 <figure class="flow-figure" id="nb-f05-counterparty-fig">
-<div class="ff-head"><p class="ff-title">由价格位置初绘反向对手盘：三类落点与两类资金动机</p><span class="ff-sub">先识别对面是谁、凭什么交易，再进入 NB-F06 完整钢人论证与四步价差闭合</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 198" role="img" aria-label="三类价格落点对应的反向交易对手盘画像：左侧现价低于独立推算的价值时面对卖方对手盘（如 AMZN 折价），基本面卖方担忧折旧压利或竞争恶化，结构性卖方受负自由现金流筛选或高管定期减持约束；中间现价接近独立推算的价值时呈现双向同价不同梦，表面价差小但可能因相反的经营与折现率假设相互抵消；右侧现价高于独立推算的价值时面对买方对手盘（如 CAT 溢价），基本面买方押注长周期景气迁移，结构性买方受主题 ETF 申赎或无价限加速回购驱动。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="14" y="18" width="218" height="162" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="123" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">现价 ＜ 研究底稿中枢（卖方对手盘）</text>
-  <text x="28" y="68" font-size="11" fill="#22392f"><tspan font-weight="700">基本面卖方：</tspan>押注毛利下台阶、</text>
-  <text x="28" y="86" font-size="11" fill="#3c4c44">折旧吃掉现金流或监管重罚</text>
-  <text x="28" y="114" font-size="11" fill="#8f6033"><tspan font-weight="700">结构性卖方：</tspan>剔除负 FCF 筛选、</text>
-  <text x="28" y="132" font-size="11" fill="#5e6d65">无回购期 RSU 供给、季度止损</text>
-  <text x="123" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="#23695a">代表：AMZN 折价区</text>
-  <rect x="251" y="18" width="218" height="162" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="360" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">现价 ≈ 研究底稿中枢（双向对手盘）</text>
-  <text x="265" y="68" font-size="11" fill="#22392f"><tspan font-weight="700">表象：</tspan>价差极窄，看似达成共识</text>
-  <text x="265" y="92" font-size="11" fill="#3c4c44"><tspan font-weight="700">盲区：</tspan>“同价不同梦”——</text>
-  <text x="265" y="110" font-size="11" fill="#3c4c44">高盈利假设配高折现率，与低盈</text>
-  <text x="265" y="128" font-size="11" fill="#3c4c44">利配低折现率恰好碰出同一现价</text>
-  <text x="360" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8f6033">动作：仍需核查驱动分歧</text>
-  <rect x="488" y="18" width="218" height="162" rx="9" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="597" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b5483a">现价 ＞ 研究底稿中枢（买方对手盘）</text>
-  <text x="502" y="68" font-size="11" fill="#22392f"><tspan font-weight="700">基本面买方：</tspan>押注周期永久上移、</text>
-  <text x="502" y="86" font-size="11" fill="#3c4c44">新赛道放量且折现参数下移</text>
-  <text x="502" y="114" font-size="11" fill="#8f6033"><tspan font-weight="700">结构性买方：</tspan>主题 ETF 资金流入、</text>
-  <text x="502" y="132" font-size="11" fill="#5e6d65">指数被动配置、无价限加速回购</text>
-  <text x="597" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b5483a">代表：CAT 溢价区</text>
-</svg>
+<div class="ff-head"><p class="ff-title">由价格位置初绘反向对手盘：三类落点与两类资金动机</p><span class="ff-sub">先识别对面是谁、凭什么交易，再进入完整钢人论证与四步价差闭合</span></div>
+<div class="nb-fig-stage">
+<div class="nb-cols-3">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">现价 ＜ 底稿中枢（卖方对手盘）</p>
+    <ul class="nb-step-list">
+      <li><strong>基本面卖方：</strong>押注毛利下台阶、折旧吃掉现金流或监管重罚</li>
+      <li class="is-warn"><strong>结构性卖方：</strong>剔除负 FCF 筛选、无回购期 RSU 供给、季度止损</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#145343;font-weight:700">代表：AMZN 折价区</p>
+  </div>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">现价 ≈ 底稿中枢（双向对手盘）</p>
+    <ul class="nb-step-list">
+      <li><strong>表象：</strong>价差极窄，看似达成共识</li>
+      <li><strong>盲区：</strong>“同价不同梦”——高盈利配高折现率与低盈利配低折现率碰出同一现价</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#8f6033;font-weight:700">动作：仍需核查驱动分歧</p>
+  </div>
+  <div class="nb-step is-risk">
+    <p class="nb-step-title">现价 ＞ 底稿中枢（买方对手盘）</p>
+    <ul class="nb-step-list">
+      <li><strong>基本面买方：</strong>押注周期永久上移、新赛道放量且折现参数下移</li>
+      <li class="is-warn"><strong>结构性买方：</strong>主题 ETF 资金流入、指数被动配置、无价限加速回购</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#b5483a;font-weight:700">代表：CAT 溢价区</p>
+  </div>
+</div>
 </div>
 <figcaption>把“对面是不是因为制度限制在交易”先单列出来，既防把被动抛压错当成基本面坍塌，也防把主题拥挤错当成长期盈利护城河。</figcaption>
 </figure>
@@ -226,7 +221,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 滑动下方买入价格，或直接点选预设价位，观察同一组路径分布下各分支 2 年期年化回报、对手盘站位以及相对无风险短债（`DTB3`）与投资级企业债（`DBAA`）的超额利差如何同步重排：
 
-<figure class="flow-figure f05-sim" id="nb-f05-slider-fig" data-f05-sim>
+<figure class="flow-figure f05-sim tex2jax_ignore" id="nb-f05-slider-fig" data-f05-sim>
 <div class="ff-head"><p class="ff-title">价格位置、2 年期年化条件回报与对手盘站位推演器</p><span class="ff-sub">教学分布锚定 AMZN 折现框架（r = 7.94%、零分红、0.05% 低佣大盘价差，θ = 1.0，含余量今日中枢 $278）</span></div>
 <div class="f05-controls">
   <label for="nb-f05-price-in">假设买入价 <output for="nb-f05-price-in" data-f05-price-out>$250</output></label>
@@ -289,30 +284,16 @@ This is reference material for the learner's current request. Use the supplied e
 算出单只股票的年化条件回报分布后，不能只在“正收益还是负收益”里打转，而要把它放进投资人当天真正买得到的**现实替代阶梯**里比划——呼应[《复利、通胀与机会成本》](/zh/notebook/compounding-inflation-opportunity-cost/)确立的机会成本尺子。对美元投资账户而言，手头的现金至少摆着五级无需承担单票经营风险的公开去处：
 
 <figure class="flow-figure" id="nb-f05-alternatives-fig">
-<div class="ff-head"><p class="ff-title">2026-11 截面现实替代收益阶梯与单票进攻过关区</p><span class="ff-sub">单票条件回报须在扣减税费与组合保护成本后，显著跨过债市与宽基基准</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 212" role="img" aria-label="现实替代收益率阶梯图（2026-10 末至 11 月初公开基准）：第一级 3 个月短期国库券 DTB3 票息等价收益率 4.097%（如 BIL 扣费后约 3.96%）；第二级 2 年期美债 DGS2 4.61%；第三级 10 年期美债 DGS10 4.98%；第四级 Moody's Aaa 企业债 5.98% 与 Baa 企业债 6.47%；第五级 S&amp;P 500 宽基指数稳态隐含预期回报 8.09%（4.1725% 稳态无风险率加 3.92% 隐含 ERP）。单票进攻需额外覆盖单票尾部波动、组合双层保护与税费摩擦，回报须相对当期短债、企业债与宽基留出清晰超额利差（在 2026-11 截面约落入 12% 以上；利率体制下移时绝对台阶同步平移）。" xmlns="http://www.w3.org/2000/svg">
-  <text x="22" y="26" font-size="12" font-weight="700" fill="#22392f">公开现实替代（美元同币种）</text>
-  <text x="698" y="26" text-anchor="end" font-size="11" fill="#5e6d65">年化收益率 ／ 隐含预期基准</text>
-  <text x="22" y="56" font-size="11.5" fill="#3c4c44">DTB3（3M 短债等价）</text>
-  <rect x="186" y="43" width="131" height="17" rx="4" fill="#23695a"/>
-  <text x="325" y="56" font-size="11.5" font-weight="700" fill="#23695a">4.10%（零久期待命底座）</text>
-  <text x="22" y="84" font-size="11.5" fill="#3c4c44">DGS2 ／ DGS10 国债</text>
-  <rect x="186" y="71" width="159" height="17" rx="4" fill="#518778"/>
-  <text x="353" y="84" font-size="11.5" font-weight="700" fill="#3c4c44">4.61% — 4.98%</text>
-  <text x="22" y="112" font-size="11.5" fill="#3c4c44">DAAA ／ DBAA 企业债</text>
-  <rect x="186" y="99" width="207" height="17" rx="4" fill="#c2925e"/>
-  <text x="401" y="112" font-size="11.5" font-weight="700" fill="#8f6033">5.98% — 6.47%（优先受偿）</text>
-  <text x="22" y="140" font-size="11.5" fill="#3c4c44">S&amp;P 500 宽基稳态</text>
-  <rect x="186" y="127" width="259" height="17" rx="4" fill="#8f6033"/>
-  <text x="453" y="140" font-size="11.5" font-weight="700" fill="#8f6033">8.09%（分散指数基准）</text>
-  <line x1="186" y1="154" x2="698" y2="154" stroke="#dfe5dc" stroke-dasharray="4 3"/>
-  <text x="22" y="178" font-size="11.5" font-weight="700" fill="#145343">单票进攻候选区</text>
-  <rect x="186" y="165" width="259" height="18" rx="4" fill="#eef3ec"/>
-  <rect x="445" y="165" width="120" height="18" rx="4" fill="#145343"/>
-  <text x="573" y="178" font-size="11.5" font-weight="700" fill="#145343">跨过宽基＋保护税费</text>
-  <text x="186" y="199" font-size="10.5" fill="#5e6d65">本截面下落在 5%–9%（相对当期宽基利差偏薄）多属灰区，宜留短债或宽基等待</text>
-</svg>
+<div class="ff-head"><p class="ff-title">2026-11 截面现实替代收益阶梯与单票进攻过关区</p><span class="ff-sub">公开美元同币种年化基准（0%–15% 同标尺）：单票须扣税费与保护成本后显著跨过宽基</span></div>
+<div class="nb-fig-stage">
+<div class="nb-wf">
+  <div class="nb-wf-row"><span class="nb-wf-lbl">DTB3（3M 短债）</span><span class="nb-wf-meta"><strong>4.10%</strong><span>零久期待命底座</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:27.33%;--bar-c:#23695a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">DGS2 / DGS10</span><span class="nb-wf-meta"><strong class="is-ink">4.61%—4.98%</strong><span>2–10 年国债</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:33.20%;--bar-c:#518778"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">DAAA / DBAA</span><span class="nb-wf-meta"><strong class="is-warn">5.98%—6.47%</strong><span>优先受偿企业债</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:43.13%;--bar-c:#c2925e"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">S&amp;P 500 稳态</span><span class="nb-wf-meta"><strong class="is-warn">8.09%</strong><span>分散宽基基准</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:53.93%;--bar-c:#8f6033"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">单票进攻候选区</span><span class="nb-wf-meta"><strong>＞12%</strong><span>跨过宽基＋保护税费</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:53.93%;--bar-c:#d4dfd9"></i><i class="nb-wf-bar" style="--start:53.93%;--len:26.07%;--bar-c:#145343"></i></div></div>
+  <p class="nb-step-foot" style="margin-top:2px">本截面下落在 5%–9%（相对当期宽基利差偏薄）多属灰区，宜留短债或宽基等待。</p>
+</div>
 </div>
 <figcaption>口径：FRED 2026-10-29 国债与 Moody's 企业债收益率、Aswath Damodaran 2026-11 S&amp;P 500 隐含 ERP（3.92%）及 BIL／VOO 公开招募说明书。</figcaption>
 </figure>
@@ -323,7 +304,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 因此，**“算完以后选择不买、继续停在当期合适的低风险或宽基替代里等更好价格”本身就是完整的研究产出**。只有当个股同时满足三项条件——年化期望显著跨过现实替代、下行底线贴合资金期限与持有能力（衔接[《亏损、波动与持有能力》](/zh/notebook/loss-volatility-holding-capacity/)），且上行不对称性足以覆盖后续保护与税费摩擦——才值得推进到单票研究的最后一步：进入[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)，让站在盘面对面的反向交易方把我们可能漏掉的硬伤全部摊在桌上。
 
-<script src="/notebook/price-position/ui.js?v=20261202b" defer></script>
+<script src="/notebook/price-position/ui.js?v=20261203c" defer></script>
 
 [^amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），业务与资产负债底稿用于构建 2026-11-03 截面路径价值分布教学示例。
 [^cat-10q-26q3]: Caterpillar Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交（截至 2026-09-30），对比 2026-11-03 截面 623.94 美元市价与 340.20 美元跨周期加权估值。

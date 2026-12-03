@@ -68,9 +68,11 @@
       setOut("drop", fmtSignedPct(q3Swing));
       setOut("runway", runwayTxt);
 
-      var labels = state.shock < 0
-        ? ["Q1 急刹砍单", "Q2 低位去库", "Q3 补库反弹", "Q4 回归均衡"]
-        : ["Q1 抢货补库", "Q2 高位延续", "Q3 急刹去库", "Q4 探底出清"];
+      var labels = state.shock === 0
+        ? ["Q1 维持基准", "Q2 维持基准", "Q3 维持基准", "Q4 维持基准"]
+        : state.shock < 0
+          ? ["Q1 急刹砍单", "Q2 低位去库", "Q3 补库反弹", "Q4 回归均衡"]
+          : ["Q1 抢货补库", "Q2 高位延续", "Q3 急刹去库", "Q4 探底出清"];
 
       var orders = [o1, o2, o3, o4];
       var demands = [d1, d2, d3, d4];

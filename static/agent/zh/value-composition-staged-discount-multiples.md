@@ -9,7 +9,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线卷五核心篇 NB-F03《价值构成、分阶段折现率与倍数反推》，承接 NB-E06 盈利质量、NB-E07 资本配置与 ROIIC、NB-D04 定价权、NB-D06 周期及 NB-F02 经营路径，建立从路径现金流到企业价值（EV）的折现与倍数校验体系。全篇分四节：一、倍数陷阱（#nb-f03-multiple-trap）：基于恒等式 EV/NOPAT₁ = (1 − g/ROIIC)/(r − g)，量化演示当资本成本由低利率时代 6.50% 升至 8.09% 时合理倍数如何压缩 31%（24.3× 至 16.7×），以及 ROIIC 跌回资本成本时降至 12.4×，并指出 EV/EBITDA 忽略服务器短折旧（如 AMZN 5 年折旧）的失真。二、三层价值拆解（#nb-f03-value-layers）：将路径企业价值分解为存量资产寿命期现金流、竞争优势期 T_c 内超额再投资价值（取决于 ROIIC − r）与受名义经济增速约束的稳态终值边界。三、分阶段折现率与不用价格 β 的风险系数 λ（#nb-f03-staged-discount）：近端锚定 FRED 国债曲线（DTB3 票息等价 4.097%、DGS2 4.61%、DGS10 4.98%），过渡至统一稳态无风险率 4.1725%，叠加同口径 S&P 500 隐含 ERP（3.92%）；摒弃历史股价回归 β，改由信用利差（对照 DAAA 5.98%、DBAA 6.47% 及公司债利差）、同业资本成本与商业杠杆三方印证 λ（如 AMZN λ=0.96、CAT λ=1.00），严防分子分母双重惩罚。四、倍数只作输出校验（#nb-f03-implied-multiples）：将折现价值换算回隐含 EV/NOPAT 与 P/E，对比 CAT 周期顶部估值透支与 AMZN 密集折旧期静态倍数假象，交接至 NB-F04 索取权桥接。
+本篇为主线卷五核心篇 NB-F03《价值构成、分阶段折现率与倍数反推》，承接 NB-E06 盈利质量、NB-E07 资本配置与 ROIIC、NB-D04 定价权、NB-D06 周期及 NB-F02 经营路径，建立从路径现金流到企业价值（EV）的折现与倍数校验体系。全篇分四节：一、倍数陷阱（#nb-f03-multiple-trap）：基于恒等式 EV/NOPAT₁ = (1 − g/ROIIC)/(r − g)，量化演示当资本成本由低利率时代 6.50% 升至 8.09% 时合理倍数如何压缩 31%（24.3× 至 16.7×），以及 ROIIC 跌回资本成本时降至 12.4×，并指出 EV/EBITDA 忽略服务器短折旧（如 AMZN 部分服务器 5 年折旧）的失真。二、三层价值拆解（#nb-f03-value-layers）：将路径企业价值分解为存量资产寿命期现金流、竞争优势期 T_c 内超额再投资价值（取决于 ROIIC − r）与受名义经济增速约束的稳态终值边界。三、分阶段折现率与不用价格 β 的风险系数 λ（#nb-f03-staged-discount）：近端锚定 FRED 国债曲线（DTB3 票息等价 4.097%、DGS2 4.61%、DGS10 4.98%），过渡至统一稳态无风险率 4.1725%，叠加同口径 S&P 500 隐含 ERP（3.92%）；摒弃历史股价回归 β，改由信用利差（对照 DAAA 5.98%、DBAA 6.47% 及公司债利差）、同业资本成本与商业杠杆三方印证 λ（如 AMZN λ=0.96、CAT λ=1.00），严防分子分母双重惩罚。四、倍数只作输出校验（#nb-f03-implied-multiples）：将折现价值换算回隐含 EV/NOPAT 与 P/E，对比 CAT 周期顶部估值透支与 AMZN 密集折旧期静态倍数假象，交接至 NB-F04 索取权桥接。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -98,7 +98,7 @@ This is reference material for the learner's current request. Use the supplied e
       },
       "required_unit": {
         "locator": "Debt 附注（二级市场票据公允价值约面值 89.5%，对应 5.5%–6.5% 收益率）与 Segment Information。",
-        "scope": "配合 FY2025 10-K（5 年服务器折旧）核对 AMZN 相对风险系数 λ（0.96）的债市参照及前置折旧期当期 P/E 失真原因。",
+        "scope": "配合 FY2025 10-K（部分服务器与网络设备 5 年折旧）核对 AMZN 相对风险系数 λ（0.96）的债市参照及前置折旧期当期 P/E 失真原因。",
         "purpose": "演示高资本开支与短折旧资产企业的价值分解及隐含倍数反推校验。"
       },
       "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
@@ -132,8 +132,8 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
-<link rel="stylesheet" href="/notebook/labs/lab-base.css?v=20261202a">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p1">
+<link rel="stylesheet" href="/notebook/labs/lab-base.css?v=20261203n">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 日常股票讨论里最省事的估值办法，是算出明年每股收益，再乘上一个“过去十年平均 25 倍 P/E”或“同业平均 15 倍 EV/EBITDA”得出目标价。这套捷径把估值倍数当成了脱离宏观利率与资产寿命独立存在的常数：一旦无风险利率从零利率时代抬升三百多个基点，或者企业为了保住市场份额不得不加大重资产投入、缩短设备折旧年限，照搬旧倍数就会把原本亏钱的买卖算成便宜货。
@@ -160,35 +160,34 @@ V_0 = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \frac{C}{(1+r)^3} + \cdots = \frac{C/(
 
 <figure class="flow-figure" id="nb-f03-trap-fig">
 <div class="ff-head"><p class="ff-title">历史与同业倍数失真的三重机制：利率底盘切换与再投资回报衰减</p><span class="ff-sub">基于恒等式 EV / NOPAT₁ = (1 − g / ROIIC) / (r − g)，固定 g = 3.0% 对照三种状态</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 195" role="img" aria-label="估值倍数随利率与 ROIIC 漂移对照图：状态一低利率年代（资本成本 r = 6.5%，ROIIC = 20%，g = 3.0%）合理 EV/NOPAT 为 24.3 倍；状态二切换至 2026 年利率环境（r = 8.09%，业务质量不变 ROIIC = 20%）合理倍数压缩 31% 至 16.7 倍；状态三若重资产扩产令增量回报 ROIIC 降至资本成本 8.09%，合理倍数进一步跌至 12.4 倍，增长不再创造超额价值。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="f03-tp-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
-  <rect x="16" y="22" width="208" height="150" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="120" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">状态一：低利率历史锚</text>
-  <text x="120" y="72" text-anchor="middle" font-size="11" fill="#3c4c44">r = 6.50% · g = 3.0%</text>
-  <text x="120" y="92" text-anchor="middle" font-size="11" fill="#3c4c44">ROIIC = 20.0%（再投资 15%）</text>
-  <text x="120" y="126" text-anchor="middle" font-size="18" font-weight="700" fill="#23695a">24.3× NOPAT</text>
-  <text x="120" y="152" text-anchor="middle" font-size="10.5" fill="#5e6d65">常被误当成“永久合理中枢”</text>
-  <line x1="224" y1="97" x2="250" y2="97" stroke="#b5483a" stroke-width="2" marker-end="url(#f03-tp-r)"/>
-  <rect x="256" y="22" width="208" height="150" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="360" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">状态二：利率底盘上移</text>
-  <text x="360" y="72" text-anchor="middle" font-size="11" fill="#3c4c44">r = 8.09% · g = 3.0%</text>
-  <text x="360" y="92" text-anchor="middle" font-size="11" fill="#3c4c44">ROIIC 仍为 20.0%（经营未坏）</text>
-  <text x="360" y="126" text-anchor="middle" font-size="18" font-weight="700" fill="#8f6033">16.7× NOPAT</text>
-  <text x="360" y="152" text-anchor="middle" font-size="10.5" fill="#b5483a">仅因折现率上升即压缩 −31%</text>
-  <line x1="464" y1="97" x2="490" y2="97" stroke="#b5483a" stroke-width="2" marker-end="url(#f03-tp-r)"/>
-  <rect x="496" y="22" width="208" height="150" rx="9" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="600" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b5483a">状态三：增量回报退化</text>
-  <text x="600" y="72" text-anchor="middle" font-size="11" fill="#3c4c44">r = 8.09% · g = 3.0%</text>
-  <text x="600" y="92" text-anchor="middle" font-size="11" fill="#3c4c44">ROIIC 跌回 8.09%（重资本化）</text>
-  <text x="600" y="126" text-anchor="middle" font-size="18" font-weight="700" fill="#b5483a">12.4× NOPAT</text>
-  <text x="600" y="152" text-anchor="middle" font-size="10.5" fill="#5e6d65">再高增速也不再增厚每股价值</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-flow">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">状态一：低利率历史锚</p>
+    <p class="nb-step-text">r = 6.50% · g = 3.0% · ROIIC = 20.0%（再投资 15%）</p>
+    <p class="nb-kpi-big">24.3× NOPAT</p>
+    <p class="nb-step-foot">常被误当成“永久合理中枢”</p>
+  </div>
+  <span class="nb-arrow is-risk" aria-hidden="true"></span>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">状态二：利率底盘上移</p>
+    <p class="nb-step-text">r = 8.09% · g = 3.0% · ROIIC 仍为 20.0%（经营未坏）</p>
+    <p class="nb-kpi-big">16.7× NOPAT</p>
+    <p class="nb-step-foot" style="color:#b5483a">仅因折现率上升即压缩 −31%</p>
+  </div>
+  <span class="nb-arrow is-risk" aria-hidden="true"></span>
+  <div class="nb-step is-risk">
+    <p class="nb-step-title">状态三：增量回报退化</p>
+    <p class="nb-step-text">r = 8.09% · g = 3.0% · ROIIC 跌回 8.09%（重资本化）</p>
+    <p class="nb-kpi-big">12.4× NOPAT</p>
+    <p class="nb-step-foot">再高增速也不再增厚每股价值</p>
+  </div>
+</div>
 </div>
 <figcaption>照搬历史平均倍数或同业倍数给第三年利润封口，等于跳过利率体制与增量资本回报率两道核心检验。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-f03-text-ebitda">至于跨公司横比常用的 EV/EBITDA 倍数，更容易在重资产更新周期里制造“表面便宜”的假象<span data-text-detail>（EBITDA 把折旧与摊销整块加回，默认机器厂房永远无需花钱更换：拿 5 年就得整机淘汰换代的 AI 服务器集群［如 Amazon（AMZN）将服务器折旧期由 6 年缩至 5 年］去跟轻资产浓缩液网络［如 Coca-Cola（KO）］或企业软件［如 Microsoft（MSFT）］比同一档 EV/EBITDA，相当于把每年必须吞噬大笔维持性资本开支的设备损耗白送成了股东自由现金流）</span>。[^amzn-fy25]<sup>，</sup>[^ko-fy25]<sup>，</sup>[^msft-fy26]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-f03-text-ebitda">至于跨公司横比常用的 EV/EBITDA 倍数，更容易在重资产更新周期里制造“表面便宜”的假象<span data-text-detail>（EBITDA 把折旧与摊销整块加回，默认机器厂房永远无需花钱更换：拿 5 年折旧的 AI 服务器集群［如 Amazon（AMZN）将部分服务器与网络设备折旧期由 6 年缩至 5 年］去跟轻资产浓缩液网络［如 Coca-Cola（KO）］或企业软件［如 Microsoft（MSFT）］比同一档 EV/EBITDA，相当于把每年必须吞噬大笔维持性资本开支的设备损耗白送成了股东自由现金流）</span>。[^amzn-fy25]<sup>，</sup>[^ko-fy25]<sup>，</sup>[^msft-fy26]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 企业价值三层拆解：存量寿命、再投资与稳态终值 {#nb-f03-value-layers}
 
@@ -200,35 +199,40 @@ V_0 = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \frac{C}{(1+r)^3} + \cdots = \frac{C/(
 
 <figure class="flow-figure" id="nb-f03-layers-fig">
 <div class="ff-head"><p class="ff-title">单条路径企业价值（EV）的三层经济构成</p><span class="ff-sub">拆开存量回本、优势期超额再投资与稳态收敛，终值不再依赖外生拍定的退出倍数</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 195" role="img" aria-label="企业价值三层构成瀑布图：第一层为 1 至 3 年显式路径及存量资产在剩余寿命期内的自由现金流折现；第二层为竞争优势期 T_c 内增量投资（ROIIC 减去资本成本 r）创造或毁灭的净现值；第三层为优势期满后增量回报回归资本成本、增速受名义 GDP 约束的稳态终值现值；三层相加得出路径经营企业价值 EV。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="f03-ly-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="14" y="24" width="166" height="146" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="97" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">① 存量与显式期现金流</text>
-  <text x="97" y="74" text-anchor="middle" font-size="10.5" fill="#3c4c44">• 1–3 年路径自由现金流</text>
-  <text x="97" y="96" text-anchor="middle" font-size="10.5" fill="#3c4c44">• 存量资产剩余经济寿命</text>
-  <text x="97" y="118" text-anchor="middle" font-size="10.5" fill="#5e6d65">  （5 年服务器 vs 25 年管网）</text>
-  <text x="97" y="148" text-anchor="middle" font-size="10.5" font-weight="600" fill="#23695a">不依赖新增扩张即可收回</text>
-  <line x1="180" y1="97" x2="204" y2="97" stroke="#23695a" stroke-width="1.8" marker-end="url(#f03-ly-g)"/>
-  <rect x="210" y="24" width="176" height="146" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="298" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#8f6033">② 优势期再投资（T_c）</text>
-  <text x="298" y="74" text-anchor="middle" font-size="10.5" fill="#3c4c44">• 取决于（ROIIC − r）利差</text>
-  <text x="298" y="96" text-anchor="middle" font-size="10.5" fill="#3c4c44">• 壁垒宽度决定 T_c 年限</text>
-  <text x="298" y="118" text-anchor="middle" font-size="10.5" fill="#b5483a">• 若 ROIIC &lt; r 则折损价值</text>
-  <text x="298" y="148" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8f6033">连接定价权与资本配置</text>
-  <line x1="386" y1="97" x2="410" y2="97" stroke="#23695a" stroke-width="1.8" marker-end="url(#f03-ly-g)"/>
-  <rect x="416" y="24" width="156" height="146" rx="9" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
-  <text x="494" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#22392f">③ 稳态终值边界</text>
-  <text x="494" y="74" text-anchor="middle" font-size="10.5" fill="#3c4c44">• 边际新投回报收敛向 r</text>
-  <text x="494" y="96" text-anchor="middle" font-size="10.5" fill="#3c4c44">• g_steady 受名义经济约束</text>
-  <text x="494" y="118" text-anchor="middle" font-size="10.5" fill="#5e6d65">• FCF/(r_ss−g)；ROIIC=r 为 1/r_ss</text>
-  <text x="494" y="148" text-anchor="middle" font-size="10.5" font-weight="600" fill="#22392f">阻断永续超额复利幻觉</text>
-  <line x1="572" y1="97" x2="594" y2="97" stroke="#23695a" stroke-width="2" marker-end="url(#f03-ly-g)"/>
-  <rect x="600" y="42" width="108" height="110" rx="9" fill="#23695a"/>
-  <text x="654" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">路径经营</text>
-  <text x="654" y="100" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">企业价值 EV</text>
-  <text x="654" y="128" text-anchor="middle" font-size="10" fill="#d7e8df">交下一篇索取权桥</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-flow-4">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">① 存量与显式期现金流</p>
+    <ul class="nb-step-list">
+      <li>1–3 年路径自由现金流</li>
+      <li>存量资产剩余经济寿命（5 年服务器 vs 25 年管网）</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#145343">不依赖新增扩张即可收回</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">② 优势期再投资（T_c）</p>
+    <ul class="nb-step-list">
+      <li>取决于（ROIIC − r）利差与壁垒年限 T_c</li>
+      <li style="color:#b5483a">若 ROIIC &lt; r 则折损价值</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#8f6033">连接定价权与资本配置</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step">
+    <p class="nb-step-title">③ 稳态终值边界</p>
+    <ul class="nb-step-list">
+      <li>边际新投回报收敛向 r，g_steady 受名义经济约束</li>
+      <li>FCF/(r_ss−g)；ROIIC=r 时为 1/r_ss</li>
+    </ul>
+    <p class="nb-step-foot">阻断永续超额复利幻觉</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-solid-core">
+    <p class="nb-step-title">路径经营企业价值 EV</p>
+    <p class="nb-step-foot">交下一篇索取权桥</p>
+  </div>
+</div>
 </div>
 <figcaption>三层拆开后，能直观分清企业价值由存量零增长底座、优势期高 ROIIC 再投资和稳态超额永续各自贡献多少，以及现金流久期有多长。</figcaption>
 </figure>
@@ -244,94 +248,108 @@ V_0 = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \frac{C}{(1+r)^3} + \cdots = \frac{C/(
 - **近端至稳态无风险曲线**：显式期锚定截止日美国国债曲线（`DTB3`、`DGS2`、`DGS10`），随后过渡至跨公司统一的稳态无风险率 \(r_{f,\text{ss}}\)，消除短端利率摆动造成的终值漂移。[^fred-dtb3]<sup>，</sup>[^fred-dgs10]
 - **同路径指数隐含 ERP**：沿同一条无风险曲线，从 S&P 500 指数点位与前瞻分红回购现金流倒推市场隐含股权风险溢价 \(\text{ERP}\)（参考 Aswath Damodaran 求解口径），使个股与宽基指数共用同一把风险标尺。[^damodaran-erp]
 - **分子分母口径对齐（APV 无杠杆资产成本 \(k_u\)）**：本篇三层模型折现的是**全企业无杠杆经营现金流（EV）**，随后再在下一篇扣除净债务；因此折现率必须与分子同属无杠杆口径——采用 **调整现值法（APV）**，以无杠杆经营风险系数 \(\lambda_u\) 得出全资产资本成本 \(k_{u,t} = r_{f,t} + \lambda_u \cdot \text{ERP}\) 折现三层经营 EV，而将利息税盾现值与财务困境成本单列核算（若企业未来杠杆率剧烈变化，则改用分阶段加权平均资本成本 WACC 或直接折现股权自由现金流 FCFE，避免拿含杠杆普通股成本 \(k_e\) 折现无杠杆 EV 导致错杀债务对应的经营资产；按 Hamada 关系，股权风险系数随杠杆放大为 \(\lambda_e \approx \lambda_u [1 + (1-\tau)D/E]\)）。
-- **四维经营标定与债市利差下限校核（\(\lambda_u\)）**：公司债相对同期限美债收益率（Treasury）的利差降级为**下限校验器**（防止个体信用违约噪音在分子与分母里双重惩罚），不再直接主导 \(\lambda_u\)；实际标定由四项纯经营变量共同完成：① 收入周期弹性、② 含表外长期租约在内的真实经营杠杆、③ 现金流久期长度、④ 同业无杠杆风险锚。原附注提及的**债市信用利差**（`DAAA`、`DBAA` 及公司债收益率）、**同业隐含成本**与**经营杠杆及壁垒**三方校核。
+- **四维经营标定与债市收益率交叉校核（\(\lambda_u\)）**：债市收益率用于交叉校核，利差同时包含预期违约损失和风险补偿，不能直接作为普通股折现率的硬下限，也不直接主导 \(\lambda_u\)；实际标定由四项纯经营变量共同完成：① 收入周期弹性、② 含表外长期租约在内的真实经营杠杆、③ 现金流久期长度、④ 同业无杠杆风险锚，并结合债市利差（`DAAA`、`DBAA` 及公司债收益率）、同业隐含成本与经营杠杆三方校核。
 
 <figure class="flow-figure" id="nb-f03-discount-fig" data-ff-views>
-<div class="ff-head"><p class="ff-title">分阶段折现率结构与相对风险系数 λ 三方印证（2026-11 截面）</p><div class="ff-switch" role="group" aria-label="切换折现率模块" hidden><button type="button" data-ff-view-choice="curve" aria-pressed="true">分阶段无风险曲线＋隐含 ERP</button><button type="button" data-ff-view-choice="lambda" aria-pressed="false">不用价格 β：λ 的三方校核</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="curve">
-<svg viewBox="0 0 720 195" role="img" aria-label="分阶段折现率结构图（2026-10-29 FRED 与 11 月初基准）：近端锚定 DTB3 票息等价 4.097%、DGS2 4.61% 与 DGS10 4.98%，过渡至统一稳态无风险率 4.1725%，叠加 λ 乘以 S&amp;P 500 隐含 ERP 3.92%（指数稳态基准 8.0925%），并对照 Moody's DAAA 5.98% 与 DBAA 6.47% 企业债下限。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="f03-dc-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="14" y="20" width="214" height="154" rx="9" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
-  <text x="121" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="#22392f">1. 近端国债曲线（FRED）</text>
-  <text x="28" y="72" font-size="11" fill="#3c4c44">• DTB3（3M 等价）：4.097%</text>
-  <text x="28" y="94" font-size="11" fill="#3c4c44">• DGS2（2 年国债）：4.61%</text>
-  <text x="28" y="116" font-size="11" fill="#3c4c44">• DGS10（10 年国债）：4.98%</text>
-  <text x="28" y="146" font-size="10.5" fill="#5e6d65">匹配 1–3 年显式路径现金流期限</text>
-  <line x1="228" y1="97" x2="256" y2="97" stroke="#23695a" stroke-width="2" marker-end="url(#f03-dc-g)"/>
-  <rect x="262" y="20" width="214" height="154" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
-  <text x="369" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">2. 稳态过渡＋同口径 ERP</text>
-  <text x="276" y="72" font-size="11" fill="#22392f">• 统一稳态无风险率：4.1725%</text>
-  <text x="276" y="94" font-size="11" fill="#22392f">• S&amp;P 500 隐含 ERP：3.92%</text>
-  <text x="276" y="118" font-size="11.5" font-weight="700" fill="#23695a">• 指数稳态基准：8.0925%</text>
-  <text x="276" y="146" font-size="10.5" fill="#5e6d65">个股稳态折现率 = 4.1725% + λ·3.92%</text>
-  <line x1="476" y1="97" x2="504" y2="97" stroke="#23695a" stroke-width="2" marker-end="url(#f03-dc-g)"/>
-  <rect x="510" y="20" width="196" height="154" rx="9" fill="#fcf8f3" stroke="#a8743f" stroke-width="1.4"/>
-  <text x="608" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">3. 企业债收益底线校核</text>
-  <text x="524" y="72" font-size="11" fill="#3c4c44">• Moody's Aaa（DAAA）：5.98%</text>
-  <text x="524" y="94" font-size="11" fill="#3c4c44">• Moody's Baa（DBAA）：6.47%</text>
-  <text x="524" y="120" font-size="11" font-weight="700" fill="#8f6033">普通股折现率须显著高于</text>
-  <text x="524" y="138" font-size="11" font-weight="700" fill="#8f6033">同主体高级无担保债收益率</text>
-  <text x="524" y="158" font-size="10" fill="#5e6d65">防劣后股权回报低于债权人</text>
-</svg>
+<div class="ff-head"><p class="ff-title">分阶段折现率结构与相对风险系数 λ 三方印证（2026-11 截面）</p><div class="ff-switch" role="group" aria-label="切换折现率模块" hidden><button type="button" data-ff-view-choice="curve" aria-pressed="true">利率曲线与 ERP</button><button type="button" data-ff-view-choice="lambda" aria-pressed="false">λ 三方校核</button></div></div>
+<div class="nb-fig-stage" data-ff-only="curve">
+<div class="nb-flow">
+  <div class="nb-step">
+    <p class="nb-step-title">1. 近端国债曲线（FRED）</p>
+    <ul class="nb-step-list">
+      <li>DTB3（3M 等价）：4.097%</li>
+      <li>DGS2（2 年国债）：4.61%</li>
+      <li>DGS10（10 年国债）：4.98%</li>
+    </ul>
+    <p class="nb-step-foot">匹配 1–3 年显式路径现金流期限</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">2. 稳态过渡＋同口径 ERP</p>
+    <ul class="nb-step-list">
+      <li>统一稳态无风险率：4.1725%</li>
+      <li>S&amp;P 500 隐含 ERP：3.92%</li>
+      <li class="is-em">指数稳态基准：8.0925%</li>
+    </ul>
+    <p class="nb-step-foot">个股稳态折现率 = 4.1725% + λ·3.92%</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">3. 债市收益率交叉校核</p>
+    <ul class="nb-step-list">
+      <li>Moody's Aaa（DAAA）：5.98%</li>
+      <li>Moody's Baa（DBAA）：6.47%</li>
+      <li class="is-warn">利差同含预期违约损失与风险补偿，用于交叉校核</li>
+    </ul>
+    <p class="nb-step-foot">不机械套作普通股硬下限</p>
+  </div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="lambda" hidden>
-<svg viewBox="0 0 720 195" role="img" aria-label="相对风险系数 λ 三方印证图：摒弃随暴涨暴跌漂移的价格回归 β，改由公司债券利差、同业基本面隐含成本与经营杠杆／壁垒持久性三方校核；右侧对照 AMZN（云长协与高频零售对冲，存续债息 5.5%–6.5%，取 λ = 0.96）与 CAT（制造端稳健但具重型周期性，长债 同期限美债收益率 + 47 bp，取 λ = 1.00）。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="16" y="20" width="328" height="154" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="180" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">相对风险系数 λ 的三方非回归印证</text>
-  <text x="32" y="74" font-size="11" fill="#3c4c44">① 信用利差锚：对照 DAAA / DBAA 与公司长债利差</text>
-  <text x="32" y="98" font-size="11" fill="#3c4c44">② 商业风险体检：固定成本杠杆、客户集中度与周期性</text>
-  <text x="32" y="122" font-size="11" fill="#3c4c44">③ 同业基本面对照：剥离资本结构差异后的资产端风险</text>
-  <text x="32" y="150" font-size="11" font-weight="700" fill="#b5483a">✕ 禁用历史股价对指数回归的波动率 β</text>
-  <rect x="368" y="20" width="336" height="154" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="536" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">2026 Q3 财报实证标定对照</text>
-  <text x="384" y="74" font-size="11.5" font-weight="700" fill="#22392f">AMZN：λ = 0.96（稳态折现率约 7.94%）</text>
-  <text x="384" y="94" font-size="10.5" fill="#5e6d65">依据：5,780 亿云积压＋零售必需消费韧性；存续票据 5.5%–6.5%</text>
-  <line x1="384" y1="108" x2="688" y2="108" stroke="#e4d6c3" stroke-width="1"/>
-  <text x="384" y="128" font-size="11.5" font-weight="700" fill="#22392f">CAT（制造端）：λ = 1.00（稳态折现率约 8.09%）</text>
-  <text x="384" y="148" font-size="10.5" fill="#5e6d65">依据：长债利差 同期限美债收益率 + 47 bp 极稳，但资本品需求具宏观周期弹性</text>
-</svg>
 </div>
-<figcaption>点击切换折现率结构与 λ 校核。债权人排在普通股之前受偿，故任何企业普通股的稳态折现率都须高于其自身长期直债收益率；对无发债的净现金成长股或发行 0%–1% 低息可转债（内嵌转股期权压低票息）的公司，应改按同业直债曲线（DAAA／DBAA 或高收益债）叠加四维经营特征标定。</figcaption>
+<div class="nb-fig-stage" data-ff-only="lambda" hidden>
+<div class="nb-cols">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">相对风险系数 λ 的三方非回归印证</p>
+    <ul class="nb-step-list">
+      <li>① 信用利差锚：对照 DAAA / DBAA 与公司长债利差</li>
+      <li>② 商业风险体检：固定成本杠杆、客户集中度与周期性</li>
+      <li>③ 同业基本面对照：剥离资本结构差异后的资产端风险</li>
+    </ul>
+  </div>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">主线标定示例</p>
+    <div class="nb-divider-item" style="margin-block-start:4px;padding-block-start:4px;border-block-start:0">
+      <strong>AMZN：λ = 0.96（稳态折现率约 7.94%）</strong>
+      <p>依据：5,780 亿云积压＋零售必需消费韧性；存续票据 5.5%–6.5%</p>
+    </div>
+    <div class="nb-divider-item">
+      <strong>CAT（制造端）：λ = 1.00（稳态折现率约 8.09%）</strong>
+      <p>依据：长债利差 同期限美债收益率 + 47 bp 极稳，但资本品需求具宏观周期弹性</p>
+    </div>
+  </div>
+</div>
+</div>
+<figcaption>点击切换折现率结构与 λ 校核。对无发债的净现金成长股或发行 0%–1% 低息可转债（内嵌转股期权压低票息）的公司，可对照同业直债曲线（DAAA／DBAA 或高收益债）叠加四维经营特征标定。</figcaption>
 </figure>
 
 <span data-text-versions id="nb-f03-text-riskdouble">设置 \(\lambda\) 时还需守住**风险不重复惩罚**的边界：既然公司特有的合同流失、扩产超支或地缘管制已经在前一篇的多条承压路径与显式余量里扣减了分子现金流，分母上的 \(\lambda\) 就只度量无法靠组合分散消除的宏观周期与经营杠杆敏感度，不能把同一件坏事在分子和分母里各砍一刀<span data-text-detail>（至于 `DTB3` 短债报价的口径转换，沿用 \(365 \cdot d_r / (360 - 91 \cdot d_r)\) 将 4.00% 银行贴现率折算为 4.097% 票息等价收益率，与 365 天计息的 `DGS2`、`DGS10` 及 `DAAA`、`DBAA` 保持严密同口径）</span>。[^fred-dtb3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure nb-lab" id="nb-f03-dcf-lab" data-f03-dcf-lab>
-<div class="ff-head"><p class="ff-title">互动推演：分阶段折现率、增量 ROIIC 与三层企业价值敏感度</p><span class="ff-sub">拖动无风险利率、无杠杆风险系数 λ 与再投资效率，实时观察隐含 EV/NOPAT 倍数与终值占比</span></div>
+<div class="ff-head"><p class="ff-title">互动推演：折现率、增量 ROIIC 与三层价值</p><span class="ff-sub">拖动参数观察 EV/NOPAT 与终值现值占比</span></div>
 <div class="lab-presets" role="group" aria-label="选择企业范式预设" hidden>
-  <button type="button" data-f03-preset="cafe" aria-pressed="false">街角咖啡馆（低增长）</button>
-  <button type="button" data-f03-preset="compounder" aria-pressed="true">高 ROIIC 轻资产复利</button>
-  <button type="button" data-f03-preset="growth" aria-pressed="false">早期高成长（负 FCF 扩产）</button>
+  <button type="button" data-f03-preset="cafe" aria-pressed="false">咖啡馆（低增长）</button>
+  <button type="button" data-f03-preset="compounder" aria-pressed="true">高 ROIIC 复利</button>
+  <button type="button" data-f03-preset="growth" aria-pressed="false">早期高成长（负 FCF）</button>
   <button type="button" data-f03-preset="heavy" aria-pressed="false">重资产扩产期</button>
 </div>
 <div class="lab-grid">
   <div class="lab-panel">
-    <div class="lab-ctrl"><label for="f03-rf">近端无风险利率 r_f</label><output data-f03-out="rf">4.5%</output><input id="f03-rf" type="range" min="2.5" max="6.0" step="0.5" value="4.5" data-f03-in="rf" disabled></div>
-    <div class="lab-ctrl"><label for="f03-lam">无杠杆经营风险 λ_u（ERP 3.92%）</label><output data-f03-out="lam">0.85</output><input id="f03-lam" type="range" min="0.5" max="1.5" step="0.05" value="0.85" data-f03-in="lam" disabled></div>
-    <div class="lab-ctrl"><label for="f03-roiic">竞争优势期增量 ROIIC</label><output data-f03-out="roiic">30%</output><input id="f03-roiic" type="range" min="8" max="35" step="1" value="30" data-f03-in="roiic" disabled></div>
-    <div class="lab-ctrl"><label for="f03-g">优势期年化增速 g</label><output data-f03-out="g">14%</output><input id="f03-g" type="range" min="2" max="26" step="1" value="14" data-f03-in="g" disabled></div>
+    <div class="lab-ctrl"><label for="f03-rf">近端无风险 r_f</label><output data-f03-out="rf">4.5%</output><input id="f03-rf" type="range" min="2.5" max="6.0" step="0.5" value="4.5" data-f03-in="rf" disabled></div>
+    <div class="lab-ctrl"><label for="f03-lam">经营风险 λ_u</label><output data-f03-out="lam">0.85</output><input id="f03-lam" type="range" min="0.5" max="1.5" step="0.05" value="0.85" data-f03-in="lam" disabled></div>
+    <div class="lab-ctrl"><label for="f03-roiic">增量 ROIIC</label><output data-f03-out="roiic">30%</output><input id="f03-roiic" type="range" min="8" max="35" step="1" value="30" data-f03-in="roiic" disabled></div>
+    <div class="lab-ctrl"><label for="f03-g">优势期增速 g</label><output data-f03-out="g">14%</output><input id="f03-g" type="range" min="2" max="26" step="1" value="14" data-f03-in="g" disabled></div>
     <div class="lab-ctrl"><label for="f03-tc">竞争优势持续年限 T_c</label><output data-f03-out="tc">8 年</output><input id="f03-tc" type="range" min="3" max="10" step="1" value="8" data-f03-in="tc" disabled></div>
   </div>
   <div class="lab-output">
     <div class="lab-kpis">
-      <div class="lab-kpi"><span>无杠杆资本成本 k_u</span><strong data-f03-out="ku">7.83%</strong></div>
-      <div class="lab-kpi"><span>所需再投资率 b</span><strong data-f03-out="reinv">47%</strong></div>
-      <div class="lab-kpi"><span>隐含 EV/NOPAT</span><strong class="is-pos" data-f03-out="mult">25.7×</strong></div>
+      <div class="lab-kpi"><span>资本成本 k_u</span><strong data-f03-out="ku">7.83%</strong></div>
+      <div class="lab-kpi"><span>再投资率 b</span><strong data-f03-out="reinv">47%</strong></div>
+      <div class="lab-kpi"><span>EV/NOPAT</span><strong class="is-pos" data-f03-out="mult">25.7×</strong></div>
     </div>
     <div class="lab-stack" aria-label="企业价值三层占比条">
       <i data-f03-seg="l1" style="width:43.6%;background:#4e8777">存量底座 44%</i>
       <i data-f03-seg="l2" style="width:43.3%;background:#145343">优势再投 43%</i>
-      <i data-f03-seg="l3" style="width:13.1%;background:#a8743f">稳态超额</i>
+      <i data-f03-seg="l3" style="width:13.1%;background:#a8743f">13%</i>
     </div>
+    <div class="lab-stack-legend"><span><i aria-hidden="true" style="background:#4e8777"></i>存量底座</span><span><i aria-hidden="true" style="background:#145343"></i>优势再投</span><span><i aria-hidden="true" style="background:#a8743f"></i>稳态超额</span></div>
     <div class="lab-kpis">
-      <div class="lab-kpi"><span>基期 10 元对应 EV</span><strong data-f03-out="ev">292.7 元</strong></div>
-      <div class="lab-kpi"><span>T_c 后现金流久期</span><strong class="is-warn" data-f03-out="tv-share">81%</strong></div>
-      <div class="lab-kpi"><span>稳态永续假设</span><strong>g 2.5% / ROIIC 12%</strong></div>
+      <div class="lab-kpi"><span data-f03-ev-lbl>基期 10 元 EV</span><strong data-f03-out="ev">292.7 元</strong></div>
+      <div class="lab-kpi"><span>终值现值占 EV</span><strong class="is-warn" data-f03-out="tv-share">81%</strong></div>
+      <div class="lab-kpi"><span>稳态 g / ROIIC</span><strong>2.5% / 12%</strong></div>
     </div>
-    <p class="lab-note" data-f03-note aria-live="polite">增量 ROIIC 跑赢资本成本 +22.2 pp：优势期再投资实打实贡献 43% 企业价值（稳态超额永续仅占 13%），合理 EV/NOPAT 为 25.7×；因 81% 现金流落在 T_c 之后，仍对利率与 λ_u 变动敏感。</p>
+    <p class="lab-note" data-f03-note aria-live="polite">增量 ROIIC 跑赢 k_u +22.2 pp：优势再投贡献 43% EV（稳态超额 13%），隐含 25.7×；终值现值占 EV 81%，对利率与 λ_u 敏感。</p>
   </div>
 </div>
-<figcaption>以基期 NOPAT = 10 元按经济构成拆分三层（存量零增长底座 NOPAT₀/k_u、优势期再投资净增与稳态超额永续），并单列 T_c 后现金流久期占比；切至“早期高成长”可体验再投资率 b > 100%、当期 FCF 为负仍创造正价值的机制。</figcaption>
+<figcaption>基期 NOPAT = 10 元、ERP 3.92%，按存量底座、优势期再投资与稳态超额（ROIIC 12%）拆三层；切至“早期高成长”可见 b > 100%、当期 FCF 为负仍创造正价值。</figcaption>
 </figure>
 
 ## 倍数只作输出校验：反推隐含倍数排查盲区 {#nb-f03-implied-multiples}
@@ -343,21 +361,25 @@ V_0 = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \frac{C}{(1+r)^3} + \cdots = \frac{C/(
 
 <figure class="flow-figure" id="nb-f03-check-fig">
 <div class="ff-head"><p class="ff-title">隐含倍数反推校验台：区分“周期峰值透支”与“前置折旧压制”</p><span class="ff-sub">现金流折现决定价值，隐含 P/E 与 EV/NOPAT 反向检验预期落差来源</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 190" role="img" aria-label="隐含倍数输出校验对照图：左侧 CAT 模型推算的价值 340.20 美元对应正常化中枢约 16 倍利润（λ=1.00, g=2.5%），而现价 623.94 美元隐含近 29 倍中枢利润，反推暴露出市场同时押注景气峰值永续与折现参数下移；右侧 AMZN 当期会计利润受 5 年服务器前置折旧压制令静态 P/E 表观偏高，而按路径现金流折现推出的 277.82 美元（含余量基准）对应产能消化后约 19 至 21 倍隐含 EV/NOPAT，澄清静态倍数假象。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="16" y="18" width="332" height="154" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="182" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">CAT：现价倍数暴露周期与折现双重透支</text>
-  <text x="32" y="72" font-size="11.5" fill="#3c4c44">• 折现价值 340.20 美元 → 隐含中枢 ~16× NOPAT</text>
-  <text x="32" y="96" font-size="11.5" fill="#b5483a">• 现价 623.94 美元 → 隐含中枢拉升至 ~29× NOPAT</text>
-  <text x="32" y="122" font-size="11" fill="#3c4c44">• 反推校验：即使按周期高点盈利看当期 P/E 不显极端，</text>
-  <text x="32" y="142" font-size="11" fill="#8f6033">  换算回跨周期中枢即暴露 λ 压至 0.86 与高稳态增速假设</text>
-  <rect x="372" y="18" width="332" height="154" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="538" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">AMZN：反推倍数穿透前置折旧的静态假象</text>
-  <text x="388" y="72" font-size="11.5" fill="#3c4c44">• 静态表象：密集投建期＋5 年服务器折旧压低当期利润</text>
-  <text x="388" y="96" font-size="11.5" fill="#23695a">• 折现基准 277.82 美元 → 爬坡后隐含 ~19–21× NOPAT</text>
-  <text x="388" y="122" font-size="11" fill="#3c4c44">• 反推校验：区分“扩产折旧错期导致静态 P/E 虚高”与</text>
-  <text x="388" y="142" font-size="11" fill="#23695a">  真正的商业回报恶化，避免被单年倍数筛选器误导</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-cols">
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">CAT：现价倍数暴露周期与折现双重透支</p>
+    <ul class="nb-step-list">
+      <li>折现价值 340.20 美元 → 隐含中枢 ~16× NOPAT</li>
+      <li style="color:#b5483a;font-weight:600">现价 623.94 美元 → 隐含中枢拉升至 ~29× NOPAT</li>
+      <li>即使按周期高点盈利看当期 P/E 不显极端，换算回跨周期中枢即暴露 λ 压至 0.86 与高稳态增速假设</li>
+    </ul>
+  </div>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">AMZN：反推倍数穿透前置折旧的静态假象</p>
+    <ul class="nb-step-list">
+      <li>静态表象：密集投建期＋部分服务器 5 年折旧压利</li>
+      <li class="is-em">折现基准 277.82 美元 → 爬坡后隐含 ~19–21× NOPAT</li>
+      <li>区分“扩产折旧错期导致静态 P/E 虚高”与真正的商业回报恶化，避免被单年倍数筛选器误导</li>
+    </ul>
+  </div>
+</div>
 </div>
 <figcaption>把折现结果翻译成隐含倍数，既能拦住自身终值假设失控，也能一眼读懂现价倍数背后的真实赌注。</figcaption>
 </figure>
@@ -365,9 +387,9 @@ V_0 = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \frac{C}{(1+r)^3} + \cdots = \frac{C/(
 拿到各条路径的企业级内在价值（EV）之后，距离普通股股东真正能装进口袋的每股价值还隔着整张资产负债表与融资契约——债务本金、金融子公司负债、表外未起租租约、扩产期外部发债或增发稀释，将在下一篇[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)逐一完成桥接。
 
 
-<script src="/notebook/staged-valuation/ui.js?v=20261202b" defer></script>
+<script src="/notebook/staged-valuation/ui.js?v=20261203c" defer></script>
 [^mauboussin-roic]: Michael J. Mauboussin & Dan Callahan，[Return on Invested Capital: How to Calculate ROIC and Handle Common Issues](https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_returnoninvestedcapital.pdf)，Morgan Stanley Investment Management，关于 NOPAT、ROIIC 与稳态估值倍数恒等式的推导。
-[^amzn-fy25]: Amazon.com, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm)，2026-02-06 提交，Note 1 服务器与网络设备折旧年限缩短至 5 年。
+[^amzn-fy25]: Amazon.com, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm)，2026-02-06 提交，Note 1 部分服务器与网络设备折旧年限缩短至 5 年。
 [^ko-fy25]: The Coca-Cola Company，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/21344/000002134426000016/ko-20251231.htm)，浓缩液轻资产模式与资本开支强度对照。
 [^msft-fy26]: Microsoft Corporation，[FY2026 业绩与财务报表（Form 8-K EX-99.1）](https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm)，截至 2026-06-30。
 [^mckinsey-roic]: Tim Koller, Marc Goedhart & David Wessels（McKinsey & Company），[A Long-Term Look at ROIC](https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/a-long-term-look-at-roic)，关于美股长期 ROIC 行业持久性与竞争优势期均值回归的实证统计。

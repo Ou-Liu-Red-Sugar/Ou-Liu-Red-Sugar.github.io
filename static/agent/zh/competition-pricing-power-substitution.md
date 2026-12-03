@@ -113,7 +113,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 上一篇[《成本结构与经营杠杆》](/zh/notebook/cost-structure-operating-leverage/)算过一笔敏感账：对一家均衡成本结构的公司，销量增长 10% 只能让营业利润增加 25%，而平均售价提高 10% 却能让营业利润跃升 50%；反过来，一旦上游原料涨价 10% 而无法向客户转嫁，薄利企业的利润便会大幅缩水。
@@ -128,47 +128,54 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d04-tco-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">定价权从哪来：客户全生命周期成本（TCO）与前后市场分化</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="tco" aria-pressed="true">替代方案与溢价上限</button><button type="button" data-ff-view-choice="otis" aria-pressed="false">前端让利 vs 后市场锁定</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="tco">
-<svg viewBox="0 0 720 190" role="img" aria-label="定价权上限推导图：客户次优替代方案的全生命周期成本（竞品单价加能耗运维加故障风险）加上迁移切换成本（接口重写、停机认证与数据迁出费），共同构成现供应商的最高可持续收费上限；高于现供应商自身单位成本但低于该上限的差额，即为可持续定价权空间。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="d04-t-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="18" y="24" width="206" height="142" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="121" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">1. 次优替代方案 TCO</text>
-  <text x="34" y="78" font-size="11.5" fill="#3c4c44">• 竞品或自建硬件购置价</text>
-  <text x="34" y="102" font-size="11.5" fill="#3c4c44">• 多期电费、耗材与人工运维</text>
-  <text x="34" y="126" font-size="11.5" fill="#b5483a">• 良率波动与停机事故损失</text>
-  <text x="121" y="152" text-anchor="middle" font-size="11" fill="#5e6d65">客户不换供应商的外部基准</text>
-  <line x1="224" y1="95" x2="262" y2="95" stroke="#23695a" stroke-width="2" marker-end="url(#d04-t-g)"/>
-  <text x="243" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">＋</text>
-  <rect x="268" y="24" width="206" height="142" rx="10" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
-  <text x="371" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">2. 一次性切换摩擦</text>
-  <text x="284" y="78" font-size="11.5" fill="#3c4c44">• 代码重写与系统重新验证</text>
-  <text x="284" y="102" font-size="11.5" fill="#3c4c44">• 医生／工程师操作习惯重训</text>
-  <text x="284" y="126" font-size="11.5" fill="#3c4c44">• 云数据迁出费与合规重审</text>
-  <text x="371" y="152" text-anchor="middle" font-size="11" fill="#5e6d65">只有新方案省够多才值得搬家</text>
-  <line x1="474" y1="95" x2="512" y2="95" stroke="#23695a" stroke-width="2" marker-end="url(#d04-t-g)"/>
-  <text x="493" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">＝</text>
-  <rect x="518" y="24" width="184" height="142" rx="10" fill="#23695a"/>
-  <text x="610" y="52" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">最高可持续定价上限</text>
-  <text x="610" y="84" text-anchor="middle" font-size="12" fill="#e5efe9">报价低于上限：客户留存</text>
-  <text x="610" y="110" text-anchor="middle" font-size="12" fill="#fce8e5">报价刺穿上限：触发替代</text>
-  <text x="610" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#f5e6d3">留有余地比榨干溢价更长久</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="tco">
+<div class="nb-flow has-lbl">
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">1. 次优替代方案 TCO</p>
+    <ul class="nb-step-list">
+      <li>竞品或自建硬件购置价 · 多期电费、耗材与人工运维</li>
+      <li style="color:#b5483a">良率波动与停机事故损失</li>
+    </ul>
+    <p class="nb-step-foot">客户不换供应商的外部基准</p>
+  </div>
+  <span class="nb-arrow-lbl" style="--lbl-c:#23695a">＋</span>
+  <div class="nb-step">
+    <p class="nb-step-title">2. 一次性切换摩擦</p>
+    <ul class="nb-step-list">
+      <li>代码重写与系统重新验证 · 操作习惯重训</li>
+      <li>云数据迁出费与合规重审</li>
+    </ul>
+    <p class="nb-step-foot">只有新方案省够多才值得搬家</p>
+  </div>
+  <span class="nb-arrow-lbl" style="--lbl-c:#23695a">＝</span>
+  <div class="nb-step is-solid-core">
+    <p class="nb-step-title">最高可持续定价上限</p>
+    <ul class="nb-step-list">
+      <li>低于上限：客户留存 · 刺穿上限：触发替代</li>
+    </ul>
+    <p class="nb-step-foot">留有余地比榨干溢价更长久</p>
+  </div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="otis" hidden>
-<svg viewBox="0 0 720 190" role="img" aria-label="Otis Worldwide（OTIS）FY2025 前后市场定价权分化：前端新梯销售面对地产商多品牌同时比价，营业利润率薄且随建筑周期起伏；后端维保与更新改造依托全球约 250 万台装机底座、法定特种设备安全年检与高密度技师路线，贡献全公司绝大部分营业利润并保持高续约率。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="18" y="24" width="326" height="142" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="181" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8f6033">前端：新梯设备竞标（New Equipment）</text>
-  <text x="36" y="80" font-size="11.5" fill="#3c4c44">• 买方状态：开发商建楼时无历史包袱，多家同台压价</text>
-  <text x="36" y="104" font-size="11.5" fill="#3c4c44">• 替代难度：图纸阶段换品牌几乎零切换成本</text>
-  <text x="36" y="130" font-size="12" font-weight="700" fill="#b5483a">→ 设备毛利偏薄，主要承担“装机入口”角色</text>
-  <text x="36" y="152" font-size="10.5" fill="#5e6d65">受新建地产开工周期波动直接冲击</text>
-  <rect x="376" y="24" width="326" height="142" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
-  <text x="539" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23695a">后端：维保与改造（Service · 约 250 万台底座）</text>
-  <text x="394" y="80" font-size="11.5" fill="#3c4c44">• 买方状态：电梯已封入井道，楼宇停梯遭租户投诉</text>
-  <text x="394" y="104" font-size="11.5" fill="#3c4c44">• 锁定机制：原厂备件 ＋ 法定年检 ＋ 站点密度</text>
-  <text x="394" y="130" font-size="12" font-weight="700" fill="#23695a">→ 顺畅传导人工通胀，贡献公司逾九成营业利润</text>
-  <text x="394" y="152" font-size="10.5" fill="#5e6d65">来源：Otis Worldwide FY2025 Form 10-K 分部披露</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="otis" hidden>
+<div class="nb-cols">
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">前端：新梯设备竞标（New Equipment）</p>
+    <ul class="nb-step-list">
+      <li>开发商建楼无历史包袱，多家同台压价；图纸阶段换品牌近乎零成本</li>
+      <li style="color:#b5483a;font-weight:700">→ 设备毛利偏薄，主要承担“装机入口”角色</li>
+    </ul>
+    <p class="nb-step-foot">受新建地产开工周期波动直接冲击</p>
+  </div>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">后端：维保与改造（Service · 约 250 万台底座）</p>
+    <ul class="nb-step-list">
+      <li>电梯封入井道、停梯遭投诉；原厂备件＋法定年检＋站点密度锁定</li>
+      <li class="is-em">→ 顺畅传导人工通胀，贡献公司逾九成营业利润</li>
+    </ul>
+    <p class="nb-step-foot">来源：Otis Worldwide FY2025 Form 10-K 分部披露</p>
+  </div>
+</div>
 </div>
 <figcaption>点击切换一般机制与工业装机实例。同一家公司的不同收费环节，因客户所处决策时点不同而拥有悬殊的议价权。</figcaption>
 </figure>
@@ -183,29 +190,28 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d04-lockin-fig">
 <div class="ff-head"><p class="ff-title">切换壁垒与买方集中度制衡：何时锁定客户，何时触发自研</p><span class="ff-sub">客户越分散越易维持溢价；买方高度集中且负载标准化时，自建与双源采购会给提价封顶</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 195" role="img" aria-label="三类锁定与买方反制对照：左侧生态与配方锁定（如 NVDA CUDA 软件栈、ASML 光刻工艺协同）及法规与装机锁定（如 ISRG 外科培训、OTIS 井道维保）在分散客户群中维持强定价权；右侧当少数超大买方占需求过半且单一推理或内部负载规模够大时，买方可通过自研专用芯片（如 GOOGL TPU、AMZN Trainium）与多源认证摊薄固定研发成本，给通用供应商的长期毛利率封顶。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="d04-l-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
-  <rect x="16" y="20" width="214" height="154" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="123" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">生态与工艺配方锁定</text>
-  <text x="32" y="74" font-size="11.5" fill="#3c4c44">• 开发者工具链与算子库依赖</text>
-  <text x="32" y="96" font-size="11.5" fill="#3c4c44">• 晶圆厂掩模与良率协同调校</text>
-  <text x="32" y="122" font-size="11" fill="#5e6d65">实例：NVDA CUDA · ASML EUV</text>
-  <text x="32" y="150" font-size="11.5" font-weight="700" fill="#23695a">客户分散时议价权极强</text>
-  <rect x="248" y="20" width="214" height="154" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="355" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">法规认证与装机网络锁定</text>
-  <text x="264" y="74" font-size="11.5" fill="#3c4c44">• 医疗／航空严苛准入与培训</text>
-  <text x="264" y="96" font-size="11.5" fill="#3c4c44">• 区域维保站点密度规模效应</text>
-  <text x="264" y="122" font-size="11" fill="#5e6d65">实例：ISRG 耗材 · OTIS 维保</text>
-  <text x="264" y="150" font-size="11.5" font-weight="700" fill="#23695a">按年温和提价跑赢通胀</text>
-  <line x1="462" y1="97" x2="486" y2="97" stroke="#b5483a" stroke-width="2" marker-end="url(#d04-l-r)"/>
-  <rect x="492" y="20" width="212" height="154" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="598" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">买方高度集中时的反制天花板</text>
-  <text x="508" y="74" font-size="11.5" fill="#3c4c44">• 单一买方体量足以摊薄自研研发</text>
-  <text x="508" y="96" font-size="11.5" fill="#3c4c44">• 内部标准化负载切入自研芯片</text>
-  <text x="508" y="122" font-size="11" fill="#5e6d65">实例：GOOGL TPU · AMZN Trainium</text>
-  <text x="508" y="150" font-size="11.5" font-weight="700" fill="#b5483a">无需全面取代即可压制续约溢价</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-fork is-2stage">
+  <div class="nb-branches">
+    <div class="nb-step is-core">
+      <p class="nb-step-title">生态与工艺配方锁定</p>
+      <p class="nb-step-text">开发者工具链、算子库与掩模良率协同（NVDA CUDA · ASML EUV）→ 客户分散时议价权极强</p>
+    </div>
+    <div class="nb-step is-core">
+      <p class="nb-step-title">法规认证与装机网络锁定</p>
+      <p class="nb-step-text">医疗／航空严苛准入与区域维保密度（ISRG 耗材 · OTIS 维保）→ 按年温和提价跑赢通胀</p>
+    </div>
+  </div>
+  <span class="nb-arrow is-risk" aria-hidden="true"></span>
+  <div class="nb-step is-risk">
+    <p class="nb-step-title">买方高度集中时的反制天花板</p>
+    <ul class="nb-step-list">
+      <li>单一买方体量足以摊薄自研研发，内部标准化负载切入自研芯片</li>
+      <li>实例：GOOGL TPU · AMZN Trainium</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#b5483a;font-weight:700">无需全面取代即可压制续约溢价</p>
+  </div>
+</div>
 </div>
 <figcaption>自研替代不必在所有场景击败通用龙头；只要切走买方内部三成以上高确定性负载，就能在采购谈判桌上形成实质制衡。</figcaption>
 </figure>
@@ -220,52 +226,23 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d04-moat-vs-scarcity-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">高毛利的两种命运：短期紧缺溢价 vs. 跨周期长期壁垒</p><div class="ff-switch" role="group" aria-label="切换对照" hidden><button type="button" data-ff-view-choice="scarcity" aria-pressed="true">紧缺溢价自毁回路</button><button type="button" data-ff-view-choice="matrix" aria-pressed="false">四维判别标尺</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="scarcity">
-<svg viewBox="0 0 720 185" role="img" aria-label="短期紧缺溢价自毁回路（以存储芯片为例）：需求脉冲叠加前期减产令现货与长协价暴涨（如 MU 紧缺期毛利率冲向约 81%），高回报随即诱发全行业每年逾 500 亿美元资本开支扩产；因颗粒接口标准化，4 至 6 个季度新晶圆产能集中落地后，价格与毛利率顺势向现金成本回落。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="d04-s-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker><marker id="d04-s-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
-  <rect x="16" y="34" width="154" height="116" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="93" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">1. 供需错配缺货</text>
-  <text x="93" y="88" text-anchor="middle" font-size="11.5" fill="#3c4c44">前期低谷砍 CapEx</text>
-  <text x="93" y="110" text-anchor="middle" font-size="11.5" fill="#3c4c44">遇上新需求脉冲</text>
-  <text x="93" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#8f6033">现货与合约跳涨</text>
-  <line x1="170" y1="92" x2="196" y2="92" stroke="#a8743f" stroke-width="2" marker-end="url(#d04-s-a)"/>
-  <rect x="202" y="34" width="154" height="116" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="279" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">2. 峰值利润假象</text>
-  <text x="279" y="88" text-anchor="middle" font-size="11.5" fill="#3c4c44">MU 紧缺期毛利率</text>
-  <text x="279" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">冲高至 ~81%</text>
-  <text x="279" y="134" text-anchor="middle" font-size="11" fill="#5e6d65">看似护城河极宽</text>
-  <line x1="356" y1="92" x2="382" y2="92" stroke="#b5483a" stroke-width="2" marker-end="url(#d04-s-r)"/>
-  <rect x="388" y="34" width="154" height="116" rx="9" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="465" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b5483a">3. 同行同步扩产</text>
-  <text x="465" y="88" text-anchor="middle" font-size="11.5" fill="#3c4c44">三巨头同投重金</text>
-  <text x="465" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#b5483a">单家 CapEx 逾 500 亿</text>
-  <text x="465" y="134" text-anchor="middle" font-size="11" fill="#5e6d65">接口标准可互换</text>
-  <line x1="542" y1="92" x2="568" y2="92" stroke="#b5483a" stroke-width="2" marker-end="url(#d04-s-r)"/>
-  <rect x="574" y="34" width="130" height="116" rx="9" fill="#b5483a"/>
-  <text x="639" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">4. 溢价均值回归</text>
-  <text x="639" y="92" text-anchor="middle" font-size="11.5" fill="#fce8e5">4–6 季产能落地</text>
-  <text x="639" y="114" text-anchor="middle" font-size="11.5" fill="#fce8e5">客户多源比价</text>
-  <text x="639" y="136" text-anchor="middle" font-size="10.5" fill="#f7d6d0">不可按峰值给永续估值</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="scarcity">
+<div class="nb-flow-4">
+  <div class="nb-step is-warn"><p class="nb-step-title">1. 供需错配缺货</p><p class="nb-step-text">前期低谷砍 CapEx 遇上新需求脉冲，现货与合约跳涨</p></div>
+  <span class="nb-arrow is-warn" aria-hidden="true"></span>
+  <div class="nb-step is-core"><p class="nb-step-title">2. 峰值利润假象</p><p class="nb-step-text">MU 紧缺期毛利率冲高至 <strong>~81%</strong>，看似护城河极宽</p></div>
+  <span class="nb-arrow is-risk" aria-hidden="true"></span>
+  <div class="nb-step is-risk"><p class="nb-step-title">3. 同行同步扩产</p><p class="nb-step-text">三巨头同投重金，单家 CapEx 逾 <strong>500 亿</strong>，接口标准可互换</p></div>
+  <span class="nb-arrow is-risk" aria-hidden="true"></span>
+  <div class="nb-step is-solid-risk"><p class="nb-step-title">4. 溢价均值回归</p><p class="nb-step-text">4–6 季产能落地、客户多源比价；不可按峰值给永续估值</p></div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="matrix" hidden>
-<svg viewBox="0 0 720 190" role="img" aria-label="短期紧缺溢价与长期竞争壁垒四维对比：产品接口维度，标准化颗粒或航运舱位易互换，对比专有生态或品牌心智；扩产门槛维度，买设备即可扩产对比良率学习曲线与独家供应链；低谷期表现维度，跌破盈亏平衡对比仍保持正自由现金流与稳健利润率；实证样本分别为 MU 存储周期 vs TSM 先进制程、ASML EUV 及 KO 浓缩液。" xmlns="http://www.w3.org/2000/svg">
-  <text x="22" y="28" font-size="12" font-weight="700" fill="#5e6d65">判别维度</text>
-  <text x="195" y="28" font-size="12" font-weight="700" fill="#b5483a">短期产能紧缺溢价（如存储／航运）</text>
-  <text x="465" y="28" font-size="12" font-weight="700" fill="#23695a">跨周期长期定价权（如光刻／代工／品牌）</text>
-  <line x1="18" y1="38" x2="702" y2="38" stroke="#dfe5dc"/>
-  <text x="22" y="68" font-size="12.5" font-weight="700" fill="#22392f">产品替代性</text>
-  <text x="195" y="68" font-size="12" fill="#3c4c44">JEDEC 标准接口，认证通过即可切份额</text>
-  <text x="465" y="68" font-size="12" fill="#23695a">底层设计库、EUV 光源或消费习惯深度绑定</text>
-  <line x1="18" y1="84" x2="702" y2="84" stroke="#eef1ec"/>
-  <text x="22" y="112" font-size="12.5" font-weight="700" fill="#22392f">砸钱能否复制</text>
-  <text x="195" y="112" font-size="12" fill="#3c4c44">三家寡头同步买设备即可在 1–2 年扩出产能</text>
-  <text x="465" y="112" font-size="12" fill="#23695a">砸下千亿美元厂房仍卡在良率曲线（如 INTC）</text>
-  <line x1="18" y1="128" x2="702" y2="128" stroke="#eef1ec"/>
-  <text x="22" y="156" font-size="12.5" font-weight="700" fill="#22392f">行业退坡表现</text>
-  <text x="195" y="156" font-size="12" fill="#b5483a">单价腰斩，毛利率随稼动率剧烈俯冲</text>
-  <text x="465" y="156" font-size="12" fill="#23695a">守住净价不打折，温和提价消化成本通胀</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="matrix" hidden>
+<div class="nb-branches">
+  <div class="nb-pair-row" style="--row-c:#b5483a"><div class="nb-pair-a"><strong>产品替代性</strong><span style="color:#b5483a">紧缺溢价：</span>JEDEC 标准接口，认证通过即可切份额</div><div class="nb-pair-b"><span style="color:#145343">长期壁垒：</span>底层设计库、EUV 光源或消费习惯深度绑定</div></div>
+  <div class="nb-pair-row" style="--row-c:#b5483a"><div class="nb-pair-a"><strong>砸钱能否复制</strong><span style="color:#b5483a">紧缺溢价：</span>三家寡头同步买设备 1–2 年即可扩出产能</div><div class="nb-pair-b"><span style="color:#145343">长期壁垒：</span>砸下千亿美元厂房仍卡在良率曲线（如 INTC）</div></div>
+  <div class="nb-pair-row" style="--row-c:#b5483a"><div class="nb-pair-a"><strong>行业退坡表现</strong><span style="color:#b5483a">紧缺溢价：</span>单价腰斩，毛利率随稼动率剧烈俯冲</div><div class="nb-pair-b"><span style="color:#145343">长期壁垒：</span>守住净价不打折，温和提价消化成本通胀（TSM／ASML／KO）</div></div>
+</div>
 </div>
 <figcaption>点击切换传导回路与四维标尺。紧缺期赚的是时间差的钱，长期壁垒赚的是对手明知暴利却造不出来的钱。</figcaption>
 </figure>
@@ -280,25 +257,25 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d04-evidence-fig">
 <div class="ff-head"><p class="ff-title">检验竞争壁垒成色的四类一手非价格证据</p><span class="ff-sub">不看二级市场股价涨跌，在利润表恶化前从量价、条款、扩产与留存率核查真相</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 190" role="img" aria-label="四类非价格竞争证据核查面板：一、净价与销量配合（提价后销量与份额稳住为真定价权，靠加大返利折让或硬件打包让利保收入为松动信号）；二、合同与信用条款（预收订金增加代表卖方强势，放宽账期、厂商融资膨胀或签巨额表外租赁兜底代表暗中让步）；三、供给侧资本开支密度（核查同行扩产总额与下游大客户自研流片进度）；四、存量留存与后市场续约（追踪软件净留存率 NRR 与工业维保合同流失率）。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="16" y="16" width="332" height="72" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="32" y="40" font-size="12.5" font-weight="700" fill="#23695a">① 净实现价格与返利折让（Gross-to-Net）</text>
-  <text x="32" y="62" font-size="11.5" fill="#3c4c44">核查目录提价有否被渠道返利、云消费抵扣券或</text>
-  <text x="32" y="79" font-size="11.5" fill="#5e6d65">整机打包让利暗中抵消；真壁垒体现为量稳净价升</text>
-  <rect x="372" y="16" width="332" height="72" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="388" y="40" font-size="12.5" font-weight="700" fill="#8f6033">② 收款账期与表外增信让步</text>
-  <text x="388" y="62" font-size="11.5" fill="#3c4c44">目录价未降，但应收账款拉长、厂商融资激增或</text>
-  <text x="388" y="79" font-size="11.5" fill="#b5483a">被迫替下游签租赁残值兜底，实为隐性降价促销</text>
-  <rect x="16" y="102" width="332" height="72" rx="9" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.3"/>
-  <text x="32" y="126" font-size="12.5" font-weight="700" fill="#22392f">③ 同行扩产强度与客户自研进度</text>
-  <text x="32" y="148" font-size="11.5" fill="#3c4c44">汇总全行业在建工程与 CapEx／折旧倍数，跟踪</text>
-  <text x="32" y="165" font-size="11.5" fill="#5e6d65">前五大买方自研替代方案的实际部署占比</text>
-  <rect x="372" y="102" width="332" height="72" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="388" y="126" font-size="12.5" font-weight="700" fill="#23695a">④ 存量净留存率（NRR）与后市场流失率</text>
-  <text x="388" y="148" font-size="11.5" fill="#3c4c44">软件看老客户净金额留存率（如 SNOW NRR），</text>
-  <text x="388" y="165" font-size="11.5" fill="#5e6d65">设备看装机底座维保续签率与第三方副厂件渗透</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-cols">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">① 净实现价格与返利折让（Gross-to-Net）</p>
+    <p class="nb-step-text">核查目录提价有否被渠道返利、云消费抵扣券或整机打包让利暗中抵消；真壁垒体现为量稳净价升。</p>
+  </div>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">② 收款账期与表外增信让步</p>
+    <p class="nb-step-text">目录价未降，但应收账款拉长、厂商融资激增或被迫替下游签租赁残值兜底，实为隐性降价促销。</p>
+  </div>
+  <div class="nb-step">
+    <p class="nb-step-title">③ 同行扩产强度与客户自研进度</p>
+    <p class="nb-step-text">汇总全行业在建工程与 CapEx／折旧倍数，跟踪前五大买方自研替代方案的实际部署占比。</p>
+  </div>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">④ 存量净留存率（NRR）与后市场流失率</p>
+    <p class="nb-step-text">软件看老客户净金额留存率（如 SNOW NRR），设备看装机底座维保续签率与第三方副厂件渗透。</p>
+  </div>
+</div>
 </div>
 <figcaption>名义售价往往最后才松动；信用条件放宽、返利增加与老客户扩用放缓，通常会比毛利率下滑早一至三个季度亮灯。</figcaption>
 </figure>

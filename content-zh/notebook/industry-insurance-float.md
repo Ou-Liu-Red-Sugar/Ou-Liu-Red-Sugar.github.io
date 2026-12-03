@@ -8,7 +8,7 @@
   "translationKey": "zh-industry-insurance-float"
 }
 
-普通企业借钱扩张要付利息，到期还得还本；保险公司却能先从成千上万名投保人手里收进保费，把钱投入债券等生息资产（受监管风险资本金 RBC 约束，普通险企约八至九成配置于高评级债券，仅像 Berkshire Hathaway 这类资本盈余极其雄厚的特例才大幅配置股票），等到日后出险再赔付。Berkshire Hathaway（BRK.A／BRK.B）在 2025 年末手里握着约 **1,760 亿美元**保险浮存金，当年不但一分钱利息没付，还从承保端净赚 94.6 亿美元税前利润，再叠加 125.1 亿美元税后保险投资收益。[^brk]
+普通企业借钱扩张要付利息，到期还得还本；保险公司却能先从成千上万名投保人手里收进保费，把钱投入债券等生息资产（受监管风险资本金 RBC 约束，险企投资组合通常以固定收益为主，大幅配置股票的 Berkshire Hathaway 属于少数），等到日后出险再赔付。Berkshire Hathaway（BRK.A／BRK.B）在 2025 年末手里握着约 **1,760 亿美元**保险浮存金，当年不但一分钱利息没付，还从承保端净赚 94.6 亿美元税前利润，再叠加 125.1 亿美元税后保险投资收益。[^brk]
 
 前序主线[《客户、产品与收费方式》](/zh/notebook/customers-products-pricing/#nb-d01-finance-flow)和[《收入增长与市场预期》](/zh/notebook/revenue-growth-expectations/#nb-d02-fin-revenue)已经立住了保险账本的底线：签单保费要随保障期分摊确认，收进来的钱同时挂着巨额未来赔付负债。作为独立行业深潜专题，本篇拆解保险业独有的四套核心机制：**浮存金成本、综合成本率拆解、长短尾准备金周期，以及为何保险估值要盯 `P/B` 与 `ROE`**。
 
@@ -18,34 +18,35 @@
 
 <figure class="flow-figure" id="nb-n08-float-cycle">
 <div class="ff-head"><p class="ff-title">保险双引擎闭环：先收保费沉淀浮存金，承保决定资金成本（BRK 2025）</p><span class="ff-sub">承保盈利 94.6 亿 ÷ 平均浮存金 1,735 亿 ≈ 负 5.5% 资金成本</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 205" role="img" aria-label="BRK 2025 保险双引擎闭环：投保人预缴保费沉淀为 1,760 亿美元浮存金池，一端产生 94.6 亿美元税前承保盈利（税后 72.6 亿），使浮存金成本约为 −5.5%，另一端投入资产组合产生 125.1 亿美元税后投资收益。" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <marker id="n08-m-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
-    <marker id="n08-m-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
-  </defs>
-  <rect x="20" y="54" width="152" height="96" rx="10" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.3"/>
-  <text x="96" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="#22392f">投保人预缴</text>
-  <text x="96" y="116" text-anchor="middle" font-size="12.5" fill="#5e6d65">先收保费、后赔付</text>
-  <line x1="172" y1="102" x2="212" y2="102" stroke="#23695a" stroke-width="2" marker-end="url(#n08-m-s)"/>
-  <rect x="218" y="42" width="186" height="120" rx="11" fill="#f3f8f4" stroke="#23695a" stroke-width="1.6"/>
-  <text x="311" y="74" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23695a">浮存金负债池</text>
-  <text x="311" y="108" text-anchor="middle" font-size="22" font-weight="700" fill="#22392f">1,760 亿美元</text>
-  <text x="311" y="136" text-anchor="middle" font-size="12" fill="#5e6d65">未付赔款＋未赚保费</text>
-  <path d="M404 78 L458 56" fill="none" stroke="#23695a" stroke-width="2" marker-end="url(#n08-m-s)"/>
-  <path d="M404 126 L458 148" fill="none" stroke="#a8743f" stroke-width="2" marker-end="url(#n08-m-a)"/>
-  <rect x="466" y="20" width="234" height="72" rx="10" fill="#23695a"/>
-  <text x="583" y="48" text-anchor="middle" font-size="13" fill="#e5efe9">承保利润（成本 −5.5%）</text>
-  <text x="583" y="75" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">税前 94.6 亿美元</text>
-  <rect x="466" y="112" width="234" height="72" rx="10" fill="#a8743f"/>
-  <text x="583" y="140" text-anchor="middle" font-size="13" fill="#f9efe3">保险投资收益</text>
-  <text x="583" y="167" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">税后 125.1 亿美元</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-fork">
+  <div class="nb-step">
+    <p class="nb-step-title">投保人预缴</p>
+    <p class="nb-step-text">先收保费、后赔付</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">浮存金负债池</p>
+    <p class="nb-kpi-big">1,760 亿美元</p>
+    <p class="nb-step-foot">未付赔款＋未赚保费</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-branches">
+    <div class="nb-step is-solid-core">
+      <p class="nb-step-title">承保利润（成本 −5.5%）</p>
+      <p class="nb-kpi-big">税前 94.6 亿美元</p>
+    </div>
+    <div class="nb-step is-warn">
+      <p class="nb-step-title">保险投资收益</p>
+      <p class="nb-kpi-big">税后 125.1 亿美元</p>
+    </div>
+  </div>
+</div>
 </div>
 <figcaption>数据来自 BRK FY2025 Form 10-K（K-35、K-40）。平均浮存金取 2024 年末 1,710 亿与 2025 年末 1,760 亿均值 1,735 亿美元；一旦综合成本率突破 100%，浮存金成本即转正。</figcaption>
 </figure>
 
-看懂浮存金，千万不要把它误解成“白捡的无风险杠杆”。这笔钱到底便不便宜、安不安全，完全取决于**承保结果**与**留存稳定性**两条底线。<span data-text-versions id="nb-n08-float-text-1">浮存金成本由税前承保盈亏除以平均浮存金衡量；只有当综合成本率长期压在 100% 以下时，它才变成负成本资金<span data-text-detail>（以 BRK 2025 为例，税前承保盈利 94.6 亿美元除以 2024—2025 年末浮存金均值 1,735 亿美元，对应约 −5.5% 的负成本；同期 Chubb 账上未付赔款准备金 880.2 亿加未赚保费 262.8 亿支撑起 1,687 亿美元投资资产，在 85.7% 综合成本率下实现承保与投资双轮盈利。反过来，如果一家公司为冲规模乱降价、把综合成本率做到 105%，这笔浮存金就比发高收益债还贵，且随时可能因客户流失或集中理赔骤然缩水）</span>。[^cb]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+看懂浮存金，千万不要把它误解成“白捡的无风险杠杆”。这笔钱到底便不便宜、安不安全，完全取决于**承保结果**与**留存稳定性**两条底线。<span data-text-versions id="nb-n08-float-text-1">浮存金成本由税前承保盈亏除以平均浮存金衡量；只有当综合成本率长期压在 100% 以下时，它才变成负成本资金<span data-text-detail>（以 BRK 2025 为例，税前承保盈利 94.6 亿美元除以 2024—2025 年末浮存金均值 1,735 亿美元，对应约 −5.5% 的负成本；同期 Chubb 账上未付赔款准备金 880.2 亿加未赚保费 262.8 亿支撑起 1,687 亿美元投资资产，在 85.7% 综合成本率下实现承保与投资双轮盈利。反过来，如果一家公司为冲规模乱降价、把综合成本率做到 105%，浮存金成本便转为正值（实际资金成本还取决于已赚保费与浮存金之比），且随时可能因客户流失或集中理赔骤然缩水）</span>。[^cb]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 综合成本率：剥离天气运气与渠道结构 {#nb-n08-combined}
 
@@ -59,49 +60,26 @@
 
 <figure class="flow-figure" id="nb-n08-combined-ratio" data-ff-views>
 <div class="ff-head"><p class="ff-title">综合成本率透视镜：剥离巨灾与渠道费用结构（2025）</p><div class="ff-switch" role="group" aria-label="切换保险公司视图" hidden><button type="button" data-ff-view-choice="cb" aria-pressed="true">CB 85.7% 拆解</button><button type="button" data-ff-view-choice="brk" aria-pressed="false">BRK 渠道对照</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="cb">
-<svg viewBox="0 0 720 225" role="img" aria-label="Chubb 2025 财险综合成本率 85.7% 瀑布拆解：当年剔巨灾正常赔付 55.3%，加巨灾赔付 6.3%，减往年准备金有利释放 2.5%，得报告赔付率 59.1%；加保单获取与管理费用率 26.6%，合计 85.7%，距 100% 盈亏线留出 14.3% 承保利润。" xmlns="http://www.w3.org/2000/svg">
-  <line x1="566" y1="22" x2="566" y2="196" stroke="#b5483a" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="566" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#b5483a">100% 盈亏线</text>
-  <text x="20" y="42" font-size="13" fill="#3c4c44">当年正常赔付</text>
-  <rect x="166" y="26" width="221" height="22" rx="4" fill="#6b9f8c"/>
-  <text x="398" y="42" font-size="13" font-weight="700" fill="#22392f">55.3%</text>
-  <text x="20" y="76" font-size="13" fill="#b5483a">+ 巨灾赔付</text>
-  <rect x="387" y="60" width="25" height="22" rx="3" fill="#c98878"/>
-  <text x="424" y="76" font-size="13" font-weight="700" fill="#b5483a">+6.3%</text>
-  <text x="20" y="110" font-size="13" fill="#23695a">− 往年释放</text>
-  <rect x="402" y="94" width="10" height="22" rx="2" fill="#23695a"/>
-  <text x="424" y="110" font-size="13" font-weight="700" fill="#23695a">−2.5%（保守释放）</text>
-  <text x="20" y="144" font-size="13" fill="#8f6033">+ 费用率</text>
-  <rect x="402" y="128" width="106" height="22" rx="3" fill="#a8743f"/>
-  <text x="578" y="144" font-size="12.5" font-weight="600" fill="#8f6033">26.6%（佣金+管理）</text>
-  <text x="20" y="182" font-size="13.5" font-weight="700" fill="#23695a">合计 85.7%</text>
-  <rect x="166" y="164" width="343" height="24" rx="4" fill="#23695a"/>
-  <rect x="509" y="164" width="57" height="24" rx="4" fill="#e5efe9" stroke="#23695a" stroke-dasharray="3 2"/>
-  <text x="578" y="181" font-size="13.5" font-weight="700" fill="#23695a">赚 14.3%</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="cb">
+<div class="nb-wf">
+  <div class="nb-wf-row"><span class="nb-wf-lbl">当年正常赔付</span><span class="nb-wf-meta"><strong>55.3%</strong></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-mark" style="--x:95.24%;--mark-c:#b5483a"></i><i class="nb-wf-bar" style="--start:0%;--len:52.67%;--bar-c:#6b9f8c"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#b5483a">+ 巨灾赔付</span><span class="nb-wf-meta"><strong class="is-neg">+6.3%</strong></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-mark" style="--x:95.24%;--mark-c:#b5483a"></i><i class="nb-wf-bar" style="--start:52.67%;--len:6.00%;--bar-c:#c98878"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">− 往年释放</span><span class="nb-wf-meta"><strong>−2.5%</strong><span>保守释放 · 报告赔付 59.1%</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-mark" style="--x:95.24%;--mark-c:#b5483a"></i><i class="nb-wf-bar" style="--start:56.29%;--len:2.38%;--bar-c:#23695a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#8f6033">+ 费用率</span><span class="nb-wf-meta"><strong class="is-warn">26.6%</strong><span>佣金＋管理</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-mark" style="--x:95.24%;--mark-c:#b5483a"></i><i class="nb-wf-bar" style="--start:56.29%;--len:25.33%;--bar-c:#a8743f"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">合计 85.7%</span><span class="nb-wf-meta"><strong>赚 14.3%</strong><span>距 100% 盈亏线</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-mark" style="--x:95.24%;--mark-c:#b5483a"></i><i class="nb-wf-bar" style="--start:0%;--len:81.62%;--bar-c:#23695a"></i><i class="nb-wf-bar" style="--start:81.62%;--len:13.62%;--bar-c:#d4e8de"></i></div></div>
+  <div class="nb-wf-scale-wrap"><div class="nb-div-scale" aria-hidden="true"><span style="left:0%;transform:none">0%</span><span style="left:47.62%">50%</span><span class="is-warn" style="left:95.24%;transform:translateX(-100%)">100% 盈亏线</span></div></div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="brk" hidden>
-<svg viewBox="0 0 720 195" role="img" aria-label="BRK 2025 直销车险 GEICO 与商业直保 BH Primary 综合成本率构成对照：GEICO 赔付率 72.3% 加极低直销费用率 12.4% 合计 84.7%（税前赚 68.2 亿）；BH Primary 赔付率 66.9% 加商业经纪费用率 28.9% 合计 95.8%（税前赚 7.9 亿）。" xmlns="http://www.w3.org/2000/svg">
-  <line x1="566" y1="22" x2="566" y2="165" stroke="#b5483a" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="566" y="183" text-anchor="middle" font-size="12" font-weight="700" fill="#b5483a">100%</text>
-  <rect x="166" y="16" width="14" height="12" rx="2" fill="#23695a"/>
-  <text x="188" y="27" font-size="12.5" fill="#23695a">赔付率</text>
-  <rect x="266" y="16" width="14" height="12" rx="2" fill="#a8743f"/>
-  <text x="288" y="27" font-size="12.5" fill="#8f6033">费用率</text>
-  <text x="20" y="78" font-size="13.5" font-weight="700" fill="#22392f">GEICO 直销车险</text>
-  <rect x="166" y="58" width="289" height="30" rx="4" fill="#23695a"/>
-  <rect x="457" y="58" width="50" height="30" rx="4" fill="#a8743f"/>
-  <text x="310" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">72.3%</text>
-  <text x="482" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">12.4%</text>
-  <text x="578" y="78" font-size="13.5" font-weight="700" fill="#23695a">84.7%（赚 68.2 亿）</text>
-  <text x="20" y="138" font-size="13.5" font-weight="700" fill="#22392f">BH Primary 商险</text>
-  <rect x="166" y="118" width="268" height="30" rx="4" fill="#23695a"/>
-  <rect x="436" y="118" width="115" height="30" rx="4" fill="#a8743f"/>
-  <text x="300" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">66.9%</text>
-  <text x="493" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">28.9%</text>
-  <text x="578" y="138" font-size="13.5" font-weight="700" fill="#8f6033">95.8%（赚 7.9 亿）</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="brk" hidden>
+<div class="nb-wf">
+  <div class="nb-legend-row">
+    <span class="nb-legend-item"><i class="nb-swatch" style="--c:#23695a"></i>赔付率</span>
+    <span class="nb-legend-item"><i class="nb-swatch" style="--c:#a8743f"></i>费用率</span>
+  </div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">GEICO 直销车险</span><span class="nb-wf-meta"><strong>84.7%</strong><span>赔付 72.3% + 费用 12.4% · 赚 68.2 亿</span></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-mark" style="--x:95.24%;--mark-c:#b5483a"></i><i class="nb-wf-bar" style="--start:0%;--len:68.86%;--bar-c:#23695a"></i><i class="nb-wf-bar" style="--start:69.1%;--len:11.81%;--bar-c:#a8743f"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">BH Primary 商险</span><span class="nb-wf-meta"><strong class="is-warn">95.8%</strong><span>赔付 66.9% + 费用 28.9% · 赚 7.9 亿</span></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-mark" style="--x:95.24%;--mark-c:#b5483a"></i><i class="nb-wf-bar" style="--start:0%;--len:63.71%;--bar-c:#23695a"></i><i class="nb-wf-bar" style="--start:64.0%;--len:27.52%;--bar-c:#a8743f"></i></div></div>
+  <div class="nb-wf-scale-wrap"><div class="nb-div-scale" aria-hidden="true"><span style="left:0%;transform:none">0%</span><span style="left:47.62%">50%</span><span class="is-warn" style="left:95.24%;transform:translateX(-100%)">100% 盈亏线</span></div></div>
+</div>
 </div>
 <figcaption>点击切换 CB 瀑布拆解与 BRK 渠道对照。CB 当年剔巨灾核心综合成本率（CAY ex-Cat）为 81.9%。数据来自 CB 2025 年报与 BRK FY2025 10-K。</figcaption>
 </figure>
@@ -120,28 +98,12 @@
 
 <figure class="flow-figure" id="nb-n08-tail-reserves">
 <div class="ff-head"><p class="ff-title">短尾车险 vs 长尾责任险：理赔跨度决定准备金风险何时暴露</p><span class="ff-sub">短尾一年内结清、报错快；长尾横跨五至十年，少提准备金会延迟引爆</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 190" role="img" aria-label="短尾与长尾赔付时间轴对比：上轨短尾车险（GEICO 与 PGR）绝大多数赔案在第 1 年内结清，定价失误迅速暴露；下轨长尾商业责任与再保（CB 账上背负 880 亿未付赔款）赔付延续至第 3 年、第 5 年乃至 10 年以上，易受通胀与诉讼推高。" xmlns="http://www.w3.org/2000/svg">
-  <line x1="168" y1="154" x2="690" y2="154" stroke="#cbd5ce" stroke-width="1.4"/>
-  <text x="196" y="176" text-anchor="middle" font-size="12" fill="#5e6d65">第 1 年</text>
-  <text x="340" y="176" text-anchor="middle" font-size="12" fill="#5e6d65">第 2–3 年</text>
-  <text x="500" y="176" text-anchor="middle" font-size="12" fill="#5e6d65">第 4–7 年</text>
-  <text x="646" y="176" text-anchor="middle" font-size="12" fill="#5e6d65">第 8–10 年+</text>
-  <text x="20" y="54" font-size="13.5" font-weight="700" fill="#23695a">短尾车险</text>
-  <text x="20" y="74" font-size="12" fill="#5e6d65">GEICO ／ PGR</text>
-  <rect x="168" y="38" width="144" height="32" rx="5" fill="#23695a"/>
-  <rect x="316" y="38" width="38" height="32" rx="4" fill="#9bc2b0"/>
-  <text x="240" y="59" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">年内绝大部分结清</text>
-  <text x="368" y="59" font-size="12.5" fill="#23695a">报错快 · 迅速重定价</text>
-  <text x="20" y="118" font-size="13.5" font-weight="700" fill="#b5483a">长尾责任／再保</text>
-  <text x="20" y="138" font-size="12" fill="#5e6d65">CB 准备金 880 亿</text>
-  <rect x="168" y="102" width="76" height="32" rx="4" fill="#a8743f"/>
-  <rect x="248" y="102" width="150" height="32" rx="4" fill="#c98878"/>
-  <rect x="402" y="102" width="174" height="32" rx="4" fill="#b5483a"/>
-  <rect x="580" y="102" width="108" height="32" rx="4" fill="#dfb0a6"/>
-  <text x="323" y="123" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">诉讼与通胀拉长尾巴</text>
-  <text x="489" y="123" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">准备金补提或释放区</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-wf">
+  <div class="nb-wf-row"><span class="nb-wf-lbl">短尾车险</span><span class="nb-wf-meta"><strong>GEICO／PGR</strong><span>年内绝大部分结清 · 报错快 · 迅速重定价</span></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:27.6%;--bar-c:#23695a"></i><i class="nb-wf-bar" style="--start:28.3%;--len:7.3%;--bar-c:#9bc2b0"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#b5483a">长尾责任／再保</span><span class="nb-wf-meta"><strong class="is-neg">CB 准备金 880 亿</strong><span>诉讼与通胀拉长尾巴 · 准备金补提或释放区</span></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:14.6%;--bar-c:#a8743f"></i><i class="nb-wf-bar" style="--start:15.3%;--len:28.7%;--bar-c:#c98878"></i><i class="nb-wf-bar" style="--start:44.8%;--len:33.3%;--bar-c:#b5483a"></i><i class="nb-wf-bar" style="--start:78.9%;--len:21.1%;--bar-c:#dfb0a6"></i></div></div>
+  <div class="nb-wf-scale-wrap"><div class="nb-x-ticks"><span class="is-start" style="--x:0%">第 1 年</span><span style="--x:33%">第 2–3 年</span><span style="--x:63%">第 4–7 年</span><span class="is-end" style="--x:100%">第 8–10 年+</span></div></div>
+</div>
 </div>
 <figcaption>CB 2023—2025 年连续三年录得往年准备金有利释放（−1.9%、−2.0%、−2.5%）；若激进少提，则会在第 4–7 年集中补提冲击利润。</figcaption>
 </figure>
@@ -158,24 +120,26 @@
 
 <figure class="flow-figure" id="nb-n08-pb-roe">
 <div class="ff-head"><p class="ff-title">保险股估值路径：从承保纪律与投资杠杆落回 P/B 与 ROE（CB 2025）</p><span class="ff-sub">单年 P/E 易受巨灾与股票浮盈扰动，净资产复利与跨周期 ROE 才是硬尺子</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 175" role="img" aria-label="保险股三步估值路径：第一步跨周期承保纪律（CB 2025 CAY 剔巨灾综合成本率 81.9%），第二步稳健投资杠杆（1,687 亿投资资产除以 738 亿股东权益约 2.29 倍），共同驱动第三步每股净资产复利与跨周期 ROE（CB 2025 BVPS 188.59 美元、剔 AOCI 201.31 美元、ROE 15.0%／核心 ROTE 20.5%）以锚定合理 P/B。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="n08-v-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="20" y="34" width="196" height="106" rx="10" fill="#f7faf8" stroke="#c8dad0" stroke-width="1.3"/>
-  <text x="118" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">1. 跨周期承保</text>
-  <text x="118" y="95" text-anchor="middle" font-size="18" font-weight="700" fill="#22392f">核心 CR 81.9%</text>
-  <text x="118" y="120" text-anchor="middle" font-size="12" fill="#5e6d65">看 5–10 年定价纪律</text>
-  <line x1="216" y1="87" x2="256" y2="87" stroke="#23695a" stroke-width="2" marker-end="url(#n08-v-s)"/>
-  <rect x="262" y="34" width="196" height="106" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="360" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">2. 浮存金投资杠杆</text>
-  <text x="360" y="95" text-anchor="middle" font-size="18" font-weight="700" fill="#22392f">2.29× 投资资产</text>
-  <text x="360" y="120" text-anchor="middle" font-size="12" fill="#5e6d65">查久期、信用与巨灾</text>
-  <line x1="458" y1="87" x2="498" y2="87" stroke="#23695a" stroke-width="2" marker-end="url(#n08-v-s)"/>
-  <rect x="504" y="34" width="196" height="106" rx="10" fill="#23695a"/>
-  <text x="602" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#e5efe9">3. 锚定 P/B 与 ROE</text>
-  <text x="602" y="95" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">ROE 15.0%</text>
-  <text x="602" y="120" text-anchor="middle" font-size="12" fill="#d7e8df">核心 ROTE 20.5% · 剔 AOCI</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-flow">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">1. 跨周期承保</p>
+    <p class="nb-kpi-big">核心 CR 81.9%</p>
+    <p class="nb-step-foot">看 5–10 年定价纪律</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">2. 浮存金投资杠杆</p>
+    <p class="nb-kpi-big">2.29× 投资资产</p>
+    <p class="nb-step-foot">查久期、信用与巨灾</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-solid-core">
+    <p class="nb-step-title">3. 锚定 P/B 与 ROE</p>
+    <p class="nb-kpi-big">ROE 15.0%</p>
+    <p class="nb-step-foot">核心 ROTE 20.5% · 剔 AOCI</p>
+  </div>
+</div>
 </div>
 <figcaption>数据来自 CB 2025 Annual Report（BVPS 188.59 美元、剔 AOCI 为 201.31 美元；总投资 1,687 亿 ÷ 股东权益 738 亿 ≈ 2.29×）。</figcaption>
 </figure>
@@ -186,7 +150,7 @@
 
 如果想把保险的资产负债表逻辑放回更广的跨行业财务框架中对照，可回到[《收入增长与市场预期》](/zh/notebook/revenue-growth-expectations/#nb-d02-fin-revenue)核对金融收入确认边界，或衔接[《三张财报与经营活动》](/zh/notebook/three-financial-statements/)继续打通现金流与资本投入分析。
 
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261128">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p3">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 [^brk]: [Berkshire Hathaway Inc. FY2025 Form 10-K — Insurance Underwriting, Investment Income and Float](https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm)。年度截至 2025-12-31；K-35–K-40：2025 年末浮存金约 1,760 亿（2024 年末 1,710 亿）、税前承保盈利 94.6 亿（GEICO 68.2 亿／84.7% CR、BH Primary 7.9 亿／95.8% CR、BHRG 18.5 亿含追溯再保 −10.7 亿）、税后保险投资收益 125.1 亿及浮存金定义。

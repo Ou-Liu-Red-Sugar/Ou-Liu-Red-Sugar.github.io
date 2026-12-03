@@ -94,6 +94,7 @@
     var revLine = root.querySelector("[data-e05-rev-line]");
     var revLbl = root.querySelector("[data-e05-rev-label]");
     var matGroup = root.querySelector("[data-e05-mats]");
+    var matLbl = root.querySelector("[data-e05-mat-label]");
     var qstrip = root.querySelector("[data-e05-qstrip]");
     var noteEl = root.querySelector("[data-e05-note]");
 
@@ -113,6 +114,7 @@
       if (!matGroup) return;
       while (matGroup.firstChild) matGroup.removeChild(matGroup.firstChild);
       var ns = "http://www.w3.org/2000/svg";
+      var hasText = !matLbl;
       mats.forEach(function (m) {
         var r = document.createElementNS(ns, "rect");
         r.setAttribute("x", String(m.x - 7));
@@ -122,20 +124,27 @@
         r.setAttribute("rx", "2");
         r.setAttribute("class", m.h > 20 ? "e05-mbar e05-mbar-wall" : "e05-mbar");
         matGroup.appendChild(r);
-        var t = document.createElementNS(ns, "text");
-        if (m.h > 20) {
-          t.setAttribute("x", String(m.x - 11));
-          t.setAttribute("y", "162");
-          t.setAttribute("text-anchor", "end");
-        } else {
-          t.setAttribute("x", String(m.x));
-          t.setAttribute("y", String(168 - m.h - 3));
-          t.setAttribute("text-anchor", "middle");
+        if (hasText) {
+          var t = document.createElementNS(ns, "text");
+          if (m.h > 20) {
+            t.setAttribute("x", String(m.x - 11));
+            t.setAttribute("y", "162");
+            t.setAttribute("text-anchor", "end");
+          } else {
+            t.setAttribute("x", String(m.x));
+            t.setAttribute("y", String(168 - m.h - 3));
+            t.setAttribute("text-anchor", "middle");
+          }
+          t.setAttribute("class", "e05-mlbl");
+          t.textContent = m.label;
+          matGroup.appendChild(t);
         }
-        t.setAttribute("class", "e05-mlbl");
-        t.textContent = m.label;
-        matGroup.appendChild(t);
       });
+      if (matLbl) {
+        matLbl.textContent = mats.length > 1
+          ? "到期本金：4 期分散各 100 M"
+          : "到期墙：Y2 Q2 单季 400 M";
+      }
     }
 
     function render() {
@@ -161,10 +170,14 @@
         dot.setAttribute("class", "e05-dot e05-dot-" + s.id);
       }
       if (dotLbl) {
-        dotLbl.setAttribute("x", String(s.dotX + s.dotDx));
-        dotLbl.setAttribute("y", String(s.dotY + s.dotDy));
-        dotLbl.setAttribute("text-anchor", s.dotAnchor);
-        dotLbl.setAttribute("class", "e05-dotlbl e05-dotlbl-" + s.id);
+        if (dotLbl.namespaceURI === "http://www.w3.org/2000/svg") {
+          dotLbl.setAttribute("x", String(s.dotX + s.dotDx));
+          dotLbl.setAttribute("y", String(s.dotY + s.dotDy));
+          dotLbl.setAttribute("text-anchor", s.dotAnchor);
+          dotLbl.setAttribute("class", "e05-dotlbl e05-dotlbl-" + s.id);
+        } else {
+          dotLbl.className = "e05-dot-chip e05-dotlbl-" + s.id;
+        }
         dotLbl.textContent = s.dotText;
       }
 

@@ -40,24 +40,14 @@ VOO 把最多资金分给 NVIDIA（NVDA）、把较少资金分给其余公司�
 
 <figure class="flow-figure" id="nb-v01-index-funnel">
 <div class="ff-head"><p class="ff-title">从股票市场到一条指数曲线：三步规则</p><span class="ff-sub">选样本 → 定权重 → 算点位</span></div>
-<div class="business-exchange">
-<svg viewBox="0 0 720 175" role="img" aria-label="指数编制三步：第一步划定样本池（如 S&amp;P 500 选约 500 家美国大盘公司，MSCI World 覆盖 23 个发达市场）；第二步按规则分配权重（自由流通市值加权或等权）；第三步汇总成点位（只看涨跌幅，并区分价格指数与含分红总回报指数）。" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
-  <defs><marker id="v01-m-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="20" y="28" width="196" height="118" rx="10" fill="#f7faf8" stroke="#c8dad0" stroke-width="1.3"/>
-  <text x="118" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23695a">① 划定样本池</text>
-  <text x="118" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="#22392f">S&amp;P 500 · 美国大盘</text>
-  <text x="118" y="114" text-anchor="middle" font-size="12.5" fill="#8f6033">MSCI World · 23 发达市场</text>
-  <line x1="216" y1="87" x2="256" y2="87" stroke="#23695a" stroke-width="2" marker-end="url(#v01-m-s)"/>
-  <rect x="262" y="28" width="196" height="118" rx="10" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.3"/>
-  <text x="360" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="#22392f">② 分配权重</text>
-  <text x="360" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="#23695a">自由流通市值加权</text>
-  <text x="360" y="114" text-anchor="middle" font-size="12.5" fill="#8f6033">或按期调回等权</text>
-  <line x1="458" y1="87" x2="498" y2="87" stroke="#23695a" stroke-width="2" marker-end="url(#v01-m-s)"/>
-  <rect x="504" y="28" width="196" height="118" rx="10" fill="#23695a"/>
-  <text x="602" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="#e5efe9">③ 汇总成点位</text>
-  <text x="602" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">只看同指数涨跌幅</text>
-  <text x="602" y="114" text-anchor="middle" font-size="12" fill="#d7e8df">区分价格 vs 总回报口径</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-flow">
+  <div class="nb-step is-core"><p class="nb-step-title">① 划定样本池</p><p class="nb-step-text">S&amp;P 500 · 美国大盘</p><p class="nb-step-foot" style="color:#8f6033">MSCI World · 23 发达市场</p></div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step"><p class="nb-step-title">② 分配权重</p><p class="nb-step-text">自由流通市值加权</p><p class="nb-step-foot" style="color:#8f6033">或按期调回等权</p></div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-solid-core"><p class="nb-step-title">③ 汇总成点位</p><p class="nb-step-text"><strong>只看同指数涨跌幅</strong></p><p class="nb-step-foot">区分价格 vs 总回报口径</p></div>
+</div>
 </div>
 <figcaption>样本范围、权重规则和回报口径共同决定一只指数衡量什么。MSCI World 不含新兴市场；S&amp;P 500 由委员会按规模、流动性与盈利标准调整成分。</figcaption>
 </figure>
@@ -134,35 +124,23 @@ VOO 把最多资金分给 NVIDIA（NVDA）、把较少资金分给其余公司�
 
 <figure class="flow-figure" id="nb-v01-etf-vs-mf" data-ff-views>
 <div class="ff-head"><p class="ff-title">两种交易通道：场外共同基金 vs 场内 ETF</p><div class="ff-switch" role="group" aria-label="切换通道" hidden><button type="button" data-ff-view-choice="mf" aria-pressed="true">场外共同基金</button><button type="button" data-ff-view-choice="etf" aria-pressed="false">场内 ETF</button></div></div>
-<div class="business-exchange" data-ff-only="mf">
-<svg viewBox="0 0 720 140" role="img" aria-label="场外共同基金路径：投资者向基金或销售机构提交申购或赎回申请，收盘后按日终净值 NAV 确认份额或回款，无场内溢折价。" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
-  <defs><marker id="v01-mf-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker></defs>
-  <rect x="20" y="34" width="136" height="72" rx="10" fill="#fbfbf6" stroke="#d5c9b8" stroke-width="1.3"/>
-  <text x="88" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="#22392f">投资者</text>
-  <line x1="156" y1="70" x2="244" y2="70" stroke="#a8743f" stroke-width="2" marker-end="url(#v01-mf-a)"/>
-  <text x="200" y="58" text-anchor="middle" font-size="12" fill="#8f6033">申购／赎回</text>
-  <rect x="250" y="34" width="166" height="72" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="333" y="75" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8f6033">基金／销售机构</text>
-  <line x1="416" y1="70" x2="462" y2="70" stroke="#a8743f" stroke-width="2" marker-end="url(#v01-mf-a)"/>
-  <rect x="468" y="24" width="232" height="92" rx="10" fill="#a8743f"/>
-  <text x="584" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">收盘后按日终 NAV 成交</text>
-  <text x="584" y="88" text-anchor="middle" font-size="12" fill="#f5e6d3">无场内溢折价 · 下单时未知价</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="mf">
+<div class="nb-flow has-lbl">
+  <div class="nb-step"><p class="nb-step-title">投资者</p><p class="nb-step-text">提交场外申请</p></div>
+  <span class="nb-arrow-lbl" style="--lbl-c:#8f6033">申购／赎回</span>
+  <div class="nb-step is-warn"><p class="nb-step-title">基金／销售机构</p><p class="nb-step-text">汇总当日份额变动</p></div>
+  <span class="nb-arrow-lbl" style="--lbl-c:#8f6033">日终确认</span>
+  <div class="nb-step is-warn"><p class="nb-step-title">收盘后按日终 NAV 成交</p><p class="nb-step-foot">无场内溢折价 · 下单时未知价</p></div>
 </div>
-<div class="business-exchange" data-ff-only="etf" hidden>
-<svg viewBox="0 0 720 140" role="img" aria-label="场内 ETF 路径：投资者通过券商在交易所与其他对手方实时撮合成交，按盘中市价买卖，可能偏离净值 NAV，由授权参与商 AP 压缩价差。" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
-  <defs><marker id="v01-et-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="20" y="34" width="136" height="72" rx="10" fill="#f7faf8" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="88" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="#22392f">投资者</text>
-  <line x1="156" y1="70" x2="244" y2="70" stroke="#23695a" stroke-width="2" marker-end="url(#v01-et-s)"/>
-  <text x="200" y="58" text-anchor="middle" font-size="12" fill="#23695a">券商下单</text>
-  <rect x="250" y="34" width="166" height="72" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="333" y="75" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23695a">交易所对手方</text>
-  <line x1="416" y1="70" x2="462" y2="70" stroke="#23695a" stroke-width="2" marker-end="url(#v01-et-s)"/>
-  <rect x="468" y="24" width="232" height="92" rx="10" fill="#23695a"/>
-  <text x="584" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">盘中实时市价即时成交</text>
-  <text x="584" y="88" text-anchor="middle" font-size="12" fill="#d7e8df">可能偏离 NAV · AP 压缩价差</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="etf" hidden>
+<div class="nb-flow has-lbl">
+  <div class="nb-step is-core"><p class="nb-step-title">投资者</p><p class="nb-step-text">输入市价／限价单</p></div>
+  <span class="nb-arrow-lbl" style="--lbl-c:#23695a">券商下单</span>
+  <div class="nb-step is-core"><p class="nb-step-title">交易所对手方</p><p class="nb-step-text">二级市场实时撮合</p></div>
+  <span class="nb-arrow-lbl" style="--lbl-c:#23695a">盘中成交</span>
+  <div class="nb-step is-solid-core"><p class="nb-step-title">盘中实时市价即时成交</p><p class="nb-step-foot">可能偏离 NAV · AP 压缩价差</p></div>
+</div>
 </div>
 <figcaption>点击切换两种交易通道。并非所有场内交易基金都是 ETF；共同基金与 ETF 对应不同的对手方与定价时点。</figcaption>
 </figure>
@@ -263,7 +241,7 @@ ETF 说的是“在交易所交易”的形式，并不自动等于被动跟踪�
 
 <link rel="stylesheet" href="/notebook/index-funds/ui.css?v=20261126">
 <script src="/notebook/index-funds/ui.js?v=20261126" defer></script>
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261126">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p6">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 [^sp-method]: S&P Dow Jones Indices，[S&P U.S. Indices Methodology](https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-us-indices.pdf)，2026 年 7 月，选样、自由流通市值加权、公司多股类及再平衡。正文只列所需条件类型。

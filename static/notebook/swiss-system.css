@@ -463,19 +463,33 @@ body.notebook-app {
   color: var(--accent);
 }
 
-/* Harmonize flow figures and interactive figures with warm archival paper */
-.notebook-app .flow-figure,
+/* Frameless editorial integration for investment notebook figures */
+.notebook-app .entry-article .flow-figure,
+.notebook-app .entry-article .trade-figure,
+.notebook-app .entry-article .holding-figure,
+.notebook-app .entry-article .comp-figure,
+.notebook-app .entry-article .ph-figure,
+.notebook-app .entry-article .if-figure,
+.notebook-app .entry-article .business-chain {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.notebook-app .entry-article .rel-svg-wrap {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
 .notebook-app .interactive-figure {
   border: 1px solid var(--rule);
   border-radius: var(--radius-md);
   background: var(--surface);
   box-shadow: var(--shadow-card);
-}
-
-.notebook-app .rel-svg-wrap {
-  border-color: var(--rule);
-  border-radius: var(--radius-sm);
-  background: #f8f9fb;
 }
 
 /* --- HOME --- */

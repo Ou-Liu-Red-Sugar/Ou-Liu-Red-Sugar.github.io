@@ -1,6 +1,8 @@
 /* Interactive price-position & annualized return simulator for NB-F05.
    Single-screen compact layout; static markup remains complete without JS. */
 .f05-sim {
+  container: f05-sim / inline-size;
+  scroll-margin-top: 7.25rem;
   --f05-track: #cfd8d2;
   --f05-fill: #145343;
   --f05-warn: #a8743f;
@@ -155,14 +157,14 @@
   outline-offset: 2px;
 }
 
-/* Price ruler bar */
+/* Price ruler bar: frameless directly on paper */
 .f05-sim .f05-ruler {
   position: relative;
-  margin: 4px 0 14px;
-  padding: 20px 6px 22px;
-  border: 1px solid var(--ff-rule);
-  border-radius: 8px;
-  background: #fbfbf6;
+  margin: 4px 0 12px;
+  padding: 20px 4px 20px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .f05-sim .f05-ruler-track {
@@ -229,28 +231,31 @@
   white-space: nowrap;
 }
 
-/* Path CAGR rows */
+/* Path CAGR rows: clean horizontal dividers instead of nested cards */
 .f05-sim .f05-rows {
   display: grid;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: 0;
+  margin-bottom: 10px;
+  border-block-start: 1px solid var(--ff-rule);
 }
 
 .f05-sim .f05-row {
   display: grid;
   grid-template-columns: minmax(140px, 1.45fr) 54px 78px minmax(110px, 1.35fr);
   align-items: center;
-  gap: 8px 10px;
-  padding: 6px 8px;
-  border: 1px solid var(--ff-rule);
-  border-radius: 7px;
-  background: #ffffff;
-  font-size: 12.5px;
+  gap: 6px 10px;
+  padding: 6px 4px;
+  border: 0;
+  border-block-end: 1px solid var(--ff-rule);
+  border-radius: 0;
+  background: transparent;
+  font-size: 13px;
 }
 
 .f05-sim .f05-row-rem {
-  background: #fcf8f3;
-  border-color: #ead9c4;
+  padding-inline-start: 8px;
+  border-inline-start: 2.5px solid var(--f05-warn);
+  background: rgba(168, 116, 63, 0.06);
 }
 
 .f05-sim .f05-path-name strong {
@@ -323,22 +328,23 @@
 }
 
 .f05-sim .f05-kpi {
-  padding: 8px 10px;
-  border: 1px solid var(--ff-rule);
-  border-radius: 7px;
-  background: #f8faf8;
+  padding: 7px 9px;
+  border: 0;
+  border-block-start: 2px solid var(--ff-rule);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.72);
 }
 
 .f05-sim .f05-kpi-label {
   display: block;
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--ff-muted);
 }
 
 .f05-sim .f05-kpi-val {
   display: block;
   margin-top: 2px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--ff-ink);
 }
@@ -346,43 +352,175 @@
 .f05-sim .f05-kpi-sub {
   display: block;
   margin-top: 2px;
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--ff-text);
 }
 
+/* Frameless single-screen mobile layout: no outer card padding, legible primary labels */
 @media (max-width: 680px) {
+  .flow-figure.f05-sim {
+    margin: 20px 0 24px;
+    padding: 0;
+  }
+
+  .flow-figure.f05-sim figcaption {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.48;
+  }
+}
+
+@container f05-sim (max-width: 560px) {
+  .flow-figure.f05-sim .ff-head {
+    gap: 1px 8px;
+    margin-bottom: 4px;
+  }
+
+  .flow-figure.f05-sim .ff-title {
+    font-size: 14.5px;
+    line-height: 1.28;
+    text-wrap: balance;
+  }
+
+  .flow-figure.f05-sim .ff-sub {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
   .f05-sim .f05-controls {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    padding: 8px 10px;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 3px 8px;
+    margin-bottom: 4px;
+    padding: 5px 8px;
+    font-size: 13.5px;
   }
-  .f05-sim .f05-row {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 5px 8px;
-    padding: 6px 8px;
+
+  .f05-sim input[type="range"] {
+    --slider-thumb-size: 1rem;
+    block-size: 1.45rem;
   }
-  .f05-sim .f05-path-name {
-    grid-column: 1 / 3;
+
+  .f05-sim .f05-presets {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
   }
-  .f05-sim .f05-row > .f05-num:nth-child(2) {
-    grid-column: 3;
-    align-self: start;
+
+  .f05-sim .f05-presets button {
+    min-inline-size: 0;
+    min-block-size: 28px;
+    padding: 2px 2px;
+    font-size: 12.5px;
+    line-height: 1.2;
   }
-  .f05-sim .f05-row > .f05-num:nth-child(3) {
-    grid-column: 1;
-    text-align: left;
+
+  .f05-sim .f05-ruler {
+    margin: 0 0 4px;
+    padding: 16px 2px 15px;
+  }
+
+  .f05-sim .f05-pin-tag {
+    bottom: 21px;
     font-size: 11px;
-    color: var(--ff-muted);
+    padding: 1px 6px;
   }
+
+  .f05-sim .f05-tick span {
+    top: 16px;
+    font-size: 11px;
+  }
+
+  .f05-sim .f05-rows {
+    gap: 0;
+    margin-bottom: 5px;
+  }
+
+  .f05-sim .f05-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1px 6px;
+    padding: 3.5px 2px;
+  }
+
+  .f05-sim .f05-row-rem {
+    padding-inline: 7px 2px;
+  }
+
+  .f05-sim .f05-path-name {
+    grid-column: 1;
+    min-inline-size: 0;
+  }
+
+  .f05-sim .f05-path-name strong {
+    font-size: 13.5px;
+    line-height: 1.24;
+  }
+
+  .f05-sim .f05-path-name small {
+    font-size: 11.5px;
+    line-height: 1.22;
+  }
+
+  .f05-sim .f05-row > .f05-num:nth-child(2) {
+    grid-column: 2;
+    align-self: start;
+    font-size: 12px;
+  }
+
+  .f05-sim .f05-row > .f05-num:nth-child(3) {
+    display: none;
+  }
+
   .f05-sim .f05-bar-cell {
-    grid-column: 2 / -1;
-  }
-  .f05-sim .f05-kpis {
-    grid-template-columns: 1fr;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) 58px;
     gap: 6px;
   }
+
+  .f05-sim .f05-bar-track {
+    height: 12px;
+  }
+
+  .f05-sim .f05-cagr-val {
+    font-size: 13.5px;
+  }
+
+  .f05-sim .f05-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
   .f05-sim .f05-kpi {
-    padding: 6px 8px;
+    min-inline-size: 0;
+    padding: 4px 7px;
+    overflow-wrap: break-word;
+  }
+
+  .f05-sim .f05-kpi:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .f05-sim .f05-kpi-label {
+    font-size: 11.5px;
+    line-height: 1.2;
+  }
+
+  .f05-sim .f05-kpi-val {
+    margin-top: 1px;
+    font-size: 14px;
+    line-height: 1.24;
+  }
+
+  .f05-sim .f05-kpi-sub {
+    margin-top: 1px;
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+}
+
+@media (pointer: coarse) {
+  .f05-sim .f05-presets button {
+    min-block-size: 36px;
   }
 }
 

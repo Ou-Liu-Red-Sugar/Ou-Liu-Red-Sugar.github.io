@@ -28,7 +28,7 @@
     return "0.0 pp";
   }
 
-  function classifyRegime(price) {
+  function classifyRegime(price, wCagr) {
     if (price < 195) {
       return {
         zone: "落出承压下沿（深折价）",
@@ -60,7 +60,9 @@
       return {
         zone: "位于中枢与上行之间",
         counterparty: "买方对手盘（溢价区）",
-        action: "回报低于短债与企业债基准，继续持有短债等待",
+        action: wCagr >= DTB3_CEY
+          ? "算术期望高于短债、低于企业债基准，继续持有短债等待"
+          : "回报低于短债与企业债基准，继续持有短债等待",
         tone: "neg",
         pinColor: "#b5483a"
       };
@@ -138,7 +140,7 @@
       var logCagr = (Math.exp(eLog2 / 2) - 1) * 100;
       var spBill = wCagr - DTB3_CEY;
       var spBaa = wCagr - DBAA_YLD;
-      var regime = classifyRegime(price);
+      var regime = classifyRegime(price, wCagr);
 
       if (out) out.textContent = "$" + price;
       var pctPos = Math.max(0, Math.min(100, ((price - MIN_P) / (MAX_P - MIN_P)) * 100));

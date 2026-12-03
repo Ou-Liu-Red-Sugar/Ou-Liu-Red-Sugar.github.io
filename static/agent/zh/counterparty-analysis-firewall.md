@@ -45,7 +45,7 @@ This is reference material for the learner's current request. Use the supplied e
       },
       "required_unit": {
         "locator": "Note 1（服务器折旧年限）与 Segment Results（AWS 历史营业利润率与资产）。",
-        "scope": "核对 AMZN 服务器 5 年折旧缩短与 AWS 利润率历史基线。",
+        "scope": "核对 AMZN 部分服务器 5 年折旧缩短与 AWS 利润率历史基线。",
         "purpose": "核对 B1 围绕 AWS 长期营业利润率分歧的基准锚。"
       },
       "title": "Amazon.com, Inc. FY2025 Form 10-K",
@@ -113,7 +113,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p1">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 自己给自己的研究报告挑刺，很容易流于表面自洽：只要模型备忘录里提过一句“已考虑行业周期波动”或“利润率已留保守余地”，内部复核往往就会放行，却漏掉了模型估值与二级市场现价之间高达三四成的巨大裂口。真正能逼出盲区的问题只有一个——**今天在盘面上按现价跟你做反向交易的那批人，手里究竟握着什么证据，或者受制于什么制度约束？**
@@ -129,21 +129,26 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-f06-dualtrack-fig">
 <div class="ff-head"><p class="ff-title">双轨复核与纯非价格钢人论证（Steelman）</p><span class="ff-sub">先拆开“客观算账勘误”与“对手盘立论”，再用非价格事实锁定争论边界</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 175" role="img" aria-label="双轨复核与钢人论证图：左侧客观账目核查轨专门检查会计恒等式、附注口径与计算公式，按成立、部分成立或不成立如实裁决；右侧对手盘博弈轨强制站到现价反向交易侧，先区分基本面对手盘与受制度约束的结构性资金，再仅凭已公开的非价格经营事实搭出最强反方钢人论证，不拿卖方目标价或近期涨跌充当论据。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="16" y="18" width="224" height="138" rx="9" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
-  <text x="128" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">轨道一：客观账目核查</text>
-  <text x="32" y="72" font-size="11.5" fill="#3c4c44">• 核查恒等式、附注口径与算式</text>
-  <text x="32" y="94" font-size="11.5" fill="#3c4c44">• 不预设护短立场，就事论事</text>
-  <text x="32" y="116" font-size="11.5" font-weight="600" fill="#23695a">• 三态结论：成立／部分成立／不成立</text>
-  <text x="32" y="140" font-size="10.5" fill="#5e6d65">只管账算没算对，不争多空观点</text>
-  <rect x="260" y="18" width="444" height="138" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="482" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">轨道二：对手盘博弈轨（站到现价反向交易侧）</text>
-  <text x="278" y="72" font-size="11.5" fill="#3c4c44">1. 对手盘画像：区分基本面分歧者 vs 受考核与规则驱动的结构性资金</text>
-  <text x="278" y="96" font-size="11.5" fill="#3c4c44">2. 钢人论证（Steelman）：只用可核对的非价格经营事实搭出最强反方剧本</text>
-  <text x="278" y="120" font-size="11.5" font-weight="700" fill="#b5483a">✕ 禁用“卖方目标价更高”或“股价已跌深”充当基本面论据</text>
-  <text x="278" y="140" font-size="10.5" fill="#5e6d65">每条反方论据均须落回 SEC 财报、合同或行业一手出处</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-cols">
+  <div class="nb-step">
+    <p class="nb-step-title">轨道一：客观账目核查</p>
+    <ul class="nb-step-list">
+      <li>核查恒等式、附注口径与算式，不预设护短立场</li>
+      <li class="is-em">三态结论：成立／部分成立／不成立</li>
+    </ul>
+    <p class="nb-step-foot">只管账算没算对，不争多空观点</p>
+  </div>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">轨道二：对手盘博弈轨（站到现价反向交易侧）</p>
+    <ul class="nb-step-list">
+      <li>1. 对手盘画像：区分基本面分歧者 vs 受考核与规则驱动的结构性资金</li>
+      <li>2. 钢人论证（Steelman）：只用可核对的非价格经营事实搭出最强反方剧本</li>
+      <li style="color:#b5483a;font-weight:700">✕ 禁用“卖方目标价更高”或“股价已跌深”充当基本面论据</li>
+    </ul>
+    <p class="nb-step-foot">每条反方论据均须落回 SEC 财报、合同或行业一手出处</p>
+  </div>
+</div>
 </div>
 <figcaption>把算账勘误与多空交锋分开后，既能及时修补己方计算疏漏，又能看清市场分歧究竟落在哪项经营假设上。</figcaption>
 </figure>
@@ -163,64 +168,27 @@ This is reference material for the learner's current request. Use the supplied e
 3. **C 类 · 估值参数分歧**：合理区间内的风险系数 \(\lambda\) 或稳态增速差异；用于读出市场隐含久期，不拿现价倒推己方参数。
 4. **D 类 · 制度约束与资金流**：被动篮子申赎、无价限回购或持仓限制带来的供需折溢价；严守**反垃圾桶原则**，每笔归因均须附上可核实的交易或制度线索。另外，当价差主要落在 C 类估值体制或 D 类资金流折价时，即使己方 3 年经营预测完全准确，若缺乏回购注销、分红、并购、指数纳入或治理改善等**价值兑现催化剂**，折价也可能延续多年，仓位与持有期限须匹配催化节奏。
 
-<figure class="flow-figure" id="nb-f06-waterfall-fig" data-ff-views>
-<div class="ff-head"><p class="ff-title">A / B / C / D 四步序贯价差真比例瀑布（AMZN 与 CAT 实证）</p><div class="ff-switch" role="group" aria-label="切换公司案例" hidden><button type="button" data-ff-view-choice="amzn" aria-pressed="true">AMZN · 卖方对手盘（−41.99 美元）</button><button type="button" data-ff-view-choice="cat" aria-pressed="false">CAT · 买方对手盘（+283.74 美元）</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="amzn">
-<svg viewBox="0 0 720 218" role="img" aria-label="AMZN 真比例四步价差瀑布图（单位美元/股，横轴比例 220 至 310）：从非价格初稿 292.68 出发，A 步原件复核剔除余量归一化误差扣除 14.86 降至审定基准 277.82；B 步卖方基本面分歧（AWS 折旧与未起租租约担忧）下压 19.60 至 258.22；C 步折现参数分歧下压 5.10 至 253.12；D 步情绪与资金流余项下压 2.43，精确闭合至同日收盘价 250.69。" xmlns="http://www.w3.org/2000/svg">
-  <line x1="176" y1="30" x2="680" y2="30" stroke="#dfe5dc"/>
-  <text x="176" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$220</text>
-  <text x="344" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$250</text>
-  <text x="512" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$280</text>
-  <text x="680" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$310</text>
-  <text x="16" y="57" font-size="12" font-weight="700" fill="#22392f">初稿加权估值</text>
-  <rect x="176" y="42" width="407" height="22" rx="4" fill="#4e8777"/>
-  <text x="590" y="57" font-size="12" font-weight="700" fill="#23695a">$292.68</text>
-  <line x1="583" y1="64" x2="583" y2="74" stroke="#9aa89f" stroke-dasharray="3 2"/>
-  <text x="16" y="90" font-size="12" fill="#3c4c44">A · 余量修补</text>
-  <rect x="500" y="75" width="83" height="22" rx="4" fill="#b5483a"/>
-  <text x="492" y="90" text-anchor="end" font-size="11.5" font-weight="700" fill="#b5483a">−$14.86（→$277.82）</text>
-  <line x1="500" y1="97" x2="500" y2="107" stroke="#9aa89f" stroke-dasharray="3 2"/>
-  <text x="16" y="123" font-size="12" fill="#3c4c44">B · 基本面分歧</text>
-  <rect x="390" y="108" width="110" height="22" rx="4" fill="#a8743f"/>
-  <text x="382" y="123" text-anchor="end" font-size="11.5" font-weight="700" fill="#8f6033">−$19.60（折旧/租约）</text>
-  <line x1="390" y1="130" x2="390" y2="140" stroke="#9aa89f" stroke-dasharray="3 2"/>
-  <text x="16" y="156" font-size="12" fill="#3c4c44">C＋D · 参数与资金</text>
-  <rect x="348" y="141" width="42" height="22" rx="4" fill="#c79e6e"/>
-  <text x="340" y="156" text-anchor="end" font-size="11.5" fill="#5e6d65">−$7.53（参数 −5.10 / 流 −2.43）</text>
-  <line x1="348" y1="163" x2="348" y2="173" stroke="#9aa89f" stroke-dasharray="3 2"/>
-  <text x="16" y="189" font-size="12" font-weight="700" fill="#145343">同日收盘现价</text>
-  <rect x="176" y="174" width="172" height="22" rx="4" fill="#145343"/>
-  <text x="356" y="189" font-size="12" font-weight="700" fill="#145343">$250.69（较审定基准折价 −$27.13）</text>
-</svg>
+<figure class="flow-figure tex2jax_ignore" id="nb-f06-waterfall-fig" data-ff-views>
+<div class="ff-head"><p class="ff-title">A / B / C / D 四步序贯价差真比例瀑布（AMZN 与 CAT 实证）</p><div class="ff-switch" role="group" aria-label="切换公司案例" hidden><button type="button" data-ff-view-choice="amzn" aria-pressed="true">AMZN（−41.99 美元）</button><button type="button" data-ff-view-choice="cat" aria-pressed="false">CAT（+283.74 美元）</button></div></div>
+<div class="nb-fig-stage" data-ff-only="amzn">
+<div class="nb-wf">
+  <div class="nb-wf-row"><span class="nb-wf-lbl">初稿加权估值</span><span class="nb-wf-meta"><strong>$292.68</strong></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:80.76%;--bar-c:#4e8777"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">A · 余量修补</span><span class="nb-wf-meta"><strong class="is-neg">−$14.86</strong><span>→ $277.82</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:64.24%;--len:16.51%;--bar-c:#b5483a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">B · 基本面分歧</span><span class="nb-wf-meta"><strong class="is-warn">−$19.60</strong><span>折旧 / 租约</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:42.47%;--len:21.78%;--bar-c:#a8743f"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">C＋D 参数资金</span><span class="nb-wf-meta"><strong class="is-ink">−$7.53</strong><span>参数 −5.10 / 流 −2.43</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:34.10%;--len:8.37%;--bar-c:#c79e6e"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">同日收盘现价</span><span class="nb-wf-meta"><strong>$250.69</strong><span>较审定基准折价 −$27.13</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:34.10%;--bar-c:#145343"></i></div></div>
+  <div class="nb-wf-scale-wrap"><div class="nb-div-scale" aria-hidden="true"><span style="left:0%;transform:none">$220</span><span style="left:33.3%">$250</span><span style="left:66.7%">$280</span><span style="left:100%;transform:translateX(-100%)">$310</span></div></div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="cat" hidden>
-<svg viewBox="0 0 720 218" role="img" aria-label="CAT 真比例四步价差瀑布图（单位美元/股，横轴比例 300 至 660）：从跨周期非价格估值 340.20 出发，A 步附注口径微调加 5.51 至 345.71；B 步买方基本面分歧（发电利润率外溢叠加低回撤假设）加 139.15 至 484.86；C 步折现参数与终值久期差异加 101.70 至 586.56；D 步主题资金流与无价限回购余项加 37.38，精确闭合至同日收盘价 623.94。" xmlns="http://www.w3.org/2000/svg">
-  <line x1="176" y1="30" x2="680" y2="30" stroke="#dfe5dc"/>
-  <text x="176" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$300</text>
-  <text x="344" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$420</text>
-  <text x="512" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$540</text>
-  <text x="680" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">$660</text>
-  <text x="16" y="57" font-size="12" font-weight="700" fill="#22392f">跨周期非价格估值</text>
-  <rect x="176" y="42" width="56" height="22" rx="4" fill="#145343"/>
-  <text x="240" y="57" font-size="12" font-weight="700" fill="#145343">$340.20</text>
-  <line x1="232" y1="64" x2="232" y2="74" stroke="#9aa89f" stroke-dasharray="3 2"/>
-  <text x="16" y="90" font-size="12" fill="#3c4c44">A · 附注微调</text>
-  <rect x="232" y="75" width="8" height="22" rx="3" fill="#4e8777"/>
-  <text x="248" y="90" font-size="11.5" font-weight="700" fill="#23695a">+$5.51（剔除误读后仅微调）</text>
-  <line x1="240" y1="97" x2="240" y2="107" stroke="#9aa89f" stroke-dasharray="3 2"/>
-  <text x="16" y="123" font-size="12" fill="#3c4c44">B · 基本面分歧</text>
-  <rect x="240" y="108" width="195" height="22" rx="4" fill="#a8743f"/>
-  <text x="443" y="123" font-size="11.5" font-weight="700" fill="#8f6033">+$139.15（发电持续＋周期不跌）</text>
-  <line x1="435" y1="130" x2="435" y2="140" stroke="#9aa89f" stroke-dasharray="3 2"/>
-  <text x="16" y="156" font-size="12" fill="#3c4c44">C · 参数 / D · 资金</text>
-  <rect x="435" y="141" width="142" height="22" rx="4" fill="#c79e6e"/>
-  <rect x="577" y="141" width="53" height="22" rx="4" fill="#b5483a"/>
-  <text x="427" y="156" text-anchor="end" font-size="11" fill="#5e6d65">C +$101.70 · D +$37.38</text>
-  <line x1="630" y1="163" x2="630" y2="173" stroke="#9aa89f" stroke-dasharray="3 2"/>
-  <text x="16" y="189" font-size="12" font-weight="700" fill="#b5483a">同日收盘现价</text>
-  <rect x="176" y="174" width="454" height="22" rx="4" fill="#b5483a"/>
-  <text x="636" y="189" font-size="12" font-weight="700" fill="#b5483a">$623.94</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="cat" hidden>
+<div class="nb-wf">
+  <div class="nb-wf-row"><span class="nb-wf-lbl">跨周期非价格估值</span><span class="nb-wf-meta"><strong>$340.20</strong></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:11.17%;--bar-c:#145343"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">A · 附注微调</span><span class="nb-wf-meta"><strong>+$5.51</strong><span>剔除误读后微调</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:11.17%;--len:1.53%;--bar-c:#4e8777"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">B · 基本面分歧</span><span class="nb-wf-meta"><strong class="is-warn">+$139.15</strong><span>发电持续＋周期不跌</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:12.70%;--len:38.65%;--bar-c:#a8743f"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">C 参数 / D 资金</span><span class="nb-wf-meta"><strong class="is-neg">+$139.08</strong><span>C +101.70 · D +37.38</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:51.35%;--len:28.25%;--bar-c:#c79e6e"></i><i class="nb-wf-bar" style="--start:79.60%;--len:10.38%;--bar-c:#b5483a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">同日收盘现价</span><span class="nb-wf-meta"><strong class="is-neg">$623.94</strong></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:89.98%;--bar-c:#b5483a"></i></div></div>
+  <div class="nb-wf-scale-wrap"><div class="nb-div-scale" aria-hidden="true"><span style="left:0%;transform:none">$300</span><span style="left:33.3%">$420</span><span style="left:66.7%">$540</span><span style="left:100%;transform:translateX(-100%)">$660</span></div></div>
+</div>
 </div>
 <figcaption>点击切换两家公司真比例瀑布：每一级条形严格按美元宽度接续上一级终点，直观暴露最大分歧究竟落在口径勘误（A）、经营分歧（B）、久期参数（C）还是资金流（D）。</figcaption>
 </figure>
@@ -233,42 +201,38 @@ This is reference material for the learner's current request. Use the supplied e
 
 Amazon（AMZN）与 CAT 的实证复核直观体现了原件把关的作用：[^amzn-10q-26q3]<sup>，</sup>[^cat-10k-25] 在 CAT 上，翻回季报分部附注即发现反方草稿把铁路业务的内部重划误读成“资产剥离”，剔除这类时态与口径失实后，己方真正待修的 A 类偏差从草稿的 +26.04 美元/股大幅压回 +5.51 美元/股；而在 AMZN 上，A 步原件复核坐实了初稿（292.68 美元）将 10% 纯下行余量直接归一化抹平（修正 −14.86 美元至卷五统一的审定基准 277.82 美元，仍高于 250.69 美元现价），并补齐了反垄断诉讼跟踪路标。
 
-<figure class="flow-figure" id="nb-f06-referee-gate">
+<figure class="flow-figure tex2jax_ignore" id="nb-f06-referee-gate">
 <div class="ff-head"><p class="ff-title">原件复核与权重隔离门：修补事实疏漏，锁住非价格权重</p><span class="ff-sub">对手盘拆解只用于勘误模型口径与补充双向观察指标，不随市价挪动路径权重</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 210" role="img" aria-label="原件复核与权重隔离图：左侧输入对手盘 A 类勘误、B 类分歧指标与融资反身性线索；中间独立核对原始 10-K、10-Q、8-K 附注并重算序贯金额；右侧将核实无误的口径纠偏与双向证伪指标写入跟踪清单，同时严格锁住路径权重与显式余量不在价格拆解环节当场改动，留待下一轮纯非价格经营评估统一重算。" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <marker id="f06-rg-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
-    <marker id="f06-rg-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker>
-  </defs>
-  <rect x="12" y="22" width="166" height="166" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="95" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#8f6033">对手盘拆解与反身性线索</text>
-  <text x="24" y="74" font-size="10.5" fill="#3c4c44">· A 类口径疏漏与每股差额</text>
-  <text x="24" y="96" font-size="10.5" fill="#3c4c44">· B 类双向证伪观察指标</text>
-  <text x="24" y="118" font-size="10.5" fill="#3c4c44">· 跨主体融资反身性链条：</text>
-  <text x="32" y="138" font-size="10" fill="#5e6d65">AMZN 发债与 AI 实验室订单</text>
-  <text x="32" y="156" font-size="10" fill="#5e6d65">CAT 客户融资与 87 亿预付款</text>
-  <text x="32" y="174" font-size="10" fill="#5e6d65">及 $773 无价限 ASR 回购</text>
-  <line x1="178" y1="105" x2="204" y2="105" stroke="#23695a" stroke-width="2" marker-end="url(#f06-rg-g)"/>
-  <rect x="210" y="22" width="188" height="166" rx="9" fill="#ffffff" stroke="#23695a" stroke-width="1.6"/>
-  <text x="304" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">独立原件复核</text>
-  <text x="304" y="68" text-anchor="middle" font-size="10.5" fill="#5e6d65">脱离多空辩稿 · 直查一手披露</text>
-  <text x="222" y="94" font-size="10.5" fill="#3c4c44">1. 逐项回查 10-K / 10-Q / 8-K</text>
-  <text x="222" y="116" font-size="10.5" fill="#3c4c44">2. 重算单点与序贯估值影响</text>
-  <text x="222" y="138" font-size="10.5" fill="#3c4c44">3. 剔除反方时态与分部误读</text>
-  <text x="222" y="160" font-size="10.5" fill="#3c4c44">4. 核查 B 类指标是否双向对称</text>
-  <text x="304" y="178" text-anchor="middle" font-size="10" font-weight="700" fill="#b5483a">严防借复核之名迎合现价</text>
-  <path d="M398 72 C416 72 418 56 434 56" fill="none" stroke="#23695a" stroke-width="2" marker-end="url(#f06-rg-g)"/>
-  <path d="M398 142 C416 142 418 156 434 156" fill="none" stroke="#b5483a" stroke-width="2" marker-end="url(#f06-rg-r)"/>
-  <rect x="440" y="18" width="268" height="82" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="574" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">当轮允许更新：口径与观察路标</text>
-  <text x="452" y="64" font-size="10.5" fill="#3c4c44">· 补入双向证伪门槛与跟踪截止日</text>
-  <text x="452" y="84" font-size="10.5" fill="#3c4c44">· 修正算术疏漏、分部口径与筹资条款</text>
-  <rect x="440" y="114" width="268" height="78" rx="9" fill="#faeae7" stroke="#b5483a" stroke-width="1.5"/>
-  <text x="574" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#b5483a">当轮严格冻结：路径权重与余量</text>
-  <text x="452" y="160" font-size="10.5" font-weight="700" fill="#b5483a">✕ 不在看着现价拆差额时顺手改权重</text>
-  <text x="452" y="178" font-size="10" fill="#5e6d65">需增补路径或重估权重时，另开非价格评估</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-fork">
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">对手盘拆解与反身性线索</p>
+    <ul class="nb-step-list">
+      <li>A 类口径疏漏与 B 类双向证伪指标</li>
+      <li>跨主体融资链：AMZN 发债与实验室订单、CAT 87 亿预付款与 $773 无价限 ASR 回购</li>
+    </ul>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">独立原件复核（直查一手披露）</p>
+    <ul class="nb-step-list">
+      <li>回查 10-K / 10-Q / 8-K，重算单点与序贯估值影响</li>
+      <li>剔除反方时态与分部误读，核查 B 类指标双向对称</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#b5483a;font-weight:700">严防借复核之名迎合现价</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-branches">
+    <div class="nb-step is-core">
+      <p class="nb-step-title">当轮允许更新：口径与观察路标</p>
+      <p class="nb-step-text">补入双向证伪门槛与截止日；修正算术疏漏、分部口径与筹资条款</p>
+    </div>
+    <div class="nb-step is-risk">
+      <p class="nb-step-title">当轮严格冻结：路径权重与余量</p>
+      <p class="nb-step-text">✕ 不在看着现价拆差额时顺手改权重；需重估权重时另开非价格评估</p>
+    </div>
+  </div>
+</div>
 </div>
 <figcaption>即便企业自身现金充裕（如 CAT 制造业），复核时也要同步检查下游买方融资条件恶化对预付款的传导，以及高位无价限回购对每股价值的反噬。</figcaption>
 </figure>
@@ -285,23 +249,25 @@ Amazon（AMZN）与 CAT 的实证复核直观体现了原件把关的作用：[^
 
 <figure class="flow-figure" id="nb-f06-forward-fig">
 <div class="ff-head"><p class="ff-title">持续跟踪更新与 1–3 年到期基本面复盘</p><span class="ff-sub">季度跟踪淘汰失效分支；观察期满按实际兑现的基本面价值复核当初判断</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 175" role="img" aria-label="持续跟踪与到期基本面复盘图：左侧季度跟踪遇到被新事实证伪的路径即淘汰归档并保留原记录，分叉消除则合并简化，财报落地或价差拉大时重做四步价差拆解；右侧 1 至 3 年观察期满后，将实际实现的营收、利润率、资本开支与净股数代回当年估值结构重算事后基本面价值，不拿当日股价涨跌倒推研究对错，并将偏差归入没问到、没查到、读了没想到或计算口径失误四类。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="f06-fw-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="16" y="18" width="322" height="138" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="177" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">持续跟踪期：剪枝、合并与价差重拆</text>
-  <text x="32" y="72" font-size="11.5" fill="#3c4c44">• 淘汰分支：关键前提被证伪即归档记明原因</text>
-  <text x="32" y="94" font-size="11.5" fill="#b5483a">  （保留原始留档记录，不事后涂改旧预测）</text>
-  <text x="32" y="116" font-size="11.5" fill="#3c4c44">• 合并分支：关键分歧消弭后合流简化</text>
-  <text x="32" y="140" font-size="11" fill="#5e6d65">• 重大财报或价差走阔：重做 A / B / C / D 拆解</text>
-  <line x1="338" y1="87" x2="376" y2="87" stroke="#23695a" stroke-width="2" marker-end="url(#f06-fw-g)"/>
-  <rect x="382" y="18" width="322" height="138" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="543" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">1–3 年期满：事后基本面价值复盘</text>
-  <text x="398" y="72" font-size="11.5" fill="#3c4c44">• 将实际兑现的收入、利润率、CapEx 与净股数</text>
-  <text x="398" y="94" font-size="11.5" fill="#3c4c44">  代回当年估值结构，重算“当时到底值多少”</text>
-  <text x="398" y="116" font-size="11.5" font-weight="700" fill="#b5483a">✕ 不拿期满当天的股价涨跌充当对错裁判</text>
-  <text x="398" y="140" font-size="11" fill="#23695a">• 按没问到／没查到／没想到／口径失误归因</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-flow-2">
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">持续跟踪期：剪枝、合并与价差重拆</p>
+    <ul class="nb-step-list">
+      <li>淘汰分支：前提被证伪即归档记明原因（保留原始留档，不事后涂改）</li>
+      <li>合并分支：分歧消弭后合流简化；重大财报或价差走阔时重做 A/B/C/D 拆解</li>
+    </ul>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">1–3 年期满：事后基本面价值复盘</p>
+    <ul class="nb-step-list">
+      <li>将实际兑现的收入、利润率、CapEx 与净股数代回当年估值结构，重算“当时到底值多少”</li>
+      <li style="color:#b5483a;font-weight:700">✕ 不拿期满当天的股价涨跌充当对错裁判</li>
+      <li class="is-em">按没问到／没查到／没想到／口径失误归因</li>
+    </ul>
+  </div>
+</div>
 </div>
 <figcaption>事前留档配合到期基本面复核，把每一次研究偏差转化为下一轮跨公司研究的防错经验。</figcaption>
 </figure>

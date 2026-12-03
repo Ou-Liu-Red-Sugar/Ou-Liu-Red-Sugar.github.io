@@ -184,10 +184,17 @@
       if (noteEl) {
         var msg = "";
         if (newEbit < 0) {
-          msg =
-            "反向经营杠杆触发：收入降至 " + fmt(newRev, 1) + " M、跌穿 " + fmt(beRev, 1) +
-            " M 盈亏平衡线，固定成本 " + fmt(baseFix, 1) + " M 无法同步缩减，营业利润由 +" +
-            fmt(baseEbit, 1) + " M 翻转为 " + fmt(newEbit, 1) + " M 亏损。";
+          if (!isFinite(beRev)) {
+            msg =
+              "单位边际贡献非正（变动成本 " + fmt(newVc, 1) + " M，收入 " + fmt(newRev, 1) +
+              " M），当前售价与成本下扩量无法覆盖固定成本，盈亏平衡无解；营业利润由 +" +
+              fmt(baseEbit, 1) + " M 翻转为 " + fmt(newEbit, 1) + " M 亏损。";
+          } else {
+            msg =
+              "反向经营杠杆触发：收入降至 " + fmt(newRev, 1) + " M、跌穿 " + fmt(beRev, 1) +
+              " M 盈亏平衡线，固定成本 " + fmt(baseFix, 1) + " M 无法同步缩减，营业利润由 +" +
+              fmt(baseEbit, 1) + " M 翻转为 " + fmt(newEbit, 1) + " M 亏损。";
+          }
         } else if (state.price > 0 && state.vol === 0 && state.cost === 0) {
           msg =
             "纯提价通道（假设具备定价权不掉量，且无按销售额抽成的渠道佣金或支付费率）：提价 " + fmtSigned(state.price, 0, "%") + " 不增加单位实物变动成本，新增的 " +

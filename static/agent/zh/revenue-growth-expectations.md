@@ -620,52 +620,33 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d02-consumer-bridge" data-ff-views>
 <div class="ff-head"><p class="ff-title">消费品与零售：渠道量价、发货时点与老店拆解（2025）</p><div class="ff-switch" role="group" aria-label="切换消费案例" hidden><button type="button" data-ff-view-choice="nke" aria-pressed="true">NKE 渠道降速</button><button type="button" data-ff-view-choice="ko" aria-pressed="false">KO 发货时点差</button><button type="button" data-ff-view-choice="wmt" aria-pressed="false">WMT 老店与会费</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="nke">
-<svg viewBox="0 0 720 190" role="img" aria-label="NKE FY2025 渠道增速分化：批发由 277.6 亿降至 258.8 亿美元（−7%，剔汇率 −6%），直营 NIKE Direct 由 215.2 亿降至 187.8 亿美元（−13%，其中线上 −20%）；鞋类销量降 8%、每双均价再拖累约 3 个百分点。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="32" font-size="14" font-weight="700" fill="#22392f">NKE FY2025：直营跌幅几乎是批发两倍</text>
-  <text x="696" y="32" text-anchor="end" font-size="12.5" fill="#5e6d65">灰色 FY24 · 彩色 FY25</text>
-  <text x="24" y="76" font-size="13.5" font-weight="700" fill="#22392f">批发渠道</text>
-  <rect x="124" y="54" width="330" height="16" rx="3" fill="#dce3dd"/>
-  <rect x="124" y="74" width="307" height="18" rx="3" fill="#6b9f8c"/>
-  <text x="466" y="88" font-size="13" font-weight="700" fill="#22392f">277.6 → 258.8 亿（−7%）</text>
-  <text x="24" y="132" font-size="13.5" font-weight="700" fill="#b5483a">直营 Direct</text>
-  <rect x="124" y="110" width="256" height="16" rx="3" fill="#dce3dd"/>
-  <rect x="124" y="130" width="223" height="18" rx="3" fill="#b5483a"/>
-  <text x="392" y="144" font-size="13" font-weight="700" fill="#b5483a">187.8 亿（−13% · 线上 −20%）</text>
-  <text x="24" y="176" font-size="12.5" fill="#8f6033">鞋类口径：销量 −8% · 均价拖累 −3 pct</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="nke">
+<div class="nb-wf">
+  <div class="nb-legend-row">
+    <span class="nb-legend-item"><i class="nb-swatch" style="--c:#cfd8d2"></i>FY24 基准</span>
+    <span class="nb-legend-item"><i class="nb-swatch" style="--c:#6b9f8c"></i>FY25 批发 / <i class="nb-swatch" style="--c:#b5483a"></i>FY25 直营</span>
+  </div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">批发渠道</span><span class="nb-wf-meta"><strong class="is-ink">277.6 → 258.8 亿</strong><span>−7%（剔汇率 −6%）</span></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="top:2px;bottom:10px;--start:0%;--len:92.53%;--bar-c:#cfd8d2"></i><i class="nb-wf-bar" style="top:11px;bottom:2px;--start:0%;--len:86.27%;--bar-c:#6b9f8c"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#b5483a">直营 Direct</span><span class="nb-wf-meta"><strong class="is-neg">215.2 → 187.8 亿</strong><span>−13% · 线上 −20%</span></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="top:2px;bottom:10px;--start:0%;--len:71.73%;--bar-c:#cfd8d2"></i><i class="nb-wf-bar" style="top:11px;bottom:2px;--start:0%;--len:62.60%;--bar-c:#b5483a"></i></div></div>
+  <p class="nb-step-foot" style="color:#8f6033">鞋类口径：销量 −8% · 每双均价拖累 −3 pct（直营跌幅近批发两倍）。</p>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="ko" hidden>
-<svg viewBox="0 0 720 175" role="img" aria-label="KO 2025 Q2 亚太地区两个箱数指标差异：贴近下游动销的标准箱销量 −3%，KO 向装瓶厂发货的浓缩液销量 −5%，两者相差 2 个百分点，主因跨季发货时点错位。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">KO 2025 Q2 亚太：两个“箱数”相差 2 pct</text>
-  <line x1="560" y1="54" x2="560" y2="146" stroke="#b7c3b9" stroke-width="1.5"/>
-  <text x="560" y="164" text-anchor="middle" font-size="12" fill="#5e6d65">0%</text>
-  <text x="24" y="82" font-size="13.5" font-weight="700" fill="#22392f">标准箱销量（贴近终端）</text>
-  <rect x="410" y="64" width="150" height="26" rx="4" fill="#6b9f8c"/>
-  <text x="396" y="82" text-anchor="end" font-size="14" font-weight="700" fill="#22392f">−3%</text>
-  <text x="24" y="128" font-size="13.5" font-weight="700" fill="#b5483a">浓缩液销量（上游发货）</text>
-  <rect x="310" y="110" width="250" height="26" rx="4" fill="#b5483a"/>
-  <text x="296" y="128" text-anchor="end" font-size="14" font-weight="700" fill="#b5483a">−5%</text>
-  <text x="580" y="106" font-size="12.5" fill="#8f6033">主因跨季发货时点</text>
-</svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="wmt" hidden>
-<svg viewBox="0 0 720 175" role="img" aria-label="WMT U.S. FY2025 净销售增 4.7%（4,418 亿至 4,624 亿美元），可比老店销售增 4.8%（交易次数与件数拉动）；全集团按 12 个月摊销的纯会员费由 31 亿增至 38 亿美元（+22.6%）。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="20" y="34" width="212" height="108" rx="10" fill="#f7faf8" stroke="#c8dad0" stroke-width="1.3"/>
-  <text x="126" y="64" text-anchor="middle" font-size="13" fill="#5e6d65">WMT U.S. 净销售</text>
-  <text x="126" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#22392f">+4.7%</text>
-  <text x="126" y="122" text-anchor="middle" font-size="12" fill="#3c4c44">4,418 → 4,624 亿美元</text>
-  <rect x="254" y="34" width="212" height="108" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="360" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">老店可比销售</text>
-  <text x="360" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#23695a">+4.8%</text>
-  <text x="360" y="122" text-anchor="middle" font-size="12" fill="#3c4c44">客流与件数拉动</text>
-  <rect x="488" y="34" width="212" height="108" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="594" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">全集团纯会费</text>
-  <text x="594" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#8f6033">31 → 38 亿</text>
-  <text x="594" y="122" text-anchor="middle" font-size="12" fill="#5e6d65">按 12 个月摊销</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="ko" hidden>
+<div class="nb-wf">
+  <p class="nb-hbar-hd">KO 2025 Q2 亚太：两个“箱数”相差 2 pct（主因跨季发货时点）</p>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">标准箱销量</span><span class="nb-wf-meta"><strong class="is-ink">−3%</strong><span>贴近终端动销</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:96%"></i><i class="nb-wf-bar" style="--start:48%;--len:48%;--bar-c:#6b9f8c"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#b5483a">浓缩液销量</span><span class="nb-wf-meta"><strong class="is-neg">−5%</strong><span>上游向装瓶厂发货</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:96%"></i><i class="nb-wf-bar" style="--start:16%;--len:80%;--bar-c:#b5483a"></i></div></div>
+  <div class="nb-wf-scale-wrap"><div class="nb-div-scale" aria-hidden="true"><span style="left:0%;transform:none">−6%</span><span style="left:48%">−3%</span><span style="left:96%;transform:translateX(-100%)">0%</span></div></div>
 </div>
-<figcaption>点击切换三家消费公司视角。WMT 总销售（+4.7%）与可比老店（+4.8%）范围不同，不可相减算新店贡献。数据来自 NKE、WMT FY2025 10-K 及 KO 2025 Q2 业绩稿。</figcaption>
+</div>
+<div class="nb-fig-stage" data-ff-only="wmt" hidden>
+<div class="nb-cols-3">
+  <div class="nb-step"><p class="nb-step-title">WMT U.S. 净销售</p><p class="nb-kpi-big" style="color:#22392f">+4.7%</p><p class="nb-step-foot">4,418 → 4,624 亿美元</p></div>
+  <div class="nb-step is-core"><p class="nb-step-title">老店可比销售</p><p class="nb-kpi-big">+4.8%</p><p class="nb-step-foot">客流与件数拉动</p></div>
+  <div class="nb-step is-warn"><p class="nb-step-title">全集团纯会费</p><p class="nb-kpi-big">31 → 38 亿</p><p class="nb-step-foot">+22.6% · 按 12 个月摊销</p></div>
+</div>
+</div>
+<figcaption>点击切换三家消费公司视角（金额单位：亿美元）。WMT 总销售（+4.7%）与可比老店（+4.8%）范围不同，不可相减算新店贡献。数据来自 NKE、WMT FY2025 10-K 及 KO 2025 Q2 业绩稿。</figcaption>
 </figure>
 
 看 NKE 时，直营跌幅几乎是批发的两倍，且直营线上重挫 20%，说明终端流量承压后，品牌不得不靠直营降价和批发折扣去消化库存，进而同时拉低销量与每双净价。看 KO 亚太区，标准箱销量与浓缩液发货相差 2 个百分点，一旦只盯单季出货量，很容易把跨季发货错位当成需求断崖；而 KO 披露的 `price/mix` 把提价、包装规格与渠道组合打成一包，同样不能读成全线饮料统一涨价。
@@ -682,31 +663,20 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d02-software-bridge" data-ff-views>
 <div class="ff-head"><p class="ff-title">软件与云服务：老客留存口径错位（SNOW）与席位／云分化（MSFT）</p><div class="ff-switch" role="group" aria-label="切换软件视图" hidden><button type="button" data-ff-view-choice="snow" aria-pressed="true">SNOW 口径错位</button><button type="button" data-ff-view-choice="msft" aria-pressed="false">MSFT 席位 vs 云</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="snow">
-<svg viewBox="0 0 720 195" role="img" aria-label="SNOW Q2 FY2026 两把尺子时间窗与人群错位：单季产品收入同比 +32%（1,090.5 M 美元）覆盖 2025 年 5 至 7 月全体新老客户；净收入留存率 NRR 125%（+25%）比较的是 2023 年 8 月在网老客连续两个 12 个月滚动窗口，不可拿 32% 减 25% 倒推新客贡献。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">SNOW Q2 FY26：两把尺子不能相减</text>
-  <rect x="24" y="54" width="672" height="50" rx="8" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="42" y="84" font-size="13.5" font-weight="700" fill="#23695a">产品收入 +32%</text>
-  <text x="198" y="84" font-size="13" fill="#22392f">1,090.5 M · 单季 · 全体新老客</text>
-  <rect x="24" y="114" width="672" height="50" rx="8" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="42" y="144" font-size="13.5" font-weight="700" fill="#8f6033">NRR 125% (+25%)</text>
-  <text x="198" y="144" font-size="13" fill="#22392f">两年滚动 12 月 · 仅限老客</text>
-  <text x="24" y="186" font-size="12.5" font-weight="700" fill="#b5483a">时间窗、群体与分母全错位，两数不可相减</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="snow">
+<div class="nb-branches">
+  <div class="nb-m-row" style="--row-c:#23695a"><strong style="color:#23695a">产品收入 +32%</strong><span>1,090.5 M 美元 · 2025 年 5–7 月单季 · 覆盖全体新老客户</span></div>
+  <div class="nb-m-row" style="--row-c:#a8743f;background:#fcf8f3"><strong style="color:#8f6033">NRR 125% (+25%)</strong><span>2023 年 8 月起连续两个 12 个月滚动窗口 · 仅限在网老客</span></div>
+  <p class="nb-step-foot" style="color:#b5483a;font-weight:700">✕ 时间窗、群体与分母全错位，两数不可相减倒推新客贡献。</p>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="msft" hidden>
-<svg viewBox="0 0 720 190" role="img" aria-label="MSFT FY2026 与 SNOW 配套指标对照：MSFT M365 商业席位仅增 6%，但靠 E5 与 Copilot 提单价拉动 M365 商业云增 17%，Azure 及其他云受 AI 负载拉动增 41%；同期 SNOW 1 M 美元级大客户增 30% 至 654 家。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">MSFT FY2026：席位慢增也能靠提价与云消耗提速</text>
-  <text x="24" y="78" font-size="13.5" font-weight="700" fill="#5e6d65">M365 付费席位</text>
-  <rect x="176" y="60" width="66" height="24" rx="4" fill="#9fb2a8"/>
-  <text x="256" y="78" font-size="14" font-weight="700" fill="#5e6d65">+6%</text>
-  <text x="24" y="120" font-size="13.5" font-weight="700" fill="#23695a">M365 商业云收入</text>
-  <rect x="176" y="102" width="187" height="24" rx="4" fill="#23695a"/>
-  <text x="377" y="120" font-size="14" font-weight="700" fill="#23695a">+17%（E5／Copilot 提价）</text>
-  <text x="24" y="162" font-size="13.5" font-weight="700" fill="#8f6033">Azure 及其他云</text>
-  <rect x="176" y="144" width="450" height="24" rx="4" fill="#a8743f"/>
-  <text x="640" y="162" font-size="14" font-weight="700" fill="#8f6033">+41%</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="msft" hidden>
+<div class="nb-wf">
+  <p class="nb-hbar-hd">MSFT FY2026：席位慢增也能靠提价与云消耗提速</p>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">M365 付费席位</span><span class="nb-wf-meta"><strong class="is-ink">+6%</strong></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:13.33%;--bar-c:#9fb2a8"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">M365 商业云收入</span><span class="nb-wf-meta"><strong>+17%</strong><span>E5／Copilot 提价</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:37.78%;--bar-c:#23695a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#8f6033">Azure 及其他云</span><span class="nb-wf-meta"><strong class="is-warn">+41%</strong><span>AI 负载拉动</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:91.11%;--bar-c:#a8743f"></i></div></div>
+</div>
 </div>
 <figcaption>点击切换 SNOW 与 MSFT 视图。SNOW 同季 RPO 增 33% 至 69.3 亿美元、1 M 美元级大客户增 30% 至 654 家。数据来自 SNOW Q2 FY2026 10-Q 与 MSFT FY2026 10-K。</figcaption>
 </figure>
@@ -725,48 +695,34 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d02-platform-bridge" data-ff-views>
 <div class="ff-head"><p class="ff-title">互联网平台与广告：搜索量价乘积与增长质量核验（2025）</p><div class="ff-switch" role="group" aria-label="切换平台视角" hidden><button type="button" data-ff-view-choice="googl" aria-pressed="true">GOOGL 搜索量×价</button><button type="button" data-ff-view-choice="bkng" aria-pressed="false">BKNG 获客核验</button><button type="button" data-ff-view-choice="amzn" aria-pressed="false">AMZN 3P 服务</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="googl">
-<svg viewBox="0 0 720 185" role="img" aria-label="GOOGL 2025 搜索点击驱动增长公式：付费点击量 +6% 乘以平均 CPC +7% 约等于 +13.4%，对应 Search & other 收入由 1,980.8 亿增至 2,245.3 亿美元；同期 YouTube 广告 +11.7%，Google Network −1.9%。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="24" y="34" width="180" height="96" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="114" y="64" text-anchor="middle" font-size="13" fill="#5e6d65">付费点击量</text>
-  <text x="114" y="102" text-anchor="middle" font-size="24" font-weight="700" fill="#23695a">+6%</text>
-  <text x="234" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="#7a8780">×</text>
-  <rect x="264" y="34" width="180" height="96" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="354" y="64" text-anchor="middle" font-size="13" fill="#5e6d65">平均 CPC</text>
-  <text x="354" y="102" text-anchor="middle" font-size="24" font-weight="700" fill="#8f6033">+7%</text>
-  <text x="474" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="#7a8780">≈</text>
-  <rect x="504" y="34" width="192" height="96" rx="10" fill="#23695a"/>
-  <text x="600" y="64" text-anchor="middle" font-size="13" fill="#e5efe9">搜索收入 2,245 亿</text>
-  <text x="600" y="102" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">+13.4%</text>
-  <text x="24" y="164" font-size="12.5" fill="#5e6d65">YouTube +11.7% · Network −1.9%</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="googl">
+<div class="nb-branches">
+  <div class="nb-flow has-lbl">
+    <div class="nb-step is-core"><p class="nb-step-title">付费点击量</p><p class="nb-kpi-big">+6%</p></div>
+    <span class="nb-arrow-lbl" style="--lbl-c:#5e6d65">×</span>
+    <div class="nb-step is-warn"><p class="nb-step-title">平均 CPC</p><p class="nb-kpi-big">+7%</p></div>
+    <span class="nb-arrow-lbl" style="--lbl-c:#23695a">≈</span>
+    <div class="nb-step is-solid-core"><p class="nb-step-title">搜索收入 2,245.3 亿</p><p class="nb-kpi-big">+13.4%</p><p class="nb-step-foot">由 1,980.8 亿增长</p></div>
+  </div>
+  <p class="nb-step-foot">同期对照：YouTube 广告 +11.7% · Google Network −1.9%。</p>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="bkng" hidden>
-<svg viewBox="0 0 720 190" role="img" aria-label="BKNG 2025 广告买方增长核验：总预订额 +12.4%、收入 +13.4%、营销费用 +12.5%，营销增速未跑赢收入，占收比稳在 30.4%，支撑投放延续性。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">BKNG 2025：营销增速未跑赢收入，投放站得住脚</text>
-  <text x="24" y="78" font-size="13.5" font-weight="700" fill="#22392f">总预订额</text>
-  <rect x="136" y="60" width="372" height="24" rx="4" fill="#6b9f8c"/>
-  <text x="522" y="78" font-size="14" font-weight="700" fill="#22392f">+12.4%</text>
-  <text x="24" y="120" font-size="13.5" font-weight="700" fill="#23695a">营业收入</text>
-  <rect x="136" y="102" width="402" height="24" rx="4" fill="#23695a"/>
-  <text x="552" y="120" font-size="14" font-weight="700" fill="#23695a">+13.4%</text>
-  <text x="24" y="162" font-size="13.5" font-weight="700" fill="#8f6033">营销获客费</text>
-  <rect x="136" y="144" width="375" height="24" rx="4" fill="#a8743f"/>
-  <text x="525" y="162" font-size="14" font-weight="700" fill="#8f6033">+12.5%（占收比稳在 30.4%）</text>
-</svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="amzn" hidden>
-<svg viewBox="0 0 720 175" role="img" aria-label="AMZN 2025 平台变现双引擎：3P 第三方卖家服务由 1,561 亿增至 1,722 亿美元（+10.3%，含成交量与 FBA 履约渗透），站内广告服务单独增 22.1% 至 686 亿美元。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">AMZN 2025：履约渗透与广告单独放大平台收入</text>
-  <text x="24" y="84" font-size="13.5" font-weight="700" fill="#23695a">3P 卖家服务</text>
-  <rect x="150" y="66" width="344" height="26" rx="5" fill="#23695a"/>
-  <text x="508" y="84" font-size="13.5" font-weight="700" fill="#23695a">1,722 亿（+10.3%）</text>
-  <text x="24" y="132" font-size="13.5" font-weight="700" fill="#8f6033">站内广告服务</text>
-  <rect x="150" y="114" width="138" height="26" rx="5" fill="#a8743f"/>
-  <text x="302" y="132" font-size="13.5" font-weight="700" fill="#8f6033">686 亿（+22.1% · 独立核算）</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="bkng" hidden>
+<div class="nb-wf">
+  <p class="nb-hbar-hd">BKNG 2025：营销增速未跑赢收入，投放站得住脚</p>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">总预订额</span><span class="nb-wf-meta"><strong class="is-ink">+12.4%</strong></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:77.50%;--bar-c:#6b9f8c"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">营业收入</span><span class="nb-wf-meta"><strong>+13.4%</strong></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:83.75%;--bar-c:#23695a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#8f6033">营销获客费</span><span class="nb-wf-meta"><strong class="is-warn">+12.5%</strong><span>占收比稳在 30.4%</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:78.13%;--bar-c:#a8743f"></i></div></div>
 </div>
-<figcaption>点击切换三家平台样本。GOOGL 付费点击 +6% 与 CPC +7% 仅对应点击驱动范围。数据来自 GOOGL、BKNG 与 AMZN 2025 Form 10-K。</figcaption>
+</div>
+<div class="nb-fig-stage" data-ff-only="amzn" hidden>
+<div class="nb-wf">
+  <p class="nb-hbar-hd">AMZN 2025：履约渗透与广告单独放大平台收入（亿美元）</p>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">3P 卖家服务</span><span class="nb-wf-meta"><strong>1,722 亿</strong><span>由 1,561 亿增 +10.3%</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:93.08%;--bar-c:#23695a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#8f6033">站内广告服务</span><span class="nb-wf-meta"><strong class="is-warn">686 亿</strong><span>+22.1% · 独立核算</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:37.08%;--bar-c:#a8743f"></i></div></div>
+</div>
+</div>
+<figcaption>点击切换三家平台样本（金额单位：亿美元）。GOOGL 付费点击 +6% 与 CPC +7% 仅对应点击驱动范围。数据来自 GOOGL、BKNG 与 AMZN 2025 Form 10-K。</figcaption>
 </figure>
 
 GOOGL 的拆解给出了一个极好的核对示范：付费点击 +6% 乘以平均 CPC +7% 约等于 +13.4%，与全体 Search & other 收入增速 13.4% 高度接近，但 CPC 变动夹杂着移动端占比、高价值行业竞价与广告格式调整，不能直接当成所有关键词统一提价；与此同时，依赖外部版位的 Google Network 反而微降 1.9%，说明不同广告位景气度可以背道而驰。
@@ -783,34 +739,21 @@ GOOGL 的拆解给出了一个极好的核对示范：付费点击 +6% 乘以平
 
 <figure class="flow-figure" id="nb-d02-semi-bridge" data-ff-views>
 <div class="ff-head"><p class="ff-title">半导体与硬件：结构迁移（ASML）与整柜配套爆发（NVDA）</p><div class="ff-switch" role="group" aria-label="切换半导体视角" hidden><button type="button" data-ff-view-choice="asml" aria-pressed="true">ASML 台数跌、收入涨</button><button type="button" data-ff-view-choice="nvda" aria-pressed="false">NVDA 网络配套翻倍</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="asml">
-<svg viewBox="0 0 720 200" role="img" aria-label="ASML 2025 代际结构迁移：全年确认系统总数从 583 台降至 535 台（−8.2%），净系统销售额反从 217.7 亿增至 244.7 亿欧元（+12.4%），原因在于低价 KrF 减 74 台仅少 9.9 亿欧元，而高价 NXE 仅增 2 台收入增 25.9 亿、EXE 增 2 台收入增 6.9 亿欧元。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="32" font-size="14" font-weight="700" fill="#22392f">ASML 2025：台数 −8.2%，收入 +12.4%</text>
-  <line x1="280" y1="50" x2="280" y2="176" stroke="#b7c3b9" stroke-width="1.4"/>
-  <text x="24" y="80" font-size="13.5" font-weight="700" fill="#23695a">NXE 极紫外（+2 台）</text>
-  <rect x="280" y="62" width="260" height="24" rx="4" fill="#23695a"/>
-  <text x="552" y="80" font-size="13.5" font-weight="700" fill="#23695a">+25.9 亿欧（台均 2.37 亿）</text>
-  <text x="24" y="122" font-size="13.5" font-weight="700" fill="#8f6033">EXE 高孔径（+2 台）</text>
-  <rect x="280" y="104" width="70" height="24" rx="4" fill="#a8743f"/>
-  <text x="362" y="122" font-size="13.5" font-weight="700" fill="#8f6033">+6.9 亿欧（台均 2.89 亿）</text>
-  <text x="24" y="164" font-size="13.5" font-weight="700" fill="#b5483a">KrF 成熟机（−74 台）</text>
-  <rect x="180" y="146" width="100" height="24" rx="4" fill="#b5483a"/>
-  <text x="292" y="164" font-size="13" font-weight="700" fill="#b5483a">−9.9 亿欧（压不动总额）</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="asml">
+<div class="nb-wf">
+  <p class="nb-hbar-hd">ASML 2025：系统总数 583→535 台（−8.2%），净系统收入 217.7→244.7 亿欧（+12.4%）</p>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">NXE 极紫外 (+2 台)</span><span class="nb-wf-meta"><strong>+25.9 亿欧</strong><span>台均 2.37 亿</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:33.33%"></i><i class="nb-wf-bar" style="--start:33.33%;--len:57.56%;--bar-c:#23695a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#8f6033">EXE 高孔径 (+2 台)</span><span class="nb-wf-meta"><strong class="is-warn">+6.9 亿欧</strong><span>台均 2.89 亿</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:33.33%"></i><i class="nb-wf-bar" style="--start:33.33%;--len:15.33%;--bar-c:#a8743f"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#b5483a">KrF 成熟机 (−74 台)</span><span class="nb-wf-meta"><strong class="is-neg">−9.9 亿欧</strong><span>压不动总额</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:33.33%"></i><i class="nb-wf-bar" style="--start:11.33%;--len:22.00%;--bar-c:#b5483a"></i></div></div>
+  <div class="nb-wf-scale-wrap"><div class="nb-div-scale" aria-hidden="true"><span style="left:0%;transform:none">−15 亿</span><span style="left:33.33%">0</span><span style="left:66.67%">+15 亿</span><span style="left:100%;transform:translateX(-100%)">+30 亿欧</span></div></div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="nvda" hidden>
-<svg viewBox="0 0 720 185" role="img" aria-label="NVDA FY2026 数据中心营收由 1,152 亿跃至 1,937 亿美元（+68%）：计算 Compute 增 59% 至 1,624 亿美元，高速网络 Networking 暴增 142% 至 314 亿美元。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">NVDA FY2026 数据中心（+68%）</text>
-  <text x="696" y="34" text-anchor="end" font-size="12.5" fill="#5e6d65">1,152 → 1,937 亿美元</text>
-  <text x="24" y="84" font-size="13.5" font-weight="700" fill="#23695a">计算 Compute</text>
-  <rect x="158" y="62" width="234" height="16" rx="3" fill="#dce3dd"/>
-  <rect x="158" y="82" width="372" height="18" rx="3" fill="#23695a"/>
-  <text x="544" y="96" font-size="13.5" font-weight="700" fill="#23695a">1,624 亿（+59%）</text>
-  <text x="24" y="142" font-size="13.5" font-weight="700" fill="#8f6033">网络 Networking</text>
-  <rect x="158" y="120" width="30" height="16" rx="3" fill="#dce3dd"/>
-  <rect x="158" y="140" width="72" height="18" rx="3" fill="#a8743f"/>
-  <text x="244" y="154" font-size="13.5" font-weight="700" fill="#8f6033">314 亿（+142% · 整柜拉动）</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="nvda" hidden>
+<div class="nb-wf">
+  <p class="nb-hbar-hd">NVDA FY2026 数据中心 1,152 → 1,937 亿美元（+68% · 灰 FY25 / 彩 FY26）</p>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">计算 Compute</span><span class="nb-wf-meta"><strong>1,624 亿</strong><span>+59%</span></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="top:2px;bottom:10px;--start:0%;--len:58.34%;--bar-c:#cfd8d2"></i><i class="nb-wf-bar" style="top:11px;bottom:2px;--start:0%;--len:92.80%;--bar-c:#23695a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#8f6033">网络 Networking</span><span class="nb-wf-meta"><strong class="is-warn">314 亿</strong><span>+142% · 整柜拉动</span></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="top:2px;bottom:10px;--start:0%;--len:7.43%;--bar-c:#cfd8d2"></i><i class="nb-wf-bar" style="top:11px;bottom:2px;--start:0%;--len:17.94%;--bar-c:#a8743f"></i></div></div>
+</div>
 </div>
 <figcaption>点击切换 ASML 与 NVDA 视图。ASML 另含装机升级服务 81.9 亿欧元（+26.2%）。数据来自 ASML 2025 年报 Note 2 与 NVDA FY2026 10-K。</figcaption>
 </figure>
@@ -829,38 +772,23 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
 
 <figure class="flow-figure" id="nb-d02-industrial-bridge" data-ff-views>
 <div class="ff-head"><p class="ff-title">工业设备与工程服务：新梯订单错位与服务存量双推（OTIS 2025）</p><div class="ff-switch" role="group" aria-label="切换板块视图" hidden><button type="button" data-ff-view-choice="ne" aria-pressed="true">新设备：订单 vs 收入</button><button type="button" data-ff-view-choice="svc" aria-pressed="false">服务：存量双引擎</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="ne">
-<svg viewBox="0 0 720 175" role="img" aria-label="OTIS 2025 新设备三项指标不同步：全年新签订单持平 0%，年末在手待履约 Backlog 按固定汇率增 2%（实际汇率 +6%），但当年确认收入反降 7%（53.7 亿降至 49.9 亿美元），反映施工排期错位。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="d02-in-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#7a8780"/></marker></defs>
-  <rect x="20" y="34" width="196" height="106" rx="10" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.3"/>
-  <text x="118" y="64" text-anchor="middle" font-size="13" fill="#5e6d65">1. 全年新签订单</text>
-  <text x="118" y="98" text-anchor="middle" font-size="22" font-weight="700" fill="#5e6d65">0%</text>
-  <text x="118" y="122" text-anchor="middle" font-size="12" fill="#5e6d65">合同刚签、未入损益</text>
-  <line x1="216" y1="87" x2="256" y2="87" stroke="#7a8780" stroke-width="2" marker-end="url(#d02-in-a)"/>
-  <rect x="262" y="34" width="196" height="106" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="360" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">2. 在手 Backlog</text>
-  <text x="360" y="98" text-anchor="middle" font-size="22" font-weight="700" fill="#23695a">+2%</text>
-  <text x="360" y="122" text-anchor="middle" font-size="12" fill="#3c4c44">固定汇率（实际 +6%）</text>
-  <line x1="458" y1="87" x2="498" y2="87" stroke="#7a8780" stroke-width="2" marker-end="url(#d02-in-a)"/>
-  <rect x="504" y="34" width="196" height="106" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="602" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">3. 当年确认收入</text>
-  <text x="602" y="98" text-anchor="middle" font-size="22" font-weight="700" fill="#b5483a">−7%</text>
-  <text x="602" y="122" text-anchor="middle" font-size="12" fill="#5e6d65">49.9 亿 · 施工延至下季</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="ne">
+<div class="nb-flow">
+  <div class="nb-step"><p class="nb-step-title">1. 全年新签订单</p><p class="nb-kpi-big" style="color:#5e6d65">0%</p><p class="nb-step-foot">合同刚签、未入损益</p></div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-core"><p class="nb-step-title">2. 在手 Backlog</p><p class="nb-kpi-big">+2%</p><p class="nb-step-foot">固定汇率（实际汇率 +6%）</p></div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-risk"><p class="nb-step-title">3. 当年确认收入</p><p class="nb-kpi-big">−7%</p><p class="nb-step-foot">53.7 → 49.9 亿 · 施工延至下季</p></div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="svc" hidden>
-<svg viewBox="0 0 720 185" role="img" aria-label="OTIS 2025 服务业务 94.4 亿美元（有机 +5%）双引擎：在保电梯池增 4% 至约 250 万台，带动维护与维修达 75.8 亿（有机 +4%），老旧梯现代化改造提速至 18.6 亿（有机 +9%）。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">OTIS 服务：94.4 亿（有机 +5%）</text>
-  <text x="696" y="34" text-anchor="end" font-size="12.5" fill="#5e6d65">在保梯约 250 万台</text>
-  <text x="24" y="84" font-size="13.5" font-weight="700" fill="#23695a">维护与维修</text>
-  <rect x="132" y="66" width="380" height="28" rx="5" fill="#23695a"/>
-  <text x="526" y="85" font-size="13.5" font-weight="700" fill="#23695a">75.8 亿（有机 +4%）</text>
-  <text x="24" y="136" font-size="13.5" font-weight="700" fill="#8f6033">现代化改造</text>
-  <rect x="132" y="118" width="93" height="28" rx="5" fill="#a8743f"/>
-  <text x="239" y="137" font-size="13.5" font-weight="700" fill="#8f6033">18.6 亿（有机 +9% · 提速最快）</text>
-</svg>
 </div>
-<figcaption>点击切换新设备与服务视角。数据来自 OTIS 2025 Form 10-K 及 Q4 2025 业绩电话会（维护与改造基数不同，不可相加）。</figcaption>
+<div class="nb-fig-stage" data-ff-only="svc" hidden>
+<div class="nb-wf">
+  <p class="nb-hbar-hd">OTIS 服务 94.4 亿美元（有机 +5% · 在保梯约 250 万台，池子 +4%）</p>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">维护与维修</span><span class="nb-wf-meta"><strong>75.8 亿</strong><span>有机 +4%</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:92.44%;--bar-c:#23695a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#8f6033">现代化改造</span><span class="nb-wf-meta"><strong class="is-warn">18.6 亿</strong><span>有机 +9% · 提速最快</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:22.68%;--bar-c:#a8743f"></i></div></div>
+</div>
+</div>
+<figcaption>点击切换新设备与服务视角（金额单位：亿美元）。数据来自 OTIS 2025 Form 10-K 及 Q4 2025 业绩电话会（维护与改造基数不同，不可相加）。</figcaption>
 </figure>
 
 切换新梯与服务两个视角，能一眼看透工业龙头的韧性来源：新梯受地产竣工周期与美国 Q4 现场执行延迟拖累下滑 7%，但 250 万台在保电梯池像复利蓄水池一样稳步托住维护维修（+4%），叠加存量楼宇进入老龄换代期带动改造提速（+9%），稳住了整体大盘。<span data-text-versions id="nb-d02-industrial-text-1">核对工业服务增长时，不能把总服务收入除以在保台数当成统一年费<span data-text-detail>（OTIS 服务收入既含按合同期直线确认的周期维保，也含单次维修与按完工成本进度确认的现代化改造；年报中的“Organic volume”排除了汇率与近 12 个月并购剥离，但仍混杂价格与工作组合，不等同于纯物理设备台数增长）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
@@ -875,55 +803,37 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
 
 <figure class="flow-figure" id="nb-d02-healthcare-bridge" data-ff-views>
 <div class="ff-head"><p class="ff-title">医药与医疗服务：三种生意的增长方程（2025）</p><div class="ff-switch" role="group" aria-label="切换医疗样本" hidden><button type="button" data-ff-view-choice="jnj" aria-pressed="true">JNJ 新旧接力</button><button type="button" data-ff-view-choice="isrg" aria-pressed="false">ISRG 手术复购</button><button type="button" data-ff-view-choice="hca" aria-pressed="false">HCA 医院量价</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="jnj">
-<svg viewBox="0 0 720 205" role="img" aria-label="JNJ 2025 创新药新旧切换：重磅药 STELARA 失专利大减 42.8 亿美元（−41.3%），但 DARZALEX 增 26.8 亿（+23%）、TREMFYA 增 14.9 亿（+41%）、CARVYKTI 增 9.3 亿（+96%）完成对冲，板块合计仍增 6.0%。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="30" font-size="14" font-weight="700" fill="#22392f">JNJ 2025 创新药：核心产品单年增减额（亿美元）</text>
-  <line x1="330" y1="46" x2="330" y2="188" stroke="#b7c3b9" stroke-width="1.4"/>
-  <text x="24" y="72" font-size="13" font-weight="700" fill="#b5483a">STELARA（失专利）</text>
-  <rect x="176" y="56" width="154" height="22" rx="4" fill="#b5483a"/>
-  <text x="342" y="72" font-size="13" font-weight="700" fill="#b5483a">−42.8 亿（−41.3%）</text>
-  <text x="24" y="108" font-size="13" font-weight="700" fill="#23695a">DARZALEX</text>
-  <rect x="330" y="92" width="96" height="22" rx="4" fill="#23695a"/>
-  <text x="438" y="108" font-size="13" font-weight="700" fill="#23695a">+26.8 亿（+23%）</text>
-  <text x="24" y="144" font-size="13" font-weight="700" fill="#23695a">TREMFYA</text>
-  <rect x="330" y="128" width="54" height="22" rx="4" fill="#4f8b77"/>
-  <text x="396" y="144" font-size="13" font-weight="700" fill="#23695a">+14.9 亿（+41%）</text>
-  <text x="24" y="180" font-size="13" font-weight="700" fill="#8f6033">CARVYKTI</text>
-  <rect x="330" y="164" width="34" height="22" rx="4" fill="#a8743f"/>
-  <text x="376" y="180" font-size="13" font-weight="700" fill="#8f6033">+9.3 亿（+96%）</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="jnj">
+<div class="nb-wf">
+  <p class="nb-hbar-hd">JNJ 2025 创新药核心产品单年增减额（亿美元 · 板块合计仍增 +6.0%）</p>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#b5483a">STELARA 失专利</span><span class="nb-wf-meta"><strong class="is-neg">−42.8 亿</strong><span>−41.3%</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:60%"></i><i class="nb-wf-bar" style="--start:6.50%;--len:53.50%;--bar-c:#b5483a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">DARZALEX</span><span class="nb-wf-meta"><strong>+26.8 亿</strong><span>+23%</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:60%"></i><i class="nb-wf-bar" style="--start:60%;--len:33.50%;--bar-c:#23695a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">TREMFYA</span><span class="nb-wf-meta"><strong>+14.9 亿</strong><span>+41%</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:60%"></i><i class="nb-wf-bar" style="--start:60%;--len:18.63%;--bar-c:#4f8b77"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#8f6033">CARVYKTI</span><span class="nb-wf-meta"><strong class="is-warn">+9.3 亿</strong><span>+96%</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:60%"></i><i class="nb-wf-bar" style="--start:60%;--len:11.63%;--bar-c:#a8743f"></i></div></div>
+  <div class="nb-wf-scale-wrap"><div class="nb-div-scale" aria-hidden="true"><span style="left:0%;transform:none">−48 亿</span><span style="left:60%">0</span><span style="left:100%;transform:translateX(-100%)">+32 亿</span></div></div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="isrg" hidden>
-<svg viewBox="0 0 720 185" role="img" aria-label="ISRG 2025 手术量带动三线复购：da Vinci 手术超 310 万例（+18%）与 Ion 活检 +51% 驱动总收入增 20.5% 至 100.6 亿美元，其中系统 +26%、器械附件 +19%、维保服务 +20%。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">ISRG 2025：手术量（+18%）带动三线同步放大</text>
-  <text x="24" y="78" font-size="13.5" font-weight="700" fill="#22392f">系统装机</text>
-  <rect x="128" y="60" width="364" height="22" rx="4" fill="#9fb2a8"/>
-  <text x="506" y="76" font-size="13.5" font-weight="700" fill="#22392f">+26%（24.7 亿）</text>
-  <text x="24" y="116" font-size="13.5" font-weight="700" fill="#23695a">器械附件</text>
-  <rect x="128" y="98" width="266" height="22" rx="4" fill="#23695a"/>
-  <text x="408" y="114" font-size="13.5" font-weight="700" fill="#23695a">+19%（60.2 亿 · 核心复购）</text>
-  <text x="24" y="154" font-size="13.5" font-weight="700" fill="#8f6033">维保服务</text>
-  <rect x="128" y="136" width="280" height="22" rx="4" fill="#a8743f"/>
-  <text x="422" y="152" font-size="13.5" font-weight="700" fill="#8f6033">+20%（15.7 亿）</text>
-</svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="hca" hidden>
-<svg viewBox="0 0 720 180" role="img" aria-label="HCA 2025 营收由 706.0 亿增至 756.0 亿美元（+7.1%），拆解为折合住院人次 +2.9%（399 万至 411 万）乘以单次均价 +4.0%（含病例复杂度与 Medicaid 州补充支付由 55 亿增至 62 亿美元）。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="24" y="34" width="180" height="96" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="114" y="64" text-anchor="middle" font-size="13" fill="#5e6d65">折合住院人次</text>
-  <text x="114" y="102" text-anchor="middle" font-size="24" font-weight="700" fill="#23695a">+2.9%</text>
-  <text x="234" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="#7a8780">×</text>
-  <rect x="264" y="34" width="180" height="96" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="354" y="64" text-anchor="middle" font-size="13" fill="#5e6d65">单次均价</text>
-  <text x="354" y="102" text-anchor="middle" font-size="24" font-weight="700" fill="#8f6033">+4.0%</text>
-  <text x="474" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="#7a8780">≈</text>
-  <rect x="504" y="34" width="192" height="96" rx="10" fill="#23695a"/>
-  <text x="600" y="64" text-anchor="middle" font-size="13" fill="#e5efe9">集团营收 756 亿</text>
-  <text x="600" y="102" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">+7.1%</text>
-  <text x="24" y="162" font-size="12.5" fill="#5e6d65">含病例复杂度与 Medicaid 补充（55→62 亿）</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="isrg" hidden>
+<div class="nb-wf">
+  <p class="nb-hbar-hd">ISRG 2025：da Vinci 手术超 310 万例（+18%）与 Ion +51% 带动总收 +20.5%</p>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">系统装机</span><span class="nb-wf-meta"><strong class="is-ink">+26%</strong><span>24.7 亿</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:86.67%;--bar-c:#9fb2a8"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">器械附件</span><span class="nb-wf-meta"><strong>+19%</strong><span>60.2 亿 · 核心复购</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:63.33%;--bar-c:#23695a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#8f6033">维保服务</span><span class="nb-wf-meta"><strong class="is-warn">+20%</strong><span>15.7 亿</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:66.67%;--bar-c:#a8743f"></i></div></div>
 </div>
-<figcaption>点击切换创新药、手术机器人与医院视角。数据来自 JNJ、ISRG（含 da Vinci 与 Ion 双平台）与 HCA 2025 Form 10-K。</figcaption>
+</div>
+<div class="nb-fig-stage" data-ff-only="hca" hidden>
+<div class="nb-branches">
+  <div class="nb-flow has-lbl">
+    <div class="nb-step is-core"><p class="nb-step-title">折合住院人次</p><p class="nb-kpi-big">+2.9%</p><p class="nb-step-foot">399 → 411 万</p></div>
+    <span class="nb-arrow-lbl" style="--lbl-c:#5e6d65">×</span>
+    <div class="nb-step is-warn"><p class="nb-step-title">单次均价</p><p class="nb-kpi-big">+4.0%</p></div>
+    <span class="nb-arrow-lbl" style="--lbl-c:#23695a">≈</span>
+    <div class="nb-step is-solid-core"><p class="nb-step-title">集团营收 756.0 亿</p><p class="nb-kpi-big">+7.1%</p><p class="nb-step-foot">由 706.0 亿增长</p></div>
+  </div>
+  <p class="nb-step-foot">含病例复杂度与 Medicaid 州补充支付（55 → 62 亿美元）。</p>
+</div>
+</div>
+<figcaption>点击切换创新药、手术机器人与医院视角（金额单位：亿美元）。数据来自 JNJ、ISRG（含 da Vinci 与 Ion 双平台）与 HCA 2025 Form 10-K。</figcaption>
 </figure>
 
 <span data-text-versions id="nb-d02-healthcare-text-1">拆这三张账单时，每一类都有一个隐蔽的口径边界<span data-text-detail>（JNJ 创新药增速背后是 STELARA 失专利大跌 41.3% 与 DARZALEX 等新药高增的对冲；ISRG 医院会先消耗已有器械库存再按寿命补货，且器械收入覆盖 da Vinci 与 Ion 双平台，因此不能把器械增速 19% 减 da Vinci 手术增速 18% 读成 1% 提价；HCA 的折合住院人次按住院与门诊毛收入比例折算，不是去重患者人数，其同机构增速 6.6% 也与集团 7.1% 不同）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
@@ -940,50 +850,34 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
 
 <figure class="flow-figure" id="nb-d02-fin-revenue" data-ff-views>
 <div class="ff-head"><p class="ff-title">金融业收入增长：规模基数怎样落进损益表（2025）</p><div class="ff-switch" role="group" aria-label="切换金融样本" hidden><button type="button" data-ff-view-choice="jpm" aria-pressed="true">银行 · JPM</button><button type="button" data-ff-view-choice="v" aria-pressed="false">支付 · Visa</button><button type="button" data-ff-view-choice="cb" aria-pressed="false">财险 · Chubb</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="jpm">
-<svg viewBox="0 0 720 185" role="img" aria-label="JPM 2025 净利息收入逆势增长桥：利息收入同比微降 5.9 亿美元，但存款与融资利息支出大降 34.5 亿美元，两相抵消后净利息收入反增 28.6 亿美元至 954.4 亿美元（+3.1%）。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">JPM 2025：息差净额反增 +28.6 亿</text>
-  <line x1="250" y1="54" x2="250" y2="172" stroke="#b7c3b9" stroke-width="1.4"/>
-  <text x="24" y="82" font-size="13.5" font-weight="700" fill="#b5483a">利息收入变动</text>
-  <rect x="208" y="64" width="42" height="24" rx="4" fill="#b5483a"/>
-  <text x="264" y="82" font-size="13.5" font-weight="700" fill="#b5483a">−5.9 亿（1,939 → 1,933）</text>
-  <text x="24" y="122" font-size="13.5" font-weight="700" fill="#23695a">利息支出节省</text>
-  <rect x="250" y="104" width="242" height="24" rx="4" fill="#6b9f8c"/>
-  <text x="506" y="122" font-size="13.5" font-weight="700" fill="#23695a">+34.5 亿（1,014 → 979）</text>
-  <text x="24" y="162" font-size="13.5" font-weight="700" fill="#23695a">净利息收入 NII</text>
-  <rect x="250" y="144" width="200" height="24" rx="4" fill="#23695a"/>
-  <text x="464" y="162" font-size="13.5" font-weight="700" fill="#23695a">+28.6 亿（954.4 亿 · +3.1%）</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="jpm">
+<div class="nb-wf">
+  <p class="nb-hbar-hd">JPM 2025：存款成本降幅大过息收微降，息差净额反增 +28.6 亿</p>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#b5483a">利息收入变动</span><span class="nb-wf-meta"><strong class="is-neg">−5.9 亿</strong><span>1,939 → 1,933</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:20%"></i><i class="nb-wf-bar" style="--start:8.20%;--len:11.80%;--bar-c:#b5483a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">利息支出节省</span><span class="nb-wf-meta"><strong>+34.5 亿</strong><span>1,014 → 979</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:20%"></i><i class="nb-wf-bar" style="--start:20%;--len:69.00%;--bar-c:#6b9f8c"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">净利息收入 NII</span><span class="nb-wf-meta"><strong>+28.6 亿</strong><span>954.4 亿 · +3.1%</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:20%"></i><i class="nb-wf-bar" style="--start:20%;--len:57.20%;--bar-c:#23695a"></i></div></div>
+  <div class="nb-wf-scale-wrap"><div class="nb-div-scale" aria-hidden="true"><span style="left:0%;transform:none">−10 亿</span><span style="left:20%">0</span><span style="left:60%">+20 亿</span><span style="left:100%;transform:translateX(-100%)">+40 亿</span></div></div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="v" hidden>
-<svg viewBox="0 0 720 195" role="img" aria-label="Visa FY2025 增速对照：名义支付额 +7%（滞后一季计服务费 +9%），处理笔数 +10%（同期计处理费 +13%），客户激励跳升 +14%（157.5 亿），净收入增 11% 至 400.0 亿美元。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="30" font-size="14" font-weight="700" fill="#22392f">Visa FY25：激励（+14%）跑赢净收入</text>
-  <text x="24" y="70" font-size="13" fill="#3c4c44">支付额（滞后一季）</text>
-  <rect x="178" y="54" width="168" height="20" rx="4" fill="#9fb2a8"/>
-  <text x="360" y="70" font-size="13" font-weight="700" fill="#22392f">+7% → 服务费 +9%</text>
-  <text x="24" y="106" font-size="13" fill="#3c4c44">处理笔数（同期）</text>
-  <rect x="178" y="90" width="240" height="20" rx="4" fill="#6b9f8c"/>
-  <text x="432" y="106" font-size="13" font-weight="700" fill="#22392f">+10% → 处理费 +13%</text>
-  <text x="24" y="142" font-size="13" font-weight="700" fill="#b5483a">扣：客户激励</text>
-  <rect x="178" y="126" width="336" height="20" rx="4" fill="#b5483a"/>
-  <text x="528" y="142" font-size="13.5" font-weight="700" fill="#b5483a">+14%（157.5 亿）</text>
-  <text x="24" y="178" font-size="13.5" font-weight="700" fill="#8f6033">网络净收入</text>
-  <rect x="178" y="162" width="264" height="20" rx="4" fill="#a8743f"/>
-  <text x="456" y="178" font-size="13.5" font-weight="700" fill="#8f6033">+11%（400.0 亿美元）</text>
-</svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="cb" hidden>
-<svg viewBox="0 0 720 175" role="img" aria-label="Chubb 2025 财险签单到已赚分摊示意：全年财险净签单保费 +5.4%（475.6 亿），净已赚保费 +5.1%；一张 10 月生效的 1,200 美元年单，当年仅确认 3/12 即 300 美元，余下 900 美元滞后到次年确认。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">Chubb：10 月签下的 1,200 年单</text>
-  <rect x="24" y="56" width="168" height="44" rx="6" fill="#23695a"/>
-  <rect x="196" y="56" width="500" height="44" rx="6" fill="#e5efe9" stroke="#23695a" stroke-dasharray="4 3"/>
-  <text x="108" y="83" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">当年确认 300</text>
-  <text x="446" y="83" text-anchor="middle" font-size="14" font-weight="700" fill="#23695a">次年确认 900（未赚保费 9/12）</text>
-  <text x="24" y="138" font-size="13" fill="#3c4c44">2025 财险：净签单 +5.4% → 净已赚 +5.1%</text>
-  <text x="24" y="160" font-size="12" fill="#5e6d65">涨价须滞后四个季度才完全落进损益表</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="v" hidden>
+<div class="nb-wf">
+  <p class="nb-hbar-hd">Visa FY25：激励（+14%）跑赢净收入</p>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">支付额（滞后一季）</span><span class="nb-wf-meta"><strong class="is-ink">+7%</strong><span>→ 服务费 +9%</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:43.75%;--bar-c:#9fb2a8"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">处理笔数（同期）</span><span class="nb-wf-meta"><strong class="is-ink">+10%</strong><span>→ 处理费 +13%</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:62.50%;--bar-c:#6b9f8c"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#b5483a">扣：客户激励</span><span class="nb-wf-meta"><strong class="is-neg">+14%</strong><span>157.5 亿</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:87.50%;--bar-c:#b5483a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#8f6033">网络净收入</span><span class="nb-wf-meta"><strong class="is-warn">+11%</strong><span>400.0 亿美元</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:68.75%;--bar-c:#a8743f"></i></div></div>
 </div>
-<figcaption>点击切换银行、支付与财险视角。数据来自 JPM 2025 年报、V FY2025 10-K 与 CB 2025 年报及全年业绩公告。</figcaption>
+</div>
+<div class="nb-fig-stage" data-ff-only="cb" hidden>
+<div class="nb-branches">
+  <p class="nb-hbar-hd">Chubb：一张 10 月生效的 1,200 美元年单怎样跨年确认</p>
+  <div class="nb-segbar"><i style="--w:25;--c:#23695a">当年 300</i><i style="--w:75;--c:#6b9f8c">次年确认 900（未赚保费 9/12）</i></div>
+  <div class="nb-step is-core">
+    <p class="nb-step-text"><strong>2025 财险：</strong>净签单 +5.4%（475.6 亿）→ 净已赚 +5.1%；涨价须滞后四个季度才完全落进损益表。</p>
+  </div>
+</div>
+</div>
+<figcaption>点击切换银行、支付与财险视角（金额以美元计）。数据来自 JPM 2025 年报、V FY2025 10-K 与 CB 2025 年报及全年业绩公告。</figcaption>
 </figure>
 
 三类金融账单里各藏着一个反直觉机制：银行在利率下行阶段，即便利息收入微降，只要存款与批发融资成本降得更快，净利息收入照样增长；支付网络的服务费按**上一季度**名义支付额计费，且大客户谈判拉高了客户激励（+14% 跑赢净收入 +11%），研究费率弹性时必须盯着激励占毛收入的比例；财险则因签单保费要沿 12 个月保障期逐月赚取，涨价周期里已赚保费往往滞后于签单增速。想进一步深挖保险浮存金、准备金释放与综合成本率拆解，可直接进入专题[《保险业：浮存金、综合成本率与准备金》](/zh/notebook/industry-insurance-float/#nb-n08-combined-ratio)。
@@ -998,37 +892,24 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
 
 <figure class="flow-figure" id="nb-d02-energy-bridge" data-ff-views>
 <div class="ff-head"><p class="ff-title">能源与原材料：油价弹性（XOM）vs 固定预留费托底（KMI WIC）</p><div class="ff-switch" role="group" aria-label="切换能源视角" hidden><button type="button" data-ff-view-choice="xom" aria-pressed="true">XOM 量增价跌</button><button type="button" data-ff-view-choice="kmi" aria-pressed="false">KMI 管输费率</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="xom">
-<svg viewBox="0 0 720 185" role="img" aria-label="XOM 2025 合并量价背离：原油日产量增 7.2%（1,858 升至 1,992 千桶每日，含 Pioneer 全年并表），但自产原油销售均价跌 14.3%（76.57 降至 65.64 美元每桶），合并销售收入由 3,392 亿降至 3,239 亿美元（−4.5%）。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="32" font-size="14" font-weight="700" fill="#22392f">XOM 2025：产量上升盖不住油价走弱</text>
-  <line x1="360" y1="50" x2="360" y2="170" stroke="#b7c3b9" stroke-width="1.4"/>
-  <text x="24" y="78" font-size="13.5" font-weight="700" fill="#23695a">原油日产量</text>
-  <rect x="360" y="60" width="108" height="24" rx="4" fill="#23695a"/>
-  <text x="480" y="78" font-size="13.5" font-weight="700" fill="#23695a">+7.2%（含 Pioneer）</text>
-  <text x="24" y="120" font-size="13.5" font-weight="700" fill="#b5483a">原油销售均价</text>
-  <rect x="146" y="102" width="214" height="24" rx="4" fill="#b5483a"/>
-  <text x="374" y="120" font-size="13.5" font-weight="700" fill="#b5483a">−14.3%（76.6 → 65.6）</text>
-  <text x="24" y="160" font-size="13.5" font-weight="700" fill="#22392f">合并营业收入</text>
-  <rect x="292" y="142" width="68" height="24" rx="4" fill="#8f6033"/>
-  <text x="374" y="160" font-size="13.5" font-weight="700" fill="#8f6033">−4.5%（3,392 → 3,239 亿）</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="xom">
+<div class="nb-wf">
+  <p class="nb-hbar-hd">XOM 2025：产量上升盖不住油价走弱</p>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">原油日产量</span><span class="nb-wf-meta"><strong>+7.2%</strong><span>1,858→1,992 千桶/日（含 Pioneer）</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:60%"></i><i class="nb-wf-bar" style="--start:60%;--len:24.00%;--bar-c:#23695a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#b5483a">原油销售均价</span><span class="nb-wf-meta"><strong class="is-neg">−14.3%</strong><span>76.57 → 65.64 美元/桶</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:60%"></i><i class="nb-wf-bar" style="--start:12.33%;--len:47.67%;--bar-c:#b5483a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">合并营业收入</span><span class="nb-wf-meta"><strong class="is-warn">−4.5%</strong><span>3,392 → 3,239 亿</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:60%"></i><i class="nb-wf-bar" style="--start:45.00%;--len:15.00%;--bar-c:#8f6033"></i></div></div>
+  <div class="nb-wf-scale-wrap"><div class="nb-div-scale" aria-hidden="true"><span style="left:0%;transform:none">−18%</span><span style="left:60%">0%</span><span style="left:100%;transform:translateX(-100%)">+12%</span></div></div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="kmi" hidden>
-<svg viewBox="0 0 720 185" role="img" aria-label="KMI 旗下 WIC 管输协议在同月同容量下用量翻倍对比：日输 1 万 Dth 时月账单为固定预留费 2.57 万加追加费 3.38 万合计 5.94 万美元；日输翻倍至 2 万 Dth 时预留费仍为 2.57 万，追加费翻倍至 6.75 万，合计 9.32 万美元，仅增 56.8%。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="34" font-size="14" font-weight="700" fill="#22392f">WIC 协议：输量翻倍，账单仅 +56.8%</text>
-  <text x="24" y="84" font-size="13.5" font-weight="700" fill="#22392f">日输 1 万 Dth</text>
-  <rect x="150" y="64" width="118" height="28" rx="4" fill="#23695a"/>
-  <rect x="272" y="64" width="155" height="28" rx="4" fill="#a8743f"/>
-  <text x="209" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">预留 2.57 万</text>
-  <text x="349" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">追加 3.38 万</text>
-  <text x="440" y="83" font-size="13.5" font-weight="700" fill="#22392f">5.94 万</text>
-  <text x="24" y="138" font-size="13.5" font-weight="700" fill="#23695a">日输 2 万（翻倍）</text>
-  <rect x="150" y="118" width="118" height="28" rx="4" fill="#23695a"/>
-  <rect x="272" y="118" width="310" height="28" rx="4" fill="#a8743f"/>
-  <text x="209" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">预留 2.57 万</text>
-  <text x="427" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">追加 6.75 万（翻倍）</text>
-  <text x="596" y="137" font-size="13.5" font-weight="700" fill="#23695a">9.32 万</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="kmi" hidden>
+<div class="nb-wf">
+  <div class="nb-legend-row">
+    <span class="nb-legend-item"><i class="nb-swatch" style="--c:#23695a"></i>固定预留费（不变）</span>
+    <span class="nb-legend-item"><i class="nb-swatch" style="--c:#a8743f"></i>按量追加费（随输量翻倍）</span>
+  </div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">日输 1 万 Dth</span><span class="nb-wf-meta"><strong class="is-ink">5.94 万美元</strong><span>预留 2.57 ＋ 追加 3.38</span></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:25.7%;--bar-c:#23695a"></i><i class="nb-wf-bar" style="--start:26.1%;--len:33.8%;--bar-c:#a8743f"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">日输 2 万（翻倍）</span><span class="nb-wf-meta"><strong>9.32 万美元</strong><span>预留 2.57 ＋ 追加 6.75 · 仅增 +56.8%</span></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:25.7%;--bar-c:#23695a"></i><i class="nb-wf-bar" style="--start:26.1%;--len:67.5%;--bar-c:#a8743f"></i></div></div>
+</div>
 </div>
 <figcaption>点击切换 XOM 与 KMI 视角。XOM 同年消除分部间内部转移 1,210 亿美元；WIC 情景固定 28,150 Dth/d 容量、30 日服务月（不含商品费与燃料损耗）。数据来自 XOM 2025 10-K 与 WIC 监管申报。</figcaption>
 </figure>
@@ -1051,24 +932,14 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
 
 <figure class="flow-figure" id="nb-d02-rpo-flow">
 <div class="ff-head"><p class="ff-title">合同签约、实际消耗与报表收入如何错开（SNOW Q2 FY2026）</p><span class="ff-sub">RPO 反映账外待履约池，实际落进哪一季由客户消耗速度决定</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 165" role="img" aria-label="SNOW 容量合同三阶段转化：客户签署多年期容量合同进入 RPO 池（69.3 亿美元，+33%），再随平台计算与存储消耗节奏，逐季确认成产品收入（Q2 FY2026 确认 1,090.5 M 美元，+32%）。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="d02-rpo-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="20" y="28" width="196" height="106" rx="10" fill="#f7faf8" stroke="#c8dad0" stroke-width="1.3"/>
-  <text x="118" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">1. 签约入 RPO 池</text>
-  <text x="118" y="90" text-anchor="middle" font-size="18" font-weight="700" fill="#22392f">69.3 亿美元</text>
-  <text x="118" y="114" text-anchor="middle" font-size="12" fill="#5e6d65">同比 +33% · 未入损益</text>
-  <line x1="216" y1="81" x2="256" y2="81" stroke="#23695a" stroke-width="2" marker-end="url(#d02-rpo-s)"/>
-  <rect x="262" y="28" width="196" height="106" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="360" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">2. 平台实际消耗</text>
-  <text x="360" y="90" text-anchor="middle" font-size="15.5" font-weight="700" fill="#22392f">计算 ＋ 存储</text>
-  <text x="360" y="114" text-anchor="middle" font-size="12" fill="#5e6d65">新任务加速 · 优化放慢</text>
-  <line x1="458" y1="81" x2="498" y2="81" stroke="#23695a" stroke-width="2" marker-end="url(#d02-rpo-s)"/>
-  <rect x="504" y="28" width="196" height="106" rx="10" fill="#23695a"/>
-  <text x="602" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#e5efe9">3. 当季确认收入</text>
-  <text x="602" y="90" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1,090.5 M</text>
-  <text x="602" y="114" text-anchor="middle" font-size="12" fill="#d7e8df">同比 +32% · 占收 95%</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-flow">
+  <div class="nb-step is-core"><p class="nb-step-title">1. 签约入 RPO 池</p><p class="nb-kpi-big" style="color:#22392f">69.3 亿美元</p><p class="nb-step-foot">同比 +33% · 未入损益</p></div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-warn"><p class="nb-step-title">2. 平台实际消耗</p><p class="nb-kpi-big" style="color:#22392f">计算 ＋ 存储</p><p class="nb-step-foot">新任务加速 · 优化放慢</p></div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-solid-core"><p class="nb-step-title">3. 当季确认收入</p><p class="nb-kpi-big">1,090.5 M</p><p class="nb-step-foot">同比 +32% · 占收 95%</p></div>
+</div>
 </div>
 <figcaption>数据来自 SNOW Q2 FY2026 Form 10-Q（截至 2025-07-31）。RPO 含尚未开票的未来履约义务，不等同于已到账现金。</figcaption>
 </figure>
@@ -1154,7 +1025,7 @@ R_{\mathrm{要求}}=\frac{PN}{Mm}.
 MRVL 提醒我们高增长不等于跑赢预期门槛，KO 反推又把增长要求绑到了净利率与股数之上。要检验账面确认的收入最终有没有变成利润与到账现金，必须打通公司的整套会计账本。下一篇[《三张财报与经营活动》](/zh/notebook/three-financial-statements/)就沿同一段经营过程贯通利润表、资产负债表与现金流量表，补齐分析营运资本、资本开支与成本结构的底座。
 
 <link rel="stylesheet" href="/notebook/business-branches.css?v=20261128">
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261128">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p5">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 [^ko-growth]: [The Coca-Cola Company — Second Quarter 2025 Earnings Release](https://www.coca-colacompany.com/content/dam/corporate/us/en/media-center/Coca-Cola-2025-Q2-Earnings-Release-Full-Release-7.22.25.pdf)。PDF p1、p3、p5、p8、p15、p25；全球报表 +1%、有机 +5%（price/mix +6%、浓缩液 −1%、标准箱 −1%），亚太标准箱 −3% 与浓缩液 −5%。

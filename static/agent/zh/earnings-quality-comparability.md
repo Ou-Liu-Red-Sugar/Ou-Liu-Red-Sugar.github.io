@@ -130,7 +130,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127b">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 2026 年 2 月 25 日，**Snowflake**（SNOW）发布 2026 财年业绩，同一份公告摆出两份相反成绩单：按美国公认会计准则（GAAP），全年净亏损 **13.32 亿美元**（每股 −3.95 美元）；按**非 GAAP**（Non-GAAP）口径，公司反而盈利 **4.66 亿美元**（每股 1.25 美元，按次日收盘 173.06 美元算约 138.3 倍市盈率）。[^snow-fy26]<sup>，</sup>[^market-closes]
@@ -198,30 +198,25 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure e06-sbc-loop" id="nb-e06-sbc-loop-fig">
 <div class="ff-head"><p class="ff-title">为什么“SBC 是非现金费用”只是错觉（SNOW FY2026）</p><span class="ff-sub">不回购就摊薄每股现金流，回购对冲就把工资搬进融资现金流</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 190" role="img" aria-label="SNOW FY2026 股权激励双路径真相：发出 16.0 亿美元股票报酬（含税加回 17.1 亿、占收入 36.5%），路径一不回购则转盈稀释股数跳升 10.3%、摊薄每股 FCF；路径二回购对冲则融资端流出 15.5 亿美元（超全年 11.2 亿 FCF），实为挪到融资端的真实工资。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="e06-s-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker></defs>
-  <rect x="16" y="42" width="176" height="106" rx="10" fill="#fcf8f3" stroke="#dfb98d" stroke-width="1.4"/>
-  <text x="104" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">SNOW 股票报酬</text>
-  <text x="104" y="104" text-anchor="middle" font-size="20" font-weight="700" fill="#8f6033">16.0 亿美元</text>
-  <text x="104" y="130" text-anchor="middle" font-size="12" fill="#5e6d65">含税占收入 36.5%</text>
-  <path d="M192 78 C224 78 226 52 258 52" fill="none" stroke="#a8743f" stroke-width="2" marker-end="url(#e06-s-a)"/>
-  <path d="M192 112 C224 112 226 138 258 138" fill="none" stroke="#a8743f" stroke-width="2" marker-end="url(#e06-s-a)"/>
-  <rect x="264" y="16" width="212" height="72" rx="10" fill="#ffffff" stroke="#e4c59e" stroke-width="1.3"/>
-  <text x="370" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">路径一：不回购</text>
-  <text x="370" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">稀释股数 +10.3%</text>
-  <rect x="264" y="102" width="212" height="72" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="370" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">路径二：回购对冲</text>
-  <text x="370" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">融资流出 15.5 亿</text>
-  <line x1="476" y1="52" x2="512" y2="52" stroke="#a8743f" stroke-width="2" marker-end="url(#e06-s-a)"/>
-  <line x1="476" y1="138" x2="512" y2="138" stroke="#a8743f" stroke-width="2" marker-end="url(#e06-s-a)"/>
-  <rect x="518" y="16" width="186" height="72" rx="10" fill="#fbfbf6" stroke="#dfe5dc" stroke-width="1.3"/>
-  <text x="611" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">老股份额稀释</text>
-  <text x="611" y="68" text-anchor="middle" font-size="12" fill="#5e6d65">摊薄每股自由现金流</text>
-  <rect x="518" y="102" width="186" height="72" rx="10" fill="#b5483a"/>
-  <text x="611" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#fce8e5">挪到融资端的工资</text>
-  <text x="611" y="154" text-anchor="middle" font-size="12" fill="#ffffff">已超全年 11.2 亿 FCF</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-fork is-2stage">
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">SNOW 股票报酬</p>
+    <p class="nb-kpi-big">16.0 亿美元</p>
+    <p class="nb-step-foot">含税加回 17.1 亿 · 占收入 36.5%</p>
+  </div>
+  <span class="nb-arrow is-warn" aria-hidden="true"></span>
+  <div class="nb-branches">
+    <div class="nb-pair-row" style="--row-c:#a8743f;--row-bg:#fcf8f3">
+      <div class="nb-pair-a"><strong style="color:#8f6033">路径一：不回购</strong>转盈稀释股数 +10.3%</div>
+      <div class="nb-pair-b"><strong>→ 老股份额稀释</strong>摊薄每股自由现金流</div>
+    </div>
+    <div class="nb-pair-row" style="--row-c:#b5483a;--row-bg:#faeae7">
+      <div class="nb-pair-a"><strong style="color:#b5483a">路径二：回购对冲</strong>融资流出 15.5 亿美元</div>
+      <div class="nb-pair-b"><strong style="color:#b5483a">→ 挪到融资端的工资</strong>已超全年 11.2 亿 FCF</div>
+    </div>
+  </div>
+</div>
 </div>
 <figcaption>SNOW FY2026 融资流出 15.5 亿美元含回购 8.74 亿与员工归属税净额结算 6.73 亿；两条路径都躲不开真实人力代价。</figcaption>
 </figure>
@@ -321,7 +316,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 **Richard G. Sloan** 在 1996 年检验了三十年间四万余个美股公司年度样本后发现，靠应收账款激增、存货积压或费用资本化撑起的“高应计盈利”，次年持续性明显弱于有现金流托底的盈利；市场常常只盯利润数字，导致高应计公司随后一年普遍跑输。[^sloan-1996]
 
-有两类跨准则与并购期常见失真，光看当期利润表很难察觉：一是**研发与软件资本化双向口径差**——IFRS（IAS 38）或美股内部开发软件准则（ASC 350-40）允许将部分开发支出资本化为无形资产，相较全额费用化会同时抬高当期营业利润与经营现金流（流出转入投资现金流）；但反过来，US GAAP 强制把绝大部分有机研发与获客当期费用化，也会系统性压低有机研发型成长股的表观利润与净资产（相对于建厂资本化的重资产公司或并购入账无形资产的同行），因此跨公司对比必须把研发处理拉到同一口径（统一费用化或统一资本化摊销）后再比较；二是**连续并购积累的商誉与品牌减值风险**——例如 **The Kraft Heinz Company**（KHC）在激进并购整合后多年呈现高账面利润率，却在 FY2018 Form 10-K 中一次性确认约 **154 亿美元**第四季度（全年累计 **159 亿美元**，含约 70 亿美元商誉与 89 亿美元 Kraft、Oscar Mayer 等商标）非现金减值，暴露出长期压缩品牌投入换取短期利润的真实代价。[^khc-10k-18]
+有两类跨准则与并购期常见失真，光看当期利润表很难察觉：一是**研发与软件资本化双向口径差**——IFRS（IAS 38）或美股内部开发软件准则（ASC 350-40）允许将部分开发支出资本化为无形资产，相较全额费用化会同时抬高当期营业利润与经营现金流（流出转入投资现金流）；但反过来，US GAAP 强制把绝大部分有机研发与获客当期费用化，也会系统性压低有机研发型成长股的表观利润与净资产（相对于建厂资本化的重资产公司或并购入账无形资产的同行），因此跨公司对比必须把研发处理拉到同一口径（统一费用化或统一资本化摊销）后再比较；二是**连续并购积累的商誉与品牌减值风险**——例如 **The Kraft Heinz Company**（KHC）在激进并购整合后多年呈现高账面利润率，却在 FY2018 Form 10-K 中一次性确认约 **155 亿美元**第四季度（全年累计 **159 亿美元**，含约 70 亿美元商誉与 89 亿美元 Kraft、Oscar Mayer 等商标）非现金减值，暴露出长期压缩品牌投入换取短期利润的真实代价。[^khc-10k-18]
 
 不过，这一比值切忌机械照套，双向背离都得顺着现金流量表查明原因。CFO 远低于净利，有时只因偶发大额付款（例如 KO FY25 付清一次性 fairlife 尾款，还原后便回到 1 倍以上）[^ko-fy25]，或是高增速正营运资本企业正常扩产备货（如[《收入、回款与营运资本》](/zh/notebook/revenue-collections-working-capital/)里的 NVDA）；CFO 远高于净利，则要分清是 MSFT 式折旧与预收款支撑（仍须对照[《利润、资本开支与现金》](/zh/notebook/profit-capex-cash/)查资本开支）、衰退企业清库存收旧账带来的短期回血，还是 SNOW 式被巨额 SBC 加回撑胖的表观现金流。[^msft-fy26]<sup>，</sup>[^snow-fy26]
 
@@ -329,25 +324,25 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure e06-dep-illusion" id="nb-e06-dep-illusion-fig">
 <div class="ff-head"><p class="ff-title">延长服务器折旧年限：账面利润瞬间增厚，现金流一分未变</p><span class="ff-sub">META FY25（延至 5.5 年）与 GOOGL FY23（4→6 年）10-K 附注实证</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 185" role="img" aria-label="服务器折旧延寿双向效应：会计估计变更（未来适用法）使利润表折旧骤降、GAAP 净利润瞬增约 4.1%–4.3%（META +25.9 亿 / GOOGL +30.0 亿），但现金流量表中 CFO 与 FCF 变动均为 0。" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <marker id="e06-d-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
-    <marker id="e06-d-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
-  </defs>
-  <rect x="16" y="40" width="184" height="104" rx="10" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
-  <text x="108" y="68" text-anchor="middle" font-size="12.5" fill="#5e6d65">估计变更（ASC 250）</text>
-  <text x="108" y="98" text-anchor="middle" font-size="16" font-weight="700" fill="#22392f">折旧 4 年 → 6 年</text>
-  <text x="108" y="124" text-anchor="middle" font-size="12" fill="#8f6033">不重述历史期数字</text>
-  <path d="M200 74 C236 74 238 52 272 52" fill="none" stroke="#a8743f" stroke-width="2" marker-end="url(#e06-d-a)"/>
-  <path d="M200 110 C236 110 238 134 272 134" fill="none" stroke="#23695a" stroke-width="2" marker-end="url(#e06-d-s)"/>
-  <rect x="278" y="16" width="426" height="72" rx="10" fill="#fcf8f3" stroke="#dfb98d" stroke-width="1.4"/>
-  <text x="296" y="44" font-size="14" font-weight="700" fill="#8f6033">利润表：GAAP 净利瞬增 +4.1%–4.3%</text>
-  <text x="296" y="70" font-size="12.5" fill="#3c4c44">META +25.9 亿 · GOOGL +30.0 亿</text>
-  <rect x="278" y="100" width="426" height="68" rx="10" fill="#23695a"/>
-  <text x="296" y="128" font-size="14" font-weight="700" fill="#ffffff">现金流量表：CFO 与 FCF 变动 ＝ 0</text>
-  <text x="296" y="152" font-size="12.5" fill="#d7e8df">折旧在 CFO 加回 · CapEx 已付 · 税法独立</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-fork is-2stage">
+  <div class="nb-step">
+    <p class="nb-step-title">估计变更（ASC 250）</p>
+    <p class="nb-kpi-big" style="color:#22392f">折旧 4 年 → 6 年</p>
+    <p class="nb-step-foot" style="color:#8f6033">未来适用法 · 不重述历史期数字</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-branches">
+    <div class="nb-step is-warn">
+      <p class="nb-step-title">利润表：GAAP 净利瞬增 +4.1%–4.3%</p>
+      <p class="nb-step-text">META +25.9 亿 · GOOGL +30.0 亿</p>
+    </div>
+    <div class="nb-step is-solid-core">
+      <p class="nb-step-title">现金流量表：CFO 与 FCF 变动 ＝ 0</p>
+      <p class="nb-step-text">折旧在 CFO 加回 · CapEx 已付 · 税法独立</p>
+    </div>
+  </div>
+</div>
 </div>
 <figcaption>折旧延寿采用未来适用法，首年同比利润增速会被自然垫高，但硬件真实损耗与自由现金流一分未变。</figcaption>
 </figure>
@@ -410,7 +405,7 @@ This is reference material for the learner's current request. Use the supplied e
 [^meta-10k-25]: Meta Platforms, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm)，截至 2025-12-31，Note 1（Use of Estimates）关于服务器与网络资产延至 5.5 年减少折旧 2.92 B、增加净利润 2.59 B 美元（稀释 EPS +1.00 美元）的披露。
 [^googl-10k-23]: Alphabet Inc.，[FY2023 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm)，2024-01-31 提交，Note 1（Use of Estimates）关于服务器折旧由 4 年延至 6 年减少折旧 3.9 B、增加净利润 3.0 B 美元（每股 +0.24 美元）的披露。
 
-[^khc-10k-18]: The Kraft Heinz Company，[FY2018 Form 10-K（截至 2018-12-29）](https://www.sec.gov/Archives/edgar/data/1637459/000163745919000049/0001637459-19-000049-index.htm)，2019-06-07 提交，Item 7 与 Note 10 Goodwill and Intangible Assets（第四季度约 154 亿美元、全年累计 159 亿美元商誉与无形资产减值）。
+[^khc-10k-18]: The Kraft Heinz Company，[FY2018 Form 10-K（截至 2018-12-29）](https://www.sec.gov/Archives/edgar/data/1637459/000163745919000049/0001637459-19-000049-index.htm)，2019-06-07 提交，Item 7 与 Note 10 Goodwill and Intangible Assets（第四季度约 155 亿美元、全年累计 159 亿美元商誉与无形资产减值）。
 
 
 ## Sources
@@ -425,7 +420,7 @@ This is reference material for the learner's current request. Use the supplied e
 - [SEC Financial Reporting Manual Topic 8：Regulation G 与 Regulation S-K Item 10(e)](https://www.sec.gov/about/divisions-offices/division-corporation-finance/financial-reporting-manual/frm-topic-8): SEC 财务报告手册第 8 章（依据 Final Rule 33-8176）：对照列出 Regulation G（适用于全部公开披露，要求最接近 GAAP 对照、定量调节表与反误导条款 Rule 100(b)）与 Regulation S-K Item 10(e)（适用于 10-K / 10-Q / 8-K 等申报材料，要求 GAAP 同等或更高突出度、禁止将过去或未来两年可能重复发生的项目标为非经常性、禁止在 GAAP 主表或附注表内混列 Non-GAAP 指标）。
 - [SEC：Non-GAAP Financial Measures — Compliance & Disclosure Interpretations（C&DI）](https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures): 美国证监会公司金融部非 GAAP 财务指标官方合规与披露解释（最近更新 2022-12-13）：涵盖 Question 100.01（禁止剔除维持业务必需的正常、经常性现金经营费用，不规律间隔发生仍视作经常性）、100.02（跨期一致）、100.03（禁止只剔除费用不剔除收益）、100.04（禁止量身定制的确认与计量口径）、102.03（两年红线）、102.05 / 102.07（禁止每股流动性与每股自由现金流指标）、102.10(a)–(c)（同等或更高突出度与禁止完整 Non-GAAP 利润表）、102.11（税项须单列）及 103.01 / 103.02（EBIT / EBITDA 定义与须调节至 GAAP 净利润）。
 - [Richard G. Sloan（1996）：Do Stock Prices Fully Reflect Information in Accruals and Cash Flows About Future Earnings?](https://publications.aaahq.org/accounting-review/issue/71/3): 发表于 The Accounting Review（Vol. 71, No. 3, pp. 289–315）：以 1962—1991 年 40,679 个美股公司年度样本检验盈利拆解后的现金流成分与应计项成分，发现应计项驱动的盈利持续性显著低于现金流驱动的盈利，而股票市场常过度锚定账面盈利导致高应计公司次年回报落后。
-- [The Kraft Heinz Company：FY2018 Form 10-K（截至 2018-12-29，2019-06-07 提交）](https://www.sec.gov/Archives/edgar/data/1637459/000163745919000049/0001637459-19-000049-index.htm): Kraft Heinz FY2018 Form 10-K（Item 7 与 Note 10 Goodwill and Intangible Assets）：并购整合后于 2018 财年确认约 154 亿美元（全年累计 159 亿美元，含商誉约 70 亿美元及 Kraft、Oscar Mayer 等无固定期限商标约 89 亿美元）非现金减值损失，呈现连续并购商誉积累后的盈利质量与资本配置反例。
+- [The Kraft Heinz Company：FY2018 Form 10-K（截至 2018-12-29，2019-06-07 提交）](https://www.sec.gov/Archives/edgar/data/1637459/000163745919000049/0001637459-19-000049-index.htm): Kraft Heinz FY2018 Form 10-K（Item 7 与 Note 10 Goodwill and Intangible Assets）：并购整合后于 2018 财年第四季度确认约 155 亿美元（全年累计 159 亿美元，含商誉约 70 亿美元及 Kraft、Oscar Mayer 等无固定期限商标约 89 亿美元）非现金减值损失，呈现连续并购商誉积累后的盈利质量与资本配置反例。
 
 ## Content relations
 ```json

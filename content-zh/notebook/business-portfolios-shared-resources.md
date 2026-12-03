@@ -8,7 +8,7 @@
   "translationKey": "zh-business-portfolios-shared-resources"
 }
 
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 二级市场习惯给每只股票贴上一张单一主题标签——把重型机械龙头当成“AI 发电股”，或把零售与云巨头当成纯算力标的，再给整家公司的合并盈利套上同一个高景气估值倍数。可打开年报就会看到，绝大多数成熟上市公司都是一组**周期位置、资本密度与竞争壁垒截然不同的业务集合**。
@@ -23,27 +23,24 @@
 
 <figure class="flow-figure" id="nb-d08-unit-map-fig">
 <div class="ff-head"><p class="ff-title">经济业务单元的三把切分标尺</p><span class="ff-sub">先按需求周期、收费模式与资产属性拆开看清机理，再回到合并表核对抵销</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 180" role="img" aria-label="经济业务单元切分标尺图：面对同一家上市公司代码，依次按一、终端景气驱动（如数据中心资本开支 vs 住宅基建开工 vs 重卡货运量），二、收费与利润率结构（一次性设备竞标 vs 高毛利后市场维保 vs 订阅抽佣），三、资本与负债属性（重资产制造厂房 vs 高杠杆客户金融子公司 vs 烧钱研发孵化）切分为独立研究单元。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="16" y="20" width="214" height="140" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="123" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">标尺一 · 终端需求周期</text>
-  <text x="32" y="74" font-size="11.5" fill="#3c4c44">• 买方预算来自哪条宏观链条？</text>
-  <text x="32" y="98" font-size="11" fill="#5e6d65">例：云厂商算力供电（上行）vs</text>
-  <text x="32" y="118" font-size="11" fill="#5e6d65">北美住宅建设与重卡货运（下行）</text>
-  <text x="32" y="144" font-size="11" font-weight="700" fill="#23695a">不同向周期绝不共用单一增速</text>
-  <rect x="253" y="20" width="214" height="140" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="360" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">标尺二 · 收费与经营杠杆</text>
-  <text x="269" y="74" font-size="11.5" fill="#3c4c44">• 一次性交付还是存量复购？</text>
-  <text x="269" y="98" font-size="11" fill="#5e6d65">例：新主机高固定折旧弹性 vs</text>
-  <text x="269" y="118" font-size="11" fill="#5e6d65">后市场备件大修稳态现金牛</text>
-  <text x="269" y="144" font-size="11" font-weight="700" fill="#8f6033">下行期抗跌缓冲能力截然不同</text>
-  <rect x="490" y="20" width="214" height="140" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="597" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">标尺三 · 资产与负债性质</text>
-  <text x="506" y="74" font-size="11.5" fill="#3c4c44">• 经营实体还是放贷金融机构？</text>
-  <text x="506" y="98" font-size="11" fill="#5e6d65">例：制造主业看 ROIC 与 FCF vs</text>
-  <text x="506" y="118" font-size="11" fill="#5e6d65">金融子公司看净利差、拨备与 ROE</text>
-  <text x="506" y="144" font-size="11" font-weight="700" fill="#b5483a">混表计算会同时扭曲杠杆与现金流</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-cols-3">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">标尺一 · 终端需求周期</p>
+    <p class="nb-step-text">买方预算来自哪条宏观链条？例：云厂商算力供电（上行）vs 北美住宅建设与重卡货运（下行）。</p>
+    <p class="nb-step-foot" style="color:#145343;font-weight:700">不同向周期绝不共用单一增速</p>
+  </div>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">标尺二 · 收费与经营杠杆</p>
+    <p class="nb-step-text">一次性交付还是存量复购？例：新主机高固定折旧弹性 vs 后市场备件大修稳态现金牛。</p>
+    <p class="nb-step-foot" style="color:#8f6033;font-weight:700">下行期抗跌缓冲能力截然不同</p>
+  </div>
+  <div class="nb-step is-risk">
+    <p class="nb-step-title">标尺三 · 资产与负债性质</p>
+    <p class="nb-step-text">经营实体还是放贷金融机构？例：制造主业看 ROIC 与 FCF vs 金融子公司看净利差、拨备与 ROE。</p>
+    <p class="nb-step-foot" style="color:#b5483a;font-weight:700">混表计算会同时扭曲杠杆与现金流</p>
+  </div>
+</div>
 </div>
 <figcaption>先用经济标尺切准业务底牌，再核对管理层重划分部时的历史追溯重述表，防止把口径调整当成经营拐点。</figcaption>
 </figure>
@@ -54,43 +51,55 @@
 
 <figure class="flow-figure" id="nb-d08-mismatch-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">单家龙头内部的多业务周期错位：上行明星分部 vs. 下行传统底盘</p><div class="ff-switch" role="group" aria-label="切换公司案例" hidden><button type="button" data-ff-view-choice="cat" aria-pressed="true">CAT · 发电扩张 vs 建筑去库</button><button type="button" data-ff-view-choice="cmi" aria-pressed="false">CMI · 电力景气 vs 重卡与氢能</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="cat">
-<svg viewBox="0 0 720 190" role="img" aria-label="CAT 2026 Q3 内部业务周期错位：上行端发电业务三季度收入同比增长 30%，带动全集团确定积压订单达 780 亿美元并排期至 2029–2030 年；下行端传统建筑工程机械受北美住宅建设同比降 8.8%、美国整体建筑支出降 2.7% 拖累，四季度面临约 16 亿美元经销商去库存，且历史上建筑矿业下行期存在 20%–31% 的反向经营杠杆。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="18" y="22" width="326" height="146" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="181" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">上行引擎：数据中心与主电源发电</text>
-  <text x="36" y="76" font-size="11.5" fill="#3c4c44">• Q3 发电业务同比 +30%，客户预付款升至 87.06 亿美元</text>
-  <text x="36" y="100" font-size="11.5" fill="#3c4c44">• 支撑全集团 780 亿美元积压订单（排产延伸至 2029+）</text>
-  <text x="36" y="124" font-size="11.5" fill="#23695a">• 产能紧缺推升动力与能源分部利润弹性</text>
-  <text x="36" y="150" font-size="10.5" fill="#5e6d65">市场叙事往往只放大这一侧的高景气外推</text>
-  <rect x="376" y="22" width="326" height="146" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="539" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">下行底盘：建筑机械去库存与矿业周期</text>
-  <text x="394" y="76" font-size="11.5" fill="#3c4c44">• 北美住宅建设同比 −8.8%，全美建筑支出 −2.7%</text>
-  <text x="394" y="100" font-size="11.5" fill="#b5483a">• Q4 面临约 16 亿美元经销商渠道主动去库存</text>
-  <text x="394" y="124" font-size="11.5" fill="#3c4c44">• 传统机械历史下行经营杠杆达 20%–31%</text>
-  <text x="394" y="150" font-size="10.5" fill="#5e6d65">给合并总营收套纯电力高倍数会严重漏算底盘回撤</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="cat">
+<div class="nb-cols">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">上行引擎：数据中心与主电源发电</p>
+    <ul class="nb-step-list">
+      <li>Q3 发电业务同比 +30%，客户预付款升至 87.06 亿美元</li>
+      <li>支撑全集团 780 亿美元积压订单（排产延伸至 2029+）</li>
+      <li class="is-em">产能紧缺推升动力与能源分部利润弹性</li>
+    </ul>
+    <p class="nb-step-foot">市场叙事往往只放大这一侧的高景气外推</p>
+  </div>
+  <div class="nb-step is-risk">
+    <p class="nb-step-title">下行底盘：建筑机械去库存与矿业周期</p>
+    <ul class="nb-step-list">
+      <li>北美住宅建设同比 −8.8%，全美建筑支出 −2.7%</li>
+      <li style="color:#b5483a;font-weight:600">Q4 面临约 16 亿美元经销商渠道主动去库存</li>
+      <li>传统机械历史下行经营杠杆达 20%–31%</li>
+    </ul>
+    <p class="nb-step-foot">给合并总营收套纯电力高倍数会严重漏算底盘回撤</p>
+  </div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="cmi" hidden>
-<svg viewBox="0 0 720 190" role="img" aria-label="CMI 2026 Q3 内部业务周期错位：上行端 Power Systems 前 9 个月 EBITDA 利润率达 26.3% 并握有 81 亿美元 RPO；中段传统北美 Class 8 重卡 10 月订单同比萎缩 36% 至 45% 压制发动机与零部件销量；远期端 Accelera 零排放部门每年仍录得约 2.6 至 2.9 亿美元孵化亏损。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="16" y="22" width="216" height="146" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="124" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">1. Power Systems（繁荣期）</text>
-  <text x="32" y="76" font-size="11.5" fill="#3c4c44">• 9M EBITDA 利润率 26.3%</text>
-  <text x="32" y="100" font-size="11.5" fill="#3c4c44">• 在手 RPO 达 81 亿美元</text>
-  <text x="32" y="124" font-size="11" fill="#5e6d65">受数据中心备用电源拉动，</text>
-  <text x="32" y="144" font-size="11" fill="#8f6033">但受州级柴发环评配额制约</text>
-  <rect x="252" y="22" width="216" height="146" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="360" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">2. 发动机与零部件（退坡期）</text>
-  <text x="268" y="76" font-size="11.5" fill="#3c4c44">• 北美 Class 8 重卡周期回落</text>
-  <text x="268" y="100" font-size="11.5" fill="#b5483a">• 10 月行业新单同比降 36%–45%</text>
-  <text x="268" y="124" font-size="11" fill="#5e6d65">货运运价低迷压制车队换车，</text>
-  <text x="268" y="144" font-size="11" fill="#5e6d65">对冲掉部分发电分部盈利增量</text>
-  <rect x="488" y="22" width="216" height="146" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="596" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b5483a">3. Accelera 零排放（烧钱期）</text>
-  <text x="504" y="76" font-size="11.5" fill="#3c4c44">• 氢燃料电池与电驱系统孵化</text>
-  <text x="504" y="100" font-size="11.5" fill="#b5483a">• 全年营业亏损约 2.6–2.9 亿美元</text>
-  <text x="504" y="124" font-size="11" fill="#5e6d65">商用车电动化放缓拉长回本，</text>
-  <text x="504" y="144" font-size="11" fill="#5e6d65">持续消耗传统主业现金流</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="cmi" hidden>
+<div class="nb-cols-3">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">1. Power Systems（繁荣期）</p>
+    <ul class="nb-step-list">
+      <li>9M EBITDA 利润率 26.3% · 在手 RPO 81 亿美元</li>
+      <li>受数据中心备用电源拉动</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#8f6033">受州级柴发环评配额制约</p>
+  </div>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">2. 发动机与零部件（退坡期）</p>
+    <ul class="nb-step-list">
+      <li>北美 Class 8 重卡周期回落</li>
+      <li style="color:#b5483a">10 月行业新单同比降 36%–45%</li>
+    </ul>
+    <p class="nb-step-foot">对冲掉部分发电分部盈利增量</p>
+  </div>
+  <div class="nb-step is-risk">
+    <p class="nb-step-title">3. Accelera 零排放（烧钱期）</p>
+    <ul class="nb-step-list">
+      <li>氢燃料电池与电驱系统孵化</li>
+      <li style="color:#b5483a">全年营业亏损约 2.6–2.9 亿美元</li>
+    </ul>
+    <p class="nb-step-foot">持续消耗传统主业现金流</p>
+  </div>
+</div>
 </div>
 <figcaption>点击切换 CAT 与 CMI 分部全景。按分部各自所处的周期位置独立建模，才能算准整家公司穿越周期的真实盈利中枢。</figcaption>
 </figure>
@@ -105,21 +114,27 @@
 
 <figure class="flow-figure" id="nb-d08-captive-fig">
 <div class="ff-head"><p class="ff-title">制造主业 vs. 专属金融子公司的双账本隔离规则</p><span class="ff-sub">制造业赚的是产品价差与 ROIC，金融子公司赚的是借短放长的利差与 ROE</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 195" role="img" aria-label="制造主业与金融子公司隔离对照：左侧制造主业（如 CAT MP&amp;E）剥离金融债务后外部净债务仅 7.75 亿美元，扣除资本开支后 Minsky 偿债覆盖率高达 23.59 倍（若误用未分拆合并口径则因计入 Cat Financial 129.99 亿美元一年内到期短债，覆盖率被压扁至 1.26 倍）；右侧金融子公司（Cat Financial 外部债务 345.5 亿美元对应客户融资应收款，或 DELL DFS 净融资应收款 204.30 亿美元）应独立按账面净资产 ROE、不良率与对经营现金流的占用（DELL 半年拖累 −64.04 亿美元）评估。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="16" y="20" width="330" height="154" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
-  <text x="181" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">账本 A：制造与经营主业（如 CAT MP&amp;E）</text>
-  <text x="34" y="74" font-size="11.5" fill="#3c4c44">• 评价标尺：投入资本回报率（ROIC）与自由现金流</text>
-  <text x="34" y="98" font-size="11.5" fill="#3c4c44">• 真实负债：MP&amp;E 外部净债务仅 7.75 亿美元</text>
-  <text x="34" y="122" font-size="11.5" font-weight="700" fill="#23695a">• 偿债底线：扣 CapEx 后 Minsky 覆盖率达 23.59×</text>
-  <text x="34" y="148" font-size="10.5" fill="#b5483a">✕ 若混入金融部短债，合并覆盖率会被误算成 1.26×</text>
-  <rect x="374" y="20" width="330" height="154" rx="10" fill="#fcf8f3" stroke="#a8743f" stroke-width="1.5"/>
-  <text x="539" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">账本 B：专属金融子公司（Cat Financial / DFS）</text>
-  <text x="392" y="74" font-size="11.5" fill="#3c4c44">• 评价标尺：净资产收益率（ROE）、净利差与坏账拨备</text>
-  <text x="392" y="98" font-size="11.5" fill="#3c4c44">• 资产匹配：Cat Financial 345.5 亿债务对应客户应收款</text>
-  <text x="392" y="122" font-size="11.5" font-weight="700" fill="#8f6033">• 独立计价：按 54.3 亿美元账面权益与可持续 ROE 估值</text>
-  <text x="392" y="148" font-size="10.5" fill="#b5483a">⚠ 警惕 DELL DFS 式应收激增（+43.1%）抽干主业现金流</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-cols">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">账本 A：制造与经营主业（如 CAT MP&amp;E）</p>
+    <ul class="nb-step-list">
+      <li>标尺：投入资本回报率（ROIC）与自由现金流</li>
+      <li>真实负债：MP&amp;E 外部净债务仅 7.75 亿美元</li>
+      <li class="is-em">偿债底线：扣 CapEx 后 Minsky 覆盖率达 <strong>23.59×</strong></li>
+    </ul>
+    <p class="nb-step-foot" style="color:#b5483a">✕ 若混入金融部 129.99 亿短债，合并覆盖率会被误算成 1.26×</p>
+  </div>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">账本 B：专属金融子公司（Cat Financial / DFS）</p>
+    <ul class="nb-step-list">
+      <li>标尺：净资产收益率（ROE）、净利差与坏账拨备</li>
+      <li>资产匹配：Cat Financial 345.5 亿债务对应客户应收款</li>
+      <li class="is-warn">独立计价：按 54.3 亿美元账面权益与可持续 ROE 估值</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#b5483a">⚠ 警惕 DELL DFS 应收激增（204.30 亿，+43.1%）抽干主业现金流（−64.04 亿）</p>
+  </div>
+</div>
 </div>
 <figcaption>凡附注提供补充合并分拆表（Supplemental Consolidating Data）的工业公司，估值与偿债测试一律先拆开制造端与金融端。</figcaption>
 </figure>
@@ -134,27 +149,32 @@
 
 <figure class="flow-figure" id="nb-d08-interface-fig">
 <div class="ff-head"><p class="ff-title">从经济业务集合交接至合并财务报表的三步清单</p><span class="ff-sub">拆开独立景气驱动，隔离金融账本，诚实保留不可分割的共享底座成本</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 170" role="img" aria-label="交接合并报表三步清单：第一步按终端客户周期拆分经营分部收入与专用产能，拒绝单一倍数外推；第二步将专属金融子公司资产负债与损益整体剥离，单独按 ROE 与拨备充足率计价；第三步识别底层共用网络与未分摊总部研发及管理费用，不要在分部加总估值（SOTP）中漏扣共享成本或假想无损分拆。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="d08-i-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="14" y="20" width="212" height="130" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="120" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">1. 分周期推演经营业务</text>
-  <text x="28" y="74" font-size="11.5" fill="#3c4c44">• 发电、建筑、云、广告各自按</text>
-  <text x="28" y="96" font-size="11.5" fill="#3c4c44">  自身订单与产能周期独立建模</text>
-  <text x="28" y="124" font-size="11" fill="#5e6d65">核清历史分部重划追溯调整</text>
-  <line x1="226" y1="85" x2="248" y2="85" stroke="#23695a" stroke-width="2" marker-end="url(#d08-i-g)"/>
-  <rect x="254" y="20" width="212" height="130" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="360" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">2. 剥离专属金融子公司</text>
-  <text x="268" y="74" font-size="11.5" fill="#3c4c44">• 金融债务与融资应收配对隔离</text>
-  <text x="268" y="96" font-size="11.5" fill="#3c4c44">• 按净资产与坏账周期独立估值</text>
-  <text x="268" y="124" font-size="11" fill="#5e6d65">同步检查有否替主业变相垫资</text>
-  <line x1="466" y1="85" x2="488" y2="85" stroke="#23695a" stroke-width="2" marker-end="url(#d08-i-g)"/>
-  <rect x="494" y="20" width="212" height="130" rx="9" fill="#23695a"/>
-  <text x="600" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">3. 扣实共享底座交接合并</text>
-  <text x="508" y="74" font-size="11.5" fill="#e5efe9">• 保留共用履约网与基础研发池</text>
-  <text x="508" y="96" font-size="11.5" fill="#e5efe9">• 扣除内部交易抵销与总部开支</text>
-  <text x="508" y="124" font-size="11" font-weight="700" fill="#f5e6d3">→ 接入卷四《分部、共同成本与合并》</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-flow">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">1. 分周期推演经营业务</p>
+    <ul class="nb-step-list">
+      <li>发电、建筑、云、广告各自按订单与产能周期独立建模</li>
+      <li>核清历史分部重划追溯调整</li>
+    </ul>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">2. 剥离专属金融子公司</p>
+    <ul class="nb-step-list">
+      <li>金融债务与融资应收配对隔离，按净资产与坏账周期独立估值</li>
+      <li>同步检查有否替主业变相垫资</li>
+    </ul>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-solid-core">
+    <p class="nb-step-title">3. 扣实共享底座交接合并</p>
+    <ul class="nb-step-list">
+      <li>保留共用履约网与基础研发池，扣除内部交易抵销与总部开支</li>
+    </ul>
+    <p class="nb-step-foot">→ 接入卷四《分部、共同成本与合并》</p>
+  </div>
+</div>
 </div>
 <figcaption>分部加总估值（SOTP）最忌“只挑肥肉加总、忘扣共享骨架”——不可分割的底座费用必须在集团层面足额扣回。</figcaption>
 </figure>

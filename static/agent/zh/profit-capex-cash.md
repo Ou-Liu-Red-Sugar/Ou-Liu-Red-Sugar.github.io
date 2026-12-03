@@ -165,7 +165,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127b">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 前两篇[《三张财报与经营活动》](/zh/notebook/three-financial-statements/)与[《收入、回款与营运资本》](/zh/notebook/revenue-collections-working-capital/)留下一道悬念：Microsoft（MSFT）在 FY2026 的营业利润比上年多赚 267 亿美元，可全年自由现金流反而从 716.11 亿美元跌至 669.87 亿美元。[^msft-fy26]
@@ -174,7 +174,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## 利润、折旧摊销与真实现金支出 {#nb-e03-capex-da}
 
-企业花出去的钱，在会计上先过一道**费用化**与**资本化**的分岔口。薪酬、房租这类当期耗尽的支出，直接全额扣减利润并流出经营现金流；买厂房、光刻机或 AI 服务器，现金在付款当天全额从投资现金流流出，账面先记为**固定资产**（PP&E），再按预计年限分年计提**折旧**（外购专利与软件等有限寿命无形资产则计提**摊销**）。这里藏着一项常令成长股失真的会计不对称：按 US GAAP 规则，软件研发、药物管线与前置获客销售费用虽然同样服务于未来多年的增长，却必须 100% 当期费用化，无法像建厂买服务器那样资本化摊销，导致轻资产成长股的当期营业利润、CFO 与 FCF 同时被压低。
+企业花出去的钱，在会计上先过一道**费用化**与**资本化**的分岔口。薪酬、房租这类当期耗尽的支出，直接全额扣减利润并流出经营现金流；买厂房、光刻机或 AI 服务器，现金在付款当天全额从投资现金流流出，账面先记为**固定资产**（PP&E），再按预计年限分年计提**折旧**（外购专利与软件等有限寿命无形资产则计提**摊销**）。这里藏着一项常令成长股失真的会计不对称：按 US GAAP 规则，研发和一般获客费用通常当期费用化，合资格软件开发与合同取得佣金可以资本化，因此轻资产成长股的当期账面营业利润常被压低；不过对于同一笔现金支出，费用化还是资本化的会计分类本身并不会降低同口径 FCF。
 
 正是这种“花钱在前、记账在后”的错位，让不少人误把折旧当成不用掏钱的纸面扣除。Warren Buffett 在 2003 年 Berkshire Hathaway 股东大会上直言，折旧其实是“反向浮存金”（reverse float）：企业先垫出真金白银，利润表里每年的折旧不过是那笔前置支出的延迟入账。[^munger-2003]
 
@@ -264,45 +264,22 @@ EBITDA 的陷阱是把年年重置的设备磨损当成不算成本。Warren Buf
 
 <figure class="flow-figure e03-rulers" id="nb-e03-rulers-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">四把盈利尺子：MSFT FY2026 勾稽落差与适用边界</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="bridge" aria-pressed="true">MSFT 尺子落差</button><button type="button" data-ff-view-choice="guide" aria-pressed="false">四把尺子边界</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="bridge">
-<svg viewBox="0 0 720 215" role="img" aria-label="Microsoft（MSFT）FY2026 四把盈利尺子对照（亿美元）：EBITDA 1,938 亿（58.4%）、营业利润 EBIT 1,552 亿（46.8%）、经营现金流 CFO 1,829 亿，扣除 1,159 亿总资本开支后，账面自由现金流 FCF 落至 670 亿，仅占 EBITDA 的 34.6%。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="30" font-size="14" font-weight="700" fill="#22392f">MSFT FY2026：EBITDA 到 FCF 缩水三分之二</text>
-  <text x="24" y="68" font-size="13.5" font-weight="700" fill="#3b5a70">EBITDA</text>
-  <rect x="132" y="50" width="388" height="22" rx="4" fill="#6b8ea6"/>
-  <text x="534" y="67" font-size="13.5" font-weight="700" fill="#3b5a70">1,938 亿（58.4%）</text>
-  <text x="24" y="106" font-size="13.5" font-weight="700" fill="#23695a">EBIT</text>
-  <rect x="132" y="88" width="310" height="22" rx="4" fill="#23695a"/>
-  <text x="456" y="105" font-size="13.5" font-weight="700" fill="#23695a">1,552 亿（扣 D&amp;A 385）</text>
-  <text x="24" y="144" font-size="13.5" font-weight="700" fill="#23695a">CFO</text>
-  <rect x="132" y="126" width="366" height="22" rx="4" fill="#4f8b77"/>
-  <text x="512" y="143" font-size="13.5" font-weight="700" fill="#23695a">1,829 亿（含预收与 SBC）</text>
-  <text x="24" y="182" font-size="13.5" font-weight="700" fill="#8f6033">账面 FCF</text>
-  <rect x="132" y="164" width="134" height="22" rx="4" fill="#a8743f"/>
-  <text x="280" y="181" font-size="13.5" font-weight="700" fill="#8f6033">670 亿（扣 CapEx 1,159 · 仅占 34.6%）</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="bridge">
+<div class="nb-wf">
+  <p class="nb-hbar-hd">MSFT FY2026：EBITDA 到 FCF 缩水三分之二（亿美元）</p>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#3b5a70">EBITDA</span><span class="nb-wf-meta"><strong style="color:#3b5a70">1,938 亿</strong><span>58.4%</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:96.9%;--bar-c:#6b8ea6"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">EBIT</span><span class="nb-wf-meta"><strong>1,552 亿</strong><span>扣 D&amp;A 385</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:77.6%;--bar-c:#23695a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">CFO</span><span class="nb-wf-meta"><strong>1,829 亿</strong><span>含预收与 SBC</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:91.5%;--bar-c:#4f8b77"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#8f6033">账面 FCF</span><span class="nb-wf-meta"><strong class="is-warn">670 亿</strong><span>扣 CapEx 1,159 · 仅占 34.6%</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:33.5%;--bar-c:#a8743f"></i></div></div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="guide" hidden>
-<svg viewBox="0 0 720 205" role="img" aria-label="四把盈利尺子的核心定位与误用红线：EBIT 比较同业经营效率，须警惕折旧年限差异；EBITDA 剥离折旧看短期偿息，重资产切忌当现金流；Owner Earnings 扣维持性 CapEx 做估值，难点在于拆分口径；FCF 检验长期造血，扩产高峰期会被压低。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="28" font-size="12.5" font-weight="700" fill="#5e6d65">盈利尺子</text>
-  <text x="196" y="28" font-size="12.5" font-weight="700" fill="#23695a">核心用途</text>
-  <text x="456" y="28" font-size="12.5" font-weight="700" fill="#b5483a">失真陷阱</text>
-  <line x1="24" y1="38" x2="696" y2="38" stroke="#dfe5dc"/>
-  <text x="24" y="68" font-size="13.5" font-weight="700" fill="#23695a">① EBIT</text>
-  <text x="196" y="68" font-size="13" fill="#22392f">比同业经营效率与 ROIC</text>
-  <text x="456" y="68" font-size="13" fill="#8f6033">受折旧年限政策影响</text>
-  <line x1="24" y1="84" x2="696" y2="84" stroke="#eef1ec"/>
-  <text x="24" y="110" font-size="13.5" font-weight="700" fill="#3b5a70">② EBITDA</text>
-  <text x="196" y="110" font-size="13" fill="#22392f">跨折旧政策看短期付息</text>
-  <text x="456" y="110" font-size="13" fill="#b5483a">忽略重资产刚性 CapEx</text>
-  <line x1="24" y1="126" x2="696" y2="126" stroke="#eef1ec"/>
-  <text x="24" y="152" font-size="13.5" font-weight="700" fill="#23695a">③ Owner Earnings</text>
-  <text x="196" y="152" font-size="13" fill="#22392f">扣维持 CapEx 做股权估值</text>
-  <text x="456" y="152" font-size="13" fill="#8f6033">财报不直接拆分维持额</text>
-  <line x1="24" y1="168" x2="696" y2="168" stroke="#eef1ec"/>
-  <text x="24" y="194" font-size="13.5" font-weight="700" fill="#8f6033">④ 账面 FCF</text>
-  <text x="196" y="194" font-size="13" fill="#22392f">3–5 年检验真金白银造血</text>
-  <text x="456" y="194" font-size="13" fill="#8f6033">扩产单年易被人为压低</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="guide" hidden>
+<div class="nb-branches">
+  <div class="nb-pair-row" style="--row-c:#23695a"><div class="nb-pair-a"><strong style="color:#23695a">① EBIT</strong>核心用途：比同业经营效率与 ROIC</div><div class="nb-pair-b"><strong style="color:#8f6033">失真陷阱</strong>受折旧年限政策影响</div></div>
+  <div class="nb-pair-row" style="--row-c:#3b5a70"><div class="nb-pair-a"><strong style="color:#3b5a70">② EBITDA</strong>核心用途：跨折旧政策看短期付息</div><div class="nb-pair-b"><strong style="color:#b5483a">失真陷阱</strong>忽略重资产刚性 CapEx</div></div>
+  <div class="nb-pair-row" style="--row-c:#23695a"><div class="nb-pair-a"><strong style="color:#23695a">③ Owner Earnings</strong>核心用途：扣维持 CapEx 做股权估值</div><div class="nb-pair-b"><strong style="color:#8f6033">失真陷阱</strong>财报不直接拆分维持额</div></div>
+  <div class="nb-pair-row" style="--row-c:#a8743f"><div class="nb-pair-a"><strong style="color:#8f6033">④ 账面 FCF</strong>核心用途：3–5 年检验真金白银造血</div><div class="nb-pair-b"><strong style="color:#8f6033">失真陷阱</strong>扩产单年易被人为压低</div></div>
+</div>
 </div>
 <figcaption>点击切换 MSFT FY2026 尺子落差与四把尺子边界。对比轻资产 KO，剔除一次性尾款后 FCF 占 EBITDA 高达 76.7%。</figcaption>
 </figure>
@@ -315,32 +292,24 @@ EBITDA 的陷阱是把年年重置的设备磨损当成不算成本。Warren Buf
 
 <figure class="flow-figure e03-capex-split" id="nb-e03-capex-split-fig">
 <div class="ff-head"><p class="ff-title">同一笔资本开支的两条去向：维持性 vs 扩张性 CapEx</p><span class="ff-sub">财报只合报一行现金流出，经济属性与估值后果截然相反</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 190" role="img" aria-label="资本开支分叉图：财报中同一行投资现金流出按经济属性分为维持性 CapEx（补磨损守份额，等价于刚性成本，如 T CapEx/D&amp;A 为 1.00 倍）与扩张性 CapEx（建增量产能争未来回报，建设期压低 FCF，成败看 ROIIC，如 MSFT 3.01 倍与 TSMC 1.85 倍）。" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <marker id="e03-c-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
-    <marker id="e03-c-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
-  </defs>
-  <rect x="16" y="48" width="166" height="94" rx="10" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
-  <text x="99" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#22392f">投资活动 CapEx</text>
-  <text x="99" y="110" text-anchor="middle" font-size="12" fill="#5e6d65">财报仅合报一行流出</text>
-  <path d="M182 78 C216 78 218 52 248 52" fill="none" stroke="#a8743f" stroke-width="2" marker-end="url(#e03-c-a)"/>
-  <path d="M182 112 C216 112 218 138 248 138" fill="none" stroke="#23695a" stroke-width="2" marker-end="url(#e03-c-s)"/>
-  <rect x="254" y="16" width="218" height="72" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="363" y="44" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8f6033">维持性 CapEx（补磨损）</text>
-  <text x="363" y="68" text-anchor="middle" font-size="12" fill="#5e6d65">如 T：CapEx/D&amp;A ＝ 1.00×</text>
-  <rect x="254" y="102" width="218" height="72" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="363" y="130" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23695a">扩张性 CapEx（建增量）</text>
-  <text x="363" y="154" text-anchor="middle" font-size="12" fill="#3c4c44">如 MSFT 3.01× · TSM 1.85×</text>
-  <line x1="472" y1="52" x2="508" y2="52" stroke="#a8743f" stroke-width="2" marker-end="url(#e03-c-a)"/>
-  <line x1="472" y1="138" x2="508" y2="138" stroke="#23695a" stroke-width="2" marker-end="url(#e03-c-s)"/>
-  <rect x="514" y="16" width="190" height="72" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="609" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">刚性重置成本</text>
-  <text x="609" y="68" text-anchor="middle" font-size="12" fill="#5e6d65">必从 Owner Earnings 扣除</text>
-  <rect x="514" y="102" width="190" height="72" rx="10" fill="#23695a"/>
-  <text x="609" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">短期压低 FCF</text>
-  <text x="609" y="154" text-anchor="middle" font-size="12" fill="#d7e8df">成败取决于未来 ROIIC</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-fork is-2stage">
+  <div class="nb-step">
+    <p class="nb-step-title">投资活动 CapEx</p>
+    <p class="nb-step-text">财报仅合报一行流出</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-branches">
+    <div class="nb-pair-row" style="--row-c:#a8743f;--row-bg:#fcf8f3">
+      <div class="nb-pair-a"><strong style="color:#8f6033">维持性 CapEx（补磨损）</strong>如 T：CapEx/D&amp;A ＝ 1.00×</div>
+      <div class="nb-pair-b"><strong style="color:#b5483a">→ 刚性重置成本</strong>必从 Owner Earnings 扣除</div>
+    </div>
+    <div class="nb-pair-row" style="--row-c:#23695a;--row-bg:#f3f8f4">
+      <div class="nb-pair-a"><strong style="color:#145343">扩张性 CapEx（建增量）</strong>如 MSFT 3.01× · TSM 1.85×</div>
+      <div class="nb-pair-b"><strong style="color:#145343">→ 短期压低 FCF</strong>成败取决于未来 ROIIC</div>
+    </div>
+  </div>
+</div>
 </div>
 <figcaption>维持性支出推迟会导致产能老化、份额流失；扩张性支出在建设期压低 FCF，若投产回报低于资本成本则折旧反噬利润。</figcaption>
 </figure>

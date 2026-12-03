@@ -43,7 +43,8 @@
       setOut("disc", state.disc + "%");
 
       // Only apply fair-value deduction when discount is rate-driven (non-closed credit window)
-      var debtDeduct = (state.fvMode && state.win !== "closed") ? state.debtFv : state.debtFace;
+      var usedFv = state.fvMode && state.win !== "closed";
+      var debtDeduct = usedFv ? state.debtFv : state.debtFace;
       var finDeduct = state.stripFin ? 0 : state.finDebt;
       var eqBefore = Math.max(0, state.ev + state.cash - debtDeduct - state.lease - finDeduct);
       var basePerShare = eqBefore / state.shares;
@@ -93,8 +94,10 @@
           noteEl.textContent = "窗口关闭触发救援增发：按 " + state.disc + "% 折价增发 " + newShares.toFixed(2) + " 股填平 " + extGap + " 元外部缺口（募资计入权益后总权益 " + eqAfter.toFixed(0) + " 元），老股东每股价值由 " + basePerShare.toFixed(1) + " 元摊薄至 " + perShare.toFixed(1) + " 元（信用违约期旧债强制按面值扣除）。";
         } else if (!state.stripFin && state.finDebt > 0) {
           noteEl.textContent = "口径警示：未剥离金融子公司债务 " + state.finDebt + " 元，导致工业权益被错误压低，每股价值少算 " + (state.finDebt / totalShares).toFixed(1) + " 元。";
-        } else if (state.fvMode && state.debtFace > state.debtFv) {
+        } else if (usedFv && state.debtFace > state.debtFv) {
           noteEl.textContent = "久期折价校准：低息旧债按公允价值 " + state.debtFv + " 元而非面值 " + state.debtFace + " 元扣除，归还了低利率锁息创造的 +" + (state.debtFace - state.debtFv) + " 元股东价值；维持性 Minsky 覆盖 " + rigidCov.toFixed(2) + "×。";
+        } else if (state.win === "closed") {
+          noteEl.textContent = "当前窗口关闭（无外部资金缺口，0 增发稀释；信用承压期旧债按面值 " + state.debtFace + " 元扣除），每股净得 " + perShare.toFixed(1) + " 元；维持性刚性覆盖 " + rigidCov.toFixed(2) + "×。";
         } else {
           noteEl.textContent = "当前窗口" + (state.win === "open" ? "畅通（债权续贷，0 增发稀释）" : "收窄（半股半债补外部缺口 " + extGap + " 元）") + "，每股净得 " + perShare.toFixed(1) + " 元；维持性刚性覆盖 " + rigidCov.toFixed(2) + "×。";
         }

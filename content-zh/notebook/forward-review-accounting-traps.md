@@ -8,7 +8,7 @@
   "translationKey": "zh-forward-review-accounting-traps"
 }
 
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p2">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 纸面上的估值公式总是整洁漂亮，真正动手翻阅几十份年报季报时，把结论带偏的却往往是藏在角落里的细节：随手做了一次权重归一化就抹掉了尾部风险，漏看一行附注就把内部重分类当成了资产剥离，或是因为财报切换了会计科目名称而漏算了三百多亿美元短期债券。
@@ -23,57 +23,61 @@
 
 <figure class="flow-figure" id="nb-j03-fig-counterparty" data-ff-views>
 <div class="ff-head"><p class="ff-title">估值与反方研读的三类典型失真及原件勘误</p><div class="ff-switch" role="group" aria-label="切换公司案例" hidden><button type="button" data-ff-view-choice="amzn" aria-pressed="true">AMZN · 余量抹平陷阱</button><button type="button" data-ff-view-choice="cat" aria-pressed="false">CAT · 分部与时态误读</button><button type="button" data-ff-view-choice="unh" aria-pressed="false">UNH · 原件出处核验</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="amzn">
-<svg viewBox="0 0 720 190" role="img" aria-label="AMZN 研读勘误：一、将 90% 已知路径权重除以 0.90 归一化抹平了 10% 纯下行未知余量，导致期望价值从 277.82 美元虚高 14.86 美元至 292.68 美元；二、检查是否遗漏市场一致预期对应的盈利路径；三、将单路径硬件让利假设严格限制在该分支内（每股影响 −1.93 美元），防止跨路径误扣，同时避免企业价值桥与利润表双重扣除经营租赁。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="j03-f1-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="16" y="20" width="212" height="150" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="122" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">AMZN 初算常见偏差</text>
-  <text x="30" y="74" font-size="11.5" fill="#3c4c44">• 除以 0.90 抹平 10% 下行余量</text>
-  <text x="30" y="96" font-size="11.5" fill="#b5483a">  期望虚高 +14.86 美元/股</text>
-  <text x="30" y="120" font-size="11.5" fill="#3c4c44">• 单路径成本假设误作全局通扣</text>
-  <text x="30" y="144" font-size="11.5" fill="#5e6d65">• 漏查市场共识盈利上沿路径</text>
-  <line x1="228" y1="95" x2="264" y2="95" stroke="#23695a" stroke-width="2" marker-end="url(#j03-f1-a)"/>
-  <rect x="270" y="20" width="434" height="150" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="487" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">原件复核后的校准处理</text>
-  <text x="288" y="76" font-size="11.5" fill="#22392f">1. 保留显式余量权重，含余量基准回归 277.82 美元/股</text>
-  <text x="288" y="102" font-size="11.5" fill="#22392f">2. 硬件让利严格锁在对应分支（−1.93 美元而非全局 −7.63 美元）</text>
-  <text x="288" y="128" font-size="11.5" fill="#22392f">3. 核查经营租赁在利润表与资产负债桥之间不重复扣减</text>
-  <text x="288" y="152" font-size="11.5" fill="#8f6033">4. 补入 FTC 广告诉讼与融资窗口收窄的后续跟踪路标</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="amzn">
+<div class="nb-flow-2">
+  <div class="nb-step is-risk">
+    <p class="nb-step-title">AMZN 初算常见偏差</p>
+    <ul class="nb-step-list">
+      <li>除以 0.90 抹平 10% 下行余量，期望虚高 <strong style="color:#b5483a">+14.86 美元/股</strong></li>
+      <li>单路径成本假设误作全局通扣 · 漏查市场共识盈利上沿路径</li>
+    </ul>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">原件复核后的校准处理</p>
+    <ul class="nb-step-list">
+      <li>1. 保留显式余量权重，含余量基准回归 277.82 美元/股</li>
+      <li>2. 硬件让利严格锁在对应分支（−1.93 美元而非全局 −7.63 美元）</li>
+      <li>3. 核查经营租赁不重复扣减；补入 FTC 广告诉讼与融资窗口路标</li>
+    </ul>
+  </div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="cat" hidden>
-<svg viewBox="0 0 720 190" role="img" aria-label="CAT 研读勘误：初稿误把铁路业务由动力与能源分部调入资源工业分部（前三季外部收入 24.71 亿美元）当成“剥离铁路”，又把 1.5 GW 远期扩产计划写成“2026 Q4 已交付”，虚报 +26.04 美元/股修正额。回查 10-Q Note 16 与电话会原文后否决失实指控，真实口径微调仅 +5.51 美元/股。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="j03-f1-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="16" y="20" width="248" height="150" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="140" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">CAT 反方初稿误读（+26.04/股）</text>
-  <text x="30" y="76" font-size="11.5" fill="#3c4c44">• 误把铁路分部内部调拨当“剥离”</text>
-  <text x="30" y="100" font-size="11.5" fill="#3c4c44">• 误把 1.5 GW 远期规划写“已交付”</text>
-  <text x="30" y="124" font-size="11.5" fill="#3c4c44">• 混入截止日后数据并高估分布凸性</text>
-  <text x="30" y="150" font-size="11.5" fill="#b5483a">声称己方低估：+26.04 美元/股</text>
-  <line x1="264" y1="95" x2="306" y2="95" stroke="#23695a" stroke-width="2" marker-end="url(#j03-f1-b)"/>
-  <rect x="312" y="20" width="392" height="150" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="508" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">回查 10-Q 附注与电话会原件后（+5.51/股）</text>
-  <text x="330" y="76" font-size="12" fill="#22392f">1. Note 16 证实铁路仅调入 RI（9M26 收入 24.71 亿），零剥离</text>
-  <text x="330" y="102" font-size="12" fill="#22392f">2. 1.5 GW 系重启产能计划，2026 Q4 刚起步、2027 年爬坡</text>
-  <text x="330" y="128" font-size="12" fill="#22392f">3. 剔除夸大后真实口径修正缩减 79%，仅 +5.51 美元/股</text>
-  <text x="330" y="152" font-size="11.5" fill="#5e6d65">注：参数抽样实测分布凸性为 +4.23 美元（低于初稿声称的 +6.21）</text>
-</svg>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="unh" hidden>
-<svg viewBox="0 0 720 190" role="img" aria-label="UNH 复杂财报出处核验：面对业务条线与准备金科目繁多的财报，Agent 生成高强度反驳时容易拼凑不存在的附注编号或混用外部转述。建立逐条回查 SEC 原始表项与行号的硬规矩后，凡无法在原件定位的数字一律不得进入估值依据。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="j03-f1-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="16" y="28" width="248" height="134" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="140" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">UNH 二手摘录与幻觉风险</text>
-  <text x="30" y="88" font-size="12" fill="#3c4c44">复杂附注摘要易出现张冠李戴</text>
-  <text x="30" y="112" font-size="13" font-weight="700" fill="#b5483a">乃至编造无法定位的事实出处</text>
-  <text x="30" y="140" font-size="11.5" fill="#5e6d65">仅靠阅读流畅度极难肉眼察觉</text>
-  <line x1="264" y1="95" x2="306" y2="95" stroke="#23695a" stroke-width="2" marker-end="url(#j03-f1-c)"/>
-  <rect x="312" y="28" width="392" height="134" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="508" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">一手原件定位核验纪律</text>
-  <text x="330" y="88" font-size="12" fill="#22392f">• 每条关键数据绑定 SEC 申报文件、表名与具体时期</text>
-  <text x="330" y="114" font-size="12" fill="#22392f">• 自动化脚本与人工抽查双重核对出处真实性</text>
-  <text x="330" y="140" font-size="11.5" fill="#23695a">凡引用财报却查无出处的论据，一律退回</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="cat" hidden>
+<div class="nb-flow-2">
+  <div class="nb-step is-risk">
+    <p class="nb-step-title">CAT 反方初稿误读（+26.04/股）</p>
+    <ul class="nb-step-list">
+      <li>误把铁路分部内部调拨当“剥离” · 误把 1.5 GW 远期规划写“已交付”</li>
+      <li>混入截止日后数据并高估分布凸性，声称己方低估 <strong style="color:#b5483a">+26.04 美元/股</strong></li>
+    </ul>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">回查 10-Q 附注与电话会原件后（+5.51/股）</p>
+    <ul class="nb-step-list">
+      <li>1. Note 16 证实铁路仅调入 RI（9M26 收入 24.71 亿），零剥离</li>
+      <li>2. 1.5 GW 系重启产能计划，2026 Q4 刚起步、2027 年爬坡</li>
+      <li>3. 剔除夸大后真实修正缩减 79% 至 +5.51 美元/股（实测凸性 +4.23 低于初稿 +6.21）</li>
+    </ul>
+  </div>
+</div>
+</div>
+<div class="nb-fig-stage" data-ff-only="unh" hidden>
+<div class="nb-flow-2">
+  <div class="nb-step is-risk">
+    <p class="nb-step-title">UNH 二手摘录与幻觉风险</p>
+    <p class="nb-step-text">复杂附注摘要易出现张冠李戴，<strong style="color:#b5483a">乃至编造无法定位的事实出处</strong>，仅靠阅读流畅度极难肉眼察觉。</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">一手原件定位核验纪律</p>
+    <ul class="nb-step-list">
+      <li>每条关键数据绑定 SEC 申报文件、表名与具体时期</li>
+      <li>自动化脚本与人工抽查双重核对；凡引用财报却查无出处的论据一律退回</li>
+    </ul>
+  </div>
+</div>
 </div>
 <figcaption>点击切换三则排雷实例。流畅的文字推理替代不了原件核对——分部重划、扩产时态与余量算式都必须落回一手披露验算。</figcaption>
 </figure>
@@ -88,40 +92,21 @@
 
 <figure class="flow-figure" id="nb-j03-fig-bugs">
 <div class="ff-head"><p class="ff-title">批量取数的三类静默盲区：失真读数与核对原件后的真值</p><span class="ff-sub">行情续接遗漏、XBRL 科目换代与等权平均最易制造无声的数量级偏差</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 210" role="img" aria-label="三类批量取数盲区对照：一、行情序列漏接最新交易批次时，GOOGL 最大回撤被误算为 19.31%（标普回撤 0.79%），补齐最新行情后真实回撤为 29.27%（标普回撤 5.95%）；二、XBRL 取数漏掉 DebtSecuritiesCurrent（341.43 亿美元）时，NVDA 广义现金仅读出 224.43 亿美元并被误判为净负债 109.2 亿美元，补齐后现金加短期债券达 565.86 亿美元，实为净现金 +232.20 亿美元；三、跨公司增速用简单等权平均算出 +44.57 个百分点假警报，改按美元总规模加权后收敛为 +20.41 个百分点。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="j03-f2-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="14" y="16" width="222" height="54" rx="8" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.2"/>
-  <text x="28" y="38" font-size="12" font-weight="700" fill="#22392f">① 行情序列漏接最新窗口</text>
-  <text x="28" y="57" font-size="11" fill="#5e6d65">停在旧批次收盘价算回撤</text>
-  <rect x="250" y="16" width="200" height="54" rx="8" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.2"/>
-  <text x="350" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#b5483a">GOOGL 回撤 19.31%（失真）</text>
-  <text x="350" y="57" text-anchor="middle" font-size="11" fill="#5e6d65">同期标普回撤仅显 0.79%</text>
-  <line x1="450" y1="43" x2="486" y2="43" stroke="#23695a" stroke-width="2" marker-end="url(#j03-f2-s)"/>
-  <rect x="492" y="16" width="214" height="54" rx="8" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="599" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">真实回撤 29.27%（差 9.96 pp）</text>
-  <text x="599" y="57" text-anchor="middle" font-size="11" fill="#3c4c44">对齐最新收盘 · 标普回撤 5.95%</text>
-  <rect x="14" y="80" width="222" height="54" rx="8" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.2"/>
-  <text x="28" y="102" font-size="12" font-weight="700" fill="#22392f">② XBRL 科目换代漏抓短投</text>
-  <text x="28" y="121" font-size="11" fill="#5e6d65">漏读 DebtSecuritiesCurrent</text>
-  <rect x="250" y="80" width="200" height="54" rx="8" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.2"/>
-  <text x="350" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#b5483a">NVDA 现金仅 224.4 亿美元</text>
-  <text x="350" y="121" text-anchor="middle" font-size="11" fill="#5e6d65">误判为净负债 +109.2 亿美元</text>
-  <line x1="450" y1="107" x2="486" y2="107" stroke="#23695a" stroke-width="2" marker-end="url(#j03-f2-s)"/>
-  <rect x="492" y="80" width="214" height="54" rx="8" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="599" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">现金＋短债 565.9 亿美元</text>
-  <text x="599" y="121" text-anchor="middle" font-size="11" fill="#3c4c44">真实净现金 +232.2 亿美元</text>
-  <rect x="14" y="144" width="222" height="54" rx="8" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.2"/>
-  <text x="28" y="166" font-size="12" font-weight="700" fill="#22392f">③ 跨公司简单等权平均</text>
-  <text x="28" y="185" font-size="11" fill="#5e6d65">小基数高增速样本拉偏均值</text>
-  <rect x="250" y="144" width="200" height="54" rx="8" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.2"/>
-  <text x="350" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#b5483a">增速差 +44.57 pp（假警报）</text>
-  <text x="350" y="185" text-anchor="middle" font-size="11" fill="#5e6d65">+110.60% 对比 +66.03%</text>
-  <line x1="450" y1="171" x2="486" y2="171" stroke="#23695a" stroke-width="2" marker-end="url(#j03-f2-s)"/>
-  <rect x="492" y="144" width="214" height="54" rx="8" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="599" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">增速差 +20.41 pp（正常传导）</text>
-  <text x="599" y="185" text-anchor="middle" font-size="11" fill="#3c4c44">美元加权 +94.56% 对 +74.14%</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-branches">
+  <div class="nb-pair-row" style="--row-c:#b5483a;--row-bg:#fdf6f5">
+    <div class="nb-pair-a"><strong>① 行情序列漏接最新窗口（停在旧批次收盘）</strong><span style="color:#b5483a">失真：</span>GOOGL 回撤 19.31% · 同期标普仅显 0.79%</div>
+    <div class="nb-pair-b"><strong style="color:#145343">→ 真实回撤 29.27%（差 9.96 pp）</strong>对齐最新收盘 · 标普回撤 5.95%</div>
+  </div>
+  <div class="nb-pair-row" style="--row-c:#b5483a;--row-bg:#fdf6f5">
+    <div class="nb-pair-a"><strong>② XBRL 科目换代漏抓短投（漏 DebtSecuritiesCurrent）</strong><span style="color:#b5483a">失真：</span>NVDA 现金仅 224.4 亿美元 · 误判为净负债 +109.2 亿美元</div>
+    <div class="nb-pair-b"><strong style="color:#145343">→ 现金＋短债 565.9 亿美元</strong>真实净现金 +232.2 亿美元</div>
+  </div>
+  <div class="nb-pair-row" style="--row-c:#b5483a;--row-bg:#fdf6f5">
+    <div class="nb-pair-a"><strong>③ 跨公司简单等权平均（小基数高增速拉偏）</strong><span style="color:#b5483a">失真：</span>增速差 +44.57 pp 假警报（+110.60% vs +66.03%）</div>
+    <div class="nb-pair-b"><strong style="color:#145343">→ 增速差 +20.41 pp（正常传导）</strong>美元加权 +94.56% 对 +74.14%</div>
+  </div>
+</div>
 </div>
 <figcaption>自动化脚本提速的同时也会放大口径盲区；关键汇总指标落定前，先与原始资产负债表和最新行情截面做一次人工交叉抽检。</figcaption>
 </figure>
@@ -136,27 +121,31 @@
 
 <figure class="flow-figure" id="nb-j03-fig-dedup">
 <div class="ff-head"><p class="ff-title">跨附注口径清洗：META、CRWV 与 GOOGL 三类常见重算与错配</p><span class="ff-sub">混拼 GAAP 与非 GAAP、混用 10-K 与 10-Q 频率或漏看附注包涵关系都会扭曲底线测算</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 190" role="img" aria-label="三项财报附注口径清洗：一、META：GAAP 资本开支 339.42 亿美元加当季融资租赁本金 9.64 亿美元等于非 GAAP 资本开支 349.1 亿美元，测算自由现金流时不得在非 GAAP 口径上重复扣除融资租赁；二、CRWV：区分 2025 年报 67.0% 与 2026 Q2 季报 36% 的客户集中度报告期差异，并用债务附注全口径 75.13 亿美元一年到期债务替代主表简项 61.8 亿美元；三、GOOGL：66 亿美元 TPU 回购担保原本已包含在 228 亿美元 MD&amp;A 担保总额内，剔除重复后非重叠表外兜底由 1,051 亿美元校准为 985 亿美元。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="16" y="20" width="214" height="150" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="123" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">META · 防租赁本金双扣</text>
-  <text x="30" y="76" font-size="11.5" fill="#3c4c44">GAAP CapEx：339.42 亿美元</text>
-  <text x="30" y="98" font-size="11.5" fill="#3c4c44">＋ 当季融资租赁 9.64 亿美元</text>
-  <text x="30" y="120" font-size="11.5" fill="#23695a">＝ Non-GAAP 349.1 亿美元</text>
-  <text x="30" y="148" font-size="11" fill="#b5483a">勿在 Non-GAAP 上再扣租赁</text>
-  <rect x="253" y="20" width="214" height="150" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="360" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">CRWV · 报告频率与短债全貌</text>
-  <text x="267" y="76" font-size="11.5" fill="#3c4c44">集中度：年报 67% 系旧口径</text>
-  <text x="267" y="98" font-size="11.5" fill="#23695a">Q2 季报单季已降至 36%</text>
-  <text x="267" y="122" font-size="11.5" fill="#3c4c44">一年内到期债：主表 61.8 亿</text>
-  <text x="267" y="148" font-size="11" fill="#b5483a">附注追索＋非追索实为 75.13 亿</text>
-  <rect x="490" y="20" width="214" height="150" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="597" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">GOOGL · 跨段落担保去重</text>
-  <text x="504" y="76" font-size="11.5" fill="#3c4c44">简单相加：1,051 亿美元</text>
-  <text x="504" y="98" font-size="11.5" fill="#b5483a">（66 亿 TPU 含于 228 亿内）</text>
-  <text x="504" y="122" font-size="12" font-weight="700" fill="#23695a">剔重定标：985 亿美元</text>
-  <text x="504" y="148" font-size="11" fill="#5e6d65">757 数据中心 + 162 能源 + 66 TPU</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-cols-3">
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">META · 防租赁本金双扣</p>
+    <ul class="nb-step-list">
+      <li>GAAP CapEx 339.42 亿美元 ＋ 当季融资租赁 9.64 亿美元</li>
+      <li class="is-em">＝ Non-GAAP 349.1 亿美元</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#b5483a">勿在 Non-GAAP 上再扣租赁</p>
+  </div>
+  <div class="nb-step is-risk">
+    <p class="nb-step-title">CRWV · 报告频率与短债全貌</p>
+    <ul class="nb-step-list">
+      <li>集中度：年报 67% 系旧口径，Q2 季报单季已降至 36%</li>
+      <li>一年内到期债：主表 61.8 亿 → 附注追索＋非追索实为 <strong style="color:#b5483a">75.13 亿</strong></li>
+    </ul>
+  </div>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">GOOGL · 跨段落担保去重</p>
+    <ul class="nb-step-list">
+      <li>简单相加 1,051 亿美元（66 亿 TPU 含于 228 亿内）</li>
+      <li class="is-em">剔重定标：<strong>985 亿美元</strong>（757 数据中心 + 162 能源 + 66 TPU）</li>
+    </ul>
+  </div>
+</div>
 </div>
 <figcaption>凡涉及非 GAAP 调节项、年报与季报混读或管理层讨论（MD&amp;A）汇总口径，定稿前均应回到附注明细表核对勾稽关系。</figcaption>
 </figure>
@@ -186,13 +175,13 @@
 | :--- | :---: | :---: | :---: | :--- |
 | 营业收入（Revenue） | 116,609 | 134,902（+15.7%） | 164,501（+21.9%） | 广告定价与推荐算法修复，推翻“流量见顶”悲观路径 |
 | 营业利润与利润率 | 28,944（24.8%） | 46,751（34.7%） | 69,380（42.2%） | 费用收缩叠加规模杠杆，利润率两年跳升 +17.4 个百分点 |
-| 经营现金流（OCF） | 50,475 | 71,113 | 91,328 | 盈利含金量极高，现金回收同步翻倍 |
-| 资本开支与融资租赁本金 | 31,189（纯 CapEx） | 27,046（纯 CapEx） | 37,256（另付租约本金 1,969） | 2023 先收后放，2024 全口径自由现金流达 **52,103 M 美元** |
-| 加权稀释股数（Diluted Shares） | 2,629 | 2,614 | 2,574 | 回购净缩股 −2.1%，彻底跑赢股权激励稀释 |
+| 经营现金流（OCF） | 50,475 | 71,113 | 91,328 | 盈利含金量极高，两年大增 +80.9% |
+| 资本开支与融资租赁本金 | 31,186（纯 CapEx） | 27,045（纯 CapEx） | 37,256（另付租约本金 1,969） | 2023 先收后放，2024 全口径自由现金流达 **52,103 M 美元** |
+| 加权稀释股数（Diluted Shares） | 2,702 | 2,629 | 2,614 | 回购净缩股 −3.3%，彻底跑赢股权激励稀释 |
 
 把这张表拆成两层来读，就能避开事后复盘最隐蔽的盲点：
 
-- **硬验证层（前 1–3 年实际经营兑现）**：营收、营业利润率、资本开支、自由现金流与稀释股数在到期日已是经审计披露的历史基准（需记住即便是审计 GAAP 也包含折旧年限、准备金与收入确认等管理层会计估计，存在 30–90 天披露滞后，且覆盖不了非上市关联方与一手渠道实况，必要时仍须与草根／产业链证据相互印证；上文“查无出处退回”针对的是冒充财报引用的声明，不排斥合规标注来源的外部一手观察）。对尚未步入成熟期的早期高成长公司，1–3 年硬验证层则应改盯**单位经济模型、分群留存（NRR）、毛利率趋势与获客回本周期**，而不机械要求当期 FCF 转正或启动回购。若 2022 年末的旧底稿给 META 设定的高概率路径把 2024 年营业利润率压死在 25% 以下，且未将“费用纪律与 AI 推荐提效”列为独立分支，复盘就能一针见血地归因到“没问到管理层费用弹性”或“把短期情绪当成永久衰退”，而不是怪“市场情绪太狂热”。
+- **硬验证层（前 1–3 年实际经营兑现）**：<span data-text-versions id="nb-j03-text-hardverify">营收、营业利润率、资本开支、自由现金流与稀释股数在到期日已是经审计披露的历史基准<span data-text-detail>（审计 GAAP 仍含折旧年限与准备金等管理层估计，且不覆盖非上市关联方，必要时须与产业链一手证据互证）</span>。对尚未成熟的高成长公司，1–3 年硬验证层改盯**单位经济模型、分群留存（NRR）、毛利率趋势与获客回本周期**，不机械要求当期 FCF 转正或回购。若 2022 年末旧底稿把 META 2024 年营业利润率压死在 25% 以下，且未将“费用纪律与 AI 推荐提效”列为独立分支，复盘就能直接归因到遗漏管理层费用弹性或误把短期情绪当永久衰退。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 - **终值敏感度层（第 3 年末不可直接观测的 \(TV_3\)）**：即便第 3 年底前三年现金流全部落袋，第 3 年末对未来永续现金流的终值估值 \(TV_3\) 依然无法像历史收入那样唯一观测。因此事后重算“当初到底值多少”时，不能只代一个固定退出倍数，而应把已实现的三年自由现金流加上一组**稳态终值倍数敏感度区间**（例如成熟龙头可参照 12×–18× 稳态 NOPAT，高增长或不同资本密集度企业按对应稳态 ROIIC 与资本成本重算），检验当初的买入价是否即便落在偏保守终值下沿仍具备厚实安全边际——唯有在硬验证层与终值敏感度层同时站稳，才算一次真正经得起跨周期考验的独立判断。
 
 回望整套主线，从[《Agent 时代的基本面投资》](/zh/notebook/investment-returns/)确立的单路径生存底线与风险收益守恒出发，经由商业模式与[三张财务报表](/zh/notebook/three-financial-statements/)，走到[索取权桥接与 Minsky 融资姿态](/zh/notebook/claims-bridge-minsky-posture/)、[对手盘四分法拆解](/zh/notebook/counterparty-analysis-firewall/)与[两层组合防线](/zh/notebook/portfolio-two-layer-protection/)，最终落回跨公司三表对账与前向基本面复盘：先排除低谷强平的生存风险，再靠可核验的一手账目与事前留档积累认知复利。

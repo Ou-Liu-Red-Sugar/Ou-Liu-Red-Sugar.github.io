@@ -8,8 +8,8 @@
   "translationKey": "zh-claims-bridge-minsky-posture"
 }
 
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
-<link rel="stylesheet" href="/notebook/labs/lab-base.css?v=20261202a">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p1">
+<link rel="stylesheet" href="/notebook/labs/lab-base.css?v=20261203n">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 两家经营侧企业价值（EV）完全相同的公司，落到普通股每股内在价值时，却可能差出几成。原因出在企业价值与普通股股东之间隔着一整张资产负债表与融资契约：债务本金、融资租赁、金融子公司负债、未起租的长期合约，以及在亏损或扩产期低价增发的股本，都会改写普通股最终分到的份额。
@@ -18,7 +18,7 @@
 
 ## 从企业价值到普通股：完整索取权清单 {#nb-f04-claims-bridge}
 
-先用一家 **1,000 元、10 股的小工厂**把整座索取权桥走通一遍：假设按上篇折现算出工厂全部经营资产值 **1,000 元**（企业价值 EV），账上趴着 **150 元**闲置现金，同时欠银行 **250 元**借款、签了折现值 **100 元**的厂房融资租约。卖掉工厂后先还债和租约，归普通股股东净得的权益价值是 \(1,000 + 150 - 250 - 100 = 800\) 元，分摊到 10 股为 **80 元/股**；若低谷期现金告急、被迫低价增发 2 股救援股（总股数涨至 12 股），每股净得立刻被稀释至 **66.7 元**。上市公司报表只是把这个四抽屉算盘放大到了百亿美元级别。
+先用一家 **1,000 元、10 股的小工厂**把整座索取权桥走通一遍：假设按上篇折现算出工厂全部经营资产值 **1,000 元**（企业价值 EV），账上趴着 **150 元**闲置现金，同时欠银行 **250 元**借款、签了折现值 **100 元**的厂房融资租约。卖掉工厂后先还债和租约，归普通股股东净得的权益价值是 \(1,000 + 150 - 250 - 100 = 800\) 元，分摊到 10 股为 **80 元/股**；若低谷期现金告急、被迫按 **40 元/股**折价增发 2 股救援股（募资 80 元入账、总股数涨至 12 股），每股净得立刻被稀释至 \((800 + 80) / 12 = 73.3\) **元**。上市公司报表只是把这个四抽屉算盘放大到了百亿美元级别。
 
 从企业价值桥接到普通股权益，最怕漏掉藏在附注里的硬负债，或是把未来现金流已经扣过的支出在资产负债桥里再扣一遍。按经济归属把表内外项目分入四个抽屉，即可同时堵住漏算与重算：
 
@@ -29,43 +29,34 @@
 
 <figure class="flow-figure" id="nb-f04-bridge-fig">
 <div class="ff-head"><p class="ff-title">从企业价值（EV）到每股普通股的四抽屉桥接规则</p><span class="ff-sub">先按经济归属分流，再沿路径净股数得出普通股每股价值</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 215" role="img" aria-label="EV 到普通股每股价值四抽屉桥接图：左侧经营 EV 加上现金与非经营投资，减去进净索取权桥的债务、融资租赁与税后退休金，独立加回金融子公司权益，切忌把留在经营利润率与 CapEx 里的未起租租约和采购义务重复进桥，最后除以含回购、RSU 与融资增发的净股数得出每股价值。" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <marker id="f04-br-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
-    <marker id="f04-br-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
-    <marker id="f04-br-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker>
-  </defs>
-  <rect x="12" y="52" width="128" height="110" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
-  <text x="76" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23695a">经营 EV</text>
-  <text x="76" y="108" text-anchor="middle" font-size="11" fill="#3c4c44">路径经营现金流</text>
-  <text x="76" y="128" text-anchor="middle" font-size="11" fill="#3c4c44">分阶段折现总和</text>
-  <text x="76" y="148" text-anchor="middle" font-size="10.5" fill="#5e6d65">+ 非经营投资</text>
-  <line x1="140" y1="107" x2="164" y2="107" stroke="#23695a" stroke-width="2" marker-end="url(#f04-br-g)"/>
-  <rect x="170" y="16" width="210" height="78" rx="8" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="275" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">① 进净索取权桥（±）</text>
-  <text x="275" y="58" text-anchor="middle" font-size="10.5" fill="#3c4c44">+ 现金 · − 债（久期公允／违约面值）</text>
-  <text x="275" y="76" text-anchor="middle" font-size="10.5" fill="#3c4c44">− 融资租赁／义务／税后退休金</text>
-  <rect x="170" y="104" width="210" height="50" rx="8" fill="#fbfbf6" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="275" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">② 金融子公司单独计价</text>
-  <text x="275" y="143" text-anchor="middle" font-size="10.5" fill="#5e6d65">Cat Financial 独立计价，不混债</text>
-  <rect x="170" y="164" width="210" height="40" rx="8" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.2"/>
-  <text x="275" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#b5483a">③ 不重复进桥（已在路径流里）</text>
-  <text x="275" y="197" text-anchor="middle" font-size="10" fill="#5e6d65">未起租租约 · 采购 · 预付／质保</text>
-  <line x1="380" y1="55" x2="412" y2="95" stroke="#a8743f" stroke-width="2" marker-end="url(#f04-br-a)"/>
-  <line x1="380" y1="129" x2="412" y2="109" stroke="#23695a" stroke-width="2" marker-end="url(#f04-br-g)"/>
-  <path d="M380 184 L404 184" fill="none" stroke="#b5483a" stroke-width="1.5" stroke-dasharray="3 3"/>
-  <rect x="418" y="52" width="132" height="110" rx="9" fill="#ffffff" stroke="#23695a" stroke-width="1.5"/>
-  <text x="484" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">普通股总权益</text>
-  <text x="484" y="108" text-anchor="middle" font-size="11" fill="#3c4c44">÷ 净股数路径</text>
-  <text x="484" y="128" text-anchor="middle" font-size="10.5" fill="#5e6d65">期初 − 回购 + RSU</text>
-  <text x="484" y="146" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8f6033">+ 路径融资增发</text>
-  <line x1="550" y1="107" x2="580" y2="107" stroke="#23695a" stroke-width="2" marker-end="url(#f04-br-g)"/>
-  <rect x="586" y="62" width="122" height="90" rx="9" fill="#23695a"/>
-  <text x="647" y="96" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">普通股每股</text>
-  <text x="647" y="118" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">内在价值</text>
-  <text x="647" y="140" text-anchor="middle" font-size="10.5" fill="#d7e8df">只计一次 · 零漏算</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-fork">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">经营 EV</p>
+    <p class="nb-step-text">路径经营现金流分阶段折现总和＋非经营投资</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-branches">
+    <div class="nb-step is-warn">
+      <p class="nb-step-title">① 进净索取权桥（±）</p>
+      <p class="nb-step-text">+ 现金 · − 债（久期公允／违约面值）· − 融资租赁／义务／税后退休金</p>
+    </div>
+    <div class="nb-step is-core">
+      <p class="nb-step-title">② 金融子公司单独计价</p>
+      <p class="nb-step-text">Cat Financial 独立计价，不混债</p>
+    </div>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-solid-core">
+    <p class="nb-step-title">普通股总权益 ÷ 净股数路径 → 每股内在价值</p>
+    <p class="nb-step-text">净股数＝期初 − 回购 + RSU + 路径融资增发</p>
+    <p class="nb-step-foot">只计一次 · 零漏算</p>
+  </div>
+</div>
+<div class="nb-step is-risk is-dashed">
+  <p class="nb-step-title">③ 不重复进桥（已在路径流里）</p>
+  <p class="nb-step-text">未起租租约 · 采购 · 预付／质保</p>
+</div>
 </div>
 <figcaption>或有担保（如 CAT 6.31 亿美元）与未决诉讼单列为边界备忘，仅当触发赔付进入特定路径时按实付现金折现。</figcaption>
 </figure>
@@ -89,59 +80,36 @@
 - **庞氏姿态**（Ponzi）：现金流连当期利息都付不起，必须靠新增外部债务或增发填补利息与扩张缺口，即 \(\text{Cash Flow} < \text{Interest}\)。
 
 <figure class="flow-figure" id="nb-f04-minsky-matrix" data-ff-views>
-<div class="ff-head"><p class="ff-title">AI 基建周期里的 Minsky 融资覆盖发散条形图（2026-11 截面）</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="buyers" aria-pressed="true">六家买方（扣 CapEx 发散轴）</button><button type="button" data-ff-view-choice="sellers" aria-pressed="false">上游卖方与金融子公司剥离对照</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="buyers">
-<svg viewBox="0 0 720 226" role="img" aria-label="六家 AI 算力买方扣 CapEx Minsky 覆盖倍数发散条形图：以 0 倍和 1.0 倍对冲红线为纵轴，正向对冲区依次为 MSFT 正 7.87 倍（注不含非现金融资租赁新增）、GOOGL 正 3.12 倍、META 正 1.28 倍；负向扩产缺口区依次为 CRWV 负 1.75 倍（OCF 仅 0.89 倍）、ORCL 负 2.26 倍、AMZN 负 4.01 倍（注含可裁量短周期服务器扩产，停扩可迅速转正）。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="380" y="28" width="320" height="172" fill="#f3f8f4"/>
-  <rect x="130" y="28" width="210" height="172" fill="#fdf6f4"/>
-  <line x1="340" y1="24" x2="340" y2="202" stroke="#5e6d65" stroke-width="1.4"/>
-  <line x1="380" y1="24" x2="380" y2="202" stroke="#23695a" stroke-width="1.4" stroke-dasharray="4 3"/>
-  <text x="340" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#5e6d65">0×</text>
-  <text x="380" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#23695a">1× 对冲线</text>
-  <text x="235" y="18" text-anchor="middle" font-size="11" fill="#b5483a">← 扣 CapEx 存在现金缺口</text>
-  <text x="540" y="18" text-anchor="middle" font-size="11" fill="#23695a">内生盈余覆盖本息 →</text>
-
-  <text x="16" y="52" font-size="12" font-weight="700" fill="#22392f">MSFT</text>
-  <rect x="340" y="38" width="228" height="18" rx="4" fill="#145343"/>
-  <text x="574" y="51" font-size="11.5" font-weight="700" fill="#145343">+7.87×（不含非现金租约）</text>
-
-  <text x="16" y="80" font-size="12" font-weight="700" fill="#22392f">GOOGL</text>
-  <rect x="340" y="66" width="125" height="18" rx="4" fill="#3a7d6a"/>
-  <text x="472" y="79" font-size="11.5" font-weight="700" fill="#23695a">+3.12×（纯对冲区）</text>
-
-  <text x="16" y="108" font-size="12" font-weight="700" fill="#22392f">META</text>
-  <rect x="340" y="94" width="51" height="18" rx="4" fill="#6b9f8c"/>
-  <text x="398" y="107" font-size="11.5" font-weight="700" fill="#23695a">+1.28×（贴近 1× 边缘）</text>
-
-  <text x="16" y="136" font-size="12" font-weight="700" fill="#b5483a">CRWV</text>
-  <rect x="270" y="122" width="70" height="18" rx="4" fill="#b5483a"/>
-  <text x="262" y="135" text-anchor="end" font-size="11.5" font-weight="700" fill="#b5483a">−1.75×（OCF 0.89× 刚性）</text>
-
-  <text x="16" y="164" font-size="12" font-weight="700" fill="#b5483a">ORCL</text>
-  <rect x="250" y="150" width="90" height="18" rx="4" fill="#c95d4c"/>
-  <text x="242" y="163" text-anchor="end" font-size="11.5" font-weight="700" fill="#b5483a">−2.26×（高举债扩产）</text>
-
-  <text x="16" y="192" font-size="12" font-weight="700" fill="#8f6033">AMZN</text>
-  <rect x="180" y="178" width="160" height="18" rx="4" fill="#a8743f"/>
-  <text x="348" y="191" font-size="11" font-weight="700" fill="#8f6033">−4.01×（含可裁量短周期服务器 CapEx）</text>
-</svg>
+<div class="ff-head"><p class="ff-title">AI 基建周期里的 Minsky 融资覆盖发散条形图（2026-11 截面）</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="buyers" aria-pressed="true">买方覆盖</button><button type="button" data-ff-view-choice="sellers" aria-pressed="false">卖方与金融分部</button></div></div>
+<div class="nb-fig-stage" data-ff-only="buyers">
+<div class="nb-divbar" style="--zero:35%;--one:43%">
+  <div class="nb-div-axis"><span class="is-neg-lbl">← 扣 CapEx 存在现金缺口</span><span class="is-mid-lbl">0× 实线 · 1× 对冲虚线</span><span class="is-pos-lbl">内生盈余覆盖本息 →</span></div>
+  <div class="nb-div-row"><span class="nb-div-name">MSFT</span><span class="nb-div-meta"><strong class="nb-div-val">+7.87×</strong><span class="nb-div-note">不含非现金租约</span></span><div class="nb-div-track" aria-hidden="true"><i class="nb-div-fill" style="--start:35%;--len:62.96%;--bar-c:#145343"></i></div></div>
+  <div class="nb-div-row"><span class="nb-div-name">GOOGL</span><span class="nb-div-meta"><strong class="nb-div-val">+3.12×</strong><span class="nb-div-note">纯对冲区</span></span><div class="nb-div-track" aria-hidden="true"><i class="nb-div-fill" style="--start:35%;--len:24.96%;--bar-c:#3a7d6a"></i></div></div>
+  <div class="nb-div-row"><span class="nb-div-name">META</span><span class="nb-div-meta"><strong class="nb-div-val">+1.28×</strong><span class="nb-div-note">贴近 1× 边缘</span></span><div class="nb-div-track" aria-hidden="true"><i class="nb-div-fill" style="--start:35%;--len:10.24%;--bar-c:#6b9f8c"></i></div></div>
+  <div class="nb-div-row"><span class="nb-div-name is-neg">CRWV</span><span class="nb-div-meta"><strong class="nb-div-val is-neg">−1.75×</strong><span class="nb-div-note">OCF 0.89× 刚性</span></span><div class="nb-div-track" aria-hidden="true"><i class="nb-div-fill" style="--start:21.00%;--len:14.00%;--bar-c:#b5483a"></i></div></div>
+  <div class="nb-div-row"><span class="nb-div-name is-neg">ORCL</span><span class="nb-div-meta"><strong class="nb-div-val is-neg">−2.26×</strong><span class="nb-div-note">高举债扩产</span></span><div class="nb-div-track" aria-hidden="true"><i class="nb-div-fill" style="--start:16.92%;--len:18.08%;--bar-c:#c95d4c"></i></div></div>
+  <div class="nb-div-row"><span class="nb-div-name is-warn">AMZN</span><span class="nb-div-meta"><strong class="nb-div-val is-warn">−4.01×</strong><span class="nb-div-note">含可裁量短周期服务器 CapEx</span></span><div class="nb-div-track" aria-hidden="true"><i class="nb-div-fill" style="--start:2.92%;--len:32.08%;--bar-c:#a8743f"></i></div></div>
+  <div class="nb-div-scale-wrap"><div class="nb-div-scale" aria-hidden="true"><span style="left:35%">0×</span><span class="is-one" style="left:43%">1× 对冲线</span></div></div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="sellers" hidden>
-<svg viewBox="0 0 720 198" role="img" aria-label="上游卖方与工业金融子公司对照条形图：NVDA 扣 CapEx 覆盖率达 86.81 倍、AVGO 为 7.34 倍均处极厚对冲区（但须监控表外 1,515 亿美元担保）；CAT 工业制造主体现金充裕，而旗下 Cat Financial 345.5 亿美元外部债务对应客户金融应收款，必须在索取权桥中单独剥离。" xmlns="http://www.w3.org/2000/svg">
-  <text x="20" y="34" font-size="12.5" font-weight="700" fill="#22392f">上游瓶颈卖方（表内极厚对冲，须盯表外担保）</text>
-  <text x="20" y="66" font-size="12" fill="#3c4c44">NVDA 扣 CapEx 覆盖</text>
-  <rect x="170" y="52" width="330" height="18" rx="4" fill="#145343"/>
-  <text x="508" y="66" font-size="12" font-weight="700" fill="#145343">86.81×（截断示图）</text>
-  <text x="20" y="96" font-size="12" fill="#3c4c44">AVGO 扣 CapEx 覆盖</text>
-  <rect x="170" y="82" width="145" height="18" rx="4" fill="#4e8777"/>
-  <text x="323" y="96" font-size="12" font-weight="700" fill="#23695a">7.34×（附 430 亿 SPV 兜底）</text>
-  <line x1="20" y1="118" x2="700" y2="118" stroke="#dfe5dc" stroke-dasharray="4 3"/>
-  <text x="20" y="142" font-size="12.5" font-weight="700" fill="#8f6033">专属金融子公司剥离（CAT 示范）</text>
-  <rect x="20" y="152" width="320" height="32" rx="6" fill="#f3f8f4" stroke="#b9d0c2"/>
-  <text x="180" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#23695a">制造业主体：净债极低 · 走工业 EV 桥</text>
-  <rect x="360" y="152" width="340" height="32" rx="6" fill="#fcf8f3" stroke="#ead9c4"/>
-  <text x="530" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8f6033">Cat Financial：345.5 亿债配金融应收 · 单独估值</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="sellers" hidden>
+<div class="nb-hbar-group">
+  <p class="nb-hbar-hd">上游瓶颈卖方（表内极厚对冲，须盯表外担保）</p>
+  <div class="nb-hbar-row">
+    <div class="nb-hbar-top"><span>NVDA 扣 CapEx 覆盖</span><strong>86.81×（截断示图）</strong></div>
+    <div class="nb-hbar-track" aria-hidden="true"><i style="--w:100%;--bar-c:#145343"></i></div>
+  </div>
+  <div class="nb-hbar-row">
+    <div class="nb-hbar-top"><span>AVGO 扣 CapEx 覆盖</span><strong>7.34×（附 430 亿 SPV 兜底）</strong></div>
+    <div class="nb-hbar-track" aria-hidden="true"><i style="--w:44%;--bar-c:#4e8777"></i></div>
+  </div>
+  <p class="nb-hbar-hd" style="margin-block-start:8px;padding-block-start:10px;border-block-start:1px dashed var(--ff-rule);color:#8f6033">专属金融子公司剥离（CAT 示范）</p>
+  <div class="nb-cols">
+    <div class="nb-step is-core"><p class="nb-step-title" style="margin:0">制造业主体：净债极低 · 走工业 EV 桥</p></div>
+    <div class="nb-step is-warn"><p class="nb-step-title" style="margin:0">Cat Financial：345.5 亿债配金融应收 · 单独估值</p></div>
+  </div>
+</div>
 </div>
 <figcaption>以 0× 与 1× 对冲线为界横向发散：读负值时务必区分“停扩仍关不掉的刚性失血”（如 CRWV）与“可随时调降的短周期服务器扩张”（如 AMZN），读正值时则需叠加附注非现金租赁新增。</figcaption>
 </figure>
@@ -156,32 +124,35 @@
 
 为了避免只顺着景气高点推演一路绿灯的扩张剧本，面对扣除资本开支后依赖外部输血的企业，多路径推演中应当明确纳入融资窗口收窄或关闭的承压路径；即便短期债务尚未到期、暂不足以单列完整路径，也需在未知余量里标明外部融资受阻时的下行风险敞口。[^crwv-10q-26q2]
 
-<figure class="flow-figure" id="nb-f04-crwv-window">
+<figure class="flow-figure tex2jax_ignore" id="nb-f04-crwv-window">
 <div class="ff-head"><p class="ff-title">CRWV 三态融资窗口传导链：筹资渠道、发行条款与非价格权重隔离</p><span class="ff-sub">股价与利差用于测算新债票息和增发稀释股数，窗口开合权重仍依据债务契约与到期结构判断</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 205" role="img" aria-label="CRWV 融资窗口三态传导图：畅通（正常续贷）走 延迟提款定期贷款（DDTL） 与高收益债再融资；收窄（高息增发）无担保高收益债约 15% YTM 与 5 年 CDS 1,194.5 bp，迫使部分依赖股权增发；关闭（救援承压）无担保市场闭门，仅靠已承诺 DDTL（有担保隔夜融资利率（SOFR） + 5.5%）撑至在建 2.3 GW 停产或 15 美元低价救援增发。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="12" y="20" width="220" height="165" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="122" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">窗口状态一：畅通（正常续贷）</text>
-  <text x="22" y="72" font-size="10.5" fill="#3c4c44">· 渠道：资产层 DDTL ＋ 无担保债</text>
-  <text x="22" y="94" font-size="10.5" fill="#3c4c44">· 筹资条款：SPV SOFR + 2.25%–5.5%</text>
-  <text x="22" y="116" font-size="10.5" fill="#3c4c44">· 产能：按合同履约推进 4.2 GW</text>
-  <text x="22" y="144" font-size="10.5" font-weight="600" fill="#23695a">权重依据：积压合同、已承诺额度、</text>
-  <text x="22" y="162" font-size="10.5" font-weight="600" fill="#23695a">2029 年前无母公司大额到期</text>
-  <rect x="248" y="20" width="220" height="165" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="358" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">窗口状态二：收窄（高息增发）</text>
-  <text x="258" y="72" font-size="10.5" fill="#3c4c44">· 渠道：发债昂贵，切换 市价随行增发（ATM）</text>
-  <text x="258" y="94" font-size="10.5" fill="#3c4c44">· 筹资条款：2032 债 15% YTM · $50</text>
-  <text x="258" y="116" font-size="10.5" fill="#3c4c44">· 产能：建设递延但未停摆</text>
-  <text x="258" y="144" font-size="10.5" font-weight="600" fill="#8f6033">权重依据：5Y CDS 1,194.5 bp、</text>
-  <text x="258" y="162" font-size="10.5" font-weight="600" fill="#8f6033">交付延误与 CapEx 超支史</text>
-  <rect x="484" y="20" width="220" height="165" rx="9" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="594" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b5483a">窗口状态三：关闭（救援承压，必含）</text>
-  <text x="494" y="72" font-size="10.5" fill="#3c4c44">· 渠道：无担保关门，只剩救援</text>
-  <text x="494" y="94" font-size="10.5" fill="#3c4c44">· 筹资条款：SOFR + 5.5% · $15 增发</text>
-  <text x="494" y="116" font-size="10.5" fill="#3c4c44">· 产能：停在 2.3 GW，空房付租</text>
-  <text x="494" y="144" font-size="10.5" font-weight="600" fill="#b5483a">权重依据：非投资级客户、现金</text>
-  <text x="494" y="162" font-size="10.5" font-weight="600" fill="#b5483a">陷阱契约与 355 亿未起租租约</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-cols-3">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">窗口一：畅通（正常续贷）</p>
+    <ul class="nb-step-list">
+      <li>渠道：资产层 DDTL ＋ 无担保债</li>
+      <li>条款：SPV SOFR + 2.25%–5.5% · 推进 4.2 GW</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#145343">权重依据：积压合同、已承诺额度、2029 年前无母公司大额到期</p>
+  </div>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">窗口二：收窄（高息增发）</p>
+    <ul class="nb-step-list">
+      <li>渠道：发债昂贵，切换市价随行增发（ATM）</li>
+      <li>条款：2032 债 15% YTM · $50 · 建设递延未停摆</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#8f6033">权重依据：5Y CDS 1,194.5 bp、交付延误与 CapEx 超支史</p>
+  </div>
+  <div class="nb-step is-risk">
+    <p class="nb-step-title">窗口三：关闭（救援承压，必含）</p>
+    <ul class="nb-step-list">
+      <li>渠道：无担保关门，只剩救援</li>
+      <li>条款：SOFR + 5.5% · $15 增发 · 停在 2.3 GW 空房付租</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#b5483a">权重依据：非投资级客户、现金陷阱契约与 355 亿未起租租约</p>
+  </div>
+</div>
 </div>
 <figcaption>每条路径内部按对应局面的筹资条款重算利息支出、股权增发量与资本开支上限，同时严守窗口权重只来自契约与非价格事实。</figcaption>
 </figure>
@@ -213,13 +184,13 @@
   <div class="lab-output">
     <div class="lab-kpis">
       <div class="lab-kpi"><span>扣除有息债口径</span><strong data-f04-out="debt-used">445 元</strong></div>
-      <div class="lab-kpi"><span>归属普通股总权益</span><strong data-f04-out="eq-val">2575 元</strong></div>
+      <div class="lab-kpi"><span>增发前普通股权益</span><strong data-f04-out="eq-val">2575 元</strong></div>
       <div class="lab-kpi"><span>每股最终净得</span><strong class="is-pos" data-f04-out="pps">128.8 元/股</strong></div>
     </div>
     <div class="lab-bars">
       <div class="lab-bar-row"><span>经营 EV</span><div class="lab-bar-track"><div class="lab-bar-fill" data-f04-bar="ev" style="width:100%;background:#4e8777"></div></div><span class="lab-bar-val">基准</span></div>
       <div class="lab-bar-row"><span>净索取扣除</span><div class="lab-bar-track"><div class="lab-bar-fill" data-f04-bar="claims" style="width:22.3%;background:#b5483a"></div></div><span class="lab-bar-val">债＋租</span></div>
-      <div class="lab-bar-row"><span>普通股权益</span><div class="lab-bar-track"><div class="lab-bar-fill" data-f04-bar="eq" style="width:92.0%;background:#145343"></div></div><span class="lab-bar-val">净归属</span></div>
+      <div class="lab-bar-row"><span>增发前权益</span><div class="lab-bar-track"><div class="lab-bar-fill" data-f04-bar="eq" style="width:92.0%;background:#145343"></div></div><span class="lab-bar-val">增发前</span></div>
     </div>
     <div class="lab-kpis">
       <div class="lab-kpi"><span>稀释后股数</span><strong data-f04-out="shares">20.00 股 (+0.0%)</strong></div>
@@ -235,23 +206,29 @@
 
 完成索取权桥接和融资节点后，普通股每股价值的最后一步落在分母——**净股数路径**（期初流通股减去期内回购股数，加上 RSU 与期权归属及路径融资增发股数）。其中只有一条铁律：**同一项稀释或成本在整座模型里只准计一次**——实操中有两条互斥但自洽的闭合路径，切忌混用：路径 A 若在预测期自由现金流（FCFF）里已将未来新授股权激励（SBC）按真实经营费用扣减，则分母净股数**只加回研究日（T=0）存量未归属股份（Overhang）**，不再把未来新授归属全额加进分母（否则构成分子分母双重扣减）；路径 B 若把未来新授归属全额计入分母股数膨胀，则分子需加回非现金 SBC 费用，同时单扣筹资现金流（CFF）中为员工代扣税流出的**净额结算真实现金**（即卷四[《盈利质量与可比口径》](/zh/notebook/earnings-quality-comparability/)在 SNOW 报表里抓出的 6.73 亿美元现金流出）。同样地，未支付的回购款不能既留账面现金又扣减股数。评价管理层回购与稀释纪律时，也须结合内生再投资回报：当企业处于高 ROIIC 扩张窗口（如内生项目回报远超 \(k_u\)）时，暂停回购留存现金属理性配置，真正需要警惕的是股价低迷期固定美元授予包引发的逆周期加速稀释。
 
-<figure class="flow-figure" id="nb-f04-dilution-fig">
+<figure class="flow-figure tex2jax_ignore" id="nb-f04-dilution-fig">
 <div class="ff-head"><p class="ff-title">净股数路径与管理层一致性校验：只计一次铁律与两类极端样本</p><span class="ff-sub">期末净股数 ＝ 期初 − 回购 + RSU/期权归属 + 路径融资增发；SBC 不在利润表与分母重复扣减</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 175" role="img" aria-label="净股数路径与管理层一致性对照：左侧 CAT（2026 DEF 14A / Q3 10-Q）考核挂钩营业利润、OPACC、3Y ROIC 与相对 TSR，无回购价格上限，前三季以约 773 美元/股执行回购并剩 71.92 亿美元授权；右侧 AMZN（2026 DEF 14A / Q3 10-Q）自 2023 年起零普通股回购，期末未归属 RSU 达 2.23 亿股（2027 年计划归属 0.99 亿股），固定美元授予包在低股价期会反向放大股数稀释。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="16" y="18" width="330" height="138" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="181" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">CAT：有 ROIC 考核，但无回购价限</text>
-  <text x="34" y="72" font-size="11.5" fill="#3c4c44">• 薪酬锚定：OPACC ＋ 3 年 ROIC ＋ 相对 TSR</text>
-  <text x="34" y="94" font-size="11.5" fill="#3c4c44">• 回购纪律：无回购价位上限约束</text>
-  <text x="34" y="116" font-size="11.5" fill="#8f6033">• 2026 前三季均价 ~$773/股 · 余授权 71.92 亿美元</text>
-  <text x="34" y="140" font-size="10.5" fill="#5e6d65">→ 高位执行消耗现金，需单独校验估值赔率</text>
-  <rect x="374" y="18" width="330" height="138" rx="9" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="539" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">AMZN：零回购叠加固定美元包 RSU</text>
-  <text x="392" y="72" font-size="11.5" fill="#3c4c44">• 回购状态：自 2023 年起普通股回购为零</text>
-  <text x="392" y="94" font-size="11.5" fill="#3c4c44">• 未归属 RSU：2.23 亿股（2027 年归属 0.99 亿股）</text>
-  <text x="392" y="116" font-size="11.5" fill="#b5483a">• 风险：股价低迷时固定美元包反向扩大授予股数</text>
-  <text x="392" y="140" font-size="10.5" fill="#5e6d65">→ 利润表已扣费用，分母只计未抵扣净新增股数</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-cols">
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">CAT：有 ROIC 考核，但无回购价限</p>
+    <ul class="nb-step-list">
+      <li>薪酬锚定：OPACC ＋ 3 年 ROIC ＋ 相对 TSR</li>
+      <li>回购纪律：无回购价位上限约束</li>
+      <li class="is-warn">2026 前三季均价 ~$773/股 · 余授权 71.92 亿美元</li>
+    </ul>
+    <p class="nb-step-foot">→ 高位执行消耗现金，需单独校验估值赔率</p>
+  </div>
+  <div class="nb-step is-risk">
+    <p class="nb-step-title">AMZN：零回购叠加固定美元包 RSU</p>
+    <ul class="nb-step-list">
+      <li>回购状态：自 2023 年起普通股回购为零</li>
+      <li>未归属 RSU：2.23 亿股（2027 年归属 0.99 亿股）</li>
+      <li style="color:#b5483a">风险：股价低迷时固定美元包反向扩大授予股数</li>
+    </ul>
+    <p class="nb-step-foot">→ 利润表已扣费用，分母只计未抵扣净新增股数</p>
+  </div>
+</div>
 </div>
 <figcaption>来源：CAT 与 AMZN 2026 年 DEF 14A 股东大会委托书及 Q3 2026 Form 10-Q；任何路径里的融资增发与 RSU 归属均只计一次。</figcaption>
 </figure>
@@ -261,7 +238,7 @@
 把索取权桥接、双口径 Minsky 姿态与净股数路径全部锁定后，我们才拿到真正站得住脚的“模型推算的每股价值”。接下来进入[《价格位置、Risk-Reward 与替代比较》](/zh/notebook/price-position-risk-reward-alternatives/)把当前市价放回这套价值区间做现实替代对照，一旦两者拉出明显缺口，再进入[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)请出站在对面交易的对手盘检验盲区。
 
 
-<script src="/notebook/claims-minsky/ui.js?v=20261202b" defer></script>
+<script src="/notebook/claims-minsky/ui.js?v=20261203c" defer></script>
 [^minsky-1992]: Hyman P. Minsky，[The Financial Instability Hypothesis（Working Paper No. 74）](https://www.levyinstitute.org/pubs/wp74.pdf)，Jerome Levy Economics Institute，1992 年 5 月。
 [^amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），债务面值、融资租赁、未起租租约、设备采购义务、对外投资及未归属 RSU 明细。
 [^cat-10q-26q3]: Caterpillar Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交（截至 2026-09-30），MP&E 与 Cat Financial 补充合并表、合同负债、质保准备、担保上限及回购授权。

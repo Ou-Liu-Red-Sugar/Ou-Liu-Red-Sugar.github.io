@@ -8,7 +8,7 @@
   "translationKey": "zh-agent-collaboration-judgment-verification"
 }
 
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 沿着前六卷建立的方法，评估一家大型公司往往要同时翻阅它和上下游七八家企业的年报、季报、重大事项公告与电话会记录。单靠个人肉眼精读，很容易因为精力耗尽只盯住熟悉的两三家公司；可一旦把研究交给自动化工具，又常滑向两种极端——要么把商业壁垒压缩成死板的量化打分公式，要么直接扔一句“帮我写一份深度投研报告”给 Agent，换回一篇行文流畅、却暗藏编造附注与算术硬伤的二手拼贴稿。
@@ -23,30 +23,33 @@
 
 <figure class="flow-figure" id="nb-i01-triad-fig">
 <div class="ff-head"><p class="ff-title">广谱一手研究的三方协作契约：机制判断、广谱检索与确定性验算</p><span class="ff-sub">每类工作交给最不容易出错的执行者，不把商业推理交给公式，也不把算账交给语言模型</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 202" role="img" aria-label="三方协作边界图：左侧研究者负责提出决定性商业问题、定义 1 至 3 年路径瓶颈、分配非价格权重、敲定双向证伪门槛与账户仓位决策；中间 Agent 负责广谱检索 SEC 10-K/10-Q/8-K/DEF 14A 原件、定位表外租约与担保附注、摘录电话会原话并起草反方钢人论证；右侧确定性程序负责按披露日硬截断防穿越、依 Inline XBRL（内嵌式可扩展商业报告语言，将人读财报与机读标签合一）词典抓取结构化字段、自动复算三表恒等式与权重加总、执行美元加权汇总与价差闭合验算。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="14" y="18" width="218" height="166" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
-  <text x="123" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">研究者 · 机制与决策</text>
-  <text x="28" y="72" font-size="11" fill="#22392f">• 提出决定性商业卡点问题</text>
-  <text x="28" y="94" font-size="11" fill="#22392f">• 界定路径分叉与竞争壁垒</text>
-  <text x="28" y="116" font-size="11" fill="#22392f">• 凭非价格事实定权重与余量</text>
-  <text x="28" y="138" font-size="11" fill="#22392f">• 拍板账户门槛与仓位取舍</text>
-  <text x="123" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#23695a">不允许外包给因子打分表</text>
-  <rect x="251" y="18" width="218" height="166" rx="9" fill="#fcf8f3" stroke="#a8743f" stroke-width="1.4"/>
-  <text x="360" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">Agent · 广谱一手检索</text>
-  <text x="265" y="72" font-size="11" fill="#22392f">• 批量扫描多公司 SEC 原件</text>
-  <text x="265" y="94" font-size="11" fill="#22392f">• 抽取表外租约、担保与口径差</text>
-  <text x="265" y="116" font-size="11" fill="#22392f">• 定位电话会原话与发言时态</text>
-  <text x="265" y="138" font-size="11" fill="#22392f">• 依据原件起草对手盘钢人稿</text>
-  <text x="360" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b5483a">不允许凭记忆裸算财务比率</text>
-  <rect x="488" y="18" width="218" height="166" rx="9" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
-  <text x="597" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">确定性程序 · 算术与时间门</text>
-  <text x="502" y="72" font-size="11" fill="#22392f">• 按提交日硬过滤防后见穿越</text>
-  <text x="502" y="94" font-size="11" fill="#22392f">• 解析 Inline XBRL 科目与单位</text>
-  <text x="502" y="116" font-size="11" fill="#22392f">• 复算三表恒等式与 Minsky 覆盖</text>
-  <text x="502" y="138" font-size="11" fill="#22392f">• 核对 ∑w_i + r = 1 与瀑布闭合</text>
-  <text x="597" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#22392f">同输入必得完全相同复算值</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-cols-3">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">研究者 · 机制与决策</p>
+    <ul class="nb-step-list">
+      <li>提出决定性商业卡点问题，界定路径分叉与竞争壁垒</li>
+      <li>凭非价格事实定权重与余量，拍板账户门槛与仓位取舍</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#145343;font-weight:700">不允许外包给因子打分表</p>
+  </div>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">Agent · 广谱一手检索</p>
+    <ul class="nb-step-list">
+      <li>批量扫描多公司 SEC 原件，抽取表外租约、担保与口径差</li>
+      <li>定位电话会原话与发言时态，依据原件起草对手盘钢人稿</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#b5483a;font-weight:700">不允许凭记忆裸算财务比率</p>
+  </div>
+  <div class="nb-step">
+    <p class="nb-step-title">确定性程序 · 算术与时间门</p>
+    <ul class="nb-step-list">
+      <li>按提交日硬过滤防后见穿越，解析 Inline XBRL 科目与单位</li>
+      <li>复算三表恒等式、Minsky 覆盖，核对 ∑w_i + r = 1 与瀑布闭合</li>
+    </ul>
+    <p class="nb-step-foot">同输入必得完全相同复算值</p>
+  </div>
+</div>
 </div>
 <figcaption>把“找原件”“做算术”“下判断”拆给三类执行者后，研究扩展到数十家上下游公司时依然能逐笔回溯。</figcaption>
 </figure>
@@ -61,50 +64,59 @@
 
 <figure class="flow-figure" id="nb-i01-workflow-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">复杂财报协作实证：直接让 Agent 写综合研报 vs. 三层结构化底稿</p><div class="ff-switch" role="group" aria-label="切换协作模式" hidden><button type="button" data-ff-view-choice="monolith" aria-pressed="true">高风险做法：一键裸写综合研报</button><button type="button" data-ff-view-choice="layered" aria-pressed="false">稳健做法：原件定位＋程序验算＋机制留档</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="monolith">
-<svg viewBox="0 0 720 192" role="img" aria-label="反例：直接让 Agent 写综合投研报告的三处典型失效——在 UnitedHealth Group（UNH）这类复杂准备金财报上容易拼凑或张冠李戴附注出处；在 Caterpillar（CAT）上误把内部铁路分部重分类写成资产剥离；在 NVIDIA（NVDA）上沿用窄口径现金漏算 341.43 亿美元流动有价债务证券，把净现金龙头倒算成净负债。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="i01-mn-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
-  <rect x="14" y="28" width="176" height="136" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="102" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">单一指令裸写研报</text>
-  <text x="102" y="84" text-anchor="middle" font-size="11" fill="#3c4c44">事实、心算比率、观点</text>
-  <text x="102" y="104" text-anchor="middle" font-size="11" fill="#3c4c44">混在同一篇流畅散文里</text>
-  <text x="102" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b5483a">读着顺畅 · 极难验错</text>
-  <line x1="190" y1="96" x2="224" y2="96" stroke="#b5483a" stroke-width="2" marker-end="url(#i01-mn-r)"/>
-  <rect x="230" y="16" width="476" height="48" rx="8" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="246" y="38" font-size="11.5" font-weight="700" fill="#b5483a">UNH 复杂附注失真：二手摘要拼凑，容易张冠李戴乃至编造无法定位的附注出处</text>
-  <text x="246" y="56" font-size="10.5" fill="#5e6d65">缺少行号与申报表项绑定，审稿时难辨真假</text>
-  <rect x="230" y="72" width="476" height="48" rx="8" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="246" y="94" font-size="11.5" font-weight="700" fill="#b5483a">CAT 分部与时态误读：把铁路内部分部重划写成“资产剥离”，夸大估值偏差</text>
-  <text x="246" y="112" font-size="10.5" fill="#5e6d65">反方论述为了凑圆价差顺手模糊时态</text>
-  <rect x="230" y="128" width="476" height="48" rx="8" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="246" y="150" font-size="11.5" font-weight="700" fill="#b5483a">NVDA 科目漏算：漏读 341.43 亿流动有价债，将净现金龙头误判为净负债</text>
-  <text x="246" y="168" font-size="10.5" fill="#5e6d65">缺少资产负债表前四行交叉恒等式校核</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="monolith">
+<div class="nb-fork is-2stage">
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">单一指令裸写研报</p>
+    <p class="nb-step-text">事实、心算比率、观点混在同一篇流畅散文里</p>
+    <p class="nb-step-foot" style="color:#b5483a;font-weight:700">读着顺畅 · 极难验错</p>
+  </div>
+  <span class="nb-arrow is-risk" aria-hidden="true"></span>
+  <div class="nb-branches">
+    <div class="nb-step is-risk">
+      <p class="nb-step-title">UNH 复杂附注失真</p>
+      <p class="nb-step-text">二手摘要拼凑，易张冠李戴乃至编造无法定位的附注出处；缺行号与申报表项绑定。</p>
+    </div>
+    <div class="nb-step is-risk">
+      <p class="nb-step-title">CAT 分部与时态误读</p>
+      <p class="nb-step-text">把铁路内部分部重划写成“资产剥离”夸大偏差；反方论述为凑圆价差顺手模糊时态。</p>
+    </div>
+    <div class="nb-step is-risk">
+      <p class="nb-step-title">NVDA 科目漏算</p>
+      <p class="nb-step-text">漏读 341.43 亿流动有价债，将净现金龙头误判为净负债；缺少资产负债表前四行交叉恒等式校核。</p>
+    </div>
+  </div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="layered" hidden>
-<svg viewBox="0 0 720 192" role="img" aria-label="正例：三层结构化研究底稿流水线。第一层一手原件摘录逐条绑定 SEC 申报编号、表名、行号与提交日，查无实据一律退回；第二层确定性脚本自动复算三表恒等式、广义现金（补齐 NVDA DebtSecuritiesCurrent）、双口径 Minsky 与瀑布闭合，发现异常即停机报警；第三层独立机制判断底稿记录非价格权重、余量与双向观察指标，供事后复盘逐层溯源。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="i01-ly-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="14" y="20" width="206" height="152" rx="9" fill="#fbfbf6" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="117" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#22392f">第一层：一手原件底稿</text>
-  <text x="28" y="74" font-size="11" fill="#3c4c44">• 绑定 10-K / 10-Q / 8-K</text>
-  <text x="28" y="96" font-size="11" fill="#3c4c44">• 注明表名、附注与期间</text>
-  <text x="28" y="118" font-size="11" fill="#23695a">• 查无原件定位一律退回</text>
-  <text x="117" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#23695a">拦下 UNH 幻觉与 CAT 误读</text>
-  <line x1="220" y1="96" x2="252" y2="96" stroke="#23695a" stroke-width="2" marker-end="url(#i01-ly-g)"/>
-  <rect x="258" y="20" width="206" height="152" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
-  <text x="361" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">第二层：程序验算底稿</text>
-  <text x="272" y="74" font-size="11" fill="#3c4c44">• 自动复算三表恒等式</text>
-  <text x="272" y="96" font-size="11" fill="#3c4c44">• 校验广义现金与全口径债</text>
-  <text x="272" y="118" font-size="11" fill="#23695a">• 验算 ∑w_i + r = 1 闭合</text>
-  <text x="361" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#23695a">补回 NVDA 341.4 亿短投</text>
-  <line x1="464" y1="96" x2="496" y2="96" stroke="#23695a" stroke-width="2" marker-end="url(#i01-ly-g)"/>
-  <rect x="502" y="20" width="204" height="152" rx="9" fill="#23695a"/>
-  <text x="604" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">第三层：机制判断底稿</text>
-  <text x="516" y="74" font-size="11" fill="#e5efe9">• 因果路径与瓶颈权重</text>
-  <text x="516" y="96" font-size="11" fill="#e5efe9">• 带截止日双向证伪线</text>
-  <text x="516" y="118" font-size="11" fill="#e5efe9">• 事前冻结供 1–3 年复盘</text>
-  <text x="604" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d7e8df">错因可精确落到具体哪一层</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="layered" hidden>
+<div class="nb-flow">
+  <div class="nb-step">
+    <p class="nb-step-title">第一层：一手原件底稿</p>
+    <ul class="nb-step-list">
+      <li>绑定 10-K / 10-Q / 8-K，注明表名、附注与期间</li>
+      <li class="is-em">查无原件定位一律退回</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#145343;font-weight:700">拦下 UNH 幻觉与 CAT 误读</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">第二层：程序验算底稿</p>
+    <ul class="nb-step-list">
+      <li>自动复算三表恒等式，校验广义现金与全口径债</li>
+      <li class="is-em">验算 ∑w_i + r = 1 闭合</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#145343;font-weight:700">补回 NVDA 341.4 亿短投</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-solid-core">
+    <p class="nb-step-title">第三层：机制判断底稿</p>
+    <ul class="nb-step-list">
+      <li>因果路径与瓶颈权重 · 带截止日双向证伪线</li>
+      <li>事前冻结供 1–3 年复盘</li>
+    </ul>
+    <p class="nb-step-foot">错因可精确落到具体哪一层</p>
+  </div>
+</div>
 </div>
 <figcaption>点击切换两种协作流程。UnitedHealth Group（UNH）、Caterpillar（CAT）与 NVIDIA（NVDA）的实证纠错均源于把原件定位与程序复算从散文中独立拆出（具体九类财报口径排雷细案集中收在收官篇<a href="/zh/notebook/forward-review-accounting-traps/">《事前留档、口径排雷与前向基本面复盘》</a>，本篇聚焦分工契约本身）。</figcaption>
 </figure>
@@ -121,24 +133,14 @@
 
 <figure class="flow-figure" id="nb-i01-quality-fig">
 <div class="ff-head"><p class="ff-title">披露读数五档质量标记谱系：从直接申报到“未知不补零”</p><span class="ff-sub">程序与 Agent 入库时必须显式标注数据成色，禁止静默用零或粗糙代理冒充一手直出</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 202" role="img" aria-label="五档披露质量标记谱系：一、直接申报（Reported），主表或附注直出且绑定行号，可直接进算；二、口径代理（Proxy），如 CoreWeave（CRWV）主表一年到期债 61.8 亿美元代理附注追索与非追索全口径 75.13 亿美元，须明示替代式并优先补查附注；三、年度或滚动折算（Annualized / TTM），拼接年报与季报须标明报告期频率，防年报 67% 客户集中度覆盖 Q2 单季 36%；四、重分类断点（Reclassification Break），如 CAT 铁路业务由 P&amp;E 调入 RI，强制在断点处切开历史同比；五、未单列披露（Undisclosed），严格保留未知标记，绝不静默填 0 伪造行业加总。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="14" y="14" width="692" height="32" rx="6" fill="#f3f8f4" stroke="#23695a" stroke-width="1.2"/>
-  <text x="28" y="34" font-size="11.5" font-weight="700" fill="#23695a">① 直接申报（Reported）</text>
-  <text x="210" y="34" font-size="11" fill="#22392f">主表或附注原文直出，绑定提交日与表项名称 → 直接进入恒等式复算</text>
-  <rect x="14" y="52" width="692" height="32" rx="6" fill="#fbfbf6" stroke="#b9d0c2" stroke-width="1.2"/>
-  <text x="28" y="72" font-size="11.5" font-weight="700" fill="#22392f">② 口径代理（Proxy）</text>
-  <text x="210" y="72" font-size="11" fill="#3c4c44">显式写明替代公式与偏差方向（例：CRWV 主表短债 61.8 亿 vs 附注全口径 75.13 亿）</text>
-  <rect x="14" y="90" width="692" height="32" rx="6" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.2"/>
-  <text x="28" y="110" font-size="11.5" font-weight="700" fill="#8f6033">③ 年度／滚动折算（TTM）</text>
-  <text x="210" y="110" font-size="11" fill="#3c4c44">跨季报年报拼接必标频率，防旧年报口径覆盖新季报（例：CRWV 67% vs 36%）</text>
-  <rect x="14" y="128" width="692" height="32" rx="6" fill="#fcf8f3" stroke="#a8743f" stroke-width="1.2"/>
-  <text x="28" y="148" font-size="11.5" font-weight="700" fill="#8f6033">④ 重分类断点（Break）</text>
-  <text x="210" y="148" font-size="11" fill="#3c4c44">分部或口径变更处强制切断前后同比（例：CAT 铁路业务从 P&amp;E 调入 RI）</text>
-  <rect x="14" y="166" width="692" height="32" rx="6" fill="#faeae7" stroke="#b5483a" stroke-width="1.3"/>
-  <text x="28" y="186" font-size="11.5" font-weight="700" fill="#b5483a">⑤ 未单列披露（Unknown）</text>
-  <text x="210" y="186" font-size="11" fill="#b5483a">严守“未知绝不按 0 填补”，如实记录披露盲区并输出行业覆盖率</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-matrix">
+  <div class="nb-m-row" style="--row-c:#145343"><strong style="color:#145343">① 直接申报（Reported）</strong><span>主表或附注原文直出，绑定提交日与表项名称 → 直接进入恒等式复算</span></div>
+  <div class="nb-m-row" style="--row-c:#6b9f8c"><strong>② 口径代理（Proxy）</strong><span>显式写明替代公式与偏差方向（例：CRWV 主表短债 61.8 亿 vs 附注全口径 75.13 亿）</span></div>
+  <div class="nb-m-row" style="--row-c:#c2925e"><strong style="color:#8f6033">③ 年度／滚动折算（TTM）</strong><span>跨季报年报拼接必标频率，防旧年报口径覆盖新季报（例：CRWV 67% vs 36%）</span></div>
+  <div class="nb-m-row" style="--row-c:#a8743f"><strong style="color:#8f6033">④ 重分类断点（Break）</strong><span>分部或口径变更处强制切断前后同比（例：CAT 铁路业务从 P&amp;E 调入 RI）</span></div>
+  <div class="nb-m-row" style="--row-c:#b5483a;background:#fdf2f0"><strong style="color:#b5483a">⑤ 未单列披露（Unknown）</strong><span style="color:#b5483a">严守“未知绝不按 0 填补”，如实记录披露盲区并输出行业覆盖率</span></div>
+</div>
 </div>
 <figcaption>把五档质量标签固化在数据表字段里，后续做跨公司汇总与异常预警时，就能一眼看清缺口究竟来自真风险还是统计盲区。</figcaption>
 </figure>
@@ -153,35 +155,38 @@
 
 <figure class="flow-figure" id="nb-i01-gate-fig">
 <div class="ff-head"><p class="ff-title">电话会原话核验与入权前价格隔离清洗门</p><span class="ff-sub">先锁死原话时态与报表勾稽，再剔除价格信号污染，才能把干净材料交给权重与跨表环节</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 186" role="img" aria-label="电话会原话核验与价格隔离门流向图：左侧输入业绩电话会实录、新闻稿与外部摘要；中间第一道门执行原话四字段封装（逐字引文、发言人身份、已交付／在建／意向三态标签、与 10-Q 预付款及采购承诺的勾稽核对）；第二道门执行价格污染隔离清洗，剥离混入文本的卖方目标价、近期涨跌与估值倍数评论；右侧输出洁净的非价格事实包，分别送入个股路径权重评定与下一篇跨公司三表对账网。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="i01-gt-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="14" y="24" width="158" height="138" rx="9" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
-  <text x="93" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#22392f">原始口头与公开文本</text>
-  <text x="28" y="80" font-size="10.5" fill="#3c4c44">• Reg FD 业绩电话会</text>
-  <text x="28" y="102" font-size="10.5" fill="#3c4c44">• 投资者日与 8-K 简报</text>
-  <text x="28" y="124" font-size="10.5" fill="#5e6d65">• 上下游同行口径对比</text>
-  <line x1="172" y1="93" x2="196" y2="93" stroke="#23695a" stroke-width="2" marker-end="url(#i01-gt-g)"/>
-  <rect x="202" y="18" width="176" height="150" rx="9" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="290" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">闸门一：原话与时态</text>
-  <text x="216" y="70" font-size="10.5" fill="#22392f">1. 逐字原话＋发言人职位</text>
-  <text x="216" y="92" font-size="10.5" fill="#22392f">2. 区分已交付／在建／意向</text>
-  <text x="216" y="114" font-size="10.5" fill="#22392f">3. 核对 10-Q 预收或采购</text>
-  <text x="290" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#23695a">防远期规划混成即期业绩</text>
-  <line x1="378" y1="93" x2="402" y2="93" stroke="#23695a" stroke-width="2" marker-end="url(#i01-gt-g)"/>
-  <rect x="408" y="18" width="158" height="150" rx="9" fill="#faeae7" stroke="#b5483a" stroke-width="1.4"/>
-  <text x="487" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#b5483a">闸门二：价格清理</text>
-  <text x="420" y="72" font-size="10.5" fill="#3c4c44">✕ 剥离卖方目标价</text>
-  <text x="420" y="94" font-size="10.5" fill="#3c4c44">✕ 剥离近期涨跌叙事</text>
-  <text x="420" y="116" font-size="10.5" fill="#3c4c44">✕ 剥离倍数扩张点评</text>
-  <text x="487" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#b5483a">守住非价格权重红线</text>
-  <line x1="566" y1="93" x2="590" y2="93" stroke="#23695a" stroke-width="2" marker-end="url(#i01-gt-g)"/>
-  <rect x="596" y="28" width="110" height="130" rx="9" fill="#23695a"/>
-  <text x="651" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">洁净事实包</text>
-  <text x="651" y="94" text-anchor="middle" font-size="10.5" fill="#e5efe9">入路径权重</text>
-  <text x="651" y="114" text-anchor="middle" font-size="10.5" fill="#e5efe9">入反方钢人</text>
-  <text x="651" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d7e8df">入跨表对账</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-flow-4">
+  <div class="nb-step">
+    <p class="nb-step-title">原始口头与公开文本</p>
+    <ul class="nb-step-list">
+      <li>Reg FD 业绩电话会、投资者日与 8-K 简报</li>
+      <li>上下游同行口径对比</li>
+    </ul>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">闸门一：原话与时态</p>
+    <ul class="nb-step-list">
+      <li>1. 逐字原话＋发言人职位 · 区分已交付／在建／意向</li>
+      <li>2. 核对 10-Q 预收或采购</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#145343">防远期规划混成即期业绩</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-risk">
+    <p class="nb-step-title">闸门二：价格清理</p>
+    <ul class="nb-step-list">
+      <li>✕ 剥离卖方目标价、近期涨跌叙事与倍数扩张点评</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#b5483a">守住非价格权重红线</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-solid-core">
+    <p class="nb-step-title">洁净事实包</p>
+    <p class="nb-step-text">入路径权重 · 入反方钢人 · 入跨表对账</p>
+  </div>
+</div>
 </div>
 <figcaption>先验原话时态、再清价格污染，能保证交给研究者和反方钢人论证的每一条线索都既真实可溯，又不夹带盘面情绪。</figcaption>
 </figure>

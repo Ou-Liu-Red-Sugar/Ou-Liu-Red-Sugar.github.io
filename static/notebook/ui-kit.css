@@ -244,8 +244,8 @@ html[data-theme=dark]{--nb-blue-soft:#2c3c47;--nb-warm-soft:#4b392b;--nb-later:#
 /* nb-ill:end */
 /* Tables that carry a figure's numbers for screen readers and the text export. */
 .notebook-app .entry-body .nb-figure-data{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-/* Every figure caption in an article is centred under its figure. */
-.notebook-app .entry-article .entry-body figure figcaption{text-align:center}
+/* Figure captions align cleanly with editorial prose and figure titles. */
+.notebook-app .entry-article .entry-body figure figcaption{text-align:start}
 
 /* Previous and next articles as cards; a planned article is shown but not linked. */
 .notebook-app .sequence-navigation{margin:44px 0 0;padding:0;border:0}

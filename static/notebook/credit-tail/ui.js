@@ -14,10 +14,9 @@
   }
 
   function fmtPct(v) {
-    var n = Math.abs(v) < 0.05 ? 0 : v;
-    if (n > 0) return "+" + n.toFixed(1) + "%";
-    if (n < 0) return "\u2212" + Math.abs(n).toFixed(1) + "%";
-    return "0.0%";
+    var r = Math.round((Math.abs(v) + 1e-9) * 10) / 10;
+    if (r === 0) return "0.0%";
+    return (v > 0 ? "+" : "\u2212") + r.toFixed(1) + "%";
   }
 
   function fmtUsd(v) {
@@ -77,9 +76,9 @@
       var putPayoff = putBudget * mult;
       var pTail = stockAlloc * eqFactor + putPayoff;
 
-      var ret100 = (p100 / 100000 - 1) * 100;
-      var ret80 = (p80 / 100000 - 1) * 100;
-      var retTail = (pTail / 100000 - 1) * 100;
+      var ret100 = (p100 - 100000) / 1000;
+      var ret80 = (p80 - 100000) / 1000;
+      var retTail = (pTail - 100000) / 1000;
 
       /* Illustrative dry-powder effect if market rebounds +40% after crash */
       var reb100 = p100 * 1.4;

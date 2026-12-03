@@ -9,7 +9,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线卷三核心篇 NB-D07《技术创新与商业化》，承接 NB-D04 客户 TCO 替代边界、NB-D05/D06 产业链时滞与 NB-E03 资本开支回收周期，拆解技术进步转化为股东自由现金流的四道现实关卡。全篇分四节：一、单位经济平价关（#nb-d07-spec-vs-tco）：区分工程可行与商业可采纳，以 GEV 与 EnBW Heilbronn 热电联产项目（具备燃氢能力但须先烧天然气、等待氢能管网与成本平价）及商业化四关漏斗图建立框架。二、工程良率与物理卡口（#nb-d07-yield-physical）：说明放量速度取决于链条最慢短板，双视角对照晶圆良率与 CoWoS 先进封装（TSM 59.9% 毛利率 vs INTC 代工亏损 103.2 亿美元）以及数据中心电网并网与环评许可（CAT 780 亿美元积压、2028 年 62.2 GW 管线近半数受环评进度制约，以及 AMZN 签约 TLN 核电 PPA 买并网时间）。三、资本密度与折旧时钟（#nb-d07-capex-payback）：揭示重资产商业化中芯片 18–24 个月快速换代如何压缩旧设备寿命（如 AMZN 将服务器折旧期由 6 年缩至 5 年），并以 GOOGL Other Bets（亏损 −75.15 亿美元）与 CMI Accelera 对比主业造血托底与独立融资断档风险。四、多路线并行与三级商业化证据阶梯（#nb-d07-parallel-routes）：区分样机意向 MOU、带预付款合同负债与客户复购毛利转正三级一手证据，衔接 NB-D08。
+本篇为主线卷三核心篇 NB-D07《技术创新与商业化》，承接 NB-D04 客户 TCO 替代边界、NB-D05/D06 产业链时滞与 NB-E03 资本开支回收周期，拆解技术进步转化为股东自由现金流的四道现实关卡。全篇分四节：一、单位经济平价关（#nb-d07-spec-vs-tco）：区分工程可行与商业可采纳，以 GEV 与 EnBW Heilbronn 热电联产项目（具备燃氢能力但须先烧天然气、等待氢能管网与成本平价）及商业化四关漏斗图建立框架。二、工程良率与物理卡口（#nb-d07-yield-physical）：说明放量速度取决于链条最慢短板，双视角对照晶圆良率与 CoWoS 先进封装（TSM 59.9% 毛利率 vs INTC 代工亏损 103.2 亿美元）以及数据中心电网并网与环评许可（CAT 780 亿美元积压、2028 年 62.2 GW 管线近半数受环评进度制约，以及 AMZN 签约 TLN 核电 PPA 买并网时间）。三、资本密度与折旧时钟（#nb-d07-capex-payback）：揭示重资产商业化中芯片 18–24 个月快速换代如何压缩旧设备寿命（如 AMZN 将部分服务器折旧期由 6 年缩至 5 年），并以 GOOGL Other Bets（亏损 −75.15 亿美元）与 CMI Accelera 对比主业造血托底与独立融资断档风险。四、多路线并行与三级商业化证据阶梯（#nb-d07-parallel-routes）：区分样机意向 MOU、带预付款合同负债与客户复购毛利转正三级一手证据，衔接 NB-D08。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -78,7 +78,7 @@ This is reference material for the learner's current request. Use the supplied e
         "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
       },
       "required_unit": {
-        "locator": "Note 1 Property and Equipment（服务器与网络设备折旧年限由 6 年缩短至 5 年）。",
+        "locator": "Note 1 Property and Equipment（部分服务器与网络设备折旧年限由 6 年缩短至 5 年）。",
         "scope": "核对算力芯片快速迭代如何缩短存量硬件的经济寿命并抬升当期折旧费用。",
         "purpose": "揭示高资本密度技术商业化中“硬件折旧时钟快于软件变现爬坡”的财务风险。"
       },
@@ -113,7 +113,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 每逢新一代芯片、清洁能源或自动驾驶技术发布惊艳的演示参数，二级市场常把“十年后的潜在市场总量”一口气折算进当下的市值里。然而翻开多年后的财务报表就会发现，改写人类生活方式的技术突破，未必都能变成早期股东口袋里的自由现金流。
@@ -128,33 +128,16 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d07-bridge-fig">
 <div class="ff-head"><p class="ff-title">从技术突破到股东现金流的四道现实关卡</p><span class="ff-sub">任何一关未打通，账面技术领先都只会停留在研发费用或低毛利样机阶段</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 185" role="img" aria-label="技术商业化四关漏斗图：第一关实验室参数突破（原理跑通与样机演示）；第二关工程良率与配套供应链（规模化良品率与关键辅料产能）；第三关物理基础设施与监管许可（电网接入、输气管网、临床或环评审批）；第四关单位经济平价与资本回收（客户 TCO 胜过旧方案，且在下一代技术淘汰前收回前期 CapEx）。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="d07-f-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="14" y="28" width="154" height="128" rx="9" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
-  <text x="91" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#22392f">1. 参数演示突破</text>
-  <text x="91" y="82" text-anchor="middle" font-size="11.5" fill="#3c4c44">原理验证与首台样机</text>
-  <text x="91" y="104" text-anchor="middle" font-size="11" fill="#5e6d65">发布会最热闹阶段</text>
-  <text x="91" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="#8f6033">尚无规模收入</text>
-  <line x1="168" y1="92" x2="192" y2="92" stroke="#23695a" stroke-width="2" marker-end="url(#d07-f-g)"/>
-  <rect x="198" y="28" width="154" height="128" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="275" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">2. 工程良率与封装</text>
-  <text x="275" y="82" text-anchor="middle" font-size="11.5" fill="#3c4c44">从造出一片到万片稳定</text>
-  <text x="275" y="104" text-anchor="middle" font-size="11" fill="#5e6d65">受制于良率与辅链配套</text>
-  <text x="275" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="#b5483a">良率偏低即卖一片亏一片</text>
-  <line x1="352" y1="92" x2="376" y2="92" stroke="#23695a" stroke-width="2" marker-end="url(#d07-f-g)"/>
-  <rect x="382" y="28" width="154" height="128" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="459" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">3. 物理底座与许可</text>
-  <text x="459" y="82" text-anchor="middle" font-size="11.5" fill="#3c4c44">变电站并网、环评排期</text>
-  <text x="459" y="104" text-anchor="middle" font-size="11" fill="#5e6d65">管网与行业准入牌照</text>
-  <text x="459" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="#23695a">决定交付确认节奏上限</text>
-  <line x1="536" y1="92" x2="560" y2="92" stroke="#23695a" stroke-width="2" marker-end="url(#d07-f-g)"/>
-  <rect x="566" y="28" width="140" height="128" rx="9" fill="#23695a"/>
-  <text x="636" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">4. 资本回收闭环</text>
-  <text x="636" y="84" text-anchor="middle" font-size="11.5" fill="#e5efe9">客户 TCO 算得过账</text>
-  <text x="636" y="106" text-anchor="middle" font-size="11.5" fill="#e5efe9">且赶在换代前收回</text>
-  <text x="636" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#f5e6d3">产生正自由现金流</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-flow-4">
+  <div class="nb-step"><p class="nb-step-title">1. 参数演示突破</p><p class="nb-step-text">原理验证与首台样机 · 发布会最热闹阶段</p><p class="nb-step-foot" style="color:#8f6033">尚无规模收入</p></div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-warn"><p class="nb-step-title">2. 工程良率与封装</p><p class="nb-step-text">从造出一片到万片稳定 · 受制于良率与辅链配套</p><p class="nb-step-foot" style="color:#b5483a">良率偏低即卖一片亏一片</p></div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-core"><p class="nb-step-title">3. 物理底座与许可</p><p class="nb-step-text">变电站并网、环评排期、管网与行业准入牌照</p><p class="nb-step-foot" style="color:#145343">决定交付确认节奏上限</p></div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-solid-core"><p class="nb-step-title">4. 资本回收闭环</p><p class="nb-step-text">客户 TCO 算得过账且赶在换代前收回</p><p class="nb-step-foot">产生正自由现金流</p></div>
+</div>
 </div>
 <figcaption>叙事炒作往往停在第一关，而基本面拐点通常出现在第二、三关瓶颈刚打通、第四关单位经济跨过盈亏线的时刻。</figcaption>
 </figure>
@@ -167,40 +150,32 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d07-bottlenecks-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">两类典型商业化卡口：晶圆制造良率 vs. 电网与环评许可</p><div class="ff-switch" role="group" aria-label="切换瓶颈案例" hidden><button type="button" data-ff-view-choice="yield" aria-pressed="true">晶圆良率与封装瓶颈</button><button type="button" data-ff-view-choice="grid" aria-pressed="false">电网并网与环评冻结</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="yield">
-<svg viewBox="0 0 720 185" role="img" aria-label="晶圆良率与先进封装瓶颈对照：同样投入重金建设先进节点，TSM 依托高良率与 CoWoS 先进封装扩产实现 59.9% 毛利率；INTC 虽在实验室跑通节点设计，但因量产良率爬坡慢与外部客户导入滞后，代工分部 FY2025 营业亏损达 103.2 亿美元。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="18" y="22" width="326" height="142" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.4"/>
-  <text x="181" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">良率跑通：有效好片摊薄折旧（TSM）</text>
-  <text x="36" y="76" font-size="11.5" fill="#3c4c44">• 单片晶圆加工成本固定，良率 85% vs 50% 意味着</text>
-  <text x="36" y="96" font-size="11.5" fill="#3c4c44">  单颗合格芯片承担的设备折旧相差逾四成</text>
-  <text x="36" y="120" font-size="11.5" fill="#3c4c44">• 同步扩充 CoWoS 先进封装，打通出货最后瓶口</text>
-  <text x="36" y="146" font-size="11.5" font-weight="700" fill="#23695a">→ FY2025 合并毛利率 59.9%，正向现金流循环</text>
-  <rect x="376" y="22" width="326" height="142" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="539" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">良率受阻：样片成功但量产失血（INTC）</text>
-  <text x="394" y="76" font-size="11.5" fill="#3c4c44">• 节点工程验证通过 ≠ 外部客户大规模流片盈利</text>
-  <text x="394" y="96" font-size="11.5" fill="#3c4c44">• 良率爬坡期废片成本全部由在产合格芯片背负</text>
-  <text x="394" y="120" font-size="11.5" fill="#3c4c44">• 千亿美元厂房设备按期计提刚性折旧</text>
-  <text x="394" y="146" font-size="11.5" font-weight="700" fill="#b5483a">→ 代工分部 FY2025 营业亏损 −103.2 亿美元</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="yield">
+<div class="nb-cols">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">良率跑通：有效好片摊薄折旧（TSM）</p>
+    <ul class="nb-step-list">
+      <li>良率 85% vs 50% 使单颗合格芯片承担的设备折旧相差逾四成</li>
+      <li>同步扩充 CoWoS 先进封装，打通出货最后瓶口</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#145343;font-weight:700">→ FY2025 合并毛利率 59.9%，正向现金流循环</p>
+  </div>
+  <div class="nb-step is-risk">
+    <p class="nb-step-title">良率受阻：样片成功但量产失血（INTC）</p>
+    <ul class="nb-step-list">
+      <li>节点验证通过 ≠ 外部客户大规模流片盈利；废片成本由合格芯片背负</li>
+      <li>千亿美元厂房设备按期计提刚性折旧</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#b5483a;font-weight:700">→ 代工分部 FY2025 营业亏损 −103.2 亿美元</p>
+  </div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="grid" hidden>
-<svg viewBox="0 0 720 185" role="img" aria-label="数据中心供电与州级环保许可瓶颈：买方虽可提前采购服务器芯片，但变电站并网排队耗时数年，自备燃气轮机与柴油备用机组又面临德州等多州空气质量许可审查趋严，影响 2028 年约 62.2 GW 管线中的近半数项目进度。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="18" y="22" width="214" height="142" rx="10" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
-  <text x="125" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">快变量：芯片与机柜</text>
-  <text x="125" y="80" text-anchor="middle" font-size="12" fill="#3c4c44">服务器采购周期 1–2 季</text>
-  <text x="125" y="106" text-anchor="middle" font-size="11.5" fill="#5e6d65">资本开支可迅速拨付下单</text>
-  <text x="125" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8f6033">若缺电只能仓库吃灰</text>
-  <rect x="253" y="22" width="214" height="142" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="360" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">慢变量一：电网与主机</text>
-  <text x="360" y="80" text-anchor="middle" font-size="12" fill="#3c4c44">高压变压器与重型燃机</text>
-  <text x="360" y="106" text-anchor="middle" font-size="11.5" fill="#5e6d65">CAT 积压 780 亿美元排至 2029+</text>
-  <text x="360" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8f6033">物理制造扩产需 4–8 季</text>
-  <rect x="488" y="22" width="214" height="142" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="595" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">慢变量二：环评与并网审批</text>
-  <text x="595" y="80" text-anchor="middle" font-size="12" fill="#3c4c44">自备燃机与备用柴发受空气</text>
-  <text x="595" y="102" text-anchor="middle" font-size="12" fill="#3c4c44">排放配额与州级环评约束</text>
-  <text x="595" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b5483a">压制 2028 管线近半数准点率</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="grid" hidden>
+<div class="nb-cols-3">
+  <div class="nb-step"><p class="nb-step-title">快变量：芯片与机柜</p><p class="nb-step-text">服务器采购周期 1–2 季，资本开支可迅速拨付下单</p><p class="nb-step-foot" style="color:#8f6033;font-weight:700">若缺电只能仓库吃灰</p></div>
+  <div class="nb-step is-warn"><p class="nb-step-title">慢变量一：电网与主机</p><p class="nb-step-text">高压变压器与重型燃机，CAT 积压 780 亿美元排至 2029+</p><p class="nb-step-foot" style="color:#8f6033;font-weight:700">物理制造扩产需 4–8 季</p></div>
+  <div class="nb-step is-risk"><p class="nb-step-title">慢变量二：环评与并网审批</p><p class="nb-step-text">自备燃机与备用柴发受空气排放配额与州级环评约束</p><p class="nb-step-foot" style="color:#b5483a;font-weight:700">压制 2028 年 62.2 GW 管线近半数准点率</p></div>
+</div>
 </div>
 <figcaption>点击切换晶圆制造与能源并网两类卡口。研究商业化节奏时，先找准不可跳过的物理慢变量，才能校准收入落地年份。</figcaption>
 </figure>
@@ -215,22 +190,38 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d07-jcurve-fig">
 <div class="ff-head"><p class="ff-title">商业化现金流 J 曲线与硬件折旧时钟赛跑</p><span class="ff-sub">必须在上一代设备经济淘汰之前跑通客户付费闭环，否则将陷入“赚利润、亏现金”的永续重投</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 190" role="img" aria-label="商业化现金流 J 曲线示意图：第 0 至 2 年研发与重资产购置先造成深幅负自由现金流低谷；若第 2 至 4 年客户付费迅速放量，累计现金流跨过零轴收回投资（绿线）；若硬件技术每 2 至 3 年快速换代迫使老设备在 4 至 5 年内贬值淘汰，而终端商业化变现滞后，公司将被迫在收回前款之前投入下一代 CapEx，自由现金流长期趴在水下（红虚线）。" xmlns="http://www.w3.org/2000/svg">
-  <line x1="70" y1="92" x2="680" y2="92" stroke="#9da39e" stroke-width="1.3"/>
-  <line x1="70" y1="22" x2="70" y2="170" stroke="#9da39e" stroke-width="1.3"/>
-  <text x="60" y="34" text-anchor="end" font-size="11.5" fill="#23695a">+ 净现金</text>
-  <text x="60" y="96" text-anchor="end" font-size="11.5" fill="#5e6d65">0</text>
-  <text x="60" y="162" text-anchor="end" font-size="11.5" fill="#b5483a">− 烧钱垫资</text>
-  <path d="M70 92 C140 162, 230 164, 330 105 C420 52, 530 34, 660 28" fill="none" stroke="#23695a" stroke-width="2.6"/>
-  <path d="M70 92 C140 162, 240 166, 340 132 C410 112, 460 154, 660 142" fill="none" stroke="#b5483a" stroke-width="2.2" stroke-dasharray="6 4"/>
-  <circle cx="355" cy="92" r="4.5" fill="#23695a"/>
-  <circle cx="425" cy="126" r="4.5" fill="#b5483a"/>
-  <text x="185" y="172" text-anchor="middle" font-size="11.5" fill="#5e6d65">前期 CapEx 与研发深谷</text>
-  <text x="535" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#23695a">路径 A：软件／服务按期变现，寿命期内收回现金</text>
-  <text x="545" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b5483a">路径 B：旧硬件 4–5 年淘汰，被迫滚动重投</text>
-  <text x="425" y="114" text-anchor="middle" font-size="11" fill="#b5483a">二代换代重投点</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-plot-split">
+  <div class="nb-coord-wrap">
+    <div class="nb-legend-row" style="margin-block-end:4px">
+      <span class="nb-legend-item"><i class="nb-swatch" style="--c:#23695a"></i>路径 A：寿命期内回本</span>
+      <span class="nb-legend-item"><i class="nb-swatch" style="--c:#b5483a"></i>路径 B：4–5 年淘汰滚动重投</span>
+    </div>
+    <div class="nb-coord-y-shell">
+      <div class="nb-coord-y" aria-hidden="true">
+        <span style="--y:14%;color:#23695a">+ 净现金</span>
+        <span style="--y:48.5%;font-weight:700">0</span>
+        <span style="--y:88%;color:#b5483a">− 烧钱垫资</span>
+      </div>
+      <svg class="nb-coord-svg" viewBox="0 0 360 132" role="img" aria-label="商业化现金流 J 曲线坐标图：前期研发与 CapEx 先形成深幅负现金流低谷；绿色路径 A 靠软件与服务按期变现跨过零轴收回现金，红色虚线路径 B 在旧硬件 4 至 5 年淘汰时被迫二代重投，累计现金流长期趴在零轴下方。" xmlns="http://www.w3.org/2000/svg">
+        <line x1="8" y1="64" x2="352" y2="64" stroke="#9da39e" stroke-width="1.3"/>
+        <line x1="8" y1="8" x2="8" y2="124" stroke="#9da39e" stroke-width="1.3"/>
+        <path d="M8 64 C48 118, 102 120, 160 72 C212 30, 276 18, 346 14" fill="none" stroke="#23695a" stroke-width="2.5"/>
+        <path d="M8 64 C48 118, 108 122, 166 94 C205 78, 232 112, 346 102" fill="none" stroke="#b5483a" stroke-width="2.2" stroke-dasharray="6 4"/>
+        <circle cx="171" cy="64" r="4" fill="#23695a"/>
+        <circle cx="212" cy="90" r="4" fill="#b5483a"/>
+      </svg>
+    </div>
+    <div class="nb-coord-x-offset"><div class="nb-x-ticks is-staggered"><span class="is-start" style="--x:2.2%">前期研发深谷</span><span class="is-core" style="--x:47.5%">回本零点</span><span class="is-warn is-row2" style="--x:58.9%">二代重投</span></div></div>
+  </div>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">两条现金轨迹的分水岭</p>
+    <ul class="nb-step-list">
+      <li class="is-em"><strong>路径 A：</strong>软件／服务按期变现，在设备寿命期内收回现金</li>
+      <li style="color:#b5483a"><strong>路径 B：</strong>硬件每 2–3 年换代、4–5 年贬值淘汰，未收回前款即被迫滚动重投</li>
+    </ul>
+  </div>
+</div>
 </div>
 <figcaption>重资产商业化最怕“技术进步归客户，折旧账单归股东”——评估回报时需对照设备真实经济寿命而非宽松会计年限。</figcaption>
 </figure>
@@ -245,23 +236,29 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-d07-ladder-fig">
 <div class="ff-head"><p class="ff-title">技术商业化的一手证据三级阶梯</p><span class="ff-sub">从发布会叙事走向财报科目兑现，每一级对应不同的确定性与路径权重</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 175" role="img" aria-label="商业化证据三级阶梯：第一级弱证据为技术发布会参数、战略合作备忘录（MOU）与意向订单（无违约金约束，随时可撤）；第二级中强证据为带不可退预付款的确定积压订单（进入资产负债表合同负债）及关键物理许可证获批；第三级强证据为首批客户跑通单位经济后的扩量复购、分部毛利率与单位经济转正且可见规模摊薄趋势（主动扩产期自由现金流可仍为负）。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="16" y="96" width="216" height="62" rx="8" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
-  <text x="124" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5e6d65">一级 · 样机演示与意向 MOU</text>
-  <text x="124" y="144" text-anchor="middle" font-size="11" fill="#5e6d65">无违约金约束 · 仅证明工程可行</text>
-  <rect x="252" y="56" width="216" height="102" rx="8" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="360" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">二级 · 客户真金白银预付排产</text>
-  <text x="360" y="106" text-anchor="middle" font-size="11.5" fill="#3c4c44">进入资产负债表合同负债／RPO</text>
-  <text x="360" y="128" text-anchor="middle" font-size="11" fill="#3c4c44">且环评、并网或临床准入已获批</text>
-  <text x="360" y="146" text-anchor="middle" font-size="10.5" fill="#8f6033">证明首批买方愿承担试错成本</text>
-  <rect x="488" y="16" width="216" height="142" rx="8" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
-  <text x="596" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">三级 · 复购扩量与单业务毛利转正</text>
-  <text x="596" y="68" text-anchor="middle" font-size="11.5" fill="#3c4c44">首批客户算清 TCO 后主动追加二期</text>
-  <text x="596" y="92" text-anchor="middle" font-size="11.5" fill="#3c4c44">剔除补贴后分部毛利与单位经济转正</text>
-  <text x="596" y="118" text-anchor="middle" font-size="11" fill="#23695a">规模摊薄清晰（扩产期 FCF 可暂负）</text>
-  <text x="596" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#23695a">→ 可作为核心增长路径赋予主权重</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-flow">
+  <div class="nb-step">
+    <p class="nb-step-title">一级 · 样机演示与意向 MOU</p>
+    <p class="nb-step-text">无违约金约束 · 仅证明工程可行</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">二级 · 客户真金白银预付排产</p>
+    <ul class="nb-step-list">
+      <li>进入资产负债表合同负债／RPO，且环评、并网或临床准入已获批</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#8f6033">证明首批买方愿承担试错成本</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">三级 · 复购扩量与单业务毛利转正</p>
+    <ul class="nb-step-list">
+      <li>首批客户算清 TCO 后主动追加二期，剔除补贴后分部毛利与单位经济转正</li>
+      <li class="is-em">规模摊薄清晰（扩产期 FCF 可暂负）→ 可赋予主权重</li>
+    </ul>
+  </div>
+</div>
 </div>
 <figcaption>不带预付款的战略合作备忘录不进收入基准；只有看到合同负债入表与老客户二期扩单，商业化飞轮才算真正咬合。</figcaption>
 </figure>

@@ -96,7 +96,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127d">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 只盯住一家公司的财报做研究，容易被管理层的口径选择牵着走；可一旦把上下游二三十家企业和宏观信用数据同时摊开，零散的行业新闻与财务比率又很容易乱成一团麻。真正能够让多公司研究立得住的抓手，依然是复式记账背后的朴素公理：**在剔除统计边界差异后，下游买方的资本开支终究要对应上游卖方的营业收入或合同负债；下游买方的资金缺口，迟早会在债券净发行、表外租约或上游厂商担保里现出原形。**
@@ -107,7 +107,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 搭建跨公司产业图景时，首先要管住“替各家公司自动算命”的冲动：跨公司网络只记录可核对的财务读数、业务上下游方向与传导时滞，不存放主观目标价，也不做“下游预算砍 20% 就把所有供应商收入自动减 20%”的机械外推——因为不同环节的议价权、在手积压与客户多元度截然不同，具体影响仍需回到单家公司的业务模型里独立推算。
 
-先用一笔 **两家公司的 100 元跨表对账小账**建立直觉：下游买方甲花 **100 元**采购设备并提前打给上游卖方乙 **20 元**订金——在甲的报表上，投资现金流记资本开支 100 元、资产负债表记预付款 20 元；在乙的报表上，利润表记收入 100 元、资产负债表记合同负债（预收款）20 元。两张报表一对齐，立刻能抓出两类单看一家看不到的异动：其一，若乙声称高增长，公开样本买方的资本开支却没同步涨，须先排除四项良性口径断层——非上市或主权客户采购不在公开样本内、买方资本开支夹带大量内部资本化人工与土建、ASC 842 非现金融资租赁不进买方现金 CapEx 却记为卖方全额收入，以及买方以云租用或订阅形式计入 OpEx 而非 CapEx——排净这四项后仍对不上账，才指向渠道压货或一次性挪移；其二，若乙为了促成这 100 元订单，暗中替甲担保了 **15 元**机房租约或向甲注资 15 元再让甲回头买货，这 15 元就属于**循环融资（Round-Tripping）**，必须先从双方合并有效需求里剔重，再谈真实景气度。
+先用一笔 **两家公司的 100 元跨表对账小账**建立直觉：下游买方甲订购 **100 元**设备，分两步走账——签单预付 **20 元**订金时，甲记预付款 20 元、乙记合同负债（预收款）20 元；设备交付并再付尾款 **80 元**后，甲累计现金资本开支达 100 元，确认设备 100 元并结转预付款 20 元，乙确认收入 100 元并冲销合同负债 20 元。两张报表跨期一对齐，立刻能抓出两类单看一家看不到的异动：其一，若乙声称高增长，公开样本买方的资本开支却没同步涨，须先排除四项良性口径断层——非上市或主权客户采购不在公开样本内、买方资本开支夹带大量内部资本化人工与土建、ASC 842 非现金融资租赁不进买方现金 CapEx 却记为卖方全额收入，以及买方以云租用或订阅形式计入 OpEx 而非 CapEx——排净这四项后仍对不上账，才指向渠道压货或一次性挪移；其二，若乙另替甲担保 **15 元**机房租约，这属于**信用支持**而非现金回流，应单列卖方尾部敞口；若乙向甲注资 **15 元**支持采购，则须追踪实际回流金额并核查合并口径是否重复计数。
 
 为了让几十家企业的几百项财务指标井然有序，最自然的办法是顺着会计骨架，把跨公司信息分层归入四个层面：
 
@@ -115,38 +115,38 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-i02-fig-arch">
 <div class="ff-head"><p class="ff-title">跨公司四层对账结构：从单家三表披露到产业链勾稽</p><span class="ff-sub">只汇总客观披露与结构传导方向，与个股主观估值权重严格隔离</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 218" role="img" aria-label="跨公司四层对账结构流向：左侧统一会计科目口径词典与上下游实体清单（买方、卖方、竞争对手与宏观信用序列）汇入中间四个报表层面，即一、利润传导层（景气驱动、单价毛利与领先滞后角色），二、资产负债存量层（积压订单、未起租租约、表外担保与债务到期墙），三、现金流与筹资层（经营与自由现金流、客户预收流向与 Minsky 融资姿态），四、跨表勾稽对账层（买卖双方收支核对、应计利润与现金流剪刀差）。右侧输出客观状态面板，供个股深度研究与组合防线独立调用。" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <marker id="i02-f1-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
-  </defs>
-  <rect x="14" y="18" width="172" height="86" rx="8" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.3"/>
-  <text x="100" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#22392f">科目口径对齐</text>
-  <text x="100" y="63" text-anchor="middle" font-size="11" fill="#5e6d65">SEC XBRL 与附注定义</text>
-  <text x="100" y="83" text-anchor="middle" font-size="11" fill="#5e6d65">财年月份 · 币种 · 滞后日</text>
-  <rect x="14" y="116" width="172" height="86" rx="8" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.3"/>
-  <text x="100" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#22392f">产业链主体与关系</text>
-  <text x="100" y="161" text-anchor="middle" font-size="11" fill="#5e6d65">下游买方 · 各级供应商</text>
-  <text x="100" y="181" text-anchor="middle" font-size="11" fill="#5e6d65">信用基准 · 传导时滞</text>
-  <line x1="186" y1="61" x2="226" y2="95" stroke="#23695a" stroke-width="1.8" marker-end="url(#i02-f1-s)"/>
-  <line x1="186" y1="159" x2="226" y2="125" stroke="#23695a" stroke-width="1.8" marker-end="url(#i02-f1-s)"/>
-  <rect x="232" y="16" width="266" height="188" rx="10" fill="#f3f8f4" stroke="#23695a" stroke-width="1.5"/>
-  <text x="365" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">跨公司三表与勾稽四层</text>
-  <rect x="246" y="52" width="238" height="32" rx="6" fill="#ffffff" stroke="#c8dad0" stroke-width="1"/>
-  <text x="256" y="72" font-size="11.5" fill="#22392f"><tspan font-weight="700">1. 利润传导层</tspan> · 需求、毛利与领先信号</text>
-  <rect x="246" y="90" width="238" height="32" rx="6" fill="#ffffff" stroke="#c8dad0" stroke-width="1"/>
-  <text x="256" y="110" font-size="11.5" fill="#22392f"><tspan font-weight="700">2. 资产负债层</tspan> · 积压、租约与表外担保</text>
-  <rect x="246" y="128" width="238" height="32" rx="6" fill="#ffffff" stroke="#c8dad0" stroke-width="1"/>
-  <text x="256" y="148" font-size="11.5" fill="#22392f"><tspan font-weight="700">3. 现金筹资层</tspan> · 预收转移与 Minsky 覆盖</text>
-  <rect x="246" y="166" width="238" height="32" rx="6" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1"/>
-  <text x="256" y="186" font-size="11.5" fill="#8f6033"><tspan font-weight="700">4. 跨表对账层</tspan> · 买卖收支与应计现金核对</text>
-  <line x1="498" y1="110" x2="538" y2="110" stroke="#23695a" stroke-width="2" marker-end="url(#i02-f1-s)"/>
-  <rect x="544" y="44" width="162" height="132" rx="10" fill="#23695a"/>
-  <text x="625" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">客观全景读数</text>
-  <text x="625" y="98" text-anchor="middle" font-size="11.5" fill="#d7e8df">定位产业链资金紧绷点</text>
-  <text x="625" y="122" text-anchor="middle" font-size="11.5" fill="#e5efe9">提示个股追查重点</text>
-  <text x="625" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">衔接组合两层防线</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-fork">
+  <div class="nb-branches">
+    <div class="nb-step">
+      <p class="nb-step-title">科目口径对齐</p>
+      <p class="nb-step-text">SEC XBRL 与附注定义 · 财年月份 · 币种 · 滞后日</p>
+    </div>
+    <div class="nb-step">
+      <p class="nb-step-title">产业链主体与关系</p>
+      <p class="nb-step-text">下游买方 · 各级供应商 · 信用基准 · 传导时滞</p>
+    </div>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">跨公司三表与勾稽四层</p>
+    <div class="nb-matrix" style="gap:4px">
+      <div class="nb-m-row" style="--row-c:#145343;padding:4px 8px"><strong>1. 利润传导层</strong><span>需求、毛利与领先信号</span></div>
+      <div class="nb-m-row" style="--row-c:#23695a;padding:4px 8px"><strong>2. 资产负债层</strong><span>积压、租约与表外担保</span></div>
+      <div class="nb-m-row" style="--row-c:#4e8777;padding:4px 8px"><strong>3. 现金筹资层</strong><span>预收转移与 Minsky 覆盖</span></div>
+      <div class="nb-m-row" style="--row-c:#a8743f;padding:4px 8px;background:#fcf8f3"><strong style="color:#8f6033">4. 跨表对账层</strong><span>买卖收支与应计现金核对</span></div>
+    </div>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-solid-core">
+    <p class="nb-step-title">客观全景读数</p>
+    <ul class="nb-step-list">
+      <li>定位产业链资金紧绷点</li>
+      <li>提示个股追查重点</li>
+      <li>衔接组合两层防线</li>
+    </ul>
+  </div>
+</div>
 </div>
 <figcaption>跨公司对账只负责把上下游真实账目摆平、暴露结构性张力，不把主观估值假设混入底层事实库。</figcaption>
 </figure>
@@ -161,30 +161,24 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-i02-fig-discipline">
 <div class="ff-head"><p class="ff-title">跨公司对账的三道底层数据纪律</p><span class="ff-sub">先对齐量纲属性、缺失标记与可知时点，再解读跨表差额</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 185" role="img" aria-label="三道数据防错纪律对照：一、存量与流量混算陷阱（如把十余年表外担保总额当成单年费用）通过显式区分流量、存量与价格属性解决；二、未披露科目填零陷阱（扭曲行业加总与恒等式）通过严格保留未披露未知状态解决；三、事后视角穿越陷阱（拿后来才披露的客户或担保关系评估历史时点）通过严守原始文件发布日解决。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="16" y="16" width="214" height="152" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="123" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">① 防存量与流量混算</text>
-  <text x="123" y="68" text-anchor="middle" font-size="11.5" fill="#3c4c44">误把多年担保上限比单年利润</text>
-  <line x1="34" y1="86" x2="212" y2="86" stroke="#e4c2bc" stroke-width="1"/>
-  <text x="123" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">流量 · 存量 · 价格分栏</text>
-  <text x="123" y="136" text-anchor="middle" font-size="11.5" fill="#5e6d65">期间发生额只对期间发生额</text>
-  <text x="123" y="154" text-anchor="middle" font-size="11" fill="#5e6d65">NVDA / AVGO 担保归入存量</text>
-  <rect x="253" y="16" width="214" height="152" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="360" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">② 防缺失数据补零</text>
-  <text x="360" y="68" text-anchor="middle" font-size="11.5" fill="#3c4c44">未单列科目填 0 扭曲对账</text>
-  <line x1="271" y1="86" x2="449" y2="86" stroke="#ead9c4" stroke-width="1"/>
-  <text x="360" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">未披露显式标“未知”</text>
-  <text x="360" y="136" text-anchor="middle" font-size="11.5" fill="#5e6d65">区分“确认为零”与“未单列”</text>
-  <text x="360" y="154" text-anchor="middle" font-size="11" fill="#5e6d65">如实暴露产业链统计覆盖率</text>
-  <rect x="490" y="16" width="214" height="152" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="597" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">③ 防事后视角穿越</text>
-  <text x="597" y="68" text-anchor="middle" font-size="11.5" fill="#3c4c44">误用后期披露解释早期行情</text>
-  <line x1="508" y1="86" x2="686" y2="86" stroke="#c8dad0" stroke-width="1"/>
-  <text x="597" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">严守文件公开披露日</text>
-  <text x="597" y="136" text-anchor="middle" font-size="11.5" fill="#5e6d65">按财报实际提交日对齐截面</text>
-  <text x="597" y="154" text-anchor="middle" font-size="11" fill="#23695a">保证历史复盘真实可检验</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-cols-3">
+  <div class="nb-step is-risk">
+    <p class="nb-step-title">① 防存量与流量混算</p>
+    <p class="nb-step-text">误把多年担保上限比单年利润</p>
+    <p class="nb-step-foot" style="color:#145343"><strong>流量 · 存量 · 价格分栏：</strong>期间发生额只对期间发生额；NVDA / AVGO 担保归入存量。</p>
+  </div>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">② 防缺失数据补零</p>
+    <p class="nb-step-text">未单列科目填 0 扭曲对账</p>
+    <p class="nb-step-foot" style="color:#145343"><strong>未披露显式标“未知”：</strong>区分“确认为零”与“未单列”，如实暴露产业链统计覆盖率。</p>
+  </div>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">③ 防事后视角穿越</p>
+    <p class="nb-step-text">误用后期披露解释早期行情</p>
+    <p class="nb-step-foot" style="color:#145343"><strong>严守文件公开披露日：</strong>按财报实际提交日对齐截面，保证历史复盘真实可检验。</p>
+  </div>
+</div>
 </div>
 <figcaption>把“未知”和“量纲差异”摆在明处，跨公司对账亮起的警报才代表真实的经济张力而非统计错觉。</figcaption>
 </figure>
@@ -199,51 +193,46 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure" id="nb-i02-fig-reading" data-ff-views>
 <div class="ff-head"><p class="ff-title">跨公司周期校准：领先滞后背离识别与美元规模加权对账</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="monsoon" aria-pressed="true">领先与滞后早期背离</button><button type="button" data-ff-view-choice="weighted" aria-pressed="false">美元金额加权对账</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="monsoon">
-<svg viewBox="0 0 720 185" role="img" aria-label="行业指标领先与滞后分层：同一条产业链指标按领先、同步与滞后区分，当领先端走弱而滞后端因在手积压仍处高位时提示早期背离。代表性场景包括航空出行链条中美国客运周转量（领先）与航空制造产出（滞后）的方向分化，以及防务链条中新签装备订单（领先）与实际国防拨付支出（滞后）的时差。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="18" y="22" width="212" height="140" rx="10" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.3"/>
-  <text x="124" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#22392f">行业指标时序分层</text>
-  <text x="36" y="76" font-size="12" fill="#23695a">• 领先信号（新签订单／预付款）</text>
-  <text x="36" y="100" font-size="12" fill="#3c4c44">• 同步景气（产能利用率／出货）</text>
-  <text x="36" y="124" font-size="12" fill="#5e6d65">• 滞后确认（完工交付／折旧）</text>
-  <text x="36" y="148" font-size="11" fill="#8f6033">+ 会计重划处切开断点起算</text>
-  <rect x="254" y="22" width="214" height="140" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="361" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">民航与航空制造链</text>
-  <text x="361" y="82" text-anchor="middle" font-size="12" fill="#22392f">领先：航司客运周转量（RPM）</text>
-  <text x="361" y="106" text-anchor="middle" font-size="12" fill="#b5483a">⇅ 需求先变、交付滞后</text>
-  <text x="361" y="130" text-anchor="middle" font-size="12" fill="#5e6d65">滞后：航空装备工业产出</text>
-  <rect x="492" y="22" width="210" height="140" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="597" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">防务与重型装备链</text>
-  <text x="597" y="82" text-anchor="middle" font-size="12" fill="#22392f">领先：新签合同与客户订金</text>
-  <text x="597" y="106" text-anchor="middle" font-size="12" fill="#b5483a">⇅ 积压厚掩盖新单放缓</text>
-  <text x="597" y="130" text-anchor="middle" font-size="12" fill="#5e6d65">滞后：财政拨付与完工营收</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="monsoon">
+<div class="nb-cols-3">
+  <div class="nb-step">
+    <p class="nb-step-title">行业指标时序分层</p>
+    <ul class="nb-step-list">
+      <li class="is-em">领先信号：新签订单／预付款</li>
+      <li>同步景气：产能利用率／出货</li>
+      <li>滞后确认：完工交付／折旧</li>
+    </ul>
+    <p class="nb-step-foot" style="color:#8f6033">+ 会计重划处切开断点起算</p>
+  </div>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">民航与航空制造链</p>
+    <ul class="nb-step-list">
+      <li>领先：航司客运周转量（RPM）</li>
+      <li style="color:#b5483a;font-weight:700">⇅ 需求先变、交付滞后</li>
+      <li>滞后：航空装备工业产出</li>
+    </ul>
+  </div>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">防务与重型装备链</p>
+    <ul class="nb-step-list">
+      <li>领先：新签合同与客户订金</li>
+      <li style="color:#b5483a;font-weight:700">⇅ 积压厚掩盖新单放缓</li>
+      <li>滞后：财政拨付与完工营收</li>
+    </ul>
+  </div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="weighted" hidden>
-<svg viewBox="0 0 720 198" role="img" aria-label="简单等权平均对比美元规模加权双柱图（横轴增速 0% 至 120%）：左侧简单等权平均因纳入小体量高增速样本，报出买方资本开支同比正 110.6%、卖方收入同比正 66.0%，制造出正 44.6 个百分点假性裂口警报；右侧改按美元总金额加权后，买方同比正 94.6% 对比卖方正 74.1%，真实增速差大幅收敛至约 20 个百分点。" xmlns="http://www.w3.org/2000/svg">
-  <line x1="184" y1="30" x2="680" y2="30" stroke="#dfe5dc"/>
-  <text x="184" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">0%</text>
-  <text x="349" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">40%</text>
-  <text x="515" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">80%</text>
-  <text x="680" y="22" text-anchor="middle" font-size="11" fill="#5e6d65">120%</text>
-  <text x="18" y="54" font-size="12" font-weight="700" fill="#b5483a">简单等权（易失真）</text>
-  <text x="18" y="74" font-size="11" fill="#5e6d65">6 买方 CapEx vs 卖方</text>
-  <rect x="184" y="40" width="457" height="17" rx="3" fill="#b5483a"/>
-  <text x="647" y="53" font-size="11.5" font-weight="700" fill="#b5483a">+110.6%</text>
-  <rect x="184" y="61" width="273" height="17" rx="3" fill="#c79e6e"/>
-  <text x="464" y="74" font-size="11.5" font-weight="700" fill="#8f6033">+66.0%（假警报差 +44.6 pp）</text>
-
-  <line x1="18" y1="100" x2="700" y2="100" stroke="#dfe5dc" stroke-dasharray="4 3"/>
-
-  <text x="18" y="130" font-size="12" font-weight="700" fill="#145343">美元规模加权（真实）</text>
-  <text x="18" y="150" font-size="11" fill="#5e6d65">总金额对账 · 覆盖 55%</text>
-  <rect x="184" y="116" width="391" height="17" rx="3" fill="#145343"/>
-  <text x="582" y="129" font-size="11.5" font-weight="700" fill="#145343">+94.6%</text>
-  <rect x="184" y="137" width="306" height="17" rx="3" fill="#4e8777"/>
-  <text x="498" y="150" font-size="11.5" font-weight="700" fill="#23695a">+74.1%（真实差约 +20 pp）</text>
-
-  <text x="184" y="182" font-size="11" fill="#5e6d65">注：跨公司财年截止月不同且存在 ODM 交付时滞，增速差宜看整数级量级而非两位小数</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="weighted" hidden>
+<div class="nb-wf">
+  <p class="nb-hbar-hd" style="color:#b5483a">简单等权（易失真 · 6 买方 CapEx vs 卖方收入）</p>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">等权 · 买方 CapEx</span><span class="nb-wf-meta"><strong class="is-neg">+110.6%</strong></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:92.17%;--bar-c:#b5483a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">等权 · 卖方收入</span><span class="nb-wf-meta"><strong class="is-warn">+66.0%</strong><span>假警报差 +44.6 pp</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:55.00%;--bar-c:#c79e6e"></i></div></div>
+  <p class="nb-hbar-hd" style="margin-block-start:6px;padding-block-start:8px;border-block-start:1px dashed var(--ff-rule);color:#145343">美元规模加权（真实 · 总金额对账 · 覆盖 55%）</p>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">加权 · 买方 CapEx</span><span class="nb-wf-meta"><strong>+94.6%</strong></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:78.83%;--bar-c:#145343"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">加权 · 卖方收入</span><span class="nb-wf-meta"><strong>+74.1%</strong><span>真实差约 +20 pp</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:61.75%;--bar-c:#4e8777"></i></div></div>
+  <div class="nb-wf-scale-wrap"><div class="nb-div-scale" aria-hidden="true"><span style="left:0%;transform:none">0%</span><span style="left:33.3%">40%</span><span style="left:66.7%">80%</span><span style="left:100%;transform:translateX(-100%)">120%</span></div></div>
+  <p class="nb-step-foot">注：跨公司财年截止月不同且存在 ODM 交付时滞，增速差宜看整数级量级而非两位小数。</p>
+</div>
 </div>
 <figcaption>点击切换时序背离与规模加权视角。剔除小基数等权噪音后，才能把注意力集中到真正紧绷的表外租赁与信用传导上。</figcaption>
 </figure>
@@ -258,40 +247,48 @@ This is reference material for the learner's current request. Use the supplied e
 
 <span data-text-versions id="nb-i02-text-study">我们将全美企业债净发行与信用利差，同六家核心算力买方的现金流及表外租约、六家关键芯片与设备卖方的预收款及表外兜底并排对账，集中定位资金链最紧绷的环节<span data-text-detail>（买方涵盖 Alphabet（GOOGL）、Amazon（AMZN）、Microsoft（MSFT）、Meta Platforms（META）、ORCL 与 CRWV；卖方涵盖 Caterpillar（CAT）、ASML Holding（ASML）、TSMC（TSM）、NVDA、AVGO 与 Dell Technologies（DELL）。同时如实单列公开披露盲区，如非公开存储长协交割价与各州环评积压，不用传闻勉强填数）</span>。[^fed-z1]<sup>，</sup>[^googl-q3]<sup>，</sup>[^cat-q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-<figure class="flow-figure" id="nb-i02-fig-study">
-<div class="ff-head"><p class="ff-title">AI 基础设施资金链三环桑基流图（2026 Q3 压力截面）</p><span class="ff-sub">连线粗细映射资金体量，一眼追踪债市资金经买方资本开支与租约流向上游、再借担保逆向回流</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 220" role="img" aria-label="AI 基础设施资金链三环双向桑基流图：左侧第一环美国非金融企业债市净发行 3,655 亿美元中有 61.8%（2,260 亿美元）流向五家算力买方；中间第二环六家买方 TTM 资本开支达 7,116 亿美元（OCF 7,307 亿）并背负 1.34 万亿美元表外未起租租赁承诺，资金大动脉流向右侧第三环芯片与设备卖方（NVDA 与 AVGO 合计 3,921 亿，覆盖 55%）；同时下方红色回流带标注上游芯片商签下约 1,515 亿美元表外租赁担保与循环投资，将下游信用敞口逆向带回卖方。" xmlns="http://www.w3.org/2000/svg">
-  <path d="M186 78 C 228 78, 228 78, 266 78" fill="none" stroke="#a8743f" stroke-opacity="0.38" stroke-width="24"/>
-  <path d="M454 78 C 496 78, 496 72, 534 72" fill="none" stroke="#145343" stroke-opacity="0.32" stroke-width="34"/>
-  <path d="M534 164 C 494 188, 494 188, 454 164" fill="none" stroke="#b5483a" stroke-opacity="0.45" stroke-width="14"/>
-  <text x="494" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#b5483a">← $1,515 亿担保／循环回流</text>
-  <text x="226" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#8f6033">占净发债 61.8%</text>
-  <text x="494" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#145343">芯片/设备订单＋预收 →</text>
-
-  <rect x="16" y="24" width="170" height="150" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="101" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f6033">一环 · 宏观信用</text>
-  <text x="28" y="76" font-size="11.5" fill="#3c4c44">• Baa 利差 1.54%</text>
-  <text x="28" y="98" font-size="11.5" fill="#3c4c44">• EBP −0.39%（宽松）</text>
-  <text x="28" y="122" font-size="11.5" font-weight="700" fill="#8f6033">• 5 买方净发债 $2,260 亿</text>
-  <text x="28" y="146" font-size="11" fill="#b5483a">• 边缘租户债息 ~15%</text>
-
-  <rect x="266" y="24" width="188" height="150" rx="9" fill="#ffffff" stroke="#145343" stroke-width="1.6"/>
-  <text x="360" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#145343">二环 · 六家买方</text>
-  <text x="278" y="76" font-size="11.5" fill="#3c4c44">• TTM CapEx $7,116 亿</text>
-  <text x="278" y="98" font-size="11.5" fill="#3c4c44">• OCF $7,307 亿（薄缓冲）</text>
-  <text x="278" y="122" font-size="11.5" font-weight="700" fill="#b5483a">• 未起租租赁 $1.34 万亿</text>
-  <text x="278" y="146" font-size="11" fill="#5e6d65">• 剔除循环融资重算真需求</text>
-
-  <rect x="534" y="24" width="170" height="150" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="619" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">三环 · 六家卖方</text>
-  <text x="546" y="76" font-size="11.5" fill="#3c4c44">• 芯片覆 55%（$3,921 亿）</text>
-  <text x="546" y="98" font-size="11.5" fill="#3c4c44">• CAT 积压 $780 亿</text>
-  <text x="546" y="122" font-size="11.5" font-weight="700" fill="#23695a">• 预收提前 1–4 季转移</text>
-  <text x="546" y="146" font-size="11" font-weight="700" fill="#b5483a">• 表外担保 $1,515 亿</text>
-</svg>
+<figure class="flow-figure tex2jax_ignore" id="nb-i02-fig-study">
+<div class="ff-head"><p class="ff-title">AI 基础设施资金链三环资金与信用回流图（2026 Q3 压力截面）</p><span class="ff-sub">正向追踪债市资金经买方资本开支与租约流向上游，回流连线标明担保与循环投资如何将下游信用敞口带回卖方</span></div>
+<div class="nb-fig-stage">
+<div class="nb-ret-wrap">
+  <div class="nb-ret-main has-lead">
+    <div class="nb-step is-warn">
+      <p class="nb-step-title">一环 · 宏观信用</p>
+      <ul class="nb-step-list">
+        <li>Baa 利差 1.54% · EBP −0.39%（宽松）</li>
+        <li>美非金融企业净发债 $3,655 亿</li>
+        <li class="is-warn" style="font-weight:700">5 买方净发债 $2,260 亿（61.8%）</li>
+        <li style="color:#b5483a">边缘租户债息 ~15%</li>
+      </ul>
+    </div>
+    <span class="nb-arrow-lbl" style="--lbl-c:#8f6033">占净发债 61.8%</span>
+    <div class="nb-ret-pair">
+      <div class="nb-ret-nodes">
+        <div class="nb-step is-core">
+          <p class="nb-step-title">二环 · 六家买方</p>
+          <ul class="nb-step-list">
+            <li>TTM CapEx $7,116 亿 · OCF $7,307 亿（薄缓冲）</li>
+            <li style="color:#b5483a;font-weight:700">未起租租赁 $1.34 万亿</li>
+            <li>剔除循环融资重算真需求</li>
+          </ul>
+        </div>
+        <span class="nb-arrow-lbl" style="--lbl-c:#145343">芯片/设备订单＋预收</span>
+        <div class="nb-step is-core">
+          <p class="nb-step-title">三环 · 六家卖方</p>
+          <ul class="nb-step-list">
+            <li>芯片覆 55%（$3,921 亿）· CAT 积压 $780 亿</li>
+            <li class="is-em">预收提前 1–4 季转移</li>
+            <li style="color:#b5483a;font-weight:700">表外担保 $1,515 亿</li>
+          </ul>
+        </div>
+      </div>
+      <div class="nb-ret-bracket" style="--wire-c:#b5483a" aria-hidden="true"></div>
+      <span class="nb-ret-tag" style="--wire-c:#b5483a">↩ 卖方 → 买方：担保／循环投资（卖方承接下游信用风险）</span>
+    </div>
+  </div>
 </div>
-<figcaption>与 2001 年 CSCO 供应商融资历史闭环对照：上方绿色主干流向上游确认收入，下方红色回流带一旦遇下游融资收缩就会反向转为表内赔付与存货减值。</figcaption>
+</div>
+<figcaption>与 2001 年 CSCO 供应商融资历史闭环对照：主干流向上游确认收入，回流线标示的担保与循环投资一旦遇下游融资收缩，就会反向转为表内赔付与存货减值。</figcaption>
 </figure>
 
 三环并置后，分散在十几份季报与宏观统计里的发债挤出、表外租约棘轮和上游担保回流便连成同一条传导链，直接提示组合层“哪些持仓正绑在同一根信用绳索上、何时需收紧共同暴露或评估阶段性对冲”。跨公司汇总的数据越多，附注重算与标签漏抓的风险也随之放大，主线收束篇[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/)接着拆解口径排雷与前向复盘闭环。

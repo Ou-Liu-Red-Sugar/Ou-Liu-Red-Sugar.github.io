@@ -8,8 +8,8 @@
   "translationKey": "zh-demand-inventory-capacity-cycles"
 }
 
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261202a">
-<link rel="stylesheet" href="/notebook/labs/lab-base.css?v=20261202a">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p6">
+<link rel="stylesheet" href="/notebook/labs/lab-base.css?v=20261203b">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 判断周期股为什么常在利润最靓丽时见顶、亏损最惨烈时见底，先看一家 **100 元奶茶杯厂的四季牛鞭小账**：第 1 季度终端奶茶销量只多卖了 10%（100 → 110），门店为了防止旺季断货把安全库存从 10 补到 30，交给杯厂的订单立刻跳涨 30%（100 → 130）；第 2 季度杯厂按高景气再扩一条产线，却在第 3 季度遇上终端销量回稳（110 → 110）——门店停止补库甚至反手消化多备的 20 个库存，杯厂订单瞬间跌到 90（环比 −31%），固定折旧与过剩存货同时砸穿利润表。
@@ -26,7 +26,7 @@
 
 <figure class="flow-figure" id="nb-d06-ratchet-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">买方资本锁死对照：1.34 万亿美元表外未起租租赁 vs. 短周期硬件弹性</p><div class="ff-switch" role="group" aria-label="切换分析视角" hidden><button type="button" data-ff-view-choice="offbs-ratchet" aria-pressed="true">表外租赁棘轮规模</button><button type="button" data-ff-view-choice="capex-mix" aria-pressed="false">自建弹性 vs 棘轮结构</button></div></div>
-<div class="ff-bars business-exchange" data-ff-only="offbs-ratchet" aria-label="六家核心买方表外未起租租赁总额 13,392.5 亿美元（约 1.34 万亿美元）：MSFT 3,646.0 亿美元（TTM CapEx 的 2.68 倍）、META 3,557.3 亿美元（3.41 倍）、ORCL 2,880.0 亿美元（3.81 倍，FY27Q2 至 FY29 起租）、AMZN 1,649.2 亿美元、GOOGL 1,305.0 亿美元（另加 Note 5 股权出资承诺 219.0 亿美元）、CRWV 355.0 亿美元（1.73 倍，另含 147.0 亿美元 393 MW 上限）。">
+<div class="ff-bars" data-ff-only="offbs-ratchet">
 <span class="fb-name">MSFT<small>TTM CapEx 2.68×</small></span><span class="fb-bar"><i style="--w:100%"></i></span><span class="fb-val">3,646.0 亿</span>
 <span class="fb-name">META<small>TTM CapEx 3.41×</small></span><span class="fb-bar"><i style="--w:97.6%;--c:#a8743f"></i></span><span class="fb-val">3,557.3 亿</span>
 <span class="fb-name">ORCL<small>TTM CapEx 3.81×</small></span><span class="fb-bar"><i style="--w:79.0%;--c:#b5483a"></i></span><span class="fb-val">2,880.0 亿</span>
@@ -34,30 +34,21 @@
 <span class="fb-name">GOOGL<small>另 219 亿美元承诺</small></span><span class="fb-bar"><i style="--w:35.8%;--c:#6b9f8c"></i></span><span class="fb-val">1,305.0 亿</span>
 <span class="fb-name">CRWV<small>TTM CapEx 1.73×</small></span><span class="fb-bar"><i style="--w:9.7%;--c:#b5483a"></i></span><span class="fb-val">355.0 亿</span>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="capex-mix" hidden>
-<svg viewBox="0 0 720 185" role="img" aria-label="资本开支可调性与固定成本棘轮结构图：表内自建 CapEx 中 47%–65% 为短周期服务器与网络设备，停扩时可在 1–2 季内迅速调降，35%–53% 为数据中心与配电工程；表外则有 13,392.5 亿美元未起租租赁在 2027–2031 年陆续交房起租，形成无法单边撤销的固定成本棘轮。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="d06-mix-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker><marker id="d06-mix-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
-  <rect x="18" y="26" width="214" height="60" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="125" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">短周期 IT 服务器（47%–65%）</text>
-  <text x="125" y="73" text-anchor="middle" font-size="11.5" fill="#5e6d65">AMZN 46.9% · GOOGL 65%</text>
-  <rect x="18" y="100" width="214" height="60" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="125" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">数据中心与配电（35%–53%）</text>
-  <text x="125" y="147" text-anchor="middle" font-size="11.5" fill="#5e6d65">土建工期长 · 中途停工损失高</text>
-  <line x1="232" y1="56" x2="282" y2="56" stroke="#23695a" stroke-width="2" marker-end="url(#d06-mix-g)"/>
-  <line x1="232" y1="130" x2="282" y2="130" stroke="#b5483a" stroke-width="2" marker-end="url(#d06-mix-r)"/>
-  <rect x="288" y="26" width="190" height="60" rx="9" fill="#fbfbf6" stroke="#cfd6ce" stroke-width="1.4"/>
-  <text x="383" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">1–2 季内可主动砍单</text>
-  <text x="383" y="73" text-anchor="middle" font-size="11.5" fill="#5e6d65">直接冲击 L1 整机与 L3 存储</text>
-  <rect x="288" y="100" width="190" height="60" rx="9" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.4"/>
-  <text x="383" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b5483a">表外未起租租赁 1.34 万亿美元</text>
-  <text x="383" y="147" text-anchor="middle" font-size="11.5" fill="#5e6d65">2027–2031 年刚性起租</text>
-  <line x1="478" y1="130" x2="518" y2="130" stroke="#b5483a" stroke-width="2" marker-end="url(#d06-mix-r)"/>
-  <rect x="524" y="42" width="178" height="118" rx="10" fill="#b5483a"/>
-  <text x="613" y="76" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">固定成本棘轮效应</text>
-  <text x="613" y="104" text-anchor="middle" font-size="12" fill="#fce8e5">即便新买服务器归零</text>
-  <text x="613" y="126" text-anchor="middle" font-size="12" fill="#fce8e5">租金与折旧仍按期爬坡</text>
-  <text x="613" y="146" text-anchor="middle" font-size="11" fill="#f7d6d0">压低后续自由现金流下限</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="capex-mix" hidden>
+<div class="nb-branches" style="gap:10px">
+  <div class="nb-flow-2">
+    <div class="nb-step is-core"><p class="nb-step-title">弹性轨 · 短周期 IT 服务器（47%–65%）</p><p class="nb-step-text">AMZN 46.9% · GOOGL 65%</p></div>
+    <span class="nb-arrow" aria-hidden="true"></span>
+    <div class="nb-step"><p class="nb-step-title">1–2 季内可主动砍单</p><p class="nb-step-text">直接冲击 L1 整机与 L3 存储</p></div>
+  </div>
+  <div class="nb-flow">
+    <div class="nb-step is-warn"><p class="nb-step-title">刚性轨 · 数据中心与配电（35%–53%）</p><p class="nb-step-text">土建工期长 · 中途停工损失高</p></div>
+    <span class="nb-arrow is-risk" aria-hidden="true"></span>
+    <div class="nb-step is-risk"><p class="nb-step-title">表外未起租租赁 1.34 万亿美元</p><p class="nb-step-text">2027–2031 年刚性起租</p></div>
+    <span class="nb-arrow is-risk" aria-hidden="true"></span>
+    <div class="nb-step is-solid-risk"><p class="nb-step-title">固定成本棘轮效应</p><p class="nb-step-text">即便新买服务器归零，租金与折旧仍按期爬坡，压低后续自由现金流下限</p></div>
+  </div>
+</div>
 </div>
 <figcaption>口径说明：未起租租赁取自 2026 年最近季报附注（单位：亿美元），总额 13,392.5 亿美元；切至“自建弹性 vs 棘轮结构”可看短周期采购与长期租约的时间劈叉。</figcaption>
 </figure>
@@ -137,8 +128,8 @@
   </div>
   <div class="lab-output">
     <div class="lab-kpis">
-      <div class="lab-kpi"><span>上游 Q1 订单冲高</span><strong class="is-warn" data-d06-out="peak">+64%</strong></div>
-      <div class="lab-kpi"><span>Q3 高点回撤</span><strong class="is-neg" data-d06-out="drop">−59%</strong></div>
+      <div class="lab-kpi"><span>上游 Q1 较基准</span><strong class="is-warn" data-d06-out="peak">+64%</strong></div>
+      <div class="lab-kpi"><span>Q1 至 Q3 订单变化</span><strong class="is-neg" data-d06-out="drop">−59%</strong></div>
       <div class="lab-kpi"><span>紧缩期现金跑道</span><strong data-d06-out="runway">17 个月</strong></div>
     </div>
     <div class="lab-bars">
@@ -159,21 +150,23 @@
 
 <figure class="flow-figure" id="nb-d06-falsification-fig">
 <div class="ff-head"><p class="ff-title">已闭环历史周期 vs. 当代周期转折先导信号</p><span class="ff-sub">先拿走完周期的历史样本校验机制，再给正在展开的周期设定双向证伪门槛</span></div>
-<div class="rel-svg-wrap business-exchange">
-<svg viewBox="0 0 720 184" role="img" aria-label="历史闭环周期与转折信号对照图：左侧列出两段已闭环事实——Cisco 2001 至 2002 财年过剩存货减值 22.49 亿美元、营收回落 15.2%，Micron 2022 至 2024 财年营业利润由正 97.02 亿美元跌至负 57.45 亿美元（含 18.31 亿美元存货跌价）再反转至正 13.04 亿美元；右侧给出当代周期双向证伪门槛——紧缩兑现看信用利差明显走阔且上游预收款转净流出，温和消化看买方经营现金流追上资本开支增速差并伴随高杠杆租户利差收窄。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="16" y="18" width="330" height="148" rx="9" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.4"/>
-  <text x="181" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">已闭环历史周期（事实校验）</text>
-  <text x="30" y="72" font-size="11.5" font-weight="700" fill="#3c4c44">• CSCO（FY2001–FY2002 电信设备）</text>
-  <text x="38" y="92" font-size="11" fill="#5e6d65">过剩存货减值 22.49 亿美元 · 营收回落 15.2%</text>
-  <text x="30" y="120" font-size="11.5" font-weight="700" fill="#3c4c44">• MU（FY2022–FY2024 存储完整谷底）</text>
-  <text x="38" y="140" font-size="11" fill="#5e6d65">营业利润 +97.0 → −57.5（跌价 18.3）→ +13.0 亿</text>
-  <rect x="374" y="18" width="330" height="148" rx="9" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.4"/>
-  <text x="539" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">当代周期双向证伪信号</text>
-  <text x="388" y="72" font-size="11.5" font-weight="700" fill="#b5483a">紧缩兑现（向下穿过 L4/L5）：</text>
-  <text x="388" y="92" font-size="11" fill="#3c4c44">企业债利差显著走阔 ＋ 上游预收款环比净流出</text>
-  <text x="388" y="120" font-size="11.5" font-weight="700" fill="#23695a">温和消化（内生盈利追上扩产）：</text>
-  <text x="388" y="140" font-size="11" fill="#3c4c44">买方 CapEx−OCF 剪刀差收敛 ＋ 租户利差回落</text>
-</svg>
+<div class="nb-fig-stage">
+<div class="nb-cols">
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">已闭环历史周期（事实校验）</p>
+    <ul class="nb-step-list">
+      <li><strong>CSCO（FY2001–FY2002 电信设备）：</strong>过剩存货减值 22.49 亿美元 · 营收回落 15.2%</li>
+      <li><strong>MU（FY2022–FY2024 存储完整谷底）：</strong>营业利润 +97.0 → −57.5（跌价 18.3）→ +13.0 亿</li>
+    </ul>
+  </div>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">当代周期双向证伪信号</p>
+    <ul class="nb-step-list">
+      <li><strong style="color:#b5483a">紧缩兑现（向下穿过 L4/L5）：</strong>企业债利差显著走阔 ＋ 上游预收款环比净流出</li>
+      <li><strong style="color:#145343">温和消化（内生盈利追上扩产）：</strong>买方 CapEx−OCF 剪刀差收敛 ＋ 租户利差回落</li>
+    </ul>
+  </div>
+</div>
 </div>
 <figcaption>先用走完的周期建立“存货跌价—减产出清—毛利反转”基准，再跟踪当代周期的现金剪刀差与预收净流向。</figcaption>
 </figure>
@@ -183,7 +176,7 @@
 产业周期放大了产能投放与需求波动的错位，但有些变化会直接改写整条产业链的成本曲线与产品形态。接下来在[《技术创新与商业化》](/zh/notebook/tech-innovation-commercialization/)检验一项新技术怎样跨过单位经济、良率爬坡与配套瓶颈，才算真正转化为股东自由现金流。
 
 
-<script src="/notebook/cycle-bullwhip/ui.js?v=20261202b" defer></script>
+<script src="/notebook/cycle-bullwhip/ui.js?v=20261203c" defer></script>
 [^fred-z1]: Board of Governors of the Federal Reserve System / FRED，[BOGZ1FU104122005Q：美国非金融企业公司债净发行](https://fred.stlouisfed.org/series/BOGZ1FU104122005Q)，截至 2026-06-30 基数 3,654.56 亿美元；五家跟踪买方净发债合计 2,259.77 亿美元（占比 61.8%）。
 [^amzn-10q]: Amazon.com, Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交，未起租租赁 1,649.2 亿美元、设备采购承诺 1,596.4 亿美元及 TTM 未付 PP&E 变动 +267.8 亿美元（服务器占比取自 FY2025 Form 10-K）。
 [^googl-10q]: Alphabet Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm)，2026-10-29 提交，Note 4（1,305.0 亿美元未起租租赁）、Note 5（219.0 亿美元股权出资承诺）及资本开支结构。

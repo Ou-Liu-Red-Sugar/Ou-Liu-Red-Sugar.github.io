@@ -61,7 +61,7 @@
       var verdictEl = root.querySelector('[data-m02-out="verdict"]');
       var verdict, cls;
       if (netSpread >= 5.0) {
-        verdict = "跨过宽漏斗 · 可进核心/成长弹性仓";
+        verdict = "达到预设净补偿门槛";
         cls = "is-pos";
       } else if (netSpread >= 2.0) {
         verdict = "灰区偏薄 · 暂留短债观察";

@@ -8,7 +8,7 @@
   "translationKey": "zh-revenue-collections-working-capital"
 }
 
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127b">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p3">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 [《三张财报与经营活动》](/zh/notebook/three-financial-statements/)里的装配小厂卖出了 75,000 美元零件，利润表如实记下 75,000 美元收入，银行账户当天却只进账 45,000 美元——剩下 30,000 美元变成客户欠条，仓库压着 10,000 美元原料，厂里也欠供应商 40,000 美元货款没结。这三笔进出错期的短期资金，就是日常运转里的**营运资本**。
@@ -48,44 +48,30 @@
 
 <figure class="flow-figure e02-cycle-map" id="nb-e02-cycle-map-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">现金转换周期与四科目现金流方向</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="timeline" aria-pressed="true">CCC 时间轴</button><button type="button" data-ff-view-choice="impact" aria-pressed="false">四科目增减方向</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="timeline">
-<svg viewBox="0 0 720 190" role="img" aria-label="现金转换周期时间轴：从采购入库到交付为存货天数 DIO，交付到收款为应收天数 DSO；采购到付供应商款为应付天数 DPO，剩余付款到回款的真实垫资窗口即 CCC 等于 DIO 加 DSO 减 DPO。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="28" y="24" width="320" height="32" rx="5" fill="#f5e9da" stroke="#dfb98d"/>
-  <text x="188" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">存货周转天数 DIO</text>
-  <rect x="352" y="24" width="340" height="32" rx="5" fill="#faeae7" stroke="#e4c2bc"/>
-  <text x="522" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">应收周转天数 DSO</text>
-  <line x1="28" y1="82" x2="692" y2="82" stroke="#8ba097" stroke-width="2"/>
-  <circle cx="28" cy="82" r="5" fill="#23695a"/>
-  <circle cx="236" cy="82" r="5" fill="#23695a"/>
-  <circle cx="350" cy="82" r="5" fill="#a8743f"/>
-  <circle cx="692" cy="82" r="5" fill="#23695a"/>
-  <text x="28" y="106" font-size="12" font-weight="600" fill="#22392f">t₀ 采购</text>
-  <text x="236" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="#23695a">t₁ 付供应商</text>
-  <text x="350" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="#8f6033">t₂ 交付确认</text>
-  <text x="692" y="106" text-anchor="end" font-size="12" font-weight="600" fill="#23695a">t₃ 客户回款</text>
-  <rect x="28" y="126" width="206" height="34" rx="5" fill="#e2ede7" stroke="#9ec4b2"/>
-  <text x="131" y="148" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23695a">应付账期 DPO</text>
-  <rect x="238" y="126" width="454" height="34" rx="5" fill="#a8743f"/>
-  <text x="465" y="148" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">净垫资窗口 CCC ＝ DIO ＋ DSO − DPO</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="timeline">
+<div class="nb-wf">
+  <div class="nb-wf-row"><span class="nb-wf-lbl">经营占款期</span><span class="nb-wf-meta"><strong class="is-warn">DIO 存货</strong><span>+</span><strong class="is-neg">DSO 应收</strong></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:48.5%;--bar-c:#dfb98d"></i><i class="nb-wf-bar" style="--start:49.0%;--len:51.0%;--bar-c:#d47a6c"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">账期与净垫资</span><span class="nb-wf-meta"><strong>DPO 应付</strong><span>+</span><strong class="is-warn">CCC ＝ DIO＋DSO−DPO</strong></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:31.3%;--bar-c:#23695a"></i><i class="nb-wf-bar" style="--start:31.8%;--len:68.2%;--bar-c:#a8743f"></i></div></div>
+  <div class="nb-wf-scale-wrap"><div class="nb-x-ticks"><span class="is-start" style="--x:0%">t₀ 采购</span><span style="--x:31.3%">t₁ 付供应商</span><span style="--x:50%">t₂ 交付</span><span class="is-end" style="--x:100%">t₃ 客户回款</span></div></div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="impact" hidden>
-<svg viewBox="0 0 720 185" role="img" aria-label="营运资本四科目余额上升时的间接法经营现金流方向：资产类存货与应收账款增加记现金流出，负债类应付账款与预收递延收入增加记现金流入。" xmlns="http://www.w3.org/2000/svg">
-  <rect x="20" y="20" width="328" height="144" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="184" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#b5483a">经营资产 ↑ ＝ 现金流出 (−)</text>
-  <line x1="42" y1="66" x2="326" y2="66" stroke="#ead9c4"/>
-  <text x="42" y="98" font-size="13.5" font-weight="700" fill="#22392f">存货增加</text>
-  <text x="326" y="98" text-anchor="end" font-size="12.5" fill="#5e6d65">先付料工费压仓库</text>
-  <text x="42" y="136" font-size="13.5" font-weight="700" fill="#22392f">应收增加</text>
-  <text x="326" y="136" text-anchor="end" font-size="12.5" fill="#5e6d65">已记收入未收现</text>
-  <rect x="372" y="20" width="328" height="144" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="536" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#23695a">经营负债 ↑ ＝ 现金流入 (+)</text>
-  <line x1="394" y1="66" x2="678" y2="66" stroke="#c8dad0"/>
-  <text x="394" y="98" font-size="13.5" font-weight="700" fill="#22392f">应付增加</text>
-  <text x="678" y="98" text-anchor="end" font-size="12.5" fill="#5e6d65">上游提供无息账期</text>
-  <text x="394" y="136" font-size="13.5" font-weight="700" fill="#22392f">预收／递延增加</text>
-  <text x="678" y="136" text-anchor="end" font-size="12.5" fill="#5e6d65">客户先付、分期履约</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="impact" hidden>
+<div class="nb-cols">
+  <div class="nb-step is-risk">
+    <p class="nb-step-title">经营资产 ↑ ＝ 现金流出 (−)</p>
+    <ul class="nb-step-list">
+      <li><strong>存货增加：</strong>先付料工费压仓库</li>
+      <li><strong>应收增加：</strong>已记收入未收现</li>
+    </ul>
+  </div>
+  <div class="nb-step is-core">
+    <p class="nb-step-title">经营负债 ↑ ＝ 现金流入 (+)</p>
+    <ul class="nb-step-list">
+      <li><strong>应付增加：</strong>上游提供无息账期</li>
+      <li><strong>预收／递延增加：</strong>客户先付、分期履约</li>
+    </ul>
+  </div>
+</div>
 </div>
 <figcaption>点击切换时间轴与科目现金流方向。实证对照：NVDA FY26 CCC 为 +96.9 天（扩产期净占现金 236 亿），COST FY26 含预收净 −2.6 天。</figcaption>
 </figure>
@@ -195,43 +181,35 @@
 
 <figure class="flow-figure e02-deferred-flow" id="nb-e02-deferred-flow-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">订阅预收“蓄水池”：MSFT 递延流转与 SNOW 对照（FY2026）</p><div class="ff-switch" role="group" aria-label="切换样本" hidden><button type="button" data-ff-view-choice="msft" aria-pressed="true">MSFT 蓄水池</button><button type="button" data-ff-view-choice="snow" aria-pressed="false">SNOW 亏损正现</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="msft">
-<svg viewBox="0 0 720 175" role="img" aria-label="MSFT FY2026 未实现收入蓄水池流转（M 美元）：当年新签预收 +194,184 注入蓄水池，按月履约确认 −185,737 滴入利润表，期末递延余额由 67,265 升至 75,712，现金流量表净增现金 +9,361 M 美元。" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <marker id="e02-d-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker>
-    <marker id="e02-d-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#a8743f"/></marker>
-  </defs>
-  <rect x="20" y="34" width="196" height="106" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="118" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">进水：新签预收</text>
-  <text x="118" y="94" text-anchor="middle" font-size="18" font-weight="700" fill="#23695a">+194,184 M</text>
-  <text x="118" y="118" text-anchor="middle" font-size="12" fill="#5e6d65">年初开票、现金先落袋</text>
-  <line x1="216" y1="87" x2="256" y2="87" stroke="#23695a" stroke-width="2" marker-end="url(#e02-d-s)"/>
-  <rect x="262" y="26" width="196" height="122" rx="10" fill="#23695a"/>
-  <text x="360" y="54" text-anchor="middle" font-size="13" fill="#e5efe9">未实现收入蓄水池</text>
-  <text x="360" y="88" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">75,712 M</text>
-  <text x="360" y="112" text-anchor="middle" font-size="12" fill="#d7e8df">期初 67,265 → 期末升</text>
-  <text x="360" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#f5e6d3">CF 净增现金 +9,361 M</text>
-  <line x1="458" y1="87" x2="498" y2="87" stroke="#a8743f" stroke-width="2" marker-end="url(#e02-d-a)"/>
-  <rect x="504" y="34" width="196" height="106" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="602" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">出水：滴入利润表</text>
-  <text x="602" y="94" text-anchor="middle" font-size="18" font-weight="700" fill="#8f6033">−185,737 M</text>
-  <text x="602" y="118" text-anchor="middle" font-size="12" fill="#5e6d65">按月履约确认、不进现</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="msft">
+<div class="nb-flow">
+  <div class="nb-step is-core">
+    <p class="nb-step-title">进水：新签预收</p>
+    <p class="nb-kpi-big">+194,184 M</p>
+    <p class="nb-step-foot">年初开票、现金先落袋</p>
+  </div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-solid-core">
+    <p class="nb-step-title">未实现收入蓄水池</p>
+    <p class="nb-kpi-big">75,712 M</p>
+    <p class="nb-step-foot">期初 67,265 → 期末升 · CF 净增现金 +9,361 M</p>
+  </div>
+  <span class="nb-arrow is-warn" aria-hidden="true"></span>
+  <div class="nb-step is-warn">
+    <p class="nb-step-title">出水：滴入利润表</p>
+    <p class="nb-kpi-big">−185,737 M</p>
+    <p class="nb-step-foot">按月履约确认、不进现</p>
+  </div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="snow" hidden>
-<svg viewBox="0 0 720 180" role="img" aria-label="SNOW FY2026 纯预收对照：GAAP 净亏损 −13.3 亿美元，靠 33.5 亿美元短期递延收入（当年新增现金 +755 M 美元）与非现金项撑出经营现金流 +12.2 亿美元。" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="32" font-size="14" font-weight="700" fill="#22392f">SNOW FY2026：账面巨亏却有强正经营现金流</text>
-  <line x1="340" y1="50" x2="340" y2="164" stroke="#b7c3b9" stroke-width="1.4"/>
-  <text x="24" y="76" font-size="13.5" font-weight="700" fill="#b5483a">GAAP 净利润</text>
-  <rect x="194" y="58" width="146" height="24" rx="4" fill="#b5483a"/>
-  <text x="354" y="76" font-size="13.5" font-weight="700" fill="#b5483a">−13.3 亿美元</text>
-  <text x="24" y="116" font-size="13.5" font-weight="700" fill="#23695a">递延收入新增现金</text>
-  <rect x="340" y="98" width="84" height="24" rx="4" fill="#6b9f8c"/>
-  <text x="438" y="116" font-size="13.5" font-weight="700" fill="#23695a">+7.6 亿（池子 33.5 亿）</text>
-  <text x="24" y="156" font-size="13.5" font-weight="700" fill="#23695a">经营现金流 CFO</text>
-  <rect x="340" y="138" width="134" height="24" rx="4" fill="#23695a"/>
-  <text x="488" y="156" font-size="13.5" font-weight="700" fill="#23695a">+12.2 亿美元（含 SBC 加回）</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="snow" hidden>
+<div class="nb-wf">
+  <p class="nb-hbar-hd">SNOW FY2026：账面巨亏却有强正经营现金流（0 基线对照）</p>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#b5483a">GAAP 净利润</span><span class="nb-wf-meta"><strong class="is-neg">−13.3 亿美元</strong></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:50%"></i><i class="nb-wf-bar" style="--start:8.44%;--len:41.56%;--bar-c:#b5483a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">递延收入新增现金</span><span class="nb-wf-meta"><strong>+7.6 亿</strong><span>池子 33.5 亿</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:50%"></i><i class="nb-wf-bar" style="--start:50%;--len:23.75%;--bar-c:#6b9f8c"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">经营现金流 CFO</span><span class="nb-wf-meta"><strong>+12.2 亿美元</strong><span>含 SBC 加回</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:50%"></i><i class="nb-wf-bar" style="--start:50%;--len:38.13%;--bar-c:#23695a"></i></div></div>
+  <div class="nb-wf-scale-wrap"><div class="nb-div-scale" aria-hidden="true"><span style="left:0%;transform:none">−16 亿</span><span style="left:50%">0</span><span style="left:100%;transform:translateX(-100%)">+16 亿</span></div></div>
+</div>
 </div>
 <figcaption>点击切换 MSFT 与 SNOW 视图。新签快于确认时现金先于利润增长；新签滑坡时蓄水池反向抽血。数据来自两家 FY2026 10-K。</figcaption>
 </figure>

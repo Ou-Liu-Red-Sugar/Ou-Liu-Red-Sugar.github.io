@@ -97,7 +97,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261127b">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p3">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 在[《投资期限与现金需要》](/zh/notebook/investment-horizon-cash/)里，个人把短期要付的钱投进波动资产，就可能在低点被迫卖出；上市公司面对的期限错配往往更剧烈。[《利润、资本开支与现金》](/zh/notebook/profit-capex-cash/)已经说明，建厂、扩产与备货总是先花现金、回报落在后面；[《分部、共同成本与合并》](/zh/notebook/segments-shared-costs-consolidation/)则指出，债务本息挂在总部层面，由全部业务共同承担。
@@ -234,48 +234,25 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure e05-refi-chain" id="nb-e05-refi-chain-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">流动性危机的四步传导链与反周期对照</p><div class="ff-switch" role="group" aria-label="切换路径" hidden><button type="button" data-ff-view-choice="crisis" aria-pressed="true">危机四步传导</button><button type="button" data-ff-view-choice="buffer" aria-pressed="false">净现金反周期对照</button></div></div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="crisis">
-<svg viewBox="0 0 720 175" role="img" aria-label="高杠杆危机四步传导链：第一步旧债到期与回款推迟撞车形成现金低谷；第二步触发净债务/EBITDA 银行契约红线；第三步银行顺周期冻结循环信贷额度；第四步普通股被迫承受高息续借或低谷折价增发（如 BA 2024 年 10 月增发令股本增 22.9%）。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="e05-c-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#b5483a"/></marker></defs>
-  <rect x="14" y="34" width="154" height="106" rx="10" fill="#fcf8f3" stroke="#ead9c4" stroke-width="1.3"/>
-  <text x="91" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#8f6033">1. 流出撞车</text>
-  <text x="91" y="92" text-anchor="middle" font-size="12" fill="#22392f">旧债到期＋回款慢</text>
-  <text x="91" y="116" text-anchor="middle" font-size="12" fill="#5e6d65">提前撞上现金低谷</text>
-  <line x1="168" y1="87" x2="192" y2="87" stroke="#b5483a" stroke-width="2" marker-end="url(#e05-c-r)"/>
-  <rect x="198" y="34" width="154" height="106" rx="10" fill="#faeae7" stroke="#e4c2bc" stroke-width="1.3"/>
-  <text x="275" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">2. 触契约红线</text>
-  <text x="275" y="92" text-anchor="middle" font-size="12" fill="#22392f">净债/EBITDA 冲顶</text>
-  <text x="275" y="116" text-anchor="middle" font-size="12" fill="#5e6d65">评级贴近投资级边</text>
-  <line x1="352" y1="87" x2="376" y2="87" stroke="#b5483a" stroke-width="2" marker-end="url(#e05-c-r)"/>
-  <rect x="382" y="34" width="154" height="106" rx="10" fill="#faeae7" stroke="#d89a89" stroke-width="1.3"/>
-  <text x="459" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#b5483a">3. 冻结信贷</text>
-  <text x="459" y="92" text-anchor="middle" font-size="12" fill="#22392f">银行顺周期拒放款</text>
-  <text x="459" y="116" text-anchor="middle" font-size="12" fill="#5e6d65">安全垫在最急时失效</text>
-  <line x1="536" y1="87" x2="560" y2="87" stroke="#b5483a" stroke-width="2" marker-end="url(#e05-c-r)"/>
-  <rect x="566" y="34" width="140" height="106" rx="10" fill="#b5483a"/>
-  <text x="636" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#fce8e5">4. 压向普通股</text>
-  <text x="636" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">低谷折价增发</text>
-  <text x="636" y="116" text-anchor="middle" font-size="12" fill="#f7d6d0">BA 股本 +22.9%</text>
-</svg>
+<div class="nb-fig-stage" data-ff-only="crisis">
+<div class="nb-flow-4">
+  <div class="nb-step is-warn"><p class="nb-step-title">1. 流出撞车</p><p class="nb-step-text">旧债到期＋回款慢，提前撞上现金低谷</p></div>
+  <span class="nb-arrow is-risk" aria-hidden="true"></span>
+  <div class="nb-step is-risk"><p class="nb-step-title">2. 触契约红线</p><p class="nb-step-text">净债/EBITDA 冲顶，评级贴近投资级边</p></div>
+  <span class="nb-arrow is-risk" aria-hidden="true"></span>
+  <div class="nb-step is-risk"><p class="nb-step-title">3. 冻结信贷</p><p class="nb-step-text">银行顺周期拒放款，安全垫在最急时失效</p></div>
+  <span class="nb-arrow is-risk" aria-hidden="true"></span>
+  <div class="nb-step is-solid-risk"><p class="nb-step-title">4. 压向普通股</p><p class="nb-step-text"><strong>低谷折价增发</strong> · BA 股本 +22.9%</p></div>
 </div>
-<div class="rel-svg-wrap business-exchange" data-ff-only="buffer" hidden>
-<svg viewBox="0 0 720 175" role="img" aria-label="净现金反周期对照路径（如 MSFT）：74.5% 债务锁定在 FY31 后、远离契约红线与再融资挤兑，在重资本低谷期依然从容投资与回购、流通股数反降。" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="e05-c-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#23695a"/></marker></defs>
-  <rect x="20" y="34" width="196" height="106" rx="10" fill="#f7faf8" stroke="#c8dad0" stroke-width="1.3"/>
-  <text x="118" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">1. 净现金＋长久期</text>
-  <text x="118" y="94" text-anchor="middle" font-size="16" font-weight="700" fill="#22392f">74.5% 在 FY31 后</text>
-  <text x="118" y="118" text-anchor="middle" font-size="12" fill="#5e6d65">MSFT 无近端债墙</text>
-  <line x1="216" y1="87" x2="256" y2="87" stroke="#23695a" stroke-width="2" marker-end="url(#e05-c-s)"/>
-  <rect x="262" y="34" width="196" height="106" rx="10" fill="#f3f8f4" stroke="#b9d0c2" stroke-width="1.3"/>
-  <text x="360" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#23695a">2. 远离契约红线</text>
-  <text x="360" y="94" text-anchor="middle" font-size="16" font-weight="700" fill="#22392f">免受再融资挤兑</text>
-  <text x="360" y="118" text-anchor="middle" font-size="12" fill="#5e6d65">高息周期不受压制</text>
-  <line x1="458" y1="87" x2="498" y2="87" stroke="#23695a" stroke-width="2" marker-end="url(#e05-c-s)"/>
-  <rect x="504" y="34" width="196" height="106" rx="10" fill="#23695a"/>
-  <text x="602" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#e5efe9">3. 逆周期增厚每股</text>
-  <text x="602" y="94" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">从容投资与回购</text>
-  <text x="602" y="118" text-anchor="middle" font-size="12" fill="#d7e8df">流通股不升反降</text>
-</svg>
+</div>
+<div class="nb-fig-stage" data-ff-only="buffer" hidden>
+<div class="nb-flow">
+  <div class="nb-step is-core"><p class="nb-step-title">1. 净现金＋长久期</p><p class="nb-step-text"><strong>74.5% 在 FY31 后</strong> · MSFT 无近端债墙</p></div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-core"><p class="nb-step-title">2. 远离契约红线</p><p class="nb-step-text"><strong>免受再融资挤兑</strong> · 高息周期不受压制</p></div>
+  <span class="nb-arrow" aria-hidden="true"></span>
+  <div class="nb-step is-solid-core"><p class="nb-step-title">3. 逆周期增厚每股</p><p class="nb-step-text"><strong>从容投资与回购</strong> · 流通股不升反降</p></div>
+</div>
 </div>
 <figcaption>点击切换危机传导与净现金对照。循环信贷往往在企业最缺钱时因触发契约红线而失效，把账单最终转嫁给普通股。</figcaption>
 </figure>
@@ -294,33 +271,34 @@ This is reference material for the learner's current request. Use the supplied e
 <div class="e05-kpi"><span>期末现金 / 债务</span><strong data-e05-k="end">+177 / 450 M</strong></div>
 <div class="e05-kpi"><span>流动性判定</span><strong class="e05-t-bad" data-e05-k="status">击穿零线 · 被迫稀释或违约</strong></div>
 </div>
-<div class="e05-chart-wrap business-exchange">
-<svg class="e05-svg" viewBox="0 0 600 196" role="img" aria-label="12 季度企业可动用现金余额轨迹对比（单位：M 美元；期初现金 180，总债务 800，三年累计息前自由现金流同为 +465，到期本金同为 400）：情景一梯度分散到期（每三季左右到期 100，前期平价续借、后期现金清偿），全程现金最低 +179（Y1 Q2），期末现金 +354、债务降至 600，完全安全；情景二第 2 年集中债墙（Y2 Q2 单季到期 400、仅续借 100 须净还本 300），尽管逐季经营现金流与情景一相同，Y2 Q2 现金仍跌破零线至 −83、Y2 Q3 为 −44，但若契约未违约可由 120 M 循环信贷过桥脱险（最低可用 +37）；情景三高息再融资叠加回款延迟（105 M 回款由 Y1 Q4–Y2 Q2 推迟至 Y3 Q1–Q3，400 M 浮息债务利率由 4% 跳至 8%，Y2 Q2 仅续借 50），现金暴跌至 −254 且连续四个季度为负，即使叠加 120 M 循环信贷仍短缺 134 并面临契约冻结，在第 3 年盈利到来前即被迫折价增发或重组。">
-<rect class="e05-danger-bg" x="40" y="102.9" width="540" height="65.1"/>
-<line class="e05-grid" x1="40" y1="37.7" x2="580" y2="37.7"/>
-<line class="e05-grid" x1="40" y1="70.3" x2="580" y2="70.3"/>
-<line class="e05-zero" x1="40" y1="102.9" x2="580" y2="102.9"/>
-<line class="e05-grid" x1="40" y1="135.4" x2="580" y2="135.4"/>
-<line class="e05-rev-line" data-e05-rev-line="" x1="40" y1="128.9" x2="580" y2="128.9" style="display:none"/>
-<text class="e05-rev-lbl" data-e05-rev-label="" x="576" y="124.5" text-anchor="end" style="display:none">120 M 循环信贷底线</text>
-<g data-e05-mats=""><rect x="301" y="136" width="14" height="32" rx="2" class="e05-mbar e05-mbar-wall"/><text x="297" y="162" text-anchor="end" class="e05-mlbl">400 债墙</text></g>
-<polyline class="e05-path e05-p-ladder e05-line-dim" data-e05-line="ladder" points="44.0,63.8 88.0,63.3 132.0,64.0 176.0,62.5 220.0,59.9 264.0,57.3 308.0,55.7 352.0,47.7 396.0,59.2 440.0,46.6 484.0,32.9 528.0,41.0 572.0,26.0"/>
-<polyline class="e05-path e05-p-wall e05-line-dim" data-e05-line="wall" points="44.0,63.8 88.0,63.3 132.0,64.0 176.0,62.5 220.0,59.9 264.0,57.3 308.0,120.9 352.0,112.4 396.0,101.8 440.0,89.0 484.0,75.1 528.0,61.2 572.0,46.2"/>
-<polyline class="e05-path e05-p-shock e05-line-active" data-e05-line="shock" points="44.0,63.8 88.0,63.3 132.0,64.0 176.0,63.3 220.0,69.2 264.0,75.1 308.0,158.0 352.0,150.2 396.0,140.2 440.0,120.4 484.0,99.6 528.0,78.8 572.0,64.4"/>
-<circle class="e05-dot e05-dot-shock" data-e05-dot="" cx="308.0" cy="158.0" r="4.5"/>
-<text class="e05-dotlbl e05-dotlbl-shock" data-e05-dot-label="" x="320" y="162" text-anchor="start">低谷 −254 M</text>
-<text class="e05-axis-lbl" x="36" y="40.7" text-anchor="end">+300</text>
-<text class="e05-axis-lbl" x="36" y="73.3" text-anchor="end">+150</text>
-<text class="e05-zero-lbl" x="36" y="105.9" text-anchor="end">0</text>
-<text class="e05-axis-lbl" x="36" y="138.4" text-anchor="end">−150</text>
-<text class="e05-axis-lbl" x="44" y="184" text-anchor="middle">期初</text>
-<text class="e05-axis-lbl" x="132" y="184" text-anchor="middle">Y1Q2</text>
-<text class="e05-axis-lbl" x="220" y="184" text-anchor="middle">Y1Q4</text>
-<text class="e05-axis-lbl" x="308" y="184" text-anchor="middle">Y2Q2</text>
-<text class="e05-axis-lbl" x="396" y="184" text-anchor="middle">Y2Q4</text>
-<text class="e05-axis-lbl" x="484" y="184" text-anchor="middle">Y3Q2</text>
-<text class="e05-axis-lbl" x="572" y="184" text-anchor="middle">Y3Q4</text>
-</svg>
+<div class="e05-chart-wrap">
+<div class="e05-chart-status">
+  <span class="e05-dot-chip e05-dotlbl-shock" data-e05-dot-label>低谷 −254 M</span>
+  <span class="e05-mat-chip" data-e05-mat-label>到期墙：Y2 Q2 单季 400 M</span>
+  <span class="e05-rev-chip" data-e05-rev-label style="display:none">120 M 循环信贷底线</span>
+</div>
+<div class="e05-plot-shell">
+  <div class="e05-y-ticks" aria-hidden="true">
+    <span style="--y:13.91%">+300</span>
+    <span style="--y:34.81%">+150</span>
+    <span class="is-zero" style="--y:55.71%">0</span>
+    <span style="--y:76.54%">−150</span>
+  </div>
+  <svg class="e05-svg" viewBox="40 16 540 156" role="img" aria-label="12 季度企业可动用现金余额轨迹对比（单位：M 美元；期初现金 180，总债务 800，三年累计息前自由现金流同为 +465，到期本金同为 400）：情景一梯度分散到期全程现金最低 +179（Y1 Q2）；情景二第 2 年集中债墙 Y2 Q2 现金跌破零线至 −83；情景三高息再融资叠加回款延迟现金暴跌至 −254 并连续四季为负。">
+  <rect class="e05-danger-bg" x="40" y="102.9" width="540" height="65.1"/>
+  <line class="e05-grid" x1="40" y1="37.7" x2="580" y2="37.7"/>
+  <line class="e05-grid" x1="40" y1="70.3" x2="580" y2="70.3"/>
+  <line class="e05-zero" x1="40" y1="102.9" x2="580" y2="102.9"/>
+  <line class="e05-grid" x1="40" y1="135.4" x2="580" y2="135.4"/>
+  <line class="e05-rev-line" data-e05-rev-line="" x1="40" y1="128.9" x2="580" y2="128.9" style="display:none"/>
+  <g data-e05-mats=""><rect x="301" y="136" width="14" height="32" rx="2" class="e05-mbar e05-mbar-wall"/></g>
+  <polyline class="e05-path e05-p-ladder e05-line-dim" data-e05-line="ladder" points="44.0,63.8 88.0,63.3 132.0,64.0 176.0,62.5 220.0,59.9 264.0,57.3 308.0,55.7 352.0,47.7 396.0,59.2 440.0,46.6 484.0,32.9 528.0,41.0 572.0,26.0"/>
+  <polyline class="e05-path e05-p-wall e05-line-dim" data-e05-line="wall" points="44.0,63.8 88.0,63.3 132.0,64.0 176.0,62.5 220.0,59.9 264.0,57.3 308.0,120.9 352.0,112.4 396.0,101.8 440.0,89.0 484.0,75.1 528.0,61.2 572.0,46.2"/>
+  <polyline class="e05-path e05-p-shock e05-line-active" data-e05-line="shock" points="44.0,63.8 88.0,63.3 132.0,64.0 176.0,63.3 220.0,69.2 264.0,75.1 308.0,158.0 352.0,150.2 396.0,140.2 440.0,120.4 484.0,99.6 528.0,78.8 572.0,64.4"/>
+  <circle class="e05-dot e05-dot-shock" data-e05-dot="" cx="308.0" cy="158.0" r="5"/>
+  </svg>
+</div>
+<div class="e05-x-wrap"><div class="nb-x-ticks" aria-hidden="true"><span class="is-start" style="--x:0.74%">期初</span><span style="--x:33.33%">Y1Q4</span><span class="is-warn" style="--x:49.63%">Y2Q2</span><span style="--x:65.93%">Y2Q4</span><span class="is-end" style="--x:98.52%">Y3Q4</span></div></div>
 <div class="e05-legend" aria-hidden="true"><span style="--lc:#23695a">① 梯度分散</span><span style="--lc:#a8743f">② 集中债墙</span><span style="--lc:#b44c33">③ 高息＋回款延迟</span></div>
 </div>
 <p class="e05-qstrip" data-e05-qstrip>撞墙季 Y2 Q2 拆解：期初 128 ＋ 息前 FCF −20 − 利息 12（浮息跳升至 8%）− 净还本 350（到期 400 / 仅续借 50）＝ 期末现金 −254 M。</p>
@@ -371,15 +349,15 @@ This is reference material for the learner's current request. Use the supplied e
 
 <span data-text-versions id="nb-e05-text-msft">先看左卡的 **MSFT**。FY2026 公司砸下上千亿美元 AI 资本开支，普通股却毫无压力，靠的是三层缓冲同时发力：账面净现金叠加上千亿美元经营现金流，令利息与股息收入甚至反超全部利息支出；近四分之三债务面值锁定在 FY2031 之后，几乎没有近端债墙；即便并入 885.2 亿美元账内租赁，含租杠杆仍仅 **0.27 倍**，使公司在重投入年份照常分红回购、流通股不升反降<span data-text-detail>（MSFT FY2026 Form 10-K 与 EX-99.1 核对，单位 M 美元：经营现金流 182,935、固定资产资本开支 115,948、营业利润 155,237、EBITDA 193,771、利息支出 3,051［EBIT 利息保障 50.9 倍］、利息及股息收入 3,301；46,136 债务面值中 FY2027 到期 9,250、FY2028 至 FY2031 合计仅 2,501、FY2031 之后到期 34,385［占 74.5%］；全年派息 26,445、回购 22,271，期末流通普通股由 7,434 M 股微降至 7,427 M 股）</span>。[^msft-10k]<sup>，</sup>[^msft-ex]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-<span data-text-versions id="nb-e05-text-dilution">再看右卡的 **BA**。2024 年交付受阻叠加停工，单是存货积压就消耗 123.5 亿美元现金，自由现金流大亏 **−143.1 亿美元**，评级紧贴投资级底线。为了守住投资级融资窗口，BA 于 2024 年 10 月股价低谷被迫增发普通股与强制可转优先股，募资 **238.6 亿美元**；老股东份额一年被永久摊薄 **22.9%**，次年换股并购又继续推高股本<span data-text-detail>（BA FY2025 Form 10-K 核对：2024 年营业亏损 −107.1 亿美元、经营现金流 −120.8 亿美元、资本开支 22.3 亿美元，年末总债务 538.6 亿美元、利息及债务费用 27.3 亿美元。据 Shareholders’ Equity 附注：2024 年 10 月 30 日从库存股增发 129,375,000 股普通股，扣承销及发行费后附注净额 18,181 M 美元、现金流量表口径 18,200 M 美元；10 月 31 日发行 115,000,000 份存托股份代表 5,750,000 股 6.00% A 系列强制可转优先股，每股清算优先权 1,000 美元、合计 5,750 M 美元，附注净额 5,651 M 美元、现金流量表口径 5,657 M 美元，每年须付 3.45 亿美元优先股息，并将于 2027 年 10 月 15 日按届时均价自动以每股 5.8280 股［均价高于 171.59 美元］至 6.9940 股［均价低于 142.98 美元］转为 3,351 万至 4,022 万股普通股；期末流通普通股由 2023 年末 6.095 亿股激增至 2024 年末 7.492 亿股，2025 年 12 月 8 日再发 22,977,008 股换股收购 Spirit AeroSystems，期末升至 7.847 亿股）</span>。[^ba-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e05-text-dilution">再看右卡的 **BA**。2024 年交付受阻叠加停工，单是存货积压就消耗 123.5 亿美元现金，自由现金流大亏 **−143.1 亿美元**，评级紧贴投资级底线。为了守住投资级融资窗口，BA 于 2024 年 10 月股价低谷被迫增发普通股与强制可转优先股，募资 **238.6 亿美元**；期末流通股本一年激增 **22.9%**，老股东持股比例被永久摊薄 **18.6%**，次年换股并购又继续推高股本<span data-text-detail>（BA FY2025 Form 10-K 核对：2024 年营业亏损 −107.1 亿美元、经营现金流 −120.8 亿美元、资本开支 22.3 亿美元，年末总债务 538.6 亿美元、利息及债务费用 27.3 亿美元。据 Shareholders’ Equity 附注：2024 年 10 月 30 日从库存股增发 129,375,000 股普通股，扣承销及发行费后附注净额 18,181 M 美元、现金流量表口径 18,200 M 美元；10 月 31 日发行 115,000,000 份存托股份代表 5,750,000 股 6.00% A 系列强制可转优先股，每股清算优先权 1,000 美元、合计 5,750 M 美元，附注净额 5,651 M 美元、现金流量表口径 5,657 M 美元，每年须付 3.45 亿美元优先股息，并将于 2027 年 10 月 15 日按届时均价自动以每股 5.8280 股［均价高于 171.59 美元］至 6.9940 股［均价低于 142.98 美元］转为 3,351 万至 4,022 万股普通股；期末流通普通股由 2023 年末 6.095 亿股激增至 2024 年末 7.492 亿股，2025 年 12 月 8 日再发 22,977,008 股换股收购 Spirit AeroSystems，期末升至 7.847 亿股）</span>。[^ba-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-这轮巨额融资帮 BA 跨过了 2024 年末的流动性悬崖，债务存量本身依然压在账上。2025 年主业自由现金流仍未转正，2026 年迎面又是一道 **83.5 亿美元**债墙（其中逾七成是 2.20%–2.50% 的低息旧债），每年逾 31 亿美元的利息与优先股息依旧沉重；老股东保住了公司存续，代价是把未来复苏后超过五分之一的每股收益永久分给了增发资金。[^ba-10k]
+这轮巨额融资帮 BA 跨过了 2024 年末的流动性悬崖，债务存量本身依然压在账上。2025 年主业自由现金流仍未转正，2026 年迎面又是一道 **83.5 亿美元**债墙（其中逾七成是 2.20%–2.50% 的低息旧债），每年逾 31 亿美元的利息与优先股息依旧沉重；老股东保住了公司存续，代价是把未来复苏后近五分之一的每股收益永久分给了 2024 年普通股增发资金。[^ba-10k]
 
 把上述偿债标尺与现金低谷合在一起，就可以借经济学家 Hyman Minsky 的三分法给**成熟期或背负刚性有息负债的非金融企业**定档，作为后续卷五估值桥接的共同语言：**对冲型（Hedge）**指内生现金流足以同时覆盖利息与当期到期本金（如净现金充裕的 MSFT）；**投机型（Speculative）**指现金流够付利息，但到期本金需要借新还旧（多数正常发债企业）；**庞氏型（Ponzi）**指连当期刚性本息与不可撤销租约都必须依赖持续新增外部融资或变卖资产才能填平（如流动性收紧前的 WE，或陷入现金低谷时的 BA）——而以股权净现金跑道覆盖可裁量研发扩产、无近期刚性债墙的成长期企业，不应被机械归入庞氏型。同样地，BA 呈现的是低谷期被迫折价增发，若成长企业在景气高估值窗口主动股权融资或发行低息可转债提前备足安全垫，只要资金投向高于资本成本的项目，反而可能增厚每股价值（详见[《股东回报：分红、回购与增发》](/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-price)）。这套三分法会在卷五[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)接进普通股稀释与融资窗口测算。
 
 读 BA 的 FY2025 利润表时，还要警惕一个误导偿债判断的细节：账面营业利润看似转正至 **+4,281 M 美元**，仿佛足以覆盖当年利息；翻开现金流量表才会发现，其中包含 **9,672 M 美元**一次性资产处置收益，剔除后主业盈利与自由现金流均仍为负值。[^ba-10k] 怎样把一次性项目、非 GAAP 调整与经常性盈利拆干净，正是下一篇[《盈利质量与可比口径》](/zh/notebook/earnings-quality-comparability/)要解决的问题。
 
-<script src="/notebook/debt-troughs/ui.js?v=20261127b" defer></script>
+<script src="/notebook/debt-troughs/ui.js?v=20261203p3" defer></script>
 
 [^msft-10k]: Microsoft Corporation，[FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm)（2026-07-29 提交，截至 2026-06-30），Consolidated Balance Sheets、Other Income (Expense), Net、Note 10 Debt 与 Note 13 Leases（含 66,594 M 美元融资租赁、21,925 M 美元经营租赁及 3,291 亿美元未起租数据中心等租赁承诺）。
 [^msft-ex]: Microsoft Corporation，[FY2026 Q4 及全财年业绩公告（EX-99.1）](https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm)，2026-07-29，经营现金流 182,935、固定资产资本开支 −115,948、分红 −26,445 与回购 −22,271 M 美元。
