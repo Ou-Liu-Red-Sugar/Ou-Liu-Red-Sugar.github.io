@@ -743,11 +743,12 @@
 /* Linear Chapter Row bidirectional node jump button */
 .notebook-app .nb-row.has-node-jump {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, auto);
   align-items: center;
 }
 
 .notebook-app .nb-node-jump {
+  justify-self: end;
   margin-inline-end: 0.85rem;
   padding: 0.18rem 0.5rem;
   border: 1px solid var(--rule);
@@ -791,13 +792,13 @@
 
   .notebook-app .nb-node-jump {
     justify-self: start;
-    margin: 0 0 0.6rem 2.75rem;
+    margin: 0 0 0.6rem 4.5rem;
   }
 }
 
 @media (max-width: 600px) {
   .notebook-app .nb-node-jump {
-    margin-inline-start: 0.75rem;
+    margin-inline-start: 4rem;
   }
 }
 

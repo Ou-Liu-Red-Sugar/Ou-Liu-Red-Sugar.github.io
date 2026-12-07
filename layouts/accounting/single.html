@@ -1,0 +1,128 @@
+{{ define "main" }}
+{{ $page := . }}
+{{ $plan := site.Data.accounting_plan }}
+{{ $currentId := .Params.ac_id | default "" }}
+{{ $flat := slice }}
+{{ $currentVol := false }}
+{{ $currentEntry := false }}
+{{ range $plan.volumes }}
+  {{ $vol := . }}
+  {{ range .entries }}
+    {{ $flat = $flat | append . }}
+    {{ if eq .id $currentId }}
+      {{ $currentVol = $vol }}
+      {{ $currentEntry = . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $prev := false }}
+{{ $next := false }}
+{{ range $i, $item := $flat }}
+  {{ if eq $item.id $currentId }}
+    {{ if gt $i 0 }}{{ $prev = index $flat (sub $i 1) }}{{ end }}
+    {{ if lt (add $i 1) (len $flat) }}{{ $next = index $flat (add $i 1) }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $discussions := .Site.Params.discussions }}
+{{ $discussionsReady := and $discussions.enabled $discussions.repo $discussions.repoId $discussions.categoryId }}
+{{ $profile := false }}
+{{ if and .Params.difficulty .Params.depth }}
+  {{ $profile = dict "difficulty" .Params.difficulty "depth" .Params.depth "note" (printf "学习难度：%s；展开程度：%s" .Params.difficulty .Params.depth) }}
+{{ end }}
+{{ $entryMeta := dict "id" (printf "zh-%s" ($currentId | lower)) "node_id" $currentId "title" .Title "url" .RelPermalink "revised" (.Params.revised | default "") }}
+
+<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/flow-figures.css" }}">
+<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/reading-route.css" }}">
+<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/accounting/accounting-widgets.css" }}">
+
+<div class="reader-layout">
+  <aside class="reader-nav" aria-label="会计学原理目录">
+    <a class="back-link" href="/zh/accounting/"><span aria-hidden="true">←</span> 基础会计学原理</a>
+    <details class="subject-tree">
+      <summary><span>知识目录</span><span class="tree-toggle" aria-hidden="true"></span></summary>
+      {{ range $plan.volumes }}
+      <details class="subject-branch"{{ if and $currentVol (eq .id $currentVol.id) }} open{{ end }}>
+        <summary><span>{{ .title }}</span><small>{{ len .entries }}</small></summary>
+        {{ range .entries }}
+          {{ if eq .status "available" }}
+          <a href="{{ .url }}" {{ if eq .id $currentId }}aria-current="page"{{ end }}>{{ .id }} · {{ .title }}</a>
+          {{ else }}
+          <span class="ac-tree-planned">{{ .id }} · {{ .title }}</span>
+          {{ end }}
+        {{ end }}
+      </details>
+      {{ end }}
+    </details>
+  </aside>
+
+  <article class="entry-article" data-entry-id="zh-{{ $currentId | lower }}"{{ with $currentEntry }} data-route-id="{{ .id }}" data-route-number="{{ .number }}" data-route-title="{{ .title }}"{{ end }}>
+    <header class="entry-header">
+      <p class="eyebrow entry-kicker">
+        <span>{{ with $currentVol }}{{ .title }}{{ else }}基础会计学原理{{ end }}</span>
+        {{ with $currentEntry }}<a class="entry-route-pos" href="/zh/accounting/" title="打开四卷目录">阅读路线 · 第 {{ .number }} 篇</a>{{ end }}
+        {{ with $currentId }}<span class="entry-node-chip">{{ . }}</span>{{ end }}
+      </p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="entry-deck">{{ . }}</p>{{ end }}
+      <div class="entry-bar">
+        <div class="entry-meta">
+          {{ partial "notebook/reading-profile.html" $profile }}
+          {{ with .Params.study_time }}<span class="read-time">{{ . }}</span>{{ end }}
+          {{ with .Params.revised }}<span>编辑 {{ . }}</span>{{ end }}
+        </div>
+        <nav class="entry-actions" aria-label="阅读工具">
+          {{ if $discussionsReady }}<button type="button" data-discuss-entry aria-haspopup="dialog" aria-controls="discussion-dialog">评论</button>{{ end }}
+          <button type="button" class="entry-detail-switch" data-detail-all aria-pressed="false" hidden title="展开或收起全篇的详细补充，会记住你的选择">全篇详细版</button>
+          <details class="entry-more">
+            <summary>更多</summary>
+            <div class="entry-more-menu">
+              <a href="/zh/accounting/">全书四卷目录</a>
+              <button type="button" data-print>打印</button>
+            </div>
+          </details>
+        </nav>
+      </div>
+      {{ with .Params.period }}<p class="period">资料期间：{{ . }}</p>{{ end }}
+    </header>
+
+    <details class="entry-mobile-toc">
+      <summary>本页目录</summary>
+      <div>{{ replace .TableOfContents `id="TableOfContents"` `id="MobileTableOfContents"` | safeHTML }}</div>
+    </details>
+
+    <div class="prose entry-body">
+      {{ .Content }}
+    </div>
+
+    <nav class="sequence-navigation" aria-label="按计划顺序继续阅读" data-route-current="{{ $currentId }}">
+      <a class="sequence-overview" href="/zh/accounting/">{{ $plan.title }} · 第 {{ with $currentEntry }}{{ .number }}{{ else }}1{{ end }} 篇</a>
+      <div class="sequence-neighbours">
+        {{ with $prev }}
+        <div class="sequence-neighbour" data-route-previous="{{ .id }}">
+          <span>上一篇{{ if ne .status "available" }} · 规划中{{ end }}</span>
+          {{ if .url }}<a href="{{ .url }}" rel="prev">← {{ .title }}</a>{{ else }}<strong>{{ .title }}</strong>{{ end }}
+          <p>{{ .summary }}</p>
+        </div>
+        {{ end }}
+        {{ with $next }}
+        <div class="sequence-neighbour sequence-next" data-route-next="{{ .id }}" data-status="{{ .status }}">
+          <span>下一篇{{ if ne .status "available" }} · 规划中{{ end }}</span>
+          {{ if .url }}<a href="{{ .url }}" rel="next">{{ .title }} →</a>{{ else }}<strong>{{ .title }}</strong>{{ end }}
+          <p>{{ .summary }}</p>
+        </div>
+        {{ end }}
+      </div>
+    </nav>
+
+    {{ partial "notebook/discussions.html" (dict "page" $page "entry" $entryMeta) }}
+  </article>
+
+  <aside class="entry-toc" aria-label="本页目录">
+    <p class="eyebrow">本页目录</p>
+    {{ .TableOfContents }}
+    <p class="toc-tip">点击句末「详细版」可在原处展开准则条文与补充口径。</p>
+  </aside>
+</div>
+
+<script src="{{ partial "notebook/asset.html" "/accounting/accounting-widgets.js" }}" defer></script>
+{{ end }}

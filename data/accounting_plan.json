@@ -1,0 +1,186 @@
+{
+  "title": "基础会计学原理",
+  "subtitle": "从原始单据、复式记账到三地准则、税会差异与独立审计",
+  "description": "因为未来将出任一家香港企业的董事、需要看懂并核验公司账务，我借此系统学习并整理这套基础会计学笔记。全书围绕复式记账、财务报表编制、香港（HKFRS／SME-FRS）与中国大陆（PRC CAS）、美国（US GAAP）三地准则对照，以及税会差异、管理会计与审计机制展开，配合真实上市公司年报做练习。",
+  "volumes": [
+    {
+      "id": "vol-1",
+      "number": "01",
+      "title": "卷一 · 会计边界、复式记账与账簿循环",
+      "goal": "从会计边界、基础假设与借贷守恒出发，走通原始凭证、分录、明细账、总账、试算平衡与期末调整结账的完整账簿生产链。",
+      "entries": [
+        {
+          "id": "AC-01",
+          "number": 1,
+          "slug": "accounting-boundaries-three-jurisdictions",
+          "title": "会计的边界、账簿流转与三地体制总图",
+          "summary": "理清业务台账与底层总账如何分流生成管理账、法定财报与税务表并通往外部公开年报，建立五大基础会计假设的生效边界，并对标香港、中国大陆与美国三套账簿体制。",
+          "difficulty": "入门",
+          "depth": "详解",
+          "study_time": "阅读与练习 · 约 20–30 分钟",
+          "status": "available",
+          "url": "/zh/accounting/accounting-boundaries-three-jurisdictions/"
+        },
+        {
+          "id": "AC-02",
+          "number": 2,
+          "slug": "double-entry-debits-credits-coa",
+          "title": "复式记账的守恒结构：借贷方向、科目表与会计分录",
+          "summary": "用扩展会计恒等式的守恒拆分讲清借贷方向与拓印翻页 T-字账本，对比大陆统一 4 位科目表与港美自建科目表，完成起步八笔分录操练。",
+          "status": "planned",
+          "url": ""
+        },
+        {
+          "id": "AC-03",
+          "number": 3,
+          "slug": "source-documents-ledgers-trial-balance",
+          "title": "原始凭证到试算平衡：记账循环与账簿链条",
+          "summary": "走通凭证、日记账、明细账、总账到试算平衡表的完整过账链，对照三地证据链差异，并拆解试算平衡表配平却藏错的五大隐形盲区。",
+          "status": "planned",
+          "url": ""
+        },
+        {
+          "id": "AC-04",
+          "number": 4,
+          "slug": "adjusting-entries-closing-to-statements",
+          "title": "期末调整、关账结转与三张报表的生成",
+          "summary": "拆解五类期末调整分录、虚账户结转清零与账期锁定，走通从试算表生成利润表、资产负债表与现金流量表的最后一步，并衔接 2027 年生效的 HKFRS 18 新利润表列报规则。",
+          "status": "planned",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "vol-2",
+      "number": "02",
+      "title": "卷二 · 核心交易的会计确认、计量与三地准则差异",
+      "goal": "沿货币资金、收入应收、存货成本、长期资产租赁与负债权益五大循环，掌握确认时点、分录机制与三地核心准则分歧。",
+      "entries": [
+        {
+          "id": "AC-05",
+          "number": 5,
+          "slug": "cash-bank-reconciliation-fx",
+          "title": "货币资金、银行余额调节与外币折算",
+          "summary": "编制并复核银行余额调节表、区分可用现金与受限资金，厘清外币交易汇兑损益与境外子公司报表折算 OCI 的不同去向。",
+          "status": "planned",
+          "url": ""
+        },
+        {
+          "id": "AC-06",
+          "number": 6,
+          "slug": "revenue-recognition-receivables-ecl",
+          "title": "收入确认、应收账款与预期信用减值",
+          "summary": "对照五步法控制权模型与香港 SME-FRS 简化口径，拆解合同负债、总额法与净额法及应收账款 ECL／CECL 减值与坏账核销分录。",
+          "status": "planned",
+          "url": ""
+        },
+        {
+          "id": "AC-07",
+          "number": 7,
+          "slug": "inventory-costing-period-expenses",
+          "title": "存货计价、成本归集与期间费用边界",
+          "summary": "理顺商贸、制造与服务业的成本结转边界，对比 US GAAP 允许 LIFO 且禁止跌价转回与 HKFRS／PRC CAS 禁止 LIFO 但允许转回的核心差异。",
+          "status": "planned",
+          "url": ""
+        },
+        {
+          "id": "AC-08",
+          "number": 8,
+          "slug": "ppe-intangibles-rd-leases",
+          "title": "固定资产、无形资产、研发支出与租赁",
+          "summary": "集中拆解 HKFRS、SME-FRS、PRC CAS 与 US GAAP 在研发资本化、重估模型、长期资产减值转回与租赁上表上的四大分歧。",
+          "status": "planned",
+          "url": ""
+        },
+        {
+          "id": "AC-09",
+          "number": 9,
+          "slug": "liabilities-payroll-provisions-equity",
+          "title": "应付预提、薪酬负债、或有事项与所有者权益",
+          "summary": "掌握三单匹配、跨期预提、三地薪酬法定扣缴、预计负债确认门槛差异，以及香港无面值股份制度下的股本与权益变动分录。",
+          "status": "planned",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "vol-3",
+      "number": "03",
+      "title": "卷三 · 现金流编制、准则体系、税会差异与合并抵销",
+      "goal": "打通现金流量表手工编制、香港三档报告准则与会计变更、三地税会差异与递延税项，以及股权投资和集团合并抵销分录。",
+      "entries": [
+        {
+          "id": "AC-10",
+          "number": 10,
+          "slug": "cash-flow-statement-compilation",
+          "title": "现金流量表的编制原理：直接法、间接法与三地列报",
+          "summary": "从资产负债表变动与利润表出发手工编制直接法与间接法现金流量表，拆解营运资本调节、非现金项目剥离，以及 HKFRS 18／HKAS 7、PRC CAS 与 US GAAP 对利息股息分类的差异。",
+          "status": "planned",
+          "url": ""
+        },
+        {
+          "id": "AC-11",
+          "number": 11,
+          "slug": "hk-reporting-tiers-policy-changes-distributable-profits",
+          "title": "香港三档报告准则、会计变更与可分配利润计量",
+          "summary": "比较完整 HKFRS、HKFRS for PE 与 SME-FRS 的计量和披露差异，拆解会计政策变更、估计变更与前期差错更正的分录规则，并厘清 Cap. 622 s. 297 已变现利润与未变现重估收益的分界。",
+          "status": "planned",
+          "url": ""
+        },
+        {
+          "id": "AC-12",
+          "number": 12,
+          "slug": "book-tax-differences-hk-prc-us",
+          "title": "税会差异：香港利得税、大陆流转与所得税、美国税基对照",
+          "summary": "区分永久性差异与暂时性差异（递延所得税资产 DTA 与负债 DTL），走通香港利得税计算表、两级制税率与 FSIE 规则，横向对照大陆增值税／企业所得税与美国销售税／联邦税基。",
+          "status": "planned",
+          "url": ""
+        },
+        {
+          "id": "AC-13",
+          "number": 13,
+          "slug": "equity-investments-related-parties-consolidation",
+          "title": "股权投资、关联方往来与集团合并抵销分录",
+          "summary": "区分金融资产公允价值计量、长期股权投资权益法与控制权合并边界，拆解股东及关联方往来账户核算与香港 Cap. 622 s. 383 披露口径，并手算母子公司内部交易合并抵销分录。",
+          "status": "planned",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "vol-4",
+      "number": "04",
+      "title": "卷四 · 管理会计基础、内部控制与独立审计原理",
+      "goal": "补齐管理会计的成本与预算框架，厘清会计信息系统与内部控制的数据防线，最后贯通外部独立审计的程序与审计意见结构。",
+      "entries": [
+        {
+          "id": "AC-14",
+          "number": 14,
+          "slug": "cost-behavior-cvp-management-accounting",
+          "title": "成本性态、本量利分析与管理账核算框架",
+          "summary": "补齐财务会计之外的管理会计核心原理：拆解变动成本与固定成本、完全成本法与变动成本法对利润的影响、本量利（CVP）盈亏平衡、预算差异分解与滚动现金流预测口径。",
+          "status": "planned",
+          "url": ""
+        },
+        {
+          "id": "AC-15",
+          "number": 15,
+          "slug": "accounting-controls-ais-error-detection",
+          "title": "会计信息系统、内部控制原理与错弊识别",
+          "summary": "从会计信息系统的数据完整性出发，拆解 COSO 内控五要素、不相容岗位分离、三单匹配、账期锁定与审计日志机制，并用跨科目勾稽识别异常挂账、串户与错报信号。",
+          "status": "planned",
+          "url": ""
+        },
+        {
+          "id": "AC-16",
+          "number": 16,
+          "slug": "auditing-principles-procedures-opinions",
+          "title": "独立审计原理、审计程序与审计意见判读",
+          "summary": "拆解外部独立审计的鉴证逻辑与核心程序（函证、监盘、截止测试、抽凭与审计调整分录回写），系统对照 HKSA 570/700/705/706、CSA 与 PCAOB 下的四类审计意见与两类附加说明段。",
+          "status": "planned",
+          "url": ""
+        }
+      ]
+    }
+  ]
+}

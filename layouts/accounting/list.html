@@ -1,0 +1,87 @@
+{{ define "main" }}
+{{ $plan := site.Data.accounting_plan }}
+{{ $available := 0 }}
+{{ $total := 0 }}
+{{ $first := false }}
+{{ $next := false }}
+{{ range $plan.volumes }}
+  {{ range .entries }}
+    {{ $total = add $total 1 }}
+    {{ if eq .status "available" }}
+      {{ $available = add $available 1 }}
+      {{ if not $first }}{{ $first = . }}{{ end }}
+    {{ else if not $next }}
+      {{ $next = . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/learning-map.css" }}">
+<div class="catalogue-shell notebook-catalogue learning-map nb-home" data-notebook-index>
+  <header class="nb-hero">
+    <div class="nb-hero-copy">
+      <p class="nb-eyebrow">ACCOUNTING PRINCIPLES · {{ $available }} / {{ $total }}</p>
+      <h1>{{ $plan.title }}</h1>
+      <p class="nb-hero-lead">{{ $plan.description }}</p>
+      <div class="nb-hero-actions">
+        {{ with $first }}<a class="nb-btn nb-btn-primary" href="{{ .url }}">从第 1 篇开始 <span aria-hidden="true">→</span></a>{{ end }}
+        <a class="nb-btn" href="#vol-1">按卷次浏览</a>
+        <a class="nb-btn" href="/zh/notebook/three-financial-statements/">衔接投资学 NB-E01 ↗</a>
+      </div>
+    </div>
+    <dl class="nb-hero-stats" aria-label="笔记进度">
+      <div><dt>已完成</dt><dd>{{ $available }}<small> 篇</small></dd></div>
+      <div><dt>总规划</dt><dd>{{ $total }}<small> 篇</small></dd></div>
+      {{ with $next }}<div class="nb-hero-next"><dt>下一篇规划</dt><dd>{{ printf "%02d" (int .number) }} · {{ .title }}</dd></div>{{ end }}
+    </dl>
+  </header>
+
+  <div class="nb-tab-body">
+    <p class="nb-volume-group-label">全书四卷 · 从原始单据与复式记账，到三地准则、税会差异与独立审计</p>
+    <div class="nb-volumes">
+      {{ range $plan.volumes }}
+      {{ $volReady := 0 }}
+      {{ range .entries }}{{ if eq .status "available" }}{{ $volReady = add $volReady 1 }}{{ end }}{{ end }}
+      {{ $volTotal := len .entries }}
+      {{ $pct := 0 }}{{ if gt $volTotal 0 }}{{ $pct = div (mul $volReady 100) $volTotal }}{{ end }}
+      {{ $state := "todo" }}{{ if and (gt $volTotal 0) (eq $volReady $volTotal) }}{{ $state = "done" }}{{ else if gt $volReady 0 }}{{ $state = "active" }}{{ end }}
+      <details id="{{ .id }}" class="nb-volume" data-vol-group="main" data-vol-ready="{{ $volReady }}" data-state="{{ $state }}" open>
+        <summary>
+          <span class="nb-vol-num">{{ .number }}</span>
+          <span class="nb-vol-head">
+            <span class="nb-vol-title">{{ .title }}</span>
+            <span class="nb-vol-goal">{{ .goal }}</span>
+          </span>
+          <span class="nb-vol-stat">
+            <span class="nb-vol-meter" aria-hidden="true"><i style="width:{{ $pct }}%"></i></span>
+            <span>{{ $volReady }} / {{ $volTotal }} 篇</span>
+          </span>
+        </summary>
+        <ol class="nb-vol-list">
+          {{ range .entries }}
+          {{ if eq .status "available" }}
+          <li class="nb-row" data-article="{{ .id }}">
+            <a href="{{ .url }}">
+              <span class="nb-row-num">{{ printf "%02d" (int .number) }}</span>
+              <span class="nb-row-title">{{ .title }}</span>
+              <span class="nb-row-note">{{ .summary }}</span>
+              <span class="nb-row-meta">{{ if and .difficulty .depth }}<span class="nb-row-badge">{{ .difficulty }}·{{ .depth }}</span>{{ end }}<span class="nb-card-read" hidden>已读</span><span aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          {{ else }}
+          <li class="nb-row is-planned" data-entry-id="{{ .id }}">
+            <div class="nb-row-inner">
+              <span class="nb-row-num">{{ printf "%02d" (int .number) }}</span>
+              <span class="nb-row-title">{{ .title }}</span>
+              <span class="nb-row-note">{{ .summary }}</span>
+              <span class="nb-row-meta">规划中</span>
+            </div>
+          </li>
+          {{ end }}
+          {{ end }}
+        </ol>
+      </details>
+      {{ end }}
+    </div>
+  </div>
+</div>
+{{ end }}

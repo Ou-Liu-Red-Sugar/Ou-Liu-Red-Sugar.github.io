@@ -1,0 +1,1419 @@
+/* Accounting interactive figures & editorial problem sheet.
+   Guided by impeccable (Read mode, typeset, distill, animate, craft-floor),
+   Vercel Web Interface Guidelines, modern-web-guidance (tabs, search-hidden-content,
+   accordion, typography, precise-text-alignment), and Swiss paper-and-ink site tokens. */
+
+@property --ac-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --ac-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* Planned chapter line inside native .subject-branch */
+.subject-branch .ac-tree-planned {
+  display: block;
+  padding: 5px 0 5px 10px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted-2, #7f8a92);
+}
+
+/* Shared semantic palette inherited from site tokens */
+.ac-widget {
+  --ac-ink: var(--ink, #111618);
+  --ac-ink-soft: var(--ink-soft, #2c3539);
+  --ac-text: var(--ff-text, #3c4c44);
+  --ac-muted: var(--muted, #5b666d);
+  --ac-rule: var(--rule, rgba(17, 22, 24, 0.085));
+  --ac-rule-strong: var(--rule-strong, rgba(17, 22, 24, 0.155));
+  --ac-paper: var(--surface, #ffffff);
+  --ac-paper-tint: var(--surface-subtle, #f3f5f7);
+  --ac-debit: var(--accent, #145343);
+  --ac-debit-deep: var(--accent-deep, #0e3d31);
+  --ac-debit-bg: var(--accent-soft, #e7f2ee);
+  --ac-debit-wash: var(--accent-wash, #f2f8f5);
+  --ac-credit: var(--ff-cash-text, #8f6033);
+  --ac-credit-bg: var(--ff-cash-bg, #f6efe6);
+  --ac-credit-ink: #5c3a19;
+  --ac-warn: var(--seal, #b5432a);
+  --ac-warn-bg: var(--seal-soft, #f9eae6);
+  --ac-r-xs: var(--radius-xs, 4px);
+  --ac-r-sm: var(--radius-sm, 7px);
+  --ac-r-md: 12px;
+  --ac-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ac-press: cubic-bezier(0.2, 0, 0, 1);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ac-widget .ff-title {
+  text-wrap: balance;
+}
+
+.ac-widget p {
+  text-wrap: pretty;
+}
+
+.ac-widget button,
+.ac-widget summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ac-widget button:focus-visible,
+.ac-widget summary:focus-visible {
+  outline: 2px solid var(--ac-debit);
+  outline-offset: 2px;
+}
+
+/* ---------- Accessible Tabbed Interfaces with Bencho-style Sliding Ink Underline ---------- */
+.ac-tablist {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--ac-rule-strong);
+  margin-bottom: 12px;
+  scroll-snap-type: inline proximity;
+  --ac-fade-size: 1.75rem;
+  scroll-padding-inline: var(--ac-fade-size);
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to right, black, transparent) 0 0 / var(--ac-fade-start) 100% no-repeat no-clip,
+    linear-gradient(to right, transparent, black) 100% 0 / var(--ac-fade-end) 100% no-repeat no-clip;
+  animation: ac-reveal-fade-start linear both, ac-hide-fade-end linear both;
+  animation-timeline: scroll(self inline);
+  animation-range: 0 var(--ac-fade-size), calc(100% - var(--ac-fade-size)) 100%;
+}
+
+.ac-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes ac-reveal-fade-start {
+  to { --ac-fade-start: var(--ac-fade-size); }
+}
+
+@keyframes ac-hide-fade-end {
+  from { --ac-fade-end: var(--ac-fade-size); }
+}
+
+.ac-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.56rem 0.85rem 0.68rem;
+  font-family: var(--sans, inherit);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ac-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.16s var(--ac-ease);
+}
+
+.ac-tab:hover {
+  color: var(--ac-ink);
+}
+
+.ac-tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.ac-tab[aria-selected="true"] {
+  color: var(--ac-debit);
+}
+
+/* Native fallback underline (remains active without JS and in forced-colors mode) */
+.ac-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2.5px solid var(--ac-debit);
+}
+
+/* When JS sliding ink indicator is active, glide smoothly via compositor transform only */
+.ac-tablist.has-ink .ac-tab[aria-selected="true"]::after {
+  border-block-end-color: transparent;
+}
+
+.ac-tab-ink {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  inline-size: 1px;
+  block-size: 2.5px;
+  background: var(--ac-debit);
+  transform-origin: left center;
+  transform: translateX(var(--ac-ink-x, 0px)) scaleX(var(--ac-ink-w, 0));
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ac-tablist.is-ink-ready .ac-tab-ink {
+    transition: transform 0.24s var(--ac-ease);
+  }
+}
+
+@media (forced-colors: active) {
+  .ac-tablist.has-ink .ac-tab[aria-selected="true"]::after {
+    border-block-end-color: Highlight;
+  }
+  .ac-tab-ink {
+    display: none;
+  }
+}
+
+/* Stack panels in one zero-gap grid cell; NO box styles on [role="tabpanel"] itself */
+.ac-panels {
+  display: grid;
+}
+
+.ac-panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+/* Distilled panel stage: NO outer card wrapping inner cards */
+.ac-panel-inner {
+  padding: 4px 0 2px;
+  background: transparent;
+}
+
+/* ---------- Figure 1: Continuous Upstream-to-Downstream Ledger Flow (with 3-way fork & overlay lenses) ---------- */
+.ac-flow-shell {
+  border: 1px solid var(--ac-rule-strong);
+  border-radius: var(--ac-r-md);
+  background: var(--ac-paper);
+  overflow: hidden;
+}
+
+.ac-flow-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 9px 14px;
+  background: var(--ac-paper-tint);
+  border-bottom: 1px solid var(--ac-rule);
+}
+
+.ac-lens-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ac-lens-btn {
+  appearance: none;
+  border: 1px solid var(--ac-rule-strong);
+  border-radius: 999px;
+  background: var(--ac-paper);
+  color: var(--ac-ink-soft);
+  padding: 0.3rem 0.72rem;
+  font-family: var(--sans, inherit);
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 0.16s var(--ac-ease), border-color 0.16s var(--ac-ease), color 0.16s var(--ac-ease), transform 0.11s var(--ac-press);
+}
+
+.ac-lens-btn:hover {
+  border-color: var(--ac-debit);
+  color: var(--ac-debit);
+}
+
+.ac-lens-btn:active {
+  transform: scale(0.975);
+}
+
+.ac-lens-btn[aria-pressed="true"] {
+  border-color: var(--ac-debit);
+  background: var(--ac-debit);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ac-flow-hint {
+  font-size: 0.73rem;
+  color: var(--ac-muted);
+}
+
+.ac-pipeline {
+  display: grid;
+  gap: 0;
+  padding: 13px 14px;
+}
+
+.ac-pipe-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.ac-pipe-vlink {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  block-size: 20px;
+}
+
+.ac-pipe-vlink.is-from-mid > span {
+  grid-column: 2;
+}
+
+.ac-pipe-vlink > span {
+  position: relative;
+  display: block;
+  inline-size: 1.5px;
+  block-size: 100%;
+  margin-inline: auto;
+  background: var(--ac-rule-strong);
+}
+
+.ac-pipe-vlink > span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top: 5px solid var(--ac-muted);
+  border-bottom: 0;
+}
+
+.ac-pipe-fork-bar {
+  position: relative;
+  block-size: 22px;
+}
+
+/* Vertical stem down from stage 02 + horizontal distributor into all 3 branches */
+.ac-pipe-fork-bar::before {
+  content: "";
+  position: absolute;
+  left: 75%;
+  top: 0;
+  inline-size: 1.5px;
+  block-size: 10px;
+  background: var(--ac-rule-strong);
+}
+
+.ac-pipe-fork-bar::after {
+  content: "";
+  position: absolute;
+  left: 16.666%;
+  right: 16.666%;
+  top: 10px;
+  block-size: 1.5px;
+  background: var(--ac-rule-strong);
+}
+
+.ac-pipe-fork-drops {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  position: absolute;
+  inset: 10px 0 0;
+}
+
+.ac-pipe-fork-drops > span {
+  position: relative;
+  display: block;
+  inline-size: 1.5px;
+  block-size: 100%;
+  margin-inline: auto;
+  background: var(--ac-rule-strong);
+}
+
+.ac-pipe-fork-drops > span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  border: 3.5px solid transparent;
+  border-top: 5px solid var(--ac-muted);
+  border-bottom: 0;
+}
+
+.ac-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--ac-rule-strong);
+  border-radius: var(--ac-r-sm);
+  background: var(--ac-paper);
+  min-width: 0;
+  transition: border-color 0.18s var(--ac-ease), background-color 0.18s var(--ac-ease);
+}
+
+.ac-stage.is-core {
+  background: var(--ac-debit-wash);
+  border-color: #b9d0c2;
+}
+
+.ac-stage.is-ext {
+  background: var(--ac-paper-tint);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.ac-stage.is-ext .ac-ext-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 11rem;
+}
+
+.ac-stage-num {
+  font-size: 0.69rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  color: var(--ac-muted);
+}
+
+.ac-stage.is-core .ac-stage-num {
+  color: var(--ac-debit);
+}
+
+.ac-stage strong {
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--ac-ink);
+}
+
+.ac-stage p,
+.ac-branch p {
+  margin: 0;
+  font-size: 0.775rem;
+  line-height: 1.56;
+  color: var(--ac-text);
+}
+
+.ac-pipe-conn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ac-pipe-conn::before {
+  content: "";
+  inline-size: 100%;
+  block-size: 1.5px;
+  background: var(--ac-rule-strong);
+}
+
+.ac-pipe-conn::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  border: 4px solid transparent;
+  border-left: 6px solid var(--ac-muted);
+  border-right: 0;
+}
+
+.ac-fork-col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  min-width: 0;
+}
+
+.ac-branch {
+  padding: 9px 11px;
+  border: 1px solid var(--ac-rule-strong);
+  border-radius: var(--ac-r-sm);
+  background: var(--ac-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  transition: border-color 0.18s var(--ac-ease), background-color 0.18s var(--ac-ease);
+}
+
+.ac-branch.is-statutory {
+  border-color: #b9d0c2;
+  background: var(--ac-debit-wash);
+}
+
+.ac-branch.is-tax {
+  border-color: #e4ccb1;
+  background: var(--ac-credit-bg);
+}
+
+.ac-branch-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 6px;
+}
+
+.ac-branch-head strong {
+  font-size: 0.81rem;
+  color: var(--ac-ink);
+}
+
+.ac-branch-head span {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ac-muted);
+  white-space: nowrap;
+}
+
+.ac-branch.is-statutory .ac-branch-head span {
+  color: var(--ac-debit);
+}
+
+.ac-branch.is-tax .ac-branch-head span {
+  color: var(--ac-credit);
+}
+
+/* Lens emphasis states */
+[data-ac-lens="control"] .ac-stage.is-control-gate,
+[data-ac-lens="control"] .ac-branch.is-control-gate {
+  border-color: var(--ac-debit);
+  background: var(--ac-debit-bg);
+}
+
+[data-ac-lens="control"] .ac-stage.is-ext {
+  opacity: 0.56;
+}
+
+.ac-flow-foot {
+  margin: 0;
+  padding: 9px 14px;
+  background: var(--ac-paper-tint);
+  border-top: 1px solid var(--ac-rule);
+  font-size: 0.78rem;
+  line-height: 1.62;
+  color: var(--ac-text);
+}
+
+.ac-panel-foot {
+  margin: 0;
+  padding: 4px 2px 0;
+  font-size: 0.81rem;
+  line-height: 1.68;
+  color: var(--ac-muted);
+}
+
+/* ---------- Figure 2: Assumptions (top full-width real-company case + bottom 2-col premise/check) ---------- */
+.ac-assume-sheet {
+  border: 1px solid var(--ac-rule-strong);
+  border-radius: var(--ac-r-md);
+  background: var(--ac-paper);
+  overflow: hidden;
+}
+
+.ac-assume-case {
+  padding: 12px 15px;
+  background: var(--ac-warn-bg);
+  border-bottom: 1px solid var(--ac-rule);
+}
+
+.ac-assume-case.is-mixed {
+  background: var(--ac-credit-bg);
+}
+
+.ac-assume-case-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 5px;
+}
+
+.ac-assume-case-head strong {
+  font-size: 0.8rem;
+  color: var(--ac-warn);
+}
+
+.ac-assume-case.is-mixed .ac-assume-case-head strong {
+  color: var(--ac-credit-ink);
+}
+
+.ac-assume-case-head span {
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--ac-muted);
+}
+
+.ac-assume-case p {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.62;
+  color: var(--ac-ink-soft);
+}
+
+.ac-assume-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--ac-paper);
+}
+
+.ac-assume-box {
+  padding: 12px 15px;
+  border-left: 1px solid var(--ac-rule);
+  min-width: 0;
+}
+
+.ac-assume-box:first-child {
+  border-left: 0;
+}
+
+.ac-assume-box.is-check {
+  background: var(--ac-debit-wash);
+}
+
+.ac-assume-box h4 {
+  margin: 0 0 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ac-ink);
+}
+
+.ac-assume-box.is-check h4 {
+  color: var(--ac-debit);
+}
+
+.ac-assume-box p {
+  margin: 0;
+  font-size: 0.795rem;
+  line-height: 1.6;
+  color: var(--ac-text);
+}
+
+/* ---------- Figure 3: Imprint-Flip T-Account Ledger Booklet (single ledger sheet, pure T-lines) ---------- */
+.ac-booklet {
+  border: 1px solid var(--ac-rule-strong);
+  border-radius: var(--ac-r-md);
+  background: var(--ac-paper);
+  overflow: hidden;
+}
+
+.ac-booklet-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  background: var(--ac-paper-tint);
+  border-bottom: 1px solid var(--ac-rule);
+}
+
+.ac-booklet-steps,
+.ac-booklet-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.ac-booklet-step-btn,
+.ac-booklet-nav-btn,
+.ac-booklet-mode-btn {
+  appearance: none;
+  border: 1px solid var(--ac-rule-strong);
+  border-radius: 6px;
+  background: var(--ac-paper);
+  color: var(--ac-ink-soft);
+  padding: 0.34rem 0.65rem;
+  font-family: var(--sans, inherit);
+  font-size: 0.77rem;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 0.16s var(--ac-ease), border-color 0.16s var(--ac-ease), color 0.16s var(--ac-ease), transform 0.11s var(--ac-press);
+}
+
+.ac-booklet-step-btn:hover,
+.ac-booklet-nav-btn:hover:not(:disabled),
+.ac-booklet-mode-btn:hover {
+  border-color: var(--ac-debit);
+  color: var(--ac-debit);
+}
+
+.ac-booklet-step-btn:active,
+.ac-booklet-nav-btn:active:not(:disabled),
+.ac-booklet-mode-btn:active {
+  transform: scale(0.975);
+}
+
+.ac-booklet-step-btn[aria-pressed="true"],
+.ac-booklet-mode-btn[aria-pressed="true"] {
+  border-color: var(--ac-debit);
+  background: var(--ac-debit);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ac-booklet-nav-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Clean event lead — no box border, no left bar */
+.ac-booklet-event {
+  margin: 0;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ac-rule);
+  font-size: 0.81rem;
+  line-height: 1.62;
+  color: var(--ac-ink-soft);
+}
+
+.ac-booklet-event small {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--ac-debit-bg);
+  font-size: 0.72rem;
+  font-weight: 650;
+  color: var(--ac-debit);
+  vertical-align: 1px;
+}
+
+/* Open two-page ledger spread directly inside the booklet */
+.ac-booklet-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 86px minmax(0, 1fr);
+  align-items: stretch;
+  background: var(--ac-paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ac-booklet-spread.is-flip-next {
+    animation: ac-page-next 0.22s var(--ac-ease);
+  }
+  .ac-booklet-spread.is-flip-prev {
+    animation: ac-page-prev 0.22s var(--ac-ease);
+  }
+}
+
+@keyframes ac-page-next {
+  from {
+    opacity: 0.65;
+    transform: translateX(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ac-page-prev {
+  from {
+    opacity: 0.65;
+    transform: translateX(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ac-page {
+  padding: 12px 14px 14px;
+  min-width: 0;
+}
+
+.ac-page.is-debit-page {
+  background: linear-gradient(90deg, #ffffff 92%, #f4f7f5 100%);
+}
+
+.ac-page.is-credit-page {
+  background: linear-gradient(270deg, #ffffff 92%, #f8f4ee 100%);
+}
+
+.ac-page-tag {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.71rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  margin-bottom: 10px;
+}
+
+.ac-page.is-debit-page .ac-page-tag {
+  color: var(--ac-debit);
+}
+
+.ac-page.is-credit-page .ac-page-tag {
+  color: var(--ac-credit);
+}
+
+/* Calm paper spine — no repeating stripe pattern */
+.ac-spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-inline: 1px solid var(--ac-rule);
+  background: var(--ac-paper-tint);
+  text-align: center;
+}
+
+.ac-seal {
+  min-width: 72px;
+  padding: 5px 6px;
+  border: 1.5px solid var(--ac-debit);
+  border-radius: var(--ac-r-xs);
+  background: var(--ac-paper);
+  color: var(--ac-debit);
+  font-size: 0.69rem;
+  font-weight: 700;
+  line-height: 1.32;
+  white-space: nowrap;
+}
+
+.ac-spine-eq {
+  font-size: 0.67rem;
+  color: var(--ac-muted);
+  line-height: 1.38;
+}
+
+/* Pure T-account geometry drawn directly on the ledger page (NO outer card box) */
+.ac-tcard {
+  background: transparent;
+}
+
+.ac-tcard + .ac-tcard {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--ac-rule-strong);
+}
+
+.ac-thead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 2px 5px;
+  border-bottom: 1.5px solid var(--ac-ink);
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--ac-ink);
+}
+
+.ac-thead span {
+  font-size: 0.69rem;
+  font-weight: 500;
+  color: var(--ac-muted);
+  white-space: nowrap;
+}
+
+.ac-tbody {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ac-tcol {
+  padding: 6px 7px 7px;
+  min-block-size: 3rem;
+  min-width: 0;
+}
+
+.ac-tcol.is-dr {
+  padding-left: 2px;
+  border-right: 1.5px solid var(--ac-ink);
+}
+
+.ac-tcol.is-cr {
+  padding-right: 2px;
+}
+
+.ac-tcol-label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--ac-muted);
+  margin-bottom: 4px;
+  letter-spacing: 0.03em;
+}
+
+.entry-body .ac-tlist,
+.ac-tlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.entry-body .ac-titem,
+.ac-titem {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1px;
+  margin: 0;
+  padding: 3px 6px;
+  border-radius: var(--ac-r-xs);
+  line-height: 1.32;
+}
+
+.ac-titem > span {
+  font-size: 0.68rem;
+  font-weight: 500;
+  opacity: 0.88;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ac-titem > strong {
+  font-size: 0.78rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ac-titem.is-past {
+  color: var(--ac-muted);
+  opacity: 0.76;
+}
+
+/* Full-surface ink tint — zero left vertical stripe */
+.ac-titem.is-fresh-dr {
+  background: var(--ac-debit-bg);
+  color: var(--ac-debit-deep);
+  font-weight: 700;
+}
+
+.ac-titem.is-fresh-cr {
+  background: var(--ac-credit-bg);
+  color: var(--ac-credit-ink);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ac-titem.is-fresh-dr,
+  .ac-titem.is-fresh-cr {
+    animation: ac-imprint 0.24s var(--ac-ease);
+  }
+}
+
+@keyframes ac-imprint {
+  from {
+    opacity: 0.25;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ac-tfoot {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 2px 0;
+  border-top: 1px solid var(--ac-rule);
+  font-size: 0.74rem;
+  color: var(--ac-muted);
+}
+
+.ac-tfoot strong {
+  color: var(--ac-ink);
+  font-weight: 650;
+}
+
+/* Account index view inside the same booklet sheet */
+.ac-booklet-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  padding: 14px;
+}
+
+.ac-booklet-index .ac-tcard + .ac-tcard {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ac-booklet-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 14px;
+  padding: 9px 14px;
+  background: var(--ac-paper-tint);
+  border-top: 1px solid var(--ac-rule);
+  font-size: 0.77rem;
+  color: var(--ac-text);
+}
+
+.ac-booklet-strip strong {
+  color: var(--ac-debit);
+}
+
+/* ---------- Figure 4: Jurisdiction Pillars + Single Specimen Sheet ---------- */
+.ac-juris-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.96fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.ac-pillar-list {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.ac-pillar-row {
+  display: grid;
+  grid-template-columns: 4.9rem minmax(0, 1fr);
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ac-rule);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.ac-pillar-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.ac-pillar-row dt {
+  font-weight: 650;
+  color: var(--ac-ink);
+}
+
+.ac-pillar-row dd {
+  margin: 0;
+  color: var(--ac-text);
+}
+
+/* Single authoritative specimen sheet — no shadow+border double framing, no left bar */
+.ac-specimen {
+  border: 1px solid var(--ac-rule-strong);
+  border-radius: var(--ac-r-md);
+  background: var(--ac-paper);
+  padding: 13px 15px;
+}
+
+.ac-specimen-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  padding-bottom: 8px;
+  margin-bottom: 9px;
+  border-bottom: 1px solid var(--ac-rule-strong);
+}
+
+.ac-specimen-head strong {
+  font-size: 0.86rem;
+  color: var(--ac-ink);
+}
+
+.ac-specimen-head span {
+  font-size: 0.72rem;
+  color: var(--ac-debit);
+  font-weight: 600;
+}
+
+.ac-specimen-kv {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.ac-specimen-kv > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.775rem;
+  line-height: 1.48;
+}
+
+.ac-specimen-kv dt {
+  color: var(--ac-muted);
+  flex: none;
+}
+
+.ac-specimen-kv dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  color: var(--ac-ink);
+}
+
+.ac-specimen-tell {
+  margin: 11px 0 0;
+  padding: 9px 11px;
+  border-radius: var(--ac-r-sm);
+  background: var(--ac-credit-bg);
+  font-size: 0.775rem;
+  line-height: 1.58;
+  color: var(--ac-credit-ink);
+}
+
+/* ---------- Exercises: Distilled Swiss Editorial Problem Sheet ---------- */
+.ac-problem {
+  margin: 26px 0 0;
+  padding: 20px 0 4px;
+  border-top: 1px solid var(--ac-rule-strong);
+  background: transparent;
+}
+
+.ac-ex-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+  margin-bottom: 10px;
+}
+
+.ac-ex-tag {
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  color: var(--ac-debit);
+}
+
+.ac-ex-source {
+  font-size: 0.76rem;
+  color: var(--ac-muted);
+}
+
+.ac-ex-prompt {
+  margin: 0 0 12px;
+  color: var(--ac-ink);
+}
+
+.ac-problem > ol {
+  margin: 0 0 14px;
+  padding-left: 1.35em;
+}
+
+.ac-problem > ol > li {
+  margin: 0 0 8px;
+}
+
+/* Clean hairline-bounded choice list (border only, zero ghost shadow) */
+.ac-quiz-options {
+  display: grid;
+  margin: 12px 0;
+  border: 1px solid var(--ac-rule-strong);
+  border-radius: var(--ac-r-md);
+  background: var(--ac-paper);
+  overflow: hidden;
+}
+
+.ac-quiz-opt {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 11px;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--ac-rule);
+  background: transparent;
+  padding: 11px 14px;
+  font-family: var(--sans, inherit);
+  font-size: 0.875rem;
+  font-weight: 450;
+  line-height: 1.62;
+  color: var(--ac-ink-soft);
+  cursor: pointer;
+  transition: background-color 0.16s var(--ac-ease), color 0.16s var(--ac-ease), transform 0.11s var(--ac-press);
+}
+
+.ac-quiz-opt:first-child {
+  border-top: 0;
+}
+
+.ac-quiz-opt:active {
+  transform: scale(0.992);
+}
+
+.ac-quiz-opt:focus-visible {
+  outline-offset: -2px;
+}
+
+.ac-quiz-key {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.4rem;
+  min-block-size: 1.4rem;
+  margin-top: 2px;
+  border: 1px solid var(--ac-rule-strong);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  color: var(--ac-muted);
+  background: var(--ac-paper);
+  transition: border-color 0.16s var(--ac-ease), background-color 0.16s var(--ac-ease), color 0.16s var(--ac-ease), transform 0.18s var(--ac-ease);
+}
+
+/* Optical centering applied to inner text span, not the flex/grid container */
+.ac-quiz-key > span {
+  display: block;
+  text-box: trim-both cap alphabetic;
+}
+
+.ac-quiz-opt:hover {
+  background: var(--ac-paper-tint);
+  color: var(--ac-ink);
+}
+
+.ac-quiz-opt:hover .ac-quiz-key {
+  border-color: var(--ac-debit);
+  color: var(--ac-debit);
+}
+
+.ac-quiz-opt[data-state="correct"] {
+  background: var(--ac-debit-wash);
+  color: var(--ac-debit-deep);
+}
+
+.ac-quiz-opt[data-state="correct"] .ac-quiz-key {
+  border-color: var(--ac-debit);
+  background: var(--ac-debit);
+  color: #ffffff;
+}
+
+.ac-quiz-opt[data-state="wrong"] {
+  background: var(--ac-warn-bg);
+  color: var(--ac-warn);
+}
+
+.ac-quiz-opt[data-state="wrong"] .ac-quiz-key {
+  border-color: var(--ac-warn);
+  background: var(--ac-warn);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ac-quiz-opt[data-state] .ac-quiz-key {
+    animation: ac-key-pop 0.2s var(--ac-ease);
+  }
+}
+
+@keyframes ac-key-pop {
+  0% { transform: scale(0.9); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.ac-quiz-feedback {
+  margin: 0 0 12px;
+  padding: 9px 13px;
+  border-radius: var(--ac-r-sm);
+  font-size: 0.83rem;
+  line-height: 1.65;
+  background: var(--ac-debit-wash);
+  color: var(--ac-debit-deep);
+}
+
+.ac-quiz-feedback.is-wrong {
+  background: var(--ac-warn-bg);
+  color: var(--ac-warn);
+}
+
+.ac-solution {
+  margin-top: 6px;
+}
+
+.ac-solution > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55ch;
+  padding: 0.36rem 0.78rem;
+  border: 1px solid var(--ac-rule-strong);
+  border-radius: 999px;
+  background: var(--ac-paper);
+  font-size: 0.8rem;
+  font-weight: 550;
+  line-height: 1.3;
+  color: var(--ac-ink-soft);
+  cursor: pointer;
+  transition: border-color 0.16s var(--ac-ease), background-color 0.16s var(--ac-ease), color 0.16s var(--ac-ease), transform 0.11s var(--ac-press);
+}
+
+.ac-solution > summary:hover {
+  border-color: var(--ac-debit);
+  color: var(--ac-debit);
+}
+
+.ac-solution > summary:active {
+  transform: scale(0.98);
+}
+
+.ac-solution[open] > summary {
+  border-color: #b9d0c2;
+  background: var(--ac-debit-bg);
+  color: var(--ac-debit);
+}
+
+.ac-solution > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ac-solution > summary::before {
+  content: "";
+  inline-size: 0.76em;
+  block-size: 0.76em;
+  flex-shrink: 0;
+  background-color: currentColor;
+  clip-path: polygon(20% 25%, 80% 25%, 50% 78%);
+  rotate: -90deg;
+}
+
+.ac-solution[open] > summary::before {
+  rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ac-solution > summary::before {
+    transition: rotate 0.2s var(--ac-ease);
+  }
+
+  .ac-solution::details-content {
+    transition: block-size 0.26s var(--ac-ease), content-visibility 0.26s var(--ac-ease), display 0.26s var(--ac-ease);
+    transition-behavior: allow-discrete;
+  }
+}
+
+.ac-solution::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.ac-solution:not([open])::details-content {
+  block-size: 0;
+}
+
+/* Calm indented answer copy — zero side bar, zero nested card */
+.ac-solution-body {
+  margin-top: 12px;
+  padding: 2px 0 4px 1rem;
+  font-size: 0.875rem;
+  line-height: 1.78;
+  color: var(--ac-text);
+}
+
+.ac-solution-body p:last-child,
+.ac-solution-body ul:last-child,
+.ac-solution-body ol:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Responsive & Print ---------- */
+@media (max-width: 640px) {
+  .ac-pipe-top,
+  .ac-fork-col,
+  .ac-juris-spread,
+  .ac-assume-grid,
+  .ac-booklet-index {
+    grid-template-columns: 1fr;
+  }
+
+  .ac-stage.is-ext {
+    grid-template-columns: 1fr;
+  }
+
+  .ac-pipe-conn {
+    block-size: 16px;
+  }
+
+  .ac-pipe-conn::before {
+    inline-size: 1.5px;
+    block-size: 100%;
+  }
+
+  .ac-pipe-conn::after {
+    right: auto;
+    bottom: 0;
+    border: 4px solid transparent;
+    border-top: 6px solid var(--ac-muted);
+    border-bottom: 0;
+  }
+
+  .ac-pipe-fork-bar::before {
+    left: 50%;
+  }
+
+  .ac-pipe-fork-bar::after {
+    display: none;
+  }
+
+  .ac-pipe-fork-drops {
+    grid-template-columns: 1fr;
+  }
+
+  .ac-pipe-fork-drops > span:not(:first-child) {
+    display: none;
+  }
+
+  .ac-pipe-vlink {
+    grid-template-columns: 1fr;
+  }
+
+  .ac-pipe-vlink.is-from-mid > span {
+    grid-column: 1;
+  }
+
+  .ac-assume-box {
+    border-left: 0;
+    border-top: 1px solid var(--ac-rule);
+  }
+
+  .ac-assume-box:first-child {
+    border-top: 0;
+  }
+
+  .ac-booklet-spread {
+    grid-template-columns: 1fr;
+  }
+
+  .ac-spine {
+    flex-direction: row;
+    border-inline: 0;
+    border-block: 1px solid var(--ac-rule);
+    padding: 7px 12px;
+  }
+}
+
+@media print {
+  .ac-panel[hidden] {
+    display: block !important;
+    content-visibility: visible !important;
+  }
+
+  .ac-solution:not([open])::details-content {
+    block-size: auto !important;
+    content-visibility: visible !important;
+  }
+}

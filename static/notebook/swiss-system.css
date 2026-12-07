@@ -760,7 +760,7 @@ body.notebook-app {
   border: 1px solid var(--rule);
   border-block-start: 2px solid var(--accent);
   border-radius: var(--radius-md);
-  overflow: hidden;
+  overflow: clip;
   box-shadow: var(--shadow-card);
 }
 
@@ -916,7 +916,8 @@ body.notebook-app {
 .notebook-app .nb-row > a,
 .notebook-app .nb-row > .nb-row-inner {
   display: grid;
-  grid-template-columns: 2.75rem minmax(175px, 0.85fr) minmax(0, 1.45fr) 7.75rem;
+  grid-template-columns: 2.75rem minmax(175px, 0.85fr) minmax(0, 1.45fr) minmax(7.75rem, auto);
+  grid-template-areas: "num title note meta";
   gap: 0.35rem 1rem;
   align-items: baseline;
   padding: 0.72rem 1rem 0.72rem 2.75rem;
@@ -930,6 +931,7 @@ body.notebook-app {
 }
 
 .notebook-app .nb-row-num {
+  grid-area: num;
   font-family: var(--mono);
   font-size: 0.78rem;
   font-weight: 600;
@@ -937,6 +939,8 @@ body.notebook-app {
 }
 
 .notebook-app .nb-row-title {
+  grid-area: title;
+  min-inline-size: 0;
   font-size: 0.90625rem;
   font-weight: 600;
   line-height: 1.45;
@@ -949,15 +953,20 @@ body.notebook-app {
 }
 
 .notebook-app .nb-row-note {
+  grid-area: note;
+  min-inline-size: 0;
   font-size: 0.8125rem;
   line-height: 1.55;
   color: var(--muted);
 }
 
 .notebook-app .nb-row-meta {
+  grid-area: meta;
+  justify-self: end;
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
+  justify-content: safe flex-end;
   gap: 0.4rem;
   font-family: var(--mono);
   font-size: 0.72rem;
@@ -1082,11 +1091,10 @@ body.notebook-app {
   .notebook-app .nb-row > a,
   .notebook-app .nb-row > .nb-row-inner {
     grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "num title meta"
+      ".   note  note";
     padding-inline-start: 1rem;
-  }
-
-  .notebook-app .nb-row-note {
-    grid-column: 2 / -1;
   }
 
   .notebook-app .nb-vol-goal {
@@ -1106,11 +1114,15 @@ body.notebook-app {
   .notebook-app .nb-row > a,
   .notebook-app .nb-row > .nb-row-inner {
     grid-template-columns: 2.25rem minmax(0, 1fr);
+    grid-template-areas:
+      "num title"
+      ".   note"
+      ".   meta";
     padding: 0.65rem 0.75rem;
   }
 
   .notebook-app .nb-row-meta {
-    grid-column: 2;
+    justify-self: start;
     justify-content: flex-start;
   }
 }
