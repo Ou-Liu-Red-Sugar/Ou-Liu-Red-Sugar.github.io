@@ -41,7 +41,7 @@
 - [收入、回款与营运资本](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-collections-working-capital.md): 承接三表勾稽，拆解应收账款、存货、应付账款与预收／未实现收入如何组成净营运资本与现金转换周期（CCC）；借互动推演器与 NVIDIA（NVDA）、Costco（COST）、Microsoft（MSFT）等真实 FY2026 SEC 披露，对照正负营运资本在扩张与退坡时的反向现金效应。
 - [收入增长与市场预期](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-growth-expectations.md): 拆开销量、净价、客户和产品组合，用真实业绩与预测市场辨认增长预期，再从股价反推所需收入，交给经营证据检验。
 - [风险平价与全天候配置](https://ou-liu-red-sugar.github.io/llms/zh/notebook/risk-parity-all-weather.md): 区分资金权重与风险贡献，拆解 60/40 组合为何超九成波动仍由股票主导；建立增长与通胀四象限的等风险预算框架，解释温和债券杠杆的由来，并用 2011—2020 与 2022—2023 两段实测看清相关性翻转与融资挤压的失效边界。
-- [分部、共同成本与合并](https://ou-liu-red-sugar.github.io/llms/zh/notebook/segments-shared-costs-consolidation.md): 按 FASB ASC 280 的 CODM 口径区分财报披露分部与研究产品线，结合 Coca-Cola（KO）FY2025 与 Alphabet（GOOGL）FY2025 真实 10-K 拆解分部间内部交易抵销、总部未分配共同成本与分部改组，并通过互动合并桥与股权边界图厘清控股合并、少数股东权益、权益法与财务投资怎样改写三张表。
+- [分部、共同成本与合并](https://ou-liu-red-sugar.github.io/llms/zh/notebook/segments-shared-costs-consolidation.md): 从 KO 与 GOOGL 2025 财年 10-K 分部加总与合并表对不上号的真实落差切入，讲清 CODM 分部划界与改组陷阱、内部交易抵销与总部共同成本，并通过互动合并桥和股权边界图厘清控股合并、少数股东权益、权益法与财务投资怎样改写三张表。
 - [保证金、对冲与期间现金](https://ou-liu-red-sugar.github.io/llms/zh/notebook/settlement-margin-cash.md): 从业务与 Risk-Reward 建立组合，理解 beta 对冲的范围，由 Agent 结合市场状态比较期货、Put 与减持，再把保证金、盯市和交收接到现金安排。
 - [股东回报：分红、回购与增发](https://ou-liu-red-sugar.github.io/llms/zh/notebook/shareholder-returns-buybacks-issuance.md): 从 100 股 AAPL 的一个季度出发，比较分红与回购怎样把同样的现金交给股东，再看增发、稀释和成交价格怎样改变继续持有者的每股价值。
 - [股票的类型、发行与交易形式](https://ou-liu-red-sugar.github.io/llms/zh/notebook/stock-types-issuance-trading.md): 从同样一股 RDDT 的钱流向谁说起，理解股份类别与权利、新股与旧股、员工股份的归属与解禁，再看 ADR 怎样对应境外原股。
