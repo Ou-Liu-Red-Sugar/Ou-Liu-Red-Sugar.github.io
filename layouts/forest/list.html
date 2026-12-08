@@ -1,0 +1,223 @@
+{{ define "main" }}
+{{ $zh := eq .Lang "zh" }}
+{{ $f := site.Data.investing_forest }}
+{{ $s := $f.meta.stats }}
+<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/forest/forest.css" }}">
+
+<div class="forest-studio" data-forest-studio data-lang="{{ .Lang }}">
+  <header class="forest-header">
+    <div class="forest-header-row">
+      <div class="forest-title-group">
+        <h1>{{ if $zh }}研究森林与 Market Graph{{ else }}Investing Forest &amp; Market Graph{{ end }} <em class="beta-tag">Beta</em></h1>
+        <p class="forest-subtitle">
+          {{ if $zh }}
+          构建与测试阶段 · {{ $f.meta.snapshot_date | default $f.meta.latest_company_as_of }} · {{ $s.companies }} 家公司 + {{ $s.niches }} 生态位 · {{ $s.systems }} 大运行系统（{{ $s.couplings }} 强化/制衡） · {{ $s.mirror_entries }} 对手镜像 · {{ $s.consolidations }} 生态合并
+          {{ else }}
+          Beta (building &amp; testing) · {{ $f.meta.snapshot_date | default $f.meta.latest_company_as_of }} · {{ $s.companies }} companies + {{ $s.niches }} niche · {{ $s.systems }} systems · {{ $s.mirror_entries }} mirrors · {{ $s.consolidations }} consolidations
+          {{ end }}
+        </p>
+      </div>
+
+      <div class="forest-quick-jump">
+        <label class="forest-search-box" for="forest-jump-input">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="forest-jump-input" type="search" autocomplete="off" spellcheck="false" data-forest-jump placeholder="{{ if $zh }}定位系统 / 镜像 / 公司 / 卡点（如 Big Sky、信用、NVDA）…{{ else }}Jump to system, mirror, company, or chokepoint…{{ end }}">
+        </label>
+        <div class="forest-jump-results" data-forest-jump-list hidden role="listbox"></div>
+      </div>
+    </div>
+
+    <div class="forest-control-bar">
+      <div class="forest-view-tabs" role="tablist" aria-label="{{ if $zh }}切换四大会计与系统工作面{{ else }}Switch workbench view{{ end }}" data-forest-tabs>
+        <span class="forest-tab-thumb" aria-hidden="true"></span>
+        <button type="button" role="tab" id="ftab-systems" data-view="systems" aria-selected="true" tabindex="0">
+          {{ if $zh }}系统与对冲{{ else }}Systems &amp; Hedge{{ end }}
+          <span class="ftab-count">{{ $s.systems }}/{{ $s.couplings }}</span>
+        </button>
+        <button type="button" role="tab" id="ftab-mirrors" data-view="mirrors" aria-selected="false" tabindex="-1">
+          {{ if $zh }}对手镜像账本{{ else }}Mirror Ledger{{ end }}
+          <span class="ftab-count">{{ $s.mirror_entries }}/{{ $s.consolidations }}</span>
+        </button>
+        <button type="button" role="tab" id="ftab-audit" data-view="audit" aria-selected="false" tabindex="-1">
+          {{ if $zh }}试算勾稽与传导{{ else }}Audit &amp; Graph{{ end }}
+          <span class="ftab-count">{{ $s.modules }}/{{ $s.loops }}</span>
+        </button>
+        <button type="button" role="tab" id="ftab-atlas" data-view="atlas" aria-selected="false" tabindex="-1">
+          {{ if $zh }}单体账本与森林{{ else }}Entity Forests{{ end }}
+          <span class="ftab-count">{{ add $s.companies $s.niches }}</span>
+        </button>
+      </div>
+
+      <div class="forest-inline-filters" data-forest-toolbar>
+        <!-- Tab 1: Systems map/table toggle + coupling filter -->
+        <div class="forest-sys-submode" role="group" aria-label="{{ if $zh }}切换系统分布图或耦合表{{ else }}Switch systems map or coupling table{{ end }}" data-sys-submode>
+          <button type="button" class="f-seg is-active" data-ssub="graph" aria-pressed="true">{{ if $zh }}分布图{{ else }}Map{{ end }}</button>
+          <button type="button" class="f-seg" data-ssub="table" aria-pressed="false">{{ if $zh }}耦合表 ({{ $s.couplings }}){{ else }}Table ({{ $s.couplings }}){{ end }}</button>
+        </div>
+
+        <div class="forest-sys-filters" role="group" aria-label="{{ if $zh }}按系统耦合类型筛选{{ else }}Filter system couplings{{ end }}" data-sys-filters>
+          <button type="button" class="f-seg is-active" data-sc-kind="all" aria-pressed="true">{{ if $zh }}全部 ({{ $s.couplings }}){{ else }}All ({{ $s.couplings }}){{ end }}</button>
+          <button type="button" class="f-seg is-cashflow" data-sc-kind="强化" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}强化{{ else }}Reinforcing{{ end }}</button>
+          <button type="button" class="f-seg is-income" data-sc-kind="制衡" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}制衡{{ else }}Balancing{{ end }}</button>
+          <button type="button" class="f-seg is-terms" data-sc-kind="uncoupled" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}未传导/潜伏{{ else }}Latent{{ end }}</button>
+        </div>
+
+        <!-- Tab 2: Mirror Ledger submode + Flow channel filters -->
+        <div class="forest-funding-submode" role="group" aria-label="{{ if $zh }}切换镜像账本、生态合并或派生流向{{ else }}Switch mirror submode{{ end }}" data-mirror-submode hidden>
+          <button type="button" class="f-seg is-active" data-msub="ledger" aria-pressed="true">{{ if $zh }}双边镜像 ({{ $s.mirror_entries }}){{ else }}Mirrors ({{ $s.mirror_entries }}){{ end }}</button>
+          <button type="button" class="f-seg" data-msub="consolidations" aria-pressed="false">{{ if $zh }}生态合并抵销 ({{ $s.consolidations }}){{ else }}Consolidations ({{ $s.consolidations }}){{ end }}</button>
+          <button type="button" class="f-seg" data-msub="flow" aria-pressed="false">{{ if $zh }}派生资金流向 ({{ $s.funding_edges }}){{ else }}Derived Flows ({{ $s.funding_edges }}){{ end }}</button>
+        </div>
+
+        <div class="forest-channel-filters" role="group" aria-label="{{ if $zh }}按通道筛选派生边{{ else }}Filter channels{{ end }}" data-channel-filters hidden>
+          <button type="button" class="f-seg is-active" data-channel="all" aria-pressed="true">{{ if $zh }}全部{{ else }}All{{ end }}</button>
+          <button type="button" class="f-seg is-cashflow" data-channel="financing" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}融资{{ else }}Financing{{ end }}</button>
+          <button type="button" class="f-seg is-guarantee" data-channel="guarantee_jv" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}担保/合资{{ else }}Guarantee/JV{{ end }}</button>
+          <button type="button" class="f-seg is-prepay" data-channel="prepayment" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}预付垫资{{ else }}Prepay{{ end }}</button>
+          <button type="button" class="f-seg is-terms" data-channel="terms" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}账期{{ else }}Terms{{ end }}</button>
+          <button type="button" class="f-seg is-delivery" data-channel="delivery" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}交付{{ else }}Delivery{{ end }}</button>
+        </div>
+
+        <!-- Tab 3: Audit & Graph submode + statement filters -->
+        <div class="forest-audit-submode" role="group" aria-label="{{ if $zh }}切换模块传导、恒等式或回路卡点{{ else }}Switch audit submode{{ end }}" data-audit-submode hidden>
+          <button type="button" class="f-seg is-active" data-asub="modules" aria-pressed="true">{{ if $zh }}模块传导 ({{ $s.modules }}){{ else }}Modules ({{ $s.modules }}){{ end }}</button>
+          <button type="button" class="f-seg" data-asub="identities" aria-pressed="false">{{ if $zh }}恒等式与互验 ({{ add $s.identities $s.reconciliations }}){{ else }}Identities ({{ add $s.identities $s.reconciliations }}){{ end }}</button>
+          <button type="button" class="f-seg" data-asub="loops" aria-pressed="false">{{ if $zh }}反馈回路 ({{ $s.loops }}){{ else }}Loops ({{ $s.loops }}){{ end }}</button>
+          <button type="button" class="f-seg" data-asub="chokepoints" aria-pressed="false">{{ if $zh }}系统卡点 ({{ $s.chokepoints }}){{ else }}Chokepoints ({{ $s.chokepoints }}){{ end }}</button>
+        </div>
+
+        <div class="forest-stmt-filters" role="group" aria-label="{{ if $zh }}按市场三表筛选{{ else }}Filter by statement{{ end }}" data-stmt-filters hidden>
+          <button type="button" class="f-seg is-active" data-stmt="all" aria-pressed="true">{{ if $zh }}全部{{ else }}All{{ end }}</button>
+          <button type="button" class="f-seg is-income" data-stmt="income" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}利润表{{ else }}Income{{ end }}</button>
+          <button type="button" class="f-seg is-balance" data-stmt="balance" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}资产负债表{{ else }}Balance{{ end }}</button>
+          <button type="button" class="f-seg is-cashflow" data-stmt="cashflow" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}现金流{{ else }}Cash Flow{{ end }}</button>
+        </div>
+
+        <!-- Tab 4: Atlas vs Entity Network submode -->
+        <div class="forest-atlas-submode" role="group" aria-label="{{ if $zh }}切换公司卡片矩阵或实体三表网络{{ else }}Switch atlas or entity network{{ end }}" data-atlas-submode hidden>
+          <button type="button" class="f-seg is-active" data-esub="cards" aria-pressed="true">{{ if $zh }}公司矩阵 ({{ add $s.companies $s.niches }}){{ else }}Matrix ({{ add $s.companies $s.niches }}){{ end }}</button>
+          <button type="button" class="f-seg" data-esub="network" aria-pressed="false">{{ if $zh }}实体三表网络 ({{ $s.entities }}){{ else }}Entity Graph ({{ $s.entities }}){{ end }}</button>
+        </div>
+
+        <!-- Shared Canvas Controls -->
+        <div class="forest-canvas-controls" data-canvas-controls>
+          <button type="button" class="f-icon-btn" data-zoom="in" aria-label="{{ if $zh }}放大画布{{ else }}Zoom in{{ end }}" title="{{ if $zh }}放大{{ else }}Zoom in{{ end }}">+</button>
+          <button type="button" class="f-icon-btn" data-zoom="out" aria-label="{{ if $zh }}缩小画布{{ else }}Zoom out{{ end }}" title="{{ if $zh }}缩小{{ else }}Zoom out{{ end }}">−</button>
+          <button type="button" class="f-text-btn" data-zoom="reset">{{ if $zh }}适配{{ else }}Fit{{ end }}</button>
+          <button type="button" class="f-text-btn is-clear" data-clear-focus hidden>{{ if $zh }}清除聚焦{{ else }}Reset{{ end }}</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- LIVE OBJECTIVE MARKET GAUGES STRIP (Shown in Systems & Hedge view, strictly objective NB-M03 telemetry) -->
+  <section class="forest-gauge-strip" data-sys-gauges aria-label="{{ if $zh }}两层组合保护客观定价与边界标尺{{ else }}Objective two-layer protection gauges{{ end }}"></section>
+
+  <!-- SHARED GRAPH WORKBENCH (Systems Graph / Derived Funding Flow / Modules / Loops & CP / Entity Network) -->
+  <section class="forest-workbench" data-forest-workbench aria-label="{{ if $zh }}交互拓扑画布与会计检查器{{ else }}Interactive topology canvas and inspector{{ end }}">
+    <div class="forest-stage-col">
+      <div class="forest-canvas-wrap" data-forest-canvas-wrap>
+        <div class="forest-sublist" data-loops-list hidden aria-label="{{ if $zh }}回路与卡点列表{{ else }}Loops and chokepoints list{{ end }}"></div>
+        <div class="forest-sys-table-host" data-sys-table-host hidden></div>
+        <div class="forest-svg-host" data-svg-host>
+          <svg class="forest-svg" data-forest-svg role="img" aria-label="{{ if $zh }}Investing-forest Market Graph 交互式拓扑图{{ else }}Investing-forest Market Graph interactive topology{{ end }}"></svg>
+          <div class="forest-tooltip" data-forest-tooltip hidden role="status"></div>
+          <div class="forest-legend" data-forest-legend role="note" aria-label="{{ if $zh }}图谱图例{{ else }}Graph legend{{ end }}">
+            <span class="leg-item is-income"><i></i>{{ if $zh }}利润表传导{{ else }}Income{{ end }}</span>
+            <span class="leg-item is-balance"><i></i>{{ if $zh }}资产负债关系{{ else }}Balance{{ end }}</span>
+            <span class="leg-item is-cashflow"><i></i>{{ if $zh }}现金流融资{{ else }}Cash Flow{{ end }}</span>
+            <span class="leg-item is-hub"><i></i>{{ if $zh }}市场枢纽量{{ else }}Hub{{ end }}</span>
+          </div>
+          <div class="forest-loading" data-forest-loading>
+            <span>{{ if $zh }}正在加载 Market Graph（{{ $f.meta.snapshot_date | default $f.meta.latest_company_as_of }}）…{{ else }}Loading Market Graph ({{ $f.meta.snapshot_date | default $f.meta.latest_company_as_of }})…{{ end }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="forest-inspector" data-forest-inspector aria-live="polite" aria-label="{{ if $zh }}对象检查面板{{ else }}Entity and system inspector{{ end }}">
+      <div class="forest-inspector-empty">
+        <p class="fi-title">{{ if $zh }}Market Graph · {{ $f.meta.snapshot_date | default $f.meta.latest_company_as_of }}{{ else }}Market Graph · {{ $f.meta.snapshot_date | default $f.meta.latest_company_as_of }}{{ end }}</p>
+        <p class="fi-desc">{{ if $zh }}点击左侧运行系统、强化/制衡连线、模块或公司，查看跨系统开关状态、两层保护客观门槛、对手镜像分录与单体三表账本。{{ else }}Click any system, coupling, module, or company to inspect switches, protection gates, mirror entries, and path forest.{{ end }}</p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- DUAL-BOOK MIRROR LEDGER / CONSOLIDATIONS / IDENTITIES BOARD -->
+  <section class="forest-checks-board" data-checks-board hidden aria-label="{{ if $zh }}对手镜像账本、生态合并抵销与三表勾稽工作台{{ else }}Mirror ledger, consolidations, and trial balance board{{ end }}">
+    <div class="checks-filter-bar" role="group" aria-label="{{ if $zh }}按会计失配类型筛选{{ else }}Filter mirror entries by mismatch kind{{ end }}" data-mirror-filters>
+      <button type="button" class="f-seg is-active" data-mismatch="all" aria-pressed="true">{{ if $zh }}全部镜像 ({{ $s.mirror_entries }}){{ else }}All ({{ $s.mirror_entries }}){{ end }}</button>
+      <button type="button" class="f-seg is-terms" data-mismatch="时间差" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}时间差（账期 / 交付）{{ else }}Timing Gap{{ end }}</button>
+      <button type="button" class="f-seg is-guarantee" data-mismatch="入表边界差" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}入表边界差（表外 / SPV）{{ else }}Off-BS Asymmetry{{ end }}</button>
+      <button type="button" class="f-seg is-prepay" data-mismatch="分类差异" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}分类差异（OCF vs CFF）{{ else }}Classification{{ end }}</button>
+      <button type="button" class="f-seg is-cashflow" data-mismatch="循环抵销" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}循环抵销（生态闭环）{{ else }}Circular Elimination{{ end }}</button>
+    </div>
+    <div class="checks-split">
+      <div class="checks-rail" data-checks-rail role="listbox" aria-label="{{ if $zh }}账本条目目录{{ else }}Ledger catalog{{ end }}"></div>
+      <div class="checks-detail" data-checks-detail aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ENTITY MATRIX & COMPARE -->
+  <section class="forest-atlas" data-forest-atlas hidden aria-label="{{ if $zh }}已研究公司路径森林矩阵{{ else }}Researched company path forests atlas{{ end }}">
+    <div class="atlas-controls">
+      <div class="atlas-filter-group" role="group" aria-label="{{ if $zh }}按行业板块筛选{{ else }}Filter by sector{{ end }}" data-atlas-sectors>
+        <button type="button" class="f-seg is-active" data-sector="all" aria-pressed="true">{{ if $zh }}全部 ({{ add $s.companies $s.niches }}){{ else }}All ({{ add $s.companies $s.niches }}){{ end }}</button>
+        <button type="button" class="f-seg" data-sector="ai-cloud" aria-pressed="false">{{ if $zh }}云与算力{{ else }}Cloud &amp; AI{{ end }}</button>
+        <button type="button" class="f-seg" data-sector="semis-memory" aria-pressed="false">{{ if $zh }}半导体存储{{ else }}Semis &amp; Memory{{ end }}</button>
+        <button type="button" class="f-seg" data-sector="finance" aria-pressed="false">{{ if $zh }}金融资管{{ else }}Finance{{ end }}</button>
+        <button type="button" class="f-seg" data-sector="industrial-power" aria-pressed="false">{{ if $zh }}工业电力国防{{ else }}Industrial &amp; Power{{ end }}</button>
+        <button type="button" class="f-seg" data-sector="healthcare" aria-pressed="false">{{ if $zh }}医疗医药{{ else }}Healthcare{{ end }}</button>
+        <button type="button" class="f-seg" data-sector="niche" aria-pressed="false">{{ if $zh }}生态位{{ else }}Niche{{ end }}</button>
+      </div>
+
+      <div class="atlas-right-tools">
+        <div class="atlas-posture-filter" role="group" aria-label="{{ if $zh }}按融资姿态筛选{{ else }}Filter by financing posture{{ end }}" data-atlas-posture>
+          <button type="button" class="f-seg is-active" data-posture="all" aria-pressed="true">{{ if $zh }}全部姿态{{ else }}All{{ end }}</button>
+          <button type="button" class="f-seg is-cashflow" data-posture="ponzi" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}扣 CapEx 庞氏{{ else }}FCF Ponzi{{ end }}</button>
+          <button type="button" class="f-seg is-income" data-posture="hedge" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}双口径对冲{{ else }}Hedge{{ end }}</button>
+        </div>
+        <select class="atlas-sort" data-atlas-sort aria-label="{{ if $zh }}排序方式{{ else }}Sort companies{{ end }}">
+          <option value="ticker">{{ if $zh }}代码 A–Z{{ else }}Ticker A–Z{{ end }}</option>
+          <option value="as_of">{{ if $zh }}最新更新{{ else }}Most recent{{ end }}</option>
+          <option value="chokepoints">{{ if $zh }}卡点暴露数{{ else }}Most chokepoints{{ end }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="atlas-compare-bar" data-compare-bar hidden>
+      <div class="atlas-compare-info" data-compare-info></div>
+      <div class="atlas-compare-actions">
+        <button type="button" class="f-btn-primary" data-open-compare>{{ if $zh }}开始横向对比{{ else }}Compare side-by-side{{ end }}</button>
+        <button type="button" class="f-text-btn" data-clear-compare>{{ if $zh }}清空{{ else }}Clear{{ end }}</button>
+      </div>
+    </div>
+
+    <div class="atlas-compare-panel" data-compare-panel hidden></div>
+    <div class="atlas-grid" data-atlas-grid></div>
+  </section>
+
+  <!-- SLIDE-OVER COMPANY DRAWER -->
+  <div class="forest-drawer-backdrop" data-drawer-backdrop hidden></div>
+  <aside class="forest-drawer" data-forest-drawer hidden role="dialog" aria-modal="true" aria-label="{{ if $zh }}公司单体账本与路径森林详情{{ else }}Company ledger and path forest details{{ end }}">
+    <div class="forest-drawer-head">
+      <span class="forest-drawer-kicker" data-drawer-kicker>{{ if $zh }}单体三表与路径森林{{ else }}ENTITY LEDGER &amp; FOREST{{ end }}</span>
+      <button type="button" class="f-icon-btn" data-close-drawer aria-label="{{ if $zh }}关闭详情{{ else }}Close details{{ end }}">×</button>
+    </div>
+    <div class="forest-drawer-body" data-drawer-body></div>
+  </aside>
+
+  <footer class="forest-footnote">
+    <p>
+      {{ if $zh }}
+      Beta 版构建与测试中 · 只读导出自个人研究仓库 <code>Investing-forest</code>（{{ $f.meta.snapshot_date | default $f.meta.latest_company_as_of }}，公司最新截面 {{ $f.meta.latest_company_as_of }}）。按单源会计镜像（Dr / Cr）、生态合并抵销与市场运行系统强化/制衡组织，提供客观两层保护门槛读数，不含个人仓位或投资建议。
+      {{ else }}
+      Beta (in progress) · Read-only snapshot exported from personal research repository <code>Investing-forest</code> ({{ $f.meta.snapshot_date | default $f.meta.latest_company_as_of }}). Objective accounting mirrors, consolidations, and system couplings; not investment advice.
+      {{ end }}
+    </p>
+  </footer>
+</div>
+
+<script defer src="{{ partial "notebook/asset.html" "/forest/d3.v7.min.js" }}"></script>
+<script type="module" src="{{ partial "notebook/asset.html" "/forest/forest-app.js" }}"></script>
+{{ end }}

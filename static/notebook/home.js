@@ -353,3 +353,131 @@ if (homeGraph) {
     selectHomeNode(activeId);
   }
 }
+
+// 7. Sync Hero Ledger Desk footer when site.js reveals local reading progress
+const ledgerResume = document.querySelector(".home-ledger-desk [data-continue-reading]");
+const ledgerNext = document.querySelector(".home-ledger-desk [data-desk-next]");
+if (ledgerResume && ledgerNext) {
+  const syncLedgerFooter = () => {
+    ledgerNext.hidden = !ledgerResume.hidden;
+  };
+  syncLedgerFooter();
+  new MutationObserver(syncLedgerFooter).observe(ledgerResume, {
+    attributes: true,
+    attributeFilter: ["hidden"],
+  });
+}
+
+// 8. Homepage Investing Forest Band: Sector / Posture Filter + Live Hover Preview Strip + Mini Market Graph Edges
+const hfFilterWrap = document.querySelector("[data-hf-filters]");
+if (hfFilterWrap) {
+  const btns = [...hfFilterWrap.querySelectorAll("[data-hf-sector]")];
+  const cards = [...document.querySelectorAll("[data-hf-card]")];
+  const pTitle = document.querySelector("[data-hf-p-title]");
+  const pText = document.querySelector("[data-hf-p-text]");
+
+  const showPreview = (card) => {
+    if (!card || !pTitle || !pText) return;
+    pTitle.textContent = card.dataset.previewTitle || "";
+    pText.textContent = card.dataset.previewText || "";
+  };
+
+  cards.forEach((card) => {
+    card.addEventListener("pointerenter", () => showPreview(card));
+    card.addEventListener("focus", () => showPreview(card));
+  });
+
+  btns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.hfSector;
+      btns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      let firstVisible = null;
+      for (const card of cards) {
+        let show = true;
+        if (target === "ponzi") show = card.dataset.fcf === "庞氏";
+        else if (target !== "all") show = card.dataset.sector === target;
+        card.hidden = !show;
+        if (show && !firstVisible) firstVisible = card;
+      }
+      if (firstVisible) showPreview(firstVisible);
+    });
+  });
+}
+
+const hfMini = document.querySelector("[data-hf-mini-graph]");
+if (hfMini) {
+  let mEdges = [];
+  try {
+    mEdges = JSON.parse(hfMini.querySelector("[data-hf-mini-edges]")?.textContent || "[]");
+  } catch {
+    mEdges = [];
+  }
+  const mCanvas = hfMini.querySelector("[data-hf-mini-canvas]");
+  const mSvg = hfMini.querySelector("[data-hf-mini-svg]");
+  const mNodes = [...hfMini.querySelectorAll("[data-hf-mod]")];
+  const mById = new Map(mNodes.map((el) => [el.dataset.hfMod, el]));
+  const ns = "http://www.w3.org/2000/svg";
+
+  const drawMiniEdges = (focusMod = null) => {
+    if (!mCanvas || !mSvg || mCanvas.offsetParent === null) return;
+    const box = mCanvas.getBoundingClientRect();
+    if (box.width < 220) return;
+    mSvg.setAttribute("viewBox", `0 0 ${Math.ceil(box.width)} ${Math.ceil(box.height)}`);
+    mSvg.replaceChildren();
+
+    const neighbors = focusMod ? new Set([focusMod]) : null;
+    for (const e of mEdges) {
+      const a = mById.get(e.from);
+      const b = mById.get(e.to);
+      if (!a || !b) continue;
+      const ar = a.getBoundingClientRect();
+      const br = b.getBoundingClientRect();
+      const forward = ar.left < br.left - 8;
+      const ax = forward ? ar.right - box.left : ar.left - box.left;
+      const ay = ar.top - box.top + ar.height / 2;
+      const bx = forward ? br.left - box.left : br.right - box.left;
+      const by = br.top - box.top + br.height / 2;
+      const dx = Math.max(24, Math.abs(bx - ax) * 0.42);
+      const d = forward
+        ? `M${ax.toFixed(1)} ${ay.toFixed(1)} C${(ax + dx).toFixed(1)} ${ay.toFixed(1)} ${(bx - dx).toFixed(1)} ${by.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`
+        : `M${ax.toFixed(1)} ${ay.toFixed(1)} Q${((ax + bx) / 2).toFixed(1)} ${((ay + by) / 2 - 22).toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+      const related = focusMod && (e.from === focusMod || e.to === focusMod);
+      if (related && neighbors) {
+        neighbors.add(e.from);
+        neighbors.add(e.to);
+      }
+      const path = document.createElementNS(ns, "path");
+      let cls = `hf-mini-edge is-${e.primary_statement || "income"}`;
+      if (focusMod) cls += related ? " is-hi" : " is-dim";
+      path.setAttribute("class", cls);
+      path.setAttribute("d", d);
+      mSvg.append(path);
+    }
+
+    for (const el of mNodes) {
+      el.classList.toggle("is-dim", Boolean(neighbors && !neighbors.has(el.dataset.hfMod)));
+      el.classList.toggle("is-hi", Boolean(focusMod && el.dataset.hfMod === focusMod));
+    }
+  };
+
+  mNodes.forEach((el) => {
+    el.addEventListener("pointerenter", () => drawMiniEdges(el.dataset.hfMod));
+    el.addEventListener("pointerleave", () => drawMiniEdges(null));
+    el.addEventListener("focus", () => drawMiniEdges(el.dataset.hfMod));
+    el.addEventListener("blur", () => drawMiniEdges(null));
+  });
+
+  const forestBand = hfMini.closest("[data-home-tabs]");
+  forestBand?.addEventListener("home:tab-change", (event) => {
+    if (event.detail?.target === "mgraph") {
+      requestAnimationFrame(() => drawMiniEdges(null));
+    }
+  });
+  if (window.ResizeObserver && mCanvas) {
+    new ResizeObserver(() => requestAnimationFrame(() => drawMiniEdges(null))).observe(mCanvas);
+  }
+}

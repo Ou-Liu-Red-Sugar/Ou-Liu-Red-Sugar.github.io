@@ -8,7 +8,6 @@
 <section class="home-section home-math-section home-reveal" id="mathematics" aria-labelledby="home-math-title"{{ if $hasOnline }} data-home-filter="math"{{ end }}>
   <header class="home-sec-head">
     <div class="home-sec-title">
-      <span class="home-sec-idx">{{ $idx }}</span>
       <div>
         <h2 id="home-math-title">{{ if $zh }}数学讲义{{ else }}Mathematics{{ end }}</h2>
         <p class="home-sec-sub">{{ if $zh }}{{ len $pdfs }} 份中文 PDF 讲义 · 随机过程、代数几何、谱与范畴论{{ else }}{{ len $pdfs }} PDFs{{ if $hasOnline }} · {{ len $online }} online notes{{ end }} · Algebra, geometry &amp; homotopy theory{{ end }}</p>

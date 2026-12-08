@@ -242,11 +242,13 @@ export async function loadSearchWorkspace() {
             };
           });
       }),
+      fetchJSON('/forest/forest-data.json'),
     ]);
 
     const incomplete = results[0].status === 'rejected';
     const publishedNotebook = results[0].status === 'fulfilled' && Array.isArray(results[0].value) ? results[0].value : [];
     const graphData = results[1].status === 'fulfilled' && results[1].value && typeof results[1].value === 'object' ? results[1].value : null;
+    const forestData = results[4]?.status === 'fulfilled' && results[4].value && typeof results[4].value === 'object' ? results[4].value : null;
     const sitePages = [
       ...(results[2].status === 'fulfilled' && Array.isArray(results[2].value) ? results[2].value : []),
       ...(results[3].status === 'fulfilled' && Array.isArray(results[3].value) ? results[3].value : []),
@@ -364,6 +366,136 @@ export async function loadSearchWorkspace() {
           prerequisites: ge.prerequisites || [],
           dependents: dependentsById.get(ge.id) || [],
           reading_profile: ge.reading_profile || null,
+        });
+      }
+    }
+
+    // Index Investing-forest Companies, Market Graph Modules & Systemic Chokepoints
+    if (forestData) {
+      const baseLang = document.documentElement.lang.startsWith('en') ? 'en' : 'zh';
+      const forestBase = `/${baseLang}/forest/`;
+      for (const c of forestData.companies || []) {
+        const fin = c.financing;
+        const postureTag = fin ? `OCF ${fin.ocf_basis} · 扣CapEx ${fin.fcf_basis}` : c.sector_label;
+        upsert({
+          id: `forest-company-${c.id}`,
+          node_id: c.id,
+          lang: 'all',
+          kind: 'forest',
+          status: 'available',
+          phaseTitle: `${c.primary_module_name} · ${postureTag}`,
+          title: `${c.id} · ${c.name}`,
+          summary: c.present_short,
+          url: `${forestBase}?view=entities&company=${encodeURIComponent(c.id)}`,
+          aliases: [
+            c.id,
+            c.entity_id,
+            c.name,
+            c.primary_module,
+            c.primary_module_name,
+            c.sector_label,
+            fin?.ocf_basis || '',
+            fin?.fcf_basis || '',
+            'investing-forest',
+            'market graph',
+          ].filter(Boolean),
+          text: [
+            c.present,
+            ...(c.paths || []).map(p => `${p.id} ${p.name}`),
+            ...(c.chokepoints || []).map(cp => cp.quantity_name),
+          ].join(' '),
+          headings: (c.paths || []).slice(0, 4).map(p => ({
+            id: '',
+            title: `${p.id} (${typeof p.weight === 'number' ? Math.round(p.weight * 100) + '%' : '—'}) · ${p.name}`,
+            url: `${forestBase}?company=${encodeURIComponent(c.id)}`,
+          })),
+        });
+      }
+      for (const m of forestData.modules || []) {
+        upsert({
+          id: `forest-module-${m.id}`,
+          node_id: m.id,
+          lang: 'all',
+          kind: 'forest',
+          status: 'available',
+          phaseTitle: `Market Graph 模块 · ${m.statement}`,
+          title: `${m.name} (${m.id})`,
+          summary: m.scope,
+          url: `${forestBase}?module=${encodeURIComponent(m.id)}`,
+          aliases: [m.id, m.name, ...(m.companies || []), 'market graph'],
+          text: `${m.scope} ${(m.companies || []).join(' ')}`,
+        });
+      }
+      for (const cp of (forestData.chokepoints || []).slice(0, 12)) {
+        upsert({
+          id: `forest-cp-${cp.quantity}`,
+          node_id: cp.quantity,
+          lang: 'all',
+          kind: 'forest',
+          status: 'available',
+          phaseTitle: `系统性卡点 · ${cp.company_count} 家公司暴露`,
+          title: `${cp.name}（卡点）`,
+          summary: `位于 ${cp.module_name}，关联公司：${(cp.affected_companies || []).join(', ')}`,
+          url: `${forestBase}?view=audit&asub=chokepoints&q=${encodeURIComponent(cp.quantity)}`,
+          aliases: [cp.quantity, cp.name, cp.module_name, '卡点', 'chokepoint', ...(cp.affected_companies || [])],
+          text: `${cp.name} ${cp.module_name} ${(cp.affected_companies || []).join(' ')}`,
+        });
+      }
+      for (const me of forestData.mirror_entries || []) {
+        upsert({
+          id: `forest-me-${me.id}`,
+          node_id: me.id,
+          lang: 'all',
+          kind: 'forest',
+          status: 'available',
+          phaseTitle: `对手镜像 · ${me.mismatch_kind} · ${me.channel}`,
+          title: me.title,
+          summary: me.elimination_or_plug,
+          url: `${forestBase}?view=mirrors&me=${encodeURIComponent(me.id)}`,
+          aliases: [me.id, me.mismatch_kind, me.channel, ...(me.dimensions || []), ...(me.entities || []), '对手镜像', '跨公司核查', '资金依赖', '账期', '交付'],
+          text: [
+            me.title,
+            me.mismatch_kind,
+            me.party_a?.entry_dr || '',
+            me.party_a?.entry_cr || '',
+            me.party_a?.value || '',
+            me.party_b?.entry_dr || '',
+            me.party_b?.entry_cr || '',
+            me.party_b?.value || '',
+            me.elimination_or_plug || '',
+            me.falsifiable_watch || '',
+            ...(me.entities || []),
+          ].join(' '),
+        });
+      }
+      for (const cs of forestData.consolidations || []) {
+        upsert({
+          id: `forest-cons-${cs.id}`,
+          node_id: cs.id,
+          lang: 'all',
+          kind: 'forest',
+          status: 'available',
+          phaseTitle: `生态合并抵销 · ${cs.entities.length} 主体`,
+          title: cs.name,
+          summary: cs.net_position,
+          url: `${forestBase}?view=mirrors&sub=consolidations&cons=${encodeURIComponent(cs.id)}`,
+          aliases: [cs.id, cs.name, ...(cs.entities || []), '合并抵销', '生态合并'],
+          text: `${cs.name} ${cs.scope} ${cs.net_position} ${cs.watch_trigger} ${(cs.eliminations || []).map(x => `${x.title} ${x.detail}`).join(' ')}`,
+        });
+      }
+      for (const sy of forestData.systems_report?.systems || []) {
+        upsert({
+          id: `forest-sys-${sy.id}`,
+          node_id: sy.id,
+          lang: 'all',
+          kind: 'forest',
+          status: 'available',
+          phaseTitle: `运行系统 · ${sy.boundary_counts?.crossed ?? 0} 越界`,
+          title: `${sy.name}（系统）`,
+          summary: sy.regime_summary,
+          url: `${forestBase}?view=systems&sys=${encodeURIComponent(sy.id)}`,
+          aliases: [sy.id, sy.name, ...(sy.entities || []), '系统', '对冲', '强化', '制衡', '两层防线'],
+          text: `${sy.name} ${sy.regime_summary} ${sy.mechanism} ${sy.protection_frame?.common_exposure_note || ''} ${sy.protection_frame?.crack_condition || ''}`,
         });
       }
     }
@@ -680,6 +812,7 @@ function el(tag, className, text) {
 
 function kindMeta(kind, zh) {
   const map = {
+    forest: zh ? '研究森林' : 'Forest',
     notebook: zh ? '投资笔记' : 'Investment note',
     topic: zh ? '知识节点' : 'Topic node',
     lecture: zh ? '数学讲义' : 'Mathematics',
@@ -855,13 +988,15 @@ export function mountSearchUI(root, options = {}) {
     const primary = el('a', 'search-ins-primary');
     primary.href = matchedHeading?.id ? `${doc.url}#${matchedHeading.id}` : doc.url;
     if (doc.format === 'PDF') { primary.target = '_blank'; primary.rel = 'noopener'; }
-    primary.textContent = doc.kind === 'topic'
-      ? t('在图谱中打开节点 →', 'Open node in graph →')
-      : doc.kind === 'planned'
-        ? t('查看所属卷次大纲 →', 'View volume outline →')
-        : doc.format === 'PDF'
-          ? t('打开 PDF 讲义 ↗', 'Open PDF lecture ↗')
-          : t('打开阅读 ↵', 'Open entry ↵');
+    primary.textContent = doc.kind === 'forest'
+      ? t('在 Market Graph 中打开 →', 'Open in Market Graph →')
+      : doc.kind === 'topic'
+        ? t('在图谱中打开节点 →', 'Open node in graph →')
+        : doc.kind === 'planned'
+          ? t('查看所属卷次大纲 →', 'View volume outline →')
+          : doc.format === 'PDF'
+            ? t('打开 PDF 讲义 ↗', 'Open PDF lecture ↗')
+            : t('打开阅读 ↵', 'Open entry ↵');
     primary.addEventListener('click', () => { saveHistory(input.value); clearSearchHighlights(); });
     actions.append(primary);
 
@@ -1000,7 +1135,7 @@ export function mountSearchUI(root, options = {}) {
     if (doc.kind === 'topic' && typeof doc.readyCount === 'number') {
       infoBits.push(t(`${doc.readyCount}/${doc.totalCount} 篇可读`, `${doc.readyCount}/${doc.totalCount} ready`));
     }
-    if (langSelect?.value === 'all') infoBits.push(doc.lang === 'zh' ? '中文' : 'EN');
+    if (langSelect?.value === 'all') infoBits.push(doc.lang === 'all' ? t('双语图谱', 'Graph') : doc.lang === 'zh' ? '中文' : 'EN');
     if (infoBits.length) top.append(el('span', 'search-result-info', infoBits.join(' · ')));
 
     if (matchType === 'fuzzy') top.append(el('span', 'search-match-tag', t('模糊匹配', 'Fuzzy')));
@@ -1117,7 +1252,7 @@ export function mountSearchUI(root, options = {}) {
   }
 
   function updateFilterCounts(scoredAll) {
-    const counts = { all: scoredAll.length, notebook: 0, topic: 0, lecture: 0, blog: 0, planned: 0 };
+    const counts = { all: scoredAll.length, forest: 0, notebook: 0, topic: 0, lecture: 0, blog: 0, planned: 0 };
     for (const item of scoredAll) {
       const k = item.doc.kind;
       if (k in counts) counts[k]++;
@@ -1138,7 +1273,7 @@ export function mountSearchUI(root, options = {}) {
     if (!workspace) return;
 
     const lang = langSelect ? langSelect.value : (zh ? 'zh' : 'en');
-    const langDocs = workspace.docs.filter(d => lang === 'all' || d.lang === lang);
+    const langDocs = workspace.docs.filter(d => lang === 'all' || d.lang === 'all' || d.lang === lang);
     const qText = input.value.trim();
 
     if (!qText) {
@@ -1189,6 +1324,7 @@ export function mountSearchUI(root, options = {}) {
     const capped = filtered.slice(0, 48);
     if (activeKind === 'all') {
       const groupOrder = [
+        { key: 'forest', label: t('研究森林与 MARKET GRAPH', 'INVESTING FOREST & MARKET GRAPH') },
         { key: 'notebook', label: t('投资学笔记', 'INVESTMENT NOTES') },
         { key: 'topic', label: t('知识图谱节点', 'TOPIC NODES') },
         { key: 'lecture', label: t('数学讲义', 'MATHEMATICS') },

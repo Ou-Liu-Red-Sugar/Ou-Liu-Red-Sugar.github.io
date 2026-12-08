@@ -17,6 +17,7 @@
   <div class="search-filter-row">
     <div class="search-type-filters" role="group" aria-label="{{ if $zh }}内容分类{{ else }}Content type{{ end }}">
       <button type="button" data-search-kind="all" aria-pressed="true">{{ if $zh }}全部{{ else }}All{{ end }}</button>
+      <button type="button" data-search-kind="forest" aria-pressed="false">{{ if $zh }}研究森林{{ else }}Forest{{ end }}</button>
       <button type="button" data-search-kind="notebook" aria-pressed="false">{{ if $zh }}投资笔记{{ else }}Notes{{ end }}</button>
       <button type="button" data-search-kind="topic" aria-pressed="false">{{ if $zh }}知识节点{{ else }}Topics{{ end }}</button>
       <button type="button" data-search-kind="lecture" aria-pressed="false">{{ if $zh }}数学讲义{{ else }}Math{{ end }}</button>
@@ -48,6 +49,38 @@
 </dialog>
 
 <div id="reference-backdrop" aria-hidden="true" hidden></div>
+
+<dialog id="shortcuts-dialog" class="reader-dialog shortcuts-dialog" closedby="any" aria-labelledby="shortcuts-title">
+  <div class="dialog-top">
+    <div><h2 id="shortcuts-title">{{ if $zh }}键盘快捷键{{ else }}Keyboard Shortcuts{{ end }}</h2></div>
+    <button class="dialog-close" type="button" data-close-dialog aria-label="{{ if $zh }}关闭快捷键面板{{ else }}Close shortcuts{{ end }}"><svg aria-hidden="true"><use href="/notebook/brand/icons.svg#close"></use></svg></button>
+  </div>
+  <div class="shortcuts-grid">
+    <div class="shortcuts-group">
+      <h3>{{ if $zh }}搜索与界面{{ else }}Search &amp; Interface{{ end }}</h3>
+      <dl class="shortcuts-list">
+        <div><dt><kbd>Ctrl/⌘ K</kbd> {{ if $zh }}或{{ else }}or{{ end }} <kbd>/</kbd></dt><dd>{{ if $zh }}打开全站搜索（含公司与 Market Graph）{{ else }}Open global search (incl. Forest){{ end }}</dd></div>
+        <div><dt><kbd>T</kbd></dt><dd>{{ if $zh }}切换浅色 / 深林暗色主题{{ else }}Toggle light / dark theme{{ end }}</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>{{ if $zh }}显示或关闭此面板{{ else }}Show or hide shortcuts{{ end }}</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>{{ if $zh }}关闭当前浮层或抽屉{{ else }}Close active dialog or drawer{{ end }}</dd></div>
+      </dl>
+    </div>
+    <div class="shortcuts-group">
+      <h3>{{ if $zh }}快速跳转（连按两键）{{ else }}Quick Jump (Chord){{ end }}</h3>
+      <dl class="shortcuts-list">
+        <div><dt><kbd>G</kbd> <kbd>H</kbd></dt><dd>{{ if $zh }}回到首页{{ else }}Go to Home{{ end }}</dd></div>
+        <div><dt><kbd>G</kbd> <kbd>F</kbd></dt><dd>{{ if $zh }}打开研究森林与 Market Graph{{ else }}Go to Investing Forest &amp; Market Graph{{ end }}</dd></div>
+        <div><dt><kbd>G</kbd> <kbd>N</kbd></dt><dd>{{ if $zh }}打开投资学笔记目录{{ else }}Go to Investment Notebook{{ end }}</dd></div>
+        <div><dt><kbd>G</kbd> <kbd>M</kbd></dt><dd>{{ if $zh }}打开数学讲义{{ else }}Go to Mathematics Notes{{ end }}</dd></div>
+        <div><dt><kbd>G</kbd> <kbd>B</kbd></dt><dd>{{ if $zh }}打开 Blog{{ else }}Go to Blog{{ end }}</dd></div>
+      </dl>
+    </div>
+  </div>
+</dialog>
+
+<button type="button" class="back-to-top" data-back-to-top hidden aria-label="{{ if $zh }}返回顶部{{ else }}Back to top{{ end }}" title="{{ if $zh }}返回顶部{{ else }}Back to top{{ end }}">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+</button>
 <aside id="reference-panel" role="dialog" aria-labelledby="reference-title" hidden>
   <div class="reference-sheet-handle" aria-hidden="true"><span></span></div>
   <div class="dialog-top">

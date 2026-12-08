@@ -6,30 +6,30 @@
 
 /* --- TOKENS --- */
 :root {
-  /* Crisp cool-neutral gallery paper + restrained forest emerald & vermilion */
-  --paper: #f7f8fa;
-  --paper-deep: #eef1f4;
-  --surface: #ffffff;
-  --surface-subtle: #f3f5f7;
+  /* Warm archival cotton paper + deep botanical forest & cinnabar seal */
+  --paper: #f6f4ef;
+  --paper-deep: #edeae2;
+  --surface: #fcfbf8;
+  --surface-subtle: #efece5;
 
-  --ink: #111618;
-  --ink-soft: #2c3539;
-  --muted: #5b666d;
-  --muted-2: #7f8a92;
+  --ink: #161817;
+  --ink-soft: #2e3330;
+  --muted: #616662;
+  --muted-2: #838884;
 
-  --rule: rgba(17, 22, 24, 0.085);
-  --rule-strong: rgba(17, 22, 24, 0.155);
-  --rule-ink: rgba(17, 22, 24, 0.36);
+  --rule: rgba(22, 24, 23, 0.09);
+  --rule-strong: rgba(22, 24, 23, 0.165);
+  --rule-ink: rgba(22, 24, 23, 0.36);
 
-  --accent: #145343;
-  --accent-deep: #0e3d31;
-  --accent-soft: #e7f2ee;
-  --accent-wash: #f2f8f5;
-  --accent-line: #89afa2;
+  --accent: #184e40;
+  --accent-deep: #113b30;
+  --accent-soft: #e6f0ec;
+  --accent-wash: #f1f6f3;
+  --accent-line: #87ab9e;
 
-  --seal: #b5432a;
-  --seal-deep: #8f2b19;
-  --seal-soft: #f9eae6;
+  --seal: #a83c26;
+  --seal-deep: #862c1a;
+  --seal-soft: #f7e8e3;
 
   --night: #142822;
   --night-raised: #1c352d;
@@ -363,14 +363,16 @@ body.notebook-app {
     margin: 0 calc(-1 * var(--page-pad));
     padding: 0 calc(var(--page-pad) - 0.55rem);
     border-block-start: 1px solid var(--rule);
-    overflow-x: auto;
+    overflow: visible;
+    flex-wrap: wrap;
     scrollbar-width: none;
   }
 
   .notebook-app .masthead-nav a {
-    padding: 0.42rem 0.58rem;
+    padding: 0.46rem 0.58rem;
     border-radius: 0;
     font-size: 0.8125rem;
+    line-height: 1.4;
   }
 
   .notebook-app .masthead-nav a[aria-current]::after {
@@ -1722,5 +1724,462 @@ html[lang^="zh"] .notebook-app .entry-article .prose {
   .notebook-app .nb-vol-meter i {
     background: Highlight;
     forced-color-adjust: none;
+  }
+}
+
+/* ==========================================================================
+ * Global Masthead Controls, Shortcuts Dialog, Back-to-Top & Deep Spruce Dark Theme
+ * ========================================================================== */
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--ink);
+}
+
+.notebook-app .nav-beta {
+  display: inline-block;
+  margin-inline-start: 0.24rem;
+  padding: 0.04rem 0.3rem;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: super;
+  line-height: 1.25;
+}
+
+.beta-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 0.35rem;
+  padding: 0.08rem 0.42rem;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: inherit;
+  font-style: normal;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  line-height: 1.3;
+}
+
+/* Masthead compressed "Notes" dropdown */
+.notebook-app .masthead-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.notebook-app .masthead-dropdown-trigger {
+  position: relative;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  padding: 0.42rem 0.68rem;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.notebook-app .masthead-dropdown-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.notebook-app .masthead-dropdown[open] .masthead-dropdown-trigger {
+  color: var(--ink);
+  background: rgba(21, 24, 22, 0.048);
+}
+
+html[data-theme="dark"] .notebook-app .masthead-dropdown[open] .masthead-dropdown-trigger {
+  background: var(--surface-subtle);
+}
+
+.notebook-app .masthead-dropdown-trigger[aria-current="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.notebook-app .masthead-dropdown-trigger[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.68rem;
+  inset-block-end: -0.6875rem;
+  border-block-end: 2px solid var(--accent);
+}
+
+.notebook-app .masthead-dropdown-trigger svg {
+  transition: transform 180ms var(--ease-out);
+  opacity: 0.72;
+}
+
+.notebook-app .masthead-dropdown[open] .masthead-dropdown-trigger svg {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .notebook-app .masthead-dropdown-trigger:hover {
+    color: var(--ink);
+    background: var(--surface-subtle);
+  }
+}
+
+.notebook-app .masthead-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 224px;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(22, 24, 23, 0.11), 0 2px 6px rgba(22, 24, 23, 0.05);
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.notebook-app .masthead-dropdown-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.52rem 0.68rem;
+  border-radius: 7px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.84rem;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.notebook-app .masthead-dropdown-menu a::after {
+  display: none !important;
+}
+
+.notebook-app .masthead-dropdown-menu a:hover,
+.notebook-app .masthead-dropdown-menu a[aria-current="page"] {
+  background: var(--surface-subtle);
+  color: var(--accent);
+}
+
+.notebook-app .md-item-title {
+  font-weight: 550;
+}
+
+.notebook-app .md-item-meta {
+  font-size: 0.73rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .notebook-app .masthead-dropdown-trigger {
+    padding: 0.46rem 0.58rem;
+    border-radius: 0;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .notebook-app .masthead-dropdown-trigger[aria-current="true"]::after {
+    inset-inline: 0.58rem;
+    inset-block-end: 0;
+  }
+
+  .notebook-app .masthead-dropdown-menu {
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 212px;
+    max-width: calc(100vw - 2 * var(--page-pad));
+  }
+}
+
+.colophon-kbd-trigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.colophon-kbd-trigger:hover {
+  color: var(--ink);
+}
+
+.notebook-app .masthead-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms var(--ease-press);
+}
+
+.notebook-app .masthead-icon-btn:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .notebook-app .masthead-icon-btn:hover {
+    background: var(--surface-subtle);
+    border-color: var(--rule-strong);
+    color: var(--ink);
+  }
+}
+
+.theme-ico-sun { display: none; }
+html[data-theme="dark"] .theme-ico-moon { display: none; }
+html[data-theme="dark"] .theme-ico-sun { display: block; }
+
+@media (max-width: 680px) {
+  .notebook-app .masthead-kbd-btn {
+    display: none;
+  }
+}
+
+/* Forest kind badge inside global Command Palette */
+.search-result-kind.is-forest {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Keyboard Shortcuts Dialog */
+.shortcuts-dialog {
+  width: min(580px, 92vw);
+  padding: 1.15rem 1.3rem 1.35rem;
+}
+
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-top: 0.85rem;
+}
+
+.shortcuts-group h3 {
+  margin: 0 0 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.shortcuts-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.shortcuts-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+}
+
+.shortcuts-list dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  white-space: nowrap;
+}
+
+.shortcuts-list dd {
+  margin: 0;
+  color: var(--muted);
+  text-align: right;
+  font-size: 0.79rem;
+}
+
+.shortcuts-list kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.12rem 0.42rem;
+  border-radius: 5px;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .shortcuts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Back-to-top floating pill */
+.back-to-top {
+  position: fixed;
+  right: clamp(1rem, 2.4vw, 1.75rem);
+  bottom: clamp(1rem, 2.4vw, 1.75rem);
+  z-index: 60;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform 160ms var(--ease-out), border-color 150ms ease, background-color 150ms ease;
+}
+
+.back-to-top[hidden] {
+  display: none;
+}
+
+.back-to-top:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .back-to-top:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+}
+
+/* --- SITE-WIDE DEEP LIBRARY DARK MODE --- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #111614;
+  --paper-deep: #151c19;
+  --surface: #171e1b;
+  --surface-subtle: #1f2824;
+
+  --ink: #f0eee7;
+  --ink-soft: #dedcd5;
+  --muted: #b8c2bc;
+  --muted-2: #9da8a2;
+
+  --rule: rgba(236, 234, 227, 0.095);
+  --rule-strong: rgba(236, 234, 227, 0.18);
+  --rule-ink: rgba(236, 234, 227, 0.42);
+
+  --accent: #55b997;
+  --accent-deep: #43a181;
+  --accent-soft: rgba(85, 185, 151, 0.14);
+  --accent-wash: rgba(85, 185, 151, 0.08);
+  --accent-line: rgba(85, 185, 151, 0.45);
+
+  --seal: #e2785f;
+  --seal-deep: #ca644b;
+  --seal-soft: rgba(226, 120, 95, 0.16);
+
+  --nb-accent: var(--accent);
+  --nb-accent-hover: var(--accent-deep);
+  --nb-soft: var(--accent-soft);
+  --nb-line: var(--rule);
+  --nb-line-strong: var(--rule-strong);
+  --nb-card: var(--surface);
+  --nb-panel: var(--surface-subtle);
+  --nb-text: var(--ink);
+  --nb-muted: var(--muted);
+
+  --theme: #0e1714;
+  --entry: #14211c;
+  --primary: #f0eee7;
+  --secondary: #b4c2bb;
+  --content: #dedcd5;
+  --border: rgba(237, 243, 240, 0.12);
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] body.notebook-app {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .notebook-app .masthead {
+  background: rgba(14, 23, 20, 0.88);
+  border-bottom-color: var(--rule);
+}
+
+html[data-theme="dark"] .notebook-app .masthead.is-scrolled {
+  background: rgba(14, 23, 20, 0.96);
+}
+
+html[data-theme="dark"] .reader-dialog,
+html[data-theme="dark"] #reference-panel {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+html[data-theme="dark"] .site-colophon {
+  background: var(--paper-deep);
+  border-top-color: var(--rule);
+}
+
+html[data-theme="dark"] .notebook-app .entry-body blockquote {
+  background: #15211d;
+  color: var(--ink-soft);
+}
+
+html[data-theme="dark"] .notebook-app .masthead-search:hover,
+html[data-theme="dark"] .notebook-app .masthead-language:hover,
+html[data-theme="dark"] .notebook-app .btn:hover,
+html[data-theme="dark"] .notebook-app .nb-btn:hover,
+html[data-theme="dark"] .notebook-app .nb-chip:hover,
+html[data-theme="dark"] .notebook-app .entry-actions > button:hover,
+html[data-theme="dark"] .notebook-app .entry-actions > a:hover,
+html[data-theme="dark"] .notebook-app .entry-more > summary:hover,
+html[data-theme="dark"] .notebook-app .sequence-neighbour:has(>a):hover {
+  background: var(--surface-subtle);
+}
+
+html[data-theme="dark"] .notebook-app .entry-actions > .primary-button {
+  background: #172721;
+  border-color: rgba(108, 212, 174, 0.45);
+  color: #6cd4ae;
+}
+
+html[data-theme="dark"] .notebook-app .entry-actions > .primary-button:hover,
+html[data-theme="dark"] .notebook-app .teaching-card .primary-button,
+html[data-theme="dark"] .notebook-app .teaching-card .primary-button:hover {
+  color: #0d1714;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top,
+  .notebook-app .masthead-icon-btn,
+  .notebook-app .masthead-dropdown-trigger,
+  .notebook-app .masthead-dropdown-trigger svg,
+  .notebook-app .masthead-dropdown-menu a {
+    transition: none !important;
   }
 }

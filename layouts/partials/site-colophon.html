@@ -8,6 +8,7 @@
       <a href="https://github.com/Ou-Liu-Red-Sugar/Ou-Liu-Red-Sugar.github.io" rel="noopener">GitHub</a>
       <a href="/agent/{{ .Lang }}/index.md">{{ if $zh }}Agent 索引{{ else }}Agent index{{ end }}</a>
       <a href="/llms.txt">llms.txt</a>
+      <button type="button" class="colophon-kbd-trigger" data-open-shortcuts>{{ if $zh }}快捷键 (?){{ else }}Shortcuts (?){{ end }}</button>
       <a href="/{{ cond $zh "en" "zh" }}/" lang="{{ cond $zh "en" "zh" }}">{{ if $zh }}English{{ else }}中文{{ end }}</a>
     </nav>
   </div>

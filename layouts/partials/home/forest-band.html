@@ -1,0 +1,163 @@
+{{ $zh := .zh }}
+{{ $f := site.Data.investing_forest }}
+{{ with $f }}
+{{ $s := .meta.stats }}
+{{ $lang := cond $zh "zh" "en" }}
+<section class="home-section home-forest-section home-reveal" id="investing-forest" aria-labelledby="home-forest-title" data-home-tabs="forest">
+  <header class="home-sec-head">
+    <div class="home-sec-title">
+      <div>
+        <h2 id="home-forest-title">{{ if $zh }}研究森林与 Market Graph{{ else }}Investing Forest &amp; Market Graph{{ end }} <em class="beta-tag">Beta</em></h2>
+        <p class="home-sec-sub">
+          {{ if $zh }}
+          构建与测试中 · {{ .meta.snapshot_date | default .meta.latest_company_as_of }} · {{ $s.companies }} 家公司 + {{ $s.niches }} 生态位 · {{ $s.systems }} 大运行系统（{{ $s.couplings }} 强化/制衡） · {{ $s.mirror_entries }} 组对手镜像 · {{ $s.consolidations }} 生态合并
+          {{ else }}
+          Beta (in progress) · {{ .meta.snapshot_date | default .meta.latest_company_as_of }} · {{ $s.companies }} companies + {{ $s.niches }} niche · {{ $s.systems }} systems · {{ $s.mirror_entries }} mirror entries
+          {{ end }}
+        </p>
+      </div>
+    </div>
+    <div class="home-sec-tools">
+      <div class="home-tabs" role="tablist" aria-label="{{ if $zh }}切换研究森林首页视图{{ else }}Switch investing forest view{{ end }}">
+        <span class="home-tab-thumb" aria-hidden="true"></span>
+        <button type="button" role="tab" id="home-fr-tab-companies" data-home-tab="companies" aria-selected="true" tabindex="0">{{ if $zh }}公司名录{{ else }}Companies{{ end }}</button>
+        <button type="button" role="tab" id="home-fr-tab-graph" data-home-tab="mgraph" aria-selected="false" tabindex="-1">{{ if $zh }}三表传导{{ else }}Market Graph{{ end }}</button>
+        <button type="button" role="tab" id="home-fr-tab-loops" data-home-tab="loops" aria-selected="false" tabindex="-1">{{ if $zh }}系统与镜像{{ else }}Systems &amp; Mirrors{{ end }}</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Panel 1: Calm Editorial Typographic Ledger -->
+  <div class="home-tab-panel is-active" role="tabpanel" id="home-fr-panel-companies" data-home-panel="companies" aria-labelledby="home-fr-tab-companies">
+    <div class="hf-filter-strip" role="group" aria-label="{{ if $zh }}按板块筛选已研究公司{{ else }}Filter researched companies by sector{{ end }}" data-hf-filters>
+      <button type="button" class="hf-tab is-active" data-hf-sector="all" aria-pressed="true">{{ if $zh }}全部{{ else }}All{{ end }} <span>{{ add $s.companies $s.niches }}</span></button>
+      <button type="button" class="hf-tab" data-hf-sector="ai-cloud" aria-pressed="false">{{ if $zh }}云与算力{{ else }}Cloud &amp; AI{{ end }}</button>
+      <button type="button" class="hf-tab" data-hf-sector="semis-memory" aria-pressed="false">{{ if $zh }}半导体存储{{ else }}Semis &amp; Memory{{ end }}</button>
+      <button type="button" class="hf-tab" data-hf-sector="finance" aria-pressed="false">{{ if $zh }}金融资管{{ else }}Finance{{ end }}</button>
+      <button type="button" class="hf-tab" data-hf-sector="industrial-power" aria-pressed="false">{{ if $zh }}工业电力国防{{ else }}Industrial &amp; Power{{ end }}</button>
+      <button type="button" class="hf-tab" data-hf-sector="healthcare" aria-pressed="false">{{ if $zh }}医疗医药{{ else }}Healthcare{{ end }}</button>
+      <button type="button" class="hf-tab is-tension" data-hf-sector="ponzi" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}扣 CapEx 庞氏{{ else }}FCF Ponzi{{ end }}</button>
+    </div>
+
+    <div class="hf-ledger-grid" data-hf-grid>
+      {{ range .companies }}
+      <a class="hf-ledger-row" href="/{{ $lang }}/forest/?view=entities&company={{ .id }}"
+         data-hf-card
+         data-sector="{{ .sector_group }}"
+         data-fcf="{{ .fcf_basis }}"
+         data-preview-title="{{ .id }} · {{ .name }}"
+         data-preview-meta="{{ .as_of }} · {{ .primary_module_name }} · {{ len .paths }} {{ if $zh }}条路径{{ else }}paths{{ end }} · {{ .chokepoint_count }} {{ if $zh }}卡点{{ else }}chokepoints{{ end }}"
+         data-preview-text="{{ .present_short }}">
+        <span class="hf-row-left">
+          <strong class="hf-row-ticker">{{ if eq .id "ADVANCED-NODE" }}ADV-NODE{{ else }}{{ .id }}{{ end }}</strong>
+          <span class="hf-row-mod">{{ .primary_module_name }}</span>
+        </span>
+        <span class="hf-row-right">
+          {{ if eq .fcf_basis "庞氏" }}
+          <span class="hf-row-flag"><i aria-hidden="true"></i>{{ if $zh }}庞氏{{ else }}Ponzi{{ end }}</span>
+          {{ else if eq .kind "niche" }}
+          <span class="hf-row-stat">{{ if $zh }}生态位{{ else }}Niche{{ end }}</span>
+          {{ else }}
+          <span class="hf-row-stat">{{ len .paths }}{{ if $zh }}路{{ else }}p{{ end }}</span>
+          {{ end }}
+          <span class="home-arrow" aria-hidden="true">↗</span>
+        </span>
+      </a>
+      {{ end }}
+    </div>
+
+    <div class="hf-preview-bar" data-hf-preview aria-live="polite">
+      {{ with index .companies 16 }}
+      <strong data-hf-p-title>{{ .id }} · {{ .name }}</strong>
+      <span class="hf-preview-sep" aria-hidden="true">—</span>
+      <span class="hf-preview-text" data-hf-p-text>{{ .present_short }}</span>
+      {{ end }}
+    </div>
+  </div>
+
+  <!-- Panel 2: Interactive 4-Tier Market Graph Mini Preview -->
+  <div class="home-tab-panel" role="tabpanel" id="home-fr-panel-graph" data-home-panel="mgraph" aria-labelledby="home-fr-tab-graph" hidden="until-found">
+    <div class="hf-mini-graph" data-hf-mini-graph>
+      <div class="hf-mini-canvas" data-hf-mini-canvas>
+        <svg class="hf-mini-svg" data-hf-mini-svg aria-hidden="true" focusable="false"></svg>
+        {{ $tiers := slice
+          (dict "id" 0 "zh" "宏观与金融水源" "en" "Macro & Finance")
+          (dict "id" 1 "zh" "资本开支与预算" "en" "Capital Spend")
+          (dict "id" 2 "zh" "算力·晶圆·电力" "en" "Supply & Grid")
+          (dict "id" 3 "zh" "变现与实体产业" "en" "Real Economy")
+        }}
+        <div class="hf-mini-cols">
+          {{ range $tiers }}
+          {{ $tid := .id }}
+          <div class="hf-mini-col">
+            <span class="hf-mini-col-head">{{ if $zh }}{{ .zh }}{{ else }}{{ .en }}{{ end }}</span>
+            <div class="hf-mini-list">
+              {{ range where $f.modules "tier" $tid }}
+              <a class="hf-mini-mod is-{{ .statement }}" href="/{{ $lang }}/forest/?module={{ .id }}" data-hf-mod="{{ .id }}">
+                <span class="hf-mini-mod-name">{{ .name }}</span>
+                {{ if gt (len .companies) 0 }}
+                <span class="hf-mini-mod-tickers">{{ delimit (first 3 .companies) " · " }}</span>
+                {{ else }}
+                <span class="hf-mini-mod-tickers">{{ .quantity_count }} {{ if $zh }}量{{ else }}qty{{ end }}</span>
+                {{ end }}
+              </a>
+              {{ end }}
+            </div>
+          </div>
+          {{ end }}
+        </div>
+      </div>
+      <script type="application/json" data-hf-mini-edges>{{ .module_edges | jsonify | safeJS }}</script>
+    </div>
+  </div>
+
+  <!-- Panel 3: Active Market Systems (Reinforcing/Balancing) & Counterparty Mirror Entries -->
+  <div class="home-tab-panel" role="tabpanel" id="home-fr-panel-loops" data-home-panel="loops" aria-labelledby="home-fr-tab-loops" hidden="until-found">
+    <div class="hf-diagnostics-grid">
+      <div class="hf-diag-col">
+        <h3 class="hf-diag-head">{{ if $zh }}跨公司对手镜像账本（Dr / Cr 与失配）{{ else }}Counterparty Mirror Ledger{{ end }}</h3>
+        <ol class="hf-cp-list">
+          {{ range first 6 .top_mirrors }}
+          <li>
+            <a href="/{{ $lang }}/forest/?view=mirrors&me={{ .id }}">
+              <div class="hf-cp-main">
+                <strong>{{ .title }}</strong>
+                <span>{{ .mismatch_kind }} · {{ .channel }} — {{ delimit (first 5 .entities) ", " }}{{ if gt (len .entities) 5 }} …{{ end }}</span>
+              </div>
+              <span class="hf-cp-badge">{{ .mismatch_kind }}</span>
+            </a>
+          </li>
+          {{ end }}
+        </ol>
+      </div>
+      <div class="hf-diag-col">
+        <h3 class="hf-diag-head">{{ if $zh }}运行中的市场系统与边界（两层保护视角）{{ else }}Active Market Systems &amp; Boundaries{{ end }}</h3>
+        <ol class="hf-cp-list">
+          {{ range .top_systems }}
+          <li>
+            <a href="/{{ $lang }}/forest/?view=systems&sys={{ .id }}">
+              <div class="hf-cp-main">
+                <strong>{{ .name }}</strong>
+                <span>{{ .regime_summary }}</span>
+              </div>
+              <span class="hf-cp-badge">{{ .boundary_counts.crossed | default 0 }} {{ if $zh }}越界{{ else }}hit{{ end }}</span>
+            </a>
+          </li>
+          {{ end }}
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <footer class="home-sec-foot">
+    <p class="home-foot-note">
+      {{ if $zh }}只读导出自 Investing-forest（{{ .meta.snapshot_date | default .meta.latest_company_as_of }}），按会计镜像、生态合并与系统强化/制衡组织，不含仓位或交易建议{{ else }}Read-only snapshot from Investing-forest ({{ .meta.snapshot_date | default .meta.latest_company_as_of }}); accounting mirrors, consolidations, and system couplings{{ end }}
+    </p>
+    <nav class="home-sec-nav" aria-label="{{ if $zh }}研究森林工作台入口{{ else }}Investing Forest links{{ end }}">
+      <a class="home-sec-link is-strong" href="/{{ $lang }}/forest/?view=systems">{{ if $zh }}系统强化/制衡与对冲门槛{{ else }}Systems &amp; Hedging{{ end }}<span class="home-arrow" aria-hidden="true">→</span></a>
+      <a class="home-sec-link" href="/{{ $lang }}/forest/?view=mirrors">{{ if $zh }}对手镜像与合并抵销{{ else }}Mirror Ledger{{ end }}</a>
+      <a class="home-sec-link" href="/{{ $lang }}/forest/?view=atlas">{{ if $zh }}单体账本与对比{{ else }}Entity Atlas{{ end }}</a>
+    </nav>
+  </footer>
+</section>
+{{ end }}

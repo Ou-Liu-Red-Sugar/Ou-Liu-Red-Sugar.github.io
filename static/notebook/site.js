@@ -141,11 +141,11 @@ for(const switcher of qa('[data-detail-all]')){
   if(store.get('details',false))apply(true,false);
 }
 
-// The "More" menu closes like a menu: outside click, Escape or choosing an item.
-for(const menu of qa('.entry-more')){
+// The "More" menu and masthead "Notes" dropdown close like menus: outside click, Escape, or item click.
+for(const menu of qa('.entry-more, [data-masthead-dropdown]')){
   document.addEventListener('click',event=>{if(menu.open&&!menu.contains(event.target))menu.open=false;});
   menu.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.open){menu.open=false;q('summary',menu)?.focus();}});
-  qa('.entry-more-menu>a,.entry-more-menu>button',menu).forEach(item=>item.addEventListener('click',()=>{menu.open=false;}));
+  qa('a, button',menu).forEach(item=>item.addEventListener('click',()=>{menu.open=false;}));
 }
 
 // Reading progress on this device: last article and articles already opened.
@@ -1061,13 +1061,98 @@ async function openSearch(){
   await searchDialogUI.ensureLoaded();
 }
 qa('[data-open-search]').forEach(b=>b.addEventListener('click',openSearch));
+
+// Light / Deep Spruce Dark theme switcher with cross-tab persistence.
+const themeMeta=q('meta[name="theme-color"]');
+function applySiteTheme(theme, persist=true){
+  const isDark=theme==='dark';
+  if(isDark)document.documentElement.dataset.theme='dark';
+  else delete document.documentElement.dataset.theme;
+  qa('[data-theme-toggle]').forEach(btn=>btn.setAttribute('aria-pressed',String(isDark)));
+  if(themeMeta)themeMeta.setAttribute('content',isDark?'#0e1714':'#f7f8fa');
+  if(persist){try{localStorage.setItem('nb.theme',isDark?'dark':'light');}catch{}}
+}
+applySiteTheme(document.documentElement.dataset.theme==='dark'?'dark':'light',false);
+qa('[data-theme-toggle]').forEach(btn=>btn.addEventListener('click',()=>{
+  applySiteTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true);
+}));
+window.addEventListener('storage',e=>{
+  if(e.key==='nb.theme')applySiteTheme(e.newValue==='dark'?'dark':'light',false);
+});
+
+// Keyboard shortcuts dialog + global instant chord navigation (zero animation per design-engineering discipline).
+const shortcutsDialog=q('#shortcuts-dialog');
+function toggleShortcuts(){
+  if(!shortcutsDialog)return;
+  if(shortcutsDialog.open){closeTopLayer(shortcutsDialog);return;}
+  closeReference();
+  q('#teach-dialog')?.close();
+  searchDialog?.close();
+  shortcutsDialog.removeAttribute('data-closing');
+  shortcutsDialog.showModal();
+}
+qa('[data-open-shortcuts]').forEach(b=>b.addEventListener('click',toggleShortcuts));
+
+let chordPrefix='';
+let chordTimer=0;
+function isTypingTarget(el){
+  if(!el)return false;
+  return el.matches('input,textarea,select,[contenteditable=""],[contenteditable="true"]')||Boolean(el.closest('[contenteditable="true"]'));
+}
 document.addEventListener('keydown',event=>{
   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'&&!event.altKey){
     const pageStudio=q('[data-search-page] [data-search-input]');
     if(pageStudio){event.preventDefault();pageStudio.focus();pageStudio.select();return;}
-    event.preventDefault();openSearch();
+    event.preventDefault();openSearch();return;
+  }
+  if(event.ctrlKey||event.metaKey||event.altKey||isTypingTarget(event.target))return;
+  if(searchDialog?.open||q('#teach-dialog')?.open)return;
+  const key=event.key;
+  if(key==='/'){
+    const pageStudio=q('[data-search-page] [data-search-input]');
+    if(pageStudio){event.preventDefault();pageStudio.focus();return;}
+    event.preventDefault();openSearch();return;
+  }
+  if(key==='?'){
+    event.preventDefault();toggleShortcuts();return;
+  }
+  if(shortcutsDialog?.open)return;
+  const low=key.toLowerCase();
+  if(chordPrefix==='g'){
+    chordPrefix='';clearTimeout(chordTimer);
+    const langPrefix=zh?'/zh':'/en';
+    const routes={h:`${langPrefix}/`,f:`${langPrefix}/forest/`,n:`${langPrefix}/notebook/`,m:`${langPrefix}/notes/`,b:'/zh/blog/'};
+    if(routes[low]){event.preventDefault();location.href=routes[low];}
+    return;
+  }
+  if(low==='g'){
+    chordPrefix='g';clearTimeout(chordTimer);
+    chordTimer=setTimeout(()=>{chordPrefix='';},900);
+    return;
+  }
+  if(low==='t'){
+    event.preventDefault();
+    applySiteTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true);
   }
 });
+
+// Zero-listener back-to-top button using IntersectionObserver.
+const backTopBtn=q('[data-back-to-top]');
+if(backTopBtn){
+  backTopBtn.addEventListener('click',()=>{
+    const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+  });
+  if(window.IntersectionObserver){
+    const topMark=document.createElement('div');
+    topMark.setAttribute('aria-hidden','true');
+    topMark.style.cssText='position:absolute;top:0;left:0;width:1px;height:680px;pointer-events:none;';
+    document.body.prepend(topMark);
+    new IntersectionObserver(([entry])=>{
+      backTopBtn.hidden=entry.isIntersecting;
+    }).observe(topMark);
+  }
+}
 
 const searchPageRoot=q('[data-search-page]');
 if(searchPageRoot){

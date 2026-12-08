@@ -16,7 +16,6 @@
 <section class="home-section home-nb-section home-reveal" id="investment-notebook" aria-labelledby="home-notebook-title" data-home-tabs="notebook">
   <header class="home-sec-head">
     <div class="home-sec-title">
-      <span class="home-sec-idx">{{ $idx }}</span>
       <div>
         <h2 id="home-notebook-title">{{ if $zh }}投资学笔记{{ else }}Investment notebook{{ end }}</h2>
         <p class="home-sec-sub">{{ if $zh }}已写 {{ .available_count }} / {{ len $map.entries }} 篇 · 从股票与财报到估值组合与 Agent 研究实验{{ else }}{{ .available_count }} / {{ len $map.entries }} entries · Written in Chinese{{ end }}</p>

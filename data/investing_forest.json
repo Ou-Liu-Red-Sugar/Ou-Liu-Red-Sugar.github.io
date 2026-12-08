@@ -1,0 +1,2077 @@
+{
+  "meta": {
+    "graph_version": 46,
+    "schema_version": "2.0",
+    "graph_updated_at": "2026-12-08",
+    "latest_company_as_of": "2026-12-02",
+    "snapshot_date": "2026-12-08",
+    "exported_at": "2026-12-08T05:21:50Z",
+    "identity": "以业务与量为节点的市场三张图（利润表：景气与供需传导；资产负债表：存量、份额与断崖边界；现金流量表：造血、筹资水龙头与反身回路）及第四层跨表勾稽。只放事实、测量与写定规则，不含任何公司的路径、权重或目标价。",
+    "stats": {
+      "companies": 21,
+      "niches": 1,
+      "entities": 36,
+      "modules": 22,
+      "quantities": 336,
+      "income_links": 139,
+      "balance_relations": 55,
+      "cashflow_links": 133,
+      "total_links": 327,
+      "funding_edges": 61,
+      "mirror_entries": 13,
+      "consolidations": 3,
+      "systems": 7,
+      "couplings": 11,
+      "identities": 8,
+      "module_edges": 53,
+      "loops": 16,
+      "module_loops": 45,
+      "chokepoints": 11,
+      "chokepoint_pairs": 148,
+      "monsoons": 10,
+      "boundaries": 42,
+      "postures": 17,
+      "reconciliations": 4,
+      "events": 33
+    }
+  },
+  "sector_groups": {
+    "ai-cloud": {
+      "zh": "云与算力平台",
+      "en": "Cloud & AI Compute"
+    },
+    "semis-memory": {
+      "zh": "半导体与存储",
+      "en": "Semis & Memory"
+    },
+    "finance": {
+      "zh": "金融与资管",
+      "en": "Finance & Credit"
+    },
+    "industrial-power": {
+      "zh": "工业电力与国防",
+      "en": "Industrial, Power & Defense"
+    },
+    "healthcare": {
+      "zh": "医疗与医药",
+      "en": "Healthcare & Pharma"
+    },
+    "niche": {
+      "zh": "生态位专题",
+      "en": "Ecosystem Niches"
+    }
+  },
+  "modules": [
+    {
+      "id": "M.MACRO",
+      "name": "宏观与流动性",
+      "statement": "income",
+      "tier": 0,
+      "companies": [],
+      "quantity_count": 25
+    },
+    {
+      "id": "M.CREDIT",
+      "name": "信用市场",
+      "statement": "balance",
+      "tier": 0,
+      "companies": [],
+      "quantity_count": 9
+    },
+    {
+      "id": "M.EQUITY",
+      "name": "股票市场与估值",
+      "statement": "balance",
+      "tier": 0,
+      "companies": [],
+      "quantity_count": 8
+    },
+    {
+      "id": "M.CSP-FIN",
+      "name": "云厂商现金流与资产负债表",
+      "statement": "cashflow",
+      "tier": 1,
+      "companies": [],
+      "quantity_count": 34
+    },
+    {
+      "id": "M.CSP-CAPEX",
+      "name": "云厂商资本开支",
+      "statement": "cashflow",
+      "tier": 1,
+      "companies": [
+        "ORCL"
+      ],
+      "quantity_count": 7
+    },
+    {
+      "id": "M.NEOCLOUD",
+      "name": "新云厂商",
+      "statement": "cashflow",
+      "tier": 1,
+      "companies": [
+        "CRWV"
+      ],
+      "quantity_count": 8
+    },
+    {
+      "id": "M.COMPUTE",
+      "name": "AI 算力与机柜",
+      "statement": "income",
+      "tier": 2,
+      "companies": [
+        "AVGO",
+        "NVDA"
+      ],
+      "quantity_count": 22
+    },
+    {
+      "id": "M.FOUNDRY",
+      "name": "晶圆与设备",
+      "statement": "income",
+      "tier": 2,
+      "companies": [
+        "ASML",
+        "INTC",
+        "TSM",
+        "ADVANCED-NODE"
+      ],
+      "quantity_count": 19
+    },
+    {
+      "id": "M.MEMORY",
+      "name": "存储",
+      "statement": "income",
+      "tier": 2,
+      "companies": [
+        "MU"
+      ],
+      "quantity_count": 15
+    },
+    {
+      "id": "M.OEM",
+      "name": "服务器与 PC 厂商",
+      "statement": "income",
+      "tier": 2,
+      "companies": [],
+      "quantity_count": 7
+    },
+    {
+      "id": "M.CLOUD-REV",
+      "name": "云与广告收入",
+      "statement": "income",
+      "tier": 3,
+      "companies": [
+        "AMZN",
+        "GOOGL",
+        "META",
+        "MSFT"
+      ],
+      "quantity_count": 13
+    },
+    {
+      "id": "M.BROKER",
+      "name": "券商与市场活动",
+      "statement": "balance",
+      "tier": 0,
+      "companies": [],
+      "quantity_count": 6
+    },
+    {
+      "id": "M.HEALTH-COST",
+      "name": "医疗服务价格与利用",
+      "statement": "income",
+      "tier": 1,
+      "companies": [],
+      "quantity_count": 16
+    },
+    {
+      "id": "M.HEALTH",
+      "name": "医疗支付与服务",
+      "statement": "income",
+      "tier": 3,
+      "companies": [
+        "UNH"
+      ],
+      "quantity_count": 64
+    },
+    {
+      "id": "M.INDUSTRIAL",
+      "name": "机械、建筑、矿业与发电设备",
+      "statement": "income",
+      "tier": 3,
+      "companies": [
+        "CAT",
+        "CMI"
+      ],
+      "quantity_count": 24
+    },
+    {
+      "id": "M.PHARMA",
+      "name": "医药",
+      "statement": "income",
+      "tier": 3,
+      "companies": [
+        "LLY"
+      ],
+      "quantity_count": 9
+    },
+    {
+      "id": "M.DEFENSE",
+      "name": "国防预算与采购",
+      "statement": "income",
+      "tier": 1,
+      "companies": [],
+      "quantity_count": 3
+    },
+    {
+      "id": "M.AIRLINE",
+      "name": "航空运输与燃料",
+      "statement": "income",
+      "tier": 3,
+      "companies": [],
+      "quantity_count": 3
+    },
+    {
+      "id": "M.AERO-DEF",
+      "name": "航空航天与国防制造",
+      "statement": "income",
+      "tier": 3,
+      "companies": [
+        "RTX"
+      ],
+      "quantity_count": 14
+    },
+    {
+      "id": "M.BANKING",
+      "name": "商业银行与信贷传导",
+      "statement": "balance",
+      "tier": 0,
+      "companies": [
+        "JPM"
+      ],
+      "quantity_count": 10
+    },
+    {
+      "id": "M.ASSET-MGMT",
+      "name": "资管、私募信贷与险资水源",
+      "statement": "cashflow",
+      "tier": 0,
+      "companies": [
+        "APO",
+        "BLK"
+      ],
+      "quantity_count": 11
+    },
+    {
+      "id": "M.POWER-GRID",
+      "name": "发电设备、电网变压器与并网瓶颈",
+      "statement": "income",
+      "tier": 2,
+      "companies": [
+        "GEV"
+      ],
+      "quantity_count": 9
+    }
+  ],
+  "module_edges": [
+    {
+      "from": "M.AIRLINE",
+      "to": "M.AERO-DEF",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.ASSET-MGMT",
+      "to": "M.CSP-FIN",
+      "count": 2,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.ASSET-MGMT",
+      "to": "M.NEOCLOUD",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.BANKING",
+      "to": "M.CREDIT",
+      "count": 2,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.CLOUD-REV",
+      "to": "M.CSP-FIN",
+      "count": 4,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.CLOUD-REV",
+      "to": "M.EQUITY",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.COMPUTE",
+      "to": "M.CSP-CAPEX",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.COMPUTE",
+      "to": "M.CSP-FIN",
+      "count": 2,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.COMPUTE",
+      "to": "M.FOUNDRY",
+      "count": 2,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.COMPUTE",
+      "to": "M.OEM",
+      "count": 2,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.CREDIT",
+      "to": "M.AERO-DEF",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.CREDIT",
+      "to": "M.ASSET-MGMT",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.CREDIT",
+      "to": "M.CSP-FIN",
+      "count": 7,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.CREDIT",
+      "to": "M.FOUNDRY",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.CREDIT",
+      "to": "M.HEALTH",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.CREDIT",
+      "to": "M.INDUSTRIAL",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.CREDIT",
+      "to": "M.NEOCLOUD",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.CREDIT",
+      "to": "M.OEM",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.CREDIT",
+      "to": "M.PHARMA",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.CSP-CAPEX",
+      "to": "M.CLOUD-REV",
+      "count": 3,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.CSP-CAPEX",
+      "to": "M.COMPUTE",
+      "count": 6,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.CSP-CAPEX",
+      "to": "M.CSP-FIN",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.CSP-CAPEX",
+      "to": "M.FOUNDRY",
+      "count": 2,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.CSP-CAPEX",
+      "to": "M.INDUSTRIAL",
+      "count": 6,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.CSP-CAPEX",
+      "to": "M.MEMORY",
+      "count": 3,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.CSP-CAPEX",
+      "to": "M.NEOCLOUD",
+      "count": 3,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.CSP-CAPEX",
+      "to": "M.OEM",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.CSP-CAPEX",
+      "to": "M.POWER-GRID",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.CSP-FIN",
+      "to": "M.CLOUD-REV",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.CSP-FIN",
+      "to": "M.COMPUTE",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.CSP-FIN",
+      "to": "M.CREDIT",
+      "count": 2,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.CSP-FIN",
+      "to": "M.CSP-CAPEX",
+      "count": 21,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.CSP-FIN",
+      "to": "M.POWER-GRID",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.DEFENSE",
+      "to": "M.AERO-DEF",
+      "count": 2,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.EQUITY",
+      "to": "M.ASSET-MGMT",
+      "count": 2,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.EQUITY",
+      "to": "M.BROKER",
+      "count": 3,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.EQUITY",
+      "to": "M.CREDIT",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.EQUITY",
+      "to": "M.CSP-FIN",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.EQUITY",
+      "to": "M.FOUNDRY",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.EQUITY",
+      "to": "M.NEOCLOUD",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.HEALTH-COST",
+      "to": "M.HEALTH",
+      "count": 15,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.MACRO",
+      "to": "M.AIRLINE",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.MACRO",
+      "to": "M.ASSET-MGMT",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.MACRO",
+      "to": "M.BANKING",
+      "count": 2,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.MACRO",
+      "to": "M.BROKER",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.MACRO",
+      "to": "M.CREDIT",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.MACRO",
+      "to": "M.CSP-FIN",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.MACRO",
+      "to": "M.EQUITY",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.MEMORY",
+      "to": "M.OEM",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.NEOCLOUD",
+      "to": "M.COMPUTE",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.NEOCLOUD",
+      "to": "M.INDUSTRIAL",
+      "count": 2,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.NEOCLOUD",
+      "to": "M.OEM",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.PHARMA",
+      "to": "M.HEALTH-COST",
+      "count": 1,
+      "primary_statement": "income"
+    }
+  ],
+  "companies": [
+    {
+      "id": "AMZN",
+      "entity_id": "AMZN",
+      "kind": "forest",
+      "name": "Amazon（AMZN）",
+      "as_of": "2026-12-02",
+      "primary_module": "M.CLOUD-REV",
+      "primary_module_name": "云与广告收入",
+      "sector_group": "ai-cloud",
+      "sector_label": "云与算力平台",
+      "ocf_basis": "对冲",
+      "fcf_basis": "庞氏",
+      "present_short": "业务现在在哪里：Amazon 是两门生意。零售加广告（北美与国际）每季收入约 1560 亿美元、营业利润率 6.6%，其中广告每季约 196 亿、增长快于零售，推着这块的利润率往上走…",
+      "paths": [
+        {
+          "id": "A1",
+          "name": "AWS 按管理层说的长，利润率守在三成以上",
+          "weight": 0.36
+        },
+        {
+          "id": "A2",
+          "name": "AI 的单位经济变差：推理价格下得比成本快",
+          "weight": 0.22
+        },
+        {
+          "id": "A4",
+          "name": "电力和产能受限：长得慢一些，但利润率高",
+          "weight": 0.2
+        },
+        {
+          "id": "A3",
+          "name": "AI 客户放缓、产能过剩",
+          "weight": 0.12
+        }
+      ],
+      "residual": 0.1,
+      "chokepoint_count": 5,
+      "exposure_count": 9
+    },
+    {
+      "id": "APO",
+      "entity_id": "APO",
+      "kind": "forest",
+      "name": "Apollo Global Management, Inc.（APO）",
+      "as_of": "2026-11-29",
+      "primary_module": "M.ASSET-MGMT",
+      "primary_module_name": "资管、私募信贷与险资水源",
+      "sector_group": "finance",
+      "sector_label": "金融与资管",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "Apollo 已成为华尔街『非银私募信贷发起 + 退休年金资产负债表』一体化范式的旗舰，也是承接 AI 数据中心与晶圆厂表外重资产融资的核心影子银行水源。…",
+      "paths": [
+        {
+          "id": "AP1",
+          "name": "投资级私募发起飞轮兑现：FRE 高增与 Athene 净利差企稳回升",
+          "weight": 0.38
+        },
+        {
+          "id": "AP2",
+          "name": "年金负债成本粘性与私募利差收敛：FRE 稳健但 SRE 利差受压",
+          "weight": 0.38
+        },
+        {
+          "id": "AP3",
+          "name": "信用周期恶化与算力/结构化 SPV 违约重估：利差收缩叠加百慕大资本收紧",
+          "weight": 0.14
+        }
+      ],
+      "residual": 0.1,
+      "chokepoint_count": 0,
+      "exposure_count": 9
+    },
+    {
+      "id": "ASML",
+      "entity_id": "ASML",
+      "kind": "forest",
+      "name": "ASML Holding N.V.（Euronext ASML，纳斯达克 ASML；美国上市的是普通股本身）",
+      "as_of": "2026-12-02",
+      "primary_module": "M.FOUNDRY",
+      "primary_module_name": "晶圆与设备",
+      "sector_group": "semis-memory",
+      "sector_label": "半导体与存储",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "2026 年三季度销售 11.70 亿欧元（系统 84 亿：EUV 4.10 亿含 1 台 High-NA、非 EUV 4.30 亿；装机量管理 3.30 亿），毛利 57.5%；四季度指引 14.2–15.2 0亿、毛利约 57%…",
+      "paths": [
+        {
+          "id": "A1",
+          "name": "按产能出货、提价落地",
+          "weight": 0.42
+        },
+        {
+          "id": "A2",
+          "name": "订单转降、积压缓冲",
+          "weight": 0.33
+        },
+        {
+          "id": "A3",
+          "name": "中国被切掉，单价与服务受损",
+          "weight": 0.15
+        },
+        {
+          "id": "A4",
+          "name": "短缺到 2030：产能再扩、提价更多",
+          "weight": 0.05
+        }
+      ],
+      "residual": 0.05,
+      "chokepoint_count": 2,
+      "exposure_count": 10
+    },
+    {
+      "id": "AVGO",
+      "entity_id": "AVGO",
+      "kind": "forest",
+      "name": "AVGO",
+      "as_of": "2026-11-29",
+      "primary_module": "M.COMPUTE",
+      "primary_module_name": "AI 算力与机柜",
+      "sector_group": "semis-memory",
+      "sector_label": "半导体与存储",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "",
+      "paths": [
+        {
+          "id": "A2",
+          "name": "定制 XPU 稳健扩张但整机毛利稀释与 VCF 续约常态化",
+          "weight": 0.36
+        },
+        {
+          "id": "A1",
+          "name": "AI XPV 超百亿规模化与 VCF 高粘性复利",
+          "weight": 0.28
+        },
+        {
+          "id": "A3",
+          "name": "买方融资剪刀差触发 720 亿 SPV 担保赔付与 1,268 亿锁量反噬",
+          "weight": 0.22
+        },
+        {
+          "id": "A4",
+          "name": "超大规模客户 COT 自研去中介化与虚拟化开源替代",
+          "weight": 0.08
+        }
+      ],
+      "residual": 0.06,
+      "chokepoint_count": 1,
+      "exposure_count": 9
+    },
+    {
+      "id": "BLK",
+      "entity_id": "BLK",
+      "kind": "forest",
+      "name": "BlackRock, Inc.（BLK）",
+      "as_of": "2026-11-29",
+      "primary_module": "M.ASSET-MGMT",
+      "primary_module_name": "资管、私募信贷与险资水源",
+      "sector_group": "finance",
+      "sector_label": "金融与资管",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "BlackRock 在 2024–2026 年完成了创立以来最大规模的战略重塑：通过接连整合 GIP（基础设施）、Preqin（私募数据）与 HPS（私募信贷）…",
+      "paths": [
+        {
+          "id": "BL1",
+          "name": "公私募一体化与 Aladdin+Preqin 飞轮全面兑现：高费率私募占比跃升",
+          "weight": 0.38
+        },
+        {
+          "id": "BL2",
+          "name": "权益市场常态化与被动费率温和磨底：GIP/HPS 按基准整合",
+          "weight": 0.38
+        },
+        {
+          "id": "BL3",
+          "name": "风险资产回撤叠加私募信贷募资放缓与机构费率挤压",
+          "weight": 0.16
+        }
+      ],
+      "residual": 0.08,
+      "chokepoint_count": 0,
+      "exposure_count": 9
+    },
+    {
+      "id": "CAT",
+      "entity_id": "CAT",
+      "kind": "forest",
+      "name": "Caterpillar（CAT）",
+      "as_of": "2026-12-02",
+      "primary_module": "M.INDUSTRIAL",
+      "primary_module_name": "机械、建筑、矿业与发电设备",
+      "sector_group": "industrial-power",
+      "sector_label": "工业电力与国防",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "业务现在在哪里：全面上行，但各块业务处在周期的不同段。三季度收入 206.8 亿美元（+17%），调整后营业利润率 20.6%（含 1.28 亿 IEEPA 关税退款）；积压 780 亿（同比约 +96%），58% 在 12 个月内交付。…",
+      "paths": [
+        {
+          "id": "C1",
+          "name": "发电结构性上行，建筑与矿业平稳",
+          "weight": 0.39
+        },
+        {
+          "id": "C2",
+          "name": "发电业务退潮：订单下降、推迟，新增产能闲置",
+          "weight": 0.19
+        },
+        {
+          "id": "C3",
+          "name": "建筑先转向（2027 年），矿业随后（2028 年），发电照中值",
+          "weight": 0.18
+        },
+        {
+          "id": "C5",
+          "name": "发电建设潮延续到 2030 年代、服务抬高周期中值，建筑与矿业不转向（共识的世界）",
+          "weight": 0.11
+        },
+        {
+          "id": "C4",
+          "name": "三块一起下行，加信用转向",
+          "weight": 0.08
+        }
+      ],
+      "residual": 0.05,
+      "chokepoint_count": 2,
+      "exposure_count": 11
+    },
+    {
+      "id": "CMI",
+      "entity_id": "CMI",
+      "kind": "forest",
+      "name": "Cummins Inc.（NYSE: CMI）",
+      "as_of": "2026-12-02",
+      "primary_module": "M.INDUSTRIAL",
+      "primary_module_name": "机械、建筑、矿业与发电设备",
+      "sector_group": "industrial-power",
+      "sector_label": "工业电力与国防",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "业务现在在哪里：两台发动机在同时转。第一台是数据中心发电：全渠道数据中心收入从 2025 年 35 亿到 2026 年约 50 亿（5 月指引中值，Q3 未重申金额，发电收入 +15%–25% 维持），发电系统分部前九个月 EBITDA 率 26.3%…",
+      "paths": [
+        {
+          "id": "P1",
+          "name": "数据中心发电继续增长到 2028 年（管理层的路线），卡车 2027 年持平、2028 年小幅增长",
+          "weight": 0.32
+        },
+        {
+          "id": "P4",
+          "name": "数据中心发电 2027 年到达高位、2028 年持平，卡车 2027 年持平、2028 年小幅增长",
+          "weight": 0.31
+        },
+        {
+          "id": "P2",
+          "name": "数据中心发电 2028 年下降（州级暂停与融资收紧使全球需求低于康明斯的产能），卡车平稳",
+          "weight": 0.15
+        },
+        {
+          "id": "P3",
+          "name": "AI 资本开支收缩，发电订单断崖，叠加工业衰退",
+          "weight": 0.09
+        },
+        {
+          "id": "P5",
+          "name": "数据中心与卡车同时强：2027 年收入近一成、利润率接近 2030 目标（覆盖共识的世界）",
+          "weight": 0.05
+        }
+      ],
+      "residual": 0.08,
+      "chokepoint_count": 2,
+      "exposure_count": 11
+    },
+    {
+      "id": "CRWV",
+      "entity_id": "CRWV",
+      "kind": "forest",
+      "name": "CoreWeave（CRWV）",
+      "as_of": "2026-11-29",
+      "primary_module": "M.NEOCLOUD",
+      "primary_module_name": "新云厂商",
+      "sector_group": "ai-cloud",
+      "sector_label": "云与算力平台",
+      "ocf_basis": "投机",
+      "fcf_basis": "庞氏",
+      "present_short": "业务现在在哪里（截至 2026-11-29，纳入 2026Q3 10-Q）：CoreWeave 把 NVIDIA GPU 集群按多年期照付不议合同租给云厂商与 AI 实验室。…",
+      "paths": [
+        {
+          "id": "P2",
+          "name": "交付推迟、钱变贵，增长慢一年",
+          "weight": 0.25
+        },
+        {
+          "id": "P5",
+          "name": "业务按期，但钱很贵、股本稀释重",
+          "weight": 0.23
+        },
+        {
+          "id": "P1",
+          "name": "合同按期变成收入，融资照常、稍贵",
+          "weight": 0.22
+        },
+        {
+          "id": "P3",
+          "name": "大客户付不起或信用断裂，扩张停下",
+          "weight": 0.12
+        },
+        {
+          "id": "P4",
+          "name": "提价和续约超预期，资金成本回落",
+          "weight": 0.08
+        }
+      ],
+      "residual": 0.1,
+      "chokepoint_count": 3,
+      "exposure_count": 10
+    },
+    {
+      "id": "GEV",
+      "entity_id": "GEV",
+      "kind": "forest",
+      "name": "GE Vernova Inc.（GEV）",
+      "as_of": "2026-11-29",
+      "primary_module": "M.POWER-GRID",
+      "primary_module_name": "发电设备、电网变压器与并网瓶颈",
+      "sector_group": "industrial-power",
+      "sector_label": "工业电力与国防",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "GE Vernova 已成为北美与全球 AI 数据中心通电及电网升级最核心的物理卡脖子卖方寡头。2026Q3 单季收入 126.4 亿美元（同比 +27%，内生 +18%），单季新签订单高达 293 亿美元（内生暴增 +96%…",
+      "paths": [
+        {
+          "id": "G2",
+          "name": "在手 1,967 亿积压高确定性交付但预收款洪峰见顶：2029 后新机利润率回归常态",
+          "weight": 0.4
+        },
+        {
+          "id": "G1",
+          "name": "燃气轮机与高压电网二十年超级周期：高价积压转产 + 130GW+ 长协服务高毛利锁定",
+          "weight": 0.28
+        },
+        {
+          "id": "G3",
+          "name": "AI 园区推迟与竞争对手扩产：槽位预约协议（58 GW）部分弃单重谈与并购整合摩擦",
+          "weight": 0.2
+        },
+        {
+          "id": "G4",
+          "name": "全球电网重构 + SMR 小型模块化核电商业化放量：开启第二垄断极",
+          "weight": 0.06
+        }
+      ],
+      "residual": 0.06,
+      "chokepoint_count": 1,
+      "exposure_count": 10
+    },
+    {
+      "id": "GOOGL",
+      "entity_id": "GOOGL",
+      "kind": "forest",
+      "name": "Alphabet",
+      "as_of": "2026-12-02",
+      "primary_module": "M.CLOUD-REV",
+      "primary_module_name": "云与广告收入",
+      "sector_group": "ai-cloud",
+      "sector_label": "云与算力平台",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "",
+      "paths": [
+        {
+          "id": "G1",
+          "name": "AI 投资按积压兑现：Cloud 与 TPU 接住资本开支，资本开支 2027 年见顶、2029 年消化以后随需求回升，Search 稳在高个位数增长",
+          "weight": 0.35
+        },
+        {
+          "id": "G3",
+          "name": "Search 被 AI 答案引擎侵蚀：商业查询流向聊天产品，Search 增长掉到零附近；Cloud 照积压",
+          "weight": 0.17
+        },
+        {
+          "id": "G2",
+          "name": "需求端转向（2027 年下半年起）：AI 实验室融资不顺、积压重谈，资本开支在 2028 年砍下来，兜底与回购被叫",
+          "weight": 0.15
+        },
+        {
+          "id": "G5",
+          "name": "AI 的全栈赢家（覆盖共识的世界）：Search 借 AI Mode 回到两位数、TPU 成为第二个 AI 芯片来源，Cloud 2028 年约 3600 亿",
+          "weight": 0.13
+        },
+        {
+          "id": "G4",
+          "name": "广告衰退（2027 年）：宏观下行，Services 一年约 −4% 后恢复；Cloud 放慢",
+          "weight": 0.1
+        }
+      ],
+      "residual": 0.1,
+      "chokepoint_count": 6,
+      "exposure_count": 9
+    },
+    {
+      "id": "INTC",
+      "entity_id": "INTC",
+      "kind": "forest",
+      "name": "Intel Corporation（纳斯达克 INTC）",
+      "as_of": "2026-12-02",
+      "primary_module": "M.FOUNDRY",
+      "primary_module_name": "晶圆与设备",
+      "sector_group": "semis-memory",
+      "sector_label": "半导体与存储",
+      "ocf_basis": "对冲",
+      "fcf_basis": "投机",
+      "present_short": "2026 年三季度收入 165.1 亿美元，DCAI 73.2 亿（同比 +78%，需求超过供给），CCPG 81.0 亿（存储短缺让 PC 走弱）。代工收入多是内部的，外部只有 411 百万美元；前九个月代工经营亏损 6.40 亿。…",
+      "paths": [
+        {
+          "id": "I1",
+          "name": "服务器满载、14A 拿到客户",
+          "weight": 0.42
+        },
+        {
+          "id": "I2",
+          "name": "消化：PC 与服务器同时放慢，代工继续亏",
+          "weight": 0.33
+        },
+        {
+          "id": "I3",
+          "name": "美国产能的政策溢价",
+          "weight": 0.15
+        },
+        {
+          "id": "I4",
+          "name": "短缺到 2030：服务器与外部代工都起来",
+          "weight": 0.05
+        }
+      ],
+      "residual": 0.05,
+      "chokepoint_count": 1,
+      "exposure_count": 10
+    },
+    {
+      "id": "JPM",
+      "entity_id": "JPM",
+      "kind": "forest",
+      "name": "JPMorgan Chase & Co.（JPM）",
+      "as_of": "2026-11-29",
+      "primary_module": "M.BANKING",
+      "primary_module_name": "商业银行与信贷传导",
+      "sector_group": "finance",
+      "sector_label": "金融与资管",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "JPMorgan Chase 是美国商业银行与资本市场体系的绝对中枢：2026Q3 总资产逾 5 万亿美元，总存款 2.781 万亿美元（贷存比约 56%），普通股权益 3,513.3 亿美元…",
+      "paths": [
+        {
+          "id": "J2",
+          "name": "存款重定价与巴塞尔资本约束：ROTCE 向大行中枢温和收敛",
+          "weight": 0.4
+        },
+        {
+          "id": "J1",
+          "name": "高利率陡峭曲线软着陆与投行复苏：超额 ROTCE 长半衰期维持",
+          "weight": 0.35
+        },
+        {
+          "id": "J3",
+          "name": "工商业与消费信贷违约上行叠加非银传染：拨备吞噬超额回报",
+          "weight": 0.17
+        }
+      ],
+      "residual": 0.08,
+      "chokepoint_count": 10,
+      "exposure_count": 9
+    },
+    {
+      "id": "LLY",
+      "entity_id": "LLY",
+      "kind": "forest",
+      "name": "Eli Lilly（LLY）",
+      "as_of": "2026-12-02",
+      "primary_module": "M.PHARMA",
+      "primary_module_name": "医药",
+      "sector_group": "healthcare",
+      "sector_label": "医疗与医药",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "业务现在在哪里：Lilly 处在量驱动的超高速增长期。三季度收入 244 亿美元，增长 39%：量 +53%、价 −15%。两款 tirzepatide（Mounjaro 107 亿、Zepbound 54 亿）占收入的三分之二。…",
+      "paths": [
+        {
+          "id": "L1",
+          "name": "量远快于价降（价降维持现状），Medicare 转为长期覆盖",
+          "weight": 0.45
+        },
+        {
+          "id": "L2",
+          "name": "价格战加速：价降得比现在快",
+          "weight": 0.2
+        },
+        {
+          "id": "L4",
+          "name": "下一代接上、份额继续扩大",
+          "weight": 0.15
+        },
+        {
+          "id": "L3",
+          "name": "量放慢，产能过剩",
+          "weight": 0.1
+        }
+      ],
+      "residual": 0.1,
+      "chokepoint_count": 5,
+      "exposure_count": 10
+    },
+    {
+      "id": "META",
+      "entity_id": "META",
+      "kind": "forest",
+      "name": "Meta Platforms, Inc.（META）",
+      "as_of": "2026-11-29",
+      "primary_module": "M.CLOUD-REV",
+      "primary_module_name": "云与广告收入",
+      "sector_group": "ai-cloud",
+      "sector_label": "云与算力平台",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "Meta 正处于广告现金牛极度强劲与 AI 重资产承诺极度激进的剧烈撕裂之中。2026Q3 合并收入达 646.0 亿美元（同比 +26%），其中 Family of Apps 贡献 641.6 亿美元（广告曝光 +10%、广告均价 +14%、日活达…",
+      "paths": [
+        {
+          "id": "F2",
+          "name": "无云合同缓冲的 4,545 亿承诺进入折旧洪峰：广告稳健但自由现金流受压",
+          "weight": 0.38
+        },
+        {
+          "id": "F1",
+          "name": "AI 推荐与自动化广告引擎持续提效：吸收百亿折旧并收窄 RL 亏损",
+          "weight": 0.28
+        },
+        {
+          "id": "F3",
+          "name": "宏观广告逆风叠加开源模型无直接收费：重演 2022 式资本错配",
+          "weight": 0.22
+        },
+        {
+          "id": "F4",
+          "name": "WhatsApp 商业智能体与 AI 眼镜硬件突破开辟第二变现极",
+          "weight": 0.06
+        }
+      ],
+      "residual": 0.06,
+      "chokepoint_count": 1,
+      "exposure_count": 9
+    },
+    {
+      "id": "MSFT",
+      "entity_id": "MSFT",
+      "kind": "forest",
+      "name": "Microsoft Corporation（MSFT）",
+      "as_of": "2026-11-29",
+      "primary_module": "M.CLOUD-REV",
+      "primary_module_name": "云与广告收入",
+      "sector_group": "ai-cloud",
+      "sector_label": "云与算力平台",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "Microsoft 正在经历从轻资产高毛利企业软件垄断者向全球最大超大规模 AI 算力房东与智能体平台的结构性蜕变。2026 年 9 月起公司将业务重组为两大新分部：FY27Q1（截至 2026-09-30）总收入 922.8 亿美元（同比 +19%）…",
+      "paths": [
+        {
+          "id": "M2",
+          "name": "算力折旧爬坡与 3,646 亿表外租约消化：高增降速与利润率回落",
+          "weight": 0.38
+        },
+        {
+          "id": "M1",
+          "name": "企业 Agentic Copilot 与 Azure 推理规模变现（共识偏上）",
+          "weight": 0.3
+        },
+        {
+          "id": "M3",
+          "name": "OpenAI 集中度重谈与超大规模机房闲置反噬",
+          "weight": 0.2
+        },
+        {
+          "id": "M4",
+          "name": "企业级自主智能体操作系统垄断：座席 ARPU 跃迁",
+          "weight": 0.06
+        }
+      ],
+      "residual": 0.06,
+      "chokepoint_count": 1,
+      "exposure_count": 9
+    },
+    {
+      "id": "MU",
+      "entity_id": "MU",
+      "kind": "forest",
+      "name": "Micron Technology, Inc.",
+      "as_of": "2026-12-02",
+      "primary_module": "M.MEMORY",
+      "primary_module_name": "存储",
+      "sector_group": "semis-memory",
+      "sector_label": "半导体与存储",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "",
+      "paths": [
+        {
+          "id": "M2",
+          "name": "基准共识世界：2027 登顶、2028H2–2030 供给释压回归高阶寡头中枢",
+          "weight": 0.36
+        },
+        {
+          "id": "M3",
+          "name": "经典资本开支周期反噬：2027H2 云厂消化与全行业扩产过剩硬着陆",
+          "weight": 0.24
+        },
+        {
+          "id": "M1",
+          "name": "AI 内存战略资产化：长约锁利与高平台长牛",
+          "weight": 0.22
+        },
+        {
+          "id": "M4",
+          "name": "结构性失守：HBM4 份额受压、常规存储被挤压与深度周期亏损",
+          "weight": 0.12
+        }
+      ],
+      "residual": 0.06,
+      "chokepoint_count": 1,
+      "exposure_count": 10
+    },
+    {
+      "id": "NVDA",
+      "entity_id": "NVDA",
+      "kind": "forest",
+      "name": "NVIDIA Corporation（NVDA）",
+      "as_of": "2026-11-29",
+      "primary_module": "M.COMPUTE",
+      "primary_module_name": "AI 算力与机柜",
+      "sector_group": "semis-memory",
+      "sector_label": "半导体与存储",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "NVIDIA 正处于人类商业史上罕见的硬件利润扩张极值，同时也已深度演变为下游 AI 生态的最大股权金主与表外信用担保人。FY27Q3（截至 2026-10-25）单季收入达 1,158.4 亿美元（同比 +103%）…",
+      "paths": [
+        {
+          "id": "N2",
+          "name": "推理商品化与自研 ASIC 分流：近端兑现但护城河半衰期缩短",
+          "weight": 0.34
+        },
+        {
+          "id": "N1",
+          "name": "Rubin–Feynman AI 工厂长牛与 CUDA 护城河长半衰期",
+          "weight": 0.28
+        },
+        {
+          "id": "N3",
+          "name": "买方现金流剪刀差触发算力消化期：锁量承诺与生态担保反噬",
+          "weight": 0.24
+        },
+        {
+          "id": "N4",
+          "name": "主权与物理 AI 第二曲线超预期爆发",
+          "weight": 0.06
+        }
+      ],
+      "residual": 0.08,
+      "chokepoint_count": 1,
+      "exposure_count": 10
+    },
+    {
+      "id": "ORCL",
+      "entity_id": "ORCL",
+      "kind": "forest",
+      "name": "Oracle Corporation（ORCL）",
+      "as_of": "2026-11-29",
+      "primary_module": "M.CSP-CAPEX",
+      "primary_module_name": "云厂商资本开支",
+      "sector_group": "ai-cloud",
+      "sector_label": "云与算力平台",
+      "ocf_basis": "对冲",
+      "fcf_basis": "庞氏",
+      "present_short": "Oracle 是五大超大规模算力建设者中杠杆最激进、现金流与表外承诺张力最极端的『高收益边缘庞氏扩张体』。利润表与积压端极为耀眼：FY27Q1（截至 2026-08-31）总收入 193.5 亿美元（+30%）…",
+      "paths": [
+        {
+          "id": "O2",
+          "name": "融资窗口收窄与 6 年折旧保护退潮：7.5%+ 边际债息与持续股本摊薄消化 RPO",
+          "weight": 0.38
+        },
+        {
+          "id": "O3",
+          "name": "投资级降级触发融资窗口关上与前沿客户合同重谈：2,880 亿长租刚性反噬",
+          "weight": 0.26
+        },
+        {
+          "id": "O1",
+          "name": "6,640 亿 RPO 顺利转产兑现投资者日蓝图：FY29 自由现金流强劲转正",
+          "weight": 0.24
+        },
+        {
+          "id": "O4",
+          "name": "主权 AI 云与企业多云数据库全面爆发：超额兑现 FY30 2,250 亿目标",
+          "weight": 0.06
+        }
+      ],
+      "residual": 0.06,
+      "chokepoint_count": 1,
+      "exposure_count": 9
+    },
+    {
+      "id": "RTX",
+      "entity_id": "RTX",
+      "kind": "forest",
+      "name": "RTX Corporation（NYSE: RTX）",
+      "as_of": "2026-12-02",
+      "primary_module": "M.AERO-DEF",
+      "primary_module_name": "航空航天与国防制造",
+      "sector_group": "industrial-power",
+      "sector_label": "工业电力与国防",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "业务现在在哪里：民航与国防两台发动机同时在高位。民航（2025 年收入的 48%）三季度售后有机 +16%，而全球客运量同比 -0.5%——售后现在由 GTF 维修产能、出保机队和价格驱动，不跟当月客运量…",
+      "paths": [
+        {
+          "id": "P1",
+          "name": "两台发动机继续：油价经绕行通道回落、售后有韧性、导弹逐步爬坡",
+          "weight": 0.33
+        },
+        {
+          "id": "P3",
+          "name": "停火与国会换手：油价更快回落、民航更好，国防放量变慢",
+          "weight": 0.2
+        },
+        {
+          "id": "P2",
+          "name": "战事拖长、油运不恢复：民航放缓到 2027 年底，国防更强",
+          "weight": 0.18
+        },
+        {
+          "id": "P5",
+          "name": "超级周期：导弹提前爬坡，售后与利润率同时超预期",
+          "weight": 0.09
+        },
+        {
+          "id": "P4",
+          "name": "双重逆风：油价冲击转成衰退，国防同时收紧",
+          "weight": 0.07
+        }
+      ],
+      "residual": 0.13,
+      "chokepoint_count": 5,
+      "exposure_count": 12
+    },
+    {
+      "id": "TSM",
+      "entity_id": "TSMC",
+      "kind": "forest",
+      "name": "Taiwan Semiconductor Manufacturing Company（TWSE 2330，NYSE TSM；1 ADR = 5 股）",
+      "as_of": "2026-12-02",
+      "primary_module": "M.FOUNDRY",
+      "primary_module_name": "晶圆与设备",
+      "sector_group": "semis-memory",
+      "sector_label": "半导体与存储",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "2026 年三季度收入 1,494 亿新台币（66.4% 毛利、58.7% 营业利润率），四季度指引营业利润率 56.5%–58.5%（2 纳米爬坡与海外厂稀释）。海外厂的毛利稀释几年内扩大到 3–4 个百分点。…",
+      "paths": [
+        {
+          "id": "T1",
+          "name": "满载与提价：利润率守在五成半上下",
+          "weight": 0.42
+        },
+        {
+          "id": "T2",
+          "name": "消化：利用率回落，利润率回到四成半",
+          "weight": 0.33
+        },
+        {
+          "id": "T3",
+          "name": "碎片化：海外厂更多、成本更高",
+          "weight": 0.15
+        },
+        {
+          "id": "T4",
+          "name": "短缺到 2030：提价更多、利润率更高",
+          "weight": 0.05
+        }
+      ],
+      "residual": 0.05,
+      "chokepoint_count": 2,
+      "exposure_count": 10
+    },
+    {
+      "id": "UNH",
+      "entity_id": "UNH",
+      "kind": "forest",
+      "name": "UnitedHealth Group（UNH）",
+      "as_of": "2026-12-02",
+      "primary_module": "M.HEALTH",
+      "primary_module_name": "医疗支付与服务",
+      "sector_group": "healthcare",
+      "sector_label": "医疗与医药",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "业务现在在修复的后半段。2025 年是断层年：Medicare 资金连续几年低于成本趋势（风险模型 V28 分三年落地、IRA 改 Part D），医疗利用率在多个业务线同时抬升，旧管理层定价跟不上…",
+      "paths": [
+        {
+          "id": "P2",
+          "name": "2027 年按计划兑现，2028 年逆风只抵掉一部分",
+          "weight": 0.36
+        },
+        {
+          "id": "P1",
+          "name": "修复兑现：2027–2028 年回到 13–16% 的长期增速",
+          "weight": 0.21
+        },
+        {
+          "id": "P4",
+          "name": "法律与政策重定价：CMS CRUSH RADV 追溯 + 2028 星级/风险模型规则收紧 + DOJ 和解",
+          "weight": 0.18
+        },
+        {
+          "id": "P3",
+          "name": "成本趋势超出 2027 年的投标假设，修复推迟一年",
+          "weight": 0.12
+        },
+        {
+          "id": "P5",
+          "name": "比计划更好：MA 重新增长、Optum Health 提速，2028 年增速在区间上沿",
+          "weight": 0.03
+        }
+      ],
+      "residual": 0.1,
+      "chokepoint_count": 6,
+      "exposure_count": 12
+    },
+    {
+      "id": "ADVANCED-NODE",
+      "entity_id": "ADVANCED-NODE",
+      "kind": "niche",
+      "name": "先进制程生态位（Advanced Node）",
+      "as_of": "2026-12-02",
+      "primary_module": "M.FOUNDRY",
+      "primary_module_name": "晶圆与设备",
+      "sector_group": "niche",
+      "sector_label": "生态位专题",
+      "ocf_basis": "",
+      "fcf_basis": "",
+      "present_short": "demand: 台积电 2026 年三季度收入 46.720 亿美元（同比 +41.2%），四季度指引 52.3–54.30 亿；管理层说全年美元收入约 +44%。HPC 占 68%，7 纳米及以下占晶圆收入 79%，N2 已占 8%。…",
+      "paths": [
+        {
+          "id": "N1",
+          "name": "供给约束延续到 2028（基线）",
+          "weight": 0.42
+        },
+        {
+          "id": "N2",
+          "name": "2027 下半年起消化",
+          "weight": 0.33
+        },
+        {
+          "id": "N3",
+          "name": "政策与地缘冲击",
+          "weight": 0.15
+        },
+        {
+          "id": "N4",
+          "name": "短缺延续到 2030（超级周期）",
+          "weight": 0.05
+        }
+      ],
+      "residual": 0.05,
+      "chokepoint_count": 2,
+      "exposure_count": 10
+    }
+  ],
+  "top_loops": [
+    {
+      "id": "LOOP-01",
+      "kind": "平衡",
+      "title": "云厂商现金流与资产负债表 ⇄ 信用市场",
+      "scope": "跨模块",
+      "modules": [
+        "M.CSP-FIN",
+        "M.CREDIT"
+      ],
+      "node_count": 2,
+      "link_count": 2
+    },
+    {
+      "id": "LOOP-02",
+      "kind": "加强",
+      "title": "云与广告收入 ⇄ 云厂商现金流与资产负债表 ⇄ 云厂商资本开支",
+      "scope": "跨模块",
+      "modules": [
+        "M.CLOUD-REV",
+        "M.CSP-FIN",
+        "M.CSP-CAPEX"
+      ],
+      "node_count": 3,
+      "link_count": 3
+    },
+    {
+      "id": "LOOP-03",
+      "kind": "平衡",
+      "title": "云厂商资本开支 ⇄ 云厂商现金流与资产负债表",
+      "scope": "跨模块",
+      "modules": [
+        "M.CSP-CAPEX",
+        "M.CSP-FIN"
+      ],
+      "node_count": 3,
+      "link_count": 3
+    },
+    {
+      "id": "LOOP-04",
+      "kind": "加强",
+      "title": "云厂商资本开支 ⇄ 云厂商现金流与资产负债表",
+      "scope": "跨模块",
+      "modules": [
+        "M.CSP-CAPEX",
+        "M.CSP-FIN"
+      ],
+      "node_count": 3,
+      "link_count": 3
+    },
+    {
+      "id": "LOOP-05",
+      "kind": "加强",
+      "title": "云厂商资本开支 ⇄ 云厂商现金流与资产负债表",
+      "scope": "跨模块",
+      "modules": [
+        "M.CSP-CAPEX",
+        "M.CSP-FIN"
+      ],
+      "node_count": 3,
+      "link_count": 3
+    },
+    {
+      "id": "LOOP-06",
+      "kind": "加强",
+      "title": "云厂商资本开支 ⇄ 云与广告收入 ⇄ 云厂商现金流与资产负债表",
+      "scope": "跨模块",
+      "modules": [
+        "M.CSP-CAPEX",
+        "M.CLOUD-REV",
+        "M.CSP-FIN"
+      ],
+      "node_count": 3,
+      "link_count": 3
+    },
+    {
+      "id": "LOOP-07",
+      "kind": "加强",
+      "title": "云厂商资本开支 ⇄ 云与广告收入 ⇄ 云厂商现金流与资产负债表",
+      "scope": "跨模块",
+      "modules": [
+        "M.CSP-CAPEX",
+        "M.CLOUD-REV",
+        "M.CSP-FIN"
+      ],
+      "node_count": 3,
+      "link_count": 3
+    },
+    {
+      "id": "LOOP-08",
+      "kind": "加强",
+      "title": "云厂商现金流与资产负债表 ⇄ 云厂商资本开支 ⇄ 云与广告收入",
+      "scope": "跨模块",
+      "modules": [
+        "M.CSP-FIN",
+        "M.CSP-CAPEX",
+        "M.CLOUD-REV",
+        "M.EQUITY"
+      ],
+      "node_count": 4,
+      "link_count": 4
+    }
+  ],
+  "top_chokepoints": [
+    {
+      "quantity": "Q.IG_OAS",
+      "name": "投资级公司债利差",
+      "module": "M.CREDIT",
+      "module_name": "信用市场",
+      "statement": "balance",
+      "affected_companies": [
+        "ADVANCED-NODE",
+        "AMZN",
+        "ASML",
+        "AVGO",
+        "CAT",
+        "CMI",
+        "CRWV",
+        "GEV",
+        "GOOGL",
+        "JPM",
+        "LLY",
+        "META",
+        "MSFT",
+        "MU",
+        "NVDA",
+        "ORCL",
+        "RTX",
+        "TSM",
+        "UNH"
+      ],
+      "from_modules": [
+        "M.ASSET-MGMT",
+        "M.BANKING",
+        "M.CLOUD-REV",
+        "M.COMPUTE",
+        "M.CSP-CAPEX",
+        "M.CSP-FIN",
+        "M.EQUITY",
+        "M.MACRO"
+      ],
+      "pair_count": 47,
+      "company_count": 19
+    },
+    {
+      "quantity": "Q.CSP.offbs",
+      "name": "云厂商未开始的租赁承诺（表外，合计）",
+      "module": "M.CSP-FIN",
+      "module_name": "云厂商现金流与资产负债表",
+      "statement": "income",
+      "affected_companies": [
+        "ADVANCED-NODE",
+        "AMZN",
+        "ASML",
+        "CAT",
+        "CMI",
+        "CRWV",
+        "GOOGL",
+        "INTC",
+        "JPM",
+        "LLY",
+        "RTX",
+        "TSM",
+        "UNH"
+      ],
+      "from_modules": [
+        "M.ASSET-MGMT",
+        "M.COMPUTE"
+      ],
+      "pair_count": 19,
+      "company_count": 13
+    },
+    {
+      "quantity": "Q.CSP.capex",
+      "name": "大型云厂商资本开支合计",
+      "module": "M.CSP-CAPEX",
+      "module_name": "云厂商资本开支",
+      "statement": "cashflow",
+      "affected_companies": [
+        "AMZN",
+        "CRWV",
+        "GOOGL",
+        "JPM",
+        "LLY",
+        "RTX",
+        "UNH"
+      ],
+      "from_modules": [
+        "M.ASSET-MGMT",
+        "M.COMPUTE"
+      ],
+      "pair_count": 13,
+      "company_count": 7
+    },
+    {
+      "quantity": "Q.CSP.fcf_gap",
+      "name": "资本开支减经营现金流（合计）",
+      "module": "M.CSP-FIN",
+      "module_name": "云厂商现金流与资产负债表",
+      "statement": "income",
+      "affected_companies": [
+        "AMZN",
+        "GOOGL",
+        "JPM",
+        "LLY",
+        "RTX",
+        "UNH"
+      ],
+      "from_modules": [
+        "M.ASSET-MGMT",
+        "M.CLOUD-REV",
+        "M.COMPUTE",
+        "M.CSP-CAPEX",
+        "M.EQUITY"
+      ],
+      "pair_count": 22,
+      "company_count": 6
+    },
+    {
+      "quantity": "Q.CSP.net_issuance",
+      "name": "云厂商净发债（合计）",
+      "module": "M.CSP-FIN",
+      "module_name": "云厂商现金流与资产负债表",
+      "statement": "income",
+      "affected_companies": [
+        "AMZN",
+        "GOOGL",
+        "JPM",
+        "LLY",
+        "RTX",
+        "UNH"
+      ],
+      "from_modules": [
+        "M.ASSET-MGMT",
+        "M.CLOUD-REV",
+        "M.COMPUTE",
+        "M.CSP-CAPEX",
+        "M.EQUITY"
+      ],
+      "pair_count": 22,
+      "company_count": 6
+    },
+    {
+      "quantity": "Q.GOOGL.debt",
+      "name": "Alphabet 债务（长期票据与一年内到期部分）",
+      "module": "M.CSP-FIN",
+      "module_name": "云厂商现金流与资产负债表",
+      "statement": "balance",
+      "affected_companies": [
+        "GOOGL",
+        "JPM"
+      ],
+      "from_modules": [
+        "M.ASSET-MGMT",
+        "M.BANKING",
+        "M.COMPUTE",
+        "M.CREDIT",
+        "M.MACRO"
+      ],
+      "pair_count": 7,
+      "company_count": 2
+    },
+    {
+      "quantity": "Q.GOOGL.equity",
+      "name": "Alphabet 股价",
+      "module": "M.EQUITY",
+      "module_name": "股票市场与估值",
+      "statement": "income",
+      "affected_companies": [
+        "JPM"
+      ],
+      "from_modules": [
+        "M.ASSET-MGMT",
+        "M.CLOUD-REV",
+        "M.COMPUTE",
+        "M.CSP-CAPEX",
+        "M.CSP-FIN"
+      ],
+      "pair_count": 5,
+      "company_count": 1
+    },
+    {
+      "quantity": "Q.SP500",
+      "name": "标普 500 指数",
+      "module": "M.EQUITY",
+      "module_name": "股票市场与估值",
+      "statement": "balance",
+      "affected_companies": [
+        "JPM"
+      ],
+      "from_modules": [
+        "M.ASSET-MGMT",
+        "M.CLOUD-REV",
+        "M.COMPUTE",
+        "M.CSP-CAPEX",
+        "M.CSP-FIN"
+      ],
+      "pair_count": 5,
+      "company_count": 1
+    },
+    {
+      "quantity": "Q.GOOGL.cloud_rev",
+      "name": "Google Cloud 收入",
+      "module": "M.CLOUD-REV",
+      "module_name": "云与广告收入",
+      "statement": "income",
+      "affected_companies": [
+        "JPM"
+      ],
+      "from_modules": [
+        "M.ASSET-MGMT",
+        "M.COMPUTE",
+        "M.CSP-CAPEX",
+        "M.CSP-FIN"
+      ],
+      "pair_count": 4,
+      "company_count": 1
+    },
+    {
+      "quantity": "Q.GOOGL.capex",
+      "name": "Alphabet 资本开支",
+      "module": "M.CSP-CAPEX",
+      "module_name": "云厂商资本开支",
+      "statement": "cashflow",
+      "affected_companies": [
+        "JPM"
+      ],
+      "from_modules": [
+        "M.ASSET-MGMT",
+        "M.COMPUTE",
+        "M.CSP-FIN"
+      ],
+      "pair_count": 3,
+      "company_count": 1
+    }
+  ],
+  "top_mirrors": [
+    {
+      "id": "ME.APO-AVGO-BIGSKY-SPV",
+      "title": "APO 点名 Big Sky 350 亿美元算力资本方案 vs AVGO 两笔 720 亿美元 SPV 机柜残值兜底",
+      "mismatch_kind": "入表边界差",
+      "channel": "担保/合资",
+      "entities": [
+        "APO",
+        "AVGO"
+      ],
+      "elimination_or_plug": "AVGO 申报对首笔 350 亿美元 SPV 未点名交易对手，而 APO 10-Q 跨公司揭晓出资方为 Apollo/Athene、终端用户为 Anthropic…"
+    },
+    {
+      "id": "ME.AI-OFFBS-VS-RPO",
+      "title": "六大科技主体表内首次转净负债与表外租约 vs 五家云商 RPO 及可取消重分类",
+      "mismatch_kind": "入表边界差",
+      "channel": "融资",
+      "entities": [
+        "AMZN",
+        "GOOGL",
+        "MSFT",
+        "META",
+        "ORCL",
+        "CRWV"
+      ],
+      "elimination_or_plug": "表外未起租租约（1.35 万亿美元，ORCL Q2FY27–FY29 集中起租 15–19 年）是硬性固定债务等价物，而 RPO 内含多家云商向同一批 AI 实验室重复计入的多年承诺且部分新云合约已现可取消松动…"
+    },
+    {
+      "id": "ME.AI-LABS-CIRCULAR-FUNDING",
+      "title": "云商/芯片商向 AI 实验室资本注入与担保 vs 自身云 RPO 与应收账期闭环",
+      "mismatch_kind": "循环抵销",
+      "channel": "担保/合资",
+      "entities": [
+        "AMZN",
+        "MSFT",
+        "GOOGL",
+        "NVDA"
+      ],
+      "elimination_or_plug": "出资方将股权/可转债记为投资资产、将租约兜底留置表外，而被投实验室将融得资金回流为多年云算力订单计入出资方 RPO；单一未盈利实验室同时支撑多家云商与芯片担保，形成高相关度资金闭环。"
+    },
+    {
+      "id": "ME.JPM-NDFI-REPO-PLUMBING",
+      "title": "JPM 批发信贷向资管/SPE 与回购台集中 vs CRWV 银团贷款与 APO 回购融资",
+      "mismatch_kind": "入表边界差",
+      "channel": "融资",
+      "entities": [
+        "JPM",
+        "APO",
+        "CRWV"
+      ],
+      "elimination_or_plug": "大型银行未把 AI 重资产全数装进表内 TMT 贷款（仅占 JPM 批发组合 6%），而是经由资管授信（+22.1%）、SPE（~1694 亿）与回购台（+59%）向私募信贷/险资供血，导致银行信用风险隐蔽上移至非银杠杆层。"
+    },
+    {
+      "id": "ME.UNPAID-PPE-AND-OEM-TERMS",
+      "title": "科技买方逾 1200 亿美元未付款 PP&E 暗池 vs NVDA 延长账期与 DELL DFS 融资应收",
+      "mismatch_kind": "时间差",
+      "channel": "账期",
+      "entities": [
+        "AMZN",
+        "GOOGL",
+        "MSFT",
+        "META",
+        "ORCL",
+        "CRWV",
+        "INTC",
+        "NVDA",
+        "DELL"
+      ],
+      "elimination_or_plug": "买方通过延长设备账期把逾 1200 亿美元当期资本开支推迟至 2027 年付现（使当期现金 CapEx 低于权责购置额），同时在卖方端直接显影为 NVDA 应收与存货占压 610 亿美元及 DELL 融资应收吞噬 70.7 亿美元 OCF。"
+    },
+    {
+      "id": "ME.PREPAY-ACCOUNTING-DIVERGENCE",
+      "title": "客户预付款与税负递延的跨公司现金流口径分化（筹资 vs OCF）",
+      "mismatch_kind": "分类差异",
+      "channel": "预付垫资",
+      "entities": [
+        "MU",
+        "ORCL",
+        "CRWV",
+        "GEV",
+        "CAT",
+        "ASML",
+        "TSMC",
+        "AVGO"
+      ],
+      "elimination_or_plug": "同样是下游扩产预付款，MU 计入筹资活动而 GEV/CAT/ORCL/CRWV/ASML/TSMC 计入 OCF，直接扭曲跨公司自由现金流倍数对比；扩产退潮时，高预收占比主体的 OCF 会在 GAAP 营收下滑前 2–4 季率先断崖回吐。"
+    }
+  ],
+  "top_systems": [
+    {
+      "id": "SYS.RATES-OIL",
+      "name": "利率、油价与货币政策",
+      "regime_summary": "收紧中 · 实际利率与油价已越过历史高位，尚未传至信用",
+      "boundary_counts": {
+        "crossed": 3,
+        "near": 0,
+        "notyet": 4,
+        "unmeasured": 0
+      },
+      "entities": [
+        "JPM",
+        "BLK",
+        "SCHW",
+        "IBKR"
+      ]
+    },
+    {
+      "id": "SYS.CREDIT-NDFI",
+      "name": "信用市场与非银杠杆管道",
+      "regime_summary": "全图总开关 · 公募利差仍处历史低位，边缘分层与非银杠杆抬升",
+      "boundary_counts": {
+        "crossed": 0,
+        "near": 0,
+        "notyet": 4,
+        "unmeasured": 2
+      },
+      "entities": [
+        "JPM",
+        "APO",
+        "BLK",
+        "CRWV",
+        "ORCL"
+      ]
+    },
+    {
+      "id": "SYS.AI-CAPEX-FUNDING",
+      "name": "AI 资本开支与三层融资闭环",
+      "regime_summary": "高速扩张 · 表内首转净负债，表外租约与供应商账期急速放大",
+      "boundary_counts": {
+        "crossed": 12,
+        "near": 0,
+        "notyet": 2,
+        "unmeasured": 0
+      },
+      "entities": [
+        "AMZN",
+        "GOOGL",
+        "MSFT",
+        "META",
+        "ORCL",
+        "CRWV",
+        "NVDA",
+        "AVGO",
+        "DELL"
+      ]
+    },
+    {
+      "id": "SYS.EQUITY-VOL",
+      "name": "股票风险偏好、波动率与增发窗口",
+      "regime_summary": "回撤与波动抬升 · 股权增发燃料受考验，检验是否外溢至信用",
+      "boundary_counts": {
+        "crossed": 2,
+        "near": 1,
+        "notyet": 0,
+        "unmeasured": 0
+      },
+      "entities": [
+        "GOOGL",
+        "ORCL",
+        "META",
+        "SCHW",
+        "IBKR",
+        "BLK"
+      ]
+    },
+    {
+      "id": "SYS.SEMIS-POWER",
+      "name": "晶圆光刻、存储与电力物理瓶颈",
+      "regime_summary": "卖方产能封顶 · 预收款高企，同时价格暴涨与环评冻结开始反噬下游",
+      "boundary_counts": {
+        "crossed": 0,
+        "near": 0,
+        "notyet": 1,
+        "unmeasured": 1
+      },
+      "entities": [
+        "TSMC",
+        "ASML",
+        "MU",
+        "INTC",
+        "GEV",
+        "CAT",
+        "CMI"
+      ]
+    },
+    {
+      "id": "SYS.HEALTH-PAYER",
+      "name": "医疗成本、特药通胀与支付方监管",
+      "regime_summary": "全行业赔付率越界 · 驱动来自特药与 IDR 仲裁，低相关于 AI 周期",
+      "boundary_counts": {
+        "crossed": 4,
+        "near": 0,
+        "notyet": 2,
+        "unmeasured": 0
+      },
+      "entities": [
+        "UNH",
+        "LLY",
+        "ELV",
+        "CI",
+        "HUM",
+        "CVS"
+      ]
+    },
+    {
+      "id": "SYS.AERO-DEFENSE",
+      "name": "航空油价冲击与国防开支",
+      "regime_summary": "结构分裂 · 航油高位压垮航司客运，国防主线与高积压提供部分缓冲",
+      "boundary_counts": {
+        "crossed": 2,
+        "near": 0,
+        "notyet": 1,
+        "unmeasured": 0
+      },
+      "entities": [
+        "RTX"
+      ]
+    }
+  ],
+  "top_couplings": [
+    {
+      "id": "SC.RATES-CHECKS-CREDIT",
+      "from": "SYS.RATES-OIL",
+      "to": "SYS.CREDIT-NDFI",
+      "kind": "制衡",
+      "status": "已越界未传导",
+      "mechanism": "实际利率（第 98+ 分位）、期限溢价与油价已全面越界收紧，但 Baa 利差（第 7.2 分位）与金融条件（NFCI -0.49）尚未随之转紧；这是全图尚未接通的最关键制衡开关。"
+    },
+    {
+      "id": "SC.CREDIT-FUELS-AI",
+      "from": "SYS.CREDIT-NDFI",
+      "to": "SYS.AI-CAPEX-FUNDING",
+      "kind": "强化",
+      "status": "运行中",
+      "mechanism": "低信用利差、银行对资管/SPE 授信扩张（JPM +22.1%）及私募险资资本池（APO Big Sky）直接为转入净负债与庞氏姿态的 AI 买方输送外部资金，推动 CapEx 持续超前于 OCF。"
+    },
+    {
+      "id": "SC.AI-STRAINS-CREDIT",
+      "from": "SYS.AI-CAPEX-FUNDING",
+      "to": "SYS.CREDIT-NDFI",
+      "kind": "制衡",
+      "status": "运行中",
+      "mechanism": "科技巨头巨额发债（占全美非金融企业债券净发行超半壁江山）、1.351 万亿表外租约与新云高息借款持续虹吸债券与私募信贷额度，内生推升边际融资成本与 HY-IG 分层利差。"
+    },
+    {
+      "id": "SC.AI-DRIVES-SEMIS-POWER",
+      "from": "SYS.AI-CAPEX-FUNDING",
+      "to": "SYS.SEMIS-POWER",
+      "kind": "强化",
+      "status": "运行中",
+      "mechanism": "7,186 亿美元表内 CapEx 与表外 AI 云扩张以巨额预付款和多年锁位涌向上游晶圆、存储与电力设备（GEV 457.5 亿、MU 127.5 亿、ASML +57.3 亿欧元），强化上游盈利与扩产冲动。"
+    },
+    {
+      "id": "SC.BOTTLENECKS-BRAKE-AI",
+      "from": "SYS.SEMIS-POWER",
+      "to": "SYS.AI-CAPEX-FUNDING",
+      "kind": "制衡",
+      "status": "运行中",
+      "mechanism": "ASML 光刻机产能上限、得州 TCEQ 空气许可冻结（48% 的 2028 电力管线）拉长算力通电兑现时间，同时存储 90% 毛利反噬 PC/手机/边缘终端需求，制约 AI 资本开支的短期变现与投资回报率。"
+    },
+    {
+      "id": "SC.EQUITY-GATES-AI-FIN",
+      "from": "SYS.EQUITY-VOL",
+      "to": "SYS.AI-CAPEX-FUNDING",
+      "kind": "强化",
+      "status": "运行中",
+      "mechanism": "股价回撤与 VIX 上行收窄 GOOGL/ORCL/META 等主体的 ATM 增发与远期售股窗口（B.LOOP.GOOGL-EQUITY 已越过 20% 回撤），反身约束股权端补血能力。"
+    }
+  ]
+}
