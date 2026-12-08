@@ -2,7 +2,7 @@
 
 承接三表勾稽，拆解应收账款、存货、应付账款与预收／未实现收入如何组成净营运资本与现金转换周期（CCC）；借互动推演器与 NVIDIA（NVDA）、Costco（COST）、Microsoft（MSFT）等真实 FY2026 SEC 披露，对照正负营运资本在扩张与退坡时的反向现金效应。
 
-Entry: zh-revenue-collections-working-capital | Node: NB-E02 | Language: zh | Editorial revision: 2026-11-27
+Entry: zh-revenue-collections-working-capital | Node: NB-E02 | Language: zh | Editorial revision: 2026-12-08
 
 ## Reference use
 This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
@@ -181,7 +181,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p3">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261208b">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 [《三张财报与经营活动》](/zh/notebook/three-financial-statements/)里的装配小厂卖出了 75,000 美元零件，利润表如实记下 75,000 美元收入，银行账户当天却只进账 45,000 美元——剩下 30,000 美元变成客户欠条，仓库压着 10,000 美元原料，厂里也欠供应商 40,000 美元货款没结。这三笔进出错期的短期资金，就是日常运转里的**营运资本**。
@@ -348,9 +348,9 @@ This is reference material for the learner's current request. Use the supplied e
 
 先看 **NVDA**，高增速为何反而让经营现金流落后净利润 **173.5 亿美元**？[^nvda-fy26] 从 Hopper 向 Blackwell 整机架爬坡时，它得先向代工封测链垫付备货、再等云客户按账期回款，近百天正周期一口气抽走了 **236.3 亿美元**现金。NVDA 靠超过 55% 的净利率扛住了这笔占资；换成净利率 8% 的普通制造厂，同样增速和账期下经营现金流早已转负。
 
-<span data-text-versions id="nb-e02-text-cost-wmt">另一端的 **COST** 走了相反的路径：门店几乎现款现结，精简 SKU 又把货架周转压得比上游账期还短，商品在结清供应商货款之前平均就已变成现金落袋，再叠加年付预收会员费，扩张期反而多吐出资金。[^cost-fy26] 这种结构在头部商超并不罕见——同为 FY2026，**Walmart**（WMT）的传统 CCC 也只有 **+3.2 天**，期末应付账款同样盖过存货<span data-text-detail>（WMT FY2026 总收入 713,163 M 美元，DSO 5.4 天、DIO 39.3 天、DPO 41.5 天，期末应付账款 63,061 M 美元高出期末存货 58,851 M 美元）</span>。[^wmt-fy26]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e02-text-cost-wmt">另一端的 **COST** 走了相反的路径：门店几乎现款现结，精简单品品项（SKU）又把货架周转压得比上游账期还短，商品在结清供应商货款之前平均就已变成现金落袋，再叠加年付预收会员费，扩张期反而多吐出资金。[^cost-fy26] 这种结构在头部商超并不罕见——同为 FY2026，**Walmart**（WMT）的传统 CCC 也只有 **+3.2 天**，期末应付账款同样盖过存货<span data-text-detail>（WMT FY2026 总收入 713,163 M 美元，DSO 5.4 天、DIO 39.3 天、DPO 41.5 天，期末应付账款 63,061 M 美元高出期末存货 58,851 M 美元）</span>。[^wmt-fy26]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-到了 **MSFT** 这类企业软件与云平台，实物存货几乎可以忽略，负营运资本的主力换成了**预收／未实现收入**。[^msft-fy26] 企业多年度合同通常在年初一次性开票收款、再随服务按月滴入利润表；只要新签预收快于当期确认，递延收入就像一座水位持续抬升的蓄水池。[^msft-10k-fy26] 在[《收入增长与市场预期》](/zh/notebook/revenue-growth-expectations/)拆过的 **Snowflake**（SNOW）身上，这座蓄水池甚至能在利润表大额亏损时撑出充沛现金流：[^snow-fy26]
+到了 **MSFT** 这类企业软件与云平台，实物存货几乎可以忽略，负营运资本的主力换成了**预收／未实现收入**（同一笔跨年预收合同怎样在管理账、法定合同负债与税务表里分流，见[《会计的边界、账簿流转与三地体制总图》](/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-direction-three-books)）。[^msft-fy26] 企业多年度合同通常在年初一次性开票收款、再随服务按月滴入利润表；只要新签预收快于当期确认，递延收入就像一座水位持续抬升的蓄水池。[^msft-10k-fy26] 在[《收入增长与市场预期》](/zh/notebook/revenue-growth-expectations/)拆过的 **Snowflake**（SNOW）身上，这座蓄水池甚至能在利润表大额亏损时撑出充沛现金流：[^snow-fy26]
 
 <figure class="flow-figure e02-deferred-flow" id="nb-e02-deferred-flow-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">订阅预收“蓄水池”：MSFT 递延流转与 SNOW 对照（FY2026）</p><div class="ff-switch" role="group" aria-label="切换样本" hidden><button type="button" data-ff-view-choice="msft" aria-pressed="true">MSFT 蓄水池</button><button type="button" data-ff-view-choice="snow" aria-pressed="false">SNOW 亏损正现</button></div></div>
@@ -378,16 +378,16 @@ This is reference material for the learner's current request. Use the supplied e
 <div class="nb-fig-stage" data-ff-only="snow" hidden>
 <div class="nb-wf">
   <p class="nb-hbar-hd">SNOW FY2026：账面巨亏却有强正经营现金流（0 基线对照）</p>
-  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#b5483a">GAAP 净利润</span><span class="nb-wf-meta"><strong class="is-neg">−13.3 亿美元</strong></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:50%"></i><i class="nb-wf-bar" style="--start:8.44%;--len:41.56%;--bar-c:#b5483a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:var(--ff-risk)">GAAP 净利润</span><span class="nb-wf-meta"><strong class="is-neg">−13.3 亿美元</strong></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:50%"></i><i class="nb-wf-bar" style="--start:8.44%;--len:41.56%;--bar-c:var(--ff-risk)"></i></div></div>
   <div class="nb-wf-row"><span class="nb-wf-lbl">递延收入新增现金</span><span class="nb-wf-meta"><strong>+7.6 亿</strong><span>池子 33.5 亿</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:50%"></i><i class="nb-wf-bar" style="--start:50%;--len:23.75%;--bar-c:#6b9f8c"></i></div></div>
-  <div class="nb-wf-row"><span class="nb-wf-lbl">经营现金流 CFO</span><span class="nb-wf-meta"><strong>+12.2 亿美元</strong><span>含 SBC 加回</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:50%"></i><i class="nb-wf-bar" style="--start:50%;--len:38.13%;--bar-c:#23695a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">经营现金流 CFO</span><span class="nb-wf-meta"><strong>+12.2 亿美元</strong><span>含股权激励（SBC）加回</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-zero" style="--zero:50%"></i><i class="nb-wf-bar" style="--start:50%;--len:38.13%;--bar-c:var(--ff-share)"></i></div></div>
   <div class="nb-wf-scale-wrap"><div class="nb-div-scale" aria-hidden="true"><span style="left:0%;transform:none">−16 亿</span><span style="left:50%">0</span><span style="left:100%;transform:translateX(-100%)">+16 亿</span></div></div>
 </div>
 </div>
 <figcaption>点击切换 MSFT 与 SNOW 视图。新签快于确认时现金先于利润增长；新签滑坡时蓄水池反向抽血。数据来自两家 FY2026 10-K。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-e02-text-footnotes">不过读科技与软件大厂的营运资本时，不能把资产负债表余额直接塞进周转天数公式，得先翻开附注排掉四颗雷：应付账款里可能混着买服务器建数据中心的资本开支，DPO 突然拉长还可能是困境拖欠货款或供应链反向保理，财年末集中续约开票会暂时拉高表观 DSO，高增长公司按期末余额与均值算出的天数也会差出一大截<span data-text-detail>（第一，**资本开支混入应付账款**：MSFT FY2026 期末应付账款 42,416 M 美元中，Note 6 披露有 **267 亿美元**（占 63%）属于尚未结算的服务器与数据中心固定资产采购，直接除以营业成本会算出失真的 145 天 DPO，剔除后经营性应付仅约 157 亿美元。第二，**财年末集中续约开票**：MSFT 企业客户习惯在 6 月末第四财季集中签单开票，同时推高应收（80,876 M 美元）与短期未实现收入（72,965 M 美元）；到了 FY2027 Q1（截至 2026-09-30），期末应收便回落至 62,084 M 美元，单季收回现金 **+17,104 M 美元**。第三，**高速增长下的期末与均值口径差**：NVDA FY2026 营收增 65.5%、Q4 单季达 68,127 M 美元，拿全年收入去除期末余额算出的 DSO（65.0 天）和 DIO（125.0 天）明显高于期初期末平均口径的 52.0 天与 92.0 天，横纵向比较前应先统一口径。第四，**警惕虚胖的 DPO**：若应付账款周转天数在营收停滞、流动性趋紧时骤然跳升，须核查附注供应链融资（ASC 405-50 反向保理）与供应商账期条款，区分真正的上游议价力与把融资成本藏进采购价或拖欠货款的困境信号）</span>。[^msft-q1fy27]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e02-text-footnotes">不过读科技与软件大厂的营运资本时，不能把资产负债表余额直接塞进周转天数公式，得先翻开附注排掉四颗雷：应付账款里可能混着买服务器建数据中心的资本开支，DPO 突然拉长还可能是困境拖欠货款或由银行先代付货款、企业延后向银行清偿的供应链反向保理，财年末集中续约开票会暂时拉高表观 DSO，高增长公司按期末余额与均值算出的天数也会差出一大截<span data-text-detail>（第一，**资本开支混入应付账款**：MSFT FY2026 期末应付账款 42,416 M 美元中，Note 6 披露有 **267 亿美元**（占 63%）属于尚未结算的服务器与数据中心固定资产采购，直接除以营业成本会算出失真的 145 天 DPO，剔除后经营性应付仅约 157 亿美元。第二，**财年末集中续约开票**：MSFT 企业客户习惯在 6 月末第四财季集中签单开票，同时推高应收（80,876 M 美元）与短期未实现收入（72,965 M 美元）；到了 FY2027 Q1（截至 2026-09-30），期末应收便回落至 62,084 M 美元，单季收回现金 **+17,104 M 美元**。第三，**高速增长下的期末与均值口径差**：NVDA FY2026 营收增 65.5%、Q4 单季达 68,127 M 美元，拿全年收入去除期末余额算出的 DSO（65.0 天）和 DIO（125.0 天）明显高于期初期末平均口径的 52.0 天与 92.0 天，横纵向比较前应先统一口径。第四，**警惕虚胖的 DPO**：若应付账款周转天数在营收停滞、流动性趋紧时骤然跳升，须核查附注供应链融资——US GAAP ASC 405-50 强制披露反向保理确认余额及年度期初期末滚动调节（rollforward），IFRS IAS 7（44H）亦强制披露期初期末余额、银行已代付份额、账期区间及非现金变动——与供应商账期条款，区分真正的上游议价力与把融资成本藏进采购价或拖欠货款的困境信号）</span>。[^msft-q1fy27]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 退坡与周期反转：营运资本怎样从助力变成反噬 {#nb-e02-reversal-risk}
 
@@ -395,7 +395,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 <figure class="flow-figure e02-reversal" id="nb-e02-reversal-fig">
 <div class="ff-head"><p class="ff-title">行业退坡时，两类营运资本结构的反噬路径</p><span class="ff-sub">顺风期的资金助推器在退坡时调头 · 重存货与长账期在骤停时面临跌价与坏账双击</span></div>
-<div class="business-exchange" aria-label="行业退坡与周期反转时两类营运资本结构的反噬路径：路径一为负营运资本退坡（零售与预收软件），当销售或新签下滑时，新采购与新预收同步缩小，前期应付账款到期必须照付、旧预收继续按期摊销，导致应付账款或递延收入净减少，经营现金流比利润表更早失血，如 Target（TGT）FY2025 销售额微降 1.7%，清库存收回 436 M 美元被应付收缩流出 501 M 美元完全抵销。路径二为正营运资本与重存货反转（硬件与周期制造），当需求骤停、政策受限或大客户信用恶化时，积压存货叠加不可撤销采购协议、应收逾期拉长，被迫计提存货跌价与坏账准备，毛利与净利受创且原本预期的去库回血落空，如 NVIDIA（NVDA）Q1 FY2026 因 H20 出口限制单季计提 45 亿美元过剩存货与采购准备、FY2023 Q2 游戏下行期单季计提 13.4 亿美元令毛利率降至 43.5%。">
+<div class="business-exchange" aria-label="行业退坡与周期反转时两类营运资本结构的反噬路径：路径一为负营运资本退坡（零售与预收软件），当销售或新签下滑时，新采购与新预收同步缩小，前期应付账款到期照付、旧预收继续按期履约结转，导致应付账款或递延收入净减少，经营现金流比利润表更早失血，如 Target（TGT）FY2025 销售额微降 1.7%，清库存收回 436 M 美元被应付收缩流出 501 M 美元完全抵销。路径二为正营运资本与重存货反转（硬件与周期制造），当需求骤停、政策受限或大客户信用恶化时，积压存货叠加不可撤销采购协议、应收逾期拉长，被迫计提存货跌价与坏账准备，毛利与净利受创且原本预期的去库回血落空，如 NVIDIA（NVDA）Q1 FY2026 因 H20 出口限制单季计提 45 亿美元过剩存货与采购准备、FY2023 Q2 游戏下行期单季计提 13.4 亿美元令毛利率降至 43.5%。">
 <div class="e02-lane">
 <div class="e02-lhead"><strong>路径 A · 负营运资本退坡（高周转零售／预收软件）</strong><span>现金流往往先于利润表恶化</span></div>
 <div class="e02-steps">
@@ -416,11 +416,11 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>评估营运资本质量不能只看单年静态天数：扩张期核对是否过度占资，拐点期则须紧盯存货周转、应收增速是否快于收入，以及应付／递延收入是否开始净收缩。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-e02-text-tgt-reversal">先看路径 A：负营运资本借来的钱不属于股东——旧货款到期要付，预收款也要按期履约。销售额稍一转弱，新采购缩水会让应付账款净减少，反手抽走清库存收回的现金：像上图里的 **Target**（TGT）FY2025，营收仅微降 **1.7%**，应付收缩就把去库回笼抵销干净<span data-text-detail>（TGT FY2025 净销售额由 106,566 降至 104,780 M 美元，主动压存货腾回 +436 M 美元，应付账款同步收缩却流出 −501 M 美元；而在 FY2024 扩张期，存货占用 −854 M 美元被应付扩张 +1,008 M 美元盖过，反而净赚 +154 M 美元现金）</span>。[^tgt-fy25] 预收软件同理：新签增速放缓时现金流增速会先于收入和利润回落，而一旦新签与续费跌破当期确认收入，利润表靠旧递延摊销还能撑几季，现金流却会提前转为失血。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e02-text-tgt-reversal">先看路径 A：负营运资本借来的钱不属于股东——旧货款到期要付，预收款也要按期履约。销售额稍一转弱，新采购缩水会让应付账款净减少，反手抽走清库存收回的现金：像上图里的 **Target**（TGT）FY2025，营收仅微降 **1.7%**，应付收缩就把去库回笼抵销干净<span data-text-detail>（TGT FY2025 净销售额由 106,566 降至 104,780 M 美元，主动压存货腾回 +436 M 美元，应付账款同步收缩却流出 −501 M 美元；而在 FY2024 扩张期，存货占用 −854 M 美元被应付扩张 +1,008 M 美元盖过，反而净赚 +154 M 美元现金）</span>。[^tgt-fy25] 预收软件同理：新签增速放缓时现金流增速会先于收入和利润回落，而一旦新签与续费跌破当期确认收入，利润表靠旧递延收入按期结转还能撑几季，现金流却会提前转为失血。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <span data-text-versions id="nb-e02-text-inv-writedown">再看路径 B：不少人以为正营运资本在下滑期能靠“清存货＋收欠款”自动回血，但这只在货能原价卖掉时成立。需求骤停或政策受限时，滞销库存要计提**存货跌价准备**（Inventory Provisions），刚性采购协议也会追加损失——除了上图里 NVDA 的 H20 减值，FY2023 Q2 游戏显卡反转时它就曾单季计提 **13.4 亿美元**、把毛利率压至 **43.5%**<span data-text-detail>（NVDA FY2026 Q1 因美国对 H20 芯片加征出口许可限制，单季计提 45 亿美元过剩存货与采购准备，全年合计 72 亿美元，拉低全年 GAAP 毛利率 2.6 个百分点；FY2023 全年存货及相关准备合计 21.7 亿美元）</span>。[^nvda-fy26]<sup>，</sup>[^nvda-q2fy24]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-<span data-text-versions id="nb-e02-text-ar-baddebt">应收账款这一头同样如此。当 B2B 账期较长且客户高度集中时，下游资金链一旦趋紧，应收款就会面临展期甚至计提**坏账准备**（Allowance for Doubtful Accounts），利润表和现金流一起受伤——像 NVDA FY2026 期末仅前三大直接客户就占去全部应收账款的 **56%**<span data-text-detail>（分别占期末应收余额 38,466 M 美元的 25%、18% 与 13%，集中在少数大型云客户与系统集成商手中）</span>。[^nvda-fy26]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e02-text-ar-baddebt">应收账款这一头同样如此。当 B2B 账期较长且客户高度集中时，下游资金链一旦趋紧，应收款就会面临展期甚至计提**坏账准备**（现行 US GAAP ASC 326 与 IFRS 9／PRC CAS 22 均改按前瞻“预期信用损失”计提，称 Allowance for Credit Losses，俗称坏账准备），利润表和现金流一起受伤——像 NVDA FY2026 期末仅前三大直接客户就占去全部应收账款的 **56%**<span data-text-detail>（分别占期末应收余额 38,466 M 美元的 25%、18% 与 13%，集中在少数大型云客户与系统集成商手中；在底层账簿中，坏账准备与存货跌价准备均以 Credit 余额的资产备抵科目挂在主科目名下，在不抹除合同原值的前提下抵减净额，详见[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)）</span>。[^nvda-fy26]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 拆清营运资本，从利润表净利润走到经营现金流（CFO）之间的短期错期就落到实处了。不过拿到 1,829 亿美元经营现金流的 MSFT，还要在下一栏投出 1,159 亿美元买服务器和建数据中心——这类跨越多年的长期资本开支怎样通过折旧进入利润表、又怎样改写股东可支配的自由现金流，下一篇[《利润、资本开支与现金》](/zh/notebook/profit-capex-cash/)接着拆解。
 
@@ -435,7 +435,6 @@ This is reference material for the learner's current request. Use the supplied e
 [^msft-q1fy27]: Microsoft Corporation，[FY2027 Q1 Form 10-Q](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm)（截至 2026-09-30），Balance Sheets 与 Cash Flows Statements（应收由 80,876 降至 62,084、单季应收现金流入 +17,104 M 美元）。
 [^tgt-fy25]: Target Corporation，[FY2025 全年业绩公告（EX-99.1，截至 2026-01-31）](https://www.sec.gov/Archives/edgar/data/27419/000002741926000012/a2025q4ex-99.htm)（2026-03-03 发布），Consolidated Statements of Operations、Financial Position 与 Cash Flows。
 [^nvda-q2fy24]: NVIDIA Corporation，[FY2024 Q2 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/nvda-20230730.htm)（截至 2023-07-30），MD&A Gross Margin 与 Note 10（FY2023 Q2 计提 13.4 亿美元存货及相关准备、毛利率降至 43.5%）。
-
 
 ## Sources
 - [NVIDIA FY2026 Form 10-K — Markets, Manufacturing and Customers](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm): NVDA 的计算平台可以以机架系统、子系统、模块及相关软件服务交付。；直接采购者与实际部署使用者可以不同。；公司采用晶圆代工和合同制造，明确提到 TSMC 制造晶圆与 CoWoS 封装技术。

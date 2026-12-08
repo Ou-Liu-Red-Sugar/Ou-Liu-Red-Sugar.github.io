@@ -2,7 +2,7 @@
 
 厘清 ROE、DuPont 三因子、ROIC（含与不含商誉）与 ROIIC 的公式边界、适用场景与失真陷阱；以 MSFT、KO、HD、MCD 与 AAPL 的 SEC 年报实证剥离杠杆幻觉，再拆解五条资金出路、回购价格纪律、管理层激励与 SBC 净股数影响，并附单屏五年资本配置推演器。
 
-Entry: zh-capital-allocation-incentives-per-share | Node: NB-E07 | Language: zh | Editorial revision: 2026-11-29
+Entry: zh-capital-allocation-incentives-per-share | Node: NB-E07 | Language: zh | Editorial revision: 2026-12-08
 
 ## Reference use
 This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
@@ -149,7 +149,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p3">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261208b">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 最新 SEC 年报里，四家蓝筹企业的净资产收益率排出了反直觉座次：Coca-Cola（KO）以 46.0% 高出 Microsoft（MSFT）的 34.0%，Home Depot（HD）高达 145.5%，McDonald's（MCD）反而落为负值。
@@ -204,7 +204,7 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>各家平均总资产与平均股东权益均取期初与期末均值；KO 归母净利润 13,107 M 美元对应归母平均权益 28,513 M 美元。橙底标出权益乘数偏高或权益为负的情形。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-e07-text-dupont">放大效应来自负债与回购对分母的压缩：长期举债叠加持续回购令资产负债表上的库存股累积为大额负项，股东权益被不断压薄乃至归负，稳健利润除以极小分母便推高甚至扭曲了 ROE，Apple（AAPL）同样呈现这一特征<span data-text-detail>（据各家最新 Form 10-K，金额折合亿美元：KO 总债务 454.92 亿叠加库存股 −564.23 亿，将平均归母权益压至 285.13 亿；HD 累计库存股 −959.71 亿与总债务 557.72 亿使平均权益仅剩 97.27 亿；AAPL FY2026 单年回购 863.90 亿，4.11 倍权益乘数将 ROE 推至 142.3%；MCD 营业利润率高达 46.1%、净利润 85.63 亿，但 −793.16 亿库存股与 399.73 亿长债令期末股东权益从 −37.97 亿延续为 −17.91 亿，分母为负导致 ROE 失效）</span>。[^msft-fy26]<sup>，</sup>[^ko-fy25]<sup>，</sup>[^hd-fy25]<sup>，</sup>[^aapl-fy26]<sup>，</sup>[^mcd-fy25]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e07-text-dupont">放大效应来自负债与回购对分母的压缩：长期举债叠加持续回购令资产负债表上的**库存股**（权益类的 Debit 余额[备抵科目](/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)，并非金融资产，直接冲减股东权益）累积为大额负项，股东权益被不断压薄乃至归负，稳健利润除以极小分母便推高甚至扭曲了 ROE，Apple（AAPL）同样呈现这一特征<span data-text-detail>（据各家最新 Form 10-K，金额折合亿美元：KO 总债务 454.92 亿叠加库存股 −564.23 亿，将平均归母权益压至 285.13 亿；HD 累计库存股 −959.71 亿与总债务 557.72 亿使平均权益仅剩 97.27 亿；AAPL FY2026 单年回购 863.90 亿，4.11 倍权益乘数将 ROE 推至 142.3%；MCD 营业利润率高达 46.1%、净利润 85.63 亿，但 −793.16 亿库存股与 399.73 亿长债令期末股东权益从 −37.97 亿延续为 −17.91 亿，分母为负导致 ROE 失效）</span>。[^msft-fy26]<sup>，</sup>[^ko-fy25]<sup>，</sup>[^hd-fy25]<sup>，</sup>[^aapl-fy26]<sup>，</sup>[^mcd-fy25]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 正因如此，ROE 更适合存款与保单负债本身就是经营原料的银行和保险业——如 Michael J. Mauboussin 所言，ROE 之于金融业相当于 ROIC 之于实体企业；在非金融行业里，单看高 ROE 很容易把财务杠杆错当成经营护城河。[^mauboussin-roic]
 
@@ -216,7 +216,7 @@ This is reference material for the learner's current request. Use the supplied e
 \text{ROIC} = \frac{\text{NOPAT}}{\text{平均投入资本}}, \qquad \text{NOPAT} = \text{EBIT} \times (1 - \text{有效税率}).
 \]
 
-<span data-text-versions id="nb-e07-text-ic">分子 **NOPAT** 只算主营息税后营业利润（按常态边际税率扣除所得税，不计债息与闲置现金利息）；分母**投入资本**（Invested Capital）衡量真正锁在经营里的净资本——从资产端看等于“净营运资本 ＋ 固定资产净值 ＋ 表内经营租赁使用权资产 ＋ 商誉与无形资产”，从资金端等价于“有息债务 ＋ 租赁负债 ＋ 总股东权益 − 超额现金及有价证券”<span data-text-detail>（两头会计恒等：成熟公司日常运营通常仅留约占年收入 2% 的运营现金，多出的超额现金不参与主营产出，不扣除会压低现金充沛企业的 ROIC；同时务必把 ASC 842 确认的经营租赁资产与负债同步纳入，避免租店或租机房的公司表面 ROIC 虚高）</span>。扣掉超额现金后，**股票回购不改变 ROIC**，因为权益减少会被超额现金减少或新增债务等额抵消，借债回购在此彻底失去放大幻觉。[^mauboussin-roic]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e07-text-ic">分子 **NOPAT** 只算主营息税后营业利润（按常态边际税率扣除所得税，不计债息与闲置现金利息）；分母**投入资本**（Invested Capital）衡量真正锁在经营里的净资本——从资产端看等于“净营运资本 ＋ 固定资产净值 ＋ 表内经营租赁使用权资产 ＋ 商誉与无形资产”，从资金端等价于“有息债务 ＋ 租赁负债 ＋ 总股东权益 − 超额现金及有价证券”<span data-text-detail>（两头会计恒等：成熟公司日常运营通常仅留约占年收入 2% 的运营现金，多出的超额现金不参与主营产出，不扣除会压低现金充沛企业的 ROIC；同时须把表内经营租赁资产与负债同步纳入投入资本，并注意分子对齐——US GAAP［ASC 842］下经营租赁租金全额进营业费用，计算 NOPAT 时应把隐含租赁利息加回 EBIT，而 IFRS 16／HKFRS 16／中国大陆 CAS 21 单一模型已将租赁折旧与利息拆列，EBIT 无需重复加回）</span>。扣掉超额现金后，**股票回购不改变 ROIC**，因为权益减少会被超额现金减少或新增债务等额抵消，借债回购在此失去放大幻觉。[^mauboussin-roic]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure e07-roic-bridge" id="nb-e07-roic-fig">
 <div class="ff-head"><p class="ff-title">跨表勾稽：从投入资本与 NOPAT 算到 ROIC，再叠出账面 ROE</p><span class="ff-sub">ROIC 剥离资本结构看生意底色 · ROE 叠加借债与回购杠杆</span></div>
@@ -226,17 +226,17 @@ This is reference material for the learner's current request. Use the supplied e
     <div class="nb-step is-core"><p class="nb-step-title">分子：NOPAT</p><p class="nb-step-text">EBIT × (1 − 有效税率)</p></div>
     <div class="nb-step"><p class="nb-step-title">分母：投入资本</p><p class="nb-step-text">债 ＋ 权益 − 超额现金</p></div>
   </div>
-  <span class="nb-arrow-lbl" style="--lbl-c:#23695a">相除</span>
+  <span class="nb-arrow-lbl" style="--lbl-c:var(--ff-share)">相除</span>
   <div class="nb-step is-solid-core">
     <p class="nb-step-title">ROIC</p>
     <p class="nb-step-text">剥离借债与回购</p>
     <p class="nb-step-foot" style="font-weight:700">＞ WACC 创造价值</p>
   </div>
-  <span class="nb-arrow-lbl" style="--lbl-c:#8f6033">＋ 杠杆</span>
+  <span class="nb-arrow-lbl" style="--lbl-c:var(--ff-cash-text)">＋ 杠杆</span>
   <div class="nb-step is-warn">
     <p class="nb-step-title">账面 ROE</p>
     <p class="nb-step-text">净利 ÷ 平均权益</p>
-    <p class="nb-step-foot" style="color:#b5483a">高杠杆／负权益失真</p>
+    <p class="nb-step-foot" style="color:var(--ff-risk)">高杠杆／负权益失真</p>
   </div>
 </div>
 </div>
@@ -250,13 +250,13 @@ This is reference material for the learner's current request. Use the supplied e
 <div class="nb-fig-stage">
 <div class="nb-wf">
   <div class="nb-legend-row">
-    <span class="nb-legend-item"><i class="nb-swatch" style="--c:#23695a"></i>含商誉 ROIC</span>
-    <span class="nb-legend-item"><i class="nb-swatch" style="--c:#a8743f"></i>账面 ROE（含杠杆／回购）</span>
+    <span class="nb-legend-item"><i class="nb-swatch" style="--c:var(--ff-share)"></i>含商誉 ROIC</span>
+    <span class="nb-legend-item"><i class="nb-swatch" style="--c:var(--ff-cash)"></i>账面 ROE（含杠杆／回购）</span>
   </div>
-  <div class="nb-wf-row"><span class="nb-wf-lbl">MSFT FY26</span><span class="nb-wf-meta"><strong>ROIC 35.2%</strong><span>·</span><strong class="is-ink">ROE 34.0%</strong><span>净现金低杠杆</span></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="top:2px;bottom:10px;--start:0%;--len:70.4%;--bar-c:#23695a"></i><i class="nb-wf-bar" style="top:11px;bottom:2px;--start:0%;--len:68.0%;--bar-c:#6b9f8c"></i></div></div>
-  <div class="nb-wf-row"><span class="nb-wf-lbl">KO FY25</span><span class="nb-wf-meta"><strong>ROIC 18.5%</strong><span>·</span><strong class="is-warn">ROE 46.0%</strong><span>3.6× 杠杆反超</span></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="top:2px;bottom:10px;--start:0%;--len:37.0%;--bar-c:#23695a"></i><i class="nb-wf-bar" style="top:11px;bottom:2px;--start:0%;--len:92.0%;--bar-c:#a8743f"></i></div></div>
-  <div class="nb-wf-row"><span class="nb-wf-lbl">HD FY25</span><span class="nb-wf-meta"><strong>ROIC 24.7%</strong><span>·</span><strong class="is-neg">ROE 145.5%</strong><span>回购压薄（超标尺折断）</span></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="top:2px;bottom:10px;--start:0%;--len:49.4%;--bar-c:#23695a"></i><i class="nb-wf-bar" style="top:11px;bottom:2px;--start:0%;--len:100%;--bar-c:#b5483a"></i></div></div>
-  <div class="nb-wf-row"><span class="nb-wf-lbl">MCD FY25</span><span class="nb-wf-meta"><strong>ROIC 27.1%</strong><span>·</span><strong class="is-neg">负权益失效</strong></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="top:2px;bottom:10px;--start:0%;--len:54.2%;--bar-c:#23695a"></i><i class="nb-wf-bar" style="top:11px;bottom:2px;--start:0%;--len:100%;--bar-c:#f2d6d0;border:1px dashed #b5483a"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">MSFT FY26</span><span class="nb-wf-meta"><strong>ROIC 35.2%</strong><span>·</span><strong class="is-ink">ROE 34.0%</strong><span>净现金低杠杆</span></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="top:2px;bottom:10px;--start:0%;--len:70.4%;--bar-c:var(--ff-share)"></i><i class="nb-wf-bar" style="top:11px;bottom:2px;--start:0%;--len:68.0%;--bar-c:#6b9f8c"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">KO FY25</span><span class="nb-wf-meta"><strong>ROIC 18.5%</strong><span>·</span><strong class="is-warn">ROE 46.0%</strong><span>3.6× 杠杆反超</span></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="top:2px;bottom:10px;--start:0%;--len:37.0%;--bar-c:var(--ff-share)"></i><i class="nb-wf-bar" style="top:11px;bottom:2px;--start:0%;--len:92.0%;--bar-c:var(--ff-cash)"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">HD FY25</span><span class="nb-wf-meta"><strong>ROIC 24.7%</strong><span>·</span><strong class="is-neg">ROE 145.5%</strong><span>回购压薄（超标尺折断）</span></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="top:2px;bottom:10px;--start:0%;--len:49.4%;--bar-c:var(--ff-share)"></i><i class="nb-wf-bar" style="top:11px;bottom:2px;--start:0%;--len:100%;--bar-c:var(--ff-risk)"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">MCD FY25</span><span class="nb-wf-meta"><strong>ROIC 27.1%</strong><span>·</span><strong class="is-neg">负权益失效</strong></span><div class="nb-wf-track" style="block-size:20px" aria-hidden="true"><i class="nb-wf-bar" style="top:2px;bottom:10px;--start:0%;--len:54.2%;--bar-c:var(--ff-share)"></i><i class="nb-wf-bar" style="top:11px;bottom:2px;--start:0%;--len:100%;--bar-c:color-mix(in srgb, var(--ff-risk) 22%, transparent);border:1px dashed var(--ff-risk)"></i></div></div>
   <div class="nb-wf-scale-wrap"><div class="nb-div-scale" aria-hidden="true"><span style="left:0%;transform:none">0%</span><span style="left:50%">25%</span><span style="left:100%;transform:translateX(-100%)">50%+</span></div></div>
 </div>
 </div>
@@ -277,7 +277,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 <span data-text-versions id="nb-e07-text-roiic-lag">建厂、扩算力或并购会在当年先垫高分母，新增盈利往往滞后一至三年才逐步释放。Mauboussin 因此建议采用 **3 至 5 年滚动窗口**，并将投入资本变动向前平移一年对齐建设时滞<span data-text-detail>（即用第 3 年减第 0 年的 NOPAT 增量，除以第 2 年减第 −1 年的投入资本增量，使先期资本开支与爬坡后的盈利窗口匹配）</span>，再乘以利润再投资率即可估算内生复利增速。[^mauboussin-roic]<sup>，</sup>[^mauboussin-capalloc]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-使用 ROIIC 时必须防备一个极易算错的归因陷阱：**存量业务波动污染**。如果某公司过去三年几乎没新增多少资本（分母 \(\Delta \text{投入资本}\) 很小），但恰好赶上存量老业务全线提价或行业景气从低谷反弹，分子 \(\Delta \text{NOPAT}\) 大幅跳升就会算出 80% 甚至 150% 的虚高 ROIIC——这笔增量利润其实来自老盘子顺风，并不能推导出“再投一笔新钱也能赚 80%”。另有一条针对轻资产成长股的口径边界：当软件、AI 或订阅企业的新增投资主要以当期费用化的研发与获客支出（`ΔR&D + ΔS&M`）体现、同时高递延收入又令账面 `Δ投入资本` 接近零甚至为负时，资产负债表口径的 `ΔNOPAT / Δ投入资本` 会失去意义，应补充**增量毛利对照增量研发获客投入**或**研发资本化还原口径**交叉校验。因此检验 ROIIC 时，要先把存量业务维持常态利润率后的自然贡献扣掉，再核算真正由新增产能、新店或并购带来的增量回报；连续并购体还要在分母中保留商誉全额（不可剔除商誉算“有形 ROIC”自欺欺人——如 Kraft Heinz 在 FY2018 一次性计提 155 亿美元第四季度商誉与商标减值，正是收购溢价透支真实回报后的延迟清算[^khc-10k-18]）。
+使用 ROIIC 时须防备一个极易算错的归因陷阱：**存量业务波动污染**。如果某公司过去三年几乎没新增多少资本（分母 \(\Delta \text{投入资本}\) 很小），但恰好赶上存量老业务全线提价或行业景气从低谷反弹，分子 \(\Delta \text{NOPAT}\) 大幅跳升就会算出 80% 甚至 150% 的虚高 ROIIC——这笔增量利润其实来自老盘子顺风，并不能推导出“再投一笔新钱也能赚 80%”。另有一条针对轻资产成长股的口径边界：当软件、AI 或订阅企业的新增投资主要以当期费用化的研发与获客支出（\(\Delta\text{R\&D} + \Delta\text{S\&M}\)）体现、同时高递延收入又令账面 \(\Delta\text{投入资本}\) 接近零甚至为负时，资产负债表口径的 \(\Delta\text{NOPAT} / \Delta\text{投入资本}\) 会失去意义，应补充**增量毛利对照增量研发获客投入**或**研发资本化还原口径**交叉校验。因此检验 ROIIC 时，要先把存量业务维持常态利润率后的自然贡献扣掉，再核算真正由新增产能、新店或并购带来的增量回报；连续并购体还要在分母中保留商誉全额（不可剔除商誉算“有形 ROIC”自欺欺人——如 **The Kraft Heinz Company**（KHC）在 FY2018 一次性计提 155 亿美元第四季度商誉与商标减值，正是收购溢价透支真实回报后的延迟清算[^khc-10k-18]）。
 
 <figure class="flow-figure e07-metrics-map" id="nb-e07-metrics-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">ROE、ROIC 与 ROIIC 判别图谱：定义、适用场景与陷阱</p><div class="ff-switch" role="group" aria-label="切换指标" hidden><button type="button" data-ff-view-choice="roe" aria-pressed="true">ROE · 股东账面</button><button type="button" data-ff-view-choice="roic" aria-pressed="false">ROIC · 存量底色</button><button type="button" data-ff-view-choice="roiic" aria-pressed="false">ROIIC · 增量跑道</button></div></div>
@@ -298,7 +298,7 @@ This is reference material for the learner's current request. Use the supplied e
 <div class="e07-mhead"><strong>ROIIC · 增量投入资本回报</strong><small>衡量新钱的边际复利跑道</small></div>
 <div class="e07-mformula">ΔNOPAT ÷ Δ投入资本（3–5 年滚动）</div>
 <div class="e07-mitem"><b>适用场景</b>区分现金牛与复利扩产机器（KO 22.1% 跑道窄；MSFT 滞后三年 29.3%）。</div>
-<div class="e07-mitem e07-mwarn"><b>核心陷阱</b>单年数字受并购与重资产建设时滞噪音干扰极大，必须结合 3–5 年窗口与 WACC。</div>
+<div class="e07-mitem e07-mwarn"><b>核心陷阱</b>单年数字受并购与重资产建设时滞噪音干扰极大，须结合 3–5 年窗口与 WACC。</div>
 </div>
 <div class="e07-mfoot">复利公式：<strong>内在价值长期复利增速 ≈ 再投资率 × ROIIC</strong>（仅当 ROIIC ＞ WACC 时，提高再投资率才增厚每股价值）</div>
 </div>
@@ -319,11 +319,11 @@ This is reference material for the learner's current request. Use the supplied e
 <div class="ff-head"><p class="ff-title">1 美元留存自由现金流的五条出路：增厚还是毁灭每股价值</p><span class="ff-sub">统一标尺：风险调整后的每股长期内在价值变化</span></div>
 <div class="nb-fig-stage">
 <div class="nb-branches">
-  <div class="nb-pair-row" style="--row-c:#23695a"><div class="nb-pair-a"><strong>① 内生再投资</strong><span style="color:#145343">增厚：ROIIC ＞ WACC · 免溢价复利</span></div><div class="nb-pair-b"><span style="color:#8f6033">毁灭：ROIIC ＜ WACC · 越扩越亏</span></div></div>
-  <div class="nb-pair-row" style="--row-c:#23695a"><div class="nb-pair-a"><strong>② 外部并购</strong><span style="color:#145343">增厚：含商誉全价回报超 WACC</span></div><div class="nb-pair-b"><span style="color:#8f6033">毁灭：溢价买低回报 · EPS 幻觉</span></div></div>
-  <div class="nb-pair-row" style="--row-c:#23695a"><div class="nb-pair-a"><strong>③ 偿还债务</strong><span style="color:#145343">增厚：高息或临近债墙优先止血</span></div><div class="nb-pair-b"><span style="color:#8f6033">毁灭：过度闲置低息现金失效率</span></div></div>
-  <div class="nb-pair-row" style="--row-c:#23695a"><div class="nb-pair-a"><strong>④ 股票回购</strong><span style="color:#145343">增厚：买价低于内在价值折价注销</span></div><div class="nb-pair-b"><span style="color:#8f6033">毁灭：高估追买或仅抵 SBC 摊薄</span></div></div>
-  <div class="nb-pair-row" style="--row-c:#23695a"><div class="nb-pair-a"><strong>⑤ 现金分红</strong><span style="color:#145343">增厚：跑道耗尽还股东、防低效囤钱</span></div><div class="nb-pair-b"><span style="color:#8f6033">毁灭：过早刚性派息挤占高回报扩张</span></div></div>
+  <div class="nb-pair-row" style="--row-c:var(--ff-share)"><div class="nb-pair-a"><strong>① 内生再投资</strong><span style="color:var(--ff-share)">增厚：ROIIC ＞ WACC · 免溢价复利</span></div><div class="nb-pair-b"><span style="color:var(--ff-cash-text)">毁灭：ROIIC ＜ WACC · 越扩越亏</span></div></div>
+  <div class="nb-pair-row" style="--row-c:var(--ff-share)"><div class="nb-pair-a"><strong>② 外部并购</strong><span style="color:var(--ff-share)">增厚：含商誉全价回报超 WACC</span></div><div class="nb-pair-b"><span style="color:var(--ff-cash-text)">毁灭：溢价买低回报 · EPS 幻觉</span></div></div>
+  <div class="nb-pair-row" style="--row-c:var(--ff-share)"><div class="nb-pair-a"><strong>③ 偿还债务</strong><span style="color:var(--ff-share)">增厚：高息或临近债墙优先止血</span></div><div class="nb-pair-b"><span style="color:var(--ff-cash-text)">毁灭：过度闲置低息现金失效率</span></div></div>
+  <div class="nb-pair-row" style="--row-c:var(--ff-share)"><div class="nb-pair-a"><strong>④ 股票回购</strong><span style="color:var(--ff-share)">增厚：买价低于内在价值折价注销</span></div><div class="nb-pair-b"><span style="color:var(--ff-cash-text)">毁灭：高估追买或仅抵 SBC 摊薄</span></div></div>
+  <div class="nb-pair-row" style="--row-c:var(--ff-share)"><div class="nb-pair-a"><strong>⑤ 现金分红</strong><span style="color:var(--ff-share)">增厚：跑道耗尽还股东、防低效囤钱</span></div><div class="nb-pair-b"><span style="color:var(--ff-cash-text)">毁灭：过早刚性派息挤占高回报扩张</span></div></div>
 </div>
 </div>
 <figcaption>资本配置没有固定套路：高回报跑道充足时优先内生再投资，跑道收窄或负债偏高时转向降债、分红或折价回购。</figcaption>
@@ -335,7 +335,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 <span data-text-versions id="nb-e07-text-incentives">管理层为何偏离最优配置，答案往往写在股东大会委托书（Form DEF 14A）的薪酬考核表里：奖金若只挂钩营收规模或调整后 EBITDA，极易诱发冲规模的低效并购；当长期绩效股像 HD 那样把 50% 权重绑定三年平均 ROIC，或像 KO 那样纳入三年累计自由现金流，更能约束盲目低效并购；但仍须防备指标异化（Goodhart 定律）——成熟现金牛适用 FCF 与平均 ROIC 考核，若硬套到成长期或高存量回报公司，反而会诱发为冲三年 FCF 削减长期研发与品牌投入（类似前文 KHC 的教训），或因怕拉低存量平均 ROIC 而拒绝回报高于 WACC 的优质扩张项目（改用经济利润增量考核更能避免此弊）<span data-text-detail>（据 FW Cook 对美股前 250 家大公司长期激励的统计，采用相对股东总回报 TSR 的占 73%、利润指标占 53%，而挂钩 ROIC 等资本效率指标的仅占 34%、现金流指标占 16%。HD 2026 DEF 14A 披露 FY2023–FY2025 平均 ROIC 目标为 39.2%、实际完成 37.4%，绩效股最终按 70.1% 折减兑现；KO 2025–2027 期绩效股则挂钩三年累计 358 亿美元自由现金流目标）</span>。[^hd-def14a]<sup>，</sup>[^ko-def14a]<sup>，</sup>[^mauboussin-capalloc]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-<span data-text-versions id="nb-e07-text-sbc">最后还要结合[《股票的类型、发行与交易形式》](/zh/notebook/stock-types-issuance-trading/)，将股票回购与股权激励（SBC）放在一起核对**期末净股数**：MSFT FY2026 斥资 222.71 亿美元回购，但大半用于抵消 124.05 亿美元 SBC 新发股份，全年稀释股数仅微降 0.16%；AAPL 同年回购 863.90 亿美元远超 137.89 亿美元 SBC，期末流通股本净缩减 1.63%，真正提高了每一股背后的权益份额<span data-text-detail>（2024 年标普成分股 SBC 总额达 3,140 亿美元，对照约 1.1 万亿美元总回购。按 FY2026 年报股数表核对：MSFT 加权稀释股数由 74.65 亿股微降至 74.53 亿股；AAPL 期末实际流通股数则由 147.73 亿股净减至 145.32 亿股）</span>。[^mauboussin-capalloc]<sup>，</sup>[^msft-fy26]<sup>，</sup>[^aapl-fy26]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e07-text-sbc">最后还要结合[《股票的类型、发行与交易形式》](/zh/notebook/stock-types-issuance-trading/)，将股票回购与股权激励（SBC）放在一起核对**期末净股数**：MSFT FY2026 斥资 222.71 亿美元回购，但大半用于抵消 124.05 亿美元 SBC 新发股份，全年稀释股数仅微降 0.16%；AAPL 同年回购 863.90 亿美元远超 137.89 亿美元 SBC，期末流通股本净缩减 1.63%，真正提高了每一股背后的权益份额<span data-text-detail>（2024 年标普成分股 SBC 总额达 3,140 亿美元，对照约 1.1 万亿美元总回购。按 FY2026 年报股数表核对：MSFT 加权稀释股数由 74.65 亿股微降至 74.53 亿股；AAPL 期末实际流通股数则由 147.73 亿股净减至 145.32 亿股。跨市场核对库存股时还须区分法域规则：香港注册上市公司自 2025 年 4 月 17 日《公司（修订）条例》生效起可合法持有库存股而非强制注销［香港非上市私人公司回购后仍须即刻注销］，中国大陆 A 股依《公司法》（2023 修订）第 162 条按用途设硬期限：用于减资的回购须自收购起 10 日内注销，用于股权激励、可转债转股或维护公司价值的库存股合计不超总股本 10% 且须在三年内转让或注销，三地制度差异见[《会计的边界、账簿流转与三地体制总图》](/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-three-jurisdictions)）</span>。[^mauboussin-capalloc]<sup>，</sup>[^msft-fy26]<sup>，</sup>[^aapl-fy26]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure e07-roic-lab" id="nb-e07-roic-lab" data-e07-roic>
 <div class="ff-head"><p class="ff-title">ROE / ROIC / ROIIC 与五年资本配置推演器</p><span class="ff-sub">期初投入资本 100 美元/股 · 税后债务利率 4.5% · 资本成本 WACC 8.0%</span></div>
@@ -420,7 +420,6 @@ This is reference material for the learner's current request. Use the supplied e
 [^ko-def14a]: The Coca-Cola Company，[2026 Form DEF 14A](https://www.sec.gov/Archives/edgar/data/21344/000110465926028215/ko-20260429xdef14a.htm)，2026-03-16 提交，2025—2027 周期 PSU 业绩指标与三年累计自由现金流目标（358 亿美元）。
 
 [^khc-10k-18]: The Kraft Heinz Company，[FY2018 Form 10-K（截至 2018-12-29）](https://www.sec.gov/Archives/edgar/data/1637459/000163745919000049/0001637459-19-000049-index.htm)，2019-06-07 提交，Item 7 与 Note 10 商誉与无形资产减值披露。
-
 
 ## Sources
 - [The Coca-Cola Company：FY2025 全年业绩与 Form 10-K（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm): Coca-Cola 2025 财年（截至 2025 年 12 月 31 日，Form 10-K 于 2026 年 2 月 20 日提交）三张主表：净营业收入 47,941 M 美元、营业利润 13,762 M 美元、合并净利润 13,137 M 美元（归属股东 13,107）；因支付 6,069 M 美元 fairlife 或有对价尾款，GAAP 经营现金流为 7,408 M 美元，资本开支 −2,112 M 美元，现金股息 −8,779 M 美元；期末总资产 104,816、总负债 70,541、总权益 34,275。

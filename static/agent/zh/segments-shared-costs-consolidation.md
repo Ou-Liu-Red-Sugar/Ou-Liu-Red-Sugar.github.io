@@ -2,7 +2,7 @@
 
 按 FASB ASC 280 的 CODM 口径区分财报披露分部与研究产品线，结合 Coca-Cola（KO）FY2025 与 Alphabet（GOOGL）FY2025 真实 10-K 拆解分部间内部交易抵销、总部未分配共同成本与分部改组，并通过互动合并桥与股权边界图厘清控股合并、少数股东权益、权益法与财务投资怎样改写三张表。
 
-Entry: zh-segments-shared-costs-consolidation | Node: NB-E04 | Language: zh | Editorial revision: 2026-11-27
+Entry: zh-segments-shared-costs-consolidation | Node: NB-E04 | Language: zh | Editorial revision: 2026-12-08
 
 ## Reference use
 This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
@@ -96,7 +96,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p3">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261208b">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 把 **The Coca-Cola Company**（KO）2025 财年各分部加总部的收入直接相加，总额是 48,950 M 美元，合并利润表却只报 47,941 M 美元；再把五个经营分部营业利润加总，总额是 15,578 M 美元，合并营业利润却只剩 13,762 M 美元——收入少了 1,009 M 美元，利润少了 1,816 M 美元。[^ko-10k]
@@ -105,9 +105,9 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## 披露分部与研究口径：为什么分部不等于产品线 {#nb-e04-segment-scope}
 
-美国公认会计准则（US GAAP）下的 **FASB ASC 280** 按“管理视角”划定财报分部：公开哪几个分部，取决于公司**首席经营决策者**（Chief Operating Decision Maker，简称 CODM）内部怎样考核业务与拨付资本，和外部投资者习惯按单一产品线拆分的口径常常并不重合。[^asc280]
+美国公认会计准则（US GAAP）下的 **FASB ASC 280** 按“管理视角”划定财报分部：公开哪几个分部，取决于公司**首席经营决策者**（Chief Operating Decision Maker，简称 CODM）内部怎样考核业务与拨付资本，和外部投资者习惯按单一产品线拆分的口径常常并不重合（企业内部管理账与对外法定合并财报怎样从同一套底层总账分流，见[《会计的边界、账簿流转与三地体制总图》](/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-direction-three-books)）。[^asc280]
 
-<span data-text-versions id="nb-e04-text-codm">因此，热门产品常常打包在同一个分部里：例如 **Alphabet**（GOOGL）的 CODM（首席执行官 **Sundar Pichai**）只在 Google Services 汇总层面看利润，Search 与 YouTube 不公开独立盈利；KO 则把浓缩液按四大区切分、单划出直营装瓶，正是两类生意的毛利率与资本密度迥异<span data-text-detail>（按 ASC 280 数量门槛，一个经营分部的收入、损益绝对值或总资产只要达到全部经营分部合计的 10% 即须单独报告，且所有可报告分部对外收入合计至少覆盖合并外部收入的 75%。自 2024 财年起陆续生效的 FASB ASU 2023-07 进一步要求年报与季报明示 CODM 职位头衔，并披露向其常规汇报的重要分部费用——GOOGL FY2025 附注 15 据此拆分了 Google Services 与 Google Cloud 各自的员工薪酬与其他成本费用）</span>。[^googl-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e04-text-codm">因此，热门产品常常打包在同一个分部里：例如 **Alphabet**（GOOGL）的 CODM（首席执行官 **Sundar Pichai**）只在 Google Services 汇总层面看利润，Search 与 YouTube 不公开独立盈利；KO 则把浓缩液按四大区切分、单划出直营装瓶，正是两类生意的毛利率与资本密度迥异<span data-text-detail>（按 ASC 280 数量门槛，一个经营分部的收入、损益绝对值或总资产只要达到全部经营分部合计的 10% 即须单独报告，且所有可报告分部对外收入合计至少覆盖合并外部收入的 75%。已于 2024—2025 年在年报与季报全面生效的 FASB ASU 2023-07 要求明示 CODM 职位头衔，并披露向其常规汇报的重要分部费用——GOOGL FY2025 附注 15 据此拆分了 Google Services 与 Google Cloud 各自的员工薪酬与其他成本费用；2027 财年对公众企业生效的 ASU 2024-03（DISE）将进一步要求在合并附注拆出营业成本与费用中的员工薪酬、折旧、摊销与存货采购，与分部费用披露形成互补）</span>。[^googl-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure e04-codm-map" id="nb-e04-codm-map-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">研究视角 vs CODM 分部口径：归并切分与跨年改组</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="googl" aria-pressed="true">GOOGL · CODM 归并</button><button type="button" data-ff-view-choice="ko" aria-pressed="false">KO · 2025 分部改组</button></div></div>
@@ -144,7 +144,7 @@ This is reference material for the learner's current request. Use the supplied e
 <div class="e04-reseg-old"><b>旧口径（2019–2024）：单设 Global Ventures</b>归集 Costa、innocent、doğadan 及 Monster 分销协调费。</div>
 <div class="e04-reseg-arrow">↓ 2025 年撤销 Global Ventures，业务迁回地理大区 ↓</div>
 <div class="e04-reseg-new"><b>新口径（2025 起）：5 个经营分部</b>Costa 门店、innocent 与 doğadan 并入 EMEA；其余归入对应地理大区；直营装瓶留在 Bottling Investments。</div>
-<div class="e04-warn">跨年拼接时间序列时，必须采用最新 10-K 追溯重述后的可比列，避免把架构搬家算成增长。</div>
+<div class="e04-warn">跨年拼接时间序列时，须采用最新 10-K 追溯重述后的可比列，避免把架构搬家算成增长。</div>
 </div>
 </div>
 </div>
@@ -170,20 +170,20 @@ This is reference material for the learner's current request. Use the supplied e
 <div class="nb-flow has-lbl">
   <div class="nb-step">
     <p class="nb-step-title">五大分部直接相加</p>
-    <p class="nb-kpi-big" style="color:#22392f">15,578 M</p>
-    <p class="nb-step-foot" style="color:#8f6033">漏扣总部高估 +13.2%</p>
+    <p class="nb-kpi-big" style="color:var(--ff-ink)">15,578 M</p>
+    <p class="nb-step-foot" style="color:var(--ff-cash-text)">漏扣总部高估 +13.2%</p>
   </div>
-  <span class="nb-arrow-lbl" style="--lbl-c:#b5483a">扣总部 −1,816</span>
+  <span class="nb-arrow-lbl" style="--lbl-c:var(--ff-risk)">扣总部 −1,816</span>
   <div class="nb-step is-solid-core">
     <p class="nb-step-title">合并营业利润</p>
     <p class="nb-kpi-big">13,762 M</p>
     <p class="nb-step-foot">总部另担 585 M 资本开支</p>
   </div>
-  <span class="nb-arrow-lbl" style="--lbl-c:#23695a">联营与息税</span>
+  <span class="nb-arrow-lbl" style="--lbl-c:var(--ff-share)">联营与息税</span>
   <div class="nb-step is-warn">
     <p class="nb-step-title">归母净利润</p>
     <p class="nb-kpi-big">13,107 M</p>
-    <p class="nb-step-foot">联营 +2,031 · 息税 −2,656 · NCI −30</p>
+    <p class="nb-step-foot">联营 +2,031 · 息税 −2,656 · 少数股东 −30</p>
   </div>
 </div>
 </div>
@@ -191,16 +191,16 @@ This is reference material for the learner's current request. Use the supplied e
 <div class="nb-flow has-lbl">
   <div class="nb-step">
     <p class="nb-step-title">三大分部净额</p>
-    <p class="nb-kpi-big" style="color:#22392f">145,799 M</p>
-    <p class="nb-step-foot" style="color:#8f6033">已含 Other Bets −7,515</p>
+    <p class="nb-kpi-big" style="color:var(--ff-ink)">145,799 M</p>
+    <p class="nb-step-foot" style="color:var(--ff-cash-text)">已含 Other Bets −7,515</p>
   </div>
-  <span class="nb-arrow-lbl" style="--lbl-c:#b5483a">扣总部 −16,760</span>
+  <span class="nb-arrow-lbl" style="--lbl-c:var(--ff-risk)">扣总部 −16,760</span>
   <div class="nb-step is-solid-core">
     <p class="nb-step-title">合并营业利润</p>
     <p class="nb-kpi-big">129,039 M</p>
     <p class="nb-step-foot">漏扣总部高估 +13.0%</p>
   </div>
-  <span class="nb-arrow-lbl" style="--lbl-c:#23695a">营业外调节</span>
+  <span class="nb-arrow-lbl" style="--lbl-c:var(--ff-share)">营业外调节</span>
   <div class="nb-step is-warn">
     <p class="nb-step-title">合并净利润</p>
     <p class="nb-kpi-big">132,170 M</p>
@@ -211,7 +211,7 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>点击切换两家巨头 2025 财年勾稽桥。细分大区与营业外调节项可在下方互动合并桥逐项开关核对。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-e04-text-corp">对照上图，做分部加总估值（SOTP）常在三处算偏：漏扣维持核心业务运转的永续总部费用（如 KO 总部管理费与 GOOGL 共享 AI 研发）会让营业利润双双虚高约 13%，在 SOTP 中必须按负价值资本化扣除；对可独立分拆的亏损孵化项（如 Other Bets／Waymo），合并损益表上不可视而不见，但在 SOTP 估值里也不应直接套用成熟主业的高倍市盈率算成巨额负资产，而应按独立期权或外部融资估值扣除至盈亏平衡前的预计现金投入单独计价；若再漏算 KO 近三成总部资本开支或 GOOGL 集中计提的通用 AI 研发，主业利润率与自由现金流都会失真<span data-text-detail>（KO FY2025 总部 −1,816 M 美元亏损由全球战略、平台服务、法务与重组相关的 1,915 M 美元 SG&A 和 216 M 美元其他营业费用构成，被少量收入与成本贷项部分冲抵，总部 CapEx 585 M 美元占全公司 2,112 M 美元的 27.7%；GOOGL 的 Alphabet-level 未分配亏损则从 2023 年的 −9,186、2024 年的 −10,541 扩至 2025 年的 −16,760 M 美元，主要承载全集团共享的前沿 AI 研发薪酬与算力折旧）</span>。[^ko-10k]<sup>，</sup>[^googl-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e04-text-corp">对照上图，做分部加总估值（SOTP）常在三处算偏：漏扣维持核心业务运转的永续总部费用（如 KO 总部管理费与 GOOGL 共享 AI 研发）会让营业利润双双虚高约 13%，在 SOTP 中须按负价值资本化扣除（或按动因分摊回各分部利润）；对可独立分拆的亏损孵化项（如 Other Bets／Waymo），合并损益表上不可视而不见，但在 SOTP 估值里也不应直接套用成熟主业的高倍市盈率算成巨额负资产，而应按独立期权或外部融资估值扣除至盈亏平衡前的预计现金投入单独计价；若再漏算 KO 近三成总部资本开支或 GOOGL 集中计提的通用 AI 研发，主业利润率与自由现金流都会失真<span data-text-detail>（KO FY2025 总部 −1,816 M 美元亏损由全球战略、平台服务、法务与重组相关的 1,915 M 美元销售、一般及行政费用（SG&A）和 216 M 美元其他营业费用构成，被少量收入与成本冲减项部分冲抵，总部 CapEx 585 M 美元占全公司 2,112 M 美元的 27.7%；GOOGL 的 Alphabet-level 未分配亏损则从 2023 年的 −9,186、2024 年的 −10,541 扩至 2025 年的 −16,760 M 美元，主要承载全集团共享的前沿 AI 研发薪酬与算力折旧）</span>。[^ko-10k]<sup>，</sup>[^googl-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 互动分部合并桥：漏扣哪一层，数字高估多少 {#nb-e04-bridge-section}
 
@@ -290,7 +290,7 @@ This is reference material for the learner's current request. Use the supplied e
     <span class="nb-arrow" aria-hidden="true"></span>
     <div class="nb-step is-solid-core"><p class="nb-step-title">现金流量表</p><p class="nb-step-text"><strong>100% 并入 CFO/CapEx</strong> · 向少数股东派息入融资</p></div>
   </div>
-  <p class="nb-step-foot" style="color:#145343;font-weight:600">实例：KO 扣 NCI 30 M · GOOGL Waymo NCI 34 亿（ASC 810）</p>
+  <p class="nb-step-foot" style="color:var(--ff-share);font-weight:600">实例：KO 扣 NCI 30 M · GOOGL Waymo NCI 34 亿（ASC 810）</p>
 </div>
 </div>
 <div class="nb-fig-stage" data-ff-only="eq" hidden>
@@ -302,7 +302,7 @@ This is reference material for the learner's current request. Use the supplied e
     <span class="nb-arrow is-warn" aria-hidden="true"></span>
     <div class="nb-step is-warn"><p class="nb-step-title">现金流量表</p><p class="nb-step-text"><strong>只认实收分红</strong> · 未收现差额从 CFO 扣回</p></div>
   </div>
-  <p class="nb-step-foot" style="color:#8f6033;font-weight:600">实例：KO 联营 2,031 M vs 分红 993 M（ASC 323）</p>
+  <p class="nb-step-foot" style="color:var(--ff-cash-text);font-weight:600">实例：KO 联营 2,031 M vs 分红 993 M（ASC 323）</p>
 </div>
 </div>
 <div class="nb-fig-stage" data-ff-only="fin" hidden>
@@ -314,19 +314,19 @@ This is reference material for the learner's current request. Use the supplied e
     <span class="nb-arrow" aria-hidden="true"></span>
     <div class="nb-step is-core"><p class="nb-step-title">现金流量表</p><p class="nb-step-text"><strong>账面重估零现金</strong> · 仅收息或出售变现入账</p></div>
   </div>
-  <p class="nb-step-foot" style="color:#3b5a70;font-weight:600">实例：GOOGL FY25 股权公允重估 +24,080 M（ASC 321）</p>
+  <p class="nb-step-foot" style="color:var(--ff-slate);font-weight:600">实例：GOOGL FY25 股权公允重估 +24,080 M（ASC 321）</p>
 </div>
 </div>
-<figcaption>点击切换三类持股并账路径（ASC 810 / 323 / 321）。估值核对时，控股留意 EV 加回 NCI，权益法留意分红转化率，财务投资须剥离重估波动。</figcaption>
+<figcaption>点击切换三类持股并账路径（ASC 810 / 323 / 321）。估值核对时，控股留意企业价值（EV）加回少数股东权益（NCI），权益法留意分红转化率，财务投资须剥离重估波动。</figcaption>
 </figure>
 
 <span data-text-versions id="nb-e04-text-nci">看**控股合并**报表，常踩的坑在估值口径错配。哪怕母公司只占 60% 股权，子公司仍 **100%** 全额并表，外方份额在利润表底端和权益里作为**少数股东权益**（Noncontrolling Interests，简称 NCI）剥离。因此每股收益（EPS）只按**归母净利润**算；算企业价值（EV）倍数时，既然分母的 EBITDA 含 100% 口径，分子也须加回 NCI<span data-text-detail>（KO FY2025 合并净利润 13,137 M 美元，底端扣减少数股东损益 30 M 美元得归母净利润 13,107 M 美元；期末总权益 34,275 M 美元中，2,106 M 美元归属少数股东、32,169 M 美元归属 KO 股东。GOOGL 控股并表的 Waymo 等实体在 2025 年底形成 34 亿美元 NCI，其中 8.41 亿美元为可赎回少数股东权益）</span>。[^ko-10k]<sup>，</sup>[^googl-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-<span data-text-versions id="nb-e04-text-eqm">**权益法**的盲区在纸面利润与实收现金错位，以及留在表外的联营体杠杆。像上图 KO 联营装瓶商，营收与债务全在表外，当年账面确认的**权益法投资收益**只有不到一半变成实收分红，差额须在经营现金流里扣回。遇到大型战略持股，这一行还会剧烈摆动净利，如 **Microsoft**（MSFT）对 OpenAI 的损益两年间便从巨亏翻成巨盈<span data-text-detail>（KO 2025 年底持有 CCEP 18%、Monster 21%、AC Bebidas 20%、Coca-Cola FEMSA 28%、Coca-Cola HBC 22% 与 Coca-Cola Bottlers Japan 24% 等联营股权，这些联营体全年合计净营收 102,800 M 美元、总负债 64,339 M 美元，KO 资产端仅挂 20,235 M 美元权益法投资，当年确认收益 2,031 M 美元、实收分红 993 M 美元，CFO 扣回未收现差额 1,038 M 美元；MSFT FY2026 因 OpenAI 资本重组稀释确认 65 亿美元税前权益法净收益，增厚净利润 50 亿美元、稀释 EPS 0.67 美元，而 FY2025 同口径为 −48 亿美元税前净亏损）</span>。[^ko-10k]<sup>，</sup>[^msft-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e04-text-eqm">**权益法**的盲区在纸面利润与实收现金错位，以及留在表外的联营体杠杆。像上图 KO 联营装瓶商，营收与债务全在表外，当年账面确认的**权益法投资收益**只有不到一半变成实收分红，差额须在经营现金流里扣回。遇到大型战略持股，这一行还会剧烈摆动净利，如 **Microsoft**（MSFT）对 OpenAI 的损益两年间便从巨亏翻成巨盈<span data-text-detail>（KO 2025 年底持有 Coca-Cola Europacific Partners（CCEP）18%、Monster 21%、AC Bebidas 20%、Coca-Cola FEMSA 28%、Coca-Cola HBC 22% 与 Coca-Cola Bottlers Japan 24% 等联营股权，这些联营体全年合计净营收 102,800 M 美元、总负债 64,339 M 美元，KO 资产端仅挂 20,235 M 美元权益法投资，当年确认收益 2,031 M 美元、实收分红 993 M 美元，CFO 扣回未收现差额 1,038 M 美元；MSFT FY2026 因 OpenAI 资本重组稀释确认 65 亿美元税前权益法净收益，增厚净利润 50 亿美元、稀释 EPS 0.67 美元，而 FY2025 同口径为 −48 亿美元税前净亏损；另需留意 2027-01-01 生效的 IFRS 18／HKFRS 18 统一把联营与合营企业的权益法损益划入营业利润下方的“投资”类别）</span>。[^ko-10k]<sup>，</sup>[^msft-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-<span data-text-versions id="nb-e04-text-eqs">持股低于 20% 且无重大影响的**财务投资**，既不并表也不按比例分享盈利，改按期末**公允价值**重估，未实现涨跌直接计入营业利润下方的其他收益。当科技巨头手握大量非上市股权时，被投企业一轮新融资就可能触发百亿美元级账面浮盈——就像 GOOGL 2025 年营业外巨额重估直接把净利润推高到营业利润之上，读表时务必与主营盈利剥离<span data-text-detail>（无公开报价的非上市股权常采用成本减减值并随可观察同轮融资价格重估的替代法，即 measurement alternative；GOOGL 2025 年底按该替代法计量的非上市股权账面价值达 641 亿美元，其中 456 亿美元当年触发重估，全年在营业外其他收益录得 24,080 M 美元股权证券净收益，较 2024 年的 3,714 M 美元大增，将合并净利润推升至 132,170 M 美元，高于营业利润 129,039 M 美元）</span>。[^googl-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e04-text-eqs">持股低于 20% 且无重大影响的**财务投资**，既不并表也不按比例分享盈利，改按期末**公允价值**重估，未实现涨跌直接计入营业利润下方的其他收益。当科技巨头手握大量非上市股权时，被投企业一轮新融资就可能触发百亿美元级账面浮盈——就像 GOOGL 2025 年营业外巨额重估直接把净利润推高到营业利润之上，读表时务必与主营盈利剥离<span data-text-detail>（无公开报价的非上市股权常采用成本减减值并随可观察同轮融资价格重估的替代法，即 measurement alternative；GOOGL 2025 年底按该替代法计量的非上市股权账面价值达 641 亿美元，其中 456 亿美元当年触发重估，全年在营业外其他收益录得 24,080 M 美元股权证券净收益，较 2024 年的 3,714 M 美元大增，将合并净利润推升至 132,170 M 美元，高于营业利润 129,039 M 美元；跨区对照时留意 US GAAP ASC 321 将股权公允变动计入净利润，而 IFRS 9／HKFRS 9／中国 CAS 22 允许对非交易性权益投资做出不可撤销指定，将重估变动计入其他综合收益（以公允价值计量且变动计入其他综合收益，FVOCI）而绕过净利润（且日后处置时累计公允变动亦不得重分类转回净利润，仅在权益内结转留存收益））</span>。[^googl-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-<span data-text-versions id="nb-e04-text-vie">一般而言，20% 与 50% 只是实务上的推定门槛，会计归类最终看控制权与重大影响的实质。比如 KO 仅持有 CCEP 18% 股份，但凭借董事会席位和装瓶体系协议具备重大影响，依然按权益法核算；反过来，只要满足**可变利益实体**（Variable Interest Entity，简称 VIE）的主要受益人条件，即便投票权不足 50%，仍须纳入全额控股合并<span data-text-detail>（VIE 主要受益人须同时拥有主导最核心经济活动的权力，以及承担重大损失或享有重大收益的义务。此外，母公司与权益法联营公司之间的内部交易同样须按持股比例抵销未实现利润——KO FY2025 附注 6 披露向权益法联营装瓶商净销售额达 19,044 M 美元，相关内部未实现利润已按比例剔除）</span>。[^ko-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e04-text-vie">一般而言，20% 与 50% 只是实务上的推定门槛，会计归类最终看控制权与重大影响的实质。比如 KO 仅持有 CCEP 18% 股份，但凭借董事会席位和装瓶体系协议具备重大影响，依然按权益法核算；反过来，只要满足**可变利益实体**（Variable Interest Entity，简称 VIE）的主要受益人条件，即便投票权不足 50%，仍须纳入全额控股合并<span data-text-detail>（VIE 主要受益人须同时拥有主导最核心经济活动的权力，以及承担重大损失或享有重大收益的义务；国际准则 IFRS 10 与中国大陆 CAS 33 不单设美式 VIE 轨道，而是统一适用“权力、可变回报及运用权力影响回报的能力”三要素控制模型。此外，母公司与权益法联营公司之间的内部交易同样须按持股比例抵销未实现利润——KO FY2025 附注 6 披露向权益法联营装瓶商净销售额达 19,044 M 美元，相关内部未实现利润已按比例剔除）</span>。[^ko-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 厘清分部边界、扣净总部共同成本，并剥离少数股东份额与账面重估之后，我们才拿到真正属于母公司股东的利润与现金底座。下一篇[《债务、融资与现金低谷》](/zh/notebook/debt-financing-cash-troughs/)接着检验：当经营现金遭遇周期低谷或尚未兑现时，账上的债务到期结构与融资渠道能否扛过缺口。
 
@@ -336,7 +336,6 @@ This is reference material for the learner's current request. Use the supplied e
 [^ko-10k]: The Coca-Cola Company，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm)，2026-02-20 提交 SEC，Item 1（2025-01-01 撤销 Global Ventures 分部）、Consolidated Statements of Income / Balance Sheets / Cash Flows、Note 6（Equity Method Investments）与 Note 20（Operating Segments）。
 [^googl-10k]: Alphabet Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm)，2026-02-05 提交 SEC，Consolidated Statements of Income、Note 3（Non-marketable Equity Securities）、Note 7（Other Income (Expense), Net）、Note 10（Waymo / Noncontrolling Interests）与 Note 15（Information about Segments and Geographic Areas）。
 [^msft-10k]: Microsoft Corporation，[FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm)，2026-07-29 提交 SEC，Item 7 Summary Results of Operations 与 Other Income (Expense), Net（OpenAI 权益法投资 FY2026 稀释净收益 65 亿美元、FY2025 净亏损 −48 亿美元）。
-
 
 ## Sources
 - [Alphabet 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm): Alphabet 2025 Form 10-K，Item 5、Note 11、Note 12；股份权利说明，Voting Rights、Liquidation Rights、Conversion。

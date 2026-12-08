@@ -8,12 +8,12 @@
   "translationKey": "zh-value-chain-profit-allocation"
 }
 
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261208b">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 2000 至 2001 年电信基础设施投资热潮退去时，网络设备龙头 **Cisco Systems**（CSCO）在 2001 财年第三季度一次性计提了 **22.49 亿美元**过剩存货减值（直接计入销售成本），紧接着 2002 财年营收从 22,293 M 美元回落 15.2% 至 18,915 M 美元。[^csco-10k] 景气高点时，上游设备厂账面毛利丰厚，甚至通过旗下金融部门（Cisco Systems Capital）向高杠杆新兴电信运营商放贷促成设备采购；一旦下游买方外部融资断裂，卖方账上的利润不仅迅速回吐，前期锁定在供应链里的不可撤销采购承诺和融资应收款也一并回流成真实损失。
 
-这一历史闭环揭示了产业链研究的重心：单看一家公司财报很难辨明利润的持久度，必须把上下游报表并排对齐。先用一笔 **100 元算力机房小账**建立直觉——假设买方花 100 元新建机房：其中 55 元买独占芯片（卖方拿走 30 元营业利润）、30 元买电力与机柜（卖方拿走 7 元）、15 元交给标准化组装厂（卖方只留 1 元）；若买方还提前打给设备厂 20 元订金（买方现金流出提前、卖方经营现金流 OCF 即前文所称 CFO 提前增厚），同时上游芯片商为了促成交易又替买方担保了 15 元机房租约，账面上的利润、现金流与信用风险便彻底分了家。
+这一历史闭环揭示了产业链研究的重心：单看一家公司财报很难辨明利润的持久度，须把上下游报表并排对齐。先用一笔 **100 元算力机房小账**建立直觉——假设买方花 100 元新建机房：其中 55 元买独占芯片（卖方拿走 30 元营业利润）、30 元买电力与机柜（卖方拿走 7 元）、15 元交给标准化组装厂（卖方只留 1 元）；若买方还提前打给设备厂 20 元订金（买方现金流出提前、卖方经营现金流 OCF 即前文所称 CFO 提前增厚），同时上游芯片商为了促成交易又替买方担保了 15 元机房租约，账面上的利润、现金流与信用风险便明显分了家。
 
 承接[《客户、产品与收费方式》](/zh/notebook/customers-products-pricing/)与[《成本结构与经营杠杆》](/zh/notebook/cost-structure-operating-leverage/)，下面以 CSCO 历史周期为镜，再把这套三表追踪框架放进 2026 年三季报截面的 AI 算力扩产链做当代压力检验（下游买方自由现金流转负的融资底线分析留到卷四[《债务、融资与现金低谷》](/zh/notebook/debt-financing-cash-troughs/)与卷五[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)系统展开）。
 
@@ -26,16 +26,16 @@
 <figure class="flow-figure" id="nb-d05-chain-bars-fig">
 <div class="ff-head"><p class="ff-title">AI 算力价值链五层卡位：各环节利润率与壁垒来源对照</p><span class="ff-sub">对比每美元收入截留幅度（注意 CMI 按分部 EBITDA 口径列示，最终盈利质量还须对照资本周转率与 ROIC）</span></div>
 <div class="ff-bars business-exchange" aria-label="五层价值链营业利润率对照：L1 整机组装 WIWYNN 仅 5.6% 至 7.3%；L5 电力设备 CMI 动力系统 EBITDA 利润率 26.3%、CAT 动力及能源高景气配 780 亿美元积压订单；L4 先进代工与光刻 TSM 营业利润率 50.8%、ASML 具独家 EUV 壁垒；L3 存储器在紧缺周期高峰 MU 达 75%（毛利率 81%）、SK hynix 达 80%；L2 算力芯片 NVDA 与 AVGO 占据核心计算卡位，分别拥有 86.81 倍与 7.34 倍 FCF 覆盖。">
-<span class="fb-name">L1 整机组装<small>6669 · DELL 承压</small></span><span class="fb-bar"><i style="--w:9%;--c:#a8743f"></i></span><span class="fb-val">5.6%–7.3%</span>
+<span class="fb-name">L1 整机组装<small>6669 · DELL 承压</small></span><span class="fb-bar"><i style="--w:9%;--c:var(--ff-cash)"></i></span><span class="fb-val">5.6%–7.3%</span>
 <span class="fb-name">L5 电力设备<small>CMI 动力 EBITDA 口径 · CAT 积压</small></span><span class="fb-bar"><i style="--w:33%;--c:#6b9f8c;opacity:0.78"></i></span><span class="fb-val">26.3% (EBITDA)</span>
 <span class="fb-name">L4 光刻代工<small>TSM · ASML 工艺独占</small></span><span class="fb-bar"><i style="--w:64%"></i></span><span class="fb-val">50.8%</span>
-<span class="fb-name">L3 高带宽存储<small>MU · 000660 峰值</small></span><span class="fb-bar"><i style="--w:94%;--c:#8f6033"></i></span><span class="fb-val">75%–80%</span>
+<span class="fb-name">L3 高带宽存储<small>MU · 000660 峰值</small></span><span class="fb-bar"><i style="--w:94%;--c:var(--ff-cash-text)"></i></span><span class="fb-val">75%–80%</span>
 <span class="fb-name">L2 算力芯片<small>NVDA · AVGO 生态锁定</small></span><span class="fb-bar"><span class="fb-badge">生态壁垒 · 利润率居链首</span></span><span class="fb-val">软硬锁定</span>
 </div>
 <figcaption>口径说明（金额单位：亿美元）：Wiwynn 取 2025 Q4–2026 Q2 营业利润率区间，CMI 为 2026 前 9 个月动力系统 EBITDA 利润率，TSM 为 FY2025 合并营业利润率，MU 与 SK hynix 反映高带宽存储紧缺期营业利润率峰值，L2 兼受生态主导权与客户自研替代约束。另须注意利润率高低不等同于资本回报优劣：低利润率但高周转轻资产的整机组装仍可实现较高 ROIC，而高利润率代工须匹配巨额资本开支；CMI 动力分部披露为 EBITDA 利润率，扣除折旧后营业利润率略低。</figcaption>
 </figure>
 
-高利润卡位并非高枕无忧，买方规模集中到一定程度后会主动重构分工边界。当少数云厂商同时吃掉供应链半数以上产能时，自研专用芯片（例如 Alphabet（GOOGL）的 TPU 与 AMZN 的 Trainium）与多供应商认证便成为压低 L2 算力芯片长期超额租金的杠杆[^googl-10q]；哪怕短期尚未撼动通用芯片生态，只要自研方案具备可验证的单位算力成本优势，上游在续约定价与付款条件上的让步压力就会提前出现。
+高利润卡位并非高枕无忧，买方规模集中到一定程度后会主动重构分工边界。当少数云厂商同时吃掉供应链半数以上产能时，自研专用芯片（例如 Alphabet（GOOGL）的 TPU 与 Amazon.com（AMZN）的 Trainium）与多供应商认证便成为压低 L2 算力芯片长期超额租金的杠杆[^googl-10q]；哪怕短期尚未撼动通用芯片生态，只要自研方案具备可验证的单位算力成本优势，上游在续约定价与付款条件上的让步压力就会提前出现。
 
 ## 预收款与合同负债：现金流怎样提前 1–4 季转移 {#nb-d05-advances-ocf}
 
@@ -51,7 +51,7 @@
   <span class="nb-arrow is-warn" aria-hidden="true"></span>
   <div class="nb-step is-core"><p class="nb-step-title">2. 资产负债表预收池</p><p class="nb-kpi-big">87.06 亿美元</p><p class="nb-step-foot">同比 +96.8% · 环比 +19.6%</p></div>
   <span class="nb-arrow" aria-hidden="true"></span>
-  <div class="nb-step is-solid-core"><p class="nb-step-title">3. 当期 OCF 提前兑现</p><p class="nb-kpi-big">占 MP&amp;E OCF ~35%</p><p class="nb-step-foot">滞后云 CapEx 3 季 r=0.61</p></div>
+  <div class="nb-step is-solid-core"><p class="nb-step-title">3. 当期 OCF 提前兑现</p><p class="nb-kpi-big">占制造端（MP&amp;E）OCF ~35%</p><p class="nb-step-foot">滞后云 CapEx 3 季 r=0.61</p></div>
 </div>
 </div>
 <div class="nb-fig-stage" data-ff-only="asml" hidden>
@@ -78,26 +78,26 @@
     <p class="nb-step-title">ORCL（算力租赁卖方视角）</p>
     <p class="nb-kpi-big">Q1 押金及递延 +153.6 亿</p>
     <p class="nb-step-text">占 Q1 OCF 231.0 亿美元的 66.5%</p>
-    <p class="nb-step-foot" style="color:#b5483a">剔除后基础 OCF 仅 77.4 亿美元</p>
+    <p class="nb-step-foot" style="color:var(--ff-risk)">剔除后基础 OCF 仅 77.4 亿美元</p>
   </div>
   <div class="nb-step is-risk">
     <p class="nb-step-title">CRWV（算力租赁卖方视角）</p>
     <p class="nb-kpi-big">TTM 递延流入 +47.96 亿</p>
     <p class="nb-step-text">占 TTM OCF 69.1 亿美元的 69.4%</p>
-    <p class="nb-step-foot" style="color:#b5483a">期末递延总额达 96.92 亿美元</p>
+    <p class="nb-step-foot" style="color:var(--ff-risk)">期末递延总额达 96.92 亿美元</p>
   </div>
 </div>
 </div>
 <figcaption>口径说明：CAT 取 2026 Q3 10-Q，ASML 取 2026 Q3 6-K，TSM 取 2026 Q2 6-K 附注 20c，ORCL 与 CRWV 分别取 FY27 Q1 及 Q2 2026 10-Q；当下游扩产停步时，正流入会率先熄火。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-d05-text-note20c">核对预收款现金含量时，不能只看现金流量表那一行的增额，还要翻进附注核查退还条款与对手方质量。TSM 2026 年二季报附注 20c 约定，客户预付款经双方同意可退回或抵扣应收账款[^tsm-6k]；云租赁侧的 ORCL 押金与 CRWV 递延收入已占当期 OCF 三分之二以上[^orcl-10q]<sup>，</sup>[^crwv-10q]，将其视作内生盈利会高估偿债能力<span data-text-detail>（在 XBRL 现金流量标签中，ORCL 把客户押金单列为 `ProceedsFromDepositsFromCustomers`，过去 12 个月达 160.0 亿美元；测算买方资金跑道时要把这笔依赖续约流水的押金与内生 OCF 剥离开，避免重复计入长期偿债来源）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-d05-text-note20c">核对预收款现金含量时，不能只看现金流量表那一行的增额，还要翻进附注核查退还条款与对手方质量。TSM 2026 年二季报附注 20c 约定，客户预付款经双方同意可退回或抵扣应收账款[^tsm-6k]；云租赁侧的 Oracle（ORCL）押金与 CoreWeave（CRWV）递延收入已占当期 OCF 三分之二以上[^orcl-10q]<sup>，</sup>[^crwv-10q]，将其视作内生盈利会高估偿债能力<span data-text-detail>（在 XBRL 现金流量标签中，ORCL 把客户押金单列为 `ProceedsFromDepositsFromCustomers`，过去 12 个月达 160.0 亿美元；测算买方资金跑道时要把这笔依赖续约流水的押金与内生 OCF 剥离开，避免重复计入长期偿债来源）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 表外担保与厂商融资：下游资金风险怎样逆向回流 {#nb-d05-guarantees-vendor}
 
-比预付款时间错位更隐蔽的，是信用风险的逆向传导。常规理解里，上游卖方卖出高毛利芯片或设备后风险即告结束，下游买方背着负自由现金流去外部市场举债即可。但 CSCO 在 2001 年已经给出反例：当供应商为了维持订单增速亲自向高杠杆客户放贷或担保时，卖方实际上是在替自己兜底应收款。但当算力基础设施的单体投资额跨越百亿乃至千亿美元、而部分云与模型客户尚未取得投资级信用评级时，项目方与贷方往往拒绝独自承担租赁违约风险，转而要求最上游、资产负债表最干净的芯片供应商签下兜底合约。
+比预付款时间错位更隐蔽的，是信用风险的逆向传导。常规理解里，上游卖方卖出高毛利芯片或设备后风险即告结束，下游买方背着负自由现金流去外部市场举债即可。但 CSCO 在 2001 年已经给出反例：当供应商为了维持订单增速亲自向高杠杆客户放贷或担保时，卖方实际上是在替自己兜底应收款。一旦算力基础设施的单体投资额跨越百亿乃至千亿美元、而部分云与模型客户尚未取得投资级信用评级，项目方与融资债权人往往拒绝独自承担租赁违约风险，转而要求最上游、资产负债表最干净的芯片供应商签下兜底合约。
 
-这种逆向回流首先走通了两条卖方通道：一是**表外租赁与残值担保**——NVDA 与 AVGO 报表正文几乎不见沉重有息债务，却在附注与 Form 8-K 合计签下约 1,515 亿美元表外担保[^nvda-8k]<sup>，</sup>[^avgo-8k]，一旦下游利用率不及预期或非投资级租户违约即转为真实赔付；二是**厂商融资应收款膨胀**——DELL 旗下金融服务部门向买方提供销售型租赁，交货当季照常确认整机收入与利润，现金却被锁进多年分期应收款并直接拖累当期 OCF[^dell-10q]。
+这种逆向回流首先走通了两条卖方通道：一是**表外租赁与残值担保**——NVDA 与 AVGO 报表正文几乎不见沉重有息债务（依 ASC 460，担保方签约初期通常仅按承担担保承诺本身的公允价值［准则称“待命义务”］确认少量表内负债，并视适用范围按 ASC 326-20 预期信用损失或 ASC 450-20 或有赔付同步评估，通常远低于潜在最大赔付额，见[三套账与表外边界](/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-direction-three-books)），却在附注与 Form 8-K 合计签下约 1,515 亿美元表外担保敞口[^nvda-8k]<sup>，</sup>[^avgo-8k]，一旦下游利用率不及预期或非投资级（非 IG）租户违约即转为真实赔付；二是**厂商融资应收款膨胀**——DELL 旗下金融服务部门（DFS）向买方提供销售型租赁，交货当季照常确认整机收入与利润，现金却被锁进多年分期应收款并直接拖累当期 OCF[^dell-10q]。
 
 <figure class="flow-figure" id="nb-d05-credit-boomerang-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">信用风险回流双通道：表外租赁兜底与厂商融资／闭环投资</p><div class="ff-switch" role="group" aria-label="切换回流通道" hidden><button type="button" data-ff-view-choice="guarantees" aria-pressed="true">算力芯片表外兜底</button><button type="button" data-ff-view-choice="vendor-loop" aria-pressed="false">OEM 融资与闭环投资</button></div></div>
@@ -114,20 +114,20 @@
             <li>供应产能承诺 2,790 亿 · 额外云租承诺 560 亿</li>
           </ul>
         </div>
-        <span class="nb-arrow-lbl" style="--lbl-c:#23695a">供货</span>
+        <span class="nb-arrow-lbl" style="--lbl-c:var(--ff-share)">供货</span>
         <div class="nb-step is-risk">
           <p class="nb-step-title">表外兜底合计 ~1,515 亿</p>
           <ul class="nb-step-list">
             <li><strong>NVDA 1,085 亿美元：</strong>1,050 亿 Portsmouth ＋ 35 亿云租</li>
-            <li><strong>AVGO 约 430 亿美元：</strong>SPV 机柜 72.5% 残值缺口支持</li>
+            <li><strong>AVGO 约 430 亿美元：</strong>特殊目的载体（SPV）机柜 72.5% 残值缺口支持</li>
           </ul>
-          <p class="nb-step-foot" style="color:#8f6033">非投资级前担保持续生效</p>
+          <p class="nb-step-foot" style="color:var(--ff-cash-text)">非投资级前担保持续生效</p>
         </div>
       </div>
-      <div class="nb-ret-bracket" style="--wire-c:#b5483a" aria-hidden="true"></div>
-      <span class="nb-ret-tag" style="--wire-c:#b5483a">↩ 信用回流：表外兜底敞口逆向带回上游资产负债表</span>
+      <div class="nb-ret-bracket" style="--wire-c:var(--ff-risk)" aria-hidden="true"></div>
+      <span class="nb-ret-tag" style="--wire-c:var(--ff-risk)">↩ 信用回流：表外兜底敞口逆向带回上游资产负债表</span>
     </div>
-    <span class="nb-arrow-lbl is-rev" style="--lbl-c:#b5483a">违约触发赔付</span>
+    <span class="nb-arrow-lbl is-rev" style="--lbl-c:var(--ff-risk)">违约触发赔付</span>
     <div class="nb-step is-warn">
       <p class="nb-step-title">下游风险源</p>
       <ul class="nb-step-list">
@@ -144,14 +144,14 @@
     <p class="nb-step-title">DELL：厂商融资抽血</p>
     <ul class="nb-step-list">
       <li>DFS 应收 <strong>204.30 亿</strong>（6 个月 +43.1%）</li>
-      <li style="color:#b5483a;font-weight:700">6M OCF 拖累 −64.04 亿（Q2 单季 −66.67 亿）</li>
+      <li style="color:var(--ff-risk);font-weight:700">6M OCF 拖累 −64.04 亿（Q2 单季 −66.67 亿）</li>
     </ul>
     <p class="nb-step-foot">利润前置 · 现金跨年回收</p>
   </div>
   <div class="nb-step is-warn">
     <p class="nb-step-title">AMZN：实验室投资闭环</p>
     <ul class="nb-step-list">
-      <li>L3 投资 <strong>2,988.0 亿</strong>（Anthropic ＋ OpenAI）</li>
+      <li>Level 3 非上市投资 <strong>2,988.0 亿</strong>（Anthropic ＋ OpenAI）</li>
       <li class="is-em">AWS RPO 5,780 亿（两家云承诺逾 2,000 亿）</li>
     </ul>
     <p class="nb-step-foot">投资方与卖方主体重合</p>
@@ -183,17 +183,17 @@
   <div class="nb-step is-core">
     <p class="nb-step-title">边界一 · 现金转换率</p>
     <p class="nb-step-text">对照 OCF 与营业利润方向；警报：应收或 DFS 融资应收增速远超收入并拖垮 OCF。</p>
-    <p class="nb-step-foot" style="color:#b5483a;font-weight:600">→ 识别放账期换来的账面利润</p>
+    <p class="nb-step-foot" style="color:var(--ff-risk);font-weight:600">→ 识别放账期换来的账面利润</p>
   </div>
   <div class="nb-step is-warn">
     <p class="nb-step-title">边界二 · 预收边际斜率</p>
     <p class="nb-step-text">拆出合同负债／预付款增量；警报：紧缺期预收脉冲熄火或附注含可退回／抵账条款。</p>
-    <p class="nb-step-foot" style="color:#8f6033;font-weight:600">→ 须从内生 FCF 单独剥离估值</p>
+    <p class="nb-step-foot" style="color:var(--ff-cash-text);font-weight:600">→ 须从内生 FCF 单独剥离估值</p>
   </div>
   <div class="nb-step is-risk">
     <p class="nb-step-title">边界三 · 表外信用兜底</p>
     <p class="nb-step-text">对照表外担保与表内净现金；警报：对非 IG 租户兜底敞口高出表内净现金数倍。</p>
-    <p class="nb-step-foot" style="color:#b5483a;font-weight:600">→ 上下游共享同一偿债曲线</p>
+    <p class="nb-step-foot" style="color:var(--ff-risk);font-weight:600">→ 上下游共享同一偿债曲线</p>
   </div>
 </div>
 </div>
@@ -205,7 +205,7 @@
 弄清利润、预收现金与信用兜底怎样在上下游企业间横向搬运之后，接下来需要回答时间维度的问题：当买方资本开支突然收手时，不同层级为什么不会在同一季度踩下刹车？这正是下一篇[《需求、库存与产能周期》](/zh/notebook/demand-inventory-capacity-cycles/)以及[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)要接手追踪的跨期时滞与全景对账。
 
 [^googl-10q]: Alphabet Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm)，2026-10-29 提交，Note 4（1,305.0 亿美元未起租租赁）、Note 5（219.0 亿美元股权出资承诺）及 MD&A 数据中心、能源设备与 TPU 回购表外兜底披露。
-[^e02-wc]: 营运资金与预收款如何改变当期经营现金流的基础分录机制，见[《收入、回款与营运资本》](/zh/notebook/revenue-collections-working-capital/)；资本开支与自由现金流扣减见[《利润、资本开支与现金》](/zh/notebook/profit-capex-cash/)。
+[^e02-wc]: 营运资金与预收款如何改变当期经营现金流的基础分录机制（卖方收订金记 Dr 银行存款 ／ Cr 合同负债，不增收入），见[《收入、回款与营运资本》](/zh/notebook/revenue-collections-working-capital/)与[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)；资本开支与自由现金流扣减见[《利润、资本开支与现金》](/zh/notebook/profit-capex-cash/)。
 [^tsm-6k]: Taiwan Semiconductor Manufacturing Company Limited，[2026 年 Q2 Form 6-K](https://www.sec.gov/Archives/edgar/data/1046179/000104617926000541/a2026q2consolidatedreport-.htm)，2026-08-14 提交，Note 20c（截至 2026-06-30 客户产能预付款 2,342.3 亿新台币及可协商退回或抵扣应收账款条款）。
 [^orcl-10q]: Oracle Corporation，[FY2027 Q1 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm)，2026-09-11 提交，现金流量表客户押金流入与未起租租赁披露。
 [^crwv-10q]: CoreWeave, Inc.，[2026 年 Q2 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm)，2026-08-12 提交，期末递延收入 96.92 亿美元与经营现金流构成。

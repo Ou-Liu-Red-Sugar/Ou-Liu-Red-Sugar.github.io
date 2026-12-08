@@ -680,7 +680,7 @@ html[lang^="zh"] .entry-article .prose {
 }
 
 .entry-article [data-text-detail] {
-  color: #74706a;
+  color: var(--muted);
 }
 
 .entry-article button.text-version-toggle {

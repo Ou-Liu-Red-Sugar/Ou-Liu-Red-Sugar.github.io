@@ -7,7 +7,7 @@
       "id": "vol-1",
       "number": "01",
       "title": "卷一 · 会计边界、复式记账与账簿循环",
-      "goal": "从会计边界、基础假设与借贷守恒出发，走通原始凭证、分录、明细账、总账、试算平衡与期末调整结账的完整账簿生产链。",
+      "goal": "从会计边界、基础假设与 Debit / Credit 守恒出发，走通原始凭证、分录、明细账、总账、试算平衡与期末调整结账的完整账簿生产链。",
       "entries": [
         {
           "id": "AC-01",
@@ -25,10 +25,13 @@
           "id": "AC-02",
           "number": 2,
           "slug": "double-entry-debits-credits-coa",
-          "title": "复式记账的守恒结构：借贷方向、科目表与会计分录",
-          "summary": "用扩展会计恒等式的守恒拆分讲清借贷方向与拓印翻页 T-字账本，对比大陆统一 4 位科目表与港美自建科目表，完成起步八笔分录操练。",
-          "status": "planned",
-          "url": ""
+          "title": "复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录",
+          "summary": "跳过容易混淆的中文译名，用扩展会计恒等式的守恒拆分讲清 Debit / Credit 方向与拓印翻页 T-字账本，对比大陆统一 4 位科目表与港美自建 CoA，完成起步八笔分录操练。",
+          "difficulty": "入门",
+          "depth": "详解",
+          "study_time": "阅读与练习 · 约 25–35 分钟",
+          "status": "available",
+          "url": "/zh/accounting/double-entry-debits-credits-coa/"
         },
         {
           "id": "AC-03",

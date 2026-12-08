@@ -2,7 +2,7 @@
 
 厘清 GAAP 与 Non-GAAP 利润的 SEC 监管护栏及 Adjusted EBITDA、Adjusted Operating Income、Adjusted EPS 的适用边界；对照 MSFT、KO、SNOW 与 HPQ 真实调节表辨别合理剔除项与股权激励 SBC、连续重组等伪一次性项，并以现金印证、META 与 GOOGL 服务器折旧延寿及股数稀释完成盈利质量体检。
 
-Entry: zh-earnings-quality-comparability | Node: NB-E06 | Language: zh | Editorial revision: 2026-11-27
+Entry: zh-earnings-quality-comparability | Node: NB-E06 | Language: zh | Editorial revision: 2026-12-08
 
 ## Reference use
 This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
@@ -130,7 +130,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261208b">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 2026 年 2 月 25 日，**Snowflake**（SNOW）发布 2026 财年业绩，同一份公告摆出两份相反成绩单：按美国公认会计准则（GAAP），全年净亏损 **13.32 亿美元**（每股 −3.95 美元）；按**非 GAAP**（Non-GAAP）口径，公司反而盈利 **4.66 亿美元**（每股 1.25 美元，按次日收盘 173.06 美元算约 138.3 倍市盈率）。[^snow-fy26]<sup>，</sup>[^market-closes]
@@ -149,6 +149,8 @@ This is reference material for the learner's current request. Use the supplied e
 4. **双向对称与两年红线**：不能只剔亏损却留下同期一次性收益；过去两年发生过、或未来两年合理可能再发生的项目，均不得贴上“非经常”标签。
 
 <span data-text-versions id="nb-e06-text-sec">一般而言，SEC 护栏只管“不误导、有披露、可回溯”，并不替投资者裁定每一项加回值不值得认可——例如股权激励属于非现金薪酬，监管并不一刀切禁止加回，最终取舍只能由读者自己完成<span data-text-detail>（上述护栏源自 SEC Regulation G、Regulation S-K Item 10(e) 及 Non-GAAP Financial Measures C&DI：同等突出度对应 Item 10(e)(1)(i)(A) 与 Question 102.10(a)；定量调节表对应 Regulation G 与 Item 10(e)(1)(i)(B)；禁止剔除常态现金费用对应 Rule 100(b) 与 Question 100.01；双向对称与两年红线对应 Question 100.03 与 Item 10(e)(1)(ii)(B)。此外，Question 100.02 要求跨期口径一致，变更须说明并视重要性重述；Question 100.04 禁止改写 GAAP 确认计量原则，如将分期确认的订阅收入改为按开票确认；Question 102.11 规定调整项不可直接以税后净额打包，所得税影响须单独列行并说明依据；Question 102.05 与 102.07 明确自由现金流无统一定义，禁止列报“每股自由现金流”或“每股 EBITDA”）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+
+<span data-text-versions id="nb-e06-text-ifrs18">跨市场对照港股与国际财报时，还须留意即将落地的准则升级：国际财务报告准则 **IFRS 18**（香港同步实施 **HKFRS 18**）将于 **2027 年 1 月 1 日**起强制生效，把“营业利润”划为统一法定小计，并首次把管理层对外披露的自定义盈利指标（**MPM**，Management-Defined Performance Measures）纳入经审计附注调节表；中国大陆亦已于 2026 年 8 月正式发布对标 IFRS 18 的新 CAS 30（财会〔2026〕11 号，境内外同时上市及境外上市采用 IFRS／CAS 企业自 2027-01-01 同步执行，其余境内上市企业 2029 年起执行；三地准则框架对照见[《会计的边界、账簿流转与三地体制总图》](/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-three-jurisdictions)）<span data-text-detail>（IFRS 18／HKFRS 18 要求 2027 年首年追溯重述 2026 年比较期利润表，将收支统一划分为经营、投资、筹资、所得税与终止经营五大类，并在经审计附注中逐项披露 MPM 与最直接可比法定小计之间的调节额、所得税影响及非控制性权益效应，在国际准则端补齐了与美股 SEC Regulation G 对等的透明度）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 看懂监管底线后，财报和电话会里最常碰到的三类调整口径——**Adjusted EBITDA**、**Adjusted Operating Income** 与 **Adjusted EPS**——各自站在利润表的不同台阶，用途和踩坑边界一目了然：
 
@@ -190,11 +192,11 @@ This is reference material for the learner's current request. Use the supplied e
 
 面对五花八门的调节表，不必全盘照收，也没必要一概拒斥。按经济性质把常见调整项分成三类，就能迅速分清哪些在去噪、哪些在粉饰。
 
-<span data-text-versions id="nb-e06-text-sym">**第一类**是与主业无关的偶发噪声，前提是双向对称。非主业**权益法投资净收益**（ASC 323）大起大落，或遇偶发税项与退租减值，涨跌都剔除反而看清主业。**Microsoft**（MSFT）FY26 扣回 OpenAI 权益法投资净收益，令 Non-GAAP 利润反低近 50 亿美元；[^msft-fy26] **The Coca-Cola Company**（KO）FY25 双向扣回后，可比增速也从 23% 回到 4%<span data-text-detail>（明细核对：MSFT FY26 GAAP 净利润 133,749 M 美元同比增 31%，因 OpenAI 权益法投资税后影响由 FY25 的 −3,620 M 转为 FY26 的 +4,963 M 而被垫高 9 个百分点，对称扣回后 Non-GAAP 净利润 128,786 M 美元同比增 22%，且 12,405 M 美元 SBC 全部保留在成本内。KO FY25 归属 GAAP 净利润 13,107 M 美元、稀释 EPS 3.04 美元，加回 867 M 减值与 73 M 重组的同时，对称扣回 878 M 一次性税务利好、66 M 处置净利得与 163 M 其他净收益，得可比净利润 12,958 M 美元、稀释 EPS 3.00 美元，正是《收入增长与市场预期》采用的同口径基数；SNOW FY26 退出 San Mateo 办公楼计提的 108.6 M 美元减值也属偶发项）</span>。[^ko-fy25]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e06-text-sym">**第一类**是与主业无关的偶发噪声，前提是双向对称。非主业**权益法投资净收益**（对具重大影响的参股公司按持股比例并入盈亏，ASC 323）大起大落，或遇偶发税项与退租减值，涨跌都剔除反而看清主业。**Microsoft**（MSFT）FY26 扣回 OpenAI 权益法投资净收益，令 Non-GAAP 利润反低近 50 亿美元；[^msft-fy26] **The Coca-Cola Company**（KO）FY25 双向扣回后，可比增速也从 23% 回到 4%<span data-text-detail>（明细核对：MSFT FY26 GAAP 净利润 133,749 M 美元同比增 31%，因 OpenAI 权益法投资税后影响由 FY25 的 −3,620 M 转为 FY26 的 +4,963 M 而被垫高 9 个百分点，对称扣回后 Non-GAAP 净利润 128,786 M 美元同比增 22%，且 12,405 M 美元 SBC 全部保留在成本内。KO FY25 归属 GAAP 净利润 13,107 M 美元、稀释 EPS 3.04 美元，加回 867 M 减值与 73 M 重组的同时，对称扣回 878 M 一次性税务利好、66 M 处置净利得与 163 M 其他净收益，得可比净利润 12,958 M 美元、稀释 EPS 3.00 美元，正是《收入增长与市场预期》采用的同口径基数；SNOW FY26 退出 San Mateo 办公楼计提的 108.6 M 美元减值也属偶发项）</span>。[^ko-fy25]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 **第二类**是看用途决定的灰色项——**并购无形资产摊销**。公司溢价收购同行后，多付对价会分摊到客户关系、商标或专利上逐年摊销。Warren Buffett 给过一条实用分界：外购软件会过时重买，摊销算真成本；记账分摊的“客户关系”不会按年蒸发，看现有业务盈利能力时可暂分开看。[^buffett-2015] 但若公司靠年年并购撑增长，长期忽略摊销等于免掉了收购本钱。
 
-**第三类**是绝不能盲目剔除的“伪一次性”项，常见雷区是**股权激励费用**（SBC）与**连续重组**。不少科技公司把 SBC 整笔加回，理由是发股票不花当期现金。可 Warren Buffett 反问：“既然叫薪酬，薪酬如果不是费用，它还能是什么？”[^buffett-2015] 用股票代发工资，只是把人力开支转嫁给老股东；对早期高速成长期企业而言，合理比例的股权激励确实能帮助保留账面现金跑道，判别健康扩张与掠夺性稀释的关键在于 `SBC / 营收` 占比是否随规模稳步收敛、以及年化净股本稀释是否显著低于每股业务增速。反观 SNOW FY26（SBC 仍占收入 36.5% 且同步耗费巨额回购与代扣税现金），两条路都躲不开真实代价：[^snow-fy26]
+**第三类**是不应盲目剔除的“伪一次性”项，常见雷区是**股权激励费用**（SBC）与**连续重组**。不少科技公司把 SBC 整笔加回，理由是发股票不花当期现金。可 Warren Buffett 反问：“既然叫薪酬，薪酬如果不是费用，它还能是什么？”[^buffett-2015] 用股票代发工资，只是把人力开支转嫁给老股东；对早期高速成长期企业而言，合理比例的股权激励确实能帮助保留账面现金跑道，判别健康扩张与掠夺性稀释的关键在于 SBC 占营收比重是否随规模稳步收敛、以及年化净股本稀释是否显著低于每股业务增速。反观 SNOW FY26（SBC 仍占收入 36.5% 且同步耗费巨额回购与代扣税现金），两条路都躲不开真实代价：[^snow-fy26]
 
 <figure class="flow-figure e06-sbc-loop" id="nb-e06-sbc-loop-fig">
 <div class="ff-head"><p class="ff-title">为什么“SBC 是非现金费用”只是错觉（SNOW FY2026）</p><span class="ff-sub">不回购就摊薄每股现金流，回购对冲就把工资搬进融资现金流</span></div>
@@ -207,13 +209,13 @@ This is reference material for the learner's current request. Use the supplied e
   </div>
   <span class="nb-arrow is-warn" aria-hidden="true"></span>
   <div class="nb-branches">
-    <div class="nb-pair-row" style="--row-c:#a8743f;--row-bg:#fcf8f3">
-      <div class="nb-pair-a"><strong style="color:#8f6033">路径一：不回购</strong>转盈稀释股数 +10.3%</div>
+    <div class="nb-pair-row is-warn">
+      <div class="nb-pair-a"><strong style="color:var(--ff-cash-text)">路径一：不回购</strong>转盈稀释股数 +10.3%</div>
       <div class="nb-pair-b"><strong>→ 老股份额稀释</strong>摊薄每股自由现金流</div>
     </div>
-    <div class="nb-pair-row" style="--row-c:#b5483a;--row-bg:#faeae7">
-      <div class="nb-pair-a"><strong style="color:#b5483a">路径二：回购对冲</strong>融资流出 15.5 亿美元</div>
-      <div class="nb-pair-b"><strong style="color:#b5483a">→ 挪到融资端的工资</strong>已超全年 11.2 亿 FCF</div>
+    <div class="nb-pair-row is-risk">
+      <div class="nb-pair-a"><strong style="color:var(--ff-risk)">路径二：回购对冲</strong>融资流出 15.5 亿美元</div>
+      <div class="nb-pair-b"><strong style="color:var(--ff-risk)">→ 挪到融资端的工资</strong>已超全年 11.2 亿 FCF</div>
     </div>
   </div>
 </div>
@@ -301,7 +303,7 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>三家公司参考价均取各自财报发布后次一交易日收盘价；全部勾选实际调节项时精确还原至管理层披露的 Non-GAAP 归属净利润与稀释 EPS。</figcaption>
 </figure>
 
-在三组预设之间切一遍，结论就很直观：跨公司比较市盈率前，必须先把各家的盈利口径拉回同一条起跑线。拿 MSFT 不剔除 SBC 的 26.1 倍 P/E，去和一家踢掉三成以上收入占比 SBC 的软件公司比倍数，等于拿两把刻度不同的秤称体重。
+在三组预设之间切一遍，结论就很直观：跨公司比较市盈率前，须先把各家的盈利口径拉回同一条起跑线。拿 MSFT 不剔除 SBC 的 26.1 倍 P/E，去和一家踢掉三成以上收入占比 SBC 的软件公司比倍数，等于拿两把刻度不同的秤称体重。
 
 ## 会计估计、现金印证与股数口径：盈利质量的三道体检 {#nb-e06-quality}
 
@@ -316,7 +318,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 **Richard G. Sloan** 在 1996 年检验了三十年间四万余个美股公司年度样本后发现，靠应收账款激增、存货积压或费用资本化撑起的“高应计盈利”，次年持续性明显弱于有现金流托底的盈利；市场常常只盯利润数字，导致高应计公司随后一年普遍跑输。[^sloan-1996]
 
-有两类跨准则与并购期常见失真，光看当期利润表很难察觉：一是**研发与软件资本化双向口径差**——IFRS（IAS 38）或美股内部开发软件准则（ASC 350-40）允许将部分开发支出资本化为无形资产，相较全额费用化会同时抬高当期营业利润与经营现金流（流出转入投资现金流）；但反过来，US GAAP 强制把绝大部分有机研发与获客当期费用化，也会系统性压低有机研发型成长股的表观利润与净资产（相对于建厂资本化的重资产公司或并购入账无形资产的同行），因此跨公司对比必须把研发处理拉到同一口径（统一费用化或统一资本化摊销）后再比较；二是**连续并购积累的商誉与品牌减值风险**——例如 **The Kraft Heinz Company**（KHC）在激进并购整合后多年呈现高账面利润率，却在 FY2018 Form 10-K 中一次性确认约 **155 亿美元**第四季度（全年累计 **159 亿美元**，含约 70 亿美元商誉与 89 亿美元 Kraft、Oscar Mayer 等商标）非现金减值，暴露出长期压缩品牌投入换取短期利润的真实代价。[^khc-10k-18]
+有两类跨准则与并购期常见失真，光看当期利润表很难察觉：一是**研发与软件资本化双向口径差**——国际准则 IFRS（IAS 38）、香港 HKAS 38 与中国大陆 CAS 6 均允许满足技术可行性等条件的开发阶段支出资本化为无形资产（具体科目落点见[复式记账与科目表](/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)），美股内部开发软件准则（ASC 350-40）与对外销售软件准则（ASC 985-20）亦允许类似处理，相较全额费用化会同时抬高当期营业利润与经营现金流（流出转入投资现金流）；但反过来，US GAAP 强制把绝大部分有机研发与获客当期费用化，也会系统性压低有机研发型成长股的表观利润与净资产（相对于建厂资本化的重资产公司或并购入账无形资产的同行），因此跨公司对比须把研发处理拉到同一口径（统一费用化或统一资本化摊销）后再比较；二是**连续并购积累的商誉与品牌减值风险**——例如 **The Kraft Heinz Company**（KHC）在激进并购整合后多年呈现高账面利润率，却在 FY2018 Form 10-K 中一次性确认约 **155 亿美元**第四季度（全年累计 **159 亿美元**，含约 70 亿美元商誉与 89 亿美元 Kraft、Oscar Mayer 等商标）非现金减值，暴露出长期压缩品牌投入换取短期利润的真实代价。[^khc-10k-18]
 
 不过，这一比值切忌机械照套，双向背离都得顺着现金流量表查明原因。CFO 远低于净利，有时只因偶发大额付款（例如 KO FY25 付清一次性 fairlife 尾款，还原后便回到 1 倍以上）[^ko-fy25]，或是高增速正营运资本企业正常扩产备货（如[《收入、回款与营运资本》](/zh/notebook/revenue-collections-working-capital/)里的 NVDA）；CFO 远高于净利，则要分清是 MSFT 式折旧与预收款支撑（仍须对照[《利润、资本开支与现金》](/zh/notebook/profit-capex-cash/)查资本开支）、衰退企业清库存收旧账带来的短期回血，还是 SNOW 式被巨额 SBC 加回撑胖的表观现金流。[^msft-fy26]<sup>，</sup>[^snow-fy26]
 
@@ -328,8 +330,8 @@ This is reference material for the learner's current request. Use the supplied e
 <div class="nb-fork is-2stage">
   <div class="nb-step">
     <p class="nb-step-title">估计变更（ASC 250）</p>
-    <p class="nb-kpi-big" style="color:#22392f">折旧 4 年 → 6 年</p>
-    <p class="nb-step-foot" style="color:#8f6033">未来适用法 · 不重述历史期数字</p>
+    <p class="nb-kpi-big" style="color:var(--ff-ink)">折旧 4 年 → 6 年</p>
+    <p class="nb-step-foot" style="color:var(--ff-cash-text)">未来适用法 · 不重述历史期数字</p>
   </div>
   <span class="nb-arrow" aria-hidden="true"></span>
   <div class="nb-branches">
@@ -347,13 +349,13 @@ This is reference material for the learner's current request. Use the supplied e
 <figcaption>折旧延寿采用未来适用法，首年同比利润增速会被自然垫高，但硬件真实损耗与自由现金流一分未变。</figcaption>
 </figure>
 
-读到这类附注时，要穿透首年被垫高的同比增速，追问背后的经营现实：机房里的通用服务器与 AI 芯片在软件调度优化后，经济寿命到底真的拉长到了 5.5 至 6 年，还是随着芯片换代提速，几年后反而会集中爆发提前报废与减值？
+读到这类附注时，要穿透首年被垫高的同比增速，追问背后的经营现实：机房里的通用服务器与 AI 芯片在软件调度优化后，经济寿命到底真的拉长到了 5.5 至 6 年，还是随着芯片换代提速，几年后反而会集中爆发提前报废与减值？值得留意的是，美国会计准则已发布 **ASU 2024-03**（利润表费用拆解，DISE），自 **2026 年 12 月 15 日之后开始的年度报告期**（对自然年美股上市公司即 FY2027 年报起）要求在附注中逐项拆出存货采购、员工薪酬、折旧与无形资产摊销，未来核查各费用线内的折旧变动将更直接。
 
-**第三道体检**核对**基本股数与稀释股数**（Basic vs Diluted）。盈利质量不只看分子，分母变动同样决定每一股能分到多少利润。基本股数只算已发行普通股，稀释股数还会计入尚未归属的 RSU、价内期权和可转债等潜在新股。
+<span data-text-versions id="nb-e06-text-depr-rule">折旧年限调整在准则上属于“会计估计变更”，只向前摊薄剩余账面净值而不重述上年，且不影响税法折旧下的当期实付现金税<span data-text-detail>（依 ASC 250，延寿变更首年的营业利润同比增速会被机械垫高；税务端仍按加速折旧表申报，账税差异只变动递延所得税负债，一分钱现金也没多进账；上述 ASU 2024-03 经 ASU 2025-01 明确生效期后，还将自 FY2028 季报起覆盖中期披露，便于按季追踪主营成本与研发费用内嵌折旧）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-<span data-text-versions id="nb-e06-text-depr-rule">折旧年限调整在准则上属于“会计估计变更”，只向前摊薄剩余账面净值而不重述上年，且不影响税法折旧下的当期实付现金税<span data-text-detail>（依 ASC 250，延寿变更首年的营业利润同比增速会被机械垫高；税务端仍按加速折旧表申报，账税差异只变动递延所得税负债，一分钱现金也没多进账）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+**第三道体检**核对**基本股数与稀释股数**（Basic vs Diluted）。盈利质量不只看分子，分母变动同样决定每一股能分到多少利润。基本股数只算已发行普通股，稀释股数还会计入尚未归属的限制性股票单位（RSU）、行权价低于市价的价内期权和可转债等潜在新股。
 
-<span data-text-versions id="nb-e06-text-estimate">常被忽略的股数陷阱叫**反稀释规则**（Anti-dilution）：公司在 GAAP 亏损时，把潜在新股放进分母反而会把每股亏损除小，因此准则规定亏损期一律跳过潜在稀释股份。结果一朝转盈，这些潜伏股份会瞬间涌进分母——SNOW FY26 的股数就在转盈口径下猛跳 **10.3%**，而成熟巨头 MSFT 的基本与稀释股数几乎重合<span data-text-detail>（计算规则上，期权与 RSU 按库存股法 Treasury Stock Method 扣减行权款可购回股数，可转债按假设转换法 If-Converted Method 在分子加回税后债息并在分母计入全部转股。SNOW FY26 亏损期反稀释锁在 337.5 M 股，转盈后计入 23.7 M 股员工股权激励与 14.6 M 股可转债、扣减 3.5 M 股 Capped Calls，跳升至 372.3 M 股，将 EPS 从 1.38 美元压低至 1.25 美元；MSFT FY26 基本 7,429 M 对稀释 7,453 M 股，差幅仅 0.3%）</span>。[^snow-fy26]<sup>，</sup>[^msft-fy26]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e06-text-estimate">常被忽略的股数陷阱叫**反稀释规则**（Anti-dilution）：公司在 GAAP 亏损时，把潜在新股放进分母反而会把每股亏损除小，因此准则规定亏损期一律跳过潜在稀释股份。结果一朝转盈，这些潜伏股份会瞬间涌进分母——SNOW FY26 的股数就在转盈口径下猛跳 **10.3%**，而成熟巨头 MSFT 的基本与稀释股数几乎重合<span data-text-detail>（计算规则上，期权与 RSU 按库存股法 Treasury Stock Method 扣减行权款可购回股数，可转债按假设转换法 If-Converted Method 在分子加回税后债息并在分母计入全部转股。SNOW FY26 亏损期反稀释锁在 337.5 M 股，转盈后计入 23.7 M 股员工股权激励与 14.6 M 股可转债、扣减 3.5 M 股防稀释看涨期权对冲合约［Capped Calls］，跳升至 372.3 M 股，将 EPS 从 1.38 美元压低至 1.25 美元；MSFT FY26 基本 7,429 M 对稀释 7,453 M 股，差幅仅 0.3%）</span>。[^snow-fy26]<sup>，</sup>[^msft-fy26]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure e06-quality-panel" id="nb-e06-quality-panel" data-ff-views>
 <div class="ff-head"><p class="ff-title">GAAP 盈利质量的三道体检：现金、折旧与分母</p><div class="ff-switch" role="group" aria-label="切换体检项" hidden><button type="button" data-ff-view-choice="cash" aria-pressed="true">① 现金印证</button><button type="button" data-ff-view-choice="dep" aria-pressed="false">② 折旧延寿</button><button type="button" data-ff-view-choice="shares" aria-pressed="false">③ 分母稀释</button></div></div>
@@ -406,7 +408,6 @@ This is reference material for the learner's current request. Use the supplied e
 [^googl-10k-23]: Alphabet Inc.，[FY2023 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm)，2024-01-31 提交，Note 1（Use of Estimates）关于服务器折旧由 4 年延至 6 年减少折旧 3.9 B、增加净利润 3.0 B 美元（每股 +0.24 美元）的披露。
 
 [^khc-10k-18]: The Kraft Heinz Company，[FY2018 Form 10-K（截至 2018-12-29）](https://www.sec.gov/Archives/edgar/data/1637459/000163745919000049/0001637459-19-000049-index.htm)，2019-06-07 提交，Item 7 与 Note 10 Goodwill and Intangible Assets（第四季度约 155 亿美元、全年累计 159 亿美元商誉与无形资产减值）。
-
 
 ## Sources
 - [The Coca-Cola Company：FY2025 全年业绩与 Form 10-K（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm): Coca-Cola 2025 财年（截至 2025 年 12 月 31 日，Form 10-K 于 2026 年 2 月 20 日提交）三张主表：净营业收入 47,941 M 美元、营业利润 13,762 M 美元、合并净利润 13,137 M 美元（归属股东 13,107）；因支付 6,069 M 美元 fairlife 或有对价尾款，GAAP 经营现金流为 7,408 M 美元，资本开支 −2,112 M 美元，现金股息 −8,779 M 美元；期末总资产 104,816、总负债 70,541、总权益 34,275。

@@ -2,7 +2,7 @@
 
 拆解资本化与费用化的会计分叉、折旧摊销的投产时滞，系统界定 EBIT、EBITDA、Owner Earnings 与自由现金流（FCF）的计算桥、适用场景与失真陷阱；借互动推演器与 KO、T、MSFT、TSMC 四家公司真实 SEC 披露，把账面利润与可分配现金的落差讲透。
 
-Entry: zh-profit-capex-cash | Node: NB-E03 | Language: zh | Editorial revision: 2026-11-27
+Entry: zh-profit-capex-cash | Node: NB-E03 | Language: zh | Editorial revision: 2026-12-08
 
 ## Reference use
 This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
@@ -165,7 +165,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261208b">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 前两篇[《三张财报与经营活动》](/zh/notebook/three-financial-statements/)与[《收入、回款与营运资本》](/zh/notebook/revenue-collections-working-capital/)留下一道悬念：Microsoft（MSFT）在 FY2026 的营业利润比上年多赚 267 亿美元，可全年自由现金流反而从 716.11 亿美元跌至 669.87 亿美元。[^msft-fy26]
@@ -174,7 +174,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## 利润、折旧摊销与真实现金支出 {#nb-e03-capex-da}
 
-企业花出去的钱，在会计上先过一道**费用化**与**资本化**的分岔口。薪酬、房租这类当期耗尽的支出，直接全额扣减利润并流出经营现金流；买厂房、光刻机或 AI 服务器，现金在付款当天全额从投资现金流流出，账面先记为**固定资产**（PP&E），再按预计年限分年计提**折旧**（外购专利与软件等有限寿命无形资产则计提**摊销**）。这里藏着一项常令成长股失真的会计不对称：按 US GAAP 规则，研发和一般获客费用通常当期费用化，合资格软件开发与合同取得佣金可以资本化，因此轻资产成长股的当期账面营业利润常被压低；不过对于同一笔现金支出，费用化还是资本化的会计分类本身并不会降低同口径 FCF。
+企业花出去的钱，在会计上先过一道**费用化**与**资本化**的分岔口。薪酬、房租这类当期耗尽的支出，直接全额扣减利润并流出经营现金流；买厂房、光刻机或 AI 服务器，现金在付款当天全额从投资现金流流出，账面先记为**固定资产**（PP&E），再按预计年限分年计提**折旧**（外购专利与软件等有限寿命无形资产则计提**摊销**；设备原值与累计折旧备抵的底层记账方式见[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)）。这里藏着一项常令成长股失真的会计不对称：按 US GAAP（ASC 730）规则，一般研发和获客费用当期费用化，合资格软件开发（ASC 350-40／985-20）与合同取得佣金可以资本化，而 IFRS（IAS 38）／香港 HKAS 38／中国大陆 CAS 6 则允许达标开发阶段支出资本化，因此跨区或轻资产成长股的当期账面营业利润常有口径差；不过对于同一笔现金支出，费用化还是资本化的会计分类本身并不会降低同口径 FCF。
 
 正是这种“花钱在前、记账在后”的错位，让不少人误把折旧当成不用掏钱的纸面扣除。Warren Buffett 在 2003 年 Berkshire Hathaway 股东大会上直言，折旧其实是“反向浮存金”（reverse float）：企业先垫出真金白银，利润表里每年的折旧不过是那笔前置支出的延迟入账。[^munger-2003]
 
@@ -184,7 +184,7 @@ This is reference material for the learner's current request. Use the supplied e
 - **稳态期**（CapEx 约等于 D&A）：设备价格与技术代际平稳时，年度更新支出贴近折旧；若营运资本平稳，利润会逐步向 FCF 收敛。
 - **收获、轻量化或透支期**（CapEx 持续低于 D&A）：账面 FCF 会显得高于利润；需先排除并购摊销虚高、大额建厂刚完工转入收获期、向特许经营等轻资产转型或单位设备降价等良性因素，再判断是否在推迟必要更新、透支未来竞争力。
 
-<span data-text-versions id="nb-e03-text-accounting">除了金额错位，长期投资还有两到三年的**投产时滞**。按 US GAAP 与 IFRS 准则，建厂装机阶段的投入先挂在**在建工程**（CIP / EUI）科目，完工投用前不提折旧；一旦转固，折旧立刻按年限全额压向毛利率，哪怕新产能还在爬坡<span data-text-detail>（以 MSFT FY2026 Form 10-K Note 1 与 Note 6 为例：服务器与网络设备按 2—6 年直线法折旧，期末原值达 2,158.74 亿美元，建筑与改良按 5—15 年、内部使用软件按 3 年折旧，另有 346 亿美元数据中心在建合同承诺。TSMC 在 FY2025 Form 20-F Note 5 与 Note 15 中披露：机台按 5 年、无尘室与机电系统 10 年、主厂房 20 年直线折旧，建设期符合条件的借款利息亦资本化。此外，部分重资产企业通过融资租赁或供应商分期融资采购设备，现金流出可能落在融资现金流而非投资活动 CapEx 行，例如 AT&T FY2025 除 208.42 亿美元现金 CapEx 外，还在融资活动支付了 11.81 亿美元供应商融资款）</span>。[^msft-10k]<sup>，</sup>[^tsmc-20f]<sup>，</sup>[^att-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e03-text-accounting">除了金额错位，长期投资还有两到三年的**投产时滞**。按 US GAAP 与 IFRS 准则，建厂装机阶段的投入先挂在**在建工程**（CIP / EUI）科目，完工投用前不提折旧；一旦转固，折旧立刻按年限全额压向毛利率，哪怕新产能还在爬坡<span data-text-detail>（以 MSFT FY2026 Form 10-K Note 1 与 Note 6 为例：服务器与网络设备按 2—6 年直线法折旧，期末原值达 2,158.74 亿美元，建筑与改良按 5—15 年、内部使用软件按 3 年折旧，另有 346 亿美元数据中心在建合同承诺。TSMC（TSM）在 FY2025 Form 20-F Note 5 与 Note 15 中披露：机台按 5 年、无尘室与机电系统 10 年、主厂房 20 年直线折旧，建设期符合条件的借款利息亦资本化。此外，部分重资产企业通过融资租赁或供应商分期融资采购设备，现金流出可能落在融资现金流而非投资活动 CapEx 行，例如 AT&T（T）FY2025 除 208.42 亿美元现金 CapEx 外，还在融资活动支付了 11.81 亿美元供应商融资款）</span>。[^msft-10k]<sup>，</sup>[^tsmc-20f]<sup>，</sup>[^att-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure e03-lag" id="nb-e03-lag-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">从资本开支到折旧的四阶段时滞：机理与实证</p><div class="ff-switch" role="group" aria-label="切换视图" hidden><button type="button" data-ff-view-choice="stages" aria-pressed="true">四阶段时滞</button><button type="button" data-ff-view-choice="msft" aria-pressed="false">MSFT 三年爬坡</button><button type="button" data-ff-view-choice="tsm" aria-pressed="false">TSM 在建池</button></div></div>
@@ -232,7 +232,7 @@ This is reference material for the learner's current request. Use the supplied e
 \text{EBIT} \approx \text{营业利润} = \text{营业收入} - \text{营业成本} - \text{研发、销售与管理等经营费用（含 D\&A）}.
 \]
 
-**EBIT**（Earnings Before Interest and Taxes）剥离了债息与所得税，保留折旧与摊销，量的是扣除资产损耗后的主业赚钱能力。它不受杠杆与税率干扰，适合横向比较同业经营效率，也是估算 NOPAT 与 ROIC 的起点；只是若把设备折旧年限从 4 年拉长到 6 年，账面 EBIT 会凭空变厚，硬件淘汰速度其实并未放慢。
+**EBIT**（Earnings Before Interest and Taxes）剥离了债息与所得税，保留折旧与摊销，量的是扣除资产损耗后的主业赚钱能力。它不受杠杆与税率干扰，适合横向比较同业经营效率，也是估算税后净营业利润（NOPAT）与投入资本回报率（ROIC）的起点；只是若把设备折旧年限从 4 年拉长到 6 年，账面 EBIT 会凭空变厚，硬件淘汰速度其实并未放慢。
 
 ### 2. EBITDA（息税折旧摊销前利润）
 
@@ -267,28 +267,28 @@ EBITDA 的陷阱是把年年重置的设备磨损当成不算成本。Warren Buf
 <div class="nb-fig-stage" data-ff-only="bridge">
 <div class="nb-wf">
   <p class="nb-hbar-hd">MSFT FY2026：EBITDA 到 FCF 缩水三分之二（亿美元）</p>
-  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#3b5a70">EBITDA</span><span class="nb-wf-meta"><strong style="color:#3b5a70">1,938 亿</strong><span>58.4%</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:96.9%;--bar-c:#6b8ea6"></i></div></div>
-  <div class="nb-wf-row"><span class="nb-wf-lbl">EBIT</span><span class="nb-wf-meta"><strong>1,552 亿</strong><span>扣 D&amp;A 385</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:77.6%;--bar-c:#23695a"></i></div></div>
-  <div class="nb-wf-row"><span class="nb-wf-lbl">CFO</span><span class="nb-wf-meta"><strong>1,829 亿</strong><span>含预收与 SBC</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:91.5%;--bar-c:#4f8b77"></i></div></div>
-  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:#8f6033">账面 FCF</span><span class="nb-wf-meta"><strong class="is-warn">670 亿</strong><span>扣 CapEx 1,159 · 仅占 34.6%</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:33.5%;--bar-c:#a8743f"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:var(--ff-slate)">EBITDA</span><span class="nb-wf-meta"><strong style="color:var(--ff-slate)">1,938 亿</strong><span>58.4%</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:96.9%;--bar-c:#6b8ea6"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">EBIT</span><span class="nb-wf-meta"><strong>1,552 亿</strong><span>扣 D&amp;A 385</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:77.6%;--bar-c:var(--ff-share)"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl">CFO</span><span class="nb-wf-meta"><strong>1,829 亿</strong><span>含预收与股权激励（SBC）</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:91.5%;--bar-c:#4f8b77"></i></div></div>
+  <div class="nb-wf-row"><span class="nb-wf-lbl" style="color:var(--ff-cash-text)">账面 FCF</span><span class="nb-wf-meta"><strong class="is-warn">670 亿</strong><span>扣 CapEx 1,159 · 仅占 34.6%</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:33.5%;--bar-c:var(--ff-cash)"></i></div></div>
 </div>
 </div>
 <div class="nb-fig-stage" data-ff-only="guide" hidden>
 <div class="nb-branches">
-  <div class="nb-pair-row" style="--row-c:#23695a"><div class="nb-pair-a"><strong style="color:#23695a">① EBIT</strong>核心用途：比同业经营效率与 ROIC</div><div class="nb-pair-b"><strong style="color:#8f6033">失真陷阱</strong>受折旧年限政策影响</div></div>
-  <div class="nb-pair-row" style="--row-c:#3b5a70"><div class="nb-pair-a"><strong style="color:#3b5a70">② EBITDA</strong>核心用途：跨折旧政策看短期付息</div><div class="nb-pair-b"><strong style="color:#b5483a">失真陷阱</strong>忽略重资产刚性 CapEx</div></div>
-  <div class="nb-pair-row" style="--row-c:#23695a"><div class="nb-pair-a"><strong style="color:#23695a">③ Owner Earnings</strong>核心用途：扣维持 CapEx 做股权估值</div><div class="nb-pair-b"><strong style="color:#8f6033">失真陷阱</strong>财报不直接拆分维持额</div></div>
-  <div class="nb-pair-row" style="--row-c:#a8743f"><div class="nb-pair-a"><strong style="color:#8f6033">④ 账面 FCF</strong>核心用途：3–5 年检验真金白银造血</div><div class="nb-pair-b"><strong style="color:#8f6033">失真陷阱</strong>扩产单年易被人为压低</div></div>
+  <div class="nb-pair-row" style="--row-c:var(--ff-share)"><div class="nb-pair-a"><strong style="color:var(--ff-share)">① EBIT</strong>核心用途：比同业经营效率与 ROIC</div><div class="nb-pair-b"><strong style="color:var(--ff-cash-text)">失真陷阱</strong>受折旧年限政策影响</div></div>
+  <div class="nb-pair-row" style="--row-c:var(--ff-slate)"><div class="nb-pair-a"><strong style="color:var(--ff-slate)">② EBITDA</strong>核心用途：跨折旧政策看短期付息</div><div class="nb-pair-b"><strong style="color:var(--ff-risk)">失真陷阱</strong>忽略重资产刚性 CapEx</div></div>
+  <div class="nb-pair-row" style="--row-c:var(--ff-share)"><div class="nb-pair-a"><strong style="color:var(--ff-share)">③ Owner Earnings</strong>核心用途：扣维持 CapEx 做股权估值</div><div class="nb-pair-b"><strong style="color:var(--ff-cash-text)">失真陷阱</strong>财报不直接拆分维持额</div></div>
+  <div class="nb-pair-row" style="--row-c:var(--ff-cash)"><div class="nb-pair-a"><strong style="color:var(--ff-cash-text)">④ 账面 FCF</strong>核心用途：3–5 年检验真金白银造血</div><div class="nb-pair-b"><strong style="color:var(--ff-cash-text)">失真陷阱</strong>扩产单年易被人为压低</div></div>
 </div>
 </div>
 <figcaption>点击切换 MSFT FY2026 尺子落差与四把尺子边界。对比轻资产 KO，剔除一次性尾款后 FCF 占 EBITDA 高达 76.7%。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-e03-text-rulers">跨国比较 FCF 时，还要留意会计准则对利息归类的差别：US GAAP 把实付利息计入经营现金流，美股常见的 CFO − CapEx 属于扣完债息的股权口径；采用 IFRS 的公司（如 TSMC）常将已付利息列在融资活动、已收利息列在投资活动，套用同一公式前应先核对现金流附表<span data-text-detail>（实务中另须区分两组口径：第一，严格定义下的 EBIT 为税前利润加回利息费用，当公司存在大额联营收益或公允价值重估损益时——如 KO FY2025 录得 20.31 亿美元联营收益，MSFT FY2026 录得 106.97 亿美元其他净收益——该口径会明显偏离 Operating Income，比较主业通常以 Operating Income 近似 EBIT。第二，无杠杆企业自由现金流 FCFF ＝ EBIT × (1 − 税率) ＋ D&A − CapEx − ΔNWC，供债权人与股东共享；而 CFO − CapEx 属于扣息后的股权口径。TSMC FY2025 现金流量表将已付利息 19,129 M 新台币列在融资活动、已收利息 98,955 M 新台币列在投资活动，与美股比对 FCF 须先对齐利息口径）</span>。[^tsmc-20f]<sup>，</sup>[^ko-fy25]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-e03-text-rulers">跨国比较 FCF 时，还要留意会计准则对利息归类的差别：US GAAP 把实付利息计入经营现金流，美股常见的 CFO − CapEx 属于扣完债息的股权口径；采用 IFRS 的公司（如 TSMC）常将已付利息列在融资活动、已收利息列在投资活动，且 **2027-01-01 强制生效的 IFRS 18／HKFRS 18**（配套修订 IAS 7／HKAS 7）将取消一般企业的利息分类选择权，统一锁定已付利息与股息入筹资（CFF）、已收利息与股息入投资（CFI）并规定间接法 CFO 改从标准化“营业利润”起步<span data-text-detail>（实务中另须区分两组口径并关注 2027 新规：第一，严格定义下的 EBIT 为税前利润加回利息费用，当公司存在大额联营收益或公允价值重估损益时——如 KO FY2025 录得 20.31 亿美元联营收益，MSFT FY2026 录得 106.97 亿美元其他净收益——该口径会明显偏离 Operating Income，比较主业通常以 Operating Income 近似 EBIT。第二，无杠杆企业自由现金流 FCFF ＝ EBIT × (1 − 税率) ＋ D&A − CapEx − ΔNWC，供债权人与股东共享；而 CFO − CapEx 属于扣息后的股权口径。TSMC FY2025 现金流量表将已付利息 19,129 M 新台币列在融资活动、已收利息 98,955 M 新台币列在投资活动，与美股比对 FCF 须先对齐利息口径。第三，美股 **US GAAP ASU 2024-03**（利润表费用分拆 DISE，2027 财年起对公众企业生效）将强制在附注拆出营业成本与费用中的折旧、无形资产摊销、员工薪酬与存货采购，IFRS 18 则强制审计调节管理层自定义指标如 Adjusted EBITDA，三地制度分界见[《会计的边界、账簿流转与三地体制总图》](/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-three-jurisdictions)）</span>。[^tsmc-20f]<sup>，</sup>[^ko-fy25]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 维持性投入与扩张性投入：四把尺子怎样背离 {#nb-e03-capex-split}
 
-现金流量表只报一行合并后的资本开支，可流出去的每一美元背后，经济含义可能截然相反。拆不开**维持性 CapEx** 与**扩张性 CapEx**，就很容易把同一份低 FCF 看反；同样地，面对把多年增长投入记进当期营业费用的轻资产成长股（如软件、AI 与创新药），其“扩张性投入”主要藏在研发与销售费用里而非 `CapEx` 行，不能仅凭 `CapEx / D&A` 与传统 Owner Earnings 判定造血能力，须把维持现有客群的日常开支同可裁量的新增研发／获客拆开审视：
+现金流量表只报一行合并后的资本开支，可流出去的每一美元背后，经济含义可能截然相反。拆不开**维持性 CapEx** 与**扩张性 CapEx**，就很容易把同一份低 FCF 看反；同样地，面对把多年增长投入记进当期营业费用的轻资产成长股（如软件、AI 与创新药），其“扩张性投入”主要藏在研发与销售费用里而非 CapEx 行，不能仅凭 CapEx / D&A 与传统 Owner Earnings 判定造血能力，须把维持现有客群的日常开支同可裁量的新增研发／获客拆开审视：
 
 <figure class="flow-figure e03-capex-split" id="nb-e03-capex-split-fig">
 <div class="ff-head"><p class="ff-title">同一笔资本开支的两条去向：维持性 vs 扩张性 CapEx</p><span class="ff-sub">财报只合报一行现金流出，经济属性与估值后果截然相反</span></div>
@@ -300,13 +300,13 @@ EBITDA 的陷阱是把年年重置的设备磨损当成不算成本。Warren Buf
   </div>
   <span class="nb-arrow" aria-hidden="true"></span>
   <div class="nb-branches">
-    <div class="nb-pair-row" style="--row-c:#a8743f;--row-bg:#fcf8f3">
-      <div class="nb-pair-a"><strong style="color:#8f6033">维持性 CapEx（补磨损）</strong>如 T：CapEx/D&amp;A ＝ 1.00×</div>
-      <div class="nb-pair-b"><strong style="color:#b5483a">→ 刚性重置成本</strong>必从 Owner Earnings 扣除</div>
+    <div class="nb-pair-row is-warn">
+      <div class="nb-pair-a"><strong style="color:var(--ff-cash-text)">维持性 CapEx（补磨损）</strong>如 T：CapEx/D&amp;A ＝ 1.00×</div>
+      <div class="nb-pair-b"><strong style="color:var(--ff-risk)">→ 刚性重置成本</strong>必从 Owner Earnings 扣除</div>
     </div>
-    <div class="nb-pair-row" style="--row-c:#23695a;--row-bg:#f3f8f4">
-      <div class="nb-pair-a"><strong style="color:#145343">扩张性 CapEx（建增量）</strong>如 MSFT 3.01× · TSM 1.85×</div>
-      <div class="nb-pair-b"><strong style="color:#145343">→ 短期压低 FCF</strong>成败取决于未来 ROIIC</div>
+    <div class="nb-pair-row is-core">
+      <div class="nb-pair-a"><strong style="color:var(--ff-share)">扩张性 CapEx（建增量）</strong>如 MSFT 3.01× · TSM 1.85×</div>
+      <div class="nb-pair-b"><strong style="color:var(--ff-share)">→ 短期压低 FCF</strong>成败取决于未来增量资本回报率（ROIIC）</div>
     </div>
   </div>
 </div>
@@ -338,7 +338,7 @@ EBITDA 的陷阱是把年年重置的设备磨损当成不算成本。Warren Buf
 <div class="e03-wrow"><span>EBITDA</span><div class="e03-wtrack"><span class="e03-zero" style="--z:0%"></span><div class="e03-wbar" data-e03-bar="ebitda" style="--l:0%;--w:100%;--c:#a8743f"></div></div><strong data-e03-val="ebitda">100.0</strong></div>
 <div class="e03-wrow"><span>EBIT</span><div class="e03-wtrack"><span class="e03-zero" style="--z:0%"></span><div class="e03-wbar" data-e03-bar="ebit" style="--l:0%;--w:80%;--c:#5986a1"></div></div><strong class="e03-pos" data-e03-val="ebit">80.0</strong></div>
 <div class="e03-wrow"><span>Owner Earnings</span><div class="e03-wtrack"><span class="e03-zero" style="--z:0%"></span><div class="e03-wbar" data-e03-bar="oe" style="--l:0%;--w:66%;--c:#23695a"></div></div><strong class="e03-pos" data-e03-val="oe">66.0</strong></div>
-<div class="e03-wrow"><span>账面 FCF</span><div class="e03-wtrack"><span class="e03-zero" style="--z:0%"></span><div class="e03-wbar" data-e03-bar="fcf" style="--l:0%;--w:24%;--c:#22392f"></div></div><strong class="e03-warn-t" data-e03-val="fcf">24.0</strong></div>
+<div class="e03-wrow"><span>账面 FCF</span><div class="e03-wtrack"><span class="e03-zero" style="--z:0%"></span><div class="e03-wbar" data-e03-bar="fcf" style="--l:0%;--w:24%;--c:var(--ff-ink)"></div></div><strong class="e03-warn-t" data-e03-val="fcf">24.0</strong></div>
 </div>
 <div class="e03-kpi">
 <div class="e03-kbox"><span>维持 / 扩张 CapEx</span><strong data-e03-k="capex-split">18.0 / 42.0</strong><small data-e03-ks="capex-tot">总 CapEx 60.0（CFO 84.0）</small></div>
@@ -375,7 +375,7 @@ EBITDA 的陷阱是把年年重置的设备磨损当成不算成本。Warren Buf
 <div class="e03-sbars">
 <div class="e03-sbar-row"><span>EBITDA</span><div class="e03-strack"><div class="e03-sfill" style="--w:100%;--c:#a8743f"></div></div><b>45,048</b></div>
 <div class="e03-sbar-row"><span>EBIT</span><div class="e03-strack"><div class="e03-sfill" style="--w:53.6%;--c:#5986a1"></div></div><b>24,162</b></div>
-<div class="e03-sbar-row"><span>标准 FCF</span><div class="e03-strack"><div class="e03-sfill" style="--w:43.2%;--c:#22392f"></div></div><b>19,442</b></div>
+<div class="e03-sbar-row"><span>标准 FCF</span><div class="e03-strack"><div class="e03-sfill" style="--w:43.2%;--c:var(--ff-ink)"></div></div><b>19,442</b></div>
 </div>
 <div class="e03-smeta"><div class="e03-smi"><span>CapEx / D&amp;A</span><b class="e03-neg">1.00×（20,842）</b></div><div class="e03-smi"><span>FCF / EBITDA</span><b class="e03-neg">43.2%</b></div></div>
 <p class="e03-snote">EBITDA 利润率 35.9% 高于 KO，但 D&amp;A 占 20,886、利息占 6,804，且几乎全额重投网络维护（另付供应商融资 1,181）。</p>
@@ -387,7 +387,7 @@ EBITDA 的陷阱是把年年重置的设备磨损当成不算成本。Warren Buf
 <div class="e03-sbars">
 <div class="e03-sbar-row"><span>EBITDA</span><div class="e03-strack"><div class="e03-sfill" style="--w:100%;--c:#a8743f"></div></div><b>193,771</b></div>
 <div class="e03-sbar-row"><span>EBIT</span><div class="e03-strack"><div class="e03-sfill" style="--w:80.1%;--c:#5986a1"></div></div><b>155,237</b></div>
-<div class="e03-sbar-row"><span>账面 FCF</span><div class="e03-strack"><div class="e03-sfill" style="--w:34.6%;--c:#22392f"></div></div><b>66,987</b></div>
+<div class="e03-sbar-row"><span>账面 FCF</span><div class="e03-strack"><div class="e03-sfill" style="--w:34.6%;--c:var(--ff-ink)"></div></div><b>66,987</b></div>
 </div>
 <div class="e03-smeta"><div class="e03-smi"><span>CapEx / D&amp;A</span><b class="e03-neg">3.01×（115,948）</b></div><div class="e03-smi"><span>FCF / EBITDA</span><b class="e03-neg">34.6%</b></div></div>
 <p class="e03-snote">CapEx 占收入 34.9%，压低当年 FCF 甚至低于 FY25（71,611）；落差源于前瞻性算力扩产，营业利润同比仍增 21%。</p>
@@ -414,7 +414,6 @@ EBITDA 的陷阱是把年年重置的设备磨损当成不算成本。Warren Buf
 [^buffett-1986]: Warren Buffett，[1986 年 Berkshire Hathaway 股东信附录《Purchase-Price Accounting Adjustments and the “Cash Flow” Fallacy》](https://www.berkshirehathaway.com/letters/1986.html)，1987-02-27，Owner Earnings 原始公式与“现金流”谬误批驳。
 [^buffett-2000]: Warren Buffett，[2000 年 Berkshire Hathaway 股东信](https://www.berkshirehathaway.com/2000ar/2000letter.html)，2001-02-28，FlightSafety 2.72 亿美元模拟器资本开支与 Full and Fair Reporting 一节“tooth fairy”原话。
 [^munger-2003]: Warren Buffett & Charlie Munger，[2003 年 Berkshire Hathaway 股东大会下午场实录](https://buffett.cnbc.com/video/2003/05/03/afternoon-session---2003-berkshire-hathaway-annual-meeting.html)，2003-05-03，CNBC Berkshire Hathaway Archive 第 17 问。
-
 
 ## Sources
 - [The Coca-Cola Company：FY2025 全年业绩与 Form 10-K（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm): Coca-Cola 2025 财年（截至 2025 年 12 月 31 日，Form 10-K 于 2026 年 2 月 20 日提交）三张主表：净营业收入 47,941 M 美元、营业利润 13,762 M 美元、合并净利润 13,137 M 美元（归属股东 13,107）；因支付 6,069 M 美元 fairlife 或有对价尾款，GAAP 经营现金流为 7,408 M 美元，资本开支 −2,112 M 美元，现金股息 −8,779 M 美元；期末总资产 104,816、总负债 70,541、总权益 34,275。

@@ -11,6 +11,9 @@
   --ff-cash: #a8743f;
   --ff-cash-text: #8f6033;
   --ff-cash-bg: #f6efe6;
+  --ff-slate: #3b5a70;
+  --ff-risk: var(--seal, #b5483a);
+  --ff-risk-bg: var(--seal-soft, #faeae7);
   margin: 26px 0 30px;
   padding: 0;
   border: 0;
@@ -22,6 +25,66 @@
   color: var(--ff-text);
   line-height: 1.5;
 }
+html[data-theme="dark"] .flow-figure {
+  --ff-ink: var(--ink, #f0eee7);
+  --ff-text: var(--ink-soft, #dedcd5);
+  --ff-muted: var(--muted, #b8c2bc);
+  --ff-rule: var(--rule-strong, rgba(236, 234, 227, 0.2));
+  --ff-card: var(--surface, #171e1b);
+  --ff-share: #6cd4ae;
+  --ff-share-bg: #172721;
+  --ff-cash: #e5b782;
+  --ff-cash-text: #f3d0a4;
+  --ff-cash-bg: #252018;
+  --ff-slate: #8fc4e6;
+  --ff-risk: #ff9e88;
+  --ff-risk-bg: #291c1a;
+}
+html[data-theme="dark"] .flow-figure .nb-pair-row {
+  background: var(--row-bg, rgba(255, 255, 255, 0.04));
+}
+html[data-theme="dark"] .flow-figure .nb-pair-b {
+  border-block-start-color: var(--ff-rule);
+}
+.flow-figure .nb-pair-row.is-warn {
+  --row-c: var(--ff-cash);
+  --row-bg: var(--ff-cash-bg);
+}
+.flow-figure .nb-pair-row.is-risk {
+  --row-c: var(--ff-risk);
+  --row-bg: var(--ff-risk-bg);
+}
+.flow-figure .nb-pair-row.is-core {
+  --row-c: var(--ff-share);
+  --row-bg: var(--ff-share-bg);
+}
+.e05-case-compare .e05-ccard.is-core {
+  --e05-c: var(--ff-share);
+  --e05-nbg: var(--ff-share-bg);
+  --e05-ntxt: var(--ff-ink);
+}
+.e05-case-compare .e05-ccard.is-risk {
+  --e05-c: var(--ff-risk);
+  --e05-nbg: var(--ff-risk-bg);
+  --e05-ntxt: var(--ff-risk);
+}
+html[data-theme="dark"] .e05-case-compare .e05-ci {
+  background: rgba(255, 255, 255, 0.04);
+}
+html[data-theme="dark"] .e05-case-compare .e05-ci b.e05-bad {
+  color: var(--ff-risk);
+}
+html[data-theme="dark"] .e05-trough-lab .e05-grid { stroke: rgba(236, 234, 227, 0.14); }
+html[data-theme="dark"] .e05-trough-lab .e05-dot { stroke: var(--ff-card); }
+html[data-theme="dark"] .e05-trough-lab .e05-dot-ladder,
+html[data-theme="dark"] .e05-trough-lab .e05-dotlbl-ladder { fill: var(--ff-share); }
+html[data-theme="dark"] .e05-trough-lab .e05-dot-wall,
+html[data-theme="dark"] .e05-trough-lab .e05-dotlbl-wall { fill: var(--ff-cash-text); }
+html[data-theme="dark"] .e05-trough-lab .e05-dot-shock,
+html[data-theme="dark"] .e05-trough-lab .e05-dotlbl-shock { fill: var(--ff-risk); }
+html[data-theme="dark"] .flow-figure.e05-trough-lab .e05-dot-chip.e05-dotlbl-ladder { color: var(--ff-share); background: var(--ff-share-bg); }
+html[data-theme="dark"] .flow-figure.e05-trough-lab .e05-dot-chip.e05-dotlbl-wall { color: var(--ff-cash-text); background: var(--ff-cash-bg); }
+html[data-theme="dark"] .flow-figure.e05-trough-lab .e05-dot-chip.e05-dotlbl-shock { color: var(--ff-risk); background: var(--ff-risk-bg); }
 .flow-figure .ff-head {
   display: flex;
   flex-wrap: wrap;
@@ -10695,8 +10758,27 @@
 
   .flow-figure .nb-cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    column-gap: 14px;
+    row-gap: 0;
   }
+
+  .flow-figure .nb-cols:not(:has(.nb-divider-item)) > .nb-step {
+    grid-row: span 4;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-content: start;
+  }
+
+  .flow-figure .nb-cols:not(:has(.nb-divider-item)) > .nb-step:nth-child(n+3) {
+    margin-block-start: 10px;
+  }
+
+  .flow-figure .nb-cols:not(:has(.nb-divider-item)) > .nb-step > .nb-step-title { grid-row: 1; }
+  .flow-figure .nb-cols:not(:has(.nb-divider-item)) > .nb-step > .nb-kpi-big { grid-row: 2; }
+  .flow-figure .nb-cols:not(:has(.nb-divider-item)) > .nb-step > :is(.nb-step-text, .nb-step-list) { grid-row: 3; }
+  .flow-figure .nb-cols:not(:has(.nb-divider-item)) > .nb-step > .nb-step-foot { grid-row: 4; align-self: end; }
 
   .flow-figure .nb-arrow {
     block-size: auto;
@@ -11549,8 +11631,27 @@
 
   .flow-figure .nb-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    column-gap: 12px;
+    row-gap: 0;
   }
+
+  .flow-figure .nb-cols-3:not(:has(.nb-divider-item)) > .nb-step {
+    grid-row: span 4;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-content: start;
+  }
+
+  .flow-figure .nb-cols-3:not(:has(.nb-divider-item)) > .nb-step:nth-child(n+4) {
+    margin-block-start: 10px;
+  }
+
+  .flow-figure .nb-cols-3:not(:has(.nb-divider-item)) > .nb-step > .nb-step-title { grid-row: 1; }
+  .flow-figure .nb-cols-3:not(:has(.nb-divider-item)) > .nb-step > .nb-kpi-big { grid-row: 2; }
+  .flow-figure .nb-cols-3:not(:has(.nb-divider-item)) > .nb-step > :is(.nb-step-text, .nb-step-list) { grid-row: 3; }
+  .flow-figure .nb-cols-3:not(:has(.nb-divider-item)) > .nb-step > .nb-step-foot { grid-row: 4; align-self: end; }
 
   .flow-figure .nb-plot-split {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
@@ -12025,6 +12126,233 @@
 }
 .flow-figure .nb-coord-x-offset {
   margin-inline-start: 58px;
+}
+
+/* Comprehensive Dark Mode surface & contrast overrides for shared nb-* and E01–E07 figures */
+html[data-theme="dark"] .flow-figure .nb-step {
+  background: #1a221f;
+  border-inline-start-color: rgba(236, 234, 227, 0.3);
+  color: var(--ff-text);
+}
+html[data-theme="dark"] .flow-figure .nb-step.is-core {
+  background: var(--ff-share-bg);
+  border-inline-start-color: var(--ff-share);
+}
+html[data-theme="dark"] .flow-figure .nb-step.is-warn {
+  background: var(--ff-cash-bg);
+  border-inline-start-color: var(--ff-cash);
+}
+html[data-theme="dark"] .flow-figure .nb-step.is-risk {
+  background: var(--ff-risk-bg);
+  border-inline-start-color: var(--ff-risk);
+}
+html[data-theme="dark"] .flow-figure .nb-step.is-risk .nb-step-title {
+  color: var(--ff-risk);
+}
+html[data-theme="dark"] .flow-figure .nb-step.is-solid-core {
+  background: #1b5c4a;
+  color: #edf7f3;
+}
+html[data-theme="dark"] .flow-figure .nb-step.is-solid-core .nb-step-title,
+html[data-theme="dark"] .flow-figure .nb-step.is-solid-core .nb-kpi-big,
+html[data-theme="dark"] .flow-figure .nb-step.is-solid-core .nb-step-text,
+html[data-theme="dark"] .flow-figure .nb-step.is-solid-core .nb-step-foot {
+  color: #edf7f3;
+}
+html[data-theme="dark"] .flow-figure .nb-step.is-solid-risk {
+  background: #96392d;
+  color: #fceee9;
+}
+html[data-theme="dark"] .flow-figure .nb-step.is-solid-risk .nb-step-title,
+html[data-theme="dark"] .flow-figure .nb-step.is-solid-risk .nb-kpi-big,
+html[data-theme="dark"] .flow-figure .nb-step.is-solid-risk .nb-step-text,
+html[data-theme="dark"] .flow-figure .nb-step.is-solid-risk .nb-step-foot {
+  color: #fceee9;
+}
+html[data-theme="dark"] .flow-figure .nb-wf-track,
+html[data-theme="dark"] .e01-calendar .e01-ttrack,
+html[data-theme="dark"] .e02-ccc-lab .e02-btrack,
+html[data-theme="dark"] .e03-lag .e03-dbar,
+html[data-theme="dark"] .e03-capex-lab .e03-wtrack,
+html[data-theme="dark"] .e03-sec .e03-strack,
+html[data-theme="dark"] .e04-bridge-lab .e04-bartrack,
+html[data-theme="dark"] .e05-ratio-bridge .e05-track,
+html[data-theme="dark"] .e05-ratio-bridge .e05-cov-meter,
+html[data-theme="dark"] .e07-roic-bridge .e07-ctrack,
+html[data-theme="dark"] .e07-roic-lab .e07-gtrack,
+html[data-theme="dark"] .e07-roic-lab .e07-col-stack {
+  background: rgba(255, 255, 255, 0.09);
+}
+html[data-theme="dark"] .flow-figure .ff-party-focus,
+html[data-theme="dark"] .flow-figure .ff-bars .fb-badge,
+html[data-theme="dark"] .e01-link-map .e01-snap,
+html[data-theme="dark"] .e01-link-map .e01-snap-end,
+html[data-theme="dark"] .e02-cycle-map .e02-trow.e02-trow-src,
+html[data-theme="dark"] .e02-ccc-lab .e02-kcard.e02-khi,
+html[data-theme="dark"] .e02-reversal .e02-lane,
+html[data-theme="dark"] .e03-rulers .e03-tag,
+html[data-theme="dark"] .e03-capex-lab .e03-kbox,
+html[data-theme="dark"] .e04-codm-map .e04-chip-seg,
+html[data-theme="dark"] .e04-codm-map .e04-reseg-new,
+html[data-theme="dark"] .e04-bridge-lab .e04-alert,
+html[data-theme="dark"] .e05-debt-stack .e05-fbox-cash,
+html[data-theme="dark"] .e06-metrics-map .e06-spine,
+html[data-theme="dark"] .e06-metrics-map .e06-bhead span,
+html[data-theme="dark"] .e06-bridge-contrast .e06-brow.e06-btot,
+html[data-theme="dark"] .e06-nongaap-lab .e06-item.e06-checked,
+html[data-theme="dark"] .e06-nongaap-lab .e06-kpi.e06-kpi-user,
+html[data-theme="dark"] .e07-roic-bridge .e07-ic-box.e07-ic-out,
+html[data-theme="dark"] .e07-metrics-map .e07-mfoot {
+  background: var(--ff-share-bg);
+}
+html[data-theme="dark"] .flow-figure .ff-bars .fb-badge-amber,
+html[data-theme="dark"] .e01-link-map .e01-flow,
+html[data-theme="dark"] .e01-ledger .e01-row.e01-hi,
+html[data-theme="dark"] .e02-cycle-map .e02-trow.e02-trow-use,
+html[data-theme="dark"] .e02-cycle-map .e02-seg-inv,
+html[data-theme="dark"] .e02-cycle-map .e02-seg-ar,
+html[data-theme="dark"] .e02-reversal .e02-lane.e02-lane-warn,
+html[data-theme="dark"] .e03-rulers .e03-rcard.e03-warn,
+html[data-theme="dark"] .e03-capex-lab .e03-kbox.e03-kwarn,
+html[data-theme="dark"] .e04-codm-map .e04-reseg-old,
+html[data-theme="dark"] .e04-bridge-lab .e04-row.e04-row-adj,
+html[data-theme="dark"] .e06-bridge-contrast .e06-brow.e06-bhi,
+html[data-theme="dark"] .e06-bridge-contrast .e06-serial,
+html[data-theme="dark"] .e06-nongaap-lab .e06-item.e06-checked.e06-item-warn,
+html[data-theme="dark"] .e06-nongaap-lab .e06-gapbar {
+  background: var(--ff-cash-bg);
+}
+html[data-theme="dark"] .e05-debt-stack .e05-fbox-off,
+html[data-theme="dark"] .e05-ratio-bridge .e05-refi-ref {
+  background: var(--ff-risk-bg);
+}
+html[data-theme="dark"] .flow-figure .ff-party .ff-result-none,
+html[data-theme="dark"] .flow-figure .cc-control,
+html[data-theme="dark"] .flow-figure .cc-step-total,
+html[data-theme="dark"] .research-loop .rl-return span,
+html[data-theme="dark"] .e01-link-map .e01-eq,
+html[data-theme="dark"] .e01-ledger .e01-note,
+html[data-theme="dark"] .e01-real-cf .e01-ri,
+html[data-theme="dark"] .e02-cycle-map .e02-seg-ccc,
+html[data-theme="dark"] .e02-ccc-lab .e02-barbox,
+html[data-theme="dark"] .e02-ccc-lab .e02-note,
+html[data-theme="dark"] .e02-real-wc .e02-pill,
+html[data-theme="dark"] .e02-real-wc .e02-ri,
+html[data-theme="dark"] .e02-reversal .e02-step,
+html[data-theme="dark"] .e03-lag .e03-tsm-row,
+html[data-theme="dark"] .e03-rulers .e03-lane,
+html[data-theme="dark"] .e03-rulers .e03-formula,
+html[data-theme="dark"] .e03-capex-lab .e03-note,
+html[data-theme="dark"] .e03-sec .e03-shead span,
+html[data-theme="dark"] .e03-sec .e03-smi,
+html[data-theme="dark"] .e04-codm-map .e04-chip,
+html[data-theme="dark"] .e04-codm-map .e04-warn,
+html[data-theme="dark"] .e04-dual-compare .e04-ln,
+html[data-theme="dark"] .e04-bridge-lab .e04-row,
+html[data-theme="dark"] .e04-bridge-lab .e04-row.e04-row-off,
+html[data-theme="dark"] .e04-ownership-matrix .e04-olist li,
+html[data-theme="dark"] .e05-debt-stack .e05-cell,
+html[data-theme="dark"] .e05-ratio-bridge .e05-cov-box,
+html[data-theme="dark"] .flow-figure.e05-trough-lab .e05-note,
+html[data-theme="dark"] .e06-metrics-map .e06-step,
+html[data-theme="dark"] .e06-metrics-map .e06-bmeta div,
+html[data-theme="dark"] .e06-bridge-contrast .e06-brow,
+html[data-theme="dark"] .e06-bridge-contrast .e06-spills span,
+html[data-theme="dark"] .e06-nongaap-lab .e06-item,
+html[data-theme="dark"] .e06-nongaap-lab .e06-ibadge.e06-bmid,
+html[data-theme="dark"] .e06-nongaap-lab .e06-taxline,
+html[data-theme="dark"] .e06-nongaap-lab .e06-kpi-pe,
+html[data-theme="dark"] .e06-nongaap-lab .e06-note,
+html[data-theme="dark"] .e06-quality-panel .e06-qitem,
+html[data-theme="dark"] .e07-dupont .e07-dfac,
+html[data-theme="dark"] .e07-roic-bridge .e07-ic-eq,
+html[data-theme="dark"] .e07-metrics-map .e07-mformula,
+html[data-theme="dark"] .e07-roic-lab .e07-kpi,
+html[data-theme="dark"] .e07-roic-lab .e07-note {
+  background: #1a221f;
+  color: var(--ff-text);
+}
+html[data-theme="dark"] .flow-figure.e05-trough-lab .e05-note {
+  border-inline-start-color: var(--ff-rule);
+}
+html[data-theme="dark"] .e05-trough-lab .e05-kpi strong.e05-t-bad {
+  color: var(--ff-risk);
+}
+html[data-theme="dark"] .e06-nongaap-lab .e06-kpi-pe {
+  color: var(--ff-ink);
+}
+html[data-theme="dark"] .e06-nongaap-lab .e06-kpi.e06-kpi-user .e06-kpi-pe {
+  background: #1b5c4a;
+  color: #edf7f3;
+}
+html[data-theme="dark"] .e06-nongaap-lab .e06-kpi.e06-kpi-user.e06-kpi-loss .e06-kpi-pe {
+  background: #9c5b28;
+  color: #fff6eb;
+}
+html[data-theme="dark"] .flow-figure .nb-pair-row {
+  background: var(--row-bg, #1a221f);
+}
+html[data-theme="dark"] .flow-figure .nb-pair-row.is-warn {
+  background: var(--ff-cash-bg);
+}
+html[data-theme="dark"] .flow-figure .nb-pair-row.is-risk {
+  background: var(--ff-risk-bg);
+}
+html[data-theme="dark"] .flow-figure .nb-pair-row.is-core {
+  background: var(--ff-share-bg);
+}
+html[data-theme="dark"] .flow-figure .ff-switch button {
+  color: var(--ff-muted);
+}
+html[data-theme="dark"] .flow-figure .ff-switch button:hover {
+  color: var(--ff-ink);
+  background: rgba(255, 255, 255, 0.08);
+}
+html[data-theme="dark"] .flow-figure .ff-bars .fb-badge,
+html[data-theme="dark"] .flow-figure .nb-x-ticks span.is-core,
+html[data-theme="dark"] .flow-figure.e05-trough-lab .e05-rev-chip,
+html[data-theme="dark"] .d03-lev-lab .d03-kpi.is-gain strong,
+html[data-theme="dark"] .p01-risk-matrix .p01-rm-cell.p01-up {
+  color: var(--ff-share);
+}
+html[data-theme="dark"] .flow-figure .ff-bars .fb-badge-amber,
+html[data-theme="dark"] .p01-risk-matrix .p01-rm-cell.p01-dn {
+  color: var(--ff-cash-text);
+}
+html[data-theme="dark"] .flow-figure .nb-step.is-risk,
+html[data-theme="dark"] .flow-figure .nb-step.is-risk .nb-kpi-big,
+html[data-theme="dark"] .flow-figure .nb-wf-meta strong.is-neg,
+html[data-theme="dark"] .flow-figure .nb-x-ticks span.is-warn,
+html[data-theme="dark"] .flow-figure .nb-div-name.is-neg,
+html[data-theme="dark"] .flow-figure .nb-div-val.is-neg,
+html[data-theme="dark"] .flow-figure .nb-div-axis .is-neg-lbl,
+html[data-theme="dark"] .flow-figure .nb-plot-tag.is-warn,
+html[data-theme="dark"] .flow-figure .nb-loop-return.is-risk,
+html[data-theme="dark"] .flow-figure .nb-firewall,
+html[data-theme="dark"] .e03-capex-lab .e03-wrow strong.e03-neg,
+html[data-theme="dark"] .e05-debt-stack .e05-fbox-off b,
+html[data-theme="dark"] .e05-debt-stack .e05-cell b.e05-bad,
+html[data-theme="dark"] .e05-ratio-bridge .e05-blbl b.e05-tag-bad,
+html[data-theme="dark"] .e05-ratio-bridge .e05-cov-top span,
+html[data-theme="dark"] .e05-ratio-bridge .e05-refi-ref,
+html[data-theme="dark"] .e05-ratio-bridge .e05-mval em.e05-hot,
+html[data-theme="dark"] .flow-figure.e05-trough-lab .e05-y-ticks span.is-zero,
+html[data-theme="dark"] .flow-figure.e05-trough-lab .e05-rev-chip.e05-rev-warn,
+html[data-theme="dark"] .d03-lev-lab .d03-kpi.is-loss strong {
+  color: var(--ff-risk);
+}
+html[data-theme="dark"] .e06-nongaap-lab .e06-ibadge.e06-bmid,
+html[data-theme="dark"] .cash-timeline .ct-label small,
+html[data-theme="dark"] .flow-figure.g1-stock-rights .g1-sr-debt,
+html[data-theme="dark"] .flow-figure.g1-stock-rights .g1-sr-debt .g1-sr-pill {
+  color: var(--ff-muted);
+}
+html[data-theme="dark"] .flow-figure .nb-step-text,
+html[data-theme="dark"] .flow-figure .nb-step-list {
+  color: var(--ff-text);
+}
+html[data-theme="dark"] .flow-figure .nb-step-foot {
+  color: var(--ff-muted);
 }
 
 @media print {

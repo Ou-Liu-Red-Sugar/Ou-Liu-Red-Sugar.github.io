@@ -8,7 +8,7 @@
   "translationKey": "zh-debt-financing-cash-troughs"
 }
 
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p3">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261208b">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
 在[《投资期限与现金需要》](/zh/notebook/investment-horizon-cash/)里，个人把短期要付的钱投进波动资产，就可能在低点被迫卖出；上市公司面对的期限错配往往更剧烈。[《利润、资本开支与现金》](/zh/notebook/profit-capex-cash/)已经说明，建厂、扩产与备货总是先花现金、回报落在后面；[《分部、共同成本与合并》](/zh/notebook/segments-shared-costs-consolidation/)则指出，债务本息挂在总部层面，由全部业务共同承担。
@@ -21,7 +21,7 @@
 
 - **短期借款与一年内到期长期债务**（Short-Term Debt & Current Portion of Long-Term Debt）：包括商业票据、短期贷款，以及未来 12 个月内到期须清偿或续借的长期债券本金，后者一旦扎堆就会把偿债压力压进眼前四季。
 - **长期债务**（Long-Term Debt）：一年以上到期的企业债与银团贷款。主表通常列示扣除折价和发行费后的账面净额，而到期须按票面本金全额兑付，核对真实还款额要回债务附注里的到期表。
-- **租赁负债**（Operating & Finance Lease Liabilities）：自美国会计准则 ASC 842 实施后，融资租赁与一年以上经营租赁均须折现上表，但常分散在“其他流动负债”“应计费用”或“其他非流动负债”里，略过附注就容易低估杠杆。
+- **租赁负债**（Operating & Finance Lease Liabilities）：自美国会计准则 ASC 842 与国际准则 IFRS 16（香港 HKFRS 16、中国大陆 CAS 21）实施后，一年以上租赁原则上均须折现上表，但常分散在“其他流动负债”“应计费用”或“其他非流动负债”里，略过附注就容易低估杠杆；跨法域对比时还要留意，IFRS 16／HKFRS 16／CAS 21 采取单一模型把全部租金拆成折旧与利息（自然抬高 EBITDA 与利息支出），而 US GAAP ASC 842 保留双模型、经营租赁仍以直线租金入营业费用（三地体制总图见[会计边界与三地准则](/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-three-jurisdictions)，租赁单／双模型具体分录对照见[复式记账与科目设账](/zh/accounting/double-entry-debits-credits-coa/#ac-02-fig-coa-sim)）。
 - **表外刚性义务**（Off-Balance-Sheet Commitments）：包括已签约但机房或设备尚未交付起租的长期租赁承诺、无条件采购合约（Take-or-Pay）及对外担保，虽未进资产负债表数字，仍会按合约陆续流出真金白银。
 
 摸清总债务之后，再扣掉手头能自由调度的现金资产，才是**净债务**（Net Debt）：
@@ -32,7 +32,7 @@
 
 两段刚走完的真实历史案例说明了忽略表外刚性义务与期限错配的代价：共享办公平台 **WeWork Inc.**（WE）在 FY2022 Form 10-K 资产负债表上背负 **16,496 M 美元**经营租赁负债，附注披露的未来未折现最低租赁承诺更达 **279 亿美元**，长期刚性租金与灵活短租收入的期限错配最终引发 2023 年 11 月 Chapter 11 破产重组；[^we-10k-22] 同年 3 月，**Silicon Valley Bank**（SIVB）则因把高集中度无保险活期存款配置进 **913 亿美元**长久期持有至到期（HTM）债券（2022 年末未实现亏损逾 **150 亿美元**），在加息与恐慌中遭遇单日 **420 亿美元**存款挤兑而于次日关闭。[^svb-fed]
 
-算减项时有一条硬边界：**受限现金**（Restricted Cash）不能算进来。托管保证金、偿债专户存款虽会并入现金流量表期末余额，企业却无法挪去偿还一般债务——如 **The Boeing Company**（BA）与 **AT&T Inc.**（T）2025 年末便分别剔除了 7.4 亿与 2.9 亿美元。[^ba-10k]<sup>，</sup>[^t-10k] 保守核对偿债余粮时，在法定受限现金之外还要留意四类隐性不可自由动用资金：维持日常运转的**最低营运现金与客户押金**、受汇回税或外汇管制约束的**跨境滞留现金**、躺在非全资控股子公司账上需与少数股东共享的现金，以及压力期变现存在折价的长期有价证券。 把三家公司的四层口径并排摊开，账面与真实的落差就很清楚：
+算减项时有一条硬边界：**受限现金**（Restricted Cash）不能算进来。托管保证金、偿债专户存款虽会并入现金流量表期末余额，企业却无法挪去偿还一般债务——如 **The Boeing Company**（BA）与 **AT&T Inc.**（T）2025 年末便分别剔除了 7.4 亿与 2.9 亿美元。[^ba-10k]<sup>，</sup>[^t-10k] 保守核对偿债余粮时，除按[会计主体边界](/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-assumptions)区分母子公司法律隔离外，在法定受限现金之外还要留意四类隐性不可自由动用资金：维持日常运转的**最低营运现金与客户押金**、受汇回税或外汇管制约束的**跨境滞留现金**、躺在非全资控股子公司账上需与少数股东共享的现金，以及压力期变现存在折价的长期有价证券。 把三家公司的四层口径并排摊开，账面与真实的落差就很清楚：
 
 <figure class="flow-figure e05-debt-stack" id="nb-e05-debt-stack-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">债务与流动性的四层拆解：从账面净债务到表外承诺</p><div class="ff-switch" role="group" aria-label="切换公司" hidden><button type="button" data-ff-view-choice="msft" aria-pressed="true">MSFT · 净现金＋表外</button><button type="button" data-ff-view-choice="t" aria-pressed="false">AT&amp;T · 含租净债</button><button type="button" data-ff-view-choice="ba" aria-pressed="false">BA · 近端债墙</button></div></div>
@@ -46,7 +46,7 @@
 <div class="e05-fbox e05-fbox-off"><b>租赁与表外</b><small>账内租＋未起租</small></div>
 </div>
 <div data-ff-only="msft" class="e05-co-rows business-exchange" aria-label="MSFT FY2026（亿美元）：非受限现金及短投 768.4 亿，账面债务 402.9 亿，账面净现金 365.5 亿；账内租赁负债 885.2 亿（含融资 665.9），另附注披露 3,291 亿未起租数据中心承诺。">
-<div class="e05-co-row" style="--e05-c:#23695a">
+<div class="e05-co-row" style="--e05-c:var(--ff-share)">
 <div class="e05-co-id"><strong>MSFT · FY26</strong><small>2026-06-30</small></div>
 <div class="e05-cell"><em>非受限现金＋短投</em><b class="e05-pos">768.4 亿</b><br>现金 209.4 ＋ 短投 559.1</div>
 <div class="e05-cell"><em>账面债务 → 净额</em>债 402.9 → <b class="e05-pos">净现金 365.5 亿</b><br>一年内到期 92.3</div>
@@ -54,7 +54,7 @@
 </div>
 </div>
 <div data-ff-only="t" hidden class="e05-co-rows business-exchange" aria-label="AT&amp;T（T）FY2025（亿美元）：非受限现金 182.3 亿（已剔除受限 2.9 亿），总债务 1,361.0 亿，账面净债务 1,178.7 亿；加经营租赁 225.2 亿后含租净债务达 1,403.9 亿。">
-<div class="e05-co-row" style="--e05-c:#a8743f">
+<div class="e05-co-row" style="--e05-c:var(--ff-cash)">
 <div class="e05-co-id"><strong>T · FY25</strong><small>2025-12-31</small></div>
 <div class="e05-cell"><em>非受限现金</em><b>182.3 亿</b><br>已剔受限现金 2.9 亿</div>
 <div class="e05-cell"><em>账面债务 → 净额</em>债 1,361.0 → <b class="e05-neg">净债 1,178.7 亿</b><br>一年内到期 90.1</div>
@@ -62,7 +62,7 @@
 </div>
 </div>
 <div data-ff-only="ba" hidden class="e05-co-rows business-exchange" aria-label="Boeing（BA）FY2025（亿美元）：非受限现金及短投 294.0 亿（已剔除受限 7.4 亿），总债务 541.0 亿（84.6 亿一年内到期），账面净债务 247.0 亿，含租净债务 269.7 亿，另备 100 亿未动用循环信贷。">
-<div class="e05-co-row" style="--e05-c:#b44c33">
+<div class="e05-co-row" style="--e05-c:var(--ff-risk)">
 <div class="e05-co-id"><strong>BA · FY25</strong><small>2025-12-31</small></div>
 <div class="e05-cell"><em>非受限现金＋短投</em><b>294.0 亿</b><br>已剔受限现金 7.4 亿</div>
 <div class="e05-cell"><em>账面债务 → 净额</em>债 541.0 → <b class="e05-neg">净债 247.0 亿</b><br>一年内到期 84.6</div>
@@ -92,7 +92,7 @@
 
 - **高资本开支行业**：折旧虽不流出现金，通信基站、光纤、矿山与 AI 服务器却会真实损耗。当公司每年须投入接近甚至超过折旧的维持性资本开支才能保住收入，账面很胖的 EBITDA 远高于实际能拿来还债的现金流。
 - **强周期景气顶点**：大宗商品、航运或化工在涨价高点时分母 EBITDA 骤然膨胀，杠杆倍数看似降到 1 倍出头；一旦产品跌价盈利回落，分子债务分毫未减，倍数会在几个季度内翻倍逼近契约红线。
-- **前置投入的高成长阶段**：软件、生物医药或前沿技术成长股在扩张期把研发与获客全额费用化，当期 EBIT 与 EBITDA 偏薄甚至为负，套用 `净债务 / EBITDA` 或 `EBIT / 利息` 会直接失去数学意义。审视成长期资产负债表应切换三把尺子：**净现金跑道**（非受限自由净现金 ÷ 年化净现金消耗，通常留足 24–36 个月以上）、**债务到期结构**（低息长久期可转债远不同于近期高息子弹债与不可撤销长租墙），以及**支出刹车能力**（融资转冷时主动放缓研发、获客或短周期扩产能否止住失血）。
+- **前置投入的高成长阶段**：软件、生物医药或前沿技术成长股在扩张期把研发与获客全额费用化，当期 EBIT 与 EBITDA 偏薄甚至为负，套用净债务 / EBITDA 或 EBIT / 利息会直接失去数学意义。审视成长期资产负债表应切换三把尺子：**净现金跑道**（非受限自由净现金 ÷ 年化净现金消耗，通常留足 24–36 个月以上）、**债务到期结构**（低息长久期可转债远不同于到期一次性还本的近期高息子弹债与不可撤销长租墙），以及**支出刹车能力**（融资转冷时主动放缓研发、获客或短周期扩产能否止住失血）。
 
 相比之下，**EBIT 利息保障倍数**先扣掉当期折旧摊销，直接检验日常营业利润够不够付息；若维持性资本开支高于折旧，把分子换成 **EBITDA 减去维持性 CapEx** 会更贴近真实付息能力。把两把尺子并排量在 T 的 FY2025 财报上，盲区与利率重定价压力就会直接显现：
 
@@ -210,7 +210,7 @@
   </svg>
 </div>
 <div class="e05-x-wrap"><div class="nb-x-ticks" aria-hidden="true"><span class="is-start" style="--x:0.74%">期初</span><span style="--x:33.33%">Y1Q4</span><span class="is-warn" style="--x:49.63%">Y2Q2</span><span style="--x:65.93%">Y2Q4</span><span class="is-end" style="--x:98.52%">Y3Q4</span></div></div>
-<div class="e05-legend" aria-hidden="true"><span style="--lc:#23695a">① 梯度分散</span><span style="--lc:#a8743f">② 集中债墙</span><span style="--lc:#b44c33">③ 高息＋回款延迟</span></div>
+<div class="e05-legend" aria-hidden="true"><span style="--lc:var(--ff-share)">① 梯度分散</span><span style="--lc:var(--ff-cash)">② 集中债墙</span><span style="--lc:var(--ff-risk)">③ 高息＋回款延迟</span></div>
 </div>
 <p class="e05-qstrip" data-e05-qstrip>撞墙季 Y2 Q2 拆解：期初 128 ＋ 息前 FCF −20 − 利息 12（浮息跳升至 8%）− 净还本 350（到期 400 / 仅续借 50）＝ 期末现金 −254 M。</p>
 <p class="e05-note" data-e05-note>③ 高息再融资＋回款延迟：三年总息前 FCF 仍为 +465 M，但 105 M 回款推迟三个季度，叠加浮息重定价与信用收紧，现金在 Y2 Q2 跌至 −254 M 并连续四季为负，经营兑现前即触发危机。</p>
@@ -226,7 +226,7 @@
 <figure class="flow-figure e05-case-compare" id="nb-e05-case-compare-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">资产负债表抗压分叉：MSFT FY26 vs BA FY24–FY25</p><div class="ff-switch" role="group" aria-label="切换公司" hidden><button type="button" data-ff-view-choice="msft" aria-pressed="true">MSFT · 净现金长久期</button><button type="button" data-ff-view-choice="ba" aria-pressed="false">BA · 低谷折价增发</button></div></div>
 <div data-ff-only="msft" class="business-exchange" aria-label="Microsoft FY2026（M 美元）：非受限现金及短投 76,843、账面债务 40,294、净现金 +36,549，EBIT 利息保障 50.9 倍，74.5% 债务在 FY31 后到期，全年投出 1,159 亿 CapEx 后流通股仍由 7,434 M 降至 7,427 M。">
-<div class="e05-ccard" style="--e05-c:#23695a;--e05-nbg:#edf6f1;--e05-ntxt:#22392f">
+<div class="e05-ccard is-core">
 <div class="e05-chead"><strong>Microsoft（MSFT）· FY2026（单位：M 美元）</strong><small>截至 2026-06-30 · 净现金缓冲＋超长久期债务</small></div>
 <div class="e05-csec"><div class="e05-csec-t">流动性与偿债能力</div><div class="e05-citems">
 <div class="e05-ci"><span>非受限现金＋短投 / 账面债务</span><b class="e05-pos">76,843 / 40,294</b></div>
@@ -241,7 +241,7 @@
 </div>
 </div>
 <div data-ff-only="ba" hidden class="business-exchange" aria-label="Boeing FY2024–FY2025（M 美元）：2024 FCF −14,310，被迫于 2024 年 10 月折价增发净募 238.6 亿美元，流通股由 609.5 M 飙至 784.7 M；2025 年末净债务 24,698、2026 年债墙 8,351。">
-<div class="e05-ccard" style="--e05-c:#b44c33;--e05-nbg:#fdf2ee;--e05-ntxt:#6e2918">
+<div class="e05-ccard is-risk">
 <div class="e05-chead"><strong>Boeing（BA）· FY2024–FY2025（单位：M 美元）</strong><small>2024 低谷被迫增发 · 2025 末仍背近端债墙</small></div>
 <div class="e05-csec"><div class="e05-csec-t">流动性与债务快照（2025 年末）</div><div class="e05-citems">
 <div class="e05-ci"><span>非受限现金＋短投 / 总债务</span><b class="e05-bad">29,400 / 54,098</b></div>
@@ -264,7 +264,7 @@
 
 这轮巨额融资帮 BA 跨过了 2024 年末的流动性悬崖，债务存量本身依然压在账上。2025 年主业自由现金流仍未转正，2026 年迎面又是一道 **83.5 亿美元**债墙（其中逾七成是 2.20%–2.50% 的低息旧债），每年逾 31 亿美元的利息与优先股息依旧沉重；老股东保住了公司存续，代价是把未来复苏后近五分之一的每股收益永久分给了 2024 年普通股增发资金。[^ba-10k]
 
-把上述偿债标尺与现金低谷合在一起，就可以借经济学家 Hyman Minsky 的三分法给**成熟期或背负刚性有息负债的非金融企业**定档，作为后续卷五估值桥接的共同语言：**对冲型（Hedge）**指内生现金流足以同时覆盖利息与当期到期本金（如净现金充裕的 MSFT）；**投机型（Speculative）**指现金流够付利息，但到期本金需要借新还旧（多数正常发债企业）；**庞氏型（Ponzi）**指连当期刚性本息与不可撤销租约都必须依赖持续新增外部融资或变卖资产才能填平（如流动性收紧前的 WE，或陷入现金低谷时的 BA）——而以股权净现金跑道覆盖可裁量研发扩产、无近期刚性债墙的成长期企业，不应被机械归入庞氏型。同样地，BA 呈现的是低谷期被迫折价增发，若成长企业在景气高估值窗口主动股权融资或发行低息可转债提前备足安全垫，只要资金投向高于资本成本的项目，反而可能增厚每股价值（详见[《股东回报：分红、回购与增发》](/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-price)）。这套三分法会在卷五[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)接进普通股稀释与融资窗口测算。
+把上述偿债标尺与现金低谷合在一起，就可以借经济学家 Hyman Minsky 的三分法给**成熟期或背负刚性有息负债的非金融企业**定档，作为后续卷五估值桥接的共同语言：**对冲型**（Hedge）指内生现金流足以同时覆盖利息与当期到期本金（如净现金充裕的 MSFT）；**投机型**（Speculative）指现金流够付利息，但到期本金需要借新还旧（多数正常发债企业）；**庞氏型**（Ponzi）指连当期刚性本息与不可撤销租约都须依赖持续新增外部融资或变卖资产才能填平（如流动性收紧前的 WE，或陷入现金低谷时的 BA）——而以股权净现金跑道覆盖可裁量研发扩产、无近期刚性债墙的成长期企业，不应被机械归入庞氏型。同样地，BA 呈现的是低谷期被迫折价增发，若成长企业在景气高估值窗口主动股权融资或发行低息可转债提前备足安全垫，只要资金投向高于资本成本的项目，反而可能增厚每股价值（详见[《股东回报：分红、回购与增发》](/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-price)）。这套三分法会在卷五[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)接进普通股稀释与融资窗口测算。
 
 读 BA 的 FY2025 利润表时，还要警惕一个误导偿债判断的细节：账面营业利润看似转正至 **+4,281 M 美元**，仿佛足以覆盖当年利息；翻开现金流量表才会发现，其中包含 **9,672 M 美元**一次性资产处置收益，剔除后主业盈利与自由现金流均仍为负值。[^ba-10k] 怎样把一次性项目、非 GAAP 调整与经常性盈利拆干净，正是下一篇[《盈利质量与可比口径》](/zh/notebook/earnings-quality-comparability/)要解决的问题。
 
