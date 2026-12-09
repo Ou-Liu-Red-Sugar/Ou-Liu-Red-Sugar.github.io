@@ -1,32 +1,32 @@
 {
   "meta": {
-    "graph_version": 47,
+    "graph_version": 48,
     "schema_version": "2.0",
     "graph_updated_at": "2026-12-09",
     "latest_company_as_of": "2026-12-09",
     "snapshot_date": "2026-12-09",
-    "exported_at": "2026-12-09T07:41:26Z",
+    "exported_at": "2026-12-09T09:22:50Z",
     "identity": "以业务与量为节点的市场三张图（利润表：景气与供需传导；资产负债表：存量、份额与断崖边界；现金流量表：造血、筹资水龙头与反身回路）及第四层跨表勾稽。只放事实、测量与写定规则，不含任何公司的路径、权重或目标价。",
     "stats": {
-      "companies": 24,
+      "companies": 26,
       "niches": 1,
-      "sensors": 9,
-      "entities": 46,
+      "sensors": 17,
+      "entities": 56,
       "modules": 22,
-      "quantities": 368,
-      "income_links": 147,
-      "balance_relations": 62,
-      "cashflow_links": 142,
-      "total_links": 351,
-      "funding_edges": 74,
-      "mirror_entries": 17,
-      "consolidations": 4,
+      "quantities": 404,
+      "income_links": 159,
+      "balance_relations": 72,
+      "cashflow_links": 148,
+      "total_links": 379,
+      "funding_edges": 89,
+      "mirror_entries": 20,
+      "consolidations": 5,
       "systems": 7,
       "couplings": 11,
       "identities": 8,
-      "module_edges": 54,
+      "module_edges": 55,
       "loops": 16,
-      "module_loops": 45,
+      "module_loops": 59,
       "chokepoints": 11,
       "chokepoint_pairs": 135,
       "monsoons": 10,
@@ -92,8 +92,10 @@
       "name": "云厂商现金流与资产负债表",
       "statement": "cashflow",
       "tier": 1,
-      "companies": [],
-      "quantity_count": 34
+      "companies": [
+        "DLR"
+      ],
+      "quantity_count": 47
     },
     {
       "id": "M.CSP-CAPEX",
@@ -166,9 +168,10 @@
         "AMZN",
         "GOOGL",
         "META",
-        "MSFT"
+        "MSFT",
+        "NOW"
       ],
-      "quantity_count": 13
+      "quantity_count": 36
     },
     {
       "id": "M.BROKER",
@@ -312,6 +315,12 @@
     },
     {
       "from": "M.CLOUD-REV",
+      "to": "M.CREDIT",
+      "count": 3,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.CLOUD-REV",
       "to": "M.CSP-FIN",
       "count": 4,
       "primary_statement": "income"
@@ -361,7 +370,7 @@
     {
       "from": "M.CREDIT",
       "to": "M.CSP-FIN",
-      "count": 8,
+      "count": 9,
       "primary_statement": "cashflow"
     },
     {
@@ -565,7 +574,7 @@
     {
       "from": "M.MACRO",
       "to": "M.CSP-FIN",
-      "count": 1,
+      "count": 2,
       "primary_statement": "cashflow"
     },
     {
@@ -963,6 +972,45 @@
       "exposure_count": 10
     },
     {
+      "id": "DLR",
+      "entity_id": "DLR",
+      "kind": "forest",
+      "name": "Digital Realty Trust, Inc.",
+      "as_of": "2026-12-09",
+      "primary_module": "M.CSP-FIN",
+      "primary_module_name": "云厂商现金流与资产负债表",
+      "sector_group": "ai-cloud",
+      "sector_label": "云与算力平台",
+      "ocf_basis": "投机",
+      "fcf_basis": "庞氏",
+      "present_short": "",
+      "paths": [
+        {
+          "id": "DR2",
+          "name": "共识基线：积压稳健兑现与 5% 再融资拖累对冲",
+          "weight": 0.42
+        },
+        {
+          "id": "DR3",
+          "name": "超大规模资本开支放缓 / 电网延迟与高利率窗口收窄",
+          "weight": 0.23
+        },
+        {
+          "id": "DR1",
+          "name": "电力稀缺定价权延续与高利差开发复利",
+          "weight": 0.2
+        },
+        {
+          "id": "DR4",
+          "name": "批发机房供给过剩商品化与老旧设施资本开支陷阱",
+          "weight": 0.1
+        }
+      ],
+      "residual": 0.05,
+      "chokepoint_count": 0,
+      "exposure_count": 0
+    },
+    {
       "id": "GEV",
       "entity_id": "GEV",
       "kind": "forest",
@@ -1314,6 +1362,45 @@
       "exposure_count": 10
     },
     {
+      "id": "NOW",
+      "entity_id": "NOW",
+      "kind": "forest",
+      "name": "ServiceNow, Inc.",
+      "as_of": "2026-12-09",
+      "primary_module": "M.CLOUD-REV",
+      "primary_module_name": "云与广告收入",
+      "sector_group": "ai-cloud",
+      "sector_label": "云与算力平台",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "",
+      "paths": [
+        {
+          "id": "NW2",
+          "name": "共识稳健复利（AI 升级对冲席位放缓）",
+          "weight": 0.38
+        },
+        {
+          "id": "NW3",
+          "name": "AI 席位压缩与 IT 预算冻结（高个位数放缓）",
+          "weight": 0.24
+        },
+        {
+          "id": "NW1",
+          "name": "AI Agent 变现加速与多云安全扩张",
+          "weight": 0.2
+        },
+        {
+          "id": "NW4",
+          "name": "结构性 SaaS 解绑、云巨头替代与并购反噬",
+          "weight": 0.1
+        }
+      ],
+      "residual": 0.08,
+      "chokepoint_count": 0,
+      "exposure_count": 0
+    },
+    {
       "id": "NVDA",
       "entity_id": "NVDA",
       "kind": "forest",
@@ -1599,6 +1686,19 @@
   ],
   "sensors": [
     {
+      "id": "ADBE",
+      "name": "Adobe Inc.",
+      "as_of": "2026-08-28",
+      "primary_module_name": "云与广告收入",
+      "sector_group": "ai-cloud",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": false,
+      "kpi_count": 7,
+      "mirror_count": 2,
+      "admission_short": "作为全球创意与数字体验企业软件龙头样本，向超大规模云商支付数十亿美元级第三方托管与 AI 推理算力成本，并面向企业与创作者输出生成式 AI 订阅变现…"
+    },
+    {
       "id": "ARCC",
       "name": "Ares Capital Corporation",
       "as_of": "2026-09-30",
@@ -1608,7 +1708,7 @@
       "fcf_basis": "投机",
       "escalation_triggered": true,
       "kpi_count": 8,
-      "mirror_count": 3,
+      "mirror_count": 4,
       "admission_short": "美国规模最大的上市 BDC，作为 B.CREDIT.PRIVATE 边界的核心观测探针，为私募直贷组合的 PIK 实物付息占比、PIK 现金回款率、非应计贷款率、银行银团授信敞口及表外未出资信贷承诺提供季频硬账本…"
     },
     {
@@ -1647,7 +1747,7 @@
       "fcf_basis": "对冲",
       "escalation_triggered": false,
       "kpi_count": 7,
-      "mirror_count": 2,
+      "mirror_count": 4,
       "admission_short": "全球规模最大的另类资管机构（总 AUM 1.368 万亿美元），其 Credit & Insurance（BXCI 4,800 亿美元）与旗舰私募信贷工具 BCRED（净值 411 亿美元）及商业地产 BREIT…"
     },
     {
@@ -1664,6 +1764,32 @@
       "admission_short": "作为美国近次级与广谱信用卡、汽车金融核心银行样本，闭合消费信贷分层镜像 ME.CONSUMER-CREDIT-BIFURCATION（对照高端闭环样本 AXP）…"
     },
     {
+      "id": "CRM",
+      "name": "Salesforce, Inc.",
+      "as_of": "2026-10-31",
+      "primary_module_name": "云与广告收入",
+      "sector_group": "ai-cloud",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 7,
+      "mirror_count": 2,
+      "admission_short": "全球规模最大的企业级 CRM 与应用 SaaS 厂商（TTM 营收 453.09 亿美元、总 RPO 653 亿美元），作为企业软件 AI 变现端与超大规模云商基础设施采购对手方…"
+    },
+    {
+      "id": "EQIX",
+      "name": "Equinix, Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "云厂商现金流与资产负债表",
+      "sector_group": "ai-cloud",
+      "ocf_basis": "对冲",
+      "fcf_basis": "庞氏",
+      "escalation_triggered": true,
+      "kpi_count": 7,
+      "mirror_count": 1,
+      "admission_short": "作为全球最大零售托管与互联数据中心 REIT 及超大规模 xScale 合营体管理人，补齐 ME.HYPERSCALER-OFFBS-VS-DC-LANDLORDS 房东端账本…"
+    },
+    {
       "id": "IBKR",
       "name": "Interactive Brokers Group, Inc.",
       "as_of": "2026-09-30",
@@ -1675,6 +1801,32 @@
       "kpi_count": 6,
       "mirror_count": 1,
       "admission_short": "填补 M.BROKER 零覆盖缺口，提供全市场最纯粹的保证金杠杆（Margin Loans）、客户闲置现金（Customer Credits）与高频交易温度计（DARTs）…"
+    },
+    {
+      "id": "INTU",
+      "name": "Intuit Inc.",
+      "as_of": "2026-10-31",
+      "primary_module_name": "云与广告收入",
+      "sector_group": "ai-cloud",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": false,
+      "kpi_count": 7,
+      "mirror_count": 2,
+      "admission_short": "作为覆盖美国中小企业财务记账（QuickBooks / Intuit Enterprise Suite）与个人报税及消费信贷导流（TurboTax / Credit Karma）的应用软件龙头…"
+    },
+    {
+      "id": "IRM",
+      "name": "Iron Mountain Incorporated",
+      "as_of": "2026-09-30",
+      "primary_module_name": "云厂商现金流与资产负债表",
+      "sector_group": "ai-cloud",
+      "ocf_basis": "投机",
+      "fcf_basis": "庞氏",
+      "escalation_triggered": true,
+      "kpi_count": 7,
+      "mirror_count": 1,
+      "admission_short": "作为实体档案仓储现金牛与超大规模数据中心高杠杆转型 REIT，补齐 ME.HYPERSCALER-OFFBS-VS-DC-LANDLORDS 高收益债房东端镜像…"
     },
     {
       "id": "KKR",
@@ -1712,8 +1864,47 @@
       "fcf_basis": "对冲",
       "escalation_triggered": true,
       "kpi_count": 7,
-      "mirror_count": 3,
+      "mirror_count": 4,
       "admission_short": "兼具直贷非上市 BDC 零售渠道（OCIC/OTIC/OBDC/OTF）与 AI 数据中心数字基础设施融资（Digital Infrastructure 204 亿美元、ODIT 45 亿美元+）的另类资管探针…"
+    },
+    {
+      "id": "PANW",
+      "name": "Palo Alto Networks, Inc.",
+      "as_of": "2026-10-31",
+      "primary_module_name": "云与广告收入",
+      "sector_group": "ai-cloud",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 7,
+      "mirror_count": 2,
+      "admission_short": "作为全球平台化与 AI 网络安全龙头，兼具 7.491 十亿美元表外多年度公有云托管采购承诺、高增长 NGS ARR 与 RPO 指标…"
+    },
+    {
+      "id": "PLTR",
+      "name": "Palantir Technologies Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "云与广告收入",
+      "sector_group": "ai-cloud",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": false,
+      "kpi_count": 7,
+      "mirror_count": 2,
+      "admission_short": "企业与政府 AI 平台变现标杆样本（Q3 2026 营收同比 +96%、美国商业收入同比 +148%、GAAP 营业利润率 47% 且零有息债务），同时在 2026 年 3 月签署 56 亿美元十年期第三方云托管采购承诺…"
+    },
+    {
+      "id": "SNOW",
+      "name": "Snowflake Inc.",
+      "as_of": "2026-10-31",
+      "primary_module_name": "云与广告收入",
+      "sector_group": "ai-cloud",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 7,
+      "mirror_count": 2,
+      "admission_short": "按用量计费的云数据与 AI 平台核心样本（TTM 营收 59.57 亿美元、RPO 95.69 亿美元），直接运行于 AWS、Azure 与 GCP 之上并签有逾百亿美元多年度云算力最低采购承诺…"
     }
   ],
   "top_loops": [
@@ -2181,7 +2372,7 @@
     {
       "id": "SYS.AI-CAPEX-FUNDING",
       "name": "AI 资本开支与三层融资闭环",
-      "regime_summary": "高速扩张 · 表内首转净负债，表外租约与供应商账期急速放大",
+      "regime_summary": "高速扩张伴变现分化 · 表外房东全员 FCF 庞氏，软件端 564 亿云承诺抽血毛利且仅 PLTR 突破",
       "boundary_counts": {
         "crossed": 12,
         "near": 0,
@@ -2195,6 +2386,16 @@
         "META",
         "ORCL",
         "CRWV",
+        "DLR",
+        "EQIX",
+        "IRM",
+        "NOW",
+        "CRM",
+        "SNOW",
+        "PLTR",
+        "ADBE",
+        "INTU",
+        "PANW",
         "NVDA",
         "AVGO",
         "DELL"
@@ -2214,6 +2415,14 @@
         "GOOGL",
         "ORCL",
         "META",
+        "DLR",
+        "EQIX",
+        "NOW",
+        "CRM",
+        "SNOW",
+        "ADBE",
+        "INTU",
+        "PANW",
         "SCHW",
         "IBKR",
         "BLK",
