@@ -794,6 +794,7 @@ async function initForestStudio(root) {
       'industrial-power': W * 0.84,
       'energy-materials': W * 0.56,
       healthcare: W * 0.25,
+      'consumer-retail': W * 0.34,
       niche: W * 0.72,
     };
     const sectorAnchorY = {
@@ -803,6 +804,7 @@ async function initForestStudio(root) {
       'industrial-power': H * 0.66,
       'energy-materials': H * 0.82,
       healthcare: H * 0.76,
+      'consumer-retail': H * 0.62,
       niche: H * 0.6,
     };
 
