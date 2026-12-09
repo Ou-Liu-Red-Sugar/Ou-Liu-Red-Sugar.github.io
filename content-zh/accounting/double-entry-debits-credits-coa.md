@@ -11,26 +11,24 @@ math: true
 draft: false
 ---
 
-上一篇 [AC-01《会计的边界、账簿流转与三地体制总图》](/zh/accounting/accounting-boundaries-three-jurisdictions/)划定了业务台账与底层总账的分界：台账可以按单据逐条流水登记，底层总账则必须严守复式记账的两栏配平。学习复式记账时，中文译名常把日常语义带进会计方向里造成干扰，本系列直接采用国际通行的 **Debit**（简写 **Dr**，左栏）与 **Credit**（简写 **Cr**，右栏），既消除中文词义牵扯，也与香港、美国会计软件及银行对账单的原件标识保持一致。
+上一篇 [AC-01](/zh/accounting/accounting-boundaries-three-jurisdictions/) 划定了业务台账与底层总账的分界：台账可以按单据逐条登记，底层总账则必须严守复式记账的两栏配平。
 
-这一节我们主要关心以下三个内容：
-
-1. 怎样跳过枯燥背诵，用“从来源到去向”与国际流行的 **DEALER** 速记模型直觉掌握 Debit 与 Credit 方向，并看懂银行入账通知为何把 Credited / Debited 说反；
-2. 科目表（Chart of Accounts, CoA）怎样按五大要素与备抵科目编排，以及中国大陆统一 4 位科目表与港美企业自建科目表的结构差异；
-3. 标准会计分录的书写语法，以及怎样在拓印翻页 T-字账本里逐笔走通一家公司的起步八笔交易。
+学习复式记账时，中文译名常把日常语义带进会计方向里造成干扰。本系列直接采用国际通行的 **Debit**（简写 **Dr**，左栏）与 **Credit**（简写 **Cr**，右栏），既避开字面牵扯，也与香港、美国会计软件及银行对账单的原件标识保持一致。
 
 ## Debit 与 Credit 的直观模型：来源、去向与 DEALER 守恒 {#ac-02-conservation-debit-credit}
 
-初学者在复式记账上最常卡壳，根源来自日常生活把两个词教反了：刷储蓄卡（**Debit Card**）让人联想到扣钱，收到银行短信“Account **Credited**”让人联想到进钱。进了企业账簿，第一件事是把这两种日常联想先清空——在会计语言里，**Debit（Dr）** 只代表账户的**左栏**，**Credit（Cr）** 只代表账户的**右栏**，两者本身都不带“好坏”或“加减”含义。这套双栏设计源自 15 世纪威尼斯商贸实务（1494 年由 Luca Pacioli 在 *Summa de arithmetica* 中整理成书）：[^pacioli] 纸面账本不能靠写负号做减法（添减一笔负号极易舞弊或算错），于是把每个账户劈成左右两栏只写正数，变多记在本位栏，变少记在对面栏，期末两栏相减即得余额。
+初学者在复式记账上最常卡壳，根源来自日常生活把两个词教反了：刷储蓄卡（**Debit Card**）让人想到扣钱，收到银行短信“Account **Credited**”让人想到进钱。走进企业账簿，第一件事是把这两种日常联想先清空——在会计语言里，**Debit**（Dr）只代表账户左栏，**Credit**（Cr）只代表账户右栏，本身不带“好坏”或“加减”含义。
 
-在目前中英文会计入门教学里，最快建立直觉的模型叫做“**从 Credit 来，到 Debit 去**”（From Credit to Debit）——把企业想象成一个价值守恒的封闭池子，钱和资源既不会凭空冒出来，也不会莫名蒸发，每发生一件事，总有一端放出价值、另一端接住价值：
+这套双栏设计源自 15 世纪威尼斯商贸实务，1494 年由 Luca Pacioli 在 *Summa de arithmetica* 中整理成书。[^pacioli]纸面账本不能靠写负号做减法（添减一笔负号极易舞弊或算错），于是把每个账户劈成左右两栏只写正数：变多记在本位栏，变少记在对面栏，期末两栏相减即得余额。
+
+目前中英文会计入门教学里，最快建立直觉的模型叫做“**从 Credit 来，到 Debit 去**”（From Credit to Debit）。把企业想象成一个价值守恒的封闭池子，钱和资源既不会凭空冒出来，也不会莫名蒸发；每发生一笔业务，总有一端放出价值、另一端接住价值：
 
 - **Credit（右栏）回答“钱或价值从哪儿来”**：股东掏出的本钱（权益）、从银行或供应商筹来的资金与赊账（负债）、靠卖货和交付服务赚来的回报（收入），以及动用存款买东西时放出现金的那只银行账户。
 - **Debit（左栏）回答“钱或价值落到哪儿去”**：变成账户里的现金、买成电脑和库存商品（资产）、花掉用来交房租发工资（费用），或者分红派给股东（股息）。
 
-拿两笔日常小事套一下就能立刻感受出来：花 10,000 港元买一台电脑，钱从银行账户流出（来源 **Cr 银行存款**），换回了一台电脑（去向 **Dr 办公设备**）；替客户做完咨询收现 20,000 港元，价值靠专业服务赚来（来源 **Cr 主营业务收入**），落进了对公账户（去向 **Dr 银行存款**）。因为每一元钱落到某个去向（Dr），必然对应同额的来源（Cr），整本账在任意时刻都像能量守恒一样自动满足 $\sum \text{Dr} = \sum \text{Cr}$。
+拿两笔日常小事套一下就能立刻感受出来。花 10,000 港元买一台电脑，钱从银行账户流出（**Cr 银行存款**），换回了一台设备（**Dr 办公设备**）。替客户做完咨询收现 20,000 港元，价值靠专业服务赚来（**Cr 主营业务收入**），落进了对公账户（**Dr 银行存款**）。每一元钱落到去向（Dr），必然对应同额的来源（Cr），整本账在任意时刻都像能量守恒一样满足 $\sum \text{Dr} = \sum \text{Cr}$。
 
-把这六类账户排进一句国际会计教学最流行的 6 字母口诀——**DEALER**——就能把“直觉”和“会计恒等式”直接合二为一。把 **DEALER** 从正中间劈成左右两半：**左半边 D · E · A**（**D**ividends 股息、**E**xpenses 费用、**A**ssets 资产）站在等式左侧，统统遵循 **Dr 增、Cr 减**；**右半边 L · E · R**（**L**iabilities 负债、**E**quity 结账前权益、**R**evenue 收入）站在等式右侧，统统遵循 **Cr 增、Dr 减**：
+把这六类账户排进一句国际会计教学最流行的 6 字母口诀——**DEALER**——就能把直觉和会计恒等式直接打通。从正中间劈成左右两半。左半边 **D · E · A**（股息 Dividends、费用 Expenses、资产 Assets）站在等式左侧，统统 **Dr 增、Cr 减**；右半边 **L · E · R**（负债 Liabilities、结账前权益 Equity、收入 Revenue）站在等式右侧，统统 **Cr 增、Dr 减**：
 
 \[
 \underbrace{\text{股息 (D)} + \text{费用 (E)} + \text{资产 (A)}}_{\text{DEA（去向）：Debit 增加、Credit 减少}} \;=\; \underbrace{\text{负债 (L)} + \text{结账前权益 (E)} + \text{收入 (R)}}_{\text{LER（来源）：Credit 增加、Debit 减少}}.
@@ -38,7 +36,7 @@ draft: false
 
 <span data-text-versions id="ac-02-text-dealer">这条把减项全部移到等式左侧的**扩展会计恒等式**，正是 **DEALER** 成立的数学底座<span data-text-detail>（香港与英国 ACCA 考试体系里也常流行另一句同义口诀 **DEAD CLIC**：**D**ebit 增加 **E**xpenses、**A**ssets、**D**rawings/Dividends；**C**redit 增加 **L**iabilities、**I**ncome、**C**apital，与 **DEA ＝ LER** 对应完全相同的六类要素；式中的“结账前权益”指期初权益加上当期净增资，由于期末权益 ＝ 结账前权益 ＋ 收入 − 费用 − 股息，把负号项移至左端即得全正号的恒等式）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-上手写分录时，注意 **DEALER** 锁定的只是每类科目的“**增加方向**”，任何科目都不会被焊死在左栏或右栏。实操拆成两步：**第一步**，用 DEALER 看它属于左半边（DEA）还是右半边（LER），定出增加记哪一栏；**第二步**，看这件事让它变多还是变少——变多留本位栏，变少翻去对面栏。以右半边负债科目“银行贷款”为例：向银行借入 500,000 港元时，负债增加，它落在 **Credit**；还款 200,000 港元时，负债减少，它翻到 **Debit**；哪怕分文未付，只要银行协议**减免其中 100,000 港元贷款本金**，负债同样减少，“银行贷款”立刻翻入 **Debit**，对面则由“债务重组利得（非经营利得）”增加落在 **Credit**——套用“从 Cr 来、到 Dr 去”同样严丝合缝：银行豁免带来的 10 万价值收益（来源 Cr），直接用来把欠银行的贷款消掉了（去向 Dr）。
+上手写分录时，**DEALER** 锁定的只是每类科目的**增加方向**，任何科目都不会被焊死在某一栏。实操拆成两步：先用 DEALER 判断它归属左半边（DEA）还是右半边（LER），定出增加栏；再看这笔业务让它变多还是变少——变多留本位栏，变少翻去对面栏。哪怕分文未付，只要银行协议减免一笔贷款本金，负债同样减少，“银行贷款”照样翻入 Debit 栏。切换下方三个标签，可以直接核对 DEALER 速查盘、贷款借入／偿还／减免的跨栏三幕，以及银行入账通知为何与企业账本恰好镜像相反。
 
 <figure class="flow-figure ac-widget" id="ac-02-fig-conservation" data-ac-tabs>
 <div class="ff-head"><p class="ff-title">DEALER 直观守恒盘、同科目跨栏与银行短信镜像</p><span class="ff-sub">切换标签 · 用 DEALER 速查六类要素增减、追踪贷款减免跨栏，并拆解银行通知为何与企业账本相反</span></div>
@@ -108,17 +106,15 @@ draft: false
 <figcaption>先定本位、再看增减：同一科目在增加与减少事件中会分别进入不同栏位；银行对账单与企业总账遵守同一套规则，只是记账主体互为交易对手。</figcaption>
 </figure>
 
-<span data-text-versions id="ac-02-text-mnemonic">日常最容易记反的根源，往往来自银行月结单和手机提醒把收钱称作 **Credited**、把扣钱称作 **Debited**——如果误以为银行口吻就是企业账簿方向，整套方向立刻全盘颠倒。按“左端去向 Dr 增、右端来源 Cr 增”判断，就完全不需要靠“收现金就记 Dr”这种局部经验去猜<span data-text-detail>（例如用银行存款买一台电脑时，现金流出与设备流入都在资产内部发生：资产“银行存款”作为资金放出端记 Cr，资产“办公设备”作为资源落点记 Dr；又如月底计提尚未发放的员工工资时，银行存款分文未动，左端“运营及薪酬费用”增加记 Dr，右端“应付薪酬”负债增加记 Cr。用单边收付口诀解释这两类交易很容易卡壳，而用“去向＝Dr、来源＝Cr”能覆盖左右同增、左右同减及单侧内部转换全部四类交易）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="ac-02-text-mnemonic">用“左端去向 Dr 增、右端来源 Cr 增”这把尺子，远比死记“收现金就记 Dr”可靠。凡是现金分文未动、只在资产内部换形态或靠应计挂账完成的业务，单边收付口诀都会立刻卡壳，而来源与去向模型能完整覆盖左右同增、左右同减与单侧内部转换全部四类交易<span data-text-detail>（例如用银行存款买一台电脑时，现金流出与设备流入都在资产内部发生：资产“银行存款”作为资金放出端记 Cr，资产“办公设备”作为资源落点记 Dr；又如月底计提尚未发放的员工工资时，银行存款分文未动，左端“运营及薪酬费用”增加记 Dr，右端“应付薪酬”负债增加记 Cr）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 科目表结构、备抵科目与三地编号对照 {#ac-02-chart-of-accounts}
 
-确定 Debit 与 Credit 方向之后，账簿还需要一张穷尽、互斥的分类索引——**科目表（Chart of Accounts, CoA）**。同一笔支出如果这个月放进“办公费”、下个月放进“其他管理费用”，利润表前后期就失去可比性。读懂科目表，先区分三层颗粒度：**财务报表项目**是对外披露的汇总口径（如资产负债表上的“货币资金”和“存货”）；**一级总账科目**是账本里的独立主抽屉（“货币资金”在账簿里拆为“银行存款”“库存现金”等，“存货”拆为“原材料”“库存商品”等）；**二级明细与辅助维度**（Sub-ledger / Dimensions）则挂在一级科目之下，追踪具体客户、供应商、银行账户、部门或产品线。
+确定记账方向之后，账簿还需要一张穷尽、互斥的分类索引——**科目表**（Chart of Accounts, CoA）。同一笔开支如果上月记进办公费、下月记进其他管理费用，利润表前后期就失去可比性。读懂科目表，先分清三层颗粒度：对外披露的汇总口径是**财务报表项目**（如“货币资金”“存货”）；账本里的独立主抽屉是**一级总账科目**（如“银行存款”“库存商品”）；挂在一级科目之下的**二级明细与辅助维度**（Sub-ledger / Dimensions）则用来追踪具体客户、供应商、部门或产品线。
 
-<span data-text-versions id="ac-02-text-classes">再看各类科目记录什么。**资产**与**负债**属于存量账户，期末余额滚存至下一期：资产记录企业控制的资源去向，负债记录尚未履行的交付或付款义务——预收客户的订阅费或订金在履约前归入流动负债**合同负债**（港美常称 Contract Liabilities 或 Deferred Revenue），代扣待缴的员工社保、香港强制性公积金（MPF Payable）与税金则单列于应付职工薪酬与应交税费。**所有者权益**把股东净索取权拆成“投入”与“留存”两类口袋：中国大陆与美国有面值股均拆出票面注册额（实收资本／股本或 Common Stock (Par)）与超面值溢价（资本公积或 APIC，Additional Paid-in Capital），香港本地注册公司依《公司条例》（Cap. 622）实行无面值股，融资款全额入 Share Capital；税后利润在中国大陆须先按法定比例提取受限留存**盈余公积**，剩余部分入未分配利润（港美合并记为 Retained Earnings），另有暂不进当期利润表、先停泊在权益端的**其他综合收益**（当期变动称 OCI，Other Comprehensive Income；累计停泊在资产负债表权益栏的余额称 AOCI，Accumulated OCI），承接跨期套期保值储备等未实现变动<span data-text-detail>（须注意 Cap. 622 无面值制适用于香港本地注册公司，在开曼群岛等离岸地注册的港股上市主体如 Tencent（0700.HK）仍按注册地公司法保留股份面值与 Share Premium（股本溢价）；损益类则属于期间流量账户，区分营业收入与偶发利得，另一端区分随交付变动的直接成本（主营业务成本 / COGS）与按期间发生的运营开销（OPEX），期末余额全部结转归零、并入未分配利润）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="ac-02-text-classes">科目表按**存量账户**与**期间流量账户**两大组排开。资产、负债与所有者权益属于存量账户，期末余额滚存至下一期；预收未履约的订阅费或定金归入流动负债**合同负债**，代扣待缴的社保、香港强积金（MPF）与税金单列应付科目。收入与费用属于期间流量账户，期末结转清零并入留存收益。落地到三地编号，中国大陆由财政部统一规范一级科目名称并配发 4 位参考码，还单设 **5xxx 成本类**（归集在产品与研发支出）与 **3xxx 共同类**（承接双向浮动的衍生合约）；香港与美国则按行业自建科目表，配合维度标签出管理账。[^prc-coa]<sup>，</sup>[^hk-us-coa]<span data-text-detail> 权益口袋的拆法三地也有差异：香港本地公司依 Cap. 622 实行无面值股，融资全额入 Share Capital，但开曼等离岸注册的港股主体（如 Tencent，0700.HK）仍按注册地保留面值与股本溢价；中国大陆税后利润须先提法定**盈余公积**再入未分配利润。另有暂不进当期利润表的未实现权益变动（当期称 **OCI**，累计余额称 **AOCI**），例如符合现金流量套期的远期锁汇，有效浮盈或浮亏先停泊在权益端套期储备，待实际采购或销售发生时再结转对冲。</span><button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-落地到三地编号规则，中国大陆由财政部统一规范一级科目名称并配发 4 位参考编号，除资产、负债、权益、损益外还单设两个过渡大类：[^prc-coa] 一是 **5xxx 成本类**（5001 生产成本、5101 制造费用、5301 研发支出），它是产品完工或研发达标转作无形资产（资本化）前的**成本归集池**——车间领料、电费与产线薪酬先汇集在此，完工入库转入“库存商品”，售出才结转为“主营业务成本”（港美不单列成本类，直接把未完工在产品 Work in Progress, WIP 放在 1xxx 流动资产项下）；二是 **3xxx 共同类**（3101 衍生工具、3201 套期工具），承接公允价值随市场价格双向摆动的金融合约——同一份远期锁汇或跨期套期保值合约，浮盈时呈 Debit 余额按资产列报，浮亏时翻为 Credit 余额按负债列报；其中符合**现金流量套期**条件（例如用远期合约提前锁定下期采购价）的跨期保值，其真正起到对冲作用的有效浮盈／浮亏先暂存于权益栏的**其他综合收益—套期储备**，不提前计入本期损益，待下期实际采购或销售发生时再结转对冲。香港与美国均无全国强制编号，企业按行业自建 CoA，再配合部门、项目或地区维度标签出管理账，不必把一级总账膨胀到上千行。[^hk-us-coa]<sup>，</sup>[^msft-fy26-bs]<sup>，</sup>[^tencent-fy25]
-
-<span data-text-versions id="ac-02-text-contra">除了主科目，规范科目表还成对配置**备抵科目（Contra Accounts）**——它们挂在主科目名下，正常余额方向与主科目恰好相反，用来在不抹除历史原值的前提下记录累计折耗、坏账风险或权益抵减。最典型的两个资产备抵场景是**设备折旧**与**客户坏账**：花 180,000 港元买进的设备随使用磨损，账簿保持“办公设备”原值不变，每月另记 Dr 折旧费用、Cr 累计折旧；同样，当 B2B 客户账款严重逾期、预计部分收不回但尚未正式破产时，账簿不能直接 Credit 冲掉“应收账款”——那样会抹除法律上仍可追索的合同原值，让催收与审计失去线索——规范做法是先记 **Dr 信用减值损失（Bad Debt Expense）**、**Cr 坏账准备（Allowance for Doubtful Accounts）**，在资产负债表上以“应收原值减坏账准备”列示净额，待未来确认无法收回时再做正式核销（**Dr 坏账准备 ／ Cr 应收账款**），届时资产净额与当期利润均不再重复受损<span data-text-detail>（如果已核销的坏账后来意外收回，账务上先反向恢复债权：Dr 应收账款 ／ Cr 坏账准备，再记录收款：Dr 银行存款 ／ Cr 应收账款，确保客户信用档案完整留痕；权益端同样有反向备抵，公司出资回购自家股票形成的“库存股”正常余额落在 Debit，销售端单设的“销售退回与折让”也呈 Debit 余额，用来保留总开票额同时暴露退货率变化）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="ac-02-text-contra">除了主科目，规范科目表还成对配置**备抵科目**（Contra Accounts）——它们挂在主科目名下，正常余额方向与主科目恰好相反，用来在不抹除历史原值的前提下记录折耗与减值。设备随使用磨损时，账簿保留固定资产原值不变，每月另记折旧费用与**累计折旧**。同样，当客户账款严重逾期但尚未正式破产时，账簿不能直接冲掉应收账款抹除法律追索线索；规范做法是先计提**坏账准备**抵减净额，待未来确认彻底收不回时再做正式核销（Dr 坏账准备 ／ Cr 应收账款），届时资产净额与当期利润均不再重复受损。<span data-text-detail> 如果已核销的坏账后来意外收回，账务上先反向恢复债权（Dr 应收账款 ／ Cr 坏账准备），再记录收款（Dr 银行存款 ／ Cr 应收账款），确保客户信用档案留痕。权益与收入端同样配有反向备抵，具体对照见下方表格第三栏。</span><button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure ac-widget" id="ac-02-fig-coa" data-ac-tabs>
 <div class="ff-head"><p class="ff-title">三地科目表结构、核心科目释义与四类备抵科目对照</p><span class="ff-sub">按标签切换 · 读懂大陆 4 位统一大类、港美自建 CoA 与维度，以及反向备抵科目的真实年报原件</span></div>
@@ -139,7 +135,7 @@ draft: false
 <tr><th scope="row" class="is-code">3xxx</th><td>共同类</td><td><code>3101</code> 衍生工具、<code>3201</code> 套期工具——远期外汇等双向浮动合约，逐项合约浮盈呈 Debit 按资产列报，浮亏呈 Credit 按负债列报</td><td><span class="ac-dir-chip is-flip">视余额定</span></td></tr>
 <tr><th scope="row" class="is-code">4xxx</th><td>所有者权益</td><td><code>4001</code> 实收资本（注册面值）、<code>4002</code> 资本公积（超面值溢价）、其他综合收益（跨期套期储备等）、<code>4101</code> 盈余公积（法定留存）、<code>4104</code> 利润分配（备抵 <code>4201</code> 库存股）</td><td><span class="ac-dir-chip is-cr">Credit</span></td></tr>
 <tr><th scope="row" class="is-code">5xxx</th><td>成本类</td><td><code>5001</code> 生产成本、<code>5101</code> 制造费用、<code>5301</code> 研发支出——尚未完工或资本化前的临时归集池，完工转入存货或无形资产，不等同于已销成本</td><td><span class="ac-dir-chip is-dr">Debit</span></td></tr>
-<tr><th scope="row" class="is-code">6xxx</th><td>损益类</td><td>收入 <code>6001</code> 主营业务收入（Cr）；成本与费用 <code>6401</code> 主营业务成本、<code>6602</code> 管理费用、<code>6701</code> 资产减值损失、信用减值损失（坏账计提）、<code>6801</code> 所得税费用（Dr）</td><td>收入 Cr／费用 Dr</td></tr>
+<tr><th scope="row" class="is-code">6xxx</th><td>损益类</td><td>收入 <code>6001</code> 主营业务收入（Cr）；成本与费用 <code>6401</code> 主营业务成本、<code>6602</code> 管理费用、<code>6701</code> 资产减值损失、<code>6702</code> 信用减值损失（坏账计提）、<code>6801</code> 所得税费用（Dr）</td><td>收入 Cr／费用 Dr</td></tr>
 </tbody>
 </table>
 </div>
@@ -153,7 +149,7 @@ draft: false
 <tbody>
 <tr><th scope="row" class="is-code">1000–1999</th><td>Assets</td><td>Cash at Bank（按币种分账）、Accounts Receivable（应收账款，简称 AR；配 Allowance 坏账备抵）、Inventory &amp; WIP（未完工在产品直接放资产类）、固定资产 PP&amp;E（Property, Plant &amp; Equipment，配 Accumulated Depreciation）</td><td><span class="ac-dir-chip is-dr">Debit</span></td></tr>
 <tr><th scope="row" class="is-code">2000–2999</th><td>Liabilities</td><td>Accounts Payable（欠供应商）、Contract Liabilities / Deferred Revenue（预收未履约）、Accrued Payroll &amp; MPF Payable（欠薪与香港强积金）、Profits Tax Payable</td><td><span class="ac-dir-chip is-cr">Credit</span></td></tr>
-<tr><th scope="row" class="is-code">3000–3999</th><td>Equity</td><td>香港本地公司依 Cap. 622 无面值制全额入 Share Capital ＋ Retained Earnings；美国多拆 Common Stock (Par) ＋ APIC ＋ AOCI（累计其他综合收益，含套期储备）＋ Treasury Stock（备抵）</td><td><span class="ac-dir-chip is-cr">Credit</span></td></tr>
+<tr><th scope="row" class="is-code">3000–3999</th><td>Equity</td><td>香港本地公司依 Cap. 622 无面值制全额入 Share Capital ＋ Retained Earnings；美国多拆 Common Stock (Par) ＋ APIC（超面值资本公积）＋ AOCI（累计其他综合收益，含套期储备）＋ Treasury Stock（备抵）</td><td><span class="ac-dir-chip is-cr">Credit</span></td></tr>
 <tr><th scope="row" class="is-code">4000–4999</th><td>Revenue</td><td>Product Sales、Advisory Service Revenue；另设 Sales Returns &amp; Allowances（销售退回备抵，Dr）；偶发利得如 <code>4900</code> Gain on Debt Forgiveness 单独隔离</td><td><span class="ac-dir-chip is-cr">Credit</span></td></tr>
 <tr><th scope="row" class="is-code">5000–7999</th><td>COGS &amp; OPEX</td><td><code>5xxx</code> 直接销售／交付成本（COGS）；<code>6xxx–7xxx</code> 薪酬、租金、Bad Debt Expense（坏账费用）与折旧；叠加部门／项目／地区标签（Dimensions）出管理账</td><td><span class="ac-dir-chip is-dr">Debit</span></td></tr>
 </tbody>
@@ -177,13 +173,160 @@ draft: false
 </div>
 </div>
 </div>
-<figcaption>先分清报表项目、一级总账与明细／维度三层颗粒度，再按要素归位；大陆以规范一级名称加设成本类与共同类便于跨企业与税务对账，港美以自建 CoA 配合维度标签保持灵活。</figcaption>
+<figcaption>好的科目表遵循三条原则：原值与减值分设（备抵科目）、经营与偶发隔离（主营 vs 利得）、性质与对象分离（一级总账保持精简，客户与项目交给明细和维度）。</figcaption>
 </figure>
 
-科目表的取舍落在具体经营事件上：新业务出现时，要判断它应归入现有大类、配对增设反向备抵、放进过渡归集池、暂存权益储备，还是下沉到明细与维度标签。下方 **15 组模拟情形**覆盖这五类设账决策，先在顶部切换题设公司所在法域（香港 HKFRS、中国大陆 PRC CAS 或美国 US GAAP），选定方案后即可核对当前法域判析与另两地差异。
+理解正常余额方向，还能直接读出账簿里的异常信号。如果月末科目余额表上，正常应为 Debit 余额的“应收账款”突然翻成 **Credit 余额**，或者正常应为 Credit 余额的“应付账款”出现 **Debit 余额**，多半意味着客户多付或预付款被错冲进了应收、重复向供应商付款，或是过账时把两家客户串了户。遇到这类反常余额，应先调出明细账核对具体往来客商，再判断是否需要重分类（调入对应负债或资产项目）或更正错账，不要在汇总报表里拿正负余额直接相抵。
 
-<figure class="flow-figure ac-widget" id="ac-02-fig-coa-sim" data-ac-coa-sim>
-<div class="ff-head"><p class="ff-title">科目设账模拟器：15 组经营情形该增设或归入什么科目？</p><span class="ff-sub">先选定题设公司法域（香港 HKFRS ／ 中国大陆 PRC CAS ／ 美国 US GAAP），再按情形作答并对照另两地差异</span></div>
+## 会计分录与拓印翻页 T-字账本：起步八笔交易 {#ac-02-journal-and-booklet}
+
+每笔业务进入总账之前，都要先翻译成规范的**会计分录**（Journal Entry）：标明日期与凭证编号，Debit 行顶格列在上方（标注 Dr），Credit 行缩进列在下方（标注 Cr），单笔分录内的 Dr 合计与 Cr 合计严格相等。只有一笔 Dr 对应一笔 Cr 的叫**简单分录**；涉及多个科目同时变动的叫**复合分录**（如现销加赊销同步结转存货成本），实务中应避免把两件无关的业务硬拼成含糊的多对多分录。
+
+下面我们跟随一家简化的香港贸易兼技术顾问公司（教学设定，单位：港元），按时间顺序走完开业首月的 **8 笔连续交易**。翻动下方这册**拓印翻页 T-字账本**：每向后翻一页，当步新分录以深墨绿（Debit）与暖赭石（Credit）落印，前序记录退为淡灰墨拓印留在账页上；切到**科目活页**即可按分类书签查看每个 T-字账的累计拓印与期末余额。
+
+<figure class="flow-figure ac-widget" id="ac-02-fig-booklet" data-ac-booklet>
+<div class="ff-head"><p class="ff-title">拓印翻页 T-字账本：起步八笔交易与扩展恒等式守恒</p><span class="ff-sub">按交易步逐页翻动 · 淡灰墨保留历史印迹，彩色新墨标示当前落印，底栏实时校验守恒</span></div>
+<div class="ac-booklet" data-bk-shell hidden>
+<div class="ac-booklet-bar">
+<div class="ac-booklet-steps" data-bk-steps role="group" aria-label="选择交易步骤"></div>
+<div class="ac-booklet-controls">
+<button type="button" class="ac-booklet-nav-btn" data-bk-prev>← 上一步</button>
+<button type="button" class="ac-booklet-nav-btn" data-bk-next>下一步 →</button>
+<button type="button" class="ac-booklet-mode-btn" data-bk-mode="spread" aria-pressed="true">对开账页</button>
+<button type="button" class="ac-booklet-mode-btn" data-bk-mode="index" aria-pressed="false">科目活页</button>
+</div>
+</div>
+<div class="ac-booklet-event" data-bk-event></div>
+<div data-bk-stage></div>
+<div class="ac-booklet-strip" data-bk-strip></div>
+</div>
+<div data-bk-fallback>
+<p>简化起步八笔交易汇总（单位：港元）：① 股东注资 1,000,000（Dr 银行存款 / Cr 实收股本）；② 现购办公设备 180,000（Dr 办公设备 / Cr 银行存款）；③ 赊购商品 300,000（Dr 库存商品 / Cr 应付账款）；④ 预收咨询定金 160,000（Dr 银行存款 / Cr 合同负债）；⑤ 交付商品售 450,000［现收 200,000、应收 250,000］并结转成本 210,000（Dr 银行存款 200,000、应收账款 250,000、主营业务成本 210,000 / Cr 主营业务收入 450,000、库存商品 210,000）；⑥ 咨询首期履约确收 160,000（Dr 合同负债 / Cr 主营业务收入）；⑦ 偿还供应商货款 200,000（Dr 应付账款 / Cr 银行存款）；⑧ 现付月租 40,000 并计提月薪 110,000（Dr 运营及薪酬费用 150,000 / Cr 银行存款 40,000、应付薪酬 110,000）。月末汇总：左端（资产 1,460,000 ＋ 费用 360,000）＝ 1,820,000 ＝ 右端（负债 210,000 ＋ 股本 1,000,000 ＋ 收入 610,000），当月净利 250,000。</p>
+</div>
+<script type="application/json">
+{
+  "unit": "港元",
+  "accounts": [
+    {"id": "cash", "name": "1010 银行存款", "category": "资产 · Dr 增 Cr 减", "group": "资产", "normal": "dr", "eqSide": "left"},
+    {"id": "ar", "name": "1120 应收账款", "category": "资产 · Dr 增 Cr 减", "group": "资产", "normal": "dr", "eqSide": "left"},
+    {"id": "inv", "name": "1400 库存商品", "category": "资产 · Dr 增 Cr 减", "group": "资产", "normal": "dr", "eqSide": "left"},
+    {"id": "ppe", "name": "1600 办公设备", "category": "资产 · Dr 增 Cr 减", "group": "资产", "normal": "dr", "eqSide": "left"},
+    {"id": "ap", "name": "2010 应付账款", "category": "负债 · Cr 增 Dr 减", "group": "负债", "normal": "cr", "eqSide": "right"},
+    {"id": "unearned", "name": "2210 合同负债", "category": "负债 · Cr 增 Dr 减", "group": "负债", "normal": "cr", "eqSide": "right"},
+    {"id": "accrued", "name": "2220 应付薪酬", "category": "负债 · Cr 增 Dr 减", "group": "负债", "normal": "cr", "eqSide": "right"},
+    {"id": "cap", "name": "3010 实收股本", "category": "权益 · Cr 增 Dr 减", "group": "权益", "normal": "cr", "eqSide": "right"},
+    {"id": "rev", "name": "4010 主营业务收入", "category": "收入 · Cr 增 Dr 减", "group": "损益", "normal": "cr", "eqSide": "right"},
+    {"id": "cogs", "name": "5010 主营业务成本", "category": "费用 · Dr 增 Cr 减", "group": "损益", "normal": "dr", "eqSide": "left"},
+    {"id": "opex", "name": "6010 运营及薪酬费用", "category": "费用 · Dr 增 Cr 减", "group": "损益", "normal": "dr", "eqSide": "left"}
+  ],
+  "steps": [
+    {
+      "short": "#1 注资",
+      "date": "1 月 2 日 · 凭证 #1",
+      "narrative": "股东认缴并电汇 1,000,000 港元初始股本至公司账户（香港无面值股份全额计入实收股本）。",
+      "journal": "Dr 1010 银行存款 1,000,000 ／ Cr 3010 实收股本 1,000,000",
+      "boundaryNote": "左右同增 · 资金从股东权益流向银行存款",
+      "entries": [
+        {"account": "cash", "side": "dr", "amount": 1000000, "tag": "#1 注资"},
+        {"account": "cap", "side": "cr", "amount": 1000000, "tag": "#1 股本"}
+      ]
+    },
+    {
+      "short": "#2 设备",
+      "date": "1 月 5 日 · 凭证 #2",
+      "narrative": "银行转账 180,000 港元购入服务器与办公设备，预计使用 3 年。",
+      "journal": "Dr 1600 办公设备 180,000 ／ Cr 1010 银行存款 180,000",
+      "boundaryNote": "左端内部搬家 · 资产总额维持 1,000,000 不变",
+      "entries": [
+        {"account": "ppe", "side": "dr", "amount": 180000, "tag": "#2 设备"},
+        {"account": "cash", "side": "cr", "amount": 180000, "tag": "#2 购设备"}
+      ]
+    },
+    {
+      "short": "#3 赊购",
+      "date": "1 月 8 日 · 凭证 #3",
+      "narrative": "向供应商采购转售硬件商品 300,000 港元并验收入库，约定 30 天账期，当日未付款。",
+      "journal": "Dr 1400 库存商品 300,000 ／ Cr 2010 应付账款 300,000",
+      "boundaryNote": "左右同增 · 供应商信用成为库存商品来源",
+      "entries": [
+        {"account": "inv", "side": "dr", "amount": 300000, "tag": "#3 入库"},
+        {"account": "ap", "side": "cr", "amount": 300000, "tag": "#3 赊购"}
+      ]
+    },
+    {
+      "short": "#4 定金",
+      "date": "1 月 12 日 · 凭证 #4",
+      "narrative": "签署技术咨询合同，客户当日预付首期定金 160,000 港元入账，但服务尚未交付。",
+      "journal": "Dr 1010 银行存款 160,000 ／ Cr 2210 合同负债 160,000",
+      "boundaryNote": "左右同增 · 未履约收款必须挂负债，收入仍为 0",
+      "entries": [
+        {"account": "cash", "side": "dr", "amount": 160000, "tag": "#4 定金"},
+        {"account": "unearned", "side": "cr", "amount": 160000, "tag": "#4 预收"}
+      ]
+    },
+    {
+      "short": "#5 赊销",
+      "date": "1 月 18 日 · 凭证 #5（复合分录）",
+      "narrative": "交付一批商品售价 450,000 港元（现收 200,000、挂应收 250,000），同步结转该批商品成本 210,000 港元。",
+      "journal": "Dr 银行存款 200,000 ＋ 应收账款 250,000 ＋ 主营业务成本 210,000 ／ Cr 主营业务收入 450,000 ＋ 库存商品 210,000",
+      "boundaryNote": "收入与成本配比落账 · 本笔毛利 240,000",
+      "entries": [
+        {"account": "cash", "side": "dr", "amount": 200000, "tag": "#5 现收"},
+        {"account": "ar", "side": "dr", "amount": 250000, "tag": "#5 赊销"},
+        {"account": "cogs", "side": "dr", "amount": 210000, "tag": "#5 成本"},
+        {"account": "rev", "side": "cr", "amount": 450000, "tag": "#5 收入"},
+        {"account": "inv", "side": "cr", "amount": 210000, "tag": "#5 发出"}
+      ]
+    },
+    {
+      "short": "#6 确收",
+      "date": "1 月 24 日 · 凭证 #6",
+      "narrative": "完成 #4 咨询合同首阶段交付并取得客户验收单，冲销原合同负债并确认服务收入 160,000 港元。",
+      "journal": "Dr 2210 合同负债 160,000 ／ Cr 4010 主营业务收入 160,000",
+      "boundaryNote": "右端内部结转 · 现金不动，合同负债清零转入收入",
+      "entries": [
+        {"account": "unearned", "side": "dr", "amount": 160000, "tag": "#6 冲销"},
+        {"account": "rev", "side": "cr", "amount": 160000, "tag": "#6 确收"}
+      ]
+    },
+    {
+      "short": "#7 还账",
+      "date": "1 月 28 日 · 凭证 #7",
+      "narrative": "网银转账 200,000 港元支付 #3 供应商部分货款，剩余 100,000 港元下月结算。",
+      "journal": "Dr 2010 应付账款 200,000 ／ Cr 1010 银行存款 200,000",
+      "boundaryNote": "左右同减 · 资产与负债同步收缩 200,000",
+      "entries": [
+        {"account": "ap", "side": "dr", "amount": 200000, "tag": "#7 还账"},
+        {"account": "cash", "side": "cr", "amount": 200000, "tag": "#7 付款"}
+      ]
+    },
+    {
+      "short": "#8 租薪",
+      "date": "1 月 31 日 · 凭证 #8（复合分录）",
+      "narrative": "银行支付当月办公室租金 40,000 港元，并计提当月员工薪酬 110,000 港元（约定次月 5 日发放）。",
+      "journal": "Dr 6010 运营及薪酬费用 150,000 ／ Cr 1010 银行存款 40,000 ＋ 2220 应付薪酬 110,000",
+      "boundaryNote": "调整前简化净利 ＝ 收入 610,000 － 费用 360,000 ＝ 250,000（尚未计提折旧与利得税）",
+      "entries": [
+        {"account": "opex", "side": "dr", "amount": 150000, "tag": "#8 租薪"},
+        {"account": "cash", "side": "cr", "amount": 40000, "tag": "#8 付租"},
+        {"account": "accrued", "side": "cr", "amount": 110000, "tag": "#8 提薪"}
+      ]
+    }
+  ]
+}
+</script>
+<figcaption>翻到 #8 后切换到“科目活页”，能完整核对四项资产合计 1,460,000 ＝ 负债 210,000 ＋ 实收股本 1,000,000 ＋ 当月调整前简化净利（收入 610,000 － 费用 360,000，尚未计提折旧与利得税）250,000。</figcaption>
+</figure>
+
+#1 到 #8 里有两处容易看漏的跨期机制。其一，#4 预收定金与 #6 履约确收把一笔服务的“收款”和“确收”拆成了两张独立凭证：收钱那天现金与合同负债同增，利润表毫无变化；验收那天现金不动，负债账户 Dr 冲销清零、收入账户 Cr 落印。其二，#8 同时混合了付现费用（租金）与应计费用（薪酬）：不论次月 5 日发薪是否打款，1 月份消耗的 150,000 港元资源已完整进入左端费用（Dr），未付部分留在右端应付薪酬（Cr）等待下月销账。
+
+## 基础练习与真实案例演练 {#ac-02-exercises}
+
+下面四道练习依次检验科目设账判断、分录落印、银行镜像与异常余额排查，以及 **Microsoft**（MSFT）、**Tencent**（0700.HK）与 **Kweichow Moutai**（600519.SH）三份真实年报的科目映射。前两道分别支持按三地准则（HKFRS / PRC CAS / US GAAP）与三地考区（HKICPA / ACCA、CPA、US CPA FAR）切换，按需挑选一个最关注的法域练熟即可，其余两地可随时对照。[^msft-fy26-bs]<sup>，</sup>[^tencent-fy25]<sup>，</sup>[^moutai-fy25-bs]
+
+<div class="ac-problem ac-widget" id="ac-02-fig-coa-sim" data-ac-coa-sim>
+<div class="ac-ex-head"><span class="ac-ex-tag">01 · 科目设账模拟器：15 组经营情形（3 法域对照）</span><span class="ac-ex-source">香港 HKFRS · 中国大陆 PRC CAS · 美国 US GAAP</span></div>
+<p class="ac-ex-prompt">遇到新业务时，要判断它归入现有大类、配对设反向备抵、放进过渡池、暂存权益储备，还是下沉到明细与维度。先选定一个法域（含基础情形与涉及卷二准则的进阶情形，按需作答即可），即时核对当前法域判析与另两地差异。</p>
 <div class="ac-sim-shell" data-sim-shell hidden>
 <div class="ac-sim-juris-bar" data-sim-juris hidden></div>
 <div class="ac-sim-bar">
@@ -251,7 +394,7 @@ draft: false
           "note": "依 HKFRS 9 简化模型按全生命周期预期信用损失（ECL）计提坏账备抵，财务状况表以应收账款净额列示，附注披露原值与减值准备。"
         },
         "prc": {
-          "codes": "1231 坏账准备 ＋ 信用减值损失（6xxx 损益）",
+          "codes": "1231 坏账准备 ＋ 6702 信用减值损失（6xxx 损益）",
           "role": "资产备抵 Cr ＋ 损益 Dr",
           "tone": "cr",
           "note": "依 CAS 22 列示“应收账款净额 ＝ 1122 余额 − 1231 余额”；金融债权减值入“信用减值损失”，正式核销时 Dr 1231 ／ Cr 1122。"
@@ -1511,165 +1654,17 @@ draft: false
   ]
 }
 </script>
-<figcaption>好的科目表遵循三条划分原则：原值与减值分设（备抵科目）、经营与偶发隔离（主营 vs 利得）、性质与对象分离（一级总账保持精简，客户与项目交给明细与维度）。切换顶部法域可对比三地对同一经营事件的不同科目落位与规则分歧。</figcaption>
-</figure>
-
-理解正常余额方向，还能直接读出账簿里的异常信号。如果月末科目余额表上，正常应为 Debit 余额的“应收账款”突然出现 **Credit 余额**，或者正常应为 Credit 余额的“应付账款”出现 **Debit 余额**，通常意味着发生了客户多付／预付款未转入“合同负债”、重复向供应商付款，或是过账时把两家客户串了户。遇到这类反常余额，先查明细账核对具体往来客户或供应商（客商），再判断是否需要重分类（在报表中调入对应的负债或资产项目）或更正错账，不要在汇总报表里拿正负余额直接相抵。
-
-## 会计分录与拓印翻页 T-字账本：起步八笔交易 {#ac-02-journal-and-booklet}
-
-每笔业务进入总账之前，都要先翻译成规范的**会计分录（Journal Entry）**：标明日期与凭证编号，Debit 行顶格列在上方（标注 Dr），Credit 行缩进列在下方（标注 Cr），同一笔分录内的 Dr 合计与 Cr 合计必须严格相等。只有一笔 Dr 对应一笔 Cr 的叫**简单分录**；涉及多个科目同时变动的叫**复合分录**（如现销加赊销同时结转存货成本，或一笔费用部分付现、部分挂应付），但实务中应避免把两件无关的业务硬拼成含糊的多对多分录。
-
-下面我们跟随一家简化的香港贸易兼技术顾问公司（教学设定，单位：港元），按时间顺序走完开业首月的 **8 笔连续交易**。翻动下方这册**拓印翻页 T-字账本**：每向后翻一页，当前步的新分录以深墨绿（Debit 去向）与暖赭石（Credit 来源）落印，前序步骤的历史记录自动退为淡灰墨拓印留在对应账户里；切到**科目活页**可按资产／负债／权益／损益分类书签，单独查看每张 T-字账从起步到当前步的累计拓印与期末余额。
-
-<figure class="flow-figure ac-widget" id="ac-02-fig-booklet" data-ac-booklet>
-<div class="ff-head"><p class="ff-title">拓印翻页 T-字账本：起步八笔交易与扩展恒等式守恒</p><span class="ff-sub">按交易步逐页翻动 · 淡灰墨保留历史印迹，彩色新墨标示当前落印，底栏实时校验守恒</span></div>
-<div class="ac-booklet" data-bk-shell hidden>
-<div class="ac-booklet-bar">
-<div class="ac-booklet-steps" data-bk-steps role="group" aria-label="选择交易步骤"></div>
-<div class="ac-booklet-controls">
-<button type="button" class="ac-booklet-nav-btn" data-bk-prev>← 上一步</button>
-<button type="button" class="ac-booklet-nav-btn" data-bk-next>下一步 →</button>
-<button type="button" class="ac-booklet-mode-btn" data-bk-mode="spread" aria-pressed="true">对开账页</button>
-<button type="button" class="ac-booklet-mode-btn" data-bk-mode="index" aria-pressed="false">科目活页</button>
 </div>
-</div>
-<div class="ac-booklet-event" data-bk-event></div>
-<div data-bk-stage></div>
-<div class="ac-booklet-strip" data-bk-strip></div>
-</div>
-<div data-bk-fallback>
-<p>简化起步八笔交易汇总（单位：港元）：① 股东注资 1,000,000（Dr 银行存款 / Cr 实收股本）；② 现购办公设备 180,000（Dr 办公设备 / Cr 银行存款）；③ 赊购商品 300,000（Dr 库存商品 / Cr 应付账款）；④ 预收咨询定金 160,000（Dr 银行存款 / Cr 合同负债）；⑤ 交付商品售 450,000［现收 200,000、应收 250,000］并结转成本 210,000（Dr 银行存款 200,000、应收账款 250,000、主营业务成本 210,000 / Cr 主营业务收入 450,000、库存商品 210,000）；⑥ 咨询首期履约确收 160,000（Dr 合同负债 / Cr 主营业务收入）；⑦ 偿还供应商货款 200,000（Dr 应付账款 / Cr 银行存款）；⑧ 现付月租 40,000 并计提月薪 110,000（Dr 运营及薪酬费用 150,000 / Cr 银行存款 40,000、应付薪酬 110,000）。月末汇总：左端（资产 1,460,000 ＋ 费用 360,000）＝ 1,820,000 ＝ 右端（负债 210,000 ＋ 股本 1,000,000 ＋ 收入 610,000），当月净利 250,000。</p>
-</div>
-<script type="application/json">
-{
-  "unit": "港元",
-  "accounts": [
-    {"id": "cash", "name": "1010 银行存款", "category": "资产 · Dr 增 Cr 减", "group": "资产", "normal": "dr", "eqSide": "left"},
-    {"id": "ar", "name": "1120 应收账款", "category": "资产 · Dr 增 Cr 减", "group": "资产", "normal": "dr", "eqSide": "left"},
-    {"id": "inv", "name": "1400 库存商品", "category": "资产 · Dr 增 Cr 减", "group": "资产", "normal": "dr", "eqSide": "left"},
-    {"id": "ppe", "name": "1600 办公设备", "category": "资产 · Dr 增 Cr 减", "group": "资产", "normal": "dr", "eqSide": "left"},
-    {"id": "ap", "name": "2010 应付账款", "category": "负债 · Cr 增 Dr 减", "group": "负债", "normal": "cr", "eqSide": "right"},
-    {"id": "unearned", "name": "2210 合同负债", "category": "负债 · Cr 增 Dr 减", "group": "负债", "normal": "cr", "eqSide": "right"},
-    {"id": "accrued", "name": "2220 应付薪酬", "category": "负债 · Cr 增 Dr 减", "group": "负债", "normal": "cr", "eqSide": "right"},
-    {"id": "cap", "name": "3010 实收股本", "category": "权益 · Cr 增 Dr 减", "group": "权益", "normal": "cr", "eqSide": "right"},
-    {"id": "rev", "name": "4010 主营业务收入", "category": "收入 · Cr 增 Dr 减", "group": "损益", "normal": "cr", "eqSide": "right"},
-    {"id": "cogs", "name": "5010 主营业务成本", "category": "费用 · Dr 增 Cr 减", "group": "损益", "normal": "dr", "eqSide": "left"},
-    {"id": "opex", "name": "6010 运营及薪酬费用", "category": "费用 · Dr 增 Cr 减", "group": "损益", "normal": "dr", "eqSide": "left"}
-  ],
-  "steps": [
-    {
-      "short": "#1 注资",
-      "date": "1 月 2 日 · 凭证 #1",
-      "narrative": "股东认缴并电汇 1,000,000 港元初始股本至公司账户（香港无面值股份全额计入实收股本）。",
-      "journal": "Dr 1010 银行存款 1,000,000 ／ Cr 3010 实收股本 1,000,000",
-      "boundaryNote": "左右同增 · 资金从股东权益流向银行存款",
-      "entries": [
-        {"account": "cash", "side": "dr", "amount": 1000000, "tag": "#1 注资"},
-        {"account": "cap", "side": "cr", "amount": 1000000, "tag": "#1 股本"}
-      ]
-    },
-    {
-      "short": "#2 设备",
-      "date": "1 月 5 日 · 凭证 #2",
-      "narrative": "银行转账 180,000 港元购入服务器与办公设备，预计使用 3 年。",
-      "journal": "Dr 1600 办公设备 180,000 ／ Cr 1010 银行存款 180,000",
-      "boundaryNote": "左端内部搬家 · 资产总额维持 1,000,000 不变",
-      "entries": [
-        {"account": "ppe", "side": "dr", "amount": 180000, "tag": "#2 设备"},
-        {"account": "cash", "side": "cr", "amount": 180000, "tag": "#2 购设备"}
-      ]
-    },
-    {
-      "short": "#3 赊购",
-      "date": "1 月 8 日 · 凭证 #3",
-      "narrative": "向供应商采购转售硬件商品 300,000 港元并验收入库，约定 30 天账期，当日未付款。",
-      "journal": "Dr 1400 库存商品 300,000 ／ Cr 2010 应付账款 300,000",
-      "boundaryNote": "左右同增 · 供应商信用成为库存商品来源",
-      "entries": [
-        {"account": "inv", "side": "dr", "amount": 300000, "tag": "#3 入库"},
-        {"account": "ap", "side": "cr", "amount": 300000, "tag": "#3 赊购"}
-      ]
-    },
-    {
-      "short": "#4 定金",
-      "date": "1 月 12 日 · 凭证 #4",
-      "narrative": "签署技术咨询合同，客户当日预付首期定金 160,000 港元入账，但服务尚未交付。",
-      "journal": "Dr 1010 银行存款 160,000 ／ Cr 2210 合同负债 160,000",
-      "boundaryNote": "左右同增 · 未履约收款必须挂负债，收入仍为 0",
-      "entries": [
-        {"account": "cash", "side": "dr", "amount": 160000, "tag": "#4 定金"},
-        {"account": "unearned", "side": "cr", "amount": 160000, "tag": "#4 预收"}
-      ]
-    },
-    {
-      "short": "#5 赊销",
-      "date": "1 月 18 日 · 凭证 #5（复合分录）",
-      "narrative": "交付一批商品售价 450,000 港元（现收 200,000、挂应收 250,000），同步结转该批商品成本 210,000 港元。",
-      "journal": "Dr 银行存款 200,000 ＋ 应收账款 250,000 ＋ 主营业务成本 210,000 ／ Cr 主营业务收入 450,000 ＋ 库存商品 210,000",
-      "boundaryNote": "收入与成本配比落账 · 本笔毛利 240,000",
-      "entries": [
-        {"account": "cash", "side": "dr", "amount": 200000, "tag": "#5 现收"},
-        {"account": "ar", "side": "dr", "amount": 250000, "tag": "#5 赊销"},
-        {"account": "cogs", "side": "dr", "amount": 210000, "tag": "#5 成本"},
-        {"account": "rev", "side": "cr", "amount": 450000, "tag": "#5 收入"},
-        {"account": "inv", "side": "cr", "amount": 210000, "tag": "#5 发出"}
-      ]
-    },
-    {
-      "short": "#6 确收",
-      "date": "1 月 24 日 · 凭证 #6",
-      "narrative": "完成 #4 咨询合同首阶段交付并取得客户验收单，冲销原合同负债并确认服务收入 160,000 港元。",
-      "journal": "Dr 2210 合同负债 160,000 ／ Cr 4010 主营业务收入 160,000",
-      "boundaryNote": "右端内部结转 · 现金不动，合同负债清零转入收入",
-      "entries": [
-        {"account": "unearned", "side": "dr", "amount": 160000, "tag": "#6 冲销"},
-        {"account": "rev", "side": "cr", "amount": 160000, "tag": "#6 确收"}
-      ]
-    },
-    {
-      "short": "#7 还账",
-      "date": "1 月 28 日 · 凭证 #7",
-      "narrative": "网银转账 200,000 港元支付 #3 供应商部分货款，剩余 100,000 港元下月结算。",
-      "journal": "Dr 2010 应付账款 200,000 ／ Cr 1010 银行存款 200,000",
-      "boundaryNote": "左右同减 · 资产与负债同步收缩 200,000",
-      "entries": [
-        {"account": "ap", "side": "dr", "amount": 200000, "tag": "#7 还账"},
-        {"account": "cash", "side": "cr", "amount": 200000, "tag": "#7 付款"}
-      ]
-    },
-    {
-      "short": "#8 租薪",
-      "date": "1 月 31 日 · 凭证 #8（复合分录）",
-      "narrative": "银行支付当月办公室租金 40,000 港元，并计提当月员工薪酬 110,000 港元（约定次月 5 日发放）。",
-      "journal": "Dr 6010 运营及薪酬费用 150,000 ／ Cr 1010 银行存款 40,000 ＋ 2220 应付薪酬 110,000",
-      "boundaryNote": "调整前简化净利 ＝ 收入 610,000 － 费用 360,000 ＝ 250,000（尚未计提折旧与利得税）",
-      "entries": [
-        {"account": "opex", "side": "dr", "amount": 150000, "tag": "#8 租薪"},
-        {"account": "cash", "side": "cr", "amount": 40000, "tag": "#8 付租"},
-        {"account": "accrued", "side": "cr", "amount": 110000, "tag": "#8 提薪"}
-      ]
-    }
-  ]
-}
-</script>
-<figcaption>翻到 #8 后切换到“科目活页”，能完整核对四项资产合计 1,460,000 ＝ 负债 210,000 ＋ 实收股本 1,000,000 ＋ 当月调整前简化净利（收入 610,000 － 费用 360,000，尚未计提折旧与利得税）250,000。</figcaption>
-</figure>
-
-#1 到 #8 里有两处容易看漏的跨期机制：其一，#4 预收定金与 #6 履约确收把一笔服务的“收款”和“确认收入”拆成了两张独立凭证：收钱那天现金和合同负债同增，利润表毫无变化；验收那天银行存款一分未动，负债账户 Dr 冲销清零、收入账户 Cr 落印。其二，#8 同时混合了“付现费用（租金）”和“应计费用（薪酬）”：不论下月 5 日发薪的现金流出是否发生，1 月份消耗的 150,000 港元经营资源已完整进入左端费用（Dr），未付部分留在右端“应付薪酬”（Cr）等待次月销账。
-
-## 基础练习与真实案例演练 {#ac-02-exercises}
-
-下面三道练习依次检验手写分录与落印配平、银行镜像与异常余额判断，以及从 **Microsoft**（MSFT）、**Tencent**（0700.HK）与 **Kweichow Moutai**（600519.SH）三份真实年报中辨认科目要素与反向备抵科目。[^msft-fy26-bs]<sup>，</sup>[^tencent-fy25]<sup>，</sup>[^moutai-fy25-bs]
 
 <div class="ac-problem ac-widget" id="ac-02-ex-stamp" data-ac-stamp>
-<div class="ac-ex-head"><span class="ac-ex-tag" id="ac02-stamp-heading">01 · 互动落印操练（15 题）</span><span class="ac-ex-source">起步收付 · 跨期与备抵 · 权益、减值与贷款减免</span></div>
-<p class="ac-ex-prompt">按题号依次完成 15 道分录训练。每选一个科目，下方即时显示科目释义与放入该栏后的增减方向；输入 Debit 金额时右侧默认同步镜像，可随时点击「科目说明」「填入金额」或「⇄ 互换 Dr / Cr」。</p>
+<div class="ac-ex-head"><span class="ac-ex-tag" id="ac02-stamp-heading">02 · 三法域真题 × 真实案例落印操练（6 题 × 3 考区）</span><span class="ac-ex-source">HKICPA / ACCA · 中国大陆 CPA · US CPA (FAR) · 结合 0700.HK、600519.SH、MSFT 等真例</span></div>
+<p class="ac-ex-prompt">先在顶部切换考区，再按题号完成各地区 6 道改编真题（共 18 题），覆盖无面值与权益分配、预收履约、应计与费用化、反向备抵、库存股回购与负债跨栏。每选一个科目，下方即时提示增减方向；输入 Debit 金额时右侧默认同步镜像，可随时点击「科目说明」或「⇄ 互换 Dr / Cr」。</p>
 <div class="ac-stamp-shell" data-stamp-shell hidden>
+<div class="ac-sim-juris-bar" data-stamp-juris hidden></div>
 <div class="ac-stamp-bar">
-<div class="ac-stamp-tasks" data-stamp-tasks role="group" aria-label="选择落印练习题号"></div>
+<div class="ac-stamp-tasks" data-stamp-tasks role="group" aria-label="选择三法域落印练习题号"></div>
 <div class="ac-stamp-meta">
-<span class="ac-stamp-progress" data-stamp-progress>已完成 0 / 15</span>
+<span class="ac-stamp-progress" data-stamp-progress>已完成 0 / 6</span>
 <button type="button" class="ac-stamp-glossary-btn" data-stamp-glossary-toggle aria-expanded="false">科目说明</button>
 </div>
 </div>
@@ -1686,9 +1681,9 @@ draft: false
 <div class="ac-stamp-acct-info is-empty" data-stamp-dr-info></div>
 </div>
 <div class="ac-stamp-field">
-<div class="ac-stamp-label-row"><label for="ac02-dr-amt">Debit 金额（港元）*</label><button type="button" class="ac-stamp-quick-btn" data-stamp-fill-amount>填入金额</button></div>
+<div class="ac-stamp-label-row"><label for="ac02-dr-amt">Debit 金额（<span data-stamp-unit>港元</span>）*</label><button type="button" class="ac-stamp-quick-btn" data-stamp-fill-amount>填入金额</button></div>
 <input id="ac02-dr-amt" name="dr_amount" type="text" inputmode="numeric" pattern="[0-9,]+" required autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" data-error="ac02-dr-amt-err">
-<p class="ac-stamp-error" id="ac02-dr-amt-err" hidden>错误：请输入大于 0 的数字金额（例如 90,000）。</p>
+<p class="ac-stamp-error" id="ac02-dr-amt-err" hidden>错误：请输入大于 0 的数字金额。</p>
 </div>
 </fieldset>
 <fieldset class="ac-stamp-fieldset is-cr">
@@ -1700,9 +1695,9 @@ draft: false
 <div class="ac-stamp-acct-info is-empty" data-stamp-cr-info></div>
 </div>
 <div class="ac-stamp-field">
-<div class="ac-stamp-label-row"><label for="ac02-cr-amt">Credit 金额（港元）*</label><span class="ac-stamp-mirror-hint">默认同步 Dr，可单独改写</span></div>
+<div class="ac-stamp-label-row"><label for="ac02-cr-amt">Credit 金额（<span data-stamp-unit>港元</span>）*</label><span class="ac-stamp-mirror-hint">默认同步 Dr，可单独改写</span></div>
 <input id="ac02-cr-amt" name="cr_amount" type="text" inputmode="numeric" pattern="[0-9,]+" required autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" data-error="ac02-cr-amt-err">
-<p class="ac-stamp-error" id="ac02-cr-amt-err" hidden>错误：请输入大于 0 的数字金额（例如 90,000）。</p>
+<p class="ac-stamp-error" id="ac02-cr-amt-err" hidden>错误：请输入大于 0 的数字金额。</p>
 </div>
 </fieldset>
 </div>
@@ -1718,272 +1713,379 @@ draft: false
 </div>
 <script type="application/json">
 {
-  "unit": "港元",
-  "accounts": [
-    {"id": "cash", "label": "1010 银行存款", "group": "资产与备抵", "shortKind": "银行存款", "normal": "dr", "desc": "公司对公银行账户可用资金，属流动资产。"},
-    {"id": "ar", "label": "1120 应收账款", "group": "资产与备抵", "shortKind": "应收账款", "normal": "dr", "desc": "已交付商品或服务、尚未收回的客户赊销款项。"},
-    {"id": "bad_allow", "label": "1129 坏账准备（备抵）", "group": "资产与备抵", "shortKind": "坏账准备", "normal": "cr", "desc": "资产负债表反向备抵科目：反映预计无法收回的应收账款减值准备，抵减应收账款净额。"},
-    {"id": "prepaid", "label": "1150 预付费用", "group": "资产与备抵", "shortKind": "预付费用资产", "normal": "dr", "desc": "提前支付、将在未来多期分摊消耗的房租或保费；未消耗前属流动资产。"},
-    {"id": "inv", "label": "1400 库存商品", "group": "资产与备抵", "shortKind": "库存商品", "normal": "dr", "desc": "购入待售的商品存货，未对外交付前属资产，交付时结转至主营业务成本。"},
-    {"id": "ppe", "label": "1600 办公设备", "group": "资产与备抵", "shortKind": "办公设备原值", "normal": "dr", "desc": "服务器与办公设备的历史购入原值；计提折旧时不直接冲减本科目。"},
-    {"id": "acc_dep", "label": "1609 累计折旧（备抵）", "group": "资产与备抵", "shortKind": "累计折旧", "normal": "cr", "desc": "资产负债表反向备抵科目：历年累计分摊的设备损耗，与资产方向相反以保留原值。"},
-    {"id": "ap", "label": "2010 应付账款", "group": "负债", "shortKind": "应付账款", "normal": "cr", "desc": "已验收入库或接受服务、尚未支付给供应商的欠款。"},
-    {"id": "unearned", "label": "2210 合同负债", "group": "负债", "shortKind": "合同负债", "normal": "cr", "desc": "已收到客户预付款但尚未交付商品或服务的履约义务，履约前不得确认为收入。"},
-    {"id": "accrued_pay", "label": "2220 应付薪酬", "group": "负债", "shortKind": "应付薪酬负债", "normal": "cr", "desc": "员工当月已提供劳动、将在次月发放的应付工资负债。"},
-    {"id": "loan", "label": "2500 银行贷款", "group": "负债", "shortKind": "银行贷款负债", "normal": "cr", "desc": "向银行筹借的债务本金；取得贷款时增加，还本或获银行减免时减少。"},
-    {"id": "cap", "label": "3010 实收股本", "group": "权益与分配", "shortKind": "实收股本", "normal": "cr", "desc": "股东投入企业的法定股本（香港无面值制下发行价全额计入本科目）。"},
-    {"id": "treasury", "label": "3120 库存股（备抵）", "group": "权益与分配", "shortKind": "库存股（权益减项）", "normal": "dr", "desc": "公司出资回购自身股票形成的权益反向备抵科目，与所有者权益方向相反。"},
-    {"id": "div", "label": "3150 股息分配（权益减项）", "group": "权益与分配", "shortKind": "股息分配（权益减项）", "normal": "dr", "desc": "从已变现留存收益中派发给股东的回报，属所有者权益减少，不计入利润表费用。"},
-    {"id": "rev", "label": "4010 主营业务收入", "group": "收入与利得", "shortKind": "主营业务收入", "normal": "cr", "desc": "日常销售商品或提供服务在完成交付、转移控制权时确认的经营收入。"},
-    {"id": "debt_gain", "label": "4900 债务重组利得（非经营利得）", "group": "收入与利得", "shortKind": "债务重组利得", "normal": "cr", "desc": "非日常销售带来的净资产增益（如债权人豁免贷款本金），与收入同在等式右端。"},
-    {"id": "cogs", "label": "5010 主营业务成本", "group": "成本与费用", "shortKind": "主营业务成本", "normal": "dr", "desc": "已对外交付商品对应的存货采购成本，与确认销售收入同步配比结转。"},
-    {"id": "opex", "label": "6010 运营及薪酬费用", "group": "成本与费用", "shortKind": "运营及薪酬费用", "normal": "dr", "desc": "当期实际消耗的租金、保险、员工薪酬等日常经营期间费用。"},
-    {"id": "dep_exp", "label": "6050 折旧费用", "group": "成本与费用", "shortKind": "当期折旧费用", "normal": "dr", "desc": "利润表期间费用：只记录当月或当年分摊的设备损耗，与累计折旧配对使用。"},
-    {"id": "impair_exp", "label": "6080 信用减值损失", "group": "成本与费用", "shortKind": "信用减值损失", "normal": "dr", "desc": "利润表损失科目：按预期信用损失模型计提的当期应收账款坏账费用。"}
-  ],
-  "tasks": [
+  "jurisLabel": "选择考试法域",
+  "defaultJurisdiction": "hk",
+  "jurisdictions": [
     {
-      "num": "01",
-      "group": "第一组 · 起步收付",
-      "short": "股东注资",
-      "prompt": "股东向公司对公银行账户汇入<strong class=\"ac-hl-key\">初始出资</strong> <strong class=\"ac-hl-amt\">800,000 港元</strong>，公司依香港无面值股制发行普通股。",
-      "amount": 800000,
-      "dr": "cash",
-      "cr": "cap",
-      "traps": {
-        "cash|rev": "股东投入的资本属于所有者权益，不是日常经营赚取的收入，Credit 栏应选“3010 实收股本”。",
-        "cash|loan": "股东认购股份投入的是永久性权益资本，不是需要偿还的银行贷款，应 Cr“3010 实收股本”。"
-      },
-      "note": "左右同增：资金从股东投入（Cr 实收股本）落入公司对公账户（Dr 银行存款）。"
+      "id": "hk",
+      "label": "香港 · HKICPA / ACCA",
+      "short": "香港",
+      "badge": "香港考区 · HKICPA / ACCA · HKFRS",
+      "unit": "港元",
+      "accounts": [
+        {"id": "cash", "label": "1010 银行存款", "group": "资产与备抵", "shortKind": "银行存款", "normal": "dr", "desc": "公司对公银行账户可用资金，属流动资产。"},
+        {"id": "ar", "label": "1120 应收账款", "group": "资产与备抵", "shortKind": "应收账款", "normal": "dr", "desc": "已交付商品或服务、尚未收回的客户赊销款项。"},
+        {"id": "bad_allow", "label": "1129 坏账准备（备抵）", "group": "资产与备抵", "shortKind": "坏账准备", "normal": "cr", "desc": "资产反向备抵科目：反映 HKFRS 9 预期信用损失，抵减应收账款净额而不抹除原值。"},
+        {"id": "ppe", "label": "1600 办公及服务器设备", "group": "资产与备抵", "shortKind": "办公设备原值", "normal": "dr", "desc": "长期使用的服务器与办公设备历史原值。"},
+        {"id": "unearned", "label": "2210 递延收入（合同负债）", "group": "负债", "shortKind": "递延收入负债", "normal": "cr", "desc": "已收到客户订阅或预付款但尚未履约的流动负债（参照 0700.HK 报表科目）。"},
+        {"id": "accrued_pay", "label": "2220 应付薪酬", "group": "负债", "shortKind": "应付薪酬负债", "normal": "cr", "desc": "员工当月已提供劳动、将于次月发放的应付工资负债。"},
+        {"id": "loan", "label": "2500 银行贷款", "group": "负债", "shortKind": "银行贷款负债", "normal": "cr", "desc": "向银行筹借的债务本金；借款增加记 Cr，还本或获银行豁免减少翻入 Dr。"},
+        {"id": "cap", "label": "3010 实收股本（Share Capital）", "group": "权益与备抵", "shortKind": "实收股本", "normal": "cr", "desc": "香港 Cap. 622 无面值股制下，发行普通股收到的全部出资额均归入本科目。"},
+        {"id": "share_prem", "label": "3020 股本溢价（Share Premium）", "group": "权益与备抵", "shortKind": "股本溢价", "normal": "cr", "desc": "保留股份面值制法域的超面值融资溢价科目（请核对香港 Cap. 622 是否适用）。"},
+        {"id": "treasury", "label": "3120 库存股（权益备抵）", "group": "权益与备抵", "shortKind": "库存股（权益减项）", "normal": "dr", "desc": "公司回购自身股份形成的权益反向备抵科目，本位在 Dr，抵减股东权益。"},
+        {"id": "div", "label": "3150 股息分配（权益减项）", "group": "权益与备抵", "shortKind": "股息分配", "normal": "dr", "desc": "从可分配留存收益派发给股东的股息，属权益减少而非期间费用。"},
+        {"id": "rev", "label": "4010 主营业务收入", "group": "收入与利得", "shortKind": "主营业务收入", "normal": "cr", "desc": "日常销售或履约完成时确认的经营收入。"},
+        {"id": "debt_gain", "label": "4900 债务重组利得（非经营利得）", "group": "收入与利得", "shortKind": "债务重组利得", "normal": "cr", "desc": "非关联债权人豁免贷款本金带来的非经营性净资产增益。"},
+        {"id": "opex", "label": "6010 运营及薪酬费用", "group": "费用与损失", "shortKind": "运营及薪酬费用", "normal": "dr", "desc": "当期实际消耗的员工薪酬与日常运营期间费用。"},
+        {"id": "impair_exp", "label": "6080 信用减值损失", "group": "费用与损失", "shortKind": "信用减值损失", "normal": "dr", "desc": "按 HKFRS 9 预期信用损失模型计提的当期坏账减值损失。"}
+      ],
+      "tasks": [
+        {
+          "num": "01",
+          "group": "HKICPA / ACCA · Cap. 622 无面值股制",
+          "short": "无面值增发",
+          "prompt": "参照香港本地注册上市公司（如 <strong class=\"ac-hl-key\">Sun Hung Kai Properties（0016.HK）</strong>）适用的《公司条例》（Cap. 622）无面值股份制：某香港有限公司按每股 12 港元增发 100,000 股普通股，全额收到股东银行汇款 <strong class=\"ac-hl-amt\">1,200,000 港元</strong>。请落印分录。",
+          "amount": 1200000,
+          "dr": "cash",
+          "cr": "cap",
+          "traps": {
+            "cash|share_prem": "香港 2014 年施行的新《公司条例》（Cap. 622）已全面废除股份面值与“股本溢价”科目，发行价款 1,200,000 港元须全额记入 3010 实收股本。",
+            "cash|rev": "股东增资属于所有者权益投入而非日常经营收入，Credit 栏应选 3010 实收股本。"
+          },
+          "note": "左右同增：香港无面值制不拆面值与溢价，收到的发行价全额落印 Cr 3010 实收股本，同时 Dr 1010 银行存款。"
+        },
+        {
+          "num": "02",
+          "group": "HKICPA / ACCA · 参照 0700.HK 递延收入",
+          "short": "递延确收",
+          "prompt": "参照 <strong class=\"ac-hl-key\">Tencent（0700.HK）</strong> FY25 年报披露 1,103.09 亿元流动递延收入的核算机理：港企此前预收客户全年云服务与虚拟道具款 120,000 港元并挂入递延收入，本季完成首期履约，需将其中 <strong class=\"ac-hl-amt\">30,000 港元</strong>结转为收入（<strong class=\"ac-hl-key\">无现金流</strong>）。",
+          "amount": 30000,
+          "dr": "unearned",
+          "cr": "rev",
+          "traps": {
+            "cash|rev": "预收款早前已入账，本季履约确收没有新现金流入；Debit 栏须冲减负债 2210 递延收入（合同负债）。"
+          },
+          "note": "右端内部搬家：递延收入收款时记 Cr，履约交付时翻入 Dr 冲减，同步确认 Cr 4010 主营业务收入。"
+        },
+        {
+          "num": "03",
+          "group": "HKICPA / ACCA · 权责发生制预提",
+          "short": "预提薪酬",
+          "prompt": "月末香港研发团队已完成全月交付，核算当月工资 <strong class=\"ac-hl-amt\">110,000 港元</strong>，按雇佣合约于<strong class=\"ac-hl-key\">次月 5 日</strong>经银行自动转账发放。月末应如何落印？",
+          "amount": 110000,
+          "dr": "opex",
+          "cr": "accrued_pay",
+          "traps": {
+            "opex|cash": "工资到次月 5 日才打款，月末银行存款尚未流出；Credit 栏应挂流动负债 2220 应付薪酬。"
+          },
+          "note": "左右同增：本月已消耗的人力计入 Dr 运营及薪酬费用，未付工资挂入 Cr 应付薪酬待次月发薪时冲销。"
+        },
+        {
+          "num": "04",
+          "group": "HKICPA / ACCA · HKFRS 9 预期信用损失",
+          "short": "坏账备抵",
+          "prompt": "期末评估某逾期客户存在信用恶化迹象，港企按 <strong class=\"ac-hl-key\">HKFRS 9</strong> 预期信用损失模型计提坏账准备 <strong class=\"ac-hl-amt\">25,000 港元</strong>（<strong class=\"ac-hl-key\">尚未正式核销</strong>）。请在不抹除应收原值的前提下落印。",
+          "amount": 25000,
+          "dr": "impair_exp",
+          "cr": "bad_allow",
+          "traps": {
+            "impair_exp|ar": "正式核销前不得直接 Cr 冲减 1120 应收账款原值，必须通过反向备抵科目 1129 坏账准备抵减净额。",
+            "opex|bad_allow": "预期信用减值在 HKFRS 9 下应单独计入 6080 信用减值损失，与日常运营费用区分。"
+          },
+          "note": "信用减值损失记 Dr，资产反向备抵科目 1129 坏账准备增加记 Cr，报表按净值列示而保留原值。"
+        },
+        {
+          "num": "05",
+          "group": "HKICPA / ACCA · 参照 0700.HK 与 2025 Cap. 622",
+          "short": "库存股回购",
+          "prompt": "2025 年 4 月香港 Cap. 622 修订生效后，香港本地上市公司可合法持有库存股（非上市港企回购仍须即刻注销）；参照 <strong class=\"ac-hl-key\">0700.HK</strong> FY25 合并报表权益栏括号列示库存股 (34.50) 亿元的做法，某香港本地上市公司动用银行存款 <strong class=\"ac-hl-amt\">300,000 港元</strong>回购本公司股票作库存股。请落印。",
+          "amount": 300000,
+          "dr": "treasury",
+          "cr": "cash",
+          "traps": {
+            "ppe|cash": "回购自家股份属于所有者权益减项而非企业资产，Debit 栏应选权益备抵 3120 库存股。",
+            "div|cash": "股份回购虽属股东回报，但账面记入权益反向备抵 3120 库存股，与现金股息分账核算。",
+            "cap|cash": "暂作库存股持有而非即时注销时，不直接冲减 3010 实收股本，应 Dr 3120 库存股（权益备抵）。"
+          },
+          "note": "左右同减：库存股属权益反向备抵（本位 Dr 增），回购增加权益减项记 Dr，现金流出记 Cr。"
+        },
+        {
+          "num": "06",
+          "group": "HKICPA / ACCA · 同科目跨栏（贷款豁免）",
+          "short": "贷款豁免",
+          "prompt": "非关联贷款银行签署书面重组协议，无条件<strong class=\"ac-hl-key\">豁免</strong>港企前期银行贷款本金 <strong class=\"ac-hl-amt\">100,000 港元</strong>（<strong class=\"ac-hl-key\">无需支付现金</strong>）。同一负债科目在减少时如何落印？",
+          "amount": 100000,
+          "dr": "loan",
+          "cr": "debt_gain",
+          "traps": {
+            "loan|cash": "银行直接豁免债务未发生现金付款，银行存款分文未动；Credit 栏应选 4900 债务重组利得。",
+            "loan|rev": "债务豁免不属于日常向客户销售赚取的收入，应记 4900 债务重组利得（非经营利得）。"
+          },
+          "note": "右端内部搬家：银行贷款负债减少翻入 Debit 栏，非关联债权人豁免带来的净资产增益记入 Credit 栏债务重组利得。"
+        }
+      ]
     },
     {
-      "num": "02",
-      "group": "第一组 · 起步收付",
-      "short": "赊购商品",
-      "prompt": "向供应商采购一批待转售硬件商品 <strong class=\"ac-hl-amt\">240,000 港元</strong>并验收入库，约定 <strong class=\"ac-hl-key\">30 天后付款</strong>。",
-      "amount": 240000,
-      "dr": "inv",
-      "cr": "ap",
-      "traps": {
-        "cogs|ap": "商品刚刚入库、尚未对外售出，此时是流动资产“1400 库存商品”，待交付客户时才结转主营业务成本。",
-        "inv|cash": "合同约定 30 天后付款，当日银行存款未流出，Credit 栏应选负债科目“2010 应付账款”。"
-      },
-      "note": "左右同增：待售商品增加左端资产（Dr 库存商品），未付货款增加右端负债（Cr 应付账款）。"
+      "id": "prc",
+      "label": "中国大陆 · 注册会计师 CPA",
+      "short": "大陆",
+      "badge": "中国大陆考区 · CPA · PRC CAS",
+      "unit": "元",
+      "accounts": [
+        {"id": "cash", "label": "1002 银行存款", "group": "资产与备抵", "shortKind": "银行存款", "normal": "dr", "desc": "企业对公银行基本结算户可用资金。"},
+        {"id": "ar", "label": "1122 应收账款", "group": "资产与备抵", "shortKind": "应收账款", "normal": "dr", "desc": "已交付商品或服务尚未收回的客户赊销款。"},
+        {"id": "bad_allow", "label": "1231 坏账准备（备抵）", "group": "资产与备抵", "shortKind": "坏账准备", "normal": "cr", "desc": "资产反向备抵科目：按 CAS 22 计提的应收账款预期信用损失准备。"},
+        {"id": "contract_liab", "label": "2205 合同负债", "group": "负债", "shortKind": "合同负债", "normal": "cr", "desc": "CAS 14 规定：已收客户货款或定金、尚未转移商品控制权的履约义务（不含税）。"},
+        {"id": "other_ap", "label": "2241 其他应付款（应付母公司）", "group": "负债", "shortKind": "应付母公司拆借款", "normal": "cr", "desc": "企业向控股股东拆借资金形成的关联方应付款负债。"},
+        {"id": "prov", "label": "2801 预计负债", "group": "负债", "shortKind": "预计负债", "normal": "cr", "desc": "因产品质量保证等现时义务计提的预计流动／非流动负债。"},
+        {"id": "cap", "label": "4001 实收资本", "group": "权益与备抵", "shortKind": "实收资本", "normal": "cr", "desc": "股东按注册资本面额实缴投入企业的法定资本。"},
+        {"id": "cap_res", "label": "4002 资本公积", "group": "权益与备抵", "shortKind": "资本公积", "normal": "cr", "desc": "资本溢价以及控股股东以股东身份豁免债务等权益性交易利得归属科目。"},
+        {"id": "treasury", "label": "4201 库存股（权益备抵）", "group": "权益与备抵", "shortKind": "库存股（权益减项）", "normal": "dr", "desc": "依 2023《公司法》§162 回购本公司股份但尚未注销或转让前的权益备抵科目。"},
+        {"id": "rev", "label": "6001 主营业务收入", "group": "损益", "shortKind": "主营业务收入", "normal": "cr", "desc": "日常销售商品或提供服务转移控制权时确认的经营收入。"},
+        {"id": "inv_gain", "label": "6111 投资收益", "group": "损益", "shortKind": "投资收益", "normal": "cr", "desc": "金融工具处置或非关联金融负债重组损益归属科目（不适用于股东权益性豁免）。"},
+        {"id": "cogs", "label": "6401 主营业务成本", "group": "损益", "shortKind": "主营业务成本", "normal": "dr", "desc": "已售商品成本；依 2024《解释第 18 号》，保证类质保费用亦计入本科目。"},
+        {"id": "sell_exp", "label": "6601 销售费用", "group": "损益", "shortKind": "销售费用", "normal": "dr", "desc": "广告推广与销售渠道费用（2024《解释第 18 号》已将保证类质保移出本科目）。"},
+        {"id": "impair_exp", "label": "6702 信用减值损失", "group": "损益", "shortKind": "信用减值损失", "normal": "dr", "desc": "依 CAS 22 计提应收款项预期信用损失计入的利润表损失科目。"}
+      ],
+      "tasks": [
+        {
+          "num": "01",
+          "group": "中国大陆 CPA · 注册资本认缴实缴",
+          "short": "平价注资",
+          "prompt": "中国大陆有限责任公司获战略股东以现金平价认缴新增注册资本 <strong class=\"ac-hl-amt\">1,000,000 元</strong>（无资本溢价），资金已汇入公司基本结算户。请按 PRC CAS 落印。",
+          "amount": 1000000,
+          "dr": "cash",
+          "cr": "cap",
+          "traps": {
+            "cash|cap_res": "平价认缴注册资本面额部分全额记 4001 实收资本，只有超出注册资本份额的溢价才进 4002 资本公积。",
+            "cash|rev": "股东出资属于所有者权益增加，不是日常经营赚取的 6001 主营业务收入。"
+          },
+          "note": "左右同增：股东现金出资落入 1002 银行存款（Dr），平价认缴额对应计入 4001 实收资本（Cr）。"
+        },
+        {
+          "num": "02",
+          "group": "中国大陆 CPA · 参照 600519.SH 合同负债",
+          "short": "预收合同负债",
+          "prompt": "参照 <strong class=\"ac-hl-key\">Kweichow Moutai（600519.SH）</strong> FY25 年报披露 80.07 亿元合同负债的先款后货模式：某消费品公司收到经销商预付货款 <strong class=\"ac-hl-amt\">200,000 元</strong>（教学简化不含增值税，商品<strong class=\"ac-hl-key\">下月发货</strong>）。收款日如何落印？",
+          "amount": 200000,
+          "dr": "cash",
+          "cr": "contract_liab",
+          "traps": {
+            "cash|rev": "商品下月才发货、控制权尚未转移，不得提前确认为 6001 主营业务收入，应先挂流动负债 2205 合同负债。",
+            "cash|ar": "收到客户预付订货款属于对客户的履约义务，应 Cr 2205 合同负债，切勿直接冲减应收账款导致反向余额。"
+          },
+          "note": "左右同增：先款后货收钱那天银行存款增加（Dr）、2205 合同负债增加（Cr），利润表分文未动。"
+        },
+        {
+          "num": "03",
+          "group": "中国大陆 CPA · 财会〔2024〕24 号《解释第 18 号》",
+          "short": "质保新规计提",
+          "prompt": "依现行有效的财政部<strong class=\"ac-hl-key\">《企业会计准则解释第 18 号》（财会〔2024〕24 号）</strong>，制造业企业按历史返修率对本月已售设备计提<strong class=\"ac-hl-key\">随产品附赠、非单独售卖的保证类产品质量保证费用</strong> <strong class=\"ac-hl-amt\">45,000 元</strong>（尚未实际发生维修支出）。请按现行准则核对损益归属。",
+          "amount": 45000,
+          "dr": "cogs",
+          "cr": "prov",
+          "traps": {
+            "sell_exp|prov": "准则已调整：财会〔2024〕24 号《解释第 18 号》已取消将保证类质保计入“6601 销售费用”的旧做法，现行准则统一计入 6401 主营业务成本。",
+            "cogs|cash": "质保系按概率期末计提，尚未实际支付维修款，Credit 栏应挂 2801 预计负债。"
+          },
+          "note": "《解释第 18 号》将保证类质保统一归入 6401 主营业务成本（Dr）并同步确认 2801 预计负债（Cr），使毛利率口径与 IFRS 对齐。"
+        },
+        {
+          "num": "04",
+          "group": "中国大陆 CPA · CAS 22 预期信用损失",
+          "short": "信用减值",
+          "prompt": "大陆企业期末对应收账款组合按整个存续期预期信用损失（<strong class=\"ac-hl-key\">CAS 22</strong>）补提坏账准备 <strong class=\"ac-hl-amt\">35,000 元</strong>（尚未达到核销条件）。请按现行 PRC CAS 一级科目落印。",
+          "amount": 35000,
+          "dr": "impair_exp",
+          "cr": "bad_allow",
+          "traps": {
+            "impair_exp|ar": "在尚未满足核销条件前，不得直接冲减 1122 应收账款原值，应 Cr 反向备抵 1231 坏账准备。"
+          },
+          "note": "CAS 22 下金融资产减值单走 6702 信用减值损失（Dr），通过 1231 坏账准备（Cr）保留应收账款历史原值。"
+        },
+        {
+          "num": "05",
+          "group": "中国大陆 CPA · 2023《公司法》§162 回购",
+          "short": "回购库存股",
+          "prompt": "A 股上市公司依修订后《公司法》第 162 条，动用银行存款 <strong class=\"ac-hl-amt\">500,000 元</strong>在二级市场回购本公司股份，拟后续用于员工持股计划（<strong class=\"ac-hl-key\">当日尚未注销</strong>）。请落印回购日分录。",
+          "amount": 500000,
+          "dr": "treasury",
+          "cr": "cash",
+          "traps": {
+            "cap|cash": "回购当日股份尚未正式注销，不得直接冲减 4001 实收资本，必须先 Dr 权益反向备抵科目 4201 库存股。"
+          },
+          "note": "左右同减：4201 库存股属所有者权益备抵科目（本位在 Dr），回购使权益减项增加记 Dr、银行存款减少记 Cr。"
+        },
+        {
+          "num": "06",
+          "group": "中国大陆 CPA · CAS 12 股东豁免（权益性交易）",
+          "short": "股东豁免债",
+          "prompt": "控股母公司以股东身份与大陆子公司签署正式协议，无条件<strong class=\"ac-hl-key\">豁免</strong>子公司前期拆借款本金 <strong class=\"ac-hl-amt\">100,000 元</strong>（明确构成股东对子公司的变相资本投入，即<strong class=\"ac-hl-key\">权益性交易</strong>，无现金流出）。负债减少翻入 Dr，Credit 栏不得计入损益，应选哪个科目？",
+          "amount": 100000,
+          "dr": "other_ap",
+          "cr": "cap_res",
+          "traps": {
+            "other_ap|inv_gain": "非关联金融负债重组利得可走 6111 投资收益，但控股股东基于股东身份的债务豁免属权益性交易，CAS 12 规定不得计入当期损益，须 Cr 4002 资本公积。",
+            "other_ap|rev": "控股股东豁免债务不是向客户销售赚取的收入，不得以此粉饰利润表，必须计入 4002 资本公积。"
+          },
+          "note": "右端内部搬家：应付母公司负债减少翻入 Debit 栏，因属股东权益性投入，Credit 栏直接增加 4002 资本公积而不影响净利润。"
+        }
+      ]
     },
     {
-      "num": "03",
-      "group": "第一组 · 起步收付",
-      "short": "预收服务费",
-      "prompt": "客户电汇<strong class=\"ac-hl-key\">预付</strong>下一季度技术维护费 <strong class=\"ac-hl-amt\">90,000 港元</strong>至公司账户，维护服务<strong class=\"ac-hl-key\">自下月 1 日起提供</strong>。",
-      "amount": 90000,
-      "dr": "cash",
-      "cr": "unearned",
-      "traps": {
-        "cash|rev": "服务尚未开始提供，不能 Cr“4010 主营业务收入”；预收款代表未来履约义务，应 Cr“2210 合同负债”。",
-        "cash|ar": "应收账款记录“先交付、后收款”的赊销回款；未提供服务先收定金应 Cr“2210 合同负债”。"
-      },
-      "note": "左右同增：现金落入左端资产（Dr），未履约义务挂入右端合同负债（Cr）。"
-    },
-    {
-      "num": "04",
-      "group": "第一组 · 起步收付",
-      "short": "赊销确收",
-      "prompt": "向企业客户<strong class=\"ac-hl-key\">完成软件交付并取得验收单</strong>，合同价 <strong class=\"ac-hl-amt\">180,000 港元</strong>，客户约定 45 天内付款（<strong class=\"ac-hl-key\">当日未收现</strong>）。",
-      "amount": 180000,
-      "dr": "ar",
-      "cr": "rev",
-      "traps": {
-        "cash|rev": "客户尚未付款，银行存款未增加，Debit 栏应记录收款权利“1120 应收账款”。",
-        "ar|unearned": "控制权已凭验收单转移，履约已完成，Credit 栏应直接确认“4010 主营业务收入”。"
-      },
-      "note": "左右同增：权责发生制下凭交付验收确认收入（Cr），未收款项挂入资产端应收账款（Dr）。"
-    },
-    {
-      "num": "05",
-      "group": "第一组 · 起步收付",
-      "short": "偿还货款",
-      "prompt": "公司通过网银向供应商汇款 <strong class=\"ac-hl-amt\">120,000 港元</strong>，<strong class=\"ac-hl-key\">结清上月赊购硬件的应付货款</strong>。",
-      "amount": 120000,
-      "dr": "ap",
-      "cr": "cash",
-      "traps": {
-        "ap|ar": "付款放出的是公司自有银行存款，Credit 栏应选“1010 银行存款”。",
-        "loan|cash": "结清的是欠供应商的货款，应 Dr“2010 应付账款”而非银行贷款。"
-      },
-      "note": "左右同减：偿债消除右端负债（Dr 应付账款），同时左端银行存款减少（Cr 银行存款）。"
-    },
-    {
-      "num": "06",
-      "group": "第二组 · 跨期与备抵",
-      "short": "预付全年保费",
-      "prompt": "1 月 1 日银行一次性转账 <strong class=\"ac-hl-amt\">36,000 港元</strong>，购买覆盖<strong class=\"ac-hl-key\">未来 12 个月</strong>的商业财产保险。",
-      "amount": 36000,
-      "dr": "prepaid",
-      "cr": "cash",
-      "traps": {
-        "opex|cash": "付款当日尚未消耗未来 12 个月的保障服务，不能一次性全额记入当月费用，应先 Dr 流动资产“1150 预付费用”。"
-      },
-      "note": "左端内部搬家：现金转为未来 12 个月享有的保险权益（Dr 预付费用 / Cr 银行存款），资产总额不变。"
-    },
-    {
-      "num": "07",
-      "group": "第二组 · 跨期与备抵",
-      "short": "保费月度摊销",
-      "prompt": "1 月末，将上述全年保费中属于<strong class=\"ac-hl-key\">本月已消耗的 1/12</strong>（<strong class=\"ac-hl-amt\">3,000 港元</strong>）转入当期费用（<strong class=\"ac-hl-key\">无现金流</strong>）。",
-      "amount": 3000,
-      "dr": "opex",
-      "cr": "prepaid",
-      "traps": {
-        "opex|cash": "保费早在 1 月 1 日已付清，月末摊销没有新的现金流出，Credit 栏应冲减“1150 预付费用”。"
-      },
-      "note": "左端内部搬家：预付费用这一资产随时间消耗减少（Cr 预付费用），同步转为本月运营费用（Dr）。"
-    },
-    {
-      "num": "08",
-      "group": "第二组 · 跨期与备抵",
-      "short": "预收履约确收",
-      "prompt": "次月完成题 03 维护合同<strong class=\"ac-hl-key\">首月履约并获确认</strong>，将原预收定金中的 <strong class=\"ac-hl-amt\">30,000 港元</strong>结转为当月收入（<strong class=\"ac-hl-key\">无现金流</strong>）。",
-      "amount": 30000,
-      "dr": "unearned",
-      "cr": "rev",
-      "traps": {
-        "cash|rev": "定金上月已到账，本月履约不再重复收款；Debit 栏应冲减负债“2210 合同负债”。"
-      },
-      "note": "右端内部搬家：合同负债在收款时记 Cr，在履约交付时翻到 Dr 减少，同时确认 Cr 主营业务收入。"
-    },
-    {
-      "num": "09",
-      "group": "第二组 · 跨期与备抵",
-      "short": "结转销货成本",
-      "prompt": "一批库存商品已完成对外交付，需将这批已售商品对应的<strong class=\"ac-hl-key\">存货采购成本</strong> <strong class=\"ac-hl-amt\">140,000 港元</strong>从仓库转入成本（<strong class=\"ac-hl-key\">无现金流</strong>）。",
-      "amount": 140000,
-      "dr": "cogs",
-      "cr": "inv",
-      "traps": {
-        "cogs|cash": "商品早已采购入库，发货结转成本不发生现金流出，Credit 栏应减少“1400 库存商品”。",
-        "opex|inv": "直接随商品交付消耗的进货成本应记入“5010 主营业务成本”以准确核算毛利。"
-      },
-      "note": "左端内部搬家：资产“库存商品”离库减少（Cr），同额转为利润表“主营业务成本”（Dr）。"
-    },
-    {
-      "num": "10",
-      "group": "第二组 · 跨期与备抵",
-      "short": "计提设备折旧",
-      "prompt": "月末对服务器与办公设备计提当月折旧 <strong class=\"ac-hl-amt\">15,000 港元</strong>，要求<strong class=\"ac-hl-key\">保留设备历史原值</strong>（<strong class=\"ac-hl-key\">无现金流</strong>）。",
-      "amount": 15000,
-      "dr": "dep_exp",
-      "cr": "acc_dep",
-      "traps": {
-        "dep_exp|ppe": "不能直接 Cr“1600 办公设备”抹去历史原值，必须 Cr 资产备抵科目“1609 累计折旧（备抵）”。",
-        "dep_exp|cash": "折旧是非现金分摊，银行账户未付款，Credit 栏应选“1609 累计折旧（备抵）”。"
-      },
-      "note": "当期费用增加记 Dr（折旧费用），反向备抵科目“累计折旧”增加记 Cr，净值扣减而原值不变。"
-    },
-    {
-      "num": "11",
-      "group": "第三组 · 应计、权益与跨栏",
-      "short": "计提未发薪酬",
-      "prompt": "1 月末员工已完成全月工作，核算当月工资 <strong class=\"ac-hl-amt\">110,000 港元</strong>，按约定将于<strong class=\"ac-hl-key\">次月 5 日发放</strong>。",
-      "amount": 110000,
-      "dr": "opex",
-      "cr": "accrued_pay",
-      "traps": {
-        "opex|cash": "工资要到次月 5 日才打款，1 月末银行存款未流出，Credit 栏应挂负债“2220 应付薪酬”。",
-        "opex|ap": "应付账款核算供应商采购欠款；欠员工工资应单列“2220 应付薪酬”。"
-      },
-      "note": "左右同增：1 月已消耗的人力计入当月费用（Dr），未支付款项挂入右端负债“应付薪酬”（Cr）。"
-    },
-    {
-      "num": "12",
-      "group": "第三组 · 应计、权益与跨栏",
-      "short": "计提坏账准备",
-      "prompt": "期末评估某逾期客户存在违约风险，按预期信用损失<strong class=\"ac-hl-key\">计提坏账准备</strong> <strong class=\"ac-hl-amt\">25,000 港元</strong>（<strong class=\"ac-hl-key\">尚未正式核销</strong>）。",
-      "amount": 25000,
-      "dr": "impair_exp",
-      "cr": "bad_allow",
-      "traps": {
-        "impair_exp|ar": "在确认完全无法收回并走核销流程前，不直接冲减“1120 应收账款”原值，应 Cr 反向备抵科目“1129 坏账准备（备抵）”。",
-        "opex|bad_allow": "预期信用减值在准则下单独记入“6080 信用减值损失”，与日常租金薪酬费用区分。"
-      },
-      "note": "信用减值损失记 Dr，反向备抵科目“坏账准备”记 Cr；应收账款原值保留，报表按净额列示。"
-    },
-    {
-      "num": "13",
-      "group": "第三组 · 应计、权益与跨栏",
-      "short": "派发现金股息",
-      "prompt": "股东大会决议以已变现留存收益<strong class=\"ac-hl-key\">派发现金股息</strong> <strong class=\"ac-hl-amt\">50,000 港元</strong>，当日通过银行转账支付给股东。",
-      "amount": 50000,
-      "dr": "div",
-      "cr": "cash",
-      "traps": {
-        "opex|cash": "现金股息属于利润分配而非经营费用，不影响利润表净利润，Debit 栏应选“3150 股息分配（权益减项）”。",
-        "cap|cash": "常规分红从历年留存收益中分配，不冲减法定注册股本，应 Dr“3150 股息分配（权益减项）”。"
-      },
-      "note": "资产与留存权益同减（在扩展恒等式里表现为左端内部一增一减：股息分配增加记 Dr，银行存款流出记 Cr）。"
-    },
-    {
-      "num": "14",
-      "group": "第三组 · 应计、权益与跨栏",
-      "short": "回购库存股",
-      "prompt": "公司动用银行存款 <strong class=\"ac-hl-amt\">300,000 港元</strong>在公开市场<strong class=\"ac-hl-key\">回购本公司股票</strong>暂作库存股（参照 0700.HK 列报口径）。",
-      "amount": 300000,
-      "dr": "treasury",
-      "cr": "cash",
-      "traps": {
-        "ppe|cash": "公司回购自家股票属于所有者权益减项而非企业资产，应 Dr 权益备抵科目“3120 库存股（备抵）”。",
-        "div|cash": "股份回购虽同为股东回报，但账簿上先计入权益备抵“3120 库存股（备抵）”，与派发股息分账核算。"
-      },
-      "note": "左右同减：库存股属权益反向备抵（本位 Dr 增），回购增加权益减项记 Dr，现金减少记 Cr。"
-    },
-    {
-      "num": "15",
-      "group": "第三组 · 应计、权益与跨栏",
-      "short": "银行减免贷款",
-      "prompt": "银行签署书面重组协议，直接<strong class=\"ac-hl-key\">减免</strong>前期银行贷款本金 <strong class=\"ac-hl-amt\">100,000 港元</strong>，公司<strong class=\"ac-hl-key\">无需支付现金</strong>。",
-      "amount": 100000,
-      "dr": "loan",
-      "cr": "debt_gain",
-      "traps": {
-        "loan|cash": "银行是直接豁免债务、并未发生现金付款，银行存款分文未动；Credit 栏应选“4900 债务重组利得（非经营利得）”。",
-        "loan|rev": "债务减免不属于日常向客户销售商品或服务的经营活动，应记入“4900 债务重组利得（非经营利得）”而非主营业务收入。",
-        "cash|loan": "减免贷款没有收到新的现金，且负债是减少而非增加；负债减少应将“2500 银行贷款”记在 Debit 栏。"
-      },
-      "note": "右端内部搬家：银行贷款虽属负债，但在“减免”事件中减少，因此翻入 Dr；净资产增益以“债务重组利得”记入 Cr。"
+      "id": "us",
+      "label": "美国 · US CPA (FAR)",
+      "short": "美国",
+      "badge": "美国考区 · US CPA (FAR) · US GAAP",
+      "unit": "美元",
+      "accounts": [
+        {"id": "cash", "label": "1010 银行存款（Cash）", "group": "Assets & Contra", "shortKind": "银行存款", "normal": "dr", "desc": "公司对公银行账户可用现金。"},
+        {"id": "ppe", "label": "1600 数据中心设备（PP&E）", "group": "Assets & Contra", "shortKind": "设备原值", "normal": "dr", "desc": "服务器与机房设备历史采购原值，折旧时不直接冲减本科目。"},
+        {"id": "acc_dep", "label": "1609 累计折旧（Accumulated Depr. · 备抵）", "group": "Assets & Contra", "shortKind": "累计折旧", "normal": "cr", "desc": "资产反向备抵科目：抵减 PP&E 账面净值而保留原值（参照 MSFT FY26 列报）。"},
+        {"id": "intang", "label": "1700 无形资产（Intangible Assets）", "group": "Assets & Contra", "shortKind": "无形资产", "normal": "dr", "desc": "外购专利或特定软件资产（US GAAP ASC 730 规定常规早期研发不得挂入本科目）。"},
+        {"id": "unearned", "label": "2210 未赚取收入（Unearned Revenue）", "group": "Liabilities", "shortKind": "未赚取收入负债", "normal": "cr", "desc": "预收会员年费或云软件订阅款形成的流动履约负债（参照 MSFT 与 Costco Wholesale（COST）列报）。"},
+        {"id": "div_pay", "label": "2240 应付股息（Dividends Payable）", "group": "Liabilities", "shortKind": "应付股息负债", "normal": "cr", "desc": "董事会宣告现金派息日产生、待支付日清偿的流动负债。"},
+        {"id": "loan", "label": "2500 长期银行借款（Notes Payable）", "group": "Liabilities", "shortKind": "长期银行借款", "normal": "cr", "desc": "企业向银行借入的长期债务本金；获豁免清偿减少时翻入 Dr 栏。"},
+        {"id": "treasury", "label": "3120 库存股（Treasury Stock · 备抵）", "group": "Equity & Contra", "shortKind": "库存股（权益减项）", "normal": "dr", "desc": "成本法下公司回购普通股形成的权益反向备抵科目（美股教材亦译库藏股，参照 HD 报表列报）。"},
+        {"id": "re_div", "label": "3200 留存收益（Retained Earnings）", "group": "Equity & Contra", "shortKind": "留存收益", "normal": "cr", "desc": "历年累计未分配利润（所有者权益，本位 Cr 增 / Dr 减）；董事会宣告现金股息时直接扣减本科目（记 Dr），不进入利润表费用。"},
+        {"id": "rev", "label": "4010 营业收入（Revenue）", "group": "Revenues & Gains", "shortKind": "营业收入", "normal": "cr", "desc": "随会员期或服务履约按期确认的日常经营收入。"},
+        {"id": "debt_gain", "label": "4900 债务清偿利得（Gain on Extinguishment）", "group": "Revenues & Gains", "shortKind": "债务清偿利得", "normal": "cr", "desc": "依 ASC 405-20 非关联债权人豁免债务本金确认的非经营利得。"},
+        {"id": "dep_exp", "label": "6050 折旧费用（Depreciation Expense）", "group": "Expenses", "shortKind": "当期折旧费用", "normal": "dr", "desc": "当月分摊的服务器与设备折耗费用，与 1609 累计折旧配对使用。"},
+        {"id": "rd_exp", "label": "6300 研发费用（R&D Expense）", "group": "Expenses", "shortKind": "研发费用", "normal": "dr", "desc": "依 US GAAP ASC 730 发生即全额费用化的研究与开发支出。"}
+      ],
+      "tasks": [
+        {
+          "num": "01",
+          "group": "US CPA FAR · 参照 MSFT 股息宣告日",
+          "short": "股息宣告",
+          "prompt": "参照 <strong class=\"ac-hl-key\">Microsoft（MSFT）</strong> 季度先宣告再派发的节奏：董事会于宣告日正式宣布向普通股股东派发现金股息 <strong class=\"ac-hl-amt\">500,000 美元</strong>（支付日在 30 天后，<strong class=\"ac-hl-key\">当日尚未付款</strong>）。宣告日应如何落印？",
+          "amount": 500000,
+          "dr": "re_div",
+          "cr": "div_pay",
+          "traps": {
+            "re_div|cash": "宣告日银行尚未打款，不能 Cr 1010 银行存款；一旦董事会正式宣告即产生不可撤销负债，应 Cr 2240 应付股息。",
+            "rd_exp|div_pay": "现金股息属于对股东的留存收益分配而非利润表费用，Debit 栏应选 3200 留存收益（Retained Earnings）。"
+          },
+          "note": "右端内部搬家：股息宣告日即锁定支付义务，留存收益减少记 Dr，流动负债 2240 应付股息增加记 Cr；30 天后付款才动现金。"
+        },
+        {
+          "num": "02",
+          "group": "US CPA FAR · 参照 MSFT 与 COST 递延摊销",
+          "short": "年费月摊确收",
+          "prompt": "参照 <strong class=\"ac-hl-key\">MSFT</strong> FY26 年报 729.65 亿美元短期递延收入与 <strong class=\"ac-hl-key\">Costco Wholesale（COST）</strong> 会员年费摊销模式：美企年初预收全年会员与软件订阅费 <strong class=\"ac-hl-amt\">120,000 美元</strong>并挂入未赚取收入，首月履约届满，请按直线法落印<strong class=\"ac-hl-key\">首月 1/12 确收分录</strong>。",
+          "amount": 10000,
+          "hideQuickAmount": true,
+          "dr": "unearned",
+          "cr": "rev",
+          "amountTraps": {
+            "120000": "120,000 美元是覆盖 12 个月的全年总预收款，首月仅履约 1/12，应确认 120,000 ÷ 12 ＝ 10,000 美元收入。"
+          },
+          "traps": {
+            "cash|rev": "会员费年初已收齐，月末按期确收没有新现金流入，须 Dr 冲减负债 2210 未赚取收入。"
+          },
+          "note": "右端内部搬家：120,000 ÷ 12 ＝ 10,000 美元，每月 Dr 冲减未赚取收入负债、Cr 确认当月营业收入。"
+        },
+        {
+          "num": "03",
+          "group": "US CPA FAR · ASC 730 研发支出费用化",
+          "short": "研发费用化",
+          "prompt": "依 US GAAP <strong class=\"ac-hl-key\">ASC 730</strong>，美国科技企业（不含已达技术可行性的特定软件）当月现付实验室新产品研发薪酬与耗材 <strong class=\"ac-hl-amt\">180,000 美元</strong>。即便管理层认为项目前景极佳，US GAAP 下仍须如何落印？",
+          "amount": 180000,
+          "dr": "rd_exp",
+          "cr": "cash",
+          "traps": {
+            "intang|cash": "不同于 IFRS / PRC CAS 允许开发阶段有条件资本化，US GAAP ASC 730 要求常规研发支出发生时全额费用化，不得挂入无形资产。"
+          },
+          "note": "左端内部搬家：现金流出记 Cr，常规研发支出全额记 Dr 6300 研发费用直击当期利润表。"
+        },
+        {
+          "num": "04",
+          "group": "US CPA FAR · 参照 MSFT FY26 累计折旧",
+          "short": "设备折旧备抵",
+          "prompt": "参照 <strong class=\"ac-hl-key\">MSFT</strong> FY26 年报保留资产原值并单列 1,186.91 亿美元累计折旧的做法：美企月末对数据中心服务器计提当月折旧 <strong class=\"ac-hl-amt\">65,000 美元</strong>（<strong class=\"ac-hl-key\">无现金流</strong>）。请落印。",
+          "amount": 65000,
+          "dr": "dep_exp",
+          "cr": "acc_dep",
+          "traps": {
+            "dep_exp|ppe": "不能直接 Cr 1600 数据中心设备抹去历史原值，必须通过反向备抵科目 1609 累计折旧记录累计损耗。",
+            "dep_exp|cash": "折旧属于非现金成本分摊，没有资金流出，Credit 栏应选 1609 累计折旧（备抵）。"
+          },
+          "note": "当期折旧费用记 Dr，资产反向备抵科目 1609 累计折旧增加记 Cr，净值递减而原值清晰可见。"
+        },
+        {
+          "num": "05",
+          "group": "US CPA FAR · 参照 Home Depot（HD）成本法",
+          "short": "成本法库存股",
+          "prompt": "参照 <strong class=\"ac-hl-key\">Home Depot（HD）</strong> 长期采用成本法（Cost Method，按实际回购现金全额记入权益备抵、不拆面值）回购库存股的列报模式：美企动用现金 <strong class=\"ac-hl-amt\">400,000 美元</strong>在公开市场回购本公司普通股作库存股。请落印。",
+          "amount": 400000,
+          "dr": "treasury",
+          "cr": "cash",
+          "traps": {
+            "re_div|cash": "成本法回购股份当日先记入权益反向备抵科目 3120 库存股（Treasury Stock），不直接扣减留存收益。",
+            "ppe|cash": "企业持有的自家股票并非资产，属于抵减股东权益的反向备抵科目 3120 库存股。"
+          },
+          "note": "左右同减：库存股（Treasury Stock）本位在 Dr，成本法下按回购全价记 Dr 抵减权益总额、Cr 银行存款。"
+        },
+        {
+          "num": "06",
+          "group": "US CPA FAR · ASC 405-20 债务豁免跨栏",
+          "short": "债务清偿利得",
+          "prompt": "依 US GAAP <strong class=\"ac-hl-key\">ASC 405-20</strong>，非关联商业银行书面豁免企业前期长期银行借款本金 <strong class=\"ac-hl-amt\">100,000 美元</strong>（<strong class=\"ac-hl-key\">非股东注资、无现金流出</strong>）。负债减少跨入 Debit 栏，请落印完整分录。",
+          "amount": 100000,
+          "dr": "loan",
+          "cr": "debt_gain",
+          "traps": {
+            "loan|cash": "银行系直接豁免本金，公司未支付现金，Credit 栏应确认 4900 债务清偿利得。",
+            "loan|rev": "债务豁免不属于向客户销售形成的日常营业收入，应单列 4900 债务清偿利得（Gain on Extinguishment）。"
+          },
+          "note": "右端内部搬家：长期借款因获豁免而终止确认（从账簿消除）翻入 Debit 栏，非关联债务豁免增益记入 Credit 栏债务清偿利得。"
+        }
+      ]
     }
   ]
 }
 </script>
 <details class="ac-solution">
-<summary>展开全部 15 题完整分录与方向解析</summary>
+<summary>展开三法域全部 18 题完整分录与真题解析</summary>
 <div class="ac-solution-body">
+<p><strong>香港考区（HKICPA / ACCA · HKFRS · 单位：港元）</strong></p>
 <ol>
-<li><strong>股东注资 800,000</strong>：<code>Dr 1010 银行存款</code> ／ <code>Cr 3010 实收股本</code>（左右同增）。</li>
-<li><strong>赊购商品 240,000</strong>：<code>Dr 1400 库存商品</code> ／ <code>Cr 2010 应付账款</code>（左右同增，未售出前属资产）。</li>
-<li><strong>预收下季服务费 90,000</strong>：<code>Dr 1010 银行存款</code> ／ <code>Cr 2210 合同负债</code>（未交付前属履约负债，不确收）。</li>
-<li><strong>赊销交付确收 180,000</strong>：<code>Dr 1120 应收账款</code> ／ <code>Cr 4010 主营业务收入</code>（凭验收单确收，款项暂挂应收）。</li>
-<li><strong>偿还上月货款 120,000</strong>：<code>Dr 2010 应付账款</code> ／ <code>Cr 1010 银行存款</code>（负债减少记 Dr，现金减少记 Cr）。</li>
-<li><strong>预付全年保费 36,000</strong>：<code>Dr 1150 预付费用</code> ／ <code>Cr 1010 银行存款</code>（资产内部转换，待分期摊销）。</li>
-<li><strong>保费月度摊销 3,000</strong>：<code>Dr 6010 运营及薪酬费用</code> ／ <code>Cr 1150 预付费用</code>（无现金流，预付资产转为当月费用）。</li>
-<li><strong>预收履约确收 30,000</strong>：<code>Dr 2210 合同负债</code> ／ <code>Cr 4010 主营业务收入</code>（无现金流，同一负债科目由 Cr 翻入 Dr 冲销）。</li>
-<li><strong>结转销货成本 140,000</strong>：<code>Dr 5010 主营业务成本</code> ／ <code>Cr 1400 库存商品</code>（存货减少记 Cr，同步配比成本）。</li>
-<li><strong>计提设备折旧 15,000</strong>：<code>Dr 6050 折旧费用</code> ／ <code>Cr 1609 累计折旧（备抵）</code>（通过反向备抵保留原值）。</li>
-<li><strong>计提未发薪酬 110,000</strong>：<code>Dr 6010 运营及薪酬费用</code> ／ <code>Cr 2220 应付薪酬</code>（费用归属当月，次月发薪时再冲应付）。</li>
-<li><strong>计提坏账准备 25,000</strong>：<code>Dr 6080 信用减值损失</code> ／ <code>Cr 1129 坏账准备（备抵）</code>（未核销前保留应收原值）。</li>
-<li><strong>派发现金股息 50,000</strong>：<code>Dr 3150 股息分配（权益减项）</code> ／ <code>Cr 1010 银行存款</code>（属权益减少，不进经营费用）。</li>
-<li><strong>现金回购库存股 300,000</strong>：<code>Dr 3120 库存股（备抵）</code> ／ <code>Cr 1010 银行存款</code>（权益备抵本位在 Dr，抵减股东权益）。</li>
-<li><strong>银行减免贷款 100,000</strong>：<code>Dr 2500 银行贷款</code> ／ <code>Cr 4900 债务重组利得（非经营利得）</code>（无现金流，负债减少翻入 Dr，增益记 Cr）。</li>
+<li><strong>Cap. 622 无面值股增发 1,200,000</strong>：<code>Dr 1010 银行存款 ／ Cr 3010 实收股本</code>（参照 0016.HK 适用的香港无面值制，废除股本溢价）。</li>
+<li><strong>递延收入履约确收 30,000</strong>：<code>Dr 2210 递延收入（合同负债） ／ Cr 4010 主营业务收入</code>（参照 0700.HK 流动递延收入机理，无现金流）。</li>
+<li><strong>月末预提未发薪酬 110,000</strong>：<code>Dr 6010 运营及薪酬费用 ／ Cr 2220 应付薪酬</code>（权责发生制归属当月费用）。</li>
+<li><strong>HKFRS 9 预期信用减值 25,000</strong>：<code>Dr 6080 信用减值损失 ／ Cr 1129 坏账准备（备抵）</code>（通过反向备抵保留应收原值）。</li>
+<li><strong>回购库存股 300,000</strong>：<code>Dr 3120 库存股（权益备抵） ／ Cr 1010 银行存款</code>（参照 0700.HK 列报与 2025 Cap. 622 库存股修订）。</li>
+<li><strong>非关联银行贷款豁免 100,000</strong>：<code>Dr 2500 银行贷款 ／ Cr 4900 债务重组利得（非经营利得）</code>（无现金流，负债减少跨入 Dr）。</li>
+</ol>
+<p><strong>中国大陆考区（注册会计师 CPA · PRC CAS · 单位：元）</strong></p>
+<ol>
+<li><strong>平价认缴实收资本 1,000,000</strong>：<code>Dr 1002 银行存款 ／ Cr 4001 实收资本</code>（平价全额入实收资本，超额溢价方入 4002 资本公积）。</li>
+<li><strong>先款后货预收货款 200,000</strong>：<code>Dr 1002 银行存款 ／ Cr 2205 合同负债</code>（参照 600519.SH 先款后货模式，发货前不确收）。</li>
+<li><strong>《解释第 18 号》保证类质保计提 45,000</strong>：<code>Dr 6401 主营业务成本 ／ Cr 2801 预计负债</code>（财会〔2024〕24 号已明确不再计入 6601 销售费用）。</li>
+<li><strong>CAS 22 信用减值损失 35,000</strong>：<code>Dr 6702 信用减值损失 ／ Cr 1231 坏账准备（备抵）</code>（保留 1122 应收账款原值）。</li>
+<li><strong>2023《公司法》§162 库存股回购 500,000</strong>：<code>Dr 4201 库存股（权益备抵） ／ Cr 1002 银行存款</code>（注销前不直接冲减 4001 实收资本）。</li>
+<li><strong>控股股东豁免拆借款 100,000</strong>：<code>Dr 2241 其他应付款（应付母公司） ／ Cr 4002 资本公积</code>（CAS 12 权益性交易不得计入当期损益）。</li>
+</ol>
+<p><strong>美国考区（US CPA FAR · US GAAP · 单位：美元）</strong></p>
+<ol>
+<li><strong>现金股息宣告日 500,000</strong>：<code>Dr 3200 留存收益（Retained Earnings） ／ Cr 2240 应付股息</code>（参照 MSFT 季度派息节奏，宣告即生负债、不进费用）。</li>
+<li><strong>会员／订阅年费首月确收 10,000</strong>：<code>Dr 2210 未赚取收入 ／ Cr 4010 营业收入</code>（参照 MSFT 与 COST 模式，120,000 ÷ 12 ＝ 10,000，无现金流）。</li>
+<li><strong>ASC 730 研发支出全额费用化 180,000</strong>：<code>Dr 6300 研发费用 ／ Cr 1010 银行存款</code>（US GAAP 常规研发发生即费用化，不得资本化）。</li>
+<li><strong>服务器月度折旧备抵 65,000</strong>：<code>Dr 6050 折旧费用 ／ Cr 1609 累计折旧（备抵）</code>（参照 MSFT FY26 保留 PP&amp;E 原值并单列累计折旧）。</li>
+<li><strong>成本法回购库存股 400,000</strong>：<code>Dr 3120 库存股（Treasury Stock · 备抵） ／ Cr 1010 银行存款</code>（参照 Home Depot（HD）成本法列报，抵减股东权益）。</li>
+<li><strong>ASC 405-20 债务豁免清偿 100,000</strong>：<code>Dr 2500 长期银行借款 ／ Cr 4900 债务清偿利得</code>（无现金流，负债终止确认跨入 Dr）。</li>
 </ol>
 </div>
 </details>
 </div>
 
 <div class="ac-problem ac-widget" data-ac-quiz>
-<div class="ac-ex-head"><span class="ac-ex-tag">02 · 实时自测：银行镜像与异常余额</span><span class="ac-ex-source">记账主体切换与明细账余额排查</span></div>
+<div class="ac-ex-head"><span class="ac-ex-tag">03 · 实时自测：银行镜像与异常余额</span><span class="ac-ex-source">记账主体切换与明细账余额排查</span></div>
 <p class="ac-ex-prompt">月末复核账簿时同时看到两件事：① 银行发来入账提醒：“Account Credited HKD 150,000（客户 A 结清前期应收货款）”；② 公司应收账款明细账中，客户 B 期末显示为 <strong>Credit 余额 20,000 港元</strong>。下面哪一项会计判断准确？</p>
-<div class="ac-quiz-options" role="group" aria-label="练习 2 选项">
+<div class="ac-quiz-options" role="group" aria-label="练习 3 选项">
 <button type="button" class="ac-quiz-opt" data-quiz-choice data-correct="false" data-reason="不准确。银行通知里的 Credited 站在银行账本（客户存款是银行负债）角度；在公司账本里收钱增加银行存款，应记 Dr 银行存款。"><span class="ac-quiz-key" aria-hidden="true"><span>A</span></span><span>公司应按银行提示记 Cr“银行存款 150,000”，并记 Dr“应收账款—客户 A 150,000”。</span></button>
 <button type="button" class="ac-quiz-opt" data-quiz-choice data-correct="true" data-reason="判断准确。① 在公司账簿里收到客户 A 回款应记 Dr“银行存款 150,000”、Cr“应收账款—客户 A 150,000”；② 应收账款正常为 Debit 余额，客户 B 出现 Credit 余额 20,000 港元属于反常方向，通常对应客户多付、预付款直接冲挂应收或串户，应核查原因并在编报时重分类至合同负债／预收款项。"><span class="ac-quiz-key" aria-hidden="true"><span>B</span></span><span>① 公司账簿应记 Dr“银行存款 150,000”、Cr“应收账款—客户 A 150,000”；② 客户 B 的应收 Credit 余额属反向异常，需查明是否属客户预付／多付或串户并视情重分类为负债。</span></button>
-<button type="button" class="ac-quiz-opt" data-quiz-choice data-correct="false" data-reason="不准确。应收账款出现 Credit 余额代表公司反过来欠客户货或款（预收／多收），绝不是客户还欠公司 20,000 港元。"><span class="ac-quiz-key" aria-hidden="true"><span>C</span></span><span>客户 B 应收账款 Credit 余额 20,000 港元说明客户 B 仍欠公司 20,000 港元未结清，属正常状态。</span></button>
+<button type="button" class="ac-quiz-opt" data-quiz-choice data-correct="false" data-reason="不准确。应收账款出现 Credit 余额代表公司反过来欠客户货或款（预收／多收），并非客户还欠公司 20,000 港元。"><span class="ac-quiz-key" aria-hidden="true"><span>C</span></span><span>客户 B 应收账款 Credit 余额 20,000 港元说明客户 B 仍欠公司 20,000 港元未结清，属正常状态。</span></button>
 <button type="button" class="ac-quiz-opt" data-quiz-choice data-correct="false" data-reason="不准确。在资产负债表编制中，不同客户的应收 Debit 余额与预收性质的 Credit 余额不能随意直接正负抵销（轧差）掩盖，以免同时低估资产与负债。"><span class="ac-quiz-key" aria-hidden="true"><span>D</span></span><span>只要全公司“应收账款”总账合计仍为 Debit 余额，客户 B 的单户 Credit 余额无需核查，直接与客户 A 正负抵销（轧差）列报即可。</span></button>
 </div>
 <p class="ac-quiz-feedback" data-quiz-feedback hidden aria-live="polite"></p>
@@ -2000,7 +2102,7 @@ draft: false
 </div>
 
 <div class="ac-problem ac-widget">
-<div class="ac-ex-head"><span class="ac-ex-tag">03 · 真实年报科目映射</span><span class="ac-ex-source">Microsoft（MSFT）FY26 · Tencent（0700.HK）FY25 · Kweichow Moutai（600519.SH）FY25</span></div>
+<div class="ac-ex-head"><span class="ac-ex-tag">04 · 真实年报科目映射</span><span class="ac-ex-source">Microsoft（MSFT）FY26 · Tencent（0700.HK）FY25 · Kweichow Moutai（600519.SH）FY25</span></div>
 <p class="ac-ex-prompt">下表抽取自三家真实上市公司最新公开合并资产负债表的 10 个真实项目。请先逐项判断每个项目属于哪一大类要素（标出其中的<strong>备抵科目</strong>）以及它在底层总账中的<strong>正常余额方向</strong>（Debit 或 Credit），再回答表后的两道辨析题：</p>
 <div class="ac-table-wrap">
 <table class="ac-coa-table">
@@ -2051,7 +2153,7 @@ draft: false
 </details>
 </div>
 
-单笔分录与 T-字账页解决的是单笔交易如何落账；下一篇 AC-03《原始凭证到试算平衡：记账循环与账簿链条》将把分录接回上游原始凭证，走通日记账、明细账、总账到调整前试算平衡表的流转链，并拆解试算表 Dr 与 Cr 配平但账簿仍可能藏错的五类盲区。
+单笔分录与 T-字账本解决了交易如何落账；下一篇将向前接回原始凭证，向后走通明细账、总账到调整前试算平衡表的完整循环。
 
 ---
 

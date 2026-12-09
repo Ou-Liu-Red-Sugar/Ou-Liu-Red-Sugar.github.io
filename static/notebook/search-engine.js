@@ -231,7 +231,7 @@ export async function loadSearchWorkspace() {
           .filter(e => !new URL(e.permalink, location.origin).pathname.includes('/notebook/'))
           .map(e => {
             const path = new URL(e.permalink, location.origin).pathname;
-            const kind = path.includes('/notes/') ? 'lecture' : path.includes('/blog/') ? 'blog' : 'page';
+            const kind = path.includes('/accounting/') ? 'accounting' : path.includes('/notes/') ? 'lecture' : path.includes('/blog/') ? 'blog' : 'page';
             return {
               lang,
               title: e.title,
@@ -796,11 +796,21 @@ function clearHistory() {
 }
 
 function readLastArticle() {
-  try {
-    return JSON.parse(localStorage.getItem('nb.last') || 'null');
-  } catch {
-    return null;
+  const candidates = [];
+  for (const [key, scope] of [['nb.last', 'notebook'], ['nb.accounting.last', 'accounting']]) {
+    try {
+      const item = JSON.parse(localStorage.getItem(key) || 'null');
+      if (item && item.url && item.title) {
+        const expected = scope === 'accounting' ? '/accounting/' : '/notebook/';
+        if (String(item.url).includes(expected)) {
+          candidates.push({ ...item, scope: item.scope || scope, ts: Number(item.ts || 0) });
+        }
+      }
+    } catch {}
   }
+  if (!candidates.length) return null;
+  candidates.sort((a, b) => b.ts - a.ts);
+  return candidates[0];
 }
 
 function el(tag, className, text) {
@@ -814,6 +824,7 @@ function kindMeta(kind, zh) {
   const map = {
     forest: zh ? '研究森林' : 'Forest',
     notebook: zh ? '投资笔记' : 'Investment note',
+    accounting: zh ? '会计学原理' : 'Accounting',
     topic: zh ? '知识节点' : 'Topic node',
     lecture: zh ? '数学讲义' : 'Mathematics',
     blog: 'Blog',
@@ -882,8 +893,8 @@ function getRelationsForDoc(doc, ws) {
     };
   }
 
-  // Mathematics lectures & Blog posts: suggest same-collection peers.
-  if (doc.kind === 'lecture' || doc.kind === 'blog') {
+  // Accounting chapters, mathematics lectures & Blog posts: suggest same-collection peers.
+  if (doc.kind === 'accounting' || doc.kind === 'lecture' || doc.kind === 'blog') {
     const peers = ws.docs.filter(d => d.kind === doc.kind && d.url !== doc.url && d.lang === doc.lang);
     for (const peer of peers.slice(0, 5)) {
       collectionPeers.push({ title: peer.title, url: peer.url, format: peer.format || '' });
@@ -1176,8 +1187,9 @@ export function mountSearchUI(root, options = {}) {
       resumeWrap.append(el('p', 'search-group-head', t('继续上次阅读', 'CONTINUE READING')));
       const resumeLink = el('a', 'search-resume-card');
       resumeLink.href = last.url;
+      const seriesTag = last.scope === 'accounting' ? t('会计学', 'AC') : t('投资笔记', 'NB');
       resumeLink.append(
-        el('span', 'search-resume-num', last.number ? `NO. ${String(last.number).padStart(2, '0')}` : 'LAST'),
+        el('span', 'search-resume-num', last.number ? `${seriesTag} · NO. ${String(last.number).padStart(2, '0')}` : seriesTag),
         el('strong', '', last.title),
         el('span', 'search-resume-go', '→')
       );
@@ -1223,6 +1235,7 @@ export function mountSearchUI(root, options = {}) {
     // 4. Structured browse list (grouped by category, hover/arrow populates right-pane relations!)
     const sections = [
       { key: 'notebook', title: t('投资学笔记 · 近期与核心', 'INVESTMENT NOTES'), items: docs.filter(d => d.kind === 'notebook').slice(0, 8) },
+      { key: 'accounting', title: t('基础会计学原理', 'ACCOUNTING PRINCIPLES'), items: docs.filter(d => d.kind === 'accounting').slice(0, 6) },
       { key: 'topic', title: t('知识图谱主题节点', 'TOPIC NODES'), items: docs.filter(d => d.kind === 'topic').slice(0, 6) },
       { key: 'lecture', title: t('数学讲义', 'MATHEMATICS LECTURES'), items: docs.filter(d => d.kind === 'lecture').slice(0, 5) },
       { key: 'blog', title: 'BLOG', items: docs.filter(d => d.kind === 'blog').slice(0, 4) },
@@ -1252,7 +1265,7 @@ export function mountSearchUI(root, options = {}) {
   }
 
   function updateFilterCounts(scoredAll) {
-    const counts = { all: scoredAll.length, forest: 0, notebook: 0, topic: 0, lecture: 0, blog: 0, planned: 0 };
+    const counts = { all: scoredAll.length, forest: 0, notebook: 0, accounting: 0, topic: 0, lecture: 0, blog: 0, planned: 0 };
     for (const item of scoredAll) {
       const k = item.doc.kind;
       if (k in counts) counts[k]++;
@@ -1326,6 +1339,7 @@ export function mountSearchUI(root, options = {}) {
       const groupOrder = [
         { key: 'forest', label: t('研究森林与 MARKET GRAPH', 'INVESTING FOREST & MARKET GRAPH') },
         { key: 'notebook', label: t('投资学笔记', 'INVESTMENT NOTES') },
+        { key: 'accounting', label: t('基础会计学原理', 'ACCOUNTING PRINCIPLES') },
         { key: 'topic', label: t('知识图谱节点', 'TOPIC NODES') },
         { key: 'lecture', label: t('数学讲义', 'MATHEMATICS') },
         { key: 'blog', label: 'BLOG' },

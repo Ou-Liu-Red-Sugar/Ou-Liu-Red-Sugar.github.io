@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/learning-map.css" }}">
 <script type="module" src="{{ partial "notebook/asset.html" "/notebook/learning-map.js" }}"></script>
 <script defer src="{{ partial "notebook/asset.html" "/notebook/notebook-home.js" }}"></script>
-<div class="catalogue-shell notebook-catalogue learning-map nb-home" data-learning-map data-notebook-index>
+<div class="catalogue-shell notebook-catalogue learning-map nb-home" data-learning-map data-notebook-index data-route-scope="notebook">
   <header class="nb-hero">
     <div class="nb-hero-copy">
       <p class="nb-eyebrow">INVESTMENT NOTEBOOK · {{ len $available }} / {{ len $map.entries }}</p>
@@ -30,7 +30,7 @@
       <p class="nb-hero-lead">{{ $map.description }}</p>
       <div class="nb-hero-actions">
         <a class="nb-btn nb-btn-primary" href="{{ $first.url }}">从第 1 篇开始 <span aria-hidden="true">→</span></a>
-        <a class="nb-btn nb-continue" href="{{ $first.url }}" data-continue-reading hidden><span class="nb-continue-label">继续阅读</span><span data-continue-title></span></a>
+        <a class="nb-btn nb-continue" href="{{ $first.url }}" data-continue-reading="notebook" hidden><span class="nb-continue-label">继续阅读</span><span data-continue-title></span></a>
         <a class="nb-btn" href="#nb-graph" data-open-graph-tab>知识图谱</a>
         <a class="nb-btn" href="/zh/notebook/reading-route/">顺序路线</a>
         <a class="nb-btn" href="/zh/notebook/notation/" data-reference="notation-zh">符号与单位</a>

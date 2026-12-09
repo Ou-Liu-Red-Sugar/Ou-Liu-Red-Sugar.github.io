@@ -55,7 +55,7 @@
     </details>
   </aside>
 
-  <article class="entry-article" data-entry-id="zh-{{ $currentId | lower }}"{{ with $currentEntry }} data-route-id="{{ .id }}" data-route-number="{{ .number }}" data-route-title="{{ .title }}"{{ end }}>
+  <article class="entry-article" data-entry-id="zh-{{ $currentId | lower }}" data-route-scope="accounting"{{ with $currentEntry }} data-route-id="{{ .id }}" data-route-number="{{ .number }}" data-route-title="{{ .title }}"{{ end }}>
     <header class="entry-header">
       <p class="eyebrow entry-kicker">
         <span>{{ with $currentVol }}{{ .title }}{{ else }}基础会计学原理{{ end }}</span>

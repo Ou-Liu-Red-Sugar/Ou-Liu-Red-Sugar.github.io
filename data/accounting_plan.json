@@ -38,9 +38,12 @@
           "number": 3,
           "slug": "source-documents-ledgers-trial-balance",
           "title": "原始凭证到试算平衡：记账循环与账簿链条",
-          "summary": "走通凭证、日记账、明细账、总账到试算平衡表的完整过账链，对照三地证据链差异，并拆解试算平衡表配平却藏错的五大隐形盲区。",
-          "status": "planned",
-          "url": ""
+          "summary": "承接 AC-02 账本走通单据、分录、明细账与总账并行过账至调整前试算平衡表，对照三地证据链、拒开发票与要票不做等实务摩擦解法，拆解五张台账与总账管理体系及试算表五大隐形盲区。",
+          "difficulty": "入门",
+          "depth": "详解",
+          "study_time": "阅读与练习 · 约 25–35 分钟",
+          "status": "available",
+          "url": "/zh/accounting/source-documents-ledgers-trial-balance/"
         },
         {
           "id": "AC-04",

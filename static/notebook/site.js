@@ -148,28 +148,63 @@ for(const menu of qa('.entry-more, [data-masthead-dropdown]')){
   qa('a, button',menu).forEach(item=>item.addEventListener('click',()=>{menu.open=false;}));
 }
 
-// Reading progress on this device: last article and articles already opened.
+// Reading progress on this device: isolated per series (investment notebook vs accounting principles).
+const isAccountingPath=url=>String(url||'').includes('/accounting/');
+const isNotebookPath=url=>String(url||'').includes('/notebook/');
+const storeRemove=key=>{try{localStorage.removeItem('nb.'+key);}catch{}};
+{
+  // One-time self-healing migration for devices where accounting entries previously wrote into nb.last / nb.read.
+  const legacyLast=store.get('last',null);
+  if(legacyLast&&isAccountingPath(legacyLast.url)){
+    if(!store.get('accounting.last',null))store.set('accounting.last',{...legacyLast,scope:'accounting'});
+    storeRemove('last');
+  }
+  const legacyRead=store.get('read',[]);
+  if(Array.isArray(legacyRead)&&legacyRead.some(item=>/^AC-/i.test(String(item)))){
+    const acRead=store.get('accounting.read',[]);
+    const acSet=new Set(Array.isArray(acRead)?acRead:[]);
+    const nbClean=[];
+    for(const item of legacyRead){
+      if(/^AC-/i.test(String(item)))acSet.add(item);
+      else nbClean.push(item);
+    }
+    store.set('accounting.read',[...acSet].slice(-200));
+    store.set('read',nbClean.slice(-200));
+  }
+}
 const routeArticle=q('[data-route-number]');
 if(routeArticle){
+  const scope=routeArticle.dataset.routeScope||(isAccountingPath(location.pathname)?'accounting':'notebook');
+  const lastKey=scope==='accounting'?'accounting.last':'last';
+  const readKey=scope==='accounting'?'accounting.read':'read';
   const id=routeArticle.dataset.routeId;
-  store.set('last',{id,number:Number(routeArticle.dataset.routeNumber),title:routeArticle.dataset.routeTitle,url:location.pathname});
-  const read=store.get('read',[]);
-  if(Array.isArray(read)&&!read.includes(id))store.set('read',read.concat(id).slice(-200));
+  store.set(lastKey,{id,number:Number(routeArticle.dataset.routeNumber),title:routeArticle.dataset.routeTitle,url:location.pathname,scope,ts:Date.now()});
+  const read=store.get(readKey,[]);
+  if(Array.isArray(read)&&!read.includes(id))store.set(readKey,read.concat(id).slice(-200));
 }
 {
-  const read=new Set(store.get('read',[])||[]),last=store.get('last',null);
+  const nbRead=new Set(store.get('read',[])||[]),nbLast=store.get('last',null);
+  const acRead=new Set(store.get('accounting.read',[])||[]),acLast=store.get('accounting.last',null);
+  const pageScope=isAccountingPath(location.pathname)?'accounting':'notebook';
   for(const card of qa('[data-article]')){
+    const scope=card.closest('[data-route-scope]')?.dataset.routeScope||pageScope;
+    const read=scope==='accounting'?acRead:nbRead;
+    const last=scope==='accounting'?acLast:nbLast;
     const isRead=read.has(card.dataset.article);
     card.classList.toggle('is-read',isRead);
     const badge=q('.nb-card-read',card);if(badge)badge.hidden=!isRead;
     card.classList.toggle('is-current',!!last&&last.id===card.dataset.article);
   }
-  for(const step of qa('.route-steps [data-route-entry]'))step.classList.toggle('is-read',read.has(step.dataset.routeEntry));
-  const resume=q('[data-continue-reading]');
-  if(resume&&last&&last.url&&last.title){
-    resume.href=last.url;
-    q('[data-continue-title]',resume).textContent=t(`第 ${last.number} 篇 · ${last.title}`,`No. ${last.number} · ${last.title}`);
-    resume.hidden=false;
+  for(const step of qa('.route-steps [data-route-entry]'))step.classList.toggle('is-read',nbRead.has(step.dataset.routeEntry));
+  for(const resume of qa('[data-continue-reading]')){
+    const scope=resume.dataset.continueReading||resume.closest('[data-route-scope]')?.dataset.routeScope||pageScope;
+    const last=scope==='accounting'?acLast:nbLast;
+    const urlOk=scope==='accounting'?isAccountingPath(last?.url):isNotebookPath(last?.url);
+    if(last&&urlOk&&last.title){
+      resume.href=last.url;
+      q('[data-continue-title]',resume).textContent=t(`第 ${last.number} 篇 · ${last.title}`,`No. ${last.number} · ${last.title}`);
+      resume.hidden=false;
+    }
   }
 }
 
@@ -587,7 +622,7 @@ function isPinpointEligible(link, destination){
   if(!frag||frag.startsWith('fn:')||frag.startsWith('fnref:')||frag==='main'||frag==='article-graph'||frag==='experiments'||frag==='nb-graph'||frag.startsWith('phase-'))return false;
   const samePage=destination.pathname===location.pathname;
   if(samePage)return Boolean(document.getElementById(frag));
-  return destination.pathname.includes('/notebook/');
+  return destination.pathname.includes('/notebook/')||destination.pathname.includes('/accounting/');
 }
 
 function enhanceReferences(root){
@@ -1121,7 +1156,7 @@ document.addEventListener('keydown',event=>{
   if(chordPrefix==='g'){
     chordPrefix='';clearTimeout(chordTimer);
     const langPrefix=zh?'/zh':'/en';
-    const routes={h:`${langPrefix}/`,f:`${langPrefix}/forest/`,n:`${langPrefix}/notebook/`,m:`${langPrefix}/notes/`,b:'/zh/blog/'};
+    const routes={h:`${langPrefix}/`,f:`${langPrefix}/forest/`,n:`${langPrefix}/notebook/`,a:'/zh/accounting/',m:`${langPrefix}/notes/`,b:'/zh/blog/'};
     if(routes[low]){event.preventDefault();location.href=routes[low];}
     return;
   }

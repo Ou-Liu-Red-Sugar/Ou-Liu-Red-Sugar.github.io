@@ -16,7 +16,7 @@
   {{ end }}
 {{ end }}
 <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/learning-map.css" }}">
-<div class="catalogue-shell notebook-catalogue learning-map nb-home" data-notebook-index>
+<div class="catalogue-shell notebook-catalogue learning-map nb-home" data-accounting-index data-route-scope="accounting">
   <header class="nb-hero">
     <div class="nb-hero-copy">
       <p class="nb-eyebrow">ACCOUNTING PRINCIPLES · {{ $available }} / {{ $total }}</p>
@@ -24,6 +24,7 @@
       <p class="nb-hero-lead">{{ $plan.description }}</p>
       <div class="nb-hero-actions">
         {{ with $first }}<a class="nb-btn nb-btn-primary" href="{{ .url }}">从第 1 篇开始 <span aria-hidden="true">→</span></a>{{ end }}
+        {{ with $first }}<a class="nb-btn nb-continue" href="{{ .url }}" data-continue-reading="accounting" hidden><span class="nb-continue-label">继续阅读</span><span data-continue-title></span></a>{{ end }}
         <a class="nb-btn" href="#vol-1">按卷次浏览</a>
         <a class="nb-btn" href="/zh/notebook/three-financial-statements/">衔接投资学 NB-E01 ↗</a>
       </div>

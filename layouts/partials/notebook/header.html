@@ -3,6 +3,9 @@
 {{ $isNotesGroup := in (slice "notebook" "notes" "accounting") .Section }}
 {{ $map := site.Data.notebook_map }}
 {{ $route := $map.reading_route }}
+{{ $acPlan := site.Data.accounting_plan }}
+{{ $acAvail := 0 }}{{ $acTotal := 0 }}
+{{ with $acPlan }}{{ range .volumes }}{{ range .entries }}{{ $acTotal = add $acTotal 1 }}{{ if eq .status "available" }}{{ $acAvail = add $acAvail 1 }}{{ end }}{{ end }}{{ end }}{{ end }}
 <header class="masthead">
   <div class="masthead-inner">
     <a class="masthead-brand" href="/{{ .Lang }}/" aria-label="{{ if $zh }}刘欧 Ou Liu — 首页{{ else }}Ou Liu 刘欧 — Home{{ end }}"><img src="{{ partial "notebook/asset.html" "/notebook/brand/mark.svg" }}" width="28" height="28" alt=""><span>{{ if $zh }}<strong>刘欧</strong><small>Ou Liu</small>{{ else }}<strong>Ou Liu</strong><small>刘欧</small>{{ end }}</span></a>
@@ -24,7 +27,7 @@
           </a>
           <a href="/zh/accounting/" role="menuitem"{{ if eq .Section "accounting" }} aria-current="page"{{ end }}>
             <span class="md-item-title">{{ if $zh }}会计学原理{{ else }}Accounting{{ end }}</span>
-            <span class="md-item-meta">{{ if $zh }}基础课{{ else }}中文{{ end }}</span>
+            <span class="md-item-meta">{{ if gt $acTotal 0 }}{{ $acAvail }}/{{ $acTotal }}{{ else if $zh }}基础课{{ else }}中文{{ end }}</span>
           </a>
         </div>
       </details>

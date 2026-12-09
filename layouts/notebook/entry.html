@@ -4,7 +4,7 @@
 {{ $discussions := .Site.Params.discussions }}{{ $discussionsReady := and $discussions.enabled $discussions.repo $discussions.repoId $discussions.categoryId }}
 <div class="reader-layout">
   <aside class="reader-nav" aria-label="{{ if $zh }}知识导航{{ else }}Notebook navigation{{ end }}"><a class="back-link" href="/{{ .Lang }}/notebook/"><span aria-hidden="true">←</span> {{ if $zh }}投资学笔记{{ else }}All entries{{ end }}</a>{{ partial "notebook/subject-tree.html" (dict "page" $page "entry" $e) }}</aside>
-  <article class="entry-article" data-entry-id="{{ $e.id }}"{{ if $sequenceNavigation }} data-route-id="{{ $sequenceNavigation.current.id }}" data-route-number="{{ $sequenceNavigation.current.number }}" data-route-title="{{ $e.title }}"{{ end }}>
+  <article class="entry-article" data-entry-id="{{ $e.id }}" data-route-scope="notebook"{{ if $sequenceNavigation }} data-route-id="{{ $sequenceNavigation.current.id }}" data-route-number="{{ $sequenceNavigation.current.number }}" data-route-title="{{ $e.title }}"{{ end }}>
     <header class="entry-header">
       <p class="eyebrow entry-kicker"><span>{{ if in (slice "company" "research") $e.kind }}{{ if $zh }}公司库{{ else }}Companies{{ end }}{{ else }}{{ range where .Site.Data.notebook.subjects "id" $e.subject }}{{ if $zh }}{{ .zh }}{{ else }}{{ .en }}{{ end }}{{ end }}{{ end }}</span>{{ if $sequenceNavigation }}<a class="entry-route-pos" href="/zh/notebook/reading-route/" title="打开阅读路线">阅读路线 · 第 {{ $sequenceNavigation.current.number }} 篇</a>{{ end }}{{ if $mapNode }}<a class="entry-node-chip" href="#article-graph" title="查看本篇在知识图谱中的邻域">节点 {{ $mapNode.id }} · {{ $mapNode.short }}</a>{{ end }}</p>
       <h1>{{ $e.title }}</h1><p class="entry-deck">{{ $e.summary }}</p>

@@ -400,17 +400,47 @@
     } catch {
       return;
     }
-    const tasks = spec.tasks || [];
-    const accounts = spec.accounts || [];
-    if (!tasks.length || !accounts.length) return;
 
+    const jurisdictions = Array.isArray(spec.jurisdictions) && spec.jurisdictions.length ? spec.jurisdictions : null;
+    let activeJuris = jurisdictions ? spec.defaultJurisdiction || jurisdictions[0].id : 'default';
+
+    function getJurisObj(jId = activeJuris) {
+      if (!jurisdictions) return null;
+      return jurisdictions.find((j) => j.id === jId) || jurisdictions[0];
+    }
+
+    function getTasks() {
+      const j = getJurisObj();
+      return (j && j.tasks) || spec.tasks || [];
+    }
+
+    function getAccounts() {
+      const j = getJurisObj();
+      return (j && j.accounts) || spec.accounts || [];
+    }
+
+    function getUnit() {
+      const j = getJurisObj();
+      return (j && j.unit) || spec.unit || '港元';
+    }
+
+    if (!getTasks().length || !getAccounts().length) return;
+
+    const fallback = root.querySelector('[data-stamp-fallback]');
+    if (fallback) fallback.hidden = true;
     shell.hidden = false;
-    const unit = spec.unit || '港元';
-    const acctMap = new Map(accounts.map((a) => [a.id, a]));
-    const solvedData = new Map();
+
+    const solvedByJuris = new Map();
+    function getSolvedData(jId = activeJuris) {
+      if (!solvedByJuris.has(jId)) solvedByJuris.set(jId, new Map());
+      return solvedByJuris.get(jId);
+    }
+
+    let acctMap = new Map();
     let activeIdx = 0;
     let crManuallyEdited = false;
 
+    const jurisEl = shell.querySelector('[data-stamp-juris]');
     const tasksBar = shell.querySelector('[data-stamp-tasks]');
     const progressEl = shell.querySelector('[data-stamp-progress]');
     const glossaryToggle = shell.querySelector('[data-stamp-glossary-toggle]');
@@ -430,11 +460,20 @@
     const nextWrap = shell.querySelector('[data-stamp-next-wrap]');
     const nextBtn = shell.querySelector('[data-stamp-next]');
     const preview = shell.querySelector('[data-stamp-preview]');
+    const unitEls = shell.querySelectorAll('[data-stamp-unit]');
 
     const controls = [drSelect, drAmtInput, crSelect, crAmtInput];
     const dirtyState = new WeakMap();
 
+    function syncUnitLabels() {
+      const u = getUnit();
+      unitEls.forEach((el) => {
+        el.textContent = u;
+      });
+    }
+
     function populateSelect(sel) {
+      const accounts = getAccounts();
       sel.innerHTML = '<option value="">请选择科目…</option>';
       const grouped = new Map();
       accounts.forEach((a) => {
@@ -463,11 +502,10 @@
         });
       }
     }
-    populateSelect(drSelect);
-    populateSelect(crSelect);
 
     function renderGlossary() {
       if (!glossaryPanel) return;
+      const accounts = getAccounts();
       const rows = accounts
         .map((a) => {
           const normalChip =
@@ -479,7 +517,43 @@
         .join('');
       glossaryPanel.innerHTML = `<div class="ac-stamp-glossary-inner"><table class="ac-coa-table"><thead><tr><th>备选科目</th><th>本位方向</th><th>科目含义与用法</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     }
-    renderGlossary();
+
+    function refreshRegionResources() {
+      const accounts = getAccounts();
+      acctMap = new Map(accounts.map((a) => [a.id, a]));
+      populateSelect(drSelect);
+      populateSelect(crSelect);
+      renderGlossary();
+      syncUnitLabels();
+    }
+
+    function renderJurisBar() {
+      if (!jurisEl || !jurisdictions) return;
+      jurisEl.hidden = false;
+      const labelText = spec.jurisLabel || '考试法域';
+      const btns = jurisdictions
+        .map(
+          (j) =>
+            `<button type="button" class="ac-sim-juris-btn" data-stamp-juris-id="${j.id}" aria-pressed="${String(
+              j.id === activeJuris
+            )}">${j.label}</button>`
+        )
+        .join('');
+      jurisEl.innerHTML = `<span class="ac-sim-juris-label">${labelText}</span><div class="ac-sim-juris-group" role="group" aria-label="切换考试法域">${btns}</div>`;
+      jurisEl.querySelectorAll('[data-stamp-juris-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextJ = btn.dataset.stampJurisId;
+          if (!nextJ || nextJ === activeJuris) return;
+          activeJuris = nextJ;
+          renderJurisBar();
+          refreshRegionResources();
+          const curTasks = getTasks();
+          loadTask(Math.min(activeIdx, Math.max(0, curTasks.length - 1)));
+        });
+      });
+    }
+
+    refreshRegionResources();
 
     glossaryToggle?.addEventListener('click', () => {
       if (!glossaryPanel) return;
@@ -589,21 +663,27 @@
 
     function updateProgress() {
       if (progressEl) {
+        const tasks = getTasks();
+        const solvedData = getSolvedData();
         progressEl.textContent = `已完成 ${solvedData.size} / ${tasks.length}`;
       }
     }
 
     function renderTaskButtons() {
+      const tasks = getTasks();
+      const solvedData = getSolvedData();
+      const showShort = tasks.length <= 8;
       tasksBar.innerHTML = '';
       tasks.forEach((t, i) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'ac-stamp-task-btn';
         btn.setAttribute('aria-pressed', String(i === activeIdx));
-        btn.title = `${t.num} · ${t.short}`;
-        btn.setAttribute('aria-label', `第 ${t.num} 题：${t.short}`);
+        const num = t.num || String(i + 1).padStart(2, '0');
+        btn.title = `${num} · ${t.short}`;
+        btn.setAttribute('aria-label', `第 ${num} 题：${t.short}`);
         if (solvedData.has(i)) btn.setAttribute('data-done', 'true');
-        btn.textContent = t.num || String(i + 1).padStart(2, '0');
+        btn.textContent = showShort ? `${num} ${t.short}` : num;
         btn.addEventListener('click', () => loadTask(i));
         tasksBar.append(btn);
       });
@@ -613,6 +693,7 @@
     function renderStampPreview(task, drAmt, crAmt) {
       const drAcct = acctMap.get(task.dr);
       const crAcct = acctMap.get(task.cr);
+      if (!drAcct || !crAcct) return;
       preview.hidden = false;
       preview.innerHTML = `
         <div class="ac-stamp-card">
@@ -638,6 +719,8 @@
         nextWrap.hidden = true;
         return;
       }
+      const tasks = getTasks();
+      const solvedData = getSolvedData();
       const nextUnsolved = tasks.findIndex((_, i) => i > activeIdx && !solvedData.has(i));
       const fallbackIdx = nextUnsolved !== -1 ? nextUnsolved : tasks.findIndex((_, i) => !solvedData.has(i));
       if (fallbackIdx !== -1 && fallbackIdx !== activeIdx) {
@@ -651,13 +734,24 @@
     }
 
     function loadTask(idx, { forceClear = false } = {}) {
+      const tasks = getTasks();
+      const solvedData = getSolvedData();
+      const jObj = getJurisObj();
       activeIdx = idx;
       const t = tasks[idx];
+      if (!t) return;
       const tagText = `${t.num || String(idx + 1).padStart(2, '0')} · ${t.short}`;
+      const badgeText = t.badge || (jObj && jObj.badge) || '';
+      const badgeHtml = badgeText ? `<span class="ac-sim-juris-pill">${badgeText}</span>` : '';
       const groupBadge = t.group ? `<span class="ac-stamp-group">${t.group}</span>` : '';
-      promptEl.innerHTML = `<div class="ac-stamp-prompt-meta"><span class="ac-stamp-num">${tagText}</span>${groupBadge}</div><div class="ac-stamp-prompt-body">${t.prompt}</div>`;
+      promptEl.innerHTML = `<div class="ac-stamp-prompt-meta"><span class="ac-stamp-num">${tagText}</span>${badgeHtml}${groupBadge}</div><div class="ac-stamp-prompt-body">${t.prompt}</div>`;
       if (fillAmtBtn) {
-        fillAmtBtn.textContent = `填入 ${fmtAmount(t.amount)}`;
+        if (t.hideQuickAmount) {
+          fillAmtBtn.hidden = true;
+        } else {
+          fillAmtBtn.hidden = false;
+          fillAmtBtn.textContent = `填入 ${fmtAmount(t.amount)}`;
+        }
       }
       form.reset();
       crManuallyEdited = false;
@@ -691,7 +785,8 @@
     }
 
     fillAmtBtn?.addEventListener('click', () => {
-      const t = tasks[activeIdx];
+      const t = getTasks()[activeIdx];
+      if (!t || t.hideQuickAmount) return;
       const formatted = fmtAmount(t.amount);
       drAmtInput.value = formatted;
       crAmtInput.value = formatted;
@@ -723,6 +818,7 @@
 
     nextBtn?.addEventListener('click', () => {
       const target = Number(nextBtn.dataset.targetIdx);
+      const tasks = getTasks();
       if (!Number.isNaN(target) && target >= 0 && target < tasks.length) {
         loadTask(target);
         drSelect.focus();
@@ -731,6 +827,10 @@
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      const tasks = getTasks();
+      const solvedData = getSolvedData();
+      const unit = getUnit();
+      const task = tasks[activeIdx];
       let firstInvalid = null;
       controls.forEach((el) => {
         const ok = checkControl(el);
@@ -740,14 +840,16 @@
       if (firstInvalid) {
         feedback.hidden = false;
         feedback.classList.add('is-wrong');
-        feedback.textContent = `请先补全 Debit 与 Credit 双方的科目选择与正数金额后再落印（可点「填入 ${fmtAmount(tasks[activeIdx].amount)}」快捷填入）。`;
+        const quickHint = task.hideQuickAmount
+          ? '请先按题干核算准确金额并选好 Debit 与 Credit 科目后再落印。'
+          : `请先补全 Debit 与 Credit 双方的科目选择与正数金额后再落印（可点「填入 ${fmtAmount(task.amount)}」快捷填入）。`;
+        feedback.textContent = quickHint;
         preview.hidden = true;
         updateNextPrompt(false);
         firstInvalid.focus();
         return;
       }
 
-      const task = tasks[activeIdx];
       const drVal = drSelect.value;
       const crVal = crSelect.value;
       const drAmt = parseAmount(drAmtInput.value);
@@ -776,9 +878,15 @@
       }
 
       if (drAmt !== task.amount) {
+        const trapAmtMsg =
+          task.amountTraps && (task.amountTraps[String(drAmt)] || task.amountTraps[fmtAmount(drAmt)]);
         feedback.hidden = false;
         feedback.classList.add('is-wrong');
-        feedback.textContent = `Debit 与 Credit 已配平，但金额与题干交易额（${fmtAmount(task.amount)} ${unit}）不符，请核对数字。`;
+        feedback.textContent =
+          trapAmtMsg ||
+          (task.hideQuickAmount
+            ? `Debit 与 Credit 已配平，但金额（${fmtAmount(drAmt)} ${unit}）与本题应落印金额不符，请按题干条件重新核算。`
+            : `Debit 与 Credit 已配平，但金额与题干交易额（${fmtAmount(task.amount)} ${unit}）不符，请核对数字。`);
         preview.hidden = true;
         updateNextPrompt(false);
         drAmtInput.focus();
@@ -831,6 +939,7 @@
     });
 
     resetBtn?.addEventListener('click', () => loadTask(activeIdx, { forceClear: true }));
+    renderJurisBar();
     loadTask(0);
   }
 
@@ -903,7 +1012,7 @@
       const rawOptions = (variant && variant.options) || sc.options || [];
       return {
         num: sc.num,
-        short: sc.short,
+        short: (variant && variant.short) || sc.short,
         tag: interpCurrency(rawTag, cur),
         prompt: interpCurrency(rawPrompt, cur),
         correct: rawCorrect,
@@ -933,7 +1042,7 @@
             )}">${j.label}</button>`
         )
         .join('');
-      jurisEl.innerHTML = `<span class="ac-sim-juris-label">题设公司法域</span><div class="ac-sim-juris-group" role="group" aria-label="切换题设公司所在法域">${btns}</div>`;
+      jurisEl.innerHTML = `<span class="ac-sim-juris-label">${spec.jurisLabel || '题设公司法域'}</span><div class="ac-sim-juris-group" role="group" aria-label="切换题设法域">${btns}</div>`;
       jurisEl.querySelectorAll('[data-juris-id]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const nextJ = btn.dataset.jurisId;
@@ -949,10 +1058,11 @@
       const solvedSet = getSolvedSet();
       navEl.innerHTML = '';
       scenarios.forEach((sc, idx) => {
+        const res = resolveScenario(sc);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'ac-sim-nav-btn';
-        btn.textContent = `${sc.num} ${sc.short}`;
+        btn.textContent = `${sc.num} ${res.short}`;
         btn.setAttribute('aria-pressed', String(idx === activeIdx));
         if (solvedSet.has(idx)) {
           btn.dataset.done = 'true';
@@ -1048,10 +1158,11 @@
       }
 
       const nextIdx = nextUnsolvedIndex();
+      const nextResolved = nextIdx !== -1 ? resolveScenario(scenarios[nextIdx]) : null;
       const nextBtnHtml =
-        nextIdx !== -1
-          ? `<button type="button" class="ac-sim-next-btn" data-sim-next="${nextIdx}">下一情形 · ${scenarios[nextIdx].num} ${scenarios[nextIdx].short} →</button>`
-          : `<span class="ac-sim-all-done">全部 ${scenarios.length} 组情形已完成</span>`;
+        nextResolved
+          ? `<button type="button" class="ac-sim-next-btn" data-sim-next="${nextIdx}">下一题 · ${nextResolved.num} ${nextResolved.short} →</button>`
+          : `<span class="ac-sim-all-done">本法域全部 ${scenarios.length} 题已完成</span>`;
       const verdictLead = revealed ? '标准落位：' : '判断准确：';
 
       resultEl.innerHTML = `
@@ -1156,10 +1267,449 @@
     loadScenario(0);
   }
 
+  /* ---------- 7. Posting Pipeline: Source Docs → Journal → Sub-ledgers → Trial Balance ---------- */
+  let pipeUid = 0;
+  function initLedgerPipeline(root) {
+    const dataNode = root.querySelector('script[type="application/json"]');
+    if (!dataNode) return;
+    let spec;
+    try {
+      spec = JSON.parse(dataNode.textContent);
+    } catch {
+      return;
+    }
+    const accounts = spec.accounts || [];
+    const steps = spec.steps || [];
+    if (!accounts.length || !steps.length) return;
+
+    const shell = root.querySelector('[data-pipe-shell]');
+    const fallback = root.querySelector('[data-pipe-fallback]');
+    const stepsEl = root.querySelector('[data-pipe-steps]');
+    const prevBtn = root.querySelector('[data-pipe-prev]');
+    const nextBtn = root.querySelector('[data-pipe-next]');
+    const counterEl = root.querySelector('[data-pipe-counter]');
+    const leftEl = root.querySelector('[data-pipe-left]');
+    const rightEl = root.querySelector('[data-pipe-right]');
+    if (!shell || !stepsEl || !leftEl || !rightEl) return;
+
+    if (fallback) fallback.hidden = true;
+    shell.hidden = false;
+
+    const uid = ++pipeUid;
+    const acctMap = new Map(accounts.map((a) => [a.code, a]));
+    let currentStep = steps.length - 1;
+
+    function computeState(upTo) {
+      const bal = new Map(accounts.map((a) => [a.code, 0]));
+      const stepDelta = new Map();
+      const stepSide = new Map();
+      const subBal = {
+        ar: new Map((spec.subledgers?.ar || []).map((s) => [s.id, 0])),
+        ap: new Map((spec.subledgers?.ap || []).map((s) => [s.id, 0])),
+      };
+      const stepSubDelta = new Map();
+
+      for (let i = 0; i <= upTo; i++) {
+        const st = steps[i];
+        (st.entries || []).forEach((e) => {
+          const acc = acctMap.get(e.code);
+          if (!acc) return;
+          const signed = e.side === acc.normal ? e.amount : -e.amount;
+          bal.set(e.code, (bal.get(e.code) || 0) + signed);
+          if (i === upTo) {
+            stepDelta.set(e.code, (stepDelta.get(e.code) || 0) + signed);
+            stepSide.set(e.code, e.side);
+          }
+        });
+        (st.subMoves || []).forEach((m) => {
+          const grp = subBal[m.group];
+          if (!grp) return;
+          grp.set(m.id, (grp.get(m.id) || 0) + m.delta);
+          if (i === upTo) {
+            stepSubDelta.set(`${m.group}:${m.id}`, (stepSubDelta.get(`${m.group}:${m.id}`) || 0) + m.delta);
+          }
+        });
+      }
+      return { bal, stepDelta, stepSide, subBal, stepSubDelta };
+    }
+
+    function renderStepButtons() {
+      stepsEl.innerHTML = '';
+      steps.forEach((st, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ac-pipe-step-btn';
+        btn.textContent = st.short;
+        btn.setAttribute('aria-pressed', String(idx === currentStep));
+        if (idx < currentStep) btn.dataset.posted = 'true';
+        btn.addEventListener('click', () => {
+          currentStep = idx;
+          render();
+        });
+        stepsEl.append(btn);
+      });
+      if (prevBtn) prevBtn.disabled = currentStep <= 0;
+      if (nextBtn) nextBtn.disabled = currentStep >= steps.length - 1;
+      if (counterEl) counterEl.textContent = `已过账 ${currentStep + 1} / ${steps.length} 笔`;
+    }
+
+    function render() {
+      renderStepButtons();
+      const st = steps[currentStep];
+      const { bal, stepDelta, stepSide, subBal, stepSubDelta } = computeState(currentStep);
+
+      const docsHtml = (st.docs || []).map((d) => `<span class="ac-pipe-doc-chip">${d}</span>`).join('');
+      const entryRows = (st.entries || [])
+        .map((e) => {
+          const acc = acctMap.get(e.code);
+          const subTag = e.sub ? `<span class="ac-pipe-subtag">明细：${e.sub}</span>` : '';
+          return `
+            <div class="ac-pipe-je-row is-${e.side}">
+              <span class="ac-pipe-je-side">${e.side === 'dr' ? 'Dr' : 'Cr'}</span>
+              <span class="ac-pipe-je-acct"><code>${e.code}</code> ${acc ? acc.name : ''}${subTag}</span>
+              <strong class="ac-pipe-je-amt">${fmtAmount(e.amount)}</strong>
+            </div>
+          `;
+        })
+        .join('');
+
+      function buildSubCard(title, groupKey, controlCode, tone) {
+        const list = spec.subledgers?.[groupKey] || [];
+        let sum = 0;
+        const rows = list
+          .map((item) => {
+            const v = subBal[groupKey].get(item.id) || 0;
+            sum += v;
+            const d = stepSubDelta.get(`${groupKey}:${item.id}`) || 0;
+            const dHtml = d ? `<em class="ac-pipe-delta ${d > 0 ? 'is-pos' : 'is-neg'}">${d > 0 ? '+' : '−'}${fmtAmount(Math.abs(d))}</em>` : '';
+            return `<li class="${d ? 'is-fresh' : ''}"><span>${item.name}</span><span>${dHtml}<strong>${fmtAmount(v)}</strong></span></li>`;
+          })
+          .join('');
+        const ctrlVal = bal.get(controlCode) || 0;
+        const ok = sum === ctrlVal;
+        return `
+          <article class="ac-pipe-sub-card">
+            <header class="ac-pipe-sub-head">
+              <h5>${title}</h5>
+              <span class="ac-dir-chip is-${tone}">${ok ? '≡ 总账核平' : '差异待查'}</span>
+            </header>
+            <ul class="ac-pipe-sub-list">${rows}</ul>
+            <footer class="ac-pipe-sub-foot">
+              <span>明细合计</span>
+              <strong>${fmtAmount(sum)} ＝ ${controlCode}</strong>
+            </footer>
+          </article>
+        `;
+      }
+
+      leftEl.innerHTML = `
+        <section class="ac-pipe-card">
+          <div class="ac-pipe-card-head">
+            <span class="ac-pipe-badge">① 原始凭证 ＋ ② 记账凭证</span>
+            <span class="ac-pipe-vmeta"><code>${st.voucher}</code> · ${st.date} · ${st.cashFlag}</span>
+          </div>
+          <div class="ac-pipe-docs">${docsHtml}</div>
+          <p class="ac-pipe-narr">${st.narrative}</p>
+          <div class="ac-pipe-je">${entryRows}</div>
+        </section>
+        <section class="ac-pipe-sub-wrap">
+          <div class="ac-pipe-card-head">
+            <span class="ac-pipe-badge">③ 统驭科目 ↔ 明细账并行咬合</span>
+            <span class="ac-pipe-vmeta">单位：${spec.unit || '港元'}</span>
+          </div>
+          <div class="ac-pipe-sub-grid">
+            ${buildSubCard('1120 应收账款明细', 'ar', '1120', 'dr')}
+            ${buildSubCard('2010 应付账款明细', 'ap', '2010', 'cr')}
+          </div>
+        </section>
+      `;
+
+      let drTot = 0;
+      let crTot = 0;
+      const tbRows = accounts
+        .map((acc) => {
+          const val = bal.get(acc.code) || 0;
+          const isDrBal = (acc.normal === 'dr' && val >= 0) || (acc.normal === 'cr' && val < 0);
+          const absVal = Math.abs(val);
+          if (isDrBal) drTot += absVal;
+          else crTot += absVal;
+          const delta = stepDelta.get(acc.code) || 0;
+          const side = stepSide.get(acc.code) || '';
+          const rowCls = delta !== 0 ? `is-fresh-${side}` : val === 0 ? 'is-zero' : '';
+          const deltaChip =
+            delta !== 0
+              ? `<span class="ac-tb-delta is-${side}">${delta > 0 ? '+' : '−'}${fmtAmount(Math.abs(delta))}</span>`
+              : '';
+          return `
+            <tr class="${rowCls}">
+              <th scope="row"><code>${acc.code}</code> ${acc.name}${deltaChip}</th>
+              <td class="is-num">${isDrBal && absVal > 0 ? fmtAmount(absVal) : '—'}</td>
+              <td class="is-num">${!isDrBal && absVal > 0 ? fmtAmount(absVal) : '—'}</td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      const rev = bal.get('4010') || 0;
+      const cogs = bal.get('5010') || 0;
+      const opex = bal.get('6010') || 0;
+      const profit = rev - cogs - opex;
+      const capId = `ac-pipe-tb-cap-${uid}`;
+
+      rightEl.innerHTML = `
+        <div class="ac-pipe-tb-panel">
+          <div class="ac-pipe-card-head">
+            <span class="ac-pipe-badge" id="${capId}">④ 调整前试算平衡表（截至 ${st.voucher}）</span>
+            <span class="ac-dir-chip is-dr">${drTot === crTot ? 'Σ Dr ＝ Σ Cr' : '失衡'}</span>
+          </div>
+          <div class="ac-tb-wrap" tabindex="0" role="region" aria-labelledby="${capId}">
+            <table class="ac-tb-table">
+              <thead>
+                <tr>
+                  <th scope="col">总账科目</th>
+                  <th scope="col" class="is-num">Debit 余额</th>
+                  <th scope="col" class="is-num">Credit 余额</th>
+                </tr>
+              </thead>
+              <tbody>${tbRows}</tbody>
+              <tfoot>
+                <tr class="is-total">
+                  <th scope="row">试算平衡合计</th>
+                  <td class="is-num"><strong>${fmtAmount(drTot)}</strong></td>
+                  <td class="is-num"><strong>${fmtAmount(crTot)}</strong></td>
+                </tr>
+                <tr class="is-profit">
+                  <th scope="row">调整前简化净利（收入 − 成本费用）</th>
+                  <td colspan="2" class="is-num"><strong>${fmtAmount(profit)} ${spec.unit || '港元'}</strong></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    prevBtn?.addEventListener('click', () => {
+      if (currentStep > 0) {
+        currentStep -= 1;
+        render();
+      }
+    });
+    nextBtn?.addEventListener('click', () => {
+      if (currentStep < steps.length - 1) {
+        currentStep += 1;
+        render();
+      }
+    });
+
+    render();
+  }
+
+  /* ---------- 8. Trial Balance 5 Blind Spots Audit Workbench ---------- */
+  let tbaUid = 0;
+  function initTrialBalanceAudit(root) {
+    const dataNode = root.querySelector('script[type="application/json"]');
+    if (!dataNode) return;
+    let spec;
+    try {
+      spec = JSON.parse(dataNode.textContent);
+    } catch {
+      return;
+    }
+    const accounts = spec.accounts || [];
+    const errors = spec.errors || [];
+    if (!accounts.length || !errors.length) return;
+
+    const shell = root.querySelector('[data-tba-shell]');
+    const fallback = root.querySelector('[data-tba-fallback]');
+    const parityEl = root.querySelector('[data-tba-parity]');
+    const progressEl = root.querySelector('[data-tba-progress]');
+    const fixAllBtn = root.querySelector('[data-tba-fix-all]');
+    const resetBtn = root.querySelector('[data-tba-reset]');
+    const leftEl = root.querySelector('[data-tba-left]');
+    const rightEl = root.querySelector('[data-tba-right]');
+    if (!shell || !leftEl || !rightEl) return;
+
+    if (fallback) fallback.hidden = true;
+    shell.hidden = false;
+
+    const uid = ++tbaUid;
+    const fixedSet = new Set();
+    let selectedIdx = 0;
+
+    function baseProfit() {
+      const m = new Map(accounts.map((a) => [a.code, a.polluted]));
+      return (m.get('4010') || 0) - (m.get('5010') || 0) - (m.get('6010') || 0);
+    }
+    const pollutedProfit = baseProfit();
+
+    function render() {
+      const bal = new Map(accounts.map((a) => [a.code, a.polluted]));
+      const totalDelta = new Map(accounts.map((a) => [a.code, 0]));
+      errors.forEach((err) => {
+        if (!fixedSet.has(err.id)) return;
+        Object.entries(err.deltas || {}).forEach(([code, d]) => {
+          bal.set(code, (bal.get(code) || 0) + d);
+          totalDelta.set(code, (totalDelta.get(code) || 0) + d);
+        });
+      });
+
+      const activeErr = errors[selectedIdx] || errors[0];
+      const activeCodes = new Set(Object.keys(activeErr.deltas || {}));
+      const activeFixed = fixedSet.has(activeErr.id);
+
+      let drTot = 0;
+      let crTot = 0;
+      accounts.forEach((acc) => {
+        const v = bal.get(acc.code) || 0;
+        if (acc.normal === 'dr') drTot += v;
+        else crTot += v;
+      });
+      const curProfit = (bal.get('4010') || 0) - (bal.get('5010') || 0) - (bal.get('6010') || 0);
+      const profitDiff = curProfit - pollutedProfit;
+
+      if (parityEl) {
+        parityEl.textContent =
+          drTot === crTot
+            ? `试算校验：${fmtAmount(drTot)} ＝ ${fmtAmount(crTot)}（表面始终配平）`
+            : '试算失衡';
+      }
+      if (progressEl) {
+        progressEl.textContent = `已修复 ${fixedSet.size} / ${errors.length} 处隐形错账`;
+      }
+      if (fixAllBtn) fixAllBtn.disabled = fixedSet.size === errors.length;
+      if (resetBtn) resetBtn.disabled = fixedSet.size === 0;
+
+      const listHtml = errors
+        .map((err, idx) => {
+          const isFixed = fixedSet.has(err.id);
+          const isSel = idx === selectedIdx;
+          return `
+            <div class="ac-tba-item${isSel ? ' is-selected' : ''}${isFixed ? ' is-fixed' : ''}" data-tba-row="${idx}">
+              <button type="button" class="ac-tba-select" data-tba-select="${idx}" aria-pressed="${String(isSel)}">
+                <span class="ac-tba-num">${err.num}</span>
+                <span class="ac-tba-kind">${err.kind}</span>
+                <span class="ac-tba-short">${err.short}</span>
+              </button>
+              <button type="button" class="ac-tba-toggle${isFixed ? ' is-on' : ''}" data-tba-toggle="${err.id}" aria-pressed="${String(isFixed)}">
+                ${isFixed ? '已更正 ✓' : '应用更正'}
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+
+      leftEl.innerHTML = `
+        <div class="ac-tba-list" role="group" aria-label="五类试算平衡盲区清单">${listHtml}</div>
+        <article class="ac-tba-detail${activeFixed ? ' is-fixed' : ''}">
+          <header class="ac-tba-detail-head">
+            <strong>线索 ${activeErr.num} · ${activeErr.kind}</strong>
+            <span class="ac-dir-chip is-${activeFixed ? 'dr' : 'cr'}">${activeFixed ? '已应用至右表' : '潜伏于配平试算表'}</span>
+          </header>
+          <p class="ac-tba-ev">${activeErr.evidence}</p>
+          <div class="ac-tba-entries">
+            <div class="ac-tba-line is-wrong"><span>错录状态</span><code>${activeErr.wrongEntry}</code></div>
+            <div class="ac-tba-line is-fix"><span>更正分录</span><code>${activeErr.fixEntry}</code></div>
+          </div>
+          <p class="ac-tba-meta"><strong>法域提示：</strong>${activeErr.prcNote} <strong>${activeErr.caughtBy}</strong></p>
+        </article>
+      `;
+
+      leftEl.querySelectorAll('[data-tba-select]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedIdx = Number(btn.dataset.tbaSelect);
+          render();
+        });
+      });
+      leftEl.querySelectorAll('[data-tba-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.tbaToggle;
+          const idx = errors.findIndex((e) => e.id === id);
+          if (idx !== -1) selectedIdx = idx;
+          if (fixedSet.has(id)) fixedSet.delete(id);
+          else fixedSet.add(id);
+          render();
+        });
+      });
+
+      const tbRows = accounts
+        .map((acc) => {
+          const val = bal.get(acc.code) || 0;
+          const d = totalDelta.get(acc.code) || 0;
+          const touchedBySel = activeCodes.has(acc.code);
+          const rowCls = touchedBySel ? (activeFixed ? 'is-fresh-dr' : 'is-focus-warn') : '';
+          const dStr = d === 0 ? '—' : `${d > 0 ? '+' : '−'}${fmtAmount(Math.abs(d))}`;
+          const dCls = d > 0 ? 'is-pos' : d < 0 ? 'is-neg' : '';
+          return `
+            <tr class="${rowCls}">
+              <th scope="row"><code>${acc.code}</code> ${acc.name}</th>
+              <td class="is-num">${acc.normal === 'dr' ? fmtAmount(val) : '—'}</td>
+              <td class="is-num">${acc.normal === 'cr' ? fmtAmount(val) : '—'}</td>
+              <td class="is-num ac-tba-dcell ${dCls}">${dStr}</td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      const capId = `ac-tba-cap-${uid}`;
+      const pDiffStr =
+        profitDiff === 0
+          ? '尚未修正（虚低 100,000）'
+          : `较疑点表回正 ${profitDiff > 0 ? '+' : '−'}${fmtAmount(Math.abs(profitDiff))}`;
+
+      rightEl.innerHTML = `
+        <div class="ac-pipe-tb-panel">
+          <div class="ac-pipe-card-head">
+            <span class="ac-pipe-badge" id="${capId}">实时试算平衡表（单位：${spec.unit || '港元'}）</span>
+            <span class="ac-pipe-vmeta">浅底标示当前线索关联科目</span>
+          </div>
+          <div class="ac-tb-wrap" tabindex="0" role="region" aria-labelledby="${capId}">
+            <table class="ac-tb-table ac-tba-table">
+              <thead>
+                <tr>
+                  <th scope="col">总账科目</th>
+                  <th scope="col" class="is-num">Debit</th>
+                  <th scope="col" class="is-num">Credit</th>
+                  <th scope="col" class="is-num">累计更正</th>
+                </tr>
+              </thead>
+              <tbody>${tbRows}</tbody>
+              <tfoot>
+                <tr class="is-total">
+                  <th scope="row">试算合计（Dr ＝ Cr）</th>
+                  <td class="is-num"><strong>${fmtAmount(drTot)}</strong></td>
+                  <td class="is-num"><strong>${fmtAmount(crTot)}</strong></td>
+                  <td class="is-num"><strong>配平</strong></td>
+                </tr>
+                <tr class="is-profit">
+                  <th scope="row">调整前净利</th>
+                  <td colspan="3" class="is-num"><strong>${fmtAmount(curProfit)} ${spec.unit || '港元'}</strong> <span class="ac-tba-pnote">（${pDiffStr}）</span></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    fixAllBtn?.addEventListener('click', () => {
+      errors.forEach((e) => fixedSet.add(e.id));
+      render();
+    });
+    resetBtn?.addEventListener('click', () => {
+      fixedSet.clear();
+      render();
+    });
+
+    render();
+  }
+
   document.querySelectorAll('[data-ac-tabs]').forEach(initTabs);
   document.querySelectorAll('[data-ac-booklet]').forEach(initBooklet);
   document.querySelectorAll('[data-ac-quiz]').forEach(initQuiz);
   document.querySelectorAll('[data-ac-flow]').forEach(initFlowLens);
   document.querySelectorAll('[data-ac-stamp]').forEach(initStampDrill);
   document.querySelectorAll('[data-ac-coa-sim]').forEach(initCoaSimulator);
+  document.querySelectorAll('[data-ac-pipeline]').forEach(initLedgerPipeline);
+  document.querySelectorAll('[data-ac-tb-audit]').forEach(initTrialBalanceAudit);
 })();
