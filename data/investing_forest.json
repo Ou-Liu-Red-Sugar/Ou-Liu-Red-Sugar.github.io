@@ -1,35 +1,35 @@
 {
   "meta": {
-    "graph_version": 49,
+    "graph_version": 50,
     "schema_version": "2.0",
     "graph_updated_at": "2026-12-09",
     "latest_company_as_of": "2026-12-09",
     "snapshot_date": "2026-12-09",
-    "exported_at": "2026-12-09T15:19:38Z",
+    "exported_at": "2026-12-09T15:51:49Z",
     "identity": "以业务与量为节点的市场三张图（利润表：景气与供需传导；资产负债表：存量、份额与断崖边界；现金流量表：造血、筹资水龙头与反身回路）及第四层跨表勾稽。只放事实、测量与写定规则，不含任何公司的路径、权重或目标价。",
     "stats": {
       "companies": 29,
       "niches": 1,
-      "sensors": 30,
-      "entities": 71,
+      "sensors": 47,
+      "entities": 84,
       "modules": 22,
-      "quantities": 458,
-      "income_links": 176,
-      "balance_relations": 86,
-      "cashflow_links": 153,
-      "total_links": 415,
-      "funding_edges": 104,
-      "mirror_entries": 24,
-      "consolidations": 6,
-      "temporal_lead_pairs": 120,
+      "quantities": 505,
+      "income_links": 190,
+      "balance_relations": 99,
+      "cashflow_links": 159,
+      "total_links": 448,
+      "funding_edges": 122,
+      "mirror_entries": 28,
+      "consolidations": 8,
+      "temporal_lead_pairs": 121,
       "systems": 7,
       "couplings": 11,
       "identities": 8,
-      "module_edges": 56,
+      "module_edges": 63,
       "loops": 16,
-      "module_loops": 59,
-      "chokepoints": 11,
-      "chokepoint_pairs": 135,
+      "module_loops": 90,
+      "chokepoints": 14,
+      "chokepoint_pairs": 295,
       "monsoons": 10,
       "boundaries": 42,
       "postures": 17,
@@ -206,7 +206,7 @@
       "companies": [
         "UNH"
       ],
-      "quantity_count": 64
+      "quantity_count": 74
     },
     {
       "id": "M.INDUSTRIAL",
@@ -217,7 +217,7 @@
         "CAT",
         "CMI"
       ],
-      "quantity_count": 24
+      "quantity_count": 37
     },
     {
       "id": "M.PHARMA",
@@ -227,7 +227,7 @@
       "companies": [
         "LLY"
       ],
-      "quantity_count": 9
+      "quantity_count": 16
     },
     {
       "id": "M.DEFENSE",
@@ -243,7 +243,7 @@
       "statement": "income",
       "tier": 3,
       "companies": [],
-      "quantity_count": 3
+      "quantity_count": 9
     },
     {
       "id": "M.AERO-DEF",
@@ -253,7 +253,7 @@
       "companies": [
         "RTX"
       ],
-      "quantity_count": 14
+      "quantity_count": 25
     },
     {
       "id": "M.BANKING",
@@ -295,6 +295,12 @@
     {
       "from": "M.AIRLINE",
       "to": "M.AERO-DEF",
+      "count": 2,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.AIRLINE",
+      "to": "M.BANKING",
       "count": 1,
       "primary_statement": "income"
     },
@@ -337,6 +343,12 @@
     {
       "from": "M.CLOUD-REV",
       "to": "M.EQUITY",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.CLOUD-REV",
+      "to": "M.INDUSTRIAL",
       "count": 1,
       "primary_statement": "income"
     },
@@ -545,6 +557,18 @@
       "primary_statement": "cashflow"
     },
     {
+      "from": "M.HEALTH",
+      "to": "M.ASSET-MGMT",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.HEALTH",
+      "to": "M.CREDIT",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
       "from": "M.HEALTH-COST",
       "to": "M.HEALTH",
       "count": 15,
@@ -553,7 +577,7 @@
     {
       "from": "M.MACRO",
       "to": "M.AIRLINE",
-      "count": 1,
+      "count": 3,
       "primary_statement": "income"
     },
     {
@@ -593,8 +617,20 @@
       "primary_statement": "income"
     },
     {
+      "from": "M.MACRO",
+      "to": "M.INDUSTRIAL",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
       "from": "M.MEMORY",
       "to": "M.FOUNDRY",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.MEMORY",
+      "to": "M.HEALTH",
       "count": 1,
       "primary_statement": "income"
     },
@@ -620,6 +656,12 @@
       "from": "M.NEOCLOUD",
       "to": "M.OEM",
       "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.PHARMA",
+      "to": "M.HEALTH",
+      "count": 2,
       "primary_statement": "income"
     },
     {
@@ -666,8 +708,8 @@
         }
       ],
       "residual": 0.1,
-      "chokepoint_count": 5,
-      "exposure_count": 9
+      "chokepoint_count": 8,
+      "exposure_count": 11
     },
     {
       "id": "APO",
@@ -700,8 +742,8 @@
         }
       ],
       "residual": 0.1,
-      "chokepoint_count": 0,
-      "exposure_count": 9
+      "chokepoint_count": 3,
+      "exposure_count": 11
     },
     {
       "id": "ARES",
@@ -778,8 +820,8 @@
         }
       ],
       "residual": 0.05,
-      "chokepoint_count": 1,
-      "exposure_count": 10
+      "chokepoint_count": 4,
+      "exposure_count": 12
     },
     {
       "id": "AVGO",
@@ -817,8 +859,8 @@
         }
       ],
       "residual": 0.06,
-      "chokepoint_count": 0,
-      "exposure_count": 9
+      "chokepoint_count": 3,
+      "exposure_count": 11
     },
     {
       "id": "BLK",
@@ -851,8 +893,8 @@
         }
       ],
       "residual": 0.08,
-      "chokepoint_count": 0,
-      "exposure_count": 9
+      "chokepoint_count": 2,
+      "exposure_count": 11
     },
     {
       "id": "CAT",
@@ -895,8 +937,8 @@
         }
       ],
       "residual": 0.05,
-      "chokepoint_count": 1,
-      "exposure_count": 11
+      "chokepoint_count": 4,
+      "exposure_count": 13
     },
     {
       "id": "CEG",
@@ -978,8 +1020,8 @@
         }
       ],
       "residual": 0.08,
-      "chokepoint_count": 1,
-      "exposure_count": 11
+      "chokepoint_count": 4,
+      "exposure_count": 13
     },
     {
       "id": "CRWV",
@@ -1022,8 +1064,8 @@
         }
       ],
       "residual": 0.1,
-      "chokepoint_count": 2,
-      "exposure_count": 10
+      "chokepoint_count": 5,
+      "exposure_count": 12
     },
     {
       "id": "DLR",
@@ -1100,8 +1142,8 @@
         }
       ],
       "residual": 0.06,
-      "chokepoint_count": 0,
-      "exposure_count": 10
+      "chokepoint_count": 3,
+      "exposure_count": 12
     },
     {
       "id": "GOOGL",
@@ -1144,8 +1186,8 @@
         }
       ],
       "residual": 0.1,
-      "chokepoint_count": 6,
-      "exposure_count": 9
+      "chokepoint_count": 9,
+      "exposure_count": 11
     },
     {
       "id": "GS",
@@ -1222,8 +1264,8 @@
         }
       ],
       "residual": 0.05,
-      "chokepoint_count": 1,
-      "exposure_count": 10
+      "chokepoint_count": 4,
+      "exposure_count": 12
     },
     {
       "id": "JPM",
@@ -1256,8 +1298,8 @@
         }
       ],
       "residual": 0.08,
-      "chokepoint_count": 10,
-      "exposure_count": 9
+      "chokepoint_count": 13,
+      "exposure_count": 11
     },
     {
       "id": "LLY",
@@ -1295,8 +1337,8 @@
         }
       ],
       "residual": 0.1,
-      "chokepoint_count": 5,
-      "exposure_count": 10
+      "chokepoint_count": 8,
+      "exposure_count": 12
     },
     {
       "id": "META",
@@ -1334,8 +1376,8 @@
         }
       ],
       "residual": 0.06,
-      "chokepoint_count": 0,
-      "exposure_count": 9
+      "chokepoint_count": 3,
+      "exposure_count": 11
     },
     {
       "id": "MSFT",
@@ -1373,8 +1415,8 @@
         }
       ],
       "residual": 0.06,
-      "chokepoint_count": 0,
-      "exposure_count": 9
+      "chokepoint_count": 3,
+      "exposure_count": 11
     },
     {
       "id": "MU",
@@ -1412,8 +1454,8 @@
         }
       ],
       "residual": 0.06,
-      "chokepoint_count": 0,
-      "exposure_count": 10
+      "chokepoint_count": 3,
+      "exposure_count": 12
     },
     {
       "id": "NOW",
@@ -1490,8 +1532,8 @@
         }
       ],
       "residual": 0.08,
-      "chokepoint_count": 0,
-      "exposure_count": 10
+      "chokepoint_count": 3,
+      "exposure_count": 12
     },
     {
       "id": "ORCL",
@@ -1529,8 +1571,8 @@
         }
       ],
       "residual": 0.06,
-      "chokepoint_count": 0,
-      "exposure_count": 9
+      "chokepoint_count": 3,
+      "exposure_count": 11
     },
     {
       "id": "RTX",
@@ -1573,8 +1615,8 @@
         }
       ],
       "residual": 0.13,
-      "chokepoint_count": 5,
-      "exposure_count": 12
+      "chokepoint_count": 8,
+      "exposure_count": 14
     },
     {
       "id": "SCHW",
@@ -1651,8 +1693,8 @@
         }
       ],
       "residual": 0.05,
-      "chokepoint_count": 1,
-      "exposure_count": 10
+      "chokepoint_count": 4,
+      "exposure_count": 12
     },
     {
       "id": "UNH",
@@ -1812,11 +1854,24 @@
         }
       ],
       "residual": 0.05,
-      "chokepoint_count": 1,
-      "exposure_count": 10
+      "chokepoint_count": 4,
+      "exposure_count": 12
     }
   ],
   "sensors": [
+    {
+      "id": "ABBV",
+      "name": "AbbVie Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "医药",
+      "sector_group": "healthcare",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 6,
+      "mirror_count": 2,
+      "admission_short": "美国头部生物制药与医美巨头，处于特药高额返利、PBM/医保议价（IRA 医保谈判）与大额并购举债的交汇点，在 M.PHARMA 模块提供 Skyrizi/Rinvoq 特药放量、651…"
+    },
     {
       "id": "ADBE",
       "name": "Adobe Inc.",
@@ -1892,8 +1947,21 @@
       "fcf_basis": "对冲",
       "escalation_triggered": false,
       "kpi_count": 7,
-      "mirror_count": 1,
+      "mirror_count": 2,
       "admission_short": "作为美国高端个人与中小企业闭环支付及发卡样本，与近次级样本 COF 构成消费信贷分层对照（ME.CONSUMER-CREDIT-BIFURCATION）…"
+    },
+    {
+      "id": "BA",
+      "name": "The Boeing Company",
+      "as_of": "2026-09-30",
+      "primary_module_name": "航空航天与国防制造",
+      "sector_group": "industrial-power",
+      "ocf_basis": "投机",
+      "fcf_basis": "庞氏",
+      "escalation_triggered": true,
+      "kpi_count": 8,
+      "mirror_count": 3,
+      "admission_short": "全球双寡头干线客机制造商与美国核心防务承包商，在 M.AERO-DEF 模块提供商用机身交付瓶颈与固定价防务亏损的整机端样本；其 675.02 亿美元客户预付款与进度账单（9M 贡献 OCF +81.13 亿美元…"
     },
     {
       "id": "BAC",
@@ -1922,6 +1990,19 @@
       "admission_short": "全球规模最大的另类资管机构（总 AUM 1.368 万亿美元），其 Credit & Insurance（BXCI 4,800 亿美元）与旗舰私募信贷工具 BCRED（净值 411 亿美元）及商业地产 BREIT…"
     },
     {
+      "id": "CI",
+      "name": "The Cigna Group",
+      "as_of": "2026-09-30",
+      "primary_module_name": "医疗支付与服务",
+      "sector_group": "healthcare",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 6,
+      "mirror_count": 2,
+      "admission_short": "美国头部商业自保雇主（ASO）险企与全球最大独立型 PBM / 特药平台之一（Evernorth / Express Scripts / Accredo）…"
+    },
+    {
       "id": "COF",
       "name": "Capital One Financial Corporation",
       "as_of": "2026-09-30",
@@ -1948,6 +2029,32 @@
       "admission_short": "全球规模最大的企业级 CRM 与应用 SaaS 厂商（TTM 营收 453.09 亿美元、总 RPO 653 亿美元），作为企业软件 AI 变现端与超大规模云商基础设施采购对手方…"
     },
     {
+      "id": "CSX",
+      "name": "CSX Corporation",
+      "as_of": "2026-09-30",
+      "primary_module_name": "机械、建筑、矿业与发电设备",
+      "sector_group": "industrial-power",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": false,
+      "kpi_count": 6,
+      "mirror_count": 4,
+      "admission_short": "美国东部两大一级铁路之一（运营密西西比河以东 26 州约 20,000 英里路网及北美最大散装液化品卡车商 Quality Carriers），与西部 UNP 构成全美东西部实体货运双温度计…"
+    },
+    {
+      "id": "CVS",
+      "name": "CVS Health Corporation",
+      "as_of": "2026-09-30",
+      "primary_module_name": "医疗支付与服务",
+      "sector_group": "healthcare",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 7,
+      "mirror_count": 2,
+      "admission_short": "美国唯一横跨全美零售药房（Pharmacy & Consumer Wellness）、头部 PBM（CVS Caremark / Health Services）与大型综合医保（Aetna / Health Care…"
+    },
+    {
       "id": "CVX",
       "name": "Chevron Corporation",
       "as_of": "2026-09-30",
@@ -1957,8 +2064,21 @@
       "fcf_basis": "对冲",
       "escalation_triggered": false,
       "kpi_count": 7,
-      "mirror_count": 1,
+      "mirror_count": 2,
       "admission_short": "作为全球一体化跨国油气巨头（TTM 营收 2,333.33 亿美元、净油气当量产量 3,980 MBOED），直接提供高油价冲击下的上游资本开支纪律、成品油裂解价差、股东回报现金流覆盖与表内去杠杆硬读数…"
+    },
+    {
+      "id": "DAL",
+      "name": "Delta Air Lines, Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "航空运输与燃料",
+      "sector_group": "industrial-power",
+      "ocf_basis": "对冲",
+      "fcf_basis": "投机",
+      "escalation_triggered": true,
+      "kpi_count": 8,
+      "mirror_count": 5,
+      "admission_short": "美国最大盈利干线航司兼自营炼厂运营方（Monroe Trainer 炼厂），同时是 American Express（AXP）最大联名卡里程合作方及 Delta TechOps 第三方发动机 MRO 提供商…"
     },
     {
       "id": "DELL",
@@ -1972,6 +2092,19 @@
       "kpi_count": 8,
       "mirror_count": 4,
       "admission_short": "全球头部 AI 服务器与企业基础设施 OEM，同时运营大规模设备金融子公司 Dell Financial Services（DFS），在 M.OEM 模块补齐服务器整机与上游芯片/存储之间的账期传导、存货吸收与客户授信账本…"
+    },
+    {
+      "id": "ELV",
+      "name": "Elevance Health, Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "医疗支付与服务",
+      "sector_group": "healthcare",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 7,
+      "mirror_count": 2,
+      "admission_short": "美国最大商业蓝十字蓝盾系与 Medicaid 综合医疗支付方，同时运营 Carelon（CarelonRx 与 Carelon Services）内部健康服务平台并外包核心 PBM 履约给 CVS CaremarkPCS…"
     },
     {
       "id": "EQIX",
@@ -2013,6 +2146,58 @@
       "admission_short": "作为全球核心上市铜矿龙头及美国约 70% 精炼铜供应方（合并总资产 614.79 亿美元），直接监测 AI 数据中心与电网扩建背后的上游铜矿物理供给刚性、Grasberg 矿难恢复滞后、美洲扩建长达数年的资本周期…"
     },
     {
+      "id": "FDX",
+      "name": "FedEx Corporation",
+      "as_of": "2026-09-30",
+      "primary_module_name": "机械、建筑、矿业与发电设备",
+      "sector_group": "industrial-power",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 7,
+      "mirror_count": 3,
+      "admission_short": "全球最大航空快递与北美核心地面包裹运营商，已于 2026-06-01 完成 FedEx Freight 零担货运分拆并将财年结账日由 5 月 31 日改制为自然年 12 月 31 日（本季 10-Q 实际截止日为…"
+    },
+    {
+      "id": "GE",
+      "name": "GE Aerospace (General Electric Company)",
+      "as_of": "2026-09-30",
+      "primary_module_name": "航空航天与国防制造",
+      "sector_group": "industrial-power",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 7,
+      "mirror_count": 3,
+      "admission_short": "全球装机规模最大的商用与军用航空发动机龙头（约 50,000 台商用与 30,000 台军用装机），在 M.AERO-DEF 模块与 RTX 构成航空发动机双样本交叉印证…"
+    },
+    {
+      "id": "HCA",
+      "name": "HCA Healthcare, Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "医疗支付与服务",
+      "sector_group": "healthcare",
+      "ocf_basis": "对冲",
+      "fcf_basis": "投机",
+      "escalation_triggered": true,
+      "kpi_count": 6,
+      "mirror_count": 2,
+      "admission_short": "美国最大营利性医院运营商（189 家医院、约 2,600 个门诊与急诊网点），处于医疗服务供给与商保/医保支付的对账枢纽，为 M.HEALTH 模块提供同店诊疗量、每等价住院日收入、无保险激增、州 Medicaid…"
+    },
+    {
+      "id": "HUM",
+      "name": "Humana Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "医疗支付与服务",
+      "sector_group": "healthcare",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 6,
+      "mirror_count": 2,
+      "admission_short": "美国最纯正的政府医疗险（Medicare Advantage 及 Part D）支付方（83% 以上保费及服务收入来自联邦政府合约），兼营 CenterWell 基层医疗与药房…"
+    },
+    {
       "id": "IBKR",
       "name": "Interactive Brokers Group, Inc.",
       "as_of": "2026-09-30",
@@ -2052,6 +2237,19 @@
       "admission_short": "作为实体档案仓储现金牛与超大规模数据中心高杠杆转型 REIT，补齐 ME.HYPERSCALER-OFFBS-VS-DC-LANDLORDS 高收益债房东端镜像…"
     },
     {
+      "id": "ISRG",
+      "name": "Intuitive Surgical, Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "医疗支付与服务",
+      "sector_group": "healthcare",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": false,
+      "kpi_count": 6,
+      "mirror_count": 3,
+      "admission_short": "全球微创手术机器人龙头（da Vinci 与 Ion 系统），在 M.HEALTH 模块充当医院资本开支意愿（直购 vs 经营租赁切换）、手术量高频温度（含减重手术受 GLP-1 替代及 ACA…"
+    },
+    {
       "id": "KKR",
       "name": "KKR & Co. Inc.",
       "as_of": "2026-09-30",
@@ -2063,6 +2261,19 @@
       "kpi_count": 7,
       "mirror_count": 2,
       "admission_short": "兼具大型私募信贷/资产支持金融平台（Credit & Liquid Strategies 3,366 亿美元）与全资寿险资产负债表（Global Atlantic 保险资产 2,680 亿美元）的双引擎探针…"
+    },
+    {
+      "id": "LMT",
+      "name": "Lockheed Martin Corporation",
+      "as_of": "2026-09-27",
+      "primary_module_name": "航空航天与国防制造",
+      "sector_group": "industrial-power",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 7,
+      "mirror_count": 3,
+      "admission_short": "美国最大防务主承包商（70% 营收来自美国政府、27% 来自 F-35 旗舰项目），在 M.AERO-DEF 模块补齐纯防务与导弹产能主线样本，直接校准 B.DEF.SPEND-TURN 边界…"
     },
     {
       "id": "LRCX",
@@ -2195,6 +2406,58 @@
       "admission_short": "按用量计费的云数据与 AI 平台核心样本（TTM 营收 59.57 亿美元、RPO 95.69 亿美元），直接运行于 AWS、Azure 与 GCP 之上并签有逾百亿美元多年度云算力最低采购承诺…"
     },
     {
+      "id": "TMO",
+      "name": "Thermo Fisher Scientific Inc.",
+      "as_of": "2026-09-26",
+      "primary_module_name": "医药",
+      "sector_group": "healthcare",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": false,
+      "kpi_count": 6,
+      "mirror_count": 1,
+      "admission_short": "全球生命科学工具、生物制药耗材与 CDMO/临床研究服务（CRO）龙头，处于药企研发与产能投入的最上游，在 M.PHARMA 模块提供生物制药需求温度、学术政府拨款景气、中国区生命科学资本开支以及并购型资本结构（商誉无形占比与跨币种债务…"
+    },
+    {
+      "id": "UAL",
+      "name": "United Airlines Holdings, Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "航空运输与燃料",
+      "sector_group": "industrial-power",
+      "ocf_basis": "对冲",
+      "fcf_basis": "庞氏",
+      "escalation_triggered": true,
+      "kpi_count": 8,
+      "mirror_count": 5,
+      "admission_short": "美国最大国际干线航司兼 Boeing 最大宽窄体买方之一（确定机队订单 552 架、含 351 架波音），无自营炼厂且无燃油套保，在 M.AIRLINE 模块与 DAL 构成“全油价裸奔 + 重资产高杠杆扩张 +…"
+    },
+    {
+      "id": "UNP",
+      "name": "Union Pacific Corporation",
+      "as_of": "2026-09-30",
+      "primary_module_name": "机械、建筑、矿业与发电设备",
+      "sector_group": "industrial-power",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 6,
+      "mirror_count": 4,
+      "admission_short": "美国西部最大一级铁路（覆盖 23 个西部州并直连墨西哥跨境货运），作为美国实体商品吞吐量与卡车运力收紧向铁路多式联运切换的高频温度计，直接校验 $97/bbl 布伦特油价冲击下的柴油成本与两个月滞后燃油附加费传导…"
+    },
+    {
+      "id": "UPS",
+      "name": "United Parcel Service, Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "机械、建筑、矿业与发电设备",
+      "sector_group": "industrial-power",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 7,
+      "mirror_count": 3,
+      "admission_short": "美国最大综合包裹快递运营商，与 AMZN 自建物流网络形成直接对手镜像（UPS 于 2026Q2 完成将最大客户 AMZN 货量较 2024 年削减逾 50% 的主动减量）…"
+    },
+    {
       "id": "VST",
       "name": "Vistra Corp.",
       "as_of": "2026-09-30",
@@ -2313,6 +2576,111 @@
   ],
   "top_chokepoints": [
     {
+      "quantity": "Q.HUM.medical_costs",
+      "name": "Humana 医疗成本",
+      "module": "M.HEALTH",
+      "module_name": "医疗支付与服务",
+      "statement": "income",
+      "affected_companies": [
+        "ADVANCED-NODE",
+        "AMZN",
+        "APO",
+        "ASML",
+        "AVGO",
+        "BLK",
+        "CAT",
+        "CMI",
+        "CRWV",
+        "GEV",
+        "GOOGL",
+        "INTC",
+        "JPM",
+        "LLY",
+        "META",
+        "MSFT",
+        "MU",
+        "NVDA",
+        "ORCL",
+        "RTX",
+        "TSM"
+      ],
+      "from_modules": [
+        "M.HEALTH-COST"
+      ],
+      "pair_count": 21,
+      "company_count": 21
+    },
+    {
+      "quantity": "Q.HUM.parent_cash",
+      "name": "Humana（HUM）母公司非受限现金与法定资本墙",
+      "module": "M.HEALTH",
+      "module_name": "医疗支付与服务",
+      "statement": "balance",
+      "affected_companies": [
+        "ADVANCED-NODE",
+        "AMZN",
+        "APO",
+        "ASML",
+        "AVGO",
+        "BLK",
+        "CAT",
+        "CMI",
+        "CRWV",
+        "GEV",
+        "GOOGL",
+        "INTC",
+        "JPM",
+        "LLY",
+        "META",
+        "MSFT",
+        "MU",
+        "NVDA",
+        "ORCL",
+        "RTX",
+        "TSM"
+      ],
+      "from_modules": [
+        "M.HEALTH-COST"
+      ],
+      "pair_count": 21,
+      "company_count": 21
+    },
+    {
+      "quantity": "Q.BLK.priv_cap",
+      "name": "BlackRock 基础设施与私募信贷受托资本池（GIP/HPS）",
+      "module": "M.ASSET-MGMT",
+      "module_name": "资管、私募信贷与险资水源",
+      "statement": "cashflow",
+      "affected_companies": [
+        "ADVANCED-NODE",
+        "AMZN",
+        "APO",
+        "ASML",
+        "AVGO",
+        "CAT",
+        "CMI",
+        "CRWV",
+        "GEV",
+        "GOOGL",
+        "INTC",
+        "JPM",
+        "LLY",
+        "META",
+        "MSFT",
+        "MU",
+        "NVDA",
+        "ORCL",
+        "RTX",
+        "TSM"
+      ],
+      "from_modules": [
+        "M.HEALTH",
+        "M.HEALTH-COST"
+      ],
+      "pair_count": 40,
+      "company_count": 20
+    },
+    {
       "quantity": "Q.CSP.offbs",
       "name": "云厂商未开始的租赁承诺（表外，合计）",
       "module": "M.CSP-FIN",
@@ -2335,9 +2703,11 @@
       ],
       "from_modules": [
         "M.ASSET-MGMT",
-        "M.COMPUTE"
+        "M.COMPUTE",
+        "M.HEALTH",
+        "M.HEALTH-COST"
       ],
-      "pair_count": 19,
+      "pair_count": 43,
       "company_count": 13
     },
     {
@@ -2357,9 +2727,11 @@
       ],
       "from_modules": [
         "M.ASSET-MGMT",
-        "M.COMPUTE"
+        "M.COMPUTE",
+        "M.HEALTH",
+        "M.HEALTH-COST"
       ],
-      "pair_count": 13,
+      "pair_count": 25,
       "company_count": 7
     },
     {
@@ -2384,9 +2756,11 @@
         "M.CSP-CAPEX",
         "M.CSP-FIN",
         "M.EQUITY",
+        "M.HEALTH",
+        "M.HEALTH-COST",
         "M.MACRO"
       ],
-      "pair_count": 34,
+      "pair_count": 44,
       "company_count": 6
     },
     {
@@ -2408,9 +2782,11 @@
         "M.CLOUD-REV",
         "M.COMPUTE",
         "M.CSP-CAPEX",
-        "M.EQUITY"
+        "M.EQUITY",
+        "M.HEALTH",
+        "M.HEALTH-COST"
       ],
-      "pair_count": 22,
+      "pair_count": 32,
       "company_count": 6
     },
     {
@@ -2432,9 +2808,11 @@
         "M.CLOUD-REV",
         "M.COMPUTE",
         "M.CSP-CAPEX",
-        "M.EQUITY"
+        "M.EQUITY",
+        "M.HEALTH",
+        "M.HEALTH-COST"
       ],
-      "pair_count": 22,
+      "pair_count": 32,
       "company_count": 6
     },
     {
@@ -2452,9 +2830,11 @@
         "M.BANKING",
         "M.COMPUTE",
         "M.CREDIT",
+        "M.HEALTH",
+        "M.HEALTH-COST",
         "M.MACRO"
       ],
-      "pair_count": 7,
+      "pair_count": 11,
       "company_count": 2
     },
     {
@@ -2471,63 +2851,11 @@
         "M.CLOUD-REV",
         "M.COMPUTE",
         "M.CSP-CAPEX",
-        "M.CSP-FIN"
+        "M.CSP-FIN",
+        "M.HEALTH",
+        "M.HEALTH-COST"
       ],
-      "pair_count": 5,
-      "company_count": 1
-    },
-    {
-      "quantity": "Q.SP500",
-      "name": "标普 500 指数",
-      "module": "M.EQUITY",
-      "module_name": "股票市场与估值",
-      "statement": "balance",
-      "affected_companies": [
-        "JPM"
-      ],
-      "from_modules": [
-        "M.ASSET-MGMT",
-        "M.CLOUD-REV",
-        "M.COMPUTE",
-        "M.CSP-CAPEX",
-        "M.CSP-FIN"
-      ],
-      "pair_count": 5,
-      "company_count": 1
-    },
-    {
-      "quantity": "Q.GOOGL.cloud_rev",
-      "name": "Google Cloud 收入",
-      "module": "M.CLOUD-REV",
-      "module_name": "云与广告收入",
-      "statement": "income",
-      "affected_companies": [
-        "JPM"
-      ],
-      "from_modules": [
-        "M.ASSET-MGMT",
-        "M.COMPUTE",
-        "M.CSP-CAPEX",
-        "M.CSP-FIN"
-      ],
-      "pair_count": 4,
-      "company_count": 1
-    },
-    {
-      "quantity": "Q.GOOGL.capex",
-      "name": "Alphabet 资本开支",
-      "module": "M.CSP-CAPEX",
-      "module_name": "云厂商资本开支",
-      "statement": "cashflow",
-      "affected_companies": [
-        "JPM"
-      ],
-      "from_modules": [
-        "M.ASSET-MGMT",
-        "M.COMPUTE",
-        "M.CSP-FIN"
-      ],
-      "pair_count": 3,
+      "pair_count": 7,
       "company_count": 1
     }
   ],
@@ -2778,7 +3106,7 @@
     {
       "id": "SYS.HEALTH-PAYER",
       "name": "医疗成本、特药通胀与支付方监管",
-      "regime_summary": "全行业赔付率越界 · 驱动来自特药与 IDR 仲裁，低相关于 AI 周期",
+      "regime_summary": "全链 10 主体闭环 · HCA 有保险提价加速与 ACA 退保（+27%）解释 MCR 分化，HUM 母公司现金跌至 5 亿",
       "boundary_counts": {
         "crossed": 4,
         "near": 0,
@@ -2791,13 +3119,17 @@
         "ELV",
         "CI",
         "HUM",
-        "CVS"
+        "CVS",
+        "HCA",
+        "ISRG",
+        "TMO",
+        "ABBV"
       ]
     },
     {
       "id": "SYS.AERO-DEFENSE",
       "name": "航空油价冲击与国防开支",
-      "regime_summary": "结构分裂 · 航油高位压垮航司客运，国防主线与高积压提供部分缓冲",
+      "regime_summary": "全链 10 主体扩网 · BA 靠预付遮盖庞氏、UAL 陷高油价 FCF 庞氏，铁路重货韧性对照包裹关税/脱媒挤压",
       "boundary_counts": {
         "crossed": 2,
         "near": 0,
@@ -2805,7 +3137,16 @@
         "unmeasured": 0
       },
       "entities": [
-        "RTX"
+        "RTX",
+        "GE",
+        "LMT",
+        "BA",
+        "DAL",
+        "UAL",
+        "UNP",
+        "CSX",
+        "UPS",
+        "FDX"
       ]
     }
   ],
