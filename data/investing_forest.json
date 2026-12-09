@@ -1,30 +1,31 @@
 {
   "meta": {
-    "graph_version": 48,
+    "graph_version": 49,
     "schema_version": "2.0",
     "graph_updated_at": "2026-12-09",
     "latest_company_as_of": "2026-12-09",
     "snapshot_date": "2026-12-09",
-    "exported_at": "2026-12-09T09:22:50Z",
+    "exported_at": "2026-12-09T15:19:38Z",
     "identity": "以业务与量为节点的市场三张图（利润表：景气与供需传导；资产负债表：存量、份额与断崖边界；现金流量表：造血、筹资水龙头与反身回路）及第四层跨表勾稽。只放事实、测量与写定规则，不含任何公司的路径、权重或目标价。",
     "stats": {
-      "companies": 26,
+      "companies": 29,
       "niches": 1,
-      "sensors": 17,
-      "entities": 56,
+      "sensors": 30,
+      "entities": 71,
       "modules": 22,
-      "quantities": 404,
-      "income_links": 159,
-      "balance_relations": 72,
-      "cashflow_links": 148,
-      "total_links": 379,
-      "funding_edges": 89,
-      "mirror_entries": 20,
-      "consolidations": 5,
+      "quantities": 458,
+      "income_links": 176,
+      "balance_relations": 86,
+      "cashflow_links": 153,
+      "total_links": 415,
+      "funding_edges": 104,
+      "mirror_entries": 24,
+      "consolidations": 6,
+      "temporal_lead_pairs": 120,
       "systems": 7,
       "couplings": 11,
       "identities": 8,
-      "module_edges": 55,
+      "module_edges": 56,
       "loops": 16,
       "module_loops": 59,
       "chokepoints": 11,
@@ -53,6 +54,10 @@
       "zh": "工业电力与国防",
       "en": "Industrial, Power & Defense"
     },
+    "energy-materials": {
+      "zh": "能源与大宗材料",
+      "en": "Energy & Materials"
+    },
     "healthcare": {
       "zh": "医疗与医药",
       "en": "Healthcare & Pharma"
@@ -68,8 +73,10 @@
       "name": "宏观与流动性",
       "statement": "income",
       "tier": 0,
-      "companies": [],
-      "quantity_count": 25
+      "companies": [
+        "XOM"
+      ],
+      "quantity_count": 36
     },
     {
       "id": "M.CREDIT",
@@ -126,7 +133,7 @@
         "AVGO",
         "NVDA"
       ],
-      "quantity_count": 22
+      "quantity_count": 29
     },
     {
       "id": "M.FOUNDRY",
@@ -139,7 +146,7 @@
         "TSM",
         "ADVANCED-NODE"
       ],
-      "quantity_count": 19
+      "quantity_count": 25
     },
     {
       "id": "M.MEMORY",
@@ -157,7 +164,7 @@
       "statement": "income",
       "tier": 2,
       "companies": [],
-      "quantity_count": 7
+      "quantity_count": 13
     },
     {
       "id": "M.CLOUD-REV",
@@ -277,9 +284,11 @@
       "statement": "income",
       "tier": 2,
       "companies": [
-        "GEV"
+        "CEG",
+        "GEV",
+        "VRT"
       ],
-      "quantity_count": 9
+      "quantity_count": 33
     }
   ],
   "module_edges": [
@@ -346,13 +355,13 @@
     {
       "from": "M.COMPUTE",
       "to": "M.FOUNDRY",
-      "count": 2,
+      "count": 3,
       "primary_statement": "income"
     },
     {
       "from": "M.COMPUTE",
       "to": "M.OEM",
-      "count": 2,
+      "count": 4,
       "primary_statement": "income"
     },
     {
@@ -418,7 +427,7 @@
     {
       "from": "M.CSP-CAPEX",
       "to": "M.COMPUTE",
-      "count": 6,
+      "count": 8,
       "primary_statement": "income"
     },
     {
@@ -460,7 +469,7 @@
     {
       "from": "M.CSP-CAPEX",
       "to": "M.POWER-GRID",
-      "count": 1,
+      "count": 2,
       "primary_statement": "income"
     },
     {
@@ -490,7 +499,7 @@
     {
       "from": "M.CSP-FIN",
       "to": "M.POWER-GRID",
-      "count": 1,
+      "count": 5,
       "primary_statement": "cashflow"
     },
     {
@@ -550,7 +559,7 @@
     {
       "from": "M.MACRO",
       "to": "M.ASSET-MGMT",
-      "count": 1,
+      "count": 2,
       "primary_statement": "cashflow"
     },
     {
@@ -580,6 +589,12 @@
     {
       "from": "M.MACRO",
       "to": "M.EQUITY",
+      "count": 1,
+      "primary_statement": "income"
+    },
+    {
+      "from": "M.MEMORY",
+      "to": "M.FOUNDRY",
       "count": 1,
       "primary_statement": "income"
     },
@@ -882,6 +897,45 @@
       "residual": 0.05,
       "chokepoint_count": 1,
       "exposure_count": 11
+    },
+    {
+      "id": "CEG",
+      "entity_id": "CEG",
+      "kind": "forest",
+      "name": "Constellation Energy Corporation",
+      "as_of": "2026-12-09",
+      "primary_module": "M.POWER-GRID",
+      "primary_module_name": "发电设备、电网变压器与并网瓶颈",
+      "sector_group": "industrial-power",
+      "sector_label": "工业电力与国防",
+      "ocf_basis": "对冲",
+      "fcf_basis": "投机",
+      "present_short": "",
+      "paths": [
+        {
+          "id": "CG2",
+          "name": "基准常态化整合：已签长协兑现、批发电价温和回归与 Calpine 稳态协同",
+          "weight": 0.38
+        },
+        {
+          "id": "CG1",
+          "name": "AI 算力缺电超级周期：核电长协溢价放量与气电满载",
+          "weight": 0.22
+        },
+        {
+          "id": "CG3",
+          "name": "供给响应与监管限价：FERC 抑制表后溢价与新气电储能压缩价差",
+          "weight": 0.22
+        },
+        {
+          "id": "CG4",
+          "name": "宏观/AI 资本开支急刹与气电下行：§45U PTC 托底检验与信用窗口收紧",
+          "weight": 0.12
+        }
+      ],
+      "residual": 0.06,
+      "chokepoint_count": 0,
+      "exposure_count": 0
     },
     {
       "id": "CMI",
@@ -1645,6 +1699,84 @@
       "exposure_count": 12
     },
     {
+      "id": "VRT",
+      "entity_id": "VRT",
+      "kind": "forest",
+      "name": "Vertiv Holdings Co",
+      "as_of": "2026-12-09",
+      "primary_module": "M.POWER-GRID",
+      "primary_module_name": "发电设备、电网变压器与并网瓶颈",
+      "sector_group": "industrial-power",
+      "sector_label": "工业电力与国防",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "",
+      "paths": [
+        {
+          "id": "VT2",
+          "name": "共识稳态降速与服务占比抬升",
+          "weight": 0.38
+        },
+        {
+          "id": "VT3",
+          "name": "云厂商 CapEx 消化期与预收款去库",
+          "weight": 0.25
+        },
+        {
+          "id": "VT1",
+          "name": "AI 液冷与高压直流超周期延续",
+          "weight": 0.2
+        },
+        {
+          "id": "VT4",
+          "name": "AI 资本开支急刹、液冷白牌化与并购反噬",
+          "weight": 0.11
+        }
+      ],
+      "residual": 0.06,
+      "chokepoint_count": 0,
+      "exposure_count": 0
+    },
+    {
+      "id": "XOM",
+      "entity_id": "XOM",
+      "kind": "forest",
+      "name": "ExxonMobil Holdings Corporation (successor to Exxon Mobil Corporation)",
+      "as_of": "2026-12-09",
+      "primary_module": "M.MACRO",
+      "primary_module_name": "宏观与流动性",
+      "sector_group": "energy-materials",
+      "sector_label": "能源与大宗材料",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "",
+      "paths": [
+        {
+          "id": "XM2",
+          "name": "共识中周期均值回归：$72 布伦特与优势桶稳健扩产",
+          "weight": 0.4
+        },
+        {
+          "id": "XM1",
+          "name": "供给偏紧与地缘溢价延续：高油价周期与优势桶扩张",
+          "weight": 0.22
+        },
+        {
+          "id": "XM3",
+          "name": "OPEC+ 增产回归与需求走弱：$59 布伦特与炼化挤压",
+          "weight": 0.22
+        },
+        {
+          "id": "XM4",
+          "name": "深度能源过剩与电气化加速：$50 布伦特与上下游双杀",
+          "weight": 0.1
+        }
+      ],
+      "residual": 0.06,
+      "chokepoint_count": 0,
+      "exposure_count": 0
+    },
+    {
       "id": "ADVANCED-NODE",
       "entity_id": "ADVANCED-NODE",
       "kind": "niche",
@@ -1697,6 +1829,45 @@
       "kpi_count": 7,
       "mirror_count": 2,
       "admission_short": "作为全球创意与数字体验企业软件龙头样本，向超大规模云商支付数十亿美元级第三方托管与 AI 推理算力成本，并面向企业与创作者输出生成式 AI 订阅变现…"
+    },
+    {
+      "id": "AMAT",
+      "name": "Applied Materials, Inc.",
+      "as_of": "2026-10-25",
+      "primary_module_name": "晶圆与设备",
+      "sector_group": "semis-memory",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 7,
+      "mirror_count": 3,
+      "admission_short": "全球营收规模最大的晶圆制造设备（WFE）龙头（FY26 营收 344.46 亿美元，Q4 同比激增 53.1% 至 104.09 亿美元）…"
+    },
+    {
+      "id": "AMD",
+      "name": "Advanced Micro Devices, Inc.",
+      "as_of": "2026-09-26",
+      "primary_module_name": "AI 算力与机柜",
+      "sector_group": "semis-memory",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 7,
+      "mirror_count": 3,
+      "admission_short": "仅次于 NVDA 的全球第二大独立数据中心 AI 加速器（Instinct MI450 / Helios 机柜方案）与服务器 CPU（EPYC）供应商（TTM 营收 454.36 亿美元，Q4 指引约 170 亿美元）…"
+    },
+    {
+      "id": "ANET",
+      "name": "Arista Networks, Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "AI 算力与机柜",
+      "sector_group": "semis-memory",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": false,
+      "kpi_count": 7,
+      "mirror_count": 3,
+      "admission_short": "超大规模云商 AI 后端以太网交换机核心独立供应商（TTM 营收 118.90 亿美元、两大云客户占 FY25 营收 42%），其递延收入（68.40 亿美元…"
     },
     {
       "id": "ARCC",
@@ -1777,6 +1948,32 @@
       "admission_short": "全球规模最大的企业级 CRM 与应用 SaaS 厂商（TTM 营收 453.09 亿美元、总 RPO 653 亿美元），作为企业软件 AI 变现端与超大规模云商基础设施采购对手方…"
     },
     {
+      "id": "CVX",
+      "name": "Chevron Corporation",
+      "as_of": "2026-09-30",
+      "primary_module_name": "宏观与流动性",
+      "sector_group": "energy-materials",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": false,
+      "kpi_count": 7,
+      "mirror_count": 1,
+      "admission_short": "作为全球一体化跨国油气巨头（TTM 营收 2,333.33 亿美元、净油气当量产量 3,980 MBOED），直接提供高油价冲击下的上游资本开支纪律、成品油裂解价差、股东回报现金流覆盖与表内去杠杆硬读数…"
+    },
+    {
+      "id": "DELL",
+      "name": "Dell Technologies Inc.",
+      "as_of": "2026-10-30",
+      "primary_module_name": "服务器与 PC 厂商",
+      "sector_group": "semis-memory",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 8,
+      "mirror_count": 4,
+      "admission_short": "全球头部 AI 服务器与企业基础设施 OEM，同时运营大规模设备金融子公司 Dell Financial Services（DFS），在 M.OEM 模块补齐服务器整机与上游芯片/存储之间的账期传导、存货吸收与客户授信账本…"
+    },
+    {
       "id": "EQIX",
       "name": "Equinix, Inc.",
       "as_of": "2026-09-30",
@@ -1788,6 +1985,32 @@
       "kpi_count": 7,
       "mirror_count": 1,
       "admission_short": "作为全球最大零售托管与互联数据中心 REIT 及超大规模 xScale 合营体管理人，补齐 ME.HYPERSCALER-OFFBS-VS-DC-LANDLORDS 房东端账本…"
+    },
+    {
+      "id": "ETN",
+      "name": "Eaton Corporation plc",
+      "as_of": "2026-09-30",
+      "primary_module_name": "发电设备、电网变压器与并网瓶颈",
+      "sector_group": "industrial-power",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 8,
+      "mirror_count": 2,
+      "admission_short": "全球中低压配电、开关柜、变压器与数据中心液冷/热管理（并购 Boyd Thermal 后）龙头，扩充 M.POWER-GRID 模块（与 GEV 形成双样本交叉印证）…"
+    },
+    {
+      "id": "FCX",
+      "name": "Freeport-McMoRan Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "发电设备、电网变压器与并网瓶颈",
+      "sector_group": "energy-materials",
+      "ocf_basis": "对冲",
+      "fcf_basis": "投机",
+      "escalation_triggered": true,
+      "kpi_count": 8,
+      "mirror_count": 1,
+      "admission_short": "作为全球核心上市铜矿龙头及美国约 70% 精炼铜供应方（合并总资产 614.79 亿美元），直接监测 AI 数据中心与电网扩建背后的上游铜矿物理供给刚性、Grasberg 矿难恢复滞后、美洲扩建长达数年的资本周期…"
     },
     {
       "id": "IBKR",
@@ -1842,6 +2065,19 @@
       "admission_short": "兼具大型私募信贷/资产支持金融平台（Credit & Liquid Strategies 3,366 亿美元）与全资寿险资产负债表（Global Atlantic 保险资产 2,680 亿美元）的双引擎探针…"
     },
     {
+      "id": "LRCX",
+      "name": "Lam Research Corporation",
+      "as_of": "2026-09-27",
+      "primary_module_name": "晶圆与设备",
+      "sector_group": "semis-memory",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": false,
+      "kpi_count": 7,
+      "mirror_count": 3,
+      "admission_short": "全球刻蚀与沉积晶圆制造设备核心龙头（TTM 营收 261.28 亿美元，Q1 FY27 同比激增 54.4% 至 82.19 亿美元），在存储（Memory 占比 46%）与中国大陆（占比 35%）敞口均显著高于 AMAT…"
+    },
+    {
       "id": "MS",
       "name": "Morgan Stanley",
       "as_of": "2026-09-30",
@@ -1853,6 +2089,19 @@
       "kpi_count": 6,
       "mirror_count": 3,
       "admission_short": "作为全球主经纪商（Prime Brokerage）、机构批发质押融资与财富管理现金归集（Sweep）核心中枢，与 GS、JPM、BAC 交叉核查机构杠杆管道、非银担保贷款额度、回购/融券扩张及财富客户存款流向。"
+    },
+    {
+      "id": "NEE",
+      "name": "NextEra Energy, Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "发电设备、电网变压器与并网瓶颈",
+      "sector_group": "industrial-power",
+      "ocf_basis": "投机",
+      "fcf_basis": "庞氏",
+      "escalation_triggered": true,
+      "kpi_count": 8,
+      "mirror_count": 2,
+      "admission_short": "作为美国最大受监管公用事业（FPL）叠加最大风光储及核电开发平台（NEER），补齐 ME.DC-POWER-DEMAND-VS-GRID-AND-NUCLEAR 受监管电网与新能源大负荷供给端镜像…"
     },
     {
       "id": "OWL",
@@ -1894,6 +2143,45 @@
       "admission_short": "企业与政府 AI 平台变现标杆样本（Q3 2026 营收同比 +96%、美国商业收入同比 +148%、GAAP 营业利润率 47% 且零有息债务），同时在 2026 年 3 月签署 56 亿美元十年期第三方云托管采购承诺…"
     },
     {
+      "id": "PWR",
+      "name": "Quanta Services, Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "发电设备、电网变压器与并网瓶颈",
+      "sector_group": "industrial-power",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 8,
+      "mirror_count": 3,
+      "admission_short": "作为北美最大高压输变电、电网现代化与数据中心机电施工总包商（员工约 69,500 名），补齐 ME.DC-POWER-DEMAND-VS-GRID-AND-NUCLEAR 与 ME.POWER-DELIVERY-VS-PERMITS…"
+    },
+    {
+      "id": "SLB",
+      "name": "SLB N.V. (SLB Limited)",
+      "as_of": "2026-09-30",
+      "primary_module_name": "宏观与流动性",
+      "sector_group": "energy-materials",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 7,
+      "mirror_count": 2,
+      "admission_short": "作为全球第一大跨国油田技术服务商（TTM 营收 368.87 亿美元），直接作为跨国油企与国家石油公司上游资本开支的交易对手读数端，验证高油价冲击下全球上游钻完井投资究竟是扩产还是收缩…"
+    },
+    {
+      "id": "SMCI",
+      "name": "Super Micro Computer, Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "服务器与 PC 厂商",
+      "sector_group": "semis-memory",
+      "ocf_basis": "庞氏",
+      "fcf_basis": "庞氏",
+      "escalation_triggered": true,
+      "kpi_count": 7,
+      "mirror_count": 2,
+      "admission_short": "头部液冷 AI 机柜与服务器 OEM，作为 M.OEM 模块内与 DELL 直接对照的高周转、弱议价样本，补齐 ME.AI-COMPUTE-VS-OEM-AND-NETWORKING 与…"
+    },
+    {
       "id": "SNOW",
       "name": "Snowflake Inc.",
       "as_of": "2026-10-31",
@@ -1905,6 +2193,19 @@
       "kpi_count": 7,
       "mirror_count": 2,
       "admission_short": "按用量计费的云数据与 AI 平台核心样本（TTM 营收 59.57 亿美元、RPO 95.69 亿美元），直接运行于 AWS、Azure 与 GCP 之上并签有逾百亿美元多年度云算力最低采购承诺…"
+    },
+    {
+      "id": "VST",
+      "name": "Vistra Corp.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "发电设备、电网变压器与并网瓶颈",
+      "sector_group": "industrial-power",
+      "ocf_basis": "对冲",
+      "fcf_basis": "投机",
+      "escalation_triggered": true,
+      "kpi_count": 8,
+      "mirror_count": 2,
+      "admission_short": "作为美国头部市场化独立发电商（横跨 ERCOT 与 PJM 的核电、燃气及零售供电组合），补齐 ME.DC-POWER-DEMAND-VS-GRID-AND-NUCLEAR 市场化核电与燃气长协供给端镜像…"
     }
   ],
   "top_loops": [
@@ -2322,7 +2623,7 @@
     {
       "id": "SYS.RATES-OIL",
       "name": "利率、油价与货币政策",
-      "regime_summary": "收紧中 · 实际利率与油价已越过历史高位，尚未传至信用",
+      "regime_summary": "收紧中 · 实际利率与 $97 Brent 均处高位，超级油企拒绝扩产（CVX CapEx -9.7% / SLB 内生 -4%）固化通胀黏性",
       "boundary_counts": {
         "crossed": 3,
         "near": 0,
@@ -2338,7 +2639,11 @@
         "SCHW",
         "IBKR",
         "COF",
-        "AXP"
+        "AXP",
+        "XOM",
+        "CVX",
+        "SLB",
+        "FCX"
       ]
     },
     {
@@ -2398,7 +2703,10 @@
         "PANW",
         "NVDA",
         "AVGO",
-        "DELL"
+        "AMD",
+        "ANET",
+        "DELL",
+        "SMCI"
       ]
     },
     {
@@ -2437,7 +2745,7 @@
     {
       "id": "SYS.SEMIS-POWER",
       "name": "晶圆光刻、存储与电力物理瓶颈",
-      "regime_summary": "卖方产能封顶 · 预收款高企，同时价格暴涨与环评冻结开始反噬下游",
+      "regime_summary": "订单经跨期财报验证仍在冲刺，但链内撕裂加剧：SMCI 庞氏失血、NEE 电网筹资缺口 -231 亿、铜矿失产 26%",
       "boundary_counts": {
         "crossed": 0,
         "near": 0,
@@ -2449,6 +2757,19 @@
         "ASML",
         "MU",
         "INTC",
+        "AMD",
+        "ANET",
+        "AMAT",
+        "LRCX",
+        "DELL",
+        "SMCI",
+        "VRT",
+        "CEG",
+        "ETN",
+        "VST",
+        "NEE",
+        "PWR",
+        "FCX",
         "GEV",
         "CAT",
         "CMI"

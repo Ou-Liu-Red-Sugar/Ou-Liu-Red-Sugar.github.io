@@ -2023,6 +2023,24 @@ html[data-theme="dark"] .seg-res { background: #5a6a64; }
 .posture-tag.is-hedge { background: var(--stmt-income-soft); color: var(--stmt-income); }
 .posture-tag.is-spec { background: var(--stmt-amber-soft); color: var(--stmt-amber); }
 .posture-tag.is-ponzi { background: var(--stmt-cashflow-soft); color: var(--stmt-cashflow); }
+.posture-tag.is-lead { background: var(--stmt-balance-soft); color: var(--stmt-balance); }
+
+.ins-link-card.is-temporal-lead {
+  border-left: 2.5px solid var(--stmt-balance);
+}
+
+.temporal-lead-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.69rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 0.08rem 0.36rem;
+  border-radius: 4px;
+  margin-left: 0.25rem;
+  background: var(--stmt-balance-soft);
+  color: var(--stmt-balance);
+}
 
 .ac-path-bar {
   display: flex;

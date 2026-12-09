@@ -792,6 +792,7 @@ async function initForestStudio(root) {
       'ai-cloud': W * 0.42,
       'semis-memory': W * 0.67,
       'industrial-power': W * 0.84,
+      'energy-materials': W * 0.56,
       healthcare: W * 0.25,
       niche: W * 0.72,
     };
@@ -800,6 +801,7 @@ async function initForestStudio(root) {
       'ai-cloud': H * 0.36,
       'semis-memory': H * 0.44,
       'industrial-power': H * 0.66,
+      'energy-materials': H * 0.82,
       healthcare: H * 0.76,
       niche: H * 0.6,
     };
@@ -1558,6 +1560,7 @@ async function initForestStudio(root) {
       : '';
 
     const companyMirrors = (comp.mirror_ids || []).map((id) => mirrorsById.get(id)).filter(Boolean);
+    const temporalLeadsHTML = buildTemporalLeadsHTML(comp.temporal_leads, comp.fiscal_as_of);
     const mirrorsHTML = companyMirrors.length
       ? `
         <div class="ins-section">
@@ -1631,6 +1634,7 @@ async function initForestStudio(root) {
         </div>
       </header>
       ${postureHTML}
+      ${temporalLeadsHTML}
       ${identityHTML}
       ${fundingLinksHTML}
       ${relsHTML}
@@ -1743,6 +1747,36 @@ async function initForestStudio(root) {
     });
   }
 
+  function buildTemporalLeadsHTML(leads, targetFiscal) {
+    if (!leads || !leads.length) return '';
+    return `
+      <div class="ins-section">
+        <h3>${t('跨财报时差领先读数（最新对手财报）', 'Cross-Filing Temporal Lead Signals')} (${leads.length})</h3>
+        <p class="ins-link-cond" style="margin-bottom:0.45rem">${t('本主体财报季末', 'Fiscal quarter-end')} ${escapeHTML(targetFiscal || '—')}；${t('以下关联对手/上下游已发布更晚季末财报，可领先校验当期景气与传导：', 'linked counterparties have fresher fiscal filings:')}</p>
+        <div class="ins-link-list">
+          ${leads
+            .map((ld) => {
+              const peerAttr = ld.lead_tier === 'sensor' ? `data-open-sensor="${escapeHTML(ld.lead_ticker)}"` : `data-open-company="${escapeHTML(ld.lead_ticker)}"`;
+              return `
+            <div class="ins-link-card is-temporal-lead">
+              <div class="ins-link-head">
+                <span>
+                  <button type="button" class="fi-ticker-chip${ld.lead_tier === 'sensor' ? ' is-sensor-chip' : ''}" ${peerAttr}>${escapeHTML(ld.lead_ticker)}</button>
+                  <span class="temporal-lead-badge">+${ld.lead_days}${t(' 天', 'd')}</span>
+                  <span class="role-badge">${escapeHTML(ld.relation_kind)}</span>
+                </span>
+                <span class="ins-date">${escapeHTML(ld.lead_fiscal_as_of)}${ld.lead_filed_at ? ` · ${t('披', 'F')} ${escapeHTML(ld.lead_filed_at.slice(5))}` : ''}</span>
+              </div>
+              <p class="ins-link-mech">${escapeHTML(ld.summary)}</p>
+              ${ld.lead_signal && ld.lead_signal !== ld.summary ? `<p class="ins-link-cond">${escapeHTML(ld.lead_signal)}</p>` : ''}
+              ${ld.mirror_id ? `<button type="button" class="ac-btn" style="margin-top:0.25rem" data-jump-me="${escapeHTML(ld.mirror_id)}">${t('查看对应镜像账本 ↗', 'Open Mirror Ledger ↗')}</button>` : ''}
+            </div>`;
+            })
+            .join('')}
+        </div>
+      </div>`;
+  }
+
   function renderCompanyInspector(comp) {
     if (!comp || !inspectorEl) return;
     inspectorEl.innerHTML = buildCompanyDetailHTML(comp);
@@ -1771,6 +1805,8 @@ async function initForestStudio(root) {
           <span class="ins-meta-pill">${sens.facts_count || 0} ${t('条原句核验事实', 'verified facts')} · ${t('申报日', 'Filed')} ${escapeHTML(sens.filed_at)}</span>
         </div>
       </header>
+
+      ${buildTemporalLeadsHTML(sens.temporal_leads, sens.as_of)}
 
       <div class="ins-section">
         <h3>${t('客观防火墙与升级触发检查', 'Objective Firewall & Escalation Check')}</h3>
@@ -3703,6 +3739,7 @@ async function initForestStudio(root) {
                 <span class="posture-tag is-${postureClass(mk.ocf_basis)}">OCF ${escapeHTML(mk.ocf_basis || '—')}</span>
                 <span class="posture-tag is-${postureClass(mk.fcf_basis)}">${t('扣 CapEx', 'FCF')} ${escapeHTML(mk.fcf_basis || '—')}</span>
                 ${trig ? `<span class="posture-tag is-ponzi">${t('触发升级红线', 'Escalation')}</span>` : ''}
+                ${item.temporal_leads?.length ? `<span class="posture-tag is-lead" title="${escapeHTML(item.temporal_leads[0].lead_ticker)} (${escapeHTML(item.temporal_leads[0].lead_fiscal_as_of)})">${t('领先读数', 'Lead')} +${item.temporal_leads[0].lead_days}${t('天', 'd')}</span>` : ''}
               </div>
               <div class="ac-kpi-strip">
                 ${topKpis
@@ -3740,6 +3777,7 @@ async function initForestStudio(root) {
                 ? `<div class="ac-posture-row">
                     <span class="posture-tag is-${postureClass(fin.ocf_basis)}">OCF ${escapeHTML(fin.ocf_basis)}</span>
                     <span class="posture-tag is-${postureClass(fin.fcf_basis)}">${t('扣 CapEx', 'FCF')} ${escapeHTML(fin.fcf_basis)}</span>
+                    ${c.temporal_leads?.length ? `<span class="posture-tag is-lead" title="${escapeHTML(c.temporal_leads[0].lead_ticker)} (${escapeHTML(c.temporal_leads[0].lead_fiscal_as_of)})">${t('领先读数', 'Lead')} +${c.temporal_leads[0].lead_days}${t('天', 'd')}</span>` : ''}
                   </div>`
                 : `<div class="ac-posture-row"><span class="posture-tag is-hedge">${escapeHTML(c.sector_label)}</span></div>`
             }

@@ -18,7 +18,7 @@ import subprocess
 import sys
 import tomllib
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Any
 
 DEFAULT_SOURCE = pathlib.Path(r"F:\investing-forest")
@@ -60,6 +60,7 @@ SECTOR_GROUPS: dict[str, dict[str, str]] = {
     "semis-memory": {"zh": "半导体与存储", "en": "Semis & Memory"},
     "finance": {"zh": "金融与资管", "en": "Finance & Credit"},
     "industrial-power": {"zh": "工业电力与国防", "en": "Industrial, Power & Defense"},
+    "energy-materials": {"zh": "能源与大宗材料", "en": "Energy & Materials"},
     "healthcare": {"zh": "医疗与医药", "en": "Healthcare & Pharma"},
     "niche": {"zh": "生态位专题", "en": "Ecosystem Niches"},
 }
@@ -88,6 +89,12 @@ ENTITY_TO_SECTOR: dict[str, str] = {
     "ASML": "semis-memory",
     "MU": "semis-memory",
     "INTC": "semis-memory",
+    "AMD": "semis-memory",
+    "ANET": "semis-memory",
+    "AMAT": "semis-memory",
+    "LRCX": "semis-memory",
+    "DELL": "semis-memory",
+    "SMCI": "semis-memory",
     "JPM": "finance",
     "APO": "finance",
     "BLK": "finance",
@@ -107,6 +114,16 @@ ENTITY_TO_SECTOR: dict[str, str] = {
     "CMI": "industrial-power",
     "GEV": "industrial-power",
     "RTX": "industrial-power",
+    "VRT": "industrial-power",
+    "CEG": "industrial-power",
+    "ETN": "industrial-power",
+    "VST": "industrial-power",
+    "NEE": "industrial-power",
+    "PWR": "industrial-power",
+    "XOM": "energy-materials",
+    "CVX": "energy-materials",
+    "SLB": "energy-materials",
+    "FCX": "energy-materials",
     "LLY": "healthcare",
     "UNH": "healthcare",
     "ADVANCED-NODE": "niche",
@@ -132,14 +149,19 @@ PRIMARY_MODULE_HINT: dict[str, str] = {
     "PANW": "M.CLOUD-REV",
     "NVDA": "M.COMPUTE",
     "AVGO": "M.COMPUTE",
+    "AMD": "M.COMPUTE",
+    "ANET": "M.COMPUTE",
     "INTC": "M.FOUNDRY",
     "TSMC": "M.FOUNDRY",
     "TSM": "M.FOUNDRY",
     "ASML": "M.FOUNDRY",
+    "AMAT": "M.FOUNDRY",
+    "LRCX": "M.FOUNDRY",
     "MU": "M.MEMORY",
     "SKHYNIX": "M.MEMORY",
     "NANYA": "M.MEMORY",
     "DELL": "M.OEM",
+    "SMCI": "M.OEM",
     "WIWYNN": "M.OEM",
     "JPM": "M.BANKING",
     "BAC": "M.BANKING",
@@ -159,6 +181,16 @@ PRIMARY_MODULE_HINT: dict[str, str] = {
     "CAT": "M.INDUSTRIAL",
     "CMI": "M.INDUSTRIAL",
     "GEV": "M.POWER-GRID",
+    "VRT": "M.POWER-GRID",
+    "CEG": "M.POWER-GRID",
+    "ETN": "M.POWER-GRID",
+    "VST": "M.POWER-GRID",
+    "NEE": "M.POWER-GRID",
+    "PWR": "M.POWER-GRID",
+    "FCX": "M.POWER-GRID",
+    "XOM": "M.MACRO",
+    "CVX": "M.MACRO",
+    "SLB": "M.MACRO",
     "RTX": "M.AERO-DEF",
     "LLY": "M.PHARMA",
     "UNH": "M.HEALTH",
@@ -762,7 +794,8 @@ def export_data(source_root: pathlib.Path) -> tuple[dict[str, Any], dict[str, An
                 )
 
         financing = normalize_financing(f_json.get("financing"))
-        sector_group = ENTITY_TO_SECTOR.get(ticker) or ENTITY_TO_SECTOR.get(entity_id) or "industrial-power"
+        sector_group = ent_meta.get("sector_group") or ENTITY_TO_SECTOR.get(ticker) or ENTITY_TO_SECTOR.get(entity_id) or "industrial-power"
+        fiscal_as_of = str((financing or {}).get("observed") or "").strip()
 
         # Per-entity cashflow/funding links (both internal channels & cross-entity funding)
         company_funding_links = []
@@ -806,6 +839,7 @@ def export_data(source_root: pathlib.Path) -> tuple[dict[str, Any], dict[str, An
                 "tier": "forest" if kind == "forest" else "niche",
                 "name": name,
                 "as_of": str(m_json.get("as_of") or f_json.get("as_of") or fr.get("cutoff") or ""),
+                "fiscal_as_of": fiscal_as_of,
                 "cutoff": str(fr.get("cutoff") or ""),
                 "primary_module": primary_mod,
                 "primary_module_name": modules_by_id.get(primary_mod, {}).get("name") or primary_mod,
@@ -1172,23 +1206,26 @@ def export_data(source_root: pathlib.Path) -> tuple[dict[str, Any], dict[str, An
     # Derived directly from 4_reconciliation/mirror_entries.toml (derived_flows) + 3_cashflow/links.jsonl
     FUNDING_TIER_MAP: dict[str, int] = {
         # Tier 0: Macro & Financial Faucets (G-SIB Banks, Alt Credit Managers, Brokers, Consumer Cards)
-        "Q.FFR": 0, "Q.IG_OAS": 0, "Q.HY_OAS": 0, "Q.SP500": 0, "Q.REAL10Y": 0, "Q.UST10Y": 0,
+        "Q.FFR": 0, "Q.IG_OAS": 0, "Q.HY_OAS": 0, "Q.SP500": 0, "Q.REAL10Y": 0, "Q.UST10Y": 0, "Q.BRENT": 0,
         "JPM": 0, "BAC": 0, "GS": 0, "MS": 0,
         "APO": 0, "BLK": 0, "ARES": 0, "BX": 0, "KKR": 0, "OWL": 0,
         "SCHW": 0, "IBKR": 0, "COF": 0, "AXP": 0,
+        "XOM": 0, "CVX": 0, "FCX": 0,
         # Tier 1: Systemic Market Hubs & Credit/BDC Pools
         "Q.US.bank_credit": 1, "Q.ISSUANCE": 1, "Q.CSP.net_issuance": 1,
         "Q.CSP.offbs": 1, "Q.CSP.capex": 1, "Q.PRIVCREDIT": 1,
         "Q.GS.funds_plumbing": 1, "Q.GS.prime_financing": 1,
         "Q.COF.provision": 1, "Q.AXP.provision": 1,
         "ARCC": 1,
-        # Tier 2: Capital Allocators, Cloud/Neocloud Buyers & Non-AI Borrowers
+        # Tier 2: Capital Allocators, Cloud/Neocloud Buyers & Power/Grid/Industrial Buyers
         "AMZN": 2, "GOOGL": 2, "MSFT": 2, "META": 2, "ORCL": 2, "CRWV": 2,
         "CAT": 2, "RTX": 2, "LLY": 2, "UNH": 2, "CMI": 2,
+        "NEE": 2, "CEG": 2, "VST": 2, "AMD": 2, "SLB": 2,
         # Tier 3: Supply-Chain Sellers, DC Landlords & Enterprise AI/SaaS Buyers
         "DLR": 3, "EQIX": 3, "IRM": 3,
         "NOW": 3, "CRM": 3, "SNOW": 3, "PLTR": 3, "ADBE": 3, "INTU": 3, "PANW": 3,
-        "NVDA": 3, "AVGO": 3, "DELL": 3, "MU": 3, "TSMC": 3, "ASML": 3, "INTC": 3, "GEV": 3,
+        "NVDA": 3, "AVGO": 3, "DELL": 3, "SMCI": 3, "ANET": 3, "AMAT": 3, "LRCX": 3,
+        "MU": 3, "TSMC": 3, "ASML": 3, "INTC": 3, "GEV": 3, "VRT": 3, "ETN": 3, "PWR": 3,
     }
     CHANNEL_CODE_MAP = {
         "融资": "financing",
@@ -1322,6 +1359,137 @@ def export_data(source_root: pathlib.Path) -> tuple[dict[str, Any], dict[str, An
         for cs in consolidations_raw
     ]
 
+    # Compute Cross-Filing Temporal Lead-Lag Signals ("跨财报时差领先读数")
+    # Automatically identifies counterparties with fresher fiscal quarter-end dates (>= 14 days newer)
+    # across verified mirrors, balance-sheet relations, and transmission links without violating single-forest isolation.
+    def _parse_iso_day(s: str) -> date | None:
+        m = re.match(r"^(\d{4}-\d{2}-\d{2})$", (s or "").strip())
+        if not m:
+            return None
+        try:
+            return date.fromisoformat(m.group(1))
+        except ValueError:
+            return None
+
+    entity_fiscal_meta: dict[str, dict[str, Any]] = {}
+    for c in companies:
+        if c["kind"] != "forest":
+            continue
+        fd = _parse_iso_day(c.get("fiscal_as_of") or "")
+        if fd:
+            entity_fiscal_meta[c["entity_id"]] = {
+                "entity": c["entity_id"],
+                "ticker": c["id"],
+                "name": c["name"],
+                "tier": "forest",
+                "fiscal_date": fd,
+                "fiscal_as_of": fd.isoformat(),
+                "filed_at": c.get("as_of") or "",
+                "signal": c.get("present_short") or "",
+            }
+    for sn in sensors_list:
+        fd = _parse_iso_day(sn.get("as_of") or "")
+        if fd:
+            kpi_bits = [
+                f"{kp['name']} {kp['value']}{(' ' + kp['unit']) if kp.get('unit') else ''}"
+                for kp in (sn.get("sector_kpis") or [])[:2]
+                if kp.get("value") is not None
+            ]
+            sig = "；".join(kpi_bits) if kpi_bits else (sn.get("admission_short") or "")
+            entity_fiscal_meta[sn["entity_id"]] = {
+                "entity": sn["entity_id"],
+                "ticker": sn["id"],
+                "name": sn["name"],
+                "tier": "sensor",
+                "fiscal_date": fd,
+                "fiscal_as_of": fd.isoformat(),
+                "filed_at": sn.get("filed_at") or "",
+                "signal": shorten_text(sig, 140),
+            }
+
+    # Build peer evidence pairs: (target_entity, lead_entity) -> best evidence dict
+    lead_candidates: dict[tuple[str, str], dict[str, Any]] = {}
+
+    def _register_lead_pair(e1: str, e2: str, priority: int, rel_kind: str, summary: str, mirror_id: str = "") -> None:
+        if not e1 or not e2 or e1 == e2:
+            return
+        m1 = entity_fiscal_meta.get(e1)
+        m2 = entity_fiscal_meta.get(e2)
+        if not m1 or not m2:
+            return
+        diff = (m1["fiscal_date"] - m2["fiscal_date"]).days
+        if abs(diff) < 14:
+            return
+        lead_m, targ_m = (m1, m2) if diff > 0 else (m2, m1)
+        lead_days = abs(diff)
+        key = (targ_m["entity"], lead_m["entity"])
+        prev = lead_candidates.get(key)
+        if prev and prev["priority"] > priority:
+            return
+        lead_candidates[key] = {
+            "priority": priority,
+            "target_entity": targ_m["entity"],
+            "target_ticker": targ_m["ticker"],
+            "target_fiscal_as_of": targ_m["fiscal_as_of"],
+            "lead_entity": lead_m["entity"],
+            "lead_ticker": lead_m["ticker"],
+            "lead_name": lead_m["name"],
+            "lead_tier": lead_m["tier"],
+            "lead_fiscal_as_of": lead_m["fiscal_as_of"],
+            "lead_filed_at": lead_m["filed_at"],
+            "lead_days": lead_days,
+            "relation_kind": rel_kind,
+            "mirror_id": mirror_id,
+            "lead_signal": lead_m["signal"],
+            "summary": shorten_text(summary or lead_m["signal"], 170),
+        }
+
+    for me in mirror_entries_clean:
+        me_ents = [x for x in (me.get("entities") or []) if x in entity_fiscal_meta]
+        me_prio = 4 if me.get("mismatch_kind") == "时间差" else 3
+        me_kind = f"镜像·{me.get('mismatch_kind') or me.get('channel') or '对手'}"
+        me_sum = me.get("title") or me.get("elimination_or_plug") or ""
+        for i in range(len(me_ents)):
+            for j in range(i + 1, len(me_ents)):
+                _register_lead_pair(me_ents[i], me_ents[j], me_prio, me_kind, me_sum, mirror_id=me["id"])
+
+    for rel in balance_relations:
+        _register_lead_pair(
+            rel.get("from_entity") or "",
+            rel.get("to_entity") or "",
+            2,
+            f"对手·{rel.get('type') or '关系'}",
+            rel.get("mechanism") or "",
+        )
+
+    for lnk in active_income_links + active_cashflow_links:
+        _register_lead_pair(
+            lnk.get("from_entity") or "",
+            lnk.get("to_entity") or "",
+            1,
+            f"传导·{lnk.get('type') or lnk.get('statement') or '链接'}",
+            lnk.get("mechanism") or "",
+        )
+
+    leads_by_target: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    all_temporal_leads: list[dict[str, Any]] = []
+    for item in lead_candidates.values():
+        clean_item = {k: v for k, v in item.items() if k != "priority"}
+        leads_by_target[item["target_entity"]].append(clean_item)
+        all_temporal_leads.append((item["priority"], item["lead_days"], clean_item))
+
+    for tid in leads_by_target:
+        leads_by_target[tid].sort(key=lambda x: (0 if x.get("mirror_id") else 1, -x["lead_days"], x["lead_entity"]))
+        leads_by_target[tid] = leads_by_target[tid][:6]
+
+    for c in companies:
+        c["temporal_leads"] = leads_by_target.get(c["entity_id"], [])
+    for sn in sensors_list:
+        sn["temporal_leads"] = leads_by_target.get(sn["entity_id"], [])
+
+    all_temporal_leads.sort(key=lambda x: (-x[0], -x[1], x[2]["lead_entity"], x[2]["target_entity"]))
+    temporal_leads_index = [x[2] for x in all_temporal_leads[:36]]
+
     latest_as_of = max((c["as_of"] for c in companies if c["as_of"]), default=meta_toml.get("updated_at", ""))
     graph_updated_at = str(meta_toml.get("updated_at") or latest_as_of)
     snapshot_date = max(latest_as_of, graph_updated_at)
@@ -1340,6 +1508,7 @@ def export_data(source_root: pathlib.Path) -> tuple[dict[str, Any], dict[str, An
         "funding_edges": len(funding_edge_list),
         "mirror_entries": len(mirror_entries_clean),
         "consolidations": len(consolidations_clean),
+        "temporal_lead_pairs": len(lead_candidates),
         "systems": len(live_systems_report.get("systems") or []),
         "couplings": len(live_systems_report.get("couplings") or []),
         "identities": len(live_identities),
@@ -1380,6 +1549,7 @@ def export_data(source_root: pathlib.Path) -> tuple[dict[str, Any], dict[str, An
         },
         "mirror_entries": mirror_entries_clean,
         "consolidations": consolidations_clean,
+        "temporal_leads": temporal_leads_index,
         "systems_report": live_systems_report,
         "companies": companies,
         "sensors": sensors_list,
