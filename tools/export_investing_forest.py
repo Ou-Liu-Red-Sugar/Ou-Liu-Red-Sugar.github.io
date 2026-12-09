@@ -81,6 +81,18 @@ ENTITY_TO_SECTOR: dict[str, str] = {
     "JPM": "finance",
     "APO": "finance",
     "BLK": "finance",
+    "ARES": "finance",
+    "GS": "finance",
+    "SCHW": "finance",
+    "ARCC": "finance",
+    "OWL": "finance",
+    "BX": "finance",
+    "KKR": "finance",
+    "BAC": "finance",
+    "MS": "finance",
+    "IBKR": "finance",
+    "COF": "finance",
+    "AXP": "finance",
     "CAT": "industrial-power",
     "CMI": "industrial-power",
     "GEV": "industrial-power",
@@ -110,8 +122,18 @@ PRIMARY_MODULE_HINT: dict[str, str] = {
     "DELL": "M.OEM",
     "WIWYNN": "M.OEM",
     "JPM": "M.BANKING",
+    "BAC": "M.BANKING",
+    "GS": "M.BANKING",
+    "MS": "M.BANKING",
+    "COF": "M.BANKING",
+    "AXP": "M.BANKING",
     "APO": "M.ASSET-MGMT",
     "BLK": "M.ASSET-MGMT",
+    "ARES": "M.ASSET-MGMT",
+    "OWL": "M.ASSET-MGMT",
+    "BX": "M.ASSET-MGMT",
+    "KKR": "M.ASSET-MGMT",
+    "ARCC": "M.CREDIT",
     "IBKR": "M.BROKER",
     "SCHW": "M.BROKER",
     "CAT": "M.INDUSTRIAL",
@@ -441,23 +463,37 @@ def export_data(source_root: pathlib.Path) -> tuple[dict[str, Any], dict[str, An
         if mid in modules_by_id:
             modules_by_id[mid]["boundaries_count"] += 1
 
+    # Load L0 accounting sensors (strictly objective accounting ledgers, zero subjective paths)
+    sensors_dir = source_root / "sensors"
+    sensors_raw_by_entity: dict[str, dict[str, Any]] = {}
+    if sensors_dir.exists():
+        for sp in sorted(sensors_dir.glob("*.json")):
+            try:
+                sd = read_json(sp)
+                seid = str(sd.get("entity") or sp.stem).upper()
+                sensors_raw_by_entity[seid] = sd
+            except Exception:
+                continue
+
     # Entities lookup
     entities_by_id: dict[str, dict[str, Any]] = {}
     for e in entities_raw:
         eid = e["id"]
         fr = forest_by_entity.get(eid)
+        sd = sensors_raw_by_entity.get(eid)
         counts = entity_module_counts.get(eid, Counter())
-        primary_mod = PRIMARY_MODULE_HINT.get(eid)
+        primary_mod = PRIMARY_MODULE_HINT.get(eid) or (sd.get("primary_module") if sd else "")
         if not primary_mod or primary_mod not in modules_by_id:
             primary_mod = counts.most_common(1)[0][0] if counts else "M.CLOUD-REV"
         all_mods = [m for m, _ in counts.most_common()]
         if primary_mod not in all_mods:
             all_mods.insert(0, primary_mod)
         ticker = pathlib.Path(fr["path"]).name if fr and fr.get("kind") == "forest" else eid
+        ent_tier = "forest" if fr else ("sensor" if sd else (e.get("tier") or "external"))
         ent_obj = {
             "id": eid,
             "ticker": ticker,
-            "name": e.get("name") or eid,
+            "name": e.get("name") or (sd.get("name") if sd else "") or eid,
             "businesses": [
                 {
                     "id": b.get("id") or "",
@@ -469,9 +505,13 @@ def export_data(source_root: pathlib.Path) -> tuple[dict[str, Any], dict[str, An
             ],
             "primary_module": primary_mod,
             "modules": all_mods,
-            "sector_group": ENTITY_TO_SECTOR.get(eid) or ENTITY_TO_SECTOR.get(ticker) or "industrial-power",
+            "sector_group": e.get("sector_group") or ENTITY_TO_SECTOR.get(eid) or ENTITY_TO_SECTOR.get(ticker) or "industrial-power",
+            "tier": ent_tier,
             "has_forest": bool(fr),
+            "has_sensor": bool(sd),
+            "escalation_triggered": bool((sd or {}).get("escalation_check", {}).get("triggered")),
             "forest_id": fr["id"] if fr else None,
+            "sensor_id": sd.get("id") if sd else None,
             "quantity_count": entity_qty_count.get(eid, 0),
         }
         entities_by_id[eid] = ent_obj
@@ -743,6 +783,7 @@ def export_data(source_root: pathlib.Path) -> tuple[dict[str, Any], dict[str, An
                 "entity_id": entity_id,
                 "forest_id": fid,
                 "kind": kind,
+                "tier": "forest" if kind == "forest" else "niche",
                 "name": name,
                 "as_of": str(m_json.get("as_of") or f_json.get("as_of") or fr.get("cutoff") or ""),
                 "cutoff": str(fr.get("cutoff") or ""),
@@ -776,6 +817,96 @@ def export_data(source_root: pathlib.Path) -> tuple[dict[str, Any], dict[str, An
                 "members": f_json.get("members") or [],
             }
         )
+
+    # Build L0 Accounting Sensors list (strictly objective accounting ledgers, zero subjective forecasts)
+    sensors_list: list[dict[str, Any]] = []
+    for seid in sorted(sensors_raw_by_entity.keys()):
+        sd = sensors_raw_by_entity[seid]
+        ent_meta = entities_by_id.get(seid, {})
+        sec_grp = sd.get("sector_group") or ent_meta.get("sector_group") or ENTITY_TO_SECTOR.get(seid) or "finance"
+        primary_mod = PRIMARY_MODULE_HINT.get(seid) or sd.get("primary_module") or ent_meta.get("primary_module") or "M.BANKING"
+        minsky_raw = sd.get("minsky") or {}
+        esc_raw = sd.get("escalation_check") or {}
+        acct_items = []
+        raw_accts = sd.get("counterparty_accounts") or {}
+        if isinstance(raw_accts, dict):
+            for k, v in raw_accts.items():
+                if isinstance(v, dict):
+                    acct_items.append(
+                        {
+                            "key": k,
+                            "label": str(v.get("label") or k),
+                            "value": v.get("value"),
+                            "unit": str(v.get("unit") or ""),
+                            "period": str(v.get("period") or ""),
+                            "note": shorten_text(str(v.get("note") or ""), 200),
+                        }
+                    )
+        kpis_clean = [
+            {
+                "id": str(kp.get("id") or ""),
+                "name": str(kp.get("name") or ""),
+                "value": kp.get("value"),
+                "unit": str(kp.get("unit") or ""),
+                "period": str(kp.get("period") or ""),
+                "interpretation": shorten_text(str(kp.get("interpretation") or ""), 180),
+            }
+            for kp in (sd.get("sector_kpis") or [])
+            if isinstance(kp, dict)
+        ]
+        mirror_ids = sorted(
+            {
+                *[str(x) for x in (sd.get("mirrors_supported") or []) if str(x)],
+                *[me["id"] for me in mirror_entries_raw if seid in (me.get("entities") or [])],
+            }
+        )
+        system_ids = [sy["id"] for sy in systems_raw if seid in (sy.get("entities") or [])]
+        cons_ids = [cs["id"] for cs in consolidations_raw if seid in (cs.get("entities") or [])]
+        sensors_list.append(
+            {
+                "id": seid,
+                "sensor_id": str(sd.get("id") or f"SENSOR.{seid}"),
+                "entity_id": seid,
+                "tier": "sensor",
+                "name": str(sd.get("name") or ent_meta.get("name") or seid),
+                "as_of": str(sd.get("as_of") or ""),
+                "filed_at": str(sd.get("filed_at") or ""),
+                "checked_at": str(sd.get("checked_at") or ""),
+                "primary_module": primary_mod,
+                "primary_module_name": modules_by_id.get(primary_mod, {}).get("name") or primary_mod,
+                "sector_group": sec_grp,
+                "sector_label": SECTOR_GROUPS.get(sec_grp, {}).get("zh", sec_grp),
+                "admission_reason": shorten_text(str(sd.get("admission_reason") or ""), 260),
+                "admission_short": shorten_text(str(sd.get("admission_reason") or ""), 118),
+                "minsky": {
+                    "ocf_basis": str(minsky_raw.get("ocf_basis") or ""),
+                    "fcf_basis": str(minsky_raw.get("fcf_basis") or ""),
+                    "basis_note": str(minsky_raw.get("basis_note") or ""),
+                    "unit": str(minsky_raw.get("unit") or "十亿美元"),
+                    "ocf": minsky_raw.get("ocf"),
+                    "capex": minsky_raw.get("capex"),
+                    "fcf": minsky_raw.get("fcf"),
+                    "debt": minsky_raw.get("debt"),
+                    "cash": minsky_raw.get("cash"),
+                    "due_12m": minsky_raw.get("due_12m"),
+                    "why": shorten_text(str(minsky_raw.get("why") or ""), 260),
+                },
+                "counterparty_accounts": acct_items,
+                "sector_kpis": kpis_clean,
+                "escalation_check": {
+                    "triggered": bool(esc_raw.get("triggered")),
+                    "reasons": [str(r) for r in (esc_raw.get("reasons") or [])],
+                },
+                "mirrors_supported": mirror_ids,
+                "boundaries_supported": [str(x) for x in (sd.get("boundaries_supported") or [])],
+                "system_ids": system_ids,
+                "consolidation_ids": cons_ids,
+                "relations": relations_by_entity.get(seid, []),
+                "facts_count": len(sd.get("facts") or []),
+                "gaps": [str(gp) for gp in (sd.get("gaps") or [])],
+            }
+        )
+    sensors_by_entity = {s["entity_id"]: s for s in sensors_list}
 
     # Module-to-module edges enriched with detailed links
     module_edges: list[dict[str, Any]] = []
@@ -1020,12 +1151,17 @@ def export_data(source_root: pathlib.Path) -> tuple[dict[str, Any], dict[str, An
     # Build single-source Funding / Terms / Delivery 4-tier network
     # Derived directly from 4_reconciliation/mirror_entries.toml (derived_flows) + 3_cashflow/links.jsonl
     FUNDING_TIER_MAP: dict[str, int] = {
-        # Tier 0: Macro & Financial Faucets
-        "Q.FFR": 0, "Q.IG_OAS": 0, "Q.HY_OAS": 0, "Q.SP500": 0, "Q.REAL10Y": 0,
-        "JPM": 0, "APO": 0, "BLK": 0,
-        # Tier 1: Systemic Market Hubs & Funding Pools
+        # Tier 0: Macro & Financial Faucets (G-SIB Banks, Alt Credit Managers, Brokers, Consumer Cards)
+        "Q.FFR": 0, "Q.IG_OAS": 0, "Q.HY_OAS": 0, "Q.SP500": 0, "Q.REAL10Y": 0, "Q.UST10Y": 0,
+        "JPM": 0, "BAC": 0, "GS": 0, "MS": 0,
+        "APO": 0, "BLK": 0, "ARES": 0, "BX": 0, "KKR": 0, "OWL": 0,
+        "SCHW": 0, "IBKR": 0, "COF": 0, "AXP": 0,
+        # Tier 1: Systemic Market Hubs & Credit/BDC Pools
         "Q.US.bank_credit": 1, "Q.ISSUANCE": 1, "Q.CSP.net_issuance": 1,
         "Q.CSP.offbs": 1, "Q.CSP.capex": 1, "Q.PRIVCREDIT": 1,
+        "Q.GS.funds_plumbing": 1, "Q.GS.prime_financing": 1,
+        "Q.COF.provision": 1, "Q.AXP.provision": 1,
+        "ARCC": 1,
         # Tier 2: Capital Allocators, Cloud/Neocloud Buyers & Non-AI Borrowers
         "AMZN": 2, "GOOGL": 2, "MSFT": 2, "META": 2, "ORCL": 2, "CRWV": 2,
         "CAT": 2, "RTX": 2, "LLY": 2, "UNH": 2, "CMI": 2,
@@ -1107,20 +1243,22 @@ def export_data(source_root: pathlib.Path) -> tuple[dict[str, Any], dict[str, An
         is_hub = nid.startswith("Q.")
         ent = entities_by_id.get(nid)
         comp = comp_by_entity.get(nid)
+        sens = sensors_by_entity.get(nid)
         qi = quantities_by_id.get(nid)
-        fin = comp.get("financing") if comp else None
+        fin = comp.get("financing") if comp else (sens.get("minsky") if sens else None)
         funding_nodes.append(
             {
                 "id": nid,
                 "ticker": comp["id"] if comp else (nid.replace("Q.", "") if is_hub else nid),
-                "name": (comp["name"] if comp else (ent["name"] if ent else (qi["name"] if qi else nid))),
+                "name": (comp["name"] if comp else (sens["name"] if sens else (ent["name"] if ent else (qi["name"] if qi else nid)))),
                 "tier": FUNDING_TIER_MAP.get(nid, 2),
                 "is_hub": is_hub,
                 "has_forest": bool(comp),
+                "has_sensor": bool(sens),
                 "fcf_basis": (fin or {}).get("fcf_basis", ""),
                 "ocf_basis": (fin or {}).get("ocf_basis", ""),
                 "internal_cf_count": len(comp.get("funding_links", [])) if comp else 0,
-                "mirror_count": len(comp.get("mirror_ids", [])) if comp else 0,
+                "mirror_count": len(comp.get("mirror_ids", [])) if comp else (len(sens.get("mirrors_supported", [])) if sens else 0),
             }
         )
 
@@ -1169,6 +1307,7 @@ def export_data(source_root: pathlib.Path) -> tuple[dict[str, Any], dict[str, An
     stats = {
         "companies": sum(1 for c in companies if c["kind"] == "forest"),
         "niches": sum(1 for c in companies if c["kind"] == "niche"),
+        "sensors": len(sensors_list),
         "entities": len(entities_by_id),
         "modules": len(modules_by_id),
         "quantities": len(quantities_by_id),
@@ -1210,7 +1349,7 @@ def export_data(source_root: pathlib.Path) -> tuple[dict[str, Any], dict[str, An
         "sector_groups": SECTOR_GROUPS,
         "modules": sorted(modules_by_id.values(), key=lambda x: x["order"]),
         "module_edges": module_edges,
-        "entities": sorted(entities_by_id.values(), key=lambda x: (0 if x["has_forest"] else 1, x["id"])),
+        "entities": sorted(entities_by_id.values(), key=lambda x: (0 if x["has_forest"] else (1 if x.get("has_sensor") else 2), x["id"])),
         "hub_nodes": hub_nodes,
         "entity_edges": entity_edges,
         "funding_network": {
@@ -1221,6 +1360,7 @@ def export_data(source_root: pathlib.Path) -> tuple[dict[str, Any], dict[str, An
         "consolidations": consolidations_clean,
         "systems_report": live_systems_report,
         "companies": companies,
+        "sensors": sensors_list,
         "loops": loops_clean,
         "chokepoints": chokepoint_index,
         "centrality": centrality_clean,
@@ -1285,6 +1425,22 @@ def export_data(source_root: pathlib.Path) -> tuple[dict[str, Any], dict[str, An
                 "exposure_count": len(c["exposures"]),
             }
             for c in companies
+        ],
+        "sensors": [
+            {
+                "id": sn["id"],
+                "name": sn["name"],
+                "as_of": sn["as_of"],
+                "primary_module_name": sn["primary_module_name"],
+                "sector_group": sn["sector_group"],
+                "ocf_basis": sn["minsky"]["ocf_basis"],
+                "fcf_basis": sn["minsky"]["fcf_basis"],
+                "escalation_triggered": sn["escalation_check"]["triggered"],
+                "kpi_count": len(sn["sector_kpis"]),
+                "mirror_count": len(sn["mirrors_supported"]),
+                "admission_short": sn["admission_short"],
+            }
+            for sn in sensors_list
         ],
         "top_loops": [
             {

@@ -2815,6 +2815,194 @@ html[data-theme="dark"] .seg-res { background: #5a6a64; }
   margin: 0;
 }
 
+/* --- L0 ACCOUNTING SENSORS & 46+ ENTITY NETWORK SCOPE CONTROLS --- */
+.forest-net-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.forest-net-scope {
+  max-width: 215px;
+  font-size: 0.74rem;
+  padding: 0.24rem 0.52rem;
+}
+
+.atlas-tier-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding-right: 0.55rem;
+  border-right: 1px solid var(--f-rule);
+}
+
+.atlas-card.is-sensor-card {
+  border-left: 3px solid var(--stmt-balance);
+  background: color-mix(in srgb, var(--stmt-balance-soft) 22%, var(--f-surface));
+}
+
+.atlas-card.is-sensor-card.is-sensor-esc {
+  border-left-color: var(--stmt-cashflow);
+  background: color-mix(in srgb, var(--stmt-amber-soft) 24%, var(--f-surface));
+}
+
+.ac-tier-badge {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.08rem 0.36rem;
+  border-radius: 4px;
+  background: var(--stmt-balance-soft);
+  color: var(--stmt-balance);
+}
+
+.ac-kpi-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+.ac-kpi-chip {
+  font-size: 0.69rem;
+  padding: 0.14rem 0.42rem;
+  border-radius: 4px;
+  background: var(--f-paper);
+  border: 1px solid var(--f-rule);
+  color: var(--f-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.ac-kpi-chip b {
+  font-weight: 600;
+  color: var(--f-muted);
+  margin-right: 0.18rem;
+}
+
+.fi-ticker-chip.is-sensor-chip {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--stmt-balance) 55%, var(--f-rule));
+  color: var(--stmt-balance);
+}
+
+.fi-ticker-chip.is-sensor-chip.is-esc-chip {
+  border-color: color-mix(in srgb, var(--stmt-cashflow) 65%, var(--f-rule));
+  color: var(--stmt-cashflow);
+  background: var(--stmt-cashflow-soft);
+}
+
+.ins-code.is-sensor-code {
+  background: var(--stmt-balance-soft);
+  color: var(--stmt-balance);
+}
+
+.ins-actions-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.ins-meta-pill {
+  font-size: 0.7rem;
+  color: var(--f-muted);
+  padding: 0.14rem 0.44rem;
+  border-radius: 4px;
+  background: var(--f-subtle);
+}
+
+.sensor-esc-box {
+  padding: 0.72rem 0.85rem;
+  border-radius: var(--f-radius-sm);
+  border: 1px solid var(--f-rule);
+  border-left-width: 3px;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.sensor-esc-box.is-triggered {
+  border-left-color: var(--stmt-cashflow);
+  background: color-mix(in srgb, var(--stmt-cashflow-soft) 50%, var(--f-paper));
+}
+
+.sensor-esc-box.is-calm {
+  border-left-color: var(--stmt-balance);
+  background: color-mix(in srgb, var(--stmt-balance-soft) 35%, var(--f-paper));
+}
+
+.sensor-esc-box strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--f-ink);
+}
+
+.sensor-esc-box ul,
+.sensor-gap-list {
+  margin: 0.25rem 0 0 1.1rem;
+  padding: 0;
+  color: var(--f-ink-soft);
+}
+
+.sensor-esc-box p {
+  margin: 0;
+  color: var(--f-ink-soft);
+}
+
+.sensor-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.sensor-kpi-card {
+  padding: 0.58rem 0.68rem;
+  border: 1px solid var(--f-rule);
+  border-radius: var(--f-radius-sm);
+  background: var(--f-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.sk-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--f-muted);
+}
+
+.sk-name {
+  font-weight: 600;
+  color: var(--f-ink-soft);
+}
+
+.sk-val {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--f-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.sk-val small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--f-muted);
+}
+
+.sk-note {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--f-muted);
+}
+
+.leg-item.is-sensor i {
+  background: var(--stmt-balance-soft);
+  border: 1.6px dashed var(--stmt-balance);
+  border-radius: 50%;
+}
+
 /* --- RESPONSIVE BREAKPOINTS --- */
 @media (max-width: 1120px) {
   .forest-workbench {

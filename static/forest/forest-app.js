@@ -64,6 +64,8 @@ async function initForestStudio(root) {
   const auditSubmodeWrap = root.querySelector('[data-audit-submode]');
   const stmtFiltersWrap = root.querySelector('[data-stmt-filters]');
   const atlasSubmodeWrap = root.querySelector('[data-atlas-submode]');
+  const netControlsWrap = root.querySelector('[data-net-controls]');
+  const netScopeSel = root.querySelector('[data-net-scope]');
   const canvasControlsWrap = root.querySelector('[data-canvas-controls]');
   const toolbarWrap = root.querySelector('[data-forest-toolbar]');
   const loopsListEl = root.querySelector('[data-loops-list]');
@@ -85,6 +87,7 @@ async function initForestStudio(root) {
   const closeDrawerBtn = root.querySelector('[data-close-drawer]');
 
   const atlasGrid = root.querySelector('[data-atlas-grid]');
+  const atlasTierBtns = [...root.querySelectorAll('[data-atlas-tier] button')];
   const atlasSectorBtns = [...root.querySelectorAll('[data-atlas-sectors] button')];
   const atlasPostureBtns = [...root.querySelectorAll('[data-atlas-posture] button')];
   const atlasSortSel = root.querySelector('[data-atlas-sort]');
@@ -121,6 +124,8 @@ async function initForestStudio(root) {
   const modulesById = new Map(data.modules.map((m) => [m.id, m]));
   const companiesById = new Map(data.companies.map((c) => [c.id, c]));
   const companiesByEntity = new Map(data.companies.map((c) => [c.entity_id, c]));
+  const sensorsList = data.sensors || [];
+  const sensorsById = new Map(sensorsList.map((s) => [s.id, s]));
   const entitiesById = new Map(data.entities.map((e) => [e.id, e]));
   const hubsById = new Map((data.hub_nodes || []).map((h) => [h.id, h]));
   const loopsById = new Map(data.loops.map((l) => [l.id, l]));
@@ -152,7 +157,9 @@ async function initForestStudio(root) {
     selectedLoopId: data.loops[0]?.id || '',
     selectedChokepointId: data.chokepoints[0]?.quantity || '',
     atlasSub: 'cards', // cards | network
-    focus: null, // { kind: 'system'|'coupling'|'company'|'module'|'entity'|'hub'|'edge', id }
+    netScope: 'SYS.CREDIT-NDFI', // SYS.* | focus-1hop | focus-2hop | all
+    focus: null, // { kind: 'system'|'coupling'|'company'|'sensor'|'module'|'entity'|'hub'|'edge', id }
+    atlasTier: 'all', // all | forest | sensor
     atlasSector: 'all',
     atlasPosture: 'all',
     atlasSort: 'ticker',
@@ -303,9 +310,14 @@ async function initForestStudio(root) {
       if (state.auditSub === 'chokepoints' && state.selectedChokepointId) params.set('q', state.selectedChokepointId);
     } else if (state.view === 'atlas') {
       if (state.atlasSub !== 'cards') params.set('esub', state.atlasSub);
-      if (state.atlasSub === 'network' && state.stmt !== 'all') params.set('stmt', state.stmt);
+      if (state.atlasSub === 'cards' && state.atlasTier !== 'all') params.set('tier', state.atlasTier);
+      if (state.atlasSub === 'network') {
+        if (state.stmt !== 'all') params.set('stmt', state.stmt);
+        if (state.netScope !== 'SYS.CREDIT-NDFI') params.set('scope', state.netScope);
+      }
     }
     if (state.focus?.kind === 'company') params.set('company', state.focus.id);
+    else if (state.focus?.kind === 'sensor') params.set('sensor', state.focus.id);
     else if (state.focus?.kind === 'module') params.set('module', state.focus.id);
     else if (state.focus?.kind === 'hub') params.set('hub', state.focus.id);
     const str = params.toString();
@@ -352,6 +364,12 @@ async function initForestStudio(root) {
     if (asub && ['modules', 'identities', 'loops', 'chokepoints'].includes(asub)) state.auditSub = asub;
     const esub = params.get('esub');
     if (esub && ['cards', 'network'].includes(esub)) state.atlasSub = esub;
+    const tier = params.get('tier');
+    if (tier && ['all', 'forest', 'sensor'].includes(tier)) state.atlasTier = tier;
+    const scope = params.get('scope');
+    if (scope && (scope === 'all' || scope === 'focus-1hop' || scope === 'focus-2hop' || systemsById.has(scope))) {
+      state.netScope = scope;
+    }
     const mm = params.get('mm');
     if (mm && ['all', '时间差', '入表边界差', '分类差异', '循环抵销'].includes(mm)) state.mirrorMismatch = mm;
 
@@ -387,7 +405,12 @@ async function initForestStudio(root) {
     const comp = params.get('company');
     if (comp && companiesById.has(comp.toUpperCase())) {
       state.focus = { kind: 'company', id: comp.toUpperCase() };
-      if (!v && initial) { state.view = 'atlas'; state.atlasSub = 'network'; }
+      if (!v && initial) { state.view = 'atlas'; state.atlasSub = 'network'; state.netScope = 'focus-2hop'; }
+    }
+    const sensParam = params.get('sensor');
+    if (sensParam && sensorsById.has(sensParam.toUpperCase())) {
+      state.focus = { kind: 'sensor', id: sensParam.toUpperCase() };
+      if (!v && initial) { state.view = 'atlas'; state.atlasSub = 'cards'; state.atlasTier = 'sensor'; }
     }
     const mod = params.get('module');
     if (mod && modulesById.has(mod)) {
@@ -695,9 +718,66 @@ async function initForestStudio(root) {
     const H = 680;
 
     // Filter edges by statement
-    const edges = data.entity_edges
+    const allStmtEdges = data.entity_edges
       .filter((e) => state.stmt === 'all' || e.statement === state.stmt)
       .map((e) => ({ ...e }));
+
+    // Resolve active focus entity (supports company, sensor, entity, hub)
+    let focusEntityId = null;
+    if (state.focus?.kind === 'company') {
+      focusEntityId = companiesById.get(state.focus.id)?.entity_id || state.focus.id;
+    } else if (state.focus?.kind === 'sensor') {
+      focusEntityId = sensorsById.get(state.focus.id)?.entity_id || state.focus.id;
+    } else if (state.focus?.kind === 'entity' || state.focus?.kind === 'hub') {
+      focusEntityId = state.focus.id;
+    }
+
+    // Roadmap 4.3: filter 46+ entity canvas by Market System or 1–2 hop neighborhood so canvas stays readable on 1 screen
+    let scopeAllowedIds = null;
+    let activeScope = state.netScope || 'SYS.CREDIT-NDFI';
+    if ((activeScope === 'focus-1hop' || activeScope === 'focus-2hop') && !focusEntityId) {
+      activeScope = 'SYS.CREDIT-NDFI';
+    }
+    if (activeScope !== 'all') {
+      const adj = new Map();
+      for (const e of allStmtEdges) {
+        if (!adj.has(e.source)) adj.set(e.source, new Set());
+        if (!adj.has(e.target)) adj.set(e.target, new Set());
+        adj.get(e.source).add(e.target);
+        adj.get(e.target).add(e.source);
+      }
+      if (activeScope === 'focus-1hop' || activeScope === 'focus-2hop') {
+        const maxHops = activeScope === 'focus-1hop' ? 1 : 2;
+        scopeAllowedIds = new Set([focusEntityId]);
+        let frontier = new Set([focusEntityId]);
+        for (let h = 0; h < maxHops; h++) {
+          const next = new Set();
+          for (const nid of frontier) {
+            for (const nb of adj.get(nid) || []) {
+              if (!scopeAllowedIds.has(nb)) {
+                scopeAllowedIds.add(nb);
+                next.add(nb);
+              }
+            }
+          }
+          frontier = next;
+        }
+      } else if (systemsById.has(activeScope)) {
+        const sysObj = systemsById.get(activeScope);
+        scopeAllowedIds = new Set(sysObj.entities || []);
+        // Include directly connected systemic hubs (Q.*) touching >= 1 system entity
+        for (const nid of [...scopeAllowedIds]) {
+          for (const nb of adj.get(nid) || []) {
+            if (nb.startsWith('Q.')) scopeAllowedIds.add(nb);
+          }
+        }
+        if (focusEntityId) scopeAllowedIds.add(focusEntityId);
+      }
+    }
+
+    const edges = scopeAllowedIds
+      ? allStmtEdges.filter((e) => scopeAllowedIds.has(e.source) && scopeAllowedIds.has(e.target))
+      : allStmtEdges;
 
     const connectedIds = new Set();
     for (const e of edges) {
@@ -705,7 +785,7 @@ async function initForestStudio(root) {
       connectedIds.add(e.target);
     }
 
-    // Build nodes: researched companies + connected peer entities + connected systemic hubs
+    // Build nodes: researched forests + L0 sensors + connected peer entities + connected systemic hubs
     const nodes = [];
     const sectorAnchorX = {
       finance: W * 0.16,
@@ -725,25 +805,30 @@ async function initForestStudio(root) {
     };
 
     for (const e of data.entities) {
-      if (!e.has_forest && !connectedIds.has(e.id)) continue;
+      if (scopeAllowedIds && !scopeAllowedIds.has(e.id)) continue;
+      if (!e.has_forest && !e.has_sensor && !connectedIds.has(e.id)) continue;
       const comp = companiesByEntity.get(e.id);
+      const sens = sensorsById.get(e.id);
       const sec = e.sector_group || 'industrial-power';
       nodes.push({
         id: e.id,
         ticker: e.ticker,
-        name: comp?.name || e.name,
+        name: comp?.name || sens?.name || e.name,
         isHub: false,
         hasForest: e.has_forest,
-        ponzi: comp?.financing?.fcf_basis === '庞氏',
+        hasSensor: Boolean(e.has_sensor || sens),
+        escalationTriggered: Boolean(e.escalation_triggered || sens?.escalation_check?.triggered),
+        ponzi: comp?.financing?.fcf_basis === '庞氏' || sens?.minsky?.fcf_basis === '庞氏',
         sector: sec,
         module: e.primary_module,
         tx: sectorAnchorX[sec] || W * 0.5,
         ty: sectorAnchorY[sec] || H * 0.5,
-        r: e.has_forest ? 15 : 9,
+        r: e.has_forest ? 15 : sens ? 12 : 9,
       });
     }
 
     for (const h of data.hub_nodes || []) {
+      if (scopeAllowedIds && !scopeAllowedIds.has(h.id)) continue;
       if (!connectedIds.has(h.id)) continue;
       const mod = modulesById.get(h.primary_module);
       const tx = mod ? 160 + (mod.tier || 0) * 260 : W * 0.5;
@@ -754,6 +839,7 @@ async function initForestStudio(root) {
         name: h.name,
         isHub: true,
         hasForest: false,
+        hasSensor: false,
         statement: h.statement,
         module: h.primary_module,
         tx,
@@ -801,14 +887,7 @@ async function initForestStudio(root) {
     const bw = Math.max(820, maxX - minX + 160);
     const bh = Math.max(540, maxY - minY + 140);
 
-    // Focus neighborhood check
-    let focusEntityId = null;
-    if (state.focus?.kind === 'company') {
-      focusEntityId = companiesById.get(state.focus.id)?.entity_id || state.focus.id;
-    } else if (state.focus?.kind === 'entity' || state.focus?.kind === 'hub') {
-      focusEntityId = state.focus.id;
-    }
-
+    // Focus neighborhood check (focusEntityId already resolved above)
     const neighborIds = focusEntityId ? new Set([focusEntityId]) : null;
     if (focusEntityId) {
       for (const e of simEdges) {
@@ -865,7 +944,11 @@ async function initForestStudio(root) {
         const sub = d.isHub
           ? t('市场聚合枢纽量（点击查看上下游）', 'Systemic market hub')
           : d.hasForest
-          ? t('已研究公司森林（点击查看档案）', 'Researched company forest')
+          ? t('核心路径森林（点击查看档案）', 'Core path forest')
+          : d.hasSensor
+          ? (d.escalationTriggered
+              ? t('L0 会计探针 · 红线触发（点击查看客观台账）', 'L0 Sensor · Escalation triggered')
+              : t('L0 会计探针（点击查看客观台账）', 'L0 Accounting Sensor'))
           : t('图谱关联实体', 'Linked market entity');
         showTooltip(event, `${d.ticker} · ${d.name}`, sub);
       })
@@ -874,10 +957,11 @@ async function initForestStudio(root) {
         event.stopPropagation();
         if (d.isHub) selectHub(d.id);
         else if (d.hasForest) selectCompany(d.ticker);
+        else if (d.hasSensor) selectSensor(d.id);
         else selectEntity(d.id);
       });
 
-    // Draw diamonds for systemic hubs, circles for entities
+    // Draw diamonds for systemic hubs, ringed circles for L0 sensors, filled circles for core forests
     nodeSel.each(function (d) {
       const g = d3.select(this);
       const isFocused = d.id === focusEntityId;
@@ -892,6 +976,21 @@ async function initForestStudio(root) {
           .attr('transform', 'rotate(45)')
           .attr('stroke', isFocused ? 'var(--f-ink)' : `var(--stmt-${d.statement || 'cashflow'})`)
           .attr('stroke-width', isFocused ? 2.6 : 1.8);
+      } else if (d.hasSensor && !d.hasForest) {
+        if (d.escalationTriggered) {
+          g.append('circle')
+            .attr('r', d.r + 4)
+            .attr('fill', 'none')
+            .attr('stroke', 'var(--stmt-cashflow)')
+            .attr('stroke-width', 1.4)
+            .attr('stroke-dasharray', '3 2');
+        }
+        g.append('circle')
+          .attr('class', 'fg-ent-circle')
+          .attr('r', d.r)
+          .attr('fill', d.escalationTriggered ? 'var(--stmt-amber-soft)' : 'var(--stmt-balance-soft)')
+          .attr('stroke', isFocused ? 'var(--f-ink)' : d.escalationTriggered ? 'var(--stmt-cashflow)' : 'var(--stmt-balance)')
+          .attr('stroke-width', isFocused ? 2.8 : 1.8);
       } else {
         const fill = d.hasForest
           ? d.ponzi
@@ -1552,6 +1651,21 @@ async function initForestStudio(root) {
     container.querySelectorAll('[data-open-company]').forEach((btn) => {
       btn.addEventListener('click', () => selectCompany(btn.dataset.openCompany, state.view === 'atlas' && state.atlasSub === 'cards'));
     });
+    container.querySelectorAll('[data-open-sensor]').forEach((btn) => {
+      btn.addEventListener('click', () => selectSensor(btn.dataset.openSensor, state.view === 'atlas' && state.atlasSub === 'cards'));
+    });
+    container.querySelectorAll('[data-locate-sensor]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        closeDrawer();
+        state.view = 'atlas';
+        state.atlasSub = 'network';
+        state.netScope = 'focus-2hop';
+        state.focus = { kind: 'sensor', id: btn.dataset.locateSensor };
+        if (clearFocusBtn) clearFocusBtn.hidden = false;
+        activateView('atlas');
+        renderSensorInspector(sensorsById.get(btn.dataset.locateSensor));
+      });
+    });
     container.querySelectorAll('[data-jump-me]').forEach((btn) => {
       btn.addEventListener('click', () => {
         closeDrawer();
@@ -1634,6 +1748,154 @@ async function initForestStudio(root) {
     inspectorEl.innerHTML = buildCompanyDetailHTML(comp);
     inspectorEl.scrollTop = 0;
     wireInspectorActions(inspectorEl);
+  }
+
+  function buildSensorDetailHTML(sens) {
+    const mk = sens.minsky || {};
+    const esc = sens.escalation_check || { triggered: false, reasons: [] };
+    const unit = mk.unit || '十亿美元';
+    const fmtVal = (v, u) => (v === null || v === undefined ? '—' : `${v} ${u || ''}`.trim());
+    const mirrors = (sens.mirrors_supported || []).map((id) => mirrorsById.get(id)).filter(Boolean);
+    const systems = (sens.system_ids || []).map((id) => systemsById.get(id)).filter(Boolean);
+    const consList = (sens.consolidation_ids || []).map((id) => consolidationsById.get(id)).filter(Boolean);
+    return `
+      <header class="ins-head">
+        <div class="ins-head-top">
+          <span class="ins-code is-sensor-code">L0 会计传感探针 · ${escapeHTML(sens.primary_module_name)}</span>
+          <span class="ins-date">${t('截面', 'As of')} ${escapeHTML(sens.as_of)}</span>
+        </div>
+        <h2 class="ins-name">${escapeHTML(sens.id)} · ${escapeHTML(sens.name)}</h2>
+        <p class="ins-prose">${escapeHTML(sens.admission_reason)}</p>
+        <div class="ins-actions-row">
+          <button type="button" class="ac-btn is-accent" data-locate-sensor="${escapeHTML(sens.id)}">${t('在网络图谱中定位 (2 跳)', 'Locate in Graph (2-hop)')}</button>
+          <span class="ins-meta-pill">${sens.facts_count || 0} ${t('条原句核验事实', 'verified facts')} · ${t('申报日', 'Filed')} ${escapeHTML(sens.filed_at)}</span>
+        </div>
+      </header>
+
+      <div class="ins-section">
+        <h3>${t('客观防火墙与升级触发检查', 'Objective Firewall & Escalation Check')}</h3>
+        <div class="sensor-esc-box ${esc.triggered ? 'is-triggered' : 'is-calm'}">
+          <strong>${esc.triggered ? t('红线触发 · 建议复审是否升级 L2 路径森林', 'Escalation Triggered · Candidate for L2 Forest') : t('未触发红线 · 保持 L0 客观会计台账监测', 'No Escalation Triggered · L0 Ledger Monitoring')}</strong>
+          ${
+            esc.reasons?.length
+              ? `<ul>${esc.reasons.map((r) => `<li>${escapeHTML(r)}</li>`).join('')}</ul>`
+              : `<p>${t('当前未命中升级条件；L0 探针仅承载经 0-based 原句校验的客观财报数据，严禁包含主观路径、权重或目标价。', 'Strictly objective filing ledger; zero subjective paths, weights, or price targets.')}</p>`
+          }
+        </div>
+      </div>
+
+      <div class="ins-section">
+        <h3>${t('明斯基融资姿态（客观台账）', 'Minsky Financing Posture')}</h3>
+        <div class="ac-posture-row">
+          <span class="posture-tag is-${postureClass(mk.ocf_basis)}">OCF ${escapeHTML(mk.ocf_basis || '—')}</span>
+          <span class="posture-tag is-${postureClass(mk.fcf_basis)}">${t('扣 CapEx', 'FCF')} ${escapeHTML(mk.fcf_basis || '—')}</span>
+          ${mk.basis_note ? `<span class="ins-meta-pill">${escapeHTML(mk.basis_note)}</span>` : ''}
+        </div>
+        <div class="ins-ident-table">
+          <div class="ins-ident-row"><span>OCF</span><strong>${fmtVal(mk.ocf, unit)}</strong></div>
+          <div class="ins-ident-row"><span>CapEx</span><strong>${fmtVal(mk.capex, unit)}</strong></div>
+          <div class="ins-ident-row"><span>FCF</span><strong>${fmtVal(mk.fcf, unit)}</strong></div>
+          <div class="ins-ident-row"><span>${t('有息债务', 'Debt')}</span><strong>${fmtVal(mk.debt, unit)}</strong></div>
+          <div class="ins-ident-row"><span>${t('现金及流动性', 'Cash / Liquidity')}</span><strong>${fmtVal(mk.cash, unit)}</strong></div>
+          <div class="ins-ident-row"><span>${t('一年内到期本金', 'Due <= 12m')}</span><strong>${fmtVal(mk.due_12m, unit)}</strong></div>
+        </div>
+        ${mk.why ? `<p class="ins-prose">${escapeHTML(mk.why)}</p>` : ''}
+      </div>
+
+      ${
+        sens.sector_kpis?.length
+          ? `<div class="ins-section">
+              <h3>${t('行业硬指标（Sector Hard KPIs）', 'Sector Hard KPIs')} (${sens.sector_kpis.length})</h3>
+              <div class="sensor-kpi-grid">
+                ${sens.sector_kpis
+                  .map(
+                    (kp) => `
+                  <div class="sensor-kpi-card">
+                    <div class="sk-top">
+                      <span class="sk-name">${escapeHTML(kp.name)}</span>
+                      <span class="sk-period">${escapeHTML(kp.period)}</span>
+                    </div>
+                    <strong class="sk-val">${escapeHTML(String(kp.value ?? '—'))}${kp.unit ? ` <small>${escapeHTML(kp.unit)}</small>` : ''}</strong>
+                    <p class="sk-note">${escapeHTML(kp.interpretation)}</p>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+            </div>`
+          : ''
+      }
+
+      ${
+        sens.counterparty_accounts?.length
+          ? `<div class="ins-section">
+              <h3>${t('跨公司对手方账户（Counterparty Plumbing）', 'Counterparty Plumbing Accounts')}</h3>
+              <div class="ins-link-list">
+                ${sens.counterparty_accounts
+                  .map(
+                    (ac) => `
+                  <div class="ins-link-card is-funding-role">
+                    <div class="ins-link-head">
+                      <span>${escapeHTML(ac.label)}</span>
+                      <strong>${escapeHTML(String(ac.value ?? '—'))} ${escapeHTML(ac.unit || '')}</strong>
+                    </div>
+                    <p class="ins-link-cond">${escapeHTML(ac.period ? `[${ac.period}] ` : '')}${escapeHTML(ac.note)}</p>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+            </div>`
+          : ''
+      }
+
+      ${
+        mirrors.length || systems.length || consList.length
+          ? `<div class="ins-section">
+              <h3>${t('已接入的对手镜像、运行系统与生态合并', 'Linked Mirrors, Systems & Consolidations')}</h3>
+              <div class="fi-quick-tickers">
+                ${systems.map((sy) => `<button type="button" class="fi-ticker-chip" data-jump-sys="${escapeHTML(sy.id)}">${escapeHTML(sy.name)}</button>`).join('')}
+                ${consList.map((cs) => `<button type="button" class="fi-ticker-chip" data-jump-cons="${escapeHTML(cs.id)}">${escapeHTML(cs.name)}</button>`).join('')}
+              </div>
+              <div class="ins-link-list" style="margin-top:0.45rem">
+                ${mirrors
+                  .map(
+                    (me) => `
+                  <button type="button" class="ins-xc-btn" data-jump-me="${escapeHTML(me.id)}">
+                    <strong>${escapeHTML(me.title)}</strong>
+                    <span class="cr-item-sub">${escapeHTML(me.mismatch_kind)} · ${escapeHTML(me.channel)}</span>
+                  </button>`
+                  )
+                  .join('')}
+              </div>
+            </div>`
+          : ''
+      }
+
+      ${
+        sens.gaps?.length
+          ? `<div class="ins-section">
+              <h3>${t('诚实记录的口径缺口', 'Logged Disclosure Gaps')}</h3>
+              <ul class="sensor-gap-list">${sens.gaps.map((gp) => `<li>${escapeHTML(gp)}</li>`).join('')}</ul>
+            </div>`
+          : ''
+      }
+    `;
+  }
+
+  function renderSensorInspector(sens) {
+    if (!sens || !inspectorEl) return;
+    inspectorEl.innerHTML = buildSensorDetailHTML(sens);
+    inspectorEl.scrollTop = 0;
+    wireInspectorActions(inspectorEl);
+  }
+
+  function openSensorDrawer(sens) {
+    if (!sens || !drawer || !drawerBody || !drawerBackdrop) return;
+    if (drawerKicker) drawerKicker.textContent = `${sens.id} · L0 会计传感探针 · ${sens.sector_label}`;
+    drawerBody.innerHTML = buildSensorDetailHTML(sens);
+    drawerBody.scrollTop = 0;
+    wireInspectorActions(drawerBody);
+    drawer.hidden = false;
+    drawerBackdrop.hidden = false;
   }
 
   function openCompanyDrawer(comp) {
@@ -2065,10 +2327,16 @@ async function initForestStudio(root) {
                 ${sys.entities
                   .map((eid) => {
                     const comp = companiesByEntity.get(eid) || companiesById.get(eid);
+                    const sens = sensorsById.get(eid);
                     const isP = ponziSet.has(eid);
-                    return comp
-                      ? `<button type="button" class="fi-ticker-chip${isP ? ' is-ponzi-chip' : ''}" data-open-company="${escapeHTML(comp.id)}">${escapeHTML(comp.id)}${isP ? ' · 庞氏' : ''}</button>`
-                      : `<span class="xc-plain-ent">${escapeHTML(eid)}</span>`;
+                    if (comp) {
+                      return `<button type="button" class="fi-ticker-chip${isP ? ' is-ponzi-chip' : ''}" data-open-company="${escapeHTML(comp.id)}">${escapeHTML(comp.id)}${isP ? ' · 庞氏' : ''}</button>`;
+                    }
+                    if (sens) {
+                      const trig = sens.escalation_check?.triggered;
+                      return `<button type="button" class="fi-ticker-chip is-sensor-chip${trig ? ' is-esc-chip' : ''}" data-open-sensor="${escapeHTML(sens.id)}">${escapeHTML(sens.id)} · L0${trig ? '!' : ''}</button>`;
+                    }
+                    return `<span class="xc-plain-ent">${escapeHTML(eid)}</span>`;
                   })
                   .join('')}
               </div>
@@ -3019,6 +3287,8 @@ async function initForestStudio(root) {
         .map((eid) => {
           const comp = companiesByEntity.get(eid) || companiesById.get(eid);
           if (comp) return `<button type="button" class="fi-ticker-chip" data-open-company-drawer="${escapeHTML(comp.id)}">${escapeHTML(comp.id)}</button>`;
+          const sens = sensorsById.get(eid);
+          if (sens) return `<button type="button" class="fi-ticker-chip is-sensor-chip" data-open-company-drawer="${escapeHTML(sens.id)}">${escapeHTML(sens.id)} · L0</button>`;
           return `<span class="xc-plain-ent">${escapeHTML(eid)}</span>`;
         })
         .join('');
@@ -3132,9 +3402,10 @@ async function initForestStudio(root) {
           ${(cur.entities || [])
             .map((eid) => {
               const comp = companiesByEntity.get(eid) || companiesById.get(eid);
-              return comp
-                ? `<button type="button" class="fi-ticker-chip" data-open-company-drawer="${escapeHTML(comp.id)}">${escapeHTML(comp.id)}</button>`
-                : `<span class="xc-plain-ent">${escapeHTML(eid)}</span>`;
+              if (comp) return `<button type="button" class="fi-ticker-chip" data-open-company-drawer="${escapeHTML(comp.id)}">${escapeHTML(comp.id)}</button>`;
+              const sens = sensorsById.get(eid);
+              if (sens) return `<button type="button" class="fi-ticker-chip is-sensor-chip" data-open-company-drawer="${escapeHTML(sens.id)}">${escapeHTML(sens.id)} · L0</button>`;
+              return `<span class="xc-plain-ent">${escapeHTML(eid)}</span>`;
             })
             .join('')}
         </div>
@@ -3288,7 +3559,10 @@ async function initForestStudio(root) {
   function selectCompany(sym, useDrawer = false) {
     hideTooltip(true);
     const comp = companiesById.get(sym);
-    if (!comp) return;
+    if (!comp) {
+      if (sensorsById.has(sym)) { selectSensor(sym, useDrawer); return; }
+      return;
+    }
     state.focus = { kind: 'company', id: sym };
     if (clearFocusBtn) clearFocusBtn.hidden = false;
     const isBoardMode =
@@ -3300,6 +3574,25 @@ async function initForestStudio(root) {
     } else {
       renderActiveView();
       renderCompanyInspector(comp);
+    }
+    syncHash();
+  }
+
+  function selectSensor(sym, useDrawer = false) {
+    hideTooltip(true);
+    const sens = sensorsById.get(sym);
+    if (!sens) return;
+    state.focus = { kind: 'sensor', id: sym };
+    if (clearFocusBtn) clearFocusBtn.hidden = false;
+    const isBoardMode =
+      (state.view === 'atlas' && state.atlasSub === 'cards') ||
+      (state.view === 'mirrors' && state.mirrorSub !== 'flow') ||
+      (state.view === 'audit' && state.auditSub === 'identities');
+    if (useDrawer || isBoardMode) {
+      openSensorDrawer(sens);
+    } else {
+      renderActiveView();
+      renderSensorInspector(sens);
     }
     syncHash();
   }
@@ -3362,24 +3655,74 @@ async function initForestStudio(root) {
     renderEdgeInspector(edge);
   }
 
-  // --- TAB 4A: COMPANY FORESTS ATLAS + COMPARE ---
+  // --- TAB 4A: COMPANY FORESTS & L0 SENSORS ATLAS + COMPARE ---
   function renderAtlas() {
     if (!atlasGrid) return;
-    const list = data.companies.filter((c) => {
-      if (state.atlasSector !== 'all' && c.sector_group !== state.atlasSector) return false;
-      if (state.atlasPosture === 'ponzi' && c.financing?.fcf_basis !== '庞氏') return false;
-      if (state.atlasPosture === 'hedge' && !(c.financing?.ocf_basis === '对冲' && c.financing?.fcf_basis === '对冲')) return false;
+    const forestEntries = data.companies.map((c) => ({ _kind: 'forest', item: c }));
+    const sensorEntries = sensorsList.map((s) => ({ _kind: 'sensor', item: s }));
+    const combined = [...forestEntries, ...sensorEntries].filter(({ _kind, item }) => {
+      if (state.atlasTier === 'forest' && _kind !== 'forest') return false;
+      if (state.atlasTier === 'sensor' && _kind !== 'sensor') return false;
+      if (state.atlasSector !== 'all' && item.sector_group !== state.atlasSector) return false;
+      const fin = _kind === 'forest' ? item.financing : item.minsky;
+      if (state.atlasPosture === 'ponzi' && fin?.fcf_basis !== '庞氏') return false;
+      if (state.atlasPosture === 'hedge' && !(fin?.ocf_basis === '对冲' && fin?.fcf_basis === '对冲')) return false;
       return true;
     });
 
-    list.sort((a, b) => {
-      if (state.atlasSort === 'as_of') return (b.as_of || '').localeCompare(a.as_of || '') || a.id.localeCompare(b.id);
-      if (state.atlasSort === 'chokepoints') return b.chokepoints.length - a.chokepoints.length || a.id.localeCompare(b.id);
-      return (a.kind === 'niche' ? 1 : 0) - (b.kind === 'niche' ? 1 : 0) || a.id.localeCompare(b.id);
+    combined.sort((a, b) => {
+      const ia = a.item, ib = b.item;
+      if (state.atlasSort === 'as_of') return (ib.as_of || '').localeCompare(ia.as_of || '') || ia.id.localeCompare(ib.id);
+      if (state.atlasSort === 'chokepoints') {
+        const sa = a._kind === 'forest' ? ia.chokepoints.length + (ia.mirror_ids || []).length : (ia.mirrors_supported || []).length;
+        const sb = b._kind === 'forest' ? ib.chokepoints.length + (ib.mirror_ids || []).length : (ib.mirrors_supported || []).length;
+        return sb - sa || ia.id.localeCompare(ib.id);
+      }
+      const rank = (x) => (x._kind === 'sensor' ? 2 : x.item.kind === 'niche' ? 1 : 0);
+      return rank(a) - rank(b) || ia.id.localeCompare(ib.id);
     });
 
-    atlasGrid.innerHTML = list
-      .map((c) => {
+    atlasGrid.innerHTML = combined
+      .map(({ _kind, item }) => {
+        if (_kind === 'sensor') {
+          const mk = item.minsky || {};
+          const trig = Boolean(item.escalation_check?.triggered);
+          const topKpis = (item.sector_kpis || []).slice(0, 3);
+          return `
+            <article class="atlas-card is-sensor-card${trig ? ' is-sensor-esc' : ''}" data-sensor-card="${escapeHTML(item.id)}">
+              <header class="ac-head">
+                <div class="ac-id-wrap">
+                  <strong class="ac-ticker">${escapeHTML(item.id)}</strong>
+                  <span class="ac-tier-badge">L0 探针</span>
+                  <span class="ac-module">${escapeHTML(item.primary_module_name)}</span>
+                </div>
+                <time class="ac-date">${escapeHTML(item.as_of)}</time>
+              </header>
+              <h3 class="ac-name">${escapeHTML(item.name)}</h3>
+              <div class="ac-posture-row">
+                <span class="posture-tag is-${postureClass(mk.ocf_basis)}">OCF ${escapeHTML(mk.ocf_basis || '—')}</span>
+                <span class="posture-tag is-${postureClass(mk.fcf_basis)}">${t('扣 CapEx', 'FCF')} ${escapeHTML(mk.fcf_basis || '—')}</span>
+                ${trig ? `<span class="posture-tag is-ponzi">${t('触发升级红线', 'Escalation')}</span>` : ''}
+              </div>
+              <div class="ac-kpi-strip">
+                ${topKpis
+                  .map(
+                    (kp) => `<span class="ac-kpi-chip" title="${escapeHTML(kp.interpretation)}"><b>${escapeHTML(kp.name)}</b> ${escapeHTML(String(kp.value ?? ''))}${escapeHTML(kp.unit || '')}</span>`
+                  )
+                  .join('')}
+              </div>
+              <p class="ac-summary">${escapeHTML(item.admission_short)}</p>
+              <footer class="ac-foot">
+                <span class="ac-meta">${item.sector_kpis.length} KPI · ${(item.mirrors_supported || []).length} ${t('镜像', 'mirrors')} · ${item.facts_count} ${t('事实', 'facts')}</span>
+                <div class="ac-actions">
+                  <button type="button" class="ac-btn" data-open-sensor="${escapeHTML(item.id)}">${t('探针台账', 'Ledger')}</button>
+                  <button type="button" class="ac-btn is-accent" data-locate-sensor="${escapeHTML(item.id)}">${t('图谱', 'Graph')}</button>
+                </div>
+              </footer>
+            </article>
+          `;
+        }
+        const c = item;
         const fin = c.financing;
         const compared = state.compareIds.includes(c.id);
         return `
@@ -3425,13 +3768,29 @@ async function initForestStudio(root) {
     atlasGrid.querySelectorAll('[data-open-company]').forEach((b) => {
       b.addEventListener('click', () => selectCompany(b.dataset.openCompany, true));
     });
+    atlasGrid.querySelectorAll('[data-open-sensor]').forEach((b) => {
+      b.addEventListener('click', () => selectSensor(b.dataset.openSensor, true));
+    });
     atlasGrid.querySelectorAll('[data-locate-company]').forEach((b) => {
       b.addEventListener('click', () => {
         state.view = 'atlas';
         state.atlasSub = 'network';
+        state.netScope = 'focus-2hop';
         state.focus = { kind: 'company', id: b.dataset.locateCompany };
+        if (clearFocusBtn) clearFocusBtn.hidden = false;
         activateView('atlas');
         renderCompanyInspector(companiesById.get(b.dataset.locateCompany));
+      });
+    });
+    atlasGrid.querySelectorAll('[data-locate-sensor]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.view = 'atlas';
+        state.atlasSub = 'network';
+        state.netScope = 'focus-2hop';
+        state.focus = { kind: 'sensor', id: b.dataset.locateSensor };
+        if (clearFocusBtn) clearFocusBtn.hidden = false;
+        activateView('atlas');
+        renderSensorInspector(sensorsById.get(b.dataset.locateSensor));
       });
     });
     atlasGrid.querySelectorAll('[data-toggle-compare]').forEach((b) => {
@@ -3585,6 +3944,8 @@ async function initForestStudio(root) {
     if (auditSubmodeWrap) auditSubmodeWrap.hidden = !isAudit;
     if (stmtFiltersWrap) stmtFiltersWrap.hidden = !showStmtFilter;
     if (atlasSubmodeWrap) atlasSubmodeWrap.hidden = !isAtlas;
+    if (netControlsWrap) netControlsWrap.hidden = !(isAtlas && state.atlasSub === 'network');
+    if (netScopeSel && netScopeSel.value !== state.netScope) netScopeSel.value = state.netScope;
     if (canvasControlsWrap) canvasControlsWrap.hidden = !showWorkbench || showSysTable;
     if (loopsListEl) loopsListEl.hidden = !showLoopsRail;
     if (legendEl) {
@@ -3602,6 +3963,7 @@ async function initForestStudio(root) {
           <span class="leg-item is-income"><i></i>${t('利润表传导', 'Income')}</span>
           <span class="leg-item is-balance"><i></i>${t('资产负债关系', 'Balance')}</span>
           <span class="leg-item is-cashflow"><i></i>${t('现金流融资', 'Cash Flow')}</span>
+          ${isAtlas && state.atlasSub === 'network' ? `<span class="leg-item is-sensor"><i></i>${t('L0 会计探针', 'L0 Sensor')}</span>` : ''}
           <span class="leg-item is-hub"><i></i>${t('市场枢纽量', 'Hub')}</span>
         `;
       }
@@ -3677,6 +4039,7 @@ async function initForestStudio(root) {
       if (state.focus?.kind === 'system' && view === 'systems') renderSystemInspector(systemsById.get(state.focus.id));
       else if (state.focus?.kind === 'coupling' && view === 'systems') renderCouplingInspector(couplingsById.get(state.focus.id));
       else if (state.focus?.kind === 'company' && view !== 'systems') renderCompanyInspector(companiesById.get(state.focus.id));
+      else if (state.focus?.kind === 'sensor' && view !== 'systems') renderSensorInspector(sensorsById.get(state.focus.id));
       else if (state.focus?.kind === 'module' && view === 'audit' && state.auditSub === 'modules') renderModuleInspector(modulesById.get(state.focus.id));
       else renderEmptyInspector();
     }
@@ -3735,13 +4098,32 @@ async function initForestStudio(root) {
       renderActiveView();
       if (state.atlasSub === 'network') {
         if (state.focus?.kind === 'company') renderCompanyInspector(companiesById.get(state.focus.id));
+        else if (state.focus?.kind === 'sensor') renderSensorInspector(sensorsById.get(state.focus.id));
         else renderEmptyInspector();
       }
       syncHash();
     });
   });
 
+  netScopeSel?.addEventListener('change', () => {
+    state.netScope = netScopeSel.value;
+    renderActiveView();
+    syncHash();
+  });
+
   // Atlas filters
+  atlasTierBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.atlasTier = btn.dataset.tier;
+      atlasTierBtns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      renderAtlas();
+      syncHash();
+    });
+  });
   atlasSectorBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       state.atlasSector = btn.dataset.sector;
@@ -3798,8 +4180,15 @@ async function initForestStudio(root) {
       kind: 'company',
       id: c.id,
       label: `${c.id} · ${c.name}`,
-      badge: c.financing?.fcf_basis === '庞氏' ? t('公司 · 扣CapEx庞氏', 'Company · FCF Ponzi') : t('公司账本', 'Company'),
+      badge: c.financing?.fcf_basis === '庞氏' ? t('核心森林 · 扣CapEx庞氏', 'Forest · FCF Ponzi') : t('核心森林', 'Core Forest'),
       hay: `${c.id} ${c.name} ${c.primary_module_name} ${c.sector_label} ${c.present_short}`.toLowerCase(),
+    })),
+    ...sensorsList.map((sn) => ({
+      kind: 'sensor',
+      id: sn.id,
+      label: `${sn.id} · ${sn.name}`,
+      badge: sn.escalation_check?.triggered ? t('L0 探针 · 红线触发', 'L0 Sensor · Triggered') : t('L0 会计探针', 'L0 Sensor'),
+      hay: `${sn.id} ${sn.name} ${sn.primary_module_name} ${sn.sector_label} ${sn.admission_reason} ${(sn.sector_kpis || []).map((k) => k.name).join(' ')} 探针 sensor pik`.toLowerCase(),
     })),
     ...data.modules.map((m) => ({
       kind: 'module',
@@ -3848,6 +4237,8 @@ async function initForestStudio(root) {
       activateView('mirrors');
     } else if (item.kind === 'company') {
       selectCompany(item.id, true);
+    } else if (item.kind === 'sensor') {
+      selectSensor(item.id, true);
     } else if (item.kind === 'module') {
       selectModule(item.id);
     } else if (item.kind === 'chokepoint') {

@@ -1,33 +1,34 @@
 {
   "meta": {
-    "graph_version": 46,
+    "graph_version": 47,
     "schema_version": "2.0",
-    "graph_updated_at": "2026-12-08",
-    "latest_company_as_of": "2026-12-02",
-    "snapshot_date": "2026-12-08",
-    "exported_at": "2026-12-08T05:21:50Z",
+    "graph_updated_at": "2026-12-09",
+    "latest_company_as_of": "2026-12-09",
+    "snapshot_date": "2026-12-09",
+    "exported_at": "2026-12-09T07:41:26Z",
     "identity": "以业务与量为节点的市场三张图（利润表：景气与供需传导；资产负债表：存量、份额与断崖边界；现金流量表：造血、筹资水龙头与反身回路）及第四层跨表勾稽。只放事实、测量与写定规则，不含任何公司的路径、权重或目标价。",
     "stats": {
-      "companies": 21,
+      "companies": 24,
       "niches": 1,
-      "entities": 36,
+      "sensors": 9,
+      "entities": 46,
       "modules": 22,
-      "quantities": 336,
-      "income_links": 139,
-      "balance_relations": 55,
-      "cashflow_links": 133,
-      "total_links": 327,
-      "funding_edges": 61,
-      "mirror_entries": 13,
-      "consolidations": 3,
+      "quantities": 368,
+      "income_links": 147,
+      "balance_relations": 62,
+      "cashflow_links": 142,
+      "total_links": 351,
+      "funding_edges": 74,
+      "mirror_entries": 17,
+      "consolidations": 4,
       "systems": 7,
       "couplings": 11,
       "identities": 8,
-      "module_edges": 53,
+      "module_edges": 54,
       "loops": 16,
       "module_loops": 45,
       "chokepoints": 11,
-      "chokepoint_pairs": 148,
+      "chokepoint_pairs": 135,
       "monsoons": 10,
       "boundaries": 42,
       "postures": 17,
@@ -174,8 +175,10 @@
       "name": "券商与市场活动",
       "statement": "balance",
       "tier": 0,
-      "companies": [],
-      "quantity_count": 6
+      "companies": [
+        "SCHW"
+      ],
+      "quantity_count": 11
     },
     {
       "id": "M.HEALTH-COST",
@@ -248,9 +251,10 @@
       "statement": "balance",
       "tier": 0,
       "companies": [
+        "GS",
         "JPM"
       ],
-      "quantity_count": 10
+      "quantity_count": 24
     },
     {
       "id": "M.ASSET-MGMT",
@@ -259,9 +263,10 @@
       "tier": 0,
       "companies": [
         "APO",
+        "ARES",
         "BLK"
       ],
-      "quantity_count": 11
+      "quantity_count": 24
     },
     {
       "id": "M.POWER-GRID",
@@ -295,8 +300,14 @@
     },
     {
       "from": "M.BANKING",
+      "to": "M.ASSET-MGMT",
+      "count": 1,
+      "primary_statement": "cashflow"
+    },
+    {
+      "from": "M.BANKING",
       "to": "M.CREDIT",
-      "count": 2,
+      "count": 4,
       "primary_statement": "cashflow"
     },
     {
@@ -344,13 +355,13 @@
     {
       "from": "M.CREDIT",
       "to": "M.ASSET-MGMT",
-      "count": 1,
-      "primary_statement": "income"
+      "count": 5,
+      "primary_statement": "cashflow"
     },
     {
       "from": "M.CREDIT",
       "to": "M.CSP-FIN",
-      "count": 7,
+      "count": 8,
       "primary_statement": "cashflow"
     },
     {
@@ -488,8 +499,8 @@
     {
       "from": "M.EQUITY",
       "to": "M.BROKER",
-      "count": 3,
-      "primary_statement": "income"
+      "count": 4,
+      "primary_statement": "cashflow"
     },
     {
       "from": "M.EQUITY",
@@ -536,14 +547,14 @@
     {
       "from": "M.MACRO",
       "to": "M.BANKING",
-      "count": 2,
+      "count": 4,
       "primary_statement": "income"
     },
     {
       "from": "M.MACRO",
       "to": "M.BROKER",
-      "count": 1,
-      "primary_statement": "income"
+      "count": 2,
+      "primary_statement": "cashflow"
     },
     {
       "from": "M.MACRO",
@@ -669,6 +680,45 @@
       "exposure_count": 9
     },
     {
+      "id": "ARES",
+      "entity_id": "ARES",
+      "kind": "forest",
+      "name": "Ares Management Corporation (ARES)",
+      "as_of": "2026-12-09",
+      "primary_module": "M.ASSET-MGMT",
+      "primary_module_name": "资管、私募信贷与险资水源",
+      "sector_group": "finance",
+      "sector_label": "金融与资管",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "present_short": "截至 2026-09-30，ARES 管理总资产 AUM 达 6,906 亿美元（同比 +15.9%），计费规模 FPAUM 达 4,164 亿美元（同比 +13.3%）…",
+      "paths": [
+        {
+          "id": "AR2",
+          "name": "共识基线：影子 AUM 稳步转化叠加费率结构温和下移与高 SBC 常态化",
+          "weight": 0.4
+        },
+        {
+          "id": "AR3",
+          "name": "私募信贷晚周期承压：违约/PIK 抬升、Part I Fee 受阻与财富赎回拖累后缓步修复",
+          "weight": 0.25
+        },
+        {
+          "id": "AR1",
+          "name": "多引擎扩张与 GCP 数字基建兑现：影子 AUM 顺畅转化与利润率抬升",
+          "weight": 0.2
+        },
+        {
+          "id": "AR4",
+          "name": "系统性信用紧缩与监管收紧：费率/附带权益双冻与分红下修去杠杆",
+          "weight": 0.05
+        }
+      ],
+      "residual": 0.1,
+      "chokepoint_count": 0,
+      "exposure_count": 0
+    },
+    {
       "id": "ASML",
       "entity_id": "ASML",
       "kind": "forest",
@@ -704,7 +754,7 @@
         }
       ],
       "residual": 0.05,
-      "chokepoint_count": 2,
+      "chokepoint_count": 1,
       "exposure_count": 10
     },
     {
@@ -743,7 +793,7 @@
         }
       ],
       "residual": 0.06,
-      "chokepoint_count": 1,
+      "chokepoint_count": 0,
       "exposure_count": 9
     },
     {
@@ -821,7 +871,7 @@
         }
       ],
       "residual": 0.05,
-      "chokepoint_count": 2,
+      "chokepoint_count": 1,
       "exposure_count": 11
     },
     {
@@ -865,7 +915,7 @@
         }
       ],
       "residual": 0.08,
-      "chokepoint_count": 2,
+      "chokepoint_count": 1,
       "exposure_count": 11
     },
     {
@@ -909,7 +959,7 @@
         }
       ],
       "residual": 0.1,
-      "chokepoint_count": 3,
+      "chokepoint_count": 2,
       "exposure_count": 10
     },
     {
@@ -948,7 +998,7 @@
         }
       ],
       "residual": 0.06,
-      "chokepoint_count": 1,
+      "chokepoint_count": 0,
       "exposure_count": 10
     },
     {
@@ -994,6 +1044,45 @@
       "residual": 0.1,
       "chokepoint_count": 6,
       "exposure_count": 9
+    },
+    {
+      "id": "GS",
+      "entity_id": "GS",
+      "kind": "forest",
+      "name": "The Goldman Sachs Group, Inc. (GS)",
+      "as_of": "2026-12-09",
+      "primary_module": "M.BANKING",
+      "primary_module_name": "商业银行与信贷传导",
+      "sector_group": "finance",
+      "sector_label": "金融与资管",
+      "ocf_basis": "庞氏",
+      "fcf_basis": "庞氏",
+      "present_short": "GS 在 2026 年前三季度录得爆发式盈利：净收入 562.4 亿美元（同比 +25.5%）、归属普通股净利润 169.2 亿美元、摊薄 EPS 55.56 美元、年化 ROTE 22.4%（3Q26 为 20.5%…",
+      "paths": [
+        {
+          "id": "GS2",
+          "name": "共识常态化：投行做市回落中枢、主动控短债化解 5.0% G-SIB，AWM 与融资托底跨周期 ROTE",
+          "weight": 0.4
+        },
+        {
+          "id": "GS1",
+          "name": "资本市场超级周期与主经纪商/AWM 复利：穿越 4.0% G-SIB 档位维持高十位数 ROTE",
+          "weight": 0.22
+        },
+        {
+          "id": "GS3",
+          "name": "信用与权益回撤叠加批发融资与 G-SIB 双收紧：基金主经纪商去杠杆与拨备激增",
+          "weight": 0.2
+        },
+        {
+          "id": "GS4",
+          "name": "2028 年监管终稿实质松绑释放资本，但全行业 eSLR 扩表压薄融资与资管利差",
+          "weight": 0.1
+        }
+      ],
+      "residual": 0.08,
+      "chokepoint_count": 0,
+      "exposure_count": 0
     },
     {
       "id": "INTC",
@@ -1143,7 +1232,7 @@
         }
       ],
       "residual": 0.06,
-      "chokepoint_count": 1,
+      "chokepoint_count": 0,
       "exposure_count": 9
     },
     {
@@ -1182,7 +1271,7 @@
         }
       ],
       "residual": 0.06,
-      "chokepoint_count": 1,
+      "chokepoint_count": 0,
       "exposure_count": 9
     },
     {
@@ -1221,7 +1310,7 @@
         }
       ],
       "residual": 0.06,
-      "chokepoint_count": 1,
+      "chokepoint_count": 0,
       "exposure_count": 10
     },
     {
@@ -1260,7 +1349,7 @@
         }
       ],
       "residual": 0.08,
-      "chokepoint_count": 1,
+      "chokepoint_count": 0,
       "exposure_count": 10
     },
     {
@@ -1299,7 +1388,7 @@
         }
       ],
       "residual": 0.06,
-      "chokepoint_count": 1,
+      "chokepoint_count": 0,
       "exposure_count": 9
     },
     {
@@ -1347,6 +1436,45 @@
       "exposure_count": 12
     },
     {
+      "id": "SCHW",
+      "entity_id": "SCHW",
+      "kind": "forest",
+      "name": "The Charles Schwab Corporation (SCHW)",
+      "as_of": "2026-12-09",
+      "primary_module": "M.BROKER",
+      "primary_module_name": "券商与市场活动",
+      "sector_group": "finance",
+      "sector_label": "金融与资管",
+      "ocf_basis": "投机",
+      "fcf_basis": "投机",
+      "present_short": "SCHW 在 2026Q3 录得创纪录单季净收入 71.71 亿美元（同比 +17%）与 GAAP 摊薄 EPS 1.62 美元（同比 +29%），客户总资产升至 13.33 万亿美元…",
+      "paths": [
+        {
+          "id": "SC2",
+          "name": "共识稳态：证券到期重定价、5% NNA 与息差平台",
+          "weight": 0.4
+        },
+        {
+          "id": "SC1",
+          "name": "现金回流与息差扩张：补充融资清零与 6% 有机复利",
+          "weight": 0.22
+        },
+        {
+          "id": "SC3",
+          "name": "高利率重启现金分流与股市回撤双杀",
+          "weight": 0.2
+        },
+        {
+          "id": "SC4",
+          "name": "监管与竞争迫使扫款利率重定价及银行资本规则收紧",
+          "weight": 0.1
+        }
+      ],
+      "residual": 0.08,
+      "chokepoint_count": 0,
+      "exposure_count": 0
+    },
+    {
       "id": "TSM",
       "entity_id": "TSMC",
       "kind": "forest",
@@ -1382,7 +1510,7 @@
         }
       ],
       "residual": 0.05,
-      "chokepoint_count": 2,
+      "chokepoint_count": 1,
       "exposure_count": 10
     },
     {
@@ -1465,8 +1593,127 @@
         }
       ],
       "residual": 0.05,
-      "chokepoint_count": 2,
+      "chokepoint_count": 1,
       "exposure_count": 10
+    }
+  ],
+  "sensors": [
+    {
+      "id": "ARCC",
+      "name": "Ares Capital Corporation",
+      "as_of": "2026-09-30",
+      "primary_module_name": "信用市场",
+      "sector_group": "finance",
+      "ocf_basis": "投机",
+      "fcf_basis": "投机",
+      "escalation_triggered": true,
+      "kpi_count": 8,
+      "mirror_count": 3,
+      "admission_short": "美国规模最大的上市 BDC，作为 B.CREDIT.PRIVATE 边界的核心观测探针，为私募直贷组合的 PIK 实物付息占比、PIK 现金回款率、非应计贷款率、银行银团授信敞口及表外未出资信贷承诺提供季频硬账本…"
+    },
+    {
+      "id": "AXP",
+      "name": "American Express Company",
+      "as_of": "2026-09-30",
+      "primary_module_name": "商业银行与信贷传导",
+      "sector_group": "finance",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": false,
+      "kpi_count": 7,
+      "mirror_count": 1,
+      "admission_short": "作为美国高端个人与中小企业闭环支付及发卡样本，与近次级样本 COF 构成消费信贷分层对照（ME.CONSUMER-CREDIT-BIFURCATION）…"
+    },
+    {
+      "id": "BAC",
+      "name": "Bank of America Corporation",
+      "as_of": "2026-09-30",
+      "primary_module_name": "商业银行与信贷传导",
+      "sector_group": "finance",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 6,
+      "mirror_count": 3,
+      "admission_short": "作为全美零售存款与商业银行久期锚点，扩充 M.BANKING 样本（与 JPM、MS 对照），交叉核查商业银行向非银金融机构（Asset Managers & Funds、Finance…"
+    },
+    {
+      "id": "BX",
+      "name": "Blackstone Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "资管、私募信贷与险资水源",
+      "sector_group": "finance",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": false,
+      "kpi_count": 7,
+      "mirror_count": 2,
+      "admission_short": "全球规模最大的另类资管机构（总 AUM 1.368 万亿美元），其 Credit & Insurance（BXCI 4,800 亿美元）与旗舰私募信贷工具 BCRED（净值 411 亿美元）及商业地产 BREIT…"
+    },
+    {
+      "id": "COF",
+      "name": "Capital One Financial Corporation",
+      "as_of": "2026-09-30",
+      "primary_module_name": "商业银行与信贷传导",
+      "sector_group": "finance",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": false,
+      "kpi_count": 7,
+      "mirror_count": 1,
+      "admission_short": "作为美国近次级与广谱信用卡、汽车金融核心银行样本，闭合消费信贷分层镜像 ME.CONSUMER-CREDIT-BIFURCATION（对照高端闭环样本 AXP）…"
+    },
+    {
+      "id": "IBKR",
+      "name": "Interactive Brokers Group, Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "券商与市场活动",
+      "sector_group": "finance",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": false,
+      "kpi_count": 6,
+      "mirror_count": 1,
+      "admission_short": "填补 M.BROKER 零覆盖缺口，提供全市场最纯粹的保证金杠杆（Margin Loans）、客户闲置现金（Customer Credits）与高频交易温度计（DARTs）…"
+    },
+    {
+      "id": "KKR",
+      "name": "KKR & Co. Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "资管、私募信贷与险资水源",
+      "sector_group": "finance",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": false,
+      "kpi_count": 7,
+      "mirror_count": 2,
+      "admission_short": "兼具大型私募信贷/资产支持金融平台（Credit & Liquid Strategies 3,366 亿美元）与全资寿险资产负债表（Global Atlantic 保险资产 2,680 亿美元）的双引擎探针…"
+    },
+    {
+      "id": "MS",
+      "name": "Morgan Stanley",
+      "as_of": "2026-09-30",
+      "primary_module_name": "商业银行与信贷传导",
+      "sector_group": "finance",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 6,
+      "mirror_count": 3,
+      "admission_short": "作为全球主经纪商（Prime Brokerage）、机构批发质押融资与财富管理现金归集（Sweep）核心中枢，与 GS、JPM、BAC 交叉核查机构杠杆管道、非银担保贷款额度、回购/融券扩张及财富客户存款流向。"
+    },
+    {
+      "id": "OWL",
+      "name": "Blue Owl Capital Inc.",
+      "as_of": "2026-09-30",
+      "primary_module_name": "资管、私募信贷与险资水源",
+      "sector_group": "finance",
+      "ocf_basis": "对冲",
+      "fcf_basis": "对冲",
+      "escalation_triggered": true,
+      "kpi_count": 7,
+      "mirror_count": 3,
+      "admission_short": "兼具直贷非上市 BDC 零售渠道（OCIC/OTIC/OBDC/OTF）与 AI 数据中心数字基础设施融资（Digital Infrastructure 204 亿美元、ODIT 45 亿美元+）的另类资管探针…"
     }
   ],
   "top_loops": [
@@ -1574,46 +1821,6 @@
   ],
   "top_chokepoints": [
     {
-      "quantity": "Q.IG_OAS",
-      "name": "投资级公司债利差",
-      "module": "M.CREDIT",
-      "module_name": "信用市场",
-      "statement": "balance",
-      "affected_companies": [
-        "ADVANCED-NODE",
-        "AMZN",
-        "ASML",
-        "AVGO",
-        "CAT",
-        "CMI",
-        "CRWV",
-        "GEV",
-        "GOOGL",
-        "JPM",
-        "LLY",
-        "META",
-        "MSFT",
-        "MU",
-        "NVDA",
-        "ORCL",
-        "RTX",
-        "TSM",
-        "UNH"
-      ],
-      "from_modules": [
-        "M.ASSET-MGMT",
-        "M.BANKING",
-        "M.CLOUD-REV",
-        "M.COMPUTE",
-        "M.CSP-CAPEX",
-        "M.CSP-FIN",
-        "M.EQUITY",
-        "M.MACRO"
-      ],
-      "pair_count": 47,
-      "company_count": 19
-    },
-    {
       "quantity": "Q.CSP.offbs",
       "name": "云厂商未开始的租赁承诺（表外，合计）",
       "module": "M.CSP-FIN",
@@ -1662,6 +1869,33 @@
       ],
       "pair_count": 13,
       "company_count": 7
+    },
+    {
+      "quantity": "Q.IG_OAS",
+      "name": "投资级公司债利差",
+      "module": "M.CREDIT",
+      "module_name": "信用市场",
+      "statement": "balance",
+      "affected_companies": [
+        "AMZN",
+        "GOOGL",
+        "JPM",
+        "LLY",
+        "RTX",
+        "UNH"
+      ],
+      "from_modules": [
+        "M.ASSET-MGMT",
+        "M.BANKING",
+        "M.CLOUD-REV",
+        "M.COMPUTE",
+        "M.CSP-CAPEX",
+        "M.CSP-FIN",
+        "M.EQUITY",
+        "M.MACRO"
+      ],
+      "pair_count": 34,
+      "company_count": 6
     },
     {
       "quantity": "Q.CSP.fcf_gap",
@@ -1906,25 +2140,40 @@
       },
       "entities": [
         "JPM",
+        "BAC",
+        "GS",
+        "MS",
         "BLK",
         "SCHW",
-        "IBKR"
+        "IBKR",
+        "COF",
+        "AXP"
       ]
     },
     {
       "id": "SYS.CREDIT-NDFI",
       "name": "信用市场与非银杠杆管道",
-      "regime_summary": "全图总开关 · 公募利差仍处历史低位，边缘分层与非银杠杆抬升",
+      "regime_summary": "私募信贷率先越界 · 公募利差与家庭卡贷尚稳，但 B.CREDIT.PRIVATE 已收紧确认（ARCC PIK 16.38%）且银行触及 G-SIB/HTM 资本钳口",
       "boundary_counts": {
-        "crossed": 0,
+        "crossed": 1,
         "near": 0,
         "notyet": 4,
-        "unmeasured": 2
+        "unmeasured": 1
       },
       "entities": [
         "JPM",
+        "BAC",
+        "GS",
+        "MS",
         "APO",
         "BLK",
+        "ARES",
+        "ARCC",
+        "OWL",
+        "BX",
+        "KKR",
+        "COF",
+        "AXP",
         "CRWV",
         "ORCL"
       ]
@@ -1967,7 +2216,13 @@
         "META",
         "SCHW",
         "IBKR",
-        "BLK"
+        "BLK",
+        "GS",
+        "MS",
+        "ARES",
+        "BX",
+        "KKR",
+        "OWL"
       ]
     },
     {
@@ -2030,8 +2285,8 @@
       "from": "SYS.RATES-OIL",
       "to": "SYS.CREDIT-NDFI",
       "kind": "制衡",
-      "status": "已越界未传导",
-      "mechanism": "实际利率（第 98+ 分位）、期限溢价与油价已全面越界收紧，但 Baa 利差（第 7.2 分位）与金融条件（NFCI -0.49）尚未随之转紧；这是全图尚未接通的最关键制衡开关。"
+      "status": "运行中",
+      "mechanism": "高实际利率（10Y TIPS 2.88%、10Y 名义 5.01%）与油价冲击虽尚未拉宽公募 Baa/HY 利差（IG 0.96%/HY 3.63%）…"
     },
     {
       "id": "SC.CREDIT-FUELS-AI",

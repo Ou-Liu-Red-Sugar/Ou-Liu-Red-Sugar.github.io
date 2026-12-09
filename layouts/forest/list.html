@@ -11,9 +11,9 @@
         <h1>{{ if $zh }}研究森林与 Market Graph{{ else }}Investing Forest &amp; Market Graph{{ end }} <em class="beta-tag">Beta</em></h1>
         <p class="forest-subtitle">
           {{ if $zh }}
-          构建与测试阶段 · {{ $f.meta.snapshot_date | default $f.meta.latest_company_as_of }} · {{ $s.companies }} 家公司 + {{ $s.niches }} 生态位 · {{ $s.systems }} 大运行系统（{{ $s.couplings }} 强化/制衡） · {{ $s.mirror_entries }} 对手镜像 · {{ $s.consolidations }} 生态合并
+          构建与测试阶段 · {{ $f.meta.snapshot_date | default $f.meta.latest_company_as_of }} · {{ $s.companies }} 核心森林 + {{ $s.niches }} 生态位 + {{ $s.sensors | default 0 }} L0 探针 · {{ $s.systems }} 大运行系统（{{ $s.couplings }} 强化/制衡） · {{ $s.mirror_entries }} 对手镜像 · {{ $s.consolidations }} 生态合并
           {{ else }}
-          Beta (building &amp; testing) · {{ $f.meta.snapshot_date | default $f.meta.latest_company_as_of }} · {{ $s.companies }} companies + {{ $s.niches }} niche · {{ $s.systems }} systems · {{ $s.mirror_entries }} mirrors · {{ $s.consolidations }} consolidations
+          Beta (building &amp; testing) · {{ $f.meta.snapshot_date | default $f.meta.latest_company_as_of }} · {{ $s.companies }} forests + {{ $s.niches }} niche + {{ $s.sensors | default 0 }} L0 sensors · {{ $s.systems }} systems · {{ $s.mirror_entries }} mirrors · {{ $s.consolidations }} consolidations
           {{ end }}
         </p>
       </div>
@@ -44,7 +44,7 @@
         </button>
         <button type="button" role="tab" id="ftab-atlas" data-view="atlas" aria-selected="false" tabindex="-1">
           {{ if $zh }}单体账本与森林{{ else }}Entity Forests{{ end }}
-          <span class="ftab-count">{{ add $s.companies $s.niches }}</span>
+          <span class="ftab-count">{{ add (add $s.companies $s.niches) ($s.sensors | default 0) }}</span>
         </button>
       </div>
 
@@ -93,10 +93,25 @@
           <button type="button" class="f-seg is-cashflow" data-stmt="cashflow" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}现金流{{ else }}Cash Flow{{ end }}</button>
         </div>
 
-        <!-- Tab 4: Atlas vs Entity Network submode -->
+        <!-- Tab 4: Atlas vs Entity Network submode + Network Scope filter (Roadmap 4.3) -->
         <div class="forest-atlas-submode" role="group" aria-label="{{ if $zh }}切换公司卡片矩阵或实体三表网络{{ else }}Switch atlas or entity network{{ end }}" data-atlas-submode hidden>
-          <button type="button" class="f-seg is-active" data-esub="cards" aria-pressed="true">{{ if $zh }}公司矩阵 ({{ add $s.companies $s.niches }}){{ else }}Matrix ({{ add $s.companies $s.niches }}){{ end }}</button>
+          <button type="button" class="f-seg is-active" data-esub="cards" aria-pressed="true">{{ if $zh }}实体矩阵 ({{ add (add $s.companies $s.niches) ($s.sensors | default 0) }}){{ else }}Matrix ({{ add (add $s.companies $s.niches) ($s.sensors | default 0) }}){{ end }}</button>
           <button type="button" class="f-seg" data-esub="network" aria-pressed="false">{{ if $zh }}实体三表网络 ({{ $s.entities }}){{ else }}Entity Graph ({{ $s.entities }}){{ end }}</button>
+        </div>
+
+        <div class="forest-net-controls" data-net-controls hidden>
+          <select class="atlas-sort forest-net-scope" data-net-scope aria-label="{{ if $zh }}按系统或邻域筛选实体网络{{ else }}Filter entity network by system or neighborhood{{ end }}">
+            <option value="SYS.CREDIT-NDFI">{{ if $zh }}系统：信用与非银管道 (15){{ else }}System: Credit &amp; NDFI (15){{ end }}</option>
+            <option value="SYS.AI-CAPEX-FUNDING">{{ if $zh }}系统：AI 资本开支闭环{{ else }}System: AI CapEx Funding{{ end }}</option>
+            <option value="SYS.SEMIS-POWER">{{ if $zh }}系统：晶圆存储与电力{{ else }}System: Semis &amp; Power{{ end }}</option>
+            <option value="SYS.EQUITY-VOL">{{ if $zh }}系统：股票风险与增发{{ else }}System: Equity &amp; Vol{{ end }}</option>
+            <option value="SYS.RATES-OIL">{{ if $zh }}系统：利率与油价{{ else }}System: Rates &amp; Oil{{ end }}</option>
+            <option value="SYS.HEALTH-PAYER">{{ if $zh }}系统：医疗支付链{{ else }}System: Health Payer{{ end }}</option>
+            <option value="SYS.AERO-DEFENSE">{{ if $zh }}系统：航空与国防{{ else }}System: Aero &amp; Defense{{ end }}</option>
+            <option value="focus-1hop">{{ if $zh }}聚焦：选中实体 1 跳邻域{{ else }}Focus: 1-hop neighborhood{{ end }}</option>
+            <option value="focus-2hop">{{ if $zh }}聚焦：选中实体 2 跳邻域{{ else }}Focus: 2-hop neighborhood{{ end }}</option>
+            <option value="all">{{ if $zh }}全图：全部实体 ({{ $s.entities }}){{ else }}All entities ({{ $s.entities }}){{ end }}</option>
+          </select>
         </div>
 
         <!-- Shared Canvas Controls -->
@@ -159,10 +174,16 @@
   </section>
 
   <!-- ENTITY MATRIX & COMPARE -->
-  <section class="forest-atlas" data-forest-atlas hidden aria-label="{{ if $zh }}已研究公司路径森林矩阵{{ else }}Researched company path forests atlas{{ end }}">
+  <section class="forest-atlas" data-forest-atlas hidden aria-label="{{ if $zh }}已研究公司路径森林与 L0 传感探针矩阵{{ else }}Researched company path forests and L0 sensor atlas{{ end }}">
     <div class="atlas-controls">
+      <div class="atlas-tier-filter" role="group" aria-label="{{ if $zh }}按研究层级筛选：核心森林或 L0 会计探针{{ else }}Filter by tier: core forests or L0 sensors{{ end }}" data-atlas-tier>
+        <button type="button" class="f-seg is-active" data-tier="all" aria-pressed="true">{{ if $zh }}全部 ({{ add (add $s.companies $s.niches) ($s.sensors | default 0) }}){{ else }}All ({{ add (add $s.companies $s.niches) ($s.sensors | default 0) }}){{ end }}</button>
+        <button type="button" class="f-seg is-income" data-tier="forest" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}核心森林 ({{ add $s.companies $s.niches }}){{ else }}Core Forests ({{ add $s.companies $s.niches }}){{ end }}</button>
+        <button type="button" class="f-seg is-balance" data-tier="sensor" aria-pressed="false"><i aria-hidden="true"></i>{{ if $zh }}会计探针 ({{ $s.sensors | default 0 }}){{ else }}L0 Sensors ({{ $s.sensors | default 0 }}){{ end }}</button>
+      </div>
+
       <div class="atlas-filter-group" role="group" aria-label="{{ if $zh }}按行业板块筛选{{ else }}Filter by sector{{ end }}" data-atlas-sectors>
-        <button type="button" class="f-seg is-active" data-sector="all" aria-pressed="true">{{ if $zh }}全部 ({{ add $s.companies $s.niches }}){{ else }}All ({{ add $s.companies $s.niches }}){{ end }}</button>
+        <button type="button" class="f-seg is-active" data-sector="all" aria-pressed="true">{{ if $zh }}全部板块{{ else }}All Sectors{{ end }}</button>
         <button type="button" class="f-seg" data-sector="ai-cloud" aria-pressed="false">{{ if $zh }}云与算力{{ else }}Cloud &amp; AI{{ end }}</button>
         <button type="button" class="f-seg" data-sector="semis-memory" aria-pressed="false">{{ if $zh }}半导体存储{{ else }}Semis &amp; Memory{{ end }}</button>
         <button type="button" class="f-seg" data-sector="finance" aria-pressed="false">{{ if $zh }}金融资管{{ else }}Finance{{ end }}</button>
@@ -180,7 +201,7 @@
         <select class="atlas-sort" data-atlas-sort aria-label="{{ if $zh }}排序方式{{ else }}Sort companies{{ end }}">
           <option value="ticker">{{ if $zh }}代码 A–Z{{ else }}Ticker A–Z{{ end }}</option>
           <option value="as_of">{{ if $zh }}最新更新{{ else }}Most recent{{ end }}</option>
-          <option value="chokepoints">{{ if $zh }}卡点暴露数{{ else }}Most chokepoints{{ end }}</option>
+          <option value="chokepoints">{{ if $zh }}卡点/镜像暴露{{ else }}Most linked{{ end }}</option>
         </select>
       </div>
     </div>

@@ -10,9 +10,9 @@
         <h2 id="home-forest-title">{{ if $zh }}研究森林与 Market Graph{{ else }}Investing Forest &amp; Market Graph{{ end }} <em class="beta-tag">Beta</em></h2>
         <p class="home-sec-sub">
           {{ if $zh }}
-          构建与测试中 · {{ .meta.snapshot_date | default .meta.latest_company_as_of }} · {{ $s.companies }} 家公司 + {{ $s.niches }} 生态位 · {{ $s.systems }} 大运行系统（{{ $s.couplings }} 强化/制衡） · {{ $s.mirror_entries }} 组对手镜像 · {{ $s.consolidations }} 生态合并
+          构建与测试中 · {{ .meta.snapshot_date | default .meta.latest_company_as_of }} · {{ $s.companies }} 核心森林 + {{ $s.niches }} 生态位 + {{ $s.sensors | default 0 }} L0 探针 · {{ $s.systems }} 大运行系统（{{ $s.couplings }} 强化/制衡） · {{ $s.mirror_entries }} 组对手镜像 · {{ $s.consolidations }} 生态合并
           {{ else }}
-          Beta (in progress) · {{ .meta.snapshot_date | default .meta.latest_company_as_of }} · {{ $s.companies }} companies + {{ $s.niches }} niche · {{ $s.systems }} systems · {{ $s.mirror_entries }} mirror entries
+          Beta (in progress) · {{ .meta.snapshot_date | default .meta.latest_company_as_of }} · {{ $s.companies }} forests + {{ $s.niches }} niche + {{ $s.sensors | default 0 }} L0 sensors · {{ $s.systems }} systems · {{ $s.mirror_entries }} mirror entries
           {{ end }}
         </p>
       </div>
