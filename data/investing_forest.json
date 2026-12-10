@@ -1,11 +1,11 @@
 {
   "meta": {
-    "graph_version": 51,
+    "graph_version": 52,
     "schema_version": "2.0",
-    "graph_updated_at": "2026-12-09",
+    "graph_updated_at": "2026-12-10",
     "latest_company_as_of": "2026-12-10",
     "snapshot_date": "2026-12-10",
-    "exported_at": "2026-12-09T17:16:15Z",
+    "exported_at": "2026-12-10T03:00:27Z",
     "identity": "以业务与量为节点的市场三张图（利润表：景气与供需传导；资产负债表：存量、份额与断崖边界；现金流量表：造血、筹资水龙头与反身回路）及第四层跨表勾稽。只放事实、测量与写定规则，不含任何公司的路径、权重或目标价。",
     "stats": {
       "companies": 32,
@@ -13,15 +13,15 @@
       "sensors": 70,
       "entities": 110,
       "modules": 22,
-      "quantities": 594,
-      "income_links": 213,
-      "balance_relations": 117,
-      "cashflow_links": 164,
-      "total_links": 494,
-      "funding_edges": 143,
+      "quantities": 607,
+      "income_links": 214,
+      "balance_relations": 126,
+      "cashflow_links": 166,
+      "total_links": 506,
+      "funding_edges": 144,
       "mirror_entries": 33,
       "consolidations": 10,
-      "temporal_lead_pairs": 177,
+      "temporal_lead_pairs": 178,
       "systems": 7,
       "couplings": 11,
       "identities": 8,
@@ -29,11 +29,11 @@
       "loops": 16,
       "module_loops": 90,
       "chokepoints": 14,
-      "chokepoint_pairs": 295,
+      "chokepoint_pairs": 505,
       "monsoons": 10,
-      "boundaries": 42,
-      "postures": 17,
-      "reconciliations": 4,
+      "boundaries": 46,
+      "postures": 33,
+      "reconciliations": 7,
       "events": 33
     }
   },
@@ -80,7 +80,7 @@
       "companies": [
         "XOM"
       ],
-      "quantity_count": 47
+      "quantity_count": 48
     },
     {
       "id": "M.CREDIT",
@@ -168,7 +168,7 @@
       "statement": "income",
       "tier": 2,
       "companies": [],
-      "quantity_count": 17
+      "quantity_count": 18
     },
     {
       "id": "M.CLOUD-REV",
@@ -182,7 +182,7 @@
         "MSFT",
         "NOW"
       ],
-      "quantity_count": 36
+      "quantity_count": 37
     },
     {
       "id": "M.BROKER",
@@ -210,7 +210,7 @@
       "companies": [
         "UNH"
       ],
-      "quantity_count": 74
+      "quantity_count": 75
     },
     {
       "id": "M.INDUSTRIAL",
@@ -222,7 +222,7 @@
         "CMI",
         "WMT"
       ],
-      "quantity_count": 73
+      "quantity_count": 76
     },
     {
       "id": "M.PHARMA",
@@ -248,7 +248,7 @@
       "statement": "income",
       "tier": 3,
       "companies": [],
-      "quantity_count": 9
+      "quantity_count": 10
     },
     {
       "id": "M.AERO-DEF",
@@ -258,7 +258,7 @@
       "companies": [
         "RTX"
       ],
-      "quantity_count": 25
+      "quantity_count": 26
     },
     {
       "id": "M.BANKING",
@@ -270,7 +270,7 @@
         "JPM",
         "V"
       ],
-      "quantity_count": 32
+      "quantity_count": 33
     },
     {
       "id": "M.ASSET-MGMT",
@@ -283,7 +283,7 @@
         "BLK",
         "BRK-B"
       ],
-      "quantity_count": 35
+      "quantity_count": 36
     },
     {
       "id": "M.POWER-GRID",
@@ -295,7 +295,7 @@
         "GEV",
         "VRT"
       ],
-      "quantity_count": 43
+      "quantity_count": 45
     }
   ],
   "module_edges": [
@@ -392,7 +392,7 @@
     {
       "from": "M.CREDIT",
       "to": "M.ASSET-MGMT",
-      "count": 5,
+      "count": 6,
       "primary_statement": "cashflow"
     },
     {
@@ -626,7 +626,7 @@
     {
       "from": "M.MACRO",
       "to": "M.INDUSTRIAL",
-      "count": 3,
+      "count": 4,
       "primary_statement": "cashflow"
     },
     {
@@ -806,8 +806,8 @@
         }
       ],
       "residual": 0.1,
-      "chokepoint_count": 0,
-      "exposure_count": 0
+      "chokepoint_count": 7,
+      "exposure_count": 11
     },
     {
       "id": "ASML",
@@ -957,8 +957,8 @@
         }
       ],
       "residual": 0.06,
-      "chokepoint_count": 0,
-      "exposure_count": 0
+      "chokepoint_count": 12,
+      "exposure_count": 11
     },
     {
       "id": "CAT",
@@ -1040,8 +1040,8 @@
         }
       ],
       "residual": 0.06,
-      "chokepoint_count": 0,
-      "exposure_count": 0
+      "chokepoint_count": 4,
+      "exposure_count": 12
     },
     {
       "id": "CMI",
@@ -1167,8 +1167,8 @@
         }
       ],
       "residual": 0.05,
-      "chokepoint_count": 0,
-      "exposure_count": 0
+      "chokepoint_count": 3,
+      "exposure_count": 11
     },
     {
       "id": "GEV",
@@ -1289,8 +1289,8 @@
         }
       ],
       "residual": 0.08,
-      "chokepoint_count": 0,
-      "exposure_count": 0
+      "chokepoint_count": 7,
+      "exposure_count": 11
     },
     {
       "id": "INTC",
@@ -1557,8 +1557,8 @@
         }
       ],
       "residual": 0.08,
-      "chokepoint_count": 0,
-      "exposure_count": 0
+      "chokepoint_count": 4,
+      "exposure_count": 11
     },
     {
       "id": "NVDA",
@@ -1718,8 +1718,8 @@
         }
       ],
       "residual": 0.08,
-      "chokepoint_count": 0,
-      "exposure_count": 0
+      "chokepoint_count": 12,
+      "exposure_count": 12
     },
     {
       "id": "TSM",
@@ -1840,8 +1840,8 @@
         }
       ],
       "residual": 0.05,
-      "chokepoint_count": 0,
-      "exposure_count": 0
+      "chokepoint_count": 12,
+      "exposure_count": 12
     },
     {
       "id": "VRT",
@@ -1879,8 +1879,8 @@
         }
       ],
       "residual": 0.06,
-      "chokepoint_count": 0,
-      "exposure_count": 0
+      "chokepoint_count": 4,
+      "exposure_count": 12
     },
     {
       "id": "WMT",
@@ -1919,7 +1919,7 @@
       ],
       "residual": 0.06,
       "chokepoint_count": 0,
-      "exposure_count": 0
+      "exposure_count": 2
     },
     {
       "id": "XOM",
@@ -1958,7 +1958,7 @@
       ],
       "residual": 0.06,
       "chokepoint_count": 0,
-      "exposure_count": 0
+      "exposure_count": 2
     },
     {
       "id": "ADVANCED-NODE",
@@ -2817,7 +2817,7 @@
       "fcf_basis": "对冲",
       "escalation_triggered": false,
       "kpi_count": 6,
-      "mirror_count": 1,
+      "mirror_count": 2,
       "admission_short": "全球生命科学工具、生物制药耗材与 CDMO/临床研究服务（CRO）龙头，处于药企研发与产能投入的最上游，在 M.PHARMA 模块提供生物制药需求温度、学术政府拨款景气、中国区生命科学资本开支以及并购型资本结构（商誉无形占比与跨币种债务…"
     },
     {
@@ -3026,30 +3026,39 @@
         "ADVANCED-NODE",
         "AMZN",
         "APO",
+        "ARES",
         "ASML",
         "AVGO",
         "BLK",
+        "BRK-B",
         "CAT",
+        "CEG",
         "CMI",
         "CRWV",
+        "DLR",
         "GEV",
         "GOOGL",
+        "GS",
         "INTC",
         "JPM",
         "LLY",
         "META",
         "MSFT",
         "MU",
+        "NOW",
         "NVDA",
         "ORCL",
         "RTX",
-        "TSM"
+        "SCHW",
+        "TSM",
+        "V",
+        "VRT"
       ],
       "from_modules": [
         "M.HEALTH-COST"
       ],
-      "pair_count": 21,
-      "company_count": 21
+      "pair_count": 30,
+      "company_count": 30
     },
     {
       "quantity": "Q.HUM.parent_cash",
@@ -3061,30 +3070,39 @@
         "ADVANCED-NODE",
         "AMZN",
         "APO",
+        "ARES",
         "ASML",
         "AVGO",
         "BLK",
+        "BRK-B",
         "CAT",
+        "CEG",
         "CMI",
         "CRWV",
+        "DLR",
         "GEV",
         "GOOGL",
+        "GS",
         "INTC",
         "JPM",
         "LLY",
         "META",
         "MSFT",
         "MU",
+        "NOW",
         "NVDA",
         "ORCL",
         "RTX",
-        "TSM"
+        "SCHW",
+        "TSM",
+        "V",
+        "VRT"
       ],
       "from_modules": [
         "M.HEALTH-COST"
       ],
-      "pair_count": 21,
-      "company_count": 21
+      "pair_count": 30,
+      "company_count": 30
     },
     {
       "quantity": "Q.BLK.priv_cap",
@@ -3096,30 +3114,39 @@
         "ADVANCED-NODE",
         "AMZN",
         "APO",
+        "ARES",
         "ASML",
         "AVGO",
+        "BRK-B",
         "CAT",
+        "CEG",
         "CMI",
         "CRWV",
+        "DLR",
         "GEV",
         "GOOGL",
+        "GS",
         "INTC",
         "JPM",
         "LLY",
         "META",
         "MSFT",
         "MU",
+        "NOW",
         "NVDA",
         "ORCL",
         "RTX",
-        "TSM"
+        "SCHW",
+        "TSM",
+        "V",
+        "VRT"
       ],
       "from_modules": [
         "M.HEALTH",
         "M.HEALTH-COST"
       ],
-      "pair_count": 40,
-      "company_count": 20
+      "pair_count": 57,
+      "company_count": 29
     },
     {
       "quantity": "Q.CSP.offbs",
@@ -3130,17 +3157,25 @@
       "affected_companies": [
         "ADVANCED-NODE",
         "AMZN",
+        "ARES",
         "ASML",
+        "BRK-B",
         "CAT",
+        "CEG",
         "CMI",
         "CRWV",
         "GOOGL",
+        "GS",
         "INTC",
         "JPM",
         "LLY",
+        "NOW",
         "RTX",
+        "SCHW",
         "TSM",
-        "UNH"
+        "UNH",
+        "V",
+        "VRT"
       ],
       "from_modules": [
         "M.ASSET-MGMT",
@@ -3148,8 +3183,8 @@
         "M.HEALTH",
         "M.HEALTH-COST"
       ],
-      "pair_count": 43,
-      "company_count": 13
+      "pair_count": 72,
+      "company_count": 21
     },
     {
       "quantity": "Q.CSP.capex",
@@ -3159,12 +3194,17 @@
       "statement": "cashflow",
       "affected_companies": [
         "AMZN",
+        "ARES",
+        "BRK-B",
         "CRWV",
         "GOOGL",
+        "GS",
         "JPM",
         "LLY",
         "RTX",
-        "UNH"
+        "SCHW",
+        "UNH",
+        "V"
       ],
       "from_modules": [
         "M.ASSET-MGMT",
@@ -3172,8 +3212,70 @@
         "M.HEALTH",
         "M.HEALTH-COST"
       ],
-      "pair_count": 25,
-      "company_count": 7
+      "pair_count": 42,
+      "company_count": 12
+    },
+    {
+      "quantity": "Q.CSP.fcf_gap",
+      "name": "资本开支减经营现金流（合计）",
+      "module": "M.CSP-FIN",
+      "module_name": "云厂商现金流与资产负债表",
+      "statement": "income",
+      "affected_companies": [
+        "AMZN",
+        "ARES",
+        "BRK-B",
+        "GOOGL",
+        "GS",
+        "JPM",
+        "LLY",
+        "RTX",
+        "SCHW",
+        "UNH",
+        "V"
+      ],
+      "from_modules": [
+        "M.ASSET-MGMT",
+        "M.CLOUD-REV",
+        "M.COMPUTE",
+        "M.CSP-CAPEX",
+        "M.EQUITY",
+        "M.HEALTH",
+        "M.HEALTH-COST"
+      ],
+      "pair_count": 49,
+      "company_count": 11
+    },
+    {
+      "quantity": "Q.CSP.net_issuance",
+      "name": "云厂商净发债（合计）",
+      "module": "M.CSP-FIN",
+      "module_name": "云厂商现金流与资产负债表",
+      "statement": "income",
+      "affected_companies": [
+        "AMZN",
+        "ARES",
+        "BRK-B",
+        "GOOGL",
+        "GS",
+        "JPM",
+        "LLY",
+        "RTX",
+        "SCHW",
+        "UNH",
+        "V"
+      ],
+      "from_modules": [
+        "M.ASSET-MGMT",
+        "M.CLOUD-REV",
+        "M.COMPUTE",
+        "M.CSP-CAPEX",
+        "M.EQUITY",
+        "M.HEALTH",
+        "M.HEALTH-COST"
+      ],
+      "pair_count": 49,
+      "company_count": 11
     },
     {
       "quantity": "Q.IG_OAS",
@@ -3183,11 +3285,14 @@
       "statement": "balance",
       "affected_companies": [
         "AMZN",
+        "BRK-B",
         "GOOGL",
         "JPM",
         "LLY",
         "RTX",
-        "UNH"
+        "SCHW",
+        "UNH",
+        "V"
       ],
       "from_modules": [
         "M.ASSET-MGMT",
@@ -3201,60 +3306,8 @@
         "M.HEALTH-COST",
         "M.MACRO"
       ],
-      "pair_count": 44,
-      "company_count": 6
-    },
-    {
-      "quantity": "Q.CSP.fcf_gap",
-      "name": "资本开支减经营现金流（合计）",
-      "module": "M.CSP-FIN",
-      "module_name": "云厂商现金流与资产负债表",
-      "statement": "income",
-      "affected_companies": [
-        "AMZN",
-        "GOOGL",
-        "JPM",
-        "LLY",
-        "RTX",
-        "UNH"
-      ],
-      "from_modules": [
-        "M.ASSET-MGMT",
-        "M.CLOUD-REV",
-        "M.COMPUTE",
-        "M.CSP-CAPEX",
-        "M.EQUITY",
-        "M.HEALTH",
-        "M.HEALTH-COST"
-      ],
-      "pair_count": 32,
-      "company_count": 6
-    },
-    {
-      "quantity": "Q.CSP.net_issuance",
-      "name": "云厂商净发债（合计）",
-      "module": "M.CSP-FIN",
-      "module_name": "云厂商现金流与资产负债表",
-      "statement": "income",
-      "affected_companies": [
-        "AMZN",
-        "GOOGL",
-        "JPM",
-        "LLY",
-        "RTX",
-        "UNH"
-      ],
-      "from_modules": [
-        "M.ASSET-MGMT",
-        "M.CLOUD-REV",
-        "M.COMPUTE",
-        "M.CSP-CAPEX",
-        "M.EQUITY",
-        "M.HEALTH",
-        "M.HEALTH-COST"
-      ],
-      "pair_count": 32,
-      "company_count": 6
+      "pair_count": 57,
+      "company_count": 9
     },
     {
       "quantity": "Q.GOOGL.debt",
@@ -3263,8 +3316,11 @@
       "module_name": "云厂商现金流与资产负债表",
       "statement": "balance",
       "affected_companies": [
+        "BRK-B",
         "GOOGL",
-        "JPM"
+        "JPM",
+        "SCHW",
+        "V"
       ],
       "from_modules": [
         "M.ASSET-MGMT",
@@ -3275,8 +3331,8 @@
         "M.HEALTH-COST",
         "M.MACRO"
       ],
-      "pair_count": 11,
-      "company_count": 2
+      "pair_count": 27,
+      "company_count": 5
     },
     {
       "quantity": "Q.GOOGL.equity",
@@ -3285,19 +3341,24 @@
       "module_name": "股票市场与估值",
       "statement": "income",
       "affected_companies": [
-        "JPM"
+        "BRK-B",
+        "JPM",
+        "SCHW",
+        "V"
       ],
       "from_modules": [
         "M.ASSET-MGMT",
+        "M.BANKING",
         "M.CLOUD-REV",
         "M.COMPUTE",
+        "M.CREDIT",
         "M.CSP-CAPEX",
         "M.CSP-FIN",
         "M.HEALTH",
         "M.HEALTH-COST"
       ],
-      "pair_count": 7,
-      "company_count": 1
+      "pair_count": 32,
+      "company_count": 4
     }
   ],
   "top_mirrors": [
@@ -3394,7 +3455,7 @@
       "name": "利率、油价与货币政策",
       "regime_summary": "收紧中 · 5% 美债击穿建商（LEN 投机/投机）与 CB -95 亿债仓，上游四方不扩产叠加 VLO 柴油裂解 +243%、消费 K 型撕裂",
       "boundary_counts": {
-        "crossed": 3,
+        "crossed": 4,
         "near": 0,
         "notyet": 4,
         "unmeasured": 0
@@ -3466,7 +3527,7 @@
       "name": "AI 资本开支与三层融资闭环",
       "regime_summary": "高速扩张伴变现分化 · 表外房东全员 FCF 庞氏，软件端 564 亿云承诺抽血毛利且仅 PLTR 突破",
       "boundary_counts": {
-        "crossed": 12,
+        "crossed": 13,
         "near": 0,
         "notyet": 2,
         "unmeasured": 0
@@ -3537,7 +3598,7 @@
       "name": "晶圆光刻、存储与电力物理瓶颈",
       "regime_summary": "模拟非 AI 复苏但电网/内存撕裂升级 · 三大受监管电网全员 FCF 庞氏且德州冻结 45 GW、三 OEM 锁仓 972 亿内存囤货、全球铜库存仅 14 天",
       "boundary_counts": {
-        "crossed": 0,
+        "crossed": 1,
         "near": 0,
         "notyet": 1,
         "unmeasured": 1
@@ -3602,7 +3663,7 @@
       "name": "航空油价冲击与国防开支",
       "regime_summary": "全链 10 主体扩网 · BA 靠预付遮盖庞氏、UAL 陷高油价 FCF 庞氏，铁路重货韧性对照包裹关税/脱媒挤压",
       "boundary_counts": {
-        "crossed": 2,
+        "crossed": 3,
         "near": 0,
         "notyet": 1,
         "unmeasured": 0
