@@ -1,0 +1,240 @@
+{{- /* Three diagrams used only in EquationsAndModules. The two language versions can also coexist in one document. */ -}}
+{{- $zh := eq .Page.Lang "zh" -}}
+{{- $kind := .Get 0 -}}
+{{- $name := printf "eqn-%s-%s" .Page.Lang $kind -}}
+{{- if eq $kind "points" -}}
+<style>
+.eqn-fig {
+  --eq-ink:#21332f; --eq-note:#52635f; --eq-deep:#1d5577; --eq-berry:#992e45;
+  --eq-line:#bfcac3; --eq-tint:#ecf2ef; --eq-bg:#fffefa; --eq-active:#155842; --eq-halo:#facd96;
+  position:relative; box-sizing:border-box; width:100%; max-width:48rem; margin:1.65rem auto 1.75rem;
+  padding:1rem clamp(.5rem, 2vw, 1.35rem); color:var(--eq-ink);
+  background:var(--eq-bg); border-block:1px solid var(--eq-line); container-type:inline-size;
+  font:normal 15px/1.5 system-ui,"Noto Sans CJK SC",sans-serif; break-inside:avoid;
+}
+html[data-theme="dark"] .eqn-fig {
+  --eq-ink:#e3ede6; --eq-note:#b6c7bf; --eq-deep:#8ecbee; --eq-berry:#ffadb5;
+  --eq-line:#607570; --eq-tint:#243933; --eq-bg:#15221f; --eq-active:#a5e0c3; --eq-halo:#794925;
+}
+@media(prefers-color-scheme:dark){
+  html:not([data-theme]) .eqn-fig {
+    --eq-ink:#e3ede6; --eq-note:#b6c7bf; --eq-deep:#8ecbee; --eq-berry:#ffadb5;
+    --eq-line:#607570; --eq-tint:#243933; --eq-bg:#15221f; --eq-active:#a5e0c3; --eq-halo:#794925;
+  }
+}
+.eqn-fig * {box-sizing:border-box}
+.eqn-fig .eqn-choice {display:none}
+@supports selector(figure:has(input:checked)){
+  .eqn-fig .eqn-choice {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem;margin:0 0 1rem}
+}
+.eqn-fig .eqn-prompt {margin:0 .45rem 0 0;font:500 .9rem/1.55 system-ui,"Noto Sans CJK SC",sans-serif;color:var(--eq-note)}
+.eqn-fig .eqn-choice label {cursor:pointer;position:relative;display:block;margin:0;font:inherit}
+.eqn-fig .eqn-choice input {opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.eqn-fig .eqn-choice span {display:grid;place-items:center;min-height:36px;min-width:2.25rem;padding:4px 11px;border:1px solid var(--eq-line);border-radius:6px;white-space:nowrap;line-height:1.2;color:var(--eq-ink);font-size:15px}
+.eqn-fig .eqn-choice .eqn-num {font:normal 17px/1.25 "Times New Roman",serif;font-variant-numeric:tabular-nums}
+.eqn-fig .eqn-choice input:checked+span {background:var(--eq-active);border-color:var(--eq-active);color:var(--eq-bg)}
+.eqn-fig .eqn-choice input:focus-visible+span {outline:2px solid var(--eq-deep);outline-offset:3px}
+.eqn-fig .eqn-choice label:hover span {border-color:var(--eq-active)}
+.eqn-fig .eqn-trio {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4%;max-width:44rem;margin:0 auto}
+.eqn-fig .eqn-pane {position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.eqn-fig .eqn-math {font:normal 20px/1.36 "STIX Two Math","Cambria Math","DejaVu Serif","Times New Roman",serif}
+.eqn-fig .eqn-pane svg {display:block;width:100%;max-width:224px;height:auto;overflow:visible}
+.eqn-fig svg text {fill:var(--eq-ink);font:normal 17px "Times New Roman",serif;text-anchor:middle}
+.eqn-fig .eqn-axis {stroke:var(--eq-line);stroke-width:1.3;fill:none}
+.eqn-fig .eqn-real {stroke:var(--eq-deep);fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.eqn-fig .eqn-dot {fill:var(--eq-berry);stroke:var(--eq-bg);stroke-width:1.6}
+.eqn-fig:has(input[value="minus"]:checked,input[value="zero"]:checked,input[value="plus"]:checked) .eqn-dot {opacity:.41}
+.eqn-fig:has(input[value="minus"]:checked) .eqn-dot.eqn-minus,
+.eqn-fig:has(input[value="zero"]:checked) .eqn-dot.eqn-zero,
+.eqn-fig:has(input[value="plus"]:checked) .eqn-dot.eqn-plus {opacity:1;stroke:var(--eq-halo);stroke-width:5.5;r:7.5px;paint-order:stroke}
+.eqn-fig .eqn-pane+.eqn-pane::before,.eqn-fig .eqn-pane+.eqn-pane::after {
+  content:"↪";position:absolute;left:-6.5%;transform:translate(-50%,-50%);
+  top:46%;font:normal 24px/1 "DejaVu Serif",serif;color:var(--eq-note);
+}
+.eqn-fig .eqn-pane+.eqn-pane::after {top:auto;bottom:3px;transform:translateX(-50%);font-size:21px}
+.eqn-fig .eqn-ring::before {content:"";display:block;margin:0 auto .3rem;width:1px;height:.85rem;border-left:1px dashed var(--eq-line)}
+.post-content figure.eqn-fig>figcaption {
+  color:var(--eq-note);text-align:center;font:normal 14px/1.65 system-ui,"Noto Sans CJK SC",sans-serif;
+  margin:.9rem auto 0;max-width:39rem;text-wrap:pretty
+}
+.eqn-fig .eqn-hint {color:var(--eq-note);text-align:center;font-size:14px}
+.eqn-fig .eqn-em {color:var(--eq-berry);font-weight:600}
+.eqn-fig .eqn-blue {color:var(--eq-deep)}
+@container (max-width:540px){
+  .eqn-fig .eqn-prompt {flex-basis:100%;text-align:center;margin:0 0 3px}
+  .eqn-fig .eqn-choice {gap:5px;margin-bottom:.7rem}
+  .eqn-fig .eqn-choice span {min-height:34px;padding:4px 9px}
+  .eqn-fig .eqn-trio {grid-template-columns:minmax(0,1fr);width:100%;max-width:325px}
+  .eqn-fig .eqn-pane {display:grid;grid-template-columns:28% 72%;gap:0;justify-items:center}
+  .eqn-fig .eqn-pane svg {max-width:181px}
+  .eqn-fig .eqn-pane:first-child svg {margin:-24px 0 -20px;clip-path:inset(19% 0 16% 0)}
+  .eqn-fig .eqn-pane .eqn-ring,.eqn-fig .eqn-pane+.eqn-pane::after {display:none}
+  .eqn-fig .eqn-pane+.eqn-pane::before {content:"↓";top:0;left:14%;font-size:22px}
+  .eqn-fig .eqn-math {font-size:18px}
+}
+@media(max-width:625px) and (max-height:675px) {
+  .eqn-fig.eqn-curve {padding-block:.65rem}
+  .eqn-curve .eqn-choice {margin-bottom:.35rem}
+  .eqn-curve .eqn-prompt {display:none}
+  .eqn-curve .eqn-pane:not(:first-child) svg {max-width:148px}
+  .eqn-curve .eqn-pane:first-child svg {margin:-36px 0 -27px}
+  .post-content figure.eqn-curve>figcaption {margin-top:.45rem;line-height:1.45}
+}
+@media print {
+  .eqn-fig {break-inside:avoid;print-color-adjust:exact}
+  .eqn-fig .eqn-choice {display:none}
+}
+</style>
+<figure class="eqn-fig eqn-curve" aria-label="{{ if $zh }}同一条曲线的有理点、实点和复点{{ else }}Rational, real and complex points of the same curve{{ end }}">
+  <div class="eqn-choice" role="radiogroup" aria-label="{{ if $zh }}选择有理点{{ else }}Select a rational point{{ end }}">
+    <div class="eqn-prompt">{{ if $zh }}在三幅图里找同一个点{{ else }}Follow a point through the three pictures{{ end }}</div>
+    <label><input type="radio" name="{{ $name }}" value="all" checked><span>{{ if $zh }}全部{{ else }}All{{ end }}</span></label>
+    <label><input type="radio" name="{{ $name }}" value="minus"><span class="eqn-num">(−1, 0)</span></label>
+    <label><input type="radio" name="{{ $name }}" value="zero"><span class="eqn-num">(0, 0)</span></label>
+    <label><input type="radio" name="{{ $name }}" value="plus"><span class="eqn-num">(1, 0)</span></label>
+  </div>
+  <div class="eqn-trio">
+    <div class="eqn-pane">
+      <div class="eqn-math"><i>X</i>(ℚ)</div>
+      <svg viewBox="0 0 216 172" role="img" aria-label="{{ if $zh }}三个有理点的横坐标分别为负一、零和一，纵坐标都为零{{ else }}The three rational points have y equal to zero and x equal to minus one, zero or one{{ end }}">
+        <circle class="eqn-dot eqn-minus" cx="36" cy="86" r="5.5"/>
+        <circle class="eqn-dot eqn-zero" cx="108" cy="86" r="5.5"/>
+        <circle class="eqn-dot eqn-plus" cx="180" cy="86" r="5.5"/>
+        <text x="36" y="114">(−1, 0)</text><text x="108" y="114">(0, 0)</text><text x="180" y="114">(1, 0)</text>
+      </svg>
+      <div class="eqn-math eqn-ring" aria-hidden="true">ℚ</div>
+    </div>
+    <div class="eqn-pane">
+      <div class="eqn-math"><i>X</i>(ℝ)</div>
+      <svg viewBox="0 0 216 172" role="img" aria-label="{{ if $zh }}实曲线在负一与零之间有一个卵形分支，另一个无界分支通过点 (1, 0){{ else }}The oval contains the points with x equal to minus one and zero. The unbounded branch contains the point with x equal to one.{{ end }}">
+        <path class="eqn-axis" d="M9 86H205M90 19V153"/>
+        {{- /* x = -cos²(v) on the oval and x = 1+v² on the other branch. The two halves are reflections in y=0. */ -}}
+        <g class="eqn-real">
+          <path d="M33 86C33 82.48 33.33 78.97 33.97 75.61C34.61 72.26 35.57 69.07 36.82 66.19C38.06 63.31 39.59 60.73 41.35 58.56C43.11 56.4 45.1 54.64 47.25 53.35C49.4 52.06 51.72 51.23 54.12 50.86C56.53 50.49 59.01 50.59 61.5 51.09C63.99 51.6 66.47 52.52 68.88 53.77C71.28 55.02 73.6 56.6 75.75 58.4C77.9 60.21 79.89 62.25 81.65 64.42C83.41 66.6 84.94 68.91 86.18 71.28C87.43 73.66 88.39 76.1 89.03 78.56C89.67 81.03 90 83.51 90 86M147 86C147 82.84 147.26 79.69 147.79 76.43C148.31 73.18 149.1 69.82 150.15 66.27C151.2 62.73 152.51 58.98 154.08 54.95C155.66 50.92 157.49 46.59 159.59 41.89C161.69 37.18 164.05 32.09 166.67 26.52C169.3 20.96 172.18 14.91 175.33 8.31"/>
+          <path transform="translate(0 172) scale(1 -1)" d="M33 86C33 82.48 33.33 78.97 33.97 75.61C34.61 72.26 35.57 69.07 36.82 66.19C38.06 63.31 39.59 60.73 41.35 58.56C43.11 56.4 45.1 54.64 47.25 53.35C49.4 52.06 51.72 51.23 54.12 50.86C56.53 50.49 59.01 50.59 61.5 51.09C63.99 51.6 66.47 52.52 68.88 53.77C71.28 55.02 73.6 56.6 75.75 58.4C77.9 60.21 79.89 62.25 81.65 64.42C83.41 66.6 84.94 68.91 86.18 71.28C87.43 73.66 88.39 76.1 89.03 78.56C89.67 81.03 90 83.51 90 86M147 86C147 82.84 147.26 79.69 147.79 76.43C148.31 73.18 149.1 69.82 150.15 66.27C151.2 62.73 152.51 58.98 154.08 54.95C155.66 50.92 157.49 46.59 159.59 41.89C161.69 37.18 164.05 32.09 166.67 26.52C169.3 20.96 172.18 14.91 175.33 8.31"/>
+        </g>
+        <circle class="eqn-dot eqn-minus" cx="33" cy="86" r="5.5"/>
+        <circle class="eqn-dot eqn-zero" cx="90" cy="86" r="5.5"/>
+        <circle class="eqn-dot eqn-plus" cx="147" cy="86" r="5.5"/>
+      </svg>
+      <div class="eqn-math eqn-ring" aria-hidden="true">ℝ</div>
+    </div>
+    <div class="eqn-pane">
+      <div class="eqn-math"><i>X</i>(ℂ)</div>
+      <svg viewBox="0 0 216 172" role="img" aria-label="{{ if $zh }}同向对边黏合的正方形，去掉下方蓝线上的无穷远点 O。上方蓝线上有两个有理点，下方有一个{{ else }}Identify opposite edges in the directions shown. The upper circle contains two rational points. The lower contains one and is missing the point at infinity O.{{ end }}">
+        <path fill="var(--eq-tint)" stroke="var(--eq-note)" stroke-width="1.3" d="M36 14H180V158H36Z"/>
+        <path fill="none" stroke="var(--eq-note)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M104 9l8 5-8 5M104 153l8 5-8 5M31 90l5-8 5 8M175 90l5-8 5 8"/>
+        <path class="eqn-real" d="M36 50H180M36 122H180"/>
+        <circle class="eqn-dot eqn-minus" cx="72" cy="50" r="5.5"/>
+        <circle class="eqn-dot eqn-zero" cx="144" cy="50" r="5.5"/>
+        <circle class="eqn-dot eqn-plus" cx="144" cy="122" r="5.5"/>
+        <circle cx="72" cy="122" r="5.5" fill="var(--eq-bg)" stroke="var(--eq-deep)" stroke-width="2"/>
+        <text x="72" y="146" font-style="italic">O</text>
+      </svg>
+      <div class="eqn-math eqn-ring" aria-hidden="true">ℂ</div>
+    </div>
+  </div>
+  <figcaption>{{ if $zh }}<span class="eqn-em">红点</span>是三个有理点。<span class="eqn-blue">蓝线</span>是实点，空心圆标出删去的无穷远点。{{ else }}<span class="eqn-em">Red dots</span> mark rational points, <span class="eqn-blue">blue curves</span> real points. The open circle marks the omitted point at infinity.{{ end }}</figcaption>
+</figure>
+{{- else if eq $kind "powers" -}}
+<style>
+.eqn-powers .eqn-range {display:none}
+.eqn-powers .eqn-range[data-n="-2"] {display:block}
+@supports selector(figure:has(input:checked)){
+  .eqn-powers:has(input:checked) .eqn-range {display:none}
+  .eqn-powers:has(input[value="-2"]:checked) [data-n="-2"],
+  .eqn-powers:has(input[value="-1"]:checked) [data-n="-1"],
+  .eqn-powers:has(input[value="0"]:checked) [data-n="0"],
+  .eqn-powers:has(input[value="1"]:checked) [data-n="1"],
+  .eqn-powers:has(input[value="2"]:checked) [data-n="2"] {display:block}
+}
+.eqn-fig .eqn-grid {display:grid;grid-template-columns:1.35fr repeat(7,1fr);gap:3px;
+  max-width:34rem;margin:.5rem auto 0;font:normal 18px/1.3 "Times New Roman",serif;text-align:center}
+.eqn-grid .eqn-col {display:grid;grid-template-rows:repeat(3,2rem);gap:3px;border-radius:4px;overflow:hidden}
+.eqn-col>span {display:grid;place-items:center}
+.eqn-col .eqn-absent {color:var(--eq-line)}
+.eqn-col .eqn-mark {background:var(--eq-tint);color:var(--eq-deep);font-family:"DejaVu Serif",serif}
+.eqn-col.eqn-common .eqn-mark {background:var(--eq-active);color:var(--eq-bg)}
+.eqn-col.eqn-common,.eqn-col.eqn-missing {outline:1px solid var(--eq-active);outline-offset:-1px}
+.eqn-col.eqn-common>span:first-child {color:var(--eq-active);font-weight:600}
+.eqn-col.eqn-missing {outline-color:var(--eq-berry);color:var(--eq-berry)}
+.eqn-fig .eqn-result {margin:.85rem auto .1rem;text-align:center;max-width:34rem;font:500 15px/1.5 system-ui,"Noto Sans CJK SC",sans-serif;text-wrap:pretty}
+@container (max-width:380px) {
+  .eqn-powers .eqn-grid {font-size:16px;gap:2px}
+  .eqn-powers .eqn-choice .eqn-prompt {flex-basis:auto}
+  .eqn-powers .eqn-choice span {padding:4px 7px}
+}
+</style>
+<figure class="eqn-fig eqn-powers" aria-label="{{ if $zh }}扭曲次数与两张仿射图上的幂次{{ else }}Powers on the two charts for different twists{{ end }}">
+  <div class="eqn-choice" role="radiogroup" aria-label="{{ if $zh }}选择扭曲次数 n{{ else }}Choose the twist n{{ end }}">
+    <div class="eqn-prompt"><i>n</i> =</div>
+    {{ range $n := slice -2 -1 0 1 2 -}}
+      <label><input type="radio" name="{{ $name }}" value="{{ $n }}"{{ if eq $n -2 }} checked{{ end }}><span class="eqn-num">{{ replace (string $n) "-" "−" }}</span></label>
+    {{- end }}
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    {{ range $n := slice -2 -1 0 1 2 }}
+    <div class="eqn-range" data-n="{{ $n }}">
+      <div class="eqn-grid" aria-hidden="true">
+        <div class="eqn-col"><span></span><span>U₀</span><span>U∞</span></div>
+        {{- range $i, $j := slice -3 -2 -1 0 1 2 3 -}}
+        <div class="eqn-col{{ if and (ge $j 0) (le $j $n) }} eqn-common{{ else if and (lt $j 0) (gt $j $n) }} eqn-missing{{ end }}">
+          <span>{{ index (slice "t⁻³" "t⁻²" "t⁻¹" "1" "t" "t²" "t³") $i }}</span>
+          {{ if ge $j 0 }}<span class="eqn-mark">{{ if eq $j 3 }}→{{ else }}●{{ end }}</span>{{ else }}<span class="eqn-absent">·</span>{{ end }}
+          {{ if le $j $n }}<span class="eqn-mark">{{ if eq $j -3 }}←{{ else }}●{{ end }}</span>{{ else }}<span class="eqn-absent">·</span>{{ end }}
+        </div>
+        {{- end }}
+      </div>
+      <div class="eqn-result">
+      {{- if eq $n -2 -}}
+        {{ if $zh }}没有公共的幂。<span class="eqn-em">t⁻¹</span> 两边都取不到。{{ else }}No common power. <span class="eqn-em">t⁻¹</span> is missing from both charts.{{ end }}
+      {{- else if eq $n -1 -}}
+        {{ if $zh }}两边刚好接上，没有公共的幂，也没有遗漏。{{ else }}The two ranges meet end to end, with neither overlap nor gap.{{ end }}
+      {{- else -}}
+        {{ $powers := index (slice "1" "1, t" "1, t, t²") $n }}
+        {{ if $zh }}{{ if eq $n 0 }}唯一的公共幂是 1。{{ else }}两边都能写出 {{ $powers }}。{{ end }}{{ else }}{{ if eq $n 0 }}The only common power is 1.{{ else }}The common powers are {{ $powers }}.{{ end }}{{ end }}
+      {{- end -}}
+      </div>
+    </div>
+    {{- end }}
+  </div>
+  <figcaption>{{ if $zh }}都用第一张图的基。上行从 1 向右，下行从 tⁿ 向左。{{ else }}In the first basis, read right from 1 and left from tⁿ.{{ end }}</figcaption>
+</figure>
+{{- else if eq $kind "action" -}}
+<style>
+.eqn-action .eqn-triangle {display:block;max-width:24rem;width:100%;height:auto;margin:0 auto}
+.eqn-action .eqn-triangle .eqn-map {fill:var(--eq-deep);font:normal 15px/1 "Times New Roman",serif}
+.eqn-action .eqn-triangle .eqn-value {fill:var(--eq-ink);font:600 19px/1 "Times New Roman",serif}
+.eqn-action .eqn-triangle .eqn-neg {fill:var(--eq-berry)}
+.eqn-action .eqn-edge {fill:none;stroke:var(--eq-deep);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.eqn-action .eqn-corner {fill:var(--eq-tint);stroke:var(--eq-line);stroke-width:1}
+.eqn-action .eqn-pos {display:none}
+.eqn-action:has(input[value="trivial"]:checked) .eqn-pos {display:block}
+.eqn-action:has(input[value="trivial"]:checked) .eqn-neg {display:none}
+</style>
+<figure class="eqn-fig eqn-action" aria-label="{{ if $zh }}脉中二单形的三条边和群作用{{ else }}Composition on a 2-simplex of the nerve{{ end }}">
+  <div class="eqn-choice" role="radiogroup" aria-label="{{ if $zh }}选择二阶循环群的作用{{ else }}Choose an action of the cyclic group of order two{{ end }}">
+    <label><input type="radio" name="{{ $name }}" value="trivial"><span>{{ if $zh }}平凡表示{{ else }}Trivial action{{ end }}</span></label>
+    <label><input type="radio" name="{{ $name }}" value="sign" checked><span>{{ if $zh }}符号表示{{ else }}Sign action{{ end }}</span></label>
+  </div>
+  <svg class="eqn-triangle" viewBox="0 0 324 158" role="img" aria-label="{{ if $zh }}从整数 1 出发，先后作用两次 σ 与作用一次单位元结果相同{{ else }}Starting from the integer one, acting by sigma twice gives the same result as acting by the identity{{ end }}">
+    <path class="eqn-edge" d="M46 100L144 37M134 37l10 0-4 9M180 37L278 100M274 91l4 9-10 0M49 112H275M267 107l8 5-8 5"/>
+    <circle class="eqn-corner" cx="27" cy="112" r="16"/>
+    <circle class="eqn-corner" cx="162" cy="25" r="19"/>
+    <circle class="eqn-corner" cx="297" cy="112" r="16"/>
+    <text class="eqn-value" x="27" y="118">1</text>
+    <text class="eqn-value eqn-pos" x="162" y="31">1</text>
+    <text class="eqn-value eqn-neg" x="162" y="31">−1</text>
+    <text class="eqn-value" x="297" y="118">1</text>
+    <g class="eqn-pos"><text class="eqn-map" x="61" y="59">ρ(σ) = +1</text><text class="eqn-map" x="263" y="59">ρ(σ) = +1</text></g>
+    <g class="eqn-neg"><text class="eqn-map" x="61" y="59">ρ(σ) = −1</text><text class="eqn-map" x="263" y="59">ρ(σ) = −1</text></g>
+    <text class="eqn-map" x="162" y="137">ρ(σ²) = id</text>
+  </svg>
+  <div class="eqn-result" aria-live="polite">
+    <span class="eqn-pos">{{ if $zh }}两次作用之间，1 始终不变。{{ else }}The generator fixes 1 at every step.{{ end }}</span>
+    <span class="eqn-neg">{{ if $zh }}作用一次，1 变成 −1。再作用一次，才回到 1。{{ else }}The generator sends 1 to −1. Applying it again brings us back to 1.{{ end }}</span>
+  </div>
+</figure>
+{{- else -}}
+  {{- errorf "Unknown equations figure %q" $kind -}}
+{{- end -}}

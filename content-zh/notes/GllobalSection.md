@@ -76,7 +76,7 @@ comments: true
 右边先层化，再在开集 $W$ 上取值。左边是导出截面，因而 $H^i(W,\mathcal F)=\pi_{-i}\Gamma(W,\mathcal F)$。$L_XP_{\mathcal F}$ 的上同调层集中在零次，零次上同调层就是原来的 $\mathcal F$。可在一个开集 $W$ 上取值以后，复形 $(L_XP_{\mathcal F})(W)$ 仍然可以有高阶上同调。
 
 {{< proof title="与内射消解的比较" >}}
-取 $\mathcal F$ 的一个内射消解（injective resolution）$\mathcal F\to I^\bullet$。预层 $W\mapsto I^\bullet(W)$ 满足导出下降。事实上，对 $W$ 的任一开覆盖和每个内射层 $I^q$，增广 Čech 复形是正合的。对覆盖的 Čech 神经逐项取自由 Abel 群层，就得到 $\mathbb Z[W]$ 的一个消解。正合性可以在茎上检验，任选一个含有该点的覆盖成员就给出了收缩。对这个消解应用 $\Hom(-,I^q)$，便得到上面的增广 Čech 复形。由于 $I^\bullet$ 有下界，逐行的正合性给出了整体化所需的等价。
+取 $\mathcal F$ 的一个内射消解（injective resolution）$\mathcal F\to I^\bullet$。预层 $W\mapsto I^\bullet(W)$ 满足导出下降。事实上，对 $W$ 的任一开覆盖和每个内射层 $I^q$，增广 Čech 复形是正合的。对覆盖的 Čech 脉（Čech nerve）逐项取自由 Abel 群层，就得到 $\mathbb Z[W]$ 的一个消解。正合性可以在茎上检验，任选一个含有该点的覆盖成员就给出了收缩。对这个消解应用 $\Hom(-,I^q)$，便得到上面的增广 Čech 复形。由于 $I^\bullet$ 有下界，逐行的正合性给出了整体化所需的等价。
 
 自然映射 $P_{\mathcal F}\to I^\bullet(-)$ 在上同调预层层化以后诱导同构。这里的复形都有下界，因而得到 $L_XP_{\mathcal F}\simeq I^\bullet(-)$。在 $W$ 上取值就得到通常的导出截面。
 {{< /proof >}}
