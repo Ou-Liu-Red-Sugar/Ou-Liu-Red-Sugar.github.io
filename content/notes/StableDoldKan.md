@@ -1,8 +1,11 @@
 ---
 title: "Stable Dold–Kan and Descent"
+slug: stable-doldkan-and-descent
 date: 2025-11-27
+lastmod: 2026-12-15
 draft: false
-summary: "Unified exposition of the stable Dold–Kan correspondence and its application to descent theory in stable categories."
+math: true
+description: "Can we recover both face maps from the first two stages of the skeletal filtration? Reversing the arrows lets us compute the fibre of a partial totalisation."
 tags:
   - Stable Dold–Kan
   - Higher Algebra
@@ -14,372 +17,268 @@ categories:
 ShowToc: true
 TocOpen: false
 comments: true
-math: true
 aliases:
   - /notes/stable-doldkan-and-descent/
   - /stable-dold-kan
 ---
 
-# Introduction
+Let $X_\bullet$ be a simplicial object in a stable $\infty$-category $\mathcal C$. Realise its skeleta one at a time and keep just the filtration
+\[
+    F_0\longrightarrow F_1\longrightarrow F_2\longrightarrow\cdots.
+\]
+We still have $X_0$, since it is $F_0$. But how can a single arrow $F_0\to F_1$ tell us what $X_1$ was, let alone give us both face maps to $X_0$?
 
-{{< remark title="Conventions" >}}
-Throughout this talk, we adopt the following conventions:
-- *Implicit ∞-categories:* For the sake of readability, we systematically omit the prefix “∞-” from our terminology. Thus, unless stated otherwise, the term *category* always refers to an ∞-category.
-- *1-categories:* To avoid confusion, we refer to ordinary categories (i.e., those enriched over sets) explicitly as *1-categories*.
-- *Homological indexing:* We use *homological* indexing for chain complexes. In particular, the differential on any chain complex, $\partial_n: C_n \to C_{n-1}$, lowers the degree by $1$.
-- *Simplex category:* We use $\Delta$ to denote the standard *simplex category*.
-{{< /remark >}}
+## The one-skeleton {#introduction}
 
-## Overview and Structure
+Draw an edge and keep its two endpoints separate for a moment. We have a pushout square
+\[
+    \begin{CD}
+    X_1 @>{d_0}>> X_0\\
+    @V{d_1}VV @VVV\\
+    X_0 @>>> F_1 .
+    \end{CD}
+\]
+Why can we use the same arrow $X_0\to F_1$ for both copies of $X_0$? Precompose the homotopy in the square with the degeneracy $s_0$. Since $d_0s_0=d_1s_0=\mathrm{id}$, this gives a homotopy between the two arrows.
 
-These notes accompany a talk given at the *[Goodwillie Calculus Seminar](https://hoyois.app.uni-regensburg.de/WS26/calculus/index.html)*, held in the Winter Term 2025 at the University of Regensburg.
+In a stable category the pushout is also a pullback. Hence
+\[
+    X_1\simeq F_0\times_{F_1}F_0.
+\]
+The projections recover $d_0$ and $d_1$, and the diagonal recovers $s_0$. In particular, if $F_0=0$ we get $X_1\simeq\Omega F_1$. An edge with both endpoints at zero can still be a loop.
 
-Our primary objective is two-fold:
-1. To provide a self-contained introduction to and proof of the *stable Dold–Kan correspondence*.
-2. To demonstrate its power by applying it to *descent theory*, specifically relating descendable algebras to nilpotent Adams towers.
+<span id="overview-and-structure"></span>We still owe an explanation. The diagram defining $F_1$ includes a degeneracy. Why does a pushout involving only the faces compute its colimit? Answering this in dimension $n$ will give us the stable Dold–Kan correspondence. In [the application to descent](#chap:application) we will use the same cube to compute a limit.
 
-The notes are organized as follows:
-- *Section “Classical Dold–Kan”*: We begin by warming up with the classical story. We review the correspondence between simplicial objects and chain complexes in additive 1-categories.
-- *Section “The stable setup”*: We shift to the stable categorical setting. We explain why, in this context, the natural analogue of a chain complex is a $\mathbb{Z}_{\ge 0}$-filtration.
-- *Chapter “The proof”*: This is the technical heart of the talk. We construct the “bridge categories” $\mathcal{J}$ and $\mathcal{J}_+$ to prove that simplicial objects are equivalent to filtrations.
-- *Appendix “Application to descent”*: Finally, we reap the rewards of our hard work. We apply the stable Dold–Kan correspondence to the theory of *descendable algebras*. We will show how this correspondence translates the difficult problem of descent (convergence of the *cobar construction*) into a manageable problem of nilpotence (vanishing of the Adams tower), culminating in the descendable Barr–Beck theorem.
+*These notes grew out of my talk at the [Goodwillie Calculus Seminar](https://hoyois.app.uni-regensburg.de/WS26/calculus/index.html) at the University of Regensburg on 27 November 2025. The [original seminar notes](/papers/notes/StableDoldKan.pdf) are also available. Below, “category” means $\infty$-category unless we specify an ordinary category.*
 
-## Review of the Classical Dold–Kan Correspondence
+## The classical Dold–Kan correspondence {#review-of-the-classical-doldkan-correspondence}
 
-We begin with a motivating example from topology.
+What does an edge contribute in the classical case? Let $S_n$ be the free abelian group on the singular $n$-simplices of a space $T$. Given a singular edge $\sigma$, subtract the constant edge at its source to obtain
+\[
+    \bar\sigma=\sigma-s_0d_1\sigma.
+\]
+Now $d_1\bar\sigma=0$ and $d_0\bar\sigma=d_0\sigma-d_1\sigma$. On this representative the zeroth face alone gives the alternating sum of the faces.
 
-{{< construction >}}
-Let $X$ be a topological space. We can construct a simplicial set $\operatorname{Sing}_{\bullet}(X)$ as follows: for $[n] \in \Delta$, define $\operatorname{Sing}_n(X) \coloneqq \operatorname{Hom}_{\mathsf{Top}}(\Delta^n_{\operatorname{top}}, X)$, where $\Delta^n_{\operatorname{top}}$ denotes the *topological $n$-simplex*.
+{{< construction id="main-1" title="Normalisation" >}}
+For any simplicial abelian group $S_\bullet$, set $C_n(S)=S_n$ with differential $\partial=\sum_{i=0}^n(-1)^i d_i$. The degenerate simplices generate a subcomplex $D_\ast(S)$. The normalised chain complex has two descriptions
+\[
+    N_n(S)=\bigcap_{i=1}^{n}\ker d_i
+      \ \xrightarrow{\sim}\ C_n(S)/D_n(S).
+\]
+The isomorphism is inclusion followed by projection. The differential on the left is $d_0$, since all the other faces vanish there. In degree zero we take $N_0(S)=S_0$.
 {{< /construction >}}
 
-This defines a functor
-\[
-\operatorname{Sing} \colon \mathsf{Top} \to \mathsf{sSet}.
-\]
-This functor induces an equivalence between classical homotopy theory and simplicial homotopy theory:
-\[
-\mathsf{Top}[\text{weak homotopy equivalence}^{-1}] \simeq \mathsf{An}.
-\]
+Once we have divided out the degeneracies, how do we put them back? Given a non-negative chain complex $C_\ast$[^1] in an ordinary additive category $\mathcal A$, set $d_0=\partial$ and all the other faces equal to zero. This defines a semisimplicial object. The only face identity with any content is $d_0d_0=d_0d_1$, which says precisely that $\partial^2=0$.
 
-However, for computational purposes, we often want to “linearize” this homotopy data.
-We can form the free abelian group generated by the $n$-simplices, denoted $\mathbb{Z} \operatorname{Sing}_n (X)$, obtaining a simplicial abelian group $\mathbb{Z} \operatorname{Sing}_{\bullet} (X)$.
-While this object captures the homology of $X$, it contains redundant information: the degeneracy maps merely repeat lower-dimensional data, and the full collection of face maps is unwieldy.
-
-To extract the homological data efficiently, we pass to the *singular chain complex* $\operatorname{C}_*(X)$:
-- For each $n \ge 0$, let $\operatorname{C}_n(X) \coloneqq \mathbb{Z} \operatorname{Sing}_n(X)$.
-- The differential $\partial_n \colon \operatorname{C}_n(X) \to \operatorname{C}_{n-1}(X)$ is defined as the alternating sum of the face maps:
-\[
-\partial_n \coloneqq \sum_{i=0}^n (-1)^i d_i^n,
-\]
-where $d_i^n$ is the $i$-th face map.
-
-This yields a functor
-\[
-\operatorname{C}_* \colon \mathsf{sAb} \to \mathsf{Ch}_{\geq 0}(\mathsf{Ab}).
-\]
-While this functor captures the correct homology, it is *not* an equivalence of categories because it retains the degenerate simplices in its object definition.
-However, if we quotient out the degenerate simplices, we obtain the *normalized chain complex* $\operatorname{N}_*(X)$. The celebrated *Dold–Kan correspondence* asserts that this normalization functor is an equivalence of categories.
-Thus, in a very precise sense, *singular homology theory is the linearization of the homotopy theory of topological spaces*.
-
-More formally, this correspondence establishes a fundamental relationship between connective chain complexes[^1] and simplicial objects in an idempotent-complete additive 1-category $\mathcal{A}$.
-
-Given a simplicial object $X_{\bullet}$ in $\mathcal{A}$, one can construct its *unnormalized chain complex* (or Moore complex), denoted $\operatorname{C}_*(X)$, as follows:
-- The object in degree $n$ is simply $\operatorname{C}_n(X) \coloneqq X_n$.
-- The differential $\partial_n \colon \operatorname{C}_n(X) \to \operatorname{C}_{n-1}(X)$ is the alternating sum of face maps:
-\[
-\partial_n \coloneqq \sum_{i=0}^n (-1)^i d_i^n.
-\]
-
-This complex is “too large” as it contains redundant information from degenerate simplices. Let $\operatorname{D}_n(X)$ be the subobject of $X_n$ generated by all degenerate $n$-simplices.
-A more efficient representation is given by the *normalized chain complex*, denoted $\operatorname{N}_*(X)$, defined by $\operatorname{N}_n(X) \coloneqq \bigcap_{i=1}^{n} \ker(d_i^n)$.
-A fundamental result states that there is a canonical isomorphism $\operatorname{N}_n(X) \xrightarrow{\sim} \operatorname{C}_n(X)/\operatorname{D}_n(X)$, and the inclusion $\operatorname{N}_*(X) \hookrightarrow \operatorname{C}_*(X)$ is a quasi-isomorphism.
-
-Conversely, we can construct a simplicial object from a connective chain complex $C_* \in \operatorname{Ch}(\mathcal{A})_{\geq 0}$. First, we form a semi-simplicial object $C_{\bullet,\operatorname{inj}}$:
-{{< tikzcd >}}
+{{< tikzcd width="352" alt="The zeroth face is the differential and all the other faces are zero" >}}
     \cdots \ar[r,shift left=3,"\partial"]\ar[r,shift left=1]\ar[r,shift right= 1]\ar[r,shift right=3] & C_2 \ar[r, shift left = 2,"\partial"]\ar[r, shift left = 0]\ar[r, shift right = 2] & C_1 \ar[r, shift left = 1,"\partial"] \ar[r, shift right = 1] & C_0,
 {{< /tikzcd >}}
-where the arrow corresponding to the $i$-th coface operator $\delta_n^i \colon [n-1] \hookrightarrow [n]$ is $\partial$ if $i=0$ (or specific indices depending on convention) and zero otherwise.
 
-We then obtain the corresponding simplicial object via the left Kan extension along the inclusion $\Delta_{\operatorname{inj}} \hookrightarrow \Delta$:
-{{< tikzcd >}}
-    \Delta_{\operatorname{inj}}^{\operatorname{op}} \ar[dr,"C_{\bullet,\operatorname{inj}}"]\ar[d,hook]\\
-    \Delta^{\operatorname{op}} \ar[r,"\operatorname{DK}"] & \mathcal{A}.
-{{< /tikzcd >}}
-We refer to this functor $\operatorname{DK}$ as the *Dold–Kan construction*. Intuitively, this process “freely adds” the necessary degenerate simplices to the chain complex.
-
-{{< theorem id="thm-classical-DK" title="Classical Dold–Kan correspondence" >}}
-Let $\mathcal{A}$ be an additive 1-category. The functor
+Write $\Delta$ for the simplex category and $\Delta_{\mathrm{inj}}$ for the subcategory of injections. Left Kan extension along $\Delta_{\mathrm{inj}}^{\mathrm{op}}\hookrightarrow\Delta^{\mathrm{op}}$ freely adds degeneracies. Every monotone map factors uniquely as a surjection followed by an injection, so
 \[
-\operatorname{DK} \colon \operatorname{Ch}(\mathcal{A})_{\geq 0} \to \operatorname{Fun}(\Delta^{\operatorname{op}},\mathcal{A})
+    \mathrm{DK}(C)_n=
+    \bigoplus_{[n]\twoheadrightarrow[r]} C_r.
 \]
-is fully faithful. Furthermore, if $\mathcal{A}$ is idempotent-complete, then $\operatorname{DK}$ and the normalization functor $\operatorname{N}_*$ constitute an equivalence of categories.
+For example, $\mathrm{DK}(C)_1=C_1\oplus C_0$. In our example $\bar\sigma$ lies in the first summand. The second puts back exactly the constant edge we subtracted.
+
+{{< theorem id="thm-classical-DK" title="Classical Dold–Kan" >}}
+For an ordinary additive category $\mathcal A$, the functor
+\[
+    \mathrm{DK}\colon\mathrm{Ch}_{\geq 0}(\mathcal A)
+        \longrightarrow\Fun(\Delta^{\mathrm{op}},\mathcal A)
+\]
+is fully faithful. If $\mathcal A$ is idempotent complete, it is an equivalence {{< cite HA "Thm. 1.2.3.7" >}}.
 {{< /theorem >}}
 
-{{< proof >}}
-We verify this by reducing it to the abelian case. Recall that for $\mathcal{A} = \mathsf{Ab}$, the classical Dold–Kan correspondence holds (c.f. {{< cite HA "Lemma 1.2.3.13" >}}).
+{{< proof title="Reduction to abelian groups" >}}
+Embed $\mathcal A$ by additive Yoneda into the category of additive presheaves $\mathcal A'=\Fun_{\mathrm{add}}(\mathcal A^{\mathrm{op}},\mathsf{Ab})$. The formula for $\mathrm{DK}$ uses only finite direct sums, which additive Yoneda preserves. This gives a commutative square
 
-Now, let $\mathcal{A}$ be a general additive 1-category. Consider the category of additive presheaves $\mathcal{A}' = \operatorname{Fun}(\mathcal{A}^{\operatorname{op}},\mathsf{Ab})$. Via the additive Yoneda embedding $y \colon \mathcal{A} \to \mathcal{A}'$, we can embed $\mathcal{A}$ into an abelian category.
-Since $y$ preserves finite limits and colimits, the following diagram commutes up to canonical isomorphism:
-{{< tikzcd >}}
+{{< tikzcd width="360" alt="The Dold–Kan construction commutes with additive Yoneda" >}}
     \mathsf{Ch}(\mathcal{A})_{\geq 0} \ar[r,"\operatorname{DK}"] \ar[d,"y"] & \operatorname{Fun}(\Delta^{\operatorname{op}},\mathcal{A}) \ar[d,"y"]\\
     \mathsf{Ch}(\mathcal{A}')_{\geq 0} \ar[r,"\operatorname{DK}"] & \operatorname{Fun}(\Delta^{\operatorname{op}},\mathcal{A}').
 
 {{< /tikzcd >}}
 
-Now consider the bottom map. By the exponential law (or currying), we have $\mathsf{Ch}(\mathcal{A}')_{\geq 0} \cong \operatorname{Fun}(\mathcal{A}^{\operatorname{op}}, \mathsf{Ch}(\mathsf{Ab})_{\geq 0})$. Thus, the bottom functor corresponds to post-composition with the classical equivalence $\operatorname{DK}_{\mathsf{Ab}}$. Since post-composition with an equivalence is an equivalence, the bottom map is an equivalence.
-
-Since $y$ is fully faithful, it follows that the top $\operatorname{DK}$ functor is fully faithful. The essential surjectivity in the idempotent-complete case follows from the splitting of $\operatorname{N}_n$ as a direct summand.
+The bottom arrow is the Dold–Kan equivalence for abelian groups applied pointwise {{< cite HA "Lem. 1.2.3.13" >}}. Both vertical arrows are fully faithful, hence so is the top one. Now take a simplicial object $S$ in $\mathcal A$. In $\mathcal A'$, each $N_n(yS)$ is a direct summand of the representable $y(S_n)$. If $\mathcal A$ is idempotent complete, those summands are representable, so the whole normalised complex comes from $\mathcal A$.
 {{< /proof >}}
 
-## What is the Stable Dold–Kan Correspondence?
+## Filtrations and chain complexes {#what-is-the-stable-doldkan-correspondence}
 
-We now shift our focus to the setting of higher category theory. In modern homotopy theory, *stable categories* serve as the higher categorical analogue of abelian categories.
+In a stable category we can still write down a chain complex. How much do we remember once we have written it in the homotopy category $h\mathcal C$?
 
-Consider the homotopy category $\operatorname{h}\mathcal{C}$ of a stable category $\mathcal{C}$. While $\operatorname{h}\mathcal{C}$ is typically not abelian, it carries a *triangulated structure*. This implies two key properties:
-1. $\operatorname{h}\mathcal{C}$ is an additive 1-category.
-2. It satisfies the following splitting property:
-   - $(*)$ *If $f \colon X \to Y$ is a morphism in $\operatorname{h}\mathcal{C}$ which admits a left inverse, then there is an isomorphism $Y \simeq X \oplus X'$ such that $f$ is identified with the inclusion into the first factor.*
-
-This property guarantees that the classical Dold–Kan correspondence applies perfectly to $\operatorname{h}\mathcal{C}$ (allowing us to identify chain complexes in $\operatorname{h}\mathcal{C}$ with simplicial objects).
-
-However, the *stable* correspondence is a much deeper statement at the full categorical level. The key insight is to relate simplicial objects to $\mathbb{Z}_{\geq 0}$-*filtrations*. A functor $F_{\star} \colon \mathbb{Z}_{\geq 0} \to \mathcal{C}$ represents a tower of objects:
+{{< construction id="main-3" title="The chain complex of a filtration" >}}
+Given a filtration $F_0\to F_1\to\cdots$, put $F_{-1}=0$ and set
 \[
-F_0 \to F_1 \to F_2 \to \cdots
+    \mathrm{gr}_n F=\cofib(F_{n-1}\to F_n),
+    \qquad C_n=(\mathrm{gr}_n F)[-n].
 \]
-
-{{< construction >}}
-Let $F_{\star}$ be a filtration in stable category $\mathcal{C}$, then for $s \in \Z$, one can define the *$s$-th associative graded piece* of $F_{\star}$ to be the cofiber
-\[
-\operatorname{gr}_{F}^{s} \coloneqq \operatorname{cofib}(F_{s} \to F_{s+1}) = \frac{F_{s+1}}{F_s}.
-\]
-In {{< cite HA "Remark 1.2.2.3" >}}, one can find that if $F_{\star}$ is a filtration, then the graded objects form a kind of chain complex. Specifically, each fiber sequence
-\[
-\operatorname{gr}^{s} \to \frac{F_{s+2}}{F_s} \to \operatorname{gr}^{s+1}
-\]
-gives rise to a ‘differential’ $d \colon \operatorname{gr}^{s+1} \to \operatorname{gr}^s[1]$.
+Compose the boundary $\mathrm{gr}_n F\to F_{n-1}[1]$ with the projection to $(\mathrm{gr}_{n-1}F)[1]$ and shift by $-n$ to get $d_n\colon C_n\to C_{n-1}$. The composite of two differentials contains a shift of $F_{n-1}\to\mathrm{gr}_{n-1}F\to F_{n-2}[1]$. These are consecutive arrows in a cofibre sequence, so $d_{n-1}d_n=0$ in $h\mathcal C$.
 {{< /construction >}}
 
-Thus, one obtain a chain complex
+Take a field $k$ and work in $\mathsf D(k)$. Start with $F_0=F_1=k[1]$ and the identity between them. At the next stage attach a cell along $\lambda\colon k[1]\to F_1$, so $F_2=\cofib(\lambda)$, and keep the filtration constant thereafter. Consider the two choices
 \[
-\cdots \to \operatorname{gr}^{2}[-2] \to \operatorname{gr}^1[-1] \to \operatorname{gr}^0 \to \operatorname{gr}^{-1}[1] \to \operatorname{gr}^{-2}[2] \to \cdots
-\]
-
-Using the classical Dold–Kan correspondence on $\operatorname{h}\mathcal{C}$, this chain complex determines a simplicial object. The *stable Dold–Kan correspondence* asserts that this relationship lifts to an equivalence of $\infty$-categories:
-
-{{< theorem id="thm-stable-DK" title="Stable Dold–Kan correspondence" >}}
-Let $\mathcal{C}$ be a stable category. Then there exists an equivalence of categories:
-\[
-\operatorname{Fun}(\Delta^{\operatorname{op}},\mathcal{C}) \simeq \operatorname{Fun}(\mathbb{Z}_{\geq 0},\mathcal{C}).
-\]
-{{< /theorem >}}
-
-## Acknowledgements
-
-I would like to express my sincere gratitude to the organizer, Prof. [Marc Hoyois](https://hoyois.app.uni-regensburg.de/index.html), for the opportunity to give this talk at the Goodwillie Calculus Seminar.
-I am also indebted to [Yuchen Wu](https://sites.google.com/view/yuchen-wu/research) for providing the key insight regarding the model-independent proof of {{< thmref "lem-coinitial" >}}, which greatly clarified the combinatorial arguments.
-Finally, I thank Gemini for assisting with grammatical corrections and polishing the text.
-
----
-
-# Technical Lemmas {#chap:technical-lemmas}
-
-In the proof of the stable Dold–Kan correspondence (Chapter “Stable-DK”), we relied on a crucial identification between left and right Kan extensions. The goal of this chapter is to provide a rigorous, model-independent proof of this fact.
-
-{{< lemma id="lem-Kan-extension" title="Kan extension equivalence" >}}
-Let $\mathcal{C}$ be a stable category, let $n \geq 0$, and let $F \colon \Delta_{+,\leq n}^{\operatorname{op}} \to \mathcal{C}$ be a functor.
-The following conditions are equivalent:
-1. The functor $F$ is a left Kan extension of its restriction $F|_{\Delta_{\leq n}^{\operatorname{op}}}$.
-2. The functor $F$ is a right Kan extension of its restriction $F|_{\Delta_{+,\leq n-1}^{\operatorname{op}}}$.
-{{< /lemma >}}
-
-To prove this, we need to analyze the combinatorics of the simplex category. We adopt the strategy of Yuchen Wu, which avoids the use of topological barycentric subdivisions.
-
-## Coinitial
-
-We first establish a general lemma regarding the contractibility of unions of posets.
-
-{{< lemma id="lem-poset-contractibility" title="Union of Contractible Posets" >}}
-Let $V$ be a poset and let $\mathcal{F} = \{U_1, \dots, U_m\}$ be a non-empty finite collection of subposets of $V$. Suppose that:
-1. *Covering:* $V = U_1 \cup \cdots \cup U_m$.
-2. *Downward Closure Compatibility:* For any $a, b \in V$ with $a \le b$, if $a \in U_i$ and $b \in U_j$, then either $a, b \in U_i$ or $a, b \in U_j$. (This holds in particular if each $U_i$ is a downward closed subposet).
-3. *Intersection Contractibility:* Any non-empty intersection of elements in $\mathcal{F}$ is a weakly contractible subposet of $V$.
-
-Then $V$ itself is weakly contractible.
-{{< /lemma >}}
-
-{{< proof >}}
-We proceed by induction on $m$. The case $m=1$ is trivial.
-Assume the statement holds for $m \le k$. Let $W_k = \bigcup_{i=1}^k U_i$. Consider the pushout $P$ in $\mathsf{Cat}$ of the span:
-{{< tikzcd >}}
-    W_k \cap U_{k+1} \ar[r] \ar[dr,phantom,pos = 0.8,"\ulcorner"] \ar[d] & U_{k+1} \ar[d] \\
-    W_k \ar[r] & P.
-
-{{< /tikzcd >}}
-We claim that $P$ is equivalent to $V$.
-By condition (2), the inclusion functors in the span are fully faithful. As shown in {{< cite haine2025fullyfaithfulfunctorspushouts >}}, fully faithful inclusions ensure that the categorical pushout behaves well:
-- By condition (1) and (2), the pushout $P$ has the same underlying set (anima) as the union $V = W_k \cup U_{k+1}$.
-- The mapping animae in $P$ agree with those in $V$: for $a, b \in V$, if $a \le b$, the mapping space is contractible; otherwise, it is empty.
-
-Thus, $P \simeq V$.
-
-Now, by the inductive hypothesis, $W_k$ is weakly contractible. The intersection $W_k \cap U_{k+1} = \bigcup_{i=1}^k (U_i \cap U_{k+1})$ satisfies the conditions of the lemma for the collection $\{U_i \cap U_{k+1}\}$, so it is also weakly contractible. Since $U_{k+1}$ is contractible by (3), $V$ (being the homotopy pushout of contractible spaces) is weakly contractible.
-{{< /proof >}}
-
-Now we apply this to the specific geometry of the simplex category.
-
-{{< lemma id="lem-coinitial" >}}
-Let $\Delta^{\operatorname{inj}}$ be the subcategory of $\Delta$ consisting of injective maps. The functor
-\[
-\iota \colon \Delta^{\operatorname{inj}}_{/[n]} \to \Delta_{\leq n}
-\]
-defined by sending $([m], [m] \hookrightarrow [n])$ to $[m]$ is coinitial.
-{{< /lemma >}}
-
-{{< proof >}}
-By Quillen's Theorem A, it suffices to show that for any $[k] \in \Delta_{\leq n}$, the slice category
-\[
-Q_{n,k} \coloneqq \Delta^{\operatorname{inj}}_{/[n]} \times_{\Delta_{\leq n}} (\Delta_{\leq n})_{/[k]}
-\]
-is weakly contractible.
-
-Explicitly, objects in $Q_{n,k}$ are pairs $(\beta, f)$, where $\beta \colon [m] \hookrightarrow [n]$ is an injective map and $f \colon [m] \to [k]$ is a map in $\Delta_{\leq n}$.
-Since $\beta$ is injective, it is uniquely determined by its image $I \subseteq [n]$. Thus, we can identify objects of $Q_{n,k}$ with pairs $(I, f)$ where $I \subseteq [n]$ is a subset and $f \colon I \to [k]$ is an order-preserving map (where we identify $I$ with $[|I|-1]$ via the unique order isomorphism).
-
-Let $O_{n,k}$ be the set of all maps $[n] \to [k]$. We equip $O_{n,k}$ with the *alphabetic order* $\le$ (a reverse lexicographical order): we say $g < h$ if there exists some $i \in [n]$ such that 
-\[
-    g(n)=h(n), \dots, g(i+1)=h(i+1) \quad \text{and} \quad g(i) < h(i).
-\]
-This defines a total order on $O_{n,k}$.
-
-For each $\phi \in O_{n,k}$, let $U_{\phi} \subseteq Q_{n,k}$ be the subposet of elements $(I, f)$ such that the composite map $([n] \twoheadrightarrow I \xrightarrow{f} [k])$ is $\le \phi$ in the pointwise order.
-Each $U_{\phi}$ has a terminal object (the pair corresponding to the largest subset $I$ compatible with the constraints) and is thus contractible.
-
-We filter $Q_{n,k}$ by the subposets $V_{\phi} \coloneqq \bigcup_{\psi \le \phi} U_{\psi}$.
-We prove that each $V_{\phi}$ is contractible by induction on the alphabetic order.
-- *Base case:* $V_{(0,\dots,0)}$ is contractible.
-- *Inductive step:* Let $\phi$ be a map and $\phi' = \phi + 1$ be its successor in the alphabetic order. We have a pushout square:
-{{< tikzcd >}}
-    V_{\phi} \cap U_{\phi'} \ar[r] \ar[dr,phantom,pos = 0.8,"\ulcorner"] \ar[d] & U_{\phi'} \ar[d] \\
-    V_{\phi} \ar[r] & V_{\phi'}.
-
-{{< /tikzcd >}}
-It suffices to show the intersection $V_{\phi} \cap U_{\phi'}$ is contractible.
-
-*Analyzing the intersection:*  
-Let $i$ be the largest index such that $\phi(i) < k$ (the pivot for the successor). Then the successor $\phi'$ is given by:
-\[
-    \phi'(t) = \begin{cases} 
-        \phi(t) & \text{if } t > i \\
-        \phi(t) + 1 & \text{if } t = i \\
-        0 & \text{if } t < i.
+    F_2\simeq
+    \begin{cases}
+        k[1]\oplus k[2] & \lambda=0,\\
+        0 & \lambda=\mathrm{id}.
     \end{cases}
 \]
-The intersection $V_{\phi} \cap U_{\phi'}$ consists of pairs $(I, f)$ compatible with $\phi'$ that are also pointwise $\le \psi$ for some $\psi \le \phi$.
-As shown in Wu, this intersection decomposes nicely as a union of principal ideals:
+In both cases $\mathrm{gr}_2 F\simeq k[2]$ and $\mathrm{gr}_1 F=0$. Both chain complexes read $k\to 0\to k[1]$. The differential sees the attaching map only after projection to the preceding graded piece. That piece vanishes here, so the differential tells us nothing about $\lambda$.
+
+The composite $k\to0\to k[1]$ is already zero. How many ways are there to choose a homotopy from it to zero? The homotopy classes of choices form
 \[
-V_{\phi} \cap U_{\phi'} = \bigcup_{c \in S(\phi)} P_{\le ([n] \setminus \{c\})},
+    \pi_1\Map_{\mathsf D(k)}(k,k[1])
+    \simeq\Hom_{h\mathsf D(k)}(k[1],k[1])\simeq k.
 \]
-where $S(\phi) \subseteq [n]$ is a specific set of indices determined by the descent of $\phi'$. An index $c$ belongs to $S(\phi)$ if and only if $c=i$, or $c > i$ and $\phi'(c-1) < \phi'(c)$.
+Under this identification a loop gives precisely the attaching map $\lambda$. We met the same phenomenon when [gluing two zero maps](/en/notes/sheaf-cohomology-as-sheafification/#descent-for-morphisms) in the note on sheaf cohomology.
 
-Crucially, since $k \le n$, the set $S(\phi)$ is not the entire set $[n]$. Thus, the total intersection of these principal ideals corresponds to the ideal generated by $[n] \setminus S(\phi)$, which is non-empty.
+This gives us a reason to keep the whole filtration. Write $\Delta_{\le n}$ for the full subcategory on $[0],\ldots,[n]$. For a simplicial object $X_\bullet$ set
+\[
+    F_n X=\colim_{\Delta_{\le n}^{\mathrm{op}}} X_\bullet.
+\]
+This is the realisation of the $n$-skeleton. Each $F_n X$ will turn out to require only finite colimits, even if $\mathcal C$ does not admit the realisation of $X_\bullet$ itself.
 
-Therefore, the collection of ideals $\{ P_{\le ([n] \setminus \{c\})} \}_{c \in S(\phi)}$ satisfies the conditions of Lemma “Union of Contractible Posets” (any intersection is a principal ideal, hence contractible). We conclude that $V_{\phi} \cap U_{\phi'}$ is contractible, and by induction, $Q_{n,k}$ is contractible.
+{{< theorem id="thm-stable-DK" title="Stable Dold–Kan" >}}
+For any stable category $\mathcal C$, the skeletal filtration gives an equivalence
+\[
+    \Fun(\Delta^{\mathrm{op}},\mathcal C)
+    \xrightarrow{\ \sim\ }\Fun(\mathbb N,\mathcal C),
+    \qquad X_\bullet\longmapsto F_\ast X,
+\]
+where $\mathbb N=\{0,1,\ldots\}$ has its usual order {{< cite HA "Thm. 1.2.4.1" >}}.
+{{< /theorem >}}
+
+Apply the theorem to $\mathcal C^{\mathrm{op}}$. A cosimplicial object $Y^\bullet$ now corresponds to an inverse tower whose $n$th term is the partial totalisation
+\[
+    \mathrm{Tot}_n Y^\bullet=\lim_{\Delta_{\le n}}Y^\bullet.
+\]
+This is the tower that appeared in [the note on sheaf cohomology](/en/notes/sheaf-cohomology-as-sheafification/#descendable-algebras). For the application to descent one can go straight to [the cobar construction and the Adams tower](#key-tool-stable-doldkan).
+
+## Two readings of the same cube {#chap:technical-lemmas}
+
+We can leave either of two corners of the opening square blank. Given the edge and its faces we find $F_1$ by a pushout. Given $F_0\to F_1$ we find $X_1$ by a pullback. To say this in all dimensions, adjoin the empty ordinal $[-1]$ to $\Delta$ to obtain $\Delta_+$. An augmented simplicial object takes $[-1]$ to the target of its augmentation.
+
+{{< lemma id="lem-Kan-extension" title="The two Kan extensions" >}}
+Let $n\geq 0$ and $X\colon\Delta_{+,\le n}^{\mathrm{op}}\to\mathcal C$. The following conditions are equivalent {{< cite HA "Lem. 1.2.4.19" >}}.
+
+1. $X$ is left Kan extended from $\Delta_{\le n}^{\mathrm{op}}$. Thus $X_{-1}$ is the colimit of the unaugmented diagram.
+2. $X$ is right Kan extended from $\Delta_{+,\le n-1}^{\mathrm{op}}$. Thus $X_n$ is recovered by a limit from the lower degrees together with the augmentation.
+{{< /lemma >}}
+
+### Non-empty faces and coinitiality {#coinitial}
+
+Let $\mathcal P(S)$ be the poset of subsets of a finite set $S$, ordered by inclusion, and let $\mathcal P_\ast(S)$ omit the empty set. Viewing each non-empty subset of $[n]$ as a face gives a functor
+\[
+    u_n\colon\mathcal P_\ast([n])\to\Delta_{\le n},
+    \qquad S\longmapsto [|S|-1].
+\]
+Inclusions give the corresponding monotone injections. We want to compute limits by restricting along $u_n$. Its source has no repeated vertices and no degeneracy maps. Why should it suffice?
+
+{{< lemma id="lem-poset-contractibility" title="A cover of a poset" >}}
+Suppose a poset $P$ is covered by finitely many subposets $U_1,\ldots,U_r$, with $r\geq1$, and every finite chain lies in a single $U_i$. If for every non-empty set of indices $J\subseteq\{1,\ldots,r\}$ the intersection $\bigcap_{j\in J}U_j$ is non-empty and weakly contractible, then $P$ is weakly contractible.
+{{< /lemma >}}
+
+{{< proof >}}
+The condition on chains gives $N(P)=\bigcup_i N(U_i)$. When we add the last subcomplex, its intersection with the preceding union is $\bigcup_{i\lt r}N(U_i\cap U_r)$. Induction on the number of subcomplexes makes this intersection and both pieces weakly contractible. Inclusions of subcomplexes are cofibrations, so the union is a homotopy pushout and is weakly contractible too. Below the subposets are downward closed, so it suffices to check the largest element of a chain.
 {{< /proof >}}
 
-## The Cube Lemma in Stable Categories
+{{< lemma id="lem-coinitial" title="The non-empty face functor" >}}
+The functor $u_n$ is coinitial. Thus for any diagram $Y\colon\Delta_{\le n}\to\mathcal C$ we have
+\[
+    \lim_{\Delta_{\le n}}Y
+      \simeq\lim_{S\in\mathcal P_\ast([n])}Y([|S|-1]).
+\]
+The poset on the right is finite, which also proves existence of the limit on the left. Dually, restriction along $u_n^{\mathrm{op}}$ computes colimits.
+{{< /lemma >}}
 
-{{< definition title="Cubes in a stable category" >}}
-Let $\mathcal{C}$ be a stable category. A *cube* is a functor $D \colon \mathcal{P}(S) \to \mathcal{C}$ for some finite set $S$.
-- We say $D$ is *cartesian* (or a limit diagram) if the object $D(\emptyset)$ is the limit of $D|_{\mathcal{P}(S) \setminus \{\emptyset\}}$.
-- We say $D$ is *cocartesian* (or a colimit diagram) if the object $D(S)$ is the colimit of $D|_{\mathcal{P}(S) \setminus \{S\}}$.
+For $n=1$ the two vertices and the edge give a cospan. Passing to the opposite category gives exactly the span in the opening pushout. This is where we get to leave the degeneracy out of the picture.
+
+{{< proof title="A combinatorial proof of coinitiality" >}}
+Fix $[k]\in\Delta_{\le n}$. By Quillen's Theorem A it suffices to show that the comma category $(u_n\downarrow[k])$ is weakly contractible. Its objects are monotone maps $f\colon S\to[k]$ on non-empty subsets $S\subseteq[n]$, ordered by extension.
+
+Every $f$ extends to all of $[n]$. For each monotone map $\phi\colon[n]\to[k]$, let $U_\phi$ consist of all its non-empty restrictions. It has terminal object $\phi$. Order the maps $\phi$ lexicographically from left to right and add the $U_\phi$ one at a time, starting with the constant zero map.
+
+When we reach a non-zero $\phi$, which restrictions have we already seen? Put $\phi(-1)=0$ and write
+\[
+    J_\phi=\{j\in[n]\mid\phi(j-1)<\phi(j)\}.
+\]
+Precisely the restrictions omitting some $j\in J_\phi$. Indeed, for such a $j$ outside $S$ we can lower $\phi(j)$ by one, preserving monotonicity and the restriction to $S$. Conversely, if an earlier $\psi$ agrees with $\phi$ on $S$, take the first index $j$ where they differ. Then $\psi(j)<\phi(j)$ and all preceding values agree, so $j\in J_\phi$ and $j\notin S$.
+
+Thus the intersection with the preceding union is covered by the principal downsets generated by $\phi$ restricted to $[n]\setminus\{j\}$, for $j\in J_\phi$. Intersecting several of them just deletes all the corresponding positions. Since
+\[
+    1\leq |J_\phi|\leq k\leq n\lt |[n]|,
+\]
+even deleting all of them leaves at least one position. Every intersection has a terminal object. By {{< thmref "lem-poset-contractibility" >}}, the overlap with the preceding union is weakly contractible. Taking the homotopy pushout along this overlap completes the induction. See also {{< cite HA "Lem. 1.2.4.17" >}}.
+{{< /proof >}}
+
+### Cubes in a stable category {#the-cube-lemma-in-stable-categories}
+
+{{< definition id="main-8" title="Cubes" >}}
+Let $S$ be a non-empty finite set. An $S$-cube is a diagram $D\colon\mathcal P(S)\to\mathcal C$. It is cartesian if its initial vertex $D(\varnothing)$ is the limit of the remaining vertices, and cocartesian if its terminal vertex $D(S)$ is the colimit of the remaining vertices.
 {{< /definition >}}
 
 {{< lemma id="lem-cube" title="The cube lemma" >}}
-Let $\mathcal{C}$ be a stable category and $D \colon \mathcal{P}(S) \to \mathcal{C}$ a cube. The following are equivalent:
-1. $D$ is cartesian.
-2. $D$ is cocartesian.
+In a stable category a cube is cartesian if and only if it is cocartesian {{< cite HA "Prop. 1.2.4.13" >}}.
 {{< /lemma >}}
 
 {{< proof >}}
-This is a standard result in higher algebra. The core idea is to define the *total fiber* (denoted $\operatorname{tfib}(D)$) and the *total cofiber* (denoted $\operatorname{tcof}(D)$).
-- $D$ is cartesian $\iff \operatorname{tfib}(D) \simeq 0$.
-- $D$ is cocartesian $\iff \operatorname{tcof}(D) \simeq 0$.
-In a stable category, there is a natural equivalence $\operatorname{tfib}(D) \simeq \operatorname{tcof}(D)[-|S|]$, where $|S|$ is the cardinality of $S$. Thus, the vanishing of one implies the vanishing of the other.
+The total fibre is the fibre of the map from the initial vertex to the limit of the rest. Dually, the total cofibre is the cofibre of the map from the colimit of the rest to the terminal vertex. Cut the cube into two faces along one direction. Taking their total fibres and then the fibre of the resulting arrow gives the original total fibre, since finite limits commute. Thus the total fibre is an iterated fibre, and dually for the total cofibre. Each direction contributes one shift, giving
+\[
+    \operatorname{tfib}(D)\simeq\operatorname{tcofib}(D)[-|S|].
+\]
+Vanishing on the left is the limit condition, and vanishing on the right is the colimit condition.
 {{< /proof >}}
 
-## Proof of Lemma “Kan extension equivalence”
+### The two missing vertices {#proof-of-lemma-kan-extension-equivalence}
 
-{{< proof >}}
-Let $F \colon \Delta_{+,\leq n}^{\operatorname{op}} \to \mathcal{C}$ be the functor. We interpret the two conditions:
-
-*1. Analysis of the Left Kan Extension.*  
-Condition (1) states that $F$ is a left Kan extension at the object $[-1]$. By definition, this means
+Put the empty face back in. For the augmented simplicial object of {{< thmref "lem-Kan-extension" >}}, consider the cube
 \[
-F([-1]) \simeq \operatorname{colim}_{\alpha: [k] \to [-1]} F([k]),
+    \mathcal P([n])^{\mathrm{op}}\longrightarrow\mathcal C,
+    \qquad S\longmapsto X_{|S|-1}.
 \]
-where the colimit is over the slice category $\Delta_{\le n}^{\operatorname{op}}$.
-By Lemma “Coinitiality of the Injective Slice”, the inclusion $\Delta^{\operatorname{inj}}_{/[n]} \to \Delta_{\leq n}$ is coinitial. Note that $\Delta^{\operatorname{inj}}_{/[n]}$ is isomorphic to $\mathcal{P}([n]) \setminus \{\emptyset\}$.
-Thus, condition (1) is equivalent to saying that the restriction of $F$ to the $(n+1)$-cube $\mathcal{P}([n])$ is a *cocartesian* (where the colimit cone is the value at $\emptyset \subseteq [n]$, corresponding to $[-1]$).
+Notice the opposite category. The initial vertex is $X_n$ and the terminal vertex is $X_{-1}$. For $n=1$ this is the opening square.
 
-*2. Analysis of the Right Kan Extension.*  
-Condition (2) states that $F$ is a right Kan extension at the object $[n]$. The relevant index category is the slice of $\Delta_{+, \le n-1}^{\operatorname{op}}$ under $[n]$, which essentially corresponds to $\Delta_{\leq n}$ (mapping into $[n]$).
-Using Lemma “Coinitiality of the Injective Slice” again (in the dual or shifted context), we can identify this limit with a limit over the same combinatorial structure $\Delta^{\operatorname{inj}}_{/[n]} \cong \mathcal{P}([n])$.
-Thus, condition (2) is equivalent to saying that the restriction of $F$ to the cube is a *limit diagram* (where the limit cone is the value at $[n]$).
+{{< proof title="Proof of the Kan extension lemma" >}}
+**Filling in $X_{-1}$.** Removing the empty face leaves the restriction along $u_n^{\mathrm{op}}$. By {{< thmref "lem-coinitial" >}}, its colimit is $F_n X$. Thus the left Kan extension condition says that the cube is cocartesian.
 
-*3. Conclusion.*  
-We have identified both conditions with properties of a single cube diagram formed by restricted values of $F$.
-- Left Kan Extension $\iff$ The cube is cocartesian.
-- Right Kan Extension $\iff$ The cube is cartesian.
-By the Cube Lemma (stability), these two conditions are equivalent.
+**Filling in $X_n$.** The indexing category for the right Kan extension consists of arrows out of $[n]$ to lower degrees. Written back in $\Delta_+$, its objects are maps $f\colon[m]\to[n]$ with $-1\leq m\lt n$. This time we keep the empty face and omit the full face.
+
+Keeping only injections gives the poset of proper subsets ordered by reverse inclusion. Its inclusion has a right adjoint $f\mapsto\operatorname{im}f$. Indeed, an arrow from a face $S$ to $f$ in the indexing category is a factorisation of $f$ through $S\hookrightarrow[n]$. There is a unique such factorisation exactly when $\operatorname{im}f\subseteq S$. The inclusion is therefore coinitial. The right Kan extension condition says that the cube is cartesian, so {{< thmref "lem-cube" >}} finishes the proof.
 {{< /proof >}}
 
----
+## Recovering a simplicial object from its filtration {#Stable-DK}
 
-# The Proof of the Stable Dold–Kan Correspondence {#Stable-DK}
+### Skeleta and graded pieces {#preliminaries-the-skeletal-filtration}
 
-In this chapter, we provide a complete proof of the stable Dold–Kan correspondence.
-
-Our proof strategy relies on constructing a “bridge” between the two worlds. Specifically, we will:
-1. Construct a chain of functors connecting the category of simplicial objects, $\operatorname{Fun}(\Delta^{\operatorname{op}}, \mathcal{C})$, with the category of filtered objects, $\operatorname{Fun}(\mathbb{Z}_{\geq 0}, \mathcal{C})$.
-2. Show that every functor in this chain is an equivalence of categories.
-
-## Preliminaries: The Skeletal Filtration
-
-Before diving into the formal construction of the bridge categories, let us ground our intuition in the geometry of simplicial objects. This will explain *why* the proof takes the form it does.
-
-Recall that for any simplicial object $X_{\bullet} \in \operatorname{Fun}(\Delta^{\operatorname{op}}, \mathcal{C})$, we can define its *$n$-skeleton* $\operatorname{sk}_n X$. Categorically, this is the Left Kan Extension of the restriction of $X$ to the truncated category $\Delta_{\le n}^{\operatorname{op}}$ along the inclusion:
+First let us relate $F_n X$ to the usual skeleton. Left Kan extension along $\Delta_{\le n}^{\mathrm{op}}\hookrightarrow\Delta^{\mathrm{op}}$ gives $\operatorname{sk}_n X$. By its universal property, a map from $\operatorname{sk}_n X$ to a constant diagram amounts to a cocone on the first $n+1$ degrees of $X$. Hence
 \[
-\operatorname{sk}_n X \coloneqq \operatorname{Lan}_{\Delta_{\le n}^{\operatorname{op}} \hookrightarrow \Delta^{\operatorname{op}}} (X|_{\Delta_{\le n}^{\operatorname{op}}}).
-\]
-The sequence of skeletons provides a natural filtration of $X$:
-\[
-\operatorname{sk}_0 X \to \operatorname{sk}_1 X \to \operatorname{sk}_2 X \to \cdots \to \operatorname{colim}_n \operatorname{sk}_n X \simeq X.
+    |\operatorname{sk}_n X|\simeq F_n X.
 \]
 
-### The Geometric Intuition
+<span id="the-geometric-intuition"></span>For a simplicial set, the following pushout attaches one copy of the $n$-simplex for each non-degenerate $n$-simplex.
 
-Why is this relevant to Dold–Kan? In the classical case (e.g., simplicial sets), $\operatorname{sk}_n X$ is obtained from $\operatorname{sk}_{n-1} X$ by attaching non-degenerate $n$-simplices via a pushout square:
-{{< tikzcd >}}
+{{< tikzcd width="306" alt="Attaching non-degenerate simplices along their boundaries produces the next skeleton" >}}
     \coprod \partial \Delta^n \ar[r] \ar[dr,phantom,pos = 0.8,"\ulcorner"] \ar[d] & \operatorname{sk}_{n-1} X \ar[d] \\
     \coprod \Delta^n \ar[r] & \operatorname{sk}_n X.
 
 {{< /tikzcd >}}
 
-## Step 1: Building the Bridge Categories
+In a stable category let $L_n X$ be the latching object, the colimit of the $X_r$ indexed by proper surjections $[n]\twoheadrightarrow[r]$, with maps given by degeneracies. Removing this contribution gives
+\[
+    \mathrm{gr}_n F X\simeq\cofib(L_n X\to X_n)[n].
+\]
+This explains the shift in {{< thmref "main-3" >}}. The $n$th layer suspends the normalised term $n$ times. After shifting back, the differentials agree with those of classical normalisation {{< cite HA "Rem. 1.2.4.3" >}}.
 
-To make the skeletal intuition precise, we introduce two index categories: $\mathcal{J}$ and $\mathcal{J}_+$.
+{{< proof title="The suspension in the graded piece" >}}
+Take the pointwise cofibre of $\operatorname{sk}_{n-1}X\to X$ through degree $n$, with $\operatorname{sk}_{-1}X=0$. It vanishes below $n$ and is $B=\cofib(L_n X\to X_n)$ in degree $n$. Its colimit is $\mathrm{gr}_n F X$. By {{< thmref "lem-coinitial" >}} we can compute it on the non-empty faces. Put zero at the empty face. Only the initial vertex $B$ of this cube can be non-zero. Taking cofibres one direction at a time gives $B[n+1]$. On the other hand the total cofibre is $\cofib(\mathrm{gr}_n F X\to 0)$, namely $(\mathrm{gr}_n F X)[1]$. Cancel one suspension.
+{{< /proof >}}
 
-### The Category $\mathcal{J}_+$
+### Reconstruction one column at a time {#step-1-building-the-bridge-categories}
 
-We define $\mathcal{J}_+$ as the full subcategory of $\mathbb{Z}_{\geq 0} \times \Delta^{\operatorname{op}}_+$ spanned by pairs $(n,[m])$ satisfying $m \leq n$.
-Here, $\Delta^{\operatorname{op}}_+$ is the augmented simplex category (including $[-1]$).
-- The first coordinate $n \in \mathbb{Z}_{\ge 0}$ represents the *filtration stage* (related to the $n$-skeleton).
-- The second coordinate $[m] \in \Delta^{\operatorname{op}}_+$ represents the *simplicial degree*.
+Given $F_0\to F_1\to\cdots$, put $X_0=F_0$. Suppose we have constructed $X_0,\ldots,X_{n-1}$ with their augmentation to $F_{n-1}$. Compose that augmentation with $F_{n-1}\to F_n$. We now have an augmented diagram with target $F_n$, missing just $X_n$. By {{< thmref "lem-Kan-extension" >}}, filling in $X_n$ by right Kan extension forces $F_n$ to be the colimit of the resulting column.
 
-Intuitively, an object $(n,[m])$ corresponds to the term $(X_m)$ sitting inside the $n$-skeleton. The condition $m \leq n$ reflects that the $n$-skeleton is determined by simplices of dimension up to $n$.
+<span id="the-category"></span>To keep track of the faces, degeneracies and all their coherences, put the columns into one diagram. Let $\mathcal J_+$ be the full subcategory of $\mathbb N\times\Delta_+^{\mathrm{op}}$ spanned by $(n,[m])$ with $-1\leq m\leq n$.
 
-The picture to have in mind is a large commutative diagram:
-{{< tikzcd >}}
+{{< tikzcd width="442" alt="Columns zero, one and two run from right to left. The top row consists of augmentation targets" >}}
     \cdots & {(2,[-1])} & {(1,[-1])} & {(0,[-1])} \\
     \cdots & {(2,[0])} & {(1,[0])} & {(0,[0])} \\
     \cdots & {(2,[1])} & {(1,[1])} \\
@@ -410,324 +309,219 @@ The picture to have in mind is a large commutative diagram:
 
 {{< /tikzcd >}}
 
-### The Category $\mathcal{J}$ and the Functor Chain
+Read the diagram from right to left. The top row is the given filtration $F_0\to F_1\to F_2\to\cdots$. Every other row repeats the same $X_m$ once it appears. We therefore require the horizontal maps to be equivalences **only outside the augmentation row**.
 
-In parallel, we define $\mathcal{J}$ as the full subcategory of $\mathcal{J}_+$ spanned by pairs $(n,[m])$ where $0 \leq m \leq n$ (excluding the bottom row $m=-1$). This encodes the skeleton data *without* the geometric realization.
-
-We define $\operatorname{Fun}^0(\mathcal{J},\mathcal{C})$ to be the full subcategory of $\operatorname{Fun}(\mathcal{J},\mathcal{C})$ spanned by functors $F$ satisfying the following *stability condition*:
-- For every $s \leq m \leq n$, the image of the natural map $(m,[s]) \to (n,[s])$ is an equivalence in $\mathcal{C}$.
-
-Similarly, we define $\operatorname{Fun}^0(\mathcal{J}_+,\mathcal{C})$ for functors $F_+ \colon \mathcal{J}_+ \to \mathcal{C}$ satisfying the same stability condition. Additionally, we require that $F_+$ is a *Left Kan Extension* of its restriction to $\mathcal{J}$. This condition formally encodes that the bottom row objects $(n, [-1])$ are geometric realizations (colimits) of the columns above them.
-
-This setup yields a diagram of categories:
+<span id="the-category--and-the-functor-chain"></span>Delete the augmentation row to obtain $\mathcal J$. Write $\mathcal E$ for the category of $\mathcal J$-diagrams satisfying the horizontal condition, and $\mathcal E_+$ for the category of $\mathcal J_+$-diagrams satisfying that condition in which each column is a colimit cone. We have
 \[
-\operatorname{Fun}(\Delta^{\operatorname{op}},\mathcal{C}) \xrightarrow{G} \operatorname{Fun}^0(\mathcal{J},\mathcal{C}) \xleftarrow{G'} \operatorname{Fun}^0(\mathcal{J}_+,\mathcal{C}) \xrightarrow{G''} \operatorname{Fun}(\mathbb{Z}_{\geq 0},\mathcal{C}).
+    \Fun(\Delta^{\mathrm{op}},\mathcal C)
+    \xrightarrow{G}\mathcal E
+    \xleftarrow{G'}\mathcal E_+
+    \xrightarrow{G''}\Fun(\mathbb N,\mathcal C).
 \]
-Here:
-- $G$ is induced by the projection $p \colon \mathcal{J} \to \Delta^{\operatorname{op}}$.
-- $G'$ is the restriction functor.
-- $G''$ is the restriction to the bottom row $\mathbb{Z}_{\geq 0} \hookrightarrow \mathcal{J}_+$ via $n \mapsto (n,[-1])$.
+The functor $G$ repeats each $X_m$ across columns, $G'$ forgets the augmentation row, and $G''$ keeps just that row.
 
-Our goal is to show that $G$, $G'$, and $G''$ are equivalences.
+### The three equivalences {#step-2-proving-the-equivalences}
 
-## Step 2: Proving the Equivalences
+<span id="the-functor--is-an-equivalence"></span>**Repeating the terms.** Keep just columns $0$ through $k$. Project onto the last column by sending $(n,[m])$ to $(k,[m])$. The horizontal arrows give a natural transformation from the identity to this projection followed by inclusion. On diagrams in $\mathcal E$ it is a pointwise equivalence. Restricting to the last column and pulling back along the projection therefore recovers the diagram. Taking the limit over $k$ proves that $G$ is an equivalence.
 
-### The Functor $G$ is an equivalence
+<span id="the-functor--is-an-equivalence-1"></span>**Adding the augmentation row.** At $(n,[-1])$ the left Kan extension along $\mathcal J\hookrightarrow\mathcal J_+$ takes the colimit over the first $n+1$ columns. The inclusion of column $n$ has a left adjoint, the projection just described, so is cofinal. We can compute the colimit on this column alone, where it exists by {{< thmref "lem-coinitial" >}}. Left Kan extension supplies the maps along the augmentation row as well. Hence $G'$ is an equivalence.
 
-We first show that $G$ is an equivalence. The strategy is to express $G$ as a limit of equivalences $G_k$.
+<span id="the-functor--is-an-equivalence-2"></span>**Reconstructing from the augmentation row.** This is the column-by-column construction above. We still have to see why there are no additional choices of coherence.
 
-Define the “truncated” index categories:
-- $\mathcal{J}^{\leq k}$: the full subcategory of $\mathcal{J}$ spanned by pairs $(n,[m])$ where $m \leq n \leq k$.
-- $\mathcal{J}^{k}$: the full subcategory of $\mathcal{J}$ spanned by pairs $(n,[m])$ where $m \leq n = k$.
-
-Note that the projection $p$ restricts to an equivalence $\mathcal{J}^k \simeq \Delta_{\leq k}^{\operatorname{op}}$.
-
-We aim to show an equivalence:
+{{< proof title="The universal property of the reconstruction" >}}
+Keep the entire augmentation row and columns $0$ through $k-1$. When we add column $k$, its target $F_k$ is already given. First insert $(k,[s])$ for $0\leq s\lt k$. Among the arrows into this point from the old diagram there is a terminal object
 \[
-\operatorname{Fun}^0(\mathcal{J}^{\leq k},\mathcal{C}) \xrightarrow{\sim} \operatorname{Fun}(\mathcal{J}^k,\mathcal{C}).
+    (k-1,[s])\longrightarrow(k,[s]).
 \]
-Consider the right Kan extension along the fully faithful inclusion $\iota \colon \mathcal{J}^{k} \hookrightarrow \mathcal{J}^{\leq k}$:
-{{< tikzcd >}}
-    \mathcal{J}^{k} \ar[d,hook,"\iota"'] \ar[dr,"H"]\\
-    \mathcal{J}^{\leq k} \ar[r,"\operatorname{Ran}_{\iota} H"'] & \mathcal{C}.
+Requiring these horizontal arrows to be equivalences is precisely the left Kan extension condition. This composes the old augmentation with $F_{k-1}\to F_k$. No colimit condition has yet been imposed on $F_k$.
 
-{{< /tikzcd >}}
-This induces a fully faithful functor $\iota_* \colon \operatorname{Fun}(\mathcal{J}^{k},\mathcal{C}) \to \operatorname{Fun}(\mathcal{J}^{\leq k},\mathcal{C})$. It remains to identify the essential image of $\iota_*$ with $\operatorname{Fun}^0(\mathcal{J}^{\leq k},\mathcal{C})$.
+Now insert $(k,[k])$. Arrows out of it can reach lower degrees in the same column and augmentation targets in later columns. Each arrow of the latter kind factors through $(k,[-1])$, so for the right Kan extension we need only the current column. By {{< thmref "lem-Kan-extension" >}}, being right Kan extended here is exactly the condition that $F_k$ be the colimit of this column. For $k=0$ the first step is empty and the second gives $X_0\simeq F_0$.
 
-For any $s \leq m \leq n \leq k$, observe that the under-categories satisfy $\mathcal{J}^k_{(m,[s])/} \simeq \mathcal{J}^k_{(n,[s])/}$. Consequently, the limit diagrams defining the right Kan extension at $(m,[s])$ and $(n,[s])$ are isomorphic.
-Since $\mathcal{C}$ is stable (and thus admits finite limits), the pointwise formula for the Right Kan Extension implies that the map
-\[
-\operatorname{Ran}_{\iota}H ((m,[s])) \to \operatorname{Ran}_{\iota}H ((n,[s]))
-\]
-is an equivalence. Thus, the image of $\iota_*$ lies in $\operatorname{Fun}^0(\mathcal{J}^{\leq k},\mathcal{C})$.
-Conversely, for any $F \in \operatorname{Fun}^0(\mathcal{J}^{\leq k},\mathcal{C})$, one can check that $F \simeq \operatorname{Ran}_{\iota}(F|_{\mathcal{J}^k})$.
+Both extensions are along fully faithful inclusions, so restriction gives their inverse on the categories of Kan extensions. This accounts for maps between diagrams too {{< cite HTT "Prop. 4.3.2.15" >}}. Passing to the limit over the columns proves that $G''$ is an equivalence.
+{{< /proof >}}
 
-Thus, we obtain a sequence of equivalences:
-\[
-G_k \colon \operatorname{Fun}(\Delta_{\leq k}^{\operatorname{op}},\mathcal{C}) \xrightarrow{\sim} \operatorname{Fun}(\mathcal{J}^{k},\mathcal{C}) \xrightarrow{\sim} \operatorname{Fun}^0(\mathcal{J}^{\leq k},\mathcal{C}).
-\]
-Taking the limit as $k \to \infty$, we have $G \simeq \lim_{k} G_k$. Since a limit of equivalences is an equivalence, $G$ is an equivalence.
+<span id="alternative-perspective-on"></span>We can also read the first equivalence as a localisation. Inverting the horizontal arrows of $\mathcal J$ takes the colimit of the truncations $\Delta_{\le k}^{\mathrm{op}}$ along the inclusions, giving $\Delta^{\mathrm{op}}$. Following $G$, $(G')^{-1}$ and $G''$ now gives exactly $F_n X$ in degree $n$. This proves {{< thmref "thm-stable-DK" >}}.
 
-### The Functor $G'$ is an equivalence
+## Descent and comonadicity {#chap:application}
 
-The inclusion $\mathcal{J} \hookrightarrow \mathcal{J}_+$ is fully faithful.
-For any $(n, [-1]) \in \mathcal{J}_+$, the slice category $\mathcal{J}_{/(n,[-1])}$ is finite. Since $\mathcal{C}$ admits finite colimits, the Left Kan Extension exists.
-By definition, $\operatorname{Fun}^0(\mathcal{J}_+,\mathcal{C})$ consists precisely of those functors which are Left Kan extensions of their restriction to $\mathcal{J}$. Since fully faithful embeddings induce fully faithful restriction functors onto the subcategory of Kan extensions, $G'$ is an equivalence.
+From now on let $\mathcal C$ be a presentable stable symmetric monoidal category with unit $\mathbf 1$, and suppose the tensor product preserves colimits separately in each variable. Fix a commutative algebra $A\in\mathrm{CAlg}(\mathcal C)$. Extension of scalars is left adjoint to the forgetful functor.
 
-### The Functor $G''$ is an equivalence
-
-Finally, we show that $G''$ is an equivalence. This is the subtlest part, which relies on our Technical Lemma.
-
-Let $\mathcal{J}_+^{\leq k}$ be the full subcategory of $\mathcal{J}_+$ spanned by $(n,[m])$ where either $m \leq n \leq k$ or $m = -1$.
-Let $\mathcal{D}(k) \coloneqq \operatorname{Fun}^0(\mathcal{J}_+^{\leq k}, \mathcal{C})$ be the category of functors satisfying the standard stability condition and the Left Kan Extension condition at $(n,[-1])$ for $n \le k$.
-
-We have a limit decomposition:
-\[
-\operatorname{Fun}^0(\mathcal{J}_+,\mathcal{C}) \simeq \lim \left( \cdots \to \mathcal{D}(k) \to \mathcal{D}(k-1) \to \cdots \to \mathcal{D}(-1) \right),
-\]
-where $\mathcal{D}(-1) \simeq \operatorname{Fun}(\mathbb{Z}_{\geq 0}, \mathcal{C})$.
-It suffices to show that the restriction map $\mathcal{D}(k) \to \mathcal{D}(k-1)$ is an equivalence for all $k \geq 0$.
-
-We decompose this restriction into two steps:
-\[
-\mathcal{D}(k) \xrightarrow{\theta} \mathcal{D}'(k) \xrightarrow{\theta'} \mathcal{D}(k-1).
-\]
-Here, $\mathcal{D}'(k)$ is defined on the domain $\mathcal{J}_{0}^{\leq k} \coloneqq \mathcal{J}_+^{\leq k} \setminus \{(k,[k])\}$.
-1. *The map $\theta'$:* A functor in $\mathcal{D}'(k)$ is determined by its restriction to $\mathcal{J}_+^{\leq k-1}$ plus the Left Kan extension condition at $(k,[-1])$. Since the Kan extension is unique, $\theta'$ is an equivalence.
-2. *The map $\theta$:* This restricts a functor from $\mathcal{J}_+^{\leq k}$ to $\mathcal{J}_0^{\leq k}$. To show this is an equivalence, we need to show that the value at the missing point $(k,[k])$ is uniquely determined.
-
-By definition of $\mathcal{D}(k)$, any $F \in \mathcal{D}(k)$ is a *Left Kan Extension* of $F|_{\mathcal{J}^{\leq k}}$.
-Observe that $\mathcal{J}^k \simeq \Delta_{\leq k}^{\operatorname{op}}$ is coinitial in the diagram computing this Kan extension at $(k,[-1])$.
-
-*Crucially, we invoke our Technical Lemma (“Kan extension equivalence”):* Since $\mathcal{C}$ is stable, being a Left Kan Extension from $\Delta_{\leq k}^{\operatorname{op}}$ is equivalent to being a *Right Kan Extension* from $\Delta_{+,\leq k-1}^{\operatorname{op}} \simeq \mathcal{J}_+^{k-1}$.
-
-Note that $\mathcal{J}_+^{k-1} \subseteq \mathcal{J}_0^{\leq k}$. This means the value at $(k,[k])$ is determined by a Right Kan extension from data we already possess in $\mathcal{D}'(k)$. Thus, $\theta$ is an equivalence.
-
-Since both steps are equivalences, $G''$ is an equivalence.
-
-### Alternative Perspective on $G$
-
-There is a more high-level way to see that $G$ is an equivalence using the language of localizations.
-
-We can regard $\operatorname{Fun}^0(\mathcal{J},\mathcal{C})$ as the functor category $\operatorname{Fun}(\mathcal{J}[W^{-1}],\mathcal{C})$, where $W$ is the set of morphisms $\{(m,[s]) \to (n,[s]) \mid s\leq m \leq n\}$ that we require to be inverted.
-
-Consider the forgetful functor $p' \colon \mathcal{J} \to \mathbb{Z}_{\geq 0}$ given by $(m,[n]) \mapsto m$.
-Observe that $p'$ is a cocartesian fibration, and $W$ is precisely the collection of $p'$-cocartesian morphisms.
-By the fundamental theorem of $\infty$-categorical colimits (or the description of localizations of cocartesian fibrations), we have an equivalence:
-\[
-\mathcal{J}[W^{-1}] \simeq \operatorname{colim}_{n \in \mathbb{Z}_{\ge 0}} (\mathcal{J}_n),
-\]
-where $\mathcal{J}_n$ is the fiber over $n$. Since each fiber $\mathcal{J}_n \simeq \Delta_{\leq n}^{\operatorname{op}}$, the colimit is precisely $\Delta^{\operatorname{op}}$.
-Thus, $\operatorname{Fun}^0(\mathcal{J},\mathcal{C}) \simeq \operatorname{Fun}(\Delta^{\operatorname{op}}, \mathcal{C})$.
-
----
-
-# Application: Descent and Comonadicity {#chap:application}
-
-In the final part of this talk, we apply the stable Dold–Kan correspondence to prove a fundamental result in stable homotopy theory: the *descendable Barr–Beck theorem*. This result provides a powerful criterion for recovering a category $\mathcal{C}$ from the category of modules over a “nice” algebra $A$.
-
-Unless otherwise specified, let $\mathcal{C}$ be a stable symmetric monoidal category where the tensor product preserves colimits.
-
-## The Descent Problem
-
-Let $A \in \mathsf{CAlg}(\mathcal{C})$ be a commutative algebra. We have a standard adjunction:
-{{< tikzcd >}}
+{{< tikzcd width="220" alt="The left adjoint tensors with A and the right adjoint forgets the module structure" >}}
     {\mathcal{C}} \ar[r,shift left=3,"-\otimes A"]\ar[r,phantom,"\bot"] & \mathsf{Mod}_A(\mathcal{C}) \ar[l,shift left=3,"\operatorname{Forget}"]
 
 {{< /tikzcd >}}
-The central question of descent theory is: *When is the comparison functor from $\mathcal{C}$ to the category of coalgebras over the associated comonad an equivalence?*
-In geometric terms, this asks if the map $A \to A \otimes A$ satisfies effective descent.
 
-According to the *Lurie–Barr–Beck theorem*, this equivalence holds if and only if two conditions are met:
-1. *Conservativity:* The functor $-\otimes A$ is conservative (i.e., it reflects equivalences).
-2. *Convergence:* For any cosimplicial object split by $-\otimes A$, the totalization converges to the original object.
+### Two reconstruction problems {#the-descent-problem}
 
-## Descendable Algebras
+Write $L$ for the left adjoint and $U$ for the right adjoint. Given $M\in\mathcal C$, we know $M\otimes A$ and the compatibility data over the tensor powers of $A$. They form an augmented cosimplicial object
+\[
+    M\longrightarrow C^\bullet_A(M),
+    \qquad C^q_A(M)=M\otimes A^{\otimes(q+1)}.
+\]
+Cofaces insert the unit and codegeneracies multiply adjacent copies of $A$. This is the cobar construction with coefficients in $M$. Can we recover $M$ by totalising it?
 
-We focus on a broad class of algebras where “convergence” is guaranteed by “nilpotence”.
+There is also a question in the other direction. Suppose we are handed an $A$-module with descent data, that is, a coalgebra for $LU$. Does it come from some $M$? To recover both objects and maps we want the comparison functor
+\[
+    \mathcal C\longrightarrow
+      \operatorname{CoAlg}_{LU}(\mathrm{Mod}_A(\mathcal C))
+\]
+to be an equivalence. This is what it means for $L$ to be comonadic. Here is a condition that will let us answer both questions.
 
-{{< definition id="def-descendable" title="Descendable" >}}
-For every object $A \in \mathcal{C}$, we denote by $\langle A \rangle \subseteq \mathcal{C}$ (or $\operatorname{Thick}^{\otimes}(A)$) the smallest full subcategory containing $A$ which is stable under:
-- Finite limits and colimits (cofiber sequences),
-- Retracts,
-- Tensor products with arbitrary objects of $\mathcal{C}$.
-We say that a commutative algebra $A$ is *descendable* if $\mathbb{1}_{\mathcal{C}}$ is in $\langle A \rangle$.
+### Descendable algebras {#descendable-algebras}
+
+{{< definition id="def-descendable" title="Descendability" >}}
+The thick tensor ideal $\langle A\rangle$ is the smallest full subcategory containing $A$ and closed under finite limits, finite colimits, retracts and tensoring with arbitrary objects. We call $A$ descendable if $\mathbf 1\in\langle A\rangle$ {{< cite Mathew "Def. 3.18" >}}.
 {{< /definition >}}
 
-## Key Tool: Stable Dold–Kan
+The definition uses only finite constructions, whereas totalisation is an infinite limit. Let us turn the question around. At stage $n$, what is the fibre of the map from $M$ to $\mathrm{Tot}_n C^\bullet_A(M)$?
 
-The convergence condition involves the *cobar construction* $\operatorname{CB}^{\bullet}(A)$:
-{{< tikzcd >}}
-    \mathbb{1} \ar[r] & A \ar[r,shift left] \ar[r,shift right] & A \otimes A \ar[r,shift left = 2] \ar[r,shift right = 2]\ar[r] & \cdots
+### The cobar construction and the Adams tower {#key-tool-stable-doldkan}
 
-{{< /tikzcd >}}
-Checking whether $\operatorname{Tot}(\operatorname{CB}^{\bullet}(A)) \simeq \mathbb{1}$ is typically difficult. 
-
-However, the *stable Dold–Kan correspondence* allows us to translate this cosimplicial problem into a much simpler filtration problem.
-
-Let $A \in \mathsf{Alg}(\mathcal{C})$ be an associative algebra of $\mathcal{C}$.
-{{< construction title="Adams Tower" >}}
-Let $M \in \mathcal{C}$ be an object. We can form a tower in $\mathcal{C}$
+At stage zero we have just $M\to M\otimes A$. Write $\rho\colon I\to\mathbf 1$ for the fibre of the unit map $\mathbf 1\to A$. Exactness of the tensor product in each variable gives the fibre $M\otimes I$ at this stage. What about stage one? In the dual of the opening square the top left corner would be $\mathrm{Tot}_1 C^\bullet_A(M)$. Put $M$ there instead and see what the difference is. In the square write $C^0=M\otimes A$ and $C^1=M\otimes A^{\otimes2}$.
 \[
-\cdots \to T_2(A,M) \to T_1(A,M) \to T_0(A,M) \simeq M
+    \begin{CD}
+    M @>>> C^0\\
+    @VVV @VV{d^1}V\\
+    C^0 @>{d^0}>> C^1 .
+    \end{CD}
 \]
-as follows:
-1. $T_1(A,M)$ is the fiber of the morphism $M \to M \otimes A$ induced by $\mathbb{1}_{\mathcal{C}} \to A$, so that $T_1(A,M)$ admits a natural morphism to $M$.
-2. More generally, $T_i(A,M) \coloneqq T_1(A,T_{i - 1}(A,M))$, which admits a natural morphism to $T_{i-1}(A,M)$.
-Inductively, this defines the functors $T_i$ and the desired tower.
-We will call this the *$A$-Adams tower* of $M$.
-Observe that the $A$-Adams tower of $M$ is simply the tensor product of $M$ with the $A$-Adams tower of $\mathbb{1}_{\mathcal{C}}$.
+The coface $d^0$ inserts the unit before the existing copy of $A$, and $d^1$ inserts it after. By {{< thmref "lem-coinitial" >}}, the pullback of the three vertices other than the top left is $\mathrm{Tot}_1 C^\bullet_A(M)$. We are therefore looking for the total fibre of the square. Taking horizontal fibres gives $M\otimes I\to M\otimes I\otimes A$. Taking the fibre once more gives $M\otimes I^{\otimes2}$.
+
+{{< construction id="main-11" title="The Adams tower" >}}
+Start with $T_0(M)=M$ and iterate the same operation
+\[
+    T_{s+1}(M)=\operatorname{fib}
+        \bigl(T_s(M)\to T_s(M)\otimes A\bigr).
+\]
+The resulting inverse tower is the $A$-Adams tower of $M$ {{< cite MNN "Constr. 2.2" >}}.
 {{< /construction >}}
 
-{{< remark id="rmk-adams" title="Alternate description" >}}
-We can write the construction of the Adams tower in another way.
-Let $I = \operatorname{fib}(\mathbb{1}_{\mathcal{C}} \to A)$, so that $I$ is a nonunital associative algebra in $\mathcal{C}$ equipped with a morphism $I \to \mathbb{1}_{\mathcal{C}}$.
-In fact, we can get a tower
+{{< remark id="rmk-adams" title="The transition maps" >}}
+By exactness, $T_s(M)\simeq M\otimes I^{\otimes s}$. To pass from stage $s+1$ to stage $s$, apply $\rho$ to the last copy of $I$. The composite all the way down to $M$ is therefore
 \[
-    \cdots \to I^{\otimes n} \to I^{\otimes (n-1)} \to \cdots \to I^{\otimes 2} \to I \to \mathbb{1}_{\mathcal{C}},
+    \rho_M^{(s)}=\mathrm{id}_M\otimes\rho^{\otimes s}
+       \colon M\otimes I^{\otimes s}\to M.
 \]
-and this is precisely the $A$-Adams tower $\{T_i(A,\mathbb{1}_{\mathcal{C}})\}_{i \geq 0}$.
-The $A$-Adams tower for $M$ is obtained by tensoring this with $M$.
 {{< /remark >}}
 
-{{< theorem id="thm-translate" title="DK translation: cobar ↔ Adams" >}}
-Let $I = \operatorname{fib}(\mathbb{1} \to A)$ be the fiber of the unit map. The *cobar construction* corresponds to the *Adams tower* via the stable Dold–Kan correspondence. Specifically, we have a natural equivalence:
+{{< theorem id="thm-translate" title="The fibre of partial totalisation" >}}
+For each $n\geq0$ there is a fibre sequence compatible with the transition maps of the towers
 \[
-\operatorname{Tot}_n(\operatorname{CB}^{\bullet}(A)) \simeq \operatorname{cofib}\left(I^{\otimes(n+1)} \to \mathbb{1}\right),
+    T_{n+1}(M)\xrightarrow{\rho_M^{(n+1)}} M
+       \longrightarrow\mathrm{Tot}_n C^\bullet_A(M).
 \]
-where $\operatorname{Tot}_n(\operatorname{CB}^{\bullet}(A)) \coloneqq \operatorname{Tot}(\operatorname{CB}^{\bullet}(A)\mid_{\Delta_{\leq n}})$.
-{{< /theorem >}}
-
-This translation implies a crucial fact: *The totalization converges ($\operatorname{Tot} \simeq \mathbb{1}$) if and only if the Adams tower vanishes (i.e., is contractible).*
-
-## From Descendability to Nilpotence
-
-We now establish the link between our algebraic definition (descendability) and the geometric convergence (Adams tower).
-
-{{< theorem title="Nilpotence theorem" >}}
-A commutative algebra $A$ is descendable if and only if the Adams tower is *nilpotent*.
-That is, the tower $\{I^{\otimes s}\}_{s \ge 0}$ is pro-zero: there exists an integer $N$ such that the transition map $I^{\otimes (s+N)} \to I^{\otimes s}$ is null-homotopic for any $s$.
-{{< /theorem >}}
-
-{{< proof title="Sketch" >}}
-Let's check the two implications separately.
-
-*($\Rightarrow$) Descendability implies Nilpotence:*  
-Let $\mathcal{C}_{\text{nil}}$ be the class of objects $M$ for which the $A$-based Adams tower vanishes (i.e., acts like zero).
-1. First, observe that $A \otimes I \simeq 0$. As we discussed, the unit map $A \to A \otimes A$ is a split monomorphism (via the multiplication map), so its fiber $A \otimes I$ is contractible. Consequently, $A \in \mathcal{C}_{\text{nil}}$.
-2. One can verify that $\mathcal{C}_{\text{nil}}$ forms a thick tensor-ideal. Since $A$ is descendable, we know that the unit lies in the thick ideal generated by $A$, i.e., $\mathbb{1} \in \langle A \rangle \subseteq \mathcal{C}_{\text{nil}}$.
-3. Therefore, the Adams tower for $\mathbb{1}$ itself must be pro-zero.
-
-*($\Leftarrow$) Nilpotence implies Descendability:*  
-Suppose the tower is nilpotent. This means there exists some large $N$ such that the map $I^{\otimes N} \to \mathbb{1}$ is null-homotopic.
-Let's look at the cofiber sequence associated with this map:
-\[
-I^{\otimes N} \xrightarrow{0} \mathbb{1} \longrightarrow \operatorname{cofib}(I^{\otimes N} \to \mathbb{1}).
-\]
-Since the first map is null, the sequence splits (a standard property in triangulated categories), giving us an equivalence:
-\[
-\operatorname{cofib}(I^{\otimes N} \to \mathbb{1}) \simeq \mathbb{1} \oplus \left(I^{\otimes N}[1]\right).
-\]
-In particular, $\mathbb{1}$ is a *retract* of $\operatorname{cofib}(I^{\otimes N} \to \mathbb{1})$.
-
-By Theorem “DK translation: cobar ↔ Adams”, this cofiber is precisely the partial totalization $\operatorname{Tot}_{N-1}(\operatorname{CB}^{\bullet}(A))$.
-This object is built from finite limits of $A, A^{\otimes 2}, \dots, A^{\otimes N}$, all of which live in $\langle A \rangle$.
-
-Since $\langle A \rangle$ is closed under retracts, we conclude that $\mathbb{1} \in \langle A \rangle$. Thus, $A$ is descendable.
-{{< /proof >}}
-
-### Geometric interpretation: Nilpotent thickening
-
-This result offers a profound geometric intuition for descent in stable homotopy theory.
-Classically, for a map to satisfy effective descent (like a faithfully flat map in algebraic geometry), we usually require the cobar construction to be acyclic.
-However, in the stable setting, descendability is a relaxation of this condition.
-- It asserts that the error term (the ideal $I$) is not necessarily zero, but it is *nilpotent* (the tower $\{I^{\otimes s}\}$ is pro-zero).
-- Geometrically, this means the map $\operatorname{Spec}(A) \to \operatorname{Spec}(\mathbb{1})$ behaves like a *nilpotent thickening*.
-
-In classical algebraic geometry, a scheme and its reduction share the same underlying topological space; nilpotent elements only add “infinitesimal” structure without changing the topology.
-Similarly, a stable category $\mathcal{C}$ is essentially unchanged if we thicken the unit by a nilpotent ideal.
-The stable Dold–Kan correspondence is the essential dictionary that allows us to see this “nilpotence” hidden inside the simplicial structure of descent.
-
-## The Main Result: Descendable Barr–Beck
-
-Finally, combining these insights, we prove the main theorem.
-{{< theorem id="thm-descendable" title="Descendable Barr–Beck theorem" >}}
-Let $A \in \mathsf{CAlg}(\mathcal{C})$ be a descendable commutative algebra.
-Then the adjunction $-\otimes A : \mathcal{C} \rightleftarrows \mathsf{Mod}_A(\mathcal{C})$ exhibits $\mathcal{C}$ as *comonadic* over $\mathsf{Mod}_{A}(\mathcal{C})$.
-In particular, for any $M \in \mathcal{C}$, we have a canonical equivalence:
-\[
-M \xrightarrow{\sim} \operatorname{Tot}\left( M \otimes \operatorname{CB}^{\bullet}(A) \right).
-\]
+The tower on the right is the stable Dold–Kan image of the cobar construction. Its $n$th term is the cofibre of $\rho_M^{(n+1)}$. On the left we have the Adams tower with $T_0(M)$ removed {{< cite MNN "Prop. 2.14" >}}.
 {{< /theorem >}}
 
 {{< proof >}}
-We verify the conditions of Lurie–Barr–Beck Theorem ({{< cite HA "Theorem 4.7.3.5" >}}):
-1. *Conservativity:* Suppose $M \otimes A \simeq 0$.
-Let $\mathcal{Z} = \{X \in \mathcal{C} \mid M \otimes X \simeq 0\}$.
-One can verify that $\mathcal{Z}$ is stable under finite limits/colimits, retracts, and tensor products.
-Since $A \in \mathcal{Z}$ (by assumption) and $A$ is descendable, we have $\mathbb{1} \in \langle A \rangle \subseteq \mathcal{Z}$.
-Thus $M \simeq M \otimes \mathbb{1} \simeq 0$.
+For each $S\subseteq[n]$, put $A$ in the positions indexed by $S$ and $\mathbf 1$ in the other positions, then tensor with $M$. This gives an $(n+1)$-cube
+\[
+    D(S)=M\otimes A^{\otimes |S|}.
+\]
+At the empty set we have $M$. Removing it leaves exactly the restriction of $C^\bullet_A(M)$ along $u_n$, so the limit is $\mathrm{Tot}_n C^\bullet_A(M)$. Taking the fibre in one direction replaces the corresponding unit map by $I$. Doing so in all $n+1$ directions gives $M\otimes I^{\otimes(n+1)}$, with map $\rho_M^{(n+1)}$ to the initial vertex.
 
-2. *Convergence:* We need to show that for any $M$, the natural map $M \to \operatorname{Tot}(M \otimes \operatorname{CB}^{\bullet}(A))$ is an equivalence.
-By the Dold–Kan translation, the fiber of this map is the limit of the Adams tower: $\lim_s (M \otimes I^{\otimes s})$.
-Since $A$ is descendable, the nilpotence theorem ensures that the tower $\{I^{\otimes s}\}$ is pro-zero.
-Thus, the inverse limit of the tower is zero.
-Consequently, the map to the totalization is an equivalence.
+Restriction to the face omitting the last position takes partial totalisation from stage $n$ to stage $n-1$. The induced map of total fibres applies $\rho$ to the last factor.
 {{< /proof >}}
 
----
+**A convergent example.** Fix a prime $p$ and let $R=\mathbb Z_p$ be the ring of $p$-adic integers. Take $A=\mathbb F_p$ in $\mathsf D(R)$. The fibre sequence $R\xrightarrow{p}R\to A$ identifies $I$ with $R$ and $\rho$ with multiplication by $p$. Thus
+\[
+    \mathrm{Tot}_n C^\bullet_A(R)
+       \simeq \cofib(R\xrightarrow{p^{n+1}}R)
+       \simeq R/p^{n+1}.
+\]
+The transition maps are the quotient surjections, so the inverse limit does recover $R$. But replace $R$ by its fraction field $\mathbb Q_p$ as coefficient object. Multiplication by $p$ is now invertible, so every partial totalisation is zero. A test on the unit alone misses $\mathbb Q_p$.
 
-## References
+### Nilpotence of the Adams tower {#from-descendability-to-nilpotence}
+
+In the example, every finite tensor power of $\rho$ is multiplication by a power of $p$, and none is zero. What changes if a finite composite is already nullhomotopic?
+
+{{< theorem id="main-13" title="Descendability and nilpotence" >}}
+The algebra $A$ is descendable if and only if, for some $N\geq1$, the map
+\[
+    \rho^{\otimes N}\colon I^{\otimes N}\longrightarrow\mathbf 1
+\]
+is nullhomotopic. Equivalently, all the composites $T_{s+N}(M)\to T_s(M)$ are nullhomotopic, with the same $N$ for every $M$ and $s\geq0$.
+{{< /theorem >}}
+
+First take $M=A$. In the fibre sequence
+\[
+    A\otimes I\xrightarrow{\mathrm{id}\otimes\rho} A
+        \xrightarrow{\mathrm{id}\otimes\eta} A\otimes A,
+\]
+where $\eta$ is the unit, multiplication is a left inverse to the second arrow. Hence the first arrow is nullhomotopic {{< cite MNN "Prop. 2.5" >}}. The fibre itself may be quite large. For $R=\mathbb Z_p$ and $A=\mathbb F_p$ we had $A\otimes_R I\simeq A$, and the arrow from it to $A$ was multiplication by $p$, hence zero.
+
+{{< proof title="Exponents and cofibre sequences" >}}
+Let $\mathcal N$ be the full subcategory of objects $M$ for which some $\rho_M^{(s)}$ is nullhomotopic. It contains $A$ and is closed under shifts, retracts and tensoring with arbitrary objects. Consider a cofibre sequence $X\to Y\to Z$ and suppose $X$ and $Z$ have exponents $a$ and $b$.
+
+By naturality the composite $Y\otimes I^{\otimes b}\to Y\to Z$ is nullhomotopic, so $\rho_Y^{(b)}$ factors through $X$ in the homotopy category. Choose a lift $h\colon Y\otimes I^{\otimes b}\to X$. Go back another $a$ steps. Naturality gives
+\[
+    h\circ \rho_{Y\otimes I^{\otimes b}}^{(a)}
+      =\rho_X^{(a)}\circ(h\otimes\mathrm{id}_{I^{\otimes a}})=0.
+\]
+Thus $a+b$ is an exponent for $Y$, making $\mathcal N$ a thick tensor ideal. If $A$ is descendable, take $M=\mathbf 1$ to obtain $N$. Tensoring with $M\otimes I^{\otimes s}$ shows that the same $N$ works at every stage.
+
+Conversely, if $\rho^{\otimes N}$ is nullhomotopic, $\mathbf 1$ is a retract of its cofibre. By {{< thmref "thm-translate" >}} this cofibre is $\mathrm{Tot}_{N-1}C^\bullet_A(\mathbf 1)$. Computing over non-empty faces expresses it as a finite limit of copies of $A,A^{\otimes2},\ldots,A^{\otimes N}$, so it belongs to $\langle A\rangle$. Taking the retract gives $\mathbf 1\in\langle A\rangle$.
+{{< /proof >}}
+
+This answers the first reconstruction question. If $A$ is descendable, pass to the terms in degrees $0,N,2N,\ldots$ of the Adams tower. This leaves the limit unchanged and makes all the transition maps nullhomotopic, so the limit is zero. Indeed, the limit is the fibre of $\mathrm{id}-\mathrm{shift}$ on the product of the terms, and here the shift is nullhomotopic. Taking limits in the fibre sequence of {{< thmref "thm-translate" >}} gives
+\[
+    M\xrightarrow{\sim}\mathrm{Tot}\,C^\bullet_A(M).
+\]
+
+### Nilpotent thickenings {#geometric-interpretation-nilpotent-thickening}
+
+How does this relate to nilpotent ideals in commutative algebra? Let $R$ be an ordinary commutative ring, $J$ an ideal and $A=R/J$. In $\mathsf D(R)$ the map $\rho$ is the inclusion $J\hookrightarrow R$. If $J^N=0$, the map
+\[
+    \underbrace{J\otimes_R^{\mathbf L}\cdots\otimes_R^{\mathbf L}J}_{N}\longrightarrow R
+\]
+is nullhomotopic. Its source is connective and its target is concentrated in degree zero, so the map is determined by its effect on zeroth homology, namely multiplication of $N$ elements of $J$. Thus a nilpotent thickening $\Spec(R/J)\hookrightarrow\Spec R$ gives an example of descendability.
+
+There are many other examples. The diagonal $k\to k\times k$ has a left inverse, so $N=1$ suffices. Geometrically this is a map from two points to one, which cannot be a nilpotent thickening.
+
+### Comonadicity {#the-main-result-descendable-barrbeck}
+
+So far we have started with a known $M$. What remains to be checked if we start with arbitrary descent data?
+
+{{< theorem id="thm-descendable" title="Barr–Beck for descendable algebras" >}}
+If $A$ is descendable, extension of scalars $L\colon\mathcal C\to\mathrm{Mod}_A(\mathcal C)$ is comonadic {{< cite Mathew "Prop. 3.22" >}}.
+{{< /theorem >}}
+
+By the dual of the Barr–Beck theorem {{< cite HA "Thm. 4.7.3.5" >}}, $L$ must detect equivalences and preserve totalisations of all cosimplicial objects that become split after applying $L$. This second condition ranges over every such $X^\bullet$. Computing the cobar construction alone does not verify it.
+
+{{< proof >}}
+Suppose $M\otimes A=0$. The objects $B$ for which $M\otimes B=0$ form a thick tensor ideal containing $A$. Taking $B=\mathbf 1$ gives $M=0$. Apply this to the cofibre of a map to see that $L$ detects equivalences.
+
+Fix $X^\bullet$ such that $LX^\bullet$ is split, meaning that it admits a split augmentation with extra codegeneracies. We want to move $A$ through the totalisation. Insert a further factor $B$ and consider the comparison
+\[
+    A\otimes\mathrm{Tot}(B\otimes X^\bullet)
+       \longrightarrow\mathrm{Tot}(A\otimes B\otimes X^\bullet).
+\]
+If $B=A\otimes Z$, then $B\otimes X^\bullet$ is already split. A split augmented cosimplicial object has its augmentation object as limit, and every functor preserves this limit. Hence the comparison is an equivalence.
+
+Both sides are exact in $B$. The objects for which the comparison is an equivalence are therefore closed under finite limits, finite colimits and retracts. They include every $A\otimes Z$, hence all of $\langle A\rangle$. Taking $B=\mathbf 1$ gives the desired comparison, since the forgetful functor $U$ creates limits and detects equivalences.
+{{< /proof >}}
+
+We never had to assume that $A\otimes-$ preserves arbitrary infinite limits. The extra variable $B$ lets us start where preservation is automatic, at $B=A\otimes Z$, and get back to $B=\mathbf 1$ by finite constructions.
+
+## Acknowledgements {#acknowledgements}
+
+I thank [Marc Hoyois](https://hoyois.app.uni-regensburg.de/index.html) for the opportunity to speak at the Goodwillie Calculus Seminar. I am especially grateful to [Yuchen Wu](https://sites.google.com/view/yuchen-wu/research) for the idea of proving {{< thmref "lem-coinitial" >}} directly with posets. Gemini helped with the English of the original notes.
+
+## References {#references}
 
 <ul class="refs">
-  <li id="ref-HA">
-    <strong>Jacob Lurie</strong>.
-    <em>Higher Algebra</em>.
-    (2017).
-    <a href="https://www.math.ias.edu/~lurie/papers/HA.pdf">Link</a>.
-  </li>
-
-  <li id="ref-HTT">
-    <strong>Jacob Lurie</strong>.
-    <em>Higher Topos Theory (AM-170)</em>.
-    (2009).
-    <a href="https://math.ias.edu/~lurie/papers/HTT.pdf">Link</a>.
-  </li>
-
-  <li id="ref-kerodon">
-    <strong>Jacob Lurie</strong>.
-    <em>Kerodon</em>.
-    (2018).
-    <a href="https://kerodon.net">Link</a>.
-  </li>
-
-  <li id="ref-haine2025fullyfaithfulfunctorspushouts">
-    <strong>Peter J. Haine; Maxime Ramzi; Jan Steinebrunner</strong>.
-    <em>Fully faithful functors and pushouts of ∞-categories</em>.
-    (2025).
-    <a href="https://arxiv.org/abs/2503.03916">Link</a>.
-  </li>
-
-  <li id="ref-heyer20246functorformalismssmoothrepresentations">
-    <strong>Claudius Heyer; Lucas Mann</strong>.
-    <em>6-Functor Formalisms and Smooth Representations</em>.
-    (2024).
-    <a href="https://arxiv.org/abs/2410.13038">Link</a>.
-  </li>
-
-  <li id="ref-Mathew_2017">
-    <strong>Akhil Mathew; Niko Naumann; Justin Noel</strong>.
-    <em>Nilpotence and descent in equivariant stable homotopy theory</em>.
-    (2017).
-    <a href="http://dx.doi.org/10.1016/j.aim.2016.09.027">Link</a>.
-  </li>
-
-  <li id="ref-mathew2016galoisgroupstablehomotopy">
-    <strong>Akhil Mathew</strong>.
-    <em>The Galois group of a stable homotopy theory</em>.
-    (2016).
-    <a href="https://arxiv.org/abs/1404.2156">Link</a>.
-  </li>
+<li id="ref-HA"><strong>Jacob Lurie</strong>. <em>Higher Algebra</em> (2017). <a href="https://www.math.ias.edu/~lurie/papers/HA.pdf#page=66">§1.2.4</a>, <a href="https://www.math.ias.edu/~lurie/papers/HA.pdf#page=685">§4.7.3</a>.</li>
+<li id="ref-HTT"><strong>Jacob Lurie</strong>. <em>Higher Topos Theory</em>. Annals of Mathematics Studies 170, Princeton University Press (2009). <a href="https://www.math.ias.edu/~lurie/papers/HTT.pdf">PDF</a>.</li>
+<li id="ref-MNN"><span id="ref-Mathew_2017"></span><strong>Akhil Mathew, Niko Naumann and Justin Noel</strong>. <em>Nilpotence and descent in equivariant stable homotopy theory</em>. Adv. Math. <strong>305</strong> (2017), 994–1084. <a href="https://arxiv.org/abs/1507.06869">arXiv:1507.06869</a>.</li>
+<li id="ref-Mathew"><span id="ref-mathew2016galoisgroupstablehomotopy"></span><strong>Akhil Mathew</strong>. <em>The Galois group of a stable homotopy theory</em>. Adv. Math. <strong>291</strong> (2016), 403–541. <a href="https://arxiv.org/abs/1404.2156">arXiv:1404.2156</a>.</li>
 </ul>
 
-[^1]: A chain complex $C_*$ in an additive category $\mathcal{A}$ is called *connective* if it is concentrated in non-negative degrees, i.e., $C_n = 0$ for all $n < 0$.
+See also [§9.2.1 of my notes on spectra (in Chinese)](/papers/notes/spectra-basic-ideas.pdf#page=141). Further references from the original talk follow.
+
+<ul class="refs">
+<li id="ref-kerodon"><strong>Jacob Lurie</strong>. <a href="https://kerodon.net"><em>Kerodon</em></a>.</li>
+<li id="ref-haine2025fullyfaithfulfunctorspushouts"><strong>Peter J. Haine, Maxime Ramzi and Jan Steinebrunner</strong>. <em>Fully faithful functors and pushouts of ∞-categories</em> (2025). <a href="https://arxiv.org/abs/2503.03916">arXiv:2503.03916</a>.</li>
+<li id="ref-heyer20246functorformalismssmoothrepresentations"><strong>Claudius Heyer and Lucas Mann</strong>. <em>6-Functor Formalisms and Smooth Representations</em> (2024). <a href="https://arxiv.org/abs/2410.13038">arXiv:2410.13038</a>.</li>
+</ul>
+
+[^1]: We use homological indexing, with $\partial\colon C_n\to C_{n-1}$. Non-negative means $C_n=0$ for $n\lt 0$.
