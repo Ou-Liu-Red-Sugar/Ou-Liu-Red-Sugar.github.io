@@ -1,0 +1,166 @@
+{{- /* HA.md. Both figures also work offline. */ -}}
+{{- $zh := eq .Page.Lang "zh" -}}
+{{- $kind := .Get 0 -}}
+{{- $cuts := eq $kind "cuts" -}}
+{{- $name := printf "ha-%s-%s" .Page.Lang $kind -}}
+{{- $label := cond $zh "选取三个顶点" "Choose three vertices" -}}
+{{- $options := slice "0, 2, 3" "0, 1, 3" "0, 0, 3" -}}
+{{- if not $cuts -}}
+  {{- $label = cond $zh "按输出查看各组输入" "Group the inputs by output" -}}
+  {{- $options = cond $zh (slice "全部" "输出 1" "输出 2") (slice "Both" "Output 1" "Output 2") -}}
+{{- else -}}
+<style>
+.ha-fig {
+  --ha-ink:#142e37; --ha-dim:#465e66; --ha-blue:#1d587e; --ha-red:#9a2846; --ha-line:#c3d0cf;
+  --ha-paper:#fffefa; --ha-green:#135946;
+  width:100%; max-width:42rem; margin:1.6rem auto 1.8rem; padding:1rem clamp(6px,2vw,18px);
+  background:var(--ha-paper);color:var(--ha-ink);border-block:1px solid var(--ha-line);
+  break-inside:avoid; font:normal 15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif;
+  text-align:center;container-type:inline-size
+}
+html[data-theme="dark"] .ha-fig {
+  --ha-ink:#ebf4f0; --ha-dim:#c0cfcf; --ha-blue:#94ccf4; --ha-red:#ffb5c6; --ha-line:#526c6d;
+  --ha-paper:#122227; --ha-green:#a1e0c0;
+}
+@media(prefers-color-scheme:dark) {
+  html:not([data-theme]) .ha-fig {
+    --ha-ink:#ebf4f0; --ha-dim:#c0cfcf; --ha-blue:#94ccf4; --ha-red:#ffb5c6; --ha-line:#526c6d;
+    --ha-paper:#122227; --ha-green:#a1e0c0;
+  }
+}
+.ha-fig,.ha-fig * {box-sizing:border-box}
+.ha-fig .ha-switch {display:none}
+.ha-fig .ha-switch label {display:block;position:relative;cursor:pointer;margin:0}
+.ha-fig .ha-switch input {position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:pointer;opacity:0}
+.ha-fig .ha-switch span {display:grid;place-items:center;padding:5px 13px;min-height:38px;line-height:1.25;
+  border:1px solid var(--ha-line);border-radius:6px;white-space:nowrap;color:var(--ha-ink);font-weight:500}
+.ha-fig .ha-switch input:checked+span {background:var(--ha-green);color:var(--ha-paper);border-color:var(--ha-green)}
+.ha-fig .ha-switch input:focus-visible+span {outline:2px solid var(--ha-blue);outline-offset:3px}
+.ha-fig .ha-switch label:hover span {border-color:var(--ha-green)}
+.ha-fig .ha-states {margin:.55rem auto 0}
+.ha-fig .ha-frame {display:block;width:100%;max-width:380px;height:auto;margin:0 auto}
+.ha-fig .ha-frame text {text-anchor:middle;fill:currentColor;font:normal 21px "Times New Roman","Noto Serif",serif}
+.ha-fig .ha-frame .ha-sm {font-size:18px}
+.ha-fig .ha-frame .ha-it {font-style:italic}
+.ha-fig .ha-stroke {stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.ha-fig .ha-a {color:var(--ha-red)}
+.ha-fig .ha-b {color:var(--ha-blue)}
+.ha-fig .ha-base {color:var(--ha-dim)}
+.ha-fig .ha-faint {opacity:.18}
+.ha-fig .ha-pt {fill:var(--ha-paper);stroke:currentColor;stroke-width:2}
+.ha-fig .ha-pt.ha-on {fill:currentColor}
+.ha-fig .ha-brace {fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.ha-fig .ha-edge {stroke:currentColor;stroke-width:3.2;fill:none}
+.ha-fig .ha-halo {stroke:var(--ha-paper);stroke-width:8;fill:none}
+.ha-fig .ha-frame .ha-product {font-size:26px}
+.ha-fig .ha-frame .ha-sub {font-size:15px;font-style:normal}
+.ha-fig .ha-1,.ha-fig .ha-2 {display:none}
+.post-content figure.ha-fig > figcaption {font:normal 15px/1.6 system-ui,"Noto Sans CJK SC",sans-serif;
+  margin:.4rem auto 0;max-width:36rem;color:var(--ha-dim);text-align:center;text-wrap:pretty}
+.ha-fig figcaption b {font-weight:600;color:var(--ha-ink)}
+@supports selector(figure:has(input:checked)) {
+  .ha-fig .ha-switch {display:flex;align-items:center;justify-content:center;gap:.45rem;flex-wrap:wrap}
+  .ha-fig:has(input[value="1"]:checked) .ha-0,.ha-fig:has(input[value="2"]:checked) .ha-0 {display:none}
+  .ha-fig:has(input[value="1"]:checked) .ha-1,.ha-fig:has(input[value="2"]:checked) .ha-2 {display:inline}
+}
+@container (max-width:380px) {
+  .ha-fig .ha-switch {gap:5px}
+  .ha-fig .ha-switch span {font-size:14px;padding:5px 9px}
+  .post-content figure.ha-fig > figcaption {font-size:14px}
+}
+@media(max-height:520px) and (orientation:landscape) {
+  .ha-fig {padding-block:6px}
+  .ha-fig .ha-frame {max-height:50vh}
+  .ha-fig .ha-states {margin-top:.18rem}
+  .post-content figure.ha-fig > figcaption {margin-top:0;font-size:14px;line-height:1.35}
+}
+@media print {
+  .ha-fig .ha-switch {display:none}
+  .ha-fig .ha-1,.ha-fig .ha-2 {display:none!important}
+  .ha-fig .ha-0 {display:inline!important}
+}
+.post-content .ha-aside {margin:1.05em 0;min-width:0;color:var(--secondary,var(--muted));font-size:.96em}
+.post-content .ha-aside > summary {width:fit-content;max-width:100%;cursor:pointer;
+  font:500 .93em/1.55 system-ui,"Noto Sans CJK SC",sans-serif;color:inherit;text-wrap:pretty}
+.post-content .ha-aside > summary:hover,.post-content .ha-aside[open] > summary {color:var(--primary,var(--ink))}
+.post-content .ha-aside > summary:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+.post-content .ha-aside[open] {margin-bottom:1.7em}
+.post-content .ha-aside a.citation {white-space:normal}
+@media print {
+  .post-content .ha-aside::details-content {display:block;content-visibility:visible;height:auto}
+  .post-content .ha-aside {color:inherit}
+}
+</style>
+{{- end -}}
+<figure class="ha-fig ha-{{ $kind }}" aria-label="{{ $label }}">
+  <div class="ha-switch" role="radiogroup" aria-label="{{ $label }}">
+    {{- range $i,$option := $options }}
+    <label><input type="radio" name="{{ $name }}" value="{{ $i }}"{{ if eq $i 0 }} checked{{ end }}><span>{{ $option }}</span></label>
+    {{- end }}
+  </div>
+  <div class="ha-states">
+  {{- if $cuts }}
+    <svg class="ha-frame" viewBox="0 0 356 158" role="img" aria-label="{{ $label }}">
+      {{- range $i, $x := slice 34 130 226 322 }}
+      <text x="{{ $x }}" y="26" class="ha-sm">{{ $i }}</text>
+      {{- end }}
+      {{- range $i, $cut := slice 226 130 34 }}
+      <g class="ha-{{ $i }}">
+        <g class="ha-a">
+          <path class="ha-edge" d="M34 68H{{ $cut }}"/>
+          {{- if eq $i 2 }}
+          <circle class="ha-pt" cx="34" cy="68" r="10"/>
+          <path class="ha-brace" d="M24 89V96H30L34 102L38 96H44V89"/>
+          <text x="34" y="137" class="ha-product">1</text>
+          {{- else }}
+          <path class="ha-brace" d="M34 89V96H{{ sub (div (add 34 $cut) 2) 6 }}l6 6 6-6H{{ sub $cut 5 }}V89"/>
+          <text x="{{ div (add 34 $cut) 2 }}" y="137" class="ha-it ha-product">{{ if eq $i 0 }}ab{{ else }}a{{ end }}</text>
+          {{- end }}
+        </g>
+        <g class="ha-b">
+          <path class="ha-edge" d="M{{ $cut }} 68H322"/>
+          <path class="ha-brace" d="M{{ add $cut (cond (eq $i 2) 18 5) }} 89V96H{{ sub (div (add 322 $cut) 2) 6 }}l6 6 6-6H322V89"/>
+          <text x="{{ div (add 322 $cut) 2 }}" y="137" class="ha-it ha-product">{{ index (slice "c" "bc" "abc") $i }}</text>
+        </g>
+        {{- range $j, $x := slice 82 178 274 }}
+        <text x="{{ $x }}" y="56" class="ha-it {{ if lt $x $cut }}ha-a{{ else }}ha-b{{ end }}">{{ index (slice "a" "b" "c") $j }}</text>
+        {{- end }}
+        {{- range $x := slice 34 130 226 322 }}
+        <circle class="ha-pt{{ if or (eq $x 34) (eq $x 322) (eq $x $cut) }} ha-on{{ end }}" cx="{{ $x }}" cy="68" r="5.4"/>
+        {{- end }}
+      </g>
+      {{- end }}
+    </svg>
+  {{- else }}
+    <svg class="ha-frame" viewBox="0 0 356 177" role="img" aria-label="{{ $label }}">
+      {{- range $i := slice 0 1 2 }}
+      <g class="ha-{{ $i }}">
+        <g class="ha-a{{ if eq $i 2 }} ha-faint{{ end }}">
+          <text x="52" y="28" class="ha-it">x<tspan class="ha-sub" dy="5">1</tspan></text>
+          <text x="304" y="28" class="ha-it">x<tspan class="ha-sub" dy="5">3</tspan></text>
+          <path class="ha-stroke" d="M52 47Q52 89 93 125M84 123l9 2-3-9 M304 47C304 86 148 79 108 125M110 116l-2 9 9-3"/>
+          <text x="100" y="155" class="ha-it">y<tspan class="ha-sub" dy="5">1</tspan></text>
+        </g>
+        <g class="ha-b{{ if eq $i 1 }} ha-faint{{ end }}">
+          <text x="178" y="28" class="ha-it">x<tspan class="ha-sub" dy="5">2</tspan></text>
+          <path class="ha-halo" d="M178 47C178 80 257 89 257 125"/>
+          <path class="ha-stroke" d="M178 47C178 80 257 89 257 125M251 117l6 8 4-9"/>
+          <text x="257" y="155" class="ha-it">y<tspan class="ha-sub" dy="5">2</tspan></text>
+        </g>
+      </g>
+      {{- end }}
+    </svg>
+  {{- end }}
+  </div>
+  <figcaption aria-live="polite">
+    {{- if $cuts }}
+    <span class="ha-0">{{ if $zh }}在顶点 2 分段。先乘 <i>a</i> 和 <i>b</i>，再乘 <i>c</i>。{{ else }}Cut at vertex 2. Multiply <i>a</i> and <i>b</i> first, then multiply by <i>c</i>.{{ end }}</span>
+    <span class="ha-1">{{ if $zh }}在顶点 1 分段。先乘 <i>b</i> 和 <i>c</i>，再从左边乘 <i>a</i>。{{ else }}Cut at vertex 1. Multiply <i>b</i> and <i>c</i> first, then multiply by <i>a</i> on the left.{{ end }}</span>
+    <span class="ha-2">{{ if $zh }}选两次顶点 0。第一段没有边，空积是单位矩阵。{{ else }}Choose vertex 0 twice. The first block has no edges, so its product is the identity matrix.{{ end }}</span>
+    {{- else }}
+    <span class="ha-0">{{ if $zh }}三个输入，两个输出。分别给每个输出选一个运算。{{ else }}Three inputs and two outputs. Choose an operation for each output.{{ end }}</span>
+    <span class="ha-1">{{ if $zh }}第一个输出需要以第 1、3 项为输入的二元运算。{{ else }}The first output requires a binary operation on inputs 1 and 3.{{ end }}</span>
+    <span class="ha-2">{{ if $zh }}第二个输出只用到第 2 项，需要一个一元运算。{{ else }}The second output requires a unary operation on input 2.{{ end }}</span>
+    {{- end }}
+  </figcaption>
+</figure>

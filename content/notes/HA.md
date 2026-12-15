@@ -1,744 +1,351 @@
 ---
-aliases: ["/notes/basic-concepts-on-higher-algebra/"]
-title: "Basic Concepts on Higher Algebra"
+title: "Basic Concepts in Higher Algebra"
+slug: basic-concepts-on-higher-algebra
 date: 2025-09-22
+lastmod: 2026-12-15
+isCJKLanguage: false
 math: true
-tags:
-  - Algebraic Pattern
-  - Operad
-  - Higher Algebra
-  - Monoidal Category
-categories:
-  - Mathematics
+draft: false
+description: "What do the Segal condition, operads and tensor products each tell us about matrix multiplication and its action on vectors?"
+tags: [Algebraic Pattern, Operad, Higher Algebra, Monoidal Category]
+categories: [Mathematics]
+weight: 20
 ShowToc: true
 TocOpen: false
 comments: true
-weight: 20
-draft: false
-description: This note introduces algebraic patterns and Segal objects, develops operads over algebraic patterns, and studies $\mathcal{O}$-monoidal categories together with $\mathcal{O}$-algebras in the Cartesian setting.
+aliases: ["/notes/basic-concepts-on-higher-algebra/"]
 ---
 
-## Algebraic Pattern
-
-Algebraic pattern is a blueprint for a notion of functors on a fixed category satisfying a Segal condition, suitable for formalizing homotopy-coherent algebra in the Cartesian setting.
-
-Informally, algebraic pattern generalizes the active and inert morphisms in operads and chooses certain objects to control the Segal condition.
-
-{{< definition >}}
-An *algebraic pattern* is a category $\mathcal{O}$ equipped with:
-1. A collection of objects called *elementary objects*.
-2. A factorization system $(\mathcal{O}^{\text{inv}}, \mathcal{O}^{\text{act}})$ where every morphism factors uniquely (up to equivalence) as an *inert* morphism followed by an *active* morphism.
-
-We let $\mathcal{O}^{\mathrm{el}}$ denote the full subcategory of $\mathcal{O}$ spanned by the elementary objects and the inert morphisms between them. For any object $X \in \mathcal{O}$, we also write
+Multiply three square matrices of the same size. Now replace the last matrix by a column vector. Each calculation has its own associativity law.
 \[
-\mathcal{O}^{\mathrm{el}}_{X/} := \mathcal{O}^{\mathrm{el}} \times_{\mathcal{O}^{\text{inv}}} \mathcal{O}^{\text{inv}}_{X/}.
+    \begin{aligned}
+        (ab)c&=a(bc),\\
+        (ab)m&=a(bm).
+    \end{aligned}
 \]
-for the category of inter morphisms $X \to E$ with $E \in \mathcal{O}^{\text{el}}$.
+The second line uses two operations. In $ab$ we multiply two matrices, while in $bm$ we apply a matrix to a vector. Why does this law look so much like the first one?
 
-A morphism of algebraic patterns from $\mathcal{O}$ to $\mathcal{P}$ is a functor $f \colon \mathcal{O} \to \mathcal{P}$ that preserves inert and active morphisms and elementary objects.
+## Two associativity laws {#algebraic-pattern}
 
-We will use $\mathsf{AlgPatt}$ to denote the category of algebraic patterns.
-{{< /definition >}}
+Write $a,b,c$ on three consecutive edges. Where we cut the string into two blocks determines which matrices we multiply first.
 
-{{< remark >}}
-A *factorization system* on a category $\mathcal{C}$ is a pair of subcategories $(\mathcal{L}, \mathcal{R})$ that contain all objects, such that for any morphism $f \colon X \to X'$, the anima of factorizations $X \xrightarrow{l} Y \xrightarrow{r} X'$ with $l \in \mathcal{L}$ and $r \in \mathcal{R}$ is contractible.
-{{< /remark >}}
+{{< ha-figure "cuts" >}}
 
-{{< proposition >}}
-$\mathsf{AlgPatt}$ admits limits and filtered colimits, and the forgetful functor
+Select $0,2,3$ and then keep only the two endpoints. We get $0,3$, just as we would by starting with $0,1,3$. Can we express associativity by composing these selections?
+
+<span id="main-6"></span>Write $[n]=\{0,\ldots,n\}$. Choosing the three vertices amounts to giving an order-preserving map $\theta\colon[2]\to[3]$. The operation takes three inputs to two outputs, in the opposite direction. In a category $\mathcal C$ with finite products, consider a simplicial object
 \[
-\mathsf{AlgPatt} \to \mathsf{Cat}
+    X\colon\Delta^{\mathrm{op}}\longrightarrow\mathcal C,
+    \qquad X_n=X([n]).
 \]
-preserves these.
-{{< /proposition >}}
-
-{{< proof >}}
-{{< cite CH21 "Corollary 5.5" >}}
-{{< /proof >}}
-
-{{< definition title="Trivial Pattern" >}}
-*Trivial Pattern* $\mathsf{Triv}$ is the final object of $\mathsf{AlgPatt}$.
-The underlying category of trivial pattern is the final category $*$.
-{{< /definition >}}
-
-{{< definition title="Empty Pattern" >}}
-*Empty Pattern* $\varnothing$ is the initial object of $\mathsf{AlgPatt}$.
-The underlying category of empty pattern is the initial category $\varnothing$.
-{{< /definition >}}
-
-{{< definition id="Commutative Pattern" title="Commutative Pattern" >}}
-Consider the category of pointed finite sets $\mathsf{Fin}_*$ with $\langle n \rangle \coloneqq (\{0,1,\cdots,n\},0)$.
-We say a morphism $f \colon \langle n \rangle \to \langle m \rangle$ is:
-- *Inert*, if $f$ restricts to an isomorphism $\langle n \rangle \setminus f^{-1}(0) \to \langle m \rangle \setminus \{0\}$.
-- *Active*, if $f^{-1}(0) = \{0\}$.
-
-We make this an algebraic pattern by taking $\langle 1 \rangle$ to be the single elementary object and denote it by $\mathsf{Comm}$.
-We refer to this pattern as *commutative pattern*.
-{{< /definition >}}
-
-{{< remark id="rmk-generalized-operad-pattern" >}}
-In {{< thmref id="Commutative Pattern" >}}, if we take $\langle 0 \rangle$ and $\langle 1 \rangle$ to be the elementary objects, we can get a new algebraic pattern $\mathsf{Fin}_*^{\natural}$.
-{{< /remark >}}
-
-
-{{< definition title="Associative Pattern" >}}
-Consider the opposite of the simplex category, $\Delta^{\operatorname{op}}$.
-A morphism $f \colon [n] \to [m]$ in $\Delta^{\operatorname{op}}$ is:
-- *Inert*, if its corresponding map $g \colon [m] \to [n]$ in $\Delta$ is an interval inclusion.
-- *Active*, if its corresponding map $g \colon [m] \to [n]$ preserves endpoints.
-
-We choose the object $[1]$ as the unique elementary object.
-This algebraic pattern, denoted $\mathsf{Assoc}$, is called the *associative pattern*.
-{{< /definition >}}
-
-{{< definition title="$\mathbb{A}_n$-Pattern" >}}
-For $1 \le n \le \infty$, let $\mathbb{A}_n$ denote the full subcategory of $\Delta^{\operatorname{op}}$ spanned by the objects $[m]$ for $0 \le m \le n$.
-
-The category $\mathbb{A}_n$ can be endowed with an algebraic pattern structure inherited from $\mathsf{Assoc}$, in which the inert and active morphisms are precisely those that are inert or active in $\mathsf{Assoc}$, and the elementary object is given by $[1]$.
-We will refer to $\mathbb{A}_n$ as the *$\mathbb{A}_n$-pattern*.
-{{< /definition >}}
-
-{{< remark >}}
-One can find that the $\mathbb{A}_{\infty}$-pattern is the associative pattern.
-{{< /remark >}}
-
-{{< definition title="Nonunital $\mathbb{A}_n$-Pattern" >}}
-Let $\Delta_{\operatorname{inj}} \subseteq \Delta$ denote the subcategory whose morphisms are strictly increasing maps.
-For $0 \le n \le \infty$, let $\mathbb{A}_n^{\operatorname{nu}}$ denote the full subcategory of $\Delta_{\operatorname{inj}}^{\operatorname{op}}$ spanned by the objects $[m]$ for $1 \le m \le n$ (so $\mathbb{A}_0^{\operatorname{nu}} \simeq \varnothing$).
-
-The category $\mathbb{A}_n^{\operatorname{nu}}$ can be endowed with an algebraic pattern structure inherited from $\mathsf{Assoc}$, in which the inert and active morphisms are precisely those that are inert or active in $\mathsf{Assoc}$, and the elementary object is given by $[1]$.
-We will refer to $\mathbb{A}_n^{\operatorname{un}}$ as the *nonunital $\mathbb{A}_n$-pattern*.
-{{< /definition >}}
-
-{{< definition title="$\mathsf{E}_k$-Pattern" >}}
-Consider the $k$-copies of the opposite of simplex categories, $\Delta^{k,\operatorname{op}} \coloneqq (\Delta^{\operatorname{op}})^{\times k}$, equipped with the factorization system where the inert and active maps are those that are inert or active in $\mathsf{Assoc}$ in each component.
-We choose the object $([1],\cdots,[1])$ to be the unique elementary object.
-This algebraic pattern, denoted $\mathsf{E}_k$, is called the *$\mathsf{E}_k$-pattern*.
-{{< /definition >}}
-
-Next, we introduce patterns related to modules.
-
-{{< definition title="Commutative Modules Pattern" >}}
-The underlying category of *commutative modules pattern* $\mathsf{CM}$ is the category $\mathsf{Fin}_{*,\langle 1 \rangle/}$.
-Its factorzation system is lifted from $\mathsf{Comm}$ along the canonical left fibration $\mathsf{Fin}_{*,\langle 1 \rangle/} \to \mathsf{Fin}_*$.
-And the elementary objects are given by $\langle 1 \rangle \to \{0\} \subseteq \langle 1 \rangle$ and $\operatorname{id}_{\langle 1 \rangle}$.
-
-By construction, an object $\langle 1 \rangle \to \langle n \rangle$ in $\mathsf{Fin}_{*,\langle 1 \rangle/}$ can be regarded as a pair $(\langle n \rangle,i)$, where $i$ is the image of $1 \in \langle 1 \rangle$.
-The morphism in $\mathsf{CM}$, which is form $f \colon (\langle n \rangle,i) \to (\langle h \rangle,j)$, refers to the pointed map $\langle n \rangle \to \langle h \rangle$ with $f(i) = j$.
-{{< /definition >}}
-
-{{< definition title="Bimodule Pattern" >}}
-The underlying category of *bimodule pattern* $\mathsf{BM}$ is the category $(\Delta_{/[1]})^{\operatorname{op}}$.
-Its factorization system is lifted from $\mathsf{Assoc}$ along the canonical left fibration $(\Delta_{/[1]})^{\operatorname{op}} \to \Delta^{\operatorname{op}}$.
-And the elementary objects are given by $[1] \simeq \{0\} \to [1]$, $[1] \simeq \{1\} \to [1]$ and $\operatorname{id}_{[1]}$.
-
-By construction, an object $[n] \to [1]$ in $\Delta_{/[1]}$ can be viewed as an ordered sequence $(i_0, \dots, i_n)$ where $0 \le i_0 \le \dots \le i_n \le 1$.
-The elementary objects correspond to the sequences $(0,0)$, $(0,1)$, and $(1,1)$.
-{{< /definition >}}
-
-{{< definition title="Left Module Pattern, Simplicial model version" >}}
-The underlying category of *left module pattern* $\mathsf{LM}$ is the category $\Delta^{\operatorname{op}} \times [1]$.
-Consider the functor $T \colon \Delta^{\operatorname{op}} \to \Delta^{\operatorname{op}}$, sending $[n]$ to $[n] \star [0] \simeq [n+1]$.
-Then the functor induces a functor
+<span id="ex-assoc"></span>Here $\Delta$ is the simplex category of finite nonempty linearly ordered sets and monotone maps. Write $A=X_1$, the set of square matrices in our example. To read $X_n$ as a string of $n$ inputs, we require restriction to the $n$ consecutive edges to give an equivalence
 \[
-(T \to \operatorname{id}) \colon \Delta^{\operatorname{op}} \times [1] \to \Delta^{\operatorname{op}}.
+    X_n\xrightarrow{\sim} A^n .
 \]
-The algebraic pattern structure of $\mathsf{LM}$ is lifted from $\mathsf{Assoc}$ along $(T \to \operatorname{id})$.
-More precisely,
-- $\Delta^{\operatorname{op}} \times \{1\}$ is precisely $\mathsf{Assoc}$.
-- For each $[n] \in \Delta$, the induced morphism $([n],0) \to ([n],1)$ is an inert morphism in $\mathsf{LM}$.
-- If $f \colon [h] \to [n]$ is an inert morphism in $\Delta$ such that $f(h) = n$, then the corresponding morphism $([n],0) \to ([h],0)$ is an inert morphism in $\mathsf{LM}$.
-- If $g \colon [h] \to [n]$ is a morphism in $\Delta$ such that $g(0) = 0$, then the corresponding morphism $([n],0) \to ([h],0)$ is an active morphism in $\mathsf{LM}$.
-- The elementary objects of $\mathsf{LM}$ are $([0],0)$ (often denoted by $\mathfrak{m}$) and $([1],1)$ (often denoted by $\mathfrak{a}$).
-{{< /definition >}}
+This is the **Segal condition** for the associative pattern $\mathsf{Assoc}=\Delta^{\mathrm{op}}$. At $n=2$, restricting to the two endpoints gives multiplication $A^2\simeq X_2\to X_1$. At $n=0$ the empty product gives $X_0\simeq *$, and the degeneracy $X_0\to X_1$ supplies the unit.
 
-{{< remark id="rmk-right-modules" >}}
-Saying "left" versus "right" is just a convention;
-the same algebraic pattern also encodes right actions.
-{{< /remark >}}
-## Segal Object
+In sets, the two ways of selecting the endpoints give the same map $[1]\to[3]$, so functoriality gives $(ab)c=a(bc)$. In this way we recover monoids. In spaces (anima) we get a path relating the two composites. The five ways of bracketing four inputs form a pentagon. The simplicial object also records a homotopy between the two paths from $((ab)c)d$ to $a(b(cd))$ around it. Below, categories are generally $\infty$-categories.
 
-The algebra represented by the algebraic pattern is called Segal object.
+### An action on the last entry {#main-12}
 
-{{< definition >}}
-Let $\mathcal{O}$ be an algebraic pattern.
-A functor $X \colon \mathcal{O} \to \mathcal{C}$ is called *Segal $\mathcal{O}$-object* of category $\mathcal{C}$ if for every $O \in \mathcal{O}$ the induced functor
+Now replace $c$ by $m$. A vector can only occur at the far right of the product. Put it at the last vertex, leaving the matrices on the edges.
 \[
-\left(\mathcal{O}_{O/}^{\text{el}}\right)^{\lhd} \to \mathcal{O} \xrightarrow{X} \mathcal{C}
+    0\xrightarrow{a}1\xrightarrow{b}\underset{m}{2}.
 \]
-is a limit diagram.
-If $\mathcal{C}$ has limit for diagrams indexed by $\mathcal{O}_{O/}^{\text{el}}$ for all $O \in \mathcal{O}$ in which case we say that $\mathcal{C}$ is *$\mathcal{O}$-complete*, then this condition is equivalent to the canonical morphisms
+<span id="main-18"></span>Start with $(a,b,m)$. Selecting $0,2$ combines the edges and leaves $m$ alone. What if we select $0,1$? The new endpoint is $1$, so the remaining edge $b$ acts on $m$. In either case we finish by selecting vertex $0$.
 \[
-X(O) \to \underset{E \in \mathcal{O}_{O/}^{\text{el}}}{\operatorname{lim}}\, X(E).
+    \begin{aligned}
+        (ab,m)&\longmapsto(ab)m,\\
+        (a,bm)&\longmapsto a(bm).
+    \end{aligned}
+\]
+The two composites agree, giving our second equation. Write $Y_n$ for strings with a final entry. Forgetting that entry gives a map of simplicial objects $Y_\bullet\to X_\bullet$. Put $M=Y_0$, the set of vectors in our example. Recording the string of matrices and restricting to the last vertex gives the Segal condition for a left module
+\[
+    Y_n\xrightarrow{\sim}X_n\times M
+        \simeq A^n\times M.
+\]
+In particular, $Y_1$ offers a choice of two vertices. The final vertex gives the projection $(a,m)\mapsto m$. The initial vertex gives the action $(a,m)\mapsto am$.
+
+<details class="ha-aside" id="block-formula">
+<summary>The block formula and empty products</summary>
+
+Given $\theta\colon[r]\to[n]$, put $t_j=\theta(j)$. For $1\leq j\leq r$ the edges of block $j$ and their product are
+\[
+    \begin{aligned}
+        I_j&=\{i\mid t_{j-1}\lt i\leq t_j\},\\
+        b_j&=\prod_{i\in I_j}^{\longrightarrow} a_i.
+    \end{aligned}
+\]
+Multiply in increasing order. The output of $X(\theta^{\mathrm{op}})$ is $(b_1,\ldots,b_r)$. For $Y(\theta^{\mathrm{op}})$ append $(a_{t_r+1}\cdots a_n)m$. The first $t_0$ edges go unused. Coincident cuts give an empty block, with product $1$. If there are no edges left at the end, the final entry stays $m$.
+
+Conversely, start with a monoid acting on a set. These formulas define $X_\bullet$ and $Y_\bullet$. Combining smaller blocks gives the same products and action as using the larger blocks at once, which checks composition. Repeating a vertex inserts the unit. Thus in sets the two constructions recover monoids and monoids equipped with a left action, respectively.
+
+</details>
+
+## Algebraic patterns and the Segal condition {#segal-object}
+
+In both calculations some maps pick out inputs and others perform operations. In $\Delta^{\mathrm{op}}$, selecting a consecutive interval is **inert**, while multiplying in blocks using the whole string is **active**. Any selection $\theta\colon[r]\to[n]$ factors by first taking the interval from $\theta(0)$ to $\theta(r)$ and then multiplying in blocks within it.
+
+{{< definition id="main-1" title="Algebraic patterns and Segal objects" >}}
+An **algebraic pattern** is a category $\mathcal P$ with an inert–active factorization system $(\mathcal P^{\mathrm{int}},\mathcal P^{\mathrm{act}})$ and a full subcategory $\mathcal P^{\mathrm{el}}$ of the inert subcategory. Its objects are called **elementary**.
+
+<span id="main-13"></span>Write $I_P$ for the category of inert maps from $P$ to elementary objects. A **Segal $\mathcal P$-object** is a functor $X\colon\mathcal P\to\mathcal C$ such that the maps $X(\rho)$ exhibit a limit for each $P$,
+\[
+    X(P)\xrightarrow{\sim}
+        \lim_{(\rho:P\to E)\in I_P}X(E).
 \]
 {{< /definition >}}
 
-Now, we will provide some examples to explain how algebraic patterns work.
+<details class="ha-aside" id="pattern-conventions">
+<summary>Uniqueness and elementary objects</summary>
 
-{{< example title="Segal $\mathsf{Trivial}$-Objects" >}}
-Let $\mathcal{C}$ be a category. Then the Segal $\mathsf{Trivial}$-object in $\mathcal{C}$ is just an object in $\mathcal{C}$.
-{{< /example >}}
+Both classes in the factorization system contain all equivalences. Every map factors as an inert map followed by an active map, and the space of factorizations is contractible. Compared with a [weak factorization system](/en/notes/synthetic-category-theory-and-type-theory/#path-induction), lifts are also unique up to contractible choice. A map of patterns is a functor preserving both classes and the elementary objects.
 
-{{< example title="Segal $\mathsf{Comm}$-Objects" id="Ex-Comm" >}}
-Let $\mathcal{C}$ be a category with finite products, and let $X \colon \mathsf{Comm} \to \mathcal{C}$ be a functor.
-The Segal condition on $X$ is
+Between elementary objects we keep only inert maps. Thus
 \[
-X(\langle n \rangle) \simeq \underset{(\langle n \rangle \to \langle 1 \rangle) \in \mathsf{Comm}^{\text{inv}}}{\operatorname{lim}}\, X(\langle 1 \rangle).
+    I_P=\mathcal P^{\mathrm{el}}_{P/}
+      =\mathcal P^{\mathrm{int}}_{P/}
+          \times_{\mathcal P^{\mathrm{int}}}\mathcal P^{\mathrm{el}}.
 \]
-We can identify the category $\mathsf{Comm}^{\text{el}}_{\langle n \rangle/}$ with the set of inert morphisms $\{\rho_i \colon i = 1, \dots, n\}$, where $\rho_i \colon \langle n \rangle \to \langle 1 \rangle$ is given by
-\[
-\rho_i(j) =
-\begin{cases}
-1 & \text{if } j=i, \\
-0 & \text{if } j \neq i.
-\end{cases}
-\]
-Then, the Segal condition says that the canonical map
-\[
-(\rho_i^*)_{i = 1}^n \colon X(\langle n \rangle) \to \prod_{i=1}^n X(\langle 1 \rangle)
-\]
-is an equivalence. This means that for each non-basepoint element $i \in \langle n \rangle$ (where $i \neq 0$), we can specify a corresponding object $x_i \in X(\langle 1 \rangle)$. Therefore, we can describe an object in $X(\langle n \rangle)$ as a sequence $(x_1, \dots, x_n)$.
+We call $\mathcal C$ **$\mathcal P$-complete** if it has all limits indexed by the $I_P$. <span id="main-2"></span>The category $\mathsf{AlgPatt}$ of essentially small patterns has small limits and filtered colimits, preserved by the forgetful functor to $\mathsf{Cat}_\infty$. {{< cite CH21 "§2, Corollary 5.5" >}}
 
-Next, we will show how inert and active morphisms work:
-- Let $f \colon \langle n \rangle \to \langle m \rangle$ be an inert morphism in $\mathsf{Comm}$. Then $f$ corresponds to the projection
-\[
-X(f) \colon X(\langle n \rangle) \simeq X(\langle 1 \rangle)^n \to X(\langle 1 \rangle)^m \simeq X(\langle m \rangle), \quad
-(x_1, \dots, x_n) \mapsto (x_{f^{-1}(1)}, \dots, x_{f^{-1}(m)}).
-\]
-- Let $g \colon \langle n \rangle \to \langle m \rangle$ be an active morphism in $\mathsf{Comm}$, and let $I_j \coloneqq g^{-1}(j)$ for $j \in \{1, \dots, m\}$. Then $g$ corresponds to the morphism
-\[
-X(g) \colon X(\langle n \rangle) \simeq X(\langle 1 \rangle)^n \to X(\langle 1 \rangle)^m \simeq X(\langle m \rangle), \quad
-(x_1, \dots, x_n) \mapsto \left(\prod_{i_1 \in I_1} x_{i_1}, \dots, \prod_{i_m \in I_m} x_{i_m}\right).
-\]
-In particular, the active morphism $s \colon \langle 2 \rangle \to \langle 2 \rangle$ that swaps $1$ and $2$ corresponds to the map $(x_1, x_2) \mapsto (x_2, x_1)$, which enforces the commutativity.
-Active morphisms represent the “commutative multiplication”.
+<span id="main-3"></span>The terminal pattern $\mathsf{Triv}$ has one object, which is elementary, and just its identity. <span id="main-14"></span>A Segal object for it is an arbitrary object of $\mathcal C$. <span id="main-4"></span>The initial pattern is the empty pattern $\varnothing$, with only the empty diagram.
 
-When we set $\mathcal{C} = \mathsf{Set}$, we find that $\mathsf{Comm}$-Segal objects are precisely commutative monoids.
-{{< /example >}}
+</details>
 
-{{< example title="Segal $\mathsf{Assoc}$-Objects" id="Ex-Assoc" >}}
-Let $\mathcal{C}$ be a category with finite products, and let $X \colon \mathsf{Assoc} \to \mathcal{C}$ be a simplicial object. The Segal condition on $X$ is
-\[
-X([n]) \simeq \underset{([n] \to [1]) \in \mathsf{Assoc}^{\text{inv}}}{\operatorname{lim}}\, X([1]).
-\]
-Now, let's analyze the limit above. An inert morphism $e_i \colon [n] \to [1]$ in $\Delta^{\operatorname{op}}$ corresponds to an inclusion $[1] \hookrightarrow [n]$ in $\Delta$ with image $\{i-1, i\}$. Notice that $[n]$ is a linearly ordered set, and one can think of it as being cut into $n$ pieces:
-\[
-[n] = \left\{0 \xrightarrow{e_1} 1 \xrightarrow{e_2} \cdots \xrightarrow{e_n} n \right\},
-\]
-where the segment $i-1 \to i$ corresponds to the inert map $e_i$. The Segal condition says that the canonical map
-\[
-(e_i^*)_{i=1}^n \colon X([n]) \to \prod_{i=1}^n X([1])
-\]
-is an equivalence. This means we can associate each arrow $i-1 \to i$ in $[n]$ with a corresponding object $x_i \in X([1])$. Therefore, we can describe an object in $X([n])$ as a sequence $(x_1, \dots, x_n)$.
+For $\mathsf{Assoc}$ the only elementary object is $[1]$. The left module pattern $\mathsf{LM}=\Delta^{\mathrm{op}}\times[1]$ has two kinds of strings, $U_n=([n],1)$ and $V_n=([n],0)$. The factor $[1]$ supplies the map $V_n\to U_n$ forgetting the vector and keeping all the matrices. There are two elementary objects. The value at $U_1$ is $A$, and the value at $V_0$ is $M$. From $V_n$ we can select $n$ edges and one final entry, so the limit is $A^n\times M$.
 
-Next, we will show how inert and active morphisms work:
-- Let $f \colon [n] \to [m]$ be an inert morphism in $\mathsf{Assoc}$, and let $f^{\operatorname{op}} \colon [m] \to [n]$ be the corresponding morphism in $\Delta$. In the Segal object $X$, the morphism $X(f)$ corresponds to a projection:
-\[
-X([n]) \simeq X([1])^n \to X([1])^m \simeq X([m]), \quad
-(x_1, \dots, x_n) \mapsto (x_{f^{\operatorname{op}}(1)}, \dots, x_{f^{\operatorname{op}}(m)}).
-\]
-- Let $g \colon [n] \to [m]$ be an active morphism in $\mathsf{Assoc}$, and let
-\[
-I_j \coloneqq \{(g^{\operatorname{op}})^{-1}(j-1)+1,\cdots,(g^{\operatorname{op}})^{-1}(j)\}
-\]
-for $j \in \{1, \dots, m\}$. In the Segal object $X$, the morphism $X(g)$ corresponds to:
-\[
-X([n]) \simeq X([1])^n \to X([1])^m \simeq X([m]), \quad
-(x_1, \dots, x_n) \mapsto \left(\prod_{i_1 \in I_1} x_{i_1}, \dots, \prod_{i_m \in I_m} x_{i_m}\right),
-\]
-which represents “multiplication”.
+<details class="ha-aside" id="lm-maps">
+<summary>Maps in the two patterns</summary>
 
-When we set $\mathcal{C} = \mathsf{Set}$, we find that $\mathsf{Assoc}$-Segal objects are precisely monoids.
-{{< /example >}}
+Write $\theta\colon[r]\to[n]$ for a map in $\Delta$. In $\mathsf{Assoc}$, $\theta^{\mathrm{op}}$ is inert precisely when $\theta(j)=s+j$, and active precisely when $\theta(0)=0$ and $\theta(r)=n$. The same rule applies to $U_n\to U_r$ in $\mathsf{LM}$. Two other kinds of arrows remain.
 
-{{< remark >}}
-Note that:
-- the morphism $[0] \to [1]$ in $\mathsf{Assoc}$ corresponds to the morphism $1 \colon * \to X([1])$, which is the unit of the associative algebra.
-- the degenerate morphism $\operatorname{s}^i\colon [n] \to [n-1]$ corresponds to the morphism
-\[
-X([n-1]) \to X([n]), \quad
-(x_1,\cdots,x_{n-1}) \mapsto (x_1,\cdots,\underset{i\text{-th}}{1},\cdots, x_{n-1}).
-\]
-Therefore, if we remove these data, we will get the Segal $\mathbb{A}_{\infty}^{\operatorname{nu}}$-object (Definition~\ref{def-nonunital-An-pattern}).
-{{< /remark >}}
+- An inert $V_n\to V_r$ selects a consecutive interval ending at $n$. The active condition is $\theta(0)=0$, since the remaining edges at the end can act on the vector.
+- A map $V_n\to U_r$ forgets the vector and then makes the selection specified by $\theta$. It is inert precisely for an interval inclusion. No such map is active.
 
-{{< example title="Segal $\mathsf{CM}$-Objects" >}}
-Let $\mathcal{C}$ be a category with finite products, and $X \colon \mathsf{CM} \to \mathcal{C}$ be a functor. The Segal condition on $X$ is
-\[
-X(\langle n \rangle,i) \simeq \underset{(\langle h \rangle,j) \in \mathsf{CM}^{\text{el}}_{(\langle n \rangle,i)/}}{\operatorname{lim}}\, X(\langle h \rangle,j).
-\]
-Now, let's analyze the limit above.
-When $i = 0$, the Segal condition is equivalent to saying that
-\[
-X(\langle n \rangle,0) \simeq \prod_{j = 1}^n X(\langle 1 \rangle,0).
-\]
+Equivalently, treat the last entry of $V_n$ as an extra edge. Extend $\theta$ to $[r+1]\to[n+1]$ by sending the new endpoint to $n+1$. Forgetting the last entry selects the first $n$ edges. The resulting functor $\mathsf{LM}\to\mathsf{Assoc}$ comes from the natural transformation from $[n]\mapsto[n]\star[0]$ to the identity on $\Delta^{\mathrm{op}}$. {{< cite HA "§4.2.2" >}}
 
-When $i \neq 0$, the Segal condition is equivalent to saying that
-\[
-X(\langle n \rangle,i) \simeq \prod_{j = 1}^{i-1} X(\langle 1 \rangle,0) \times X(\langle 1 \rangle,1) \times \prod_{j = i+1}^n X(\langle 1 \rangle,0).
-\]
+</details>
 
-We will refer to $X(\langle 1 \rangle,0)$ as $A$ and $X(\langle 1 \rangle,1)$ as $M$.
-Next, we will show how inert and active morphisms work:
-- Let $f \colon (\langle n \rangle,i) \to (\langle h \rangle,j)$ be an inert morphism in $\mathsf{CM}$.
-  - If $i = 0$, we have $j = 0$ by construction of $\mathsf{CM}$, in this case, $f$ corresponds to the projection
-\[
-\begin{aligned}
-A^n &\to A^h\\
-(a_1,\cdots,a_n) &\mapsto (a_{f^{-1}(1)},\cdots, a_{f^{-1}(h)}).
-\end{aligned}
-\]
-  - If $i \neq 0$ with $j = 0$, then $f$ corresponds to the projection
-\[
-\begin{aligned}
-A^{i-1} \times M \times A^{n-i} &\to A^h\\
-(a_1,\cdots,m,\cdots,a_n) &\mapsto (a_{f^{-1}(1)},\cdots,a_{f^{-1}(h)}).
-\end{aligned}
-\]
-  - If $i \neq 0$ with $j \neq 0$, then $f$ corresponds to the projection
-\[
-\begin{aligned}
-A^{i-1} \times M \times A^{n-i} &\to A^{j-1} \times M \times A^{h-j}\\
-(a_1,\cdots,m,\cdots,a_n) &\mapsto (a_{f^{-1}(1)},\cdots,m,\cdots,a_{f^{-1}(h)}).
-\end{aligned}
-\]
-- Let $g \colon (\langle n \rangle,i) \to (\langle h \rangle,j)$ be an active morphism in $\mathsf{CM}$.
-  - If $i = 0$, then we have $j = 0$ by construction of $\mathsf{CM}$, in this case, let $I_j \coloneqq g^{-1}(j)$ for $j \in \{1, \dots, m\}$, we have $g$ corresponds to the morphism
-\[
-\begin{aligned}
-A^n &\to A^h\\
-(a_1,\cdots,a_n) &\mapsto \left(\prod_{i_1 \in I_1}a_{i_1},\cdots, \prod_{i_h \in I_h}a_{i_h} \right).
-\end{aligned}
-\]
-  - If $i \neq 0$, then by the description of the active morphism, we know that $j \neq 0$. Let $I_j \coloneqq g^{-1}(j)$ for $j \in \{1, \dots, m\}$, we have $g$ corresponds to the morphism
-\[
-\begin{aligned}
-A^{i-1} \times M \times A^{n-i} &\to A^{j-1} \times M \times A^{h-j}\\
-(a_1,\cdots,a_n) &\mapsto \left(\prod_{i_1 \in I_1}a_{i_1},\cdots, \left(\prod_{i_j \in I_j} a_{i_j}\right)\cdot m, \cdots, \prod_{i_h \in I_h}a_{i_h} \right).
-\end{aligned}
-\]
-which represents “action”.
-{{< /example >}}
+### The order of the inputs {#commutative-pattern}
 
-{{< example title="Segal $\mathsf{LM}$-Objects" >}}
-Let $\mathcal{C}$ be a category with finite products, and $X \colon \mathsf{LM} \to \mathcal{C}$ be a functor. The Segal condition on $X$ is
-\[
-X([n],i) \simeq \underset{([h],j) \in \mathsf{LM}^{\text{el}}_{([n],i)/}}{\operatorname{lim}}\, X([h],j).
-\]
-Now, let's analyze the limit above.
-Consider the canonical projection $p \colon ([n],0) \to ([0],0)$ in $\mathsf{LM}$ corresponds to an inclusion $[0] \simeq \{n\} \hookrightarrow [n]$.
+What if we want to multiply $a$ and $c$ while leaving $b$ alone? No interval does this. Instead, record which output receives each input, using a basepoint $0$ for unused inputs. This leads us from $\Delta^{\mathrm{op}}$ to the category $\mathsf{Fin}_*$ of finite pointed sets.
 
-When $i = 1$, the Segal condition is equivalent to saying that
-\[
-\left((e_i,1)^*\right)_{i = 1}^n \colon X([n],1) \simeq \prod_{i = 1}^n X([1],1).
-\]
+Write $\langle n\rangle=\{0,1,\ldots,n\}$. A pointed map $f$ is inert if each nonzero output has exactly one preimage. It is active if it discards no inputs, so $f^{-1}(0)=\{0\}$. Taking $\langle1\rangle$ as the only elementary object gives the **commutative pattern** $\mathsf{Comm}$.
 
-When $i = 0$, the Segal condition is equivalent to saying that
+<span id="ex-comm"></span>Again the Segal condition gives $X(\langle n\rangle)\simeq A^n$, with $A=X(\langle1\rangle)$. Now we also have permutations. Let $\tau$ interchange two inputs and let $\nabla$ send them both to $1$. Since $\nabla\tau=\nabla$,
 \[
-\left((e_i,0)^*\right)_{i = 1}^{n} \times p \colon X([n],0) \to \left(\prod_{i = 1}^n X([1],1)\right) \times X([0],0).
+    \mu\circ X(\tau)\simeq\mu,
+    \qquad \mu=X(\nabla).
 \]
+We get commutativity. This explains why we cannot ignore the order of the inputs for matrix multiplication in general. For a commutative monoid in sets, we simply multiply the inputs in the fiber of each nonzero output of $f$.
 
-We will refer to $X([1],1)$ as $A$ and $X([0],0)$ as $M$.
+<span id="main-23"></span>Each choice of cuts $\theta\colon[r]\to[n]$ gives a pointed map $\langle n\rangle\to\langle r\rangle$. Send edge $i$ to the block containing it, or to $0$ if it goes unused. This is the functor
+\[
+    \operatorname{Cut}\colon\mathsf{Assoc}\longrightarrow\mathsf{Comm}.
+\]
+<span id="main-25"></span>It takes selection of edge $i$ to the projection $\rho_i$ keeping just input $i$. In general, a **cartesian pattern** is a pattern with a morphism $|-|\colon\mathcal P\to\mathsf{Comm}$ inducing an equivalence $I_P\simeq I_{|P|}$ for every $P$. Then $I_P$ is discrete, so the Segal limit is a finite product. {{< cite CH22 "§2" >}}
 
-That is, the Segal $\mathsf{LM}$-objects in $\mathcal{C}$ consists of those natural transformations
-\[
-M_{\bullet} \Rightarrow A_{\bullet}
-\]
-of simplicial objects $M_{\bullet},A_{\bullet} \colon \Delta^{\operatorname{op}} \to \mathcal{C}$ such that $A_{\bullet}$ is a Segal $\mathsf{Assoc}$-object in $\mathcal{C}$ and for all $n \ge 0$, we have
-\[
-M_n = A^n \times M.
-\]
+<details class="ha-aside" id="more-patterns">
+<summary>Truncation, nonunital and iterated patterns</summary>
 
-Now we will show how inert and active morphisms work:
-- $\{1\} \times \Delta^{\operatorname{op}}$ consistent with $\mathsf{Assoc}$.
-- For each $[n] \in \Delta$, the induced morphism $([n],0) \to ([n],1)$ corresponds to the projection
-\[
-\begin{aligned}
-M_n = A^n \times M &\to A^n\\
-(a_1,\cdots,a_n,m) &\mapsto (a_1,\cdots,a_n).
-\end{aligned}
-\]
-- Let $f \colon ([n],0) \to ([h],0)$ be an inert morphism in $\mathsf{LM}$,
-denote its image under $(T \to \operatorname{id})$ as $\tilde{f} \colon [n+1] \to [h+1]$.
-Then $f$ corresponds to the projection
-\[
-\begin{aligned}
-M_n = A^n \times M &\to A^h \times M = M_h \\
-(a_1,\cdots,a_n,m) &\mapsto \left(a_{\tilde{f}^{\operatorname{op}}(1)},\cdots,a_{\tilde{f}^{\operatorname{op}}(h)},m\right).
-\end{aligned}
-\]
-- Let $g \colon ([n],0) \to ([h],0)$ be an active morphism in $\mathsf{LM}$, denote its image under $(T \to \operatorname{id})$ as $\tilde{g} \colon [n+1] \to [h+1]$. Let
-\[
-I_j \coloneqq \{(\tilde{g}^{\operatorname{op}})^{-1}(j-1)+1,\cdots,(\tilde{g}^{\operatorname{op}})^{-1}(j)\}
-\]
-for $j \in \{1, \dots, h+1\}$.
-Then $g$ corresponds to the morphism
-\[
-\begin{aligned}
-M_n = A^n \times M &\to A^h \times M = M_h\\
-(a_1,\cdots,a_n,m) &\mapsto \left(\prod_{i_1 \in I_1} a_{i_1},\cdots,\prod_{i_h \in I_h} a_{i_h},\left(\prod_{i_{h+1} \in I_{h+1}} a_{i_{h+1}}\right)\cdot m \right)
-\end{aligned}
-\]
-which represents “left action”.
-{{< /example >}}
-## Operad Over An Algebraic Pattern
+<span id="main-7"></span>Keeping only $[0],\ldots,[n]$ gives the $\mathbb A_n$ pattern for $n\geq1$. The intermediate interval in the factorization of $\theta^{\mathrm{op}}$ has length $\theta(r)-\theta(0)$, no longer than the original string, so the factorization stays in the subcategory. Allowing all lengths gives $\mathbb A_\infty=\mathsf{Assoc}$.
 
-In this section, we introduce *operads*, which are mathematical structures designed to encode the abstract properties of algebraic operations. Building on the notion of algebraic patterns, operads allow us to describe entire algebraic theories, such as the theory of homotopy-coherence algebras.
+<span id="main-8"></span>Keep $[1],\ldots,[n]$ and require $\theta$ to be strictly increasing. This rules out empty blocks and gives the nonunital pattern $\mathbb A_n^{\mathrm{nu}}$, again with elementary object $[1]$. Set $\mathbb A_0^{\mathrm{nu}}=\varnothing$.
 
-For more heuristics of operads, we refer to the excellent overview in {{< cite Cno25 "Chapter 10" >}}.
+<span id="main-9"></span>We can also use a $k$-dimensional array, cutting in each direction. The pattern is $(\Delta^{\mathrm{op}})^k$ with elementary object $([1],\ldots,[1])$. Apply $\operatorname{Cut}$ coordinatewise and take the smash product of the pointed sets to index the cells. Its Segal objects are $k$-fold iterated associative monoids, a model for $E_k$-monoids by Dunn–Lurie additivity. {{< cite CH22 "Example 3.3" >}}
 
-An operad $\mathcal{O}$ over an algebraic pattern $\mathcal{P}$ can be regarded as a category of “$\mathcal{P}$-type” operation, where the “$\mathcal{P}$-type” means Segal condition of $\mathcal{P}$.
+</details>
 
-{{< definition title="Operad" >}}
-Let $\mathcal{P}$ be an algebraic pattern.
-An *$\mathcal{P}$-operad* is a functor
+<details class="ha-aside" id="module-patterns">
+<summary>Modules over commutative algebras and bimodules</summary>
+
+<span id="main-10"></span>For modules over a commutative algebra take $\mathsf{CM}=(\mathsf{Fin}_*)_{\langle1\rangle/}$. An object is a pointed set $\langle n\rangle$ with a mark $i$. Maps carry the mark to the mark, and the underlying pointed map determines whether a map is inert or active. The elementary objects $(\langle1\rangle,0)$ and $(\langle1\rangle,1)$ give $A$ and $M$. <span id="main-17"></span>A mark at $0$ gives $A^n$. Otherwise replace the $i$th factor by $M$.
+
+If $i\ne0$ and $f(i)=j\ne0$, output $j$ is
 \[
-p \colon \mathcal{O} \to \mathcal{P}
+    \left(\prod_{t\in f^{-1}(j)\setminus\{i\}}a_t\right)m.
 \]
-with the algebraic pattern structure lifted from $\mathcal{P}$ such that:
-1. $\mathcal{O}$ has $p$-coCartesian lifts of inert morphisms in $\mathcal{P}$.
-2. For $P \in \mathcal{P}$, let $\mathcal{O}_{P}$ denote the fiber of $P$.
-For $X \in \mathcal{O}_{P}$, if
-\[
-\xi \colon \left( \mathcal{P}_{P/}^{\text{el}} \right)^{\lhd} \to \mathcal{C}
-\]
-is a diagram of coCartesian morphisms over the object of $\mathcal{P}_{P/}^{\text{el}}$, then for $Y \in \mathcal{O}_{P'}$, the commutative square
-{{< tikzcd >}}
-\operatorname{Hom}_{\mathcal{O}}(Y,X) \ar[r]\ar[d] &
-\underset{\alpha \colon P \to O \in \mathcal{P}_{P/}^{\text{el}}}{\operatorname{lim}}\, \operatorname{Hom}_{\mathcal{O}}(Y,\xi(\alpha)) \ar[d] \\
-\operatorname{Hom}_{\mathcal{P}}(P',P) \ar[r] &
-\underset{\alpha \colon P \to O \in \mathcal{P}_{P/}^{\text{el}}}{\operatorname{lim}}\, \operatorname{Hom}_{\mathcal{P}}(P',O)
-{{< /tikzcd >}}
-is Cartesian.
-3. The functor
-\[
-\mathcal{O}_{P} \to \underset{O \in \mathcal{P}_{P/}^{\text{el}}}{\operatorname{lim}}\, \mathcal{O}_{O}
-\]
-is an equivalence.
+We exclude $i$ from the product because that slot holds $m$. If $f(i)=0$, we forget the module element. All other blocks use ordinary multiplication.
 
-We refer to $\mathsf{Op}(\mathcal{P})$ as the category of $\mathcal{P}$-operads and functors over $\mathcal{P}$ that preserve inert coCartesian morphisms.
+<span id="main-11"></span>For bimodules take $\mathsf{BM}=(\Delta_{/[1]})^{\mathrm{op}}$, with inert and active maps detected in $\Delta^{\mathrm{op}}$. An object is a string of zeros followed by ones. The three possible adjacent pairs $00,01,11$ are the elementary objects. Assign $A,M,B$ to them, respectively. The four edges of $00011$ give
+\[
+    A\times A\times M\times B .
+\]
+The block containing the transition $01$ acts on $M$ from both sides. For $0011$ the two groupings give $(am)b=a(mb)$. {{< cite CH22 "Examples 10.6–10.7" >}}
+
+</details>
+
+## From bilinear maps to operads {#operad-over-an-algebraic-pattern}
+
+Take $A=\operatorname{Mat}_d(k)$ and $M=k^d$ over a field $k$, with $d\geq1$. As a map of sets, $(a,m)\mapsto am$ works perfectly well. What happens if we try to use it as a linear map $\lambda\colon A\times M\to M$ between vector spaces?
+\[
+    \begin{aligned}
+        \lambda(a,m)
+        &=\lambda(a,0)+\lambda(0,m)\\
+        &=0.
+    \end{aligned}
+\]
+But $\lambda(1,m)=m$. The action is linear in each variable separately. To express it as a single linear map, we write
+\[
+    A\otimes_k M\longrightarrow M .
+\]
+Before choosing a tensor product, can we already speak of operations with two inputs $A,M$ and one output $M$, and say how to compose them? This leads to **operads**. {{< cite Cno26 "Chapter 12" >}}
+
+### Colors and operations {#main-20}
+
+In a symmetric operad $p\colon\mathcal O^\otimes\to\mathsf{Fin}_*$ the objects of the fiber $\mathcal O_1$ over $\langle1\rangle$ are **colors** and its arrows are unary operations. Keeping only equivalences gives the space of colors $\mathcal O_1^{\simeq}$. An object over $\langle n\rangle$ is a tuple of colors $(x_1,\ldots,x_n)$.
+
+Let $\nabla$ again denote the active map sending every input to $1$. An operation from this tuple to $y$ is an arrow of $\mathcal O^\otimes$ over $\nabla$. Write the space of such arrows as
+\[
+    \mathcal O(x_1,\ldots,x_n;y).
+\]
+For instance, take vector spaces as colors and multilinear maps as operations. Matrix action is an element of $\mathcal O(A,M;M)$. What about two outputs? Let $f$ group the first and third inputs together and leave the second on its own.
+
+{{< ha-figure "outputs" >}}
+
+Thus the space of arrows from $(x_1,x_2,x_3)$ to $(y_1,y_2)$ over $f$ is
+\[
+    \mathcal O(x_1,x_3;y_1)
+    \times\mathcal O(x_2;y_2).
+\]
+Each factor accounts for one output. We can compose the two operations with any operation taking $y_1,y_2$ as inputs.
+
+<details class="ha-aside" id="main-19">
+<summary>Operads over a general pattern</summary>
+
+We use the definition of a **weak Segal fibration**. For a pattern $\mathcal P$, a $\mathcal P$-operad is a functor $p\colon\mathcal O^\otimes\to\mathcal P$ with the following properties. Write $\mathcal O_P$ for the fiber over $P$. {{< cite CH21 "Definition 9.6, Remark 9.7" >}}
+
+1. Every inert map $\rho\colon P\to E$ admits a $p$-cocartesian lift starting at any $x\in\mathcal O_P$. Write $\rho_!x$ for its target.
+2. Transport along the elementary projections gives an equivalence of categories for every $P$,
+\[
+    \mathcal O_P\xrightarrow{\sim}
+        \lim_{(\rho:P\to E)\in I_P}\mathcal O_E.
+\]
+3. For $u\colon Q\to P$, $y\in\mathcal O_Q$ and $x\in\mathcal O_P$, composition with the elementary projections of the target gives an equivalence
+\[
+    \operatorname{Map}^{u}(y,x)
+        \xrightarrow{\sim}
+        \lim_{\rho\in I_P}
+           \operatorname{Map}^{\rho u}(y,\rho_!x).
+\]
+The superscript $u$ means the fiber at $u$ of $\operatorname{Map}_{\mathcal O^\otimes}(y,x)\to\operatorname{Map}_{\mathcal P}(Q,P)$. This expresses the pullback condition on mapping spaces one base arrow at a time.
+
+In the total category the inert maps are the cocartesian lifts of inert maps. All maps over active maps are active, and all objects over elementary objects are elementary. Functors over $\mathcal P$ preserving inert maps are the morphisms of $\mathcal P$-operads. We write $\mathsf{Op}(\mathcal P)$ for their category.
+
+</details>
+
+<details class="ha-aside" id="main-22">
+<summary>Planar operads and symmetrization</summary>
+
+An operad over $\mathsf{Assoc}$ is a planar operad. Pullback along $\operatorname{Cut}$ forgets the symmetric group actions on a symmetric operad. Its left adjoint is symmetrization. For example, start with the one-color planar operad with one operation in each arity. After symmetrizing there are $n!$ operations of arity $n$, one for each ordering of the inputs. {{< cite HA "§4.1.3" >}} {{< cite BHS24 "Examples 4.1.20, 5.1.8" >}}
+
+There are two distinct results here. A map $f\colon\mathcal P\to\mathcal Q$ of patterns is a strong Segal morphism if each $I_P\to I_{f(P)}$ is coinitial. For the fibrous patterns of Barkan, Haugseng and Steinebrunner, pullback along such an $f$ has a left adjoint. On sound base patterns, which include $\mathsf{Assoc}$ and $\mathsf{Comm}$, fibrous patterns agree with the weak Segal fibrations above. {{< cite BHS24 "Example 3.3.18, Proposition 4.1.7, Corollary 4.2.3" >}}
+
+Their comparison theorem gives sufficient conditions for pullback to be an equivalence. It further assumes that $\mathcal Q$ is soundly extendable, that $f$ induces an equivalence on elementary subcategories, and that for each $P$ it induces an equivalence on the cores of the categories of active maps into $P$ and $f(P)$. {{< cite BHS24 "Theorem 5.1.1" >}}
+
+</details>
+
+<details class="ha-aside" id="main-21">
+<summary>Generalized operads and the fiber at zero</summary>
+
+<span id="rmk-generalized-operad-pattern"></span>Declare $\langle0\rangle$ elementary as well, obtaining $\mathsf{Fin}_*^\natural$. The category $I_{\langle n\rangle}$ now contains the map to $\langle0\rangle$ and an arrow to it from each projection. Thus the fiber for two inputs becomes
+\[
+    \mathcal O_2\simeq
+        \mathcal O_1\times_{\mathcal O_0}\mathcal O_1.
+\]
+This gives generalized operads. It also shows why a pattern need not be cartesian. Already $I_{\langle1\rangle}$ has a noninvertible arrow. {{< cite CH21 "9.8(i)" >}}
+
+We recover ordinary symmetric $\infty$-operads when $\mathcal O_0\simeq *$. The inclusion $\mathsf{Op}\hookrightarrow\mathsf{Op}^{\mathrm{gen}}$ is a fully faithful right adjoint. Its left adjoint comes from the localization of operadic model structures. Presentability on both sides follows from their combinatorial simplicial model structures. {{< cite HA "Proposition 2.1.4.6, Remark 2.3.2.4, Proposition 2.3.2.5, Corollary 2.3.2.6" >}} {{< cite HTT "Proposition A.3.7.6" >}}
+
+</details>
+
+## Monoidal categories, algebras and modules {#-monoidal-category-and--algebra}
+
+We used $A\otimes_k M$ to turn the matrix action into a linear map. The same tensor product works for every target $Z$. Each bilinear map $A\times M\to Z$ corresponds to a unique linear map $A\otimes_k M\to Z$.
+
+More generally, suppose we have a cocartesian arrow $(x,y)\to t$ over $\nabla$. Composition with it gives an equivalence natural in $z$,
+\[
+    \operatorname{Map}_{\mathcal O_1}(t,z)
+        \simeq \mathcal O(x,y;z).
+\]
+We can take $t$ as $x\otimes y$. An operad only requires cocartesian lifts of inert maps, which let us select inputs. With lifts for every base map we can also tensor inputs along active maps.
+
+{{< definition id="main-26" title="Monoidal categories" >}}
+For a cartesian pattern $\mathcal P$, a **$\mathcal P$-monoidal category** is a cocartesian fibration $p\colon\mathcal V^\otimes\to\mathcal P$ classified by a Segal functor $\mathcal P\to\mathsf{Cat}_\infty$. Such a $p$ is in particular a $\mathcal P$-operad. {{< cite CH22 "§4" >}}
 {{< /definition >}}
 
-{{< remark >}}
-When we consider the category (without algebraic pattern structure) of a $\mathcal{P}$-operad $\mathcal{O}$, we will denote it as $\mathcal{O}^{\otimes}$.
-{{< /remark >}}
+<span id="main-28"></span>For $\mathcal P=\mathsf{Assoc}$ we get a monoidal category. The fiber over $[1]$ is the category $\mathcal V$. Transport along the active map $[2]\to[1]$ gives the tensor product, and transport along $[0]\to[1]$ gives the unit object $\mathbf 1$, the tensor product of the empty string. <span id="main-29"></span>With $\mathsf{Comm}$ we can also permute inputs, giving a symmetric monoidal category.
 
-{{< example title="Operad" >}}
-$\mathsf{Comm}$-operad is precisely the operad in the sense of {{< cite HA "Definition 2.1.1.10" >}}.
-Unless specified otherwise, we will use the term “operad” to mean a $\mathsf{Comm}$-operad and denote its category by $\mathsf{Op}$.
-{{< /example >}}
+### Multiplication and action {#algebras-and-actions}
 
-{{< example title="Generalized Operad" >}}
-By {{< thmref id="rmk-generalized-operad-pattern" >}}, one can consider $\mathsf{Fin}_*^{\natural}$-operad, which is precisely the generalized operad in the sense of {{< cite HA "Definition 2.3.2.1" >}}.
-Unless specified otherwise, we will use the term “generalized operad” to mean a $\mathsf{Fin}_*^{\natural}$-operad and denote its category by $\mathsf{Op}^{\operatorname{gen}}$.
-{{< /example >}}
+We have $A\otimes A$. To multiply, we still need to choose a map $A\otimes A\to A$. How do the unit and associativity enter the picture?
 
-{{< remark >}}
-Consider the inclusion
+<span id="def-o-alg"></span>Choose a **section** $s\colon\mathcal P\to\mathcal V^\otimes$ of $p$ carrying inert maps to cocartesian arrows. Such a section is a **$\mathcal P$-algebra**. For $\mathsf{Assoc}$, once we set $s([1])=A$, the inert projections force $s([2])$ to correspond to $(A,A)$. The two active maps above now supply
 \[
-\mathsf{Op} \subseteq \mathsf{Op}^{\operatorname{gen}}.
+    \mu\colon A\otimes A\to A,
+    \qquad \eta\colon\mathbf 1\to A.
 \]
-By {{< cite HA "Proposition 2.1.4.6" >}}, {{< cite HA "Remark 2.3.2.4" >}}, and {{< cite HTT "Proposition A.3.7.6" >}}, one can find that both $\mathsf{Op}$ and $\mathsf{Op}^{\operatorname{gen}}$ are presentable.
-And $\mathsf{Op} \hookrightarrow \mathsf{Op}^{\operatorname{gen}}$ preserves limits.
-Therefore, it admits a left adjoint
-\[
-\operatorname{L}_{\operatorname{gen}} \colon \mathsf{Op}^{\operatorname{gen}} \to \mathsf{Op}.
-\]
-{{< /remark >}}
+Since the section is a functor, our calculation with vertices applies again. Merging three inputs in two stages gives associativity. Repeating a vertex and then merging gives the unit laws.
 
-{{< example title="Planar Operad" >}}
-$\mathsf{Assoc}$-operad is the planar operad in the sense of {{< cite HA "Definition 4.1.3.2" >}}.
-Unless specified otherwise, we will use the term “planar operad” to mean a $\mathsf{Assoc}$-operad and denote its category by $\mathsf{Op}^{\operatorname{ns}}$.
-{{< /example >}}
+<details class="ha-aside" id="def-o-monoidal-functor">
+<summary>Lax monoidal functors and relative algebras</summary>
 
-If
+A functor between $\mathcal P$-monoidal categories over $\mathcal P$ is **lax $\mathcal P$-monoidal** if it preserves inert arrows. It is **$\mathcal P$-monoidal** if it preserves all cocartesian arrows. For instance, a lax monoidal functor has comparison maps
 \[
-f \colon \mathcal{O} \to \mathcal{P}
+    F(x)\otimes F(y)\to F(x\otimes y),
+    \qquad \mathbf 1\to F(\mathbf 1).
 \]
-is a functor between algebraic patterns that preserves the factorization system and elementary objects, and moreover, the induced functor
-\[
-\mathcal{O}_{X/}^{\text{el}} \to \mathcal{P}_{f(X)/}^{\text{el}}
-\]
-is initial, that is, let $F \colon \mathcal{P}_{f(X)/}^{\text{el}} \to \mathcal{C}$, then
-\[
-\operatorname{lim} F \simeq \operatorname{lim} F \circ f.
-\]
-Then the pullback functor
-\[
-f^* \colon \mathsf{Op}(\mathcal{P}) \to \mathsf{Op}(\mathcal{O})
-\]
-admits a left adjoint under mild assumptions.
+For a monoidal functor these are equivalences.
 
-{{< example title="Cut" >}}
-Define a functor
-\[
-\operatorname{Cut} \colon \Delta^{\operatorname{op}} \to \mathsf{Fin}_*
-\]
-that takes $[n]$ to $\langle n \rangle$ and a morphism $\varphi \colon [n] \to [m]$ in $\Delta$ to the map
-\[
-\operatorname{Cut}(\varphi) \colon \langle m \rangle \to \langle n \rangle
-\]
-given by
-\[
-\operatorname{Cut}(\varphi)(i) =
-\begin{cases}
-j, & \varphi(j-1) < i \leq \varphi(j), \\
-0, & \text{otherwise}.
-\end{cases}
-\]
-Pulling back along this gives a functor
-\[
-\mathsf{Op} \to \mathsf{Op}^{\operatorname{ns}}
-\]
-that informally “forgets symmetric group actions”.
-Its left adjoint is a “symmetrization” functor
-\[
-\mathsf{Op}^{\operatorname{ns}} \to \mathsf{Op}.
-\]
-In fact, {{< cite BHS24 "Theorem 5.1.1" >}} proves a comparison result that gives conditions for certain functors as above to induce equivalences.
-{{< /example >}}
+More generally take a map of patterns $f\colon\mathcal P\to\mathcal Q$ over $\mathsf{Comm}$ and a $\mathcal Q$-operad $p\colon\mathcal V^\otimes\to\mathcal Q$. We now ask for $ps=f$, still requiring $s$ to take inert maps to cocartesian arrows. These lifts span a full subcategory of $\mathsf{Fun}_{/\mathcal Q}(\mathcal P,\mathcal V^\otimes)$ denoted by $\mathsf{Alg}_{\mathcal P/\mathcal Q}(\mathcal V^\otimes)$. The identity map gives back sections. {{< cite CH22 "§4, Remark 4.16" >}}
 
-Let us examine the structure of a $\mathsf{Comm}$-operad $\mathcal{O}$ in more detail.
-We refer to the fiber
-\[
-\mathcal{O}_{\langle 1 \rangle} \coloneqq p^{-1}(\langle 1 \rangle)
-\]
-as the *underlying category of the operad* $\mathcal{O}$.
-We denote its groupoid core by
-\[
-\mathcal{O}^{\simeq} \coloneqq \left(\mathcal{O}_{\langle 1 \rangle}^{\otimes}\right)
-\]
-and refer to it as the *anima of colors of* $\mathcal{O}$.
+<span id="main-34"></span>We omit the denominator for $\mathcal Q=\mathsf{Comm}$. Taking $\mathcal P=\mathsf{Triv}$ just picks out an object. <span id="main-35"></span>The patterns $\mathsf{Comm}$ and $\mathsf{Assoc}$ give commutative and associative algebras, written $\mathsf{CAlg}$ and $\mathsf{Alg}$. The patterns $\mathsf{CM},\mathsf{LM},\mathsf{BM}$ give $\mathsf{Mod},\mathsf{LMod},\mathsf{BMod}$ respectively. Here the algebras vary along with their modules.
 
-For $\langle n \rangle \in \mathsf{Fin}_*$, condition~(3) guarantees that every object in $\mathcal{O}_{I}^{\otimes}$ may be uniquely written as a product
-\[
-\prod_{i \in I} x_i
-\]
-for some colors $x_i \in \mathcal{O}^{\simeq}$.
-We also denote such a product as an unordered tuple $\{x_i\}_{i \in I}$.
+</details>
 
-Given another color $y \in \mathcal{O}^{\simeq}$, we define the *anima of multimorphisms (or anima of operations)* in $\mathcal{O}$ from $\{x_i\}_{i \in I}$ to $y$ as the anima of morphisms in $\mathcal{O}^{\otimes}$ that map to the active morphism $\langle n \rangle \to \langle 1 \rangle$:
-{{< tikzcd >}}
-\mathcal{O}(\{x_i\}_{i \in I}; y) \ar[r]\ar[d]\ar[dr,phantom,pos=.2,"\lrcorner"] &
-\operatorname{Hom}_{\mathcal{O}^{\otimes}}(\{x_i\}_{i \in I}, y)\ar[d,"p"] \\
-* \ar[r] & \operatorname{Hom}_{\mathsf{Fin}_*}(\langle n \rangle,\langle 1 \rangle)
-{{< /tikzcd >}}
-
-A multimorphism in an operad $\mathcal{O}$ represents an abstract operation with multiple inputs.
-When interpreted in a symmetric monoidal category $\mathcal{C}$, this corresponds to a morphism of the form
+<span id="def-left-modules"></span>Counting the final entry as one more input lets us pull the monoidal structure back along $\mathsf{LM}\to\mathsf{Assoc}$. A section as above now picks out an algebra $A$ and a left module $M$. Combining one edge with the final entry gives precisely the action $A\otimes M\to M$. To fix the algebra $A$, take the fiber over $A$ of the functor forgetting $M$. This gives the category of left $A$-modules
 \[
-x_1 \otimes \cdots \otimes x_n \to y.
+    \mathsf{LMod}_A(\mathcal V)
+    \simeq\mathsf{LMod}(\mathcal V)
+        \times_{\mathsf{Alg}(\mathcal V)}\{A\}.
 \]
 
-At the end of this section, we will give the notion *weakly enrichment*.
+<span id="rmk-modules-over-algebra"></span>When the tensor product is the categorical product, these algebras and modules recover the corresponding Segal objects from the first part. With the usual tensor product of vector spaces the same pattern gives a $k$-algebra and a left module over it. {{< cite CH22 "Proposition 5.1" >}}
 
-{{< definition >}}
-Let $\mathcal{C} \to \mathsf{Assoc}$ be a planar operad, and let $\mathcal{M}$ be a category.
-We say *$\mathcal{M}$ is weakly enriched over $\mathcal{C}$* if there exists a $\mathsf{LM}$-operad $\mathcal{O}$ such that
+<details class="ha-aside" id="main-24">
+<summary>Algebras and modules in different categories</summary>
+
+Let $p\colon\mathcal O^\otimes\to\mathsf{LM}$ be an $\mathsf{LM}$-operad. Its restriction to the copy of $\mathsf{Assoc}$ on the $U_n$ is a planar operad $\mathcal C^\otimes$. Write $\mathcal M$ for the fiber over $V_0$. These data give a **weak enrichment** of $\mathcal M$ over $\mathcal C^\otimes$. We specify the entire restriction to the $U_n$, including the operations between them.
+
+<span id="main-30"></span>If $p$ is a cocartesian fibration, we get a monoidal category $\mathcal C$ and a left action $\mathcal C\times\mathcal M\to\mathcal M$. We say that $\mathcal M$ is **left tensored over $\mathcal C$**, or left $\mathcal C$-linear.
+
+Even for a weak enrichment we can take sections preserving inert arrows. Restriction to the $U_n$ gives an algebra in $\mathcal C^\otimes$. The fiber over a fixed algebra $A$ is again $\mathsf{LMod}_A(\mathcal M)$. The same procedure fixes the algebra for modules over a commutative algebra and for right modules. For bimodules we fix both algebras. {{< cite HA "§4.2.2" >}}
+
+</details>
+
+<details class="ha-aside" id="rmk-right-modules">
+<summary>Does precomposition act on the left or the right?</summary>
+
+<span id="ex-c-linear"></span>In the category of endofunctors $\mathsf{End}(\mathcal C)$ take $S\otimes T=S\circ T$. Evaluation gives a left action on $\mathcal C$ since $(S\circ T)(x)=S(T(x))$.
+
+<span id="ex-fun"></span>Now take $G\colon\mathcal C\to\mathcal D$. Writing precomposition as $G\cdot T=G\circ T$, we get
 \[
-\mathcal{O}_{\mathfrak{a}}^{\otimes} \simeq \mathcal{C}
-\quad\text{and}\quad
-\mathcal{O}_{\mathfrak{m}}^{\otimes} \simeq \mathcal{M}.
+    (G\cdot S)\cdot T
+    =(G\circ S)\circ T
+    =G\cdot(S\otimes T).
 \]
-{{< /definition >}}
+Thus precomposition acts on the right of $\mathsf{Fun}(\mathcal C,\mathcal D)$. To write it as a left action we reverse the order of the tensor product. This is the same reversal one makes to describe right modules $\mathsf{RMod}$ with the left module pattern.
 
-## $\mathcal{O}$-Monoidal Category And $\mathcal{O}$-Algebra
+</details>
 
-In this section, we will consider $\mathcal{O}$-monoidal category and $\mathcal{O}$-algebra for some algebraic pattern $\mathcal{O}$.
-
-By the discussion above, it is suitable to consider algebraic objects in the Cartesian setting.
-
-{{< definition title="Cartesian pattern" >}}
-A *Cartesian pattern* is an algebraic pattern $\mathcal{O}$ equipped with a morphism of algebraic patterns
+Return to the three matrices. If $m$ is column $j$ of $c$, then $bm$ is column $j$ of $bc$. Take column $j$ on both sides of
 \[
-|-| \colon \mathcal{O} \to \mathsf{Comm}
+    (ab)c=a(bc)
 \]
-such that for every $O \in \mathcal{O}$, the induced functor
-\[
-\mathcal{O}_{O/}^{\text{el}} \to \mathsf{Comm}_{|O|/}^{\text{el}}
-\]
-is an equivalence.
-{{< /definition >}}
+and we read off precisely $(ab)m=a(bm)$. Any vector can occur in that column. Conversely, putting the vector identities side by side, one for each column, recovers the matrix identity.
 
-{{< remark >}}
-All of the examples we considered before are Cartesian patterns.
-{{< /remark >}}
-
-Now, one can define the $\mathcal{O}$-monoidal categories and $\mathcal{O}$-algebras in them.
-
-{{< definition >}}
-Let $\mathcal{O}$ be a Cartesian pattern.
-An $\mathcal{O}$-*monoidal category* is a coCartesian fibration
-\[
-p_{\mathcal{C}} \colon \mathcal{C}^{\otimes} \to \mathcal{O}
-\]
-whose associated functor $\mathcal{O} \to \mathsf{Cat}$ is an $\mathcal{O}$-Segal object.
-{{< /definition >}}
-
-{{< remark >}}
-One can find that every $\mathcal{O}$-monoidal category is an $\mathcal{O}$-operad, if we lift the algebraic pattern structure along $p_{\mathcal{C}}$.
-{{< /remark >}}
-
-{{< definition id="def-O-monoidal-functor" >}}
-Let $\mathcal{O}$ be a Cartesian pattern and $\mathcal{V}^{\otimes}$, $\mathcal{W}^{\otimes}$ be $\mathcal{O}$-monoidal categories.
-A *lax $\mathcal{O}$-monoidal functor* between them is a commutative triangle
-{{< tikzcd >}}
-\mathcal{V}^{\otimes} \ar[dr]\ar[rr,"F"] && \mathcal{W}^{\otimes}\ar[dl] \\
-& \mathcal{O}
-{{< /tikzcd >}}
-such that $F$ preserves inert morphisms.
-Equivalently, a lax $\mathcal{O}$-monoidal functor is a morphism of algebraic patterns over $\mathcal{O}$.
-
-If the functor $F \colon \mathcal{V}^{\otimes} \to \mathcal{W}^{\otimes}$ preserves *all* coCartesian morphisms over $\mathcal{O}$,
-we call it an *$\mathcal{O}$-monoidal functor*.
-{{< /definition >}}
-
-{{< example >}}
-A *monoidal category* is a $\mathsf{Assoc}$-monoidal category $\mathcal{C}^{\otimes}$.
-We will denote the image of $[1]$ by $\mathbb{1}_{\mathcal{C}}$ and refer to it as the unit of the monoidal structure.
-We also let $\mathcal{C}$ denote the fiber of $[1]$.
-In this context, $\mathcal{C}^{\otimes}$ will be referred to as the monoidal structure on $\mathcal{C}$.
-By {{< thmref id="Ex-Assoc" >}}, the active morphism $[2] \to [1]$ in $\mathsf{Assoc}$ corresponds to a functor
-\[
--\otimes- \colon \mathcal{C} \times \mathcal{C} \to \mathcal{C},
-\]
-which we will refer to as the *tensor product functor*.
-{{< /example >}}
-
-{{< example >}}
-A *symmetric monoidal category* is a $\mathsf{Comm}$-monoidal category $\mathcal{C}^{\otimes}$.
-We will denote the image of $\langle 1 \rangle$ by $\mathbb{1}_{\mathcal{C}}$ and refer to it as the unit of the monoidal structure.
-We also let $\mathcal{C}$ denote the fiber of $\langle 1 \rangle$.
-In this context, $\mathcal{C}^{\otimes}$ will be referred to as the symmetric monoidal structure on $\mathcal{C}$.
-By {{< thmref id="Ex-Comm" >}}, the active morphism $\langle 2 \rangle \to \langle 1 \rangle$ corresponds to a functor
-\[
--\otimes- \colon \mathcal{C} \times \mathcal{C} \to \mathcal{C},
-\]
-which we will refer to as the *tensor product functor*.
-{{< /example >}}
-
-
-Let $X \colon \mathsf{LM} \to \mathsf{Cat}$ be a $\mathsf{LM}$-monoidal category.
-Using Grothendieck–Lurie construction, one can get a coCartesian fibration
-\[
-p \colon \mathcal{O} \to \mathsf{LM}.
-\]
-Let $\mathcal{O}_{\mathfrak{a}}$ and $\mathcal{O}_{\mathfrak{m}}$ be the fiber of $\mathfrak{a}$ and $\mathfrak{m}$, respectively.
-One can imply the existence of the following structures:
-- The fiber $\mathcal{O}_{\mathfrak{a}}$ is a monoidal category.
-- The fiber $\mathcal{O}_{\mathfrak{m}}$ is a category that is a left module over $\mathcal{O}_{\mathfrak{a}}$, meaning there is an action functor
-\[
-\otimes \colon \mathcal{O}_{\mathfrak{a}} \times \mathcal{O}_{\mathfrak{m}} \to \mathcal{O}_{\mathfrak{m}}
-\]
-which is well-defined up to homotopy.
-
-{{< definition >}}
-Let $\mathcal{C}$ be a monoidal category.
-We say a category $\mathcal{M}$ is $\mathcal{C}$-*linear* if there exists an $\mathsf{LM}$-Segal object in $\mathsf{Cat}$ given by a coCartesian fibration
-\[
-p \colon \mathcal{O} \to \mathsf{LM}
-\]
-satisfying the following two properties:
-- $\mathcal{O}_{\mathfrak{a}} \simeq \mathcal{C}$;
-- $\mathcal{O}_{\mathfrak{m}} \simeq \mathcal{M}$.
-{{< /definition >}}
-
-{{< remark >}}
-One can find that if $\mathcal{M}$ is linear over $\mathcal{C}$, then $\mathcal{M}$ is weakly enriched over $\mathcal{C}$.
-{{< /remark >}}
-
-{{< example id="ex-C-linear" >}}
-For every category $\mathcal{C}$, $\mathcal{C}$ can be regarded as a $\mathsf{Fun}(\mathcal{C},\mathcal{C})$-linear category (where the monoidal structure is composition).
-The action is given by
-\[
-(F,c) \mapsto F(c).
-\]
-The required higher coherence data is provided by the natural associativity of functor composition.
-{{< /example >}}
-
-{{< example id="ex-Fun" >}}
-For any pair of categories $\mathcal{C}$ and $\mathcal{D}$, the category $\mathsf{Fun}(\mathcal{C},\mathcal{D})$ can be regarded as being left tensored over the monoidal category $\mathsf{Fun}(\mathcal{C},\mathcal{C})$ (where the monoidal structure is composition).
-The action is given by precomposition:
-\[
-\otimes \colon \mathsf{Fun}(\mathcal{C},\mathcal{C}) \times \mathsf{Fun}(\mathcal{C},\mathcal{D}) \to \mathsf{Fun}(\mathcal{C},\mathcal{D}), \quad (T,G) \mapsto G \circ T.
-\]
-The required higher coherence data is provided by the natural associativity of functor composition.
-{{< /example >}}
-
-Now, we define the algebra object in a $\mathcal{O}$-monoidal category $\mathcal{C}$.
-
-{{< definition id="def-O-alg" >}}
-Let $\mathcal{P}$ and $\mathcal{P}'$ be Cartesian patterns with a morphism
-\[
-f \colon \mathcal{P} \to \mathcal{P}'
-\]
-over $\mathsf{Comm}$ and let $\mathcal{O}$ be a $\mathcal{P}$-operad.
-An *$\mathcal{O}$-algebra* in $\mathcal{O}$ is a commutative triangle
-{{< tikzcd >}}
-\mathcal{P} \ar[rr,"A"]\ar[dr,"f"'] && \mathcal{O}\ar[dl] \\
-& \mathcal{P}'
-{{< /tikzcd >}}
-such that $A$ takes inert morphisms in $\mathcal{P}$ to coCartesian morphisms in $\mathcal{O}$.
-We write $\mathsf{Alg}_{\mathcal{P}/\mathcal{P}'}(\mathcal{O})$ for the full subcategory of $\mathsf{Fun}_{/\mathcal{P}'}(\mathcal{P},\mathcal{O})$ spanned by the $\mathcal{P}$-algebras.
-If $f = \operatorname{id}_{\mathcal{P}'}$, we will denote $\mathsf{Alg}_{\mathcal{P}/\mathcal{P}'}(\mathcal{O})$ by $\mathsf{Alg}_{/\mathcal{P}'}(\mathcal{C})$.
-If $\mathcal{P}' = \mathsf{Comm}$, then we will omit $\mathcal{P}'$ in $\mathsf{Alg}_{\mathcal{P}/\mathcal{P}'}(\mathcal{O})$.
-
-Moreover, if $\mathcal{O} = \mathcal{C}^{\otimes}$ is a $\mathcal{P}'$-monoidal category, then we will omit the notation $\otimes$ in $\mathsf{Alg}_{\mathcal{P}/\mathcal{P}'}(\mathcal{C}^{\otimes})$.
-{{< /definition >}}
-
-{{< example >}}
-Let $\mathcal{C}^{\otimes}$ be a symmetric monoidal category.
-Consider the morphism
-\[
-|-| \colon \mathsf{Trivial} \to \mathsf{Comm}
-\]
-sending $*$ to the elementary object $\langle 1 \rangle$.
-Then, $\mathsf{Trivial}$-algebra in $\mathcal{C}^{\otimes}$ is just an object in
-\[
-\mathcal{C} \simeq \mathcal{C}_{\langle 1 \rangle}^{\otimes}.
-\]
-{{< /example >}}
-
-Now, let $\mathcal{P} = \mathsf{Comm}$, we try to describe what an $\mathcal{O}$-algebra is in a symmetric monoidal category $\mathcal{C}$.
-
-{{< definition >}}
-Let $\mathcal{O}$ be an operad.
-Then:
-- $\mathsf{Comm}$-algebra in $\mathcal{O}$ is called *commutative algebra* in $\mathcal{O}$, and we denote $\mathsf{Alg}_{\mathsf{Comm}}(\mathcal{O})$ by $\mathsf{CAlg}(\mathcal{O})$.
-- $\mathsf{Assoc}$-algebra in $\mathcal{O}$ is called *associative algebra* in $\mathcal{O}$, and we denote $\mathsf{Alg}_{\mathsf{Assoc}}(\mathcal{O})$ by $\mathsf{Alg}(\mathcal{O})$.
-- $\mathsf{CM}$-algebra in $\mathcal{O}$ is called *modules over commutative algebra* in $\mathcal{O}$, and we denote $\mathsf{Alg}_{\mathsf{CM}}(\mathcal{O})$ by $\mathsf{Mod}(\mathcal{O})$.
-- $\mathsf{LM}$-algebra in $\mathcal{O}$ is called *left modules* in $\mathcal{O}$, and we denote $\mathsf{Alg}_{\mathsf{LM}}(\mathcal{O})$ by $\mathsf{LMod}(\mathcal{O})$.
-- $\mathsf{BM}$-algebra in $\mathcal{O}$ is called *bimodule* in $\mathcal{O}$, and we denote $\mathsf{Alg}_{\mathsf{BM}}(\mathcal{O})$ by $\mathsf{BMod}(\mathcal{O})$.
-{{< /definition >}}
-
-{{< remark >}}
-By {{< thmref id="rmk-right-modules" >}}, one can also use $\mathsf{LM}$ to define right modules in $\mathcal{O}$ (in this case, we will use $\mathsf{RM}$ to denote $\mathsf{LM}$) and use
-\[
-\mathsf{RMod}(\mathcal{O}) \coloneqq \mathsf{Alg}_{\mathsf{RM}}(\mathcal{O})
-\]
-to denote the category of right modules.
-{{< /remark >}}
-
-{{< definition id="def-left-modules" >}}
-Let $\mathcal{C}$ be a monoidal category and let
-\[
-q \colon \mathcal{O} \to \mathsf{LM}
-\]
-exhibit $\mathcal{M}$ weakly enriched over $\mathcal{C}$.
-We let $\mathsf{LMod}(\mathcal{M})$ denote the category $\mathsf{Alg}_{/\mathsf{LM}}(\mathcal{O})$.
-We will refer to $\mathsf{LMod}(\mathcal{M})$ as the category of *left module objects of* $\mathcal{M}$.
-If $A$ is an associative algebra in $\mathcal{C}$, we let $\mathsf{LMod}_A(\mathcal{M})$ denote the pullback
-{{< tikzcd >}}
-\mathsf{LMod}_A(\mathcal{M})\ar[r]\ar[d]\ar[dr,phantom,pos=.2,"\lrcorner"] &
-\mathsf{LMod}(\mathcal{M})\ar[d] \\
-* \ar[r,"\{A\}"] & \mathsf{Alg}(\mathcal{C})
-{{< /tikzcd >}}
-{{< /definition >}}
-
-{{< remark id="rmk-modules-over-algebra" >}}
-One can analogously define $\mathsf{Mod}_A$, $\mathsf{RMod}_A$, and $_B\mathsf{BMod}_A$ as pullbacks.
-{{< /remark >}}
-## References
+## References {#references}
 
 <ul class="refs">
   <li id="ref-CH21">
@@ -747,15 +354,26 @@ One can analogously define $\mathsf{Mod}_A$, $\mathsf{RMod}_A$, and $_B\mathsf{B
     and <strong>Rune&nbsp;Haugseng</strong>.
     <em>Homotopy-coherent algebra via Segal conditions</em>.
     Advances in Mathematics 385, 2021.
+    <a href="https://arxiv.org/abs/1907.03977v3">arXiv</a>.
     <a href="https://doi.org/10.1016/j.aim.2021.107733">DOI</a>.
   </li>
 
-  <li id="ref-Cno25">
-    <span class="ref-label">[Cno25]</span>
+  <li id="ref-CH22">
+    <span class="ref-label">[CH22]</span>
+    <strong>Hongyi&nbsp;Chu</strong> and <strong>Rune&nbsp;Haugseng</strong>.
+    <em>Free algebras through Day convolution</em>.
+    Algebraic &amp; Geometric Topology 22, 2022.
+    <a href="https://arxiv.org/abs/2006.08269v2">arXiv</a>.
+    <a href="https://doi.org/10.2140/agt.2022.22.3401">DOI</a>.
+  </li>
+
+  <li id="ref-Cno26">
+    <span class="ref-label" id="ref-Cno25">[Cno26]</span>
     <strong>Bastiaan&nbsp;Cnossen</strong>.
-    <em>An ∞-categorical introduction to Stable Homotopy Theory and Higher Algebra</em>.
-    2025.
-    <a href="https://drive.google.com/file/d/1ivHDIqclbg2hxmUEMTqmj2TnsAHQxVg9/view">PDF</a>.
+    <em>Stable Homotopy Theory and Higher Algebra. An ∞-categorical introduction</em>.
+    10 December 2026.
+    <a href="https://animarium.org/stable-homotopy-higher-algebra/chapter/operads-the-heuristics/index.html">Chapter 12</a>.
+    <a href="https://animarium.org/stable-homotopy-higher-algebra.pdf">PDF</a>.
   </li>
 
   <li id="ref-HA">
@@ -781,6 +399,6 @@ One can analogously define $\mathsf{Mod}_A$, $\mathsf{RMod}_A$, and $_B\mathsf{B
     and <strong>Jan&nbsp;Steinebrunner</strong>.
     <em>Envelopes for Algebraic Patterns</em>.
     arXiv:2208.07183, 2024.
-    <a href="https://arxiv.org/abs/2208.07183">arXiv</a>.
+    <a href="https://arxiv.org/abs/2208.07183v2">arXiv</a>.
   </li>
 </ul>
