@@ -1,5 +1,5 @@
 ---
-title: "合成范畴论与类型论"
+title: "综合范畴论与类型论"
 slug: synthetic-category-theory-and-type-theory
 date: 2025-12-24
 lastmod: 2026-12-15
@@ -7,7 +7,7 @@ isCJKLanguage: true
 math: true
 draft: false
 description: "在 BG 上拉回两个点，为什么有时得到一个点，有时却得到整个群 G？从同构的提升谈到道路归纳和弱分解系统。"
-tags: [合成范畴论, 类型论, 高阶范畴论]
+tags: [综合范畴论, 类型论, 高阶范畴论]
 categories: [数学]
 ShowToc: true
 TocOpen: false
@@ -20,7 +20,7 @@ comments: true
 \]
 这里 $BG$ 是只有一个对象 $\bullet$、自同构群为 $G$ 的群胚，$\ast$ 是终群胚。可是把两份 $\ast\to BG$ 写下来，在群胚范畴里直接作拉回，我只算出一个点。那些 $g\in G$ 跑到哪里去了？
 
-第二次习题课上，我问了 Tashi 两个问题。合成范畴论里的 isofibration 该怎么理解？在这里我们还有弱分解系统（weak factorization system）吗？谢谢 Tashi 当时给我的解答。现在我想从上面这个计算谈起。
+第二次习题课上，我问了 Tashi 两个问题。综合范畴论里的 isofibration 该怎么理解？在这里我们还有弱分解系统（weak factorization system）吗？谢谢 Tashi 当时给我的解答。现在我想从上面这个计算谈起。
 
 ## 同构的提升 {#display-maps-and-isofibrations}
 
@@ -57,7 +57,7 @@ comments: true
 
 ## 依值类型与纤维化 {#type-theory}
 
-但在合成范畴论里，难道还要先把每个对象都写成普通范畴，才知道哪些映射是纤维化吗？
+但在综合范畴论里，难道还要先把每个对象都写成普通范畴，才知道哪些映射是纤维化吗？
 
 <span id="synthetic-category-theory"></span>在《Synthetic Category Theory》讲义的写法里，外部范畴 $\mathcal E$ 一开始就配备了一类映射 $\mathcal F$。讲义把这些映射叫作 isofibrations，讨论一般的 clan 时简称为纤维化。$\mathcal E$ 有终对象，所有同构和到终对象的映射都属于 $\mathcal F$。纤维化可以复合，也可以沿任意映射作拉回，拉回后仍是纤维化。普通范畴和刚才定义的同构纤维化给出一个例子。[^clan]
 
@@ -130,7 +130,7 @@ comments: true
     P(B)=(x,y:B,\ p:x=_B y).
 \]
 此时 $r$ 把 $x$ 送到 $(x,x,\mathrm{refl}_x)$，而 $(d_0,d_1)$ 忘掉 $p$，两者复合仍然是对角映射。
-对合成范畴 $B$，为什么可以用同构来理解这里的道路？从一条道路得到一个同构很自然，自反项对应恒等同构。要说明这一步给出了等价，就用到讲义里的 Rezk 公理。它要求 $B\to\operatorname{Iso}(B)$ 是等价。由此得到 $P(B)$ 与 $\operatorname{Iso}(B)$ 在 $B\times B$ 上的纤维等价。固定端点以后，连接 $x,y$ 的道路就等价于从 $x$ 到 $y$ 的同构。[^rezk]
+对综合范畴 $B$，为什么可以用同构来理解这里的道路？从一条道路得到一个同构很自然，自反项对应恒等同构。要说明这一步给出了等价，就用到讲义里的 Rezk 公理。它要求 $B\to\operatorname{Iso}(B)$ 是等价。由此得到 $P(B)$ 与 $\operatorname{Iso}(B)$ 在 $B\times B$ 上的纤维等价。固定端点以后，连接 $x,y$ 的道路就等价于从 $x$ 到 $y$ 的同构。[^rezk]
 
 现在取 $B$ 上的依值类型 $D$。给定 $z:D(x)$ 和道路 $p:x=_B y$，我们想在 $D(y)$ 里找一个项。如果 $p$ 是自反项，就还取 $z$。**道路归纳**（path induction，记作 $J$）把这一取法延拓到所有的 $(y,p)$，给出沿 $p$ 的搬运
 \[
@@ -205,7 +205,7 @@ comments: true
 对 $(x',p)$ 作道路归纳，保留后面的依值变量。自反情形下 $p_!y\equiv y$，于是可以再对 $(y',q)$ 作道路归纳。每一步在自反项处都按计算规则化简。这样逐个增加变量就得到上面用的规则，无须把整个语境与一个依值和视作判断相同。
 {{< /proof >}}
 
-### 合成范畴论中的右类 {#right-class}
+### 综合范畴论中的右类 {#right-class}
 
 回到习题课上的问题。讲义里的 $\mathcal E$ 还有一个 tribe 结构。取 $\mathcal F$ 为指定的纤维化，$\mathcal L$ 中的映射称为 anodyne。tribe 的一条公理正是每个映射都可以分解成一个 anodyne 映射和一个纤维化。另一条要求沿纤维化拉回 anodyne 映射后仍是 anodyne。单用前一条和刚才的提升性质，我们就得到了弱分解系统 $(\mathcal L,\mathcal R)$。[^tribe]
 
