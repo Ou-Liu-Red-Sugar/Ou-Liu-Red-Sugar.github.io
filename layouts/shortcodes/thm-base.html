@@ -7,6 +7,11 @@
 
   {{- /* stable inputs */ -}}
   {{- $kind := printf "%v" (.kind | default "Theorem") -}}
+  {{- $label := $kind -}}
+  {{- if eq $page.Lang "zh" -}}
+    {{- $labels := dict "Theorem" "定理" "Proposition" "命题" "Lemma" "引理" "Corollary" "推论" "Definition" "定义" "Example" "例" "Construction" "构造" -}}
+    {{- $label = index $labels $kind | default $kind -}}
+  {{- end -}}
   {{- $title := $ctx.Get "title" -}}
   {{- if $title -}}{{- $title = printf "%v" $title -}}{{- end -}}
 
@@ -85,7 +90,7 @@
   {{- if $idParam -}}
     {{- $registry := default (dict) ($page.Store.Get $registryKey) -}}
     {{- $entry := dict
-        "kind"   $kind
+        "kind"   $label
         "group"  $group
         "number" $number
         "star"   $star
@@ -99,9 +104,13 @@
   <div class="thm-block kind-{{ lower $kind }}{{ if $star }} thm-star{{ end }}{{ if $title }} has-title{{ end }}"{{ if $anchor }} id="{{ $anchor }}"{{ end }}>
     <div class="thm-header">
       <span class="thm-title">
-        {{ $kind }}
+        {{ $label }}
         {{- if and (not $star) $number }} {{ $number }}{{ end -}}
-        {{- with $title }} ({{ . }}){{ end -}}.
+        {{- if eq $page.Lang "zh" -}}
+          {{- with $title }}（{{ . }}）{{ end -}}
+        {{- else -}}
+          {{- with $title }} ({{ . }}){{ end -}}.
+        {{- end -}}
       </span>
     </div>
     <div class="thm-body">

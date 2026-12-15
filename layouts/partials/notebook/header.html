@@ -42,7 +42,10 @@
       </button>
       {{ $other := cond $zh "en" "zh" }}{{ $link := printf "/%s/" $other }}
       {{ if eq .Section "forest" }}{{ $link = printf "/%s/forest/" $other }}{{ end }}
-      {{ if eq .Section "notes" }}{{ $link = printf "/%s/notes/" $other }}{{ end }}
+      {{ if eq .Section "notes" }}
+        {{ $link = printf "/%s/notes/" $other }}
+        {{ range where .Translations "Lang" $other }}{{ $link = .RelPermalink }}{{ end }}
+      {{ end }}
       {{ if eq .Section "notebook" }}{{ $link = printf "/%s/notebook/" $other }}{{ end }}
       {{ if $isAbout }}{{ $link = printf "/%s/about/" $other }}{{ end }}
       {{ if eq .Layout "search" }}{{ $link = printf "/%s/search/" $other }}{{ end }}

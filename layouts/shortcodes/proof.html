@@ -1,7 +1,9 @@
 <details class="math-env proof">
     <summary class="env-title">
   <em>
-    {{- if .Get 0 -}}
+    {{- if eq .Page.Lang "zh" -}}
+      {{- .Get 0 | default (.Get "title") | default "证明" -}}
+    {{- else if .Get 0 -}}
       {{- (.Get 0) | strings.TrimSuffix "." -}}.
     {{- else if .Get "title" -}}
       {{- (.Get "title") | strings.TrimSuffix "." -}}.

@@ -6,7 +6,7 @@
 */ -}}
 
 {{- define "main" -}}
-<article class="post-single">
+<article class="post-single"{{ if and (eq .Section "notes") .Params.math }} data-math-note{{ end }}>
 
   {{- /* Breadcrumbs (you add/maintain layouts/partials/breadcrumbs.html) */ -}}
   {{- partial "breadcrumbs.html" . -}}

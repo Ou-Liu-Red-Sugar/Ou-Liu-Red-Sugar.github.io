@@ -72,6 +72,25 @@ main, .content{ background: transparent; }
   margin-bottom: 0.4em !important;
 }
 
+[data-math-note] :is(.post-title, h2, h3){ text-wrap: balance; }
+[data-lang="zh"] [data-math-note] .post-title{
+  font-size: clamp(1.7rem, 9vw, 2.45rem) !important;
+}
+[data-math-note] .post-content [id]{ scroll-margin-top: 6rem; }
+[data-math-note] .thm-ref{ white-space: nowrap; }
+
+/* Keep the text, theorem labels and monochrome diagrams legible in dark mode. */
+html[data-theme="dark"] [data-math-note]{ --muted-ink: var(--ink-soft); }
+html[data-theme="dark"] [data-math-note] :is(.env-title, .thm-title),
+html[data-theme="dark"] [data-math-note] details.proof > summary.env-title::before{
+  color: var(--ink);
+}
+html[data-theme="dark"] [data-math-note] :is(.thm-block, .math-env, .proof > .env-content){
+  background: var(--surface);
+  border-left-color: var(--accent);
+}
+html[data-theme="dark"] [data-math-note] .tikzcd-img{ filter: invert(1); }
+
 /* Wiki entry title uses its own class — keep in sync. */
 .wiki-entry-title{
   font-size: 2.45rem !important;

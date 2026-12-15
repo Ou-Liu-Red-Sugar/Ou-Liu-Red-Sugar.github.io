@@ -2,7 +2,7 @@
 {{- $zh := eq .Lang "zh" -}}
 {{- $root := eq .RelPermalink (printf "/%s/notes/" .Lang) -}}
 {{- $pdfs := sort (where .Site.Data.notes_pdfs "lang" .Lang) "weight" -}}
-{{- $online := where .Site.RegularPages "Section" "notes" -}}
+{{- $online := where (where .Site.RegularPages "Section" "notes") "Params.math" true -}}
 <article class="section-page notes-page">
   <header class="page-head">
     <p class="kicker">{{ if $zh }}中文 · 讲义与讲稿{{ else }}English · lecture and seminar notes{{ end }}</p>
@@ -10,13 +10,32 @@
     {{ with .Params.description }}<p class="page-deck">{{ . | markdownify }}</p>{{ end }}
     {{ if $root }}
     {{ $latest := "" }}{{ range $pdfs }}{{ with .updated }}{{ if gt . $latest }}{{ $latest = . }}{{ end }}{{ end }}{{ end }}
+    {{ range $online }}{{ $updated := .Lastmod.Format "2006-01-02" }}{{ if gt $updated $latest }}{{ $latest = $updated }}{{ end }}{{ end }}
     <dl class="page-facts">
       <div><dt>{{ if $zh }}PDF 讲义{{ else }}PDF notes{{ end }}</dt><dd>{{ len $pdfs }}<small>{{ if $zh }}份{{ end }}</small></dd></div>
-      {{ with $online }}<div><dt>{{ if $zh }}在线页面{{ else }}Online notes{{ end }}</dt><dd>{{ len . }}<small>{{ if $zh }}篇{{ end }}</small></dd></div>{{ end }}
+      {{ with $online }}<div><dt>{{ if $zh }}在线笔记{{ else }}Online notes{{ end }}</dt><dd>{{ len . }}<small>{{ if $zh }}篇{{ end }}</small></dd></div>{{ end }}
       {{ with $latest }}<div><dt>{{ if $zh }}最近更新{{ else }}Last updated{{ end }}</dt><dd class="is-text">{{ . }}</dd></div>{{ end }}
     </dl>
     {{ end }}
   </header>
+  {{ if and $root $zh }}{{ with $online }}
+  <section aria-labelledby="notes-online-title">
+    <h2 class="section-label" id="notes-online-title">在线笔记</h2>
+    <ol class="lecture-list">
+      {{ range $i, $page := .ByLastmod.Reverse }}
+      <li class="lecture tone-{{ mod $i 4 }}">
+        <a class="lecture-cover" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true"><span>笔记 · HTML</span><strong>{{ .Title }}</strong></a>
+        <div>
+          <p class="lecture-meta"><span>HTML</span><span>中文</span><span>更新于 {{ .Lastmod.Format "2006-01-02" }}</span></p>
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p class="lecture-desc">{{ .Description }}</p>
+          <p class="lecture-links"><a href="{{ .RelPermalink }}">阅读中文版 {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a>{{ range where .Translations "Lang" "en" }}<a href="{{ .RelPermalink }}" hreflang="en" lang="en">English {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a>{{ end }}</p>
+        </div>
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+  {{ end }}{{ end }}
   {{ if $root }}{{ with $pdfs }}
   <section aria-labelledby="notes-pdfs-title">
     <h2 class="section-label" id="notes-pdfs-title">{{ if $zh }}PDF 讲义与讲稿{{ else }}PDF notes &amp; talks{{ end }}</h2>

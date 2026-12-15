@@ -8,19 +8,16 @@
 
 {{- $page := .Page -}}
 {{- $inSchema := $page.Scratch.Get "IN_SCHEMA_JSON" -}}
-{{- if $inSchema -}}
-  {{- /* schema_json: keep it inert */ -}}
-  <span class="thm-ref">{{ $id }}</span>
-  {{- return -}}
-{{- end -}}
-
 {{- $registryKey := printf "thm_registry:%s" $page.RelPermalink -}}
 {{- $missingKey  := printf "thm_missing:%s"  $page.RelPermalink -}}
 
 {{- $registry := default (dict) ($page.Store.Get $registryKey) -}}
 {{- $e := index $registry $id -}}
 
-{{- if $e -}}
+{{- if $inSchema -}}
+  {{- /* schema_json: keep it inert */ -}}
+  <span class="thm-ref">{{ $id }}</span>
+{{- else if $e -}}
   {{- /* resolved immediately */ -}}
   {{- $kind := printf "%v" (index $e "kind") -}}
   {{- $num := printf "%v" (index $e "number") -}}
@@ -68,8 +65,7 @@
   {{- else -}}
     <span class="thm-ref">{{ $text }}</span>
   {{- end -}}
-  {{- return -}}
-{{- end -}}
+{{- else -}}
 
 {{- /* unresolved now: record missing (as map) and emit a pending anchor to be filled by footer JS */ -}}
 {{- $raw := $page.Store.Get $missingKey -}}
@@ -88,3 +84,4 @@
 {{- end -}}
 
 <a class="thm-ref thm-ref-pending" data-thm-id="{{ $id }}" data-thm-fmt="{{ $fmt }}" href="#"></a>
+{{- end -}}
