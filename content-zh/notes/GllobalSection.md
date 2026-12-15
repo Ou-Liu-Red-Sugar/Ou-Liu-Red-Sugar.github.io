@@ -6,7 +6,7 @@ lastmod: 2026-12-15
 isCJKLanguage: true
 math: true
 draft: false
-description: "射影直线上没有非零的整体正则微分，微分层的一阶上同调却是一维的。这一维从哪里来？"
+description: "在经典导出范畴里，射影直线上的一个非零态射限制到两张标准仿射图上都成了零。黏合时漏掉了什么？"
 tags:
   - 下降
   - Barr–Beck–Lurie
@@ -37,12 +37,31 @@ comments: true
 \]
 它的零次上同调仍然是 $\mathcal F(X)$，一次上同调是 $\operatorname{coker}\delta$。我们知道，两个截面只要在交上相等，就能黏起来。可交上的每个截面都能写成两个限制之差吗？
 
-取 $X=\mathbf P^1_k$，$\mathcal F=\Omega^1_{X/k}\simeq\mathcal O(-2)$。在两张标准仿射图 $U=\Spec k[t]$ 和 $V=\Spec k[u]$ 的交上，$u=t^{-1}$，所以 $du=-t^{-2}dt$。于是
+## 射影直线上的扭曲层 {#twisting-sheaf}
+
+设 $k$ 是域。我们在 $X=\mathbf P^1_k$ 上用点函子（functor of points）定义线丛 $\mathcal F=\mathcal O_X(-2)$。对任意交换 $k$-代数 $A$，$X$ 的一个 $A$-点 $x=[a_0:a_1]$ 由一条商线（quotient line）
 \[
-    \delta\bigl(a(t)\,dt,b(u)\,du\bigr)
-       =\bigl(a(t)+t^{-2}b(t^{-1})\bigr)\,dt.
+    q\colon A^2\twoheadrightarrow L,\qquad a_i=q(e_i)
 \]
-比较 $dt$ 的系数。从 $U$ 来的项给出 $t$ 的所有非负次幂，从 $V$ 来的项给出次数不超过 $-2$ 的幂。两边没有重叠，恰好漏掉了 $t^{-1}$。所以 $\ker\delta=0$，余核却是由 $[dt/t]$ 生成的一维 $k$-向量空间。若 $P_{\mathcal F}$ 满足层条件，它在 $X$ 上就得有这个一次上同调。可是按定义，$P_{\mathcal F}(X)=0$。
+给出，其中 $L$ 是可逆 $A$-模。同构的商线代表同一个点。按[《函子式代数几何》注 4.4.7 的约定](/papers/notes/AG-zh.pdf#page=138)，$\mathcal O_X(1)(x)=L$。于是我们令
+\[
+    \mathcal F(x)=\mathcal O_X(-2)(x)
+    =\operatorname{Hom}_A(L^{\otimes 2},A).
+\]
+沿 $A\to B$ 作基变换得到的点 $x_B$ 对应于商线 $B^2\twoheadrightarrow L\otimes_A B$。由于 $L$ 可逆，$\mathcal F(x_B)\simeq\mathcal F(x)\otimes_A B$。在一个开集上给出 $\mathcal F$ 的截面，就是给每个落在其中的 $A$-点 $x$ 指定这样一个泛函，并要求这些泛函与基变换相容。
+
+在 $a_0$ 生成 $L$ 的开集 $U$ 上，可以写 $a_1=t a_0$，于是 $U=\Spec k[t]$。同样，在 $a_1$ 生成 $L$ 的开集 $V=\Spec k[u]$ 上，$a_0=u a_1$。在这两张图上，分别取 $\eta_0$ 和 $\eta_1$ 为 $\mathcal F$ 的基，约定 $\eta_i(a_i\otimes a_i)=1$。在交上 $u=t^{-1}$，而 $a_1\otimes a_1=t^2(a_0\otimes a_0)$，所以 $\eta_1=t^{-2}\eta_0$。
+
+既然在交上 $a_0$ 和 $a_1$ 都是基，何不把它们各取一次？令 $\omega(a_0\otimes a_1)=1$，就得到截面
+\[
+    \omega=t^{-1}\eta_0=u^{-1}\eta_1.
+\]
+它能写成两个限制之差吗？把两边都用 $\eta_0$ 写出来，
+\[
+    \delta\bigl(f(t)\eta_0,g(u)\eta_1\bigr)
+    =\bigl(f(t)-t^{-2}g(t^{-1})\bigr)\eta_0.
+\]
+从 $U$ 来的项给出所有非负次幂，从 $V$ 来的项给出次数不超过 $-2$ 的幂。两边没有重叠，恰好漏掉了 $\omega$ 所对应的 $t^{-1}$。所以 $\ker\delta=0$，$\operatorname{coker}\delta=k\cdot[\omega]$。若 $P_{\mathcal F}$ 满足层条件，它在 $X$ 上就得有这个一次上同调。可是按定义，$P_{\mathcal F}(X)=0$。
 
 这样看来，确实还要做一次层化。可既然要层化，凭什么只改 $X$ 上的取值，把 $U,V$ 和 $U\cap V$ 上的取值原封不动地留下来？这三个开集都是仿射的。对拟凝聚模来说，这就够了。下面大半篇幅都花在证明这一点上。
 
@@ -56,8 +75,8 @@ comments: true
 \]
 右边先层化，再在开集 $W$ 上取值。左边是导出截面，因而 $H^i(W,\mathcal F)=\pi_{-i}\Gamma(W,\mathcal F)$。$L_XP_{\mathcal F}$ 的上同调层集中在零次，零次上同调层就是原来的 $\mathcal F$。可在一个开集 $W$ 上取值以后，复形 $(L_XP_{\mathcal F})(W)$ 仍然可以有高阶上同调。
 
-{{< proof title="与单射分解的比较" >}}
-取单射分解 $\mathcal F\to I^\bullet$。预层 $W\mapsto I^\bullet(W)$ 满足导出下降。事实上，对 $W$ 的任一开覆盖和每个单射层 $I^q$，增广 Čech 复形是正合的。把覆盖的 Čech 神经逐项取自由 Abel 群层，得到一个增广到 $\mathbb Z[W]$ 的链复形。它在每个茎上都正合，因为任选一个含有该点的覆盖成员就给出了收缩。对这个分解取 $\Hom(-,I^q)$，便得到上面的增广 Čech 复形。由于 $I^\bullet$ 有下界，逐行的正合性给出了整体化所需的等价。
+{{< proof title="与内射消解的比较" >}}
+取 $\mathcal F$ 的一个内射消解（injective resolution）$\mathcal F\to I^\bullet$。预层 $W\mapsto I^\bullet(W)$ 满足导出下降。事实上，对 $W$ 的任一开覆盖和每个内射层 $I^q$，增广 Čech 复形是正合的。对覆盖的 Čech 神经逐项取自由 Abel 群层，就得到 $\mathbb Z[W]$ 的一个消解。正合性可以在茎上检验，任选一个含有该点的覆盖成员就给出了收缩。对这个消解应用 $\Hom(-,I^q)$，便得到上面的增广 Čech 复形。由于 $I^\bullet$ 有下界，逐行的正合性给出了整体化所需的等价。
 
 自然映射 $P_{\mathcal F}\to I^\bullet(-)$ 在上同调预层层化以后诱导同构。这里的复形都有下界，因而得到 $L_XP_{\mathcal F}\simeq I^\bullet(-)$。在 $W$ 上取值就得到通常的导出截面。
 {{< /proof >}}
@@ -73,14 +92,33 @@ comments: true
     \xrightarrow{\partial} H^1(X,\mathcal F)
     \longrightarrow H^1(U,\mathcal F)\oplus H^1(V,\mathcal F).
 \]
-所以 $\partial[dt/t]$ 已经是一个非零上同调类。它能不能生成整个 $H^1$，就看右边的限制映射是不是零。
+### 经典导出范畴中的态射下降 {#descent-for-morphisms}
+
+回到射影直线。两张图上各给一个零态射，它们能黏成几个整体态射？
+
+记 $\mathcal D(W)$ 为 $\mathcal O_W$-模层的导出 $\infty$-范畴，$h\mathcal D(W)$ 为相应的经典导出范畴。由
+\[
+    H^1(X,\mathcal F)\simeq
+    \operatorname{Hom}_{h\mathcal D(X)}(\mathcal O_X,\mathcal F[1]),
+\]
+我们可以把 $\alpha=\partial[\omega]$ 看成态射 $\mathcal O_X\to\mathcal F[1]$。由正合性，$\alpha$ 非零，限制到 $U$ 和 $V$ 上却都成了零。于是 $0$ 和 $\alpha$ 是同一对局部态射的两种黏合。即使固定了源和靶，态射的黏合也不唯一，所以取值于普通范畴的预层 $W\mapsto h\mathcal D(W)$ 不满足 Zariski 下降（Zariski descent）。
+
+这两种黏合差在哪里？我们来看看映射空间
+\[
+    M(W)=\Map_{\mathcal D(W)}(\mathcal O_W,\mathcal F|_W[1]).
+\]
+因为 $M(W)\simeq\Omega^\infty(\Gamma(W,\mathcal F)[1])$，由上面的 Mayer–Vietoris 方块，$M(X)$ 是 $M(U)$ 和 $M(V)$ 在 $M(U\cap V)$ 上的同伦拉回。在 $U$ 和 $V$ 上都取零映射，还要在交上指定一个从零到零的同伦，也就是一条以零为基点的环路。
+
+现在 $\pi_1(M(W),0)\simeq\mathcal F(W)$，所以交上的截面 $\omega$ 恰好给出一个环路类。用常值环路黏合，得到零态射。用 $\omega$ 黏合，得到的就是 $\alpha$。反过来，若一个整体态射在两张图上都零伦，改变两边选取的零伦，交上的环路类就相差一个 $\delta(s_U,s_V)$。这解释了为什么正合列里出现的是 $\operatorname{coker}\delta$。若在每个开集上先取 $\pi_0 M(W)=H^1(W,\mathcal F)$，交上的环路就看不见了。
+
+### 导出 Čech 复形 {#derived-cech}
 
 对一般开覆盖 $\mathfrak U=(U_i)_{i\in I}$，记 $U_{i_0\ldots i_p}=U_{i_0}\cap\cdots\cap U_{i_p}$。把各个交上的导出截面排成余单纯对象
 \[
     C^p(\mathfrak U,\mathcal F)=
     \prod_{i_0,\ldots,i_p}\Gamma(U_{i_0\ldots i_p},\mathcal F).
 \]
-层条件给出 $\Gamma(X,\mathcal F)\simeq\mathrm{Tot}\,C^\bullet(\mathfrak U,\mathcal F)$。右边是**导出 Čech 复形**，其中整体化 $\mathrm{Tot}$ 是沿 $\Delta$ 取极限。
+层条件给出 $\Gamma(X,\mathcal F)\simeq\mathrm{Tot}\,C^\bullet(\mathfrak U,\mathcal F)$。右边是**导出 Čech 复形**，其中整体化（totalisation）$\mathrm{Tot}$ 是沿 $\Delta$ 取极限。
 
 {{< remark id="rmk-naive-cech" title="朴素 Čech 复形" >}}
 若在作整体化以前只取每个交上的 $H^0$，得到的就是朴素 Čech 复形。只要各个交上的高阶上同调都消失，这一步就保留了每一项的全部信息。一般而言，先取 $H^0$ 可能丢掉信息。只用一个开集 $X$ 覆盖自己，朴素 Čech 复形就只给出 $\mathcal F(X)[0]$，而导出 Čech 复形给出 $\Gamma(X,\mathcal F)$。
@@ -94,7 +132,7 @@ comments: true
 
 ### 记号 {#conventions}
 
-以下省去导出函子前的 $\mathrm R$，极限、余极限和张量积都取导出版本。对连合 $\mathbb E_\infty$-环 $R$，记 $\mathrm{Mod}_R$ 为 $R$-模谱的稳定 $\infty$-范畴。若 $R$ 是普通环，这就是 $\mathsf D(R)$。我们记 $\operatorname{Ext}^i_R(M,N)=\pi_{-i}\Hom_R(M,N)$。当 $M,N$ 都连合时，
+以下省去导出函子前的 $\mathrm R$，极限、余极限和张量积都取导出版本。对连合（connective）$\mathbb E_\infty$-环 $R$，记 $\mathrm{Mod}_R$ 为 $R$-模谱的稳定 $\infty$-范畴。若 $R$ 是普通环，这就是 $\mathsf D(R)$。我们记 $\operatorname{Ext}^i_R(M,N)=\pi_{-i}\Hom_R(M,N)$。当 $M,N$ 都连合时，
 \[
     \pi_0(M\otimes_R N)\simeq
     \pi_0 M\otimes_{\pi_0 R}\pi_0 N.
@@ -106,7 +144,7 @@ comments: true
 \[
     \mathcal F_M(A)=M\otimes_R A.
 \]
-通过限制标量，把右边仍看作 $R$-模。这样得到大仿射 Zariski 景 $(\mathrm{Aff}/\Spec R)_{\mathrm{Zar}}$ 上的预层。这里允许仿射谱概形，有限主开覆盖由 $\pi_0 A$ 中生成单位理想的一族元素 $f_1,\ldots,f_r$ 给出。
+这里先沿 $R\to A$ 作纯量扩张（extension of scalars），再作纯量限制（restriction of scalars），把得到的 $A$-模看作 $R$-模。这样得到大仿射 Zariski 景 $(\mathrm{Aff}/\Spec R)_{\mathrm{Zar}}$ 上的预层。这里允许仿射谱概形，有限主开覆盖由 $\pi_0 A$ 中生成单位理想的一族元素 $f_1,\ldots,f_r$ 给出。
 
 {{< theorem id="thm-qcoh-sheaf" title="拟凝聚模是 Zariski 层" >}}
 对任意连合交换环谱 $R$ 和任意 $M\in\mathrm{Mod}_R$，$\mathcal F_M$ 满足 Zariski 下降。也就是说，在每个连合 $R$-代数 $A$ 上，对每个有限主开覆盖 $(D(f_i))_i$，都有等价
@@ -144,11 +182,11 @@ comments: true
 沿用 Mathew 的记号，设 $\mathcal C$ 是稳定可表现对称幺半 $\infty$-范畴，张量积对每个变量都保持余极限。我们关心的例子是 $\mathcal C=\mathrm{Mod}_A$。
 
 {{< definition id="def-thick-tensor-ideal" title="厚张量理想" >}}
-由 $B\in\mathrm{CAlg}(\mathcal C)$ 生成的**厚张量理想** $\langle B\rangle$ 是包含 $B$ 的最小全子范畴，对有限极限、有限余极限、回缩以及与任意对象作张量积封闭。
+由 $B\in\mathrm{CAlg}(\mathcal C)$ 生成的**厚张量理想**（thick tensor ideal）$\langle B\rangle$ 是包含 $B$ 的最小全子范畴，对有限极限、有限余极限、回缩以及与任意对象作张量积封闭。
 {{< /definition >}}
 
 {{< definition id="def-descendable" title="可下降代数" >}}
-若张量单位 $\mathbf 1$ 属于 $\langle B\rangle$，就称 $B$ **可下降** {{< cite "mathew-galois" "Def. 3.18" >}}。
+若张量单位 $\mathbf 1$ 属于 $\langle B\rangle$，就称 $B$ **可下降**（descendable）{{< cite "mathew-galois" "Def. 3.18" >}}。
 {{< /definition >}}
 
 回到 $S=\prod_{i=1}^r A_{f_i}$。每个 $A_{f_i}$ 都是 $S$ 作为 $A$-模的回缩，因而属于 $\langle S\rangle$。要从这些局部化构造出 $A$，令
@@ -170,7 +208,7 @@ comments: true
 每一步只用有限极限。随着 $n$ 增大，得到逆向塔 $\cdots\to T_2\to T_1\to T_0$。
 
 {{< definition id="def-pro-constant" title="pro-常值" >}}
-若部分整体化塔在 $\mathrm{Pro}(\mathcal C)$ 中等价于取值为 $Y$ 的常值塔，就称 $Y^\bullet$ 以 $Y$ 为值 **pro-常值**。
+若部分整体化塔在 $\mathrm{Pro}(\mathcal C)$ 中等价于取值为 $Y$ 的常值塔，就称 $Y^\bullet$ 以 $Y$ 为值 **pro-常值**（pro-constant）。
 {{< /definition >}}
 
 pro-常值的塔未必会在某个有限阶段稳定下来。例如，令塔的每一项都是同一个非零对象，转移映射都是零映射。这个塔在 pro-范畴里等价于零，尽管没有一个转移映射是等价。
@@ -329,15 +367,19 @@ $B$ 可下降，当且仅当增广 $\mathbf 1\to B^\bullet$ 诱导 pro-等价
 \]
 其中 $d_1$ 是限制映射的交错和。第 $q$ 行取的是预层 $W\mapsto H^q(W,\mathcal F)$ 的 Čech 复形。若先把这个预层层化，$q>0$ 的行就会全部消失，尽管某个交上的 $H^q$ 完全可能非零。仿射消失则保证，对分离概形的仿射覆盖和拟凝聚系数，这些行在取值时就已经为零了。
 
-### 射影直线上的微分 {#projective-line}
+### 射影直线上的一阶上同调 {#projective-line}
 
-回到 $X=\mathbf P^1_k$。由 {{< thmref "cor-naive-cech-separated" >}}，两张标准仿射图给出的朴素 Čech 复形已经足够。对两开集覆盖，取严格递增指标的 Čech 复形，就是开头的两项复形。于是
+回到 $X=\mathbf P^1_k$。由 {{< thmref "cor-naive-cech-separated" >}}，两张标准仿射图给出的朴素 Čech 复形已经足够。取严格递增的指标，便得到开头的两项复形。于是
 \[
-    H^1(X,\Omega^1_{X/k})
-    \simeq\frac{k[t,t^{-1}]\,dt}{(k[t]+t^{-2}k[t^{-1}])\,dt}
-    =k\cdot[dt/t].
+    H^1(X,\mathcal O_X(-2))
+    \simeq\frac{k[t,t^{-1}]\,\eta_0}{(k[t]+t^{-2}k[t^{-1}])\,\eta_0}
+    =k\cdot[\omega].
 \]
-若只用 $X$ 自己作覆盖，这个类落在 $E_2^{0,1}$ 里，先取普通截面就看不见它了。换成两张仿射图，同一个类落在 $E_2^{1,0}$ 里。此时次数 $1$ 来自 Čech 复形，因而只用交上的一个普通截面 $dt/t$ 就能表示它。
+于是前面的连接同态 $\partial$ 是同构。两张图上的零态射有多少种黏法？恰好与 $k$ 的元素一一对应，沿 $c\omega$ 黏合就得到 $c\alpha$。
+
+也可以把 $\omega$ 写成熟悉的微分。由于 $du=-t^{-2}dt$，两张图上的 $\eta_0\mapsto dt$ 和 $\eta_1\mapsto -du$ 在交上相容，给出同构 $\mathcal O_X(-2)\simeq\Omega^1_{X/k}$。开头把 $a_0\otimes a_1$ 送到 $1$ 的那个泛函，正好对应于 $dt/t$。
+
+若只用 $X$ 自己作覆盖，$\alpha$ 落在 $E_2^{0,1}$ 里，先取普通截面就看不见它了。换成两张仿射图，同一个类落在 $E_2^{1,0}$ 里。此时次数 $1$ 来自 Čech 复形，因而只用交上的一个普通截面 $\omega$ 就能表示它。
 
 ## 与局部环化空间的比较 {#connection-with-the-locally-ringed-space-picture}
 
@@ -346,7 +388,7 @@ $B$ 可下降，当且仅当增广 $\mathbf 1\to B^\bullet$ 诱导 pro-等价
     \mathsf D_{\mathrm{qc}}(X)\simeq
     \lim_{(\Spec A\to X)\in(\mathrm{Aff}/X)^{\mathrm{op}}}\mathrm{Mod}_A,
 \]
-其中转移函子是导出扩张标量。对普通概形 $X$，在仿射开集上取标准 $t$-结构，再沿开覆盖黏合，得到
+其中环同态 $A\to B$ 诱导的转移函子是导出纯量扩张 $M\mapsto M\otimes_A^{\mathbf L}B$。对普通概形 $X$，在仿射开集上取标准 $t$-结构，再沿开覆盖黏合，得到
 \[
     \mathsf D_{\mathrm{qc}}(X)^\heartsuit
     \simeq\mathrm{QCoh}(|X|,\mathcal O_X).
