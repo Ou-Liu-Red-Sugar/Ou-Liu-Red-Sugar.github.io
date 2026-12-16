@@ -1,0 +1,321 @@
+{{- /* Two 1D real-line interactive diagrams for EfimovKTheory.md. Pure CSS, zero JS, offline-safe. */ -}}
+{{- $zh := eq .Page.Lang "zh" -}}
+{{- $kind := .Get 0 -}}
+{{- $way := eq $kind "waybelow" -}}
+{{- $name := printf "ef-%s-%s" .Page.Lang $kind -}}
+{{- $label := cond $zh "半直线 [0, ∞) 上的开闭切除与连续 K-理论" "Open–closed excision on [0, ∞) and continuous K-theory" -}}
+{{- $options := cond $zh (slice "开闭分解" "局部化序列" "取 𝕂<sup>cont</sup>") (slice "Open–closed split" "Localisation" "Apply 𝕂<sup>cont</sup>") -}}
+{{- if $way -}}
+  {{- $label = cond $zh "开区间 (0, 1) 上的紧对象失效与紧态射" "Failure of compact objects and success of compact morphisms on (0, 1)" -}}
+  {{- $options = cond $zh (slice "非紧 (0, 1)" "紧态射 V ⋐ U" "形式拼装 ŷ") (slice "Non-compact" "Compact V ⋐ U" "Assembly ŷ") -}}
+<style>
+.ef-fig {
+  --ef-ink:#142e37; --ef-dim:#465e66; --ef-blue:#1d587e; --ef-red:#9a2846; --ef-line:#c3d0cf;
+  --ef-paper:#fffefa; --ef-green:#135946; --ef-wash:#e5f2ed; --ef-rose:#f9e8e9;
+  width:100%; max-width:44rem; margin:1.6rem auto 1.8rem; padding:1rem clamp(6px,2vw,18px);
+  background:var(--ef-paper);color:var(--ef-ink);border-block:1px solid var(--ef-line);
+  break-inside:avoid; font:normal 15px/1.55 system-ui,"Noto Sans CJK SC","STIX Two Math","Cambria Math","DejaVu Serif","Noto Sans Math",sans-serif;
+  text-align:center;container-type:inline-size
+}
+html[data-theme="dark"] .ef-fig {
+  --ef-ink:#ebf4f0; --ef-dim:#c0cfcf; --ef-blue:#94ccf4; --ef-red:#ffb5c6; --ef-line:#526c6d;
+  --ef-paper:#122227; --ef-green:#a1e0c0; --ef-wash:#234338; --ef-rose:#482739;
+}
+@media(prefers-color-scheme:dark) {
+  html:not([data-theme]) .ef-fig {
+    --ef-ink:#ebf4f0; --ef-dim:#c0cfcf; --ef-blue:#94ccf4; --ef-red:#ffb5c6; --ef-line:#526c6d;
+    --ef-paper:#122227; --ef-green:#a1e0c0; --ef-wash:#234338; --ef-rose:#482739;
+  }
+}
+.ef-fig,.ef-fig * {box-sizing:border-box}
+.ef-fig .ef-switch {display:none}
+.ef-fig .ef-switch label {display:block;position:relative;cursor:pointer;margin:0}
+.ef-fig .ef-switch input {position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:pointer;opacity:0}
+.ef-fig .ef-switch label > span {display:inline-flex;align-items:center;justify-content:center;padding:5px 13px;min-height:38px;line-height:1.25;
+  border:1px solid var(--ef-line);border-radius:6px;white-space:nowrap;color:var(--ef-ink);font-weight:500}
+.ef-fig .ef-switch sup {font-size:.72em;line-height:0;vertical-align:super}
+.ef-fig .ef-switch input:checked+span {background:var(--ef-green);color:var(--ef-paper);border-color:var(--ef-green)}
+.ef-fig .ef-switch input:focus-visible+span {outline:2px solid var(--ef-blue);outline-offset:3px}
+.ef-fig .ef-switch label:hover > span {border-color:var(--ef-green)}
+.ef-fig .ef-states {margin:.55rem auto 0}
+.ef-fig .ef-frame {display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ef-fig .ef-frame text {text-anchor:middle;fill:currentColor;font:normal 18.5px "Times New Roman","Noto Serif","STIX Two Math","STIXGeneral","Cambria Math","DejaVu Serif","Noto Sans Math",serif}
+.ef-fig .ef-frame .ef-sm {font-size:14.5px}
+.ef-fig .ef-frame .ef-xs {font-size:13.5px}
+.ef-fig .ef-frame .ef-sub {font-size:12px;font-style:normal}
+.ef-fig .ef-frame .ef-sup {font-size:11.5px;font-style:normal}
+.ef-fig .ef-frame .ef-it {font-style:italic}
+.ef-fig .ef-stroke {stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.ef-fig .ef-axis {stroke:var(--ef-line);fill:none;stroke-width:1.4;stroke-linecap:round}
+.ef-fig .ef-bar-line {stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round}
+.ef-fig .ef-open {fill:var(--ef-paper);stroke:currentColor;stroke-width:2}
+.ef-fig .ef-closed {fill:currentColor;stroke:none}
+.ef-fig .ef-dim {color:var(--ef-dim)}
+.ef-fig .ef-blue {color:var(--ef-blue)}
+.ef-fig .ef-red {color:var(--ef-red)}
+.ef-fig .ef-green {color:var(--ef-green)}
+.ef-fig .ef-bar {display:inline-block;border-top:1px solid currentColor;padding-top:.03em;line-height:1.05}
+.ef-fig .ef-0,.ef-fig .ef-2 {display:none}
+.post-content figure.ef-fig > figcaption {font:normal 15px/1.6 system-ui,"Noto Sans CJK SC","STIX Two Math","Cambria Math","DejaVu Serif","Noto Sans Math",sans-serif;
+  margin:.4rem auto 0;max-width:38rem;color:var(--ef-dim);text-align:center;text-wrap:pretty}
+.ef-fig figcaption b {font-weight:600;color:var(--ef-ink)}
+.ef-fig figcaption sup,.ef-fig figcaption sub {font-size:.72em;line-height:0}
+@supports selector(figure:has(input:checked)) {
+  .ef-fig .ef-switch {display:flex;align-items:center;justify-content:center;gap:.45rem;flex-wrap:wrap}
+  .ef-fig:has(input[value="0"]:checked) .ef-1,.ef-fig:has(input[value="2"]:checked) .ef-1 {display:none}
+  .ef-fig:has(input[value="0"]:checked) .ef-0,.ef-fig:has(input[value="2"]:checked) .ef-2 {display:inline}
+}
+@container (max-width:400px) {
+  .ef-fig .ef-switch {gap:5px}
+  .ef-fig .ef-switch label > span {font-size:14px;padding:5px 9px}
+  .post-content figure.ef-fig > figcaption {font-size:14px}
+}
+@media(max-height:520px) and (orientation:landscape) {
+  .ef-fig {padding-block:6px}
+  .ef-fig .ef-frame {max-height:50vh}
+  .ef-fig .ef-states {margin-top:.18rem}
+  .post-content figure.ef-fig > figcaption {margin-top:0;font-size:14px;line-height:1.35}
+}
+@media print {
+  .ef-fig {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .ef-fig .ef-switch {display:none}
+  .ef-fig .ef-0,.ef-fig .ef-2 {display:none!important}
+  .ef-fig .ef-1 {display:inline!important}
+}
+.post-content .ef-aside {margin:1.05em 0;min-width:0;color:var(--secondary,var(--muted));font-size:.96em}
+.post-content .ef-aside > summary {width:fit-content;max-width:100%;cursor:pointer;
+  font:500 .93em/1.55 system-ui,"Noto Sans CJK SC",sans-serif;color:inherit;text-wrap:pretty}
+.post-content .ef-aside > summary:hover,.post-content .ef-aside[open] > summary {color:var(--primary,var(--ink))}
+.post-content .ef-aside > summary:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+.post-content .ef-aside[open] {margin-bottom:1.7em}
+.post-content .ef-aside a.citation {white-space:normal}
+@media print {
+  .post-content .ef-aside::details-content {display:block;content-visibility:visible;height:auto}
+  .post-content .ef-aside {color:inherit}
+}
+</style>
+{{- end -}}
+<figure class="ef-fig ef-{{ $kind }}" aria-label="{{ $label }}">
+  <div class="ef-switch" role="radiogroup" aria-label="{{ $label }}">
+    {{- range $i,$option := $options }}
+    <label><input type="radio" name="{{ $name }}" value="{{ $i }}"{{ if eq $i 1 }} checked{{ end }}><span><span>{{ $option | safeHTML }}</span></span></label>
+    {{- end }}
+  </div>
+  <div class="ef-states">
+  {{- if $way }}
+    <svg class="ef-frame" viewBox="0 0 436 176" role="img" aria-label="{{ $label }}">
+      <path class="ef-axis" d="M24 134H402"/>
+      <text x="416" y="139" class="ef-dim ef-sm">ℝ</text>
+      <g class="ef-0">
+        <rect x="76" y="34" width="56" height="100" fill="var(--ef-rose)"/>
+        <rect x="300" y="34" width="56" height="100" fill="var(--ef-rose)" opacity=".55"/>
+        <g class="ef-blue">
+          <path class="ef-bar-line" d="M76 48H356"/>
+          <circle class="ef-open" cx="76" cy="48" r="4.5"/>
+          <circle class="ef-open" cx="356" cy="48" r="4.5"/>
+          <text x="216" y="30" class="ef-sm"><tspan class="ef-it">j</tspan><tspan class="ef-sub" dy="4"><tspan class="ef-it">U</tspan>!</tspan><tspan dy="-4">𝕊</tspan></text>
+          <circle class="ef-closed" cx="104" cy="48" r="4.2"/>
+          <text x="104" y="32" class="ef-sm">𝕊</text>
+        </g>
+        <g class="ef-green">
+          <path class="ef-bar-line" d="M132 92H300"/>
+          <circle class="ef-open" cx="132" cy="92" r="4.5"/>
+          <circle class="ef-open" cx="300" cy="92" r="4.5"/>
+          <text x="216" y="78" class="ef-sm"><tspan class="ef-it">j</tspan><tspan class="ef-sub" dy="4"><tspan class="ef-it">U</tspan><tspan font-size="9.5" dy="2" class="ef-it">n</tspan><tspan dy="-2">!</tspan></tspan><tspan dy="-4">𝕊</tspan></text>
+        </g>
+        <g class="ef-red">
+          <path class="ef-stroke" stroke-dasharray="3 4" d="M104 54V80M104 104V128"/>
+          <text x="104" y="97" class="ef-sm">0</text>
+          <circle class="ef-closed" cx="104" cy="134" r="4.4"/>
+          <text x="104" y="158" class="ef-sm ef-it">x</text>
+        </g>
+        <g class="ef-dim">
+          <path class="ef-axis" d="M76 130V138M132 130V138M300 130V138M356 130V138"/>
+          <text x="76" y="158" class="ef-sm">0</text>
+          <text x="132" y="158" class="ef-sm">1/<tspan class="ef-it">n</tspan></text>
+          <text x="300" y="158" class="ef-sm">1 − 1/<tspan class="ef-it">n</tspan></text>
+          <text x="356" y="158" class="ef-sm">1</text>
+        </g>
+      </g>
+      <g class="ef-1">
+        <text x="58" y="40" class="ef-blue ef-xs">Γ(<tspan class="ef-it">U</tspan>, colim <tspan class="ef-it">F</tspan><tspan class="ef-sub" dy="3">i</tspan><tspan dy="-3">)</tspan></text>
+        <path class="ef-stroke ef-dim" d="M118 35H142m-6-4 6 4-6 4"/>
+        <rect x="148" y="14" width="136" height="44" rx="8" fill="var(--ef-wash)"/>
+        <g class="ef-green">
+          <text x="216" y="31" class="ef-xs">Γ(<tspan class="ef-it">K</tspan>, colim <tspan class="ef-it">F</tspan><tspan class="ef-sub" dy="3">i</tspan><tspan dy="-3">)</tspan></text>
+          <text x="216" y="50" class="ef-xs">≃ colim Γ(<tspan class="ef-it">K</tspan>, <tspan class="ef-it">F</tspan><tspan class="ef-sub" dy="3">i</tspan><tspan dy="-3">)</tspan></text>
+          <path class="ef-stroke" stroke-dasharray="3 4" d="M216 58V90"/>
+        </g>
+        <path class="ef-stroke ef-dim" d="M290 35H314m-6-4 6 4-6 4"/>
+        <text x="376" y="40" class="ef-xs">colim Γ(<tspan class="ef-it">V</tspan>, <tspan class="ef-it">F</tspan><tspan class="ef-sub" dy="3">i</tspan><tspan dy="-3">)</tspan></text>
+        <g class="ef-blue">
+          <path class="ef-bar-line" d="M76 98H356"/>
+          <circle class="ef-open" cx="76" cy="98" r="4.5"/>
+          <circle class="ef-open" cx="356" cy="98" r="4.5"/>
+          <text x="110" y="86" class="ef-sm ef-it">U</text>
+        </g>
+        <g class="ef-green">
+          <rect x="146" y="91" width="140" height="14" rx="4" fill="var(--ef-wash)" stroke="var(--ef-green)" stroke-width="1.4"/>
+          <path class="ef-bar-line" d="M146 98H286"/>
+          <circle class="ef-closed" cx="146" cy="98" r="4.8"/>
+          <circle class="ef-closed" cx="286" cy="98" r="4.8"/>
+          <text x="216" y="124" class="ef-sm"><tspan class="ef-it">V</tspan> ⊂ <tspan class="ef-it">K</tspan></text>
+        </g>
+        <g class="ef-dim">
+          <path class="ef-axis" d="M76 130V138M146 130V138M286 130V138M356 130V138"/>
+          <text x="76" y="158" class="ef-sm">0</text>
+          <text x="146" y="158" class="ef-sm">1/4</text>
+          <text x="286" y="158" class="ef-sm">3/4</text>
+          <text x="356" y="158" class="ef-sm">1</text>
+        </g>
+      </g>
+      <g class="ef-2">
+        <g class="ef-blue">
+          <text x="216" y="24" class="ef-sm"><tspan class="ef-it">ŷ</tspan>(<tspan class="ef-it">j</tspan><tspan class="ef-sub" dy="3"><tspan class="ef-it">U</tspan>!</tspan><tspan dy="-3">𝕊) ≃ “colim” </tspan><tspan class="ef-it">j</tspan><tspan class="ef-sub" dy="3"><tspan class="ef-it">U</tspan><tspan font-size="9.5" dy="2" class="ef-it">n</tspan><tspan dy="-2">!</tspan></tspan><tspan dy="-3">𝕊</tspan></text>
+          <path class="ef-stroke" style="stroke-width:1.5" d="M76 42V36H210l6-5 6 5H356V42"/>
+        </g>
+        <g class="ef-green">
+          <text x="52" y="46" class="ef-sm">⋮</text>
+          <rect x="132" y="54" width="168" height="12" rx="4" fill="var(--ef-wash)"/>
+          <path class="ef-bar-line" d="M132 60H300"/>
+          <circle class="ef-open" cx="132" cy="60" r="4.2"/>
+          <circle class="ef-open" cx="300" cy="60" r="4.2"/>
+          <path class="ef-stroke" stroke-dasharray="3 3" d="M122 60H94m6-4-6 4 6 4M310 60H338m-6-4 6 4-6 4"/>
+          <text x="52" y="64" class="ef-sm"><tspan class="ef-it">U</tspan><tspan class="ef-sub" dy="3">5</tspan></text>
+          <path class="ef-bar-line" d="M146 84H286"/>
+          <circle class="ef-open" cx="146" cy="84" r="4.2"/>
+          <circle class="ef-open" cx="286" cy="84" r="4.2"/>
+          <text x="52" y="88" class="ef-sm"><tspan class="ef-it">U</tspan><tspan class="ef-sub" dy="3">4</tspan></text>
+          <path class="ef-bar-line" d="M169 108H263"/>
+          <circle class="ef-open" cx="169" cy="108" r="4.2"/>
+          <circle class="ef-open" cx="263" cy="108" r="4.2"/>
+          <text x="52" y="112" class="ef-sm"><tspan class="ef-it">U</tspan><tspan class="ef-sub" dy="3">3</tspan></text>
+        </g>
+        <g class="ef-blue">
+          <path class="ef-bar-line" d="M76 134H356" opacity=".45"/>
+          <circle class="ef-open" cx="76" cy="134" r="4.5"/>
+          <circle class="ef-open" cx="356" cy="134" r="4.5"/>
+          <text x="216" y="158" class="ef-sm"><tspan class="ef-it">U</tspan> = (0, 1)</text>
+        </g>
+        <g class="ef-dim">
+          <text x="76" y="158" class="ef-sm">0</text>
+          <text x="356" y="158" class="ef-sm">1</text>
+        </g>
+      </g>
+    </svg>
+  {{- else }}
+    <svg class="ef-frame" viewBox="0 0 436 176" role="img" aria-label="{{ $label }}">
+      <g class="ef-0">
+        <text x="80" y="58" class="ef-blue">(0, ∞)</text>
+        <text x="218" y="58">[0, ∞)</text>
+        <text x="356" y="58" class="ef-green">{0}</text>
+        <g class="ef-blue">
+          <path class="ef-stroke" d="M122 45a4 4 0 0 0 0 8H170m-7-4.5 7 4.5-7 4.5"/>
+          <text x="146" y="40" class="ef-sm ef-it">j</text>
+        </g>
+        <g class="ef-green">
+          <path class="ef-stroke" d="M314 45a4 4 0 0 1 0 8H266m7-4.5-7 4.5 7 4.5"/>
+          <text x="290" y="40" class="ef-sm"><tspan class="ef-it">i</tspan><tspan class="ef-sub" dy="3">0</tspan></text>
+        </g>
+        <g class="ef-blue">
+          <path class="ef-bar-line" d="M49 114H122m-7-4.5 7 4.5-7 4.5"/>
+          <circle class="ef-open" cx="44" cy="114" r="4.6"/>
+          <text x="84" y="158" class="ef-sm">(0, ∞)</text>
+        </g>
+        <g>
+          <path class="ef-bar-line" d="M182 114H260m-7-4.5 7 4.5-7 4.5"/>
+          <circle class="ef-closed" cx="182" cy="114" r="4.6"/>
+          <text x="220" y="158" class="ef-sm">[0, ∞)</text>
+        </g>
+        <path class="ef-axis" stroke-dasharray="3 4" d="M328 114H384"/>
+        <g class="ef-green">
+          <circle class="ef-closed" cx="356" cy="114" r="5.4"/>
+          <text x="356" y="158" class="ef-sm">{0}</text>
+        </g>
+        <g class="ef-dim">
+          <text x="44" y="138" class="ef-xs">0</text>
+          <text x="182" y="138" class="ef-xs">0</text>
+          <text x="356" y="138" class="ef-xs">0</text>
+        </g>
+      </g>
+      <g class="ef-1">
+        <text x="80" y="58" class="ef-blue ef-sm">Shv((0, ∞))</text>
+        <text x="218" y="58" class="ef-sm">Shv([0, ∞))</text>
+        <text x="356" y="58" class="ef-green ef-sm">Sp</text>
+        <g class="ef-blue">
+          <path class="ef-stroke" d="M129 53H169m-7-4.5 7 4.5-7 4.5"/>
+          <text x="149" y="40" class="ef-sm"><tspan class="ef-it">j</tspan><tspan class="ef-sub" dy="3">!</tspan></text>
+        </g>
+        <g class="ef-green">
+          <path class="ef-stroke" d="M267 53H336m-7-4.5 7 4.5-7 4.5"/>
+          <text x="301" y="40" class="ef-sm"><tspan class="ef-it">i</tspan><tspan class="ef-sub" dy="3">0</tspan><tspan class="ef-sup" dy="-7">∗</tspan></text>
+        </g>
+        <path class="ef-axis" stroke-dasharray="2 4" d="M80 70V98M218 70V98M356 70V98"/>
+        <g class="ef-blue">
+          <path class="ef-bar-line" d="M49 114H122m-7-4.5 7 4.5-7 4.5"/>
+          <circle class="ef-open" cx="44" cy="114" r="4.6"/>
+          <text x="84" y="158" class="ef-sm">(0, ∞)</text>
+        </g>
+        <g>
+          <path class="ef-bar-line" d="M182 114H260m-7-4.5 7 4.5-7 4.5"/>
+          <circle class="ef-closed" cx="182" cy="114" r="4.6"/>
+          <text x="220" y="158" class="ef-sm">[0, ∞)</text>
+        </g>
+        <path class="ef-axis" stroke-dasharray="3 4" d="M328 114H384"/>
+        <g class="ef-green">
+          <circle class="ef-closed" cx="356" cy="114" r="5.4"/>
+          <text x="356" y="158" class="ef-sm">{0}</text>
+        </g>
+        <g class="ef-dim">
+          <text x="44" y="138" class="ef-xs">0</text>
+          <text x="182" y="138" class="ef-xs">0</text>
+          <text x="356" y="138" class="ef-xs">0</text>
+        </g>
+      </g>
+      <g class="ef-2">
+        <circle cx="218" cy="64" r="14" fill="var(--ef-rose)"/>
+        <text x="218" y="70" class="ef-red" font-weight="600">0</text>
+        <text x="80" y="70" class="ef-blue ef-sm">𝕂<tspan class="ef-sup" dy="-5">cont</tspan><tspan dy="5">(Shv(ℝ))</tspan></text>
+        <text x="356" y="70" class="ef-green ef-sm">𝕂(𝕊)</text>
+        <path class="ef-stroke ef-dim" opacity=".55" d="M142 64H196m-6-3.5 6 3.5-6 3.5M240 64H324m-6-3.5 6 3.5-6 3.5"/>
+        <g class="ef-blue">
+          <path class="ef-stroke" stroke-dasharray="4 3" d="M342 46Q218 16 94 46m8-6-8 6 10 3"/>
+          <text x="218" y="20" class="ef-sm"><tspan class="ef-dim">∂ : </tspan><tspan class="ef-green">Ω(−)</tspan> ≃</text>
+        </g>
+        <g class="ef-blue">
+          <path class="ef-bar-line" d="M49 114H122m-7-4.5 7 4.5-7 4.5"/>
+          <circle class="ef-open" cx="44" cy="114" r="4.6"/>
+          <text x="84" y="158" class="ef-sm">(0, ∞) ≅ ℝ</text>
+        </g>
+        <rect x="168" y="96" width="104" height="46" rx="6" fill="var(--ef-rose)" opacity=".55"/>
+        <g opacity=".35">
+          <path class="ef-bar-line" d="M182 114H260m-7-4.5 7 4.5-7 4.5"/>
+          <circle class="ef-closed" cx="182" cy="114" r="4.6"/>
+          <text x="182" y="138" class="ef-xs">0</text>
+        </g>
+        <text x="220" y="158" class="ef-red ef-sm">[0, ∞)</text>
+        <path class="ef-axis" stroke-dasharray="3 4" d="M328 114H384"/>
+        <g class="ef-green">
+          <circle class="ef-closed" cx="356" cy="114" r="5.4"/>
+          <text x="356" y="158" class="ef-sm">{0}</text>
+        </g>
+        <g class="ef-dim">
+          <text x="44" y="138" class="ef-xs">0</text>
+          <text x="356" y="138" class="ef-xs">0</text>
+        </g>
+      </g>
+    </svg>
+  {{- end }}
+  </div>
+  <figcaption aria-live="polite" aria-atomic="true">
+  {{- if $way }}
+    <span class="ef-0">{{ if $zh }}对任意 <i>U</i><sub><i>n</i></sub> = (1/<i>n</i>, 1 − 1/<i>n</i>)，在边界带 (0, 1/<i>n</i>) 中取点 <i>x</i>：<b><i>j</i><sub><i>U</i>!</sub>𝕊</b> 在 <i>x</i> 处的茎为 𝕊，<b><i>j</i><sub><i>U</i><sub><i>n</i></sub>!</sub>𝕊</b> 的茎为 0，故恒等态射无法经由 <i>j</i><sub><i>U</i><sub><i>n</i></sub>!</sub>𝕊 分解。{{ else }}For any <i>U</i><sub><i>n</i></sub> = (1/<i>n</i>, 1 − 1/<i>n</i>), pick <i>x</i> in the collar (0, 1/<i>n</i>): the stalk of <b><i>j</i><sub><i>U</i>!</sub>𝕊</b> at <i>x</i> is 𝕊 while that of <b><i>j</i><sub><i>U</i><sub><i>n</i></sub>!</sub>𝕊</b> is 0, obstructing any factorisation of the identity.{{ end }}</span>
+    <span class="ef-1">{{ if $zh }}取 <i>V</i> = (1/4, 3/4)，其紧闭包 <b><i>K</i> = <span class="ef-bar"><i>V</i></span> = [1/4, 3/4]</b> 严格落在开区间 <i>U</i> = (0, 1) 内；截面函子 Γ(<i>K</i>, −) 与滤过余极限交换，将限制映射夹入图中分解。{{ else }}For <i>V</i> = (1/4, 3/4), the compact closure <b><i>K</i> = <span class="ef-bar"><i>V</i></span> = [1/4, 3/4]</b> sits strictly inside <i>U</i> = (0, 1); because Γ(<i>K</i>, −) preserves filtered colimits, restriction factors through the middle equivalence.{{ end }}</span>
+    <span class="ef-2">{{ if $zh }}沿着嵌套紧包含 <i>U</i><sub>3</sub> ⋐ <i>U</i><sub>4</sub> ⋐ <i>U</i><sub>5</sub> ⋐ ⋯ 逼近 (0, 1)，紧态射在 Ind(Shv(ℝ; Sp)) 中将 <b><i>ŷ</i>(<i>j</i><sub><i>U</i>!</sub>𝕊)</b> 拼装为形式滤过余极限。{{ else }}Exhausting (0, 1) along nested relatively compact inclusions <i>U</i><sub>3</sub> ⋐ <i>U</i><sub>4</sub> ⋐ <i>U</i><sub>5</sub> ⋐ ⋯ assembles <b><i>ŷ</i>(<i>j</i><sub><i>U</i>!</sub>𝕊)</b> as a formal filtered colimit in Ind(Shv(ℝ; Sp)).{{ end }}</span>
+  {{- else }}
+    <span class="ef-0">{{ if $zh }}半直线 [0, ∞) 分解为开射线 <b>(0, ∞)</b> 与闭边界点 <b>{0}</b>，几何包含映射 <i>j</i> 与 <i>i</i><sub>0</sub> 均指向 [0, ∞)。{{ else }}The half-line [0, ∞) decomposes into the open ray <b>(0, ∞)</b> and the closed boundary point <b>{0}</b>, with both inclusions <i>j</i> and <i>i</i><sub>0</sub> pointing into [0, ∞).{{ end }}</span>
+    <span class="ef-1">{{ if $zh }}取层范畴后方向分化：零延拓 <b><i>j</i><sub>!</sub></b> 从开射线映入，求茎函子 <b><i>i</i><sub>0</sub><sup>∗</sup></b> 翻转方向映出至 {0}，组成强连续 Verdier 序列。{{ else }}Passing to sheaves splits the variance: extension by zero <b><i>j</i><sub>!</sub></b> maps in from the open ray, while the stalk functor <b><i>i</i><sub>0</sub><sup>∗</sup></b> reverses direction out to {0}, forming a strongly continuous Verdier sequence.{{ end }}</span>
+    <span class="ef-2">{{ if $zh }}半直线 [0, ∞) 的紧支集截面消失使中间项 <b>𝕂<sup>cont</sup>(Shv([0, ∞))) ≃ 0</b>，连接映射 ∂ 将 <b>Ω𝕂(𝕊)</b> 等价映到开射线 (0, ∞) ≅ ℝ 的连续 <i>K</i>-理论。{{ else }}Vanishing of compactly supported sections on [0, ∞) forces <b>𝕂<sup>cont</sup>(Shv([0, ∞))) ≃ 0</b>, so the connecting map ∂ identifies <b>Ω𝕂(𝕊)</b> with the continuous <i>K</i>-theory of (0, ∞) ≅ ℝ.{{ end }}</span>
+  {{- end }}
+  </figcaption>
+</figure>
