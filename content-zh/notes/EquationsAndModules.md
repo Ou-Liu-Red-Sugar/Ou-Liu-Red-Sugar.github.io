@@ -2,11 +2,11 @@
 title: "从方程的解到拟凝聚模"
 slug: from-equations-to-quasi-coherent-modules
 date: 2026-12-15
-lastmod: 2026-12-15
+lastmod: 2026-12-16
 isCJKLanguage: true
 math: true
 draft: false
-description: "把局部解黏起来，只须检查它们在交上相等。换成模，为什么还要看三重交？从一条平面曲线出发，看看群表示和射影直线上的线丛。"
+description: "如何用环同态和解集函子看几何对象？从一条平面曲线出发，走通仿射概形、拟凝聚模、忠实平坦下降、群表示与射影直线上的扭曲层。"
 tags:
   - 代数几何
   - 点函子
@@ -20,553 +20,566 @@ TocOpen: false
 comments: true
 ---
 
-同一个多项式方程可以在不同的环里求解。我们来看方程
+考虑整系数平面曲线方程
 \[
     y^2=x^3-x.
 \]
-它在有理数里只有三个解 $(-1,0),(0,0),(1,0)$。换成实数，就能画出一条曲线。再换成复数，刚才画的那条实曲线跑到哪里去了？
+它在有理数域 $\mathbb Q$ 上的解集 $X(\mathbb Q)$ 只有三个点 $(-1,0),(0,0),(1,0)$；换成实数域 $\mathbb R$ 后，解集 $X(\mathbb R)$ 画出一条平面曲线。再换到复数域 $\mathbb C$，这条实曲线落在了 $X(\mathbb C)$ 的哪里？
 
 {{< equations-figure "points" >}}
 
-把复点一栏的正方形按箭头方向黏合对边，得到一个环面。去掉无穷远点 $O$，剩下的就是这条仿射曲线的复点空间。两条蓝线是实点的像。上面那条首尾相接，下面那条少了 $O$，对应实曲线的无界分支。这里借用了通常的拓扑来画图。[^curve]
+按通常拓扑绘出复点时，将正方形的对边沿箭头同向黏合得到一条椭圆曲线的复环面，删去无穷远点 $O$ 后就是这条仿射曲线的复点空间。复共轭的不动点迹给出两条蓝线：上方闭环对应实曲线的卵形支，下方缺去 $O$ 的开弧对应无界分支。[^curve]
 
-现在只看解组成的集合。对任意交换环 $R$，记
+现在先不管具体环上的拓扑，只留各个环里的解集。对任意交换环 $R$，记
 \[
     X(R)=\{(a,b)\in R^2\mid b^2=a^3-a\}.
 \]
-解集之间的两个箭头来自包含映射 $\mathbb Q\hookrightarrow\mathbb R\hookrightarrow\mathbb C$。更一般地，给定环同态 $\varphi\colon R\to S$，对等式 $b^2=a^3-a$ 两边作用 $\varphi$，就知道
+图中解集之间的包含箭头来自环包含 $\mathbb Q\hookrightarrow\mathbb R\hookrightarrow\mathbb C$。对任意环同态 $\varphi\colon R\to S$，将其作用在方程 $b^2=a^3-a$ 两端，便诱导出映射
 \[
     X(\varphi)\colon X(R)\longrightarrow X(S),
     \qquad (a,b)\longmapsto(\varphi(a),\varphi(b)).
 \]
-逐坐标作用保持恒等映射和复合。把所有的解和它们之间的这些映射放在一起，就是一个函子 $X\colon\mathsf{CAlg}\to\mathsf{Set}$。
+逐坐标作用保持恒等态射与复合，从而确定一个协变函子 $X\colon\mathsf{CAlg}\to\mathsf{Set}$。点函子（functor of points）的思路，就是直接用这个解集函子来代表几何对象。
 
-反过来呢？比如我们在 $\mathbb C$ 里求出了一个解，怎么知道它来自 $\mathbb R$？这个例子很容易，看看复共轭有没有改变它就行了。可一个一般的环同态 $R\to S$ 未必有这样方便的共轭可用。我们该比较什么？
+反过来问：手头有一个 $\mathbb C$ 里的解，凭什么判断它其实来自 $\mathbb R$？在这个例子里，只需检验复共轭有没有改变它。可换成一般的环同态 $R\to S$，手里未必有现成的共轭可用，我们该拿什么去比较？
 
 ## 仿射概形 {#affine-schemes}
 
+下文固定一个含幺交换基环 $k$；凡称“环”一律指含幺交换环，环同态均保持单位元。记 $\mathsf{CAlg}_k$ 为交换 $k$-代数及其同态构成的范畴，当 $k=\mathbb Z$ 时省略下标 $k$。[^size]
+
 ### 方程函子与解函子 {#equation-functors}
 
-先固定一个系数环 $k$。以下的环都是含幺交换环，同态保持单位元。我们在 $k$-代数里求解，所用的同态都与给定的 $k$-代数结构相容。
-
 {{< definition id="def-equation" title="方程函子" >}}
-我们把一个函子
+一个 **$k$-系数方程函子**（equation functor over $k$）是指协变函子
 \[
-    X\colon\mathsf{CAlg}_k\longrightarrow\mathsf{Set}
+    X\colon\mathsf{CAlg}_k\longrightarrow\mathsf{Set}.
 \]
-叫作一个 **$k$-系数方程函子**（equation functor over $k$）。$X(R)$ 的元素叫作 $X$ 的 **$R$-点**。方程函子之间的态射是自然变换，所得范畴记为 $\mathsf{PStk}_k$。当 $k=\mathbb Z$ 时，我们省去系数环。
+对 $R\in\mathsf{CAlg}_k$，$X(R)$ 中的元素称为 $X$ 的 **$R$-点**。方程函子之间的态射定义为自然变换，所构成的范畴记为 $\mathsf{PStk}_k$。
 {{< /definition >}}
 
-说“方程”，是想保留求解的直观。定义里只要求给出各个 $X(R)$，以及解随环同态变化的方式。哪些这样的函子真能写成多项式方程组呢？
-
-先只给变量，不加关系。取一族变量 $(x_i)_{i\in I}$，每个都能在 $R$ 里任意取值。这样就得到了 $k$ 上的仿射 $I$-空间
+这里只规定了各个 $X(R)$ 以及解怎样随环同态变化，尚未涉及具体的多项式方程。先看没有任何关系的自由情形：对任意指标集 $I$，定义 $k$ 上的**仿射 $I$-空间** $\mathbb A_k^I\in\mathsf{PStk}_k$ 为
 \[
-    \mathbb A_k^I(R)=R^I.
+    \mathbb A_k^I(R)=R^I,
 \]
-当 $I=\{1,\ldots,n\}$ 时写作 $\mathbb A_k^n$。记 $P=k[x_i\mid i\in I]$。给变量赋值，恰好就是给一个 $k$-代数同态 $P\to R$。因此多项式环的泛性质给出自然同构
+其中当 $I=\{1,\ldots,n\}$ 时写作 $\mathbb A_k^n$。记 $P=k[x_i\mid i\in I]$ 为 $I$ 元多项式环。给每个变量 $x_i$ 在 $R$ 中赋值等价于给出一个 $k$-代数同态 $P\to R$，故多项式环的泛性质给出自然同构
 \[
     \mathbb A_k^I\simeq\Hom_{\mathsf{CAlg}_k}(P,-).
 \]
 
-现在加上方程 $f_j=0$，其中 $\Sigma=(f_j)_{j\in J}$ 是 $P$ 中的一族多项式。$I,J$ 都可以是无限集，每个多项式仍然只涉及有限多个变量和有限多项。
-
-{{< definition id="def-solutions" title="多项式方程组的解函子" >}}
-$\Sigma$ 的**解函子**（solution functor）在 $R$ 上取值为
+现在取一族多项式 $\Sigma=(f_j)_{j\in J}\subset P$，<span id="def-solutions"></span>定义其**解函子**（solution functor）$\mathsf{Sol}_\Sigma\in\mathsf{PStk}_k$ 为
 \[
     \mathsf{Sol}_\Sigma(R)
-       =\{a\in R^I\mid \forall j\in J,\ f_j(a)=0\}.
+      =\{a\in R^I\mid \forall j\in J,\ f_j(a)=0\},
 \]
-环同态逐坐标作用。
-{{< /definition >}}
-
-把 $a$ 代入各个 $f_j$，得到自然变换 $f_\Sigma\colon\mathbb A_k^I\to\mathbb A_k^J$。所有方程同时成立，恰好是说 $f_\Sigma(a)$ 落在原点。所以有拉回方块
+其中环同态逐坐标作用；指标集 $I,J$ 均可无限，但每个 $f_j$ 仍只含有限个变量与有限项。将 $a\in R^I$ 依次代入各个 $f_j$ 得到自然变换 $f_\Sigma\colon\mathbb A_k^I\to\mathbb A_k^J$，所有方程同时成立恰好意味着 $f_\Sigma(a)$ 落在原点，从而有 $\mathsf{PStk}_k$ 中的拉回方块
 \[
     \begin{CD}
     \mathsf{Sol}_\Sigma @>>> \mathbb A_k^I\\
     @VVV @VV{f_\Sigma}V\\
-    \ast @>{0}>> \mathbb A_k^J .
+    \ast @>{0}>> \mathbb A_k^J,
     \end{CD}
 \]
-这里 $\ast$ 是单点函子。换到环的一边看，一个赋值同态 $P\to R$ 把每个 $f_j$ 送到零，当且仅当它经过商环 $k[\Sigma]=P/(f_j\mid j\in J)$ 分解。这样的分解一旦存在就唯一，所以
+其中 $\ast$ 是常值单点函子。换到环的一侧来看，同态 $P\to R$ 将每个 $f_j$ 映为零，当且仅当它唯一地经过商代数 $k[\Sigma]\coloneqq P/(f_j\mid j\in J)$ 分解，由此得到自然同构
 \[
-    \mathsf{Sol}_\Sigma\simeq
-    \Hom_{\mathsf{CAlg}_k}(k[\Sigma],-).
+    \mathsf{Sol}_\Sigma\simeq\Hom_{\mathsf{CAlg}_k}(k[\Sigma],-).
 \]
 
 ### 可表性与仿射概形 {#representability}
 
-开头那条曲线有一个很特别的解。令 $A=\mathbb Z[x,y]/(y^2-x^3+x)$，那么 $(\bar x,\bar y)$ 本身就是一个 $A$ 中的解。给定任何环 $R$ 里的解 $(a,b)$，都有唯一的同态 $A\to R$ 把 $(\bar x,\bar y)$ 送到它。我们说 $(\bar x,\bar y)$ 是一个**泛解**（universal solution）。
+回到开篇的曲线，令 $A=\mathbb Z[x,y]/(y^2-x^3+x)$，那么剩余类对 $(\bar x,\bar y)$ 本身就是一个 $A$-点，且对任意环 $R$ 中的解 $(a,b)\in X(R)$，存在唯一的环同态 $A\to R$ 将 $(\bar x,\bar y)$ 映为 $(a,b)$。在这个意义下，$(\bar x,\bar y)$ 是该曲线的**泛解**（universal solution）。
 
 {{< definition id="def-affine" title="仿射概形" >}}
-可表的 $k$-系数方程函子称为 $k$ 上的**仿射概形**（affine scheme）。对一个 $k$-代数 $A$，记
+可表的 $k$-系数方程函子称为 $k$ 上的**仿射概形**（affine scheme）。对 $A\in\mathsf{CAlg}_k$，记
 \[
-    \Spec A=\Hom_{\mathsf{CAlg}_k}(A,-).
+    \Spec A\coloneqq\Hom_{\mathsf{CAlg}_k}(A,-).
 \]
-仿射概形组成的全子范畴记为 $\mathsf{Aff}_k$。
+仿射概形在 $\mathsf{PStk}_k$ 中构成的全子范畴记为 $\mathsf{Aff}_k$。
 {{< /definition >}}
 
-于是 $\mathsf{Sol}_\Sigma\simeq\Spec k[\Sigma]$，特别地 $\mathbb A_k^I\simeq\Spec P$。反过来，给任意 $k$-代数选一族生成元，再把它们之间的关系写成多项式方程，就得到了一个这样的表示。允许任意多个变量和方程以后，仿射概形恰好就是多项式方程组的解函子。
+上面已经看到 $\mathsf{Sol}_\Sigma\simeq\Spec k[\Sigma]$，特别地 $\mathbb A_k^I\simeq\Spec P$。反过来为任意 $k$-代数 $A$ 选取一族生成元并将它们之间的关系写成多项式方程，即可将 $A$ 表示为商代数 $k[\Sigma]$。因此允许任意多个变量和方程之后，仿射概形恰好就是多项式方程组的解函子。
 
-给出一个从 $\Spec A$ 到 $\Spec B$ 的自然变换，只要说清楚它把泛解 $\mathrm{id}_A$ 送到哪里。它的像是 $\Spec B$ 的一个 $A$-点，也就是一个同态 $B\to A$。由 Yoneda 引理，
+给定两个仿射概形 $\Spec A$ 与 $\Spec B$，一个自然变换 $\Spec A\to\Spec B$ 完全由它在泛点 $\mathrm{id}_A\in(\Spec A)(A)$ 处的像决定，而这个像就是 $(\Spec B)(A)$ 中的一个同态 $B\to A$。由 Yoneda 引理，
 \[
     \Hom_{\mathsf{PStk}_k}(\Spec A,\Spec B)
-      \simeq\Hom_{\mathsf{CAlg}_k}(B,A).
+      \simeq\Hom_{\mathsf{CAlg}_k}(B,A),
 \]
-每个 $A\to R$ 都被送到复合 $B\to A\to R$。箭头就这样反了过来，给出等价 $\mathsf{CAlg}_k^{\mathrm{op}}\simeq\mathsf{Aff}_k$。所以方程函子也是 $\mathsf{Aff}_k$ 上的集合值预层。记号 $\mathsf{PStk}_k$ 表示我们把它们看成集合值的预叠（prestack）。
+每个 $A\to R$ 都被映为复合 $B\to A\to R$。箭头方向翻转一次，给出范畴反等价 $\mathsf{CAlg}_k^{\mathrm{op}}\simeq\mathsf{Aff}_k$。于是方程函子等价于 $\mathsf{Aff}_k$ 上的集合值预层 $\mathsf{Aff}_k^{\mathrm{op}}\to\mathsf{Set}$；记号 $\mathsf{PStk}_k$ 是为后文在 [$BG$ 上的拟凝聚模](#bg) 中过渡到群胚值预叠预留的。
 
 ### 仿射概形与 Yoneda 稠密性 {#density}
 
-一般的方程函子 $X$ 未必有一个泛解。我们还可以把它的每个解都用上。由 Yoneda 引理，
+一般的方程函子 $X$ 未必存在单个泛解，但它的全体 $R$-点仍然足以将其拼回。对每个 $R\in\mathsf{CAlg}_k$，Yoneda 引理给出双射
 \[
     X(R)\simeq\Hom_{\mathsf{PStk}_k}(\Spec R,X).
 \]
-点 $x$ 对应的态射 $\widetilde x$ 把每个 $a\colon R\to T$ 送到 $X(a)(x)$。若 $\varphi\colon R\to S$ 把 $x$ 送到 $y$，则
-\[
-    \widetilde y=\widetilde x\circ\Spec(\varphi).
-\]
+点 $x\in X(R)$ 对应的态射 $\widetilde x\colon\Spec R\to X$ 将每个 $a\colon R\to T$ 映为 $X(a)(x)$；若环同态 $\varphi\colon R\to S$ 满足 $X(\varphi)(x)=y$，则自然性给出 $\widetilde y=\widetilde x\circ\Spec(\varphi)$。要把这些仿射点连同它们之间的环同态组织进同一个图式，正好用到元素范畴。
 
 {{< definition id="def-elements" title="元素范畴" >}}
-对函子 $F\colon\mathcal C\to\mathsf{Set}$，**元素范畴**（category of elements）$\operatorname{El}(F)$ 的对象是 $(c,x)$，其中 $x\in F(c)$。从 $(c,x)$ 到 $(d,y)$ 的态射是满足 $F(f)(x)=y$ 的箭头 $f\colon c\to d$。恒等态射和复合沿用 $\mathcal C$ 中的定义。这就是集合值函子的 Grothendieck 构造。
+对函子 $F\colon\mathcal C\to\mathsf{Set}$，其**元素范畴**（category of elements）$\operatorname{El}(F)$ 的对象为二元组 $(c,x)$，其中 $x\in F(c)$；从 $(c,x)$ 到 $(d,y)$ 的态射是满足 $F(f)(x)=y$ 的箭头 $f\colon c\to d$，恒等态射与复合沿用 $\mathcal C$ 的结构。这就是集合值函子的 Grothendieck 构造。
 {{< /definition >}}
 
-这里 $\operatorname{El}(X)$ 的箭头跟着环同态走。换到仿射概形的一侧，方向就要反一次。[^variance]
+$\operatorname{El}(X)$ 中的箭头沿环同态方向行进，经 $\Spec$ 转向仿射概形一侧时方向翻转一次，给出图式 $\operatorname{El}(X)^{\mathrm{op}}\to\mathsf{PStk}_k$，$(R,x)\mapsto\Spec R$。[^variance]
 
 {{< theorem id="thm-density" title="Yoneda 嵌入的稠密性" >}}
-所有 $\widetilde x\colon\Spec R\to X$ 一起给出自然同构
+对任意 $X\in\mathsf{PStk}_k$，态射族 $\widetilde x\colon\Spec R\to X$ 在 $\mathsf{PStk}_k$ 中诱导出同构
 \[
     \operatorname*{colim}_{(R,x)\in\operatorname{El}(X)^{\mathrm{op}}}
-        \Spec R\xrightarrow{\sim}X.
+      \Spec R\xrightarrow{\;\sim\;}X.
 \]
-余极限在方程函子范畴中取。
 {{< /theorem >}}
 
 {{< proof >}}
-在测试环 $T$ 上，左边的元素可以用一对数据 $(x,a\colon R\to T)$ 表示。它在右边的像为 $z=X(a)(x)$。同态 $a$ 本身就是从 $(R,x)$ 到 $(T,z)$ 的态射，因而在余极限里，$(x,a)$ 与 $(z,\mathrm{id}_T)$ 代表同一个元素。所以 $z\mapsto[(z,\mathrm{id}_T)]$ 给出逆映射。
+对任意 $Y\in\mathsf{PStk}_k$，按 Yoneda 引理，图式 $\operatorname{El}(X)^{\mathrm{op}}\to\mathsf{PStk}_k$ 到 $Y$ 的一个余锥，恰好是在每个 $(R,x)\in\operatorname{El}(X)$ 处指定一个点 $y_{(R,x)}\in Y(R)$，且对任意 $\varphi\colon(R,x)\to(S,x')$ 满足 $Y(\varphi)(y_{(R,x)})=y_{(S,x')}$。这逐字就是自然变换 $X\to Y$ 的定义，从而给出自然双射
+\[
+    \Hom_{\mathsf{PStk}_k}(X,Y)
+      \simeq\lim_{(R,x)\in\operatorname{El}(X)}\Hom_{\mathsf{PStk}_k}(\Spec R,Y),
+\]
+证明 $X$ 满足余极限的泛性质。
 {{< /proof >}}
 
-在这个余极限里，每个点都带着一个环 $R$。既然在 $\Spec R$ 上可以做线性代数，我们能不能把这些线性代数也放在一起？至于开头那个从 $S$ 中的解找回 $R$ 中的解的问题，我们在[局部求解](#stacks)时再回来看。
+每个仿射片 $\Spec R$ 上都有一套现成的线性代数——$R$-模范畴 $\mathsf{Mod}_R$。既然任意方程函子 $X$ 都能由这些 $\Spec R$ 沿余极限拼出，我们不妨把各点上的线性代数也相容地拼合起来。至于开篇那个从 $S$ 中的解找回 $R$ 中解的局部求解问题，我们将在[叠与局部求解](#stacks)中展开。
 
 ## 方程函子上的拟凝聚模 {#quasi-coherent-modules}
 
-在概形上有一个拟凝聚层 $M$，给定一点 $x\colon\Spec R\to X$，拉回 $x^\ast M$ 就给出一个 $R$-模 $M_x$。若 $x$ 沿着 $R\to S$ 变成了 $y$，那么 $M_y$ 应当是 $M_x\otimes_R S$。对一般的方程函子，我们索性从这些数据出发。
+在概形 $X$ 上给定一个拟凝聚层 $\mathcal M$，沿任意仿射点 $x\colon\Spec R\to X$ 拉回便得到一个 $R$-模 $M_x$；若 $x$ 沿环同态 $\varphi\colon R\to S$ 变为 $y$，则拉回的函子性给出典范同构 $M_x\otimes_R S\simeq M_y$。对于一般的方程函子，我们索性直接从这组相容的模数据出发。
 
 ### 半线性映射与基变换 {#base-change}
 
 {{< definition id="def-module" title="方程函子上的模" >}}
-$X$ 上的一个**模** $M$ 为每个 $(R,x)\in\operatorname{El}(X)$ 指定一个 $R$-模 $M_x$，并为每个态射 $\varphi\colon(R,x)\to(S,y)$ 指定一个半线性映射（semilinear map），即加法群同态 $M_\varphi\colon M_x\to M_y$，满足
+$X\in\mathsf{PStk}_k$ 上的一个**模** $M$ 为每个 $(R,x)\in\operatorname{El}(X)$ 指定一个 $R$-模 $M_x$，并为每个态射 $\varphi\colon(R,x)\to(S,y)$ 指定一个 $\varphi$-**半线性映射**（semilinear map），即加法群同态 $M_\varphi\colon M_x\to M_y$，满足
 \[
-    M_\varphi(rm)=\varphi(r)M_\varphi(m).
+    M_\varphi(rm)=\varphi(r)M_\varphi(m),
 \]
-要求 $M_{\mathrm{id}}=\mathrm{id}$ 且 $M_{\psi\circ\varphi}=M_\psi\circ M_\varphi$。态射 $\eta\colon M\to N$ 是一族 $R$-线性映射 $\eta_x\colon M_x\to N_x$，满足 $\eta_y M_\varphi=N_\varphi\eta_x$。所得范畴记为 $\mathsf{Mod}(X)$。
+且满足 $M_{\mathrm{id}}=\mathrm{id}$ 与 $M_{\psi\circ\varphi}=M_\psi\circ M_\varphi$。态射 $\eta\colon M\to N$ 是一族 $R$-线性映射 $\eta_x\colon M_x\to N_x$，满足 $\eta_y\circ M_\varphi=N_\varphi\circ\eta_x$。所构成的范畴记为 $\mathsf{Mod}(X)$。
 {{< /definition >}}
 
-要比较两个模，先把它们放在同一个环上。由半线性，$M_\varphi$ 唯一地延拓为 $S$-线性映射
+为了在同一系数环上比较 $M_x$ 与 $M_y$，利用纯量扩张的伴随性质，半线性映射 $M_\varphi$ 唯一地延拓为 $S$-线性比较映射
 \[
     \theta_\varphi\colon M_x\otimes_R S\longrightarrow M_y,
-    \qquad m\otimes s\longmapsto sM_\varphi(m).
+    \qquad m\otimes s\longmapsto s\,M_\varphi(m).
 \]
 
 {{< definition id="def-qcoh" title="拟凝聚模" >}}
-若对 $\operatorname{El}(X)$ 的每个态射 $\varphi$，比较映射 $\theta_\varphi$ 都是同构，就称 $M$ 为**拟凝聚模**（quasi-coherent module）。这些模组成的全子范畴记为 $\mathsf{QCoh}(X)$。
+若对 $\operatorname{El}(X)$ 中的每个态射 $\varphi$，比较映射 $\theta_\varphi$ 都是同构，则称 $M$ 为 $X$ 上的**拟凝聚模**（quasi-coherent module）。拟凝聚模在 $\mathsf{Mod}(X)$ 中构成的全子范畴记为 $\mathsf{QCoh}(X)$。
 {{< /definition >}}
 
-沿 $R\to S\to T$ 分两次作基变换，还是直接沿 $R\to T$ 作一次？在典范同构 $(M_x\otimes_R S)\otimes_S T\simeq M_x\otimes_R T$ 下，两个比较映射相同。只要在 $m\otimes1\otimes1$ 上比较，就回到了 $M_{\psi\circ\varphi}=M_\psi M_\varphi$。
+沿 $R\xrightarrow{\varphi}S\xrightarrow{\psi}T$ 分两步作基变换，还是直接沿 $\psi\circ\varphi$ 作一步？在典范结合同构 $(M_x\otimes_R S)\otimes_S T\simeq M_x\otimes_R T$ 下，两者一致：在生成元 $m\otimes 1\otimes 1$ 上核对即归结为 $M_{\psi\circ\varphi}=M_\psi\circ M_\varphi$（恒等态射同理）。
 
 {{< proposition id="prop-affine-module" title="仿射概形上的拟凝聚模" >}}
-在恒等点 $\mathrm{id}_A\in(\Spec A)(A)$ 上取值给出等价
+对任意 $A\in\mathsf{CAlg}_k$，在泛点 $\mathrm{id}_A\in(\Spec A)(A)$ 处求值给出范畴等价
 \[
-    \mathsf{QCoh}(\Spec A)\xrightarrow{\sim}\mathsf{Mod}_A.
+    \mathsf{QCoh}(\Spec A)\xrightarrow{\;\sim\;}\mathsf{Mod}_A.
 \]
 {{< /proposition >}}
 
 {{< proof >}}
-每个 $R$-点 $x$ 都是一个同态 $A\to R$。由拟凝聚性，$M_x\simeq M_{\mathrm{id}_A}\otimes_A R$。反过来，给定 $A$-模 $N$，在 $x$ 上取 $N\otimes_A R$，在 $\varphi\colon R\to S$ 上取 $n\otimes r\mapsto n\otimes\varphi(r)$。这两个构造彼此互逆到自然同构。模同态也由它在 $\mathrm{id}_A$ 上的取值唯一决定。
+每个 $R$-点 $x\colon A\to R$ 本身就是 $\operatorname{El}(\Spec A)$ 中从 $(A,\mathrm{id}_A)$ 到 $(R,x)$ 的态射，拟凝聚性直接给出自然同构 $M_{\mathrm{id}_A}\otimes_A R\xrightarrow{\sim}M_x$。反过来给定 $A$-模 $N$，在每个点 $x\colon A\to R$ 处取 $N\otimes_A R$ 并沿 $\varphi\colon R\to S$ 取 $n\otimes r\mapsto n\otimes\varphi(r)$，所得比较映射恰好是张量积的典范结合同构 $(N\otimes_A R)\otimes_R S\simeq N\otimes_A S$，故给出拟凝聚模。这两个构造在自然同构意义下互为准逆。
 {{< /proof >}}
 
-对一般的 $X$，把各点上的模和基变换同构合写起来，就得到
+对一般的方程函子 $X$，将各点处的模与基变换同构合写起来，即得
 \[
     \mathsf{QCoh}(X)\simeq
       \lim_{(R,x)\in\operatorname{El}(X)}\mathsf{Mod}_R.
 \]
-这里和下文的范畴极限都取 **2-极限**（pseudolimit）。一个对象包括各个 $M_x$，也包括相容的同构 $M_x\otimes_R S\simeq M_y$。沿 $R\to S$ 作纯量扩张，方向正好与环同态一致，所以 {{< thmref "thm-density" >}} 中的 $\mathrm{op}$ 在这里消失了。[^limit]
+这里和下文的范畴极限都取 **2-极限**（pseudolimit）：对象由各点上的模 $M_x$ 连同与恒等及复合相容的基变换同构 $\theta_\varphi\colon M_x\otimes_R S\xrightarrow{\sim}M_y$ 组成，态射则是与这族同构交换的模同态族。由于纯量扩张沿环同态 $R\to S$ 协变，{{< thmref "thm-density" >}} 中的 $\mathrm{op}$ 在这里恰好抵消。[^limit]
 
 ### 结构模、拉回与截面 {#pullback}
 
-最简单的例子是在每个 $x\in X(R)$ 上都取 $R$ 本身，在每个 $\varphi$ 上就用 $\varphi$。这给出**结构模**（structure module）$\mathcal O_X$。它是拟凝聚的，因为 $R\otimes_R S\simeq S$。乘法和单位元也与环同态相容。两个拟凝聚模的张量积逐点给出
+最基本的拟凝聚模是在每个 $(R,x)\in\operatorname{El}(X)$ 上取 $R$ 本身、在每个态射 $\varphi$ 上取 $\varphi$，称为**结构模**（structure module）$\mathcal O_X$；由 $R\otimes_R S\simeq S$ 可知它拟凝聚。两个拟凝聚模 $M,N$ 的**张量积**逐点定义为
 \[
-    (M\otimes_{\mathcal O_X}N)_x=M_x\otimes_R N_x.
+    (M\otimes_{\mathcal O_X}N)_x=M_x\otimes_R N_x,
 \]
-由于张量积与基变换相容，它仍然拟凝聚，张量单位就是 $\mathcal O_X$。
+因张量积与纯量扩张交换，它仍为拟凝聚模，且以 $\mathcal O_X$ 为张量单位。
 
-设 $f\colon Y\to X$。沿 $f$ **拉回**（pullback）一个模，只需在 $y\in Y(R)$ 上取
+给定方程函子之间的态射 $f\colon Y\to X$，沿 $f$ **拉回**（pullback）一个模 $M$ 只需在每个 $y\in Y(R)$ 上取
 \[
-    (f^\ast M)_y=M_{f_R(y)}.
+    (f^\ast M)_y=M_{f_R(y)},
 \]
-半线性映射沿用 $M$ 的相应映射。因此拉回保持拟凝聚性，得到 $f^\ast\colon\mathsf{QCoh}(X)\to\mathsf{QCoh}(Y)$。对于 $\Spec B\to\Spec A$，经 {{< thmref "prop-affine-module" >}} 的等价，这个函子就是 $-\otimes_A B$。特别地，沿 $x\colon\Spec R\to X$ 拉回就得到了 $M_x$。
+半线性映射沿用 $M$ 的相应映射。拉回保持拟凝聚性，给出函子 $f^\ast\colon\mathsf{QCoh}(X)\to\mathsf{QCoh}(Y)$。对于仿射态射 $\Spec B\to\Spec A$，经 {{< thmref "prop-affine-module" >}} 的等价，拉回就是纯量扩张 $-\otimes_A B$；特别地沿点 $x\colon\Spec R\to X$ 拉回即还原模 $M_x$。
 
-一个**整体截面**（global section）是一个模同态 $\mathcal O_X\to M$。看它在每个点上把 $1$ 送到哪里，便得到一族元素 $m_x\in M_x$，满足 $M_\varphi(m_x)=m_y$。反过来，这样的一族元素也就给出了一个截面。我们把所有整体截面组成的模记为 $\Gamma(X,M)$。
+拟凝聚模 $M$ 的一个**整体截面**（global section）定义为模同态 $\mathcal O_X\to M$，全体整体截面记为
+\[
+    \Gamma(X,M)\coloneqq\Hom_{\mathsf{QCoh}(X)}(\mathcal O_X,M).
+\]
+在每个点 $(R,x)$ 上取 $1\in R=(\mathcal O_X)_x$ 的像，就把 $\Gamma(X,M)$ 等同于所有满足 $M_\varphi(m_x)=m_y$ 的相容元素族 $(m_x)_{(R,x)\in\operatorname{El}(X)}$。逐点乘法使 $\Gamma(X,M)$ 自然成为 $\Gamma(X,\mathcal O_X)$-模（特别是 $k$-模）。
 
 ## $BG$ 上的拟凝聚模 {#bg}
 
-我们刚把 $\mathsf{QCoh}(X)$ 写成了各个点上模范畴的极限。要是已经把 $X$ 写成了一个余极限，能不能直接沿这个图表来算？
+前面把 $\mathsf{QCoh}(X)$ 写成了沿全体仿射点取的 2-极限。要是 $X$ 自己已经表示成一个更小的余极限，能不能直接沿那个图式来算？我们拿离散群 $G$ 的分类预叠 $BG$ 试一试。
 
 ### 脉的几何实现 {#cech-nerve}
 
-取 $k=\mathbb Z$，记 $\ast=\Spec\mathbb Z$。这一节把集合看成离散群胚，允许预叠取值于群胚。给定一个群 $G$，先用它的乘法和单位元写出单纯对象 $B_\bullet G$。令
-\[
-    B_nG=G^{\times n},\qquad B_0G=\ast.
-\]
-这里 $G^{\times n}$ 表示常值预叠，即以集合 $G^{\times n}$ 为指标的 $\ast$ 的不交并。把一个 $n$-单形写成 $(g_1,\ldots,g_n)$。两端的面映射删掉第一项或最后一项，中间的面映射把相邻两项 $g_i,g_{i+1}$ 换成 $g_{i+1}g_i$，退化映射插入单位元。
+本节暂取基环 $k=\mathbb Z$，记 $\ast=\Spec\mathbb Z$。把集合看成只有恒等态射的离散群胚，并允许预叠取值于群胚的 2-范畴 $\mathsf{Grpd}$，记群胚值预叠的 2-范畴为 $\mathsf{PStk}^{\mathrm{gpd}}$。
 
-定义 $BG$ 为这个脉的几何实现
+给定离散群 $G$，记 $\Delta$ 为有限非空全序集 $[n]=\{0,\ldots,n\}$ 与保序映射组成的单纯范畴。利用群乘法和单位元构造单纯对象 $B_\bullet G\colon\Delta^{\mathrm{op}}\to\mathsf{PStk}^{\mathrm{gpd}}$：令
+\[
+    B_n G=G^{\times n},\qquad B_0 G=\ast,
+\]
+其中 $G^{\times n}$ 表示常值预叠，即以集合 $G^{\times n}$ 为指标的 $\ast$ 的不交并。把 $n$-单形写成 $(g_1,\ldots,g_n)$：外侧的两个面映射分别删去第一项或最后一项，内侧的面映射将相邻两项 $g_i,g_{i+1}$ 乘为 $g_{i+1}g_i$，退化映射则在相应位置插入单位元 $1\in G$。定义**分类预叠** $BG$ 为该单纯对象的几何实现（在 $\mathsf{PStk}^{\mathrm{gpd}}$ 中取 2-余极限）：
 \[
     BG\coloneqq |B_\bullet G|
-      =\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}}
-          G^{\times n}.
+      =\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}} G^{\times n}.
 \]
-逐个测试环在群胚里取这个 2-余极限，得到什么？第 $0$ 次只有一个对象。第 $1$ 次的每个 $g$ 给出它的一个自同构。第 $2$ 次的 $(g,h)$ 有三条边 $g,h,hg$，规定先作 $g$ 再作 $h$ 就是 $hg$。退化边给出恒等态射。这样得到的正是只有一个对象、自同构群为 $G$ 的群胚。
+这里必须退到群胚里取 2-余极限：如果留在集合范畴中取普通余极限，所有 1-单形 $g\in G$ 只是把唯一顶点与自身等同，余极限会直接坍缩回单点 $\ast$ 而丢掉整个群 $G$。
 
-现在看第零项给出的 $\ast\to BG$。两份 $\ast$ 在 $BG$ 上作纤维积，要选一个从那个对象到它自己的同构，所以 $\ast\times_{BG}\ast\simeq G$。取 $n+1$ 份，就要选 $n$ 个首尾相接的同构。忘掉中间一个对象，正好把相邻的同构复合。因此刚才用来定义 $BG$ 的 $B_\bullet G$ 就是 $\ast\to BG$ 的 Čech 脉（Čech nerve）。
+按测试环逐点在 $\mathsf{Grpd}$ 中计算这一 2-余极限，对每个环 $R$ 都得到同一个常值单对象群胚：零阶给出唯一对象 $\bullet$，每个 1-单形 $g\in G$ 给出 $\bullet$ 的一个自同构，退化边对应恒等态射。至于 2-单形 $(g,h)$，将其视作三角形 $0\xrightarrow{g}1\xrightarrow{h}2$ 并依次删去顶点 $2,0,1$，所得三条边分别为 $g,h,hg$，从而规定“先作 $g$ 再作 $h$ 等于 $hg$”。[^bg-prestack]
 
-### 函子范畴的极限 {#representations}
+再看零阶给出的典范态射 $\ast\to BG$。对每个测试环 $R$，$\ast(R)$ 是终群胚；两份 $\ast\to BG$ 的 2-纤维积（同伦拉回）中，对象由左右各一个点连同像之间的一个同构组成，恰好对应 $\bullet$ 的全体自同构，故 $\ast\times_{BG}\ast\simeq G$。若改在普通群胚范畴中作严格拉回，只会得到单点 $\ast$；关于同伦拉回与同构纤维化的讨论见[《综合范畴论与类型论》](/zh/notes/synthetic-category-theory-and-type-theory/#display-maps-and-isofibrations)。推广到 $n+1$ 份 $\ast$，它们在 $BG$ 上的 2-纤维积对象是一串 $n$ 个首尾相接的自同构，忘掉中间某份恰好复合相邻箭头，因而用来定义 $BG$ 的 $B_\bullet G$ 正是 $\ast\to BG$ 的 Čech 脉（Čech nerve）。
 
-对群胚值的 $X$，仍然在每个 $x\in X(R)$ 上放一个 $R$-模。现在从 $(R,x)$ 到 $(S,y)$ 的箭头除了环同态 $\varphi\colon R\to S$，还包括一个同构 $X(\varphi)(x)\simeq y$，所以点的自同构也要在模上起作用。相应的基变换同构仍须与复合相容。
+### 函子范畴的极限与群表示 {#representations}
 
-按这个定义，$\mathsf{QCoh}$ 是 $R\mapsto\mathsf{Mod}_R$ 沿 $\Spec^{\mathrm{op}}$ 所作的右 Kan 延拓（right Kan extension）。在预叠上，它把余极限送到极限。每一份 $\ast$ 上的模是一个 Abel 群，因而在第 $n$ 次只要给出以 $G^{\times n}$ 为指标的一族 Abel 群。于是
+对群胚值预叠 $X\in\mathsf{PStk}^{\mathrm{gpd}}$，我们仍在每个点 $x\in X(R)$ 上放置一个 $R$-模 $M_x$，但从 $(R,x)$ 到 $(S,y)$ 的箭头如今由环同态 $\varphi\colon R\to S$ 与 $X(S)$ 中的同构 $\gamma\colon X(\varphi)(x)\xrightarrow{\sim}y$ 共同构成。相应的基变换同构 $M_x\otimes_R S\xrightarrow{\sim}M_y$ 须与复合相容；特别地点 $x$ 的自同构群直接作用在 $M_x$ 上。
+
+{{< lemma id="lem-qcoh-colimit" title="拟凝聚模将预叠的余极限送到极限" >}}
+设 $X\simeq\operatorname*{colim}_i X_i$ 是群胚值预叠的 2-余极限（对任意基环 $k$ 上的 $\mathsf{PStk}_k^{\mathrm{gpd}}$ 同样成立），则拉回诱导出范畴等价
 \[
-    \mathsf{QCoh}(BG)\simeq
-       \lim_{[n]\in\Delta}\Fun(G^{\times n},\mathsf{Ab}).
+    \mathsf{QCoh}(X)\xrightarrow{\;\sim\;}\lim_i\mathsf{QCoh}(X_i).
 \]
-这个余单纯图表里的函子，都是沿脉中的箭头作预复合得到的。
+{{< /lemma >}}
 
-{{< proof title="为什么可以沿这个余极限计算" >}}
-在每个环 $R$ 上，取 $R$-模和模同构组成的群胚 $\mathcal M(R)$。纯量扩张使它成为群胚值预叠。给出 $X$ 上的拟凝聚模，按定义就是给出一个态射 $X\to\mathcal M$。若 $X\simeq\operatorname{colim}_i X_i$，由余极限的泛性质，给出这种态射就等于给出相容的 $X_i\to\mathcal M$。
-
-那么一般的模同态呢？把 $\mathcal M(R)$ 换成以 $R$-模同态为对象、以两条竖边都是同构的交换方块为态射的群胚。同一个论证就给出了所有模同态的相容数据。再对两个可复合的模同态做一遍，复合也保留下来。因此得到的是整个范畴的等价
-\[
-    \mathsf{QCoh}(X)\simeq\lim_i\mathsf{QCoh}(X_i).
-\]
+{{< proof >}}
+对每个交换环 $R$，记 $\mathcal M(R)=\mathsf{Mod}_R^{\simeq}$ 为 $R$-模及其同构构成的群胚；纯量扩张将其组织为群胚值预叠。按定义，$\mathsf{QCoh}(X)^{\simeq}\simeq\Hom_{\mathsf{PStk}^{\mathrm{gpd}}}(X,\mathcal M)$，2-余极限的泛性质先对 $\mathcal M$ 给出核心群胚的等价。为涵盖未必可逆的模同态，改取箭头群胚 $\mathcal M_{\mathrm{arr}}(R)\coloneqq(\mathsf{Mod}_R^{[1]})^{\simeq}$：其对象为任意 $R$-模同态，态射为两侧竖边均为同构的交换方块；同样的泛性质给出箭头群胚的等价，从而拉回是范畴等价。
 {{< /proof >}}
 
-这个极限还能写成一个函子范畴吗？所有函子范畴的靶都是 $\mathsf{Ab}$，只有源在变。把源取余极限，得到的正是刚才那个单对象群胚，所以
+为直接从已知的 $\mathsf{QCoh}(\ast)\simeq\mathsf{Ab}$ 算出 $\mathsf{QCoh}(BG)$，我们将 {{< thmref "lem-qcoh-colimit" >}} 用到 $BG=\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}}G^{\times n}$ 上。每一份 $\ast$ 上的拟凝聚模就是一个 Abel 群，因而在第 $n$ 阶只需给出以 $G^{\times n}$ 为指标的一族 Abel 群，即
+\[
+    \mathsf{QCoh}(BG)\simeq
+      \lim_{[n]\in\Delta}\Fun(G^{\times n},\mathsf{Ab}),
+\]
+其中余单纯图式的过渡函子由沿 $B_\bullet G$ 的面映射与退化映射预复合给出。右端所有函子范畴都取固定的靶范畴 $\mathsf{Ab}$，只有源在变化。仿照 {{< thmref "lem-qcoh-colimit" >}}，比较核心群胚与箭头群胚可知 $\Fun(-,\mathsf{Ab})$ 将群胚的 2-余极限送到范畴的 2-极限，而源的 2-余极限正是上面构造的单对象群胚 $BG$，故有
 \[
     \lim_{[n]\in\Delta}\Fun(G^{\times n},\mathsf{Ab})
-        \simeq\Fun(BG,\mathsf{Ab}).
+      \simeq\Fun(BG,\mathsf{Ab}).
 \]
 
-最后，一个函子 $BG\to\mathsf{Ab}$ 把唯一的对象送到某个 Abel 群 $M$，把每个箭头 $g$ 送到一个自同构 $\rho(g)$。看脉中的一个 $2$-单形 $(g,h)$，它的三条边是 $g,h,hg$。函子保持复合就写成
+最后看一个函子 $F\colon BG\to\mathsf{Ab}$ 包含哪些数据：它把唯一对象 $\bullet$ 送到某个 Abel 群 $M$，把每个箭头 $g\in G$ 送到一个自同构 $\rho(g)\in\operatorname{Aut}_{\mathsf{Ab}}(M)$。2-单形 $(g,h)$ 的三条边是 $g,h,hg$，保持复合与恒等箭头恰好写为
 \[
-    \rho(h)\circ\rho(g)=\rho(hg).
+    \rho(h)\circ\rho(g)=\rho(hg),\qquad \rho(1)=\mathrm{id}_M.
 \]
-保持恒等箭头又给出 $\rho(1)=\mathrm{id}_M$。这就得到了 $G$ 在 $M$ 上的一个表示。自然变换恰好是 $G$-等变同态。
+这正是 $G$ 在 $M$ 上的一个线性表示，而自然变换恰好是 $G$-等变同态。
 
-{{< proposition id="prop-bg" title="群胚上的拟凝聚模与表示" >}}
-对任意离散群 $G$，有范畴等价
+{{< proposition id="prop-bg" title="群胚上的拟凝聚模与群表示" >}}
+对任意离散群 $G$，存在典范范畴等价
 \[
-    \begin{gathered}
-    \mathsf{QCoh}(BG)\\
-      \simeq\lim_{[n]\in\Delta}
-         \Fun(G^{\times n},\mathsf{Ab})\\
-      \simeq\Fun(BG,\mathsf{Ab})\\
-      \simeq\mathsf{Rep}_{\mathbb Z}(G).
-    \end{gathered}
+    \mathsf{QCoh}(BG)
+      \simeq\lim_{[n]\in\Delta}\Fun(G^{\times n},\mathsf{Ab})
+      \simeq\Fun(BG,\mathsf{Ab})
+      \simeq\mathsf{Rep}_{\mathbb Z}(G),
 \]
-这里允许任意 Abel 群作表示的底群。换到 $\Spec k$ 上，同一计算把 $\mathsf{Ab}$ 换成 $\mathsf{Mod}_k$。
+其中 $\mathsf{Rep}_{\mathbb Z}(G)$ 为 $G$ 在任意 Abel 群上的表示范畴。若改在任意基环 $k$ 上定义常值分类预叠 $BG_k$，同一计算将 $\mathsf{Ab}$ 替换为 $\mathsf{Mod}_k$ 即得 $\mathsf{QCoh}(BG_k)\simeq\mathsf{Rep}_k(G)$。
 {{< /proposition >}}
 
-例如取 $G=C_2=\{1,\sigma\}$，把唯一的对象送到 $\mathbb Z$。由于 $\sigma^2=1$，我们可以令 $\rho(\sigma)=+1$，也可以令 $\rho(\sigma)=-1$。
+例如取二阶循环群 $G=C_2=\{1,\sigma\}$，把唯一对象 $\bullet$ 送到 $\mathbb Z$。由于 $\sigma^2=1$，仅有平凡表示 $\rho(\sigma)=+1$ 与符号表示 $\rho(\sigma)=-1$ 两种作用，它们在 2-单形 $(\sigma,\sigma)$ 上的行为对比如下。
 
 {{< equations-figure "action" >}}
 
-按 {{< thmref "prop-bg" >}}，结构模对应于带平凡作用的 $\mathbb Z$。一个整体截面就是从这个常值函子到 $M$ 的自然变换。若 $1$ 的像是 $m$，自然性恰好要求对每个 $g\in G$ 都有 $\rho(g)m=m$。所以 $\Gamma(BG,M)\simeq M^G$。平凡表示的整体截面是所有整数。对符号表示，条件变成了 $-m=m$，只剩下零截面。
+在 {{< thmref "prop-bg" >}} 的等价下，结构模 $\mathcal O_{BG}$ 对应于带平凡作用的 $\mathbb Z$。一个整体截面 $\mathcal O_{BG}\to M$ 就是从这个常值函子到 $M$ 的自然变换（即 $G$-等变同态 $\mathbb Z\to M$），由 $1$ 的像 $m\in M$ 唯一决定，而自然性恰好要求对每个 $g\in G$ 都有 $\rho(g)m=m$，于是
+\[
+    \Gamma(BG,M)\simeq M^G.
+\]
+对 $C_2$ 的平凡表示，全体整数都是整体截面；对符号表示，条件化为 $-m=m$，只剩下零截面。
 
 ## 叠与局部求解 {#stacks}
 
-现在回到任意系数环 $k$ 和集合值方程函子 $X$。开头那个从 $S$ 中的解找回 $R$ 中的解的问题还没有回答。用 {{< thmref "thm-density" >}} 描述 $X$ 时，我们用到了所有的点。要把这个图表写出来，我们得先知道每个测试环上的解。可眼下想求的恰好是其中的一个集合 $X(R)$。能不能只选几个 $R\to S_i$，先在 $S_i$ 里求解？
+回到任意基环 $k$ 与集合值方程函子 $X\in\mathsf{PStk}_k$，开篇那个由 $S$ 中的解找回 $R$ 中解的问题还没有落脚。{{< thmref "thm-density" >}} 要用到 $X$ 在每个测试环上的取值（包括眼下正想求的 $X(R)$ 本身），我们能否只挑几个环同态 $R\to S_i$，先在 $S_i$ 中求解再拼回来？
 
 ### Zariski 局部化与覆盖筛 {#zariski}
 
-设 $f_1,\ldots,f_n\in R$ 生成单位理想。基本开集 $D(f_i)=\Spec R_{f_i}$ 覆盖 $\Spec R$。先在每个 $R_{f_i}$ 里求出一个解 $x_i$。要是这些解都来自同一个 $x\in X(R)$，那么无论先把 $f_i$ 变成可逆元，还是先把 $f_j$ 变成可逆元，最后得到的解都应该一样。由于
-\[
-    R_{f_i}\otimes_R R_{f_j}\simeq R_{f_if_j},
-\]
-我们只须在 $X(R_{f_if_j})$ 里比较 $x_i$ 和 $x_j$ 的像。所有相容的局部解恰好组成下面右端的等化子（equaliser）
+设 $f_1,\ldots,f_n\in R$ 生成单位理想 $(f_1,\ldots,f_n)=R$，几何上对应基本开集 $D(f_i)=\Spec R_{f_i}$ 覆盖 $\Spec R$。先在每个 $R_{f_i}$ 里求出一族解 $x_i\in X(R_{f_i})$；若它们都来自同一个整体解 $x\in X(R)$，则经由同构 $R_{f_i}\otimes_R R_{f_j}\simeq R_{f_if_j}$，$x_i$ 与 $x_j$ 在 $X(R_{f_if_j})$ 中的像必然一致。所有相容局部解组成下面右端的等化子（equaliser）：
 \[
     X(R)\longrightarrow
-    \operatorname{Eq}\bigl(
-    \prod_i X(R_{f_i})\rightrightarrows
-    \prod_{i,j}X(R_{f_if_j})\bigr).
+    \operatorname{Eq}\!\left(
+      \prod_{i=1}^n X(R_{f_i})\rightrightarrows
+      \prod_{i,j=1}^n X(R_{f_if_j})\right),
 \]
-两个箭头在 $(i,j)$ 分量分别限制第 $i$ 个解和第 $j$ 个解。沿这个覆盖满足下降（descent），就是说上面的映射是双射。换句话说，每一族相容的局部解都来自唯一的整体解。
+其中两条箭头在 $(i,j)$ 分量分别限制第 $i$ 个与第 $j$ 个解。沿该覆盖满足**下降**（descent），就是说上面的映射为双射：每一族相容的局部解都来自唯一的整体解。
 
-为了记录这个覆盖已经能看到哪些测试环，我们把所有经过某个 $R_{f_i}$ 分解的同态 $R\to S$ 收在一起。按局部化的泛性质，这就是说至少有一个 $f_i$ 在 $S$ 中可逆。再把 $S$ 映到任何 $T$，这个条件仍然成立。
+为刻画这个覆盖究竟能看到哪些测试环，我们收集所有经过某个 $R_{f_i}$ 分解的同态 $R\to S$。按局部化的泛性质，这恰好要求至少有一个 $f_i$ 在 $S$ 中可逆，且该条件在任意后复合 $S\to T$ 下保持封闭。
 
 {{< definition id="def-sieve" title="筛与 Zariski 拓扑" >}}
-$\Spec R$ 上的**筛**（sieve）是一个子函子 $\mathcal U\hookrightarrow\Spec R$。也就是说，它从每个 $\Hom_{\mathsf{CAlg}_k}(R,S)$ 里选出一些同态，并且对后复合封闭。一族同态 $R\to S_i$ 生成的筛由所有经过某个 $S_i$ 分解的同态组成。
+$\Spec R$ 上的**筛**（sieve）是一个子函子 $\mathcal U\hookrightarrow\Spec R$：它从每个 $\Hom_{\mathsf{CAlg}_k}(R,S)$ 中选出若干同态，并对后复合封闭。一族同态 $(R\to S_i)_{i\in I}$ 生成的筛由所有经过某个 $S_i$ 分解的同态组成。
 
-包含某个有限基本开覆盖所生成的筛，称为 **Zariski 覆盖筛**。这些覆盖筛规定了 $\mathsf{Aff}_k$ 上的 Zariski 拓扑。
+若一个筛包含某个有限基本开覆盖 $(R\to R_{f_i})_{i=1}^n$（其中 $(f_1,\ldots,f_n)=R$）所生成的筛，就称它为 **Zariski 覆盖筛**。这些覆盖筛规定了 $\mathsf{Aff}_k$ 上的 **Zariski 拓扑**。
 {{< /definition >}}
 
-有限族就够了，因为把 $1$ 写成生成元的线性组合只用到有限多项。我们也允许空覆盖，它只能覆盖 $\Spec 0$。
-
-一个覆盖筛会不会已经包含了所有的同态？看 $\mathbb Z$ 上由 $2,3$ 给出的覆盖。虽然 $3-2=1$，恒等映射 $\mathbb Z\to\mathbb Z$ 却既不经过 $\mathbb Z[1/2]$，也不经过 $\mathbb Z[1/3]$。只知道覆盖筛上的解，的确还有一个把它们拼起来的问题。
+有限族就足够，因为将 $1$ 写成生成元的线性组合只涉及有限多项；同时允许空覆盖，它恰好覆盖零环对应的 $\Spec 0$。覆盖筛一般并不包含 $\Spec R$ 的全部测试同态：例如在 $R=\mathbb Z$ 上取 $f_1=2,f_2=3$，虽有 $3-2=1$，恒等映射 $\mathrm{id}_{\mathbb Z}\colon\mathbb Z\to\mathbb Z$ 既不经过 $\mathbb Z[1/2]$ 也不经过 $\mathbb Z[1/3]$ 分解。即使已知覆盖筛上所有点的相容解，拼回 $\mathrm{id}_{\mathbb Z}$ 上的整体解仍是一项实质性的黏合问题。
 
 ### 忠实平坦基变换 {#faithfully-flat}
 
-现在只用一个环同态 $R\to S$。只剩一块了，还要在什么地方比较？把这一块和它自己作纤维积。对应的环是 $S\otimes_R S$，有两个自然同态
+现在只取单个环同态 $R\to S$。只剩一块了，还要在什么地方比较？把这一块和它自己作纤维积。自交对应的环是 $S\otimes_R S$，配有两个自然同态
 \[
     p_1,p_2\colon S\rightrightarrows S\otimes_R S,
-    \qquad p_1(s)=s\otimes1,\quad p_2(s)=1\otimes s.
+    \qquad p_1(s)=s\otimes 1,\quad p_2(s)=1\otimes s.
 \]
-对于来自 $X(R)$ 的解 $x\in X(S)$，一定有 $X(p_1)(x)=X(p_2)(x)$，因为 $p_1,p_2$ 在 $R$ 上相同。局部化时这两个同态本来就一样。换成 $\mathbb R\to\mathbb C$ 呢？
+若 $x\in X(S)$ 来自 $X(R)$，因 $p_1,p_2$ 在 $R$ 上一致，必有 $X(p_1)(x)=X(p_2)(x)$。对局部化 $R\to R_f$，因 $R_f\otimes_R R_f\simeq R_f$，这两个同态本来就重合；换成 $\mathbb R\hookrightarrow\mathbb C$ 之后，自交上就出现了非平凡的比较。
 
 {{< example id="ex-conjugation" title="复共轭与自交" >}}
-自交上的函数环可以写成
+将第二份 $\mathbb C$ 写为 $\mathbb R[T]/(T^2+1)$，再在第一份 $\mathbb C$ 上把 $T$ 分别代成 $i$ 与 $-i$，就得到环同构
 \[
     \mathbb C\otimes_{\mathbb R}\mathbb C
-       \xrightarrow{\sim}\mathbb C\times\mathbb C,
+      \xrightarrow{\;\sim\;}\mathbb C\times\mathbb C,
     \qquad z\otimes w\longmapsto(zw,z\bar w).
 \]
-只要把第二份 $\mathbb C$ 写成 $\mathbb R[T]/(T^2+1)$，再在第一份 $\mathbb C$ 上把 $T$ 分别代成 $i,-i$，就得到了这个同构。于是
+在此同构下，
 \[
     p_1(z)=(z,z),\qquad p_2(z)=(z,\bar z).
 \]
-对开头的曲线，分别比较两个坐标，就回到了熟悉的复共轭判别。再看方程 $z^2+1=0$。解 $i$ 的两个像是 $(i,i)$ 和 $(i,-i)$。所以 $i$ 不能下降到实数，另一个解 $-i$ 也一样。
+对开篇曲线 $y^2=x^3-x$ 的复点 $(a,b)$ 逐坐标比较 $p_1$ 与 $p_2$ 的像，条件化为 $(a,b)=(\bar a,\bar b)$，正好回到复共轭判别。再看方程 $z^2+1=0$：复解 $i$ 的两个像分别是 $(i,i)$ 和 $(i,-i)$，因此 $i$ 与 $-i$ 都不能下降到 $\mathbb R$。
 {{< /example >}}
 
-反过来，什么条件能让相容的解降下来？即使只解一个没有任何关系的变量，$R\to R_f$ 也未必够用。比如 $\mathbb Z[1/2]$ 里的 $1/2$ 显然通过了自交上的检验。问题就出在 $D(2)$ 没有覆盖整个 $\Spec\mathbb Z$。
+反过来仅有自交相容性还不足以让解降下来。即使只考虑单个自由变量，对 $\mathbb Z\to\mathbb Z[1/2]$ 而言，$1/2\in\mathbb Z[1/2]$ 自动通过自交检验却不在 $\mathbb Z$ 中，毛病出在 $D(2)$ 没有覆盖整个 $\Spec\mathbb Z$。
 
 {{< definition id="def-fpqc" title="忠实平坦与 fpqc 拓扑" >}}
 若纯量扩张（extension of scalars）
 \[
-    -\otimes_R S\colon\mathsf{Mod}_R\to\mathsf{Mod}_S
+    -\otimes_R S\colon\mathsf{Mod}_R\longrightarrow\mathsf{Mod}_S
 \]
-正合且忠实，就称 $R\to S$ **忠实平坦**（faithfully flat）。这也就是说，相应的仿射态射平坦且满射。
+正合且忠实（即一个 $R$-模序列正合当且仅当右张量 $S$ 后正合），则称 $R\to S$ **忠实平坦**（faithfully flat）。几何上，这等价于 $\Spec S\to\Spec R$ 平坦且在素理想谱上满射。
 
-若一个筛包含某个有限族 $(R\to S_i)_{i\in I}$ 生成的筛，且 $R\to\prod_i S_i$ 忠实平坦，就称它为 **fpqc 覆盖筛**。这些覆盖筛规定了 $\mathsf{Aff}_k$ 上的 fpqc 拓扑。空乘积取零环。
+若一个筛包含某个有限族 $(R\to S_i)_{i\in I}$ 生成的筛，且乘积同态 $R\to\prod_{i\in I}S_i$ 忠实平坦（空乘积取零环），就称它为 **fpqc 覆盖筛**。这些覆盖筛规定了 $\mathsf{Aff}_k$ 上的 **fpqc 拓扑**。
 {{< /definition >}}
 
-对有限族，乘积同态忠实平坦等价于每个 $R\to S_i$ 都平坦，且 $\Spec S_i\to\Spec R$ 联合满射。于是每个 Zariski 覆盖也是 fpqc 覆盖。[^fpqc]对于上面的有限覆盖族，下降条件写成
+对有限族而言，$R\to\prod_i S_i$ 忠实平坦等价于每个 $R\to S_i$ 平坦且 $\coprod_i\Spec S_i\to\Spec R$ 在素理想谱上满射，于是每个 Zariski 覆盖筛都是 fpqc 覆盖筛；这两类覆盖族都对基变换与有限复合封闭，确实定义 Grothendieck 拓扑。[^fpqc] 对有限覆盖族，下降条件写作
 \[
-    X(R)\xrightarrow{\sim}
-    \operatorname{Eq}\bigl(
+    X(R)\xrightarrow{\;\sim\;}
+    \operatorname{Eq}\!\left(
       \prod_i X(S_i)\rightrightarrows
-      \prod_{i,j}X(S_i\otimes_R S_j)\bigr).
+      \prod_{i,j}X(S_i\otimes_R S_j)\right),
 \]
-即使只有一块，右边也还留着 $X(S)\rightrightarrows X(S\otimes_R S)$ 这一对箭头。
+即使覆盖族只有单个同态 $R\to S$，右端仍保留 $X(S)\rightrightarrows X(S\otimes_R S)$ 这一对箭头。
 
-### $\tau$-叠与“$\tau$-式的方程” {#tau-equations}
+### $\tau$-叠与仿射概形的下降 {#tau-equations}
 
-设 $\tau$ 是 $\mathsf{Aff}_k$ 上的 Grothendieck 拓扑。给定 $\Spec R$ 上的覆盖筛 $\mathcal U$，一个自然变换 $\mathcal U\to X$ 为筛中的每个同态 $a\colon R\to S$ 选出一个解 $x_a\in X(S)$。自然性要求对每个 $\varphi\colon S\to T$ 都有 $x_{\varphi a}=X(\varphi)(x_a)$。这正是筛上一族相容的解。
+设 $\tau$ 是 $\mathsf{Aff}_k$ 上的 Grothendieck 拓扑。给定 $\Spec R$ 上的覆盖筛 $\mathcal U\hookrightarrow\Spec R$，一个自然变换 $\mathcal U\to X$ 为筛中每个同态 $a\colon R\to S$ 选出一个解 $x_a\in X(S)$，且满足 $x_{\varphi\circ a}=X(\varphi)(x_a)$——这正是筛上一族相容的局部解。
 
 {{< definition id="def-stack" title="集合值的叠" >}}
-若对每个 $R$ 和每个 $\tau$-覆盖筛 $\mathcal U\hookrightarrow\Spec R$，限制映射
+若对每个 $R\in\mathsf{CAlg}_k$ 和每个 $\tau$-覆盖筛 $\mathcal U\hookrightarrow\Spec R$，限制映射
 \[
-    X(R)\simeq\Hom(\Spec R,X)
-        \longrightarrow\Hom(\mathcal U,X)
+    X(R)\simeq\Hom_{\mathsf{PStk}_k}(\Spec R,X)
+      \longrightarrow\Hom_{\mathsf{PStk}_k}(\mathcal U,X)
 \]
-都是双射，就称 $X$ 为一个 **$\tau$-叠**（$\tau$-stack）。这里的 $\Hom$ 取在 $\mathsf{PStk}_k$ 中。
+都是双射，则称 $X$ 为集合值的 **$\tau$-叠**（$\tau$-stack）。
 {{< /definition >}}
 
-在集合值的情形，这就是通常的层条件。沿用求解的说法，我们也可以把一个 $\tau$-叠看成一个“$\tau$-式的方程”。$\tau$ 指定在哪些覆盖上可以先求局部解，下降保证相容的解恰好拼成一个整体解。至于能不能找到局部解，还要看方程本身。
+在集合值情形，这就是通常的层条件：拓扑 $\tau$ 规定可以在哪些覆盖上先求局部解，下降保证任意相容局部解恰好唯一地拼成一个整体解（至于局部解本身是否存在，则取决于具体方程）。
 
-{{< proof title="从覆盖族到覆盖筛" >}}
-对一族 $R\to S_i$ 生成的筛，给定相容解 $x_i$，若 $R\to T$ 经 $S_i$ 分解，就把 $x_i$ 送到 $X(T)$。若还有另一种经 $S_j$ 的分解，这两种分解一起给出 $S_i\otimes_R S_j\to T$，所以答案相同。这里也包括 $i=j$。这样就得到了筛上的自然变换。
+{{< lemma id="lem-cover-to-sieve" title="从覆盖族到覆盖筛" >}}
+设 $\tau$ 为 Zariski 拓扑或 fpqc 拓扑。方程函子 $X\in\mathsf{PStk}_k$ 是 $\tau$-叠，当且仅当对每个 $R\in\mathsf{CAlg}_k$ 与每个有限 $\tau$-覆盖族 $(R\to S_i)_{i\in I}$，典范映射
+\[
+    X(R)\longrightarrow
+    \operatorname{Eq}\!\left(
+      \prod_{i\in I}X(S_i)\rightrightarrows
+      \prod_{i,j\in I}X(S_i\otimes_R S_j)\right)
+\]
+都是双射。
+{{< /lemma >}}
 
-若一个更大的筛含有这个筛，先用生成族拼出整体解。对大筛中的任意 $R\to T$，把这个解限制到 $T$，再与给定的解比较。它们在基变换后的覆盖 $T\to T\otimes_R S_i$ 上一致，所以由唯一性在 $T$ 上就一致。这说明对上面两个拓扑，检验给出的覆盖族就够了。
+{{< proof >}}
+先看由有限族 $(R\to S_i)_{i\in I}$ 生成的筛。给定等化子中的相容解族 $(x_i)$：若 $R\to T$ 经 $S_i$ 分解，就把 $x_i$ 送到 $X(T)$；若它还经 $S_j$ 分解（包括 $i=j$），两条分解共同给出环同态 $S_i\otimes_R S_j\to T$，相容性保证所得结果一致。这就把生成筛上的自然变换等同于上述等化子，必要性随之成立。
+
+反过来若等化子条件对所有有限 $\tau$-覆盖族成立，取任意包含上述生成筛的更大覆盖筛 $\mathcal U$。先在生成族上黏出唯一的整体解 $x\in X(R)$；对 $\mathcal U$ 中任一 $a\colon R\to T$，将 $X(a)(x)$ 与给定解 $x_a$ 一起限制到基变换覆盖族 $(T\to T\otimes_R S_i)_{i\in I}$ 上比较。每条复合 $R\to T\to T\otimes_R S_i$ 都经过 $S_i$ 分解而落回生成筛，故两者在每片上的像一致，再由等化子条件的单射性推知 $X(a)(x)=x_a$。
 {{< /proof >}}
 
-若只记下“有解”这件事，会怎样？在 $\mathbb R$-代数上令 $P(S)$ 在 $z^2+1=0$ 有解时为单点集，无解时为空集。它也是一个方程函子。现在 $P(\mathbb C)$ 的唯一元素在自交上的两个像当然相等，$P(\mathbb R)$ 却是空的。我们在 {{< thmref "ex-conjugation" >}} 里用来区分 $i$ 和 $-i$ 的信息被忘掉了。这个函子不满足 fpqc 下降。
+要是我们只记住方程有没有解，而不记住有哪些解呢？在 $\mathbb R$-代数上令 $P(S)$ 在 $z^2+1=0$ 有解时为单点集 $\{\ast\}$，无解时为空集 $\varnothing$。这也是一个方程函子，但在忠实平坦覆盖 $\mathbb R\hookrightarrow\mathbb C$ 上，$P(\mathbb C)$ 的唯一元素在自交上的两个像自动相等，$P(\mathbb R)$ 却是空的：把解集 $\{i,-i\}$ 坍缩成单点抹去了 {{< thmref "ex-conjugation" >}} 中区分 $i$ 与 $-i$ 的信息，这个函子不满足 fpqc 下降。
+
+为证明仿射概形（以及下一节的模）满足 fpqc 下降，先建立忠实平坦基变换的基本正合列。
+
+{{< lemma id="lem-ff-exact" title="忠实平坦基变换的正合序列" >}}
+若环同态 $R\to S$ 忠实平坦，则对任意 $R$-模 $M$，序列
+\[
+    0\longrightarrow M\xrightarrow{\;\iota\;}M\otimes_R S
+      \xrightarrow{\;d\;}M\otimes_R S\otimes_R S
+\]
+正合，其中 $\iota(m)=m\otimes 1$，$d(m\otimes s)=m\otimes s\otimes 1-m\otimes 1\otimes s$。
+{{< /lemma >}}
+
+{{< proof >}}
+由忠实平坦性，只需在右端再张量一次 $S$ 后检验正合性。此时 $\iota\otimes\mathrm{id}_S$ 拥有左逆 $m\otimes s\otimes t\mapsto m\otimes st$（把最后两个因子相乘），故为单射。若 $\sum_i m_i\otimes s_i\otimes t_i\in\ker(d\otimes\mathrm{id}_S)$，则有
+\[
+    \sum_i m_i\otimes s_i\otimes 1\otimes t_i
+      =\sum_i m_i\otimes 1\otimes s_i\otimes t_i.
+\]
+对两边同样将最后两个因子相乘，即得
+\[
+    \sum_i m_i\otimes s_i\otimes t_i
+      =\sum_i m_i\otimes 1\otimes s_it_i
+      =(\iota\otimes\mathrm{id}_S)\!\left(\sum_i m_i\otimes s_it_i\right),
+\]
+正好落在 $\iota\otimes\mathrm{id}_S$ 的像中。
+{{< /proof >}}
 
 {{< proposition id="prop-affine-descent" title="仿射概形的下降" >}}
-每个仿射概形 $\Spec A$ 都满足 fpqc 下降，因而也满足 Zariski 下降。
+每个仿射概形 $\Spec A$ 都是 fpqc 叠，从而也是 Zariski 叠。
 {{< /proposition >}}
 
 {{< proof >}}
-先考虑单个忠实平坦同态 $R\to S$。我们用到环的等化子
+由 {{< thmref "lem-cover-to-sieve" >}}，只需检验有限 fpqc 覆盖族 $(R\to S_i)_{i\in I}$。对单个忠实平坦同态 $R\to S$，将 {{< thmref "lem-ff-exact" >}} 应用于 $M=R$ 即知 $R\to S\rightrightarrows S\otimes_R S$ 是环范畴中的等化子；$\Hom_{\mathsf{CAlg}_k}(A,-)$ 保持极限，从而给出所需的集合等化子。对一般有限族，令 $S=\prod_{i\in I}S_i$，则 $R\to S$ 忠实平坦；利用典范同构
 \[
-    R\longrightarrow S\rightrightarrows S\otimes_R S.
+    \Hom_{\mathsf{CAlg}_k}\!\left(A,\prod_i S_i\right)
+      \simeq\prod_i\Hom_{\mathsf{CAlg}_k}(A,S_i),\qquad
+    S\otimes_R S\simeq\prod_{i,j}(S_i\otimes_R S_j),
 \]
-为什么它是等化子？对任意 $R$-模 $M$，考虑序列
-\[
-    0\longrightarrow M\longrightarrow M\otimes_R S
-       \xrightarrow{d} M\otimes_R S\otimes_R S,
-\]
-其中 $m\mapsto m\otimes1$，$d(m\otimes s)=m\otimes s\otimes1-m\otimes1\otimes s$。忠实平坦性允许我们再在右边张量一次 $S$ 来检验正合性。此时第一个非零箭头有左逆，把最后两个因子相乘就行了。若 $\sum m_i\otimes s_i\otimes t_i$ 落在 $d\otimes\mathrm{id}$ 的核里，对核条件的两边也把最后两个因子相乘，就得到
-\[
-    \sum_i m_i\otimes s_i\otimes t_i
-       =\sum_i m_i\otimes1\otimes s_it_i.
-\]
-右边就在像里。取 $M=R$ 得到所需的等化子。于是两次复合相同的同态 $A\to S$ 恰好唯一地经过 $R$ 分解。
-
-对有限族取 $S=\prod_i S_i$。用到的两个同构是
-\[
-    \begin{gathered}
-    \Hom(A,S)\simeq\prod_i\Hom(A,S_i),\\
-    S\otimes_R S\simeq\prod_{i,j}(S_i\otimes_R S_j).
-    \end{gathered}
-\]
-这样就化到了单个忠实平坦同态的情形。空覆盖也成立，因为 $\Hom(A,0)$ 是单点集。
+便化归到单个忠实平坦同态的情形。空覆盖对应的零环由 $\Hom_{\mathsf{CAlg}_k}(A,0)=\{\ast\}$ 自动成立。
 {{< /proof >}}
 
-这一步把有限族并成一个环，利用了 $\Spec A$ 把环的有限乘积送到集合的乘积。对一般的方程函子，这条性质还要另行检验。
+要把有限覆盖族 $(R\to S_i)$ 归结为单个忠实平坦同态 $R\to S=\prod_i S_i$，需要方程函子把环的有限乘积送到集合的有限乘积。这对可表函子 $\Spec A$ 自动成立；对一般的方程函子并不当然成立，不过一旦 $X$ 满足 Zariski 下降便随之成立。
 
 ## 模的下降与交叠上的同构 {#module-descent}
 
-把方程的解换成模，等化子该怎么写？取一个忠实平坦同态 $R\to S$。前面是先给一个 $x\in X(S)$，现在是先给一个 $S$-模 $N$。在自交 $B=S\otimes_R S$ 上，仍要比较沿 $p_1,p_2\colon S\to B$ 得到的两个像。倘若 $N=M\otimes_R S$，两次拉回就都典范地同构于 $M\otimes_R B$。要从 $N$ 往回走，我们得把这个识别也给出来。
+把方程的解换成模，等化子该怎么升级？固定忠实平坦同态 $R\to S$，记自交环 $B=S\otimes_R S$ 与两个自然同态 $p_1,p_2\colon S\rightrightarrows B$。给定一个 $S$-模 $N$，如果 $N=M\otimes_R S$ 来自某个 $R$-模，那么它在自交上的两个拉回 $p_1^\ast N=N\otimes_{S,p_1}B$ 与 $p_2^\ast N=N\otimes_{S,p_2}B$ 都典范地同构于 $M\otimes_R B$。要从 $N$ 往回恢复 $M$，我们得把这两个拉回之间的同构显式给出来。
 
 {{< definition id="def-descent-datum" title="模的下降数据" >}}
-一份下降数据（descent datum）由一个 $S$-模 $N$ 和一个 $B$-线性同构
+设 $R\to S$ 为环同态，记 $B=S\otimes_R S$、$C=S\otimes_R S\otimes_R S$，令 $p_{ij}\colon B\to C$（$1\leq i\lt j\leq 3$）把 $B$ 的两个因子映入 $C$ 的第 $i,j$ 位并在空位补 $1$。$S/R$ 上的一份**下降数据**（descent datum）由一个 $S$-模 $N$ 和一个 $B$-线性同构
 \[
-    \alpha\colon N\otimes_{S,p_1} B
-       \xrightarrow{\sim}N\otimes_{S,p_2} B
+    \alpha\colon N\otimes_{S,p_1}B
+      \xrightarrow{\;\sim\;}N\otimes_{S,p_2}B
 \]
-组成。记 $C=S\otimes_R S\otimes_R S$，令 $p_{ij}\colon B\to C$ 把两个因子放到第 $i,j$ 个位置，空位补 $1$。要求在三重交上满足余循环条件（cocycle condition）
+组成，且在三重交 $C$ 上满足**余循环条件**（cocycle condition）
 \[
-    p_{23}^\ast\alpha\circ p_{12}^\ast\alpha
-       =p_{13}^\ast\alpha.
+    p_{23}^\ast\alpha\circ p_{12}^\ast\alpha=p_{13}^\ast\alpha.
 \]
-态射是与这些同构相容的 $S$-线性映射。所得范畴记为 $\operatorname{Desc}(S/R)$。
+下降数据之间的态射是与下降同构相容的 $S$-线性映射，所构成的范畴记为 $\operatorname{Desc}(S/R)$。
 {{< /definition >}}
 
-为什么突然多出了三重交？相等的两个元素之间没有什么可选的。两个同构的模之间却常有许多同构可选。从第一份模经过第二份模再到第三份模，应当和直接从第一份到第三份给出同一个同构。
+集合里两个元素只要相等，就不存在“怎么等同”的选择；两个同构的模之间却往往有许多同构可选，因此在三重交上必须要求“从第一份经由第二份转至第三份”与“直接从第一份转至第三份”给出同一个同构。$\operatorname{Desc}(S/R)$ 正是沿 $R\to S$ 的 Čech 脉 $\Spec(S^{\otimes_R(\bullet+1)})$ 取的 2-极限 $\lim_{[n]\in\Delta}\mathsf{Mod}_{S^{\otimes_R(n+1)}}$，这与此前沿 $B_\bullet G$ 取极限出自同一机制；因为 $\mathsf{Mod}_R$ 是 1-范畴，这个 2-极限在 $n=2$ 处自然截断。
 
 {{< theorem id="thm-module-descent" title="模的忠实平坦下降" >}}
-若 $R\to S$ 忠实平坦，纯量扩张连同典范的下降同构给出等价
+若 $R\to S$ 忠实平坦，则纯量扩张连同典范下降同构给出范畴等价
 \[
-    \mathsf{Mod}_R\xrightarrow{\sim}\operatorname{Desc}(S/R).
+    \mathsf{Mod}_R\xrightarrow{\;\sim\;}\operatorname{Desc}(S/R).
 \]
-它的逆把 $(N,\alpha)$ 送到 $R$-模
+其准逆函子将 $(N,\alpha)$ 送到 $R$-模
 \[
-    M=\{n\in N\mid\alpha(n\otimes1)=n\otimes1\}.
+    M=\{n\in N\mid \alpha(n\otimes 1)=n\otimes 1\},
 \]
-左边的 $n\otimes1$ 取在 $p_1^\ast N$ 里，右边的取在 $p_2^\ast N$ 里。
+其中左端的 $n\otimes 1$ 取在 $p_1^\ast N$ 中，右端的取在 $p_2^\ast N$ 中。
 {{< /theorem >}}
 
-仍然把同一个元素送到交叠上两次。现在得先用 $\alpha$ 把两个像放进同一个模里，才能问它们是否相等。[^descent]
+这个不动子模公式与[叠与局部求解](#stacks)中的等化子出自同一思路：仍然把同一个元素以两种方式送到自交上，只是先用 $\alpha$ 把两个像放进同一个模里，再问它们是否相等。[^descent]
 
-{{< proof title="从余循环条件恢复整体模" >}}
-若一开始就有 $N=M_0\otimes_R S$，取满足等式的元素，得到的正是 $M_0$。这就是 {{< thmref "prop-affine-descent" >}} 的证明中对任意模验证的正合性。
+{{< proof >}}
+若一开始就有 $N=M_0\otimes_R S$ 并配备典范下降同构，则满足 $\alpha(n\otimes 1)=n\otimes 1$ 的元素恰好构成 {{< thmref "lem-ff-exact" >}} 中映射 $d$ 的核，因而自然恢复 $M_0$。
 
-反过来，给定 $(N,\alpha)$。用 $n\otimes(s\otimes t)\mapsto tn\otimes s$ 把 $p_2^\ast N$ 写成 $N\otimes_R S$。记
+反过来给定下降数据 $(N,\alpha)$。通过 $n\otimes(s\otimes t)\mapsto tn\otimes s$ 将 $p_2^\ast N$ 等同于 $N\otimes_R S$（此时 $s\otimes 1\in B$ 对应右端乘以 $1\otimes s$），并定义 $R$-线性映射
 \[
-    \delta(n)=\alpha(n\otimes1),\qquad
-    \iota(n)=n\otimes1.
+    \delta(n)=\alpha(n\otimes 1),\qquad \iota(n)=n\otimes 1.
 \]
-于是 $M=\ker(\delta-\iota)$，且 $\delta(sn)=(1\otimes s)\delta(n)$。沿对角线拉回 $\alpha$，余循环条件说所得同构的平方等于自身，所以它是恒等。换成公式就是 $\mu\delta=\mathrm{id}_N$，其中 $\mu(n\otimes s)=sn$。
+于是 $M=\ker(\delta-\iota)$，且由 $\alpha$ 的 $B$-线性直接得到 $\delta(sn)=(1\otimes s)\delta(n)$。将余循环等式沿乘法同态 $C\to S$ 拉回，所得自同构满足平方等于自身；既然 $\alpha$ 可逆，这个自同构只能是 $\mathrm{id}_N$，写成公式即 $\mu\circ\delta=\mathrm{id}_N$，其中 $\mu\colon N\otimes_R S\to N$ 由 $\mu(n\otimes s)=sn$ 给出。
 
-还差一步。$\delta(n)$ 为什么已经落在 $M\otimes_R S$ 里？写 $\delta(n)=\sum_j n_j\otimes s_j$。在三重交上，先从第一份到第二份，再到第三份，得到 $\sum_j\delta(n_j)\otimes s_j$。直接从第一份到第三份，得到 $\sum_j n_j\otimes1\otimes s_j$。所以
+接下来写 $\delta(n)=\sum_j n_j\otimes s_j$。在三重交上（记第三因子嵌入 $q_3\colon S\to C,\ s\mapsto 1\otimes 1\otimes s$，并经 $n\otimes(a\otimes b\otimes c)\mapsto cn\otimes b\otimes a$ 将 $q_3^\ast N$ 等同于 $N\otimes_R S\otimes_R S$），将 $n$ 先经由第二份转至第三份给出 $\sum_j\delta(n_j)\otimes s_j$，直接从第一份转至第三份则给出 $\sum_j n_j\otimes 1\otimes s_j$，于是余循环条件化为
 \[
-    (\delta\otimes\mathrm{id}_S)\delta(n)
-       =(\iota\otimes\mathrm{id}_S)\delta(n).
+    (\delta\otimes\mathrm{id}_S)\circ\delta
+      =(\iota\otimes\mathrm{id}_S)\circ\delta.
 \]
-由平坦性，与 $S$ 作张量积保持核，所以 $\delta(n)\in M\otimes_R S$。对 $m\in M$ 又有 $\delta(sm)=m\otimes s$。这就说明
-\[
-    M\otimes_R S\longrightarrow N,\qquad
-    m\otimes s\longmapsto sm
-\]
-与 $\delta$ 互逆。刚才的等式还说明这个同构把典范的下降数据送到 $\alpha$。与下降数据相容的映射保持上述的核，因此这两个构造在态射上也互逆。
+由 $R\to S$ 的平坦性，右张量 $S$ 保持左正合列 $0\to M\to N\xrightarrow{\delta-\iota}N\otimes_R S$ 的核，从而 $\delta(n)\in M\otimes_R S$。
+
+将 $\mu$ 限制到 $M\otimes_R S$，得到 $S$-线性映射 $M\otimes_R S\to N$（$m\otimes s\mapsto sm$）。它与 $\delta$ 的两个复合满足 $\mu\circ\delta=\mathrm{id}_N$ 与 $\delta(sm)=(1\otimes s)\delta(m)=m\otimes s$，表明两者互为 $S$-线性逆映射，且将 $M\otimes_R S$ 的典范下降数据送到 $\alpha$。下降数据的态射保持 $\ker(\delta-\iota)$，于是 $M\otimes_R S\xrightarrow{\sim}N$ 自然同构，纯量扩张与核构造互为准逆等价。
 {{< /proof >}}
 
-若给定有限覆盖族 $R\to S_i$，就在各块上取模 $N_i$，在 $S_i\otimes_R S_j$ 上给出同构，并在 $S_i\otimes_R S_j\otimes_R S_\ell$ 上检查余循环条件。令 $S=\prod_i S_i$。由 $\mathsf{Mod}_S\simeq\prod_i\mathsf{Mod}_{S_i}$，这些数据正好合成上面的 $(N,\alpha)$。
+对有限 fpqc 覆盖族 $(R\to S_i)_{i\in I}$，一份下降数据由各块上的 $S_i$-模 $N_i$、二重交 $S_i\otimes_R S_j$ 上的同构 $\alpha_{ij}$ 以及三重交 $S_i\otimes_R S_j\otimes_R S_\ell$ 上的余循环条件组成。令 $S=\prod_i S_i$，由 $\mathsf{Mod}_S\simeq\prod_i\mathsf{Mod}_{S_i}$ 与 $S\otimes_R S\simeq\prod_{i,j}(S_i\otimes_R S_j)$，这些数据正好合成单个忠实平坦同态 $R\to S$ 上的一份下降数据 $(N,\alpha)$。
 
 {{< corollary id="cor-sieve" title="覆盖筛上的拟凝聚模" >}}
-对任意 fpqc 覆盖筛 $\mathcal U\hookrightarrow\Spec R$，限制给出等价
+对任意 $R\in\mathsf{CAlg}_k$ 和任意 fpqc 覆盖筛 $\mathcal U\hookrightarrow\Spec R$，限制给出范畴等价
 \[
-    \mathsf{Mod}_R\simeq\mathsf{QCoh}(\mathcal U)
-       \simeq\lim_{(S,u)\in\operatorname{El}(\mathcal U)}
-                    \mathsf{Mod}_S.
+    \mathsf{Mod}_R\xrightarrow{\;\sim\;}\mathsf{QCoh}(\mathcal U)
+      \simeq\lim_{(S,u)\in\operatorname{El}(\mathcal U)}\mathsf{Mod}_S.
 \]
-这也适用于 Zariski 覆盖筛。
+该等价对任意 Zariski 覆盖筛同样成立。
 {{< /corollary >}}
 
 {{< proof >}}
-在筛中选一个 fpqc 覆盖族 $R\to S_i$。筛上的拟凝聚模在这族同态上的取值给出 $N_i$。到达同一个交叠环的两条路把这两个模都与交叠处的模识别，因而给出所需的下降同构。复合的相容性给出余循环条件。由 {{< thmref "thm-module-descent" >}} 恢复一个 $R$-模 $M$。
+在 $\mathcal U$ 中选取一个有限 fpqc 覆盖族 $(R\to S_i)_{i\in I}$，并简记 $M_{(T,u)}$ 为 $M_T$。给定 $M\in\mathsf{QCoh}(\mathcal U)$，令 $N_i=M_{S_i}$；在每个交叠 $S_i\otimes_R S_j$ 上，由 $M$ 的拟凝聚性得到的同构 $N_i\otimes_{S_i}(S_i\otimes_R S_j)\xrightarrow{\sim}M_{S_i\otimes_R S_j}\xleftarrow{\sim}N_j\otimes_{S_j}(S_i\otimes_R S_j)$ 构成下降数据，余循环条件来自比较映射与复合的相容性。对 $S=\prod_i S_i$ 应用 {{< thmref "thm-module-descent" >}}，即恢复出一个 $R$-模 $M_0$ 连同相容同构 $M_0\otimes_R S_i\xrightarrow{\sim}N_i$。
 
-对筛中任意 $u\colon R\to T$，给定的模与 $M\otimes_R T$ 在覆盖 $T\to T\otimes_R S_i$ 上已有相容的同构。由态射的下降，这些同构唯一地降到 $T$ 上。唯一性又保证它们与 $T\to T'$ 相容。模同态同理。
+对筛中任一 $u\colon R\to T$，$M_0\otimes_R T$ 与 $M_T$ 在基变换覆盖族 $(T\to T\otimes_R S_i)_{i\in I}$ 上经由 $M_{T\otimes_R S_i}$ 典范同构；由 {{< thmref "thm-module-descent" >}} 中态射的下降，它们唯一地降为同构 $M_0\otimes_R T\xrightarrow{\sim}M_T$。对筛中任意态射 $T\to T'$，拉回到覆盖 $(T'\to T'\otimes_R S_i)$ 上比较并利用态射下降的唯一性，即知这族同构自然相容；同样论证用于模同态即得限制函子全忠实。
 {{< /proof >}}
 
-因而对任意方程函子 $X$，在一点 $x\in X(R)$ 上计算 $M_x$ 时，都可以先把 $x$ 送到覆盖上的各个 $x_i$，再由 $M_{x_i}$ 及其下降数据恢复 $M_x$。这里用到的是模的下降。$X$ 本身是否满足下降，是另一个问题。
+也就是说对任意方程函子 $X$ 和点 $x\in X(R)$，算 $M_x$ 时都能先退到 $\Spec R$ 的一个 Zariski 或 fpqc 覆盖上，再由局部模及其下降数据黏回来。这靠的是模本身的下降，与 $X$ 自己是不是叠是两码事。
 
 ## 射影直线上的线丛 {#projective-line}
 
 ### 商线与两张仿射图 {#quotient-lines}
 
-射影直线 $\mathbb P^1_k$ 的一个 $R$-点是什么？我们习惯写一对齐次坐标。可在一般的环上，坐标所在的那条线未必有一个整体的基。
+在域上，射影直线的点常写成一对齐次坐标；在一般交换环 $R$ 上，坐标所在的那条“线”未必有整体基，往往只是可逆模。[^projective]
 
-按商线（quotient line）的约定，一个 $R$-点 $x$ 是一组数据的同构类
+{{< definition id="def-p1" title="射影直线的点函子" >}}
+射影直线 $\mathbb P^1_k\in\mathsf{PStk}_k$ 的一个 $R$-点定义为二元组 $(L,q)$ 的同构类 $[L,q]$，其中 $L$ 是可逆 $R$-模（即局部秩为 $1$ 的有限生成投射 $R$-模），$q\colon R^2\twoheadrightarrow L$ 是满的 $R$-模同态。同构 $\lambda\colon L\xrightarrow{\sim}L'$ 须满足 $\lambda\circ q=q'$（因 $q$ 满射，此类同构若存在便唯一）。沿环同态 $R\to S$ 的基变换将 $[L,q]$ 送到 $[L\otimes_R S,q\otimes_R S]$。
+{{< /definition >}}
+
+记 $s_0=q(1,0)$ 与 $s_1=q(0,1)$，它们充当广义的齐次坐标 $[s_0:s_1]$。当 $s_0$ 生成 $L$ 时，它就是可逆模 $L$ 的基，可唯一地写出 $s_1=t s_0$；反过来每个 $t\in R$ 也给出以 $1,t$ 为坐标的商线。对称地考虑 $s_1$ 生成 $L$ 的情形，便得到两张标准仿射图
 \[
-    (L,q),\qquad q\colon R^2\twoheadrightarrow L,
+    U_0=\Spec k[t],\qquad U_\infty=\Spec k[u],
 \]
-其中 $L$ 是可逆 $R$-模，即局部秩为 $1$ 的有限生成投射模。同构 $\lambda\colon L\to L'$ 要满足 $\lambda q=q'$。这样的同构若存在就唯一，因为 $q$ 是满射。沿 $R\to S$ 作基变换，点就变为 $(L\otimes_R S,q\otimes_R S)$。[^projective]
+其中在 $U_\infty$ 上有 $s_0=u s_1$。在交集 $U_0\cap U_\infty$ 上两者都是基，故 $u=t^{-1}$，交集就是 $\Spec k[t,t^{-1}]$。
 
-记 $s_0=q(1,0)$，$s_1=q(0,1)$。当 $s_0$ 生成 $L$ 时，它就是一个基，可以唯一地写出 $s_1=t s_0$。反过来，每个 $t\in R$ 都给出以 $1,t$ 为坐标的商线。换用 $s_1$ 作基同理。这就得到了两张标准仿射图
-\[
-    U_0=\Spec k[t],\qquad U_\infty=\Spec k[u].
-\]
-在第二张图上，$s_0=u s_1$。在交上两者都是基，所以 $u=t^{-1}$，交就是 $\Spec k[t,t^{-1}]$。
+一个 $R$-点未必落在其中任何一张图里。例如取 $R=\mathbb Z$ 与商映射 $\mathbb Z^2\twoheadrightarrow\mathbb Z$，$(a,b)\mapsto 2a+3b$：$2$ 与 $3$ 共同生成 $\mathbb Z$，但各自都不能作基，这正好又碰上了前文 $\Spec\mathbb Z$ 上的覆盖 $D(2),D(3)$。但两张仿射图仍然完全决定了 $\mathbb P^1_k$ 上的拟凝聚模。
 
-一个 $R$-点可能不落在任何一张图里。例如取 $R=\mathbb Z$，商映射 $\mathbb Z^2\to\mathbb Z$ 的两个坐标取 $2,3$。它们一起生成 $\mathbb Z$，各自都不能作基。怎么把两张图上的模拉回到这个点？又碰到了前面的覆盖 $D(2),D(3)$。
-
-{{< example id="ex-charts" title="两张图上的模" >}}
-给出 $\mathbb P^1_k$ 上的拟凝聚模，等价于给出一个 $k[t]$-模 $N_0$、一个 $k[u]$-模 $N_\infty$ 和一个同构
+{{< proposition id="ex-charts" title="两张标准仿射图上的拟凝聚模" >}}
+记 $D=k[t,t^{-1}]$，并通过 $u\mapsto t^{-1}$ 视其为 $k[u]$-代数。将拟凝聚模限制到 $U_0,U_\infty$ 及 $U_0\cap U_\infty$ 给出范畴等价：$\mathsf{QCoh}(\mathbb P^1_k)$ 等价于三元组 $(N_0,N_\infty,\beta)$ 构成的范畴，其中 $N_0$ 是 $k[t]$-模，$N_\infty$ 是 $k[u]$-模，
 \[
     \beta\colon N_0\otimes_{k[t]}D
-       \xrightarrow{\sim}N_\infty\otimes_{k[u]}D,
-    \qquad D=k[t,t^{-1}],
+      \xrightarrow{\;\sim\;}N_\infty\otimes_{k[u]}D
 \]
-其中 $u$ 映为 $t^{-1}$。反向用 $\beta^{-1}$，同一张图上用恒等映射。三重交里总有一张图重复出现，所以余循环条件自动满足。态射就是一对与交上识别相容的模同态。
-{{< /example >}}
+是 $D$-线性同构，态射是与 $\beta$ 相容的模同态对。
+{{< /proposition >}}
 
-事实上，对任意 $x\colon\Spec R\to\mathbb P^1_k$，$s_0,s_1$ 一起生成 $L$，因而它们各自作基的开集覆盖 $\Spec R$。把这个开覆盖细化为有限基本开覆盖，分别拉回 $N_0,N_\infty$，再沿 $\beta$ 黏合。由 {{< thmref "cor-sieve" >}} 得到了 $M_x$。同构的唯一下降保证不同细化给出的模典范同构，也保证与基变换相容。
+{{< proof >}}
+记子函子并集 $U=U_0\cup U_\infty\hookrightarrow\mathbb P^1_k$。在 $\mathsf{PStk}_k$ 中余极限逐点计算，故 $U\simeq U_0\sqcup_{U_0\cap U_\infty}U_\infty$ 是推出；因交集包含 $U_0\cap U_\infty\hookrightarrow U_0,U_\infty$ 逐点为单射，该推出在 $\mathsf{PStk}_k^{\mathrm{gpd}}$ 中亦为 2-推出。由 {{< thmref "lem-qcoh-colimit" >}} 与 {{< thmref "prop-affine-module" >}}，$\mathsf{QCoh}(U)$ 正等价于 2-拉回 $\mathsf{Mod}_{k[t]}\times_{\mathsf{Mod}_D}\mathsf{Mod}_{k[u]}$，即上述三元组 $(N_0,N_\infty,\beta)$ 构成的范畴。
+
+因此只需说明限制函子 $\mathsf{QCoh}(\mathbb P^1_k)\to\mathsf{QCoh}(U)$ 是范畴等价。对任意 $R$-点 $x=[L,q]$，先取 $\Spec R$ 的有限基本开覆盖使 $L$ 在每片上自由；在每片局部化环上，$s_0,s_1$ 经所选基化为生成单位理想的一对元素，再对其分别局部化并清去分母，便细化出有限基本开覆盖，使每片上 $s_0$ 或 $s_1$ 成为基。这表明拉回筛 $\mathcal U_x=x^{-1}(U)\hookrightarrow\Spec R$ 是 Zariski 覆盖筛。由 {{< thmref "cor-sieve" >}}，任何 $U$ 上的拟凝聚模沿 $\mathcal U_x$ 拉回后都唯一地延拓为 $R$-模 $M_x$，且态射下降的唯一性保证这一延拓与基变换及态射相容，从而给出准逆等价。
+{{< /proof >}}
+
+从几何上看，$\mathbb P^1_k$ 是预叠并集 $U_0\cup U_\infty$ 的 Zariski 层化；{{< thmref "ex-charts" >}} 说明，由于模满足 Zariski 下降，$\mathsf{QCoh}$ 看不出层化前后的差别。
 
 ### 扭曲层与整体截面 {#twisting-sheaves}
 
-在点 $x=[L,q]$ 上取 $L$ 本身，就定义了 $\mathcal O(1)$。因此对每个整数 $n$，我们令
+在每个点 $x=[L,q]$ 上取典范代表元 $L=R^2/\ker q$，便定义了扭曲层 $\mathcal O(1)$。对任意整数 $n\in\mathbb Z$，令
 \[
-    \mathcal O(n)_x=L^{\otimes n}.
+    \mathcal O(n)_x\coloneqq L^{\otimes n},
 \]
-约定 $L^{\otimes0}=R$。当 $n\lt0$ 时取 $(L^\vee)^{\otimes(-n)}$。由于 $L$ 可逆，取对偶也与基变换相容，所以
-\[
-    L^{\otimes n}\otimes_R S
-       \simeq(L\otimes_R S)^{\otimes n}.
-\]
-这些同构与复合相容，正好给出了拟凝聚性。
+约定 $L^{\otimes 0}=R$，当 $n\lt 0$ 时取 $(L^\vee)^{\otimes(-n)}$（自然同构于 $\Hom_R(L^{\otimes(-n)},R)$）。因为 $L$ 可逆，张量幂与对偶都与基变换典范交换，给出相容同构 $L^{\otimes n}\otimes_R S\simeq(L\otimes_R S)^{\otimes n}$，从而 $\mathcal O(n)$ 是拟凝聚模。
 
-在两张图上，分别用 $s_0,s_1$ 的 $n$ 次张量幂作基，记作 $e_0,e_\infty$。于是 $N_0=k[t]e_0$，$N_\infty=k[u]e_\infty$。从 $s_1=t s_0$ 得到 $e_\infty=t^n e_0$。可是 {{< thmref "ex-charts" >}} 中的 $\beta$ 要把第一张图上的基用第二张图上的基写出来，所以指数要变号
+现在用 {{< thmref "ex-charts" >}} 写出 $\mathcal O(n)$ 在两张标准图上的黏合数据。在 $U_0=\Spec k[t]$ 与 $U_\infty=\Spec k[u]$ 上分别取 $s_0,s_1$ 的 $n$ 次张量幂 $e_0,e_\infty$ 为基（$n\lt 0$ 时取对偶基的 $(-n)$ 次张量幂），于是 $N_0=k[t]e_0$、$N_\infty=k[u]e_\infty$。在交集 $U_0\cap U_\infty$ 上，$s_1=t s_0$（同时 $s_1^\vee=t^{-1}s_0^\vee$），因此无论 $n$ 正负恒有 $e_\infty=t^n e_0$。把第一张图的基 $e_0$ 写成第二张图基 $e_\infty$ 的倍数，指数变号，得到黏合同构
 \[
-    \beta_n\colon D e_0\xrightarrow{\sim}D e_\infty,
+    \beta_n\colon D e_0\xrightarrow{\;\sim\;}D e_\infty,
     \qquad e_0\longmapsto t^{-n}e_\infty.
 \]
 
-一个整体截面由 $a(t)e_0$ 和 $b(u)e_\infty$ 给出。看它们在交上是否相等，可以把两边都用 $e_0$ 写出来
+按 {{< thmref "ex-charts" >}}，一个整体截面 $\mathcal O_{\mathbb P^1_k}\to\mathcal O(n)$ 由一对局部截面 $a(t)e_0\in k[t]e_0$ 与 $b(u)e_\infty\in k[u]e_\infty$ 组成，它们在交集上满足 $\beta_n(a(t)e_0)=b(t^{-1})e_\infty$。代入 $\beta_n(e_0)=t^{-n}e_\infty$ 并比较系数，两端同乘 $t^n$（即统一换回第一张图的基 $e_0$ 表示），化为 Laurent 多项式等式
 \[
-    a(t)=t^n b(t^{-1}).
+    a(t)=t^n b(t^{-1})\in D=k[t,t^{-1}].
 \]
-左边只出现非负次幂，右边只出现次数不超过 $n$ 的幂。两边都能写出的幂有哪些？
+等式左边只出现非负次幂，右边只出现次数不超过 $n$ 的幂。两边都能写出的幂次有哪些？
 
 {{< equations-figure "powers" >}}
 
-每个公共的幂 $t^j$ 给出一对相容的局部截面 $t^j e_0$ 和 $u^{n-j}e_\infty$。所以
+每个公共幂次 $t^j$（$0\leq j\leq n$）对应一对相容局部截面 $(t^j e_0,u^{n-j}e_\infty)$，于是得到：
+
+{{< proposition id="prop-p1-sections" title="扭曲层的整体截面" >}}
+对任意含幺交换环 $k$ 与任意整数 $n\in\mathbb Z$，
 \[
     \Gamma(\mathbb P^1_k,\mathcal O(n))\simeq
     \begin{cases}
-       k^{n+1} & n\geq0,\\
-       0 & n\lt0.
+      k^{n+1}, & n\geq 0,\\
+      0, & n\lt 0.
     \end{cases}
 \]
-取 $n=-2$，两边没有公共的幂，还恰好漏掉了一个 $t^{-1}$。要是改问哪些交上的截面写不成两个局部截面之差，就到了[《作为层化的层上同调》](/zh/notes/sheaf-cohomology-as-sheafification/#twisting-sheaf)开头的问题。[^sections]
+{{< /proposition >}}
 
-[^curve]: 补上 $O$ 得到椭圆曲线 $E$。它的 [Mordell–Weil 群](https://www.lmfdb.org/EllipticCurve/Q/32/a/3) 为 $E(\mathbb Q)\simeq(\mathbb Z/2)^2$，去掉 $O$ 就剩下图中三个点。复点的图可取 $E(\mathbb C)\simeq\mathbb C/(\mathbb Z+i\mathbb Z)$，让复共轭对应于 $z\mapsto\bar z$。不动点满足 $2\operatorname{Im}z\in\mathbb Z$，这就给出两条圆。为把 $O$ 放在方形内部，图中平移了基本域。另见[《函子式代数几何》前言](/papers/notes/AG-zh.pdf#page=6)。
+在图中取 $n=-2$ 时，两张图上的局部截面没有公共幂次，而它们的差 $a(t)-t^{-2}b(t^{-1})$ 也恰好漏掉了单项式 $t^{-1}$。若转而追问交集 $U_0\cap U_\infty$ 上哪些截面不能写成两张图局部截面之差，就自然接到了[《作为层化的层上同调》](/zh/notes/sheaf-cohomology-as-sheafification/)开篇所讨论的 $H^1(\mathbb P^1_k,\mathcal O(-2))$。[^sections]
+
+[^curve]: 补上 $O$ 得到椭圆曲线 $E$。它的 [Mordell–Weil 群](https://www.lmfdb.org/EllipticCurve/Q/32/a/3)为 $E(\mathbb Q)\simeq(\mathbb Z/2)^2$，去掉 $O$ 就剩下图中三个点。复点的图可取 $E(\mathbb C)\simeq\mathbb C/(\mathbb Z+i\mathbb Z)$，让复共轭对应于 $z\mapsto\bar z$；不动点满足 $2\operatorname{Im}z\in\mathbb Z$，给出两条圆。为把 $O$ 放在方形内部，图中平移了基本域。另见[《函子式代数几何》前言](/papers/notes/AG-zh.pdf#page=6)。
+
+[^size]: 严格来说，下文默认固定一个 Grothendieck 宇宙，所讨论的交换环与模均取自该宇宙，在构造大范畴（如全体 $R$-模的群胚）时再转向更大的宇宙。
 
 [^variance]: [《函子式代数几何》定义 2.1.8 后的约定](/papers/notes/AG-zh.pdf#page=38)从仿射概形上的预层出发，那里记作 $\operatorname{El}(X)$ 的是本文的 $\operatorname{El}(X)^{\mathrm{op}}$。
 
-[^fpqc]: 参见 Stacks Project [引理 34.9.2](https://stacks.math.columbia.edu/tag/022A) 和[引理 7.48.1](https://stacks.math.columbia.edu/tag/00ZB)。
-
 [^limit]: 参见[《函子式代数几何》定义 4.1.9](/papers/notes/AG-zh.pdf#page=122)。
 
-[^descent]: 单个忠实平坦同态见 Stacks Project [命题 35.3.9](https://stacks.math.columbia.edu/tag/023F)，一般 fpqc 覆盖见[命题 35.5.2](https://stacks.math.columbia.edu/tag/023R)。
+[^bg-prestack]: 此处的 $BG$ 是常值群胚值预叠，而非参数化一般 $G$-主丛的分类叠（分类叠是它的 Zariski 或 fpqc 叠化）。不过由后文的模下降理论可知，叠化并不改变拟凝聚模范畴 $\mathsf{QCoh}$。
 
-[^projective]: 参见 Stacks Project [引理 27.13.1](https://stacks.math.columbia.edu/tag/01ND) 和[《函子式代数几何》注 4.4.7](/papers/notes/AG-zh.pdf#page=138)。
+[^fpqc]: 参见 Stacks Project [引理 34.9.2](https://stacks.math.columbia.edu/tag/03L7) 和[引理 7.48.1](https://stacks.math.columbia.edu/tag/00ZC)。
+
+[^descent]: 单个忠实平坦同态见 Stacks Project [命题 35.3.9](https://stacks.math.columbia.edu/tag/023N)，一般 fpqc 覆盖见[命题 35.5.2](https://stacks.math.columbia.edu/tag/023T)。
+
+[^projective]: 参见 Stacks Project [引理 27.13.1](https://stacks.math.columbia.edu/tag/01NE) 和[《函子式代数几何》注 4.4.7](/papers/notes/AG-zh.pdf#page=138)。
 
 [^sections]: 任意底环上射影空间的扭曲层上同调见 Stacks Project [引理 30.8.1](https://stacks.math.columbia.edu/tag/01XT)。

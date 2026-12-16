@@ -134,7 +134,7 @@ html[data-theme="dark"] .eqn-fig {
       <div class="eqn-math eqn-ring" aria-hidden="true">ℂ</div>
     </div>
   </div>
-  <figcaption>{{ if $zh }}<span class="eqn-em">红点</span>是三个有理点。<span class="eqn-blue">蓝线</span>是实点，空心圆标出删去的无穷远点。{{ else }}<span class="eqn-em">Red dots</span> mark rational points, <span class="eqn-blue">blue curves</span> real points. The open circle marks the omitted point at infinity.{{ end }}</figcaption>
+  <figcaption>{{ if $zh }}<span class="eqn-em">红点</span>是三个有理点，<span class="eqn-blue">蓝线</span>是实点，空心圆标出删去的无穷远点 <i>O</i>。{{ else }}<span class="eqn-em">Red dots</span> mark rational points and <span class="eqn-blue">blue curves</span> real points; the open circle marks the omitted point at infinity <i>O</i>.{{ end }}</figcaption>
 </figure>
 {{- else if eq $kind "powers" -}}
 <style>
@@ -176,7 +176,7 @@ html[data-theme="dark"] .eqn-fig {
     {{ range $n := slice -2 -1 0 1 2 }}
     <div class="eqn-range" data-n="{{ $n }}">
       <div class="eqn-grid" aria-hidden="true">
-        <div class="eqn-col"><span></span><span>U₀</span><span>U∞</span></div>
+        <div class="eqn-col"><span></span><span><i>U</i><sub>0</sub></span><span><i>U</i><sub>∞</sub></span></div>
         {{- range $i, $j := slice -3 -2 -1 0 1 2 3 -}}
         <div class="eqn-col{{ if and (ge $j 0) (le $j $n) }} eqn-common{{ else if and (lt $j 0) (gt $j $n) }} eqn-missing{{ end }}">
           <span>{{ index (slice "t⁻³" "t⁻²" "t⁻¹" "1" "t" "t²" "t³") $i }}</span>
@@ -187,18 +187,18 @@ html[data-theme="dark"] .eqn-fig {
       </div>
       <div class="eqn-result">
       {{- if eq $n -2 -}}
-        {{ if $zh }}没有公共的幂。<span class="eqn-em">t⁻¹</span> 两边都取不到。{{ else }}No common power. <span class="eqn-em">t⁻¹</span> is missing from both charts.{{ end }}
+        {{ if $zh }}没有公共的幂。<span class="eqn-em"><i>t</i>⁻¹</span> 两边都取不到。{{ else }}No common power. <span class="eqn-em"><i>t</i>⁻¹</span> is missing from both charts.{{ end }}
       {{- else if eq $n -1 -}}
         {{ if $zh }}两边刚好接上，没有公共的幂，也没有遗漏。{{ else }}The two ranges meet end to end, with neither overlap nor gap.{{ end }}
       {{- else -}}
-        {{ $powers := index (slice "1" "1, t" "1, t, t²") $n }}
-        {{ if $zh }}{{ if eq $n 0 }}唯一的公共幂是 1。{{ else }}两边都能写出 {{ $powers }}。{{ end }}{{ else }}{{ if eq $n 0 }}The only common power is 1.{{ else }}The common powers are {{ $powers }}.{{ end }}{{ end }}
+        {{ $powers := index (slice "1" "1, <i>t</i>" "1, <i>t</i>, <i>t</i>²") $n }}
+        {{ if $zh }}{{ if eq $n 0 }}唯一的公共幂是 1。{{ else }}两边都能写出 {{ $powers | safeHTML }}。{{ end }}{{ else }}{{ if eq $n 0 }}The only common power is 1.{{ else }}The common powers are {{ $powers | safeHTML }}.{{ end }}{{ end }}
       {{- end -}}
       </div>
     </div>
     {{- end }}
   </div>
-  <figcaption>{{ if $zh }}都用第一张图的基。上行从 1 向右，下行从 tⁿ 向左。{{ else }}In the first basis, read right from 1 and left from tⁿ.{{ end }}</figcaption>
+  <figcaption>{{ if $zh }}两行都以第一张图的基 <i>e</i><sub>0</sub> 记幂次：<i>U</i><sub>0</sub> 从 1 向右，<i>U</i><sub>∞</sub> 从 <i>t</i><sup><i>n</i></sup> 向左。{{ else }}Both rows are written in the first basis <i>e</i><sub>0</sub>: <i>U</i><sub>0</sub> runs right from 1, and <i>U</i><sub>∞</sub> runs left from <i>t</i><sup><i>n</i></sup>.{{ end }}</figcaption>
 </figure>
 {{- else if eq $kind "action" -}}
 <style>
@@ -231,8 +231,8 @@ html[data-theme="dark"] .eqn-fig {
     <text class="eqn-map" x="162" y="137">ρ(σ²) = id</text>
   </svg>
   <div class="eqn-result" aria-live="polite">
-    <span class="eqn-pos">{{ if $zh }}两次作用之间，1 始终不变。{{ else }}The generator fixes 1 at every step.{{ end }}</span>
-    <span class="eqn-neg">{{ if $zh }}作用一次，1 变成 −1。再作用一次，才回到 1。{{ else }}The generator sends 1 to −1. Applying it again brings us back to 1.{{ end }}</span>
+    <span class="eqn-pos">{{ if $zh }}无论作用一次还是两次，1 始终不变。{{ else }}The generator fixes 1 at every step.{{ end }}</span>
+    <span class="eqn-neg">{{ if $zh }}作用一次后 1 变成 −1，再作用一次才回到 1。{{ else }}The generator sends 1 to −1, and applying it again brings us back to 1.{{ end }}</span>
   </div>
 </figure>
 {{- else -}}

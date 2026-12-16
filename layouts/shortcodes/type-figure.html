@@ -7,11 +7,11 @@
 {{- $label := "A lift against a display map" -}}
 {{- if $zh -}}
   {{- $options = slice "方块" "下三角" "上三角" -}}
-  {{- $label = "对语境投影的提升" -}}
+  {{- $label = "对 display map 的提升" -}}
 {{- end -}}
 {{- if $eg -}}
   {{- $label = cond $zh "二阶群的同构提升" "Lifting an isomorphism for the group of order two" -}}
-  {{- $options = cond $zh (slice "原来的点" "提升 σ" "取纤维") (slice "Point" "Lift σ" "Fiber") -}}
+  {{- $options = cond $zh (slice "单点 ∗" "提升 σ" "严格纤维") (slice "Point" "Lift σ" "Fibre") -}}
 <style>
 .sct-fig {
   --s-ink:#142e37; --s-dim:#465e66; --s-blue:#1d587e; --s-red:#9a2846; --s-line:#c3d0cf;
@@ -157,13 +157,13 @@ html[data-theme="dark"] .sct-fig {
   </div>
   <figcaption aria-live="polite" aria-atomic="true">
   {{- if $eg }}
-    <span class="sct-0">{{ if $zh }}取二阶群 C₂ = {1, σ}。底下的 <b>σ</b> 在上面没有提升，唯一的箭头只能映到 1。{{ else }}Take C₂ = {1, σ}. The loop <b>σ</b> has no lift. The only arrow upstairs maps to 1.{{ end }}</span>
+    <span class="sct-0">{{ if $zh }}取二阶群 C₂ = {1, σ}。底下的 <b>σ</b> 在上面没有提升，单点内部唯一的恒等箭头只能映到 1。{{ else }}Take C₂ = {1, σ}. The loop <b>σ</b> has no lift; the only arrow upstairs is the identity, which maps to 1.{{ end }}</span>
     <span class="sct-1">{{ if $zh }}取二阶群 C₂ = {1, σ}。从 1 出发，底下的 <b>σ</b> 提升为上面从 1 到 σ 的箭头。{{ else }}Take C₂ = {1, σ}. Starting at 1, we lift the loop <b>σ</b> to the arrow from 1 to σ.{{ end }}</span>
-    <span class="sct-2">{{ if $zh }}取 <b>1</b> 上方的箭头，只剩两个恒等箭头。纤维是两个离散的点。{{ else }}Keep only arrows over the identity <b>1</b>. The arrows between the two objects disappear, leaving two discrete points in the fiber.{{ end }}</span>
+    <span class="sct-2">{{ if $zh }}要求箭头映到底下的 <b>1</b>，连接两点的箭头随之消去，纤维只剩两个离散的点。{{ else }}Keep only arrows mapping to the identity <b>1</b> downstairs; the arrows between the two objects disappear, leaving two discrete points in the fibre.{{ end }}</span>
   {{- else }}
-    <span class="sct-0">{{ if $zh }}方块交换，即 π<sub>D</sub>u = vi<sub>f</sub>。要找一条从 M<sub>f</sub> 到 Γ.D 的对角线。{{ else }}The square commutes, so π<sub>D</sub>u = vi<sub>f</sub>. We seek a diagonal from M<sub>f</sub> to Γ.D.{{ end }}</span>
-    <span class="sct-1">{{ if $zh }}<b>π<sub>D</sub>j = v</b>。投影忘掉最后一个分量，留下的就是 v。{{ else }}<b>π<sub>D</sub>j = v.</b> Projecting away the last component leaves v.{{ end }}</span>
-    <span class="sct-2">{{ if $zh }}<b>ji<sub>f</sub> = u</b>。代入自反项，J 的计算规则把最后一个分量化简成原来给定的项。{{ else }}<b>ji<sub>f</sub> = u.</b> At reflexivity the computation rule for J reduces the last component to the given term.{{ end }}</span>
+    <span class="sct-0">{{ if $zh }}方块交换，即 <i>π</i><sub><i>D</i></sub><i>u</i> = <i>vi</i><sub><i>f</i></sub>。要找一条从 <i>M</i><sub><i>f</i></sub> 到 Γ.<i>D</i> 的对角线 <i>j</i>。{{ else }}The square commutes, so <i>π</i><sub><i>D</i></sub><i>u</i> = <i>vi</i><sub><i>f</i></sub>. We seek a diagonal <i>j</i> from <i>M</i><sub><i>f</i></sub> to Γ.<i>D</i>.{{ end }}</span>
+    <span class="sct-1">{{ if $zh }}<b><i>π</i><sub><i>D</i></sub><i>j</i> = <i>v</i></b>。投影忘掉末尾分量，留下的就是 <i>v</i>。{{ else }}<b><i>π</i><sub><i>D</i></sub><i>j</i> = <i>v</i>.</b> Projecting away the final component leaves <i>v</i>.{{ end }}</span>
+    <span class="sct-2">{{ if $zh }}<b><i>ji</i><sub><i>f</i></sub> = <i>u</i></b>。代入自反项，<i>J</i> 的计算规则把末尾分量化简成 <i>u</i> 给定的项。{{ else }}<b><i>ji</i><sub><i>f</i></sub> = <i>u</i>.</b> At reflexivity the computation rule for <i>J</i> reduces the final component to the term given by <i>u</i>.{{ end }}</span>
   {{- end }}
   </figcaption>
 </figure>
