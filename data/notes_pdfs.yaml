@@ -56,16 +56,18 @@
   weight: 40
   lang: en
 - title: 函子式代数几何
+  pages: 372
   description: 根据 Marc Hoyois 的代数几何 I、II 课程整理，从函子观点展开概形与代数几何。
   seminar:
     name: Algebraic Geometry I
     url: https://hoyois.app.uni-regensburg.de/WS26/alggeo1/index.html
   pdf: /papers/notes/AG-zh.pdf
   language: 中文
-  updated: '2026-08-24'
+  updated: '2026-12-16'
   weight: 41
   lang: zh
 - title: Motivic Homotopy Theory
+  pages: 151
   description: 'Notes on motivic homotopy theory and motivic cohomology, based on the Oberseminar
     "Motivic cohomology of schemes".
 
@@ -75,7 +77,7 @@
     url: https://hoyois.app.uni-regensburg.de/SS26/motiviccoh/index.html
   pdf: /papers/notes/Motivic.pdf
   language: English
-  updated: '2026-08-23'
+  updated: '2026-12-16'
   wip: true
   weight: 50
   lang: en
@@ -109,16 +111,18 @@
   lang: en
   language: English
 - title: 谱的基本观念
+  pages: 145
   description: 围绕谱与稳定范畴，讨论 Brown 可表性、广义上同调、同调代数、高阶代数、单子与下降。
   pdf: /papers/notes/spectra-basic-ideas.pdf
   language: 中文
-  updated: '2026-08-20'
+  updated: '2026-12-16'
   weight: 80
   lang: zh
 - title: 范畴论与模型范畴
+  pages: 66
   description: 从单纯模型、同伦类型论与高阶范畴的视角，讨论模型结构、Quillen 伴随与抽象同伦理论。
   pdf: /papers/notes/category-theory-and-model-categories.pdf
   language: 中文
-  updated: '2026-08-21'
+  updated: '2026-12-16'
   weight: 90
   lang: zh

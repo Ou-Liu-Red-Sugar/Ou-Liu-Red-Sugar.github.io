@@ -475,7 +475,7 @@ $A$ 可下降，当且仅当存在 $N\geq 1$ 使映射
 <li id="ref-Mathew"><span id="ref-mathew2016galoisgroupstablehomotopy"></span><strong>Akhil Mathew</strong>. <em>The Galois group of a stable homotopy theory</em>. Adv. Math. <strong>291</strong> (2016), 403–541. <a href="https://arxiv.org/abs/1404.2156">arXiv:1404.2156</a>.</li>
 </ul>
 
-另见[《谱的基本观念》§9.2.1](/papers/notes/spectra-basic-ideas.pdf#page=141)。原讲稿还列出了以下参考资料：
+另见[《谱的基本观念》§9.2.1](/papers/notes/spectra-basic-ideas.pdf#page=136)。原讲稿还列出了以下参考资料：
 
 <ul class="refs">
 <li id="ref-kerodon"><strong>Jacob Lurie</strong>. <a href="https://kerodon.net"><em>Kerodon</em></a>.</li>

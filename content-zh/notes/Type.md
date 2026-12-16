@@ -259,4 +259,4 @@ comments: true
 
 [^tribe]: [Synthetic Category Theory](https://drive.google.com/file/d/1l-pBUH8v2xKMlPmo_veIc0nxAwpUZEPo/view?usp=sharing) 第二部分，定义 3.1.1 和 3.2.1、例 3.2.5、定理 3.1.7 和命题 3.2.8。
 
-[^retract]: 回缩论证和弱分解系统的等价刻画见我的[《范畴论与模型范畴》](/papers/notes/category-theory-and-model-categories.pdf#page=43)，引理 2.2.15 和定义 2.2.16。
+[^retract]: 回缩论证和弱分解系统的等价刻画见我的[《范畴论与模型范畴》](/papers/notes/category-theory-and-model-categories.pdf#page=33)，引理 2.2.14 和定义 2.2.15。

@@ -478,7 +478,7 @@ I thank [Marc Hoyois](https://hoyois.app.uni-regensburg.de/index.html) for the o
 <li id="ref-Mathew"><span id="ref-mathew2016galoisgroupstablehomotopy"></span><strong>Akhil Mathew</strong>. <em>The Galois group of a stable homotopy theory</em>. Adv. Math. <strong>291</strong> (2016), 403–541. <a href="https://arxiv.org/abs/1404.2156">arXiv:1404.2156</a>.</li>
 </ul>
 
-See also [§9.2.1 of my notes on spectra (in Chinese)](/papers/notes/spectra-basic-ideas.pdf#page=141). Further references from the original talk follow:
+See also [§9.2.1 of my notes on spectra (in Chinese)](/papers/notes/spectra-basic-ideas.pdf#page=136). Further references from the original talk follow:
 
 <ul class="refs">
 <li id="ref-kerodon"><strong>Jacob Lurie</strong>. <a href="https://kerodon.net"><em>Kerodon</em></a>.</li>

@@ -260,4 +260,4 @@ Conversely, any such $j$ exhibits $f$ as a retract of $q_f$ via the same square 
 
 [^tribe]: [Synthetic Category Theory](https://drive.google.com/file/d/1l-pBUH8v2xKMlPmo_veIc0nxAwpUZEPo/view?usp=sharing), Part II, Definitions 3.1.1 and 3.2.1, Example 3.2.5, Theorem 3.1.7 and Proposition 3.2.8.
 
-[^retract]: For the retract argument and equivalent characterisations of weak factorisation systems see Lemma 2.2.15 and Definition 2.2.16 of my [notes on categories and model categories](/papers/notes/category-theory-and-model-categories.pdf#page=43) (in Chinese).
+[^retract]: For the retract argument and equivalent characterisations of weak factorisation systems see Lemma 2.2.14 and Definition 2.2.15 of my [notes on categories and model categories](/papers/notes/category-theory-and-model-categories.pdf#page=33) (in Chinese).

@@ -566,13 +566,13 @@ $\Spec R$ 上的**筛**（sieve）是一个子函子 $\mathcal U\hookrightarrow\
 
 在图中取 $n=-2$ 时，两张图上的局部截面没有公共幂次，而它们的差 $a(t)-t^{-2}b(t^{-1})$ 也恰好漏掉了单项式 $t^{-1}$。若转而追问交集 $U_0\cap U_\infty$ 上哪些截面不能写成两张图局部截面之差，就自然接到了[《作为层化的层上同调》](/zh/notes/sheaf-cohomology-as-sheafification/)开篇所讨论的 $H^1(\mathbb P^1_k,\mathcal O(-2))$。[^sections]
 
-[^curve]: 补上 $O$ 得到椭圆曲线 $E$。它的 [Mordell–Weil 群](https://www.lmfdb.org/EllipticCurve/Q/32/a/3)为 $E(\mathbb Q)\simeq(\mathbb Z/2)^2$，去掉 $O$ 就剩下图中三个点。复点的图可取 $E(\mathbb C)\simeq\mathbb C/(\mathbb Z+i\mathbb Z)$，让复共轭对应于 $z\mapsto\bar z$；不动点满足 $2\operatorname{Im}z\in\mathbb Z$，给出两条圆。为把 $O$ 放在方形内部，图中平移了基本域。另见[《函子式代数几何》前言](/papers/notes/AG-zh.pdf#page=6)。
+[^curve]: 补上 $O$ 得到椭圆曲线 $E$。它的 [Mordell–Weil 群](https://www.lmfdb.org/EllipticCurve/Q/32/a/3)为 $E(\mathbb Q)\simeq(\mathbb Z/2)^2$，去掉 $O$ 就剩下图中三个点。复点的图可取 $E(\mathbb C)\simeq\mathbb C/(\mathbb Z+i\mathbb Z)$，让复共轭对应于 $z\mapsto\bar z$；不动点满足 $2\operatorname{Im}z\in\mathbb Z$，给出两条圆。为把 $O$ 放在方形内部，图中平移了基本域。另见[《函子式代数几何》序言中的去点椭圆曲线](/papers/notes/AG-zh.pdf#page=7)。
 
 [^size]: 严格来说，下文默认固定一个 Grothendieck 宇宙，所讨论的交换环与模均取自该宇宙，在构造大范畴（如全体 $R$-模的群胚）时再转向更大的宇宙。
 
-[^variance]: [《函子式代数几何》定义 2.1.8 后的约定](/papers/notes/AG-zh.pdf#page=38)从仿射概形上的预层出发，那里记作 $\operatorname{El}(X)$ 的是本文的 $\operatorname{El}(X)^{\mathrm{op}}$。
+[^variance]: [《函子式代数几何》注 2.1.5](/papers/notes/AG-zh.pdf#page=51)从仿射概形上的预层出发，那里记作 $\operatorname{El}(X)$ 的是本文的 $\operatorname{El}(X)^{\mathrm{op}}$。
 
-[^limit]: 参见[《函子式代数几何》定义 4.1.9](/papers/notes/AG-zh.pdf#page=122)。
+[^limit]: 参见[《函子式代数几何》定义 4.1.7](/papers/notes/AG-zh.pdf#page=121)。
 
 [^bg-prestack]: 此处的 $BG$ 是常值群胚值预叠，而非参数化一般 $G$-主丛的分类叠（分类叠是它的 Zariski 或 fpqc 叠化）。不过由后文的模下降理论可知，叠化并不改变拟凝聚模范畴 $\mathsf{QCoh}$。
 
@@ -580,6 +580,6 @@ $\Spec R$ 上的**筛**（sieve）是一个子函子 $\mathcal U\hookrightarrow\
 
 [^descent]: 单个忠实平坦同态见 Stacks Project [命题 35.3.9](https://stacks.math.columbia.edu/tag/023N)，一般 fpqc 覆盖见[命题 35.5.2](https://stacks.math.columbia.edu/tag/023T)。
 
-[^projective]: 参见 Stacks Project [引理 27.13.1](https://stacks.math.columbia.edu/tag/01NE) 和[《函子式代数几何》注 4.4.7](/papers/notes/AG-zh.pdf#page=138)。
+[^projective]: 参见 Stacks Project [引理 27.13.1](https://stacks.math.columbia.edu/tag/01NE) 和[《函子式代数几何》注 4.6.2](/papers/notes/AG-zh.pdf#page=136)。
 
 [^sections]: 任意底环上射影空间的扭曲层上同调见 Stacks Project [引理 30.8.1](https://stacks.math.columbia.edu/tag/01XT)。
