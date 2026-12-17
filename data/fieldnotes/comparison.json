@@ -1,0 +1,3504 @@
+{
+  "date": "2026-12-16",
+  "companies": [
+    {
+      "code": "ABNB",
+      "name": "Airbnb",
+      "method": "quarterly",
+      "start": "2021-01-01",
+      "end": "2025-12-31",
+      "years": 5,
+      "total": 6.9,
+      "low": 2.4,
+      "lowEnd": "2021-12-31",
+      "latest": 8.0,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000004/0001559720-26-000004-index.htm",
+      "annual": [
+        {
+          "end": "2021-12-31",
+          "value": 2.4,
+          "profit": 429.0,
+          "assets": 13376.409875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1559720/000155972024000006/0001559720-24-000006-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 8.2,
+          "profit": 1802.0,
+          "assets": 16769.2895,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1559720/000155972025000010/0001559720-25-000010-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 5.7,
+          "profit": 1518.0,
+          "assets": 20246.625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000004/0001559720-26-000004-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 8.3,
+          "profit": 2553.0,
+          "assets": 23457.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000004/0001559720-26-000004-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 8.0,
+          "profit": 2544.0,
+          "assets": 24173.875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000004/0001559720-26-000004-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "ADBE",
+      "name": "Adobe",
+      "method": "quarterly",
+      "start": "2018-12-01",
+      "end": "2025-11-28",
+      "years": 7,
+      "total": 17.5,
+      "low": 12.6,
+      "lowEnd": "2019-11-29",
+      "latest": 22.7,
+      "filing": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+      "annual": [
+        {
+          "end": "2019-11-29",
+          "value": 12.6,
+          "profit": 3268.0,
+          "assets": 19747.9165,
+          "filing": "https://www.sec.gov/Archives/edgar/data/796343/000079634322000032/0000796343-22-000032-index.htm"
+        },
+        {
+          "end": "2020-11-27",
+          "value": 14.7,
+          "profit": 4237.0,
+          "assets": 21938.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/796343/000079634323000007/0000796343-23-000007-index.htm"
+        },
+        {
+          "end": "2021-12-03",
+          "value": 17.2,
+          "profit": 5802.0,
+          "assets": 25618.375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/796343/000079634324000006/0000796343-24-000006-index.htm"
+        },
+        {
+          "end": "2022-12-02",
+          "value": 17.4,
+          "profit": 6098.0,
+          "assets": 26562.25,
+          "filing": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000004/0000796343-25-000004-index.htm"
+        },
+        {
+          "end": "2023-12-01",
+          "value": 18.0,
+          "profit": 6650.0,
+          "assets": 28016.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm"
+        },
+        {
+          "end": "2024-11-29",
+          "value": 17.3,
+          "profit": 6741.0,
+          "assets": 29648.125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm"
+        },
+        {
+          "end": "2025-11-28",
+          "value": 22.7,
+          "profit": 8706.0,
+          "assets": 29169.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "ADP",
+      "name": "Automatic Data Processing",
+      "method": "payroll",
+      "start": "2019-07-01",
+      "end": "2026-06-30",
+      "years": 7,
+      "total": 17.6,
+      "low": 16.0,
+      "lowEnd": "2020-06-30",
+      "latest": 16.1,
+      "filing": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/0000008670-26-000030-index.htm",
+      "annual": [
+        {
+          "end": "2020-06-30",
+          "value": 16.0,
+          "profit": 2621.3,
+          "assets": 12455.45,
+          "filing": "https://www.sec.gov/Archives/edgar/data/8670/000000867022000038/0000008670-22-000038-index.htm"
+        },
+        {
+          "end": "2021-06-30",
+          "value": 16.8,
+          "profit": 2911.2,
+          "assets": 13162.05,
+          "filing": "https://www.sec.gov/Archives/edgar/data/8670/000000867023000030/0000008670-23-000030-index.htm"
+        },
+        {
+          "end": "2022-06-30",
+          "value": 18.5,
+          "profit": 3329.0,
+          "assets": 13682.85,
+          "filing": "https://www.sec.gov/Archives/edgar/data/8670/000000867024000024/0000008670-24-000024-index.htm"
+        },
+        {
+          "end": "2023-06-30",
+          "value": 20.0,
+          "profit": 3707.6,
+          "assets": 14068.2,
+          "filing": "https://www.sec.gov/Archives/edgar/data/8670/000000867025000037/0000008670-25-000037-index.htm"
+        },
+        {
+          "end": "2024-06-30",
+          "value": 19.6,
+          "profit": 3993.3,
+          "assets": 15502.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/0000008670-26-000030-index.htm"
+        },
+        {
+          "end": "2025-06-30",
+          "value": 16.6,
+          "profit": 4236.8,
+          "assets": 19375.1,
+          "filing": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/0000008670-26-000030-index.htm"
+        },
+        {
+          "end": "2026-06-30",
+          "value": 16.1,
+          "profit": 4415.7,
+          "assets": 20809.55,
+          "filing": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/0000008670-26-000030-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "AMZN",
+      "name": "Amazon",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 6.7,
+      "low": 2.2,
+      "lowEnd": "2022-12-31",
+      "latest": 8.8,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/0001018724-26-000004-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 5.8,
+          "profit": 14541.0,
+          "assets": 190625.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1018724/000101872422000005/0001018724-22-000005-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 6.7,
+          "profit": 22899.0,
+          "assets": 258738.125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1018724/000101872423000004/0001018724-23-000004-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 5.3,
+          "profit": 24879.0,
+          "assets": 359168.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/0001018724-24-000008-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 2.2,
+          "profit": 12248.0,
+          "assets": 425117.25,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/0001018724-25-000004-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 5.8,
+          "profit": 36852.0,
+          "assets": 481033.125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/0001018724-26-000004-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 9.3,
+          "profit": 68593.0,
+          "assets": 561696.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/0001018724-26-000004-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 8.8,
+          "profit": 79975.0,
+          "assets": 693703.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/0001018724-26-000004-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "ANET",
+      "name": "Arista Networks",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 17.8,
+      "low": 12.3,
+      "lowEnd": "2020-12-31",
+      "latest": 17.8,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/0001596532-26-000013-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 17.5,
+          "profit": 805.774,
+          "assets": 3506.799375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1596532/000159653222000026/0001596532-22-000026-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 12.3,
+          "profit": 699.684,
+          "assets": 4327.293125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1596532/000159653223000016/0001596532-23-000016-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 13.5,
+          "profit": 924.739,
+          "assets": 5194.0085,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1596532/000159653224000043/0001596532-24-000043-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 19.1,
+          "profit": 1527.106,
+          "assets": 6087.415125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1596532/000159653225000028/0001596532-25-000028-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 20.7,
+          "profit": 2257.3,
+          "assets": 8291.041125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/0001596532-26-000013-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 19.0,
+          "profit": 2944.6,
+          "assets": 11755.101125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/0001596532-26-000013-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 17.8,
+          "profit": 3856.1,
+          "assets": 16460.9625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/0001596532-26-000013-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "BBWI",
+      "name": "Bath & Body Works",
+      "method": "quarterly",
+      "start": "2022-01-30",
+      "end": "2026-01-31",
+      "years": 4,
+      "total": 18.8,
+      "low": 17.4,
+      "lowEnd": "2026-01-31",
+      "latest": 17.4,
+      "filing": "https://www.sec.gov/Archives/edgar/data/701985/000070198526000008/0000701985-26-000008-index.htm",
+      "annual": [
+        {
+          "end": "2023-01-28",
+          "value": 20.3,
+          "profit": 1376.0,
+          "assets": 5163.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/701985/000070198525000011/0000701985-25-000011-index.htm"
+        },
+        {
+          "end": "2024-02-03",
+          "value": 18.4,
+          "profit": 1285.0,
+          "assets": 5319.875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/701985/000070198526000008/0000701985-26-000008-index.htm"
+        },
+        {
+          "end": "2025-02-01",
+          "value": 18.9,
+          "profit": 1266.0,
+          "assets": 5080.125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/701985/000070198526000008/0000701985-26-000008-index.htm"
+        },
+        {
+          "end": "2026-01-31",
+          "value": 17.4,
+          "profit": 1126.0,
+          "assets": 4913.625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/701985/000070198526000008/0000701985-26-000008-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "BKNG",
+      "name": "Booking Holdings",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 15.3,
+      "low": -2.3,
+      "lowEnd": "2020-12-31",
+      "latest": 23.3,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/0001075531-26-000009-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 18.6,
+          "profit": 5345.0,
+          "assets": 21837.625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1075531/000107553122000008/0001075531-22-000008-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": -2.3,
+          "profit": -631.0,
+          "assets": 20639.25,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1075531/000107553123000016/0001075531-23-000016-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 8.1,
+          "profit": 2496.0,
+          "assets": 23408.625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1075531/000107553124000014/0001075531-24-000014-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 16.6,
+          "profit": 5102.0,
+          "assets": 23360.25,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1075531/000107553125000010/0001075531-25-000010-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 17.3,
+          "profit": 5835.0,
+          "assets": 25562.625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/0001075531-26-000009-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 20.8,
+          "profit": 7555.0,
+          "assets": 27568.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/0001075531-26-000009-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 23.3,
+          "profit": 8825.0,
+          "assets": 28778.25,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/0001075531-26-000009-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "BROS",
+      "name": "Dutch Bros",
+      "method": "quarterly",
+      "start": "2022-01-01",
+      "end": "2025-12-31",
+      "years": 4,
+      "total": 3.2,
+      "low": -0.2,
+      "lowEnd": "2022-12-31",
+      "latest": 4.4,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1866581/000186658126000006/0001866581-26-000006-index.htm",
+      "annual": [
+        {
+          "end": "2022-12-31",
+          "value": -0.2,
+          "profit": -2.612,
+          "assets": 958.332,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1866581/000186658125000048/0001866581-25-000048-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 2.4,
+          "profit": 46.222,
+          "assets": 1436.865,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1866581/000186658126000006/0001866581-26-000006-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 3.6,
+          "profit": 106.093,
+          "assets": 2253.66613,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1866581/000186658126000006/0001866581-26-000006-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 4.4,
+          "profit": 161.18,
+          "assets": 2813.66587,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1866581/000186658126000006/0001866581-26-000006-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "CMG",
+      "name": "Chipotle Mexican Grill",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 12.7,
+      "low": 4.1,
+      "lowEnd": "2020-12-31",
+      "latest": 16.0,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/0001058090-26-000009-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 7.5,
+          "profit": 443.958,
+          "assets": 4476.94675,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1058090/000105809022000011/0001058090-22-000011-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 4.1,
+          "profit": 290.164,
+          "assets": 5438.00175,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1058090/000105809023000010/0001058090-23-000010-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 9.6,
+          "profit": 804.943,
+          "assets": 6353.75175,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1058090/000156276224000023/0001562762-24-000023-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 13.3,
+          "profit": 1160.403,
+          "assets": 6655.06525,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1058090/000105809025000014/0001058090-25-000014-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 15.8,
+          "profit": 1557.813,
+          "assets": 7500.80825,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/0001058090-26-000009-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 16.7,
+          "profit": 1916.333,
+          "assets": 8741.7805,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/0001058090-26-000009-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 16.0,
+          "profit": 1935.798,
+          "assets": 9173.54712,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/0001058090-26-000009-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "COST",
+      "name": "Costco Wholesale",
+      "method": "quarterly",
+      "start": "2019-09-02",
+      "end": "2026-08-30",
+      "years": 7,
+      "total": 9.7,
+      "low": 8.2,
+      "lowEnd": "2020-08-30",
+      "latest": 10.6,
+      "filing": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/0000909832-26-000093-index.htm",
+      "annual": [
+        {
+          "end": "2020-08-30",
+          "value": 8.2,
+          "profit": 5435.0,
+          "assets": 50605.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000021/0000909832-22-000021-index.htm"
+        },
+        {
+          "end": "2021-08-29",
+          "value": 8.9,
+          "profit": 6708.0,
+          "assets": 57455.25,
+          "filing": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/0000909832-23-000042-index.htm"
+        },
+        {
+          "end": "2022-08-28",
+          "value": 9.4,
+          "profit": 7793.0,
+          "assets": 63199.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/0000909832-24-000049-index.htm"
+        },
+        {
+          "end": "2023-09-03",
+          "value": 9.3,
+          "profit": 8114.0,
+          "assets": 66551.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/0000909832-25-000101-index.htm"
+        },
+        {
+          "end": "2024-09-01",
+          "value": 10.2,
+          "profit": 9285.0,
+          "assets": 69342.375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/0000909832-26-000093-index.htm"
+        },
+        {
+          "end": "2025-08-31",
+          "value": 10.7,
+          "profit": 10383.0,
+          "assets": 73889.25,
+          "filing": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/0000909832-26-000093-index.htm"
+        },
+        {
+          "end": "2026-08-30",
+          "value": 10.6,
+          "profit": 11685.0,
+          "assets": 83982.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/0000909832-26-000093-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "CPRT",
+      "name": "Copart",
+      "method": "quarterly",
+      "start": "2019-08-01",
+      "end": "2026-07-31",
+      "years": 7,
+      "total": 16.4,
+      "low": 12.3,
+      "lowEnd": "2026-07-31",
+      "latest": 12.3,
+      "filing": "https://www.sec.gov/Archives/edgar/data/900075/000119312526405731/0001193125-26-405731-index.htm",
+      "annual": [
+        {
+          "end": "2020-07-31",
+          "value": 20.6,
+          "profit": 816.099,
+          "assets": 3016.8915,
+          "filing": "https://www.sec.gov/Archives/edgar/data/900075/000090007522000050/0000900075-22-000050-index.htm"
+        },
+        {
+          "end": "2021-07-31",
+          "value": 21.6,
+          "profit": 1136.426,
+          "assets": 3991.5685,
+          "filing": "https://www.sec.gov/Archives/edgar/data/900075/000090007523000034/0000900075-23-000034-index.htm"
+        },
+        {
+          "end": "2022-07-31",
+          "value": 20.5,
+          "profit": 1374.997,
+          "assets": 5108.796375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/900075/000090007524000024/0000900075-24-000024-index.htm"
+        },
+        {
+          "end": "2023-07-31",
+          "value": 18.9,
+          "profit": 1486.569,
+          "assets": 5974.815375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/900075/000162828025042946/0001628280-25-042946-index.htm"
+        },
+        {
+          "end": "2024-07-31",
+          "value": 15.7,
+          "profit": 1572.023,
+          "assets": 7631.439875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/900075/000119312526405731/0001193125-26-405731-index.htm"
+        },
+        {
+          "end": "2025-07-31",
+          "value": 13.9,
+          "profit": 1696.714,
+          "assets": 9247.09725,
+          "filing": "https://www.sec.gov/Archives/edgar/data/900075/000119312526405731/0001193125-26-405731-index.htm"
+        },
+        {
+          "end": "2026-07-31",
+          "value": 12.3,
+          "profit": 1652.59,
+          "assets": 10221.092,
+          "filing": "https://www.sec.gov/Archives/edgar/data/900075/000119312526405731/0001193125-26-405731-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "DECK",
+      "name": "Deckers Outdoor",
+      "method": "quarterly",
+      "start": "2019-04-01",
+      "end": "2026-03-31",
+      "years": 7,
+      "total": 21.7,
+      "low": 14.8,
+      "lowEnd": "2020-03-31",
+      "latest": 25.0,
+      "filing": "https://www.sec.gov/Archives/edgar/data/910521/000162828026037664/0001628280-26-037664-index.htm",
+      "annual": [
+        {
+          "end": "2020-03-31",
+          "value": 14.8,
+          "profit": 338.135,
+          "assets": 1731.807,
+          "filing": "https://www.sec.gov/Archives/edgar/data/910521/000091052122000017/0000910521-22-000017-index.htm"
+        },
+        {
+          "end": "2021-03-31",
+          "value": 18.6,
+          "profit": 504.205,
+          "assets": 2063.293875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/910521/000091052123000016/0000910521-23-000016-index.htm"
+        },
+        {
+          "end": "2022-03-31",
+          "value": 18.1,
+          "profit": 564.707,
+          "assets": 2374.808125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/910521/000091052124000017/0000910521-24-000017-index.htm"
+        },
+        {
+          "end": "2023-03-31",
+          "value": 19.4,
+          "profit": 652.751,
+          "assets": 2558.279125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/910521/000091052125000017/0000910521-25-000017-index.htm"
+        },
+        {
+          "end": "2024-03-31",
+          "value": 23.7,
+          "profit": 927.514,
+          "assets": 2972.44625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/910521/000162828026037664/0001628280-26-037664-index.htm"
+        },
+        {
+          "end": "2025-03-31",
+          "value": 25.6,
+          "profit": 1179.092,
+          "assets": 3505.405875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/910521/000162828026037664/0001628280-26-037664-index.htm"
+        },
+        {
+          "end": "2026-03-31",
+          "value": 25.0,
+          "profit": 1262.903,
+          "assets": 3838.677125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/910521/000162828026037664/0001628280-26-037664-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "DPZ",
+      "name": "Domino’s Pizza",
+      "method": "quarterly",
+      "start": "2018-12-31",
+      "end": "2025-12-28",
+      "years": 7,
+      "total": 37.7,
+      "low": 35.1,
+      "lowEnd": "2022-01-02",
+      "latest": 41.0,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1286681/000119312526062321/0001193125-26-062321-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-29",
+          "value": 41.3,
+          "profit": 629.407,
+          "assets": 1157.61313,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1286681/000095017022002426/0000950170-22-002426-index.htm"
+        },
+        {
+          "end": "2021-01-03",
+          "value": 36.4,
+          "profit": 725.642,
+          "assets": 1516.7855,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1286681/000095017023003938/0000950170-23-003938-index.htm"
+        },
+        {
+          "end": "2022-01-02",
+          "value": 35.1,
+          "profit": 780.408,
+          "assets": 1692.11825,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1286681/000095017024019725/0000950170-24-019725-index.htm"
+        },
+        {
+          "end": "2023-01-01",
+          "value": 35.2,
+          "profit": 767.925,
+          "assets": 1657.01987,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1286681/000095017025025223/0000950170-25-025223-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 38.4,
+          "profit": 819.519,
+          "assets": 1623.896,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1286681/000119312526062321/0001193125-26-062321-index.htm"
+        },
+        {
+          "end": "2024-12-29",
+          "value": 37.7,
+          "profit": 878.999,
+          "assets": 1770.4425,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1286681/000119312526062321/0001193125-26-062321-index.htm"
+        },
+        {
+          "end": "2025-12-28",
+          "value": 41.0,
+          "profit": 953.974,
+          "assets": 1768.98125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1286681/000119312526062321/0001193125-26-062321-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "EBAY",
+      "name": "eBay",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 8.4,
+      "low": 6.5,
+      "lowEnd": "2019-12-31",
+      "latest": 9.5,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1065088/000106508826000027/0001065088-26-000027-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 6.5,
+          "profit": 1770.0,
+          "assets": 20677.125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1065088/000106508822000006/0001065088-22-000006-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 10.5,
+          "profit": 2636.0,
+          "assets": 19026.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1065088/000106508823000006/0001065088-23-000006-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 8.6,
+          "profit": 2923.0,
+          "assets": 25694.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1065088/000106508824000036/0001065088-24-000036-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 8.4,
+          "profit": 2350.0,
+          "assets": 21367.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1065088/000106508825000037/0001065088-25-000037-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 7.2,
+          "profit": 1941.0,
+          "assets": 20594.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1065088/000106508826000027/0001065088-26-000027-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 8.6,
+          "profit": 2318.0,
+          "assets": 20550.875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1065088/000106508826000027/0001065088-26-000027-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 9.5,
+          "profit": 2277.0,
+          "assets": 18276.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1065088/000106508826000027/0001065088-26-000027-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "EL",
+      "name": "Estée Lauder",
+      "method": "quarterly",
+      "start": "2019-07-01",
+      "end": "2026-06-30",
+      "years": 7,
+      "total": 4.7,
+      "low": -2.9,
+      "lowEnd": "2025-06-30",
+      "latest": 3.0,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000041/0001001250-26-000041-index.htm",
+      "annual": [
+        {
+          "end": "2020-06-30",
+          "value": 2.7,
+          "profit": 606.0,
+          "assets": 16799.875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1001250/000100125022000122/0001001250-22-000122-index.htm"
+        },
+        {
+          "end": "2021-06-30",
+          "value": 10.3,
+          "profit": 2618.0,
+          "assets": 19318.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1001250/000100125023000112/0001001250-23-000112-index.htm"
+        },
+        {
+          "end": "2022-06-30",
+          "value": 11.1,
+          "profit": 3170.0,
+          "assets": 21614.375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1001250/000100125024000116/0001001250-24-000116-index.htm"
+        },
+        {
+          "end": "2023-06-30",
+          "value": 5.4,
+          "profit": 1509.0,
+          "assets": 21399.375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1001250/000100125025000099/0001001250-25-000099-index.htm"
+        },
+        {
+          "end": "2024-06-30",
+          "value": 3.2,
+          "profit": 970.0,
+          "assets": 22794.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000041/0001001250-26-000041-index.htm"
+        },
+        {
+          "end": "2025-06-30",
+          "value": -2.9,
+          "profit": -785.0,
+          "assets": 20436.875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000041/0001001250-26-000041-index.htm"
+        },
+        {
+          "end": "2026-06-30",
+          "value": 3.0,
+          "profit": 780.0,
+          "assets": 19613.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000041/0001001250-26-000041-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "FAST",
+      "name": "Fastenal",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 23.8,
+      "low": 21.7,
+      "lowEnd": "2020-12-31",
+      "latest": 25.3,
+      "filing": "https://www.sec.gov/Archives/edgar/data/815556/000081555626000009/0000815556-26-000009-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 21.7,
+          "profit": 1057.2,
+          "assets": 3695.775,
+          "filing": "https://www.sec.gov/Archives/edgar/data/815556/000081555622000009/0000815556-22-000009-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 21.7,
+          "profit": 1141.8,
+          "assets": 4002.7,
+          "filing": "https://www.sec.gov/Archives/edgar/data/815556/000081555623000009/0000815556-23-000009-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 22.3,
+          "profit": 1217.4,
+          "assets": 4148.8375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/815556/000081555624000009/0000815556-24-000009-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 24.4,
+          "profit": 1453.6,
+          "assets": 4527.55,
+          "filing": "https://www.sec.gov/Archives/edgar/data/815556/000081555625000065/0000815556-25-000065-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 25.5,
+          "profit": 1528.7,
+          "assets": 4564.0375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/815556/000081555626000009/0000815556-26-000009-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 24.9,
+          "profit": 1510.0,
+          "assets": 4613.7625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/815556/000081555626000009/0000815556-26-000009-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 25.3,
+          "profit": 1655.7,
+          "assets": 4969.7125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/815556/000081555626000009/0000815556-26-000009-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "FICO",
+      "name": "Fair Isaac",
+      "method": "endpoints",
+      "start": "2019-10-01",
+      "end": "2026-09-30",
+      "years": 7,
+      "total": 32.4,
+      "low": 14.8,
+      "lowEnd": "2020-09-30",
+      "latest": 48.8,
+      "filing": "https://www.sec.gov/Archives/edgar/data/814547/000081454726000042/0000814547-26-000042-index.htm",
+      "annual": [
+        {
+          "end": "2020-09-30",
+          "value": 14.8,
+          "profit": 295.969,
+          "assets": 1519.844,
+          "filing": "https://www.sec.gov/Archives/edgar/data/814547/000081454722000016/0000814547-22-000016-index.htm"
+        },
+        {
+          "end": "2021-09-30",
+          "value": 24.2,
+          "profit": 505.489,
+          "assets": 1587.008,
+          "filing": "https://www.sec.gov/Archives/edgar/data/814547/000081454723000022/0000814547-23-000022-index.htm"
+        },
+        {
+          "end": "2022-09-30",
+          "value": 27.4,
+          "profit": 542.414,
+          "assets": 1504.905,
+          "filing": "https://www.sec.gov/Archives/edgar/data/814547/000162828024045719/0001628280-24-045719-index.htm"
+        },
+        {
+          "end": "2023-09-30",
+          "value": 32.4,
+          "profit": 642.83,
+          "assets": 1508.6575,
+          "filing": "https://www.sec.gov/Archives/edgar/data/814547/000081454725000030/0000814547-25-000030-index.htm"
+        },
+        {
+          "end": "2024-09-30",
+          "value": 33.9,
+          "profit": 733.629,
+          "assets": 1646.5825,
+          "filing": "https://www.sec.gov/Archives/edgar/data/814547/000081454726000042/0000814547-26-000042-index.htm"
+        },
+        {
+          "end": "2025-09-30",
+          "value": 39.2,
+          "profit": 924.85,
+          "assets": 1793.0085,
+          "filing": "https://www.sec.gov/Archives/edgar/data/814547/000081454726000042/0000814547-26-000042-index.htm"
+        },
+        {
+          "end": "2026-09-30",
+          "value": 48.8,
+          "profit": 1265.694,
+          "assets": 1971.5775,
+          "filing": "https://www.sec.gov/Archives/edgar/data/814547/000081454726000042/0000814547-26-000042-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "FIVE",
+      "name": "Five Below",
+      "method": "quarterly",
+      "start": "2019-02-03",
+      "end": "2026-01-31",
+      "years": 7,
+      "total": 8.0,
+      "low": 5.7,
+      "lowEnd": "2021-01-30",
+      "latest": 7.5,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000010/0001177609-26-000010-index.htm",
+      "annual": [
+        {
+          "end": "2020-02-01",
+          "value": 10.1,
+          "profit": 217.284,
+          "assets": 1635.22687,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1177609/000117760922000010/0001177609-22-000010-index.htm"
+        },
+        {
+          "end": "2021-01-30",
+          "value": 5.7,
+          "profit": 154.803,
+          "assets": 2061.29587,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1177609/000117760923000009/0001177609-23-000009-index.htm"
+        },
+        {
+          "end": "2022-01-29",
+          "value": 11.0,
+          "profit": 379.88,
+          "assets": 2621.93225,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1177609/000117760924000008/0001177609-24-000008-index.htm"
+        },
+        {
+          "end": "2023-01-28",
+          "value": 8.5,
+          "profit": 345.043,
+          "assets": 3078.35163,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1177609/000117760925000009/0001177609-25-000009-index.htm"
+        },
+        {
+          "end": "2024-02-03",
+          "value": 8.3,
+          "profit": 385.571,
+          "assets": 3546.45725,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000010/0001177609-26-000010-index.htm"
+        },
+        {
+          "end": "2025-02-01",
+          "value": 6.1,
+          "profit": 323.817,
+          "assets": 4062.89313,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000010/0001177609-26-000010-index.htm"
+        },
+        {
+          "end": "2026-01-31",
+          "value": 7.5,
+          "profit": 457.399,
+          "assets": 4621.73862,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000010/0001177609-26-000010-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "GGG",
+      "name": "Graco",
+      "method": "quarterly",
+      "start": "2018-12-29",
+      "end": "2025-12-26",
+      "years": 7,
+      "total": 17.0,
+      "low": 15.0,
+      "lowEnd": "2024-12-27",
+      "latest": 15.2,
+      "filing": "https://www.sec.gov/Archives/edgar/data/42888/000004288826000081/0000042888-26-000081-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-27",
+          "value": 20.1,
+          "profit": 424.456,
+          "assets": 1602.373375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/42888/000004288822000013/0000042888-22-000013-index.htm"
+        },
+        {
+          "end": "2020-12-25",
+          "value": 15.4,
+          "profit": 391.718,
+          "assets": 1935.99075,
+          "filing": "https://www.sec.gov/Archives/edgar/data/42888/000004288823000008/0000042888-23-000008-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 18.1,
+          "profit": 531.323,
+          "assets": 2227.479,
+          "filing": "https://www.sec.gov/Archives/edgar/data/42888/000004288824000010/0000042888-24-000010-index.htm"
+        },
+        {
+          "end": "2022-12-30",
+          "value": 18.1,
+          "profit": 572.7,
+          "assets": 2400.743,
+          "filing": "https://www.sec.gov/Archives/edgar/data/42888/000004288825000011/0000042888-25-000011-index.htm"
+        },
+        {
+          "end": "2023-12-29",
+          "value": 18.7,
+          "profit": 646.843,
+          "assets": 2627.339625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/42888/000004288826000081/0000042888-26-000081-index.htm"
+        },
+        {
+          "end": "2024-12-27",
+          "value": 15.0,
+          "profit": 570.098,
+          "assets": 2893.243625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/42888/000004288826000081/0000042888-26-000081-index.htm"
+        },
+        {
+          "end": "2025-12-26",
+          "value": 15.2,
+          "profit": 624.797,
+          "assets": 3123.532,
+          "filing": "https://www.sec.gov/Archives/edgar/data/42888/000004288826000081/0000042888-26-000081-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "GOOGL",
+      "name": "Alphabet",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 16.5,
+      "low": 10.2,
+      "lowEnd": "2019-12-31",
+      "latest": 19.3,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 10.2,
+          "profit": 34231.0,
+          "assets": 254961.125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1652044/000165204422000019/0001652044-22-000019-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 10.9,
+          "profit": 41224.0,
+          "assets": 287225.125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1652044/000165204423000016/0001652044-23-000016-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 17.7,
+          "profit": 78714.0,
+          "assets": 337331.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 15.9,
+          "profit": 74842.0,
+          "assets": 358200.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 16.7,
+          "profit": 84293.0,
+          "assets": 383268.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 20.4,
+          "profit": 112390.0,
+          "assets": 419677.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 19.3,
+          "profit": 129039.0,
+          "assets": 509166.125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+        }
+      ],
+      "rounds": [
+        1,
+        2
+      ]
+    },
+    {
+      "code": "GRMN",
+      "name": "Garmin",
+      "method": "quarterly",
+      "start": "2018-12-30",
+      "end": "2025-12-27",
+      "years": 7,
+      "total": 12.4,
+      "low": 10.1,
+      "lowEnd": "2022-12-31",
+      "latest": 13.9,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1121788/000119312526056028/0001193125-26-056028-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-28",
+          "value": 12.9,
+          "profit": 945.586,
+          "assets": 5583.71537,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1121788/000095017022001303/0000950170-22-001303-index.htm"
+        },
+        {
+          "end": "2020-12-26",
+          "value": 12.6,
+          "profit": 1054.24,
+          "assets": 6355.9475,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1121788/000095017023003566/0000950170-23-003566-index.htm"
+        },
+        {
+          "end": "2021-12-25",
+          "value": 12.6,
+          "profit": 1218.62,
+          "assets": 7354.2105,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1121788/000095017024017559/0000950170-24-017559-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 10.1,
+          "profit": 1027.845,
+          "assets": 7734.33737,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1121788/000095017025022760/0000950170-25-022760-index.htm"
+        },
+        {
+          "end": "2023-12-30",
+          "value": 10.5,
+          "profit": 1092.16,
+          "assets": 7932.55562,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1121788/000119312526056028/0001193125-26-056028-index.htm"
+        },
+        {
+          "end": "2024-12-28",
+          "value": 13.5,
+          "profit": 1593.994,
+          "assets": 8995.4955,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1121788/000119312526056028/0001193125-26-056028-index.htm"
+        },
+        {
+          "end": "2025-12-27",
+          "value": 13.9,
+          "profit": 1876.076,
+          "assets": 10236.6685,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1121788/000119312526056028/0001193125-26-056028-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "GWW",
+      "name": "W.W. Grainger",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 20.2,
+      "low": 11.4,
+      "lowEnd": "2020-12-31",
+      "latest": 21.5,
+      "filing": "https://www.sec.gov/Archives/edgar/data/277135/000027713526000011/0000277135-26-000011-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 16.1,
+          "profit": 1262.0,
+          "assets": 5966.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/277135/000027713522000012/0000277135-22-000012-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 11.4,
+          "profit": 1019.0,
+          "assets": 6776.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/277135/000027713523000014/0000277135-23-000014-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 18.4,
+          "profit": 1547.0,
+          "assets": 6407.125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/277135/000027713524000011/0000277135-24-000011-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 23.8,
+          "profit": 2215.0,
+          "assets": 7083.25,
+          "filing": "https://www.sec.gov/Archives/edgar/data/277135/000027713525000010/0000277135-25-000010-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 24.5,
+          "profit": 2565.0,
+          "assets": 7965.875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/277135/000027713526000011/0000277135-26-000011-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 23.3,
+          "profit": 2637.0,
+          "assets": 8588.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/277135/000027713526000011/0000277135-26-000011-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 21.5,
+          "profit": 2495.0,
+          "assets": 8834.625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/277135/000027713526000011/0000277135-26-000011-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "IDXX",
+      "name": "IDEXX Laboratories",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 27.7,
+      "low": 24.6,
+      "lowEnd": "2019-12-31",
+      "latest": 31.2,
+      "filing": "https://www.sec.gov/Archives/edgar/data/874716/000087471626000038/0000874716-26-000038-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 24.6,
+          "profit": 552.846,
+          "assets": 1710.3995,
+          "filing": "https://www.sec.gov/Archives/edgar/data/874716/000087471622000007/0000874716-22-000007-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 26.5,
+          "profit": 694.524,
+          "assets": 1989.47075,
+          "filing": "https://www.sec.gov/Archives/edgar/data/874716/000087471623000006/0000874716-23-000006-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 29.9,
+          "profit": 932.028,
+          "assets": 2372.79,
+          "filing": "https://www.sec.gov/Archives/edgar/data/874716/000087471624000057/0000874716-24-000057-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 26.2,
+          "profit": 898.765,
+          "assets": 2607.98125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/874716/000087471625000037/0000874716-25-000037-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 28.3,
+          "profit": 1097.128,
+          "assets": 2942.23825,
+          "filing": "https://www.sec.gov/Archives/edgar/data/874716/000087471626000038/0000874716-26-000038-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 25.6,
+          "profit": 1128.337,
+          "assets": 3348.958,
+          "filing": "https://www.sec.gov/Archives/edgar/data/874716/000087471626000038/0000874716-26-000038-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 31.2,
+          "profit": 1360.031,
+          "assets": 3313.324,
+          "filing": "https://www.sec.gov/Archives/edgar/data/874716/000087471626000038/0000874716-26-000038-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "IPAR",
+      "name": "Interparfums",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 12.3,
+      "low": 6.6,
+      "lowEnd": "2020-12-31",
+      "latest": 13.5,
+      "filing": "https://www.sec.gov/Archives/edgar/data/822663/000175392626000464/0001753926-26-000464-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 9.8,
+          "profit": 104.727,
+          "assets": 813.35812,
+          "filing": "https://www.sec.gov/Archives/edgar/data/822663/000175392622000273/0001753926-22-000273-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 6.6,
+          "profit": 70.083,
+          "assets": 802.70513,
+          "filing": "https://www.sec.gov/Archives/edgar/data/822663/000175392623000213/0001753926-23-000213-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 10.2,
+          "profit": 148.05,
+          "assets": 1099.49712,
+          "filing": "https://www.sec.gov/Archives/edgar/data/822663/000175392624000405/0001753926-24-000405-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 12.8,
+          "profit": 194.303,
+          "assets": 1150.70175,
+          "filing": "https://www.sec.gov/Archives/edgar/data/822663/000175392625000424/0001753926-25-000424-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 14.0,
+          "profit": 251.382,
+          "assets": 1363.58137,
+          "filing": "https://www.sec.gov/Archives/edgar/data/822663/000175392626000464/0001753926-26-000464-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 15.0,
+          "profit": 274.796,
+          "assets": 1396.01575,
+          "filing": "https://www.sec.gov/Archives/edgar/data/822663/000175392626000464/0001753926-26-000464-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 13.5,
+          "profit": 270.317,
+          "assets": 1516.29438,
+          "filing": "https://www.sec.gov/Archives/edgar/data/822663/000175392626000464/0001753926-26-000464-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "ISRG",
+      "name": "Intuitive Surgical",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 10.3,
+      "low": 7.8,
+      "lowEnd": "2020-12-31",
+      "latest": 11.4,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000010/0001035267-26-000010-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 12.0,
+          "profit": 1374.5,
+          "assets": 8671.9375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1035267/000103526722000014/0001035267-22-000014-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 7.8,
+          "profit": 1049.8,
+          "assets": 10265.8125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1035267/000103526723000019/0001035267-23-000019-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 11.3,
+          "profit": 1821.0,
+          "assets": 12283.4875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1035267/000103526724000021/0001035267-24-000021-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 8.9,
+          "profit": 1577.1,
+          "assets": 13477.225,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1035267/000103526725000017/0001035267-25-000017-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 9.6,
+          "profit": 1766.8,
+          "assets": 13969.2375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000010/0001035267-26-000010-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 10.6,
+          "profit": 2348.9,
+          "assets": 16828.4125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000010/0001035267-26-000010-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 11.4,
+          "profit": 2945.5,
+          "assets": 19584.0875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000010/0001035267-26-000010-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "ITW",
+      "name": "Illinois Tool Works",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 18.3,
+      "low": 14.9,
+      "lowEnd": "2020-12-31",
+      "latest": 20.3,
+      "filing": "https://www.sec.gov/Archives/edgar/data/49826/000004982626000008/0000049826-26-000008-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 17.1,
+          "profit": 3402.0,
+          "assets": 15110.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/49826/000004982622000006/0000049826-22-000006-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 14.9,
+          "profit": 2882.0,
+          "assets": 14673.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/49826/000004982623000008/0000049826-23-000008-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 16.9,
+          "profit": 3477.0,
+          "assets": 15651.125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/49826/000004982624000008/0000049826-24-000008-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 18.3,
+          "profit": 3790.0,
+          "assets": 15731.875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/49826/000004982625000007/0000049826-25-000007-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 19.7,
+          "profit": 4040.0,
+          "assets": 15609.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/49826/000004982626000008/0000049826-26-000008-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 21.0,
+          "profit": 4264.0,
+          "assets": 15440.125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/49826/000004982626000008/0000049826-26-000008-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 20.3,
+          "profit": 4216.0,
+          "assets": 15814.625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/49826/000004982626000008/0000049826-26-000008-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "KSS",
+      "name": "Kohl’s",
+      "method": "quarterly",
+      "start": "2019-02-03",
+      "end": "2026-01-31",
+      "years": 7,
+      "total": 3.3,
+      "low": -1.3,
+      "lowEnd": "2021-01-30",
+      "latest": 3.5,
+      "filing": "https://www.sec.gov/Archives/edgar/data/885639/000119312526115982/0001193125-26-115982-index.htm",
+      "annual": [
+        {
+          "end": "2020-02-01",
+          "value": 5.7,
+          "profit": 1099.0,
+          "assets": 14564.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/885639/000095017022004076/0000950170-22-004076-index.htm"
+        },
+        {
+          "end": "2021-01-30",
+          "value": -1.3,
+          "profit": -262.0,
+          "assets": 15373.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/885639/000095017023008444/0000950170-23-008444-index.htm"
+        },
+        {
+          "end": "2022-01-29",
+          "value": 8.3,
+          "profit": 1680.0,
+          "assets": 15335.375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/885639/000095017024034691/0000950170-24-034691-index.htm"
+        },
+        {
+          "end": "2023-01-28",
+          "value": 1.2,
+          "profit": 246.0,
+          "assets": 15452.375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/885639/000095017025042662/0000950170-25-042662-index.htm"
+        },
+        {
+          "end": "2024-02-03",
+          "value": 3.7,
+          "profit": 717.0,
+          "assets": 14787.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/885639/000119312526115982/0001193125-26-115982-index.htm"
+        },
+        {
+          "end": "2025-02-01",
+          "value": 2.3,
+          "profit": 433.0,
+          "assets": 14324.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/885639/000119312526115982/0001193125-26-115982-index.htm"
+        },
+        {
+          "end": "2026-01-31",
+          "value": 3.5,
+          "profit": 624.0,
+          "assets": 13658.625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/885639/000119312526115982/0001193125-26-115982-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "LULU",
+      "name": "lululemon",
+      "method": "quarterly",
+      "start": "2019-02-04",
+      "end": "2026-02-01",
+      "years": 7,
+      "total": 23.4,
+      "low": 17.7,
+      "lowEnd": "2021-01-31",
+      "latest": 21.7,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000020/0001397187-26-000020-index.htm",
+      "annual": [
+        {
+          "end": "2020-02-02",
+          "value": 25.3,
+          "profit": 889.11,
+          "assets": 2673.985125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1397187/000139718722000014/0001397187-22-000014-index.htm"
+        },
+        {
+          "end": "2021-01-31",
+          "value": 17.7,
+          "profit": 819.986,
+          "assets": 3514.254375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1397187/000139718723000012/0001397187-23-000012-index.htm"
+        },
+        {
+          "end": "2022-01-30",
+          "value": 22.7,
+          "profit": 1333.355,
+          "assets": 4467.695625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1397187/000139718724000010/0001397187-24-000010-index.htm"
+        },
+        {
+          "end": "2023-01-29",
+          "value": 20.0,
+          "profit": 1328.408,
+          "assets": 5050.52925,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1397187/000139718725000013/0001397187-25-000013-index.htm"
+        },
+        {
+          "end": "2024-01-28",
+          "value": 27.1,
+          "profit": 2132.676,
+          "assets": 5983.938875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000020/0001397187-26-000020-index.htm"
+        },
+        {
+          "end": "2025-02-02",
+          "value": 27.2,
+          "profit": 2505.697,
+          "assets": 7000.978875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000020/0001397187-26-000020-index.htm"
+        },
+        {
+          "end": "2026-02-01",
+          "value": 21.7,
+          "profit": 2210.615,
+          "assets": 7734.797875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000020/0001397187-26-000020-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "LYFT",
+      "name": "Lyft",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": -17.1,
+      "low": -42.3,
+      "lowEnd": "2019-12-31",
+      "latest": -2.4,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1759509/000162828026006960/0001628280-26-006960-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": -42.3,
+          "profit": -2702.48,
+          "assets": 4851.56425,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1759509/000175950922000016/0001759509-22-000016-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": -26.3,
+          "profit": -1808.382,
+          "assets": 5234.92688,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1759509/000175950923000028/0001759509-23-000028-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": -18.5,
+          "profit": -1135.217,
+          "assets": 4666.97275,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1759509/000175950924000019/0001759509-24-000019-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": -23.6,
+          "profit": -1458.916,
+          "assets": 4697.83538,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1759509/000175950925000025/0001759509-25-000025-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": -8.0,
+          "profit": -475.604,
+          "assets": 4503.593,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1759509/000162828026006960/0001628280-26-006960-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": -1.8,
+          "profit": -118.912,
+          "assets": 5005.608,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1759509/000162828026006960/0001628280-26-006960-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": -2.4,
+          "profit": -188.374,
+          "assets": 6053.23975,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1759509/000162828026006960/0001628280-26-006960-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "MA",
+      "name": "Mastercard",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 25.5,
+      "low": 19.5,
+      "lowEnd": "2020-12-31",
+      "latest": 28.1,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/0001141391-26-000013-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 29.0,
+          "profit": 9664.0,
+          "assets": 25320.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1141391/000114139122000023/0001141391-22-000023-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 19.5,
+          "profit": 8081.0,
+          "assets": 31444.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1141391/000114139123000020/0001141391-23-000020-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 21.8,
+          "profit": 10082.0,
+          "assets": 35186.875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000022/0001141391-24-000022-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 25.0,
+          "profit": 12264.0,
+          "assets": 37300.625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000011/0001141391-25-000011-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 26.9,
+          "profit": 14008.0,
+          "assets": 39550.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/0001141391-26-000013-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 26.7,
+          "profit": 15582.0,
+          "assets": 44359.125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/0001141391-26-000013-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 28.1,
+          "profit": 18897.0,
+          "assets": 51077.25,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/0001141391-26-000013-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "MNST",
+      "name": "Monster Beverage",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 18.5,
+      "low": 14.8,
+      "lowEnd": "2022-12-31",
+      "latest": 20.8,
+      "filing": "https://www.sec.gov/Archives/edgar/data/865752/000110465926020831/0001104659-26-020831-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 21.6,
+          "profit": 1402.939,
+          "assets": 4929.042625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/865752/000110465922028182/0001104659-22-028182-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 23.1,
+          "profit": 1633.153,
+          "assets": 5362.38175,
+          "filing": "https://www.sec.gov/Archives/edgar/data/865752/000110465923027245/0001104659-23-027245-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 19.5,
+          "profit": 1797.467,
+          "assets": 7014.76675,
+          "filing": "https://www.sec.gov/Archives/edgar/data/865752/000110465924029425/0001104659-24-029425-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 14.8,
+          "profit": 1584.721,
+          "assets": 8154.055125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/865752/000141057825000248/0001410578-25-000248-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 16.3,
+          "profit": 1953.355,
+          "assets": 9102.962875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/865752/000110465926020831/0001104659-26-020831-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 16.8,
+          "profit": 1930.294,
+          "assets": 8728.769125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/865752/000110465926020831/0001104659-26-020831-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 20.8,
+          "profit": 2419.354,
+          "assets": 8855.5515,
+          "filing": "https://www.sec.gov/Archives/edgar/data/865752/000110465926020831/0001104659-26-020831-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "MSFT",
+      "name": "Microsoft",
+      "method": "quarterly",
+      "start": "2019-07-01",
+      "end": "2026-06-30",
+      "years": 7,
+      "total": 17.5,
+      "low": 14.1,
+      "lowEnd": "2020-06-30",
+      "latest": 17.6,
+      "filing": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm",
+      "annual": [
+        {
+          "end": "2020-06-30",
+          "value": 14.1,
+          "profit": 52959.0,
+          "assets": 285282.875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/789019/000156459022026876/0001564590-22-026876-index.htm"
+        },
+        {
+          "end": "2021-06-30",
+          "value": 17.3,
+          "profit": 69916.0,
+          "assets": 307890.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/0000950170-23-035122-index.htm"
+        },
+        {
+          "end": "2022-06-30",
+          "value": 18.5,
+          "profit": 83383.0,
+          "assets": 342430.875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+        },
+        {
+          "end": "2023-06-30",
+          "value": 18.0,
+          "profit": 88523.0,
+          "assets": 373208.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+        },
+        {
+          "end": "2024-06-30",
+          "value": 17.9,
+          "profit": 109433.0,
+          "assets": 465671.875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm"
+        },
+        {
+          "end": "2025-06-30",
+          "value": 17.9,
+          "profit": 128528.0,
+          "assets": 546279.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm"
+        },
+        {
+          "end": "2026-06-30",
+          "value": 17.6,
+          "profit": 155237.0,
+          "assets": 671142.625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "MTD",
+      "name": "Mettler-Toledo",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 23.7,
+      "low": 20.4,
+      "lowEnd": "2019-12-31",
+      "latest": 24.5,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1037646/000103764626000011/0001037646-26-000011-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 20.4,
+          "profit": 712.628,
+          "assets": 2659.377,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1037646/000103764622000008/0001037646-22-000008-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 21.1,
+          "profit": 773.527,
+          "assets": 2783.4745,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1037646/000103764623000005/0001037646-23-000005-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 24.2,
+          "profit": 989.497,
+          "assets": 3112.276625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1037646/000103764624000007/0001037646-24-000007-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 25.3,
+          "profit": 1116.664,
+          "assets": 3349.167375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1037646/000103764625000012/0001037646-25-000012-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 23.6,
+          "profit": 1046.948,
+          "assets": 3373.25175,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1037646/000103764626000011/0001037646-26-000011-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 25.6,
+          "profit": 1107.283,
+          "assets": 3287.4715,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1037646/000103764626000011/0001037646-26-000011-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 24.5,
+          "profit": 1100.622,
+          "assets": 3408.233125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1037646/000103764626000011/0001037646-26-000011-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "NKE",
+      "name": "Nike",
+      "method": "quarterly",
+      "start": "2019-06-01",
+      "end": "2026-05-31",
+      "years": 7,
+      "total": 11.0,
+      "low": 7.5,
+      "lowEnd": "2025-05-31",
+      "latest": 7.7,
+      "filing": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/0000320187-26-000088-index.htm",
+      "annual": [
+        {
+          "end": "2020-05-31",
+          "value": 8.9,
+          "profit": 3115.0,
+          "assets": 26650.125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/320187/000032018722000038/0000320187-22-000038-index.htm"
+        },
+        {
+          "end": "2021-05-31",
+          "value": 15.2,
+          "profit": 6937.0,
+          "assets": 34705.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/320187/000032018723000039/0000320187-23-000039-index.htm"
+        },
+        {
+          "end": "2022-05-31",
+          "value": 13.1,
+          "profit": 6675.0,
+          "assets": 38610.375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/320187/000032018724000044/0000320187-24-000044-index.htm"
+        },
+        {
+          "end": "2023-05-31",
+          "value": 11.4,
+          "profit": 5915.0,
+          "assets": 39488.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000047/0000320187-25-000047-index.htm"
+        },
+        {
+          "end": "2024-05-31",
+          "value": 12.9,
+          "profit": 6311.0,
+          "assets": 37291.375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/0000320187-26-000088-index.htm"
+        },
+        {
+          "end": "2025-05-31",
+          "value": 7.5,
+          "profit": 3702.0,
+          "assets": 37740.875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/0000320187-26-000088-index.htm"
+        },
+        {
+          "end": "2026-05-31",
+          "value": 7.7,
+          "profit": 3797.0,
+          "assets": 37419.875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/0000320187-26-000088-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "NVDA",
+      "name": "NVIDIA",
+      "method": "quarterly",
+      "start": "2019-01-28",
+      "end": "2026-01-25",
+      "years": 7,
+      "total": 50.3,
+      "low": 7.5,
+      "lowEnd": "2023-01-29",
+      "latest": 67.6,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.htm",
+      "annual": [
+        {
+          "end": "2020-01-26",
+          "value": 14.4,
+          "profit": 2846.0,
+          "assets": 14977.375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000036/0001045810-22-000036-index.htm"
+        },
+        {
+          "end": "2021-01-31",
+          "value": 14.0,
+          "profit": 4532.0,
+          "assets": 24592.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/0001045810-23-000017-index.htm"
+        },
+        {
+          "end": "2022-01-30",
+          "value": 20.8,
+          "profit": 10041.0,
+          "assets": 36641.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/0001045810-24-000029-index.htm"
+        },
+        {
+          "end": "2023-01-29",
+          "value": 7.5,
+          "profit": 4224.0,
+          "assets": 42965.125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/0001045810-25-000023-index.htm"
+        },
+        {
+          "end": "2024-01-28",
+          "value": 49.7,
+          "profit": 32972.0,
+          "assets": 50404.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.htm"
+        },
+        {
+          "end": "2025-01-26",
+          "value": 71.4,
+          "profit": 81453.0,
+          "assets": 86744.125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.htm"
+        },
+        {
+          "end": "2026-01-25",
+          "value": 67.6,
+          "profit": 130387.0,
+          "assets": 146586.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "ORLY",
+      "name": "O’Reilly Automotive",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 17.2,
+      "low": 14.6,
+      "lowEnd": "2019-12-31",
+      "latest": 16.7,
+      "filing": "https://www.sec.gov/Archives/edgar/data/898173/000089817326000009/0000898173-26-000009-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 14.6,
+          "profit": 1920.726,
+          "assets": 9996.300875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/898173/000089817322000012/0000898173-22-000012-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 15.8,
+          "profit": 2419.336,
+          "assets": 11624.56225,
+          "filing": "https://www.sec.gov/Archives/edgar/data/898173/000089817323000011/0000898173-23-000011-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 18.8,
+          "profit": 2917.168,
+          "assets": 11811.819875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/898173/000089817324000009/0000898173-24-000009-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 18.6,
+          "profit": 2954.491,
+          "assets": 12059.86225,
+          "filing": "https://www.sec.gov/Archives/edgar/data/898173/000089817325000008/0000898173-25-000008-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 18.3,
+          "profit": 3186.376,
+          "assets": 13262.941,
+          "filing": "https://www.sec.gov/Archives/edgar/data/898173/000089817326000009/0000898173-26-000009-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 17.2,
+          "profit": 3251.157,
+          "assets": 14391.7815,
+          "filing": "https://www.sec.gov/Archives/edgar/data/898173/000089817326000009/0000898173-26-000009-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 16.7,
+          "profit": 3460.612,
+          "assets": 15777.5295,
+          "filing": "https://www.sec.gov/Archives/edgar/data/898173/000089817326000009/0000898173-26-000009-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "PAYX",
+      "name": "Paychex",
+      "method": "payroll",
+      "start": "2019-06-01",
+      "end": "2026-05-31",
+      "years": 7,
+      "total": 19.4,
+      "low": 13.8,
+      "lowEnd": "2026-05-31",
+      "latest": 13.8,
+      "filing": "https://www.sec.gov/Archives/edgar/data/723531/000119312526307785/0001193125-26-307785-index.htm",
+      "annual": [
+        {
+          "end": "2020-05-31",
+          "value": 20.5,
+          "profit": 1350.2,
+          "assets": 4996.2,
+          "filing": "https://www.sec.gov/Archives/edgar/data/723531/000095017022012734/0000950170-22-012734-index.htm"
+        },
+        {
+          "end": "2021-05-31",
+          "value": 19.7,
+          "profit": 1374.9,
+          "assets": 5298.7,
+          "filing": "https://www.sec.gov/Archives/edgar/data/723531/000095017023032988/0000950170-23-032988-index.htm"
+        },
+        {
+          "end": "2022-05-31",
+          "value": 23.5,
+          "profit": 1766.9,
+          "assets": 5714.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/723531/000095017024082958/0000950170-24-082958-index.htm"
+        },
+        {
+          "end": "2023-05-31",
+          "value": 23.9,
+          "profit": 1948.4,
+          "assets": 6189.95,
+          "filing": "https://www.sec.gov/Archives/edgar/data/723531/000095017025095300/0000950170-25-095300-index.htm"
+        },
+        {
+          "end": "2024-05-31",
+          "value": 24.0,
+          "profit": 2071.7,
+          "assets": 6552.25,
+          "filing": "https://www.sec.gov/Archives/edgar/data/723531/000119312526307785/0001193125-26-307785-index.htm"
+        },
+        {
+          "end": "2025-05-31",
+          "value": 16.6,
+          "profit": 2014.2,
+          "assets": 9213.85,
+          "filing": "https://www.sec.gov/Archives/edgar/data/723531/000119312526307785/0001193125-26-307785-index.htm"
+        },
+        {
+          "end": "2026-05-31",
+          "value": 13.8,
+          "profit": 2100.0,
+          "assets": 11546.55,
+          "filing": "https://www.sec.gov/Archives/edgar/data/723531/000119312526307785/0001193125-26-307785-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "PLNT",
+      "name": "Planet Fitness",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 7.4,
+      "low": 2.5,
+      "lowEnd": "2020-12-31",
+      "latest": 9.7,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1637207/000163720726000011/0001637207-26-000011-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 11.8,
+          "profit": 233.083,
+          "assets": 1497.1485,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1637207/000163720722000011/0001637207-22-000011-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 2.5,
+          "profit": 59.76,
+          "assets": 1815.17213,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1637207/000163720723000005/0001637207-23-000005-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 5.7,
+          "profit": 143.395,
+          "assets": 1911.785,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1637207/000163720724000020/0001637207-24-000020-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 6.3,
+          "profit": 230.078,
+          "assets": 2789.5075,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1637207/000163720725000016/0001637207-25-000016-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 7.1,
+          "profit": 272.864,
+          "assets": 2902.697,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1637207/000163720726000011/0001637207-26-000011-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 8.2,
+          "profit": 324.198,
+          "assets": 3008.67487,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1637207/000163720726000011/0001637207-26-000011-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 9.7,
+          "profit": 394.677,
+          "assets": 3088.95862,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1637207/000163720726000011/0001637207-26-000011-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "PYPL",
+      "name": "PayPal",
+      "method": "endpoints",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 4.7,
+      "low": 3.8,
+      "lowEnd": "2022-12-31",
+      "latest": 5.8,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/0001633917-26-000024-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 4.4,
+          "profit": 2719.0,
+          "assets": 47332.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1633917/000163391722000027/0001633917-22-000027-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 4.1,
+          "profit": 3289.0,
+          "assets": 60856.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1633917/000163391723000033/0001633917-23-000033-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 4.4,
+          "profit": 4262.0,
+          "assets": 73091.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1633917/000163391724000024/0001633917-24-000024-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 3.8,
+          "profit": 3837.0,
+          "assets": 77213.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1633917/000163391725000019/0001633917-25-000019-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 4.8,
+          "profit": 5028.0,
+          "assets": 80395.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/0001633917-26-000024-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 5.0,
+          "profit": 5325.0,
+          "assets": 80445.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/0001633917-26-000024-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 5.8,
+          "profit": 6065.0,
+          "assets": 79449.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/0001633917-26-000024-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "PZZA",
+      "name": "Papa Johns",
+      "method": "quarterly",
+      "start": "2018-12-31",
+      "end": "2025-12-28",
+      "years": 7,
+      "total": 10.2,
+      "low": 2.6,
+      "lowEnd": "2019-12-29",
+      "latest": 7.7,
+      "filing": "https://www.sec.gov/Archives/edgar/data/901491/000162828026011965/0001628280-26-011965-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-29",
+          "value": 2.6,
+          "profit": 24.535,
+          "assets": 714.8765,
+          "filing": "https://www.sec.gov/Archives/edgar/data/901491/000155837022001836/0001558370-22-001836-index.htm"
+        },
+        {
+          "end": "2020-12-27",
+          "value": 8.9,
+          "profit": 90.253,
+          "assets": 773.60638,
+          "filing": "https://www.sec.gov/Archives/edgar/data/901491/000162828023004682/0001628280-23-004682-index.htm"
+        },
+        {
+          "end": "2021-12-26",
+          "value": 14.4,
+          "profit": 168.241,
+          "assets": 885.805,
+          "filing": "https://www.sec.gov/Archives/edgar/data/901491/000162828024007791/0001628280-24-007791-index.htm"
+        },
+        {
+          "end": "2022-12-25",
+          "value": 9.7,
+          "profit": 109.03,
+          "assets": 856.65287,
+          "filing": "https://www.sec.gov/Archives/edgar/data/901491/000162828025008427/0001628280-25-008427-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 12.8,
+          "profit": 147.142,
+          "assets": 871.42125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/901491/000162828026011965/0001628280-26-011965-index.htm"
+        },
+        {
+          "end": "2024-12-29",
+          "value": 13.9,
+          "profit": 156.704,
+          "assets": 857.11188,
+          "filing": "https://www.sec.gov/Archives/edgar/data/901491/000162828026011965/0001628280-26-011965-index.htm"
+        },
+        {
+          "end": "2025-12-28",
+          "value": 7.7,
+          "profit": 89.147,
+          "assets": 883.96425,
+          "filing": "https://www.sec.gov/Archives/edgar/data/901491/000162828026011965/0001628280-26-011965-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "ROL",
+      "name": "Rollins",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 17.5,
+      "low": 15.6,
+      "lowEnd": "2019-12-31",
+      "latest": 17.9,
+      "filing": "https://www.sec.gov/Archives/edgar/data/84839/000008483926000008/0000084839-26-000008-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 15.6,
+          "profit": 317.394,
+          "assets": 1546.473,
+          "filing": "https://www.sec.gov/Archives/edgar/data/84839/000008483922000011/0000084839-22-000011-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 15.9,
+          "profit": 376.088,
+          "assets": 1802.26625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/84839/000008483923000006/0000084839-23-000006-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 17.8,
+          "profit": 447.636,
+          "assets": 1909.2765,
+          "filing": "https://www.sec.gov/Archives/edgar/data/84839/000008483924000025/0000084839-24-000025-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 17.7,
+          "profit": 493.388,
+          "assets": 2120.723,
+          "filing": "https://www.sec.gov/Archives/edgar/data/84839/000008483925000024/0000084839-25-000024-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 18.2,
+          "profit": 583.226,
+          "assets": 2434.22925,
+          "filing": "https://www.sec.gov/Archives/edgar/data/84839/000008483926000008/0000084839-26-000008-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 18.2,
+          "profit": 657.224,
+          "assets": 2737.224125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/84839/000008483926000008/0000084839-26-000008-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 17.9,
+          "profit": 726.068,
+          "assets": 3082.09175,
+          "filing": "https://www.sec.gov/Archives/edgar/data/84839/000008483926000008/0000084839-26-000008-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "ROST",
+      "name": "Ross Stores",
+      "method": "quarterly",
+      "start": "2019-02-03",
+      "end": "2026-01-31",
+      "years": 7,
+      "total": 12.0,
+      "low": 1.3,
+      "lowEnd": "2021-01-30",
+      "latest": 13.8,
+      "filing": "https://www.sec.gov/Archives/edgar/data/745732/000074573226000006/0000745732-26-000006-index.htm",
+      "annual": [
+        {
+          "end": "2020-02-01",
+          "value": 18.5,
+          "profit": 2146.182,
+          "assets": 8831.98425,
+          "filing": "https://www.sec.gov/Archives/edgar/data/745732/000074573222000014/0000745732-22-000014-index.htm"
+        },
+        {
+          "end": "2021-01-30",
+          "value": 1.3,
+          "profit": 189.71,
+          "assets": 11413.5185,
+          "filing": "https://www.sec.gov/Archives/edgar/data/745732/000074573223000013/0000745732-23-000013-index.htm"
+        },
+        {
+          "end": "2022-01-29",
+          "value": 13.1,
+          "profit": 2332.868,
+          "assets": 13533.01462,
+          "filing": "https://www.sec.gov/Archives/edgar/data/745732/000074573224000009/0000745732-24-000009-index.htm"
+        },
+        {
+          "end": "2023-01-28",
+          "value": 11.4,
+          "profit": 1990.331,
+          "assets": 13260.51862,
+          "filing": "https://www.sec.gov/Archives/edgar/data/745732/000074573225000010/0000745732-25-000010-index.htm"
+        },
+        {
+          "end": "2024-02-03",
+          "value": 12.6,
+          "profit": 2307.663,
+          "assets": 13933.778,
+          "filing": "https://www.sec.gov/Archives/edgar/data/745732/000074573226000006/0000745732-26-000006-index.htm"
+        },
+        {
+          "end": "2025-02-01",
+          "value": 13.4,
+          "profit": 2585.586,
+          "assets": 14669.42737,
+          "filing": "https://www.sec.gov/Archives/edgar/data/745732/000074573226000006/0000745732-26-000006-index.htm"
+        },
+        {
+          "end": "2026-01-31",
+          "value": 13.8,
+          "profit": 2707.357,
+          "assets": 14860.53387,
+          "filing": "https://www.sec.gov/Archives/edgar/data/745732/000074573226000006/0000745732-26-000006-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "SBUX",
+      "name": "Starbucks",
+      "method": "quarterly",
+      "start": "2019-09-30",
+      "end": "2026-09-27",
+      "years": 7,
+      "total": 10.7,
+      "low": 4.4,
+      "lowEnd": "2020-09-27",
+      "latest": 9.3,
+      "filing": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/0000829224-26-000162-index.htm",
+      "annual": [
+        {
+          "end": "2020-09-27",
+          "value": 4.4,
+          "profit": 1561.7,
+          "assets": 27161.9625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/829224/000082922422000058/0000829224-22-000058-index.htm"
+        },
+        {
+          "end": "2021-10-03",
+          "value": 12.5,
+          "profit": 4872.1,
+          "assets": 29550.1125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/829224/000082922423000058/0000829224-23-000058-index.htm"
+        },
+        {
+          "end": "2022-10-02",
+          "value": 12.1,
+          "profit": 4617.8,
+          "assets": 28924.275,
+          "filing": "https://www.sec.gov/Archives/edgar/data/829224/000082922424000057/0000829224-24-000057-index.htm"
+        },
+        {
+          "end": "2023-10-01",
+          "value": 15.6,
+          "profit": 5870.8,
+          "assets": 28577.5125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/0000829224-25-000114-index.htm"
+        },
+        {
+          "end": "2024-09-29",
+          "value": 13.8,
+          "profit": 5408.8,
+          "assets": 29761.775,
+          "filing": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/0000829224-26-000162-index.htm"
+        },
+        {
+          "end": "2025-09-28",
+          "value": 6.9,
+          "profit": 2936.6,
+          "assets": 32213.725,
+          "filing": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/0000829224-26-000162-index.htm"
+        },
+        {
+          "end": "2026-09-27",
+          "value": 9.3,
+          "profit": 3691.1,
+          "assets": 30321.325,
+          "filing": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/0000829224-26-000162-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "SNA",
+      "name": "Snap-on",
+      "method": "quarterly",
+      "start": "2018-12-30",
+      "end": "2026-01-03",
+      "years": 7,
+      "total": 12.8,
+      "low": 11.1,
+      "lowEnd": "2021-01-02",
+      "latest": 12.3,
+      "filing": "https://www.sec.gov/Archives/edgar/data/91440/000009144026000045/0000091440-26-000045-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-28",
+          "value": 13.2,
+          "profit": 962.3,
+          "assets": 5541.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/91440/000009144022000005/0000091440-22-000005-index.htm"
+        },
+        {
+          "end": "2021-01-02",
+          "value": 11.1,
+          "profit": 880.5,
+          "assets": 6017.7,
+          "filing": "https://www.sec.gov/Archives/edgar/data/91440/000009144023000005/0000091440-23-000005-index.htm"
+        },
+        {
+          "end": "2022-01-01",
+          "value": 12.8,
+          "profit": 1123.5,
+          "assets": 6676.125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/91440/000009144024000005/0000091440-24-000005-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 13.4,
+          "profit": 1207.2,
+          "assets": 6865.3125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/91440/000009144025000010/0000091440-25-000010-index.htm"
+        },
+        {
+          "end": "2023-12-30",
+          "value": 13.8,
+          "profit": 1310.4,
+          "assets": 7229.7875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/91440/000009144026000045/0000091440-26-000045-index.htm"
+        },
+        {
+          "end": "2024-12-28",
+          "value": 13.2,
+          "profit": 1345.7,
+          "assets": 7775.2125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/91440/000009144026000045/0000091440-26-000045-index.htm"
+        },
+        {
+          "end": "2026-01-03",
+          "value": 12.3,
+          "profit": 1327.7,
+          "assets": 8195.2375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/91440/000009144026000045/0000091440-26-000045-index.htm"
+        }
+      ],
+      "rounds": [
+        1,
+        2
+      ]
+    },
+    {
+      "code": "TJX",
+      "name": "TJX Companies",
+      "method": "quarterly",
+      "start": "2019-02-03",
+      "end": "2026-01-31",
+      "years": 7,
+      "total": 12.8,
+      "low": 1.6,
+      "lowEnd": "2021-01-30",
+      "latest": 16.3,
+      "filing": "https://www.sec.gov/Archives/edgar/data/109198/000010919826000008/0000109198-26-000008-index.htm",
+      "annual": [
+        {
+          "end": "2020-02-01",
+          "value": 15.1,
+          "profit": 4416.209,
+          "assets": 22217.06575,
+          "filing": "https://www.sec.gov/Archives/edgar/data/109198/000010919822000008/0000109198-22-000008-index.htm"
+        },
+        {
+          "end": "2021-01-30",
+          "value": 1.6,
+          "profit": 582.0,
+          "assets": 27757.160875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/109198/000010919823000004/0000109198-23-000004-index.htm"
+        },
+        {
+          "end": "2022-01-29",
+          "value": 12.2,
+          "profit": 4755.0,
+          "assets": 29698.3415,
+          "filing": "https://www.sec.gov/Archives/edgar/data/109198/000010919824000014/0000109198-24-000014-index.htm"
+        },
+        {
+          "end": "2023-01-28",
+          "value": 13.2,
+          "profit": 4860.0,
+          "assets": 27908.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/109198/000010919825000010/0000109198-25-000010-index.htm"
+        },
+        {
+          "end": "2024-02-03",
+          "value": 15.1,
+          "profit": 5797.0,
+          "assets": 29250.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/109198/000010919826000008/0000109198-26-000008-index.htm"
+        },
+        {
+          "end": "2025-02-01",
+          "value": 15.5,
+          "profit": 6302.0,
+          "assets": 30854.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/109198/000010919826000008/0000109198-26-000008-index.htm"
+        },
+        {
+          "end": "2026-01-31",
+          "value": 16.3,
+          "profit": 7178.0,
+          "assets": 33422.25,
+          "filing": "https://www.sec.gov/Archives/edgar/data/109198/000010919826000008/0000109198-26-000008-index.htm"
+        }
+      ],
+      "rounds": [
+        1,
+        2
+      ]
+    },
+    {
+      "code": "UBER",
+      "name": "Uber",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": -2.8,
+      "low": -22.6,
+      "lowEnd": "2019-12-31",
+      "latest": 7.4,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/0001543151-26-000015-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": -22.6,
+          "profit": -8596.0,
+          "assets": 28884.125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1543151/000154315122000008/0001543151-22-000008-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": -12.3,
+          "profit": -4863.0,
+          "assets": 29932.625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1543151/000154315123000010/0001543151-23-000010-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": -8.1,
+          "profit": -3834.0,
+          "assets": 35950.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1543151/000154315124000012/0001543151-24-000012-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": -4.3,
+          "profit": -1832.0,
+          "assets": 32594.875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1543151/000154315125000008/0001543151-25-000008-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 2.4,
+          "profit": 1110.0,
+          "assets": 34468.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/0001543151-26-000015-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 4.9,
+          "profit": 2799.0,
+          "assets": 43300.375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/0001543151-26-000015-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 7.4,
+          "profit": 5565.0,
+          "assets": 57167.75,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/0001543151-26-000015-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "ULTA",
+      "name": "Ulta Beauty",
+      "method": "quarterly",
+      "start": "2019-02-03",
+      "end": "2026-01-31",
+      "years": 7,
+      "total": 17.8,
+      "low": 3.4,
+      "lowEnd": "2021-01-30",
+      "latest": 17.8,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/0001104659-26-035243-index.htm",
+      "annual": [
+        {
+          "end": "2020-02-01",
+          "value": 14.9,
+          "profit": 901.094,
+          "assets": 4608.2745,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1403568/000155837022004330/0001558370-22-004330-index.htm"
+        },
+        {
+          "end": "2021-01-30",
+          "value": 3.4,
+          "profit": 236.82,
+          "assets": 5218.89663,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1403568/000155837023004581/0001558370-23-004581-index.htm"
+        },
+        {
+          "end": "2022-01-29",
+          "value": 19.5,
+          "profit": 1297.492,
+          "assets": 5064.2675,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1403568/000155837024003941/0001558370-24-003941-index.htm"
+        },
+        {
+          "end": "2023-01-28",
+          "value": 24.5,
+          "profit": 1638.61,
+          "assets": 5089.2435,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1403568/000155837025003810/0001558370-25-003810-index.htm"
+        },
+        {
+          "end": "2024-02-03",
+          "value": 23.4,
+          "profit": 1678.029,
+          "assets": 5439.5495,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/0001104659-26-035243-index.htm"
+        },
+        {
+          "end": "2025-02-01",
+          "value": 20.5,
+          "profit": 1564.972,
+          "assets": 5795.54625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/0001104659-26-035243-index.htm"
+        },
+        {
+          "end": "2026-01-31",
+          "value": 17.8,
+          "profit": 1532.992,
+          "assets": 6532.53063,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/0001104659-26-035243-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "V",
+      "name": "Visa",
+      "method": "quarterly",
+      "start": "2019-10-01",
+      "end": "2026-09-30",
+      "years": 7,
+      "total": 18.1,
+      "low": 14.2,
+      "lowEnd": "2020-09-30",
+      "latest": 22.3,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/0001403161-26-000134-index.htm",
+      "annual": [
+        {
+          "end": "2020-09-30",
+          "value": 14.2,
+          "profit": 14081.0,
+          "assets": 75557.875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1403161/000140316122000081/0001403161-22-000081-index.htm"
+        },
+        {
+          "end": "2021-09-30",
+          "value": 14.8,
+          "profit": 15804.0,
+          "assets": 81299.875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1403161/000140316123000099/0001403161-23-000099-index.htm"
+        },
+        {
+          "end": "2022-09-30",
+          "value": 17.2,
+          "profit": 18813.0,
+          "assets": 83336.375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1403161/000140316124000058/0001403161-24-000058-index.htm"
+        },
+        {
+          "end": "2023-09-30",
+          "value": 18.3,
+          "profit": 21000.0,
+          "assets": 87344.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000089/0001403161-25-000089-index.htm"
+        },
+        {
+          "end": "2024-09-30",
+          "value": 19.5,
+          "profit": 23595.0,
+          "assets": 91838.25,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/0001403161-26-000134-index.htm"
+        },
+        {
+          "end": "2025-09-30",
+          "value": 19.1,
+          "profit": 23994.0,
+          "assets": 95458.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/0001403161-26-000134-index.htm"
+        },
+        {
+          "end": "2026-09-30",
+          "value": 22.3,
+          "profit": 28110.0,
+          "assets": 95861.625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/0001403161-26-000134-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "VEEV",
+      "name": "Veeva Systems",
+      "method": "quarterly",
+      "start": "2019-02-01",
+      "end": "2026-01-31",
+      "years": 7,
+      "total": 8.8,
+      "low": 6.3,
+      "lowEnd": "2024-01-31",
+      "latest": 8.7,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1393052/000139305226000014/0001393052-26-000014-index.htm",
+      "annual": [
+        {
+          "end": "2020-01-31",
+          "value": 11.6,
+          "profit": 286.219,
+          "assets": 1874.792375,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1393052/000139305222000017/0001393052-22-000017-index.htm"
+        },
+        {
+          "end": "2021-01-31",
+          "value": 11.3,
+          "profit": 377.794,
+          "assets": 2540.89775,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1393052/000139305223000025/0001393052-23-000025-index.htm"
+        },
+        {
+          "end": "2022-01-31",
+          "value": 11.5,
+          "profit": 505.496,
+          "assets": 3343.071,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1393052/000139305224000013/0001393052-24-000013-index.htm"
+        },
+        {
+          "end": "2023-01-31",
+          "value": 8.4,
+          "profit": 459.091,
+          "assets": 4155.225625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1393052/000139305225000022/0001393052-25-000022-index.htm"
+        },
+        {
+          "end": "2024-01-31",
+          "value": 6.3,
+          "profit": 429.334,
+          "assets": 5208.72325,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1393052/000139305226000014/0001393052-26-000014-index.htm"
+        },
+        {
+          "end": "2025-01-31",
+          "value": 8.2,
+          "profit": 691.435,
+          "assets": 6399.1465,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1393052/000139305226000014/0001393052-26-000014-index.htm"
+        },
+        {
+          "end": "2026-01-31",
+          "value": 8.7,
+          "profit": 916.369,
+          "assets": 8005.301125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1393052/000139305226000014/0001393052-26-000014-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "VRSN",
+      "name": "Verisign",
+      "method": "quarterly",
+      "start": "2019-01-01",
+      "end": "2025-12-31",
+      "years": 7,
+      "total": 41.9,
+      "low": 32.3,
+      "lowEnd": "2019-12-31",
+      "latest": 60.6,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1014473/000101447326000006/0001014473-26-000006-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-31",
+          "value": 32.3,
+          "profit": 806.127,
+          "assets": 1895.140125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1014473/000101447322000007/0001014473-22-000007-index.htm"
+        },
+        {
+          "end": "2020-12-31",
+          "value": 35.0,
+          "profit": 824.2,
+          "assets": 1787.188125,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1014473/000101447323000005/0001014473-23-000005-index.htm"
+        },
+        {
+          "end": "2021-12-31",
+          "value": 36.5,
+          "profit": 866.8,
+          "assets": 1803.585,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1014473/000101447324000006/0001014473-24-000006-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 39.1,
+          "profit": 943.1,
+          "assets": 1834.675,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1014473/000101447325000006/0001014473-25-000006-index.htm"
+        },
+        {
+          "end": "2023-12-31",
+          "value": 44.3,
+          "profit": 1000.6,
+          "assets": 1717.825,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1014473/000101447326000006/0001014473-26-000006-index.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "value": 51.3,
+          "profit": 1058.2,
+          "assets": 1568.1625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1014473/000101447326000006/0001014473-26-000006-index.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "value": 60.6,
+          "profit": 1121.0,
+          "assets": 1406.35,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1014473/000101447326000006/0001014473-26-000006-index.htm"
+        }
+      ],
+      "rounds": [
+        1
+      ]
+    },
+    {
+      "code": "WDAY",
+      "name": "Workday",
+      "method": "payroll",
+      "start": "2019-02-01",
+      "end": "2026-01-31",
+      "years": 7,
+      "total": 0.9,
+      "low": -5.9,
+      "lowEnd": "2020-01-31",
+      "latest": 4.3,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/0001327811-26-000014-index.htm",
+      "annual": [
+        {
+          "end": "2020-01-31",
+          "value": -5.9,
+          "profit": -482.447,
+          "assets": 6168.5555,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1327811/000132781122000030/0001327811-22-000030-index.htm"
+        },
+        {
+          "end": "2021-01-31",
+          "value": -2.7,
+          "profit": -275.134,
+          "assets": 7767.388,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1327811/000132781123000024/0001327811-23-000024-index.htm"
+        },
+        {
+          "end": "2022-01-31",
+          "value": 0.1,
+          "profit": 16.0,
+          "assets": 9608.458,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1327811/000132781124000044/0001327811-24-000044-index.htm"
+        },
+        {
+          "end": "2023-01-31",
+          "value": -1.6,
+          "profit": -260.0,
+          "assets": 11992.2525,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1327811/000132781125000056/0001327811-25-000056-index.htm"
+        },
+        {
+          "end": "2024-01-31",
+          "value": 1.8,
+          "profit": 356.0,
+          "assets": 14969.0,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/0001327811-26-000014-index.htm"
+        },
+        {
+          "end": "2025-01-31",
+          "value": 2.8,
+          "profit": 638.0,
+          "assets": 17214.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/0001327811-26-000014-index.htm"
+        },
+        {
+          "end": "2026-01-31",
+          "value": 4.3,
+          "profit": 1009.0,
+          "assets": 18025.5,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/0001327811-26-000014-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "WING",
+      "name": "Wingstop",
+      "method": "quarterly",
+      "start": "2018-12-30",
+      "end": "2025-12-27",
+      "years": 7,
+      "total": 21.2,
+      "low": 16.9,
+      "lowEnd": "2022-12-31",
+      "latest": 19.3,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1636222/000163622226000008/0001636222-26-000008-index.htm",
+      "annual": [
+        {
+          "end": "2019-12-28",
+          "value": 21.0,
+          "profit": 42.901,
+          "assets": 155.61825,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1636222/000163622222000008/0001636222-22-000008-index.htm"
+        },
+        {
+          "end": "2020-12-26",
+          "value": 21.9,
+          "profit": 57.39,
+          "assets": 199.5395,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1636222/000163622223000009/0001636222-23-000009-index.htm"
+        },
+        {
+          "end": "2021-12-25",
+          "value": 23.8,
+          "profit": 73.756,
+          "assets": 235.7045,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1636222/000163622224000011/0001636222-24-000011-index.htm"
+        },
+        {
+          "end": "2022-12-31",
+          "value": 16.9,
+          "profit": 91.933,
+          "assets": 412.59737,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1636222/000163622225000008/0001636222-25-000008-index.htm"
+        },
+        {
+          "end": "2023-12-30",
+          "value": 20.7,
+          "profit": 112.594,
+          "assets": 413.79937,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1636222/000163622225000008/0001636222-25-000008-index.htm"
+        },
+        {
+          "end": "2024-12-28",
+          "value": 26.6,
+          "profit": 165.616,
+          "assets": 473.96738,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1636222/000163622226000008/0001636222-26-000008-index.htm"
+        },
+        {
+          "end": "2025-12-27",
+          "value": 19.3,
+          "profit": 179.291,
+          "assets": 707.73812,
+          "filing": "https://www.sec.gov/Archives/edgar/data/1636222/000163622226000008/0001636222-26-000008-index.htm"
+        }
+      ],
+      "rounds": [
+        2
+      ]
+    },
+    {
+      "code": "WSM",
+      "name": "Williams-Sonoma",
+      "method": "quarterly",
+      "start": "2019-02-04",
+      "end": "2026-02-01",
+      "years": 7,
+      "total": 19.9,
+      "low": 9.4,
+      "lowEnd": "2020-02-02",
+      "latest": 20.4,
+      "filing": "https://www.sec.gov/Archives/edgar/data/719955/000071995526000059/0000719955-26-000059-index.htm",
+      "annual": [
+        {
+          "end": "2020-02-02",
+          "value": 9.4,
+          "profit": 465.874,
+          "assets": 3763.82825,
+          "filing": "https://www.sec.gov/Archives/edgar/data/719955/000162828022007494/0001628280-22-007494-index.htm"
+        },
+        {
+          "end": "2021-01-31",
+          "value": 15.8,
+          "profit": 910.697,
+          "assets": 4393.45575,
+          "filing": "https://www.sec.gov/Archives/edgar/data/719955/000162828023009175/0001628280-23-009175-index.htm"
+        },
+        {
+          "end": "2022-01-30",
+          "value": 25.3,
+          "profit": 1453.116,
+          "assets": 4369.03075,
+          "filing": "https://www.sec.gov/Archives/edgar/data/719955/000162828024012221/0001628280-24-012221-index.htm"
+        },
+        {
+          "end": "2023-01-29",
+          "value": 25.6,
+          "profit": 1498.422,
+          "assets": 4442.053,
+          "filing": "https://www.sec.gov/Archives/edgar/data/719955/000162828025015037/0001628280-25-015037-index.htm"
+        },
+        {
+          "end": "2024-01-28",
+          "value": 20.0,
+          "profit": 1244.193,
+          "assets": 4723.72475,
+          "filing": "https://www.sec.gov/Archives/edgar/data/719955/000071995526000059/0000719955-26-000059-index.htm"
+        },
+        {
+          "end": "2025-02-02",
+          "value": 21.2,
+          "profit": 1430.184,
+          "assets": 5134.151625,
+          "filing": "https://www.sec.gov/Archives/edgar/data/719955/000071995526000059/0000719955-26-000059-index.htm"
+        },
+        {
+          "end": "2026-02-01",
+          "value": 20.4,
+          "profit": 1415.722,
+          "assets": 5263.455875,
+          "filing": "https://www.sec.gov/Archives/edgar/data/719955/000071995526000059/0000719955-26-000059-index.htm"
+        }
+      ],
+      "rounds": [
+        1,
+        2
+      ]
+    }
+  ]
+}

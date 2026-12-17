@@ -1,0 +1,138 @@
+{{ define "main" }}
+{{ $zh := eq .Lang "zh" }}
+{{ $rows := partialCached "fieldnotes/records.html" . }}
+{{ $book := site.Data.fieldnotes.register }}
+<div class="fn" data-fieldnotes>
+  <div class="fn-top">
+  <a class="fn-back" href="/{{ .Lang }}/fieldnotes/"><span aria-hidden="true">←</span> {{ if $zh }}回到探索树{{ else }}Exploration tree{{ end }}</a>
+  <span class="fn-date">{{ if $zh }}更新于{{ else }}Updated{{ end }} <time datetime="{{ $book.updated }}">{{ $book.updated }}</time></span>
+  </div>
+  <header class="fn-head">
+    <div>
+      <h1>{{ if $zh }}公司登记表{{ else }}Company register{{ end }}</h1>
+      <p>{{ if $zh }}喜欢一家公司，就记下当时的理由。后来改了主意，也留着第一眼。{{ else }}First impressions, comparisons and follow-up notes. Entries are in Chinese.{{ end }}</p>
+    </div>
+    <label class="fn-search" data-fn-tools hidden>
+      <svg aria-hidden="true"><use href="/notebook/brand/icons.svg#search"></use></svg>
+      <input type="search" autocomplete="off" spellcheck="false" data-fn-query
+        aria-label="{{ if $zh }}搜索公司或线索，用空格隔开多个代码可对照{{ else }}Search clues or companies. Separate tickers with spaces to compare.{{ end }}"
+        placeholder="{{ if $zh }}公司、线索或 DPZ FICO{{ else }}Company, clue or DPZ FICO{{ end }}">
+    </label>
+  </header>
+  <div class="fn-controls">
+    {{ partial "fieldnotes/filters.html" (dict "rows" $rows) }}
+    <div class="fn-topics" data-fn-tools hidden>
+      <select data-fn-topic aria-label="{{ if $zh }}按生意筛选{{ else }}Filter by business{{ end }}">
+        <option value="">{{ if $zh }}全部生意{{ else }}All businesses{{ end }}</option>
+        {{ range site.Data.fieldnotes.topics }}
+        <option value="{{ .id }}">{{ if $zh }}{{ .zh }}{{ else }}{{ .en }}{{ end }} · {{ len .codes }}</option>
+        {{ end }}
+      </select>
+      <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+    </div>
+  </div>
+  <div class="fn-results" data-fn-results hidden>
+    <span data-fn-count></span>
+    <button type="button" data-fn-clear>{{ if $zh }}清除筛选{{ else }}Clear filters{{ end }}</button>
+  </div>
+  <section class="fn-recent" data-fn-recent aria-labelledby="fn-round-title">
+    <h2 id="fn-round-title">{{ if $zh }}四人同桌{{ else }}Roundtable{{ end }}</h2>
+    <p>{{ if $zh }}有人想查 <a href="#NVDA">NVDA</a> 的订单，有人想看 <a href="#UI">UI</a> 的库存，另两位各选了 <a href="#CPRT">CPRT</a> 和 <a href="#NVR">NVR</a>。读完机房租约和担保条款，选 NVR 的那位又把 NVDA 排到了前面。{{ else }}One reader wanted to follow <a href="#NVDA">NVDA</a> orders, another to check <a href="#UI">UI</a> inventory. The others picked <a href="#CPRT">CPRT</a> and <a href="#NVR">NVR</a>. After reading the data center leases and guarantees, the reader who picked NVR moved NVDA to the top of the list.{{ end }}</p>
+    <a class="fn-pair" href="?q=ADP+JPM">{{ if $zh }}一份工资，两门生意{{ else }}ADP and JPM{{ end }} <span aria-hidden="true">↗</span></a>
+  </section>
+  <section class="fn-price-head" data-fn-price-head hidden>
+    <h2>{{ if $zh }}翻开股价前后{{ else }}Profit and price{{ end }}</h2>
+    <p>{{ if $zh }}每 100 美元平均总资产，七年中最弱的一年赚了多少税后营业利润？按 {{ $book.prices.date }} 收盘价，每 100 美元市值对应多少近四季剩余现金？{{ else }}Compare the weakest year's estimated after-tax operating profit per $100 of average assets with cash left over the last four quarters per $100 of market value at the {{ $book.prices.date }} close.{{ end }}</p>
+    <details>
+      <summary>{{ if $zh }}计算方法{{ else }}Method{{ end }}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></summary>
+      <p>{{ if $zh }}左列把各财年的营业利润乘以 76%，除以当年平均总资产，取七年中最低的值。右列从近四季经营现金流中扣掉资本支出和股权激励，再除以收盘价乘末季稀释股数估出的市值。两列都折算成每 100 美元的金额，收购支出另计。小字分别是最低一年的财年截止月和最近四季的截止月。{{ else }}The first column uses the lowest of seven annual operating profits after a 24% tax assumption, each divided by that year's average assets. The second deducts capital spending and stock-based compensation from operating cash flow, then divides by the closing price times the latest quarter's diluted share count. Both measures are per $100. Acquisitions are excluded. Dates show the end of the weakest year and of the last four quarters.{{ end }}</p>
+    </details>
+  </section>
+  <div class="fn-overview" data-fn-overview>
+    {{ partial "fieldnotes/desks.html" $book.desks }}
+    <section class="fn-ranges" data-fn-ranges hidden aria-labelledby="fn-range-title">
+      <h2 id="fn-range-title">{{ if $zh }}最低一年与最近一年{{ else }}Lowest and latest years{{ end }}</h2>
+      <p class="fn-units">{{ if $zh }}每 100 美元平均总资产的税后营业利润估算（美元）{{ else }}Est. operating profit after tax per $100 of average assets, in USD.{{ end }}</p>
+      <div class="fn-range-head">
+        <span>{{ if $zh }}公司{{ else }}Ticker{{ end }}</span>
+        <span class="fn-scale" data-fn-scale aria-hidden="true"></span>
+        <button type="button" data-rank="low" aria-pressed="true" aria-label="{{ if $zh }}按最低一年从高到低排列{{ else }}Low, descending{{ end }}"><i aria-hidden="true"></i>{{ if $zh }}最低{{ else }}Low{{ end }}</button>
+        <button type="button" data-rank="latest" aria-pressed="false" aria-label="{{ if $zh }}按最近一年从高到低排列{{ else }}Latest, descending{{ end }}"><i aria-hidden="true"></i>{{ if $zh }}最近{{ else }}Latest{{ end }}</button>
+      </div>
+      <div class="fn-lines" data-fn-lines></div>
+      <p class="fn-range-note" data-fn-caption></p>
+    </section>
+  </div>
+  {{ partial "fieldnotes/method.html" site.Data.fieldnotes.comparison }}
+  <table class="fn-table">
+    <caption class="sr-only">{{ if $zh }}公司、状态、线索与每 100 美元平均总资产的估算税后营业利润。打开公司可看完整记录。{{ else }}Company, status, clue and estimated after-tax operating profit per $100 of average total assets. Open a company for its record.{{ end }}</caption>
+    <thead>
+      <tr>
+        <th scope="col" data-fn-sort="code">{{ if $zh }}公司{{ else }}Ticker{{ end }}</th>
+        <th scope="col">{{ if $zh }}状态{{ else }}Status{{ end }}</th>
+        <th scope="col">{{ if $zh }}生意与线索{{ else }}Business and clues{{ end }}</th>
+        <th scope="col" class="fn-trend">{{ if $zh }}逐年{{ else }}By year{{ end }}</th>
+        <th scope="col" data-fn-sort="total">{{ if $zh }}全期{{ else }}Period{{ end }}</th>
+        <th scope="col" class="fn-low" data-fn-sort="low">{{ if $zh }}最低一年{{ else }}Low{{ end }}</th>
+        <th scope="col" class="fn-cash" data-fn-sort="cash">{{ if $zh }}剩余现金{{ else }}Cash left{{ end }}</th>
+        <th scope="col" data-fn-sort="latest">{{ if $zh }}最近一年{{ else }}Latest{{ end }}</th>
+      </tr>
+    </thead>
+    {{ range $rows }}
+      {{ $row := . }}
+      {{ $inBook := eq .status "registered" }}
+      {{ $operating := and .sample (ne .sample.method "payroll") }}
+      <tbody data-fn-row data-topic="{{ .topic.id }}" data-keywords="{{ .topic.zh }} {{ .topic.en }} {{ .aliases }}"{{ if .shortlist }} data-shortlist{{ end }}{{ with .price }} data-cash="{{ .cash }}"{{ end }} id="{{ .code }}" data-code="{{ .code }}" data-status="{{ .status }}"{{ if .visits }} data-revisited{{ end }}{{ with .sample }} data-alias="{{ .name }}"{{ if $operating }}{{ if eq .method "endpoints" }} data-endpoints{{ end }} data-total="{{ .total }}" data-low="{{ .low }}" data-latest="{{ .latest }}"{{ end }}{{ end }}>
+        <tr class="fn-main">
+          <th scope="row">
+            <a class="fn-id" href="#{{ .code }}" aria-controls="record-{{ .code }}">
+              <strong>{{ .code }}</strong><span>{{ .name }}</span>
+            </a>
+          </th>
+          <td class="fn-state">
+            <span>{{ if $inBook }}{{ if $zh }}已登记{{ else }}Registered{{ end }}{{ else }}{{ if $zh }}仅比较过{{ else }}Compared only{{ end }}{{ end }}</span>
+            {{ with .visits }}<small>{{ if $zh }}回访 {{ len . }} 次{{ else }}Revisited × {{ len . }}{{ end }}</small>{{ end }}
+          </td>
+          <td class="fn-clue" lang="zh">{{ if .price }}<span class="fn-original">{{ .clue }}</span><span class="fn-consider">{{ .price.question }}{{ if eq .code "MTD" }}。{{ else }}？{{ end }}</span>{{ else }}{{ .clue }}{{ end }}</td>
+          {{ if $operating }}
+          {{ with .sample }}
+          <td class="fn-trend">
+            {{/* All rows share a dollar scale. Align shorter series on the right. */}}
+            <svg aria-hidden="true" viewBox="0 0 84 60" focusable="false">
+              <path class="fn-zero" d="M0 37H84"/>
+              {{ $offset := sub 7 .years }}
+              {{ range $i, $year := .annual }}
+              <path class="{{ if lt .value 0.0 }}is-loss{{ end }}" d="M{{ add 6 (mul 12 (add $i $offset)) }} 37v{{ printf "%.2f" (mul -0.5 .value) }}"/>
+              {{ end }}
+            </svg>
+            <span class="sr-only">{{ range .annual }}{{ substr .end 0 7 }} · {{ printf "%.1f" .value }} {{ end }}</span>
+          </td>
+          <td class="fn-value" data-label="{{ .years }}{{ if $zh }} 年合看{{ else }}y{{ end }}"><strong>{{ printf "%.1f" .total }}</strong><small>{{ .years }}{{ if $zh }} 年{{ else }}y{{ end }}</small></td>
+          <td class="fn-value fn-low" data-label="{{ if $zh }}最低{{ else }}Low{{ end }}">{{ printf "%.1f" .low }}<small data-month="low">{{ substr .lowEnd 0 7 }}</small>
+            {{ if $row.price }}{{ partial "fieldnotes/meter.html" .low }}{{ end }}
+          </td>
+          {{ with $row.price }}
+          <td class="fn-value fn-cash" data-label="{{ if $zh }}剩余现金{{ else }}Cash left{{ end }}">{{ printf "%.1f" .cash }}<small>{{ substr .end 0 7 }}</small>
+            {{ partial "fieldnotes/meter.html" .cash }}
+            <svg class="fn-expand" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+          </td>
+          {{ end }}
+          <td class="fn-value" data-label="{{ if $zh }}最近{{ else }}Latest{{ end }}">{{ printf "%.1f" .latest }}<small data-month="latest">{{ substr .end 0 7 }}</small>
+          {{ end }}
+          {{ else }}
+          <td class="fn-separate" colspan="4">{{ if .sample }}{{ if $zh }}发薪业务另算{{ else }}Payroll figures shown separately{{ end }}{{ else }}{{ if $zh }}未纳入统一财年对照{{ else }}Outside the fiscal-year sample{{ end }}{{ end }}
+          {{ end }}
+            <svg class="fn-expand" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+          </td>
+        </tr>
+        <tr class="fn-panel" id="record-{{ .code }}">
+          <td colspan="7">{{ partial "fieldnotes/detail.html" $row }}</td>
+        </tr>
+      </tbody>
+    {{ end }}
+  </table>
+  <p class="fn-empty" data-fn-empty hidden>{{ if $zh }}没有符合条件的公司。{{ else }}No matching companies.{{ end }}
+  </p>
+  <span class="sr-only" role="status" data-fn-status></span>
+</div>
+{{ end }}

@@ -1,6 +1,6 @@
 {{ $zh := eq .Lang "zh" }}
 {{ $isAbout := eq .RelPermalink (printf "/%s/about/" .Lang) }}
-{{ $isNotesGroup := in (slice "notebook" "notes" "accounting") .Section }}
+{{ $isInvesting := in (slice "notebook" "accounting" "fieldnotes") .Section }}
 {{ $map := site.Data.notebook_map }}
 {{ $route := $map.reading_route }}
 {{ $acPlan := site.Data.accounting_plan }}
@@ -10,10 +10,10 @@
   <div class="masthead-inner">
     <a class="masthead-brand" href="/{{ .Lang }}/" aria-label="{{ if $zh }}刘欧 Ou Liu — 首页{{ else }}Ou Liu 刘欧 — Home{{ end }}"><img src="{{ partial "notebook/asset.html" "/notebook/brand/mark.svg" }}" width="28" height="28" alt=""><span>{{ if $zh }}<strong>刘欧</strong><small>Ou Liu</small>{{ else }}<strong>Ou Liu</strong><small>刘欧</small>{{ end }}</span></a>
     <nav class="masthead-nav" aria-label="{{ if $zh }}主导航{{ else }}Main navigation{{ end }}">
-      <a href="/{{ .Lang }}/forest/" {{ if eq .Section "forest" }}aria-current="true"{{ end }}>{{ if $zh }}研究森林{{ else }}Forest{{ end }}<sup class="nav-beta">Beta</sup></a>
+      <a href="/{{ .Lang }}/notes/"{{ if eq .Section "notes" }} aria-current="page"{{ end }}>{{ if $zh }}数学{{ else }}Mathematics{{ end }}</a>
       <details class="masthead-dropdown" data-masthead-dropdown>
-        <summary class="masthead-dropdown-trigger"{{ if $isNotesGroup }} aria-current="true"{{ end }}>
-          <span>{{ if $zh }}笔记{{ else }}Notes{{ end }}</span>
+        <summary class="masthead-dropdown-trigger"{{ if $isInvesting }} aria-current="true"{{ end }}>
+          <span>{{ if $zh }}投资{{ else }}Investing{{ end }}</span>
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="masthead-dropdown-menu" role="menu">
@@ -21,13 +21,13 @@
             <span class="md-item-title">{{ if $zh }}投资学笔记{{ else }}Investment Notebook{{ end }}</span>
             <span class="md-item-meta">{{ with $route }}{{ .available_count }}/{{ len $map.entries }}{{ end }}</span>
           </a>
-          <a href="/{{ .Lang }}/notes/" role="menuitem"{{ if eq .Section "notes" }} aria-current="page"{{ end }}>
-            <span class="md-item-title">{{ if $zh }}数学讲义{{ else }}Mathematics Notes{{ end }}</span>
-            <span class="md-item-meta">PDF · HTML</span>
-          </a>
           <a href="/zh/accounting/" role="menuitem"{{ if eq .Section "accounting" }} aria-current="page"{{ end }}>
             <span class="md-item-title">{{ if $zh }}会计学原理{{ else }}Accounting{{ end }}</span>
-            <span class="md-item-meta">{{ if gt $acTotal 0 }}{{ $acAvail }}/{{ $acTotal }}{{ else if $zh }}基础课{{ else }}中文{{ end }}</span>
+            <span class="md-item-meta">{{ if not $zh }}中文{{ else if gt $acTotal 0 }}{{ $acAvail }}/{{ $acTotal }}{{ else }}基础课{{ end }}</span>
+          </a>
+          <a href="/{{ .Lang }}/fieldnotes/" role="menuitem"{{ if eq .Section "fieldnotes" }} aria-current="page"{{ end }}>
+            <span class="md-item-title">{{ if $zh }}田野笔记{{ else }}Fieldnotes{{ end }}</span>
+            <span class="md-item-meta">{{ len (partialCached "fieldnotes/records.html" site.Home .Lang) }} {{ if $zh }}家{{ else }}companies{{ end }}</span>
           </a>
         </div>
       </details>
@@ -41,7 +41,7 @@
         <svg class="theme-ico-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
       {{ $other := cond $zh "en" "zh" }}{{ $link := printf "/%s/" $other }}
-      {{ if eq .Section "forest" }}{{ $link = printf "/%s/forest/" $other }}{{ end }}
+      {{ if eq .Section "fieldnotes" }}{{ $link = printf "/%s/fieldnotes/" $other }}{{ range where .Translations "Lang" $other }}{{ $link = .RelPermalink }}{{ end }}{{ end }}
       {{ if eq .Section "notes" }}
         {{ $link = printf "/%s/notes/" $other }}
         {{ range where .Translations "Lang" $other }}{{ $link = .RelPermalink }}{{ end }}

@@ -1,0 +1,7 @@
+{{- with . -}}
+<ul class="fn-sources">
+  {{ range . }}
+  <li><a href="{{ .url }}" rel="noreferrer" lang="zh">{{ .label }}<svg aria-hidden="true"><use href="/notebook/brand/icons.svg#arrow-up-right"></use></svg></a></li>
+  {{ end }}
+</ul>
+{{- end -}}

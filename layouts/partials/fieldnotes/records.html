@@ -1,0 +1,55 @@
+{{- /* The register owns status, first impressions and dates. A comparison
+      adds evidence to a row, never a second row or a registration. */ -}}
+{{- $data := site.Data.fieldnotes -}}
+{{- $book := $data.register -}}
+{{- $sample := dict -}}
+{{- range $data.comparison.companies }}{{ $sample = merge $sample (dict .code .) }}{{ end -}}
+{{- $entries := dict -}}
+{{- $codes := slice -}}
+{{- range $book.companies -}}
+  {{- $entries = merge $entries (dict .code .) -}}
+  {{- $codes = $codes | append .code -}}
+{{- end -}}
+{{- $subjects := dict -}}
+{{- range $topic := $data.topics -}}
+  {{- range .codes }}{{ $subjects = merge $subjects (dict . $topic) }}{{ end -}}
+{{- end -}}
+{{- $desks := $book.desks -}}
+{{- $recent := $data.roundtable -}}
+{{- $prices := dict -}}
+{{- range $book.prices.companies }}{{ $prices = merge $prices (dict .code .) }}{{ end -}}
+{{- range $recent.picks -}}
+  {{- if not (in $codes .) }}{{ $codes = $codes | append . }}{{ end -}}
+{{- end -}}
+{{- range $desks.shortlist -}}
+  {{- if not (in $codes .) }}{{ $codes = $codes | append . }}{{ end -}}
+{{- end -}}
+{{- range $data.comparison.companies -}}
+  {{- if not (in $codes .code) }}{{ $codes = $codes | append .code }}{{ end -}}
+{{- end -}}
+{{- range $code, $_ := $recent.companies -}}
+  {{- if not (in $codes $code) }}{{ $codes = $codes | append $code }}{{ end -}}
+{{- end -}}
+{{- $rows := slice -}}
+{{- range $code := $codes -}}
+  {{- $entry := index $entries $code -}}
+  {{- $series := index $sample $code -}}
+  {{- $discussion := index $recent.companies $code -}}
+  {{- $topic := index $subjects $code -}}
+  {{- $clue := index $data.clues $code -}}
+  {{- $name := "" -}}
+  {{- with $discussion }}{{ $name = .name }}{{ end -}}
+  {{- with $series }}{{ $name = .name }}{{ end -}}
+  {{- with $entry }}{{ $name = .name }}{{ $clue = .trade }}{{ end -}}
+  {{- if or (not $name) (not $clue) (not $topic) }}{{ errorf "Incomplete Fieldnotes record for %s" $code }}{{ end -}}
+  {{- $visits := where $book.revisits "code" $code -}}
+  {{- $reading := or (index $desks.first $code) (index $desks.second $code) (index $desks.benchmarks $code) "" -}}
+  {{- $rows = $rows | append (dict
+    "code" $code "name" $name "clue" $clue "entry" $entry "sample" $series
+    "discussion" $discussion "price" (index $prices $code)
+    "aliases" (or (index $data.aliases $code) "")
+    "status" (cond (isset $entries $code) "registered" "compared")
+    "visits" $visits "revisited" (gt (len $visits) 0)
+    "topic" $topic "reading" $reading "shortlist" (in $desks.shortlist $code)) -}}
+{{- end -}}
+{{- return $rows -}}

@@ -1,0 +1,93 @@
+{{ $zh := eq site.Language.Lang "zh" }}
+<div class="fn-detail">
+  <h2 class="sr-only">{{ .code }} · {{ .name }}</h2>
+  {{ if .price }}<p class="fn-compact-name">{{ .name }} · {{ if .entry }}{{ if $zh }}已登记{{ else }}Registered{{ end }}{{ else }}{{ if $zh }}仅比较过{{ else }}Compared only{{ end }}{{ end }}</p>{{ end }}
+  {{ with .entry }}
+  <div class="fn-line">
+    <div class="fn-side">
+      <span>{{ if $zh }}第一眼{{ else }}First look{{ end }}</span>
+      <time datetime="{{ .date }}">{{ .date }}</time>
+    </div>
+    <div class="fn-observation">
+      <div>
+        <h3>{{ if $zh }}当时喜欢哪一点{{ else }}What caught my eye{{ end }}</h3>
+        <p lang="zh">{{ .first }}</p>
+      </div>
+      <div>
+        <h3>{{ if $zh }}下回还想问{{ else }}An open question{{ end }}</h3>
+        <p lang="zh">{{ .question }}</p>
+      </div>
+    </div>
+  </div>
+  {{ end }}
+  {{ with .discussion }}
+  <div class="fn-line">
+    <div class="fn-side">
+      <span>{{ if $zh }}四人同桌{{ else }}Roundtable{{ end }}</span>
+      {{ with site.Data.fieldnotes.roundtable.date }}<time datetime="{{ . }}">{{ . }}</time>{{ end }}
+    </div>
+    <div>
+      <p class="fn-reading" lang="zh">{{ .note }}</p>
+      {{ partial "fieldnotes/sources.html" .sources }}
+    </div>
+  </div>
+  {{ end }}
+  {{ range .visits }}
+  <div class="fn-line">
+    <div class="fn-side">
+      <span>{{ if $zh }}回头看{{ else }}Revisited{{ end }}</span>
+      <time datetime="{{ .date }}">{{ .date }}</time>
+    </div>
+    {{ partial "fieldnotes/revisit.html" . }}
+  </div>
+  {{ end }}
+  {{ $desks := site.Data.fieldnotes.register.desks }}
+  {{ $ticker := .code }}
+  {{ with .reading }}
+  <div class="fn-line">
+    <span class="fn-side">{{ if index $desks.benchmarks $ticker }}{{ if $zh }}留作参照{{ else }}For comparison{{ end }}{{ else }}{{ if $zh }}接着查什么{{ else }}What to check next{{ end }}{{ end }}</span>
+    <p class="fn-reading" lang="zh">{{ . }}</p>
+  </div>
+  {{ end }}
+  {{ with .price }}
+  <div class="fn-line">
+    <div class="fn-side">
+      <span>{{ if $zh }}翻开股价前后{{ else }}Price comparison{{ end }}</span>
+      {{ with site.Data.fieldnotes.register.prices.date }}<time datetime="{{ . }}">{{ . }}</time>{{ end }}
+    </div>
+    <div>
+      <p class="fn-reading">{{ if $zh }}按当日收盘价估算，每 100 美元市值对应 {{ printf "%.1f" .cash }} 美元剩余现金。{{ else }}At the closing price, $100 of market value corresponded to ${{ printf "%.1f" .cash }} in operating cash after capital spending and stock-based compensation. {{ end }}<span lang="zh">{{ .question }}{{ if eq $ticker "MTD" }}。{{ else }}？{{ end }}</span></p>
+      <div class="fn-sources">
+        <a href="{{ .filing }}" rel="noreferrer">{{ if $zh }}截至 {{ .end }} 的近四季 · 最新披露{{ else }}Latest disclosure · Four quarters to {{ .end }}{{ end }}</a>
+        <a href="?status=price">{{ if $zh }}九家公司对照{{ else }}Compare the nine companies{{ end }}</a>
+      </div>
+    </div>
+  </div>
+  {{ end }}
+  {{ with and .entry .entry.paths }}
+  <div class="fn-line">
+    <span class="fn-side">{{ if $zh }}来路与出处{{ else }}Paths and sources{{ end }}</span>
+    <div class="fn-trails">
+      {{ range . }}
+      <a class="fn-trail" href="/{{ site.Language.Lang }}/fieldnotes/#{{ .id }}">
+        <span>{{ if eq .direction "f" }}{{ if $zh }}从生活里找公司{{ else }}Everyday clues{{ end }}{{ else }}{{ if $zh }}从公司里找世界{{ else }}Company research{{ end }}{{ end }}</span>
+        <span lang="zh">{{ delimit .steps " · " }}</span>
+        <svg aria-hidden="true"><use href="/notebook/brand/icons.svg#arrow-up-right"></use></svg>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+  {{ else }}
+  <div class="fn-line">
+    <span class="fn-side">{{ if $zh }}探索树{{ else }}Exploration tree{{ end }}</span>
+    <div class="fn-trails">
+      <a class="fn-trail" href="/{{ site.Language.Lang }}/fieldnotes/#stock-{{ .code }}">
+        <span>{{ if $zh }}仅比较过{{ else }}Compared only{{ end }}</span>
+        <span>{{ if $zh }}{{ .topic.zh }}{{ else }}{{ .topic.en }}{{ end }} · {{ .name }}</span>
+        <svg aria-hidden="true"><use href="/notebook/brand/icons.svg#arrow-up-right"></use></svg>
+      </a>
+    </div>
+  </div>
+  {{ end }}
+  {{ with .sample }}{{ partial "fieldnotes/series.html" . }}{{ end }}
+</div>

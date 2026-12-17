@@ -1,0 +1,22 @@
+{{- $zh := eq .Lang "zh" -}}
+{{- $base := printf "/%s/fieldnotes/" .Lang -}}
+{{- $docs := slice -}}
+{{- range partialCached "fieldnotes/records.html" . -}}
+  {{- $aliases := slice .code .name .topic.zh .topic.en "田野笔记" "Fieldnotes" "公司登记表" -}}
+  {{- with .aliases }}{{ $aliases = $aliases | append (split . " ") }}{{ end -}}
+  {{- with .sample }}{{ $aliases = $aliases | append .name }}{{ end -}}
+  {{- $text := slice .clue .reading -}}
+  {{- $summary := .clue -}}
+  {{- $label := cond $zh "仅比较过" "Compared only" -}}
+  {{- with .entry -}}
+    {{- $label = cond $zh "已登记" "Registered" -}}
+    {{- $text = $text | append .question -}}
+    {{- $summary = .first -}}
+    {{- range .paths }}{{ $aliases = $aliases | append .steps }}{{ end -}}
+  {{- end -}}
+  {{- range .visits }}{{ $text = $text | append .observation .change }}{{ end -}}
+  {{- with .price }}{{ $text = $text | append .question "翻开股价前后" }}{{ end -}}
+  {{- with .discussion }}{{ $text = $text | append .note "四人同桌" }}{{ end -}}
+  {{- $docs = $docs | append (dict "node_id" .code "title" (printf "%s · %s" .code .name) "summary" $summary "phaseTitle" $label "aliases" $aliases "text" (delimit $text " ") "url" (print $base "#" .code)) -}}
+{{- end -}}
+{{- $docs | jsonify | safeJS -}}

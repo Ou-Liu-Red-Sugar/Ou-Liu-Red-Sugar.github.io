@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-17",
+  "picks": ["NVDA", "NVR", "UI", "CPRT"],
+  "companies": {
+    "NVDA": {
+      "note": "房东还在等第一笔租金，租客可能已经进场调试机器了。十号楼的租约允许提前进场，机器什么时候验收、什么时候收钱，还要看采购合同。要是下一栋楼换了担保人，NVIDIA 还能拿到多少订单？",
+      "sources": [
+        {"label": "十号楼租约第 3(c) 条", "url": "https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/exhibit1048-sx1a3.htm"},
+        {"label": "NVIDIA 季报附注 10", "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"}
+      ]
+    },
+    "NVR": {
+      "name": "NVR",
+      "note": "在马里兰的一个小区，NVR 把买生地的合同转给别人，后来分批买回了全部 479 块熟地。卖方先垫了钱，也会把等这几年的成本算进地价。和附近自己开发的楼盘比，省下的利息和开发费用够抵这笔加价吗？",
+      "sources": [
+        {"label": "土地开发商年报", "url": "https://www.sec.gov/Archives/edgar/data/1750106/000149315224012509/form10-k.htm"},
+        {"label": "NVR 三季报", "url": "https://www.sec.gov/Archives/edgar/data/906163/000090616326000104/nvr-20260930.htm"}
+      ]
+    },
+    "UI": {
+      "name": "Ubiquiti",
+      "note": "Ubiquiti 得提前向代工厂订货，经销商却不必给它同样长的承诺。想追一批设备，从出厂那天数到客户启用那天。卖给经销商的货如果迟迟没装上墙，下一笔订单也得等。",
+      "sources": [
+        {"label": "Ubiquiti 年报", "url": "https://www.sec.gov/Archives/edgar/data/1511737/000151173726000056/ubnt-20260630.htm"},
+        {"label": "九月底的采购承诺", "url": "https://www.sec.gov/Archives/edgar/data/1511737/000151173726000074/ubnt-20260930.htm"}
+      ]
+    },
+    "CPRT": {
+      "note": "NVR 交房，地也跟着交出去。Copart 拍完一辆事故车，腾出来的位子还能再用。小剐蹭少报几次，全损率也会升高。每万辆投保的车里，究竟有多少辆送到了它的场子？",
+      "sources": [
+        {"label": "Copart 给股东的信", "url": "https://www.copart.com/content/copart-ceo-lettertostockholders-2025.pdf"},
+        {"label": "CCC 事故理赔报告", "url": "https://ir.cccis.com/news-releases/news-release-details/ccc-crash-course-2026-report-finds-higher-severity-and-record"}
+      ]
+    },
+    "ADP": {
+      "note": "发工资之前，ADP 替雇主暂管工资和税款。把客户资金利息、配套投资收益和相关短期融资成本一起扣掉，2026 财年其余税前利润仍增长约 4.2%。工资到账后，同一笔钱又能在银行留几天？",
+      "sources": [
+        {"label": "ADP 2026 财年补充表", "url": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000025/q4fy26exhibit99.htm"}
+      ]
+    },
+    "JPM": {
+      "name": "JPMorgan Chase",
+      "note": "假设每月 1 日发薪，原来 30 日才转走的 1,000 美元改在发薪时直接分到另一家银行。月底余额没变，大通却少用了这笔钱 29 天。2026 年第三季，JPM 美国地区的日均无息存款约 6,152 亿美元，占当地存款的 28.86%。计息存款平均年利率为 1.98%，连无息存款一起算是 1.43%。",
+      "sources": [
+        {"label": "JPM 三季报存款表", "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm"},
+        {"label": "工资分账示例", "url": "https://docs.atomicfi.com/guides/ai-agent-deposit"}
+      ]
+    },
+    "PHM": {
+      "name": "PulteGroup",
+      "note": "截至 2026 年 9 月的四个季度，每 100 美元收入，PHM 和 NVR 都赚了约 14.7 美元税前利润。单看房屋和土地等存货，PHM 平均占了 83.97 美元，NVR 只占 21.85 美元。换成买地先交的押金，NVR 反倒多一些。",
+      "sources": [
+        {"label": "PulteGroup 三季报", "url": "https://www.sec.gov/Archives/edgar/data/822416/000082241626000043/phm-20260930.htm"},
+        {"label": "NVR 三季报", "url": "https://www.sec.gov/Archives/edgar/data/906163/000090616326000104/nvr-20260930.htm"}
+      ]
+    },
+    "FAST": {
+      "note": "跟 Ubiquiti 比库存时，先得找清楚货架上的东西归谁。Fastenal 把货寄售在承包商 UMC 的院子里，东西离工人近了，钱还压在 Fastenal 这头。",
+      "sources": [
+        {"label": "Fastenal 访谈中的 UMC 仓库", "url": "https://blueprint.fastenal.com/umc.html"}
+      ]
+    },
+    "ITW": {
+      "note": "一份学校厨房的维修报价，第三页把 139 美元路费列在 Whaley 名下，第四页算总价时又列给了 Hobart。两边的工时单价也像是调了个个儿。要判断谁修得便宜，还得查实际结算单。",
+      "sources": [
+        {"label": "福赛斯县学校报价表第 3 至 4 页", "url": "https://resources.finalsite.net/images/v1717044394/forsythk12gaus/scichhochyaytqf7ebh9/p21-06tabsheet.pdf#page=3"}
+      ]
+    },
+    "KLAC": {
+      "name": "KLA",
+      "note": "KLA 按产品系列推出的年份分组，后来新造的机器也跟着老型号算。要知道维修生意能跟一台机器做多少年，得从那台机器投入使用时算起。",
+      "sources": [
+        {"label": "KLA 投资者日材料", "url": "https://ir.kla.com/news-events/investor-day-2026"}
+      ]
+    },
+    "LII": {
+      "name": "Lennox International",
+      "note": "Lennox 造空调，也直接把设备卖给安装商。按 12 月 16 日收盘价估算，Lennox 和分销商 Watsco 的股权市值相近。算上还得接手的债，差距就出来了。家用空调少赚一季，商用设备能补上多少？",
+      "sources": [
+        {"label": "Lennox 三季报", "url": "https://www.sec.gov/Archives/edgar/data/1069202/000106920226000096/lii-20260930.htm"},
+        {"label": "Watsco 三季报", "url": "https://www.sec.gov/Archives/edgar/data/105016/000119312526451798/wso-20260930.htm"}
+      ]
+    },
+    "WSO": {
+      "name": "Watsco",
+      "note": "Watsco 把和 Carrier 合伙做的生意并进报表。柜台卖出的空调整笔计入销售额，算到母公司股东能分到的钱，还要扣掉合资伙伴的份额。拿它和 Lennox 比，得先把这笔钱分清。",
+      "sources": [
+        {"label": "Watsco 年报中的合资公司", "url": "https://www.sec.gov/Archives/edgar/data/105016/000119312526082486/wso-20251231.htm"},
+        {"label": "Watsco 三季报", "url": "https://www.sec.gov/Archives/edgar/data/105016/000119312526451798/wso-20260930.htm"}
+      ]
+    },
+    "BKNG": {
+      "note": "假如我每年都去同一个地方，还年年请 AI 重新找房，Booking 可能一晚也没丢，却得年年再花一笔钱把我请回来。要看新渠道值多少钱，先得认出哪些老客本来就会自己来。",
+      "sources": [
+        {"label": "Booking Holdings 年报", "url": "https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/bkng-20251231.htm"}
+      ]
+    },
+    "ADBE": {
+      "note": "同一所学校可以继续给大家用 Acrobat，另给一部分人买全套创意软件。印刷厂只收 PDF 和老师每周都要收 InDesign 工程文件，班里多十个学生，各要添几套许可？",
+      "sources": [
+        {"label": "华盛顿州立大学的新合同", "url": "https://its.wsu.edu/2024/08/12/new-adobe-agreement-for-wsu/"},
+        {"label": "Georgia Tech 课程要求", "url": "https://syllabus.gatech.edu/sites/default/files/2026-08/GT_SoA_ARCH%204016_Syllabus_Fall2026.pdf#page=3"}
+      ]
+    },
+    "FIVE": {
+      "note": "孩子第一次用自己的卡结账，也许早跟妈妈来了好几年。等附近的第二家店开张，两家店合起来能多收几张小票？",
+      "sources": [
+        {"label": "Greenlight 用卡记录", "url": "https://greenlight.com/2026-year-in-review"},
+        {"label": "Five Below 季报", "url": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000086/five-20261031.htm"}
+      ]
+    },
+    "WINA": {
+      "name": "Winmark",
+      "note": "Fastenal 替工厂备货，Winmark 旗下的二手店由加盟商自己掏钱收货。手机拍张照就能帮卖家认牌子、查价。要是她先把最好卖的那件留给自己，店主得多翻几袋才能把衣架补满？",
+      "sources": [
+        {"label": "Winmark 加盟问答", "url": "https://www.winmarkfranchises.com/faqs/"},
+        {"label": "Depop 拍照上架", "url": "https://news.depop.com/depop-launches-ai-powered-listing-from-one-photo/"}
+      ]
+    }
+  }
+}

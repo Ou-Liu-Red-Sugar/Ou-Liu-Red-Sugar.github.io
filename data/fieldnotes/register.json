@@ -1,0 +1,337 @@
+{
+  "updated": "2026-12-17",
+  "companies": [
+    {
+      "code": "MTD",
+      "name": "梅特勒托利多",
+      "date": "2026-12-16",
+      "trade": "实验室买仪器，也请人来校准",
+      "first": "从超市里称牛油果的秤一路找到实验室。梅特勒的工程师连别人家的仪器也接手校准。",
+      "question": "同样签下五台仪器的服务合同，放在一间实验室和分散在五座城，赚头差多远？",
+      "paths": [
+        {
+          "id": "mtd",
+          "direction": "f",
+          "steps": [
+            "超市的牛油果",
+            "谁管店里的秤",
+            "梅特勒托利多"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "FAST",
+      "name": "Fastenal",
+      "date": "2026-12-16",
+      "trade": "工厂买手套、螺丝等耗材",
+      "first": "卖手套的人替客户管工具间，装了领料柜，头一个月厂里买手套就少花了几千美元。",
+      "question": "手套少买了，厂里后来又把哪些东西交给它买？算上补货的工夫，还多赚多少？",
+      "paths": [
+        {
+          "id": "fast",
+          "direction": "r",
+          "steps": [
+            "Fastenal",
+            "帮客户少买手套"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SNA",
+      "name": "Snap-on",
+      "date": "2026-12-16",
+      "trade": "修车技师向开工具车的加盟商买工具",
+      "first": "车主每周来收账，知道哪位师傅已经背着多少分期。有时他会劝人先别买。",
+      "question": "技师还在买，车主却少进货。是想少囤点货，还是账上的钱收得慢了？",
+      "paths": [
+        {
+          "id": "sna",
+          "direction": "f",
+          "steps": [
+            "公司采购谁掏钱",
+            "技师自带工具",
+            "Snap-on",
+            "接车还得接账本"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ADP",
+      "name": "Automatic Data Processing",
+      "date": "2026-12-16",
+      "trade": "雇主付钱请它发工资、代缴税款",
+      "first": "员工到手的钱一样多。等到缴税日的这几天，ADP 除了收服务费，还能拿暂存的资金赚利息。",
+      "question": "拿掉利息，光靠服务费扣完服务成本，几年能挣回签下客户、帮他上线的钱？",
+      "paths": [
+        {
+          "id": "adp",
+          "direction": "f",
+          "steps": [
+            "公司采购谁掏钱",
+            "发工资的几天",
+            "ADP",
+            "接下新雇主的成本"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GWW",
+      "name": "W.W. Grainger",
+      "date": "2026-12-16",
+      "trade": "工厂在 Grainger 旗下的日本网店买零星用品",
+      "first": "喜欢的是 MonotaRO。师傅自己就能找到规定型号的扭矩起子，顺手选好会计科目，财务也肯让他下单了。",
+      "question": "哪些东西厂里后来都在这里买，哪些还坚持找原来的专门供应商？",
+      "paths": [
+        {
+          "id": "gww",
+          "direction": "r",
+          "steps": [
+            "Fastenal",
+            "谁还给车间补货",
+            "Grainger",
+            "先学美国，再教美国"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GGG",
+      "name": "Graco（固瑞克）",
+      "date": "2026-12-16",
+      "trade": "饮料厂买涂胶机，养路队买划线机",
+      "first": "纸箱盖上几道胶，马路上两道黄线，竟然能追到同一家。养路队找三家商号询价，三家报的都是同一款 Graco。",
+      "question": "买下 Valco 以后，原来的涂胶客户里有几家又向它买了验胶设备？",
+      "paths": [
+        {
+          "id": "graco",
+          "direction": "f",
+          "steps": [
+            "倒着放的洗洁精",
+            "纸箱上的胶",
+            "Graco",
+            "买下另一家胶机厂",
+            "一箱一张验胶照"
+          ]
+        },
+        {
+          "id": "gggback",
+          "direction": "r",
+          "steps": [
+            "Graco",
+            "三家都报同一款"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ITW",
+      "name": "Illinois Tool Works",
+      "date": "2026-12-16",
+      "trade": "餐厅买洗碗机，机场买地面电源",
+      "first": "在厨房和登机口都碰见了 Hobart。更妙的是，没卖成自家的洗碗机，维修班还有机会接下别人家机器的活。",
+      "question": "厨房里各个牌子的机器都归它修以后，下次换机器，谁更容易拿到订单？",
+      "paths": [
+        {
+          "id": "itw",
+          "direction": "r",
+          "steps": [
+            "伊利诺伊工具",
+            "洗碗机输了一单",
+            "还能回来做维修吗"
+          ]
+        }
+      ]
+    }
+  ],
+  "revisits": [
+    {
+      "date": "2026-12-16",
+      "code": "FICO",
+      "observation": "假设有 100 人问房贷，80 人没在这家银行借钱。银行为这 80 人查了几次信用分？后来翻到了 Xactus 公布的 2027 年条款。",
+      "change": "参加这项安排的放贷机构，即使用别家的分数，带分查询也得订 FICO。再看哪些步骤能先不查分，少查能否少付。",
+      "sources": [
+        {
+          "label": "Xactus 的 2027 年条款",
+          "url": "https://xactus.com/the-credit-score-choice-you-asked-for-is-here-now-comes-the-fine-print/"
+        },
+        {
+          "label": "Certified Credit 的说明",
+          "url": "https://www.certifiedcredit.com/fico-preferred-program-faq/"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "code": "ADP",
+      "observation": "ADP 在 2026 财年多赚了 4.20 亿美元税前利润，其中约 57% 来自代管资金净收益的增长。",
+      "change": "拿掉客户的钱，也得拿掉这笔钱的净收益。员工提前两天花到工资，可能只是银行垫了钱。",
+      "sources": [
+        {
+          "label": "ADP 2026 财年业绩",
+          "url": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000025/q4fy26exhibit99.htm"
+        },
+        {
+          "label": "Nacha 对提前到账的说明",
+          "url": "https://www.nacha.org/content/how-ach-payments-work"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "code": "SNA",
+      "observation": "一位修车技师说，他的工具箱和推车都买了 Snap-on，拉开抽屉，许多套筒却是 Tekton 的。",
+      "change": "除了车主进了多少货，还想把老账收回、旧工具送修和新工具成交分开。工具车换人，哪一笔还能留下来？",
+      "sources": [
+        {
+          "label": "技师在 ASE Connects 的自述",
+          "url": "https://aseconnects.com/shoptalk/6ao54n"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "code": "MTD",
+      "observation": "加州大学戴维斯分校请梅特勒旗下的 Rainin 校准各品牌移液器。布法罗大学的维修室自己就能校准 Rainin 的移液器。",
+      "change": "最初只注意到它能接别家的活。原来客户也能把活收回去。下次要看哪类实验室年年愿意花钱请它来。",
+      "sources": [
+        {
+          "label": "加州大学戴维斯分校",
+          "url": "https://supplychain.ucdavis.edu/procure-contract/buying-srvcs/pipette-calibration-maintenance"
+        },
+        {
+          "label": "布法罗大学",
+          "url": "https://medicine.buffalo.edu/research/service.host.html/content/shared/smbs/core_resources/hsis.detail.html"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "code": "FAST",
+      "observation": "2016 年报，工业领料柜统计及附注 13 里，按两年各自的用柜客户名单算，第四季销售额同比约增 7.9%。拿当季名单回看上年同期，增幅为 3.7%。",
+      "change": "原先猜装柜能带来更多订单。用柜客户这笔生意看着长得快，约一半增量来自名单变化。还得看同一批厂在装柜前后把多少采购交给了它。",
+      "sources": [
+        {
+          "label": "2016 年报，工业领料柜统计及附注 13",
+          "url": "https://www.sec.gov/Archives/edgar/data/815556/000081555617000009/fast1231201610-k.htm"
+        }
+      ]
+    }
+  ],
+  "desks": {
+    "picks": [
+      [
+        "DECK",
+        "BKNG",
+        "DECK"
+      ],
+      [
+        "SNA",
+        "FICO",
+        "DPZ"
+      ]
+    ],
+    "first": {
+      "DECK": "和 lululemon 七年每百元销售留下的经营现金只差两美分。扣掉购置支出和股权激励，差距拉开了。还得看 HOKA 的老鞋店肯不肯按好价钱补常用码，打折的损失最后谁担。",
+      "ADBE": "如果不普遍提价，老客户还肯为专业工具付多少钱？收购花的钱，多少带来新业务，多少只够补走掉的老客户？",
+      "BKNG": "旅客在银行和航空公司的网站订房，后台接单的人可以换。算过给合作方的钱和退款赔付，每个间夜还能多留下多少？"
+    },
+    "second": {
+      "DPZ": "总部从新店多收的钱，未必够说服老板再买一套炉子。我要看同一个老板把一个商圈分给两家店，算足工资和设备更新以后，比只开老店多留多少钱。",
+      "FICO": "若放贷人改了初审流程，每百份房贷申请还会付给 FICO 多少钱？再看公司能不能靠生意挣来的钱把借款降下来。",
+      "WSM": "新生拿到宿舍的床铺尺寸，沿着学校的链接点下去，最后可能向别人买了被子。把退税的好处单列，再看整家公司的老店、库存和毛利。",
+      "ULTA": "孩子肯来试下一瓶香水，店家得先养着柜台。试完在哪里付钱，才决定这笔开销值不值。"
+    },
+    "benchmarks": {
+      "IDXX": "一台仪器除了留住原有的检测，还能多做几项原来做不了的检查？",
+      "FAST": "同一趟补货，能不能再替几家厂多管一点东西？",
+      "MA": "老客户还肯多买什么服务？续下发卡银行的生意，要先让出去多少钱？",
+      "VRSN": "老域名有人续，剩下的钱还能投到哪里？"
+    },
+    "shortlist": [
+      "DPZ",
+      "FICO",
+      "WSM",
+      "ULTA",
+      "SNA",
+      "DECK",
+      "ADBE",
+      "BKNG",
+      "IDXX",
+      "FAST",
+      "MA",
+      "VRSN"
+    ]
+  },
+  "prices": {
+    "date": "2026-12-15",
+    "companies": [
+      {
+        "code": "VRSN",
+        "end": "2026-09-30",
+        "cash": 3.2,
+        "question": "老域名续了，挣来的钱还能投到哪儿",
+        "filing": "https://www.sec.gov/Archives/edgar/data/1014473/000101447326000039/0001014473-26-000039-index.htm"
+      },
+      {
+        "code": "IDXX",
+        "end": "2026-09-30",
+        "cash": 2.3,
+        "question": "老机器上的新检测，会不会替掉自家的旧检测",
+        "filing": "https://www.sec.gov/Archives/edgar/data/874716/000087471626000135/idxx-20260930.htm"
+      },
+      {
+        "code": "FAST",
+        "end": "2026-09-30",
+        "cash": 2.0,
+        "question": "同一趟车能不能多送几家厂",
+        "filing": "https://www.sec.gov/Archives/edgar/data/815556/000081555626000049/0000815556-26-000049-index.htm"
+      },
+      {
+        "code": "MTD",
+        "end": "2026-09-30",
+        "cash": 2.6,
+        "question": "工程师能校准各家的移液器，客户也会自己校准",
+        "filing": "https://www.sec.gov/Archives/edgar/data/1037646/000103764626000074/0001037646-26-000074-index.htm"
+      },
+      {
+        "code": "MA",
+        "end": "2026-09-30",
+        "cash": 2.6,
+        "question": "要让出多少好处，发卡银行才肯续约",
+        "filing": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm"
+      },
+      {
+        "code": "LULU",
+        "end": "2026-11-01",
+        "cash": 12.1,
+        "question": "旧圣诞季和退税都过去以后，还剩多少利润",
+        "filing": "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000150/0001397187-26-000150-index.htm"
+      },
+      {
+        "code": "ADBE",
+        "end": "2026-11-27",
+        "cash": 10.6,
+        "question": "原来的客户明年还肯出多少钱",
+        "filing": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm"
+      },
+      {
+        "code": "DECK",
+        "end": "2026-09-30",
+        "cash": 10.2,
+        "question": "老鞋店会不会再进一箱",
+        "filing": "https://www.sec.gov/Archives/edgar/data/910521/000162828026068116/0001628280-26-068116-index.htm"
+      },
+      {
+        "code": "BKNG",
+        "end": "2026-09-30",
+        "cash": 7.8,
+        "question": "谁还能留住旅客的下一晚",
+        "filing": "https://s25.q4cdn.com/383369491/files/content_files/BKNG-3Q26-10Q.pdf"
+      }
+    ]
+  }
+}

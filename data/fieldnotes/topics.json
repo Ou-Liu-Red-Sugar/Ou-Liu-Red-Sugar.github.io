@@ -1,0 +1,16 @@
+[
+  {"id":"restaurants","zh":"开第二家店","en":"Opening a second shop","codes":["DPZ","WING","CMG","PZZA"]},
+  {"id":"fragrance","zh":"试香的柜台","en":"Fragrance counters","codes":["ULTA","KSS","BBWI","IPAR","EL"]},
+  {"id":"payroll","zh":"发工资的几天","en":"Paychecks and deposits","codes":["ADP","JPM","PAYX","WDAY"]},
+  {"id":"payments","zh":"付款与信用分","en":"Payments and credit scores","codes":["FICO","MA","V","PYPL"]},
+  {"id":"shelves","zh":"货架与库存","en":"Shelves and stock","codes":["WSM","TJX","ROST","FIVE","COST","EBAY","WINA"]},
+  {"id":"sports","zh":"跑鞋与健身房","en":"Running shoes and gyms","codes":["DECK","LULU","NKE","GRMN","PLNT"]},
+  {"id":"drinks","zh":"放学买杯喝的","en":"After-school drinks","codes":["BROS","SBUX","MNST"]},
+  {"id":"travel","zh":"叫车与订房","en":"Rides and rooms","codes":["UBER","LYFT","BKNG","ABNB"]},
+  {"id":"service","zh":"修车与上门服务","en":"Cars and field service","codes":["SNA","ORLY","CPRT","ROL"]},
+  {"id":"factory","zh":"车间与工具间","en":"Workshop supplies","codes":["GGG","ITW","FAST","GWW"]},
+  {"id":"lab","zh":"实验室与诊所","en":"Labs and clinics","codes":["MTD","IDXX","ISRG","VEEV"]},
+  {"id":"computing","zh":"软件与算力","en":"Software and computing","codes":["NVDA","UI","KLAC","ADBE","GOOGL","MSFT","ANET","AMZN","VRSN"]},
+  {"id":"housing","zh":"买地与盖房","en":"Land and homebuilding","codes":["NVR","PHM"]},
+  {"id":"hvac","zh":"造空调与卖空调","en":"Heating and cooling","codes":["LII","WSO"]}
+]

@@ -1,0 +1,12 @@
+{{ $zh := eq site.Language.Lang "zh" }}
+<div class="fn-observation">
+  <div>
+    <h3>{{ if $zh }}后来看到什么{{ else }}New evidence{{ end }}</h3>
+    <p lang="zh">{{ .observation }}</p>
+    {{ partial "fieldnotes/sources.html" .sources }}
+  </div>
+  <div>
+    <h3>{{ if $zh }}看法有什么变化{{ else }}What changed{{ end }}</h3>
+    <p class="fn-change" lang="zh">{{ .change }}</p>
+  </div>
+</div>

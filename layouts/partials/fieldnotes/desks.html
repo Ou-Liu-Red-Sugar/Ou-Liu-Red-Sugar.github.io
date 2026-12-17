@@ -1,0 +1,31 @@
+{{ $zh := eq site.Language.Lang "zh" }}
+<section class="fn-desks" data-fn-desks data-initial="{{ index (index .picks 1) 2 }}" aria-labelledby="fn-picks-title">
+  <div>
+    <h2 id="fn-picks-title">{{ if $zh }}三个人各选了谁{{ else }}Three readers, two rounds{{ end }}</h2>
+    <p>{{ if $zh }}只够细读一家，时间给谁？{{ else }}Time to study just one company. Which one?{{ end }}</p>
+  </div>
+  <div class="fn-picks">
+    <span></span>
+    <span>{{ if $zh }}从生活里找公司{{ else }}Everyday clues{{ end }}</span>
+    <span>{{ if $zh }}从公司里找世界{{ else }}Company first{{ end }}</span>
+    <span>{{ if $zh }}合稿先读{{ else }}Final pick{{ end }}</span>
+    {{ range $i, $picks := .picks }}
+      {{ $label := index (cond $zh (slice "第一桌" "第二桌") (slice "Round 1" "Round 2")) $i }}
+      <strong>{{ $label }}</strong>
+      {{ range $j, $ticker := $picks }}
+        {{ $role := index (cond $zh (slice "从生活里找公司" "从公司里找世界" "合稿先读") (slice "Everyday clues" "Company first" "Final pick")) $j }}
+        <a href="#{{ $ticker }}" aria-label="{{ $ticker }} · {{ $label }} · {{ $role }}">{{ $ticker }}</a>
+      {{ end }}
+    {{ end }}
+  </div>
+  <div class="fn-bench">
+    <span>{{ if $zh }}留作参照{{ else }}For comparison{{ end }}</span>
+    {{ $bench := .benchmarks }}
+    {{ range .shortlist }}{{ if index $bench . }}<a href="#{{ . }}">{{ . }}</a>{{ end }}{{ end }}
+  </div>
+  <div class="fn-spot" data-fn-spot hidden>
+    <a href="#DPZ"></a>
+    <p lang="zh"></p>
+    <small></small>
+  </div>
+</section>

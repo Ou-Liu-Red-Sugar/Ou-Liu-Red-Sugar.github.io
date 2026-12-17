@@ -1,0 +1,14 @@
+{{ $zh := eq site.Language.Lang "zh" }}
+{{ $filters := slice
+  (dict "id" "all" "name" (cond $zh "全部" "All") "count" (len .rows))
+  (dict "id" "registered" "name" (cond $zh "已登记" "Registered") "count" (len (where .rows "status" "registered")))
+  (dict "id" "compared" "name" (cond $zh "仅比较过" "Compared only") "count" (len (where .rows "status" "compared")))
+  (dict "id" "revisited" "name" (cond $zh "有回访" "Revisited") "count" (len (where .rows "revisited" true)))
+  (dict "id" "shortlist" "name" (cond $zh "七年对照" "Seven years") "count" (len (where .rows "shortlist" true)))
+  (dict "id" "price" "name" (cond $zh "股价对照" "Price") "count" (len site.Data.fieldnotes.register.prices.companies))
+}}
+<div class="fn-filters" role="group" aria-label="{{ if $zh }}筛选公司{{ else }}Filter companies{{ end }}" data-fn-tools hidden>
+  {{ range $filters }}
+  <button type="button" data-filter="{{ .id }}" aria-pressed="{{ if eq .id "all" }}true{{ else }}false{{ end }}">{{ .name }} <span>{{ .count }}</span></button>
+  {{ end }}
+</div>

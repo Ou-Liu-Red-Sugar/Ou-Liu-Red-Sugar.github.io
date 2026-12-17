@@ -1,0 +1,71 @@
+{{ $zh := eq site.Language.Lang "zh" }}
+{{ $payroll := eq .method "payroll" }}
+<div class="fn-line">
+  <div class="fn-side">
+    <span>{{ if $payroll }}{{ if $zh }}发薪日前后{{ else }}Payroll{{ end }}{{ else if eq (len .rounds) 2 }}{{ if $zh }}两桌都看过{{ else }}Both rounds{{ end }}{{ else if in .rounds 1 }}{{ if $zh }}第一桌{{ else }}Round 1{{ end }}{{ else }}{{ if $zh }}第二桌{{ else }}Round 2{{ end }}{{ end }}</span>
+    <time>{{ site.Data.fieldnotes.comparison.date }}</time>
+  </div>
+  <div class="fn-figures">
+    <div class="fn-measure">
+      <h3>{{ if $payroll }}{{ if $zh }}每 100 美元资产的调整后利润（估算）{{ else }}Adjusted profit per $100 of assets (est.){{ end }}{{ else }}{{ if $zh }}每 100 美元平均总资产的估算税后营业利润{{ else }}Est. after-tax operating profit per $100 of average assets{{ end }}{{ end }}</h3>
+      <span>{{ if $zh }}{{ .years }} 年合看{{ else }}{{ .years }} years{{ end }} <strong>{{ printf "%.1f" .total }}</strong> {{ if $zh }}美元{{ else }}USD{{ end }}</span>
+    </div>
+    {{ if $payroll }}
+      <p class="fn-basis">
+      {{- if eq .code "ADP" -}}
+        {{ if $zh }}税前利润扣除代管资金的净收益，总资产也扣除代管款。{{ else }}Deduct the net contribution of client funds from pretax income and client funds from assets.{{ end }}
+      {{- else if eq .code "PAYX" -}}
+        {{ if $zh }}税前利润扣除代管款的利息收入，总资产也扣除代管款。{{ else }}Deduct interest on client funds from pretax income and client funds from assets.{{ end }}
+      {{- else -}}
+        {{ if $zh }}使用税前利润和总资产，两边都不扣代管款相关项目。{{ else }}Use pretax income and total assets without a client-funds adjustment.{{ end }}
+      {{- end -}}
+      {{ if $zh }}利润乘 76%，资产取年初和年末的平均数。{{ else }} Multiply profit by 76% and average opening and closing assets.{{ end }}</p>
+    {{ else if eq .method "endpoints" }}
+      <p class="fn-basis">{{ if $zh }}平均资产只取年初和年末两点。{{ else }}Average assets use opening and closing annual balances only.{{ end }}</p>
+    {{ else if eq .code "DPZ" }}
+      <p class="fn-basis">{{ if $zh }}这里算的是达美乐总部的账。加盟商开店另投的钱，要在店里算。{{ else }}The series covers Domino’s corporate accounts. Franchisees finance their own stores separately.{{ end }}</p>
+    {{ end }}
+    {{/* Use the unrounded low's date. A 52/53-week year can put two closings in the same calendar year. */}}
+    {{ $high := 0.0 }}
+    {{ range .annual }}{{ $high = math.Max $high .value }}{{ end }}
+    {{ $below := math.Max 0.0 (sub 0.0 .low) }}
+    {{ $span := math.Max 0.1 (add $high $below) }}
+    <ol class="fn-years" style="--zero:{{ printf "%.4f" (div (mul 100.0 $below) $span) }}%" aria-label="{{ if $zh }}按财年截止月排列，单位为美元{{ else }}USD by fiscal year end{{ end }}">
+      {{ $lowest := .lowEnd }}
+      {{ range .annual }}
+      <li data-profit="{{ .profit }}" data-assets="{{ .assets }}" data-filing="{{ .filing }}" data-value="{{ printf "%.1f" .value }}"{{ if eq .end $lowest }} data-lowest{{ end }}>
+        <span>{{ if eq .end $lowest }}<span class="sr-only">{{ if $zh }}最低一年{{ else }}Lowest year{{ end }} </span>{{ end }}{{ printf "%.1f" .value }}</span>
+        <div aria-hidden="true"><i{{ if lt .value 0.0 }} class="is-loss"{{ end }} style="height:{{ printf "%.3f" (div (mul 100.0 (math.Abs .value)) $span) }}%"></i></div>
+        <time datetime="{{ .end }}" title="{{ .end }}">{{ substr .end 2 5 }}</time>
+      </li>
+      {{ end }}
+    </ol>
+    <div class="fn-figure-foot">
+      <span>{{ if $zh }}财年截止月 · 最低{{ else }}Fiscal close · Low{{ end }} <time datetime="{{ .lowEnd }}">{{ substr .lowEnd 0 7 }}</time></span>
+      <button type="button" class="fn-check" aria-expanded="false" aria-controls="calc-{{ .code }}" hidden>{{ if $zh }}核对计算{{ else }}Check calculation{{ end }}</button>
+      {{ if not $payroll }}<a class="fn-return" href="#fn-range-title">{{ if $zh }}↑ 回到对照图{{ else }}↑ Back to comparison{{ end }}</a>{{ end }}
+      <a class="fn-filing" href="{{ .filing }}" rel="noreferrer"><span>{{ if $zh }}最近一年申报文件{{ else }}Latest filing in sample{{ end }}</span><svg aria-hidden="true"><use href="/notebook/brand/icons.svg#arrow-up-right"></use></svg></a>
+    </div>
+    <div class="fn-calc" id="calc-{{ .code }}" data-total="{{ printf "%.1f" .total }}" hidden>
+      <div class="fn-period">
+        <strong></strong>
+        <small>{{ if $zh }}利润与资产以 M 美元计{{ else }}Profit and assets in USD millions{{ end }}</small>
+      </div>
+      <div class="fn-math" role="status">
+        <div class="fn-fraction">
+          <div>
+            <span>{{ if and $payroll (ne .code "WDAY") }}{{ if $zh }}调整后税前利润{{ else }}Adjusted pretax profit{{ end }}{{ else if $payroll }}{{ if $zh }}税前利润{{ else }}Pretax profit{{ end }}{{ else }}{{ if $zh }}营业利润{{ else }}Operating profit{{ end }}{{ end }}</span>
+            <b data-profit-value></b> × 76%
+          </div>
+          <span class="sr-only">{{ if $zh }}除以{{ else }}divided by{{ end }}</span>
+          <div>
+            <span>{{ if and $payroll (ne .code "WDAY") }}{{ if $zh }}扣代管款后平均资产{{ else }}Average assets net of client funds{{ end }}{{ else }}{{ if $zh }}平均总资产{{ else }}Average total assets{{ end }}{{ end }}</span>
+            <b data-asset-value></b>
+          </div>
+        </div>
+        <div class="fn-equals">× 100 ≈ <b></b> {{ if $zh }}美元{{ else }}USD{{ end }}</div>
+      </div>
+      <button type="button" class="fn-all-years">{{ if $zh }}看全期{{ else }}Full period{{ end }}</button>
+    </div>
+  </div>
+</div>

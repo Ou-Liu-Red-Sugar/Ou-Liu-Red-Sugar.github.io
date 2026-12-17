@@ -1,0 +1,5 @@
+{{/* The same zero line and dollars per pixel for the two dated columns. */}}
+<svg aria-hidden="true" class="fn-meter" viewBox="-4 0 38 4" preserveAspectRatio="none">
+  <path d="M0 0V4"/>
+  <path d="M0 2H{{ . }}" class="{{ if lt . 0.0 }}is-loss{{ end }}"/>
+</svg>

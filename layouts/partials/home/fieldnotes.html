@@ -1,0 +1,17 @@
+{{ $zh := eq .Lang "zh" }}
+<section class="home-section home-reveal home-fieldnotes" id="fieldnotes" aria-labelledby="home-fieldnotes-title">
+  <header class="home-sec-head">
+    <div class="home-sec-title">
+      <div>
+        <h2 id="home-fieldnotes-title">{{ if $zh }}田野笔记 <small lang="en">Fieldnotes</small>{{ else }}Fieldnotes <small>In Chinese</small>{{ end }}</h2>
+        <p class="home-sec-sub">{{ if $zh }}有时从生活里找公司，有时从公司里找世界。{{ else }}Following everyday clues to companies, and companies back to daily life.{{ end }}</p>
+      </div>
+    </div>
+    <nav class="home-sec-nav" aria-label="{{ if $zh }}田野笔记{{ else }}Fieldnotes{{ end }}">
+      <a class="home-sec-link is-strong" href="/{{ .Lang }}/fieldnotes/">{{ if $zh }}完整探索树{{ else }}Full tree{{ end }} <span class="home-arrow" aria-hidden="true">→</span></a>
+      <a class="home-sec-link" href="/{{ .Lang }}/fieldnotes/register/">{{ if $zh }}公司登记表{{ else }}Register{{ end }} <span class="home-arrow" aria-hidden="true">→</span></a>
+      <a class="home-sec-link" href="/{{ .Lang }}/fieldnotes/register/?status=shortlist">{{ if $zh }}七年对照{{ else }}Seven years{{ end }} <span class="home-arrow" aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+  {{ partial "fieldnotes/tree.html" . }}
+</section>

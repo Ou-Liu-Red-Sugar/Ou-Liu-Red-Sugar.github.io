@@ -1,0 +1,20 @@
+{{ $zh := eq site.Language.Lang "zh" }}
+<details class="fn-method">
+  <summary>
+    <span>{{ if $zh }}每 100 美元平均总资产，一年赚多少税后营业利润（估算，美元）{{ else }}Est. annual operating profit after tax per $100 of average total assets{{ end }}</span>
+    <span>{{ if $zh }}计算方法{{ else }}Method{{ end }}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></span>
+  </summary>
+  {{ if $zh }}
+  <p>「已登记」的公司写过第一眼。「仅比较过」的公司也可能有回访，像 FICO。两处碰见同一家公司，表里只占一行。四人同桌里另有些公司只针对一笔生意作了比较，未纳入下列财年对照。</p>
+  <p>截至 {{ .date }}，取美国证监会披露的完整财年。一般取七年，ABNB 取五年，BBWI 和 BROS 各取四年。每季把期初、期末总资产取平均，再平均四季。FICO 和 PYPL 只取年初、年末两点。总资产包括现金、商誉和使用权资产，研发和广告仍按原账列支。</p>
+  <p>营业利润统一按 24% 估税，亏损也乘 76%。「全期」把各年估算税后营业利润加起来，除以各年平均资产之和，再乘 100。最低和最近两列各算一个财年，小字是财年截止月。开店的公司只算上市公司账上的资产，加盟商另外投的钱得另算。</p>
+  <p>展开公司，点柱子能核对各年的计算。年报会列出往年的利润，所以点进较早的财年，也可能读到后来提交的年报。NKE、TJX 和 ROST 在资料中缺少单列的营业利润时，用收入减去销售成本、销售及管理费用。MTD 则从税前利润出发，加回利息费用，再扣除其他营业外净收益。</p>
+  <p>ADP、PAYX 和 WDAY 从税前利润起算，单列在公司记录里，按利润指标排序时放在末尾。</p>
+  {{ else }}
+  <p>A registered company has a first impression. A company marked “Compared only” may still have follow-up notes. Each company has one row. The roundtable also covers businesses outside the fiscal-year sample.</p>
+  <p>As of {{ .date }} the sample covers seven complete fiscal years, five for ABNB and four each for BBWI and BROS. Average opening and closing assets for each quarter, then weight the four quarters equally. FICO and PYPL use the opening and closing annual balances. Cash, goodwill and right-of-use assets remain in the denominator.</p>
+  <p>Multiply operating profit by 76%, including in loss years. Divide the sum by the sum of annual average assets and multiply by 100. Low and latest refer to individual fiscal years, labeled by closing month. Franchisees’ own investment sits outside the franchisor’s accounts.</p>
+  <p>Select a bar in an expanded record to check the calculation. A later filing may provide comparative figures for an earlier year. Where operating profit is missing for NKE, TJX or ROST, subtract cost of sales and selling, general and administrative expenses from revenue. For MTD, add interest expense back to pretax profit and subtract other net nonoperating income.</p>
+  <p>ADP, PAYX and WDAY start from pretax income. Their figures appear separately in the expanded records and sort last on profit measures.</p>
+  {{ end }}
+</details>

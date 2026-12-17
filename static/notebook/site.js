@@ -141,7 +141,7 @@ for(const switcher of qa('[data-detail-all]')){
   if(store.get('details',false))apply(true,false);
 }
 
-// The "More" menu and masthead "Notes" dropdown close like menus: outside click, Escape, or item click.
+// The "More" and "Investing" menus close on outside click, Escape or selection.
 for(const menu of qa('.entry-more, [data-masthead-dropdown]')){
   document.addEventListener('click',event=>{if(menu.open&&!menu.contains(event.target))menu.open=false;});
   menu.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.open){menu.open=false;q('summary',menu)?.focus();}});
@@ -1087,6 +1087,14 @@ const searchDialogUI=searchDialog?mountSearchUI(searchDialog,{
 }):null;
 if(searchDialog){
   searchDialog.addEventListener('close',clearSearchHighlights);
+  // A result can point at another node in the tree already on screen.
+  searchDialog.addEventListener('click',event=>{
+    const link=event.target.closest('a[href]');
+    if(link && !event.ctrlKey && !event.metaKey && !event.shiftKey &&
+      link.origin===location.origin && link.pathname===location.pathname && link.hash){
+      searchDialog.close();
+    }
+  });
 }
 async function openSearch(){
   if(!searchDialog||!searchDialogUI)return;
@@ -1158,7 +1166,7 @@ document.addEventListener('keydown',event=>{
   if(chordPrefix==='g'){
     chordPrefix='';clearTimeout(chordTimer);
     const langPrefix=zh?'/zh':'/en';
-    const routes={h:`${langPrefix}/`,f:`${langPrefix}/forest/`,n:`${langPrefix}/notebook/`,a:'/zh/accounting/',m:`${langPrefix}/notes/`,b:'/zh/blog/'};
+    const routes={h:`${langPrefix}/`,f:`${langPrefix}/fieldnotes/`,n:`${langPrefix}/notebook/`,a:'/zh/accounting/',m:`${langPrefix}/notes/`,b:'/zh/blog/'};
     if(routes[low]){event.preventDefault();location.href=routes[low];}
     return;
   }

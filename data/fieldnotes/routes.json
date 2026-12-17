@@ -1,0 +1,1097 @@
+[
+  {
+    "id": "map",
+    "label": "田野笔记",
+    "kind": "r",
+    "note": "2026 年 12 月 16 日。记下第一眼，也留着当时拐弯的地方。"
+  },
+  {
+    "id": "f",
+    "p": "map",
+    "label": "正向",
+    "kind": "r",
+    "note": "从手里用的、在路上碰见的东西往回找。头一个停下来的地方是超市的礼品卡架。",
+    "think": "哪一件日常小事，值得别人长年付钱？"
+  },
+  {
+    "id": "cards",
+    "p": "f",
+    "label": "超市礼品卡",
+    "kind": "v",
+    "note": "超市腾出一排货架，替别家的店卖卡，还肯送自家的加油积分。",
+    "think": "百货店 Kohl’s 请人分销自家礼品卡要付钱，替别家卖卡又能赚一笔佣金。超市除了佣金还能得到什么？",
+    "sources": [
+      {
+        "label": "Kohl’s 的两份协议",
+        "url": "https://www.sec.gov/Archives/edgar/data/885639/000119312513124238/d503985ddef14a.htm"
+      }
+    ]
+  },
+  {
+    "id": "points",
+    "p": "cards",
+    "label": "逐档算加油优惠",
+    "kind": "x",
+    "note": "Kroger 的积分可以抵菜钱，也可以让加油便宜一点。怎么换合算，取决于下次加多少油。",
+    "think": "弄清超市为什么愿意送积分就够了。我对逐档算最省钱的用法没兴趣。",
+    "sources": [
+      {
+        "label": "Kroger 积分说明",
+        "url": "https://www.kroger.com/pr/points-program/faq"
+      }
+    ]
+  },
+  {
+    "id": "checkout",
+    "p": "cards",
+    "label": "礼品卡买给谁",
+    "kind": "v",
+    "note": "不光是送礼的人。有顾客给自己买，超市也就多知道了他还会去哪儿消费。",
+    "think": "公司给员工买礼品卡，跟员工替公司垫钱采购，税务处理也可能不同。",
+    "fold": true,
+    "sources": [
+      {
+        "label": "Kroger 投资者日",
+        "url": "https://s202.q4cdn.com/463742399/files/doc_events/2018/10/1/Transcript.pdf#page=44"
+      }
+    ]
+  },
+  {
+    "id": "tax",
+    "p": "checkout",
+    "label": "再查节日礼卡",
+    "kind": "x",
+    "note": "公司直接向商店付款，也可能是在给员工发奖金。",
+    "think": "对这次找生意来说，弄清谁在替谁买就够了。各种节礼的税务例外先翻过去。",
+    "sources": [
+      {
+        "label": "美国联邦税务局的说明",
+        "url": "https://www.irs.gov/publications/p15b"
+      }
+    ]
+  },
+  {
+    "id": "soap",
+    "p": "f",
+    "label": "倒着放的洗洁精",
+    "kind": "v",
+    "note": "不翻盖，挤一下就能用。我顺着瓶盖找到了 Aptar，又去看用了类似瓶子的沙拉酱。",
+    "think": "酱装进瓶子，还得装箱。纸箱上的胶是谁涂的？",
+    "sources": [
+      {
+        "label": "Aptar 的包装例子",
+        "url": "https://s25.q4cdn.com/766583791/files/doc_downloads/1/Aptar_Investor_Day_9_9_2025_Final_Compressed.pdf#page=93"
+      }
+    ]
+  },
+  {
+    "id": "price",
+    "p": "soap",
+    "label": "再比几瓶酱的价格",
+    "kind": "x",
+    "note": "倒立瓶里的沙拉酱每盎司贵一些。我以为能看出顾客愿意为瓶盖多付多少，结果两瓶酱连容量都不同。",
+    "think": "再抄十种规格也没多大意思。要是有同容量、只换瓶盖的对照，倒可以再来。",
+    "sources": [
+      {
+        "label": "包装公司的比较",
+        "url": "https://s25.q4cdn.com/766583791/files/doc_downloads/1/Aptar_Investor_Day_9_9_2025_Final_Compressed.pdf#page=93"
+      },
+      {
+        "label": "零售商的标价",
+        "url": "https://www.walmart.com/browse/salad-dressings/ranch-dressing/976759_976794_5580286_5730644_1345093"
+      }
+    ]
+  },
+  {
+    "id": "glue",
+    "p": "soap",
+    "label": "纸箱上的胶",
+    "kind": "v",
+    "note": "南非水果包装商 ZZ2 换掉了一台还能正常用的胶机。新机器可以沿用管路，同样的箱子还能照搬设置。",
+    "think": "少停一会儿线，竟然值得把一台新机换下来。沿着设备的铭牌就找到了 Graco。",
+    "sources": [
+      {
+        "label": "ZZ2 的换机经历",
+        "url": "https://www.graco.com/us/en/in-plant-manufacturing/solutions/articles/zz2-fruit-packaging.html"
+      }
+    ]
+  },
+  {
+    "id": "graco",
+    "p": "glue",
+    "label": "Graco",
+    "kind": "k",
+    "code": "GGG",
+    "note": "给纸箱涂胶，给食品厂输送酱汁，给矿车加润滑脂，三个地方都碰到了 Graco。每次缺的可能只是一点料，等着的却是一整条线。",
+    "think": "反向那边从划线机出发，最后也走到了纸箱旁。两条路在这里碰上。",
+    "fold": true,
+    "sources": [
+      {
+        "label": "食品厂的泵",
+        "url": "https://www.graco.com/gb/en/in-plant-manufacturing/solutions/articles/successful-pumping-of-sauces.html"
+      },
+      {
+        "label": "矿车润滑案例",
+        "url": "https://www.graco.com/gb/en/vehicle-service/solutions/articles/keeping-komatsu-dump-trucks-up-and-running.html"
+      }
+    ]
+  },
+  {
+    "id": "free",
+    "p": "graco",
+    "label": "卖胶的肯送机器",
+    "kind": "v",
+    "note": "有卖胶的公司愿意替符合条件的长购客户配胶机。机器明明能让人少用胶。",
+    "think": "我猜卖胶的人算的是，原来这家厂一磅胶都不向我买。现在用量哪怕减半，剩下的胶也可能都从我这儿买。",
+    "sources": [
+      {
+        "label": "供应商的配机条件",
+        "url": "https://www.hotmelt.com/pages/on-going-program"
+      }
+    ]
+  },
+  {
+    "id": "valco",
+    "p": "graco",
+    "label": "买下另一家胶机厂",
+    "kind": "v",
+    "note": "一家饮料厂换了熔胶设备，另一家把原先的胶锅留下了。我起初以为这正好说明 Graco 和 Valco Melton 各擅一头。",
+    "think": "翻回收购前的目录，两家原来都会做一部分对方的活。我更想看收购后多卖出了什么。",
+    "sources": [
+      {
+        "label": "收购附注",
+        "url": "https://www.sec.gov/Archives/edgar/data/42888/000004288826000145/ggg-20260925.htm"
+      },
+      {
+        "label": "Graco 旧目录",
+        "url": "https://www.graco.com/content/dam/graco/com_documents/350/350279/350279EN-A.pdf#page=2"
+      },
+      {
+        "label": "Valco 旧产品",
+        "url": "https://www.valcomelton.com/en/company/news/Valco-Melton-Showcasing-Next-Generation-Packaging-Technology-at-Japan-Pack-2025"
+      }
+    ]
+  },
+  {
+    "id": "checkglue",
+    "p": "valco",
+    "label": "一箱一张验胶照",
+    "kind": "q",
+    "note": "德国纸箱厂 THIMM 装了验胶系统，能留下每只箱子的涂胶照片。",
+    "think": "还没看到收购前就买 Graco 的同一批工厂里，有多少后来另外花钱买了验胶系统。",
+    "sources": [
+      {
+        "label": "纸箱厂的验胶系统",
+        "url": "https://www.valcomelton.com/jp/company/news/thimm-chooses-gluechek-vision-inspeciton-system"
+      }
+    ]
+  },
+  {
+    "id": "pay",
+    "p": "f",
+    "label": "公司采购谁掏钱",
+    "kind": "v",
+    "note": "公司直接付款，和员工先垫钱，有什么区别？这一下把路带向了刷卡、修车师傅的账本和发薪日。",
+    "think": "选工具的人、批准的人、付钱的人，可以分成三个人。",
+    "sources": [
+      {
+        "label": "Grainger 的审批办法",
+        "url": "https://www.grainger.com/content/mc/help/order-management-system"
+      },
+      {
+        "label": "美国联邦报销规定",
+        "url": "https://www.irs.gov/publications/p15"
+      }
+    ]
+  },
+  {
+    "id": "bill",
+    "p": "pay",
+    "label": "供应商肯收卡吗",
+    "kind": "q",
+    "note": "BILL 的安排里，买家用虚拟卡付款可以有返现。即使供应商过去接受过刷卡，这一次也可以拒收。",
+    "think": "买家想刷卡和供应商肯收卡是两件事。什么样的账单，供应商才肯让出手续费？",
+    "sources": [
+      {
+        "label": "BILL 的付款说明",
+        "url": "https://cashflow360.bill.com/hc/en-us/articles/360035552772-Cashflow360-Virtual-Card-payments-Frequently-asked-questions-FAQ"
+      }
+    ]
+  },
+  {
+    "id": "truck",
+    "p": "pay",
+    "label": "技师自带工具",
+    "kind": "v",
+    "note": "汽修店配大件，修车师傅自己买一部分手上用的工具。卖工具的小货车会开到店门口。",
+    "think": "车上的老板每星期来卖货，也每星期来收旧账。",
+    "sources": [
+      {
+        "label": "维修店的招聘条件",
+        "url": "https://www.integrity1auto.com/careers/"
+      }
+    ]
+  },
+  {
+    "id": "sna",
+    "p": "truck",
+    "label": "Snap-on",
+    "kind": "k",
+    "code": "SNA",
+    "note": "卖工具的人知道师傅每周还多少钱，甚至会劝他这回先别买。有些账是车主自己赊出去的，收不回来就得自己担。",
+    "think": "当初最打动我的是这句劝阻。工具卖给车主、卖给师傅、收回欠款，三件事可以走得很不一样。",
+    "fold": true,
+    "sources": [
+      {
+        "label": "加盟文件",
+        "url": "https://www.franchimp.com/pdfjs/read.php?f=101937_2024.pdf#page=28"
+      },
+      {
+        "label": "管理层举的例子",
+        "url": "https://uk.investing.com/news/transcripts/snapon-at-37th-annual-roth-conference-strategic-shifts-amid-uncertainty-93CH-3983841"
+      }
+    ]
+  },
+  {
+    "id": "ledger",
+    "p": "sna",
+    "label": "接车还得接账本",
+    "kind": "v",
+    "note": "换了车主，前任留下的应收账款要另谈转让价。受让的人得判断账能收回来多少。",
+    "think": "要知道工具生意压了谁的钱，我会把加盟商账上的钱也算一遍。",
+    "sources": [
+      {
+        "label": "加盟文件的赊销条款",
+        "url": "https://www.franchimp.com/pdfjs/read.php?f=101937_2024.pdf#page=28"
+      }
+    ]
+  },
+  {
+    "id": "fuel",
+    "p": "sna",
+    "label": "少补货是油价涨了？",
+    "kind": "q",
+    "note": "2026 年第三季度，工具分部的有机销售下滑。管理层却说师傅从工具车上买的金额略增。",
+    "think": "柴油确实涨过。要分清车主在少囤货还是回款变慢，还缺每周收账的记录。",
+    "sources": [
+      {
+        "label": "季度公告",
+        "url": "https://www.sec.gov/Archives/edgar/data/91440/000009144026000172/sna-20261003.htm"
+      },
+      {
+        "label": "管理层谈进货",
+        "url": "https://www.snapon.com/Snap-on-Files/Investors/2026-Q3/Q3-2026-Transcript.pdf#page=19"
+      }
+    ]
+  },
+  {
+    "id": "salary",
+    "p": "pay",
+    "label": "发工资的几天",
+    "kind": "v",
+    "note": "钱先进谁的账户？员工拿到的净工资相同，代扣税款却可以发薪日先转给代发商，也可以等缴税日再从雇主账户直付。",
+    "think": "同样替人发工资，谁能拿到这几天的利息？",
+    "sources": [
+      {
+        "label": "UZIO 的两种安排",
+        "url": "https://help.uzio.com/support/solutions/articles/158000467790"
+      }
+    ]
+  },
+  {
+    "id": "adp",
+    "p": "salary",
+    "label": "ADP",
+    "kind": "k",
+    "code": "ADP",
+    "note": "ADP 收代发服务费，还能在替雇主持有资金期间赚利息。我想把这两笔收入拆开来看看。",
+    "think": "只看服务本身，新签一个雇主要忙多久才能回本？",
+    "fold": true,
+    "sources": [
+      {
+        "label": "ADP 的客户资金明细",
+        "url": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000025/q4fy26exhibit99.htm"
+      }
+    ]
+  },
+  {
+    "id": "onboard",
+    "p": "adp",
+    "label": "接下新雇主的成本",
+    "kind": "q",
+    "note": "签单佣金和帮客户把系统跑起来的人工，有一部分在以后几年才摊进费用。",
+    "think": "把同一年签下的雇主放在一起看，服务费扣掉服务成本以后，够不够补回一开始花的钱？",
+    "sources": [
+      {
+        "label": "年报里的合同成本",
+        "url": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/adp-20260630.htm"
+      }
+    ]
+  },
+  {
+    "id": "priceTags",
+    "p": "f",
+    "label": "球衣上的号码",
+    "kind": "v",
+    "note": "球员换号，旧球衣的库存谁来管？追到印名字和号码的供应商 Avery Dennison，下一站竟然是超市。",
+    "think": "同一家公司还在替超市打理纸价签。",
+    "fold": true,
+    "sources": [
+      {
+        "label": "球员换号的规则",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/if-kirk-cousins-had-taken-no-8-someone-would-have-had-to-buy-the-kyle-pitts-jerseys"
+      },
+      {
+        "label": "联赛的号码供应商",
+        "url": "https://www.premierleague.com/en/about/partners/avery-dennison"
+      }
+    ]
+  },
+  {
+    "id": "shelf",
+    "p": "priceTags",
+    "label": "货架上的价签",
+    "kind": "v",
+    "note": "Avery 旗下的 Vestcom 把纸签按店员走货架的顺序排好。改成电子价签，能省掉多少工时？",
+    "think": "店里的人说，拣网单时让对应的价签亮灯，用处也很大。",
+    "sources": [
+      {
+        "label": "Vestcom 的价签业务",
+        "url": "https://www.sec.gov/Archives/edgar/data/8818/000119312521226494/d186068dex992.htm"
+      },
+      {
+        "label": "店员怎样找货",
+        "url": "https://corporate.walmart.com/news/2026/10/cant-find-it-walmart-can-light-the-way"
+      }
+    ]
+  },
+  {
+    "id": "vusion",
+    "p": "shelf",
+    "label": "谁替生产线出钱",
+    "kind": "q",
+    "note": "价签供应商 Vusion 把四条生产线计入资本开支。沃尔玛预先出了钱，转去给其他客户做还有可能要退钱。",
+    "think": "多接一位客户，先得还给沃尔玛多少？这笔数我还没找到。",
+    "sources": [
+      {
+        "label": "Vusion 半年报",
+        "url": "https://s203.q4cdn.com/882900163/files/doc_downloads/2026/09/VUG2026_RFS_EN_MEL.pdf#page=53"
+      },
+      {
+        "label": "管理层谈产线复用",
+        "url": "https://s203.q4cdn.com/882900163/files/doc_financials/2025/q4/V2/Transcript-Vusion-FY-2025-Results-Conference-Call-26-02-26.pdf#page=20"
+      }
+    ]
+  },
+  {
+    "id": "fruit",
+    "p": "f",
+    "label": "超市的牛油果",
+    "kind": "v",
+    "note": "同样一箱果子，餐厅要的个头凑不齐，批发商可能一头加钱补货、一头降价清货。",
+    "think": "我又想到收银台旁那台秤。总部今晚把牛油果调价，明早怎么让每家店都知道？",
+    "sources": [
+      {
+        "label": "Mission 说尺寸不对",
+        "url": "https://investors.missionproduce.com/news-releases/news-release-details/mission-producer-announces-fiscal-2026-second-quarter-financial/"
+      },
+      {
+        "label": "Spar 的门店改价",
+        "url": "https://www.mt.com/us/en/home/library/case-studies/retail-scales/spar.html"
+      }
+    ]
+  },
+  {
+    "id": "scales",
+    "p": "fruit",
+    "label": "谁管店里的秤",
+    "kind": "v",
+    "note": "荷兰 Spar 从总部往各家秤上传商品和价格。顺着给它做系统的公司找下去，才发现食品零售在这家公司的生意里只占很小一块。",
+    "think": "秤进了实验室，还会有谁上门？",
+    "sources": [
+      {
+        "label": "荷兰 Spar",
+        "url": "https://www.mt.com/us/en/home/library/case-studies/retail-scales/spar.html"
+      },
+      {
+        "label": "梅特勒年报",
+        "url": "https://www.sec.gov/Archives/edgar/data/1037646/000103764626000011/mtd-20251231.htm"
+      }
+    ]
+  },
+  {
+    "id": "mtd",
+    "p": "scales",
+    "label": "梅特勒托利多",
+    "kind": "k",
+    "code": "MTD",
+    "note": "我最想跟着它的工程师跑一天。一家实验室里摆着好几个牌子的仪器，梅特勒连别人的仪器也能接来校准。",
+    "think": "五台仪器在一间实验室和分在五座城，包着差旅和备件的服务合同，赚头差多远？",
+    "fold": true,
+    "sources": [
+      {
+        "label": "多品牌服务项目",
+        "url": "https://www.mt.com/us/en/home/service/service-packages.html"
+      }
+    ]
+  },
+  {
+    "id": "pipette",
+    "p": "mtd",
+    "label": "校准能自己做吗",
+    "kind": "q",
+    "note": "戴维斯分校请 Rainin 校准各家移液器，布法罗大学的维修室自己能校准 Rainin 的移液器。",
+    "think": "仪器年年需要校准，哪类实验室年年找原厂付钱？",
+    "sources": [
+      {
+        "label": "戴维斯分校",
+        "url": "https://supplychain.ucdavis.edu/procure-contract/buying-srvcs/pipette-calibration-maintenance"
+      },
+      {
+        "label": "布法罗大学",
+        "url": "https://medicine.buffalo.edu/research/service.host.html/content/shared/smbs/core_resources/hsis.detail.html"
+      }
+    ]
+  },
+  {
+    "id": "transcat",
+    "p": "mtd",
+    "label": "转包出去的校准",
+    "kind": "q",
+    "note": "Transcat 接了工厂的活，也会把其中一些转包出去。",
+    "think": "客户舍不得换的，也许是一个地方就能查齐所有厂牌的记录。还没找到客户换约时的选择。",
+    "sources": [
+      {
+        "label": "Transcat 年报",
+        "url": "https://www.sec.gov/Archives/edgar/data/99302/000143774926018588/trns20260328_10k.htm"
+      }
+    ]
+  },
+  {
+    "id": "extras",
+    "p": "f",
+    "label": "别处走走",
+    "kind": "v",
+    "note": "这几次是另外起意。歌单、行李箱、出租的小提琴、球场边的家长，跟前一家公司没有业务关系。",
+    "think": "有的弄懂就够了，有的只剩一个很小但想留的问题。",
+    "fold": true
+  },
+  {
+    "id": "music",
+    "p": "extras",
+    "label": "快餐店换歌单",
+    "kind": "x",
+    "note": "卖音乐的公司比较了表现最好和最差的歌单。再读论文，这家店本来就在放表现好的那一张。",
+    "think": "知道换错歌可能有代价就够了。哪类歌最能让客人多点菜，我没想再追。",
+    "sources": [
+      {
+        "label": "卖方的案例",
+        "url": "https://www.datocms-assets.com/57355/1643727401-soundtrack_impact_of_music_report.pdf"
+      },
+      {
+        "label": "研究者的原文",
+        "url": "https://www.econstor.eu/bitstream/10419/246761/1/hfi-wp007.pdf"
+      }
+    ]
+  },
+  {
+    "id": "bag",
+    "p": "extras",
+    "label": "迟到的行李箱",
+    "kind": "q",
+    "note": "航空公司想让司机直接送箱子，省一道分拣。后来 Roadie 给大件零售商送货，又主动把分拣加了回来。",
+    "think": "哪种货值得单跑一趟，哪种货多等一会儿、拼成一车才赚钱？",
+    "sources": [
+      {
+        "label": "航空公司的做法",
+        "url": "https://www.travelweekly.com/In-the-Hot-Seat/Delta-Jon-Litzenberger"
+      },
+      {
+        "label": "Roadie 大件配送",
+        "url": "https://www.roadie.com/solutions/roadiexd"
+      }
+    ]
+  },
+  {
+    "id": "violin",
+    "p": "extras",
+    "label": "孩子长高了，琴呢",
+    "kind": "v",
+    "note": "小提琴要随孩子长大换尺寸。沿着租琴合同追过去，有家琴行连买来出租的琴都记在存货里。",
+    "think": "下次算租赁用掉的本钱，记得把还没租出去的琴也算上。",
+    "sources": [
+      {
+        "label": "租琴合同",
+        "url": "https://www.leonardsmusic.com/c-2656-rent-to-own.aspx"
+      },
+      {
+        "label": "琴行年报",
+        "url": "https://www.sec.gov/Archives/edgar/data/1021113/000110465913024368/a12-28783_110k.htm"
+      }
+    ]
+  },
+  {
+    "id": "calendar",
+    "p": "extras",
+    "label": "年末卖不掉的挂历",
+    "kind": "v",
+    "note": "同一本日历，有退货权和买断是两个进货价。接着翻到图书退货，想起书和股票都有一套编号。",
+    "think": "印在书上的一串号码，换成证券代码，究竟能卖几次钱？",
+    "sources": [
+      {
+        "label": "订货册",
+        "url": "https://www.rizzoliusa.com/wp-content/uploads/2026/06/2027_StandAlone_Catalog_SINGLE_PAGES.pdf#page=2"
+      },
+      {
+        "label": "图书退货规则",
+        "url": "https://www.ingramspark.com/blog/making-your-book-returnable"
+      }
+    ]
+  },
+  {
+    "id": "cusip",
+    "p": "calendar",
+    "label": "证券换了号码",
+    "kind": "q",
+    "note": "FactSet 旗下的 CGS 给证券编号。免费编号能替代它吗？持仓申报里填了哪种号码，得分清是在数机构还是数每条持仓。",
+    "think": "整季资料没有取全。只看一位管理人那两张表，换号连股数变化都解释不完。",
+    "sources": [
+      {
+        "label": "CGS 收费说明",
+        "url": "https://www.cusip.com/services/license-fees.html"
+      },
+      {
+        "label": "申报表",
+        "url": "https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f"
+      },
+      {
+        "label": "拆分文件",
+        "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000084/hon-20260625.htm"
+      }
+    ]
+  },
+  {
+    "id": "sports",
+    "p": "extras",
+    "label": "谁在场边记分",
+    "kind": "v",
+    "note": "GameChanger 让家长看孩子的比赛。一个人买的全队通行证可以让许多人一起看。",
+    "think": "多五个愿意付费的家长，能多卖几份订阅？接着从球场边走到了运动鞋。",
+    "sources": [
+      {
+        "label": "全队通行证",
+        "url": "https://gc.com/pricing/team-pass"
+      },
+      {
+        "label": "个人订阅",
+        "url": "https://help.gc.com/hc/en-us/articles/28521445314957-Individual-Subscription-FAQs"
+      }
+    ]
+  },
+  {
+    "id": "boa",
+    "p": "sports",
+    "label": "旋钮比鞋带贵多少",
+    "kind": "x",
+    "note": "同一款鞋，换个 BOA 旋钮，标价可以多出一截。设计有品牌参与，下单的又常常是装鞋的工厂。",
+    "think": "继续翻配色、比鞋价，还是看不出 BOA 分了多少。这条比价的路先停。",
+    "sources": [
+      {
+        "label": "鞋带款",
+        "url": "https://www.footjoy.com/product/012HFX.html?color=55497&size=&width="
+      },
+      {
+        "label": "旋钮款",
+        "url": "https://www.footjoy.com/product/JS25HFB.html"
+      },
+      {
+        "label": "制造与供货",
+        "url": "https://www.sec.gov/Archives/edgar/data/1345122/000134512626000026/codi-20251231.htm"
+      }
+    ]
+  },
+  {
+    "id": "perfume",
+    "p": "extras",
+    "label": "香水从授权到自营",
+    "kind": "q",
+    "note": "Burberry 把香水生意收回来，后来又交给 Coty。双方披露的交接款没有完全对上。",
+    "think": "账里的差额先留着，不能单凭这一笔判断自营那几年值不值。",
+    "sources": [
+      {
+        "label": "Burberry 的自营首年",
+        "url": "https://www.burberryplc.com/content/dam/burberryplc/corporate/documents/investors/annual-report-archive/Report_burberry-annual-report-2013-14.pdf#page=58"
+      },
+      {
+        "label": "交接时的账",
+        "url": "https://www.burberryplc.com/content/dam/burberryplc/corporate/documents/investors/results-reports/2019/BURBERRY_Annual_Report_2019_Web.pdf.downloadasset.pdf#page=182"
+      }
+    ]
+  },
+  {
+    "id": "soda",
+    "p": "extras",
+    "label": "气泡水机还在用吗",
+    "kind": "q",
+    "note": "SodaStream 按补气次数估算活跃家庭。拿补气量再除回去，没法检验每户到底用得有多勤。",
+    "think": "哪一批买家第二年又掏钱来换气？连报废也算的回收率回答不了。",
+    "sources": [
+      {
+        "label": "活跃家庭的估法",
+        "url": "https://www.sec.gov/Archives/edgar/data/1502916/000155837018002311/soda-20171231x20f.htm"
+      },
+      {
+        "label": "安大略省回收报告",
+        "url": "https://rpra.ca/wp-content/uploads/D-Soda-Stre-RPRA-AR2021-EN-Singles-Link-v02.pdf#page=13"
+      }
+    ]
+  },
+  {
+    "id": "dolby",
+    "p": "extras",
+    "label": "电视上的杜比",
+    "kind": "v",
+    "note": "有的内容不用逐部付费，卖电视却要按台数付许可费。我把它放在梅特勒和 Graco 旁边比。",
+    "think": "这个对照值得留。许可毛利率很高，连同现金和收购的资产一起算，平均每块钱挣到的营业利润却排在后面。",
+    "sources": [
+      {
+        "label": "创作者的说明",
+        "url": "https://professional.dolby.com/en-gb/home-entertainment/dolby-atmos/how-does-dolby-atmos-work-primer-uk/"
+      },
+      {
+        "label": "杜比年报",
+        "url": "https://www.sec.gov/Archives/edgar/data/1308547/000130854726000017/dlb-20260925.htm"
+      }
+    ]
+  },
+  {
+    "id": "coupons",
+    "p": "extras",
+    "label": "入口发的当日券",
+    "kind": "q",
+    "note": "顾客可能本来就想买那包洗衣粉，只是换到发券的这家店买。美国的 Ibotta 可以按核销收费。",
+    "think": "超市多了一单。出钱的品牌多卖了多少，下回还肯不肯出钱？",
+    "sources": [
+      {
+        "label": "跨店购买研究",
+        "url": "https://artemtimoshenko.com/assets/papers/In%20Store%20Coupons%20October%202026.pdf#page=31"
+      },
+      {
+        "label": "Ibotta 年报",
+        "url": "https://www.sec.gov/Archives/edgar/data/1538379/000162828026069531/ibta-20260930.htm"
+      }
+    ]
+  },
+  {
+    "id": "oil",
+    "p": "extras",
+    "label": "炸薯条的旧油",
+    "kind": "v",
+    "note": "水槽下的隔油池和炸锅里的旧油，能分成两门生意。还有回收商让餐厅每磅油少拿一点返款，慢慢还安装费。",
+    "think": "餐厅换一家回收商时，还欠着多少设备钱？",
+    "sources": [
+      {
+        "label": "隔油池业务",
+        "url": "https://www.sec.gov/Archives/edgar/data/916540/000091654026000029/dar-20261003.htm"
+      },
+      {
+        "label": "BHT 合同",
+        "url": "https://bhtonline.com/nonstandard/"
+      }
+    ]
+  },
+  {
+    "id": "r",
+    "p": "map",
+    "label": "反向",
+    "kind": "r",
+    "note": "从公司的名字和多年经营记录往外找。顺着柜子、洗碗机、诊断仪和收费软件，看看谁掏了钱，钱又到了谁手里。",
+    "think": "同一家公司的生意，有时比名字看上去远得多。"
+  },
+  {
+    "id": "fast",
+    "p": "r",
+    "label": "Fastenal",
+    "kind": "k",
+    "code": "FAST",
+    "note": "创办人一开始想让机器卖螺丝，规格太多没做成。只好先去开店、送货、跑工厂。几十年后，终于把领料机装进了客户的车间。",
+    "think": "我喜欢这段绕路。等机器进厂时，已经有人知道每个班组用什么、多久补一次货了。",
+    "sources": [
+      {
+        "label": "五十周年年报",
+        "url": "https://www.sec.gov/Archives/edgar/data/815556/000081555617000009/final2016annualreportweb.htm"
+      },
+      {
+        "label": "工具间案例",
+        "url": "https://www.fastenal.com/content/documents/web/solutions/Vending_CaseStudy_Waterloo-v2.pdf#page=1"
+      }
+    ]
+  },
+  {
+    "id": "gloves",
+    "p": "fast",
+    "label": "帮客户少买手套",
+    "kind": "v",
+    "note": "Waterloo 工具箱厂每月买手套原本花一万三到一万五千美元。Fastenal 装好领料机，头一个月只花了九千二。",
+    "think": "卖手套的人先帮客户少买手套。这笔账后来怎么赚回来？",
+    "fold": true,
+    "sources": [
+      {
+        "label": "Waterloo 工具箱厂",
+        "url": "https://www.fastenal.com/content/documents/web/solutions/Vending_CaseStudy_Waterloo-v2.pdf#page=1"
+      }
+    ]
+  },
+  {
+    "id": "shop",
+    "p": "gloves",
+    "label": "先拿订单，后装柜",
+    "kind": "v",
+    "note": "一家修车店先把五家供货商的生意给了 Fastenal，一年半后才装柜。",
+    "think": "有时候是先拿到大客户，柜子才跟着进门。",
+    "sources": [
+      {
+        "label": "修车店的时间线",
+        "url": "https://www.fastenal.com/content/documents/2013/01/Park_Chrysler_Case.pdf#page=1"
+      }
+    ]
+  },
+  {
+    "id": "cohort",
+    "p": "gloves",
+    "label": "同一批厂多买多少",
+    "kind": "q",
+    "note": "按两年各自的领料柜客户名单，2016 年第四季对这组客户的销售额同比约增 7.9%。拿当季名单回看，增幅是 3.7%。",
+    "think": "客户名单会变，原来的厂也会扩产。要辨认柜子的贡献，还缺同一批厂的采购份额和补货成本。",
+    "sources": [
+      {
+        "label": "Fastenal 年报",
+        "url": "https://www.sec.gov/Archives/edgar/data/815556/000081555617000009/fast1231201610-k.htm"
+      },
+      {
+        "label": "当季销售及营业天数",
+        "url": "https://www.sec.gov/Archives/edgar/data/815556/000081555617000003/ex_991earningsrelease123116.htm"
+      }
+    ]
+  },
+  {
+    "id": "austin",
+    "p": "fast",
+    "label": "谁还给车间补货",
+    "kind": "v",
+    "note": "奥斯汀一份维修耗材合同列着三家供货商，网页上金额全在第一家名下。把订单和实付对起来，拿得最多的是 Grainger。",
+    "think": "我顺着这位同行找到了一家日本网店。",
+    "sources": [
+      {
+        "label": "供货商名单",
+        "url": "https://services.austintexas.gov/edims/document.cfm?id=412454#page=6"
+      },
+      {
+        "label": "当地财政记录",
+        "url": "https://financeonline.austintexas.gov/afo/contract_catalog/OCCViewMA.cfm?cat=040&cd=MA&dd=5000&id=GC230000008"
+      }
+    ]
+  },
+  {
+    "id": "gww",
+    "p": "austin",
+    "label": "Grainger",
+    "kind": "k",
+    "code": "GWW",
+    "note": "最喜欢的是旗下的 MonotaRO。厂里的起子坏了，师傅选好规定的型号，连会计代码也可以一起填上。",
+    "think": "爱德万测试的几位员工一算，经手人合起来花在一单上的时间从 44 分钟缩到 17 分钟。",
+    "fold": true,
+    "sources": [
+      {
+        "label": "工厂员工回忆",
+        "url": "https://procurement.monotaro.com/cases/manufacture/483/"
+      },
+      {
+        "label": "美国公司的订单管理",
+        "url": "https://www.grainger.com/content/mc/help/order-management-system"
+      }
+    ]
+  },
+  {
+    "id": "monotaro",
+    "p": "gww",
+    "label": "先学美国，再教美国",
+    "kind": "v",
+    "note": "濑户最早从 Grainger 学怎么卖工厂杂物。后来 Grainger 在美国办网店 Zoro，倒要付费向 MonotaRO 学。",
+    "think": "这笔钱在集团内部要抵销。我更想弄明白两边分别从外面的客户手里赚到了多少。",
+    "sources": [
+      {
+        "label": "创办人的演讲",
+        "url": "https://www.monotaro.com/main/media/2002/020626cnt/"
+      },
+      {
+        "label": "日本公司的年报",
+        "url": "https://corp.monotaro.com/en/ir/upload_file/m009-m009_04/260730_MonotaroIntegratedReportE.pdf#page=32"
+      }
+    ]
+  },
+  {
+    "id": "stock",
+    "p": "gww",
+    "label": "五十万种都备货吗",
+    "kind": "v",
+    "note": "刚开张时，目录里有几十万种货，自己一样也不备。后来进货和发货老撞在一起，仓库只好先把畅销的那一小撮备起来。",
+    "think": "我喜欢这个试错过程。省下备货的钱，也有可能把出货的工夫赔回去。",
+    "sources": [
+      {
+        "label": "创办人答听众问",
+        "url": "https://www.monotaro.com/main/media/2002/020626cnt/"
+      }
+    ]
+  },
+  {
+    "id": "gggback",
+    "p": "r",
+    "label": "Graco",
+    "kind": "k",
+    "code": "GGG",
+    "note": "先在十年表里看到一个很差的年份。往产品里走，一边遇到马路上的双黄线，一边遇到饮料厂的纸箱。",
+    "think": "设备看起来差得很远，用户都不想为了添料或补胶经常停下来。",
+    "sources": [
+      {
+        "label": "十年表",
+        "url": "https://www.sec.gov/Archives/edgar/data/42888/000119312526101276/d93954dars.pdf#page=7"
+      },
+      {
+        "label": "划线机的来历",
+        "url": "https://www.graco.com/gb/en/contractor/solutions/pavement-maintenance.html"
+      }
+    ]
+  },
+  {
+    "id": "paint",
+    "p": "gggback",
+    "label": "三家都报同一款",
+    "kind": "v",
+    "note": "奥古斯塔市的养路人先问了邻市的同行。等三个经销商递上报价，三张纸上都是 Graco 的同一款划线机。",
+    "think": "等到商号开始比价，机器已经选好了。真正打动买家的，很可能是两地养路人先前的那次谈话。",
+    "sources": [
+      {
+        "label": "换机器的理由",
+        "url": "https://www.augustagov.org/Agenda%20Packets/2024%20Agenda%20Packets/03-04-2024.pdf#page=19"
+      },
+      {
+        "label": "议会记录",
+        "url": "https://www.augustagov.org/City%20Council%20Minutes/2024/03-04-2024%20CC%20minutes.pdf?t=202403190958120"
+      }
+    ]
+  },
+  {
+    "id": "beer",
+    "p": "gggback",
+    "label": "啤酒厂的热胶锅",
+    "kind": "v",
+    "note": "啤酒厂试了按需熔胶，省掉一大锅热胶。矿泉水厂却在原有设备上改，保留了旧锅。",
+    "think": "后来 Graco 把给矿泉水厂做方案的 Valco Melton 买下了。",
+    "fold": true,
+    "sources": [
+      {
+        "label": "啤酒厂的选择",
+        "url": "https://investors.graco.com/news-releases/news-release-details/graco-receives-visionary-award-invisipactm-tank-freetm-hot-melt/"
+      },
+      {
+        "label": "水厂的选择",
+        "url": "https://www.profoodworld.com/packaging-technology/article/22950061/topo-chico-innovates-in-case-gluing-and-sealing-with-valco-meltons-ecostitch"
+      }
+    ]
+  },
+  {
+    "id": "pot",
+    "p": "beer",
+    "label": "拿胶锅给两家分类",
+    "kind": "x",
+    "note": "旧产品目录里，Graco 早就有能接老系统的胶头，Valco 也早有按需熔胶的整机。",
+    "think": "两家厂的选择不能当作两家供应商的分工。这种分法我放下了，改看有没有多卖一道验胶工序。",
+    "sources": [
+      {
+        "label": "Graco 的改装件",
+        "url": "https://www.graco.com/content/dam/graco/com_documents/350/350279/350279EN-A.pdf#page=2"
+      },
+      {
+        "label": "Valco 的整机",
+        "url": "https://www.valcomelton.com/en/company/news/Valco-Melton-Showcasing-Next-Generation-Packaging-Technology-at-Japan-Pack-2025"
+      }
+    ]
+  },
+  {
+    "id": "itw",
+    "p": "r",
+    "label": "伊利诺伊工具",
+    "kind": "k",
+    "code": "ITW",
+    "note": "学校食堂的洗碗机、机场廊桥旁的地面电源，都碰到了 Hobart。两家厂有一家人的渊源，后来都进了 ITW。",
+    "think": "最吸引我的是，没卖成机器，维修的订单还可以再争一回。",
+    "sources": [
+      {
+        "label": "机场设备的来历",
+        "url": "https://itwgse.com/history-hobart-ground-power-brand/"
+      },
+      {
+        "label": "收购记录",
+        "url": "https://www.sec.gov/Archives/edgar/data/49826/0000950137-97-001181.txt"
+      },
+      {
+        "label": "另一笔收购",
+        "url": "https://www.sec.gov/Archives/edgar/data/49826/000095013702001470/c67784e10-k405.htm"
+      }
+    ]
+  },
+  {
+    "id": "kitchen",
+    "p": "itw",
+    "label": "洗碗机输了一单",
+    "kind": "v",
+    "note": "一家高中拿到三份 Hobart 报价，另一家却选了更贵的别家机器，看中预计的运行节省。",
+    "think": "失掉厨房里的第一单，往后还会有人来找它吗？",
+    "fold": true,
+    "sources": [
+      {
+        "label": "三家报价",
+        "url": "https://campussuite-storage.s3.amazonaws.com/prod/1558569/06f2b5d4-9039-11e8-82f0-0a08c276a912/1849796/e23efbbc-ddea-11e8-b97c-0ac20bd6ecdc/file/PublicBoardPacket081417.pdf#page=76"
+      },
+      {
+        "label": "另一所高中的决定",
+        "url": "https://meetings.boardbook.org/public/downloadminutes/1040?meeting=150025#page=33"
+      }
+    ]
+  },
+  {
+    "id": "repair",
+    "p": "kitchen",
+    "label": "还能回来做维修吗",
+    "kind": "q",
+    "note": "英国 Hobart Service 的负责人说，他们也修别家的机器。我没看到那所高中的后续维修单。",
+    "think": "什么情况下，厨房愿意把一屋子不同牌子的设备交给同一家公司修？",
+    "sources": [
+      {
+        "label": "英国维修负责人访谈",
+        "url": "https://www.cateringinsight.com/the-big-interview-hobart-services-keith-mackie-on-the-mission-to-minimise-customer-downturn/"
+      }
+    ]
+  },
+  {
+    "id": "airport",
+    "p": "itw",
+    "label": "机场维修谁收钱",
+    "kind": "v",
+    "note": "奥斯汀的付款能对到 ITW GSE，迈阿密则把一份维保合同给了当地授权商。",
+    "think": "机器上印的牌子相同，维修账单上的收款人却可能不同。",
+    "sources": [
+      {
+        "label": "奥斯汀付款",
+        "url": "https://financeonline.austintexas.gov/afo/contract_catalog/OCCViewMA.cfm?cat=040&cd=MA&dd=8100&id=NS250000097"
+      },
+      {
+        "label": "迈阿密合同",
+        "url": "https://www.miamidade.gov/govaction/legistarfiles/MinMatters/Y2023/232078min.pdf#page=5"
+      }
+    ]
+  },
+  {
+    "id": "rol",
+    "p": "r",
+    "label": "Rollins 的灭虫车",
+    "kind": "q",
+    "note": "从给公交车除虫的单价走到一条条服务路线。七年里买下别人的队伍，花的钱远多于添设备。",
+    "think": "一条路线买来后究竟还得再花多少钱？原来那支队伍自己能长多少？",
+    "fold": true,
+    "sources": [
+      {
+        "label": "公交车报价",
+        "url": "https://www.centro.org/docs/default-source/board-meeting-minutes/2nd-prior-year/april-2024-minutes.pdf#page=26"
+      },
+      {
+        "label": "收购后的经营对照",
+        "url": "https://www.rollins.com/_assets/_437e1168f939a4333d84bb8332f6cbd3/rollins/db/952/11232/presentation/Rollins+Investor+Analyst+Conference_Agenda-combined%C2%A0%281%29.pdf#page=36"
+      }
+    ]
+  },
+  {
+    "id": "route",
+    "p": "rol",
+    "label": "一天能跑几家",
+    "kind": "v",
+    "note": "虫害防治的人要在路上花时间。离老客户更近的新客户，和远处单独一户，接单的账会不一样。",
+    "think": "想找一条没并过别人的路线，看看多接一家客户，原来那班人够不够用。",
+    "sources": [
+      {
+        "label": "一天的行程",
+        "url": "https://d1io3yog0oux5.cloudfront.net/_fbce023a64ad1f51d0bebdae1bfab28c/rollins/db/856/7647/pdf/nyse-50th-anniversary-transcript.pdf#page=7"
+      }
+    ]
+  },
+  {
+    "id": "idxx",
+    "p": "r",
+    "label": "IDEXX 检验仪",
+    "kind": "q",
+    "note": "收容中心已经有机器，员工也学会了，后面就得买相配的耗材。那第一台机器怎么进门？",
+    "think": "县里有一份六年协议，厂商先提供机器。得顺着验收、开票和付款往下看。",
+    "fold": true,
+    "sources": [
+      {
+        "label": "为什么指定采购",
+        "url": "https://services.austintexas.gov/edims/document.cfm?id=387864#page=1"
+      },
+      {
+        "label": "签字合同",
+        "url": "https://sumterclerk.granicus.com/MetaViewer.php?clip_id=1986&meta_id=302842&view_id=2"
+      }
+    ]
+  },
+  {
+    "id": "commit",
+    "p": "idxx",
+    "label": "保底量也能打折",
+    "kind": "v",
+    "note": "有的采购花一美元可以抵两美元，第一年还留了余地。把表里的年度购买额简单乘六，会算错。",
+    "think": "机器先进了门，离客户真的把钱付完还有很久。",
+    "sources": [
+      {
+        "label": "采购条件",
+        "url": "https://www.sumtercountyfl.gov/AgendaCenter/ViewFile/Item/27761?fileID=68823#page=1"
+      }
+    ]
+  },
+  {
+    "id": "roper",
+    "p": "r",
+    "label": "Roper 的校园软件",
+    "kind": "v",
+    "note": "一张大学生缴学费的账单把路带到了校园软件。每卖一百美元，Roper 和 Graco 留下的税后营业利润很接近。",
+    "think": "把收购企业真花的钱放回去，两家需要的本钱差得很远。",
+    "sources": [
+      {
+        "label": "学校给学生的说明",
+        "url": "https://www.boisestate.edu/sfs/student-financial-services-faqs/credit-card-convenience-fees/"
+      },
+      {
+        "label": "Roper 年报",
+        "url": "https://www.sec.gov/Archives/edgar/data/882835/000088283526000009/rop-20251231.htm"
+      }
+    ]
+  },
+  {
+    "id": "tuition",
+    "p": "roper",
+    "label": "再收集几张学费单",
+    "kind": "x",
+    "note": "软件确实藏在不少人的日常里。按这轮统一算法，保留并购买来的商誉和无形资产，Roper 2025 年税后营业利润除以平均净投入约 6.3%。",
+    "think": "多找几所学校，也只能多知道几处在用。若能看见买下软件以后原有客户带来的现金，我再回来。",
+    "sources": [
+      {
+        "label": "校园软件收购",
+        "url": "https://www.sec.gov/Archives/edgar/data/882835/000088283526000009/rop-20251231.htm"
+      },
+      {
+        "label": "年报与收购成本",
+        "url": "https://www.sec.gov/Archives/edgar/data/882835/000088283526000009/rop-20251231.htm"
+      }
+    ]
+  }
+]

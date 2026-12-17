@@ -9,7 +9,7 @@
   {{ range slice "site" "chrome" "reading" "overlays" "ui-kit" }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" (printf "/notebook/%s.css" .) }}">{{ end }}
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/site.js" }}"></script>
   {{ if or .IsHome (eq .Section "blog") }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/blog.css" }}">{{ end }}
-  {{ if and (not .IsHome) (not (in (slice "notebook" "accounting" "forest") .Section)) }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/pages.css" }}">{{ end }}
+  {{ if and (not .IsHome) (not (in (slice "notebook" "accounting" "fieldnotes" "forest") .Section)) }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/pages.css" }}">{{ end }}
   <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/swiss-system.css" }}">
   {{ if eq .Section "notes" }}
   <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-notes.css" }}">
@@ -57,10 +57,18 @@
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-notes.js" }}"></script>
   {{ end }}
   {{ end }}
+  {{ if and (eq .Section "fieldnotes") (eq .Layout "register") }}
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/fieldnotes.css" }}">
+  <script type="module" src="{{ partial "notebook/asset.html" "/notebook/fieldnotes.js" }}"></script>
+  {{ else if or .IsHome (eq .Section "fieldnotes") }}
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/fieldnotes-tree.css" }}">
+  <script defer src="{{ partial "notebook/asset.html" "/notebook/d3-hierarchy.v3.min.js" }}"></script>
+  <script defer src="{{ partial "notebook/asset.html" "/notebook/fieldnotes-tree.js" }}"></script>
+  {{ end }}
   {{ if .IsHome }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/home.css" }}">
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/home.js" }}"></script>{{ end }}
 </head>
-<body class="notebook-app {{ if and (not (in (slice "notebook" "accounting" "forest") .Section)) (not .IsHome) }}legacy-page{{ end }}{{ if .IsHome }} is-home{{ end }}" data-lang="{{ .Lang }}">
+<body class="notebook-app {{ if and (not (in (slice "notebook" "accounting" "fieldnotes" "forest") .Section)) (not .IsHome) }}legacy-page{{ end }}{{ if .IsHome }} is-home{{ end }}" data-lang="{{ .Lang }}">
 <a class="skip-link" href="#main">{{ if eq .Lang "zh" }}跳到正文{{ else }}Skip to content{{ end }}</a>
 {{ partial "notebook/header.html" . }}
 <main id="main" class="site-main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
