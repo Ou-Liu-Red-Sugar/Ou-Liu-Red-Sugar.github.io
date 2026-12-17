@@ -64,9 +64,11 @@ MIN_SVG_SIZE = 500
 # Regex extractors
 # ----------------------------
 # 1) Hugo paired shortcode:
-#    {{< tikzcd >}} ... {{< /tikzcd >}}
+#    Include width/alt/caption attributes. Standalone hash references have
+#    no body and must not absorb the paired diagram that follows them.
 SHORTCODE_RE = re.compile(
-    r"{{<\s*tikzcd\s*>}}(.*?){{<\s*/\s*tikzcd\s*>}}",
+    r'{{<\s*tikzcd\b(?![^>]*\bhash\s*=)(?:[^>"]|"[^"]*")*>}}'
+    r'(.*?){{<\s*/\s*tikzcd\s*>}}',
     re.DOTALL | re.IGNORECASE,
 )
 

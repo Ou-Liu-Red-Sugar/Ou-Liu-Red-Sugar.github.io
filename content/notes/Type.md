@@ -42,6 +42,8 @@ Since $(\ell h^{-1})(hg^{-1})=\ell g^{-1}$, $q$ respects composition. Starting a
 \]
 {{< /example >}}
 
+Take the smallest nontrivial group $G=C_2=\{1,\sigma\}$. Which arrows lift from a point, and which lift from $EC_2$? When we pass to the strict fibre, do the two objects remain connected?
+
 {{< type-figure "eg" >}}
 
 The obstruction for $\ast\to BG$ lies in lifting: whenever $k\ne 1$, the downstairs isomorphism $k$ admits no lift in $\ast$. Replacing it with $q\colon EG\to BG$ allows every downstairs isomorphism to be lifted from a given source.
@@ -55,6 +57,8 @@ where both equalities hold strictly. The lift $\widetilde\alpha$ need not be uni
 {{< /definition >}}
 
 Given functors $q\colon E\to B$ and $f\colon A\to B$ between groupoids (or ordinary categories, taking the iso-pullback whose comparison arrows are isomorphisms), an object of the homotopy pullback is a triple $(e,a,\alpha\colon q(e)\xrightarrow{\sim} f(a))$ and a morphism is a pair of arrows making the comparison square commute. When $q$ is an isofibration, a lift $\widetilde\alpha\colon e\xrightarrow{\sim} e'$ of $\alpha$ supplies an isomorphism $(\widetilde\alpha,\mathrm{id}_a)\colon(e,a,\alpha)\xrightarrow{\sim}(e',a,\mathrm{id}_{f(a)})$ to an object coming from the strict pullback, so the natural functor from the strict pullback to the homotopy pullback is essentially surjective. Between two objects of the strict pullback, commutativity of the comparison square says precisely that the two arrows have the same image in $B$, making the functor fully faithful as well. Thus the strict and homotopy pullbacks are equivalent whenever one leg is an isofibration.
+
+{{< breakable-proof "pullback" >}}
 
 ## Dependent types and fibrations {#type-theory}
 
@@ -140,7 +144,13 @@ A second path induction (taking $\mathrm{refl}_{(x,z)}$ at reflexivity) yields a
 
 By the same principle, for a synthetic category $B$, sending $\mathrm{refl}_x$ to $\mathrm{id}_x$ extends to a comparison map $P(B)\to\operatorname{Iso}(B)$ over $B\times B$. Since $r\colon B\to P(B)$ is an equivalence and the Rezk axiom of the notes requires $B\to\operatorname{Iso}(B)$ to be an equivalence, two-out-of-three makes $P(B)\to\operatorname{Iso}(B)$ an equivalence. As both endpoint projections to $B\times B$ are fibrations, this is automatically a fibrewise equivalence; fixing the endpoints identifies the path space $x=_B y$ with the isomorphism space $\operatorname{Iso}_B(x,y)$.[^rezk]
 
-If path induction requires checking only reflexivity, and $BG$ has a single object, does that not force every $g\in G$ to equal $1$? The reason it does not is that while path induction fixes the source $x$, it lets **the target $y$ and the path $p$ vary together**: geometrically, the based path space $\sum_{y:B}(x=_B y)$ with free target is contractible onto $(x,\mathrm{refl}_x)$, whereas the loop space $x=_B x$ with both endpoints pinned is not. Although $BG$ has only one object, allowing the target to vary in a groupoid lets it move along arbitrary automorphisms $k$ (the arrows $g\to kg$ in $EG$), yielding the contractible groupoid $EG$; once both endpoints are pinned—leaving only identity arrows there—the strict fibre is the discrete groupoid $G$.
+If path induction needs only reflexivity and $BG$ has just one object, why does it not force every $g\in G$ to equal $1$? Path induction fixes the source $x$ but lets **the target $y$ and path $p$ vary together**. On the circle start at $x=1$ and make one turn along $p(t)=e^{2\pi it}$. Replacing $p(t)$ by $p(rt)$ keeps the first fraction $r$ of the path.
+
+{{< math-experiment "paths" >}}
+
+With a free endpoint, shortening paths contracts $\sum_{y:B}(x=_B y)$ onto $(x,\mathrm{refl}_x)$. Fix both endpoints at $x$ and the intermediate paths leave the loop space. In fact the winding number of a loop on the circle is invariant under based homotopy, so a single turn cannot deform into the constant loop of winding number zero.
+
+In $BG$ the sole object still admits arbitrary automorphisms $k$ along which the endpoint can move. These give the arrows $g\to kg$ in the contractible groupoid $EG$. Pin both ends, allowing only identities there, and the strict fibre is the discrete groupoid $G$.
 
 ## Mapping path spaces and weak factorisation {#mapping-path-spaces-and-weak-factorization}
 

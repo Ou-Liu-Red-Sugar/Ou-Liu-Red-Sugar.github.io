@@ -1,12 +1,8 @@
 ---
 aliases: ["/notes/"]
 title: "Mathematics notes"
-description: "Lecture notes, seminar talks and expository notes in algebra, geometry, topology and category theory."
+description: "Notes and seminar talks on K-theory, algebraic geometry, higher algebra, homotopy theory and probability."
 draft: false
 layout: notes
 categories: ["Notes"]
 ---
-
-## Archived online notes
-
-{{< notes_index >}}

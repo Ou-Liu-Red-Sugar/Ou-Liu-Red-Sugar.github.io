@@ -1,0 +1,48 @@
+{
+  "id": "braid",
+  "note": "HA",
+  "order": 90,
+  "symbol": "q",
+  "choices": [
+    "2",
+    "\\mathrm i",
+    "-1"
+  ],
+  "zh": {
+    "title": "交换两次的代价",
+    "condition": "对称",
+    "given": "设幺半范畴的编织 \\(c\\) 满足§条件。",
+    "step": "交换两个因子，再按同一方向交换一次，次序就复原了。",
+    "inference": "复合态射也回到恒等，即 \\(c_{Y,X}c_{X,Y}=1\\)。",
+    "final": "因此两股辫群的作用通过置换群 \\(S_2\\) 分解。",
+    "reason": "在分次复向量空间上，让次数为 \\(i,j\\) 的向量交换时乘上 \\(q^{ij}\\)。取两个一次向量，沿同一方向交换两次。",
+    "outcome": "",
+    "why": "为什么这仍然是编织？",
+    "detail": "一次跨过两个相邻因子，系数为 \\(q^{i(j+k)}\\)。分两次跨过，系数为 \\(q^{ij}q^{ik}\\)。二者相等，另一个变量也一样，这正好验证两条六边形公理。",
+    "cases": [
+      "两次同向交叉给出 \\(2^2=4\\)。若第二次走逆编织，系数才回到 \\(1\\)。",
+      "两次同向交叉给出 \\(\\mathrm i^2=-1\\)，次序相同，向量反号。",
+      "取 \\(q=-1\\) 就是分次符号规则。此时 \\(q^{2ij}=1\\)，对称性恢复。"
+    ],
+    "premise": "对称编织"
+  },
+  "en": {
+    "title": "The cost of two crossings",
+    "condition": "symmetric",
+    "given": "Suppose the braiding \\(c\\) of a monoidal category is §.",
+    "step": "Two crossings in the same direction restore the order of the factors.",
+    "inference": "They also restore the identity map, \\(c_{Y,X}c_{X,Y}=1\\).",
+    "final": "The two-strand braid action therefore factors through \\(S_2\\).",
+    "reason": "On graded complex vector spaces, multiply by \\(q^{ij}\\) when swapping degrees \\(i,j\\). Follow two vectors of degree one.",
+    "outcome": "",
+    "why": "Why is this still a braiding?",
+    "detail": "Crossing a pair of adjacent factors in one move contributes \\(q^{i(j+k)}\\). Two separate moves contribute \\(q^{ij}q^{ik}\\). These agree, and the same calculation in the other variable proves the second hexagon axiom.",
+    "cases": [
+      "Two positive crossings multiply by \\(2^2=4\\). Undoing the first crossing with its inverse gives \\(1\\).",
+      "Two crossings multiply by \\(\\mathrm i^2=-1\\). The order returns, but the sign changes.",
+      "At \\(q=-1\\) we recover the graded sign rule. Now \\(q^{2ij}=1\\) and the braiding is symmetric."
+    ],
+    "premise": "symmetry"
+  },
+  "keywords": "braiding Comm 六边形"
+}

@@ -1,0 +1,198 @@
+{{- $kind := .Get 0 | default "replicate" -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $uid := printf "bsg-%s-%d" $kind .Ordinal -}}
+{{- $label := "" -}}
+{{- if eq $kind "replicate" -}}
+  {{- $label = cond $zh "一步二叉树上的期权复制、真实上涨概率与市场报价" "One-step replication, up probability and quote" -}}
+{{- else if eq $kind "melt" -}}
+  {{- $label = cond $zh "二叉树步幅、Black–Scholes 价格与临近到期的对冲风险" "Binomial tree prices and hedging near expiry" -}}
+{{- else if eq $kind "curvature" -}}
+  {{- $label = cond $zh "Black–Scholes 曲率收益与时间衰减及做市商 Gamma 翻转" "Curvature, time decay and dealer gamma" -}}
+{{- else if eq $kind "smile" -}}
+  {{- $label = cond $zh "波动率微笑、隐含密度与蝶式价差" "Implied volatility, density and butterfly costs" -}}
+{{- else -}}
+  {{- errorf "bs-geometry-lab: unknown kind %q" $kind -}}
+{{- end -}}
+
+<figure class="bsg-fig bsg-{{ $kind }}" id="{{ $uid }}" data-bsg-kind="{{ $kind }}" data-bsg-lang="{{ $lang }}" aria-label="{{ $label }}">
+  <div class="bsg-guide tex2jax_ignore" id="{{ $uid }}-cap" data-bsg-caption>{{ if eq $kind "smile" }}{{ if $zh }}拖动竖线，对照同一行权价下的波动率和密度。{{ else }}Drag a guide to compare volatility and density at the same strike.{{ end }}{{ end }}</div>
+{{- if eq $kind "replicate" }}
+  <div class="bsg-controls tex2jax_ignore">
+    <div class="bsg-row">
+      <span class="bsg-group" role="group" aria-label="{{ if $zh }}实验模式{{ else }}Lab mode{{ end }}" data-bsg-ctrl="mode">
+        <button type="button" class="bsg-btn is-active" data-val="invent" aria-pressed="true">1 · {{ if $zh }}复制组合{{ else }}Replicate{{ end }} (Δ, <i>B</i>)</button>
+        <button type="button" class="bsg-btn" data-val="test" aria-pressed="false">2 · {{ if $zh }}改变概率 <i>p</i> 与报价{{ else }}Vary <i>p</i> and price{{ end }}</button>
+      </span>
+    </div>
+    <div class="bsg-row" data-bsg-panel="invent">
+      <span class="bsg-slider-field">
+        <label for="{{ $uid }}-delta">{{ if $zh }}股票仓位 Δ{{ else }}Shares Δ{{ end }}</label>
+        <input id="{{ $uid }}-delta" class="bsg-range" type="range" min="0" max="1" step="0.05" value="0.30" data-bsg-input="delta">
+        <output for="{{ $uid }}-delta" data-bsg-out="delta">0.30</output>
+      </span>
+      <span class="bsg-slider-field">
+        <label for="{{ $uid }}-cash">{{ if $zh }}现金 <i>B</i>{{ else }}Cash <i>B</i>{{ end }}</label>
+        <input id="{{ $uid }}-cash" class="bsg-range" type="range" min="-70" max="0" step="2" value="-20" data-bsg-input="cash">
+        <output for="{{ $uid }}-cash" data-bsg-out="cash">−20</output>
+      </span>
+      <button type="button" class="bsg-btn is-ghost" data-bsg-action="solve">{{ if $zh }}填入股数{{ else }}Set shares{{ end }}</button>
+    </div>
+    <div class="bsg-row" data-bsg-panel="test" hidden>
+      <span class="bsg-slider-field">
+        <label for="{{ $uid }}-prob">{{ if $zh }}真实上涨概率 <i>p</i>{{ else }}Up probability <i>p</i>{{ end }}</label>
+        <input id="{{ $uid }}-prob" class="bsg-range" type="range" min="0.10" max="0.90" step="0.05" value="0.70" data-bsg-input="prob">
+        <output for="{{ $uid }}-prob" data-bsg-out="prob">0.70</output>
+      </span>
+      <span class="bsg-group" role="group" aria-label="{{ if $zh }}市场报价{{ else }}Market quote{{ end }}" data-bsg-ctrl="quote">
+        <span class="bsg-lbl">{{ if $zh }}报价{{ else }}Quote{{ end }}</span>
+        <button type="button" class="bsg-btn is-active" data-val="12" aria-pressed="true">$12</button>
+        <button type="button" class="bsg-btn" data-val="16" aria-pressed="false">$16</button>
+        <button type="button" class="bsg-btn" data-val="8" aria-pressed="false">$8</button>
+      </span>
+    </div>
+  </div>
+{{- else if eq $kind "melt" }}
+  <div class="bsg-controls tex2jax_ignore">
+    <div class="bsg-row">
+      <span class="bsg-group" role="group" aria-label="{{ if $zh }}选择实验{{ else }}Choose an experiment{{ end }}" data-bsg-ctrl="experiment">
+        <button type="button" class="bsg-btn is-active" data-bsg-action="tree" aria-pressed="true">{{ if $zh }}步数与树价{{ else }}Tree convergence{{ end }}</button>
+        <button type="button" class="bsg-btn" data-bsg-action="pin" aria-pressed="false">{{ if $zh }}临近到期 · 10 分钟{{ else }}Near expiry · 10 min{{ end }}</button>
+      </span>
+    </div>
+    <div class="bsg-row" data-bsg-tree>
+      <span class="bsg-group" role="group" aria-label="{{ if $zh }}步幅标度 α{{ else }}Step scaling α{{ end }}" data-bsg-ctrl="alpha">
+        <span class="bsg-group-lbl">{{ if $zh }}步幅{{ else }}Step{{ end }}</span>
+        <button type="button" class="bsg-btn" data-val="1" aria-pressed="false"><span class="bsg-formula">Δt (α = 1)</span></button>
+        <button type="button" class="bsg-btn is-active" data-val="0.5" aria-pressed="true"><span class="bsg-formula">√Δt (α = ½)</span></button>
+        <button type="button" class="bsg-btn" data-val="0.25" aria-pressed="false"><span class="bsg-formula">(Δt)<sup>¼</sup> (α = ¼)</span></button>
+      </span>
+      <span class="bsg-sep" aria-hidden="true"></span>
+      <span class="bsg-group" role="group" aria-label="{{ if $zh }}树步数 N{{ else }}Tree steps N{{ end }}" data-bsg-ctrl="steps">
+        <span class="bsg-group-lbl"><i>N</i></span>
+        <button type="button" class="bsg-btn" data-val="1" aria-pressed="false">1</button>
+        <button type="button" class="bsg-btn is-active" data-val="4" aria-pressed="true">4</button>
+        <button type="button" class="bsg-btn" data-val="16" aria-pressed="false">16</button>
+        <button type="button" class="bsg-btn" data-val="64" aria-pressed="false">64</button>
+        <button type="button" class="bsg-btn" data-val="inf" aria-pressed="false">{{ if $zh }}BS 基准{{ else }}BS reference{{ end }}</button>
+      </span>
+    </div>
+    <button type="button" class="bsg-parameters" data-bsg-action="parameters" aria-expanded="false" aria-controls="{{ $uid }}-parameters">
+      <span>{{ if $zh }}调整现价和期限{{ else }}Adjust spot and maturity{{ end }}</span>
+      <span class="tex2jax_ignore" data-bsg-values></span>
+    </button>
+    <div class="bsg-row" id="{{ $uid }}-parameters" data-bsg-parameters hidden>
+      <span class="bsg-slider-field">
+        <label for="{{ $uid }}-time">{{ if $zh }}剩余期限 <i>T</i>{{ else }}Maturity <i>T</i>{{ end }}</label>
+        <input id="{{ $uid }}-time" class="bsg-range" type="range" min="0.01" max="1.50" step="0.01" value="1.00" data-bsg-input="time">
+        <output for="{{ $uid }}-time" data-bsg-out="time">1.00 y</output>
+      </span>
+      <span class="bsg-slider-field">
+        <label for="{{ $uid }}-spot">{{ if $zh }}现价 <i>S</i>{{ else }}Spot <i>S</i>{{ end }}</label>
+        <input id="{{ $uid }}-spot" class="bsg-range" type="range" min="60" max="140" step="0.5" value="100" data-bsg-input="spot">
+        <output for="{{ $uid }}-spot" data-bsg-out="spot">100</output>
+      </span>
+    </div>
+    <div class="bsg-row" data-bsg-pin hidden>
+      <span class="bsg-group" role="group" aria-label="{{ if $zh }}比较行权价两侧{{ else }}Compare both sides of the strike{{ end }}">
+        <span class="bsg-group-lbl">{{ if $zh }}比较现价{{ else }}Compare spot{{ end }}</span>
+        {{ range slice "99.5" "100" "100.5" }}
+          <button class="bsg-btn" type="button" data-bsg-spot="{{ . }}" aria-pressed="false">{{ . }}</button>
+        {{ end }}
+      </span>
+    </div>
+  </div>
+{{- else if eq $kind "curvature" }}
+  <div class="bsg-controls tex2jax_ignore">
+    <div class="bsg-row">
+      <span class="bsg-group" role="group" aria-label="{{ if $zh }}曲率视角{{ else }}Curvature view{{ end }}" data-bsg-ctrl="mode">
+        <button type="button" class="bsg-btn is-active" data-val="carry" aria-pressed="true">A · {{ if $zh }}曲率与时间衰减{{ else }}Curvature &amp; decay{{ end }}</button>
+        <button type="button" class="bsg-btn" data-val="flip" aria-pressed="false">B · {{ if $zh }}做市商 Γ 翻转{{ else }}Dealer Γ flip{{ end }}</button>
+      </span>
+    </div>
+    <div class="bsg-row" data-bsg-panel="carry">
+      <span class="bsg-slider-field" data-bsg-side="left">
+        <label for="{{ $uid }}-ds"><b>{{ if $zh }}左图{{ else }}Left{{ end }}</b> {{ if $zh }}股价变动 Δ<i>S</i>{{ else }}Shock Δ<i>S</i>{{ end }}</label>
+        <input id="{{ $uid }}-ds" class="bsg-range" type="range" min="-20" max="20" step="1" value="12" data-bsg-input="ds">
+        <output for="{{ $uid }}-ds" data-bsg-out="ds">+12</output>
+      </span>
+      <span class="bsg-slider-field" data-bsg-side="right">
+        <label for="{{ $uid }}-sreal"><b>{{ if $zh }}右图{{ else }}Right{{ end }}</b> {{ if $zh }}实现波动率 <i>σ</i><sub>real</sub>{{ else }}Realised <i>σ</i><sub>real</sub>{{ end }}</label>
+        <input id="{{ $uid }}-sreal" class="bsg-range" type="range" min="5" max="50" step="1" value="35" data-bsg-input="sreal">
+        <output for="{{ $uid }}-sreal" data-bsg-out="sreal">35%</output>
+      </span>
+      <button type="button" class="bsg-btn is-ghost" data-bsg-action="eq">{{ if $zh }}平衡点 (25%){{ else }}BS Balance (25%){{ end }}</button>
+    </div>
+    <div class="bsg-row" data-bsg-panel="flip" hidden>
+      <span class="bsg-slider-field">
+        <label for="{{ $uid }}-fspot">{{ if $zh }}现货 <i>S</i>{{ else }}Spot <i>S</i>{{ end }}</label>
+        <input id="{{ $uid }}-fspot" class="bsg-range" type="range" min="80" max="120" step="0.5" value="106" data-bsg-input="fspot">
+        <output for="{{ $uid }}-fspot" data-bsg-out="fspot">106.0</output>
+      </span>
+      <span class="bsg-group" role="group" aria-label="{{ if $zh }}快速定位{{ else }}Quick spot jumps{{ end }}" data-bsg-ctrl="jump">
+        <button type="button" class="bsg-btn" data-val="90">90 (−Γ)</button>
+        <button type="button" class="bsg-btn" data-val="100">100 {{ if $zh }}翻转点{{ else }}Flip{{ end }}</button>
+        <button type="button" class="bsg-btn" data-val="108">108 (+Γ)</button>
+      </span>
+    </div>
+  </div>
+{{- else }}
+  <div class="bsg-controls tex2jax_ignore">
+    <div class="bsg-row">
+      <span class="bsg-group" role="group" aria-label="{{ if $zh }}波动率模型{{ else }}Market model presets{{ end }}" data-bsg-ctrl="preset">
+        <button type="button" class="bsg-btn" data-val="flat" aria-pressed="false">{{ if $zh }}常波动 BS{{ else }}Flat BS{{ end }}</button>
+        <button type="button" class="bsg-btn is-active" data-val="jump" aria-pressed="true">{{ if $zh }}暴跌跳跃 (左偏){{ else }}Crash jump{{ end }}</button>
+        <button type="button" class="bsg-btn" data-val="mix" aria-pressed="false">{{ if $zh }}双体制 (微笑){{ else }}Two regimes{{ end }}</button>
+        <button type="button" class="bsg-btn" data-val="arb" aria-pressed="false">{{ if $zh }}凸性失效{{ else }}Break convexity{{ end }}</button>
+        <button type="button" class="bsg-btn" data-val="manual" aria-pressed="false">{{ if $zh }}手动调节{{ else }}Manual{{ end }}</button>
+      </span>
+    </div>
+    <div class="bsg-row" data-bsg-manual hidden>
+      <span class="bsg-slider-field">
+        <label for="{{ $uid }}-skew">{{ if $zh }}斜率 <i>s</i>{{ else }}Skew <i>s</i>{{ end }}</label>
+        <input id="{{ $uid }}-skew" class="bsg-range" type="range" min="-0.20" max="0.12" step="0.01" value="-0.06" data-bsg-input="skew">
+        <output for="{{ $uid }}-skew" data-bsg-out="skew">−0.06</output>
+      </span>
+      <span class="bsg-slider-field">
+        <label for="{{ $uid }}-curv">{{ if $zh }}曲率 <i>κ</i>{{ else }}Curvature <i>κ</i>{{ end }}</label>
+        <input id="{{ $uid }}-curv" class="bsg-range" type="range" min="-0.20" max="0.12" step="0.01" value="0.04" data-bsg-input="curv">
+        <output for="{{ $uid }}-curv" data-bsg-out="curv">+0.04</output>
+      </span>
+    </div>
+    <div class="bsg-row">
+      <span class="bsg-slider-field bsg-strike">
+        <label for="{{ $uid }}-strike">{{ if $zh }}行权价{{ else }}Strike{{ end }} <i>K</i></label>
+        <input id="{{ $uid }}-strike" class="bsg-range" type="range" min="60" max="140" step="1" value="100" data-bsg-input="strike">
+        <output for="{{ $uid }}-strike" data-bsg-out="strike">100</output>
+      </span>
+      <button type="button" class="bsg-btn is-ghost" data-bsg-action="worst" hidden>{{ if $zh }}找最低点{{ else }}Find minimum{{ end }}</button>
+    </div>
+  </div>
+{{- end }}
+  {{/* One renderer for curves and scales. Keep a worked example if it cannot load. */}}
+  <div class="bsg-example tex2jax_ignore">
+    {{- if eq $kind "replicate" }}
+      <div>{{ if $zh }}上涨{{ else }}Up{{ end }}　0.60 × 130 − 48 = <b>30</b></div>
+      <div>{{ if $zh }}下跌{{ else }}Down{{ end }}　0.60 × 80 − 48 = <b>0</b></div>
+      <div>{{ if $zh }}今天买入 0.60 股，借入 48 美元，成本为 12 美元。两种情况下，组合的终值都等于期权的赔付。{{ else }}Buying 0.60 shares and borrowing $48 costs $12 today. This portfolio matches the call in both states.{{ end }}</div>
+    {{- else if eq $kind "melt" }}
+      <div>{{ if $zh }}现价和行权价都是 100 美元，期限一年，年波动率 25%，利率为零。取 α = ½，增加步数，树价逐渐接近 Black–Scholes 价格 9.95 美元。{{ else }}Spot and strike are both $100, with one year to expiry, 25% volatility and zero interest. At α = ½ the tree prices approach the Black–Scholes price of $9.95.{{ end }}</div>
+      <div class="bsg-series">
+        {{ range $n, $price := slice "$12.44" "$9.35" "$9.79" "$9.91" }}
+          <span>{{ index (slice 1 4 16 64) $n }} {{ if $zh }}步{{ else if eq $n 0 }}step{{ else }}steps{{ end }} <b>{{ $price }}</b></span>
+        {{ end }}
+      </div>
+    {{- else if eq $kind "curvature" }}
+      <div>{{ if $zh }}股价从 100 美元涨至 112 美元，单份期权的价格比切线估价高 <b>2.03 美元</b>。{{ else }}When spot rises from $100 to $112, one call is worth <b>$2.03</b> more than its tangent estimate.{{ end }}</div>
+      <div>{{ if $zh }}另按隐含波动率 25%、实现波动率 35% 估算，每 100 份期权每天的曲率收益为 7.74 美元，扣掉时间衰减 3.95 美元，净收益约 <b>3.79 美元</b>。{{ else }}With 25% implied and 35% realised volatility, the daily estimate for 100 calls is $7.74 from curvature, less $3.95 in time decay, or <b>$3.79</b> net.{{ end }}</div>
+    {{- else }}
+      <div>{{ if $zh }}在 Merton 跳跃模型的例子里，行权价为 100 美元时，隐含波动率为 23.8%。两旁各取相隔 0.50 美元的报价，蝶式价差的成本为正。{{ else }}In the Merton jump example, implied volatility is 23.8% at a strike of $100. Using neighbouring quotes $0.50 away gives a positive butterfly cost.{{ end }}</div>
+      <div>7.71056 − 2 × 7.42414 + 7.14401 ≈ <b>$0.00629</b></div>
+    {{- end }}
+  </div>
+  <svg class="bsg-frame{{ if ne $kind "replicate" }} bsg-draggable{{ end }}" viewBox="{{ if eq $kind "replicate" }}0 0 426 182{{ else }}0 0 520 252{{ end }}" role="img" aria-label="{{ $label }}" aria-describedby="{{ $uid }}-cap">
+    <g data-bsg-layer="dynamic"></g>
+  </svg>
+  <div class="bsg-readout tex2jax_ignore" data-bsg-readout></div>
+  <div class="bsg-sr-only tex2jax_ignore" role="status" aria-live="polite" aria-atomic="true" data-bsg-status></div>
+</figure>

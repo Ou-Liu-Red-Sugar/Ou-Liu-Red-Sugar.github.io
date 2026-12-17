@@ -1,0 +1,66 @@
+{
+  "id": "sphere",
+  "note": "AlgebraicKTheory",
+  "order": 20,
+  "choices": [
+    "pole",
+    "along",
+    "equator"
+  ],
+  "zh": {
+    "title": "球面上的稳定自由模",
+    "condition": "在北极处局部化",
+    "given": "设 \\(R\\) 是单位球面上的多项式函数环，\\(P\\) 是多项式切向量场组成的模。补上径向场，就有 \\(P\\oplus R\\cong R^3\\)。现在§。",
+    "step": "把北极的两支正交单位切向量投到各点的切平面，得到向量场 \\(u,v\\)。",
+    "inference": "它们在北极张成切平面。由 Nakayama 引理，\\(u,v\\) 生成整个模。",
+    "final": "局部化后的模是秩二射影模，这两个生成元恰好构成一组基。",
+    "reason": "从北极走到赤道，哪一支向量缩成了零？",
+    "outcome": "",
+    "buttons": [
+      "北极",
+      "途中",
+      "赤道"
+    ],
+    "cases": [
+      "在北极，两支向量就是原来选的基。",
+      "蓝色的 \\(u\\) 缩短了一半，它和绿色的 \\(v\\) 仍能张成整个切平面。",
+      "在这个赤道点，\\(u=0\\)。切平面仍有两维，这一对向量却只能张成一条线。"
+    ],
+    "why": "换一组向量场，能在整个球面上成立吗？",
+    "detail": "若 \\(P\\) 有一组基，其中任何一支在每一点都非零。把它归一化，得到单位切向量场 \\(w(p)\\)。沿着 \\(\\cos(\\pi t)p+\\sin(\\pi t)w(p)\\) 走，\\(0\\le t\\le 1\\)，球面的恒等映射就连续变成了对径映射。可是这两个映射的度分别为 \\(1\\) 和 \\(-1\\)。因此 \\(P\\) 不自由，尽管它在 \\(K_0(R)\\) 中的类等于 \\(2[R]\\)。",
+    "localTitle": "Nakayama 怎样从一点推到局部？",
+    "localText": "记北极为 \\(N\\)，在 \\(N\\) 取值为零的函数组成极大理想 \\(\\mathfrak m\\)。模掉 \\(\\mathfrak m\\) 就是只看向量场在 \\(N\\) 的值。令 \\(C=P/(Ru+Rv)\\)，它记录这两支向量场在模里还生成不了的部分。北极的两支向量已经张满，所以 \\(C/\\mathfrak m C=0\\)。局部化后，Nakayama 引理给出 \\(C_{\\mathfrak m}=0\\)。于是 \\(R_{\\mathfrak m}^2\\to P_{\\mathfrak m}\\) 满射且分裂，对核再用一次引理就得到同构。",
+    "formula": "在 \\(R=\\mathbb R[x,y,z]/(x^2+y^2+z^2-1)\\) 里记 \\(p=(x,y,z)\\)。取内积 \\(w\\mapsto p\\cdot w\\) 的核就是 \\(P\\)，且 \\(p\\cdot p=1\\)，所以径向场分裂出一份 \\(R\\)。两支投影是 \\(u=e_1-xp\\) 和 \\(v=e_2-yp\\)，算出 \\(\\det(u,v,p)=z\\)。北极处 \\(z=1\\)，在局部环里可以除以 \\(z\\)。到了赤道，\\(z=0\\)，这一步就失效了。",
+    "premise": "北极处局部化"
+  },
+  "en": {
+    "title": "Fields on a sphere",
+    "condition": "localise at the North Pole",
+    "given": "Let \\(R\\) be the coordinate ring of the real unit sphere and \\(P\\) its module of polynomial tangent fields. Adding the radial field gives \\(P\\oplus R\\cong R^3\\). First, §.",
+    "step": "Project the pole’s orthonormal basis onto each tangent plane to get \\(u,v\\).",
+    "inference": "They span at the pole. By Nakayama’s lemma they generate the whole module.",
+    "final": "Two generators of this rank-two projective module form a basis.",
+    "reason": "Which vector vanishes at the equator?",
+    "outcome": "",
+    "buttons": [
+      "Pole",
+      "Partway",
+      "Equator"
+    ],
+    "cases": [
+      "At the pole we have the original basis.",
+      "The blue vector \\(u\\) is half as long. The pair still spans the plane.",
+      "Here \\(u=0\\). The pair spans a line, but the tangent plane is still two-dimensional."
+    ],
+    "why": "Could any pair work globally?",
+    "detail": "A basis vector would be nonzero everywhere. Normalise it to a unit tangent field \\(w(p)\\). The formula \\(\\cos(\\pi t)p+\\sin(\\pi t)w(p)\\), for \\(0\\le t\\le 1\\), would deform the identity on the sphere into the antipodal map. Their degrees are \\(1\\) and \\(-1\\). Thus \\(P\\) is not free, even though its class in \\(K_0(R)\\) is \\(2[R]\\).",
+    "localTitle": "How does Nakayama pass from one point to a local basis?",
+    "localText": "Write \\(\\mathfrak m\\) for the maximal ideal of functions vanishing at the North Pole \\(N\\). Reduction modulo \\(\\mathfrak m\\) evaluates a field at \\(N\\). The quotient \\(C=P/(Ru+Rv)\\) measures what the two fields fail to generate. They span at the pole, so \\(C/\\mathfrak m C=0\\). After localisation, Nakayama gives \\(C_{\\mathfrak m}=0\\). The surjection \\(R_{\\mathfrak m}^2\\to P_{\\mathfrak m}\\) splits. Apply the lemma once more to its kernel to get an isomorphism.",
+    "formula": "In \\(R=\\mathbb R[x,y,z]/(x^2+y^2+z^2-1)\\), write \\(p=(x,y,z)\\). Then \\(P\\) is the kernel of \\(w\\mapsto p\\cdot w\\). The radial field splits off a copy of \\(R\\) since \\(p\\cdot p=1\\). The projections \\(u=e_1-xp\\) and \\(v=e_2-yp\\) satisfy \\(\\det(u,v,p)=z\\). At the pole \\(z=1\\), so we can divide by \\(z\\) locally. On the equator \\(z=0\\).",
+    "premise": "localisation at the pole"
+  },
+  "source": "https://kconrad.math.uconn.edu/blurbs/linmultialg/stablyfree.pdf#page=1",
+  "credit": "Keith Conrad, Stably Free Modules, Thm. 1.1",
+  "initial": 2,
+  "keywords": "Nakayama 毛球定理 hairy ball theorem tangent fields"
+}

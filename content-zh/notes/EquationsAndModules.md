@@ -2,7 +2,7 @@
 title: "从方程的解到拟凝聚模"
 slug: from-equations-to-quasi-coherent-modules
 date: 2026-12-15
-lastmod: 2026-12-16
+lastmod: 2026-12-17
 isCJKLanguage: true
 math: true
 draft: false
@@ -28,13 +28,13 @@ comments: true
 
 {{< equations-figure "points" >}}
 
-按通常拓扑绘出复点时，将正方形的对边沿箭头同向黏合得到一条椭圆曲线的复环面，删去无穷远点 $O$ 后就是这条仿射曲线的复点空间。复共轭的不动点迹给出两条蓝线：上方闭环对应实曲线的卵形支，下方缺去 $O$ 的开弧对应无界分支。[^curve]
+切到展开图，沿箭头同向黏合正方形的两组对边，就得到一个环面。删去无穷远点 $O$，剩下的就是这条仿射曲线的复点空间。展开图里的两条横线标出了复共轭的不动点。上面那条黏成一个闭环，对应实曲线的卵形支。下面那条黏合后缺了 $O$，对应无界支。[^curve]
 
 现在先不管具体环上的拓扑，只留各个环里的解集。对任意交换环 $R$，记
 \[
     X(R)=\{(a,b)\in R^2\mid b^2=a^3-a\}.
 \]
-图中解集之间的包含箭头来自环包含 $\mathbb Q\hookrightarrow\mathbb R\hookrightarrow\mathbb C$。对任意环同态 $\varphi\colon R\to S$，将其作用在方程 $b^2=a^3-a$ 两端，便诱导出映射
+图中解集之间的包含关系来自环包含 $\mathbb Q\hookrightarrow\mathbb R\hookrightarrow\mathbb C$。对任意环同态 $\varphi\colon R\to S$，将其作用在方程 $b^2=a^3-a$ 两端，便诱导出映射
 \[
     X(\varphi)\colon X(R)\longrightarrow X(S),
     \qquad (a,b)\longmapsto(\varphi(a),\varphi(b)).
@@ -240,7 +240,7 @@ $X\in\mathsf{PStk}_k$ 上的一个**模** $M$ 为每个 $(R,x)\in\operatorname{E
 对每个交换环 $R$，记 $\mathcal M(R)=\mathsf{Mod}_R^{\simeq}$ 为 $R$-模及其同构构成的群胚；纯量扩张将其组织为群胚值预叠。按定义，$\mathsf{QCoh}(X)^{\simeq}\simeq\Hom_{\mathsf{PStk}^{\mathrm{gpd}}}(X,\mathcal M)$，2-余极限的泛性质先对 $\mathcal M$ 给出核心群胚的等价。为涵盖未必可逆的模同态，改取箭头群胚 $\mathcal M_{\mathrm{arr}}(R)\coloneqq(\mathsf{Mod}_R^{[1]})^{\simeq}$：其对象为任意 $R$-模同态，态射为两侧竖边均为同构的交换方块；同样的泛性质给出箭头群胚的等价，从而拉回是范畴等价。
 {{< /proof >}}
 
-为直接从已知的 $\mathsf{QCoh}(\ast)\simeq\mathsf{Ab}$ 算出 $\mathsf{QCoh}(BG)$，我们将 {{< thmref "lem-qcoh-colimit" >}} 用到 $BG=\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}}G^{\times n}$ 上。每一份 $\ast$ 上的拟凝聚模就是一个 Abel 群，因而在第 $n$ 阶只需给出以 $G^{\times n}$ 为指标的一族 Abel 群，即
+为直接从已知的 $\mathsf{QCoh}(\ast)\simeq\mathsf{Ab}$（{{< thmref "prop-affine-module" >}}）算出 $\mathsf{QCoh}(BG)$，我们将 {{< thmref "lem-qcoh-colimit" >}} 用到 $BG=\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}}G^{\times n}$ 上。每一份 $\ast$ 上的拟凝聚模就是一个 Abel 群，因而在第 $n$ 阶只需给出以 $G^{\times n}$ 为指标的一族 Abel 群，即
 \[
     \mathsf{QCoh}(BG)\simeq
       \lim_{[n]\in\Delta}\Fun(G^{\times n},\mathsf{Ab}),
@@ -260,15 +260,13 @@ $X\in\mathsf{PStk}_k$ 上的一个**模** $M$ 为每个 $(R,x)\in\operatorname{E
 {{< proposition id="prop-bg" title="群胚上的拟凝聚模与群表示" >}}
 对任意离散群 $G$，存在典范范畴等价
 \[
-    \mathsf{QCoh}(BG)
-      \simeq\lim_{[n]\in\Delta}\Fun(G^{\times n},\mathsf{Ab})
-      \simeq\Fun(BG,\mathsf{Ab})
+    \mathsf{QCoh}(BG)\simeq\Fun(BG,\mathsf{Ab})
       \simeq\mathsf{Rep}_{\mathbb Z}(G),
 \]
 其中 $\mathsf{Rep}_{\mathbb Z}(G)$ 为 $G$ 在任意 Abel 群上的表示范畴。若改在任意基环 $k$ 上定义常值分类预叠 $BG_k$，同一计算将 $\mathsf{Ab}$ 替换为 $\mathsf{Mod}_k$ 即得 $\mathsf{QCoh}(BG_k)\simeq\mathsf{Rep}_k(G)$。
 {{< /proposition >}}
 
-例如取二阶循环群 $G=C_2=\{1,\sigma\}$，把唯一对象 $\bullet$ 送到 $\mathbb Z$。由于 $\sigma^2=1$，仅有平凡表示 $\rho(\sigma)=+1$ 与符号表示 $\rho(\sigma)=-1$ 两种作用，它们在 2-单形 $(\sigma,\sigma)$ 上的行为对比如下。
+在 $M=\mathbb Z^3$ 上，让 $S_3$ 置换三个基向量，即 $\rho(g)e_i=e_{g(i)}$。先做 $g$ 再做 $h$，就要把 $g(i)$ 当作 $h$ 的输入。于是复合写作 $hg$，先做的 $g$ 写在右边。
 
 {{< equations-figure "action" >}}
 
@@ -276,7 +274,7 @@ $X\in\mathsf{PStk}_k$ 上的一个**模** $M$ 为每个 $(R,x)\in\operatorname{E
 \[
     \Gamma(BG,M)\simeq M^G.
 \]
-对 $C_2$ 的平凡表示，全体整数都是整体截面；对符号表示，条件化为 $-m=m$，只剩下零截面。
+再取 $C_2=\{1,\sigma\}$ 作用在 $\mathbb Z$ 上。平凡作用 $\rho(\sigma)=+1$ 和符号作用 $\rho(\sigma)=-1$ 都满足 $\rho(\sigma)^2=1$。整体截面要求作用一次就保持不动，所以前者给出全体整数，后者要求 $-m=m$，只剩零截面。
 
 ## 叠与局部求解 {#stacks}
 
@@ -346,6 +344,10 @@ $\Spec R$ 上的**筛**（sieve）是一个子函子 $\mathcal U\hookrightarrow\
       \prod_{i,j}X(S_i\otimes_R S_j)\right),
 \]
 即使覆盖族只有单个同态 $R\to S$，右端仍保留 $X(S)\rightrightarrows X(S\otimes_R S)$ 这一对箭头。
+
+在 $k[t]$ 上乘 $t^2$ 是单射。与一个 $k[t]$-模 $M$ 取张量积后，得到的是在 $M$ 上乘 $t^2$ 的映射。它还一定是单射吗？
+
+{{< breakable-proof "flat" >}}
 
 ### $\tau$-叠与仿射概形的下降 {#tau-equations}
 

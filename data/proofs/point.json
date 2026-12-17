@@ -1,0 +1,43 @@
+{
+  "id": "point",
+  "note": "EfimovKTheory",
+  "order": 30,
+  "choices": [
+    "I",
+    "J"
+  ],
+  "zh": {
+    "title": "支集只有一个点的层",
+    "condition": "孤立点",
+    "given": "设 \\(p\\) 是 Hausdorff 空间 \\(X\\) 的一个§。沿包含 \\(i:\\{p\\}\\hookrightarrow X\\) 取 \\(\\delta=i_*\\mathbb S\\)。",
+    "step": "\\(\\delta\\) 的支集是紧的，每个茎都是有限谱。",
+    "inference": "单点 \\(\\{p\\}\\) 开闭，所以 \\(i_*\\mathbb S\\) 也可以看成沿开集的零延拓。零延拓是限制的左伴随，故映射谱 \\(\\mathrm{Hom}(\\delta,F)\\simeq F_p\\)。",
+    "final": "取茎与滤过余极限交换，因此 \\(\\delta\\) 是紧对象。",
+    "reason": "在 \\((-1/n,1/n)\\) 里取含原点的开区间 \\(I\\)，再取避开原点的开子区间 \\(J\\subset I\\)。限制到 \\(J\\) 时，哪一行的截面变成了零？",
+    "outcome": "在 \\(F_n\\) 这一行，限制是等价。在 \\(\\delta\\) 这一行，限制把所有截面送到零。",
+    "why": "这怎样排除了 \\(\\mathrm{id}_\\delta\\) 的分解？",
+    "detail": "设有层态射 \\(f:\\delta\\to F_n\\)。先在 \\(I\\) 上用 \\(f\\)，再限制到 \\(J\\)，结果和先限制再用 \\(f\\) 一样，都是零。可 \\(F_n(I)\\to F_n(J)\\) 是等价，所以 \\(f\\) 在 \\(I\\) 上已经为零。让 \\(I\\) 缩到原点，\\(f\\) 在原点的茎上也为零。这样一来，无论后面接哪条 \\(F_n\\to\\delta\\)，都得不到恒等映射。",
+    "buttons": [
+      "含原点的 \\(I\\)",
+      "避开原点的 \\(J\\)"
+    ]
+  },
+  "en": {
+    "title": "A sheaf supported at one point",
+    "condition": "isolated",
+    "given": "Let \\(p\\) be an § point of a Hausdorff space \\(X\\). Write \\(\\delta=i_*\\mathbb S\\) for \\(i:\\{p\\}\\hookrightarrow X\\).",
+    "step": "Its support is compact and every stalk is a finite spectrum.",
+    "inference": "As \\(\\{p\\}\\) is clopen, \\(i_*\\mathbb S\\) is also extension by zero from the open set. This left adjoint to restriction gives the mapping spectrum \\(\\mathrm{Hom}(\\delta,F)\\simeq F_p\\).",
+    "final": "Stalks preserve filtered colimits, so \\(\\delta\\) is compact.",
+    "reason": "Take an open interval \\(I\\) about zero inside \\((-1/n,1/n)\\), then a subinterval \\(J\\) missing zero. Which row loses its sections on restriction to \\(J\\)?",
+    "outcome": "Restriction is an equivalence for \\(F_n\\). For \\(\\delta\\) it sends every section to zero.",
+    "why": "Why can’t \\(\\mathrm{id}_\\delta\\) factor through \\(F_n\\)?",
+    "detail": "For a sheaf map \\(f:\\delta\\to F_n\\), applying \\(f\\) over \\(I\\) and then restricting to \\(J\\) gives zero, since we can restrict first. But \\(F_n(I)\\to F_n(J)\\) is an equivalence. Thus \\(f\\) is zero on sections over \\(I\\). Shrinking \\(I\\) to the origin shows that the stalk map there is zero. No composite with a map back to \\(\\delta\\) can be the identity.",
+    "buttons": [
+      "\\(I\\) contains zero",
+      "\\(J\\) misses zero"
+    ]
+  },
+  "source": "https://math.uchicago.edu/~drinfeld/Write-ups/Locally%20compact%20spaces.pdf#page=4",
+  "credit": "Vladimir Drinfeld, Compact objects of Sh(X)"
+}

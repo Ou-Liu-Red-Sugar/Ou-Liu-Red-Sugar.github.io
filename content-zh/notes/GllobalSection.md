@@ -2,7 +2,7 @@
 title: "作为层化的层上同调"
 slug: sheaf-cohomology-as-sheafification
 date: 2025-12-27
-lastmod: 2026-12-16
+lastmod: 2026-12-17
 isCJKLanguage: true
 math: true
 draft: false
@@ -109,9 +109,11 @@ comments: true
     M(W)=\Map_{\mathcal D(W)}(\mathcal O_W,\mathcal F|_W[1])
         \simeq\Omega^\infty\bigl(\Gamma(W,\mathcal F)[1]\bigr),
 \]
-其中 $\Omega^\infty$ 取稳定对象的底层空间，保留其全部非负次同伦群（即 $\pi_k(\Omega^\infty E)\simeq\pi_k(E)$，$k\ge 0$），而 $[1]$ 为纬悬（$\pi_{k+1}(E[1])\simeq\pi_k(E)$）。Mayer–Vietoris 方块把 $M(X)$ 写成 $M(U)$ 与 $M(V)$ 在 $M(U\cap V)$ 上的同伦拉回：在 $U$ 与 $V$ 上都取零态射后，还须在交集 $U\cap V$ 上指定一条从零到零的同伦，即以零为基点的环路。
+其中 $\Omega^\infty$ 取稳定对象的底层空间，保留其全部非负次同伦群（即 $\pi_k(\Omega^\infty E)\simeq\pi_k(E)$，$k\ge 0$），而 $[1]$ 为纬悬（$\pi_{k+1}(E[1])\simeq\pi_k(E)$）。移位 $[1]$ 是等价，$\Omega^\infty$ 是右伴随，两者都保拉回。因此 Mayer–Vietoris 方块把 $M(X)$ 写成 $M(U)$ 与 $M(V)$ 在 $M(U\cap V)$ 上的同伦拉回：在 $U$ 与 $V$ 上都取零态射后，还须在交集 $U\cap V$ 上指定一条从零到零的同伦，即以零为基点的环路。
 
 由 $\pi_1(M(W),0)\simeq\pi_0\Gamma(W,\mathcal F)=\mathcal F(W)$ 可知，交集上的截面 $\omega$ 恰好给出一个环路类：沿常值环路黏合得到零态射，沿 $\omega$ 黏合则得到 $\alpha$。若一个整体态射在两张图上都零同伦，改动两边选取的零同伦会使交集上的环路类相差一个 $\delta(s_U,s_V)$，这正对应正合列中的 $\operatorname{coker}\delta$。一旦在每个开集上先取 $\pi_0 M(W)=H^1(W,\mathcal F)$，交集上的环路信息便随之抹去。
+
+{{< math-experiment "gluing" >}}
 
 ### 导出 Čech 复形 {#derived-cech}
 
@@ -183,8 +185,11 @@ comments: true
 
 回到 $S=\prod_{i=1}^r A_{f_i}$。每个 $A_{f_i}$ 都是 $S$ 作为 $A$-模的回缩，因而属于 $\langle S\rangle$。令
 \[
-    K_i=\operatorname{fib}(A\to A_{f_i}),\qquad
-    E_j=K_1\otimes_A\cdots\otimes_A K_j,\quad E_0=A.
+    \begin{gathered}
+        K_i = \operatorname{fib}(A\to A_{f_i}), \\
+        E_j = K_1\otimes_A\cdots\otimes_A K_j, \\
+        E_0 = A.
+    \end{gathered}
 \]
 在任一 $f_i$ 处局部化时，$K_i$ 消失从而整个张量积 $E_r$ 消失；因为 $f_1,\ldots,f_r$ 在 $\pi_0 A$ 中生成单位理想，每个同伦群 $\pi_q E_r$ 作为 $\pi_0 A$-模在各 $f_i$ 处局部化均为零，故必为零，从而 $E_r=0$。另一方面余纤维列
 \[
@@ -373,6 +378,10 @@ $B\in\mathrm{CAlg}(\mathcal C)$ 可下降，当且仅当增广 $\mathbf 1\to B^\
 \]
 连接同态 $\partial$ 因而成为同构，两张图上零态射的全体黏合方式与 $k$ 一一对应，沿 $c\omega$ 黏合恰好得到 $c\alpha$。
 
+更一般地，把扭曲换成 $\mathcal O_X(-2m)$（$m\ge 1$），一旦离开仿射概形，非零的一阶上同调会怎样挡住局部原像拼成整体截面？
+
+{{< breakable-proof "cech" >}}
+
 从微分形式的观点看，由 $du=-t^{-2}dt$ 可知两张图上的赋值 $\eta_0\mapsto dt$ 与 $\eta_1\mapsto -du$ 在交集上相容，给出同构 $\mathcal O_X(-2)\simeq\Omega^1_{X/k}$，而定义 $\omega(a_0\otimes a_1)=1$ 的泛函正好对应对数微分 $dt/t$。
 
 再对照 Cartan–Leray 谱序列：在平凡覆盖 $\{X\}$ 下，$\alpha$ 位于 $E_2^{0,1}$ 项，先截断至 $H^0$ 会将其抹去；换用两张仿射图后，同一类移入 $E_2^{1,0}$ 项，次数 $1$ 完全由 Čech 方向承载，因而仅凭交集上的普通截面 $\omega$ 即可表示。
@@ -403,9 +412,9 @@ $B\in\mathrm{CAlg}(\mathcal C)$ 可下降，当且仅当增广 $\mathbf 1\to B^\
 ## 参考文献 {#references}
 
 <ul class="refs">
-<li id="ref-lurie-sag"><strong>J. Lurie</strong>. <em>Spectral Algebraic Geometry</em>. Book draft. <a href="https://www.math.ias.edu/~lurie/papers/SAG-rootfile.pdf">PDF</a>.</li>
-<li id="ref-mathew-galois"><strong>A. Mathew</strong>. <em>The Galois group of a stable homotopy theory</em>. Adv. Math. <strong>291</strong> (2016), 403–541. <a href="https://arxiv.org/abs/1404.2156">arXiv:1404.2156</a>.</li>
-<li id="ref-lurie-ha"><strong>J. Lurie</strong>. <em>Higher Algebra</em>. <a href="https://www.math.ias.edu/~lurie/papers/HA.pdf">PDF</a>.</li>
+<li id="ref-lurie-sag"><span class="ref-label">[lurie-sag]</span> <strong>J. Lurie</strong>. <em>Spectral Algebraic Geometry</em>. Book draft. <a href="https://www.math.ias.edu/~lurie/papers/SAG-rootfile.pdf">PDF</a>.</li>
+<li id="ref-mathew-galois"><span class="ref-label">[mathew-galois]</span> <strong>A. Mathew</strong>. <em>The Galois group of a stable homotopy theory</em>. Adv. Math. <strong>291</strong> (2016), 403–541. <a href="https://arxiv.org/abs/1404.2156">arXiv:1404.2156</a>.</li>
+<li id="ref-lurie-ha"><span class="ref-label">[lurie-ha]</span> <strong>J. Lurie</strong>. <em>Higher Algebra</em>. <a href="https://www.math.ias.edu/~lurie/papers/HA.pdf">PDF</a>.</li>
 </ul>
 
 [^course]: 这篇笔记是原课程的补充，旨在从导出观点理解层上同调；另见[《函子式代数几何》附录 A](/papers/notes/AG-zh.pdf#page=321)。下文下降部分沿用 Mathew 与 Lurie 的论证。

@@ -109,26 +109,7 @@ for (const section of document.querySelectorAll("[data-home-tabs]")) {
   }
 }
 
-// 3. Mathematics filter tabs on EN homepage (All / PDFs / Online)
-for (const section of document.querySelectorAll('[data-home-filter="math"]')) {
-  const tablist = section.querySelector(".home-tabs");
-  const pdfGroup = section.querySelector('[data-filter-group="pdf"]');
-  const onlineGroup = section.querySelector('[data-filter-group="online"]');
-  if (!tablist || !pdfGroup || !onlineGroup) continue;
-
-  bindSegmentedTabs(tablist, (tab) => {
-    const mode = tab.dataset.filterTab || "all";
-    const showPdf = mode === "all" || mode === "pdf";
-    const showOnline = mode === "all" || mode === "online";
-    pdfGroup.hidden = !showPdf;
-    onlineGroup.hidden = !showOnline;
-    onlineGroup.classList.toggle("is-solo", mode === "online");
-    const subhead = onlineGroup.querySelector(".home-math-subhead");
-    if (subhead) subhead.hidden = mode === "online";
-  });
-}
-
-// 4. One-click email copy micro-interaction
+// One-click email copy micro-interaction
 for (const btn of document.querySelectorAll("[data-copy-email]")) {
   const label = btn.querySelector(".home-copy-label");
   let timer = 0;

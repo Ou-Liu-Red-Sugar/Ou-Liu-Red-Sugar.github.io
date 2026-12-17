@@ -1,0 +1,293 @@
+{{- $kind := .Get 0 | default "quad" -}}
+{{- $zh := eq .Page.Lang "zh" -}}
+{{- $uid := printf "ml-%s-%d" $kind .Ordinal -}}
+{{- $label := "" -}}
+{{- if eq $kind "quad" -}}
+  {{- $label = cond $zh "二次方程 z² = c 的绕洞单值实验" "Interactive monodromy lab for z² = c" -}}
+{{- else if eq $kind "surface" -}}
+  {{- $label = cond $zh "z² = c 的两叶 Riemann 曲面与路径提升" "Interactive 2-sheeted Riemann surface and path lifting for z² = c" -}}
+{{- else if eq $kind "cubic" -}}
+  {{- $label = cond $zh "三次方程 z³ − 3z = c 的双分支点单值实验" "Interactive S₃ monodromy lab for z³ − 3z = c" -}}
+{{- else -}}
+  {{- $label = cond $zh "S₃ 子群晶格与中间覆叠对称性检验" "Interactive S₃ subgroup lattice and deck-symmetry lab" -}}
+{{- end -}}
+
+{{- $galois := eq $kind "galois" -}}
+{{- $surface := eq $kind "surface" -}}
+<figure class="ml-fig ml-{{ $kind }}" id="{{ $uid }}" data-ml-kind="{{ $kind }}" data-ml-lang="{{ .Page.Lang }}" aria-label="{{ $label }}">
+  <div class="ml-live">
+    <div class="ml-operate tex2jax_ignore" id="{{ $uid }}-tip" aria-live="polite" aria-atomic="true">
+      <span class="ml-initial">
+        {{- if eq $kind "quad" -}}
+          {{ if $zh }}拖动左图的黑点 <i>c</i> 绕原点一圈，看看右图的两枚根各走了多远。{{ else }}Drag <i>c</i> around 0 once. How far does each root turn?{{ end }}
+        {{- else if $surface -}}
+          {{ if $zh }}拖动曲面转动视角，再点“投影”，看哪两个点落在同一个 <i>c</i> 上。{{ else }}Drag to rotate, then press Project. Which points share a <i>c</i>?{{ end }}
+        {{- else if eq $kind "cubic" -}}
+          {{ if $zh }}点一枚根，再调换绕行顺序。这枚根最后还落在同一个位置吗？{{ else }}Pick a root. Does changing the loop order change its endpoint?{{ end }}
+        {{- else -}}
+          {{ if $zh }}选左侧的子群，再点下方的叶，看看哪些排列合在一起。{{ else }}Pick a subgroup on the left. Tap a sheet to see its orderings.{{ end }}
+        {{- end -}}
+      </span><span class="ml-result"></span>
+    </div>
+    <div class="ml-actions" role="group" aria-label="{{ if $galois }}{{ if $zh }}选择环路或检验对称{{ else }}Choose a loop or test a symmetry{{ end }}{{ else }}{{ if $zh }}选择路径{{ else }}Choose a path{{ end }}{{ end }}">
+      {{- if $galois }}
+      <button type="button" data-ml-act="gm">\(\gamma_-\)</button>
+      <button type="button" data-ml-act="gp">\(\gamma_+\)</button>
+      <button type="button" data-ml-act="gmp">\(\gamma_-\) {{ if $zh }}再{{ else }}then{{ end }} \(\gamma_+\)</button>
+      <button type="button" data-ml-act="deck">{{ if $zh }}检验对称{{ else }}Test symmetry{{ end }}</button>
+      {{- else if eq $kind "cubic" }}
+      <button type="button" data-ml-preset="gm">{{ if $zh }}绕{{ else }}Loop{{ end }} \(-2\)</button>
+      <button type="button" data-ml-preset="gp">{{ if $zh }}绕{{ else }}Loop{{ end }} \(+2\)</button>
+      <button type="button" data-ml-preset="gmp">{{ if $zh }}先 \(-2\) 后 \(+2\){{ else }}\(-2\) then \(+2\){{ end }}</button>
+      <button type="button" data-ml-preset="gpm">{{ if $zh }}先 \(+2\) 后 \(-2\){{ else }}\(+2\) then \(-2\){{ end }}</button>
+      {{- else }}
+      <button type="button" data-ml-preset="loop1">{{ if $zh }}绕一圈{{ else }}One turn{{ end }}</button>
+      <button type="button" data-ml-preset="loop2">{{ if $zh }}绕两圈{{ else }}Two turns{{ end }}</button>
+      {{- if $surface }}
+      <button type="button" data-ml-toggle="both" aria-pressed="false">{{ if $zh }}双支{{ else }}Both lifts{{ end }}</button>
+      <button type="button" data-ml-toggle="flat" aria-pressed="false">{{ if $zh }}投影{{ else }}Project{{ end }}</button>
+      {{- else }}
+      <button type="button" data-ml-preset="miss">\(0\) {{ if $zh }}在圈外{{ else }}outside{{ end }}</button>
+      <button type="button" data-ml-preset="collapse">{{ if $zh }}相撞{{ else }}Collide{{ end }}</button>
+      {{- end }}
+      {{- end }}
+      <button type="button" class="ml-reset" data-ml-action="reset" {{ if $galois }}data-ml-act="reset"{{ end }} title="{{ if $zh }}重置{{ else }}Reset{{ end }}" aria-label="{{ if $zh }}重置{{ else }}Reset{{ end }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4.2 10a8 8 0 1 1 .8 6"/></svg>
+      </button>
+    </div>
+    <div class="ml-art">
+      <canvas class="ml-canvas" role="img" aria-label="{{ $label }}" aria-describedby="{{ $uid }}-tip"{{ if not $galois }} tabindex="0"{{ end }}></canvas>
+      {{ if $galois }}
+      <span data-label="minus" hidden>\(\gamma_-\)</span>
+      <span data-label="plus" hidden>\(\gamma_+\)</span>
+      <span data-label="m2" hidden>\(\gamma_-\)</span>
+      <span data-label="p2" hidden>\(\gamma_+\)</span>
+      <span data-label="title" hidden>\(H\backslash S_3\)</span>
+      {{ else if $surface }}
+      <span data-label="param" hidden>\(c\)</span>
+      <span data-label="roots" hidden>\(z\)</span>
+      <span data-label="surface" hidden>\(z^2=c\)</span>
+      <span data-label="height" hidden>\(\mathrm{Re}(z)\)</span>
+      {{ else if eq $kind "cubic" }}
+      <span data-label="param" hidden>\(c\in\mathbb C\setminus\{-2,2\}\)</span>
+      <span data-label="roots" hidden>\(z^3-3z=c\)</span>
+      <span data-label="left" hidden>\(-\sqrt{3}\)</span>
+      <span data-label="right" hidden>\(\sqrt{3}\)</span>
+      <span data-label="minus" hidden>\(\gamma_-\)</span>
+      <span data-label="plus" hidden>\(\gamma_+\)</span>
+      {{ else }}
+      <span data-label="param" hidden>\(c\in\mathbb C\)</span>
+      <span data-label="roots" hidden>\(z^2=c\)</span>
+      <span data-label="rootangle" hidden>\(\theta/2\)</span>
+      <span data-label="cangle" hidden>\(\theta\)</span>
+      {{ end }}
+      {{ if $galois }}
+      <div class="ml-lattice" data-ml-ctrl="subgp" role="group" aria-label="{{ if $zh }}选择子群{{ else }}Choose a subgroup{{ end }}">
+        <button type="button" data-val="S3">\(S_3\)</button>
+        <button type="button" data-val="A3">\(A_3\)</button>
+        <button type="button" data-val="H1">\(\langle(2\,3)\rangle\)</button>
+        <button type="button" data-val="id">\(\{1\}\)</button>
+      </div>
+      <div class="ml-targets tex2jax_ignore" data-ml-leaves role="group" aria-label="{{ if $zh }}按叶查看排列{{ else }}Orderings by sheet{{ end }}"></div>
+      {{ else if eq $kind "cubic" }}
+      <div class="ml-targets tex2jax_ignore" data-ml-roots role="group" aria-label="{{ if $zh }}跟踪一枚根{{ else }}Follow a root{{ end }}">
+        {{- range $i := seq 3 }}
+        <button type="button" aria-pressed="false" aria-label="{{ if $zh }}跟踪根 {{ $i }}{{ else }}Track root {{ $i }}{{ end }}"></button>
+        {{- end }}
+      </div>
+      {{ end }}
+    </div>
+    <div class="ml-transport">
+      <button type="button" class="ml-play" data-ml-action="play" aria-label="{{ if $zh }}播放{{ else }}Play{{ end }}">
+        <span>{{ if $zh }}演示{{ else }}Trace{{ end }}</span>
+      </button>
+      <div class="ml-time">
+        <div class="ml-track" aria-hidden="true"></div>
+        <input type="range" min="0" max="1000" step="1" value="1000" aria-label="{{ if $zh }}沿路径前进或回放{{ else }}Scrub along the path{{ end }}">
+      </div>
+      <span class="ml-value" data-ml-readout>
+      {{ if $galois }}
+      <span data-read="id" hidden>\(\mathrm{Aut}(E/B)\cong S_3\)</span>
+      <span data-read="H1" hidden>\(\mathrm{Aut}(X/B)=\{1\}\)</span>
+      <span data-read="A3" hidden>\(\mathrm{Aut}(B_1/B)\cong\mathbb Z/2\)</span>
+      <span data-read="S3" hidden>\(\mathrm{Aut}(B/B)=\{1\}\)</span>
+      {{ else }}
+      <span data-read="zero" hidden>\(c=0\)</span>
+      <span data-read="id" hidden>\(\sigma=\mathrm{id}\)</span>
+      <span data-read="swap" hidden>\(\sigma=(1\,2)\)</span>
+      {{ if eq $kind "cubic" }}
+      <span data-read="t23" hidden>\(\sigma=(2\,3)\)</span>
+      <span data-read="t13" hidden>\(\sigma=(1\,3)\)</span>
+      <span data-read="r123" hidden>\(\sigma=(1\,2\,3)\)</span>
+      <span data-read="r132" hidden>\(\sigma=(1\,3\,2)\)</span>
+      <span data-read="collision" hidden>\(c=\pm2\)</span>
+      <span data-read="moving" hidden>\(c=\) <span class="tex2jax_ignore" data-number></span></span>
+      {{ else }}
+      <span data-read="moving" hidden>\(\theta=\) <span class="tex2jax_ignore" data-number></span>\(\pi\)</span>
+      {{ end }}
+      {{ end }}
+      </span>
+    </div>
+  </div>
+  <div class="ml-static">
+  {{- if eq $kind "quad" }}
+  <svg class="ml-frame" viewBox="0 0 520 248" role="img" aria-label="{{ $label }}">
+    <g data-ml-layer="static">
+      <text x="126" y="17" class="ml-xs"><tspan class="ml-dim">{{ if $zh }}参数平面{{ else }}Parameter{{ end }}</tspan><tspan dx="5" class="ml-it">c</tspan><tspan class="ml-dim"> ∈ ℂ \ {0}</tspan></text>
+      <text x="260" y="17" class="ml-dim ml-xs">↦</text>
+      <text x="394" y="17" class="ml-xs"><tspan class="ml-dim">{{ if $zh }}根平面{{ else }}Roots{{ end }}</tspan><tspan dx="5" class="ml-it">z</tspan><tspan class="ml-sup" dy="-4">2</tspan><tspan dy="4"> = </tspan><tspan class="ml-it">c</tspan></text>
+      <path class="ml-sep" d="M260 28V234"/>
+      <path class="ml-axis" d="M24 132H228M126 32V232"/>
+      <circle class="ml-guide" cx="126" cy="132" r="52"/>
+      <circle fill="none" stroke="var(--ml-line)" stroke-width="1" stroke-dasharray="2 2" cx="178" cy="132" r="7.5"/>
+      <text x="188" y="122" class="ml-start ml-dim ml-xxs">1</text>
+      <path class="ml-axis" d="M292 132H496M394 32V232"/>
+      <circle class="ml-guide" cx="394" cy="132" r="60"/>
+      <circle fill="none" stroke="var(--ml-blue)" stroke-width="1.1" stroke-dasharray="2 2" opacity=".55" cx="454" cy="132" r="8.5"/>
+      <circle fill="none" stroke="var(--ml-mint)" stroke-width="1.1" stroke-dasharray="2 2" opacity=".55" cx="334" cy="132" r="8.5"/>
+      <text x="466" y="122" class="ml-start ml-dim ml-xxs">+1</text>
+      <text x="322" y="122" class="ml-end ml-dim ml-xxs">−1</text>
+    </g>
+    <g data-ml-layer="dynamic">
+      <circle cx="126" cy="132" r="4.6" fill="var(--ml-bg)" stroke="var(--ml-ink)" stroke-width="1.6"/>
+      <path class="ml-stroke ml-ink" style="stroke-width:1.3" d="M123.5 129.5L128.5 134.5M128.5 129.5L123.5 134.5"/>
+      <text x="126" y="149" class="ml-dim ml-xxs">0</text>
+      <circle cx="126" cy="132" r="52" fill="none" stroke="var(--ml-dim)" stroke-width="1.6" opacity=".65"/>
+      <path class="ml-stroke ml-dim" style="stroke-width:1.4" d="M130 76L122 80L130 84"/>
+      <path class="ml-stroke ml-blue" style="stroke-width:2;opacity:.75" d="M454 132A60 60 0 0 0 334 132"/>
+      <path class="ml-stroke ml-mint" style="stroke-width:2;opacity:.75" d="M334 132A60 60 0 0 0 454 132"/>
+      <path class="ml-stroke ml-blue" style="stroke-width:1.7" d="M398 68L390 72L398 76"/>
+      <path class="ml-stroke ml-mint" style="stroke-width:1.7" d="M390 188L398 192L390 196"/>
+      <circle cx="178" cy="132" r="5.2" fill="var(--ml-ink)" stroke="var(--ml-bg)" stroke-width="1.6"/>
+      <circle cx="334" cy="132" r="8.6" fill="var(--ml-blue)" stroke="var(--ml-bg)" stroke-width="1.4"/>
+      <text x="334" y="135.5" class="ml-bgfill ml-xxs" font-weight="700">1</text>
+      <circle cx="454" cy="132" r="8.6" fill="var(--ml-mint)" stroke="var(--ml-bg)" stroke-width="1.4"/>
+      <text x="454" y="135.5" class="ml-bgfill ml-xxs" font-weight="700">2</text>
+    </g>
+  </svg>
+  {{- else if $surface }}
+  <svg class="ml-frame" viewBox="0 0 520 256" role="img" aria-label="{{ $label }}">
+    <g data-ml-layer="static">
+      <text x="106" y="17" class="ml-xs"><tspan class="ml-dim">{{ if $zh }}底空间{{ else }}Base{{ end }}</tspan><tspan dx="5" class="ml-it">c</tspan><tspan class="ml-dim"> ∈ ℂ*</tspan></text>
+      <text x="362" y="17" class="ml-xs"><tspan class="ml-dim">{{ if $zh }}两叶覆叠面{{ else }}2-sheeted cover{{ end }}</tspan><tspan dx="5" class="ml-it">z</tspan><tspan class="ml-sup" dy="-4">2</tspan><tspan dy="4"> = </tspan><tspan class="ml-it">c</tspan></text>
+      <path class="ml-sep" d="M208 26V242"/>
+      <path class="ml-axis" d="M22 134H190M106 42V226"/>
+      <circle class="ml-guide" cx="106" cy="134" r="46"/>
+      <circle fill="none" stroke="var(--ml-line)" stroke-width="1" stroke-dasharray="2 2" cx="152" cy="134" r="7"/>
+      <circle cx="152" cy="134" r="4.6" fill="var(--ml-ink)" stroke="var(--ml-bg)" stroke-width="1.4"/>
+      <text x="161" y="125" class="ml-start ml-dim ml-xxs">1</text>
+      <circle cx="106" cy="134" r="4.2" fill="var(--ml-bg)" stroke="var(--ml-ink)" stroke-width="1.5"/>
+      <path class="ml-stroke ml-ink" style="stroke-width:1.2" d="M103.8 131.8L108.2 136.2M108.2 131.8L103.8 136.2"/>
+      <text x="106" y="150" class="ml-dim ml-xxs">0</text>
+    </g>
+    <g data-ml-layer="dynamic">
+      <ellipse cx="362" cy="212" rx="90" ry="30" fill="none" stroke="var(--ml-line)" stroke-width="1" opacity=".55"/>
+      <ellipse cx="362" cy="212" rx="64" ry="21.5" fill="none" stroke="var(--ml-line)" stroke-width="1" stroke-dasharray="3 3" opacity=".55"/>
+      <circle cx="362" cy="212" r="3.6" fill="var(--ml-bg)" stroke="var(--ml-ink)" stroke-width="1.4"/>
+      <path class="ml-stroke ml-dim" style="stroke-width:1.1;stroke-dasharray:3 3" d="M398.7 231.7V135"/>
+      <path d="M276 96C305 136 420 144 448 118C418 148 308 156 276 112Z" fill="var(--ml-wash)" stroke="var(--ml-mint)" stroke-width="1.1"/>
+      <path d="M276 112C305 62 420 56 448 80C418 48 308 46 276 96Z" fill="var(--ml-tint)" stroke="var(--ml-blue)" stroke-width="1.1"/>
+      <path class="ml-stroke ml-dim" style="stroke-width:1.2;stroke-dasharray:3 3" d="M398.7 135V72"/>
+      <circle cx="398.7" cy="231.7" r="4.6" fill="var(--ml-ink)" stroke="var(--ml-bg)" stroke-width="1.4"/>
+      <circle cx="398.7" cy="72" r="8.6" fill="var(--ml-blue)" stroke="var(--ml-bg)" stroke-width="1.4"/>
+      <text x="398.7" y="75.2" class="ml-bgfill ml-xxs" font-weight="700">1</text>
+      <circle cx="398.7" cy="135" r="8.6" fill="var(--ml-mint)" stroke="var(--ml-bg)" stroke-width="1.4"/>
+      <text x="398.7" y="138.2" class="ml-bgfill ml-xxs" font-weight="700">2</text>
+      <path class="ml-stroke ml-blue" d="M409 72L454 62"/>
+      <text x="460" y="67" class="ml-start ml-blue ml-xs">+1</text>
+      <path class="ml-stroke ml-mint" d="M409 135L454 153"/>
+      <text x="460" y="158" class="ml-start ml-mint ml-xs">−1</text>
+      <text x="412" y="241" class="ml-start ml-dim ml-xxs"><tspan class="ml-it">c</tspan> = 1</text>
+    </g>
+  </svg>
+  {{- else if eq $kind "cubic" }}
+  <svg class="ml-frame" viewBox="0 0 520 252" role="img" aria-label="{{ $label }}">
+    <g data-ml-layer="static">
+      <text x="130" y="17" class="ml-xs"><tspan class="ml-dim">{{ if $zh }}参数平面{{ else }}Parameter{{ end }}</tspan><tspan dx="5" class="ml-it">c</tspan><tspan class="ml-dim"> ∈ ℂ \ {−2, +2}</tspan></text>
+      <text x="260" y="17" class="ml-dim ml-xs">↦</text>
+      <text x="390" y="17" class="ml-xs"><tspan class="ml-dim">{{ if $zh }}根平面{{ else }}Roots{{ end }}</tspan><tspan dx="5" class="ml-it">z</tspan><tspan class="ml-sup" dy="-4">3</tspan><tspan dy="4"> − 3</tspan><tspan class="ml-it">z</tspan><tspan> = </tspan><tspan class="ml-it">c</tspan></text>
+      <path class="ml-sep" d="M260 28V240"/>
+      <path class="ml-axis" d="M20 134H240M130 32V236"/>
+      <ellipse class="ml-guide" cx="80.7" cy="134" rx="49.3" ry="32.3" opacity=".32"/>
+      <ellipse class="ml-guide" cx="179.3" cy="134" rx="49.3" ry="32.3" opacity=".32"/>
+      <circle fill="none" stroke="var(--ml-line)" stroke-width="1" stroke-dasharray="2 2" cx="130" cy="134" r="9.5"/>
+      <text x="130" y="154" class="ml-dim ml-xxs">0</text>
+      <path class="ml-axis" d="M280 134H500M390 32V236"/>
+      <path class="ml-stroke ml-dim" style="stroke-width:1.1;opacity:.55" d="M341.5 131.5L346.5 136.5M346.5 131.5L341.5 136.5M433.5 131.5L438.5 136.5M438.5 131.5L433.5 136.5"/>
+      <text x="344" y="174" class="ml-dim ml-xxs">−1</text>
+      <text x="436" y="174" class="ml-dim ml-xxs">+1</text>
+      <circle fill="none" stroke="var(--ml-blue)" stroke-width="1.1" stroke-dasharray="2 2" opacity=".55" cx="310.3" cy="134" r="8.5"/>
+      <circle fill="none" stroke="var(--ml-mint)" stroke-width="1.1" stroke-dasharray="2 2" opacity=".55" cx="390" cy="134" r="8.5"/>
+      <circle fill="none" stroke="var(--ml-gold)" stroke-width="1.1" stroke-dasharray="2 2" opacity=".55" cx="469.7" cy="134" r="8.5"/>
+      <text x="310.3" y="153" class="ml-dim ml-xxs">−√3</text>
+      <text x="390" y="153" class="ml-dim ml-xxs">0</text>
+      <text x="469.7" y="153" class="ml-dim ml-xxs">+√3</text>
+    </g>
+    <g data-ml-layer="dynamic">
+      <circle cx="62" cy="134" r="4.5" fill="var(--ml-bg)" stroke="var(--ml-gold)" stroke-width="1.6"/>
+      <path class="ml-stroke ml-gold" style="stroke-width:1.3" d="M59.6 131.6L64.4 136.4M64.4 131.6L59.6 136.4"/>
+      <text x="62" y="152" class="ml-gold ml-xxs">−2</text>
+      <circle cx="198" cy="134" r="4.5" fill="var(--ml-bg)" stroke="var(--ml-blue)" stroke-width="1.6"/>
+      <path class="ml-stroke ml-blue" style="stroke-width:1.3" d="M195.6 131.6L200.4 136.4M200.4 131.6L195.6 136.4"/>
+      <text x="198" y="152" class="ml-blue ml-xxs">+2</text>
+      <ellipse cx="80.7" cy="134" rx="49.3" ry="32.3" fill="none" stroke="var(--ml-gold)" stroke-width="1.6" opacity=".75"/>
+      <path class="ml-stroke ml-mint" style="stroke-width:1.9;opacity:.75" d="M390 134Q430 98 469.7 134"/>
+      <path class="ml-stroke ml-gold" style="stroke-width:1.9;opacity:.75" d="M469.7 134Q430 170 390 134"/>
+      <circle cx="130" cy="134" r="5" fill="var(--ml-ink)" stroke="var(--ml-bg)" stroke-width="1.6"/>
+      <circle cx="310.3" cy="134" r="8.6" fill="var(--ml-blue)" stroke="var(--ml-bg)" stroke-width="1.4"/>
+      <text x="310.3" y="137.4" class="ml-bgfill ml-xxs" font-weight="700">1</text>
+      <circle cx="469.7" cy="134" r="8.6" fill="var(--ml-mint)" stroke="var(--ml-bg)" stroke-width="1.4"/>
+      <text x="469.7" y="137.4" class="ml-bgfill ml-xxs" font-weight="700">2</text>
+      <circle cx="390" cy="134" r="8.6" fill="var(--ml-gold)" stroke="var(--ml-bg)" stroke-width="1.4"/>
+      <text x="390" y="137.4" class="ml-bgfill ml-xxs" font-weight="700">3</text>
+    </g>
+  </svg>
+  {{- else }}
+  <svg class="ml-frame" viewBox="0 0 520 256" role="img" aria-label="{{ $label }}">
+    <g data-ml-layer="static">
+      <text x="116" y="17" class="ml-xs"><tspan class="ml-dim">{{ if $zh }}部分子群{{ else }}Selected subgroups{{ end }}</tspan></text>
+      <text x="374" y="17" class="ml-xs"><tspan class="ml-dim">{{ if $zh }}纤维叶片图{{ else }}Sheet graph{{ end }}  (</tspan><tspan class="ml-gold">γ</tspan><tspan class="ml-gold ml-sub" dy="3">−</tspan><tspan class="ml-dim" dy="-3"> / </tspan><tspan class="ml-blue">γ</tspan><tspan class="ml-blue ml-sub" dy="3">+</tspan><tspan class="ml-dim" dy="-3">)</tspan></text>
+      <path class="ml-sep" d="M232 26V242"/>
+    </g>
+    <g data-ml-layer="dynamic">
+      <path class="ml-stroke ml-dim" style="stroke-width:1.1;opacity:.5" d="M116 46L66 114M116 46L158 124M66 114L116 206M158 124L116 206"/>
+      <text x="82" y="76" class="ml-dim ml-xxs">2</text>
+      <text x="145" y="79" class="ml-dim ml-xxs">3</text>
+      <text x="82" y="168" class="ml-dim ml-xxs">3</text>
+      <text x="145" y="172" class="ml-dim ml-xxs">2</text>
+      <circle cx="116" cy="46" r="16" fill="var(--ml-bg)" stroke="var(--ml-line)" stroke-width="1.2"/>
+      <text x="116" y="50" class="ml-xs"><tspan class="ml-it">S</tspan><tspan class="ml-sub" dy="3">3</tspan></text>
+      <circle cx="66" cy="114" r="16" fill="var(--ml-bg)" stroke="var(--ml-mint)" stroke-width="1.3"/>
+      <text x="66" y="118" class="ml-xs ml-mint"><tspan class="ml-it">A</tspan><tspan class="ml-sub" dy="3">3</tspan></text>
+      <circle cx="158" cy="124" r="19" fill="var(--ml-gold)" stroke="var(--ml-gold)" stroke-width="1.4"/>
+      <text x="158" y="128" class="ml-bgfill ml-xxs" font-weight="600">⟨(2 3)⟩</text>
+      <circle cx="116" cy="206" r="16" fill="var(--ml-bg)" stroke="var(--ml-mint)" stroke-width="1.3"/>
+      <text x="116" y="210" class="ml-xs ml-mint">{1}</text>
+      <path class="ml-stroke ml-gold" style="stroke-width:1.9" d="M294 118C276 80 312 80 294 118"/>
+      <path class="ml-stroke ml-blue" style="stroke-width:1.9" d="M454 118C436 80 472 80 454 118"/>
+      <path class="ml-stroke ml-blue" style="stroke-width:2" d="M308 134H360"/>
+      <path class="ml-stroke ml-gold" style="stroke-width:2" d="M388 134H440"/>
+      <circle cx="294" cy="134" r="14" fill="var(--ml-tint)" stroke="var(--ml-blue)" stroke-width="1.6"/>
+      <text x="294" y="138" class="ml-blue ml-xs" font-weight="700">1</text>
+      <circle cx="374" cy="134" r="14" fill="var(--ml-wash)" stroke="var(--ml-mint)" stroke-width="1.6"/>
+      <text x="374" y="138" class="ml-mint ml-xs" font-weight="700">2</text>
+      <circle cx="454" cy="134" r="14" fill="var(--ml-rose)" stroke="var(--ml-gold)" stroke-width="1.6"/>
+      <text x="454" y="138" class="ml-gold ml-xs" font-weight="700">3</text>
+      <text x="315" y="198" class="ml-gold ml-xs">γ₋ = (2 3)</text>
+      <text x="433" y="198" class="ml-blue ml-xs">γ₊ = (1 2)</text>
+    </g>
+  </svg>
+  {{- end }}
+  </div>
+  <figcaption class="ml-observation">
+      {{- if eq $kind "quad" -}}
+        {{ if $zh }}左图的 <i>c</i> 从 1 出发，逆时针绕原点一周。右图的两个根各走半圈，交换了位置。{{ else }}Starting at 1, <i>c</i> goes once counterclockwise around zero. Each root travels half a turn, so the roots exchange places.{{ end }}
+      {{- else if $surface -}}
+        {{ if $zh }}当 <i>c</i> = 1 时，两叶上的根分别是 +1 和 −1。沿虚线往下看，它们投影到同一个黑点。{{ else }}At <i>c</i> = 1 the roots are +1 and −1. Follow the dashed line down to their common image, the black dot in the base.{{ end }}
+      {{- else if eq $kind "cubic" -}}
+        {{ if $zh }}左图的环路只围住 −2。沿这条路走一圈，根 1 回到原位，根 2 和根 3 交换。{{ else }}The loop encloses only −2. After one turn, root 1 returns to its starting point while roots 2 and 3 exchange places.{{ end }}
+      {{- else -}}
+        {{ if $zh }}左图中选出的二阶子群指数为 3，对应右图的三叶。γ₋ 固定第 1 叶，γ₊ 固定第 3 叶。交换这两叶会改变自环的颜色。{{ else }}The highlighted subgroup has index 3, giving three sheets. The γ₋ loop fixes sheet 1 and the γ₊ loop fixes sheet 3. Swapping these sheets would change the loop colours.{{ end }}
+      {{- end -}}
+  </figcaption>
+</figure>

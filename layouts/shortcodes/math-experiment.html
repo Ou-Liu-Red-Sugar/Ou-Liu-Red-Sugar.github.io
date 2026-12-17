@@ -1,0 +1,13 @@
+{{- $zh := eq .Page.Lang "zh" -}}
+{{- $kind := .Get 0 -}}
+<figure class="mx" id="mx-{{ $kind }}" data-mx="{{ $kind }}">
+  {{- if eq $kind "paths" }}
+    <figcaption>{{ if $zh }}从 \(x\) 绕圆一周。只走到一半时，这条道路还是以 \(x\) 为基点的环路吗？{{ else }}Travel once around the circle from \(x\). Halfway round, is the part already traced a loop at \(x\)?{{ end }}</figcaption>
+    <div class="mx-fallback">{{ if $zh }}原路为 \(p(t)=e^{2\pi it}\)，截短后的道路 \(t\mapsto p(rt)\) 从 \(x=1\) 走到 \(p(r)\)。当 \(r\) 从 1 减到 0，道路缩成常值道路。但在 \(0&lt;r&lt;1\) 时终点离开了 \(x\)，所以这族道路不在环路空间内。{{ else }}With \(p(t)=e^{2\pi it}\), the shortened path \(t\mapsto p(rt)\) starts at \(x=1\) and ends at \(p(r)\). As \(r\) decreases from 1 to 0 the path contracts to a point. For \(0&lt;r&lt;1\) the endpoint leaves \(x\), so this family leaves the loop space.{{ end }}</div>
+  {{- else if eq $kind "gluing" }}
+    <figcaption>{{ if $zh }}只改两边的零同伦，能把 \((t^{-2}+ct^{-1}+1)\eta_0\) 消成零吗？{{ else }}Can we cancel \((t^{-2}+ct^{-1}+1)\eta_0\) by changing just the two local nullhomotopies?{{ end }}</figcaption>
+    <div class="mx-fallback">{{ if $zh }}从 \(V\) 减去 \(\eta_1=t^{-2}\eta_0\)，从 \(U\) 减去 \(\eta_0\)，就只剩 \(c\omega\)。当 \(c=0\) 时黏成零态射，当 \(c=1\) 时黏成 \(\alpha\)。两种情形在 \(U,V\) 上都是零态射。{{ else }}Subtract the restriction of \(\eta_1=t^{-2}\eta_0\) from \(V\) and that of \(\eta_0\) from \(U\). Only \(c\omega\) remains. The resulting global map is zero for \(c=0\) and \(\alpha\) for \(c=1\), although both maps restrict to zero on both charts.{{ end }}</div>
+  {{- else }}
+    {{- errorf "Unknown math experiment %q" $kind -}}
+  {{- end }}
+</figure>

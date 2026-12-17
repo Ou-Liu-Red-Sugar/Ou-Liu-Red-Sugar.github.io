@@ -1,0 +1,292 @@
+/* The same equation over three fields. */
+.legacy-page:has(.math-index) .site-main { max-width:none; padding:0; }
+.math-index > :not(.mn-stage, .mn-feedback), .mn-intro {
+  width:100%;
+  max-width:var(--page-max);
+  margin-inline:auto;
+  padding-inline:var(--page-pad);
+}
+.mn-stage {
+  color:#fbf9f2;
+  background:radial-gradient(ellipse 43% 105% at 71% 58%, #12423f 0%, transparent 85%), #091f23;
+  --mn-mint:#96e9cf;
+  --mn-fine:rgba(200,236,228,.28);
+}
+.mn-intro {
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  align-items:center;
+  gap:2%;
+}
+.mn-copy { padding-block:42px; }
+.mn-intro h1 {
+  font:500 clamp(40px, 4.42vw, 60px)/1.09 var(--display);
+  letter-spacing:-.035em;
+  color:inherit;
+  text-wrap:balance;
+}
+.mn-intro em { color:var(--mn-mint); font-weight:400; }
+.mn-intro p {
+  max-width:48ch;
+  margin-top:15px;
+  font:400 clamp(16px,1.25vw,17px)/1.6 var(--sans);
+  color:#c6dad6;
+  text-wrap:pretty;
+}
+[data-lang=zh] .mn-intro h1 { font:600 clamp(40px, 4.1vw, 54px)/1.3 var(--serif); letter-spacing:.02em; }
+[data-lang=zh] .mn-intro p { line-height:1.75; }
+.mn-experiment, .mn-fields, .mn-caption { display:flex; align-items:center; }
+.mn-experiment { gap:24px; margin-top:28px; }
+.mn-formula { font:400 25px/1.35 var(--display); color:#ffe3b4; white-space:nowrap; }
+.mn-formula i { font-style:italic; }
+.mn-fields { padding:3px; gap:2px; border:1px solid var(--mn-fine); border-radius:30px; }
+.mn-stage button {
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:50%;
+  padding:0;
+  background:none;
+  cursor:pointer;
+}
+.mn-stage button { height:34px; width:42px; font:400 20px/1 "Cambria Math", "STIX Two Math", serif; color:#d5ede8; border-radius:24px; }
+.mn-stage button:hover { background:rgba(255,255,255,.12); color:white; }
+.mn-stage button[aria-pressed=true] { background:var(--mn-mint); color:#0a2426; }
+.mn-stage :is(.mn-torus, button, a):focus-visible { outline:2px solid var(--mn-mint); outline-offset:3px; }
+.mn-stage .mn-caption { font-size:14px; color:#c6dad6; gap:10px; margin-top:13px; width:fit-content; }
+.mn-caption:hover { color:white; text-decoration:underline; }
+.mn-caption .ui-icon { width:16px; height:16px; }
+.mn-visual { position:relative; height:clamp(284px,26vw,344px); display:grid; place-items:center; min-width:0; }
+.mn-torus { width:100%; height:100%; cursor:grab; touch-action:pan-y; position:absolute; inset:0; }
+.mn-torus:active { cursor:grabbing; }
+.mn-stage .mn-rotate { position:absolute; right:0; bottom:22px; width:40px; height:40px; border:0; color:var(--mn-mint); }
+.mn-rotate[data-running=true] .mn-play, .mn-rotate[data-running=false] .mn-pause { display:none; }
+.mn-curve { display:block; width:90%; max-width:424px; }
+.mn-curve svg { width:100%; display:block; overflow:visible; }
+.mn-axes { color:#80a3a3; }
+.mn-letters { color:#d6e7e5; font:16px var(--display); }
+.mn-trace { color:#ffbb69; }
+.mn-points { color:#ffb36c; }
+[data-field=rational] .mn-trace { display:none; }
+
+@media(max-width:920px) {
+  .mn-visual { height:264px; }
+  .mn-intro { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); }
+  .mn-copy { padding-block:32px; }
+  .mn-experiment { margin-top:20px; }
+}
+@media(max-width:760px) {
+  .mn-intro { grid-template-columns:minmax(0,1fr); gap:0; padding-block:26px 18px; }
+  .mn-copy { display:contents; }
+  .mn-intro h1 { font-size:clamp(32px, 9.3vw, 46px); }
+  [data-lang=zh] .mn-intro h1 { font-size:clamp(30px, 8.5vw, 40px); }
+  .mn-intro p { display:none; }
+  .mn-visual { grid-row:2; height:clamp(178px,53vw,252px); margin:4px 0 10px; }
+  .mn-curve { width:78%; max-width:330px; }
+  .mn-stage .mn-rotate { bottom:0; width:38px; height:38px; }
+  .mn-experiment { justify-content:space-between; margin-top:0; gap:8px; }
+  .mn-formula { font-size:22px; }
+  .mn-stage .mn-caption { font-size:13px; margin-top:10px; }
+}
+@media(max-width:355px) {
+  .mn-fields button { width:36px; }
+}
+@media print {
+  .mn-stage { color:var(--ink); background:none; }
+  .mn-stage :is(.mn-visual, .mn-experiment, .mn-caption) { display:none; }
+  .mn-copy h1 em, .mn-copy p { color:var(--ink); }
+  .mn-intro { display:block; }
+}
+
+/* Subject controls also select the corresponding notes below the figure. */
+.mn-switcher {
+  max-width:var(--page-max);
+  margin-inline:auto;
+  padding-inline:var(--page-pad);
+}
+.mn-topics {
+  display:flex;
+  flex-wrap:wrap;
+  gap:0 clamp(14px,2.3vw,35px);
+  align-items:center;
+  border-top:1px solid rgba(180,224,216,.23);
+}
+.mn-stage .mn-topics button {
+  display:block;
+  position:relative;
+  background:none;
+  width:auto;
+  padding:0;
+  height:52px;
+  white-space:nowrap;
+  color:#c8dcd9;
+  border-radius:0;
+  font:450 14px/1.24 var(--sans);
+}
+.mn-stage .mn-topics button:is(:hover,[aria-pressed=true]) { color:var(--mn-mint); }
+.mn-stage .mn-topics [aria-pressed=true]::after {
+  content:""; position:absolute; inset:auto 0 0; height:3px; background:var(--mn-mint);
+}
+.mn-diagram { position:absolute; inset:0; width:100%; height:100%; }
+.mn-diagram[tabindex="0"] { cursor:grab; touch-action:pan-y; }
+.mn-diagram[tabindex="0"]:active { cursor:grabbing; }
+.mn-demo .mn-copy h1 { font-size:clamp(38px,4vw,55px); }
+.mn-demo .mn-experiment { gap:18px; flex-wrap:wrap; }
+.mn-demo[data-scene=probability] .mn-experiment { flex-wrap:wrap; gap:10px; }
+.mn-demo[data-scene=probability] .mn-fields::before { content:"n ="; padding-left:8px; font:italic 18px var(--display); }
+.mn-demo .mn-formula { font-size:23px; }
+.mn-demo .mn-formula sub, .mn-demo .mn-formula sup { font-size:.58em; }
+.mn-demo .mn-fields button { font:550 14px/1 var(--sans); width:auto; min-width:40px; padding:0 13px; }
+.mn-demo .mn-copy p { max-width:49ch; }
+.mn-demo .mn-caption .ui-icon { flex:none; }
+.mn-demo .mn-caption { min-height:24px; line-height:1.45; }
+.mn-search {
+  flex:1 0 36px;
+  container:note-search / inline-size;
+  max-width:195px;
+  min-width:0;
+  margin-left:auto;
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  height:34px;
+  padding:0 10px;
+  border-radius:6px;
+  color:#bfd7d3;
+  background:rgba(206,246,231,.055);
+  border:1px solid var(--mn-fine);
+  color-scheme:dark;
+}
+.mn-search .ui-icon { width:16px; height:16px; flex:none; }
+.math-index .mn-search input {
+  background:none;
+  border:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  min-width:0;
+  font:450 14px/1.25 var(--sans);
+  caret-color:var(--mn-mint);
+  color:#fbf9f2;
+}
+.mn-search input::placeholder { color:#bfd7d3; opacity:1; }
+.math-index .mn-search input:focus-visible { outline:none; }
+.mn-search:focus-within, .mn-search:has(input:not(:placeholder-shown)) { flex-basis:148px; }
+.mn-search:focus-within { border-color:var(--mn-mint); outline:1px solid var(--mn-mint); }
+.mn-search:focus-within .ui-icon { color:var(--mn-mint); }
+@container note-search (max-width:99px) {
+  .mn-search .ui-icon { margin-inline:auto; }
+  .math-index .mn-search input:placeholder-shown:not(:focus) {
+    position:absolute; inset:0; opacity:0; cursor:text;
+  }
+}
+@container note-search (min-width:80px) {
+  [data-lang=zh] .mn-search .ui-icon { margin-inline:0; }
+  [data-lang=zh] .math-index .mn-search input:placeholder-shown:not(:focus) {
+    position:static; opacity:1;
+  }
+}
+@media(min-width:761px) {
+  .mn-intro { min-height:clamp(325px,26vw,344px); }
+  .mn-copy { padding-block:26px; }
+}
+@media(max-width:970px) {
+  .mn-topics { column-gap:16px; }
+  .mn-search { max-width:164px; margin-block:4px; padding-inline:8px; }
+  .mn-topics button { font-size:13px; }
+  .mn-stage .mn-topics button { height:44px; }
+  .mn-demo .mn-formula { font-size:20px; }
+  .mn-demo .mn-fields button { min-width:33px; padding-inline:9px; }
+}
+@media(max-width:760px) {
+  .mn-topics { column-gap:20px; padding:4px 0; }
+  .mn-stage .mn-topics button { font-size:13px; height:36px; }
+  .mn-stage .mn-topics [aria-pressed=true]::after { height:2px; }
+  .mn-demo .mn-copy h1 { font-size:clamp(30px,7.5vw,40px); }
+  .mn-demo .mn-experiment { gap:8px; flex-wrap:nowrap; }
+  .mn-demo .mn-formula { font-size:clamp(16px,4.9vw,21px); }
+  .mn-demo .mn-fields button { min-width:32px; padding:0 8px; font-size:13px; }
+  .mn-demo .mn-caption { font-size:13px; }
+  .mn-stage .mn-caption { min-height:24px; }
+  .mn-demo .mn-visual { height:clamp(178px,53vw,252px); }
+  .mn-search { height:34px; gap:5px; max-width:179px; }
+  .math-index .mn-search input { font-size:16px; }
+  .mn-search input::placeholder { font-size:13px; }
+}
+@media(max-width:390px) {
+  .mn-topics { column-gap:14px; }
+  .mn-stage .mn-topics button { font-size:12.5px; }
+  .mn-demo .mn-fields button { padding-inline:6px; font-size:12px; }
+}
+@media(max-width:350px) {
+  .mn-demo .mn-experiment { flex-wrap:wrap; }
+}
+@media print { .mn-switcher { display:none; } }
+
+/* Keep the construction and its controls in the same place at each step. */
+.mn-demo .mn-copy h1 { font-size:clamp(35px,3.8vw,52px); }
+.mn-step-name { display:block; margin-top:6px; color:var(--mn-mint); font:italic 400 21px/1.35 var(--display); }
+[data-lang=zh] .mn-step-name { font:500 18px/1.45 var(--serif); }
+.mn-demo .mn-copy p { margin-top:10px; font-size:16px; line-height:1.55; max-width:55ch; min-height:4.65em; }
+.mn-demo .mn-experiment { margin-top:14px; }
+.mn-demo .mn-caption { margin-top:10px; }
+.mn-demo .mn-formula { font-size:21px; }
+.mn-demo .mn-copy { padding-block:20px; }
+.mn-demo .mn-fields button { padding-inline:12px; }
+@media(max-width:1040px) {
+  .mn-demo .mn-fields button { font-size:13px; padding-inline:8px; }
+  .mn-demo .mn-formula { font-size:18px; }
+  .mn-demo .mn-experiment { gap:8px; }
+}
+@media(max-width:760px) {
+  .mn-demo .mn-copy h1 { font-size:clamp(28px,7vw,36px); }
+  .mn-demo .mn-copy p { display:block; min-height:4.35em; line-height:1.45; font-size:14px; margin:0; max-width:100%; }
+  .mn-step-name { display:none; }
+  .mn-demo .mn-fields button { font-size:12px; padding-inline:7px; }
+  .mn-demo .mn-formula { font-size:clamp(15px,4.3vw,19px); }
+  .mn-demo .mn-visual { height:clamp(168px,50vw,233px); margin:4px 0; }
+  .mn-demo .mn-experiment { flex-wrap:wrap; justify-content:space-between; margin-top:10px; }
+  .mn-demo .mn-caption { margin-top:6px; font-size:12px; }
+}
+
+.mn-demo .mn-models {
+  display:flex; align-items:center; flex-wrap:wrap; gap:clamp(12px,1.55vw,26px);
+  margin:0 0 12px;
+}
+.mn-stage .mn-models button {
+  display:block;
+  font:510 14px/1.25 var(--sans); white-space:nowrap; width:auto; height:34px;
+  padding:0 1px; color:#bfdbd6; background:none; border-radius:0;
+  border-bottom:2px solid transparent;
+}
+.mn-models button sup { font-size:.7em; line-height:0; vertical-align:super; }
+.mn-stage .mn-models button[aria-pressed=true],.mn-stage .mn-models button:hover {
+  color:var(--mn-mint); border-color:currentColor;
+}
+.mn-demo[data-scene=algebra] h1 { font-size:clamp(31px,3.1vw,45px); }
+.mn-demo[data-scene=algebra] .mn-copy { padding-block:14px 20px; }
+.mn-demo[data-scene=algebra] .mn-copy p { min-height:3.1em; }
+.mn-demo[data-scene=algebra] .mn-fields button { font:500 14px/1 var(--sans); padding-inline:11px; }
+@media(max-width:760px) {
+  .mn-demo[data-scene=algebra] .mn-visual { grid-row:3; }
+  .mn-demo[data-scene=algebra] h1 { font-size:clamp(24px,6.2vw,33px); }
+  .mn-demo[data-scene=algebra] .mn-fields button { padding-inline:7px; font-size:12px; }
+  .mn-demo[data-scene=algebra] .mn-models { gap:clamp(10px,4vw,20px); margin:0 0 8px; }
+  .mn-stage .mn-models button { font-size:clamp(12px,3.3vw,14px); }
+  .mn-demo[data-scene=algebra] { padding-top:10px; }
+  .mn-stage .mn-topics button { white-space:normal; text-wrap:balance; height:auto; min-height:40px; }
+  .mn-topics { justify-content:flex-start; column-gap:clamp(10px,3.4vw,18px); }
+  [data-lang=en] .mn-topics [data-subject=algebra] { max-width:calc(100% - 103px - 6.8vw); text-align:left; }
+  [data-lang=en] .mn-demo[data-scene=algebra] h1 { text-wrap:balance; }
+}
+
+@media (max-width:470px) {
+  [data-lang=en] .mn-topics [data-subject=algebra] { max-width:min(145px,calc(100% - 103px - 6.8vw)); }
+}
+
+@media(max-width:760px) {
+  .mn-intro[data-geometry] .mn-copy p {
+    display:block; font-size:14px; line-height:1.5; margin:0 0 9px;
+  }
+}

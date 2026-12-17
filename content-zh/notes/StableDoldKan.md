@@ -2,7 +2,7 @@
 title: "稳定 Dold–Kan 对应与下降"
 slug: stable-doldkan-and-descent
 date: 2025-11-27
-lastmod: 2026-12-16
+lastmod: 2026-12-17
 isCJKLanguage: true
 draft: false
 math: true
@@ -87,8 +87,8 @@ comments: true
 经加性 Yoneda 嵌入将 $\mathcal A$ 送入加性预层范畴 $\mathcal A'=\Fun_{\mathrm{add}}(\mathcal A^{\mathrm{op}},\mathsf{Ab})$。上述 $\mathrm{DK}$ 公式只涉及有限直和，而加性 Yoneda 嵌入保持有限直和，故有交换方块
 
 {{< tikzcd width="360" alt="加性 Yoneda 嵌入与 Dold–Kan 构造交换" >}}
-    \mathsf{Ch}(\mathcal{A})_{\geq 0} \ar[r,"\operatorname{DK}"] \ar[d,"y"] & \operatorname{Fun}(\Delta^{\operatorname{op}},\mathcal{A}) \ar[d,"y"]\\
-    \mathsf{Ch}(\mathcal{A}')_{\geq 0} \ar[r,"\operatorname{DK}"] & \operatorname{Fun}(\Delta^{\operatorname{op}},\mathcal{A}').
+    \mathrm{Ch}_{\geq 0}(\mathcal{A}) \ar[r,"\mathrm{DK}"] \ar[d,"y"] & \mathsf{Fun}(\Delta^{\mathrm{op}},\mathcal{A}) \ar[d,"y"]\\
+    \mathrm{Ch}_{\geq 0}(\mathcal{A}') \ar[r,"\mathrm{DK}"] & \mathsf{Fun}(\Delta^{\mathrm{op}},\mathcal{A}').
 
 {{< /tikzcd >}}
 
@@ -218,7 +218,7 @@ comments: true
     \mathcal P([n])^{\mathrm{op}}\longrightarrow\mathcal C,
     \qquad S\longmapsto X_{|S|-1},
 \]
-其初顶点为 $X_n$、终顶点为 $X_{-1}$（取 $n=1$ 恰好还原开篇方块）。
+初顶点为 $X_n$，终顶点为 $X_{-1}$。当 $n=1$ 时得到开篇的方块，$n=2$ 时可对照[下图的缺角立方体](#dk-cube)。
 
 **补上 $X_{-1}$。** 删去空面后剩下的正是 $X$ 沿 $u_n^{\mathrm{op}}$ 的限制；由 {{< thmref "lem-coinitial" >}}，其余极限就是 $F_n X$，因此左 Kan 延拓条件恰好说明该立方体是 coCartesian 的。
 
@@ -255,38 +255,39 @@ comments: true
 
 <span id="the-category"></span>为将所有面映射、退化映射及其高阶相容性统一收进单个图式，记 $\mathcal J_+$ 为 $\mathbb N\times\Delta_+^{\mathrm{op}}$ 中由满足 $-1\leq m\leq n$ 的对象 $(n,[m])$ 张成的全子范畴。
 
-{{< tikzcd width="442" alt="从右向左依次为第 0、1、2 列。最上行是增广目标，其余行记录单纯次数" >}}
-    \cdots & {(2,[-1])} & {(1,[-1])} & {(0,[-1])} \\
-    \cdots & {(2,[0])} & {(1,[0])} & {(0,[0])} \\
-    \cdots & {(2,[1])} & {(1,[1])} \\
-    \cdots & {(2,[2])}
-    \arrow[from=1-2, to=1-1]
-    \arrow[from=1-3, to=1-2]
-    \arrow[from=1-4, to=1-3]
-    \arrow[from=2-2, to=1-2]
-    \arrow[from=2-2, to=2-1]
-    \arrow[from=2-2, to=3-2]
+{{< dold-kan >}}
+{{< tikzcd width="442" alt="从左到右为第 0、1、2 列。最上行给出滤过，第 1 列最下方是要补上的一次项。" >}}
+    {(0,[-1])} & {(1,[-1])} & {(2,[-1])} & \cdots \\
+    {(0,[0])}  & {(1,[0])}  & {(2,[0])}  & \cdots \\
+               & {(1,[1])}  & {(2,[1])}  & \cdots \\
+               &            & {(2,[2])}  & \cdots
+    \arrow[from=1-3, to=1-4]
+    \arrow[from=1-2, to=1-3]
+    \arrow[from=1-1, to=1-2]
     \arrow[from=2-3, to=1-3]
-    \arrow[from=2-3, to=2-2]
+    \arrow[from=2-3, to=2-4]
     \arrow[from=2-3, to=3-3]
-    \arrow[from=2-4, to=1-4]
-    \arrow[from=2-4, to=2-3]
-    \arrow[shift left=3, from=3-2, to=2-2]
-    \arrow[shift right=3, from=3-2, to=2-2]
-    \arrow[from=3-2, to=3-1]
-    \arrow[shift right=2, from=3-2, to=4-2]
-    \arrow[shift left=2, from=3-2, to=4-2]
+    \arrow[from=2-2, to=1-2]
+    \arrow[from=2-2, to=2-3]
+    \arrow[from=2-2, to=3-2]
+    \arrow[from=2-1, to=1-1]
+    \arrow[from=2-1, to=2-2]
     \arrow[shift left=3, from=3-3, to=2-3]
     \arrow[shift right=3, from=3-3, to=2-3]
-    \arrow[from=3-3, to=3-2]
-    \arrow[shift left=4, from=4-2, to=3-2]
-    \arrow[shift right=4, from=4-2, to=3-2]
-    \arrow[from=4-2, to=3-2]
-    \arrow[from=4-2, to=4-1]
-
+    \arrow[from=3-3, to=3-4]
+    \arrow[shift right=2, from=3-3, to=4-3]
+    \arrow[shift left=2, from=3-3, to=4-3]
+    \arrow[shift left=3, from=3-2, to=2-2]
+    \arrow[shift right=3, from=3-2, to=2-2]
+    \arrow[from=3-2, to=3-3]
+    \arrow[shift left=4, from=4-3, to=3-3]
+    \arrow[shift right=4, from=4-3, to=3-3]
+    \arrow[from=4-3, to=3-3]
+    \arrow[from=4-3, to=4-4]
 {{< /tikzcd >}}
+{{< /dold-kan >}}
 
-图中自右向左依次排开各阶增广截断 $(X_{\le n}\to F_n)$：最顶行记录给定的滤过 $F_0\to F_1\to F_2\to\cdots$，而其下各行一旦出现便重复同一对象 $X_m$。因此只要求**增广行以外**的水平箭头皆为等价。
+从左往右读，最上面一行是给定的滤过 $F_0\to F_1\to F_2\to\cdots$。以第 $1$ 列为例，顶部已有 $F_1$，中间的 $(1,[0])$ 从左边照搬 $X_0$，只剩底部的 $(1,[1])$ 要补上 $X_1$。往右再走一列，$X_0,X_1$ 都已经有了，这次要补的是 $X_2$。所以我们只要求**增广行以外**的水平箭头是等价。
 
 <span id="the-category--and-the-functor-chain"></span>从 $\mathcal J_+$ 删去增广行得到 $\mathcal J$。记 $\mathcal E$ 为满足上述水平等价条件的 $\mathcal J$-图式范畴，$\mathcal E_+$ 为满足该条件且每列均为余极限锥的 $\mathcal J_+$-图式范畴，便构成函子链
 \[
@@ -317,7 +318,7 @@ comments: true
 下文固定一个可表现稳定对称幺半范畴 $\mathcal C$，记张量单位为 $\mathbf 1$，并设张量积对每个变量分别保持余极限。取交换代数 $A\in\mathrm{CAlg}(\mathcal C)$，考察纯量扩张（extension of scalars）$L=-\otimes A$ 与遗忘函子 $U$ 构成的伴随对：
 
 {{< tikzcd width="220" alt="左伴随把 M 送到 M 与 A 的张量积，右伴随忘掉模结构" >}}
-    {\mathcal{C}} \ar[r,shift left=3,"-\otimes A"]\ar[r,phantom,"\bot"] & \mathsf{Mod}_A(\mathcal{C}) \ar[l,shift left=3,"\operatorname{Forget}"]
+    {\mathcal{C}} \ar[r,shift left=3,"L"]\ar[r,phantom,"\bot"] & \mathrm{Mod}_A(\mathcal{C}) \ar[l,shift left=3,"U"]
 
 {{< /tikzcd >}}
 
@@ -425,6 +426,10 @@ $A$ 可下降，当且仅当存在 $N\geq 1$ 使映射
     M\xrightarrow{\;\sim\;}\mathrm{Tot}\,C^\bullet_A(M).
 \]
 
+如果塔的转移映射不能这样消去，取极限时还要留意什么？在 Abel 群塔中，$\mathrm{id}-\mathrm{shift}$ 就是差分算子 $D(x)_n=x_n-f_n(x_{n+1})$。它的核是逆极限，余核记作 $\lim^1 A_n$。给定 $b$，即使 $D(x)=b$ 的每个有限段都有解，也未必能找到一组解让所有方程同时成立。这时 $b$ 在余核里就给出了一个非零元。
+
+{{< breakable-proof "tower" >}}
+
 ### 幂零加厚 {#geometric-interpretation-nilpotent-thickening}
 
 将上述幂零条件落回经典交换代数，便直接联系到幂零理想。取普通交换环 $R$ 与理想 $J$，令 $A=R/J$，则在 $\mathsf D(R)$ 中 $\rho$ 即包含映射 $J\hookrightarrow R$。若 $J^N=0$，映射
@@ -469,18 +474,18 @@ $A$ 可下降，当且仅当存在 $N\geq 1$ 使映射
 ## 参考文献 {#references}
 
 <ul class="refs">
-<li id="ref-HA"><strong>Jacob Lurie</strong>. <em>Higher Algebra</em> (2017). <a href="https://www.math.ias.edu/~lurie/papers/HA.pdf#page=66">§1.2.4</a>, <a href="https://www.math.ias.edu/~lurie/papers/HA.pdf#page=685">§4.7.3</a>.</li>
-<li id="ref-HTT"><strong>Jacob Lurie</strong>. <em>Higher Topos Theory</em>. Annals of Mathematics Studies 170, Princeton University Press (2009). <a href="https://www.math.ias.edu/~lurie/papers/HTT.pdf">PDF</a>.</li>
-<li id="ref-MNN"><span id="ref-Mathew_2017"></span><strong>Akhil Mathew, Niko Naumann and Justin Noel</strong>. <em>Nilpotence and descent in equivariant stable homotopy theory</em>. Adv. Math. <strong>305</strong> (2017), 994–1084. <a href="https://arxiv.org/abs/1507.06869">arXiv:1507.06869</a>.</li>
-<li id="ref-Mathew"><span id="ref-mathew2016galoisgroupstablehomotopy"></span><strong>Akhil Mathew</strong>. <em>The Galois group of a stable homotopy theory</em>. Adv. Math. <strong>291</strong> (2016), 403–541. <a href="https://arxiv.org/abs/1404.2156">arXiv:1404.2156</a>.</li>
+<li id="ref-HA"><span class="ref-label">[HA]</span> <strong>Jacob Lurie</strong>. <em>Higher Algebra</em> (2017). <a href="https://www.math.ias.edu/~lurie/papers/HA.pdf#page=66">§1.2.4</a>, <a href="https://www.math.ias.edu/~lurie/papers/HA.pdf#page=685">§4.7.3</a>.</li>
+<li id="ref-HTT"><span class="ref-label">[HTT]</span> <strong>Jacob Lurie</strong>. <em>Higher Topos Theory</em>. Annals of Mathematics Studies 170, Princeton University Press (2009). <a href="https://www.math.ias.edu/~lurie/papers/HTT.pdf">PDF</a>.</li>
+<li id="ref-MNN"><span class="ref-label">[MNN]</span> <span id="ref-Mathew_2017"></span><strong>Akhil Mathew, Niko Naumann and Justin Noel</strong>. <em>Nilpotence and descent in equivariant stable homotopy theory</em>. Adv. Math. <strong>305</strong> (2017), 994–1084. <a href="https://arxiv.org/abs/1507.06869">arXiv:1507.06869</a>.</li>
+<li id="ref-Mathew"><span class="ref-label">[Mathew]</span> <span id="ref-mathew2016galoisgroupstablehomotopy"></span><strong>Akhil Mathew</strong>. <em>The Galois group of a stable homotopy theory</em>. Adv. Math. <strong>291</strong> (2016), 403–541. <a href="https://arxiv.org/abs/1404.2156">arXiv:1404.2156</a>.</li>
 </ul>
 
 另见[《谱的基本观念》§9.2.1](/papers/notes/spectra-basic-ideas.pdf#page=136)。原讲稿还列出了以下参考资料：
 
 <ul class="refs">
-<li id="ref-kerodon"><strong>Jacob Lurie</strong>. <a href="https://kerodon.net"><em>Kerodon</em></a>.</li>
-<li id="ref-haine2025fullyfaithfulfunctorspushouts"><strong>Peter J. Haine, Maxime Ramzi and Jan Steinebrunner</strong>. <em>Fully faithful functors and pushouts of ∞-categories</em> (2025). <a href="https://arxiv.org/abs/2503.03916">arXiv:2503.03916</a>.</li>
-<li id="ref-heyer20246functorformalismssmoothrepresentations"><strong>Claudius Heyer and Lucas Mann</strong>. <em>6-Functor Formalisms and Smooth Representations</em> (2024). <a href="https://arxiv.org/abs/2410.13038">arXiv:2410.13038</a>.</li>
+<li id="ref-kerodon"><span class="ref-label">[Kerodon]</span> <strong>Jacob Lurie</strong>. <a href="https://kerodon.net"><em>Kerodon</em></a>.</li>
+<li id="ref-haine2025fullyfaithfulfunctorspushouts"><span class="ref-label">[HRS25]</span> <strong>Peter J. Haine, Maxime Ramzi and Jan Steinebrunner</strong>. <em>Fully faithful functors and pushouts of ∞-categories</em> (2025). <a href="https://arxiv.org/abs/2503.03916">arXiv:2503.03916</a>.</li>
+<li id="ref-heyer20246functorformalismssmoothrepresentations"><span class="ref-label">[HM24]</span> <strong>Claudius Heyer and Lucas Mann</strong>. <em>6-Functor Formalisms and Smooth Representations</em> (2024). <a href="https://arxiv.org/abs/2410.13038">arXiv:2410.13038</a>.</li>
 </ul>
 
 [^talk]: 这篇笔记源自我于 2025 年 11 月 27 日在 Universität Regensburg 的 [Goodwillie Calculus Seminar](https://hoyois.app.uni-regensburg.de/WS26/calculus/index.html) 上的报告，原讲稿以 [PDF](/papers/notes/StableDoldKan.pdf) 形式保留。

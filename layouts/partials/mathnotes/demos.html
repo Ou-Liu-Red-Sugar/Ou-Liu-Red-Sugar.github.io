@@ -1,0 +1,48 @@
+{{- $zh := eq .Lang "zh" -}}
+{{- $catalog := partialCached "mathnotes/catalog.html" . .Lang -}}
+{{- $chapters := dict "k-theory" "AlgebraicKTheory" "algebra" "HA" "probability" "BrownianMotion" -}}
+{{- $anchors := dict "k-theory" "k0-and-k1" "algebra" "main-28" "probability" "binomial-scaling" -}}
+<div class="mn-intro mn-demo" hidden>
+  <div class="mn-copy">
+    {{ with site.GetPage "notes/HA.md" }}
+    <div class="mn-models" role="group" aria-label="{{ if $zh }}选择构造{{ else }}Choose a construction{{ end }}" hidden>
+      <button type="button" data-model="delta" data-note="{{ .RelPermalink }}#main-28" aria-pressed="true" aria-label="{{ if $zh }}Δ 的对偶，幺半范畴{{ else }}Delta opposite, monoidal categories{{ end }}">Δ<sup>op</sup></button>
+      <button type="button" data-model="comm" data-note="{{ .RelPermalink }}#main-29" aria-pressed="false">Comm</button>
+      <button type="button" data-model="pentagon" data-note="{{ .RelPermalink }}#algebraic-pattern" aria-pressed="false">{{ if $zh }}五边形{{ else }}Pentagon{{ end }}</button>
+      <button type="button" data-model="homotopy" data-note="/papers/notes/spectra-basic-ideas.pdf#page=13" aria-pressed="false">{{ if $zh }}纬悬{{ else }}Suspension{{ end }}</button>
+    </div>
+    {{ end }}
+    <h1></h1><span class="mn-step-name" hidden></span>
+    <p></p>
+    <div class="mn-experiment">
+      <span class="mn-formula"></span>
+      <div class="mn-fields" role="group" aria-label="{{ if $zh }}切换图示{{ else }}Explore the diagram{{ end }}"></div>
+    </div>
+    <a class="mn-caption"><span aria-live="polite"></span>{{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a>
+  </div>
+  <div class="mn-visual">
+    <canvas class="mn-diagram" role="img" tabindex="0"></canvas>
+    <button class="mn-rotate" type="button">
+
+    </button>
+  </div>
+</div>
+<div class="mn-switcher" hidden>
+  <div class="mn-topics" role="group" aria-label="{{ if $zh }}按主题浏览和搜索笔记{{ else }}Browse by subject and search notes{{ end }}">
+    <button type="button" data-subject="" aria-pressed="true">{{ if $zh }}全部主题{{ else }}All subjects{{ end }}</button>
+    {{ range $catalog.groups }}
+      {{ $href := "" }}
+      {{ $id := .id }}
+      {{ with index $chapters $id }}
+        {{ with site.GetPage (printf "notes/%s.md" .) }}
+          {{ $href = printf "%s#%s" .RelPermalink (index $anchors $id) }}
+        {{ end }}
+      {{ end }}
+      <button type="button" data-subject="{{ .id }}" data-note="{{ $href }}" aria-pressed="false">{{ .name }}</button>
+    {{ end }}
+    <label class="mn-search">
+      {{ partial "notebook/icon.html" (dict "name" "search") }}
+      <input type="search" autocomplete="off" aria-controls="mn-library" aria-label="{{ if $zh }}搜索数学笔记和讲义{{ else }}Search mathematics notes{{ end }}" placeholder="{{ if $zh }}搜索笔记{{ else }}Search notes{{ end }}">
+    </label>
+  </div>
+</div>

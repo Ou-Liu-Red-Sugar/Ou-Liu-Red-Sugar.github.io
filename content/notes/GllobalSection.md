@@ -2,7 +2,7 @@
 title: "Sheaf Cohomology as Sheafification"
 slug: sheaf-cohomology-as-sheafification
 date: 2025-12-27
-lastmod: 2026-12-16
+lastmod: 2026-12-17
 isCJKLanguage: false
 math: true
 draft: false
@@ -117,6 +117,8 @@ where $\Omega^\infty$ extracts the underlying space of a spectrum, retaining all
 
 Since $\pi_1(M(W),0)\simeq\pi_0\Gamma(W,\mathcal F)=\mathcal F(W)$, the overlap section $\omega$ supplies a loop class: gluing along the constant loop yields $0$, whereas gluing along $\omega$ yields $\alpha$. If a global morphism is null-homotopic on both charts, altering the two null-homotopies shifts the overlap loop class by $\delta(s_U,s_V)$, accounting for $\operatorname{coker}\delta$ in the exact sequence. Passing to $\pi_0 M(W)=H^1(W,\mathcal F)$ on each open before gluing erases this loop information on the overlap.
 
+{{< math-experiment "gluing" >}}
+
 ### The derived Čech complex {#derived-cech}
 
 For an arbitrary open cover $\mathfrak U=(U_i)_{i\in I}$, write $U_{i_0\ldots i_p}=U_{i_0}\cap\cdots\cap U_{i_p}$ and form the cosimplicial object of derived sections
@@ -187,8 +189,11 @@ Following Mathew, let $\mathcal C$ be a stable presentable symmetric monoidal $\
 
 Returning to $S=\prod_{i=1}^r A_{f_i}$, each $A_{f_i}$ is an $A$-module retract of $S$ and hence belongs to $\langle S\rangle$. Put
 \[
-    K_i=\operatorname{fib}(A\to A_{f_i}),\qquad
-    E_j=K_1\otimes_A\cdots\otimes_A K_j,\quad E_0=A.
+    \begin{gathered}
+        K_i = \operatorname{fib}(A\to A_{f_i}), \\
+        E_j = K_1\otimes_A\cdots\otimes_A K_j, \\
+        E_0 = A.
+    \end{gathered}
 \]
 Localising $E_r$ at any $f_i$ kills the factor $K_i$ and therefore kills $E_r$; since $f_1,\ldots,f_r$ generate the unit ideal in $\pi_0 A$, every $\pi_0 A$-module $\pi_q E_r$ vanishes after localisation at each $f_i$ and hence vanishes, so $E_r=0$. On the other hand, the cofibre sequences
 \[
@@ -377,6 +382,10 @@ Returning to $X=\mathbb P^1_k$ and $\mathcal F=\mathcal O_X(-2)$, {{< thmref "co
 \]
 Hence the connecting map $\partial$ is an isomorphism, and the gluings of the local zero morphisms on $U$ and $V$ correspond bijectively to elements $c\in k$, with $c\omega$ gluing to $c\alpha$.
 
+More generally, replacing $\mathcal O_X(-2)$ by $\mathcal O_X(-2m)$ ($m\ge 1$), how does non-vanishing $H^1$ on a non-affine scheme block gluing local lifts into a global section?
+
+{{< breakable-proof "cech" >}}
+
 In terms of differential forms, $du=-t^{-2}dt$ shows that $\eta_0\mapsto dt$ and $\eta_1\mapsto -du$ agree on the overlap and define an isomorphism $\mathcal O_X(-2)\simeq\Omega^1_{X/k}$, under which the functional $\omega(a_0\otimes a_1)=1$ corresponds to the logarithmic differential $dt/t$.
 
 In the Cartan–Leray spectral sequence, covering $X$ by $\{X\}$ places $\alpha$ in $E_2^{0,1}$, where truncating to $H^0$ erases it; passing to the two affine charts moves the same class into $E_2^{1,0}$, where degree $1$ comes entirely from the Čech direction and is represented by the ordinary overlap section $\omega$.
@@ -407,9 +416,9 @@ At the opening we placed the sections on each open in degree zero to form $P_{\m
 ## References {#references}
 
 <ul class="refs">
-<li id="ref-lurie-sag"><strong>J. Lurie</strong>. <em>Spectral Algebraic Geometry</em>. Book draft. <a href="https://www.math.ias.edu/~lurie/papers/SAG-rootfile.pdf">PDF</a>.</li>
-<li id="ref-mathew-galois"><strong>A. Mathew</strong>. <em>The Galois group of a stable homotopy theory</em>. Adv. Math. <strong>291</strong> (2016), 403–541. <a href="https://arxiv.org/abs/1404.2156">arXiv:1404.2156</a>.</li>
-<li id="ref-lurie-ha"><strong>J. Lurie</strong>. <em>Higher Algebra</em>. <a href="https://www.math.ias.edu/~lurie/papers/HA.pdf">PDF</a>.</li>
+<li id="ref-lurie-sag"><span class="ref-label">[lurie-sag]</span> <strong>J. Lurie</strong>. <em>Spectral Algebraic Geometry</em>. Book draft. <a href="https://www.math.ias.edu/~lurie/papers/SAG-rootfile.pdf">PDF</a>.</li>
+<li id="ref-mathew-galois"><span class="ref-label">[mathew-galois]</span> <strong>A. Mathew</strong>. <em>The Galois group of a stable homotopy theory</em>. Adv. Math. <strong>291</strong> (2016), 403–541. <a href="https://arxiv.org/abs/1404.2156">arXiv:1404.2156</a>.</li>
+<li id="ref-lurie-ha"><span class="ref-label">[lurie-ha]</span> <strong>J. Lurie</strong>. <em>Higher Algebra</em>. <a href="https://www.math.ias.edu/~lurie/papers/HA.pdf">PDF</a>.</li>
 </ul>
 
 [^course]: This supplement to the course grew out of discussions on the derived viewpoint on sheaf cohomology; see also [Appendix A of *Algebraic Geometry: A Functor-of-Points Viewpoint*](/papers/notes/AG.pdf#page=304). The descent arguments below follow Mathew and Lurie.

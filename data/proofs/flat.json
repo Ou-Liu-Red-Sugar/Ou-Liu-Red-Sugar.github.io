@@ -1,0 +1,52 @@
+{
+  "id": "flat",
+  "note": "EquationsAndModules",
+  "order": 70,
+  "symbol": "n",
+  "choices": [
+    "1",
+    "2",
+    "3",
+    "5"
+  ],
+  "zh": {
+    "title": "张量积里的核",
+    "condition": "平坦",
+    "given": "设 \\(R=k[t]\\)，\\(M\\) 是一个§的 \\(R\\)-模。",
+    "step": "在 \\(R\\) 上乘 \\(t^2\\) 是单射，余核为 \\(R/(t^2)\\)。",
+    "inference": "用 \\(M\\) 作张量积后，乘 \\(t^2\\) 仍是单射。",
+    "final": "因此 \\(M\\) 中没有非零元素被 \\(t^2\\) 消去。",
+    "reason": "取 \\(M=R/(t^n)\\)。在基 \\(1,t,\\ldots,t^{n-1}\\) 上乘 \\(t^2\\)，观察哪些向量落到零。",
+    "outcome": "核的维数是 \\(\\min(2,n)\\)。",
+    "why": "这个核如何出现在 Tor 里？",
+    "detail": "把第一步的两项自由模当作 \\(R/(t^2)\\) 的自由解消。张量后，一次同调正好是刚才的核，即 \\(\\mathrm{Tor}_1^R(R/(t^2),M)\\)。右端的余核仍是 \\(M/t^2M\\)，不需要平坦性。",
+    "cases": [
+      "此时 \\(1\\) 就生成整个核。",
+      "此时 \\(1,t\\) 都落到零。",
+      "此时核由 \\(t,t^2\\) 张成。",
+      "此时核由 \\(t^3,t^4\\) 张成。"
+    ],
+    "premise": "平坦模"
+  },
+  "en": {
+    "title": "A kernel after tensoring",
+    "condition": "flat",
+    "given": "Let \\(R=k[t]\\) and let \\(M\\) be a § \\(R\\)-module.",
+    "step": "Multiplication by \\(t^2\\) on \\(R\\) is injective with cokernel \\(R/(t^2)\\).",
+    "inference": "After tensoring with \\(M\\), multiplication by \\(t^2\\) remains injective.",
+    "final": "Hence no nonzero element of \\(M\\) is killed by \\(t^2\\).",
+    "reason": "Take \\(M=R/(t^n)\\). Multiply the basis \\(1,t,\\ldots,t^{n-1}\\) by \\(t^2\\) and follow the vectors sent to zero.",
+    "outcome": "The kernel has dimension \\(\\min(2,n)\\). ",
+    "why": "Where does this kernel occur in Tor?",
+    "detail": "Use the two free modules in the first step as a resolution of \\(R/(t^2)\\). After tensoring, the first homology is precisely this kernel, \\(\\mathrm{Tor}_1^R(R/(t^2),M)\\). Right exactness still gives the cokernel \\(M/t^2M\\) without flatness.",
+    "cases": [
+      "Here \\(1\\) spans it.",
+      "Both \\(1\\) and \\(t\\) vanish.",
+      "It is spanned by \\(t,t^2\\).",
+      "It is spanned by \\(t^3,t^4\\)."
+    ],
+    "premise": "flatness"
+  },
+  "initial": 2,
+  "keywords": "Tor 张量积 tensor product"
+}

@@ -1,0 +1,241 @@
+{{- /* Four single-screen interactive SVG labs for BrownianMotion.md. Zero external deps, print/no-JS fallback, light/dark safe. */ -}}
+{{- $zh := eq .Page.Lang "zh" -}}
+{{- $kind := .Get 0 -}}
+{{- /* Keep incoming links independent of intervening proof shortcodes. */ -}}
+{{- $number := index (dict "scaling" 2 "tightness" 5 "roughness" 22 "ito" 29) $kind -}}
+{{- $uid := printf "bm-%s-%d" $kind $number -}}
+{{- $label := cond $zh "Brown 运动互动实验" "Brownian motion interactive diagram" -}}
+{{- if eq $kind "scaling" -}}
+  {{- $label = cond $zh "重组二叉树与空间标度指数 α 的互动实验" "Interactive recombining binomial tree and spatial scaling exponent α" -}}
+{{- else if eq $kind "tightness" -}}
+  {{- $label = cond $zh "帐篷脉冲反例与有限维收敛 vs 路径紧性" "Tent-spike counterexample: finite-dimensional convergence vs path-space tightness" -}}
+{{- else if eq $kind "roughness" -}}
+  {{- $label = cond $zh "总变差发散、二次变差锁定与自相似放大实验" "Diverging 1-variation, deterministic quadratic variation and linear vs diffusive zoom" -}}
+{{- else if eq $kind "ito" -}}
+  {{- $label = cond $zh "分点参数 θ 滑块、Itô 与 Stratonovich 积分对照及离散面积展开" "Evaluation-point θ slider (Itô vs Stratonovich) and discrete area expansion" -}}
+{{- end -}}
+
+<figure class="bm-fig bm-{{ $kind }}" id="{{ $uid }}" data-bm-kind="{{ $kind }}" data-bm-lang="{{ .Page.Lang }}" aria-label="{{ $label }}">
+{{- if eq $kind "scaling" }}
+  <div class="bm-guide tex2jax_ignore" id="{{ $uid }}-guide" data-bm-caption>{{ if $zh }}阴影表示均值上下各一个标准差。{{ else }}The band spans one standard deviation on each side of zero.{{ end }}</div>
+  <div class="bm-controls" role="group" aria-label="{{ $label }}">
+    <span class="bm-group" data-bm-ctrl="alpha">
+      <button type="button" class="bm-btn" data-val="1" aria-pressed="false">\(\alpha=1\;(\Delta t)\)</button>
+      <button type="button" class="bm-btn is-active" data-val="0.5" aria-pressed="true">\(\alpha=\tfrac{1}{2}\;(\sqrt{\Delta t})\)</button>
+      <button type="button" class="bm-btn" data-val="0.25" aria-pressed="false">\(\alpha=\tfrac{1}{4}\;(\Delta t^{1/4})\)</button>
+    </span>
+    <span class="bm-group" data-bm-ctrl="n">
+      <span class="bm-glbl">\(n=\)</span>
+      <button type="button" class="bm-btn" data-val="4" aria-pressed="false">4</button>
+      <button type="button" class="bm-btn is-active" data-val="16" aria-pressed="true">16</button>
+      <button type="button" class="bm-btn" data-val="64" aria-pressed="false">64</button>
+      <button type="button" class="bm-btn" data-val="256" aria-pressed="false">256</button>
+    </span>
+    <button type="button" class="bm-btn is-ghost" data-bm-action="reroll">{{ if $zh }}换一条路径{{ else }}New path{{ end }}</button>
+  </div>
+  <svg class="bm-frame" aria-describedby="{{ $uid }}-guide" viewBox="0 0 436 184" role="img" aria-label="{{ $label }}">
+    <g class="bm-dim">
+      <path class="bm-axis" d="M44 30V152M40 36H44M40 64H44M40 92H44M40 120H44M40 148H44M44 152H305M44 152V156M172 152V156M300 152V156M326 30V152M322 92H330"/>
+      <path class="bm-axis" stroke-dasharray="3 3" d="M44 92H300"/>
+      <text x="37" y="40" class="bm-end bm-xxs">+2</text>
+      <text x="37" y="68" class="bm-end bm-xxs">+1</text>
+      <text x="37" y="96" class="bm-end bm-xxs">0</text>
+      <text x="37" y="124" class="bm-end bm-xxs">−1</text>
+      <text x="37" y="152" class="bm-end bm-xxs">−2</text>
+      <text x="44" y="170" class="bm-xs">0</text>
+      <text x="172" y="170" class="bm-xs">1/2</text>
+      <text x="300" y="170" class="bm-xs">1</text>
+      <text x="313" y="156" class="bm-xs bm-it">t</text>
+      <text x="372" y="170" class="bm-xs"><tspan class="bm-it">t</tspan> = 1</text>
+    </g>
+    <g data-bm-layer="dynamic">
+      <text x="160" y="19" class="bm-xs"><tspan class="bm-green bm-it">α</tspan><tspan class="bm-green"> = 1/2</tspan><tspan class="bm-dim"> : Δ</tspan><tspan class="bm-dim bm-it">x</tspan><tspan class="bm-dim"> = </tspan><tspan class="bm-green">√Δ</tspan><tspan class="bm-green bm-it">t</tspan></text>
+      <text x="370" y="19" class="bm-green bm-xs">Var = <tspan class="bm-it">t</tspan></text>
+      <path d="M44 92Q44 78 300 64V120Q44 106 44 92Z" fill="var(--bm-wash)"/>
+      <path class="bm-lattice" d="M44 92L172 36M60 99L204 36M76 106L236 36M92 113L268 36M108 120L300 36M124 127L300 50M140 134L300 64M156 141L300 78M172 148L300 92M204 148L300 106M236 148L300 120M268 148L300 134M44 92L172 148M60 85L204 148M76 78L236 148M92 71L268 148M108 64L300 148M124 57L300 134M140 50L300 120M156 43L300 106M172 36L300 92M204 36L300 78M236 36L300 64M268 36L300 50"/>
+      <path class="bm-stroke bm-green" style="stroke-width:1.4" stroke-dasharray="4 3" d="M44 92Q44 78 300 64M44 92Q44 106 300 120"/>
+      <path class="bm-bold bm-blue" d="M44 92L60 99L76 106L92 99L108 92L124 85L140 78L156 85L172 78L188 71L204 64L220 71L236 64L252 57L268 50L284 57L300 50"/>
+      <circle class="bm-closed" cx="44" cy="92" r="3.2"/>
+      <circle class="bm-closed bm-blue" cx="300" cy="50" r="3.5"/>
+      <text x="256" y="136" class="bm-green bm-xs bm-halo">±√<tspan class="bm-it">t</tspan></text>
+      <g fill="var(--bm-wash)" stroke="var(--bm-green)" stroke-width="0.9" stroke-opacity=".55">
+        <rect x="326" y="144" width="8.9" height="8"/><rect x="326" y="130" width="21.4" height="8"/>
+        <rect x="326" y="116" width="39.2" height="8"/><rect x="326" y="102" width="56" height="8"/>
+        <rect x="326" y="88" width="63" height="8"/><rect x="326" y="74" width="56" height="8"/>
+        <rect x="326" y="60" width="39.2" height="8"/><rect x="326" y="46" width="21.4" height="8"/>
+        <rect x="326" y="32" width="8.9" height="8"/>
+      </g>
+      <path class="bm-stroke bm-green" d="M334.7 36L337.4 40L340.7 44L344.6 48L349.1 52L354 56L359.3 60L364.8 64L370.3 68L375.6 72L380.4 76L384.4 80L387.4 84L389.4 88L390 92L389.4 96L387.4 100L384.4 104L380.4 108L375.6 112L370.3 116L364.8 120L359.3 124L354 128L349.1 132L344.6 136L340.7 140L337.4 144L334.7 148"/>
+      <text x="392" y="50" class="bm-green bm-xs"><tspan class="bm-it">N</tspan>(0, 1)</text>
+    </g>
+  </svg>
+  <div class="bm-readout tex2jax_ignore" data-bm-readout aria-live="polite">
+    <span><i>n</i> = <b>16</b></span>
+    <span>Δ<i>x</i> = <b>0.250</b></span>
+    <span>Var(<i>W</i><sub>1</sub>) = <span class="r-green">1.00</span></span>
+  </div>
+
+{{- else if eq $kind "tightness" }}
+  <div class="bm-guide tex2jax_ignore" id="{{ $uid }}-guide" data-bm-caption>{{ if $zh }}时刻固定在 0.04，脉冲会逐渐移到它左边，峰值始终为 1。{{ else }}At time 0.04 the spike eventually passes to the left, even though its peak stays at 1.{{ end }}</div>
+  <div class="bm-controls" role="group" aria-label="{{ $label }}">
+    <span class="bm-group" data-bm-ctrl="mode">
+      <button type="button" class="bm-btn is-active" data-val="spike" aria-pressed="true">{{ if $zh }}纯脉冲 \(h_n\){{ else }}Pure spike \(h_n\){{ end }}</button>
+      <button type="button" class="bm-btn" data-val="walk" aria-pressed="false">{{ if $zh }}扰动游走 \(W^{(n)}+3h_n\){{ else }}Perturbed \(W^{(n)}+3h_n\){{ end }}</button>
+    </span>
+    <span class="bm-group" data-bm-ctrl="n">
+      <span class="bm-glbl">\(n=\)</span>
+      <button type="button" class="bm-btn" data-val="4" aria-pressed="false">4</button>
+      <button type="button" class="bm-btn is-active" data-val="16" aria-pressed="true">16</button>
+      <button type="button" class="bm-btn" data-val="64" aria-pressed="false">64</button>
+      <button type="button" class="bm-btn" data-val="256" aria-pressed="false">256</button>
+    </span>
+    <span class="bm-group" data-bm-ctrl="probe">
+      <span class="bm-glbl">\(t_0=\)</span>
+      <button type="button" class="bm-btn is-active" data-val="0.04" aria-pressed="true">0.04</button>
+      <button type="button" class="bm-btn" data-val="0.12" aria-pressed="false">0.12</button>
+      <button type="button" class="bm-btn" data-val="0.30" aria-pressed="false">0.30</button>
+      <button type="button" class="bm-btn" data-bm-peak aria-pressed="false">{{ if $zh }}跟随峰顶{{ else }}Track peak{{ end }}</button>
+    </span>
+    <button type="button" class="bm-btn is-ghost" data-bm-action="reroll" style="display:none">{{ if $zh }}换一条路径{{ else }}New path{{ end }}</button>
+  </div>
+  <svg class="bm-frame" aria-describedby="{{ $uid }}-guide" viewBox="0 0 436 184" role="img" aria-label="{{ $label }}">
+    <g data-bm-layer="dynamic">
+      <g class="bm-dim">
+        <path class="bm-axis" d="M46 34V146H396M42 48H46M42 146H46M46 146V150M221 146V150M396 146V150"/>
+        <text x="38" y="52" class="bm-end bm-xxs">1</text>
+        <text x="38" y="150" class="bm-end bm-xxs">0</text>
+        <text x="46" y="166" class="bm-xs">0</text>
+        <text x="221" y="166" class="bm-xs">1/2</text>
+        <text x="396" y="166" class="bm-xs">1</text>
+        <text x="408" y="150" class="bm-xs bm-it">t</text>
+      </g>
+      <path class="bm-stroke bm-red" style="stroke-width:1.2" stroke-dasharray="4 3" d="M46 48H396"/>
+      <text x="352" y="42" class="bm-red bm-xs">sup <tspan class="bm-it">h</tspan><tspan class="bm-sub bm-it" dy="3">n</tspan><tspan dy="-3"> ≡ 1</tspan></text>
+      <path d="M46 146L56.9 48L67.9 146Z" fill="var(--bm-rose)"/>
+      <path class="bm-bold bm-red" d="M46 146L56.9 48L67.9 146H396"/>
+      <path class="bm-stroke bm-blue" style="stroke-width:1.4" stroke-dasharray="3 3" d="M60 34V146"/>
+      <circle class="bm-closed bm-blue" cx="60" cy="75.44" r="4"/>
+      <text x="88" y="24" class="bm-blue bm-xs"><tspan class="bm-it">t</tspan><tspan class="bm-sub" dy="3">0</tspan><tspan dy="-3"> = 0.04</tspan></text>
+      <text x="396" y="24" class="bm-end bm-dim bm-xs">supp(<tspan class="bm-it">h</tspan><tspan class="bm-sub bm-it" dy="3">n</tspan><tspan dy="-3">) = [0, 1/16]</tspan></text>
+    </g>
+  </svg>
+  <div class="bm-readout tex2jax_ignore" data-bm-readout aria-live="polite">
+    <span><i>n</i> = <b>16</b></span>
+    <span><i>h</i><sub><i>n</i></sub>(<i>t</i><sub>0</sub>) = <span class="r-blue">0.720</span></span>
+    <span>sup <i>h</i><sub><i>n</i></sub> = <span>1.000</span></span>
+    <span><i>ω</i>(<i>h</i><sub><i>n</i></sub>, 1/(2<i>n</i>)) = <span>1.000</span></span>
+  </div>
+
+{{- else if eq $kind "roughness" }}
+  <div class="bm-guide tex2jax_ignore" id="{{ $uid }}-guide" data-bm-caption>{{ if $zh }}每个格点上，总变差是 √n · t，平方增量之和是 t。{{ else }}At each grid point total variation is √n · t and the sum of squares is t.{{ end }}</div>
+  <div class="bm-controls" role="group" aria-label="{{ $label }}">
+    <span class="bm-group" data-bm-ctrl="tab">
+      <button type="button" class="bm-btn is-active" data-val="qv" aria-pressed="true">{{ if $zh }}变差{{ else }}Variation{{ end }}</button>
+      <button type="button" class="bm-btn" data-val="zoom" aria-pressed="false">{{ if $zh }}放大{{ else }}Zoom{{ end }}</button>
+    </span>
+    <span class="bm-group" data-bm-ctrl="scale">
+      <span class="bm-glbl tex2jax_ignore" data-bm-scale-lbl><i>n</i> =</span>
+      <button type="button" class="bm-btn" data-val="0" aria-pressed="false">16</button>
+      <button type="button" class="bm-btn is-active" data-val="1" aria-pressed="true">64</button>
+      <button type="button" class="bm-btn" data-val="2" aria-pressed="false">256</button>
+    </span>
+    <span class="bm-group" data-bm-ctrl="zmode" style="display:none">
+      <button type="button" class="bm-btn is-active" data-val="linear" aria-pressed="true">{{ if $zh }}线性 \(cB_{t/c}\){{ else }}Linear \(cB_{t/c}\){{ end }}</button>
+      <button type="button" class="bm-btn" data-val="diffusive" aria-pressed="false">{{ if $zh }}扩散 \(\sqrt c\,B_{t/c}\){{ else }}Diffusive \(\sqrt c\,B_{t/c}\){{ end }}</button>
+    </span>
+    <button type="button" class="bm-btn is-ghost" data-bm-action="reroll">{{ if $zh }}换一条路径{{ else }}New path{{ end }}</button>
+  </div>
+  <svg class="bm-frame" aria-describedby="{{ $uid }}-guide" viewBox="0 0 436 184" role="img" aria-label="{{ $label }}">
+    <g data-bm-layer="dynamic">
+      <text x="112" y="20" class="bm-dim bm-xs"><tspan class="bm-it">W</tspan><tspan class="bm-sup" dy="-4">(n)</tspan><tspan dy="4"> (Δ</tspan><tspan class="bm-it">W</tspan><tspan class="bm-sub bm-it" dy="3">k</tspan><tspan dy="-3"> = ±</tspan><tspan class="bm-it">n</tspan><tspan class="bm-sup" dy="-4">−1/2</tspan><tspan dy="4">)</tspan></text>
+      <text x="328" y="20" class="bm-xs"><tspan class="bm-green bm-it">Q</tspan><tspan class="bm-green bm-sub" dy="3">Π</tspan><tspan class="bm-green" dy="-3">(</tspan><tspan class="bm-green bm-it">t</tspan><tspan class="bm-green">) ≡ </tspan><tspan class="bm-green bm-it">t</tspan><tspan class="bm-dim">   vs   </tspan><tspan class="bm-red bm-it">V</tspan><tspan class="bm-red bm-sub" dy="3">1</tspan><tspan class="bm-red" dy="-3">(</tspan><tspan class="bm-red bm-it">t</tspan><tspan class="bm-red">) = √</tspan><tspan class="bm-red bm-it">n</tspan><tspan class="bm-red">·</tspan><tspan class="bm-red bm-it">t</tspan></text>
+      <g class="bm-dim">
+        <path class="bm-axis" d="M34 38V148H190M34 148V152M112 148V152M190 148V152"/>
+        <path class="bm-axis" stroke-dasharray="3 3" d="M34 93H190"/>
+        <text x="34" y="166" class="bm-xs">0</text><text x="112" y="166" class="bm-xs">1/2</text><text x="190" y="166" class="bm-xs">1</text>
+      </g>
+      <path class="bm-bold bm-blue" d="M34 93L53.5 81L73 69L92.5 81L112 69L131.5 57L151 69L170.5 57L190 45"/>
+      <g class="bm-dim">
+        <path class="bm-axis" d="M254 38V148H404M250 113.6H254M250 79.2H254M250 44.9H254M254 148V152M329 148V152M404 148V152"/>
+        <text x="246" y="152" class="bm-end bm-xxs">0</text>
+        <text x="246" y="117" class="bm-end bm-xxs">1</text>
+        <text x="246" y="83" class="bm-end bm-xxs">2</text>
+        <text x="246" y="49" class="bm-end bm-xxs">3</text>
+        <text x="254" y="166" class="bm-xs">0</text><text x="329" y="166" class="bm-xs">1/2</text><text x="404" y="166" class="bm-xs">1</text>
+      </g>
+      <path class="bm-bold bm-red" d="M254 148L314 38"/>
+      <path class="bm-bold bm-green" d="M254 148L404 113.6"/>
+      <circle class="bm-closed bm-green" cx="404" cy="113.6" r="3.4"/>
+      <text x="366" y="106" class="bm-green bm-xs"><tspan class="bm-it">Q</tspan><tspan class="bm-sub" dy="3">Π</tspan><tspan dy="-3"> ≡ </tspan><tspan class="bm-it">t</tspan></text>
+      <text x="352" y="54" class="bm-red bm-xs"><tspan class="bm-it">V</tspan><tspan class="bm-sub" dy="3">1</tspan><tspan dy="-3">(1) = 8</tspan></text>
+    </g>
+  </svg>
+  <div class="bm-readout tex2jax_ignore" data-bm-readout aria-live="polite">
+    <span><i>n</i> = <b>64</b></span>
+    <span><i>V</i><sub>1</sub>(1) = <span class="r-red">8.00</span></span>
+    <span><i>Q</i><sub>Π</sub>(1) = <span class="r-green">1.000</span></span>
+    <span><i>W</i><sub>1</sub> = <span class="r-blue">+0.75</span></span>
+  </div>
+
+{{- else }}
+  <div class="bm-guide tex2jax_ignore" id="{{ $uid }}-guide" data-bm-caption>{{ if $zh }}把步数从 16 增至 256，两边的角块总面积各会怎样变？{{ else }}Try 16 to 256 steps. Which total corner area stays the same?{{ end }}</div>
+  <div class="bm-controls" role="group" aria-label="{{ $label }}">
+    <span class="bm-group" data-bm-ctrl="view">
+      <button type="button" class="bm-btn" data-val="theta" aria-pressed="false">{{ if $zh }}\(\theta\)-分点积分{{ else }}\(\theta\)-sum{{ end }}</button>
+      <button type="button" class="bm-btn is-active" data-val="square" aria-pressed="true">{{ if $zh }}面积展开 \((W+\Delta W)^2\){{ else }}Area \((W+\Delta W)^2\){{ end }}</button>
+    </span>
+    <span class="bm-group tex2jax_ignore" data-bm-ctrl="area" role="group" aria-label="{{ if $zh }}分割格数{{ else }}Number of steps{{ end }}" hidden>
+      <span class="bm-glbl">{{ if $zh }}格数{{ else }}Steps{{ end }} <i>n</i></span>
+      {{ range slice 16 64 256 }}<button type="button" class="bm-btn" data-steps="{{ . }}" aria-pressed="{{ eq . 16 }}">{{ . }}</button>{{ end }}
+    </span>
+    <span class="bm-group bm-range-wrap" data-bm-ctrl="theta-wrap" style="display:none">
+      <span>\(\theta=\) <b class="tex2jax_ignore" data-bm-theta-val>0.00</b></span>
+      <input type="range" class="bm-range" min="0" max="1" step="0.05" value="0" aria-label="{{ if $zh }}分点参数 θ{{ else }}Evaluation-point parameter θ{{ end }}" data-bm-slider="theta">
+      <button type="button" class="bm-btn is-active" data-snap="0" aria-pressed="true">Itô \((0)\)</button>
+      <button type="button" class="bm-btn" data-snap="0.5" aria-pressed="false">Stratonovich \((\tfrac12)\)</button>
+      <button type="button" class="bm-btn" data-snap="1" aria-pressed="false">{{ if $zh }}右{{ else }}Right{{ end }} \((1)\)</button>
+    </span>
+    <button type="button" class="bm-btn is-ghost" data-bm-action="reroll" style="display:none">{{ if $zh }}换一条路径{{ else }}New path{{ end }}</button>
+  </div>
+  <svg class="bm-frame" aria-describedby="{{ $uid }}-guide" viewBox="0 -28 436 198" role="img" aria-label="{{ if $zh }}16 个角块的总面积，直线为 1/16，二叉树为 1。{{ else }}The 16 corners sum to 1/16 on the line and 1 on the tree.{{ end }}">
+    <g data-bm-layer="dynamic">
+      <g class="bm-sm">
+        <path class="bm-stroke bm-dim" d="M14 -7V-20m-5 5 5-5 5 5"/>
+        <text x="25" y="-8" class="bm-start">{{ if $zh }}向上一步{{ else }}Up-step{{ end }}</text>
+        <path class="bm-band" d="M116 -21h6v7h-6zM126 -14h7v6h-7z"/>
+        <text x="141" y="-8" class="bm-start bm-blue">{{ if $zh }}两条蓝带合为一次项{{ else }}Strips · linear term{{ end }}</text>
+        <rect class="bm-tip bm-green" x="298" y="-20" width="11" height="11"/>
+        <text x="316" y="-8" class="bm-start bm-green">{{ if $zh }}角块为平方项{{ else }}Corner · square{{ end }}</text>
+      </g>
+      <path class="bm-axis" stroke-dasharray="3 4" d="M218 10V160"/>
+      <text x="109" y="21" class="bm-sm bm-head" data-notation-key="x(t) = t">x(t) = t</text>
+      <text x="327" y="21" class="bm-sm bm-head" data-notation-key="ΔWk = ±1/√n">ΔW<tspan class="bm-sub bm-it" dy="3">k</tspan><tspan dy="-3"> = ±1/√n</tspan></text>
+      <g data-bm-step="line" transform="translate(83 94)">
+        <rect x="-46" y="-46" width="46" height="46" fill="none" stroke="var(--bm-line)" stroke-width="1.5"/>
+        <path class="bm-band" d="M0 -46h5.75V0H0V5.75H-46V0H0Z"/>
+        <rect class="bm-tip bm-green" width="5.75" height="5.75"/>
+        <path class="bm-stroke bm-green" data-bm-guide d="M7.75 2.875L25 14"/>
+        <text x="-23" y="-18" class="bm-dim bm-sm">x²</text>
+        <text x="37" y="18" class="bm-start bm-green bm-xs" data-notation-key="(Δx)² = 1/n²">(Δx)² = 1/n²</text>
+      </g>
+      <g data-bm-step="tree" transform="translate(286 94)">
+        <rect x="-46" y="-46" width="46" height="46" fill="none" stroke="var(--bm-line)" stroke-width="1.5"/>
+        <path class="bm-band" d="M0 -46h23V0H0V23H-46V0H0Z"/>
+        <rect class="bm-tip bm-green" width="23" height="23"/>
+        <path class="bm-stroke bm-green" data-bm-guide d="M25 11.5L37 14"/>
+        <text x="-23" y="-18" class="bm-dim bm-sm" data-notation-key="Wtₖ₋₁2"><tspan class="bm-it">W</tspan><tspan class="bm-sub bm-it" dy="3">tₖ₋₁</tspan><tspan class="bm-sup" dy="-8">2</tspan></text>
+        <path class="bm-stroke bm-blue" data-bm-strip d="M25 -23H37"/>
+        <text x="49" y="-19" class="bm-start bm-blue bm-xs" data-notation-key="Wtₖ₋₁ΔWk"><tspan class="bm-it">W</tspan><tspan class="bm-sub bm-it" dy="3">tₖ₋₁</tspan><tspan dy="-3">Δ</tspan><tspan class="bm-it">W</tspan><tspan class="bm-sub bm-it" dy="3">k</tspan></text>
+        <text x="49" y="18" class="bm-start bm-green bm-xs" data-notation-key="(ΔWk)² = 1/n">(ΔW<tspan class="bm-sub bm-it" dy="3">k</tspan><tspan dy="-3">)² = 1/n</tspan></text>
+      </g>
+      <text x="109" y="151" class="bm-dim bm-total" data-bm-total="line">16 × (1/16)² = 1/16</text>
+      <text x="327" y="151" class="bm-green bm-total" data-bm-total="tree">16 × (1/4)² = 1</text>
+    </g>
+  </svg>
+  <div class="bm-readout tex2jax_ignore" data-bm-readout aria-live="polite">
+    <span class="bm-area-sum" data-bm-area-sum></span>
+    <span class="bm-limit"><i>x</i>(1)² = ∫₀¹ 2<i>x</i> d<i>x</i></span>
+    <span><i>W</i><span class="bm-indices"><sub>1</sub><sup>2</sup></span> = <span class="r-blue">∑<span class="bm-indices"><sub>k=1</sub><sup>n</sup></span> 2<i>W</i><sub><i>t</i>ₖ₋₁</sub>Δ<i>W</i><sub><i>k</i></sub></span> + <span class="r-green">1</span></span>
+  </div>
+{{- end }}
+</figure>

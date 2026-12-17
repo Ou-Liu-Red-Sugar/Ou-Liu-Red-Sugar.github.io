@@ -1,0 +1,55 @@
+{{- $key := .Get 0 -}}
+{{- $zh := eq .Page.Lang "zh" -}}
+{{- $uid := printf "proof-%s" $key -}}
+{{- $entry := index site.Data.proofs $key -}}
+{{- $copy := index $entry .Page.Lang -}}
+{{- if ne .Page.File.ContentBaseName $entry.note }}{{ errorf "Proof %q belongs in %s (at %s)" $key $entry.note .Position }}{{ end }}
+{{- $switch := printf `<button class="bp-toggle" type="button" role="switch" aria-checked="true" aria-controls="%s-gap" disabled><span class="bp-track" aria-hidden="true"></span>%s</button>` $uid $copy.condition | safeHTML -}}
+{{- /* Keep trailing punctuation on the switch's line without adding it to its name. */ -}}
+{{- $given := replaceRE "§([.,，。])" `<span class="bp-condition">§$1</span>` $copy.given -}}
+<figure class="bp-fig" data-proof="{{ $key }}" data-initial="{{ default 0 $entry.initial }}" id="{{ $uid }}" aria-labelledby="{{ $uid }}-title">
+  <div class="bp-heading">
+    <span>{{ if $zh }}易碎证明{{ else }}Breakable proof{{ end }}</span>
+    <strong id="{{ $uid }}-title">{{ $copy.title }}</strong>
+    <button class="bp-action" type="button" aria-expanded="false" aria-controls="{{ $uid }}-gap" hidden><span>{{ if $zh }}看反例{{ else }}See counterexample{{ end }}</span></button>
+  </div>
+  <div class="bp-given">{{ replace $given "§" (string $switch) | safeHTML }}</div>
+  <div class="bp-step">{{ $copy.step }}</div>
+  <div class="bp-step bp-inference"><strong hidden>{{ if $zh }}这一步失效了。{{ else }}This step fails. {{ end }}</strong>{{ $copy.inference }}</div>
+  {{ if $copy.localText }}<div class="bp-plot" data-bp-pole aria-hidden="true"></div>{{ end }}
+  <div class="bp-final bp-step">{{ $copy.final }}</div>
+  <div class="bp-gap" id="{{ $uid }}-gap" hidden>
+    <div class="bp-divider" aria-hidden="true"></div>
+    <div class="bp-reason">{{ $copy.reason }}</div>
+    <div class="bp-controls" role="group" aria-label="{{ if $zh }}改变反例参数{{ else }}Change the example{{ end }}">
+      {{ with $entry.symbol }}<span>\({{ . }}=\)</span>{{ end }}
+      {{ range $i, $v := $entry.choices }}<button type="button" data-bp-index="{{ $i }}" aria-pressed="false">{{ if $copy.buttons }}{{ index $copy.buttons $i }}{{ else }}\({{ $v }}\){{ end }}</button>{{ end }}
+    </div>
+    {{ if eq $key "fano" }}
+      <label class="bp-enumerate">
+        <span>{{ if $zh }}遍历群元素{{ else }}Group element{{ end }}</span>
+        <input type="range" min="1" max="168" value="2" step="1">
+        <output class="tex2jax_ignore"></output>
+      </label>
+    {{ end }}
+    {{ if $copy.localText }}<div data-bp-travel></div>{{ else }}<div class="bp-plot" aria-hidden="true"></div>{{ end }}
+    <div class="bp-outcome" aria-live="polite" aria-atomic="true">
+      {{ $copy.outcome | safeHTML }}
+      {{ range $i, $case := $copy.cases }}<span data-bp-case="{{ $i }}" hidden>{{ $case }}</span>{{ end }}
+    </div>
+    {{ with $copy.detail }}
+      <details class="bp-why">
+        <summary>{{ $copy.why }}</summary>
+        <div>{{ . }}{{ with $entry.source }} <a href="{{ . }}">{{ $entry.credit }}</a>{{ end }}</div>
+      </details>
+    {{ end }}
+  </div>
+  {{ if $copy.localText }}
+    <details class="bp-why bp-local">
+      <summary>{{ $copy.localTitle }}</summary>
+      <div>{{ $copy.localText }}</div>
+      <div>{{ $copy.formula }} <a href="https://stacks.math.columbia.edu/tag/00JJ">Stacks, 00JJ</a></div>
+    </details>
+  {{ end }}
+  <span class="bp-message tex2jax_ignore" role="status"></span>
+</figure>

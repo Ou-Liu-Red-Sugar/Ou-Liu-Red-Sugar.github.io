@@ -1,0 +1,29 @@
+{{- $zh := eq .Lang "zh" -}}
+{{- $proofs := sort site.Data.proofs "order" -}}
+<details class="mn-proofs" id="proofs">
+  <summary>
+    <svg class="mn-proof-mark" aria-hidden="true" viewBox="0 0 39 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+      <circle cx="4" cy="10" r="2.8"/><path d="M7 10h8m9 0h8"/><circle cx="35" cy="10" r="2.8"/>
+      <path d="M22 1l-5 8h5l-5 10"/>
+    </svg>
+    <strong>{{ if $zh }}易碎证明{{ else }}Breakable proofs{{ end }}</strong>
+    <span class="mn-proof-count">{{ len $proofs }}</span>
+    <span class="mn-proof-hint">{{ if $zh }}按假设查找反例{{ else }}Counterexamples by hypothesis{{ end }}</span>
+    {{ partial "notebook/icon.html" (dict "name" "chevron-down") }}
+  </summary>
+  <ul>
+    {{ range $entry := $proofs }}
+      {{ $copy := index $entry $.Lang }}
+      {{ $subject := (index site.Data.math_notes.online $entry.note).subject }}
+      {{ with site.GetPage (printf "notes/%s.md" $entry.note) }}
+        <li data-proof-subject="{{ $subject }}" data-proof-note="{{ .Title }} {{ $entry.keywords }}">
+          <a href="{{ .RelPermalink }}?break=1#proof-{{ $entry.id }}" title="{{ .Title }}">
+            <span>{{ $copy.title }}</span>
+            <small>{{ $copy.premise | default $copy.condition }}</small>
+            {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}
+          </a>
+        </li>
+      {{ else }}{{ errorf "Missing note %s for proof %s" $entry.note $entry.id }}{{ end }}
+    {{ end }}
+  </ul>
+</details>

@@ -1,0 +1,59 @@
+{{ define "main" }}
+{{- $zh := eq .Lang "zh" -}}
+{{- $catalog := partialCached "mathnotes/catalog.html" . .Lang -}}
+{{- $headings := partial "mathnotes/headings.html" . -}}
+{{- $subject := "probability" -}}
+{{- with index .Site.Data.math_notes.online .File.ContentBaseName }}{{ $subject = .subject }}{{ else }}{{ if $.Params.math }}{{ $subject = "other" }}{{ end }}{{ end -}}
+<article class="math-reader{{ if not $headings }} mn-brief{{ end }}"{{ if .Params.math }} data-math-note{{ end }} id="note-start">
+  <nav class="mn-back" aria-label="{{ if $zh }}笔记导航{{ else }}Note navigation{{ end }}">
+    <a href="/{{ .Lang }}/notes/" data-index-link>{{ partial "notebook/icon.html" (dict "name" "arrow-left") }} {{ if $zh }}数学笔记与讲义{{ else }}Mathematics notes{{ end }}</a>
+    {{ range where $catalog.groups "id" $subject }}<a href="/{{ $.Lang }}/notes/?subject={{ $subject }}">{{ .name }}</a>{{ end }}
+    {{ range .Translations }}<a data-counterpart href="{{ .RelPermalink }}" lang="{{ .Lang }}" hreflang="{{ .Lang }}">{{ if $zh }}Read in English{{ else }}中文版{{ end }}</a>{{ end }}
+  </nav>
+  <div class="mn-spread">
+    {{ if $headings }}
+    <aside class="mn-rail">
+      <button type="button" aria-controls="TableOfContents" aria-expanded="false" hidden>
+        {{ partial "notebook/icon.html" (dict "name" "list") }}
+        <span>{{ if $zh }}目录{{ else }}Contents{{ end }}</span>
+        <span class="mn-where"></span>{{ partial "notebook/icon.html" (dict "name" "chevron-down") }}
+      </button>
+      <h2>{{ if $zh }}本篇目录{{ else }}Contents{{ end }}</h2>
+      <nav id="TableOfContents" aria-label="{{ if $zh }}本篇目录{{ else }}Table of contents{{ end }}">
+        <a href="#note-start" aria-current="location">{{ if $zh }}开篇{{ else }}Introduction{{ end }}</a>
+        {{ range $headings }}<a href="#{{ .id }}" class="mn-l{{ .level }}">{{ .label }}</a>{{ end }}
+      </nav>
+    </aside>
+    {{ end }}
+    <div class="mn-chapter">
+      <header class="mn-opening">
+        <h1>{{ .Title }}</h1>
+        <div class="mn-byline">
+          <span>{{ if $zh }}刘欧{{ else }}Ou Liu{{ end }}</span>
+          {{ with .Lastmod }}<time datetime="{{ .Format "2006-01-02" }}">{{ if $zh }}{{ .Format "2006 年 1 月 2 日" }}{{ else }}{{ .Format "2 Jan 2006" }}{{ end }}</time>{{ end }}
+          {{ if .Params.math }}
+            <span>{{ .ReadingTime }} {{ if $zh }}分钟{{ else }}min read{{ end }}</span>
+            {{ with .Description }}<button type="button" aria-expanded="false" aria-controls="mn-summary" hidden>{{ if $zh }}摘要{{ else }}Abstract{{ end }} {{ partial "notebook/icon.html" (dict "name" "chevron-down") }}</button>{{ end }}
+            {{ range where .Site.Data.notes_pdfs "online_ref" (printf "notes/%s.md" .File.ContentBaseName) }}
+              <a href="{{ .pdf }}" target="_blank" rel="noopener">{{ if $zh }}讲义 PDF{{ else }}Seminar PDF{{ end }} {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
+            {{ end }}
+          {{ end }}
+        </div>
+        {{ if .Params.math }}{{ with .Description }}<p id="mn-summary">{{ . }}</p>{{ end }}{{ end }}
+      </header>
+      <div class="post-content">{{ .Content }}</div>
+      {{ with .GetTerms "tags" }}<footer class="mn-tags">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</footer>{{ end }}
+      {{ range where $catalog.groups "id" $subject }}
+        {{ $related := where .items "url" "ne" $.RelPermalink }}
+        {{ if $related }}
+        <nav class="mn-more" aria-label="{{ if $zh }}同一主题{{ else }}Related notes{{ end }}">
+          <h2>{{ if $zh }}同一主题{{ else }}Related notes{{ end }}</h2>
+          {{ range $related }}<a href="{{ .url }}"><span>{{ .title }}{{ if .doc }} <small>PDF</small>{{ end }}</span>{{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a>{{ end }}
+        </nav>
+        {{ end }}
+      {{ end }}
+      {{ if .Param "comments" }}{{ partial "comments.html" . }}{{ end }}
+    </div>
+  </div>
+</article>
+{{ end }}

@@ -1,0 +1,24 @@
+{{- /* One ordered catalogue for the notes index, homepage and reader navigation. */ -}}
+{{- $metadata := .Site.Data.math_notes -}}
+{{- $online := slice -}}
+{{- range where (where .Site.RegularPages "Section" "notes") "Params.math" true -}}
+  {{- $m := index $metadata.online .File.ContentBaseName | default dict -}}
+  {{- $online = $online | append (dict "format" "online" "page" . "title" .Title
+    "subject" ($m.subject | default "other") "order" ($m.order | default 100)
+    "text" ((index $m .Lang) | default .Description) "url" .RelPermalink) -}}
+{{- end -}}
+{{- $online = sort $online "order" -}}
+{{- $pdfs := slice -}}
+{{- range sort (where .Site.Data.notes_pdfs "lang" .Lang) "weight" -}}
+  {{- $pdfs = $pdfs | append (dict "format" "pdf" "doc" . "title" .title
+    "subject" (.subject | default "other") "text" (.brief | default .description) "url" .pdf) -}}
+{{- end -}}
+{{- $groups := slice -}}
+{{- $all := $online | append $pdfs -}}
+{{- range $metadata.subjects -}}
+  {{- $items := where $all "subject" .id -}}
+  {{- if $items -}}
+    {{- $groups = $groups | append (dict "id" .id "name" (index . $.Lang) "items" $items) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "groups" $groups "total" (len $all)) -}}

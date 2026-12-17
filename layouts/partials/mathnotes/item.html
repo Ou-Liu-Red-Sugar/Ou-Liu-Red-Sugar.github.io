@@ -1,0 +1,51 @@
+{{- $zh := eq site.Language.Lang "zh" -}}
+{{- $pdf := eq .format "pdf" -}}
+{{- $title := .title -}}
+{{- $key := path.BaseName (strings.TrimSuffix "/" .url) | urlize -}}
+{{- $id := printf "mn-details-%s-%s" .format $key -}}
+<li class="mn-item" data-format="{{ .format }}" data-keywords="{{ with .page }}{{ delimit .Params.tags " " }} {{ .Description }}{{ end }}{{ with .doc }}{{ .description }}{{ end }}">
+  <div class="mn-row">
+    <h3><a href="{{ .url }}"{{ if $pdf }} target="_blank" rel="noopener"{{ end }}>{{ .title }}</a></h3>
+    <div class="mn-actions">
+      {{ if $pdf }}
+        {{ if .doc.archived }}<span class="mn-status">{{ if $zh }}未完稿，已归档{{ else }}Archived draft{{ end }}</span>{{ else if .doc.wip }}<span class="mn-status">{{ if $zh }}整理中{{ else }}Draft{{ end }}</span>{{ end }}
+        <a class="mn-document" href="{{ .url }}" target="_blank" rel="noopener">PDF{{ with .doc.pages }}<span> · {{ . }} {{ if $zh }}页{{ else }}pp.{{ end }}</span>{{ end }}</a>
+      {{ else }}
+        {{ range .page.Translations }}<a class="mn-other" href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ if $zh }}English{{ else }}中文{{ end }}</a>{{ end }}
+      {{ end }}
+      <button type="button" aria-expanded="false" aria-controls="{{ $id }}" hidden>
+        {{ if $pdf }}{{ if $zh }}简介{{ else }}Details{{ end }}{{ else }}{{ if $zh }}目录{{ else }}Contents{{ end }}{{ end }}
+        {{ partial "notebook/icon.html" (dict "name" "chevron-down") }}
+      </button>
+      {{ if $pdf }}
+        <a class="mn-go" href="{{ .url }}" download aria-label="{{ if $zh }}下载《{{ .title }}》PDF{{ else }}Download {{ .title }} (PDF){{ end }}" title="{{ if $zh }}下载 PDF{{ else }}Download PDF{{ end }}">{{ partial "notebook/icon.html" (dict "name" "download") }}</a>
+      {{ else }}
+        <a class="mn-go" href="{{ .url }}" aria-label="{{ if $zh }}阅读《{{ .title }}》{{ else }}Read {{ .title }}{{ end }}">{{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a>
+      {{ end }}
+    </div>
+  </div>
+  <div class="mn-extra" id="{{ $id }}">
+    <p>{{ .text }}</p>
+    <div class="mn-meta">
+      {{ with .page }}
+        {{ range .Translations }}<a class="mn-mobile-language" href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ if $zh }}English{{ else }}中文{{ end }}</a>{{ end }}
+        <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ if $zh }}{{ .Lastmod.Format "2006 年 1 月 2 日" }}{{ else }}{{ .Lastmod.Format "2 Jan 2006" }}{{ end }}</time>
+      {{ end }}
+      {{ with .doc }}
+        {{ with .pages }}<span class="mn-mobile-pages">{{ . }} {{ if $zh }}页{{ else }}pp.{{ end }}</span>{{ end }}
+        {{ if .archived }}<span class="mn-mobile-status">{{ if $zh }}未完稿，已归档{{ else }}Archived draft{{ end }}</span>{{ else if .wip }}<span class="mn-mobile-status">{{ if $zh }}整理中{{ else }}Draft{{ end }}</span>{{ end }}
+        {{ with .updated | default .edition }}<time datetime="{{ . }}">{{ if eq (len .) 7 }}{{ if $zh }}{{ (time.AsTime (printf "%s-01" .)).Format "2006 年 1 月" }}{{ else }}{{ (time.AsTime (printf "%s-01" .)).Format "Jan 2006" }}{{ end }}{{ else }}{{ if $zh }}{{ (time.AsTime .).Format "2006 年 1 月 2 日" }}{{ else }}{{ (time.AsTime .).Format "2 Jan 2006" }}{{ end }}{{ end }}</time>{{ end }}
+        {{ with .seminar }}<a href="{{ .url }}" rel="noopener">{{ .name }}</a>{{ end }}
+        {{ with .counterpart }}<a href="{{ . }}" hreflang="{{ if $zh }}en{{ else }}zh{{ end }}" target="_blank" rel="noopener">{{ if $zh }}English PDF{{ else }}中文 PDF{{ end }}</a>{{ end }}
+        {{ with .online_ref }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ if $zh }}讲义介绍{{ else }}Related note{{ end }}</a>{{ end }}{{ end }}
+        {{ with .source }}{{ if fileExists (printf "static%s" .) }}<a href="{{ . }}" download>Typst</a>{{ end }}{{ end }}
+      {{ end }}
+    </div>
+    {{ with .page }}
+    <nav class="mn-chapters" aria-label="{{ if $zh }}篇目{{ else }}Sections{{ end }}">
+      {{ $note := .RelPermalink }}
+      {{ range where (partial "mathnotes/headings.html" .) "level" "2" }}<a href="{{ $note }}#{{ .id }}">{{ .label }}</a>{{ end }}
+    </nav>
+    {{ end }}
+  </div>
+</li>

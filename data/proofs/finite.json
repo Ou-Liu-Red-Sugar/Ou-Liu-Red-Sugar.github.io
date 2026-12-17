@@ -1,0 +1,41 @@
+{
+  "id": "finite",
+  "note": "AlgebraicKTheory",
+  "order": 10,
+  "symbol": "m",
+  "choices": [
+    "1",
+    "2",
+    "3"
+  ],
+  "zh": {
+    "title": "直和的消去律",
+    "condition": "有限生成",
+    "given": "设 \\(W\\) 是域 \\(k\\) 上的§向量空间，且 \\(V\\oplus W\\cong W\\)。",
+    "step": "取维数，得到 \\(\\dim V+\\dim W=\\dim W\\)。",
+    "inference": "把等式两边的有限整数 \\(\\dim W\\) 消去，得到 \\(\\dim V=0\\)。",
+    "final": "因此 \\(V=0\\)。",
+    "reason": "让 \\(W\\) 有一组可数基。上排的基向量各向右移 \\(m\\) 格，把中排空出的 \\(m\\) 格留给下方 \\(V\\) 的基。",
+    "outcome": "",
+    "cases": [
+      "蓝色的 \\(e_0\\) 移到 \\(e_1\\)，红色的 \\(v_1\\) 补上 \\(e_0\\)。于是 \\(k\\oplus W\\cong W\\)，却有 \\(\\dim V=1\\)。",
+      "蓝色的 \\(e_0\\) 移到 \\(e_2\\)，红色向量补满前 2 格。于是 \\(k^2\\oplus W\\cong W\\)，却有 \\(\\dim V=2\\)。",
+      "蓝色的 \\(e_0\\) 移到 \\(e_3\\)，红色向量补满前 3 格。于是 \\(k^3\\oplus W\\cong W\\)，却有 \\(\\dim V=3\\)。"
+    ]
+  },
+  "en": {
+    "title": "Cancellation in a direct sum",
+    "condition": "finitely generated",
+    "given": "Let \\(W\\) be a § vector space over \\(k\\) and suppose \\(V\\oplus W\\cong W\\).",
+    "step": "Taking dimensions gives \\(\\dim V+\\dim W=\\dim W\\).",
+    "inference": "Cancel the finite integer \\(\\dim W\\) on both sides to get \\(\\dim V=0\\).",
+    "final": "Hence \\(V=0\\).",
+    "reason": "Give \\(W\\) a countable basis. Shift the top row by \\(m\\) places. The first \\(m\\) slots in the middle row can now take the basis of \\(V\\) from below.",
+    "outcome": "",
+    "cases": [
+      "The blue \\(e_0\\) goes to \\(e_1\\). The red vector fills the gap. Thus \\(k\\oplus W\\cong W\\), yet \\(\\dim V=1\\).",
+      "The blue \\(e_0\\) goes to \\(e_2\\). The red vectors fill all 2 gaps. Thus \\(k^2\\oplus W\\cong W\\), yet \\(\\dim V=2\\).",
+      "The blue \\(e_0\\) goes to \\(e_3\\). The red vectors fill all 3 gaps. Thus \\(k^3\\oplus W\\cong W\\), yet \\(\\dim V=3\\)."
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "spike",
+  "note": "BrownianMotion",
+  "order": 120,
+  "symbol": "n",
+  "choices": [
+    "4",
+    "16",
+    "64",
+    "256"
+  ],
+  "zh": {
+    "title": "随机尖峰与两种上确界",
+    "condition": "统一的 Lipschitz 常数",
+    "given": "设 \\([0,1]\\) 上的随机连续函数 \\(Z_n\\) 有§ \\(L\\)，且 \\(\\sup_t\\mathbb E|Z_n(t)|^2\\to0\\)。",
+    "step": "固定有限网格 \\(\\Pi\\)。因为 \\(\\max_{t\\in\\Pi}|Z_n(t)|^2\\) 不超过网格上的平方和，它的期望趋于零。",
+    "inference": "离开网格，误差至多是 \\(L\\) 乘网格步长。",
+    "final": "先让 \\(n\\) 趋于无穷，再缩小步长，得 \\(\\mathbb E\\sup_t|Z_n(t)|^2\\to0\\)。",
+    "reason": "让 \\(U\\) 在 \\([1/4,3/4]\\) 上均匀分布，取 \\(Z_n(t)=3(1-n|t-U|)_+\\)。左图画三种峰位，右图按所有可能的峰位取期望。",
+    "outcome": "先取期望，最大值只有 \\(12/n\\)。先找峰顶，每条路径的最大值都是 3，平方后取期望恒为 9。",
+    "why": "为什么恰好是 \\(12/n\\)？",
+    "detail": "\\(U\\) 的密度为 2。固定 \\(t\\) 后，把尖峰的平方关于 \\(U\\) 积分，至多得到 \\(36\\int_0^{1/n}(1-nu)^2\\,du=12/n\\)。在 \\(t=1/2\\) 处取到等号。更进一步，把尖峰加到同一条 Brown 路径上，宽度 \\(1/n\\) 内的振幅至少是 \\(3-\\omega(B,1/n)\\)，所以加完后的分布族也不紧。",
+    "premise": "一致 Lipschitz 界"
+  },
+  "en": {
+    "title": "Random spikes",
+    "condition": "common Lipschitz bound",
+    "given": "Let random continuous functions \\(Z_n\\) on \\([0,1]\\) have a § \\(L\\) and satisfy \\(\\sup_t\\mathbb E|Z_n(t)|^2\\to0\\).",
+    "step": "On any fixed finite grid, the sum of squares bounds the squared maximum and tends to zero in mean.",
+    "inference": "Off the grid, the error is at most \\(L\\) times the mesh size.",
+    "final": "Let \\(n\\) tend to infinity, then refine the grid. We get \\(\\mathbb E\\sup_t|Z_n(t)|^2\\to0\\).",
+    "reason": "Take \\(U\\) uniform on \\([1/4,3/4]\\) and \\(Z_n(t)=3(1-n|t-U|)_+\\). Three sample paths are shown. The means use all peak locations.",
+    "outcome": "At a fixed time the mean square is at most \\(12/n\\). Every path still peaks at 3.",
+    "why": "Why exactly \\(12/n\\)?",
+    "detail": "The density of \\(U\\) is 2. At fixed \\(t\\), integrating the squared spike over \\(U\\) gives at most \\(36\\int_0^{1/n}(1-nu)^2\\,du=12/n\\), with equality at \\(t=1/2\\). Add the spikes to the same Brownian path. The oscillation in time \\(1/n\\) is at least \\(3-\\omega(B,1/n)\\), ruling out tightness.",
+    "premise": "uniform Lipschitz bound"
+  },
+  "initial": 1,
+  "keywords": "最大值 期望 mean square"
+}

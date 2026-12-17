@@ -1,0 +1,49 @@
+{
+  "id": "pullback",
+  "note": "Type",
+  "order": 110,
+  "symbol": "K",
+  "choices": [
+    "1",
+    "H",
+    "A_3"
+  ],
+  "zh": {
+    "title": "严格拉回漏掉的分支",
+    "condition": "同构纤维化",
+    "given": "考虑群胚 \\(E\\to B\\leftarrow A\\)，其中左边的函子是§。",
+    "step": "严格拉回到同伦拉回的自然函子全忠实。",
+    "inference": "把比较同构从 \\(E\\) 中给定的对象提升起来，每个三元组都同构于比较箭头为恒等的三元组。",
+    "final": "因此这个函子是等价。",
+    "reason": "取 \\(BH\\to BS_3\\leftarrow BK\\)，其中 \\(H=\\langle(1\\,2)\\rangle\\)。每框是一个双陪集 \\(KgH\\)。严格拉回只给出实心点 \\(1\\)。换一个 \\(K\\)，看哪些点和它在同一分支。",
+    "outcome": "",
+    "why": "为什么按双陪集分组？",
+    "detail": "两个比较箭头 \\(g,g'\\) 之间的同构由一对 \\(h\\in H,k\\in K\\) 给出，条件是 \\(kg=g'h\\)。因此同一连通分支恰好由 \\(kg h^{-1}\\) 组成。严格拉回是 \\(B(H\\cap K)\\)，它给出恒等元所在的分支。",
+    "cases": [
+      "一共有 3 组，严格拉回漏掉了 2 组。",
+      "两组分别含 2 个和 4 个元素。多出来的整组在严格拉回里都看不见。",
+      "这时 \\(A_3 H=S_3\\)，恰好只剩一组。这个例子也说明提升条件充分，却非必要。"
+    ],
+    "premise": "同构纤维化"
+  },
+  "en": {
+    "title": "Components missed by a strict pullback",
+    "condition": "isofibration",
+    "given": "Consider groupoids \\(E\\to B\\leftarrow A\\) whose left functor is an §.",
+    "step": "The strict pullback embeds fully faithfully in the homotopy pullback.",
+    "inference": "Lift the comparison isomorphism from the given object of \\(E\\). Every triple is then isomorphic to one with identity comparison.",
+    "final": "The embedding is an equivalence.",
+    "reason": "Take \\(BH\\to BS_3\\leftarrow BK\\) with \\(H=\\langle(1\\,2)\\rangle\\). Each box is a double coset \\(KgH\\). The strict pullback gives just the solid dot \\(1\\). Change \\(K\\) to see which points lie in its component.",
+    "outcome": "",
+    "why": "Why double cosets?",
+    "detail": "An isomorphism between comparisons \\(g,g'\\) consists of \\(h\\in H,k\\in K\\) with \\(kg=g'h\\). The component of \\(g\\) therefore consists of the elements \\(kg h^{-1}\\). The strict pullback is \\(B(H\\cap K)\\), accounting for the component of the identity.",
+    "cases": [
+      "There are three components. The strict pullback misses two of them.",
+      "The two components have two and four objects. The entire larger component is missing.",
+      "Here \\(A_3 H=S_3\\). One component remains, showing that the lifting condition is sufficient but unnecessary in this case."
+    ],
+    "premise": "isofibration"
+  },
+  "initial": 1,
+  "keywords": "同伦拉回 双陪集 homotopy pullback double cosets"
+}

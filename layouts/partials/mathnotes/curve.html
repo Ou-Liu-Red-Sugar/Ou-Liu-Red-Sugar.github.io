@@ -1,0 +1,49 @@
+{{- /* y² = x³ − x from EquationsAndModules. The upper arcs use x = −cos²(t)
+       and x = 1 + t² with equal axis scales. Reflect them across y = 0. */ -}}
+{{- $zh := eq .Lang "zh" -}}
+{{- $source := .Site.GetPage "notes/EquationsAndModules.md" -}}
+<header class="mn-stage">
+ <div class="mn-intro" data-field="real">
+  <div class="mn-copy">
+    <h1>{{ if $zh }}数学笔记与讲义{{ else }}Mathematics <em>notes</em>{{ end }}</h1>
+    <p>{{ .Description }}</p>
+    <div class="mn-experiment">
+      <span class="mn-formula"><i>y</i>² = <i>x</i>³ − <i>x</i></span>
+      <div class="mn-fields" role="group" aria-label="{{ if $zh }}选择数域{{ else }}Choose a field{{ end }}" hidden>
+        <button type="button" data-field-choice="rational" aria-pressed="false" title="{{ if $zh }}有理数{{ else }}Rational numbers{{ end }}" aria-label="{{ if $zh }}有理数{{ else }}Rational numbers{{ end }}">ℚ</button>
+        <button type="button" data-field-choice="real" aria-pressed="true" title="{{ if $zh }}实数{{ else }}Real numbers{{ end }}" aria-label="{{ if $zh }}实数{{ else }}Real numbers{{ end }}">ℝ</button>
+        <button type="button" data-field-choice="complex" aria-pressed="false" title="{{ if $zh }}复数{{ else }}Complex numbers{{ end }}" aria-label="{{ if $zh }}复数{{ else }}Complex numbers{{ end }}">ℂ</button>
+      </div>
+    </div>
+    <a class="mn-caption" href="{{ $source.RelPermalink }}#eqn-points" title="{{ $source.Title }}" aria-live="polite">
+      <span data-caption="rational" hidden>{{ if $zh }}有理数上的三个解{{ else }}Three rational points{{ end }}</span>
+      <span data-caption="real">{{ if $zh }}实平面上的两支曲线{{ else }}Two real branches{{ end }}</span>
+      <span data-caption="complex" hidden>{{ if $zh }}去掉 O 的环面，金线标出实点{{ else }}A torus minus O, with the real points in gold{{ end }}</span>
+      {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}
+    </a>
+  </div>
+  <div class="mn-visual">
+    {{ partial "mathnotes/torus.html" (dict "zh" $zh) }}
+    <div class="mn-curve">
+  <svg viewBox="0 0 382 220" aria-hidden="true" fill="none">
+    <g class="mn-axes" stroke="currentColor" stroke-width=".9">
+      <path d="M14 110H367m-6 -3 6 3 -6 3M188 210V10m-3 6 3 -6 3 6"/>
+    </g>
+    <g class="mn-letters" fill="currentColor">
+      <text x="368" y="131" font-style="italic">x</text>
+      <text x="168" y="18" font-style="italic">y</text>
+      <text x="35" y="135">−1</text><text x="199" y="135">0</text><text x="293" y="135">1</text>
+    </g>
+    <g class="mn-trace" stroke="currentColor" stroke-width="2.15" stroke-linecap="round">
+      <path id="mn-upper" d="M62 110 C62 94.45 64.94 78.95 70.44 66.2 C75.94 53.46 83.98 43.54 93.5 37.82 C103.02 32.11 114 30.6 125 32.84 C136 35.09 146.98 41.01 156.5 49 C166.02 56.99 174.06 66.96 179.56 77.46 C185.06 87.96 188 99 188 110 M314 110 C314 102.87 314.6 95.74 315.81 88.39 C317.02 81.03 318.84 73.44 321.26 65.39 C323.68 57.34 326.7 48.84 330.33 39.65 C333.96 30.46 338.19 20.58 343.03 9.81"/>
+      <use href="#mn-upper" transform="translate(0,220) scale(1,-1)"/>
+    </g>
+    <g class="mn-points" fill="currentColor" stroke="#0c2225" stroke-width="1.6">
+      <circle cx="62" cy="110" r="4.7"/><circle cx="188" cy="110" r="4.7"/><circle cx="314" cy="110" r="4.7"/>
+    </g>
+  </svg>
+    </div>
+  </div>
+ </div>
+ {{ partial "mathnotes/demos.html" . }}
+</header>

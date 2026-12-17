@@ -1,0 +1,35 @@
+{
+  "id": "predictable",
+  "note": "BrownianMotion",
+  "order": 140,
+  "symbol": "\\theta",
+  "choices": [
+    "\\tfrac14",
+    "\\tfrac12",
+    "1"
+  ],
+  "zh": {
+    "title": "随机和的均值",
+    "condition": "可预测",
+    "given": "在对称二叉树上，每一步的系数 \\(H_i\\) 都§。",
+    "step": "给定前 \\(i-1\\) 步，\\(\\Delta W_i\\) 等概率取 \\(\\pm\\sqrt{\\Delta t}\\)，条件均值为零。",
+    "inference": "把 \\(H_i\\) 提到条件期望外，得到 \\(\\mathbb E[H_i\\Delta W_i\\mid\\mathcal F_{i-1}]=0\\)。",
+    "final": "逐项取期望再相加，\\(\\mathbb E\\sum_i H_i\\Delta W_i=0\\)。",
+    "reason": "让 \\(H_i=W_{i-1}+\\theta\\Delta W_i\\) 偷看这一步。取 \\(W_{i-1}=1\\)，\\(\\Delta t=1/4\\)。",
+    "outcome": "两种走法都多出 \\(\\theta(\\Delta W_i)^2=\\theta\\Delta t\\)。这一步的条件均值为 <b data-bp-value></b>。",
+    "premise": "可预测"
+  },
+  "en": {
+    "title": "The mean of a stochastic sum",
+    "condition": "predictable",
+    "given": "On the symmetric tree each coefficient \\(H_i\\) is §.",
+    "step": "Given the first \\(i-1\\) steps, \\(\\Delta W_i\\) takes the two values \\(\\pm\\sqrt{\\Delta t}\\) with equal probability. Its conditional mean is zero.",
+    "inference": "Pull \\(H_i\\) out of the conditional expectation to obtain \\(\\mathbb E[H_i\\Delta W_i\\mid\\mathcal F_{i-1}]=0\\).",
+    "final": "Taking expectations and adding gives \\(\\mathbb E\\sum_i H_i\\Delta W_i=0\\).",
+    "reason": "Let \\(H_i=W_{i-1}+\\theta\\Delta W_i\\) peek at this step. Take \\(W_{i-1}=1\\) and \\(\\Delta t=1/4\\).",
+    "outcome": "Both branches gain \\(\\theta(\\Delta W_i)^2=\\theta\\Delta t\\). The conditional mean is <b data-bp-value></b>.",
+    "premise": "predictability"
+  },
+  "initial": 1,
+  "keywords": "Itô 伊藤 漂移 drift martingale"
+}

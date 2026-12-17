@@ -2,7 +2,7 @@
 title: "An Introduction to Efimov K-Theory"
 slug: introduction-to-efimov-k-theory
 date: 2026-12-16
-lastmod: 2026-12-16
+lastmod: 2026-12-17
 isCJKLanguage: false
 math: true
 draft: false
@@ -49,7 +49,11 @@ In $\mathrm{Mod}_R$, the free module $R$ representing the forgetful functor is t
 \]
 so $\operatorname*{colim}_{n\ge 3}j_{U_n!}\mathbb S\xrightarrow{\sim}j_{U!}\mathbb S$ by Yoneda. Were $j_{U!}\mathbb S$ compact, $\mathrm{id}_{j_{U!}\mathbb S}$ would factor through $j_{U_n!}\mathbb S$ for some finite $n$; yet taking the stalk $i_x^\ast$ at any point $x\in(0,1/n)$ (such as $x=1/(2n)$, with closed inclusion $i_x\colon\{x\}\hookrightarrow\mathbb R$) in the uncovered collar forces $\mathrm{id}_{\mathbb S}$ to factor through zero: $\mathbb S\to 0\to\mathbb S$, a contradiction.
 
-Nor is this a quirk of open intervals: any non-zero sheaf on $\mathbb R$ encounters an analogous pinch at the edge of its support.
+Does support at a single point suffice for compactness? On the real line let $\delta=i_{0\ast}\mathbb S$ be the skyscraper sheaf at the origin. Push forward the constant sphere sheaf on $[-1/n,1/n]$ to get $F_n$. The restriction maps give $\operatorname*{colim}_n F_n\simeq\delta$. If $\delta$ were compact, $\mathrm{id}_\delta$ would factor through some $F_n$.
+
+{{< breakable-proof "point" >}}
+
+The origin is not isolated in the real line. Restrict from a sufficiently small open interval about the origin to an open subinterval that misses it. Every section of $\delta$ becomes zero, while constant sections of $F_n$ stay unchanged. Since sheaf maps commute with restriction, every map $\delta\to F_n$ is zero on the stalk at the origin. Thus $\mathrm{id}_\delta$ cannot factor through $F_n$. Neeman’s theorem says that no nonzero sheaf on the real line is compact.
 
 {{< proposition id="prop-neeman" title="No non-zero compact sheaves on the real line" >}}
 In both $\operatorname{Shv}(\mathbb R;\mathsf D(\mathbb Z))$ and $\operatorname{Shv}(\mathbb R;\mathrm{Sp})$, the only compact object is zero:
@@ -77,7 +81,7 @@ Neither $j_{V!}\mathbb S$ nor $j_{U!}\mathbb S$ is compact, yet look at the incl
 \[
     \Gamma(U,\mathcal F)\longrightarrow\Gamma(K,i_K^\ast\mathcal F)\longrightarrow\Gamma(V,\mathcal F).
 \]
-Because $K$ is compact Hausdorff, global sections $\Gamma(K,-)$ preserve filtered colimits ({{< cite HTT "Cor. 7.3.4.12" >}}), as do the left adjoint $i_K^\ast$ and $\Omega^\infty$ (passing from $\Hom$ to $\Map$). For any filtered diagram $\{\mathcal F_i\}$, the compact set $K$ traps restriction at a finite stage:
+Since $K$ is compact Hausdorff, $\Gamma(K,-)$ preserves filtered colimits ({{< cite HTT "Cor. 7.3.4.12" >}}), as do the left adjoint $i_K^\ast$ and $\Omega^\infty$ (passing from $\Hom$ to $\Map$). Thus for **any filtered colimit**, a section over $U$ restricted to $K$ comes from some stage. We can then restrict to $V$. Try the open cover above. The endpoints of $U_4$ and $K$ coincide. Why do we need one more step?
 
 {{< efimov-figure "waybelow" >}}
 
@@ -202,9 +206,7 @@ Return now to the real line with $\mathbb K^{\mathrm{cont}}$ in hand. For any lo
     \operatorname{Shv}(X;\mathcal C)\xrightarrow{\;i^\ast\;}
     \operatorname{Shv}(Z;\mathcal C),
 \]
-echoing the Mayer–Vietoris pullback squares of derived sections in [Sheaf Cohomology as Sheafification](/en/notes/sheaf-cohomology-as-sheafification/#the-thesis-cohomology--sheafification--global-sections). Applying $E^{\mathrm{cont}}$ produces a fibre sequence that is covariant on open subsets and contravariant on closed subsets—matching the excision axiom for **compactly supported sections** $\Gamma_c$. On the half-line $[0,\infty)=\{0\}\cup(0,\infty)$, the variance splits as shown below:
-
-{{< efimov-figure "excision" >}}
+echoing the Mayer–Vietoris pullback squares of derived sections in [Sheaf Cohomology as Sheafification](/en/notes/sheaf-cohomology-as-sheafification/#the-thesis-cohomology--sheafification--global-sections). Applying $E^{\mathrm{cont}}$ produces a fibre sequence that is covariant on open subsets and contravariant on closed subsets—matching the excision axiom for **compactly supported sections** $\Gamma_c$.
 
 {{< theorem id="thm-real-line" title="Continuous K-theory on locally compact spaces and the real line" >}}
 Let $X$ be a locally compact Hausdorff space, $\mathcal C\in\mathrm{Cat}_{\mathrm{st}}^{\mathrm{dual}}$, and $E\colon\mathrm{Cat}^{\mathrm{perf}}\to\mathcal E$ a **finitary** localising invariant valued in a presentable stable category (in particular $E=\mathbb K$). Then there is a natural equivalence
@@ -223,6 +225,10 @@ See {{< cite Efi24 >}} and {{< cite Hoy18 >}}.
 For any compactly generated target $\mathcal E$ (such as $\mathcal E=\mathrm{Sp}$ and $E=\mathbb K$; dualisable targets follow immediately as retracts via {{< thmref "prop-dualisable" >}} (3)), the formula on $S^d$, $[0,1]$, $[0,\infty)$ and $\mathbb R^d$ can be deduced directly; the full theorem for arbitrary locally compact Hausdorff spaces and general presentable targets $\mathcal E$ is proved without stalk conservativity in {{< cite Efi24 >}}. On the compact space $K=S^d$ or $[0,1]$, assign to each compact subset $K'\subset K$ the object $F(K')\coloneqq E^{\mathrm{cont}}(\operatorname{Shv}(K';\mathcal C))$. Then $F(\varnothing)\simeq 0$, open–closed Verdier sequences give Mayer–Vietoris pullbacks for unions $K_1\cup K_2$, and for any downward-directed family of compact subsets $\{K_\alpha\}$ the equivalence $\operatorname*{colim}_\alpha\operatorname{Shv}(K_\alpha;\mathcal C)\simeq\operatorname{Shv}(\bigcap_\alpha K_\alpha;\mathcal C)$ combined with **finitariness** of $E$ gives $\operatorname*{colim}_\alpha F(K_\alpha)\simeq F(\bigcap_\alpha K_\alpha)$. By Lurie's $\mathcal K$-sheaf theorem ({{< cite HTT "Thm. 7.3.4.9" >}}), $F$ defines a sheaf $\mathcal F\in\operatorname{Shv}(K;\mathcal E)$.
 
 Meanwhile, constant-sheaf pullback $\pi_K^\ast\colon\mathcal C\to\operatorname{Shv}(K;\mathcal C)$ has colimit-preserving right adjoint $\Gamma(K,-)$, hence is strongly continuous and induces $E^{\mathrm{cont}}(\mathcal C)\to F(K)=\Gamma(K,\mathcal F)$; by the adjunction $\underline{(-)}_K\dashv\Gamma(K,-)$ this yields a map of sheaves $\underline{E^{\mathrm{cont}}(\mathcal C)}_K\to\mathcal F$ whose stalk at every $x\in K$ is $E^{\mathrm{cont}}(i_x^\ast\pi_K^\ast)\simeq\mathrm{id}$. Because $S^d$ and $[0,1]$ have finite covering dimension, $\operatorname{Shv}(K;\mathcal S)$ has finite homotopy dimension and is hypercomplete ({{< cite HTT "Cor. 7.2.1.12, Thm. 7.2.3.6" >}}); since $\mathcal E$ is compactly generated, testing against compact objects reduces to $\mathcal S$ and makes stalks jointly conservative in $\operatorname{Shv}(K;\mathcal E)$, yielding $E^{\mathrm{cont}}(\operatorname{Shv}(K;\mathcal C))\simeq\Gamma(K;\underline{E^{\mathrm{cont}}(\mathcal C)}_K)$. Since $S^d$ and $[0,1]$ are finite CW complexes, $\Gamma(K;\underline{M}_K)\simeq M^K$; applying the open–closed fibre sequence to $\mathbb R^d\hookrightarrow S^d\hookleftarrow\{\infty\}$ and to $[0,1)\hookrightarrow[0,1]\hookleftarrow\{1\}$ then yields $\Omega^d E^{\mathrm{cont}}(\mathcal C)$ and the vanishing on $[0,\infty)\cong[0,1)$.
+
+For $d=1$ the shift follows directly from vanishing on the half-line $X=[0,\infty)$. Split $X$ into the open ray $U=(0,\infty)\cong\mathbb R$ and the origin. The last row applies $E^{\mathrm{cont}}$ to the sheaf categories, with $M=E^{\mathrm{cont}}(\mathcal C)$. The middle term vanishes, so the left term is the fibre $\Omega M$ of $0\to M$.
+
+{{< efimov-figure "excision" >}}
 
 Finitariness is genuinely sharp here: for the non-finitary localising invariant $E=\prod_{m\in\mathbb N}\mathbb K$ (whose continuous extension is again $\prod_m\mathbb K^{\mathrm{cont}}$), evaluating on the discrete space $X=\mathbb N$ yields $\prod_m\bigoplus_k\mathbb K^{\mathrm{cont}}(\mathcal C)$ on the left versus $\bigoplus_k\prod_m\mathbb K^{\mathrm{cont}}(\mathcal C)$ on the right, and whenever $\mathbb K^{\mathrm{cont}}(\mathcal C)\not\simeq 0$ (for instance $\mathcal C=\mathrm{Sp}$) the canonical comparison map $\bigoplus_k\prod_m\mathbb K^{\mathrm{cont}}(\mathcal C)\to\prod_m\bigoplus_k\mathbb K^{\mathrm{cont}}(\mathcal C)$ misses diagonal elements and fails to be an equivalence.
 
@@ -257,12 +263,19 @@ Let $\mathcal C\in\mathrm{CAlg}(\mathrm{Pr}^{\mathrm L}_{\mathrm{st}})$ be a com
 
 Just as sheaves on $\mathbb R$ assemble from nested compact inclusions $V\Subset U$, basic nuclear objects are built from compact objects along trace-class transitions. Whenever the compact objects of $\mathcal C$ are closed under tensor products and their preduals are nuclear (as in solid and liquid modules), $\mathrm{Nuc}(\mathcal C)$ coincides with the **rigidification** $\mathcal C^{\mathrm{rig}}$: it is automatically a rigid symmetric monoidal category, hence **dualisable** in $(\mathrm{Pr}^{\mathrm L}_{\mathrm{st}},\otimes)$, even though it typically fails to be compactly generated {{< cite Efi25 "§1" >}}.
 
+For a commutative ring $R$ with a finitely generated ideal $I$, Clausen and Scholze take the nuclear objects among the solid modules over the $I$-adic completion $R^\wedge_I$. This gives the category $\mathrm{Nuc}^{\mathrm{CS}}(R^\wedge_I)$ of nuclear modules.
+
+<details class="ef-aside" id="aside-nuclear-modules">
+<summary>Construction in solid modules and a p-adic example</summary>
+
 The cleanest examples come from solid abelian groups and $I$-adically complete rings. The derived category $\mathsf D(\mathrm{Solid}_{\mathbb Z})$ of light solid abelian groups is compactly generated by the compact projective object $\prod_{\mathbb N}\mathbb Z$ (which is not dualisable; its predual is $\bigoplus_{\mathbb N}\mathbb Z$), with compact unit $\mathbb Z$; over discrete $\mathbb Z$, nuclear objects simply recover ordinary complexes, $\mathrm{Nuc}(\mathsf D(\mathrm{Solid}_{\mathbb Z}))\simeq\mathrm{Mod}_{\mathbb Z}$ {{< cite CS22 >}} {{< cite Efi25 "§7.2" >}}. Now take a commutative ring $R$ with a finitely generated ideal $I=(a_1,\dots,a_m)$, and form the inverse limit $R^\wedge_I\coloneqq\lim_n R/\!\!/(a_1^n,\dots,a_m^n)$ of derived Koszul quotients **inside** $\mathsf D(\mathrm{Solid}_{\mathbb Z})$, retaining its $I$-adic solid topology (its underlying ring agrees with the ordinary $I$-adic completion when $R$ is Noetherian). Passing to nuclear objects inside solid modules $\mathsf D(\mathrm{Solid}_{(R^\wedge_I,\mathbb Z)})=\mathrm{Mod}_{R^\wedge_I}(\mathsf D(\mathrm{Solid}_{\mathbb Z}))$ defines the Clausen–Scholze category of **nuclear modules**
 \[
     \mathrm{Nuc}^{\mathrm{CS}}(R^\wedge_I)\;\coloneqq\;\mathrm{Nuc}\!\left(\mathsf D(\mathrm{Solid}_{(R^\wedge_I,\mathbb Z)})\right).
 \]
 
 Over $R^\wedge_I=\mathbb Z_p$, nuclearity immediately separates functional analysis from discrete algebra. For the one-point compactification $S=\mathbb N\cup\{\infty\}$, continuous functions split as $C(S,\mathbb Z_p)\simeq\mathbb Z_p\oplus c_0(\mathbb N,\mathbb Z_p)$, and the $p$-adic Banach $\mathbb Z_p$-module $c_0(\mathbb N,\mathbb Z_p)=(\bigoplus_{\mathbb N}\mathbb Z_p)^\wedge_p$ of null sequences is **nuclear**; by contrast, the compact generator $\prod_{\mathbb N}\mathbb Z_p$ is **not** nuclear, since a compact nuclear object must be dualisable, and the dualisable objects of $\mathsf D(\mathrm{Solid}_{(\mathbb Z_p,\mathbb Z)})$ are precisely $\mathrm{Perf}(\mathbb Z_p)$. Even though $\mathrm{Nuc}^{\mathrm{CS}}(\mathbb Z_p)$ contains plenty of compact objects—precisely $\mathrm{Perf}(\mathbb Z_p)$—it is **not compactly generated**: otherwise the canonical $\mathbb Z$-linear functor $\mathrm{Mod}_{\mathbb Z_p}\to\mathrm{Nuc}^{\mathrm{CS}}(\mathbb Z_p)$ would be an equivalence, yet Efimov computes continuous relative Hochschild homology $\mathrm{HH}^{\mathrm{cont}}(\mathrm{Nuc}^{\mathrm{CS}}(\mathbb Z_p)/\mathbb Z)\simeq\mathbb Z_p$ {{< cite Efi25 "Cor. 7.20" >}}, whereas ordinary Hochschild homology has $\mathrm{HH}_1(\mathbb Z_p/\mathbb Z)\cong\Omega^1_{\mathbb Z_p/\mathbb Z}\neq 0$.
+
+</details>
 
 Efimov also rigidifies the derived $I$-complete module category $\mathsf D_{I\text{-}\mathrm{compl}}(R)$ directly to obtain a variant $\mathrm{Nuc}(R^\wedge_I)$ (equivalent to the inverse limit $\lim^{\mathrm{dual}}_n\mathrm{Mod}_{R/\!\!/(a_1^n,\dots,a_m^n)}$ in $\mathrm{Cat}_{\mathrm{st}}^{\mathrm{dual}}$), which contains $\mathrm{Nuc}^{\mathrm{CS}}(R^\wedge_I)$ as a full subcategory sharing the compact objects $\mathrm{Perf}(R^\wedge_I)$, and proves the Clausen–Scholze conjecture for continuous $K$-theory of formal schemes.
 

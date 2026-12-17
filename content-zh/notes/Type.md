@@ -41,6 +41,8 @@ comments: true
 \]
 {{< /example >}}
 
+取最小的非平凡群 $G=C_2=\{1,\sigma\}$，比较从单点和从 $EC_2$ 出发能提升哪些箭头。再取严格纤维，看看两个对象之间的箭头还在不在。
+
 {{< type-figure "eg" >}}
 
 两者的差别落在提升能力上：对 $\ast\to BG$，只要 $k\ne 1$，底下的同构 $k$ 就无法提升；换成 $q\colon EG\to BG$ 后，每条底同构都能从给定起点向上提升。
@@ -54,6 +56,8 @@ comments: true
 {{< /definition >}}
 
 给定群胚（乃至普通范畴）之间的函子 $q\colon E\to B$ 与 $f\colon A\to B$，同伦拉回（对普通范畴指比较箭头为同构的 iso-pullback）中的对象是三元组 $(e,a,\alpha\colon q(e)\xrightarrow{\sim} f(a))$，态射是使比较方块交换的箭头对。若 $q$ 是同构纤维化，沿 $\alpha$ 取提升 $\widetilde\alpha\colon e\xrightarrow{\sim} e'$，就在同伦拉回中得到同构 $(\widetilde\alpha,\mathrm{id}_a)\colon(e,a,\alpha)\xrightarrow{\sim}(e',a,\mathrm{id}_{f(a)})$，把每个对象都送进严格拉回的像中，说明从严格拉回到同伦拉回的自然函子本质满射。而在两个严格拉回对象之间，方块交换恰好等价于左右箭头在 $B$ 中的像严格相等，故该函子又全忠实。因此只要一侧是同构纤维化，严格拉回便等价于同伦拉回。
+
+{{< breakable-proof "pullback" >}}
 
 ## 依值类型与纤维化 {#type-theory}
 
@@ -139,7 +143,13 @@ comments: true
 
 借助同一原理，对综合范畴 $B$，将 $\mathrm{refl}_x$ 送到恒等同构 $\mathrm{id}_x$ 便延拓出 $B\times B$ 上方的比较映射 $P(B)\to\operatorname{Iso}(B)$。因为 $r\colon B\to P(B)$ 是等价，而讲义中的 Rezk 公理要求 $B\to\operatorname{Iso}(B)$ 为等价，由等价的三中取二性质立即推出 $P(B)\to\operatorname{Iso}(B)$ 是等价。两端到 $B\times B$ 的映射皆为纤维化，该等价随之成为纤维等价；固定端点后，连接 $x,y$ 的道路空间便等价于同构空间 $\operatorname{Iso}_B(x,y)$。[^rezk]
 
-如果道路归纳只需验证自反情形，而 $BG$ 只有一个对象，这难道不会迫使所有 $g\in G$ 都等于 $1$ 吗？差别在于道路归纳虽固定起点 $x$，却要求**终点 $y$ 与道路 $p$ 一同自由变化**——从几何上看，带自由终点的道路空间 $\sum_{y:B}(x=_B y)$ 可缩至 $(x,\mathrm{refl}_x)$，而两端固定的环路空间 $x=_B x$ 并不可缩。$BG$ 虽仅有一个对象，但允许终点变化在群胚中意味着终点可沿任意自同构 $k$ 移动（即 $EG$ 中的箭头 $g\to kg$），所得总空间 $EG$ 可缩；一旦冻结两端点只留恒等箭头，剩下的严格纤维就是离散群胚 $G$。
+既然道路归纳只需验证自反情形，而 $BG$ 只有一个对象，为什么不能推出每个 $g\in G$ 都等于 $1$？道路归纳固定起点 $x$，让**终点 $y$ 与道路 $p$ 一同变化**。在圆周上取 $x=1$，沿 $p(t)=e^{2\pi it}$ 走一圈。把 $p(t)$ 换成 $p(rt)$，就把终点移到了原路的 $p(r)$ 处。
+
+{{< math-experiment "paths" >}}
+
+允许终点移动时，截短道路就把 $\sum_{y:B}(x=_B y)$ 缩到了 $(x,\mathrm{refl}_x)$。若两端都固定在 $x$，截短的中间步骤就不再合法。事实上，在圆周上，环路的绕数在这种同伦下不变，绕一圈的环路无法变成绕数为零的常值环路。
+
+回到 $BG$，即使只有一个对象，终点仍能沿任意自同构 $k$ 移动，对应 $EG$ 中的箭头 $g\to kg$。允许这些箭头时，总空间 $EG$ 可缩。冻结两端点，只允许恒等箭头，严格纤维里就留下离散的 $G$。
 
 ## 映射道路空间与弱分解系统 {#mapping-path-spaces-and-weak-factorization}
 

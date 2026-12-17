@@ -1,0 +1,27 @@
+{{- $zh := eq .Page.Lang "zh" -}}
+<figure class="mx dk" id="dk-bridge" data-dk-lang="{{ .Page.Lang }}">
+  <figcaption id="dk-cube">{{ if $zh }}补齐第 <i>n</i> 列的顶端和底端，各要用到哪些项？{{ else }}Which terms determine the top and bottom of column <i>n</i>?{{ end }}</figcaption>
+  <div class="mx-live tex2jax_ignore" hidden>
+    <div class="mx-controls">
+      <div class="mx-pick" role="group" aria-label="{{ if $zh }}图式{{ else }}Diagram{{ end }}" data-dk-views>
+        <button type="button" data-view="columns">{{ if $zh }}逐列看{{ else }}Columns{{ end }}</button>
+        <button type="button" data-view="cube">{{ if $zh }}缺角图{{ else }}Missing corner{{ end }}</button>
+        <button type="button" data-view="source">{{ if $zh }}原图{{ else }}Original{{ end }}</button>
+      </div>
+      <div class="mx-pick" role="group" aria-label="{{ if $zh }}列号{{ else }}Column number{{ end }}" data-dk-columns>
+        <span><i>n</i> =</span>
+        {{ range slice 0 1 2 }}<button type="button" data-column="{{ . }}">{{ . }}</button>{{ end }}
+      </div>
+      <div class="mx-pick dk-goal" data-dk-goals role="group" aria-label="{{ if $zh }}待求的项{{ else }}Missing object{{ end }}">
+        {{ range slice "X" "F" }}
+        <button type="button" data-goal="{{ . }}">{{ if $zh }}求{{ else }}Find{{ end }} <i>{{ . }}</i><sub></sub></button>
+        {{ end }}
+      </div>
+    </div>
+    <div data-dk-body>
+      <div class="mx-result" role="status" aria-atomic="true"></div>
+      <div class="dk-drawing"></div>
+    </div>
+  </div>
+  <div class="mx-fallback">{{ .Inner }}</div>
+</figure>

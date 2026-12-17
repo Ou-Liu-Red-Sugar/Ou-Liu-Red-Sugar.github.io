@@ -2,7 +2,7 @@
 title: "代数 K-理论导引"
 slug: introduction-to-algebraic-k-theory
 date: 2026-12-16
-lastmod: 2026-12-16
+lastmod: 2026-12-17
 isCJKLanguage: true
 math: true
 draft: false
@@ -34,23 +34,30 @@ comments: true
 
 在域 $k$ 上，线性代数里的计数只用两个量就全部封顶：有限维向量空间由维数 $\dim_k V\in\mathbb N$ 分类，可逆矩阵在初等行变换下由行列式 $\det A\in k^\times$ 分类。换成一般结合含幺环 $R$，两个量都会遇到精细得多的障碍。
 
+维数能相加，也能相消。后一步用到了有限性——若把无限直和也放进 $K_0$，无穷和就会吸收掉任意对象，使整个群坍缩为零。假如给 $W$ 多添一个基向量，还能得到与 $W$ 同构的空间吗？
+
+{{< breakable-proof "finite" >}}
+
 记 $\operatorname{Proj}^{\mathrm{fg}}(R)$ 为有限生成右射影 $R$-模构成的范畴。把同构类构成的交换幺半群（运算为直和 $\oplus$）作群完备化，得到 **Grothendieck 群** $K_0(R)$：其中 $[P]=[Q]$ 当且仅当存在 $n\ge 0$ 使 $P\oplus R^n\cong Q\oplus R^n$（稳定同构）。若只拿自由模 $\operatorname{Free}^{\mathrm{fg}}(R)$ 来算，对满足不变基数性质的环只会得到 $\mathbb Z$，漏掉一切非自由射影模；把自由模扩大到射影模（也就是添入所有直和项／幂等元的像），正是**幂等完备化**（idempotent completion）的操作。对一般正合范畴或小稳定范畴 $\mathcal A$，短正合列（或余纤维序列）$X\to Y\to Z$ 未必分裂，此时把 $K_0(\mathcal A)$ 定义为由同构类 $[X]$ 生成、模去全部关系 $[Y]=[X]+[Z]$ 所得的 Abel 群。对 $R$ 上的完美复形范畴 $\mathrm{Perf}(R)$（拟同构意义下为有限生成射影模的有界复形），Euler 示性数 $P_\bullet\mapsto\sum_i(-1)^i[P_i]$ 给出同构 $K_0(\mathrm{Perf}(R))\cong K_0(R)$。
 
 两个具体算例立刻拉开 $K_0$ 与单纯维数的距离：
 
-- **非自由射影模与挠元**：在 $R=\mathbb Z[\sqrt{-5}]$ 中取理想 $\mathfrak p=(2,1+\sqrt{-5})$。因为 $a^2+5b^2=2$ 无整数解，$\mathfrak p$ 不是主理想从而不自由；但显式 $2\times 2$ 矩阵
+- **非自由射影模与挠元**　在 $R=\mathbb Z[\sqrt{-5}]$ 中记 $u=1+\sqrt{-5}$，$\bar u=1-\sqrt{-5}$。理想 $\mathfrak p=(2,u)$ 的指数为 $2$，但 $a^2+5b^2=2$ 无整数解，因而 $\mathfrak p$ 不是主理想，也就不自由。把两份 $\mathfrak p$ 加在一起却能得到自由模。下面两个矩阵给出互逆的映射 $R^2\rightleftarrows\mathfrak p\oplus\mathfrak p$。
 \[
-    M=\begin{pmatrix} 2 & 1-\sqrt{-5} \\ 1+\sqrt{-5} & 2 \end{pmatrix}\colon
-    R^2\xrightarrow{\;\sim\;}\mathfrak p\oplus\mathfrak p,
+    M=\begin{pmatrix}2&\bar u\\u&2\end{pmatrix},
     \qquad
-    M^{-1}=\begin{pmatrix}-1 & (1-\sqrt{-5})/2 \\ (1+\sqrt{-5})/2 & -1\end{pmatrix}
+    M^{-1}=\begin{pmatrix}-1&\bar u/2\\u/2&-1\end{pmatrix}.
 \]
-（直接检验可知 $M^{-1}$ 把 $\mathfrak p\oplus\mathfrak p$ 映回 $R^2$）表明 $\mathfrak p$ 是 $R^2$ 的秩 $1$ 直和项，且 $\mathfrak p\oplus\mathfrak p\cong R^2$。由 Dedekind 整环 $D$ 上的 Steinitz 定理，$(\operatorname{rk},\det)\colon K_0(D)\xrightarrow{\sim}\mathbb Z\oplus\operatorname{Cl}(D)$；此处 $[\mathfrak p]-[R]$ 正生成 $K_0(\mathbb Z[\sqrt{-5}])\cong\mathbb Z\oplus\mathbb Z/2$ 中的 $2$-挠分量。
+因为 $\bar u=2-u\in\mathfrak p$，$M$ 的每一列都落在 $\mathfrak p\oplus\mathfrak p$ 里。再用 $u\bar u=6$ 和 $u^2=2u-6$，就能验算 $M^{-1}$ 把两份 $\mathfrak p$ 映回 $R^2$。于是 $\mathfrak p$ 是 $R^2$ 的秩 $1$ 直和项。由 Dedekind 整环 $D$ 上的 Steinitz 定理，$(\operatorname{rk},\det)\colon K_0(D)\xrightarrow{\sim}\mathbb Z\oplus\operatorname{Cl}(D)$；此处 $[\mathfrak p]-[R]$ 正生成 $K_0(\mathbb Z[\sqrt{-5}])\cong\mathbb Z\oplus\mathbb Z/2$ 中的 $2$-挠分量。
 - **非分裂正合列与射影直线**：在射影直线 $\mathbb P^1_k$ 上，扭曲层 $\mathcal O(n)$ 与齐次坐标 $s_0,s_1\in\Gamma(\mathbb P^1_k,\mathcal O(1))$（见[《从方程的解到拟凝聚模》](/zh/notes/from-equations-to-quasi-coherent-modules/#twisting-sheaves)）组成短正合列
 \[
     0\longrightarrow\mathcal O(-1)\xrightarrow{(s_0,s_1)}\mathcal O^{\oplus 2}\xrightarrow{(-s_1,s_0)}\mathcal O(1)\longrightarrow 0.
 \]
 因为 $\Hom(\mathcal O(1),\mathcal O)=\Gamma(\mathbb P^1_k,\mathcal O(-1))=0$，该序列并不分裂，$\mathcal O(-1)\oplus\mathcal O(1)\not\cong\mathcal O^{\oplus 2}$；但在 $K_0(\mathbb P^1_k)$ 中它依然给出 $[\mathcal O(-1)]+[\mathcal O(1)]=2[\mathcal O]$。反复扭转推出对一切 $n\in\mathbb Z$ 均有 $[\mathcal O(n)]=n[\mathcal O(1)]-(n-1)[\mathcal O]$，配合 Birkhoff–Grothendieck 分裂定理即得 $(\operatorname{rk},\deg)\colon K_0(\mathbb P^1_k)\xrightarrow{\sim}\mathbb Z^2$。
+
+一个模在 $K_0$ 里的类与秩二自由模相同，它就一定有一组基吗？以单位球面为例，切平面补上一条径向直线就得到 $\mathbb R^3$。在北极选好的两支切向量，投到别处的切平面上，还能处处作基吗？
+
+{{< breakable-proof "sphere" >}}
 
 转向矩阵的稳定分类：沿 $A\mapsto\operatorname{diag}(A,1)$ 取并集得到无限一般线性群 $\mathrm{GL}(R)=\bigcup_{n\ge 1}\mathrm{GL}_n(R)$，并记 $E(R)=\bigcup_{n\ge 1}E_n(R)$ 为所有初等矩阵 $e_{ij}(r)=I+rE_{ij}$（$i\neq j$）生成的子群。
 
@@ -73,7 +80,7 @@ comments: true
      \begin{pmatrix}I&0\\I&I\end{pmatrix}
      \begin{pmatrix}I&-I\\0&I\end{pmatrix}
 \]
-落在 $E_{2n}(R)$ 内；而 $\operatorname{diag}(ABA^{-1}B^{-1},I)=\operatorname{diag}(A,A^{-1})\operatorname{diag}(B,B^{-1})\operatorname{diag}((BA)^{-1},BA)$，故 $[\mathrm{GL}(R),\mathrm{GL}(R)]\subseteq E(R)$。
+落在 $E_{2n}(R)$ 内；而 $\operatorname{diag}(ABA^{-1}B^{-1},I)=\operatorname{diag}(A,A^{-1})\cdot\operatorname{diag}(B,B^{-1})\cdot\operatorname{diag}((BA)^{-1},BA)$，故 $[\mathrm{GL}(R),\mathrm{GL}(R)]\subseteq E(R)$。
 {{< /proof >}}
 
 在域 $k$ 或整数环 $\mathbb Z$ 等 Euclid 整环上，初等行变换把任意矩阵化至对角形式，故 $SK_1=0$，立即得到 $K_1(k)\cong k^\times$ 与 $K_1(\mathbb Z)\cong\{\pm 1\}$（按 Bass–Milnor–Serre 定理，一切数域整数环的 $SK_1$ 同样为零）。然而在几何环中 $SK_1$ 可以非平凡：取单位圆坐标环 $R=\mathbb R[x,y]/(x^2+y^2-1)$，每个初等矩阵 $e_{ij}(f)$ 都由 $t\mapsto e_{ij}(tf)$ 缩成常值映射，从而在 $\pi_1(\mathrm{SL}(\mathbb R))\cong\mathbb Z/2$ 中归零；而旋转矩阵
@@ -96,7 +103,7 @@ Bass 将 $K_1(R)$ 改写成范畴形式（{{< cite Bas68 >}}）：它由二元�
 
 把图式限制在顶行 $X_{0,1}\to X_{0,2}\to\cdots\to X_{0,n}$ 给出等价 $S_n(\mathcal A)\xrightarrow{\sim}\Fun(\Delta^{n-1},\mathcal A)$（$n\ge 1$；稳定范畴上的滤过结构可对照[《稳定 Dold–Kan 对应与下降》](/zh/notes/stable-doldkan-and-descent/#what-is-the-stable-doldkan-correspondence)），其余项 $X_{i,j}\simeq\cofib(X_{0,i}\to X_{0,j})$ 均由顶行唯一确定。特别地 $S_0(\mathcal A)^\simeq\simeq\ast$ 只有基点 $0$，$S_1(\mathcal A)^\simeq\simeq\mathcal A^\simeq$，$S_2(\mathcal A)^\simeq\simeq\Fun(\Delta^1,\mathcal A)^\simeq$ 参数化全部余纤维序列 $A\to B\to C$（三条面映射分别读出 $d_2=A$、$d_0=C$ 与 $d_1=B$）。
 
-这一低维胞腔结构立刻把同伦群的阶数移位说清：因为 $S_0^\simeq\simeq\ast$，几何实现 $|S_\bullet(\mathcal A)^\simeq|$ 的 $1$-骨架就是以 $0$ 为基点的约化纬悬 $\Sigma(\mathcal A^\simeq)$，其包含映射 $\Sigma(\mathcal A^\simeq)\to|S_\bullet(\mathcal A)^\simeq|$ 伴随到典范映射 $\mathcal A^\simeq\to\Omega|S_\bullet(\mathcal A)^\simeq|=\Omega^\infty K(\mathcal A)$。每个对象 $X\in\pi_0(\mathcal A^\simeq)$ 粘成一条以 $0$ 为端点的 $1$-环路，而 $S_2(\mathcal A)^\simeq$ 中的每条余纤维序列 $A\to B\to C$ 填出一个实心 $2$-单形，给出同伦 $A\cdot C\simeq B$（从而 $[A]\cdot[C]=[B]$，同时 $A\oplus C\simeq C\oplus A$ 迫使群交换），于是 $\pi_0(\Omega|S_\bullet(\mathcal A)^\simeq|)=\pi_1(|S_\bullet(\mathcal A)^\simeq|)\cong K_0(\mathcal A)$。而自同构 $\alpha\in\pi_1(\mathcal A^\simeq,X)=\pi_0\operatorname{Aut}_{\mathcal A}(X)$ 沿着 $\mathcal A^\simeq\to\Omega|S_\bullet(\mathcal A)^\simeq|$ 扫出一个以 $X$ 为上下边界的 $2$-胞腔，恰好落入 $\pi_1(\Omega|S_\bullet(\mathcal A)^\simeq|,X)\cong\pi_2(|S_\bullet(\mathcal A)^\simeq|)=K_1(\mathcal A)$。
+这一低维胞腔结构立刻把同伦群的阶数移位说清：因为 $S_0^\simeq\simeq\ast$，几何实现 $|S_\bullet(\mathcal A)^\simeq|$ 的 $1$-骨架就是以 $0$ 为基点的约化纬悬 $\Sigma(\mathcal A^\simeq)$，其包含映射伴随到典范映射 $\mathcal A^\simeq\to\Omega|S_\bullet(\mathcal A)^\simeq|=\Omega^\infty K(\mathcal A)$。下面的交互图依次展示了低维胞腔如何把对象送成环路（给出 $\pi_1|S_\bullet(\mathcal A)^\simeq|\cong K_0(\mathcal A)$，且 $A\oplus C\simeq C\oplus A$ 迫使群交换）、把余纤维序列填成实心 $2$-单形，以及把自同构 $\alpha\in\pi_1(\mathcal A^\simeq,X)$ 扫成 $2$-胞腔（给出 $\pi_2|S_\bullet(\mathcal A)^\simeq|\cong K_1(\mathcal A)$）。
 
 {{< ktheory-figure "sdot" >}}
 
@@ -112,7 +119,7 @@ Bass 将 $K_1(R)$ 改写成范畴形式（{{< cite Bas68 >}}）：它由二元�
 
 加性定理其实在空间层面 $|S_\bullet(S_2(\mathcal A))^\simeq|\xrightarrow{\sim}|S_\bullet(\mathcal A)^\simeq|^{\times 2}$ 上即已成立，并带来两条直接推论。其一，若正合函子 $F',F,F''\colon\mathcal A\to\mathcal B$ 构成余纤维序列 $F'\to F\to F''$，则它在 $K$-理论上自动劈开：$K(F)\simeq K(F')+K(F'')$（例如 $\mathrm{id}\to 0\to\Sigma$ 给出 $K(\Sigma)\simeq -\mathrm{id}$）。其二，逐级归纳给出 $|S_\bullet^{(m)}(S_n(\mathcal A))^\simeq|\xrightarrow{\sim}|S_\bullet^{(m)}(\mathcal A)^\simeq|^{\times n}$（$m\ge 1$），即单纯空间 $n\mapsto|S_\bullet^{(m)}(S_n(\mathcal A))^\simeq|$ 满足 **Segal 条件**（见[《高阶代数的基本概念》](/zh/notes/basic-concepts-on-higher-algebra/#segal-object)）；由于对 $m\ge 1$ 各项均连通（因而群状），直接得到去环路等价 $|S_\bullet^{(m)}(\mathcal A)^\simeq|\xrightarrow{\sim}\Omega|S_\bullet^{(m+1)}(\mathcal A)^\simeq|$，从而确立 $K(\mathcal A)$ 为 $\Omega$-谱 {{< cite Wal85 "Prop. 1.5.3" >}}。
 
-切除性质本身负责把已知计算粘合起来，却无法凭空产出最底层的算例。所幸对射影模范畴 $\operatorname{Proj}^{\mathrm{fg}}(R)$ 而言，每条短正合列都分裂，此时 Waldhausen 构造退化为对称幺半群胚 $(\operatorname{Proj}^{\mathrm{fg}}(R)^\simeq,\oplus)$（见[《高阶代数的基本概念》](/zh/notes/basic-concepts-on-higher-algebra/#-monoidal-category-and--algebra)）的**群完备化**（group completion）：
+切除性质本身负责把已知计算黏合起来，却无法凭空产出最底层的算例。所幸对射影模范畴 $\operatorname{Proj}^{\mathrm{fg}}(R)$ 而言，每条短正合列都分裂，此时 Waldhausen 构造退化为对称幺半群胚 $(\operatorname{Proj}^{\mathrm{fg}}(R)^\simeq,\oplus)$（见[《高阶代数的基本概念》](/zh/notes/basic-concepts-on-higher-algebra/#-monoidal-category-and--algebra)）的**群完备化**（group completion）：
 \[
     \Omega^\infty K\!\left(\mathrm{Perf}(R)\right)
     \;\simeq\;\Omega B\!\left(\operatorname{Proj}^{\mathrm{fg}}(R)^\simeq\right)
@@ -161,7 +168,7 @@ Barwick 与 Blumberg–Gepner–Tabuada 将开篇“从 $(-)^\simeq$ 出发的�
 便强迫 $K_0(\mathcal B)\to K_0(\mathcal C)$ 必然满射。然而商范畴 $\mathcal C$ 经过了幂等完备化，完全可以长出无法提升回 $\mathcal B$ 的新直和项——一个带结点的平面三次曲线就足以击穿这一满射性。
 
 {{< proposition id="prop-nodal-failure" title="结点三次曲线与连合局部化的失效" >}}
-设 $k$ 为任意域，令 $R=\{f\in k[s]\mid f(0)=f(1)\}\cong k[x,y]/(y^2-xy-x^3)$ 为将 $\mathbb A^1_k$ 上的 $0$ 与 $1$ 粘合得到的仿射结点曲线 $C=\Spec R$。在反演变量 $t$ 所得的开闭 Verdier 序列
+设 $k$ 为任意域，令 $R=\{f\in k[s]\mid f(0)=f(1)\}\cong k[x,y]/(y^2-xy-x^3)$ 为将 $\mathbb A^1_k$ 上的 $0$ 与 $1$ 黏合得到的仿射结点曲线 $C=\Spec R$。在反演变量 $t$ 所得的开闭 Verdier 序列
 \[
     \mathrm{Perf}_{\{t=0\}}(R[t])\hookrightarrow\mathrm{Perf}(R[t])\twoheadrightarrow\mathrm{Perf}(R[t,t^{-1}])
 \]
@@ -169,11 +176,11 @@ Barwick 与 Blumberg–Gepner–Tabuada 将开篇“从 $(-)^\simeq$ 出发的�
 {{< /proposition >}}
 
 {{< proof >}}
-记 $x=s(s-1)$、$y=s^2(s-1)$，直接验算即得 $y^2-xy=x^3$（对任意特征皆成立）。在 $C\times\mathbb G_m=\Spec R[t,t^{-1}]$ 上，把自由模 $k[s,t,t^{-1}]$ 在 $s=0$ 与 $s=1$ 两处的纤维以乘 $t$ 粘合，定义秩 $1$ 模
+记 $x=s(s-1)$、$y=s^2(s-1)$，直接验算即得 $y^2-xy=x^3$（对任意特征皆成立）。在 $C\times\mathbb G_m=\Spec R[t,t^{-1}]$ 上，把自由模 $k[s,t,t^{-1}]$ 在 $s=0$ 与 $s=1$ 两处的纤维以乘 $t$ 黏合，定义秩 $1$ 模
 \[
     L_t\;\coloneqq\;\left\{f\in k[s,t,t^{-1}]\;\middle|\;f(1,t)=t\cdot f(0,t)\right\}.
 \]
-由 Milnor 粘合定理（{{< cite Mil71 "§2" >}}），$L_t$ 是有限生成秩 $1$ 射影 $R[t,t^{-1}]$-模，且对导体方块的 Picard 群正合列给出 $\operatorname{Pic}(R[t])\cong k[t]^\times\cong k^\times$，而 $\operatorname{Pic}(R[t,t^{-1}])\cong k[t,t^{-1}]^\times\cong k^\times\oplus\mathbb Z\cdot[L_t]$。按行列式 $\det\colon K_0\twoheadrightarrow\operatorname{Pic}$ 的自然性，$[L_t]\in K_0(R[t,t^{-1}])$ 不落在 $K_0(R[t])$ 的像中，故纤维 $\operatorname{fib}(K(R[t])\to K(R[t,t^{-1}]))$ 的 $\pi_{-1}$ 满射到 $\mathbb Z\cdot[L_t]\neq 0$，不可能与连合谱 $K(\mathrm{Perf}_{\{t=0\}}(R[t]))$ 等价。
+由 Milnor 黏合定理（{{< cite Mil71 "§2" >}}），$L_t$ 是有限生成秩 $1$ 射影 $R[t,t^{-1}]$-模，且对导体方块的 Picard 群正合列给出 $\operatorname{Pic}(R[t])\cong k[t]^\times\cong k^\times$，而 $\operatorname{Pic}(R[t,t^{-1}])\cong k[t,t^{-1}]^\times\cong k^\times\oplus\mathbb Z\cdot[L_t]$。按行列式 $\det\colon K_0\twoheadrightarrow\operatorname{Pic}$ 的自然性，$[L_t]\in K_0(R[t,t^{-1}])$ 不落在 $K_0(R[t])$ 的像中，故纤维 $\operatorname{fib}(K(R[t])\to K(R[t,t^{-1}]))$ 的 $\pi_{-1}$ 满射到 $\mathbb Z\cdot[L_t]\neq 0$，不可能与连合谱 $K(\mathrm{Perf}_{\{t=0\}}(R[t]))$ 等价。
 {{< /proof >}}
 
 在几何上，这个无法提升的线丛 $L_t$ 绕着结点上的圈转了一整周，乘以 $t$ 的单值性无法向 $t=0$ 处延拓。这一障碍直接测出了结点曲线的几何不变量——负次群 $K_{-1}(R)\cong\mathbb Z$。要让局部化纤维列真正成立，就必须打破连合壁垒，把 $\pi_{-1},\pi_{-2},\dots$ 迎进谱中。
@@ -188,7 +195,9 @@ Barwick 与 Blumberg–Gepner–Tabuada 将开篇“从 $(-)^\simeq$ 出发的�
 \]
 对任何局部化不变量 $E$，中间项都被 Eilenberg 骗局归零，局部化纤维列立即给出去环路等价 $E(\mathcal A)\xrightarrow{\sim}\Omega E(\operatorname{Calk}(\mathcal A))$。对于连合 $K$-理论本身，虽然整条序列不再保纤维，但经过零对象 $K(\mathcal C^{\omega_1})\simeq 0$ 的典范零同伦仍给出自然映射 $K(\mathcal A)\to\Omega K(\operatorname{Calk}(\mathcal A))$；由 Waldhausen–Neeman 局部化与共尾性定理（{{< cite Sch06 >}} {{< cite BGT13 "§9.1, §9.3" >}}），它在非负阶 $\tau_{\ge 0}$ 上已是等价，而在 $-1$ 阶恰好填入 $K_{-1}(\mathcal A)\coloneqq K_0(\operatorname{Calk}(\mathcal A))$。
 
-{{< ktheory-figure "deloop" >}}
+<span id="kt-deloop">记商范畴为 $Q$，商函子为 $q$。</span>再看[开头的右移](#proof-finite)。取 $A\in\mathcal A$，在 $T=\bigoplus_{j\ge0}A$ 上把每一项向右移一格，恰好空出第一份 $A$。这就是右移的余纤维。取商后 $q(A)=0$，所以右移成了 $q(T)$ 的自同构，给出 $K_1(Q)$ 中的一个类。
+
+这里的次数差来自环路：$\pi_j(\Omega E)=\pi_{j+1}(E)$，所以 $K_1(Q)$ 对应 $K_0(\mathcal A)$，两边的下标同时减一，$K_0(Q)$ 才对应 $K_{-1}(\mathcal A)$。直接从 $\mathcal C^{\omega_1}$ 传下来的对象在 $K_0$ 里仍会因 Eilenberg 骗局归零；正是前面在 $\mathrm{Cat}^{\mathrm{perf}}$ 中取商时所作的**幂等完备化**补入了新的直和项，才让非零的 $K_0(Q)=K_{-1}(\mathcal A)$ 得以出现。
 
 反复迭代 Calkin 商，便定义出 Bass–Thomason–Trobaugh–Schlichting **非连合代数 $K$-理论**（{{< cite TT90 >}} {{< cite Sch06 >}} {{< cite BGT13 "§9" >}}）：
 \[

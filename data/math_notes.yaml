@@ -1,0 +1,59 @@
+# Online notes share their filename and section anchors across languages.
+subjects:
+  - {id: k-theory, en: K-theory, zh: K-理论}
+  - {id: geometry, en: Algebraic geometry, zh: 代数几何}
+  - {id: algebra, en: "Category theory, higher algebra & homotopy", zh: 范畴论、高阶代数与同伦论}
+  - {id: probability, en: Probability, zh: 概率论}
+  - {id: other, en: Other notes, zh: 其他笔记}
+
+online:
+  AlgebraicKTheory:
+    subject: k-theory
+    order: 1
+    en: What does it mean to count vector bundles? From inclusion–exclusion to algebraic K-theory.
+    zh: 从有限集的容斥原理出发，怎样给向量丛计数？
+  EfimovKTheory:
+    subject: k-theory
+    order: 2
+    en: Two ways of computing K-theory for sheaves on the real line give zero. What does continuous K-theory recover?
+    zh: 对实直线上的层取 K-理论，两种算法都得到零。连续 K-理论能找回什么？
+  EquationsAndModules:
+    subject: geometry
+    order: 3
+    en: The same equation over different rings leads to affine schemes, descent and quasi-coherent modules.
+    zh: 同一个方程换一个环来求解，从这里看仿射概形、下降与拟凝聚模。
+  GllobalSection:
+    subject: geometry
+    order: 4
+    en: A nonzero morphism on the projective line vanishes on both affine charts. What gets lost in gluing?
+    zh: 射影直线上的一个非零态射，限制到两张仿射开集上都变成零。粘合时丢了什么？
+  GaloisCovers:
+    subject: geometry
+    order: 9
+    en: Follow the roots of a polynomial as its parameter circles a branch point. Which roots trade places?
+    zh: 让参数绕分支点转一圈，看看方程的哪些根交换了位置。
+  HA:
+    subject: algebra
+    order: 5
+    en: Matrix multiplication and the action of matrices on vectors lead to operads and the Segal condition.
+    zh: 从矩阵相乘与矩阵作用于向量的两条结合律，讲到代数模式、Segal 条件与算畴。
+  StableDoldKan:
+    subject: algebra
+    order: 6
+    en: How much of a simplicial object can we recover from its skeletal filtration?
+    zh: 只知道骨架滤过，能找回单纯对象的哪些信息？
+  Type:
+    subject: algebra
+    order: 7
+    en: Pull back two points over BG. Why does one construction give a point and another the whole group G?
+    zh: 对 BG 上的两个点作拉回，为什么一种做法得到一个点，另一种却得到整个群 G？
+  BrownianMotion:
+    subject: probability
+    order: 8
+    en: How should a random walk’s step size change as the time between steps shrinks?
+    zh: 在二叉树上走得越来越快，每一步要缩短多少，才能得到 Brown 运动？
+  BinomialToBlackScholes:
+    subject: probability
+    order: 10
+    en: Build a replicating portfolio on a binomial tree, then compare the option price and its curvature as the steps shrink.
+    zh: 在二叉树上配出复制组合，再把步长缩短，观察期权价格和曲率怎样变化。

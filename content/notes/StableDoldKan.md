@@ -2,7 +2,7 @@
 title: "Stable Dold–Kan and Descent"
 slug: stable-doldkan-and-descent
 date: 2025-11-27
-lastmod: 2026-12-16
+lastmod: 2026-12-17
 isCJKLanguage: false
 draft: false
 math: true
@@ -90,8 +90,8 @@ is fully faithful; if $\mathcal A$ is idempotent complete (every idempotent spli
 Embed $\mathcal A$ via additive Yoneda into the category of additive presheaves $\mathcal A'=\Fun_{\mathrm{add}}(\mathcal A^{\mathrm{op}},\mathsf{Ab})$. Because $\mathrm{DK}$ uses only finite direct sums, which additive Yoneda preserves, we obtain a commutative square
 
 {{< tikzcd width="360" alt="The Dold–Kan construction commutes with additive Yoneda" >}}
-    \mathsf{Ch}(\mathcal{A})_{\geq 0} \ar[r,"\operatorname{DK}"] \ar[d,"y"] & \operatorname{Fun}(\Delta^{\operatorname{op}},\mathcal{A}) \ar[d,"y"]\\
-    \mathsf{Ch}(\mathcal{A}')_{\geq 0} \ar[r,"\operatorname{DK}"] & \operatorname{Fun}(\Delta^{\operatorname{op}},\mathcal{A}').
+    \mathrm{Ch}_{\geq 0}(\mathcal{A}) \ar[r,"\mathrm{DK}"] \ar[d,"y"] & \mathsf{Fun}(\Delta^{\mathrm{op}},\mathcal{A}) \ar[d,"y"]\\
+    \mathrm{Ch}_{\geq 0}(\mathcal{A}') \ar[r,"\mathrm{DK}"] & \mathsf{Fun}(\Delta^{\mathrm{op}},\mathcal{A}').
 
 {{< /tikzcd >}}
 
@@ -221,7 +221,7 @@ Reinserting the empty face completes the proof of {{< thmref "lem-Kan-extension"
     \mathcal P([n])^{\mathrm{op}}\longrightarrow\mathcal C,
     \qquad S\longmapsto X_{|S|-1},
 \]
-whose initial vertex is $X_n$ and terminal vertex is $X_{-1}$ (reducing to the opening square for $n=1$).
+with initial vertex $X_n$ and terminal vertex $X_{-1}$. For $n=1$ this is the opening square. For $n=2$ see the [cube with a missing corner](#dk-cube) below.
 
 **Filling in $X_{-1}$.** Omitting the empty face leaves the restriction of $X$ along $u_n^{\mathrm{op}}$, whose colimit is $F_n X$ by {{< thmref "lem-coinitial" >}}. Thus the left Kan extension condition states precisely that the cube is cocartesian.
 
@@ -258,38 +258,39 @@ Given $F_0\to F_1\to\cdots$, set $X_0=F_0$. Having constructed $X_0,\ldots,X_{n-
 
 <span id="the-category"></span>To package all faces, degeneracies and higher coherences into one diagram, let $\mathcal J_+$ be the full subcategory of $\mathbb N\times\Delta_+^{\mathrm{op}}$ spanned by $(n,[m])$ with $-1\leq m\leq n$.
 
-{{< tikzcd width="442" alt="Columns zero, one and two run from right to left. The top row consists of augmentation targets" >}}
-    \cdots & {(2,[-1])} & {(1,[-1])} & {(0,[-1])} \\
-    \cdots & {(2,[0])} & {(1,[0])} & {(0,[0])} \\
-    \cdots & {(2,[1])} & {(1,[1])} \\
-    \cdots & {(2,[2])}
-    \arrow[from=1-2, to=1-1]
-    \arrow[from=1-3, to=1-2]
-    \arrow[from=1-4, to=1-3]
-    \arrow[from=2-2, to=1-2]
-    \arrow[from=2-2, to=2-1]
-    \arrow[from=2-2, to=3-2]
+{{< dold-kan >}}
+{{< tikzcd width="442" alt="Columns 0, 1 and 2 run from left to right. The filtration runs along the top. The bottom slot of column 1 is the missing degree-one term." >}}
+    {(0,[-1])} & {(1,[-1])} & {(2,[-1])} & \cdots \\
+    {(0,[0])}  & {(1,[0])}  & {(2,[0])}  & \cdots \\
+               & {(1,[1])}  & {(2,[1])}  & \cdots \\
+               &            & {(2,[2])}  & \cdots
+    \arrow[from=1-3, to=1-4]
+    \arrow[from=1-2, to=1-3]
+    \arrow[from=1-1, to=1-2]
     \arrow[from=2-3, to=1-3]
-    \arrow[from=2-3, to=2-2]
+    \arrow[from=2-3, to=2-4]
     \arrow[from=2-3, to=3-3]
-    \arrow[from=2-4, to=1-4]
-    \arrow[from=2-4, to=2-3]
-    \arrow[shift left=3, from=3-2, to=2-2]
-    \arrow[shift right=3, from=3-2, to=2-2]
-    \arrow[from=3-2, to=3-1]
-    \arrow[shift right=2, from=3-2, to=4-2]
-    \arrow[shift left=2, from=3-2, to=4-2]
+    \arrow[from=2-2, to=1-2]
+    \arrow[from=2-2, to=2-3]
+    \arrow[from=2-2, to=3-2]
+    \arrow[from=2-1, to=1-1]
+    \arrow[from=2-1, to=2-2]
     \arrow[shift left=3, from=3-3, to=2-3]
     \arrow[shift right=3, from=3-3, to=2-3]
-    \arrow[from=3-3, to=3-2]
-    \arrow[shift left=4, from=4-2, to=3-2]
-    \arrow[shift right=4, from=4-2, to=3-2]
-    \arrow[from=4-2, to=3-2]
-    \arrow[from=4-2, to=4-1]
-
+    \arrow[from=3-3, to=3-4]
+    \arrow[shift right=2, from=3-3, to=4-3]
+    \arrow[shift left=2, from=3-3, to=4-3]
+    \arrow[shift left=3, from=3-2, to=2-2]
+    \arrow[shift right=3, from=3-2, to=2-2]
+    \arrow[from=3-2, to=3-3]
+    \arrow[shift left=4, from=4-3, to=3-3]
+    \arrow[shift right=4, from=4-3, to=3-3]
+    \arrow[from=4-3, to=3-3]
+    \arrow[from=4-3, to=4-4]
 {{< /tikzcd >}}
+{{< /dold-kan >}}
 
-Arranging the $n$-stage augmented truncations $(X_{\le n}\to F_n)$ from right to left places the filtration $F_0\to F_1\to\cdots$ along the top row while repeating each $X_m$ across subsequent columns. We therefore require horizontal maps to be equivalences **only outside the augmentation row**.
+Read the filtration $F_0\to F_1\to F_2\to\cdots$ across the top from left to right. In column $1$ we already have $F_1$ at the top. At $(1,[0])$ we copy $X_0$ from the left, leaving just the bottom slot $(1,[1])$ to fill with $X_1$. In column $2$ we copy both $X_0$ and $X_1$ and recover $X_2$. Thus horizontal maps are required to be equivalences **only outside the augmentation row**.
 
 <span id="the-category--and-the-functor-chain"></span>Delete the augmentation row from $\mathcal J_+$ to obtain $\mathcal J$. Write $\mathcal E$ for the category of $\mathcal J$-diagrams satisfying the horizontal equivalence condition, and $\mathcal E_+$ for the category of $\mathcal J_+$-diagrams satisfying the same condition whose columns are colimit cones. This yields the chain of functors
 \[
@@ -320,7 +321,7 @@ Composing $G$, $(G')^{-1}$ and $G''$ produces $F_n X$ in degree $n$, completing 
 From now on let $\mathcal C$ be a presentable stable symmetric monoidal category with unit $\mathbf 1$, whose tensor product preserves colimits separately in each variable. Fix a commutative algebra $A\in\mathrm{CAlg}(\mathcal C)$, and consider the adjunction between extension of scalars $L=-\otimes A$ and the forgetful functor $U$:
 
 {{< tikzcd width="220" alt="The left adjoint tensors with A and the right adjoint forgets the module structure" >}}
-    {\mathcal{C}} \ar[r,shift left=3,"-\otimes A"]\ar[r,phantom,"\bot"] & \mathsf{Mod}_A(\mathcal{C}) \ar[l,shift left=3,"\operatorname{Forget}"]
+    {\mathcal{C}} \ar[r,shift left=3,"L"]\ar[r,phantom,"\bot"] & \mathrm{Mod}_A(\mathcal{C}) \ar[l,shift left=3,"U"]
 
 {{< /tikzcd >}}
 
@@ -428,6 +429,10 @@ Object-level descent follows immediately. When $A$ is descendable, passing to th
     M\xrightarrow{\;\sim\;}\mathrm{Tot}\,C^\bullet_A(M).
 \]
 
+What can go wrong when the transition maps do not vanish this way? For a tower of abelian groups, $\mathrm{id}-\mathrm{shift}$ is the difference operator $D(x)_n=x_n-f_n(x_{n+1})$. Its kernel is the inverse limit and its cokernel is denoted by $\lim^1 A_n$. For a given $b$, every finite part of $D(x)=b$ may admit a solution even when the full system has none. In that case $b$ gives a nonzero class in the cokernel.
+
+{{< breakable-proof "tower" >}}
+
 ### Nilpotent thickenings {#geometric-interpretation-nilpotent-thickening}
 
 In classical commutative algebra, this nilpotence condition directly reflects nilpotent ideals. For an ordinary commutative ring $R$, an ideal $J$ and $A=R/J$, the map $\rho$ in $\mathsf D(R)$ is the inclusion $J\hookrightarrow R$. Whenever $J^N=0$, the map
@@ -472,18 +477,18 @@ I thank [Marc Hoyois](https://hoyois.app.uni-regensburg.de/index.html) for the o
 ## References {#references}
 
 <ul class="refs">
-<li id="ref-HA"><strong>Jacob Lurie</strong>. <em>Higher Algebra</em> (2017). <a href="https://www.math.ias.edu/~lurie/papers/HA.pdf#page=66">§1.2.4</a>, <a href="https://www.math.ias.edu/~lurie/papers/HA.pdf#page=685">§4.7.3</a>.</li>
-<li id="ref-HTT"><strong>Jacob Lurie</strong>. <em>Higher Topos Theory</em>. Annals of Mathematics Studies 170, Princeton University Press (2009). <a href="https://www.math.ias.edu/~lurie/papers/HTT.pdf">PDF</a>.</li>
-<li id="ref-MNN"><span id="ref-Mathew_2017"></span><strong>Akhil Mathew, Niko Naumann and Justin Noel</strong>. <em>Nilpotence and descent in equivariant stable homotopy theory</em>. Adv. Math. <strong>305</strong> (2017), 994–1084. <a href="https://arxiv.org/abs/1507.06869">arXiv:1507.06869</a>.</li>
-<li id="ref-Mathew"><span id="ref-mathew2016galoisgroupstablehomotopy"></span><strong>Akhil Mathew</strong>. <em>The Galois group of a stable homotopy theory</em>. Adv. Math. <strong>291</strong> (2016), 403–541. <a href="https://arxiv.org/abs/1404.2156">arXiv:1404.2156</a>.</li>
+<li id="ref-HA"><span class="ref-label">[HA]</span> <strong>Jacob Lurie</strong>. <em>Higher Algebra</em> (2017). <a href="https://www.math.ias.edu/~lurie/papers/HA.pdf#page=66">§1.2.4</a>, <a href="https://www.math.ias.edu/~lurie/papers/HA.pdf#page=685">§4.7.3</a>.</li>
+<li id="ref-HTT"><span class="ref-label">[HTT]</span> <strong>Jacob Lurie</strong>. <em>Higher Topos Theory</em>. Annals of Mathematics Studies 170, Princeton University Press (2009). <a href="https://www.math.ias.edu/~lurie/papers/HTT.pdf">PDF</a>.</li>
+<li id="ref-MNN"><span class="ref-label">[MNN]</span> <span id="ref-Mathew_2017"></span><strong>Akhil Mathew, Niko Naumann and Justin Noel</strong>. <em>Nilpotence and descent in equivariant stable homotopy theory</em>. Adv. Math. <strong>305</strong> (2017), 994–1084. <a href="https://arxiv.org/abs/1507.06869">arXiv:1507.06869</a>.</li>
+<li id="ref-Mathew"><span class="ref-label">[Mathew]</span> <span id="ref-mathew2016galoisgroupstablehomotopy"></span><strong>Akhil Mathew</strong>. <em>The Galois group of a stable homotopy theory</em>. Adv. Math. <strong>291</strong> (2016), 403–541. <a href="https://arxiv.org/abs/1404.2156">arXiv:1404.2156</a>.</li>
 </ul>
 
 See also [§9.2.1 of my notes on spectra (in Chinese)](/papers/notes/spectra-basic-ideas.pdf#page=136). Further references from the original talk follow:
 
 <ul class="refs">
-<li id="ref-kerodon"><strong>Jacob Lurie</strong>. <a href="https://kerodon.net"><em>Kerodon</em></a>.</li>
-<li id="ref-haine2025fullyfaithfulfunctorspushouts"><strong>Peter J. Haine, Maxime Ramzi and Jan Steinebrunner</strong>. <em>Fully faithful functors and pushouts of ∞-categories</em> (2025). <a href="https://arxiv.org/abs/2503.03916">arXiv:2503.03916</a>.</li>
-<li id="ref-heyer20246functorformalismssmoothrepresentations"><strong>Claudius Heyer and Lucas Mann</strong>. <em>6-Functor Formalisms and Smooth Representations</em> (2024). <a href="https://arxiv.org/abs/2410.13038">arXiv:2410.13038</a>.</li>
+<li id="ref-kerodon"><span class="ref-label">[Kerodon]</span> <strong>Jacob Lurie</strong>. <a href="https://kerodon.net"><em>Kerodon</em></a>.</li>
+<li id="ref-haine2025fullyfaithfulfunctorspushouts"><span class="ref-label">[HRS25]</span> <strong>Peter J. Haine, Maxime Ramzi and Jan Steinebrunner</strong>. <em>Fully faithful functors and pushouts of ∞-categories</em> (2025). <a href="https://arxiv.org/abs/2503.03916">arXiv:2503.03916</a>.</li>
+<li id="ref-heyer20246functorformalismssmoothrepresentations"><span class="ref-label">[HM24]</span> <strong>Claudius Heyer and Lucas Mann</strong>. <em>6-Functor Formalisms and Smooth Representations</em> (2024). <a href="https://arxiv.org/abs/2410.13038">arXiv:2410.13038</a>.</li>
 </ul>
 
 [^talk]: These notes grew out of my talk at the [Goodwillie Calculus Seminar](https://hoyois.app.uni-regensburg.de/WS26/calculus/index.html) at the University of Regensburg on 27 November 2025; the [original seminar notes](/papers/notes/StableDoldKan.pdf) remain available as a PDF.

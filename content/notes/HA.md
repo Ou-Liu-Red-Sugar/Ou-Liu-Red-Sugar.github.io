@@ -2,7 +2,7 @@
 title: "Basic Concepts in Higher Algebra"
 slug: basic-concepts-on-higher-algebra
 date: 2025-09-22
-lastmod: 2026-12-16
+lastmod: 2026-12-17
 isCJKLanguage: false
 math: true
 draft: false
@@ -23,21 +23,18 @@ Take three $2\times 2$ matrices and a column vector:
     c=\begin{pmatrix}1&0\\2&1\end{pmatrix},\quad
     m=\begin{pmatrix}1\\2\end{pmatrix}.
 \]
-Whether we multiply the first two entries or evaluate the last two first, both calculations obey an associativity law:
+In each of $abc$ and $abm$, we get the same result whether we start with the first two factors or the last two.
 \[
     \begin{aligned}
-        ab=\begin{pmatrix}2&1\\1&1\end{pmatrix},\quad
-        bc=\begin{pmatrix}1&0\\3&1\end{pmatrix}&\implies
-        (ab)c=a(bc)=\begin{pmatrix}4&1\\3&1\end{pmatrix},\\
-        bm=\begin{pmatrix}1\\3\end{pmatrix}&\implies
-        (ab)m=a(bm)=\begin{pmatrix}4\\3\end{pmatrix}.
+        (ab)c&=a(bc)=\begin{pmatrix}4&1\\3&1\end{pmatrix},\\[4pt]
+        (ab)m&=a(bm)=\begin{pmatrix}4\\3\end{pmatrix}.
     \end{aligned}
 \]
-The first line uses only matrix multiplication, whereas the second involves two distinct operations—$ab$ multiplies two matrices, while $bm$ applies a matrix to a vector. Why do they still obey the same form of associativity?
+Replacing $c$ by its first column $m$ leaves us with just the first column of the product. Yet in the second line $ab$ multiplies two matrices, while $bm$ applies a matrix to a vector. Why do these two operations fit together in the same associativity law?
 
 ## Two associativity laws {#algebraic-pattern}
 
-Place $a,b,c$ on the three consecutive edges of a path with vertices $0,1,2,3$. Choosing which pair of matrices to multiply first amounts to choosing a cut vertex that splits the string into two blocks:
+Put matrices $a,b$ on the first two edges. The last edge can carry a matrix $c$ or a vector $m$. Choose a cut vertex, evaluate each block, then combine the results.
 
 {{< ha-figure "cuts" >}}
 
@@ -50,13 +47,13 @@ Selecting $0,2,3$ (a monotone map $[2]\to[3]$) and then keeping only the two end
 \[
     X_n\xrightarrow{\;\sim\;} A^n.
 \]
-This is the **Segal condition** for the associative pattern $\mathsf{Assoc}=\Delta^{\mathrm{op}}$. At $n=2$, applying the endpoint inclusion $[1]\to[2]$ gives multiplication $A^2\simeq X_2\to X_1$; at $n=0$, the empty product gives $X_0\simeq\ast$, and the degeneracy $X_0\to X_1$ supplies the unit (just as in the figure above, selecting vertex $0$ twice inserts the identity matrix in an empty block).
+This is the **Segal condition** for the associative pattern $\mathsf{Assoc}=\Delta^{\mathrm{op}}$. For $n=2$ there are three order-preserving injections $[1]\to[2]$. Selecting $0,1$ picks out $a$ from the pair $(a,b)$, and selecting $1,2$ picks out $b$. Selecting the endpoints $0,2$ combines the edges into one, giving multiplication $A^2\simeq X_2\to X_1$, which sends $(a,b)$ to $ab$. For $n=0$ the empty product gives $X_0\simeq\ast$ and the degeneracy $X_0\to X_1$ supplies the unit, just as selecting vertex $0$ twice inserts the identity matrix in the empty block above.
 
 In sets, the two ways of bracketing three inputs correspond to the same monotone map $[1]\to[3]$, so functoriality yields the strict equality $(ab)c=a(bc)$ and recovers monoids. Replacing sets by spaces (anima) produces a path relating the two composites; the five ways of bracketing four inputs form a pentagon, and the simplicial object also encodes a higher homotopy between the two paths around it from $((ab)c)d$ to $a(b(cd))$. Throughout the remainder of this note, categories are $\infty$-categories unless stated otherwise.
 
 ### An action on the last entry {#main-12}
 
-Now replace $c$ by the vector $m$. Since a vector can only appear at the far right of the product, place it at the final vertex while keeping matrices on the edges:
+The cut diagram above temporarily placed the vector $m$ on the final edge of $[3]$ for direct comparison with $c$. In the simplicial formulation, since a vector can only appear at the far right of the product, we instead place it at the final vertex of $[2]$ while keeping matrices on the edges (the coloured-operad section below unifies both encodings):
 \[
     0\xrightarrow{a}1\xrightarrow{b}\underset{m}{2}.
 \]
@@ -204,7 +201,7 @@ For example, taking $k$-vector spaces as colours and multilinear maps as operati
 
 {{< ha-figure "outputs" >}}
 
-In $\mathcal O^\otimes$, the space of arrows from $(x_1,x_2,x_3)$ to $(y_1,y_2)$ lying over $f$ decomposes as the product
+For the original grouping in the figure, the space of arrows in $\mathcal O^\otimes$ from $(x_1,x_2,x_3)$ to $(y_1,y_2)$ lying over $f$ decomposes as the product
 \[
     \mathcal O(x_1,x_3;y_1)
     \times\mathcal O(x_2;y_2).
@@ -274,6 +271,10 @@ Let $\mathcal P$ be a cartesian pattern. A **$\mathcal P$-monoidal category** is
 {{< /definition >}}
 
 <span id="main-28"></span>Taking $\mathcal P=\mathsf{Assoc}$ gives a monoidal category: the underlying category $\mathcal V$ is the fibre over $[1]$, while $p$-cocartesian transport along the active map $[2]\to[1]$ in $\mathsf{Assoc}=\Delta^{\mathrm{op}}$ supplies the tensor product and transport along $[0]\to[1]$ supplies the empty-string tensor product, namely the unit object $\mathbf 1$. <span id="main-29"></span>Replacing $\mathsf{Assoc}$ by $\mathsf{Comm}$ allows permutations of inputs and yields a symmetric monoidal category.
+
+Symmetry requires more than the ability to exchange two inputs. A natural family of swaps $c_{X,Y}\colon X\otimes Y\to Y\otimes X$ compatible with the tensor product gives a braiding. Two swaps restore the order of the factors. Must they also restore each vector?
+
+{{< breakable-proof "braid" >}}
 
 ### Multiplication and action {#algebras-and-actions}
 

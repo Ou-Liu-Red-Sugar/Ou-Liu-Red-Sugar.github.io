@@ -1,0 +1,185 @@
+/* The static plates remain readable before boot, in print and without JS. */
+.math-reader .post-content .ml-fig {
+  --ml-bg:var(--fig-bg); --ml-ink:var(--fig-ink); --ml-dim:var(--fig-dim);
+  --ml-line:var(--fig-line); --ml-rule:var(--rule-strong); --ml-blue:var(--fig-blue);
+  --ml-mint:var(--fig-mint); --ml-gold:var(--fig-gold);
+  --ml-tint:var(--fig-tint); --ml-wash:var(--fig-wash); --ml-rose:var(--fig-rose);
+  --ml-violet:#8756ac;
+  width:100%; max-width:760px; margin:1.8em auto; padding:10px 0 12px;
+  border:0; border-block:1px solid var(--ml-rule); border-radius:0;
+  background:var(--ml-bg); color:var(--ml-ink); break-inside:avoid;
+  container:monodromy / inline-size; position:relative;
+  font:400 15px/1.45 var(--sans); text-align:left;
+}
+[data-theme=dark] .math-reader .post-content .ml-fig { --ml-violet:#d6adff; }
+.ml-fig:not([data-ml-mounted]) :is(.ml-live,.ml-operate),
+.ml-fig[data-ml-mounted] :is(.ml-static,.ml-observation) { display:none; }
+.ml-fig .ml-operate { font:550 16px/1.5 var(--sans); margin:0 0 10px; text-wrap:pretty; }
+@container monodromy (max-width:620px) {
+  .ml-fig .ml-operate { min-block-size:2lh; align-content:center; }
+}
+.ml-fig .ml-targets { position:absolute; inset:0; pointer-events:none; }
+.ml-fig .ml-targets button {
+  pointer-events:auto; position:absolute; transform:translate(-50%,-50%);
+  background:transparent; padding:0; border:1px solid transparent; border-radius:50%;
+  height:30px; min-height:0; width:30px; color:var(--ml-dim);
+}
+.ml-fig .ml-targets button:is(:hover,[aria-pressed=true]) { border-color:currentColor; background:transparent; }
+.ml-fig .ml-targets button[aria-pressed=true] { color:var(--ml-ink); }
+.ml-fig .ml-targets button:focus-visible { outline:2px solid var(--ml-ink); outline-offset:1px; }
+.ml-fig [data-ml-leaves] button { border-color:var(--ml-line); }
+.ml-fig [data-ml-leaves] button:is(:hover,[aria-pressed=true]) { border-color:currentColor; }
+.ml-fig [data-ml-leaves] button[aria-pressed=true] { border-width:2px; }
+.ml-fig .ml-actions,.ml-fig .ml-transport { display:flex; align-items:center; gap:6px; }
+.ml-fig .ml-actions { flex-wrap:wrap; column-gap:clamp(4px,1.5cqw,14px); }
+.ml-fig button {
+  appearance:none; color:var(--ml-dim); background:none; border:none; border-radius:6px;
+  min-height:35px; padding:5px 10px; margin:0; box-shadow:none; cursor:pointer;
+  font:500 14px/1.35 var(--sans); white-space:nowrap; text-align:center;
+}
+.ml-fig button i,.ml-fig .ml-value { font-family:var(--display); }
+.ml-fig button sub { line-height:0; font-size:.77em; }
+.ml-fig button:hover { background:var(--ml-wash); color:var(--ml-mint); }
+.ml-fig button[aria-pressed=true] {
+  color:var(--ml-bg); background:var(--ml-mint);
+}
+.ml-fig .ml-reset {
+  display:grid; place-items:center; min-height:0; padding:0;
+  width:35px; height:35px; flex:none; border-radius:50%;
+}
+.ml-fig .ml-reset { margin-left:auto; }
+.ml-fig button svg { width:auto; flex:none; margin:0; }
+.ml-fig .ml-actions [data-ml-toggle] { border:1px solid var(--ml-line); }
+.ml-fig .ml-actions [data-ml-toggle][aria-pressed=true] {
+  border-color:var(--ml-mint); background:var(--ml-wash); color:var(--ml-mint);
+}
+.ml-fig .ml-art { position:relative; margin:4px 0; }
+.ml-fig .ml-canvas { display:block; width:100%; max-width:none; height:clamp(256px,55cqw,375px); max-height:46svh; }
+.ml-fig.ml-cubic .ml-canvas { height:clamp(248px,53cqw,338px); }
+.ml-fig.ml-surface .ml-canvas { height:clamp(255px,65cqw,397px); }
+.ml-fig.ml-galois .ml-canvas { height:clamp(272px,57cqw,366px); }
+.ml-fig:not(.ml-galois) .ml-canvas { touch-action:none; user-select:none; -webkit-user-select:none; }
+.ml-fig .ml-canvas:active { cursor:grabbing; }
+.ml-fig .ml-play {
+  display:inline-flex; gap:5px; align-items:center; justify-content:flex-start;
+  padding:0; min-width:60px; color:var(--ml-mint); font:550 13px/1.25 var(--sans);
+}
+.ml-fig[data-ml-lang=en] .ml-play { min-width:76px; }
+.ml-fig .ml-play svg { flex:none; width:19px; height:19px; }
+.ml-fig .ml-play:hover { background:none; text-decoration:underline; text-underline-offset:4px; }
+.ml-fig .ml-play:disabled { opacity:.45; cursor:default; }
+.ml-fig .ml-play:not([data-playing=true]) .mn-pause,.ml-fig .ml-play[data-playing=true] .mn-play { display:none; }
+.ml-fig .ml-transport { gap:14px; min-height:40px; }
+.ml-fig .ml-time { flex:1; position:relative; min-width:42px; height:36px; }
+.ml-fig .ml-track {
+  position:absolute; top:calc(50% - 1px); inset-inline:7px; height:2px;
+  background:linear-gradient(to right, var(--ml-mint) var(--progress), var(--ml-rule) var(--progress));
+  border-radius:1px; pointer-events:none;
+}
+.ml-fig .ml-track i {
+  position:absolute; transform:translate(-50%,-50%); top:50%; width:2px;
+  height:8px; background:var(--ml-line); border-radius:1px;
+}
+.ml-fig .ml-track i[data-junction] { height:13px; background:var(--ml-mint); }
+.ml-fig .ml-transport input[type=range] {
+  display:block; appearance:none; position:absolute; inset:0; width:100%; height:36px;
+  margin:0; padding:0; border:0; cursor:ew-resize; background:transparent; box-shadow:none;
+}
+.ml-fig .ml-transport input::-webkit-slider-thumb {
+  appearance:none; height:14px; width:14px; background:var(--ml-bg); border-radius:50%;
+  border:2.5px solid var(--ml-mint); box-shadow:0 0 0 2px var(--ml-bg);
+}
+.ml-fig .ml-transport input::-moz-range-thumb {
+  height:9px; width:9px; background:var(--ml-bg); border-radius:50%;
+  border:2.5px solid var(--ml-mint); box-shadow:0 0 0 2px var(--ml-bg);
+}
+.ml-fig .ml-transport input:active::-webkit-slider-thumb { background:var(--ml-mint); }
+.ml-fig .ml-value {
+  min-width:100px; text-align:right; font-size:17px; color:var(--ml-mint);
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.math-reader .post-content figure.ml-fig > figcaption {
+  margin:4px 0 0; max-width:none; padding:0; border:0;
+  font:400 14px/1.55 var(--sans); color:var(--ml-dim);
+  text-align:left; text-wrap:pretty;
+}
+.ml-fig .ml-lattice { position:absolute; inset:0; pointer-events:none; }
+.ml-fig .ml-lattice button {
+  pointer-events:auto; position:absolute; transform:translate(-50%,-50%);
+  padding:4px 7px; min-width:38px; height:36px; min-height:0;
+  font:500 17px/1.1 var(--display); border:1px solid var(--ml-line);
+  background:var(--ml-bg); color:var(--ml-ink); border-radius:20px;
+}
+.ml-fig .ml-lattice button[aria-pressed=true] {
+  border-color:var(--ml-mint); background:var(--ml-mint); color:var(--ml-bg);
+}
+.ml-fig .ml-lattice button:hover { border-color:var(--ml-mint); }
+@container monodromy (max-width:470px) {
+  .ml-fig .ml-actions { gap:4px; }
+  .ml-fig .ml-actions button:not(.ml-reset) { font-size:12.5px; padding:5px 7px; }
+  .ml-fig .ml-transport { gap:8px; }
+  .ml-fig .ml-value { font-size:15px; min-width:72px; }
+  .ml-fig .ml-lattice button { font-size:15px; padding:3px 6px; height:33px; min-width:34px; }
+  .ml-fig .ml-operate { font-size:15px; line-height:1.45; }
+  .math-reader .post-content figure.ml-fig > figcaption { font-size:13px; }
+}
+@container monodromy (max-width:335px) {
+  .ml-fig .ml-actions { column-gap:2px; }
+  .ml-fig .ml-actions button:not(.ml-reset) { padding:4px 5px; font-size:12px; }
+  .ml-fig .ml-actions .ml-reset { width:32px; height:32px; }
+  .ml-fig .ml-lattice button { min-width:31px; height:32px; padding:3px 5px; font-size:14px; }
+}
+@media (max-height:690px) {
+  .ml-fig .ml-art .ml-canvas { max-height:40svh; min-height:218px; }
+}
+@media print {
+  .ml-fig :is(.ml-live,.ml-operate) { display:none; }
+  .ml-fig[data-ml-mounted] :is(.ml-static,.ml-observation) { display:block; }
+  .ml-fig .ml-static { print-color-adjust:exact; }
+}
+.ml-frame{
+  display:block;width:100%;max-width:660px;max-height:min(324px,48svh);
+  height:auto;margin:2px auto 0;overflow:visible;
+  font-family:"STIX Two Math","Cambria Math","Noto Sans Math","DejaVu Serif","Times New Roman",serif;
+}
+.ml-frame text{fill:var(--ml-ink);text-anchor:middle;font-size:12px;pointer-events:none;}
+.ml-frame tspan{fill:inherit;}
+.ml-frame .ml-start{text-anchor:start;}
+.ml-frame .ml-end{text-anchor:end;}
+.ml-frame .ml-it{font-style:italic;}
+.ml-frame .ml-xs{font-size:16px;}
+.ml-frame .ml-xxs{font-size:14px;}
+.ml-frame .ml-xxs.ml-bgfill{font-size:12px;}
+.ml-frame .ml-sub{font-size:11px;}
+.ml-frame .ml-sup{font-size:11px;}
+.ml-frame .ml-dim{fill:var(--ml-dim);stroke:var(--ml-dim);}
+.ml-frame .ml-blue{fill:var(--ml-blue);stroke:var(--ml-blue);}
+.ml-frame .ml-mint{fill:var(--ml-mint);stroke:var(--ml-mint);}
+.ml-frame .ml-gold{fill:var(--ml-gold);stroke:var(--ml-gold);}
+.ml-frame .ml-ink{fill:var(--ml-ink);stroke:var(--ml-ink);}
+.ml-frame .ml-bgfill{fill:var(--ml-bg);}
+.ml-frame .ml-halo{paint-order:stroke;stroke:var(--ml-bg);stroke-width:3.6px;stroke-linejoin:round;}
+.ml-frame .ml-axis{fill:none;stroke:var(--ml-line);stroke-width:0.95;opacity:.62;}
+.ml-frame .ml-sep{fill:none;stroke:var(--ml-rule);stroke-width:1;stroke-dasharray:3 4;}
+.ml-frame .ml-guide{fill:none;stroke:var(--ml-line);stroke-width:1;stroke-dasharray:3 3;opacity:.45;}
+.ml-frame .ml-stroke{fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+.ml-frame :is(text,tspan) { stroke:none !important; }
+
+.ml-fig .ml-art [data-label] {
+  position:absolute; transform:translate(-50%,-50%); line-height:1.05;
+  white-space:nowrap; pointer-events:none; text-align:center;
+  color:var(--ml-dim); font-size:clamp(13px,2.55cqw,16px);
+}
+.ml-fig .ml-art :is([data-label=minus],[data-label=m2]) { color:var(--ml-gold); }
+.ml-fig .ml-art :is([data-label=plus],[data-label=p2]) { color:var(--ml-blue); }
+.ml-fig .ml-art :is([data-label=left],[data-label=right],[data-label=rootangle],[data-label=cangle]) { font-size:clamp(11px,2.1cqw,13px); }
+.ml-fig .ml-live mjx-container { margin:0; pointer-events:none; }
+.ml-fig .ml-live mjx-container[jax=CHTML] { font-size:104% !important; }
+.ml-fig .ml-live .ml-value mjx-container[jax=CHTML] { font-size:100% !important; }
+.ml-fig [data-number] { font:400 1em/1.4 var(--serif); }
+.ml-fig .ml-value { min-width:110px; }
+@container monodromy (max-width:380px) {
+  .ml-fig .ml-value { min-width:86px; font-size:14px; }
+  .ml-fig.ml-galois .ml-value { font-size:13.5px; }
+}

@@ -1,0 +1,66 @@
+{{- $zh := .zh -}}
+<div class="kt-question" role="status" aria-atomic="true">
+  <span class="kt-0">{{ if $zh }}向右拖动滑块，把边 \(X\) 的两个端点粘到同一个 \(0\) 上。{{ else }}Drag right to glue both ends of \(X\) to the same point \(0\).{{ end }}</span>
+  <span class="kt-0 kt-result">{{ if $zh }}两端重合，\(X\) 成了一条环路，代表 \([X]\in K_0(\mathcal A)\)。{{ else }}The ends meet. The loop \(X\) represents \([X]\in K_0(\mathcal A)\).{{ end }}</span>
+  <span class="kt-1">{{ if $zh }}先沿 \(A\) 再沿 \(C\) 走。拖动绿点，把这条路推到底边 \(B\)。{{ else }}Follow \(A\) and then \(C\). Drag the green point down to \(B\).{{ end }}</span>
+  <span class="kt-1 kt-result">{{ if $zh }}折线与底边同伦，所以 \([A]+[C]=[B]\)。{{ else }}The paths are homotopic, so \([A]+[C]=[B]\).{{ end }}</span>
+  <span class="kt-2">{{ if $zh }}上下两条边都代表环路 \(X\)。拖动绿点，看看 \(\alpha\) 把 \(X\) 变到哪里。{{ else }}Both edges represent \(X\). Drag the green point to see where \(\alpha\) takes the loop.{{ end }}</span>
+  <span class="kt-2 kt-result">{{ if $zh }}回到了 \(X\)。在环路空间里，\(\alpha\) 走了一圈，给出 \([\alpha]\in K_1(\mathcal A)\)。{{ else }}Back at \(X\). In loop space \(\alpha\) traces a loop representing \([\alpha]\in K_1(\mathcal A)\).{{ end }}</span>
+</div>
+<svg class="kt-frame" viewBox="0 0 400 188" role="img" aria-label="{{ .label }}">
+  <g class="kt-0">
+    <path class="kt-path kt-faint" stroke-dasharray="4 5" d="M88 142H312"/>
+    <path class="kt-path kt-blue" data-arc d="M200 142C60 -20 340 -20 200 142"/>
+    <g data-start transform="translate(200 142)">
+      <circle r="5"/><text y="25">0</text>
+    </g>
+    <g data-end transform="translate(200 142)">
+      <circle r="5"/><text y="25">0</text>
+    </g>
+    <g data-letter transform="translate(200 21)"><text class="kt-blue" y="-5">X</text></g>
+    <path class="kt-tip kt-blue" data-arc-tip transform="translate(200 21)" d="M-6 -5L3 0L-6 5"/>
+  </g>
+  <g class="kt-1">
+    <path d="M74 146L200 42L326 146Z" fill="var(--fig-wash)"/>
+    <path d="M74 146L200 42" class="kt-path kt-blue"/>
+    <path d="M200 42L326 146" class="kt-path kt-red"/>
+    <path d="M74 146H326" class="kt-path kt-green"/>
+    <path transform="translate(137 94) rotate(-39.54)" d="M-8 -4L0 0L-8 4" class="kt-tip kt-blue"/>
+    <path transform="translate(263 94) rotate(39.54)" d="M-8 -4L0 0L-8 4" class="kt-tip kt-red"/>
+    <path d="M196 141l8 5 -8 5" class="kt-tip kt-green"/>
+    <text x="116" y="84" class="kt-blue">A</text>
+    <text x="284" y="84" class="kt-red">C</text>
+    <text x="200" y="173" class="kt-green">B</text>
+    <path d="M74 146L200 86L326 146" class="kt-cut" data-triangle-shade/>
+    <path d="M74 146L200 86L326 146" class="kt-path kt-moving" data-triangle-route/>
+    <g data-handle transform="translate(200 86)">
+      <circle r="19" fill="transparent"/><circle r="7.5" class="kt-grip"/><circle r="3" fill="var(--paper)"/>
+    </g>
+    <circle cx="200" cy="42" r="4.8"/><text x="200" y="25">0</text>
+    <circle cx="74" cy="146" r="4.8"/><text x="55" y="152">0</text>
+    <circle cx="326" cy="146" r="4.8"/><text x="345" y="152">0</text>
+  </g>
+  <g class="kt-2">
+    <path class="kt-cut" d="M74 94Q200 -15 326 94Q200 203 74 94Z"/>
+    <path class="kt-path kt-blue" d="M74 94Q200 -15 326 94M74 94Q200 203 326 94"/>
+    <path class="kt-tip kt-blue" d="M196 34.5l8 5 -8 5M196 143.5l8 5 -8 5"/>
+    <text x="200" y="24" class="kt-blue">X</text>
+    <text x="200" y="174" class="kt-blue">X</text>
+    <path class="kt-path kt-moving" data-alpha-route d="M74 94Q200 94 326 94"/>
+    <g data-alpha transform="translate(200 94)">
+      <circle r="19" fill="transparent"/><circle r="7" class="kt-grip"/><text class="kt-green" x="20" y="-9">α</text>
+    </g>
+    <circle cx="74" cy="94" r="4.8"/><text x="55" y="100">0</text>
+    <circle cx="326" cy="94" r="4.8"/><text x="345" y="100">0</text>
+  </g>
+</svg>
+<div class="kt-sweep" hidden>
+  <span><span class="kt-0">{{ if $zh }}分开{{ else }}Apart{{ end }}</span><span class="kt-1">\(A\cdot C\)</span><span class="kt-2">{{ if $zh }}起点 \(X\){{ else }}Start \(X\){{ end }}</span></span>
+  <input type="range" min="0" max="100" step="1" value="0" aria-label="{{ if $zh }}拖动查看路径的变形{{ else }}Drag to deform the path{{ end }}">
+  <span><span class="kt-0">{{ if $zh }}粘合{{ else }}Glued{{ end }}</span><span class="kt-1">\(B\)</span><span class="kt-2">{{ if $zh }}终点 \(X\){{ else }}End \(X\){{ end }}</span></span>
+</div>
+<figcaption>
+  <span class="kt-0">{{ if $zh }}\(S_0\) 里只有零对象。标着 \(X\) 的边两端都落在这同一点上，因此每个对象给出一条环路，代表 \([X]\in K_0(\mathcal A)\)。{{ else }}The only vertex in \(S_0\) is the zero object. Both ends of the edge labelled \(X\) land there, giving a loop that represents \([X]\in K_0(\mathcal A)\).{{ end }}</span>
+  <span class="kt-1">{{ if $zh }}图上的三个 \(0\) 是同一基点。余纤维序列 \(A\to B\to C\) 把三角形内部填满，才允许我们固定两端，将折线推到底边。这就给出 \([A]+[C]=[B]\)，即使原序列不分裂。{{ else }}All three zeros denote the same basepoint. Follow \(A\) and then \(C\). The cofibre sequence fills the triangle and lets that path slide onto \(B\) with its ends fixed. Hence \([A]+[C]=[B]\), even for a nonsplit sequence.{{ end }}</span>
+  <span class="kt-2">{{ if $zh }}上、下两条蓝边都代表环路 \(X\)。自同构 \(\alpha\) 给出从一条到另一条的同伦。把每条环路看作一个点，这段同伦本身就是环路空间里的一圈，代表 \([\alpha]\in K_1(\mathcal A)\)。{{ else }}The two blue edges are copies of the loop \(X\). The automorphism \(\alpha\) gives a homotopy between them. In loop space each loop is a point, so this homotopy is itself a loop representing \([\alpha]\in K_1(\mathcal A)\).{{ end }}</span>
+</figcaption>

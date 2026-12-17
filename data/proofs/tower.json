@@ -1,0 +1,68 @@
+{
+  "id": "tower",
+  "note": "StableDoldKan",
+  "order": 100,
+  "choices": [
+    "2",
+    "4",
+    "6",
+    "8",
+    "all"
+  ],
+  "zh": {
+    "title": "有限阶段都有解的方程",
+    "condition": "满射",
+    "given": "设 Abel 群塔的每个 \\(f_n:A_{n+1}\\to A_n\\) 都是§。给定 \\(b=(b_n)_{n\\ge0}\\)，求 \\(x_n-f_n(x_{n+1})=b_n\\)。",
+    "step": "任意有限段都能从末项开始往回解。",
+    "inference": "现在固定 \\(x_0\\)。每次都能选到 \\(x_{n+1}\\) 使 \\(f_n(x_{n+1})=x_n-b_n\\)。",
+    "final": "所以差分算子满射，它的余核 \\(\\lim^1 A_n\\) 为零。",
+    "reason": "改取 \\(A_n=\\mathbb Z\\)，\\(f_n=\\times 2\\)，右端依次为 \\(1,0,1,0,\\ldots\\)。每多解两式，\\(x_0\\) 的二进制低位就多确定两位。",
+    "outcome": "",
+    "why": "这个障碍在同伦极限里出现在哪里？",
+    "detail": "回代得 \\(x_0=(4^m-1)/3+4^m x_{2m}\\)。因此 \\(b\\) 在差分算子的余核里代表非零类。把各层换成 Eilenberg–Mac Lane 谱 \\(H\\mathbb Z\\)，由 Milnor 正合列，这个类落到同伦极限的 \\(\\pi_{-1}\\) 中，尽管每一层的 \\(\\pi_{-1}\\) 都是零。",
+    "premise": "满射",
+    "buttons": [
+      "2 式",
+      "4 式",
+      "6 式",
+      "8 式",
+      "全部"
+    ],
+    "cases": [
+      "只解前 2 式，可以取 \\(x_2=0\\)，往回算得 \\(x_0=1\\)。",
+      "只解前 4 式，可以取 \\(x_4=0\\)，往回算得 \\(x_0=5\\)。",
+      "只解前 6 式，可以取 \\(x_6=0\\)，往回算得 \\(x_0=21\\)。",
+      "只解前 8 式，可以取 \\(x_8=0\\)，往回算得 \\(x_0=85\\)。",
+      "整数 \\(3x_0+1\\) 能被任意大的 \\(4^m\\) 整除，只能是零。于是 \\(x_0=-1/3\\)，没有整数解。"
+    ]
+  },
+  "en": {
+    "title": "Finite stages of a tower",
+    "condition": "surjective",
+    "given": "In a tower of abelian groups let every \\(f_n:A_{n+1}\\to A_n\\) be §. For given \\(b=(b_n)_{n\\ge0}\\), solve \\(x_n-f_n(x_{n+1})=b_n\\).",
+    "step": "Every finite system can be solved backwards from its last term.",
+    "inference": "Fix \\(x_0\\). At each step choose \\(x_{n+1}\\) with \\(f_n(x_{n+1})=x_n-b_n\\).",
+    "final": "The difference operator is onto, so its cokernel \\(\\lim^1 A_n\\) vanishes.",
+    "reason": "Take \\(A_n=\\mathbb Z\\), \\(f_n=\\times 2\\) and \\(b=(1,0,1,0,\\ldots)\\). Each pair of equations fixes two more low bits of \\(x_0\\).",
+    "outcome": "",
+    "why": "What does the homotopy limit detect?",
+    "detail": "Back substitution gives \\(x_0=(4^m-1)/3+4^m x_{2m}\\). Thus \\(b\\) defines a nonzero cokernel class. Replace each group by its Eilenberg–Mac Lane spectrum \\(H\\mathbb Z\\). The Milnor exact sequence puts this class in \\(\\pi_{-1}\\) of the homotopy limit, even though every stage has zero \\(\\pi_{-1}\\).",
+    "premise": "surjectivity",
+    "buttons": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "All"
+    ],
+    "cases": [
+      "For the first 2 equations, take \\(x_2=0\\) and work back to \\(x_0=1\\).",
+      "For the first 4 equations, take \\(x_4=0\\) and work back to \\(x_0=5\\).",
+      "For the first 6 equations, take \\(x_6=0\\) and work back to \\(x_0=21\\).",
+      "For the first 8 equations, take \\(x_8=0\\) and work back to \\(x_0=85\\).",
+      "Only zero is divisible by every \\(4^m\\). Hence \\(3x_0+1=0\\), impossible for an integer \\(x_0\\)."
+    ]
+  },
+  "initial": 0,
+  "keywords": "lim¹ lim^1 lim1 Milnor 逆极限 derived inverse limit"
+}

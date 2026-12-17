@@ -1,0 +1,49 @@
+{
+  "id": "third",
+  "note": "BinomialToBlackScholes",
+  "order": 160,
+  "symbol": "u",
+  "choices": [
+    "\\tfrac14",
+    "\\tfrac12",
+    "\\tfrac34"
+  ],
+  "zh": {
+    "title": "多一个平盘状态",
+    "condition": "只有两种",
+    "given": "零利率的一期模型中，股票现价为 \\(100\\)，到期价§，分别为 \\(80,130\\)。看涨期权的行权价为 \\(100\\)。",
+    "step": "让直线 \\(\\Delta S+B\\) 穿过两端的支付，解得 \\(\\Delta=0.6\\)，\\(B=-48\\)。",
+    "inference": "这条直线在所有可能状态上都复制了期权。",
+    "final": "因此无套利价格唯一，等于 \\(12\\)。",
+    "reason": "加上 \\(S=100\\) 的平盘状态，复制组合在这里多付 \\(12\\)。让两端的风险中性权重之和为 \\(u\\)，其余留在中间。",
+    "outcome": "三种状态的权重为 \\((3u/5,1-u,2u/5)\\)。",
+    "why": "哪些价格能排除套利？",
+    "detail": "假定三个状态都可能出现，股票、现金和期权均可自由买卖。每个 \\(0\\lt u\\lt1\\) 都给出严格正的状态价格，股票加权均值是 \\(100\\)，期权的加权均值是 \\(12u\\)。若期权报价不大于零，买入期权即可套利。若报价至少为 \\(12\\)，卖出期权并买入穿过两端的组合即可套利。因此整个无套利区间是 \\((0,12)\\)。",
+    "cases": [
+      "股票现价仍是 \\(100\\)，期权价格变为 \\(3\\)。",
+      "股票现价仍是 \\(100\\)，期权价格变为 \\(6\\)。",
+      "股票现价仍是 \\(100\\)，期权价格变为 \\(9\\)。"
+    ],
+    "premise": "两个到期价"
+  },
+  "en": {
+    "title": "One more state at expiry",
+    "condition": "only two",
+    "given": "At zero interest a stock costs \\(100\\) and has § terminal values, \\(80\\) and \\(130\\). A call has strike \\(100\\).",
+    "step": "Fit the line \\(\\Delta S+B\\) to the two endpoint payoffs. This gives \\(\\Delta=0.6\\) and \\(B=-48\\).",
+    "inference": "The line replicates the option in every possible state.",
+    "final": "Its unique arbitrage-free price is \\(12\\).",
+    "reason": "Add a flat state at \\(S=100\\). The portfolio now overpays by \\(12\\) there. Give the endpoints combined risk-neutral weight \\(u\\) and the rest to the middle.",
+    "outcome": "The weights are \\((3u/5,1-u,2u/5)\\). ",
+    "why": "Which prices rule out arbitrage?",
+    "detail": "Assume all three states are possible and trading is unrestricted. Each \\(0\\lt u\\lt1\\) gives strictly positive state prices. The weighted stock value is \\(100\\) and the call value is \\(12u\\). At or below zero the call itself gives an arbitrage. At or above \\(12\\), a short call and the long endpoint portfolio give an arbitrage. The full interval is therefore \\((0,12)\\).",
+    "cases": [
+      "The stock still costs \\(100\\), while the call costs \\(3\\).",
+      "The stock still costs \\(100\\), while the call costs \\(6\\).",
+      "The stock still costs \\(100\\), while the call costs \\(9\\)."
+    ],
+    "premise": "two terminal prices"
+  },
+  "initial": 1,
+  "keywords": "Black-Scholes 三状态 复制 hedging"
+}

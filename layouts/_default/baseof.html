@@ -2,12 +2,61 @@
 <html lang="{{ .Site.Language.LanguageCode }}">
 <head>
   <script>(function(){try{var t=localStorage.getItem('nb.theme');if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
+  {{ if and (eq .Section "notes") .IsPage }}
+  <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-notes.js" }}"></script>
+  {{ end }}
   {{ partial "head.html" . }}
   {{ range slice "site" "chrome" "reading" "overlays" "ui-kit" }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" (printf "/notebook/%s.css" .) }}">{{ end }}
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/site.js" }}"></script>
   {{ if or .IsHome (eq .Section "blog") }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/blog.css" }}">{{ end }}
   {{ if and (not .IsHome) (not (in (slice "notebook" "accounting" "forest") .Section)) }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/pages.css" }}">{{ end }}
   <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/swiss-system.css" }}">
+  {{ if eq .Section "notes" }}
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-notes.css" }}">
+  {{ if eq .Kind "section" }}
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-index.css" }}">
+  <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-scenes.js" }}"></script>
+  {{ end }}
+  {{ if or (.HasShortcode "type-figure") (.HasShortcode "math-experiment") (.HasShortcode "efimov-figure") (.HasShortcode "ha-figure") (.HasShortcode "equations-figure") }}
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-experiments.css" }}">
+  <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-experiments.js" }}"></script>
+  {{ end }}
+  {{ if .HasShortcode "dold-kan" }}
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-experiments.css" }}">
+  <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-dold-kan.js" }}"></script>
+  {{ end }}
+  {{ if .HasShortcode "ktheory-figure" }}
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-figures.css" }}">
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/ktheory.css" }}">
+  <script type="module" src="{{ partial "notebook/asset.html" "/notebook/ktheory.js" }}"></script>
+  {{ end }}
+  {{ if or (.HasShortcode "type-figure") (.HasShortcode "equations-figure") }}
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-figures.css" }}">
+  <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-figures.js" }}"></script>
+  {{ end }}
+  {{ if .HasShortcode "brownian-figure" }}
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-brownian.css" }}">
+  <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-brownian.js" }}"></script>
+  {{ end }}
+  {{ if .HasShortcode "bs-geometry-lab" }}
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-options.css" }}">
+  <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-options.js" }}"></script>
+  {{ end }}
+  {{ if .HasShortcode "monodromy-lab" }}
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-monodromy.css" }}">
+  <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-monodromy.js" }}"></script>
+  {{ end }}
+  {{ if .HasShortcode "breakable-proof" }}
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/breakable-proof.css" }}">
+  <script type="module" src="{{ partial "notebook/asset.html" "/notebook/breakable-proof.js" }}"></script>
+  {{ end }}
+  {{ if or (eq .Kind "section") (and .File (eq .File.ContentBaseName "EquationsAndModules")) }}
+  <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-torus.js" }}"></script>
+  {{ end }}
+  {{ if not .IsPage }}
+  <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-notes.js" }}"></script>
+  {{ end }}
+  {{ end }}
   {{ if .IsHome }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/home.css" }}">
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/home.js" }}"></script>{{ end }}
 </head>

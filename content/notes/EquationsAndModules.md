@@ -28,7 +28,7 @@ Over $\mathbb Q$ its solution set $X(\mathbb Q)$ has only three points, $(-1,0),
 
 {{< equations-figure "points" >}}
 
-In the usual topology, identifying opposite edges of the square as indicated by the arrows yields a complex torus (an elliptic curve); removing the point at infinity $O$ leaves the complex points of our affine curve. The fixed locus of complex conjugation appears as the two blue lines: the upper loop corresponds to the real oval, and the lower arc missing $O$ corresponds to the unbounded branch.[^curve]
+In the unfolded view, glue opposite edges of the square in the directions indicated by the arrows. This gives a torus. Removing the point at infinity $O$ leaves the complex points of our affine curve. The two horizontal lines in the square trace the fixed points of complex conjugation. The upper line closes up into the real oval. The lower one, with $O$ removed, gives the unbounded branch.[^curve]
 
 Setting the topology aside for the moment, keep only the sets of solutions in arbitrary commutative rings $R$:
 \[
@@ -260,15 +260,13 @@ This is precisely a representation of $G$ on $M$, and natural transformations ar
 {{< proposition id="prop-bg" title="Quasi-coherent modules and representations" >}}
 For any discrete group $G$, there are canonical equivalences of categories
 \[
-    \mathsf{QCoh}(BG)
-      \simeq\lim_{[n]\in\Delta}\Fun(G^{\times n},\mathsf{Ab})
-      \simeq\Fun(BG,\mathsf{Ab})
+    \mathsf{QCoh}(BG)\simeq\Fun(BG,\mathsf{Ab})
       \simeq\mathsf{Rep}_{\mathbb Z}(G),
 \]
 where $\mathsf{Rep}_{\mathbb Z}(G)$ is the category of representations of $G$ on arbitrary abelian groups. Over a general base $\Spec k$, defining the constant classifying prestack $BG_k$ in the same way replaces $\mathsf{Ab}$ by $\mathsf{Mod}_k$ and yields $\mathsf{QCoh}(BG_k)\simeq\mathsf{Rep}_k(G)$.
 {{< /proposition >}}
 
-For example, take the cyclic group $G=C_2=\{1,\sigma\}$ acting on $\mathbb Z$. Since $\sigma^2=1$, there are just two actions, the trivial representation $\rho(\sigma)=+1$ and the sign representation $\rho(\sigma)=-1$, illustrated on the $2$-simplex $(\sigma,\sigma)$ below.
+Let $S_3$ permute the basis of $M=\mathbb Z^3$ by $\rho(g)e_i=e_{g(i)}$. Applying $g$ first makes $g(i)$ the input to $h$. The composite is $hg$, with the first operation on the right.
 
 {{< equations-figure "action" >}}
 
@@ -276,7 +274,7 @@ Under {{< thmref "prop-bg" >}}, the structure module $\mathcal O_{BG}$ correspon
 \[
     \Gamma(BG,M)\simeq M^G.
 \]
-For the trivial representation of $C_2$, every integer is a global section; for the sign representation, the condition $-m=m$ leaves only the zero section.
+For $C_2=\{1,\sigma\}$ acting on $\mathbb Z$, both the trivial action $\rho(\sigma)=+1$ and the sign action $\rho(\sigma)=-1$ satisfy $\rho(\sigma)^2=1$. A global section must already be fixed after one application. This gives all integers for the trivial action, and only $0$ for the sign action since $-m=m$.
 
 ## Stacks and local solutions {#stacks}
 
@@ -346,6 +344,10 @@ For a finite family, $R\to\prod_i S_i$ is faithfully flat precisely when each $R
       \prod_{i,j}X(S_i\otimes_R S_j)\right);
 \]
 even for a single homomorphism $R\to S$, the pair $X(S)\rightrightarrows X(S\otimes_R S)$ remains.
+
+Multiplication by $t^2$ on $k[t]$ is injective. Tensoring with a $k[t]$-module $M$ gives multiplication by $t^2$ on $M$. Is this map still injective?
+
+{{< breakable-proof "flat" >}}
 
 ### $\tau$-stacks and descent for affine schemes {#tau-equations}
 

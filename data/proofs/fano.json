@@ -1,0 +1,60 @@
+{
+  "id": "fano",
+  "note": "GaloisCovers",
+  "order": 50,
+  "symbol": "",
+  "choices": [
+    "1",
+    "g_2",
+    "g_3",
+    "g_4",
+    "g_7",
+    "G_{e_1}"
+  ],
+  "zh": {
+    "title": "七个点与七条直线",
+    "condition": "正规",
+    "given": "设 \\(H,K\\) 是有限群 \\(G\\) 的子群，且 \\(H\\) §。每个 \\(g\\) 在 \\(G/H\\) 和 \\(G/K\\) 上的不动点数相同。",
+    "step": "取 \\(g=1\\)，两个集合的大小相等。",
+    "inference": "每个 \\(h\\in H\\) 固定 \\(G/H\\) 的所有点，因而也固定 \\(G/K\\) 中的点 \\(K\\)。",
+    "final": "于是 \\(H\\subseteq K\\)。两者指数相同，故 \\(H=K\\)。",
+    "reason": "在 \\(G=\\mathrm{GL}_3(\\mathbb F_2)\\) 中先选单个元素 \\(g_r\\)（阶为 \\(r\\)），再点 \\(G_{e_1}\\)，看固定顶点 \\(e_1\\) 的 24 个元素共同保留哪些点和直线。",
+    "outcome": "",
+    "why": "为什么逐个数总是一样？",
+    "detail": "点是非零向量，直线是非零线性形式的核。固定点数是 \\(2^{\\dim\\ker(g-I)}-1\\)。对直线，换成转置矩阵，秩不变。若有等变双射，\\(e_1\\) 对应的直线就必须被整个稳定子保持。可这个稳定子在过 \\(e_1\\) 的三条直线上传递，在其余四条直线上也传递。",
+    "cases": [
+      "恒等元固定全部 7 个点和全部 7 条直线。",
+      "这个对合固定 3 个点，也固定 3 条直线。",
+      "这个三阶元素固定 1 个点和 1 条直线。",
+      "这个四阶元素也各固定 1 个。",
+      "两边都是长度为 7 的循环，没有不动点。",
+      "这个稳定子固定 1 个点，找不到一条被所有成员固定的直线。因此两个作用不同构。"
+    ],
+    "premise": "正规子群"
+  },
+  "en": {
+    "title": "Seven points and seven lines",
+    "condition": "normal",
+    "given": "Let \\(H,K\\le G\\) with \\(G\\) finite and \\(H\\) §. Each \\(g\\) fixes equally many cosets in \\(G/H\\) and \\(G/K\\).",
+    "step": "At \\(g=1\\) the two indices agree.",
+    "inference": "Each \\(h\\in H\\) fixes all of \\(G/H\\), hence also the coset \\(K\\) in \\(G/K\\).",
+    "final": "Thus \\(H\\subseteq K\\). Equal indices give \\(H=K\\).",
+    "reason": "Compare \\(g_r\\) of order \\(r\\) in \\(G=\\mathrm{GL}_3(\\mathbb F_2)\\) with \\(G_{e_1}\\). What do all 24 elements fixing the top vertex \\(e_1\\) preserve?",
+    "outcome": "",
+    "why": "Why do the counts agree for each \\(g\\)?",
+    "detail": "Points are nonzero vectors and lines are kernels of nonzero linear forms. The fixed point count is \\(2^{\\dim\\ker(g-I)}-1\\). For lines, transpose the matrix. The rank stays the same. An equivariant bijection would send \\(e_1\\) to a line preserved by its stabilizer. But the stabilizer acts transitively on the three lines through \\(e_1\\) and on the other four.",
+    "cases": [
+      "The identity fixes all seven points and all seven lines.",
+      "The involution fixes three points and three lines.",
+      "This element of order three fixes one point and one line.",
+      "The element of order four also fixes one of each.",
+      "Both actions give a seven-cycle with no fixed points.",
+      "The subgroup fixes a point but no line. No equivariant bijection exists."
+    ],
+    "premise": "normal subgroup"
+  },
+  "source": "https://www.cambridge.org/core/journals/proceedings-of-the-edinburgh-mathematical-society/article/gassmann-triples-with-special-cycle-types-and-applications/91514482FF188D7DD0D1A21A6B9822C2",
+  "credit": "Gassmann triples with special cycle types and applications",
+  "initial": 1,
+  "keywords": "Fano Gassmann 不动点 stabilizer GL3"
+}

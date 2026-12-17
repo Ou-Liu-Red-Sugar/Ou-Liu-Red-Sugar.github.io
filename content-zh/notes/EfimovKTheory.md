@@ -2,7 +2,7 @@
 title: "Efimov K-理论导引"
 slug: introduction-to-efimov-k-theory
 date: 2026-12-16
-lastmod: 2026-12-16
+lastmod: 2026-12-17
 isCJKLanguage: true
 math: true
 draft: false
@@ -49,7 +49,11 @@ comments: true
 \]
 由 Yoneda 引理立得 $\operatorname*{colim}_{n\ge 3}j_{U_n!}\mathbb S\xrightarrow{\sim}j_{U!}\mathbb S$。如果 $j_{U!}\mathbb S$ 紧，恒等态射 $\mathrm{id}_{j_{U!}\mathbb S}$ 就必须经由某个有限阶 $j_{U_n!}\mathbb S$ 分解；但在空出的边界带 $(0,1/n)$ 中任取一点 $x$（例如 $x=1/(2n)$，记闭点包含 $i_x\colon\{x\}\hookrightarrow\mathbb R$），对该分解取茎 $i_x^\ast$ 会迫使 $\mathrm{id}_{\mathbb S}$ 经由零对象分解：$\mathbb S\to 0\to\mathbb S$，矛盾。
 
-这并非个别开区间的偶然现象：对实直线上任意非零层，支集的边界处都会发生类似的挤压。
+支集只有一个点，层就紧了吗？在实直线上，记 $\delta=i_{0\ast}\mathbb S$ 为原点处的摩天楼层，$F_n$ 为闭区间 $[-1/n,1/n]$ 上的常值球谱层沿包含映射的直像。沿限制映射有 $\operatorname*{colim}_n F_n\simeq\delta$。如果 $\delta$ 紧，$\mathrm{id}_\delta$ 就得经由某个 $F_n$ 分解。
+
+{{< breakable-proof "point" >}}
+
+实直线上的原点并不孤立。在原点附近取一个足够小的开区间，再限制到避开原点的开子区间，$\delta$ 的截面就都变成了零，$F_n$ 的常值截面却保持不变。层态射与限制相容，所以任何 $\delta\to F_n$ 在原点的茎上都是零，$\mathrm{id}_\delta$ 也就无法经由 $F_n$ 分解。Neeman 的定理把不紧的结论推广到实直线上的所有非零层。
 
 {{< proposition id="prop-neeman" title="实直线上没有非零紧层" >}}
 在 $\operatorname{Shv}(\mathbb R;\mathsf D(\mathbb Z))$ 与 $\operatorname{Shv}(\mathbb R;\mathrm{Sp})$ 中，唯一的紧对象都是零层：
@@ -77,7 +81,7 @@ comments: true
 \[
     \Gamma(U,\mathcal F)\longrightarrow\Gamma(K,i_K^\ast\mathcal F)\longrightarrow\Gamma(V,\mathcal F).
 \]
-因为 $K$ 是紧 Hausdorff 空间，整体截面函子 $\Gamma(K,-)$ 保持滤过余极限（见 {{< cite HTT "Cor. 7.3.4.12" >}}）；左伴随 $i_K^\ast$ 与取底层空间的 $\Omega^\infty$（从 $\Hom$ 转向 $\Map$）同样保持滤过余极限。于是对任意滤过图式 $\{\mathcal F_i\}$，限制映射被紧闭集 $K$ 夹进有限阶段：
+因为 $K$ 是紧 Hausdorff 空间，$\Gamma(K,-)$ 保持滤过余极限（见 {{< cite HTT "Cor. 7.3.4.12" >}}）。左伴随 $i_K^\ast$ 与从 $\Hom$ 转向 $\Map$ 的 $\Omega^\infty$ 也保持滤过余极限。因此对**任意滤过余极限**，$U$ 上的截面一旦限制到 $K$，就能在某个阶段取到，再限制到 $V$ 即可。用前面的开覆盖试一试。$U_4$ 与 $K$ 的端点重合，为什么还得再往前走一步？
 
 {{< efimov-figure "waybelow" >}}
 
@@ -196,15 +200,13 @@ comments: true
 
 ## 实直线上的连续 $K$-理论 {#continuous-k-theory-of-the-real-line}
 
-现在带着 $\mathbb K^{\mathrm{cont}}$ 回到开篇的实直线。一般地对任意局部紧 Hausdorff 空间 $X$，非超完备层范畴 $\operatorname{Shv}(X;\mathrm{Sp})$ 仍是紧组装的因而可对偶（{{< cite SAG "§21.1.7" >}}）；对任意可对偶范畴 $\mathcal C$，它满足张量分解 $\operatorname{Shv}(X;\mathcal C)\simeq\operatorname{Shv}(X;\mathrm{Sp})\otimes\mathcal C$（{{< cite HA "Prop. 4.8.1.17" >}}）并保持可对偶（在 $\mathbb R^d$、$S^d$ 或 $[0,1]$ 等有限覆盖维数空间上，底层 $\infty$-拓扑斯自动超完备，故对 $\mathrm{Sp}$ 系数即超完备谱层，对 $\mathrm{Mod}_R$ 系数与经典无界导出层范畴一致）。结合第二节末尾对 $j_!$ 与 $i^\ast$ 强连续性的检验，任意开闭分解 $U\xhookrightarrow{j}X\xhookleftarrow{i}Z$ 都诱导 $\mathrm{Cat}_{\mathrm{st}}^{\mathrm{dual}}$ 中的 Verdier 序列
+现在带着 $\mathbb K^{\mathrm{cont}}$ 回到开篇的实直线。一般地对任意局部紧 Hausdorff 空间 $X$，非超完备层范畴 $\operatorname{Shv}(X;\mathrm{Sp})$ 仍是紧组装的因而可对偶（{{< cite SAG "§21.1.7" >}}）；对任意可对偶范畴 $\mathcal C$，它满足张量分解 $\operatorname{Shv}(X;\mathcal C)\simeq\operatorname{Shv}(X;\mathrm{Sp})\otimes\mathcal C$（{{< cite HA "Prop. 4.8.1.17" >}}）并保持可对偶（在 $\mathbb R^d$、$S^d$ 或 $[0,1]$ 等有限覆盖维数空间上，底层 $\infty$-topos 自动超完备，故对 $\mathrm{Sp}$ 系数即超完备谱层，对 $\mathrm{Mod}_R$ 系数与经典无界导出层范畴一致）。结合第二节末尾对 $j_!$ 与 $i^\ast$ 强连续性的检验，任意开闭分解 $U\xhookrightarrow{j}X\xhookleftarrow{i}Z$ 都诱导 $\mathrm{Cat}_{\mathrm{st}}^{\mathrm{dual}}$ 中的 Verdier 序列
 \[
     \operatorname{Shv}(U;\mathcal C)\xrightarrow{\;j_!\;}
     \operatorname{Shv}(X;\mathcal C)\xrightarrow{\;i^\ast\;}
     \operatorname{Shv}(Z;\mathcal C),
 \]
-这与[《作为层化的层上同调》](/zh/notes/sheaf-cohomology-as-sheafification/#the-thesis-cohomology--sheafification--global-sections)中导出截面满足 Mayer–Vietoris 拉回方块一脉相承。施用 $E^{\mathrm{cont}}$ 后，开集上协变、闭集上逆变的纤维列正好与**紧支集截面** $\Gamma_c$ 的切除公理完全吻合。在半直线 $[0,\infty)=\{0\}\cup(0,\infty)$ 上，几何包含与层上函子的方向分化如下：
-
-{{< efimov-figure "excision" >}}
+这与[《作为层化的层上同调》](/zh/notes/sheaf-cohomology-as-sheafification/#the-thesis-cohomology--sheafification--global-sections)中导出截面满足 Mayer–Vietoris 拉回方块一脉相承。施用 $E^{\mathrm{cont}}$ 后，开集上协变、闭集上逆变的纤维列正好与**紧支集截面** $\Gamma_c$ 的切除公理完全吻合。
 
 {{< theorem id="thm-real-line" title="局部紧空间与实直线上的连续 K-理论" >}}
 设 $X$ 是局部紧 Hausdorff 空间，$\mathcal C\in\mathrm{Cat}_{\mathrm{st}}^{\mathrm{dual}}$，$E\colon\mathrm{Cat}^{\mathrm{perf}}\to\mathcal E$ 是取值于可表现稳定范畴的 **finitary** 局部化不变量（特别地取 $E=\mathbb K$）。则有自然等价
@@ -223,6 +225,10 @@ comments: true
 对任意紧生成靶范畴 $\mathcal E$（例如 $\mathcal E=\mathrm{Sp}$ 与 $E=\mathbb K$；可对偶靶由 {{< thmref "prop-dualisable" >}}（3）作为其回缩归结于此），在 $S^d$、$[0,1]$、$[0,\infty)$ 与 $\mathbb R^d$ 上可以直接推出这条公式；一般局部紧 Hausdorff 空间与任意可表现靶范畴 $\mathcal E$ 的证明不依赖茎保守性，详见 {{< cite Efi24 >}}。在紧空间 $K=S^d$ 或 $[0,1]$ 上，把每个紧子集 $K'\subset K$ 映到 $F(K')\coloneqq E^{\mathrm{cont}}(\operatorname{Shv}(K';\mathcal C))$：空集映到 $0$，开闭 Verdier 序列给出两个紧集之并的 Mayer–Vietoris 拉回方块；对向下滤过紧集族 $\{K_\alpha\}$，由 $\operatorname*{colim}_\alpha\operatorname{Shv}(K_\alpha;\mathcal C)\simeq\operatorname{Shv}(\bigcap_\alpha K_\alpha;\mathcal C)$ 与 $E$ 的 **finitary** 性质，有 $\operatorname*{colim}_\alpha F(K_\alpha)\simeq F(\bigcap_\alpha K_\alpha)$。按 Lurie 的 $\mathcal K$-层定理（{{< cite HTT "Thm. 7.3.4.9" >}}），$F$ 正对应 $K$ 上的一个 $\mathcal E$-值层 $\mathcal F$。
 
 同时常值层函子 $\pi_K^\ast\colon\mathcal C\to\operatorname{Shv}(K;\mathcal C)$ 的右伴随 $\Gamma(K,-)$ 保持余极限，故 $\pi_K^\ast$ 强连续并给出映射 $E^{\mathrm{cont}}(\mathcal C)\to F(K)=\Gamma(K,\mathcal F)$；由伴随 $\underline{(-)}_K\dashv\Gamma(K,-)$ 即得层态射 $\underline{E^{\mathrm{cont}}(\mathcal C)}_K\to\mathcal F$，它在每点 $x\in K$ 处的茎为 $E^{\mathrm{cont}}(i_x^\ast\pi_K^\ast)\simeq\mathrm{id}$。因为 $S^d$ 与 $[0,1]$ 覆盖维数有限，$\operatorname{Shv}(K;\mathcal S)$ 同伦维数有限且超完备（{{< cite HTT "Cor. 7.2.1.12, Thm. 7.2.3.6" >}}），再借助 $\mathcal E$ 的紧生成性（逐紧对象检验归结回 $\mathcal S$），逐茎等价立即给出整体等价 $E^{\mathrm{cont}}(\operatorname{Shv}(K;\mathcal C))\simeq\Gamma(K;\underline{E^{\mathrm{cont}}(\mathcal C)}_K)$。由于 $S^d$ 与 $[0,1]$ 都是有限 CW 复形，$\Gamma(K;\underline{M}_K)\simeq M^K$，沿单点紧化 $\mathbb R^d\hookrightarrow S^d\hookleftarrow\{\infty\}$ 与 $[0,1)\hookrightarrow[0,1]\hookleftarrow\{1\}$ 各取一次开闭纤维列，便分别得到 $\Omega^d E^{\mathrm{cont}}(\mathcal C)$ 与 $[0,\infty)\cong[0,1)$ 上的归零。
+
+在 $d=1$ 时，我们还能从半直线 $X=[0,\infty)$ 上的归零直接看出这一次移位。把 $X$ 分成开射线 $U=(0,\infty)\cong\mathbb R$ 和原点。下图最后一行对层范畴施用 $E^{\mathrm{cont}}$，其中 $M=E^{\mathrm{cont}}(\mathcal C)$。中项为零，左项就是 $0\to M$ 的纤维 $\Omega M$。
+
+{{< efimov-figure "excision" >}}
 
 这里 finitary 假设不可或缺：取非 finitary 局部化不变量 $E=\prod_{m\in\mathbb N}\mathbb K$（其连续延拓仍是 $\prod_m\mathbb K^{\mathrm{cont}}$），在离散空间 $X=\mathbb N$ 上左端是 $\prod_m\bigoplus_k\mathbb K^{\mathrm{cont}}(\mathcal C)$，右端紧支集截面是 $\bigoplus_k\prod_m\mathbb K^{\mathrm{cont}}(\mathcal C)$，只要 $\mathbb K^{\mathrm{cont}}(\mathcal C)\not\simeq 0$（例如 $\mathcal C=\mathrm{Sp}$），典范比较态射 $\bigoplus_k\prod_m\mathbb K^{\mathrm{cont}}(\mathcal C)\to\prod_m\bigoplus_k\mathbb K^{\mathrm{cont}}(\mathcal C)$ 就因漏掉对角项而不是等价。
 
@@ -257,12 +263,19 @@ comments: true
 
 正如实直线上的层由紧包含 $V\Subset U$ 沿紧态射拼装而成，基本核对象由紧对象沿迹类态射逐级粘出。当 $\mathcal C$ 中的紧对象对张量积封闭且其预对偶皆为核对象时（凝聚数学中的固态与液态模皆满足这一条件），$\mathrm{Nuc}(\mathcal C)$ 恰好等于 $\mathcal C$ 的**刚性化**（rigidification）$\mathcal C^{\mathrm{rig}}$：它自动成为刚性对称幺半范畴，从而在 $(\mathrm{Pr}^{\mathrm L}_{\mathrm{st}},\otimes)$ 中**可对偶**，即便它往往不再紧生成 {{< cite Efi25 "§1" >}}。
 
+对带有限生成理想 $I$ 的交换环 $R$，Clausen 与 Scholze 在 $I$-进完备环 $R^\wedge_I$ 的固态模中取核对象，得到核模范畴 $\mathrm{Nuc}^{\mathrm{CS}}(R^\wedge_I)$。
+
+<details class="ef-aside" id="aside-nuclear-modules">
+<summary>固态模中的构造与 p 进完备的例子</summary>
+
 最直观的例子来自固态 Abel 群与 $I$-进完备环。轻固态 Abel 群导出范畴 $\mathsf D(\mathrm{Solid}_{\mathbb Z})$ 是紧生成对称幺半范畴，以 $\prod_{\mathbb N}\mathbb Z$ 为紧射影生成元、以 $\mathbb Z$ 为紧单位，但 $\prod_{\mathbb N}\mathbb Z$ 并非可对偶对象（其预对偶是 $\bigoplus_{\mathbb N}\mathbb Z$）；在离散整数环 $\mathbb Z$ 上，固态核对象恰好退回普通复形：$\mathrm{Nuc}(\mathsf D(\mathrm{Solid}_{\mathbb Z}))\simeq\mathrm{Mod}_{\mathbb Z}$ {{< cite CS22 >}} {{< cite Efi25 "§7.2" >}}。现在换成一个带有有限生成理想 $I=(a_1,\dots,a_m)$ 的交换环 $R$，在 $\mathsf D(\mathrm{Solid}_{\mathbb Z})$ **内部**取导出 Koszul 商环 $R/\!\!/(a_1^n,\dots,a_m^n)$ 的逆极限，得到带有 $I$-进固态拓扑的完备环 $R^\wedge_I\coloneqq\lim_n R/\!\!/(a_1^n,\dots,a_m^n)$（当 $R$ 为 Noether 环时其底层环与通常 $I$-进完备化一致）。在固态模范畴 $\mathsf D(\mathrm{Solid}_{(R^\wedge_I,\mathbb Z)})=\mathrm{Mod}_{R^\wedge_I}(\mathsf D(\mathrm{Solid}_{\mathbb Z}))$ 中取核对象，即得 Clausen–Scholze 的**核模范畴**
 \[
     \mathrm{Nuc}^{\mathrm{CS}}(R^\wedge_I)\;\coloneqq\;\mathrm{Nuc}\!\left(\mathsf D(\mathrm{Solid}_{(R^\wedge_I,\mathbb Z)})\right).
 \]
 
 以 $R^\wedge_I=\mathbb Z_p$ 为例，核模立刻把泛函分析与纯代数区分开来。取单点紧化 $S=\mathbb N\cup\{\infty\}$，连续函数空间分裂为 $C(S,\mathbb Z_p)\simeq\mathbb Z_p\oplus c_0(\mathbb N,\mathbb Z_p)$，其中趋零序列构成的 $p$-进 Banach $\mathbb Z_p$-模 $c_0(\mathbb N,\mathbb Z_p)=(\bigoplus_{\mathbb N}\mathbb Z_p)^\wedge_p$ 是**核模**；而紧生成元 $\prod_{\mathbb N}\mathbb Z_p$ 并**不是**核模——因为紧的核对象必须可对偶，而 $\mathsf D(\mathrm{Solid}_{(\mathbb Z_p,\mathbb Z)})$ 中的可对偶对象恰好只有完美复形 $\mathrm{Perf}(\mathbb Z_p)$。即便 $\mathrm{Nuc}^{\mathrm{CS}}(\mathbb Z_p)$ 拥有大批紧对象（恰为 $\mathrm{Perf}(\mathbb Z_p)$），它仍然**不是紧生成的**：倘若紧生成，典范 $\mathbb Z$-线性函子 $\mathrm{Mod}_{\mathbb Z_p}\to\mathrm{Nuc}^{\mathrm{CS}}(\mathbb Z_p)$ 将成为等价，但 Efimov 算出相对连续 Hochschild 同调满足 $\mathrm{HH}^{\mathrm{cont}}(\mathrm{Nuc}^{\mathrm{CS}}(\mathbb Z_p)/\mathbb Z)\simeq\mathbb Z_p$ {{< cite Efi25 "Cor. 7.20" >}}，而普通 Hochschild 同调却有 $\mathrm{HH}_1(\mathbb Z_p/\mathbb Z)\cong\Omega^1_{\mathbb Z_p/\mathbb Z}\neq 0$，立刻矛盾。
+
+</details>
 
 Efimov 另外将导出 $I$-进完备模范畴 $\mathsf D_{I\text{-}\mathrm{compl}}(R)$ 直接刚性化得到变体 $\mathrm{Nuc}(R^\wedge_I)$（等价于 $\mathrm{Cat}_{\mathrm{st}}^{\mathrm{dual}}$ 中的逆极限 $\lim^{\mathrm{dual}}_n\mathrm{Mod}_{R/\!\!/(a_1^n,\dots,a_m^n)}$），它以 $\mathrm{Nuc}^{\mathrm{CS}}(R^\wedge_I)$ 为满子范畴且共享紧对象 $\mathrm{Perf}(R^\wedge_I)$，进而证明了 Clausen 与 Scholze 关于形式概形连续 $K$-理论的猜想。
 

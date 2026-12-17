@@ -20,16 +20,15 @@
     </svg>
   </div>
   {{ else if eq $kind "roots" }}
-  <div class="hott-figure-top"><strong>圆周与平方根</strong></div>
-  <svg role="img" aria-label="左图是平方后的点 z，右图蓝点是从 1 出发连续跟踪的平方根 w，灰点是另一个根。两图均标出 1、i、−1、−i。平方使转角翻倍，因此 z 绕行一圈回到 1 时，跟踪的根只转半圈，到达 −1。"></svg>
+  <div class="hott-figure-top"><strong>当 <i>z</i> 绕一圈，跟踪的根 <i>w</i> 会回到起点吗？</strong></div>
   <div class="hott-root-stops" role="group" aria-label="选择绕行位置">
     <button type="button" data-root-turns="0" aria-pressed="true">起点<span>0°</span></button>
     <button type="button" data-root-turns="0.5" aria-pressed="false">z 走半圈<span>180°</span></button>
     <button type="button" data-root-turns="1" aria-pressed="false">z 走一圈<span>360°</span></button>
     <button type="button" data-root-turns="2" aria-pressed="false">z 走两圈<span>720°</span></button>
   </div>
+  <svg role="img" aria-label="黑点是平方后的点 z，蓝点是从 1 出发连续跟踪的平方根 w，灰点是另一个根。两图均标出 1、i、−1、−i。平方使转角翻倍，因此 z 绕行一圈回到 1 时，跟踪的根只转半圈，到达 −1。"></svg>
   <p class="hott-root-result" data-root-result role="status">z = 1，w = 1</p>
-  <figcaption>蓝点：所跟踪的根。灰点：另一个根。</figcaption>
   {{ else if eq $kind "paths" }}
   <div class="hott-figure-top"><strong>路径与同伦</strong><span>固定端点 a、b</span></div>
   <svg role="img" aria-label="左侧参数 s 改变整条路径，参数 t 沿当前路径移动；右侧显示平面中的路径族，端点 a 与 b 始终不变。"></svg>

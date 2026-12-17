@@ -2,11 +2,11 @@
 title: "高阶代数的基本概念"
 slug: basic-concepts-on-higher-algebra
 date: 2025-09-22
-lastmod: 2026-12-16
+lastmod: 2026-12-17
 isCJKLanguage: true
 math: true
 draft: false
-description: "从具体的矩阵乘法与向量作用出发，借代数模式与 Segal 条件统一刻画结合与交换运算，引入算畴（operad），再以余 Cartesian 纤维化与截面建立幺半范畴及其中的代数与模。"
+description: "从具体的矩阵乘法与向量作用出发，借代数模式与 Segal 条件统一刻画结合与交换运算，引入算畴（operad），再以推出纤维化与截面建立幺半范畴及其中的代数与模。"
 tags: [代数模式, 算畴, 高阶代数, 幺半范畴]
 categories: [数学]
 weight: 20
@@ -22,21 +22,18 @@ comments: true
     c=\begin{pmatrix}1&0\\2&1\end{pmatrix},\quad
     m=\begin{pmatrix}1\\2\end{pmatrix}.
 \]
-先乘前两项或先算后两项，两次计算各自满足一条结合律：
+计算 $abc$ 和 $abm$ 时，先算前两项或后两项，各自的结果都一样。
 \[
     \begin{aligned}
-        ab=\begin{pmatrix}2&1\\1&1\end{pmatrix},\quad
-        bc=\begin{pmatrix}1&0\\3&1\end{pmatrix}&\implies
-        (ab)c=a(bc)=\begin{pmatrix}4&1\\3&1\end{pmatrix},\\
-        bm=\begin{pmatrix}1\\3\end{pmatrix}&\implies
-        (ab)m=a(bm)=\begin{pmatrix}4\\3\end{pmatrix}.
+        (ab)c&=a(bc)=\begin{pmatrix}4&1\\3&1\end{pmatrix},\\[4pt]
+        (ab)m&=a(bm)=\begin{pmatrix}4\\3\end{pmatrix}.
     \end{aligned}
 \]
-第一行只用到矩阵乘法，第二行却同时涉及两种运算——$ab$ 是两个矩阵相乘，$bm$ 则是矩阵作用在向量上——为何它们仍服从同一种结合律？
+把 $c$ 换成它的第一列 $m$，乘积也恰好只留下第一列。可第二行的 $ab$ 是两个矩阵相乘，$bm$ 却是矩阵作用在向量上。为什么这两种运算能合起来满足同一条结合律？
 
 ## 两种结合律 {#algebraic-pattern}
 
-先把 $a,b,c$ 依次放在一条标有顶点 $0,1,2,3$ 的三段路径上。决定先乘哪两个矩阵，等价于在顶点中选定一个分界点，把整串边切成两段：
+我们把前两个矩阵 $a,b$ 放在路径的前两条边上，最后一条边可以放矩阵 $c$，也可以放向量 $m$。在顶点中选一个分界点，把两边各自算出的结果再合起来。
 
 {{< ha-figure "cuts" >}}
 
@@ -49,13 +46,13 @@ comments: true
 \[
     X_n\xrightarrow{\;\sim\;} A^n.
 \]
-这就是结合模式 $\mathsf{Assoc}=\Delta^{\mathrm{op}}$ 的 **Segal 条件**。取 $n=2$ 并沿选取首尾两个顶点的映射 $[1]\to[2]$ 作用，即得乘法 $A^2\simeq X_2\to X_1$；取 $n=0$ 时，空积给出 $X_0\simeq\ast$，退化映射 $X_0\to X_1$ 则给出单位元（正如上图中选两次顶点 $0$ 会在空段处插入单位矩阵）。
+这就是结合模式 $\mathsf{Assoc}=\Delta^{\mathrm{op}}$ 的 **Segal 条件**。取 $n=2$，从 $[1]$ 到 $[2]$ 有三条保序单射。选 $0,1$ 或 $1,2$，分别从一对输入 $(a,b)$ 中取出 $a$ 或 $b$。选首尾 $0,2$，就把两条边合为一条，得到乘法 $A^2\simeq X_2\to X_1$，把 $(a,b)$ 送到 $ab$。再看 $n=0$，空积给出 $X_0\simeq\ast$，退化映射 $X_0\to X_1$ 给出单位元，正如上图中选两次顶点 $0$ 会在空段处插入单位矩阵。
 
 在集合范畴中，两种加括号方式对应同一条保序映射 $[1]\to[3]$，由函子性立得严格等式 $(ab)c=a(bc)$，由此收回幺半群。若将靶范畴换成空间（anima），两个复合由一条道路联系起来；四项相乘的五种加括号方式围成一个五边形，沿五边形从 $((ab)c)d$ 走到 $a(b(cd))$ 的两条路径之间，单纯对象还自动记录了更高维的同伦相容性。下文凡称范畴，除特别说明外均指 $\infty$-范畴。
 
 ### 末项上的作用 {#main-12}
 
-现在将 $c$ 换成向量 $m$。既然向量只能出现在乘积的最右端，便将它标在最后一个顶点上，让所有边仍只承载矩阵：
+刚才的交互图把向量 $m$ 暂放在 $[3]$ 的最后一条边上，便于和矩阵 $c$ 直接对照。写成单纯图式时，既然向量只能出现在乘积的最右端，便改将它标在 $[2]$ 的最后一个顶点上，让所有边仍只承载矩阵（后文多色算畴一节会把两种记法统一起来）：
 \[
     0\xrightarrow{a}1\xrightarrow{b}\underset{m}{2}.
 \]
@@ -203,7 +200,7 @@ comments: true
 
 {{< ha-figure "outputs" >}}
 
-在 $\mathcal O^\otimes$ 中，从 $(x_1,x_2,x_3)$ 到 $(y_1,y_2)$ 且落在 $f$ 上方的箭头空间分解为乘积
+回到图中最初的分组。在 $\mathcal O^\otimes$ 中，从 $(x_1,x_2,x_3)$ 到 $(y_1,y_2)$ 且落在 $f$ 上方的箭头空间分解为乘积
 \[
     \mathcal O(x_1,x_3;y_1)
     \times\mathcal O(x_2;y_2).
@@ -215,7 +212,7 @@ comments: true
 
 本文沿用**弱 Segal 纤维化**（weak Segal fibration）的定义。对代数模式 $\mathcal P$，一个 $\mathcal P$-算畴是满足下列三条公理的函子 $p\colon\mathcal O^\otimes\to\mathcal P$，其中 $\mathcal O_P$ 表示 $P$ 上的纤维。{{< cite CH21 "Definition 9.6, Remark 9.7" >}}
 
-1. 对 $\mathcal P$ 中任意惰性态射 $\rho\colon P\to Q$ 与任意对象 $x\in\mathcal O_P$，都存在以 $x$ 为起点的 $p$-推出箭头（$p$-cocartesian arrow，完整定义见下节）提升 $\rho$，记其终点为 $\rho_!x$。
+1. 对 $\mathcal P$ 中任意惰性态射 $\rho\colon P\to Q$ 与任意对象 $x\in\mathcal O_P$，都存在以 $x$ 为起点的 $p$-推出态射（$p$-cocartesian morphism，完整定义见下节）提升 $\rho$，记其终点为 $\rho_!x$。
 2. 对每个 $P\in\mathcal P$，沿基本投影作上述 $p$-推出提升诱导范畴等价
 \[
     \mathcal O_P\xrightarrow{\;\sim\;}
@@ -261,28 +258,32 @@ $\mathsf{Assoc}$ 上的算畴称为平面算畴。沿 $\operatorname{Cut}$ 拉�
 
 ## 幺半范畴、代数与模 {#-monoidal-category-and--algebra}
 
-前文借助 $A\otimes_k M$ 将矩阵作用改写为线性映射；更一般地对任意靶向量空间 $Z$，每条双线性映射 $A\times M\to Z$ 都唯一对应一条线性映射 $A\otimes_k M\to Z$。把这一泛性质搬到算畴 $p\colon\mathcal O^\otimes\to\mathsf{Fin}_*$ 中，对应的正是 **$p$-推出箭头**（$p$-cocartesian arrow，亦称 $p$-推出态射：沿底态射将对象往前推的泛提升，有别于推出方块）。对任意底态射 $u$，落在其上方的箭头 $e\colon a\to t$ 称为 $p$-推出箭头，是指每条落在复合 $v\circ u$ 上方的箭头 $a\to z$ 都在可缩选择意义下唯一地先经过 $e$、再接一条落在 $v$ 上方的箭头 $t\to z$。取 $u=\nabla$、$v=\mathrm{id}$，设 $(x,y)\to t$ 是落在 $\nabla$ 上方的 $p$-推出箭头，便立即给出关于 $z$ 自然的等价
+前文借助 $A\otimes_k M$ 将矩阵作用改写为线性映射；更一般地对任意靶向量空间 $Z$，每条双线性映射 $A\times M\to Z$ 都唯一对应一条线性映射 $A\otimes_k M\to Z$。把这一泛性质搬到算畴 $p\colon\mathcal O^\otimes\to\mathsf{Fin}_*$ 中，对应的正是 **$p$-推出态射**（$p$-cocartesian morphism：沿底态射将对象往前推的泛提升，有别于推出方块）。对任意底态射 $u$，落在其上方的态射 $e\colon a\to t$ 称为 $p$-推出态射，是指每条落在复合 $v\circ u$ 上方的态射 $a\to z$ 都在可缩选择意义下唯一地先经过 $e$、再接一条落在 $v$ 上方的态射 $t\to z$。取 $u=\nabla$、$v=\mathrm{id}$，设 $(x,y)\to t$ 是落在 $\nabla$ 上方的 $p$-推出态射，便立即给出关于 $z$ 自然的等价
 \[
     \operatorname{Map}_{\mathcal O_1}(t,z)
         \simeq \mathcal O(x,y;z).
 \]
-这在字面上就是张量积的泛性质，从而可取 $x\otimes y=t$。算畴只要求底范畴中的惰性态射存在 $p$-推出提升以取出各个输入；若底范畴的每条态射从任意起点出发都存在 $p$-推出提升，就称 $p$ 为**余 Cartesian 纤维化**（cocartesian fibration），此时沿活性态射也能把输入张量起来。
+这在字面上就是张量积的泛性质，从而可取 $x\otimes y=t$。算畴只要求底范畴中的惰性态射存在 $p$-推出提升以取出各个输入；若底范畴的每条态射从任意起点出发都存在 $p$-推出提升，就称 $p$ 为**推出纤维化**（cocartesian fibration），此时沿活性态射也能把输入张量起来。
 
 {{< definition id="main-26" title="幺半范畴" >}}
-设 $\mathcal P$ 是 Cartesian 模式。一个 **$\mathcal P$-幺半范畴**是一个余 Cartesian 纤维化 $p\colon\mathcal V^\otimes\to\mathcal P$，其拉直（straightening，即经 Grothendieck 构造对应的函子 $\mathcal P\to\mathsf{Cat}_\infty$）满足 Segal 条件——即 $p$ 既是余 Cartesian 纤维化又是 $\mathcal P$-算畴。{{< cite CH22 "§4" >}}
+设 $\mathcal P$ 是 Cartesian 模式。一个 **$\mathcal P$-幺半范畴**是一个推出纤维化 $p\colon\mathcal V^\otimes\to\mathcal P$，其拉直（straightening，即经 Grothendieck 构造对应的函子 $\mathcal P\to\mathsf{Cat}_\infty$）满足 Segal 条件——即 $p$ 既是推出纤维化又是 $\mathcal P$-算畴。{{< cite CH22 "§4" >}}
 {{< /definition >}}
 
 <span id="main-28"></span>取 $\mathcal P=\mathsf{Assoc}$ 即得通常的幺半范畴：底层范畴 $\mathcal V$ 是 $[1]$ 上的纤维，在 $\mathsf{Assoc}=\Delta^{\mathrm{op}}$ 中沿活性态射 $[2]\to[1]$ 作 $p$-推出提升给出张量积，沿 $[0]\to[1]$ 给出空串的张量积即单位对象 $\mathbf 1$。<span id="main-29"></span>换成 $\mathsf{Comm}$ 则允许置换输入，给出对称幺半范畴。
+
+这里的“对称”比允许交换两个输入多了一条要求。交换两个因子的同构 $c_{X,Y}\colon X\otimes Y\to Y\otimes X$ 若与张量积相容，就给出编织。连续交换两次，因子的顺序回来了，向量也一定回到原值吗？
+
+{{< breakable-proof "braid" >}}
 
 ### 乘法与作用 {#algebras-and-actions}
 
 有了张量积 $A\otimes A$ 之后，要得到乘法还需在 $\mathcal V$ 中指定一条箭头 $A\otimes A\to A$，那么单位元和全部高阶结合律又从哪里来？
 
 {{< definition id="def-o-alg" title="模式上的代数" >}}
-设 $p\colon\mathcal V^\otimes\to\mathcal P$ 是 $\mathcal P$-幺半范畴（或更一般地是 $\mathcal P$-算畴）。一个 **$\mathcal P$-代数**是 $p$ 的一个截面 $s\colon\mathcal P\to\mathcal V^\otimes$，要求 $s$ 将 $\mathcal P$ 中的惰性态射映为 $p$-推出箭头。
+设 $p\colon\mathcal V^\otimes\to\mathcal P$ 是 $\mathcal P$-幺半范畴（或更一般地是 $\mathcal P$-算畴）。一个 **$\mathcal P$-代数**是 $p$ 的一个截面 $s\colon\mathcal P\to\mathcal V^\otimes$，要求 $s$ 将 $\mathcal P$ 中的惰性态射映为 $p$-推出态射。
 {{< /definition >}}
 
-对 $\mathcal P=\mathsf{Assoc}$，选定 $A=s([1])$ 后，保持惰性态射就将每个 $s([n])$ 钉死为 $n$ 份 $A$；把 $s$ 在活性态射 $[2]\to[1]$ 与 $[0]\to[1]$ 上的像分别经由 $p$-推出箭头 $(A,A)\to A\otimes A$ 与 $\ast\to\mathbf 1$ 唯一分解到纤维 $\mathcal V$ 中，便一次性取出
+对 $\mathcal P=\mathsf{Assoc}$，选定 $A=s([1])$ 后，保持惰性态射就将每个 $s([n])$ 钉死为 $n$ 份 $A$；把 $s$ 在活性态射 $[2]\to[1]$ 与 $[0]\to[1]$ 上的像分别经由 $p$-推出态射 $(A,A)\to A\otimes A$ 与 $\ast\to\mathbf 1$ 唯一分解到纤维 $\mathcal V$ 中，便一次性取出
 \[
     \mu\colon A\otimes A\to A,
     \qquad \eta\colon\mathbf 1\to A.
@@ -292,14 +293,14 @@ $\mathsf{Assoc}$ 上的算畴称为平面算畴。沿 $\operatorname{Cut}$ 拉�
 <details class="ha-aside" id="def-o-monoidal-functor">
 <summary>松幺半函子与相对代数</summary>
 
-设 $p\colon\mathcal V^\otimes\to\mathcal P$ 与 $q\colon\mathcal W^\otimes\to\mathcal P$ 是两个 $\mathcal P$-幺半范畴。$\mathcal P$ 上方的函子 $F\colon\mathcal V^\otimes\to\mathcal W^\otimes$（满足 $qF\simeq p$）若保持惰性态射，就称为**松 $\mathcal P$-幺半函子**（lax $\mathcal P$-monoidal functor）；若它将全部 $p$-推出箭头映为 $q$-推出箭头，就称为 **$\mathcal P$-幺半函子**（$\mathcal P$-monoidal functor）。例如松幺半函子带有比较映射
+设 $p\colon\mathcal V^\otimes\to\mathcal P$ 与 $q\colon\mathcal W^\otimes\to\mathcal P$ 是两个 $\mathcal P$-幺半范畴。$\mathcal P$ 上方的函子 $F\colon\mathcal V^\otimes\to\mathcal W^\otimes$（满足 $qF\simeq p$）若保持惰性态射，就称为**松 $\mathcal P$-幺半函子**（lax $\mathcal P$-monoidal functor）；若它将全部 $p$-推出态射映为 $q$-推出态射，就称为 **$\mathcal P$-幺半函子**（$\mathcal P$-monoidal functor）。例如松幺半函子带有比较映射
 \[
     F(x)\otimes F(y)\to F(x\otimes y),
     \qquad \mathbf 1\to F(\mathbf 1),
 \]
 而对幺半函子这些比较映射都是等价。
 
-更一般地给定 $\mathsf{Comm}$ 上方的模式态射 $f\colon\mathcal P\to\mathcal Q$ 与一个 $\mathcal Q$-算畴 $p\colon\mathcal V^\otimes\to\mathcal Q$。将截面条件放宽为 $\mathcal Q$ 上方的提升 $ps\simeq f$，仍要求 $s$ 把惰性态射映为 $p$-推出箭头；这些提升在 $\mathsf{Fun}_{/\mathcal Q}(\mathcal P,\mathcal V^\otimes)$ 中张成的全子范畴记为 $\mathsf{Alg}_{\mathcal P/\mathcal Q}(\mathcal V^\otimes)$，取 $f=\mathrm{id}$ 即回到截面。{{< cite CH22 "§4, Remark 4.16" >}}
+更一般地给定 $\mathsf{Comm}$ 上方的模式态射 $f\colon\mathcal P\to\mathcal Q$ 与一个 $\mathcal Q$-算畴 $p\colon\mathcal V^\otimes\to\mathcal Q$。将截面条件放宽为 $\mathcal Q$ 上方的提升 $ps\simeq f$，仍要求 $s$ 把惰性态射映为 $p$-推出态射；这些提升在 $\mathsf{Fun}_{/\mathcal Q}(\mathcal P,\mathcal V^\otimes)$ 中张成的全子范畴记为 $\mathsf{Alg}_{\mathcal P/\mathcal Q}(\mathcal V^\otimes)$，取 $f=\mathrm{id}$ 即回到截面。{{< cite CH22 "§4, Remark 4.16" >}}
 
 <span id="main-34"></span>当 $\mathcal Q=\mathsf{Comm}$ 时略去分母。取 $\mathcal P=\mathsf{Triv}$ 只是选出一个对象；<span id="main-35"></span>取 $\mathsf{Comm}$ 与 $\mathsf{Assoc}$ 分别得到交换代数 $\mathsf{CAlg}$ 与结合代数 $\mathsf{Alg}$，取 $\mathsf{CM},\mathsf{LM},\mathsf{BM}$ 则分别得到 $\mathsf{Mod},\mathsf{LMod},\mathsf{BMod}$，其中代数随模一同变化。
 
@@ -319,7 +320,7 @@ $\mathsf{Assoc}$ 上的算畴称为平面算畴。沿 $\operatorname{Cut}$ 拉�
 
 设 $p\colon\mathcal O^\otimes\to\mathsf{LM}$ 是一个 $\mathsf{LM}$-算畴。将 $p$ 限制到由全体 $U_n$ 构成的那份 $\mathsf{Assoc}$ 上，得到平面算畴（即 $\mathsf{Assoc}$ 上的算畴）$\mathcal C^\otimes$（它保留了各 $U_n$ 上的纤维及其间的多元运算，不仅限于底层范畴 $\mathcal O_{U_1}$）；令 $\mathcal M$ 为 $V_0$ 上的纤维。这组数据称为 $\mathcal M$ 在 $\mathcal C^\otimes$ 上的**弱充实**（weak enrichment）。
 
-<span id="main-30"></span>若 $p$ 是余 Cartesian 纤维化，便得到幺半范畴 $\mathcal C$ 及其在 $\mathcal M$ 上的左作用 $\mathcal C\times\mathcal M\to\mathcal M$；此时称 $\mathcal M$ 是**左 $\mathcal C$-张量的**（left tensored over $\mathcal C$），亦称**左 $\mathcal C$-线性的**。
+<span id="main-30"></span>若 $p$ 是推出纤维化，便得到幺半范畴 $\mathcal C$ 及其在 $\mathcal M$ 上的左作用 $\mathcal C\times\mathcal M\to\mathcal M$；此时称 $\mathcal M$ 是**左 $\mathcal C$-张量的**（left tensored over $\mathcal C$），亦称**左 $\mathcal C$-线性的**。
 
 即使仅有弱充实，仍可取保持惰性态射的截面：将其限制到 $U_n$ 上给出 $\mathcal C^\otimes$ 中的代数，固定该代数 $A$ 后同样取纤维即得 $\mathsf{LMod}_A(\mathcal M)$。交换代数上的模与右模均可依此固定代数，双模则同时固定两侧的代数。{{< cite HA "§4.2.1–4.2.2" >}}
 

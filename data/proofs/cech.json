@@ -1,0 +1,40 @@
+{
+  "id": "cech",
+  "note": "GllobalSection",
+  "order": 80,
+  "symbol": "m",
+  "choices": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "zh": {
+    "title": "局部原像的拼接",
+    "condition": "仿射",
+    "given": "设 \\(X\\) 是§概形，拟凝聚层的态射 \\(E\\to F\\) 满射。",
+    "step": "任给 \\(s\\in\\Gamma(X,F)\\)，局部都能选到它的原像。",
+    "inference": "令 \\(L=\\ker(E\\to F)\\)。由 \\(H^1(X,L)=0\\)，局部原像之差可以用局部截面消去。",
+    "final": "调整后的原像拼成 \\(s\\) 的一个整体原像。",
+    "reason": "在 \\(\\mathbb P^1_k\\) 上用 \\((a_0^m,a_1^m)\\) 把 \\(\\mathcal O(-m)^{\\oplus 2}\\) 映满 \\(\\mathcal O\\)。两张图上 \\(1\\) 的局部原像差了 \\(t^{-m}\\)。从哪一边能把它消掉？",
+    "outcome": "左右两端只能改动次数 \\(\\le -2m\\) 和 \\(\\ge 0\\) 的项。中间的 \\(t^{-m}\\) 留了下来，恰好挡住 \\(1\\) 的整体提升。",
+    "why": "差值为什么是这一项？",
+    "detail": "在 \\(a_0\\) 的平凡化下，两个局部原像分别为 \\((1,0)\\) 和 \\((0,t^{-m})\\)。后者减去前者得到 \\(t^{-m}(-t^m,1)\\)，括号里是核 \\(\\mathcal O(-2m)\\) 的局部基。模去 \\(k[t]+t^{-2m}k[t^{-1}]\\) 后，余下的 \\(2m-1\\) 项给出一阶上同调的一组基。",
+    "premise": "仿射概形"
+  },
+  "en": {
+    "title": "Gluing local lifts",
+    "condition": "affine",
+    "given": "Let \\(X\\) be an § scheme and \\(E\\to F\\) a surjection of quasi-coherent sheaves.",
+    "step": "Every \\(s\\in\\Gamma(X,F)\\) has local lifts.",
+    "inference": "Put \\(L=\\ker(E\\to F)\\). Since \\(H^1(X,L)=0\\), local corrections remove the differences between the lifts.",
+    "final": "The adjusted lifts glue to a global lift of \\(s\\).",
+    "reason": "On \\(\\mathbb P^1_k\\), the pair \\((a_0^m,a_1^m)\\) maps \\(\\mathcal O(-m)^{\\oplus 2}\\) onto \\(\\mathcal O\\). The two local lifts of \\(1\\) differ by \\(t^{-m}\\). Can either chart cancel this term?",
+    "outcome": "Corrections can only change exponents \\(\\le -2m\\) or \\(\\ge 0\\). The class of \\(t^{-m}\\) survives and obstructs a global lift of \\(1\\).",
+    "why": "Where does the exponent come from?",
+    "detail": "In the \\(a_0\\) frame the lifts are \\((1,0)\\) and \\((0,t^{-m})\\). Subtracting gives \\(t^{-m}(-t^m,1)\\), where the pair generates the kernel \\(\\mathcal O(-2m)\\) locally. Modulo \\(k[t]+t^{-2m}k[t^{-1}]\\), the remaining \\(2m-1\\) monomials form a basis of the first cohomology group.",
+    "premise": "affine scheme"
+  },
+  "initial": 0,
+  "keywords": "Čech 上同调 射影直线"
+}

@@ -3,93 +3,30 @@
 {{- $kind := .Get 0 -}}
 {{- $eg := eq $kind "eg" -}}
 {{- $name := printf "sct-%s-%s" .Page.Lang $kind -}}
-{{- $options := slice "Square" "Lower" "Upper" -}}
-{{- $label := "A lift against a display map" -}}
-{{- if $zh -}}
-  {{- $options = slice "方块" "下三角" "上三角" -}}
-  {{- $label = "对 display map 的提升" -}}
-{{- end -}}
 {{- if $eg -}}
-  {{- $label = cond $zh "二阶群的同构提升" "Lifting an isomorphism for the group of order two" -}}
-  {{- $options = cond $zh (slice "单点 ∗" "提升 σ" "严格纤维") (slice "Point" "Lift σ" "Fibre") -}}
-<style>
-.sct-fig {
-  --s-ink:#142e37; --s-dim:#465e66; --s-blue:#1d587e; --s-red:#9a2846; --s-line:#c3d0cf;
-  --s-paper:#fffefa; --s-green:#135946; --s-wash:#e5f2ed; --s-rose:#f9e8e9;
-  width:100%; max-width:42rem; margin:1.6rem auto 1.8rem; padding:1rem clamp(6px,2vw,18px);
-  background:var(--s-paper);color:var(--s-ink);border-block:1px solid var(--s-line);
-  break-inside:avoid; font:normal 15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif;
-  text-align:center;container-type:inline-size
-}
-html[data-theme="dark"] .sct-fig {
-  --s-ink:#ebf4f0; --s-dim:#c0cfcf; --s-blue:#94ccf4; --s-red:#ffb5c6; --s-line:#526c6d;
-  --s-paper:#122227; --s-green:#a1e0c0; --s-wash:#234338; --s-rose:#482739
-}
-@media(prefers-color-scheme:dark) {
-  html:not([data-theme]) .sct-fig {
-    --s-ink:#ebf4f0; --s-dim:#c0cfcf; --s-blue:#94ccf4; --s-red:#ffb5c6; --s-line:#526c6d;
-    --s-paper:#122227; --s-green:#a1e0c0; --s-wash:#234338; --s-rose:#482739
-  }
-}
-.sct-fig,.sct-fig * {box-sizing:border-box}
-.sct-fig .sct-switch {display:none}
-.sct-fig .sct-switch label {display:block;position:relative;cursor:pointer;margin:0}
-.sct-fig .sct-switch input {position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:pointer;opacity:0}
-.sct-fig .sct-switch span {display:grid;place-items:center;padding:5px 14px;min-height:38px;line-height:1.25;
-  border:1px solid var(--s-line);border-radius:6px;white-space:nowrap;color:var(--s-ink);font-weight:500}
-.sct-fig .sct-switch input:checked+span {background:var(--s-green);color:var(--s-paper);border-color:var(--s-green)}
-.sct-fig .sct-switch input:focus-visible+span {outline:2px solid var(--s-blue);outline-offset:3px}
-.sct-fig .sct-switch label:hover span {border-color:var(--s-green)}
-.sct-fig .sct-states {margin:.55rem auto 0}
-.sct-fig .sct-frame {display:block;width:100%;max-width:380px;height:auto;margin:0 auto}
-.sct-fig .sct-frame text {text-anchor:middle;fill:currentColor;font:normal 21px "Times New Roman","Noto Serif",serif}
-.sct-fig .sct-frame .sct-sm {font-size:16px}
-.sct-fig .sct-frame .sct-it {font-style:italic}
-.sct-fig .sct-stroke {stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
-.sct-fig .sct-down {color:var(--s-dim);stroke-dasharray:4 5}
-.sct-fig .sct-node {fill:var(--s-green)}
-.sct-fig .sct-blue {color:var(--s-blue)}
-.sct-fig .sct-red {color:var(--s-red)}
-.sct-fig .sct-strong {color:var(--s-green)}
-.sct-fig .sct-0,.sct-fig .sct-2 {display:none}
-.post-content figure.sct-fig > figcaption {font:normal 15px/1.6 system-ui,"Noto Sans CJK SC",sans-serif;
-  margin:.4rem auto 0;max-width:36rem;color:var(--s-dim);text-align:center;text-wrap:pretty}
-.sct-fig figcaption b {font-weight:600;color:var(--s-ink)}
-@supports selector(figure:has(input:checked)) {
-  .sct-fig .sct-switch {display:flex;align-items:center;justify-content:center;gap:.45rem;flex-wrap:wrap}
-  .sct-fig:has(input[value="0"]:checked) .sct-1,.sct-fig:has(input[value="2"]:checked) .sct-1 {display:none}
-  .sct-fig:has(input[value="0"]:checked) .sct-0,.sct-fig:has(input[value="2"]:checked) .sct-2 {display:inline}
-}
-@container (max-width:380px) {
-  .sct-fig .sct-switch {gap:5px}
-  .sct-fig .sct-switch span {font-size:14px;padding:5px 9px}
-  .post-content figure.sct-fig > figcaption {font-size:14px}
-}
-@media(max-height:520px) and (orientation:landscape) {
-  .sct-fig {padding-block:6px}
-  .sct-fig .sct-frame {max-height:50vh}
-  .sct-fig .sct-states {margin-top:.18rem}
-  .post-content figure.sct-fig > figcaption {margin-top:0;font-size:14px;line-height:1.35}
-}
-@media print {
-  .sct-fig .sct-switch {display:none}
-  .sct-fig .sct-0,.sct-fig .sct-2 {display:none!important}
-  .sct-fig .sct-1 {display:inline!important}
-}
-</style>
-{{- end -}}
-<figure class="sct-fig sct-{{ $kind }}" aria-label="{{ $label }}">
+  {{- $label := cond $zh "二阶群的同构提升" "Lifting an isomorphism for the group of order two" -}}
+  {{- $options := cond $zh (slice `单点 \(\ast\)` `提升 \(\sigma\)` "严格纤维") (slice "Point" `Lift \(\sigma\)` "Fibre") -}}
+<figure id="sct-{{ $kind }}" class="sct-fig sct-{{ $kind }}" aria-label="{{ $label }}">
+  <div class="sct-guide" aria-live="polite" aria-atomic="true" id="sct-eg-guide">
+    <span class="sct-0">{{ if $zh }}单点上只有恒等箭头，它映到 1。底下的 <i>σ</i> 没有提升。{{ else }}The only arrow above is the identity. It maps to 1, so <i>σ</i> has no lift.{{ end }}</span>
+    <span class="sct-1">{{ if $zh }}从 1 出发，底下的环路 <i>σ</i> 在上面提升为哪条箭头？{{ else }}Starting at 1, which arrow lifts the loop <i>σ</i> below?{{ end }}</span>
+    <span class="sct-2">{{ if $zh }}只保留投影为 1 的箭头。上面两点之间还有箭头吗？{{ else }}Keep only arrows over the identity 1. Are the two points above still connected?{{ end }}</span>
+  </div>
   <div class="sct-switch" role="radiogroup" aria-label="{{ $label }}">
     {{- range $i,$option := $options }}
-    <label><input type="radio" name="{{ $name }}" value="{{ $i }}"{{ if eq $i (cond $eg 1 0) }} checked{{ end }}><span>{{ $option }}</span></label>
+    <label><input type="radio" name="{{ $name }}" value="{{ $i }}"{{ if eq $i 1 }} checked{{ end }}><span>{{ $option }}</span></label>
     {{- end }}
   </div>
   <div class="sct-states">
-  {{- if $eg }}
-    <svg class="sct-frame" viewBox="0 0 348 175" role="img" aria-label="{{ $label }}">
+    <svg class="sct-frame" viewBox="0 0 348 175" role="img" aria-describedby="sct-eg-guide" aria-label="{{ $label }}">
       <g class="sct-0">
         <text x="43" y="48">∗</text>
         <circle class="sct-node" cx="185" cy="41" r="6"/>
+        <g class="sct-red">
+          <path class="sct-stroke" stroke-dasharray="3 4" d="M199 36C241 6 241 77 199 46"/>
+          <path class="sct-stroke" d="M219 34l14 14m0-14-14 14"/>
+          <text x="280" y="46" class="sct-cue">{{ if $zh }}无提升{{ else }}No lift{{ end }}</text>
+        </g>
         <path class="sct-stroke sct-down" d="M185 56V122"/>
         <path class="sct-stroke" d="M180 115l5 8 5-8"/>
       </g>
@@ -109,6 +46,7 @@ html[data-theme="dark"] .sct-fig {
       <g class="sct-1 sct-blue">
         <path class="sct-stroke" d="M132 41H238m-9-5 9 5-9 5"/>
         <text class="sct-it" x="185" y="28">σ</text>
+        <text x="185" y="65" class="sct-cue">{{ if $zh }}提升{{ else }}Lift{{ end }}</text>
       </g>
       <text x="43" y="144" class="sct-it">BC₂</text>
       <circle cx="185" cy="137" r="6" fill="currentColor"/>
@@ -121,49 +59,29 @@ html[data-theme="dark"] .sct-fig {
         <text class="sct-it" x="271" y="143">σ</text>
       </g>
       <g class="sct-2 sct-strong">
+        <circle class="sct-stroke" cx="117" cy="41" r="12"/>
+        <circle class="sct-stroke" cx="253" cy="41" r="12"/>
+        <text class="sct-cue" x="185" y="46">{{ if $zh }}两个离散点{{ else }}Discrete pair{{ end }}</text>
         <path class="sct-stroke" d="M199 132C268 86 268 181 199 142m11-1-11 1 5 9"/>
         <text x="271" y="143">1</text>
       </g>
     </svg>
-  {{- else }}
-    <svg class="sct-frame" viewBox="0 0 348 182" role="img" aria-label="{{ $label }}">
-      <path class="sct-1" d="M80 154H263V31Z" fill="var(--s-wash)"/>
-      <path class="sct-2" d="M80 154V31H263Z" fill="var(--s-rose)"/>
-      <text x="80" y="38" class="sct-it">A</text>
-      <text x="263" y="38">Γ.<tspan class="sct-it">D</tspan></text>
-      <text x="80" y="162" class="sct-it">M<tspan class="sct-sm" dy="5">f</tspan></text>
-      <text x="263" y="162">Γ</text>
-      <g class="sct-stroke"><path d="M101 31H232m-8-5 8 5-8 5M101 154H242m-8-5 8 5-8 5"/>
-        <path d="M80 51V134m-5-8 5 8 5-8M263 51V134m-5-8 5 8 5-8"/>
-      </g>
-      <text x="167" y="21" class="sct-it">u</text>
-      <text x="172" y="174" class="sct-it">v</text>
-      <text x="55" y="98" class="sct-it">i<tspan class="sct-sm" dy="5">f</tspan></text>
-      <text x="289" y="98" class="sct-it">π<tspan class="sct-sm" dy="5">D</tspan></text>
-      <g class="sct-0">
-        <path class="sct-stroke" stroke-dasharray="5 7" d="M101 140L241 46"/>
-        <text x="158" y="85">?</text>
-      </g>
-      <g class="sct-1 sct-strong">
-        <path class="sct-stroke" d="M101 140L241 46m-11 1 11-1-5 10"/>
-        <text x="188" y="111" class="sct-it">j</text>
-      </g>
-      <g class="sct-2 sct-red">
-        <path class="sct-stroke" d="M101 140L241 46m-11 1 11-1-5 10"/>
-        <text x="154" y="83" class="sct-it">j</text>
-      </g>
-    </svg>
-  {{- end }}
   </div>
-  <figcaption aria-live="polite" aria-atomic="true">
-  {{- if $eg }}
-    <span class="sct-0">{{ if $zh }}取二阶群 C₂ = {1, σ}。底下的 <b>σ</b> 在上面没有提升，单点内部唯一的恒等箭头只能映到 1。{{ else }}Take C₂ = {1, σ}. The loop <b>σ</b> has no lift; the only arrow upstairs is the identity, which maps to 1.{{ end }}</span>
-    <span class="sct-1">{{ if $zh }}取二阶群 C₂ = {1, σ}。从 1 出发，底下的 <b>σ</b> 提升为上面从 1 到 σ 的箭头。{{ else }}Take C₂ = {1, σ}. Starting at 1, we lift the loop <b>σ</b> to the arrow from 1 to σ.{{ end }}</span>
-    <span class="sct-2">{{ if $zh }}要求箭头映到底下的 <b>1</b>，连接两点的箭头随之消去，纤维只剩两个离散的点。{{ else }}Keep only arrows mapping to the identity <b>1</b> downstairs; the arrows between the two objects disappear, leaving two discrete points in the fibre.{{ end }}</span>
-  {{- else }}
-    <span class="sct-0">{{ if $zh }}方块交换，即 <i>π</i><sub><i>D</i></sub><i>u</i> = <i>vi</i><sub><i>f</i></sub>。要找一条从 <i>M</i><sub><i>f</i></sub> 到 Γ.<i>D</i> 的对角线 <i>j</i>。{{ else }}The square commutes, so <i>π</i><sub><i>D</i></sub><i>u</i> = <i>vi</i><sub><i>f</i></sub>. We seek a diagonal <i>j</i> from <i>M</i><sub><i>f</i></sub> to Γ.<i>D</i>.{{ end }}</span>
-    <span class="sct-1">{{ if $zh }}<b><i>π</i><sub><i>D</i></sub><i>j</i> = <i>v</i></b>。投影忘掉末尾分量，留下的就是 <i>v</i>。{{ else }}<b><i>π</i><sub><i>D</i></sub><i>j</i> = <i>v</i>.</b> Projecting away the final component leaves <i>v</i>.{{ end }}</span>
-    <span class="sct-2">{{ if $zh }}<b><i>ji</i><sub><i>f</i></sub> = <i>u</i></b>。代入自反项，<i>J</i> 的计算规则把末尾分量化简成 <i>u</i> 给定的项。{{ else }}<b><i>ji</i><sub><i>f</i></sub> = <i>u</i>.</b> At reflexivity the computation rule for <i>J</i> reduces the final component to the term given by <i>u</i>.{{ end }}</span>
-  {{- end }}
-  </figcaption>
 </figure>
+{{- else if eq $kind "lift" -}}
+<figure class="mx sct-lift" id="sct-lift" aria-label="{{ if $zh }}提升方块与两条等式{{ else }}Lifting square and its two identities{{ end }}">
+  <div class="mx-square">
+    <div class="mx-matrix">
+      <span>\(A\)</span><span>\(\xrightarrow{u}\)</span><span>\(\Gamma.D\)</span>
+      <span>\(i_f\downarrow\)</span><span class="mx-good">\(\nearrow j\)</span><span>\(\downarrow\pi_D\)</span>
+      <span>\(M_f\)</span><span>\(\xrightarrow{v}\)</span><span>\(\Gamma\)</span>
+    </div>
+    <div class="mx-identities">
+      <div>\(\pi_Dj=v\) <span>{{ if $zh }}忘掉末项，得到给定的底分量。{{ else }}Forgetting the last component recovers the given base map.{{ end }}</span></div>
+      <div>\(ji_f=u\) <span>{{ if $zh }}代入自反项，得到给定的 \(u\)。{{ else }}Substituting reflexivity recovers the original \(u\).{{ end }}</span></div>
+    </div>
+  </div>
+</figure>
+{{- else -}}
+  {{- errorf "Unknown type figure %q" $kind -}}
+{{- end -}}

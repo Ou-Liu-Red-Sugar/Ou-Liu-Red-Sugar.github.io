@@ -492,6 +492,8 @@ function openHashTarget(shouldFlash=true){
   const textDetail=target.closest('[data-text-detail]');
   if(textDetail)textVersionControllers.get(textDetail)?.(true);
   for(let ancestor=target;ancestor;ancestor=ancestor.parentElement){if(ancestor instanceof HTMLDetailsElement)ancestor.open=true;}
+  // The notes reader positions links after the surrounding maths is typeset.
+  if(target.closest('.math-reader .post-content'))return;
   const card=target.closest('.case-card');
   if(card?.hidden){const tab=qa('[data-case]',card.closest('.case-group')).find(button=>button.dataset.case===card.id);tab?.click();}
   const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;

@@ -39,13 +39,31 @@
     };
     let rootTurns=0,rootAnimation=0;
     function drawRoots(){
-      const w=figure.clientWidth;const narrow=w<470;const half=narrow?w:w/2;const height=narrow?528:274;
-      svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${w} ${height}`);svg.setAttribute('height',height);
+      const w=figure.clientWidth, half=w/2, narrow=w<470;
+      const r=Math.max(18,Math.min(76,(half-(narrow?62:86))/2));
+      const y=r+48, height=y+r+58;
+      svg.replaceChildren();svg.setAttribute('viewBox','0 0 '+w+' '+height);svg.setAttribute('height',height);
       const turns=rootTurns,theta=turns*2*Math.PI;
-      const r=Math.min(76,(half-86)/2),a={x:half/2,y:124},b={x:narrow?half/2:half*1.5,y:narrow?389:124};
+      const a={x:half/2,y}, b={x:half*1.5,y};
       [a,b].forEach(c=>{line(c.x-r-6,c.y,c.x+r+6,c.y);line(c.x,c.y-r-6,c.x,c.y+r+6);make('circle',{cx:c.x,cy:c.y,r,fill:'none',stroke:'var(--hott-line)','stroke-width':1.5});label(c.x+r+15,c.y+5,'1','math');label(c.x-r-17,c.y+5,'−1','math');label(c.x,c.y-r-11,'i','math');label(c.x,c.y+r+23,'−i','math');});
-      label(a.x,17,'平方后的点 z');label(b.x,narrow?282:17,'连续跟踪的根 w');
-      if(!narrow){const l=a.x+r+31,h=b.x-r-31;make('path',{d:`M${h} 124 H${l} M${l+6} 120 L${l} 124 L${l+6} 128`,fill:'none',stroke:'var(--hott-muted)','stroke-width':1.3});label(w/2,102,'w² = z','math');label(w/2,150,'角度 × 2','quiet');}
+      if(narrow){
+        point(w*.13-19,13,'var(--hott-ink)',4.5);
+        label(w*.13-9,17,'点 z','','start');
+        point(w*.43-39,13,'var(--hott-blue)',5);
+        label(w*.43-29,17,'跟踪的根 w','','start');
+        point(w*.82-44,13,'var(--hott-muted)',4);
+        label(w*.82-34,17,'另一个根 −w','','start');
+      }else{
+        label(a.x,17,'平方后的点 z');
+        point(b.x-84,13,'var(--hott-blue)',5);
+        label(b.x-74,17,'跟踪的根 w','','start');
+        point(b.x+14,13,'var(--hott-muted)',4);
+        label(b.x+23,17,'另一个根 −w','','start');
+        const l=a.x+r+31,h=b.x-r-31;
+        make('path',{d:'M'+h+' '+y+'H'+l+'m6 -4 -6 4 6 4',fill:'none',stroke:'var(--hott-muted)','stroke-width':1.3});
+        label(w/2,y-22,'w² = z','math');
+        label(w/2,y+26,'角度 × 2','quiet');
+      }
       const end=(c,ang)=>({x:c.x+r*Math.cos(ang),y:c.y-r*Math.sin(ang)});
       make('path',{d:circlePath(a.x,a.y,r,theta),fill:'none',stroke:'var(--hott-blue)','stroke-width':3,opacity:.4});
       make('path',{d:circlePath(b.x,b.y,r,theta/2),fill:'none',stroke:'var(--hott-blue)','stroke-width':3});
@@ -54,7 +72,7 @@
       line(root.x,root.y,other.x,other.y,{stroke:'var(--hott-line)','stroke-dasharray':'3 5'});
       line(b.x,b.y,root.x,root.y,{stroke:'var(--hott-blue)',opacity:.3});point(other.x,other.y,'var(--hott-muted)',4.5);
       make('circle',{cx:root.x,cy:root.y,r:12,fill:'var(--hott-blue)',opacity:.12});point(root.x,root.y,'var(--hott-blue)',6);
-      label(a.x,248,`z 转过 ${(turns*360).toFixed(0)}°`);label(b.x,narrow?513:248,`w 转过 ${(turns*180).toFixed(0)}°`);
+      label(a.x,height-9,`z 转过 ${(turns*360).toFixed(0)}°`);label(b.x,height-9,`w 转过 ${(turns*180).toFixed(0)}°`);
     }
     function drawPaths(){
       const w=figure.clientWidth,narrow=w<500,leftWidth=narrow?w:w*.3,height=narrow?398:263;

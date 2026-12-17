@@ -1,0 +1,65 @@
+/* The S-construction keeps the endpoints fixed during each homotopy.
+   Changing the selected example also works with JavaScript disabled. */
+.kt-fig { scroll-margin-top:140px; }
+.kt-fig .kt-switch { display:flex; flex-wrap:wrap; }
+.kt-fig .kt-switch label { display:block; margin:0; position:relative; cursor:pointer; }
+.kt-fig .kt-switch input { position:absolute; inset:0; margin:0; width:100%; height:100%; cursor:pointer; opacity:0; }
+.kt-fig .kt-switch input:focus-visible + span { outline:2px solid var(--kt-blue); outline-offset:3px; }
+.kt-fig .kt-question { display:grid; align-items:center; line-height:1.6; text-wrap:pretty; font-size:15px; color:var(--kt-ink); }
+.kt-fig .kt-question > span { grid-area:1 / 1; }
+.kt-fig:not([data-finished]) .kt-result,
+.kt-fig[data-finished] .kt-question > :not(.kt-result) { visibility:hidden; }
+@media screen { .math-reader .post-content .kt-fig[data-live] > figcaption { display:none; } }
+@media print { .math-reader .post-content .kt-fig .kt-question { display:none; } }
+.kt-fig:has(input[value="0"]:checked) :is(.kt-1,.kt-2),
+.kt-fig:has(input[value="1"]:checked) :is(.kt-0,.kt-2),
+.kt-fig:has(input[value="2"]:checked) :is(.kt-0,.kt-1) { display:none; }
+.kt-fig .kt-blue { color:var(--kt-blue); }
+.kt-fig .kt-red { color:var(--kt-red); }
+.kt-fig .kt-green { color:var(--kt-green); }
+.math-reader .post-content figure.kt-fig svg.kt-frame {
+  width:100%; max-width:490px; max-height:min(250px,39svh);
+  margin:9px auto; display:block; height:auto; fill:currentColor;
+}
+.kt-fig svg.kt-frame text { fill:currentColor; font:18px var(--serif); text-anchor:middle; }
+.kt-fig svg.kt-frame .kt-text { font:500 14px var(--sans); }
+.kt-fig svg.kt-frame .kt-small { font-size:15px; }
+.kt-fig .kt-path,.kt-fig .kt-tip {
+  fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round;
+}
+.kt-fig .kt-path.kt-faint { color:var(--kt-line); stroke-width:1; }
+.kt-fig .kt-path.kt-moving { stroke-width:3.2; color:var(--kt-green); }
+.kt-fig .kt-grip { fill:var(--kt-green); stroke:var(--paper); stroke-width:1.8; }
+.kt-fig .kt-cut { fill:var(--kt-green); fill-opacity:.10; }
+.kt-fig .kt-sweep:not([hidden]) {
+  display:grid; grid-template-columns:64px minmax(70px,1fr) 64px; align-items:center; gap:10px;
+  width:100%; max-width:450px; margin:0 auto; font:500 14px/1.4 var(--sans);
+}
+.kt-fig .kt-sweep input { width:100%; min-width:0; accent-color:var(--kt-green); height:30px; cursor:ew-resize; margin:0; }
+.kt-fig .kt-sweep>span:first-child { text-align:right; color:var(--kt-blue); }
+.kt-fig .kt-sweep>span:last-child { text-align:left; color:var(--kt-green); }
+.kt-fig.kt-sdot[data-live] .kt-frame { cursor:ns-resize; touch-action:pan-y pinch-zoom; user-select:none; }
+.kt-fig.kt-sdot :is([data-handle],[data-alpha]) { touch-action:none; }
+.kt-fig .kt-switch label>span { gap:.22em; }
+@container(max-width:460px) {
+  .math-reader .post-content .kt-fig .mn-playbar .kt-switch {
+    display:grid; grid-template-columns: .9fr 1.24fr 1fr; gap:5px;
+  }
+  .math-reader .post-content .kt-fig .mn-playbar .kt-switch label > span {
+    height:100%; width:100%; min-height:36px; font-size:13px; padding:5px 2px;
+  }
+  .kt-fig .kt-sweep { grid-template-columns:52px minmax(0,1fr) 52px; gap:8px; font-size:13px; }
+  .kt-fig .kt-question { font-size:14px; }
+}
+@media print { .kt-fig .mn-playbar,.kt-fig .kt-sweep { display:none; } }
+.post-content .kt-aside {margin:1.05em 0;min-width:0;color:var(--secondary,var(--muted));font-size:.96em}
+.post-content .kt-aside > summary {width:fit-content;max-width:100%;cursor:pointer;
+  font:500 .93em/1.55 system-ui,"Noto Sans CJK SC",sans-serif;color:inherit;text-wrap:pretty}
+.post-content .kt-aside > summary:hover,.post-content .kt-aside[open] > summary {color:var(--primary,var(--ink))}
+.post-content .kt-aside > summary:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+.post-content .kt-aside[open] {margin-bottom:1.7em}
+.post-content .kt-aside a.citation {white-space:normal}
+@media print {
+  .post-content .kt-aside::details-content {display:block;content-visibility:visible;height:auto}
+  .post-content .kt-aside {color:inherit}
+}
