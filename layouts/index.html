@@ -55,14 +55,14 @@
             <time class="hld-date" datetime="{{ .updated }}">{{ .updated }}</time>
           </div>
           <a class="hld-headline" href="/{{ $lang }}/fieldnotes/register/">
-            <span>{{ if $zh }}公司登记表 · {{ len $companies }} 家{{ else }}Company register · {{ len $companies }} companies{{ end }}</span>
+            <span>{{ if $zh }}公司登记表 · {{ len $companies }} 家{{ else }}Company register · {{ len $companies }} entries{{ end }}</span>
             <span class="home-arrow" aria-hidden="true">↗</span>
           </a>
-          {{ with site.Data.fieldnotes.roundtable.picks }}
+          {{ with site.Data.fieldnotes.selection.items }}
           <p class="hld-revisits">
-            <span>{{ if $zh }}四人同桌{{ else }}Roundtable{{ end }}</span>
+            <span>{{ if $zh }}AI 选读{{ else }}AI notes{{ end }}</span>
             {{ range . }}
-            <a href="/{{ $lang }}/fieldnotes/register/#{{ . }}">{{ . }}</a>
+            <a href="/{{ $lang }}/fieldnotes/register/#{{ .code }}">{{ if and (not $zh) (eq .code "喜诗") }}See’s{{ else }}{{ .code }}{{ end }}</a>
             {{ end }}
           </p>
           {{ end }}

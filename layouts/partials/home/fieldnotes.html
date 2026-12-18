@@ -3,8 +3,8 @@
   <header class="home-sec-head">
     <div class="home-sec-title">
       <div>
-        <h2 id="home-fieldnotes-title">{{ if $zh }}田野笔记 <small lang="en">Fieldnotes</small>{{ else }}Fieldnotes <small>In Chinese</small>{{ end }}</h2>
-        <p class="home-sec-sub">{{ if $zh }}有时从生活里找公司，有时从公司里找世界。{{ else }}Following everyday clues to companies, and companies back to daily life.{{ end }}</p>
+        <h2 id="home-fieldnotes-title">{{ if $zh }}田野笔记 <small lang="en">Fieldnotes</small>{{ else }}Fieldnotes <small>Mostly in Chinese</small>{{ end }}</h2>
+        {{ partial "fieldnotes/disclosure.html" . }}
       </div>
     </div>
     <nav class="home-sec-nav" aria-label="{{ if $zh }}田野笔记{{ else }}Fieldnotes{{ end }}">

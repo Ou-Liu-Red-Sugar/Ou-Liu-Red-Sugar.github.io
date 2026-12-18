@@ -10,7 +10,7 @@
   <header class="fn-head">
     <div>
       <h1>{{ if $zh }}公司登记表{{ else }}Company register{{ end }}</h1>
-      <p>{{ if $zh }}喜欢一家公司，就记下当时的理由。后来改了主意，也留着第一眼。{{ else }}First impressions, comparisons and follow-up notes. Entries are in Chinese.{{ end }}</p>
+      {{ partial "fieldnotes/disclosure.html" . }}
     </div>
     <label class="fn-search" data-fn-tools hidden>
       <svg aria-hidden="true"><use href="/notebook/brand/icons.svg#search"></use></svg>
@@ -36,8 +36,12 @@
     <button type="button" data-fn-clear>{{ if $zh }}清除筛选{{ else }}Clear filters{{ end }}</button>
   </div>
   <section class="fn-recent" data-fn-recent aria-labelledby="fn-round-title">
-    <h2 id="fn-round-title">{{ if $zh }}四人同桌{{ else }}Roundtable{{ end }}</h2>
-    <p>{{ if $zh }}有人想查 <a href="#NVDA">NVDA</a> 的订单，有人想看 <a href="#UI">UI</a> 的库存，另两位各选了 <a href="#CPRT">CPRT</a> 和 <a href="#NVR">NVR</a>。读完机房租约和担保条款，选 NVR 的那位又把 NVDA 排到了前面。{{ else }}One reader wanted to follow <a href="#NVDA">NVDA</a> orders, another to check <a href="#UI">UI</a> inventory. The others picked <a href="#CPRT">CPRT</a> and <a href="#NVR">NVR</a>. After reading the data center leases and guarantees, the reader who picked NVR moved NVDA to the top of the list.{{ end }}</p>
+    <h2 id="fn-round-title">{{ if $zh }}四则选读{{ else }}Four finds{{ end }}</h2>
+    <p class="fn-selection-links">
+      {{ range site.Data.fieldnotes.selection.items }}
+        <a href="#{{ .code }}">{{ if $zh }}{{ .title }}{{ else }}{{ .titleEn }}{{ end }}</a>
+      {{ end }}
+    </p>
     <a class="fn-pair" href="?q=ADP+JPM">{{ if $zh }}一份工资，两门生意{{ else }}ADP and JPM{{ end }} <span aria-hidden="true">↗</span></a>
   </section>
   <section class="fn-price-head" data-fn-price-head hidden>
@@ -68,7 +72,7 @@
     <caption class="sr-only">{{ if $zh }}公司、状态、线索与每 100 美元平均总资产的估算税后营业利润。打开公司可看完整记录。{{ else }}Company, status, clue and estimated after-tax operating profit per $100 of average total assets. Open a company for its record.{{ end }}</caption>
     <thead>
       <tr>
-        <th scope="col" data-fn-sort="code">{{ if $zh }}公司{{ else }}Ticker{{ end }}</th>
+        <th scope="col" data-fn-sort="code">{{ if $zh }}公司{{ else }}Company{{ end }}</th>
         <th scope="col">{{ if $zh }}状态{{ else }}Status{{ end }}</th>
         <th scope="col">{{ if $zh }}生意与线索{{ else }}Business and clues{{ end }}</th>
         <th scope="col" class="fn-trend">{{ if $zh }}逐年{{ else }}By year{{ end }}</th>
@@ -120,7 +124,7 @@
           <td class="fn-value" data-label="{{ if $zh }}最近{{ else }}Latest{{ end }}">{{ printf "%.1f" .latest }}<small data-month="latest">{{ substr .end 0 7 }}</small>
           {{ end }}
           {{ else }}
-          <td class="fn-separate" colspan="4">{{ if .sample }}{{ if $zh }}发薪业务另算{{ else }}Payroll figures shown separately{{ end }}{{ else }}{{ if $zh }}未纳入统一财年对照{{ else }}Outside the fiscal-year sample{{ end }}{{ end }}
+          <td class="fn-separate" colspan="4">{{ if .pick }}{{ .pick.by }} · AI{{ else if .sample }}{{ if $zh }}发薪业务另算{{ else }}Payroll figures shown separately{{ end }}{{ else }}{{ if $zh }}未纳入统一财年对照{{ else }}Outside the fiscal-year sample{{ end }}{{ end }}
           {{ end }}
             <svg class="fn-expand" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
           </td>

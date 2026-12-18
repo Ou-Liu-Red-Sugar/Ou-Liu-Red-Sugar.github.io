@@ -57,6 +57,9 @@
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-notes.js" }}"></script>
   {{ end }}
   {{ end }}
+  {{ if or .IsHome (eq .Section "fieldnotes") }}
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/fieldnotes-intro.css" }}">
+  {{ end }}
   {{ if and (eq .Section "fieldnotes") (eq .Layout "register") }}
   <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/fieldnotes.css" }}">
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/fieldnotes.js" }}"></script>

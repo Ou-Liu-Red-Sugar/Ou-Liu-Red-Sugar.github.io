@@ -1,6 +1,74 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "companies": [
+    {
+      "code": "喜诗",
+      "name": "See’s Candies（伯克希尔旗下，未单独上市）",
+      "date": "2026-12-17",
+      "trade": "情人节，Rick 给妈妈买巧克力",
+      "first": "妈妈把心形空盒还给 Rick，叫他下次挑她爱吃的几样，自己装。",
+      "question": "芝加哥卖出的一盒，兴许还是加州的老主顾。要让当地人也有第一只盒子，得等多久？",
+      "paths": [
+        {
+          "id": "sees",
+          "direction": "selected",
+          "steps": [
+            "See’s Candies"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TXN",
+      "name": "Texas Instruments 德州仪器",
+      "date": "2026-12-17",
+      "trade": "工程师选零件，工厂按批买芯片",
+      "first": "德仪接到一张两万七千片的订单。让工程师高兴的是，他们从没见过这批买主，也没替他们做过技术支持。",
+      "question": "今天 AI 也能帮两边的工程师试一块板子。第一次见不到面就下单，那些人做第二件产品还选它吗？新厂要花多少钱？",
+      "paths": [
+        {
+          "id": "txn",
+          "direction": "selected",
+          "steps": [
+            "德州仪器"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CTAS",
+      "name": "Cintas",
+      "date": "2026-12-17",
+      "trade": "同一座城，租工作服，也请人补急救柜",
+      "first": "一张付款单付工服租金，紧挨着的另一张付急救用品的钱，收款人都是 Cintas。",
+      "question": "柜子自己就能提醒人补货。有一名安全员愿意照看的工厂，碰上什么事还肯花钱请人来？",
+      "paths": [
+        {
+          "id": "ctas",
+          "direction": "selected",
+          "steps": [
+            "Cintas"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PGR",
+      "name": "Progressive",
+      "date": "2026-12-17",
+      "trade": "车主和车队付保费，买一份出险后的赔付承诺",
+      "first": "打电话问车险，接线员也肯念出别家的报价。",
+      "question": "自己买车的人少了，大车队买保险，还用得着那么多人问价吗？当年房屋险就没那么顺。",
+      "paths": [
+        {
+          "id": "pgr",
+          "direction": "selected",
+          "steps": [
+            "Progressive"
+          ]
+        }
+      ]
+    },
     {
       "code": "MTD",
       "name": "梅特勒托利多",

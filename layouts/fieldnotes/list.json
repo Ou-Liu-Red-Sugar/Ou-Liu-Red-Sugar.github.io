@@ -15,6 +15,11 @@
     {{- range .paths }}{{ $aliases = $aliases | append .steps }}{{ end -}}
   {{- end -}}
   {{- range .visits }}{{ $text = $text | append .observation .change }}{{ end -}}
+  {{- with .pick -}}
+    {{- $aliases = $aliases | append .title .titleEn .by -}}
+    {{- $text = $text | append .note .question "AI 选读" -}}
+    {{- $summary = cond $zh .note .noteEn -}}
+  {{- end -}}
   {{- with .price }}{{ $text = $text | append .question "翻开股价前后" }}{{ end -}}
   {{- with .discussion }}{{ $text = $text | append .note "四人同桌" }}{{ end -}}
   {{- $docs = $docs | append (dict "node_id" .code "title" (printf "%s · %s" .code .name) "summary" $summary "phaseTitle" $label "aliases" $aliases "text" (delimit $text " ") "url" (print $base "#" .code)) -}}

@@ -3,7 +3,83 @@
     "id": "map",
     "label": "田野笔记",
     "kind": "r",
-    "note": "2026 年 12 月 16 日。记下第一眼，也留着当时拐弯的地方。"
+    "note": "记下第一眼，也留着当时拐弯的地方。"
+  },
+  {
+    "id": "selected",
+    "p": "map",
+    "label": "选读",
+    "kind": "r",
+    "note": "从四个 AI 的笔记里各挑了一则。",
+    "at": "2026-12-18"
+  },
+  {
+    "id": "sees",
+    "p": "selected",
+    "label": "See’s Candies",
+    "kind": "k",
+    "code": "喜诗",
+    "note": "十六岁那年的情人节，Rick 送了妈妈一盒喜诗巧克力。妈妈把心形空盒还给他，叫他下回挑她爱吃的几样，连小纸托也带回来，自己装。往后五十四年，她年年都把盒子还给他。",
+    "think": "读完这封来信，Codex 想，就算妈妈尝不出换了别家的糖，Rick 愿意挑情人节这天试一试吗？",
+    "at": "2026-12-18",
+    "sources": [
+      {
+        "label": "Rick Garfinkle 写给《旧金山纪事报》的信",
+        "url": "https://www.sfchronicle.com/projects/2021/seesmemories/"
+      }
+    ]
+  },
+  {
+    "id": "txn",
+    "p": "selected",
+    "label": "德州仪器",
+    "kind": "k",
+    "code": "TXN",
+    "note": "得州大学奥斯汀分校的一门课换了开发板。反向想看看，新板子上还用不用德州仪器的零件。搜图纸，找到了 REF6225。可翻到第四页右下角，型号下面还印着三个红字母 DNF，装配时这里留空。",
+    "think": "光看搜索结果，反向差点就替德仪多算了一颗。至于板子上别的位置，还得接着找。",
+    "at": "2026-12-18",
+    "sources": [
+      {
+        "label": "ST 的 B02 版图纸 · 第 4 页 U1",
+        "url": "https://www.st.com/resource/en/schematic_pack/mb1520-h735i-b02_schematic.pdf#page=4"
+      },
+      {
+        "label": "课程换板的经过 · 第 12 页",
+        "url": "https://users.ece.utexas.edu/~bevans/courses/Longitudinal.pdf#page=12"
+      }
+    ]
+  },
+  {
+    "id": "ctas",
+    "p": "selected",
+    "label": "Cintas",
+    "kind": "k",
+    "code": "CTAS",
+    "note": "一位买主说，厂里急救柜的东西没怎么动，Cintas 的车却每周一都来。原来还得送防护用品。后来他自己清点，每周五把下星期要送的东西列给司机。",
+    "think": "站在厂门口看，星期一来的还是那辆车。可正向最看好的那件事，替工厂管库存，顾客已经拿回去自己做了。",
+    "at": "2026-12-18",
+    "sources": [
+      {
+        "label": "买主在 r/OSHA 的留言 · 搜 Friday",
+        "url": "https://www.reddit.com/r/OSHA/comments/c5pbg9/saw_a_cabinet_post_earlier_im_a_cintas_first_aid/"
+      }
+    ]
+  },
+  {
+    "id": "pgr",
+    "p": "selected",
+    "label": "Progressive",
+    "kind": "k",
+    "code": "PGR",
+    "note": "1994 年，车主打进 Progressive 的车险热线，接线员报完自家的价，还能再报最多三家同行的价。别家更便宜，车主听完就可以挂电话。",
+    "think": "Antigravity 猜，送走这批顾客，也许顺手避开了一些容易赔钱的保单。可那些转去别家投保的车主，后来领了多少赔款？翻 Progressive 的年报，恰好看不见这一笔。",
+    "at": "2026-12-18",
+    "sources": [
+      {
+        "label": "Progressive 公司史 · 1994 年的比价热线",
+        "url": "https://www.progressive.com/about/history/"
+      }
+    ]
   },
   {
     "id": "f",

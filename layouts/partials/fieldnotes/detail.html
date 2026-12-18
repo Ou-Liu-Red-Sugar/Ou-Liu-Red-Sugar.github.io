@@ -1,6 +1,20 @@
 {{ $zh := eq site.Language.Lang "zh" }}
 <div class="fn-detail">
   <h2 class="sr-only">{{ .code }} · {{ .name }}</h2>
+  {{ with .pick }}
+  <div class="fn-line fn-selection">
+    <div class="fn-side">
+      <span>{{ .by }} · AI</span>
+      {{ with site.Data.fieldnotes.selection.date }}<time datetime="{{ . }}">{{ . }}</time>{{ end }}
+    </div>
+    <div>
+      <h3>{{ if $zh }}{{ .title }}{{ else }}{{ .titleEn }}{{ end }}</h3>
+      <p class="fn-reading">{{ if $zh }}{{ .note }}{{ else }}{{ .noteEn }}{{ end }}</p>
+      <p class="fn-reading">{{ if $zh }}{{ .question }}{{ else }}{{ .questionEn }}{{ end }}</p>
+      {{ partial "fieldnotes/sources.html" .sources }}
+    </div>
+  </div>
+  {{ end }}
   {{ if .price }}<p class="fn-compact-name">{{ .name }} · {{ if .entry }}{{ if $zh }}已登记{{ else }}Registered{{ end }}{{ else }}{{ if $zh }}仅比较过{{ else }}Compared only{{ end }}{{ end }}</p>{{ end }}
   {{ with .entry }}
   <div class="fn-line">
@@ -70,7 +84,7 @@
     <div class="fn-trails">
       {{ range . }}
       <a class="fn-trail" href="/{{ site.Language.Lang }}/fieldnotes/#{{ .id }}">
-        <span>{{ if eq .direction "f" }}{{ if $zh }}从生活里找公司{{ else }}Everyday clues{{ end }}{{ else }}{{ if $zh }}从公司里找世界{{ else }}Company research{{ end }}{{ end }}</span>
+        <span>{{ if eq .direction "selected" }}{{ if $zh }}四则选读{{ else }}Four finds{{ end }}{{ else if eq .direction "f" }}{{ if $zh }}从生活里找公司{{ else }}Everyday clues{{ end }}{{ else }}{{ if $zh }}从公司里找世界{{ else }}Company research{{ end }}{{ end }}</span>
         <span lang="zh">{{ delimit .steps " · " }}</span>
         <svg aria-hidden="true"><use href="/notebook/brand/icons.svg#arrow-up-right"></use></svg>
       </a>

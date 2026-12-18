@@ -6,16 +6,21 @@
 {{ range $rows }}
   {{ $item := dict "code" .code "name" .name "status" .status "clue" .clue "entry" .entry "visits" .visits "topic" .topic.id "reading" .reading "aliases" .aliases }}
   {{ with .discussion }}{{ $item = merge $item (dict "discussion" .) }}{{ end }}
+  {{ with .pick }}
+    {{ $pick := dict "title" .title "en" .titleEn "by" .by }}
+    {{ if not $zh }}{{ $pick = merge $pick (dict "note" .noteEn "question" .questionEn "sources" .sources) }}{{ end }}
+    {{ $item = merge $item (dict "pick" $pick) }}
+  {{ end }}
   {{ with .price }}{{ $item = merge $item (dict "priceQuestion" .question) }}{{ end }}
   {{ with .sample }}{{ $item = merge $item (dict "alias" .name "period" .years "total" .total "end" .end "method" .method) }}{{ end }}
   {{ $index = merge $index (dict .code $item) }}
 {{ end }}
-<div class="ft{{ if $home }} ft-home{{ end }}" data-tree data-base="{{ $base }}"{{ if $home }} data-preview{{ end }}>
+<div class="ft{{ if $home }} ft-home{{ end }}" data-tree data-base="{{ $base }}" data-initial="{{ (index site.Data.fieldnotes.selection.items 0).route }}"{{ if $home }} data-preview{{ end }}>
   {{ if not $home }}
   <header class="ft-intro">
     <div class="ft-heading">
       <h1>{{ if $zh }}探索树{{ else }}Exploration tree{{ end }}</h1>
-      <p>{{ if $zh }}顺着线索往下找。点「+」展开分枝，点「×」看当时为什么停下来。{{ else }}Follow a clue or open a branch. Notes are in Chinese.{{ end }}</p>
+      {{ partial "fieldnotes/disclosure.html" . }}
     </div>
     <div class="ft-links">
       <button type="button" data-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h2"/></svg>{{ if $zh }}打印当前树{{ else }}Print tree{{ end }}</button>
@@ -28,8 +33,9 @@
     {{ if not $home }}
     <div class="ft-picker" role="group" aria-label="{{ if $zh }}探索路线{{ else }}Paths{{ end }}">
       <button type="button" data-mode="all" aria-pressed="true">{{ if $zh }}总览{{ else }}Overview{{ end }}</button>
-      <button type="button" data-mode="f" aria-pressed="false">{{ if $zh }}从生活里找公司{{ else }}From daily life{{ end }}</button>
-      <button type="button" data-mode="r" aria-pressed="false">{{ if $zh }}从公司里找世界{{ else }}From a company{{ end }}</button>
+      <button type="button" data-mode="selected" aria-pressed="false">{{ if $zh }}选读{{ else }}Picks{{ end }}</button>
+      <button type="button" data-mode="f" aria-pressed="false">{{ if $zh }}从生活里找公司{{ else }}Daily life{{ end }}</button>
+      <button type="button" data-mode="r" aria-pressed="false">{{ if $zh }}从公司里找世界{{ else }}Companies{{ end }}</button>
     </div>
     {{ end }}
     <div class="ft-legend" role="group" aria-label="{{ if $zh }}筛选树上的标记{{ else }}Filter by marker{{ end }}">
@@ -68,20 +74,38 @@
   </dialog>
   {{ if not $home }}
   <div class="ft-footer">
-    <span>{{ if $zh }}同一家公司可以从几条路碰见。登记表里，每家公司只记一行。{{ else }}Several paths can lead to one company. Each company has one record in the register.{{ end }}</span>
+    <span>{{ if $zh }}点「+」展开分枝，点「×」看当时为什么停下来。同一家公司在登记表里只记一行。{{ else }}Open a branch with + or select × to see why the trail ended. Entries are in Chinese. Each company has one row in the register.{{ end }}</span>
     <time datetime="{{ site.Data.fieldnotes.register.updated }}">{{ site.Data.fieldnotes.register.updated }}</time>
   </div>
   {{ end }}
   {{ if not $home }}
   {{/* Preserve the reference from each company to each of its discovery
        paths when scripting is unavailable or the tree fails to initialise. */}}
+  <ol class="ft-paths" aria-label="{{ if $zh }}研究方法里的两条线索{{ else }}Clues from the methods note{{ end }}">
+    {{ range where site.Data.fieldnotes.routes "id" "in" (slice "glue" "paint") }}
+      <li id="{{ .id }}">
+        <a href="{{ $base }}register/#GGG"><b>GGG</b> <span lang="zh">{{ .label }}</span></a>
+        <p lang="zh">{{ .note }}</p>
+        {{ partial "fieldnotes/sources.html" .sources }}
+      </li>
+    {{ end }}
+  </ol>
   <ol class="ft-paths" aria-label="{{ if $zh }}已登记公司的来路{{ else }}Paths to registered companies{{ end }}">
     {{ range site.Data.fieldnotes.register.companies }}
       {{ $company := . }}
       {{ range .paths }}
         <li id="{{ .id }}">
           <a href="{{ $base }}register/#{{ $company.code }}"><b>{{ $company.code }}</b> <span lang="zh">{{ delimit .steps " › " }}</span></a>
-          {{ with index (where site.Data.fieldnotes.routes "id" .id) 0 }}<p lang="zh">{{ .note }}</p>{{ end }}
+          {{ with (index $index $company.code).pick }}<span>{{ .by }} · AI</span>{{ end }}
+          {{ $route := index (where site.Data.fieldnotes.routes "id" .id) 0 }}
+          {{ $pick := (index $index $company.code).pick }}
+          {{ if and $pick (not $zh) }}
+            <p lang="en">{{ $pick.note }} {{ $pick.question }}</p>
+            {{ partial "fieldnotes/sources.html" $pick.sources }}
+          {{ else }}
+            <p lang="zh">{{ $route.note }}{{ with $route.think }} {{ . }}{{ end }}</p>
+            {{ partial "fieldnotes/sources.html" $route.sources }}
+          {{ end }}
         </li>
       {{ end }}
     {{ end }}

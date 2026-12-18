@@ -1,7 +1,8 @@
 {{- with . -}}
 <ul class="fn-sources">
   {{ range . }}
-  <li><a href="{{ .url }}" rel="noreferrer" lang="zh">{{ .label }}<svg aria-hidden="true"><use href="/notebook/brand/icons.svg#arrow-up-right"></use></svg></a></li>
+  {{ $en := and (eq site.Language.Lang "en") .en }}
+  <li><a href="{{ .url }}" rel="noreferrer" lang="{{ if $en }}en{{ else }}zh{{ end }}">{{ if $en }}{{ .en }}{{ else }}{{ .label }}{{ end }}<svg aria-hidden="true"><use href="/notebook/brand/icons.svg#arrow-up-right"></use></svg></a></li>
   {{ end }}
 </ul>
 {{- end -}}

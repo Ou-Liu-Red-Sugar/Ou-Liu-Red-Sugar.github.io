@@ -16,6 +16,8 @@
 {{- end -}}
 {{- $desks := $book.desks -}}
 {{- $recent := $data.roundtable -}}
+{{- $picks := dict -}}
+{{- range $data.selection.items }}{{ $picks = merge $picks (dict .code .) }}{{ end -}}
 {{- $prices := dict -}}
 {{- range $book.prices.companies }}{{ $prices = merge $prices (dict .code .) }}{{ end -}}
 {{- range $recent.picks -}}
@@ -46,7 +48,7 @@
   {{- $reading := or (index $desks.first $code) (index $desks.second $code) (index $desks.benchmarks $code) "" -}}
   {{- $rows = $rows | append (dict
     "code" $code "name" $name "clue" $clue "entry" $entry "sample" $series
-    "discussion" $discussion "price" (index $prices $code)
+    "discussion" $discussion "price" (index $prices $code) "pick" (index $picks $code)
     "aliases" (or (index $data.aliases $code) "")
     "status" (cond (isset $entries $code) "registered" "compared")
     "visits" $visits "revisited" (gt (len $visits) 0)

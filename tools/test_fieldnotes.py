@@ -2,6 +2,7 @@
 import json
 import re
 import unittest
+from tempfile import TemporaryDirectory
 from collections import Counter, defaultdict
 from datetime import date
 from decimal import Decimal
@@ -9,9 +10,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 try:
-    from .export_fieldnotes import annual, sample, visit_text, source, checked_shortlist
+    from .export_fieldnotes import annual, sample, visit_text, source, checked_shortlist, selected_routes
 except ImportError:  # python tools/test_fieldnotes.py
-    from export_fieldnotes import annual, sample, visit_text, source, checked_shortlist
+    from export_fieldnotes import annual, sample, visit_text, source, checked_shortlist, selected_routes
 
 
 def snapshot(name):
@@ -70,7 +71,8 @@ class FieldnotesTests(unittest.TestCase):
         for code in codes - registered:
             self.assertTrue(clues.get(code, "").strip(), code)
         self.assertEqual(len(codes - registered), 54)
-        self.assertEqual(len(registered), 7)
+        self.assertEqual(registered - codes, {"喜诗", "TXN", "CTAS", "PGR"})
+        self.assertEqual(len(registered | codes), 65)
         self.assertTrue(set(snapshot("aliases")) <= codes | registered)
         topics = snapshot("topics")
         self.assertEqual(len({t["id"] for t in topics}), len(topics))
@@ -82,7 +84,7 @@ class FieldnotesTests(unittest.TestCase):
     def test_roundtable_preserves_the_original_fiscal_sample(self):
         recent = snapshot("roundtable")
         ledger = snapshot("register")
-        self.assertEqual(ledger["updated"], recent["date"])
+        self.assertEqual(ledger["updated"], snapshot("selection")["date"])
         self.assertEqual(recent["date"], "2026-12-17")
         self.assertEqual(recent["picks"], ["NVDA", "NVR", "UI", "CPRT"])
         series = {c["code"] for c in snapshot("comparison")["companies"]}
@@ -192,8 +194,45 @@ class FieldnotesTests(unittest.TestCase):
             with self.subTest(change=changed), self.assertRaises(ValueError):
                 checked_shortlist(table.replace(original, changed), data)
 
+    def test_signed_selections_match_public_routes_and_records(self):
+        edition = snapshot("selection")
+        profiles = {c["code"]: c for c in snapshot("register")["companies"]}
+        nodes = {n["id"]: n for n in snapshot("routes")}
+        self.assertEqual({i["code"]: i["by"] for i in edition["items"]},
+                         {"喜诗": "Codex", "TXN": "反向", "CTAS": "正向", "PGR": "Antigravity"})
+        self.assertEqual([n["id"] for n in nodes.values() if n.get("p") == "selected"],
+                         [i["route"] for i in edition["items"]])
+        for item in edition["items"]:
+            node = nodes[item["route"]]
+            self.assertEqual(node["at"], edition["date"])
+            self.assertEqual(node["code"], item["code"])
+            self.assertEqual((node["note"], node["think"]), (item["note"], item["question"]))
+            self.assertLessEqual(profiles[item["code"]]["date"], edition["date"])
+            self.assertTrue(item["titleEn"] and item["noteEn"] and item["questionEn"])
+            self.assertTrue(item["sources"] and all(s["en"] for s in item["sources"]))
+            self.assertEqual(node["sources"], [source(s["label"], s["url"]) for s in item["sources"]])
+        self.assertIn("未单独上市", profiles["喜诗"]["name"])
+
+    def test_unselected_children_and_working_text_stay_offline(self):
+        edition = snapshot("selection")
+        nodes = {n["id"]: n for n in snapshot("routes")}
+        nodes["unpublished"] = dict(id="unpublished", p="txn", kind="v", note="private draft")
+        nodes["sees"]["note"] = "unpublished working text"
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for item in edition["items"]:
+                path = root / "企业印象档案" / item["code"] / f"{edition['date']}-{item['by']}.md"
+                path.parent.mkdir(parents=True)
+                path.write_text(f"{item['by']} · 2026 年 12 月 18 日\nprivate text", encoding="utf-8")
+            published = selected_routes(root, nodes, edition)
+            self.assertNotIn("unpublished", published)
+            self.assertNotRegex(json.dumps(published), "private|unpublished")
+            path.write_text("No author", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "signature"):
+                selected_routes(root, nodes, edition)
+
     def test_working_links_cannot_silently_leak(self):
-        for name in ("register", "routes", "comparison", "topics", "clues", "aliases", "roundtable"):
+        for name in ("register", "routes", "comparison", "topics", "clues", "aliases", "roundtable", "selection"):
             text = json.dumps(snapshot(name), ensure_ascii=False)
             self.assertNotRegex(text, re.compile(r"工作稿|[a-z]:[\\/](?!/)|file:|localhost|127\.0\.0\.1|\]\(|\.\./|<script", re.I))
         for bad in ["../工作稿.md", "file:///F:/notes", "http://localhost/", "javascript:example",

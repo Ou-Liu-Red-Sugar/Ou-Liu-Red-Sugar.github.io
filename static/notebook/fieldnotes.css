@@ -155,6 +155,10 @@
 }
 .fn-recent a:hover, .fn-price-head summary:hover { text-decoration-color: currentColor; }
 .fn-pair { flex: none; margin-left: auto; font-size: 0.85rem; }
+.fn-selection-links { display: flex; flex-wrap: wrap; gap: 0.24rem 1.4rem; }
+.fn-selection-links a { display: inline-block; }
+.fn-selection .fn-reading { max-width: 45rem; margin-top: 0.4rem; }
+.fn-selection h3 { font: 650 1.1rem/1.5 var(--serif); }
 .fn-price-head { position: relative; }
 .fn-price-head p { margin-top: 0.35rem; }
 .fn-price-head summary { position: absolute; top: 0.85rem; right: 0.4rem; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.84rem; padding-block: 0.35rem; }
@@ -460,6 +464,7 @@
   .fn-table thead th:last-child { width: 14%; }
 }
 @media (max-width: 940px) {
+  .fn-selection-links { gap: 0.36rem 1.25rem; }
   .fn-recent { display: grid; grid-template-columns: 1fr auto; }
   .fn-recent p { grid-area: 2 / 1 / 3 / -1; }
   .fn-overview { grid-template-columns: minmax(0,1fr); }
@@ -540,6 +545,8 @@
   .fn[data-pricing] .fn-value small { font-size: 0.67rem; margin-left: 0.35rem; }
   .fn[data-pricing] .fn-main .fn-meter { margin-top: 0.12rem; height: 0.44rem; }
   .fn-recent, .fn-price-head { padding: 0.7rem 0; }
+  .fn-selection-links { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0.35rem 0.7rem; }
+  .fn-selection-links a { text-wrap: balance; }
   .fn-recent p, .fn-price-head p { font-size: 0.86rem; }
   .fn-pair { white-space: normal; text-align: right; max-width: 11rem; }
   .fn-table .fn-main :is(th, td):nth-child(n) { padding: 0; width: auto; }

@@ -22,12 +22,16 @@ const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[\s.·
 const searchText = new Map(rows.map(row => [row, normalize([
   row.dataset.keywords, row.dataset.alias, row.querySelector('.fn-id').textContent,
   row.querySelector('.fn-clue').textContent,
-  ...[...row.querySelectorAll('.fn-detail p, .fn-trail, .fn-sources')].map(el => el.textContent)
+  ...[...row.querySelectorAll('.fn-detail p, .fn-selection h3, .fn-selection .fn-side, .fn-trail, .fn-sources')].map(el => el.textContent)
 ].join(' '))]));
 const tickers = new Set(rows.map(row => normalize(row.id)));
 const byCode = new Map(rows.map(row => [row.id, row]));
 let active = 'all', order = '';
-const isTarget = row => row.id === location.hash.slice(1).toUpperCase();
+const companyKey = hash => {
+  try { return decodeURIComponent(hash.slice(1)).toUpperCase(); }
+  catch { return ''; }
+};
+const isTarget = row => row.id === companyKey(location.hash);
 
 function lookup() {
   const terms = query.value.trim().split(/[\s,，、/]+/).map(normalize).filter(Boolean);
@@ -135,7 +139,7 @@ for (const button of all('[data-rank]')) button.addEventListener('click', () => 
 function syncAddress(hash, push = false) {
   const url = new URL(location.href);
   if (hash !== undefined) url.hash = hash;
-  const target = byCode.get(url.hash.slice(1).toUpperCase());
+  const target = byCode.get(companyKey(url.hash));
   const fy = target?.querySelector('.fn-calc:not([hidden])')?.dataset.fy;
   const params = {status: active === 'all' ? '' : active, topic: topics.value, q: query.value.trim(),
     sort: order, rank: !ranges.hidden && rank === 'latest' ? rank : '', fy};

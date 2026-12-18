@@ -14,6 +14,17 @@ DEST = Path(__file__).resolve().parents[1] / "data" / "fieldnotes"
 SNAPSHOT = "2026-12-16"
 PRICE_DATE = "2026-12-15"
 CODE = r"[A-Z][A-Z0-9.-]{0,14}"
+# The working notebook is much larger than the public edition. Opt in to
+# individual paths, never a subtree: a new child could be an unpublished draft.
+ORIGINAL_PATHS = """
+map f cards points checkout tax soap price glue graco free valco checkglue
+pay bill truck sna ledger fuel salary adp onboard priceTags shelf vusion
+fruit scales mtd pipette transcat extras music bag violin calendar cusip
+sports boa perfume soda dolby coupons oil r fast gloves shop cohort austin
+gww monotaro stock gggback paint beer pot itw kitchen repair airport rol
+route idxx commit roper tuition
+""".split()
+ORIGINAL_VISITS = {"FAST", "MTD", "SNA", "ADP", "FICO"}
 # Only these reviewed internal references may leave the notebook, as a
 # public citation or a self-contained excerpt. Never copy a local URL.
 REFERENCES = {
@@ -101,6 +112,47 @@ def read_routes(path):
     return nodes
 
 
+def selected_routes(root, nodes, selection):
+    """Keep the previous public tree and only the individually edited selections."""
+    result = {"map": dict(id="map", label="田野笔记", kind="r",
+                          note="记下第一眼，也留着当时拐弯的地方。")}
+    day = date.fromisoformat(selection["date"])
+    picks = selection["items"]
+    if len(picks) != 4 or len({p["code"] for p in picks}) != len(picks):
+        raise ValueError("Expected four distinct selections")
+    result["selected"] = dict(id="selected", p="map", kind="r", label="选读",
+                              note="从四个 AI 的笔记里各挑了一则。", at=day.isoformat())
+    for item in picks:
+        key, code, by = item["route"], item["code"], item["by"]
+        node = nodes[key]
+        if (node["kind"] != "k" or key in result or key in ORIGINAL_PATHS or node["code"] != code
+                or not re.fullmatch(rf"{CODE}|喜诗", code)
+                or by not in {"Codex", "正向", "反向", "Antigravity"}):
+            raise ValueError(f"Review selection {key}")
+        # A byline and a branch describe different things. Check the byline
+        # against the signed page, but never copy the page or its local links.
+        path = root / "企业印象档案" / code / f"{day}-{by}.md"
+        header = path.read_text(encoding="utf-8-sig").splitlines()[:5]
+        if not any(by in line and f"{day.year} 年 {day.month} 月 {day.day} 日" in line for line in header):
+            raise ValueError(f"Review signature for {code}")
+        for field in ("title", "titleEn", "note", "noteEn", "question", "questionEn"):
+            if not plain(item[field]).strip():
+                raise ValueError(f"Empty selection text for {code}")
+        if not item["sources"]:
+            raise ValueError(f"Missing source for {code}")
+        for ref in item["sources"]:
+            source(ref["label"], ref["url"])
+            plain(ref["en"])
+        # The selection is editorial. Don't assign all four writers to one
+        # search direction just because they shared a dated folder.
+        result[key] = dict(id=key, p="selected", kind="k", code=code,
+                           label=node["label"].split("（")[0], note=item["note"],
+                           think=item["question"], at=day.isoformat(),
+                           links=[(ref["label"], ref["url"]) for ref in item["sources"]])
+    result.update((key, nodes[key]) for key in ORIGINAL_PATHS if key != "map")
+    return result
+
+
 def tree_snapshot(nodes):
     """Read just the diagram, never the local editor, private links or embedded JS."""
     result = []
@@ -124,7 +176,7 @@ def make_route(node, nodes):
             raise ValueError(f"Cycle at {parent['id']}")
         chain.insert(0, parent)
     direction = chain.pop(0)["id"]
-    if direction not in ("f", "r"):
+    if direction not in ("f", "r", "selected"):
         raise ValueError(f"Unexpected direction {direction}")
     stops = chain + [nodes[key] for key in STOPS.get(node["id"], [])]
     return {"id": node["id"], "direction": direction, "steps": [plain(s["label"]) for s in stops]}
@@ -170,48 +222,72 @@ def visit_text(text):
     return observation, sources
 
 
-def read_register(folder, nodes, comparison):
+def read_register(folder, nodes, comparison, selection):
     text = (folder / "公司登记表.md").read_text(encoding="utf-8-sig")
     companies = {}
     headings = ["公司", "初记与出处", "谁花钱买什么", "当时喜欢哪一点", "下回还想问"]
+    approved = {n["code"] for n in nodes.values() if n["kind"] == "k"}
+    picks = {p["code"]: p for p in selection["items"]}
     for identity, origin, trade, first, question in table_rows(text, "第一眼", headings):
-        match = re.fullmatch(rf"\[\*\*({CODE})\*\*\]\(\./探索树\.html#([\w-]+)\)\s+(.+)", identity)
+        match = re.fullmatch(r"\[\*\*([^*]+)\*\*\]\(\./探索树\.html#([\w-]+)\)\s+(.+)", identity)
         if not match:
             raise ValueError(f"Unrecognized company: {identity}")
         code, anchor, name = match.groups()
+        if code not in approved:
+            continue
         if code in companies:
             raise ValueError(f"Duplicate first impression for {code}")
         visits = [n for n in nodes.values() if n["kind"] == "k" and n.get("code") == code]
         if anchor not in {n["id"] for n in visits}:
             raise ValueError(f"Unmatched company link for {code}")
         paths = [make_route(node, nodes) for node in visits]
-        directions = {"f" if label == "正向" else "r" for label in re.findall(r"\[(正向|反向)\]", origin)}
-        if directions != {p["direction"] for p in paths}:
-            raise ValueError(f"Check the discovery paths for {code}")
+        if code in picks:
+            if anchor != picks[code]["route"] or f"[{picks[code]['by']}]" not in origin:
+                raise ValueError(f"Review original entry for {code}")
+            # Keep just the opening observation, alongside the later signed note.
+            if code in {"PGR", "CTAS"}:
+                first = first.partition("。")[0] + "。"
+            if code == "喜诗":
+                trade = "情人节，Rick 给妈妈买巧克力"
+                first = "妈妈把心形空盒还给 Rick，叫他下次挑她爱吃的几样，自己装。"
+            if code == "TXN":
+                name = "Texas Instruments 德州仪器"
+                first = "德仪接到一张两万七千片的订单。让工程师高兴的是，他们从没见过这批买主，也没替他们做过技术支持。"
+            if code == "CTAS":
+                trade = "同一座城，租工作服，也请人补急救柜"
+                first = "一张付款单付工服租金，紧挨着的另一张付急救用品的钱，收款人都是 Cintas。"
+        else:
+            directions = {"f" if label == "正向" else "r" for label in re.findall(r"\[(正向|反向)\]", origin)}
+            if directions != {p["direction"] for p in paths}:
+                raise ValueError(f"Check the discovery paths for {code}")
         companies[code] = dict(code=code, name=plain(name), date=date.fromisoformat(origin.split()[0]).isoformat(),
                                trade=plain(trade), first=plain(first), question=plain(question), paths=paths)
     if not companies:
         raise ValueError("Empty register")
-    if {n["code"] for n in nodes.values() if n["kind"] == "k"} != set(companies):
+    if approved != set(companies):
         raise ValueError("Registered companies disagree between the diagram and the register")
 
     revisits = []
     for day, identity, observation, change in table_rows(text, "回头看", ["日期", "公司", "后来看到什么", "看法有什么变化"]):
         code = identity.strip("*")
+        if day != SNAPSHOT or code not in ORIGINAL_VISITS:
+            continue
         day = date.fromisoformat(day).isoformat()
         if not re.fullmatch(CODE, code) or (code in companies and day < companies[code]["date"]):
             raise ValueError(f"Unmatched revisit: {day} {code}")
         observation, sources = visit_text(observation)
         revisits.append(dict(date=day, code=code, observation=observation,
                              change=plain(change), sources=sources))
+    if sorted(v["code"] for v in revisits) != sorted(ORIGINAL_VISITS):
+        raise ValueError("Review the published follow-ups")
     # New entries are appended to the Markdown tables. When dates tie, the
     # revisit farther down the table is more recent. Keep the original register order.
     revisits.reverse()
     revisits.sort(key=lambda item: item["date"], reverse=True)
-    entries = sorted(companies.values(), key=lambda item: item["date"], reverse=True)
+    entries = [companies[code] for code in picks] + [c for k, c in companies.items() if k not in picks]
     roundtable = checked_roundtable(folder.parent, comparison)
     prices = read_prices(folder, text, comparison)
-    return dict(updated=max([roundtable["date"], *[item["date"] for item in entries + revisits]]),
+    return dict(updated=max([selection["date"], roundtable["date"], *[item["date"] for item in entries + revisits]]),
                 companies=entries, revisits=revisits, desks=read_desks(text, comparison), prices=prices)
 
 
@@ -445,10 +521,11 @@ def main():
     parser.add_argument("--check", action="store_true", help="Check for changes without writing")
     args = parser.parse_args()
     folder = args.root / "工作稿"
-    nodes = read_routes(folder / "探索树.html")
+    selection = json.loads((DEST / "selection.json").read_text(encoding="utf-8"))
+    nodes = selected_routes(args.root, read_routes(folder / "探索树.html"), selection)
     comparison = (read_comparison(folder) if args.comparison else
                   json.loads((DEST / "comparison.json").read_text(encoding="utf-8")))
-    snapshots = {"register": read_register(folder, nodes, comparison), "routes": tree_snapshot(nodes)}
+    snapshots = {"register": read_register(folder, nodes, comparison, selection), "routes": tree_snapshot(nodes)}
     if args.comparison:
         snapshots["comparison"] = comparison
     known = {c["code"] for book in (snapshots["register"], comparison) for c in book["companies"]}

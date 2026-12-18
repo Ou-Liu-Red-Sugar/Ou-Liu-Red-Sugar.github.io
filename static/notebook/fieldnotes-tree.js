@@ -7,6 +7,7 @@ const zh = document.documentElement.lang.startsWith('zh');
 const tr = (cn, en) => zh ? cn : en;
 const { routes, companies, topics, roundDate } = JSON.parse(get('[data-tree-source]').textContent);
 const base = root.dataset.base;
+const initial = root.dataset.initial;
 const chart = get('.ft-chart'), scroll = get('.ft-scroll');
 const panel = get('.ft-side'), sheet = get('.ft-sheet'), note = get('.ft-note');
 const input = get('[data-lookup]'), hint = get('.ft-tip');
@@ -56,6 +57,11 @@ if (compared.length) {
 }
 const hierarchy = d3.stratify().id(d => d.id).parentId(d => d.p)(routes);
 const byId = new Map(hierarchy.descendants().map(n => [n.id, n]));
+if (!zh) {
+  Object.assign(byId.get('selected').data, {
+    label: 'Picks', note: 'One find from each of the four AI bylines.'
+  });
+}
 const nodes = hierarchy.descendants().slice(1);
 const byCode = code => routes.find(d => d.code === code)?.id;
 const scopeOf = n => n.ancestors().find(parent => parent.depth === 1)?.id;
@@ -65,13 +71,13 @@ const searchText = new Map(routes.map(d => {
   const topic = topicOf.get(company?.topic);
   return [d.id, normal([d.label, d.code, d.note, d.think, aliases[d.id], company?.name, company?.alias,
     company?.clue, company?.reading, company?.entry?.first, company?.entry?.question, company?.aliases, topic?.zh, topic?.en,
+    company?.pick?.by, company?.pick?.title, company?.pick?.en, company?.pick?.note, company?.pick?.question,
     company?.discussion?.note, company?.priceQuestion, company?.discussion ? '四人同桌 Roundtable' : '',
     ...(company?.visits || []).flatMap(v => [v.change, v.observation, ...v.sources.map(s => s.label)])].join(' '))];
 }));
 function defaults() {
   const folded = new Set(routes.filter(d => d.fold).map(d => d.id));
-  // Keep both directions, all registered companies and the comparison branch
-  // visible together on a laptop. The original branches remain expandable.
+  // Fold secondary branches on short screens.
   if (!mobile.matches && !preview) {
     const available = parseFloat(getComputedStyle(scroll).maxHeight);
     if (available < 715) folded.add('cards');
@@ -83,17 +89,18 @@ function defaults() {
   return folded;
 }
 const state = {
-  mode: 'all', kind: preview ? 'k' : '', selected: 'graco', term: '',
+  mode: 'all', kind: preview ? 'k' : '', selected: initial, term: '',
   folded: preview ? new Set() : defaults(), expanded: false
 };
-// On a phone, show the eight ways we came across the seven registered
-// companies together. The note, breadcrumbs and directional views still
+// On a phone, bring the registered companies together. The directional views
 // use the full hierarchy, including paths that lead to no company.
 function overview() {
   return narrow.matches && state.mode === 'all' && !state.term && !state.expanded &&
     (!state.kind || state.kind === 'k');
 }
 function briefClue(d) {
+  const pick = companies[d.code].pick;
+  if (pick) return tr(pick.title, pick.en);
   const path = companies[d.code].entry.paths.find(p => p.id === d.id);
   const i = path.steps.indexOf(d.label);
   return path.steps[i + (path.direction === 'f' ? -1 : 1)] || path.steps[0];
@@ -127,10 +134,10 @@ function addSources(parent, sources) {
   if (!sources?.length) return;
   const links = element('div', 'ft-sources');
   for (const source of sources) {
-    const a = link('', source.label, source.url);
+    const a = link('', (!zh && source.en) || source.label, source.url);
     a.rel = 'noreferrer noopener';
     a.target = '_blank';
-    a.lang = 'zh';
+    a.lang = !zh && source.en ? 'en' : 'zh';
     links.append(a);
   }
   parent.append(links);
@@ -158,17 +165,19 @@ function showRecord(node) {
   if (!node) return;
   const d = node.data;
   const company = companies[d.code];
+  const pick = company?.pick;
   const path = node.ancestors().reverse().slice(1, -1);
   const head = element('div', 'ft-meta');
   const key = element('span');
-  key.append(mark(d.kind), d.topic ? tr('同一门生意', 'Business group') : kinds[d.kind]);
+  key.append(mark(d.kind), pick ? pick.by + ' · AI' : d.topic ? tr('同一门生意', 'Business group') : kinds[d.kind]);
   head.append(key);
   if (d.code) head.append(element('strong', 'ft-ticker', d.code));
-  const title = element(preview ? 'h3' : 'h2', 'ft-title', d.label);
-  if (d.code && !/[\u4e00-\u9fff]/.test(d.label)) title.lang = 'en';
-  else if (!d.topic && d.id !== 'compared') title.lang = 'zh';
+  const title = element(preview ? 'h3' : 'h2', 'ft-title', pick ? tr(pick.title, pick.en) : d.label);
+  if (pick) title.lang = tr('zh', 'en');
+  else if (d.code && !/[\u4e00-\u9fff]/.test(d.label)) title.lang = 'en';
+  else if (!d.topic && d.id !== 'compared' && d.id !== 'selected') title.lang = 'zh';
   note.append(head, title);
-  if (path.length) {
+  if (path.length && !pick) {
     const crumbs = element('div', 'ft-crumbs');
     for (const p of path) {
       if (crumbs.childNodes.length) crumbs.append('›');
@@ -178,12 +187,15 @@ function showRecord(node) {
     note.append(crumbs);
   }
   const copy = element('div', 'ft-copy');
-  copy.lang = 'zh';
-  if (d.at) copy.append(element('time', '', d.at));
+  copy.lang = (pick || d.id === 'selected') && !zh ? 'en' : 'zh';
+  if (d.at && !preview) copy.append(element('time', '', d.at));
   const visits = company?.visits || [];
   const followUp = state.kind === 'revisited' && visits.length;
-  if (d.note && !followUp) copy.append(element('p', '', d.note));
-  if (d.think && !followUp && !preview) {
+  if (d.note && !followUp) copy.append(element('p', '', pick?.note || d.note));
+  if (pick && !followUp && !preview) {
+    copy.append(element('p', 'ft-thought', pick.question || d.think));
+    addSources(copy, pick.sources || d.sources);
+  } else if (d.think && !followUp && !preview) {
     const follow = element('div', 'ft-follow');
     follow.append(element('strong', '', ({ x: '为什么停在这儿', q: '还缺什么', k: '当时想到的' })[d.kind] || '顺着往下想'),
       element('p', '', d.think));
@@ -243,7 +255,7 @@ function showRecord(node) {
   if (d.id === 'compared') go.append(link('', tr('两桌的选择与七年对照', 'Picks and seven-year figures'), base + 'register/?status=shortlist'),
     link('', tr('翻开股价前后', 'Price comparison'), base + 'register/?status=price'));
   if (company) {
-    const label = tr('查看 ' + d.code + ' 的记录', 'View ' + d.code) +
+    const label = tr('查看' + (d.code === '喜诗' ? '喜诗' : ' ' + d.code + ' ') + '的记录', 'View ' + (d.code === '喜诗' ? 'See’s' : d.code)) +
       (visits.length && !followUp ? tr(' · ' + visits.length + ' 次回访', ' · Revisited') : '');
     const recordLabel = followUp ? tr('看法变化', 'Changes') : tr('查看记录', 'Record');
     const record = link('ft-record', preview ? recordLabel : label, base + 'register/#' + d.code);
@@ -278,7 +290,7 @@ function showRecord(node) {
     extra.append(element('summary', '', tr('接着查什么', 'What to check next')), element('p', '', company.reading));
     note.append(extra);
   }
-  if (!preview) addSources(note, d.sources);
+  if (!preview && !pick) addSources(note, d.sources);
   panel.dataset.kind = sheet.dataset.kind = d.kind;
   panel.scrollTop = sheet.scrollTop = 0;
 }
@@ -365,7 +377,7 @@ function draw() {
       } else select(d.id, event.detail === 0);
     });
     node.dataset.go = d.id;
-    node.setAttribute('aria-description', [kinds[d.kind], ...n.data.ancestors().reverse().slice(1,-1).map(p => p.data.label)].join('，'));
+    node.setAttribute('aria-description', [kinds[d.kind], ...n.data.ancestors().reverse().slice(1,-1).map(p => p.data.label)].join(tr('，', ', ')));
     node.setAttribute('aria-current', String(active));
     if (d.kind !== 'r') node.append(mark(d.kind));
     const label = element('span', 'ft-label', d.label);
@@ -381,6 +393,11 @@ function draw() {
       node.setAttribute('aria-description', node.getAttribute('aria-description') + ' · ' + revisit.title);
     }
     if (brief && d.code) node.append(element('small', 'ft-brief-clue', briefClue(d)));
+    else if (companies[d.code]?.pick && !preview && !mobile.matches) {
+      const caption = element('small', 'ft-caption', briefClue(d));
+      caption.lang = tr('zh', 'en');
+      node.append(caption);
+    }
     unit.append(node);
     const count = (n.data.children || []).filter(c => allowed.has(c.id)).length;
     if (brief && n.depth === 1 && !preview) {
@@ -463,17 +480,20 @@ function layout(visible, svg) {
     const available = brief && !preview ? innerHeight - scroll.getBoundingClientRect().top - window.scrollY - 12 :
       parseFloat(getComputedStyle(scroll).maxHeight) || innerHeight - 265;
     const breaks = new Set(leaves.map(n => scopeOf(n.data))).size - 1;
-    const target = Math.floor((available - 9 - 16 * breaks) / leaves.length);
-    const step = brief ? Math.max(46, Math.min(58, target)) :
+    const divider = !mobile.matches && available < 600 ? 10 : 16;
+    const target = Math.floor((available - 8 - divider * breaks) / leaves.length);
+    const desired = brief ? Math.max(46, Math.min(58, target)) :
       preview ? Math.max(mobile.matches ? 39 : 30, Math.min(50, target)) :
-      Math.max(27, Math.min(leaves.length < 8 ? 66 : 54, target));
-    chart.classList.toggle('tight', step < 34);
+      Math.max(25, Math.min(leaves.length < 8 ? 66 : 54, target));
+    chart.classList.toggle('tight', desired < 34);
+    // Touch controls and wrapped clues can be taller than the label itself.
+    const step = Math.max(desired, ...rendered.filter(n => n.depth > 1).map(n => n.box.offsetHeight + 1));
     let y = step / 2 + 4, last;
     for (const leaf of leaves) {
       const scope = scopeOf(leaf.data);
       if (last && scope !== last) {
-        line(`M0 ${y - step / 2 + 8} H${w}`, 'axis');
-        y += 16;
+        line(`M0 ${y - step / 2 + divider / 2} H${w}`, 'axis');
+        y += divider;
       }
       leaf.y = y;
       last = scope;
@@ -622,7 +642,7 @@ function reset(mode = 'all') {
   state.kind = preview ? 'k' : '';
   state.term = input.value = '';
   state.folded = preview ? new Set() : defaults();
-  state.selected = mode === 'r' ? 'fast' : 'graco';
+  state.selected = mode === 'r' ? 'fast' : mode === 'f' ? 'graco' : initial;
   chart.classList.remove('dense');
   draw();
   scroll.scrollTop = 0;
@@ -678,7 +698,12 @@ input.addEventListener('input', () => {
 });
 input.addEventListener('keydown', event => {
   if (event.isComposing) return;
-  if (event.key === 'Enter' && state.selected) select(state.selected, true);
+  if (event.key === 'Enter' && state.selected) {
+    // Opening the sheet moves focus to its close button. Consume this key
+    // here so that the same Enter cannot activate that button too.
+    event.preventDefault();
+    select(state.selected, true);
+  }
   if (event.key === 'Escape') { event.preventDefault(); reset(state.mode); }
 });
 for (const button of all('[data-mode]')) button.onclick = () => reset(button.dataset.mode);
@@ -724,14 +749,15 @@ if (!preview) {
 function followLocation() {
   state.expanded = false;
   const params = new URLSearchParams(location.search);
-  const key = location.hash.slice(1);
+  let key = location.hash.slice(1);
+  try { key = decodeURIComponent(key); } catch { /* Ignore malformed fragments. */ }
   const id = byId.has(key) ? key : byCode(key.toUpperCase());
-  state.mode = ['f','r'].includes(params.get('mode')) ? params.get('mode') : 'all';
+  state.mode = all('[data-mode]').find(b => b.dataset.mode === params.get('mode'))?.dataset.mode || 'all';
   state.kind = all('button[data-kind]').find(b => b.dataset.kind === params.get('mark'))?.dataset.kind || '';
   input.value = params.get('q') || '';
   state.term = normal(input.value.trim());
   if (!state.kind && !state.term && byId.get(id)?.data.kind === 'c') state.kind = 'c';
-  state.selected = id || (state.kind || state.term ? null : state.mode === 'r' ? 'fast' : 'graco');
+  state.selected = id || (state.kind || state.term ? null : state.mode === 'r' ? 'fast' : state.mode === 'f' ? 'graco' : initial);
   state.folded = filterFolds();
   if (id && id !== 'map') for (const a of byId.get(id).ancestors().slice(1)) state.folded.delete(a.id);
   filteredTree();

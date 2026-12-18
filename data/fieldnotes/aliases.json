@@ -10,6 +10,7 @@
   "CMG": "Chipotle",
   "COST": "好市多 开市客",
   "CPRT": "科帕特",
+  "CTAS": "急救柜 工作服 first aid",
   "DECK": "HOKA UGG",
   "DPZ": "达美乐 Domino's Pizza",
   "EBAY": "易贝 Depop",
@@ -37,6 +38,7 @@
   "NVR": "Ryan Homes NVHomes",
   "ORLY": "奥莱利 O'Reilly",
   "PAYX": "Paycor",
+  "PGR": "前进保险 比价 车险 auto insurance",
   "PHM": "Pulte 普尔特",
   "PLNT": "星球健身",
   "PYPL": "贝宝 Venmo",
@@ -44,10 +46,12 @@
   "ROL": "罗林斯 Orkin",
   "SBUX": "星巴克",
   "SNA": "实耐宝",
+  "TXN": "TI 德仪 TMS320 REF6225 DNF 电路图 schematic",
   "UBER": "优步 网约车 打车",
   "UI": "Ubiquiti UniFi 优倍快",
   "V": "维萨 Visa",
   "VRSN": "威瑞信",
   "WINA": "Winmark Plato's Closet 二手童装",
-  "WSO": "Watsco 暖通"
+  "WSO": "Watsco 暖通",
+  "喜诗": "See’s See's Candies 巧克力 伯克希尔 Berkshire Hathaway chocolate"
 }
