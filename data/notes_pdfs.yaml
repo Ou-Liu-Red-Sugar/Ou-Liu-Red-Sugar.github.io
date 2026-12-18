@@ -90,6 +90,7 @@
   subject: k-theory
   brief: From the Nisnevich topology to unstable motivic homotopy theory and motivic cohomology.
   pages: 151
+  counterpart: /papers/notes/Motivic-zh.pdf
   description: 'Notes on motivic homotopy theory and motivic cohomology, based on the Oberseminar
     "Motivic cohomology of schemes".
 
@@ -103,6 +104,19 @@
   wip: true
   weight: 50
   lang: en
+- title: 母题同伦论
+  subject: k-theory
+  pages: 166
+  counterpart: /papers/notes/Motivic.pdf
+  description: 从 Nisnevich 拓扑与 A¹-局部化出发，构造母题空间与母题谱，进而讨论六函子理论、代数 K-理论、母题上同调与代数配边。
+  seminar:
+    name: Motivic cohomology of schemes
+    url: https://hoyois.app.uni-regensburg.de/SS26/motiviccoh/index.html
+  pdf: /papers/notes/Motivic-zh.pdf
+  language: 中文
+  updated: '2026-12-18'
+  weight: 51
+  lang: zh
 - title: Low Weights
   subject: k-theory
   brief: The unstable slice filtration, the first Chern class and motivic cohomology in low weights (BEM §4.2.1).
