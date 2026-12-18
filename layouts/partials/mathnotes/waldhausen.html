@@ -1,6 +1,6 @@
 {{- $zh := .zh -}}
 <div class="kt-question" role="status" aria-atomic="true">
-  <span class="kt-0">{{ if $zh }}向右拖动滑块，把边 \(X\) 的两个端点粘到同一个 \(0\) 上。{{ else }}Drag right to glue both ends of \(X\) to the same point \(0\).{{ end }}</span>
+  <span class="kt-0">{{ if $zh }}向右拖动滑块，把边 \(X\) 的两个端点黏到同一个 \(0\) 上。{{ else }}Drag right to glue both ends of \(X\) to the same point \(0\).{{ end }}</span>
   <span class="kt-0 kt-result">{{ if $zh }}两端重合，\(X\) 成了一条环路，代表 \([X]\in K_0(\mathcal A)\)。{{ else }}The ends meet. The loop \(X\) represents \([X]\in K_0(\mathcal A)\).{{ end }}</span>
   <span class="kt-1">{{ if $zh }}先沿 \(A\) 再沿 \(C\) 走。拖动绿点，把这条路推到底边 \(B\)。{{ else }}Follow \(A\) and then \(C\). Drag the green point down to \(B\).{{ end }}</span>
   <span class="kt-1 kt-result">{{ if $zh }}折线与底边同伦，所以 \([A]+[C]=[B]\)。{{ else }}The paths are homotopic, so \([A]+[C]=[B]\).{{ end }}</span>
@@ -57,10 +57,10 @@
 <div class="kt-sweep" hidden>
   <span><span class="kt-0">{{ if $zh }}分开{{ else }}Apart{{ end }}</span><span class="kt-1">\(A\cdot C\)</span><span class="kt-2">{{ if $zh }}起点 \(X\){{ else }}Start \(X\){{ end }}</span></span>
   <input type="range" min="0" max="100" step="1" value="0" aria-label="{{ if $zh }}拖动查看路径的变形{{ else }}Drag to deform the path{{ end }}">
-  <span><span class="kt-0">{{ if $zh }}粘合{{ else }}Glued{{ end }}</span><span class="kt-1">\(B\)</span><span class="kt-2">{{ if $zh }}终点 \(X\){{ else }}End \(X\){{ end }}</span></span>
+  <span><span class="kt-0">{{ if $zh }}黏合{{ else }}Glued{{ end }}</span><span class="kt-1">\(B\)</span><span class="kt-2">{{ if $zh }}终点 \(X\){{ else }}End \(X\){{ end }}</span></span>
 </div>
 <figcaption>
   <span class="kt-0">{{ if $zh }}\(S_0\) 里只有零对象。标着 \(X\) 的边两端都落在这同一点上，因此每个对象给出一条环路，代表 \([X]\in K_0(\mathcal A)\)。{{ else }}The only vertex in \(S_0\) is the zero object. Both ends of the edge labelled \(X\) land there, giving a loop that represents \([X]\in K_0(\mathcal A)\).{{ end }}</span>
-  <span class="kt-1">{{ if $zh }}图上的三个 \(0\) 是同一基点。余纤维序列 \(A\to B\to C\) 把三角形内部填满，才允许我们固定两端，将折线推到底边。这就给出 \([A]+[C]=[B]\)，即使原序列不分裂。{{ else }}All three zeros denote the same basepoint. Follow \(A\) and then \(C\). The cofibre sequence fills the triangle and lets that path slide onto \(B\) with its ends fixed. Hence \([A]+[C]=[B]\), even for a nonsplit sequence.{{ end }}</span>
+  <span class="kt-1">{{ if $zh }}图上的三个 \(0\) 是同一基点。余纤维列 \(A\to B\to C\) 把三角形内部填满，才允许我们固定两端，将折线推到底边。这就给出 \([A]+[C]=[B]\)，即使原序列不分裂。{{ else }}All three zeros denote the same basepoint. Follow \(A\) and then \(C\). The cofibre sequence fills the triangle and lets that path slide onto \(B\) with its ends fixed. Hence \([A]+[C]=[B]\), even for a nonsplit sequence.{{ end }}</span>
   <span class="kt-2">{{ if $zh }}上、下两条蓝边都代表环路 \(X\)。自同构 \(\alpha\) 给出从一条到另一条的同伦。把每条环路看作一个点，这段同伦本身就是环路空间里的一圈，代表 \([\alpha]\in K_1(\mathcal A)\)。{{ else }}The two blue edges are copies of the loop \(X\). The automorphism \(\alpha\) gives a homotopy between them. In loop space each loop is a point, so this homotopy is itself a loop representing \([\alpha]\in K_1(\mathcal A)\).{{ end }}</span>
 </figcaption>

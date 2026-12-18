@@ -62,3 +62,47 @@ export function overlap(c,v,u) {
   const coefficients=[1-v,c,1-u];
   return {coefficients, representativeZero:coefficients.every(x=>x===0), globalZero:c===0};
 }
+
+const s3Table = {
+  "1":"123", "(1 2)":"213", "(2 3)":"132", "(1 3)":"321",
+  "(1 2 3)":"231", "(1 3 2)":"312"
+};
+const s3ByPerm = Object.fromEntries(Object.entries(s3Table).map(([k,v])=>[v,k]));
+
+export function s3Mul(a,b) {
+  const pa=s3Table[a], pb=s3Table[b];
+  const out=[0,1,2].map(i=>pa[Number(pb[i])-1]).join("");
+  return s3ByPerm[out];
+}
+
+export function s3Inv(a) {
+  const pa=s3Table[a], out=["1","2","3"];
+  for (let i=0;i<3;i++) out[Number(pa[i])-1]=String(i+1);
+  return s3ByPerm[out.join("")];
+}
+
+export function lawvereCheck(law, g, h, k="(1 3)") {
+  if (law === "cancel") {
+    const inv = s3Inv(g);
+    const prod = s3Mul(g, inv);
+    return { word:"t ↦ ab ↦ tt⁻¹ = 1", tuple:g+" ↦ ("+g+", "+inv+") ↦ "+prod, lhs:prod, rhs:"1", commutes:true };
+  }
+  if (law === "inverse") {
+    const prod = s3Mul(g, h);
+    const lhs = s3Inv(prod);
+    const rhs = s3Mul(s3Inv(h), s3Inv(g));
+    const naive = s3Mul(s3Inv(g), s3Inv(h));
+    return {
+      word:"t ↦ t⁻¹ ↦ (ab)⁻¹ = b⁻¹a⁻¹",
+      tuple:"("+g+", "+h+") ↦ "+lhs,
+      lhs, rhs, naive, commutes:lhs===naive
+    };
+  }
+  const ab = s3Mul(g, h), bc = s3Mul(h, k);
+  const lhs = s3Mul(ab, k), rhs = s3Mul(g, bc);
+  return {
+    word:"t ↦ (ab)c = abc = a(bc)",
+    tuple:"("+g+", "+h+", "+k+") ↦ "+lhs,
+    lhs, rhs, ab, bc, commutes:true
+  };
+}

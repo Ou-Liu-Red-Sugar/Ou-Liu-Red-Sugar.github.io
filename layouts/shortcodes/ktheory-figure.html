@@ -4,7 +4,7 @@
 {{- $kind := .Get 0 -}}
 {{- $name := printf "kt-%s-%s" .Page.Lang $kind -}}
 {{- $label := cond $zh "Waldhausen 构造中的三种路径" "Three paths in the Waldhausen construction" -}}
-{{- $options := cond $zh (slice `对象 \(X\)` `余纤维序列` `自同构 \(\alpha\)`) (slice `Object \(X\)` "Cofibre sequence" `\(\alpha:X\simeq X\)`) -}}
+{{- $options := cond $zh (slice `对象 \(X\)` `余纤维列` `自同构 \(\alpha\)`) (slice `Object \(X\)` "Cofibre sequence" `\(\alpha:X\simeq X\)`) -}}
 <figure class="kt-fig kt-{{ $kind }}" id="kt-{{ $kind }}" aria-label="{{ $label }}">
   <div class="mn-playbar">
     <div class="kt-switch" role="radiogroup" aria-label="{{ $label }}">

@@ -209,6 +209,13 @@
     "svg": "generated/tikzcd/4ec6c266e9c16d22643faad703ac30f5dc8f1c87.svg",
     "updated": "2026-04-24T23:10:14+02:00"
   },
+  "4ecb42a4af4e9fab248462d9dabdbd377f7b71aa": {
+    "kind": "shortcode",
+    "origin": "content/notes/Animation.md",
+    "source": "\\mathcal C^{\\mathrm{cp}} \\ar[r,hook] \\ar[dr,hook] & \\mathcal C \\ar[r,\"F\"] \\ar[d,hook,\"\\iota\"] & \\mathcal D \\ar[d,hook,\"\\iota\"] \\\\\n& \\mathsf{Ani}(\\mathcal C) \\ar[r,\"\\mathrm{L}F\"',dashed] & \\mathsf{Ani}(\\mathcal D)",
+    "svg": "generated/tikzcd/4ecb42a4af4e9fab248462d9dabdbd377f7b71aa.svg",
+    "updated": "2026-12-19T01:00:26+08:00"
+  },
   "5a4502a178abf3e311ac3667d8591fc8c6d5e2a8": {
     "kind": "shortcode",
     "origin": "/sessions/laughing-gifted-lovelace/mnt/Ou-Liu-Red-Sugar.github.io/content/notes/SixFunctor.md",
@@ -257,6 +264,13 @@
     "source": "{\\mathcal{C}} \\ar[r,shift left=3,\"-\\otimes A\"]\\ar[r,phantom,\"\\bot\"] & \\mathsf{Mod}_A(\\mathcal{C}) \\ar[l,shift left=3,\"\\operatorname{Forget}\"]",
     "svg": "generated/tikzcd/642423ce8332e3af36adbbd6a6ea71a08145c95c.svg",
     "updated": "2026-04-24T23:10:14+02:00"
+  },
+  "6511057c411e4e31379edf9f8bee252b23393d96": {
+    "kind": "shortcode",
+    "origin": "content/notes/Animation.md",
+    "source": "\\{0 < 2\\} \\ar[r] \\ar[d] \\ar[dr,phantom,very near end,\"\\ulcorner\"] & {[2]} \\ar[d] \\\\\n\\ast \\ar[r] & \\mathsf{Ret}",
+    "svg": "generated/tikzcd/6511057c411e4e31379edf9f8bee252b23393d96.svg",
+    "updated": "2026-12-19T01:00:52+08:00"
   },
   "6957cad028b55f27d34d3243a4cda5803092d69c": {
     "kind": "shortcode",
@@ -341,6 +355,13 @@
     "source": "\\mathsf{Mod}_{A_n}(1\\mathsf{Pr}) \\ar[r,shift left = 2,\"F_n\"]\\ar[r,phantom,\"\\bot\"] & A_{n+1} \\ar[l,shift left = 2,\"G_n\"]",
     "svg": "generated/tikzcd/83e7794a4cfd6b691301154ac93ea675d87248ec.svg",
     "updated": "2026-04-24T23:10:14+02:00"
+  },
+  "846bfa12f8324d9eed8eeab6468e67d555f3cae5": {
+    "kind": "shortcode",
+    "origin": "content/notes/Animation.md",
+    "source": "\\mathsf{Mod}_{\\ge 0}(A) \\ar[d] \\ar[r] \\ar[dr,phantom,very near start,\"\\lrcorner\"] & \\mathsf{Mod}_{\\ge 0} \\ar[d,\"p\"] \\\\\n\\ast \\ar[r,\"A\"] & \\mathsf{AnCRing}",
+    "svg": "generated/tikzcd/846bfa12f8324d9eed8eeab6468e67d555f3cae5.svg",
+    "updated": "2026-12-19T00:57:48+08:00"
   },
   "86ca2caec73927b7627ed0183c178b0dde0bb5fe": {
     "kind": "shortcode",
@@ -439,6 +460,13 @@
     "source": "f \\ar[dr,\"\\operatorname{id}_f\"']\\ar[r,\"f\\eta\"] & fgf \\ar[d,\"\\varepsilon f\"]\\\\\n    & f",
     "svg": "generated/tikzcd/b1cca8739380ccd27b48b3f2efc89fafbb9282c5.svg",
     "updated": "2026-04-24T16:09:09+00:00"
+  },
+  "b514e72b0230173086ecbc9a95b5ef73a84ad888": {
+    "kind": "shortcode",
+    "origin": "content/notes/Animation.md",
+    "source": "X \\ar[r,\"f\"] \\ar[d] \\ar[dr,phantom,very near end,\"\\ulcorner\"] & Y \\ar[d] \\\\\n0 \\ar[r] & \\operatorname{coker}(f)",
+    "svg": "generated/tikzcd/b514e72b0230173086ecbc9a95b5ef73a84ad888.svg",
+    "updated": "2026-12-19T01:00:28+08:00"
   },
   "b70596f417b0623ba85cbff8544714f95f86532f": {
     "kind": "shortcode",

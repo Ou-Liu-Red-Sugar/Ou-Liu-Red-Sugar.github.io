@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import {
   pairing, fanoGroup, fanoPoints, commonFixed, compose, s3, doubleCosets,
-  firstTerm, market, tangent, truncatedTimesSquare
+  firstTerm, market, tangent, truncatedTimesSquare, diagonalQuotient
 } from "../static/notebook/proof-models.mjs";
 
 const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
@@ -108,5 +108,20 @@ test("three strictly positive state prices keep the stock fixed and vary the cal
     assert(Math.abs(stock-100)<1e-12);
     assert(Math.abs(value-12*u)<1e-12);
     assert.deepEqual(line.map((v,k)=>v-call[k]),[0,12,0]);
+  }
+});
+
+test("without a common section, B×B splits into 2n-1 invariant-difference diagonals",()=>{
+  for (const n of [2,3,4,5]) {
+    const chains=diagonalQuotient(n);
+    assert.equal(chains.length,2*n-1);
+    assert.equal(chains.reduce((sum,c)=>sum+c.chain.length,0),n*n);
+    for (const {diff,chain} of chains) {
+      assert(chain.every(([b1,b2])=>b1-b2===diff));
+      for (let k=0;k<chain.length-1;k++) {
+        assert.equal(chain[k+1][0]-chain[k][0],1);
+        assert.equal(chain[k+1][1]-chain[k][1],1);
+      }
+    }
   }
 });

@@ -36,7 +36,7 @@ async function checkGuide(page, selector, count) {
   await page.addStyleTag({content:'.post-content figure > figcaption:last-child { display:none !important; }'});
   const rows = await page.locator(selector).evaluateAll(figures => figures.map(figure => {
     const cue = figure.querySelector('.bsg-guide,.bm-guide,.ml-operate,.sct-guide,.eqn-track,.eqn-guide,.mx-result');
-    const frames = figure.querySelectorAll('.bsg-frame,.bm-frame,.ml-canvas,.sct-frame,.eqn-trio,.eqn-grid,.dk-drawing');
+    const frames = figure.querySelectorAll('.bsg-frame,.bm-frame,.ml-canvas,.sct-frame,.eqn-trio,.eqn-grid,.dk-drawing,.mx-frame');
     const frame = [...frames].find(el => el.getClientRects().length)?.getBoundingClientRect();
     const guide = cue?.getBoundingClientRect();
     return [figure.id, Boolean(cue?.innerText.trim() && guide.height && frame?.height && guide.bottom <= frame.top + 1)];
@@ -271,6 +271,18 @@ async function checkFigures(browser, lang) {
       assert.ok(await page.locator('.sct-guide .sct-' + index).isVisible());
       assert.equal(await page.locator('#sct-eg svg .sct-cue:visible').count(), 1);
     }
+
+    await visit('animation-and-animated-rings', '#mx-lawvere', 1);
+    const law = page.locator('#mx-lawvere');
+    const beforeLaw = await law.locator('.mx-result').innerText();
+    await law.locator('.mx-pick button').first().click();
+    assert.notEqual(await law.locator('.mx-result').innerText(), beforeLaw);
+    const refl = page.locator('#proof-reflexive');
+    await refl.locator('.bp-action').click();
+    await refl.locator('[data-bp-index="2"]').click();
+    assert.match(await refl.locator('.bp-plot').textContent(), /7/);
+    assert.ok(await refl.locator('[data-bp-case="2"]').isVisible());
+
     assert.deepEqual(errors, []);
     console.log(lang, 'diagram guidance and controls passed');
   } finally {

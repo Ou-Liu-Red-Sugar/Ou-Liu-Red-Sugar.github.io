@@ -1,5 +1,5 @@
 import {htmlMath} from "./math-labels.js";
-import {actionPaths, swaps, fibres, cutAt, cutMatrices, matrixKey, coverage, shorten, overlap} from "./experiment-models.mjs";
+import {actionPaths, swaps, fibres, cutAt, cutMatrices, matrixKey, coverage, shorten, overlap, lawvereCheck, s3Inv} from "./experiment-models.mjs";
 
 const zh = document.body.dataset.lang === "zh";
 const tr = (cn,en) => zh ? cn : en;
@@ -404,7 +404,83 @@ function gluing(root) {
   draw();
 }
 
-const experiments = { action, outputs, cuts, waybelow, paths, gluing };
+function lawvere(root) {
+  const laws=["cancel","inverse","assoc"];
+  const elems=["(1 2)","(2 3)","(1 3)","(1 2 3)"];
+  let idx=1, g="(1 2)", h="(2 3)";
+  const controls=el(root,"div","mx-controls");
+  choose(controls,tr("公理","Law"),
+    tr(["右逆消去","反序求逆","结合律"],["Right inverse","Product inverse","Associativity"]),
+    idx,i=>{idx=i;render();});
+  function pickElem(name,initial,onChange) {
+    const row=el(controls,"label","mx-pick");
+    el(row,"i","",name+" =");
+    const select=el(row,"select");
+    select.setAttribute("aria-label",tr("群元素 ","Element ")+name);
+    for (const item of elems) select.add(new Option(item,item));
+    select.value=initial;
+    select.addEventListener("change",()=>onChange(select.value));
+    return row;
+  }
+  pickElem("g",g,v=>{g=v;render();});
+  const hRow=pickElem("h",h,v=>{h=v;render();});
+  const info=result(root);
+  const frame=el(root,"div","mx-frame mx-lawvere");
+  function box(x,y,w,title,subText,color) {
+    return '<rect x="'+(x-w/2)+'" y="'+(y-22)+'" width="'+w+'" height="44" rx="7" fill="var(--paper)" stroke="'+color+'" stroke-width="1.6"/>'+
+      label(x,y-3,title,color)+label(x,y+14,subText,dim,"mx-sub");
+  }
+  function arrow(x1,x2,y,color,caption,dir) {
+    const tip=dir>0?(x2-6)+" "+(y-4)+"L"+x2+" "+y+"L"+(x2-6)+" "+(y+4):(x2+6)+" "+(y-4)+"L"+x2+" "+y+"L"+(x2+6)+" "+(y+4);
+    return path("M"+x1+" "+y+"H"+x2,color,2)+path("M"+tip,color,2)+label((x1+x2)/2,y-8,caption,color,"mx-sub");
+  }
+  function render() {
+    const mode=laws[idx];
+    hRow.hidden=mode==="cancel";
+    const state=lawvereCheck(mode,g,h);
+    let art=label(18,20,tr("自由群范畴 FinFree（同态向右）","Free groups FinFree (homomorphisms →)"),blue,"mx-start mx-tier")+
+      path("M14 96H374",line,1,'stroke-dasharray="3 4"')+
+      label(18,116,tr("乘积预层 G̲(Fₙ) = S₃ⁿ（诱导运算向左）","Product presheaf G̲(Fₙ) = S₃ⁿ (induced maps ←)"),mint,"mx-start mx-tier");
+    if (mode==="cancel") {
+      const inv=s3Inv(g);
+      art+=box(58,56,74,"F₁","t",blue)+arrow(98,150,56,blue,"t ↦ ab",1)+
+        box(194,56,78,"F₂","a, b",blue)+arrow(236,288,56,blue,"(t, t⁻¹)",1)+
+        box(332,56,74,"F₁","tt⁻¹ = 1",blue);
+      art+=box(58,154,74,"S₃",state.lhs,mint)+arrow(150,98,154,mint,"m",-1)+
+        box(194,154,90,"S₃ × S₃",g+", "+inv,mint)+arrow(288,236,154,mint,"(id, ι)",-1)+
+        box(332,154,74,"S₃",g,mint);
+      info.textContent=tr(
+        "在 F₁ 里，字 tt⁻¹ 直接约化为单位元 1，整条同态复合等于经过 F₀ = {1} 的平凡同态；G̲ 翻转箭头后，把 "+g+" 配上逆元 "+inv+" 相乘就必然落回单位元 1。",
+        "In F₁ the word tt⁻¹ freely reduces to 1, so the top composite equals the trivial homomorphism through F₀ = {1}; reversing arrows via G̲ forces "+g+" · "+inv+" = 1."
+      );
+    } else if (mode==="inverse") {
+      art+=box(66,56,86,"F₁","t",blue)+arrow(112,248,56,blue,"t ↦ (ab)⁻¹ = b⁻¹a⁻¹",1)+
+        box(308,56,104,"F₂","b⁻¹a⁻¹ ≠ a⁻¹b⁻¹",blue);
+      art+=box(66,154,86,"S₃",state.lhs,mint)+arrow(248,112,154,mint,"(gh)⁻¹ = h⁻¹g⁻¹",-1)+
+        box(308,154,108,"S₃ × S₃",g+", "+h,mint);
+      info.textContent=state.commutes
+        ? tr("当前 g 与 h 可交换，h⁻¹g⁻¹ 与 g⁻¹h⁻¹ 恰好都等于 "+state.lhs+"。把 g 和 h 换成两个不同的对换，看看为什么自由群里必须掉头。",
+             "Here g and h commute, so both h⁻¹g⁻¹ and g⁻¹h⁻¹ give "+state.lhs+". Pick two distinct transpositions to see why factor order must reverse.")
+        : tr("在自由群 F₂ 中 (ab)⁻¹ = b⁻¹a⁻¹，诱导映射把 ("+g+", "+h+") 送到 (gh)⁻¹ = h⁻¹g⁻¹ = "+state.lhs+"；若不掉头算 g⁻¹h⁻¹ 则得到 "+state.naive+" ≠ "+state.lhs+"。",
+             "In F₂ we have (ab)⁻¹ = b⁻¹a⁻¹, so the induced map sends ("+g+", "+h+") to (gh)⁻¹ = h⁻¹g⁻¹ = "+state.lhs+", whereas the unreversed product g⁻¹h⁻¹ gives "+state.naive+" ≠ "+state.lhs+".");
+    } else {
+      art+=box(56,56,72,"F₁","t",blue)+arrow(95,147,56,blue,"t ↦ uv",1)+
+        box(190,56,76,"F₂","u, v",blue)+arrow(231,283,56,blue,"(ab)c = a(bc)",1)+
+        box(332,56,82,"F₃","abc",blue);
+      art+=box(56,154,72,"S₃",state.lhs,mint)+arrow(147,95,154,mint,"m",-1)+
+        box(190,154,86,"S₃ × S₃",state.ab+", (1 3)",mint)+arrow(283,231,154,mint,"m × id",-1)+
+        box(332,154,96,"S₃³",g+", "+h+", (1 3)",mint);
+      info.textContent=tr(
+        "在自由群 F₃ 中，先展开前两项还是后两项给出同一个字 abc；G̲ 翻转方向后，("+g+" · "+h+") · (1 3) 与 "+g+" · ("+h+" · (1 3)) 都等于 "+state.lhs+"。",
+        "In F₃ both bracketings expand to the same reduced word abc; reversing via G̲ forces ("+g+" · "+h+") · (1 3) = "+g+" · ("+h+" · (1 3)) = "+state.lhs+"."
+      );
+    }
+    frame.innerHTML=svg(388,188,art);
+  }
+  render();
+}
+
+const experiments = { action, outputs, cuts, waybelow, paths, gluing, lawvere };
 for (const figure of document.querySelectorAll("figure[data-mx]")) {
   const build=experiments[figure.dataset.mx];
   if (!build) continue;

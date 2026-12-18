@@ -1,0 +1,49 @@
+{
+  "id": "reflexive",
+  "note": "Animation",
+  "order": 95,
+  "symbol": "n",
+  "initial": 1,
+  "choices": [
+    "2",
+    "3",
+    "4"
+  ],
+  "zh": {
+    "title": "余等化子与有限乘积",
+    "condition": "带共同截面",
+    "premise": "反射对的共同截面",
+    "given": "设 \\(f,g\\colon A\\rightrightarrows B\\) 是集合中的一对§平行映射，记 \\(Q=\\operatorname{Coeq}(f,g)\\)。",
+    "step": "商映射 \\(B\\twoheadrightarrow Q\\) 在乘积上诱导满射 \\(\\operatorname{Coeq}(A\\times A\\rightrightarrows B\\times B)\\twoheadrightarrow Q\\times Q\\)。",
+    "inference": "对任意 \\(a\\in A\\) 与 \\(b\\in B\\)，取 \\((a,s(b))\\in A\\times A\\) 可在固定第二坐标 \\(b\\) 的同时将第一坐标从 \\(f(a)\\) 移至 \\(g(a)\\)，对第二坐标亦然。",
+    "final": "两坐标上的等价关系得以逐坐标接力，诱导映射为双射 \\(\\operatorname{Coeq}(A\\times A\\rightrightarrows B\\times B)\\xrightarrow{\\sim}Q\\times Q\\)。",
+    "reason": "删去共同截面，取 \\(B=\\{0,\\ldots,n-1\\}\\)、\\(A=\\{0,\\ldots,n-2\\}\\)，令 \\(f(i)=i\\)、\\(g(i)=i+1\\)。此时 \\(Q\\) 只有一个点，观察 \\(B\\times B\\) 上的黏合边。",
+    "outcome": "每个 \\((i,j)\\in A\\times A\\) 只把 \\((i,j)\\) 与 \\((i+1,j+1)\\) 等同，差值 \\(b_1-b_2\\) 恒定不变。",
+    "cases": [
+      "\\(B\\times B\\) 裂成 \\(3\\) 条对角分支，\\((0,1)\\) 与 \\((1,0)\\) 各自孤立，而 \\(Q\\times Q\\) 只有 \\(1\\) 个点。",
+      "\\(B\\times B\\) 裂成 \\(5\\) 条对角分支，并非单点 \\(Q\\times Q\\)。",
+      "\\(B\\times B\\) 裂成 \\(7\\) 条对角分支，一般地共有 \\(2n-1\\) 个连通分支。"
+    ],
+    "why": "补回共同截面后，各条斜线如何重新连成一片？",
+    "detail": "往 \\(A\\) 中补入自反元 \\(s(b)\\)（满足 \\(f(s(b))=g(s(b))=b\\)）后，\\((i,s(j))\\) 给出水平边 \\((i,j)\\to(i+1,j)\\)，\\((s(i),j)\\) 给出竖直边 \\((i,j)\\to(i,j+1)\\)。横竖边把 \\(2n-1\\) 条对角线全部贯通为单个连通分支，还原 \\(Q\\times Q\\)。单纯对象中的退化映射 \\(s_0\\) 承担同一职责，因此几何实现同样与有限乘积交换。"
+  },
+  "en": {
+    "title": "Coequalizers and finite products",
+    "condition": "reflexive",
+    "premise": "reflexive common section",
+    "given": "Let \\(f,g\\colon A\\rightrightarrows B\\) be a § parallel pair of maps of sets, and write \\(Q=\\operatorname{Coeq}(f,g)\\).",
+    "step": "The quotient \\(B\\twoheadrightarrow Q\\) induces a surjection \\(\\operatorname{Coeq}(A\\times A\\rightrightarrows B\\times B)\\twoheadrightarrow Q\\times Q\\).",
+    "inference": "For any \\(a\\in A\\) and \\(b\\in B\\), the pair \\((a,s(b))\\in A\\times A\\) moves the first coordinate from \\(f(a)\\) to \\(g(a)\\) while holding \\(b\\) fixed, and symmetrically in the second coordinate.",
+    "final": "Equivalences in the two factors compose coordinate by coordinate, yielding a bijection \\(\\operatorname{Coeq}(A\\times A\\rightrightarrows B\\times B)\\xrightarrow{\\sim}Q\\times Q\\).",
+    "reason": "Drop the common section: take \\(B=\\{0,\\ldots,n-1\\}\\), \\(A=\\{0,\\ldots,n-2\\}\\) with \\(f(i)=i\\) and \\(g(i)=i+1\\). Here \\(Q\\) is a singleton; inspect the identifications on \\(B\\times B\\).",
+    "outcome": "Each \\((i,j)\\in A\\times A\\) only identifies \\((i,j)\\) with \\((i+1,j+1)\\), leaving the difference \\(b_1-b_2\\) invariant. ",
+    "cases": [
+      "\\(B\\times B\\) splits into \\(3\\) diagonal components with \\((0,1)\\) and \\((1,0)\\) isolated, whereas \\(Q\\times Q\\) is a single point.",
+      "\\(B\\times B\\) splits into \\(5\\) diagonal components instead of the singleton \\(Q\\times Q\\).",
+      "\\(B\\times B\\) splits into \\(7\\) diagonal components—in general, \\(2n-1\\) components."
+    ],
+    "why": "How does restoring a common section reconnect the diagonals?",
+    "detail": "Adjoining reflexive elements \\(s(b)\\) with \\(f(s(b))=g(s(b))=b\\) produces horizontal steps \\((i,j)\\to(i+1,j)\\) from \\((i,s(j))\\) and vertical steps \\((i,j)\\to(i,j+1)\\) from \\((s(i),j)\\). These link all \\(2n-1\\) diagonals into one component, recovering \\(Q\\times Q\\). In a simplicial object, the degeneracy \\(s_0\\) plays the same role, so geometric realization commutes with finite products."
+  },
+  "keywords": "sifted colimit reflexive coequalizer 筛余极限 反射余等化子"
+}

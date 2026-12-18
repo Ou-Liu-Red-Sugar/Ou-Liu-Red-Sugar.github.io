@@ -75,3 +75,18 @@ export function market(u) {
 }
 
 export const tangent = (p,axis) => p.map((x,i)=>(i===axis?1:0)-p[axis]*x);
+
+// Without a common section, (i,j) in A×A only links (i,j) to (i+1,j+1) in B×B,
+// partitioning the n×n grid into 2n-1 diagonal chains of constant b₁ - b₂.
+export function diagonalQuotient(n) {
+  const chains = [];
+  for (let diff = -(n - 1); diff <= n - 1; diff++) {
+    const chain = [];
+    for (let b1 = 0; b1 < n; b1++) {
+      const b2 = b1 - diff;
+      if (b2 >= 0 && b2 < n) chain.push([b1, b2]);
+    }
+    chains.push({ diff, chain });
+  }
+  return chains;
+}

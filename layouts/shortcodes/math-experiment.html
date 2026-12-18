@@ -7,6 +7,9 @@
   {{- else if eq $kind "gluing" }}
     <figcaption>{{ if $zh }}只改两边的零同伦，能把 \((t^{-2}+ct^{-1}+1)\eta_0\) 消成零吗？{{ else }}Can we cancel \((t^{-2}+ct^{-1}+1)\eta_0\) by changing just the two local nullhomotopies?{{ end }}</figcaption>
     <div class="mx-fallback">{{ if $zh }}从 \(V\) 减去 \(\eta_1=t^{-2}\eta_0\)，从 \(U\) 减去 \(\eta_0\)，就只剩 \(c\omega\)。当 \(c=0\) 时黏成零态射，当 \(c=1\) 时黏成 \(\alpha\)。两种情形在 \(U,V\) 上都是零态射。{{ else }}Subtract the restriction of \(\eta_1=t^{-2}\eta_0\) from \(V\) and that of \(\eta_0\) from \(U\). Only \(c\omega\) remains. The resulting global map is zero for \(c=0\) and \(\alpha\) for \(c=1\), although both maps restrict to zero on both charts.{{ end }}</div>
+  {{- else if eq $kind "lawvere" }}
+    <figcaption>{{ if $zh }}不预设群公理，只把自由群之间的同态翻个方向，为何就能在非交换群 \(S_3\) 上迫使消去律与反序求逆成立？{{ else }}With no group axioms assumed, how does reversing homomorphisms between free groups force cancellation and order-reversing inversion on \(S_3\)?{{ end }}</figcaption>
+    <div class="mx-fallback">{{ if $zh }}在 \(\mathsf{FinFree}\) 中，复合 \(F_1\to F_2\to F_1\) 把生成元 \(t\) 送到 \(ab\) 再送到 \(tt^{-1}=1\)，经反变预层 \(\underline G\) 翻转即得 \(g\cdot g^{-1}=1\)；而 \(t\mapsto t^{-1}\mapsto (ab)^{-1}=b^{-1}a^{-1}\) 在自由群 \(F_2\) 中迫使次序对调，给出 \((gh)^{-1}=h^{-1}g^{-1}\)。{{ else }}In \(\mathsf{FinFree}\), the composite \(F_1\to F_2\to F_1\) sends \(t\mapsto ab\mapsto tt^{-1}=1\), reversing under \(\underline G\) into \(g\cdot g^{-1}=1\); likewise \(t\mapsto t^{-1}\mapsto (ab)^{-1}=b^{-1}a^{-1}\) in \(F_2\) reverses factor order, forcing \((gh)^{-1}=h^{-1}g^{-1}\).{{ end }}</div>
   {{- else }}
     {{- errorf "Unknown math experiment %q" $kind -}}
   {{- end }}

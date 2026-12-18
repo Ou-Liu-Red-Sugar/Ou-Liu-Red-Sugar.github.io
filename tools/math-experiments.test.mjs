@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  swaps, actionPaths, fibres, cutAt, cutMatrices, coverage, shorten, overlap
+  swaps, actionPaths, fibres, cutAt, cutMatrices, coverage, shorten, overlap,
+  s3Mul, s3Inv, lawvereCheck
 } from "../static/notebook/experiment-models.mjs";
 import {
   replicate, bsCall, bsGreeks, crrCall, impliedVol, mertonCall, treeSeries,
@@ -196,4 +197,25 @@ test("dealer gamma changes sign at the labelled spot and matches the delta deriv
     if(s===100) near(dealerGamma(s),0);
     else assert.equal(Math.sign(dealerGamma(s)),Math.sign(s-100));
   }
+});
+
+test("free-group word identities induce cancellation, order-reversing inversion and associativity on S3",()=>{
+  const all=["1","(1 2)","(2 3)","(1 3)","(1 2 3)","(1 3 2)"];
+  for (const g of all) {
+    assert.equal(lawvereCheck("cancel",g,g).lhs,"1");
+    assert.equal(s3Mul(s3Inv(g),g),"1");
+    for (const h of all) {
+      const inv=lawvereCheck("inverse",g,h);
+      assert.equal(inv.lhs,inv.rhs);
+      assert.equal(inv.commutes,s3Mul(g,h)===s3Mul(h,g));
+      for (const k of all) {
+        const assoc=lawvereCheck("assoc",g,h,k);
+        assert.equal(assoc.lhs,assoc.rhs);
+      }
+    }
+  }
+  const noncomm=lawvereCheck("inverse","(1 2)","(2 3)");
+  assert.equal(noncomm.lhs,"(1 3 2)");
+  assert.equal(noncomm.naive,"(1 2 3)");
+  assert.equal(noncomm.commutes,false);
 });

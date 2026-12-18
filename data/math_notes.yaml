@@ -26,10 +26,10 @@ online:
     subject: geometry
     order: 4
     en: A nonzero morphism on the projective line vanishes on both affine charts. What gets lost in gluing?
-    zh: 射影直线上的一个非零态射，限制到两张仿射开集上都变成零。粘合时丢了什么？
+    zh: 射影直线上的一个非零态射，限制到两张仿射开集上都变成零。黏合时丢了什么？
   GaloisCovers:
     subject: geometry
-    order: 9
+    order: 10
     en: Follow the roots of a polynomial as its parameter circles a branch point. Which roots trade places?
     zh: 让参数绕分支点转一圈，看看方程的哪些根交换了位置。
   HA:
@@ -47,13 +47,18 @@ online:
     order: 7
     en: Pull back two points over BG. Why does one construction give a point and another the whole group G?
     zh: 对 BG 上的两个点作拉回，为什么一种做法得到一个点，另一种却得到整个群 G？
+  Animation:
+    subject: algebra
+    order: 8
+    en: A presheaf on free groups preserves finite products, with no group axioms assumed. Where do the group laws come from, and what happens when sets become anima?
+    zh: 自由群上的一个预层只要求保持有限乘积，群公理从何而来？把集合换成生象又会得到什么？
   BrownianMotion:
     subject: probability
-    order: 8
+    order: 9
     en: How should a random walk’s step size change as the time between steps shrinks?
     zh: 在二叉树上走得越来越快，每一步要缩短多少，才能得到 Brown 运动？
   BinomialToBlackScholes:
     subject: probability
-    order: 10
+    order: 11
     en: Build a replicating portfolio on a binomial tree, then compare the option price and its curvature as the steps shrink.
     zh: 在二叉树上配出复制组合，再把步长缩短，观察期权价格和曲率怎样变化。

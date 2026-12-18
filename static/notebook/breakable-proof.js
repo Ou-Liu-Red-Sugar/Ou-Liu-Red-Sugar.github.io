@@ -1,5 +1,5 @@
 import { svgMath, watchFigures } from "./math-labels.js";
-import {commonFixed, doubleCosets, fanoGroup, fanoPoints, firstTerm, market, pairing,
+import {commonFixed, diagonalQuotient, doubleCosets, fanoGroup, fanoPoints, firstTerm, market, pairing,
   s3Labels, tangent, truncatedTimesSquare} from "./proof-models.mjs";
 
 const ns="http://www.w3.org/2000/svg";
@@ -410,8 +410,48 @@ function third(root,index) {
   text(200,174,"V0 = 30 × "+weight+"% = "+Math.round(value),ok,19);
 }
 
+function reflexive(root,index) {
+  const n=[2,3,4][index], chains=diagonalQuotient(n);
+  const {line,circle,text,add}=plot(root,166);
+  const span=102, step=span/(n-1);
+  const gx=i=>44+i*step, gy=j=>36+j*step;
+  text(95,16,local("乘积图式 B × B","Product grid B × B"),ink,14.5);
+  for (let i=0;i<n;i++) {
+    text(gx(i),158,String(i),ink,13.5);
+    text(22,gy(i)+5,String(i),ink,13.5);
+  }
+  for (const {diff,chain} of chains) {
+    const main=diff===0, color=main?ok:bad;
+    for (let k=0;k<chain.length-1;k++) {
+      const [x1,y1]=chain[k], [x2,y2]=chain[k+1];
+      const sx=gx(x1)+4, sy=gy(y1)+4, ex=gx(x2)-5, ey=gy(y2)-5;
+      line("M"+[sx,sy]+"L"+[ex,ey],color,2.1,true);
+      line("M"+(ex-5)+" "+ey+"L"+ex+" "+ey+"L"+ex+" "+(ey-5),color,1.7);
+    }
+    for (const [b1,b2] of chain) {
+      if (chain.length===1) {
+        add("circle",{cx:gx(b1),cy:gy(b2),r:9,fill:"none",stroke:bad,"stroke-width":1.2,"stroke-dasharray":"3 2"});
+      }
+      circle(gx(b1),gy(b2),4.6,main?ok:"var(--paper)",color).setAttribute("stroke-width",2);
+    }
+  }
+  line("M188 12V156").setAttribute("stroke-dasharray","2 5");
+  const total=2*n-1;
+  const rows=[
+    [0,local("无共同截面","No common section"),total+local(" 条斜线"," diagonals"),total,bad],
+    [1,local("补上截面 (Q × Q)","With section (Q × Q)"),local("1 个点","1 point"),1,ok]
+  ];
+  for (const [row,heading,readout,count,color] of rows) {
+    const y=64+row*68;
+    text(204,y-26,heading,color,14.5,"start");
+    text(390,y-26,readout,color,15,"end");
+    line("M204 "+(y-10)+"H388",rule,6);
+    line("M204 "+(y-10)+"h"+(184*count/7),color,6,true);
+  }
+}
+
 const illustrations={predictable:prediction,finite:shift,
-  point,fano,flat,cech,braid,tower,pullback,spike,third};
+  point,fano,flat,cech,braid,tower,pullback,spike,third,reflexive};
 const openProof = new URLSearchParams(location.search).get("break")==="1";
 for (const figure of document.querySelectorAll("figure[data-proof]")) {
   const key=figure.dataset.proof;
