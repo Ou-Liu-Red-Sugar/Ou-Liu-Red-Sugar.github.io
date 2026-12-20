@@ -10,15 +10,30 @@
 {{- $online = sort $online "order" -}}
 {{- $pdfs := slice -}}
 {{- range sort (where .Site.Data.notes_pdfs "lang" .Lang) "weight" -}}
-  {{- $pdfs = $pdfs | append (dict "format" "pdf" "doc" . "title" .title
+  {{- $title := .title -}}
+  {{- with .subtitle }}{{ $title = printf "%s——%s" $title . }}{{ end -}}
+  {{- $pdfs = $pdfs | append (dict "format" "pdf" "doc" . "title" $title
     "subject" (.subject | default "other") "text" (.brief | default .description) "url" .pdf) -}}
+{{- end -}}
+{{- /* Shelve each volume once, in PDF weight order. Subject navigation still includes it. */ -}}
+{{- $sections := slice -}}
+{{- range where (where .Site.RegularPages "Section" "notes") "Layout" "series" -}}
+  {{- $series := . -}}
+  {{- $id := .File.ContentBaseName -}}
+  {{- with where $pdfs "doc.series" $id -}}
+    {{- $sections = $sections | append (dict "id" $id "name" $series.Title "series" $series "items" .) -}}
+  {{- end -}}
 {{- end -}}
 {{- $groups := slice -}}
 {{- $all := $online | append $pdfs -}}
 {{- range $metadata.subjects -}}
   {{- $items := where $all "subject" .id -}}
   {{- if $items -}}
-    {{- $groups = $groups | append (dict "id" .id "name" (index . $.Lang) "items" $items) -}}
+    {{- $group := dict "id" .id "name" (index . $.Lang) "items" $items -}}
+    {{- $groups = $groups | append $group -}}
+    {{- with where $items "doc.series" nil -}}
+      {{- $sections = $sections | append (merge $group (dict "items" .)) -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- return (dict "groups" $groups "total" (len $all)) -}}
+{{- return (dict "groups" $groups "sections" $sections "total" (len $all)) -}}

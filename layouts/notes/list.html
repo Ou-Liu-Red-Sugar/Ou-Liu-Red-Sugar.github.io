@@ -6,9 +6,16 @@
   <p class="mn-feedback" aria-live="polite" aria-atomic="true"></p>
   <div class="mn-library" id="mn-library">
   {{ partial "mathnotes/proofs.html" . }}
-  {{ range $catalog.groups }}
-    <section class="mn-group" id="{{ .id }}" aria-labelledby="mn-heading-{{ .id }}">
+  {{ range $catalog.sections }}
+    <section class="mn-group{{ if .series }} mn-series{{ end }}" id="{{ .id }}" aria-labelledby="mn-heading-{{ .id }}">
+      {{ if .series }}
+      <div class="mn-series-heading">
+        <h2 id="mn-heading-{{ .id }}"><a href="{{ .series.RelPermalink }}">{{ .name }} <span aria-hidden="true">↗</span></a></h2>
+        {{ with .series.Params.html_status }}<p>{{ . }}</p>{{ end }}
+      </div>
+      {{ else }}
       <h2 id="mn-heading-{{ .id }}">{{ .name }}</h2>
+      {{ end }}
       <ul>{{ range .items }}{{ partial "mathnotes/item.html" . }}{{ end }}</ul>
     </section>
   {{ end }}

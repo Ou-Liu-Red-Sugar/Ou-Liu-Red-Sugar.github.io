@@ -1,0 +1,5 @@
+{{- if .doc.volume -}}
+  <span class="mn-volume">{{ .doc.volume }}</span> <span class="mn-book-title">{{ .doc.title }}{{ with .doc.subtitle }}——<span>{{ . }}</span>{{ end }}</span>
+{{- else -}}
+  {{ .title }}
+{{- end -}}

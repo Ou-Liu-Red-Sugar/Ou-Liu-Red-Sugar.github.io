@@ -3,9 +3,9 @@
 {{- $title := .title -}}
 {{- $key := path.BaseName (strings.TrimSuffix "/" .url) | urlize -}}
 {{- $id := printf "mn-details-%s-%s" .format $key -}}
-<li class="mn-item" data-format="{{ .format }}" data-keywords="{{ with .page }}{{ delimit .Params.tags " " }} {{ .Description }}{{ end }}{{ with .doc }}{{ .description }}{{ end }}">
+<li class="mn-item" data-format="{{ .format }}" data-note-subject="{{ .subject }}" data-keywords="{{ with .page }}{{ delimit .Params.tags " " }} {{ .Description }}{{ end }}{{ with .doc }}{{ .description }}{{ end }}">
   <div class="mn-row">
-    <h3><a href="{{ .url }}"{{ if $pdf }} target="_blank" rel="noopener"{{ end }}>{{ .title }}</a></h3>
+    <h3><a href="{{ .url }}"{{ if $pdf }} target="_blank" rel="noopener"{{ end }}>{{ partial "mathnotes/title.html" . }}</a></h3>
     <div class="mn-actions">
       {{ if $pdf }}
         {{ if .doc.archived }}<span class="mn-status">{{ if $zh }}未完稿，已归档{{ else }}Archived draft{{ end }}</span>{{ else if .doc.wip }}<span class="mn-status">{{ if $zh }}整理中{{ else }}Draft{{ end }}</span>{{ end }}

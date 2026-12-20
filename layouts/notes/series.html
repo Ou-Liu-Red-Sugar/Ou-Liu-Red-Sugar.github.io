@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{- $catalog := partialCached "mathnotes/catalog.html" . .Lang -}}
+{{- $series := index (where $catalog.sections "id" .File.ContentBaseName) 0 -}}
+<article class="math-series" aria-labelledby="series-title">
+  <header class="series-head">
+    <a class="series-back" href="{{ .Parent.RelPermalink }}#{{ $series.id }}">{{ partial "notebook/icon.html" (dict "name" "arrow-left") }} {{ .Parent.Title }}</a>
+    <h1 id="series-title">{{ .Title }}</h1>
+    {{ with .Params.html_status }}<p>{{ . }}</p>{{ end }}
+  </header>
+  {{ range $series.items }}
+    {{ $book := .doc }}
+    {{ $id := path.BaseName .url | urlize }}
+    <section class="series-book" id="{{ $id }}" aria-labelledby="{{ $id }}-title">
+      <a class="series-cover" href="{{ .url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        {{ $size := imageConfig (printf "static%s" $book.cover) }}
+        <img src="{{ partial "notebook/asset.html" $book.cover }}" width="{{ $size.Width }}" height="{{ $size.Height }}" alt="">
+      </a>
+      <div class="series-info">
+        <p class="series-meta">
+          <strong>{{ $book.volume }}</strong>
+          <span>{{ $book.pages }} 页</span>
+          <time datetime="{{ $book.updated }}">{{ (time.AsTime $book.updated).Format "2006 年 1 月 2 日" }}</time>
+        </p>
+        <h2 id="{{ $id }}-title"><a href="{{ .url }}" target="_blank" rel="noopener">{{ $book.title }}{{ with $book.subtitle }}<span>{{ . }}</span>{{ end }}</a></h2>
+        <p class="series-description">{{ $book.description }}</p>
+        <div class="series-links">
+          <a href="{{ .url }}" target="_blank" rel="noopener" aria-label="阅读《{{ $book.title }}》PDF">阅读 PDF {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
+          <a href="{{ .url }}" download aria-label="下载《{{ $book.title }}》PDF">{{ partial "notebook/icon.html" (dict "name" "download") }} 下载</a>
+          {{ with $book.counterpart }}<a href="{{ . }}" target="_blank" rel="noopener" lang="en" hreflang="en">English PDF {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>{{ end }}
+        </div>
+      </div>
+      {{ with $book.bookmarks }}
+      <nav class="series-bookmarks" aria-label="{{ $book.volume }}书签">
+        <h3>书签 <span>书内页码</span></h3>
+        <ul>
+          {{ range . }}
+            <li><a href="{{ $book.pdf }}#page={{ .page }}" target="_blank" rel="noopener" title="打开 PDF 第 {{ .page }} 页">{{ .label }} <span>{{ .folio }}</span></a></li>
+          {{ end }}
+        </ul>
+      </nav>
+      {{ end }}
+    </section>
+  {{ end }}
+</article>
+{{ end }}

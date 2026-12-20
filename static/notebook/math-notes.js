@@ -15,9 +15,11 @@ function mountCatalogue(root) {
   const empty = root.querySelector(".mn-empty");
   const otherLanguage = document.querySelector(".masthead-language");
   const normalise = text => text.normalize("NFKD").replace(/\p{M}/gu, "").replace(/[‐‑–—-]/g, " ").toLowerCase();
+  const subjectNames = new Map(subjects.map(btn => [btn.dataset.subject, btn.textContent]));
   const items = groups.flatMap(group => [...group.querySelectorAll(".mn-item")].map(row => ({
-    row, group,
-    text: normalise([group.querySelector("h2").textContent, row.textContent, row.dataset.keywords].join(" "))
+    row,
+    text: normalise([group.querySelector("h2").textContent, subjectNames.get(row.dataset.noteSubject),
+      row.textContent, row.dataset.keywords].join(" "))
   })));
   for (const toggle of root.querySelectorAll(".mn-actions button")) {
     const extra = document.getElementById(toggle.getAttribute("aria-controls"));
@@ -51,8 +53,8 @@ function mountCatalogue(root) {
   function apply(updateURL = true) {
     const words = normalise(search.value.trim()).split(/\s+/);
     let visible = 0;
-    for (const {row, group, text} of items) {
-      row.hidden = (subject.dataset.subject && group.id !== subject.dataset.subject)
+    for (const {row, text} of items) {
+      row.hidden = (subject.dataset.subject && row.dataset.noteSubject !== subject.dataset.subject)
         || !words.every(word => text.includes(word));
       if (!row.hidden) visible++;
     }

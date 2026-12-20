@@ -2,7 +2,7 @@
 title: "作为层化的层上同调"
 slug: sheaf-cohomology-as-sheafification
 date: 2025-12-27
-lastmod: 2026-12-17
+lastmod: 2026-12-20
 isCJKLanguage: true
 math: true
 draft: false
@@ -42,7 +42,7 @@ comments: true
 \[
     q\colon A^2\twoheadrightarrow L,\qquad a_i=q(e_i)
 \]
-的同构类给出，其中 $L$ 是可逆 $A$-模。按[《函子式代数几何》注 4.6.2 的约定](/papers/notes/AG-zh.pdf#page=136)，$\mathcal O_X(1)(x)=L$，由此令
+的同构类给出，其中 $L$ 是可逆 $A$-模。按[《函子式代数几何》注 4.6.2 的约定](/papers/notes/AG-zh.pdf#page=165)，$\mathcal O_X(1)(x)=L$，由此令
 \[
     \mathcal F(x)=\mathcal O_X(-2)(x)
     =\Hom_A(L^{\otimes 2},A).
@@ -417,4 +417,4 @@ $B\in\mathrm{CAlg}(\mathcal C)$ 可下降，当且仅当增广 $\mathbf 1\to B^\
 <li id="ref-lurie-ha"><span class="ref-label">[lurie-ha]</span> <strong>J. Lurie</strong>. <em>Higher Algebra</em>. <a href="https://www.math.ias.edu/~lurie/papers/HA.pdf">PDF</a>.</li>
 </ul>
 
-[^course]: 这篇笔记是原课程的补充，旨在从导出观点理解层上同调；另见[《函子式代数几何》附录 A](/papers/notes/AG-zh.pdf#page=321)。下文下降部分沿用 Mathew 与 Lurie 的论证。
+[^course]: 这篇笔记是原课程的补充，旨在从导出观点理解层上同调；另见[《函子式代数几何》附录 A](/papers/notes/AG-zh.pdf#page=370)。下文下降部分沿用 Mathew 与 Lurie 的论证。

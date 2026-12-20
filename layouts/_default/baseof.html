@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/swiss-system.css" }}">
   {{ if eq .Section "notes" }}
   <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-notes.css" }}">
+  {{ if eq .Layout "series" }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-series.css" }}">{{ end }}
   {{ if eq .Kind "section" }}
   <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-index.css" }}">
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-scenes.js" }}"></script>
@@ -80,7 +81,19 @@
 {{ range .Sites }}{{ range where .RegularPages "Section" "notes" }}{{ $readings = $readings | append (dict "id" (printf "lecture-%s-%s" .Lang .File.ContentBaseName) "title" .Title "summary" (.Description | plainify) "text" (.Plain | truncate 5000) "url" .RelPermalink "lang" .Lang "kind" "lecture" "subject" "mathematics") }}{{ end }}{{ end }}
 {{ range .Sites }}{{ range where .RegularPages "Section" "blog" }}{{ $readings = $readings | append (dict "id" (printf "blog-%s-%s" .Lang .File.ContentBaseName) "title" .Title "summary" (.Description | plainify) "text" (.Plain | truncate 5000) "url" .RelPermalink "lang" .Lang "kind" "blog") }}{{ end }}{{ end }}
 {{ range .Sites }}{{ range where .RegularPages "Section" "accounting" }}{{ $readings = $readings | append (dict "id" (printf "accounting-%s-%s" .Lang .File.ContentBaseName) "title" .Title "summary" (.Description | plainify) "text" (.Plain | truncate 5000) "url" .RelPermalink "lang" .Lang "kind" "accounting") }}{{ end }}{{ end }}
-{{ range .Site.Data.notes_pdfs }}{{ $readings = $readings | append (dict "id" (printf "pdf-%s-%s" .lang (.title | urlize)) "title" .title "summary" (.description | plainify) "text" .description "url" .pdf "lang" .lang "kind" "lecture" "format" "PDF" "subject" "mathematics") }}{{ end }}
+{{ range .Sites }}
+  {{ $s := . }}
+  {{ range where .Data.notes_pdfs "lang" .Language.Lang }}
+    {{ $title := .title }}
+    {{ with .subtitle }}{{ $title = printf "%s——%s" $title . }}{{ end }}
+    {{ if .series }}
+      {{ $series := $s.GetPage (printf "notes/%s.md" .series) }}
+      {{ if ne $series.Layout "series" }}{{ errorf "Missing series page for %s" .pdf }}{{ end }}
+      {{ $title = printf "%s %s · %s" $series.Title .volume $title }}
+    {{ end }}
+    {{ $readings = $readings | append (dict "id" (printf "pdf-%s-%s" .lang (.title | urlize)) "title" $title "summary" (.description | plainify) "text" .description "url" .pdf "lang" .lang "kind" "lecture" "format" "PDF" "subject" "mathematics") }}
+  {{ end }}
+{{ end }}
 <script id="reading-search-pages" type="application/json">{{ $readings | jsonify | safeJS }}</script>
 {{ partial "notebook/overlays.html" . }}
 {{ partial "extend_footer.html" . }}

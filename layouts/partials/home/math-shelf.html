@@ -8,14 +8,21 @@
     </div>
   </header>
   <div class="home-math-list">
-    {{ range $catalog.groups }}
+    {{ range $catalog.sections }}
       <section class="home-math-group">
+        {{ if .series }}
+        <div class="home-math-series">
+          <h3><a href="{{ .series.RelPermalink }}">{{ .name }} <span aria-hidden="true">↗</span></a></h3>
+          {{ with .series.Params.html_status }}<p>{{ . }}</p>{{ end }}
+        </div>
+        {{ else }}
         <h3><a href="/{{ $lang }}/notes/?subject={{ .id }}">{{ .name }} <span aria-hidden="true">↗</span></a></h3>
+        {{ end }}
         <ul>
         {{ range .items }}
           <li>
             <a href="{{ .url }}"{{ if .doc }} target="_blank" rel="noopener"{{ end }}>
-              <span class="home-math-title">{{ .title }}</span>
+              <span class="home-math-title">{{ partial "mathnotes/title.html" . }}</span>
               {{ with .doc }}
               <span class="home-math-format">
                 {{ if .archived }}{{ if $zh }}已归档{{ else }}Archived{{ end }} · {{ else if .wip }}{{ if $zh }}整理中{{ else }}Draft{{ end }} · {{ end }}PDF{{ with .pages }}<span> · {{ . }} {{ if $zh }}页{{ else }}pp.{{ end }}</span>{{ end }}

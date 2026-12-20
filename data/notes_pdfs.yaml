@@ -74,16 +74,29 @@
   weight: 40
   lang: en
 - title: 函子式代数几何
+  subtitle: 从方程的解出发
   subject: geometry
-  pages: 372
+  series: jihe-shengxiang
+  volume: 第一卷
+  cover: /papers/notes/AG-zh-cover.png
+  pages: 435
+  bookmarks:
+    - {label: 序言, page: 6, folio: vi}
+    - {label: 概形论基础, page: 8, folio: 1}
+    - {label: 概形的几何, page: 245, folio: 238}
+    - {label: 附录, page: 369, folio: 362}
+    - {label: 序言续读, page: 419, folio: 412}
+    - {label: 习题提示, page: 425, folio: 418}
+    - {label: 中英文术语对照表, page: 428, folio: 421}
+    - {label: 中文术语索引, page: 433, folio: 426}
   counterpart: /papers/notes/AG.pdf
-  description: 根据 Marc Hoyois 的代数几何 I、II 课程整理，从函子观点展开概形与代数几何。
+  description: 同一道方程，换一个环来解，解集会怎样变化？我们从这些解集和它们之间的映射认识概形，再讨论光滑性、除子与爆破。讲义由 Marc Hoyois 的代数几何课程发展而来。
   seminar:
     name: Algebraic Geometry I
     url: https://hoyois.app.uni-regensburg.de/WS26/alggeo1/index.html
   pdf: /papers/notes/AG-zh.pdf
   language: 中文
-  updated: '2026-12-16'
+  updated: '2026-12-20'
   weight: 41
   lang: zh
 - title: Motivic Homotopy Theory
@@ -104,17 +117,30 @@
   wip: true
   weight: 50
   lang: en
-- title: 母题同伦论——从高阶范畴论出发
+- title: 母题同伦论
+  subtitle: 从高阶范畴论出发
   subject: k-theory
-  pages: 165
+  series: jihe-shengxiang
+  volume: 第二卷
+  cover: /papers/notes/Motivic-zh-cover.png
+  pages: 167
+  bookmarks:
+    - {label: 前言, page: 4, folio: iv}
+    - {label: 不稳定母题同伦论, page: 7, folio: 1}
+    - {label: 稳定母题同伦论 I, page: 29, folio: 23}
+    - {label: 推迟 A¹-局部化, page: 60, folio: 54}
+    - {label: 稳定母题同伦论 II, page: 70, folio: 64}
+    - {label: 习题提示, page: 156, folio: 149}
+    - {label: 中英术语索引, page: 162, folio: 155}
+    - {label: 符号索引, page: 165, folio: 158}
   counterpart: /papers/notes/Motivic.pdf
-  description: 从 Nisnevich 拓扑与 A¹-局部化出发，构造母题空间与母题谱，进而讨论六函子理论、代数 K-理论、母题上同调与代数配边。书末附中英术语索引和符号索引。
+  description: 怎样从一个解走到另一个解？从 Nisnevich 拓扑与 A¹-局部化出发，构造母题空间与母题谱，进而讨论六函子理论、代数 K-理论、母题上同调与代数配边。
   seminar:
     name: Motivic cohomology of schemes
     url: https://hoyois.app.uni-regensburg.de/SS26/motiviccoh/index.html
   pdf: /papers/notes/Motivic-zh.pdf
   language: 中文
-  updated: '2026-12-18'
+  updated: '2026-12-20'
   weight: 51
   lang: zh
 - title: Low Weights
