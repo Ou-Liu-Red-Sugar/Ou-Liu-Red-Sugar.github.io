@@ -32,7 +32,9 @@ def normalize(v,s):
 def collect(docs):
     from bookmap import terms, chinese_index
     from briefs import steps
-    import readings_i
+    import readings_i, proof_views
+    for v, piece in proof_views.sources():
+        for expr in inline.findall(piece):yield normalize(v,expr),False
     for piece in readings_i.sources():
         for expr in inline.findall(piece):yield normalize(0,expr),False
     for rows in steps.values():

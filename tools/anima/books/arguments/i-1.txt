@@ -1,0 +1,96 @@
+GTFB
+本质满→逐对象选取→$FGY\simeq Y$｜在经典范畴中，先由本质满性选取同构 $\varepsilon_Y\colon FGY\to Y$。
+全忠实→唯一提升→$G(a)$｜对 $a\colon Y\to Y'$，令 $G(a)$ 为 $\varepsilon_{Y'}^{-1}a\varepsilon_Y$ 在 $F$ 下的唯一原像。复合时中间的同构相消，故 $G$ 是函子，$\varepsilon$ 自然。
+$\varepsilon_{FX}^{-1}$→全忠实→$X\simeq GFX$｜同样提升 $\varepsilon_{FX}^{-1}$ 及其逆，就得到自然同构 $\mathrm{id}\simeq GF$。可逆性与自然性都可在施以 $F$ 后检验。
+逆函子→作用于对象→本质满｜反之，在任意范畴中，$FG\simeq\mathrm{id}$ 给出本质满性。
+两复合等价→消去中间项→全忠实｜在映射生象上依次作 $F_0,G,F_1$。由两份自然等价，$GF_0$ 与 $F_1G$ 都是等价，故 $G$ 兼有左右逆。再由 $GF_0$ 消去 $G$，即知 $F_0$ 是等价。
+
+GRQH
+$P$ 的投影给出 $u\colon P\to Q$｜由 $Q$ 的泛性质，保持投影的 $u\colon P\to Q$ 连同比较组成可缩生象。交换 $P,Q$ 得 $v\colon Q\to P$。
++$Q$ 的投影给出 $v\colon Q\to P$｜=
+$vu$ 与 $uv$ 分别保持两投影｜$vu$ 与 $\mathrm{id}_P$ 在两投影下的像相同，故由同一纤维的可缩性得 $vu\simeq\mathrm{id}_P$。同理 $uv\simeq\mathrm{id}_Q$。
+所有保持投影的映射都是等价｜所以每个 $u$ 都是等价，所求的生象仍可缩。在经典范畴中即得唯一同构。
+
+G684
+按对象取积 $P$｜对 $D\colon I\to\mathcal C$，取 $P=\prod_iD(i)$ 和 $Q=\prod_{a:i\to j}D(j)$。计入恒等箭头，两积的项数都小于 $\kappa$。
++按箭头的终点取积 $Q$｜=
+比较 $D(a)p_i$ 与 $p_j$｜以 $D(a)p_i$ 和 $p_j$ 为第 $a$ 分量，得 $s,t\colon P\rightrightarrows Q$。
+沿对角线拉回得到极限｜沿 $\Delta_Q$ 拉回 $(s,t)$。从 $T$ 映入拉回，等于给出 $h\colon T\to P$ 使 $D(a)p_i h=p_j h$ 对每个 $a$ 成立，恰为以 $T$ 为顶点的锥。
+取反范畴得到余极限｜对偶地，按箭头的起点取余积，比较 $\iota_i$ 与 $\iota_jD(a)$，沿折叠映射作推出便得到余极限。
+
+GWXV
+$\mathrm{id}_{FX}$→沿 $a$ 后复合→$G(a)\eta_X$｜把 $a$ 写成 $a\circ\mathrm{id}_{FX}$，由第二变量的自然性得 $\Phi(a)\simeq G(a)\eta_X$。
+$\mathrm{id}_{GY}$→沿 $b$ 预复合→$\varepsilon_Y F(b)$｜同理，由第一变量的自然性得 $\Phi^{-1}(b)\simeq\varepsilon_YF(b)$。
+互逆公式→代入恒等态射→三角关系｜将两种复合分别作用于恒等态射，即得[G3D3]的两式。
+逐点等价→两变量自然→伴随｜反之，$a\mapsto G(a)\eta_X$ 对 $Y$ 由复合律自然，对 $X$ 由 $\eta$ 自然，故逐点等价给出伴随。
+
+GEXN!
+$FQ\to Y$⇄伴随⇄$Q\to GY$｜设 $F\dashv G$，$Q=\operatorname{colim}_I D$。由伴随，给出 $FQ\to Y$ 等价于给出 $Q\to GY$。
+$Q\to GY$⇄余极限⇄$D$ 到 $GY$ 的余锥｜把 $Q\to GY$ 接在余极限余锥后面，得到以 $GY$ 为顶点的余锥。反过来，这样的余锥唯一确定一条 $Q\to GY$。
+$D$ 的余锥⇄逐项用伴随⇄$FD$ 到 $Y$ 的余锥｜把各支 $D(i)\to GY$ 逐一换成 $FD(i)\to Y$。伴随双射的自然性保证换完仍是余锥。所得对应正是沿 $FD\to\Delta FQ$ 作复合，故 $FQ$ 为余极限。
+左伴随的结论→取反范畴→右伴随的结论｜在反范畴中，$G^{\operatorname{op}}$ 是 $F^{\operatorname{op}}$ 的左伴随。它保持余极限，换回原范畴就是 $G$ 保持极限。
+
+G4PZ!
+$x'=F(u)(x)$｜@1
++$x''=F(vu)(x)$｜=
+$F(v)(x')=x''$｜@2
+$v$ 上方的第三条边唯一存在｜@3
+
+GDKZ
+本质满→指定起点和底箭头→提升存在｜若 $(s,p)$ 是等价，本质满性给出所需提升。
+全忠实→向 $\mathrm{id}_z$ 作映射→推出性质｜从 $\alpha\colon x\to y$ 映到 $\mathrm{id}_z$ 的方块由右边 $y\to z$ 决定，其余选择可缩。对这对对象用全忠实性，便把右边的映射生象认作给定 $u\colon x\to z$、$h\colon p(y)\to p(z)$ 和 $p(u)\simeq h p(\alpha)$ 的生象。这就是推出条件。
+纤维内的箭头→盖在恒等上→可逆｜特别地，纤维内的箭头都是恒等上的推出提升，因而可逆。
+推出提升与纤维内等价→复合→任意箭头均为推出态射｜反之，推出提升给出本质满性。若纤维都是生象，任意箭头分解成推出提升与纤维内等价的复合，故也满足推出条件。
+底方块与左边→填法可缩→全忠实｜于是给定底方块与左边 $u$，沿 $\alpha$ 分解 $\alpha'u$ 以补出右边的选择可缩。这就给出全忠实性。右纤维化的情形对偶。
+
+GURB
+集合值函子→元素范畴→静止左纤维化｜对 $F\colon\mathcal D\to\mathsf{Set}$，元素范畴在 $d$ 上的纤维是 $F(d)$，沿 $u$ 的提升送 $x$ 到 $F(u)(x)$。由[G4PZ]及[GDKZ]，这是静止左纤维化。
+纤维与运输→取 $\pi_0$→集合值函子｜反过来，令 $F_p(d)=\pi_0(E_d)$，令 $F_p(u)[x]=[u_!x]$。运输的选择可缩，单位与复合的比较在 $\pi_0$ 上成为等式。
+固定底箭头 $u$→比较终点→还原映射集｜从 $x$ 到 $y$ 盖在 $u$ 上的箭头组成 $\operatorname{Map}_{E_{d'}}(u_!x,y)$。静止性使它在 $[u_!x]=[y]$ 时可缩，否则为空，故 $x\mapsto(p(x),[x])$ 全忠实。
+纤维中的类→沿同构运输→还原对象｜每个纤维中的类都有代表，沿底同构运输即可取到指定纤维中的对象，故该函子本质满。
+保持运输⇄逐纤维取值⇄自然性｜保持投影的函子逐纤维给出与运输相容的函数，即自然变换。反向由 $(d,x)\mapsto(d,\eta_d(x))$ 恢复函子。两构造互逆，取反范畴便得右纤维化的版本。
+
+G5CV
+可表预层 $h_X$｜取 $P=h_X$。因 $\operatorname{El}(h_X)\simeq(\mathcal C_{/X})^{\mathrm{op}}$，[GNBG]把 $\operatorname{Map}(h_X,G)$ 写成此范畴上 $G(T)$ 的极限。
+在 $(\mathcal C_{/X})^{\mathrm{op}}$ 上取极限｜=
+在始对象 $\mathrm{id}_X$ 处求值｜$\mathrm{id}_X$ 是指标范畴的始对象，由[GUTH]知求值 $\eta\mapsto\eta_X(\mathrm{id}_X)$ 给出等价。
+$G(X)$ 决定整族取值｜其逆把 $x$ 送到 $f\mapsto G(f)(x)$。
+
+GE9X
+集合值的代表→沿 $f$ 换代表→恒等箭头｜在集合中，$T$ 处的代表 $(c,x,f\colon T\to c)$ 映到 $t=P(f)(x)$，函子性保证这与代表无关。索引箭头 $(T,t)\to(c,x)$ 把 $\mathrm{id}_T$ 送到 $f$，故 $t\mapsto(T,t,\mathrm{id}_T)$ 给出逆。
+生象值的余极限→映入 $G$→映射生象的极限｜在生象中，记题中的余极限为 $L$。从 $L$ 映到任意 $G$，得到 $\operatorname{Map}(h_c,G)$ 在 $\operatorname{El}(P)$ 上的极限。
+可表预层→Yoneda 引理→$G(c)$｜由[GKZY]及[GNBG]，此极限即 $\lim_{(c,x)}G(c)\simeq\operatorname{Map}(P,G)$。
+映入每个 $G$ 都等价→Yoneda 引理→$L\simeq P$｜从 $P$ 一侧读，这一等价由题中的余锥预复合给出，故 $L\to P$ 是等价。
+
+GJD4
+后复合 $\alpha\mapsto b\alpha$｜记左式的余极限为 $L(d)$，结构箭头为 $\iota^d_{c,\alpha}$。对 $b\colon d\to d'$，令 $L(b)\iota^d_{c,\alpha}=\iota^{d'}_{c,b\alpha}$。在各分量上检验即知 $L$ 是函子。
+逐点余极限组成函子 $L$｜=
+恒等箭头给出单位 $\eta$｜取 $\eta_c=\iota^{u(c)}_{c,\mathrm{id}}$，于是 $L(\alpha)\eta_c=\iota^d_{c,\alpha}$。逗号范畴中的箭头 $(c,u(a))\to(c',\mathrm{id})$ 给出 $\eta$ 的自然性。
+$\gamma\colon F\Rightarrow Gu$ 延为 $\theta\colon L\Rightarrow G$｜给定 $\gamma$，余锥 $G(\alpha)\gamma_c$ 唯一诱导 $\theta_d$。把 $\alpha$ 换成 $b\alpha$，便得 $\theta$ 的自然性。
+限制与延拓互逆｜取 $\alpha=\mathrm{id}$ 得 $\theta_{u(c)}\eta_c=\gamma_c$。反之，$G(\alpha)\theta_{u(c)}\eta_c=\theta_d\iota^d_{c,\alpha}$，故延拓恢复 $\theta$。这给出所求双射，取反范畴即得右延拓公式。
+
+GJD4-2
+$u$ 全忠实｜因 $u$ 全忠实，它在映射生象上诱导等价，每个纤维都可缩。
+每条箭头的提升生象可缩｜=
+左延拓取终对象的值｜在 $(u\downarrow u(c))$ 中，从 $(c',\alpha)$ 到 $(c,\mathrm{id})$ 的映射生象恰是 $\alpha$ 处的纤维。故 $(c,\mathrm{id})$ 为终对象。由 [GUTH]，余极限取它的值 $F(c)$，单位是等价。
++右延拓取始对象的值｜对偶地，$(c,\mathrm{id})$ 是 $(u(c)\downarrow u)$ 的始对象。极限取它的值 $F(c)$，余单位也是等价。
+
+GNGZ
+Yoneda 全忠实→逐点延拓→$L_F h_c\simeq F(c)$｜由[GJD4]及 Yoneda 嵌入的全忠实性，沿可表预层限制 $L_F$ 就得到 $F$。
+$F(c)$→映入 $E$→$R_F(E)(c)$｜定义 $R_F(E)(c)=\operatorname{Map}(F(c),E)$，由局部小性取小值。
+逐点余极限→映出取极限→$L_F\dashv R_F$｜从 $L_F(P)$ 映入 $E$，得到 $R_F(E)(c)$ 在 $\operatorname{El}(P)$ 上的极限。由[GNBG]，这自然等价于 $\operatorname{Map}(P,R_F(E))$，故 $L_F$ 是左伴随，保持小余极限。
+保余极限的 $H$→可表分解→$L_{Hh}\simeq H$｜反之，把保持小余极限的 $H$ 作用于[GE9X]的可表分解，得到的正是余单位 $L_{Hh}(P)\to H(P)$，故它也是等价。集合值情形同理。
+
+G8ZB
+本质满使 $F_0$ 的纤维非空｜由完备性，对象间的等价给出对象生象中的路径，故本质满性使 $F_0$ 的纤维非空。
++全忠实识别可逆箭头｜全忠实性在同伦范畴中反映可逆性。将映射生象的等价限制到可逆分支，再用完备性，即得对象间路径生象的等价。
+$F_0$ 的每个纤维可缩｜纤维中 $(x,\alpha)$ 与 $(x',\alpha')$ 之间的路径生象，正是这条等价在先走 $\alpha$ 再倒走 $\alpha'$ 所得路径处的纤维，故可缩。因此 $F_0$ 是等价。
+$F_1$ 在底及各纤维上都是等价｜$F_1$ 在底上给出 $F_0^2$，在各纤维上给出全忠实性所断言的等价，故也是等价。
+Segal 条件给出逐层等价｜每个更高的 $F_n$ 都由这两层作迭代拉回得到，故 $F$ 逐层是等价。
+
+GB2Z
+零维骨架→对顶点取积→$L_0$｜$D$ 在零维骨架上的极限是各顶点值的积。给定锥顶 $T$，锥就是两端已指定的 $K\times\Delta^1\to X$。
+沿边界添单形→锥在边界相合→拉回算 $L_n$｜沿边界添加第 $n$ 维单形是推出，与 $\Delta^1$ 取积仍为推出。因此新锥由旧锥和各单形上的锥沿边界相合而成。单形上的极限取首顶点，边界极限由低维归纳得到。两族分别取少于 $\kappa$ 项的积，再作拉回，即得 $L_n$。
+维数有界→停在最高维→所求极限｜若维数有界，构造至此结束。否则 $\kappa>\aleph_0$，可取 $P=\prod_{n\geq0}L_n$。
+维数无界→比较相邻两层→移位的等化子｜令 $p_ns=v_np_{n+1}$，其中 $v_n$ 是相邻层的限制。沿对角线拉回 $(\mathrm{id},s)$ 即给出向各层的箭头及相邻相容路径。由 Segal 条件，补齐复合与比较的选择可缩，故此拉回表示整张图上的锥。
+反范畴→折叠映射与推出→余极限｜对偶地，单形取末顶点，沿边界作推出。无界时对各层余积的恒等与移位取余等化子，可沿折叠映射作推出得到。映出时第 $n$ 份的比较正是 $k_n\simeq k_{n+1}u_n$。

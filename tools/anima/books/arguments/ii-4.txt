@@ -1,0 +1,290 @@
+G468!
+$\mathbb{T}^j$ 在靶→移到源→$\mathbb{T}^{-j}$｜先略去 BEM 的移位。把靶中的 $\mathbb T_S^{\otimes j}$ 移到源，便多出 $-j$ 次 Tate 扭转。因 $\mathbb T_S\simeq S^1\otimes\mathbb G_m$，此时 $S^1$ 和 $\mathbb G_m$ 的指数分别为 $i-j$ 和 $-j$。
+无移位约定→作层化→$(i-j,-j)$｜层化后得到 $\pi_i E(j)_{\mathrm{sf}}=\pi_{i-j,-j}(E)$。
+BEM 约定→$i$ 加 $2j$→$(i+j,-j)$｜BEM 的移位为 $[-2j]$，故把 $i$ 换成 $i+2j$。换回时须补 $[2j]$。
+
+GZHY!
+反演 Bott 乘法 $T\otimes E\to E$｜右端 $E$ 是模范畴的张量单位。
+$T\otimes E$ 已可逆｜这时先形式反演 $T\otimes E$ 不改变万有性质。
+先反演 $T$ 再周期化得到同一范畴｜前一步给出到 $\mathcal{C}[T^{-1}]$ 的基变换。所得等价对称幺半，故也识别两边的交换代数。
+
+GF33
+把分次层写成 $\mathcal{Q}_S$-模的周期化｜按定义，左端是 $\mathcal{Q}_S$-模沿 Bott 映射 $v$ 的周期化。分次平移 $\langle1\rangle$ 已可逆，故由 [GSG8] 反演 $\Sigma^\infty \mathbb{T}_S\langle1\rangle$ 就得到分次母题谱，$\mathcal{Q}_S$ 变为 $P_S$。
+反演 Tate 对象，$\mathcal{Q}_S$ 变为 $P_S$｜=
+将周期化移到系数代数上｜由 [GZHY] 及 BH21 引理 12.1，所得周期模正是 $P_\beta P_S$ 上的模。取零次得与 $P'_S$-模的对称幺半等价。
+取零次，再按方块的方向取逆｜其逆在第 $j$ 层给出 $\omega^\infty(E\otimes \mathbb{T}_S^{\otimes j})$，忘掉模结构便得方块的下边。
+
+G2DS!
+绝对母题谱→拉回截面→$f^*$ 相容｜Cisinski 的定理说明 $\mathrm{KGL}$ 是绝对母题谱。相应截面在 $f$ 上的拉回性就是 $f^*\mathrm{KGL}_X\simeq\mathrm{KGL}_Y$。
+重言丛→拉回→Bott 元不变｜在周期化构造中，$f^*$ 保持重言丛，故也保持 $1-[\mathcal O(-1)]$。
+
+GQM2
+沿 cdh 覆盖的 Čech 脉取极限｜由 [GNRY]，$\mathsf{SH}(X)$ 是各 $\mathsf{SH}(U_n)$ 的极限。
+单位构成相容族｜拉回保持单位，又由 [G2DS] 保持 $\mathrm{KGL}$，故这两个对象都给出相容族。
++$\mathrm{KGL}$ 构成相容族｜=
+逐项计算从单位到 $\mathrm{KGL}$ 的映射谱｜极限中的映射谱逐项计算。由 [G9KB] 识别从单位到 $\mathrm{KGL}$ 的映射谱，就得 $\mathrm{KH}(X)\simeq\lim_n\mathrm{KH}(U_n)$。
+
+GHVW
+把 $\mathrm{k}$ 的左 Kan 扩张问题化到向量丛｜映到 $A$ 的光滑 $R$-代数所成的范畴有有限余积，因而是筛的。交换幺半生象的遗忘函子检出并保持筛余极限，群完备化及连合谱的包含也保持它们。由 $\mathrm{k}=\mathsf{Vect}^{\mathrm{gp}}$，只须将 $\mathsf{Vect}$ 写成光滑仿射可表预层的余极限。
+幂等矩阵概形光滑｜幂等矩阵概形 $I_n$ 有限表现。模平方零理想给定幂等矩阵，任取提升 $x$，则 $d=x^2-x$ 满足 $d^2=0$。由于 $d$ 与 $x$ 交换，$x+(1-2x)d$ 是幂等提升。故 $I_n$ 光滑。
++投射模都是直和项｜每个有限生成投射模都是某个自由模的直和项，故取像给出有效满射 $\coprod_n y(I_{n,R})\to\mathsf{Vect}$。
+Čech 脉参数化像丛及其同构｜其 Čech 脉第 $q$ 项按矩阵大小分解。每份参数化一列幂等矩阵及从第一个像丛到其余像丛的同构。同时记录逆映射，就由矩阵方程切出仿射概形。
+固定矩阵大小后由光滑仿射概形表出｜按秩作有限开闭分解。秩不同时纤维为空，同秩 $r$ 时局部是 $\mathrm{GL}_r^q$ 丛，故光滑。有限个秩块的不交并仍仿射，也容许秩随连通分支变化。
+几何实现恢复 $\mathsf{Vect}$｜于是每一次都是光滑仿射可表预层的余积，取几何实现即得 $\mathsf{Vect}$。
+
+GUUQ
+$f$ 光滑→考察 $f_\sharp$→左 $t$-正合｜右 $t$-正合性对任何拉回成立。若 $f$ 光滑，$f_\sharp$ 把生成元送到相同移位的光滑生成元，故右 $t$-正合，因而 $f^*$ 左 $t$-正合。
+光滑测试对象→有限表现→在某一级定义｜一般情形由 [GMW7] 约化到仿射情形，写 $S'=\lim_\alpha S_\alpha$。任一光滑测试对象 $X'$ 都来自某一级的光滑 $X_\alpha$，记之后的拉回仍为 $X_\alpha$。
+逐级可缩→连续性→极限上可缩｜对 $E\in\mathsf{SH}(S)_{<I}$，由连续性，从 $X'$ 对应的移位生成元到 $f^*E$ 的映射生象，是各级相应映射生象的滤过余极限。各级拉回都光滑，故每一项可缩，余极限也可缩。
+
+G8HK
+光滑生成元在闭部局部可提升｜左 $t$-正合性已知。$\iota_*$ 保持余极限且正合，只须检验生成元。光滑 $Z$-概形局部可提升到 $S$，由 Zariski 下降，只须证 $\iota_*\iota^*$ 右 $t$-正合。
+化到 $\iota_*\iota^*$，在仿射底上检验｜=
+用拟紧开集逼近开补 $U$｜由 [GMW7] 可设 $S$ 仿射。开补上 $j_!j^*$ 是拟紧开集 $V\subset U$ 对应的 $(j_V)_\sharp j_V^*$ 的滤过余极限。各项由 [GUUQ] 的光滑情形右 $t$-正合，故余极限也如此。
+局部化列取余纤维｜取 $j_!j^*E\to E$ 的余纤维，便知 $\iota_*\iota^*E$ 也留在 $\mathsf{SH}(S)_{\ge I}$ 中。
+
+G93Z
+把问题化到 $F=\tau_{<I}E$ 的消没｜必要性来自拉回的右 $t$-正合性。反过来，由 [GMW7] 可设 $S$ 仿射且有限维。要证 $F=\tau_{<I}E$ 消没，只须对每个光滑 $Y$ 和每个 $j$ 证明 $F(j)(Y)=0$。
+由超完备性逐茎检验｜$Y$ 有限维，故由 [GMSW] 和 [G3DG] 可逐茎检验。由光滑伴随与连续性，茎是在相应的 Hensel 化上从单位映到 $F\otimes \mathbb{T}^j$ 的映射谱。
+每个茎都经过底的某个 Hensel 化｜若该点在底上的像为 $s$，其 Hensel 化到 $S$ 的映射经 $S_s^h$ 分解。由 [GUUQ]，沿 $S_s^h\to S$ 拉回与截断交换，且维数不增，故可设 $S$ 为 Hensel 局部概形。
+闭点由假设处理｜闭点上由假设和 [G8HK]，$\iota_*\iota^*E$ 属于 $\mathsf{SH}(S)_{\ge I}$。
++开补按维数归纳｜开补 $U$ 维数严格下降，零维时为空。对其中的拟紧开集用归纳假设和光滑开延拓，再取滤过余极限，知 $j_!j^*E$ 也在此子范畴中。
+局部化列的中项 $E$ 也在连合部分｜局部化列以这两项为两端，故 $E$ 也在其中。
+
+GXF2!
+连合层的光滑生成元｜连合部分由光滑概形的加基点悬谱层在余极限和扩张下生成。
+$\sigma^\infty \mathrm{L}_{\mathbb A^1}$ 送生成元到 $M_S(X)$｜各 $M_S(X)$ 强有效，且这个函子保持余极限与扩张。
+局部对象上只剩 $\sigma^\infty$｜若 $F$ 已局部，则 $\mathrm{L}_{\mathbb A^1}F\simeq F$，故 $\sigma^\infty F$ 强有效。
+
+G7VR!
+有效部分对余极限封闭｜由定义，包含 $\iota^j$ 保持余极限。
++可达 $t$-结构｜有效部分是可达 $t$-结构的连合部分，因而可表现。
+伴随函子定理给出 $r^j$｜可表现范畴之间保余极限的函子有右伴随。
+
+GJDF!
+单位截面分出 $\mathbb{1}_S$｜$M_S(\mathbb G_m)\simeq \mathbb{1}_S\oplus S^{1,1}$。
+取 $n$ 次张量幂，按所选球面个数分组｜选 $r$ 个 $S^{1,1}$ 有 $\binom nr$ 种方式。
+取 $n=j'-j$ 的最高项｜张量 $S^{d+j,j}\otimes M_S(Y)$ 后，最高项恰是 $S^{d+j',j'}\otimes M_S(Y)$。
+
+GFP6!
+固定 $j$→取 $j'=j$→属于右端｜由 [GQ64]，中间项由 $j'=j$ 这一层生成。
+$j'\ge j$→取收缩核→回到固定层｜由 [GJDF]，高层生成元都是固定层生成元的收缩核。对余极限封闭的满子范畴也对收缩核封闭。
+
+GQ66
+强有效生成元 $M_S(Y)$ 的第 $j$ 层｜$\omega^\infty$ 和到谱层的包含正合且保持滤过余极限，故保持余极限。只须检验生成元 $M_S(Y)$。稳定化前 $\Sigma^\infty(\mathbb G_m^{\wedge j}\wedge Y_+)[j]$ 是 $j$-连合的，应用 BK25 推论 3.12 即得 $(j-d)$-连合性。
+稳定化后至少 $(j-d)$-连合｜=
+$d\le1$ 时用杠消解证明逆向｜反过来，在有效部分，$\omega^\infty$ 的取值就是从光滑生成元映出的谱，故它保守。它又保持余极限，所以 $T=\sigma^\infty\omega^\infty$ 的杠消解 $E_m=T^{m+1}E$ 实现为 $E$。
+逐级证明 $E_m[m]$ 强有效｜若 $\omega^\infty E$ 连合，[GXF2] 给出 $E_0$ 强有效。若 $E_m[m]$ 强有效，因 $d\le1$，由 (i) 的连合界知 $\omega^\infty(E_m[m+1])$ 连合。再用 [GXF2] 即得 $E_{m+1}[m+1]$ 强有效。
+骨架的分次项是收缩核｜第 $m$ 个骨架分次项是 $E_m[m]$ 的归一化直和项。强有效谱对收缩核、扩张和余极限封闭，故实现 $E$ 也强有效。
+取扩张和余极限恢复 $E$｜=
+
+GFQM
+低维正则底上 $\omega^\infty\mathrm{kgl}=\mathrm{KH}$｜在维数至多 $1$ 的正则 Noether 底上，$M_S(X)$ 有效，故由有效覆盖的伴随性，$\omega^\infty\mathrm{kgl}_S(X)\simeq\mathrm{KH}(X)$。光滑的 $X$ 仍正则 Noether，这就是 $K(X)$，由 [GQ94] 连合。
+由连合性得 $\mathrm{kgl}_{\mathbb Z}$ 强有效｜赋值维数也至多 $1$，故由 [GQ66] 得强有效性，特别适用于 $\operatorname{Spec}\mathbb Z$。
+拉回保留强有效性｜任意底的拉回保持光滑母题、余极限和扩张，故 $f_S^*\mathrm{kgl}_{\mathbb Z}$ 强有效。
+先得拉回谱的连合界｜赋值维数至多 $d$ 时，由 [GQ66] 得拉回谱第 $j$ 层的 $(j-d)$-连合性。
++再用独立的基变换定理｜待 [GQ3J] 独立证明后，把拉回谱换成 $\mathrm{kgl}_S$，再用切片滤链的第 $j$ 项为 $\mathbb{T}_S^{\otimes j}\otimes\mathrm{kgl}_S$，即得所求。
+
+GBG7
+Thom 类给出 $F\to\mathrm{const}_E$｜记 $F=J\circ\zeta$。将 $\tau$ 对应的 $F\to\mathrm{const}_E$ 张量 $E$ 后接乘法。因定向在各纤维上给出单位，所得 $F\otimes E\to\mathrm{const}_E$ 是等价。
+定向保证在各纤维上乘以单位｜=
+取余极限得到虚 Thom 等价｜取余极限即得 $M\zeta\otimes E\simeq\Sigma^\infty_+X\otimes E$。对 $V-\mathbb C^n$ 平移 $2n$ 即得秩 $n$ 的公式。相容的 $E_1$ 乘法使上述对应也识别定向与模族的平凡化。
+补回平凡丛的秩，平移 $2n$｜=
+
+GZ9B
+沿超平面归纳，留下最高胞腔｜$d=1$ 时结论就是定向的归一化。沿超平面 $x_0=0$ 归纳，$1,h,\ldots,h^{d-1}$ 已分裂限制，只须证明 $h^d$ 生成最高胞腔。
+$d$ 个平凡化使杯积支撑在一点｜在 $x_k\ne0$ 处用 $x_k$ 平凡化 $\mathcal O(1)$，把 $h$ 提升为相对类。取 $k=1,\ldots,d$ 的杯积，支撑只剩 $o=[1:0:\cdots:0]$。
+切除后得到一维生成元的外积｜切除到 $x_0\ne0$ 后，各类分别由 $x_k/x_0$ 拉回一维生成元。它们的外积给出原点处带支撑商的基。
+从 $o$ 投影，把点补集换成超平面｜从 $o$ 投影使点补集成为超平面上的线丛，故这个基正是最高胞腔的基。
+
+GHWR
+分连通分支，化到整概形｜正则 Noether 概形的连通分支整，可逐支计算。设泛点为 $\eta$。拟紧平展邻域的各分支仍整且支配底，故常值整数层就是泛点的前推。
+常值层由泛点计算｜=
++单位层用除子列计算｜余维一的点平展拉回时分歧指数为 $1$，正则局部环又是唯一分解整环。因此两种景上，单位层都是有理函数到余维一除子层的满射的核。
+两种景上的点前推都无高阶上同调｜域上的覆盖有截面，平展邻域在点上的纤维是有限个域谱的不交并。故点前推正合且保持内射对象，像无高阶上同调。拟紧性又使上同调与滤过余极限交换，故除子层的直和也无高阶上同调。
+两种拓扑给出同一个二项复形｜这样，整数层只在零次贡献每支一份 $\mathbb Z$。单位层在两种拓扑下都由同一除子复形计算，其核为整体单位，余核为 $\mathrm{Pic}(S)$。
+连通分支、单位群和 Picard 群均不变｜乘上仿射直线不改变连通分支。既约性保证单位群不变，Traverso–Swan 定理保证 Picard 群不变。
+
+GAP8!
+$B$ 右正交｜对每个 $D\in\mathsf{Shv}_S(j)$，从 $D$ 到 $B$ 的映射谱为零。
+从 $D$ 映到 $A$ 与映到 $E$ 等价｜把映射谱作用于纤维列，便有 $\operatorname{map}(D,A)\simeq\operatorname{map}(D,E)$。
+右伴随识别 $A$，取余纤维识别 $B$｜$A$ 本身就在 $\mathsf{Shv}_S(j)$ 中，故满足所求滤链项的万有性质。
+
+G7SD
+局部连合→迭代杠构造→各次去环路｜由局部连合性，$\Omega^\infty(E[n])$ 局部由 $\Omega^\infty E$ 的 $n$ 重杠构造给出。
+积的悬谱→稳定分裂→仍在第 $j$ 层｜约化悬谱把积分裂成两项及其张量积，故局部化后各次悬谱都由已知对象经张量和余极限生成。
+逐次去悬挂→取余极限→恢复 $E$｜各项再平移 $[-n]$，取余极限就恢复 $E$。这些运算都保留 $\mathsf{Shv}_S(j)$。
+
+GG23
+$k=1$ 是挖点仿射空间｜$k=1$ 时，定向选出非零向量。由纯性并分裂基点，约化悬谱为 $(\Sigma^\infty \mathbb{T}_S)^{\otimes N}[-1]$，而 $N\ge2$。
+$k\ge2$ 时按 $U$ 是否落在 $H$ 中分开｜对 $k\ge2$，令 $H=\ker e_k^\vee$。标准图上 $U\subset H$ 由 $k$ 个坐标切出，给出法丛为 $U^\vee$ 的正则闭部 $Z$。
+开部是低一秩情形上的向量丛｜开部上 $U\to\mathcal O$ 满射，核 $W=U\cap H$ 继承定向。补入向量 $e_k+h$ 即可恢复 $U$，其中 $h\in H/W$。故开部是 $\mathrm{SGr}(k-1,N-1)$ 上的向量丛，约化悬谱由归纳属于 $\mathsf{Shv}_S(2)$。
++闭部的法丛秩为 $k$｜法丛的 Thom 谱在平凡化覆盖上含 $k$ 个 Tate 因子，故由下降属于 $\mathsf{Shv}_S(k)\subseteq\mathsf{Shv}_S(2)$。
+纯性列的两端都在 $\mathsf{Shv}_S(2)$ 中｜标准基点在开部，分裂公共单位项后，纯性列以这两项为两端。由扩张封闭性即得中项的结论。
+两个方向稳定化得到 $\mathrm{BSL}$｜最后把 [GX4Z] 的标架换成定向标架。末尾添坐标与在子丛末位插入定向直线互相交换，故沿两个方向取余极限即得 $\mathrm{BSL}$ 的结论。
+
+GCEG
+分别取秩和行列式的纤维｜记 $A$ 为秩的纤维，$F$ 为 $A$ 上行列式的纤维。由 [GAP8]，只须检验两个靶的右正交性和两个纤维的有效性。
+靶的右正交性｜对射影空间商的生成元用 [GHWR]。整数层只看连通分支。对单位层，正则局部底上 $\mathbb P^2$ 到 $\mathbb P^1$ 的限制保持单位群和 Picard 群的生成元 $\mathcal O(1)$。故两个靶分别与第 $1$、$2$ 层右正交。
++纤维的局部连合性｜局部环上秩满射且 Picard 群为零，两次取纤维都保持局部连合。群完备化给出 $\Omega^\infty A\simeq \mathrm{L}_{\mathrm{mot}}\mathrm{BGL}$。因 $B_{\mathrm{Nis}}\mathbb G_m$ 已局部，由 [GC26] 知 $\Omega^\infty F\simeq \mathrm{L}_{\mathrm{mot}}\mathrm{BSL}$。
+用 $\mathrm{BGL}$ 与 $\mathrm{BSL}$ 识别有效性｜Grassmann 概形除开胞腔外的 Schubert 胞腔余维至少为 $1$，由纯性得 $\mathrm{BGL}$ 的约化悬谱 $1$-有效。$\mathrm{BSL}$ 的 $2$-有效性见 [GG23]。由 [G7SD]，$A$ 和 $F$ 分别在第 $1$、$2$ 层。
+两次取商，得到零次和一次切片｜依次应用 [GAP8]，秩和行列式便分别给出零次和一次切片。
+
+G5XZ
+源局部 $1$-连合｜由 [GHWR]，整数谱层静止且母题局部。局部化前，$B_{\mathrm{Nis}}\mathbb G_m$ 局部连通，其约化悬谱局部 $1$-连合。
++整数谱层静止｜=
+到整数层的映射生象可缩｜故从 $\mathcal{P}_S$ 到整数层的映射生象可缩，定向唯一提升到秩的纤维。
+定向经秩零部分分解｜=
+行列式把 $\mathcal O-L^\vee$ 送回 $L$｜由伴随，检验方块只须在 Picard 群胚上比较。$\det(\mathcal O-L^\vee)\simeq(L^\vee)^{-1}\simeq L$ 自然且保持平凡化，故复合对应恒等。
+
+GZ4D!
+滤链比较与余纤维投影相容｜见 [G6NM] 的自然交换方块。
+取 $E=\mathrm{KGL}_S$ 和 $j=1$｜此时右边就是母题滤链的边缘映射。
+用秩的纤维与行列式识别另两项｜由 [GCEG]，第一滤链项是 $k^{\mathrm{rk}=0}$，一次切片是 $\mathcal{P}ic$，从而得到所述方块。
+
+GF5S!
+零次切片→Bott 周期性→第 $j$ 次切片｜$s^j\mathrm{KGL}_S\simeq s^0\mathrm{KGL}_S\otimes \mathbb{T}_S^{\otimes j}$。
+BEM 约定→补 $[2j]$→无移位约定｜对零次切片用 [G468]，再取 $\pi_{-p}$ 即得上同调换算。
+
+GKB9
+$\mathrm{KGL}$ 的定向｜因约化的 $\mathbb P^\infty$ 是 $1$-有效的，[GVLQ] 的定向唯一提升到 $\mathbb{T}_S\otimes\mathrm{Fil}^0_{\mathrm{slice}}\mathrm{KGL}_S$。
+提升到第一滤链项｜=
+投影到零次切片，得到 $\mathrm{H}\mathbb{Z}$ 的定向｜投影给出 $\mathrm{H}\mathbb{Z}_S$ 的定向，整数底的定向也可拉回。分别用 [GZ9B]，再按 [GL2W] 取第 $j$ 层。
+应用射影丛公式后取第 $j$ 层｜=
+
+GRK4
+在本质光滑局部环上计算源对象｜记 $\mathcal{L}$ 为从整数底上的光滑概形作左 Kan 扩张再作 cdh 层化。由 [GLSV] 可逐茎计算。本质光滑局部环正则，故由 [GHWR]，整数与单位的截面谱分别给出 $\mathbb Z$ 与单位群。
+整数、单位和 $\mathrm{k}$ 都由光滑部分延拓｜整数、单位及连合 $K$-理论都由这类环上的值左 Kan 扩张得到（见 [GHVW]）。因此比较在 Zariski 层化后已是等价。再作 cdh 层化，前两项得到相应的 cdh 截面谱，末项由 $\mathrm{L}_{\mathrm{cdh}}\mathrm{k}\simeq\mathrm{KH}$ 得到。
+利用伴随延拓光滑底上的图表｜靶已是 cdh 层，故由 $\mathcal{L}$ 与限制的伴随，可把 [GCEG]、[GZJE]、[GZ4D] 的图表延拓到上述源对象。
+秩给出零权代数映射｜零权的延拓保留交换代数结构。
++行列式给出一权 Chern 类｜$\mathcal{L}$ 正合，因而把秩的纤维送到 $\mathrm{KH}^{\mathrm{rk}=0}$。行列式方块随之给出一权映射。
+
+G5TY
+负权消失，滤链穷竭｜由 [GFW6]，负权分次项全为零。故所有负指标处的过渡映射都是等价，穷竭性 [GTHF] 给出 $\mathrm{Fil}^0\simeq\mathrm{KH}$。
+秩是零次商映射｜由 [GRK4] 与 BEM25 推论 9.12(1)，零次商映射就是秩。故 $\mathrm{Fil}^1\simeq \mathrm{L}_{\mathrm{cdh}}\operatorname{fib}(\mathrm{rk})$，相应商为整数的 cdh 截面谱。
+分次行列式 $D$ 满足 $\deg D=\mathrm{rk}$｜[GS3M] 的分次行列式 $D$ 与次数复合即秩，次数的纤维是 $\mathcal{P}ic$。对复合的纤维列作正合的 cdh 层化，得到 $\mathrm{L}_{\mathrm{cdh}}\operatorname{fib}(D)\to\mathrm{Fil}^1\to \mathrm{L}_{\mathrm{cdh}}\mathcal{P}ic$，末箭头为普通行列式。
+秩零部分上的行列式是一次商映射｜由 [GRK4] 的一权方块和同一推论，第一 Chern 类给出 $\mathrm{L}_{\mathrm{cdh}}\mathcal{P}ic\simeq\mathrm{Fil}^1/\mathrm{Fil}^2$，并把行列式认作商映射。
+其纤维为 $\mathrm{Fil}^2$，总商由 $D$ 给出｜故 $\mathrm{Fil}^2\simeq \mathrm{L}_{\mathrm{cdh}}\operatorname{fib}(D)$，从 $\mathrm{KH}$ 取商就得 $\mathrm{L}_{\mathrm{cdh}}\mathcal{P}ic^{\dagger}$。
+
+GZKX
+整数的截面谱不变｜$X$ 正则 Noether，故 $\mathrm{K}(X)\simeq\mathrm{KH}(X)$。由 [GHWR] 及 BEM25 推论 6.26、9.12(2)，在题设的底上，变到 cdh 拓扑不改变 $H^0(X,\mathbb Z)$ 和 $\mathcal{P}ic(X)$。
++Picard 谱不变｜=
+分次 Picard 谱不变｜把 $\mathcal{P}ic\to\mathcal{P}ic^\dagger\to H^0(-,\mathbb Z)$ 与其层化比较，两端已是等价，故中项也是等价。
+用切片基变换识别两种滤链｜再用独立证明的 [GQ3J] 识别两种滤链，[G5TY] 中的两个商就分别变成 $H^0(X,\mathbb Z)$ 与 $\mathcal{P}ic^\dagger(X)$。
+得到两个低权商｜=
+
+GBTM
+以 $\mathbb{T}_S\otimes M_S(Y)$ 检验第一滤链项｜第一有效部分由 $\mathbb{T}_S\otimes M_S(Y)$ 及其移位生成，故只须证从它们映到拉回的零次切片所得的映射谱为零。
+移去 $\mathbb{T}$，把零次切片换成负一次｜由 Bott 周期性与 [G7FU]，把 $\mathbb{T}$ 移到靶上等于将零次切片换成 $s^{-1}\mathrm{KGL}_{\mathbb Z}$。
+光滑伴随把映射谱写成负一权｜由 $Y\to S$ 的光滑伴随，所得映射谱就是 $\mathbb Z(-1)^{\mathbb A,\mathrm{cdh}}(Y)$。由 [GFW6]，它是负一权 cdh 母题上同调的局部化，故为零。
+负权消失｜=
+
+GQ3J
+用复合把底换成 $\operatorname{Spec}\mathbb Z$｜由 [G2DS] 及复合的二推三，只须考虑从整数底拉回 $E=\mathrm{KGL}_{\mathbb Z}$。$f^*$ 保持有效谱，故零次比较的余纤维是 $\mathrm{Fil}^0(f^*(E/\mathrm{Fil}^0E))$。
+比较的余纤维只涉及负次切片｜有效部分由环境中的紧对象生成，故 $\mathrm{Fil}^0$ 保持余极限。由穷竭性，商 $E/\mathrm{Fil}^0E$ 是有限段负次切片逐次扩张的滤过余极限。
+Bott 周期性把负次切片移回零次｜对 $j<0$，按 [G7FU] 有 $\mathrm{Fil}^0(f^*s^j E)\simeq \mathbb{T}^j\otimes\mathrm{Fil}^{-j}(f^*s^0E)$。
+正指标的有效覆盖都经过第一项｜因 $-j\ge1$，相应右伴随经过 $r^1$，故由 [GBTM] 右端为零。零次比较遂为等价。
+零次比较可逆，再移到任意次数｜Bott 周期性把结论移到所有滤链项，取余纤维得各切片的比较。最后从单位取映射谱，便得到两种母题上同调的等价。
+
+GKT5
+零次都等于 $\mathrm{KH}$｜第零项左边是 $\mathrm{k}$ 的 cdh 延拓 $\mathrm{KH}$，已对 $\mathbb A^1$ 不变。右边由 [GQ3J] 也等于 $\mathrm{KH}$。
++各分次项比较可逆｜由正合性，分次比较就是 [GFW6] 的等价。沿余纤维列从零向两边归纳即可。
+沿余纤维列向两边归纳｜=
+
+GYYN
+第 $m$ 项→维数增 $m$→$(i-d-m)$-连合｜由 [GKT5] 和 [GQ3J] 只须估计 cdh 滤链在 $X\times\Delta^m$ 上各项的几何实现。对 $i\ge0$，赋值维数至多 $d+m$，故第 $m$ 项由 BEM25 定理 7.12(3) 知为 $(i-d-m)$-连合。
+骨架分次项→平移 $m$→$(i-d)$-连合｜骨架的第 $m$ 个分次项是该项平移 $m$ 后的收缩核，故各分次项和实现均为 $(i-d)$-连合。
+$i<0$→负权消失→归到零层｜若 $i<0$，负权消失使第 $i$ 层等于零层，而 $-d\ge i-d$。
+
+GWGU!
+对六函子作 $\mathrm{H}\mathbb{Z}_{\mathbb Z}$ 系数扩张｜沿张量 $\mathrm{H}\mathbb{Z}_{\mathbb Z}$ 的对称幺半函子扩张 [GND2] 的系数。
++拉回给出 $\mathrm{H}\mathbb{Z}_X$｜由 [GQ3J]，$f^*\mathrm{H}\mathbb{Z}_{\mathbb Z}\simeq\mathrm{H}\mathbb{Z}_X$。
+相对张量积识别为 $\mathsf{DM}(X)$｜@2
+
+GXX9
+有效生成元→去掉零截面→局部化为零｜$(d+1)$-有效生成元就是从 $X\times\mathbb A^{d+1}$ 去掉零截面所得开浸入的悬谱余纤维。因补集余维为 $d+1$，局部化杀掉这些生成元。
+光滑闭补→纯性→余纤维有效｜反过来，若闭补光滑且余维为 $c\ge d+1$，纯性把商识别为秩 $c$ 的 Thom 空间，局部平凡化即得 $c$-有效性。
+一般闭补→光滑分层→逐层取扩张｜完美域上可把一般闭补分成有限个光滑层，逐层取扩张便得反向包含。于是局部化的纤维就是第 $d+1$ 个有效覆盖。
+
+GZGU!
+有效生成元→开浸入余纤维→无圈｜[GXX9] 中去掉零截面的例子经稳定化给出全部有效生成元及其移位。
+无圈生成元→纯性与分层→有效｜由纯性与光滑分层，$d$-双有理开浸入的稳定余纤维都是 $(d+1)$-有效的。
+有效谱 $E$→取 $d=0$→零次切片｜此时 $\mathrm{Fil}^0E\simeq E$，故局部化就是 $\mathrm{Fil}^1E\to\mathrm{Fil}^0E$ 的余纤维。
+
+GST3
+标架分支→稠密有理模型→按次数分类｜由 BE21 的稠密有理模型，每个次数分支经 $\mathrm{L}^0_{\mathrm{bir}}$ 后可缩，因为稠密开浸入都成为等价。故次数映射是局部等价。
+向量丛→开胞腔→按秩分类｜Grassmann 概形的开胞腔同样给出秩映射的局部等价。
+遗忘后取秩→等于次数→遗忘为等价｜遗忘后所得模的秩就是次数，由二推三得遗忘映射也是局部等价。
+
+G5C8
+标架遗忘后的比较是双有理等价｜由 [GST3]，标架点到向量丛的比较在遗忘后是 $L^0_{\mathrm{bir}}$-等价。[GVLJ] 说明遗忘函子保守且与局部化交换，故在标架范畴中也成立。
+用保守性回到标架范畴｜=
+标架悬谱保留双有理等价｜标架悬谱是左伴随，并把双有理开浸入送到 [GZGU] 反演的映射。其右伴随保积，取值于群状对象，故可先作群完备化。
++可先作群完备化｜=
+完美域上得到 $\mathbb{1}_k\to\mathrm{kgl}_k$｜由完美域上的标架模型（见 [G254] 后的说明），所得正是单位 $\mathbb{1}_k\to\mathrm{kgl}_k$。两端有效，再由 [GZGU] 得零次切片等价。
+两端有效，故零次切片等价｜=
+
+GH5H!
+支撑可拉回→同时移动→复合相容｜对一串态射同时选择良好位置，使各次拉回都保持面上的余维条件，再用下降粘合。
+有限域→互素次扩张→由 A3 降回｜若基域中可用的点太少，取两个次数互素的有限扩张，分别反演次数后用 A3。
+角移动引理→比较支撑→去环路化｜原书概要在 (iii) 调用 Levine 的角移动引理，比较 $\mathbb P^1$ 去环路前后的支撑条件。
+平展邻域→带支撑切除→局部化｜(iv) 用带支撑的平展切除，保留闭部附近的资料。
+两重支撑→移动→幂等性｜(v) 要对两重支撑作移动，详见 Levine 的原证明。
+
+GNBR
+$\mathrm{K}$ 是 $\mathrm{KGL}_k$ 的零层级｜因此有限域情形也满足公理 A3。
+Bott 周期性把各层级换成 $\mathrm{K}$｜在 [GYCX] 中取 $E'=\mathrm{KGL}_k$、$p=0$，由周期性将第 $j$ 层级化为 $\mathrm{K}$ 的第 $j$ 个相伴分次。
++循环复形给出相伴分次｜由 [G2ND]，该分次等价于 $|z^j(-,\bullet)|$。
+逐层等价与 $\mathbb P^1$-谱的粘合相容｜Levine 验证了这些等价与粘合映射相容，故得到 $s^0\mathrm{KGL}_k\simeq\mathrm{H}\mathbb{Z}_k^{\mathrm{BV}}$。
+
+GN6Q!
+球谱零切片→单位映射→$s^0\mathrm{KGL}_k$｜用 [G5C8] 比较单位映射两端的零次切片。
+$s^0\mathrm{KGL}_k$→循环复形→$\mathrm{H}\mathbb{Z}^{\mathrm{BV}}_k$｜再用 [GNBR] 识别右端。
+
+GUGQ
+群完备化后取秩零纤维｜在整数底上，向量丛群完备化后取秩零纤维，由 [GX4Z] 得 $\gamma$ 为母题等价。[GSZT] 因而识别两种 Thom 谱，其中 $-\mathcal O^n$ 贡献 $\mathbb{T}^{-n}$。
+在整数底上比较两种 Thom 谱｜=
+沿结构态射拉回｜秩零纤维局部由整数底拉回（BH21，引理 16.12），故用 [GK28] 即可换底。
+
+GL9H
+群状性使 $(a,b)\mapsto(a+\phi(b),b)$ 可逆｜沿可逆的平移 $a\mapsto a+\phi(b)$ 拉回 $\psi(a)$，得到 $\psi(a)\otimes\psi(\phi(b))$。故由 [GMJF]，张量 $M_S(\psi)$ 后可把 $M_S(\psi\phi)$ 换成 $M_S(B)$。
+幺半性把剪切变成 Thom 等价｜=
+给定 $\xi$ 得模的平凡化｜取 $\psi=je$，令 $\phi$ 选出 $\xi$ 或取恒等即得两式。补回平凡丛并用投影公式得秩 $n$ 的情形。
++取恒等得万有公式｜=
+
+G3Z6
+局部化诱导交换代数间的伴随｜[GSX9] 的强对称幺半左伴随 $\mathcal{L}$ 及松对称幺半右伴随 $i$ 在同伦范畴的交换代数上仍伴随。$\mathcal{L}$ 把原来的配边谱送到 $\mathrm{MGL}_S$，故到 $E$ 的环映射由局部化前到 $iE$ 的环映射给出。
+$iE$ 的定向分类这些环映射｜由 AHI24a 定理 7.5，后者由 $iE$ 的定向分类。
+$\mathbb P^1$ 可逆，归一化随伴随传递｜因 $\mathbb P^1$ 可逆且 $\mathcal{L}(\mathbb P^1)\simeq \mathbb{T}_S$，投影公式识别两边的约化类及其在 $\mathbb P^1$ 上的归一化，故 $\mathrm{Or}(iE)\cong\mathrm{Or}(E)$。
+零截面的负拉回给出原定向｜第一层的几何子线是重言商线的对偶，故对应的 Thom 类正是 $u_1$。沿零截面取负拉回所得就是原定向，逐层写法见 [G24H]。
+
+G2MH
+截去权 $>j$ 的胞腔，记局部化为 $U_j$｜由 [GQ3J]，系数代数 $A$ 随底拉回。把权 $>j$ 的胞腔生成的部分记为 $K_j$ 的取值范围，令 $K_jC\to C\to U_jC$ 为相应的局部化列。胞腔紧，故 $U_j$ 保余极限。负权消失使低权胞腔与高权源正交，故 $U_j$ 保留权 $\le j$ 的胞腔，杀掉其余胞腔。
+两类胞腔拉回后仍分别在两侧｜若 $C$ 胞腔，则 $U_jC$ 由低权胞腔生成。沿 $\eta$ 或 $i$ 拉回，列的两端仍分别由高权与低权胞腔生成，故拉回与 $U_j$ 交换。
+从第 $j$ 权映入 $U_jC$ 只需核对零权｜比较 $\operatorname{map}_A(A_j,U_jC)$ 在三处的值。两侧保余极限，只须测 $C=A_m$。$m>j$ 时目标为零，$m<j$ 时负权消失。$m=j$ 时由 [GHWR] 和 BEM25 推论 9.12，三处都是 $\mathbb F_p[0]$，比较保单位。
+泛点消没传到特殊点的每个截断｜故 $\eta^*C=0$ 先给出整数底、再给出特殊点上从 $A_j$ 映入 $U_j$ 截断的映射谱为零。
+素域上正权也消失，可以去掉截断｜由 [GNBR] 及 Geisser–Levine 定理，$\Omega^1_{\mathbb F_p}=0$ 使素域上的正权模 $p$ 上同调也消失。故从 $A_j$ 到 $K_j(i^*C)$ 的映射谱为零，去掉 $U_j$ 后消没仍成立。
+所有胞腔生成元都检测到零｜这对每个 $j$ 都成立，而 $i^*C$ 胞腔，故 $i^*C\simeq0$。
+
+GRWK
+在整数底上检验 $F=\operatorname{fib}(\Theta)$｜先取 Hoyois 的适当生成元。各项随底拉回，由 [G93Z] 只须检验整数底上 $F=\operatorname{fib}(\Theta)$ 在泛点及每个素点的限制。
+泛点为零，特殊点反演 $p$ 后为零｜两类域上的比较都由单位确定。Hoyois 定理 7.12 给出 $\eta^*F=0$ 及 $(i^*F)[1/p]=0$。余下的是特征 $p$ 处的模 $p$ 检验。
++模 $p$ 系数下 $A\otimes F$ 胞腔｜记 $A=\mathrm{H}\mathbb{Z}_{\mathbb Z}\otimes_{\mathbb Z}\mathbb F_p$。Bachmann–Hopkins 的对偶 Steenrod 分解说明 $A\otimes A$ 胞腔。$p$ 在 $A$ 上零伦，故 $A\otimes\mathrm{H}\mathbb{Z}_{\mathbb Z}$ 是其直和项。又 $Q_\infty$ 胞腔，取纤维得 $A\otimes F$ 胞腔。
+由特化检测得 $A_{\mathbb F_p}\otimes i^*F=0$｜对 $A\otimes F$ 用 [G2MH]，得 $A_{\mathbb F_p}\otimes i^*F=0$。因此 $p$ 在 $\mathrm{H}\mathbb{Z}_{\mathbb F_p}\otimes i^*F$ 上可逆，而反演 $p$ 后它为零，故该同调本身为零。
+$\mathrm{H}\mathbb{Z}$-同调为零｜=
+下有界模的检测准则使恒等映射为零｜$i^*F$ 是连合谱间映射的纤维，至少 $(-1)$-连合，且是 $\mathrm{MGL}$-模。用 Hoyois 引理 7.10，取源和靶都为 $i^*F$，得恒等映射为零。任意齐次生成元的情形见 [G2ST] 后的论证。
+
+G2ST
+逐次商 $Q_i$→取余极限→$Q_\infty\simeq H$｜记 $T=\mathbb{T}_S$、$R=\mathrm{MGL}_S$、$H=\mathrm{H}\mathbb{Z}_S$、$f_n=\mathrm{Fil}^n_{\mathrm{slice}}$。对 [G2D5] 的逐次商有 $Q_\infty\simeq H$ [GRWK]。各 $Q_i$ 强有效，负次切片为零，取商所用的正权项不影响零次切片，故 $s^0Q_i\simeq H$。
+$i\ge q>0$→高权无贡献→$s^q Q_i=0$｜固定 $q>0$，设较低权已知。若 $i\ge q$，后面只商去权大于 $q$ 的生成元，故 $s^qQ_i\simeq s^qH=0$。
+低权单项式→乘 $a_i$→含 $a_i$ 的项｜从 $i=q$ 倒推。对第 $i$ 步取切片，得到 $T^i\otimes s^{q-i}Q_{i-1}\to s^qQ_{i-1}\to s^qQ_i$。左项由低权归纳分解，乘 $a_i$ 恰给出含 $a_i$ 的单项式。
+不含 $a_i$→商前已有→给出截面｜右项的单项式在取商前已由 $T^q\otimes R\to R\to Q_{i-1}$ 给出，故提供截面。两类合起来就是只用 $a_i,a_{i+1},\ldots$ 的全部权 $q$ 单项式。定向使换位因子为 $1$，因此退到 $Q_0=R$ 还保留乘法作用。
+$i\ge n-1$→取到 $H$ 的纤维→得到 $f_nQ_i$｜对覆盖，$n\le0$ 时由强有效性即得。若 $n>0$ 且 $i\ge n-1$，$Q_i\to H$ 的纤维由 $T^j\otimes Q_{j-1}$（$j>i$）经扩张和滤过余极限生成。移去 $T^n$ 后仍强有效，而 $H$ 右正交于第 $n$ 有效部分，故该纤维就是 $f_nQ_i$。两条件由 [GQ3J] 在拉回后仍成立。
+较小的 $i$→倒序归纳→覆盖随底拉回｜若 $i<n-1$，$f_nQ_i$ 两端为 $T^{i+1}\otimes f_{n-i-1}Q_i$ 与 $f_nQ_{i+1}$。左端用较小的覆盖指标，右端用倒序归纳，移去 $T^n$ 后由扩张封闭性得强有效性。比较拉回后的列又得基变换。取 $i=0$ 并取相邻覆盖的余纤维，便得到切片的基变换。
+
+GB7A
+先算 $[\mathbb{1},\mathrm{H}\mathbb{Z}_k]=\mathbb Z$｜域上 Nisnevich 覆盖分裂。由 [GFQM]，$\mathrm{KGL}$ 第一覆盖的零层级是 $1$-连合的。取零次切片并用单位的有效性，得到 $[\mathbb{1},\mathrm{H}\mathbb{Z}_k]=K_0(k)=\mathbb Z$，生成元为单位。
+第 $n+1$ 个覆盖不贡献权 $n$ 的映射｜对 $n\ge0$，[G2ST] 把下一覆盖写成 $\mathbb{T}^{n+1}\otimes V$，其中 $V$ 强有效。$(\mathbb G_m,1)\otimes V$ 仍强有效，故由 [GQ66] 在维数零的估计，$[\mathbb{T}^n,\mathbb{T}^{n+1}\otimes V]=0$。
+$[\mathbb{T}^n,\mathrm{MGL}_k]$ 单射到 $\mathrm{L}_n$｜$\mathbb{T}^n$ 是 $n$-有效的，故从它映到 $\mathrm{MGL}_k$ 的群单射到第 $n$ 个切片的相应群，后者由 [G2ST] 和零权计算等于 $\mathrm{L}_n$。
+分类映射逐个单项式给出逆｜把分类映射接在此单射之前，由切片的构造，每个单项式都回到自身。故单射也是满射，分类映射为其逆。
+负权两边都为零｜当 $n<0$ 时，将 $\mathbb{T}^{-n}$ 移到靶上，同一连合界给出零群，正与 $\mathrm{L}_n=0$ 一致。

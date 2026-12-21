@@ -1,0 +1,90 @@
+GQEM
+有理点提升→分裂序列→有限分层｜作仿射加细后取不交并，保留所有域值点的提升。由 BH21 引理 A.1 得有限分裂序列。层片拟紧，截面只经过有限个分支，按其逆像作开闭细分即可。
+层上有截面→删去其余点→分裂加细｜在 $X\setminus Z_{j-1}$ 上取相应的分离平展分支 $V$。截面像在 $V\times_XY_j$ 中开闭，故其补集在 $V$ 中闭。删去补集，给截面像取拟紧开邻域，便得有限表现的平展加细，且在 $Y_j$ 上为同构。
+分层同构→限制到点→剩余域不变｜逐点限制这个同构，便得到保持剩余域的提升。
+
+GP44!
+$x\in U$→沿 $j$ 提升→剩余域不变｜开浸入在像上是同构。
+$x\notin U$→沿 $p$ 提升→剩余域不变｜由 [G6VK] 的第三个条件，$p$ 在闭补集上诱导同构。
+
+GB2H
+空覆盖｜由 BH21 命题 A.2(d)，空覆盖与区分方块生成 Nisnevich 拓扑。
++区分方块｜=
+空集取终对象｜对这两类图，下降分别要求 $\mathcal{F}(\varnothing)$ 为终对象、方块的像为拉回。由 Voevodsky 的下降判据，这两项已经充分。判据只用极限，故也适用于 $\mathcal{D}$ 值预层。
++方块变成拉回｜=
+Nisnevich 下降｜=
+
+GM4Y
+投影可逆⇄区间收缩⇄同伦等价可逆｜$I$ 的收缩使零截面成为投影的同伦逆。反过来，若投影可逆，两端截面就等价，故同伦的映射彼此等价。这认出了首尾两个局部化。
+$I^n$ 可缩→逐次取映射→局部等价｜对预层 $F$，每个 $F\to\underline{\operatorname{Map}}(I^n,F)$ 都是同伦等价。取几何实现得到局部等价，且目标已 $I$-不变（Hoy，引理 4.5），故目标为 $\mathrm{L}_IF$。
+局部化预层→Yoneda→映射生象相同｜于是 $\mathcal{C}/I$ 中从 $X$ 到 $Y$ 的映射生象由局部化的可表预层算得，正是 $(\mathrm{L}_I yY)(X)$。这也是 $\operatorname{Ho}(\mathcal{C},I)$ 的映射生象，而两者对象相同。
+
+G8RU
+$\operatorname{Sing}^{\mathbb A^1}\mathcal{F}$ 的几何实现公式｜记公式右端为 $\mathcal{F}'$。投影 $p$ 与零截面 $s$ 满足 $s^*p^*=\mathrm{id}$。乘法同伦经 $\Delta^1_S\simeq\mathbb A^1_S$ 诱导单纯同伦，故实现后 $p^*s^*\simeq\mathrm{id}$。
+乘法同伦给出不变性｜=
++单形可缩给出局部等价｜另一方面，$\Delta^n_S$ 可缩，故 $\mathcal{F}\to \mathcal{F}(-\times\Delta^n_S)$ 以顶点求值为同伦逆，由 [GP5X] 是局部等价。
+$\mathcal{F}\to \mathcal{F}'$ 仍为局部等价｜局部等价对余极限封闭，且 $\Delta^{\mathrm{op}}$ 弱可缩，故 $\mathcal{F}\to \mathcal{F}'$ 仍是局部等价。结合不变性即得 $\mathcal{F}'\simeq \mathrm{L}_{\mathbb A^1}\mathcal{F}$。
+$\mathcal{F}'$ 满足局部化的万有性质｜=
+
+GZ6S
+交替施行两种局部化｜先施行 $\mathbb A^1$-局部化，再作 Nisnevich 层化，如此交替。奇、偶两个子序列都共尾。
+奇数项对 $\mathbb A^1$ 不变｜奇数项的余极限逐对象计算，仍对 $\mathbb A^1$ 不变。
++正偶数项满足下降｜正偶数项都是层。由 [GB2H]，下降只需检验有限极限，故滤过余极限也满足下降。
+同一余极限同时满足两种局部性｜两条子序列给出同一余极限，而每一步都是母题等价，故所得即 $\mathrm{L}_{\mathrm{mot}}F$。交换起始顺序同理。
+每一步均为母题等价，故得到 $\mathrm{L}_{\mathrm{mot}}F$｜=
+
+GC26
+固定 $X$，令 $K=B(X)$｜因 $B$ 对 $\mathbb A^1$ 不变，$B(X\times\Delta^\bullet_S)$ 等价于常值图 $K=B(X)$。
+把 $B$ 上的拉回看成俯范畴中的积｜于是逐次拉回是 $\mathsf{An}_{/K}$ 中的积。几何实现为筛余极限，保持这种有限积，故 $\operatorname{Sing}^{\mathbb A^1}$ 固定 $B$ 并保持 $B$ 上的拉回。
+几何实现与层化都保持这种拉回｜$B$ 已是层，层化又左正合，故 $\Phi$ 的各次迭代也有此性质。
+滤过余极限与有限极限交换｜由 [GZ6S] 取滤过余极限，利用它与有限极限交换即得断言。取 $G=*$ 就是纤维公式。
+
+G3FX!
+平凡化覆盖的 Čech 脉｜取有限平凡化开覆盖。由下降，底和总空间都能从相应的 Čech 脉恢复。
+各次投影 $U_m\times\mathbb A^n\to U_m$｜每一次的投影都由 [GP5X] 成为母题等价。
+取余极限得 $E\simeq B$（母题意义下）｜左伴随 $\mathrm{L}_{\mathrm{mot}}$ 保持余极限，故从逐次等价得到 $\mathrm{L}_{\mathrm{mot}}E\simeq \mathrm{L}_{\mathrm{mot}}B$。
+
+GX4Z
+无限 Stiefel 概形上的标架｜标架挠子局部平凡，故 $\mathrm{Gr}_r$ 是 $\mathrm{St}_r$ 的 $\mathrm{GL}_r$ 商。只须证明 $\mathrm{St}_r$ 母题可缩。
+把坐标移到偶数位｜令 $u(e_i)=e_{2i}$。当 $t\ne0$ 时，$(1-t)\mathrm{id}+tu$ 把非零向量的末个非零坐标从 $i$ 移到 $2i$，故沿途保持满秩。
+沿直线移到奇数位的固定标架｜再沿直线移到 $(e_1,e_3,\ldots,e_{2r-1})$。两组标架占用互不相交的坐标，故仍不降秩。
+杠构造逐次等价，取商得分类空间｜$\mathrm{L}_{\mathrm{mot}}$ 保持有限积与余极限，故 $\mathrm{St}_r\to *$ 在杠构造上逐次给出母题等价，实现后即得 $\gamma_r$ 的结论。
+
+G6U7
+逐次得到拉回方块｜把仿射 Nisnevich 方块与各个 $\Delta^n_S$ 取积，仍逐次得到切除方块。
++各角的 $\pi_0$ 为常值｜由条件 (ii)，每个角的 $\pi_0$ 在单纯方向上恒定。因此几何实现仍给出拉回，且保持这些连通分支（AHW17，引理 4.2.1）。
+$\operatorname{Sing}^{\mathbb A^1}F$ 保持仿射切除和 $\pi_0$｜=
+Zariski 层化不改变仿射上的值｜由同文引理 5.1.2，再作 Zariski 层化便得到母题局部对象，而仿射上的值不变。故在仿射 $U$ 上，$\pi_0(\mathrm{L}_{\mathrm{mot}}F)(U)=\pi_0F(U)$。
+在仿射 $U$ 上得到所求双射｜=
+
+GB7W!
+向量丛的下降｜$\mathsf{Vect}_r$ 满足 fppf 下降，因而满足仿射 Nisnevich 切除。
++$\mathrm{BQ}_r$｜假设给出仿射上同构类的 $\mathbb A^1$-不变性。
+仿射可表性给出分类映射的双射｜这正是 [G6U7] 的两个假设。
+用 $\mathrm{Gr}_r$ 代替分类空间｜再以 [GX4Z] 识别两个表示对象。
+
+GQ94!
+$X$ 正则 Noether｜正则性给出 $\mathsf{Perf}(X)\simeq \mathsf{D}^b(\mathsf{Coh}(X))$。
+有界 $t$-结构的心为 Noether 范畴｜取有界导出范畴的标准 $t$-结构，心为 $\mathsf{Coh}(X)$。
+$n<0$ 时 $\mathrm{K}_n(X)=0$｜应用 Antieau–Gepner–Heller 的消没定理（AGH19，定理 1.2）。
+
+GW79
+筛余极限把检验化到 $F=\mathrm{L}_Sy(X)$｜可表对象的局部化在筛余极限下生成 [G6QU] 中的母题范畴。闭浸入是整的，故在 $\mathcal P_\Sigma$ 上，$i_*^{\mathrm{pre}}$ 保持母题等价（BH21，命题 2.11）。于是 $\mathrm{L}_S i_*^{\mathrm{pre}}\simeq i_* \mathrm{L}_Z$，由逐对象计算知 $i_*$ 也保持筛余极限。故只须检验 $F=\mathrm{L}_Sy(X)$。
+沿 $y(T)$ 拉回，固定闭部截面 $t$｜把 $i_*^{\mathrm{pre}}y(X_Z)$ 写成可表预层的余极限。拉回保持余极限，只须沿每个 $y(T)$ 检验 $y(X)\sqcup_{y(X_U)}y(U)$ 到它的映射。这相当于给定 $X_T$ 在 $T_Z$ 上的截面 $t$。
+$Y_Z=\varnothing$ 时为一点｜在 $Y\to T$ 上，若 $Y_Z$ 为空，添入的 $y(U)$ 使纤维为一点。
++否则求 $t$ 的延拓｜否则纤维由延拓 $t$ 的截面组成。由光滑性，Nisnevich 局部有延拓并可取平展坐标将它化为零截面。在 Hensel 局部概形上，非空的 $Y_Z$ 含闭点，故给定闭部提升后平展提升唯一。换坐标因而保留层化，纯量乘法把限制为零的截面收缩到零。
+局部收缩给出母题推出方块｜由此得到推出方块。取 $F=i_*G$，则 $j^*F\simeq *$，推出使右边的单位成为等价。由三角恒等式，余单位经 $i_*$ 后也是等价。
+单位与余单位给出 $i_*$ 全忠实｜标准光滑表示可局部提升到 $S$，只须提升方程并反演相应的 Jacobian 子式。因此 $X_Z$ 构成局部基，$i_*$ 检出等价，余单位本身就是等价。
+
+GGF3
+$i^*F$ 为始→次终性→$F\times y(U)\simeq F$｜由 $T_Z=\varnothing$ 当且仅当 $T$ 经 $U$ 分解，知 $i_*\mathbf0_Z\simeq y(U)$。若 $i^*F$ 为始对象，则单位给出 $F\to y(U)$。因 $y(U)$ 次终，$F\times y(U)\simeq F$。
+投影公式→开延拓→得到纤维｜投影公式遂给出 $j_\sharp j^*F\simeq F$。反过来，$U\times_S Z=\varnothing$ 使 $i^*j_\sharp$ 恒取始对象，且 $j^*j_\sharp\simeq\mathrm{id}$，故 $j_\sharp$ 表出纤维。
+消去开部→推出方块→经 $i^*$ 分解｜若保余极限的 $G$ 把开延拓都送到始对象，对 [GW79] 的方块应用 $G$，就有 $G(F)\simeq G(i_*i^*F)$。故 $G$ 反演所有 $i^*$-等价，唯一地经局部化 $i^*$ 分解。这给出余纤维。
+
+GYBP
+把 $Z$ 的平展坐标补成 $X$ 的坐标｜由 Zariski 切除可在 $Z$ 的一点附近工作。把 $Z$ 的平展坐标提升到 $X$，再添上给出余法层一组基的 $c$ 个方程。余法正合列保证所得坐标给出平展映射 $X\to\mathbb A^n_S$，且 $Z$ 是坐标子空间的原像。
+$V$ 平展地映到 $X$｜令 $V=X\times_{\mathbb A^{n-c}_S} Z\simeq X\times_{\mathbb A^n_S}\mathbb A^c_Z$。两个写法分别说明它平展地映到 $X$ 和 $\mathbb A^c_Z$。
++$V$ 平展地映到 $\mathbb A^c_Z$｜=
+在支撑上只保留对角分支｜两边支撑的原像同为 $Z\times_{\mathbb A^{n-c}_S} Z$。所用的平展映射局部取为分离，故对角开闭。删去其余分支，就得到在支撑上为同构的共同平展邻域。
+对形变及两端纤维应用切除｜爆破与严格变换都和这里的平坦基变换相容，故形变空间及两端纤维仍有这样的邻域。由 [G2RX]，各带支撑商都可换成零截面情形。
+零截面的形变为积，投影是共同的逆｜零截面的形变是 $N\times\mathbb A^1$，支撑为零截面与 $\mathbb A^1$ 的积。投影在商上同时给出 $i_0,i_1$ 的同伦逆。

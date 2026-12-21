@@ -1,0 +1,74 @@
+GPF3!
+第 $1$ 层的 $T_{\mathrm{sym}}$｜Day 卷积把层数相加，故第 $m$ 个张量幂只在第 $m$ 层有贡献。
+第 $n$ 层只剩第 $n$ 个对称幂｜取第 $n$ 层时，只有恰好 $n$ 个第 $1$ 层的因子能参与卷积。排列这 $n$ 个因子给出 $\Sigma_n$ 份 $T^{\otimes n}$，取对称幂就是取对角作用的同伦轨道。
+对角作用的同伦轨道为 $T^{\otimes n}$｜用每份的标记 $\sigma$ 的逆置换还原该份中的张量因子。于是 $\Sigma_n$ 只在标记上作自由传递的作用，取同伦轨道后恰剩一份 $T^{\otimes n}$。
+
+GSPX!
+谱的各层→结构等价→逐层描述｜前两项见 [GF9S]。
+交换代数→分次乘法→层间配对｜$E(i)\otimes E(j)\to E(i+j)$ 的构造见 [GUZ8]。
+
+GUGK
+缩积上的置换化为坐标置换｜由 [G7QF]，$\mathbb{T}_S\simeq\mathbb A^1/(\mathbb A^1\setminus0)$。缩积保持余纤维，而各开集 $x_i\ne0$ 覆盖原点的补集，故三重缩积就是 $\mathbb A^3/(\mathbb A^3\setminus0)$，置换作用于坐标。
+初等矩阵在商上同伦于恒等｜$E_{ij}(t\lambda)$ 始终可逆且固定原点，故在商上给出恒等到 $E_{ij}(\lambda)$ 的带基点同伦。
+相邻对换只留下一个负号｜设 $R=E_{21}(-1)E_{12}(1)E_{21}(-1)$。两坐标的对换矩阵为 $R\operatorname{diag}(-1,1)$，故其作用同伦于只改第一个坐标的符号。
+三轮换留下两个负号｜三轮换是两次相邻对换，故同伦于 $\operatorname{diag}(-1,-1,1)=(R\oplus1)^2$。后者又是初等矩阵之积，故同伦于恒等。
+$(R\oplus1)^2$ 仍是初等矩阵之积｜=
+
+GA62!
+拉回保持缩积和 $\mathbb{T}$｜$f^*$ 对称幺半，且 $f^*\mathbb{T}_S\simeq \mathbb{T}_{S'}$。
+形式反演继承反变函子性｜由 [GSG8]，拉回及其复合相容性一起延拓到反演 $\mathbb{T}$ 后的范畴。
+悬挂可逆，故取值于稳定范畴｜悬挂的逆由 $(\mathbb G_m,1)\wedge \mathbb{T}_S^{-1}$ 给出，见 [GZJQ] 后的说明。
+
+GHZE
+伸展范畴具有所需双伴随｜先验证伸展范畴满足 $(I,P)$-双伴随条件，便从始双伴随 $2$-范畴得到比较函子。
+由始性得到比较函子｜=
+对象和 $1$-态射已覆盖，只需比较映射范畴｜比较在对象和 $1$-态射上本质满。固定源 $a$，由 $\mathrm{id}_a$ 生成的自由双伴随函子在 $Y$ 上正是 $\mathsf{Span}_{P,I}(\mathcal{C}_{/a}\times_\mathcal{C} E_{/Y})$（CLL25，定理 3.7）。
+自由双伴随函子给出同一个映射范畴｜这识别了映射范畴，所求延拓遂由始性给出，分解 $e=pi$ 对应 $e_!\simeq p_*i_\sharp$。
+
+G5HN
+局部化给出开闭两部的联合保守性｜对空闭浸入用局部化，全忠实的前推为零，故 $\mathsf{D}(\varnothing)=0$。同理，开补为空的既约化不改变 $\mathsf{D}$，故检查闭部时可以先取既约化。
+爆破外为同构，故比较函子保守｜在抽象爆破方块中，$p$ 在开补上为同构。由开闭两部联合保守，$F=(p^*,i^*)$ 保守。对粘合数据 $k^*A\simeq C\simeq q^*B$，其右伴随为 $G=p_*A\times_{(iq)_*C}i_*B$。
+闭部由基变换恢复 $B$｜拉回正合。由右基变换与 $i_*$ 全忠实，$i^*G\simeq q_*C\times_{q_*C}B\simeq B$，故 $k^*p^*G\simeq q^*B\simeq k^*A$。
++开部恢复 $h^*A$｜开部上两项闭支撑对象都消失，右基变换和 $p|_U$ 为同构又给出 $h^*p^*G\simeq h^*A$。
+在 $\widetilde X$ 上两部合起来恢复 $A$｜于是余单位在两分量上都为等价。结合保守性即得下降。Nisnevich 情形改用左伴随和左基变换作对偶论证。
+余单位可逆，比较函子为等价｜=
+
+G9KW
+给开延拓加基点｜带基点的开延拓为 $j_\sharp^{\mathrm{pt}}G=j_\sharp G\sqcup_{j_\sharp *}*$。基点是终态射的截面，故粘贴推出方块后，$j_\sharp^{\mathrm{pt}}j^*F\to F$ 的余纤维正是 [GW79] 的推出 $i_*i^*F$。
+开延拓的余纤维是 $i_*i^*F$｜=
+比较缩积前后的余纤维｜把此列与 $K$ 作缩积。开延拓的投影公式识别前两项，因而也识别余纤维。代入 $F=i_*G$，由全忠实性得 $(i_*G)\wedge K\simeq i_*(G\wedge i^*K)$。
+取 $K=\mathbb{T}_X$，把整列稳定化｜取 $K=\mathbb{T}_X$，各函子都与缩积 $\mathbb{T}$ 交换。由 [GBEZ] 逐层稳定化，得纤维列 $j_!j^*E\to E\to i_*i^*E$。$i_*$ 和 $j_!$ 的全忠实性也随之保留。
+第一列识别 $\ker j^*$｜第一列把 $\ker j^*$ 识别为 $i_*$ 的像。
++右伴随给出第二列｜对自函子列取右伴随得 $i_*i^!E\to E\to j_*j^*E$，而 $j^*j_*\simeq\mathrm{id}$ 给出 $j_*$ 的全忠实性。
+
+GKAC
+$f\dashv g$→后复合→全体比较可逆｜若 $f\dashv g$，则 $G_Z=g_*$，比较由结合律给出。取 $h=f$，在 $\mathrm{id}_Y$ 处求值就得到 (ii)。
+局部比较→提升 $\mathrm{id}_f$→第一三角式｜反过来，令 $g=G_Y(\mathrm{id}_Y)$，取余单位 $\epsilon:fg\to\mathrm{id}_Y$。$gf\to G_X(f)$ 伴随于 $\epsilon f$，故 (ii) 使 $\mathrm{id}_f$ 的伴随提升为 $\eta:\mathrm{id}_X\to gf$，满足 $(\epsilon f)(f\eta)=\mathrm{id}_f$。
+第一三角式→互换律→第二三角式｜在同伦 $2$-范畴中，由互换律得 $\epsilon(fg\epsilon)(f\eta g)=\epsilon(\epsilon fg)(f\eta g)=\epsilon$。经伴随双射即得 $(g\epsilon)(\eta g)=\mathrm{id}_g$，故 $f\dashv g$。
+
+GXXL
+$\mathsf{D}$-光滑→自身基变换→核有右伴随｜把 $\mathbb{1}_X$ 看作核 $X\to Y$。从 $Y$ 和 $X$ 出发的后复合分别是 $f_!$ 和 $\pi_{1!}$。由 [GKCC] 对 $f$ 自身作基变换，$\pi_2^*f^!\mathbb{1}_Y\simeq\pi_1^!\mathbb{1}_X$，故 [GKAC] 给出 $\mathbb{1}_X\dashv f^!\mathbb{1}_Y$，右端可逆。
+可逆右伴随→拉回核→$\mathsf{D}$-光滑｜反之，把 $\mathbb{1}_X\dashv\omega_f$ 送入 $\Psi_{\mathsf{D},Y}$，得 $f^!\simeq\omega_f\otimes f^*$。拉回核保持伴随，故任意基变换后此式仍成立，扭转由可逆的 $\omega_f$ 拉回。
+
+GFN3!
+核的自对偶→交换伴随→二次对偶｜在核的自对偶下，$A\dashv\mathsf{SD}_f(A)$ 给出 $\mathsf{SD}_f(A)\dashv A$。原紧情形对偶。
+核的伴随→展开 $\Psi$→映射对象公式｜施以 $\Psi_{\mathsf{D},Y}$，再用 $f_!\dashv f^!$ 和张量与内部同态的伴随识别右伴随。
+
+GXDV
+计算与核 $A$ 后复合的右伴随｜记 $H$ 为内部映射对象。按 [GKAC]，只须算出后复合的右伴随 $G_Z$，在目标的恒等核处求值，再从源的恒等核检验比较映射。
+温滑方向 $X\to Y$｜温滑情形下，先张量再作例外前推，故 $G_Z(M)=H(\mathrm{pr}_X^*A,\mathrm{pr}_Z^!M)$。代入 $Z=Y,M=\mathbb{1}_Y$ 得 $H(A,f^!\mathbb{1}_Y)$。
++原紧方向 $Y\to X$｜原紧情形下，先拉回再张量，故 $G_Z(M)=\mathrm{pr}_{Z*}H(\mathrm{pr}_X^*A,M)$。代入 $Z=X,M=\Delta_{f!}\mathbb{1}_X$，交换因子后即得题中的 $\mathsf{PD}_f(A)$ 公式。
+从对角核检验｜前一情形取 $G_X(A)$，交换两投影不改变对角核，故从 $\Delta_{f!}\mathbb{1}_X$ 检验恰得 (i)。
++从 $\mathbb{1}_Y$ 检验｜后一情形比较 $f_!(G_X(\mathrm{id}_X)\otimes A)$ 与 $G_Y(A)=f_*H(A,A)$，从 $\mathbb{1}_Y$ 检验便是 (ii)。
+伴随与前复合相容，得到一般的 $Z$｜两处的一般公式都由 [GKAC] 的 (iii) 对核 $M$ 作前复合得到。
+
+GMD9!
+原紧自反性｜由 [GFN3] 的 (ii)，$\mathsf{PD}_f(\mathsf{PD}_f(B))\simeq B$，故右边化为 $f_!(B\otimes A)$ 的对偶。
+投影公式的伴随形式｜该对偶等价于 $f_*\underline{\operatorname{Map}}(B\otimes A,f^!\mathbb{1}_Y)$。
+张量与内部同态伴随，认出 $\mathsf{SD}_f(A)$｜用 [GFN3] 的 (i) 将内部的 $\underline{\operatorname{Map}}(A,f^!\mathbb{1}_Y)$ 认作 $\mathsf{SD}_f(A)$。
+
+GSDE
+对角 $\mathsf{D}$-平展｜由对偶性只证平展情形的 (b) 推出 (a)。对角平展给出 $\Delta_f^!\simeq\Delta_f^*$。
+沿对角限制温滑判据｜对 [GXDV] 中 $A=\mathbb{1}_X$ 的比较映射施以 $\Delta_f^!$，所得正是 $f^!\mathbb{1}_Y\to f^*\mathbb{1}_Y$。
+在单位对象上已经是等价｜由 (b)，再从 $\mathbb{1}_X$ 取映射生象仍为等价，故 $\mathbb{1}_X$ 温滑，且扭转为单位，得证。
+$\mathbb{1}_X$ 温滑，扭转平凡｜=

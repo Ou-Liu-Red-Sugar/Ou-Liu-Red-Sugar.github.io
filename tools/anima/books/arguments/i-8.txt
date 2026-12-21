@@ -1,0 +1,139 @@
+GGVV
+局部化→分子分母同乘→幂零元可提升｜若 $(a/s)^n=0$，取 $t\in S$ 使 $ta^n=0$，则 $a/s=(ta)/(ts)$ 且 $(ta)^n=0$。故幂零根与局部化交换。
+各片既约→各幂仍生成 $1$→整体既约｜反向，幂零元在每片为零，故分别被 $f_i$ 的某个幂杀掉。这些幂仍生成单位理想，否则某个极大理想含全部 $f_i$，故该元为零。
+
+G8SM
+将仿射开覆盖加细为有限主开覆盖｜若 $\operatorname{Spec}(A)$ 被既约仿射开覆盖，取有限主开加细。对 $D_A(f)\subseteq\operatorname{Spec}(B)$，有 $D_A(f)=D_B(f)$。
+在两张图中局部化得到同一环｜故 $A_f\simeq B_f$ 既约，由 [GGVV] 得 $A$ 既约。
+开限制取主开，整体合并各片的覆盖｜开子概形可用原仿射图内的主开覆盖。反向合并各片的既约仿射开覆盖即可。
+
+G65L!
+$Z$ 既约⇄开局部性⇄各商环既约｜沿仿射图拉回 $Z$，再用 [G8SM]。
+商环既约⇄无非零幂零元⇄理想为根理想｜@1
+
+GTU2!
+仿射开上由闭集确定唯一根理想｜在 $\operatorname{Spec}(A)$ 上取闭集中全部素理想的交。
+交叠上两根理想给出同一闭集｜由 [GRTP]，限制到交叠中的仿射开图仍是根理想，故它们相等。
+唯一粘合得到既约闭子概形｜@1
+
+GUQD!
+既约环 $B$ 消去 $\operatorname{Nil}(A)$｜相容仿射图上的同态 $A\to B$ 将幂零元送到既约环中的零元。
+取商后的唯一分解逐片粘合｜@1
+
+GTSW
+用一份仿射开覆盖定义 $\widehat P$｜规定 $X$ 有满足 $P$ 的仿射开覆盖时 $\widehat P(X)$ 成立。
+主开加细验证仿射情形｜若 $X=\operatorname{Spec}(A)$，如 [G8SM] 取有限主开加细，利用 $A_f\simeq(A_i)_f$ 先局部化再检验覆盖，得 $P(A)$。反向用单片覆盖。
+开局部性决定唯一推广｜开限制用图内主开覆盖，粘合时合并各片的覆盖。仿射情形已定，故推广唯一。
+
+GLT7!
+理想由收缩扩张而来→局部化→仍有限生成｜局部化环的理想可由它在原环中的原像生成。
+各片升链稳定→取共同指标→整体升链稳定｜@1
+
+GGW9!
+环的 Noether 性是局部性质｜局部化中的理想都由原环理想扩张而来，故局部化保留 Noether 性。反过来，在有限主开覆盖上取升链各自稳定的指标，再取最大值即可，见 [GLT7]。
+推广到概形得到局部 Noether 性｜@1
+
+GMKW!
+仿射交拟紧→检验对角→$X$ 拟分离｜Noether 仿射图中的开子集拟紧，对两图之交应用 [GM7T]。
+局部有限型→仿射计算→局部有限表现｜在相容仿射图上，Noether 环的有限型代数仍为 Noether 环，且由 [GEGL] 有限表现。
+有限型→拟紧与拟分离→有限表现｜@1
+
+G455!
+对可约闭集分成两个真闭子集｜若两者都是有限个不可约闭集的并，则原闭集也如此。空集与不可约闭集给出归纳起点。
+Noether 归纳得到有限个不可约闭集｜@1
+取其中的极大元得到全部不可约分支｜任一不可约子集都落在这有限族的某一项里，故无遗漏。
+
+GES9!
+非空仿射开上的坐标环是整环｜@1-2
+泛点的茎是分式域｜在泛点处局部化就是将所有非零元变为可逆元。
+开集截面嵌入函数域｜@3
++各点的茎共享分式域｜对整环作素局部化后再取分式域，所得域不变。
+
+GQ9H
+局部化使 $\sqrt{(f)}=\mathfrak m$｜在 $\mathfrak p$ 处局部化，记所得环为 $R$。此时 $\sqrt{(f)}=\mathfrak m$。对 $\mathfrak q\subsetneq\mathfrak m$，只需证 $\mathfrak q$ 极小。
+符号幂可消去 $f$｜记 $Q_n$ 为 $\mathfrak q^nR_{\mathfrak q}$ 在 $R$ 中的收缩。因 $f\notin\mathfrak q$，$fc\in Q_n$ 就蕴含 $c\in Q_n$。
++模去 $f$ 后降链稳定｜由 [G9FN]，$R/(f)$ 满足降链条件。等 $Q_n$ 的像稳定后，把 $a\in Q_n$ 写成 $b+fc$，其中 $b\in Q_{n+1}$，便得 $Q_n=Q_{n+1}+fQ_n$。
+第一次 Nakayama 使相邻符号幂相等｜对有限模 $Q_n/Q_{n+1}$ 用 Nakayama 引理即得 $Q_n=Q_{n+1}$。
+第二次 Nakayama 使局部化后的幂为零｜在 $R_{\mathfrak q}$ 中这变为相邻普通幂相等。再用 Nakayama 引理得 $\mathfrak q^nR_{\mathfrak q}=0$。故 $\mathfrak q$ 极小，$\dim R\le1$。
+分支余维为零或一｜余维为零正对应环境的极小素理想。既约化嵌入各极小素理想对应的分式域之积，故避开它们时乘以 $f$ 单射。反之，若 $f$ 落在某一极小素理想中，在该处局部化所得的域中 $f$ 为零，乘法不可能单射。
+
+GPZE
+在 $K$ 的泛点处局部化｜令 $R=A_{\mathfrak p}$，只须证商去一个 $f\in\mathfrak m$ 时维数至多降一。取长 $d\ge1$ 的素理想链，以 $\mathfrak p_d=\mathfrak m=\mathfrak q_d$ 收尾。
+从右向左构造含 $f$ 的严格链｜已知 $\mathfrak p_i\subsetneq\mathfrak q_{i+1}$。若 $f\in\mathfrak p_i$，取 $\mathfrak q_i=\mathfrak p_i$。否则在 $\mathfrak q_{i+1}$ 内取含 $\mathfrak p_{i-1}+(f)$ 的极小素理想 $\mathfrak q_i$。
+主理想定理排除相邻两项相等｜模去 $\mathfrak p_{i-1}$ 后，由 [GQ9H]，$\mathfrak q_i$ 高度至多一，$\mathfrak q_{i+1}$ 下方却已有两步。故 $\mathfrak p_{i-1}\subsetneq\mathfrak q_i\subsetneq\mathfrak q_{i+1}$，可继续选到 $\mathfrak q_1$。
+每商去一个方程至多降一维｜所得链在 $R/(f)$ 中长 $d-1$。逐次商去 $n$ 个方程，便得所求余维估计。
+
+GJSQ
+只剩闭点→高度定理→$n\ge d$｜由 [GPZE]，只剩闭点时 $d=\dim R\le n$。取极大理想的有限生成元可知 $d$ 有限。
+最长链的首项→素理想回避→商环降维｜若 $d>0$，最长链的首项是极小素理想，只有有限个且均小于 $\mathfrak m$。由 [GVLS] 取 $f\in\mathfrak m$ 避开它们，故 $\dim(R/(f))<d$。
+商环归纳→提升并添 $f$→至多 $d$ 条｜对商环归纳，提升所得方程再添上 $f$ 即可。零维时取空族。
+
+GBFS!
+在 $A_{\mathfrak p}$ 中取 $n$ 个参数｜由 [GJSQ] 取参数系，分母是单位，故只留分子不会改变所生成的理想。
+收缩素理想得到极小性｜@1
+
+GL4K!
+根理想等于 $\mathfrak p$ 时只有一个分支｜$V(f_1,\ldots,f_n)=V(\mathfrak p)$，且右边不可约。
+高度定理给出 $\operatorname{ht}(\mathfrak p)\le n$｜@1
+
+GF4Y
+上界用参数，先切到闭纤维｜记 $A=\mathcal O_{X,x}$，$B=\mathcal O_{Y,y}$，$r=\dim A$，$s=\dim B/\mathfrak mB$。取 $A$ 的 $r$ 个参数。它们生成的理想含 $\mathfrak m$ 的某个幂，故扩张到 $B$ 后与 $\mathfrak mB$ 定义同一闭集。
+提升纤维的参数得到上界｜再从闭纤维提升 $s$ 个参数，就只剩闭点。由 [GJSQ]，$\dim B\le r+s$。
+平坦时用局部忠实平坦得到下行｜若 $A\to B$ 平坦，在一对收缩对应的素理想处局部化，所得平坦局部同态由 [GYCP] 忠实平坦。素谱满射，故可从指定的上方点逐步下行。
+从纤维链的起点向下接上基底链｜在纤维中取长 $s$ 的链，其起点收缩为 $\mathfrak m$。从这里向下提升基底中长 $r$ 的链，每步收缩后严格，故拼出长 $r+s$ 的链，得到等号。
+
+GBW5
+平坦多项式扩张→纤维高度至多一→维数上界｜逐仿射图只须添加一个变量。由平坦性和 [GF4Y]，上方素理想的高度是基底高度与纤维高度之和。纤维环 $\kappa(\mathfrak p)[t]$ 是主理想整环，故后者至多一。
+取纤维的原点→高度恰为一→达到上界｜对每个 $\mathfrak p$ 取 $\mathfrak p A[t]+(t)$，纤维高度恰为一。取上确界，再对变量个数归纳即可。
+
+GUR3
+把代数关系改写成首一方程｜取非空仿射图 $\operatorname{Spec}(A)$。若生成元有关系 $F$，取 $N$ 大于各变量的次数，以 $x_i=y_i+x_n^{N^i}$ 代换前 $n-1$ 个变量。不同单项式贡献的最高次数有不同的 $N$ 进制表示，故首项不抵消。除以首项系数，$x_n$ 就满足首一方程。
+归纳得到有限整扩张 $P\subseteq A$｜归纳得多项式子环 $P=k[t_1,\ldots,t_d]$，使 $A$ 为有限 $P$-模。整扩张可上行，严格链收缩后仍严格，故 $\dim A=d$。分式域扩张代数，故超越次数也为 $d$。
+整闭性允许固定末项下行｜固定 $\mathfrak p$，令 $\mathfrak q=\mathfrak p\cap P$。$P$ 是唯一分解整环，因而整闭。由下行定理，二者高度相同。取商后仍为整扩张，故两商环分式域的超越次数同为某个 $r$。
++将超越基中的 $r$ 个变量并入系数域｜重排变量使前 $r$ 个的像构成超越基。反演它们所生成的多项式环的非零元，不损失 $\mathfrak q$ 以下的链，所得 $K[t_{r+1},\ldots,t_d]$ 维数为 $d-r$。
+逐一加入代数关系，数得高度 $d-r$｜从 $K$ 起，逐一加入其余变量，把各阶段映到 $\operatorname{Frac}(P/\mathfrak q)$ 的核扩张到全环。商仍为整环上的多项式环，每步新变量都带来一个此前不成立的代数关系，故得到长 $d-r$ 的严格素理想链，达到上界。
+用 $Z$ 泛点所在仿射图读出余维｜由 [GES9]，各非空仿射图共享函数域，故 $\dim X=d$。在含 $Z$ 泛点的图上赋予 $Z$ 既约结构，同理有 $\dim Z=r$，而 $\operatorname{codim}(Z,X)=\operatorname{ht}\mathfrak p=d-r$。
+
+GKHG!
+$\varepsilon^2=0$，只从一个因子取一次项｜@1
+同一变量出现 $m_i$ 次就有 $m_i$ 种选法｜@2
+对所有变量和单项式求和｜@3
+
+GBYY!
+提升唯一写作 $a+b\varepsilon$｜$a\in X(k)$ 已经消去了各方程的常数项。
+一次项消失等价于 $\operatorname{Jac}(a)b=0$｜由 [GKHG]，每条方程的一次项正好给出 Jacobi 矩阵的一行作用于 $b$ 的结果。
+
+GF4E!
+余切空间的一组基提升到 $\mathfrak m$｜Nakayama 引理保证提升后生成 $\mathfrak m$，反过来生成元的像必张成余切空间。
+极大理想的最少生成元数不小于维数｜@1
+
+GSD2!
+避开极小素理想→链下添一项→维数上界｜商环中的链拉回后，首项含 $f$，故其下还有严格更小的素理想。
+提升参数系→添入 $f$→维数下界｜提升商环的参数系再添 $f$，由 [GJSQ] 得 $\dim R\le\dim(R/(f))+1$。
+非零因子→局部化检验→避开极小素理想｜@2
+
+GHJJ!
+下一项在前一步的商环中为非零因子｜这是正则序列对每一项的要求。
+每商去一项，维数下降一｜@1
+
+GT2W!
+$f_1$ 非零且环为整环｜当 $d>0$ 时，$f_1$ 在余切空间中的像属于一组基，故非零。
+商环维数降一｜对非零因子 $f_1$ 应用 [GSD2]。
++余切空间维数降一｜商去 $f_1$ 相当于在余切空间中除去一个基向量。
+商环仍正则，可对余下参数归纳｜@1
+
+GPKA
+令 $N=\bigcap_n\mathfrak m^n$｜对 $N\subseteq R$ 用 Artin–Rees 引理，取 $n=c+1$，得 $N\cap\mathfrak m^{c+1}=\mathfrak m(N\cap\mathfrak m^c)$。
+Artin–Rees 给出 $N=\mathfrak m N$｜两处交都等于 $N$，故 $N=\mathfrak mN$。
+有限生成性使 Nakayama 引理适用｜由 Noether 性，$N$ 有限生成，故为零。
+
+GDES!
+DVR→极大理想主→一维正则｜DVR 是非域的局部主理想整环，唯一非零素理想是主极大理想。
+一维正则→取最大整除幂→DVR｜@1
+
+GUMV
+在 $A/(a)$ 中检测 $b/a\notin A$｜一般判别法用原书所引的 Stacks Project，Tag 031S。下面证整环的交公式。设 $A$ 正规，高度一处由 [GQNB] 得 DVR。若 $b/a\notin A$，则 $b$ 在 $A/(a)$ 中的像 $\bar b$ 非零。
+在非零倍数中选取零化理想极大者｜在 $\bar b$ 的非零倍数中，由 Noether 性可选 $\bar e=r\bar b$，使 $\mathfrak p=\operatorname{Ann}(\bar e)$ 在这些零化理想中极大。若 $u\notin\mathfrak p$，则 $u\bar e$ 的零化理想仍为 $\mathfrak p$，故 $\mathfrak p$ 为素理想，且 $\bar e$ 在该处局部化后仍非零。
+行列式论证迫使极大理想为主理想｜在 $B=A_{\mathfrak p}$ 中令 $z=rb/a$，则 $z\notin B$ 且 $z\mathfrak m\subseteq B$。若 $z\mathfrak m\subseteq\mathfrak m$，由 [GQNB] 的行列式论证和整闭性得 $z\in B$，矛盾。故 $z\mathfrak m=B$，即 $\mathfrak m=(z^{-1})$。
+在高度一处仍检测到 $b/a\notin A_{\mathfrak p}$｜因 $0\ne a\in\mathfrak m$，由 [GQ9H] 知 $\dim B=1$。而 $rb/a\notin B$，故 $b/a$ 也不在 $B$ 中，交公式得证。
+反向用 DVR 的整闭性｜反过来，在 $A$ 上整的分式落入每个高度一处的 DVR，故由交公式落入 $A$。

@@ -23,6 +23,8 @@ hugo --minify --destination /path/to/preview --noBuildLock
 python -B tools/anima/books/check.py /path/to/preview
 node tools/anima/test_books.cjs /path/to/preview
 node tools/anima/test_books.cjs /path/to/preview --webkit
+node tools/anima/test_proof_views.cjs /path/to/preview
+node tools/anima/test_proof_views.cjs /path/to/preview --tags --webkit
 node tools/anima/test_book_layout.cjs /path/to/preview
 node tools/anima/test_book_layout.cjs /path/to/preview --webkit
 node tools/anima/test_inverse.cjs /path/to/preview
@@ -88,10 +90,32 @@ when a chapter is split. Use the compiled link check after moving text.
 
 `books/wording.tsv` contains exact TeX edits and paragraph breaks for
 later transfer to the manuscripts. Each original clause must still
-match. `books/readings_i.py` and `books/briefs.py` hold the hand-edited
-short proofs. Each graph node addresses one of those paragraphs.
-The full proof always comes from the source. Review both graph and
-text when changing a mathematical argument.
+match. The default proof always comes from the source. The original ten
+annotated readings use `books/readings_i.py` and `books/briefs.py`. Other
+proofs are in `books/arguments/*.txt`, grouped by volume and chapter.
+
+Each record begins with its Tag. Append `-2` for a second proof of the
+same statement. Use `!` after the key when the book is already concise.
+Readers then see just the original and its graph. A blank line ends the
+record. Each `label｜explanation` supplies a graph target. The explanations
+in order also form the short proof when enabled.
+
+* For a chain, give each inference a line. Prefix the second branch
+  of a pair with `+`. Two consecutive pairs connect in parallel. A single
+  node following a pair takes both as inputs.
+* For individually labelled implications, write each label as
+  `premise→reason→conclusion` or `condition⇄reason⇄criterion`.
+* Write inline TeX between dollar signs. In an explanation, `[GUTH]` links
+  to a Tag and `[GUTH|text]` supplies custom link text. Use `¶` for a
+  paragraph break within a step, `=` to share the preceding explanation,
+  or, in a graph-only record, `@2-3` to quote source blocks 2 through 3.
+  Check those positions when the manuscript changes.
+
+Run `books/check.py` on the build to compare the chapter and Tag versions.
+`test_proof_views.cjs` checks every switch and node, measures the short
+versions against their originals, and exercises Copy for Agent with
+`--tags`. Use `BOOK_KEYS=i-1,ii-2` to restrict a local run. Review the
+mathematical content of the graph and the continuous proof together.
 
 ## Stable references
 

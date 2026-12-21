@@ -16,6 +16,44 @@ def run(dest):
     anchors={};links=collections.defaultdict(dict)
     def report(k,f):
         failures[k].append(f)
+    chapter_proofs={}
+    def readings(article,key,tag):
+        signatures={}; occurrence=collections.Counter()
+        for proof in article.xpath('.//details[@data-owner]'):
+            owner=proof.get('data-owner')
+            if tag and tag!=owner:continue
+            occurrence[owner]+=1
+            name=owner+('-'+str(occurrence[owner]) if occurrence[owner]>1 else '')
+            if not proof.xpath('./div[@class="b-argument"]/*'):report('empty proof',(key,name))
+            panels=proof.xpath('./div[@data-variants]')
+            if len(panels)!=1 or panels[0].get('data-variants')!=name:
+                report('missing or misplaced proof views',(key,name));continue
+            panel=panels[0]
+            modes=panel.xpath('.//button/@data-mode')
+            if modes not in (['original','graph'],['original','brief','graph']):
+                report('proof modes',(key,name,modes))
+            steps=panel.xpath('.//*[@data-step]')
+            indexes=[str(i) for i in range(len(steps))]
+            nodes=panel.xpath('.//button[@data-node]')
+            if (len(steps)<2 or [s.get('data-step') for s in steps]!=indexes or
+                    {n.get('data-node') for n in nodes}!=set(indexes)):
+                report('orphaned step',(key,name))
+            for i,n in enumerate(nodes,1):
+                if any(not x.isdigit() or not 1<=int(x)<i for x in n.get('data-from','').split()):
+                    report('proof dependency',(key,name,i))
+            if any(not x.text_content().strip() and not x.xpath('.//img') for x in steps+nodes):
+                report('empty step',(key,name))
+            signatures[name]=(modes,[(n.get('data-node'),n.get('data-from')) for n in nodes],
+                              [x.text_content() for x in nodes+steps],panel.xpath('.//@data-ref'))
+            if not tag:
+                counts['brief' if 'brief' in modes else 'original and graph']+=1
+                counts['graph nodes']+=len(nodes)
+                counts['explanations']+=len(steps)
+                if name in chapter_proofs:report('duplicate proof key',(key,name))
+                chapter_proofs[name]=signatures[name]
+        if tag:
+            expected={k:v for k,v in chapter_proofs.items() if k.split('-')[0]==tag}
+            if signatures!=expected:report('chapter and tag proof views differ',tag)
     def path(key):
         return dest / key.lstrip('/') / 'index.html' if key.endswith('/') else dest/key.lstrip('/')
     def audit(key,tag='',volume=False):
@@ -40,6 +78,7 @@ def run(dest):
             report("structure",key)
         else:
             article=body[0]
+            readings(article,key,tag)
             codes=article.xpath('.//*[@data-tag]/@data-tag')
             if tag:
                 if tag not in codes:report("wrong entry",(key,codes[:2]))
@@ -59,8 +98,6 @@ def run(dest):
                         report("invalid MathML structure",(key,node.tag,len(node),node.text_content()[:42]))
                 if article.xpath('.//math[not(.//annotation)]'):report('formula without TeX',key)
                 for broken in article.xpath('.//merror|.//*[contains(@class,"katex-error")]'):report('invalid formula',(key,broken.text_content()[:80]))
-                for proof in article.xpath('.//details[@data-owner]'):
-                    if not proof.xpath('./div[@class="b-argument"]/*'):report('empty proof',(key,proof.get("id")))
                 for bad in re.findall(r'\\(?:begin|end|tag|label|textit|cite|ref|emph|textbf|index|footnote|item|footnotetext)\b|@@\w+@@',' '.join(article.xpath('.//text()[not(parent::annotation)]'))):
                     report("leftover markup",(key,bad))
         for value in root.xpath('.//a/@href | .//img/@src'):

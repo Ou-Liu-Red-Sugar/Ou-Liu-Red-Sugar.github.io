@@ -100,7 +100,16 @@ function initDialogs(){
 }
 function handleLocation(){
   const key=location.hash.slice(1);
-  const dest=target(key);
+  let dest=target(key);
+  // A link to a chosen step should land on its diagram, even after a long statement.
+  const query=new URLSearchParams(location.search);
+  const view=query.get("view");
+  const id=query.get("proof")||key||page?.dataset.single;
+  if(page&&id&&(view==="graph"||view==="brief")){
+    const panel=inText("[data-variants]").find(n=>n.dataset.variants===id&&n.dataset.view===view);
+    const host=panel?.parentElement;
+    if(host&&(!key||key===host.dataset.owner||dest===host))dest=host;
+  }
   if(!dest){
     // Existing deep links used to share their chapter URL with §1.
     const moved=safeUrl(page?.dataset.moved||"");
@@ -113,6 +122,11 @@ function handleLocation(){
   for(let p=dest.parentElement;p;p=p.parentElement)if(p.matches("details"))p.open=true;
   if(params.has("diagram")&&page?.querySelector("figure[data-geometry]"))return;
   dest.scrollIntoView({block:"start",behavior:"instant"});
+  if(dest.matches(".b-proof[data-view=graph]")){
+    const choice=one(":scope>[data-variants] [data-node][aria-pressed=true]",dest);
+    if(choice&&choice.getBoundingClientRect().bottom>innerHeight-90)
+      choice.scrollIntoView({block:"center",behavior:"instant"});
+  }
 }
 function glossary(){
   const input=one("[data-term-filter]");
@@ -310,11 +324,14 @@ function getChapter(url){
 const tagLink=key=>new URL(base+"tag/"+key+"/",location.origin).href;
 const isTag=k=>/^G[A-Z0-9]{3}$/.test(k);
 const absoluteLink=(node)=>new URL(node.getAttribute("href"),location.href).href;
-const tagProof=(node)=>{
-  let proof=node?.nextElementSibling;
-  if(proof?.matches(".b-supplement"))proof=proof.nextElementSibling;
-  return proof?.matches("details.b-proof")&&proof.dataset.owner===node.dataset.tag?proof:null;
-};
+function tagProofs(node){
+  const proofs=[];
+  // Preparatory paragraphs and even another numbered example can intervene.
+  for(let n=node?.nextElementSibling;node?.dataset.tag&&n;n=n.nextElementSibling){
+    if(n.matches("details.b-proof")&&n.dataset.owner===node.dataset.tag)proofs.push(n);
+  }
+  return proofs;
+}
 function fragment(...nodes){
   const box=document.createElement("div");
   for(const n of nodes)if(n)box.append(n.cloneNode(true));
@@ -348,6 +365,7 @@ function tex(node){
   if(node.matches(".b-foot"))return "[注 "+plain(node)+"]";
   const s=Array.from(node.childNodes,tex).join("");
   if(node.matches(".b-number"))return " "+s;
+  if(node.matches(".b-section-no"))return s+" ";
   if(node.matches("summary"))return "\n"+s+"\n";
   if(node.matches("li")){
     const n=Array.from(node.parentElement.children).indexOf(node)+1;
@@ -381,7 +399,7 @@ function copyText(nodes,edition="visible"){
   for(const x of all("template,.b-vocab,.b-loc,.a-switch,.b-companion,.b-zoom:not(.b-art .b-zoom)",c))x.remove();
   for(const proof of all(".b-interactive",c)){
     const mode=edition==="source"?"original":proof.dataset.view;
-    const variants=one("[data-variants]",proof),source=one(":scope>.b-argument",proof);
+    const variants=one(":scope>[data-variants]",proof),source=one(":scope>.b-argument",proof);
     if(!variants||!source)continue;
     if(mode==="original"){
       variants.remove();source.hidden=false;
@@ -398,7 +416,8 @@ function copyText(nodes,edition="visible"){
           }
           if(button.getAttribute("aria-pressed")==="true")item.prepend("〔当前节点〕");
           const i=list.children.length;
-          if(i>=2&&button.matches(".a-result,.a-goal"))item.append("（由 "+(i-1)+"、"+i+" 得到）");
+          if(button.dataset.from)item.append("（由 "+button.dataset.from.replaceAll(" ","、")+" 得到）");
+          else if(i>=2&&button.matches(".a-result,.a-goal"))item.append("（由 "+(i-1)+"、"+i+" 得到）");
           list.append(item);
         }
         diagram.replaceWith(list);
@@ -445,7 +464,18 @@ function packet(content,start){
     const address=new URLSearchParams(location.search);
     if(!experiment)address.delete("test");
     if(!one(".a-disks",content))for(const x of ["lat","theta","hemi","flip"])address.delete(x);
-    if(address.get("proof")!==key||(!one(".b-interactive",content)&&!one("[data-step]",content))){
+    const view=content.dataset.proof;
+    if(view){
+      if(content.dataset.mode==="original"){
+        address.delete("view");
+        if(view===key)address.delete("proof");else address.set("proof",view);
+      }else{
+        address.set("proof",view);address.set("view",content.dataset.mode);
+      }
+      if(content.dataset.node)address.set("node",content.dataset.node);else address.delete("node");
+    }
+    const current=address.get("proof")?.split("-")[0];
+    if(current!==key||(!one(".b-interactive",content)&&!one("[data-step]",content))){
       for(const x of ["proof","view","node"])address.delete(x);
     }
     if(!one("[data-geometry]",content))address.delete("diagram");
@@ -456,7 +486,9 @@ function packet(content,start){
     const scene=one("[data-scene]:not([hidden])",experiment)?.dataset.scene;
     if(scene)url.searchParams.set("test",scene);
   }
-  url.hash=experiment?"experiment":start?.id||key||page.dataset.entry||"";
+  const ownerId=url.searchParams.get("proof");
+  const part=ownerId&&inText("[data-variants]").find(p=>p.dataset.variants===ownerId);
+  url.hash=experiment?"experiment":(part&&ownerId!==key?part.parentElement.id:start?.id||key||page.dataset.entry||"");
   const lines=["# 刘欧《几何生象》 · "+root.dataset.title+" · "+page.dataset.name];
   if(isTag(key))lines.push("Tag "+key+"  "+tagLink(key));
   lines.push("原文  "+url.href);
@@ -477,6 +509,24 @@ function packet(content,start){
   if(refs.size)lines.push("","## 文中引用",...refs.values());
   return lines.join("\n");
 }
+let lastProof=null;
+function readingProof(){
+  const line=landmark();
+  let current=null;
+  // In a nested argument the innermost open proof owns its own controls.
+  for(const proof of inText("details.b-proof[open]")){
+    const box=proof.getBoundingClientRect();
+    if(box.height&&box.top<=line&&line<=box.bottom)current=proof;
+  }
+  if(lastProof?.open){
+    const panel=one(":scope>[data-variants]",lastProof);
+    const visible=one("[data-node][aria-pressed=true]",panel)||one(":scope>.a-switch",lastProof);
+    const r=visible?.getBoundingClientRect();
+    if(r?.height&&r.bottom>one(".b-top").offsetHeight&&r.top<innerHeight&&
+       (!current||current.contains(lastProof)||visible.hasAttribute("data-node")))return lastProof;
+  }
+  return current;
+}
 function copyForAgent(){
   const agent=one(".b-agent"),open=one("[data-agent]");
   const scopes=one("[data-scopes]",agent),area=one("textarea",agent);
@@ -491,9 +541,26 @@ function copyForAgent(){
   open.addEventListener("click",()=>{
     scopes.replaceChildren();
     const selected=chosen||selection();chosen=undefined;
-    const item=requested||(page.dataset.single?target(page.dataset.single):readingPlace());
+    const focus=readingProof();
+    const item=requested||target(focus?.dataset.owner)||(page.dataset.single?target(page.dataset.single):readingPlace());
     requested=undefined;
-    const contents=ownedContent(item),proof=contents.find(x=>x.matches(".b-proof"));
+    const contents=ownedContent(item);
+    const proofs=contents.filter(x=>x.matches(".b-proof")&&x.dataset.owner===item?.dataset.tag);
+    const id=new URL(location.href).searchParams.get("proof");
+    const proof=proofs.includes(focus)?focus:
+      proofs.find(x=>one(":scope>[data-variants]",x)?.dataset.variants===id)||proofs[0];
+    const statement=proof&&item.matches("header")?contents.slice(0,contents.indexOf(proofs[0])):[item];
+    const panel=proof&&one(":scope>[data-variants]",proof);
+    const chosenNode=panel&&one("[data-graph]:not([hidden]) [data-node][aria-pressed=true]",panel);
+    const withView=parts=>{
+      const copy=copyText(parts);
+      if(panel){
+        copy.dataset.proof=panel.dataset.variants;
+        copy.dataset.mode=proof.dataset.view;
+        if(chosenNode)copy.dataset.node=all("[data-node]",panel).indexOf(chosenNode)+1;
+      }
+      return copy;
+    };
     const extra=item?.dataset.tag?one('[data-extra="'+item.dataset.tag+'"]',page):null;
     const choose=(label,content,start)=>{
       const button=el("button",label);
@@ -508,25 +575,25 @@ function copyForAgent(){
       scopes.append(button);
     };
     if(selected)choose("选中文字",()=>selected.part,selected.section);
-    if(item?.classList.contains("b-statement")||item?.matches("figure,[data-tag]:not(header)")){
+    if(proof||item?.classList.contains("b-statement")||item?.matches("figure,[data-tag]:not(header)")){
       if(extra&&one("#experiment[open]",extra))choose("易碎证明",()=>copyText([item,proof,extra]),item);
       if(one(".a-disks",item)){
         choose("交互图与坐标",()=>copyText([item]),item);
         choose("原书插图",()=>copyText([item],"source"),item);
-      }else choose(proof?"陈述与证明":"当前条目",()=>copyText(extra&&!proof?[item,extra]:contents),item);
+      }else choose(proof?"陈述与证明":"当前条目",()=>withView(extra&&!proof?[item,extra]:contents),item);
       if(proof){
-        choose("只复制陈述",()=>copyText([item]),item);
-        if(proof.classList.contains("b-interactive")){
+        if(proofs.length>1)choose("当前证明",()=>withView([item,proof]),item);
+        choose("只复制陈述",()=>copyText(statement),item);
+        if(panel){
           choose("原书证明",()=>copyText(contents,"source"),item);
-          const chosenNode=one("[data-graph]:not([hidden]) [data-node][aria-pressed=true]",proof);
           if(chosenNode){
             const crumb=el("p","〔当前节点〕");
             crumb.append(...chosenNode.cloneNode(true).childNodes);
-            const step=one('[data-step="'+chosenNode.dataset.node+'"]',proof);
-            choose("当前节点",()=>copyText([item,crumb,step]),item);
+            const step=one('[data-step="'+chosenNode.dataset.node+'"]',panel);
+            choose("当前节点",()=>withView([...statement,crumb,step]),item);
           }
-          const active=chosenNode?null:one("[data-step].a-active:not([hidden])",proof);
-          if(active&&active.getBoundingClientRect().height)choose("当前步骤",()=>copyText([item,active]),item);
+          const active=proof.dataset.view==="brief"?one("[data-step].a-active:not([hidden])",panel):null;
+          if(active&&active.getBoundingClientRect().height)choose("当前步骤",()=>withView([...statement,active]),item);
         }
       }
     }else if(item?.matches("p,details")){
@@ -557,7 +624,7 @@ function referencePreview(){
   function excerpt(node,url,select){
     const block=node.cloneNode(true);
     for(const part of [block,...all("[id]",block)])part.removeAttribute("id");
-    for(const ui of all(".b-companion,.b-loc,.a-proof,button,.a-disks",block))ui.remove();
+    for(const ui of all(".b-companion,.b-loc,.a-proof,.a-switch,button,.a-disks",block))ui.remove();
     for(const orig of all(".b-argument",block))orig.hidden=false;block.classList.remove("b-interactive");
     for(const fallback of all(".b-disk-fallback",block))fallback.hidden=false;
     for(const a of all("a",block)){
@@ -611,11 +678,12 @@ function referencePreview(){
       if(here&&linked){
         slot.append(el("h4","此处的用法","b-current-use"),here);
       }
-      const proof=tagProof(node);
-      if(proof){
+      const proofs=tagProofs(node);
+      for(const proof of proofs){
         const details=excerpt(proof,url);details.open=false;
-        one("summary",details).textContent="展开所引结果的证明";
-        details.addEventListener("toggle",()=>one("summary",details).textContent=(details.open?"收起":"展开")+"所引结果的证明");
+        const label=proofs.length>1?plain(one("summary",proof)):"所引结果的证明";
+        one("summary",details).textContent="展开"+label;
+        details.addEventListener("toggle",()=>one("summary",details).textContent=(details.open?"收起":"展开")+label);
         slot.append(details);
       }
       dialog.scrollTop=0;
@@ -634,6 +702,20 @@ function referencePreview(){
 // A proof owns its own view and selection. Several proofs can be open in the
 // same chapter without a switch or graph changing its neighbours.
 function inlineProofs(){
+  // Paint every tap immediately. Coalesce history writes during rapid traversal
+  // and leave a later navigation or citation alone.
+  let lastWrite=-Infinity, timer;
+  function publishView(url){
+    clearTimeout(timer);
+    const at=location.href;
+    const commit=()=>{
+      if(location.href!==at||at===url.href)return;
+      history.replaceState(history.state,"",url);
+      lastWrite=performance.now();
+    };
+    const delay=140-(performance.now()-lastWrite);
+    if(delay>0)timer=setTimeout(commit,delay);else commit();
+  }
   for(const panel of inText("[data-variants]")){
     const host=panel.closest(".b-proof"),tag=panel.dataset.variants;
     const original=one(":scope>.b-argument",host);
@@ -647,7 +729,7 @@ function inlineProofs(){
     const chapters=all("[data-step]",panel),nodes=all("[data-node]",panel);
     const graph=one(".a-map",panel),body=one(".a-reading",panel);
     const sticky=one(".a-switch",panel);
-    const active=params.get("proof")===tag||location.hash==="#"+tag||page.dataset.single===tag;
+    const active=params.has("proof")?params.get("proof")===tag:location.hash==="#"+tag||page.dataset.single===tag;
     const address=target(location.hash.slice(1));
     let mode="original",chosen=null;
     const toggle=()=>{
@@ -667,8 +749,9 @@ function inlineProofs(){
       url.searchParams.set("proof",tag);
       if(mode==="original")url.searchParams.delete("view");else url.searchParams.set("view",mode);
       if(chosen&&mode==="graph")url.searchParams.set("node",nodes.indexOf(chosen)+1);else url.searchParams.delete("node");
-      url.searchParams.delete("diagram");url.hash=tag;
-      history.replaceState(history.state,"",url);
+      url.searchParams.delete("diagram");url.hash=tag===host.dataset.owner?tag:host.id;
+      lastProof=host;
+      publishView(url);
     };
     host.insertBefore(sticky,panel);
     // Some proofs have a descriptive title. Give it a line of its own
@@ -678,11 +761,14 @@ function inlineProofs(){
       if(!host.open||!host.clientWidth)return;
       host.classList.toggle("b-stacked",heading.offsetWidth+options.offsetWidth+32>host.clientWidth);
     };
-    const fit=new ResizeObserver(fitHeading);
+    let headingFrame;
+    const fit=new ResizeObserver(()=>{
+      if(!headingFrame)headingFrame=requestAnimationFrame(()=>{headingFrame=null;fitHeading();});
+    });
     for(const element of [heading,options,host])fit.observe(element);
     fitHeading();
     host.addEventListener("click",e=>{
-      const b=e.target.closest("button");if(!b)return;
+      const b=e.target.closest("button");if(!b||b.closest(".b-proof")!==host)return;
       const d=b.dataset;
       if(d.mode){
         if(mode===d.mode)return;
@@ -694,7 +780,7 @@ function inlineProofs(){
           scrollBy({top:next.getBoundingClientRect().top-one(".b-top").offsetHeight-sticky.offsetHeight-18,behavior:"instant"});
         }
       }else if(d.node!=null||d.collapseStep!=null){
-        const last=chosen;chosen=d.node!=null?b:null;toggle();remember();
+        const last=chosen;chosen=d.node!=null&&last!==b?b:null;toggle();remember();
         if(chosen){
           const y=chapters[+d.node]?.getBoundingClientRect().top;
           if(y>innerHeight-105)scrollBy({top:y-innerHeight+145,behavior:"instant"});
@@ -705,16 +791,17 @@ function inlineProofs(){
       const anchor=target(location.hash.slice(1));
       if(!anchor||!host.contains(anchor))return;
       if(original.contains(anchor))mode="original";
-      if(body.contains(anchor))mode="brief";
+      if(body.contains(anchor)&&switches.some(b=>b.dataset.mode==="brief"))mode="brief";
       toggle();
       if(anchor.id.startsWith("p-")||anchor.id.endsWith("-use"))
         anchor.scrollIntoView({block:"start",behavior:"instant"});
     };
     if(active&&switches.some(b=>b.dataset.mode===params.get("view")))mode=params.get("view");
     if(active&&mode==="graph")chosen=nodes[Number(params.get("node"))-1]||null;
-    if(address&&body.contains(address))mode="brief";
+    if(address&&body.contains(address)&&switches.some(b=>b.dataset.mode==="brief"))mode="brief";
     if(address&&original.contains(address))mode="original";
     toggle();panel.hidden=false;host.classList.add("b-interactive");
+    if(active&&mode!=="original")lastProof=host;
     addEventListener("hashchange",reveal);
     // The visible side bar follows the actual paragraph or construction.
     let frame;
@@ -781,7 +868,7 @@ handleLocation();
 addEventListener("hashchange",handleLocation);
 // Reading fonts, measured equations and diagrams can move a paragraph after
 // the browser's first fragment jump. Let the reader's first action win.
-if(location.hash&&performance.getEntriesByType("navigation")[0]?.type!=="back_forward"){
+if((location.hash||params.has("view"))&&performance.getEntriesByType("navigation")[0]?.type!=="back_forward"){
   const at=location.href,abort=new AbortController();
   for(const name of ["wheel","touchstart","pointerdown","keydown","pagehide"]){
     addEventListener(name,()=>abort.abort(),{passive:true,signal:abort.signal});

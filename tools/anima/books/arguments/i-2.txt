@@ -1,0 +1,174 @@
+GBEK!
+$R$ 中指定坐标⇄多项式的泛性质⇄代入同态｜为每个变元 $x_i$ 指定一个像 $a_i\in R$。把多项式的每个 $x_i$ 换成 $a_i$，就得到唯一的 $k$-代数同态 $k[x_i\mid i\in I]\to R$。
+方程都成立⇄关系映为零⇄经过商环｜代入同态经过 $k[\Sigma]$，当且仅当每个 $f_j$ 的像都是零，也就是 $(a_i)$ 满足全部方程。反向只需读出商环里各 $\bar x_i$ 的像。
+$R\to S$→逐个送出坐标→双射自然｜@3
+
+G9ZB!
+Yoneda 嵌入全忠实｜由 Yoneda 引理，谱之间的态射恰对应于反向的代数同态。
++解函子与仿射谱的对象一致｜[GBEK]把方程组换成坐标环。[GQPY]把代数写成生成元和关系，从而找回方程组。
+$\mathsf{CAlg}_k^{\mathrm{op}}\simeq\mathsf{Aff}_k$｜@1
+
+GCTA
+$I_0\subseteq J_0$→增加方程→$V(J_0)\subseteq V(I_0)$｜理想越大，解集越小。
+解函子反向包含→代入通用解→$I_0\subseteq J_0$｜反之，记多项式环为 $P$。将 $P/J_0$ 中的通用解 $(\bar x_i)$ 代入 $I_0$，各式都为零，故 $I_0\subseteq J_0$。
+任意零化轨迹→取方程生成的理想→满射｜满射性见[GJ25]。
+
+GDCW
+仿射⇄坐标环与方程⇄可表｜(1) 与 (2) 等价见[G9ZB]。可表函子保持小极限，取 $\mathrm{id}_A$ 为唯一候选解即得 (3)。
+小图表的极限→保持极限→通用元 $u$｜设 (3) 成立。对所有候选解 $(B,b)$ 构成的元素范畴取 $A=\lim B$。相容族 $(b)$ 来自 $u\in X(A)$，记投影为 $\pi_b$。
+每个解来自候选解→预合成投影→满射｜每个 $x\in X(R)$ 由某个 $b$ 沿 $B\to R$ 送来。前接 $\pi_b$ 即知 $f\mapsto X(f)(u)$ 满射。
+两箭头同送 $u$→取等化子→$u$ 提升至 $E$｜若 $f_1,f_2$ 把 $u$ 送到同一点，令 $j\colon E\hookrightarrow A$ 为其等化子。$X$ 保持等化子，故 $u$ 提升到 $X(E)$。选 $\psi\colon B_0\to E$ 将候选解 $b_0$ 送到此提升。
+每个投影不变→$j$ 有右逆→单射｜对任意 $(B,b)$，$\pi_bj\psi$ 把 $b_0$ 送到 $b$，由满性是图表中的箭头。故 $\pi_bj\psi\pi_{b_0}=\pi_b$，于是 $j\psi\pi_{b_0}=\mathrm{id}_A$，从而 $f_1=f_2$。
+
+GD6P
+按 $\lambda$ 作余积⇄逐项映出⇄$\varphi_\sharp\dashv\varphi^*$｜从 $\varphi_\sharp Y$ 映入 $X$，等于对各 $(A,\lambda)$ 自然地给出 $Y(A,\lambda)\to X(A)$，即 $Y\to\varphi^*X$。
+$\varphi^*X\to Y$→先扩张纯量→$X\to\varphi_*Y$｜给定 $\eta\colon\varphi^*X\to Y$，在 $A$ 处先作 $X(A)\to X(A\otimes_k k')$，再作 $\eta_{A\otimes_k k'}$。
+$X\to\varphi_*Y$→乘回系数→$\varphi^*X\to Y$｜反向在 $v_\varphi B$ 处取值，再沿 $b\otimes c\mapsto bc$ 作用 $Y$。由自然性和扩张、忘却间的三角关系，两构造互逆。
+
+GHCB
+选取 $k'/k$ 的有限基 $(e_\alpha)$｜写 $Y=\operatorname{Spec}(k'[x_i]/(f_j))$。取 $k'/k$ 的基 $e_1,\ldots,e_d$，则 $A\otimes_k k'$ 中每个 $x_i$ 唯一写成 $\sum_\alpha u_{i\alpha}e_\alpha$。
+用乘法表把 $f_j$ 展开成 $d$ 个分量｜代入 $f_j$，据乘法表得到 $k$ 系数多项式 $f_{j\alpha}(u)$。线性无关性给出 $f_j=0$ 当且仅当各分量全为零。
+分量方程在 $k$ 上表示 Weil 限制｜这对 $A$ 自然，故坐标环为 $k[u_{i\alpha}]/(f_{j\alpha})$。无须可分性。
+
+GTTZ!
+$(R,\alpha)$ 上的取值→按 $\alpha$ 作不交并→$G(R)$ 带标记｜让 $\alpha$ 遍历所有 $k\to R$，把各 $H(R,\alpha)$ 作不交并。所得 $G(R)$ 中的元素是二元组 $(\alpha,x)$，投影到第一项就给出结构映射。
+$G(R)$ 带标记→取 $\alpha$ 处纤维→$H(R,\alpha)$｜给定 $q\colon G\to\operatorname{Spec}(k)$，令 $H(R,\alpha)=q_R^{-1}(\alpha)$。由 $q$ 的自然性，沿 $f\colon R\to S$ 的映射将此纤维送入标记为 $f\alpha$ 的纤维。
+保持标记⇄逐纤维限制⇄自然变换｜保持标记的自然变换可逐个限制到同一标记的纤维上。把这些限制取不交并，就还原了原来的自然变换。
+
+GVTK
+$u^{\mathrm{op}}$→逐点 Kan 延拓→左右伴随｜对 $u^{\mathrm{op}}$ 用[GJD4]。因预层反变，左延拓按 $d\to u(c)$ 取余极限，右延拓按 $u(c)\to d$ 取极限，两处索引都要取反。
+$u_\sharp h_c$→映入任意 $G$→$h_{u(c)}$｜由伴随及[GKZY]，从 $u_\sharp h_c$ 或 $h_{u(c)}$ 映入 $G$ 都自然地给出 $G(u(c))$，故两者同构。
+$u$ 全忠实→单位与余单位→延拓全忠实｜若 $u$ 全忠实，由[GJD4]，左延拓的单位及右延拓的余单位均为同构，故两延拓都全忠实。
+$u$ 为局部化→万有性质→$u^*$ 全忠实｜若 $u$ 是局部化，在万有性质中取目标为 $\mathsf{Set}^{\mathrm{op}}$ 再取反，便知 $u^*$ 全忠实。
+$u$ 已有伴随→指标范畴的端点→预复合公式｜若 $u_L\dashv u$，单位在左式的反向索引中给出终对象，故取 $F(u_Ld)$。若 $u\dashv u_R$，余单位在右式中给出始对象，故取 $F(u_Rd)$。两式都自然。
+
+GD5M
+分解 $q=pra$→合成 $ra$→按提升 $h$ 分支｜左式索引按 $h=ra$ 分成互不相交的支。固定 $h$，分解 $(\mathrm{id}_U,h)$ 经 $a$ 唯一映向 $(a,r)$。
+各支取反→在终对象取值→不交并｜故取反后各支都有终对象，余极限为各 $F(U,h)$ 的不交并。沿 $g$ 限制时标记变为 $hg$。
+沿 $p$ 拉回→后复合的右伴随→右式｜若拉回存在，$U\mapsto U\times_XY$ 右伴随于 $u$，由[GVTK](5) 得第二式。
+
+GMG2
+带标记的集合⇄取纤维与不交并⇄一族集合｜逐点应用 $\mathsf{Set}_{/I}\simeq\mathsf{Set}^I$，其中 $I=F(X)$。沿 $a\colon X'\to X$ 限制，标记 $x$ 变为 $F(a)(x)$，故取纤维和作不交并在预层及其态射上仍互逆。
+不交并映入 $Q$⇄逐项给出映射⇄$H\to u^*Q$｜从不交并映到 $Q$，即相容地给出 $H(X,x)\to Q(X)$，故忘掉投影后所得为 $u_\sharp H$。
+$H=*$→每个标记贡献一点→$u_\sharp(*)\simeq F$｜取 $H=*$，标记投影逐点是双射，其伴随正是选取 $x$ 的截面。
+
+GH9S!
+$\operatorname{El}(h_X)^{\mathrm{op}}\simeq\mathcal C_{/X}$｜$h_X$ 在 $T$ 上的元素就是 $T\to X$，取反后态射是交换三角形。
++预层上方按元素取纤维｜对 $F=h_X$ 使用[GMG2]。
+$X$ 上预层对应于 $h_X$ 上的预层｜@1
+
+GWVW!
+全体函数取零⇄逐组检验⇄各零化轨迹的交｜@1-2
+合起来生成单位理想→局部环中有单位→某一组已足够｜=
+乘积理想为单位理想⇄逐因子检验⇄各因子均为单位理想｜@3
+乘积理想为零→整环无零因子→某一因子为零｜=
+
+GB4F!
+$\varphi(F)=0$⇄商环的泛性质⇄$A/(F)\to R$｜$\varphi$ 零化生成元就零化理想 $(F)$，因而唯一地经过商环。
+$\varphi(f)$ 可逆⇄局部化的泛性质⇄$A_f\to R$｜$f^{-1}$ 的像只能是 $\varphi(f)^{-1}$。两种分解都与 $R\to S$ 相容。
+
+GPM3
+任意开闭子函子→在恒等点拉回→理想描述｜在恒等点拉回，再用[G4P7]，得到全部闭、开子函子的理想描述。
+$V(J)\subseteq V(I)$⇄测试 $A/J$⇄$I\subseteq J$｜$V(J)\subseteq V(I)$ 时，典范点 $A\to A/J$ 零化 $I$，故 $I\subseteq J$。反向由定义。
+$D(f)\subseteq D(J)$⇄测试 $A_f$⇄$f\in\sqrt J$｜$D(f)\subseteq D(J)$ 当且仅当 $JA_f=A_f$，即 $(A/J)_f=0$，亦即某个 $f^n\in J$。
+$D(I)\subseteq D(J)$⇄逐个检验 $f\in I$⇄$\sqrt I\subseteq\sqrt J$｜对每个 $f\in I$ 应用此判据即得根理想的包含。反向由开条件只依赖根理想可知。
+
+GXVH
+基变换→迭代拉回→仿射测试不变｜单态射在基变换下保持。对 $X'$ 的仿射点测试 $Y'$，结果就是沿复合点测试 $Y$，故闭、开浸入都保持。一般浸入分两步拉回。
+闭浸入复合→两次取商→一次取商｜闭浸入复合对应于 $(R/I)/J=R/K$，其中 $K$ 是 $J$ 的原像。
+开浸入复合→分子乘回分母→全局开条件｜对开子函子 $U\subseteq D(F)\subseteq\operatorname{Spec}A$，写 $U\cap D(f)=D_{A_f}(J_f)$。令 $K_f$ 为 $J_f$ 在 $A$ 中的原像，则该片为 $D_A(fK_f)$。取 $H=\bigcup_f fK_f$。$U$ 中的点按各 $f$ 局部化后落入 $D(H)$，反向按各 $h=fa\in H$ 局部化后落入 $U$，故由局部判据 $U=D(H)$。
+闭部分上的开集→提升定义理想→环境中的开集｜设 $V\subseteq Z$ 开而 $Z\subseteq X$ 闭。在 $x\in X(R)$ 上写成 $D_{R/I_x}(J_x)\subseteq V(I_x)$，令 $H_x$ 为根理想 $J_x$ 的原像。由[GPM3]，$H_{x_S}=\sqrt{H_xS}$，故条件 $H_x=R$ 定义开子函子 $W$，其在 $x$ 上的拉回为 $D_R(H_x)$。若 $x$ 属于 $Z$ 则 $I_x=0$，故 $W\cap Z=V$。
+两次浸入→调换中间两步→先闭后开｜因此中间的 $V\hookrightarrow Z\hookrightarrow X$ 可改经 $W$ 先闭后开，再分别复合闭浸入和开浸入。
+$f$ 是单态射→$Z\simeq Z\times_XY$→消去 $f$｜最后，若 $f$ 为单态射，$fg(z)=f(y)$ 强制 $g(z)=y$，故 $g$ 是 $fg$ 沿 $f$ 的拉回。
+
+G6M7
+沿 $f$ 拉回 $fg$ 得投影｜投影 $\operatorname{pr}_Y\colon Z\times_XY\to Y$ 是 $fg$ 沿 $f$ 的拉回。
++拉回 $\Delta_f$ 得图像｜沿 $(g\operatorname{pr}_Z,\operatorname{pr}_Y)$ 拉回 $\Delta_f$，得图像态射 $\Gamma_g$。
+$g=\operatorname{pr}_Y\Gamma_g$ 具有 $P$｜两者由基变换稳定性具有 $P$，故其复合 $g$ 也具有 $P$。
+
+GU4S
+把各片的定义理想收缩到 $A$｜写 $X=D(F)\subseteq\operatorname{Spec}A$，$F$ 有限且非空。令 $J_f$ 定义 $Z\cap D(f)$，取 $I_f=\ker(A\to A_f/J_f)$ 和 $I=\bigcap_f I_f$。
+交叠相容给出 $J_g\subseteq I_fA_g$｜在 $D(fg)$ 上，$(J_g)_f=(J_f)_g$。将定义 $I_f$ 的核在 $g$ 处局部化，可知 $J_g\subseteq I_fA_g$。
+有限交与局部化交换，故 $IA_g=J_g$｜所以 $J_g\subseteq\bigcap_f I_fA_g=IA_g\subseteq I_gA_g=J_g$。
+$Z$ 是 $\operatorname{Spec}(A/I)$ 中的拟紧开集｜逐片相等给出 $Z=V(I)\cap D(F)=D(\bar F)\subseteq\operatorname{Spec}(A/I)$。若 $Z\subseteq V(K)$，则每个 $KA_f\subseteq J_f$，故 $K\subseteq I$，也说明 $V(I)$ 是最小的闭延拓。
+
+GB5K
+有限子覆盖→统一清分母→相容的分子｜零环情形显然。取有限子族 $J$ 仍生成单位理想。由[G7UN]，元素可逐片检验相等。对相容族 $(x_i)$，在 $J$ 上统一分母，再同乘足够大的 $(f_if_j)^\ell$ 消去各交叠上的差，得到 $x_i=a_i/f_i^N$ 且 $f_j^Na_i=f_i^Na_j$ 在 $M$ 中成立。
+$\sum b_if_i^N=1$→取线性组合→整体元素｜取 $\sum_{i\in J}b_if_i^N=1$，则 $x=\sum b_i a_i$ 满足 $f_k^Nx=a_k$。在其余片上再用 $J$ 覆盖，由唯一性也有 $x|_{f_i}=x_i$。
+局部态射→逐元素粘合→整体态射｜逐个粘合 $\varphi_i(n/1)$，由唯一性得线性映射。局部化后它与原映射在生成元 $n/1$ 上一致。
+局部模→取相容元组→整体模 $M$｜取 $M$ 为 $\prod_{i\in J}M_i$ 中满足 $\alpha_{ij}(m_i/1)=m_j/1$ 的元组所成的模。局部化保持这个有限等化子。
+上闭链条件→在第 $k$ 片粘元素→$M_{f_k}\simeq M_k$｜任取 $k$，用 $\alpha_{ik}$ 把各项改写成 $M_k$ 的限制。由上闭链条件，两箭头变为通常的限制。元素粘合即给出 $\beta_k\colon M_{f_k}\simeq M_k$。再限到各 $i\in J$，同一条件给出 $\alpha_{k\ell}\beta_k=\beta_\ell$。
+两个实现→粘合局部同构及其逆→唯一同构｜若另有实现 $(N,\gamma_i)$，粘合 $\gamma_i^{-1}\beta_i$ 及其逆即得唯一保持这些同构的同构。
+
+GNCV!
+模元素的等化子｜由[GB5K]中元素粘合的存在性和唯一性即得。
+取 $M=R$，保留乘法和单位｜相容元组对逐项乘法封闭，且含单位元。
+$\operatorname{Map}(A,-)$ 保持等化子｜写 $X=\operatorname{Spec}(A)$，把可表函子作用于环的等化子即可。
+
+GCJ2
+自然变换→在 $R_f$ 处求值→相容族｜在各典范点 $R\to R_f$ 上求值，得相容族 $(x_f)$。
+相容族→沿 $y$ 拉回并粘合→$\eta_S(y)$｜反之，对 $y\in D(F)(S)$，各 $y(f)$ 生成单位理想。沿 $R_f\to S_{y(f)}$ 送出 $x_f$，由[GNCV]唯一粘成 $\eta_S(y)$。
+粘合唯一→逐片比较→自然且互逆｜自然性及两次往返均可逐片检验。在 $R_f$ 上第 $f$ 片已经是全体。
+
+GZBU
+模为零→检验核、余核与同调→映射及正合性｜取有限子覆盖。由[GNCV]，零模、零映射可以逐片检验。局部化正合，故可检验核、余核是否为零。对正合性，先验复合为零，再验核模去像为零。
+局部生成元→收集分子→有限生成｜将各片有限组生成元的分子合并。所得子模或子代数与原对象的商模逐片为零，故已生成整体。
+两组生成元→添往返之差→有限表现｜有限表现与有限生成元的选取无关。设新旧满射为 $p,q$，取提升 $ps=q,\ qt=p$。模情形有 $\ker p=s(\ker q)+(1-st)R^n$，因为 $p(x)=0$ 时 $t(x)\in\ker q$。代数情形把旧关系的像与 $T_i-st(T_i)$ 一起取作关系，模去它们后每个多项式 $h$ 都等于 $st(h)$，故已生成 $\ker p$。于是固定整体生成元后，关系模的有限生成可逐片检验。
+张量后仍单射→逐片检验→平坦｜张量积与局部化相容，故保持单射可逐片检验。这就给出平坦性。
+局部截面→在余核中检验恒等的类→有限生成投射｜局部有限生成投射蕴含局部有限表现，故 $M$ 有限表现。取满射 $p\colon R^n\to M$。由有限表现把 $\operatorname{Hom}(M,-)$ 写成有限幂之间的核，知它与局部化交换。于是 $\mathrm{id}_M$ 在 $\operatorname{coker}\operatorname{Hom}(M,p)$ 中的类逐片为零，整体也为零，故 $p$ 分裂。
+一般投射模→用注 2.5.8→去掉有限性｜一般投射性的下降见[GT9D]。反向分别局部化生成元、有限表现和自由模的直和分解即可。
+
+G969
+局部单态→点的下降→整体单态｜若两点在 $\operatorname{Spec}A$ 中有同一像 $\varphi\colon A\to R$，则在各 $R_{\varphi(f_i)}$ 上相同，由下降知两点相同。此后局部提升自动相容，故属于 $X$ 也可逐片检验。
+闭浸入→粘合理想→$X=V(K)$｜若 $X_i=V(K_i)$，由[GPM3]，理想在交叠上一致。用[GB5K]粘合 $K_i\hookrightarrow A_{f_i}$，得 $K\hookrightarrow A$。零化 $K$ 可逐片检验，故 $X=V(K)$。
+开浸入→粘合根理想→$X=D(J)$｜若 $X_i=D(J_i)$，取 $J_i$ 为根理想，同理粘得 $J$。根性可在 $A/J$ 上逐片检验，且逐片有 $X=D(J)$。
+局部浸入→合并开邻域→$X\subseteq W$｜一般情形写 $X_i$ 闭于 $W_i=D_A(H_i)\subseteq D(f_i)$。取 $W=D_A(\bigcup_i H_i)$，则 $X$ 的点逐片落入 $W$，故 $X\subseteq W$。
+$W$ 的仿射测试→主开上验闭→整体浸入｜沿任一 $y\colon\operatorname{Spec}R\to W$ 拉回。各 $D(y(h))$ 覆盖源，且 $h\in H_i$ 时该片上是 $X_i\to W_i$ 的拉回。拉回仍满足下降，由已证的闭情形即知 $X\to W$ 闭。
+
+G2E9
+有限个生成元→同时升到一项→保持滤过并｜若转移映射单射，有限个生成元的像可取在同一子环中。所有关系在该子环已成立，两映射是否相等也只看生成元。
+保持滤过并→提升恒等映射→有限型｜反之，把 $A$ 写成有限生成子代数的滤过并。$\mathrm{id}_A$ 经过某一子代数，故该子代数就是 $A$。
+有限表现→有限等化子→保持滤过余极限｜若再有有限条关系，解集是 $R^n\rightrightarrows R^m$ 的等化子。集合的滤过余极限与有限极限交换，故可去掉单射假设。
+所有有限关系子集→提升恒等映射→商映射有截面｜反之，已知 $A$ 有限型，写 $p\colon P=k[x_1,\ldots,x_n]\twoheadrightarrow A$，核为 $J$。令 $J_\lambda$ 遍历 $J$ 的有限生成子理想。由 $A=\operatorname{colim}P/J_\lambda$，某一商映射 $P/J_\lambda\to A$ 有截面 $s$。
+逐个比较变量→升到共同阶段→$J=J_\mu$｜$P\to P/J_\lambda$ 与 $sp$ 在余极限中相同。只须比较有限个变量，故两者到某个 $P/J_\mu$ 已相等。前者于是也零化 $J$，即 $J_\mu=J$。
+
+GJTK
+基变换后的测试→复合测试点→原态射的测试｜基变换后沿仿射点取纤维，等于沿复合点取原纤维。以下检验局部有限型时只用单射滤过图。
+$z$ 的像→用 $f$ 的有限性→某阶段的 $y_\lambda$｜对复合，固定基点 $s$ 及 $R=\operatorname{colim}R_\lambda$。给定 $z\in Z_s(R)$，先由 $f$ 的有限性将其像降至某个 $y_\lambda$。
+固定 $y_\lambda$→用 $g$ 的有限性→某阶段的 $z_\mu$｜在滤过且余终的 $I_{\lambda/}$ 上，$R_\mu$ 都是 $R_\lambda$-代数。对 $Z\times_Y\operatorname{Spec}R_\lambda$ 应用 $g$ 的有限性，便能把 $z$ 降至某一项。
+两点最终相等→先比较像再比较纤维→单射｜若两点在 $R$ 上相同，先由 $f$ 使其像在某一项相等，再在共同纤维中用 $g$ 使两点相等。
+$fg$ 与 $f$ 的纤维→再拉回→$g$ 的纤维｜对消去，取 $y\colon\operatorname{Spec}k\to Y$ 及 $s=fy$。$g$ 在 $y$ 上的纤维即 $Z_s$ 沿 $(y,\mathrm{id})\colon\operatorname{Spec}k\to Y_s$ 的拉回。由[GF3B]，该性质对拉回稳定。
+
+GR5R
+固定一份表现→放大正则基数→可达｜若 $X$ 由 $A$ 表出，取无限正则基数 $\kappa$ 大于一份表现的生成元数与关系数。与[G2E9]同理，选出生成元的像、检验关系及比较两解，都可在 $\kappa$-滤过图的某一项中完成。
+可达→小子代数的滤过并→小族候选解｜反之，取不可数正则基数 $\lambda\geq\kappa$ 大于 $|k|$。由正则性，$R$ 是大小小于 $\lambda$ 的子代数的 $\lambda$-滤过并。故 $X(R)$ 是相应的 $X(B)$ 的余极限，取同构类代表即得小族候选解。
+两份代表→先取像再比较→可表预层的余极限｜若两份 $(B,b,B\to R)$ 给出同一点，换到它们在 $R$ 中的像，再取共同的小子代数，就能使两点相等。这正是 (3) 中余极限的等同关系。
+保持小积与拉回→可表性判据→仿射概形｜若还保持小积和拉回，由[G684]保持小极限，再用[GDCW]得可表性。反向由可表函子保极限即得。
+保持滤过余极限→有限表现判据→有限表现代数｜取 $\kappa=\aleph_0$，用[G2E9]即得 (2)。
+
+GADY
+极大代数无关组 $a_1,\ldots,a_r$｜在有限组代数生成元中取极大代数无关组 $a_1,\ldots,a_r$，令 $D=k[a_1,\ldots,a_r]$。其余生成元在 $\operatorname{Frac}D$ 上代数。
+只需反演一个公分母 $d$｜取各自首一方程的公分母 $d\ne0$，令 $C=D[1/d]$。由首一方程降幂，$L$ 由有限个单项式作为 $C$-模生成。
+$L$ 模有限，故 $L/C$ 整｜取含 $1$ 的生成列 $z$，对 $u\in L$ 写 $uz=Az$，其中 $A$ 的系数在 $C$ 中。乘伴随矩阵得 $\det(uI-A)z=0$，读出 $1$ 所在分量即知 $u$ 整。
+非零元的逆也在 $C$ 中｜对 $0\ne c\in C$，将 $c^{-1}$ 的 $m$ 次首一方程乘以 $c^{m-1}$，得 $c^{-1}\in C$，故 $C$ 是域。
+若 $r>0$，则 $1+a_1d$ 无逆，矛盾｜若 $r>0$，$q=1+a_1d$ 非常数，非零环 $D/(q)$ 中 $d$ 可逆。于是域 $C$ 映到此环却把 $q\ne0$ 送到零，矛盾。故 $r=0$，$C=k$，从而 $[L:k]$ 有限。
+
+GNEH!
+真理想→取极大理想→剩余域 $L$｜取 $\mathfrak m\supseteq J$ 极大，$L=k[x_1,\ldots,x_n]/\mathfrak m$ 是有限生成的 $k$-代数。
+$L$→Zariski 引理→$L=k$｜由[GADY]，$L/k$ 有限。因 $k$ 代数闭，$L=k$。
+坐标的像→商映射是求值→唯一的点｜每个 $x_i$ 的像确定 $a_i$，求值核就是 $(x_1-a_1,\ldots,x_n-a_n)$。
+
+G4WM
+$f^m\in J$→在零点求值→$f(a)=0$｜记 $J=(F)$。若 $f^m\in J$，则在每个零点上 $f(a)^m=0$，故 $f(a)=0$。
+$f\notin\sqrt J$→反演 $f$→非零代数｜反之，若 $f\notin\sqrt J$，则 $(k[x]/J)_f=k[x,t]/(J,1-tf)$ 非零。
+$(J,1-tf)$→取零点 $(a,b)$→$bf(a)=1$｜由[GNEH]有零点 $(a,b)$。于是 $a\in V_k(F)$ 而 $f(a)\ne0$，故 $I_k(V_k(F))=\sqrt J$。再用 $V_k(I_k(E))=E$ 即得反序双射。
+
+GLG3
+多项式映射→预复合→坐标环同态｜$I_k(E)$ 为根理想，故 $k[E]$ 有限型且既约。预复合给出反向的坐标环同态，只依赖于映射在 $E$ 上的取值。
+坐标环同态→取坐标的像→唯一的映射｜给定 $\varphi\colon k[F]\to k[E]$，取 $f_j$ 代表 $\varphi(\bar y_j)$。对 $g\in I_k(F)$，$g(f_1,\ldots,f_m)$ 在 $k[E]$ 中为零，故这组坐标把 $E$ 送入 $F$，且由 $\varphi$ 唯一确定。
+有限型既约代数→零点定理→代数集的坐标环｜任一有限型既约代数是有限变量多项式环模根理想 $J$。由[G4WM]，$J=I_k(V_k(J))$，故得本质满性。
+
+G3L8
+取根理想→域中无非零幂零元→域值点不变｜域中没有非零幂零元，故取根理想不改变域值点。
+$f\notin\sqrt J$→反演 $f$ 并取剩余域→有限扩张 $K$｜若 $f\notin\sqrt J$，非零的有限型代数 $(k[x]/J)_f$ 有极大理想。由[GADY]，其剩余域 $K$ 是 $k$ 的有限扩张。
+$K$ 上的点→$f$ 的值可逆→识别根理想｜商映射给出 $a\in V(J)(K)$ 且 $f(a)\ne0$。因此在所有有限扩张上都消失的多项式恰为 $\sqrt J$，给出反序逆映射。

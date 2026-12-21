@@ -126,6 +126,72 @@ async function variants(p){
   console.log(keys.length,"proofs,",nodes,"nodes");
 }
 
+async function proofLinks(p){
+  const panel=id=>p.locator('[data-variants="'+id+'"]');
+  const show=()=>p.locator("[data-agent]").evaluate(e=>e.click());
+  const words=()=>p.locator(".b-agent textarea").inputValue();
+  const scope=async name=>{
+    await p.getByRole("button",{name,exact:true}).click();
+    return words();
+  };
+  const restore=async packet=>{
+    const u=new URL(packet.match(/原文\s+(\S+)/)[1]);
+    await visit(p,u.pathname+u.search+u.hash);
+    await ready(p);
+  };
+  await visit(p,"tag/GBNE/?view=brief");
+  assert.deepEqual(await p.locator(".b-proof [data-mode]").allTextContents(),["原书","有向图"]);
+  assert(await p.locator(".b-proof>.b-argument").isVisible());
+  await show();
+  assert(!(await words()).includes("view="));
+
+  for(const [host,id] of [["GJD4","GJD4-2"],["GJAX","GBK9"],["GL7W","GXPW"],["GXDV","GXDV"],["G79M","G79M"]]){
+    const owner=id.split("-")[0];
+    await visit(p,"tag/"+host+"/");
+    const proof=panel(id).locator("..");
+    await proof.locator(":scope>.a-switch [data-mode=graph]").click();
+    await panel(id).locator("[data-node]").last().click();
+    if(host!==id)assert.equal(await panel(host).getAttribute("data-view"),"original");
+    await show();
+    const complete=await words();
+    assert(complete.includes("Tag "+owner+"  "));
+    if(id==="GJD4-2"){
+      const current=await scope("当前证明");
+      assert(complete.includes("经典范畴中的逐点公式"));
+      assert(current.includes("全忠实时为何能取回原值")&&!current.includes("经典范畴中的逐点公式"));
+      assert(current.includes("#proof-2"));
+    }
+    if(id==="GXDV")assert(complete.includes("（由 4、5 得到）"));
+    const node=await scope("当前节点");
+    assert(node.includes("〔当前节点〕"));
+    assert(node.includes("proof="+id+"&view=graph&node="));
+    await restore(node);
+    const selected=panel(id).locator("[data-node]").last();
+    assert.equal(await selected.getAttribute("aria-pressed"),"true");
+    const visible=await selected.evaluate(n=>{
+      const r=n.getBoundingClientRect();
+      return r.bottom<=innerHeight&&n.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+    });
+    assert(visible,id+" deep link lands on selected node");
+    await show();
+    const roundTrip=await scope("当前节点");
+    assert.equal(roundTrip,node);
+    await fit(p);
+  }
+  for(const [id,expected] of [["G5CV","给两个生象值预层"],["G8ZB","完备 Segal 生象"]]){
+    await visit(p,"tag/"+id+"/?view=brief");
+    assert.equal(await panel(id).getAttribute("data-view"),"brief");
+    await show();
+    const short=await words();
+    assert(short.includes("view=brief")&&short.includes("简洁版"));
+    const statement=await scope("只复制陈述");
+    assert(statement.includes(expected)&&!statement.includes("简洁版")&&!statement.includes("view="));
+    await restore(short);
+    assert.equal(await panel(id).getAttribute("data-view"),"brief");
+  }
+  console.log("Proof view links, independent and nested proofs, joins, headings and fallback");
+}
+
 async function citations(p){
   await visit(p,"tag/G7TH/#cite");
   assert(await p.locator("#cite[open]").count());
@@ -213,7 +279,7 @@ async function maths(p){
   const errors=[];
   try{
     const p=await open(browser,695,errors);
-    for(const test of [chapters,diagram,citations,agent,maths,variants]){
+    for(const test of [chapters,diagram,citations,agent,maths,variants,proofLinks]){
       if(process.env.ONLY&&!process.env.ONLY.split(",").includes(test.name))continue;
       await p.setViewportSize({width:wk?375:695,height:812});
       try{await test(p)}catch(e){console.error(test.name,p.url(),e);process.exitCode=1}

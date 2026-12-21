@@ -1,6 +1,7 @@
 """Render the structure of each Chinese chapter. Navigation lives in Hugo."""
 from inlines import *
 from study import Readings
+import proof_views
 import math
 heading_types=('chapter','section','subsection','subsubsection','paragraph')
 def link_title(t):
@@ -142,10 +143,17 @@ class Renderer(Inline):
             self.tagowner=owner
             key=('proof-'+owner if owner and owner not in self.proofids else 'proof-'+str(self.proofcount))
             self.proofids.add(owner)
+            self.instances[owner]+=1
+            index=self.instances[owner]
+            identity=owner if index==1 else f'{owner}-{index}'
+            panel=self.study.modes.get(identity,'')
+            if identity in proof_views.readings():
+                assert not panel,identity
+                panel=proof_views.render(identity,self.v,self.book,self.math,body)
             long=' b-long' if len([a for a in n.children if a.kind=='p' and len(a.raw)>18])>=3 or sum(len(a.raw) for a in n.walk())>510 else ''
             title=val or '证明'
             return (prefix+f'<details class="b-proof{long}" open id="{key}" data-owner="{owner}">'+
-                    f'<summary>{title}</summary>'+self.study.modes.get(owner,'')+'<div class="b-argument">'+body+'</div></details>'+f'<!--proved:{owner}-->')
+                    f'<summary>{title}</summary>'+panel+'<div class="b-argument">'+body+'</div></details>'+f'<!--proved:{owner}-->')
         if k in heading_types:
             level=1 if n is self.page.nodes[0] else min(4,heading_types.index(k)+1)
             label=style(self.v,n) if n.tag else ''
@@ -208,7 +216,7 @@ class Renderer(Inline):
             rows.append(f'<li id="{dest_id(key)}"><span>'+link(url,esc(abbr),' title="原书书目"')+'</span> '+esc(body)+'</li>')
         return '<ol class="b-bib" lang="en">'+'\n'.join(rows)+'</ol>'
     def render(self,pg):
-        self.page=pg;self.notes=[];self.count=0;self.proofcount=0;self.proofids=set()
+        self.page=pg;self.notes=[];self.count=0;self.proofcount=0;self.proofids=set();self.instances=Counter()
         self.section=self.assertion=self.tagowner=pg.entry
         # Preserve established paragraph links when a section moves off the
         # chapter opening onto a page of its own.

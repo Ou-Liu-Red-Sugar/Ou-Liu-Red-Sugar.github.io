@@ -404,3 +404,36 @@ html:has(.b-dialog[open]){overflow:hidden}
   .b-flow .b-map-caption,.b-flow .b-map-hint,.b-edition .b-flow a.b-zoom{font-size:11px}
 }
 @media print{.b-flow .b-sheet{margin-bottom:1rem}.b-flow .b-hotspot,.b-flow .b-map-caption,.b-flow .b-zoom{display:none!important}}
+
+/* Logical ranks have one or two vertices. The joins terminate at the
+   centres of the actual columns, so wrapping a label moves its arrows too. */
+.b-edition .b-path{max-width:31rem;margin:.95em auto 1.1em}
+.b-edition .b-rank{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;align-items:stretch}
+.b-edition .b-rank button{margin:0 .36em;max-width:100%;min-width:0;min-height:44px;padding:.57em .64em;border:1px solid var(--b-rule);border-radius:5px;background:var(--paper);color:var(--ink);font:500 clamp(13px,2.9vw,15px)/1.5 var(--sans);text-align:center;text-wrap:balance;overflow-wrap:anywhere}
+.b-edition .b-rank button:only-child{justify-self:center;min-width:56%;margin:0}
+.b-edition .b-rank:last-child button{border-color:var(--accent-line);color:var(--accent);font-weight:600}
+.b-edition .b-rank button:is(:hover,[aria-pressed=true]){border-color:var(--accent);color:var(--accent);background:var(--accent-wash)}
+.b-edition .b-wires{position:relative;height:24px;color:var(--accent);opacity:.8;pointer-events:none}
+.b-edition .b-wires i{position:absolute;bottom:2px;width:0;border-left:1px solid;height:100%}
+.b-edition .b-wires i::after{content:"";position:absolute;width:7px;height:7px;bottom:0;left:-4px;box-sizing:border-box;transform:rotate(45deg);border-right:1px solid;border-bottom:1px solid}
+.b-edition .b-wires i:first-child{left:25%}
+.b-edition .b-wires i:last-child{left:75%}
+.b-edition :is(.b-w11,.b-w21) i:last-child{display:none}
+.b-edition :is(.b-w11,.b-w21) i:first-child{left:50%}
+.b-edition .b-w21 i:first-child,.b-edition .b-w12 i{height:50%}
+.b-edition :is(.b-w21,.b-w12)::before{content:"";position:absolute;left:25%;right:25%;top:0;height:calc(50% - 2px);border-bottom:1px solid}
+.b-edition .b-w21::before{border-inline:1px solid}
+.b-edition .b-w12::after{content:"";position:absolute;top:0;left:50%;height:calc(50% - 2px);border-left:1px solid}
+.b-edition .b-rules button{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);padding:.6em .15em;gap:.48em;overflow-wrap:anywhere}
+.b-edition .b-rules .b-edge{gap:.15em}
+.b-edition .b-rules .b-edge b{transform:scaleX(2.15)}
+.b-edition .b-rules button>span,.b-edition .b-rules .b-edge span{min-width:0}
+.b-edition .b-proof[data-view=graph] .a-reading>[data-step]:not([hidden]){padding:.38em .2em 0;border-top:1px solid var(--b-rule)}
+.b-edition .b-proof[data-view=graph] .a-reading>[data-step] p{margin:.45em 0}
+.b-edition .b-rules,.b-edition .b-path{container-type:inline-size}
+.b-edition .b-proof [data-node]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:480px){
+  .b-edition .b-rank button{padding:.45em .27em;margin:0 .25em}
+  .b-edition .b-wires{height:21px}
+  .b-edition .b-rules button{gap:.31em}
+}

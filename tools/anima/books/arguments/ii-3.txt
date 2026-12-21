@@ -1,0 +1,5 @@
+GRND
+$A$ 可对偶｜由可对偶性，$A\otimes \mathbb{1}_{\mathbb A^1}\simeq\underline{\operatorname{Map}}(A^\vee,\mathbb{1}_{\mathbb A^1})$ 是局部对象。
++局部化对称幺半｜幺半性又保证 $A\to A\otimes \mathbb{1}_{\mathbb A^1}$ 是局部等价。
+自由模的底层对象就是 $A$ 的局部化｜于是自由模 $F(A)$ 到 $\iota_{\mathrm{Mod}}\mathrm{L}_{\mathbb A^1}A$ 的典范映射在遗忘后是等价，故在模范畴中也是等价。
+从 $F(A)$ 映出，余单位诱导等价｜因 $F(A)$ 来自全忠实的 $\iota_{\mathrm{Mod}}$，从它映到 $\iota_{\mathrm{Mod}}E^\dagger$ 与映到 $E$ 的映射谱由右伴随识别，比较由余单位诱导。再用 $F\dashv U$ 即得结论。
