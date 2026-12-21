@@ -17,7 +17,7 @@ A new line has five tab-separated fields, in order. Use the slug, Chinese title,
 
 Choose the question the definition settles. A change of ring, choice of basepoint, failed gluing or comparison of two maps will often do more than a list of uses. State needed hypotheses locally. Keep explanations of subsidiary terms in their own entries, with a path back to the object in question.
 
-The source is `tools/anima/wiki/<subject>.txt`. Put the slug and related slugs on a line beginning with `@ `. The next five lines each contain a Chinese paragraph and its English counterpart separated by `¦`. They form the introduction, definition, example, properties and connections. The example should let a reader calculate or distinguish something. Write the reason for a connection. Use inline TeX between single dollar signs.
+The source is `tools/anima/wiki/<subject>.txt`. Put the slug and related slugs on a line beginning with `@ `. The next five lines each contain a Chinese paragraph and its English counterpart separated by `¦`. They form the introduction, definition, example, properties and connections. Use `¶` within a line to split a longer section into two paragraphs. The example should let a reader calculate or distinguish something. Write the reason for a connection. Use inline TeX between single dollar signs.
 
 For a longer calculation, use `tools/anima/supplements/` with the same record separator. Begin with the bilingual question, then the paired paragraphs of the derivation. Link to a figure at the appropriate parameter values in `examples.txt` when it already explains the point. Use `illustrations.txt` only when the diagram earns its space. A drawing has one home.
 

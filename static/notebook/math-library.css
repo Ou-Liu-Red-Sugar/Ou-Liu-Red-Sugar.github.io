@@ -198,6 +198,7 @@ html[lang^=en] .m-entry .w-title h1 span {display:inline}
 html[lang^=en] .m-entry .m-text {font:400 1.1875rem/1.73 var(--serif)}
 .w-part {display:grid;grid-template-columns:68px minmax(0,1fr);gap:16px;margin-top:28px;align-items:baseline}
 .w-part>div {min-width:0}
+.w-part p+p,.m-preview p+p,.a-cited p+p {margin-top:.75em}
 html[lang^=en] .w-part {grid-template-columns:96px minmax(0,1fr)}
 .m-entry .w-part:first-child {display:block;color:var(--ink);font:500 1.25rem/1.8 var(--serif);margin:0 0 32px}
 html[lang^=en] .m-entry .w-part:first-child {font-size:1.375rem;line-height:1.55}

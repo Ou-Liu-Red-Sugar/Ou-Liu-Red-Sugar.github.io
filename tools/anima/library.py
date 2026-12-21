@@ -83,6 +83,7 @@ def read_pairs(path):
             zh,en=line.split("¦")
             assert zh and en and not re.search("[一-鿿]",en), first
             assert all(x.count("$")%2==0 for x in (zh,en)), (first,line)
+            assert all(p.strip() and p.count("$")%2==0 for x in (zh,en) for p in x.split("¶")), (first,line)
             pairs.append(pack(zh,en))
         yield first.split(),pairs
 
@@ -113,9 +114,10 @@ def build(preview=False):
             entry=entries[key]
             entry.update(cat=cat,related=refs,body=body,extra=[],uses=[])
             # .Plain and .Summary provide the existing bilingual site search with plain prose.
-            entry["lead"]={l:body[0][l].replace("$","") for l in languages}
+            plain = lambda s: s.replace("$","").replace("¶"," ")
+            entry["lead"]={l:plain(body[0][l]) for l in languages}
             entry["text"]={l:" ".join([*entry["title"].values(),*entry["aliases"],
-                          *(p[l].replace("$","") for p in body)]) for l in languages}
+                          *(plain(p[l]) for p in body)]) for l in languages}
             topics[cat].append(key)
             snippets.extend(body)
             seen.add(key)
@@ -136,7 +138,7 @@ def build(preview=False):
             assert 2 <= len(body),key
             entry["extra"].append(dict(title=body[0],body=body[1:]))
             for l in languages:
-                entry["text"][l]+=" "+" ".join(p[l].replace("$","") for p in body)
+                entry["text"][l]+=" "+" ".join(plain(p[l]) for p in body)
             snippets.extend(body)
     diagrams=set()
     for line in text(here/"illustrations.txt").splitlines():
@@ -206,6 +208,9 @@ def build(preview=False):
             for l in languages:
                 part[l]=re.sub(r'(<math\b[^>]*>(?:(?!</math>).)*?</math>)([，。！？、；：,.?!])',
                                r'<span class="m-atom">\1\2</span>',part[l])
+        for part in entry['body']:
+            for l in languages:
+                part[l]=re.sub(r'\s*¶\s*','</p><p>',part[l])
     output=repo/"data"/"anima"
     output.mkdir(exist_ok=True,parents=True)
     def save(file,values):

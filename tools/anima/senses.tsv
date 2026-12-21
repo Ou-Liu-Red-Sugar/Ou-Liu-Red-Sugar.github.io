@@ -118,7 +118,7 @@ natural-transformation	自然变换	natural transformation	I:natural transformat
 nerve-category	脉（范畴）	nerve (categories)	I:nerve
 noetherian	Noether	Noetherian	I:Noetherian
 noetherian-scheme	Noether 概形	Noetherian scheme	I:Noetherian scheme
-non-vanishing-locus	非零点轨迹	non-vanishing locus	I:non-vanishing locus
+non-vanishing-locus	非零化轨迹	non-vanishing locus	I:non-vanishing locus
 normal-cone	法锥	normal cone	I:normal cone
 normal-scheme	正规概形	normal scheme	I:normal scheme
 normalization	正规化	normalization	I:normalization
@@ -171,8 +171,8 @@ separated-morphism	分离态射	separated morphism	I:separated morphism
 serre-twist	Serre 扭曲	Serre twist	I:Serre twist
 sheaf	层	sheaf	I:sheaf
 sheafification	层化	sheafification	I:sheafification
-sifted-cocompletion	筛过完备化	sifted cocompletion	I:sifted cocompletion|II:sifted cocompletion
-sifted-colimit	筛过余极限	sifted colimit	I:sifted colimit|II:sifted colimit
+sifted-cocompletion	筛余完备化	sifted cocompletion	I:sifted cocompletion|II:sifted cocompletion
+sifted-colimit	筛余极限	sifted colimit	I:sifted colimit|II:sifted colimit
 simplex	单形	simplex	I:simplex
 simplicial-anima	单纯生象	simplicial anima	I:simplicial anima
 simplicial-object	单纯对象	simplicial object	I:simplicial object
@@ -217,7 +217,7 @@ unramified-morphism	非分歧态射	unramified morphism	I:unramified morphism
 unstraightening	反直化	unstraightening	I:unstraightening
 valuation-ring	赋值环	valuation ring	I:valuation ring
 valuative-criterion	赋值判别法	valuative criterion	I:valuative criterion
-vanishing-locus	零点轨迹	vanishing locus	I:vanishing locus
+vanishing-locus	零化轨迹	vanishing locus	I:vanishing locus
 virtual-blowup	虚拟爆破	virtual blowup	I:virtual blowup
 weil-divisor	Weil 除子	Weil divisor	I:Weil divisor
 yoneda-lemma	Yoneda 引理	Yoneda lemma	I:Yoneda lemma
@@ -379,3 +379,70 @@ dualizable-object	可对偶对象	dualizable object		GY6P GRND
 category-localization	局部化（范畴论）	localization (categories)		GQRQ GMDG
 bott-element	Bott 元	Bott element		GUBC GVLQ GTGN
 homotopy-pushout	同伦推出	homotopy pushout		GQX7 G2RX G7QF
+local-system	局部系	local system		GSUC GA85 GJCY
+topological-orientation	拓扑定向与局部谱线系	topological orientation and local systems of lines		G63N G94M GBG7
+complex-orientation	复定向	complex orientation		G63N G94M GNF2
+thom-isomorphism-topology	Thom 同构（拓扑）	Thom isomorphism (topology)		GBG7 G63N G7TH
+thom-isomorphism	Thom 同构（母题）	Thom isomorphism (motivic)		G24H GWXD GMHA
+pontryagin-thom-construction	Pontryagin–Thom 构造与配边	Pontryagin–Thom construction and bordism		G63N G7TH GQTJ
+euler-class	Euler 类	Euler class		GBG7 GKCL G24H
+complex-cobordism-spectrum	复配边谱 MU	complex cobordism spectrum MU		G63N G63X GB7A
+j-homomorphism	稳定 J-同态	stable J-homomorphism		G63N GWM5
+spectrum	谱	spectrum		GF2N GK36 GCF2
+sphere-spectrum	球谱	sphere spectrum		G63N GCF2 GQTJ
+eilenberg-maclane-spectrum	Eilenberg–MacLane 谱	Eilenberg–MacLane spectrum		GJ3A G7FU G8AA
+singular-cohomology	奇异同调与奇异上同调	singular homology and cohomology		GQQE GBH7 GCF2
+bott-periodicity-topology	拓扑 K-理论与 Bott 周期性	topological K-theory and Bott periodicity		G7FU GUBC GTGN
+postnikov-tower	Postnikov 塔	Postnikov tower		GZLB GD74 GVA5
+covering-space	覆叠空间	covering space		GDFC G2FL GQTJ
+fundamental-group-and-monodromy	基本群与单值性	fundamental group and monodromy		G2FL GA85 GDFC
+classifying-space	分类空间	classifying space		G63N G5NB GA85
+proper-map	紧合映射	proper map		GRZT GUSP
+constructible-sheaf	可构造拓扑与可构造集	constructible topology and constructible sets		G6BM
+condensed-anima	凝聚生象	condensed anima		GF4H G9DT
+verdier-duality	Verdier 对偶	Verdier duality		GF4H G9DT GUPG
+atiyah-duality	Atiyah 对偶	Atiyah duality		GV22 GMVE G46S
+poincare-duality	Poincaré 对偶	Poincaré duality		GUPG GF4H GV22
+etale-cohomology-and-realization	平展上同调与平展实现	étale cohomology and étale realization		GJCY GZED GSUC
+etale-topology	平展拓扑	étale topology		GJCY GNBA G55J
+de-rham-cohomology	代数 de Rham 上同调	algebraic de Rham cohomology		GF6P GBH7 GJ3A
+local-ring	局部环	local ring		G64R GTLZ G2BC
+nakayama-lemma	Nakayama 引理	Nakayama's lemma		GF4E GHUX
+hilbert-nullstellensatz	Hilbert 零点定理	Hilbert's Nullstellensatz		G4WM G6XC GCTA
+krull-dimension	Krull 维数与高度	Krull dimension and height		GL66 GAUQ G22Q
+krull-principal-ideal-theorem	Krull 主理想定理	Krull's principal ideal theorem		GQ9H GPZE G22Q
+system-of-parameters	参数系	system of parameters		G9RC G22Q GT2W
+regular-local-ring	正则局部环	regular local ring		G8CD GPG3 G62Q
+cohen-macaulay-ring	Cohen–Macaulay 环与概形	Cohen–Macaulay ring and scheme		GQHL G2HJ GFGF
+integrally-closed-domain	整闭整环	integrally closed domain		G3TV G2GG G7R7
+serre-normality-criterion	Serre 正规性判准	Serre's criterion for normality		GUMV GVZE GVST
+lazard-ring	Lazard 环	Lazard ring		G63X GB7A G53T
+beck-chevalley-condition	Beck–Chevalley 条件与伴随伴侣	Beck–Chevalley condition and mates		GU2W GHZE
+thick-tensor-ideal	厚张量理想	thick tensor ideal		G8TY
+graded-ring	分次环与齐次谱 Proj	graded ring and Proj		G2K3 GSXC GPV8
+affine-morphism	仿射态射	affine morphism		GMYE GN4Z GBS2
+integral-and-finite-morphisms	整态射与有限态射	integral and finite morphisms		GFNH GLRF GASZ
+quasi-finite-morphism	拟有限态射	quasi-finite morphism		G5GB G44R GXVJ
+projective-morphism	射影态射	projective morphism		G5DH GS75 GRLU
+irreducible-component	不可约空间与不可约分支	irreducible space and irreducible components		GL4M GNMK G455
+invertible-sheaf	线丛与可逆层	line bundle and invertible sheaf		G5NB GWAQ GHUX
+zariski-main-theorem	Zariski 主定理	Zariski's main theorem		G8V5 G55G G73C
+chow-lemma	Chow 引理	Chow's lemma		GQJJ GASQ
+coherent-sheaf	凝聚层	coherent sheaf		GRQ2 GHCF GU2A
+cech-cohomology	Čech 上同调	Čech cohomology		G6UN G8JX G9R4
+milnor-square	Milnor 方块与闭粘合切除	Milnor square and excision		G8C4
+t-spectrum	T-谱与 ℙ¹-谱	T-spectrum and ℙ¹-spectrum		GLVP GZJQ GZHY
+cdh-topology	cdh 拓扑	cdh topology		GRKN GWYF GYTL
+bass-quillen-property	Bass–Quillen 性质与 Quillen–Suslin 定理	Bass–Quillen property and the Quillen–Suslin theorem		G7RH GPBE GUBC
+higher-k-groups	高阶代数 K-群	higher algebraic K-groups		GSJS GUBC G9KB
+p-unstable-spectrum	ℙ-不稳定母题谱	ℙ-unstable motivic spectrum		G46S G9FR
+gysin-map	Gysin 映射	Gysin map		GDPB GHPM G24H
+chern-class	Chern 类	Chern class		GNF2 GKCL G587
+kgl-spectrum	代数 K-理论母题谱 KGL	algebraic K-theory motivic spectrum KGL		GTGN G9KB G7FU
+mgl-spectrum	代数配边谱 MGL	algebraic cobordism spectrum MGL		GC3H GRUG GB7A
+landweber-exactness	Landweber 正合性	Landweber exactness		G3M3 GEZS GNQN
+homotopy-t-structure	同伦 t-结构与同伦模	homotopy t-structure and homotopy modules		GD74 G55D GZLB
+homotopy-coniveau-tower	同伦 coniveau 塔	homotopy coniveau tower		GLQC GFN5 GYCX
+bloch-cycle-complex	Bloch 循环复形与高阶 Chow 群	Bloch's cycle complex and higher Chow groups		G2ND GKV6 GFN5
+knudsen-mumford-determinant	Knudsen–Mumford 行列式	Knudsen–Mumford determinant		GS3M
+fourier-mukai-transform	Fourier–Mukai 变换	Fourier–Mukai transform		GVKU G7ND
