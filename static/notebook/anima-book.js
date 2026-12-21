@@ -403,7 +403,7 @@ function copyText(nodes,edition="visible"){
     if(!variants||!source)continue;
     if(mode==="original"){
       variants.remove();source.hidden=false;
-      if(edition==="source")for(const x of all(".b-illustration",source))x.remove();
+      if(edition==="source")for(const x of all(":scope>.b-illustration",proof))x.remove();
     }else{
       source.remove();
       if(mode==="graph"){
@@ -724,7 +724,8 @@ function inlineProofs(){
     const illustration=one('[data-v=intuition]:has(>figure.geo)',panel);
     if(illustration){
       illustration.removeAttribute("data-v");illustration.classList.add("b-illustration");
-      original.append(illustration);
+      illustration.prepend(el("div","交互演示","b-demo-title"));
+      original.after(illustration);
     }
     const chapters=all("[data-step]",panel),nodes=all("[data-node]",panel);
     const graph=one(".a-map",panel),body=one(".a-reading",panel);
@@ -738,6 +739,7 @@ function inlineProofs(){
       for(const b of switches)b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
       graph.hidden=mode!=="graph";
       original.hidden=mode!=="original";
+      if(illustration)illustration.hidden=mode!=="original";
       body.hidden=mode==="original";
       for(const n of nodes)n.setAttribute("aria-pressed",String(n===chosen));
       one("[data-graph-hint]",graph).hidden=!!chosen;
@@ -757,6 +759,7 @@ function inlineProofs(){
     // Some proofs have a descriptive title. Give it a line of its own
     // whenever the title and the three measured controls cannot share one.
     const heading=one(":scope>summary",host),options=one(".a-options",sticky);
+    host.classList.toggle("b-titled",plain(heading).length>4);
     const fitHeading=()=>{
       if(!host.open||!host.clientWidth)return;
       host.classList.toggle("b-stacked",heading.offsetWidth+options.offsetWidth+32>host.clientWidth);
@@ -790,7 +793,7 @@ function inlineProofs(){
     const reveal=()=>{
       const anchor=target(location.hash.slice(1));
       if(!anchor||!host.contains(anchor))return;
-      if(original.contains(anchor))mode="original";
+      if(original.contains(anchor)||illustration?.contains(anchor))mode="original";
       if(body.contains(anchor)&&switches.some(b=>b.dataset.mode==="brief"))mode="brief";
       toggle();
       if(anchor.id.startsWith("p-")||anchor.id.endsWith("-use"))
@@ -799,7 +802,7 @@ function inlineProofs(){
     if(active&&switches.some(b=>b.dataset.mode===params.get("view")))mode=params.get("view");
     if(active&&mode==="graph")chosen=nodes[Number(params.get("node"))-1]||null;
     if(address&&body.contains(address)&&switches.some(b=>b.dataset.mode==="brief"))mode="brief";
-    if(address&&original.contains(address))mode="original";
+    if(address&&(original.contains(address)||illustration?.contains(address)))mode="original";
     toggle();panel.hidden=false;host.classList.add("b-interactive");
     if(active&&mode!=="original")lastProof=host;
     addEventListener("hashchange",reveal);

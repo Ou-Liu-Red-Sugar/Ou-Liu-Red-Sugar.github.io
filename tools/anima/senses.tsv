@@ -118,7 +118,7 @@ natural-transformation	自然变换	natural transformation	I:natural transformat
 nerve-category	脉（范畴）	nerve (categories)	I:nerve
 noetherian	Noether	Noetherian	I:Noetherian
 noetherian-scheme	Noether 概形	Noetherian scheme	I:Noetherian scheme
-non-vanishing-locus	非零化轨迹	non-vanishing locus	I:non-vanishing locus
+non-vanishing-locus	非零点轨迹	non-vanishing locus	I:non-vanishing locus
 normal-cone	法锥	normal cone	I:normal cone
 normal-scheme	正规概形	normal scheme	I:normal scheme
 normalization	正规化	normalization	I:normalization
@@ -171,8 +171,8 @@ separated-morphism	分离态射	separated morphism	I:separated morphism
 serre-twist	Serre 扭曲	Serre twist	I:Serre twist
 sheaf	层	sheaf	I:sheaf
 sheafification	层化	sheafification	I:sheafification
-sifted-cocompletion	筛余完备化	sifted cocompletion	I:sifted cocompletion|II:sifted cocompletion
-sifted-colimit	筛余极限	sifted colimit	I:sifted colimit|II:sifted colimit
+sifted-cocompletion	筛过完备化	sifted cocompletion	I:sifted cocompletion|II:sifted cocompletion
+sifted-colimit	筛过余极限	sifted colimit	I:sifted colimit|II:sifted colimit
 simplex	单形	simplex	I:simplex
 simplicial-anima	单纯生象	simplicial anima	I:simplicial anima
 simplicial-object	单纯对象	simplicial object	I:simplicial object
@@ -217,7 +217,7 @@ unramified-morphism	非分歧态射	unramified morphism	I:unramified morphism
 unstraightening	反直化	unstraightening	I:unstraightening
 valuation-ring	赋值环	valuation ring	I:valuation ring
 valuative-criterion	赋值判别法	valuative criterion	I:valuative criterion
-vanishing-locus	零化轨迹	vanishing locus	I:vanishing locus
+vanishing-locus	零点轨迹	vanishing locus	I:vanishing locus
 virtual-blowup	虚拟爆破	virtual blowup	I:virtual blowup
 weil-divisor	Weil 除子	Weil divisor	I:Weil divisor
 yoneda-lemma	Yoneda 引理	Yoneda lemma	I:Yoneda lemma

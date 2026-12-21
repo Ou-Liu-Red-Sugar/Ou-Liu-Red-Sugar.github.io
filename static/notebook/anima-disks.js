@@ -189,10 +189,10 @@ export function mountDisks(root,tr){
     const msg=lat===0?(flipped?
       tr("两个红点现在对齐了。沿圆周拖动，看看球面上的点如何绕赤道走一圈。","The red marks line up. Drag around either rim to follow the same projective point."):
       tr("两边的 1 都在右端。沿实轴翻转左盘，看看红点能不能对齐。","Both disks have 1 at the right. Flip the left disk about the real axis.")):
-      lat===-12?tr("左盘圆心是南极。这里 t 为零，不能取倒数，右边整张仿射图都看不见它。","The center of the left disk is the south pole. At t = 0 the reciprocal is undefined, so this point lies outside the entire right chart."):
-      lat===12?tr("右盘圆心是北极。此处 s 为零，恰好补上左边仿射图所缺的无穷远点。","The center of the right disk is the north pole. Here s = 0 gives the point at infinity missing from the left affine chart."):
+      lat===-12?tr("左盘圆心是南极。这里 t 为零，不能取倒数，右边整张仿射坐标卡都看不见它。","The center of the left disk is the south pole. At t = 0 the reciprocal is undefined, so this point lies outside the entire right chart."):
+      lat===12?tr("右盘圆心是北极。此处 s 为零，恰好补上左边仿射坐标卡所缺的无穷远点。","The center of the right disk is the north pole. Here s = 0 gives the point at infinity missing from the left affine chart."):
       lat<0?tr("红点进了左盘。右边的坐标依旧存在，只是模大于 1，落在所画的单位圆盘之外。","The mark is inside the left disk. Its coordinate in the other chart still exists, but its modulus exceeds 1."):
-      tr("红点进了右盘。左边的坐标仍然存在，只有到北极时才会离开左边的仿射图。","The mark is inside the right disk. Its left coordinate still exists. Only the north pole lies outside the left affine chart.");
+      tr("红点进了右盘。左边的坐标仍然存在，只有到北极时才会离开左边的仿射坐标卡。","The mark is inside the right disk. Its left coordinate still exists. Only the north pole lies outside the left affine chart.");
     const caption=one("[data-disk-caption]");
     if(caption.dataset.value!==msg){caption.dataset.value=msg;caption.innerHTML=uiLabel(msg);}
   }

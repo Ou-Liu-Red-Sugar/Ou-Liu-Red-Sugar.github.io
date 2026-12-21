@@ -306,6 +306,11 @@ html:has(.b-dialog[open]){overflow:hidden}
 .b-edition .b-interactive .a-switch strong{display:none}
 .b-edition .b-interactive.b-stacked[open]>summary{line-height:1.6;margin-bottom:.55em}
 .b-edition .b-interactive.b-stacked[open]>.a-switch{margin-top:0;justify-content:flex-start}
+/* A rotation can precede ResizeObserver by a frame, especially on WebKit. */
+@media(max-width:410px){
+ .b-edition .b-interactive.b-titled[open]>summary{line-height:1.6;margin-bottom:.55em}
+ .b-edition .b-interactive.b-titled[open]>.a-switch{margin-top:0;justify-content:flex-start}
+}
 .b-edition .b-proof .a-options{flex-wrap:nowrap;gap:2px;max-width:100%}
 .b-edition .b-proof .a-options button{padding:5px clamp(5px,1.33vw,12px);font-size:clamp(12px,3.3vw,14px);white-space:nowrap}
 .b-edition .b-proof .a-reading>[data-step]{position:relative;display:flow-root;scroll-margin-top:124px}
@@ -317,6 +322,9 @@ html:has(.b-dialog[open]){overflow:hidden}
 .b-edition .b-vocab{display:flex;align-items:baseline;gap:.2em 1.1em;flex-wrap:wrap;margin:1em 0 2em;font:450 .82rem/1.75 var(--sans);color:var(--muted)}
 .b-edition .b-text .b-vocab a{color:var(--accent)}
 .b-edition .b-supplement{margin:1em auto 1.6em}
+.b-edition .b-illustration{margin:1.6em 0 .75em;border-top:1px solid var(--b-rule);padding-top:.8em}
+.b-edition .b-demo-title{font:600 .9rem/1.6 var(--sans);color:var(--accent)}
+.b-edition .b-illustration>.b-demo-title+p{margin-top:.45em}
 .b-edition .b-interactive .a-proof .a-subproof summary{display:list-item;width:auto;list-style:revert}
 .b-edition .b-interactive .a-graph{font-family:var(--sans)}
 .b-edition .b-text .b-interactive .b-argument [id]{scroll-margin-top:125px}

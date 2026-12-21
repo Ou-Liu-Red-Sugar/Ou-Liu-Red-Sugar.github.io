@@ -541,7 +541,7 @@ function packet(){
   if(hideAnswer)state.searchParams.delete("solution");
   out.push(new URL(state.pathname+state.search+state.hash,obj.pdf).href);
   if(obj.vol===tr("卷二","Vol. II"))out.push(tr("约定：概形拟紧拟分离，Sm_S 为有限表现光滑 S-概形范畴。","Convention: schemes are qcqs; Sm_S denotes smooth finitely presented S-schemes."));
-  if(tag==="G5CZ")out.push(tr("两张仿射图的坐标满足","The two charts have coordinates")+" $t=x/y, s=y/x$. "+
+  if(tag==="G5CZ")out.push(tr("两张仿射坐标卡的坐标满足","The two charts have coordinates")+" $t=x/y, s=y/x$. "+
     tr("在单位圆上，","On the unit circle, ")+"$s=1/t=\\bar t$. "+
     tr("两个圆心分别是南极 $0$ 和北极 $\\infty$。","The disk centers give the south pole $0$ and the north pole $\\infty$."));
   else out.push(summary||obj.text);

@@ -7,7 +7,7 @@ from lxml import html, etree
 # a paragraph are at these explicit transitions, not at a formula boundary.
 groups={
     'G7TH':((2,6,7),('；将左侧的','。','将左侧的')),
-    'G7QF':((2,3,4),('在两张图上，','','在两张图上，')),
+    'G7QF':((2,3,4),('在两张坐标卡上，','','在两张坐标卡上，')),
     'G4NW':((2,4,8),None),
     'G2RX':((2,3),('再因为指标伸展','','再因为指标伸展')),
     'GP5X':((1,2,4),('一般情形下，将','','一般情形下，将')),
@@ -29,6 +29,11 @@ def rebind(edition,tag,chapter):
             n.set('class','b-art a-cd')
             for a in n.xpath('a'):a.set('target','_blank');a.set('rel','noopener')
         return dump(n)
+    # The demonstration belongs to the bilingual reading template. Pulling it
+    # from the last generated chapter would freeze old wording across rebuilds.
+    article=html.fromstring(edition).get_element_by_id(tag)
+    demos={s.get('data-step'):''.join(dump(w) for w in s.xpath('./div[@data-v="intuition" and figure]'))
+           for s in article.xpath('.//section[@data-step]')}
     bounds,breakpoint=groups[tag]
     blocks=[]
     for node in part.xpath('./div[@class="b-argument"]/*'):
@@ -47,7 +52,7 @@ def rebind(edition,tag,chapter):
         assert original and original.count('<p')==original.count('</p>'),tag
         brief=''.join(markup(c,'brief') for c in slot if c.tag in ('p','figure'))
         assert brief,tag
-        widget=''.join(dump(w) for w in slot.xpath('./div[figure]'))
+        widget=demos.get(slot.get('data-step'),'')
         name=' id="'+slot.get('id')+'"' if slot.get('id') else ''
         sections.append(f'<section data-step="{i}"{name}>'+original+brief+widget+'</section>')
     pattern=r'(<article [^>]*id="'+tag+r'"[^>]*>.*?<div class="a-reading">).*?(</section>\s*</div>)'
@@ -69,6 +74,6 @@ def sync(edition,language,records):
         # A chosen basepoint is only marked in the hypothesis experiment.
         if kind=='line' and 'data-scene="ok"' in edition[max(0,m.start()-300):m.start()]:
             kind='ok'
-        title=html.fromstring(m[0]).get('aria-label') or ('交换图' if language=='zh' else 'Commutative square')
+        title=html.fromstring(m[0]).get('aria-label') or ('交换图表' if language=='zh' else 'Commutative square')
         return picture(kind,language,title).replace('<a class="b-zoom"','<a class="b-zoom" target="_blank" rel="noopener"')
     return re.sub(r'<div class="a-square(?: sq-(\w+))?"[^>]*>.*?</div>',diagram,edition,flags=re.S)

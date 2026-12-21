@@ -1,11 +1,11 @@
 @ G3AJ projective-line
-第一张图里 $|t|$ 越大，第二张图里的 $s=1/t$ 就越靠近零。于是第二张图的原点恰好补上了第一张图的无穷远点。¦As $|t|$ grows in the first chart, $s=1/t$ approaches zero in the second. The origin of the second chart supplies the point at infinity missing from the first.
+第一张坐标卡里 $|t|$ 越大，第二张坐标卡里的 $s=1/t$ 就越靠近零。于是第二张坐标卡的原点恰好补上了第一张坐标卡的无穷远点。¦As $|t|$ grows in the first chart, $s=1/t$ approaches zero in the second. The origin of the second chart supplies the point at infinity missing from the first.
 
 @ G3AJ multiplicative-group
-要能从 $t$ 换到 $s$ 又换回来，就要能取倒数。因此两张仿射图的交叠恰好由可逆元描述。¦Changing from $t$ to $s$ and back requires inversion, so units describe exactly the overlap of the affine charts.
+要能从 $t$ 换到 $s$ 又换回来，就要能取倒数。因此两张仿射坐标卡的交叠恰好由可逆元描述。¦Changing from $t$ to $s$ and back requires inversion, so units describe exactly the overlap of the affine charts.
 
 @ G5CZ projective-line
-只有在单位圆周上，取倒数才恰好等于取共轭。把一张圆盘翻面，可以让两张图所标记的同一个点重合。¦On the unit circle inversion agrees with complex conjugation. Turning one disk over brings the two marks for the same point together.
+只有在单位圆周上，取倒数才恰好等于取共轭。把一张圆盘翻面，可以让两张坐标卡所标记的同一个点重合。¦On the unit circle inversion agrees with complex conjugation. Turning one disk over brings the two marks for the same point together.
 
 @ G8MN smash-product
 用正方形想象两个圆周的缩积，四条边会一起压成一点。到卷二，其中一个圆周换成了以 $1$ 为基点的乘法群。¦In the square model for smashing two circles, the four edges collapse to one point. Volume II replaces one circle with the multiplicative group pointed at $1$.
@@ -20,7 +20,7 @@
 在 $1$ 上方保留 $\pm1$ 两点仍满足覆盖条件。要把两块直接沿交叠粘起来，还需要闭补上诱导同构。¦Keeping both lifts $\pm1$ over $1$ still gives a cover. Gluing the two objects along their overlap needs the stronger isomorphism on the complement.
 
 @ GB2H pullback-category
-这里的拉回把三件数据放在一起。先在两张图上各取一个截面，再指定它们在交叠上的认同。¦This pullback keeps a section on each chart together with an identification between their restrictions to the overlap.
+这里的拉回把三件数据放在一起。先在两张坐标卡上各取一个截面，再指定它们在交叠上的认同。¦This pullback keeps a section on each chart together with an identification between their restrictions to the overlap.
 
 @ GB2H sheaf
 检查空集和所有区分方块，便能在这里检验 Nisnevich 下降。读引理 1.4.2 时只用到从层条件推出拉回这一个方向。¦Here the empty scheme and the distinguished squares suffice to test Nisnevich descent. Lemma 1.4.2 uses only the implication from sheaves to pullbacks.
@@ -50,7 +50,7 @@
 只有在所有箭头都保基点时，才有一个带基点图表可供取推出。交叠上的截面同时决定四个角的基点。¦A pointed pushout requires a diagram of pointed maps. A section on the overlap determines compatible points at all four corners.
 
 @ G9TA tate-object
-定义用无穷远点，证明却要先取 $[1:1]$。二者由同一张图中的道路 $s\mapsto[1:s]$ 联系起来。¦The definition uses infinity while the calculation begins at $[1:1]$. The path $s\mapsto[1:s]$ lies in a single chart and joins the two.
+定义用无穷远点，证明却要先取 $[1:1]$。二者由同一张坐标卡中的道路 $s\mapsto[1:s]$ 联系起来。¦The definition uses infinity while the calculation begins at $[1:1]$. The path $s\mapsto[1:s]$ lies in a single chart and joins the two.
 
 @ G6SU suspension
 把两个可缩的对象沿 $W$ 作同伦推出，得到纬悬。中间的 $W$ 决定了两个端点要怎样连起来。¦The homotopy pushout of two contractible objects along $W$ is a suspension. The middle term determines how to connect the endpoints.
@@ -62,16 +62,16 @@ $p$ 数两个圆周因子的总数，$q$ 只数 Tate 圆周。所以要先扣除
 射影直线上的基点要换两次视角。作带基点推出时看交叠里的 $1$，辨认 Tate 对象时再用道路回到 $\infty$。¦The pointed pushout uses $1$ on the overlap. A path then returns us to infinity, the basepoint in the definition of the Tate object.
 
 @ G7QF compatible-basepoints 2
-$1$ 同时属于两张图且换元后不变。选 $\infty$ 会失去第一张图的基点，却不会破坏无基点覆盖。¦Both charts contain $1$, fixed by inversion. Choosing infinity removes the basepoint of the first chart but leaves the unpointed cover intact.
+$1$ 同时属于两张坐标卡且换元后不变。选 $\infty$ 会失去第一张坐标卡的基点，却不会破坏无基点覆盖。¦Both charts contain $1$, fixed by inversion. Choosing infinity removes the basepoint of the first chart but leaves the unpointed cover intact.
 
 @ G7QF suspension 3
-两张仿射图都能收缩，但收缩可能穿过 $0$，不能在交叠上照做。保留中间的乘法群，推出才是它的纬悬。¦The two charts contract, but those contractions can cross zero. Keeping the multiplicative group in the middle makes the pushout its suspension.
+两张仿射坐标卡都能收缩，但收缩可能穿过 $0$，不能在交叠上照做。保留中间的乘法群，推出才是它的纬悬。¦The two charts contract, but those contractions can cross zero. Keeping the multiplicative group in the middle makes the pushout its suspension.
 
 @ G2BE betti-realization
 在复数上，单纯圆周和乘法群的像都是圆周。因此缩积的像是二球面。¦Over the complex numbers, the simplicial circle and the multiplicative group both realize to circles. Their smash product realizes to a two-sphere.
 
 @ G4NW punctured-affine-space 1
-前一组坐标和末坐标至少有一方不全为零。将这两个条件分开，得到两张开图，交叠上两方都不能为零。¦Either the first block or the last coordinate must be nonzero. These conditions define two opens. On the overlap both are nonzero.
+前一组坐标和末坐标至少有一方不全为零。将这两个条件分开，得到两张开坐标卡，交叠上两方都不能为零。¦Either the first block or the last coordinate must be nonzero. These conditions define two opens. On the overlap both are nonzero.
 
 @ G4NW join 3
 把两个开集各自的自由坐标收缩，交叠指向两边的映射就化为两个投影。这个图表的推出叫联接。¦Contract the free coordinates in each open. The two maps from the overlap become the product projections, whose pushout is the join.
@@ -113,7 +113,7 @@ $1$ 同时属于两张图且换元后不变。选 $\infty$ 会失去第一张图
 在乘法群上，$y$ 已经可逆。再要求 $m$ 可逆，导数 $my^{m-1}$ 就是单位，可以用一元平展判别。¦On the multiplicative group $y$ is already a unit. Inverting $m$ makes $my^{m-1}$ a unit as well, so the one-variable étale criterion applies.
 
 @ G8V6 closed-point
-实数域上的非零实点由两张图分担。有一对非实共轭根的闭点，其剩余域已经是复数域，在那里可以直接取平方根。¦The two charts split the nonzero real points between them. A closed point given by conjugate nonreal roots already has complex residue field, where square roots exist.
+实数域上的非零实点由两张坐标卡分担。有一对非实共轭根的闭点，其剩余域已经是复数域，在那里可以直接取平方根。¦The two charts split the nonzero real points between them. A closed point given by conjugate nonreal roots already has complex residue field, where square roots exist.
 
 @ G8V6 generic-point
 泛点处检验的是 $\mathbb R(t)$ 里的平方根。任何有理函数平方在零点处的阶数都是偶数，而 $t$ 与 $-t$ 的阶数都是 $1$。¦At the generic point one needs a square root in $\mathbb R(t)$. A rational square has even order at zero. Both $t$ and $-t$ have order one.
@@ -143,7 +143,7 @@ $1$ 同时属于两张图且换元后不变。选 $\infty$ 会失去第一张图
 应用局部化以后再判断等价，才允许在母题空间里把一条仿射直线换成一点。¦Testing after localization is what allows us to replace an affine line by a point in motivic spaces.
 
 @ G7QF tate-circle 2
-两张仿射图的交叠是乘法群。交叠上的 $1$ 同时给出两张图的基点，因而这里出现的是带基点的 Tate 圆周。¦The two affine charts overlap in the multiplicative group. The element $1$ points both charts simultaneously, giving the pointed Tate circle here.
+两张仿射坐标卡的交叠是乘法群。交叠上的 $1$ 同时给出两张坐标卡的基点，因而这里出现的是带基点的 Tate 圆周。¦The two affine charts overlap in the multiplicative group. The element $1$ points both charts simultaneously, giving the pointed Tate circle here.
 
 @ G7TH tautological-line-bundle 3
 坐标 $[v:c]$ 决定一条直线及其上的线性函数 $v\mapsto c$。所以纤维是这条线的对偶，这一步决定了扭曲的正负号。¦The point $[v:c]$ determines a line and a functional $v\mapsto c$ on it. Taking its dual determines the sign of the twist.

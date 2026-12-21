@@ -52,7 +52,7 @@ PREVIEW={
 'G2BE':r'«在复 Betti 实现下，两种圆周都给出普通圆周。¦Complex Betti realization takes both circles to the ordinary circle.»',
 'G7TH':r'«压缩 $\mathbb A^n$ 中原点的补集，或压缩 $\mathbb P^n$ 的无穷远超平面，都得到 $S^{2n,n}$。¦Collapsing the complement of the origin in $\mathbb A^n$ or the hyperplane at infinity in $\mathbb P^n$ gives $S^{2n,n}$.»',
 'G9RK':r'$\mathbb A^1/(\mathbb A^1\setminus\{0\})\simeq\mathbb P^1/\infty\simeq S^{2,1}.$',
-'G3AJ':r'«令 $t=x/y$、$s=y/x$。两张仿射图的交叠由 $ts=1$ 给出。¦With $t=x/y$ and $s=y/x$, the overlap of the two affine charts is given by $ts=1$.»',
+'G3AJ':r'«令 $t=x/y$、$s=y/x$。两张仿射坐标卡的交叠由 $ts=1$ 给出。¦With $t=x/y$ and $s=y/x$, the overlap of the two affine charts is given by $ts=1$.»',
 'G5CZ':r'«单位圆上 $s=1/t=\bar t$。把 $t$ 盘翻面，$i$ 和 $-i$ 相合。两个圆心分别成为南北极。¦On the unit circle $s=1/t=\bar t$. Flipping the $t$-disk aligns $i$ with $-i$. The centers become the poles.»',
 'G8MN':r'«一重圆周来自交叠 $(\mathbb G_m,1)$，另一重来自纬悬。¦One circle comes from the overlap $(\mathbb G_m,1)$, the other from suspension.»',
 'G6VK':r'«在拉回方块中，$U\to X$ 是开浸入，$V\to X$ 平展且在既约闭补 $(X\setminus U)_{\mathrm{red}}$ 上诱导同构。¦In a pullback square, $U\to X$ is an open immersion and $V\to X$ is étale and induces an isomorphism over $(X\setminus U)_{\mathrm{red}}$.»',

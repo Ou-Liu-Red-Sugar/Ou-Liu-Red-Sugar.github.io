@@ -6,7 +6,7 @@ from diagrams import key
 unstable='6455116baadf9e'
 locations = (
     ('G4PQ','光滑概形'), ('GKZY','Yoneda 嵌入'),
-    ('G6QU','筛余完备化'), ('GZ6S','交替局部化公式'),
+    ('G6QU','筛过完备化'), ('GZ6S','交替局部化公式'),
     ('GQ3H','母题空间'), ('G1PT','添基点'), ('GEHK','带基点母题空间'),
     ('GWK5','分类映射与粘合'),
     ('GB7W','向量丛的分类'), ('GB4K','代数 K-理论'), ('GW79','闭开局部化'),

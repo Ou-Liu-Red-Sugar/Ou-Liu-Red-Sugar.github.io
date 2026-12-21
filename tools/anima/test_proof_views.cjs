@@ -47,6 +47,11 @@ async function inspect(p,width,ids){
       const original=find(host,":scope>.b-argument"),nav=find(host,":scope>.a-switch");
       const btn=m=>find(nav,"[data-mode="+m+"]");
       check(host.classList.contains("b-interactive")&&host.open&&height(original)>0,"missing original");
+      const demo=find(host,":scope>.b-illustration");
+      if(["G7TH","G7QF"].includes(id)){
+        check(demo&&height(demo)>0&&find(demo,"figure[data-geometry]"),"missing demonstration");
+        check(!find(original,".b-illustration")&&demo.previousElementSibling===original,"demonstration in manuscript");
+      }
       const brief=!!btn("brief"), body=find(panel,".a-reading"), map=find(panel,"[data-graph]");
       const warnings=[];
       const row={id,width,brief,warnings,full:length(original),sourceHeight:height(original)};
@@ -61,6 +66,7 @@ async function inspect(p,width,ids){
       if(brief){
         btn('brief').click();await ready();
         check(height(original)===0&&height(body)>0&&height(map)===0,"brief");
+        if(demo)check(!height(demo),"demonstration in brief");
         row.short=length(body);row.shortHeight=height(body);
         if(row.short>=row.full||!row.short)warnings.push("length");
         if(row.shortHeight>=row.sourceHeight)warnings.push("height");
@@ -68,6 +74,7 @@ async function inspect(p,width,ids){
       }
       btn('graph').click();await ready();
       check(height(original)===0&&height(map)>0,"graph");
+      if(demo)check(!height(demo),"demonstration in graph");
       row.graphHeight=height(map);
       if(height(map)>innerHeight-height(nav)-100)warnings.push("tall");
       if(document.documentElement.scrollWidth>width+1)warnings.push("page-wide");
@@ -116,12 +123,14 @@ async function inspect(p,width,ids){
         }
         scope("原书证明").click();
         check(!packet().includes("view=graph")&&!packet().includes("〔当前节点〕"),"retained graph");
+        if(demo)check(!packet().includes("交互演示"),"demonstration copied as source");
         dialog.close();
       }
       find(panel,"[data-collapse-step]").click();
       check(sections.every(s=>s.hidden),"collapse");
       btn("original").click();
       check(height(original)>0&&height(map)===0&&length(original)===row.full,"source changed");
+      if(demo)check(height(demo)>0,"demonstration not restored");
       rows.push(row);
     }
     return rows;

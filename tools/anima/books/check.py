@@ -79,6 +79,15 @@ def run(dest):
         else:
             article=body[0]
             readings(article,key,tag)
+            for aside in article.xpath('.//aside[contains(@class,"b-aside")]'):
+                prev=aside.xpath('preceding-sibling::*[not(@class="b-anchor")][1]')
+                after=aside.xpath('following-sibling::*[not(@class="b-anchor")][1]')
+                if prev and prev[0].tag=='p':
+                    ending=prev[0].text_content().rstrip()
+                    if ending and ending[-1] not in '。？！.”':
+                        report('margin art follows an unfinished phrase',(key,ending[-24:]))
+                if after and re.match(r'^[，。；：、？！）]',after[0].text_content().lstrip()):
+                    report('punctuation detached by margin art',key)
             codes=article.xpath('.//*[@data-tag]/@data-tag')
             if tag:
                 if tag not in codes:report("wrong entry",(key,codes[:2]))

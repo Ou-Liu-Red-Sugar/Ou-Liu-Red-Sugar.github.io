@@ -201,17 +201,17 @@ export function chartPlate(t){
       const statement=equal?t("同一个射影点","Same point"):t("两个射影点","Distinct points");
       const alt=t("连接实心点、空圈与原点 O。","Lines joining the dot and the ring to the origin.");
       art.innerHTML='<svg viewBox="0 -6 248 215" role="img" aria-label="'+alt+'">'+g+'</svg>'+
-        '<div class="chart-keyset">'+vector("first",t("t 图","t-chart"),"y = 1","["+num(t1)+" : 1]")+
-        vector("second",t("s 图","s-chart"),"x = 1","[1 : "+num(s1)+"]")+'</div>'+
+        '<div class="chart-keyset">'+vector("first",t("t 坐标卡","t-chart"),"y = 1","["+num(t1)+" : 1]")+
+        vector("second",t("s 坐标卡","s-chart"),"x = 1","[1 : "+num(s1)+"]")+'</div>'+
         '<div class="chart-test '+(equal?'agrees':'differs')+'">'+formula("ts = "+product+(equal?"":" ≠ 1"))+
         '<strong>'+statement+'</strong></div>';
       for(const el of art.parentElement.querySelectorAll("[data-pick]"))el.setAttribute("aria-pressed",String(20-10*Number(el.dataset.pick)===n));
-      const note=k===2?t("基点 [1:1] 恰在两张图的坐标线交点。改变 u，这个点始终不动。","The basepoint [1:1] is where the two coordinate lines meet. It remains fixed as u varies."):
+      const note=k===2?t("两条坐标线相交于 (1, 1)，它代表基点 [1:1]。改变 u，这个点始终不动。","The basepoint [1:1] is where the two coordinate lines meet. It remains fixed as u varies."):
         n===20?t("实心点给出 (t, 1)，空圈给出 (1, s)。它们在同一条过 O 的直线上，所以代表同一个射影点。沿虚线拖动实心点或空圈，看两条直线如何分开。","The dot represents (t, 1), the ring represents (1, s). They lie on a line through O and give the same projective point. Drag either mark along its dashed line and watch the two lines separate."):
         n===0?t("两种收缩都回到了 [1:1]。两端相合还不够。要粘成同一条路，中间每一刻也得相合。","Both contractions end at [1:1]. To glue them into one path we would need agreement throughout, not just at the endpoints."):
         k===0&&n===10?t("两个坐标同时变成 0。实心点在纵轴上，空圈在横轴上。两条轴代表不同的射影点 0 和 ∞。","Both coordinates reach zero. The dot is on the vertical axis, the ring on the horizontal axis. These axes represent distinct projective points, 0 and ∞."):
         k===1?t("两个坐标都保持正值，乘积却大于 1。因此两条过原点的直线分开了，两个向量也就代表不同的射影点。","Both coordinates remain positive but their product exceeds 1. The lines through the origin separate and the vectors represent distinct projective points."):
-        t("实心点沿 y = 1 走，空圈沿 x = 1 走。把它们分别和原点 O 连起来，得到了两条直线。此刻两张图给出了不同的射影点。","One point moves along y = 1 and the other along x = 1. Join each to O. The lines differ, so the charts no longer agree.");
+        t("实心点沿 y = 1 走，空圈沿 x = 1 走。把它们分别和原点 O 连起来，得到了两条直线。此刻两张坐标卡给出了不同的射影点。","One point moves along y = 1 and the other along x = 1. Join each to O. The lines differ, so the charts no longer agree.");
       return {outputs:[num(u)],note,description:["["+num(t1)+":1] "+(equal?"=":"≠")+" [1:"+num(s1)+"]"]};
     }
   };
@@ -298,7 +298,7 @@ export function fiberPlate(t){
       const explanation=[
         t("删去 −1 后，V 中的 +1 恰好补上 U 的缺口。粘合所得的点与 X 上的点一一对应。","Removing −1 leaves +1 to fill the gap in U. The glued points now correspond one to one with the points of X."),
         t("在 1 上方，U 没有点能把两个根认在一起。沿交叠粘合后，两个绿点都留下了，X 上却只有一个红点。","Over 1 there is no point in U to identify the two roots. Both green points survive gluing, but X has just one red point."),
-        t("两个根都删去以后，U 的缺口原样留下。两张图仍然平展，合起来却漏掉了 1。","With both roots removed the gap in U survives. The maps are still étale but together they miss 1.")
+        t("两个根都删去以后，U 的缺口原样留下。两个态射仍然平展，合起来却漏掉了 1。","With both roots removed the gap in U survives. The maps are still étale but together they miss 1.")
       ][k];
       return {
         note:b?explanation:t("这里 U 已经有一个点。V 中的两个原像都与它粘在一起，只剩一个绿点。对照 x = 1 处的缺口。","There is a point in U here. Both lifts in V glue to that point, leaving a single green dot. Compare the gap at x = 1."),

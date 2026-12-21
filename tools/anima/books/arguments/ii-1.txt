@@ -10,7 +10,7 @@ $x\notin U$→沿 $p$ 提升→剩余域不变｜由 [G6VK] 的第三个条件�
 GB2H
 空覆盖｜由 BH21 命题 A.2(d)，空覆盖与区分方块生成 Nisnevich 拓扑。
 +区分方块｜=
-空集取终对象｜对这两类图，下降分别要求 $\mathcal{F}(\varnothing)$ 为终对象、方块的像为拉回。由 Voevodsky 的下降判据，这两项已经充分。判据只用极限，故也适用于 $\mathcal{D}$ 值预层。
+空集取终对象｜对这两类图表，下降分别要求 $\mathcal{F}(\varnothing)$ 为终对象、方块的像为拉回。由 Voevodsky 的下降判据，这两项已经充分。判据只用极限，故也适用于 $\mathcal{D}$ 值预层。
 +方块变成拉回｜=
 Nisnevich 下降｜=
 
@@ -34,8 +34,8 @@ GZ6S
 每一步均为母题等价，故得到 $\mathrm{L}_{\mathrm{mot}}F$｜=
 
 GC26
-固定 $X$，令 $K=B(X)$｜因 $B$ 对 $\mathbb A^1$ 不变，$B(X\times\Delta^\bullet_S)$ 等价于常值图 $K=B(X)$。
-把 $B$ 上的拉回看成俯范畴中的积｜于是逐次拉回是 $\mathsf{An}_{/K}$ 中的积。几何实现为筛余极限，保持这种有限积，故 $\operatorname{Sing}^{\mathbb A^1}$ 固定 $B$ 并保持 $B$ 上的拉回。
+固定 $X$，令 $K=B(X)$｜因 $B$ 对 $\mathbb A^1$ 不变，$B(X\times\Delta^\bullet_S)$ 等价于常值图表 $K=B(X)$。
+把 $B$ 上的拉回看成俯范畴中的积｜于是逐次拉回是 $\mathsf{An}_{/K}$ 中的积。几何实现为筛过余极限，保持这种有限积，故 $\operatorname{Sing}^{\mathbb A^1}$ 固定 $B$ 并保持 $B$ 上的拉回。
 几何实现与层化都保持这种拉回｜$B$ 已是层，层化又左正合，故 $\Phi$ 的各次迭代也有此性质。
 滤过余极限与有限极限交换｜由 [GZ6S] 取滤过余极限，利用它与有限极限交换即得断言。取 $G=*$ 就是纤维公式。
 
@@ -69,7 +69,7 @@ $X$ 正则 Noether｜正则性给出 $\mathsf{Perf}(X)\simeq \mathsf{D}^b(\maths
 $n<0$ 时 $\mathrm{K}_n(X)=0$｜应用 Antieau–Gepner–Heller 的消没定理（AGH19，定理 1.2）。
 
 GW79
-筛余极限把检验化到 $F=\mathrm{L}_Sy(X)$｜可表对象的局部化在筛余极限下生成 [G6QU] 中的母题范畴。闭浸入是整的，故在 $\mathcal P_\Sigma$ 上，$i_*^{\mathrm{pre}}$ 保持母题等价（BH21，命题 2.11）。于是 $\mathrm{L}_S i_*^{\mathrm{pre}}\simeq i_* \mathrm{L}_Z$，由逐对象计算知 $i_*$ 也保持筛余极限。故只须检验 $F=\mathrm{L}_Sy(X)$。
+筛过余极限把检验化到 $F=\mathrm{L}_Sy(X)$｜可表对象的局部化在筛过余极限下生成 [G6QU] 中的母题范畴。闭浸入是整的，故在 $\mathcal P_\Sigma$ 上，$i_*^{\mathrm{pre}}$ 保持母题等价（BH21，命题 2.11）。于是 $\mathrm{L}_S i_*^{\mathrm{pre}}\simeq i_* \mathrm{L}_Z$，由逐对象计算知 $i_*$ 也保持筛过余极限。故只须检验 $F=\mathrm{L}_Sy(X)$。
 沿 $y(T)$ 拉回，固定闭部截面 $t$｜把 $i_*^{\mathrm{pre}}y(X_Z)$ 写成可表预层的余极限。拉回保持余极限，只须沿每个 $y(T)$ 检验 $y(X)\sqcup_{y(X_U)}y(U)$ 到它的映射。这相当于给定 $X_T$ 在 $T_Z$ 上的截面 $t$。
 $Y_Z=\varnothing$ 时为一点｜在 $Y\to T$ 上，若 $Y_Z$ 为空，添入的 $y(U)$ 使纤维为一点。
 +否则求 $t$ 的延拓｜否则纤维由延拓 $t$ 的截面组成。由光滑性，Nisnevich 局部有延拓并可取平展坐标将它化为零截面。在 Hensel 局部概形上，非空的 $Y_Z$ 含闭点，故给定闭部提升后平展提升唯一。换坐标因而保留层化，纯量乘法把限制为零的截面收缩到零。

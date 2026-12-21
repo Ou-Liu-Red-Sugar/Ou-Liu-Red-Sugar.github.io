@@ -8,6 +8,38 @@ def link_title(t):
     return re.sub(r'\s+',' ',t).strip()
 def anchor(k):return f'<span class="b-anchor" id="{k}"></span>'
 
+def reading_blocks(nodes):
+    """A TeX margin anchor can fall inside a sentence, even just before a comma.
+
+    Keep the two pieces of text in one paragraph in HTML. Defer the linked
+    illustration until the sentence (possibly a displayed formula) is over.
+    Chapter tails, full-spread art and section boundaries keep their positions.
+    """
+    margin=('PageFriend','LongFriend','FolioFriend')
+    displays=('math','equation','diagram','bookdiagram','figure','table','booktable')
+    stop=('。','！','？','。”','！”','？”','.',r'\end{aligned}')
+    i=0
+    while i<len(nodes):
+        n=nodes[i];i+=1
+        if (n.kind!='p' or n.raw.rstrip().endswith(stop) or i>=len(nodes)
+            or nodes[i].kind!='friend' or nodes[i].opt not in margin):
+            yield n,None
+            continue
+        aside=nodes[i];i+=1
+        tail=None
+        if i<len(nodes) and nodes[i].kind=='p':
+            tail=nodes[i];i+=1
+        yield n,tail
+        last=tail or n
+        while not last.raw.rstrip().endswith(stop) and i<len(nodes):
+            block=nodes[i]
+            if block.kind not in displays and not (block.kind=='p' and last.kind in displays):break
+            yield block,None
+            i+=1
+            if block.kind in ('diagram','table','booktable','figure'):break
+            last=block
+        yield aside,None
+
 class Renderer(Inline):
     def __init__(self,book,formulas):
         super().__init__(book,formulas)
@@ -50,7 +82,7 @@ class Renderer(Inline):
             caption='<figcaption><span>'+title+'</span>'+self.tag(n)+'</figcaption>'
         else:
             caption=''
-            title='交换图' if tex else '原书插图'
+            title='交换图表' if tex else '原书插图'
         size=f'width="{math.ceil(w)}" height="{math.ceil(h)}" style="--art-size:{round(w/11,2)}em"'
         picture=link(url,f'<img src="{url}" {size} alt="{esc(untex(title))}" decoding="async" loading="lazy">',' class="b-zoom" title="放大原图"')
         import navigation
@@ -77,15 +109,15 @@ class Renderer(Inline):
     def ident(self,n):
         if not n.tag:return ''
         return f' id="{n.tag}" data-tag="{n.tag}" data-paper="{n.row["p"]}" data-folio="{esc(n.row["f"])}"'
-    def visit(self,n):
-        s=self.node(n)
+    def visit(self,n,tail=None):
+        s=self.node(n,tail)
         if n.tag and n.kind not in heading_types:
             return '<!--from:'+n.tag+'-->'+s+'<!--to:'+n.tag+'-->'
         return s
     def number(self,n,label):
         if not n.tag:return label
         return link(tagurl(n.tag),label,' class="b-permalink" title="Tag '+n.tag+'"')
-    def node(self,n):
+    def node(self,n,tail=None):
         k=n.kind;attrs=self.ident(n)
         prefix=self.auxiliary(n)
         if n.tag:
@@ -117,7 +149,13 @@ class Renderer(Inline):
             if not n.tag:return prefix+display
             return prefix+f'<figure class="b-grid"{attrs}><figcaption><span>{self.number(n,self.tagtitle(n.tag))}</span>{self.tag(n)}</figcaption>'+display+'</figure>'
         if k=='p':
-            parts=[body for raw in n.raw.split('\n\n') if (body:=self.prose(raw))]
+            raw=n.raw
+            if tail:
+                # Old links to either half should land on the whole paragraph.
+                prefix+=self.auxiliary(tail)+anchor('p-'+str(self.count+2))
+                gap='' if tail.raw.startswith(tuple('，。；：？！、）”')) else ' '
+                raw+=gap+tail.raw
+            parts=[body for part in raw.split('\n\n') if (body:=self.prose(part))]
             if not parts:return prefix
             # Copy edits can add a paragraph break. Keep later anchors stable.
             self.count+=1
@@ -127,6 +165,7 @@ class Renderer(Inline):
                     at=self.section if self.free_text is n else self.tagowner
                     self.back[ref].append([at,self.page.url+'#'+spot])
                 prefix+=f'<p id="{spot}">{val}</p>'
+            if tail:self.count+=1
             return prefix
         val=self.prose(n.raw)
         if k=='proof':
@@ -172,12 +211,12 @@ class Renderer(Inline):
     def children(self,n):
         if n.kind!='root':
             out=[]
-            for c in n.children:
-                t=self.visit(c)
+            for c,tail in reading_blocks(n.children):
+                t=self.visit(c,tail)
                 if t:out.append(t)
             return '\n'.join(out)
         out=[];stack=[]
-        for c in n.children:
+        for c,tail in reading_blocks(n.children):
             self.free_text=c
             if c.kind in heading_types:
                 if c.tag:self.section=c.tag
@@ -185,7 +224,7 @@ class Renderer(Inline):
                 while stack and stack[-1][0]>=level:out.append('<!--to:'+stack.pop()[1]+'-->')
                 if c.tag:
                     stack.append((level,c.tag));out.append('<!--from:'+c.tag+'-->')
-            t=self.visit(c)
+            t=self.visit(c,tail)
             if not t:continue
             out.append(t)
         while stack:out.append('<!--to:'+stack.pop()[1]+'-->')

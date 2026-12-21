@@ -65,9 +65,9 @@ class Readings:
             scene=square.xpath('ancestor::*[@data-scene]/@data-scene')
             tag=square.get("class").split()
             key=scene[0] if scene else tag[-1][3:] if len(tag)>1 else 'thom'
-            names={'line':'射影直线的两张仿射图','thom':'仿射开集与原点的补集沿 W 相交','puncture':'挖去原点的仿射空间的开覆盖',
-                   'ok':'各角的基点都映到 [1:1]','point':'无穷远点在交叠上没有原像','cover':'两份相同的仿射图漏掉无穷远点'}
-            square.getparent().replace(square,html.fromstring(picture(key,title=names.get(key,'交换图'))))
+            names={'line':'射影直线的两张仿射坐标卡','thom':'仿射开集与原点的补集沿 W 相交','puncture':'挖去原点的仿射空间的开覆盖',
+                   'ok':'各角的基点都映到 [1:1]','point':'无穷远点在交叠上没有原像','cover':'两份相同的仿射坐标卡漏掉无穷远点'}
+            square.getparent().replace(square,html.fromstring(picture(key,title=names.get(key,'交换图表'))))
         applied={}
         for a in node.xpath('.//a[@href]'):
             ref=a.get('data-reference','')

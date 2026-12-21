@@ -2,7 +2,7 @@
   {{head:G2RX}}
   <div class="a-statement" data-summary><p>«$\mathsf{Sm}_S$ 中¦The motivic localization of a »[[G6VK|«Nisnevich 方块¦Nisnevich square»]]«的母题局部化是 $\mathsf H(S)$ 中的推出方块。若该方块配备¦ in $\mathsf{Sm}_S$ is a pushout in $\mathsf H(S)$. If the square has »[[G2RX@compatible|«相容基点¦compatible basepoints»]]«（例如由 $W=U\times_X V$ 的一个截面给出），它也是 $\mathsf H_*(S)$ 中的推出方块。¦, for example from a section of $W=U\times_X V$, it is also a pushout in $\mathsf H_*(S)$.»</p></div>
   <nav class="a-uses" aria-label="«这条引理的用法¦Applications of this lemma»"><strong>«在 §1.4 里的三种用法¦Three applications in §1.4»</strong>
-    <a href="#G7QF-use"><span>1.4.6</span><span>«带基点。在 $\mathbb G_m$ 中选 $1$，两张图各缩成一点。¦Pointed. Choose $1$ in $\mathbb G_m$ and contract both charts to points.» →</span></a>
+    <a href="#G7QF-use"><span>1.4.6</span><span>«带基点。在 $\mathbb G_m$ 中选 $1$，两张坐标卡各缩成一点。¦Pointed. Choose $1$ in $\mathbb G_m$ and contract both charts to points.» →</span></a>
     <a href="#G4NW-use"><span>1.4.8</span><span>«带基点。在 $X\times Y$ 中选全 $1$ 的点，只收缩两边的仿射因子。¦Pointed. Choose the all-ones point in $X\times Y$. Contract only the affine factors on either side.» →</span></a>
     <a href="#G7TH-use"><span>1.4.9</span><span>«先沿 $\mathbb A^n\setminus\{0\}$ 作无基点推出，再添不交基点、比较余纤维。¦Unpointed. Glue along $\mathbb A^n\setminus\{0\}$, then add disjoint basepoints and compare cofibers.» →</span></a>
   </nav>
@@ -28,7 +28,7 @@
       $$\mathcal F(X)\simeq\mathcal F(U)\times_{\mathcal F(W)}\mathcal F(V)$$
       $$\simeq\operatorname{Map}(P,\mathcal F).$$
       <details class="a-subproof"><summary>«这两行中，比较映射是哪一条？¦Which map induces the equivalence?»</summary>
-        <p>«$U,V$ 映到 $X$ 的两条箭头在 $W$ 上相容，因而诱导 $a:P\to X$。给定 $X$ 上的截面，沿 $a$ 拉回，就是分别限制到 $U,V$，再记下它们在 $W$ 上的认同。图中间的拉回同时描述了这两种说法。¦The two maps from $U,V$ to $X$ agree on $W$, inducing $a:P\to X$. Pulling a section over $X$ back along $a$ restricts it to $U,V$ and supplies their identification on $W$. The pullback in the middle describes both operations.»</p>
+        <p>«$U,V$ 映到 $X$ 的两条箭头在 $W$ 上相容，因而诱导 $a:P\to X$。给定 $X$ 上的截面，沿 $a$ 拉回，就是分别限制到 $U,V$，再记下它们在 $W$ 上的认同。图表中间的拉回同时描述了这两种说法。¦The two maps from $U,V$ to $X$ agree on $W$, inducing $a:P\to X$. Pulling a section over $X$ back along $a$ restricts it to $U,V$ and supplies their identification on $W$. The pullback in the middle describes both operations.»</p>
         <p>«Yoneda 引理把 $\mathcal F(X)$ 写成 $\operatorname{Map}(X,\mathcal F)$。两行合在一起，说的恰是沿 $a$ 预复合对每个 Nisnevich 层都给出等价。这就是下一步用的局部等价判据。¦Yoneda identifies $\mathcal F(X)$ with $\operatorname{Map}(X,\mathcal F)$. Thus precomposition with $a$ is an equivalence for every Nisnevich sheaf. This is precisely the test for a local equivalence used next.»</p>
       </details>
     </section>
@@ -56,7 +56,7 @@
     <p>«若 $j$ 是开浸入，$p$ 是平展态射，且 $p$ 在¦It is a Nisnevich square, or distinguished square, if $j$ is an open immersion, $p$ is étale, and $p$ induces an isomorphism over the »[[G6VK@complement|«既约闭补上诱导同构¦reduced closed complement»]]«，便称它为 Nisnevich 方块，也叫区分方块。第三个条件写成¦. The last condition reads»</p>
     $$p^{-1}(X\setminus U)_{\rm red}\xrightarrow{\sim}(X\setminus U)_{\rm red}.$$
   </div>
-  <p>«在实仿射直线 $X$ 上删去 $1$，记剩下的部分为 $U$。再取 $p(y)=y^2$，定义在 $y\ne0$ 上。$U$ 看不到的点只有 $1$，它在第二张图上有两个原像。若只是要覆盖，找到其中一个实点就够了。可我们想沿 $U\times_X V$ 把两张图粘回去。两个原像都留下会怎样？¦Delete $1$ from the real affine line $X$, leaving an open $U$. Now take $p(y)=y^2$ on the open where $y\ne0$. The only point missing from $U$ has two lifts in the second chart. One real lift suffices for a Nisnevich cover. But we want to reconstruct $X$ by gluing along $U\times_X V$. What happens if we keep both lifts?»</p>
+  <p>«在实仿射直线 $X$ 上删去 $1$，记剩下的部分为 $U$。再取 $p(y)=y^2$，定义在 $y\ne0$ 上。$U$ 看不到的点只有 $1$，它在第二张坐标卡上有两个原像。若只是要覆盖，找到其中一个实点就够了。可我们想沿 $U\times_X V$ 把两张坐标卡粘回去。两个原像都留下会怎样？¦Delete $1$ from the real affine line $X$, leaving an open $U$. Now take $p(y)=y^2$ on the open where $y\ne0$. The only point missing from $U$ has two lifts in the second chart. One real lift suffices for a Nisnevich cover. But we want to reconstruct $X$ by gluing along $U\times_X V$. What happens if we keep both lifts?»</p>
   <figure data-geometry="fiber" class="geo" hidden></figure>
   <p>«从 $V$ 删去 $-1$，就在 $1$ 上方只保留了 $+1$。这里可以数点，是因为该纤维由两个互异的一次因子 $y-1,y+1$ 给出。一般情形仍须核对闭补上的同构。¦Remove $-1$ from $V$ to keep just $+1$ over $1$. Counting points works in this example because the fiber is cut out by distinct linear factors $y-1,y+1$. In general one must check the isomorphism on the complement.»</p>
   <section id="GP44" data-sub>

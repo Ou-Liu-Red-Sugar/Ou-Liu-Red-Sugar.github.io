@@ -18,11 +18,11 @@ def reading_routes(b):
     paths=[
         ('first','初学概形','遇到生象可以先看集合的例子。读完伴随，再看方程怎样给出几何。',
         'G6YX GJ7D GDFC GEPK GN5R GGNK GR9P GKAH GDD6 question GGRG GKNG'),
-        ('schemes','学过概形','一个整点 [2∶3]，为什么要用两张图来写？',
+        ('schemes','学过概形','一个整点 [2∶3]，为什么要用两张坐标卡来写？',
         'G3AJ G2K3 GHHE GLMV'),
         ('bridge','准备读卷二','两条半圆粘成圆周，两个圆盘粘成球面。两次的交叠各是什么？',
         'GZGM G5CZ G58G GA85 GLCS'),
-        ('line','从射影直线读起','两张仿射图都可以缩成一点。粘合时，交叠的部分去了哪里？',
+        ('line','从射影直线读起','两张仿射坐标卡都可以缩成一点。粘合时，交叠的部分去了哪里？',
         'G3DU G5CZ GR9J G47X G7QF G77F G7H4 GHPM'),
         ('bott','从代数 K-理论读起','在哪里能认出 Bott 类？怎样让它可逆？',
         'GPN4 GUBC GZJQ G2CL GA62 G9KW G78C G3BC GTGN G7FU'),

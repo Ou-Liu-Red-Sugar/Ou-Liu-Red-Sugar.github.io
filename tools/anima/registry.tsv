@@ -6,7 +6,7 @@ G6YX	AG-zh/ch:category-theory	范畴论基础	Foundations of category theory
 G2FR	AG-zh/eq:cat-game-natural	多项式运算的自然性	Naturality of polynomial operations
 G7T7	AG-zh/sec:cat-naturality	映射与复合	Maps and composition
 GBCK	AG-zh/sec:cat-objects-maps	给定两个元素，能做什么操作	What operations take two elements as input?
-GCN8	AG-zh/main/CategoryTheory!subsection!读一张箭头图	读一张箭头图	Reading an arrow diagram
+GCN8	AG-zh/main/CategoryTheory!subsection!读一张由箭头组成的图表	读一张由箭头组成的图表	Reading an arrow diagram
 GESR	AG-zh/diag:cat-product	从两个坐标恢复一条映射	Recovering a map from its coordinates
 G9HT	AG-zh/diag:cat-table	常见范畴的对象与箭头	Objects and arrows of familiar categories
 G2FL	AG-zh/sec:cat-higher	圆周上的两条路能否连续地变到一起	Can two paths on the circle be continuously deformed into each other?
@@ -44,10 +44,10 @@ GVNE	AG-zh/def:pullback-category	拉回	Pullback
 GN9H	AG-zh/ex:cat-loops	圆周上的拉回	A pullback on the circle
 G8RR	AG-zh/sec:cat-monotone	单调有界数列的极限	The limit of a bounded monotone sequence
 GXCD	AG-zh/diag:cat-bounds	最大下界与最小上界	Greatest lower and least upper bounds
-GKGN	AG-zh/sec:cat-limits-colimits	给整张图作映射	Mapping a whole diagram
+GKGN	AG-zh/sec:cat-limits-colimits	给整张图表作映射	Mapping a whole diagram
 GAQS	AG-zh/def:limit-category	极限与余极限	Limits and colimits
 GUTH	AG-zh/ex:cat-initial-limit	一处的分量决定整个锥	One component determines the entire cone
-GZGM	AG-zh/sec:cat-meet-glue	同一张图，怎样取交，怎样粘合	Intersections and gluing in the same diagram
+GZGM	AG-zh/sec:cat-meet-glue	同一张图表，怎样取交，怎样粘合	Intersections and gluing in the same diagram
 GRE5	AG-zh/main/CategoryTheory!subsection!每条箭头给出一个条件	每条箭头给出一个条件	One condition for each arrow
 GQX7	AG-zh/def:pushout-category	推出	Pushout
 GM5L	AG-zh/ex:cat-quotient-pushout	两个商环的推出	The pushout of two quotient rings
@@ -106,7 +106,7 @@ GALP	AG-zh/diag:cat-glue-representables	用可表预层拼合	Gluing representab
 GE9X	AG-zh/prop:presheaf-representable-decomposition	预层的可表分解	Presenting a presheaf by representables
 GDD6	AG-zh/sec:cat-affine-points	应用 环同态向前，仿射点向后	Ring maps go forward, affine points go back
 GKWW	AG-zh/sec:cat-kan	Kan 延拓	Kan extension
-GLNH	AG-zh/main/CategoryTheory!subsection!图里少了一个值	图里少了一个值	A missing value in a diagram
+GLNH	AG-zh/main/CategoryTheory!subsection!图表里少了一个值	图表里少了一个值	A missing value in a diagram
 GUYV	AG-zh/diag:cat-kan-fill	补出中间的箭头	Filling in the middle arrow
 GG5C	AG-zh/def:kan-extension	Kan 延拓	Kan extension
 GA34	AG-zh/main/CategoryTheory!subsection!哪些旧值能用得上	哪些旧值能用得上	Which existing values can we use?
@@ -121,7 +121,7 @@ G6ED	AG-zh/main/CategoryTheory!subsection!Segal 条件下，若第三条箭头�
 GMBR	AG-zh/main/CategoryTheory!subsection!完备性怎样把路径和等价联系起来	完备性怎样把路径和等价联系起来	How completeness relates paths to equivalences
 G2KC	AG-zh/def:complete-segal-anima	完备 Segal 生象	Complete Segal anima
 G8ZB	AG-zh/main/CategoryTheory!subsection!从对象和箭头读出范畴等价	从对象和箭头读出范畴等价	Recognizing equivalences from objects and arrows
-GVEB	AG-zh/sec:cat-kappa-higher	三角形的内部算不算在图里	Does the diagram include the interior of the triangle?
+GVEB	AG-zh/sec:cat-kappa-higher	三角形的内部算不算在图表里	Does the diagram include the interior of the triangle?
 GV38	AG-zh/diag:cat-open-filled	空心三角形与实心三角形	A triangle with and without its interior
 GB2Z	AG-zh/thm:cat-kappa-limits	从积与拉回作出小极限	Constructing small limits from products and pullbacks
 GHKM	AG-zh/def:nk-category	$(n,k)$-范畴分级	The hierarchy of (n,k)-categories
@@ -134,7 +134,7 @@ G3WX	AG-zh/def:affine-space	仿射空间	Affine space
 G7FB	AG-zh/rmk-A^I	任意多坐标的仿射空间	Affine space with arbitrarily many coordinates
 G2Z4	AG-zh/def:system-polynomial-equations	多项式方程组	Systems of polynomial equations
 GQPY	AG-zh/rmk:presentation-algebra	方程组与表现	Equations and presentations
-G4HK	AG-zh/def:vanishing-locus-affine	零化轨迹与解函子	Vanishing loci and solution functors
+G4HK	AG-zh/def:vanishing-locus-affine	零点轨迹与解函子	Vanishing loci and solution functors
 GJ25	AG-zh/rmk:vanishing-ideal	方程与它们生成的理想	Equations and the ideal they generate
 GXFC	AG-zh/eq:solution-functor-pullback	解函子的拉回方块	The pullback square of the solution functor
 G6PV	AG-zh/def:affine-scheme-polynomial	仿射概形	Affine scheme
@@ -189,7 +189,7 @@ GZRJ	AG-zh/main/AffineSchemes!subsection!代数函子上的函数	代数函子�
 GLCQ	AG-zh/def:functions	函数	Functions
 GDG4	AG-zh/rmk-function	整体函数的计算	Computing global functions
 G662	AG-zh/eq:aff-map-into-spec	映入仿射概形的态射	Maps into an affine scheme
-GTTS	AG-zh/sec:aff-vanishing	零化轨迹和非零化轨迹，怎样挖掉原点	Vanishing and nonvanishing loci — removing the origin
+GTTS	AG-zh/sec:aff-vanishing	零点轨迹和非零点轨迹，怎样挖掉原点	Vanishing and nonvanishing loci — removing the origin
 GJNT	AG-zh/def:loci	轨迹	Locus
 G4P7	AG-zh/rmk:loci-ideals	轨迹与根理想	Loci and radical ideals
 GC6U	AG-zh/ex-punctured	挖去原点的仿射空间	Punctured affine space
@@ -197,7 +197,7 @@ GA23	AG-zh/warn:complement	在环上取值时的补集	Complements on ring-value
 GWVW	AG-zh/prop:loci-properties	轨迹的性质	Properties of loci
 G7YC	AG-zh/ex:complement-failure	整数环上的 2 与 3	Two and three over the integers
 GB4F	AG-zh/prop-Spec(A)-V-D	$\operatorname {Spec}(A)$ 的子函子	Subfunctors of Spec(A)
-GDCJ	AG-zh/rmk:D-F-not-affine	非零化轨迹的仿射性问题	When is a nonvanishing locus affine?
+GDCJ	AG-zh/rmk:D-F-not-affine	非零点轨迹的仿射性问题	When is a nonvanishing locus affine?
 G6NX	AG-zh/main/AffineSchemes!subsection!开、闭子函子怎样由理想给出	开、闭子函子怎样由理想给出	Describing open and closed subfunctors by ideals
 G46W	AG-zh/def:open-closed-subfunctors	开子函子与闭子函子	Open and closed subfunctors
 GPM3	AG-zh/prop:subfunctors-spec	$\operatorname {Spec}(A)$ 的子函子分类	Classifying subfunctors of Spec(A)
@@ -216,10 +216,10 @@ GPCV	AG-zh/main/AffineSchemes!subsection!模与仿射概形的下降	模与仿�
 GB5K	AG-zh/thm:zariski-descent-modules	模的 Zariski 下降	Zariski descent for modules
 GD48	AG-zh/rmk:higher-Zariski-descent	高阶对象的 Zariski 下降	Zariski descent for higher objects
 GNCV	AG-zh/cor:module-element-descent	模元素、环与仿射点的下降	Descent for module elements, rings and affine points
-GCJ2	AG-zh/cor:nonvanishing-locus-descent	非零化轨迹的下降	Descent for nonvanishing loci
+GCJ2	AG-zh/cor:nonvanishing-locus-descent	非零点轨迹的下降	Descent for nonvanishing loci
 G43P	AG-zh/sec:aff-punctured	应用 挖去原点，函数会变多吗	Does removing the origin give more functions?
 GHBX	AG-zh/ex:punctured-affine-not-affine	挖点平面的整体函数	Global functions on the punctured plane
-GDEM	AG-zh/diag:aff-laurent-grid	两张图上都能出现的 Laurent 单项式	Laurent monomials on both charts
+GDEM	AG-zh/diag:aff-laurent-grid	两张坐标卡上都能出现的 Laurent 单项式	Laurent monomials on both charts
 GC8U	AG-zh/sec:aff-local-property	Zariski 局部性质	Zariski-local properties
 GS89	AG-zh/def:zariski-local-property	Zariski 局部性质	Zariski-local properties
 GZBU	AG-zh/prop:zariski-local-properties	Zariski 局部性质的例子	Examples of Zariski-local properties
@@ -292,7 +292,7 @@ GHHE	AG-zh/sec:proj-compare-lines	应用 局部相合的比例，能否写成一
 GR8E	AG-zh/ex:nontrivial-line-gluing	非平凡商线的粘合	Gluing a nontrivial quotient line
 GNST	AG-zh/ex:cubic-rational-morphism	三次曲线到 $\mathbb P^1$ 的态射与 $[2:3]$ 上的纤维	A map from a cubic to ℙ¹ and its fiber over [2:3]
 GSXF	AG-zh/rmk:functoriality-differences	函子性与拓扑性质的差别	Functorial and topological properties
-GTE7	AG-zh/exercise:charts	总得有一张图能写下它吗	Must some chart contain it?
+GTE7	AG-zh/exercise:charts	总得有一张坐标卡能写下它吗	Must some chart contain it?
 G2HV	AG-zh/sec:proj-graded	分次环	Graded rings
 G4GD	AG-zh/def:homogeneous-polynomial	齐次多项式	Homogeneous polynomials
 GJRK	AG-zh/def:graded-ring	分次环	Graded rings
@@ -302,7 +302,7 @@ G9D8	AG-zh/ex:graded-rings	分次环	Graded rings
 GKJY	AG-zh/not:graded-notation	平移、Veronese 环与齐次局部化	Shifts, Veronese rings and homogeneous localization
 GR5P	AG-zh/main/ProjectiveGeometry!subsection!射影概形	射影概形	Projective scheme
 G6R9	AG-zh/con:eval	齐次多项式的代入映射	Evaluation of homogeneous polynomials
-G6A5	AG-zh/def:homogeneous-system	齐次方程组与射影零化轨迹	Homogeneous equations and projective vanishing loci
+G6A5	AG-zh/def:homogeneous-system	齐次方程组与射影零点轨迹	Homogeneous equations and projective vanishing loci
 GHPH	AG-zh/def:projective-scheme	射影概形	Projective scheme
 GUUA	AG-zh/rmk:finiteness-condition	变量个数与有限性	The number of variables and finiteness
 GRFP	AG-zh/const:proj-preliminary	$\Proj $ 的初步构造	A preliminary construction of Proj
@@ -317,7 +317,7 @@ GHUG	AG-zh/main/ProjectiveGeometry!subsection!沿截面的局部化与广义 Zar
 GB79	AG-zh/def:periodic-module	周期模	Periodic modules
 GVSZ	AG-zh/prop:localization-line-section	沿线截面的局部化	Localization at a section of a line
 G7M4	AG-zh/rmk:classical-localization	经典局部化作为特例	Ordinary localization as a special case
-G3A6	AG-zh/cor:D-s-affine	一条线的单个截面的非零化轨迹	The nonvanishing locus of a single section of a line
+G3A6	AG-zh/cor:D-s-affine	一条线的单个截面的非零点轨迹	The nonvanishing locus of a single section of a line
 GLLR	AG-zh/ex:proj-completion	仿射空间的射影补全	Projective completion of affine space
 GEML	AG-zh/prop:generalized-zariski-descent	广义 Zariski 下降	Generalized Zariski descent
 GX73	AG-zh/sec:proj-construction	$\Proj $ 构造	The Proj construction
@@ -326,7 +326,7 @@ GA4H	AG-zh/def:eventually-surjective	幂次满射	Eventually surjective
 G7VD	AG-zh/const:proj	$\Proj $ 函子	The Proj functor
 G88G	AG-zh/rmk:veronese-iso	Veronese 同构	The Veronese isomorphism
 GWMW	AG-zh/rmk:degree-d-maps	$d$ 次映射	Maps of degree d
-GSLK	AG-zh/sec:proj-charts	用一张仿射图比较不同的次数	Comparing different degrees in one affine chart
+GSLK	AG-zh/sec:proj-charts	用一张仿射坐标卡比较不同的次数	Comparing different degrees in one affine chart
 G2MF	AG-zh/thm:proj-structure	$\Proj $ 结构定理	The structure theorem for Proj
 G9UX	AG-zh/prop:proj-zariski-descent	$\Proj $ 的 Zariski 下降	Zariski descent for Proj
 G4XH	AG-zh/lem:D-f	$D(f)$ 的性质	Properties of D(f)
@@ -338,21 +338,21 @@ G84U	AG-zh/sec:proj-cone	仿射锥上的哪些点会合在一起	Which points of
 G2X2	AG-zh/diag:proj-real-cone	实锥面上的方向	Directions on a real cone
 GVTD	AG-zh/rmk:spec-proj-comparison	$\operatorname {Spec}$ 与 $\Proj $ 的关系	How Spec and Proj are related
 GRG8	AG-zh/rmk:proj-extends-spec	$\operatorname {Spec}$ 作为 $\Proj $ 的特例	Spec as a special case of Proj
-GTJ4	AG-zh/main/ProjectiveGeometry!subsection!$\Proj $ 中的零化轨迹与非零化轨迹	$\Proj $ 中的零化轨迹与非零化轨迹	Vanishing and nonvanishing loci in Proj
-GSG5	AG-zh/def:vanishing-nonvanishing-loci-proj	零化轨迹与非零化轨迹	Vanishing and nonvanishing loci
+GTJ4	AG-zh/main/ProjectiveGeometry!subsection!$\Proj $ 中的零点轨迹与非零点轨迹	$\Proj $ 中的零点轨迹与非零点轨迹	Vanishing and nonvanishing loci in Proj
+GSG5	AG-zh/def:vanishing-nonvanishing-loci-proj	零点轨迹与非零点轨迹	Vanishing and nonvanishing loci
 GXTS	AG-zh/rmk:V-D-properties	$V(F)$ 与 $D(F)$ 的性质	Properties of V(F) and D(F)
 GPE7	AG-zh/rmk:further-properties	零次元的情形	The case of degree-zero elements
 GSVH	AG-zh/prop:V-D-closed-open	闭性与开性	Closedness and openness
-GAFD	AG-zh/ex:nonunique-vanishing	零化轨迹并不唯一决定理想	A vanishing locus does not determine the ideal uniquely
+GAFD	AG-zh/ex:nonunique-vanishing	零点轨迹并不唯一决定理想	A vanishing locus does not determine the ideal uniquely
 G46N	AG-zh/sec:proj-saturation	饱和化，怎样找回局部已经成立的方程	Recovering locally valid equations by saturation
 GWRG	AG-zh/def:saturation	饱和化	Saturation
 G4BP	AG-zh/rmk:saturation-properties	饱和化的性质	Properties of saturation
 GNMP	AG-zh/ex:saturation-examples	锥顶的加厚与整条轴的加厚	Thickening the vertex or the entire axis
-G3ZA	AG-zh/sec:proj-local-modules	哪些模在每张图上都消失	Which modules vanish in every chart?
+G3ZA	AG-zh/sec:proj-local-modules	哪些模在每张坐标卡上都消失	Which modules vanish in every chart?
 GGRQ	AG-zh/def:I-nilpotent-local	$I$-幂零模与 $I$-局部模	I-nilpotent and I-local modules
-GPWM	AG-zh/rmk:finite-I-local	有限张图上的计算	Computations on finitely many charts
+GPWM	AG-zh/rmk:finite-I-local	有限张坐标卡上的计算	Computations on finitely many charts
 G32X	AG-zh/ex:I-local-special	局部化与饱和化	Localization and saturation
-GAMP	AG-zh/prop:proj-I-local	逐张图判断 $\Proj $ 的同构	Detecting isomorphisms of Proj chart by chart
+GAMP	AG-zh/prop:proj-I-local	逐张坐标卡判断 $\Proj $ 的同构	Detecting isomorphisms of Proj chart by chart
 G3YR	AG-zh/eq:proj-local-degree-zero	齐次局部化的零次部分	Degree zero in homogeneous localization
 GAJN	AG-zh/prop:I-categories	$I$-幂零模与 $I$-局部模的范畴	The categories of I-nilpotent and I-local modules
 G624	AG-zh/main/ProjectiveGeometry!remark!在 $\mathsf {Mod}_R$ 中的右正合性	在 $\mathsf {Mod}_R$ 中的右正合性	Right exactness in Mod_R
@@ -362,13 +362,13 @@ GW76	AG-zh/rmk:general-graded	一般的 ${\mathbb {N}}$-分次环	General ℕ-gr
 GQAJ	AG-zh/def:quasi-projective	拟射影概形	Quasi-projective scheme
 GF2U	AG-zh/rmk:qproj-qaff	四类概形之间的关系	Relations among four classes of schemes
 GB4Q	AG-zh/sec:proj-closure	射影闭包	Projective closure
-GDGF	AG-zh/prop:vanishing-loci-chart	在标准图上计算零化轨迹	Vanishing loci in standard charts
+GDGF	AG-zh/prop:vanishing-loci-chart	在标准坐标卡上计算零点轨迹	Vanishing loci in standard charts
 GNLN	AG-zh/main/ProjectiveGeometry!definition!子函子的闭包	子函子的闭包	The closure of a subfunctor
 G7QG	AG-zh/main/ProjectiveGeometry!definition!多项式的齐次化	多项式的齐次化	Homogenizing a polynomial
 G8JY	AG-zh/thm:projective-closure-homogenization	由齐次化得到射影闭包	Projective closure by homogenization
 G9F6	AG-zh/sec:proj-cubic-example	应用 无穷远处只有一个点，为什么还要数三次	Why count a single point at infinity three times?
 GV3E	AG-zh/ex:cubic-projective-closure	三次曲线与无穷远直线	A cubic and the line at infinity
-G6G4	AG-zh/diag:proj-infinity	从仿射图走向无穷远点	Approaching the point at infinity
+G6G4	AG-zh/diag:proj-infinity	从仿射坐标卡走向无穷远点	Approaching the point at infinity
 G6CA	AG-zh/ex:proj-two-infinities	同一条曲线，无穷远处为什么会数出不同的次数	Different multiplicities at infinity for the same curve
 GN7E	AG-zh/sec:proj-examples	射影概形的例子	Examples of projective schemes
 GM5B	AG-zh/main/ProjectiveGeometry!subsection!Segre 嵌入，怎样从乘积找回因子	Segre 嵌入，怎样从乘积找回因子	Recovering factors from a product in the Segre embedding
@@ -434,7 +434,7 @@ GN4Z	AG-zh/main/QuasiCoherent!subsection!怎样认出仿射态射	怎样认出�
 GBS2	AG-zh/obs:affine-fiber	仿射态射的纤维	Fibers of affine morphisms
 GMYE	AG-zh/prop:affine-morphisms	仿射态射	Affine morphisms
 GKNG	AG-zh/sec:qcoh-descent	拟凝聚模的 Zariski 下降	Zariski descent for quasi-coherent modules
-G5ZD	AG-zh/main/QuasiCoherent!subsection!一个整点，两张标准图都装不下	一个整点，两张标准图都装不下	An integral point outside both charts as a whole
+G5ZD	AG-zh/main/QuasiCoherent!subsection!一个整点，两张标准坐标卡都装不下	一个整点，两张标准坐标卡都装不下	An integral point outside both charts as a whole
 G4X4	AG-zh/def:zariski-locally-surjective	Zariski-局部满态射	Zariski-local epimorphism
 GQ45	AG-zh/ex:zariski-locally-surjective	Zariski-局部满态射的例子	Examples of Zariski-local epimorphisms
 GS34	AG-zh/prop:quasi-coherent-zariski-descent	拟凝聚模的 Zariski 下降	Zariski descent for quasi-coherent modules
@@ -446,7 +446,7 @@ GKDD	AG-zh/ex:module-over-proj	$\Proj $ 上的模	Modules on Proj
 GF64	AG-zh/sec:qcoh-p1	应用 换个粘法，会多出哪些截面	Which new sections appear when the gluing changes?
 G77K	AG-zh/ex:modules-over-P1	$\mathbb P^1$ 上的模	Modules on ℙ¹
 G74B	AG-zh/sec:qcoh-double	应用 两个原点能用函数分开吗	Can functions separate the two origins?
-GQNN	AG-zh/diag:qcoh-two-origins	双原点直线的两张图	Two charts of the line with doubled origin
+GQNN	AG-zh/diag:qcoh-two-origins	双原点直线的两张坐标卡	Two charts of the line with doubled origin
 GD3U	AG-zh/ex:double-origin-line	双原点仿射直线上的模	Modules on the affine line with doubled origin
 GAK5	AG-zh/exercise:seams	过渡函数能拆开吗	Can the transition function be factored?
 GGGN	AG-zh/sec:qcoh-quasiproj	拟射影概形上的模	Modules on quasi-projective schemes
@@ -463,7 +463,7 @@ GMRX	AG-zh/rmk:serre-twist-explicit	显式描述	An explicit description
 GQ2N	AG-zh/def:tautological-line-bundle	重言线丛	Tautological line bundle
 GWBA	AG-zh/rmk:notation-variation	记号与子线约定	Notation and the subline convention
 GV5N	AG-zh/sec:qcoh-twist-sections	应用 射影直线上有多少个截面	Counting sections on the projective line
-GEXF	AG-zh/diag:qcoh-laurent	两张图共同允许的幂次	Exponents allowed on both charts
+GEXF	AG-zh/diag:qcoh-laurent	两张坐标卡共同允许的幂次	Exponents allowed on both charts
 GVCQ	AG-zh/main/QuasiCoherent!subsection!把各次的截面放在一起	把各次的截面放在一起	Collecting the sections in every degree
 G4RN	AG-zh/prop:serre-twist-properties	Serre 扭曲的性质	Properties of Serre twists
 GFN9	AG-zh/ex:qcoh-cone-axes	两条轴能否各取一个常数	Can the two axes carry different constants?
@@ -685,7 +685,7 @@ GM7T	AG-zh/prop:qs-schemes	概形的拟分离性	Quasi-separatedness of schemes
 GQGM	AG-zh/rmk:qcqs-schemes	qcqs 概形	Quasi-compact quasi-separated schemes
 GHR7	AG-zh/ex:qa-qp-schemes	拟仿射与拟射影对象	Quasi-affine and quasi-projective objects
 G8F8	AG-zh/def:finite-presentation-type	有限表现与有限型态射	Morphisms of finite presentation and finite type
-GQ5D	AG-zh/lem:sch-local-finite-charts	在仿射图上数生成元和关系	Counting generators and relations on affine charts
+GQ5D	AG-zh/lem:sch-local-finite-charts	在仿射坐标卡上数生成元和关系	Counting generators and relations on affine charts
 GK89	AG-zh/scheme-as-locally-ringed-space	从局部分式到局部环化空间	From local fractions to locally ringed spaces
 GC8L	AG-zh/main/Scheme!subsection!素谱的结构层与环–空间伴随	素谱的结构层与环–空间伴随	The structure sheaf on the prime spectrum and the ring–space adjunction
 GA7E	AG-zh/rmk:two-scheme-viewpoints	两种概形观点	Two views of schemes
@@ -702,7 +702,7 @@ GRTP	AG-zh/lem:reduced-affine-open	仿射开浸入下的既约性	Reducedness un
 GJUG	AG-zh/def:abelian-category-local	Abel 范畴	Abelian category
 GL7W	AG-zh/thm:Mod-X-abelian	$\mathsf {QCoh}(X)$ 的 Abel 性质	Abelian properties of QCoh(X)
 GXPW	AG-zh/claim:Rad-Id-Mod	根理想、理想与模的开基变换	Open base change of radical ideals, ideals and modules
-G59D	AG-zh/main/Scheme!subsection!从仿射图上的模到拟凝聚层	从仿射图上的模到拟凝聚层	From modules on affine charts to quasi-coherent sheaves
+G59D	AG-zh/main/Scheme!subsection!从仿射坐标卡上的模到拟凝聚层	从仿射坐标卡上的模到拟凝聚层	From modules on affine charts to quasi-coherent sheaves
 G4WU	AG-zh/def:quasi-coherent-sheaf	拟凝聚层	Quasi-coherent sheaf
 GFZP	AG-zh/prop:qcoh-modules-as-sheaves	拟凝聚模与拟凝聚层的等价	Equivalence of quasi-coherent modules and quasi-coherent sheaves
 GKSQ	AG-zh/rmk:intrinsic-vs-spatial	仿射概形上的模层都来自一个模吗	Does every sheaf of modules on an affine scheme come from a module?
@@ -711,7 +711,7 @@ G7KJ	AG-zh/prop:global-sections-comparison	两种描述中的整体截面	Global
 GA99	AG-zh/rmk:overlap-sections	交叠未必仿射	An overlap need not be affine
 G856	AG-zh/exercise:origins	谁能分开两个原点	What separates the two origins?
 G7WN	AG-zh/sec:sch-pn-twists	射影空间上的齐次多项式	Homogeneous polynomials on projective space
-GE2Z	AG-zh/main/Scheme!subsection!应用 两张图上都有解，为什么粘不起来	应用 两张图上都有解，为什么粘不起来	Why two local solutions can fail to glue
+GE2Z	AG-zh/main/Scheme!subsection!应用 两张坐标卡上都有解，为什么粘不起来	应用 两张坐标卡上都有解，为什么粘不起来	Why two local solutions can fail to glue
 GV5T	AG-zh/rmk:gamma-exactness	整体截面的非右正合性	Failure of right exactness for global sections
 G7FW	AG-zh/sec:sch-afterword	补读 群胚商与从模恢复几何	Groupoid quotients and recovering geometry from modules
 G4YN	AG-zh/rmk:groupoid-obj	高阶范畴中的群胚对象	Groupoid objects in higher categories
@@ -1142,7 +1142,7 @@ G9NK	AG-zh/sec:descent-conventions	大仿射景、小 Zariski 景与稳定系数
 G9R4	AG-zh/appendix/Descent!subsection!多重交叠、Čech 对象与稳定层	多重交叠、Čech 对象与稳定层	Multiple overlaps, Čech objects and stable sheaves
 GMMW	AG-zh/def:totalization	整体化	Totalization
 GTWS	AG-zh/def:stable-valued-sheaf	稳定系数的层	Sheaves with stable coefficients
-GUSL	AG-zh/sec:descent-mv	两张图够用时的长正合列	The long exact sequence for two charts
+GUSL	AG-zh/sec:descent-mv	两张坐标卡够用时的长正合列	The long exact sequence for two charts
 G3YL	AG-zh/appendix/Descent!subsection!稳定层化、超完备化与经典内射消解	稳定层化、超完备化与经典内射消解	Stable sheafification, hypercompletion and classical injective resolutions
 GAVW	AG-zh/def:presentable-coefficients	可表现范畴	Presentable category
 G9YX	AG-zh/prop:bounded-classical-sheafification	与有下界经典内射消解的比较	Comparison with bounded-below classical injective resolutions
@@ -1150,7 +1150,7 @@ G5QG	AG-zh/sec:qcoh-sheaf	由有限张主开粘回复形	Gluing complexes over f
 GPF7	AG-zh/appendix/Descent!subsection!先回看拟凝聚模的下降	先回看拟凝聚模的下降	Descent for quasi-coherent modules revisited
 G2LK	AG-zh/cor:fpqc-qcoh-descent	拟凝聚模的 fpqc 下降	fpqc descent for quasi-coherent modules
 G93S	AG-zh/rmk:scheme-descent-boundary	态射下降与对象有效下降的边界	Descent of morphisms and effective descent of objects
-GTCP	AG-zh/appendix/Descent!subsection!从一张图上的复形到各张图上的复形	从一张图上的复形到各张图上的复形	From a complex on one chart to complexes on all charts
+GTCP	AG-zh/appendix/Descent!subsection!从一张坐标卡上的复形到各张坐标卡上的复形	从一张坐标卡上的复形到各张坐标卡上的复形	From a complex on one chart to complexes on all charts
 GDZU	AG-zh/thm:qcoh-sheaf	无界导出模的 Zariski 下降	Zariski descent for unbounded derived modules
 G7F2	AG-zh/sec:finite-open-descent	同一个交叠只用一次	Using the same overlap only once
 GV4T	AG-zh/rmk:finite-open-animated	同一证明用于生象环	The same proof for animated rings
@@ -1181,7 +1181,7 @@ GV4K	AG-zh/thm:ff-descent	带表现大小界的忠实平坦可下降性	Descenda
 GVUS	AG-zh/sec:descent-probes	怎样在概形上给出拟凝聚复形	Specifying a quasi-coherent complex on a scheme
 GF48	AG-zh/appendix/Descent!subsection!各个环上的取值	各个环上的取值	Values on individual rings
 G437	AG-zh/eq:derived-qc-affine-probes	仿射测试上的拟凝聚复形	Quasi-coherent complexes on affine tests
-GNS6	AG-zh/appendix/Descent!subsection!在仿射图上可以逐次检查什么	在仿射图上可以逐次检查什么	What can be checked degree by degree on affine charts?
+GNS6	AG-zh/appendix/Descent!subsection!在仿射坐标卡上可以逐次检查什么	在仿射坐标卡上可以逐次检查什么	What can be checked degree by degree on affine charts?
 GHZL	AG-zh/sec:descent-curve-intersection	特征 $2$ 纤维在曲线里和自己相交	Self-intersection of the characteristic-two fiber in a curve
 GYVU	AG-zh/ch:derived-geometry	导出代数几何入门	Introduction to derived algebraic geometry
 GNHQ	AG-zh/sec:derived-intersections-motivation	同一道方程写两遍	Writing the same equation twice
@@ -1238,7 +1238,7 @@ GEW6	AG-zh/appendix/DerivedGeometry!subsection!怎样选一个方向	怎样选�
 GVLN	AG-zh/divbl-def-virtual-blowup	虚拟爆破	Virtual blowup
 GZMU	AG-zh/divbl-def-derived-blowup	导出爆破	Derived blowup
 GD5H	AG-zh/exercise:rules	哪一个方块给出爆破的点	Which square describes a point of the blowup?
-GJJL	AG-zh/appendix/DerivedGeometry!subsection!从形变空间取出爆破的标准图	从形变空间取出爆破的标准图	Standard blowup charts from the deformation space
+GJJL	AG-zh/appendix/DerivedGeometry!subsection!从形变空间取出爆破的标准坐标卡	从形变空间取出爆破的标准坐标卡	Standard blowup charts from the deformation space
 G3RP	AG-zh/divbl-thm-derived-blowup	导出爆破的构造与基变换	Construction and base change of derived blowups
 GU8M	AG-zh/ex:derived-square-blowup	沿二重点的既约点爆破	Blowing up a double point along its reduction
 GJQL	AG-zh/appendix/DerivedGeometry!subsection!怎样从导出爆破找回经典爆破	怎样从导出爆破找回经典爆破	Recovering the classical blowup from the derived one
@@ -1679,12 +1679,12 @@ G49N	Motivic-zh/thm:MGL-hilbert	Hilbert 概形模型	A Hilbert scheme model
 GWBM	Motivic-zh/thm:MGL-modules	代数配边上的模	Modules over algebraic cobordism
 GUYQ	Motivic-zh/rmk:fsyn-philosophy	模与转移	Modules and transfers
 GM8J	Motivic-zh/app:norms	母题谱上的范数	Norms on motivic spectra
-GNQA	Motivic-zh/sec:sifted-cocompletion	筛余完备化与生象化	Sifted cocompletion and animation
+GNQA	Motivic-zh/sec:sifted-cocompletion	筛过完备化与生象化	Sifted cocompletion and animation
 GPAW	Motivic-zh/def:sifted-category	筛范畴	Sifted category
-G279	Motivic-zh/prop:sifted-decomposition	筛余极限与几何实现	Sifted colimits and geometric realization
-G7VK	Motivic-zh/def:sifted-cocompletion	筛余完备化	Sifted cocompletion
+G279	Motivic-zh/prop:sifted-decomposition	筛过余极限与几何实现	Sifted colimits and geometric realization
+G7VK	Motivic-zh/def:sifted-cocompletion	筛过完备化	Sifted cocompletion
 GMNU	Motivic-zh/prop:PSigma-prod-presheaves	把有限余积变成积的预层	Presheaves taking finite coproducts to products
-G6D3	Motivic-zh/prop:PSigma-universal	筛余完备化的泛性质	The universal property of sifted cocompletion
+G6D3	Motivic-zh/prop:PSigma-universal	筛过完备化的泛性质	The universal property of sifted cocompletion
 GA8H	Motivic-zh/rmk:PSigma-symmetric-monoidal	对称幺半精化	Symmetric monoidal refinement
 GTS3	Motivic-zh/def:animation	生象化	Animation
 G53A	Motivic-zh/rmk:animation-vs-derived	生象化与导出范畴	Animation and derived categories

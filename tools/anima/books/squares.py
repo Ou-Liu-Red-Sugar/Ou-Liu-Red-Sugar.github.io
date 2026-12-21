@@ -19,7 +19,7 @@ def diagram(key,lang="zh"):
         return r'\ar['+where+label+']'
     raw=r'\begin{tikzcd}[column sep=3.8em,row sep=2.7em] '+w+' '+arrow('r',top)+' '+arrow('d',l,True)+' & '+v+' '+arrow('d',r)+r' \\ '+u+' '+arrow('r',bt,True)+' & '+x+r' \end{tikzcd}'
     return Node('diagram',raw)
-def picture(key,lang="zh",title="交换图"):
+def picture(key,lang="zh",title="交换图表"):
     n=diagram(key,lang)
     path=svgfile(1,n)
     code=(art/path).read_text(encoding="utf-8")[:360]
