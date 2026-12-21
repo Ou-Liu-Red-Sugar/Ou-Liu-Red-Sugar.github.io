@@ -1,4 +1,4 @@
-/* Live labels use the same MathML layout engine and MATH table as the text.
+/* Controls use native MathML, vector labels use STIX mathematical alphabets.
    Only for the small, closed vocabulary produced by our drawing functions.
    General TeX is parsed at publication time, never evaluated in the browser. */
 const sup="⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺",sub="₀₁₂₃₄₅₆₇₈₉₋₊";
@@ -67,25 +67,48 @@ const mathOnly=value=>{
   if(/^[\d\sxyabuvrstXYZUVW¹²³⁴·=()−,+.<>≠]+$/u.test(s))return true;
   return !/[\u3400-\u9fff]/.test(s)&&!/[a-z]{2,}/i.test(s.replaceAll(/\b(?:Re|Im|ord|mod|exp|cos|sin|deg|dim|Spec|ker|im|id)\b/g,""));
 };
+// SVG coordinates already incorporate the viewBox and all ancestor transforms.
+// Keeping the text in that coordinate system avoids a separate HTML layer
+// for each label when WebKit composites a scrolled or flipped diagram.
+function mathGlyph(token){
+  if(token==="h")return "ℎ";
+  if(/^[a-z]$/.test(token))return String.fromCodePoint(0x1d44e+token.codePointAt(0)-97);
+  if(/^[A-Z]$/.test(token))return String.fromCodePoint(0x1d434+token.codePointAt(0)-65);
+  if(/^[α-ω]$/.test(token))return String.fromCodePoint(0x1d6fc+token.codePointAt(0)-0x3b1);
+  if(/^[Α-Ω]$/.test(token))return String.fromCodePoint(0x1d6e2+token.codePointAt(0)-0x391);
+  return token;
+}
+function vectorMath(s){
+  const parts=s.match(tokens)||[];
+  return escape(parts.map((atom,i)=>{
+    if(/^[=≠≡<>≈≅↦→⟶⇔⊗∧]$/u.test(atom))return " "+atom+" ";
+    if(/^[+±×·]$/.test(atom)||atom==="−"&&i&&!/^[=(\[:,<>±]$/.test(parts[i-1]))return " "+atom+" ";
+    if(atom===",")return ", ";
+    if(atom===":")return " : ";
+    if(operator.has(atom))return (atom==="mod"?" ":"")+atom+" ";
+    return mathGlyph(atom);
+  }).join(""));
+}
 export function eqLabel(x,y,value,cls="",side="middle",color="",size=0){
-  const s=String(value);
-  const offset=side==="end"?"-100%":side==="start"?"0%":"-50%";
+  const s=String(value),mixed=!mathOnly(s);
   const attr=(color?"color:"+color+";":"")+(size?"font-size:"+size+"px;":"");
-  const mixed=!mathOnly(s),inline=mixed?uiLabel(s):"";
-  if(mixed&&!inline.includes("<math")){
+  const inline=mixed?inlineWords(s,token=>'<tspan class="math-run">'+vectorMath(token)+'</tspan>'):"";
+  if(mixed&&!inline.includes("<tspan")){
     return '<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+side+'"'+
       (color?' fill="'+color+'"':"")+(size?' font-size="'+size+'"':"")+'>'+escape(s)+'</text>';
   }
-  if(mixed)cls+=" mixed";
-  const content=mixed?inline:cls.includes("classes")?s.split(/\s{2,}/).map(formula).join(" "):formula(s);
-  return '<foreignObject x="'+x+'" y="'+y+'" width="1" height="1" class="equation '+cls+'" style="--offset:'+offset+';'+attr+'"><span xmlns="http://www.w3.org/1999/xhtml" class="eq-anchor">'+content+'</span></foreignObject>';
+  const content=mixed?inline:cls.includes("classes")?s.split(/\s{2,}/).map(vectorMath).join(" "):vectorMath(s);
+  return '<text x="'+x+'" y="'+y+'" text-anchor="'+side+'" class="equation '+cls+(mixed?' mixed':'')+
+    '" aria-label="'+escape(s).replaceAll('"','&quot;')+'" style="'+attr+'">'+content+'</text>';
 }
 export function uiLabel(value){
   const s=String(value);
-  if(mathOnly(s))return formula(s);
+  return mathOnly(s)?formula(s):inlineWords(s,formula);
+}
+function inlineWords(s,render){
   // In prose we only recognize isolated variable names and small equations
   // used by these controls. Keep the English articles and the letter I roman.
   const english=/[a-z]{2,}/i.test(s);
   return escape(s).replace(/(?<![A-Za-z])(?:\[(?:\d+|[stu]):(?:\d+|[stu])\]|\([abxyst01], ?[abxyst01]\)|[a-zA-Zθκ𝔾𝔽ℂℝℤε][⁻¹²³₀₁₅]?|\d+(?:\.\d+)?ε?)(?:\s*[=≠]\s*(?:[ab]\s*=\s*)?−?(?:\d+ε?|\w))?(?![A-Za-z])/gu,
-    token=>english&&/^[aAI]$/.test(token)&&s!=="Only a remains"?token:formula(token));
+    token=>english&&/^[aAI]$/.test(token)&&s!=="Only a remains"?token:render(token));
 }

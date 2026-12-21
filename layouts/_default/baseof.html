@@ -4,6 +4,8 @@
   <script>(function(){try{var t=localStorage.getItem('nb.theme');if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
   {{- $reader := or (eq .Section "wiki") (and (eq .Section "notes") (in (slice "anima" "anima-tags" "series") .Layout)) -}}
   {{ if $reader }}
+  {{- $labels := "/notebook/geometry-type.js" -}}
+  {{ printf "<script type=\"importmap\">%s</script>" (dict "imports" (dict $labels (partial "notebook/asset.html" $labels)) | jsonify) | safeHTML }}
   <script>try{const z=document.documentElement.lang.startsWith("zh"),a=localStorage.getItem(z?"anima.face":"anima.en.face");if(z?["song","hei","kai"].includes(a):a==="sans")document.documentElement.dataset.face=a}catch{}</script>
   {{ end }}
   {{ if and (eq .Section "notes") .IsPage }}

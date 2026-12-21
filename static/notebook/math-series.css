@@ -56,6 +56,7 @@ html[lang^=en] .math-series .series-info h2 { letter-spacing:-.025em; }
   .series-bookmarks a { line-height:2.45; border-top:1px solid var(--rule); }
 }
 @media (max-width:650px) {
+  .notebook-app:has(.math-series) .masthead {position:relative}
   .math-series { padding-top:18px; }
   .series-head { display:block; padding-bottom:20px; }
   .series-head h1 { margin:16px 0 8px; }

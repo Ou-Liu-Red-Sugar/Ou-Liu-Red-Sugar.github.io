@@ -117,11 +117,15 @@ html[lang^=zh] :is(.m-entry,.anima) .plate-question {gap:12px}
   overflow:visible;pointer-events:none;stroke:none;font:400 16px/1 var(--equations);
   color:var(--ink);font-synthesis:none;font-variant-numeric:normal;
 }
-.equation .eq-anchor {
-  display:block;width:max-content;white-space:nowrap;line-height:1;letter-spacing:0;
-  transform:translate(var(--offset),calc(-50% - .29em));text-align:left;
+:is(.anima,.m-library) svg text.equation {
+  fill:currentColor;stroke:none;letter-spacing:normal;white-space:pre;font-style:normal;
+  -webkit-text-size-adjust:none;text-size-adjust:none;
 }
-html[lang] body .equation .eq-anchor math,html[lang] body .geo math[data-label],
+:is(.anima,.m-library) svg text.equation:not(.mixed),
+:is(.anima,.m-library) svg text.equation .math-run {
+  font-family:var(--equations);font-weight:400;font-style:normal;font-synthesis:none;
+}
+html[lang] body .geo math[data-label],
 html[lang] body .a-weight math[data-label],html[lang] body .a-disks math[data-label] {
   font:400 1em/normal var(--equations);
   font-synthesis:none;letter-spacing:normal;vertical-align:baseline;margin:0;max-width:none;
@@ -135,7 +139,7 @@ html[lang] body .a-weight math[data-label],html[lang] body .a-disks math[data-la
 .geo .geo-art .equation.no {color:var(--mark)}
 .geo .geo-art .equation.mixed {font:500 14px/1.2 var(--sans)}
 .geo .geo-art .equation.mixed.tiny {font-size:12.5px}
-html[lang] body .geo-art .equation.mixed math[data-label]{font-size:1.17em}
+html[lang] body .geo-art .equation.mixed .math-run{font-size:1.17em}
 .geo .geo-art .equation.mixed.omitted,.geo .geo-art .equation.mixed.projection-label{font-size:14px}
 .geo .geo-art .equation.mixed.result{font-size:14.5px}
 .geo .geo-art .equation.yes {color:var(--line-green)}
