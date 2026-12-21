@@ -1,0 +1,107 @@
+原稿	定位	原句	HTML 改稿
+AG-zh/main/CategoryTheory.tex:380	1.1.4 GW3H	若 $f\colon X\to Y$ 有反向态射 $g\colon Y\to X$ 使 $gf\simeq\id_X$、$fg\simeq\id_Y$，称 $f$ 为\emph{等价}	若 $f\colon X\to Y$ 有反向态射 $g\colon Y\to X$ 使 $gf\simeq\id_X$、$fg\simeq\id_Y$，则称 $f$ 为\emph{等价}
+AG-zh/main/CategoryTheory.tex:614	1.2.5 GRJX	称函子 $F\colon\mathcal C\to\mathcal D$ \emph{全忠实}，若对每对 $X,Y$，映射	说函子 $F\colon\mathcal C\to\mathcal D$ \emph{全忠实}，是指对任意两个对象 $X,Y$，映射
+AG-zh/main/CategoryTheory.tex:620	1.2.5 GRJX	若每个 $Y\in\mathcal D$ 都等价于某个 $F(X)$，称 $F$ \emph{本质满}	若每个 $Y\in\mathcal D$ 都等价于某个 $F(X)$，则称 $F$ \emph{本质满}
+AG-zh/main/CategoryTheory.tex:952	1.3.5 GAQS	锥 $\lambda\colon\Delta L\Rightarrow D$ 称为\emph{极限锥}（记 $L=\lim_{\mathcal I}D$），若对每个 $T\in\mathcal C$，把 $h$ 送到 $\lambda\circ\Delta h$ 给出等价	称锥 $\lambda\colon\Delta L\Rightarrow D$ 为\emph{极限锥}（记 $L=\lim_{\mathcal I}D$），是指对每个 $T\in\mathcal C$，把 $h$ 送到 $\lambda\circ\Delta h$ 给出等价
+AG-zh/main/CategoryTheory.tex:956	1.3.5 GAQS	余锥 $\iota\colon D\Rightarrow\Delta Q$ 称为\emph{余极限余锥}（记 $Q=\colim_{\mathcal I}D$），若对每个 $T\in\mathcal C$，把 $h$ 送到 $(\Delta h)\circ\iota$ 给出等价	称余锥 $\iota\colon D\Rightarrow\Delta Q$ 为\emph{余极限余锥}（记 $Q=\colim_{\mathcal I}D$），是指对每个 $T\in\mathcal C$，把 $h$ 送到 $(\Delta h)\circ\iota$ 给出等价
+AG-zh/main/CategoryTheory.tex:1208	1.4.2 GFVK	若 $P$ 自然等价于 $\Map_{\mathcal C}(-,X)$，称 $P$ \emph{可表}，也说 $X$ \emph{表出} $P$	若 $P$ 自然等价于 $\Map_{\mathcal C}(-,X)$，则称 $P$ \emph{可表}，也说 $X$ \emph{表出} $P$
+AG-zh/main/CategoryTheory.tex:1775	1.7.2 GSQL	全范畴 $\mathcal E$ 中的态射 $\alpha\colon x\to y$ 称为 \emph{$p$-推出态射}，若对每个 $z\in\mathcal E$，预复合诱导的交换方块	称全范畴 $\mathcal E$ 中的态射 $\alpha\colon x\to y$ 为 \emph{$p$-推出态射}，是指对每个 $z\in\mathcal E$，预复合诱导的交换方块
+AG-zh/main/CategoryTheory.tex:1793	1.7.2 G5CF	全范畴 $\mathcal E$ 中的态射 $\alpha\colon x\to y$ 称为 \emph{$p$-拉回态射}，若对每个 $z\in\mathcal E$，后复合诱导的交换方块	称全范畴 $\mathcal E$ 中的态射 $\alpha\colon x\to y$ 为 \emph{$p$-拉回态射}，是指对每个 $z\in\mathcal E$，后复合诱导的交换方块
+AG-zh/main/CategoryTheory.tex:1906	1.7.4 GZ32	若 $(s,p)$ 是等价，称 $p$ 为\emph{左纤维化}，若 $(t,p)$ 是等价，称为\emph{右纤维化}	若 $(s,p)$ 是等价，则称 $p$ 为\emph{左纤维化}。若 $(t,p)$ 是等价，则称 $p$ 为\emph{右纤维化}
+AG-zh/main/CategoryTheory.tex:2833	1.10.6 GV38	称 $K$ 为 $\kappa$-小的，若所有维数的非退化单形合起来少于 $\kappa$ 个	说 $K$ 是 $\kappa$-小的，是指把所有维数的非退化单形合在一起，个数仍少于 $\kappa$
+AG-zh/main/AffineSchemes.tex:81	2.2.1 GQPY	若 $I$ 可取有限，称 $A$ 在 $k$ 上\emph{有限型}	若 $I$ 可取有限，则称 $A$ 在 $k$ 上\emph{有限型}
+AG-zh/main/AffineSchemes.tex:81	2.2.1 GQPY	若 $I,J$ 可同时取有限，称为\emph{有限表现}	若 $I,J$ 可同时取有限，则称 $A$ 在 $k$ 上\emph{有限表现}
+AG-zh/main/AffineSchemes.tex:932	2.3.2 GHCT	称 $F\to G$ 为\emph{满态射}，若两条从 $G$ 出发的箭头在 $F$ 上相同就必相同	称 $F\to G$ 为\emph{满态射}，是指从 $G$ 出发、靶相同的两条箭头只要在 $F$ 上相同，就必相同
+AG-zh/main/AffineSchemes.tex:2128	2.6 GNNM	称无限基数 $\kappa$ 为\emph{正则的}，若少于 $\kappa$ 个大小都小于 $\kappa$ 的集合，其并的大小仍小于 $\kappa$	说无限基数 $\kappa$ 是\emph{正则的}，是指任取少于 $\kappa$ 个集合，只要每个集合的基数都小于 $\kappa$，它们的并的基数就仍小于 $\kappa$
+AG-zh/main/AffineSchemes.tex:2128	2.6 GNNM	称经典范畴为 \emph{$\kappa$-滤过的}，若对象和态射总数少于 $\kappa$ 的每张图表都有余锥	说一个经典范畴是 \emph{$\kappa$-滤过的}，是指其中每张对象和态射总数少于 $\kappa$ 的图表都有余锥
+AG-zh/main/ProjectiveGeometry.tex:419	3.1.4 GZ5C	$R$-线性映射 $f\colon M\to N$ 称为泛单的，若对每条环同态 $R\to S$，映射 $f\otimes_RS\colon M\otimes_RS\to N\otimes_RS$ 都单射	说 $R$-线性映射 $f\colon M\to N$ 是泛单的，是指对每条环同态 $R\to S$，映射 $f\otimes_RS\colon M\otimes_RS\to N\otimes_RS$ 都是单射
+AG-zh/main/ProjectiveGeometry.tex:440	3.1.4 GYY3	若子模 $U\subset M$ 属于 $\Vect_R$ 且包含 $U\hookrightarrow M$ 泛单，称 $U$ 为 $M$ 的子空间	若子模 $U\subset M$ 属于 $\Vect_R$ 且包含 $U\hookrightarrow M$ 泛单，则称 $U$ 为 $M$ 的子空间
+AG-zh/main/ProjectiveGeometry.tex:441	3.1.4 GYY3	若商映射 $M\twoheadrightarrow V$ 的目标 $V\in\Vect_R$，称这份商数据为 $M$ 的商空间，按与商映射相容的同构视为等价	若商映射 $M\twoheadrightarrow V$ 的目标 $V\in\Vect_R$，则称这份商数据为 $M$ 的商空间，按与商映射相容的同构视为等价
+AG-zh/main/ProjectiveGeometry.tex:691	3.2 G4GD	若 $f\in k[x_i\mid i\in I]$ 的每个非零单项式总次数均为 $d$，称 $f$ 为 $d$ 次齐次多项式，记这类多项式组成的 $k$-模为 $k[x_i]_d$（零多项式属于每个齐次分量）	若 $f\in k[x_i\mid i\in I]$ 的每个非零单项式总次数均为 $d$，则称 $f$ 为 $d$ 次齐次多项式，记这类多项式组成的 $k$-模为 $k[x_i]_d$（零多项式属于每个齐次分量）
+AG-zh/main/ProjectiveGeometry.tex:712	3.2 GH2P	理想 $H\subset A$ 若满足 $H=\bigoplus_{\gamma\in\Gamma}(H\cap A_\gamma)$（即包含任一元素时也包含其各齐次分量），称为齐次理想	若理想 $H\subset A$ 满足 $H=\bigoplus_{\gamma\in\Gamma}(H\cap A_\gamma)$（即它包含一个元素时，也包含这个元素的各个齐次分量），则称 $H$ 为齐次理想
+AG-zh/main/ProjectiveGeometry.tex:917	3.2.3 GB79	若 $s_M=\id_M\otimes s\colon M\to M\otimes_RL$ 为同构，称 $M$ 为 $s$-周期模	若 $s_M=\id_M\otimes s\colon M\to M\otimes_RL$ 为同构，则称 $M$ 为 $s$-周期模
+AG-zh/main/QuasiCoherent.tex:63	4.1.1 GRQ2	称半线性模 $M\in\Mod(X)$ 为\emph{拟凝聚模}，若对 $\El(X)$ 中的每条态射 $\varphi\colon(R,x)\to(S,y)$，比较映射	称半线性模 $M\in\Mod(X)$ 为\emph{拟凝聚模}，是指对 $\El(X)$ 中的每条态射 $\varphi\colon(R,x)\to(S,y)$，比较映射
+AG-zh/main/Locale.tex:318	5.1.3 GBE9	拓扑空间 $T$ 称为谱空间，若它满足以下三条条件：	若拓扑空间 $T$ 满足以下三个条件，则称它为谱空间。
+AG-zh/main/Locale.tex:931	5.5 G9FN	若 $R$ 的每个理想都有限生成，称 $R$ 为 Noether 环	若 $R$ 的每个理想都有限生成，则称 $R$ 为 Noether 环
+AG-zh/main/Sheaves.tex:678	6.5 GZWV	称 $\mathcal D$ 中的筛覆盖，若它在 $\mathcal C$ 中生成的筛覆盖	若 $\mathcal D$ 中的一个筛在 $\mathcal C$ 中生成覆盖筛，则称原来的筛为覆盖筛
+AG-zh/main/Sheaves.tex:1063	6.7.3 GB4Z	环同态 $R\to S$ 称为\emph{平坦}的，若纯量扩张 $-\otimes_R S$ 保持短正合列	若纯量扩张 $-\otimes_R S$ 保持短正合列，则称环同态 $R\to S$ 是\emph{平坦}的
+AG-zh/main/Scheme.tex:157	7.2.3 GGFD	经典范畴中的一对态射 $s,t\colon R\rightrightarrows X$ 称为等价关系，若对每个测试对象 $T$，诱导映射	称经典范畴中的一对态射 $s,t\colon R\rightrightarrows X$ 为等价关系，是指对每个测试对象 $T$，诱导映射
+AG-zh/main/Scheme.tex:161	7.2.3 GGFD	若 $s,t$ 的余等化子存在，称之为商，记作 $X/R$	若 $s,t$ 的余等化子存在，则称之为商，记作 $X/R$
+AG-zh/main/Scheme.tex:1049	7.7.2 G4WU	对象 $\mathcal F\in\Mod(\mathcal O_T)$ 称为拟凝聚 $\mathcal O_T$-模层（简称拟凝聚层），若每点都有开邻域 $U$ 及正合列	称对象 $\mathcal F\in\Mod(\mathcal O_T)$ 为拟凝聚 $\mathcal O_T$-模层（简称拟凝聚层），是指每一点都有一个开邻域 $U$，在其上有正合列
+AG-zh/main/Properties.tex:37	8.1.1 G76F	概形 $X$ 称为既约，若它存在仿射开覆盖 $U_i = \Spec(A_i)$ 使每个 $A_i$ 都既约	若概形 $X$ 有一份仿射开覆盖 $U_i = \Spec(A_i)$，使每个 $A_i$ 都既约，则称 $X$ 既约
+AG-zh/main/Properties.tex:194	8.2 G5FV	概形性质 $P$ 称为局部性质，若它在开子概形上保持，且只要一份开覆盖的每个成员满足 $P$，整个概形就满足 $P$（包含空概形的空覆盖）	说概形的性质 $P$ 是局部性质，是指它限制到开子概形后仍然成立，而且只要一份开覆盖的每个成员都满足 $P$，整个概形就满足 $P$。这里也包括用空族覆盖空概形的情形
+AG-zh/main/Properties.tex:222	8.2 GCBP	\emph{在定义域上局部}，若 $P$ 在源的开限制下保持，并可沿源的开覆盖检验。	\emph{在定义域上局部}，是指 $P$ 在源的开限制下保持，并可沿源的开覆盖检验。
+AG-zh/main/Properties.tex:223	8.2 GCBP	\emph{在基底上局部}，若 $P$ 在靶的开基变换下保持，并可沿靶的开覆盖检验。	\emph{在基底上局部}，是指 $P$ 在靶的开基变换下保持，并可沿靶的开覆盖检验。
+AG-zh/main/Properties.tex:224	8.2 GCBP	\emph{局部}，若 $P$ 同时在定义域与基底上局部。	\emph{局部}，是指 $P$ 同时在定义域与基底上局部。
+AG-zh/main/Properties.tex:225	8.2 GCBP	\emph{对基变换稳定}，若任意基变换均保持 $P$。	\emph{对基变换稳定}，是指任意基变换均保持 $P$。
+AG-zh/main/Properties.tex:226	8.2 GCBP	\emph{对复合稳定}，若同构具有 $P$，且具有 $P$ 的态射的复合仍具有 $P$。	\emph{对复合稳定}，是指同构具有 $P$，且具有 $P$ 的态射的复合仍具有 $P$。
+AG-zh/main/Properties.tex:303	8.3.1 GKRL	称 $A$ 为 \emph{Noether 环}，若每条理想升链最终稳定。这恰好是说每个理想都有限生成。若一个理想不能有限生成，就能每次挑一个尚未生成的元素，造出严格升链。反过来，一条升链的并也是理想，若有有限个生成元，它们必已一起出现在某一项中。	若环 $A$ 中的每条理想升链最终都稳定，则称 $A$ 为 \emph{Noether 环}。这个条件等价于 $A$ 的每个理想都有限生成。 ¶ 先设 $A$ 是 Noether 环。若有一个理想 $I$ 不能有限生成，我们就能像上面那样造出一条严格升链。从零理想开始，每次都能在 $I$ 中挑出一个不属于当前理想的元素。把它添到生成元中，理想就严格增大。这样得到的升链永远不会稳定，与假设矛盾。 ¶ 反过来，设 $A$ 的每个理想都有限生成。给定一条理想升链，它的并 $I$ 也是理想。取 $I$ 的一组有限生成元。每个生成元都出现在升链的某一项中，因而总有一项包含全部生成元。从这一项起，链上的理想就都等于 $I$。
+AG-zh/main/Properties.tex:340	8.3.1 GPSA	概形 $X$ 称为局部 Noether，若它有仿射开覆盖 $\Spec(A_i)$ 使每个 $A_i$ 为 Noether 环	若概形 $X$ 有一份仿射开覆盖 $\Spec(A_i)$，使每个 $A_i$ 都是 Noether 环，则称 $X$ 为局部 Noether 概形
+AG-zh/main/Properties.tex:462	8.3.2 G285	若有限表现模的满子范畴 $\Mod_A^{\mathrm{fp}}\subset\Mod_A$ 对核封闭，称环 $A$ \emph{凝聚}。此时这个满子范畴是 $\Mod_A$ 的正合 Abel 子范畴。等价地，有限自由模之间的每个映射都有有限生成的核。	若有限表现模的满子范畴 $\Mod_A^{\mathrm{fp}}\subset\Mod_A$ 对核封闭，则称 $A$ 为\emph{凝聚环}。此时这个满子范畴是 $\Mod_A$ 的正合 Abel 子范畴。 ¶ 等价地，$A$ 是凝聚环当且仅当有限自由 $A$-模之间的每个映射都有有限生成的核。
+AG-zh/main/Properties.tex:1355	8.7 G8CD	Noether 局部环 $(R,\mathfrak m,\kappa)$ 称为正则的，若 $\dim R=\dim_\kappa(\mathfrak m/\mathfrak m^2)$，等价地 $\mathfrak m$ 可由 $\dim R$ 个元素生成	说 Noether 局部环 $(R,\mathfrak m,\kappa)$ 是正则的，是指 $\dim R=\dim_\kappa(\mathfrak m/\mathfrak m^2)$。等价地，$\mathfrak m$ 可由 $\dim R$ 个元素生成
+AG-zh/main/Properties.tex:1386	8.7 GDSB	Noether 环 $A$ 称为正则的，若全部 $A_{\mathfrak p}$ 都是正则局部环	若 Noether 环 $A$ 在每个素理想处的局部化 $A_{\mathfrak p}$ 都是正则局部环，则称 $A$ 为正则环
+AG-zh/main/Properties.tex:1386	8.7 GDSB	局部 Noether 概形 $X$ 称为正则的，若每个局部环 $\mathcal O_{X,x}$ 都正则	若局部 Noether 概形 $X$ 的每个局部环 $\mathcal O_{X,x}$ 都正则，则称 $X$ 为正则概形
+AG-zh/main/Properties.tex:1488	8.8 G2VZ	Noether 局部环中的序列 $f_1,\ldots,f_n\in\mathfrak m$ 称为正则序列，若每个 $f_i$ 在 $R/(f_1,\ldots,f_{i-1})$ 中都是非零因子	称 Noether 局部环中的序列 $f_1,\ldots,f_n\in\mathfrak m$ 为正则序列，是指每个 $f_i$ 在 $R/(f_1,\ldots,f_{i-1})$ 中都是非零因子
+AG-zh/main/Properties.tex:1523	8.8 GQHL	若 $\operatorname{depth}(R)=\dim R$，称 $R$ 为 \emph{Cohen--Macaulay 环}（简称 CM 环）	若 $\operatorname{depth}(R)=\dim R$，则称 $R$ 为 \emph{Cohen--Macaulay 环}（简称 CM 环）
+AG-zh/main/Properties.tex:1524	8.8 GQHL	一般 Noether 环称为 \emph{CM 环}，若其所有素局部化皆为 CM 局部环	若一个 Noether 环在每个素理想处的局部化都是 CM 局部环，则称它为 \emph{CM 环}
+AG-zh/main/Properties.tex:1525	8.8 GQHL	概形称为 \emph{CM 概形}，若它局部 Noether 且所有局部环皆为 CM 局部环	若一个概形局部 Noether，且每个局部环都是 CM 局部环，则称它为 \emph{CM 概形}
+AG-zh/main/Properties.tex:1597	8.9 G3TV	若 $b\in B$ 满足首一方程 $b^n+a_1b^{n-1}+\cdots+a_n=0$（$a_i\in A$），称 $b$ 在 $A$ 上\emph{整}	若 $b\in B$ 满足首一方程 $b^n+a_1b^{n-1}+\cdots+a_n=0$（$a_i\in A$），则称 $b$ 在 $A$ 上\emph{整}
+AG-zh/main/Properties.tex:1598	8.9 G3TV	若 $B$ 中所有在 $A$ 上整的元素都属于 $A$，称 $A$ 在 $B$ 中\emph{整闭}	若 $B$ 中所有在 $A$ 上整的元素都属于 $A$，则称 $A$ 在 $B$ 中\emph{整闭}
+AG-zh/main/Properties.tex:1609	8.9 GVST	概形 $X$ 称为正规的，若每个局部环 $\mathcal O_{X,x}$ 都是整闭整环	若概形 $X$ 的每个局部环 $\mathcal O_{X,x}$ 都是整闭整环，则称 $X$ 为正规概形
+AG-zh/main/Properties.tex:1609	8.9 GVST	环 $A$ 称为正规的，若每个 $A_{\mathfrak p}$ 都是整闭整环	若环 $A$ 在每个素理想处的局部化 $A_{\mathfrak p}$ 都是整闭整环，则称 $A$ 为正规环
+AG-zh/main/Properties.tex:1745	8.10 GHXQ	整环 $R$ 称为赋值环，若对任意非零 $a,b\in R$ 总有 $a\mid b$ 或 $b\mid a$	称整环 $R$ 为赋值环，是指对任意两个非零元素 $a,b\in R$，总有 $a\mid b$ 或 $b\mid a$
+AG-zh/main/Smooth.tex:81	9.1.1 GXB2	若 $I$ 由幂零元组成，称 $R'\twoheadrightarrow R$ 为\emph{加厚环映射}	若 $I$ 由幂零元组成，则称 $R'\twoheadrightarrow R$ 为\emph{加厚环映射}
+AG-zh/main/Smooth.tex:82	9.1.1 GXB2	若进一步满足 $I^{n+1}=0$，称其\emph{阶至多为 $n$}	若进一步满足 $I^{n+1}=0$，则称其\emph{阶至多为 $n$}
+AG-zh/main/Smooth.tex:83	9.1.1 GXB2	若 $I^2=0$（即阶至多为 $1$），称其为\emph{平方为零扩张}	若 $I^2=0$（即阶至多为 $1$），则称其为\emph{平方为零扩张}
+AG-zh/main/Smooth.tex:551	9.4.1 G4X5	若每个此类方块都\emph{至少有一个}提升（即自然映射 $Y(R')\to Y(R)\times_{X(R)}X(R')$ 总满射），称 $f$ \emph{形式光滑}	若每个此类方块都\emph{至少有一个}提升（即自然映射 $Y(R')\to Y(R)\times_{X(R)}X(R')$ 总满射），则称 $f$ \emph{形式光滑}
+AG-zh/main/Smooth.tex:552	9.4.1 G4X5	若每个此类方块都\emph{至多有一个}提升（即该映射总单射），称 $f$ \emph{形式非分歧}	若每个此类方块都\emph{至多有一个}提升（即该映射总单射），则称 $f$ \emph{形式非分歧}
+AG-zh/main/Smooth.tex:553	9.4.1 G4X5	若每个此类方块都\emph{恰有一个}提升（即该映射总双射），称 $f$ \emph{形式平展}	若每个此类方块都\emph{恰有一个}提升（即该映射总双射），则称 $f$ \emph{形式平展}
+AG-zh/main/Smooth.tex:566	9.4.1 GW6H	若 $f$ 局部有限表现且形式光滑，称 $f$ 为\emph{光滑态射}	若 $f$ 局部有限表现且形式光滑，则称 $f$ 为\emph{光滑态射}
+AG-zh/main/Smooth.tex:567	9.4.1 GW6H	若 $f$ 局部有限型且形式非分歧，称 $f$ 为\emph{非分歧态射}	若 $f$ 局部有限型且形式非分歧，则称 $f$ 为\emph{非分歧态射}
+AG-zh/main/Smooth.tex:568	9.4.1 GW6H	若 $f$ 局部有限表现且形式平展，称 $f$ 为\emph{平展态射}	若 $f$ 局部有限表现且形式平展，则称 $f$ 为\emph{平展态射}
+AG-zh/main/Smooth.tex:773	9.4.3 GEU8	若 $\mathcal P\in\QCoh(Y)$ 在每个仿射开子概形上都对应投射模，称它\emph{局部投射}，容许无限生成	若 $\mathcal P\in\QCoh(Y)$ 在每个仿射开子概形上都对应投射模，则称它\emph{局部投射}，容许无限生成
+AG-zh/main/Smooth.tex:1272	9.7.1 G5GB	若 $f\colon Y\to X$ 局部有限型且每条纤维的底空间离散，称 $f$ \emph{局部拟有限}	若 $f\colon Y\to X$ 局部有限型且每条纤维的底空间离散，则称 $f$ \emph{局部拟有限}
+AG-zh/main/Smooth.tex:1272	9.7.1 G5GB	若同时拟紧，称为\emph{拟有限}	若同时拟紧，则称为\emph{拟有限}
+AG-zh/main/Smooth.tex:1489	9.7.2 GVFH	平展族 $\{Y_i\to X\}$ 称为 \emph{Nisnevich 覆盖}，若对每个 $x\in|X|$，都有某个 $Y_i$ 中的点 $y$ 映到 $x$，且 $\kappa(x)\to\kappa(y)$ 是同构	称平展族 $\{Y_i\to X\}$ 为 \emph{Nisnevich 覆盖}，是指对每个 $x\in|X|$，都能在某个 $Y_i$ 中找到一点 $y$，使它映到 $x$，且 $\kappa(x)\to\kappa(y)$ 是同构
+AG-zh/main/DivisorsBlowups.tex:145	10.2 G6A6	若 $s$ 单射，称 $(L,s)$ 或相应的闭子概形 $D=V(\operatorname{im}s)$ 为\emph{有效 Cartier 除子}，简称有效除子	若 $s$ 单射，则称 $(L,s)$ 或相应的闭子概形 $D=V(\operatorname{im}s)$ 为\emph{有效 Cartier 除子}，简称有效除子
+AG-zh/main/DivisorsBlowups.tex:1093	10.6.2 GGP8	称 $f\colon Y\to X$ 为\emph{局部完全交态射}（简称 lci），若每个 $y\in Y$ 都有开邻域 $V$，$f(y)$ 有开邻域 $U$，使 $f|_V$ 分解为	称 $f\colon Y\to X$ 为\emph{局部完全交态射}（简称 lci），是指对每个 $y\in Y$，都能分别取它的开邻域 $V$ 和 $f(y)$ 的开邻域 $U$，使 $f|_V$ 分解为
+AG-zh/main/Properness.tex:115	11.2.1 GGUS	若对任意 $X'\to X$，底空间上的 $Y\times_X X'\to X'$ 均为闭映射，称 $f$ 泛闭	若对任意 $X'\to X$，底空间上的 $Y\times_X X'\to X'$ 均为闭映射，则称 $f$ 泛闭
+AG-zh/main/Properness.tex:116	11.2.1 GGUS	若 $f$ 局部有限型且泛闭，称 $f$ 原紧	若 $f$ 局部有限型且泛闭，则称 $f$ 原紧
+AG-zh/main/Properness.tex:118	11.2.1 GGUS	若对角线 $\Delta_f\colon Y\to Y\times_X Y$ 为闭浸入，称 $f$ 分离	若对角线 $\Delta_f\colon Y\to Y\times_X Y$ 为闭浸入，则称 $f$ 分离
+AG-zh/main/Properness.tex:119	11.2.1 GGUS	若 $f$ 同时原紧且分离，称 $f$ 为\emph{紧合态射}（proper morphism，也译作真态射或固有态射）	若 $f$ 同时原紧且分离，则称 $f$ 为\emph{紧合态射}（proper morphism，也译作真态射或固有态射）
+AG-zh/main/Properness.tex:309	11.3.2 G7MH	若满足以下条件，称 $(X,X')$ 为 Pr\"ufer 对	若满足以下条件，则称 $(X,X')$ 为 Pr\"ufer 对
+AG-zh/main/Properness.tex:317	11.3.2 G7MH	整环 $R$ 若使 $(\Spec(R),\Spec(\Frac(R)))$ 成为 Pr\"ufer 对，称为 Pr\"ufer 整环	若整环 $R$ 使 $(\Spec(R),\Spec(\Frac(R)))$ 成为 Pr\"ufer 对，则称 $R$ 为 Pr\"ufer 整环
+AG-zh/main/Properness.tex:441	11.3.4 G9XQ	若 $\mathfrak m_B\cap A=\mathfrak m_A$（等价于包含映射 $A\to B$ 为局部同态），称 $B$ 支配 $A$	若 $\mathfrak m_B\cap A=\mathfrak m_A$（等价于包含映射 $A\to B$ 为局部同态），则称 $B$ 支配 $A$
+AG-zh/main/Properness.tex:498	11.4.1 GUZB	若每个这样的方块都\textbf{至少}有一个提升，称 $f$ 形式原紧	若每个这样的方块都\textbf{至少}有一个提升，则称 $f$ 形式原紧
+AG-zh/main/Properness.tex:499	11.4.1 GUZB	若每个这样的方块都\textbf{至多}有一个提升，称 $f$ 形式分离	若每个这样的方块都\textbf{至多}有一个提升，则称 $f$ 形式分离
+AG-zh/main/Properness.tex:500	11.4.1 GUZB	若每个这样的方块都\textbf{恰有}一个提升，称 $f$ 形式紧合	若每个这样的方块都\textbf{恰有}一个提升，则称 $f$ 形式紧合
+AG-zh/appendix/Descent.tex:206	A.2.2 G5H6	称范畴 $\mathcal C$ \emph{稳定}，若它满足以下条件	若范畴 $\mathcal C$ 满足以下条件，则称它为\emph{稳定范畴}
+AG-zh/appendix/Descent.tex:416	A.3.4 GAVW	若 $\mathcal D$ 具有以下性质，称它\emph{可表现}	若 $\mathcal D$ 具有以下性质，则称它\emph{可表现}
+AG-zh/appendix/Descent.tex:428	A.3.4 GAVW	若 $\mathsf{Sp}$-值或 $\mathsf D(\Z)$-值层 $G$ 在每个开集 $U$ 上对每份超覆盖都满足 $G(U)\simeq\operatorname{Tot}G(V_\bullet)$，称 $G$ \emph{超完备}	若 $\mathsf{Sp}$-值或 $\mathsf D(\Z)$-值层 $G$ 在每个开集 $U$ 上对每份超覆盖都满足 $G(U)\simeq\operatorname{Tot}G(V_\bullet)$，则称 $G$ \emph{超完备}
+AG-zh/appendix/Descent.tex:1037	A.8 G4SY	\textbf{平坦模.} 称连合 $R$-模 $M\in\mathsf D_{\geq 0}(R)$ 平坦，若 $-\otimes_R M$ 对标准 $t$-结构正合	\textbf{平坦模.} 说连合 $R$-模 $M\in\mathsf D_{\geq 0}(R)$ 平坦，是指 $-\otimes_R M$ 对标准 $t$-结构正合
+AG-zh/appendix/Descent.tex:1041	A.8 G4SY	\textbf{忠实平坦态射.} 称连合交换环谱态射 $R\to S$ 忠实平坦，若 $S$ 为平坦 $R$-模，且 $\pi_0(R)\to\pi_0(S)$ 为普通交换环的忠实平坦同态	\textbf{忠实平坦态射.} 说连合交换环谱的态射 $R\to S$ 忠实平坦，是指 $S$ 是平坦 $R$-模，且 $\pi_0(R)\to\pi_0(S)$ 是普通交换环的忠实平坦同态
+AG-zh/appendix/DerivedGeometry.tex:463	B.3.2 G686	若 $f_i\in\pi_0 A$ 生成单位理想，称 $\{D(f_i)\to\Spec(A)\}$ 为一份\emph{标准 Zariski 覆盖}	若 $f_i\in\pi_0 A$ 生成单位理想，则称 $\{D(f_i)\to\Spec(A)\}$ 为一份\emph{标准 Zariski 覆盖}
+AG-zh/appendix/DerivedGeometry.tex:488	B.3.2 GAAR	称 $U\to X$ 为\emph{开浸入}，若在每个测试环上它都是若干连通分支的包含，并且对任意 $\Spec(A)\to X$，拉回 $U\times_X\Spec(A)$ 都是 $\Spec(A)$ 中一些主开的并	称 $U\to X$ 为\emph{开浸入}，是指在每个测试环上它都是若干连通分支的包含，并且对任意 $\Spec(A)\to X$，拉回 $U\times_X\Spec(A)$ 都是 $\Spec(A)$ 中一些主开的并
+AG-zh/appendix/DerivedGeometry.tex:489	B.3.2 GAAR	称 $X$ 为\emph{导出概形}，若它有一族导出仿射开子概形 $\Spec(A_i)$ 覆盖	若 $X$ 可由一族导出仿射开子概形 $\Spec(A_i)$ 覆盖，则称 $X$ 为\emph{导出概形}
+AG-zh/appendix/DerivedGeometry.tex:537	B.3.3 GBNE	称 $i\colon Z\to X$ 为\emph{导出闭浸入}，若 $\tau_0i$ 为闭浸入	若 $i\colon Z\to X$ 的经典截断 $\tau_0i$ 是闭浸入，则称 $i$ 为\emph{导出闭浸入}
+AG-zh/appendix/DerivedGeometry.tex:811	B.4.5 GSNS	若 $\mathbb L_{Y/X}$ 有限局部自由，称 $f$ \emph{光滑}	若 $\mathbb L_{Y/X}$ 有限局部自由，则称 $f$ \emph{光滑}
+AG-zh/appendix/DerivedGeometry.tex:811	B.4.5 GSNS	若 $\mathbb L_{Y/X}=0$，称 $f$ \emph{平展}	若 $\mathbb L_{Y/X}=0$，则称 $f$ \emph{平展}
+AG-zh/appendix/DerivedGeometry.tex:1118	B.6.1 GZMU	称上面的方块满足\emph{过剩条件}（excessive），若	说上面的方块满足\emph{过剩条件}（excessive），是指它同时满足以下条件。
+Motivic-zh/main/Stable.tex:486	2.2.1 G8PG	称 $\mathcal{C}$ 是 $\mathcal{C}_0$ 与 $\mathcal{C}_1$ 的\textbf{胶合}，若：	称 $\mathcal{C}$ 为 $\mathcal{C}_0$ 与 $\mathcal{C}_1$ 的\textbf{胶合}，是指下列条件同时成立。
+Motivic-zh/main/Stable.tex:507	2.2.1 GU2W	\emph{左基变换.} 称态射 $g \colon C \to D$ 满足\textbf{左基变换}，若对任意拉回方块	\emph{左基变换.} 说态射 $g \colon C \to D$ 满足\textbf{左基变换}，是指对任意拉回方块
+Motivic-zh/main/Stable.tex:514	2.2.1 GU2W	\emph{右基变换.} 称态射 $f \colon B \to D$ 满足\textbf{右基变换}，若对任意如上拉回方块，函子 $h^* \colon \mathsf{D}(C) \to \mathsf{D}(A)$ 存在右伴随 $h_*$，且 Beck--Chevalley 映射 $g^* f_* \to h_* k^*$ 是等价	\emph{右基变换.} 说态射 $f \colon B \to D$ 满足\textbf{右基变换}，是指对任意如上拉回方块，函子 $h^* \colon \mathsf{D}(C) \to \mathsf{D}(A)$ 存在右伴随 $h_*$，且 Beck--Chevalley 映射 $g^* f_* \to h_* k^*$ 是等价
+Motivic-zh/main/Stable.tex:656	2.3.1 G5TZ	称为\textbf{抽象爆破方块}，若：	满足以下条件时，我们称它为\textbf{抽象爆破方块}。
+Motivic-zh/main/Stable.tex:787	2.3.1 GTKK	称概形 $X$ 的\textbf{赋值维数}满足 $\mathrm{v.dim}(X) \leq d$，若对每个仿射开集 $\operatorname{Spec}(A) \subseteq X$、每个素理想 $\mathfrak{p} \subset A$ 以及 $\operatorname{Frac}(A/\mathfrak{p})$ 中每条赋值子环严格上升链 $A/\mathfrak{p} \subseteq V_0 \subsetneq V_1 \subsetneq \cdots \subsetneq V_n \subseteq \operatorname{Frac}(A/\mathfrak{p})$，都有 $n \leq d$	说概形 $X$ 的\textbf{赋值维数}满足 $\mathrm{v.dim}(X) \leq d$，是指对每个仿射开集 $\operatorname{Spec}(A) \subseteq X$、每个素理想 $\mathfrak{p} \subset A$ 以及 $\operatorname{Frac}(A/\mathfrak{p})$ 中每条赋值子环严格上升链 $A/\mathfrak{p} \subseteq V_0 \subsetneq V_1 \subsetneq \cdots \subsetneq V_n \subseteq \operatorname{Frac}(A/\mathfrak{p})$，都有 $n \leq d$
+Motivic-zh/main/Stable.tex:1054	2.3.3 GKCC	称 $E$ 中的态射 $f \colon X \to Y$ 是\textbf{上同调光滑的}（或\textbf{$\mathsf{D}$-光滑的}），若：	说 $E$ 中的态射 $f \colon X \to Y$ 是\textbf{上同调光滑的}（或\textbf{$\mathsf{D}$-光滑的}），是指以下条件同时成立。
+Motivic-zh/main/MotSp.tex:54	3.1 GC9W	称 $\mathsf{Sm}_S$ 中的闭浸入为\textbf{基本闭浸入}，若它在靶上 Zariski 局部同构于零截面 $Z\hookrightarrow\mathbb A^n_Z\sqcup Y$（$n\geq0$）	称 $\mathsf{Sm}_S$ 中的闭浸入为\textbf{基本闭浸入}，是指它在靶上 Zariski 局部同构于零截面 $Z\hookrightarrow\mathbb A^n_Z\sqcup Y$（$n\geq0$）
+Motivic-zh/main/MotSp.tex:76	3.1 GFWX	qcqs 导出概形之间的一类态射 $\mathcal{P}$ 若满足以下四条，称为一个\textbf{母题框架}（motivic setup）：	若 qcqs 导出概形之间的一类态射 $\mathcal{P}$ 满足以下四个条件，则称它为一个\textbf{母题框架}（motivic setup）。
+Motivic-zh/main/StableII.tex:688	4.1.5 G28A	称概形 $S$ 满足\textbf{$\mathbb{A}^1$-连合性}，若局部化函子	说概形 $S$ 满足\textbf{$\mathbb{A}^1$-连合性}，是指局部化函子
+Motivic-zh/main/StableII.tex:882	4.2.1 GXYK	若对象 $E \in \mathsf{Shv}_{\mathrm{Nis},\mathbb{A}^1}(\mathsf{Sm}_S,\mathsf{Sp})$ 属于 $\mathsf{Shv}_{\mathrm{Nis},\mathbb{A}^1}(\mathsf{Sm}_S,\mathsf{Sp})(j)$，称 $E$ 是\textbf{不稳定 $j$-有效的}	若对象 $E \in \mathsf{Shv}_{\mathrm{Nis},\mathbb{A}^1}(\mathsf{Sm}_S,\mathsf{Sp})$ 属于 $\mathsf{Shv}_{\mathrm{Nis},\mathbb{A}^1}(\mathsf{Sm}_S,\mathsf{Sp})(j)$，则称 $E$ 是\textbf{不稳定 $j$-有效的}
+Motivic-zh/main/StableII.tex:1123	4.2.4 G94M	若存在这样的收缩，称 $E$ \emph{可复定向}	若存在这样的收缩，则称 $E$ \emph{可复定向}
+Motivic-zh/main/StableII.tex:1199	4.2.5 GYLW	若存在这样的 $c_E$，称 $E$ \emph{可定向}，并称 $(E, c_E)$ 为\emph{定向}母题环谱	若存在这样的 $c_E$，则称 $E$ \emph{可定向}，并称 $(E, c_E)$ 为\emph{定向}母题环谱
+Motivic-zh/main/StableII.tex:1242	4.2.5 GVK8	称定向母题交换环谱 $(E, c_E) \in \mathsf{CAlg}(\mathrm{h}\mathsf{SH}(S))$ \textbf{满足射影丛公式}，若对每个 $d \geq 1$，映射	说定向母题交换环谱 $(E, c_E) \in \mathsf{CAlg}(\mathrm{h}\mathsf{SH}(S))$ \textbf{满足射影丛公式}，是指对每个 $d \geq 1$，映射
+Motivic-zh/main/StableII.tex:2623	4.5.1 GX8F	$\mathsf{Sm}_k$ 中的开浸入 $U \hookrightarrow X$ 称为\textbf{$d$-双有理的}，若 $U$ 包含 $X$ 中所有余维数 $\leq d$ 的点（等价地，$X \setminus U$ 的余维数 $\geq d+1$）	说 $\mathsf{Sm}_k$ 中的开浸入 $U \hookrightarrow X$ 是\textbf{$d$-双有理的}，是指 $U$ 包含 $X$ 中所有余维数 $\leq d$ 的点（等价地，$X \setminus U$ 的余维数 $\geq d+1$）
+Motivic-zh/main/StableII.tex:2623	4.5.1 GX8F	$\mathsf{Sm}_k$ 上的预层 $F$ 称为\textbf{$d$-双有理不变的}，若对每个 $d$-双有理开浸入 $U \hookrightarrow X$ 都有 $F(X) \xrightarrow{\;\sim\;} F(U)$	说 $\mathsf{Sm}_k$ 上的预层 $F$ 是\textbf{$d$-双有理不变的}，是指对每个 $d$-双有理开浸入 $U \hookrightarrow X$ 都有 $F(X) \xrightarrow{\;\sim\;} F(U)$
+Motivic-zh/main/Stable.tex:1411	2.3.39 GSDE	自然映射 $f^! \to f^*$ 是函子等价。	上述映射 $f^! \to f^*$ 是自然同构。
+Motivic-zh/main/Stable.tex:1418	2.3.39 GSDE	自然映射 $f_! \to f_*$ 是函子等价。	上述映射 $f_! \to f_*$ 是自然同构。
+Motivic-zh/main/MotSp.tex:453	3.4.1 GV22	存在典范函子等价	有典范的自然同构

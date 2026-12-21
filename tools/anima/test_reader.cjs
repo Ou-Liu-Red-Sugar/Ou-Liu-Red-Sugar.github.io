@@ -78,7 +78,8 @@ async function checkReader(page, lang, errors) {
       if(mode==="graph" && step!==undefined && scope==="step" &&
         !/〔当前节点〕|\[selected\]/.test(body))bad.push(spot+" lost graph focus");
       if(id==="GQ3H"&&!body.includes("Z(\\mathbb P^1)"))bad.push(spot+" wrong use of Brown–Gersten");
-      if(id==="G2RX"&&scope==="full"&&!body.includes("\\operatorname{Map}(P,\\mathcal F)"))
+      if(id==="G2RX"&&scope==="full"&&!body.includes(
+        document.documentElement.lang.startsWith("zh")&&mode==="intuition"?"其中推出取在预层范畴中":"\\operatorname{Map}(P,\\mathcal F)"))
         bad.push(spot+" missing pushout criterion");
       if(/\[G[A-Z1-9]{3}\][\u3400-\u9fff]/u.test(body))bad.push(spot+" missing space after Tag");
       if (!body.includes("Tag "+id) || !body.includes("#page="+tags[id][5]) ||
@@ -281,14 +282,15 @@ async function checkReader(page, lang, errors) {
   await page.goto(book+"tags/#G7QF");
   const a = page.locator('a.m-id[href="#G7QF"]');
   await a.click();
-  assert.equal(await page.evaluate(()=>window.packet),book+"read/#G7QF", "tag link");
+  const canonical=lang==="zh"?"tag/G7QF/":"read/#G7QF";
+  assert.equal(await page.evaluate(()=>window.packet),book+canonical, "tag link");
   await page.evaluate(()=>window.refuse=true);
   const top=await page.evaluate(()=>scrollY);
   await a.click();
   const manual=page.locator("dialog.m-manual[open]");
   await manual.waitFor();
   assert.ok(await manual.locator("textarea").evaluate(t =>
-    document.activeElement===t && t.value.endsWith("/read/#G7QF") && !t.selectionStart &&
+    document.activeElement===t && t.value.endsWith(document.documentElement.lang.startsWith("zh")?"/tag/G7QF/":"/read/#G7QF") && !t.selectionStart &&
     t.selectionEnd===t.value.length && t.getBoundingClientRect().top>0 &&
     t.getBoundingClientRect().bottom<=innerHeight),"copy link manually");
   await page.keyboard.press("Escape");

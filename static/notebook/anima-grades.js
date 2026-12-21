@@ -43,7 +43,8 @@ export function mountGrades(root,tr){
     arrow(0,0,0);arrow(0,0,1);arrow(1,0,1);arrow(1,1,0);arrow(2,1,1);arrow(3,2,0);
     for(const b of points){
       const [p,q]=[...b.dataset.degree].map(Number);
-      b.style.left=x(p)+"px";
+      // Stay inside the chart between a viewport change and the next draw.
+      b.style.left=(100*x(p)/width)+"%";
       b.style.top=y(q)+"px";
       b.classList.toggle("above",q===2||p===1&&q===1);
     }
@@ -55,7 +56,7 @@ export function mountGrades(root,tr){
     choose(button.dataset.degree);
     figure.dispatchEvent(new CustomEvent("a-state",{bubbles:true}));
   });
-  new ResizeObserver(draw).observe(chart);
+  new ResizeObserver(()=>requestAnimationFrame(draw)).observe(chart);
   return {
     read(params){choose(params.get("degree"));draw()},
     write(url){if(selected!=="32")url.searchParams.set("degree",selected)},

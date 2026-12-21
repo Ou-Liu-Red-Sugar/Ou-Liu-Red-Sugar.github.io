@@ -306,3 +306,44 @@
 .geo .at-infinity {stroke:var(--ink-soft);stroke-width:1.45}
 .geo .curve-guide {stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
 .geo .curve-was {stroke:var(--paper);fill:var(--muted);stroke-width:.9}
+
+/* Compare the two chart representatives outside the scalable plot. */
+.geo.plate .chart-comparison {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(6.25em,29%); gap:.7rem .45rem;
+  align-items:center; margin:14px auto 4px; max-width:min(100%,max(300px,63svh),31rem);
+  font:400 clamp(14px,3.9vw,16px)/1.45 var(--sans);
+}
+.geo.plate .chart-comparison svg{min-width:0;overflow:hidden}
+.geo.plate .chart-comparison .axis{font-size:16.5px;font-style:normal;font-family:var(--equations)}
+.geo.plate .chart-keyset{border-inline-start:1px solid var(--rule);padding-inline-start:.7em;display:grid;gap:1em}
+.geo.plate .chart-item {display:grid;gap:.12em;text-align:left;justify-items:start}
+.geo.plate .chart-item.first,.geo.plate .chart-test.agrees strong{color:var(--f-ink)}
+.geo.plate .chart-item.second,.geo.plate .chart-test.differs strong{color:var(--g-ink)}
+.geo.plate .chart-key{display:flex;align-items:center;gap:.45em;font-weight:550}
+.geo.plate .chart-key i{display:block;height:.67em;width:.67em;box-sizing:border-box;border-radius:50%;border:2px solid currentColor;flex:none}
+.geo.plate .first .chart-key i{background:currentColor}
+.geo.plate .chart-coord{color:var(--ink);font-size:1.1em}
+.geo.plate .chart-guide{display:flex;align-items:center;gap:.38em;font-size:.92em}
+.geo.plate .chart-guide::before{display:block;width:.86em;border-top:1.5px dashed;content:""}
+.geo.plate .chart-test{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;justify-content:center;gap:.45em 1.15em;border-block:1px solid var(--rule);padding-block:.5em;color:var(--ink)}
+.geo.plate .chart-test strong{font-weight:580}
+.geo.plate .chart-comparison math{font-size:1.12em}
+.geo.plate[data-geometry=contract] .geo-sliders output{min-width:4em;text-align:end}
+.geo.plate[data-geometry=contract] .geo-sliders input{min-width:30px}
+@media(max-width:369px){.geo.plate .chart-keyset{padding-inline-start:.42em;gap:.62em}}
+
+.geo[data-geometry=radial] .geo-art {max-width:min(100%,max(295px,59svh),32rem)}
+.geo[data-geometry=radial] .geo-art svg{overflow:hidden}
+.geo .radial-views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:baseline;justify-items:center;gap:6px;font:500 .9rem/1.5 var(--sans);text-align:center}
+.geo .radial-detail{color:var(--ink-soft);font-size:.84rem}
+.geo .radial-formula,.geo .radial-parameters{text-align:center;line-height:1.6}
+.geo .radial-formula{padding-top:.36em;margin-top:.5em;border-top:1px solid var(--rule);font-size:1.07rem}
+.geo .radial-error{color:var(--mark)}
+.geo .radial-parameters{font:400 .9rem/1.7 var(--sans);color:var(--muted);margin:.15em 0}
+.geo .radial-views span{min-width:0}
+.geo .radial-detail math{font-size:1.09em}
+@media(max-width:355px){.geo .radial-detail{font-size:.78rem}.geo .radial-formula{font-size:1rem}}
+.geo .geo-art [data-hit=t]{cursor:ew-resize}
+.geo .geo-art [data-hit=s]{cursor:ns-resize}
+.geo .geo-art :is([data-hit=joint],[data-hit=top],[data-hit=slice]){cursor:grab}
+.geo .geo-art [data-hit]:active{cursor:grabbing}

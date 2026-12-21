@@ -1,0 +1,43 @@
+{{ $lib := site.Data.anima }}
+{{ $book := $lib.books }}
+{{ $i := int .Params.volume }}
+{{ $v := index $book.volumes $i }}
+<article class="b-cover">
+  <nav><a href="/zh/notes/anima-of-geometry/">← 几何生象</a><a href="#contents">全卷目录</a><a href="#routes">学习路线</a><a href="{{ $v.pdf }}">PDF ↗</a></nav>
+  <header>
+    <p>几何生象　{{ $v.short }}</p>
+    <h1>{{ $v.title }}</h1>
+    <div class="b-cover-actions">
+      <a href="{{ $v.url }}preface/">{{ if $i }}从前言读起{{ else }}从序言读起{{ end }}　→</a>
+      <a hidden data-resume href="{{ $v.url }}"></a>
+    </div>
+  </header>
+  <section id="contents">
+    <h2>全卷目录</h2>
+    {{ range $v.chapters }}
+      {{ if not $i }}
+        {{ if eq .number "1" }}<h3>第一部分　概形论基础</h3>{{ end }}
+        {{ if eq .number "8" }}<h3>第二部分　概形的几何</h3>{{ end }}
+        {{ if eq .number "A" }}<h3>附录</h3>{{ end }}
+      {{ end }}
+      {{ if .sections }}
+        <div class="b-contents-entry b-entry" id="chapter-{{ .id }}">
+          <a href="{{ .url }}">{{ .name | safeHTML }}</a>
+          <details>
+            <summary aria-label="展开{{ .name | plainify }}目录">{{ len .sections }} 节</summary>
+            <ol>
+            {{ range .sections }}
+              {{ $it := index $lib.tags . }}
+              <li><a href="{{ (index $book.tags .).link }}"><small>{{ $it.num }}</small><span>{{ $it.title.zh | safeHTML }}</span></a></li>
+            {{ end }}
+            </ol>
+          </details>
+        </div>
+      {{ else }}
+        <a class="b-contents-line" id="chapter-{{ .id }}" href="{{ .url }}">{{ .name | safeHTML }}</a>
+      {{ end }}
+    {{ end }}
+  </section>
+  {{ partial "notebook/book-routes.html" (dict "volume" $i) }}
+  <nav><a href="/zh/notes/anima-of-geometry/tags/">两卷 Tag 索引</a><a href="{{ (index $book.volumes (sub 1 $i)).url }}">{{ (index $book.volumes (sub 1 $i)).title }}　→</a></nav>
+</article>

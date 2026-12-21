@@ -1,0 +1,55 @@
+% Diagram for II.1. The links measure the printed text while typesetting.
+% The generated SVGs contain no external references or scripts.
+\hypersetup{hidelinks}
+\newcommand{\lk}[2]{\href{https://anima.invalid/#1}{#2}}
+\tikzset{artmap/.style={x=1pt,y=-1pt,>= {Computer Modern Rightarrow[length=4.2pt,width=5pt]},every node/.style={inner sep=1.5pt,font=\normalsize}}}
+\newcommand{\Aorig}[2]{\node (a) at (#1,#2){\lk{G4PQ}{$\mathsf{Sm}_S$}};}
+\newcommand{\Pres}[2]{\node (b) at (#1,#2){\lk{G6QU}{$\mathcal{P}_\Sigma(\mathsf{Sm}_S)$}};}
+\newcommand{\Hun}[2]{\node (c) at (#1,#2){\lk{GQ3H}{$\mathsf{H}(S)$}};}
+\newcommand{\Hpt}[2]{\node (d) at (#1,#2){\lk{GEHK}{$\mathsf{H}_*(S)$}};}
+\newcommand{\yemb}{\draw[->] (a) -- node[above]{\lk{GKZY}{$\scriptstyle y$}} (b);}
+\newcommand{\ppoint}{\draw[->](c) -- node[above]{\lk{G1PT}{$\scriptstyle(-)_+$}} (d);}
+
+% Wide layout. Follow the two vertical arrows of the manuscript.
+\noindent\makebox[\linewidth][c]{%
+\begin{tikzpicture}[artmap]
+\Aorig{0}{0}
+\Pres{60}{0}
+\Hun{136}{0}
+\Hpt{233}{0}
+\yemb
+\draw[->](b) -- node[above]{\lk{GZ6S}{$\scriptstyle\mathrm{L}_{\mathrm{mot}}$}} (c);
+\ppoint
+\draw[->](c) -- node[left]{\lk{GWK5}{$\scriptstyle\substack{\text{分类映射}\\\text{与粘合}}$}} (136,39);
+\draw[->](d) -- node[right]{\lk{G9SU}{$\scriptstyle\substack{\text{余纤维}\\\text{与缩积}}$}} (233,39);
+\node at (136,50){\small\lk{GB7W}{向量丛}、\lk{GB4K}{代数 $K$-理论}};
+\node at (136,67){\small\lk{GW79}{闭开局部化}};
+\node at (233,50){\small\lk{G3BN}{母题球面}、\lk{G7TH}{Thom 空间}};
+\node at (233,67){\small\lk{GN2K}{带支撑商}与\lk{GYBP}{同伦纯性}};
+\end{tikzpicture}%
+}\par\clearpage
+% Small layout. Follow the same composition on two lines.
+\noindent\makebox[\linewidth][c]{%
+\begin{tikzpicture}[artmap]
+\Aorig{0}{-40}
+\Pres{92}{-40}
+\Hun{0}{5}
+\Hpt{92}{5}
+\yemb
+\draw[->](b.south west) -- node[below right]{\lk{GZ6S}{$\scriptstyle\mathrm{L}_{\mathrm{mot}}$}} (c.north east);
+\ppoint
+\draw (c) -- (0,22);
+\draw (d) -- (92,22);
+\node at (0,31){\lk{GWK5}{\small 分类映射与粘合}};
+\node at (92,31){\lk{G9SU}{\small 余纤维与缩积}};
+\draw[->] (0,40) -- (0,54);
+\draw[->] (92,40) -- (92,54);
+\node at (0,66){\lk{GB7W}{\small 向量丛的分类}};
+\node at (0,97.5){\lk{GB4K}{\small 代数 $K$-理论}};
+\node at (0,129){\lk{GW79}{\small 闭开局部化}};
+\node at (92,66){\lk{G3BN}{\small 母题球面}};
+\node at (92,87){\lk{G7TH}{\small Thom 空间}};
+\node at (92,108){\lk{GN2K}{\small 带支撑商}};
+\node at (92,129){\lk{GYBP}{\small 同伦纯性}};
+\end{tikzpicture}%
+}\par\clearpage

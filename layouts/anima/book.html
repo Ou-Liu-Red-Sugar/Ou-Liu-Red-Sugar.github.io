@@ -1,0 +1,170 @@
+{{ define "main" }}
+{{- $lib := site.Data.anima -}}
+{{- $b := $lib.books -}}
+{{- $root := "/zh/notes/anima-of-geometry/" -}}
+{{- $v := index $b.volumes (int .Params.volume) -}}
+<div class="anima b-edition" data-volume="{{ $v.url }}" data-title="{{ $v.title }}" data-pdf="{{ $v.pdf }}">
+{{ if .Params.contents }}
+  {{ partial "notebook/book-contents.html" . }}
+{{ else }}
+  {{- $id := .Params.booktag | default "" -}}
+  {{- $pg := index $b.pages .Params.bookpage -}}
+  {{- $resource := resources.Get (printf "anima/books/%s.html" $pg.id) -}}
+  {{- $body := $resource.Content -}}
+  {{- $entry := $pg.entry -}}
+  {{- $item := dict -}}
+  {{- $intro := and $pg.outline (or (not $id) (eq $id $pg.chapter)) -}}
+  {{- if $id -}}
+    {{- $entry = $id -}}
+    {{- $item = index $b.tags $id -}}
+    {{- $body = index (split (index (split $body (printf "<!--from:%s-->" $id)) 1) (printf "<!--to:%s-->" $id)) 0 -}}
+    {{- $body = strings.TrimSpace $body -}}
+    {{- $body = replaceRE "^((?:<section[^>]+><div class=\"b-title\">|<header[^>]+>))<h[234]>(.*?)</h[234]>" "${1}<h1>${2}</h1>" $body 1 -}}
+    {{- if and (in $body "b-foot") (in $resource.Content "b-notes") -}}
+      {{- $notes := index (split $resource.Content "<aside class=\"b-notes\">") 1 -}}
+      {{- $notes = replace $notes "href=\"#mark-" (printf "href=\"%s#mark-" $pg.url) -}}
+      {{- $body = printf "%s<aside class=\"b-notes\">%s" $body $notes -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $back := printf "%s#chapter-%s" $v.url $pg.chapter -}}
+  {{- $label := printf "%s目录" $v.short -}}
+  {{- if $entry -}}
+    {{- $t := index $b.tags $entry -}}
+    {{- $kind := (index $lib.tags $entry).kind -}}
+    {{- if and (eq $kind "section") $pg.chapter -}}
+      {{- $back = printf "%s#outline-%s" $pg.first $entry -}}
+      {{- $label = (index $b.tags $pg.chapter).label -}}
+    {{- else if and $t.up (in (slice "subsection" "subsubsection" "paragraph") $kind) -}}
+      {{- $up := index $b.tags (index (last 1 $t.up) 0) -}}
+      {{- $back = $up.link -}}
+      {{- $label = $up.label -}}
+    {{- else if and $id (ne $kind "chapter") -}}
+      {{- $back = $item.link -}}
+      {{- $label = "原文" -}}
+      {{- if $t.up -}}
+        {{- $up := index (last 1 $t.up) 0 -}}
+        {{- if (index $lib.tags $up).num -}}{{- $label = printf "原文 %s" (index $lib.tags $up).num -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  <nav class="a-top b-top" aria-label="阅读工具">
+    <a class="a-series" href="{{ $back }}">← {{ $label }}</a>
+    <a href="{{ $v.url }}" data-open-menu>目录</a>
+    <button type="button" class="b-fold" aria-pressed="false" hidden>收起证明</button>
+    <button type="button" class="a-copy" data-agent>Copy for Agent</button>
+  </nav>
+  <div class="b-route" hidden data-route></div>
+  <div class="b-spread">
+    <aside class="b-side">
+      <nav class="b-local" aria-label="本页目录">
+        <a href="{{ $v.url }}" class="b-bookname">{{ $v.short }}　{{ $v.title }}</a>
+        <a href="{{ $pg.first }}">{{ $pg.chaptername | safeHTML }}</a>
+        {{ if $intro }}<a href="#outline">本章目录</a>{{ end }}
+        {{ range $pg.headings }}
+          {{ if and $id $intro }}{{ break }}{{ end }}
+          {{ $it := index $lib.tags . }}
+          <a href="{{ if $id }}{{ (index $b.tags .).link }}{{ else }}#{{ . }}{{ end }}" data-local="{{ . }}" class="b-local-{{ $it.kind }}"><small>{{ $it.num }}</small> {{ $it.title.zh | safeHTML }}</a>
+        {{ end }}
+        <hr>
+        <a href="{{ $v.url }}#routes">学习路线</a>
+        <a href="{{ $root }}tags/">两卷 Tag 索引</a>
+        <a href="{{ $v.url }}terms/">术语索引</a>
+        {{ if $id }}<a href="{{ $item.link }}">在书中读这一段 →</a>{{ end }}
+      </nav>
+    </aside>
+    <div class="a-reader b-reader">
+      <nav class="b-crumbs" aria-label="当前位置">
+        <a href="{{ $v.url }}">{{ $v.short }}</a>
+        {{ if $id }}
+          {{ range $item.up }}
+            {{ $it := index $lib.tags . }}
+            <a href="{{ (index $b.tags .).link }}">{{ (index $b.tags .).label }} {{ $it.title.zh | safeHTML }}</a>
+          {{ end }}
+          <a href="{{ $item.link }}" title="在书中读">{{ $item.label }}</a>
+          <a class="b-cite-action" href="#cite">引用</a>
+        {{ else }}
+          {{ if ne $pg.url $pg.first }}<a href="{{ $pg.first }}">{{ $pg.chaptername | safeHTML }}</a>{{ end }}
+        {{ end }}
+        {{ with $entry }}
+          {{ $it := index $lib.tags . }}
+          <a data-paper-link class="b-pdf" href="{{ $it.pdf }}" target="_blank" rel="noopener">原书 {{ $it.folio }} 页 ↗</a>
+        {{ else }}<a class="b-pdf" href="{{ $v.pdf }}">原书 PDF ↗</a>{{ end }}
+      </nav>
+      {{ if $id }}
+        {{ if not $intro }}<a class="b-context" href="{{ $item.link }}">在原文中读 →</a>{{ end }}
+        {{ partial "notebook/book-cite.html" (dict "vol" $v "tag" $id) }}
+      {{ end }}
+      <article class="b-text" data-entry="{{ $entry }}" data-single="{{ $id }}" data-name="{{ $pg.title }}"
+        {{ if not $id }}{{ with $pg.moved }}data-moved="{{ (index $b.pages .).url }}"{{ end }}{{ end }}>
+        {{ $body | safeHTML }}
+        {{ if $intro }}
+          {{ partial "notebook/book-outline.html" (dict "chapterlabel" (index $lib.tags $pg.chapter).num "list" $pg.outline "volume" (int .Params.volume)) }}
+        {{ end }}
+      </article>
+      {{ if $id }}
+        {{ with $item.uses }}
+          <section class="b-uses"><h2>正文里怎样用到它</h2>
+          {{ $total := newScratch }}
+          {{ $seen := newScratch }}
+          {{ range . }}{{ $total.Add (index . 0) 1 }}{{ end }}
+          <ol>{{ range . }}
+            {{ $owner := index . 0 }}
+            {{ $seen.Add $owner 1 }}
+            <li><a href="{{ index . 1 }}" data-use>{{ with index $lib.tags $owner }}{{ if .num }}{{ (index $b.tags $owner).label }}　{{ end }}{{ .title.zh | safeHTML }}{{ else }}原文{{ end }}{{ if gt ($total.Get $owner) 1 }}<small>（第 {{ $seen.Get $owner }} 处）</small>{{ end }}</a></li>
+          {{ end }}</ol></section>
+        {{ end }}
+        <nav class="b-turn">
+          {{ if $intro }}<a href="{{ $back }}">← {{ $label }}</a>
+            <a href="{{ (index $b.tags (index $pg.outline 0).tag).link }}">从第一节读起 →</a>
+          {{ else }}<a href="{{ $item.link }}">← 回到前后文</a><a href="{{ $root }}tags/#{{ $id }}">在索引中查看 {{ $id }}</a>{{ end }}
+        </nav>
+      {{ else }}
+        <nav class="b-turn" aria-label="按原书顺序阅读">
+          {{ with $pg.prev }}{{ $prev := index $b.pages . }}<a rel="prev" href="{{ $prev.url }}"><small>← 上一页</small>{{ $prev.name | safeHTML }}</a>{{ else }}<a href="{{ $v.url }}">← 全卷目录</a>{{ end }}
+          {{ with $pg.next }}{{ $next := index $b.pages . }}<a rel="next" href="{{ $next.url }}"><small>下一页 →</small>{{ $next.name | safeHTML }}</a>{{ else }}<a href="{{ $root }}">回到两卷书目 →</a>{{ end }}
+        </nav>
+      {{ end }}
+    </div>
+  </div>
+  <dialog class="b-dialog b-menu" id="book-menu" aria-label="全卷目录">
+    <header><a href="{{ $v.url }}">{{ $v.short }}　{{ $v.title }}</a><button type="button" data-close>关闭</button></header>
+    <nav><a href="{{ $v.url }}#routes">学习路线</a><a href="{{ $root }}tags/">查 Tag</a><a href="{{ $v.url }}terms/">查术语</a></nav>
+    <div class="b-menu-items">
+      {{ range $v.chapters }}
+        {{ if .sections }}
+          <div class="b-entry">
+            <a href="{{ .url }}">{{ .name | safeHTML }}</a>
+            <details {{ if eq .id $pg.chapter }}open{{ end }}>
+            <summary aria-label="展开{{ .name | plainify }}目录">{{ len .sections }} 节</summary>
+            {{ range .sections }}
+              {{ $it := index $lib.tags . }}<a href="{{ (index $b.tags .).link }}"{{ if eq (index $b.tags .).file $pg.id }} aria-current="page"{{ end }}>{{ $it.num }}　{{ $it.title.zh | safeHTML }}</a>
+            {{ end }}
+            </details>
+          </div>
+        {{ else }}<a href="{{ .url }}">{{ .name | safeHTML }}</a>{{ end }}
+      {{ end }}
+    </div>
+  </dialog>
+  <dialog class="b-dialog b-preview" aria-label="引用预览">
+    <header><span data-preview-title>引用</span><button type="button" data-close>关闭</button></header>
+    <div class="b-preview-body b-text"></div>
+    <footer><a data-permanent>独立条目</a><a data-original>在书中读 →</a></footer>
+  </dialog>
+  <dialog class="b-dialog b-agent" aria-label="Copy for Agent">
+    <header><span data-copy-title>Copy for Agent</span><button type="button" data-close>关闭</button></header>
+    <div class="b-copy-form">
+      <div data-scopes></div>
+      <p data-meta></p>
+      <textarea aria-label="复制内容" readonly spellcheck="false"></textarea>
+      <footer><span role="status"></span><button type="button" data-write>复制</button></footer>
+    </div>
+  </dialog>
+  <dialog class="b-dialog b-photo" aria-label="查看大图">
+    <header><span></span><button type="button" data-close>关闭</button></header>
+    <div><img alt=""></div><footer><button type="button" data-scale>放大</button><a target="_blank" rel="noopener">原图 ↗</a></footer>
+  </dialog>
+  <output class="b-toast" role="status"></output>
+  {{ printf "<script type=\"application/json\" id=\"route-data\">%s</script>" ($b.routes | jsonify) | safeHTML }}
+{{ end }}
+</div>
+{{ end }}

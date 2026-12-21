@@ -11,7 +11,7 @@
   "GP44": ["Motivic-zh", "Unstable", "lem:distinguished-square-Nis", "引理", "区分方块给出 Nisnevich 覆盖", 10],
   "GB2H": ["Motivic-zh", "Unstable", "prop:B-G", "命题", "Brown–Gersten", 10],
   "GMDG": ["Motivic-zh", "Unstable", "def:A1-loc-iso", "定义", "𝔸¹-局部等价与 𝔸¹-同伦", 12],
-  "GP5X": ["Motivic-zh", "Unstable", "prop:A1-htpy-equiv", "命题", "从仿射直线同伦等价到局部等价", 12],
+  "GP5X": ["Motivic-zh", "Unstable", "prop:A1-htpy-equiv", "命题", "从 𝔸¹-同伦等价到局部等价", 12],
   "G9JJ": ["Motivic-zh", "Unstable", "exercise:paths", "习题", "两个单位之间有路吗", 12],
   "GQ3H": ["Motivic-zh", "Unstable", "def:H(S)", "定义", "母题空间", 15],
   "G3FX": ["Motivic-zh", "Unstable", "cor:affine-bundle-equiv", "推论", "仿射丛不变性", 16],

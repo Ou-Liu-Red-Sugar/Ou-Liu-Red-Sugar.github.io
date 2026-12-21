@@ -10,7 +10,22 @@
   <div class="masthead-inner">
     <a class="masthead-brand" href="/{{ .Lang }}/" aria-label="{{ if $zh }}刘欧 Ou Liu — 首页{{ else }}Ou Liu 刘欧 — Home{{ end }}"><img src="{{ partial "notebook/asset.html" "/notebook/brand/mark.svg" }}" width="28" height="28" alt=""><span>{{ if $zh }}<strong>刘欧</strong><small>Ou Liu</small>{{ else }}<strong>Ou Liu</strong><small>刘欧</small>{{ end }}</span></a>
     <nav class="masthead-nav" aria-label="{{ if $zh }}主导航{{ else }}Main navigation{{ end }}">
-      <a href="/{{ .Lang }}/notes/"{{ if eq .Section "notes" }} aria-current="page"{{ end }}>{{ if $zh }}数学{{ else }}Math<span class="masthead-math-ending">ematics</span>{{ end }}</a>
+      {{ $isSeries := or (eq .Section "anima") (in (slice "anima" "anima-tags" "series") .Layout) }}
+      <details class="masthead-dropdown math-dropdown" data-masthead-dropdown>
+        <summary class="masthead-dropdown-trigger"{{ if or (eq .Section "notes") $isSeries }} aria-current="true"{{ end }}>
+          <span>{{ if $zh }}数学{{ else }}Math<span class="masthead-math-ending">ematics</span>{{ end }}</span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="masthead-dropdown-menu" role="menu">
+          <a href="/{{ .Lang }}/notes/anima-of-geometry/" role="menuitem"{{ if $isSeries }} aria-current="page"{{ end }}>
+            <span class="md-item-title">{{ if $zh }}几何生象{{ else }}The Anima of Geometry{{ end }}</span>
+            <span class="md-item-meta">{{ if $zh }}两卷 HTML{{ else }}I · II{{ end }}</span>
+          </a>
+          <a href="/{{ .Lang }}/notes/" role="menuitem"{{ if and (eq .Section "notes") (not $isSeries) }} aria-current="page"{{ end }}>
+            <span class="md-item-title">{{ if $zh }}数学笔记与讲义{{ else }}Notes and Lectures{{ end }}</span>
+          </a>
+        </div>
+      </details>
       <a href="/{{ .Lang }}/wiki/"{{ if eq .Section "wiki" }} aria-current="page"{{ end }}>Wiki</a>
       <details class="masthead-dropdown" data-masthead-dropdown>
         <summary class="masthead-dropdown-trigger"{{ if $isInvesting }} aria-current="true"{{ end }}>
@@ -37,7 +52,7 @@
     </nav>
     <div class="masthead-actions">
       <button class="masthead-search" type="button" data-open-search aria-label="{{ if $zh }}全站搜索{{ else }}Search the site{{ end }}">{{ partial "notebook/icon.html" (dict "name" "search") }}<span>{{ if $zh }}搜索{{ else }}Search{{ end }}</span><kbd aria-hidden="true" data-search-shortcut>Ctrl K</kbd></button>
-      {{ if or (eq .Layout "anima") (eq .Section "wiki") }}
+      {{ if or (eq .Layout "anima") (eq .Section "anima") (eq .Section "wiki") }}
         <div class="type-picker" hidden>
           <button class="masthead-icon-btn" type="button" aria-expanded="false" aria-controls="anima-type" aria-label="{{ if $zh }}选择正文字体{{ else }}Choose a reading font{{ end }}" title="{{ if $zh }}正文字体{{ else }}Reading font{{ end }}">{{ if $zh }}字{{ else }}Aa{{ end }}</button>
           <div id="anima-type" role="group" aria-label="{{ if $zh }}正文字体{{ else }}Reading font{{ end }}" hidden>
@@ -60,6 +75,7 @@
         <svg class="theme-ico-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
       {{ $other := cond $zh "en" "zh" }}{{ $link := printf "/%s/" $other }}
+      {{ if eq .Section "anima" }}{{ $link = "/en/notes/anima-of-geometry/" }}{{ end }}
       {{ if eq .Section "fieldnotes" }}{{ $link = printf "/%s/fieldnotes/" $other }}{{ range where .Translations "Lang" $other }}{{ $link = .RelPermalink }}{{ end }}{{ end }}
       {{ if eq .Section "notes" }}
         {{ $link = printf "/%s/notes/" $other }}

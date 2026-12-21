@@ -1,0 +1,26 @@
+{{- $lib := site.Data.anima -}}
+{{- $book := $lib.books -}}
+<nav class="b-outline" id="outline" aria-label="本章目录">
+  <header><h2>{{ if .chapterlabel }}本章目录{{ else }}目录{{ end }}</h2>
+    <a href="{{ (index $book.volumes .volume).url }}#contents">全卷目录</a>
+  </header>
+  <ol>
+    {{ range .list }}
+      {{ $it := index $lib.tags .tag }}
+      <li class="b-entry" id="outline-{{ .tag }}">
+        <a href="{{ (index $book.tags .tag).link }}"><small>{{ $it.num }}</small><span>{{ $it.title.zh | safeHTML }}</span></a>
+        {{ with .items }}
+          <details>
+            <summary aria-label="第 {{ $it.num }} 节的各小节">{{ len . }} 小节</summary>
+            <ol>
+              {{ range . }}
+                {{ $sub := index $lib.tags . }}
+                <li><a href="{{ (index $book.tags .).link }}"><small>{{ $sub.num }}</small><span>{{ $sub.title.zh | safeHTML }}</span></a></li>
+              {{ end }}
+            </ol>
+          </details>
+        {{ end }}
+      </li>
+    {{ end }}
+  </ol>
+</nav>

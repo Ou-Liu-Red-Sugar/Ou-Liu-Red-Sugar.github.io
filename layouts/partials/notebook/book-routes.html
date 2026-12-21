@@ -1,0 +1,17 @@
+{{- $lib := site.Data.anima -}}
+{{- $b := $lib.books -}}
+<section class="b-paths" id="routes" aria-label="学习路线">
+  <h2>学习路线</h2>
+  {{ range $b.routes }}{{ if or (eq $.volume -1) (eq $.volume (int .vol)) }}
+    <details id="route-{{ .id }}">
+      <summary><strong>{{ .name }}</strong><span>{{ .lead }}</span></summary>
+      <ol>
+        {{ $route := .id }}
+        {{ range $i,$stop := .steps }}
+          {{ $url := replace $stop.url "#" (printf "?route=%s&stop=%d#" $route $i) }}
+          <li><a href="{{ $url }}">{{ with index $lib.tags $stop.tag }}<small>{{ if .vol }}II{{ else }}I{{ end }} {{ .num }}</small> <span>{{ .title.zh | safeHTML }}</span>{{ else }}<small>I</small> 只许问一次{{ end }}</a></li>
+        {{ end }}
+      </ol>
+    </details>
+  {{ end }}{{ end }}
+</section>

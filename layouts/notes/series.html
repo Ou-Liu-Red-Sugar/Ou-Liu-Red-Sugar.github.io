@@ -13,12 +13,15 @@
       <a href="{{ .RelPermalink }}read/#album">{{ if $zh }}两卷合照{{ else }}Class photos{{ end }}</a>
     </nav>
   </header>
-  {{ range $series.items }}
+  {{ range $num, $edition := $series.items }}
     {{- $edition := .doc -}}
     {{- $book := $edition -}}
     {{- if not $zh }}{{ $book = index (where $.Site.Data.notes_pdfs "pdf" $edition.counterpart) 0 }}{{ end -}}
     {{ $id := path.BaseName $book.pdf | urlize }}
     {{ $read := printf "%sread/#%s" $.RelPermalink $book.reading }}
+    {{ $vol := index $.Site.Data.anima.books.volumes $num }}
+    {{ if $zh }}{{ $read = $vol.url }}{{ end }}
+    {{ $chapters := cond (eq $num 0) (slice "preface" "1" "8" "a" "postscript" "hints" "terms" "index") (slice "preface" "1" "2" "3" "4" "hints" "terms" "notation") }}
     <section class="series-book" id="{{ $id }}" aria-labelledby="{{ $id }}-title">
       <a class="series-cover" href="{{ $read }}" tabindex="-1" aria-hidden="true">
         {{ $size := imageConfig (printf "static%s" $book.cover) }}
@@ -32,8 +35,17 @@
         </p>
         <h2 id="{{ $id }}-title"><a href="{{ $read }}">{{ $edition.title }}{{ with $edition.subtitle }}<span>{{ . }}</span>{{ end }}</a></h2>
         <p class="series-description">{{ $edition.series_description | default $edition.description }}</p>
-        <a class="series-read" href="{{ $read }}"><strong>{{ if $zh }}HTML 试读{{ else }}Read in HTML{{ end }}</strong> {{ $edition.excerpt }} {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a>
+        {{ if $zh }}
+        <div class="series-start">
+          <a class="series-read" href="{{ $read }}" aria-label="阅读《{{ $edition.title }}》HTML 全文">阅读 HTML 全文 {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a>
+          <a href="{{ $read }}preface/">从{{ if eq $num 0 }}序言{{ else }}前言{{ end }}读起</a>
+          <a href="{{ $read }}#routes">学习路线</a>
+        </div>
+        {{ else }}
+        <a class="series-read" href="{{ $read }}"><strong>Read in HTML</strong> {{ $edition.excerpt }} {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a>
+        {{ end }}
         <div class="series-links">
+          {{ if $zh }}<a href="{{ $.RelPermalink }}read/#{{ $book.reading }}">互动精读</a>{{ else }}<a href="{{ $vol.url }}" lang="zh">中文 HTML 全文</a>{{ end }}
           <a href="{{ $book.pdf }}" target="_blank" rel="noopener" hreflang="zh">{{ if $zh }}阅读 PDF{{ else }}Chinese PDF{{ end }} {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
           <a href="{{ $book.pdf }}" download aria-label="{{ if $zh }}下载《{{ $book.title }}》PDF{{ else }}Download Chinese PDF of {{ $edition.title }}{{ end }}">{{ partial "notebook/icon.html" (dict "name" "download") }} {{ if $zh }}下载{{ else }}Download{{ end }}</a>
           {{ with $book.counterpart }}<a href="{{ . }}" target="_blank" rel="noopener" lang="en" hreflang="en">{{ if $zh }}English PDF{{ else }}Earlier English PDF{{ end }} {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>{{ end }}
@@ -43,8 +55,8 @@
       <nav class="series-bookmarks" aria-label="{{ $edition.volume }} {{ if $zh }}书签{{ else }}bookmarks{{ end }}">
         <h3>{{ if $zh }}书签 <span>书内页码</span>{{ else }}Chinese PDF <span>Book page</span>{{ end }}</h3>
         <ul>
-          {{ range . }}
-            <li><a href="{{ $book.pdf }}#page={{ .page }}" target="_blank" rel="noopener" hreflang="zh">{{ if $zh }}{{ .label }}{{ else }}{{ .en }}{{ end }} <span>{{ .folio }}</span></a></li>
+          {{ range $k,$bm := . }}
+            <li><a {{ if $zh }}href="{{ $read }}{{ index $chapters $k }}/"{{ else }}href="{{ $book.pdf }}#page={{ .page }}" target="_blank" rel="noopener" hreflang="zh"{{ end }}>{{ if $zh }}{{ .label }}{{ else }}{{ .en }}{{ end }} <span>{{ .folio }}</span></a></li>
           {{ end }}
         </ul>
       </nav>

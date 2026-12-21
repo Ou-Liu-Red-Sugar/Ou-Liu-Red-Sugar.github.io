@@ -1278,7 +1278,7 @@ G9RM	Motivic-zh/ex:Zar-is-Nis	Zariski 覆盖皆为 Nisnevich 覆盖	Every Zarisk
 GXED	Motivic-zh/ex:K-theory-Nis	非连合代数 $K$-理论是 Nisnevich 层	Nonconnective algebraic K-theory is a Nisnevich sheaf
 GR9J	Motivic-zh/sec:A1-loc	$\mathbb {A}^1$-局部化	𝔸¹-localization
 GMDG	Motivic-zh/def:A1-loc-iso	$\mathbb {A}^1$-局部等价与 $\mathbb {A}^1$-同伦	𝔸¹-local equivalences and 𝔸¹-homotopies
-GP5X	Motivic-zh/prop:A1-htpy-equiv	从仿射直线同伦等价到局部等价	From 𝔸¹-homotopy equivalence to local equivalence
+GP5X	Motivic-zh/prop:A1-htpy-equiv	从 𝔸¹-同伦等价到局部等价	From 𝔸¹-homotopy equivalence to local equivalence
 GWHW	Motivic-zh/main/Unstable!remark!仿射空间与挖点直线	仿射空间与挖点直线	Affine space and the punctured line
 G9JJ	Motivic-zh/exercise:paths	两个单位之间有路吗	Is there a path between two units?
 GQQE	Motivic-zh/main/Unstable!paragraph!区间对象与代数奇异复形	区间对象与代数奇异复形	Interval objects and the algebraic singular complex
@@ -1563,7 +1563,7 @@ GKB9	Motivic-zh/cor:A1-PBF	射影丛公式	Projective bundle formula
 GECT	Motivic-zh/def:lisse-motivic-cohomology	lisse 母题上同调	Lisse motivic cohomology
 G7G3	Motivic-zh/def:cdh-motivic-cohomology	cdh 母题上同调	cdh motivic cohomology
 GYNC	Motivic-zh/rmk:four-motivic-cohomologies	四种母题上同调及其比较	Comparing four versions of motivic cohomology
-GFW6	Motivic-zh/thm:BEM-9.1	cdh 母题上同调的仿射直线局部化	𝔸¹-localization of cdh motivic cohomology
+GFW6	Motivic-zh/thm:BEM-9.1	cdh 母题上同调的 𝔸¹-局部化	𝔸¹-localization of cdh motivic cohomology
 GRUA	Motivic-zh/subsec:qcqs-extension	延拓至 qcqs 概形	Extension to qcqs schemes
 GLSV	Motivic-zh/prop:lke-restrict-BEM	左 Kan 延拓与限制	Left Kan extension and restriction
 GRK4	Motivic-zh/thm:low-weights-Acdh	低权母题上同调的比较	Low-weight comparisons in motivic cohomology

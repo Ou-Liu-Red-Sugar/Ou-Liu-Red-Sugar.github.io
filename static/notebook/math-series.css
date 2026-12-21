@@ -78,3 +78,12 @@ html[lang^=en] .math-series .series-info h2 { letter-spacing:-.025em; }
   .series-bookmarks a { gap:4px; font-size:12px; }
   .series-links { gap:3px 12px; }
 }
+
+.math-series .series-start{display:flex;grid-column:1/-1;align-items:center;flex-wrap:wrap;gap:8px 1.1rem;margin:1.12rem 0 .52rem;color:var(--accent);font:505 .94rem/1.68 var(--sans)}
+.math-series .series-start a{display:inline-flex;align-items:center;min-height:42px}
+.math-series .series-start a:not(.series-read):hover{text-decoration:underline;text-underline-offset:5px}
+.math-series .series-start .series-read{margin:0;background:var(--accent);color:var(--paper);padding:10px 16px;font-weight:590;font-size:.96rem;border-radius:6px;white-space:nowrap;text-decoration:none;box-sizing:border-box}
+.math-series .series-start .series-read:hover{background:color-mix(in srgb,var(--accent) 85%,var(--ink))}
+.math-series .series-start .series-read svg{color:inherit}
+@media(max-width:650px){.math-series .series-start{margin:.18rem 0 .2rem;gap:4px .9rem;font-size:.9rem}.math-series .series-start .series-read{padding:9px 12px;font-size:.93rem}.math-series .series-links{column-gap:15px}}
+@media(max-width:365px){.math-series .series-start{gap:4px .64rem;font-size:.84rem}.math-series .series-start .series-read{font-size:.86rem;padding:8px 9px;gap:5px}}

@@ -135,27 +135,39 @@ export function chartPlate(t){
   const types=["t = −1","t = 4",t("基点 t = 1","Basepoint t = 1")];
   return {
     title:t("两个向量还代表同一个射影点吗？","Do the vectors still give the same projective point?"),
-    types,range:[[0,2],[0,20]],start:[0,10],
+    types,range:[[0,2],[0,20]],start:[0,20],
     frame(){
       return '<div class="plate-head"><span>'+this.title+'</span></div><div class="geo-options" role="group" aria-label="'+
         t("起始坐标","Starting coordinate")+'">'+types.map((x,i)=>'<button type="button" data-geo-case="'+i+'">'+uiLabel(x)+'</button>').join("")+'</div>'+
-        '<div class="geo-art"></div>'+
+        '<div class="geo-art chart-comparison"></div>'+
         '<div class="geo-sliders"><label><span>'+formula("u")+'</span><b>1</b><input dir="rtl" type="range" aria-label="u" data-axis="1" min="0" max="20"><b>0</b><output></output></label></div>'+
         '<div class="geo-quick">'+[t("开始","Start"),t("一半","Halfway"),t("回到基点 1","Return to 1")].map((x,i)=>'<button type="button" data-pick="'+i+'">'+uiLabel(x)+'</button>').join("")+'</div>'+
         '<figcaption aria-live="polite"></figcaption>';
     },
     pick(n,z){z[1]=20-10*n;},
+    grab(art,paint,s,drag){
+      drag(art,(x,y,hit)=>{
+        const k=s[0];
+        if(k===2)return;
+        const [ox,oy,unit]=k===1?[43,154,42]:[92,122,57];
+        const a=(x-ox)/unit-1,b=(oy-y)/unit-1,u=k===1?4:-1;
+        // At the common endpoint either handle can be grabbed. Use the
+        // dominant motion while the two hit regions still intersect.
+        const horizontal=hit==="joint"?Math.abs(a)>=Math.abs(b):hit==="t";
+        paint({1:Math.round(20*(horizontal?a/(u-1):b/(1/u-1)))});
+      });
+    },
     update(art,[k,n]){
       const x=[-1,4,1][k],u=n/20;
       const t1=1+u*(x-1),s1=1+u*(1/x-1),equal=x===1||n===0||n===20;
-      const num=x=>String(+x.toFixed(4)).replace("-","−");
+      const num=x=>String(+x.toFixed(6)).replace("-","−");
       // On the positive chart use a larger initial ratio. The two lifts may
       // approach arbitrarily closely, so the numeric test remains independent
       // of the stroke width. Never move a representative off its exact line.
       const [ox,oy,unit]=k===1?[43,154,42]:[92,122,57];
       const X=a=>ox+a*unit,Y=b=>oy-b*unit;
       const pos=(x,y)=>[X(x),Y(y)];
-      const a=pos(t1,1),b=pos(1,s1),o=pos(0,0),base=pos(1,1);
+      const a=pos(t1,1),b=pos(1,s1),o=pos(0,0);
       const through=(p,q,style)=>{
         const bound=(dx,dy)=>Math.min(dx?(dx>0?220-ox:ox-12)/Math.abs(dx):1e4,
           dy?(dy>0?oy-26:196-oy)/Math.abs(dy):1e4);
@@ -163,39 +175,43 @@ export function chartPlate(t){
         return line("M"+pos(p*low,q*low).join(" ")+"L"+pos(p*hi,q*hi).join(" "),style);
       };
       let g=line("M12 "+oy+"H223m-5-4 5 4-5 4M"+ox+" 198V20m-4 6 4-6 4 6","axes");
-      g+=text(219,oy+18,"x","axis")+text(ox-14,21,"y","axis");
-      g+=line("M13 "+Y(1)+"H219","chart-one")+text(k===1?108:13,Y(1)-19,"y = 1","projection-label","start");
-      g+=line("M"+X(1)+" 15V199","chart-two")+text(X(1),220,"x = 1","omitted");
+      g+=text(235,oy+5,"x","axis")+text(ox,10,"y","axis");
+      g+=line("M13 "+Y(1)+"H219","chart-one");
+      g+=line("M"+X(1)+" 15V199","chart-two");
       if(equal)g+=through(t1,1,"shared-ray");
       else g+=through(t1,1,"ray-a")+through(1,s1,"ray-b");
       g+=circ(...o,3.1,"center-dot");
-      g+=text(ox+(t1>0&&k!==1?-13:14),oy+17,"O","axis");
+      g+=text(ox+(t1<0?-15:15),oy+20,"O","axis");
       const clear=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
-      if(clear(a,base)>14&&clear(b,base)>14)g+=circ(...base,3.15,"center-dot");
-      if(k!==2&&n<20){
-        if(clear(a,pos(x,1))>14)g+=circ(...pos(x,1),3.8,"first-ghost");
-        if(clear(b,pos(1,1/x))>16)g+=circ(...pos(1,1/x),3.8,"second-ghost");
-      }
       const near=clear(a,b)<17&&!equal;
       g+=circ(...a,near?3.7:5.7,"real-lift")+circ(...b,near?5.5:8,"open-dot no-fill");
-      g+=line("M233 14V216","hairline");
-      g+=ink(251,46,"f")+text(266,51,t("t 图","t-chart"),"projection-label","start");
-      g+=text(294,79,"["+num(t1)+" : 1]","statement");
-      g+=ink(251,113,"g",false)+text(266,118,t("s 图","s-chart"),"omitted","start");
-      g+=text(294,146,"[1 : "+num(s1)+"]","statement");
-      g+=line("M244 163H344","guide");
-      const product=t1*s1;
-      g+=text(294,186,"ts = "+num(product),"product-test");
-      if(!equal)g+=text(294,210,t("两点","Two points"),"omitted");
-      if(equal)g+=text(294,212,t("同一点","Same point"),"projection-label");
-      art.innerHTML=picture(t("实平面上两点与原点是否共线。","Do the two representatives lie on the same line through the origin?"),230,g);
+      if(k!==2){
+        const dx=Math.min(X(x),X(1)),dy=Math.min(Y(1/x),Y(1));
+        g+='<rect data-hit="t" x="'+(dx-13)+'" y="'+(Y(1)-13)+'" width="'+(26+Math.abs(X(x)-X(1)))+'" height="26"/>';
+        g+='<rect data-hit="s" x="'+(X(1)-13)+'" y="'+(dy-13)+'" width="26" height="'+(26+Math.abs(Y(1/x)-Y(1)))+'"/>';
+        g+='<rect data-hit="joint" x="'+(X(1)-13)+'" y="'+(Y(1)-13)+'" width="26" height="26"/>';
+      }
+      // HTML keeps the two readouts in normal flow at every viewport and
+      // text size. Only the geometry uses the SVG coordinate system.
+      const vector=(side,label,guide,value)=>
+        '<div class="chart-item '+side+'"><div class="chart-key"><i aria-hidden="true"></i>'+
+        uiLabel(label)+'</div><div class="chart-coord">'+formula(value)+'</div>'+
+        '<div class="chart-guide">'+formula(guide)+'</div></div>';
+      const product=num(t1*s1);
+      const statement=equal?t("同一个射影点","Same point"):t("两个射影点","Distinct points");
+      const alt=t("连接实心点、空圈与原点 O。","Lines joining the dot and the ring to the origin.");
+      art.innerHTML='<svg viewBox="0 -6 248 215" role="img" aria-label="'+alt+'">'+g+'</svg>'+
+        '<div class="chart-keyset">'+vector("first",t("t 图","t-chart"),"y = 1","["+num(t1)+" : 1]")+
+        vector("second",t("s 图","s-chart"),"x = 1","[1 : "+num(s1)+"]")+'</div>'+
+        '<div class="chart-test '+(equal?'agrees':'differs')+'">'+formula("ts = "+product+(equal?"":" ≠ 1"))+
+        '<strong>'+statement+'</strong></div>';
       for(const el of art.parentElement.querySelectorAll("[data-pick]"))el.setAttribute("aria-pressed",String(20-10*Number(el.dataset.pick)===n));
       const note=k===2?t("基点 [1:1] 恰在两张图的坐标线交点。改变 u，这个点始终不动。","The basepoint [1:1] is where the two coordinate lines meet. It remains fixed as u varies."):
-        n===20?t("实心点给出 (t, 1)，空圈给出 (1, s)。它们在同一条过 O 的直线上，所以代表同一个射影点。向右拖，令 u 减小。","The dot represents (t, 1), the ring represents (1, s). They lie on a line through O and give the same projective point. Drag right to decrease u."):
+        n===20?t("实心点给出 (t, 1)，空圈给出 (1, s)。它们在同一条过 O 的直线上，所以代表同一个射影点。沿虚线拖动实心点或空圈，看两条直线如何分开。","The dot represents (t, 1), the ring represents (1, s). They lie on a line through O and give the same projective point. Drag either mark along its dashed line and watch the two lines separate."):
         n===0?t("两种收缩都回到了 [1:1]。两端相合还不够。要粘成同一条路，中间每一刻也得相合。","Both contractions end at [1:1]. To glue them into one path we would need agreement throughout, not just at the endpoints."):
         k===0&&n===10?t("两个坐标同时变成 0。实心点在纵轴上，空圈在横轴上。两条轴代表不同的射影点 0 和 ∞。","Both coordinates reach zero. The dot is on the vertical axis, the ring on the horizontal axis. These axes represent distinct projective points, 0 and ∞."):
         k===1?t("两个坐标都保持正值，乘积却大于 1。因此两条过原点的直线分开了，两个向量也就代表不同的射影点。","Both coordinates remain positive but their product exceeds 1. The lines through the origin separate and the vectors represent distinct projective points."):
-        t("一个点沿 y = 1，另一个沿 x = 1 走。分别连接原点 O，得到两条不同的直线，两张图在此刻不再相合。","One point moves along y = 1 and the other along x = 1. Join each to O. The lines differ, so the charts no longer agree.");
+        t("实心点沿 y = 1 走，空圈沿 x = 1 走。把它们分别和原点 O 连起来，得到了两条直线。此刻两张图给出了不同的射影点。","One point moves along y = 1 and the other along x = 1. Join each to O. The lines differ, so the charts no longer agree.");
       return {outputs:[num(u)],note,description:["["+num(t1)+":1] "+(equal?"=":"≠")+" [1:"+num(s1)+"]"]};
     }
   };

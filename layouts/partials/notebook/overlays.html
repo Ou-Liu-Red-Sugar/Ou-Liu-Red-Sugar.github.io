@@ -105,7 +105,7 @@
   </div>
   <div id="reference-content"></div>
 </aside>
-{{ if and (ne .Section "wiki") (not (in (slice "anima" "anima-tags" "series") .Layout)) }}
+{{ if and (ne .Section "wiki") (ne .Section "anima") (not (in (slice "anima" "anima-tags" "series") .Layout)) }}
 <div id="reference-templates" hidden>
 {{ range $id,$r := .Site.Data.notebook.references }}
 <template data-ref="{{ $id }}" data-url="{{ $r.url }}"{{ with $r.additional_urls }} data-additional-urls="{{ . | jsonify }}"{{ end }}>

@@ -1,5 +1,6 @@
 """Presentation layer shared by the two HTML languages; all locations refer to the Chinese books."""
 from copy import deepcopy
+from pathlib import Path
 import json, re
 
 EN = {
@@ -176,13 +177,31 @@ def typeset(lang, original, before, end, read, excerpt, inline_math, entries):
                 after=' '
         return before+f'<a href="#{tag}" data-reference="{key or tag}" data-no-preview aria-haspopup="dialog">{text}</a>'+after
     src=re.sub(r'\[\[(G[A-Z0-9]{3})(?:@([\w-]+))?(?:\|([^\]]+))?\]\]',cite,src)
+    contents=json.loads((Path(__file__).resolve().parents[2]/"data/anima/books.json").read_text(encoding="utf-8"))
+    def trail(t):
+        obj=meta[t]
+        item=contents["tags"][t]
+        copy=f'<a href="#{t}" class="tag">{tr("复制精读链接","Copy link")}</a>'
+        if not zh:
+            return (f'<a href="/en/notes/anima-of-geometry/tags/#{t}" class="a-index-link">{obj["vol"]} · {obj["name"]}</a> '
+                f'<a href="{item["url"]}#cite" hreflang="zh">(Cite)</a> '+copy)
+        volume=contents["volumes"][contents["pages"][item["file"]]["vol"]]
+        path=[f'<a href="{volume["url"]}">{volume["short"]}</a>']
+        for code in item['up']:
+            up=contents["tags"][code]
+            path.append(f'<a href="{up["link"]}">{up["label"]}</a>')
+        path.append(f'<a href="{item["link"]}" title="在正文中读">{item["label"]}</a>')
+        return ('<span class="a-lineage">'+"".join(path)+'</span>'
+            f'<a href="{item["url"]}#cite" class="a-cite-link" title="引用 Tag {t}">(引用)</a> '+copy)
+    src=src.replace('<a class="tag" href="#G5CZ">Tag G5CZ</a>',
+        '<span class="meta">'+trail("G5CZ")+'</span>')
     def head(m):
         t=m[1]
         obj=meta[t]
         which='h2' if m[2] else 'h1'
         folio=tr(f"原书 {obj['page']} 页",f"Chinese PDF · p. {obj['page']}")
         return f'''<header class="heading">
-        <div class="meta"><a href="#{t}" class="tag">Tag {t}</a><a class="a-index-link" href="/{lang}/notes/anima-of-geometry/tags/#{t}" title="{tr('在全书索引中查看','Find in the Tag index')}">{obj['vol']} · {obj['name']}</a>
+        <div class="meta">{trail(t)}
         <a href="{obj["href"]}" class="page" hreflang="zh" target="_blank" rel="noopener">{folio} ↗</a></div>
         <{which}>{obj['title']}</{which}></header>'''
     src=re.sub(r'\{\{head:(G[A-Z0-9]{3})(:sub)?\}\}',head,src)

@@ -1,0 +1,6 @@
+{{- $modules := dict -}}
+{{- range slice "geometry-type" "geometry-lab" "geometry-plates" "geometry-affine" "geometry-blowup" "geometry-descent" "geometry-projective" "geometry-surfaces" "anima-disks" "anima-album" "anima-grades" -}}
+  {{- $path := printf "/notebook/%s.js" . -}}
+  {{- $modules = merge $modules (dict $path (partial "notebook/asset.html" $path)) -}}
+{{- end -}}
+{{ printf "<script type=\"importmap\">%s</script>" (dict "imports" $modules | jsonify) | safeHTML }}

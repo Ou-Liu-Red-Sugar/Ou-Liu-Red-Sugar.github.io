@@ -115,6 +115,7 @@ def variant(match):
     return f'<mi mathvariant="normal">{glyph}</mi>'
 
 def inline_math(source):
+    from mathml import native_math
     formulas=[]
     def mark(m):
         formulas.append([html.unescape(m[2]).strip(),m[1]=="$$"])
@@ -137,7 +138,7 @@ def inline_math(source):
     data=json.loads(proc.stdout)
     def replace(m):
         i=int(m[1])
-        math=re.sub(r'<mi mathvariant="(double-struck|sans-serif|script)">([a-zA-Z])</mi>',variant,data[i])
+        math=re.sub(r'<mi mathvariant="(double-struck|sans-serif|script)">([a-zA-Z])</mi>',variant,native_math(data[i]))
         # KaTeX inserts an invisible Function Application operator, but native
         # MathML engines omit its thin space before a free argument.
         math=re.sub(r'(<mi(?: mathvariant="normal")?>(?:Spec|Proj|Hom|Map|Fun|End|Aut|Sym|Ext|Tor|dim|rank|id|colim|lim|arg|sin|cos|tan|log|exp|ker|im|coker|tr|det|supp|codim|ht|ord|deg|Frac|Gr|gr|Ann|Bl|Tot|fib|cofib|Spf|Pic|Div|rad|Hom|Gal|Sing|Tr)</mi>(?:<mo>⁡</mo>)?)(?=<(?:mi|mn|msub|msup)\b)',r'\1<mspace width="0.22em"/>',math)
@@ -156,5 +157,11 @@ if __name__=="__main__":
         target = repo/"assets"/"anima"/(lang+".html")
         target.parent.mkdir(parents=True,exist_ok=True)
         page = typeset(lang,meta,left,tail,read,excerpt,inline_math,entries)
+        compiled=repo/'data/anima/books.json'
+        if compiled.is_file():
+            import sys
+            sys.path.insert(0,str(repo/'tools/anima/books'))
+            from annotated import sync
+            page=sync(page,lang,json.loads(compiled.read_text(encoding='utf8')))
         target.write_text(page,encoding="utf-8",newline="\n")
         print(lang, len(meta), "tags",page.count("<math "), "formulae",len(page.encode("utf-8")),"bytes")

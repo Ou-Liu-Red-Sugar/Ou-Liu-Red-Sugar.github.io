@@ -38,7 +38,7 @@
 在底环 $k$ 上，$\mathbb A^1_k=\operatorname{Spec}k[t]$。一个 $R$-点由 $t$ 在 $k$-代数 $R$ 中的像给出。¦Over a ring $k$, the affine line is $\mathbb A^1_k=\operatorname{Spec}k[t]$. An $R$-point specifies the image of $t$ in a $k$-algebra $R$.
 多项式 $t^2$ 给出直线到自身的态射。在每个 $R$ 上，它都把 $r$ 送到 $r^2$。¦The polynomial $t^2$ gives a self-map. On every $R$ it sends $r$ to $r^2$.
 删去零截面得到主开集 $D(t)$。它的 $R$-点要求 $t$ 的值可逆，所以整数 $2$ 虽然非零，也不给出这个开集的整数点。¦Deleting the zero section gives the principal open $D(t)$. Its $R$-points have invertible coordinate. For instance the nonzero integer $2$ defines no integral point of this open.
-这个开集是乘法群。整条直线还有另一种用法，取 $0$ 和 $1$ 作端点可以定义仿射直线同伦。¦This open is the multiplicative group. The whole line has a second use. With endpoints $0$ and $1$ it supplies the parameter for an affine-line homotopy.
+这个开集是乘法群。整条直线还有另一种用法，取 $0$ 和 $1$ 作端点可以定义 $\mathbb A^1$-同伦。¦This open is the multiplicative group. The whole line has a second use. With endpoints $0$ and $1$ it supplies the parameter for an affine-line homotopy.
 
 @ multiplicative-group affine-line principal-open tate-circle projective-line
 把两个可逆元相乘，结果仍然可逆。这条运算可以在所有测试环上一起写成一个群概形。¦The product of two units is again a unit. This law on all test rings at once defines a group scheme.
@@ -100,7 +100,7 @@ $\mathbb Z$ 的素谱有一点 $(0)$ 和每个素数 $p$ 对应的一点 $(p)$�
 让每个点都带上一个向量空间，还要能在附近同时选基，才方便谈论向量怎样随点变化。换一片地方，所选的基可以不同。¦To discuss a vector varying with a point we need bases chosen simultaneously over neighborhoods. The basis used on one neighborhood may differ from the one on the next.
 秩 $r$ 的向量丛在一组开覆盖 $U_i$ 上同构于 $U_i\times\mathbb A^r$，交叠上的换坐标由可逆矩阵给出，并在三重交叠上满足复合律。它的截面组成局部自由秩 $r$ 的层。¦A vector bundle of rank $r$ is locally isomorphic to $U_i\times\mathbb A^r$ over an open cover. The changes of coordinates on overlaps are invertible matrices satisfying the composition law on triple overlaps. Sections form a locally free sheaf of rank $r$.
 在射影直线上，给每个方向配上它所表示的那条直线。两张图分别用 $(t,1)$ 和 $(1,s)$ 作基。由于 $(t,1)=t(1,s)$，同一向量在第一张图的系数若是 $a$，在第二张图就是 $ta$。¦Over a point of the projective line take the very line it represents. On the two charts choose $(t,1)$ and $(1,s)$ as bases. Since $(t,1)=t(1,s)$, a vector with coefficient $a$ on the first chart has coefficient $ta$ on the second.
-线性换坐标把零送到零，因此各片的零向量自动粘成零截面。逐纤维乘以参数 $u$ 也和换坐标交换，便给出了从零截面与投影的复合到恒等映射的仿射直线同伦。¦Linear coordinate changes preserve zero, so the local zero vectors glue to the zero section. Fiberwise multiplication by $u$ also commutes with these changes. It gives an affine-line homotopy from projection followed by the zero section to the identity.
+线性换坐标把零送到零，因此各片的零向量自动粘成零截面。逐纤维乘以参数 $u$ 也和换坐标交换，便给出了从零截面与投影的复合到恒等映射的 $\mathbb A^1$-同伦。¦Linear coordinate changes preserve zero, so the local zero vectors glue to the zero section. Fiberwise multiplication by $u$ also commutes with these changes. It gives an affine-line homotopy from projection followed by the zero section to the identity.
 上例是重言子线 $\mathcal O(-1)$。取对偶后，换基时系数由 $a$ 变为 $a/t$。这条对偶线 $\mathcal O(1)$ 是重言商线，本书把它简称为重言线丛。¦The example is the tautological subline $\mathcal O(-1)$. On dualizing, the coefficient changes from $a$ to $a/t$. The dual $\mathcal O(1)$ is the tautological quotient line, called the tautological line bundle in this book.
 
 @ zariski-square open-cover open-immersion distinguished-square sheaf pushout

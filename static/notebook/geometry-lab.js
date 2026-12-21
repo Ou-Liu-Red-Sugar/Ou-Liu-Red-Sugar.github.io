@@ -24,14 +24,15 @@ const controls = (choices,role)=>'<div class="geo-options" role="group" aria-lab
 const slider = (id,title,lo,hi,step=1)=>'<label><span>'+uiLabel(title)+'</span><input type="range" data-axis="'+id+'" min="'+lo+'" max="'+hi+'" step="'+step+'"><output></output></label>';
 const quick = choices => '<div class="geo-quick">'+choices.map((t,i)=>'<button type="button" data-pick="'+i+'">'+uiLabel(t)+'</button>').join("")+'</div>';
 function dragRect(art,pick) {
-  let pid = null;
+  let pid = null,hit;
   function place(e){
     const root = q(art,"svg");
     const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(root.getScreenCTM().inverse());
-    pick(p.x,p.y);
+    pick(p.x,p.y,hit);
   }
   art.addEventListener("pointerdown",e=>{
     if(e.button || pid!==null || !e.target.closest("[data-hit]"))return;
+    hit=e.target.closest('[data-hit]').dataset.hit;
     pid=e.pointerId;
     art.setPointerCapture(pid);
     place(e);
@@ -53,6 +54,23 @@ function radialLab(t){
     buttons:quick(choices),
     pick(i,a){a[0]=0;if(i===1){a[2]=-(a[2]||1);a[3]=0;}else a[3]=i===0?0:20;},
     change(i,s){s[0]=i;if(!i&&s[3]===20)s[3]=0;},
+    grab(art,paint,s){
+      dragRect(art,(x,y,hit)=>{
+        if(hit==="slice"){
+          // The plane of the slice is already fixed. Only the signed height
+          // changes. The largest allowed |c| is 2, at the start of the path.
+          if(!s[0]&&Math.abs(x-265)>1)
+            paint({2:x<265?-1:1,3:Math.round(20-10*Math.max(0,132-y)/Math.abs(x-265))});
+          return;
+        }
+        const dx=x-85,dy=99-y,r=Math.hypot(dx,dy);
+        if(r<5)return;
+        let theta=(Math.round(Math.atan2(dy,dx)*360/tau)+360)%360;
+        if(Math.min(Math.abs(dx),Math.abs(dy))<1.25)theta=(90*Math.round(theta/90))%360;
+        const j=Math.round(20-10*Math.sqrt(Math.max(0,(67/r)**2-1)));
+        paint(s[0]?{1:theta%180}:{1:theta%180,2:theta>=180?-1:1,3:j});
+      });
+    },
     update(art,[wrong,angle,h,j]){
       const r=67, a=cos(angle*tau/360), b=sin(angle*tau/360), c=(h||1)*2, s=j/20, z=c*(1-s);
       const along=Math.sign(c),phi=Math.atan(Math.abs(z)),psi=Math.atan(2);
@@ -66,7 +84,7 @@ function radialLab(t){
         const th=Math.atan2(v-y,u-x);
         return path("M"+(u+7*cos(th+2.58))+" "+(v+7*sin(th+2.58))+"L"+u+" "+v+"L"+(u+7*cos(th-2.58))+" "+(v+7*sin(th-2.58)),"edge-one");
       };
-      let g=label(85,14,t("俯视上半球","From above"),"tiny")+label(265,14,t("沿直径竖切","Vertical section"),"tiny");
+      let g="";
       g+=dot(85,99,"rim",r);
       for(let i=0;i<8;i++){
         const c=cos(i*tau/16),d=sin(i*tau/16);
@@ -101,11 +119,22 @@ function radialLab(t){
       } else {
         g+=line([xy(-1),xy(-.13)],"red-link trace")+line([xy(.13),xy(1)],"red-link trace");
       }
-      g+=label(85,193,t("两端是同一个点","One point on the rim"),"tiny");
-      g+=label(265,193,wrong?"O = [0 : 0 : 1]":"c(s) = "+fmt(c)+" · (1 − s)","tiny");
-      g+=label(175,222,wrong?"[0 : 0 : 1]   ↦   [0 : 0 : 0]  ?":"[a : b : "+fmt(z)+"]   ↦   [a : b : 0]",wrong?"no":"object");
-      g+=label(175,249,wrong?t("齐次坐标不能全为零","All three coordinates would vanish"):"a = cos θ,  b = sin θ,  c(0) = "+fmt(c),"tiny");
+      // Text outside the drawing uses intrinsic HTML line boxes. Its baseline
+      // is independent of the device's SVG font and compositing scale.
+      if(!q(art,".radial-formula")){
+        const plane=q(art,"svg");
+        plane.setAttribute("viewBox","-9 1 368 191");
+        plane.insertAdjacentHTML("beforebegin",'<div class="radial-views"><span>'+t("俯视上半球","From above")+'</span><span>'+t("沿直径竖切","Vertical section")+'</span></div>');
+        plane.insertAdjacentHTML("afterend",'<div class="radial-views radial-detail"><span>'+t("两端是同一个点","One point on the rim")+'</span><span></span></div><div class="radial-formula"></div><div class="radial-parameters"></div>');
+      }
+      g+='<circle data-hit="top" cx="85" cy="99" r="78"/>';
+      if(!wrong)g+='<path data-hit="slice" d="M186 142V132a79 79 0 0 1 158 0v10Z"/>';
       q(art,"svg").innerHTML=g;
+      q(art,".radial-detail span:last-child").innerHTML=formula(wrong?"O = [0 : 0 : 1]":"c(s) = "+fmt(c)+" · (1 − s)");
+      q(art,".radial-formula").innerHTML=formula(wrong?"[0 : 0 : 1] ↦ [0 : 0 : 0] ?":"[a : b : "+fmt(z)+"] ↦ [a : b : 0]");
+      q(art,".radial-formula").classList.toggle("radial-error",!!wrong);
+      q(art,".radial-parameters").innerHTML=wrong?t("齐次坐标不能全为零","All three coordinates would vanish"):
+        formula("a = cos θ")+'<span>,</span> '+formula("b = sin θ")+'<span>,</span> '+formula("c(0) = "+fmt(c));
       for(const e of list(art.parentElement,"[data-axis]"))e.disabled=!!wrong&&e.dataset.axis!=="1";
       for(const e of list(art.parentElement,"[data-pick]")){
         e.disabled=!!wrong;
@@ -113,7 +142,7 @@ function radialLab(t){
       }
       const note=wrong?t("转动 θ，每一条直径都经过中心 O。若把 a = b = 0 代进投影，三个坐标都会消失，所以这个公式不能替 O 选一个方向。","Vary θ. Every diameter passes through O. Substituting a = b = 0 makes all three coordinates vanish. The formula cannot assign O a direction."):
         z===0?t("两幅图里，+ 和 − 都标在赤道上，互为相反向量。它们代表同一个射影点。改从另一侧出发，仍旧会投到这里。","The signs mark opposite vectors on the equator. They represent a single projective point. Starting from the other side gives the same image."):
-        t("把方向向量取成单位向量，末坐标起初取 "+fmt(c)+"。沿蓝色直径竖切就得到右图。把 s 拉到 1，红点沿半圆走向赤道。左图的点沿直径走到边上。","Use a unit direction vector and start with last coordinate "+fmt(c)+". Slice along the blue diameter at right. Move s to 1. The red point travels to the equator, tracing a radius in the top view.");
+        t("沿蓝色直径竖切就得到右图。拖动右图的红点，让它沿半圆走向赤道，看看左图的点怎样走到圆周上。在左图里拖动还能改变剖切的方向。","The section follows the blue diameter. Drag the point along the semicircle to the equator and follow its projection on the left. Drag in the top view to change the direction of the cut.");
       return {outputs:[angle+"°",fmt(s)],note,description:[wrong?"O = [0:0:1]":"a = cos θ, b = sin θ, c = "+fmt(z)]};
     }
   };
@@ -353,7 +382,7 @@ export function mountGeometry(root,t) {
       if(btn.dataset.pick!=null){model.pick(Number(btn.dataset.pick),s);paint();}
     });
     for(const slider of sliders)slider.addEventListener("input",()=>paint({[slider.dataset.axis]:slider.valueAsNumber}));
-    model.grab?.(art,paint,s);
+    model.grab?.(art,paint,s,dragRect);
     if(q(art,"canvas")){
       new MutationObserver(()=>paint({},false)).observe(document.documentElement,
         {attributes:true,attributeFilter:["data-theme"]});

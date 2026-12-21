@@ -1,0 +1,18 @@
+{{- $books := .Site.Data.anima.books -}}
+{{- range $i,$v := $books.volumes -}}
+  {{- $.AddPage (dict "path" (printf "volume-%d" $i) "url" $v.url "layout" "book" "title" $v.title
+       "params" (dict "volume" $i "contents" true) "description" (printf "几何生象 · %s · 全书目录与学习路线" $v.short)) -}}
+{{- end -}}
+{{- range $file,$pg := $books.pages -}}
+  {{- $v := index $books.volumes (int $pg.vol) -}}
+  {{- $.AddPage (dict "path" $file "url" $pg.url "title" (printf "%s · %s" $pg.title $v.title) "layout" "book"
+       "params" (dict "volume" (int $pg.vol) "bookpage" $file)
+       "description" (printf "几何生象 · %s · %s" $v.short $pg.title)) -}}
+{{- end -}}
+{{- range $t,$obj := $books.tags -}}
+  {{- $pg := index $books.pages $obj.file -}}
+  {{- $v := index $books.volumes (int $pg.vol) -}}
+  {{- $.AddPage (dict "path" (printf "tag-%s" $t) "url" $obj.url "title" (printf "%s · %s · %s" $obj.label $t $v.title) "layout" "book"
+       "params" (dict "volume" (int $pg.vol) "bookpage" $obj.file "booktag" $t)
+       "description" (printf "几何生象 · %s · %s · Tag %s" $v.short $obj.label $t)) -}}
+{{- end -}}

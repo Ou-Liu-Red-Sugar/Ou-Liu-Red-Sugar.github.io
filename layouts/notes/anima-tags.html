@@ -6,6 +6,7 @@
 <article class="m-library m-tags" data-index="tags" data-site="{{ site.Params.discussions.publicBaseURL | default site.BaseURL }}">
   <header class="m-title">
     <nav><a href="{{ $root }}">← {{ if $zh }}几何生象{{ else }}The Anima of Geometry{{ end }}</a>
+      {{ if $zh }}<a href="{{ $root }}i/">卷一目录</a><a href="{{ $root }}ii/">卷二目录</a>{{ end }}
       <a href="/{{ $lang }}/wiki/">{{ if $zh }}数学 Wiki{{ else }}Mathematics Wiki{{ end }} ↗</a></nav>
     <h1>{{ if $zh }}两卷 Tag 索引{{ else }}Tag index{{ end }}</h1>
     <p>{{ if $zh }}图和注都可能叫 2.8.1。每一条另有一个中英通用的 Tag，点击 Tag 可复制链接。页码和编号以中文 PDF 为准。{{ else }}Figure 2.8.1 and Remark 2.8.1 have different Tags. Click a Tag to copy its link. Both languages follow the numbering and pagination of the Chinese PDFs.{{ end }}</p>
@@ -26,7 +27,7 @@
     </select>
     <select name="kind" aria-label="{{ if $zh }}类型{{ else }}Type{{ end }}">
       <option value="">{{ if $zh }}所有类型{{ else }}All types{{ end }}</option>
-      <option value="html">{{ if $zh }}可读 HTML{{ else }}With HTML{{ end }}</option>
+      <option value="html">{{ if $zh }}有互动精读{{ else }}With HTML{{ end }}</option>
       {{ range $k,$name := $lib.index.kinds }}<option value="{{ $k }}">{{ index $name $lang }}</option>{{ end }}
     </select>
     <button type="button" data-reset>{{ if $zh }}重置{{ else }}Reset{{ end }}</button>
@@ -45,9 +46,10 @@
       <section class="m-row" id="{{ . }}" data-vol="{{ $t.vol }}" data-chapter="{{ $t.chapter }}" data-kind="{{ $t.kind }}" data-search="{{ $t.raw }}"{{ if $t.reader }} data-html{{ end }}>
         <a class="m-id" href="#{{ . }}" aria-label="{{ if $zh }}复制链接{{ else }}Copy link{{ end }} · Tag {{ . }}">{{ . }}</a>
         <h2><small>{{ if not $t.vol }}I{{ else }}II{{ end }} · {{ $kind }} {{ $t.num }}</small>
-        <a href="{{ if $t.reader }}{{ $root }}read/#{{ . }}{{ else }}{{ $t.pdf }}{{ end }}"{{ if not $t.reader }} target="_blank" rel="noopener" hreflang="zh"{{ end }}>{{ index $t.title $lang | safeHTML }}</a>{{ if $t.editorial }}<sup>*</sup>{{ end }}</h2>
+        <a href="{{ if $zh }}{{ (index $lib.books.tags .).url }}{{ else if $t.reader }}{{ $root }}read/#{{ . }}{{ else }}{{ $t.pdf }}{{ end }}"{{ if and (not $zh) (not $t.reader) }} target="_blank" rel="noopener" hreflang="zh"{{ end }}>{{ index $t.title $lang | safeHTML }}</a>{{ if $t.editorial }}<sup>*</sup>{{ end }}</h2>
         <div class="m-actions">
-          {{ if $t.reader }}<a href="{{ $root }}read/#{{ . }}">HTML</a>{{ end }}
+          {{ if $zh }}<a href="{{ (index $lib.books.tags .).link }}">正文</a>{{ end }}
+          {{ if $t.reader }}<a href="{{ $root }}read/#{{ . }}">{{ if $zh }}互动精读{{ else }}HTML{{ end }}</a>{{ end }}
           <a href="{{ $t.pdf }}" target="_blank" rel="noopener" hreflang="zh">PDF · {{ $t.folio }} ↗</a>
         </div>
         {{ if or $t.terms $t.refs }}

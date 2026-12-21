@@ -12,7 +12,7 @@ const all=(sel,el=root)=>[...el.querySelectorAll(sel)];
 const zh=document.documentElement.lang.startsWith("zh");
 const tr=(a,b)=>zh?a:b;
 const sources=JSON.parse(one("#a-sources").textContent);
-const modes={intuition:tr("直觉版","Intuition"),brief:tr("简洁版","Concise"),graph:tr("有向图","Graph")};
+const modes={intuition:tr("原书","Intuition"),brief:tr("简洁版","Concise"),graph:tr("有向图","Graph")};
 const panel=document.querySelector("#reference-panel");
 const nav=one("#a-index");
 const menu=one(".a-menu");
@@ -70,7 +70,7 @@ for(const element of all("[data-step]")){
   const i=Number(element.dataset.step);
   const mark=document.createElement("button");
   mark.type="button";mark.className="a-step-mark";
-  mark.textContent=String(i+1).padStart(2,"0");
+  // Keep the deep link and the keyboard control in the margin.
   const title=tr("定位并保留","Keep ")+stepTitle(i);
   mark.setAttribute("aria-label",title);
   mark.title=title;
@@ -79,7 +79,7 @@ for(const element of all("[data-step]")){
 function urlState(other=false,owner=tag){
   const url=new URL(other?one(".a-lang").href:location.href,location.href);
   url.hash=owner;
-  for(const key of ["view","step","node","test","theta","lat","flip","album","scene","egg","path","degree","solution","hint"]) url.searchParams.delete(key);
+  for(const key of ["view","step","node","test","theta","lat","flip","hemi","album","scene","egg","path","degree","solution","hint"]) url.searchParams.delete(key);
   if(one("[data-solution][open]",page))url.searchParams.set("solution","1");
   if(one("[data-hint][open]",page))url.searchParams.set("hint","1");
   if(page.id===owner&&page.hasAttribute("data-proof-page")){
@@ -165,6 +165,14 @@ function nameTag(id){
   tag=id;
   page.toggleAttribute("data-in-note",id!==page.id);
   const current=sources[tag];
+  if(zh){
+    const parent=one(".a-series"),volume=current?.vol;
+    const part=volume==="卷一"?"i/":volume==="卷二"?"ii/":"";
+    const label=part?volume+"目录":"几何生象";
+    parent.href="/zh/notes/anima-of-geometry/"+part;
+    parent.textContent="← "+label;
+    parent.setAttribute("aria-label","返回"+label);
+  }
   document.title=(current?current.name+" · "+current.title:tr("两卷合照","Class photos"))+" | "+tr("几何生象","The Anima of Geometry");
   const navID=one('a[href="#'+tag+'"]',nav)?tag:page.id;
   for(const a of all("a",nav)){
@@ -185,14 +193,24 @@ for(const kind of ["wheel","touchmove","keydown"])document.addEventListener(kind
 function stopReadingScroll(){readingByScroll=false;}
 document.addEventListener("pointerdown",stopReadingScroll,{capture:true,passive:true});
 window.addEventListener("scroll",()=>{
-  if(!readingByScroll||scrollFrame||!page?.hasAttribute("data-proof-page")||!one("[data-sub]",page))return;
+  if(!readingByScroll||scrollFrame||!page?.hasAttribute("data-proof-page"))return;
   scrollFrame=requestAnimationFrame(()=>{
     scrollFrame=0;
     if(!readingByScroll||!panel?.hidden||document.querySelector("dialog[open]"))return;
+    const boundary=Math.max(125,Math.min(320,innerHeight*.38));
+    if(mode!=="graph"){
+      const reading=all("[data-step]",page).find(el=>{
+        const r=el.getBoundingClientRect();
+        return r.top<=boundary&&r.bottom>=boundary;
+      });
+      if(reading&&step!==Number(reading.dataset.step)){
+        selectedRef=null;
+        focusStep(Number(reading.dataset.step),"",false);
+      }
+    }
     const note=one("[data-sub]",page);
     if(!note)return;
     const v=note.getBoundingClientRect();
-    const boundary=Math.max(125,Math.min(320,innerHeight*.38));
     const atBottom=scrollY+innerHeight>=document.documentElement.scrollHeight-3;
     const id=(v.top<=boundary||atBottom)&&v.bottom>70?note.id:page.id;
     if(id!==tag){selectedRef=null;nameTag(id);updateURL();}
@@ -433,6 +451,8 @@ function texOf(el){
   const clone=el.cloneNode(true);
   // The node itself may be a collapsed graph step. Its descendants select
   // the actual reading mode, independently of the size of the export.
+  for(const n of all("figure.a-cd[data-tex]:not([hidden])",clone))
+    n.replaceWith("\n"+n.dataset.tex+"\n");
   for(const n of all("button,.a-actions,.a-terms,figure,.a-step-mark,summary,svg,.a-jump,[hidden]",clone))n.remove();
   for(const n of all("math",clone)){
     const annotation=one("annotation",n);

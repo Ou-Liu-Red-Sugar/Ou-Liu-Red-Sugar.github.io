@@ -1,0 +1,12 @@
+{{- $obj := index site.Data.anima.books.tags .tag -}}
+{{- $url := absURL $obj.url -}}
+{{- $name := printf "刘欧，《几何生象》%s《%s》，%s（Tag %s）" .vol.short .vol.title $obj.label .tag -}}
+{{- $key := cond (eq .vol.short "卷一") "anima-I" "anima-II" -}}
+<details class="b-citation" id="cite">
+  <summary>引用 <span>Tag {{ .tag }}</span></summary>
+  <p>{{ $name }}</p>
+  <div><code>{{ $url }}</code><button type="button" data-bcopy>复制链接</button></div>
+  <div><code>[{{ $name }}]({{ $url }})</code><button type="button" data-bcopy>复制 Markdown</button></div>
+  <div><code>{{ printf "\\cite[\\href{%s}{Tag %s}]{%s}" $url .tag $key }}</code><button type="button" data-bcopy>复制 LaTeX</button></div>
+  <div><code>{{ printf "@misc{%s,\n  author = {刘欧},\n  title = {几何生象 · %s · %s},\n  year = {2026},\n  url = {%s}\n}" $key .vol.short .vol.title (.vol.url | absURL) }}</code><button type="button" data-bcopy>复制 BibTeX</button></div>
+</details>

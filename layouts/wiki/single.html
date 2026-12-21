@@ -18,7 +18,7 @@
       <button type="button" data-copy hidden>{{ partial "notebook/icon.html" (dict "name" "copy") }}Copy for Agent</button>
     </nav>
     <div class="w-title">
-      <h1>{{ $primary }}{{ if $entry.other }}<span>{{ strings.TrimPrefix $primary .Title }}</span>{{ end }}</h1>
+      <h1>{{ if eq $slug "a1-homotopy" }}<math aria-label="A^1"><msup><mi mathvariant="normal">𝔸</mi><mn>1</mn></msup></math>{{ if $zh }}-同伦{{ else }}-homotopy{{ end }}{{ else }}{{ $primary }}{{ end }}{{ if $entry.other }}<span>{{ strings.TrimPrefix $primary .Title }}</span>{{ end }}</h1>
       <p class="m-trans" lang="{{ $lang2 }}"><a data-translate href="/{{ $lang2 }}/wiki/{{ $slug }}/" hreflang="{{ $lang2 }}">{{ index $entry.title $lang2 }}</a></p>
     </div>
     <a class="w-topic" href="/{{ $lang }}/wiki/?topic={{ $entry.cat }}">{{ index $field.title $lang }}</a>

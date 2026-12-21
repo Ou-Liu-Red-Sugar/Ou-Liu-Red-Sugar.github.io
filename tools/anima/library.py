@@ -67,6 +67,7 @@ def senses(rows, pages):
             item["other"]=[s for s in slugs if s!=slug]
             item["aliases"]=[a for a in item["aliases"] if a not in (name,item['title']['en'].split(' (')[0])]
     entries["distinguished-square"]["aliases"].extend(["区分方块","Nisnevich 方形"])
+    entries["a1-homotopy"]["aliases"].append("仿射直线同伦")
     return entries
 
 

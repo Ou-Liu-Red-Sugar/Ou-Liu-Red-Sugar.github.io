@@ -199,7 +199,7 @@ function wikiEntry() {
 }
 
 const norm = s => s.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase()
-  .replace(/[°_⁻\s\\\-‐‑‒–—−·'’$()（）]/g,"");
+  .replace(/[°_^⁻\s\\\-‐‑‒–—−·'’$()（）]/g,"");
 function index() {
   const tags = book.dataset.index === "tags";
   const filters = q(".m-filter");
@@ -344,7 +344,7 @@ function index() {
     const a = e.target.closest("a.m-id");
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    const reader=a.closest("[data-html]")?.querySelector("h2 a");
+    const reader=a.closest(zh?".m-row":"[data-html]")?.querySelector("h2 a");
     copy(published(reader?.href||location.pathname+a.hash));
   });
   filters.hidden = false;
