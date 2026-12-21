@@ -10,7 +10,8 @@
   <div class="masthead-inner">
     <a class="masthead-brand" href="/{{ .Lang }}/" aria-label="{{ if $zh }}刘欧 Ou Liu — 首页{{ else }}Ou Liu 刘欧 — Home{{ end }}"><img src="{{ partial "notebook/asset.html" "/notebook/brand/mark.svg" }}" width="28" height="28" alt=""><span>{{ if $zh }}<strong>刘欧</strong><small>Ou Liu</small>{{ else }}<strong>Ou Liu</strong><small>刘欧</small>{{ end }}</span></a>
     <nav class="masthead-nav" aria-label="{{ if $zh }}主导航{{ else }}Main navigation{{ end }}">
-      <a href="/{{ .Lang }}/notes/"{{ if eq .Section "notes" }} aria-current="page"{{ end }}>{{ if $zh }}数学{{ else }}Mathematics{{ end }}</a>
+      <a href="/{{ .Lang }}/notes/"{{ if eq .Section "notes" }} aria-current="page"{{ end }}>{{ if $zh }}数学{{ else }}Math<span class="masthead-math-ending">ematics</span>{{ end }}</a>
+      <a href="/{{ .Lang }}/wiki/"{{ if eq .Section "wiki" }} aria-current="page"{{ end }}>Wiki</a>
       <details class="masthead-dropdown" data-masthead-dropdown>
         <summary class="masthead-dropdown-trigger"{{ if $isInvesting }} aria-current="true"{{ end }}>
           <span>{{ if $zh }}投资{{ else }}Investing{{ end }}</span>
@@ -36,6 +37,24 @@
     </nav>
     <div class="masthead-actions">
       <button class="masthead-search" type="button" data-open-search aria-label="{{ if $zh }}全站搜索{{ else }}Search the site{{ end }}">{{ partial "notebook/icon.html" (dict "name" "search") }}<span>{{ if $zh }}搜索{{ else }}Search{{ end }}</span><kbd aria-hidden="true" data-search-shortcut>Ctrl K</kbd></button>
+      {{ if or (eq .Layout "anima") (eq .Section "wiki") }}
+        <div class="type-picker" hidden>
+          <button class="masthead-icon-btn" type="button" aria-expanded="false" aria-controls="anima-type" aria-label="{{ if $zh }}选择正文字体{{ else }}Choose a reading font{{ end }}" title="{{ if $zh }}正文字体{{ else }}Reading font{{ end }}">{{ if $zh }}字{{ else }}Aa{{ end }}</button>
+          <div id="anima-type" role="group" aria-label="{{ if $zh }}正文字体{{ else }}Reading font{{ end }}" hidden>
+            {{ if $zh }}
+            <span>正文字体</span>
+            <button type="button" data-font="auto">随屏幕宽度</button>
+            <button type="button" data-font="song">宋体</button>
+            <button type="button" data-font="hei">黑体</button>
+            <button type="button" data-font="kai">楷体</button>
+            {{ else }}
+            <span>Reading font</span>
+            <button type="button" data-font="auto">Serif</button>
+            <button type="button" data-font="sans">Sans serif</button>
+            {{ end }}
+          </div>
+        </div>
+      {{ end }}
       <button class="masthead-icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="{{ if $zh }}切换浅色或深色主题（快捷键 T）{{ else }}Toggle light or dark theme (T){{ end }}" title="{{ if $zh }}切换主题 (T){{ else }}Toggle theme (T){{ end }}">
         <svg class="theme-ico-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         <svg class="theme-ico-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -46,11 +65,15 @@
         {{ $link = printf "/%s/notes/" $other }}
         {{ range where .Translations "Lang" $other }}{{ $link = .RelPermalink }}{{ end }}
       {{ end }}
+      {{ if eq .Section "wiki" }}
+        {{ $link = printf "/%s/wiki/" $other }}
+        {{ range where .Translations "Lang" $other }}{{ $link = .RelPermalink }}{{ end }}
+      {{ end }}
       {{ if eq .Section "notebook" }}{{ $link = printf "/%s/notebook/" $other }}{{ end }}
       {{ if $isAbout }}{{ $link = printf "/%s/about/" $other }}{{ end }}
       {{ if eq .Layout "search" }}{{ $link = printf "/%s/search/" $other }}{{ end }}
       {{ with .Params.notebookid }}{{ range where site.Data.notebook.entries "id" . }}{{ with .translation_url }}{{ $link = . }}{{ end }}{{ end }}{{ end }}
-      <a class="masthead-language" href="{{ $link }}" lang="{{ $other }}" aria-label="{{ if $zh }}English version{{ else }}中文版{{ end }}" title="{{ if $zh }}切换到英文；无译文时进入英文目录{{ else }}Switch to Chinese; unpaired entries lead to the Chinese index{{ end }}">{{ if $zh }}EN{{ else }}中{{ end }}</a>
+      <a class="masthead-language" href="{{ $link }}" lang="{{ $other }}" aria-label="{{ if $zh }}English version{{ else }}中文版{{ end }}" title="{{ if $zh }}切换到英文；无译文时进入英文目录{{ else }}Switch to Chinese; unpaired entries lead to the Chinese index{{ end }}">{{ if $zh }}EN{{ else if eq .Section "wiki" }}中文{{ else }}中{{ end }}</a>
     </div>
   </div>
 </header>

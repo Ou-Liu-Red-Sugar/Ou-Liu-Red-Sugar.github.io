@@ -1,0 +1,100 @@
+<article data-page id="G2RX" data-proof-page>
+  {{head:G2RX}}
+  <div class="a-statement" data-summary><p>«$\mathsf{Sm}_S$ 中¦The motivic localization of a »[[G6VK|«Nisnevich 方块¦Nisnevich square»]]«的母题局部化是 $\mathsf H(S)$ 中的推出方块。若该方块配备¦ in $\mathsf{Sm}_S$ is a pushout in $\mathsf H(S)$. If the square has »[[G2RX@compatible|«相容基点¦compatible basepoints»]]«（例如由 $W=U\times_X V$ 的一个截面给出），它也是 $\mathsf H_*(S)$ 中的推出方块。¦, for example from a section of $W=U\times_X V$, it is also a pushout in $\mathsf H_*(S)$.»</p></div>
+  <nav class="a-uses" aria-label="«这条引理的用法¦Applications of this lemma»"><strong>«在 §1.4 里的三种用法¦Three applications in §1.4»</strong>
+    <a href="#G7QF-use"><span>1.4.6</span><span>«带基点。在 $\mathbb G_m$ 中选 $1$，两张图各缩成一点。¦Pointed. Choose $1$ in $\mathbb G_m$ and contract both charts to points.» →</span></a>
+    <a href="#G4NW-use"><span>1.4.8</span><span>«带基点。在 $X\times Y$ 中选全 $1$ 的点，只收缩两边的仿射因子。¦Pointed. Choose the all-ones point in $X\times Y$. Contract only the affine factors on either side.» →</span></a>
+    <a href="#G7TH-use"><span>1.4.9</span><span>«先沿 $\mathbb A^n\setminus\{0\}$ 作无基点推出，再添不交基点、比较余纤维。¦Unpointed. Glue along $\mathbb A^n\setminus\{0\}$, then add disjoint basepoints and compare cofibers.» →</span></a>
+  </nav>
+  {{modes}}
+  <div class="a-map" data-graph hidden>
+    <div class="a-graph" aria-label="«引理 1.4.2 的证明依赖¦Dependencies in Lemma 1.4.2»">
+      <button data-node="0">«Nisnevich 下降¦Nisnevich descent»<span>«命题¦Prop.» 1.1.8</span></button>
+      <button data-node="0">«预层中的推出¦Presheaf pushout»<span>$P=U\sqcup_W V$</span></button>
+      {{merge}}
+      <button data-node="1" class="a-result">«局部等价¦Local equivalence»<span>$P\longrightarrow X$</span></button>
+      <button data-node="1">«局部化保持推出¦Localization preserves pushouts»</button>
+      {{merge}}
+      <button data-node="1" class="a-result">«母题推出¦Motivic pushout»<span>$\mathsf H(S)$</span></button>
+      <button data-node="2">«相容基点与弱可缩的指标范畴¦Compatible points and a weakly contractible index»</button>
+      {{finish}}
+      <button data-node="2" class="a-goal">«带基点推出¦Pointed pushout» $\quad\mathsf H_*(S)$</button>
+    </div>
+  </div>
+  <div class="a-reading">
+    <section data-step="0">
+      <p data-v="intuition">«把 $U,V$ 沿 $W$ 粘起来，能恢复 $X$ 吗？先在预层里作推出 $P=U\sqcup_W V$。从 $P$ 映到一个 Nisnevich 层 $\mathcal F$，要给出两片上的截面，还要在交叠上把它们认同。¦Does gluing $U$ and $V$ along $W$ recover $X$? Form $P=U\sqcup_W V$ in presheaves first. A map from $P$ into a Nisnevich sheaf $\mathcal F$ consists of sections on the two pieces together with an identification on the overlap. »[[GB2H@descent]]«正好说明这些数据等价于 $X$ 上的一个截面。¦ says precisely that these data amount to a section over $X$.»</p>
+      <p data-v="brief">«在预层中取 $P=U\sqcup_W V$。对任意 Nisnevich 层 $\mathcal F$，由¦Let $P=U\sqcup_W V$ in presheaves. For every Nisnevich sheaf $\mathcal F$, apply »[[GB2H@descent]]« 得¦ to obtain»</p>
+      $$\mathcal F(X)\simeq\mathcal F(U)\times_{\mathcal F(W)}\mathcal F(V)$$
+      $$\simeq\operatorname{Map}(P,\mathcal F).$$
+      <details class="a-subproof"><summary>«这两行中，比较映射是哪一条？¦Which map induces the equivalence?»</summary>
+        <p>«$U,V$ 映到 $X$ 的两条箭头在 $W$ 上相容，因而诱导 $a:P\to X$。给定 $X$ 上的截面，沿 $a$ 拉回，就是分别限制到 $U,V$，再记下它们在 $W$ 上的认同。图中间的拉回同时描述了这两种说法。¦The two maps from $U,V$ to $X$ agree on $W$, inducing $a:P\to X$. Pulling a section over $X$ back along $a$ restricts it to $U,V$ and supplies their identification on $W$. The pullback in the middle describes both operations.»</p>
+        <p>«Yoneda 引理把 $\mathcal F(X)$ 写成 $\operatorname{Map}(X,\mathcal F)$。两行合在一起，说的恰是沿 $a$ 预复合对每个 Nisnevich 层都给出等价。这就是下一步用的局部等价判据。¦Yoneda identifies $\mathcal F(X)$ with $\operatorname{Map}(X,\mathcal F)$. Thus precomposition with $a$ is an equivalence for every Nisnevich sheaf. This is precisely the test for a local equivalence used next.»</p>
+      </details>
+    </section>
+    <section id="G2RX-use" data-step="1">
+      <p>«因此 $P\to X$ 是 Nisnevich 局部等价，也是母题等价。母题局部化是左伴随，保持推出，故原方块在 $\mathsf H(S)$ 中是推出方块。¦Thus $P\to X$ is a Nisnevich-local equivalence and hence a motivic equivalence. Motivic localization is a left adjoint, so it preserves pushouts. The original square is therefore a pushout in $\mathsf H(S)$.»</p>
+    </section>
+    <section data-step="2">
+      <p>«若已选好¦Given »[[G2RX@compatible|«相容基点¦compatible basepoints»]]«，由于指标范畴 $\bullet\leftarrow\bullet\to\bullet$ 弱可缩，$\mathsf H_*(S)$ 中的推出可以直接在 $\mathsf H(S)$ 中计算。¦, we can compute the pushout in $\mathsf H_*(S)$ in the underlying category $\mathsf H(S)$, since the indexing category $\bullet\leftarrow\bullet\to\bullet$ is weakly contractible.»</p>
+      <p data-v="intuition">«这里每条箭头都把选定的点送到选定的点。取完推出，这些点就一起给出了推出的基点。¦Each arrow carries the chosen point to the chosen point. Together the points give the basepoint of the pushout.»</p>
+      <details class="a-subproof"><summary>«为什么要提到指标范畴？¦Why mention the indexing category?»</summary>
+        <p>«把给基点的三条映射 $*\to U,*\to W,*\to V$ 也排成图表。对源和靶各取一次余极限，得到¦Take the three basepoint maps $*\to U,*\to W,*\to V$ as a map of diagrams. Taking colimits of sources and targets gives»</p>
+        $$*\sqcup_* *\longrightarrow U\sqcup_W V.$$
+        <p>«左边的两条箭头都是恒等，推出仍为 $*$，右边就自然带上了一个基点。换成两个对象的余积试试。忘掉基点后，左边会变成 $*\sqcup *$，给出两个点，还得把它们认在一起才能得到楔和。¦Both maps on the left are identities, so their pushout is $*$. This points the object on the right. Compare a coproduct of two objects. After forgetting basepoints, the source would be $*\sqcup *$, giving two marked points. They must still be identified to produce the wedge.»</p>
+      </details>
+    </section>
+  </div>
+  <div class="a-end"><a href="#G1PT">← «定义 1.4.1¦Definition 1.4.1»</a><a href="#G9TA">«定义 1.4.3 · Tate 对象¦Definition 1.4.3 · The Tate object» →</a></div>
+</article>
+
+<article id="G6VK" data-page>
+  {{head:G6VK}}
+  <div data-summary>
+    <p>«考察 $\mathsf{Sm}_S$ 中的拉回方块，记 $W=U\times_X V$。¦Consider a pullback square in $\mathsf{Sm}_S$, with $W=U\times_X V$.»</p>
+    {{square-general}}
+    <p>«若 $j$ 是开浸入，$p$ 是平展态射，且 $p$ 在¦It is a Nisnevich square, or distinguished square, if $j$ is an open immersion, $p$ is étale, and $p$ induces an isomorphism over the »[[G6VK@complement|«既约闭补上诱导同构¦reduced closed complement»]]«，便称它为 Nisnevich 方块，也叫区分方块。第三个条件写成¦. The last condition reads»</p>
+    $$p^{-1}(X\setminus U)_{\rm red}\xrightarrow{\sim}(X\setminus U)_{\rm red}.$$
+  </div>
+  <p>«在实仿射直线 $X$ 上删去 $1$，记剩下的部分为 $U$。再取 $p(y)=y^2$，定义在 $y\ne0$ 上。$U$ 看不到的点只有 $1$，它在第二张图上有两个原像。若只是要覆盖，找到其中一个实点就够了。可我们想沿 $U\times_X V$ 把两张图粘回去。两个原像都留下会怎样？¦Delete $1$ from the real affine line $X$, leaving an open $U$. Now take $p(y)=y^2$ on the open where $y\ne0$. The only point missing from $U$ has two lifts in the second chart. One real lift suffices for a Nisnevich cover. But we want to reconstruct $X$ by gluing along $U\times_X V$. What happens if we keep both lifts?»</p>
+  <figure data-geometry="fiber" class="geo" hidden></figure>
+  <p>«从 $V$ 删去 $-1$，就在 $1$ 上方只保留了 $+1$。这里可以数点，是因为该纤维由两个互异的一次因子 $y-1,y+1$ 给出。一般情形仍须核对闭补上的同构。¦Remove $-1$ from $V$ to keep just $+1$ over $1$. Counting points works in this example because the fiber is cut out by distinct linear factors $y-1,y+1$. In general one must check the isomorphism on the complement.»</p>
+  <section id="GP44" data-sub>
+    {{head:GP44:sub}}
+    <div data-summary>
+      <p>«对每个¦For each »[[G6VK|«区分方块¦distinguished square»]]«，$j:U\hookrightarrow X$ 与 $p:V\to X$ 构成 $X$ 的¦ the maps $j:U\hookrightarrow X$ and $p:V\to X$ form a »[[GRNN@missing|«Nisnevich 覆盖¦Nisnevich cover»]]«。¦ of $X$.»</p>
+    </div>
+    <div class="a-subproof">
+      <p>«若 $x\in U$，就取 $x$ 自己作提升。若 $x\notin U$，映射 $\operatorname{Spec}\kappa(x)\to X$ 经过既约闭补，因为域里没有非零幂零元。沿闭补上的同构反向走，就得到 $V$ 中剩余域不变的提升。¦A point in $U$ lifts to itself. Otherwise $\operatorname{Spec}\kappa(x)\to X$ factors through the reduced closed complement, since a field has no nonzero nilpotents. The inverse of the isomorphism over that complement gives a lift in $V$ without changing the residue field.»</p>
+      <p>«反过来，¦In the other direction, »[[GKDC@both|«平方映射的例子¦the squaring example»]]«中把 $1$ 上方的两个原像都留下，就能看出覆盖未必给出区分方块。¦ with both points over $1$ retained shows why a cover need not give a distinguished square.»</p>
+    </div>
+  </section>
+  <section id="GB2H" data-sub>
+    {{head:GB2H:sub}}
+    <div data-summary>
+      <p>«设 $\mathcal D$ 具有小极限。$\mathsf{Sm}_S$ 上取值于 $\mathcal D$ 的预层 $\mathcal F$ 是 Nisnevich 层，当且仅当 $\mathcal F(\varnothing)$ 是终对象且 $\mathcal F$ 把每个¦Let $\mathcal D$ admit small limits. A $\mathcal D$-valued presheaf $\mathcal F$ on $\mathsf{Sm}_S$ is a Nisnevich sheaf if and only if $\mathcal F(\varnothing)$ is terminal and $\mathcal F$ carries every »[[G6VK|«Nisnevich 方块¦Nisnevich square»]]«映为拉回方块。¦ to a pullback square.»</p>
+      $$\mathcal F(X)\simeq\mathcal F(V)\times_{\mathcal F(W)}\mathcal F(U).$$
+    </div>
+    <details class="a-subproof"><summary>«证明与出处¦Proof and references»</summary><p>«据 [BH21, A.2(d)]，拟紧拟分离概形及其光滑景上的 Nisnevich 拓扑由空覆盖和区分方块生成。对这个 cd-结构应用 Voevodsky 的下降判据 [AHW17, 3.2.5] 即得。判据只涉及极限，所以也适用于上面的 $\mathcal D$。¦By [BH21, A.2(d)], the empty cover and distinguished squares generate the Nisnevich topology on quasi-compact quasi-separated schemes and its restriction to the smooth site. Apply Voevodsky’s descent criterion for this cd-structure [AHW17, 3.2.5]. The criterion uses only limits, so it works for the category $\mathcal D$ above.»</p></details>
+  </section>
+  <div class="a-end"><a href="#G2RX">«回到引理 1.4.2¦Return to Lemma 1.4.2» →</a></div>
+</article>
+
+<article id="G9TA" data-page>
+  {{head:G9TA}}
+  <div data-summary><p>«以截面 $\infty=[1:0]$ 为基点的射影直线称为 Tate 对象。它可以写成余纤维。¦The Tate object is the projective line pointed at the section $\infty=[1:0]$. It can be written as a cofiber.»</p>
+    $$\mathbb T_S\simeq(\mathbb P^1_S,\infty)$$
+    $$\simeq\operatorname{cofib}\bigl(S_+\xrightarrow{\infty_+}(\mathbb P^1_S)_+\bigr).$$
+  </div>
+  <section id="G6SU" data-sub>
+    {{head:G6SU:sub}}
+    <div data-summary><p>«对 $X\in\mathsf H_*(S)$，纬悬定义为 $\Sigma X=S^1\wedge X$，其中 $S^1$ 是圆周对应的常值母题空间。环路空间定义为 $\Omega X=\operatorname{fib}(*\to X)$。二者构成伴随 $\Sigma\dashv\Omega$。¦For $X\in\mathsf H_*(S)$, the suspension is $\Sigma X=S^1\wedge X$, where $S^1$ is the constant motivic space associated to the circle. The loop space is $\Omega X=\operatorname{fib}(*\to X)$. They form an adjunction $\Sigma\dashv\Omega$.»</p></div>
+  </section>
+  <section id="G3BN" data-sub>
+    {{head:G3BN:sub}}
+    <div data-summary><p>«单纯圆周为 $S^{1,0}=S^1$，Tate 圆周为 $S^{1,1}=(\mathbb G_m,1)$。对 $p\ge q\ge0$，母题 $(p,q)$-球面为¦The simplicial circle is $S^{1,0}=S^1$ and the Tate circle is $S^{1,1}=(\mathbb G_m,1)$. For $p\ge q\ge0$, the motivic $(p,q)$-sphere is»</p>
+      $$S^{p,q}=(S^{1,0})^{\wedge(p-q)}\wedge(S^{1,1})^{\wedge q}.$$
+    </div>
+  </section>
+  <div class="a-end"><a href="#G8MN">← «卷一 · 两种圆周¦Vol. I · Two circles»</a><a href="#G7QF">«命题 1.4.6¦Proposition 1.4.6» →</a></div>
+</article>

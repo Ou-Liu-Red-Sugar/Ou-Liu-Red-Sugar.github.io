@@ -1,0 +1,152 @@
+@ G3AJ projective-line
+第一张图里 $|t|$ 越大，第二张图里的 $s=1/t$ 就越靠近零。于是第二张图的原点恰好补上了第一张图的无穷远点。¦As $|t|$ grows in the first chart, $s=1/t$ approaches zero in the second. The origin of the second chart supplies the point at infinity missing from the first.
+
+@ G3AJ multiplicative-group
+要能从 $t$ 换到 $s$ 又换回来，就要能取倒数。因此两张仿射图的交叠恰好由可逆元描述。¦Changing from $t$ to $s$ and back requires inversion, so units describe exactly the overlap of the affine charts.
+
+@ G5CZ projective-line
+只有在单位圆周上，取倒数才恰好等于取共轭。把一张圆盘翻面，可以让两张图所标记的同一个点重合。¦On the unit circle inversion agrees with complex conjugation. Turning one disk over brings the two marks for the same point together.
+
+@ G8MN smash-product
+用正方形想象两个圆周的缩积，四条边会一起压成一点。到卷二，其中一个圆周换成了以 $1$ 为基点的乘法群。¦In the square model for smashing two circles, the four edges collapse to one point. Volume II replaces one circle with the multiplicative group pointed at $1$.
+
+@ G8MN betti-realization
+复点上的径向收缩解释了为什么两个因子看上去都是圆周。卷二保留了它们各自的来历。¦Radial retraction on complex points explains why both factors look like circles. Volume II retains their separate origins.
+
+@ G6VK distinguished-square
+把 $U$ 漏掉的部分交给 $V$ 补回。若补来两份，$U$ 和 $V$ 的交叠就无法把多出的一份认掉。¦The second chart supplies what $U$ misses. If it supplies two copies, their overlap with $U$ cannot identify them.
+
+@ G6VK nisnevich-cover
+在 $1$ 上方保留 $\pm1$ 两点仍满足覆盖条件。要把两块直接沿交叠粘起来，还需要闭补上诱导同构。¦Keeping both lifts $\pm1$ over $1$ still gives a cover. Gluing the two objects along their overlap needs the stronger isomorphism on the complement.
+
+@ GB2H pullback-category
+这里的拉回把三件数据放在一起。先在两张图上各取一个截面，再指定它们在交叠上的认同。¦This pullback keeps a section on each chart together with an identification between their restrictions to the overlap.
+
+@ GB2H sheaf
+检查空集和所有区分方块，便能在这里检验 Nisnevich 下降。读引理 1.4.2 时只用到从层条件推出拉回这一个方向。¦Here the empty scheme and the distinguished squares suffice to test Nisnevich descent. Lemma 1.4.2 uses only the implication from sheaves to pullbacks.
+
+@ G3FX affine-bundle
+选定平凡化以后，每一块上的投影都能沿仿射坐标收缩。用覆盖的 Čech 脉取余极限，便把局部等价拼回了原来的投影。¦In each trivialization the affine coordinates contract. The colimit over the Čech nerve assembles those local equivalences into the original projection.
+
+@ G3FX cech-nerve
+只列开集会漏掉它们的交叠。把覆盖的各重交叠也放进来，每个次数上的丛投影都是母题等价。¦The open sets alone would miss their overlaps. Including every multiple intersection gives a motivic equivalence of bundle projections in each degree.
+
+@ G1PT pointed-motivic-space
+基点给出 $X,Y$ 各自到 $X\times Y$ 的坐标轴。没有这些点，下面定义缩积的两条轴就没有选定。¦The basepoints pick out coordinate axes in $X\times Y$. These are the two axes used in the definition of the smash product.
+
+@ G1PT wedge
+正方形的两组对边各粘成一个圆周，两圈只在四个角代表的基点相交。这正是楔和在积里的像。¦The two pairs of opposite edges become circles meeting only at the point represented by the four corners. This is the image of the wedge in the product.
+
+@ G1PT smash-product
+把一个坐标在基点的所有点同时压到基点，正方形的整条边界就只有一个像。¦Collapsing all pairs with a basepoint coordinate identifies the whole square boundary to one point.
+
+@ G2RX pushout 1
+要检验候选推出是否给出 $X$，将它与 $X$ 一起映向任意 Nisnevich 层。两边都给出同一个截面拉回。¦Test the candidate pushout and $X$ by mapping into any Nisnevich sheaf. Both produce the same pullback of sections.
+
+@ G2RX motivic-localization 2
+先证明 $U\sqcup_W V\to X$ 是局部等价。母题局部化把这条箭头变成等价，又把它的源送到母题范畴中的推出。¦First show $U\sqcup_W V\to X$ is a local equivalence. Motivic localization inverts it and carries its source to the pushout in motivic spaces.
+
+@ G2RX compatible-basepoints 3
+只有在所有箭头都保基点时，才有一个带基点图表可供取推出。交叠上的截面同时决定四个角的基点。¦A pointed pushout requires a diagram of pointed maps. A section on the overlap determines compatible points at all four corners.
+
+@ G9TA tate-object
+定义用无穷远点，证明却要先取 $[1:1]$。二者由同一张图中的道路 $s\mapsto[1:s]$ 联系起来。¦The definition uses infinity while the calculation begins at $[1:1]$. The path $s\mapsto[1:s]$ lies in a single chart and joins the two.
+
+@ G6SU suspension
+把两个可缩的对象沿 $W$ 作同伦推出，得到纬悬。中间的 $W$ 决定了两个端点要怎样连起来。¦The homotopy pushout of two contractible objects along $W$ is a suspension. The middle term determines how to connect the endpoints.
+
+@ G3BN motivic-sphere
+$p$ 数两个圆周因子的总数，$q$ 只数 Tate 圆周。所以要先扣除 $q$，才能得到单纯圆周的个数。¦The index $p$ counts all circle factors and $q$ only the Tate circles. Subtracting $q$ leaves the number of simplicial circles.
+
+@ G7QF tate-object 4
+射影直线上的基点要换两次视角。作带基点推出时看交叠里的 $1$，辨认 Tate 对象时再用道路回到 $\infty$。¦The pointed pushout uses $1$ on the overlap. A path then returns us to infinity, the basepoint in the definition of the Tate object.
+
+@ G7QF compatible-basepoints 2
+$1$ 同时属于两张图且换元后不变。选 $\infty$ 会失去第一张图的基点，却不会破坏无基点覆盖。¦Both charts contain $1$, fixed by inversion. Choosing infinity removes the basepoint of the first chart but leaves the unpointed cover intact.
+
+@ G7QF suspension 3
+两张仿射图都能收缩，但收缩可能穿过 $0$，不能在交叠上照做。保留中间的乘法群，推出才是它的纬悬。¦The two charts contract, but those contractions can cross zero. Keeping the multiplicative group in the middle makes the pushout its suspension.
+
+@ G2BE betti-realization
+在复数上，单纯圆周和乘法群的像都是圆周。因此缩积的像是二球面。¦Over the complex numbers, the simplicial circle and the multiplicative group both realize to circles. Their smash product realizes to a two-sphere.
+
+@ G4NW punctured-affine-space 1
+前一组坐标和末坐标至少有一方不全为零。将这两个条件分开，得到两张开图，交叠上两方都不能为零。¦Either the first block or the last coordinate must be nonzero. These conditions define two opens. On the overlap both are nonzero.
+
+@ G4NW join 3
+把两个开集各自的自由坐标收缩，交叠指向两边的映射就化为两个投影。这个图表的推出叫联接。¦Contract the free coordinates in each open. The two maps from the overlap become the product projections, whose pushout is the join.
+
+@ G7TH cofiber 1
+将 $W$ 嵌入 $\mathbb A^n$ 再取余纤维。因为靶可缩，所得推出只比 $W$ 多一次单纯纬悬。¦Take the cofiber of $W\hookrightarrow\mathbb A^n$. The target contracts, so this pushout is one simplicial suspension of $W$.
+
+@ G7TH disjoint-basepoint 2
+先在无基点范畴作推出。添不交基点是左伴随，保持这次推出，因而可以在两行上比较余纤维。¦First form an unpointed pushout. Adjoining disjoint basepoints is a left adjoint, so it preserves this pushout and lets us compare the row cofibers.
+
+@ G7TH affine-bundle 3
+固定一个无穷远方向，删去原点的射影直线是仿射直线。收缩这个纤维说明零截面给出母题等价。¦For a fixed direction at infinity the corresponding projective line minus the origin is an affine line. Contracting that fiber explains why the zero section is a motivic equivalence.
+
+@ G9RK thom-space
+平凡线丛的零截面是原点。把补集压到基点给出 $S^{2,1}$，与射影直线上的计算相符。¦The zero section of a trivial line is the origin. Collapsing its complement gives $S^{2,1}$, in agreement with the calculation on the projective line.
+
+@ GZGM equalizer
+从同一个输入沿两条箭头走，只留下输出相同的输入。图像的交点有两个坐标，投回第一个坐标才读出等化子。¦Follow the two arrows from the same input. Projecting the intersection of the graphs onto its first coordinate recovers the inputs in the equalizer.
+
+@ GZGM coequalizer
+给定目标中的取值，要让它既尊重 $b$ 又尊重 $c$，就得让 $1,2,3$ 三处同值。这里用到了等价关系的传递性。¦A function compatible at both $b$ and $c$ has to agree on $1,2,3$. This is exactly where transitivity of the relation enters.
+
+@ GQX7 pushout
+两次粘合在集合里给出重复的等式。到了生象里，相容性由两条路给出，这两条路可以不同。¦The two gluings repeat an equality in sets. In spaces they specify two paths, and the paths need not agree.
+
+@ GQX7 anima
+固定两个端点在 $T$ 里的像以后，还要给中间的 $a,b$ 各选一条连接这两个像的路。两条路可以不同。¦Once the images of the two endpoints in $T$ are fixed, choose a path between them for $a$ and another for $b$. The paths may differ.
+
+@ GRNN nisnevich-cover
+取 $K=\kappa(x)$ 来测试提升。若换到更大的域才有解，就还不能保证原来的点通过检验。¦Test lifting with $K=\kappa(x)$. A solution found only over a larger field does not yet certify the point.
+
+@ GRNN residue-field
+把 $\kappa(x)$ 上的点提升后，两个域同态复合为恒等。回来的箭头既是单射又是满射，故提升没有改变剩余域。¦A lift over $\kappa(x)$ gives field maps whose composite is the identity. The return map is both injective and surjective, so the residue field has not changed.
+
+@ GKDC scheme-fiber
+开浸入已处理其余各点。只在漏掉的 $a$ 处换底，得 $k[y]/(y^m-a)$，寻找一次因子便能检验覆盖。¦The open immersion handles the other points. Base change at the missing point $a$ gives $k[y]/(y^m-a)$, where a linear factor tests the cover.
+
+@ GKDC etale-morphism
+在乘法群上，$y$ 已经可逆。再要求 $m$ 可逆，导数 $my^{m-1}$ 就是单位，可以用一元平展判别。¦On the multiplicative group $y$ is already a unit. Inverting $m$ makes $my^{m-1}$ a unit as well, so the one-variable étale criterion applies.
+
+@ G8V6 closed-point
+实数域上的非零实点由两张图分担。有一对非实共轭根的闭点，其剩余域已经是复数域，在那里可以直接取平方根。¦The two charts split the nonzero real points between them. A closed point given by conjugate nonreal roots already has complex residue field, where square roots exist.
+
+@ G8V6 generic-point
+泛点处检验的是 $\mathbb R(t)$ 里的平方根。任何有理函数平方在零点处的阶数都是偶数，而 $t$ 与 $-t$ 的阶数都是 $1$。¦At the generic point one needs a square root in $\mathbb R(t)$. A rational square has even order at zero. Both $t$ and $-t$ have order one.
+
+@ G6VK scheme-fiber
+在被挖去的一点上，纤维含几个点、它们有没有重数以及剩余域是什么，都会影响闭补上的映射能否成为同构。¦Over the omitted point, the number of points, their multiplicities and their residue fields all matter for the map on complements to be an isomorphism.
+
+@ GP44 nilpotent
+域中只有零是幂零元。因此剩余域给出的点即便先落在带幂零结构的闭补上，也一定能经它的既约化分解。¦A field has no nonzero nilpotents. Thus a residue-field point on the complement factors through its reduction, even if the closed structure originally carried nilpotents.
+
+@ GMDG a1-homotopy
+把参数放在仿射直线上，分别沿 $0,1$ 两个截面代入，才能读出待比较的两条映射。¦Use the affine line as the parameter. Restriction along the two sections $0,1$ recovers the two maps under comparison.
+
+@ GP5X yoneda-lemma 1
+给定由 $U$ 表出的预层，先把从它到 $Z$ 的映射生象换成 $Z(U)$。于是投影诱导的映射恰是 $\mathbb A^1$-不变性中的那一条。¦For a presheaf represented by $U$, replace its mapping space into $Z$ by $Z(U)$. The projection then induces exactly the map in affine-line invariance.
+
+@ G9JJ nilpotent
+常数项以外的系数若幂零，单位也能沿仿射直线变化。对偶数上的 $1+t\varepsilon$ 就有多项式逆元 $1-t\varepsilon$。¦Nilpotent higher coefficients allow a polynomial unit to vary along the affine line. Over the dual numbers $1+t\varepsilon$ has polynomial inverse $1-t\varepsilon$.
+
+@ G9JJ multiplicative-group
+要检验乘法群所表的预层沿直线是否不变，就比较 $R^\times$ 与 $R[t]^\times$，而非两个环的全部元素。¦For the presheaf represented by the multiplicative group, compare $R^\times$ and $R[t]^\times$ rather than all elements of the two rings.
+
+@ GQ3H motivic-space
+局部拼接由 Nisnevich 下降控制。另一个条件让增加仿射直线参数的投影成为等价。二者在同一个生象预层上检验。¦Nisnevich descent controls gluing. The other condition inverts projections adding an affine-line parameter. Both are tested on the same presheaf of spaces.
+
+@ GQ3H motivic-equivalence
+应用局部化以后再判断等价，才允许在母题空间里把一条仿射直线换成一点。¦Testing after localization is what allows us to replace an affine line by a point in motivic spaces.
+
+@ G7QF tate-circle 2
+两张仿射图的交叠是乘法群。交叠上的 $1$ 同时给出两张图的基点，因而这里出现的是带基点的 Tate 圆周。¦The two affine charts overlap in the multiplicative group. The element $1$ points both charts simultaneously, giving the pointed Tate circle here.
+
+@ G7TH tautological-line-bundle 3
+坐标 $[v:c]$ 决定一条直线及其上的线性函数 $v\mapsto c$。所以纤维是这条线的对偶，这一步决定了扭曲的正负号。¦The point $[v:c]$ determines a line and a functional $v\mapsto c$ on it. Taking its dual determines the sign of the twist.
+
+@ G9RK vector-bundle
+以零截面为支撑，把丛中其余的点压到基点。平凡丛的计算逐个分离仿射坐标，解释了两个次数如何随秩一起增加。¦Take support on the zero section by collapsing its complement. For the trivial bundle the affine coordinates separate, explaining the change in both degrees with the rank.

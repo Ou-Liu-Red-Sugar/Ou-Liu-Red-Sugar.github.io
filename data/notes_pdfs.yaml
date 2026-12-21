@@ -58,6 +58,11 @@
   language: English
 - title: 'Algebraic Geometry: A Functor-of-Points Viewpoint'
   subject: geometry
+  series: jihe-shengxiang
+  volume: Volume I
+  reading: G3AJ
+  excerpt: Two charts and a sphere
+  series_description: How do solutions to an equation change as we vary the ring? The sets of solutions and the maps between them lead us to schemes, smoothness, divisors and blowups.
   brief: A course in two parts, developed from Marc Hoyois’s lectures on algebraic geometry.
   pages: 332
   counterpart: /papers/notes/AG-zh.pdf
@@ -78,17 +83,19 @@
   subject: geometry
   series: jihe-shengxiang
   volume: 第一卷
+  reading: G3AJ
+  excerpt: 两条直线怎样拼成一个球面
   cover: /papers/notes/AG-zh-cover.png
   pages: 435
   bookmarks:
-    - {label: 序言, page: 6, folio: vi}
-    - {label: 概形论基础, page: 8, folio: 1}
-    - {label: 概形的几何, page: 245, folio: 238}
-    - {label: 附录, page: 369, folio: 362}
-    - {label: 序言续读, page: 419, folio: 412}
-    - {label: 习题提示, page: 425, folio: 418}
-    - {label: 中英文术语对照表, page: 428, folio: 421}
-    - {label: 中文术语索引, page: 433, folio: 426}
+    - {label: 序言, en: Preface, page: 6, folio: vi}
+    - {label: 概形论基础, en: Foundations, page: 8, folio: 1}
+    - {label: 概形的几何, en: Geometry of schemes, page: 245, folio: 238}
+    - {label: 附录, en: Appendices, page: 369, folio: 362}
+    - {label: 序言续读, en: Further reading, page: 419, folio: 412}
+    - {label: 习题提示, en: Exercise hints, page: 425, folio: 418}
+    - {label: 中英文术语对照表, en: Bilingual glossary, page: 428, folio: 421}
+    - {label: 中文术语索引, en: Chinese index, page: 433, folio: 426}
   counterpart: /papers/notes/AG.pdf
   description: 同一道方程，换一个环来解，解集会怎样变化？我们从这些解集和它们之间的映射认识概形，再讨论光滑性、除子与爆破。讲义由 Marc Hoyois 的代数几何课程发展而来。
   seminar:
@@ -101,6 +108,11 @@
   lang: zh
 - title: Motivic Homotopy Theory
   subject: k-theory
+  series: jihe-shengxiang
+  volume: Volume II
+  reading: G7QF
+  excerpt: The Tate object as a sphere
+  series_description: How can we get from one solution to another? We build motivic spaces and spectra using Nisnevich descent and A¹-localization, then study the six operations, algebraic K-theory, motivic cohomology and cobordism.
   brief: From the Nisnevich topology to unstable motivic homotopy theory and motivic cohomology.
   pages: 151
   counterpart: /papers/notes/Motivic-zh.pdf
@@ -122,17 +134,19 @@
   subject: k-theory
   series: jihe-shengxiang
   volume: 第二卷
+  reading: G7QF
+  excerpt: 作为母题球面的 Tate 对象
   cover: /papers/notes/Motivic-zh-cover.png
   pages: 167
   bookmarks:
-    - {label: 前言, page: 4, folio: iv}
-    - {label: 不稳定母题同伦论, page: 7, folio: 1}
-    - {label: 稳定母题同伦论 I, page: 29, folio: 23}
-    - {label: 推迟 A¹-局部化, page: 60, folio: 54}
-    - {label: 稳定母题同伦论 II, page: 70, folio: 64}
-    - {label: 习题提示, page: 156, folio: 149}
-    - {label: 中英术语索引, page: 162, folio: 155}
-    - {label: 符号索引, page: 165, folio: 158}
+    - {label: 前言, en: Preface, page: 4, folio: iv}
+    - {label: 不稳定母题同伦论, en: Unstable theory, page: 7, folio: 1}
+    - {label: 稳定母题同伦论 I, en: Stable theory I, page: 29, folio: 23}
+    - {label: 推迟 A¹-局部化, en: Interlude, page: 60, folio: 54}
+    - {label: 稳定母题同伦论 II, en: Stable theory II, page: 70, folio: 64}
+    - {label: 习题提示, en: Exercise hints, page: 156, folio: 149}
+    - {label: 中英术语索引, en: Bilingual glossary, page: 162, folio: 155}
+    - {label: 符号索引, en: Notation, page: 165, folio: 158}
   counterpart: /papers/notes/Motivic.pdf
   description: 怎样从一个解走到另一个解？从 Nisnevich 拓扑与 A¹-局部化出发，构造母题空间与母题谱，进而讨论六函子理论、代数 K-理论、母题上同调与代数配边。
   seminar:

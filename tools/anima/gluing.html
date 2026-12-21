@@ -1,0 +1,30 @@
+<article id="GZGM" data-page>
+  {{head:GZGM}}
+  <div data-summary>
+    <p>«子集之间的箭头只告诉我们谁包含在谁里面。换成函数，同一个元素沿两条箭头走，可能落在不同的地方。这时，取交和取并的办法还能怎么用？¦An arrow between subsets records an inclusion. With functions, two arrows can send the same element to different places. What is left of the rules for taking intersections and unions?»</p>
+    <p>«考虑两条平行箭头 $f,g:X\rightrightarrows Y$。令 $X=\{a,b,c\}$，$Y=\{0,1,2,3\}$。按 $a,b,c$ 的次序，两个函数的值分别是¦Consider parallel arrows $f,g:X\rightrightarrows Y$ with $X=\{a,b,c\}$ and $Y=\{0,1,2,3\}$. In the order $a,b,c$ their values are»</p>
+    $$f:(0,1,2),\qquad g:(0,2,3).$$
+    <p>«先从单点集向 $X,Y$ 各画一条箭头。这就选定了一对 $(x,y)$。添上 $f$，还要从 $x$ 沿 $f$ 走到同一个 $y$。若再添上 $g$，同一个 $y$ 就得同时等于 $f(x)$ 和 $g(x)$。¦Draw an arrow from a singleton to each of $X$ and $Y$. This picks out a pair $(x,y)$. Adding $f$ requires us to arrive at the same $y$ by following $f$ from $x$. With $g$ present too, this single $y$ must equal both $f(x)$ and $g(x)$.»</p>
+    <figure data-geometry="parallel" class="geo" hidden></figure>
+    <p>«左图的三列里，只有 $a$ 那一列的两个记号重合。于是极限是两张图像的交集 $\Gamma_f\cap\Gamma_g=\{(a,0)\}$。知道 $x$ 就知道 $y=f(x)$，所以只记第一个坐标也够了。留下的集合 $\{a\}$ 叫作 $f,g$ 的等化子。¦Only the column of $a$ has coincident marks in the left diagram. The limit is the intersection $\Gamma_f\cap\Gamma_g=\{(a,0)\}$. Since $x$ determines $y=f(x)$, we may keep only the first coordinate. The resulting set $\{a\}$ is the equalizer of $f,g$.»</p>
+    <p>«反过来，给出两个函数 $p:X\to T$ 和 $q:Y\to T$。从 $X$ 经 $Y$ 走到 $T$ 的两条路都得和 $p$ 相同，即 $p=qf=qg$。取 $x=b$，这就要求 $p(b)=q(1)=q(2)$。沿 $c$ 再走一次，又把 $2$ 和 $3$ 连在一起。于是右图里，$1$ 和 $3$ 虽然从没出现在同一列里，最后也得有相同的像。把两个集合并排放在一起，按这条规则分组，得到¦Now give functions $p:X\to T$ and $q:Y\to T$. Both routes from $X$ through $Y$ to $T$ must agree with $p$, so $p=qf=qg$. At $x=b$ this means $p(b)=q(1)=q(2)$. The same argument at $c$ links $2$ and $3$. So in the diagram on the right, $1$ and $3$ must have the same image even though they never occur together in a column. Grouping the elements of the disjoint union by these identifications gives»</p>
+    $$\{a,0\},\qquad\{b,c,1,2,3\}.$$
+    <p>«每一类任选一个像，就给出一对相容的函数。反过来，这对函数在每一类上都只有一个值，因而恰好给出从这两类组成的集合到 $T$ 的一个函数。这就是余极限的万有性质。其实，每个 $x$ 都和 $f(x)$ 同类。我们只须在 $Y$ 里把每一对 $f(x),g(x)$ 粘合就够了。所得的商集叫作余等化子。¦Assigning an image to each class gives a compatible pair of functions. Conversely, such a pair is constant on each class, so it determines a unique function from the set of classes to $T$. This is the universal property of the colimit. Each $x$ lies in the same class as $f(x)$. Thus we can work in $Y$ alone, identifying each pair $f(x),g(x)$. This quotient is called the coequalizer.»</p>
+  </div>
+  <div class="a-end"><a href="#GQX7">«定义 1.3.8　两个点之间的两条路¦1.3.8　Two paths between two points» →</a></div>
+</article>
+
+<article id="GQX7" data-page>
+  {{head:GQX7}}
+  <div data-summary>
+    <p>«把刚才的两条箭头分开，让它们从 $A$ 出发，分别到 $X$ 和 $Y$ 去。图表 $X\leftarrow A\to Y$ 的余极限称为<strong>推出</strong>，记作 $X\amalg_A Y$。¦Let the two arrows have a common source $A$ but different targets $X$ and $Y$. The colimit of $X\leftarrow A\to Y$ is the <strong>pushout</strong>, denoted by $X\amalg_A Y$.»</p>
+    <p>«从推出映到 $T$，就是从 $X,Y$ 分别映到 $T$，并在 $A$ 上给出比较。对任意 $T$ 都有¦A map from the pushout to $T$ gives maps from $X$ and $Y$ to $T$, together with a comparison over $A$. For every $T$ we have»</p>
+    $$\operatorname{Map}(X\amalg_A Y,T)\simeq
+    \operatorname{Map}(X,T)\times_{\operatorname{Map}(A,T)}\operatorname{Map}(Y,T).$$
+    <p>«在集合里，比较的意思是两个函数在 $A$ 上相等。取两个单点 $N,S$，把二点集 $S^0=\{a,b\}$ 分别映到它们去。$a$ 已经要求 $N,S$ 有相同的像，$b$ 又要求了一遍，所以推出仍然只有一个点。¦In sets the comparison says that the functions agree on $A$. Map the two-element set $S^0=\{a,b\}$ to singletons $N$ and $S$. The element $a$ already requires the two images to agree. The element $b$ repeats that requirement, so the pushout has just one point.»</p>
+    <figure data-geometry="bridges" class="geo" hidden></figure>
+    <p>«换到生象里，推出也叫同伦推出。现在我们得在 $T$ 中把两极的像用路径连起来。$a$ 给一条，$b$ 又给一条，两条路可以走得不同。从 $N$ 沿第一条走到 $S$，再沿第二条倒着走回来，就绕了一圈。这一圈从哪里来，也可以由万有性质认出来。给出圆周到 $T$ 的映射，恰好要给两极的像和两条半圆各自走的路。于是¦In spaces this is called a homotopy pushout. The comparison consists of paths between the two images in $T$. We get one path for $a$ and another for $b$, and the paths can differ. Follow the first path from $N$ to $S$ and return along the second to trace a loop. The universal property identifies its source. A map from a circle to $T$ amounts precisely to the two images of the poles and a path on each semicircle. Thus»</p>
+    $$*\amalg_{S^0}*\simeq S^1.$$
+  </div>
+  <div class="a-end"><a href="#GZGM">← «取交与粘合¦Intersections and gluing»</a><a href="#G8MN">«把两点换成一圈¦Replace the two points by a circle» →</a></div>
+</article>

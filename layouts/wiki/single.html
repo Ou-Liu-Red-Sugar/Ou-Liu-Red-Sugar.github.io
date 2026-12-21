@@ -1,92 +1,117 @@
-{{- /* layouts/wiki/single.html
-       Single wiki entry. Layout:
-         (1) prominent top accent band tinted by category color
-         (2) header with category eyebrow + title + aliases + meta
-         (3) Introduction / Body / ... (author content with [[Title]] resolved)
-         (4) auto-rendered Neighborhood (mini-graph only — connections are
-             visible in the graph and inline in the body text)
-*/ -}}
-{{- define "main" -}}
-{{- $color := partial "wiki/category-color.html" . -}}
-<article class="post-single wiki-entry" style="--entry-accent: {{ $color }};">
-
-  <div class="wiki-entry-band" aria-hidden="true"></div>
-
-  {{- partial "breadcrumbs.html" . -}}
-
-  <header class="post-header wiki-entry-header">
-    <div class="ou-section-eyebrow wiki-entry-eyebrow">
-      <span class="wiki-entry-dot"></span>Wiki{{ with .Params.categories }} &middot; {{ index . 0 }}{{ end }}
+{{ define "main" }}
+{{- $lang := .Lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $lang2 := cond $zh "en" "zh" -}}
+{{- $lib := site.Data.anima -}}
+{{- $slug := .Params.sense -}}
+{{- $entry := index $lib.terms $slug -}}
+{{- $field := index (where $lib.index.fields "key" $entry.cat) 0 -}}
+{{- $root := printf "/%s/notes/anima-of-geometry/" $lang -}}
+{{- $subheads := cond $zh (slice "" "定义" "例子" "性质" "关联") (slice "" "Definition" "Example" "Properties" "Connections") -}}
+{{- $primary := .Title -}}
+{{- if $entry.other }}{{ $primary = index (split .Title (cond $zh "（" " (")) 0 }}{{ end -}}
+<article class="m-library m-entry" data-entry="{{ $slug }}" data-site="{{ site.Params.discussions.publicBaseURL | default site.BaseURL }}">
+  <header class="m-title">
+    <nav>
+      <a data-back href="/{{ $lang }}/wiki/">{{ partial "notebook/icon.html" (dict "name" "arrow-left") }}{{ if $zh }}数学 Wiki{{ else }}Mathematics Wiki{{ end }}</a>
+      <a class="m-return" href="{{ $root }}read/" hidden></a>
+      <button type="button" data-copy hidden>{{ partial "notebook/icon.html" (dict "name" "copy") }}Copy for Agent</button>
+    </nav>
+    <div class="w-title">
+      <h1>{{ $primary }}{{ if $entry.other }}<span>{{ strings.TrimPrefix $primary .Title }}</span>{{ end }}</h1>
+      <p class="m-trans" lang="{{ $lang2 }}"><a data-translate href="/{{ $lang2 }}/wiki/{{ $slug }}/" hreflang="{{ $lang2 }}">{{ index $entry.title $lang2 }}</a></p>
     </div>
-    <h1 class="post-title wiki-entry-title">{{ .Title }}</h1>
-
-    {{- with .Params.aliases }}
-    <p class="wiki-aliases">
-      Also known as:
-      {{- range $i, $a := . -}}
-        {{- if $i }}, {{ end -}}
-        <em>{{ $a }}</em>
-      {{- end -}}
-    </p>
-    {{- end }}
-
-    {{- with .Description -}}
-      <div class="post-description">{{ . }}</div>
-    {{- end -}}
-
-    <div class="post-meta">
-      {{- with .Date -}}{{ .Format "2006-01-02" }}{{- end -}}
-      {{- with .ReadingTime -}} &middot; {{ . }} min{{- end -}}
-    </div>
+    <a class="w-topic" href="/{{ $lang }}/wiki/?topic={{ $entry.cat }}">{{ index $field.title $lang }}</a>
+    {{ with $entry.other }}
+      <div class="m-alias">{{ if $zh }}另一义项{{ else }}Other sense{{ end }}
+        {{ range . }}<a data-next href="/{{ $lang }}/wiki/{{ . }}/" data-disambiguate>{{ index (index $lib.terms .).title $lang }}</a>{{ end }}
+      </div>
+    {{ end }}
+    {{ with $entry.aliases }}<div class="m-alias">{{ if $zh }}别名{{ else }}Also indexed as{{ end }}　{{ delimit . " · " }}</div>{{ end }}
   </header>
-
-  {{- if and (.Param "ShowToc") (not .Params.disableToc) -}}
-    {{- $toc := .TableOfContents -}}
-    {{- if and $toc (ne $toc "<nav id=\"TableOfContents\"></nav>") -}}
-      <details class="toc" {{ if (.Param "TocOpen") }}open{{ end }}>
-        <summary><span class="details">Table of Contents</span></summary>
-        <div class="inner">{{ $toc }}</div>
-      </details>
-    {{- end -}}
-  {{- end -}}
-
-  <div class="post-content wiki-content">
-    {{ partial "wiki/render-wikilinks.html" .Content | safeHTML }}
-  </div>
-
-  {{- /* ====== Auto-rendered Neighborhood (graph only) ====== */ -}}
-  {{- $neighborhood := partial "wiki/graph-data.html" (dict "scope" "neighborhood" "page" . "depth" 1) -}}
-  {{- $nodeCount := len (index $neighborhood "nodes") -}}
-  <section class="wiki-neighborhood" aria-label="Neighborhood">
-    <h2 class="wiki-neighborhood-heading">Neighborhood</h2>
-    {{- if gt $nodeCount 1 }}
-    <div class="wiki-neighborhood-graph wiki-mini-graph-canvas"
-         data-wiki-graph data-wiki-graph-mode="mini">
-      <script type="application/json" class="wiki-graph-source">{{ $neighborhood | jsonify | safeJS }}</script>
+  <div class="w-reading">
+    <div class="m-text">
+    {{ range $i,$item := $entry.body }}
+      <section class="w-part" id="{{ index (slice "intro" "definition" "example" "properties" "connections") $i }}">
+        {{ if $i }}<h2>{{ index $subheads $i }}</h2>{{ end }}
+        <div>
+          <p>{{ index $item $lang | safeHTML }}</p>
+          {{ if and $entry.diagram (eq (int $entry.section) $i) }}
+            {{ if $entry.prompt }}
+              <details class="m-aside w-try" id="illustration" hidden>
+                <summary>{{ index $entry.prompt $lang | safeHTML }}{{ partial "notebook/icon.html" (dict "name" "chevron-down") }}</summary>
+                <figure class="geo" data-geometry="{{ $entry.diagram }}" hidden></figure>
+              </details>
+            {{ else }}
+              <figure id="illustration" class="geo" data-geometry="{{ $entry.diagram }}" hidden></figure>
+            {{ end }}
+          {{ end }}
+          {{ if eq $i 2 }}
+            {{ with $entry.exampleLink }}
+              <a class="w-see" data-illustration-link href="/{{ $lang }}/wiki/{{ .target }}/?diagram={{ .state }}#illustration">
+                {{- index .caption $lang | safeHTML }} {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}
+              </a>
+            {{ end }}
+          {{ end }}
+          {{ if eq $i 3 }}
+            {{ range $j,$part := $entry.extra }}
+              <details class="m-aside" id="more-{{ add 1 $j }}">
+                <summary>{{ index $part.title $lang | safeHTML }}{{ partial "notebook/icon.html" (dict "name" "chevron-down") }}</summary>
+                {{ range $part.body }}<p>{{ index . $lang | safeHTML }}</p>{{ end }}
+              </details>
+            {{ end }}
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
     </div>
-    <p class="wiki-neighborhood-hint">
-      Drag to rearrange &middot; click a node to open it &middot;
-      <a href="/wiki/graph/">open the full graph &rarr;</a>
-    </p>
-    {{- else }}
-    <p class="wiki-neighborhood-hint">
-      No neighbouring entries yet. Add a <code>[[Title]]</code> reference,
-      or check the <a href="/wiki/graph/">full graph</a>.
-    </p>
-    {{- end }}
-  </section>
-
-  <footer class="post-footer">
-    {{- with .Params.tags -}}
-      <ul class="post-tags">
-        {{- range . -}}
-          <li><a href="{{ (printf "tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a></li>
-        {{- end -}}
-      </ul>
-    {{- end -}}
-  </footer>
-
+    <aside class="w-margin" aria-label="{{ if $zh }}书中位置与相关词条{{ else }}Book locations and related entries{{ end }}">
+      <section class="m-loc">
+        <h2><a href="{{ $root }}">{{ if $zh }}几何生象{{ else }}The Anima of Geometry{{ end }}</a></h2>
+        {{ range $entry.locs }}
+          <div class="m-cite">
+            <a target="_blank" rel="noopener" hreflang="zh" href="{{ .pdf }}">{{ if not .v }}I{{ else }}II{{ end }} · {{ if $zh }}第 {{ .f }} 页{{ else }}p. {{ .f }}{{ end }} {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
+            {{ with .tag }}
+              {{ $t := index $lib.tags . }}
+              <a href="{{ $root }}tags/#{{ . }}"><span>Tag {{ . }}</span> {{ index $t.title $lang | safeHTML }}</a>
+            {{ end }}
+          </div>
+        {{ end }}
+      </section>
+      {{ with $entry.uses }}
+        <section class="m-uses">
+          <h2>{{ if $zh }}正文里的用法{{ else }}In the text{{ end }}</h2>
+          {{ range . }}{{ $tag := index $lib.tags .tag }}
+            <p><a href="{{ $root }}read/{{ with .step }}?step={{ . }}{{ end }}#{{ .tag }}">{{ if not $tag.vol }}I{{ else }}II{{ end }} · {{ index (index $lib.index.kinds $tag.kind) $lang }} {{ $tag.num }}{{ with .step }} · {{ if $zh }}第 {{ . }} 步{{ else }}Step {{ . }}{{ end }}{{ end }}</a> {{ index .note $lang | safeHTML }}</p>
+          {{ end }}
+        </section>
+      {{ end }}
+      <nav class="m-related" aria-label="{{ if $zh }}相关词条{{ else }}Related entries{{ end }}">
+        <h2>{{ if $zh }}相关词条{{ else }}Related entries{{ end }}</h2>
+        {{ range $entry.related }}
+          {{ $r := index $lib.terms . }}{{ if not (in $entry.other .) }}
+            <a href="/{{ $lang }}/wiki/{{ . }}/" data-next{{ if $r.other }} data-disambiguate{{ end }}>{{ index $r.title $lang }} {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a>
+          {{ end }}
+        {{ end }}
+      </nav>
+    </aside>
+  </div>
+  <div class="w-end" hidden>
+    <a href="/{{ $lang }}/wiki/"></a>
+    <button type="button">{{ partial "notebook/icon.html" (dict "name" "copy") }}Copy for Agent</button>
+  </div>
+  {{ partial "notebook/math-copy.html" (dict "lang" $lang "link" false) }}
 </article>
-
-{{- partial "wiki/graph-script.html" . -}}
-{{- end -}}
+{{ range $entry.related }}
+  {{ $r := index $lib.terms . }}
+  <template data-ref="wiki-{{ . }}">
+    <header class="reference-heading">
+      <div class="reference-label">Wiki · {{ index $r.title $lang2 }}</div>
+      <h2 data-reference-title tabindex="-1">{{ index $r.title $lang }}</h2>
+    </header>
+    <div class="prose m-preview"><p>{{ index (index $r.body 1) $lang | safeHTML }}</p>
+    <p>{{ index (index $r.body 2) $lang | safeHTML }}</p></div>
+    <a href="/{{ $lang }}/wiki/{{ . }}/" class="reference-open">{{ if $zh }}读完整词条{{ else }}Read entry{{ end }}</a>
+  </template>
+{{ end }}
+{{ end }}

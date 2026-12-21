@@ -1,0 +1,61 @@
+<template data-use="line" data-target="G2RX">
+  <p>«在命题 1.4.6 中，两张图是 $U=\mathbb A^1_t$ 和 $V=\mathbb A^1_s$，交叠是 $W=\mathbb G_m$，要拼出的是 $\mathbb P^1_S$。¦In Proposition 1.4.6, the charts are $U=\mathbb A^1_t$ and $V=\mathbb A^1_s$. They intersect in $W=\mathbb G_m$ and cover $\mathbb P^1_S$.»</p>
+  <p>«$U$ 漏掉的 $\infty$ 在 $V$ 中恰是 $s=0$，因此满足¦The only point missing from $U$ is $\infty$, which is $s=0$ on $V$. This verifies the »[[G6VK@complement|«闭补条件¦complement condition»]]«。交叠里的 $1$ 给出¦. The section $1$ of the overlap gives »[[G2RX@point|«相容基点¦compatible basepoints»]]«。¦.»</p>
+  <p>«引理给出带基点推出。再把两张图各缩成一点，才得到纬悬。¦The lemma gives the pointed pushout. Contracting the two charts is a separate step that gives the suspension.»</p>
+</template>
+<template data-use="point" data-target="G2RX" data-title="«为什么先选 1¦Why start at 1?»">
+  <p>«$t=s=1$ 满足 $ts=1$，所以两条路都把交叠里的 $1$ 送到 $[1:1]$。这让我们能用引理的带基点部分。¦Since $t=s=1$ satisfies $ts=1$, both paths send $1$ in the overlap to $[1:1]$. This lets us use the pointed part of the lemma.»</p>
+  <p>«若一开始选 $\infty$，$t$ 图里没有它。先用共有的 $1$ 作推出，再沿 $u\mapsto[1:u]$ 换基点就行了。¦The $t$-chart misses $\infty$. First form the pushout at the common point $1$, then use $u\mapsto[1:u]$ to change basepoint.»</p>
+  <a href="#experiment-point" class="a-jump" data-no-preview>«试试把基点改成 ∞¦Try starting at ∞» →</a>
+</template>
+<template data-use="puncture" data-target="G2RX">
+  <p>«在命题 1.4.8 中，$X=\mathbb A^{n-1}\setminus\{0\}$，$Y=\mathbb G_m$。两块开集是 $X\times\mathbb A^1$ 与 $\mathbb A^{n-1}\times Y$，交叠是 $X\times Y$。第一块漏掉的 $\{0\}\times Y$ 完全落在第二块里。¦In Proposition 1.4.8 take $X=\mathbb A^{n-1}\setminus\{0\}$ and $Y=\mathbb G_m$. The opens $X\times\mathbb A^1$ and $\mathbb A^{n-1}\times Y$ intersect in $X\times Y$. The second open contains the whole complement $\{0\}\times Y$ of the first.»</p>
+  <p>«取全 $1$ 的点，便可用引理作带基点推出。这次只收缩仿射因子，两边留下 $X,Y$，得到的是联接。比较¦At the all-ones point the lemma gives a pointed pushout. Here we contract only the affine factors. This leaves $X$ and $Y$ at the ends, giving a join. Compare »[[G2RX@line|«命题 1.4.6 的用法¦its use in Proposition 1.4.6»]]«。¦.»</p>
+</template>
+<template data-use="compatible" data-target="G2RX" data-title="«相容基点用在哪儿¦Where compatibility matters»">
+  <p>«给 $W$ 选一个截面，沿两条箭头送到 $U,V$，再送到 $X$，就有了四个相容的基点。若某个箭头不保基点，原来四个对象仍能组成无基点方块，却不能用这组选择在带基点范畴里作推出。¦A section of $W$ gives points in $U$ and $V$ and a common image in $X$. If an arrow fails to preserve the chosen points, the unpointed square still exists, but these choices do not form a diagram in the pointed category.»</p>
+  <p>«见¦See »[[G2RX@point|«射影直线上的具体选择¦the choice on the projective line»]]«。¦.»</p>
+</template>
+<template data-use="complement" data-target="G6VK" data-title="«为何要看整个闭补¦Why check the whole complement?»">
+  <p>«$U$ 看不到闭补上的点，所以只能由 $V$ 补上它们。若 $V$ 在那里给出两份，交叠 $U\times_X V$ 就没法把这两份认作同一点。¦Only $V$ can supply points missing from $U$. If $V$ supplies two copies there, the overlap $U\times_X V$ cannot identify them.»</p>
+  <p>«例如在实数上取 $U=\mathbb A^1\setminus\{1\}$，$p(y)=y^2$，$V=\mathbb G_m$。$1$ 上方有 $\pm1$ 两点。删去 $-1$，才在闭补上得到同构。¦Over the reals take $U=\mathbb A^1\setminus\{1\}$ and $p(y)=y^2$ on $V=\mathbb G_m$. The fiber over $1$ contains both $1$ and $-1$. Removing $-1$ gives the required isomorphism.»</p>
+  <a href="#experiment-cover" class="a-jump" data-no-preview>«再试试漏掉一点¦What if a point is missing?» →</a>
+</template>
+<template data-use="keep" data-target="G6SU" data-title="«交叠可以一起缩掉吗¦Can the overlap contract too?»">
+  <p>«取 $x=-1,u=1/2$，公式 $1+u(x-1)$ 就等于 $0$。即使在复数上，这个收缩也会走出 $\mathbb G_m$。把两端换成点，仍要保留中间的 $W$，于是在带基点范畴里得到 $\Sigma W$。¦For $x=-1,u=1/2$ the formula $1+u(x-1)$ gives $0$. Even over the complex numbers the contraction leaves $\mathbb G_m$. Replacing the two ends by points leaves $W$ in the middle, giving the suspension $\Sigma W$ in the pointed category.»</p>
+</template>
+<template data-use="descent" data-target="GB2H">
+  <p>«这里已经知道 $\mathcal F$ 是层，只取命题的正向。把方块交给 $\mathcal F$ 得到拉回，而推出 $P$ 的泛性质把同一个拉回写成 $\operatorname{Map}(P,\mathcal F)$。¦Here $\mathcal F$ is already a sheaf, so only the forward implication is needed. The square becomes a pullback under $\mathcal F$. The universal property of the pushout $P$ identifies that pullback with $\operatorname{Map}(P,\mathcal F)$.»</p>
+</template>
+<template data-use="thom" data-target="G2RX">
+  <p>«在推论 1.4.9 中，$\mathbb P^n$ 由 $U=\mathbb P^n\setminus\{0\}$ 和 $V=\mathbb A^n$ 覆盖。$V$ 含有 $U$ 漏掉的原点，交叠正是 $\mathbb A^n\setminus\{0\}$。¦In Corollary 1.4.9, $U=\mathbb P^n\setminus\{0\}$ and $V=\mathbb A^n$ cover $\mathbb P^n$. The origin missing from $U$ belongs to $V$, and the overlap is $\mathbb A^n\setminus\{0\}$.»</p>
+  <p>«这次只需要引理的无基点部分。作完推出，再用左伴随 $(-)_+$ 添不交基点，方块仍是推出，因而两行的余纤维等价。¦Here we need only the unpointed part of the lemma. The left adjoint $(-)_+$ then adds disjoint basepoints and preserves the pushout, so the horizontal cofibers agree.»</p>
+</template>
+<template data-use="zero" data-target="G3FX">
+  <p>«从原点作径向投影，得到 $\mathbb P^n\setminus\{0\}\to\mathbb P^{n-1}$。它是一个线丛的投影，因而是母题等价。零截面与投影复合为恒等，零截面也就给出等价。¦Radial projection from the origin gives a line bundle projection $\mathbb P^n\setminus\{0\}\to\mathbb P^{n-1}$. It is a motivic equivalence. Its composite with the zero section is the identity, so the zero section is an equivalence too.»</p>
+</template>
+<template data-use="shift" data-target="G4NW">
+  <p>«用命题 1.4.8 把原点的补集写成 $S^{2n-1,n}$。我们要算的商再多一次单纯纬悬，因而第一个指标加 $1$，第二个不变。¦Proposition 1.4.8 identifies the punctured affine space with $S^{2n-1,n}$. Passing to the quotient adds a simplicial suspension, so the first index increases by one and the second stays fixed.»</p>
+</template>
+
+<template data-use="circle" data-target="GZGM" data-title="«为什么恰好是一圈？¦Where does the loop come from?»">
+  <p>«卷一先用两条箭头说明怎样粘合。后面的¦The parallel arrows explain which identifications are needed. Then »[[GQX7]]«里，二点集的每个元素各给两个端点之间的一条路。沿一条去，沿另一条回来，就是一个圆周。把二点集换成圆周，推出里就多了整整一圈经线。¦ takes two points and joins them by a path for each element of a two-element set. Go out along one and back along the other. The result is a circle. Replacing that set by a circle gives a full family of meridians.»</p>
+</template>
+<template data-use="contract" data-target="GP5X" data-title="«为什么能把两端各换成一个点？¦Why can we replace the ends by points?»">
+  <p>«投影到一点，再取基点 $1$，复合就是常值映射。$1+u(x-1)$ 把它连到恒等映射，所以投影是同伦等价。命题 1.2.2 把这个结论带进局部化。我们比较两个图表时，交叠上取恒等映射，两端都取投影，三处都是等价，故推出也等价。¦Project to a point and include it at $1$. The composite is constant and $1+u(x-1)$ connects it to the identity. Thus the projection is a homotopy equivalence and Proposition 1.2.2 inverts it. Compare diagrams using the identity on the overlap and the projections at the two ends. This is an equivalence at all three objects, hence on pushouts.»</p>
+</template>
+<template data-use="generic" data-target="GRNN" data-title="«该拿哪个域来试？¦Which field should we test?»">
+  <p>«每个素理想都给出一个点。把 $t$ 当作变量，$x\mapsto t$ 给出一个 $\mathbb R(t)$-值点。若要在同一个域里提升，这次该给出怎样的根？¦Every prime ideal gives a point. With $t$ an indeterminate, $x\mapsto t$ defines an $\mathbb R(t)$-point. What sort of root would lift this point over the very same field?»</p>
+</template>
+<template data-use="missing" data-target="GRNN" data-title="«方块如何给出覆盖？¦How does the square give a cover?»">
+  <p>«先沿 $U$ 提升能提升的点，剩下的恰好全在闭补上。第三条假设在这部分给出同构，所以连剩余域也保持不变。¦Lift every point in $U$ along the inclusion. Exactly the points in the complement remain, and the third hypothesis gives an isomorphism there. In particular it preserves the residue fields.»</p>
+</template>
+<template data-use="both" data-target="GKDC" data-title="«逆命题缺了什么？¦Why does the converse fail?»">
+  <p>«$y^2=1$ 的两个实根已经给了两种合格的提升。覆盖条件只需其中一个，区分方块却要求两个点组成的纤维同构于一个实点。¦Both real roots of $y^2=1$ qualify as lifts. A cover needs only one. For a distinguished square the entire two-point fiber would have to be isomorphic to a single real point.»</p>
+</template>
+<template data-use="descent-line" data-target="GB2H">
+  <p>«将一个母题空间 $Z$ 代入。$Z(\mathbb P^1)$ 就由两份 $Z(\mathbb A^1)$ 和它们到 $Z(\mathbb G_m)$ 的限制算出。取拉回时，在交叠上怎样相合也要保留。¦Apply the test to a motivic space $Z$. This computes $Z(\mathbb P^1)$ from two copies of $Z(\mathbb A^1)$ restricting to $Z(\mathbb G_m)$. The pullback includes the identification of the restrictions.»</p>
+</template>
+<template data-use="parameter" data-target="GP5X">
+  <p>«投影 $\mathbb A^1_S\to S$ 是局部等价。取 $S$ 为测试对象，在每个母题空间 $Z$ 中便有 $Z(S)\simeq Z(\mathbb A^1_S)$。这一步只处理两端，交叠仍是 $\mathbb G_m$。¦The projection $\mathbb A^1_S\to S$ is a local equivalence. In particular for every motivic space $Z$ we get $Z(S)\simeq Z(\mathbb A^1_S)$. This simplifies the two ends only. Their overlap is still $\mathbb G_m$.»</p>
+</template>

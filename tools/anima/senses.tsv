@@ -1,0 +1,381 @@
+# Slug	Chinese	English	Source records in the two glossaries (I or II and printed English term)	Additional book Tags
+abelian-category	Abel 范畴	abelian category	I:abelian category
+accessible-category	可达范畴	accessible category	I:accessible category
+accessible-functor	可达函子	accessible functor	I:accessible functor
+adjunction	伴随	adjunction	I:adjunction
+affine-scheme	仿射概形	affine scheme	I:affine scheme
+affine-space	仿射空间	affine space	I:affine space
+algebraic-functor	代数函子 / 方程函子	algebraic functor / equation functor	I:algebraic functor / equation functor
+anima	生象	anima	I:anima|II:anima
+animated-commutative-ring	生象交换环	animated commutative ring	I:animated commutative ring|I:animated ring
+associated-graded-algebra	相伴分次代数	associated graded algebra	I:associated graded algebra
+associated-graded-object	相伴分次对象	associated graded object	I:associated graded object
+associated-prime-ideal	相伴素理想	associated prime ideal	I:associated prime ideal
+base-change-schemes	基变换（概形）	base change (schemes)	I:base change
+blowup	爆破	blowup (also blow-up)	I:blowup (also blow-up)
+cartesian-arrow	p-拉回态射	cartesian arrow	I:cartesian arrow
+cartesian-fibration	拉回纤维化	cartesian fibration	I:cartesian fibration
+cartesian-square	拉回方块	cartesian square	I:cartesian square
+cartier-divisor	Cartier 除子	Cartier divisor	I:Cartier divisor
+cartier-locus	Cartier 轨迹	Cartier locus	I:Cartier locus
+category	范畴	category	I:category
+category-of-elements	元素范畴	category of elements	I:category of elements
+change-of-rings	环变换	change of rings	I:change of rings
+cocartesian-arrow	p-推出态射	cocartesian arrow	I:cocartesian arrow
+cocartesian-fibration	推出纤维化	cocartesian fibration	I:cocartesian fibration
+cocartesian-square	推出方块	cocartesian square	I:cocartesian square
+coconnective	余连合	coconnective	I:coconnective
+cocycle-condition	上闭链条件	cocycle condition	I:cocycle condition
+codimension	余维数	codimension	I:codimension
+cohesive-morphism	合聚态射	cohesive morphism	I:cohesive morphism
+colimit	余极限	colimit	I:colimit
+comparison-lemma	比较引理	Comparison Lemma	I:Comparison Lemma
+complete-segal-anima	完备 Segal 生象	complete Segal anima	I:complete Segal anima
+connective	连合	connective	I:connective
+conormal-module	余法模	conormal module	I:conormal module
+core	核（范畴论）	core (categories)	I:core
+cosimplicial-object	余单纯对象	cosimplicial object	I:cosimplicial object
+cotangent-complex	余切复形	cotangent complex	I:cotangent complex
+cotangent-module	余切模	cotangent module	I:cotangent module
+cycle	圈	cycle	I:cycle
+deformation-to-the-normal-cone	形变到法锥	deformation to the normal cone	I:deformation to the normal cone
+depth	深度	depth	I:depth
+derived-affine-scheme	导出仿射概形	derived affine scheme	I:derived affine scheme
+derived-blowup	导出爆破	derived blowup	I:derived blowup
+derived-category	导出范畴	derived category	I:derived category
+derived-deformation-to-the-normal-bundle	导出形变到法丛	derived deformation to the normal bundle	I:derived deformation to the normal bundle
+derived-prestack	导出预叠	derived prestack	I:derived prestack
+derived-rees-algebra	导出 Rees 代数	derived Rees algebra	I:derived Rees algebra
+derived-rees-filtration	导出 Rees 滤链	derived Rees filtration	I:derived Rees filtration
+derived-scheme	导出概形	derived scheme	I:derived scheme|II:derived scheme
+descendable-algebra	可下降代数	descendable algebra	I:descendable algebra
+descent-datum	下降数据	descent datum	I:descent datum
+diagram	图表	diagram	I:diagram
+discrete-valuation-ring-dvr	离散赋值环	discrete valuation ring (DVR)	I:discrete valuation ring (DVR)
+dual-numbers	对偶数环	ring of dual numbers	I:dual numbers, ring of
+effective-cartier-divisor	有效 Cartier 除子	effective Cartier divisor	I:effective Cartier divisor
+effective-descent	有效下降	effective descent	I:effective descent
+effective-virtual-cartier-divisor	有效虚拟 Cartier 除子	effective virtual Cartier divisor	I:effective virtual Cartier divisor
+enriched-category	充实范畴	enriched category	I:enriched category
+etale-morphism	平展态射	étale morphism	I:étale morphism|II:étale morphism
+eventually-surjective	幂次满射	eventually surjective	I:eventually surjective
+exact-triangle	正合三角	exact triangle	I:exact triangle
+exceptional-divisor	例外除子	exceptional divisor	I:exceptional divisor
+extension-of-scalars	纯量扩张	extension of scalars	I:extension of scalars
+fat-point	加厚点	fat point	I:fat point
+filtered-category	滤过范畴	filtered category	I:filtered category
+filtered-colimit	滤过余极限	filtered colimit	I:filtered colimit
+filtration	滤链	filtration	I:filtration
+finite-presentation	有限表现	finite presentation	I:finite presentation
+finite-type	有限型	finite type	I:finite type
+flag-scheme	旗概形	flag scheme	I:flag scheme
+flasque	松弛	flasque (also flabby)	I:flasque (also flabby)
+formal-smoothness	形式光滑性	formal smoothness	I:formal smoothness
+formally-prim	形式原紧	formally prim	I:formally prim
+fpqc-covering	fpqc 覆盖	fpqc covering	I:fpqc covering
+frame	架	frame	I:frame
+full-subcategory	满子范畴	full subcategory	I:full subcategory
+function-field	函数域	function field	I:function field
+functor	函子	functor	I:functor
+functor-of-points-viewpoint	函子观点	functor-of-points viewpoint	I:functor-of-points viewpoint
+generic-point	泛点	generic point	I:generic point
+geometric-realization-functors	几何实现（代数函子）	geometric realization (algebraic functors)	I:geometric realization
+global-sections	整体截面	global sections	I:global sections
+gluing-datum	粘合数据	gluing datum	I:gluing datum
+going-down-property	下行性质	going-down property	I:going-down property
+going-up-property	上行性质	going-up property	I:going-up property
+grassmannian	Graßmann 形	Graßmannian	I:Graßmannian
+grothendieck-construction	Grothendieck 构造	Grothendieck construction	I:Grothendieck construction
+grothendieck-topology	Grothendieck 拓扑	Grothendieck topology	I:Grothendieck topology
+higher-category	高阶范畴	higher category	I:higher category
+homogeneous-localization	齐次局部化	homogeneous localization	I:homogeneous localization
+homogenization	齐次化	homogenization	I:homogenization
+homotopy-coherent	同伦相容	homotopy-coherent	I:homotopy-coherent
+i-local-module	I-局部模	I-local module	I:I-local module
+i-nilpotent-module	I-幂零模	I-nilpotent module	I:I-nilpotent module
+immersion	浸入	immersion	I:immersion
+infinitesimal-thickening	无穷小加厚	infinitesimal thickening	I:infinitesimal thickening
+infinity-one-category	(∞,1)-范畴	(∞,1)-category	I:(∞,1)-category
+integral-scheme	整概形	integral scheme	I:integral scheme
+irrelevant-ideal	无关理想	irrelevant ideal	I:irrelevant ideal
+jet-functor	射流函子	jet functor	I:jet functor
+kahler-differentials	Kähler 微分	Kähler differentials	I:Kähler differentials
+kan-extension	Kan 延拓	Kan extension	I:Kan extension
+left-fibration	左纤维化	left fibration	I:left fibration
+limit	极限	limit	I:limit
+line-over-a-ring	环上的线	line over a ring	I:line over a ring|I:R-line
+local-complete-intersection-morphism	局部完全交态射	local complete intersection morphism	I:local complete intersection morphism|II:local complete intersection (lci)
+locale	位象	locale	I:locale
+locally-of-finite-presentation	局部有限表现	locally of finite presentation	I:locally of finite presentation
+locally-of-finite-type	局部有限型	locally of finite type	I:locally of finite type
+locally-ringed-space	局部环化空间	locally ringed space	I:locally ringed space
+locus	轨迹	locus (plural loci)	I:locus (plural loci)
+motivic	母题	motivic	I:motivic
+motivic-homotopy-theory	母题同伦论	motivic homotopy theory	I:motivic homotopy theory|II:motivic homotopy theory|II:motivic homotopy theory
+-n-k-category	(n,k)-范畴	(n,k)-category	I:(n,k)-category
+naive-cech-complex	朴素 Čech 复形	naïve Čech complex	I:naïve Čech complex
+natural-transformation	自然变换	natural transformation	I:natural transformation
+nerve-category	脉（范畴）	nerve (categories)	I:nerve
+noetherian	Noether	Noetherian	I:Noetherian
+noetherian-scheme	Noether 概形	Noetherian scheme	I:Noetherian scheme
+non-vanishing-locus	非零化轨迹	non-vanishing locus	I:non-vanishing locus
+normal-cone	法锥	normal cone	I:normal cone
+normal-scheme	正规概形	normal scheme	I:normal scheme
+normalization	正规化	normalization	I:normalization
+open-cover	开覆盖	open cover	I:open cover
+open-subfunctor	开子函子	open subfunctor	I:open subfunctor
+ordinary-category	经典范畴	ordinary category	I:ordinary category
+overcategory	俯范畴	overcategory (slice category)	I:overcategory (slice category)
+picard-group	Picard 群	Picard group	I:Picard group
+plucker-embedding	Plücker 嵌入	Plücker embedding	I:Plücker embedding
+presentable-category	可表现范畴	presentable category	I:presentable category|II:presentable category
+presheaf	预层	presheaf	I:presheaf
+prestack	预叠	prestack	I:prestack
+pretopology	预拓扑	pretopology	I:pretopology
+prim-schemes	原紧（概形态射）	prim (scheme morphisms)	I:prim morphism|I:primitive properness|I:primness
+principal-open	主开（主开子函子）	principal open	I:principal open
+pro-constant-cosimplicial-object	pro-常值余单纯对象	pro-constant cosimplicial object	I:pro-constant cosimplicial object
+product	积	product	I:product
+projective-closure	射影闭包	projective closure	I:projective closure
+projective-scheme	射影概形	projective scheme	I:projective scheme
+projective-space	射影空间	projective space	I:projective space
+proper-morphism	紧合态射	proper morphism	I:proper morphism|II:proper morphism
+prufer-pair	Prüfer 对	Prüfer pair	I:Prüfer pair
+pseudolimit	2-极限	pseudolimit	I:pseudolimit
+pullback-category	拉回（范畴论）	pullback (category theory)	I:pullback
+pushout	推出	pushout	I:pushout
+quasi-affine-scheme	拟仿射概形	quasi-affine scheme	I:quasi-affine scheme
+quasi-coherent-module	拟凝聚模	quasi-coherent module	I:quasi-coherent module
+quasi-coherent-sheaf	拟凝聚层	quasi-coherent sheaf	I:quasi-coherent sheaf
+quasi-projective-scheme	拟射影概形	quasi-projective scheme	I:quasi-projective scheme
+quasi-smooth-closed-immersion	拟光滑闭浸入	quasi-smooth closed immersion	I:quasi-smooth closed immersion|II:quasi-smooth closed immersion
+quotient-line	商线	quotient line	I:quotient line
+r-point	R-点	R-point	I:R-point
+reduced-scheme	既约概形	reduced scheme	I:reduced scheme
+reduction	既约化	reduction	I:reduction
+rees-algebra	Rees 代数	Rees algebra	I:Rees algebra
+regular-closed-immersion	正则闭浸入	regular closed immersion	I:regular closed immersion
+regular-scheme	正则概形	regular scheme	I:regular scheme
+relative-proj	相对 Proj	relative Proj	I:relative Proj
+relative-spec	相对 Spec	relative Spec	I:relative Spec
+restriction-of-scalars	纯量限制	restriction of scalars	I:restriction of scalars
+retract	收缩核	retract	I:retract
+right-fibration	右纤维化	right fibration	I:right fibration
+ring-action	环作用	ring action	I:ring action
+saturation	饱和化	saturation	I:saturation
+schematic-morphism	可由概形表示的态射	schematic morphism	I:schematic morphism
+schematically-dense	概形论稠密	schematically dense	I:schematically dense
+scheme	概形	scheme	I:scheme
+segal-condition	Segal 条件	Segal condition	I:Segal condition
+separated-morphism	分离态射	separated morphism	I:separated morphism
+serre-twist	Serre 扭曲	Serre twist	I:Serre twist
+sheaf	层	sheaf	I:sheaf
+sheafification	层化	sheafification	I:sheafification
+sifted-cocompletion	筛余完备化	sifted cocompletion	I:sifted cocompletion|II:sifted cocompletion
+sifted-colimit	筛余极限	sifted colimit	I:sifted colimit|II:sifted colimit
+simplex	单形	simplex	I:simplex
+simplicial-anima	单纯生象	simplicial anima	I:simplicial anima
+simplicial-object	单纯对象	simplicial object	I:simplicial object
+simplicial-set	单纯集合	simplicial set	I:simplicial set
+site	景	site	I:site|II:site
+smash-product	缩积	smash product	I:smash product|II:smash product
+smooth-morphism	光滑态射	smooth morphism	I:smooth morphism
+sober-spatial	清醒空间 / 空间位象	sober space / spatial locale	I:sober space / spatial locale
+soberification	清醒化	soberification	I:soberification
+solution-functor	解函子	solution functor	I:solution functor
+spectral-space	谱空间	spectral space	I:spectral space
+specialization-generalization	特化 / 泛化	specialization / generalization	I:specialization / generalization
+square-zero-extension	平方为零扩张	square-zero extension	I:square-zero extension
+square-zero-thickening	平方为零加厚	square-zero thickening	I:square-zero thickening
+stable-category	稳定范畴	stable category	I:stable category
+stack-set-valued	集合值的叠	stack (set-valued)	I:stack (set-valued)
+stack-category-valued	范畴值的叠	stack (category-valued)	I:stack (category-valued)
+stalk	茎	stalk	I:stalk
+standard-etale-algebra	标准平展代数	standard étale algebra	I:standard étale algebra
+static-left-fibration	静止左纤维化	static left fibration	I:static left fibration
+static-module	静止模	static module	I:static module
+static-object	静止对象 / 0-截断对象	static object / 0-truncated object	I:static object / 0-truncated object
+static-right-fibration	静止右纤维化	static right fibration	I:static right fibration
+straightening	直化	straightening	I:straightening
+strict-transform	严格变换	strict transform	I:strict transform
+submersive	浸没	submersive	I:submersive
+suspension	纬悬	suspension	I:suspension functor|II:suspension
+syntomic-morphism	合割态射	syntomic morphism	I:syntomic morphism
+t-structure	t-结构	t-structure	I:t-structure
+tautological-line-bundle	重言线丛	tautological line bundle	I:tautological line bundle
+thickening	加厚	thickening	I:thickening
+tor-independence	Tor-无关性	Tor-independence	I:Tor-independence
+total-category	全范畴	total category	I:total category
+total-transform	全变换	total transform	I:total transform
+totalization	整体化	totalization	I:totalization
+undercategory	仰范畴	undercategory (coslice category)	I:undercategory (coslice category)
+universal-element	万有元	universal element	I:universal element
+universal-injectivity	泛单	universal injectivity	I:universal injectivity
+universal-property	泛性质（万有性质）	universal property	I:universal property
+universally-closed	泛闭	universally closed	I:universally closed
+unramified-morphism	非分歧态射	unramified morphism	I:unramified morphism
+unstraightening	反直化	unstraightening	I:unstraightening
+valuation-ring	赋值环	valuation ring	I:valuation ring
+valuative-criterion	赋值判别法	valuative criterion	I:valuative criterion
+vanishing-locus	零化轨迹	vanishing locus	I:vanishing locus
+virtual-blowup	虚拟爆破	virtual blowup	I:virtual blowup
+weil-divisor	Weil 除子	Weil divisor	I:Weil divisor
+yoneda-lemma	Yoneda 引理	Yoneda lemma	I:Yoneda lemma
+zariski-codescent	Zariski 余下降	Zariski codescent	I:Zariski codescent
+zariski-local-epimorphism	Zariski-局部满态射	Zariski-local epimorphism	I:Zariski-local epimorphism
+framing	标架	framing	II:framing
+framed-correspondence	标架对应	framed correspondence	II:framed correspondence
+framed-motivic-space	标架母题空间	framed motivic space	II:framed motivic space
+abstract-blow-up-square	抽象爆破方块	abstract blow-up square	II:abstract blow-up square
+purity-transformation	纯性变换	purity transformation	II:purity transformation
+pointed-motivic-space	带基点母题空间	pointed motivic space	II:pointed motivic space
+algebraic-cobordism	代数配边	algebraic cobordism	II:algebraic cobordism
+simplicial-circle	单纯圆周	simplicial circle	II:simplicial circle
+orientation	定向	orientation	II:orientation
+symmetric-sequence	对称序列	symmetric sequence	II:symmetric sequence
+symmetric-monoidal-category	对称幺半范畴	symmetric monoidal category	II:symmetric monoidal category
+dualizing-complex	对偶化复形	dualizing complex	II:dualizing complex
+normal-bundle	法丛	normal bundle	II:normal bundle
+normal-framing	法向标架	normal framing	II:normal framing
+norm-functor	范数函子	norm functor	II:norm functor
+equational-framing	方程标架	equational framing	II:equational framing
+nonconnective-k-theory	非连合 K-理论	nonconnective K-theory	II:nonconnective K-theory
+graded-determinant	分次行列式	graded determinant	II:graded determinant
+valuative-dimension	赋值维数	valuative dimension	II:valuative dimension
+smooth-purity	光滑纯性	smooth purity	II:smooth purity
+2-category-of-kernels	核 2-范畴	2-category of kernels	II:2-category of kernels
+loop-space	环路空间	loop space	II:loop space
+phantom-map	幻影映射	phantom map	II:phantom map
+elementary-blow-up-excision	基本爆破切除	elementary blow-up excision	II:elementary blow-up excision
+fundamental-class	基本类	fundamental class	II:fundamental class
+base-change-operations	基变换（六函子）	base change (six operations)	II:base change
+geometric-setup	几何框架	geometric setup	II:geometric setup
+geometric-realization-simplicial	几何实现（单纯对象）	geometric realization (simplicial objects)	II:geometric realization
+recollement	胶合	recollement	II:recollement
+compact-projective-object	紧投射对象	compact projective object	II:compact projective object
+static-anima	静止生象	static anima	II:static anima
+localization-axiom	局部化公理	localization axiom	II:localization axiom
+absolute-purity	绝对纯性	absolute purity	II:absolute purity
+representable-presheaf	可表预层	representable presheaf	II:representable presheaf
+smoothable	可光滑化	smoothable	II:smoothable
+invertible-object	可逆对象	invertible object	II:invertible object
+pullback-functor	拉回（六函子）	pullback (six operations)	II:pullback
+exceptional-pullback	例外拉回	exceptional pullback	II:exceptional pullback
+exceptional-pushforward	例外前推	exceptional pushforward	II:exceptional pushforward
+connective-k-theory	连合 K-理论	connective K-theory	II:connective K-theory
+join	联接	join	II:join
+lisse-object	lisse 对象	lisse object	II:lisse object
+six-functor-formalism	六函子理论	six-functor formalism	II:six-functor formalism
+cech-nerve	脉（Čech 脉）	nerve (Čech nerve)	II:nerve (e.g. Čech nerve)
+derived-category-of-motives	母题导出范畴	derived category of motives	II:derived category of motives
+motivic-equivalence	母题等价	motivic equivalence	II:motivic equivalence
+motivic-localization	母题局部化	motivic localization	II:motivic localization
+motivic-space	母题空间	motivic space	II:motivic space
+motivic-setup	母题框架	motivic setup	II:motivic setup
+motivic-spectrum	母题谱	motivic spectrum	II:motivic spectrum
+motivic-cohomology	母题上同调	motivic cohomology	II:motivic cohomology
+motivic-recognition-principle	母题识别原理	motivic recognition principle	II:motivic recognition principle
+torsor	挠子	torsor	II:torsor
+quasi-smooth-blow-up-excision	拟光滑爆破切除	quasi-smooth blow-up excision	II:quasi-smooth blow-up excision
+quasi-compact-and-quasi-separated	拟紧拟分离	quasi-compact and quasi-separated	II:quasi-compact and quasi-separated
+pushforward	前推	pushforward	II:pushforward
+very-effective-motivic-spectrum	强有效母题谱	very effective motivic spectrum	II:very effective motivic spectrum
+slice	切片	slice	II:slice
+slice-filtration	切片滤链	slice filtration	II:slice filtration
+slice-tower	切片塔	slice tower	II:slice tower
+tangential-framing	切向标架	tangential framing	II:tangential framing
+distinguished-square	Nisnevich 方块	Nisnevich square	II:distinguished square
+interval-object	区间对象	interval object	II:interval object
+desuspension	去纬悬	desuspension	II:desuspension
+group-completion	群完备化	group completion	II:group completion
+grouplike	群状	grouplike	II:grouplike
+three-functor-formalism	三函子理论	three-functor formalism	II:three-functor formalism
+sifted-category	筛范畴	sifted category	II:sifted category
+cohomologically-smooth	上同调光滑	cohomologically smooth	II:cohomologically smooth
+cohomologically-proper	上同调紧合	cohomologically proper	II:cohomologically proper
+cohomologically-etale	上同调平展	cohomologically étale	II:cohomologically étale
+projective-bundle-formula	射影丛公式	projective bundle formula	II:projective bundle formula
+span	伸展	span	II:span
+animation	生象化	animation	II:animation
+suitable-decomposition	适当分解	suitable decomposition	II:suitable decomposition
+restricted-object	受限对象	restricted object	II:restricted object
+bivariant-class	双变类	bivariant class	II:bivariant class
+ambidexterity	双手性	ambidexterity	II:ambidexterity
+spitzweck-s-motivic-cohomology-spectrum	Spitzweck 的母题上同调谱	Spitzweck’s motivic cohomology spectrum	II:Spitzweck’s motivic cohomology spectrum
+tate-circle	Tate 圆周	Tate circle	II:Tate circle
+thom-space	Thom 空间	Thom space	II:Thom space
+thom-twist	Thom 扭转	Thom twist	II:Thom twist
+thom-spectrum	Thom 谱	Thom spectrum	II:Thom spectrum
+homotopy-purity	同伦纯性	homotopy purity	II:homotopy purity
+weil-restriction	Weil 限制	Weil restriction	II:Weil restriction
+stable-motivic-homotopy-category	稳定母题同伦范畴	stable motivic homotopy category	II:stable motivic homotopy category
+suave	温滑	suave	II:suave
+coefficient-system	系数体系	coefficient system	II:coefficient system
+deformation-to-the-normal-bundle	形变到法丛	deformation to the normal bundle	II:deformation to the normal bundle
+formal-group-law	形式群律	formal group law	II:formal group law
+virtual-vector-bundle	虚向量丛	virtual vector bundle	II:virtual vector bundle
+virtual-rank	虚秩	virtual rank	II:virtual rank
+infinity-topos	意象	∞-topos	II:∞-topos
+finite-syntomic-morphism	有限合割态射	finite syntomic morphism	II:finite syntomic morphism
+finitary-sheaf	有限性层	finitary sheaf	II:finitary sheaf
+effective-cover	有效覆盖	effective cover	II:effective cover
+effective-motivic-spectrum	有效母题谱	effective motivic spectrum	II:effective motivic spectrum
+colocalization	余局部化	colocalization	II:colocalization
+prim-kernels	原紧（核 2-范畴）	prim (2-category of kernels)	II:prim
+smashing-localization	张量局部化	smashing localization	II:smashing localization
+transfer	转移	transfer	II:transfer
+tate-object	Tate 对象	Tate object		G9TA G7QF
+motivic-sphere	母题球面	motivic sphere		G3BN G9RK
+compatible-basepoints	相容基点	compatible basepoints		G2RX G7QF
+cofiber	余纤维	cofiber		GQ59 G7TH
+wedge	楔和	wedge sum		G1PT G4NW
+projective-line	射影直线	projective line		G3AJ G7QF
+nisnevich-cover	Nisnevich 覆盖	Nisnevich cover		GVFH GRNN
+punctured-affine-space	挖点仿射空间	punctured affine space		G4NW G7TH
+a1-homotopy	仿射直线同伦	𝔸¹-homotopy		GMDG G7QF
+affine-bundle	仿射丛	affine space bundle		G3FX G7TH
+disjoint-basepoint	不交基点	disjoint basepoint		G1PT G7TH
+affine-line	仿射直线	affine line		G3AJ GMDG
+zariski-square	Zariski 方块	Zariski square		G6VK G2RX
+betti-realization	Betti 实现	Betti realization		G2BE G8MN GCF2
+tate-twist	Tate 扭转	Tate twist		G2BE G3BN
+multiplicative-group	乘法群	multiplicative group		G6S2 G3AJ G3BN
+residue-field	剩余域	residue field		GPED GRNN
+closed-point	闭点	closed point		G8V6 G2YR
+prime-ideal	素理想	prime ideal		GWFT GGK7
+nilpotent	幂零元	nilpotent element		G6UH G9JJ
+ring-localization	局部化（交换环）	localization (rings)		G9ZR GVRQ
+tensor-product	张量积（模）	tensor product (modules)		GAN5 G3UZ
+equalizer	等化子	equalizer		GZGM
+coequalizer	余等化子	coequalizer		GZGM
+fiber	纤维（范畴论）	fiber (categories)		GQ59
+scheme-fiber	纤维（概形）	fiber (schemes)		GKDC G8LM
+tangent-space	切空间	tangent space		GTYX GBYY
+cotangent-space	余切空间	cotangent space		GEY5 GU6C
+terminal-object	终对象	terminal object		GKMF
+initial-object	始对象	initial object		GKMF
+prime-spectrum	素谱	prime spectrum		GWFT GGK7
+open-immersion	开浸入	open immersion		GCKY G6VK
+closed-immersion	闭浸入	closed immersion		GCKY
+vector-bundle	向量丛	vector bundle		GWK5 G26N
+derivation	导子	derivation		G3VM GKSG
+kernel	核（代数）	kernel (algebra)		GCP8 GGVL
+coproduct	余积	coproduct		GAQS GM7E
+flatness	平坦性	flatness		GMVX GCP8
+exact-sequence	正合列	exact sequence		GGVL GBUH
+derived-tensor-product	导出张量积	derived tensor product		GMH3 G2V4
+zero-object	零对象	zero object		GKMF GQ59
+faithfully-flat	忠实平坦	faithfully flat		GYCP G9A6
+cokernel	余核	cokernel		GGVL GDTF
+zero-divisor	零因子	zero divisor		GZ6B G2VZ
+regular-sequence	正则序列	regular sequence		G2VZ GHJJ
+finite-locally-free-module	有限局部自由模	finite locally free module		GHUX G26N
+perfect-complex	完美复形	perfect complex		G6C7 GG7L
+grothendieck-group	Grothendieck 群	Grothendieck group		GG7L GX9D
+contractibility	可缩性	contractibility		GMDG G7QF
+henselization	Hensel 化	henselization		GMSW
+compact-object	紧对象	compact object		GHES GY5D
+dualizable-object	可对偶对象	dualizable object		GY6P GRND
+category-localization	局部化（范畴论）	localization (categories)		GQRQ GMDG
+bott-element	Bott 元	Bott element		GUBC GVLQ GTGN
+homotopy-pushout	同伦推出	homotopy pushout		GQX7 G2RX G7QF

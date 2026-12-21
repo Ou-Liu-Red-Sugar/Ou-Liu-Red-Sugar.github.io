@@ -1,0 +1,62 @@
+<article id="G4NW" data-page data-proof-page>
+  {{head:G4NW}}
+  <div class="a-statement" data-summary>{{statement:G4NW}}</div>
+  {{modes}}
+  <div class="a-map" data-graph hidden>
+    <div class="a-muted">$n\ge 2,\quad X=\mathbb A^{n-1}\setminus\{0\},\quad Y=\mathbb G_m$</div>
+    <div class="a-graph" aria-label="«命题 1.4.8 的证明依赖¦Dependencies in Proposition 1.4.8»">
+      <button data-node="0">«开覆盖¦Cover»<span>$U=X\times\mathbb A^1$</span><span>$V=\mathbb A^{n-1}\times Y$</span></button>
+      <button data-node="1">«引理 1.4.2¦Lemma 1.4.2»<span>$W=X\times Y$</span><span>$(1,\ldots,1)\in W$</span></button>
+      {{merge}}
+      <button data-node="1" class="a-result">«带基点推出¦Pointed pushout»<span>$U\sqcup_W V$</span></button>
+      <button data-node="2">«收缩仿射因子¦Contract affine factors»<span>$U\simeq X,\ V\simeq Y$</span></button>
+      {{merge}}
+      <button data-node="2" class="a-result">«联接¦Join»<span>$X*Y\simeq\Sigma(X\wedge Y)$</span></button>
+      <button data-node="3">«归纳假设¦Induction»<span>$X\simeq S^{2n-3,n-1}$</span></button>
+      {{finish}}
+      <button data-node="3" class="a-goal">$\mathbb A^n\setminus\{0\}\simeq S^{2n-1,n}$</button>
+    </div>
+  </div>
+  <div class="a-reading">
+    <section data-step="0">
+      <p data-v="intuition">«从仿射直线挖去原点，就得到了 Tate 圆周 $\mathbb G_m$。再多一个坐标呢？把一组坐标写成 $(x,y)$，其中 $y$ 是最后一个坐标。要避开原点，只要前一组坐标不全为零，或是最后一个坐标不为零。于是有两块开集。¦Removing the origin from the affine line leaves the Tate circle $\mathbb G_m$. What changes when we add one more coordinate? Write a tuple as $(x,y)$, with $y$ the last coordinate. We avoid the origin if the first block is nonzero or the last coordinate is nonzero. These two conditions give us two open sets.»</p>
+      <p data-v="brief">«对 $n$ 归纳。$n=1$ 时即 $\mathbb G_m=S^{1,1}$。对 $n\ge2$，用前 $n-1$ 个坐标不全为零和末坐标非零的两个开集覆盖。¦Induct on $n$. For $n=1$ we have $\mathbb G_m=S^{1,1}$. For $n\ge2$, cover by the open where the first $n-1$ coordinates do not all vanish and the open where the last coordinate is nonzero.»</p>
+      $$X=\mathbb A^{n-1}\setminus\{0\},\qquad Y=\mathbb G_m.$$
+      $$U=X\times\mathbb A^1,\qquad V=\mathbb A^{n-1}\times Y.$$
+      <p data-v="intuition">«取 $n=2$。把 $(-1,-1)$ 的末坐标沿直线移到 $1$，中途会经过 $(-1,0)$。这条路始终在 $U$ 里，却走出了 $V$。所以我们能在 $U$ 里随意收缩末坐标，在交叠中还得保留它。¦For $n=2$, move the last coordinate of $(-1,-1)$ along a line to $1$. We pass through $(-1,0)$. The path stays in $U$ but leaves $V$. We are free to contract the last coordinate in $U$, but we must keep it on the overlap.»</p>
+    </section>
+    <section id="G4NW-use" data-step="1">
+      <p data-v="intuition">«两个条件都满足的地方就是 $W=U\cap V=X\times Y$。取各坐标都是 $1$ 的点，四个角就有了相容基点。和 ¦Both conditions hold on $W=U\cap V=X\times Y$. The all-ones point gives compatible basepoints at all four corners. As in »[[G7QF]]« 一样，¦, »[[G2RX@puncture]]« 让我们在 $\mathsf H_*(S)$ 里作推出。¦ gives a pushout in $\mathsf H_*(S)$.»</p>
+      <p data-v="brief">«取共同基点 $(1,\ldots,1)$。由¦Use the common basepoint $(1,\ldots,1)$. By »[[G2RX@puncture]]«，下图在 $\mathsf H_*(S)$ 中是推出方块。¦ the square is a pushout in $\mathsf H_*(S)$.»</p>
+      {{square-puncture}}
+    </section>
+    <section data-step="2">
+      <p data-v="intuition">«上一次，两张图都能缩成一点。这次在左下角可以忘掉末坐标，却要保留 $X$。在右上角可以忘掉前一组坐标，却要保留 $Y$。于是交叠向两边的映射恰好是两个投影。¦Last time both charts contracted to points. Here we can forget the last coordinate in the lower left, leaving $X$. In the upper right we can forget the first block, leaving $Y$. The two maps out of the overlap become the projections.»</p>
+      <p data-v="brief">«收缩两边的仿射空间因子，得到联接 $X*Y$，即下列图表的推出。¦Contract the affine factors. The result is the join $X*Y$, the pushout of the span»</p>
+      $$X\longleftarrow X\times Y\longrightarrow Y.$$
+      <details class="a-subproof"><summary>«投影给出的等价怎样和交叠相容？¦How are the projections compatible with the overlap?»</summary>
+        <p>«左端把 $(x,y)$ 送到 $x$，截面取 $x\mapsto(x,1)$。从恒等到“先投影再取截面”的同伦为¦The left projection sends $(x,y)$ to $x$. Use the section $x\mapsto(x,1)$. A homotopy from the identity to projection followed by the section is»</p>
+        $$(x,y,s)\longmapsto (x,(1-s)y+s).$$
+        <p>«右端对前一组坐标逐个作同样的收缩。把两条投影分别与交叠的包含复合，正好得到 $W$ 到 $X$ 和 $Y$ 的投影。于是新旧两个图表之间的比较在中间取恒等，在两端取投影，三个位置上都是母题等价。¦On the right apply the same contraction to each coordinate of the first block. Composing the two projections with the overlap inclusions gives the projections from $W$ to $X$ and $Y$. The comparison of spans is the identity in the middle and a projection at either end, a motivic equivalence at all three positions.»</p>
+      </details>
+      <p data-v="intuition">«这个推出叫作 $X$ 和 $Y$ 的联接。我们想把它和缩积联系起来。缩积要从 $X\times Y$ 里压掉 $X\vee Y$，也就是两条坐标轴 $X\times\{*\}$ 和 $\{*\}\times Y$。若只留下这两条轴，两端还会粘出什么？¦This pushout is the join of $X$ and $Y$. To relate it to the smash product, we need to collapse $X\vee Y$ inside $X\times Y$, that is, the two axes $X\times\{*\}$ and $\{*\}\times Y$. What would we get if we glued along just these axes?»</p>
+      <div class="a-rows" role="img" aria-label="«从上行楔和到下行积，中央取两轴的包含，两端取恒等映射。¦The wedge above maps into the product below by inclusion of the axes. The outer maps are identities.»">
+        <span>$X$</span><span>$\longleftarrow$</span><span>$X\vee Y$</span><span>$\longrightarrow$</span><span>$Y$</span>
+        <span>$\Vert$</span><span></span><span>$\downarrow$</span><span></span><span>$\Vert$</span>
+        <span>$X$</span><span>$\longleftarrow$</span><span>$X\times Y$</span><span>$\longrightarrow$</span><span>$Y$</span>
+      </div>
+      <p>«上行是 $X\leftarrow X\to *$ 与 $*\leftarrow Y\to Y$ 的逐项楔和。两行各自的推出都是一点，所以上行的推出也是一点。¦The upper span is the pointwise wedge of $X\leftarrow X\to *$ and $*\leftarrow Y\to Y$. Each of these has pushout a point, so the upper span also has pushout a point.»</p>
+      <p>«现在逐列取余纤维。两端是恒等映射，取完都只剩一点。中间恰好把两条轴压成一点，于是得到¦Now take cofibers down the columns. The two identities leave a point at either end. The middle column collapses the axes, leaving»</p>
+      $$*\longleftarrow X\wedge Y\longrightarrow *.$$
+      <p>«这个图表的推出就是 $\Sigma(X\wedge Y)$。取余纤维与作推出都是取余极限，可以交换次序。若先沿两行作推出，再取余纤维，算的就是 $*\to X*Y$ 的余纤维，仍是 $X*Y$。所以¦Its pushout is $\Sigma(X\wedge Y)$. Taking cofibers and forming pushouts are both colimits, so we can reverse their order. Taking the row pushouts first gives $*\to X*Y$, whose cofiber is $X*Y$ itself. Thus»</p>
+      $$X*Y\simeq\Sigma(X\wedge Y).$$
+    </section>
+    <section data-step="3">
+      <p>«由归纳假设，$X\simeq S^{2n-3,n-1}$。再与 $Y=S^{1,1}$ 作缩积，取一次纬悬，便得¦By induction $X\simeq S^{2n-3,n-1}$. Smash with $Y=S^{1,1}$ and suspend once to obtain»</p>
+      $$\mathbb A^n\setminus\{0\}\simeq\Sigma(X\wedge Y)\simeq S^{2n-1,n}.$$
+    </section>
+  </div>
+  <p class="a-after">«挖掉原点得到 $S^{2n-1,n}$。反过来，在 $\mathbb A^n$ 中把原点的补集压成一点，便多出一次单纯纬悬，得到 $S^{2n,n}$。¦Removing the origin gives $S^{2n-1,n}$. Conversely, collapsing its complement inside $\mathbb A^n$ gives one more simplicial suspension, hence $S^{2n,n}$.»</p>
+  <div class="a-folio"><button data-friend="xi" aria-label="«夕和第 17 页¦Xi and page 17»"><img loading="lazy" src="/notebook/anima/xi.png" alt="«吃爆米花的夕¦Xi eating popcorn»"><span>17</span></button></div>
+  <div class="a-end"><a href="#G7QF">← «命题 1.4.6¦Proposition 1.4.6»</a><a href="#G7TH">«推论 1.4.9 · Thom 空间¦Corollary 1.4.9 · Thom spaces» →</a></div>
+</article>

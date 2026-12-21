@@ -22,6 +22,7 @@
       <button type="button" data-search-kind="accounting" aria-pressed="false">{{ if $zh }}会计学{{ else }}Accounting{{ end }}</button>
       <button type="button" data-search-kind="topic" aria-pressed="false">{{ if $zh }}知识节点{{ else }}Topics{{ end }}</button>
       <button type="button" data-search-kind="lecture" aria-pressed="false">{{ if $zh }}数学{{ else }}Math{{ end }}</button>
+      <button type="button" data-search-kind="wiki" aria-pressed="false">Wiki</button>
       <button type="button" data-search-kind="blog" aria-pressed="false">Blog</button>
       <button type="button" data-search-kind="planned" aria-pressed="false">{{ if $zh }}规划大纲{{ else }}Planned{{ end }}</button>
     </div>
@@ -60,12 +61,24 @@
     <div class="shortcuts-group">
       <h3>{{ if $zh }}搜索与界面{{ else }}Search &amp; Interface{{ end }}</h3>
       <dl class="shortcuts-list">
-        <div><dt><kbd>Ctrl/⌘ K</kbd> {{ if $zh }}或{{ else }}or{{ end }} <kbd>/</kbd></dt><dd>{{ if $zh }}打开全站搜索{{ else }}Search the site{{ end }}</dd></div>
+        {{ $localFilter := or (eq .Layout "anima-tags") (and (eq .Section "wiki") .IsSection) }}
+        <div><dt><kbd>Ctrl/⌘ K</kbd>{{ if not $localFilter }} {{ if $zh }}或{{ else }}or{{ end }} <kbd>/</kbd>{{ end }}</dt><dd>{{ if $zh }}打开全站搜索{{ else }}Search the site{{ end }}</dd></div>
+        {{ if $localFilter }}<div><dt><kbd>/</kbd></dt><dd>{{ if $zh }}在本页索引中查找{{ else }}Filter this index{{ end }}</dd></div>{{ end }}
         <div><dt><kbd>T</kbd></dt><dd>{{ if $zh }}切换浅色 / 深林暗色主题{{ else }}Toggle light / dark theme{{ end }}</dd></div>
         <div><dt><kbd>?</kbd></dt><dd>{{ if $zh }}显示或关闭此面板{{ else }}Show or hide shortcuts{{ end }}</dd></div>
         <div><dt><kbd>Esc</kbd></dt><dd>{{ if $zh }}关闭当前浮层或抽屉{{ else }}Close active dialog or drawer{{ end }}</dd></div>
       </dl>
     </div>
+    {{ if eq .Layout "anima" }}
+    <div class="shortcuts-group">
+      <h3>{{ if $zh }}几何生象{{ else }}The Anima of Geometry{{ end }}</h3>
+      <dl class="shortcuts-list">
+        <div><dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>{{ if $zh }}直觉版、简洁版、有向图{{ else }}Intuition, concise proof, graph{{ end }}</dd></div>
+        <div><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>{{ if $zh }}上一步、下一步{{ else }}Previous or next proof step{{ end }}</dd></div>
+        <div><dt><kbd>C</kbd></dt><dd>{{ if $zh }}预览 Copy for Agent{{ else }}Preview Copy for Agent{{ end }}</dd></div>
+      </dl>
+    </div>
+    {{ else }}
     <div class="shortcuts-group">
       <h3>{{ if $zh }}快速跳转（连按两键）{{ else }}Quick Jump (Chord){{ end }}</h3>
       <dl class="shortcuts-list">
@@ -77,6 +90,7 @@
         <div><dt><kbd>G</kbd> <kbd>B</kbd></dt><dd>{{ if $zh }}打开 Blog{{ else }}Go to Blog{{ end }}</dd></div>
       </dl>
     </div>
+    {{ end }}
   </div>
 </dialog>
 
@@ -91,6 +105,7 @@
   </div>
   <div id="reference-content"></div>
 </aside>
+{{ if and (ne .Section "wiki") (not (in (slice "anima" "anima-tags" "series") .Layout)) }}
 <div id="reference-templates" hidden>
 {{ range $id,$r := .Site.Data.notebook.references }}
 <template data-ref="{{ $id }}" data-url="{{ $r.url }}"{{ with $r.additional_urls }} data-additional-urls="{{ . | jsonify }}"{{ end }}>
@@ -106,4 +121,5 @@
 </template>
 {{ end }}
 </div>
+{{ end }}
 

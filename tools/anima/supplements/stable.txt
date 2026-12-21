@@ -1,0 +1,10 @@
+@ phantom-map
+为什么各阶段都能分裂，合起来却不能？¦How can an extension split at every stage but not globally?
+取生成元 $z,e_0,e_1,\ldots$，令 $e_n=2e_{n+1}+a_nz$，其中 $a_{2j}=1$、$a_{2j+1}=0$。把 $z$ 送到 $0$，$e_n$ 送到 $2^{-n}$。只用到前 $n$ 级的元素都能写成 $uz+ve_n$。从一级进到下一级的矩阵行列式为 $2$，所以每次都是单射。这就说明核恰为 $\mathbb Z z$。¦Use generators $z,e_0,e_1,\ldots$ with relations $e_n=2e_{n+1}+a_nz$, where $a_{2j}=1$ and $a_{2j+1}=0$. Send $z$ to $0$ and $e_n$ to $2^{-n}$. Each finite stage consists of elements $uz+ve_n$. The transition matrix has determinant $2$ and is injective, so the kernel is exactly $\mathbb Z z$.
+若有整体截面，$2^{-n}$ 的像必为 $e_n+b_nz$，其中 $b_n$ 是整数。要求它等于下一级所选元素的两倍，就有 $b_n+a_n=2b_{n+1}$。连用 $2m$ 次得到 $b_0+1+4+\cdots+4^{m-1}=4^m b_{2m}$。¦A global section would send $2^{-n}$ to $e_n+b_nz$ with integral $b_n$. Each lift must be twice the next, so $b_n+a_n=2b_{n+1}$. Iterating $2m$ times gives $b_0+1+4+\cdots+4^{m-1}=4^m b_{2m}$.
+两边乘 $3$，可知 $3b_0-1$ 被每一个 $4^m$ 整除。它只能为零，而整数 $b_0$ 不可能满足 $3b_0=1$。任取有限多级都有办法选，要求同一组选择在所有级都适用才产生了矛盾。¦Multiply by $3$. Then $3b_0-1$ is divisible by every $4^m$, forcing it to vanish. No integer $b_0$ satisfies $3b_0=1$. Any finite list of lifts can be chosen compatibly, but no single choice works for all stages.
+
+@ group-completion
+二维球面上的连续切向量场为什么一定在某处为零？¦Why must a tangent field on the two-sphere vanish somewhere?
+假设它处处非零。把每个向量除以自己的长度，得到连续的单位切向量 $v(p)$。对球面上的点 $p$，向量 $p$ 与 $v(p)$ 正交，所以 $H(p,t)=p\cos(\pi t)+v(p)\sin(\pi t)$ 始终在单位球面上。¦Suppose the field never vanishes. Dividing each vector by its length gives a continuous unit tangent vector $v(p)$. The radius $p$ is perpendicular to $v(p)$, so $H(p,t)=p\cos(\pi t)+v(p)\sin(\pi t)$ stays on the unit sphere.
+$t=0$ 时是恒等映射，$t=1$ 时是对径映射 $p\mapsto-p$。恒等映射保定向，而对径映射由三维空间的三次坐标反射复合而成，反定向。它们在 $H_2(S^2,\mathbb Z)=\mathbb Z$ 上分别作用为 $1$ 和 $-1$，同伦的两支映射却应诱导同一作用，矛盾。¦At $t=0$ we have the identity. At $t=1$ we have the antipodal map $p\mapsto-p$, the composite of three coordinate reflections of ambient space. The former preserves orientation and the latter reverses it, so they act by $1$ and $-1$ on $H_2(S^2,\mathbb Z)=\mathbb Z$. Homotopic maps would act identically.

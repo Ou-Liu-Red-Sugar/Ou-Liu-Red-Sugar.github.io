@@ -1,0 +1,175 @@
+/* Local CJK subsets and a complete OpenType MATH font. See anima/type/. */
+@font-face{font-family:"Anima Sans";font-style:normal;font-weight:400 650;src:url("anima/type/sans.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Anima Song";font-style:normal;font-weight:400 650;src:url("anima/type/song.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Anima Kai";font-style:normal;font-weight:400;src:url("anima/type/kai.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Anima Math";font-style:normal;font-weight:400;src:url("anima/type/math.woff2") format("woff2");font-display:swap}
+
+
+/* Keep editorial headings in the same family as the running text. */
+.notebook-app :is(.masthead-brand small,.colophon-copy,.colophon-kbd-trigger) {color:var(--muted)}
+:is(.anima,.m-library) :focus-visible {outline:2px solid currentColor;outline-offset:3px;scroll-margin-block:135px 38px}
+:is(.anima,.m-library) .formula:focus-visible {outline-offset:0}
+html[lang^=zh] :is(.anima .heading :is(h1,h2),.m-entry .w-title h1,.m-library .w-front h1,.m-terms li>a span:first-child) {font-family:var(--prose-face)}
+html[data-face=kai] :is(.anima .heading :is(h1,h2),.m-entry .w-title h1,.m-terms li>a span:first-child) {font-weight:400;font-synthesis:none}
+html[lang^=en][data-face=sans] :is(.anima .a-reader>article,.anima .heading :is(h1,h2),.m-entry .m-text,.m-entry .w-title h1,.m-entry .w-part:first-child,.m-terms li>a span:lang(en)) {font-family:var(--sans)}
+html[lang^=en][data-face=sans] .m-entry .m-text {font-size:1.075rem;line-height:1.8}
+.m-entry .w-title [data-translate]{color:inherit;text-decoration:underline dotted;text-underline-offset:5px;text-decoration-color:var(--rule-ink)}
+.m-entry .w-part {scroll-margin-top:122px}
+.notebook-app .masthead-language:lang(zh){width:auto;white-space:nowrap;min-width:36px}
+.anima .a-top .type-picker>button {width:33px;justify-content:center}
+.anima .a-top #anima-type {right:-80px}
+@media(max-width:515px) {
+  .anima .a-top {column-gap:9px}
+  .anima .a-top :is(.a-menu,.a-lang){min-width:30px;justify-content:center}
+  .anima .a-top .a-copy svg{display:none}
+  .anima .a-top .type-picker>button {width:29px;min-width:29px}
+}
+@media(max-width:369px) {
+  .anima .a-top {column-gap:5px}
+  .anima .a-top .a-series {font-size:13px}
+  .anima .a-top .a-copy {font-size:11.5px}
+}
+@media(max-width:990px){
+  .notebook-app:has(.anima,.m-library) [data-back-to-top] {display:none}
+}
+html body.notebook-app {
+  --sans:system-ui,-apple-system,"Segoe UI","Anima Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --serif:Georgia,"Anima Song","Noto Serif SC","Source Han Serif SC","Songti SC","Anima Sans",serif;
+  --kai:Georgia,"Anima Kai",Kaiti,"Kaiti SC","Anima Song",serif;
+  --equations:"Anima Math","STIX Two Math","Cambria Math","Latin Modern Math",math;
+  --display:var(--serif);
+}
+html[lang^=zh] body.notebook-app {
+  --sans:"Segoe UI","Anima Sans","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --prose-face:var(--serif);--prose-wt:520;--prose-size:1.125rem;--prose-lead:1.96;
+}
+@media(max-width:720px){
+  html[lang^=zh] body.notebook-app {--prose-face:var(--sans);--prose-wt:405;--prose-size:1.0625rem;--prose-lead:1.91}
+}
+html[data-face=song] body.notebook-app {--prose-face:var(--serif);--prose-wt:520;--prose-size:clamp(1.09rem,1rem + .3vw,1.125rem)}
+html[data-face=hei] body.notebook-app {--prose-face:var(--sans);--prose-wt:405}
+html[data-face=kai] body.notebook-app {--prose-face:var(--kai);--prose-wt:400;--prose-size:clamp(1.16rem,1.08rem + .32vw,1.25rem);--prose-lead:1.83}
+
+html[lang^=zh] :is(.anima .a-reader>article,.m-entry .m-text){
+  font:var(--prose-wt) var(--prose-size)/var(--prose-lead) var(--prose-face);
+  color:var(--ink);letter-spacing:.018em;line-break:strict;text-spacing-trim:trim-start;
+}
+html[lang^=zh] .m-entry .w-part:first-child {
+  font:var(--prose-wt) calc(var(--prose-size) + .105rem)/1.85 var(--prose-face);
+}
+html[lang^=zh] .m-entry .w-part h2{font:580 1rem/1.5 var(--sans)}
+html[lang^=zh] :is(.m-uses,.m-aside,.a-subproof) p{font-family:var(--prose-face)}
+html[lang^=en] .anima .a-reader>article{font-family:var(--serif)}
+:is(.anima,.m-library,.math-series,.m-preview,.a-ref){--math:var(--equations)}
+:is(.anima,.m-library,.math-series,.m-preview,.a-ref) math {font-family:var(--equations)}
+html[lang^=zh] :is(.m-text,.anima .a-reader) math:not([display=block],[data-label]){font-size:1.155em}
+html[lang^=zh][data-face=kai] :is(.m-text,.anima .a-reader) math:not([display=block],[data-label]){font-size:1.085em}
+html[lang^=zh] :is(.anima,.m-library) .geo :is(.plate-head,.geo-title,text.head){
+  font-family:var(--sans);font-weight:575;letter-spacing:.02em;color:var(--ink);
+}
+:is(.anima,.m-library) .geo-art text {font-family:"Anima Math","Cambria Math","Anima Sans",var(--sans);font-variant-numeric:lining-nums}
+:is(.anima,.m-library) .geo-art text:is(.tick,.tiny,.result,.omitted,.projection-label){font-family:var(--sans)}
+.geo.plate .plate-select i {font-family:"Anima Math","Cambria Math",Georgia,serif}
+.geo.plate .geo-art text.symbol{font-size:18.75px}
+.geo.plate .geo-art text.math-num{font-size:18px}
+.geo.plate .geo-art text.head{font-size:15.5px}
+.geo.plate .geo-art text.result{font-size:14.5px;font-weight:510}
+.geo.plate .geo-sliders b {font:400 .9rem/1.4 var(--equations);color:var(--muted)}
+.geo[data-geometry=contract] .geo-sliders output {min-width:4.2rem;text-align:right}
+.geo[data-geometry=solutions] .geo-options button {font-size:1.05rem}
+.geo[data-geometry=solutions] .geo-options {gap:22px}
+.geo[data-geometry=radial] .geo-sliders {display:flex}
+.geo .geo-quick button:disabled {opacity:.42;cursor:default}
+.geo .geo-art .crossed {stroke:var(--mark);stroke-width:1.5}
+:is(.m-entry,.anima .a-reader) .geo figcaption {font:420 .975rem/1.76 var(--sans);color:var(--ink-soft);margin:.65em 0 .35em}
+html[lang^=zh] :is(.plate-question span,.w-questions,.a-secret p) {font:400 1.105rem/1.6 var(--kai)}
+html[lang^=zh] :is(.m-entry,.anima) .plate-question {gap:12px}
+@media(max-width:360px) {
+  html[lang^=zh] .plate-question span{font-size:1.02rem}
+  .plate-question img {width:54px}
+}
+.anima .a-art text{font-family:"Anima Math","Anima Sans",Georgia,serif}
+.type-picker {position:relative}
+.type-picker[hidden],#anima-type[hidden]{display:none}
+.notebook-app .type-picker button.masthead-icon-btn {font:550 17px/1.2 var(--serif);color:var(--ink)}
+#anima-type {
+  position:absolute;z-index:110;inset:calc(100% + 6px) -56px auto auto;
+  display:grid;min-width:178px;background:var(--paper);border:1px solid var(--rule-ink);
+  padding:10px;box-shadow:0 10px 30px rgb(30 26 16 / 9%);border-radius:5px;
+}
+#anima-type>span{font:500 13px/1.5 var(--sans);text-align:left;color:var(--muted);padding:4px 10px 7px;border-bottom:1px solid var(--rule)}
+#anima-type button {
+  padding:4px 10px;min-height:42px;text-align:left;font:440 16px/1.4 var(--sans);color:var(--ink);
+  border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+}
+#anima-type button[aria-pressed=true]{color:var(--accent);background:var(--accent-soft)}
+#anima-type button[aria-pressed=true]::after{content:"✓";font:500 15px/1 var(--sans)}
+#anima-type button[data-font=song]{font:500 17px/1.4 var(--serif)}
+#anima-type button[data-font=kai]{font:400 19px/1.4 var(--kai)}
+@media(hover:hover) and (pointer:fine){#anima-type button:hover{text-decoration:underline;text-underline-offset:4px}}
+@media print {
+  .type-picker{display:none}
+  html[lang^=zh] body.notebook-app {--prose-face:var(--serif);--prose-size:11pt;--prose-lead:1.75}
+}
+.w-wide:is(.m-atom,.a-atom,.line-math) {display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:6px 0;scrollbar-width:thin}
+.w-wide:is(.m-atom,.a-atom,.line-math) math{min-width:max-content}
+:is(.anima,.m-library) .geo .equation,.equation {
+  overflow:visible;pointer-events:none;stroke:none;font:400 16px/1 var(--equations);
+  color:var(--ink);font-synthesis:none;font-variant-numeric:normal;
+}
+.equation .eq-anchor {
+  display:block;width:max-content;white-space:nowrap;line-height:1;letter-spacing:0;
+  transform:translate(var(--offset),calc(-50% - .29em));text-align:left;
+}
+html[lang] body .equation .eq-anchor math,html[lang] body .geo math[data-label],
+html[lang] body .a-weight math[data-label],html[lang] body .a-disks math[data-label] {
+  font:400 1em/normal var(--equations);
+  font-synthesis:none;letter-spacing:normal;vertical-align:baseline;margin:0;max-width:none;
+}
+.geo .geo-art .equation:is(.f,.projection-label){color:var(--f-ink)}
+.geo .geo-art .equation:is(.g,.omitted){color:var(--g-ink)}
+.geo .geo-art .equation:is(.tick,.axis,.set){color:var(--muted)}
+.geo .geo-art .equation:is(.tick,.tiny){font-size:14px}
+.geo .geo-art .equation:is(.symbol,.math-num,.set){font-size:18px}
+.geo .geo-art .equation:is(.object,.statement){font-size:17px}
+.geo .geo-art .equation.no {color:var(--mark)}
+.geo .geo-art .equation.mixed {font:500 14px/1.2 var(--sans)}
+.geo .geo-art .equation.mixed.tiny {font-size:12.5px}
+html[lang] body .geo-art .equation.mixed math[data-label]{font-size:1.17em}
+.geo .geo-art .equation.mixed.omitted,.geo .geo-art .equation.mixed.projection-label{font-size:14px}
+.geo .geo-art .equation.mixed.result{font-size:14.5px}
+.geo .geo-art .equation.yes {color:var(--line-green)}
+.geo .geo-art .selected-tie .equation{color:var(--ink)}
+.geo .geo-art .other-tie .equation{color:var(--muted)}
+.a-lattice .equation{font-size:14px;color:var(--muted)}
+.a-lattice .a-grade-point .equation{font-size:17px;color:var(--ink)}
+:is(.anima,.m-library) .geo [data-label],.geo .eq-inline{font-family:var(--equations);font-style:normal}
+.geo .plate-select button[aria-pressed=true] math{color:var(--paper)}
+.geo .plate-select button i{font-style:normal}
+html[lang] body .geo :is(.plate-question,figcaption,.geo-quick,.geo-options) math[data-label] {font-size:1.125em}
+.geo .geo-art .equation.product-test {font-size:16px}
+.anima .a-disks .a-art{margin:.6em 0}
+.anima .a-disks .a-turn {gap:6px 18px;align-items:center}
+.anima .a-turn label {display:grid;grid-template-columns:auto minmax(52px,1fr) 2.25em;gap:6px}
+.anima .a-turn input{width:min(125px,21vw);height:38px}
+.anima .a-turn :is([data-abs],[data-theta]){font-size:16px;text-align:left}
+.anima .a-turn input:disabled {opacity:.43}
+.anima .a-turn button {border-radius:4px;min-height:40px}
+.anima .a-latitude {display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px;justify-content:center}
+.anima .a-latitude button{padding:3px 2px 0;min-height:42px;font:500 14px/1.3 var(--sans);border-bottom:2px solid transparent}
+.anima .a-latitude [aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.anima .a-equator {margin:10px 0 6px;font-size:20px;line-height:1.6}
+.anima .a-equator small{font:400 14px/1.4 var(--sans);color:var(--muted);vertical-align:middle;margin-left:9px}
+.anima .a-disks figcaption {font:400 15px/1.7 var(--sans);text-align:left;max-width:38em;min-height:3.4em;margin-inline:auto;color:var(--ink-soft)}
+@media(max-width:620px){
+ .anima .a-disks .a-turn {display:grid;grid-template-columns:auto minmax(80px,1fr);grid-template-rows:auto auto;gap:0 16px}
+ .anima .a-turn button{grid-row:span 2;padding-inline:8px}
+ .anima .a-turn input{width:100%}
+ .anima .a-turn label{grid-template-columns:2.25em minmax(45px,1fr) 2.65em}
+ .anima .a-latitude{gap:2px 8px}
+ .anima .a-latitude button{font-size:13px}
+ .anima .a-equator{font-size:17px}
+ .anima .a-disks .a-caption {font-size:13px;gap:0 8px}
+ .anima .a-disks figcaption {font-size:14px}
+}
+@media print {.anima .a-latitude{display:none}}

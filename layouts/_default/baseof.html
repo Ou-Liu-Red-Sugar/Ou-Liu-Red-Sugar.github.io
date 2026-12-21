@@ -2,6 +2,10 @@
 <html lang="{{ .Site.Language.LanguageCode }}">
 <head>
   <script>(function(){try{var t=localStorage.getItem('nb.theme');if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
+  {{- $reader := or (eq .Section "wiki") (and (eq .Section "notes") (in (slice "anima" "anima-tags" "series") .Layout)) -}}
+  {{ if $reader }}
+  <script>try{const z=document.documentElement.lang.startsWith("zh"),a=localStorage.getItem(z?"anima.face":"anima.en.face");if(z?["song","hei","kai"].includes(a):a==="sans")document.documentElement.dataset.face=a}catch{}</script>
+  {{ end }}
   {{ if and (eq .Section "notes") .IsPage }}
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-notes.js" }}"></script>
   {{ end }}
@@ -11,9 +15,20 @@
   {{ if or .IsHome (eq .Section "blog") }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/blog.css" }}">{{ end }}
   {{ if and (not .IsHome) (not (in (slice "notebook" "accounting" "fieldnotes" "forest") .Section)) }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/pages.css" }}">{{ end }}
   <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/swiss-system.css" }}">
+  {{ if or (eq .Section "wiki") (eq .Layout "anima") }}
+    <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/geometry-lab.css" }}">
+  {{ end }}
+  {{ if or (eq .Section "wiki") (eq .Layout "anima-tags") }}
+    <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-library.css" }}">
+    <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-library.js" }}"></script>
+  {{ end }}
   {{ if eq .Section "notes" }}
   <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-notes.css" }}">
   {{ if eq .Layout "series" }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-series.css" }}">{{ end }}
+  {{ if eq .Layout "anima" }}
+    <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/anima.css" }}">
+    <script type="module" src="{{ partial "notebook/asset.html" "/notebook/anima.js" }}"></script>
+  {{ end }}
   {{ if eq .Kind "section" }}
   <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-index.css" }}">
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-scenes.js" }}"></script>
@@ -71,30 +86,17 @@
   {{ end }}
   {{ if .IsHome }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/home.css" }}">
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/home.js" }}"></script>{{ end }}
+  {{ if $reader }}
+    <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/anima-type.css" }}">
+    <script type="module" src="{{ partial "notebook/asset.html" "/notebook/anima-type.js" }}"></script>
+  {{ end }}
 </head>
 <body class="notebook-app {{ if and (not (in (slice "notebook" "accounting" "fieldnotes" "forest") .Section)) (not .IsHome) }}legacy-page{{ end }}{{ if .IsHome }} is-home{{ end }}" data-lang="{{ .Lang }}">
 <a class="skip-link" href="#main">{{ if eq .Lang "zh" }}跳到正文{{ else }}Skip to content{{ end }}</a>
 {{ partial "notebook/header.html" . }}
 <main id="main" class="site-main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
 {{ partial "site-colophon.html" . }}
-{{ $readings := slice }}
-{{ range .Sites }}{{ range where .RegularPages "Section" "notes" }}{{ $readings = $readings | append (dict "id" (printf "lecture-%s-%s" .Lang .File.ContentBaseName) "title" .Title "summary" (.Description | plainify) "text" (.Plain | truncate 5000) "url" .RelPermalink "lang" .Lang "kind" "lecture" "subject" "mathematics") }}{{ end }}{{ end }}
-{{ range .Sites }}{{ range where .RegularPages "Section" "blog" }}{{ $readings = $readings | append (dict "id" (printf "blog-%s-%s" .Lang .File.ContentBaseName) "title" .Title "summary" (.Description | plainify) "text" (.Plain | truncate 5000) "url" .RelPermalink "lang" .Lang "kind" "blog") }}{{ end }}{{ end }}
-{{ range .Sites }}{{ range where .RegularPages "Section" "accounting" }}{{ $readings = $readings | append (dict "id" (printf "accounting-%s-%s" .Lang .File.ContentBaseName) "title" .Title "summary" (.Description | plainify) "text" (.Plain | truncate 5000) "url" .RelPermalink "lang" .Lang "kind" "accounting") }}{{ end }}{{ end }}
-{{ range .Sites }}
-  {{ $s := . }}
-  {{ range where .Data.notes_pdfs "lang" .Language.Lang }}
-    {{ $title := .title }}
-    {{ with .subtitle }}{{ $title = printf "%s——%s" $title . }}{{ end }}
-    {{ if .series }}
-      {{ $series := $s.GetPage (printf "notes/%s.md" .series) }}
-      {{ if ne $series.Layout "series" }}{{ errorf "Missing series page for %s" .pdf }}{{ end }}
-      {{ $title = printf "%s %s · %s" $series.Title .volume $title }}
-    {{ end }}
-    {{ $readings = $readings | append (dict "id" (printf "pdf-%s-%s" .lang (.title | urlize)) "title" $title "summary" (.description | plainify) "text" .description "url" .pdf "lang" .lang "kind" "lecture" "format" "PDF" "subject" "mathematics") }}
-  {{ end }}
-{{ end }}
-<script id="reading-search-pages" type="application/json">{{ $readings | jsonify | safeJS }}</script>
+<meta id="reading-search-pages" name="reading-search-pages" content="{{ partialCached "notebook/reading-pages.html" .Site.Home }}">
 {{ partial "notebook/overlays.html" . }}
 {{ partial "extend_footer.html" . }}
 </body></html>

@@ -1,0 +1,17 @@
+{{- $zh := eq .lang "zh" -}}
+<output role="status" data-status></output>
+<dialog class="m-manual" aria-labelledby="manual-title" aria-describedby="manual-info">
+  <form method="dialog"><button type="submit" aria-label="{{ if $zh }}关闭{{ else }}Close{{ end }}">×</button></form>
+  <h2 id="manual-title">{{ if .link }}{{ if $zh }}复制 Tag 链接{{ else }}Copy Tag link{{ end }}{{ else }}Copy for Agent{{ end }}</h2>
+  <p id="manual-info">
+    {{- if .link -}}
+      {{ if $zh }}浏览器未能写入剪贴板。文字已选中，可用系统的“复制”命令。{{ else }}Use your device’s Copy command on the selected link.{{ end }}
+    {{- else -}}
+      {{ if $zh }}可先看一遍再复制。内容只留在本机。{{ else }}Preview before copying. Nothing is sent from this page.{{ end }}
+    {{- end -}}
+  </p>
+  <textarea {{ if .link }}autofocus{{ end }} readonly spellcheck="false" aria-labelledby="manual-title" rows="{{ if .link }}3{{ else }}11{{ end }}"></textarea>
+  {{ if not .link }}
+    <div class="m-confirm"><span role="status"></span><button type="button" id="copy-confirm">{{ if $zh }}复制内容{{ else }}Copy text{{ end }}</button></div>
+  {{ end }}
+</dialog>

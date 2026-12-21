@@ -1,0 +1,40 @@
+The pairs $(2,3)$ and $(-2,-3)$ represent the same fraction $2/3$. They also lie on the same line through the origin. What shape do we get if we regard each line through the origin as a point?
+
+Over a field $k$, write $[x:y]$ for the point represented by $(x,y)\ne(0,0)$ and all its nonzero scalar multiples. When $y\ne0$, all we need to remember is $t=x/y$. This leaves out just one point, $[1:0]$, which we call $\infty$.
+
+How can we bring $\infty$ into the picture? Switch to $s=y/x$ and it becomes the origin. Where do the two charts overlap?
+\[
+\underbrace{[t:1]}_{y\ne0}=\underbrace{[1:s]}_{x\ne0}
+ \quad\Longleftrightarrow\quad ts=1.
+\]
+Each chart is an affine line. Remove the origin in each line. What remains in either one is the multiplicative group $\mathbb G_m$. Identify these two copies by $s=1/t$. Gluing the two lines this way gives the \emph{projective line} $\mathbb P^1$.
+
+Take $k=\mathbb C$. Each chart is a copy of the complex plane. Whenever $|t|>1$, we have $|s|<1$, so it suffices to keep a closed unit disk in each chart. Along their boundaries, $s=1/t=\bar t$. Both copies of $1$ are on the right, but $t=i$ is at the top and $s=-i$ is at the bottom.
+
+Keep the $s$-disk still and flip the $t$-disk about its horizontal diameter. The point $1$ stays put and $i$ lands at the height of $-i$. Glue the rims together, then let the $t$-disk bulge down and the $s$-disk bulge up.
+
+@@DISCS@@
+
+The point in front on the equator is $[i:1]=[1:-i]$. The south pole is $t=0$ and the north pole is $\infty$. With its usual complex topology, $\mathbb P^1(\mathbb C)$ is precisely this Riemann sphere.
+
+Algebraically, we glue two whole affine lines. In the complex plane we recover the equator by retracting the overlap $\mathbb C^\times$ radially onto the unit circle.
+
+@@NOTE@@
+
+In §1.3.6 we glued two contractible spaces along two points. Their pushout in spaces is a homotopy pushout, giving a circle, $*\amalg_{S^0}*\simeq S^1$. Gluing along a circle gives a sphere. In motivic homotopy theory the affine line becomes contractible, yet two kinds of circle remain,
+\[
+ S^{1,0}=S^1,\qquad S^{1,1}=(\mathbb G_m,1).
+\]
+The second is called the Tate circle. Form the product of two pointed spaces and collapse the subspace where either coordinate is the basepoint to a single point. The result is their \emph{smash product}, denoted by $\wedge$. Smashing with the circle is called suspension. In the pointed motivic homotopy category the gluing above gives
+\[
+ (\mathbb P^1,\infty)\simeq S^1\wedge(\mathbb G_m,1)=S^{2,1}.
+\]
+The Tate circle comes from the overlap $\mathbb G_m$ of the two affine charts, and $S^1$ comes from suspension. See Proposition 1.4.6 in Volume II and [BH21].
+
+@@TAIL@@
+
+Back to $[2:3]$. Over $\mathbb Q$ this is just $[2/3:1]$, but neither $2$ nor $3$ is invertible in $\mathbb Z$. Which chart can we use?
+
+Use the two principal opens covering $\operatorname{Spec}(\mathbb Z)$ in §2.5. Write $t=2/3$ on $D(3)$ and $s=3/2$ on $D(2)$. On the overlap $D(6)$ we have precisely $ts=1$. It takes two charts to write down a single integral point!
+
+Conversely, can we always represent compatible local ratios by a single pair of elements of the ring? See §3.1.6.

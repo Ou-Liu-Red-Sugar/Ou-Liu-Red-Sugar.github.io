@@ -1,0 +1,4 @@
+{{ define "main" }}
+  {{- $asset := printf "anima/%s.html" .Lang -}}
+  {{- with resources.Get $asset }}{{ .Content | safeHTML }}{{ else }}{{ errorf "Missing proof reader %s" $asset }}{{ end -}}
+{{ end }}

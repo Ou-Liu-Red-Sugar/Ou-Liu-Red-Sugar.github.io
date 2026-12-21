@@ -478,6 +478,9 @@ function openHashTarget(shouldFlash=true){
   let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
   if(!id)return;
   let target=document.getElementById(id);
+  // This reader displays a single Tag. Its own router positions the target
+  // after opening the right chapter, proof view, step and experiment.
+  if(target?.closest('.anima'))return;
   if(target?.dataset.anchorTarget){
     const destination=new URL(target.dataset.anchorUrl||'#'+target.dataset.anchorTarget,location.href);
     if(destination.origin===location.origin&&destination.pathname===location.pathname)target=document.getElementById(target.dataset.anchorTarget.replace(/^#/,''))||target;
@@ -1154,6 +1157,7 @@ document.addEventListener('keydown',event=>{
   if(searchDialog?.open||q('#teach-dialog')?.open)return;
   const key=event.key;
   if(key==='/'){
+    if(q('.m-library .m-filter:not([hidden])'))return;
     const pageStudio=q('[data-search-page] [data-search-input]');
     if(pageStudio){event.preventDefault();pageStudio.focus();return;}
     event.preventDefault();openSearch();return;

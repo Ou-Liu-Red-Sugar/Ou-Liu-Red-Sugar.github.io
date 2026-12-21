@@ -1,0 +1,9 @@
+{{- /* The slug, subject and book locations are shared across languages. */ -}}
+{{- $lang := .Site.Language.Lang -}}
+{{- range $slug, $entry := .Site.Data.anima.terms -}}
+  {{- $title := index $entry.title $lang -}}
+  {{- $lead := index $entry.lead $lang -}}
+  {{- $content := dict "mediaType" "text/html" "value" (htmlEscape (index $entry.text $lang)) -}}
+  {{- $.AddPage (dict "path" $slug "slug" $slug "title" $title "translationKey" (print "math-wiki-" $slug)
+      "params" (dict "sense" $slug) "summary" $lead "description" $lead "content" $content) -}}
+{{- end -}}

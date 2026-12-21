@@ -1,170 +1,71 @@
-{{- /* layouts/wiki/list.html
-       Wiki section landing — section prose, conventions banner, search bar,
-       and a two-column layout (latest updates / filterable A-Z entries).
-*/ -}}
-{{- define "main" -}}
-<article class="ou-section-landing ou-section--wiki">
-
-  <header class="ou-section-head">
-    <div class="ou-section-eyebrow">Mathematics &middot; paused archive</div>
-    <h1>{{ .Title }}</h1>
-    {{- with .Params.description }}
-      <p class="ou-section-desc">{{ . | markdownify }}</p>
-    {{- end }}
-  </header>
-
-  {{- /* Section prose from _index.md (with [[Title]] resolution) */ -}}
-  {{- if .Content }}
-  <div class="post-content wiki-content">
-    {{ partial "wiki/render-wikilinks.html" .Content | safeHTML }}
-  </div>
-  {{- end }}
-
-  {{- /* Collect entries (excluding the graph page) */ -}}
-  {{- $entries := slice -}}
-  {{- range where .Site.RegularPages "Section" "wiki" -}}
-    {{- if ne .RelPermalink "/wiki/graph/" -}}
-      {{- $entries = $entries | append . -}}
-    {{- end -}}
-  {{- end -}}
-
-  {{- if gt (len $entries) 0 }}
-
-  {{- /* Convention banner */ -}}
-  {{- with site.GetPage "wiki/conventions" }}
-  <aside class="wiki-conventions-banner">
-    <div class="wiki-conventions-banner-eyebrow">Convention</div>
-    <p class="wiki-conventions-banner-rule">
-      Throughout the wiki, <strong>category</strong> = <strong>1-category</strong> =
-      <strong>(∞,1)-category</strong>; <strong>n-category</strong> =
-      <strong>(∞, n)-category</strong>. The 1-categorical sense is called
-      <em>classical category</em> (or <em>1-truncated category</em>).
-    </p>
-    <p class="wiki-conventions-banner-link">
-      <a href="{{ .RelPermalink }}">Read the full conventions →</a>
-    </p>
-  </aside>
-  {{- end }}
-
-  <div class="wiki-search-row">
-    <input id="wiki-search-input"
-           class="wiki-search-input"
-           type="search"
-           placeholder="Filter by title, alias or description…"
-           autocomplete="off"
-           aria-label="Search wiki entries"
-           data-wiki-search>
-    <span class="wiki-search-count" data-wiki-search-count></span>
-  </div>
-
-  <div class="wiki-landing-grid">
-
-    {{- /* MAIN: latest updates (title + date) + topic grid */ -}}
-    <section class="wiki-landing-main">
-      <h2 class="wiki-landing-heading">Recently archived</h2>
-      <ul class="wiki-latest">
-        {{- range first 5 (sort $entries "Date" "desc") }}
-        {{- $color := partial "wiki/category-color.html" . }}
-        <li class="wiki-latest-item" style="--entry-accent: {{ $color }};">
-          <a class="wiki-latest-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
-          {{- with .Date }}
-          <time class="wiki-latest-date" datetime="{{ .Format "2006-01-02" }}">{{ .Format "Jan 2, 2006" }}</time>
-          {{- end }}
-        </li>
-        {{- end }}
-      </ul>
-
-      {{- /* Group entries by their first `categories` value (the "topic"),
-             remembering for each topic its hub page (the entry whose
-             title equals the topic name, e.g. "Algebraic geometry") and
-             its overall entry count. */ -}}
-      {{- $byCat := dict -}}
-      {{- $hubByCat := dict -}}
-      {{- range $entries -}}
-        {{- $cat := "Uncategorized" -}}
-        {{- with .Params.categories -}}{{- $cat = index . 0 -}}{{- end -}}
-        {{- $existing := index $byCat $cat | default (slice) -}}
-        {{- $byCat = merge $byCat (dict $cat ($existing | append .)) -}}
-        {{- if eq (lower .Title) (lower $cat) -}}
-          {{- $hubByCat = merge $hubByCat (dict $cat .) -}}
-        {{- end -}}
-      {{- end -}}
-
-      <h2 class="wiki-landing-heading">By topic</h2>
-      <div class="wiki-cat-grid">
-        {{- range $cat, $pages := $byCat }}
-        {{- $palette := site.Data.wiki_palette -}}
-        {{- $color := index $palette.categories $cat | default $palette.default -}}
-        {{- $hub := index $hubByCat $cat -}}
-        {{- $count := len $pages -}}
-        {{- $href := "" -}}
-        {{- $desc := "" -}}
-        {{- with $hub -}}
-          {{- $href = .RelPermalink -}}
-          {{- $desc = .Params.description -}}
-        {{- end -}}
-        <section class="wiki-cat-card" style="--entry-accent: {{ $color }};">
-          <h3 class="wiki-cat-title">
-            <span class="wiki-cat-dot"></span>
-            {{- if $href -}}
-              <a class="wiki-cat-title-link" href="{{ $href }}">{{ $cat }}</a>
-            {{- else -}}
-              {{ $cat }}
-            {{- end -}}
-          </h3>
-          {{- with $desc }}
-          <p class="wiki-cat-card-desc">{{ . | markdownify }}</p>
-          {{- end }}
-          <p class="wiki-cat-card-meta">
-            {{- if $href -}}
-              <a class="wiki-cat-card-cta" href="{{ $href }}">{{ $count }} entries →</a>
-            {{- else -}}
-              <span class="wiki-cat-card-count">{{ $count }} entries</span>
-            {{- end -}}
-          </p>
-        </section>
-        {{- end }}
+{{ define "main" }}
+{{- $lang := .Lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $other := cond $zh "en" "zh" -}}
+{{- $lib := site.Data.anima -}}
+{{- $series := printf "/%s/notes/anima-of-geometry/" $lang -}}
+<article class="m-library m-wiki" data-index="wiki">
+  <header class="w-front">
+    <div>
+      <h1>{{ if $zh }}数学{{ else }}Mathematics{{ end }} <i>Wiki</i></h1>
+      <nav><a href="{{ $series }}">{{ if $zh }}几何生象{{ else }}The Anima of Geometry{{ end }}</a>
+        <a href="{{ $series }}tags/">{{ if $zh }}两卷 Tag 索引{{ else }}Tag index{{ end }} {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a></nav>
+    </div>
+    <div class="w-feature">
+      <div class="w-questions" aria-live="polite">
+        {{ $first := "projective-line" }}
+        {{ range $i,$key := (slice $first | append (complement (slice $first) $lib.index.expanded)) }}
+          {{ with index $lib.terms $key }}{{ with .extra }}
+            <a href="/{{ $lang }}/wiki/{{ $key }}/#more-1"{{ if $i }} hidden{{ end }}>{{ index (index . 0).title $lang | safeHTML }}</a>
+          {{ end }}{{ end }}
+        {{ end }}
       </div>
-
-      {{- with site.GetPage "wiki/graph" }}
-      <p class="wiki-graph-link">
-        <a href="{{ .RelPermalink }}">Open the graph view →</a>
-      </p>
-      {{- end }}
-    </section>
-
-    {{- /* SIDE: search-filtered A-Z list of every entry */ -}}
-    <aside class="wiki-landing-side" aria-label="All entries">
-      <h2 class="wiki-landing-side-heading">All entries (A–Z)</h2>
-      <ul class="wiki-side-index" data-wiki-search-list>
-        {{- range sort $entries "Title" "asc" }}
-        {{- $color := partial "wiki/category-color.html" . }}
-        {{- $haystack := .Title -}}
-        {{- with .Params.aliases }}{{ $haystack = printf "%s|%s" $haystack (delimit . "|") }}{{ end -}}
-        {{- with .Params.description }}{{ $haystack = printf "%s|%s" $haystack . }}{{ end -}}
-        <li class="wiki-side-item"
-            style="--entry-accent: {{ $color }};"
-            data-wiki-search-item="{{ lower $haystack }}">
-          <a class="wiki-side-link" href="{{ .RelPermalink }}">
-            <span class="wiki-side-dot"></span>{{ .Title }}
-          </a>
-          {{- with .Params.aliases }}
-          <span class="wiki-side-alias">a.k.a. {{ delimit . ", " }}</span>
-          {{- end }}
-        </li>
-        {{- end }}
-      </ul>
-      <p class="wiki-side-empty" data-wiki-search-empty hidden>No matches.</p>
-    </aside>
-
+      <button type="button" data-shuffle hidden>{{ if $zh }}换一问{{ else }}Another question{{ end }}</button>
+      <img src="/notebook/anima/tail-ch07.png" width="144" height="96" alt="">
+    </div>
+  </header>
+  <div class="w-directory">
+    <div class="m-filter" hidden>
+      <label class="m-query">{{ partial "notebook/icon.html" (dict "name" "search") }}
+        <input type="search" autocomplete="off" spellcheck="false" name="q" aria-label="{{ if $zh }}查词{{ else }}Search entries{{ end }}" placeholder="{{ if $zh }}查找中文、英文或别名{{ else }}Look up a name in either language{{ end }}">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <select name="topic" aria-label="{{ if $zh }}按类别查看{{ else }}Select subject{{ end }}">
+        <option value="">{{ if $zh }}全部词条{{ else }}All entries{{ end }}</option>
+        {{ range $lib.index.fields }}<option value="{{ .key }}">{{ index .title $lang }} ({{ len .items }})</option>{{ end }}
+        <option value="more">{{ if $zh }}有补充推导{{ else }}With extra notes{{ end }}</option>
+      </select>
+      <span class="m-count" role="status"><span data-count>{{ len $lib.terms }}</span> {{ if $zh }}个义项{{ else }}<span data-unit>entries</span>{{ end }}</span>
+      <button type="button" data-reset hidden>{{ if $zh }}重置{{ else }}Reset{{ end }}</button>
+    </div>
+    <nav class="w-fields" aria-label="{{ if $zh }}按类别查看{{ else }}Browse by subject{{ end }}">
+      <a href="/{{ $lang }}/wiki/" aria-current="true" data-field="">{{ if $zh }}全部词条{{ else }}All entries{{ end }}<small>{{ len $lib.terms }}</small></a>
+      {{ range $lib.index.fields }}
+        <a href="#{{ .key }}" data-field="{{ .key }}">{{ index .title $lang }}<small>{{ len .items }}</small></a>
+      {{ end }}
+      <a href="/{{ $lang }}/wiki/?topic=more" data-field="more">{{ if $zh }}有补充推导{{ else }}With extra notes{{ end }}<small>{{ len $lib.index.expanded }}</small></a>
+    </nav>
+    <div class="m-groups">
+      {{ range $lib.index.fields }}
+      <section class="m-group" id="{{ .key }}">
+        <h2>{{ index .title $lang }} <small lang="{{ $other }}">{{ index .title $other }}</small></h2>
+        <ul class="m-terms">
+        {{ range .items }}
+          {{ $entry := index $lib.terms . }}
+          <li id="term-{{ . }}" data-topic="{{ $entry.cat }}" data-search="{{ . }} {{ delimit $entry.aliases " " }}"{{ if $entry.extra }} data-extra{{ end }}>
+            <a href="/{{ $lang }}/wiki/{{ . }}/">
+              <span>{{ index $entry.title $lang }}</span>
+              <span lang="{{ $other }}">{{ index $entry.title $other }}</span>
+              {{ if $entry.extra }}<small>{{ if $zh }}补充推导{{ else }}Extra note{{ end }}</small>{{ end }}
+              {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}
+            </a>
+          </li>
+        {{ end }}
+        </ul>
+      </section>
+      {{ end }}
+      <p class="m-empty" hidden>{{ if $zh }}没有找到这个义项。换个词名，或{{ else }}No matching entry. Try another name or {{ end }}<a data-retry href="{{ $series }}tags/">{{ if $zh }}在两卷的题名里找找{{ else }}search the book index{{ end }}</a>{{ if $zh }}。{{ else }}.{{ end }}</p>
+    </div>
   </div>
-
-  {{- end }}
-
 </article>
-
-{{- if gt (len $entries) 0 }}
-{{- $v := now.Unix -}}
-<script src="{{ "js/wiki-search.js" | relURL }}?v={{ $v }}" defer></script>
-{{- end }}
-{{- end -}}
+{{ end }}

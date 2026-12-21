@@ -1,0 +1,18 @@
+<dialog class="a-agent" aria-labelledby="agent-title">
+  <form method="dialog"><button class="a-cross" aria-label="«关闭¦Close»">×</button></form>
+  <h2 id="agent-title">Copy for Agent</h2>
+  <p class="a-muted">«可先看一遍再复制。内容只留在本机。¦Preview before copying. Nothing is sent from this page.»</p>
+  <div class="a-options" role="group" aria-label="«复制范围¦Copy scope»">
+    <button data-scope="step" aria-pressed="true">«这一步¦Current step»</button>
+    <button data-scope="full" aria-pressed="false">«整条与所用引理¦Full entry and references»</button>
+  </div>
+  <textarea readonly aria-label="«待复制的 Markdown 与 LaTeX¦Markdown and LaTeX to copy»" spellcheck="false"></textarea>
+  <div class="a-agent-footer"><span role="status"></span><button type="button" class="a-solid" id="copy-confirm">«复制内容¦Copy text»</button></div>
+</dialog>
+<output class="a-link-status" role="status"></output>
+<dialog class="a-share" aria-labelledby="share-title">
+  <form method="dialog"><button class="a-cross" aria-label="«关闭¦Close»">×</button></form>
+  <h2 id="share-title">«复制 Tag 链接¦Copy Tag link»</h2>
+  <p class="a-muted" role="status"></p>
+  <textarea readonly autofocus aria-labelledby="share-title" spellcheck="false"></textarea>
+</dialog>

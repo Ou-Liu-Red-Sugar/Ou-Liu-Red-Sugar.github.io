@@ -255,9 +255,14 @@ def llms_outputs(source_root, entries, bodies, notation_documents, base_url):
     for relative, label, url in [
         ("content-zh/notes/_index.md", "数学笔记与讲义", "/zh/notes/"),
         ("content/notes/_index.md", "Mathematics notes", "/en/notes/"),
+        ("content-zh/notes/jihe-shengxiang.md", "几何生象", "/zh/notes/anima-of-geometry/"),
+        ("content/notes/jihe-shengxiang.md", "The Anima of Geometry", "/en/notes/anima-of-geometry/"),
+        ("content-zh/notes/anima-tags.md", "几何生象 · 两卷 Tag 索引", "/zh/notes/anima-of-geometry/tags/"),
+        ("content/notes/anima-tags.md", "The Anima of Geometry · Tag index", "/en/notes/anima-of-geometry/tags/"),
         ("content-zh/blog/_index.md", "Blog", "/zh/blog/"),
         ("content/papers/_index.md", "Papers", "/en/papers/"),
-        ("content/wiki/_index.md", "Wiki", "/en/wiki/"),
+        ("content-zh/wiki/_index.md", "数学 Wiki", "/zh/wiki/"),
+        ("content/wiki/_index.md", "Mathematics Wiki", "/en/wiki/"),
         ("content/invest/_index.md", "Independent Investing Lab", "/en/invest/"),
     ]:
         if (Path(source_root) / relative).is_file():

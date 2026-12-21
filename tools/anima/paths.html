@@ -1,0 +1,87 @@
+<article id="GMDG" data-page>
+  {{head:GMDG}}
+  <div data-summary>
+    <p>«把普通同伦里的区间换成仿射直线，端点仍取 $0,1$。在仿射概形之间，沿这条路走就要给出随参数作多项式变化的坐标。若在中途换了一个公式，怎样保证它们仍是一条代数道路？¦Replace the interval in an ordinary homotopy by the affine line, keeping endpoints $0,1$. For affine schemes this means making the coordinates vary polynomially in a parameter. What if we need to change the formula halfway through?»</p>
+    <p>«设 $F,G$ 是 $\mathsf{Sm}_S$ 上的生象值预层。映射 $f,g:F\to G$ 之间的一条<strong>基本 $\mathbb A^1$-同伦</strong>是满足以下条件的映射，¦Let $F,G$ be presheaves of spaces on $\mathsf{Sm}_S$. An <strong>elementary $\mathbb A^1$-homotopy</strong> between maps $f,g:F\to G$ is a map satisfying the endpoint conditions»</p>
+    $$H:F\times\mathbb A^1\to G,\qquad Hi_0\simeq f,\quad Hi_1\simeq g.$$
+    <p>«这里 $i_s=(\mathrm{id}_F,s)$。两段多项式即使接头处取值相同，也未必能把它们拼成一个多项式。因此只要有限条基本同伦首尾相接，便称 $f,g$ 为 $\mathbb A^1$-同伦。若 $f$ 有一个反向的 $g:G\to F$，两个复合各自与恒等同伦，就称 $f$ 为 $\mathbb A^1$-同伦等价。¦Here $i_s=(\mathrm{id}_F,s)$. Polynomial paths that agree at a joint need not concatenate to a single polynomial path. We call $f,g$ $\mathbb A^1$-homotopic if a finite chain of elementary homotopies connects them. A map $f$ is an $\mathbb A^1$-homotopy equivalence if it admits a map $g:G\to F$ in the opposite direction making both composites homotopic to the corresponding identities.»</p>
+    <p>«另一个检验办法是先做局部化。若 $Z(U)\to Z(U\times\mathbb A^1)$ 对每个光滑 $U$ 都是等价，就说 $Z$ 是 $\mathbb A^1$-不变的。把 $F$ 映到这样的预层里，有一个万有的选择 $F\to L_{\mathbb A^1}F$。如果 $L_{\mathbb A^1}(f)$ 是等价，就称 $f$ 为 $\mathbb A^1$-局部等价。¦Another test passes through localization. A presheaf $Z$ is $\mathbb A^1$-invariant if $Z(U)\to Z(U\times\mathbb A^1)$ is an equivalence for every smooth $U$. The map $F\to L_{\mathbb A^1}F$ is universal among maps from $F$ to invariant presheaves. We say $f$ is an $\mathbb A^1$-local equivalence if $L_{\mathbb A^1}(f)$ is an equivalence.»</p>
+  </div>
+  <div class="a-end"><a href="#GP5X">«命题 1.2.2　用一条同伦检验局部等价¦1.2.2　Testing local equivalence by a homotopy» →</a></div>
+</article>
+
+<article id="GP5X" data-page data-proof-page>
+  {{head:GP5X}}
+  <div class="a-statement" data-summary>
+    <p>«每个¦Every »[[GMDG|«$\mathbb A^1$-同伦等价¦$\mathbb A^1$-homotopy equivalence»]]«都是 $\mathbb A^1$-局部等价。特别地，对任何预层 $F$，投影 $p:F\times\mathbb A^1\to F$ 都是 $\mathbb A^1$-局部等价。¦ is an $\mathbb A^1$-local equivalence. In particular, the projection $p:F\times\mathbb A^1\to F$ is an $\mathbb A^1$-local equivalence for every presheaf $F$.»</p>
+  </div>
+  {{modes}}
+  <div class="a-map" data-graph hidden>
+    <div class="a-graph" aria-label="«证明的依赖关系¦Proof dependencies»">
+      <button data-node="0">«不变性¦Invariance»<span>$Z(U)\simeq Z(U\times\mathbb A^1)$</span></button>
+      <button data-node="1">«可表预层生成¦Representables generate»<span>$F\simeq\operatorname{colim} U_i$</span></button>
+      {{merge}}
+      <button data-node="1" class="a-result">«投影成为等价¦The projection is inverted»<span>$p:F\times\mathbb A^1\to F$</span></button>
+      <button data-node="2">«端点是截面¦Endpoint sections»<span>$i_s:F\to F\times\mathbb A^1$</span><span>$pi_0=pi_1=\mathrm{id}_F$</span></button>
+      {{merge}}
+      <button data-node="2" class="a-result">«两端相同¦Same endpoints after L»<span>$L(i_0)\simeq L(i_1)$</span></button>
+      <button data-node="3">«两条同伦¦Two homotopies»<span>$gf\sim\mathrm{id}$<br>$fg\sim\mathrm{id}$</span></button>
+      {{finish}}
+      <button data-node="3" class="a-goal">$L(g)\simeq L(f)^{-1}$</button>
+    </div>
+  </div>
+  <div class="a-reading">
+    <section data-step="0">
+      <p data-v="intuition">«先把 $F$ 取成一个光滑概形 $U$ 所表的预层，再从它映向一个不变的预层 $Z$。这样一条映射由 $Z(U)$ 的一个点给出。沿投影拉回相当于把这个点看成一个不随参数变化的族。不变性说，这一步已经给出了 $Z(U\times\mathbb A^1)$ 的全部资料，连点之间的道路也保留下来。¦Start with the presheaf represented by a smooth scheme $U$. A map from it to an invariant $Z$ is a point of $Z(U)$. Pulling back along the projection regards this point as a constant family. Invariance says we have accounted for all of $Z(U\times\mathbb A^1)$ this way, including the paths between points.»</p>
+      <p data-v="brief">«记 $L=L_{\mathbb A^1}$。由 Yoneda 引理，对每个不变的 $Z$，投影诱导的映射是等价。因此 $F=U$ 可表时 $L(p)$ 是等价。¦Write $L=L_{\mathbb A^1}$. By Yoneda the projection induces an equivalence on maps to every invariant $Z$. Thus $L(p)$ is an equivalence for $F=U$ representable.»</p>
+      $$\operatorname{Map}(U,Z)\simeq\operatorname{Map}(U\times\mathbb A^1,Z).$$
+    </section>
+    <section id="GP5X-use" data-step="1">
+      <p data-v="intuition">«任一预层 $F$ 都可以写成可表预层的余极限。给 $F$ 添上一个参数，等于先给每一片都添上这个参数，再取同一个余极限。局部化 $L=L_{\mathbb A^1}$ 也保持余极限，所以各片投影经 $L$ 后都是等价，就能推出整个投影经 $L$ 后是等价。¦Write $F$ as a colimit of representables. Adding a parameter to $F$ amounts to adding it to each piece before taking the colimit. Localization $L=L_{\mathbb A^1}$ also preserves colimits. Since $L$ inverts the projection on each piece, it inverts the projection for $F$.»</p>
+      <p data-v="brief">«将 $F$ 写成可表预层的余极限。与 $\mathbb A^1$ 取积及局部化 $L$ 都是左伴随，保持余极限，故 $L(p)$ 总是等价。¦Express $F$ as a colimit of representables. Product with $\mathbb A^1$ and localization $L$ are left adjoints and preserve colimits. Hence $L(p)$ is always an equivalence.»</p>
+    </section>
+    <section data-step="2">
+      <p data-v="intuition">«现在比较两个端点。不论把参数定为 $0$ 还是 $1$，再忘掉它，都会回到原来的输入。投影在局部化后已经有了逆，两种填法就都得给出这个逆。¦Now compare the endpoints. Insert either $0$ or $1$ for the parameter and forget it again. In both cases the input is recovered. After localization the projection is invertible, so both insertions must give its inverse.»</p>
+      <p data-v="brief">«由 $pi_0=pi_1=\mathrm{id}_F$，有¦Since $pi_0=pi_1=\mathrm{id}_F$, we have»</p>
+      $$L(i_0)\simeq L(p)^{-1}\simeq L(i_1).$$
+    </section>
+    <section data-step="3">
+      <p data-v="intuition">«把这两个端点接到同一个 $H$ 前面，就知道基本同伦两端的映射经 $L$ 后等价。折线有几段，就把这个论证做几遍。最后用到 $gf$ 和 $fg$ 上，$L(g)$ 正好成为 $L(f)$ 的双边逆。¦Compose both endpoint maps with $H$. The two ends of an elementary homotopy become equivalent under $L$. Repeat for each segment of a chain. Applying this to $gf$ and $fg$ makes $L(g)$ a two-sided inverse to $L(f)$.»</p>
+      <p data-v="brief">«故 $L(Hi_0)\simeq L(Hi_1)$。沿有限条同伦复合可知 $L$ 把同伦逆变成逆。¦Thus $L(Hi_0)\simeq L(Hi_1)$. Composing along a finite chain shows that $L$ sends a homotopy inverse to an inverse.»</p>
+    </section>
+  </div>
+  <div class="a-end"><a href="#GMDG">← «仿射直线同伦¦𝔸¹-homotopy»</a><a href="#G9JJ">«习题 1.2.4　两个单位之间有路吗？¦1.2.4　Paths between units» →</a></div>
+</article>
+
+<article id="G9JJ" data-page>
+  {{head:G9JJ}}
+  <div data-summary class="a-statement">
+    <p>«设 $u,v$ 是交换环 $R$ 的两个单位。什么时候能找到 $H(t)\in R[t]^\times$，使 $H(0)=u$、$H(1)=v$？若能，沿直线 $u+t(v-u)$ 也走得通吗？¦Let $u,v$ be units of a commutative ring $R$. When is there an $H(t)\in R[t]^\times$ with $H(0)=u$ and $H(1)=v$? If such a path exists, does the straight line $u+t(v-u)$ work too?»</p>
+  </div>
+  <details class="a-subproof" data-hint><summary>«原书提示¦Hint from the book»</summary>
+    <p>«先把路映到每个剩余域上。由此可知 $v-u$ 落在哪个理想里？反过来，试用有限几何级数给直线求逆。¦Map the path into every residue field. In what ideal must $v-u$ lie? Conversely, try a finite geometric series for the inverse of the straight line.»</p>
+  </details>
+  <details class="a-subproof" data-solution>
+    <summary>«展开解答¦Solution»</summary>
+    <p>«先取 $R=\mathbb R$，从 $1$ 走向 $2$。在实区间 $[0,1]$ 上，$1+t$ 确实从不为零。可是参数跑遍的是整条仿射直线，在 $t=-1$ 处它就失去了逆。换条曲线行不行？¦First take $R=\mathbb R$ and try going from $1$ to $2$. The polynomial $1+t$ never vanishes on the real interval $[0,1]$. But the parameter ranges over the entire affine line, and at $t=-1$ we lose invertibility. Could a different curve work?»</p>
+    <p>«在域上，两个非零多项式相乘，次数相加。积是 $1$ 时两个因子的次数只能都是零。把任一条候选的路映入每个 $\kappa(\mathfrak p)[t]$，它都变成常数。于是 $v-u$ 落在所有素理想里，也就是幂零元。¦Over a field, degrees add under multiplication of nonzero polynomials. For a product of $1$ both factors must have degree zero. Any candidate path therefore becomes constant in every $\kappa(\mathfrak p)[t]$. Thus $v-u$ belongs to every prime ideal, which means it is nilpotent.»</p>
+    <p>«反过来，设 $(v-u)^n=0$，记 $w=u^{-1}(v-u)$。于是 $w^n=0$。把直线写成 $u(1+tw)$，它的逆是¦Conversely, suppose $(v-u)^n=0$ and write $w=u^{-1}(v-u)$. Then $w^n=0$. The straight line is $u(1+tw)$ and its inverse is»</p>
+    $$u^{-1}\sum_{j=0}^{n-1}(-tw)^j.$$
+    <p>«相乘得到 $1-(-tw)^n=1$。这也解释了为什么在对偶数环里，$1$ 和 $1+\varepsilon$ 虽然不同，却能走一条直线相连。¦Multiplication gives $1-(-tw)^n=1$. In particular the distinct units $1$ and $1+\varepsilon$ of the dual numbers really are joined by a line.»</p>
+    <!--terms:G9JJ-->
+  </details>
+  <div class="a-end"><a href="#GP5X">← «同伦与局部化¦Homotopy and localization»</a><a href="#GQ3H">«定义 1.3.1　母题空间¦1.3.1　Motivic spaces» →</a></div>
+</article>
+
+<article id="GQ3H" data-page>
+  {{head:GQ3H}}
+  <div data-summary>
+    <p>«一边，¦On the one hand, »[[GB2H@descent-line|«Nisnevich 下降¦Nisnevich descent»]]«让我们能沿交叠粘合。另一边，¦ lets us glue along overlaps. On the other, »[[GP5X@parameter|«仿射直线局部化¦affine-line localization»]]«让多出一个仿射坐标的空间和原来的空间等价。计算射影直线时，两件事都要做。¦ makes an extra affine parameter immaterial. Computing the projective line calls for both operations.»</p>
+    <p>«$S$ 上的<strong>母题空间</strong>是 $\mathsf{Sm}_S$ 上同时满足 Nisnevich 下降与 $\mathbb A^1$-不变性的生象值预层。它们在全体生象值预层中组成满子范畴¦A <strong>motivic space</strong> over $S$ is a presheaf of spaces on $\mathsf{Sm}_S$ satisfying Nisnevich descent and $\mathbb A^1$-invariance. These form the full subcategory»</p>
+    $$\mathsf H(S)=\mathsf{Shv}_{\rm Nis}(\mathsf{Sm}_S)\cap \mathsf{PShv}_{\mathbb A^1}(\mathsf{Sm}_S).$$
+    <p>«包含函子的左伴随叫作母题局部化 $L_{\rm mot}$。它把预层 $F$ 送到一个母题空间，使得对每个母题空间 $Z$，都有¦The left adjoint to the inclusion is <strong>motivic localization</strong> $L_{\rm mot}$. It sends a presheaf $F$ to a motivic space with the following property for every motivic space $Z$,»</p>
+    $$\operatorname{Map}(L_{\rm mot}F,Z)\simeq\operatorname{Map}(F,Z).$$
+    <p>«经 $L_{\rm mot}$ 变成等价的映射称为母题等价。譬如 $L_{\rm mot}$ 把两张仿射图都送到可缩对象。但要从粘好的射影直线映到 $Z$，仍须给出两张图上的映射怎样在交叠上相合。¦A map inverted by $L_{\rm mot}$ is a <strong>motivic equivalence</strong>. For example, $L_{\rm mot}$ sends each of the two standard affine charts to a contractible object. Mapping the projective line into $Z$ still requires an identification of the two maps on the overlap.»</p>
+  </div>
+  <div class="a-end"><a href="#G2RX">«引理 1.4.2　下降怎样给出推出¦1.4.2　From descent to pushouts» →</a></div>
+</article>

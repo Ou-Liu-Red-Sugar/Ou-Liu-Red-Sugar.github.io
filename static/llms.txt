@@ -69,7 +69,12 @@
 - [English investment notebook](https://ou-liu-red-sugar.github.io/en/notebook/)
 - [数学笔记与讲义](https://ou-liu-red-sugar.github.io/zh/notes/): 网页／PDF 栏目，未纳入全文汇总。
 - [Mathematics notes](https://ou-liu-red-sugar.github.io/en/notes/): 网页／PDF 栏目，未纳入全文汇总。
+- [几何生象](https://ou-liu-red-sugar.github.io/zh/notes/anima-of-geometry/): 网页／PDF 栏目，未纳入全文汇总。
+- [The Anima of Geometry](https://ou-liu-red-sugar.github.io/en/notes/anima-of-geometry/): 网页／PDF 栏目，未纳入全文汇总。
+- [几何生象 · 两卷 Tag 索引](https://ou-liu-red-sugar.github.io/zh/notes/anima-of-geometry/tags/): 网页／PDF 栏目，未纳入全文汇总。
+- [The Anima of Geometry · Tag index](https://ou-liu-red-sugar.github.io/en/notes/anima-of-geometry/tags/): 网页／PDF 栏目，未纳入全文汇总。
 - [Blog](https://ou-liu-red-sugar.github.io/zh/blog/): 网页／PDF 栏目，未纳入全文汇总。
 - [Papers](https://ou-liu-red-sugar.github.io/en/papers/): 网页／PDF 栏目，未纳入全文汇总。
-- [Wiki](https://ou-liu-red-sugar.github.io/en/wiki/): 网页／PDF 栏目，未纳入全文汇总。
+- [数学 Wiki](https://ou-liu-red-sugar.github.io/zh/wiki/): 网页／PDF 栏目，未纳入全文汇总。
+- [Mathematics Wiki](https://ou-liu-red-sugar.github.io/en/wiki/): 网页／PDF 栏目，未纳入全文汇总。
 - [Independent Investing Lab](https://ou-liu-red-sugar.github.io/en/invest/): 网页／PDF 栏目，未纳入全文汇总。

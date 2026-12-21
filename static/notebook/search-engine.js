@@ -84,7 +84,7 @@ const QUICK_TOPICS_EN = [
 const CJK_STOP = new Set([...'的是在了和与及对中把被让从向到也都很更就都而或什么怎么为什么如何哪些怎样']);
 
 export function normalize(str) {
-  return String(str || '').normalize('NFKC').toLocaleLowerCase();
+  return String(str || '').normalize('NFKC').replace(/[‐‑‒–—−]/g, '-').toLocaleLowerCase();
 }
 
 function isLatinToken(s) {
@@ -182,7 +182,9 @@ function expandSynonyms(token) {
     const maxDist = token.length >= 6 ? 2 : 1;
     for (const [key, peers] of SYNONYM_MAP.entries()) {
       if (key.length < 2 || key === token) continue;
-      let hit = token.includes(key) || (isLat && token.length >= 3 && key.startsWith(token));
+      // A short ticker inside a word is not an abbreviation ("ev" in "Nisnevich").
+      const embedded = token.includes(key) && !(isLat && /^[a-z]{2,3}$/i.test(key) && /^[a-z]+$/i.test(token));
+      let hit = embedded || (isLat && token.length >= 3 && key.startsWith(token));
       if (!hit && isLat && isLatinToken(key) && token.length >= 4 && key.length >= 4) {
         hit = damerauLevenshtein(token, key, maxDist) <= maxDist;
       }
@@ -202,13 +204,12 @@ function expandSynonyms(token) {
 let workspacePromise = null;
 let workspaceCache = null;
 
-function readEmbeddedPages() {
-  try {
-    const pages = JSON.parse(document.getElementById('reading-search-pages')?.textContent || '[]');
-    return Array.isArray(pages) ? pages : [];
-  } catch {
-    return [];
-  }
+async function loadReadingPages() {
+  const index = document.getElementById('reading-search-pages');
+  if (!index) return [];
+  // Fall back to the inline index on cached editions of the site.
+  const pages = index.content ? await fetchJSON(index.content) : JSON.parse(index.textContent || '[]');
+  return Array.isArray(pages) ? pages : [];
 }
 
 async function fetchJSON(path) {
@@ -231,7 +232,7 @@ export async function loadSearchWorkspace() {
           .filter(e => !new URL(e.permalink, location.origin).pathname.includes('/notebook/'))
           .map(e => {
             const path = new URL(e.permalink, location.origin).pathname;
-            const kind = path.includes('/accounting/') ? 'accounting' : path.includes('/notes/') ? 'lecture' : path.includes('/blog/') ? 'blog' : 'page';
+            const kind = path.includes('/wiki/') ? 'wiki' : path.includes('/accounting/') ? 'accounting' : path.includes('/notes/') ? 'lecture' : path.includes('/blog/') ? 'blog' : 'page';
             return {
               lang,
               title: e.title,
@@ -243,6 +244,7 @@ export async function loadSearchWorkspace() {
           });
       }),
       fetchJSON(`/${document.documentElement.lang.startsWith('en') ? 'en' : 'zh'}/fieldnotes/index.json`),
+      loadReadingPages(),
     ]);
 
     const incomplete = results[0].status === 'rejected';
@@ -252,7 +254,7 @@ export async function loadSearchWorkspace() {
     const sitePages = [
       ...(results[2].status === 'fulfilled' && Array.isArray(results[2].value) ? results[2].value : []),
       ...(results[3].status === 'fulfilled' && Array.isArray(results[3].value) ? results[3].value : []),
-      ...readEmbeddedPages(),
+      ...(results[5].status === 'fulfilled' ? results[5].value : []),
     ];
 
     // Index graph structures for rich relations.
@@ -377,7 +379,16 @@ export async function loadSearchWorkspace() {
     // Precompute normalized fields & Latin word bags for fast fuzzy search.
     const docs = [...docsByKey.values()].map(doc => {
       const headings = Array.isArray(doc.headings) ? doc.headings : [];
-      const aliasesText = Array.isArray(doc.aliases) ? doc.aliases.join(' ') : '';
+      const aliases = Array.isArray(doc.aliases) ? [...doc.aliases] : [];
+      if (doc.kind === 'wiki') {
+        const path = doc.url.replace(/^\/(zh|en)\/wiki\//, doc.lang === 'zh' ? '/en/wiki/' : '/zh/wiki/');
+        const translation = docsByKey.get(new URL(path,location.origin).href);
+        if (translation) {
+          doc.pairedTitle = normalize(translation.title);
+          aliases.push(translation.title);
+        }
+      }
+      const aliasesText = aliases.join(' ');
       const headingText = headings.map(h => h.title).join(' ');
       const metaText = [doc.node_id, doc.graphNode, doc.nodeShort, doc.nodeTitle, doc.phaseTitle, doc.format].filter(Boolean).join(' ');
       const _title = normalize(doc.title);
@@ -413,6 +424,26 @@ export function scoreDocument(doc, rawQuery) {
   const cleaned = normalize(rawQuery.trim());
   if (!cleaned) return { score: 1, matchType: 'browse', matchedHeading: null, highlights: [] };
 
+  // Both the selected reading and the full book index have durable Tag anchors.
+  if (doc.tagReader || doc.tagCodes) {
+    const code = rawQuery.trim().match(/^(?:tag\s*[:：]?\s*)?#?(G[A-HJ-NP-Z1-9]{3})$/i)?.[1].toUpperCase();
+    if (code) {
+      const section = doc.headings.find(h => h.id === code);
+      if (section || doc.tagCodes?.includes(code)) {
+        return { score: section ? 300 : 280, matchType: 'heading',
+          matchedHeading: section || { id: code, title: 'Tag ' + code }, highlights: [code] };
+      }
+      return null;
+    }
+    if (doc.tagReader) {
+      const section=doc.headings.find(h=>h._title.endsWith(' '+cleaned) ||
+        (/^(?:[^\d ]+ )?\d+(?:\.\d+){1,3}$/.test(cleaned) && h._title.includes(' '+cleaned+' ')));
+      if (section) return { score: 145, matchType: 'heading', matchedHeading: section, highlights: [cleaned] };
+    }
+  }
+  if (doc.kind === 'wiki' && (doc._title === cleaned || doc.pairedTitle === cleaned)) {
+    return { score: doc._title === cleaned ? 180 : 170, matchType: 'exact', matchedHeading: null, highlights: [cleaned] };
+  }
   // Support explicit node filter syntax: "node:D" or "#D"
   const rawTokens = cleaned.split(/\s+/).filter(Boolean);
   let nodeFilter = null;
@@ -701,6 +732,7 @@ function kindMeta(kind, zh) {
     accounting: zh ? '会计学原理' : 'Accounting',
     topic: zh ? '知识节点' : 'Topic node',
     lecture: zh ? '数学讲义' : 'Mathematics',
+    wiki: 'Wiki',
     blog: 'Blog',
     planned: zh ? '规划大纲' : 'Planned',
     company: zh ? '公司资料' : 'Company',
@@ -785,6 +817,15 @@ export function mountSearchUI(root, options = {}) {
   const onNavigate = options.onNavigate || null;
 
   const input = root.querySelector('[data-search-input]');
+  const mathContext = /^\/(?:zh|en)\/(?:notes|wiki)\//.test(location.pathname);
+  const topics = mathContext ? [
+    t('射影直线','Projective line'), 'Nisnevich', 'G7QF', 'Brown–Gersten',
+    t('缩积','Smash product'), t('挖点仿射空间','Punctured affine spaces')
+  ].map(label=>({label,query:label})) : (zh ? QUICK_TOPICS_ZH : QUICK_TOPICS_EN);
+  if (mathContext) {
+    input.placeholder=t('输入术语、Tag 或命题编号…','Term, Tag or proposition number…');
+    input.setAttribute('aria-label',t('搜索术语、Tag、命题编号及全站内容','Search terms, Tags, theorem numbers and the whole site'));
+  }
   const clearBtn = root.querySelector('[data-search-clear]');
   const langSelect = root.querySelector('[data-search-lang]');
   const kindButtons = [...root.querySelectorAll('[data-search-kind]')];
@@ -1097,7 +1138,7 @@ export function mountSearchUI(root, options = {}) {
     const topicBlock = el('div', 'search-explore-block');
     topicBlock.append(el('p', 'search-group-head', t('快捷检索主题（支持模糊、代码与中英互搜）', 'QUICK TOPICS · FUZZY & BILINGUAL')));
     const quickChips = el('div', 'search-quick-chips');
-    for (const qt of (zh ? QUICK_TOPICS_ZH : QUICK_TOPICS_EN)) {
+    for (const qt of topics) {
       const chip = el('button', 'search-quick-chip is-topic', qt.label);
       chip.type = 'button';
       chip.addEventListener('click', () => runQuery(qt.query));
@@ -1113,10 +1154,12 @@ export function mountSearchUI(root, options = {}) {
       { key: 'accounting', title: t('基础会计学原理', 'ACCOUNTING PRINCIPLES'), items: docs.filter(d => d.kind === 'accounting').slice(0, 6) },
       { key: 'topic', title: t('知识图谱主题节点', 'TOPIC NODES'), items: docs.filter(d => d.kind === 'topic').slice(0, 6) },
       { key: 'lecture', title: t('数学讲义', 'MATHEMATICS LECTURES'), items: docs.filter(d => d.kind === 'lecture').slice(0, 5) },
+      { key: 'wiki', title: t('数学 Wiki', 'MATHEMATICS WIKI'), items: docs.filter(d => d.kind === 'wiki').slice(0, 6) },
       { key: 'blog', title: 'BLOG', items: docs.filter(d => d.kind === 'blog').slice(0, 4) },
       { key: 'planned', title: t('规划大纲', 'PLANNED ROADMAP'), items: docs.filter(d => d.kind === 'planned').slice(0, 6) },
     ];
 
+    if(mathContext)sections.sort((a,b)=>Number(['lecture','wiki'].includes(b.key))-Number(['lecture','wiki'].includes(a.key)));
     for (const sec of sections) {
       if (activeKind !== 'all' && activeKind !== sec.key) continue;
       if (!sec.items.length) continue;
@@ -1140,7 +1183,7 @@ export function mountSearchUI(root, options = {}) {
   }
 
   function updateFilterCounts(scoredAll) {
-    const counts = { all: scoredAll.length, fieldnotes: 0, notebook: 0, accounting: 0, topic: 0, lecture: 0, blog: 0, planned: 0 };
+    const counts = { all: scoredAll.length, fieldnotes: 0, notebook: 0, accounting: 0, topic: 0, lecture: 0, wiki: 0, blog: 0, planned: 0 };
     for (const item of scoredAll) {
       const k = item.doc.kind;
       if (k in counts) counts[k]++;
@@ -1191,10 +1234,11 @@ export function mountSearchUI(root, options = {}) {
       const empty = el('div', 'search-empty');
       empty.append(
         el('strong', '', t(`未找到“${qText}”的直接或模糊匹配`, `No matches for "${qText}"`)),
-        el('p', '', t('可以缩短关键词、换用英文缩写（如 FCF / ROE / DCF），或从下方主题继续探索。', 'Try a shorter keyword, switch languages, or pick a topic below.'))
+        el('p', '', mathContext ? t('可以试试术语的另一种写法，也可以输入 G7QF 或 1.4.6。','Try another name for the term, or enter G7QF or 1.4.6.')
+          : t('可以缩短关键词、换用英文缩写（如 FCF / ROE / DCF），或从下方主题继续探索。', 'Try a shorter keyword, switch languages, or pick a topic below.'))
       );
       const chips = el('div', 'search-quick-chips is-centered');
-      for (const qt of (zh ? QUICK_TOPICS_ZH.slice(0, 5) : QUICK_TOPICS_EN.slice(0, 4))) {
+      for (const qt of topics.slice(0,5)) {
         const chip = el('button', 'search-quick-chip is-topic', qt.label);
         chip.type = 'button';
         chip.addEventListener('click', () => runQuery(qt.query));
@@ -1217,9 +1261,15 @@ export function mountSearchUI(root, options = {}) {
         { key: 'accounting', label: t('基础会计学原理', 'ACCOUNTING PRINCIPLES') },
         { key: 'topic', label: t('知识图谱节点', 'TOPIC NODES') },
         { key: 'lecture', label: t('数学讲义', 'MATHEMATICS') },
+        { key: 'wiki', label: t('数学 Wiki', 'MATHEMATICS WIKI') },
         { key: 'blog', label: 'BLOG' },
         { key: 'planned', label: t('规划大纲', 'PLANNED ROADMAP') },
       ];
+      const bestKind = capped[0]?.doc.kind;
+      if (['lecture', 'wiki'].includes(bestKind)) {
+        const rank = kind => kind === bestKind ? 0 : mathContext && ['lecture','wiki'].includes(kind) ? 1 : 2;
+        groupOrder.sort((a,b)=>rank(a.key)-rank(b.key));
+      }
       const used = new Set();
       for (const g of groupOrder) {
         const items = capped.filter(it => it.doc.kind === g.key);

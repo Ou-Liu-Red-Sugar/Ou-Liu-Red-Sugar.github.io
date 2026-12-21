@@ -1,0 +1,11 @@
+# source target diagram-state concise contextual link
+strict-transform blowup blowup.1.0.0 两支曲线相切时，爆破一次能分开吗？¦Does one blowup separate two tangent branches?
+total-transform blowup blowup.2.0.1 尖点的全变换里多出了什么？¦What does the total transform add at a cusp?
+exceptional-divisor blowup blowup.0.0.0 两条直线在例外除子上落在哪里？¦Where do the two lines meet the exceptional divisor?
+jet-functor tangent-space tangents.1.2.1 尖点的竖直方向能否提升到二阶？¦Can a vertical tangent at a cusp lift to order two?
+homogenization projective-closure projective.3 抛物线的两端落在同一个点吗？¦Do the two ends of a parabola meet at infinity?
+vector-bundle global-sections twists.0.0 重言子线有没有非零整体截面？¦Does the tautological subline have a nonzero global section?
+tautological-line-bundle global-sections twists.2.1 重言商线的两个截面怎样换坐标？¦How do the two sections of the quotient line change charts?
+serre-twist global-sections twists.3.2 扭曲两次以后，哪些单项式能粘合？¦Which monomials glue after two twists?
+cocycle-condition descent-datum descent.1.0 换基算错了，为什么还会验算通过？¦How could an incorrect transition still pass a test?
+fpqc-covering faithfully-flat residues.0.3 改掉第二片，还能分清零和三吗？¦Can the two opens still tell zero from three if we change the second?

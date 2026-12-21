@@ -1,0 +1,51 @@
+<article id="album" data-page>
+  <header class="heading">
+    <div class="meta"><span>«几何生象　·　章末小册¦The Anima of Geometry　·　Endpapers»</span></div>
+    <h1>«拍照的人也在照片里¦The photographer is in the picture»</h1>
+  </header>
+  <div class="a-options a-vols" role="group" aria-label="«选择一卷¦Choose a volume»">
+    <button data-album="0" aria-pressed="true">«卷一 · 三颗饭团¦I · Three rice balls»</button>
+    <button data-album="1" aria-pressed="false">«卷二 · 一粒玉米¦II · One kernel of corn»</button>
+  </div>
+  <div class="a-photo">
+    <div class="a-portrait">
+      <img loading="lazy" src="/notebook/anima/one.png" alt="«五位同伴的合照¦Five companions»" id="photo-img">
+      <div class="a-seats" id="seats"></div>
+    </div>
+    <button type="button" id="credit"></button>
+  </div>
+  <p class="a-camera" role="status" id="camera-msg">«点一个座位，翻到那位同伴的书页。点落款，去找拍照的人。¦Choose a seat to visit a page. Choose the signature to find the photographer.»</p>
+  <h2 class="a-small-title">«章末连环画¦A story in the margins»</h2>
+  <div class="a-story" data-story>
+    <button data-delta="-1" aria-label="«上一幕¦Previous scene»">←</button>
+    <button class="a-frame" aria-label="«下一幕¦Next scene»"><img loading="lazy" src="/notebook/anima/tail-preface.png" alt=""></button>
+    <button data-delta="1" aria-label="«下一幕¦Next scene»">→</button>
+  </div>
+  <div class="a-storyline"><span data-count></span><a data-original target="_blank" rel="noopener"></a></div>
+  <p class="a-camera">«点图翻到下一幕，点页码回原书。¦Tap the drawing for the next scene or the page number for its place in the book.»</p>
+  <div class="a-end"><a href="#G3AJ">← «两张圆盘¦Two disks»</a><a href="#G4NW">«第 17 页的爆米花¦Popcorn on page 17» →</a></div>
+</article>
+<dialog class="a-secret" aria-labelledby="secret-label">
+  <form method="dialog"><button class="a-cross" aria-label="«关上书签¦Close bookmark»">×</button></form>
+  <h2 id="secret-label">«页码的另一面¦The other side of a page number»</h2>
+  <div id="mirror">
+    <button id="swap" aria-label="«把页码倒过来¦Reverse the digits»">
+      <img loading="lazy" src="/notebook/anima/xi.png" alt="«夕¦Xi»"><span><b>1</b><b>7</b></span>
+    </button>
+    <div aria-live="polite" class="a-mirror-text">
+      <p data-face="xi">«夕在第 17 页吃爆米花。把页码倒过来，谁在另一头？¦Xi is eating popcorn on page 17. Reverse the digits. Who is on the other side?»</p>
+      <p data-face="nian" hidden>«年在第 71 页笑翻了。她这页用到的 $\mathbb T_k=S^{2,1}$，恰好是你刚翻过的命题 1.4.6。¦Nian is laughing on page 71. The identity $\mathbb T_k=S^{2,1}$ on her page is the one from Proposition 1.4.6.»</p>
+    </div>
+    <button id="flip-folio" class="a-solid">«把页码倒过来¦Reverse the digits»</button>
+    <div class="a-end"><a href="#album" data-open-album="1">«爆米花从哪儿来？¦Where did the popcorn come from?»</a><a data-source-page target="_blank" rel="noopener"></a></div>
+  </div>
+  <div id="rice" hidden>
+    <div class="a-story" data-story>
+      <button data-delta="-1" aria-label="«上一幕¦Previous scene»">←</button>
+      <button class="a-frame" aria-label="«下一幕¦Next scene»"><img loading="lazy" src="/notebook/anima/tail-ch02.png" alt=""></button>
+      <button data-delta="1" aria-label="«下一幕¦Next scene»">→</button>
+    </div>
+    <div class="a-storyline"><span data-count></span><a data-original target="_blank" rel="noopener"></a></div>
+    <div class="a-end"><a href="#album" data-open-album="0">«去卷一合照找同伴¦Find the others in Volume I» →</a></div>
+  </div>
+</dialog>

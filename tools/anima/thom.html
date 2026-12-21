@@ -1,0 +1,89 @@
+<article id="G7TH" data-page data-proof-page>
+  {{head:G7TH}}
+  <div data-summary class="a-statement">
+    <p>«在 $\mathsf H_*(S)$ 中记 $X/U=\operatorname{cofib}(U_+\to X_+)$。对任意 $n\ge1$ 有¦In $\mathsf H_*(S)$ write $X/U=\operatorname{cofib}(U_+\to X_+)$. For every $n\ge1$,»</p>
+    $$\mathbb A^n/(\mathbb A^n\setminus\{0\})\simeq S^{2n,n},$$
+    $$\mathbb P^n/\mathbb P^{n-1}\simeq S^{2n,n}.$$
+  </div>
+  {{modes}}
+  <div class="a-map" data-graph hidden>
+    <div class="a-graph" aria-label="«推论 1.4.9 的证明依赖¦Dependencies in Corollary 1.4.9»">
+      <button data-node="1">«射影空间的覆盖¦Projective cover»<span>«引理 1.4.2¦Lemma 1.4.2»</span></button>
+      <button data-node="1">«添不交基点¦Adjoin basepoints»<span>$(-)_+$</span></button>
+      {{merge}}
+      <button data-node="1" class="a-result">«两行余纤维等价¦Equivalent cofibers»<span>$\mathbb P^n/U\simeq\mathbb A^n/W$</span></button>
+      <button data-node="2">«径向投影¦Radial projection»<span>$U\simeq\mathbb P^{n-1}$</span></button>
+      {{merge}}
+      <button data-node="2" class="a-result">«换成无穷远超平面¦Use the hyperplane»<span>$\mathbb P^n/\mathbb P^{n-1}$</span></button>
+      <button data-node="0">«命题 1.4.8 与纬悬¦Suspend Prop. 1.4.8»<span>$\mathbb A^n/W\simeq S^{2n,n}$</span></button>
+      {{finish}}
+      <button data-node="3" class="a-goal">$\mathbb P^n/\mathbb P^{n-1}\simeq S^{2n,n}$</button>
+    </div>
+  </div>
+  <div class="a-reading">
+    <section data-step="0">
+      <p data-v="intuition">«刚才我们留下了原点的补集 $W=\mathbb A^n\setminus\{0\}$。这次把 $W$ 整个压成一个点。取各坐标都是 $1$ 的点作共同基点，就能用带基点的映射 $W\to\mathbb A^n$ 来算余纤维。靶可缩，所以结果是 $W$ 的纬悬。¦We kept the complement $W=\mathbb A^n\setminus\{0\}$ last time. Now collapse all of it to one point. Using the all-ones point as a common basepoint, we can compute the cofiber of the pointed map $W\to\mathbb A^n$. Its target contracts, so the cofiber is the suspension of $W$.»</p>
+      <p data-v="brief">«记 $W=\mathbb A^n\setminus\{0\}$。取全 $1$ 的点作共同基点。因 $\mathbb A^n$ 可缩，$W_+\to(\mathbb A^n)_+$ 的余纤维等价于 $\Sigma W$。¦Put $W=\mathbb A^n\setminus\{0\}$ and use the all-ones point on both spaces. Since $\mathbb A^n$ contracts, the cofiber of $W_+\to(\mathbb A^n)_+$ is equivalent to $\Sigma W$.»</p>
+      <p>«由¦By »[[G4NW@shift]]« 得¦,»</p>
+      $$\mathbb A^n/W\simeq\Sigma S^{2n-1,n}=S^{2n,n}.$$
+    </section>
+    <section id="G7TH-use" data-step="1">
+      <p data-v="intuition">«在 $\mathbb P^n$ 中也选定这个仿射原点。拿掉它，剩下 $U=\mathbb P^n\setminus\{0\}$。将 $U$ 压成一点时，仿射图以外的部分全被压掉了。于是只在仿射图里算就够了。为什么？¦Choose the same affine origin inside $\mathbb P^n$ and let $U=\mathbb P^n\setminus\{0\}$. Collapsing $U$ takes everything outside the chart with it. Why does a calculation in the affine chart now suffice?»</p>
+      <p data-v="brief">«记 $U=\mathbb P^n\setminus\{0\}$，与标准仿射图合起来覆盖 $\mathbb P^n$。¦Let $U=\mathbb P^n\setminus\{0\}$. Together with the standard affine chart it covers $\mathbb P^n$.»</p>
+      <div class="a-square" role="group" aria-label="«射影空间的开覆盖¦The two opens of projective space»">
+        <span>$W$</span><span class="a-h"></span><span>$\mathbb A^n$</span>
+        <span class="a-v"></span><span></span><span class="a-v"></span>
+        <span>$U$</span><span class="a-h"></span><span>$\mathbb P^n$</span>
+      </div>
+      <p>«由¦By »[[G2RX@thom]]«，这是 $\mathsf H(S)$ 中的推出方块。左伴随¦ this is a pushout in $\mathsf H(S)$. The left adjoint »[[G1PT|$(-)_+$]]«保持推出，再取水平余纤维，就得到 $\mathbb P^n/U\simeq\mathbb A^n/W$。¦ preserves it. Taking horizontal cofibers gives $\mathbb P^n/U\simeq\mathbb A^n/W$.»</p>
+    </section>
+    <section data-step="2">
+      <p data-v="intuition">«把 $U$ 中的一点与原点连起来。这条直线遇到无穷远超平面的位置只记下方向。固定方向，整条射影直线挖掉原点后，还剩一条仿射直线。¦Join a point of $U$ to the origin. Where this line meets the hyperplane at infinity records its direction. For a fixed direction, the projective line with the origin removed is an affine line.»</p>
+      <div data-v="intuition">
+        <p>«取 $n=2$，把原点写成 $O=[0:0:1]$。沿过 $O$ 的直线投影，就是把 $[a:b:c]$ 送到 $[a:b:0]$。在下图中取实点，用单位上半球代表过空间原点的直线，再把上半球垂直投到圆盘上。沿赤道两头相反的向量代表同一条直线，所以圆周上相对的两点要认在一起。¦Let $n=2$ and write $O=[0:0:1]$. Projection along a line through $O$ sends $[a:b:c]$ to $[a:b:0]$. To draw the real points, represent lines through the origin of three-space by points of the upper unit hemisphere, then project vertically to a disk. Opposite equatorial vectors represent the same line, so antipodal boundary points are identified.»</p>
+        <figure data-geometry="radial" class="geo" hidden></figure>
+        <p>«现在把 $c$ 乘以 $1-s$。当 $s=1$ 时，点就到了无穷远超平面。这个公式与齐次坐标整体乘以可逆元相容，在任意底上都适用。若把 $O$ 放回来，代入 $s=1$ 得到的却是 $[0:0:0]$。这也说明了删去原点的用处。¦Multiply $c$ by $1-s$. At $s=1$ the point reaches the hyperplane at infinity. This formula commutes with rescaling the homogeneous coordinates by a unit and works over any base. At $O$ the same formula would give $[0:0:0]$ at $s=1$. This is why the origin was removed.»</p>
+      </div>
+      <p>«径向投影展示了 $U$ 是 $\mathbb P^{n-1}$ 上线丛 $\mathcal O(1)$ 的总空间。由¦Radial projection identifies $U$ with the total space of $\mathcal O(1)$ over $\mathbb P^{n-1}$. By »[[G3FX@zero]]«，零截面 $\mathbb P^{n-1}\hookrightarrow U$ 给出母题等价。¦ the zero section $\mathbb P^{n-1}\hookrightarrow U$ is a motivic equivalence.»</p>
+      <details class="a-subproof"><summary>«这里是 $\mathcal O(1)$ 还是 $\mathcal O(-1)$？¦Why $\mathcal O(1)$ and not $\mathcal O(-1)$?»</summary>
+        <p>«把前 $n$ 个坐标记成向量 $v$，由它张成的线记作 $L$。给定 $[v:c]$，就能在 $L$ 上定义线性函数 $v\mapsto c$。换个代表 $(\lambda v,\lambda c)$ 仍给出同一个线性函数。反过来，给定函数 $\ell:L\to k$，选一个生成元便得到 $[v:\ell(v)]$。这里先在域上看，在每张标准图上选生成元就得到一般情形。¦Write $v$ for the first $n$ coordinates and $L$ for the line they span. The point $[v:c]$ specifies a linear functional on $L$ by $v\mapsto c$. Rescaling to $(\lambda v,\lambda c)$ gives the same functional. Conversely, a functional $\ell:L\to k$ determines $[v:\ell(v)]$ for any generator. This description over a field works over a general base by choosing local generators on the standard charts.»</p>
+        <p>«这里 $L$ 是方向给出的子线，构成重言子线丛 $\mathcal O(-1)$。纤维是 $L^\vee$，所以得到的是 $\mathcal O(1)$，也就是卷一按商线约定所称的重言商线丛。¦The direction line $L$ is a subspace and gives the tautological subbundle $\mathcal O(-1)$. Our fiber is $L^\vee$, giving $\mathcal O(1)$, the tautological quotient line in the convention of Volume I.»</p>
+      </details>
+    </section>
+    <section data-step="3">
+      <p>«沿零截面把 $U$ 换成无穷远超平面，就得到了第二式。¦Replace $U$ by the hyperplane at infinity along the zero section. This gives the second equivalence.»</p>
+      $$\mathbb P^n/\mathbb P^{n-1}\simeq\mathbb P^n/U\simeq S^{2n,n}.$$
+    </section>
+  </div>
+  <section id="G9RK" data-sub>
+    {{head:G9RK:sub}}
+    <div data-summary>
+      <p>«取 $n=1$，下式与¦Set $n=1$. We recover »[[G7QF]]«吻合。这正是同伦纯性的局部原型。法线丛平凡的余维一光滑闭子概形贡献一个 Tate 因子。¦. This is the local model for homotopy purity. A smooth closed subscheme of codimension one with trivial normal bundle contributes one Tate factor.»</p>
+      $$\mathbb A^1/(\mathbb A^1\setminus\{0\})\simeq\mathbb P^1/\infty$$
+      $$\simeq\mathbb T_S\simeq S^{2,1}.$$
+    </div>
+    <figure class="a-grades">
+      <div class="a-caption">«挖掉原点与压掉它的补集，相差哪一步？¦What separates removing the origin from collapsing its complement?»</div>
+      <div class="a-lattice" role="group" aria-label="«点选双分次，查看球面的几何模型¦Select a bidegree to see a geometric model»">
+        <div class="a-grid-lines" aria-hidden="true"></div>
+        <button data-degree="00" aria-pressed="false">$S^{0,0}$<span>$S_+$</span></button>
+        <button data-degree="10" aria-pressed="false">$S^{1,0}$<span>$S^1$</span></button>
+        <button data-degree="11" aria-pressed="false">$S^{1,1}$<span>$\mathbb G_m$</span></button>
+        <button data-degree="21" aria-pressed="false">$S^{2,1}$<span>$\mathbb T_S$</span></button>
+        <button data-degree="32" aria-pressed="true">$S^{3,2}$<span>$\mathbb A^2\!\setminus\!\{0\}$</span></button>
+        <button data-degree="42" aria-pressed="false">$S^{4,2}$<span>$\mathbb P^2/\mathbb P^1$</span></button>
+      </div>
+      <div class="a-directions"><span>$\rightarrow\ \wedge S^1$</span><span>$\nearrow\ \wedge\mathbb G_m$</span></div>
+      <div class="a-weight" aria-live="polite">
+        <div data-model="00" hidden><span>$S^{0,0}=S_+$</span><a href="#G1PT">«缩积的单位¦Unit of the smash product» →</a></div>
+        <div data-model="10" hidden><span>$S^{1,0}=S^1\simeq\Sigma S_+$</span><a href="#G6SU">«单纯纬悬¦Simplicial suspension» →</a></div>
+        <div data-model="11" hidden><span>$S^{1,1}=(\mathbb G_m,1)$</span><a href="#G3BN">«Tate 圆周¦The Tate circle» →</a></div>
+        <div data-model="21" hidden><span>$S^{2,1}\simeq\mathbb T_S\simeq\mathbb P^1/\infty$</span> <span>$\simeq\mathbb A^1/(\mathbb A^1\setminus\{0\})$</span><a href="#G7QF">«命题 1.4.6 · 射影直线¦1.4.6 · The projective line» →</a></div>
+        <div data-model="32"><span>$S^{3,2}\simeq\mathbb A^2\setminus\{0\}$</span> <span>$\simeq\mathbb T_S\wedge\mathbb G_m$</span><a href="#G4NW">«命题 1.4.8 · 挖掉原点¦1.4.8 · Removing the origin» →</a></div>
+        <div data-model="42" hidden><span>$S^{4,2}\simeq\mathbb P^2/\mathbb P^1\simeq\mathbb T_S^{\wedge 2}$</span> <span>$\simeq\mathbb A^2/(\mathbb A^2\setminus\{0\})$</span><a href="#G7TH">«推论 1.4.9 · 压掉补集¦1.4.9 · Collapsing the complement» →</a></div>
+      </div>
+      <figcaption>«横走一步做一次单纯纬悬。沿斜线走一步，$p,q$ 各增加 $1$。点选任一球面，可以回看给出它的计算。¦One step to the right is a simplicial suspension. A diagonal step increases both $p$ and $q$ by one. Select a sphere to revisit its calculation.»</figcaption>
+    </figure>
+  </section>
+  <div class="a-end"><a href="#G4NW">← «命题 1.4.8¦Proposition 1.4.8»</a><a href="/papers/notes/Motivic-zh.pdf#page=24" target="_blank" rel="noopener">«续读 §1.5 · PDF¦§1.5 · Chinese PDF» ↗</a></div>
+</article>

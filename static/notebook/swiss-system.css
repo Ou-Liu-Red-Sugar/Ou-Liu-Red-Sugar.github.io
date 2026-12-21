@@ -1909,6 +1909,10 @@ html[data-theme="dark"] .notebook-app .masthead-dropdown[open] .masthead-dropdow
   }
 }
 
+@media (max-width:380px), (min-width:761px) and (max-width:850px) {
+  .masthead-math-ending { display:none; }
+}
+
 @media (max-width:365px) {
   .notebook-app[data-lang=en] .masthead-nav > a,
   .notebook-app[data-lang=en] .masthead-dropdown-trigger {

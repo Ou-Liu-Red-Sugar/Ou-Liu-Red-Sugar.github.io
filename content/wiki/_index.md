@@ -1,10 +1,5 @@
 ---
-aliases: ["/wiki/"]
-title: "Wiki Archive"
-description: "An archived area for earlier mathematical wiki notes. It is currently paused and contains no public entries."
-draft: false
-math: true
+title: Mathematics Wiki
+description: A bilingual dictionary for The Anima of Geometry, with examples, additional arguments and links to both volumes.
+translationKey: math-wiki
 ---
-
-This section is currently paused. If entries return, they will be preserved as
-archival notes rather than maintained as an active mathematical wiki.

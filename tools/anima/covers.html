@@ -1,0 +1,45 @@
+<article id="GRNN" data-page>
+  {{head:GRNN}}
+  <div data-summary>
+    <p>«要给一族平展态射 $f_i:U_i\to X$ 验证覆盖条件，可以逐点去找原像。假如 $x$ 是一个实点，找到的原像却要到复数里才看得见，算不算找到了？¦To test whether a family of étale maps $f_i:U_i\to X$ covers $X$, look for preimages one point at a time. If $x$ is real and its only preimage requires complex numbers, does it count?»</p>
+    <p>«在 $\mathsf{Sm}_S$ 中，若对每个点 $x\in X$，都可以选一个 $i$ 和一个点 $u\in U_i$，使得 $f_i(u)=x$ 且所诱导的剩余域同态 $\kappa(x)\to\kappa(u)$ 是同构，就称这族平展态射为 <strong>Nisnevich 覆盖</strong>。¦An étale family in $\mathsf{Sm}_S$ is a <strong>Nisnevich cover</strong> if for every point $x\in X$ there are an index $i$ and a point $u\in U_i$ over $x$ such that the induced map $\kappa(x)\to\kappa(u)$ of residue fields is an isomorphism.»</p>
+    <p>«也可以拿任意域 $K$ 来试。每个 $K$-值点都应当能沿某个 $f_i$ 提升为 $K$-值点。这里的 $K$ 可以随点而变。¦Equivalently, for every field $K$, every $K$-point must lift to a $K$-point of some $U_i$. The field is allowed to vary with the point.»</p>
+  </div>
+  <details class="a-subproof">
+    <summary>«两种检验为什么等价？¦Why are the two tests equivalent?»</summary>
+    <p>«一个 $K$-值点给出像点 $x$ 和域嵌入 $\kappa(x)\hookrightarrow K$。若已有剩余域不变的提升 $u$，沿这个嵌入扩域便得到所求的 $K$-值点。¦A $K$-point gives its image $x$ and an embedding $\kappa(x)\hookrightarrow K$. Given a lift $u$ preserving residue fields, extend scalars along this embedding to get the desired $K$-point.»</p>
+    <p>«反过来，取 $K=\kappa(x)$，提升 $x$ 自带的这个值点。设提升的像是 $u$，便有¦Conversely, choose $K=\kappa(x)$ and lift the canonical point of $X$ with these coordinates. If its lift has image $u$, we get»</p>
+    $$\kappa(x)\longrightarrow\kappa(u)\longrightarrow\kappa(x).$$
+    <p>«复合是恒等。第二个箭头作为域同态是单射，作为这条复合的末段又是满射，因而两个箭头互逆。¦The composite is the identity. The second map is injective as a field homomorphism and surjective because the composite is surjective. The two maps are therefore inverse to each other.»</p>
+  </details>
+  <section data-sub id="GKDC">
+    {{head:GKDC:sub}}
+    <div data-summary>
+      <p>«在实仿射直线 $X$ 上挖掉一个非零实点 $a$，得到开集 $U$。另一张图取 $p:\mathbb G_{m,\mathbb R}\to X$，$y\mapsto y^2$。导数 $2y$ 在这里可逆，因而 $p$ 平展。除了 $a$，其他点都可以沿开浸入提升。只剩一个纤维要查，¦Remove one nonzero real point $a$ from the real affine line $X$, leaving an open $U$. For the other chart take $p:\mathbb G_{m,\mathbb R}\to X$, $y\mapsto y^2$. Its derivative $2y$ is a unit on the source, so $p$ is étale. All points except $a$ lift along the open immersion. Only one fiber remains to be examined,»</p>
+      $$p^{-1}(a)=\operatorname{Spec}\mathbb R[y]/(y^2-a).$$
+      <p>«取 $a=-1$，商环是域 $\mathbb C$。纤维有一个点，它的剩余域却扩大了。换成 $a=1$，因式 $y-1$ 和 $y+1$ 互素，商环分解成 $\mathbb R\times\mathbb R$。这一次，两个点任选一个都行。¦At $a=-1$ the quotient is the field $\mathbb C$. Its spectrum has a point, but the residue field has grown. At $a=1$ the factors $y-1$ and $y+1$ are coprime and the quotient splits as $\mathbb R\times\mathbb R$. Either of its two points will do.»</p>
+      <p>«一般地，取 $m\ge1$ 且 $m$ 在域 $k$ 中可逆，令 $a\in k^\times$。把平方换成 $m$ 次幂，覆盖是 Nisnevich 的，当且仅当 $a$ 在 $k$ 中有 $m$ 次方根。只要一个一次因子就够了，其余因子可以继续不可约。¦More generally let $m\ge1$ be invertible in a field $k$ and $a\in k^\times$. With $y^m$ in place of $y^2$ the family is a Nisnevich cover precisely when $a$ has an $m$th root in $k$. A single linear factor suffices. The other factors need not split.»</p>
+    </div>
+  </section>
+  <div class="a-end"><a href="#G8V6">«习题 1.1.3　只查闭点够吗？¦1.1.3　Is it enough to check closed points?» →</a></div>
+</article>
+
+<article id="G8V6" data-page>
+  {{head:G8V6}}
+  <div class="a-statement" data-summary>
+    <p>«在 $\mathbb G_{m,\mathbb R}$ 上取两个平展态射 $y\mapsto y^2$ 和 $y\mapsto -y^2$。验证每个闭点都有保持剩余域的提升。这两个态射构成¦Take the two étale maps $y\mapsto y^2$ and $y\mapsto -y^2$ on $\mathbb G_{m,\mathbb R}$. Check that every closed point has a lift preserving its residue field. Do the maps form a »[[GRNN|«Nisnevich 覆盖¦Nisnevich cover»]]«吗？¦?»</p>
+  </div>
+  <details class="a-subproof" data-hint>
+    <summary>«原书提示¦Hint from the book»</summary>
+    <p>«闭点的剩余域是 $\mathbb R$ 或 $\mathbb C$。泛点的剩余域呢？若 $t$ 或 $-t$ 是有理函数的平方，它在 $t=0$ 处的阶数该是什么？¦The residue field at a closed point is $\mathbb R$ or $\mathbb C$. What is it at the generic point? If $t$ or $-t$ is a square of a rational function, what must its order at $t=0$ be?»</p>
+  </details>
+  <details class="a-subproof" data-solution>
+    <summary>«展开解答¦Solution»</summary>
+    <p>«闭点由一个不等于 $t$ 的首一不可约多项式给出。一次多项式给出非零实数。正数沿第一张图提升，负数沿第二张图提升。剩下的不可约多项式都是二次的，剩余域是 $\mathbb C$，取平方根就行。¦A closed point is given by a monic irreducible polynomial other than $t$. Linear factors give nonzero real numbers. Positive numbers lift along the first chart and negative numbers along the second. The remaining irreducible polynomials are quadratic with residue field $\mathbb C$, where we can take square roots.»</p>
+    <p>«还有素理想 $(0)$ 给出的泛点，剩余域为 $\mathbb R(t)$。要保持剩余域，就得在这个域里找到有理函数 $r$，使 $r^2=t$ 或 $r^2=-t$。写成 $r=t^d f/g$，其中 $f(0)g(0)\ne0$，平方后 $t$ 的指数变成 $2d$，而右边两种选择的指数都是 $1$。所以两张图都给不出所需的提升。¦The prime $(0)$ gives one more point, the generic point, with residue field $\mathbb R(t)$. A lift preserving this field would supply a rational function $r$ satisfying $r^2=t$ or $r^2=-t$. Write $r=t^d f/g$ with $f(0)g(0)\ne0$. Squaring gives order $2d$ at zero. Both right sides have order $1$. Neither chart supplies the required lift.»</p>
+    <p>«这里可以在 $0$ 处算阶数，虽然 $0$ 已经从直线上挖掉了。我们要检验的是有理函数域里的等式。若等式成立，两边在任意一处的阶数都得相同。¦We may use the order at zero even though zero has been removed from the line. We are testing an equality in the rational function field. Equal rational functions have the same order at every point.»</p>
+    <p>[[GRNN@generic|«在泛点上怎样用覆盖的定义？¦How do we apply the definition at the generic point?»]]</p>
+    <!--terms:G8V6-->
+  </details>
+  <div class="a-end"><a href="#GKDC">← «平方映射¦Squaring»</a><a href="#G6VK">«定义 1.1.6　Nisnevich 方块¦1.1.6　Nisnevich squares» →</a></div>
+</article>

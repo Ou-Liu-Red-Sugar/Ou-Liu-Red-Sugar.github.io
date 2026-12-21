@@ -1,0 +1,29 @@
+<article id="G1PT" data-page>
+  {{head:G1PT}}
+  <p>«想截取概形 $X$ 中支撑在闭子概形 $Z\hookrightarrow X$ 上的部分，最直接的办法是把开补 $X\setminus Z$ 坍缩成一个基点。转到带基点母题空间后，切除数据变成余纤维，范畴也有了缩积。¦To isolate the part of a scheme $X$ supported on a closed subscheme $Z\hookrightarrow X$, collapse the open complement $X\setminus Z$ to a basepoint. In pointed motivic spaces we can express excision in terms of cofibers and form smash products.»</p>
+  <div data-summary>
+    <p>«带基点母题空间范畴 $\mathsf H_*(S)$ 由 $\mathsf H(S)$ 中的带基点对象构成。给 $X$ 添上一个不交基点，就得到 $X_+=X\sqcup *$。函子 $(-)_+$ 是遗忘函子的左伴随。¦The category $\mathsf H_*(S)$ consists of pointed objects in $\mathsf H(S)$. Adjoining a disjoint basepoint gives $X_+=X\sqcup *$. The functor $(-)_+$ is left adjoint to the forgetful functor.»</p>
+    <p>«给定两个带基点对象 $X,Y$，沿基点作推出 $X\vee Y=X\sqcup_*Y$，称为楔和。它们的缩积是下面的余纤维。¦Given two pointed objects $X,Y$, their wedge is the pushout $X\vee Y=X\sqcup_*Y$ over the basepoint. Their smash product is the cofiber»</p>
+    $$X\wedge Y=\operatorname{cofib}(X\vee Y\longrightarrow X\times Y).$$
+    <p>«缩积使 $\mathsf H_*(S)$ 成为以 $S_+$ 为单位的对称幺半范畴。¦The smash product makes $\mathsf H_*(S)$ symmetric monoidal with unit $S_+$.»</p>
+  </div>
+  <p>«拿通常的圆周试一下。把区间 $[0,1]$ 的两个端点认在一起，接缝就是圆周的基点。两份区间的积是一张正方形，点 $(u,v)$ 的两个坐标分别给出两个圆周上的位置。¦Try this with ordinary circles. Identify the endpoints of $[0,1]$ and use the seam as the basepoint. The product of two intervals is a square. A point $(u,v)$ records one position on each circle.»</p>
+  <p>«先把左边的红点移到右边同样高的位置。$u$ 从 $0$ 换成了 $1$，第一个圆周上的点却没变。接着粘好上下两边。这时从左边的中点走到底边的中点，在环面上还会落到同一个点吗？¦Move the red point from the left edge to the same height on the right. The value of $u$ changes from $0$ to $1$, yet it specifies the same point on the first circle. Now join the top and bottom edges. Do the midpoints of the left edge and of the bottom edge give the same point on the torus?»</p>
+  <figure class="geo" data-geometry="square" hidden></figure>
+  <p>«左边的中点在 $\{*\}\times S^1$ 上，底边的中点在 $S^1\times\{*\}$ 上。两圈只在四个角共同代表的那个点相交，两个中点的像自然不同。到了缩积里，这两圈一起压到基点，整条边界的像才都相同。正方形内部的点仍然一一对应于球面上除北极外的点。¦The first midpoint is on $\{*\}\times S^1$, the second on $S^1\times\{*\}$. The circles meet only at the point represented by the four corners, so the midpoints have different images. In the smash product both circles collapse to the basepoint. The whole boundary now has one image, while interior points still correspond bijectively to the sphere minus its north pole.»</p>
+  <details class="a-subproof"><summary>«这里为什么能直接取商？¦Why does the ordinary quotient work here?»</summary>
+    <p>«用正方形给环面作胞腔分解，两圈的并就是它的一维骨架。子复形的包含是余纤维化，所以普通商代表同伦余纤维。对一般映射，定义中仍要取同伦余纤维。卷二在母题空间中计算时，用的是该范畴里的推出。¦In the cell decomposition of the torus from the square, the two circles form the one-skeleton. A subcomplex inclusion is a cofibration, so the ordinary quotient models the homotopy cofiber. For a general map we still need a homotopy cofiber. In Volume II the pushout is computed in motivic spaces.»</p>
+  </details>
+  <p>«下文一律取 $1$ 作为 $\mathbb A^1$ 和 $\mathbb G_m$ 的基点。共用一个点，开浸入 $\mathbb G_m\hookrightarrow\mathbb A^1$ 就成了带基点态射。¦From now on take $1$ as the basepoint of both $\mathbb A^1$ and $\mathbb G_m$. Their common point makes the open immersion $\mathbb G_m\hookrightarrow\mathbb A^1$ a pointed map.»</p>
+  <div class="a-end"><a href="#G8MN">← «卷一 · 两种圆周¦Vol. I · Two circles»</a><a href="#G2RX">«引理 1.4.2¦Lemma 1.4.2» →</a></div>
+</article>
+<article id="G3FX" data-page>
+  {{head:G3FX}}
+  <div data-summary>
+    <p>«设 $p:E\to B$ 是 $\mathsf{Sm}_S$ 中的 Zariski 局部平凡 $\mathbb A^n$-丛，譬如秩 $n$ 向量丛的总空间。则 $\mathrm L_{\mathrm{mot}}(p)$ 在 $\mathsf H(S)$ 中是等价。¦If $p:E\to B$ is a Zariski-locally trivial $\mathbb A^n$-bundle in $\mathsf{Sm}_S$, such as the total space of a vector bundle of rank $n$, then $\mathrm L_{\mathrm{mot}}(p)$ is an equivalence in $\mathsf H(S)$.»</p>
+  </div>
+  <details class="a-subproof" open><summary>«证明¦Proof»</summary>
+    <p>«取平凡化 $p$ 的有限 Zariski 覆盖，记其 Čech 脉为 $U_\bullet$。在 Nisnevich 层范畴里，$B$ 与 $E$ 分别是 $U_\bullet$ 与 $p^{-1}(U_\bullet)$ 的余极限。逐个单纯次数 $m$ 看，$p^{-1}(U_m)\to U_m$ 是投影 $U_m\times\mathbb A^n\to U_m$，因而是母题等价。母题局部化保持余极限，故 $p$ 也是母题等价。¦Take a finite Zariski cover trivializing $p$ and write $U_\bullet$ for its Čech nerve. In Nisnevich sheaves, $B$ and $E$ are the colimits of $U_\bullet$ and $p^{-1}(U_\bullet)$ respectively. In degree $m$ the map $p^{-1}(U_m)\to U_m$ is the projection $U_m\times\mathbb A^n\to U_m$, a motivic equivalence. Motivic localization preserves colimits, so $p$ is a motivic equivalence as well.»</p>
+  </details>
+  <div class="a-end"><a href="#G7TH">«在推论 1.4.9 中的应用¦Application in Corollary 1.4.9» →</a></div>
+</article>
