@@ -2,6 +2,7 @@
 @font-face{font-family:"Anima Sans";font-style:normal;font-weight:400 650;src:url("anima/type/sans.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Anima Song";font-style:normal;font-weight:400 650;src:url("anima/type/song.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Anima Kai";font-style:normal;font-weight:400;src:url("anima/type/kai.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Anima Blackboard";font-style:normal;font-weight:400;src:url("anima/type/blackboard.woff2") format("woff2");font-display:swap;unicode-range:U+0394,U+1D7D9}
 @font-face{font-family:"Anima Math";font-style:normal;font-weight:400;src:url("anima/type/math.woff2") format("woff2");font-display:swap}
 
 
@@ -62,6 +63,7 @@ html[lang^=zh] :is(.m-uses,.m-aside,.a-subproof) p{font-family:var(--prose-face)
 html[lang^=en] .anima .a-reader>article{font-family:var(--serif)}
 :is(.anima,.m-library,.math-series,.m-preview,.a-ref){--math:var(--equations)}
 :is(.anima,.m-library,.math-series,.m-preview,.a-ref) math {font-family:var(--equations)}
+math :is(mi,mn).a-blackboard{font-family:"Anima Blackboard",var(--equations);font-style:normal;font-weight:400;font-synthesis:none;text-transform:none}
 html[lang^=zh] :is(.m-text,.anima .a-reader) math:not([display=block],[data-label]){font-size:1.155em}
 html[lang^=zh][data-face=kai] :is(.m-text,.anima .a-reader) math:not([display=block],[data-label]){font-size:1.085em}
 html[lang^=zh] :is(.anima,.m-library) .geo :is(.plate-head,.geo-title,text.head){
@@ -192,9 +194,23 @@ html[lang] body .geo :is(.plate-question,figcaption,.geo-quick,.geo-options) mat
 }
 @media print{.anima .a-drag-hint{display:none}}
 
+/* Match TeX alignment tabs. MathML Core engines may center the cells
+   despite columnalign. Keep the gutter between distinct pairs. */
+:is(.anima,.m-library,.m-preview,.a-ref) mtable[columnalign^="right left"][columnspacing^="0em"]>mtr>mtd:nth-child(odd){text-align:right;text-align:-webkit-right;padding-inline-end:0;vertical-align:baseline}
+:is(.anima,.m-library,.m-preview,.a-ref) mtable[columnalign^="right left"][columnspacing^="0em"]>mtr>mtd:nth-child(even){text-align:left;text-align:-webkit-left;padding-inline-start:0;vertical-align:baseline}
+:is(.anima,.m-library,.m-preview,.a-ref) mtable[columnalign^="right left"][columnspacing^="0em"]>mtr>mtd:is(:first-child,:last-child){padding-inline:0}
+/* The legacy alignment value must stop at the cell. Inherited by a
+   nested MathML row it pushes each individual token sideways in WebKit. */
+:is(.anima,.m-library,.m-preview,.a-ref) mtable[columnalign^="right left"][columnspacing^="0em"]>mtr>mtd>*{text-align:start}
+math .a-hat-base{padding-block-start:.04em}
+
 .anima .formula mtable.a-equations{math-style:normal}
-.anima .formula mtable.a-equations mtd{padding:.19em .16em;text-align:left;vertical-align:baseline}
-.anima .formula mtable.a-equations mtd:first-child{text-align:center;padding-left:0}
+.anima .formula mtable.a-equations>mtr>mtd{padding:.19em .16em;text-align:left;vertical-align:baseline}
+.anima .formula mtable.a-equations>mtr>mtd:first-child{text-align:center;padding-left:0}
+.anima .formula mtable.a-equations>mtr>mtd:last-child{padding-inline-end:0}
+/* A nested matrix keeps centered entries, even on a continuation line. */
+.anima .formula mtable.a-equations mtable[columnalign^="center"]>mtr>mtd{padding-inline:.2em;text-align:center;text-align:-webkit-center}
+.anima .formula mtable.a-equations mtable[columnalign^="center"]>mtr>mtd>*{text-align:start}
 
 .anima :is(.formula,.line-math,.a-atom) mtable.a-cascade{math-style:normal}
 .anima :is(.formula,.line-math,.a-atom) mtable.a-cascade>mtr>mtd{text-align:left;padding:.2em .08em}

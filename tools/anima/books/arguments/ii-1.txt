@@ -23,7 +23,7 @@ G8RU
 $\operatorname{Sing}^{\mathbb A^1}\mathcal{F}$ 的几何实现公式｜记公式右端为 $\mathcal{F}'$。投影 $p$ 与零截面 $s$ 满足 $s^*p^*=\mathrm{id}$。乘法同伦经 $\Delta^1_S\simeq\mathbb A^1_S$ 诱导单纯同伦，故实现后 $p^*s^*\simeq\mathrm{id}$。
 乘法同伦给出不变性｜=
 +单形可缩给出局部等价｜另一方面，$\Delta^n_S$ 可缩，故 $\mathcal{F}\to \mathcal{F}(-\times\Delta^n_S)$ 以顶点求值为同伦逆，由 [GP5X] 是局部等价。
-$\mathcal{F}\to \mathcal{F}'$ 仍为局部等价｜局部等价对余极限封闭，且 $\Delta^{\mathrm{op}}$ 弱可缩，故 $\mathcal{F}\to \mathcal{F}'$ 仍是局部等价。结合不变性即得 $\mathcal{F}'\simeq \mathrm{L}_{\mathbb A^1}\mathcal{F}$。
+$\mathcal{F}\to \mathcal{F}'$ 仍为局部等价｜局部等价对余极限封闭，且 $\mathbb{\Delta}^{\mathrm{op}}$ 弱可缩，故 $\mathcal{F}\to \mathcal{F}'$ 仍是局部等价。结合不变性即得 $\mathcal{F}'\simeq \mathrm{L}_{\mathbb A^1}\mathcal{F}$。
 $\mathcal{F}'$ 满足局部化的万有性质｜=
 
 GZ6S

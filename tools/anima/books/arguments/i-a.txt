@@ -29,7 +29,7 @@ GG2Y!
 GTGY
 分裂图表使 $A$ 的塔 pro-常值｜由 [GX37]，$A$ 的增广塔 pro-常值。由部分整体化正合、收缩核封闭性及 [GUSZ]，满足该条件的对象组成厚张量理想。
 可下降性把结论推广到单位及所有对象｜若 $A$ 可下降，理想含单位，故含任意 $M$。取极限即得整体化公式。
-反向将 pro-逆映射落到有限阶段｜反向，映向常值单位塔的映射生象为 $\operatorname{colim}_n\operatorname{Map}(T_n,\mathbf1)$。故逆由某个 $r:T_n\to\mathbf1$ 表示，且 $r\circ\mathrm{aug}_n\simeq\mathrm{id}$。
+反向将 pro-逆映射落到有限阶段｜反向，映向常值单位塔的映射生象为 $\operatorname{colim}_n\operatorname{Map}(T_n,\mathbb{1})$。故逆由某个 $r:T_n\to\mathbb{1}$ 表示，且 $r\circ\mathrm{aug}_n\simeq\mathrm{id}$。
 单位是有限阶段的收缩核｜$T_n$ 由 $A$ 的有限个张量幂取有限极限得到，属于 $\langle A\rangle$，单位是其收缩核，故 $A$ 可下降。
 
 GD2E

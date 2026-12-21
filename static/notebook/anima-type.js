@@ -67,6 +67,49 @@ function lineTable(lines){
   }
   return table;
 }
+// The same two-column structure serves TeX alignment tabs and parallel
+// identities which only need a line break on narrow screens.
+function alignedTable(){
+  const t=mathNode("mtable");
+  t.setAttribute("columnalign","right left");
+  t.setAttribute("columnspacing","0em");
+  t.setAttribute("displaystyle","true");
+  t.classList.add("a-aligned");
+  return t;
+}
+function parallelRelations(rows,ops,reset){
+  if(!reset.length)return;
+  const stops=[0,...reset,rows.length],table=alignedTable();
+  for(let i=0;i<stops.length-1;i++){
+    const k=stops[i],rel=ops[k+1],word=ops[k]?.localName==="mtext";
+    // In "A := ... 与 B", let the whole definition occupy the first
+    // line. The second line only needs the conjunction and its object.
+    const tail=word&&stops[i+1]===k+1&&k+1===rows.length;
+    if(!tail&&(stops[i+1]!==k+2||ops[k]&&!word||
+       rel?.localName!=="mo"||!/^[=≃≅≡≈≔≤≥≠↦⟼→⟶]$/.test(rel.textContent)))return;
+    const tr=mathNode("mtr");
+    if(tail)tr.append(mathNode("mtd"));
+    const cols=tail?[rows[k]]:[rows[k],rows[k+1]];
+    for(const [side,items] of cols.entries()){
+      const td=mathNode("mtd"),body=mathNode("mrow");
+      // An empty first atom keeps the operator's normal infix spacing.
+      if(side===1)body.append(mathNode("mrow"),rel.cloneNode(true));
+      else if(ops[k]){
+        const gap=mathNode("mspace");
+        gap.setAttribute("width",".55em");
+        body.append(ops[k].cloneNode(true),gap);
+      }
+      const run=items.slice();
+      while(space(run[0]))run.shift();
+      while(space(run.at(-1)))run.pop();
+      if(!run.length)return;
+      for(const item of run)body.append(item.cloneNode(true));
+      td.append(body);tr.append(td);
+    }
+    table.append(tr);
+  }
+  return table;
+}
 function terms(row,width){
   const rows=[[]],ops=[null],reset=[];
   let depth=0,delimited=false;
@@ -108,8 +151,16 @@ function terms(row,width){
       first=i;
     }
   }
+  // A matrix can take the rest of the measure. Do not give a short
+  // introductory identity such as P = fg two separate lines above it.
+  if(!delimited&&rows.length===3&&ops[1]?.textContent==="="&&ops[2]?.textContent==="="&&
+     rows[2].some(e=>e.localName==="mtable"||e.querySelector("mtable"))){
+    const head=[...rows[0],ops[1],...rows[1]];
+    if(head.reduce((w,e)=>w+e.getBoundingClientRect().width,0)<width*.75)
+      lines=[[null,head],[ops[2],rows[2]]];
+  }
   if(lines.length<2)lines=rows.map((a,i)=>[ops[i],a]);
-  return lineTable(lines);
+  return {aligned:parallelRelations(rows,ops,reset),plain:lineTable(lines)};
 }
 // In a descent diagram the two and three face maps have different
 // meanings. On narrow screens keep every product intact and begin each
@@ -144,27 +195,41 @@ function stacked(row,source,width){
   for(const [left,right] of pairs){
     for(const cell of [left,right]){
       if(!cell.textContent.trim())continue;
-      // A continuation cell may itself contain a chain of equivalences.
+      // Keep the leading relation at the same indentation on every
+      // continuation, even when a long exact sequence must wrap again.
       const eq=cell===right&&cell.querySelector(":scope>mstyle>mrow");
-      let parts=[cell.cloneNode(true)];
-      if(eq&&/^[=≃]/.test(eq.textContent.trim())&&cell.getBoundingClientRect().width>width*.88){
-        let depth=0,start=-1;
-        const children=Array.from(eq.children);
-        for(let i=0;i<children.length;i++){
-          const token=children[i];
-          if(token.localName!=="mo")continue;
-          if(/^[([{]$/.test(token.textContent))depth++;
-          if(/^[)\]}]$/.test(token.textContent))depth--;
-          if(!depth&&/^[=≃]$/.test(token.textContent)){
-            if(start!==-1){
-              const extra=cell.cloneNode(true);
-              const head=parts.at(-1).querySelector(":scope>mstyle>mrow");
-              const tail=extra.querySelector(":scope>mstyle>mrow");
-              head.replaceChildren(...children.slice(start,i).map(c=>c.cloneNode(true)));
-              tail.replaceChildren(...children.slice(i).map(c=>c.cloneNode(true)));
-              parts.push(extra);
-            }
-            start=i;
+      const parts=[cell.cloneNode(true)];
+      if(eq&&cell.getBoundingClientRect().width>width*.88){
+        const tokens=Array.from(eq.children),cuts=[];
+        const chain=/^[=≃≅≈→⟶]/.test(eq.textContent.trim());
+        let depth=0;
+        for(const [i,t] of tokens.entries()){
+          const base=/^m(?:sub|sup|subsup)$/.test(t.localName)?t.firstElementChild:t;
+          const s=base.localName==="mo"?base.textContent:"";
+          if(/^[([{]$/.test(s))depth++;
+          if(/^[)\]}]$/.test(s))depth=Math.max(0,depth-1);
+          if(depth)continue;
+          if(chain&&/^[=≃≅≈→⟶]$/.test(s)&&!/^([⋯…]|$)/.test(tokens[i+1]?.textContent??"")){
+            cuts.push(i);
+          }else if(!chain&&t.localName==="mspace"&&parseFloat(t.getAttribute("width"))>=.98&&
+                   tokens[i-1]?.textContent===","&&tokens[i+1]){
+            cuts.push(i+1);
+          }
+        }
+        if(chain)cuts.shift(); // the first relation is already at the line start
+        if(cuts.length){
+          let start=0;
+          parts.length=0;
+          for(const end of [...cuts,tokens.length]){
+            const part=cell.cloneNode(true);
+            const body=part.querySelector(":scope>mstyle>mrow");
+            const span=tokens.slice(start,end);
+            while(space(span.at(-1)))span.pop();
+            const line=span.map(c=>c.cloneNode(true));
+            if(start&&chain)line.unshift(mathNode("mrow"));
+            body.replaceChildren(...line);
+            parts.push(part);
+            start=end;
           }
         }
       }
@@ -187,23 +252,26 @@ function pairedColumns(row,source){
   const maps=/\\begin\{array\}\{rcll\}/.test(source)&&rows.every(c=>c.length===4&&/^[⟶→]$/.test(c[1].textContent.trim())&&/[⟼↦]/.test(c[3].textContent));
   const pairs=/\\begin\{aligned\}/.test(source)&&rows.every(c=>c.length===2||/^[=≃≅⟶→⟼↦]/.test(c[3].textContent.trim()));
   if(!maps&&!pairs)return;
-  const table=mathNode("mtable");
-  table.classList.add("a-column-pairs");
+  const table=pairs?alignedTable():mathNode("mtable");
+  if(maps)table.classList.add("a-column-pairs");
   for(const cells of rows){
     const cut=maps?3:2;
     for(const [i,group] of [cells.slice(0,cut),cells.slice(cut)].entries()){
       if(!group.length)continue;
-      const tr=mathNode("mtr"),td=mathNode("mtd");
-      const line=mathNode("mrow");
+      const tr=mathNode("mtr");
+      if(pairs){
+        for(const cell of group)tr.append(cell.cloneNode(true));
+        // Remove only the inter-pair quad. Preserve spaces inside the formula.
+        const gap=tr.querySelector(":scope>mtd:first-child>mstyle>mrow>mspace:first-child");
+        if(i===1&&parseFloat(gap?.getAttribute("width"))>.95)gap.remove();
+        table.append(tr);
+        continue;
+      }
+      const td=mathNode("mtd"),line=mathNode("mrow");
       for(const cell of group){
         for(const part of cell.children)line.append(part.cloneNode(true));
       }
-      if(i===1){
-        for(const sp of line.querySelectorAll("mspace")){
-          if(!sp.previousElementSibling&&parseFloat(sp.getAttribute("width"))>.95)sp.remove();
-        }
-      }
-      if(maps&&i===1)td.classList.add("continued");
+      if(i===1)td.classList.add("continued");
       td.append(line);tr.append(td);table.append(tr);
     }
   }
@@ -297,6 +365,33 @@ function restoreMath(box){
   box.style.removeProperty("--fit");
   foldedMath.delete(box);
 }
+// A printed quad is flexible in a reader of variable width. First reclaim
+// space between adjacent expressions, never inside a matrix or an argument.
+// Keep a whole display at the original size whenever this suffices.
+function fitSingleLine(box,row,width){
+  if(!box.classList.contains("formula")||row.localName!=="mrow"||row.querySelector("mtable"))return;
+  const indices=[];
+  let depth=0,room=0;
+  for(const [i,token] of Array.from(row.children).entries()){
+    const base=/^m(?:sub|sup|subsup)$/.test(token.localName)?token.firstElementChild:token;
+    if(base.localName==="mo"){
+      if(/^[([{⟨⌊⌈]$/.test(base.textContent))depth++;
+      if(/^[)\]}⟩⌋⌉]$/.test(base.textContent))depth=Math.max(0,depth-1);
+    }
+    if(!depth&&token.localName==="mspace"&&/^[12](?:\.0+)?em$/.test(token.getAttribute("width"))){
+      indices.push(i);
+      room+=parseFloat(token.getAttribute("width"))-.65;
+    }
+  }
+  if(!indices.length||box.scrollWidth-room*parseFloat(getComputedStyle(row).fontSize)>width+2)return;
+  const next=row.cloneNode(true);
+  row.replaceWith(next);
+  for(const limit of [1,.65]){
+    for(const i of indices)next.children[i].setAttribute("width",limit+"em");
+    if(box.scrollWidth<=width+1)return next;
+  }
+  next.replaceWith(row);
+}
 function reflow(box,width=box.clientWidth){
   if(!width)return;
   let rec=foldedMath.get(box);
@@ -306,9 +401,13 @@ function reflow(box,width=box.clientWidth){
   if(!row)return;
   rec={row,width};foldedMath.set(box,rec);
   if(box.scrollWidth<=width+1)return;
+  const compact=fitSingleLine(box,row,width);
+  if(compact){
+    rec.table=compact;
+    box.classList.add("a-reflowed");
+    return;
+  }
   const source=box.querySelector("annotation")?.textContent||"";
-  const table=row.localName==="mrow"?(descent(row,width)||terms(row,width)):
-    (pairedColumns(row,source)||stacked(row,source,width));
   const attempt=next=>{
     const previous=rec.table||row;
     if(!next||next.textContent.replace(/\s/g,"")!==row.textContent.replace(/\s/g,""))return;
@@ -317,7 +416,22 @@ function reflow(box,width=box.clientWidth){
     if(box.scrollWidth>width+1&&box.scrollWidth>=.97*before)next.replaceWith(previous);
     else rec.table=next;
   };
-  attempt(table);
+  if(row.localName==="mrow"&&(width-4)/box.scrollWidth<.957){
+    const diagram=descent(row,width);
+    if(diagram)attempt(diagram);
+    else{
+      const parts=terms(row,width);
+      attempt(parts?.aligned);
+      if(!rec.table||(width-4)/box.scrollWidth<.91)attempt(parts?.plain);
+    }
+  }else if(row.localName==="mtable"){
+    // A tiny change in measure should not turn two rows into four.
+    if((width-4)/box.scrollWidth<.93){
+      attempt(pairedColumns(row,source));
+      if(!rec.table||(width-4)/box.scrollWidth<.90)
+        attempt(stacked(rec.table||row,source,width));
+    }
+  }
   if((width-4)/box.scrollWidth<.855&&row.localName==="mrow"&&source.includes("\\big/")){
     // A quotient of a polynomial algebra by a long relation.
     const group=Array.from(row.children),divide=group.findIndex(e=>e.localName==="mo"&&e.textContent==="/");

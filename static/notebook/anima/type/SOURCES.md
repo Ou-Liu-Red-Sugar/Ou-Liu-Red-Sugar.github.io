@@ -1,6 +1,6 @@
 # Webfonts for The Anima of Geometry and the mathematics Wiki
 
-These local WOFF2 files are derived from the fonts below. All four fonts are
+The four families in the table below are
 distributed under the SIL Open Font License 1.1. The matching license and
 copyright notices are included alongside each file.
 
@@ -20,3 +20,14 @@ characters used in the reader and Wiki. The variable families have weights 400
 through 650. STIX retains its full MATH table and mathematical alphabets.
 All derivatives use new family names. The CJK subsets and the math font are
 served locally by the site and require no external font service.
+
+## Symbols from the TeX editions
+
+Anima Blackboard contains just the capital Delta from BBOLD Type 1
+(`bbold10.pfb`, slot 1) and the number one from Olaf Kummer's Doublestroke
+(`dsrom10.pfb`, slot 49). These are the faces used by the Chinese volumes.
+See the [two source licenses](LICENSE-blackboard.txt). To regenerate this
+subset, run `python tools/anima/blackboard.py` with TeX Live, fonttools and
+brotli. Source hashes are recorded in the script. The special face is scoped
+to marked MathML tokens so that an ordinary Delta and the digit 1 keep their
+usual STIX glyphs.

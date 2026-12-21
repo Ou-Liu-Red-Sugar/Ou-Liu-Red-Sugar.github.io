@@ -15,7 +15,9 @@ async function inspect(p,path,width){
   if(p.viewportSize().width!==width)await p.setViewportSize({width,height:844});
   return p.evaluate(async()=>{
     await document.fonts.ready;
-    await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+    // On WebKit, the ResizeObserver runs after the first frame. The reader
+    // measures and applies the new formula layout in the following frames.
+    for(let i=0;i<4;i++)await new Promise(done=>requestAnimationFrame(done));
     const q=s=>[...document.querySelectorAll(s)];
     const body=document.documentElement,over=body.scrollWidth-body.clientWidth;
     const area=e=>e.getBoundingClientRect();

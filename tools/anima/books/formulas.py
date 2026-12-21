@@ -58,7 +58,6 @@ from mathml import native_math
 def format_math(s):
     s=native_math(s)
     s=re.sub(r'<mi mathvariant="(double-struck|sans-serif|script|bold|fraktur)">([a-zA-Z])</mi>',variant,s)
-    s=re.sub(r'<mn mathvariant="double-struck">1</mn>',r'<mn>𝟙</mn>',s)
     s=re.sub(r'(<mi(?: mathvariant="normal")?>[a-zA-Z]{2,}</mi>(?:<mo>⁡</mo>)?)(?=<(?:mi|mn|msub|msup)\b)',r'\1<mspace width="0.22em"/>',s)
     return s
 

@@ -186,6 +186,26 @@ const readingRows=page?inText(":scope > :is([data-tag],[id^=p-],details.b-proof)
 
 // Prefer a label directly below a deep link, including a short proposition
 // followed by its proof. A later unlabelled paragraph belongs to its section.
+function linkedParagraph(){
+  // The current link highlights the requested text near the top of the page.
+  // A former ID can point to the second half of a reunited paragraph.
+  if(page.dataset.single)return null;
+  const linked=one(':scope>p:target,:scope>.b-anchor[id^="p-"]:target+p',page);
+  if(!linked)return null;
+  const box=linked.getBoundingClientRect(),top=one(".b-top").getBoundingClientRect().bottom;
+  return box.height&&box.top>=top-3&&box.top<=landmark()?linked:null;
+}
+function paragraphParts(p){
+  const parts=[p];
+  // Display math following the introductory phrase belongs to the same
+  // reading, even though the HTML paragraph cannot contain its block box.
+  for(let next=p.nextElementSibling;next;next=next.nextElementSibling){
+    if(next.matches(".b-anchor"))continue;
+    if(!next.matches(".formula,.b-equation"))break;
+    parts.push(next);
+  }
+  return parts;
+}
 function readingPlace(){
   const supplement=inText(":scope>.b-supplement").find(el=>{
     const r=el.getBoundingClientRect();return r.height&&r.top<=landmark()&&r.bottom>=landmark();
@@ -542,7 +562,7 @@ function copyForAgent(){
     scopes.replaceChildren();
     const selected=chosen||selection();chosen=undefined;
     const focus=readingProof();
-    const item=requested||target(focus?.dataset.owner)||(page.dataset.single?target(page.dataset.single):readingPlace());
+    const item=requested||linkedParagraph()||target(focus?.dataset.owner)||(page.dataset.single?target(page.dataset.single):readingPlace());
     requested=undefined;
     const contents=ownedContent(item);
     const proofs=contents.filter(x=>x.matches(".b-proof")&&x.dataset.owner===item?.dataset.tag);
@@ -597,7 +617,8 @@ function copyForAgent(){
         }
       }
     }else if(item?.matches("p,details")){
-      choose(item.matches("p")?"当前段落":"当前证明",()=>copyText([item]),item);
+      const paragraph=item.matches("p");
+      choose(paragraph?"当前段落":"当前证明",()=>copyText(paragraph?paragraphParts(item):[item]),item);
     }
     if(!page.dataset.single||!scopes.children.length||item?.matches("header"))
       choose(page.dataset.single?"整条":"本页原书全文",()=>copyText([page],"source"),page.dataset.single?item:null);

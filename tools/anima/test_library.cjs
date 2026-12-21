@@ -33,7 +33,13 @@ async function check(page,lang,slug,width) {
     };
     await settle();
     check(q("article[data-entry]")?.dataset.entry === slug,"slug");
-    check(q("h1").textContent.trim() === entry.title[lang],"title");
+    const heading = q("h1");
+    check((heading.getAttribute("aria-label") || heading.textContent.trim()) === entry.title[lang],"title");
+    if(slug==="a1-homotopy") {
+      const sup=heading.querySelector("math msup");
+      check(sup?.firstElementChild.textContent==="𝔸" && sup?.lastElementChild.textContent==="1","affine line exponent");
+      check("𝔸¹"+heading.lastChild.textContent===entry.title[lang],"rendered homotopy title");
+    }
     if(lang==="en" && entry.other.length) {
       check(q("h1").innerText.trim().replace(/\s+/g," ") === entry.title.en,"missing space before qualifier");
     }
@@ -79,7 +85,8 @@ async function check(page,lang,slug,width) {
     if(folded&&!q(".w-try"))check(folded===text,"supplement missing from default copy");
     check(!/^#{2,3} [^\n]+\n\s*#/m.test(text),"empty Markdown section");
     if(q(".w-try[open]"))check(text.includes("#illustration") && text.includes(q(".geo").dataset.caption),"incomplete live example");
-    check(text.includes(entry.title[lang]) && text.includes(url),"wrong title or page link");
+    const expectedTitle = "# "+entry.title[lang]+" · "+entry.title[lang==="zh"?"en":"zh"];
+    check(text.split("\n")[0]===expectedTitle && text.includes(url),"wrong title or page link");
     // "undefined" also occurs in mathematical prose. Reject stray JS values introduced by serialization.
     const countUndefined = s => (s.match(/\bundefined\b/g)||[]).length;
     check(countUndefined(text) === countUndefined(q(".m-text").innerText + " " + (q(".m-uses")?.innerText||"")), "stray undefined");

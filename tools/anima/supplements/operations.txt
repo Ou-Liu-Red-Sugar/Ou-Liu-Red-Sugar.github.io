@@ -7,10 +7,10 @@ $Q(X,Z)\xrightarrow{i_1} Q(D,Z\times\mathbb A^1)\xleftarrow{i_0} Q(N,Z).$¦$Q(X,
 
 @ prim-kernels
 同一条射影直线，换个方向会少掉什么？¦What disappears when we reverse the direction on the projective line?
-固定 $f:X=\mathbb P^1_Y\to Y$ 和系数 $\mathbf1_X$。先从底出发，再从射影直线出发。把两对伴随放在一起，就能看出扭转在哪一边。¦Fix $f:X=\mathbb P^1_Y\to Y$ and the coefficient $\mathbf1_X$. Start at the base in the first line and at the projective line in the second. The adjunctions show which direction carries a twist.
+固定 $f:X=\mathbb P^1_Y\to Y$ 和系数 $\mathbb{1}_X$。先从底出发，再从射影直线出发。把两对伴随放在一起，就能看出扭转在哪一边。¦Fix $f:X=\mathbb P^1_Y\to Y$ and the coefficient $\mathbb{1}_X$. Start at the base in the first line and at the projective line in the second. The adjunctions show which direction carries a twist.
 $Y\to X$（原紧）　$f^*\dashv f_*\simeq f_!$。¦$Y\to X$ (prim)　$f^*\dashv f_*\simeq f_!$.
 $X\to Y$（温滑）　$f_!\dashv f^!\simeq\Sigma^{T_f}f^*$。¦$X\to Y$ (suave)　$f_!\dashv f^!\simeq\Sigma^{T_f}f^*$.
-第一行用紧合性，右伴随仍由单位核给出。第二行用光滑纯性，右伴随的核是 $\Sigma^{T_f}\mathbf1_X$。若把 $f$ 换成恒等映射，切丛为零，两个方向就都回到单位核。¦The first line uses properness, so the right adjoint again has the unit kernel. The second uses smooth purity, giving the kernel $\Sigma^{T_f}\mathbf1_X$. Replace $f$ by the identity and its tangent bundle vanishes. Both right adjoints then have the unit kernel.
+第一行用紧合性，右伴随仍由单位核给出。第二行用光滑纯性，右伴随的核是 $\Sigma^{T_f}\mathbb{1}_X$。若把 $f$ 换成恒等映射，切丛为零，两个方向就都回到单位核。¦The first line uses properness, so the right adjoint again has the unit kernel. The second uses smooth purity, giving the kernel $\Sigma^{T_f}\mathbb{1}_X$. Replace $f$ by the identity and its tangent bundle vanishes. Both right adjoints then have the unit kernel.
 
 @ base-change-operations
 两条拉回相等，前推的比较映射从哪里来？¦How does an identity of pullbacks give a comparison of pushforwards?

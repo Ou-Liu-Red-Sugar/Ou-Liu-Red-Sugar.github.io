@@ -106,7 +106,9 @@ function wikiEntry() {
     q("#manual-info").textContent=tr("已包含补充推导。可以先核对下文，再复制。","This includes the supplementary calculations. Review the text before copying.");
   }
   button.addEventListener("click",() => {
-    const intro = [q("h1").textContent,q(".m-trans").textContent];
+    // Flattening a MathML heading would turn 𝔸¹ into 𝔸1.
+    const heading = q("h1");
+    const intro = [heading.getAttribute("aria-label") || heading.textContent,q(".m-trans").textContent];
     const parts = ["# " + intro.join(" · "),published(location.pathname)];
     for (const el of all(".m-text :is(h2,p,summary,figure[data-caption]),.m-uses :is(h2,p),.m-loc :is(h2,.m-cite)")) {
       // Supplements are part of the article. A live experiment only has
