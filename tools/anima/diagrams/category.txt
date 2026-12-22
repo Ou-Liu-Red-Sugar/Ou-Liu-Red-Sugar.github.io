@@ -1976,3 +1976,69 @@ caption: 刚性范畴中的根理想机制：若 $X^{\otimes 2} \in \mathcal{I}$
 X \arrow[r, "\operatorname{coev}_X \otimes \operatorname{id}_X"] \arrow[dr, equal, "\operatorname{id}_X"'] & X \otimes X^\vee \otimes X \arrow[d, "\operatorname{id}_X \otimes \operatorname{ev}_X"] \arrow[r, "\sim"] & X^{\otimes 2} \otimes X^\vee \\
 & X &
 \end{tikzcd}
+
+@ orthogonality-and-lifting 1
+caption: 正交性 $\ell \perp r$ 的双重读法：左图外框交换时斜向提升 $h$ 的选择生象可缩，等价于右图的映射生象方块为拉回方块¦Dual view of orthogonality $\ell \perp r$: contractible diagonal fillers $h$ for every outer square on the left correspond to the mapping-anima pullback square on the right
+\begin{tikzcd}[column sep=3.1em, row sep=2.5em]
+\mathcal{A} \arrow[r, "u"] \arrow[d, "\ell"'] & \mathcal{C} \arrow[d, "r"] & \operatorname{Map}(\mathcal{B},\mathcal{C}) \arrow[r, "\ell^*"] \arrow[d, "r_*"'] \arrow[dr, phantom, "\lrcorner", very near start] & \operatorname{Map}(\mathcal{A},\mathcal{C}) \arrow[d, "r_*"] \\
+\mathcal{B} \arrow[r, "v"'] \arrow[ur, dashed, draw=red!62!black, text=red!62!black, "h\;(\simeq *)" description] & \mathcal{D} & \operatorname{Map}(\mathcal{B},\mathcal{D}) \arrow[r, "\ell^*"'] & \operatorname{Map}(\mathcal{A},\mathcal{D})
+\end{tikzcd}
+
+@ orthogonality-and-lifting 2
+caption: 更换左侧测试映射 $\ell$ 一次刻画三类函子：边界 $\partial[1]\hookrightarrow[1]$ 对应全忠实，坍缩 $[1]\to[0]$ 对应保守函子，起点 $\{0\}\hookrightarrow[1]$ 对应左纤维化¦Varying the left test map $\ell$ characterizes three functor classes at once: $\partial[1]\hookrightarrow[1]$ for full faithfulness, $[1]\to[0]$ for conservativity, and $\{0\}\hookrightarrow[1]$ for left fibrations
+\begin{tikzpicture}[>=Latex, font=\small]
+  \foreach \dx/\head/\topnode/\botnode/\tmap/\bmap/\dmap in {
+    0/{\text{«全忠实¦Fully faithful»}}/{\{0,1\}}/{[1]}/{X,Y}/{FX\to FY}/{X\to Y},
+    4.15/{\text{«保守函子¦Conservative»}}/{[1]}/{[0]}/{f}/{F(f)\text{« 可逆¦ inv.»}}/{f\text{« 可逆¦ inv.»}},
+    8.3/{\text{«左纤维化¦Left fibration»}}/{\{0\}}/{[1]}/{x}/{Fx\to b}/{x\to y}
+  } {
+    \begin{scope}[shift={(\dx,0)}]
+      \fill[teal!8, rounded corners=4pt] (-0.55,-0.55) rectangle (3.15,2.25);
+      \node[text=teal!65!black, font=\small\bfseries] at (1.3,1.95) {\head};
+      \node (A) at (0.15,1.35) {$\topnode$};
+      \node (C) at (2.55,1.35) {$\mathcal{C}$};
+      \node (B) at (0.15,-0.05) {$\botnode$};
+      \node (D) at (2.55,-0.05) {$\mathcal{D}$};
+      \draw[->, thick, teal!65!black] (A) -- (B);
+      \draw[->, line width=0.7pt] (A) -- node[above, font=\scriptsize] {$\tmap$} (C);
+      \draw[->, line width=0.7pt] (C) -- node[right, font=\scriptsize] {$F$} (D);
+      \draw[->, line width=0.7pt] (B) -- node[below, font=\scriptsize] {$\bmap$} (D);
+      \draw[->, dashed, thick, red!62!black] (B) -- node[pos=0.52, above left=-2pt, font=\scriptsize, text=red!62!black] {$\dmap$} (C);
+    \end{scope}
+  }
+\end{tikzpicture}
+
+@ orthogonality-and-lifting extra-1
+caption: 相容逆单元 $E = * \amalg_{\{0<2\}} [3] \amalg_{\{1<3\}} * \simeq [0]$ 的粘合结构：$g\circ f\simeq\operatorname{id}_X$ 与 $h\circ g\simeq\operatorname{id}_Y$ 将 $[3]$ 的两条跨步复合坍缩，使 $(\partial[1]\hookrightarrow[1])\perp F$ 直接推出 $([1]\to[0])\perp F$¦Structure of the coherent-inverse cell $E = * \amalg_{\{0<2\}} [3] \amalg_{\{1<3\}} * \simeq [0]$: collapsing $g\circ f\simeq\operatorname{id}_X$ and $h\circ g\simeq\operatorname{id}_Y$ turns $(\partial[1]\hookrightarrow[1])\perp F$ directly into $([1]\to[0])\perp F$
+\begin{tikzcd}[column sep=3.4em, row sep=2.3em]
+0 \arrow[r, "f"] \arrow[rr, bend left=26, draw=teal!65!black, text=teal!65!black, "{g\circ f \simeq \operatorname{id}}"] & 1 \arrow[r, draw=red!62!black, text=red!62!black, "g"'] \arrow[rr, bend right=26, draw=teal!65!black, text=teal!65!black, "{h\circ g \simeq \operatorname{id}}"'] & 2 \arrow[r, "h"] & 3
+\end{tikzcd}
+
+@ bifibration 1
+caption: 箭头双纤维化 $(s,t)\colon\operatorname{Ar}(\mathcal C)\to\mathcal C\times\mathcal C$：固定终点切出右纤维化 $\mathcal C_{/Y}\to\mathcal C$，沿 $v\colon Y\to Y'$ 协变推出并经直化一步生成双变元映射函子与 Yoneda 嵌入¦The arrow bifibration $(s,t)\colon\operatorname{Ar}(\mathcal C)\to\mathcal C\times\mathcal C$: fixing targets cuts out right fibrations $\mathcal C_{/Y}\to\mathcal C$ pushed forward covariantly along $v\colon Y\to Y'$, straightening to $\operatorname{Map}_{\mathcal C}(-,-)$ and the Yoneda embedding
+\begin{tikzcd}[column sep=3.8em, row sep=2.4em]
+\mathcal{C}_{/Y} \arrow[r, "v_*"] \arrow[d, hook] & \mathcal{C}_{/Y'} \arrow[d, hook] & \\
+\operatorname{Ar}(\mathcal{C}) \arrow[r, equal] \arrow[d, "{(s,t)}"'] & \operatorname{Ar}(\mathcal{C}) \arrow[d, "t"] \arrow[r, "\operatorname{St}", dashed, draw=teal!65!black, text=teal!65!black] & {\operatorname{Fun}(\mathcal{C}^{\mathrm{op}}\times\mathcal{C},\mathsf{An})} \\
+\mathcal{C} \times \mathcal{C} \arrow[r, "\mathrm{pr}_2"'] & \mathcal{C} \arrow[ur, bend right=16, draw=red!62!black, text=red!62!black, "{h\colon Y\mapsto \mathcal{C}_{/Y}}"'] &
+\end{tikzcd}
+
+@ bifibration 2
+caption: 伴随的逗号双纤维化刻画：单位 $\eta\colon\operatorname{id}_{\mathcal C}\to GF$ 在基底 $\mathcal C\times\mathcal D$ 上诱导范畴等价 $\Phi_\eta\colon(F\downarrow\mathcal D)\xrightarrow{\sim}(\mathcal C\downarrow G)$，求逆即自动生成 $\varepsilon$ 与全部高阶三角同伦¦Comma-bifibration characterization of an adjunction: a unit $\eta\colon\operatorname{id}_{\mathcal C}\to GF$ induces an equivalence $\Phi_\eta\colon(F\downarrow\mathcal D)\xrightarrow{\sim}(\mathcal C\downarrow G)$ over $\mathcal C\times\mathcal D$, whose inverse furnishes $\varepsilon$ and all higher triangle coherences
+\begin{tikzcd}[column sep=3.8em, row sep=2.4em]
+(F \downarrow \mathcal{D}) \arrow[rr, draw=teal!65!black, text=teal!65!black, "{\Phi_\eta\colon (X,Y,a)\mapsto(X,Y,G(a)\circ\eta_X)}", "\sim"'] \arrow[dr, "{(p,q)}"'] & & (\mathcal{C} \downarrow G) \arrow[dl, "{(p',q')}"] \\
+& \mathcal{C} \times \mathcal{D} &
+\end{tikzcd}
+
+@ join-and-cone 1
+caption: 范畴联接 $\mathcal A\star\mathcal B$ 的双重推出柱构造：把连接柱 $\mathcal A\times[1]\times\mathcal B$ 的顶底两端分别坍缩为 $\mathcal A$ 与 $\mathcal B$，特化 $\mathcal A=\{-\infty\}$ 即拼出左锥范畴 $\mathcal I^\lhd=\{-\infty\}\star\mathcal I$¦Double-pushout cylinder construction of the join $\mathcal A\star\mathcal B$: collapsing the two ends of $\mathcal A\times[1]\times\mathcal B$ onto $\mathcal A$ and $\mathcal B$ builds $\mathcal A\star\mathcal B$, specializing at $\mathcal A=\{-\infty\}$ to the left cone $\mathcal I^\lhd=\{-\infty\}\star\mathcal I$
+\begin{tikzcd}[column sep=3.0em, row sep=2.4em]
+\mathcal{A}\times\{0\}\times\mathcal{B} \arrow[r, hook] \arrow[d, "\mathrm{pr}_1"'] & \mathcal{A}\times [1]\times\mathcal{B} \arrow[d] & \mathcal{A}\times\{1\}\times\mathcal{B} \arrow[l, hook'] \arrow[d, "\mathrm{pr}_3"] \\
+\mathcal{A} \arrow[r, hook] & \mathcal{A} \star \mathcal{B} \arrow[ul, phantom, "\ulcorner", very near start] \arrow[ur, phantom, "\llcorner", very near start] & \mathcal{B} \arrow[l, hook']
+\end{tikzcd}
+
+@ join-and-cone 3
+caption: 锥范畴 $\mathcal C_{/D}$ 的拉回切片定义：沿常值图表函子 $\Delta$ 拉回 $\operatorname{Fun}(\mathcal I,\mathcal C)_{/D}$，极限锥 $(L,\lambda)$ 恰为 $\mathcal C_{/D}$ 中的终对象¦Pullback definition of the cone category $\mathcal C_{/D}$: pulling back $\operatorname{Fun}(\mathcal I,\mathcal C)_{/D}$ along $\Delta$ exhibits any limit cone $(L,\lambda)$ as a terminal object of $\mathcal C_{/D}$
+\begin{tikzcd}[column sep=3.6em, row sep=2.4em]
+\mathcal{C}_{/D} \arrow[r] \arrow[d, "U_D"'] \arrow[dr, phantom, "\lrcorner", very near start] & \operatorname{Fun}(\mathcal{I},\mathcal{C})_{/D} \arrow[d, "s"] \\
+\mathcal{C} \arrow[r, "\Delta"'] & \operatorname{Fun}(\mathcal{I},\mathcal{C})
+\end{tikzcd}

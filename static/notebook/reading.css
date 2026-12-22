@@ -620,6 +620,25 @@ html[lang^="zh"] .entry-article .prose {
   margin: 28px 0;
 }
 
+/* Wiki entries and the same passages previewed in other collections. */
+.m-text .w-part code,
+.m-preview code {
+  font-family: var(--mono, monospace);
+  font-size: .89em;
+  font-weight: 500;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  overflow-wrap: anywhere;
+}
+
+.m-text .w-part code.w-symbol,
+.m-preview code.w-symbol {
+  white-space: nowrap;
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--rule));
+  border-radius: .28em;
+  padding: .04em .27em;
+}
+
 .entry-body pre {
   padding: 22px;
   background: var(--accent-wash);

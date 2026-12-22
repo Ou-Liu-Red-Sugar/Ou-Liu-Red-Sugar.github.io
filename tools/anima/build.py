@@ -95,9 +95,9 @@ def link(t, override=None):
 def excerpt(v):
     v=html.escape(v,quote=False)
     v=v.replace("引理 1.4.2 [G2RX]",link("G2RX")).replace("命题 1.1.8 [GB2H]",link("GB2H"))
-    v=v.replace("命题~1.4.6",link("G7QF")).replace("[BH21]",'<a href="/papers/notes/AG-zh.pdf#page=426" target="_blank" rel="noopener">[BH21]</a>')
+    v=v.replace("命题~1.4.6",link("G7QF")).replace("[BH21]",'<a href="/papers/notes/AG-zh.pdf#page=430" target="_blank" rel="noopener">[BH21]</a>')
     v=v.replace("第 1.3.6 小节","[[GZGM@circle|第 1.3.6 小节]]")
-    for label,page in [('第 2.5 节',87),('第 3.1.6 小节',116)]:
+    for label,page in [('第 2.5 节',91),('第 3.1.6 小节',120)]:
         v=v.replace(label,f'<a target="_blank" rel="noopener" href="/papers/notes/AG-zh.pdf#page={page}">{label}</a>')
     v=re.sub(r"\\(?:emph|textbf)\{([^{}]+)\}",r"<strong>\1</strong>",v)
     v=v.replace(r"\[","\n\n$$").replace(r"\]","$$\n\n")

@@ -1,14 +1,4 @@
 原稿	定位	原句	HTML 改稿
-AG-zh/main/CategoryTheory.tex:380	1.1.4 GW3H	若 $f\colon X\to Y$ 有反向态射 $g\colon Y\to X$ 使 $gf\simeq\id_X$、$fg\simeq\id_Y$，称 $f$ 为\emph{等价}	若 $f\colon X\to Y$ 有反向态射 $g\colon Y\to X$ 使 $gf\simeq\id_X$、$fg\simeq\id_Y$，则称 $f$ 为\emph{等价}
-AG-zh/main/CategoryTheory.tex:614	1.2.5 GRJX	称函子 $F\colon\mathcal C\to\mathcal D$ \emph{全忠实}，若对每对 $X,Y$，映射	说函子 $F\colon\mathcal C\to\mathcal D$ \emph{全忠实}，是指对任意两个对象 $X,Y$，映射
-AG-zh/main/CategoryTheory.tex:620	1.2.5 GRJX	若每个 $Y\in\mathcal D$ 都等价于某个 $F(X)$，称 $F$ \emph{本质满}	若每个 $Y\in\mathcal D$ 都等价于某个 $F(X)$，则称 $F$ \emph{本质满}
-AG-zh/main/CategoryTheory.tex:952	1.3.5 GAQS	锥 $\lambda\colon\Delta L\Rightarrow D$ 称为\emph{极限锥}（记 $L=\lim_{\mathcal I}D$），若对每个 $T\in\mathcal C$，把 $h$ 送到 $\lambda\circ\Delta h$ 给出等价	称锥 $\lambda\colon\Delta L\Rightarrow D$ 为\emph{极限锥}（记 $L=\lim_{\mathcal I}D$），是指对每个 $T\in\mathcal C$，把 $h$ 送到 $\lambda\circ\Delta h$ 给出等价
-AG-zh/main/CategoryTheory.tex:956	1.3.5 GAQS	余锥 $\iota\colon D\Rightarrow\Delta Q$ 称为\emph{余极限余锥}（记 $Q=\colim_{\mathcal I}D$），若对每个 $T\in\mathcal C$，把 $h$ 送到 $(\Delta h)\circ\iota$ 给出等价	称余锥 $\iota\colon D\Rightarrow\Delta Q$ 为\emph{余极限余锥}（记 $Q=\colim_{\mathcal I}D$），是指对每个 $T\in\mathcal C$，把 $h$ 送到 $(\Delta h)\circ\iota$ 给出等价
-AG-zh/main/CategoryTheory.tex:1208	1.4.2 GFVK	若 $P$ 自然等价于 $\Map_{\mathcal C}(-,X)$，称 $P$ \emph{可表}，也说 $X$ \emph{表出} $P$	若 $P$ 自然等价于 $\Map_{\mathcal C}(-,X)$，则称 $P$ \emph{可表}，也说 $X$ \emph{表出} $P$
-AG-zh/main/CategoryTheory.tex:1775	1.7.2 GSQL	全范畴 $\mathcal E$ 中的态射 $\alpha\colon x\to y$ 称为 \emph{$p$-推出态射}，若对每个 $z\in\mathcal E$，预复合诱导的交换方块	称全范畴 $\mathcal E$ 中的态射 $\alpha\colon x\to y$ 为 \emph{$p$-推出态射}，是指对每个 $z\in\mathcal E$，预复合诱导的交换方块
-AG-zh/main/CategoryTheory.tex:1793	1.7.2 G5CF	全范畴 $\mathcal E$ 中的态射 $\alpha\colon x\to y$ 称为 \emph{$p$-拉回态射}，若对每个 $z\in\mathcal E$，后复合诱导的交换方块	称全范畴 $\mathcal E$ 中的态射 $\alpha\colon x\to y$ 为 \emph{$p$-拉回态射}，是指对每个 $z\in\mathcal E$，后复合诱导的交换方块
-AG-zh/main/CategoryTheory.tex:1906	1.7.4 GZ32	若 $(s,p)$ 是等价，称 $p$ 为\emph{左纤维化}，若 $(t,p)$ 是等价，称为\emph{右纤维化}	若 $(s,p)$ 是等价，则称 $p$ 为\emph{左纤维化}。若 $(t,p)$ 是等价，则称 $p$ 为\emph{右纤维化}
-AG-zh/main/CategoryTheory.tex:2833	1.10.6 GV38	称 $K$ 为 $\kappa$-小的，若所有维数的非退化单形合起来少于 $\kappa$ 个	说 $K$ 是 $\kappa$-小的，是指把所有维数的非退化单形合在一起，个数仍少于 $\kappa$
 AG-zh/main/AffineSchemes.tex:81	2.2.1 GQPY	若 $I$ 可取有限，称 $A$ 在 $k$ 上\emph{有限型}	若 $I$ 可取有限，则称 $A$ 在 $k$ 上\emph{有限型}
 AG-zh/main/AffineSchemes.tex:81	2.2.1 GQPY	若 $I,J$ 可同时取有限，称为\emph{有限表现}	若 $I,J$ 可同时取有限，则称 $A$ 在 $k$ 上\emph{有限表现}
 AG-zh/main/AffineSchemes.tex:932	2.3.2 GHCT	称 $F\to G$ 为\emph{满态射}，若两条从 $G$ 出发的箭头在 $F$ 上相同就必相同	称 $F\to G$ 为\emph{满态射}，是指从 $G$ 出发、靶相同的两条箭头只要在 $F$ 上相同，就必相同

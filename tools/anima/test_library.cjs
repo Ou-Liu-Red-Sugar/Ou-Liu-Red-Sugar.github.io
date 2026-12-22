@@ -51,6 +51,24 @@ async function check(page,lang,slug,width) {
     const parts = all(".m-text .w-part");
     const expectedParts = entry.stub ? "intro/definition" : "intro/definition/example/properties/connections";
     check(parts.map(p=>p.id).join("/") === expectedParts,"reading order");
+    const codes = all(".w-part code");
+    check(!/`[^`\n]+`/.test(q(".m-text").innerText),"unrendered inline code");
+    check(codes.every(el=>!el.children.length && el.textContent.trim()),"nonliteral code span");
+    for (const ticker of all(".w-part code.w-symbol")) {
+      check(ticker.getClientRects().length===1,"split symbol "+ticker.textContent);
+      const left=ticker.previousSibling, right=ticker.nextSibling;
+      if (!/[(（]$/.test(left?.data) || !/^[)）]/.test(right?.data)) continue;
+      const range=document.createRange();
+      range.setStart(left,left.length-1);
+      range.setEnd(right,1);
+      check(range.getBoundingClientRect().height<parseFloat(getComputedStyle(ticker.parentElement).lineHeight)*1.25,
+        "stranded symbol parentheses "+ticker.textContent);
+    }
+    if(slug==="operating-leverage") {
+      const ticker = codes.find(el=>el.textContent==="V");
+      check(ticker && ticker.closest("li")?.textContent.includes("Visa (V)") &&
+        getComputedStyle(ticker).borderTopStyle==="solid","Visa ticker formatting");
+    }
     check(parts.every(p=>p.querySelector("p,li")?.textContent.trim() && Array.from(p.querySelectorAll("p,li")).every(x=>x.textContent.trim()||x.querySelector("math"))),"empty paragraph");
     check(all(".m-loc a[href*='.pdf#page=']").length === entry.locs.length,"PDF citations");
     const hrefs = selector => all(selector).map(a=>a.getAttribute("href")).join(" ");
@@ -91,6 +109,8 @@ async function check(page,lang,slug,width) {
     await Promise.resolve();
     const text=window.packet || "";
     check(text && preview===text, "copy differs from preview");
+    check(codes.every(el=>text.includes(el.textContent.replace(/\s+/g," "))),"missing inline code in copy");
+    if(slug==="operating-leverage")check(text.includes("Visa (V)"),"ticker punctuation in copy");
     if(folded&&!q(".w-try"))check(folded===text,"supplement missing from default copy");
     check(!/^#{2,3} [^\n]+\n\s*#/m.test(text),"empty Markdown section");
     if(q(".w-try[open]"))check(text.includes("#illustration") && text.includes(q(".geo").dataset.caption),"incomplete live example");

@@ -66,7 +66,7 @@ function linkTerms() {
   const walk = document.createTreeWalker(q(".m-text"), NodeFilter.SHOW_TEXT);
   const nodes = [];
   while (walk.nextNode()) {
-    if (!walk.currentNode.parentElement.closest("math,a,summary,.w-caption")) nodes.push(walk.currentNode);
+    if (!walk.currentNode.parentElement.closest("math,code,a,summary,.w-caption")) nodes.push(walk.currentNode);
   }
   const linked = new Set();
   for (const text of nodes) {

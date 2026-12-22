@@ -118,7 +118,7 @@ def typeset(lang, original, before, end, read, excerpt, inline_math, entries):
         if not zh:
             s=s.replace("Proposition 1.4.6",'[[G7QF]]')
             s=s.replace('§1.3.6','[[GZGM@circle|§1.3.6]]')
-            for ref,num in [('§2.5',87),('§3.1.6',116)]:
+            for ref,num in [('§2.5',91),('§3.1.6',120)]:
                 s=s.replace(ref,f'<a target="_blank" rel="noopener" href="/papers/notes/AG-zh.pdf#page={num}">{ref}</a>')
         return s
     src=read('reader.html')

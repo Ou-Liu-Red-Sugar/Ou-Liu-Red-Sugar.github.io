@@ -123,7 +123,7 @@ def read_book(i):
     start = next(j for j,f in enumerate(pages) if f=="1")
     for page in doc:
         # A table of contents or index entry is a locator rather than an application.
-        if page.number < start or page.number+1>=(156 if i else 425):
+        if page.number < start or page.number+1>=(156 if i else 429):
             continue
         for link in page.get_links():
             if target:=link.get("nameddest"):

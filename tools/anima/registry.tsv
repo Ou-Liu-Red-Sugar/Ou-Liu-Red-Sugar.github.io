@@ -1265,7 +1265,7 @@ G6QU	Motivic-zh/rmk:why-PSigma	为何取 $\mathcal {P}_\Sigma $ 而非 $\mathsf 
 G47X	Motivic-zh/sec:Nis	Nisnevich 拓扑	The Nisnevich topology
 GA8G	Motivic-zh/main/Unstable!subsection!Nisnevich 覆盖与区分方块	Nisnevich 覆盖与区分方块	Nisnevich covers and distinguished squares
 GRNN	Motivic-zh/def:Nis-cover	Nisnevich 覆盖	Nisnevich covers
-GKDC	Motivic-zh/ex:power-map	平方映射与 $m$ 次幂映射	Squaring and taking mth powers
+GKDC	Motivic-zh/ex:power-map	平方映射与 m 次幂映射	Squaring and taking mth powers
 G8V6	Motivic-zh/exercise:lifts	只查闭点够吗	Is it enough to check closed points?
 G5XV	Motivic-zh/rmk:why-Nis	为何选用 Nisnevich 拓扑？	Why the Nisnevich topology?
 GQEM	Motivic-zh/thm:Nisnevich	等价刻画	Equivalent characterizations
@@ -1277,7 +1277,7 @@ GQFF	Motivic-zh/subsec:Nis-examples	Zariski 覆盖与代数 $K$-理论	Zariski c
 G9RM	Motivic-zh/ex:Zar-is-Nis	Zariski 覆盖皆为 Nisnevich 覆盖	Every Zariski cover is a Nisnevich cover
 GXED	Motivic-zh/ex:K-theory-Nis	非连合代数 $K$-理论是 Nisnevich 层	Nonconnective algebraic K-theory is a Nisnevich sheaf
 GR9J	Motivic-zh/sec:A1-loc	$\mathbb {A}^1$-局部化	𝔸¹-localization
-GMDG	Motivic-zh/def:A1-loc-iso	$\mathbb {A}^1$-局部等价与 $\mathbb {A}^1$-同伦	𝔸¹-local equivalences and 𝔸¹-homotopies
+GMDG	Motivic-zh/def:A1-loc-iso	𝔸¹-局部等价与 𝔸¹-同伦	𝔸¹-local equivalences and 𝔸¹-homotopies
 GP5X	Motivic-zh/prop:A1-htpy-equiv	从 𝔸¹-同伦等价到局部等价	From 𝔸¹-homotopy equivalence to local equivalence
 GWHW	Motivic-zh/main/Unstable!remark!仿射空间与挖点直线	仿射空间与挖点直线	Affine space and the punctured line
 G9JJ	Motivic-zh/exercise:paths	两个单位之间有路吗	Is there a path between two units?
@@ -1292,7 +1292,7 @@ GHQR	Motivic-zh/def:algebraic-simplex	代数单形	Algebraic simplices
 G8RU	Motivic-zh/thm:Sing-A1	$\mathbb {A}^1$-局部化的显式公式	An explicit formula for 𝔸¹-localization
 G4BD	Motivic-zh/rmk:Sing-geometry	几何含义	Geometric meaning
 G83V	Motivic-zh/sec:H(S)	母题空间	Motivic space
-GQ3H	Motivic-zh/def:H(S)	母题空间	Motivic space
+GQ3H	Motivic-zh/def:H(S)	母题空间	Motivic spaces
 GCEY	Motivic-zh/fact:mot-loc	局部化保持的运算与母题等价	Operations preserved by localization and motivic equivalences
 GHBG	Motivic-zh/ex:ping-pong-counterexamples	层化与 $\mathbb {A}^1$-局部化的不可交换性	Sheafification and 𝔸¹-localization need not commute
 GZ6S	Motivic-zh/rmk:ping-pong	交替局部化公式	The alternating localization formula

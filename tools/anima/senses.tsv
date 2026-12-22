@@ -446,3 +446,6 @@ homotopy-coniveau-tower	同伦 coniveau 塔	homotopy coniveau tower		GLQC GFN5 G
 bloch-cycle-complex	Bloch 循环复形与高阶 Chow 群	Bloch's cycle complex and higher Chow groups		G2ND GKV6 GFN5
 knudsen-mumford-determinant	Knudsen–Mumford 行列式	Knudsen–Mumford determinant		GS3M
 fourier-mukai-transform	Fourier–Mukai 变换	Fourier–Mukai transform		GVKU G7ND
+orthogonality-and-lifting	正交性与对角提升	orthogonality and diagonal lifting		GZ32 GTFB G5CV
+bifibration	双纤维化	bifibration		G4VX GYA5 G58G
+join-and-cone	范畴联接与锥范畴	categorical join and cone category		GKGN GAQS

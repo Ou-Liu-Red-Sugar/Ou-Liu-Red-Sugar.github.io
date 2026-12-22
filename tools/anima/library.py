@@ -1,7 +1,7 @@
 """Compile the bilingual cross-disciplinary Wiki and Anima companion. No runtime TeX."""
 import argparse
 from collections import defaultdict
-from html import escape
+from html import escape, unescape
 import json
 import re
 
@@ -154,12 +154,20 @@ def normalize_display_punct(s):
     return re.sub(r"\$\$([^$]+?)\$\$\s*([，。；;,.])", repl, s)
 
 
-def apply_inline_bold(html_seg):
+def format_inline(html_seg):
+    # Prose has already been escaped. Keep literal code and MathML (including
+    # its TeX annotation) out of the strong-emphasis pass.
     tokens = []
     def shield(m):
-        tokens.append(m.group(0))
+        token = m[0]
+        if m[1] is not None:
+            # Keep short tickers and ratios on one line, even with spaces.
+            label = unescape(m[1])
+            attr = ' class="w-symbol"' if label.isascii() and len(label) <= 12 else ""
+            token = f"<code{attr}>{m[1]}</code>"
+        tokens.append(token)
         return f"\x00M{len(tokens) - 1}\x00"
-    masked = re.sub(r"<math\b.*?</math>", shield, html_seg, flags=re.S)
+    masked = re.sub(r"<math\b.*?</math>|`([^`<\n]+)`", shield, html_seg, flags=re.S)
     masked = re.sub(r"\*\*([^*\n]+?)\*\*", r"<strong>\1</strong>", masked)
     return re.sub(r"\x00M(\d+)\x00", lambda m: tokens[int(m.group(1))], masked)
 
@@ -175,7 +183,7 @@ def format_blocks(raw_html):
             items.clear()
             list_kind = None
     for seg in raw_html.split("¶"):
-        seg = apply_inline_bold(seg.strip())
+        seg = format_inline(seg.strip())
         if not seg:
             continue
         m_ol = re.match(r"^(\d+)\.\s+(.*)$", seg, flags=re.S)
@@ -236,9 +244,12 @@ def build(preview=False):
     topics = defaultdict(list)
     snippets = []
     seen = set()
-    plain = lambda s: re.sub(
-        r"\s+", " ", re.sub(r"(?:^|¶)\s*(?:•|\d+\.)\s*", " ", s.replace("$", "").replace("**", "")).replace("¶", " ")
-    ).strip()
+
+    def plain(s):
+        s = re.sub(r"`([^`\n]+)`", r"\1", s).replace("$", "").replace("**", "")
+        s = re.sub(r"(?:^|¶)\s*(?:•|\d+\.)\s*", " ", s)
+        return re.sub(r"\s+", " ", s.replace("¶", " ")).strip()
+
     for file in sorted((here / "wiki").glob("*.txt")):
         cat = file.stem
         assert cat in fields, cat
