@@ -239,7 +239,7 @@ def typeset(lang, original, before, end, read, excerpt, inline_math, entries):
                   <h2 data-reference-title tabindex="-1">{word}</h2></header>
                   <div class="prose a-ref" data-for="{handle}"><p>{use["note"][lang]}</p>
                   <details class="a-cited"><summary>{tr("定义和例子","Definition and example")}</summary>
-                  <p>{entry["body"][1][lang]}</p><p>{entry["body"][2][lang]}</p></details></div>
+                  {entry["body"][1][lang]}{entry["body"][2][lang]}</details></div>
                   <a class="reference-open" href="{url}">{tr("去 Wiki 读完整词条","Read the Wiki entry")}</a></template>''')
         if links:
             vocab='<nav class="a-terms" data-terms="'+t+'" aria-label="'+tr("这段用到的词","Terms in this passage")+' · '+t+'"><a href="/'+lang+'/wiki/">Wiki</a>'+''.join(links)+'</nav>'

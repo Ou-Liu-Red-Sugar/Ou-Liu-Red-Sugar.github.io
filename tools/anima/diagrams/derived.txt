@@ -1,0 +1,238 @@
+@ animated-commutative-ring 1
+caption: 多项式代入同态 $t\mapsto P(x,y)$（取 $x+y$ 与 $xy$）经保有限积预层 $R\colon\mathsf{Poly}_k^{\mathrm{op}}\to\mathsf{An}$ 拉回，在底层元素生象 $K=R(k[t])$ 上诱导相容的加法与乘法运算¦Pulling back polynomial substitutions $t\mapsto P(x,y)$ (for $x+y$ and $xy$) along a finite-product-preserving presheaf $R\colon\mathsf{Poly}_k^{\mathrm{op}}\to\mathsf{An}$ induces coherent addition and multiplication on $K=R(k[t])$
+\begin{tikzcd}[column sep=3.5em, row sep=2.5em]
+K \times K \arrow[dr, dashed, draw=teal!65!black, text=teal!65!black, "{P_R\;(+\,,\,\cdot)}"'] & R(k[x,y]) \arrow[l, draw=teal!65!black, text=teal!65!black, "{(R(\iota_1),R(\iota_2))}"', "\sim"] \arrow[d, "{R(t \mapsto P(x,y))}"] & k[x,y] \cong k[t] \otimes_k k[t] \arrow[l, mapsto, "R"'] \\
+& K = R(k[t]) & k[t] \arrow[u, "{t \mapsto P(x,y)}"'] \arrow[l, mapsto, "R"]
+\end{tikzcd}
+
+@ animated-commutative-ring 2
+caption: 导出自交坐标环 $R=k\otimes_{k[t]}^{\mathbf L}k$ 的同伦环路机制：两份独立归零见证 $h_1,h_2$ 首尾拼合，在归约底点 $\pi_0(R)\cong k$ 之上围出非平凡一阶同伦类 $\gamma\in\pi_1(R)\cong k$¦Homotopy loop mechanism in $R=k\otimes_{k[t]}^{\mathbf L}k$: two independent nullhomotopies $h_1,h_2$ concatenate into a nontrivial class $\gamma\in\pi_1(R)\cong k$ over the reduced base $\pi_0(R)\cong k$
+\begin{tikzpicture}[>=Latex, font=\small]
+  \fill[teal!8] (-2.60,0) .. controls (-1.15,1.38) and (1.15,1.38) .. (2.60,0) .. controls (1.15,-1.38) and (-1.15,-1.38) .. cycle;
+  \draw[-{Latex[length=1.9mm,width=1.4mm]}, teal!65!black, very thick] (-2.60,0) .. controls (-1.15,1.38) and (1.15,1.38) .. node[above=3pt, text=teal!65!black] {$h_1\colon t =_R 0\;(\text{«首份归零见证¦first witness»})$} (2.60,0);
+  \draw[-{Latex[length=1.9mm,width=1.4mm]}, red!62!black, very thick] (-2.60,0) .. controls (-1.15,-1.38) and (1.15,-1.38) .. node[below=3pt, text=red!62!black] {$h_2\colon t =_R 0\;(\text{«次份归零见证¦second witness»})$} (2.60,0);
+  \fill (-2.60,0) circle [radius=1.8pt] node[left=3pt] {$t$};
+  \fill (2.60,0) circle [radius=1.8pt] node[right=3pt] {$0$};
+  \node[text=red!62!black] at (0,0) {$\gamma = h_2^{-1}\circ h_1 \in \pi_1(R) \cong k$};
+\end{tikzpicture}
+
+@ derived-tensor-product 2
+caption: 平面直线 $V(x)\subseteq\mathbb A_k^2$ 的导出自交几何图景：零次同调 $\pi_0\cong k[y]$ 给出底直线，一次同调 $\pi_1\cong(x)/(x^2)\cong k[y]$ 沿法向记录自交的余法冗余¦Geometric picture of the derived self-intersection of $V(x)\subseteq\mathbb A_k^2$: degree zero $\pi_0\cong k[y]$ recovers the line while degree one $\pi_1\cong(x)/(x^2)\cong k[y]$ records normal conormal excess
+\begin{tikzpicture}[>=Latex, font=\small]
+  \filldraw[rounded corners=5pt, fill=teal!8, draw=teal!65!black!40, line width=0.6pt] (-2.35,-1.25) rectangle (3.20,1.40);
+  \node[anchor=north east, text=black!70] at (3.08,1.30) {$\mathbb{A}_k^2 = \operatorname{Spec} k[x,y]$};
+  \draw[->, black!45, line width=0.5pt] (-2.05,-0.95) -- (2.70,-0.95) node[right=1pt] {$x$};
+  \draw[teal!65!black, line width=1.5pt] (-0.45,-1.10) -- (-0.45,1.15);
+  \node[anchor=east, text=teal!65!black] at (-0.58,0.82) {$\pi_0 \cong k[y]$};
+  \foreach \yy in {-0.55, 0.02, 0.58} {
+    \draw[{Latex[length=1.5mm,width=1.1mm]}-{Latex[length=1.5mm,width=1.1mm]}, red!62!black, thick] (-1.08,\yy) -- (0.18,\yy);
+  }
+  \node[anchor=west, text=red!62!black] at (0.28,0.24) {$\pi_1 \cong (x)/(x^2)$};
+  \node[anchor=west, text=red!62!black] at (0.28,-0.22) {$\text{«余法冗余¦conormal excess»}$};
+\end{tikzpicture}
+
+@ derived-tensor-product extra-1
+caption: 余纤维列 $X[1]\to C\otimes_S^{\mathbf L}k\to X$（其中 $X=k\otimes_S^{\mathbf L}k$）的长正合列对消阶梯：$m\ge 2$ 时连接同态 $\partial_m$ 为同构并成对抵消无穷周期塔，仅留 $m=1,0$ 两列给出 $k\oplus k[1]$¦Cancellation staircase in the long exact sequence of $X[1]\to C\otimes_S^{\mathbf L}k\to X$ (for $X=k\otimes_S^{\mathbf L}k$): connecting isomorphisms $\partial_m$ ($m\ge 2$) cancel the periodic tower in pairs, leaving only $m=1,0$
+\begin{tikzcd}[column sep=2.3em, row sep=2.5em]
+X: & \cdots & \operatorname{Tor}_3^S(k,k) \arrow[d, draw=red!62!black, text=red!62!black, "{\partial_3}"', "\sim"] & \operatorname{Tor}_2^S(k,k) \arrow[d, draw=red!62!black, text=red!62!black, "{\partial_2}"', "\sim"] & \operatorname{Tor}_1^S(k,k) \arrow[d, draw=teal!65!black, text=teal!65!black, "{\partial_1=0}"] & \operatorname{Tor}_0^S(k,k) \arrow[d, draw=teal!65!black, text=teal!65!black, "{\partial_0=0}"] \\
+X[1]: & \cdots & \operatorname{Tor}_1^S(k,k) & \operatorname{Tor}_0^S(k,k) & 0 & 0
+\end{tikzcd}
+
+@ coconnective 1
+caption: 同伦指标与上同调指标换算标尺 $\pi_i=H^{-i}$：余连合右翼 $D_{\le 0}(A)=D^{\ge 0}(A)$ 占据同伦非正半轴（上同调非负半轴），并在 $\pi_0=H^0$ 处与连合左翼交于标准心 $D^\heartsuit(A)$¦Dual grading ruler $\pi_i=H^{-i}$: the coconnective right aisle $D_{\le 0}(A)=D^{\ge 0}(A)$ occupies non-positive homotopy degrees (non-negative cohomological degrees) and meets the connective aisle at the heart $D^\heartsuit(A)$ in degree zero
+\begin{tikzpicture}[>=Latex, font=\small]
+  \filldraw[rounded corners=5pt, fill=teal!8, draw=teal!65!black, line width=0.7pt] (-0.75,-0.88) rectangle (4.70,1.26);
+  \node[text=teal!65!black] at (1.98,0.92) {$D_{\le 0}(A) = D^{\ge 0}(A)\;(\text{«余连合右翼¦coconnective»})$};
+  \node[text=red!62!black] at (-2.55,0.92) {$\pi_i = 0\;(\text{«正次消失¦vanishes»})$};
+  \draw[-{Latex[length=1.8mm,width=1.3mm]}, black!70, thick] (-4.20,0) -- (4.45,0);
+  \foreach \xx/\ptop/\hbot in {-3.35/\pi_2/H^{-2}, -1.80/\pi_1/H^{-1}} {
+    \draw[red!62!black, thick] (\xx,-0.10) -- (\xx,0.10);
+    \node[above=3pt, text=red!62!black] at (\xx,0.08) {$\ptop$};
+    \node[below=3pt, text=red!62!black] at (\xx,-0.08) {$\hbot$};
+  }
+  \foreach \xx/\ptop/\hbot in {0.00/\pi_0/H^0, 1.75/\pi_{-1}/H^1, 3.50/\pi_{-2}/H^2} {
+    \draw[teal!65!black, thick] (\xx,-0.10) -- (\xx,0.10);
+    \node[above=3pt, text=teal!65!black] at (\xx,0.08) {$\ptop$};
+    \node[below=3pt, text=teal!65!black] at (\xx,-0.08) {$\hbot$};
+  }
+\end{tikzpicture}
+
+@ coconnective 3
+caption: 复形层面的余连合良截断 $K^\bullet\to\tau_{\le 0}K^\bullet$：将零次项投影为商模 $K^0/\operatorname{im}(d^{-1})$，保证删去负次项后原有的零次上边缘依然归零¦Chain-level canonical coconnective truncation $K^\bullet\to\tau_{\le 0}K^\bullet$: projecting $K^0$ onto $K^0/\operatorname{im}(d^{-1})$ keeps incoming degree-zero coboundaries zero after negative terms are discarded
+\begin{tikzcd}[column sep=2.6em, row sep=2.4em]
+\cdots \arrow[r] & K^{-1} \arrow[r, "{d^{-1}}"] \arrow[d] & K^0 \arrow[r, "{d^0}"] \arrow[d, two heads, draw=teal!65!black, text=teal!65!black, "q"] & K^1 \arrow[r, "{d^1}"] \arrow[d, equal] & \cdots \\
+\cdots \arrow[r] & 0 \arrow[r] & K^0/\operatorname{im}(d^{-1}) \arrow[r, draw=teal!65!black, text=teal!65!black, "{\bar d^0}"] & K^1 \arrow[r, "{d^1}"] & \cdots
+\end{tikzcd}
+
+@ connective 1
+caption: 连合覆盖 $\tau_{\ge 0}K$ 的泛分解性质：因严格余连合商 $\tau_{\le -1}K$ 对一切连合探针 $M\in D_{\ge 0}(A)$ 正交可缩，态射 $f\colon M\to K$ 本质唯一地穿过余单位 $\varepsilon_K\colon\tau_{\ge 0}K\to K$ 分解¦Universal factorization through the connective cover $\tau_{\ge 0}K$: orthogonality against the strictly coconnective quotient $\tau_{\le -1}K$ makes every $f\colon M\to K$ from $M\in D_{\ge 0}(A)$ factor essentially uniquely through $\varepsilon_K\colon\tau_{\ge 0}K\to K$
+\begin{tikzcd}[column sep=3.3em, row sep=2.5em]
+& M \in D_{\ge 0}(A) \arrow[dl, dashed, draw=teal!65!black, text=teal!65!black, "{\tilde f}"'] \arrow[d, "f"] \arrow[dr, "0"] & \\
+\tau_{\ge 0}K \arrow[r, draw=teal!65!black, text=teal!65!black, "{\varepsilon_K}"'] & K \arrow[r, "{\eta_K}"'] & \tau_{\le -1}K
+\end{tikzcd}
+
+@ connective 3
+caption: 复形层面的连合核截断 $\tau_{\ge 0}K^\bullet\hookrightarrow K^\bullet$：将零次项限制在子模 $\ker(d^0)$ 上，防止删去 $K^1$ 后满足 $d^0(x)\neq 0$ 的元素混入零次闭链¦Chain-level connective cover $\tau_{\ge 0}K^\bullet\hookrightarrow K^\bullet$: restricting degree zero to $\ker(d^0)$ prevents elements with $d^0(x)\neq 0$ from becoming spurious $0$-cocycles once $K^1$ is removed
+\begin{tikzcd}[column sep=2.6em, row sep=2.4em]
+\cdots \arrow[r] & K^{-1} \arrow[r, draw=teal!65!black, text=teal!65!black, "{\tilde d^{-1}}"] \arrow[d, equal] & \ker(d^0) \arrow[r] \arrow[d, hook, draw=teal!65!black, text=teal!65!black, "i"] & 0 \arrow[r] \arrow[d] & \cdots \\
+\cdots \arrow[r] & K^{-1} \arrow[r, "{d^{-1}}"] & K^0 \arrow[r, "{d^0}"] & K^1 \arrow[r] & \cdots
+\end{tikzcd}
+
+@ cotangent-complex 1
+caption: 泛导子 $d_{B/A}$ 建立 $A$-代数截面 $D\in\operatorname{Der}_A(B,M)$ 与连合 $B$-模态射 $u\colon L_{B/A}\to M$ 之间的映射生象自然等价。¦The universal derivation $d_{B/A}$ identifies $A$-algebra sections $D\in\operatorname{Der}_A(B,M)$ with connective $B$-module maps $u\colon L_{B/A}\to M$ as animae.
+\begin{tikzcd}[column sep=4.8em, row sep=3.0em]
+A \arrow[r] \arrow[dr, bend right=18] & B \arrow[r, dashed, draw=teal!65!black, text=teal!65!black, "{(\operatorname{id}_B,\,D)}"] \arrow[d, "{(\operatorname{id}_B,\,d_{B/A})}"'] & B \oplus M \arrow[d, "p"] \\
+& B \oplus L_{B/A} \arrow[ur, dashed, draw=red!62!black, text=red!62!black, "{\operatorname{id}_B \oplus u}" description] \arrow[r, "p_L"'] & B
+\end{tikzcd}
+
+@ cotangent-complex 3
+caption: 复合态射 $A\to B\to C$ 在稳定范畴 $D(C)$ 中诱导传递性推出-拉回方块及连接态射 $\delta$。¦A composite $A\to B\to C$ induces the transitivity pushout-pullback square and connecting map $\delta$ in the stable category $D(C)$.
+\begin{tikzcd}[column sep=3.8em, row sep=2.4em]
+C \otimes_B^{\mathbf{L}} L_{B/A} \arrow[r] \arrow[d] \arrow[dr, phantom, "\ulcorner", very near end] & L_{C/A} \arrow[d] & \\
+0 \arrow[r] & L_{C/B} \arrow[r, draw=red!62!black, text=red!62!black, "\delta"] & \big(C \otimes_B^{\mathbf{L}} L_{B/A}\big)[1]
+\end{tikzcd}
+
+@ cotangent-complex extra-1
+caption: 十字坐标轴 $A=k[x,y]/(xy)$ 在奇点 $(0,0)$ 处雅可比微分退化为零，使 $L_{k/A}$ 在 $\pi_1\cong k^2$ 之上额外激发出记录 $xy=0$ 的 $\pi_2\cong k$。¦At the singular node $(0,0)$ of $A=k[x,y]/(xy)$, the Jacobian differential vanishes, creating $\pi_2(L_{k/A})\cong k$ recording $xy=0$ above $\pi_1\cong k^2$.
+\begin{tikzpicture}[scale=1.0, >=Latex, font=\small]
+  \draw[rounded corners=4pt, fill=teal!8, draw=teal!65!black!45, line width=0.6pt] (-1.95,-1.55) rectangle (1.95,1.55);
+  \node[anchor=north west, text=teal!65!black] at (-1.85,1.45) {$\mathbb{A}^2_k = \operatorname{Spec} k[x,y]$};
+  \draw[teal!65!black, very thick] (-1.65,0) -- (1.65,0);
+  \draw[teal!65!black, very thick] (0,-1.32) -- (0,0.92);
+  \node[anchor=north east, text=teal!65!black] at (1.68,-0.08) {$V(xy)$};
+  \draw[red!62!black!75, densely dashed, thick] (0,0) circle (0.34);
+  \fill[red!62!black] (0,0) circle (2.4pt);
+  \node[anchor=north east, text=red!62!black] at (-0.12,-0.12) {$(0,0)$};
+  \node[anchor=west] (r1) at (2.85,0.68) {$d(xy)\big|_{(0,0)} = (y\,dx + x\,dy)\big|_{(0,0)} = 0$};
+  \node[anchor=west, text=teal!65!black] (r2) at (2.85,0.0) {$\pi_1(L_{k/A}) \cong k^2\ \text{«（一阶余法空间）¦(conormal space)»}$};
+  \node[anchor=west, text=red!62!black] (r3) at (2.85,-0.68) {$\pi_2(L_{k/A}) \cong k\ \text{«（二次合冲类）¦(degree-2 syzygy)»}$};
+  \begin{scope}[on background layer]
+    \node[fit=(r1)(r2)(r3), inner sep=6pt, rounded corners=5pt, fill=teal!8, draw=red!62!black!70, line width=0.65pt] (box) {};
+  \end{scope}
+  \draw[->, thick, red!62!black] (0.38,0.16) .. controls (1.15,0.45) and (1.85,0.38) .. (box.west);
+\end{tikzpicture}
+
+@ derived-affine-scheme 2
+caption: 直线 $L=V(x)$ 在平面 $\mathbb{A}^2_k$ 中的导出自交保留与 $L$ 相同的底层轨迹 $\pi_0(A)\cong k[y]$，并在 $\pi_1(A)\cong k[y]$ 中记录一维余法自交方向。¦The derived self-intersection of $L=V(x)$ in $\mathbb{A}^2_k$ shares the classical locus $\pi_0(A)\cong k[y]$ while recording normal self-intersection data in $\pi_1(A)\cong k[y]$.
+\begin{tikzpicture}[scale=1.0, >=Latex, font=\small]
+  \draw[rounded corners=4pt, fill=teal!8, draw=teal!65!black!45, line width=0.6pt] (-2.1,-1.55) rectangle (2.1,1.55);
+  \node[anchor=north west, text=teal!65!black] at (-1.98,1.45) {$\mathbb{A}^2_k = \operatorname{Spec} k[x,y]$};
+  \fill[red!62!black!12] (-0.32,-1.05) rectangle (0.32,0.92);
+  \draw[teal!65!black, very thick] (0,-1.08) -- (0,0.95);
+  \node[anchor=north, text=teal!65!black] at (0,-1.08) {$L = \operatorname{Spec}(\pi_0 A)$};
+  \foreach \yy in {-0.75,-0.28,0.19,0.66} {
+    \draw[<->, red!62!black, thick] (-0.34,\yy) -- (0.34,\yy);
+    \fill[teal!65!black] (0,\yy) circle (1.5pt);
+  }
+  \node[anchor=west] (a1) at (2.95,0.62) {$A = B \otimes_{k[x,y]}^{\mathbf{L}} B,\quad B = k[y]$};
+  \node[anchor=west, text=teal!65!black] (a2) at (2.95,0.0) {$\pi_0(A) \cong k[y]\ \text{«（底层直线轨迹）¦(classical line locus)»}$};
+  \node[anchor=west, text=red!62!black] (a3) at (2.95,-0.62) {$\pi_1(A) \cong k[y]\ \text{«（一次余法自交层）¦(degree-1 self-intersection)»}$};
+  \begin{scope}[on background layer]
+    \node[fit=(a1)(a2)(a3), inner sep=6pt, rounded corners=5pt, fill=teal!8, draw=teal!65!black!70, line width=0.65pt] (abox) {};
+  \end{scope}
+  \draw[->, thick, red!62!black] (0.44,0.0) -- (abox.west);
+\end{tikzpicture}
+
+@ derived-affine-scheme 3
+caption: $\operatorname{dAff}_k$ 中的纤维积由导出张量积 $\operatorname{Spec}(B\otimes_A^{\mathbf{L}}C)$ 表出，经典截断通过闭浸入 $\iota$ 共享同一底层拓扑空间。¦Fiber products in $\operatorname{dAff}_k$ are represented by $\operatorname{Spec}(B\otimes_A^{\mathbf{L}}C)$, into which the classical truncation embeds via a homeomorphic closed immersion $\iota$.
+\begin{tikzcd}[column sep=3.4em, row sep=2.4em]
+\operatorname{Spec}\!\big(\pi_0(B \otimes_A^{\mathbf{L}} C)\big) \arrow[r, hook, draw=red!62!black, text=red!62!black, "\iota"] & \operatorname{Spec}(B \otimes_A^{\mathbf{L}} C) \arrow[r, "p_2"] \arrow[d, "p_1"'] \arrow[dr, phantom, "\lrcorner", very near start] & \operatorname{Spec} C \arrow[d, "g"] \\
+& \operatorname{Spec} B \arrow[r, "f"'] & \operatorname{Spec} A
+\end{tikzcd}
+
+@ tor-independence 2
+caption: 相切直线 $V(x)$ 与抛物线 $V(x-y^2)$ 按预期截出零维重数 $2$ 子概形，正阶 $\operatorname{Tor}$ 全为零，满足 Tor-无关性。¦The tangent line $V(x)$ and parabola $V(x-y^2)$ cut out an expected zero-dimensional fat point of length $2$ with $\operatorname{Tor}_{>0}=0$.
+\begin{tikzpicture}[scale=1.0, >=Latex, font=\small]
+  \draw[rounded corners=4pt, fill=teal!8, draw=teal!65!black!45, line width=0.6pt] (-1.15,-1.45) rectangle (2.35,1.45);
+  \draw[teal!65!black, very thick] (-0.45,-1.15) -- (-0.45,1.12);
+  \node[anchor=south, text=teal!65!black] at (-0.45,1.12) {$V(x)$};
+  \draw[teal!65!black, very thick, domain=-1.05:1.05, samples=45, smooth] plot ({-0.45 + 1.35*\x*\x}, {\x});
+  \node[anchor=west, text=teal!65!black] at (0.72,0.82) {$V(x-y^2)$};
+  \fill[red!62!black!22] (-0.45,0) ellipse (0.14 and 0.34);
+  \fill[red!62!black] (-0.45,0) circle (2.3pt);
+  \node[anchor=west] (t1) at (3.0,0.38) {$\pi_0 \cong k[y]/(y^2)\ \text{«（重数 2 归零次）¦(multiplicity 2 in degree 0)»}$};
+  \node[anchor=west, text=teal!65!black] (t2) at (3.0,-0.38) {$\operatorname{Tor}_{>0}^{k[x,y]} = 0\ \text{«（维数如期降为 0）¦(expected dimension 0)»}$};
+  \begin{scope}[on background layer]
+    \node[fit=(t1)(t2), inner sep=6pt, rounded corners=5pt, fill=teal!8, draw=teal!65!black!70, line width=0.65pt] (tbox) {};
+  \end{scope}
+  \draw[->, thick, teal!65!black] (2.42,0) -- (tbox.west);
+\end{tikzpicture}
+
+@ tor-independence 2
+caption: 直线 $V(x)$ 与可约曲线 $V(xy)$ 共享一维分支 $x=0$，相交超维数激发出 $\operatorname{Tor}_1\cong k[y]\neq 0$，破坏 Tor-无关性。¦Sharing the $1$-dimensional branch $x=0$ between $V(x)$ and $V(xy)$ creates excess dimension and $\operatorname{Tor}_1\cong k[y]\neq 0$, breaking Tor-independence.
+\begin{tikzpicture}[scale=1.0, >=Latex, font=\small]
+  \draw[rounded corners=4pt, fill=teal!8, draw=teal!65!black!45, line width=0.6pt] (-1.15,-1.45) rectangle (2.35,1.45);
+  \draw[teal!65!black, very thick] (-0.95,0) -- (2.1,0);
+  \node[anchor=south east, text=teal!65!black] at (2.1,0.04) {$V(xy)$};
+  \fill[red!62!black!15] (-0.42,-1.12) rectangle (-0.08,1.05);
+  \draw[red!62!black, very thick] (-0.25,-1.12) -- (-0.25,1.05);
+  \node[anchor=south, text=red!62!black] at (0.18,1.04) {$V(x) \subseteq V(xy)$};
+  \node[anchor=west] (s1) at (3.0,0.38) {$\pi_0 \cong k[y]\ \text{«（一维公共分量超维）¦(1D shared excess locus)»}$};
+  \node[anchor=west, text=red!62!black] (s2) at (3.0,-0.38) {$\operatorname{Tor}_1^{k[x,y]} \cong k[y] \neq 0\ \text{«（击穿无关性）¦(Tor-dependent)»}$};
+  \begin{scope}[on background layer]
+    \node[fit=(s1)(s2), inner sep=6pt, rounded corners=5pt, fill=teal!8, draw=red!62!black!70, line width=0.65pt] (sbox) {};
+  \end{scope}
+  \draw[->, thick, red!62!black] (2.42,0) -- (sbox.west);
+\end{tikzpicture}
+
+@ tor-independence 3
+caption: 当笛卡尔方块 $X\times_S Y$ 满足 Tor-无关性时，拟凝聚导出范畴上的推前与拉回函子满足导出基变换自然等价。¦Over a Tor-independent Cartesian square $X\times_S Y$, derived pushforward and pullback on quasi-coherent complexes commute up to canonical equivalence.
+\begin{tikzcd}[column sep=6.4em, row sep=2.8em]
+D_{\mathrm{qc}}(X) \arrow[r, "{Rf_*}"] \arrow[d, "{L(g')^*}"'] & D_{\mathrm{qc}}(S) \arrow[d, "{Lg^*}"] \\
+D_{\mathrm{qc}}(X \times_S Y) \arrow[r, "{Rf'_*}"'] \arrow[ur, phantom, "{\simeq\ \text{«（换底等价）¦(base change)»}}" description] & D_{\mathrm{qc}}(Y)
+\end{tikzcd}
+
+@ derived-category 1
+caption: 导出范畴 $D(A)$ 普适地将拟同构类 $W$ 变为等价，保留完整映射生象；取 $\pi_0\operatorname{Map}$ 后方退化为经典三角范畴 $hD(A)$。¦The derived category $D(A)$ universally inverts quasi-isomorphisms $W$ while retaining full mapping animae, projecting to $hD(A)$ under $\pi_0\operatorname{Map}$.
+\begin{tikzcd}[column sep=4.2em, row sep=2.5em]
+\operatorname{Ch}(A) \arrow[r, "\gamma"] \arrow[dr, "{F\,(F(W)\subseteq\mathcal{E}^{\simeq})}"'] & D(A) = \operatorname{Ch}(A)[W^{-1}] \arrow[d, dashed, draw=teal!65!black, text=teal!65!black, "{\simeq\ \text{«唯一延拓¦unique lift»}}"] \arrow[r, two heads, "{\pi_0\operatorname{Map}}"] & hD(A) \\
+& \mathcal{E} &
+\end{tikzcd}
+
+@ derived-category 3
+caption: 同调次数轴上的标准 $t$-结构将连合部 $D_{\ge 0}(A)$ 与余连合部 $D_{\le 0}(A)$ 在零次交出全忠实嵌入的阿贝尔心 $D(A)^{\heartsuit}\simeq\mathsf{Mod}_A$。¦Along homological degrees, the standard $t$-structure intersects connective $D_{\ge 0}(A)$ and coconnective $D_{\le 0}(A)$ at degree $0$ in the heart $D(A)^{\heartsuit}\simeq\mathsf{Mod}_A$.
+\begin{tikzpicture}[scale=1.0, >=Latex, font=\small]
+  \draw[rounded corners=5pt, fill=teal!8, draw=teal!65!black!65, line width=0.65pt] (-4.3,-0.62) rectangle (0.58,0.75);
+  \node[anchor=south west, text=teal!65!black] at (-4.2,0.82) {$D_{\le 0}(A)\colon\ \pi_{>0}=0$};
+  \draw[rounded corners=5pt, fill=teal!8, draw=teal!65!black, line width=0.75pt] (-0.58,-0.75) rectangle (4.3,0.62);
+  \node[anchor=south east, text=teal!65!black] at (4.2,0.82) {$D_{\ge 0}(A)\colon\ \pi_{<0}=0$};
+  \draw[rounded corners=4pt, fill=red!62!black!14, draw=red!62!black, thick] (-0.55,-0.58) rectangle (0.55,0.58);
+  \draw[->, thick, black!75] (-4.05,0) -- (4.05,0) node[right] {$i$};
+  \foreach \x/\lbl in {-3/-2, -1.65/-1, 0/0, 1.65/1, 3/2} {
+    \fill[black!75] (\x,0) circle (1.6pt);
+    \node[below=3pt] at (\x,0) {$\lbl$};
+  }
+  \fill[red!62!black] (0,0) circle (2.3pt);
+  \draw[<-, thick, red!62!black] (0,-0.64) -- (0,-1.18);
+  \node[below, text=red!62!black] at (0,-1.18) {$D(A)^{\heartsuit} = D_{\ge 0}(A) \cap D_{\le 0}(A) \simeq \mathsf{Mod}_A\ \text{«（阿贝尔心）¦(abelian heart)»}$};
+\end{tikzpicture}
+
+@ derived-prestack 1
+caption: 综合 Yoneda 引理将几何探测态射 $\operatorname{Spec}A\to X$ 自然等同于点生象 $X(A)$，并把几何预复合转化为换环推进 $X(u)$。¦The synthetic Yoneda lemma identifies geometric probes $\operatorname{Spec}A\to X$ with the point anima $X(A)$, matching precomposition with ring change $X(u)$.
+\begin{tikzcd}[column sep=4.4em, row sep=2.5em]
+\operatorname{Map}_{\operatorname{dPStk}_k}(\operatorname{Spec} A, X) \arrow[r, draw=teal!65!black, text=teal!65!black, "{\mathrm{ev}_{\operatorname{id}_A}}", "\sim"'] \arrow[d, "{(\operatorname{Spec} u)^*}"'] & X(A) \arrow[d, "{X(u)}"] \\
+\operatorname{Map}_{\operatorname{dPStk}_k}(\operatorname{Spec} R, X) \arrow[r, draw=teal!65!black, text=teal!65!black, "{\mathrm{ev}_{\operatorname{id}_R}}", "\sim"'] & X(R)
+\end{tikzcd}
+
+@ derived-prestack 4
+caption: 导出预叠 $\operatorname{dPStk}_k$ 作为总环境依次包含导出叠、导出概形与导出仿射概形，并经限制函子 $t_0=\iota^*$ 投射至卷一经典层级。¦Derived prestacks $\operatorname{dPStk}_k$ form the ambient category housing derived stacks, derived schemes, and derived affine schemes above classical truncations $t_0=\iota^*$.
+\begin{tikzpicture}[scale=1.0, >=Latex, font=\small]
+  \node[draw=teal!65!black, fill=teal!8, rounded corners=4pt, inner sep=5pt] (daff) at (0,0.85) {$\operatorname{dAff}_k$};
+  \node[draw=teal!65!black, fill=teal!8, rounded corners=4pt, inner sep=5pt] (dsch) at (3.2,0.85) {$\operatorname{dSch}_k$};
+  \node[draw=teal!65!black, fill=teal!8, rounded corners=4pt, inner sep=5pt] (dstk) at (6.45,0.85) {$\operatorname{dStk}_k$};
+  \node[draw=red!62!black, fill=red!62!black!10, rounded corners=4pt, inner sep=5pt] (dpstk) at (9.85,0.85) {$\operatorname{dPStk}_k$};
+  \node[draw=black!55, rounded corners=4pt, inner sep=5pt] (aff) at (0,-0.85) {$\mathsf{Aff}_k$};
+  \node[draw=black!55, rounded corners=4pt, inner sep=5pt] (sch) at (3.2,-0.85) {$\mathsf{Sch}_k$};
+  \node[draw=black!55, rounded corners=4pt, inner sep=5pt] (stk) at (6.45,-0.85) {$\mathsf{Stk}_k$};
+  \node[draw=black!55, rounded corners=4pt, inner sep=5pt] (pstk) at (9.85,-0.85) {$\mathsf{PStk}_k$};
+  \draw[{Hooks[right]}->, thick, teal!65!black] (daff) -- node[above, font=\scriptsize] {$\text{«局部粘合¦Zariski gluing»}$} (dsch);
+  \draw[{Hooks[right]}->, thick, teal!65!black] (dsch) -- node[above, font=\scriptsize] {$\text{«一般下降层¦general stacks»}$} (dstk);
+  \draw[{Hooks[right]}->, thick, red!62!black] (dstk) -- node[above, font=\scriptsize] {$\text{«忘却下降¦forget descent»}$} (dpstk);
+  \draw[{Hooks[right]}->, black!65] (aff) -- (sch);
+  \draw[{Hooks[right]}->, black!65] (sch) -- (stk);
+  \draw[{Hooks[right]}->, black!65] (stk) -- (pstk);
+  \draw[->, black!65] (daff) -- node[left, font=\scriptsize] {$t_0$} (aff);
+  \draw[->, black!65] (dsch) -- node[left, font=\scriptsize] {$t_0$} (sch);
+  \draw[->, black!65] (dstk) -- node[left, font=\scriptsize] {$t_0$} (stk);
+  \draw[->, thick, red!62!black] (dpstk) -- node[right, font=\scriptsize, text=red!62!black] {$\iota^* = t_0$} (pstk);
+\end{tikzpicture}

@@ -1,28 +1,31 @@
 ---
 name: wiki-entry
-description: Write or revise a bilingual entry in the mathematics Wiki of Ou-Liu-Red-Sugar.github.io. The two Chinese volumes of 几何生象 supply the notation, hypotheses, source locations and starting glossary. The Wiki complements the HTML reader with worked examples and internal links.
+description: Write or revise a bilingual entry (full or stub) in the cross-disciplinary site Wiki of Ou-Liu-Red-Sugar.github.io, spanning mathematics (The Anima of Geometry, probability & stochastic analysis, continuous K-theory), investing & finance, and accounting & business analysis.
 ---
 
-# Mathematics Wiki
+# Cross-Disciplinary Bilingual Wiki
 
-Follow the project AGENTS.md and the user's current request. For Chinese prose, use the project writing workflow. The reader may arrive from the search box with only the name of the object, or in the middle of a proof.
+Follow the project `AGENTS.md` and `docs/writing-requirements.md`. The Wiki serves as the unified bilingual conceptual lexicon across the entire site (`/zh/wiki/` and `/en/wiki/`), organized in a two-level `domain -> subject` taxonomy (`math`, `investing`, `accounting`, extensible in `tools/anima/library.py`).
 
-## Finding an entry
+## Registering a sense
 
-Start with `tools/anima/senses.tsv`. Search Chinese and English names, aliases and related entries before adding a sense. Keep a published slug for the same object. When a name has distinct meanings, disambiguate the titles in both languages with the subject in parentheses. Compare the conventions of both volumes. Each sense has a source in a glossary or one or more book Tags.
+- **Entries from *The Anima of Geometry*** live in `tools/anima/senses.tsv` (`slug \t zh \t en \t glossary_keys \t extra_tags`), verified against the printed glossaries of Volumes I and II.
+- **Entries outside *The Anima of Geometry*** (other mathematics lecture notes, probability & stochastic calculus, investing & valuation, financial accounting, business models, or standalone concepts without a site citation) live in `tools/anima/general_senses.tsv`:
+  `slug \t zh_title \t en_title \t aliases_pipe \t sources_pipe`
+  where `sources_pipe` is optional `|`-separated records `collection::url::label_zh::label_en` (or `collection::url_zh::url_en::label_zh::label_en`) with `collection` in `notes`, `notebook`, `accounting`, or `fieldnotes`.
 
-A new line has five tab-separated fields, in order. Use the slug, Chinese title, English title, source keys joined by `|`, then any additional Tags separated by spaces. A source key starts with `I:` or `II:` and uses the printed English glossary name. Inspect `registry.tsv` to locate a page for an additional concept. Use its most relevant Tag.
+## Authoring full and placeholder entries
 
-## Working through the concept
+Entries live in `tools/anima/wiki/<subject>.txt` under `@ <slug> <related_slug_1> <related_slug_2> ...`:
 
-Choose the question the definition settles. A change of ring, choice of basepoint, failed gluing or comparison of two maps will often do more than a list of uses. State needed hypotheses locally. Keep explanations of subsidiary terms in their own entries, with a path back to the object in question.
+- **Full entry (5 lines of `zh¦en`)**: `intro`, `definition`, `example`, `properties`, `connections`.
+- **Placeholder / stub entry (2 lines of `zh¦en`)**: `intro` and `definition` (automatically marked `stub: true` in the index and rendered with a clean placeholder notice until expanded).
 
-The source is `tools/anima/wiki/<subject>.txt`. Put the slug and related slugs on a line beginning with `@ `. The next five lines each contain a Chinese paragraph and its English counterpart separated by `¦`. They form the introduction, definition, example, properties and connections. Use `¶` within a line to split a longer section into two paragraphs. The example should let a reader calculate or distinguish something. Write the reason for a connection. Use inline TeX between single dollar signs.
-
-For a longer calculation, use `tools/anima/supplements/` with the same record separator. Begin with the bilingual question, then the paired paragraphs of the derivation. Link to a figure at the appropriate parameter values in `examples.txt` when it already explains the point. Use `illustrations.txt` only when the diagram earns its space. A drawing has one home.
-
-When the reader uses a definition, record the exact objects and step in `tools/anima/uses.txt` under `@ TAG slug`. This text appears in the reader's preview and in the Wiki margin. A shared subject alone does not establish a use.
+Within `definition`, `example`, `properties`, `connections`, and `tools/anima/supplements/*.txt`:
+- Use standalone displayed equations `$$...$$` for defining universal properties, identities, exact sequences, SDEs, or valuation/accounting bridges.
+- Use `¶• **Heading**：...` for unordered bullet points and `¶1. **Step**：...` for ordered numbered lists (`¶` separates blocks inside a single `zh` or `en` line).
+- Add companion vector `tikz-cd` commutative diagrams or `TikZ` schematics in `tools/anima/diagrams/<subject>.txt` (`@ <slug> <slot>`, optional `caption: zh¦en`, followed by `\begin{tikzcd}...\end{tikzcd}` or `\begin{tikzpicture}...\end{tikzpicture}`), compiled via `python tools/anima/wiki_diagrams.py`.
 
 ## Checking the result
 
-Follow [the build notes](../anima/README.md). Rebuild both languages, check the corresponding Chinese page, read both renderings and test the links in both directions. Inspect the Copy for Agent preview with any optional derivation closed and open. Keep the source and compiled outputs together. The generated pages come from Hugo content adapters and do not require individual Markdown files in the content directories.
+Run `python -B tools/anima/build.py`, regenerate font subsets with `python -B tools/anima/typefaces.py` when new CJK characters appear, build with `hugo`, and verify with `node tools/anima/test_library.cjs <build_dir> --all-widths`.

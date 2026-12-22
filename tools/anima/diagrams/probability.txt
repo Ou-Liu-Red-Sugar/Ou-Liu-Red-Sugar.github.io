@@ -1,0 +1,24 @@
+@ brownian-motion 1
+caption: 扩散缩放包络 $\pm\sqrt{t}$ 与样本轨道二次变差累积 $[W]_t = t$¦Diffusive scaling envelope $\pm\sqrt{t}$ and quadratic variation accumulation $[W]_t=t$
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  \fill[teal!8] plot[domain=0:4.6, samples=50] (\x, {0.82*sqrt(\x)}) -- plot[domain=4.6:0, samples=50] (\x, {-0.82*sqrt(\x)}) -- cycle;
+  \draw[->, black!75, line width=0.6pt] (0,0) -- (5.0,0) node[right] {$t$};
+  \draw[->, black!75, line width=0.6pt] (0,-1.95) -- (0,2.05) node[above] {$W_t$};
+  \draw[dashed, teal!65!black, line width=0.7pt, domain=0:4.6, samples=50] plot (\x, {0.82*sqrt(\x)}) node[right] {$+\sqrt{t}$};
+  \draw[dashed, teal!65!black, line width=0.7pt, domain=0:4.6, samples=50] plot (\x, {-0.82*sqrt(\x)}) node[right] {$-\sqrt{t}$};
+  \draw[red!62!black, line width=0.9pt, line join=round]
+    (0,0) -- (0.25,0.32) -- (0.5,0.12) -- (0.75,0.58) -- (1.0,0.41) -- (1.25,0.89) -- (1.5,0.52)
+    -- (1.75,0.18) -- (2.0,-0.26) -- (2.25,0.15) -- (2.5,-0.38) -- (2.75,-0.12) -- (3.0,0.46)
+    -- (3.25,0.94) -- (3.5,0.68) -- (3.75,1.18) -- (4.0,0.84) -- (4.25,1.28) -- (4.5,0.96);
+  \draw[dotted, black!55] (2.0,-1.8) -- (2.0,1.8) node[above, font=\scriptsize] {$s$};
+  \draw[dotted, black!55] (3.75,-1.8) -- (3.75,1.8) node[above, font=\scriptsize] {$t$};
+  \draw[<->, teal!70!black, line width=0.65pt] (2.0,-0.26) -- (3.75,-0.26) node[midway, below, font=\scriptsize] {$t-s$};
+  \draw[<->, red!62!black, line width=0.65pt] (3.75,-0.26) -- (3.75,1.18) node[midway, right, font=\scriptsize] {$W_t-W_s\sim\mathcal N(0,t-s)$};
+\end{tikzpicture}
+
+@ ito-lemma 1
+caption: Itô 随机链式法则：二阶扩散项 $(\mathrm dW_t)^2 = \mathrm dt$ 进入确定性漂移¦Itô chain rule: second-order diffusion $(\mathrm dW_t)^2=\mathrm dt$ feeds into deterministic drift
+\begin{tikzcd}[column sep=3.4em, row sep=2.4em]
+(t, X_t) \arrow[r, "\mathrm dX_t=\mu_t\mathrm dt+\sigma_t\mathrm dW_t"] \arrow[d, "f\in C^{1,2}"'] & (t+\mathrm dt, X_{t+\mathrm dt}) \arrow[d, "f"] \\
+f(t,X_t) \arrow[r, "{\bigl(\partial_t f+\mu_t\partial_x f+\frac{1}{2}\sigma_t^2\partial_{xx}f\bigr)\mathrm dt+\sigma_t\partial_x f\,\mathrm dW_t}"'] & f(t+\mathrm dt, X_{t+\mathrm dt})
+\end{tikzcd}

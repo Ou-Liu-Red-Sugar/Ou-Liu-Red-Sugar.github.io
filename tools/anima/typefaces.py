@@ -25,8 +25,9 @@ fonts = {
 
 def used():
     globs = (
-        'assets/anima/zh.html', 'assets/anima/books/*.html', 'layouts/anima/*.html', 'data/anima/*.json', 'tools/anima/senses.tsv',
-        'layouts/wiki/*.html', 'layouts/notes/anima*.html', 'layouts/notes/series.html',
+        'assets/anima/zh.html', 'assets/anima/books/*.html', 'layouts/anima/*.html', 'data/anima/*.json',
+        'tools/anima/senses.tsv', 'tools/anima/general_senses.tsv', 'content-zh/wiki/_index.md',
+        'layouts/wiki/*.html', 'layouts/notes/anima*.html', 'layouts/notes/series.html', 'layouts/partials/home/math-shelf.html',
         'layouts/partials/notebook/*.html', 'content-zh/notes/jihe-shengxiang.md',
         'static/notebook/anima*.js', 'static/notebook/geometry*.js', 'static/notebook/math-library.js',
     )

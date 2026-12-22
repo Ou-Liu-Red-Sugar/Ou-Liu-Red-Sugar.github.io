@@ -1,0 +1,24 @@
+@ roic 1
+caption: ROIC 驱动树：利润率 $\times$ 资本周转率与自由现金流转化恒等式¦ROIC driver tree: operating margin $\times$ capital turnover and FCF conversion
+\begin{tikzpicture}[scale=0.9, >=Stealth, every node/.style={font=\small}]
+  \node[draw=teal!65!black, fill=teal!8, rounded corners=4pt, inner sep=6pt] (roic) at (0,0) {$\mathrm{ROIC}=\dfrac{\mathrm{NOPAT}}{\mathrm{IC}}$};
+  \node[draw=black!55, rounded corners=4pt, inner sep=5pt] (margin) at (-2.7,-1.55) {$\dfrac{\mathrm{NOPAT}}{\mathrm{Rev}}$};
+  \node[draw=black!55, rounded corners=4pt, inner sep=5pt] (turn) at (0,-1.55) {$\dfrac{\mathrm{Rev}}{\mathrm{IC}}$};
+  \node[draw=red!62!black, fill=orange!8, rounded corners=4pt, inner sep=5pt] (fcf) at (3.1,-1.55) {$\dfrac{\mathrm{FCF}}{\mathrm{NOPAT}}=1-\dfrac{g}{\mathrm{ROIC}}$};
+  \node at (-1.35,-1.55) {$\times$};
+  \draw[->, teal!65!black, line width=0.7pt] (margin.north) -- (roic.south west);
+  \draw[->, teal!65!black, line width=0.7pt] (turn.north) -- (roic.south);
+  \draw[->, red!62!black, line width=0.7pt] (roic.east) -| (fcf.north);
+\end{tikzpicture}
+
+@ free-cash-flow 1
+caption: 从税后净营业利润 $\mathrm{NOPAT}$ 到自由现金流 $\mathrm{FCF}$ 与资本配置去向的现金桥¦Cash-flow bridge from $\mathrm{NOPAT}$ to $\mathrm{FCF}$ and capital-allocation outlets
+\begin{tikzpicture}[scale=0.88, >=Stealth, every node/.style={font=\footnotesize}]
+  \node[draw=teal!65!black, fill=teal!8, rounded corners=3pt, minimum height=1.5em, inner xsep=6pt] (nopat) at (0,0) {$\mathrm{NOPAT}$};
+  \node[draw=black!55, rounded corners=3pt, minimum height=1.5em, inner xsep=6pt] (ocf) at (3.1,0) {$\mathrm{OCF}$};
+  \node[draw=red!62!black, fill=orange!8, rounded corners=3pt, minimum height=1.5em, inner xsep=7pt] (fcf) at (6.2,0) {$\mathrm{FCF}$};
+  \node[draw=black!45, rounded corners=3pt, inner sep=4pt] (out) at (9.5,0) {$\text{«分红 / 回购 / 还债 / 并购¦Div / Buyback / Debt / M\&A»}$};
+  \draw[->, line width=0.7pt] (nopat) -- node[above] {$+\mathrm{D\&A}$} node[below] {$-\Delta\mathrm{NWC}$} (ocf);
+  \draw[->, line width=0.7pt] (ocf) -- node[above] {$-\mathrm{CapEx}$} node[below] {$-\mathrm{SBC}$} (fcf);
+  \draw[->, red!62!black, line width=0.7pt] (fcf) -- (out);
+\end{tikzpicture}

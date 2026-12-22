@@ -1,0 +1,11 @@
+@ unit-economics 1
+caption: 单客队列现金流曲线：前置获客支出 $-\mathrm{CAC}$、回本点 $T_{\mathrm{payback}}$ 与累计毛利净现值 $\mathrm{LTV}-\mathrm{CAC}$¦Cohort cumulative cash-flow curve: upfront $-\mathrm{CAC}$, payback $T_{\mathrm{payback}}$, and net $\mathrm{LTV}-\mathrm{CAC}$
+\begin{tikzpicture}[scale=0.9, >=Stealth]
+  \draw[->, black!75, line width=0.6pt] (0,0) -- (5.2,0) node[right, font=\small] {$t$};
+  \draw[->, black!75, line width=0.6pt] (0,-1.45) -- (0,2.0) node[above, font=\small] {$\text{«累计贡献¦Cum.\ Margin»}$};
+  \fill[red!10] (0,0) -- (0,-1.15) .. controls (0.7,-0.75) and (1.3,-0.35) .. (1.85,0) -- cycle;
+  \fill[teal!10] (1.85,0) .. controls (2.8,0.68) and (3.8,1.25) .. (4.8,1.58) -- (4.8,0) -- cycle;
+  \draw[teal!65!black, line width=1.1pt] (0,-1.15) .. controls (1.1,-0.48) and (2.6,0.92) .. (4.8,1.58) node[right, font=\footnotesize] {$\mathrm{LTV}-\mathrm{CAC}$};
+  \fill[red!62!black] (0,-1.15) circle (1.7pt) node[left, font=\footnotesize] {$-\mathrm{CAC}$};
+  \fill[teal!65!black] (1.85,0) circle (1.8pt) node[below right, font=\footnotesize] {$T_{\mathrm{payback}}$};
+\end{tikzpicture}

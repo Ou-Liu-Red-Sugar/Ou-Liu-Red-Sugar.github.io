@@ -47,15 +47,20 @@ async function check(page,lang,slug,width) {
     const path = new URL(q("[data-translate]").href).pathname;
     check(path === "/" + (lang==="zh"?"en":"zh") + "/wiki/" + slug + "/", "paired language " + path);
     const parts = all(".m-text .w-part");
-    check(parts.map(p=>p.id).join("/") === "intro/definition/example/properties/connections","reading order");
-    check(parts.every(p=>p.querySelector("p")?.textContent.trim()),"empty paragraph");
+    const expectedParts = entry.stub ? "intro/definition" : "intro/definition/example/properties/connections";
+    check(parts.map(p=>p.id).join("/") === expectedParts,"reading order");
+    check(parts.every(p=>p.querySelector("p,li")?.textContent.trim() && Array.from(p.querySelectorAll("p,li")).every(x=>x.textContent.trim()||x.querySelector("math"))),"empty paragraph");
     check(all(".m-loc a[href*='.pdf#page=']").length === entry.locs.length,"PDF citations");
+    check(all(".m-sources .m-cite a").length === (entry.sources || []).length,"general sources");
     const linkSlugs = all("[data-next]").map(a=>a.pathname.split("/").at(-2));
     check([...entry.related,...entry.other].every(key=>linkSlugs.includes(key)),"related or other sense missing");
     check(new Set(linkSlugs).size === linkSlugs.length,"duplicate links");
     check(all(".m-text [data-reference]").every(a=>!!q("template[data-ref='"+a.dataset.reference+"']")),"missing in-place preview");
     const figures=all(".w-part figure");
     check(figures.length === Number(!!entry.diagram) && figures.every(f=>!f.hidden), "missing figure");
+    const expectedDiagrams = Object.values(entry.diagrams || {}).reduce((n, arr) => n + arr.length, 0);
+    const staticDiagrams = all(".w-part .w-diagram");
+    check(staticDiagrams.length === expectedDiagrams && staticDiagrams.every(d => d.querySelector("img")?.getAttribute("src")?.endsWith(".svg")), "missing static diagram");
     const extra=all("details[id^=more-]");
     check(extra.length === entry.extra.length,"missing follow-up");
     check(q(".w-end a").href===q("[data-back]").href,"end link lost return address");
@@ -73,7 +78,7 @@ async function check(page,lang,slug,width) {
     overflow();
     for(const el of all("details.m-aside")) el.querySelector("summary").click();
     if(extra.length || figures.length) {await settle(); overflow();}
-    const formulas = all(".w-part p math, .m-uses p math");
+    const formulas = all(".w-part p math, .w-part li math, .w-part .formula math, .w-part .w-caption math, .m-uses p math");
     check(formulas.every(m=>m.querySelector('annotation[encoding="application/x-tex"]')?.textContent),"missing formula annotations");
     q(".m-library [data-copy]").click();
     check(!window.packet,"copied before confirmation");
@@ -89,7 +94,8 @@ async function check(page,lang,slug,width) {
     check(text.split("\n")[0]===expectedTitle && text.includes(url),"wrong title or page link");
     // "undefined" also occurs in mathematical prose. Reject stray JS values introduced by serialization.
     const countUndefined = s => (s.match(/\bundefined\b/g)||[]).length;
-    check(countUndefined(text) === countUndefined(q(".m-text").innerText + " " + (q(".m-uses")?.innerText||"")), "stray undefined");
+    const diagramTex = all(".w-diagram[data-tex]").map(d => d.dataset.tex || "").join(" ");
+    check(countUndefined(text) === countUndefined(q(".m-text").innerText + " " + diagramTex + " " + (q(".m-uses")?.innerText||"")), "stray undefined");
     check(!/\[object |127\.0\.0\.1|localhost|<(?:math|span|svg|annotation)\b/.test(text),"markup or local address");
     check((text.match(/\$/g)||[]).length%2===0,"unbalanced TeX in copy");
     check(formulas.every(m=>text.includes(m.querySelector("annotation")?.textContent?.replace(/\s+/g," "))),"lost TeX");
@@ -115,6 +121,11 @@ async function indices(page,lang) {
   await checkKeys();
   const count=()=>page.locator("[data-count]").innerText().then(Number);
   assert.equal(await count(),Object.keys(terms).length);
+  for (const dom of (index.domains || [])) {
+    await page.locator("[name=domain]").selectOption(dom.key);
+    assert.equal(await count(),dom.count,dom.key);
+  }
+  await page.locator("[data-reset]").click();
   for (const field of index.fields) {
     await page.locator("[name=topic]").selectOption(field.key);
     assert.equal(await count(),field.items.length,field.key);
@@ -157,7 +168,7 @@ async function indices(page,lang) {
 }
 async function main() {
   const browser=await chromium.launch({executablePath:chrome});
-  const list=Object.keys(terms).filter(k=>!sample||terms[k].extra.length||terms[k].other.length||terms[k].diagram||terms[k].exampleLink);
+  const list=Object.keys(terms).filter(k=>!sample||terms[k].extra.length||terms[k].other.length||terms[k].diagram||terms[k].exampleLink||terms[k].stub||(terms[k].sources&&terms[k].sources.length));
   try {
     for(const lang of ["zh","en"]) {
       const page=await open(browser,390,errors);

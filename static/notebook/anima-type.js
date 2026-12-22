@@ -458,7 +458,7 @@ function resize(){
   for(const box of running){
     if(!box.isConnected||!box.clientWidth)continue;
     if(box.classList.contains("formula")){
-      if(box.closest(".anima"))reflow(box);
+      if(box.closest(".anima,.m-library"))reflow(box);
       box.classList.add("a-measured");
       decisions.push([box,box.scrollWidth>box.clientWidth+1]);
       continue;
@@ -467,7 +467,7 @@ function resize(){
       // An inline paragraph in a customized list has no client width.
       // Use its nearest measurable ancestor. Never add a second wrapper.
       if(m.closest("figure,svg")||seen.has(m))continue;
-      const nearest=m.closest("p,li,summary,.b-title h3,.b-head :is(h1,h2,h3,h4)");
+      const nearest=m.closest("p,li,summary,.w-caption,.b-title h3,.b-head :is(h1,h2,h3,h4)");
       if(nearest!==box&&nearest?.clientWidth)continue;
       seen.add(m);
       const el=m.closest(".m-atom,.a-atom,.line-math")||m;
@@ -475,7 +475,7 @@ function resize(){
       if(fitted&&box.clientWidth===fitted.width)continue;
       if(fitted)restoreMath(el);
       const tail=el===m?"":el.lastChild?.nodeType===3?el.lastChild.textContent:"";
-      const width=m.getBoundingClientRect().width+(tail?parseFloat(getComputedStyle(el).fontSize)*tail.length+2:3);
+      const width=Math.max(m.getBoundingClientRect().width,m.scrollWidth)+(tail?parseFloat(getComputedStyle(el).fontSize)*tail.length+2:3);
       decisions.push([el,width>box.clientWidth-.5,box.clientWidth]);
     }
   }
@@ -488,11 +488,11 @@ function resize(){
       el=outer;
     }
     el.classList.toggle("w-wide",wide);
-    if(wide&&limit&&el.closest(".b-text")&&el.matches(".line-math,.a-atom")){
+    if(wide&&limit&&el.closest(".b-text,.m-text")&&el.matches(".line-math,.a-atom,.m-atom")){
       reflow(el,limit);
       // In WebKit an overlong inline formula can exclude its final Chinese
       // punctuation from scrollWidth until the formula itself fits.
-      if(el.scrollWidth>limit+1&&el.matches(".a-atom.a-reflowed")&&el.lastChild?.nodeType===3){
+      if(el.scrollWidth>limit+1&&el.matches(":is(.a-atom,.m-atom).a-reflowed")&&el.lastChild?.nodeType===3){
         const tail=el.lastChild.textContent.length*parseFloat(getComputedStyle(el).fontSize);
         const math=el.querySelector("math").getBoundingClientRect().width;
         const scale=parseFloat(el.style.getPropertyValue("--fit")||"1")*(limit-tail-4)/math;
@@ -549,7 +549,7 @@ function setBars(scope){
 function watch(scope){
   setPrimes(scope);
   setBars(scope);
-  for(const box of scope.querySelectorAll("p,li,summary,.formula,.b-title h3,.b-head :is(h1,h2,h3,h4)")){
+  for(const box of scope.querySelectorAll("p,li,summary,.w-caption,.formula,.b-title h3,.b-head :is(h1,h2,h3,h4)")){
     if(box.closest("figure,svg")||running.has(box)||!box.querySelector("math"))continue;
     running.add(box);
     ro.observe(box);

@@ -1,0 +1,914 @@
+@ cocycle-condition 1
+caption: 三重纤维积 $U_{ijk}$ 上的上闭链交换三角形：经中间片 $p_2^*\mathcal F_j$ 的两步换基与直接换基 $p_{13}^*\alpha_{ik}$ 重合。¦Cocycle commutative triangle over the triple fiber product $U_{ijk}$: the two-step transition through $p_2^*\mathcal F_j$ agrees with the direct transition $p_{13}^*\alpha_{ik}$.
+\begin{tikzcd}[column sep=3.0em, row sep=2.7em]
+p_1^*\mathcal{F}_i \arrow[rr, "p_{13}^*\alpha_{ik}", "\sim"'] \arrow[dr, "p_{12}^*\alpha_{ij}"', "\sim" sloped] & & p_3^*\mathcal{F}_k \\
+& p_2^*\mathcal{F}_j \arrow[ur, "p_{23}^*\alpha_{jk}"', "\sim" sloped] &
+\end{tikzcd}
+
+@ cocycle-condition 2
+caption: 三张开图 $U_1,U_2,U_3$ 在中心三重交叠 $U_{123}$（红色区域）处汇合：两步换基 $\times 2$ 与 $\times 3$ 的复合须匹配直接换基 $\times 6$。¦Three open charts $U_1,U_2,U_3$ meeting at the central triple overlap $U_{123}$ (red locus): composing $\times 2$ and $\times 3$ must match the direct factor $\times 6$.
+\begin{tikzpicture}[scale=1.05, >=Latex]
+  \fill[teal!8] (-0.88,0.46) circle (1.34);
+  \fill[teal!8] (0.88,0.46) circle (1.34);
+  \fill[teal!8] (0,-0.72) circle (1.34);
+  \begin{scope}
+    \clip (-0.88,0.46) circle (1.34);
+    \clip (0.88,0.46) circle (1.34);
+    \fill[red!62!black!18] (0,-0.72) circle (1.34);
+  \end{scope}
+  \draw[teal!65!black, thick] (-0.88,0.46) circle (1.34);
+  \draw[teal!65!black, thick] (0.88,0.46) circle (1.34);
+  \draw[teal!65!black, thick] (0,-0.72) circle (1.34);
+  % Outline all three sides of triple overlap U_{123}
+  \begin{scope}
+    \clip (-0.88,0.46) circle (1.34);
+    \clip (0.88,0.46) circle (1.34);
+    \draw[red!62!black, very thick] (0,-0.72) circle (1.34);
+  \end{scope}
+  \begin{scope}
+    \clip (-0.88,0.46) circle (1.34);
+    \clip (0,-0.72) circle (1.34);
+    \draw[red!62!black, very thick] (0.88,0.46) circle (1.34);
+  \end{scope}
+  \begin{scope}
+    \clip (0.88,0.46) circle (1.34);
+    \clip (0,-0.72) circle (1.34);\draw[red!62!black, very thick] (-0.88,0.46) circle (1.34);
+  \end{scope}
+  \node[font=\small, text=teal!65!black] at (-1.58,1.15) {$U_1$};
+  \node[font=\small, text=teal!65!black] at (1.58,1.15) {$U_3$};
+  \node[font=\small, text=teal!65!black] at (0,-1.65) {$U_2$};
+  \node[font=\scriptsize, text=red!62!black] at (0,0.06) {$U_{123}$};
+  \draw[->, red!62!black, thick] (-1.02,0.74) .. controls (-0.36,1.24) and (0.36,1.24) ..
+    node[above=2pt, font=\scriptsize, fill=teal!8, inner sep=1.2pt, rounded corners=1.5pt] {$g_{13} = 6$} (1.02,0.74);
+  \draw[->, teal!65!black, thick] (-1.12,0.16) .. controls (-0.98,-0.52) and (-0.54,-0.92) ..
+    node[below left=1pt, font=\scriptsize, fill=white, inner sep=1.2pt, rounded corners=1.5pt] {$g_{12} = 2$} (-0.22,-1.04);
+  \draw[->, teal!65!black, thick] (0.22,-1.04) .. controls (0.54,-0.92) and (0.98,-0.52) ..
+    node[below right=1pt, font=\scriptsize, fill=white, inner sep=1.2pt, rounded corners=1.5pt] {$g_{23} = 3$} (1.12,0.16);
+\end{tikzpicture}
+
+@ comparison-lemma 1
+caption: 预层伴随 $u^*\dashv u_*$ 限制到满足覆盖下降的层满子范畴后，升级为层意象之间的互逆等价。¦Restricting the presheaf adjunction $u^*\dashv u_*$ to the full subcategories of sheaves upgrades it to an inverse equivalence of sheaf topoi.
+\begin{tikzcd}[column sep=4.6em, row sep=2.7em]
+\operatorname{PSh}(\mathcal{C};\mathsf{An}) \arrow[r, shift left=0.85ex, "u^*"] & \operatorname{PSh}(\mathcal{D};\mathsf{An}) \arrow[l, shift left=0.85ex, "u_*"] \\
+\operatorname{Shv}_\tau(\mathcal{C};\mathsf{An}) \arrow[u, hook, "\iota_{\mathcal{C}}"] \arrow[r, shift left=0.85ex, "u^*", "\sim"'] & \operatorname{Shv}_{\tau|_{\mathcal{D}}}(\mathcal{D};\mathsf{An}) \arrow[u, hook, "\iota_{\mathcal{D}}"'] \arrow[l, shift left=0.85ex, "u_*"]
+\end{tikzcd}
+
+@ comparison-lemma 2
+caption: 一般开集 $U\subseteq\operatorname{Spec}R$ 由主开集 $D(f_1),D(f_2)\in\mathcal D$ 覆盖，交集 $D(f_1 f_2)$ 仍留在 $\mathcal D$ 内对齐局部截面。¦An arbitrary open $U\subseteq\operatorname{Spec}R$ covered by principal opens $D(f_1),D(f_2)\in\mathcal D$, whose intersection $D(f_1 f_2)$ stays in $\mathcal D$ to align local sections.
+\begin{tikzpicture}[scale=1.0, >=Latex]
+  \draw[teal!65!black!70, dashed, rounded corners=8pt, thick] (-2.65,-1.52) rectangle (2.65,1.48);
+  \node[font=\scriptsize, text=teal!65!black] at (-1.82,1.20) {$U \subseteq \operatorname{Spec} R$};
+  \fill[teal!8] (-0.66,0.06) ellipse (1.38 and 0.88);
+  \fill[teal!8] (0.66,0.06) ellipse (1.38 and 0.88);
+  \begin{scope}
+    \clip (-0.66,0.06) ellipse (1.38 and 0.88);
+    \fill[red!62!black!16] (0.66,0.06) ellipse (1.38 and 0.88);
+  \end{scope}
+  \draw[teal!65!black, thick] (-0.66,0.06) ellipse (1.38 and 0.88);
+  \draw[teal!65!black, thick] (0.66,0.06) ellipse (1.38 and 0.88);
+  \node[font=\small, text=teal!65!black] at (-1.34,0.36) {$D(f_1)$};
+  \node[font=\small, text=teal!65!black] at (1.34,0.36) {$D(f_2)$};
+  \node[font=\scriptsize, text=red!62!black] at (0,0.36) {$D(f_1 f_2)$};
+  \node[font=\scriptsize] at (-1.34,-0.20) {$s_{f_1}$};
+  \node[font=\scriptsize] at (1.34,-0.20) {$s_{f_2}$};
+  \node[font=\scriptsize, text=red!62!black] at (0,-0.20) {$s_{f_1 f_2}$};
+  \draw[|->, red!62!black, thick] (-1.00,-0.20) -- (-0.44,-0.20);
+  \draw[|->, red!62!black, thick] (1.00,-0.20) -- (0.44,-0.20);
+  \node[font=\scriptsize, text=teal!65!black] at (0,-1.18) {$\text{«在满子范畴 $\mathcal{D}$ 内对齐粘合¦aligned inside full subcategory $\mathcal{D}$»}$};
+\end{tikzpicture}
+
+@ descent-datum 1
+caption: 沿环同态 $f\colon R\to S$ 展开的低阶余单纯 Amitsur 图表：余面嵌入 $p_1,p_2$ 给出两份拉回，三槽嵌入 $p_{12},p_{13},p_{23}$ 承载上闭链方程。¦Low-degree cosimplicial Amitsur diagram along $f\colon R\to S$: cofaces $p_1,p_2$ form the two pullbacks while $p_{12},p_{13},p_{23}$ impose the cocycle law.
+\begin{tikzcd}[column sep=4.4em, row sep=2.6em]
+R \arrow[r, "f"] & S \arrow[r, shift left=1.7ex, "p_1"] \arrow[r, shift right=1.7ex, "p_2"'] & S \otimes_R S \arrow[l, "\mu" description] \arrow[r, shift left=2.0ex, "p_{12}"] \arrow[r, "p_{13}" description] \arrow[r, shift right=2.0ex, "p_{23}"'] & S^{\otimes_R 3}
+\end{tikzcd}
+
+@ descent-datum extra-1
+caption: 实圆周复化 $S\cong\mathbb C[t,t^{-1}]$ 上的 Laurent 幂次格 $\mathbb Z$：上边缘 $\sigma(v)v^{-1}$ 仅落在偶指数子格 $2\mathbb Z$（松绿点），奇指数上循环 $u_\sigma=t^1$（红点）给出非平凡 Möbius 类。¦Laurent exponent lattice $\mathbb Z$ for $S\cong\mathbb C[t,t^{-1}]$: coboundaries $\sigma(v)v^{-1}$ land strictly in even exponents $2\mathbb Z$ (teal dots), leaving the odd cocycle $u_\sigma=t^1$ (red dot) nontrivial.
+\begin{tikzpicture}[scale=1.0, >=Latex]
+  \fill[teal!8, rounded corners=4pt] (-3.55,-1.28) rectangle (3.55,1.25);
+  \draw[->, thick, teal!65!black!80] (-3.25,0) -- (3.25,0) node[right, font=\scriptsize] {$\mathbb{Z}$};
+  \foreach \x in {-2,0,2} {
+    \fill[teal!65!black] ({\x*1.18},0) circle (2.3pt);
+    \node[below, font=\scriptsize, text=teal!65!black] at ({\x*1.18},-0.12) {$\x$};
+  }
+  \draw[red!62!black, thick, fill=white] (-1.18,0) circle (2.2pt);
+  \node[below, font=\scriptsize, text=red!62!black] at (-1.18,-0.12) {$-1$};
+  \fill[red!62!black] (1.18,0) circle (2.6pt);
+  \node[below, font=\scriptsize, text=red!62!black] at (1.18,-0.12) {$1$};
+  % Upper teal coboundary jumps to even exponents
+  \draw[->, teal!65!black, thick, dashed] (0,0.12) .. controls (0.85,0.76) and (1.58,0.76) ..
+    node[above, font=\scriptsize] {$n=-1 \mapsto 2$} (2.32,0.12);
+  \draw[->, teal!65!black, thick, dashed] (0,0.12) .. controls (-0.85,0.76) and (-1.58,0.76) ..
+    node[above, font=\scriptsize] {$n=1 \mapsto -2$} (-2.32,0.12);
+  % Lower red callout for odd exponent cocycle u_sigma = t^1
+  \draw[<-, red!62!black, thick] (1.18,-0.48) -- (1.18,-0.86);
+  \node[below, font=\scriptsize, text=red!62!black] at (1.18,-0.84) {$u_\sigma = t^1 \notin 2\mathbb{Z}\ \text{«（非平凡类）¦(nontrivial)»}$};
+  \node[below, font=\scriptsize, text=teal!65!black] at (-1.68,-0.84) {$\text{«上边缘仅达 $2\mathbb{Z}$¦coboundaries $\subseteq 2\mathbb{Z}$»}$};
+\end{tikzpicture}
+
+@ effective-descent 2
+caption: 开浸入 $\operatorname{Spec}\mathbb Z[1/2]\hookrightarrow\operatorname{Spec}\mathbb Z$ 漏掉闭点 $(2)$：支集在 $(2)$ 处的 $2$-挠模 $\mathbb Z/2\mathbb Z$ 拉回后湮灭为零，导致比较函子 $\Phi$ 失去忠实性。¦The open immersion $\operatorname{Spec}\mathbb Z[1/2]\hookrightarrow\operatorname{Spec}\mathbb Z$ misses the closed point $(2)$: the $2$-torsion module $\mathbb Z/2\mathbb Z$ supported at $(2)$ pulls back to $0$, destroying faithfulness of $\Phi$.
+\begin{tikzpicture}[scale=1.0, >=Latex]
+  % Top: Spec Z[1/2] with missing point above (2)
+  \draw[teal!65!black, very thick] (-2.55,1.35) -- (-0.98,1.35);
+  \draw[teal!65!black, very thick] (-0.62,1.35) -- (2.65,1.35);
+  \draw[red!62!black, thick, fill=white] (-0.80,1.35) circle (2.5pt);
+  \foreach \x in {-2.05, 0.45, 1.70} {
+    \fill[teal!65!black] (\x,1.35) circle (2.1pt);
+  }
+  \node[right, font=\small, text=teal!65!black] at (2.75,1.35) {$\operatorname{Spec}\mathbb{Z}[1/2]$};
+  \node[above, font=\scriptsize, text=red!62!black] at (-0.80,1.46) {$0\ \text{«（换底后挠模湮灭）¦(torsion vanishes upstairs)»}$};
+  % Open immersion arrow (pure arc hook + arrow)
+  \draw[->, thick, teal!65!black] (0.33,1.02) arc (180:0:0.06) -- node[right, font=\scriptsize] {$j$} (0.45,0.28);
+  % Bottom: Spec Z with closed point (2) and skyscraper stalk Z/2Z
+  \draw[teal!65!black, very thick] (-2.55,0) -- (2.65,0);
+  \foreach \x/\lbl in {-2.05/{(0)}, 0.45/{(3)}, 1.70/{(5)}} {
+    \fill[teal!65!black] (\x,0) circle (2.1pt);
+    \node[below, font=\scriptsize, text=teal!65!black] at (\x,-0.10) {$\lbl$};
+  }
+  \fill[red!62!black] (-0.80,0) circle (2.6pt);
+  \node[below, font=\scriptsize, text=red!62!black] at (-0.80,-0.10) {$(2)$};
+  \draw[red!62!black, line width=1.5pt] (-0.80,0) -- (-0.80,0.68);
+  \fill[red!62!black!18, draw=red!62!black, thick, rounded corners=2pt] (-1.42,0.52) rectangle (-0.18,0.92);
+  \node[font=\scriptsize, text=red!62!black] at (-0.80,0.72) {$\mathbb{Z}/2\mathbb{Z}$};
+  \node[right, font=\small, text=teal!65!black] at (2.75,0) {$\operatorname{Spec}\mathbb{Z}$};
+\end{tikzpicture}
+
+@ effective-descent extra-1
+caption: 将忠实平坦同态 $f\colon R\to S$ 沿自身换底推出至 $p_1\colon S\to S\otimes_R S$，乘法同态 $\mu$ 自动提供分裂所需的环断面 $\mu\circ p_1=\operatorname{id}_S$。¦Base-changing a faithfully flat map $f\colon R\to S$ along itself forms the pushout $p_1\colon S\to S\otimes_R S$, where multiplication $\mu$ supplies a ring retraction $\mu\circ p_1=\operatorname{id}_S$.
+\begin{tikzcd}[column sep=4.4em, row sep=2.7em]
+R \arrow[r, "f"] \arrow[d, "f"'] \arrow[dr, phantom, "\ulcorner", very near end] & S \arrow[d, "p_2"] \\
+S \arrow[r, shift left=1.05ex, "p_1"] & S \otimes_R S \arrow[l, shift left=1.05ex, dashed, "\mu"]
+\end{tikzcd}
+
+@ flasque 2
+caption: 仿射直线 $\mathbb{A}^1_k$ 上穿孔截面 $t\in k[t,t^{-1}]^\times$ 的延拓对照：松弛层 $\mathcal{K}_{\mathbb{A}^1_k}^\times$ 无阻碍跨过原点，可逆正则层 $\mathcal{O}_{\mathbb{A}^1_k}^\times$ 在 $0$ 处因取零受阻。¦Extending $t\in k[t,t^{-1}]^\times$ from $\mathbb{A}^1_k\setminus\{0\}$ to $\mathbb{A}^1_k$: the flasque sheaf $\mathcal{K}_{\mathbb{A}^1_k}^\times$ extends unimpeded across $0$, whereas $\mathcal{O}_{\mathbb{A}^1_k}^\times$ is blocked by vanishing at $0$.
+\begin{tikzpicture}[scale=1.0, >=Latex]
+  % Top flasque band
+  \fill[teal!8, rounded corners=3pt] (-2.65,1.68) rectangle (2.65,2.22);
+  \draw[teal!65!black, very thick] (-2.35,1.95) -- (2.35,1.95);
+  \fill[teal!65!black] (0,1.95) circle (2.2pt);
+  \node[above, font=\scriptsize, text=teal!65!black] at (0,2.22) {$\mathcal{K}_{\mathbb{A}^1_k}^\times(\mathbb{A}^1_k)=k(t)^\times\colon\ t\ \text{«跨越原点延拓¦extends across origin»}$};
+  % Middle regular units blocked at 0
+  \draw[red!62!black, very thick] (-2.35,0.82) -- (-0.16,0.82);
+  \draw[red!62!black, very thick] (0.16,0.82) -- (2.35,0.82);
+  \draw[red!62!black, thick, fill=white] (0,0.82) circle (2.5pt);
+  \node[above, font=\scriptsize, text=red!62!black] at (0,0.94) {$\mathcal{O}_{\mathbb{A}^1_k}^\times\colon\ t(0)=0\ \text{«不可逆受阻¦non-unit obstruction»}$};
+  % Base space A^1_k and punctured open V
+  \draw[teal!65!black, thick] (-2.35,0) -- (-0.14,0);
+  \draw[teal!65!black, thick] (0.14,0) -- (2.35,0);
+  \fill[red!62!black] (0,0) circle (2.2pt);
+  \draw[red!62!black!60, dashed, line width=0.7pt] (0,0.10) -- (0,0.68);
+  \node[below, font=\scriptsize, text=red!62!black] at (0,-0.08) {$0 \in \mathbb{A}^1_k$};
+  \node[below, font=\scriptsize, text=teal!65!black] at (-1.45,-0.08) {$V = \mathbb{A}^1_k \setminus \{0\}$};
+  \node[right, font=\small] at (2.42,0) {$U = \mathbb{A}^1_k$};
+\end{tikzpicture}
+
+@ flasque 4
+caption: 整概形 $X$ 上松弛层 $\mathcal{K}_X^\times$ 的一阶上同调消没迫使连接同态 $\delta\colon\operatorname{CaDiv}(X)\twoheadrightarrow\operatorname{Pic}(X)$ 成为满射。¦First-cohomology vanishing of the flasque sheaf $\mathcal{K}_X^\times$ on an integral scheme $X$ forces the connecting homomorphism $\delta\colon\operatorname{CaDiv}(X)\twoheadrightarrow\operatorname{Pic}(X)$ to be surjective.
+\begin{tikzcd}[column sep=2.8em, row sep=2.2em]
+K(X)^\times \arrow[r, "\operatorname{div}"] & \operatorname{CaDiv}(X) \arrow[r, two heads, "\delta"] & H^1(X,\mathcal{O}_X^\times) \arrow[r] \arrow[d, "\simeq"'] & H^1(X,\mathcal{K}_X^\times) \arrow[d, equal] \\
+& & \operatorname{Pic}(X) & 0\;\text{«(松弛消没)¦(flasque vanishing)»}
+\end{tikzcd}
+
+@ fpqc-covering 2
+caption: 二元平坦族 $\operatorname{Spec}\mathbb{Z}[1/2]\sqcup\operatorname{Spec}\mathbb{Z}[1/3]\twoheadrightarrow\operatorname{Spec}\mathbb{Z}$ 的互补覆盖：单张图各自漏掉一个素数闭点，联合像盖满全部素理想。¦Complementary coverage of $\operatorname{Spec}\mathbb{Z}[1/2]\sqcup\operatorname{Spec}\mathbb{Z}[1/3]\twoheadrightarrow\operatorname{Spec}\mathbb{Z}$: each chart misses one closed prime, while their finite disjoint union covers every prime ideal.
+\begin{tikzpicture}[scale=1.0, >=Latex]
+  % Top chart Spec Z[1/2]
+  \draw[teal!65!black, thick] (-2.15,1.65) -- (2.15,1.65);
+  \foreach \x in {-1.9, 0.3, 1.4} { \fill[teal!65!black] (\x,1.65) circle (2.1pt); }
+  \draw[red!62!black, thick, fill=white] (-0.8,1.65) circle (2.4pt);
+  \node[right, font=\small, text=teal!65!black] at (2.25,1.65) {$\operatorname{Spec}\mathbb{Z}[1/2]$};
+  % Second chart Spec Z[1/3]
+  \draw[teal!65!black, thick] (-2.15,1.02) -- (2.15,1.02);
+  \foreach \x in {-1.9, -0.8, 1.4} { \fill[teal!65!black] (\x,1.02) circle (2.1pt); }
+  \draw[red!62!black, thick, fill=white] (0.3,1.02) circle (2.4pt);
+  \node[right, font=\small, text=teal!65!black] at (2.25,1.02) {$\operatorname{Spec}\mathbb{Z}[1/3]$};
+  % Projection arrows
+  \draw[->>, thick, teal!65!black] (-2.55,1.52) -- node[left, font=\scriptsize] {$\text{«联合满射¦jointly epic»}$} (-2.55,0.18);
+  % Base Spec Z
+  \fill[teal!8, rounded corners=3pt] (-2.28,-0.32) rectangle (2.22,0.28);
+  \draw[black!70, thick] (-2.15,0) -- (2.15,0);
+  \foreach \x/\lbl in {-1.9/(0), -0.8/(2), 0.3/(3), 1.4/(5)} {
+    \fill[teal!65!black] (\x,0) circle (2.2pt);
+    \node[below, font=\scriptsize] at (\x,-0.06) {$\lbl$};
+  }
+  \node[font=\scriptsize] at (1.92,0) {$\cdots$};
+  \node[right, font=\small] at (2.25,0) {$\operatorname{Spec}\mathbb{Z}$};
+\end{tikzpicture}
+
+@ fpqc-covering 3
+caption: 有限直积压缩 $S=\prod_{i=1}^n R_i$ 将多片 fpqc 覆盖化为单个忠实平坦 Amitsur 等化子（依赖有限性使 $\otimes_R$ 与 $\prod$ 交换）。¦Finite-product compression $S=\prod_{i=1}^n R_i$ converts a multi-patch fpqc cover into a single faithfully flat Amitsur equalizer (relying on finiteness to commute $\otimes_R$ with $\prod$).
+\begin{tikzcd}[column sep=3.3em, row sep=2.3em]
+M \arrow[r, hook, "{\eta_M}"] & M \otimes_R S \arrow[r, shift left=1.15ex, "{p_1^*}"] \arrow[r, shift right=1.15ex, "{p_2^*}"'] \arrow[d, "\simeq"'] & M \otimes_R S \otimes_R S \arrow[d, "\simeq"] \\
+& \displaystyle\prod_{i=1}^n (M \otimes_R R_i) \arrow[r, shift left=1.15ex] \arrow[r, shift right=1.15ex] & \displaystyle\prod_{i,j=1}^n (M \otimes_R R_i \otimes_R R_j)
+\end{tikzcd}
+
+@ global-sections 1
+caption: 常值拉回与整体截面的伴随泛性质 $\Delta\dashv\Gamma(X,-)$：取测试生象 $K=*$ 即由终对象映射生象复原 $\Gamma(X,\mathcal{F})$。¦Adjunction universal property $\Delta\dashv\Gamma(X,-)$ between constant pullback and global sections: setting $K=*$ recovers $\Gamma(X,\mathcal{F})$ as maps out of the terminal sheaf.
+\begin{tikzcd}[column sep=3.8em, row sep=2.3em]
+\operatorname{Map}_{\mathcal{X}}(\Delta K, \mathcal{F}) \arrow[r, "\sim"] \arrow[d, "{K = *}"'] & \operatorname{Map}_{\mathsf{An}}\bigl(K, \Gamma(X,\mathcal{F})\bigr) \arrow[d, "{K = *}"] \\
+\operatorname{Map}_{\mathcal{X}}(*, \mathcal{F}) \arrow[r, "\sim"'] & \Gamma(X,\mathcal{F})
+\end{tikzcd}
+
+@ global-sections 2
+caption: 射影直线 $\mathbb{P}^1_k$ 扭转线丛 $\mathcal{O}(n)$ 的 Laurent 单项式指数窗口：$U_0$ 要求指数 $m\ge 0$，$U_\infty$ 要求 $m\le n$，交集格点数决定 $\dim_k\Gamma(\mathbb{P}^1_k,\mathcal{O}(n))$。¦Laurent exponent window for $\mathcal{O}(n)$ on $\mathbb{P}^1_k$: regularity on $U_0$ requires $m\ge 0$ and on $U_\infty$ requires $m\le n$, so lattice points in $[0,n]$ determine $\dim_k\Gamma(\mathbb{P}^1_k,\mathcal{O}(n))$.
+\begin{tikzpicture}[scale=1.0, >=Latex]
+  % O(1) track: U_0 ray m>=0 and U_infty ray m<=1
+  \fill[teal!8, rounded corners=2pt] (-0.22,1.44) rectangle (1.22,1.96);
+  \draw[->, teal!65!black, thick] (0,1.76) -- (2.25,1.76);
+  \draw[->, teal!65!black!75, thick] (1,1.64) -- (-1.85,1.64);
+  \fill[teal!65!black] (0,1.70) circle (2.3pt);
+  \fill[teal!65!black] (1,1.70) circle (2.3pt);
+  \node[right, font=\small, text=teal!65!black] at (2.35,1.70) {$\mathcal{O}(1)\colon\ \{1,t\}\ (\dim=2)$};
+  % O(0) track: U_0 ray m>=0 and U_infty ray m<=0
+  \fill[teal!8, rounded corners=2pt] (-0.22,0.76) rectangle (0.22,1.28);
+  \draw[->, teal!65!black, thick] (0,1.08) -- (2.25,1.08);
+  \draw[->, teal!65!black!75, thick] (0,0.96) -- (-1.85,0.96);
+  \fill[teal!65!black] (0,1.02) circle (2.3pt);
+  \node[right, font=\small, text=teal!65!black] at (2.35,1.02) {$\mathcal{O}\colon\ \{1\}\ (\dim=1)$};
+  % O(-1) track: disjoint rays m>=0 and m<=-1
+  \draw[->, teal!65!black, thick] (0,0.38) -- (2.25,0.38);
+  \draw[->, red!62!black, thick] (-1,0.32) -- (-1.85,0.32);
+  \fill[teal!65!black] (0,0.38) circle (2.0pt);
+  \fill[red!62!black] (-1,0.32) circle (2.0pt);
+  \node[font=\scriptsize, text=red!62!black] at (-0.5,0.50) {$\varnothing$};
+  \node[right, font=\small, text=red!62!black] at (2.35,0.35) {$\mathcal{O}(-1)\colon\ \Gamma=0$};
+  % Bottom integer exponent axis
+  \draw[->, black!65, line width=0.65pt] (-1.95,-0.22) -- (2.25,-0.22) node[right, font=\scriptsize] {$m \in \mathbb{Z}\ (t^m)$};
+  \foreach \m in {-1, 0, 1, 2} {
+    \draw[black!65] (\m,-0.16) -- (\m,-0.28) node[below, font=\scriptsize] {$\m$};
+  }
+\end{tikzpicture}
+
+@ gluing-datum 1
+caption: 三张局部图 $U_i,U_j,U_k$ 内部的三重交叠域对齐与上闭链交换三角形 $\theta_{jk}\circ\theta_{ij}=\theta_{ik}$。¦Aligned triple-overlap domains inside three local charts $U_i,U_j,U_k$ and the commutative cocycle triangle $\theta_{jk}\circ\theta_{ij}=\theta_{ik}$.
+\begin{tikzcd}[column sep=3.0em, row sep=2.3em]
+U_i & V_{ijk} \arrow[l, hook'] \arrow[rr, "{\theta_{ik}}", "\sim"'] \arrow[dr, "{\theta_{ij}}"'] & & V_{kji} \arrow[r, hook] & U_k \\
+& & V_{jik} \arrow[ur, "{\theta_{jk}}"'] \arrow[d, hook] & & \\
+& & U_j & &
+\end{tikzcd}
+
+@ gluing-datum 3
+caption: 乘积平面 $U_1\times_k U_2=\mathbb{A}^2_k$ 中的对角分离判准：$\mathbb{P}^1_k$ 给出闭双曲线 $ts=1$，双原点直线 $X_{\mathrm{dbl}}$ 给出在 $(0,0)$ 处缺失极限点的穿孔对角线。¦Diagonal separatedness test inside $U_1\times_k U_2=\mathbb{A}^2_k$: $\mathbb{P}^1_k$ traces the closed hyperbola $ts=1$, whereas the line with two origins $X_{\mathrm{dbl}}$ traces the punctured diagonal missing $(0,0)$.
+\begin{tikzpicture}[scale=1.0, >=Latex]
+  \fill[teal!8, rounded corners=4pt] (-2.22,-1.80) rectangle (4.05,1.82);
+  \node[font=\scriptsize, text=teal!65!black] at (-1.22,1.48) {$U_1 \times_k U_2 = \mathbb{A}^2_k$};
+  \draw[->, black!55, line width=0.6pt] (-1.85,0) -- (1.95,0) node[right, font=\small] {$t$};
+  \draw[->, black!55, line width=0.6pt] (0,-1.65) -- (0,1.65) node[above, font=\small] {$s$};
+  % Hyperbola ts = 1 (closed immersion -> separated P^1)
+  \draw[teal!65!black, very thick, domain=0.60:1.68, samples=45, smooth] plot (\x, {1/\x});
+  \draw[teal!65!black, very thick, domain=-1.68:-0.60, samples=45, smooth] plot (\x, {1/\x});
+  \node[right, font=\scriptsize, text=teal!65!black] at (1.55,0.85) {$ts=1\ (\mathbb{P}^1_k,\ \text{«闭浸入¦closed»})$};
+  % Punctured diagonal s = t != 0 (non-closed -> two origins)
+  \draw[red!62!black, very thick, dashed] (-1.42,-1.42) -- (-0.13,-0.13);
+  \draw[red!62!black, very thick, dashed] (0.13,0.13) -- (1.42,1.42);
+  \draw[red!62!black, thick, fill=white] (0,0) circle (2.5pt);
+  \node[below right, font=\scriptsize, text=red!62!black] at (0.12,-0.32) {$s=t\neq 0\ \text{«(双原点：不闭)¦(two origins: non-closed)»}$};
+\end{tikzpicture}
+
+@ grothendieck-topology 1
+caption: 预层范畴 $\operatorname{PSh}(\mathcal{C})$ 中的拉回筛 $f^*U\hookrightarrow y(Y)$：无需底范畴 $\mathcal{C}$ 内部存在纤维积即可执行换底。¦Pullback sieve $f^*U\hookrightarrow y(Y)$ inside $\operatorname{PSh}(\mathcal{C})$: base change of coverings proceeds without requiring internal fiber products in $\mathcal{C}$.
+\begin{tikzcd}[column sep=3.5em, row sep=2.4em]
+f^*U \arrow[r, "{\tilde{f}}"] \arrow[d, hook] \arrow[dr, phantom, "\lrcorner", very near start] & U \arrow[d, hook, "i"] \\
+y(Y) \arrow[r, "{y(f)}"'] & y(X)
+\end{tikzcd}
+
+@ grothendieck-topology 4
+caption: 综合范畴论中生象值层 $\mathcal{F}\in\operatorname{Sh}_\tau(\mathcal{C},\mathsf{An})$ 对覆盖筛单态射 $i\colon U\hookrightarrow y(X)$ 的局部正交唯一延拓。¦Local orthogonality of an anima-valued sheaf $\mathcal{F}\in\operatorname{Sh}_\tau(\mathcal{C},\mathsf{An})$ against a covering-sieve monomorphism $i\colon U\hookrightarrow y(X)$ in synthetic category theory.
+\begin{tikzcd}[column sep=3.8em, row sep=2.5em]
+U \arrow[r, "\alpha"] \arrow[d, hook, "{i \in \operatorname{Cov}_\tau(X)}"'] & \mathcal{F} \\
+y(X) \arrow[ur, dashed, "{\exists!\, s\;\text{«(层局部正交)¦(sheaf orthogonality)»}}"'] &
+\end{tikzcd}
+
+@ naive-cech-complex 1
+caption: 增广朴素 Čech 上链序列：零阶核由层粘合公理复原整体截面 $A(X)$，高阶微分沿交叠余面限制 $\delta_k^*$ 取交错和。¦Augmented naïve Čech cochain sequence: the degree-zero kernel recovers global sections $A(X)$ by sheaf gluing, while higher differentials take alternating sums of overlap restrictions $\delta_k^*$.
+\begin{tikzcd}[column sep=4.7em, row sep=2.2em]
+0 \arrow[r] & A(X) \arrow[r, "\operatorname{res}"] & \prod_{i} A(U_i) \arrow[r, "{d^0 = \delta_0^* - \delta_1^*}"] & \prod_{i,j} A(U_{ij}) \arrow[r, "{d^1 = \delta_0^* - \delta_1^* + \delta_2^*}"] & \prod_{i,j,k} A(U_{ijk}) \arrow[r, "d^2"] & \cdots
+\end{tikzcd}
+
+@ naive-cech-complex 2
+caption: $\mathbb{P}^1_k$ 上扭曲层 $\mathcal O(-2)$ 在交叠 $U_{01}$ 中的单项式谱：$U_1$ 截面覆盖 $m\le -2$，$U_0$ 截面覆盖 $m\ge 0$，孤立缺口 $t^{-1}$ 生成 $\check H^1(\mathcal U,\mathcal O(-2))\simeq k$。¦Monomial spectrum of $\mathcal O(-2)$ over $U_{01}\subseteq\mathbb{P}^1_k$: sections on $U_1$ span $m\le -2$ and sections on $U_0$ span $m\ge 0$, leaving the isolated gap $t^{-1}$ to generate $\check H^1(\mathcal U,\mathcal O(-2))\simeq k$.
+\begin{tikzpicture}[scale=1.0, >=Latex]
+  % Shaded boxes for U_1 sections (m <= -2) and U_0 sections (m >= 0)
+  \fill[teal!8, rounded corners=4pt] (-4.45,-0.52) rectangle (-1.55,0.62);
+  \draw[teal!65!black, line width=0.7pt, rounded corners=4pt] (-4.45,-0.52) rectangle (-1.55,0.62);
+  \fill[teal!8, rounded corners=4pt] (-0.45,-0.52) rectangle (3.55,0.62);
+  \draw[teal!65!black, line width=0.7pt, rounded corners=4pt] (-0.45,-0.52) rectangle (3.55,0.62);
+  % Axis line
+  \draw[<->, teal!65!black!70, line width=0.75pt] (-4.75,0) -- (3.85,0);
+  % Lattice points for U_1 (m = -4, -3, -2)
+  \foreach \m/\lbl in {-4/t^{-4}, -3/t^{-3}, -2/t^{-2}} {
+    \fill[teal!65!black] (\m,0) circle (2.1pt);
+    \node[above, font=\small, text=teal!65!black] at (\m,0.08) {$\lbl$};
+  }
+  % Lattice points for U_0 (m = 0, 1, 2, 3)
+  \foreach \m/\lbl in {0/1, 1/t, 2/t^2, 3/t^3} {
+    \fill[teal!65!black] (\m,0) circle (2.1pt);
+    \node[above, font=\small, text=teal!65!black] at (\m,0.08) {$\lbl$};
+  }
+  % Highlighted obstruction gap at m = -1
+  \draw[red!62!black, dashed, thick] (-1,0) circle (0.34);
+  \fill[red!62!black] (-1,0) circle (2.5pt);
+  \node[above, font=\small, text=red!62!black] at (-1,0.36) {$t^{-1}$};
+  \draw[->, red!62!black, thick] (-1,-0.38) -- (-1,-1.14);
+  \node[below, font=\small, text=red!62!black] at (-1,-1.16) {$[t^{-1}] \in \check H^1\bigl(\mathcal{U},\mathcal{O}(-2)\bigr) \simeq k$};
+  % Subspace labels
+  \node[below, font=\small, text=teal!65!black] at (-3.0,-0.58) {$t^{-2}k[t^{-1}]\ \text{«（来自 ¦(from »}U_1\text{«）¦)»}$};
+  \node[below, font=\small, text=teal!65!black] at (1.55,-0.58) {$k[t]\ \text{«（来自 ¦(from »}U_0\text{«）¦)»}$};
+\end{tikzpicture}
+
+@ presheaf 1
+caption: 预层 $F\colon\mathcal C^{\mathrm{op}}\to\mathsf{An}$ 的反变拉回相干性：底范畴复合 $u\circ v$ 反转为限制映射复合 $v^*\circ u^*$ 连同填充认同。¦Contravariant pullback coherence of a presheaf $F\colon\mathcal C^{\mathrm{op}}\to\mathsf{An}$: base composition $u\circ v$ reverses into $v^*\circ u^*$ equipped with a witnessing identification.
+\begin{tikzcd}[column sep=3.4em, row sep=2.3em]
+W \arrow[r, "v"] \arrow[rr, bend right=24, "{u \circ v}"'] & V \arrow[r, "u"] & U \\
+F(W) & F(V) \arrow[l, "v^*"'] & F(U) \arrow[l, "u^*"'] \arrow[ll, bend left=24, "{(u \circ v)^* \simeq v^* \circ u^*}", draw=teal!65!black, text=teal!65!black]
+\end{tikzcd}
+
+@ presheaf 3
+caption: 自由余极限完备化的泛性质：映入余完备范畴 $\mathcal D$ 的任意函子 $G$ 沿 Yoneda 嵌入 $y$ 唯一左 Kan 延拓为保小余极限函子 $\operatorname{Lan}_y G$。¦Universal property of free cocompletion: every functor $G$ into a cocomplete category $\mathcal D$ extends along the Yoneda embedding $y$ to a colimit-preserving left Kan extension $\operatorname{Lan}_y G$.
+\begin{tikzcd}[column sep=3.8em, row sep=2.6em]
+\mathcal{C} \arrow[r, hook, "y"] \arrow[dr, "G"'] & \operatorname{PSh}(\mathcal{C}) \arrow[d, dashed, "{\operatorname{Lan}_y G}", draw=teal!65!black, text=teal!65!black] \\
+& \mathcal{D}
+\end{tikzcd}
+
+@ pretopology 1
+caption: 预拓扑的换基稳定性公理：底覆盖族 $\{u_i\colon U_i\to X\}_{i\in I}$ 沿任意态射 $g\colon Y\to X$ 取纤维积拉回，给出 $Y$ 上的覆盖族 $\{p_Y\colon U_i\times_X Y\to Y\}_{i\in I}$。¦Base-change stability of a pretopology: pulling a covering family $\{u_i\colon U_i\to X\}_{i\in I}$ back along any morphism $g\colon Y\to X$ yields a covering family $\{p_Y\colon U_i\times_X Y\to Y\}_{i\in I}$ of $Y$.
+\begin{tikzcd}[column sep=3.6em, row sep=2.4em]
+U_i \times_X Y \arrow[r, "p_U"] \arrow[d, "p_Y"', draw=teal!65!black, text=teal!65!black] \arrow[dr, phantom, "\lrcorner", very near start] & U_i \arrow[d, "u_i", draw=teal!65!black, text=teal!65!black] \\
+Y \arrow[r, "g"'] & X
+\end{tikzcd}
+
+@ pretopology 2
+caption: 圆周连通开弧子范畴 $\mathcal C_{\mathrm{arc}}$ 中的纤维积缺失：覆盖 $S^1$ 的两段开弧 $U_1,U_2$ 相交于分离双区间 $I_+\sqcup I_-$，不存在单一最大连通公共子弧。¦Missing pullback in the connected-arc category $\mathcal C_{\mathrm{arc}}$ on $S^1$: two covering open arcs $U_1,U_2$ meet in two disjoint intervals $I_+\sqcup I_-$, admitting no greatest connected common subarc.
+\begin{tikzpicture}[scale=1.0, >=Latex]
+  % Base circle S^1 subtle guide
+  \draw[teal!65!black!30, dashed, line width=0.7pt] (0,0) circle (1.28);
+  \node[font=\small, text=teal!65!black] at (0,0) {$S^1$};
+  % Outer covering arc U_1: from -35 deg to 215 deg
+  \draw[teal!65!black, very thick, domain=-35:215, samples=80] plot ({1.42*cos(\x)}, {1.42*sin(\x)});
+  \draw[teal!65!black, fill=white, thick] ({1.42*cos(-35)}, {1.42*sin(-35)}) circle (1.9pt);
+  \draw[teal!65!black, fill=white, thick] ({1.42*cos(215)}, {1.42*sin(215)}) circle (1.9pt);
+  \node[above, font=\small, text=teal!65!black] at (0,1.48) {$U_1 \in \mathcal{C}_{\mathrm{arc}}$};
+  % Inner covering arc U_2: from 145 deg to 395 deg
+  \draw[teal!65!black, very thick, domain=145:395, samples=80] plot ({1.14*cos(\x)}, {1.14*sin(\x)});
+  \draw[teal!65!black, fill=white, thick] ({1.14*cos(145)}, {1.14*sin(145)}) circle (1.9pt);
+  \draw[teal!65!black, fill=white, thick] ({1.14*cos(35)}, {1.14*sin(35)}) circle (1.9pt);
+  \node[below, font=\small, text=teal!65!black] at (0,-1.22) {$U_2 \in \mathcal{C}_{\mathrm{arc}}$};
+  % Highlighted disconnected overlap intervals I_- (left: 145..215) and I_+ (right: -35..35)
+  \draw[red!62!black, line width=2.3pt, domain=145:215, samples=35] plot ({1.28*cos(\x)}, {1.28*sin(\x)});
+  \draw[red!62!black, line width=2.3pt, domain=-35:35, samples=35] plot ({1.28*cos(\x)}, {1.28*sin(\x)});
+  \node[left, font=\small, text=red!62!black] at (-1.48,0) {$I_-$};
+  \node[right, font=\small, text=red!62!black] at (1.48,0) {$I_+$};
+  \node[below, font=\small, text=red!62!black] at (0,-1.74) {$U_1 \cap U_2 = I_- \sqcup I_+ \notin \mathcal{C}_{\mathrm{arc}}$};
+\end{tikzpicture}
+
+@ quasi-coherent-module 1
+caption: 拟凝聚模在 $\mathsf{Mod}\to\mathsf{CRing}$ 中的余笛卡尔分解：点态射 $\varphi\colon(R,x)\to(S,y)$ 上方的截面箭头经纯量扩张同构分解为 $\alpha_\varphi\colon M_{(R,x)}\otimes_R S\xrightarrow{\sim} M_{(S,y)}$。¦Cocartesian factorization of a quasi-coherent module in $\mathsf{Mod}\to\mathsf{CRing}$: over $\varphi\colon(R,x)\to(S,y)$, the section morphism factors through extension of scalars via an isomorphism $\alpha_\varphi\colon M_{(R,x)}\otimes_R S\xrightarrow{\sim} M_{(S,y)}$.
+\begin{tikzcd}[column sep=3.4em, row sep=2.2em]
+M_{(R,x)} \arrow[rr, "{M(\varphi)}"] \arrow[dr, "{-\otimes_R S}"', draw=teal!65!black, text=teal!65!black] \arrow[dd, mapsto] & & M_{(S,y)} \arrow[dd, mapsto] \\
+& M_{(R,x)} \otimes_R S \arrow[ur, dashed, "{\alpha_\varphi}"', "\sim", draw=teal!65!black, text=teal!65!black] & \\
+R \arrow[rr, "\varphi"'] & & S
+\end{tikzcd}
+
+@ quasi-coherent-sheaf 1
+caption: 概形仿射开图 $U=\operatorname{Spec}A$ 上的拟凝聚性判准：限制到主开集 $D(f)$ 的截面映射经模局部化同构分解为 $\mathcal F(U)\otimes_A A_f\xrightarrow{\sim}\mathcal F(D(f))$。¦Quasi-coherence criterion on an affine chart $U=\operatorname{Spec}A$: restriction to a principal open $D(f)$ factors through module localization as an isomorphism $\mathcal F(U)\otimes_A A_f\xrightarrow{\sim}\mathcal F(D(f))$.
+\begin{tikzcd}[column sep=3.6em, row sep=2.3em]
+\mathcal{F}(U) \arrow[r, "\operatorname{res}"] \arrow[d, "{-\otimes_A A_f}"'] & \mathcal{F}\bigl(D(f)\bigr) \\
+\mathcal{F}(U)_f \arrow[ur, dashed, "\sim"', draw=teal!65!black, text=teal!65!black] &
+\end{tikzcd}
+
+@ quasi-coherent-sheaf 2
+caption: 零扩张模层 $\mathcal G=j_!\mathcal O_{D(t)}$ 在 $\mathbb{A}^1_k=\operatorname{Spec}k[t]$ 上违背局部化：原点 $(t)$ 处的零茎迫使整体截面 $\mathcal G(\mathbb{A}^1_k)=0$，无法经局部化复原 $\mathcal G(D(t))=k[t,t^{-1}]$。¦Failure of localization for $\mathcal G=j_!\mathcal O_{D(t)}$ on $\mathbb{A}^1_k=\operatorname{Spec}k[t]$: the zero stalk at $(t)$ forces global sections $\mathcal G(\mathbb{A}^1_k)=0$, which cannot localize to $\mathcal G(D(t))=k[t,t^{-1}]$.
+\begin{tikzpicture}[scale=1.0, >=Latex]
+  % Global section box on top
+  \fill[teal!8, rounded corners=4pt] (-3.15,0.68) rectangle (3.15,1.38);
+  \draw[teal!65!black, line width=0.65pt, rounded corners=4pt] (-3.15,0.68) rectangle (3.15,1.38);
+  \node[font=\small, text=teal!65!black] at (0,1.03) {$\mathcal{G}(\mathbb{A}^1_k) = 0\ \text{«（受原点零茎阻塞）¦(forced by zero stalk at origin)»}$};
+  % Affine line A^1_k = Spec k[t]
+  \draw[teal!65!black, very thick] (-3.15,0) -- (-0.14,0);
+  \draw[teal!65!black, very thick] (0.14,0) -- (3.15,0);
+  \node[right, font=\small, text=teal!65!black] at (3.22,0) {$\mathbb{A}^1_k = \operatorname{Spec} k[t]$};
+  % Origin (t) punctured / marked in red
+  \draw[red!62!black, fill=white, very thick] (0,0) circle (3.2pt);
+  \node[above, font=\scriptsize, text=red!62!black] at (0,0.12) {$\mathcal{G}_{(t)} = 0$};
+  % Principal open D(t) sections below
+  \fill[teal!8, rounded corners=4pt] (-3.15,-1.38) rectangle (3.15,-0.68);
+  \draw[teal!65!black, line width=0.65pt, rounded corners=4pt] (-3.15,-1.38) rectangle (3.15,-0.68);
+  \node[font=\small, text=teal!65!black] at (0,-1.03) {$\mathcal{G}\bigl(D(t)\bigr) = k[t,t^{-1}] \neq 0$};
+  % Failed localization arrow on the left
+  \draw[->, red!62!black, thick] (-3.35,0.98) .. controls (-4.15,0.45) and (-4.15,-0.45) .. (-3.35,-0.98);
+  \node[left, font=\small, text=red!62!black] at (-4.05,0) {$0_t = 0 \not\cong k[t,t^{-1}]$};
+\end{tikzpicture}
+
+@ sheaf 1
+caption: 层的等化子泛性质：覆盖族 $\{U_i\to U\}_{i\in I}$ 上满足交叠一致 $p_1^*\circ\sigma=p_2^*\circ\sigma$ 的任意相容局部族 $\sigma$ 均唯一提升为整体截面态射 $s\colon T\to F(U)$。¦Equalizer universal property of a sheaf: any compatible local family $\sigma$ over $\{U_i\to U\}_{i\in I}$ satisfying $p_1^*\circ\sigma=p_2^*\circ\sigma$ factors uniquely through a global section map $s\colon T\to F(U)$.
+\begin{tikzcd}[column sep=3.4em, row sep=2.5em]
+T \arrow[dr, "\sigma"] \arrow[d, dashed, draw=teal!65!black, text=teal!65!black, "{\exists!\,s}"'] & & \\
+F(U) \arrow[r, hook, "\mathrm{res}"'] & \prod_{i\in I} F(U_i) \arrow[r, shift left=0.85ex, "p_1^*"] \arrow[r, shift right=0.85ex, "p_2^*"'] & \prod_{i,j\in I} F(U_i \times_U U_j)
+\end{tikzcd}
+
+@ sheaf 2
+caption: $\operatorname{Spec}\mathbb{Z}=D(2)\cup D(3)$ 的交叠检验：$(1/2,1/3)$ 在 $D(6)$ 上相差 $1/6\neq 0$ 而粘合失败，满足 $3^n a=2^m b$ 的相容有理数对则唯一落回整数环 $\mathbb{Z}$。¦Overlap test on $\operatorname{Spec}\mathbb{Z}=D(2)\cup D(3)$: $(1/2,1/3)$ fails to glue with discrepancy $1/6\neq 0$ on $D(6)$, whereas compatible pairs with $3^n a=2^m b$ glue uniquely into $\mathbb{Z}$.
+\begin{tikzpicture}[scale=0.95, >=Latex, font=\small]
+  % Two overlapping principal open ellipses with wide central lens
+  \fill[teal!8] (-1.42,0) ellipse (2.56 and 1.26);
+  \fill[teal!8] (1.42,0) ellipse (2.56 and 1.26);
+  \draw[teal!65!black, thick] (-1.42,0) ellipse (2.56 and 1.26);
+  \draw[teal!65!black, thick] (1.42,0) ellipse (2.56 and 1.26);
+  % Labels for D(2) and D(3)
+  \node[text=teal!65!black, font=\small\bfseries] at (-2.55,0.64) {$D(2)$};
+  \node[text=teal!65!black] at (-2.55,0.18) {$\mathbb{Z}[1/2]$};
+  \fill[red!62!black] (-3.32,-0.48) circle (2.0pt);
+  \node[right, text=red!62!black, font=\scriptsize] at (-3.26,-0.48) {$(3)\notin D(3)$};
+  \node[text=teal!65!black, font=\small\bfseries] at (2.55,0.64) {$D(3)$};
+  \node[text=teal!65!black] at (2.55,0.18) {$\mathbb{Z}[1/3]$};
+  \fill[red!62!black] (1.68,-0.48) circle (2.0pt);
+  \node[right, text=red!62!black, font=\scriptsize] at (1.74,-0.48) {$(2)\notin D(2)$};
+  % Central overlap D(6)
+  \node[font=\small\bfseries] at (0,0.60) {$D(6)$};
+  \node at (0,0.16) {$\mathbb{Z}[1/6]$};
+  \node[text=red!62!black, font=\scriptsize] at (0,-0.32) {$\tfrac{1}{2}-\tfrac{1}{3}=\tfrac{1}{6}\neq 0$};
+  % Top global glued ring Z
+  \node[draw=teal!65!black, fill=teal!8, rounded corners=3pt, inner xsep=7pt, inner ysep=3pt] (Z) at (0,2.06) {$\Gamma(\operatorname{Spec}\mathbb{Z},\mathcal{O})=\mathbb{Z}\ \text{«（相容粘合核）¦(glued global ring)»}$};
+  \draw[->, teal!65!black, thick] (Z.south west) to[out=-150, in=75] (-2.30,1.14);
+  \draw[->, teal!65!black, thick] (Z.south east) to[out=-30, in=105] (2.30,1.14);
+\end{tikzpicture}
+
+@ sheafification 1
+caption: 两步加号构造过滤 $F\to F^+\to(F^+)^+\cong i(L_\tau F)$ 及预层态射 $f\colon F\to iG$ 向任意 $\tau$-层 $G$ 的泛唯一分解。¦Two-step plus filtration $F\to F^+\to(F^+)^+\cong i(L_\tau F)$ and universal factorization of a presheaf map $f\colon F\to iG$ into any $\tau$-sheaf $G$.
+\begin{tikzcd}[column sep=3.3em, row sep=2.5em]
+F \arrow[r, "\eta^+_F"] \arrow[drr, bend right=16, "f"'] & F^+ \arrow[r, "\eta^+_{F^+}"] & (F^+)^+ \cong i(L_\tau F) \arrow[d, dashed, draw=teal!65!black, text=teal!65!black, "{\exists!\,i(\tilde{f})}"] \\
+ & & iG
+\end{tikzcd}
+
+@ sheafification extra-1
+caption: 双点离散空间 $X=\{p,q\}$ 上非分离预层的两步演化：首步 $F^+$ 仅在 $\varnothing$ 处粘合 $0$ 与 $1$ 而留空 $F^+(X)=\varnothing$，次步 $F^{++}$ 才读取合并后的空交集粘出 $(a,b)$。¦Two-step evolution on discrete $X=\{p,q\}$: the first pass $F^+$ merges $0$ and $1$ at $\varnothing$ while leaving $F^+(X)=\varnothing$, and only the second pass $F^{++}$ reads the merged overlap to glue $(a,b)$.
+\begin{tikzpicture}[scale=0.96, >=Latex, font=\small]
+  % Stage 0: F
+  \draw[rounded corners=4pt, fill=teal!8, draw=teal!65!black!60] (-1.55,-1.45) rectangle (1.55,1.45);
+  \node[font=\small\bfseries, text=teal!65!black] at (0,1.72) {$F\ \text{«（原预层）¦(presheaf)»}$};
+  \node[text=red!62!black] (FX0) at (0,1.02) {$F(X)=\varnothing$};
+  \node (Fp0) at (-0.82,0.08) {$\{a\}$};
+  \node (Fq0) at (0.82,0.08) {$\{b\}$};
+  \node[text=red!62!black] (Fe0) at (0,-0.98) {$F(\varnothing)=\{0\neq 1\}$};
+  \draw[->, red!62!black] (Fp0) -- node[left, font=\scriptsize] {$0$} (-0.28,-0.74);
+  \draw[->, red!62!black] (Fq0) -- node[right, font=\scriptsize] {$1$} (0.28,-0.74);
+
+  % Arrow 1
+  \draw[->, thick, teal!65!black] (1.78,0) -- node[above, font=\scriptsize] {$(-)^+$} (2.52,0);
+
+  % Stage 1: F^+
+  \begin{scope}[shift={(4.30,0)}]
+    \draw[rounded corners=4pt, fill=teal!8, draw=teal!65!black!60] (-1.55,-1.45) rectangle (1.55,1.45);
+    \node[font=\small\bfseries, text=teal!65!black] at (0,1.72) {$F^+\ \text{«（仅分离）¦(separated)»}$};
+    \node[text=red!62!black] (FX1) at (0,1.02) {$F^+(X)=\varnothing$};
+    \node (Fp1) at (-0.82,0.08) {$\{a\}$};
+    \node (Fq1) at (0.82,0.08) {$\{b\}$};
+    \node[text=teal!65!black] (Fe1) at (0,-0.98) {$F^+(\varnothing)=\{*\}$};
+    \draw[->, teal!65!black] (Fp1) -- (-0.18,-0.74);
+    \draw[->, teal!65!black] (Fq1) -- (0.18,-0.74);
+  \end{scope}
+
+  % Arrow 2
+  \draw[->, thick, teal!65!black] (6.08,0) -- node[above, font=\scriptsize] {$(-)^+$} (6.82,0);
+
+  % Stage 2: F^{++}
+  \begin{scope}[shift={(8.60,0)}]
+    \draw[rounded corners=4pt, fill=teal!8, draw=teal!65!black, thick] (-1.55,-1.45) rectangle (1.55,1.45);
+    \node[font=\small\bfseries, text=teal!65!black] at (0,1.72) {$F^{++}\ \text{«（成层）¦(sheaf)»}$};
+    \node[text=teal!65!black, font=\small\bfseries] (FX2) at (0,1.02) {$\{(a,b)\}$};
+    \node (Fp2) at (-0.82,0.08) {$\{a\}$};
+    \node (Fq2) at (0.82,0.08) {$\{b\}$};
+    \node[text=teal!65!black] (Fe2) at (0,-0.98) {$\{*\}$};
+    \draw[->, teal!65!black, thick] (FX2) -- (Fp2);
+    \draw[->, teal!65!black, thick] (FX2) -- (Fq2);
+    \draw[->, teal!65!black] (Fp2) -- (-0.18,-0.74);
+    \draw[->, teal!65!black] (Fq2) -- (0.18,-0.74);
+  \end{scope}
+\end{tikzpicture}
+
+@ site 2
+caption: $X=\mathbb{A}^1_{\mathbb{R}}$ 的 Nisnevich 覆盖 $\{U,\,p\colon V\to X\}$：抛物线分支 $V=\mathbb{G}_{m,\mathbb{R}}\setminus\{-1\}$ 在开集 $U=X\setminus\{1\}$ 的缺口 $x=1$ 正上方提供保剩余域的实提升点 $y=1$。¦Nisnevich cover $\{U,\,p\colon V\to X\}$ of $X=\mathbb{A}^1_{\mathbb{R}}$: the parabola sheet $V=\mathbb{G}_{m,\mathbb{R}}\setminus\{-1\}$ supplies a residue-field-preserving real lift $y=1$ directly above the gap $x=1$ of $U=X\setminus\{1\}$.
+\begin{tikzpicture}[scale=0.94, >=Latex, font=\small]
+  % Base line X = A^1_R with open U = X \ {1} (scaled horizontally: 1 unit = 1.95cm)
+  \draw[teal!65!black, very thick] (-2.80,-1.15) -- (1.86,-1.15);
+  \draw[teal!65!black, very thick] (2.04,-1.15) -- (3.55,-1.15);
+  \node[right, text=teal!65!black] at (3.60,-1.15) {$U = \mathbb{A}^1_{\mathbb{R}}\setminus\{1\}$};
+  \draw[red!62!black, thick, fill=white] (1.95,-1.15) circle (2.4pt);
+  \node[below, text=red!62!black] at (2.15,-1.24) {$x=1\ \text{«（缺口点）¦(missing point)»}$};
+  \fill[teal!65!black] (0,-1.15) circle (1.8pt);
+  \node[below, text=teal!65!black, font=\scriptsize] at (-0.12,-1.24) {$x=0$};
+
+  % Upper curve V: x = y^2 horizontally stretched (X_coord = 1.95*y^2, Y_coord = 0.52 + 0.96*y)
+  \draw[teal!65!black, very thick, domain=0.08:1.34, samples=45, smooth] plot ({1.95*\x*\x}, {0.52 + 0.96*\x});
+  \draw[teal!65!black, very thick, domain=-0.94:-0.08, samples=30, smooth] plot ({1.95*\x*\x}, {0.52 + 0.96*\x});
+  \draw[teal!65!black, very thick, domain=-1.34:-1.06, samples=25, smooth] plot ({1.95*\x*\x}, {0.52 + 0.96*\x});
+  \node[right, text=teal!65!black] at (3.55,1.80) {$V = \mathbb{G}_{m,\mathbb{R}}\setminus\{-1\}$};
+
+  % Removed points y = 0 and y = -1 on V
+  \draw[red!62!black, thick, fill=white] (0,0.52) circle (2.2pt);
+  \node[left, text=red!62!black, font=\scriptsize] at (-0.12,0.52) {$y=0\ (\text{«分歧删去¦ramified»})$};
+  \draw[red!62!black, thick, fill=white] (1.95,-0.44) circle (2.2pt);
+  \node[above right, text=red!62!black, font=\scriptsize] at (2.04,-0.42) {$y=-1\ (\text{«删去¦removed»})$};
+
+  % Lifted point y = 1 projecting down to x = 1
+  \draw[->, dashed, red!62!black, thick] (1.95,1.40) -- (1.95,-1.04);
+  \node[right, text=red!62!black, font=\scriptsize] at (2.02,0.68) {$\kappa(1)\xrightarrow{\sim}\mathbb{R}$};
+  \fill[red!62!black] (1.95,1.48) circle (2.5pt);
+  \node[above left, text=red!62!black] at (1.95,1.54) {$y=1\in V(\mathbb{R})$};
+
+  % Projection arrow p: x = y^2
+  \draw[->, thick] (-2.68,0.88) -- node[left] {$p(y)=y^2$} (-2.68,-0.82);
+\end{tikzpicture}
+
+@ site 3
+caption: 仿射景拓扑加细与层范畴反变嵌入链：可表函子 $y(Z)$ 直接落入次典范的 $\operatorname{Shv}_{\mathrm{fpqc}}$，进入非次典范的 $\operatorname{Shv}_h$ 则须后接层化 $L_h$。¦Topology refinement and contravariant sheaf inclusions on $\mathsf{Aff}_S$: representables $y(Z)$ land inside subcanonical $\operatorname{Shv}_{\mathrm{fpqc}}$, whereas $\operatorname{Shv}_h$ requires sheafification $L_h$.
+\begin{tikzcd}[column sep=2.4em, row sep=2.4em]
+ & Z \in \mathsf{Sch}_S \arrow[dl, dashed, draw=red!62!black, text=red!62!black, "{L_h \circ y(Z)}"'] \arrow[d, draw=teal!65!black, text=teal!65!black, "{y(Z)}"] & & & \\
+\operatorname{Shv}_h \arrow[r, hook] & \operatorname{Shv}_{\mathrm{fpqc}} \arrow[r, hook] & \operatorname{Shv}_{\mathrm{et}} \arrow[r, hook] & \operatorname{Shv}_{\mathrm{Nis}} \arrow[r, hook] & \operatorname{Shv}_{\mathrm{Zar}}
+\end{tikzcd}
+
+@ stack-set-valued 1
+caption: 仿射覆盖 $\{\operatorname{Spec} R_i\to\operatorname{Spec} R\}_{i\in I}$ 上交换环余面图与代数函子 $X\colon\mathsf{CAlg}\to\mathsf{Set}$ 的集合等化子对应。¦Correspondence between the cosimplicial ring coface diagram on an affine cover $\{\operatorname{Spec} R_i\to\operatorname{Spec} R\}_{i\in I}$ and the set equalizer of $X\colon\mathsf{CAlg}\to\mathsf{Set}$.
+\begin{tikzcd}[column sep=3.4em, row sep=2.2em]
+R \arrow[r] \arrow[d, mapsto, "X"'] & \prod_{i\in I} R_i \arrow[r, shift left=0.85ex, "{r_i \mapsto r_i\otimes 1}"] \arrow[r, shift right=0.85ex, "{r_j \mapsto 1\otimes r_j}"'] \arrow[d, mapsto, "X"] & \prod_{i,j\in I} R_i \otimes_R R_j \arrow[d, mapsto, "X"] \\
+X(R) \arrow[r, hook, "\mathrm{res}"'] & \prod_{i\in I} X(R_i) \arrow[r, shift left=0.85ex, "p_1^*"] \arrow[r, shift right=0.85ex, "p_2^*"'] & \prod_{i,j\in I} X(R_i \otimes_R R_j)
+\end{tikzcd}
+
+@ stack-set-valued 2
+caption: $R=\mathbb{Z}[\sqrt{-5}]$ 上 $\pi_0$-截断导致的单射失效：非主理想类 $[I]$ 与平凡类 $[R]$ 在 $D(2),D(3)$ 上均变为自由模类，丢失了 $D(6)$ 交叠处的非平凡转移单位。¦Injectivity failure from $\pi_0$-truncation over $R=\mathbb{Z}[\sqrt{-5}]$: the non-principal class $[I]$ and trivial $[R]$ both restrict to free local classes on $D(2),D(3)$, forgetting the nontrivial overlap transition unit on $D(6)$.
+\begin{tikzpicture}[scale=0.98, >=Latex, font=\small]
+  % Left box: Pic(R)
+  \draw[rounded corners=5pt, fill=teal!8, draw=teal!65!black, thick] (-2.85,-1.15) rectangle (0.35,1.15);
+  \node[font=\small\bfseries, text=teal!65!black] at (-1.25,1.45) {$\operatorname{Pic}(\mathbb{Z}[\sqrt{-5}])$};
+  \node[draw=teal!65!black, fill=white, rounded corners=3pt, inner sep=3.5pt] (R) at (-1.25,0.52) {$[R]$};
+  \node[draw=red!62!black, fill=white, rounded corners=3pt, inner sep=3.5pt, text=red!62!black] (I) at (-1.25,-0.52) {$[I] = [(2,1+\sqrt{-5})]$};
+  \node[text=red!62!black, font=\scriptsize] at (-1.25,0) {$\neq$};
+
+  % Right box: Pic(R[1/2]) x Pic(R[1/3])
+  \draw[rounded corners=5pt, fill=teal!8, draw=teal!65!black, thick] (2.25,-1.15) rectangle (6.15,1.15);
+  \node[font=\small\bfseries, text=teal!65!black] at (4.20,1.45) {$\operatorname{Pic}(R[1/2])\times\operatorname{Pic}(R[1/3])$};
+  \node[draw=teal!65!black, fill=white, rounded corners=3pt, inner sep=4pt] (triv) at (4.20,0) {$([R[1/2]],\,[R[1/3]])$};
+  \node[text=red!62!black, font=\scriptsize] at (4.20,-0.72) {$\text{«丢失交叠转移单位¦overlap unit forgotten»}$};
+
+  % Colliding arrows
+  \draw[->, teal!65!black, thick] (R.east) to[out=0, in=155] node[above, font=\scriptsize] {$\mathrm{res}$} (triv.north west);
+  \draw[->, red!62!black, thick] (I.east) to[out=0, in=-155] node[below, font=\scriptsize] {$\mathrm{res}$} (triv.south west);
+\end{tikzpicture}
+
+@ stack-category-valued 1
+caption: 三重交叠 $U_{ijk}=U_i\times_V U_j\times_V U_k$ 上的上循环交换三角形：经由第 $j$ 片中转的两步转移复合 $p_{12}^*\varphi_{ij}\circ p_{23}^*\varphi_{jk}$ 等于直接转移 $p_{13}^*\varphi_{ik}$。¦Cocycle commutative triangle on the triple overlap $U_{ijk}=U_i\times_V U_j\times_V U_k$: the two-step composite transition $p_{12}^*\varphi_{ij}\circ p_{23}^*\varphi_{jk}$ via chart $j$ equals the direct transition $p_{13}^*\varphi_{ik}$.
+\begin{tikzcd}[column sep=3.4em, row sep=2.6em]
+ & p_2^* E_j \arrow[dr, "{p_{12}^*\varphi_{ij}}", "\sim"'] & \\
+p_3^* E_k \arrow[ur, "{p_{23}^*\varphi_{jk}}", "\sim"'] \arrow[rr, draw=teal!65!black, text=teal!65!black, "{p_{13}^*\varphi_{ik}}"', "\sim"] & & p_1^* E_i
+\end{tikzcd}
+
+@ stack-category-valued 2
+caption: $\mathbb{P}^1_k=U_0\cup U_1$ 上扭转线丛 $\mathcal O(d)$ 的粘合：两块平凡线丛在赤道交叠区 $U_{01}=\operatorname{Spec} k[t,t^{-1}]$ 上由可逆转移因子 $\varphi_{01}=\cdot t^d$ 扭转认同。¦Clutching $\mathcal O(d)$ over $\mathbb{P}^1_k=U_0\cup U_1$: two trivial local line bundles are identified across the equatorial overlap $U_{01}=\operatorname{Spec} k[t,t^{-1}]$ via the invertible transition factor $\varphi_{01}=\cdot t^d$.
+\begin{tikzpicture}[scale=0.95, >=Latex, font=\small]
+  % Left trivial bundle over U_0
+  \draw[rounded corners=4pt, fill=teal!8, draw=teal!65!black, thick] (-4.15,-0.42) rectangle (-1.40,1.32);
+  \node[text=teal!65!black, font=\small\bfseries] at (-2.77,0.92) {$E_0 = U_0 \times \mathbb{A}^1_k$};
+  \node at (-2.77,0.28) {$f(t) \in k[t]$};
+  \draw[teal!65!black, very thick] (-4.05,-0.95) -- (0.75,-0.95);
+  \node[below, text=teal!65!black] at (-2.77,-1.05) {$U_0 = \operatorname{Spec} k[t]$};
+  \draw[->, teal!65!black] (-2.77,-0.42) -- (-2.77,-0.88);
+
+  % Right trivial bundle over U_1
+  \draw[rounded corners=4pt, fill=teal!8, draw=teal!65!black, thick] (1.40,-0.42) rectangle (4.15,1.32);
+  \node[text=teal!65!black, font=\small\bfseries] at (2.77,0.92) {$E_1 = U_1 \times \mathbb{A}^1_k$};
+  \node at (2.77,0.28) {$g(s) \in k[s]$};
+  \draw[teal!65!black, very thick] (-0.75,-1.07) -- (4.05,-1.07);
+  \node[below, text=teal!65!black] at (2.77,-1.12) {$U_1 = \operatorname{Spec} k[s]$};
+  \draw[->, teal!65!black] (2.77,-0.42) -- (2.77,-1.00);
+
+  % Overlap U_01 and transition isomorphism phi_01 = t^d
+  \draw[<->, red!62!black, thick] (-0.75,-0.72) -- node[above, font=\scriptsize] {$U_{01}\colon s=t^{-1}$} (0.75,-0.72);
+  \draw[<-, red!62!black, very thick] (-1.22,0.52) .. controls (-0.45,0.92) and (0.45,0.92) .. (1.22,0.52)
+    node[midway, above, text=red!62!black] {$\varphi_{01} = \cdot t^d\;(\sim)$};
+  \node[text=red!62!black, font=\scriptsize] at (0,0.16) {$f(t) = t^d g(t^{-1})$};
+\end{tikzpicture}
+
+@ stalk 1
+caption: 缩窄开邻域提取同一芽：截面 $s \in F(U)$ 与 $t \in F(V)$ 在外侧分岔，但在更小邻域 $W \subseteq U \cap V$ 上重合为同一芽 $[U,s] = [V,t] \in F_x$。¦Shrinking neighborhoods to extract a germ: sections $s \in F(U)$ and $t \in F(V)$ diverge outside $W$ yet coincide across $W \subseteq U \cap V$ to define the shared germ $[U,s] = [V,t] \in F_x$.
+\begin{tikzpicture}[scale=0.96, >=Latex]
+  % Shaded inner neighborhood column W
+  \fill[teal!8] (-1.05,0) rectangle (1.05,2.18);
+  \draw[teal!65!black!55, dashed, line width=0.7pt] (-1.05,0) -- (-1.05,2.18);
+  \draw[teal!65!black!55, dashed, line width=0.7pt] (1.05,0) -- (1.05,2.18);
+  % Base line X
+  \draw[thick, black!75] (-3.00,0) -- (3.00,0) node[right, font=\small] {$X$};
+  % Diverging outer branches of s (solid teal) and t (dashed red), C^1-matched at x = +-1.05
+  \draw[teal!65!black, thick, domain=-2.50:-1.05, samples=30] plot (\x, {0.96 + 0.18*(\x+1.05) + 0.42*(\x+1.05)*(\x+1.05)});
+  \draw[teal!65!black, thick, domain=1.05:1.80, samples=25] plot (\x, {1.34 + 0.18*(\x-1.05) + 0.56*(\x-1.05)*(\x-1.05)});
+  \draw[red!62!black, thick, dashed, domain=-1.80:-1.05, samples=25] plot (\x, {0.96 + 0.18*(\x+1.05) - 0.56*(\x+1.05)*(\x+1.05)});
+  \draw[red!62!black, thick, dashed, domain=1.05:2.50, samples=30] plot (\x, {1.34 + 0.18*(\x-1.05) - 0.42*(\x-1.05)*(\x-1.05)});
+  % Coinciding restriction over W
+  \draw[teal!65!black, line width=1.65pt] (-1.05,0.96) -- (1.05,1.34);
+  \node[above, font=\small, text=teal!65!black] at (0,1.38) {$s|_W = t|_W$};
+  \node[above left, font=\small, text=teal!65!black] at (-1.85,1.52) {$s \in F(U)$};
+  \node[below right, font=\small, text=red!62!black] at (1.82,0.70) {$t \in F(V)$};
+  % Point x and germ [U,s]
+  \draw[red!62!black!60, dotted, thick] (0,0) -- (0,1.15);
+  \fill[red!62!black] (0,0) circle (2.1pt);
+  \node[above right, font=\small, text=red!62!black] at (0.04,0.02) {$x$};
+  \fill[red!62!black] (0,1.15) circle (2.3pt);
+  \node[below right, font=\scriptsize, text=red!62!black] at (0.05,1.06) {$[U,s]\in F_x$};
+  % Neighborhood intervals below base X
+  \draw[<->, teal!65!black, thick] (-1.05,-0.32) -- node[fill=white, inner sep=1.5pt, font=\scriptsize] {$W$} (1.05,-0.32);
+  \draw[<->, teal!65!black!80, line width=0.75pt] (-2.50,-0.68) -- node[fill=white, inner sep=1.5pt, font=\scriptsize] {$U$} (1.80,-0.68);
+  \draw[<->, red!62!black!80, line width=0.75pt] (-1.80,-1.04) -- node[fill=white, inner sep=1.5pt, font=\scriptsize] {$V$} (2.50,-1.04);
+\end{tikzpicture}
+
+@ stalk 4
+caption: 局部环化空间上取芽与点值求值的分离：茎 $\mathcal{O}_{X,x}$ 保留极大理想 $\mathfrak{m}_x$ 中的高阶喷流，继续商掉 $\mathfrak{m}_x$ 才落入剩余域 $\kappa(x)$。¦Separating germ extraction from pointwise evaluation on a locally ringed space: the stalk $\mathcal{O}_{X,x}$ retains jets inside $\mathfrak{m}_x$, whereas evaluation quotients further to $\kappa(x)$.
+\begin{tikzcd}[column sep=2.9em, row sep=2.5em]
+& & \mathcal{O}_X(U) \arrow[d, "\operatorname{germ}_x"'] \arrow[dr, "\operatorname{ev}_x"] & & \\
+0 \arrow[r] & \mathfrak{m}_x \arrow[r, hook] & \mathcal{O}_{X,x} \arrow[r, two heads] & \kappa(x) \arrow[r] & 0
+\end{tikzcd}
+
+@ zariski-codescent 1
+caption: Zariski 余下降的余等化子泛性质：分片连续映射族 $(g_i \colon |Y_i| \to T)$ 只要在二重拉回实现 $|Y_i \times_X Y_j|$ 上一致，即唯一黏合为连续映射 $\bar{g} \colon |X| \to T$。¦Universal coequalizer property of Zariski codescent: continuous maps $(g_i \colon |Y_i| \to T)$ agreeing on $|Y_i \times_X Y_j|$ glue uniquely into a continuous map $\bar{g} \colon |X| \to T$.
+\begin{tikzcd}[column sep=3.6em, row sep=2.6em]
+\coprod_{i,j \in I} {|Y_i \times_X Y_j|} \arrow[r, shift left=0.85ex, "{|p_1|}"] \arrow[r, shift right=0.85ex, "{|p_2|}"'] & \coprod_{i \in I} {|Y_i|} \arrow[r, two heads, "{|f|}"] \arrow[dr, "{(g_i)_{i \in I}}"'] & {|X|} \arrow[d, dashed, "{\exists!\,\bar{g}}"] \\
+& & T
+\end{tikzcd}
+
+@ zariski-codescent 2
+caption: 开闭分层 $Z \amalg U \to \mathbb{A}^1_k$ 的余下降失效：因 $Z \times_{\mathbb{A}^1_k} U = \varnothing$，拓扑余等化子将原点孤立为既开又闭的单点，丢失了 $|\mathbb{A}^1_k|$ 中泛点 $\eta$ 向 $0$ 的特化粘连。¦Codescent failure for the open-closed split $Z \amalg U \to \mathbb{A}^1_k$: since $Z \times_{\mathbb{A}^1_k} U = \varnothing$, the topological coequalizer isolates $0$ as a clopen point, losing the specialization from $\eta$ to $0$ in $|\mathbb{A}^1_k|$.
+\begin{tikzpicture}[scale=0.95, >=Latex]
+  % Left: disconnected coequalizer |Z| \amalg |U|
+  \fill[red!62!black!10] (-3.15,0.45) circle (0.44);
+  \draw[red!62!black, dashed, thick] (-3.15,0.45) circle (0.44);
+  \fill[red!62!black] (-3.15,0.45) circle (2.2pt);
+  \node[above, font=\scriptsize, text=red!62!black] at (-3.15,0.92) {$|Z|=\{0\}$};
+  \fill[teal!8, rounded corners=8pt] (-2.35,-0.15) rectangle (-0.45,1.05);
+  \draw[teal!65!black, thick, rounded corners=8pt] (-2.35,-0.15) rectangle (-0.45,1.05);
+  \fill[teal!65!black] (-1.40,0.45) circle (2.1pt);
+  \node[above, font=\scriptsize, text=teal!65!black] at (-1.40,0.50) {$\eta \in |U|$};
+  \node[below, font=\small] at (-1.85,-0.32) {$|Z| \amalg |U|\ \text{«（原点孤立）¦(isolated origin)»}$};
+  % Middle non-homeomorphic bijection arrow
+  \draw[->, thick, red!62!black] (-0.10,0.45) -- node[above, font=\scriptsize] {$\text{«双射¦bijection»}$} node[below, font=\scriptsize] {$\neq \text{«商拓扑¦quotient»}$} (1.45,0.45);
+  % Right: connected Zariski topology |A^1_k|
+  \fill[teal!8, rounded corners=10pt] (1.80,-0.15) rectangle (4.45,1.05);
+  \draw[teal!65!black, very thick, rounded corners=10pt] (1.80,-0.15) rectangle (4.45,1.05);
+  \fill[red!62!black] (2.40,0.45) circle (2.2pt);
+  \node[left, font=\scriptsize, text=red!62!black] at (2.34,0.45) {$0$};
+  \fill[teal!65!black] (3.75,0.45) circle (2.1pt);
+  \node[right, font=\scriptsize, text=teal!65!black] at (3.81,0.45) {$\eta$};
+  \draw[->, teal!65!black, dashed, thick] (3.60,0.45) -- node[above, font=\scriptsize] {$\text{«特化¦spec.»}$} (2.56,0.45);
+  \node[below, font=\small] at (3.12,-0.32) {$|\mathbb{A}^1_k|\ \text{«（固有 Zariski 拓扑）¦(intrinsic Zariski)»}$};
+\end{tikzpicture}
+
+@ zariski-local-epimorphism 1
+caption: Zariski-局部满态射的局部提升：任意环值测试点 $x \colon \operatorname{Spec} R \to X$ 在主开覆盖 $\coprod_{k=1}^n \operatorname{Spec} R_{f_k}$（满足 $(f_1,\dots,f_n)=R$）上分解穿过 $f \colon Y \to X$。¦Local lifting for a Zariski-local epimorphism: every ring-valued point $x \colon \operatorname{Spec} R \to X$ factors through $f \colon Y \to X$ after passing to a principal open cover $\coprod_{k=1}^n \operatorname{Spec} R_{f_k}$ with $(f_1,\dots,f_n)=R$.
+\begin{tikzcd}[column sep=4.0em, row sep=2.6em]
+\coprod_{k=1}^n \operatorname{Spec} R_{f_k} \arrow[r, dashed, "{(y_k)_{k=1}^n}"] \arrow[d, "{(f_1,\dots,f_n)=R}"'] & Y \arrow[d, "f"] \\
+\operatorname{Spec} R \arrow[r, "x"'] & X
+\end{tikzcd}
+
+@ zariski-local-epimorphism 2
+caption: 整点 $x=[2:3]\in\mathbb{P}^1(\mathbb{Z})$ 在 $\operatorname{Spec}\mathbb{Z}$ 上的跨图拆分：$D(3)$ 避开素点 $(3)$ 承载 $t=2/3$，$D(2)$ 避开素点 $(2)$ 承载 $s=3/2$，二者在交叠区 $D(6)$ 上按 $s=t^{-1}$ 相合。¦Splitting $x=[2:3]\in\mathbb{P}^1(\mathbb{Z})$ over $\operatorname{Spec}\mathbb{Z}$: $D(3)$ omits $(3)$ to carry $t=2/3$, $D(2)$ omits $(2)$ to carry $s=3/2$, and the two lifts match via $s=t^{-1}$ across $D(6)$.
+\begin{tikzpicture}[scale=0.96, >=Latex]
+  % Left open chart D(3) covering (2), (5), (0), (7)
+  \fill[teal!8, rounded corners=12pt] (-3.25,-0.62) rectangle (1.42,0.86);
+  \draw[teal!65!black, thick, rounded corners=12pt] (-3.25,-0.62) rectangle (1.42,0.86);
+  % Right open chart D(2) covering (5), (0), (7), (3)
+  \fill[teal!8, fill opacity=0.65, rounded corners=12pt] (-1.42,-0.86) rectangle (3.25,0.68);
+  \draw[teal!65!black, dashed, very thick, rounded corners=12pt] (-1.42,-0.86) rectangle (3.25,0.68);
+  % Points of Spec Z
+  \fill[red!62!black] (-2.35,-0.08) circle (2.3pt);
+  \node[below, font=\scriptsize, text=red!62!black] at (-2.35,-0.16) {$(2)$};
+  \fill[teal!65!black] (-0.85,-0.08) circle (1.9pt);
+  \node[below, font=\scriptsize, text=teal!65!black] at (-0.85,-0.16) {$(5)$};
+  \fill[teal!65!black] (0,-0.08) circle (2.3pt);
+  \node[below, font=\scriptsize, text=teal!65!black] at (0,-0.16) {$(0)$};
+  \fill[teal!65!black] (0.85,-0.08) circle (1.9pt);
+  \node[below, font=\scriptsize, text=teal!65!black] at (0.85,-0.16) {$(7)$};
+  \fill[red!62!black] (2.35,-0.08) circle (2.3pt);
+  \node[below, font=\scriptsize, text=red!62!black] at (2.35,-0.16) {$(3)$};
+  % Labels for the two local lifts and central overlap
+  \node[above, font=\small, text=teal!65!black] at (-1.45,0.90) {$D(3)\colon\; t = \tfrac{2}{3} \in U_0(\mathbb{Z}[1/3])$};
+  \node[below, font=\small, text=teal!65!black] at (1.45,-0.90) {$D(2)\colon\; s = \tfrac{3}{2} \in U_1(\mathbb{Z}[1/2])$};
+  \node[font=\scriptsize, text=red!62!black] at (0,0.34) {$D(6)\colon s = t^{-1}$};
+\end{tikzpicture}
+
+@ representable-presheaf 1
+caption: 可表预层的万有元字典：恒等态射 $\operatorname{id}_X$ 经 $\alpha_X$ 映为万有元 $\xi \in F(X)$，任意测试态射 $f \colon T \to X$ 均通过逆变拉回 $\alpha_T(f) \simeq F(f)(\xi)$ 完全确定。¦Universal-element dictionary of a representable presheaf: $\alpha_X$ sends $\operatorname{id}_X$ to the universal element $\xi \in F(X)$, determining $\alpha_T(f) \simeq F(f)(\xi)$ for every test morphism $f \colon T \to X$.
+\begin{tikzcd}[column sep=4.2em, row sep=2.6em]
+\operatorname{id}_X \in \operatorname{Map}_{\mathcal{C}}(X,X) \arrow[r, "f^*"] \arrow[d, "\alpha_X"', "\simeq"] & \operatorname{Map}_{\mathcal{C}}(T,X) \ni f \arrow[d, "\alpha_T", "\simeq"'] \\
+\xi \in F(X) \arrow[r, "{F(f)}"'] & F(T) \ni F(f)(\xi)
+\end{tikzcd}
+
+@ representable-presheaf 4
+caption: 光滑概形的可表预层落在筛余完备化 $\mathsf{PSh}_\Sigma(\mathsf{Sm}_S)$ 内，经 Nisnevich 下降与 $\mathbb{A}^1$-局部化 $L_{\mathrm{mot}}$ 成为母题空间范畴 $\mathsf{Spc}(S)$ 的稠密生成基石。¦Representable presheaves on $\mathsf{Sm}_S$ land inside the sifted cocompletion $\mathsf{PSh}_\Sigma(\mathsf{Sm}_S)$ and descend under Nisnevich and $\mathbb{A}^1$-localization $L_{\mathrm{mot}}$ to generate motivic spaces $\mathsf{Spc}(S)$.
+\begin{tikzcd}[column sep=3.3em, row sep=2.5em]
+\mathsf{Sm}_S \arrow[r, hook, "h_\bullet"] \arrow[dr, "{L_{\mathrm{mot}} \circ h_\bullet}"'] & \mathsf{PSh}_\Sigma(\mathsf{Sm}_S) \arrow[r, hook] \arrow[d, two heads] & \mathsf{PSh}(\mathsf{Sm}_S) \arrow[dl, two heads, "{L_{\mathrm{mot}}}"] \\
+& \mathsf{Spc}(S) &
+\end{tikzcd}
+
+@ cech-nerve 1
+caption: 增广 Čech 脉 $\check{C}^+_\bullet(p)$ 的低阶结构：面算子 $d_i$ 删去纤维积因子，对角退化 $\Delta_{U/X}$ 重复因子，右端以覆盖态射 $p \colon U \\to X$ 增广。¦Low degrees of the augmented Čech nerve $\check{C}^+_\bullet(p)$: face maps $d_i$ omit fiber-product factors, the diagonal $\Delta_{U/X}$ duplicates factors, and $p \colon U \to X$ augments the base.
+\begin{tikzcd}[column sep=4.2em, row sep=2.5em]
+\cdots \arrow[r, shift left=1.4ex] \arrow[r] \arrow[r, shift right=1.4ex] & U^{\times_X 3} \arrow[r, shift left=1.8ex, "d_0"] \arrow[r, "d_1" description] \arrow[r, shift right=1.8ex, "d_2"'] & U \times_X U \arrow[r, shift left=1.9ex, "d_0"] \arrow[r, shift right=1.9ex, "d_1"'] & U \arrow[l, "\Delta_{U/X}" description] \arrow[r, "p"] & X
+\end{tikzcd}
+
+@ cech-nerve 2
+caption: 三开集覆盖在 Čech 脉中的高阶交叠：二重交叠承载过渡箭头 $\alpha_{01}, \alpha_{12}, \alpha_{02}$（$\check{C}_1$），中心三重交叠 $U_{012} \subseteq \check{C}_2$ 承载填充同伦 $\alpha_{12} \circ \alpha_{01} \simeq \alpha_{02}$。¦Higher overlaps of a three-chart cover in the Čech nerve: pairwise overlaps carry transitions $\alpha_{01}, \alpha_{12}, \alpha_{02}$ in $\check{C}_1$, while the triple overlap $U_{012} \subseteq \check{C}_2$ witnesses the cocycle filler $\alpha_{12} \circ \alpha_{01} \simeq \alpha_{02}$.
+\begin{tikzpicture}[scale=0.95, >=Latex]
+  % Three overlapping open charts U_0, U_1, U_2
+  \fill[teal!8] (-0.90,-0.40) circle (1.48);
+  \fill[teal!8] (0.90,-0.40) circle (1.48);
+  \fill[teal!8] (0,1.08) circle (1.48);
+  % Exact clipped central triple intersection U_012
+  \begin{scope}
+    \clip (-0.90,-0.40) circle (1.48);
+    \clip (0.90,-0.40) circle (1.48);
+    \fill[red!62!black!18] (0,1.08) circle (1.48);
+  \end{scope}
+  % Chart outlines
+  \draw[teal!65!black, thick] (-0.90,-0.40) circle (1.48);
+  \draw[teal!65!black, thick] (0.90,-0.40) circle (1.48);
+  \draw[teal!65!black, thick] (0,1.08) circle (1.48);
+  % Chart labels outside
+  \node[below left, font=\small, text=teal!65!black] at (-1.95,-1.38) {$U_0$};
+  \node[below right, font=\small, text=teal!65!black] at (1.95,-1.38) {$U_1$};
+  \node[above, font=\small, text=teal!65!black] at (0,2.58) {$U_2$};
+  % Chart centers (0-simplices) and 1-simplex transition arrows across pairwise overlaps
+  \fill[teal!65!black] (-1.02,-0.52) circle (2.1pt);
+  \fill[teal!65!black] (1.02,-0.52) circle (2.1pt);
+  \fill[teal!65!black] (0,1.22) circle (2.1pt);
+  \draw[->, red!62!black, very thick] (-0.90,-0.52) -- node[below, font=\scriptsize] {$\alpha_{01}$} (0.88,-0.52);
+  \draw[->, red!62!black, very thick] (0.95,-0.40) -- node[right, font=\scriptsize] {$\alpha_{12}$} (0.08,1.10);
+  \draw[->, red!62!black, very thick, dashed] (-0.95,-0.40) -- node[left, font=\scriptsize] {$\alpha_{02}$} (-0.08,1.10);
+  % Central triple overlap label
+  \node[font=\scriptsize, text=red!62!black] at (0,0.08) {$U_{012}$};
+\end{tikzpicture}
+
+@ torsor 1
+caption: 由映入 BG 的分类态射拉回万有基点，将 X 上的 G-挠子 P 实现为有效满态射纤维。¦Classification of a G-torsor P over X as the pullback of the universal point along a classifying map into BG.
+\begin{tikzcd}[column sep=huge, row sep=large]
+P \arrow[r] \arrow[d, twoheadrightarrow, "\text{«有效满态射¦effective epi.»}"'] \arrow[dr, phantom, "\lrcorner", pos=0.15] & * \arrow[d, twoheadrightarrow] \\
+X \arrow[r, "\text{«分类态射¦classifying map»}"'] & \mathrm{B}G
+\end{tikzcd}
+
+@ torsor 3
+caption: 在交叠开集 U_ij 上，无预设原点的挠子纤维 P_x 借唯一群元 g_ij(x) 衔接两份局部截面 s_i(x) 与 s_j(x)。¦Over an overlap U_ij, an origin-free torsor fiber P_x links local sections s_i(x) and s_j(x) via a unique group element g_ij(x).
+\begin{tikzpicture}[scale=1.0, >=stealth]
+  \fill[teal!8, rounded corners=6pt] (-2.8,-1.55) rectangle (0.65,-1.05);
+  \fill[teal!8, rounded corners=6pt] (-0.65,-1.75) rectangle (2.8,-1.25);
+  \draw[thick, teal!65!black, rounded corners=6pt] (-2.8,-1.55) rectangle (0.65,-1.05);
+  \draw[thick, red!62!black, rounded corners=6pt] (-0.65,-1.75) rectangle (2.8,-1.25);
+  \node[teal!65!black] at (-2.1,-1.3) {$U_i$};
+  \node[red!62!black] at (2.1,-1.5) {$U_j$};
+  \node at (0,-2.12) {$x \in U_{ij} = U_i \times_X U_j$};
+  \fill (0,-1.4) circle (1.6pt);
+
+  \filldraw[fill=teal!8, draw=teal!65!black, thick] (0,0.85) ellipse (1.65 and 1.15);
+  \node at (0,2.32) {$P_x \;(\text{«无预设原点¦no chosen origin»})$};
+  \draw[->, thick] (0,-0.36) -- (0,-0.96) node[midway, right] {$\pi$};
+
+  \fill[teal!65!black] (-0.30,1.38) circle (2.1pt);
+  \node[left, teal!65!black] at (-0.38,1.38) {$s_i(x)$};
+  \fill[red!62!black] (-0.30,0.32) circle (2.1pt);
+  \node[left, red!62!black] at (-0.38,0.32) {$s_j(x)$};
+  \draw[->, very thick, red!62!black] (-0.18,1.32) to[bend left=38] node[midway, right] {$\cdot\, g_{ij}(x)$} (-0.18,0.38);
+\end{tikzpicture}
+
+@ finitary-sheaf 1
+caption: 有限性层 F 通过逆变作用将余滤过仿射概形投射塔翻转为滤过余极限等价。¦Contravariant conversion of a cofiltered affine scheme tower into a filtered colimit equivalence for a finitary sheaf F.
+\begin{tikzcd}[column sep=large, row sep=large]
+X_i & X_j \arrow[l, "u_{ij}"'] & {} & X = \operatorname{lim}_{k \in I} X_k \arrow[ll, "\mathrm{pr}_j"'] \arrow[lll, bend right=22, "\mathrm{pr}_i"'] \\
+F(X_i) \arrow[r, "u_{ij}^*"] \arrow[rr, bend right=22] & F(X_j) \arrow[r] & \operatorname{colim}_{k \in I^{\mathrm{op}}} F(X_k) \arrow[r, "\sim", "\text{«有限性等价¦finitary equiv.»}"'] & F(X)
+\end{tikzcd}
+
+@ finitary-sheaf 3
+caption: 借 Thomason 逼近，拟紧拟分离概形上的有限性函子由其在有限表现概形上的限制经左 Kan 延拓唯一恢复。¦By Thomason approximation, every finitary functor on qcqs S-schemes is the left Kan extension of its restriction to finitely presented S-schemes.
+\begin{tikzcd}[column sep=huge, row sep=large]
+(\mathrm{Sch}_S^{\mathrm{fp}})^{\mathrm{op}} \arrow[r, "F_0"] \arrow[d, hook, "\iota"'] & \mathsf{An} \\
+(\mathrm{Sch}_S^{\mathrm{qcqs}})^{\mathrm{op}} \arrow[ru, dashed, "{\operatorname{Lan}_\iota F_0 \,\simeq\, F}"'] & {}
+\end{tikzcd}
+
+@ local-system 2
+caption: 圆周 S^1 上的扭转整系数局部系 L_- 沿回路平行移动一周，将基点茎元素 +n 映为反号元素 -n。¦Parallel transport in the twisted integral local system L_- over S^1 carries a stalk element +n around one loop to -n.
+\begin{tikzpicture}[scale=1.0, >=stealth]
+  \fill[teal!8] (0,-1.65) ellipse (2.2 and 0.42);
+  \draw[thick, teal!65!black] (0,-1.65) ellipse (2.2 and 0.42);
+  \draw[->, very thick, teal!65!black] plot[domain=15:58, samples=20, smooth] ({2.2*sin(\x)}, {-1.65 - 0.42*cos(\x)});
+  \fill (0,-2.07) circle (1.8pt);
+  \node[below] at (0,-2.12) {$x \in S^1$};
+
+  \draw[dashed, teal!65!black] (0,-2.07) -- (0,1.72);
+  \node[above] at (0,1.75) {$\mathcal{L}_{-,x} \cong \mathbb{Z}$};
+
+  \draw[very thick, red!62!black, ->] plot[domain=0:356, samples=80, smooth] ({2.2*sin(\x)}, {0.95 - 0.42*cos(\x) + 0.62*cos(\x/2)});
+  \fill[teal!65!black] (0,1.15) circle (2.1pt);
+  \node[left, teal!65!black] at (-0.08,1.15) {$+n$};
+  \fill[red!62!black] (0,-0.09) circle (2.1pt);
+  \node[left, red!62!black] at (-0.08,-0.09) {$-n$};
+
+  \node[right, red!62!black] at (2.25,1.25) {$\text{«平行移动¦parallel transport»}$};
+  \draw[->, thick] (1.6,0.35) -- (1.6,-1.15) node[midway, right] {$\pi$};
+\end{tikzpicture}
+
+@ local-system extra-1
+caption: 谱范畴中的推出方格将 S^2 上 Hopf 局部谱线系的余极限算作稳定 Hopf 映射 eta 的上纤维。¦Pushout square in spectra computing the colimit of the Hopf spectral line system over S^2 as the cofiber of eta.
+\begin{tikzcd}[column sep=huge, row sep=large]
+\mathbb{S} \oplus \Sigma\mathbb{S} \arrow[r, "{(\operatorname{id}_{\mathbb{S}},\,0)}"] \arrow[d, "{(\operatorname{id}_{\mathbb{S}},\,\eta)}"'] & \mathbb{S} \arrow[d] \\
+\mathbb{S} \arrow[r] & \operatorname{cofib}(\eta) \arrow[ul, phantom, "\ulcorner", pos=0.15]
+\end{tikzcd}
+
+@ etale-topology 2
+caption: 从平方映射 t -> t^2 中挖去切线竖直的分歧点 (0,0)，即在乘法群 G_m 上留下无 Zariski 有理截面的二叶平展覆盖。¦Deleting the ramified vertex (0,0) from the squaring map t -> t^2 leaves an unramified double etale cover over G_m with no Zariski rational section.
+\begin{tikzpicture}[scale=1.0, >=stealth]
+  \draw[thick, red!62!black, dashed] (-1.9,-1.45) -- (-1.26,-1.45);
+  \draw[very thick, teal!65!black, ->] (-1.14,-1.45) -- (2.15,-1.45);
+  \draw[thick, red!62!black, fill=white] (-1.2,-1.45) circle (2.2pt);
+  \node[below, red!62!black] at (-1.2,-1.52) {$0$};
+  \node[below, teal!65!black] at (0.85,-1.52) {$\mathbb{G}_m = \mathbb{A}^1 \setminus \{0\}$};
+
+  \draw[very thick, teal!65!black] plot[domain=0.34:1.72, samples=40, smooth] ({0.95*\x*\x - 1.2}, {0.82*\x + 0.52});
+  \draw[very thick, teal!65!black] plot[domain=-1.72:-0.34, samples=40, smooth] ({0.95*\x*\x - 1.2}, {0.82*\x + 0.52});
+  \draw[thick, red!62!black, dashed] plot[domain=-0.34:0.34, samples=20, smooth] ({0.95*\x*\x - 1.2}, {0.82*\x + 0.52});
+  \draw[thick, red!62!black] (-1.2,-0.15) -- (-1.2,1.19);
+  \draw[thick, red!62!black, fill=white] (-1.2,0.52) circle (2.3pt);
+
+  \node[left, red!62!black] at (-1.28,0.52) {$\text{«分歧点¦ramified»}\;(2t=0)$};
+  \node[right, teal!65!black] at (1.65,1.88) {$\text{«平展叶¦\'etale sheets»}$};
+  \draw[->, thick] (0.55,-0.55) -- (0.55,-1.28) node[midway, right] {$\pi\colon t \mapsto t^2$};
+\end{tikzpicture}
+
+@ etale-topology 4
+caption: 概形 X 上 Grothendieck 拓扑的精细化层级及其对应的局部环茎化。¦Refinement of Grothendieck topologies on X alongside the corresponding local rings at a point.
+\begin{tikzcd}[column sep=large, row sep=large]
+X_{\mathrm{Zar}} \arrow[r, hook, "\text{«剩余域同构¦residue iso.»}"] \arrow[d, mapsto] & X_{\mathrm{Nis}} \arrow[r, hook, "\text{«可分扩张¦separable ext.»}"] \arrow[d, mapsto] & X_{\mathrm{et}} \arrow[r, hook, "\text{«平坦满射¦flat surj.»}"] \arrow[d, mapsto] & X_{\mathrm{fpqc}} \\
+\mathcal{O}_{X,x} \arrow[r, hook] & \mathcal{O}_{X,x}^{\mathrm{h}} \arrow[r, hook] & \mathcal{O}_{X,\bar{x}}^{\mathrm{sh}} & {}
+\end{tikzcd}
+
+@ coherent-sheaf 1
+caption: 凝聚性要求任意从有限自由模出发的局部态射 phi 之核 ker(phi) 在更小邻域上仍能被有限自由模满射覆盖。¦Coherence requires that for every local morphism phi from a finite free module, ker(phi) admits a finite free cover locally.
+\begin{tikzcd}[column sep=large, row sep=normal]
+\mathcal{O}_U^{\oplus m} \arrow[rd, twoheadrightarrow, "\text{«有限型覆盖¦finite-type cover»}"'] \arrow[rr, "\psi"] & {} & \mathcal{O}_U^{\oplus n} \arrow[r, "\varphi"] & \mathcal{F}|_U \\
+{} & \ker(\varphi) \arrow[ru, hook] & {} & {}
+\end{tikzcd}
+
+@ coherent-sheaf 4
+caption: 从 Abel 心部中的向量丛与凝聚层到导出拟凝聚范畴 QCoh(X) 中完美复形与有界凝聚复形的包含层级。¦Inclusion hierarchy from vector bundles and coherent sheaves in the abelian heart to perfect and bounded coherent complexes in QCoh(X).
+\begin{tikzcd}[column sep=large, row sep=large]
+\operatorname{Vect}(X) \arrow[r, hook] \arrow[d, hook] & \operatorname{Coh}(X) \arrow[r, hook] \arrow[d, hook] & \operatorname{QCoh}^{\heartsuit}(X) \arrow[d, hook] \\
+\operatorname{Perf}(X) \arrow[r, hook, "\text{«正则时等价¦equiv. if regular»}"'] & \mathcal{D}^{\mathrm{b}}_{\mathrm{coh}}(X) \arrow[r, hook] & \operatorname{QCoh}(X)
+\end{tikzcd}
+
+@ cech-cohomology 2
+caption: $\mathbb{P}^1_k$ 标准仿射覆盖上 $\mathcal{O}(-2)$ 的 Laurent 单项式格：左右两片截面射线唯独漏掉红色缺口 $(T_0 T_1)^{-1}$，张成一维 $\check{H}^1(\mathcal{U},\mathcal{O}(-2))$。¦Laurent monomial lattice of $\mathcal{O}(-2)$ on the standard affine cover of $\mathbb{P}^1_k$: the two local section rays miss solely $(T_0 T_1)^{-1}$, spanning $\check{H}^1(\mathcal{U},\mathcal{O}(-2))\cong k$.
+\begin{tikzpicture}[scale=0.95, >=Latex]
+  \node[font=\footnotesize, text=black!65] at (0,1.42) {$\Gamma(U_{01},\mathcal{O}(-2))\colon\ T_0^a T_1^b\ (a+b=-2)$};
+  \filldraw[fill=teal!8, draw=teal!65!black, semithick, rounded corners=5pt] (-5.35,-0.58) rectangle (-1.15,0.58);
+  \filldraw[fill=teal!8, draw=teal!65!black, semithick, rounded corners=5pt] (1.15,-0.58) rectangle (5.35,0.58);
+  \filldraw[fill=red!8, draw=red!62!black, thick, dashed] (0,0) circle (0.35);
+  \draw[black!28, line width=0.6pt] (-4.35,0) -- (4.35,0);
+  \draw[->, teal!65!black, dashed, thick] (-4.35,0) -- (-5.10,0);
+  \fill[teal!65!black] (-3.75,0) circle (2pt);
+  \node[below, font=\footnotesize, text=teal!65!black] at (-3.75,-0.08) {$T_0 T_1^{-3}$};
+  \fill[teal!65!black] (-2.05,0) circle (2pt);
+  \node[below, font=\footnotesize, text=teal!65!black] at (-2.05,-0.08) {$T_1^{-2}$};
+  \node[above, font=\small, text=teal!65!black] at (-3.25,0.64) {$\Gamma(U_1,\mathcal{O}(-2))\ \text{«（左射线）¦(left ray)»}$};
+  \draw[->, teal!65!black, dashed, thick] (4.35,0) -- (5.10,0);
+  \fill[teal!65!black] (2.05,0) circle (2pt);
+  \node[below, font=\footnotesize, text=teal!65!black] at (2.05,-0.08) {$T_0^{-2}$};
+  \fill[teal!65!black] (3.75,0) circle (2pt);
+  \node[below, font=\footnotesize, text=teal!65!black] at (3.75,-0.08) {$T_0^{-3} T_1$};
+  \node[above, font=\small, text=teal!65!black] at (3.25,0.64) {$\Gamma(U_0,\mathcal{O}(-2))\ \text{«（右射线）¦(right ray)»}$};
+  \fill[red!62!black] (0,0) circle (2.4pt);
+  \node[above, font=\small, text=red!62!black] at (0,0.40) {$(T_0 T_1)^{-1}$};
+  \draw[->, thick, red!62!black] (0,-0.42) -- (0,-0.98);
+  \node[below, font=\small, text=red!62!black] at (0,-1.00) {$\operatorname{coker}\delta^0 \cong \check{H}^1(\mathcal{U},\mathcal{O}(-2)) \cong k\ \text{«（粘合缺口）¦(gluing gap)»}$};
+\end{tikzpicture}
+
+@ cech-cohomology 3
+caption: Čech-导出函子谱序列 $E_2^{p,q}$ 第一象限网格：交叠无圈时谱序列坍缩至底行 $q=0$，非仿射交叠上的 $H^1$ 则从红色项 $E_2^{1,1}$ 注入 $H^2(X,\mathcal{F})$。¦First-quadrant $E_2^{p,q}$ grid of the Čech-to-derived spectral sequence: acyclic overlaps collapse to the bottom row $q=0$, whereas overlap $H^1$ in $E_2^{1,1}$ feeds into $H^2(X,\mathcal{F})$.
+\begin{tikzpicture}[scale=0.92, >=Latex]
+  \filldraw[fill=teal!8, draw=teal!65!black, semithick, rounded corners=4pt] (-1.12,-0.42) rectangle (7.48,0.42);
+  \draw[->, black!70, semithick] (-1.38,-0.64) -- (7.78,-0.64) node[right, font=\small] {$p$};
+  \draw[->, black!70, semithick] (-1.38,-0.64) -- (-1.38,3.42) node[above, font=\small] {$q$};
+  \node[left, font=\footnotesize, text=black!65] at (-1.44,0) {$0$};
+  \node[left, font=\footnotesize, text=black!65] at (-1.44,1.48) {$1$};
+  \node[left, font=\footnotesize, text=black!65] at (-1.44,2.96) {$2$};
+  \node[below, font=\footnotesize, text=black!65] at (0,-0.70) {$0$};
+  \node[below, font=\footnotesize, text=black!65] at (3.18,-0.70) {$1$};
+  \node[below, font=\footnotesize, text=black!65] at (6.36,-0.70) {$2$};
+  \node[font=\small, text=teal!65!black] (E00) at (0,0) {$\check{H}^0(\mathcal{U},\mathcal{F})$};
+  \node[font=\small, text=teal!65!black] (E10) at (3.18,0) {$\check{H}^1(\mathcal{U},\mathcal{F})$};
+  \node[font=\small, text=teal!65!black] (E20) at (6.36,0) {$\check{H}^2(\mathcal{U},\mathcal{F})$};
+  \node[font=\small] (E01) at (0,1.48) {$\check{H}^0(\mathcal{U},\underline{H}^1(\mathcal{F}))$};
+  \node[font=\small, fill=red!8, draw=red!62!black, semithick, rounded corners=3pt, inner sep=3.2pt, text=red!62!black] (E11) at (3.18,1.48) {$\check{H}^1(\mathcal{U},\underline{H}^1(\mathcal{F}))$};
+  \node[font=\small, text=black!75] (E21) at (6.36,1.48) {$\check{H}^2(\mathcal{U},\underline{H}^1(\mathcal{F}))$};
+  \node[font=\small, text=black!75] (E02) at (0,2.96) {$\check{H}^0(\mathcal{U},\underline{H}^2(\mathcal{F}))$};
+  \node[font=\small, text=black!75] (E12) at (3.18,2.96) {$\check{H}^1(\mathcal{U},\underline{H}^2(\mathcal{F}))$};
+  \node[font=\small, text=black!75] (E22) at (6.36,2.96) {$\check{H}^2(\mathcal{U},\underline{H}^2(\mathcal{F}))$};
+  \node[above, font=\scriptsize, text=red!62!black] at (3.18,1.84) {$\text{«交叠残余阻碍¦overlap obstruction»}\ (p+q=2)$};
+  \draw[->, thick, red!62!black] (E01.south east) -- node[above=1pt, pos=0.47, font=\footnotesize, text=red!62!black] {$d_2$} (E20.north west);
+  \node[below, font=\footnotesize, text=teal!65!black] at (3.18,-1.24) {$\text{«无圈交叠坍缩至底行¦Acyclic overlaps collapse to bottom row»}\colon\ \check{H}^p(\mathcal{U},\mathcal{F}) \xrightarrow{\sim} H^p(X,\mathcal{F})$};
+\end{tikzpicture}

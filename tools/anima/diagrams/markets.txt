@@ -1,0 +1,7 @@
+@ black-scholes-formula 2
+caption: 单步无套利动态复制：组合 $\Delta S - B$ 消去涨跌分叉随机性¦Single-step arbitrage-free replication: portfolio $\Delta S - B$ eliminates branch randomness
+\begin{tikzcd}[column sep=3.3em, row sep=1.6em]
+& (uS,\ C_u) \arrow[r, maps to] & \Delta uS - \mathrm e^{r\Delta t}B = C_u \\
+(S,\ C_0=\Delta S - B) \arrow[ur, "p"] \arrow[dr, "1-p"'] & & \\
+& (dS,\ C_d) \arrow[r, maps to] & \Delta dS - \mathrm e^{r\Delta t}B = C_d
+\end{tikzcd}

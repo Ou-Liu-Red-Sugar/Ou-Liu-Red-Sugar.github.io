@@ -1,0 +1,6 @@
+@ dualizable-category 1
+caption: 可对偶稳定范畴的三角恒等式与紧生成收缩核分解¦Triangle identity and compactly generated retract presentation of a dualizable category
+\begin{tikzcd}[column sep=2.9em, row sep=2.3em]
+\mathcal C \arrow[r, "\eta\otimes\id_{\mathcal C}"] \arrow[dr, "\sim"'] & \mathcal C\otimes\mathcal C^\vee\otimes\mathcal C \arrow[d, "\id_{\mathcal C}\otimes\varepsilon"] & \mathcal C \arrow[r, hook, "i"] \arrow[dr, equal] & \operatorname{Ind}(\mathcal A) \arrow[d, two heads, "r"] \\
+& \mathcal C & & \mathcal C
+\end{tikzcd}

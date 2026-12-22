@@ -6,57 +6,89 @@
 {{- $series := printf "/%s/notes/anima-of-geometry/" $lang -}}
 <article class="m-library m-wiki" data-index="wiki">
   <header class="w-front">
-    <div>
-      <h1>{{ if $zh }}数学{{ else }}Mathematics{{ end }} <i>Wiki</i></h1>
-      <nav><a href="{{ $series }}">{{ if $zh }}几何生象{{ else }}The Anima of Geometry{{ end }}</a>
-        <a href="{{ $series }}tags/">{{ if $zh }}两卷 Tag 索引{{ else }}Tag index{{ end }} {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a></nav>
+    <div class="w-hero-text">
+      <h1><i>Wiki</i></h1>
+      <p class="w-subtitle">{{ if $zh }}跨学科双语概念词典 · 定义、公式、图示与站内笔记索引{{ else }}Cross-disciplinary bilingual lexicon · Definitions, formulas, diagrams & site index{{ end }}</p>
+      <nav aria-label="{{ if $zh }}站内栏目入口{{ else }}Site collections{{ end }}">
+        <a href="{{ $series }}">{{ if $zh }}几何生象{{ else }}Anima of Geometry{{ end }}</a>
+        <a href="/{{ $lang }}/notes/">{{ if $zh }}数学讲义{{ else }}Math notes{{ end }}</a>
+        <a href="/{{ $lang }}/notebook/">{{ if $zh }}投资学笔记{{ else }}Investment notebook{{ end }}</a>
+        <a href="/zh/accounting/">{{ if $zh }}会计学原理{{ else }}Accounting{{ end }}</a>
+        <a href="/{{ $lang }}/fieldnotes/">{{ if $zh }}田野笔记{{ else }}Fieldnotes{{ end }} {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a>
+      </nav>
     </div>
     <div class="w-feature">
-      <div class="w-questions" aria-live="polite">
-        {{ $first := "projective-line" }}
-        {{ range $i,$key := (slice $first | append (complement (slice $first) $lib.index.expanded)) }}
-          {{ with index $lib.terms $key }}{{ with .extra }}
-            <a href="/{{ $lang }}/wiki/{{ $key }}/#more-1"{{ if $i }} hidden{{ end }}>{{ index (index . 0).title $lang | safeHTML }}</a>
-          {{ end }}{{ end }}
-        {{ end }}
+      <div class="w-feature-body">
+        <span class="w-eyebrow">{{ if $zh }}随手一问{{ else }}Entry question{{ end }}</span>
+        <div class="w-questions" aria-live="polite">
+          {{ $first := "projective-line" }}
+          {{ range $i,$key := (slice $first | append (complement (slice $first) $lib.index.expanded)) }}
+            {{ with index $lib.terms $key }}{{ with .extra }}
+              <a href="/{{ $lang }}/wiki/{{ $key }}/#more-1"{{ if $i }} hidden{{ end }}>{{ index (index . 0).title $lang | safeHTML }}</a>
+            {{ end }}{{ end }}
+          {{ end }}
+        </div>
+        <button type="button" data-shuffle hidden>{{ if $zh }}换一问{{ else }}Another question{{ end }}</button>
       </div>
-      <button type="button" data-shuffle hidden>{{ if $zh }}换一问{{ else }}Another question{{ end }}</button>
       <img src="/notebook/anima/tail-ch07.png" width="144" height="96" alt="">
     </div>
   </header>
+
+  <nav class="w-domains" aria-label="{{ if $zh }}按一级领域筛选{{ else }}Filter by domain{{ end }}">
+    <a href="/{{ $lang }}/wiki/" data-domain-tab="" aria-current="true">{{ if $zh }}全部领域{{ else }}All domains{{ end }} <small>{{ len $lib.terms }}</small></a>
+    {{ range $lib.index.domains }}
+      <a href="/{{ $lang }}/wiki/?domain={{ .key }}" data-domain-tab="{{ .key }}">{{ index .title $lang }} <small>{{ .count }}</small></a>
+    {{ end }}
+  </nav>
+
   <div class="w-directory">
     <div class="m-filter" hidden>
       <label class="m-query">{{ partial "notebook/icon.html" (dict "name" "search") }}
         <input type="search" autocomplete="off" spellcheck="false" name="q" aria-label="{{ if $zh }}查词{{ else }}Search entries{{ end }}" placeholder="{{ if $zh }}查找中文、英文或别名{{ else }}Look up a name in either language{{ end }}">
         <kbd aria-hidden="true">/</kbd>
       </label>
-      <select name="topic" aria-label="{{ if $zh }}按类别查看{{ else }}Select subject{{ end }}">
+      <select name="domain" aria-label="{{ if $zh }}按领域查看{{ else }}Select domain{{ end }}">
+        <option value="">{{ if $zh }}全部领域{{ else }}All domains{{ end }}</option>
+        {{ range $lib.index.domains }}<option value="{{ .key }}">{{ index .title $lang }} ({{ .count }})</option>{{ end }}
+      </select>
+      <select name="topic" aria-label="{{ if $zh }}按学科查看{{ else }}Select subject{{ end }}">
         <option value="">{{ if $zh }}全部词条{{ else }}All entries{{ end }}</option>
-        {{ range $lib.index.fields }}<option value="{{ .key }}">{{ index .title $lang }} ({{ len .items }})</option>{{ end }}
+        {{ range $lib.index.fields }}<option value="{{ .key }}" data-domain="{{ .domain }}">{{ index .title $lang }} ({{ len .items }})</option>{{ end }}
         <option value="more">{{ if $zh }}有补充推导{{ else }}With extra notes{{ end }}</option>
       </select>
       <span class="m-count" role="status"><span data-count>{{ len $lib.terms }}</span> {{ if $zh }}个义项{{ else }}<span data-unit>entries</span>{{ end }}</span>
       <button type="button" data-reset hidden>{{ if $zh }}重置{{ else }}Reset{{ end }}</button>
     </div>
-    <nav class="w-fields" aria-label="{{ if $zh }}按类别查看{{ else }}Browse by subject{{ end }}">
-      <a href="/{{ $lang }}/wiki/" aria-current="true" data-field="">{{ if $zh }}全部词条{{ else }}All entries{{ end }}<small>{{ len $lib.terms }}</small></a>
-      {{ range $lib.index.fields }}
-        <a href="#{{ .key }}" data-field="{{ .key }}">{{ index .title $lang }}<small>{{ len .items }}</small></a>
+    <nav class="w-fields" aria-label="{{ if $zh }}按学科查看{{ else }}Browse by subject{{ end }}">
+      <a href="/{{ $lang }}/wiki/" aria-current="true" data-field="">{{ if $zh }}全部学科{{ else }}All subjects{{ end }}<small>{{ len $lib.terms }}</small></a>
+      {{ range $dom := $lib.index.domains }}
+        <span class="w-domain-head" data-domain-head="{{ $dom.key }}">{{ index $dom.title $lang }}</span>
+        {{ range where $lib.index.fields "domain" $dom.key }}
+          <a href="#{{ .key }}" data-field="{{ .key }}" data-field-domain="{{ .domain }}">{{ index .title $lang }}<small>{{ len .items }}</small></a>
+        {{ end }}
       {{ end }}
       <a href="/{{ $lang }}/wiki/?topic=more" data-field="more">{{ if $zh }}有补充推导{{ else }}With extra notes{{ end }}<small>{{ len $lib.index.expanded }}</small></a>
     </nav>
     <div class="m-groups">
       {{ range $lib.index.fields }}
-      <section class="m-group" id="{{ .key }}">
-        <h2>{{ index .title $lang }} <small lang="{{ $other }}">{{ index .title $other }}</small></h2>
+      {{- $dom := index (where $lib.index.domains "key" .domain) 0 -}}
+      <section class="m-group" id="{{ .key }}" data-group-domain="{{ .domain }}">
+        <h2>
+          <span class="w-group-dom">{{ index $dom.title $lang }}</span>
+          <span>{{ index .title $lang }}</span>
+          <small lang="{{ $other }}">{{ index .title $other }}</small>
+        </h2>
         <ul class="m-terms">
         {{ range .items }}
           {{ $entry := index $lib.terms . }}
-          <li id="term-{{ . }}" data-topic="{{ $entry.cat }}" data-search="{{ . }} {{ delimit $entry.aliases " " }}"{{ if $entry.extra }} data-extra{{ end }}>
+          {{ $hasFig := or $entry.diagrams $entry.diagram $entry.exampleLink }}
+          <li id="term-{{ . }}" data-domain="{{ $entry.domain }}" data-topic="{{ $entry.cat }}" data-search="{{ . }} {{ delimit $entry.aliases " " }}"{{ if $entry.extra }} data-extra{{ end }}{{ if $hasFig }} data-fig{{ end }}{{ if $entry.stub }} data-stub{{ end }}>
             <a href="/{{ $lang }}/wiki/{{ . }}/">
               <span>{{ index $entry.title $lang }}</span>
               <span lang="{{ $other }}">{{ index $entry.title $other }}</span>
-              {{ if $entry.extra }}<small>{{ if $zh }}补充推导{{ else }}Extra note{{ end }}</small>{{ end }}
+              {{ if or $entry.extra $hasFig $entry.stub }}
+                <small>{{ if $hasFig }}<i>{{ if $zh }}图{{ else }}Fig{{ end }}</i>{{ end }}{{ if $entry.extra }}<b>{{ if $zh }}推导{{ else }}Note{{ end }}</b>{{ end }}{{ if $entry.stub }}<u>{{ if $zh }}占位{{ else }}Stub{{ end }}</u>{{ end }}</small>
+              {{ end }}
               {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}
             </a>
           </li>
@@ -64,7 +96,7 @@
         </ul>
       </section>
       {{ end }}
-      <p class="m-empty" hidden>{{ if $zh }}没有找到这个义项。换个词名，或{{ else }}No matching entry. Try another name or {{ end }}<a data-retry href="{{ $series }}tags/">{{ if $zh }}在两卷的题名里找找{{ else }}search the book index{{ end }}</a>{{ if $zh }}。{{ else }}.{{ end }}</p>
+      <p class="m-empty" hidden>{{ if $zh }}没有找到匹配的词条。换个关键词，或{{ else }}No matching entry. Try another keyword or {{ end }}<a data-retry href="/{{ $lang }}/search/">{{ if $zh }}使用全站搜索{{ else }}search the entire site{{ end }}</a>{{ if $zh }}。{{ else }}.{{ end }}</p>
     </div>
   </div>
 </article>

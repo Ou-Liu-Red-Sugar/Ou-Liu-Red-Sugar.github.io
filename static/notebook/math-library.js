@@ -39,7 +39,12 @@ async function copy(value) {
 function passage(node) {
   const temp = node.cloneNode(true);
   for (const math of all("math",temp)) {
-    math.replaceWith("$" + (q("annotation",math)?.textContent || math.textContent) + "$");
+    const block = math.getAttribute("display") === "block";
+    const tex = (q("annotation",math)?.textContent || math.textContent).trim();
+    math.replaceWith(block ? "$$" + tex + "$$" : "$" + tex + "$");
+  }
+  for (const b of all("strong",temp)) {
+    b.replaceWith("**" + b.textContent + "**");
   }
   for (const a of all("a",temp)) {
     const gap=a.parentElement.classList.contains("m-cite") && a.nextElementSibling ? " · " : "";
@@ -57,7 +62,7 @@ function linkTerms() {
   const walk = document.createTreeWalker(q(".m-text"), NodeFilter.SHOW_TEXT);
   const nodes = [];
   while (walk.nextNode()) {
-    if (!walk.currentNode.parentElement.closest("math,a,summary")) nodes.push(walk.currentNode);
+    if (!walk.currentNode.parentElement.closest("math,a,summary,.w-caption")) nodes.push(walk.currentNode);
   }
   const linked = new Set();
   for (const text of nodes) {
@@ -110,7 +115,7 @@ function wikiEntry() {
     const heading = q("h1");
     const intro = [heading.getAttribute("aria-label") || heading.textContent,q(".m-trans").textContent];
     const parts = ["# " + intro.join(" · "),published(location.pathname)];
-    for (const el of all(".m-text :is(h2,p,summary,figure[data-caption]),.m-uses :is(h2,p),.m-loc :is(h2,.m-cite)")) {
+    for (const el of all(".m-text :is(h2,p,li,div.formula,div.w-diagram,summary,figure[data-caption]),.m-uses :is(h2,p),.m-loc :is(h2,.m-cite),.m-sources :is(h2,.m-cite)")) {
       // Supplements are part of the article. A live experiment only has
       // a state worth reporting if the reader can see it.
       if(el.matches("figure")){
@@ -122,8 +127,16 @@ function wikiEntry() {
         if(trial)active.hash="illustration";
         const question=trial?passage(q("summary",trial))+"\n":"";
         parts.push("### "+tr("图中状态","Figure state")+"\n"+question+el.dataset.caption,published(active));
-      }else if(!el.closest(".w-try,figure")){
-        parts.push((el.matches("h2")?"## ":el.matches("summary")?"### ":"")+passage(el));
+      }else if(el.matches("div.w-diagram")){
+        const cap=q(".w-caption",el);
+        parts.push((cap?passage(cap)+"\n":"")+"```latex\n"+el.dataset.tex+"\n```");
+      }else if(el.matches("div.formula")){
+        if(!el.closest("li,.w-try,figure,.w-diagram"))parts.push(passage(el));
+      }else if(!el.closest(".w-try,figure,.w-diagram")){
+        const prefix = el.matches("h2") ? "## " : el.matches("summary") ? "### " :
+          el.matches("ol > li") ? (Array.from(el.parentElement.children).indexOf(el) + 1) + ". " :
+          el.matches("li") ? "- " : "";
+        parts.push(prefix + passage(el));
       }
     }
     for(const a of all("[data-illustration-link]"))parts.push("["+passage(a)+"]("+published(a.href)+")");
@@ -213,18 +226,22 @@ function index() {
   const chapters = q("[name=chapter]");
   const groups = all(".m-group");
   const topics = all("[data-field]");
+  const domainTabs = all("[data-domain-tab]");
+  const domainHeads = all("[data-domain-head]");
+  const domainSelect = q("[name=domain]");
   const subject = q("[name=topic]");
   const reset = q("[data-reset]");
   const collator = new Intl.Collator(tr("zh","en"),{numeric:true,sensitivity:"base"});
   for (const g of groups) {
     const ul = q("ul",g);
     const terms = all("li",ul);
-    terms.sort((a,b)=>collator.compare(a.textContent.trim(),b.textContent.trim()));
+    const titleOf = li => q("span",li)?.textContent.trim() || li.textContent.trim();
+    terms.sort((a,b)=>collator.compare(titleOf(a),titleOf(b)));
     ul.append(...terms);
   }
   const items = all("[data-search]").map(el => ({
     el, attrs:el.dataset, key:norm(el.dataset.search + " " +
-      (tags ? el.id + " " + q("small",el).textContent : el.textContent))
+      (tags ? el.id + " " + q("small",el).textContent : all("span",el).map(s=>s.textContent).join(" ")))
   }));
   let limit = 48;
   function syncChapters() {
@@ -261,7 +278,22 @@ function index() {
     if (tags) q(".m-trails").hidden = !!(words.length || filter.length || target);
     else {
       reset.hidden = !(words.length || filter.length);
+      const activeDom = domainSelect ? domainSelect.value : "";
+      for (const tab of domainTabs) {
+        if (tab.dataset.domainTab === activeDom) tab.setAttribute("aria-current","true");
+        else tab.removeAttribute("aria-current");
+      }
+      for (const h of domainHeads) {
+        h.hidden = !!(activeDom && h.dataset.domainHead !== activeDom);
+      }
+      const domTotal = items.filter(it => !activeDom || it.attrs.domain === activeDom).length;
       for (const a of topics) {
+        if (!a.dataset.field) {
+          const badge = q("small", a);
+          if (badge) badge.textContent = domTotal;
+        }
+        const fdom = a.dataset.fieldDomain || "";
+        a.hidden = !!(activeDom && fdom && fdom !== activeDom);
         if (a.dataset.field === subject.value) a.setAttribute("aria-current","true");
         else a.removeAttribute("aria-current");
       }
@@ -296,12 +328,34 @@ function index() {
     render();
   }
   query.addEventListener("input",()=>apply());
-  for (const c of controls.slice(1)) c.addEventListener("change",()=>apply());
+  for (const c of controls.slice(1)) c.addEventListener("change",()=>{
+    if (c === subject && domainSelect && subject.value) {
+      const optDom = subject.selectedOptions[0]?.dataset.domain || "";
+      if (domainSelect.value && optDom && optDom !== domainSelect.value) domainSelect.value = optDom;
+    }
+    if (c === domainSelect && domainSelect.value && subject?.value) {
+      const optDom = subject.selectedOptions[0]?.dataset.domain || "";
+      if (optDom && optDom !== domainSelect.value) subject.value = "";
+    }
+    apply();
+  });
   reset.addEventListener("click",()=>{
     for (const c of controls) c.value = "";
     apply();
     query.focus({preventScroll:true});
   });
+  for (const tab of domainTabs) {
+    tab.addEventListener("click",event=>{
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !domainSelect) return;
+      event.preventDefault();
+      domainSelect.value = tab.dataset.domainTab;
+      if (domainSelect.value && subject?.value) {
+        const optDom = subject.selectedOptions[0]?.dataset.domain || "";
+        if (optDom && optDom !== domainSelect.value) subject.value = "";
+      }
+      apply();
+    });
+  }
   for (const a of topics) {
     a.addEventListener("click",event=>{
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

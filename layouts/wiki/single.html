@@ -6,14 +6,15 @@
 {{- $slug := .Params.sense -}}
 {{- $entry := index $lib.terms $slug -}}
 {{- $field := index (where $lib.index.fields "key" $entry.cat) 0 -}}
+{{- $dom := index (where $lib.index.domains "key" $entry.domain) 0 -}}
 {{- $root := printf "/%s/notes/anima-of-geometry/" $lang -}}
 {{- $subheads := cond $zh (slice "" "定义" "例子" "性质" "关联") (slice "" "Definition" "Example" "Properties" "Connections") -}}
 {{- $primary := .Title -}}
 {{- if $entry.other }}{{ $primary = index (split .Title (cond $zh "（" " (")) 0 }}{{ end -}}
-<article class="m-library m-entry" data-entry="{{ $slug }}" data-site="{{ site.Params.discussions.publicBaseURL | default site.BaseURL }}">
+<article class="m-library m-entry" data-entry="{{ $slug }}" data-domain="{{ $entry.domain }}" data-site="{{ site.Params.discussions.publicBaseURL | default site.BaseURL }}">
   <header class="m-title">
     <nav>
-      <a data-back href="/{{ $lang }}/wiki/">{{ partial "notebook/icon.html" (dict "name" "arrow-left") }}{{ if $zh }}数学 Wiki{{ else }}Mathematics Wiki{{ end }}</a>
+      <a data-back href="/{{ $lang }}/wiki/">{{ partial "notebook/icon.html" (dict "name" "arrow-left") }}Wiki</a>
       <a class="m-return" href="{{ $root }}read/" hidden></a>
       <button type="button" data-copy hidden>{{ partial "notebook/icon.html" (dict "name" "copy") }}Copy for Agent</button>
     </nav>
@@ -21,21 +22,47 @@
       <h1{{ if eq $slug "a1-homotopy" }} aria-label="{{ .Title }}"{{ end }}>{{ if eq $slug "a1-homotopy" }}<math aria-label="A^1"><msup><mi mathvariant="normal">𝔸</mi><mn>1</mn></msup></math>{{ if $zh }}-同伦{{ else }}-homotopy{{ end }}{{ else }}{{ $primary }}{{ end }}{{ if $entry.other }}<span>{{ strings.TrimPrefix $primary .Title }}</span>{{ end }}</h1>
       <p class="m-trans" lang="{{ $lang2 }}"><a data-translate href="/{{ $lang2 }}/wiki/{{ $slug }}/" hreflang="{{ $lang2 }}">{{ index $entry.title $lang2 }}</a></p>
     </div>
-    <a class="w-topic" href="/{{ $lang }}/wiki/?topic={{ $entry.cat }}">{{ index $field.title $lang }}</a>
-    {{ with $entry.other }}
-      <div class="m-alias">{{ if $zh }}另一义项{{ else }}Other sense{{ end }}
-        {{ range . }}<a data-next href="/{{ $lang }}/wiki/{{ . }}/" data-disambiguate>{{ index (index $lib.terms .).title $lang }}</a>{{ end }}
-      </div>
-    {{ end }}
-    {{ with $entry.aliases }}<div class="m-alias">{{ if $zh }}别名{{ else }}Also indexed as{{ end }}　{{ delimit . " · " }}</div>{{ end }}
+    <div class="w-meta">
+      <a class="w-domain-pill" href="/{{ $lang }}/wiki/?domain={{ $entry.domain }}">{{ index $dom.title $lang }}</a>
+      <a class="w-topic" href="/{{ $lang }}/wiki/?domain={{ $entry.domain }}&topic={{ $entry.cat }}">{{ index $field.title $lang }}</a>
+      {{ if $entry.stub }}<span class="w-stub-pill">{{ if $zh }}占位词条{{ else }}Stub{{ end }}</span>{{ end }}
+      {{ with $entry.other }}
+        <div class="m-alias w-senses"><span>{{ if $zh }}另一义项{{ else }}Other sense{{ end }}</span>
+          {{- range . }}<a data-next href="/{{ $lang }}/wiki/{{ . }}/" data-disambiguate>{{ index (index $lib.terms .).title $lang }}</a>{{ end -}}
+        </div>
+      {{ end }}
+      {{ with $entry.aliases }}<div class="m-alias"><span>{{ if $zh }}别名{{ else }}Also indexed as{{ end }}</span>{{ delimit . " · " }}</div>{{ end }}
+    </div>
   </header>
+  <nav class="w-jumps" aria-label="{{ if $zh }}本页小节{{ else }}On this page{{ end }}">
+    <a href="#definition">{{ if $zh }}定义{{ else }}Definition{{ end }}</a>
+    {{ if not $entry.stub }}
+      <a href="#example">{{ if $zh }}例子{{ else }}Example{{ end }}</a>
+      <a href="#properties">{{ if $zh }}性质{{ else }}Properties{{ end }}</a>
+      <a href="#connections">{{ if $zh }}关联{{ else }}Connections{{ end }}</a>
+    {{ end }}
+    <a href="#sources">{{ if $zh }}出处与相关{{ else }}Sources{{ end }}</a>
+  </nav>
   <div class="w-reading">
     <div class="m-text">
     {{ range $i,$item := $entry.body }}
-      <section class="w-part" id="{{ index (slice "intro" "definition" "example" "properties" "connections") $i }}">
+      {{- $slot := printf "%d" $i -}}
+      <section class="w-part{{ if eq $i 1 }} w-def{{ end }}" id="{{ index (slice "intro" "definition" "example" "properties" "connections") $i }}">
         {{ if $i }}<h2>{{ index $subheads $i }}</h2>{{ end }}
         <div>
-          <p>{{ index $item $lang | safeHTML }}</p>
+          {{ index $item $lang | safeHTML }}
+          {{ with index $entry.diagrams $slot }}
+            <div class="w-diagrams{{ if gt (len .) 1 }} w-diagrams-pair{{ end }}">
+            {{ range . }}
+              {{- $w := index .w $lang -}}
+              {{- $h := index .h $lang -}}
+              <div class="w-diagram" data-tex="{{ index .tex $lang }}">
+                <div class="w-art"><img src="{{ index .svg $lang }}" width="{{ math.Ceil $w }}" height="{{ math.Ceil $h }}" style="--cd-size:{{ div (math.Round (mul (div $w 9.4) 100)) 100 }}em" alt="{{ if $zh }}图表与示意图{{ else }}Diagram{{ end }}" decoding="async"></div>
+                {{ with .caption }}<div class="w-caption">{{ index . $lang | safeHTML }}</div>{{ end }}
+              </div>
+            {{ end }}
+            </div>
+          {{ end }}
           {{ if and $entry.diagram (eq (int $entry.section) $i) }}
             {{ if $entry.prompt }}
               <details class="m-aside w-try" id="illustration" hidden>
@@ -55,17 +82,34 @@
           {{ end }}
           {{ if eq $i 3 }}
             {{ range $j,$part := $entry.extra }}
+              {{- $eslot := printf "extra-%d" (add 1 $j) -}}
               <details class="m-aside" id="more-{{ add 1 $j }}">
                 <summary>{{ index $part.title $lang | safeHTML }}{{ partial "notebook/icon.html" (dict "name" "chevron-down") }}</summary>
-                {{ range $part.body }}<p>{{ index . $lang | safeHTML }}</p>{{ end }}
+                {{ range $part.body }}{{ index . $lang | safeHTML }}{{ end }}
+                {{ with index $entry.diagrams $eslot }}
+                  <div class="w-diagrams{{ if gt (len .) 1 }} w-diagrams-pair{{ end }}">
+                  {{ range . }}
+                    {{- $w := index .w $lang -}}
+                    {{- $h := index .h $lang -}}
+                    <div class="w-diagram" data-tex="{{ index .tex $lang }}">
+                      <div class="w-art"><img src="{{ index .svg $lang }}" width="{{ math.Ceil $w }}" height="{{ math.Ceil $h }}" style="--cd-size:{{ div (math.Round (mul (div $w 9.4) 100)) 100 }}em" alt="{{ if $zh }}图表与示意图{{ else }}Diagram{{ end }}" decoding="async"></div>
+                      {{ with .caption }}<div class="w-caption">{{ index . $lang | safeHTML }}</div>{{ end }}
+                    </div>
+                  {{ end }}
+                  </div>
+                {{ end }}
               </details>
             {{ end }}
           {{ end }}
         </div>
       </section>
     {{ end }}
+    {{ if $entry.stub }}
+      <aside class="w-stub-note">{{ if $zh }}本词条目前为核心定义与记号占位，具体算例、性质与跨篇推导将在后续迭代中补齐。{{ else }}Placeholder entry recording the core definition and notation; worked examples and properties will be expanded incrementally.{{ end }}</aside>
+    {{ end }}
     </div>
-    <aside class="w-margin" aria-label="{{ if $zh }}书中位置与相关词条{{ else }}Book locations and related entries{{ end }}">
+    <aside class="w-margin" id="sources" aria-label="{{ if $zh }}站内出处与相关词条{{ else }}Site sources and related entries{{ end }}">
+      {{ if $entry.locs }}
       <section class="m-loc">
         <h2><a href="{{ $root }}">{{ if $zh }}几何生象{{ else }}The Anima of Geometry{{ end }}</a></h2>
         {{ range $entry.locs }}
@@ -78,6 +122,20 @@
           </div>
         {{ end }}
       </section>
+      {{ end }}
+      {{ with $entry.sources }}
+      <section class="m-sources">
+        <h2>{{ if $zh }}站内讲义与笔记{{ else }}Site notes & references{{ end }}</h2>
+        {{ range . }}
+          {{- $href := index .url $lang -}}
+          {{- $isPdf := strings.Contains $href ".pdf" -}}
+          <div class="m-cite">
+            <span class="w-src-group">{{ index .group $lang }}</span>
+            <a href="{{ $href }}"{{ if $isPdf }} target="_blank" rel="noopener"{{ end }}>{{ index .label $lang }} {{ partial "notebook/icon.html" (dict "name" (cond $isPdf "arrow-up-right" "arrow-right")) }}</a>
+          </div>
+        {{ end }}
+      </section>
+      {{ end }}
       {{ with $entry.uses }}
         <section class="m-uses">
           <h2>{{ if $zh }}正文里的用法{{ else }}In the text{{ end }}</h2>
@@ -88,11 +146,13 @@
       {{ end }}
       <nav class="m-related" aria-label="{{ if $zh }}相关词条{{ else }}Related entries{{ end }}">
         <h2>{{ if $zh }}相关词条{{ else }}Related entries{{ end }}</h2>
+        <div class="w-chips">
         {{ range $entry.related }}
           {{ $r := index $lib.terms . }}{{ if not (in $entry.other .) }}
             <a href="/{{ $lang }}/wiki/{{ . }}/" data-next{{ if $r.other }} data-disambiguate{{ end }}>{{ index $r.title $lang }} {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a>
           {{ end }}
         {{ end }}
+        </div>
       </nav>
     </aside>
   </div>
@@ -109,8 +169,8 @@
       <div class="reference-label">Wiki · {{ index $r.title $lang2 }}</div>
       <h2 data-reference-title tabindex="-1">{{ index $r.title $lang }}</h2>
     </header>
-    <div class="prose m-preview"><p>{{ index (index $r.body 1) $lang | safeHTML }}</p>
-    <p>{{ index (index $r.body 2) $lang | safeHTML }}</p></div>
+    <div class="prose m-preview">{{ index (index $r.body 1) $lang | safeHTML }}
+    {{ if gt (len $r.body) 2 }}{{ index (index $r.body 2) $lang | safeHTML }}{{ end }}</div>
     <a href="/{{ $lang }}/wiki/{{ . }}/" class="reference-open">{{ if $zh }}读完整词条{{ else }}Read entry{{ end }}</a>
   </template>
 {{ end }}

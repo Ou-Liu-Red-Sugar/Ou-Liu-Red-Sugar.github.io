@@ -204,22 +204,23 @@ html[lang] body .geo :is(.plate-question,figcaption,.geo-quick,.geo-options) mat
 :is(.anima,.m-library,.m-preview,.a-ref) mtable[columnalign^="right left"][columnspacing^="0em"]>mtr>mtd>*{text-align:start}
 math .a-hat-base{padding-block-start:.04em}
 
-.anima .formula mtable.a-equations{math-style:normal}
-.anima .formula mtable.a-equations>mtr>mtd{padding:.19em .16em;text-align:left;vertical-align:baseline}
-.anima .formula mtable.a-equations>mtr>mtd:first-child{text-align:center;padding-left:0}
-.anima .formula mtable.a-equations>mtr>mtd:last-child{padding-inline-end:0}
+:is(.anima,.m-library) .formula mtable.a-equations{math-style:normal}
+:is(.anima,.m-library) .formula mtable.a-equations>mtr>mtd{padding:.19em .16em;text-align:left;vertical-align:baseline}
+:is(.anima,.m-library) .formula mtable.a-equations>mtr>mtd:first-child{text-align:center;padding-left:0}
+:is(.anima,.m-library) .formula mtable.a-equations>mtr>mtd:last-child{padding-inline-end:0}
 /* A nested matrix keeps centered entries, even on a continuation line. */
-.anima .formula mtable.a-equations mtable[columnalign^="center"]>mtr>mtd{padding-inline:.2em;text-align:center;text-align:-webkit-center}
-.anima .formula mtable.a-equations mtable[columnalign^="center"]>mtr>mtd>*{text-align:start}
+:is(.anima,.m-library) .formula mtable.a-equations mtable[columnalign^="center"]>mtr>mtd{padding-inline:.2em;text-align:center;text-align:-webkit-center}
+:is(.anima,.m-library) .formula mtable.a-equations mtable[columnalign^="center"]>mtr>mtd>*{text-align:start}
 
-.anima :is(.formula,.line-math,.a-atom) mtable.a-cascade{math-style:normal}
-.anima :is(.formula,.line-math,.a-atom) mtable.a-cascade>mtr>mtd{text-align:left;padding:.2em .08em}
-.anima :is(.formula,.line-math,.a-atom) mtable.a-cascade>mtr>mtd.continued{padding-inline-start:1.25em}
-.anima :is(.line-math,.a-atom) mtable.a-equations>mtr>mtd{padding:.18em .13em;text-align:left}
+:is(.anima,.m-library) :is(.formula,.line-math,.a-atom,.m-atom) mtable.a-cascade{math-style:normal}
+:is(.anima,.m-library) :is(.formula,.line-math,.a-atom,.m-atom) mtable.a-cascade>mtr>mtd{text-align:left;padding:.2em .08em}
+:is(.anima,.m-library) :is(.formula,.line-math,.a-atom,.m-atom) mtable.a-cascade>mtr>mtd.continued{padding-inline-start:1.25em}
+:is(.anima,.m-library) :is(.line-math,.a-atom,.m-atom) mtable.a-equations>mtr>mtd{padding:.18em .13em;text-align:left}
 /* Reflow uses the exact display size measured in the current viewport. */
-html[lang^=zh] .anima .b-text :is(.line-math,.a-atom).a-reflowed:not(.w-wide){display:block;text-align:center;margin:.32em auto;max-width:100%}
-html[lang^=zh] .anima .b-text :is(.line-math,.a-atom).a-reflowed>math{font-size:calc(1.13em * var(--fit,1))}
-.anima .b-text .formula.a-measured:not(.w-wide){overflow-y:visible;overflow-x:clip}
+:is(.anima .b-text,.m-library .m-text) :is(.line-math,.a-atom,.m-atom).a-reflowed:not(.w-wide){display:block;text-align:center;margin:.32em auto;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+html[lang^=zh] :is(.anima .b-text,.m-library .m-text) :is(.line-math,.a-atom,.m-atom).a-reflowed>math{font-size:calc(1.13em * var(--fit,1))}
+html[lang^=en] .m-library .m-text :is(.line-math,.m-atom).a-reflowed>math{font-size:calc(1em * var(--fit,1))}
+:is(.anima .b-text,.m-library .m-text) .formula.a-measured:not(.w-wide){overflow-y:visible;overflow-x:clip}
 
 /* Retain the surrounding math size, including when the base is a subscript. */
 math mrow.a-prime{font-size:inherit;position:relative;top:.285em}
@@ -234,6 +235,6 @@ math :is(.a-overline,.a-underline)>mo:last-child{font-size:0;color:transparent}
 math :is(msub,msup,msubsup)>mrow:first-child:has(>mi[mathvariant=normal]+mi[mathvariant=normal]){padding-inline-end:.075em}
 math :is(mover,munderover)>.a-equivalence{font-size:.81em;position:relative;top:.045em}
 
-.anima .b-text .formula :is(mtable.a-column-pairs,mtable.a-fenced)>mtr>mtd{padding:.14em .12em;text-align:left;vertical-align:baseline}
-.anima .b-text .formula mtable.a-column-pairs>mtr>mtd.continued{padding-inline-start:1.85em}
-.anima .b-text .formula mtable.a-column-pairs>mtr:nth-child(odd):not(:first-child)>mtd{padding-top:.5em}
+:is(.anima .b-text,.m-library .m-text) .formula :is(mtable.a-column-pairs,mtable.a-fenced)>mtr>mtd{padding:.14em .12em;text-align:left;vertical-align:baseline}
+:is(.anima .b-text,.m-library .m-text) .formula mtable.a-column-pairs>mtr>mtd.continued{padding-inline-start:1.85em}
+:is(.anima .b-text,.m-library .m-text) .formula mtable.a-column-pairs>mtr:nth-child(odd):not(:first-child)>mtd{padding-top:.5em}

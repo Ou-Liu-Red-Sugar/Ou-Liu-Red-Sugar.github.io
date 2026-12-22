@@ -1154,7 +1154,7 @@ export function mountSearchUI(root, options = {}) {
       { key: 'accounting', title: t('基础会计学原理', 'ACCOUNTING PRINCIPLES'), items: docs.filter(d => d.kind === 'accounting').slice(0, 6) },
       { key: 'topic', title: t('知识图谱主题节点', 'TOPIC NODES'), items: docs.filter(d => d.kind === 'topic').slice(0, 6) },
       { key: 'lecture', title: t('数学讲义', 'MATHEMATICS LECTURES'), items: docs.filter(d => d.kind === 'lecture').slice(0, 5) },
-      { key: 'wiki', title: t('数学 Wiki', 'MATHEMATICS WIKI'), items: docs.filter(d => d.kind === 'wiki').slice(0, 6) },
+      { key: 'wiki', title: t('Wiki', 'WIKI'), items: docs.filter(d => d.kind === 'wiki').slice(0, 6) },
       { key: 'blog', title: 'BLOG', items: docs.filter(d => d.kind === 'blog').slice(0, 4) },
       { key: 'planned', title: t('规划大纲', 'PLANNED ROADMAP'), items: docs.filter(d => d.kind === 'planned').slice(0, 6) },
     ];
@@ -1261,7 +1261,7 @@ export function mountSearchUI(root, options = {}) {
         { key: 'accounting', label: t('基础会计学原理', 'ACCOUNTING PRINCIPLES') },
         { key: 'topic', label: t('知识图谱节点', 'TOPIC NODES') },
         { key: 'lecture', label: t('数学讲义', 'MATHEMATICS') },
-        { key: 'wiki', label: t('数学 Wiki', 'MATHEMATICS WIKI') },
+        { key: 'wiki', label: t('Wiki', 'WIKI') },
         { key: 'blog', label: 'BLOG' },
         { key: 'planned', label: t('规划大纲', 'PLANNED ROADMAP') },
       ];
