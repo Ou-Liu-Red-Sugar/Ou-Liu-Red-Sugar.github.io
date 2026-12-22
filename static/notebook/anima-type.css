@@ -204,6 +204,9 @@ html[lang] body .geo :is(.plate-question,figcaption,.geo-quick,.geo-options) mat
 :is(.anima,.m-library,.m-preview,.a-ref) mtable[columnalign^="right left"][columnspacing^="0em"]>mtr>mtd>*{text-align:start}
 math .a-hat-base{padding-block-start:.04em}
 
+:is(.m-text,.m-preview) .formula mtable.a-identity{math-style:normal}
+:is(.m-text,.m-preview) mtable.a-identity>mtr>mtd{padding:.22em 0;text-align:left;vertical-align:baseline}
+:is(.m-text,.m-preview) mtable.a-fenced>mtr>mtd{padding:.16em .09em;text-align:left;vertical-align:baseline}
 :is(.anima,.m-library) .formula mtable.a-equations{math-style:normal}
 :is(.anima,.m-library) .formula mtable.a-equations>mtr>mtd{padding:.19em .16em;text-align:left;vertical-align:baseline}
 :is(.anima,.m-library) .formula mtable.a-equations>mtr>mtd:first-child{text-align:center;padding-left:0}

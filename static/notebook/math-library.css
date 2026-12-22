@@ -20,7 +20,7 @@
   text-align:center;margin:.82em 0;padding:.24em .45em;border-radius:7px;
   scrollbar-width:thin;scrollbar-color:var(--accent-line) transparent;
 }
-.m-library .formula math {font-size:calc(1.09em * var(--fit,1))}
+:is(.m-library,.m-preview) .formula math {font-size:calc(1.09em * var(--fit,1))}
 .m-title {padding:4px 0 24px}
 .m-title nav,.m-count,.m-trails,.m-related {display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 19px}
 .m-title nav {font-size:14px;font-weight:500;border-bottom:1px solid var(--rule-strong);padding-bottom:12px;margin-bottom:24px}
@@ -365,6 +365,9 @@ html[lang^=en] .w-part h2 {font-size:.94rem;font-weight:620;text-transform:upper
 }
 .m-aside[open] {padding-bottom:12px;border-color:color-mix(in srgb,var(--accent) 30%,var(--rule-strong))}
 .m-aside summary {display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font:560 .97rem/1.5 var(--sans);list-style:none}
+/* Mixed prose and MathML need one line box, not a flex column per token. */
+.m-aside summary:has(math) {display:block;position:relative;padding-block:.6em;padding-inline-end:1.55em}
+.m-aside summary:has(math) .ui-icon {position:absolute;inset-inline-end:0;top:calc(50% - .54em)}
 .m-aside summary::-webkit-details-marker {display:none}
 .m-aside[open] summary {border-bottom:1px solid var(--rule);margin-bottom:8px}
 .m-aside[open] summary .ui-icon {transform:rotate(180deg)}
@@ -488,6 +491,13 @@ html[lang^=en] .w-part h2 {font-size:.94rem;font-weight:620;text-transform:upper
   .m-entry .m-title .m-return {order:3;flex-basis:100%;min-height:30px}
   .m-entry .w-part:first-child {font-size:1.08rem;margin-bottom:18px;padding-bottom:16px}
   .w-part.w-def {padding:13px 14px 15px;border-radius:10px}
+  /* A display below a list label can use the label's gutter. Keep the
+     prose and numbering in place, and stay inside the definition card. */
+  .m-entry .m-text .formula {padding-inline:.1em;max-inline-size:none}
+  .m-entry .w-def {--display-gutter:.5em}
+  .m-entry .w-def>div {padding-inline:var(--display-gutter);margin-inline:calc(-1 * var(--display-gutter))}
+  .m-entry .w-def .formula {margin-inline:calc(-1 * var(--display-gutter))}
+  .m-entry .w-list>li>.formula:not(:first-child) {margin-inline-start:calc(-1.54em - var(--display-gutter,0em))}
   .w-diagram {padding:10px 10px}
   .m-aside {padding:2px 12px}
   .m-entry .m-text {font-size:1.02rem;line-height:1.88}

@@ -282,6 +282,7 @@ function pairedColumns(row,source){
 // products, scripts, nesting and TeX annotation are copied unchanged.
 function grouped(row,width){
   const copy=row.cloneNode(true);
+  const wiki=row.closest(".m-text,.m-preview");
   const sections=[row,...row.querySelectorAll("mrow")];
   const copies=[copy,...copy.querySelectorAll("mrow")];
   let changed=false;
@@ -289,15 +290,20 @@ function grouped(row,width){
     const part=sections[j],out=copies[j];
     if(!part.matches("mrow")||part.getBoundingClientRect().width<width*.84||out.querySelector(".a-fenced"))continue;
     const src=Array.from(part.children),dst=Array.from(out.children);
+    // A sum inside brackets may itself be an argument of a function.
+    // Keep any preceding multiplier and the function's own parentheses
+    // outside both lines.
+    const nested=wiki&&src[0]?.textContent==="("&&src.at(-1)?.textContent===")"&&
+      src.at(-2)?.textContent==="]"?src.findIndex(t=>t.localName==="mo"&&t.textContent==="["):-1;
     let open=-1,depth=0;
-    const bars=[],commas=[],ops=[];
-    for(let i=0;i<src.length;i++){
+    const bars=[],commas=[],ops=[],sums=[],colons=[];
+    for(let i=Math.max(0,nested);i<src.length-(nested>0?1:0);i++){
       const symbol=src[i];
       // A parenthesis bearing a power still closes its own inner pair.
       const base=/^ms(?:ub|up|ubsup)$/.test(symbol.localName)?symbol.firstElementChild:symbol;
       const s=base?.localName==="mo"?base.textContent.trim():"";
       if(/^[([{⟨⌊⌈]$/.test(s)){
-        if(depth===0){open=i;bars.length=commas.length=ops.length=0;}
+        if(depth===0){open=i;bars.length=commas.length=ops.length=sums.length=colons.length=0;}
         depth++;
       }else if(/^[)\]}⟩⌋⌉]$/.test(s)){
         if(depth===0||--depth||open<0)continue;
@@ -308,12 +314,21 @@ function grouped(row,width){
         let breaks=[];
         if(set&&bars.length===1){
           breaks=[bars[0],...commas.filter(x=>x>bars[0])];
+        }else if(wiki&&set&&colons.length===1){
+          // Keep the quantified condition together if it fits. Otherwise
+          // separate the clauses at the outer comma, never in an index.
+          const colon=colons[0],tail=commas.filter(c=>c>colon);
+          breaks=[tail.length===1?tail[0]:colon];
         }else if(set&&commas.length>2){
           breaks=[commas[Math.floor(commas.length/2)]];
         }else if(!set&&ops.length>0){
           breaks=ops;
         }else if(!set&&commas.length===1&&/Map|𝖬𝖺𝗉/.test(part.textContent)){
           breaks=commas;
+        }else if(wiki&&!set&&sums.length&&!commas.length){
+          const middle=(start.getBoundingClientRect().left+symbol.getBoundingClientRect().right)/2;
+          const distance=k=>Math.abs(src[k].getBoundingClientRect().left-middle);
+          breaks=[sums.reduce((a,b)=>distance(a)<distance(b)?a:b)];
         }
         if(!breaks.length)continue;
         const table=mathNode("mtable");
@@ -350,6 +365,8 @@ function grouped(row,width){
       }else if(depth===1){
         if(s==="|"||s==="∣")bars.push(i);
         if(s===",")commas.push(i+1);
+        if(s===":")colons.push(i+1);
+        if(/^[+−]$/.test(s)&&i>open+1&&!/^[+\-−=×⋅,]$/.test(src[i-1].textContent))sums.push(i);
         const base=symbol.localName==="mover"?symbol.firstElementChild.textContent:s;
         if(/^[⇉⇶⟶→]$/.test(base))ops.push(i);
       }
@@ -392,14 +409,104 @@ function fitSingleLine(box,row,width){
   }
   next.replaceWith(row);
 }
+// A long identity can have several sums on either side of the equals
+// sign. Measure complete terms, including their scripts, fractions and
+// underbraces. Only an outer binary operator can start a continuation.
+function wikiLines(row,width){
+  if(row.querySelector("mtable")||width<=0)return;
+  const tokens=Array.from(row.children),cuts=[{i:0,kind:"start"}];
+  let depth=0,operand=false;
+  for(const [i,token] of tokens.entries()){
+    if(space(token)){
+      if(!depth&&i&&token.localName==="mspace"&&parseFloat(token.getAttribute("width"))>=.98){
+        cuts.push({i,kind:"gap"});
+        operand=false;
+      }
+      continue;
+    }
+    let base=token;
+    while(base?.childElementCount&&(/^m(?:sub|sup|subsup|over|under|underover)$/.test(base.localName)||
+      base.localName==="mrow"&&base.childElementCount===1))base=base.firstElementChild;
+    const s=base?.localName==="mo"?base.textContent.trim().replace(/\u0338$/u,""):"";
+    if(/^[([{⟨⌊⌈]$/.test(s)){depth++;continue;}
+    if(/^[)\]}⟩⌋⌉]$/.test(s)){if(--depth<0)return;operand=true;continue;}
+    if(depth)continue;
+    const relation=/^[=≃≅≡≈≔<>≤≥≠⇔⇒⟺⟹↔⟷⟵←→⟶↦⟼⇄⇆⊂⊊⊆⊇⊋⊃∈]$/.test(s);
+    const sum=token===base&&/^[+−±∓]$/.test(s);
+    const product=/^[×⊗⊔⨿]$/.test(s)||token.localName==="mi"&&token.textContent==="/";
+    if(operand&&(relation||sum||product))cuts.push({i,kind:product?"product":sum?"sum":/^[⇔⇒⟺⟹]$/.test(s)?"implies":"relation"});
+    operand=!relation&&!sum&&!product&&!/^[,;:⋅∘∑∫∏]$/.test(s);
+  }
+  if(depth||cuts.length<2||cuts.length>48||cuts.at(-1).i===tokens.length-1)return;
+  const rect=tokens.map(t=>t.getBoundingClientRect());
+  const em=parseFloat(getComputedStyle(row).fontSize);
+  const left=cuts[1].kind==="relation"?rect[cuts[1].i].left-rect[0].left:0;
+  const align=left<width*.23&&left<4*em?left:0;
+  // Minimize the number of lines, then prefer balanced lines and breaks
+  // between identities. Keep a short left side with its first term.
+  const end=cuts.length;
+  cuts.push({i:tokens.length,cost:0});
+  for(let a=end-1;a>=0;a--){
+    const c=cuts[a];
+    let start=c.i;
+    while(space(tokens[start]))start++;
+    if(start>=tokens.length)return;
+    c.cost=Infinity;
+    let mixed=false;
+    for(let b=a+1;b<=end;b++){
+      const next=cuts[b];
+      let last=next.i-1;
+      while(space(tokens[last]))last--;
+      if(last<start)continue;
+      const span=rect[last].right-rect[start].left;
+      if(span>width*1.055&&b>a+1)break;
+      const indent=c.kind==="sum"?align+em:c.kind==="relation"?align:0;
+      const inset=Math.max(0,Math.min(indent,width-span));
+      const fill=(span+inset)/width;
+      let cost=next.cost+1+.8*(1-fill)**2+Math.max(0,fill-1)*8;
+      if(next.kind==="sum")cost+=.32;
+      if(next.kind==="product")cost+=1.5;
+      if(next.kind==="relation"&&(b===1&&align||cuts.slice(a+1,b).some(t=>t.kind==="gap")))cost+=1.2;
+      if(b>a+1&&cuts[b-1].kind==="implies")break;
+      if(b>a+1&&cuts[b-1].kind==="relation"&&c.kind==="sum")mixed=true;
+      if(mixed)cost+=1.8;
+      if(cost<c.cost)Object.assign(c,{cost,start,last,inset,next:b});
+    }
+  }
+  if(!Number.isFinite(cuts[0].cost)||cuts[0].next===end)return;
+  const table=mathNode("mtable");
+  table.classList.add("a-identity");
+  const indents={relation:align,sum:cuts[0].next===1?em:align+em};
+  for(let a=0;a<end;a=cuts[a].next){
+    const {kind,inset}=cuts[a];
+    if(kind in indents)indents[kind]=Math.min(indents[kind],inset);
+  }
+  for(let a=0;a<end;){
+    const {start,last,next,kind}=cuts[a],inset=indents[kind];
+    const line=mathNode("mtr"),cell=mathNode("mtd"),body=mathNode("mrow");
+    if(inset)cell.style.paddingInlineStart=(inset/em).toFixed(2)+"em";
+    for(const t of tokens.slice(start,last+1))body.append(t.cloneNode(true));
+    if(kind==="sum"||kind==="relation"){
+      const op=body.firstElementChild;
+      if(op.localName==="mo"){
+        op.setAttribute("form","infix");
+        op.setAttribute("lspace","0em");
+      }
+    }
+    cell.append(body);line.append(cell);table.append(line);
+    a=next;
+  }
+  return table;
+}
 function reflow(box,width=box.clientWidth){
   if(!width)return;
+  const size=getComputedStyle(box).fontSize;
   let rec=foldedMath.get(box);
-  if(rec&&rec.width===width)return;
+  if(rec&&rec.width===width&&rec.size===size)return;
   restoreMath(box);
   const row=box.querySelector(":scope>math>semantics")?.firstElementChild;
   if(!row)return;
-  rec={row,width};foldedMath.set(box,rec);
+  rec={row,width,size};foldedMath.set(box,rec);
   if(box.scrollWidth<=width+1)return;
   const compact=fitSingleLine(box,row,width);
   if(compact){
@@ -421,7 +528,9 @@ function reflow(box,width=box.clientWidth){
     if(diagram)attempt(diagram);
     else{
       const parts=terms(row,width);
-      attempt(parts?.aligned);
+      const lines=box.closest(".m-text,.m-preview")&&wikiLines(row,width-box.scrollWidth+row.getBoundingClientRect().width-3);
+      if(!lines||parts?.aligned?.childElementCount<=2)attempt(parts?.aligned);
+      if(!rec.table||(width-4)/box.scrollWidth<.91)attempt(lines);
       if(!rec.table||(width-4)/box.scrollWidth<.91)attempt(parts?.plain);
     }
   }else if(row.localName==="mtable"){
@@ -440,11 +549,30 @@ function reflow(box,width=box.clientWidth){
   }
   if((width-4)/box.scrollWidth<.855){
     attempt(grouped(rec.table||row,width));
+    if((width-4)/box.scrollWidth<.855&&rec.table?.querySelector(".a-fenced")&&box.closest(".m-text,.m-preview")){
+      // An inner sum only has the space left by the outer operators.
+      const cell=Math.max(...Array.from(rec.table.querySelectorAll(".a-fenced>mtr>mtd"),c=>c.getBoundingClientRect().width));
+      const inner=width-box.scrollWidth+cell;
+      if(inner>width*.5)attempt(grouped(rec.table,inner));
+    }
+  }
+  // Keep an indivisible product in a long numerator on one line. Use
+  // the native inline fraction style only for that fraction, never the
+  // entire display or its summation limits.
+  if((width-4)/box.scrollWidth<.855&&box.closest(".m-text,.m-preview")&&box.matches(".formula")){
+    const current=rec.table||row;
+    const fractions=Array.from(current.querySelectorAll("mfrac"));
+    const wide=fractions.findIndex(f=>f.getBoundingClientRect().width>width*.85);
+    if(wide>=0){
+      const next=current.cloneNode(true);
+      next.querySelectorAll("mfrac")[wide].setAttribute("displaystyle","false");
+      attempt(next);
+    }
   }
   // Some arrays miss the measure by less than one glyph. Never shrink
   // the entire chapter, and retain scrolling for a genuinely wide matrix.
   if(box.scrollWidth>width+1){
-    const scale=(width-4)/box.scrollWidth;
+    const scale=(width-(box.closest(".m-text,.m-preview")?2:4))/box.scrollWidth;
     if(scale>=.855)box.style.setProperty("--fit",Math.floor(scale*1000)/1000);
   }
   if(rec.table||box.style.getPropertyValue("--fit"))box.classList.add("a-reflowed");
@@ -452,16 +580,56 @@ function reflow(box,width=box.clientWidth){
 
 const running=new Set();
 let handle;
+// Browsers may break on either side of inline MathML, even directly
+// after an opening bracket. Extend the same no-break span used for a
+// trailing comma. Keep all punctuation in the prose, outside <math>.
+function bindWikiPunctuation(scope){
+  let words;
+  for(const math of scope.querySelectorAll(':is(.m-text,.m-preview) math:not([display=block])')){
+    if(math.closest("figure,svg"))continue;
+    let atom=math.closest(".m-atom")||math;
+    const before=atom.previousSibling,after=atom.nextSibling;
+    const open=before?.nodeType===3&&before.data.match(/[（「『【《“‘(\[]+$/u)?.[0];
+    const punctuation=/^[）」』】》”’)\]，。！？、；：,.?!;:]+/u;
+    let close=after?.nodeType===3&&after.data.match(punctuation)?.[0],label;
+    // Keep a short mathematical prefix with the word it qualifies
+    // (σ-代数). Do not group the rest of the sentence with it.
+    if(after?.nodeType===3&&after.data.startsWith("-")&&math.querySelector("semantics")?.firstElementChild?.textContent.length<=6){
+      if(/^-\p{Script=Han}/u.test(after.data)&&Intl.Segmenter){
+        words??=new Intl.Segmenter("zh",{granularity:"word"});
+        const word=words.segment(after.data.slice(1)).containing(0)?.segment;
+        if(word&&word.length<=4)close="-"+word+(after.data.slice(word.length+1).match(punctuation)?.[0]||"");
+      }else if(after.data==="-"&&after.nextSibling?.localName==="strong"&&/^\p{Script=Han}{1,4}$/u.test(after.nextSibling.textContent)){
+        close="-";label=after.nextSibling;
+      }
+    }
+    if(!open&&!close)continue;
+    if(atom===math){
+      atom=document.createElement("span");
+      atom.className="m-atom";
+      math.replaceWith(atom);
+      atom.append(math);
+    }
+    if(open)atom.prepend(before.splitText(before.length-open.length));
+    if(close){after.splitText(close.length);atom.append(after);}
+    if(label)atom.append(label);
+  }
+}
 function resize(){
   handle=null;
   const decisions=[],seen=new Set();
   for(const box of running){
     if(!box.isConnected||!box.clientWidth)continue;
     if(box.classList.contains("formula")){
-      if(box.closest(".anima,.m-library"))reflow(box);
+      if(box.closest(".anima,.m-library,.m-preview"))reflow(box);
       box.classList.add("a-measured");
       decisions.push([box,box.scrollWidth>box.clientWidth+1]);
       continue;
+    }
+    let available=box.clientWidth;
+    if(box.matches("li,summary,.w-caption")&&box.closest(".m-text,.m-preview")){
+      const style=getComputedStyle(box);
+      available-=Math.round(parseFloat(style.paddingLeft)+parseFloat(style.paddingRight));
     }
     for(const m of box.querySelectorAll('math:not([display=block])')){
       // An inline paragraph in a customized list has no client width.
@@ -472,11 +640,15 @@ function resize(){
       seen.add(m);
       const el=m.closest(".m-atom,.a-atom,.line-math")||m;
       const fitted=foldedMath.get(el);
-      if(fitted&&box.clientWidth===fitted.width)continue;
+      if(fitted&&available===fitted.width&&fitted.size===getComputedStyle(el).fontSize)continue;
       if(fitted)restoreMath(el);
       const tail=el===m?"":el.lastChild?.nodeType===3?el.lastChild.textContent:"";
-      const width=Math.max(m.getBoundingClientRect().width,m.scrollWidth)+(tail?parseFloat(getComputedStyle(el).fontSize)*tail.length+2:3);
-      decisions.push([el,width>box.clientWidth-.5,box.clientWidth]);
+      let width=Math.max(m.getBoundingClientRect().width,m.scrollWidth)+3;
+      if(el.matches(".m-atom")){
+        el.classList.remove("w-wide");
+        width=Math.max(width,el.getBoundingClientRect().width);
+      }else if(tail)width+=parseFloat(getComputedStyle(el).fontSize)*tail.length-1;
+      decisions.push([el,width>available-.5,available]);
     }
   }
   for(let [el,wide,limit] of decisions){
@@ -488,7 +660,7 @@ function resize(){
       el=outer;
     }
     el.classList.toggle("w-wide",wide);
-    if(wide&&limit&&el.closest(".b-text,.m-text")&&el.matches(".line-math,.a-atom,.m-atom")){
+    if(wide&&limit&&el.closest(".b-text,.m-text,.m-preview")&&el.matches(".line-math,.a-atom,.m-atom")){
       reflow(el,limit);
       // In WebKit an overlong inline formula can exclude its final Chinese
       // punctuation from scrollWidth until the formula itself fits.
@@ -549,6 +721,12 @@ function setBars(scope){
 function watch(scope){
   setPrimes(scope);
   setBars(scope);
+  // An underbrace is an accent. At script size Chromium may draw only
+  // half of the extensible glyph under a long expression.
+  for(const mark of scope.querySelectorAll(":is(.m-text,.m-preview) munder>mo:last-child")){
+    if(mark.textContent==="⏟")mark.parentElement.setAttribute("accentunder","true");
+  }
+  bindWikiPunctuation(scope);
   for(const box of scope.querySelectorAll("p,li,summary,.w-caption,.formula,.b-title h3,.b-head :is(h1,h2,h3,h4)")){
     if(box.closest("figure,svg")||running.has(box)||!box.querySelector("math"))continue;
     running.add(box);
