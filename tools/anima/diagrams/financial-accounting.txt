@@ -80,3 +80,63 @@ caption: 盈利质量穿透漏斗：剔除常态化 Non-GAAP 加回项与应计�
   \draw[->, dashed, red!62!black, line width=0.65pt] (1.5,0.38) -- (f1.north);
   \draw[->, dashed, red!62!black, line width=0.65pt] (4.5,0.38) -- (f2.north);
 \end{tikzpicture}
+
+
+@ posting 1
+caption: 账簿流转闭环：原始凭证经会计分录过账至总账与明细账，对账核实后汇总为试算平衡表¦Accounting cycle flow: source documents recorded in journal entries post to general and subsidiary ledgers before trial-balance verification
+\begin{tikzpicture}[scale=0.88, transform shape, >=Stealth, every node/.style={font=\scriptsize}]
+  \node[draw=black!60, fill=black!4, rounded corners=3.5pt, minimum width=1.85cm, minimum height=0.92cm, align=center] (doc) at (0,0) {\textbf{«原始凭证¦Source Doc»}\\[1pt]«发票 / 验收单¦Invoice / Receipt»};
+  \node[draw=teal!65!black, fill=teal!8, rounded corners=3.5pt, minimum width=2.05cm, minimum height=0.92cm, align=center] (je) at (2.8,0) {\textbf{«会计分录¦Journal Entry»}\\[1pt]$\sum\mathrm{Dr}=\sum\mathrm{Cr}$};
+  \node[draw=teal!70!black, fill=teal!12, rounded corners=3.5pt, minimum width=2.05cm, minimum height=0.92cm, align=center] (gl) at (5.85,0.58) {\textbf{«总分类账¦General Ledger»}\\[1pt]«统驭科目余额¦Control Accts»};
+  \node[draw=black!60, fill=black!4, rounded corners=3.5pt, minimum width=2.05cm, minimum height=0.92cm, align=center] (sl) at (5.85,-0.58) {\textbf{«明细分类账¦Subledger»}\\[1pt]«客户 / 存货明细¦By Customer / SKU»};
+  \node[draw=red!62!black, fill=orange!9, rounded corners=3.5pt, minimum width=2.05cm, minimum height=0.92cm, align=center] (tb) at (8.95,0.58) {\textbf{«试算平衡表¦Trial Balance»}\\[1pt]$\sum\mathrm{Bal}_{\mathrm{Dr}}=\sum\mathrm{Bal}_{\mathrm{Cr}}$};
+  \draw[->, black!70, line width=0.75pt] (doc.east) -- (je.west);
+  \draw[->, teal!65!black, line width=0.75pt] (je.east) -- node[above left=-1pt] {«过账¦Post»} (gl.west);
+  \draw[->, black!65, line width=0.75pt] (je.east) -- (sl.west);
+  \draw[<->, dashed, red!62!black, line width=0.7pt] (gl.south) -- node[right=2pt] {«对账¦Reconcile»} (sl.north);
+  \draw[->, red!62!black, line width=0.75pt] (gl.east) -- (tb.west);
+\end{tikzpicture}
+
+@ cash-flow-statement 1
+caption: 现金流量表三分类桥接：经营、投资与筹资活动净现金流共同解释期初至期末货币资金变动¦Cash-flow statement three-activity bridge: operating, investing, and financing flows reconcile opening to closing cash
+\begin{tikzpicture}[scale=0.88, transform shape, >=Stealth, every node/.style={font=\scriptsize}]
+  \node[draw=black!65, fill=black!5, rounded corners=3.5pt, minimum width=1.65cm, minimum height=1.1cm, align=center] (c0) at (0,0) {\textbf{«期初现金¦Opening»}\\[2pt]$\mathrm{Cash}_{t-1}$};
+  \node[draw=teal!65!black, fill=teal!10, rounded corners=3.5pt, minimum width=1.95cm, minimum height=1.1cm, align=center] (ocf) at (2.45,0) {\textbf{«经营活动¦Operating»}\\[2pt]$+\mathrm{OCF}_t$};
+  \node[draw=red!62!black, fill=orange!10, rounded corners=3.5pt, minimum width=1.95cm, minimum height=1.1cm, align=center] (icf) at (4.95,0) {\textbf{«投资活动¦Investing»}\\[2pt]$+\mathrm{ICF}_t$};
+  \node[draw=black!60, fill=black!4, rounded corners=3.5pt, minimum width=1.95cm, minimum height=1.1cm, align=center] (cff) at (7.45,0) {\textbf{«筹资活动¦Financing»}\\[2pt]$+\mathrm{CFF}_t$};
+  \node[draw=teal!70!black, fill=teal!14, rounded corners=3.5pt, minimum width=1.65cm, minimum height=1.1cm, align=center] (c1) at (9.9,0) {\textbf{«期末现金¦Closing»}\\[2pt]$\mathrm{Cash}_{t}$};
+  \draw[->, line width=0.75pt] (c0) -- (ocf);
+  \draw[->, line width=0.75pt] (ocf) -- (icf);
+  \draw[->, line width=0.75pt] (icf) -- (cff);
+  \draw[->, teal!70!black, line width=0.8pt] (cff) -- (c1);
+\end{tikzpicture}
+
+@ cost-of-goods-sold 1
+caption: 存货成本池结转守恒：可供销售商品成本在已售商品销售成本（利润表）与期末留存存货（资产负债表）间切分¦Inventory cost-pool conservation: goods available for sale split into recognized COGS (income statement) and ending inventory (balance sheet)
+\begin{tikzpicture}[scale=0.88, transform shape, >=Stealth, every node/.style={font=\scriptsize}]
+  \node[draw=black!60, fill=black!4, rounded corners=3.5pt, minimum width=2.2cm, minimum height=0.82cm, align=center] (beg) at (0,0.55) {«期初存货¦Opening Inv» $\mathrm{Inv}_{t-1}$};
+  \node[draw=teal!65!black, fill=teal!8, rounded corners=3.5pt, minimum width=2.2cm, minimum height=0.82cm, align=center] (pur) at (0,-0.55) {«本期购产¦Purchases» $P_t$};
+  \node[draw=black!70, fill=black!6, rounded corners=4pt, minimum width=2.45cm, minimum height=1.2cm, align=center] (pool) at (3.55,0) {\textbf{«可供销售成本池¦Available for Sale»}\\[2pt]$\mathrm{Inv}_{t-1}+P_t$};
+  \node[draw=red!62!black, fill=orange!10, rounded corners=3.5pt, minimum width=2.65cm, minimum height=0.85cm, align=center] (cogs) at (7.45,0.55) {\textbf{«销售成本¦COGS»}\ ($\to$ «利润表¦P\&L»)};
+  \node[draw=teal!65!black, fill=teal!10, rounded corners=3.5pt, minimum width=2.65cm, minimum height=0.85cm, align=center] (end) at (7.45,-0.55) {\textbf{«期末存货¦Ending Inv»}\ ($\to$ «资产表¦BS»)};
+  \draw[->, line width=0.75pt] (beg.east) -- (pool.north west);
+  \draw[->, teal!65!black, line width=0.75pt] (pur.east) -- (pool.south west);
+  \draw[->, red!62!black, line width=0.8pt] (pool.east) -- (cogs.west);
+  \draw[->, teal!65!black, line width=0.8pt] (pool.east) -- (end.west);
+\end{tikzpicture}
+
+@ consolidated-statements 1
+caption: 控股合并与权属切分：100\% 逐项并入受控子公司并抵销内部交易，期末净资产与净利润再切分母公司股东与非控股权益¦Full consolidation and ownership split: 100\% subsidiary inclusion minus intercompany eliminations, allocated between parent owners and NCI
+\begin{tikzpicture}[scale=0.87, transform shape, >=Stealth, every node/.style={font=\scriptsize}]
+  \node[draw=teal!65!black, fill=teal!8, rounded corners=3.5pt, minimum width=2.15cm, minimum height=0.8cm, align=center] (p) at (0,0.55) {«母公司账表¦Parent Books» ($100\%$)};
+  \node[draw=teal!65!black, fill=teal!8, rounded corners=3.5pt, minimum width=2.15cm, minimum height=0.8cm, align=center] (s) at (0,-0.55) {«受控子公司¦Controlled Sub» ($100\%$)};
+  \node[draw=red!62!black, dashed, fill=orange!8, rounded corners=3.5pt, minimum width=2.25cm, minimum height=1.1cm, align=center] (el) at (3.45,0) {\textbf{«内部往来抵销¦Eliminations»}\\[1pt]«内部营收 / 未实现毛利¦Intragroup Sales / Profit»};
+  \node[draw=black!70, fill=black!5, rounded corners=4pt, minimum width=2.2cm, minimum height=1.1cm, align=center] (con) at (6.5,0) {\textbf{«合并财务报表¦Consolidated»}\\[1pt]$A,\ L,\ \mathrm{Rev},\ \mathrm{NI}$};
+  \node[draw=teal!70!black, fill=teal!12, rounded corners=3.5pt, minimum width=2.35cm, minimum height=0.8cm, align=center] (own) at (9.7,0.55) {«归属母公司股东¦Parent Share» ($c\%$)};
+  \node[draw=black!60, fill=black!6, rounded corners=3.5pt, minimum width=2.35cm, minimum height=0.8cm, align=center] (nci) at (9.7,-0.55) {«非控股权益¦NCI» ($(100-c)\%$)};
+  \draw[->, teal!65!black, line width=0.75pt] (p.east) -- (el.north west);
+  \draw[->, teal!65!black, line width=0.75pt] (s.east) -- (el.south west);
+  \draw[->, red!62!black, line width=0.75pt] (el.east) -- (con.west);
+  \draw[->, teal!70!black, line width=0.75pt] (con.east) -- (own.west);
+  \draw[->, black!65, line width=0.75pt] (con.east) -- (nci.west);
+\end{tikzpicture}

@@ -94,3 +94,72 @@ caption: 债券价格—收益率曲线 $B(y)$：一阶久期切线斜率 $-B_0 
   \draw[<->, red!62!black, line width=0.75pt] (4.30,0.808) -- (4.30,1.316) node[midway, right, text=red!62!black] {$+\tfrac{1}{2}B_0 C(\Delta y)^2$};
   \draw[dotted, black!50] (4.30,0) node[below] {$y_0+\Delta y$} -- (4.30,0.808);
 \end{tikzpicture}
+
+
+@ call-option 1
+caption: 看涨期权到期净损益：买方损失以权利金 $-c_0$ 封底并享有上行收益，被指派卖方承担上方敞口¦Call option net P\&L at expiry: buyer caps downside at premium $-c_0$ with uncapped upside; writer bears upside liability
+\begin{tikzpicture}[scale=0.83, >=Stealth, every node/.style={font=\scriptsize}]
+  \draw[->, black!75, line width=0.65pt] (0,0) -- (5.9,0) node[right] {$S_T$};
+  \draw[->, black!75, line width=0.65pt] (0,-2.0) -- (0,2.35) node[above] {«到期净损益¦Net P\&L»};
+  \draw[teal!65!black, line width=1.1pt] (0.35,-0.75) -- (2.5,-0.75) -- (5.1,1.85) node[right] {«买方¦Long» $(S_T-K)^+-c_0$};
+  \draw[red!62!black, dashed, line width=1.0pt] (0.35,0.75) -- (2.5,0.75) -- (5.1,-1.85) node[right] {«卖方¦Short» $c_0-(S_T-K)^+$};
+  \draw[dotted, black!55] (2.5,-0.75) -- (2.5,0.75);
+  \fill[black!75] (2.5,0) circle (1.5pt) node[above right] {$K$};
+  \fill[teal!65!black] (3.25,0) circle (1.6pt) node[below right] {$K+c_0$};
+  \node[left] at (0,-0.75) {$-c_0$};
+  \node[left] at (0,0.75) {$+c_0$};
+\end{tikzpicture}
+
+@ put-option 1
+caption: 看跌期权到期净损益：买方支付权利金 $p_0$ 锁定下方卖出保护，卖方收取权利金并承担下跌接货义务¦Put option net P\&L at expiry: buyer pays $p_0$ for downside floor below $K-p_0$; writer bears downside assignment risk
+\begin{tikzpicture}[scale=0.83, >=Stealth, every node/.style={font=\scriptsize}]
+  \draw[->, black!75, line width=0.65pt] (0,0) -- (5.9,0) node[right] {$S_T$};
+  \draw[->, black!75, line width=0.65pt] (0,-2.0) -- (0,2.35) node[above] {«到期净损益¦Net P\&L»};
+  \draw[teal!65!black, line width=1.1pt] (0.4,1.65) -- (2.8,-0.75) -- (5.3,-0.75) node[right] {«买方¦Long» $(K-S_T)^+-p_0$};
+  \draw[red!62!black, dashed, line width=1.0pt] (0.4,-1.65) -- (2.8,0.75) -- (5.3,0.75) node[right] {«卖方¦Short» $p_0-(K-S_T)^+$};
+  \draw[dotted, black!55] (2.8,-0.75) -- (2.8,0.75);
+  \fill[black!75] (2.8,0) circle (1.5pt) node[above right] {$K$};
+  \fill[teal!65!black] (2.05,0) circle (1.6pt) node[below left] {$K-p_0$};
+  \node[left] at (0,-0.75) {$-p_0$};
+  \node[left] at (0,0.75) {$+p_0$};
+\end{tikzpicture}
+
+@ gross-net-exposure 1
+caption: 多空组合敞口分解：总敞口 $(L+S)/\mathrm{NAV}$ 度量双边总杠杆，净敞口 $(L-S)/\mathrm{NAV}$ 度量方向性偏斜¦Long–short exposure split: gross exposure $(L+S)/\mathrm{NAV}$ measures total leverage while net $(L-S)/\mathrm{NAV}$ measures directional tilt
+\begin{tikzpicture}[scale=0.86, >=Stealth, every node/.style={font=\scriptsize}]
+  \draw[->, black!75, line width=0.65pt] (-3.6,0) -- (5.2,0) node[right] {«占净值比¦\% of NAV»};
+  \filldraw[draw=teal!65!black, fill=teal!13, rounded corners=1.5pt] (0,0.22) rectangle (4.2,0.82);
+  \node[text=teal!75!black] at (2.1,0.52) {«多头¦Long» $L/\mathrm{NAV}=110\%$};
+  \filldraw[draw=red!62!black, fill=orange!15, rounded corners=1.5pt] (-3.0,0.22) rectangle (0,0.82);
+  \node[text=red!65!black] at (-1.5,0.52) {«空头¦Short» $S/\mathrm{NAV}=80\%$};
+  \draw[black!80, line width=0.8pt] (0,-0.15) -- (0,0.98);
+  \draw[<->, black!70, line width=0.75pt] (-3.0,1.18) -- node[above=1.5pt] {«总敞口¦Gross Exposure» $=(L+S)/\mathrm{NAV}=190\%$} (4.2,1.18);
+  \draw[<->, teal!70!black, line width=0.85pt] (0,-0.55) -- node[below=2pt] {«净敞口¦Net» $=(L-S)/\mathrm{NAV}=+30\%$} (1.2,-0.55);
+\end{tikzpicture}
+
+@ risk-parity 1
+caption: 等资金配置与风险平价对比：股票高波动率主导等权资金组合的风险预算，风险平价改按边际风险贡献 $\mathrm{RC}_i$ 配平¦Equal-capital vs risk parity: equity volatility dominates a 50/50 dollar split, whereas risk parity equalizes risk contributions $\mathrm{RC}_i$
+\begin{tikzpicture}[scale=0.85, >=Stealth, every node/.style={font=\scriptsize}]
+  \node[font=\scriptsize\bfseries] at (1.9,1.65) {«50/50 等资金组合¦50/50 Capital Split»};
+  \filldraw[draw=teal!65!black, fill=teal!13] (0,0.85) rectangle (1.9,1.32);
+  \node at (0.95,1.085) {«股¦Eq» $50\%$};
+  \filldraw[draw=black!55, fill=black!8] (1.9,0.85) rectangle (3.8,1.32);
+  \node at (2.85,1.085) {«债¦Bd» $50\%$};
+  \node[left] at (-0.08,1.085) {«资金¦Cap»};
+
+  \filldraw[draw=red!62!black, fill=orange!16] (0,0.12) rectangle (3.35,0.59);
+  \node[text=red!65!black] at (1.675,0.355) {«股票风险贡献¦Equity Risk» $\approx 88\%$};
+  \filldraw[draw=black!55, fill=black!8] (3.35,0.12) rectangle (3.8,0.59);
+  \node[left] at (-0.08,0.355) {«风险¦Risk»};
+
+  \node[font=\scriptsize\bfseries] at (7.3,1.65) {«风险平价组合¦Risk-Parity Portfolio»};
+  \filldraw[draw=teal!65!black, fill=teal!13] (5.4,0.85) rectangle (6.35,1.32);
+  \node at (5.875,1.085) {$25\%$};
+  \filldraw[draw=black!55, fill=black!8] (6.35,0.85) rectangle (9.2,1.32);
+  \node at (7.775,1.085) {«债券¦Bonds» $75\%$};
+
+  \filldraw[draw=teal!65!black, fill=teal!13] (5.4,0.12) rectangle (7.3,0.59);
+  \node at (6.35,0.355) {$\mathrm{RC}_{\mathrm{eq}}=50\%$};
+  \filldraw[draw=black!60, fill=black!10] (7.3,0.12) rectangle (9.2,0.59);
+  \node at (8.25,0.355) {$\mathrm{RC}_{\mathrm{bd}}=50\%$};
+\end{tikzpicture}

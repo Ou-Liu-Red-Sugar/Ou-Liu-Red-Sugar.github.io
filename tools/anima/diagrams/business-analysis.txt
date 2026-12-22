@@ -105,3 +105,58 @@ caption: 跨公司三表对账网络：上游供应商的收入与应收账款�
   \draw[<->, black!70, line width=0.8pt] (ara.east) -- node[above=2pt] {«期末往来对表¦Stock Match»} (apb.west);
   \node[draw=red!62!black, fill=orange!10, text=red!65!black, rounded corners=3pt, inner sep=3.5pt] at (5.175,-1.52) {$\mathrm{Rev}_A,\Delta\mathrm{AR}_A\uparrow\uparrow\ \text{«而下游未承接¦without B intake»}\implies\text{«渠道塞货 / 虚构收入预警¦Channel Stuffing Alert»}$};
 \end{tikzpicture}
+
+
+@ step-cost 1
+caption: 阶梯成本与产能整档扩容：业务量跨越单班组或单产线上限 $Q_1,Q_2$ 时，资源整块增加令总成本阶梯式跳升¦Step-cost staircase across capacity thresholds: crossing block limits $Q_1,Q_2$ requires adding whole shifts or lines
+\begin{tikzpicture}[scale=0.84, >=Stealth, every node/.style={font=\scriptsize}]
+  \draw[->, black!75, line width=0.65pt] (0,0) -- (6.2,0) node[right] {«业务量¦Activity Volume» $Q$};
+  \draw[->, black!75, line width=0.65pt] (0,0) -- (0,3.65) node[above] {«期间成本¦Period Cost»};
+  \fill[teal!8] (0,0) rectangle (1.85,1.0);
+  \fill[teal!8] (1.85,0) rectangle (3.7,2.0);
+  \fill[teal!8] (3.7,0) rectangle (5.55,3.0);
+  \draw[teal!65!black, line width=1.2pt] (0,1.0) -- (1.85,1.0);
+  \draw[teal!65!black, line width=1.2pt] (1.85,2.0) -- (3.7,2.0);
+  \draw[teal!65!black, line width=1.2pt] (3.7,3.0) -- (5.55,3.0);
+  \draw[red!62!black, dashed, line width=0.85pt] (1.85,1.0) -- (1.85,2.0);
+  \draw[red!62!black, dashed, line width=0.85pt] (3.7,2.0) -- (3.7,3.0);
+  \fill[teal!65!black] (1.85,1.0) circle (1.6pt);
+  \draw[fill=white, draw=teal!65!black, line width=0.7pt] (1.85,2.0) circle (1.6pt);
+  \fill[teal!65!black] (3.7,2.0) circle (1.6pt);
+  \draw[fill=white, draw=teal!65!black, line width=0.7pt] (3.7,3.0) circle (1.6pt);
+  \draw[dotted, black!50] (1.85,0) node[below] {$Q_1$} -- (1.85,1.0);
+  \draw[dotted, black!50] (3.7,0) node[below] {$Q_2$} -- (3.7,2.0);
+  \node[above] at (0.92,1.02) {«1 班组¦1 Shift»};
+  \node[above] at (2.77,2.02) {«2 班组¦2 Shifts»};
+  \node[above] at (4.62,3.02) {«3 班组¦3 Shifts»};
+\end{tikzpicture}
+
+@ net-revenue-retention 1
+caption: 净收入留存率（$\mathrm{NRR}$）同队列桥接：仅追踪期初存量客户群的增购、缩减与流失，剔除当期新签客户收入¦Net revenue retention ($\mathrm{NRR}$) cohort waterfall: tracking expansion, contraction, and churn on starting customers while excluding new logos
+\begin{tikzpicture}[scale=0.85, >=Stealth, every node/.style={font=\scriptsize}]
+  \draw[->, black!75, line width=0.65pt] (-0.3,0) -- (8.8,0);
+  \filldraw[draw=black!60, fill=black!10] (0.2,0) rectangle (1.45,2.0);
+  \node[above] at (0.825,2.0) {$100$};
+  \node[below, align=center] at (0.825,-0.06) {«期初队列¦Start»};
+
+  \filldraw[draw=teal!65!black, fill=teal!16] (2.05,2.0) rectangle (3.3,2.75);
+  \node[above, text=teal!70!black] at (2.675,2.75) {$+24$};
+  \node[below, align=center] at (2.675,-0.06) {«增购¦Expand»};
+
+  \filldraw[draw=red!62!black, fill=orange!16] (3.9,2.45) rectangle (5.15,2.75);
+  \node[above, text=red!65!black] at (4.525,2.75) {$-5$};
+  \node[below, align=center] at (4.525,-0.06) {«降级¦Contract»};
+
+  \filldraw[draw=red!62!black, fill=red!14] (5.75,2.15) rectangle (7.0,2.45);
+  \node[above, text=red!65!black] at (6.375,2.45) {$-6$};
+  \node[below, align=center] at (6.375,-0.06) {«流失¦Churn»};
+
+  \filldraw[draw=teal!70!black, fill=teal!12] (7.55,0) rectangle (8.6,2.15);
+  \node[above, text=teal!75!black] at (8.075,2.15) {$\mathrm{NRR}=113\%$};
+  \node[below, align=center] at (8.075,-0.06) {«期末同群¦End Cohort»};
+
+  \draw[dotted, black!50] (1.45,2.0) -- (2.05,2.0);
+  \draw[dotted, black!50] (3.3,2.75) -- (3.9,2.75);
+  \draw[dotted, black!50] (5.15,2.45) -- (5.75,2.45);
+  \draw[dotted, black!50] (7.0,2.15) -- (7.55,2.15);
+\end{tikzpicture}

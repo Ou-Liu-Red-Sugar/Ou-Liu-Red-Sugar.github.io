@@ -110,3 +110,54 @@ caption: 公允倍数扇形与隐含增速反推：唯当 $\mathrm{RONIC}>\mathr
   \draw[dotted, red!62!black, line width=0.7pt] (0,3.21) node[left, text=red!62!black] {$M_{\mathrm{mkt}}$} -- (3.25,3.21) -- (3.25,0) node[below, text=red!62!black] {$g_{\mathrm{imp}}$};
   \fill[red!62!black] (3.25,3.21) circle (1.7pt);
 \end{tikzpicture}
+
+
+@ dupont-analysis 1
+caption: 三因素 DuPont 分解：将净资产收益率 $\mathrm{ROE}$ 拆解为销售净利率、总资产周转率与财务杠杆乘数¦Three-factor DuPont decomposition: factoring $\mathrm{ROE}$ into net margin, asset turnover, and equity multiplier
+\begin{tikzpicture}[scale=0.88, >=Stealth, every node/.style={font=\scriptsize}]
+  \node[draw=teal!65!black, fill=teal!8, rounded corners=4pt, inner sep=5.5pt] (roe) at (0,0) {$\mathrm{ROE}=\dfrac{\mathrm{NI}}{\overline{E}}$};
+  \node[draw=teal!65!black, fill=teal!5, rounded corners=3.5pt, inner sep=4.5pt, align=center] (pm) at (-3.4,-1.55) {\textbf{«净利率¦Net Margin»}\\[2pt]$\dfrac{\mathrm{NI}}{\mathrm{Rev}}$};
+  \node[draw=black!60, fill=black!3, rounded corners=3.5pt, inner sep=4.5pt, align=center] (at) at (0,-1.55) {\textbf{«资产周转率¦Asset Turnover»}\\[2pt]$\dfrac{\mathrm{Rev}}{\overline{A}}$};
+  \node[draw=red!62!black, fill=orange!8, rounded corners=3.5pt, inner sep=4.5pt, align=center] (em) at (3.4,-1.55) {\textbf{«权益乘数¦Equity Multiplier»}\\[2pt]$\dfrac{\overline{A}}{\overline{E}}$};
+  \node at (-1.7,-1.55) {$\times$};
+  \node at (1.7,-1.55) {$\times$};
+  \draw[->, teal!65!black, line width=0.7pt] (pm.north) -- (roe.south west);
+  \draw[->, black!65, line width=0.7pt] (at.north) -- (roe.south);
+  \draw[->, red!62!black, line width=0.7pt] (em.north) -- (roe.south east);
+  \draw[teal!70!black, line width=0.65pt] (-4.35,-2.18) -- (-4.35,-2.34) -- (1.05,-2.34) -- (1.05,-2.18) node[midway, below=3pt] {$\mathrm{ROA}=\mathrm{NI}/\overline{A}\ \text{(«经营资产效率¦Asset Return»)}$};
+\end{tikzpicture}
+
+@ enterprise-value 1
+caption: 从普通股总市值到经营企业价值 $\mathrm{EV}$：加回优先索取权并扣除超额现金¦From common market capitalization to operating $\mathrm{EV}$: adding senior claims less excess cash
+\begin{tikzpicture}[scale=0.84, >=Stealth, every node/.style={font=\scriptsize}]
+  \filldraw[draw=teal!65!black, fill=teal!12] (0,0) rectangle (1.9,1.8);
+  \node[align=center] at (0.95,0.9) {\textbf{«普通股市值¦Market Cap»}\\[1pt]$E_{\mathrm{mkt}}$};
+  \filldraw[draw=red!62!black, fill=orange!14] (0,1.8) rectangle (1.9,2.85);
+  \node[align=center, text=red!65!black] at (0.95,2.325) {«有息债务¦Debt» $D$};
+  \filldraw[draw=black!60, fill=black!8] (0,2.85) rectangle (1.9,3.45);
+  \node[align=center] at (0.95,3.15) {$\mathrm{Pref}+\mathrm{NCI}$};
+  \node[below] at (0.95,-0.08) {«融资索取权总额¦Gross Claims»};
+
+  \filldraw[draw=black!50, dashed, fill=black!4] (3.4,2.85) rectangle (5.1,3.45);
+  \node[align=center, text=black!65] at (4.25,3.15) {$-\mathrm{Cash}_{\mathrm{ex}}$};
+  \filldraw[draw=teal!70!black, fill=teal!10] (3.4,0) rectangle (5.1,2.85);
+  \node[align=center, text=teal!75!black] at (4.25,1.425) {\textbf{«企业价值¦Enterprise Value»}\\[2pt]$\mathrm{EV}$};
+  \node[below] at (4.25,-0.08) {«核心经营业务定价¦Operating Business»};
+
+  \draw[->, black!70, line width=0.75pt] (2.05,1.75) -- node[above] {$-\mathrm{Cash}_{\mathrm{ex}}$} (3.25,1.75);
+  \draw[dashed, black!45] (1.9,2.85) -- (3.4,2.85);
+\end{tikzpicture}
+
+@ risk-reward-ratio 1
+caption: 买入价位置与风险收益比：同一基本面价值区间下，入场价 $P$ 下移同步压缩下行损失并放大上行空间¦Entry price and risk–reward ratio: a lower entry price $P$ simultaneously shrinks downside loss and expands upside gain
+\begin{tikzpicture}[scale=0.86, >=Stealth, every node/.style={font=\scriptsize}]
+  \draw[->, black!75, line width=0.7pt] (0,0) -- (9.4,0) node[right] {«每股价值¦Value / Share»};
+  \foreach \x/\lbl in {1.1/{$V_{\mathrm{bear}}$}, 3.3/{$P$}, 6.1/{$V_{\mathrm{base}}$}, 8.3/{$V_{\mathrm{bull}}$}} {
+    \draw[black!75, line width=0.75pt] (\x,-0.13) -- (\x,0.13);
+    \node[below=3pt] at (\x,-0.1) {\lbl};
+  }
+  \fill[red!65!black] (3.3,0) circle (2.0pt);
+  \draw[<->, red!62!black, line width=0.9pt] (1.1,0.52) -- node[above=2pt] {«下行情景损失¦Downside Loss» $P-V_{\mathrm{bear}}$} (3.25,0.52);
+  \draw[<->, teal!65!black, line width=0.9pt] (3.35,0.52) -- node[above=2pt] {«上行情景盈利¦Upside Gain» $V_{\mathrm{bull}}-P$} (8.3,0.52);
+  \node[draw=black!55, fill=black!3, rounded corners=3pt, inner sep=4pt] at (4.7,-0.92) {$\mathrm{Risk/Reward}=\dfrac{P-V_{\mathrm{bear}}}{V_{\mathrm{bull}}-P}\quad (\text{«未乘情景概率权重¦Unweighted by scenario probabilities»})$};
+\end{tikzpicture}
