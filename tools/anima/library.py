@@ -154,9 +154,12 @@ def normalize_display_punct(s):
     return re.sub(r"\$\$([^$]+?)\$\$\s*([，。；;,.])", repl, s)
 
 
-def format_inline(html_seg):
-    # Prose has already been escaped. Keep literal code and MathML (including
-    # its TeX annotation) out of the strong-emphasis pass.
+INLINE_LINK_RE = re.compile(r"\[\[([a-z0-9][a-z0-9-]{2,})(?:\|([^\]\n]+))?\]\]")
+
+
+def format_inline(html_seg, lang="zh", titles=None):
+    # Prose has already been escaped. Keep literal code, explicit Wiki links,
+    # and MathML (including its TeX annotation) out of the strong-emphasis pass.
     tokens = []
     def shield(m):
         token = m[0]
@@ -168,11 +171,24 @@ def format_inline(html_seg):
         tokens.append(token)
         return f"\x00M{len(tokens) - 1}\x00"
     masked = re.sub(r"<math\b.*?</math>|`([^`<\n]+)`", shield, html_seg, flags=re.S)
+    def link_shield(m):
+        slug = m[1]
+        raw_lbl = m[2].strip() if m[2] else escape(titles[slug][lang], quote=False)
+        lbl = re.sub(r"\*\*([^*\n]+?)\*\*", r"<strong>\1</strong>", raw_lbl)
+        token = (
+            f'<a href="/{lang}/wiki/{slug}/" data-reference="wiki-{slug}" '
+            f'data-no-preview aria-haspopup="dialog">{lbl}</a>'
+        )
+        tokens.append(token)
+        return f"\x00M{len(tokens) - 1}\x00"
+    masked = INLINE_LINK_RE.sub(link_shield, masked)
     masked = re.sub(r"\*\*([^*\n]+?)\*\*", r"<strong>\1</strong>", masked)
-    return re.sub(r"\x00M(\d+)\x00", lambda m: tokens[int(m.group(1))], masked)
+    while "\x00M" in masked:
+        masked = re.sub(r"\x00M(\d+)\x00", lambda m: tokens[int(m.group(1))], masked)
+    return masked
 
 
-def format_blocks(raw_html):
+def format_blocks(raw_html, lang="zh", titles=None):
     out, items, list_kind = [], [], None
     def flush():
         nonlocal list_kind
@@ -183,7 +199,7 @@ def format_blocks(raw_html):
             items.clear()
             list_kind = None
     for seg in raw_html.split("¶"):
-        seg = format_inline(seg.strip())
+        seg = format_inline(seg.strip(), lang, titles)
         if not seg:
             continue
         m_ol = re.match(r"^(\d+)\.\s+(.*)$", seg, flags=re.S)
@@ -238,14 +254,50 @@ def typeset_texts(items):
             d[l] = parts[2 * i + j]
 
 
+def load_glossary(entries):
+    gpath = here / "glossary_codes.tsv"
+    if not gpath.exists():
+        return [], []
+    items, compiled = [], []
+    seen_ids = set()
+    for no, line in enumerate(text(gpath).splitlines(), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        cols = line.split("\t")
+        assert len(cols) == 12, (no, len(cols), line)
+        gid, code, kind, pattern, full_en, title_zh, desc_zh, desc_en, slug, url, url_zh, url_en = [c.strip() for c in cols]
+        assert re.fullmatch(r"[a-z0-9-]+", gid) and gid not in seen_ids, (no, gid)
+        seen_ids.add(gid)
+        assert kind in ("abbr", "std"), (no, kind)
+        assert not slug or slug in entries, (no, gid, slug)
+        assert not re.search("[一-鿿]", full_en + " " + desc_en + " " + url_en), (no, gid)
+        rx = re.compile(pattern)
+        item = dict(
+            id=gid,
+            code=code,
+            kind=kind,
+            full=full_en,
+            title=pack(title_zh, full_en),
+            desc=pack(desc_zh, desc_en),
+            slug=slug,
+            url=url,
+            urlLabel=pack(url_zh, url_en) if url else None,
+        )
+        items.append(item)
+        compiled.append((item, rx))
+    return items, compiled
+
+
 def build(preview=False):
     rows, pages, selected = catalog.assemble()
     entries = senses(rows, pages)
     topics = defaultdict(list)
     snippets = []
     seen = set()
+    raw_blobs = {}
 
-    def plain(s):
+    def plain(s, lang="zh"):
+        s = INLINE_LINK_RE.sub(lambda m: (m[2].strip() if m[2] else entries[m[1]]["title"][lang]), s)
         s = re.sub(r"`([^`\n]+)`", r"\1", s).replace("$", "").replace("**", "")
         s = re.sub(r"(?:^|¶)\s*(?:•|\d+\.)\s*", " ", s)
         return re.sub(r"\s+", " ", s.replace("¶", " ")).strip()
@@ -258,11 +310,22 @@ def build(preview=False):
             assert key not in seen and key not in refs and len(body) in (2, 5), (key, len(body))
             assert refs and len(refs) == len(set(refs)) and all(k in entries for k in refs), (key, refs)
             entry = entries[key]
+            for p in body:
+                assert not re.search(r"\[\[[a-z0-9][a-z0-9-]{2,}(?:\|[^\]\n]+)?\]\]s\b", p["en"]), (key, "plural suffix outside [[...]] link", p["en"])
+                for l in languages:
+                    for m in INLINE_LINK_RE.finditer(p[l]):
+                        target = m[1]
+                        assert target in entries and target != key, (key, "invalid inline link", target)
+                        if target not in refs and target not in entry["other"]:
+                            refs.append(target)
+            raw_blobs[key] = " ".join(
+                [entry["title"]["zh"], entry["title"]["en"], *entry["aliases"], *(p["zh"] + " " + p["en"] for p in body)]
+            )
             is_stub = len(body) == 2
-            entry.update(cat=cat, domain=dom, stub=is_stub, related=refs, body=body, extra=[], uses=[])
-            entry["lead"] = {l: plain(body[0][l]) for l in languages}
+            entry.update(cat=cat, domain=dom, stub=is_stub, related=refs, body=body, extra=[], uses=[], codes=[])
+            entry["lead"] = {l: plain(body[0][l], l) for l in languages}
             entry["text"] = {
-                l: " ".join([*entry["title"].values(), *entry["aliases"], *(plain(p[l]) for p in body)])
+                l: " ".join([*entry["title"].values(), *entry["aliases"], *(plain(p[l], l) for p in body)])
                 for l in languages
             }
             topics[cat].append(key)
@@ -285,9 +348,31 @@ def build(preview=False):
             assert not entry["stub"], f"Stub entry {key} cannot carry supplements until expanded"
             assert 2 <= len(body), key
             entry["extra"].append(dict(title=body[0], body=body[1:]))
+            for p in body[1:]:
+                assert not re.search(r"\[\[[a-z0-9][a-z0-9-]{2,}(?:\|[^\]\n]+)?\]\]s\b", p["en"]), (key, "plural suffix outside [[...]] link", p["en"])
+                for l in languages:
+                    for m in INLINE_LINK_RE.finditer(p[l]):
+                        target = m[1]
+                        assert target in entries and target != key, (key, "invalid inline link", target)
+                        if target not in entry["related"] and target not in entry["other"]:
+                            entry["related"].append(target)
             for l in languages:
-                entry["text"][l] += " " + " ".join(plain(p[l]) for p in body)
+                entry["text"][l] += " " + " ".join(plain(p[l], l) for p in body)
+            raw_blobs[key] += " " + " ".join(p["zh"] + " " + p["en"] for p in body)
             snippets.extend(body)
+    glossary_items, compiled_glossary = load_glossary(entries)
+    for key, entry in entries.items():
+        if entry["domain"] in ("investing", "accounting") and compiled_glossary:
+            blob = raw_blobs.get(key, "")
+            hits = []
+            for item, rx in compiled_glossary:
+                m = rx.search(blob)
+                if m or item["slug"] == key:
+                    pos = -1 if item["slug"] == key else m.start()
+                    tier = 0 if item["slug"] == key else (1 if item["kind"] == "abbr" else 2)
+                    hits.append((tier, pos, item["id"]))
+            hits.sort()
+            entry["codes"] = [gid for _, _, gid in hits]
     diagrams = set()
     for line in text(here / "illustrations.txt").splitlines():
         if not line or line.startswith("#"):
@@ -358,14 +443,21 @@ def build(preview=False):
     for cap in diagram_captions:
         for l in languages:
             cap[l] = inline_punct.sub(r'<span class="m-atom">\1\2</span>', cap[l])
+    titles_map = {k: e["title"] for k, e in entries.items()}
     for entry in entries.values():
         parts = entry["body"] + [p for extra in entry["extra"] for p in extra["body"]]
         for part in parts:
             for l in languages:
                 part[l] = inline_punct.sub(r'<span class="m-atom">\1\2</span>', part[l])
-                part[l] = format_blocks(part[l])
+                part[l] = format_blocks(part[l], l, titles_map)
     output = repo / "data" / "anima"
     output.mkdir(exist_ok=True, parents=True)
+    if glossary_items:
+        (output / "glossary.json").write_text(
+            json.dumps(glossary_items, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf8",
+            newline="\n",
+        )
     def save(file, values):
         data = ",\n".join(
             json.dumps(k) + ":" + json.dumps(v, ensure_ascii=False, separators=(",", ":"))

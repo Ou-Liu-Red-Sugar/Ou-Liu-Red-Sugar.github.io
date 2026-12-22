@@ -58,11 +58,14 @@ function passage(node) {
 }
 
 function linkTerms() {
-  // Only annotate relationships the author explicitly made, once per paragraph group.
+  // Only annotate relationships the author explicitly made, once per target entry.
   const peers = all("[data-next]:not([data-disambiguate])").map(a => {
     const name = a.textContent.trim().split(/（| \(/)[0].split(" / ")[0];
     return {name, url:a.href, slug:a.pathname.split("/").filter(Boolean).at(-1)};
   }).sort((a,b) => b.name.length - a.name.length);
+  const linkedSlugs = new Set(
+    all(".m-text a[data-reference]").map(a => (a.dataset.reference || "").replace(/^wiki-/, ""))
+  );
   const walk = document.createTreeWalker(q(".m-text"), NodeFilter.SHOW_TEXT);
   const nodes = [];
   while (walk.nextNode()) {
@@ -74,7 +77,7 @@ function linkTerms() {
     while (tail.length) {
       const hits = [];
       for (const peer of peers) {
-        if (linked.has(peer.name) || peer.name.length < 2) continue;
+        if (linked.has(peer.name) || linkedSlugs.has(peer.slug) || peer.name.length < 2) continue;
         if (peers.filter(p => p.name === peer.name).length > 1) continue;
         const escaped = peer.name.replace(/[.*+?^$(){}|[\]\\]/g,"\\$&");
         const match = new RegExp(zh ? escaped : "\\b" + escaped + "s?\\b","i").exec(tail.data);
@@ -93,6 +96,7 @@ function linkTerms() {
       a.setAttribute("aria-haspopup","dialog");
       word.replaceWith(a);
       linked.add(peer.name);
+      linkedSlugs.add(peer.slug);
     }
   }
 }
@@ -214,11 +218,67 @@ function wikiEntry() {
     onward.set("from",from.pathname+from.search+from.hash);
   }
   if (onward.size) {
-    for(const a of all("[data-next],.m-text a[data-reference],[data-illustration-link]")){
+    for(const a of all("[data-next],.m-text a[data-reference],[data-illustration-link],.w-gl-link")){
       const url=new URL(a.href);
       for(const [k,v] of onward)url.searchParams.set(k,v);
       a.href=url.href;
     }
+  }
+  const glossary = q("[data-glossary-dialog]");
+  if (glossary) {
+    const openers = all("[data-glossary-open]");
+    for (const btn of openers) btn.hidden = false;
+    const gInput = q("[data-glossary-query]", glossary);
+    const gTabs = all("[data-glossary-tab]", glossary);
+    const gItems = all("[data-gl-item]", glossary);
+    const gGroups = all("[data-glossary-group]", glossary);
+    const gEmpty = q("[data-glossary-empty]", glossary);
+    let activeTab = "all";
+    const filterGlossary = () => {
+      const words = (gInput?.value || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const card of gItems) {
+        const matchTab = activeTab === "all" ||
+          (activeTab === "here" ? card.dataset.glHere === "1" : card.dataset.glKind === activeTab);
+        const hay = card.dataset.glSearch || "";
+        const matchWords = words.every(w => hay.includes(w));
+        const ok = matchTab && matchWords;
+        card.hidden = !ok;
+        if (ok) shown++;
+      }
+      for (const grp of gGroups) {
+        grp.hidden = !all("[data-gl-item]:not([hidden])", grp).length;
+      }
+      if (gEmpty) gEmpty.hidden = shown > 0;
+    };
+    const openGlossary = () => {
+      if (!glossary.open) glossary.showModal();
+      filterGlossary();
+      if (gInput && !matchMedia("(pointer: coarse)").matches) gInput.focus({preventScroll:true});
+    };
+    for (const btn of openers) btn.addEventListener("click", openGlossary);
+    q("[data-glossary-close]", glossary)?.addEventListener("click", () => glossary.close());
+    glossary.addEventListener("click", e => {
+      if (e.target === glossary) glossary.close();
+    });
+    gInput?.addEventListener("input", filterGlossary);
+    for (const tab of gTabs) {
+      tab.addEventListener("click", () => {
+        activeTab = tab.dataset.glossaryTab;
+        for (const t of gTabs) t.setAttribute("aria-pressed", String(t === tab));
+        filterGlossary();
+      });
+    }
+    document.addEventListener("keydown", e => {
+      if ((e.key === "g" || e.key === "G") && !e.metaKey && !e.ctrlKey && !e.altKey && !e.isComposing &&
+        !e.target.closest("input,select,textarea,dialog,[contenteditable]")) {
+        // Defer single-key G only when not followed by chord navigation; Shift+G or toolbar click opens immediately.
+        if (e.shiftKey) {
+          e.preventDefault();
+          openGlossary();
+        }
+      }
+    });
   }
   const home=q(".m-return:not([hidden])")||back;
   q("a",end).href=home.href;
