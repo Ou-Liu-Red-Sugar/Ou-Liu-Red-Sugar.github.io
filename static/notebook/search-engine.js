@@ -228,6 +228,26 @@ function fetchJSON(path) {
   return searchFiles.get(path);
 }
 
+// The small directory and full text both use the same glossary codes.
+// Prefer matching case (Dr vs DR), but accept IAS38 in place of IAS 38.
+const titleKey = value => normalize(value).replace(/\s+/g, '');
+const compactCode = value => value.normalize('NFKC').replace(/[\s.‐‑‒–—-]+/g, '');
+const glossaryKeys = codes => (codes || []).flatMap(s => s.split(/\s*·\s*|\s+\/\s+/)).map(compactCode);
+function glossaryScore(keys, query) {
+  if (!keys?.length) return 0;
+  const code = compactCode(query);
+  if (keys.includes(code)) return 160;
+  return keys.some(key => key.toLowerCase() === code.toLowerCase()) ? 155 : 0;
+}
+
+function indexTitles(rows) {
+  return rows.map(term => ({
+    ...term,
+    names: [term.zh, term.en, ...term.aliases].map(titleKey),
+    glossaryKeys: glossaryKeys(term.glossary),
+  }));
+}
+
 async function sitePagesFor(lang) {
   const index = document.getElementById('site-search-' + lang);
   const pages = await fetchJSON(index.content);
@@ -237,7 +257,7 @@ async function sitePagesFor(lang) {
     const wiki = row.url.includes('/wiki/');
     return {
       ...row, lang, summary:plain.trim().slice(0, 220), kind:wiki ? 'wiki' : 'page',
-      ...(wiki && {wikiCodes:normalize(codes).split(' ').filter(Boolean)}),
+      ...(wiki && {wikiCodes:normalize(codes).split(' ').filter(Boolean), glossaryKeys:glossaryKeys(row.glossary)}),
     };
   });
 }
@@ -457,8 +477,11 @@ export function scoreDocument(doc, rawQuery) {
   if (doc.kind === 'wiki' && (doc._title === cleaned || doc.pairedTitle === cleaned)) {
     return { score: doc._title === cleaned ? 180 : 170, matchType: 'exact', matchedHeading: null, highlights: [cleaned] };
   }
-  if (doc.kind === 'wiki' && doc.wikiAliases?.includes(cleaned)) {
-    return { score: 155, matchType: 'exact', matchedHeading: null, highlights: [cleaned] };
+  if (doc.kind === 'wiki') {
+    const score = glossaryScore(doc.glossaryKeys, rawQuery);
+    if (score || doc.wikiAliases?.includes(cleaned)) {
+      return { score: score || 155, matchType: 'exact', matchedHeading: null, highlights: [cleaned] };
+    }
   }
   // Support explicit node filter syntax: "node:D" or "#D"
   const rawTokens = cleaned.split(/\s+/).filter(Boolean);
@@ -858,6 +881,12 @@ export function mountSearchUI(root, options = {}) {
   let activeHighlights = [];
   let lastCompositionEndAt = null;
   let searchTimer = 0;
+  let titles = [];
+  let selectedUrl = '';
+  options.wikiTitles?.then(rows => {
+    titles = indexTitles(rows);
+    if (!workspace || workspace.incomplete) render(true);
+  });
 
   function syncUrlAndControls() {
     const qVal = input.value.trim();
@@ -1046,6 +1075,7 @@ export function mountSearchUI(root, options = {}) {
     }
     const clamped = Math.max(0, Math.min(nextIndex, renderedItems.length - 1));
     activeIndex = clamped;
+    if (scrollIntoView) selectedUrl = renderedItems[activeIndex].doc.url;
     const rows = [...resultsEl.querySelectorAll('a.search-result[data-search-index]')];
     rows.forEach(row => {
       const isAct = Number(row.dataset.searchIndex) === activeIndex;
@@ -1098,6 +1128,7 @@ export function mountSearchUI(root, options = {}) {
       if (activeIndex !== flatIndex) setActiveIndex(flatIndex, false);
     });
     a.addEventListener('focus', () => {
+      selectedUrl = doc.url;
       if (activeIndex !== flatIndex) setActiveIndex(flatIndex, false);
     });
     a.addEventListener('click', () => {
@@ -1221,12 +1252,37 @@ export function mountSearchUI(root, options = {}) {
     }
   }
 
-  function render() {
+  function titleHits(query, lang) {
+    const key = titleKey(query);
+    const langs = (lang === 'all' ? ['zh', 'en'] : [lang]).filter(language =>
+      !workspace?.docs.some(d => d.kind === 'wiki' && d.lang === language));
+    const hits = [];
+    if (!langs.length) return hits;
+    for (const term of titles) {
+      const code = glossaryScore(term.glossaryKeys, query);
+      if (!code && !term.names.some(name => name.includes(key))) continue;
+      for (const language of langs) {
+        const ref = nearby.get(term.slug);
+        const doc = {
+          kind: 'wiki', lang: language, title: term[language],
+          summary: code ? term.glossary.join(' · ') : (language === 'zh' ? term.en : term.zh),
+          url: '/' + language + '/wiki/' + term.slug + '/' + (ref?.search || ''),
+        };
+        const title = titleKey(doc.title);
+        const score = title === key ? 180 : code || (term.names.includes(key) ? 155 : title.startsWith(key) ? 105 : 62);
+        hits.push({doc, score, highlights: [query]});
+      }
+    }
+    if (lang === 'en') hits.sort((a, b) => a.doc.title.localeCompare(b.doc.title, 'en'));
+    return hits;
+  }
+
+  function render(keepSelection = false) {
     syncUrlAndControls();
-    if (!workspace) return;
+    if (!keepSelection) selectedUrl = '';
 
     const lang = langSelect ? langSelect.value : (zh ? 'zh' : 'en');
-    const langDocs = workspace.docs.filter(d => lang === 'all' || d.lang === 'all' || d.lang === lang)
+    const langDocs = (workspace?.docs || []).filter(d => lang === 'all' || d.lang === 'all' || d.lang === lang)
       .map(doc => {
         if (!nearby.size || doc.kind !== 'wiki') return doc;
         const ref = nearby.get(doc.url.split('/')[3]);
@@ -1234,16 +1290,17 @@ export function mountSearchUI(root, options = {}) {
       });
     const qText = input.value.trim();
 
-    if (!qText) {
+    if (!qText && workspace) {
       updateFilterCounts(langDocs.map(doc => ({ doc })));
       renderExploreState(langDocs);
       resultsEl.scrollTop = 0;
       return;
     }
 
-    const scoredAll = [];
+    const scoredAll = qText && (!workspace || workspace.incomplete) ? titleHits(qText, lang) : [];
     const code = normalize(qText).replace(/^(?:tag\s*[:：]?\s*|#)(?=g[a-z0-9]{3}$)/, '');
-    const byCode = workspace.wikiCodes.has(code);
+    const byCode = workspace?.wikiCodes.has(code);
+    const query = qText.replace(/^(ASC|ASU|IFRS|IAS|HKFRS|HKAS|CAS)(?=\d)/i, '$1 ');
     for (const doc of langDocs) {
       // Keep exact company and notebook results first. A known identifier
       // should retrieve only its linked entries in the Wiki tab.
@@ -1253,15 +1310,24 @@ export function mountSearchUI(root, options = {}) {
         }
         continue;
       }
-      const res = scoreDocument(doc, qText);
+      const res = scoreDocument(doc, query);
       if (res) scoredAll.push({ doc, ...res });
     }
     scoredAll.sort((a, b) => b.score - a.score || (a.doc.routeNumber || 999) - (b.doc.routeNumber || 999));
 
-    updateFilterCounts(scoredAll);
+    if (workspace) updateFilterCounts(scoredAll);
 
     const filtered = activeKind === 'all' ? scoredAll : scoredAll.filter(item => item.doc.kind === activeKind);
     renderedItems = [];
+    if (!workspace && !filtered.length) {
+      resultsEl.replaceChildren();
+      input.removeAttribute('aria-activedescendant');
+      inspectorEl?.replaceChildren();
+      if (statusEl) statusEl.textContent = titles.length && !qText && ['all','wiki'].includes(activeKind)
+        ? t('可先查 Wiki 词名、缩写或准则号', 'Search Wiki terms, codes or standards')
+        : t('正在载入全文索引…', 'Loading full text…');
+      return;
+    }
     const highlightBag = new Set(normalize(qText).split(/\s+/).filter(tok => tok.length >= 2 && !/^(?:node:|节点:|#)/i.test(tok)));
     filtered.slice(0, 12).forEach(it => it.highlights.forEach(h => highlightBag.add(h)));
     activeHighlights = [...highlightBag];
@@ -1290,7 +1356,7 @@ export function mountSearchUI(root, options = {}) {
       return;
     }
 
-    const capped = filtered.slice(0, 48);
+    const capped = filtered.slice(0, workspace ? 48 : 8);
     if (activeKind === 'all') {
       const groupOrder = [
         { key: 'fieldnotes', label: t('田野笔记', 'FIELDNOTES') },
@@ -1342,18 +1408,21 @@ export function mountSearchUI(root, options = {}) {
       frag.append(groupEl);
     }
 
+    const refocus = resultsEl.contains(document.activeElement);
     resultsEl.replaceChildren(frag);
     resultsEl.scrollTop = 0;
 
     const fuzzyCount = filtered.filter(i => i.matchType === 'fuzzy' || i.matchType === 'synonym').length;
     if (statusEl) {
-      statusEl.textContent = t(
+      statusEl.textContent = !workspace ? t('先显示 Wiki 词名，正在载入全文…', 'Wiki titles · Loading full text…') : t(
         `找到 ${filtered.length} 项${fuzzyCount ? `（含 ${fuzzyCount} 项模糊/关联匹配）` : ''}`,
         `${filtered.length} result${filtered.length === 1 ? '' : 's'}${fuzzyCount ? ` (${fuzzyCount} fuzzy)` : ''}`
       ) + (workspace.incomplete ? t(' · 部分索引未载入', ' · Partial index') : '');
     }
 
-    setActiveIndex(0, false);
+    const keep = selectedUrl ? renderedItems.findIndex(item => item.doc.url === selectedUrl) : -1;
+    setActiveIndex(Math.max(0, keep), keep >= 0);
+    if (refocus && keep >= 0) resultsEl.querySelector('[aria-selected=true]')?.focus();
     const hlTargets = [
       ...resultsEl.querySelectorAll('.search-hit-title, .search-hit-snippet'),
       ...(inspectorEl ? inspectorEl.querySelectorAll('.search-ins-title, .search-ins-summary, .search-ins-sections a') : []),
@@ -1439,17 +1508,14 @@ export function mountSearchUI(root, options = {}) {
     const language = langSelect?.value || (zh ? 'zh' : 'en');
     if (workspace && workspace.language !== 'all' && workspace.language !== language) {
       workspace = null;
-      resultsEl.replaceChildren();
-      if (inspectorEl) inspectorEl.replaceChildren();
+      for (const btn of kindButtons) btn.querySelector('.search-kind-count')?.remove();
     }
-    if (!workspace && statusEl) {
-      statusEl.textContent = t('正在载入索引与知识图谱…', 'Loading index & graph…');
-    }
+    if (!workspace) render();
     try {
       const next = await loadSearchWorkspace(language);
       if (langSelect && langSelect.value !== language) return;
       workspace = next;
-      render();
+      render(true);
     } catch {
       if (statusEl) {
         statusEl.textContent = t('搜索索引暂时不可用，请从目录继续阅读。', 'Search index is unavailable.');

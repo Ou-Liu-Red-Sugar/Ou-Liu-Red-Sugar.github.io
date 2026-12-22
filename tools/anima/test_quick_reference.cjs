@@ -7,6 +7,65 @@ const entry = require("../../data/anima/terms.json")["accounting-standards"];
 const wk = process.argv.includes("--webkit");
 const errors = [];
 
+async function checkSearch(page, lang) {
+  // Stall the large file, including across a language change. The small
+  // directory must be useful on its own and keep the keyboard selection.
+  const base = origin + "/" + lang + "/";
+  const dialog = page.locator("#search-dialog");
+  const input = dialog.locator("[data-search-input]");
+  const selected = dialog.locator('a.search-result[aria-selected="true"]');
+  const status = dialog.locator("[data-search-status]");
+  const search = async (query, slug, language = lang) => {
+    await input.fill(query);
+    await dialog.locator('a[aria-selected="true"][href="/' + language + '/wiki/' + slug + '/"]').waitFor();
+  };
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  await page.route("**/notebook/site-search-*.json", async route => {
+    await pending;
+    await route.fallback();
+  });
+  let directories = 0;
+  page.on("request", r => { if (r.url().includes("/notebook/wiki-titles.")) directories++; });
+  await page.goto(base);
+  assert.equal(directories, 0);
+  await page.keyboard.press("Control+k");
+  let target;
+  try {
+    await search("风险收益比", "risk-reward-ratio");
+    await search("(∞,1)-category", "infinity-one-category");
+    await search("Dr", "double-entry-bookkeeping");
+    await search("DR", "deferred-revenue");
+    await search("IAS38", "capitalization-expensing");
+    await search("ASC 606", "revenue-recognition");
+    assert.match(await status.textContent(), /Wiki/);
+    const other = lang === "zh" ? "en" : "zh";
+    await dialog.locator("[data-search-lang]").selectOption(other);
+    await search("ROIC", "roic", other);
+    await dialog.locator("[data-search-lang]").selectOption(lang);
+    await dialog.locator('[data-search-kind="blog"]').click();
+    assert.equal(await selected.count(), 0);
+    await dialog.locator('[data-search-kind="wiki"]').click();
+    await search("Nisnevich", lang === "zh" ? "distinguished-square" : "nisnevich-cover");
+    await input.press("ArrowDown");
+    target = await selected.getAttribute("href");
+  } finally {
+    release();
+  }
+  await dialog.locator(".search-kind-count").first().waitFor();
+  assert.equal(await selected.getAttribute("href"), target);
+  await search("Dr", "double-entry-bookkeeping");
+  await search("DR", "deferred-revenue");
+  await search("ASC606", "revenue-recognition");
+  await search("IAS 38", "capitalization-expensing");
+  await input.press("Escape");
+  await page.keyboard.press("Control+k");
+  await search("ROIC", "roic");
+  assert.equal(directories, 1);
+  await input.press("Enter");
+  await page.waitForURL(base + "wiki/roic/");
+}
+
 async function check(page, lang, width) {
   const base = origin + "/" + lang + "/";
   const sheet = page.locator("[data-glossary-dialog]");
@@ -165,6 +224,7 @@ async function check(page, lang, width) {
       const page = await open(browser, width, errors);
       try {
         await check(page, lang, width);
+        if (width < 700) await checkSearch(page, lang);
         console.log(wk ? "WebKit" : "Chromium", width, lang, "OK");
       } catch (error) {
         errors.push([width, lang, page.url(), error.stack].join(" "));

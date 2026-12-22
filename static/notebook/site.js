@@ -1084,8 +1084,15 @@ qa('[data-print]').forEach(b=>b.addEventListener('click',()=>window.print()));
 // Unified fuzzy search & knowledge-graph relation studio (modal command palette + standalone /search/ page).
 const searchDialog=q('#search-dialog'),searchInput=q('#search-query');
 // Keep the search engine and its index off the initial article and home loads.
-let searchDialogUI;
-const searchModule=()=>import(searchDialog.dataset.engine);
+let searchDialogUI, wikiTitles;
+function searchModule(){
+  // Start the small title list alongside the module, only on a search page
+  // or an explicit request to search. A failed list must not block full text.
+  const url=document.getElementById('wiki-titles')?.content;
+  if(url)wikiTitles??=fetch(url,{priority:'high'})
+    .then(r=>r.ok?r.json():[]).catch(()=>[]);
+  return import(searchDialog.dataset.engine);
+}
 if(searchDialog){
   searchDialog.addEventListener('close',()=>searchDialogUI?.clearHighlights());
   // A result can point at another node in the tree already on screen.
@@ -1109,7 +1116,7 @@ async function openSearch(){
   try {
     const {mountSearchUI}=await searchModule();
     searchDialogUI??=mountSearchUI(searchDialog,{
-      zh, mode:'dialog',
+      zh, mode:'dialog', wikiTitles,
       onNavigate(url){searchDialog.close();location.href=url;}
     });
     if(searchDialog.open)await searchDialogUI.ensureLoaded();
@@ -1217,7 +1224,7 @@ const searchPageRoot=q('[data-search-page]');
 if(searchPageRoot){
   const params=new URLSearchParams(location.search);
   searchModule().then(({mountSearchUI})=>{
-    const pageUI=mountSearchUI(searchPageRoot,{zh,mode:'page'});
+    const pageUI=mountSearchUI(searchPageRoot,{zh,mode:'page',wikiTitles});
     return pageUI.ensureLoaded(searchInputValue(), params.get('kind')||'all', params.get('lang')||null);
   }).catch(()=>{
     q('[data-search-status]',searchPageRoot).textContent=t('搜索加载失败，请刷新重试。','Reload to try search again.');

@@ -1,6 +1,13 @@
 {{- /* A search in one language still needs the other language's Wiki titles.
        Keep the public index.json intact. Notebook and reading pages already
        ship their own search records, so don't send their text twice. */ -}}
+{{- /* A small bilingual directory lets readers open a term while the full
+       text, reading list and notebook graph are still in flight. */ -}}
+{{- $titles := slice -}}
+{{- $codes := dict -}}
+{{- range site.Data.anima.glossary -}}
+  {{- $codes = merge $codes (dict .slug ((index $codes .slug | default slice) | append .code)) -}}
+{{- end -}}
 {{- range .Sites -}}
   {{- $lang := .Language.Lang -}}
   {{- $other := cond (eq $lang "zh") "en" "zh" -}}
@@ -15,9 +22,17 @@
       {{- $term := index site.Data.anima.terms . -}}
       {{- $refs := index site.Data.anima.crosslinks.filters . -}}
       {{- $row = merge $row (dict "aliases" (uniq $term.aliases) "translation" (index $term.title $other) "codes" (index $refs 1)) -}}
+      {{- with index $codes . -}}
+        {{- $row = merge $row (dict "glossary" .) -}}
+      {{- end -}}
+      {{- if eq $lang "zh" -}}
+        {{- $titles = $titles | append (dict "slug" . "zh" $term.title.zh "en" $term.title.en "aliases" (uniq $term.aliases) "glossary" (index $codes .)) -}}
+      {{- end -}}
     {{- end -}}
     {{- $pages = $pages | append $row -}}
   {{- end -}}
   {{- $file := resources.FromString (printf "notebook/site-search-%s.json" $lang) ($pages | jsonify) | fingerprint -}}
   <meta id="site-search-{{ $lang }}" name="site-search-{{ $lang }}" content="{{ $file.RelPermalink }}">
 {{- end -}}
+{{- $directory := resources.FromString "notebook/wiki-titles.json" ($titles | jsonify) | fingerprint -}}
+<meta id="wiki-titles" name="wiki-titles" content="{{ $directory.RelPermalink }}">
