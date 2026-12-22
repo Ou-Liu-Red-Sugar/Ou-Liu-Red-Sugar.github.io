@@ -88,3 +88,75 @@
 • **同为 $25\times$ 市盈率的两家企业经济含义截然相反**：设两家公司资本成本均为 $\mathrm{WACC}=9\%$。甲公司（如轻资产软件或高周转会员零售 `COST`）增量资本回报率 $\mathrm{RONIC}=30\%$、零负债且利润已足额扣除 $\mathrm{SBC}$，在 $g=6\%$ 稳态增长下只需留存 $6\%/30\%=20\%$ 的利润再投资即可兑现增长，公允经营倍数高达 $(1-0.20)/(0.09-0.06)=26.7\times$，以 $25\times$ 买入仍具折价；乙公司为重资产工业企业，$\mathrm{RONIC}=9\%=\mathrm{WACC}$（公允经营倍数上限仅为 $1/0.09=11.1\times$），但其背负高额有息债务且在推介材料中剔除了占净利润 $25\%$ 的 $\mathrm{SBC}$ 后将表观 Non-GAAP $\mathrm{P/E}$ 包装成 $25\times$，实则对应超过 $33\times$ 的真实股权自由现金流倍数，隐含严重泡沫与去杠杆脆弱性。¶• **用 Reverse DCF 快速证伪高估值叙事**：当某热门云软件公司交易在 $25\times$ 远期市销率（$\mathrm{EV/Sales}$）时，正向微调折现率争论目标价极易陷入主观臆断；代入成熟软件行业顶尖稳态税后营业利润率 $25\%$ 与 $\mathrm{WACC}=9\%$ 做隐含预期反推，立即可见当前市值要求其未来十年收入维持 $28\%$ 以上的年复合增长，只需将该隐含第十年营收与整个细分赛道全球潜在总预算（TAM）对表，即可客观判定市场预期是否已透支物理极限。¦• **Opposite economics behind two $25\times$ P/E stocks**: At $\mathrm{WACC}=9\%$, Firm A (an asset-light software firm or high-turnover retailer like `COST`) earning $\mathrm{RONIC}=30\%$ debt-free after full $\mathrm{SBC}$ deduction needs only $6\%/30\%=20\%$ reinvestment to grow at $g=6\%$, justifying $(1-0.20)/(0.09-0.06)=26.7\times$ so $25\times$ is attractively priced; Firm B earns $\mathrm{RONIC}=9\%=\mathrm{WACC}$ (justifying only $1/0.09=11.1\times$ operating profits), carries heavy debt, and strips out $\mathrm{SBC}$ equal to $25\%$ of earnings to report an optical $25\times$ Non-GAAP P/E—exceeding $33\times$ true equity FCF and embedding severe overvaluation.¶• **Falsifying bull narratives via Reverse DCF**: When a high-flying cloud stock trades at $25\times$ forward $\mathrm{EV/Sales}$, plugging a top-decile mature $\mathrm{NOPAT}$ margin of $25\%$ and $\mathrm{WACC}=9\%$ into Reverse DCF immediately reveals that the market price demands $>28\%$ compound annual revenue growth for a full decade, allowing direct falsification against total addressable industry spend.
 • **零超额回报下的增长无关性定理**：由公允倍数公式立见，当增量资本回报恰好等于资本成本（$\mathrm{RONIC}=\mathrm{WACC}$）时，分子 $(1-g/\mathrm{WACC})$ 与分母 $(\mathrm{WACC}-g)$ 严格约分，对任意增速 $g$ 恒有 $\mathrm{EV/NOPAT}_1 = 1/\mathrm{WACC}$；缺乏超额资本回报的增长只扩大资产规模而不抬升一分钱合理估值倍数，若 $\mathrm{RONIC}<\mathrm{WACC}$，增速 $g$ 越快公允倍数反而越低。¶• **财务杠杆对市盈率的非线性扭曲**：股权市盈率 $\mathrm{P/E}$ 混入了资本结构杠杆——当企业举借税后利率低于自身倒数市盈率（$r_d(1-\tau)<E/P$）的债务回购股份或扩表时，表观 $\mathrm{P/E}$ 会机械降低，但股权要求回报率 $r_e$ 与衰退期财务风险同步放大；跨公司横向估值对比必须先经企业价值桥接统一还原至无杠杆经营口径 $\mathrm{EV/NOPAT}$ 或 $\mathrm{EV/(EBITDA-CapEx_{\mathrm{maint}}-SBC)}$。¶• **Non-GAAP 调整与周期顶峰分母失真**：直接套用券商一致预期中的“调整后 $\mathrm{P/E}$”与粗糙 $\mathrm{EV/EBITDA}$ 存在两大高频陷阱——轻资产科技股剔除 $\mathrm{SBC}$ 后虚增了 $30\%$–$50\%$ 的表观盈利分母，重资产制造股在 $\mathrm{EBITDA}$ 中忽略了高昂的维持性设备重置 $\mathrm{CapEx}_{\mathrm{maint}}$，而大宗周期股在景气最高点暴赚的不可持续分母会把表观 $\mathrm{P/E}$ 压低至 $5\times$，引诱投资者在资本回报见顶回落前夜重仓买入。¦• **Growth irrelevance at $\mathrm{RONIC}=\mathrm{WACC}$**: Substituting $\mathrm{RONIC}=\mathrm{WACC}$ cancels growth identically to yield $\mathrm{EV/NOPAT}_1 = 1/\mathrm{WACC}$ for every $g$; growth without excess returns adds zero multiple expansion, and growth with $\mathrm{RONIC}<\mathrm{WACC}$ actively compresses justified multiples.¶• **Leverage distortion of headline P/E**: Debt financing at after-tax cost $r_d(1-\tau)<E/P$ mechanically lowers headline $\mathrm{P/E}$ while raising required equity return $r_e$ and financial fragility; cross-company comparisons must first unlever through the EV bridge to $\mathrm{EV/NOPAT}$ or $\mathrm{EV/(EBITDA-CapEx_{\mathrm{maint}}-SBC)}$.¶• **Non-GAAP add-backs and peak-cycle denominator traps**: Consensus Non-GAAP $\mathrm{P/E}$ inflates tech earnings denominators by excluding dilutive $\mathrm{SBC}$, raw $\mathrm{EV/EBITDA}$ ignores heavy maintenance $\mathrm{CapEx}$ in capital-intensive firms, and peak-cycle commodity profits compress optical $\mathrm{P/E}$ to $5\times$ right before earnings mean-revert downward.
 • **把主观价值猜测转化为客观跨栏检验**：将隐含预期反推与安全边际结合后，投资分析直接读出当前股价给企业设定的增长率与利润率跨栏高度，只在市场恐慌将跨栏压低至企业依靠既有竞争壁垒即可稳健跃过的位置时下注。¦• **Turning point forecasting into hurdle-height verification**: Combining implied-expectations inversion with margin of safety replaces fragile point-value guessing with an objective hurdle test—committing capital when temporary pessimism sets the market-implied growth and margin bar well below what the firm's competitive moat can reliably clear.
+
+@ compound-interest real-return compound-annual-growth-rate
+上一期的利息留在账户里，下一期也能赚到利息。¦Interest left in the account can earn interest in later periods.
+按复利计息时，每期的计息基数包括原来的本金和此前已经转入本金的利息。¦With compound interest, each period’s interest is calculated on the original principal plus the interest already added to it.
+
+@ compound-annual-growth-rate compound-interest total-shareholder-return
+期初值、期末值和年数都相同，各年的实际增幅也可以很不一样。¦Two series can start and end at the same values over the same number of years and still follow very different paths.
+复合年增长率是从起点增长到终点所需的恒定年增长率。设相隔 $n$ 年的两个正值为 $V_0$ 和 $V_n$，则 $$\mathrm{CAGR}=(V_n/V_0)^{1/n}-1.$$¦The compound annual growth rate is the constant yearly rate that would take the starting value to the ending value. For positive values $V_0$ and $V_n$ separated by $n$ years, $$\mathrm{CAGR}=(V_n/V_0)^{1/n}-1.$$
+
+@ real-return compound-interest hurdle-rate
+账户余额增加了，能买到的东西却可能变少。¦An account balance can rise while its purchasing power falls.
+实际收益率衡量购买力的变化。把名义收益率记为 $r$，同期通胀率记为 $\pi$，则 $$r_{\mathrm{real}}=\frac{1+r}{1+\pi}-1.$$¦The real return measures the change in purchasing power. For a nominal return $r$ and inflation rate $\pi$ over the same period, $$r_{\mathrm{real}}=\frac{1+r}{1+\pi}-1.$$
+
+@ total-shareholder-return dividend-yield share-repurchase
+只看股价涨跌，会漏掉持股期间收到的股息。¦A price chart alone can leave out dividends paid to shareholders.
+股东总回报把股价变动和股息等分配一并计入。常用的比较口径假定股息再投资，以期末持股价值相对期初投入的增幅表示。¦Total shareholder return combines price changes and distributions such as dividends. A common convention reinvests dividends and measures the percentage change in the value of the holding.
+
+@ dividend-yield total-shareholder-return share-repurchase
+每股现金股息相同，股价越低，股息率越高。¦For the same cash dividend per share, a lower share price gives a higher dividend yield.
+过去十二个月的股息率等于这段时间每股现金股息合计除以当前股价。用预计股息计算时，得到的是预期股息率。¦To calculate trailing dividend yield, divide cash dividends per share over the past twelve months by the current share price. A forward yield uses expected dividends.
+
+@ share-repurchase share-dilution capital-allocation
+公司回购股票后，继续持股的股东所占的份额可能增加。¦A buyback can increase the ownership stake of shareholders who keep their shares.
+股份回购指公司买回自己发行的股票。公司持有的库存股不计入流通在外股数。核算股数的净变化，还要计入同期新发行的股份和重新交付的库存股。¦A share repurchase occurs when a company buys back its own stock. Treasury shares are excluded from shares outstanding. The net change in shares outstanding also reflects new issues and shares reissued during the period.
+
+@ share-dilution share-repurchase stock-based-compensation
+手里的股数没变，在公司所占的份额却变小了。¦An investor can own the same number of shares and a smaller fraction of the company.
+公司增发同类股份时，原股东若没有按原持股比例认购足够的新股，持股比例就会下降。这种比例变化称为股权稀释。¦Ownership dilution occurs when a company issues more shares of the same class and an existing holder acquires less than the amount needed to maintain the original percentage stake.
+
+@ market-capitalization enterprise-value price-earnings-ratio
+股价只给一股标了价。¦A stock quote gives the price of one share.
+普通股总市值等于每股市价乘以流通在外的普通股股数。不同类别的普通股若分别定价，就按各自的价格和股数计算后相加。¦Market capitalization is the market price per share times the number of common shares outstanding. If several classes trade at different prices, calculate each class separately and add the values.
+
+@ enterprise-value market-capitalization net-debt enterprise-value-bridge
+两家公司的股票总市值相同，借款和超额现金的差异仍会影响经营业务的估值。¦Two companies with the same market capitalization can have different operating values because their debt and excess cash differ.
+企业价值从各类资本提供者的角度衡量公司经营业务的价值。从普通股市值推算时，通常加上有息债务、优先股和非控股权益的价值，再扣除超额现金等非经营资产。¦Enterprise value measures the value of operations attributable to all capital providers. A common estimate starts with the market value of common equity, adds interest-bearing debt, preferred equity and noncontrolling interests, and subtracts excess cash and other nonoperating assets.
+
+@ net-debt enterprise-value interest-coverage
+两家公司借款一样多，手头能用来还债的现金可能相差很远。¦Two companies that owe the same amount can have very different amounts of cash available for repayment.
+净负债通常等于有息债务减去现金及现金等价物。分析偿债能力时，要查清其中有多少现金受限，实际不能用于还债。¦Net debt commonly equals interest-bearing debt less cash and cash equivalents. When assessing debt service, check whether restrictions prevent the use of some of that cash.
+
+@ return-on-equity dupont-analysis roic
+本期每一元普通股股东权益平均为股东赚了多少利润？¦How much profit did the company earn per dollar of common equity during the period?
+按普通股口径计算，净资产收益率等于本期归属于普通股股东的净利润除以同期平均普通股股东权益。¦Return on common equity is net income available to common shareholders divided by average common shareholders’ equity for the same period.
+
+@ dupont-analysis return-on-equity net-profit-margin
+净资产收益率提高，可能来自利润率上升，也可能来自杠杆上升。¦A rise in return on equity can come from higher margins or greater leverage.
+三因素杜邦分析把净资产收益率表示为净利率、总资产周转率和权益乘数的乘积。计算普通股股东的回报时，净利率用归属于普通股股东的净利润除以营业收入，周转率用营业收入除以平均总资产，权益乘数用平均总资产除以平均普通股股东权益。¦The three-factor DuPont identity expresses return on equity as net profit margin times asset turnover times the equity multiplier. For common equity, the margin uses net income available to common shareholders divided by revenue. Turnover is revenue divided by average assets. The multiplier is average assets divided by average common equity.
+
+@ nopat roic invested-capital
+两家经营情况相同的企业，举债较多的一家通常要多付利息。¦Two otherwise similar businesses can pay different amounts of interest because one borrows more.
+税后经营利润衡量扣除经营所得税、尚未扣除融资成本的经营成果。若调整后的营业利润为 $P$，经营所得税率为 $t$，常用的估算式是 $\mathrm{NOPAT}=P(1-t).$¦Net operating profit after tax measures operating earnings after tax and before financing costs. For adjusted operating profit $P$ and an operating tax rate $t$, a common estimate is $\mathrm{NOPAT}=P(1-t).$
+
+@ price-earnings-ratio earnings-per-share price-book-ratio
+股价相当于每股收益的多少倍？¦How much are investors paying for each dollar of earnings?
+市盈率等于股价除以每股收益。用过去十二个月的每股收益算出的是滚动市盈率，用未来一段期间的盈利预测算出的是预期市盈率。¦The price-to-earnings ratio is the share price divided by earnings per share. Trailing P/E uses the past twelve months of earnings. Forward P/E uses a forecast for a specified period.
+
+@ price-book-ratio price-earnings-ratio return-on-equity
+市净率把股票的市场价格同账面净资产放在一起比较。¦The price-to-book ratio compares market value with book equity.
+用普通股市值除以归属于普通股股东的账面权益，就得到市净率。若公司只有一类普通股，也可以用股价除以每股账面净资产。¦Divide the market value of common stock by the book value of equity attributable to common shareholders. For a single class of common stock, this is also the share price divided by book value per share.
+
+@ ev-to-ebitda enterprise-value ebitda
+EV/EBITDA 相近的两家企业，每年为维持生产必须花的钱可能差很多。¦Companies trading at similar EV/EBITDA multiples may have very different costs of maintaining production.
+这个倍数用企业价值除以同一业务范围的息税折旧摊销前利润。分母加回了折旧和摊销，也没有扣除购置设备的现金支出。¦This multiple is enterprise value divided by EBITDA for the same operations. EBITDA adds back depreciation and amortization and makes no deduction for cash spent on equipment.
+
+@ hurdle-rate real-return wacc-and-discount-rate
+动用一笔资金，就放弃了把它投向其他用途的机会。¦Committing capital to one investment means giving up another use for it.
+最低要求回报率是投资者事先为一项投资设定的回报门槛。比较替代方案时，要把期限、币种、税费和承担的风险放在同一口径下。¦A hurdle rate is the minimum return an investor requires before committing capital. Comparisons with alternatives need a consistent horizon and currency and should account for taxes, costs and risk.
+
+@ risk-reward-ratio margin-of-safety hurdle-rate
+同一项投资，买入价变了，可能赚到和可能亏掉的金额也会变。¦Changing the entry price changes both the potential gain and the potential loss.
+按风险在前的约定，用下行情景的损失额除以上行情景的盈利额，两者都从同一买入价算起。这个比值没有计入两种情景发生的概率。¦Under the risk-first convention, divide the loss in a downside scenario by the gain in an upside scenario, both measured from the same entry price. This ratio does not weight the scenarios by probability.

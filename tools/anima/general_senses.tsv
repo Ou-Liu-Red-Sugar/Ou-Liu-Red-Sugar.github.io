@@ -76,3 +76,99 @@ capacity-and-inventory-cycle	库存与产能周期	inventory and capacity cycle	
 negative-working-capital	负营运资本与上下游占款	negative working capital	负现金周转周期|供应商融资扩张	notebook::/zh/notebook/revenue-collections-working-capital/::NB-E02 · 收入、回款与营运资本::NB-E02 · Revenue, Collections and Working Capital|fieldnotes::/zh/fieldnotes/::/en/fieldnotes/::田野笔记::Fieldnotes
 ai-disintermediation-and-loyalty	入口习惯、会员忠诚与 AI 去中介	habit vs loyalty under AI agents	AI 比价冲击|入口税消解|信息不对称溢价	fieldnotes::/zh/fieldnotes/::/en/fieldnotes/::田野笔记：公司与商业探索树::Fieldnotes: Company & Business Tree|notebook::/zh/notebook/agent-collaboration-judgment-verification/::NB-I01 · Agent 协作分工::NB-I01 · Agent Collaboration
 cross-company-triangulation	跨公司三表印证	cross-company three-statement triangulation	上下游财报交叉对账|产业链交叉核验	notebook::/zh/notebook/cross-company-three-statements/::NB-I02 · 跨公司三表印证与产业链对账::NB-I02 · Cross-Company Three-Statement Triangulation|notebook::/zh/notebook/forward-review-accounting-traps/::NB-J03 · 事前留档、口径排雷与前向基本面复盘::NB-J03 · Accounting Traps and Forward Review
+compound-interest	复利	compound interest	利滚利|复合增长	notebook::/zh/notebook/compounding-inflation-opportunity-cost/::NB-A04 · 复利、通胀与机会成本::NB-A04 · Compounding and Opportunity Cost
+compound-annual-growth-rate	复合年增长率	compound annual growth rate	复合年化增长率|CAGR|年均复合增长率	notebook::/zh/notebook/compounding-inflation-opportunity-cost/::NB-A04 · 复利、通胀与机会成本::NB-A04 · Compounding and Opportunity Cost
+real-return	实际收益率	real return	实际回报率|通胀调整后收益率	notebook::/zh/notebook/compounding-inflation-opportunity-cost/::NB-A04 · 复利、通胀与机会成本::NB-A04 · Compounding and Opportunity Cost
+total-shareholder-return	股东总回报	total shareholder return	TSR|股东总收益率	notebook::/zh/notebook/shareholder-returns-buybacks-issuance/::NB-S02 · 股东回报：分红、回购与增发::NB-S02 · Dividends, Buybacks and Issuance|notebook::/zh/notebook/compounding-inflation-opportunity-cost/::NB-A04 · 复利、通胀与机会成本::NB-A04 · Compounding and Opportunity Cost
+dividend-yield	股息率	dividend yield	股利收益率	notebook::/zh/notebook/shareholder-returns-buybacks-issuance/::NB-S02 · 股东回报：分红、回购与增发::NB-S02 · Dividends, Buybacks and Issuance
+share-repurchase	股份回购	share repurchase	股票回购|Buyback	notebook::/zh/notebook/shareholder-returns-buybacks-issuance/::NB-S02 · 股东回报：分红、回购与增发::NB-S02 · Dividends, Buybacks and Issuance
+share-dilution	股权稀释	ownership dilution	持股比例稀释|股份稀释	notebook::/zh/notebook/shareholder-returns-buybacks-issuance/::NB-S02 · 股东回报：分红、回购与增发::NB-S02 · Dividends, Buybacks and Issuance
+market-capitalization	总市值	market capitalization	股票市值|Market cap|市值	notebook::/zh/notebook/stocks-company-price/::NB-S01 · 股票、公司与股价::NB-S01 · Stocks, Companies and Share Prices
+enterprise-value	企业价值	enterprise value	EV|经营资产价值	notebook::/zh/notebook/claims-bridge-minsky-posture/::NB-F04 · 索取权桥接、Minsky 融资姿态与普通股所得::NB-F04 · Claims Bridge and Ordinary Equity Value
+net-debt	净负债	net debt	净债务|净有息负债	notebook::/zh/notebook/debt-financing-cash-troughs/::NB-E05 · 债务、融资与现金低谷::NB-E05 · Debt, Financing and Cash Troughs
+return-on-equity	净资产收益率	return on equity	ROE|股东权益回报率	notebook::/zh/notebook/capital-allocation-incentives-per-share/::NB-E07 · 资本配置、激励与每股结果::NB-E07 · Capital Allocation and Per-Share Outcomes
+dupont-analysis	杜邦分析	DuPont analysis	杜邦分解|DuPont identity	notebook::/zh/notebook/capital-allocation-incentives-per-share/::NB-E07 · 资本配置、激励与每股结果::NB-E07 · Capital Allocation and Per-Share Outcomes
+nopat	税后经营利润	net operating profit after tax	NOPAT|税后营业利润	notebook::/zh/notebook/capital-allocation-incentives-per-share/::NB-E07 · 资本配置、激励与每股结果::NB-E07 · Capital Allocation and Per-Share Outcomes
+price-earnings-ratio	市盈率	price-to-earnings ratio	P/E|PE|本益比	notebook::/zh/notebook/value-composition-staged-discount-multiples/::NB-F03 · 价值构成、分阶段折现率与倍数反推::NB-F03 · Value Composition and Staged Discounting
+price-book-ratio	市净率	price-to-book ratio	P/B|PB|市账率	notebook::/zh/notebook/industry-insurance-float/::NB-N08 · 保险业：浮存金、综合成本率与准备金::NB-N08 · Insurance Float, Combined Ratio and Reserves
+ev-to-ebitda	企业价值与 EBITDA 之比	enterprise value to EBITDA	EV/EBITDA|企业价值倍数	notebook::/zh/notebook/value-composition-staged-discount-multiples/::NB-F03 · 价值构成、分阶段折现率与倍数反推::NB-F03 · Value Composition and Staged Discounting
+hurdle-rate	最低要求回报率	hurdle rate	门槛收益率|投资门槛	notebook::/zh/notebook/account-goals-capital-hurdles/::NB-M02 · 从账户目标与研究到资本取舍::NB-M02 · Portfolio Objectives and Capital Allocation
+risk-reward-ratio	风险收益比	risk–reward ratio	风险回报比|Risk/Reward	notebook::/zh/notebook/price-position-risk-reward-alternatives/::NB-F05 · 价格位置、Risk-Reward 与替代比较::NB-F05 · Price Position, Risk-Reward and Alternatives
+common-stock	普通股	common stock	普通股份|Ordinary shares	notebook::/zh/notebook/stocks-company-price/::NB-S01 · 股票、公司与股价::NB-S01 · Stocks, Companies and Share Prices
+preferred-stock	优先股	preferred stock	Preference shares	notebook::/zh/notebook/stock-types-issuance-trading/::NB-B01 · 股票的类型、发行与交易形式::NB-B01 · Share Classes, Issuance and Trading
+stock-split	股票拆分	stock split	拆股|拆细股份	notebook::/zh/notebook/stocks-company-price/::NB-S01 · 股票、公司与股价::NB-S01 · Stocks, Companies and Share Prices
+american-depositary-receipt	美国存托凭证	American depositary receipt	ADR|美国预托证券	notebook::/zh/notebook/stock-types-issuance-trading/::NB-B01 · 股票的类型、发行与交易形式::NB-B01 · Share Classes, Issuance and Trading
+limit-order	限价单	limit order	限价委托	notebook::/zh/notebook/quotes-orders-execution/::NB-B02 · 报价、订单与实际成交::NB-B02 · Quotes, Orders and Execution
+market-order	市价单	market order	市价委托	notebook::/zh/notebook/quotes-orders-execution/::NB-B02 · 报价、订单与实际成交::NB-B02 · Quotes, Orders and Execution
+securities-settlement	证券交收	securities settlement	交割|结算交收	notebook::/zh/notebook/quotes-orders-execution/::NB-B02 · 报价、订单与实际成交::NB-B02 · Quotes, Orders and Execution
+liquidity	流动性	liquidity	变现能力|市场流动性	notebook::/zh/notebook/investment-horizon-cash/::NB-A02 · 投资期限与现金需要::NB-A02 · Horizon and Cash Needs|notebook::/zh/notebook/quotes-orders-execution/::NB-B02 · 报价、订单与实际成交::NB-B02 · Quotes, Orders and Execution
+margin-collateral	保证金	margin collateral	保证金要求|交易保证金	notebook::/zh/notebook/settlement-margin-cash/::NB-B03 · 保证金、对冲与期间现金::NB-B03 · Margin, Hedging and Interim Cash
+short-selling	卖空	short selling	做空|融券卖出	notebook::/zh/notebook/long-short-market-neutral/::NB-P02 · 股票多空与市场中性::NB-P02 · Long–Short Equity and Market Neutrality
+gross-net-exposure	多空敞口	gross and net exposure	总敞口|净敞口|Gross exposure|Net exposure	notebook::/zh/notebook/long-short-market-neutral/::NB-P02 · 股票多空与市场中性::NB-P02 · Long–Short Equity and Market Neutrality
+market-neutrality	市场中性	market neutrality	市场中性策略|Market neutral	notebook::/zh/notebook/long-short-market-neutral/::NB-P02 · 股票多空与市场中性::NB-P02 · Long–Short Equity and Market Neutrality
+portfolio-beta	贝塔系数	beta coefficient	Beta|β 系数|市场贝塔	notebook::/zh/notebook/settlement-margin-cash/::NB-B03 · 保证金、对冲与期间现金::NB-B03 · Margin, Hedging and Interim Cash
+hedging	对冲	hedging	套期保值|风险对冲	notebook::/zh/notebook/settlement-margin-cash/::NB-B03 · 保证金、对冲与期间现金::NB-B03 · Margin, Hedging and Interim Cash
+put-option	看跌期权	put option	认沽期权|卖权	notebook::/zh/notebook/credit-tail-risk-hedging/::NB-P05 · 信用与尾部风险对冲::NB-P05 · Credit and Tail-Risk Hedging|notebook::/zh/notebook/portfolio-two-layer-protection/::NB-M03 · 组合共同暴露、共因上限与两层防线::NB-M03 · Shared Exposures and Two-Layer Protection
+call-option	看涨期权	call option	认购期权|买权	notebook::/zh/notebook/portfolio-two-layer-protection/::NB-M03 · 组合共同暴露、共因上限与两层防线::NB-M03 · Shared Exposures and Two-Layer Protection
+net-asset-value	基金份额净值	net asset value per share	NAV|单位净值|单位资产净值|基金净值	notebook::/zh/notebook/indices-funds-etfs/::NB-V01 · 指数、基金与 ETF::NB-V01 · Indices, Funds and ETFs
+expense-ratio	基金费用率	fund expense ratio	总费用率|Expense ratio	notebook::/zh/notebook/indices-funds-etfs/::NB-V01 · 指数、基金与 ETF::NB-V01 · Indices, Funds and ETFs
+diversification	分散投资	diversification	分散化|组合分散	notebook::/zh/notebook/portfolio-diversification-hedging/::NB-P01 · 投资组合：分散、多资产与风险制衡::NB-P01 · Diversification, Asset Allocation and Risk
+risk-parity	风险平价	risk parity	等风险贡献|Equal risk contribution	notebook::/zh/notebook/risk-parity-all-weather/::NB-P04 · 风险平价与全天候配置::NB-P04 · Risk Parity and All-Weather Portfolios
+portfolio-rebalancing	组合再平衡	portfolio rebalancing	再平衡|调仓再平衡	notebook::/zh/notebook/portfolio-rebalancing-tracking-review/::NB-M05 · 组合再平衡、持续跟踪与复盘::NB-M05 · Portfolio Rebalancing and Review
+accounting-entity	会计主体	accounting entity	会计个体|核算主体	accounting::/zh/accounting/accounting-boundaries-three-jurisdictions/::AC-01 · 会计的边界、账簿流转与三地体制总图::AC-01 · Accounting Boundaries and Reporting Regimes
+going-concern	持续经营	going concern	持续经营假设	accounting::/zh/accounting/accounting-boundaries-three-jurisdictions/::AC-01 · 会计的边界、账簿流转与三地体制总图::AC-01 · Accounting Boundaries and Reporting Regimes
+accounting-period	会计期间	accounting period	会计分期|报告期|财年	notebook::/zh/notebook/three-financial-statements/::NB-E01 · 三张财报与经营活动::NB-E01 · Three Statements and Operations|accounting::/zh/accounting/accounting-boundaries-three-jurisdictions/::AC-01 · 会计的边界、账簿流转与三地体制总图::AC-01 · Accounting Boundaries and Reporting Regimes
+cash-basis	收付实现制	cash basis of accounting	现金收付制|现金制	notebook::/zh/notebook/three-financial-statements/::NB-E01 · 三张财报与经营活动::NB-E01 · Three Statements and Operations
+chart-of-accounts	会计科目表	chart of accounts	科目表|COA	accounting::/zh/accounting/double-entry-debits-credits-coa/::会计学原理：复式记账的守恒结构::Accounting: Conservation Structure of Double-Entry
+contra-account	备抵账户	contra account	抵减账户|备抵科目	accounting::/zh/accounting/double-entry-debits-credits-coa/::会计学原理：复式记账的守恒结构::Accounting: Conservation Structure of Double-Entry
+journal-entry	会计分录	journal entry	记账分录	accounting::/zh/accounting/double-entry-debits-credits-coa/::会计学原理：复式记账的守恒结构::Accounting: Conservation Structure of Double-Entry
+source-document	原始凭证	source document	业务凭证|原始单据	accounting::/zh/accounting/source-documents-ledgers-trial-balance/::AC-03 · 原始凭证到试算平衡::AC-03 · From Source Documents to the Trial Balance
+posting	过账	posting to the ledger	账簿登记|Posting	accounting::/zh/accounting/source-documents-ledgers-trial-balance/::AC-03 · 原始凭证到试算平衡::AC-03 · From Source Documents to the Trial Balance
+general-ledger	总分类账	general ledger	总账|GL	accounting::/zh/accounting/source-documents-ledgers-trial-balance/::AC-03 · 原始凭证到试算平衡::AC-03 · From Source Documents to the Trial Balance
+subsidiary-ledger	明细分类账	subsidiary ledger	明细账|明细分类账簿|Subledger	accounting::/zh/accounting/source-documents-ledgers-trial-balance/::AC-03 · 原始凭证到试算平衡::AC-03 · From Source Documents to the Trial Balance
+trial-balance	试算平衡表	trial balance	试算表|试算平衡	accounting::/zh/accounting/source-documents-ledgers-trial-balance/::AC-03 · 原始凭证到试算平衡::AC-03 · From Source Documents to the Trial Balance
+reconciliation	对账	account reconciliation	账账核对|账实核对	accounting::/zh/accounting/source-documents-ledgers-trial-balance/::AC-03 · 原始凭证到试算平衡::AC-03 · From Source Documents to the Trial Balance
+balance-sheet	资产负债表	balance sheet	财务状况表|Statement of financial position	notebook::/zh/notebook/three-financial-statements/::NB-E01 · 三张财报与经营活动::NB-E01 · Three Statements and Operations
+income-statement	利润表	income statement	损益表|P&L|Statement of operations	notebook::/zh/notebook/three-financial-statements/::NB-E01 · 三张财报与经营活动::NB-E01 · Three Statements and Operations
+cash-flow-statement	现金流量表	cash flow statement	现金流表|Statement of cash flows	notebook::/zh/notebook/three-financial-statements/::NB-E01 · 三张财报与经营活动::NB-E01 · Three Statements and Operations
+operating-cash-flow	经营活动现金流	operating cash flow	经营现金流|经营活动产生的现金流量净额|OCF|CFO	notebook::/zh/notebook/three-financial-statements/::NB-E01 · 三张财报与经营活动::NB-E01 · Three Statements and Operations
+investing-cash-flow	投资活动现金流	investing cash flow	投资现金流|CFI	notebook::/zh/notebook/three-financial-statements/::NB-E01 · 三张财报与经营活动::NB-E01 · Three Statements and Operations
+financing-cash-flow	筹资活动现金流	financing cash flow	融资现金流|筹资现金流|CFF	notebook::/zh/notebook/three-financial-statements/::NB-E01 · 三张财报与经营活动::NB-E01 · Three Statements and Operations
+revenue-recognition	收入确认	revenue recognition	确认收入	notebook::/zh/notebook/customers-products-pricing/::NB-D01 · 客户、产品与收费方式::NB-D01 · Customers, Products and Pricing|notebook::/zh/notebook/revenue-collections-working-capital/::NB-E02 · 收入、回款与营运资本::NB-E02 · Revenue, Collections and Working Capital
+accounts-receivable	应收账款	accounts receivable	贸易应收款|AR|Trade receivables	notebook::/zh/notebook/revenue-collections-working-capital/::NB-E02 · 收入、回款与营运资本::NB-E02 · Revenue, Collections and Working Capital
+accounts-payable	应付账款	accounts payable	贸易应付款|AP|Trade payables	notebook::/zh/notebook/revenue-collections-working-capital/::NB-E02 · 收入、回款与营运资本::NB-E02 · Revenue, Collections and Working Capital
+inventory	存货	inventory	库存|Inventories	notebook::/zh/notebook/revenue-collections-working-capital/::NB-E02 · 收入、回款与营运资本::NB-E02 · Revenue, Collections and Working Capital
+cost-of-goods-sold	销售成本	cost of goods sold	销货成本|COGS	accounting::/zh/accounting/double-entry-debits-credits-coa/::会计学原理：复式记账的守恒结构::Accounting: Conservation Structure of Double-Entry|notebook::/zh/notebook/cost-structure-operating-leverage/::NB-D03 · 成本结构与经营杠杆::NB-D03 · Cost Structure and Operating Leverage
+gross-margin	毛利率	gross margin	销售毛利率|Gross profit margin	notebook::/zh/notebook/cost-structure-operating-leverage/::NB-D03 · 成本结构与经营杠杆::NB-D03 · Cost Structure and Operating Leverage
+net-income	净利润	net income	税后利润|Net profit	notebook::/zh/notebook/three-financial-statements/::NB-E01 · 三张财报与经营活动::NB-E01 · Three Statements and Operations
+net-profit-margin	净利率	net profit margin	净利润率|Net margin	notebook::/zh/notebook/capital-allocation-incentives-per-share/::NB-E07 · 资本配置、激励与每股结果::NB-E07 · Capital Allocation and Per-Share Outcomes
+earnings-per-share	每股收益	earnings per share	EPS|基本每股收益|稀释每股收益	notebook::/zh/notebook/shareholder-returns-buybacks-issuance/::NB-S02 · 股东回报：分红、回购与增发::NB-S02 · Dividends, Buybacks and Issuance|notebook::/zh/notebook/earnings-quality-comparability/::NB-E06 · 盈利质量与可比口径::NB-E06 · Earnings Quality and Comparability
+ebit	息税前利润	earnings before interest and taxes	EBIT	notebook::/zh/notebook/profit-capex-cash/::NB-E03 · 利润、资本开支与现金::NB-E03 · Profit, CapEx and Cash
+ebitda	息税折旧摊销前利润	earnings before interest, taxes, depreciation and amortization	EBITDA|息税折旧及摊销前利润	notebook::/zh/notebook/profit-capex-cash/::NB-E03 · 利润、资本开支与现金::NB-E03 · Profit, CapEx and Cash
+depreciation-amortization	折旧与摊销	depreciation and amortization	折旧|摊销|D&A	notebook::/zh/notebook/profit-capex-cash/::NB-E03 · 利润、资本开支与现金::NB-E03 · Profit, CapEx and Cash
+capitalization-expensing	资本化与费用化	capitalization and expensing	支出资本化|费用化	notebook::/zh/notebook/profit-capex-cash/::NB-E03 · 利润、资本开支与现金::NB-E03 · Profit, CapEx and Cash
+days-sales-outstanding	应收账款周转天数	days sales outstanding	DSO|平均收款期	notebook::/zh/notebook/revenue-collections-working-capital/::NB-E02 · 收入、回款与营运资本::NB-E02 · Revenue, Collections and Working Capital
+days-inventory-outstanding	存货周转天数	days inventory outstanding	DIO|库存天数	notebook::/zh/notebook/revenue-collections-working-capital/::NB-E02 · 收入、回款与营运资本::NB-E02 · Revenue, Collections and Working Capital
+days-payable-outstanding	应付账款周转天数	days payable outstanding	DPO|平均付款期	notebook::/zh/notebook/revenue-collections-working-capital/::NB-E02 · 收入、回款与营运资本::NB-E02 · Revenue, Collections and Working Capital
+consolidated-statements	合并财务报表	consolidated financial statements	合并报表|合并财报	notebook::/zh/notebook/segments-shared-costs-consolidation/::NB-E04 · 分部、共同成本与合并::NB-E04 · Segments, Shared Costs and Consolidation
+intercompany-eliminations	内部交易抵销	intercompany eliminations	合并抵销|内部交易抵消	notebook::/zh/notebook/segments-shared-costs-consolidation/::NB-E04 · 分部、共同成本与合并::NB-E04 · Segments, Shared Costs and Consolidation
+noncontrolling-interest	非控股权益	noncontrolling interest	少数股东权益|NCI|Minority interest	notebook::/zh/notebook/segments-shared-costs-consolidation/::NB-E04 · 分部、共同成本与合并::NB-E04 · Segments, Shared Costs and Consolidation
+equity-method	权益法	equity method	权益法核算	notebook::/zh/notebook/segments-shared-costs-consolidation/::NB-E04 · 分部、共同成本与合并::NB-E04 · Segments, Shared Costs and Consolidation
+segment-reporting	分部报告	segment reporting	经营分部|报告分部|Operating segment	notebook::/zh/notebook/segments-shared-costs-consolidation/::NB-E04 · 分部、共同成本与合并::NB-E04 · Segments, Shared Costs and Consolidation
+interest-coverage	利息保障倍数	interest coverage ratio	利息覆盖倍数|ICR|Times interest earned	notebook::/zh/notebook/debt-financing-cash-troughs/::NB-E05 · 债务、融资与现金低谷::NB-E05 · Debt, Financing and Cash Troughs
+audit-opinion	审计意见	audit opinion	审计报告意见|无保留意见	accounting::/zh/accounting/accounting-boundaries-three-jurisdictions/::AC-01 · 会计的边界、账簿流转与三地体制总图::AC-01 · Accounting Boundaries and Reporting Regimes
+fixed-variable-costs	固定成本与变动成本	fixed and variable costs	固定成本|可变成本|变动成本	notebook::/zh/notebook/cost-structure-operating-leverage/::NB-D03 · 成本结构与经营杠杆::NB-D03 · Cost Structure and Operating Leverage
+contribution-margin	边际贡献	contribution margin	贡献毛利|单位边际贡献	notebook::/zh/notebook/cost-structure-operating-leverage/::NB-D03 · 成本结构与经营杠杆::NB-D03 · Cost Structure and Operating Leverage
+step-cost	阶梯成本	step cost	阶梯式固定成本|阶梯固定成本	notebook::/zh/notebook/cost-structure-operating-leverage/::NB-D03 · 成本结构与经营杠杆::NB-D03 · Cost Structure and Operating Leverage
+capacity-utilization	产能利用率	capacity utilization	产能利用程度	notebook::/zh/notebook/cost-structure-operating-leverage/::NB-D03 · 成本结构与经营杠杆::NB-D03 · Cost Structure and Operating Leverage
+production-yield	良率	production yield	制造良率|一次通过率|FPY	notebook::/zh/notebook/tech-innovation-commercialization/::NB-D07 · 技术创新与商业化::NB-D07 · Innovation and Commercialization
+order-backlog	在手订单	order backlog	订单积压|Backlog|未交付订单	notebook::/zh/notebook/customers-products-pricing/::NB-D01 · 客户、产品与收费方式::NB-D01 · Customers, Products and Pricing
+annual-recurring-revenue	年度经常性收入	annual recurring revenue	ARR|年化经常性收入	notebook::/zh/notebook/customers-products-pricing/::NB-D01 · 客户、产品与收费方式::NB-D01 · Customers, Products and Pricing
+net-revenue-retention	净收入留存率	net revenue retention	NRR|净收入留存|净留存率	notebook::/zh/notebook/revenue-growth-expectations/::NB-D02 · 收入增长与市场预期::NB-D02 · Revenue Growth and Expectations
+gross-merchandise-value	商品交易总额	gross merchandise value	GMV|成交总额	notebook::/zh/notebook/customers-products-pricing/::NB-D01 · 客户、产品与收费方式::NB-D01 · Customers, Products and Pricing
+customer-acquisition-cost	客户获取成本	customer acquisition cost	CAC|获客成本	notebook::/zh/notebook/customers-products-pricing/::NB-D01 · 客户、产品与收费方式::NB-D01 · Customers, Products and Pricing
+customer-lifetime-value	客户终身价值	customer lifetime value	LTV|CLV|客户生命周期价值	notebook::/zh/notebook/customers-products-pricing/::NB-D01 · 客户、产品与收费方式::NB-D01 · Customers, Products and Pricing|notebook::/zh/notebook/revenue-growth-expectations/::NB-D02 · 收入增长与市场预期::NB-D02 · Revenue Growth and Expectations
+total-cost-of-ownership	总拥有成本	total cost of ownership	TCO|总持有成本	notebook::/zh/notebook/competition-pricing-power-substitution/::NB-D04 · 竞争、定价权与替代::NB-D04 · Competition, Pricing Power and Substitution
+vendor-financing	卖方融资	vendor financing	厂商融资|Vendor credit	notebook::/zh/notebook/value-chain-profit-allocation/::NB-D05 · 上下游分工与利润分配::NB-D05 · Value Chain and Profit Allocation
+customer-concentration	客户集中度	customer concentration	大客户集中度|前五大客户占比	notebook::/zh/notebook/forward-review-accounting-traps/::NB-J03 · 事前留档、口径排雷与前向基本面复盘::NB-J03 · Accounting Traps and Forward Review|notebook::/zh/notebook/agent-collaboration-judgment-verification/::NB-I01 · Agent 协作分工::NB-I01 · Agent Collaboration
+loss-reserves	保险赔款准备金	insurance loss reserves	未决赔款准备金|赔款准备金	notebook::/zh/notebook/industry-insurance-float/::NB-N08 · 保险业：浮存金、综合成本率与准备金::NB-N08 · Insurance Float, Combined Ratio and Reserves

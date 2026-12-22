@@ -88,3 +88,87 @@
 • **信用三角形反算市场隐含违约率**：某高收益发债企业 $5$ 年期平价 CDS 报价走阔至 $s_{\mathrm{CDS}}=420\ \mathrm{bps}$（每年支付保额的 $4.2\%$），市场对高级无担保债券采用标准回收率假设 $R=40\%$（即 $\mathrm{LGD}=60\%$）；由 $s_{\mathrm{CDS}}\approx\lambda(1-R)$ 立得风险中性年化违约强度 $\lambda\approx 0.042/0.60=7.0\%$/年，对应未来 $5$ 年累计风险中性违约概率高达 $1-\mathrm e^{-0.07\times 5}\approx 29.5\%$。¶• **2008 年回购折扣率飙升引发的强平雪崩**：金融危机爆发前，华尔街投行与对冲基金以非机构按揭证券（Private-Label MBS）做隔夜回购融资时折扣率低至 $h=4\%$（仅需 $1$ 亿美元自有本金即可持有 $1/0.04=25$ 亿美元债券）；次贷违约苗头出现后，货币市场基金与清算行迅速将折扣率上调至 $h'=25\%$（最大允许杠杆瞬间从 $25\times$ 腰斩再腰斩至 $4\times$），同一笔 $1$ 亿美元资本金被迫在几天内向买盘枯竭的市场强行抛售 $21$ 亿美元债券偿还回购款，砸盘暴跌进一步触发全市场更高折扣率的连环挤兑。¦• **Extracting implied default intensity via the credit triangle**: When a high-yield issuer's 5-year par CDS trades at $s_{\mathrm{CDS}}=420\ \mathrm{bps}$ ($4.2\%$ annually) under a standard senior-unsecured recovery assumption $R=40\%$ ($\mathrm{LGD}=60\%$), $\lambda\approx 0.042/0.60=7.0\%$ per year, implying a 5-year cumulative risk-neutral default probability of $1-\mathrm e^{-0.07\times 5}\approx 29.5\%$.¶• **2008 repo-haircut margin spiral**: Pre-crisis dealers funded private-label MBS in overnight repo at $h=4\%$ haircut (supporting $1/0.04=25\times$ leverage, or USD 2.5B of bonds on USD 100M equity); once subprime losses surfaced and lenders hiked haircuts to $h'=25\%$ ($4\times$ max leverage), that same USD 100M capital base had to dump USD 2.1B of bonds immediately into an illiquid market, driving prices down and triggering further haircut hikes.
 • **CDS–现券负基差与交易商资产负债表约束**：无摩擦一价定律下同一公司同期限的 $s_{\mathrm{CDS}}$ 应紧贴现券超额利差 $s_{\mathrm{bond}}$，但在 2008 年与 2020 年流动性危机中普遍出现深幅负基差（$s_{\mathrm{CDS}} < s_{\mathrm{bond}}$，现券收益率远高于合成信用利差）；原因在于买入现券并买入 CDS 保护锁定无风险套利必须全额掏出现金购买现券并依赖回购融资滚存，当银行资产负债表额度受监管杠杆率（SLR）卡死、回购利差飙升时，套利资本无力进场抹平现券流动性折价 $\ell_{\mathrm{liq}}$。¶• **Brunnermeier–Pedersen 融资流动性与市场流动性正反馈螺旋**：回购折扣率 $h(\sigma)$ 随抵押品近期价格波动率与尾部风险单调递增——外部冲击压低现券价格并放大波动率，直接诱发资金融出方上调 $h$ 收紧**融资流动性**；高杠杆机构为补足资本缺口被迫折价砍仓，导致二级市场订单簿深度蒸发、买卖价差爆表（**市场流动性**恶化），更剧烈的价格砸盘又反过来验证并推高下一轮折扣率 $h$（Minsky 去杠杆时刻）。¶• **弱契约周期下的违约回收率顺周期坍塌边界**：实务报价常把无担保债回收率固定设为常数 $R=40\%$，但在信用宽松周期尾声大量发行的“弱保护契约债务”（Covenant-Lite，取消财务维持指标约束）允许濒危借款人在正式违约前将核心知识产权或优质子公司剥离转移并另行质押举借超级优先债（Liability Management Exercises），导致真正进入破产清算时原高级无担保债权人的实际回收率暴跌至 $10\%$–$20\%$，使静态模型严重低估尾部损失。¦• **Negative CDS–bond basis under balance-sheet scarcity**: While textbook arbitrage equates $s_{\mathrm{CDS}}$ and bond spread $s_{\mathrm{bond}}$, crisis episodes routinely open deep negative basis ($s_{\mathrm{CDS}}<s_{\mathrm{bond}}$) because buying cash bonds plus CDS protection consumes physical cash and repo balance-sheet capacity precisely when dealer leverage constraints bind and $\ell_{\mathrm{liq}}$ spikes.¶• **Brunnermeier–Pedersen funding-to-market liquidity spiral**: Because lenders set haircuts $h(\sigma)$ as an increasing function of collateral volatility, an initial price drop raises volatility and prompts higher $h$ (tightening **funding liquidity**), forcing levered holders into fire sales that drain order-book depth (eroding **market liquidity**) and drive further volatility and haircut hikes in a Minsky deleveraging loop.¶• **Covenant-lite recovery-rate collapse**: Treating recovery $R=40\%$ as constant fails after late-cycle covenant-lite issuance waves, where distressed borrowers strip crown-jewel assets into priming super-senior facilities prior to bankruptcy—crushing realized unsecured recoveries toward $10\%$–$20\%$ right when defaults peak.
 • **Merton 结构化连续扩散与简约跳违约停时的互补**：Merton 结构化信用模型将违约刻画为连续扩散的企业资产 $V_A$ 在到期日跌破负债面值（因连续 Brownian 轨道局部可预测，短期临近到期无悬念债券的理论信用利差趋于 $0$）；简约强度模型引入不可由连续股价轨道完全预知的随机跳跃违约停时 $\tau$，准确解释了现实二级市场中哪怕仅剩三个月到期的投资级公司债依然维持正信用利差的定价结构。¦• **Bridging Merton structural diffusion and reduced-form jump intensity**: Merton's structural model views default as continuous firm-asset diffusion $V_A$ falling below debt face value (which predicts near-zero credit spreads at very short maturities where continuous paths cannot jump unexpectedly), whereas reduced-form hazard intensity $\lambda$ models default as an unpredictable stopping time $\tau$, explaining positive short-tenor corporate credit spreads observed in markets.
+
+@ common-stock preferred-stock total-shareholder-return
+买入普通股，就持有了公司的一部分权益。¦Buying common stock gives the investor an ownership interest in a company.
+普通股通常附有表决权。公司清算时，偿付债权人并满足优先股等优先请求后，剩余财产才归普通股股东。¦Common stock usually carries voting rights. In liquidation, common shareholders receive what remains after creditors and holders of senior claims such as preferred stock have been paid.
+
+@ preferred-stock common-stock enterprise-value-bridge
+同一家公司发行的股份，分红和清算的先后顺序可以不同。¦Different classes of shares in the same company can have different claims on dividends and liquidation proceeds.
+优先股一般在分红和清算分配上排在普通股之前，清算时仍排在债权人之后。具体权利由发行条款规定。¦Preferred stock generally ranks ahead of common stock for dividends and liquidation proceeds, but behind creditors in liquidation. The terms of the issue specify the rights.
+
+@ stock-split market-capitalization common-stock
+拆股后，股东手里的股数会增加。¦A stock split increases the number of shares an investor holds.
+公司按同一比例把每股拆成若干股，股东的持股比例不变。比较拆股前后的股价和每股收益时，需要先换算成相同的股份单位。¦The company divides each share into several shares in a fixed ratio, leaving each holder’s percentage ownership unchanged. Compare prices and earnings per share on the same split-adjusted basis.
+
+@ american-depositary-receipt common-stock market-capitalization
+在美国买到一份存托凭证，背后对应的境外股票可能不止一股。¦One American depositary receipt can represent more than one share of the underlying foreign company.
+美国存托凭证由存托银行发行，代表存放在托管机构的境外公司股票权益。换算股价和股数时，要先查明每份所代表的股数。¦A depositary bank issues ADRs representing interests in foreign shares held in custody. Check the depositary ratio before converting prices or share counts.
+
+@ limit-order market-order market-microstructure-orders
+买方可以先写明自己愿意出的最高价。¦A buyer can specify the most they are willing to pay.
+限价买单只能以限价或更低的价格成交，限价卖单只能以限价或更高的价格成交。符合限价的可成交数量不足时，订单可能只成交一部分。没有符合条件的对手方时，订单就无法成交。¦A buy limit order can execute only at or below its limit. A sell limit order can execute only at or above its limit. A limit order may fill only in part or not at all.
+
+@ market-order limit-order market-microstructure-orders
+按市价买入时，屏幕上的最近成交价并不锁定下一笔的价格。¦The last trade shown on screen does not fix the price of the next purchase.
+市价单要求按当时能取得的价格尽快成交。最优报价上的数量不足时，一笔订单可能分几档价格成交。¦A market order seeks prompt execution at available prices. If the best quote covers only part of the order, the rest may trade at different prices.
+
+@ securities-settlement market-order liquidity
+成交时，买卖双方已经约定了价格和数量。¦A trade establishes the price and quantity of a transaction.
+交收是履行成交约定的环节，卖方交付证券，买方支付价款。成交日与交收日可以是不同的日期。¦Settlement completes the transfer of securities from the seller and payment from the buyer. The trade date and the settlement date can differ.
+
+@ liquidity securities-settlement market-microstructure-orders
+急着卖出一大笔资产时，能卖多快和要让多少价同样重要。¦A seller in a hurry cares about both execution time and the price concession needed to trade.
+资产的市场流动性，指在给定的交易规模下，能否迅速成交而又很少影响市价。¦Market liquidity describes how readily a given quantity of an asset can be traded with little impact on its price.
+
+@ margin-collateral short-selling hedging
+借钱买股票后，股价下跌可能让投资者还得再拿出一笔现金。¦After buying stock with borrowed money, an investor may need to put up additional cash if the price falls.
+保证金是为担保交易履约而交付的现金或合格证券。账户权益低于维持要求时，投资者可能需要追加担保品，券商也可能直接平仓。¦Margin consists of cash or eligible securities posted as collateral. If account equity falls below the maintenance requirement, the investor may have to add collateral or the broker may liquidate positions.
+
+@ short-selling margin-collateral gross-net-exposure
+借来的股票卖掉以后，还要归还同种、同量的股票。¦Borrowed shares that are sold must eventually be replaced with equivalent shares.
+借券卖空通常先卖出、后买回。卖出价高于回补价时会产生价差收益，还要扣除借券费和应付给出借人的股息补偿等成本。¦A short seller typically sells borrowed shares and later buys them back. A lower repurchase price produces a gross gain, against which the seller must count borrow fees and any payments in lieu of dividends.
+
+@ gross-net-exposure market-neutrality short-selling
+多头和空头各有一笔仓位，合起来有多大，方向上又相差多少？¦How large are the two sides of a long–short portfolio together, and how much does one side outweigh the other?
+把多头和空头市值都记为正数。两者相加再除以组合净资产，得到总敞口。用多头减去空头再除以组合净资产，得到净敞口。¦Take the absolute market values of the long and short positions. Gross exposure is their sum divided by portfolio net assets. Net exposure is the long value less the short value, divided by the same net assets.
+
+@ market-neutrality portfolio-beta gross-net-exposure
+多空金额相等，组合仍可能随大盘涨跌。¦A portfolio with equal long and short dollar amounts can still move with the market.
+市场中性策略调整多空头寸，使组合对选定市场基准的敏感度接近零。个股或行业变化仍可能造成损益。¦A market-neutral strategy adjusts its positions to bring sensitivity to a chosen market benchmark close to zero. Stock-specific and industry risks can still affect returns.
+
+@ portfolio-beta market-neutrality hedging
+把资产和市场基准的收益率按同一组日期配对，可以估计资产对市场的敏感度。¦To estimate how sensitive an asset is to the market, pair its returns with benchmark returns for the same dates.
+估计贝塔系数时，常把资产和基准的每期收益率分别减去同期无风险收益率，再用资产的超额收益率对基准的超额收益率作线性回归。回归线的斜率就是估计值。¦One common method uses excess returns. For each period, subtract the risk-free rate from both the asset return and the benchmark return. Then run a linear regression of the asset’s excess returns on the benchmark’s excess returns. The slope of the fitted line is the estimated beta.
+
+@ hedging portfolio-beta put-option
+保留原来的持仓，也可以用另一笔交易减少某项风险。¦An investor can reduce a specific risk without selling the original holding.
+对冲是在另一头寸上建立方向相反的风险敞口，让两边的损益部分或全部抵消。两者对同一风险的反应若有差异，仍会留下风险。¦A hedge takes an offsetting exposure so that gains on one position can absorb some or all of the losses on another. Differences in how the two positions respond leave residual risk.
+
+@ put-option call-option put-call-parity
+看跌期权让买方有权按约定价格卖出标的。¦A put gives the buyer the right to sell the underlying asset at an agreed price.
+以实物交割的股票期权为例，买方支付权利金后，可以在合约允许的日期按行权价卖出股票。被指派履约的卖方必须按约定买入。¦For a physically settled stock put, the buyer pays a premium and may sell the shares at the strike price on a permitted exercise date. The assigned writer must buy them.
+
+@ call-option put-option put-call-parity
+看涨期权让买方有权按约定价格买入标的。¦A call gives the buyer the right to buy the underlying asset at an agreed price.
+以实物交割的股票期权为例，买方支付权利金后，可以在合约允许的日期按行权价买入股票。被指派履约的卖方必须按约定卖出。¦For a physically settled stock call, the buyer pays a premium and may buy the shares at the strike price on a permitted exercise date. The assigned writer must deliver them at that price.
+
+@ net-asset-value etf-creation-redemption-and-arbitrage expense-ratio
+在交易所买卖 ETF 时，成交价可能偏离基金公布的每份净值。¦The price at which an ETF trades can differ from its published net asset value per share.
+基金份额净值等于估值时点的基金资产总值减去负债，再除以当时的基金份额总数。¦Net asset value per share equals the fund’s total assets less its liabilities, divided by the number of shares outstanding at the valuation time.
+
+@ expense-ratio net-asset-value compound-interest
+持有基金时，有些费用会直接从基金资产里扣除。¦Some costs of holding a fund are deducted directly from fund assets.
+基金费用率通常用全年的基金运营费用除以同期平均净资产。投资者买卖基金份额时另付的交易佣金不计入这项比率。¦The expense ratio generally equals annual fund operating expenses divided by average net assets for the same period. It excludes commissions the investor pays to trade fund shares.
+
+@ diversification two-layer-portfolio-protection risk-parity
+持有许多只股票，也可能把钱押在同一个行业上。¦A portfolio of many stocks may still be a large bet on a single industry.
+分散投资把资金分配给风险来源不同的资产，减少单家公司或单一行业对组合的影响。各项资产越容易一起涨跌，分散效果就越有限。¦Diversification spreads capital across different sources of risk, reducing dependence on a single company or industry. The more closely holdings move together, the less protection diversification offers.
+
+@ risk-parity diversification portfolio-rebalancing
+在两类资产上投入相同的金额，它们给组合带来的波动仍可能相差很大。¦Equal amounts invested in two assets can make very different contributions to portfolio volatility.
+风险平价按各项资产对组合总风险的贡献分配仓位。以波动率衡量风险时，常见做法是结合各项资产的波动和相关性，让它们的风险贡献接近相等。¦Risk parity sizes positions by their contributions to total portfolio risk. A common implementation uses volatilities and correlations to bring contributions to portfolio volatility close to equality.
+
+@ portfolio-rebalancing diversification risk-parity
+各项资产涨跌不同，组合权重就会偏离原来的安排。¦As asset prices move, portfolio weights can drift away from their targets.
+再平衡是通过买卖或分配新增资金，把各项资产的权重调回目标值或预先划定的区间。¦Rebalancing uses trades or new cash flows to bring portfolio weights back to their targets or within specified ranges.

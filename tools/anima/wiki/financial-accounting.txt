@@ -67,3 +67,171 @@
 • **常年重复的“非经常性”调节陷阱算例**：某企业年营收 20 亿美元、GAAP 净利润仅 0.8 亿美元，却向市场主打 2.6 亿美元“Non-GAAP 调整后净利润”（$\delta_{\mathrm{adj}}=9\%$），调节项包含每年固定发生的 0.9 亿美元 $\mathrm{SBC}$、0.5 亿美元并购客户关系摊销以及连续五年出现的 0.4 亿美元“业务重组与门店优化费”：这三项全属维持营收规模不可或缺的常态成本，按 $15$ 倍 Non-GAAP 市盈率（市值 39 亿美元）买入的投资者，实际在为真实 GAAP 盈利支付高达 $48.75$ 倍市盈率。¶• **延长服务器折旧年限与日常费用资本化的无现金增利**：拥有 120 亿美元服务器与网络设备原值的科技公司若将会计折旧年限从 $4$ 年延长至 $6$ 年，当年账面折旧费用即刻减少 10 亿美元、GAAP 营业利润凭空跳升，却既不省下 1 美元芯片淘汰重置现金，也不改变真实自由现金流；同理，把日常客服或软件维护薪资转为“开发支出资本化”计入无形资产，会同时虚增当期利润与表观 $\mathrm{OCF}$（将经营流出挪入投资现金流 $\mathrm{ICF}$），唯有扣除全口径资本化支出后的 $\mathrm{FCF}$ 不受蒙蔽。¦• **Chronic 'non-recurring' Non-GAAP add-back walkthrough**: A firm generating USD 2,000M revenue and USD 80M GAAP net income that markets USD 260M of 'Adjusted Net Income' ($\delta_{\mathrm{adj}}=9\%$) by adding back USD 90M of annual $\mathrm{SBC}$, USD 50M of M&A intangible amortization, and USD 40M of 'restructuring and footprint optimization' for five straight years is excluding routine operating costs—buying at $15\times$ Non-GAAP EPS (USD 3,900M market cap) actually pays $48.75\times$ GAAP earnings.¶• **Depreciable-life extensions and OpEx capitalization**: Extending server depreciable lives from $4$ years to $6$ years on a USD 12,000M gross asset base cuts annual $\mathrm{D\&A}$ by USD 1,000M overnight without saving a single dollar of hardware replacement cash; similarly, capitalizing routine software maintenance into intangible assets inflates both GAAP $\mathrm{NI}$ and reported $\mathrm{OCF}$ (shifting outflows into $\mathrm{ICF}$), whereas full-CapEx $\mathrm{FCF}$ exposes the maneuver immediately.
 • **财务粉饰与造假的五大早期资产负债表红旗**：（1）应收账款与未开票合同资产增速连续多季显著高于营收增速；（2）账面躺着巨额货币资金却同时借入高息短期借款且利息收入率极低（存贷双高／资金受限造假典型特征）；（3）Q4 营收异常冲高紧接次年 Q1 退货冲减；（4）其他应收款、预付工程款或在建工程长期挂账迟迟不转固（掩盖体外资金循环）；（5）在年审关键期更换会计师事务所或悄悄修改收入确认时点会计政策。¶• **良性高速扩张期的低净现比豁免条件**：重营运资本成长股在订单爆发期出现 $\mathrm{OCF}<\mathrm{NI}$ 并非一概劣质，判别标尺在于**周转天数稳定性**——若 $\mathrm{DSO}$ 与 $\mathrm{DIO}$ 保持平稳甚至缩短、现金消耗完全匹配已锁定的在手订单备货，属于健康增长垫资；若周转天数持续恶化且伴随 $\delta_{\mathrm{adj},t}$ 扩大，则指向盈利质量失真。¦• **Five balance-sheet red flags of accounting manipulation**: (1) $\mathrm{AR}$ and unbilled contract assets persistently outgrowing revenue; (2) large reported cash balances coexisting with expensive short-term debt and negligible interest yield (trapped or fabricated cash); (3) extreme Q4 revenue spikes followed by Q1 reversals; (4) bloated construction-in-progress or prepaid vendor advances delaying depreciation; and (5) abrupt auditor resignations or loosened revenue-recognition disclosures.¶• **Separating healthy growth absorption from quality decay**: $\mathrm{OCF}<\mathrm{NI}$ during rapid expansion is benign only when $\mathrm{DSO}$ and $\mathrm{DIO}$ turnover days remain stable or improve alongside verified order backlog, whereas rising turnover days paired with widening $\delta_{\mathrm{adj},t}$ confirms deteriorating quality.
 • **单企内审与产业链外审的收束闭环**：表内盈利质量筛查利用复式记账守恒把利润表调节还原到资产负债表异常科目上，再交由跨公司三表印证向上下游交易对手的真实采购与付款记录发起外部核验。¦• **Internal-to-external forensic verification loop**: Internal earnings-quality screening traces income-statement adjustments to balance-sheet anomalies via double-entry conservation, handing off suspect accounts to cross-company triangulation against counterparties' reported purchases and payables.
+
+@ accounting-entity going-concern consolidated-statements
+一笔支出该记在谁的账上，得先划清这套账的边界。¦Deciding whose books should record an expense starts with defining the scope of those books.
+会计主体是单独核算和报告经济活动的单位。它可以是一家公司、一个事业部，也可以是纳入合并报表的整个集团。¦An accounting entity is a unit whose economic activities are accounted for separately. It can be a company, a division or an entire consolidated group.
+
+@ going-concern accounting-entity depreciation-amortization
+一台准备使用多年的设备，放在正常经营和即将清算的企业里，计量基础可能不同。¦The basis for measuring a machine may differ depending on whether its owner expects to keep operating or to liquidate.
+持续经营假设是指企业在可预见的将来会继续经营。管理层若打算清算或停业，或已没有其他现实选择，就不能再按持续经营基础编报。¦The going concern assumption is that an entity will continue operating for the foreseeable future. It ceases to be appropriate when management intends to liquidate or cease trading, or has no realistic alternative.
+
+@ accounting-period income-statement balance-sheet
+一项业务可以跨过年末，企业仍要逐年报告经营成果。¦A transaction can span a year-end even though a business reports results year by year.
+会计期间是为核算和报告而划定的一段时间，例如一季或一个财年。企业的财年可以在十二月以外的月份结束。¦An accounting period is a span of time for which financial activity is recorded and reported, such as a quarter or fiscal year. A fiscal year need not end in December.
+
+@ cash-basis accrual-accounting operating-cash-flow
+客户本月拿到货，下月才付款，这笔销售算在哪个月？¦A customer receives goods this month but pays next month. When does the seller record the revenue?
+按收付实现制，日常收入和费用通常分别在收到和付出现金时确认。上面这笔销售的收入要到下月收款时才入账。¦Under cash basis accounting, ordinary revenue and expenses are generally recognized when cash is received or paid. The seller records this sale next month, on receipt of the cash.
+
+@ chart-of-accounts journal-entry general-ledger
+两张不同的发票可以记入同一个费用科目。¦Two different invoices can be charged to the same expense account.
+会计科目表列出账簿使用的科目名称和编号，按资产、负债、权益、收入、费用等类别组织，供记账时选用。¦A chart of accounts lists the account names and codes used in a ledger, typically grouped into assets, liabilities, equity, revenue and expenses.
+
+@ contra-account chart-of-accounts depreciation-amortization
+固定资产原价和累计折旧可以分开记，报表上再列出净额。¦A business can keep an asset’s original cost and accumulated depreciation in separate accounts while reporting a net amount.
+备抵账户用来抵减对应账户的账面金额，正常余额方向与对应账户相反。例如固定资产原价在借方，累计折旧的余额通常在贷方。¦A contra account reduces the carrying amount of a related account and has the opposite normal balance. For example, asset cost has a debit balance and accumulated depreciation normally has a credit balance.
+
+@ journal-entry double-entry-bookkeeping source-document posting
+一笔赊销同时改变收入和应收账款。¦A sale on credit affects both revenue and accounts receivable.
+会计分录把一笔业务按日期、科目、借贷方向和金额记下来。同一笔分录中，借方金额合计与贷方金额合计相等。¦A journal entry records the date, accounts and amounts debited and credited for a transaction. Total debits equal total credits in each entry.
+
+@ source-document journal-entry reconciliation
+一笔采购入账后，还要能查回收到的货和约定的价款。¦A recorded purchase should be traceable to the goods received and the price charged.
+原始凭证是在业务发生或完成时取得或填制的记录。例如，验收单记录收到的货物，供应商发票列明应付价款。¦A source document is a record obtained or prepared when a transaction occurs. For example, a receiving report documents the goods delivered and a supplier invoice lists the amount charged.
+
+@ posting journal-entry general-ledger subsidiary-ledger
+分录把同一笔业务的借贷两面记在一起。要查某个账户的余额，还得把涉及它的记录归到一处。¦A journal entry keeps the two sides of a transaction together. To find the balance of an account, gather all the entries that affect it.
+过账是将分录中的借方和贷方金额分别记入相应的分类账账户，更新各账户余额。¦Posting transfers debit and credit amounts from journal entries to the corresponding ledger accounts and updates their balances.
+
+@ general-ledger subsidiary-ledger trial-balance
+想知道公司合计还有多少货款待收，可以先看应收账款的总账余额。¦The accounts receivable balance in the general ledger shows the total still due from customers.
+总分类账按总账科目归集交易，记录各账户的期初余额、本期借贷发生额和期末余额。¦The general ledger groups transactions by account and records opening balances, debits and credits for the period, and closing balances.
+
+@ subsidiary-ledger general-ledger reconciliation
+在应收账款总额之下，还得分清每位客户欠了多少。¦The total receivables balance does not show how much each customer owes.
+明细分类账按客户、供应商或存货品种等对象记录各笔业务。明细余额合计应与相应总账账户的余额一致。¦A subsidiary ledger records individual transactions by customer, supplier, inventory item or another unit of detail. Its balances should sum to the balance in the corresponding general ledger control account.
+
+@ trial-balance general-ledger double-entry-bookkeeping
+一笔交易整笔漏记，借贷两栏仍有可能相等。¦Leaving out a whole transaction can still leave the books in balance.
+试算平衡表把各分类账账户的余额列入借方或贷方，检查两栏合计是否相等。整笔漏记会同时漏掉等额的借方与贷方，单靠这项检查发现不了。¦A trial balance lists ledger balances in debit and credit columns and checks whether the totals agree. An omitted entry removes equal debits and credits, so this test alone cannot detect it.
+
+@ reconciliation subsidiary-ledger source-document
+两份记录的期末余额不同，差额可能只来自入账时间。¦Two closing balances may differ simply because the records were updated at different times.
+对账时，先核对同一对象在两套记录里的发生额和余额，再查明差额是否由未达账项、漏记或错记造成。¦Reconciliation compares activity and balances for the same item in two records and accounts for differences such as timing items, omissions or errors.
+
+@ balance-sheet income-statement cash-flow-statement double-entry-bookkeeping
+年末银行账户里还剩多少钱，是一个时点上的问题。¦How much was in the bank account at year-end? The answer refers to a single date.
+资产负债表列示企业在特定日期的资产、负债和所有者权益。资产总额等于负债总额与所有者权益之和。¦A balance sheet reports an entity’s assets, liabilities and equity as of a specified date. Total assets equal total liabilities plus equity.
+
+@ income-statement balance-sheet cash-flow-statement net-income
+这一季赚了多少，要把收入和归属于本季的成本费用放在一起看。¦Measuring a quarter’s profit requires both the revenue earned and the costs attributed to that quarter.
+利润表汇总一段期间内确认的收入、费用以及其他计入当期损益的利得和损失，列出当期净利润或净亏损。¦An income statement reports revenue, expenses and other gains and losses recognized in profit or loss over a period, arriving at net income or a net loss.
+
+@ cash-flow-statement operating-cash-flow investing-cash-flow financing-cash-flow
+同样是银行存款增加，原因可能是卖货收款，也可能是新增借款。¦A higher bank balance could reflect payments from customers or proceeds from a new loan.
+现金流量表把一段期间内现金及现金等价物的流入和流出分为经营、投资和筹资三类，并列明期初余额怎样变成期末余额。¦A cash flow statement classifies inflows and outflows of cash and cash equivalents as operating, investing or financing activities and reconciles the opening and closing balances.
+
+@ operating-cash-flow cash-flow-statement free-cash-flow working-capital
+已经确认的销售收入，往往还要等客户付款才能变成现金。¦Sales recognized as revenue may turn into cash only when customers pay.
+经营活动现金流量净额是企业日常经营等活动收到的现金减去付出的现金。常见项目有客户回款、向供应商付款和发放工资。¦Net operating cash flow equals cash receipts from operating activities less operating cash payments. Examples include collections from customers, payments to suppliers and wages paid to employees.
+
+@ investing-cash-flow cash-flow-statement capex-maintenance-vs-growth
+企业付现购买一条生产线，当期就会有一笔现金流出。¦Paying cash for a production line creates a cash outflow at the time of purchase.
+投资活动现金流包括购建和处置长期资产产生的现金收支，例如购建自用厂房、取得长期股权投资时付出的现金，以及出售旧设备收到的现金。¦Investing cash flows include cash spent to acquire or build long-term assets and proceeds from selling them. Examples include payments to build a factory or buy a long-term equity stake and cash received from selling old equipment.
+
+@ financing-cash-flow cash-flow-statement share-repurchase
+发行股票和取得借款都能让公司收到现金。¦Issuing shares and taking out a loan can both bring cash into a business.
+筹资活动现金流来自所有者投入的资本和企业借款在规模或构成上的变化。例如，发行股票收到的现金是筹资流入，偿还借款本金支付的现金是筹资流出。¦Financing cash flows arise from changes in the size or composition of contributed equity and borrowings. Issuing shares for cash is an inflow and repaying loan principal is an outflow.
+
+@ revenue-recognition deferred-revenue accounts-receivable accrual-accounting
+签约、交货、开票和收款可能发生在不同月份。¦Signing a contract, delivering goods, issuing an invoice and collecting cash can fall in different months.
+企业履行客户合同中的履约义务时，按分配给这项义务的交易价格确认收入。商品或服务的控制权可能在某个时点转移，也可能在一段时间内逐步转移。¦Revenue is recognized as a performance obligation is satisfied, in the amount of the transaction price allocated to it. Control of the promised good or service may transfer at a point in time or over time.
+
+@ accounts-receivable revenue-recognition accounts-payable days-sales-outstanding
+企业已经交货，客户按合同可以晚些付款。¦The seller has delivered the goods, but the contract gives the customer time to pay.
+应收账款是企业因销售商品或提供服务而享有的无条件收款权。所谓无条件，是指款项到期只取决于时间的推移。¦Trade receivables are unconditional rights to payment for goods or services. A right is unconditional when only the passage of time is required before payment is due.
+
+@ accounts-payable accounts-receivable days-payable-outstanding
+供应商已经交货，企业按约定下月再付款。¦A supplier has delivered the goods and the buyer is due to pay next month.
+应付账款是企业采购商品或接受服务后，尚待向供应商支付的款项。¦Trade accounts payable are amounts a business owes suppliers for goods or services it has already received.
+
+@ inventory days-inventory-outstanding cost-of-goods-sold
+工厂里的原料、在制品和待售成品都可能列入存货。¦A factory’s inventory may include raw materials, work in progress and finished goods.
+存货包括日常经营中持有以备出售的商品、为出售而生产的在制品，以及生产或提供服务时将耗用的材料和物料。¦Inventory comprises goods held for sale in the ordinary course of business, work in progress for such sale, and materials or supplies to be consumed in production or in providing services.
+
+@ cost-of-goods-sold inventory gross-margin
+一批货只卖出一部分，剩下的货仍留在库存里。¦When only part of a shipment sells, the unsold goods remain in inventory.
+企业确认商品销售收入时，将已售商品的账面成本从存货转入当期损益，这部分成本就是销售成本。¦Cost of goods sold is the carrying amount of the goods sold, transferred from inventory to expense in the period when the related revenue is recognized.
+
+@ gross-margin cost-of-goods-sold net-profit-margin contribution-margin
+每一元销售收入扣掉销售成本后，还有多大一部分留作毛利？¦What fraction of each sales dollar remains after the cost of sales?
+销售收入减去对应的销售成本得到毛利，再用毛利除以同期销售收入，就得到毛利率。销售和管理等期间费用还未扣除。¦Gross profit is sales revenue less the associated cost of sales. Gross margin is that profit divided by sales revenue for the same period. Selling and administrative expenses have yet to be deducted.
+
+@ net-income income-statement net-profit-margin earnings-per-share
+合并利润表的净利润可能有一部分归子公司的其他股东。¦Part of a group’s consolidated profit can belong to other shareholders of its subsidiaries.
+净利润是本期计入损益的收入和利得，扣除费用、损失和所得税后的余额。合并净利润还要区分归属于母公司股东和非控股股东的部分。¦Net income is the profit left after expenses, losses and income taxes are deducted from revenue and gains recognized in profit or loss. Consolidated net income is allocated between owners of the parent and noncontrolling interests.
+
+@ net-profit-margin gross-margin net-income dupont-analysis
+销售收入相同的两家公司，利息和税费不同，最终留下的利润也可能不同。¦Two businesses with the same sales can end up with different profits because of interest and taxes.
+净利率等于净利润除以同期营业收入。例如，用合并净利润和合并收入计算，就能看出集团每一元收入最终赚了多少净利润。¦Net profit margin is net income divided by revenue for the same period. Using consolidated figures for both gives the group’s net profit per dollar of revenue.
+
+@ earnings-per-share net-income share-dilution stock-based-compensation
+公司净利润不变，回购股份也可能改变每股收益。¦A buyback can change earnings per share even if net income stays the same.
+基本每股收益用归属于普通股股东的当期利润除以当期流通在外普通股的加权平均数。稀释每股收益还要按具有稀释作用的潜在普通股调整利润和股数。¦Basic EPS is earnings available to common shareholders divided by the weighted average number of common shares outstanding during the period. Diluted EPS adjusts earnings and shares for dilutive potential common shares.
+
+@ ebit ebitda nopat interest-coverage
+比较两家负债程度不同的公司时，可以先把利息和所得税的影响单独列出。¦Separating interest and taxes helps when comparing businesses with different levels of debt.
+在净利润的基础上加回利息费用和所得税费用，通常就能算出息税前利润。若 EBIT 中还包含非经营性损益，就可能与营业利润不同。¦EBIT is commonly calculated by adding interest expense and income tax expense back to net income. It can differ from operating profit when it includes nonoperating gains or losses.
+
+@ ebitda ebit depreciation-amortization ev-to-ebitda
+企业可以在买设备时付清价款，再在设备使用期间逐年计提折旧。¦A business can pay for equipment at purchase and recognize depreciation over many years.
+EBITDA 在息税前利润的基础上加回折旧和摊销。要知道经营活动实际带来多少现金，还要考虑回款、备货和付款等因素。¦EBITDA adds depreciation and amortization back to EBIT. Cash from operations also depends on factors such as customer collections, inventory purchases and supplier payments.
+
+@ depreciation-amortization capitalization-expensing capex-maintenance-vs-growth
+买设备时付出去的钱，通常不会全算作当年的费用。¦The cash paid for equipment is seldom charged in full to that year’s expenses.
+折旧和摊销把资产的应计折旧或摊销金额系统地分配到使用寿命内各期。有形固定资产通常计提折旧，使用寿命有限的无形资产通常计提摊销。¦Depreciation and amortization systematically allocate an asset’s depreciable amount over its useful life. Depreciation generally applies to tangible fixed assets and amortization to finite-lived intangible assets.
+
+@ capitalization-expensing depreciation-amortization earnings-quality
+同样一笔支出，当期确认多少费用，取决于它怎样入账。¦The accounting treatment of a payment determines how much expense is recognized immediately.
+资本化把符合资产确认条件的支出计入资产成本。费用化则把支出计入当期损益。例如，购置自用设备通常先计入固定资产，日常维修费通常在发生时列支。¦Capitalization includes a qualifying outlay in the cost of an asset. Expensing charges it to current profit or loss. Equipment purchased for use is typically capitalized, while routine repairs are generally expensed as incurred.
+
+@ days-sales-outstanding accounts-receivable working-capital
+销售形成的应收款，平均要等多少天才能收回？¦How long does it take, on average, to collect receivables from sales?
+应收账款周转天数通常用平均应收账款除以同期赊销净额，再乘以期间天数。若以全部销售收入代替赊销净额，现金销售占比越高，估算值就越容易偏低。¦DSO typically equals average trade receivables divided by net credit sales for the period, multiplied by days in the period. Substituting total sales can understate collection time when cash sales are substantial.
+
+@ days-inventory-outstanding inventory working-capital
+照本期平均每天的销售成本计算，平均库存够卖多少天？¦How many days of sales at cost does average inventory represent?
+存货周转天数等于平均存货余额除以同期销售成本，再乘以期间天数。这里用销售成本，是为了和按成本计量的存货相配。¦DIO equals average inventory divided by cost of goods sold for the period, multiplied by days in the period. Cost of goods sold matches the cost basis of inventory.
+
+@ days-payable-outstanding accounts-payable working-capital
+公司从供应商处取得货物后，平均隔多久才付款？¦How long does a business take on average to pay suppliers after receiving goods?
+用平均应付账款除以同期赊购额，再乘以期间天数，可以估算应付账款周转天数。若用销售成本近似赊购额，集中备货时两种算法的结果可能相差较大。¦DPO can be estimated by dividing average trade payables by credit purchases for the period and multiplying by days in the period. Using cost of goods sold as a proxy can distort the result when inventory builds up.
+
+@ consolidated-statements intercompany-eliminations noncontrolling-interest equity-method
+一家子公司有其他股东，母公司仍可能把整家子公司纳入报表。¦A parent may consolidate an entire subsidiary even when other investors own some of its shares.
+合并财务报表把母公司和它控制的子公司视为一个经济整体，合并列示资产、负债、权益、收入、费用和现金流，并抵销集团内部往来和交易。¦Consolidated financial statements present a parent and the subsidiaries it controls as a single economic entity. They combine assets, liabilities, equity, income, expenses and cash flows and eliminate intragroup balances and transactions.
+
+@ intercompany-eliminations consolidated-statements inventory
+母公司把货卖给子公司，货可能仍在集团自己的仓库里。¦Goods sold by a parent to a subsidiary may still be sitting in a group warehouse.
+编制合并报表时，集团内部的销售和采购、应收和应付要相互抵销。货物尚未对外售出时，还要抵销期末存货中包含的内部销售利润。¦Consolidation eliminates intragroup sales and purchases and the corresponding receivables and payables. Profit on internal sales included in unsold inventory is also eliminated.
+
+@ noncontrolling-interest consolidated-statements enterprise-value-bridge
+即使母公司把整家子公司纳入合并报表，子公司的净资产也未必全归母公司股东所有。¦Even when a parent consolidates a subsidiary in full, the parent’s shareholders may own only part of the subsidiary’s net assets.
+非控股权益也叫少数股东权益，指子公司权益中不直接或间接归属于母公司的部分。¦A noncontrolling interest is the part of a subsidiary’s equity that is not attributable, directly or indirectly, to the parent.
+
+@ equity-method consolidated-statements net-income
+被投资企业赚了利润，即使没有分红，投资方也可能先确认收益。¦An investor may recognize its share of an investee’s profit before receiving any dividends.
+按权益法核算时，投资方通常按应享有的份额确认被投资企业经调整的损益，并相应调整投资的账面价值。收到的利润分配会冲减这项投资的账面价值。¦Under the equity method, the investor recognizes its share of the investee’s adjusted profit or loss and changes the investment’s carrying amount accordingly. Distributions received reduce the carrying amount.
+
+@ segment-reporting consolidated-statements operating-leverage
+集团总收入稳定，可能掩盖了两条业务线方向相反的变化。¦Stable group revenue can conceal two business lines moving in opposite directions.
+分部报告按管理层观察和评价经营活动的方式披露各报告分部的业绩。分部合计与合并报表之间的差额，可以从调节表里查到。¦Segment reporting discloses results for reportable segments based on how management reviews operations. Reconciliations explain differences between segment totals and consolidated figures.
+
+@ interest-coverage ebit net-debt
+企业这一期的息税前利润相当于利息费用的多少倍？¦How many times does EBIT cover interest expense for the period?
+常用的利息保障倍数等于息税前利润除以同期利息费用。到期应还的借款本金没有计入分母。¦A common measure of interest coverage is EBIT divided by interest expense for the same period. The denominator excludes principal repayments due.
+
+@ audit-opinion earnings-quality consolidated-statements
+读审计报告时，先看审计师对哪几张报表、哪个期间发表了意见。¦An audit report identifies the financial statements and periods covered by the auditor’s work.
+财务报表审计意见说明报表整体在所有重大方面是否按照适用的财务报告框架编制。¦The auditor’s opinion addresses whether the financial statements as a whole are prepared, in all material respects, under the applicable reporting framework.

@@ -84,76 +84,124 @@ pdf	/learning/stochastic.pdf#page=188	put-call-parity
 pdf	/learning/stochastic.pdf#page=208	valuation-multiples-and-implied-expectations
 pdf	/papers/notes/Monad.pdf#page=32	monad-and-barr-beck
 # The Chinese notebook uses stable section anchors that include the node ID.
-notebook	account-goals-capital-hurdles/#nb-m02-hurdle-waterfall	wacc-and-discount-rate
+notebook	account-goals-capital-hurdles/#nb-m02-hurdle-waterfall	wacc-and-discount-rate hurdle-rate
 notebook	agent-collaboration-judgment-verification/#nb-i01-cutoff-quality	cross-company-triangulation
+notebook	agent-collaboration-judgment-verification/#nb-i01-transcript-firewall	customer-concentration
 notebook	business-paths-drivers-remainder/#nb-f02-bottleneck-paths	discounted-cash-flow free-cash-flow
 notebook	business-portfolios-shared-resources/#nb-d08-unit-split	roic
 notebook	business-portfolios-shared-resources/#nb-d08-shared-interface	economic-moat
-notebook	capital-allocation-incentives-per-share/#nb-e07-roic	roic invested-capital
+notebook	capital-allocation-incentives-per-share/#nb-e07-roic	roic invested-capital nopat
 notebook	capital-allocation-incentives-per-share/#nb-e07-roiic	reinvestment-rate
 notebook	capital-allocation-incentives-per-share/#nb-e07-allocation-incentives	capital-allocation stock-based-compensation
-notebook	claims-bridge-minsky-posture/#nb-f04-claims-bridge	enterprise-value-bridge
+notebook	capital-allocation-incentives-per-share/#nb-e07-roe-dupont	return-on-equity dupont-analysis net-profit-margin
+notebook	claims-bridge-minsky-posture/#nb-f04-claims-bridge	enterprise-value-bridge enterprise-value
 notebook	claims-bridge-minsky-posture/#nb-f04-dilution-alignment	stock-based-compensation
-notebook	competition-pricing-power-substitution/#nb-d04-job-tco	pricing-power
+notebook	competition-pricing-power-substitution/#nb-d04-job-tco	pricing-power total-cost-of-ownership
 notebook	competition-pricing-power-substitution/#nb-d04-switching-selfbuild	switching-cost
 notebook	competition-pricing-power-substitution/#nb-d04-scarcity-vs-moat	economic-moat ai-disintermediation-and-loyalty
 notebook	compounding-inflation-opportunity-cost/#nb-a04-opportunity-cost	wacc-and-discount-rate
+notebook	compounding-inflation-opportunity-cost/#nb-a04-compounding	compound-interest compound-annual-growth-rate total-shareholder-return
+notebook	compounding-inflation-opportunity-cost/#nb-a04-purchasing-power	real-return
 notebook	cost-structure-operating-leverage/#nb-d03-capacity-leverage	operating-leverage
+notebook	cost-structure-operating-leverage/#nb-d03-cost-split	fixed-variable-costs contribution-margin
+notebook	cost-structure-operating-leverage/#nb-d03-filing-clues	gross-margin
+notebook	cost-structure-operating-leverage/#nb-d03-step-supply	step-cost capacity-utilization
+notebook	cost-structure-operating-leverage/#nb-d03-text-cogs	cost-of-goods-sold
 notebook	counterparty-analysis-firewall/#nb-f06-waterfall	discounted-cash-flow
-notebook	credit-tail-risk-hedging/#nb-p05-tail-puts	option-greeks implied-volatility credit-spread-and-repo-funding
+notebook	credit-tail-risk-hedging/#nb-p05-tail-puts	option-greeks implied-volatility credit-spread-and-repo-funding put-option
 notebook	cross-company-three-statements/#nb-i02-four-statements	three-statement-linkage cross-company-triangulation
 notebook	cross-company-three-statements/#nb-i02-ai-capex-study	value-chain-bargaining
 notebook	customers-products-pricing/#nb-d01-business	unit-economics
 notebook	customers-products-pricing/#nb-d01-consumer-channels	pricing-power
-notebook	customers-products-pricing/#nb-d01-software-contracts	switching-cost deferred-revenue
-notebook	customers-products-pricing/#nb-d01-platform-participants	network-effect
+notebook	customers-products-pricing/#nb-d01-software-contracts	switching-cost deferred-revenue revenue-recognition annual-recurring-revenue
+notebook	customers-products-pricing/#nb-d01-platform-participants	network-effect gross-merchandise-value
+notebook	customers-products-pricing/#nb-d01-industrial-lifecycle	order-backlog
+notebook	customers-products-pricing/#nb-d01-platform-demand	customer-acquisition-cost customer-lifetime-value
 notebook	debt-financing-cash-troughs/#nb-e05-debt-structure	lease-accounting
+notebook	debt-financing-cash-troughs/#nb-e05-solvency-ratios	net-debt interest-coverage
 notebook	demand-inventory-capacity-cycles/#nb-d06-seller-lags	capacity-and-inventory-cycle
-notebook	earnings-quality-comparability/#nb-e06-gaap-nongaap	earnings-quality
+notebook	earnings-quality-comparability/#nb-e06-gaap-nongaap	earnings-quality earnings-per-share
 notebook	earnings-quality-comparability/#nb-e06-adjustments	stock-based-compensation
 notebook	earnings-quality-comparability/#nb-e06-quality	lease-accounting goodwill-and-impairment
 notebook	facts-judgments-price-firewall/#nb-a05-price-channels	margin-of-safety
-notebook	forward-review-accounting-traps/#nb-j03-filing-dedup	earnings-quality
+notebook	forward-review-accounting-traps/#nb-j03-filing-dedup	earnings-quality customer-concentration
 notebook	forward-review-accounting-traps/#nb-j03-forward-review	cross-company-triangulation
 notebook	global-macro-cross-asset/#nb-p03-common-factor	two-layer-portfolio-protection yield-curve-and-duration
 notebook	indicators-trend-trading/#nb-b05-vwap	market-microstructure-orders
 notebook	indices-funds-etfs/#nb-v01-trading	market-microstructure-orders etf-creation-redemption-and-arbitrage
+notebook	indices-funds-etfs/#nb-v01-fees	expense-ratio
+notebook	indices-funds-etfs/#nb-v01-nav	net-asset-value
 notebook	industry-insurance-float/#nb-n08-float	insurance-float
+notebook	industry-insurance-float/#nb-n08-reserves	loss-reserves
+notebook	industry-insurance-float/#nb-n08-valuation	price-book-ratio
 notebook	investment-horizon-cash/#nb-a02-forced	drawdown-and-holding-capacity
+notebook	investment-horizon-cash/#nb-a02-liquidity	liquidity
 notebook	investment-returns/#nb-a01-money	three-statement-linkage
 notebook	long-short-market-neutral/#nb-p02-risks	drawdown-and-holding-capacity
+notebook	long-short-market-neutral/#nb-p02-economics	short-selling
+notebook	long-short-market-neutral/#nb-p02-exposure	gross-net-exposure
+notebook	long-short-market-neutral/#nb-p02-neutrality	market-neutrality
 notebook	loss-volatility-holding-capacity/#nb-a03-capacity	drawdown-and-holding-capacity
 notebook	loss-volatility-holding-capacity/#nb-a03-risk-reward	margin-of-safety
-notebook	portfolio-diversification-hedging/#nb-p01-overlap	two-layer-portfolio-protection
+notebook	portfolio-diversification-hedging/#nb-p01-overlap	two-layer-portfolio-protection diversification
 notebook	portfolio-rebalancing-tracking-review/#nb-m05-let-winners-run	two-layer-portfolio-protection
+notebook	portfolio-rebalancing-tracking-review/#nb-m05-mechanical-rebalance	portfolio-rebalancing
 notebook	portfolio-two-layer-protection/#nb-m03-two-layer-architecture	two-layer-portfolio-protection
-notebook	price-position-risk-reward-alternatives/#nb-f05-annualized-rr	margin-of-safety
-notebook	profit-capex-cash/#nb-e03-four-rulers	free-cash-flow
+notebook	portfolio-two-layer-protection/#nb-m03-tactical-hedge	put-option call-option
+notebook	price-position-risk-reward-alternatives/#nb-f05-annualized-rr	margin-of-safety risk-reward-ratio
+notebook	profit-capex-cash/#nb-e03-four-rulers	free-cash-flow ebit ebitda
 notebook	profit-capex-cash/#nb-e03-capex-split	capex-maintenance-vs-growth
 notebook	profit-capex-cash/#nb-e03-sec-contrast	invested-capital
 notebook	profit-capex-cash/#nb-e03-four-rulers	roic
+notebook	profit-capex-cash/#nb-e03-capex-da	depreciation-amortization capitalization-expensing
 notebook	quotes-orders-execution/#nb-b02-quotes	market-microstructure-orders
-notebook	revenue-collections-working-capital/#nb-e02-working-capital-cycle	working-capital accrual-accounting
+notebook	quotes-orders-execution/#nb-b02-orders	limit-order market-order liquidity
+notebook	quotes-orders-execution/#nb-b02-settlement	securities-settlement
+notebook	revenue-collections-working-capital/#nb-e02-working-capital-cycle	working-capital accrual-accounting revenue-recognition accounts-receivable accounts-payable inventory
 notebook	revenue-collections-working-capital/#nb-e02-growth-cash-lab	negative-working-capital
 notebook	revenue-collections-working-capital/#nb-e02-real-10k	deferred-revenue
+notebook	revenue-collections-working-capital/#nb-e02-text-days-rule	days-sales-outstanding days-inventory-outstanding days-payable-outstanding
 notebook	revenue-growth-expectations/#nb-d02-drivers	pricing-power
+notebook	revenue-growth-expectations/#nb-d02-software-story	net-revenue-retention customer-lifetime-value
 notebook	risk-parity-all-weather/#nb-p04-boundary	drawdown-and-holding-capacity
-notebook	segments-shared-costs-consolidation/#nb-e04-ownership-consolidation	enterprise-value-bridge
-notebook	settlement-margin-cash/#nb-b03-hedging	two-layer-portfolio-protection
-notebook	settlement-margin-cash/#nb-b03-margin	drawdown-and-holding-capacity
-notebook	shareholder-returns-buybacks-issuance/#nb-s02-buybacks	capital-allocation
+notebook	risk-parity-all-weather/#nb-p04-risk-contribution	risk-parity
+notebook	segments-shared-costs-consolidation/#nb-e04-ownership-consolidation	enterprise-value-bridge consolidated-statements noncontrolling-interest equity-method
+notebook	segments-shared-costs-consolidation/#nb-e04-eliminations-shared	intercompany-eliminations
+notebook	segments-shared-costs-consolidation/#nb-e04-segment-scope	segment-reporting
+notebook	settlement-margin-cash/#nb-b03-hedging	two-layer-portfolio-protection hedging
+notebook	settlement-margin-cash/#nb-b03-margin	drawdown-and-holding-capacity margin-collateral
+notebook	settlement-margin-cash/#nb-b03-beta	portfolio-beta
+notebook	shareholder-returns-buybacks-issuance/#nb-s02-buybacks	capital-allocation share-repurchase earnings-per-share
+notebook	shareholder-returns-buybacks-issuance/#nb-s02-dividends-tax	dividend-yield
+notebook	shareholder-returns-buybacks-issuance/#nb-s02-holding-return	total-shareholder-return
+notebook	shareholder-returns-buybacks-issuance/#nb-s02-issuance	share-dilution
 notebook	stock-types-issuance-trading/#nb-b01-vesting	stock-based-compensation
-notebook	stocks-company-price/#nb-s01-price	enterprise-value-bridge
+notebook	stock-types-issuance-trading/#nb-b01-adr	american-depositary-receipt
+notebook	stock-types-issuance-trading/#nb-b01-rights	preferred-stock
+notebook	stocks-company-price/#nb-s01-price	enterprise-value-bridge market-capitalization
+notebook	stocks-company-price/#nb-s01-ownership	common-stock
+notebook	stocks-company-price/#nb-s01-splits	stock-split
 notebook	tech-innovation-commercialization/#nb-d07-capex-payback	roic
-notebook	three-financial-statements/#nb-e01-three-statements	three-statement-linkage
+notebook	tech-innovation-commercialization/#nb-d07-yield-physical	production-yield
+notebook	three-financial-statements/#nb-e01-three-statements	three-statement-linkage cash-basis balance-sheet income-statement net-income
 notebook	three-financial-statements/#nb-e01-walkthrough	double-entry-bookkeeping accrual-accounting invested-capital
+notebook	three-financial-statements/#nb-e01-cash-flows	cash-flow-statement operating-cash-flow investing-cash-flow financing-cash-flow
+notebook	three-financial-statements/#nb-e01-fiscal-calendar	accounting-period
 notebook	value-chain-profit-allocation/#nb-d05-margin-pool	value-chain-bargaining
 notebook	value-chain-profit-allocation/#nb-d05-advances-ocf	deferred-revenue
+notebook	value-chain-profit-allocation/#nb-d05-guarantees-vendor	vendor-financing
 notebook	value-composition-staged-discount-multiples/#nb-f03-value-layers	discounted-cash-flow terminal-value valuation-multiples-and-implied-expectations
 notebook	value-composition-staged-discount-multiples/#nb-f03-staged-discount	wacc-and-discount-rate
-accounting	accounting-boundaries-three-jurisdictions/#ac-01-assumptions	accrual-accounting
+notebook	value-composition-staged-discount-multiples/#nb-f03-multiple-trap	price-earnings-ratio
+notebook	value-composition-staged-discount-multiples/#nb-f03-text-ebitda	ev-to-ebitda
+accounting	accounting-boundaries-three-jurisdictions/#ac-01-assumptions	accrual-accounting accounting-entity going-concern accounting-period
+accounting	accounting-boundaries-three-jurisdictions/#ac-01-three-jurisdictions	audit-opinion
 accounting	double-entry-debits-credits-coa/#ac-02-conservation-debit-credit	double-entry-bookkeeping
-accounting	source-documents-ledgers-trial-balance/#ac-03-posting-chain	double-entry-bookkeeping
+accounting	double-entry-debits-credits-coa/#ac-02-chart-of-accounts	chart-of-accounts
+accounting	double-entry-debits-credits-coa/#ac-02-journal-and-booklet	journal-entry cost-of-goods-sold
+accounting	double-entry-debits-credits-coa/#ac-02-text-contra	contra-account
+accounting	source-documents-ledgers-trial-balance/#ac-03-posting-chain	double-entry-bookkeeping source-document posting general-ledger subsidiary-ledger reconciliation
+accounting	source-documents-ledgers-trial-balance/#ac-03-blind-spots-and-corrections	trial-balance
 # Company codes select actual register records, including compared-only companies.
 fieldnotes	ADP	unit-economics
 fieldnotes	CTAS	switching-cost

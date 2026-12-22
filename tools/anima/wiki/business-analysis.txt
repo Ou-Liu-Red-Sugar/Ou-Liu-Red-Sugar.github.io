@@ -53,3 +53,63 @@
 • **AI 算力链四层跨表闭环印证：云巨头 CapEx $\to$ NVDA $\to$ TSM $\to$ ASML**：下游四大云厂商 Microsoft (MSFT)、Alphabet (GOOGL)、Meta Platforms (META) 与 Amazon (AMZN) 按季披露现金 `CapEx`、融资租赁数据中心新增资产及全年基础设施预算指引；将该资本支出池与中游芯片商 Nvidia (NVDA) 数据中心收入及大客户集中度附注、上游晶圆代工 Taiwan Semiconductor Manufacturing (TSM) 的先进封装产能排期与客户预收定金、以及最上游光刻机厂商 ASML (ASML) 的新增净订单（Net Bookings）联立对表，能够精确区分算力收入究竟有终端云大厂真金白银资产负债表承接，还是滞留在无造血能力的二线租赁壳公司库存中。¶• **横向同行毛利率与应收周转背离排雷**：面对同一批区域经销商网络的三家光伏逆变器或消费硬件同行，若同业对手甲、乙当季营收双双下滑 $15\%$ 且主动协助渠道去库存，唯独丙公司宣布营收逆势暴增 $+35\%$ 且毛利率丝毫不降，此时交叉比对丙公司异常跳升 $28$ 天的 $\mathrm{DSO}$ 与上市经销商附注中的品牌存货明细，即可判别丙究竟是凭硬核新品真抢了份额（此时 $\mathrm{DSO}$ 平稳且终端出货同步放大），还是靠附带抽屉退货协议的季末塞货制造虚假繁荣。¦• **Four-tier AI infrastructure triangulation (Hyperscalers $\to$ NVDA $\to$ TSM $\to$ ASML)**: Reconciling quarterly cash `CapEx` and finance-lease data-center additions disclosed by Microsoft (MSFT), Alphabet (GOOGL), Meta Platforms (META), and Amazon (AMZN) against Nvidia (NVDA) data-center revenue and customer-concentration footnotes, Taiwan Semiconductor Manufacturing (TSM) wafer shipments and customer prepayments, and ASML (ASML) net bookings verifies whether upstream chip revenue is backed by balance-sheet-funded hyperscaler deployment or intermediary stockpiling.¶• **Horizontal peer divergence in revenue vs DSO**: If Solar/Hardware Vendor C reports $+35\%$ YoY revenue growth at flat gross margins while direct rivals A and B serving the exact same distributor network report $-15\%$ declines and destocking, pairing Vendor C's $+28$-day $\mathrm{DSO}$ spike against listed distributors' inventory disclosures distinguishes true share gain (stable $\mathrm{DSO}$ and rising sell-through) from quarter-end channel stuffing with side-letter return rights.
 • **动手对表前的四项技术口径校准**：Agent 批量抓取多公司季报执行对账前，需先行消除四类正常口径错位：（1）财年截止月错位（如 `NVDA` 采用 $1/4/7/10$ 月末财季，而多数云客户采用 $3/6/9/12$ 月自然季）；（2）现金流实付 `CapEx` 与权责制新增固定资产应付工程款的跨季时间差；（3）中间分销商缓冲层自身的库存增减 $\Delta\mathrm{Inv}_{\mathrm{dist}}$；（4）跨境海运离岸价（FOB）发货确认收入与买方到港入账之间的在途存货时滞。¶• **体外关联方输血与循环自买自卖识别**：在 $2000$ 年电信光纤泡沫或部分云计算算力融资交易中，上游设备／云厂商 $A$ 通过战略股权投资、买方信贷担保或算力抵扣券向未并表的下游初创客户 $B$ 输血（体现为 $A$ 的投资现金流 $\mathrm{ICF}$ 大额流出或表外担保承诺），$B$ 转手用这笔钱向 $A$ 采购硬件或云服务（体现为 $A$ 的高毛利营收与 $\mathrm{OCF}$ 流入）——单看 $A$ 的利润表光鲜亮丽，唯有把 $A$ 的对外投资及信贷附注与 $B$ 的真实外部现金造血能力交叉对表，才能戳穿“自己出钱买自己收入”的循环交易。¦• **Four technical alignments before flagging discrepancies**: Automated multi-company reconciliation must normalize (1) fiscal-quarter calendar offsets (e.g., `NVDA` Jan/Apr/Jul/Oct quarters vs calendar-quarter hyperscalers), (2) cash `CapEx` in $\mathrm{ICF}$ vs accrued capital payables in PP&E footnotes, (3) intermediate distributor inventory buffers $\Delta\mathrm{Inv}_{\mathrm{dist}}$, and (4) FOB shipping-point transit lags before buyer receipt.¶• **Exposing vendor-financed round-tripping**: When Supplier A injects equity, loan guarantees, or cloud credits into unconsolidated Customer B ($A$'s investing outflow $\mathrm{ICF}<0$ or off-balance-sheet guarantee) and B immediately spends those funds buying A's hardware or compute ($A$'s $\mathrm{Rev}\uparrow$ and $\mathrm{OCF}\uparrow$), single-company income metrics look pristine; pairing A's investment/credit footnotes against B's standalone external cash generation unmasks circular revenue round-tripping.
 • **会计三表与商业竞争分析的收束枢纽**：跨公司三表印证将微观复式记账守恒、盈利质量内审、产业链议价位置与库存产能周期汇合到同一张可证伪的交易对手网络上，构成前向基本面跟踪与排雷的终极检验场。¦• **Capstone synthesis of accounting conservation and industry structure**: Cross-company triangulation unites double-entry conservation, internal earnings-quality screens, value-chain bargaining topology, and inventory-cycle tracking into a single falsifiable counterparty verification network.
+
+@ fixed-variable-costs operating-leverage contribution-margin
+工厂多生产一件产品，材料用量通常会增加，当月租金却未必会变。¦Making another unit usually consumes more material but need not change the factory’s monthly rent.
+在一定期间和业务量范围内，固定成本总额大体不随业务量改变。变动成本总额则随业务量增减。¦Over a given period and range of activity, total fixed costs remain broadly unchanged as volume varies. Total variable costs rise or fall with activity.
+
+@ contribution-margin fixed-variable-costs gross-margin
+每多卖一件产品，有多少钱可以用来承担固定成本？¦How much of each additional sale is available to cover fixed costs?
+单位边际贡献等于单价减去单位变动成本。全部销量的边际贡献先弥补固定成本，余下的部分才是营业利润。¦Unit contribution margin is the selling price less variable cost per unit. Total contribution margin covers fixed costs first. Any surplus is operating profit.
+
+@ step-cost fixed-variable-costs capacity-utilization
+原来的班组还能接下少量新订单，再多一些就得增开一班。¦A crew can absorb a few more orders, but a further increase may require an entire additional shift.
+阶梯成本在一定业务量区间内保持稳定。业务量跨过临界点，所需资源增加一整档，成本总额便随之跳升。¦A step cost stays constant over a range of activity. When volume crosses a threshold and another block of resources is needed, total cost jumps to a higher level.
+
+@ capacity-utilization step-cost capacity-and-inventory-cycle
+两条产线的月产量相同，闲置的生产能力却可能相差很大。¦Two lines with the same monthly output can have very different amounts of idle capacity.
+产能利用率是实际产量占同期产能的比例。比较不同工厂时，要先分清分母用的是设计产能，还是扣除检修停机后的可用产能。¦Capacity utilization is actual output divided by production capacity over the same period. Check whether the denominator is design capacity or practical capacity after planned downtime.
+
+@ production-yield capacity-utilization cost-of-goods-sold
+每片晶圆的制造成本相同时，单片晶圆上的合格芯片越少，每颗合格芯片分摊的制造成本就越高。¦With a given manufacturing cost per wafer, fewer usable chips mean a higher cost per usable chip.
+一道工序的良率等于合格产出数量除以投入这道工序的总件数。计算一次通过率时，分子只计首次就合格的产品，返工或复测后才合格的产品不计入。¦Production yield is the number of good units produced divided by the number of units entering the process. First-pass yield counts only units that pass on the first attempt, without rework or retesting.
+
+@ order-backlog revenue-recognition capacity-and-inventory-cycle
+订单签了，交付和收款可能还要等上几个季度。¦Several quarters can pass between an order, delivery and payment.
+在手订单是截至某一时点企业已承接、尚未完成的订单，可按数量或金额统计。判断其中有多少能转成收入，还要看取消条款和交付能力。¦Backlog measures orders accepted but still outstanding at a given date, in units or money. Cancellation terms and delivery capacity affect how much becomes revenue.
+
+@ annual-recurring-revenue net-revenue-retention revenue-recognition
+一份按月付费的订阅，可以换算成一年的收入规模。¦A monthly subscription can be expressed as an annual amount.
+ARR 将某一时点有效订阅中的经常性金额折算为全年金额。若按固定月费计量，常用当月经常性收入乘以十二。这个数与过去一年实际确认的收入可能不同。¦ARR annualizes recurring amounts from subscriptions in force at a point in time. For flat monthly fees, a common calculation multiplies monthly recurring revenue by twelve. ARR can differ from revenue recognized over the past year.
+
+@ net-revenue-retention annual-recurring-revenue unit-economics
+即使没有新客户，老客户加购也能带来增长。¦Existing customers can generate growth even when no new customers sign up.
+净收入留存率比较同一批期初客户在两个可比期间贡献的收入。用后一期收入除以前一期收入，既计入加购，也计入缩减和流失，排除新客户带来的收入。¦Net revenue retention is revenue from a starting cohort in a later period divided by that cohort’s revenue in a comparable earlier period. It includes expansion, contraction and churn and excludes revenue from new customers.
+
+@ gross-merchandise-value network-effect revenue-recognition
+顾客在平台付出的钱，可能大部分都归商家。¦Much of what a shopper pays on a marketplace may go to the merchant.
+GMV 汇总一定期间内平台促成的商品交易金额。平台只提供撮合服务时，自身收入可能只是其中的佣金。跨平台比较还要看退货和取消订单怎样处理。¦Gross merchandise value is the value of goods transacted through a platform over a period. A marketplace acting as an agent may earn only a commission. Treatment of returns and cancellations varies by platform.
+
+@ customer-acquisition-cost customer-lifetime-value unit-economics
+广告投放以后，可能要过几个月才有客户签约。¦A marketing campaign can precede customer sign-ups by several months.
+估算获客成本时，用获取一批新客户所花的销售和营销费用除以这批新客户的数量。销售周期较长时，费用和签约可能落在不同期间。¦To estimate customer acquisition cost, divide the sales and marketing costs of acquiring a cohort of new customers by the number of customers in that cohort. Long sales cycles can put spending and sign-ups in different periods.
+
+@ customer-lifetime-value customer-acquisition-cost unit-economics
+获得一位新客户有多大价值，部分取决于这位客户在首次下单后还会持续购买多久。¦The value of acquiring a customer depends in part on how long the customer keeps buying.
+按贡献口径，客户终身价值是客户关系存续期间预期带来的各期边际贡献的现值之和。与获客成本比较时，通常先不从这些贡献中扣除获客成本。¦On a contribution basis, lifetime value is the present value of expected future contribution margins over the customer relationship. For comparison with customer acquisition cost, lifetime value typically excludes that initial cost.
+
+@ total-cost-of-ownership switching-cost pricing-power
+报价较低的设备，使用几年后未必更省钱。¦A machine with a lower purchase price may cost more over several years of use.
+总拥有成本把购置、安装、运行、维护和最终处置的费用合在一起，再扣除可收回的残值。比较方案时要采用相同的使用期限和工作量。¦Total cost of ownership combines purchase, installation, operation, maintenance and disposal costs, less any recoverable residual value. Compare alternatives over the same service period and workload.
+
+@ vendor-financing accounts-receivable cross-company-triangulation
+客户买下设备所用的资金，有时就来自设备的卖方。¦The seller of a machine may also supply the funds used to buy it.
+卖方融资指供应商直接提供贷款，或通过融资安排帮助客户支付货款。卖方若仍持有这笔贷款或为贷款提供担保，客户的偿付能力就会影响卖方的回款和损失风险。¦Vendor financing occurs when a supplier lends to the buyer or arranges financing for a purchase. If the supplier holds the loan or guarantees it, the buyer’s ability to pay still affects the supplier’s exposure to loss.
+
+@ customer-concentration value-chain-bargaining revenue-recognition
+想知道一家客户对销售有多重要，可以先查它贡献了多少收入。¦A customer’s share of revenue gives one measure of how much a business depends on that customer.
+衡量客户集中度时，常看最大客户或前几大客户贡献的收入占公司同期总收入的比例。比较时要统一客户数量和统计期间。¦Customer concentration is often measured as the share of total revenue attributable to the largest customer or a specified number of top customers. Comparisons require the same number of customers and comparable periods.
+
+@ loss-reserves insurance-float earnings-quality
+保险事故可能已经发生，保险公司却还没收到报案。¦An insured event may have occurred even though the insurer has yet to receive a claim.
+在车险、责任险等业务中，未决赔款准备金是保险公司对已发生事故尚需支付的赔款所作的估计，既包括已报案但未结清的赔款，也包括已发生但尚未报案的损失。¦For property and casualty coverage such as auto and liability insurance, loss reserves estimate unpaid claims for events that have already occurred. They cover reported claims still outstanding and losses incurred but not yet reported.
