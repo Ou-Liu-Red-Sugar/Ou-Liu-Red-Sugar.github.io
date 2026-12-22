@@ -44,7 +44,7 @@
   <div class="w-directory">
     <div class="m-filter" hidden>
       <label class="m-query">{{ partial "notebook/icon.html" (dict "name" "search") }}
-        <input type="search" autocomplete="off" spellcheck="false" name="q" aria-label="{{ if $zh }}查词{{ else }}Search entries{{ end }}" placeholder="{{ if $zh }}查找中文、英文或别名{{ else }}Look up a name in either language{{ end }}">
+        <input type="search" autocomplete="off" spellcheck="false" name="q" aria-label="{{ if $zh }}查词{{ else }}Search entries by name, alias, article ID or ticker{{ end }}" placeholder="{{ if $zh }}词名、别名、篇号或股票代码{{ else }}Term, ID or ticker{{ end }}">
         <kbd aria-hidden="true">/</kbd>
       </label>
       <select name="domain" aria-label="{{ if $zh }}按领域查看{{ else }}Select domain{{ end }}">
@@ -55,6 +55,14 @@
         <option value="">{{ if $zh }}全部词条{{ else }}All entries{{ end }}</option>
         {{ range $lib.index.fields }}<option value="{{ .key }}" data-domain="{{ .domain }}">{{ index .title $lang }} ({{ len .items }})</option>{{ end }}
         <option value="more">{{ if $zh }}有补充推导{{ else }}With extra notes{{ end }}</option>
+      </select>
+      <select name="collection" aria-label="{{ if $zh }}按相关栏目筛选{{ else }}Filter by related collection{{ end }}">
+        <option value="">{{ if $zh }}全部栏目{{ else }}All collections{{ end }}</option>
+        <option value="book">{{ if $zh }}几何生象{{ else }}Anima of Geometry{{ end }}</option>
+        <option value="notes">{{ if $zh }}数学讲义{{ else }}Math notes{{ end }}</option>
+        <option value="notebook">{{ if $zh }}投资学笔记{{ else }}Investment notebook{{ end }}</option>
+        <option value="accounting">{{ if $zh }}会计学原理{{ else }}Accounting{{ end }}</option>
+        <option value="fieldnotes">{{ if $zh }}田野笔记{{ else }}Fieldnotes{{ end }}</option>
       </select>
       <span class="m-count" role="status"><span data-count>{{ len $lib.terms }}</span> {{ if $zh }}个义项{{ else }}<span data-unit>entries</span>{{ end }}</span>
       <button type="button" data-reset hidden>{{ if $zh }}重置{{ else }}Reset{{ end }}</button>
@@ -82,7 +90,8 @@
         {{ range .items }}
           {{ $entry := index $lib.terms . }}
           {{ $hasFig := or $entry.diagrams $entry.diagram $entry.exampleLink }}
-          <li id="term-{{ . }}" data-domain="{{ $entry.domain }}" data-topic="{{ $entry.cat }}" data-search="{{ . }} {{ delimit $entry.aliases " " }}"{{ if $entry.extra }} data-extra{{ end }}{{ if $hasFig }} data-fig{{ end }}{{ if $entry.stub }} data-stub{{ end }}>
+          {{ $refs := index $lib.crosslinks.filters . }}
+          <li id="term-{{ . }}" data-domain="{{ $entry.domain }}" data-topic="{{ $entry.cat }}" data-collection="{{ index $refs 0 }}" data-codes="{{ index $refs 1 }}" data-search="{{ . }} {{ delimit $entry.aliases " " }}"{{ if $entry.extra }} data-extra{{ end }}{{ if $hasFig }} data-fig{{ end }}{{ if $entry.stub }} data-stub{{ end }}>
             <a href="/{{ $lang }}/wiki/{{ . }}/">
               <span>{{ index $entry.title $lang }}</span>
               <span lang="{{ $other }}">{{ index $entry.title $other }}</span>

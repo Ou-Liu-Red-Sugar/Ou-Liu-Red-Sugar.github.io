@@ -18,6 +18,7 @@
       </div>
       {{ with $e.period }}<p class="period">{{ if $zh }}资料期间：{{ else }}Data period: {{ end }}{{ . }}</p>{{ end }}
     </header>
+    {{ partial "wiki/lookup.html" (dict "page" .) }}
     {{ if not $sequenceNavigation }}{{ with $e.reading_path }}<a class="path-position" href="{{ .url }}">{{ if $zh }}本领域路线{{ else }}Domain reading path{{ end }} · {{ .number }} / {{ .total }}{{ with .question }} <span>{{ . }}</span>{{ end }}</a>{{ end }}{{ end }}
     <details class="entry-mobile-toc"><summary>{{ if $zh }}本页目录{{ else }}On this page{{ end }}</summary><div>{{ if $e.body_markdown }}{{ replace .TableOfContents `id="TableOfContents"` `id="MobileTableOfContents"` | safeHTML }}{{ else }}{{ range $e.sections }}<a href="#{{ .id }}">{{ .title }}</a>{{ end }}<a href="#sources">{{ if $zh }}来源与延伸{{ else }}Sources{{ end }}</a>{{ end }}{{ with $e.interactions }}<a href="#experiments">{{ if $zh }}交互实验{{ else }}Experiments{{ end }}</a>{{ end }}{{ if $mapNode }}<a href="#article-graph">图谱邻域</a>{{ end }}</div></details>
 

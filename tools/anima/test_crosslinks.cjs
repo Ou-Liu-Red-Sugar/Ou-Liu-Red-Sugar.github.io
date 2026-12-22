@@ -1,0 +1,193 @@
+// Run against Hugo output using test_reader.cjs's offline network and clipboard.
+const assert = require("node:assert/strict");
+const { chromium, webkit } = require("playwright-core");
+const { open, origin, chrome } = require("./test_reader.cjs");
+const { filters, glossaries, book, sources } = require("../../data/anima/crosslinks.json");
+const wk = process.argv.includes("--webkit");
+const errors = [];
+const geometry = "/zh/notes/anima-of-geometry/";
+
+async function visit(page, path) {
+  await page.goto(origin + path);
+  await page.evaluate(() => document.fonts.ready);
+}
+
+async function layout(page) {
+  const overflow = await page.evaluate(() =>
+    document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  assert(overflow <= 2, page.url() + " overflows by " + overflow);
+}
+
+async function toWiki(page, slug, preview = true) {
+  const link = page.locator('[data-lookup-slug="' + slug + '"]').first();
+  const toggle = link.locator("xpath=ancestor::details[not(@open)]/summary");
+  if (await toggle.count()) await toggle.first().click();
+  await layout(page);
+  await link.click();
+  if (preview) {
+    const panel = page.locator("#reference-content");
+    const jump = panel.locator(".reference-open");
+    await jump.waitFor();
+    assert(await panel.locator("[data-reference-title]").isVisible());
+    assert(await panel.locator(".m-preview").count());
+    await layout(page);
+    await jump.click();
+  }
+  await page.locator(".m-return:visible").waitFor();
+  assert(new URL(page.url()).pathname.endsWith("/wiki/" + slug + "/"));
+  await layout(page);
+}
+
+async function checkReturn(page, target, end = false) {
+  for (const selector of [".m-return", ".w-end a"]) {
+    assert.equal(await page.locator(selector).evaluate(a => a.href), origin + target);
+  }
+  await page.locator(end ? ".w-end a" : ".m-return").click();
+  await page.waitForURL(origin + target);
+  await page.evaluate(() => document.fonts.ready);
+  await layout(page);
+}
+
+async function reading(page) {
+  const nb = "/zh/notebook/capital-allocation-incentives-per-share/";
+  await visit(page, nb);
+  await toWiki(page, "roic");
+  await page.locator("[data-translate]").click();
+  await page.locator(".m-return:visible").waitFor();
+  assert(new URL(page.url()).pathname.startsWith("/en/wiki/"));
+  await page.locator(".m-related [data-next]").first().click();
+  await page.locator(".m-return:visible").waitFor();
+  await page.locator(".m-title [data-copy]").click();
+  const text = await page.locator(".m-manual textarea").inputValue();
+  // A canonical citation may point to this very same section. Only the
+  // encoded navigation state should be absent from the exported text.
+  assert(!/[?&]from=|%23nb-e07-roic/i.test(text));
+  await page.keyboard.press("Escape");
+  await checkReturn(page, nb + "#nb-e07-roic", true);
+  // A reader does not need to scroll up to the article header to look up a word.
+  await page.keyboard.press("Control+k");
+  const first = page.locator("#search-dialog .search-result").first();
+  await first.waitFor();
+  const wiki = new URL(await first.evaluate(a => a.href));
+  assert.equal(wiki.pathname, "/zh/wiki/roic/");
+  assert.equal(wiki.searchParams.get("from"), nb + "#nb-e07-roic");
+  await page.keyboard.press("Enter");
+  await page.locator(".m-return:visible").waitFor();
+  await checkReturn(page, nb + "#nb-e07-roic");
+
+  for (const [slug, href] of [
+    ["double-entry-bookkeeping", sources["double-entry-bookkeeping"].find(x=>x.includes("#ac-02-"))],
+    ["affine-scheme", "/en/notes/from-equations-to-quasi-coherent-modules/#affine-schemes"],
+    ["accessible-category", book["accessible-category"][0]],
+    ["affine-scheme", geometry + "tag/G6PV/#G6PV"],
+  ]) {
+    await visit(page, href.split("#")[0]);
+    await toWiki(page, slug);
+    await checkReturn(page, href);
+    const inView = await page.evaluate(() => {
+      const point = document.getElementById(location.hash.slice(1)).getBoundingClientRect().top;
+      return point >= 0 && point < innerHeight;
+    });
+    assert(inView, "Target not in viewport " + href);
+  }
+  const landing = "/zh/notes/stochastic-processes-financial-markets/";
+  await visit(page, landing);
+  assert.equal(await page.locator("#wiki-ito-lemma .wk-page").getAttribute("href"), "/learning/stochastic.pdf#page=112");
+  await toWiki(page, "ito-lemma");
+  await checkReturn(page, landing + "#wiki-ito-lemma");
+}
+
+async function fieldnotes(page) {
+  const register = "/zh/fieldnotes/register/";
+  await visit(page, register + "?q=MSFT#MSFT");
+  const year = page.locator("#MSFT .fn-years li").nth(2);
+  const fy = await year.locator("time").getAttribute("datetime");
+  await year.locator("button").click();
+  await toWiki(page, "lease-accounting");
+  await page.locator(".m-title [data-copy]").click();
+  const text = await page.locator(".m-manual textarea").inputValue();
+  assert(!/[?&](from|fy|q)=|%23MSFT/i.test(text));
+  assert(text.includes("/fieldnotes/register/#MSFT"));
+  await page.keyboard.press("Escape");
+  await checkReturn(page, register + "?q=MSFT&fy=" + fy + "#MSFT");
+  assert(await page.locator("#MSFT .fn-calc").isVisible());
+  assert.equal(await year.locator("button").getAttribute("aria-pressed"), "true");
+  await visit(page, "/en/fieldnotes/#stock-MSFT");
+  const selected = page.url().slice(origin.length);
+  await toWiki(page, "lease-accounting", false);
+  await checkReturn(page, selected);
+  assert(await page.locator(".ft-note .wk-term").isVisible());
+}
+
+async function glossary(page) {
+  for (const [id, names] of Object.entries(glossaries)) {
+    const path = geometry + id.replace("-", "/") + "/";
+    await visit(page, path);
+    const rows = page.locator(".b-gloss .wk-gloss-link");
+    assert.deepEqual(await rows.evaluateAll(list => list.map(a => a.dataset.lookupSlug)), names);
+    await layout(page);
+    if (id !== "i-terms") continue;
+    const input = page.locator("[data-term-filter]");
+    await input.fill("abelian");
+    const hash = await rows.first().getAttribute("id");
+    await toWiki(page, "abelian-category", false);
+    await checkReturn(page, path + "?term=abelian#" + hash);
+    assert.equal(await input.inputValue(), "abelian");
+  }
+}
+
+async function directory(page) {
+  await visit(page, "/zh/wiki/");
+  const select = page.locator("select[name=collection]");
+  await select.waitFor();
+  for (const group of ["book", "notes", "notebook", "accounting", "fieldnotes"]) {
+    await select.selectOption(group);
+    const expected = Object.values(filters).filter(([groups]) => groups.split(" ").includes(group));
+    assert.equal(Number(await page.locator("[data-count]").textContent()), expected.length);
+    assert.equal(Number(await page.locator('[data-domain-tab=""] small').textContent()), expected.length);
+    await layout(page);
+  }
+  await page.locator("input[name=q]").fill("MSFT");
+  assert.equal(await page.locator(".m-terms li:visible").count(), 1);
+  await page.locator(".masthead-language").click();
+  await page.locator(".m-filter:visible").waitFor();
+  assert.equal(await select.inputValue(), "fieldnotes");
+  assert.equal(await page.locator(".m-terms li:visible").getAttribute("id"), "term-lease-accounting");
+  await page.locator("[data-reset]").click();
+  for (const code of ["NB-E07", "AC-02", "G6PV", "UI"]) {
+    await page.locator("input[name=q]").fill(code.toLowerCase());
+    const expected = Object.keys(filters).filter(slug => filters[slug][1].split(" ").includes(code));
+    const actual = await page.locator(".m-terms li:visible").evaluateAll(items => items.map(li => li.id.slice(5)));
+    assert.deepEqual(actual.sort(), expected.sort());
+  }
+  await visit(page, "/zh/notes/?q=ROIC");
+  await page.locator("[data-try-wiki]").click();
+  await page.locator(".m-filter:visible").waitFor();
+  assert.equal(await page.locator(".m-filter input").inputValue(), "ROIC");
+  assert(await page.locator("#term-roic").isVisible());
+  for (const from of ["//example.org/zh/notes/#intro", "/zh/notes/../../#a", "/unrelated/", "javascript:void(0)"]) {
+    await visit(page, "/zh/wiki/roic/?from=" + encodeURIComponent(from));
+    await page.locator(".w-end:visible").waitFor();
+    assert(await page.locator(".m-return").isHidden());
+  }
+}
+
+(async () => {
+  const browser = wk ? await webkit.launch() : await chromium.launch({executablePath:chrome});
+  try {
+    for (const width of [390, 1150]) {
+      const page = await open(browser, width, errors);
+      page.setDefaultNavigationTimeout(25000);
+      for (const test of [directory, reading, fieldnotes, glossary]) {
+        try {
+          await test(page);
+          console.log(wk ? "WebKit" : "Chromium", width, test.name, "OK");
+        } catch (error) {
+          errors.push([width, test.name, page.url(), error.stack].join(" "));
+        }
+      }
+      await page.context().close();
+    }
+  } finally { await browser.close(); }
+  assert.deepEqual(errors, []);
+})().catch(e => { console.error(e); process.exitCode = 1; });

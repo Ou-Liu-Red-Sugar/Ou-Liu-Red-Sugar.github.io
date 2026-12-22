@@ -112,26 +112,28 @@
       {{ if $entry.locs }}
       <section class="m-loc">
         <h2><a href="{{ $root }}">{{ if $zh }}几何生象{{ else }}The Anima of Geometry{{ end }}</a></h2>
-        {{ range $entry.locs }}
+        {{ range $i, $loc := $entry.locs }}
+          {{ $text := index (index $lib.crosslinks.book $slug) $i }}
           <div class="m-cite">
-            <a target="_blank" rel="noopener" hreflang="zh" href="{{ .pdf }}">{{ if not .v }}I{{ else }}II{{ end }} · {{ if $zh }}第 {{ .f }} 页{{ else }}p. {{ .f }}{{ end }} {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
-            {{ with .tag }}
-              {{ $t := index $lib.tags . }}
-              <a href="{{ $root }}tags/#{{ . }}"><span>Tag {{ . }}</span> {{ index $t.title $lang | safeHTML }}</a>
-            {{ end }}
+            <a href="{{ $text }}" hreflang="zh" data-book-passage>{{ if not .v }}I{{ else }}II{{ end }} ·
+              {{ with .tag }}{{ $t := index $lib.tags . }}{{ $t.num }} {{ index $t.title $lang | safeHTML }}{{ else }}{{ if $zh }}在书中读{{ else }}Read in context{{ end }}{{ end }}
+              {{ if not $zh }}<small lang="zh">中文</small>{{ end }} {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a>
+            <div class="w-cite-tools">
+              {{ with .tag }}<a href="{{ $root }}tags/#{{ . }}">Tag {{ . }}</a>{{ end }}
+              <a target="_blank" rel="noopener" hreflang="zh" href="{{ .pdf }}">PDF · {{ if $zh }}第 {{ .f }} 页{{ else }}p. {{ .f }}{{ end }} {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
+            </div>
           </div>
         {{ end }}
       </section>
       {{ end }}
-      {{ with $entry.sources }}
+      {{ with index $lib.crosslinks.sources $slug }}
       <section class="m-sources">
-        <h2>{{ if $zh }}站内讲义与笔记{{ else }}Site notes & references{{ end }}</h2>
+        <h2>{{ if $zh }}相关讲义与笔记{{ else }}Related reading{{ end }}</h2>
         {{ range . }}
-          {{- $href := index .url $lang -}}
-          {{- $isPdf := strings.Contains $href ".pdf" -}}
-          <div class="m-cite">
-            <span class="w-src-group">{{ index .group $lang }}</span>
-            <a href="{{ $href }}"{{ if $isPdf }} target="_blank" rel="noopener"{{ end }}>{{ index .label $lang }} {{ partial "notebook/icon.html" (dict "name" (cond $isPdf "arrow-up-right" "arrow-right")) }}</a>
+          {{- $src := partial "wiki/destination.html" (dict "path" . "lang" $lang "term" $entry) -}}
+          <div class="m-cite" data-collection="{{ $src.col }}">
+            <span class="w-src-group">{{ $src.group }}{{ if in (index $lib.crosslinks.examples $slug) . }} · {{ if $zh }}相关例子{{ else }}Example{{ end }}{{ end }}{{ if ne $src.lang $lang }} · <span lang="{{ $src.lang }}">{{ if $zh }}English{{ else }}中文{{ end }}</span>{{ end }}</span>
+            <a href="{{ $src.url }}" hreflang="{{ $src.lang }}"{{ if $src.pdf }} target="_blank" rel="noopener"{{ end }}>{{ $src.label }} {{ partial "notebook/icon.html" (dict "name" (cond $src.pdf "arrow-up-right" "arrow-right")) }}</a>
           </div>
         {{ end }}
       </section>
@@ -162,16 +164,5 @@
   </div>
   {{ partial "notebook/math-copy.html" (dict "lang" $lang "link" false) }}
 </article>
-{{ range $entry.related }}
-  {{ $r := index $lib.terms . }}
-  <template data-ref="wiki-{{ . }}">
-    <header class="reference-heading">
-      <div class="reference-label">Wiki · {{ index $r.title $lang2 }}</div>
-      <h2 data-reference-title tabindex="-1">{{ index $r.title $lang }}</h2>
-    </header>
-    <div class="prose m-preview">{{ index (index $r.body 1) $lang | safeHTML }}
-    {{ if gt (len $r.body) 2 }}{{ index (index $r.body 2) $lang | safeHTML }}{{ end }}</div>
-    <a href="/{{ $lang }}/wiki/{{ . }}/" class="reference-open">{{ if $zh }}读完整词条{{ else }}Read entry{{ end }}</a>
-  </template>
-{{ end }}
+{{ range $entry.related }}{{ partial "wiki/preview.html" (dict "lang" $lang "slug" . "example" true) }}{{ end }}
 {{ end }}

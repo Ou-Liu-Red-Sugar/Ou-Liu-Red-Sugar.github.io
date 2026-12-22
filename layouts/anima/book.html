@@ -69,6 +69,7 @@
         <a href="{{ $v.url }}#routes">学习路线</a>
         <a href="{{ $root }}tags/">两卷 Tag 索引</a>
         <a href="{{ $v.url }}terms/">术语索引</a>
+        <a href="/zh/wiki/?collection=book">Wiki · 几何生象</a>
         {{ if $id }}<a href="{{ $item.link }}">在书中读这一段 →</a>{{ end }}
       </nav>
     </aside>
@@ -94,9 +95,14 @@
         {{ if not $intro }}<a class="b-context" href="{{ $item.link }}">在原文中读 →</a>{{ end }}
         {{ partial "notebook/book-cite.html" (dict "vol" $v "tag" $id) }}
       {{ end }}
+      {{ partial "wiki/lookup.html" (dict "page" .) }}
       <article class="b-text" data-entry="{{ $entry }}" data-single="{{ $id }}" data-name="{{ $pg.title }}"
         {{ if not $id }}{{ with $pg.moved }}data-moved="{{ (index $b.pages .).url }}"{{ end }}{{ end }}>
-        {{ $body | safeHTML }}
+        {{- with index $lib.crosslinks.glossaries $pg.id -}}
+          {{- partial "wiki/glossary.html" (dict "body" $body "items" . "path" $.RelPermalink) -}}
+        {{- else -}}
+          {{ $body | safeHTML }}
+        {{- end -}}
         {{ if $intro }}
           {{ partial "notebook/book-outline.html" (dict "chapterlabel" (index $lib.tags $pg.chapter).num "list" $pg.outline "volume" (int .Params.volume)) }}
         {{ end }}

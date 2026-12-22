@@ -1,0 +1,17 @@
+{{- /* Keep the printed link intact and put the Wiki action beside it. */ -}}
+{{- $rows := split .body "</a></li>" -}}
+{{- $seen := newScratch -}}
+{{- if ne (len $rows) (add 1 (len .items)) }}{{ errorf "Stale glossary links for %s" .path }}{{ end -}}
+{{- range $i, $part := $rows -}}
+  {{- $part | safeHTML -}}
+  {{- if lt $i (len $.items) -}}
+    {{- $slug := index $.items $i -}}
+    {{- $seen.Add $slug 1 -}}
+    {{- $anchor := print "wiki-" $slug -}}
+    {{- if gt ($seen.Get $slug) 1 }}{{ $anchor = printf "%s-%d" $anchor ($seen.Get $slug) }}{{ end -}}
+    {{- $return := print $.path "#" $anchor -}}
+    </a><a class="wk-gloss-link" id="{{ $anchor }}" href="/zh/wiki/{{ $slug }}/?from={{ $return }}"
+      data-lookup-slug="{{ $slug }}" data-at="{{ $anchor }}"
+      aria-label="Wiki · {{ (index site.Data.anima.terms $slug).title.zh }}">Wiki</a></li>
+  {{- end -}}
+{{- end -}}

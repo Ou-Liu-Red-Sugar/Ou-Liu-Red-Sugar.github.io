@@ -1,0 +1,44 @@
+{{- /* Resolve a bidirectional navigation record. Use the existing bilingual
+       source label if the entry names this document. */ -}}
+{{- $path := .path -}}
+{{- $lang := .lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $base := index (split $path "#") 0 -}}
+{{- $anchor := index (split $path "#") 1 | default "" -}}
+{{- if or (hasPrefix $base "/notes/") (hasPrefix $base "/fieldnotes/") -}}
+  {{- $base = print "/" $lang $base -}}
+{{- end -}}
+{{- $pdf := hasSuffix $base ".pdf" -}}
+{{- $col := cond $pdf "notes" (index (split $base "/") 2) -}}
+{{- $group := index (dict
+  "notes" (cond $zh "数学笔记与讲义" "Mathematics notes")
+  "notebook" (cond $zh "投资学笔记" "Investment notebook")
+  "accounting" (cond $zh "会计学原理" "Accounting principles")
+  "fieldnotes" (cond $zh "田野笔记" "Fieldnotes")) $col -}}
+{{- $targetLang := cond $pdf (cond (hasPrefix $base "/learning/") "zh" "en") (index (split $base "/") 1) -}}
+{{- $label := "" -}}
+{{- if eq $col "fieldnotes" -}}
+  {{- $label = $anchor -}}
+  {{- range where (partialCached "fieldnotes/records.html" site.Home $lang) "code" $anchor -}}
+    {{- $label = printf "%s · %s" .code .name -}}
+  {{- end -}}
+{{- else -}}
+  {{- range .term.sources -}}
+    {{- if eq $base (index (split (index .url $lang) "#") 0) -}}
+      {{- $label = index .label $lang -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $pdf -}}
+    {{- if not $label }}{{ $label = cond $zh "随机过程与金融市场 PDF" "Stochastic Processes and Financial Markets PDF" }}{{ end -}}
+    {{- $page := strings.TrimPrefix "page=" $anchor -}}
+    {{- $label = printf "%s · %s" $label (printf (cond $zh "第 %s 页" "p. %s") $page) -}}
+  {{- else if not $label -}}
+    {{- $titles := partialCached "wiki/reading-titles.html" site -}}
+    {{- $label = index $titles $base -}}
+    {{- if not $label }}{{ errorf "Missing Wiki reading target %s" $base }}{{ end -}}
+    {{- $id := findRE "^(nb-[a-z][0-9]+|ac-[0-9]+)" $anchor 1 -}}
+    {{- with $id }}{{ $label = printf "%s · %s" (upper (index . 0)) $label }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $anchor }}{{ $base = print $base "#" . }}{{ end -}}
+{{- return (dict "url" $base "col" $col "group" $group "label" $label "lang" $targetLang "pdf" $pdf) -}}

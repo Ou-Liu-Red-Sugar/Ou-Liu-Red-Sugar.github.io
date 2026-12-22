@@ -1,0 +1,15 @@
+{{- /* PaperMod's search records plus structured aliases and reading IDs.
+       Body text alone cannot distinguish a title alias from a passing mention. */ -}}
+{{- $index := slice -}}
+{{- range site.RegularPages -}}
+  {{- if and (not .Params.searchHidden) (ne .Layout "archives") (ne .Layout "search") -}}
+    {{- $record := dict "title" .Title "content" .Plain "permalink" .Permalink "summary" .Summary -}}
+    {{- with .Params.sense -}}
+      {{- $term := index site.Data.anima.terms . -}}
+      {{- $refs := index site.Data.anima.crosslinks.filters . -}}
+      {{- $record = merge $record (dict "wikiAliases" (uniq $term.aliases) "wikiCodes" (index $refs 1)) -}}
+    {{- end -}}
+    {{- $index = $index | append $record -}}
+  {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}

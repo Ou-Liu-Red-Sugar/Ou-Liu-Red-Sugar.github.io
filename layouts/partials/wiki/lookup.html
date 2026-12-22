@@ -1,0 +1,65 @@
+{{- /* Pages supply their own language and canonical URL. Company panels use
+       a register fragment, because the register has many records per page. */ -}}
+{{- $lang := site.Language.Lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $lib := site.Data.anima -}}
+{{- $key := "" -}}
+{{- $url := "" -}}
+{{- $rows := slice -}}
+{{- $tag := "" -}}
+{{- if .code -}}
+  {{- $url = printf "/%s/fieldnotes/register/" $lang -}}
+  {{- $key = printf "/fieldnotes/register/#%s" .code -}}
+{{- else -}}
+  {{- $url = .page.RelPermalink -}}
+  {{- $key = $url -}}
+  {{- if and (eq .page.Section "notes") (ne $url "/zh/notes/stochastic-processes-financial-markets/") -}}
+    {{- $key = strings.TrimPrefix (printf "/%s" $lang) $url -}}
+  {{- end -}}
+  {{- with .page.Params.booktag -}}
+    {{- $tag = . -}}
+    {{- $rows = (index $lib.tags $tag).terms -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $rows }}{{ $rows = index $lib.crosslinks.pages $key }}{{ end -}}
+{{- $pdfIndex := eq $key "/zh/notes/stochastic-processes-financial-markets/" -}}
+{{- $isBook := hasPrefix $url "/zh/notes/anima-of-geometry/" -}}
+{{- $tree := .tree -}}
+{{- with $rows }}
+  {{- $fold := and (gt (len .) 4) (not $pdfIndex) -}}
+  {{- $collection := cond $isBook "book" (index (split $url "/") 2) -}}
+  {{- if $tree }}<template data-wiki-code="{{ $.code }}">{{ end -}}
+  <nav class="wk-lookup{{ if $pdfIndex }} wk-pdf{{ end }}" aria-label="{{ if $zh }}相关 Wiki 词条{{ else }}Related Wiki entries{{ end }}" data-wiki-lookup>
+    {{ if $fold }}<details><summary>Wiki <span>{{ if $zh }}{{ len . }} 个相关词条{{ else }}{{ len . }} related entries{{ end }}</span></summary>{{ end }}
+    <div class="wk-list">
+      {{ if not $fold }}
+        <a class="wk-index" href="/{{ $lang }}/wiki/?collection={{ $collection }}">Wiki</a>
+      {{ end }}
+      {{ range . }}
+        {{- $slug := . -}}
+        {{- $hash := $tag -}}
+        {{- if not $tag }}{{ $slug = index . 0 }}{{ $hash = index . 1 }}{{ end -}}
+        {{- $term := index $lib.terms $slug -}}
+        {{- $return := printf "%s#%s" $url $hash -}}
+        {{- if $pdfIndex }}
+          <span class="wk-pdf-line" id="wiki-{{ $slug }}">
+          <span class="wk-pages">
+          {{ range index $lib.crosslinks.sources $slug }}
+            {{ if hasPrefix . "/learning/stochastic.pdf#page=" }}
+              <a class="wk-page" href="{{ . }}" target="_blank" rel="noopener">PDF · {{ strings.TrimPrefix "/learning/stochastic.pdf#page=" . }}</a>
+            {{ end }}
+          {{ end }}
+          </span>
+        {{ end -}}
+        <a class="wk-term" href="/{{ $lang }}/wiki/{{ $slug }}/?from={{ $return }}" data-lookup-slug="{{ $slug }}" data-at="{{ $hash }}"
+           {{ if not $tree }}data-reference="wiki-{{ $slug }}" aria-haspopup="dialog"{{ end }}>{{ index $term.title $lang }}</a>
+        {{- if $pdfIndex }}{{ if index $lib.crosslinks.examples $slug }}<small>相关例子</small>{{ end }}</span>{{ end -}}
+      {{ end }}
+    </div>
+    {{ if $fold }}<a class="wk-index" href="/{{ $lang }}/wiki/?collection={{ $collection }}">{{ if $zh }}查看本栏目的全部词条{{ else }}All entries for this collection{{ end }} ↗</a>{{ end }}
+    {{ if $fold }}</details>{{ end }}
+  </nav>
+  {{- if $tree }}</template>{{ else -}}
+    {{- range . }}{{ $slug := . }}{{ if not $tag }}{{ $slug = index . 0 }}{{ end }}{{ partial "wiki/preview.html" (dict "lang" $lang "slug" $slug) }}{{ end -}}
+  {{- end -}}
+{{- end -}}

@@ -1,6 +1,7 @@
 /* Permanent links work without scripting. Enhance lookups and copying in place. */
 import {mountGeometry} from "./geometry-lab.js";
 import {bindCopyDialog} from "./math-copy.js";
+import {readingURL} from "./wiki-links.js";
 const book = document.querySelector(".m-library");
 const q = (selector, root = book) => root.querySelector(selector);
 const all = (selector, root = book) => Array.from(root.querySelectorAll(selector));
@@ -11,6 +12,7 @@ const preview = book && q(".m-manual") ? bindCopyDialog(q(".m-manual"),tr) : nul
 function published(href) {
   const url = new URL(href, location.href);
   if (url.origin !== location.origin) return url.href;
+  url.searchParams.delete("from");
   return new URL(url.pathname+url.search+url.hash,book.dataset.site||location.origin).href;
 }
 
@@ -46,8 +48,10 @@ function passage(node) {
   for (const b of all("strong",temp)) {
     b.replaceWith("**" + b.textContent + "**");
   }
+  const group = q(".w-src-group",temp);
+  if (group) group.append(" · ");
   for (const a of all("a",temp)) {
-    const gap=a.parentElement.classList.contains("m-cite") && a.nextElementSibling ? " · " : "";
+    const gap=a.closest(".m-cite") && a.nextElementSibling ? " · " : "";
     a.replaceWith("[" + a.textContent.trim() + "](" + published(a.href) + ")"+gap);
   }
   return temp.textContent.replace(/\s+/g," ").trim();
@@ -91,6 +95,25 @@ function linkTerms() {
       linked.add(peer.name);
     }
   }
+}
+
+function readingLabel(url) {
+  const area = url.pathname.split("/")[2];
+  const hash = url.hash.slice(1);
+  let label = {
+    notes:tr("数学讲义","Math notes"),
+    notebook:tr("投资学笔记","Investment notebook"),
+    accounting:tr("会计学原理","Accounting"),
+    fieldnotes:tr("田野笔记","Fieldnotes"),
+  }[area];
+  let code = hash.match(/^(nb-[a-z]\d+|ac-\d+)/i)?.[0].toUpperCase();
+  if (area === "fieldnotes" && url.pathname.endsWith("/register/")) code = hash;
+  if (url.pathname.includes("/anima-of-geometry/")) {
+    label = url.pathname.endsWith("/tags/") ? tr("Tag 索引","Tag index") :
+      /\/(terms|index)\/$/.test(url.pathname) ? tr("术语索引","Glossary") : tr("《几何生象》","Anima of Geometry");
+    if (/^G[A-Z0-9]{3}$/.test(hash)) code = hash;
+  }
+  return tr("↩ 回到","↩ Back to ") + label + (code ? " · " + code : "");
 }
 
 function wikiEntry() {
@@ -167,6 +190,8 @@ function wikiEntry() {
   });
   const input = new URLSearchParams(location.search);
   const read = input.get("read");
+  const from = readingURL(input.get("from"));
+  const onward = new URLSearchParams();
   if (/^G[A-Z0-9]{3}$/.test(read || "")) {
     const back = q(".m-return");
     const dest = new URL(back.href);
@@ -178,10 +203,18 @@ function wikiEntry() {
     back.href = dest;
     back.textContent = tr("↩ 回到正文", "↩ Back to the text") + " · " + read;
     back.hidden = false;
-    const onward=new URLSearchParams(location.search);
-    onward.delete("diagram");
-    for (const a of all("[data-next],.m-text a[data-reference]")) a.search = onward;
-    for(const a of all("[data-illustration-link]")){
+    for (const [key,value] of input) {
+      if (key !== "diagram" && key !== "from") onward.set(key,value);
+    }
+  } else if (from) {
+    const link = q(".m-return");
+    link.href = from.href;
+    link.textContent = readingLabel(from);
+    link.hidden = false;
+    onward.set("from",from.pathname+from.search+from.hash);
+  }
+  if (onward.size) {
+    for(const a of all("[data-next],.m-text a[data-reference],[data-illustration-link]")){
       const url=new URL(a.href);
       for(const [k,v] of onward)url.searchParams.set(k,v);
       a.href=url.href;
@@ -229,6 +262,7 @@ function index() {
   const domainTabs = all("[data-domain-tab]");
   const domainHeads = all("[data-domain-head]");
   const domainSelect = q("[name=domain]");
+  const collection = q("[name=collection]");
   const subject = q("[name=topic]");
   const reset = q("[data-reset]");
   const collator = new Intl.Collator(tr("zh","en"),{numeric:true,sensitivity:"base"});
@@ -240,9 +274,15 @@ function index() {
     ul.append(...terms);
   }
   const items = all("[data-search]").map(el => ({
-    el, attrs:el.dataset, key:norm(el.dataset.search + " " +
+    el, attrs:el.dataset, groups:(el.dataset.collection || "").split(" "),
+    codes:(el.dataset.codes || "").split(" ").map(norm).filter(Boolean),
+    key:norm(el.dataset.search + " " +
       (tags ? el.id + " " + q("small",el).textContent : all("span",el).map(s=>s.textContent).join(" ")))
   }));
+  const identifiers = new Set(items.flatMap(it=>it.codes));
+  const inCollection = item => !collection?.value || item.groups.includes(collection.value);
+  const inSubject = (item, field) => !field || (field === "more" ?
+    item.el.hasAttribute("data-extra") : item.attrs.topic === field);
   let limit = 48;
   function syncChapters() {
     if (!chapters) return;
@@ -254,13 +294,16 @@ function index() {
   }
   function render(target="") {
     syncChapters();
-    const filter = controls.filter(c=>c.value && c !== query);
-    const words = query.value.trim().split(/\s+/).map(norm).filter(Boolean);
+    const filter = controls.filter(c=>c.value && c !== query && c !== collection);
+    const phrase = query.value.trim().replace(/^(?:tag\s*[:：]?\s*|#)(?=g[a-z0-9]{3}$)/i, "");
+    const words = phrase.split(/\s+/).map(norm).filter(Boolean);
     let n = 0;
-    for (const {el,attrs,key} of items) {
-      const hit = target ? el.id === target : words.every(w=>key.includes(w)) &&
+    for (const item of items) {
+      const {el,attrs,key,codes} = item;
+      const hit = target ? el.id === target : inCollection(item) &&
+        words.every(w=>identifiers.has(w) ? codes.includes(w) : key.includes(w)) &&
         filter.every(c=>c.value === "html" ? el.hasAttribute("data-html") :
-          c.value === "more" ? el.hasAttribute("data-extra") : attrs[c.name] === c.value);
+          c === subject ? inSubject(item,c.value) : attrs[c.name] === c.value);
       if (hit) n++;
       el.hidden = !hit || (tags && n > limit);
     }
@@ -277,23 +320,25 @@ function index() {
     q(".m-empty").hidden = n !== 0;
     if (tags) q(".m-trails").hidden = !!(words.length || filter.length || target);
     else {
-      reset.hidden = !(words.length || filter.length);
+      reset.hidden = !(words.length || filter.length || collection.value);
       const activeDom = domainSelect ? domainSelect.value : "";
+      const pool = items.filter(inCollection);
+      const inDomain = key => pool.filter(it=>!key || it.attrs.domain === key);
       for (const tab of domainTabs) {
+        const total = inDomain(tab.dataset.domainTab).length;
+        tab.hidden = !total && tab.dataset.domainTab !== activeDom;
+        q("small",tab).textContent = total;
         if (tab.dataset.domainTab === activeDom) tab.setAttribute("aria-current","true");
         else tab.removeAttribute("aria-current");
       }
       for (const h of domainHeads) {
-        h.hidden = !!(activeDom && h.dataset.domainHead !== activeDom);
+        h.hidden = !!(activeDom && h.dataset.domainHead !== activeDom) || !inDomain(h.dataset.domainHead).length;
       }
-      const domTotal = items.filter(it => !activeDom || it.attrs.domain === activeDom).length;
+      const fields = inDomain(activeDom);
       for (const a of topics) {
-        if (!a.dataset.field) {
-          const badge = q("small", a);
-          if (badge) badge.textContent = domTotal;
-        }
-        const fdom = a.dataset.fieldDomain || "";
-        a.hidden = !!(activeDom && fdom && fdom !== activeDom);
+        const total = fields.filter(it=>inSubject(it,a.dataset.field)).length;
+        q("small",a).textContent = total;
+        a.hidden = !total && !!a.dataset.field && a.dataset.field !== subject.value;
         if (a.dataset.field === subject.value) a.setAttribute("aria-current","true");
         else a.removeAttribute("aria-current");
       }
@@ -329,6 +374,12 @@ function index() {
   }
   query.addEventListener("input",()=>apply());
   for (const c of controls.slice(1)) c.addEventListener("change",()=>{
+    if (c === collection) {
+      const pool = items.filter(inCollection);
+      if (!pool.some(it=>it.attrs.domain === domainSelect.value)) domainSelect.value = "";
+      if (!pool.some(it=>(!domainSelect.value || it.attrs.domain === domainSelect.value) &&
+          inSubject(it,subject.value))) subject.value = "";
+    }
     if (c === subject && domainSelect && subject.value) {
       const optDom = subject.selectedOptions[0]?.dataset.domain || "";
       if (domainSelect.value && optDom && optDom !== domainSelect.value) domainSelect.value = optDom;

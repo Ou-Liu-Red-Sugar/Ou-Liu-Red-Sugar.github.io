@@ -7,6 +7,7 @@ const zh = document.documentElement.lang.startsWith('zh');
 const tr = (cn, en) => zh ? cn : en;
 const { routes, companies, topics, roundDate } = JSON.parse(get('[data-tree-source]').textContent);
 const base = root.dataset.base;
+const wiki = new Map(all('template[data-wiki-code]').map(t => [t.dataset.wikiCode, t.content]));
 const initial = root.dataset.initial;
 const chart = get('.ft-chart'), scroll = get('.ft-scroll');
 const panel = get('.ft-side'), sheet = get('.ft-sheet'), note = get('.ft-note');
@@ -269,6 +270,14 @@ function showRecord(node) {
     }
   }
   if (go.childNodes.length) note.append(go);
+  if (!preview && company && wiki.has(d.code)) {
+    const links = wiki.get(d.code).cloneNode(true);
+    for (const a of links.querySelectorAll('a[data-at]')) {
+      a.dataset.at = d.id;
+      a.search = new URLSearchParams({from: base + '#' + d.id});
+    }
+    note.append(links);
+  }
   if (!preview && !followUp && company?.discussion) {
     const extra = element('details', 'ft-extra ft-round');
     extra.open = !company.period || Boolean(state.term && normal(company.discussion.note).includes(state.term));

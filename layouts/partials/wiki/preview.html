@@ -1,0 +1,13 @@
+{{- $lang := .lang -}}
+{{- $other := cond (eq $lang "zh") "en" "zh" -}}
+{{- $term := index site.Data.anima.terms .slug -}}
+<template data-ref="wiki-{{ .slug }}">
+  <header class="reference-heading">
+    <div class="reference-label">Wiki · <span lang="{{ $other }}">{{ index $term.title $other }}</span></div>
+    <h2 data-reference-title tabindex="-1">{{ index $term.title $lang }}</h2>
+  </header>
+  <div class="prose m-preview">{{ index (index $term.body 1) $lang | safeHTML }}
+    {{ if and .example (gt (len $term.body) 2) }}{{ index (index $term.body 2) $lang | safeHTML }}{{ end }}
+  </div>
+  <a href="/{{ $lang }}/wiki/{{ .slug }}/" class="reference-open">{{ if eq $lang "zh" }}读完整词条{{ else }}Read entry{{ end }}</a>
+</template>

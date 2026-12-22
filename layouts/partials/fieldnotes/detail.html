@@ -1,6 +1,7 @@
 {{ $zh := eq site.Language.Lang "zh" }}
 <div class="fn-detail">
   <h2 class="sr-only">{{ .code }} · {{ .name }}</h2>
+  {{ partial "wiki/lookup.html" (dict "code" .code) }}
   {{ with .pick }}
   <div class="fn-line fn-selection">
     <div class="fn-side">

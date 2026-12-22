@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const {chromium} = require("playwright-core");
 const {open, origin, chrome} = require("./test_reader.cjs");
 const terms = require("../../data/anima/terms.json");
+const navigation = require("../../data/anima/crosslinks.json");
 const index = require("../../data/anima/index.json");
 const tags = require("../../data/anima/tags.json");
 const sample = process.argv.includes("--sample");
@@ -14,7 +15,8 @@ async function check(page,lang,slug,width) {
   const entry = terms[slug];
   await page.goto(url);
   await page.locator(".m-library [data-copy]:visible").waitFor();
-  const run = await page.evaluate(async ({slug,lang,entry,url}) => {
+  const readings = (navigation.sources[slug] || []).map(path => /^\/(notes|fieldnotes)\//.test(path) ? "/" + lang + path : path);
+  const run = await page.evaluate(async ({slug,lang,entry,url,readings,passages}) => {
     const all = s => Array.from(document.querySelectorAll(s));
     const q = s => document.querySelector(s);
     const bad = [];
@@ -51,7 +53,9 @@ async function check(page,lang,slug,width) {
     check(parts.map(p=>p.id).join("/") === expectedParts,"reading order");
     check(parts.every(p=>p.querySelector("p,li")?.textContent.trim() && Array.from(p.querySelectorAll("p,li")).every(x=>x.textContent.trim()||x.querySelector("math"))),"empty paragraph");
     check(all(".m-loc a[href*='.pdf#page=']").length === entry.locs.length,"PDF citations");
-    check(all(".m-sources .m-cite a").length === (entry.sources || []).length,"general sources");
+    const hrefs = selector => all(selector).map(a=>a.getAttribute("href")).join(" ");
+    check(hrefs(".m-sources .m-cite a") === readings.join(" "),"related reading targets");
+    check(hrefs("[data-book-passage]") === passages.join(" "),"book passage targets");
     const linkSlugs = all("[data-next]").map(a=>a.pathname.split("/").at(-2));
     check([...entry.related,...entry.other].every(key=>linkSlugs.includes(key)),"related or other sense missing");
     check(new Set(linkSlugs).size === linkSlugs.length,"duplicate links");
@@ -100,9 +104,10 @@ async function check(page,lang,slug,width) {
     check((text.match(/\$/g)||[]).length%2===0,"unbalanced TeX in copy");
     check(formulas.every(m=>text.includes(m.querySelector("annotation")?.textContent?.replace(/\s+/g," "))),"lost TeX");
     check(entry.locs.every(loc=>text.includes(loc.pdf)),"missing PDF address");
+    check([...readings,...passages].every(path=>text.includes(path)),"missing reading link");
     check(linkSlugs.every(key=>text.includes("/wiki/"+key+"/")),"missing related entry link");
     return {bad, counts:{entries:1,copies:1,links:linkSlugs.length,parts:parts.length,diagrams:figures.length,followups:extra.length,formulas:formulas.length}};
-  },{slug,lang,entry,url});
+  },{slug,lang,entry,url,readings,passages:navigation.book[slug] || []});
   for (const err of run.bad) errors.push([lang,slug,width,err].join(" "));
   for (const [k,n] of Object.entries(run.counts)) stats[k]+=n;
 }
@@ -151,6 +156,10 @@ async function indices(page,lang) {
     ["G7QF","all","notes/anima-of-geometry/read/#G7QF"],
     ["#g1pt","all","notes/anima-of-geometry/read/#G1PT"],
     ["Tag "+indexOnly,"all","notes/anima-of-geometry/tags/#"+indexOnly],
+    ["ROIC","all","wiki/roic/"],
+    ["DCF","all","wiki/discounted-cash-flow/"],
+    ["MSFT","wiki","wiki/lease-accounting/"],
+    ["G6PV","wiki","wiki/affine-scheme/"],
     ["smash product","wiki","wiki/smash-product/"],
     ["Nisnevich","all",lang==="zh"?"wiki/distinguished-square/":"wiki/nisnevich-cover/"],
     ["正则序列","all","wiki/regular-sequence/"],

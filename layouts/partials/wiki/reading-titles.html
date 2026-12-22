@@ -1,0 +1,8 @@
+{{- /* Use the actual published title, including untranslated Chinese articles. */ -}}
+{{- $titles := newScratch -}}
+{{- range .Sites -}}
+  {{- range where .RegularPages "Section" "in" (slice "notes" "notebook" "accounting") -}}
+    {{- $titles.Set .RelPermalink .LinkTitle -}}
+  {{- end -}}
+{{- end -}}
+{{- return $titles.Values -}}

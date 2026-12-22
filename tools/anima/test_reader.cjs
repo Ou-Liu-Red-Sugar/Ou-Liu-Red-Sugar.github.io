@@ -18,7 +18,9 @@ async function open(browser, width, errors) {
     viewport: {width, height: 844}, hasTouch: width < 700,
     isMobile: width < 700, reducedMotion: "reduce", serviceWorkers: "block",
   });
-  await ctx.route("**/*", async route => {
+  // WebKit also reports locally generated blob: requests to a catch-all
+  // handler. They belong to the browser, not to Hugo's output directory.
+  await ctx.route(/^https?:\/\//, async route => {
     const url = new URL(route.request().url());
     if (url.origin !== origin && !["localhost", "127.0.0.1"].includes(url.hostname)) return route.abort();
     let file = path.resolve(folder, "." + decodeURIComponent(url.pathname));

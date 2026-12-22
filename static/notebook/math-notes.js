@@ -74,6 +74,8 @@ function mountCatalogue(root) {
     feedback.textContent = zh ? "共 " + visible + " 项" : visible + (visible === 1 ? " note" : " notes");
     if(matchedProofs)feedback.textContent+=zh?"，"+matchedProofs+" 个易碎证明":", "+matchedProofs+(matchedProofs===1?" proof":" proofs");
     empty.hidden = visible > 0 || matchedProofs > 0;
+    const wiki = empty.querySelector("[data-try-wiki]");
+    if (wiki && !empty.hidden) wiki.search = new URLSearchParams({q:search.value.trim()});
     if (updateURL) {
       const next = new URL(location.href);
       for (const [key, value] of Object.entries({subject:subject.dataset.subject, q:search.value.trim()})) {

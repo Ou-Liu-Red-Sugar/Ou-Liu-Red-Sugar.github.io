@@ -16,6 +16,7 @@
   {{ $index = merge $index (dict .code $item) }}
 {{ end }}
 <div class="ft{{ if $home }} ft-home{{ end }}" data-tree data-base="{{ $base }}" data-initial="{{ (index site.Data.fieldnotes.selection.items 0).route }}"{{ if $home }} data-preview{{ end }}>
+  {{ if not $home }}{{ range $rows }}{{ partial "wiki/lookup.html" (dict "code" .code "tree" true) }}{{ end }}{{ end }}
   {{ if not $home }}
   <header class="ft-intro">
     <div class="ft-heading">
@@ -23,6 +24,7 @@
       {{ partial "fieldnotes/disclosure.html" . }}
     </div>
     <div class="ft-links">
+      <a href="/{{ .Lang }}/wiki/?collection=fieldnotes">Wiki</a>
       <button type="button" data-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h2"/></svg>{{ if $zh }}打印当前树{{ else }}Print tree{{ end }}</button>
       <a href="{{ $base }}register/?status=shortlist">{{ if $zh }}七年对照{{ else }}Seven years{{ end }}</a>
       <a href="{{ $base }}register/">{{ if $zh }}公司登记表{{ else }}Register{{ end }} <span>{{ len $rows }}</span><svg aria-hidden="true"><use href="/notebook/brand/icons.svg#arrow-up-right"></use></svg></a>

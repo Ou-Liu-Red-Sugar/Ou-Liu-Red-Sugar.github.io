@@ -1,0 +1,49 @@
+/* Reading links share the page's typography, colours and reference panel. */
+.wk-lookup {
+  color:var(--ink-soft);font:450 .91rem/1.6 var(--sans);margin:1rem 0 1.35rem;
+  padding:.45rem 0;border-block:1px solid var(--rule);min-width:0;overflow-wrap:anywhere;
+}
+.wk-list {display:flex;align-items:baseline;flex-wrap:wrap;gap:0 1.12rem}
+.wk-lookup a,.wk-lookup summary {
+  display:inline-block;cursor:pointer;text-decoration:none;
+  color:var(--accent);padding:.32rem 0;max-width:100%;line-height:1.55;
+}
+.wk-lookup summary {display:list-item;font-weight:620}
+.wk-lookup summary span {color:var(--muted);margin-left:.45rem;font-size:.86rem;font-weight:450}
+.wk-lookup .wk-index {font-weight:650;color:var(--ink)}
+.wk-lookup details .wk-index {font-weight:450;color:var(--muted);font-size:.83rem}
+.wk-lookup a:hover,.wk-lookup summary:hover,.wk-gloss-link:hover {text-decoration:underline;text-underline-offset:.23em}
+.wk-lookup :is(a,summary):focus-visible,.wk-gloss-link:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.wk-lookup details {padding:0;margin:0;box-shadow:none;border:none;background:none}
+.wk-lookup details[open] summary {margin-bottom:.2rem}
+.fn-detail .wk-lookup,.ft-note .wk-lookup {margin:.6rem 0 1rem;font-size:.86rem}
+.wk-pdf .wk-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr))}
+.wk-pdf .wk-index {grid-column:1/-1;justify-self:start}
+.wk-pdf-line {display:flex;align-items:baseline;gap:.55rem;border-top:1px solid var(--rule);scroll-margin-top:100px}
+.wk-pdf-line:target {background:var(--accent-soft)}
+.wk-pdf-line small {color:var(--muted);font-size:.79rem}
+.math-index .mn-empty a {margin-left:1.25rem;color:var(--accent);text-decoration:underline}
+.wk-pages {min-width:5.25rem;flex:none;display:grid}
+.wk-pages .wk-page {color:var(--ink-soft);font:480 .79rem/1.5 var(--mono);white-space:nowrap}
+.b-edition .b-text .b-gloss li:not([hidden]) {display:flex;gap:1em;align-items:center}
+.b-edition .b-text .b-gloss li>a:first-child {min-width:0;flex:1;overflow-wrap:anywhere}
+.b-edition .b-text .b-gloss li>a.wk-gloss-link {
+  flex:none;display:block;color:var(--muted);font:510 .85rem/1.6 var(--sans);
+  padding:.65rem 0 .65rem .6rem;scroll-margin-top:32vh;
+}
+.b-edition .b-text .b-gloss li>a.wk-gloss-link:is(:hover,:target) {color:var(--accent);text-decoration:underline}
+#reference-content .m-preview {overflow-wrap:anywhere;max-width:100%;overflow-x:auto}
+.m-preview math {font:1.08em var(--equations,"Anima Math","STIX Two Math","Cambria Math",math);color:inherit}
+.m-preview math mtext {font-family:var(--sans)}
+.m-preview math[display=block] {display:block math;min-width:max-content;margin-inline:auto;padding-block:.3em}
+.m-preview .formula {contain:inline-size;max-width:100%;overflow-x:auto;text-align:center;padding:.25em .45em}
+.m-preview .w-list {padding-left:1.35em;list-style:disc}
+.m-preview .w-list.w-ol {list-style:decimal}
+@media(max-width:580px) {
+  .wk-list {column-gap:.85rem}
+  .wk-lookup a,.wk-lookup summary {padding-block:.51rem}
+  .b-edition .b-text .b-gloss li:not([hidden]) {gap:.4rem}
+}
+@media print {
+  .wk-lookup,.b-edition .b-text .b-gloss li>a.wk-gloss-link {display:none}
+}

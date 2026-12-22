@@ -38,6 +38,8 @@ jobs:
         run: python3 -m unittest discover -s tools -p test_llms_export.py
       - name: Build with Hugo
         run: hugo --minify --destination "${{ runner.temp }}/site"
+      - name: Check Wiki passages and return links
+        run: python3 tools/anima/crosslinks.py --check --build-dir "${{ runner.temp }}/site"
       - name: Check site links and Agent exports
         run: python3 tools/check_notebook.py --build-dir "${{ runner.temp }}/site"
       - name: Check LLMS text and URLs

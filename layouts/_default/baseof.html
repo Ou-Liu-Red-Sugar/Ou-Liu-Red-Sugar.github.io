@@ -90,6 +90,9 @@
   <script defer src="{{ partial "notebook/asset.html" "/notebook/d3-hierarchy.v3.min.js" }}"></script>
   <script defer src="{{ partial "notebook/asset.html" "/notebook/fieldnotes-tree.js" }}"></script>
   {{ end }}
+  {{ if in (slice "anima" "notes" "notebook" "accounting" "fieldnotes") .Section }}
+    <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/wiki-links.css" }}">
+  {{ end }}
   {{ if .IsHome }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/home.css" }}">
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/home.js" }}"></script>{{ end }}
   {{ if $reader }}

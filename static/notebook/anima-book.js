@@ -131,7 +131,7 @@ function handleLocation(){
 function glossary(){
   const input=one("[data-term-filter]");
   if(!input)return;
-  const lists=all(".b-gloss ol").map(ol=>[ol,all("li",ol).map(li=>[li,plain(li).toLowerCase()])]);
+  const lists=all(".b-gloss ol").map(ol=>[ol,all("li",ol).map(li=>[li,plain(li.firstElementChild).toLowerCase()])]);
   input.addEventListener("input",()=>{
     const q=input.value.trim().toLowerCase();let n=0;
     for(const [ol,rows] of lists){
@@ -142,6 +142,10 @@ function glossary(){
     one("[data-no-terms]").hidden=!!n;
     one(".b-gloss nav").hidden=!!q;
   });
+  if(params.has("term")){
+    input.value=params.get("term");
+    input.dispatchEvent(new Event("input"));
+  }
 }
 let disks;
 function wheels(){
@@ -455,7 +459,7 @@ function copyText(nodes,edition="visible"){
     if(fallback)fallback.hidden=false;
     dial.remove();
   }
-  for(const x of all("[hidden],.a-actions",c))x.remove();
+  for(const x of all("[hidden],.a-actions,.wk-gloss-link",c))x.remove();
   return c;
 }
 function ownedContent(item){

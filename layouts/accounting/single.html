@@ -84,6 +84,7 @@
       </div>
       {{ with .Params.period }}<p class="period">资料期间：{{ . }}</p>{{ end }}
     </header>
+    {{ partial "wiki/lookup.html" (dict "page" .) }}
 
     <details class="entry-mobile-toc">
       <summary>本页目录</summary>

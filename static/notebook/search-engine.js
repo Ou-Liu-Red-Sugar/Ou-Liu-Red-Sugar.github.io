@@ -1,5 +1,6 @@
 // Unified minimalist fuzzy search + live knowledge-graph relation studio.
 // Powers both the global #search-dialog command palette and the standalone /search/ page.
+import {readingTerms} from './wiki-links.js';
 
 const HISTORY_KEY = 'nb.searchHistory';
 const MAX_HISTORY = 6;
@@ -240,6 +241,10 @@ export async function loadSearchWorkspace() {
               text: e.content || '',
               url: path,
               kind,
+              ...(kind === 'wiki' && {
+                aliases: e.wikiAliases || [],
+                wikiCodes: normalize(e.wikiCodes).split(' ').filter(Boolean),
+              }),
             };
           });
       }),
@@ -381,6 +386,7 @@ export async function loadSearchWorkspace() {
       const headings = Array.isArray(doc.headings) ? doc.headings : [];
       const aliases = Array.isArray(doc.aliases) ? [...doc.aliases] : [];
       if (doc.kind === 'wiki') {
+        doc.wikiAliases = aliases.map(normalize);
         const path = doc.url.replace(/^\/(zh|en)\/wiki\//, doc.lang === 'zh' ? '/en/wiki/' : '/zh/wiki/');
         const translation = docsByKey.get(new URL(path,location.origin).href);
         if (translation) {
@@ -403,6 +409,7 @@ export async function loadSearchWorkspace() {
 
     workspaceCache = {
       docs,
+      wikiCodes: new Set(docs.flatMap(doc => doc.wikiCodes || [])),
       nodesById,
       graphEntriesById,
       entriesByNode,
@@ -443,6 +450,9 @@ export function scoreDocument(doc, rawQuery) {
   }
   if (doc.kind === 'wiki' && (doc._title === cleaned || doc.pairedTitle === cleaned)) {
     return { score: doc._title === cleaned ? 180 : 170, matchType: 'exact', matchedHeading: null, highlights: [cleaned] };
+  }
+  if (doc.kind === 'wiki' && doc.wikiAliases?.includes(cleaned)) {
+    return { score: 155, matchType: 'exact', matchedHeading: null, highlights: [cleaned] };
   }
   // Support explicit node filter syntax: "node:D" or "#D"
   const rawTokens = cleaned.split(/\s+/).filter(Boolean);
@@ -835,6 +845,7 @@ export function mountSearchUI(root, options = {}) {
   const fullPageLink = root.querySelector('[data-search-fullpage]');
 
   let workspace = null;
+  let nearby = new Map();
   let activeKind = 'all';
   let activeIndex = 0;
   let renderedItems = [];
@@ -1148,18 +1159,23 @@ export function mountSearchUI(root, options = {}) {
     frag.append(topicBlock);
 
     // 4. Structured browse list (grouped by category, hover/arrow populates right-pane relations!)
+    const localTerms = docs.filter(d => d.readingLink)
+      .sort((a,b) => a.readingLink.distance - b.readingLink.distance || a.readingLink.order - b.readingLink.order);
     const sections = [
       { key: 'fieldnotes', title: t('田野笔记', 'FIELDNOTES'), items: docs.filter(d => d.kind === 'fieldnotes').slice(0, activeKind === 'fieldnotes' ? undefined : 4) },
       { key: 'notebook', title: t('投资学笔记 · 近期与核心', 'INVESTMENT NOTES'), items: docs.filter(d => d.kind === 'notebook').slice(0, 8) },
       { key: 'accounting', title: t('基础会计学原理', 'ACCOUNTING PRINCIPLES'), items: docs.filter(d => d.kind === 'accounting').slice(0, 6) },
       { key: 'topic', title: t('知识图谱主题节点', 'TOPIC NODES'), items: docs.filter(d => d.kind === 'topic').slice(0, 6) },
       { key: 'lecture', title: t('数学讲义', 'MATHEMATICS LECTURES'), items: docs.filter(d => d.kind === 'lecture').slice(0, 5) },
-      { key: 'wiki', title: t('Wiki', 'WIKI'), items: docs.filter(d => d.kind === 'wiki').slice(0, 6) },
+      { key: 'wiki', title: localTerms.length ? t('本页相关词条 · Wiki', 'Wiki · On this page') : 'Wiki',
+        items: localTerms.length ? localTerms.slice(0, activeKind === 'wiki' ? undefined : 6) :
+          docs.filter(d => d.kind === 'wiki').slice(0, 6) },
       { key: 'blog', title: 'BLOG', items: docs.filter(d => d.kind === 'blog').slice(0, 4) },
       { key: 'planned', title: t('规划大纲', 'PLANNED ROADMAP'), items: docs.filter(d => d.kind === 'planned').slice(0, 6) },
     ];
 
     if(mathContext)sections.sort((a,b)=>Number(['lecture','wiki'].includes(b.key))-Number(['lecture','wiki'].includes(a.key)));
+    if(localTerms.length)sections.sort((a,b)=>Number(b.key==='wiki')-Number(a.key==='wiki'));
     for (const sec of sections) {
       if (activeKind !== 'all' && activeKind !== sec.key) continue;
       if (!sec.items.length) continue;
@@ -1204,7 +1220,12 @@ export function mountSearchUI(root, options = {}) {
     if (!workspace) return;
 
     const lang = langSelect ? langSelect.value : (zh ? 'zh' : 'en');
-    const langDocs = workspace.docs.filter(d => lang === 'all' || d.lang === 'all' || d.lang === lang);
+    const langDocs = workspace.docs.filter(d => lang === 'all' || d.lang === 'all' || d.lang === lang)
+      .map(doc => {
+        if (!nearby.size || doc.kind !== 'wiki') return doc;
+        const ref = nearby.get(doc.url.split('/')[3]);
+        return ref ? {...doc, url:doc.url + ref.search, readingLink:ref} : doc;
+      });
     const qText = input.value.trim();
 
     if (!qText) {
@@ -1215,7 +1236,17 @@ export function mountSearchUI(root, options = {}) {
     }
 
     const scoredAll = [];
+    const code = normalize(qText).replace(/^(?:tag\s*[:：]?\s*|#)(?=g[a-z0-9]{3}$)/, '');
+    const byCode = workspace.wikiCodes.has(code);
     for (const doc of langDocs) {
+      // Keep exact company and notebook results first. A known identifier
+      // should retrieve only its linked entries in the Wiki tab.
+      if (byCode && doc.kind === 'wiki') {
+        if (doc.wikiCodes.includes(code)) {
+          scoredAll.push({ doc, score: 100, matchType: 'exact', highlights: [code] });
+        }
+        continue;
+      }
       const res = scoreDocument(doc, qText);
       if (res) scoredAll.push({ doc, ...res });
     }
@@ -1388,6 +1419,7 @@ export function mountSearchUI(root, options = {}) {
   });
 
   async function ensureLoaded(initialQuery = null, initialKind = null, initialLang = null) {
+    if (mode === 'dialog') nearby = readingTerms();
     if (initialLang && langSelect && ['zh', 'en', 'all'].includes(initialLang)) {
       langSelect.value = initialLang;
     }

@@ -23,6 +23,7 @@
   <div class="mn-empty" hidden>
     <p>{{ if $zh }}没有找到匹配的笔记。{{ else }}No matching notes found.{{ end }}</p>
     <button type="button">{{ if $zh }}查看全部{{ else }}Show all notes{{ end }}</button>
+    <a data-try-wiki href="/{{ .Lang }}/wiki/?domain=math">{{ if $zh }}在 Wiki 中查找{{ else }}Search the Wiki{{ end }}</a>
   </div>
   {{ with .Content }}<div class="post-content">{{ . }}</div>{{ end }}
 </article>

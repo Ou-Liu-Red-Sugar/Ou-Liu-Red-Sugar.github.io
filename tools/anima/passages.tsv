@@ -1,0 +1,155 @@
+# Collection, location within the collection, Wiki slugs. One destination per line.
+# Both translations share the section IDs. Notebook and accounting are in Chinese.
+notes	from-binomial-trees-to-brownian-motion/#existence-and-donsker	brownian-motion
+notes	from-binomial-trees-to-brownian-motion/#qv-and-roughness	quadratic-variation
+notes	from-binomial-trees-to-brownian-motion/#rs-failure-and-ito-germ	ito-integral
+notes	from-binomial-trees-to-black-scholes/#curvature-and-gamma	black-scholes-formula option-greeks ito-lemma
+notes	from-binomial-trees-to-black-scholes/#volatility-smile	implied-volatility risk-neutral-measure
+notes	introduction-to-efimov-k-theory/#compact-morphisms-and-dualisable-categories	dualizable-category compactly-assembled-category compact-object
+notes	introduction-to-efimov-k-theory/#calkin-and-continuous-k-theory	calkin-category localizing-invariant
+notes	introduction-to-efimov-k-theory/#continuous-k-theory-of-the-real-line	continuous-k-theory
+notes	introduction-to-efimov-k-theory/#nuclear-modules	nuclear-module
+notes	introduction-to-algebraic-k-theory/#waldhausen-s-dot	stable-category cofiber
+notes	introduction-to-algebraic-k-theory/#additivity-and-localisation-failure	connective-k-theory
+notes	introduction-to-algebraic-k-theory/#nonconnective-k-theory	nonconnective-k-theory localizing-invariant continuous-k-theory
+notes	basic-concepts-on-higher-algebra/#segal-object	segal-condition
+notes	basic-concepts-on-higher-algebra/#operad-over-an-algebraic-pattern	operad
+notes	basic-concepts-on-higher-algebra/#-monoidal-category-and--algebra	symmetric-monoidal-category
+notes	animation-and-animated-rings/#sifted-colimits	sifted-colimit sifted-category
+notes	animation-and-animated-rings/#compact-projective-generation	compact-projective-object
+notes	animation-and-animated-rings/#animation-and-cocompletions	animation sifted-cocompletion
+notes	animation-and-animated-rings/#animated-rings-and-modules	animated-commutative-ring
+notes	from-equations-to-quasi-coherent-modules/#affine-schemes	affine-scheme
+notes	from-equations-to-quasi-coherent-modules/#equation-functors	algebraic-functor
+notes	from-equations-to-quasi-coherent-modules/#representability	representable-presheaf yoneda-lemma
+notes	from-equations-to-quasi-coherent-modules/#quasi-coherent-modules	quasi-coherent-module
+notes	from-equations-to-quasi-coherent-modules/#base-change	base-change-schemes
+notes	from-equations-to-quasi-coherent-modules/#cech-nerve	cech-nerve
+notes	from-equations-to-quasi-coherent-modules/#projective-line	projective-line
+notes	from-equations-to-quasi-coherent-modules/#quotient-lines	quotient-line
+notes	loop-around-the-hole/#surface-lift	covering-space fundamental-group-and-monodromy
+notes	loop-around-the-hole/#quintic-and-etale	etale-morphism
+notes	sheaf-cohomology-as-sheafification/#the-thesis-cohomology--sheafification--global-sections	sheafification global-sections
+notes	sheaf-cohomology-as-sheafification/#derived-cech	cech-cohomology
+notes	sheaf-cohomology-as-sheafification/#faithfully-flat-descent	faithfully-flat descent-datum
+notes	sheaf-cohomology-as-sheafification/#quasi-coherent-sheaves-are-sheaves	quasi-coherent-sheaf
+notes	stable-doldkan-and-descent/#what-is-the-stable-doldkan-correspondence	stable-category simplicial-object
+notes	stable-doldkan-and-descent/#the-cube-lemma-in-stable-categories	cartesian-square
+notes	stable-doldkan-and-descent/#proof-of-lemma-kan-extension-equivalence	kan-extension
+notes	stable-doldkan-and-descent/#descendable-algebras	descendable-algebra
+notes	stable-doldkan-and-descent/#the-main-result-descendable-barrbeck	monad-and-barr-beck
+notes	synthetic-category-theory-and-type-theory/#base-change-and-substitution	pullback-category cartesian-square
+notes	synthetic-category-theory-and-type-theory/#path-objects	anima
+# PDF fragments are physical PDF pages. The landing page links back to each term.
+pdf	/learning/stochastic.pdf#page=63	conditional-expectation
+pdf	/learning/stochastic.pdf#page=86	filtration-and-stopping-time
+pdf	/learning/stochastic.pdf#page=88	filtration-and-stopping-time
+pdf	/learning/stochastic.pdf#page=89	markov-process
+pdf	/learning/stochastic.pdf#page=91	martingale
+pdf-example	/learning/stochastic.pdf#page=95	levy-process
+pdf	/learning/stochastic.pdf#page=99	brownian-motion
+pdf	/learning/stochastic.pdf#page=105	quadratic-variation
+pdf	/learning/stochastic.pdf#page=109	ito-integral
+pdf	/learning/stochastic.pdf#page=112	ito-lemma
+pdf	/learning/stochastic.pdf#page=115	stochastic-differential-equation
+pdf	/learning/stochastic.pdf#page=118	girsanov-theorem
+pdf	/learning/stochastic.pdf#page=121	feynman-kac-formula
+pdf	/learning/stochastic.pdf#page=127	risk-neutral-measure
+pdf	/learning/stochastic.pdf#page=139	black-scholes-formula
+pdf	/learning/stochastic.pdf#page=144	market-microstructure-orders
+pdf	/learning/stochastic.pdf#page=188	put-call-parity
+pdf	/papers/notes/Monad.pdf#page=32	monad-and-barr-beck
+# The Chinese notebook uses stable section anchors that include the node ID.
+notebook	account-goals-capital-hurdles/#nb-m02-hurdle-waterfall	wacc-and-discount-rate
+notebook	agent-collaboration-judgment-verification/#nb-i01-cutoff-quality	cross-company-triangulation
+notebook	business-paths-drivers-remainder/#nb-f02-bottleneck-paths	discounted-cash-flow free-cash-flow
+notebook	business-portfolios-shared-resources/#nb-d08-unit-split	roic
+notebook	business-portfolios-shared-resources/#nb-d08-shared-interface	economic-moat
+notebook	capital-allocation-incentives-per-share/#nb-e07-roic	roic invested-capital
+notebook	capital-allocation-incentives-per-share/#nb-e07-roiic	reinvestment-rate
+notebook	capital-allocation-incentives-per-share/#nb-e07-allocation-incentives	capital-allocation stock-based-compensation
+notebook	claims-bridge-minsky-posture/#nb-f04-claims-bridge	enterprise-value-bridge
+notebook	claims-bridge-minsky-posture/#nb-f04-dilution-alignment	stock-based-compensation
+notebook	competition-pricing-power-substitution/#nb-d04-job-tco	pricing-power
+notebook	competition-pricing-power-substitution/#nb-d04-switching-selfbuild	switching-cost
+notebook	competition-pricing-power-substitution/#nb-d04-scarcity-vs-moat	economic-moat ai-disintermediation-and-loyalty
+notebook	compounding-inflation-opportunity-cost/#nb-a04-opportunity-cost	wacc-and-discount-rate
+notebook	cost-structure-operating-leverage/#nb-d03-capacity-leverage	operating-leverage
+notebook	counterparty-analysis-firewall/#nb-f06-waterfall	discounted-cash-flow
+notebook	credit-tail-risk-hedging/#nb-p05-tail-puts	option-greeks implied-volatility
+notebook	cross-company-three-statements/#nb-i02-four-statements	three-statement-linkage cross-company-triangulation
+notebook	cross-company-three-statements/#nb-i02-ai-capex-study	value-chain-bargaining
+notebook	customers-products-pricing/#nb-d01-business	unit-economics
+notebook	customers-products-pricing/#nb-d01-consumer-channels	pricing-power
+notebook	customers-products-pricing/#nb-d01-software-contracts	switching-cost deferred-revenue
+notebook	customers-products-pricing/#nb-d01-platform-participants	network-effect
+notebook	debt-financing-cash-troughs/#nb-e05-debt-structure	lease-accounting
+notebook	demand-inventory-capacity-cycles/#nb-d06-seller-lags	capacity-and-inventory-cycle
+notebook	earnings-quality-comparability/#nb-e06-gaap-nongaap	earnings-quality
+notebook	earnings-quality-comparability/#nb-e06-adjustments	stock-based-compensation
+notebook	earnings-quality-comparability/#nb-e06-quality	lease-accounting goodwill-and-impairment
+notebook	facts-judgments-price-firewall/#nb-a05-price-channels	margin-of-safety
+notebook	forward-review-accounting-traps/#nb-j03-filing-dedup	earnings-quality
+notebook	forward-review-accounting-traps/#nb-j03-forward-review	cross-company-triangulation
+notebook	global-macro-cross-asset/#nb-p03-common-factor	two-layer-portfolio-protection
+notebook	indicators-trend-trading/#nb-b05-vwap	market-microstructure-orders
+notebook	indices-funds-etfs/#nb-v01-trading	market-microstructure-orders
+notebook	industry-insurance-float/#nb-n08-float	insurance-float
+notebook	investment-horizon-cash/#nb-a02-forced	drawdown-and-holding-capacity
+notebook	investment-returns/#nb-a01-money	three-statement-linkage
+notebook	long-short-market-neutral/#nb-p02-risks	drawdown-and-holding-capacity
+notebook	loss-volatility-holding-capacity/#nb-a03-capacity	drawdown-and-holding-capacity
+notebook	loss-volatility-holding-capacity/#nb-a03-risk-reward	margin-of-safety
+notebook	portfolio-diversification-hedging/#nb-p01-overlap	two-layer-portfolio-protection
+notebook	portfolio-rebalancing-tracking-review/#nb-m05-let-winners-run	two-layer-portfolio-protection
+notebook	portfolio-two-layer-protection/#nb-m03-two-layer-architecture	two-layer-portfolio-protection
+notebook	price-position-risk-reward-alternatives/#nb-f05-annualized-rr	margin-of-safety
+notebook	profit-capex-cash/#nb-e03-four-rulers	free-cash-flow
+notebook	profit-capex-cash/#nb-e03-capex-split	capex-maintenance-vs-growth
+notebook	profit-capex-cash/#nb-e03-sec-contrast	invested-capital
+notebook	profit-capex-cash/#nb-e03-four-rulers	roic
+notebook	quotes-orders-execution/#nb-b02-quotes	market-microstructure-orders
+notebook	revenue-collections-working-capital/#nb-e02-working-capital-cycle	working-capital accrual-accounting
+notebook	revenue-collections-working-capital/#nb-e02-growth-cash-lab	negative-working-capital
+notebook	revenue-collections-working-capital/#nb-e02-real-10k	deferred-revenue
+notebook	revenue-growth-expectations/#nb-d02-drivers	pricing-power
+notebook	risk-parity-all-weather/#nb-p04-boundary	drawdown-and-holding-capacity
+notebook	segments-shared-costs-consolidation/#nb-e04-ownership-consolidation	enterprise-value-bridge
+notebook	settlement-margin-cash/#nb-b03-hedging	two-layer-portfolio-protection
+notebook	settlement-margin-cash/#nb-b03-margin	drawdown-and-holding-capacity
+notebook	shareholder-returns-buybacks-issuance/#nb-s02-buybacks	capital-allocation
+notebook	stock-types-issuance-trading/#nb-b01-vesting	stock-based-compensation
+notebook	stocks-company-price/#nb-s01-price	enterprise-value-bridge
+notebook	tech-innovation-commercialization/#nb-d07-capex-payback	roic
+notebook	three-financial-statements/#nb-e01-three-statements	three-statement-linkage
+notebook	three-financial-statements/#nb-e01-walkthrough	double-entry-bookkeeping accrual-accounting invested-capital
+notebook	value-chain-profit-allocation/#nb-d05-margin-pool	value-chain-bargaining
+notebook	value-chain-profit-allocation/#nb-d05-advances-ocf	deferred-revenue
+notebook	value-composition-staged-discount-multiples/#nb-f03-value-layers	discounted-cash-flow terminal-value
+notebook	value-composition-staged-discount-multiples/#nb-f03-staged-discount	wacc-and-discount-rate
+accounting	accounting-boundaries-three-jurisdictions/#ac-01-assumptions	accrual-accounting
+accounting	double-entry-debits-credits-coa/#ac-02-conservation-debit-credit	double-entry-bookkeeping
+accounting	source-documents-ledgers-trial-balance/#ac-03-posting-chain	double-entry-bookkeeping
+# Company codes select actual register records, including compared-only companies.
+fieldnotes	ADP	unit-economics
+fieldnotes	CTAS	switching-cost
+fieldnotes	FAST	unit-economics switching-cost
+fieldnotes	GWW	switching-cost
+fieldnotes	MTD	unit-economics
+fieldnotes	PGR	insurance-float
+fieldnotes	SNA	capacity-and-inventory-cycle working-capital
+fieldnotes	TXN	ai-disintermediation-and-loyalty
+fieldnotes	ABNB	negative-working-capital
+fieldnotes	BKNG	ai-disintermediation-and-loyalty
+fieldnotes	CPRT	invested-capital
+fieldnotes	DPZ	unit-economics
+fieldnotes	GOOGL	earnings-quality
+fieldnotes	LII	switching-cost
+fieldnotes	LYFT	network-effect value-chain-bargaining
+fieldnotes	MSFT	lease-accounting
+fieldnotes	NVR	working-capital
+fieldnotes	UI	capacity-and-inventory-cycle
+fieldnotes	VEEV	capital-allocation
+fieldnotes	VRSN	negative-working-capital deferred-revenue
+fieldnotes	WING	invested-capital
+fieldnotes	WSM	unit-economics

@@ -54,7 +54,8 @@
         </div>
         {{ if or $t.terms $t.refs }}
         <div class="m-incoming">
-          {{ range $t.terms }}<a href="/{{ $lang }}/wiki/{{ . }}/">Wiki · {{ index (index $lib.terms .).title $lang }}</a>{{ end }}
+          {{ $return := print $.RelPermalink "#" . }}
+          {{ range $t.terms }}<a href="/{{ $lang }}/wiki/{{ . }}/?from={{ $return }}">Wiki · {{ index (index $lib.terms .).title $lang }}</a>{{ end }}
           {{ with $t.refs }}<details><summary>{{ if $zh }}原书链接到此处的页码{{ else }}Pages linking here{{ end }} ({{ len . }})</summary>
             {{ range . }}<a href="{{ .pdf }}" target="_blank" rel="noopener" hreflang="zh">{{ .f }} ↗</a>{{ end }}
           </details>{{ end }}
