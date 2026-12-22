@@ -32,13 +32,8 @@
   padding:.65rem 0 .65rem .6rem;scroll-margin-top:32vh;
 }
 .b-edition .b-text .b-gloss li>a.wk-gloss-link:is(:hover,:target) {color:var(--accent);text-decoration:underline}
-#reference-content .m-preview {overflow-wrap:anywhere;max-width:100%;overflow-x:auto}
-.m-preview math {font:1.08em var(--equations,"Anima Math","STIX Two Math","Cambria Math",math);color:inherit}
-.m-preview math mtext {font-family:var(--sans)}
-.m-preview math[display=block] {display:block math;min-width:max-content;margin-inline:auto;padding-block:.3em}
-.m-preview .formula {contain:inline-size;max-width:100%;overflow-x:auto;text-align:center;padding:.25em .45em}
-.m-preview .w-list {padding-left:1.35em;list-style:disc}
-.m-preview .w-list.w-ol {list-style:decimal}
+/* Only requested when a Wiki preview uses math on a non-reader page. */
+@font-face{font-family:"Anima Math";font-style:normal;font-weight:400;src:url("anima/type/math.woff2") format("woff2");font-display:swap}
 @media(max-width:580px) {
   .wk-list {column-gap:.85rem}
   .wk-lookup a,.wk-lookup summary {padding-block:.51rem}

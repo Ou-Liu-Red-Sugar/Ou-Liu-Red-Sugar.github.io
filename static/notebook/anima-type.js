@@ -718,9 +718,12 @@ function setBars(scope){
     base.replaceWith(box);box.append(base);
   }
 }
+const reader=document.querySelector(".anima,.m-library,.math-series");
 function watch(scope){
-  setPrimes(scope);
-  setBars(scope);
+  if(reader){
+    setPrimes(scope);
+    setBars(scope);
+  }
   // An underbrace is an accent. At script size Chromium may draw only
   // half of the extensible glyph under a long expression.
   for(const mark of scope.querySelectorAll(":is(.m-text,.m-preview) munder>mo:last-child")){
@@ -733,12 +736,17 @@ function watch(scope){
     ro.observe(box);
   }
 }
-watch(document.querySelector(".anima,.m-library,.math-series")||document);
+// A notebook may load this module after opening a Wiki preview. Leave its
+// own MathJax content alone, including non-Wiki references in the same panel.
+if(reader)watch(reader);
 for(const reference of document.querySelectorAll("#reference-panel,.b-preview-body")){
-  new MutationObserver(()=>{
+  const update=()=>{
     for(const box of running)if(!box.isConnected){ro.unobserve(box);running.delete(box);}
-    watch(reference);
-  }).observe(reference,{childList:true,subtree:true});
+    const scope=reader?reference:reference.querySelector(".m-preview");
+    if(scope)watch(scope);
+  };
+  update();
+  new MutationObserver(update).observe(reference,{childList:true,subtree:true});
 }
 document.fonts.ready.then(schedule);
 function refreshMath(){

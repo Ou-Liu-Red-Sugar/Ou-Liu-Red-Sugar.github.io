@@ -683,6 +683,22 @@
 .notebook-app #reference-panel .reference-breadcrumb strong{color:var(--ink-soft);font-weight:600}
 .notebook-app #reference-panel .reference-location{color:var(--muted)}
 .notebook-app #reference-panel .prose{font-size:13.5px;line-height:1.85;color:var(--ink-soft);overflow-wrap:anywhere}
+/* The same Wiki definition can open in a notebook, the reader or the Wiki.
+   Keep any necessary horizontal scroll local to a single formula. */
+#reference-content .m-preview {overflow-wrap:anywhere;max-width:100%;min-width:0;overflow-x:auto}
+.m-preview math {font:1.08em var(--equations,"Anima Math","STIX Two Math","Cambria Math",math);color:inherit}
+.m-preview math mtext {font-family:var(--sans)}
+.m-preview math[display=block] {display:block math;min-width:max-content;margin-inline:auto;padding-block:.3em}
+.m-preview .formula {contain:inline-size;max-width:100%;overflow-x:auto;text-align:center;padding:.25em .12em}
+.m-preview .w-list {padding-left:1.35em;list-style:disc}
+.m-preview .w-list.w-ol {list-style:decimal}
+.m-preview .m-atom {white-space:nowrap}
+.m-preview :is(.line-math,.m-atom):is(.w-wide,.a-reflowed) {display:block;max-width:100%;overflow-x:auto;text-align:center;padding-block:.2em}
+.m-preview :is(.formula,.a-reflowed)>math {font-size:calc(1.08em * var(--fit,1))}
+.m-preview mtable:is(.a-identity,.a-equations,.a-fenced) {math-style:normal}
+.m-preview mtable:is(.a-identity,.a-equations,.a-fenced)>mtr>mtd {padding:.18em .06em;text-align:left;vertical-align:baseline}
+.m-preview .w-wide {scrollbar-width:thin}
+.m-preview .w-wide:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
 .notebook-app #reference-panel .prose>p:first-child{margin-top:0}
 .notebook-app #reference-panel .prose>p:last-child{margin-bottom:0}
 .notebook-app #reference-panel .prose h2{font-size:17px;margin:0 0 10px;padding:0;border:0}

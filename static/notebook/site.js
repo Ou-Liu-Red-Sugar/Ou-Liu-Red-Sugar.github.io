@@ -933,7 +933,11 @@ async function showReference(item, link, pin=false, push=true){
   panel.hidden=false;
   syncReferenceMode();
   content.scrollTop=current?.scroll||0;
-  if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([content]).catch(()=>{});
+  // Wiki previews already contain native MathML. Load the reader's layout
+  // module on first use. Native scrolling still works if it is unavailable.
+  if(q('.m-preview',content)){
+    if(panel.dataset.wikiLayout && q('.m-preview math',content))import(panel.dataset.wikiLayout).catch(()=>{});
+  }else if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([content]).catch(()=>{});
   if(pin)titleEl?.focus({preventScroll:true});
   return true;
 }

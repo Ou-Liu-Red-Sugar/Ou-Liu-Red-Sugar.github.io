@@ -18,12 +18,16 @@ async function layout(page) {
   assert(overflow <= 2, page.url() + " overflows by " + overflow);
 }
 
-async function toWiki(page, slug, preview = true) {
+async function lookup(page, slug) {
   const link = page.locator('[data-lookup-slug="' + slug + '"]').first();
   const toggle = link.locator("xpath=ancestor::details[not(@open)]/summary");
   if (await toggle.count()) await toggle.first().click();
   await layout(page);
   await link.click();
+}
+
+async function toWiki(page, slug, preview = true) {
+  await lookup(page, slug);
   if (preview) {
     const panel = page.locator("#reference-content");
     const jump = panel.locator(".reference-open");
@@ -36,6 +40,46 @@ async function toWiki(page, slug, preview = true) {
   await page.locator(".m-return:visible").waitFor();
   assert(new URL(page.url()).pathname.endsWith("/wiki/" + slug + "/"));
   await layout(page);
+}
+
+async function previewMath(page) {
+  await visit(page, "/zh/notebook/profit-capex-cash/");
+  const preview = page.locator("#reference-content .m-preview");
+  await lookup(page, "ebit");
+  await preview.waitFor();
+  assert.equal(await page.evaluate(() => performance.getEntriesByType("resource")
+    .some(r => r.name.includes("/notebook/anima-type.js"))), false);
+  await page.locator("#reference-close").click();
+
+  // Exercise both the first import and a replacement preview on the same page.
+  for (const slug of ["invested-capital", "free-cash-flow"]) {
+    await lookup(page, slug);
+    await preview.locator(".formula.a-measured").first().waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    const check = await preview.evaluate((root, slug) => {
+      const source = document.querySelector('template[data-ref="wiki-' + slug + '"]').content;
+      const tex = el => [...el.querySelectorAll("annotation")].map(a => a.textContent);
+      return {
+        original: tex(source), actual: tex(root),
+        overflow: [root, ...root.querySelectorAll(".formula,.line-math,.m-atom")].some(el =>
+          el.classList.contains("w-wide") || el.scrollWidth > el.clientWidth + 1),
+        reflow: !!root.querySelector(".formula.a-reflowed mtable"),
+        outside: [...document.querySelectorAll(".a-measured")].some(el => !root.contains(el))
+      };
+    }, slug);
+    assert(check.original.length && !check.overflow && !check.outside, slug);
+    assert.deepEqual(check.actual, check.original);
+    if (slug === "invested-capital") assert(check.reflow, slug);
+    await layout(page);
+    await page.locator("#reference-close").click();
+  }
+
+  await visit(page, "/zh/notes/stochastic-processes-financial-markets/");
+  await lookup(page, "filtration-and-stopping-time");
+  await preview.locator(".formula.a-measured").first().waitFor();
+  const atom = preview.locator(".m-atom").filter({hasText: "s\\le t\\implies"});
+  assert.match(await atom.textContent(), /^[（(].+[）)]/s);
+  assert.equal(await atom.evaluate(el => el.getClientRects().length), 1);
 }
 
 async function checkReturn(page, target, end = false) {
@@ -178,7 +222,7 @@ async function directory(page) {
     for (const width of [390, 1150]) {
       const page = await open(browser, width, errors);
       page.setDefaultNavigationTimeout(25000);
-      for (const test of [directory, reading, fieldnotes, glossary]) {
+      for (const test of [directory, reading, fieldnotes, glossary, previewMath]) {
         try {
           await test(page);
           console.log(wk ? "WebKit" : "Chromium", width, test.name, "OK");
