@@ -1,0 +1,212 @@
+@ measure-and-caratheodory-extension 1
+caption: Carathéodory 延拓路线：集合环预测度 $\mu_0$ 经外覆盖下确界扩至 $\mathcal P(X)$，再由零损耗切分判据筛出完备 $\sigma$-代数 $\mathcal M(\mu^*)\supseteq\sigma(\mathcal A)$¦Carathéodory extension pipeline: pre-measure $\mu_0$ extends via outer covers to $\mu^*$ on $\mathcal P(X)$ and restricts via the cut criterion to $\mathcal M(\mu^*)\supseteq\sigma(\mathcal A)$
+\begin{tikzcd}[column sep=5.1em, row sep=3.1em]
+(\mathcal A,\ \mu_0) \arrow[r, "{\text{«外覆盖下确界¦cover infimum»}}"] \arrow[dr, "\mu_0"'] & (\mathcal P(X),\ \mu^*) \arrow[d, "{\mu^*\ \text{«（次可加）¦(subadditive)»}}" description, draw=red!62!black, text=red!62!black] & \mathcal M(\mu^*) \arrow[l, hook', "{\text{«零损耗切分¦Carathéodory cut»}}"'] \arrow[dl, "{\bar\mu:=\mu^*|_{\mathcal M}}", draw=teal!65!black, text=teal!65!black] \\
+& {[0,\infty]} & \sigma(\mathcal A)\supseteq\mathcal A \arrow[u, hook, "{\text{«完备化¦completion»}}"'] \arrow[l, "{\exists!\,\mu:=\mu^*|_{\sigma(\mathcal A)}}"{yshift=-2pt}, draw=teal!65!black, text=teal!65!black]
+\end{tikzcd}
+
+@ measurable-function 1
+caption: 二进阶梯简单函数 $s_n(x)\uparrow f(x)$：沿纵轴按步长 $2^{-n}$ 水平切分值域并在高度 $n$ 处截断，每步对半加密保证单调不降¦Dyadic staircase simple functions $s_n(x)\uparrow f(x)$: horizontal range slicing at mesh $2^{-n}$ with cap $n$ ensures monotone approximation from below
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % Left panel: n = 1 (step 1/2, cap 1)
+  \begin{scope}
+    \foreach \ylo in {0.5, 1.0, 1.5, 2.0} {
+      \draw[dotted, black!30, line width=0.4pt] (0,\ylo) -- (3.8,\ylo);
+    }
+    % f(x) = 2.25 - 0.56*(x - 1.9)^2 on [0, 3.8]
+    % f(x) >= 0.5 on [0.132, 3.668]; f(x) >= 1.0 on [0.406, 3.394]
+    \filldraw[fill=teal!14, draw=teal!65!black, line width=0.55pt] (0.132,0) rectangle (3.668,0.5);
+    \filldraw[fill=teal!22, draw=teal!65!black, line width=0.55pt] (0.406,0.5) rectangle (3.394,1.0);
+    \draw[dashed, red!62!black, line width=0.65pt] (0,1.0) -- (3.85,1.0)
+      node[right, font=\scriptsize, text=red!62!black] {$\text{«截断¦cap»}\ 1$};
+    \draw[black!82, line width=0.9pt, domain=0:3.8, samples=60] plot (\x, {2.25 - 0.56*(\x - 1.9)^2});
+    \draw[->, black!75, line width=0.6pt] (0,0) -- (4.05,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, black!75, line width=0.6pt] (0,0) -- (0,2.55) node[above, font=\scriptsize] {$f(x)$};
+    \foreach \y/\lab in {0.5/{\tfrac12}, 1.0/1, 2.0/2} {
+      \draw[black!65] (-0.06,\y) -- (0.06,\y) node[left=2pt, font=\scriptsize] {$\lab$};
+    }
+    \node[font=\scriptsize, text=teal!65!black] at (1.9,-0.38) {$s_1\ (\Delta y = 2^{-1})$};
+  \end{scope}
+
+  % Right panel: n = 2 (step 1/4, cap 2)
+  \begin{scope}[xshift=5.55cm]
+    \foreach \ylo in {0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0} {
+      \draw[dotted, black!28, line width=0.38pt] (0,\ylo) -- (3.8,\ylo);
+    }
+    \foreach \lo/\hi/\ylo/\yhi in {
+      0.010/3.790/0.00/0.25,
+      0.132/3.668/0.25/0.50,
+      0.264/3.536/0.50/0.75,
+      0.406/3.394/0.75/1.00,
+      0.563/3.237/1.00/1.25,
+      0.742/3.058/1.25/1.50,
+      0.955/2.845/1.50/1.75,
+      1.232/2.568/1.75/2.00
+    } {
+      \filldraw[fill=teal!18, draw=teal!65!black, line width=0.45pt] (\lo,\ylo) rectangle (\hi,\yhi);
+    }
+    \draw[dashed, red!62!black, line width=0.65pt] (0,2.0) -- (3.85,2.0)
+      node[right, font=\scriptsize, text=red!62!black] {$\text{«截断¦cap»}\ 2$};
+    \draw[black!82, line width=0.9pt, domain=0:3.8, samples=60] plot (\x, {2.25 - 0.56*(\x - 1.9)^2});
+    \draw[->, black!75, line width=0.6pt] (0,0) -- (4.05,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, black!75, line width=0.6pt] (0,0) -- (0,2.55) node[above, font=\scriptsize] {$f(x)$};
+    \foreach \y/\lab in {0.5/{\tfrac12}, 1.0/1, 1.5/{\tfrac32}, 2.0/2} {
+      \draw[black!65] (-0.06,\y) -- (0.06,\y) node[left=2pt, font=\scriptsize] {$\lab$};
+    }
+    \node[font=\scriptsize, text=teal!65!black] at (1.9,-0.38) {$s_2\ (\Delta y = 2^{-2},\ s_1\le s_2\uparrow f)$};
+  \end{scope}
+\end{tikzpicture}
+
+@ lebesgue-integral 1
+caption: Riemann 纵向切分定义域区间 $\sum_i f(\xi_i)\Delta x_i$（左）与 Lebesgue 横向切分值域水平集 $E_k=\{y_k\le f<y_{k+1}\}$ 并按测度加权 $\sum_k y_k\mu(E_k)$（右）¦Riemann vertical domain partition $\sum_i f(\xi_i)\Delta x_i$ (left) contrasted with Lebesgue horizontal value-level slicing $E_k=\{y_k\le f<y_{k+1}\}$ and $\sum_k y_k\mu(E_k)$ (right)
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % Bimodal curve: g(x) = 0.35 + 1.45*exp(-2.6*(x-1.05)^2) + 1.15*exp(-2.8*(x-2.85)^2) on [0.15, 3.75]
+  % Left: Riemann vertical domain partition
+  \begin{scope}
+    \foreach \xa/\xb/\ym in {
+      0.20/0.65/0.86,
+      0.65/1.10/1.74,
+      1.10/1.55/1.52,
+      1.55/2.00/0.76,
+      2.00/2.45/0.92,
+      2.45/2.90/1.46,
+      2.90/3.35/1.26,
+      3.35/3.75/0.58
+    } {
+      \filldraw[fill=teal!14, draw=teal!65!black, line width=0.5pt] (\xa,0) rectangle (\xb,\ym);
+    }
+    \draw[black!85, line width=0.95pt, domain=0.15:3.80, samples=75]
+      plot (\x, {0.35 + 1.45*exp(-2.6*(\x-1.05)^2) + 1.15*exp(-2.8*(\x-2.85)^2)});
+    \draw[->, black!75, line width=0.6pt] (0,0) -- (4.05,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, black!75, line width=0.6pt] (0,0) -- (0,2.25) node[above, font=\scriptsize] {$f(x)$};
+    \draw[<->, red!62!black, line width=0.6pt] (0.65,-0.16) -- (1.10,-0.16)
+      node[midway, below=1pt, font=\scriptsize] {$\Delta x_i$};
+    \node[font=\scriptsize, text=black!82] at (2.0,-0.84) {$\text{«定义域竖切¦Domain slice»}\colon \sum_i f(\xi_i)\Delta x_i$};
+  \end{scope}
+
+  % Right: Lebesgue horizontal range slicing highlighting disconnected E_k = {y_k <= f < y_{k+1}}
+  \begin{scope}[xshift=5.35cm]
+    % Band y in [0.95, 1.35]: on hump 1, f>=0.95 is [0.47, 1.64], f>=1.35 is [0.67, 1.43]
+    % so E_k on hump 1 = [0.47,0.67] U [1.43,1.64]; on hump 2, f>=0.95 is [2.35, 3.35], f>=1.35 is [2.62, 3.08]
+    % so E_k on hump 2 = [2.35,2.62] U [3.08,3.35]
+    \fill[teal!10] (0,0.95) rectangle (3.85,1.35);
+    \draw[dashed, teal!65!black, line width=0.55pt] (0,0.95) -- (3.85,0.95);
+    \draw[dashed, teal!65!black, line width=0.55pt] (0,1.35) -- (3.85,1.35);
+    \node[left=1pt, font=\scriptsize, text=teal!65!black] at (0,0.95) {$y_k$};
+    \node[left=1pt, font=\scriptsize, text=teal!65!black] at (0,1.35) {$y_{k+1}$};
+
+    \foreach \xa/\xb in {0.47/0.67, 1.43/1.64, 2.35/2.62, 3.08/3.35} {
+      \filldraw[fill=red!62!black!18, draw=red!62!black, line width=0.5pt] (\xa,0) rectangle (\xb,0.95);
+      \draw[red!62!black, line width=1.8pt] (\xa,0) -- (\xb,0);
+    }
+    \draw[black!85, line width=0.95pt, domain=0.15:3.80, samples=75]
+      plot (\x, {0.35 + 1.45*exp(-2.6*(\x-1.05)^2) + 1.15*exp(-2.8*(\x-2.85)^2)});
+    \draw[->, black!75, line width=0.6pt] (0,0) -- (4.05,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, black!75, line width=0.6pt] (0,0) -- (0,2.25) node[above, font=\scriptsize] {$f(x)$};
+    \node[font=\scriptsize, text=red!62!black] at (1.98,-0.30) {$E_k=\{y_k\le f<y_{k+1}\}$};
+    \node[font=\scriptsize, text=black!82] at (2.0,-0.84) {$\text{«值域横切¦Range slice»}\colon \sum_k y_k\,\mu(E_k)$};
+  \end{scope}
+\end{tikzpicture}
+
+@ product-measure-and-fubini-tonelli 1
+caption: Tonelli（$f\ge 0$）与 Fubini（$f\in L^1(\mu\otimes\nu)$）截面累次积分交换图：在 $\sigma$-有限因子空间上两序累次积分与乘积测度积分汇合¦Tonelli ($f\ge 0$) and Fubini ($f\in L^1(\mu\otimes\nu)$) slice-integration diamond: both iterated orders agree with the product integral for $\sigma$-finite factors
+\begin{tikzcd}[column sep=1.35em, row sep=1.75em]
+& {\displaystyle x \longmapsto \int_Y f(x,y)\,\mathrm d\nu(y)} \arrow[dr, "{\int_X(\cdots)\,\mathrm d\mu(x)}", draw=teal!65!black, text=teal!65!black] & \\
+{\begin{array}{c}(X\times Y,\ \mathcal F\otimes\mathcal G)\\ \mu\otimes\nu\end{array}} \arrow[ur, "{\text{«固定 $x$ 积截面¦fix $x$, slice $\nu$»}}"] \arrow[dr, "{\text{«固定 $y$ 积截面¦fix $y$, slice $\mu$»}}"'] \arrow[rr, "{\text{«Tonelli ($f\ge 0$) ／ Fubini ($f\in L^1$)¦Tonelli ($f\ge 0$) / Fubini ($f\in L^1$)»}}" description, draw=teal!65!black, text=teal!65!black] & & {\displaystyle \int_{X\times Y} f\,\mathrm d(\mu\otimes\nu)} \\
+& {\displaystyle y \longmapsto \int_X f(x,y)\,\mathrm d\mu(x)} \arrow[ur, "{\int_Y(\cdots)\,\mathrm d\nu(y)}"', draw=teal!65!black, text=teal!65!black] &
+\end{tikzcd}
+
+@ pushforward-measure-and-distribution 1
+caption: 协变前推测度 $f_*\mu$ 与反变原像拉回 $f^{-1}$、函数拉回 $g\mapsto g\circ f$ 的对偶运输守恒¦Duality between covariant pushforward $f_*\mu$, contravariant event pullback $f^{-1}$, and integral transport $g\mapsto g\circ f$
+\begin{tikzcd}[column sep=3.6em, row sep=1.35em]
+(X,\ \mathcal F,\ \mu) \arrow[rr, "{f\colon\ \mu\mapsto f_*\mu\ \text{«（协变前推）¦(pushforward)»}}", draw=teal!65!black, text=teal!65!black] & & (Y,\ \mathcal G,\ f_*\mu) \\
+f^{-1}(B)\in\mathcal F & & B\in\mathcal G \arrow[ll, maps to, "{f^{-1}\colon\ (f_*\mu)(B):=\mu(f^{-1}(B))}"'] \\
+g\circ f\in L^1(X,\mu) \arrow[dr, "{\int_X(g\circ f)\,\mathrm d\mu}"', draw=teal!65!black, text=teal!65!black] & & g\in L^1(Y,f_*\mu) \arrow[ll, maps to, "{f^*\colon\ g\mapsto g\circ f}"'] \arrow[dl, "{\int_Y g\,\mathrm d(f_*\mu)}", draw=teal!65!black, text=teal!65!black] \\
+& \mathbb R &
+\end{tikzcd}
+
+@ radon-nikodym-and-lebesgue-decomposition 1
+caption: Lebesgue–Radon–Nikodym 正交分解 $\nu=\nu_{\mathrm{ac}}+\nu_{\mathrm{s}}$：在 $X\setminus S$ 上由密度 $h=\frac{\mathrm d\nu_{\mathrm{ac}}}{\mathrm d\mu}$ 加权积分，在 $\mu(S)=0$ 的奇异支集 $S$ 上承载原子与奇异连续质量¦Lebesgue–Radon–Nikodym decomposition $\nu=\nu_{\mathrm{ac}}+\nu_{\mathrm{s}}$: smooth density $h=\frac{\mathrm d\nu_{\mathrm{ac}}}{\mathrm d\mu}$ on $X\setminus S$ plus singular mass on the $\mu$-null locus $S$
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % Top summary bar
+  \node[font=\scriptsize, text=black!85] at (4.4,2.62)
+    {$\nu = \nu_{\mathrm{ac}} + \nu_{\mathrm{s}}\quad \bigl(\nu_{\mathrm{ac}}\ll\mu,\ \nu_{\mathrm{s}}\perp\mu,\ X = (X\setminus S)\sqcup S\bigr)$};
+
+  % Smooth absolutely continuous region X \ S on [0.2, 5.5]
+  \fill[teal!14] (0.2,0) -- plot[domain=0.2:5.5, samples=65]
+    (\x, {0.42 + 1.15*exp(-0.9*(\x-1.85)^2) + 0.78*exp(-1.3*(\x-4.15)^2)}) -- (5.5,0) -- cycle;
+  \draw[teal!65!black, line width=0.95pt, domain=0.2:5.5, samples=65]
+    plot (\x, {0.42 + 1.15*exp(-0.9*(\x-1.85)^2) + 0.78*exp(-1.3*(\x-4.15)^2)});
+  \draw[teal!65!black, line width=1.6pt] (0.2,0) -- (5.5,0);
+  \node[font=\scriptsize, text=teal!65!black] at (2.85,1.92)
+    {$\mathrm d\nu_{\mathrm{ac}} = h\,\mathrm d\mu,\quad h := \dfrac{\mathrm d\nu_{\mathrm{ac}}}{\mathrm d\mu}$};
+  \node[font=\scriptsize, text=teal!65!black] at (2.85,-0.34)
+    {$X\setminus S\ \bigl(\nu_{\mathrm{s}}(X\setminus S)=0\bigr)$};
+
+  % Partition divider
+  \draw[dashed, black!55, line width=0.6pt] (5.68,-0.12) -- (5.68,2.25);
+
+  % Singular mu-null region S on [6.0, 8.8]
+  \fill[red!62!black!10] (6.0,0) rectangle (8.8,2.10);
+  \draw[red!62!black, line width=1.8pt] (6.0,0) -- (8.8,0);
+  % Dirac point-mass impulses + Cantor singular-continuous dust bars
+  \draw[->, red!62!black, line width=1.15pt] (6.60,0) -- (6.60,1.72);
+  \fill[red!62!black] (6.60,0) circle (1.6pt);
+  \draw[->, red!62!black, line width=1.15pt] (7.32,0) -- (7.32,1.25);
+  \fill[red!62!black] (7.32,0) circle (1.6pt);
+  \foreach \xc/\yh in {7.90/0.85, 8.04/1.05, 8.26/0.92, 8.40/1.18, 8.58/0.78} {
+    \draw[red!62!black!85, line width=0.75pt] (\xc,0) -- (\xc,\yh);
+  }
+  \node[font=\scriptsize, text=red!62!black] at (7.40,1.94)
+    {$\nu_{\mathrm{s}}(A)=\nu(A\cap S)$};
+  \node[font=\scriptsize, text=red!62!black] at (7.45,-0.36)
+    {$S\ \bigl(\mu(S)=0,\ \text{«奇异支集¦singular locus»}\bigr)$};
+
+  % Base axis
+  \draw[->, black!75, line width=0.6pt] (0,0) -- (9.15,0) node[right, font=\scriptsize] {$X$};
+\end{tikzpicture}
+
+@ lp-spaces 1
+caption: $L^2(\mu)$ 闭子空间正交投影与勾股误差分解（左），以及有限测度空间 $\mu(X)<\infty$ 下的包含嵌套 $L^\infty\subseteq L^2\subseteq L^1$（右）¦Orthogonal projection and Pythagorean decomposition in $L^2(\mu)$ (left), alongside finite-measure nesting $L^\infty\subseteq L^2\subseteq L^1$ for $\mu(X)<\infty$ (right)
+\begin{tikzpicture}[scale=0.86, >=Stealth]
+  % Left panel: Hilbert orthogonal projection in L^2(mu)
+  \begin{scope}
+    \filldraw[fill=teal!8, draw=teal!65!black, line width=0.6pt]
+      (0,0) -- (4.45,0) -- (5.45,1.22) -- (1.0,1.22) -- cycle;
+    \node[font=\scriptsize, text=teal!65!black, anchor=east] at (5.15,0.96) {$\mathcal H_0\subseteq L^2(\mu)$};
+
+    \coordinate (Fh) at (1.85,0.62);
+    \coordinate (F)  at (1.85,2.42);
+    \coordinate (H)  at (3.35,0.48);
+
+    % Right-angle marker at Fh
+    \draw[teal!65!black, line width=0.55pt] (1.85,0.86) -- (2.09,0.84) -- (2.09,0.60);
+
+    \draw[teal!65!black, line width=0.9pt] (Fh) -- (F)
+      node[midway, left=2pt, font=\scriptsize] {$f-\widehat f\perp\mathcal H_0$};
+    \draw[teal!65!black, line width=0.8pt] (Fh) -- (H);
+    \draw[dashed, red!62!black, line width=0.85pt] (F) -- (H)
+      node[pos=0.42, above right=1pt, font=\scriptsize] {$f-h$};
+
+    \fill[black!85] (F) circle (1.7pt) node[above=1pt, font=\scriptsize] {$f\in L^2$};
+    \fill[teal!65!black] (Fh) circle (1.7pt) node[below left=0.5pt, font=\scriptsize, text=teal!65!black] {$\widehat f$};
+    \fill[black!75] (H) circle (1.7pt) node[below=1.5pt, font=\scriptsize] {$h\in\mathcal H_0$};
+
+    \node[font=\scriptsize, text=black!80] at (2.70,-0.42)
+      {$\|f-h\|_2^2 = \|f-\widehat f\|_2^2 + \|\widehat f-h\|_2^2$};
+  \end{scope}
+
+  % Right panel: Finite-measure nesting L^\infty \subseteq L^2 \subseteq L^1
+  \begin{scope}[xshift=6.25cm]
+    \filldraw[fill=teal!6, draw=black!70, line width=0.6pt] (2.15,1.22) ellipse (2.12 and 1.38);
+    \filldraw[fill=teal!14, draw=teal!65!black, line width=0.65pt] (2.15,1.02) ellipse (1.55 and 0.94);
+    \filldraw[fill=red!62!black!14, draw=red!62!black, line width=0.65pt] (2.15,0.80) ellipse (0.82 and 0.44);
+
+    \node[font=\scriptsize, text=black!82] at (2.15,2.24) {$L^1(\mu)$};
+    \node[font=\scriptsize, text=teal!65!black] at (2.15,1.58) {$L^2(\mu)\ \text{«（Hilbert）¦(Hilbert)»}$};
+    \node[font=\scriptsize, text=red!62!black] at (2.15,0.80) {$L^\infty(\mu)$};
+
+    \node[font=\scriptsize, text=black!80] at (2.15,-0.42)
+      {$\mu(X)<\infty\colon\ \|f\|_p\le\mu(X)^{\frac1p-\frac1q}\|f\|_q$};
+  \end{scope}
+\end{tikzpicture}

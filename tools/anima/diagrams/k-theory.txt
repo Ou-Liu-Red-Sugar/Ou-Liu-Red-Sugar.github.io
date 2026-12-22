@@ -4,3 +4,31 @@ caption: 可对偶稳定范畴的三角恒等式与紧生成收缩核分解¦Tri
 \mathcal C \arrow[r, "\eta\otimes\id_{\mathcal C}"] \arrow[dr, "\sim"'] & \mathcal C\otimes\mathcal C^\vee\otimes\mathcal C \arrow[d, "\id_{\mathcal C}\otimes\varepsilon"] & \mathcal C \arrow[r, hook, "i"] \arrow[dr, equal] & \operatorname{Ind}(\mathcal A) \arrow[d, two heads, "r"] \\
 & \mathcal C & & \mathcal C
 \end{tikzcd}
+
+@ calkin-category 1
+caption: 连续 Calkin 局部化序列：中项由可数直和触发 Eilenberg 骗局消没，诱导去环路同构 $E(\operatorname{Calk}_\kappa^{\mathrm{cont}}(\mathcal C)^\omega)\simeq\Sigma E^{\mathrm{cont}}(\mathcal C)$¦Continuous Calkin localization sequence: Eilenberg-swindle vanishing of the middle term induces the delooping $E(\operatorname{Calk}_\kappa^{\mathrm{cont}}(\mathcal C)^\omega)\simeq\Sigma E^{\mathrm{cont}}(\mathcal C)$
+\begin{tikzcd}[column sep=2.3em, row sep=2.3em]
+\mathcal C \arrow[r, hook, "\hat y_\kappa"] \arrow[d, "E^{\mathrm{cont}}"'] & \operatorname{Ind}(\mathcal C^\kappa) \arrow[r, two heads, "q"] \arrow[d, "E^{\mathrm{cont}}"] & \operatorname{Calk}_\kappa^{\mathrm{cont}}(\mathcal C) \arrow[d, "E^{\mathrm{cont}}"] & \\
+E^{\mathrm{cont}}(\mathcal C) \arrow[r] & 0\ \text{«（骗局归零）¦(swindle)»} \arrow[r] & E\!\left(\operatorname{Calk}_\kappa^{\mathrm{cont}}(\mathcal C)^\omega\right) \arrow[r, "\partial", "\sim"'] & \Sigma E^{\mathrm{cont}}(\mathcal C)
+\end{tikzcd}
+
+@ continuous-k-theory 1
+caption: 半直线 $[0,\infty)$ 的强连续开闭切除序列：由中项消没算出 $\mathrm K^{\mathrm{cont}}(\mathsf{Shv}(\mathbb R;\mathsf{Sp}))\simeq\Sigma^{-1}\mathrm K(\mathsf{Sp})$¦Strongly continuous open-closed excision on $[0,\infty)$: middle-term vanishing computes $\mathrm K^{\mathrm{cont}}(\mathsf{Shv}(\mathbb R;\mathsf{Sp}))\simeq\Sigma^{-1}\mathrm K(\mathsf{Sp})$
+\begin{tikzcd}[column sep=2.6em, row sep=2.3em]
+\mathsf{Shv}(\mathbb R;\mathsf{Sp}) \arrow[r, hook, "j_!"] \arrow[d, "\mathrm K^{\mathrm{cont}}"'] & \mathsf{Shv}([0,\infty);\mathsf{Sp}) \arrow[r, two heads, "i^*"] \arrow[d, "\mathrm K^{\mathrm{cont}}"] & \mathsf{Sp} \arrow[d, "\mathrm K^{\mathrm{cont}}\simeq\mathrm K"] \\
+\Sigma^{-1}\mathrm K(\mathsf{Sp})\simeq\mathrm K^{\mathrm{cont}}(\mathsf{Shv}(\mathbb R;\mathsf{Sp})) \arrow[r] & 0\ \text{«（半直线归零）¦(vanishes)»} \arrow[r] & \mathrm K(\mathsf{Sp})
+\end{tikzcd}
+
+@ monad-and-barr-beck 1
+caption: Lurie–Barr–Beck 单子性分解：保守且保持 $G$-分裂单纯几何实现的右伴随 $G$ 诱导等价 $\Phi\colon\mathcal D\xrightarrow{\sim}\mathsf{LMod}_T(\mathcal C)$¦Lurie–Barr–Beck monadicity: a conservative right adjoint $G$ preserving $G$-split realizations induces $\Phi\colon\mathcal D\xrightarrow{\sim}\mathsf{LMod}_T(\mathcal C)$
+\begin{tikzcd}[column sep=2.9em, row sep=2.5em]
+\mathcal D \arrow[rr, "\Phi\ \text{«（单子等价）¦(monadic eq.)»}", "\sim"'] \arrow[dr, shift left=0.85ex, "G"] & & \mathsf{LMod}_T(\mathcal C) \arrow[dl, shift left=0.85ex, "U_T"] \\
+& \mathcal C\ \bigl(T := G\circ F\bigr) \arrow[ul, shift left=0.85ex, "F"] \arrow[ur, shift left=0.85ex, "\operatorname{Free}_T"] &
+\end{tikzcd}
+
+@ operad 1
+caption: 算畴纤维化 $p\colon\mathcal O^\otimes\to\mathsf{Fin}_*$：惰性投影给出 Segal 乘积分解，活动态射 $\nabla_n$ 上方承载多元运算 $\mathcal O(x_1,\dots,x_n;y)$¦Operad fibration $p\colon\mathcal O^\otimes\to\mathsf{Fin}_*$: inert projections give the Segal product while active maps $\nabla_n$ carry multi-operations $\mathcal O(x_1,\dots,x_n;y)$
+\begin{tikzcd}[column sep=5.4em, row sep=2.4em]
+\mathcal O^\otimes_{\langle 1\rangle} \arrow[d, "p"'] & \mathcal O^\otimes_{\langle n\rangle}\simeq\prod_{i=1}^n\mathcal O^\otimes_{\langle 1\rangle} \arrow[l, "{\tilde\rho_i\ \text{«（$p$-推出）¦($p$-cocart.)»}}"'] \arrow[r, "{\phi\in\mathcal O(x_1,\dots,x_n;y)}"] \arrow[d, "p"] & \mathcal O^\otimes_{\langle 1\rangle} \arrow[d, "p"] \\
+\langle 1\rangle & \langle n\rangle \arrow[l, "{\rho_i\ \text{«（惰性）¦(inert)»}}"] \arrow[r, "{\nabla_n\ \text{«（活动）¦(active)»}}"'] & \langle 1\rangle
+\end{tikzcd}

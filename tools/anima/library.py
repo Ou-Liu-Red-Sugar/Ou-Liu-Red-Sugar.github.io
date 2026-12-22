@@ -26,6 +26,7 @@ fields = {
     "motivic": ("math", "母题同伦论", "Motivic homotopy"),
     "operations": ("math", "六函子", "Six operations"),
     "stable": ("math", "稳定同伦论", "Stable homotopy"),
+    "measure": ("math", "测度论与实分析", "Measure theory and real analysis"),
     "probability": ("math", "概率与随机分析", "Probability and stochastic analysis"),
     "k-theory": ("math", "连续 K-理论与高阶代数", "Continuous K-theory and higher algebra"),
     "valuation": ("investing", "企业经营与估值", "Fundamentals and valuation"),

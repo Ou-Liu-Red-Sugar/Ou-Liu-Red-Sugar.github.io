@@ -22,3 +22,118 @@ caption: Itô 随机链式法则：二阶扩散项 $(\mathrm dW_t)^2 = \mathrm d
 (t, X_t) \arrow[r, "\mathrm dX_t=\mu_t\mathrm dt+\sigma_t\mathrm dW_t"] \arrow[d, "f\in C^{1,2}"'] & (t+\mathrm dt, X_{t+\mathrm dt}) \arrow[d, "f"] \\
 f(t,X_t) \arrow[r, "{\bigl(\partial_t f+\mu_t\partial_x f+\frac{1}{2}\sigma_t^2\partial_{xx}f\bigr)\mathrm dt+\sigma_t\partial_x f\,\mathrm dW_t}"'] & f(t+\mathrm dt, X_{t+\mathrm dt})
 \end{tikzcd}
+
+@ conditional-expectation 1
+caption: $L^2$ 正交投影与塔性质：残差 $X-\mathbb E[X\mid\mathcal G]$ 垂直于闭子空间 $L^2(\mathcal G)$，向粗子空间 $L^2(\mathcal H)$ 二次投影保持一致¦$L^2$ orthogonal projection and tower law: residual $X-\mathbb E[X\mid\mathcal G]\perp L^2(\mathcal G)$, and iterated projection onto $L^2(\mathcal H)\subset L^2(\mathcal G)$ commutes
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Subspace L^2(G) tilted plane
+  \fill[teal!8] (-2.5,-0.92) -- (2.85,-0.92) -- (3.95,0.85) -- (-1.4,0.85) -- cycle;
+  \draw[teal!65!black, thick] (-2.5,-0.92) -- (2.85,-0.92) -- (3.95,0.85) -- (-1.4,0.85) -- cycle;
+  \node[font=\scriptsize, text=teal!65!black, anchor=north west] at (-2.40,-0.94) {$L^2(\Omega,\mathcal G,P)$};
+  % Sub-subspace L^2(H) line inside plane
+  \draw[teal!70!black, very thick] (-1.85,-0.30) -- (2.95,-0.30) node[right, font=\scriptsize] {$L^2(\mathcal H)\subset L^2(\mathcal G)$};
+  % Origin 0, projections M_H and M_G, and point X
+  \coordinate (O) at (-1.15,-0.30);
+  \coordinate (MH) at (0.80,-0.30);
+  \coordinate (MG) at (1.35,0.40);
+  \coordinate (X) at (1.35,2.25);
+  % Right-angle markers
+  \draw[black!60, line width=0.55pt] (1.35,0.62) -- (1.15,0.48) -- (1.15,0.26);
+  \draw[black!60, line width=0.55pt] (0.62,-0.30) -- (0.72,-0.16) -- (0.90,-0.16);
+  % Vectors and projection lines
+  \draw[->, black!75, thick] (O) -- (X) node[midway, above left, font=\scriptsize] {$X\in L^2(\mathcal F)$};
+  \draw[->, teal!65!black, thick] (O) -- (MG);
+  \draw[->, teal!75!black, thick] (O) -- (MH);
+  \draw[->, red!62!black, dashed, thick] (X) -- (MG) node[midway, right, font=\scriptsize] {$X-\mathbb E[X\mid\mathcal G]\perp L^2(\mathcal G)$};
+  \draw[->, red!62!black, dashed, line width=0.8pt] (MG) -- (MH);
+  \draw[->, red!62!black!70, dotted, line width=0.8pt] (X) -- (MH);
+  \fill[black!80] (O) circle (1.6pt) node[below left, font=\scriptsize] {$0$};
+  \fill[red!62!black] (X) circle (2.0pt) node[above, font=\scriptsize] {$X$};
+  \fill[teal!65!black] (MG) circle (2.0pt) node[right, font=\scriptsize] {$\mathbb E[X\mid\mathcal G]$};
+  \fill[teal!75!black] (MH) circle (2.0pt) node[below, font=\scriptsize] {$\mathbb E[X\mid\mathcal H]=\mathbb E[\mathbb E[X\mid\mathcal G]\mid\mathcal H]$};
+\end{tikzpicture}
+
+@ ito-integral 1
+caption: Itô 随机积分的非预见配对：子区间左端点可料持仓 $H_{t_j}\in\mathcal F_{t_j}$ 与未来独立增量 $\Delta W_j$ 正交¦Non-anticipative pairing in the Itô integral: left-endpoint holding $H_{t_j}\in\mathcal F_{t_j}$ is orthogonal to future increment $\Delta W_j$
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  \draw[->, black!75, line width=0.6pt] (0,0) -- (6.5,0) node[right, font=\small] {$t$};
+  \draw[->, black!75, line width=0.6pt] (0,-1.15) -- (0,2.15);
+  \foreach \x/\lbl in {0.0/t_0, 1.8/t_1, 3.8/t_2, 5.7/t_3} {
+    \draw[dotted, black!45] (\x,-0.95) -- (\x,1.95);
+    \node[below, font=\scriptsize] at (\x,-0.95) {$\lbl$};
+  }
+  % Shaded active interval (t_1, t_2]
+  \fill[teal!8] (1.8,-0.90) rectangle (3.8,1.90);
+  % Predictable step process H_t (left-endpoint determined, left-continuous on (t_j, t_{j+1}])
+  \draw[teal!65!black, very thick] (0.0,0.55) -- (1.8,0.55);
+  \fill[teal!65!black] (0.0,0.55) circle (2.0pt);
+  \fill[white, draw=teal!65!black, thick] (1.8,0.55) circle (2.0pt);
+  \draw[teal!65!black, very thick] (1.8,1.25) -- (3.8,1.25);
+  \fill[teal!65!black] (1.8,1.25) circle (2.1pt) node[above left, font=\scriptsize] {$H_{t_1}\in\mathcal F_{t_1}$};
+  \fill[white, draw=teal!65!black, thick] (3.8,1.25) circle (2.0pt);
+  \draw[teal!65!black, very thick] (3.8,-0.42) -- (5.7,-0.42) node[right, font=\scriptsize] {$H_t\ \text{«（左端点持仓）¦(left-endpoint)»}$};
+  \fill[teal!65!black] (3.8,-0.42) circle (2.0pt);
+  \fill[white, draw=teal!65!black, thick] (5.7,-0.42) circle (2.0pt);
+  % Brownian path W_t
+  \draw[red!62!black, line width=0.9pt, line join=round]
+    (0.0,0.0) -- (0.45,0.28) -- (0.9,0.06) -- (1.35,-0.24) -- (1.8,-0.10)
+    -- (2.3,0.34) -- (2.8,0.16) -- (3.3,0.78) -- (3.8,0.62)
+    -- (4.3,0.94) -- (4.8,0.52) -- (5.25,0.85) -- (5.7,0.68) node[right, font=\scriptsize] {$W_t$};
+  \fill[red!62!black] (1.8,-0.10) circle (1.8pt);
+  \fill[red!62!black] (3.8,0.62) circle (1.8pt);
+  \draw[dashed, red!62!black!70] (1.8,-0.10) -- (3.95,-0.10);
+  \draw[<->, red!62!black, thick] (3.95,-0.10) -- (3.95,0.62) node[midway, right, font=\scriptsize] {$\Delta W_1\perp\mathcal F_{t_1}$};
+\end{tikzpicture}
+
+@ girsanov-theorem 1
+caption: Girsanov 等价测度变换：随机指数鞅 $Z_T := \mathrm dQ/\mathrm dP$ 吸收漂移 $\theta_t\,\mathrm dt$ 且保持二次变差不变¦Girsanov measure change: martingale density $Z_T := \mathrm dQ/\mathrm dP$ absorbs drift $\theta_t\,\mathrm dt$ while preserving quadratic variation
+\begin{tikzcd}[column sep=3.2em, row sep=2.4em]
+W_t\ \text{«（$P$-Brown 运动）¦($P$-BM)»} \arrow[r, "\text{«平移漂移¦drift shift»}"] \arrow[d, "{\mathrm dQ\,:=\,Z_T\,\mathrm dP}"'] & \widetilde W_t := W_t+\int_0^t\theta_s\,\mathrm ds \arrow[d, "{[\widetilde W]_t=[W]_t=t}"] \\
+W_t = \widetilde W_t-\int_0^t\theta_s\,\mathrm ds \arrow[r, "{+\int_0^t\theta_s\,\mathrm ds}"'] & \widetilde W_t\ \text{«（$Q$-Brown 运动）¦($Q$-BM)»}
+\end{tikzcd}
+
+@ feynman-kac-formula 1
+caption: Feynman–Kac 对偶：从 $(t,x)$ 正向发散的扩散轨道在终值截面 $s=T$ 处取折现平均，给出反向抛物方程解 $u(t,x)$¦Feynman–Kac duality: discounted averaging of $g(X_T)$ over forward diffusion paths from $(t,x)$ solves the backward parabolic PDE
+\begin{tikzpicture}[scale=0.90, >=Stealth]
+  \fill[teal!6, rounded corners=3pt] (0.6,-1.45) rectangle (5.6,1.50);
+  % Time-t slice and Time-T terminal boundary
+  \draw[teal!65!black, thick] (1.1,-1.30) -- (1.1,1.35) node[above, font=\scriptsize] {$s=t$};
+  \draw[red!62!black, very thick] (5.1,-1.30) -- (5.1,1.35) node[above, font=\scriptsize] {$s=T$};
+  % Sample diffusion trajectories from (t,x)
+  \coordinate (S) at (1.1,0.08);
+  \draw[red!62!black!85, line width=0.8pt, line join=round]
+    (S) -- (1.7,0.42) -- (2.3,0.26) -- (2.9,0.78) -- (3.5,0.60) -- (4.1,1.05) -- (4.6,0.86) -- (5.1,1.10);
+  \draw[red!62!black!85, line width=0.8pt, line join=round]
+    (S) -- (1.7,-0.12) -- (2.3,0.16) -- (2.9,-0.08) -- (3.5,0.20) -- (4.1,-0.14) -- (4.6,0.10) -- (5.1,0.02);
+  \draw[red!62!black!85, line width=0.8pt, line join=round]
+    (S) -- (1.7,-0.36) -- (2.3,-0.68) -- (2.9,-0.44) -- (3.5,-0.88) -- (4.1,-0.72) -- (4.6,-1.04) -- (5.1,-0.90);
+  \fill[teal!70!black] (S) circle (2.3pt) node[left, font=\scriptsize] {$u(t,x)$};
+  \foreach \y in {1.10, 0.02, -0.90} {
+    \fill[red!62!black] (5.1,\y) circle (1.9pt);
+  }
+  \node[right, align=left, font=\scriptsize, text=red!62!black] at (5.18,0.08) {$u(T,y)=g(y)$\\ $g(X_T^{t,x})$};
+  % Top forward SDE arrow and bottom backward PDE arrow
+  \draw[->, red!62!black, thick] (1.45,1.95) -- (4.75,1.95) node[midway, above, font=\scriptsize] {«正向扩散¦Forward SDE» $\mathrm dX_s=b\,\mathrm ds+\sigma\,\mathrm dW_s$};
+  \draw[<-, teal!65!black, thick] (1.45,-1.70) -- (4.75,-1.70) node[midway, below, font=\scriptsize] {«反向方程与折现期望¦Backward PDE» $(\partial_t+\mathcal L_t-r)u+f=0$};
+\end{tikzpicture}
+
+@ modes-of-convergence-and-limit-theorems 1
+caption: 随机变量的四种收敛关系：实线箭头无条件成立，虚线箭头在附加紧性或一致可积条件下逆向成立¦Hierarchy of convergence modes: solid arrows hold unconditionally, while dashed converses hold under side conditions
+\begin{tikzpicture}[scale=0.90, >=Stealth]
+  \tikzset{cbox/.style={draw=teal!65!black, fill=teal!6, rounded corners=3pt, thick, align=center, font=\scriptsize, minimum width=2.22cm, minimum height=0.80cm}}
+  \node[cbox] (AS) at (0,1.32) {«几乎必然收敛¦Almost sure»\\$X_n\xrightarrow{\mathrm{a.s.}}X$};
+  \node[cbox] (LP) at (0,-1.32) {$L^p$ «收敛¦convergence»\\$X_n\xrightarrow{L^p}X$};
+  \node[cbox] (PR) at (4.45,0) {«依概率收敛¦In probability»\\$X_n\xrightarrow{P}X$};
+  \node[cbox] (DI) at (8.55,0) {«依分布收敛¦In distribution»\\$X_n\xrightarrow{d}X$};
+  % Unconditional solid implications
+  \draw[->, teal!65!black, thick] ([yshift=5pt]AS.east) to[bend left=14] node[midway, above right, font=\scriptsize] {DCT} ([yshift=11pt]PR.west);
+  \draw[->, teal!65!black, thick] ([yshift=-5pt]LP.east) to[bend right=14] node[midway, below right, font=\scriptsize] {Markov} ([yshift=-11pt]PR.west);
+  \draw[->, teal!65!black, thick] ([yshift=4pt]PR.east) -- ([yshift=4pt]DI.west);
+  % Conditional dashed converses
+  \draw[->, red!62!black, dashed, line width=0.8pt] ([yshift=4pt]PR.west) to[bend left=8] ([yshift=-6pt]AS.east);
+  \node[font=\scriptsize, text=red!62!black, fill=white, inner sep=1.5pt] at (2.25,0.44) {«抽子列¦subseq.»};
+  \draw[->, red!62!black, dashed, line width=0.8pt] ([yshift=-4pt]PR.west) to[bend right=8] ([yshift=6pt]LP.east);
+  \node[font=\scriptsize, text=red!62!black, fill=white, inner sep=1.5pt] at (2.25,-0.44) {«一致可积¦UI (Vitali)»};
+  \draw[->, red!62!black, dashed, line width=0.8pt] ([yshift=-5pt]DI.west) -- node[midway, below, font=\scriptsize] {«常值极限 $c$¦constant $c$»} ([yshift=-5pt]PR.east);
+  \node[font=\scriptsize, text=black!60, align=center] at (0,0) {«互不推出¦incomparable»};
+\end{tikzpicture}

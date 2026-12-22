@@ -41,7 +41,26 @@ notes	stable-doldkan-and-descent/#the-main-result-descendable-barrbeck	monad-and
 notes	synthetic-category-theory-and-type-theory/#base-change-and-substitution	pullback-category cartesian-square
 notes	synthetic-category-theory-and-type-theory/#path-objects	anima
 # PDF fragments are physical PDF pages. The landing page links back to each term.
+pdf	/learning/stochastic.pdf#page=9	sigma-algebra-and-measurable-space
+pdf	/learning/stochastic.pdf#page=13	measure-and-caratheodory-extension
+pdf	/learning/stochastic.pdf#page=15	measurable-function
+pdf	/learning/stochastic.pdf#page=17	measure-and-caratheodory-extension
+pdf	/learning/stochastic.pdf#page=19	lebesgue-measure
+pdf	/learning/stochastic.pdf#page=20	lebesgue-integral
+pdf	/learning/stochastic.pdf#page=23	convergence-theorems-of-integration
+pdf	/learning/stochastic.pdf#page=24	convergence-theorems-of-integration
+pdf	/learning/stochastic.pdf#page=26	product-measure-and-fubini-tonelli
+pdf	/learning/stochastic.pdf#page=28	pushforward-measure-and-distribution
+pdf	/learning/stochastic.pdf#page=29	signed-measure-and-hahn-jordan-decomposition
+pdf	/learning/stochastic.pdf#page=32	radon-nikodym-and-lebesgue-decomposition
+pdf	/learning/stochastic.pdf#page=34	radon-nikodym-and-lebesgue-decomposition
+pdf	/learning/stochastic.pdf#page=36	lp-spaces
+pdf	/learning/stochastic.pdf#page=42	measurable-function
+pdf	/learning/stochastic.pdf#page=47	pushforward-measure-and-distribution
+pdf	/learning/stochastic.pdf#page=60	independence-and-borel-cantelli
 pdf	/learning/stochastic.pdf#page=63	conditional-expectation
+pdf	/learning/stochastic.pdf#page=68	modes-of-convergence-and-limit-theorems
+pdf	/learning/stochastic.pdf#page=77	modes-of-convergence-and-limit-theorems
 pdf	/learning/stochastic.pdf#page=86	filtration-and-stopping-time
 pdf	/learning/stochastic.pdf#page=88	filtration-and-stopping-time
 pdf	/learning/stochastic.pdf#page=89	markov-process
@@ -57,7 +76,12 @@ pdf	/learning/stochastic.pdf#page=121	feynman-kac-formula
 pdf	/learning/stochastic.pdf#page=127	risk-neutral-measure
 pdf	/learning/stochastic.pdf#page=139	black-scholes-formula
 pdf	/learning/stochastic.pdf#page=144	market-microstructure-orders
+pdf	/learning/stochastic.pdf#page=171	etf-creation-redemption-and-arbitrage
+pdf	/learning/stochastic.pdf#page=175	yield-curve-and-duration
+pdf	/learning/stochastic.pdf#page=178	credit-spread-and-repo-funding
+pdf	/learning/stochastic.pdf#page=182	credit-spread-and-repo-funding
 pdf	/learning/stochastic.pdf#page=188	put-call-parity
+pdf	/learning/stochastic.pdf#page=208	valuation-multiples-and-implied-expectations
 pdf	/papers/notes/Monad.pdf#page=32	monad-and-barr-beck
 # The Chinese notebook uses stable section anchors that include the node ID.
 notebook	account-goals-capital-hurdles/#nb-m02-hurdle-waterfall	wacc-and-discount-rate
@@ -76,7 +100,7 @@ notebook	competition-pricing-power-substitution/#nb-d04-scarcity-vs-moat	economi
 notebook	compounding-inflation-opportunity-cost/#nb-a04-opportunity-cost	wacc-and-discount-rate
 notebook	cost-structure-operating-leverage/#nb-d03-capacity-leverage	operating-leverage
 notebook	counterparty-analysis-firewall/#nb-f06-waterfall	discounted-cash-flow
-notebook	credit-tail-risk-hedging/#nb-p05-tail-puts	option-greeks implied-volatility
+notebook	credit-tail-risk-hedging/#nb-p05-tail-puts	option-greeks implied-volatility credit-spread-and-repo-funding
 notebook	cross-company-three-statements/#nb-i02-four-statements	three-statement-linkage cross-company-triangulation
 notebook	cross-company-three-statements/#nb-i02-ai-capex-study	value-chain-bargaining
 notebook	customers-products-pricing/#nb-d01-business	unit-economics
@@ -91,9 +115,9 @@ notebook	earnings-quality-comparability/#nb-e06-quality	lease-accounting goodwil
 notebook	facts-judgments-price-firewall/#nb-a05-price-channels	margin-of-safety
 notebook	forward-review-accounting-traps/#nb-j03-filing-dedup	earnings-quality
 notebook	forward-review-accounting-traps/#nb-j03-forward-review	cross-company-triangulation
-notebook	global-macro-cross-asset/#nb-p03-common-factor	two-layer-portfolio-protection
+notebook	global-macro-cross-asset/#nb-p03-common-factor	two-layer-portfolio-protection yield-curve-and-duration
 notebook	indicators-trend-trading/#nb-b05-vwap	market-microstructure-orders
-notebook	indices-funds-etfs/#nb-v01-trading	market-microstructure-orders
+notebook	indices-funds-etfs/#nb-v01-trading	market-microstructure-orders etf-creation-redemption-and-arbitrage
 notebook	industry-insurance-float/#nb-n08-float	insurance-float
 notebook	investment-horizon-cash/#nb-a02-forced	drawdown-and-holding-capacity
 notebook	investment-returns/#nb-a01-money	three-statement-linkage
@@ -125,7 +149,7 @@ notebook	three-financial-statements/#nb-e01-three-statements	three-statement-lin
 notebook	three-financial-statements/#nb-e01-walkthrough	double-entry-bookkeeping accrual-accounting invested-capital
 notebook	value-chain-profit-allocation/#nb-d05-margin-pool	value-chain-bargaining
 notebook	value-chain-profit-allocation/#nb-d05-advances-ocf	deferred-revenue
-notebook	value-composition-staged-discount-multiples/#nb-f03-value-layers	discounted-cash-flow terminal-value
+notebook	value-composition-staged-discount-multiples/#nb-f03-value-layers	discounted-cash-flow terminal-value valuation-multiples-and-implied-expectations
 notebook	value-composition-staged-discount-multiples/#nb-f03-staged-discount	wacc-and-discount-rate
 accounting	accounting-boundaries-three-jurisdictions/#ac-01-assumptions	accrual-accounting
 accounting	double-entry-debits-credits-coa/#ac-02-conservation-debit-credit	double-entry-bookkeeping

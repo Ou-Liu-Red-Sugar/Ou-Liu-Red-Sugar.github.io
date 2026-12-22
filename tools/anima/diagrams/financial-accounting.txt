@@ -7,3 +7,76 @@ caption: 复式记账守恒闭环：每笔分录 $\sum\mathrm{Dr}=\sum\mathrm{Cr
   \node at (2.15,0) {$=$};
   \draw[<->, dashed, teal!70!black, line width=0.7pt] (assets.north) to[bend left=22] node[above, font=\scriptsize] {$\sum\mathrm{Dr}=\sum\mathrm{Cr}$} (liab.north);
 \end{tikzpicture}
+
+@ three-statement-linkage 1
+caption: 三表闭环勾稽：期初与期末资产负债表存量通过利润表权责权益流与现金流量表货币流严密咬合¦Three-statement closed loop: opening and closing balance-sheet stocks linked by accrual equity flow and cash flow
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\scriptsize}]
+  \node[draw=black!60, fill=black!3, rounded corners=4pt, minimum width=2.35cm, minimum height=2.65cm, align=center] (bs0) at (0,0) {\textbf{«期初资产负债表¦Opening BS»}\ $(t-1)$\\[5pt] $\mathrm{Cash}_{t-1}$\\[3pt] $\mathrm{NWC}_{t-1}+\mathrm{PP\&E}_{t-1}$\\[5pt] $D_{t-1}+E_{t-1}$};
+  \node[draw=teal!65!black, fill=teal!8, rounded corners=4pt, minimum width=3.35cm, minimum height=0.95cm, align=center] (cfs) at (3.95,0.84) {\textbf{«现金流量表¦Cash Flow Stmt»}\\[2pt] $\mathrm{OCF}_t+\mathrm{ICF}_t+\mathrm{CFF}_t=\Delta\mathrm{Cash}_t$};
+  \node[draw=red!62!black, fill=orange!8, rounded corners=4pt, minimum width=3.35cm, minimum height=0.95cm, align=center] (is) at (3.95,-0.84) {\textbf{«利润表¦Income Stmt»}\\[2pt] $\mathrm{Rev}_t-\mathrm{Exp}_t=\mathrm{NI}_t$};
+  \node[draw=black!60, fill=black!3, rounded corners=4pt, minimum width=2.35cm, minimum height=2.65cm, align=center] (bs1) at (7.9,0) {\textbf{«期末资产负债表¦Closing BS»}\ $(t)$\\[5pt] $\mathrm{Cash}_{t}$\\[3pt] $\mathrm{NWC}_{t}+\mathrm{PP\&E}_{t}$\\[5pt] $D_{t}+E_{t}$};
+  \draw[->, teal!65!black, line width=0.75pt] (bs0.east |- cfs.west) -- (cfs.west);
+  \draw[->, teal!65!black, line width=0.75pt] (cfs.east) -- (bs1.west |- cfs.east);
+  \draw[->, red!62!black, line width=0.75pt] (bs0.east |- is.west) -- (is.west);
+  \draw[->, red!62!black, line width=0.75pt] (is.east) -- node[below] {$-\mathrm{Div}_t$} (bs1.west |- is.east);
+  \draw[->, dashed, black!70, line width=0.7pt] (is.north) -- node[right] {$+\mathrm{D\&A}_t-\Delta\mathrm{NWC}_t$} (cfs.south);
+\end{tikzpicture}
+
+@ working-capital 1
+caption: 现金周转周期时间轴：存货周转 $\mathrm{DIO}$ 加应收周转 $\mathrm{DSO}$ 减去应付账期 $\mathrm{DPO}$ 决定净垫资天数 $\mathrm{CCC}$¦Cash conversion cycle timeline: $\mathrm{DIO}+\mathrm{DSO}-\mathrm{DPO}$ determines net cash-funding gap $\mathrm{CCC}$
+\begin{tikzpicture}[scale=0.88, >=Stealth, every node/.style={font=\footnotesize}]
+  \draw[->, black!75, line width=0.7pt] (0,0) -- (10.2,0) node[right] {$t\ \text{(«天¦Days»)}$};
+  \foreach \x/\lbl in {0/{«购入原料¦Input In»}, 3.1/{«付供应商款¦Pay Cash»}, 5.6/{«发货开票¦Ship \& Bill»}, 9.2/{«收回客户款¦Collect Cash»}} {
+    \draw[black!70, line width=0.7pt] (\x,-0.12) -- (\x,0.12);
+    \node[above, font=\scriptsize, yshift=2pt] at (\x,0.12) {\lbl};
+  }
+  \draw[draw=teal!65!black, fill=teal!10, rounded corners=2pt] (0,-0.85) rectangle (5.6,-0.35);
+  \node at (2.8,-0.6) {$\mathrm{DIO}\ \text{(«存货期¦Inventory»)}$};
+  \draw[draw=teal!65!black, fill=teal!5, rounded corners=2pt] (5.6,-0.85) rectangle (9.2,-0.35);
+  \node at (7.4,-0.6) {$\mathrm{DSO}\ \text{(«应收期¦AR»)}$};
+  \draw[draw=black!55, fill=black!6, rounded corners=2pt] (0,-1.55) rectangle (3.1,-1.05);
+  \node at (1.55,-1.3) {$\mathrm{DPO}\ \text{(«账期¦AP»)}$};
+  \draw[draw=red!62!black, fill=orange!12, rounded corners=2pt] (3.1,-1.55) rectangle (9.2,-1.05);
+  \node[text=red!62!black] at (6.15,-1.3) {$\mathrm{CCC}:=\mathrm{DIO}+\mathrm{DSO}-\mathrm{DPO}\ \text{(«净垫资期¦Cash Gap»)}$};
+\end{tikzpicture}
+
+@ deferred-revenue 1
+caption: 递延收入合同负债水池：开票收款 $\mathrm{Billings}_t$ 先行注入现金与负债，随分期履约释放为营业收入 $\mathrm{Rev}_t$¦Deferred-revenue reservoir: $\mathrm{Billings}_t$ injects upfront cash and contract liability, releasing into $\mathrm{Rev}_t$ upon delivery
+\begin{tikzpicture}[scale=0.91, transform shape, >=Stealth, every node/.style={font=\scriptsize}]
+  \node[draw=teal!65!black, fill=teal!8, rounded corners=4pt, minimum width=2.15cm, minimum height=1.05cm, align=center] (bill) at (0,0) {\textbf{«开票预收现款¦Upfront Billings»}\\[2pt] $\mathrm{Billings}_t\ (\mathrm{OCF}_t\uparrow)$};
+  \node[draw=black!65, fill=black!4, rounded corners=4pt, minimum width=3.45cm, minimum height=1.2cm, align=center] (dr) at (4.55,0) {\textbf{«递延收入负债水池¦Deferred Revenue Pool»}\\[2pt] $\mathrm{DR}_t = \mathrm{DR}_{t-1}+\mathrm{Billings}_t-\mathrm{Rev}_t$};
+  \node[draw=red!62!black, fill=orange!8, rounded corners=4pt, minimum width=2.15cm, minimum height=1.05cm, align=center] (rev) at (8.85,0) {\textbf{«分期履约确收¦Recognized Rev»}\\[2pt] $\mathrm{Rev}_t\ (E_t\uparrow)$};
+  \draw[->, teal!65!black, line width=0.8pt] (bill.east) -- node[above=2pt] {$+\mathrm{Billings}_t$} (dr.west);
+  \draw[->, red!62!black, line width=0.8pt] (dr.east) -- node[above=2pt] {$-\mathrm{Rev}_t$} (rev.west);
+  \node[draw=teal!60!black, dashed, rounded corners=3pt, inner sep=3.5pt] at (4.55,1.08) {$\mathrm{RPO}_t := \mathrm{DR}_t + \text{«已签约未开票订单¦Unbilled Contracted Backlog»}$};
+  \node[text=black!72] at (4.55,-1.02) {$\Delta\mathrm{DR}_t > 0 \iff \mathrm{Billings}_t > \mathrm{Rev}_t\ \text{(«新单蓄水扩张¦Expanding Pipeline»)}$};
+\end{tikzpicture}
+
+@ lease-accounting 1
+caption: 跨准则经营租赁分岔：同一笔现金租约在 US GAAP（ASC 842）与 IFRS 16 下的利润表与现金流归类差异¦Cross-standard operating-lease divergence: identical cash rent under US GAAP (ASC 842) vs IFRS 16
+\begin{tikzpicture}[scale=0.93, transform shape, >=Stealth, every node/.style={font=\scriptsize}]
+  \node[draw=black!65, fill=black!4, rounded corners=4pt, minimum width=2.15cm, minimum height=1.25cm, align=center] (root) at (0,0) {\textbf{«起租日折现入表¦On-BS Lease»}\\[2pt] $\mathrm{ROU}_0 = L_{\mathrm{lease},0}$\\[1pt] «年付租金¦Cash Rent» $\mathrm{Rent}_t$};
+  \node[draw=teal!65!black, fill=teal!8, rounded corners=4pt, minimum width=4.35cm, minimum height=0.95cm, align=center] (gaap) at (4.35,0.78) {\textbf{US GAAP (ASC 842 «经营租赁¦Op.\ Lease»)}\\[2pt] «全额租金计入¦Full rent inside» $\mathrm{EBIT}$ \& $\mathrm{OCF}$};
+  \node[draw=red!62!black, fill=orange!8, rounded corners=4pt, minimum width=4.35cm, minimum height=0.95cm, align=center] (ifrs) at (4.35,-0.78) {\textbf{IFRS 16 («单一融资模型¦Single Model»)}\\[2pt] «折旧+利息¦Depr.+Int.» $\Rightarrow\mathrm{EBITDA}\uparrow$;\ «本金入¦Prin.\ in» $\mathrm{CFF}$};
+  \node[draw=black!60, fill=black!3, rounded corners=4pt, minimum width=2.05cm, minimum height=1.25cm, align=center] (fcf) at (8.7,0) {\textbf{«口径对齐后¦Reconciled»}\\[2pt] $\mathrm{FCF}_{\mathrm{true}}$\\[1pt] «净现金流一致¦Same Net Cash»};
+  \draw[->, teal!65!black, line width=0.75pt] (root.east) -- (gaap.west);
+  \draw[->, red!62!black, line width=0.75pt] (root.east) -- (ifrs.west);
+  \draw[->, teal!65!black, line width=0.75pt] (gaap.east) -- (fcf.north west);
+  \draw[->, red!62!black, line width=0.75pt] (ifrs.east) -- node[below=2pt, xshift=2pt] {$-L_{\mathrm{prin}}$} (fcf.south west);
+\end{tikzpicture}
+
+@ earnings-quality 1
+caption: 盈利质量穿透漏斗：剔除常态化 Non-GAAP 加回项与应计水分以还原可持续股东自由现金流¦Earnings-quality audit funnel: stripping recurring Non-GAAP add-backs and accrual bloat down to sustainable FCF
+\begin{tikzpicture}[scale=0.89, transform shape, >=Stealth, every node/.style={font=\scriptsize}]
+  \node[draw=black!60, fill=black!4, rounded corners=4pt, minimum width=1.75cm, minimum height=0.88cm, align=center] (ng) at (0,0.45) {$\mathrm{NI}_{\mathrm{Non\text{-}GAAP}}$};
+  \node[draw=black!60, rounded corners=4pt, minimum width=1.65cm, minimum height=0.88cm, align=center] (gaap) at (3.1,0.45) {$\mathrm{NI}_{\mathrm{GAAP}}$};
+  \node[draw=teal!65!black, fill=teal!6, rounded corners=4pt, minimum width=1.9cm, minimum height=0.88cm, align=center] (ocf) at (6.2,0.45) {$\mathrm{OCF}_t-\mathrm{SBC}_t$};
+  \node[draw=teal!70!black, fill=teal!14, rounded corners=4pt, minimum width=1.95cm, minimum height=0.88cm, align=center] (oe) at (9.6,0.45) {\textbf{«真实稳态盈余¦True Owner FCF»}};
+  \draw[->, line width=0.75pt] (ng.east) -- node[above=2pt] {$-\delta_{\mathrm{adj}}\mathrm{Rev}$} (gaap.west);
+  \draw[->, line width=0.75pt] (gaap.east) -- node[above=2pt] {$-\mathrm{Accr}_t$} (ocf.west);
+  \draw[->, teal!65!black, line width=0.75pt] (ocf.east) -- node[above=2pt] {$-\mathrm{CapEx}_{\mathrm{m}}$} (oe.west);
+  \node[draw=red!62!black, fill=orange!8, rounded corners=3pt, inner sep=3.5pt] (f1) at (1.5,-0.75) {«漏损 1：常年加回¦Leak 1: Chronic» $\mathrm{SBC}$ / «重组¦Restruct.»};
+  \node[draw=red!62!black, fill=orange!8, rounded corners=3pt, inner sep=3.5pt] (f2) at (6.2,-0.75) {«漏损 2：应收存货淤积¦Leak 2: Bloat» ($\mathrm{DSO},\mathrm{DIO}\uparrow$)};
+  \draw[->, dashed, red!62!black, line width=0.65pt] (1.5,0.38) -- (f1.north);
+  \draw[->, dashed, red!62!black, line width=0.65pt] (4.5,0.38) -- (f2.north);
+\end{tikzpicture}

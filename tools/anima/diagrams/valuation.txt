@@ -22,3 +22,91 @@ caption: 从税后净营业利润 $\mathrm{NOPAT}$ 到自由现金流 $\mathrm{F
   \draw[->, line width=0.7pt] (ocf) -- node[above] {$-\mathrm{CapEx}$} node[below] {$-\mathrm{SBC}$} (fcf);
   \draw[->, red!62!black, line width=0.7pt] (fcf) -- (out);
 \end{tikzpicture}
+
+@ discounted-cash-flow 1
+caption: 路径贴现现金流：显式期期望自由现金流与稳态终值 $\mathrm{TV}_T$ 折算合成 $\mathrm{EV}_0$¦Path DCF: discounting explicit expected $\mathrm{FCF}_t$ and steady-state terminal value $\mathrm{TV}_T$ to $\mathrm{EV}_0$
+\begin{tikzpicture}[scale=0.86, >=Stealth, every node/.style={font=\scriptsize}]
+  \draw[->, black!75, line width=0.65pt] (-0.4,0) -- (9.25,0) node[right] {$t$};
+  \filldraw[draw=teal!65!black, fill=teal!12, rounded corners=1.5pt] (-0.25,0) rectangle (0.35,1.15);
+  \filldraw[draw=red!62!black, fill=orange!14, rounded corners=1.5pt] (-0.25,1.15) rectangle (0.35,2.75);
+  \node[above] at (0.05,2.78) {$\mathrm{EV}_0$};
+  \node[below] at (0.05,-0.08) {$0$};
+  \filldraw[draw=teal!65!black, fill=teal!10] (1.95,0) rectangle (2.35,0.65);
+  \node[above] at (2.15,0.65) {$\mathbb{E}[\mathrm{FCF}_1]$};
+  \node[below] at (2.15,-0.08) {$1$};
+  \filldraw[draw=teal!65!black, fill=teal!10] (3.75,0) rectangle (4.15,0.98);
+  \node[above] at (3.95,0.98) {$\mathbb{E}[\mathrm{FCF}_2]$};
+  \node[below] at (3.95,-0.08) {$2$};
+  \node at (5.45,0.5) {$\cdots$};
+  \filldraw[draw=teal!65!black, fill=teal!10] (6.85,0) rectangle (7.25,1.35);
+  \filldraw[draw=red!62!black, fill=orange!14] (7.65,0) rectangle (8.15,2.85);
+  \node[above] at (7.02,1.35) {$\mathrm{FCF}_T$};
+  \node[above, text=red!62!black] at (7.92,2.85) {$\mathrm{TV}_T$};
+  \node[below] at (7.48,-0.08) {$T$};
+  \draw[->, dashed, teal!65!black, line width=0.65pt] (2.0,0.45) to[bend right=18] (0.4,0.55);
+  \draw[->, dashed, teal!65!black, line width=0.65pt] (3.8,0.75) to[bend right=20] (0.4,0.85);
+  \draw[->, dashed, red!62!black, line width=0.7pt] (7.62,2.35) to[bend right=22] node[midway, above] {$\div\prod_{s=1}^{T}(1+r_s)$} (0.4,2.15);
+\end{tikzpicture}
+
+@ operating-leverage 1
+caption: 固定成本 $F$ 与盈亏平衡阈值 $R^*=F/m$：跨越阈值后收入变动非线性放大 $\mathrm{EBIT}$¦Fixed cost $F$ and breakeven threshold $R^*=F/m$: revenue swings amplify $\mathrm{EBIT}$ nonlinearly
+\begin{tikzpicture}[scale=0.82, >=Stealth, every node/.style={font=\scriptsize}]
+  \fill[orange!12] (0,0) -- (0,1.25) -- (2.2,2.0) -- cycle;
+  \fill[teal!11] (2.2,2.0) -- (4.8,4.36) -- (4.8,2.89) -- cycle;
+  \draw[->, black!75, line width=0.65pt] (0,0) -- (5.4,0) node[right] {$\text{«收入¦Revenue»}\ R$};
+  \draw[->, black!75, line width=0.65pt] (0,0) -- (0,4.55) node[above] {$\text{«收入 / 成本¦Rev / Cost»}$};
+  \draw[dashed, black!50, line width=0.6pt] (0,1.25) node[left] {$F$} -- (5.0,1.25);
+  \draw[red!62!black, line width=0.85pt] (0,1.25) -- (4.8,2.89) node[right] {$F+vR$};
+  \draw[teal!65!black, line width=0.95pt] (0,0) -- (4.8,4.36) node[right] {$R$};
+  \draw[dotted, black!60, line width=0.65pt] (2.2,0) node[below] {$R^*=F/m$} -- (2.2,2.0);
+  \fill[black!75] (2.2,2.0) circle (1.6pt);
+  \draw[<->, teal!70!black, line width=0.7pt] (4.15,2.67) -- (4.15,3.77) node[midway, right, inner sep=2pt] {$\mathrm{EBIT}$};
+  \node[text=red!65!black] at (0.62,1.02) {$\text{«亏损¦Loss»}$};
+  \node[draw=teal!65!black, fill=teal!6, rounded corners=3pt, inner sep=3.5pt] at (3.78,0.62) {$\mathrm{DOL}=1+\dfrac{F}{\mathrm{EBIT}}$};
+\end{tikzpicture}
+
+@ enterprise-value-bridge 1
+caption: 索取权优先级桥接：从经营企业价值 $\mathrm{EV}$ 扣减优先及或有索取权至每股普通股价值¦Claims priority bridge: from operating $\mathrm{EV}$ net of senior claims to diluted per-share value
+\begin{tikzpicture}[scale=0.76, >=Stealth, every node/.style={font=\scriptsize}]
+  \node[draw=teal!65!black, fill=teal!8, rounded corners=3.5pt, minimum height=2.2em, inner xsep=5pt, align=center] (ev) at (0,0) {$\mathrm{EV}$\\[-1pt]\tiny «经营企业价值¦Operating EV»};
+  \node[draw=black!55, rounded corners=3.5pt, minimum height=2.2em, inner xsep=5pt, align=center] (gross) at (3.65,0) {$\mathrm{EV}_{\mathrm{total}}$\\[-1pt]\tiny «含非经营资产¦Gross Firm Value»};
+  \node[draw=red!62!black, fill=orange!8, rounded corners=3.5pt, minimum height=2.2em, inner xsep=5pt, align=center] (eq) at (7.85,0) {$E_{\mathrm{common}}$\\[-1pt]\tiny «普通股总价值¦Common Equity»};
+  \node[draw=teal!65!black, rounded corners=3.5pt, minimum height=2.2em, inner xsep=5pt, align=center] (ps) at (11.45,0) {$V_{\mathrm{share}}$\\[-1pt]\tiny «每股内在价值¦Per-Share Value»};
+  \draw[->, teal!65!black, line width=0.7pt] (ev) -- node[above] {\tiny $+\mathrm{Cash}_{\mathrm{ex}}$} node[below] {\tiny $+V_{\mathrm{non\text{-}op}}$} (gross);
+  \draw[->, red!62!black, line width=0.7pt] (gross) -- node[above] {\tiny $-\mathrm{Debt}-\mathrm{Leases}$} node[below] {\tiny $-\mathrm{Pref}-\mathrm{MI}$} (eq);
+  \draw[->, black!70, line width=0.7pt] (eq) -- node[above] {\tiny $\div N_{\mathrm{diluted}}$} node[below] {\tiny $(\text{+RSU/Opt})$} (ps);
+\end{tikzpicture}
+
+@ switching-cost 1
+caption: 客户留存均衡：迁移摩擦 $C_{\mathrm{switch}}$ 吸收竞品低价优势并支撑在位者稳态提价空间¦Customer retention equilibrium: migration friction $C_{\mathrm{switch}}$ absorbs rival price cuts and protects incumbent pricing
+\begin{tikzpicture}[scale=0.86, >=Stealth, every node/.style={font=\scriptsize}]
+  \draw[->, black!75, line width=0.65pt] (-0.6,0) -- (6.8,0);
+  \draw[->, black!75, line width=0.65pt] (-0.4,0) -- (-0.4,3.85) node[above] {$\text{«效用与成本¦Utility \& Cost»}$};
+  \filldraw[draw=black!55, fill=black!8] (0.5,0) rectangle (2.15,1.65);
+  \node at (1.325,0.82) {$P_{\mathrm{inc}}$};
+  \filldraw[draw=teal!65!black, fill=teal!12] (0.5,1.65) rectangle (2.15,3.35);
+  \node[align=center] at (1.325,2.5) {$\text{«净留存效用¦Net Surplus»}$\\ $U_{\mathrm{inc}}-P_{\mathrm{inc}}$};
+  \node[below] at (1.325,-0.08) {$\text{«留存在位者¦Stay Incumbent»}$};
+  \filldraw[draw=black!55, fill=black!8] (4.0,0) rectangle (5.65,1.05);
+  \node at (4.825,0.52) {$P_{\mathrm{alt}}$};
+  \filldraw[draw=red!62!black, fill=orange!15] (4.0,1.05) rectangle (5.65,2.25);
+  \node[align=center, text=red!62!black] at (4.825,1.65) {$\text{«转换成本¦Switch Cost»}$\\ $C_{\mathrm{switch}}$};
+  \filldraw[draw=teal!65!black, fill=teal!7] (4.0,2.25) rectangle (5.65,3.35);
+  \node[align=center] at (4.825,2.8) {$\text{«迁移净效用¦Switch Net»}$};
+  \node[below] at (4.825,-0.08) {$\text{«切换至竞品¦Switch to Rival»}$};
+  \draw[dashed, black!50] (2.15,1.65) -- (4.0,1.65);
+  \draw[<->, red!62!black, line width=0.7pt] (3.075,1.05) -- (3.075,1.65) node[midway, fill=white, inner sep=1.2pt] {$\Delta P\le C_{\mathrm{switch}}$};
+\end{tikzpicture}
+
+@ valuation-multiples-and-implied-expectations 1
+caption: 公允倍数扇形与隐含增速反推：唯当 $\mathrm{RONIC}>\mathrm{WACC}$ 时增长率 $g$ 才抬升合理估值倍数¦Justified multiple fan and Reverse DCF: growth $g$ expands multiples only when $\mathrm{RONIC}>\mathrm{WACC}$
+\begin{tikzpicture}[scale=0.83, >=Stealth, every node/.style={font=\scriptsize}]
+  \draw[->, black!75, line width=0.65pt] (0,0) -- (5.8,0) node[right] {$g$};
+  \draw[->, black!75, line width=0.65pt] (0,0) -- (0,4.35) node[above] {$\mathrm{EV}/\mathrm{NOPAT}_1$};
+  \draw[teal!65!black, line width=1.0pt, domain=0:4.25, samples=45] plot (\x, {1.75*(1 - 0.045*\x)/(1 - 0.162*\x)}) node[right] {$\mathrm{RONIC}>\mathrm{WACC}$};
+  \draw[dashed, black!65, line width=0.8pt] (0,1.75) node[left] {$\dfrac{1}{\mathrm{WACC}}$} -- (4.55,1.75) node[right] {$\mathrm{RONIC}=\mathrm{WACC}$};
+  \draw[red!62!black, line width=0.95pt, domain=0:3.95, samples=45] plot (\x, {1.75*(1 - 0.205*\x)/(1 - 0.135*\x)}) node[right] {$\mathrm{RONIC}<\mathrm{WACC}$};
+  \fill[black!75] (0,1.75) circle (1.6pt);
+  \draw[dotted, red!62!black, line width=0.7pt] (0,3.21) node[left, text=red!62!black] {$M_{\mathrm{mkt}}$} -- (3.25,3.21) -- (3.25,0) node[below, text=red!62!black] {$g_{\mathrm{imp}}$};
+  \fill[red!62!black] (3.25,3.21) circle (1.7pt);
+\end{tikzpicture}
