@@ -9,8 +9,8 @@ K \times K \arrow[dr, dashed, draw=teal!65!black, text=teal!65!black, "{P_R\;(+\
 caption: 导出自交坐标环 $R=k\otimes_{k[t]}^{\mathbf L}k$ 的同伦环路机制：两份独立归零见证 $h_1,h_2$ 首尾拼合，在归约底点 $\pi_0(R)\cong k$ 之上围出非平凡一阶同伦类 $\gamma\in\pi_1(R)\cong k$¦Homotopy loop mechanism in $R=k\otimes_{k[t]}^{\mathbf L}k$: two independent nullhomotopies $h_1,h_2$ concatenate into a nontrivial class $\gamma\in\pi_1(R)\cong k$ over the reduced base $\pi_0(R)\cong k$
 \begin{tikzpicture}[>=Latex, font=\small]
   \fill[teal!8] (-2.60,0) .. controls (-1.15,1.38) and (1.15,1.38) .. (2.60,0) .. controls (1.15,-1.38) and (-1.15,-1.38) .. cycle;
-  \draw[-{Latex[length=1.9mm,width=1.4mm]}, teal!65!black, very thick] (-2.60,0) .. controls (-1.15,1.38) and (1.15,1.38) .. node[above=3pt, text=teal!65!black] {$h_1\colon t =_R 0\;(\text{«首份归零见证¦first witness»})$} (2.60,0);
-  \draw[-{Latex[length=1.9mm,width=1.4mm]}, red!62!black, very thick] (-2.60,0) .. controls (-1.15,-1.38) and (1.15,-1.38) .. node[below=3pt, text=red!62!black] {$h_2\colon t =_R 0\;(\text{«次份归零见证¦second witness»})$} (2.60,0);
+  \draw[-{Latex[length=1.9mm,width=1.4mm]}, teal!65!black, very thick] (-2.60,0) .. controls (-1.15,1.38) and (1.15,1.38) .. node[above=3pt, text=teal!65!black] {$h_1\colon t \simeq 0\;(\text{«首份归零见证¦first witness»})$} (2.60,0);
+  \draw[-{Latex[length=1.9mm,width=1.4mm]}, red!62!black, very thick] (-2.60,0) .. controls (-1.15,-1.38) and (1.15,-1.38) .. node[below=3pt, text=red!62!black] {$h_2\colon t \simeq 0\;(\text{«次份归零见证¦second witness»})$} (2.60,0);
   \fill (-2.60,0) circle [radius=1.8pt] node[left=3pt] {$t$};
   \fill (2.60,0) circle [radius=1.8pt] node[right=3pt] {$0$};
   \node[text=red!62!black] at (0,0) {$\gamma = h_2^{-1}\circ h_1 \in \pi_1(R) \cong k$};
@@ -208,7 +208,7 @@ caption: 同调次数轴上的标准 $t$-结构将连合部 $D_{\ge 0}(A)$ 与�
 \end{tikzpicture}
 
 @ derived-prestack 1
-caption: 综合 Yoneda 引理将几何探测态射 $\operatorname{Spec}A\to X$ 自然等同于点生象 $X(A)$，并把几何预复合转化为换环推进 $X(u)$。¦The synthetic Yoneda lemma identifies geometric probes $\operatorname{Spec}A\to X$ with the point anima $X(A)$, matching precomposition with ring change $X(u)$.
+caption: Yoneda 引理将几何探测态射 $\operatorname{Spec}A\to X$ 自然等同于点生象 $X(A)$，并把几何预复合转化为换环推进 $X(u)$。¦The Yoneda lemma identifies geometric probes $\operatorname{Spec}A\to X$ with the point anima $X(A)$, matching precomposition with ring change $X(u)$.
 \begin{tikzcd}[column sep=4.4em, row sep=2.5em]
 \operatorname{Map}_{\operatorname{dPStk}_k}(\operatorname{Spec} A, X) \arrow[r, draw=teal!65!black, text=teal!65!black, "{\mathrm{ev}_{\operatorname{id}_A}}", "\sim"'] \arrow[d, "{(\operatorname{Spec} u)^*}"'] & X(A) \arrow[d, "{X(u)}"] \\
 \operatorname{Map}_{\operatorname{dPStk}_k}(\operatorname{Spec} R, X) \arrow[r, draw=teal!65!black, text=teal!65!black, "{\mathrm{ev}_{\operatorname{id}_R}}", "\sim"'] & X(R)

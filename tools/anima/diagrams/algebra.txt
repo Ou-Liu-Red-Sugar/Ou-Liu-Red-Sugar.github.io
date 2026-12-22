@@ -1111,7 +1111,7 @@ caption: 专有态射的赋值判别方块：分式域泛点 $\operatorname{Spec
 \end{tikzcd}
 
 @ group-completion 1
-caption: 综合范畴论中的群完备化泛性质：交换生象幺半群 $M$ 映入任意群状目标 $\iota G$ 的态射，经由环路棒构造单位 $\eta\colon M\to M^{\mathrm{gp}}\simeq\Omega BM$ 诱导映射生象等价。¦Universal property of group completion in synthetic category theory: morphisms from $M\in\mathsf{CMon}(\mathsf{An})$ into any grouplike target $\iota G$ factor across $\eta\colon M\to M^{\mathrm{gp}}\simeq\Omega BM$ up to contractible choice.
+caption: 群完备化的泛性质：交换生象幺半群 $M$ 映入任意群状目标 $\iota G$ 的态射，经由环路棒构造单位 $\eta\colon M\to M^{\mathrm{gp}}\simeq\Omega BM$ 诱导映射生象等价。¦Universal property of group completion: morphisms from $M\in\mathsf{CMon}(\mathsf{An})$ into any grouplike target $\iota G$ factor across $\eta\colon M\to M^{\mathrm{gp}}\simeq\Omega BM$ up to contractible choice.
 \begin{tikzcd}[column sep=3.8em, row sep=2.5em]
 M \arrow[r, "\eta"] \arrow[dr, "f"'] & M^{\mathrm{gp}} \simeq \Omega BM \arrow[d, dashed, draw=teal!65!black, text=teal!65!black, "\tilde{f}"] \\
 & \iota G

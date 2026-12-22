@@ -276,7 +276,7 @@ y(Y) \arrow[r, "{y(f)}"'] & y(X)
 \end{tikzcd}
 
 @ grothendieck-topology 4
-caption: 综合范畴论中生象值层 $\mathcal{F}\in\operatorname{Sh}_\tau(\mathcal{C},\mathsf{An})$ 对覆盖筛单态射 $i\colon U\hookrightarrow y(X)$ 的局部正交唯一延拓。¦Local orthogonality of an anima-valued sheaf $\mathcal{F}\in\operatorname{Sh}_\tau(\mathcal{C},\mathsf{An})$ against a covering-sieve monomorphism $i\colon U\hookrightarrow y(X)$ in synthetic category theory.
+caption: 生象值层 $\mathcal{F}\in\operatorname{Sh}_\tau(\mathcal{C},\mathsf{An})$ 对覆盖筛单态射 $i\colon U\hookrightarrow y(X)$ 的局部正交唯一延拓。¦Local orthogonality of an anima-valued sheaf $\mathcal{F}\in\operatorname{Sh}_\tau(\mathcal{C},\mathsf{An})$ against a covering-sieve monomorphism $i\colon U\hookrightarrow y(X)$.
 \begin{tikzcd}[column sep=3.8em, row sep=2.5em]
 U \arrow[r, "\alpha"] \arrow[d, hook, "{i \in \operatorname{Cov}_\tau(X)}"'] & \mathcal{F} \\
 y(X) \arrow[ur, dashed, "{\exists!\, s\;\text{«(层局部正交)¦(sheaf orthogonality)»}}"'] &

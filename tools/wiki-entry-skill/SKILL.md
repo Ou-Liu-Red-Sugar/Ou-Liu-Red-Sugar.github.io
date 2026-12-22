@@ -26,6 +26,12 @@ Within `definition`, `example`, `properties`, `connections`, and `tools/anima/su
 - Use `¶• **Heading**：...` for unordered bullet points and `¶1. **Step**：...` for ordered numbered lists (`¶` separates blocks inside a single `zh` or `en` line).
 - Add companion vector `tikz-cd` commutative diagrams or `TikZ` schematics in `tools/anima/diagrams/<subject>.txt` (`@ <slug> <slot>`, optional `caption: zh¦en`, followed by `\begin{tikzcd}...\end{tikzcd}` or `\begin{tikzpicture}...\end{tikzpicture}`), compiled via `python tools/anima/wiki_diagrams.py`.
 
+## Higher categories and animae as a working language
+
+Follow Bastiaan Cnossen's *Stable Homotopy Theory and Higher Algebra* (`https://animarium.org/stable-homotopy-higher-algebra/`) together with the notation of *The Anima of Geometry* (`\mathsf{An}`, `\mathsf{Cat}`, `\operatorname{Map}_{\mathcal C}(x,y)`):
+- Present $(\infty,1)$-categories (called simply *categories* in *The Anima of Geometry*) and animae ($\mathsf{An}$) as a practical, model-independent working language: replace morphism sets by mapping animae $\operatorname{Map}_{\mathcal C}(x,y)\in\mathsf{An}$, strict equality of morphisms by specified homotopies $g\circ f\simeq h$ (or nullhomotopies $g\circ f\simeq 0$), and uniqueness by contractibility ($\simeq *$).
+- Do **not** frame entries around Cisinski–Cnossen–Walde *synthetic category theory* (`综合范畴论`) meta-axioms, walking-triangle probing boilerplate (`[2]=\operatorname{Fun}([1],[1])`), subscripted HoTT identity-type notation `(x =_X y)` (write $\operatorname{Map}_X(x,y)$, $\{x\}\times_X\{y\}$, $\Omega_x X$, or $f\simeq g$ instead), or repetitive parenthetical disclaimers about quasicategories and Kan complexes outside entries that specifically compare concrete models.
+
 ## Checking the result
 
 Run `python -B tools/anima/build.py`, regenerate font subsets with `python -B tools/anima/typefaces.py` when new CJK characters appear, build with `hugo`, and verify with `node tools/anima/test_library.cjs <build_dir> --all-widths`.

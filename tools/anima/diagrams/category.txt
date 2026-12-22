@@ -197,7 +197,7 @@ caption: 左伴随 $F$ 全忠实的映射生象判据：因 $\Phi_{X,FX'}$ 为�
 \end{tikzcd}
 
 @ anima 2
-caption: 沿泛复叠螺旋 $p\colon\mathbb{R}\to S^1$ 提升回路：离散纤维 $2\pi\mathbb{Z}$ 将不同绕数隔离在 $(1 =_{S^1} 1)\simeq\mathbb{Z}$ 的独立分支中¦Lifting loops along the universal cover helix $p\colon\mathbb{R}\to S^1$: the discrete fiber $2\pi\mathbb{Z}$ separates winding numbers in $(1 =_{S^1} 1)\simeq\mathbb{Z}$
+caption: 沿泛复叠螺旋 $p\colon\mathbb{R}\to S^1$ 提升回路：离散纤维 $2\pi\mathbb{Z}$ 将不同绕数隔离在 $\Omega_1 S^1\simeq\mathbb{Z}$ 的独立分支中¦Lifting loops along the universal cover helix $p\colon\mathbb{R}\to S^1$: the discrete fiber $2\pi\mathbb{Z}$ separates winding numbers in $\Omega_1 S^1\simeq\mathbb{Z}$
 \begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
   \filldraw[fill=teal!8, draw=teal!65!black, thick] (0,0) ellipse [x radius=1.65, y radius=0.45];
   \draw[-{Latex[length=1.8mm,width=1.3mm]}, teal!65!black, thick] ({1.65*cos(-42)},{0.45*sin(-42)}) arc [start angle=-42, end angle=32, x radius=1.65, y radius=0.45];
@@ -257,7 +257,7 @@ X \arrow[r, "q\circ f"'] & \operatorname{coeq}(f,g) \arrow[ul, phantom, "\ulcorn
 \end{tikzcd}
 
 @ fiber 1
-caption: 综合纤维 $\operatorname{fib}_y(f)$ 的几何点：不仅纳入严格原像，还收录源点 $x\in X$ 连同靶空间内从 $f(x)$ 通往 $y$ 的见证路径 $\gamma$¦Points of the synthetic fiber $\operatorname{fib}_y(f)$: pairing source points $x\in X$ with witnessing identification paths $\gamma\colon f(x) =_Y y$ in the target
+caption: 纤维 $\operatorname{fib}_y(f)$ 的几何点：除严格原像外，一并收录源点 $x\in X$ 连同靶空间内从 $f(x)$ 通往 $y$ 的路径见证 $\gamma$¦Points of the fiber $\operatorname{fib}_y(f)$: pairing source points $x\in X$ with witnessing paths $\gamma\colon f(x) \simeq y$ in the target
 \begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
   \filldraw[fill=teal!8, draw=teal!65!black, thick, rounded corners=8pt] (-2.2,2.05) rectangle (2.2,3.10);
   \filldraw[fill=teal!8, draw=teal!65!black, thick] (0,0) ellipse [x radius=2.40, y radius=0.90];
@@ -268,7 +268,7 @@ caption: 综合纤维 $\operatorname{fib}_y(f)$ 的几何点：不仅纳入严�
   \draw[-{Latex[length=1.6mm,width=1.2mm]}, densely dashed, teal!65!black, thick] (-0.95,2.45) -- (-0.95,-0.04);
   \fill[teal!65!black] (-0.95,-0.12) circle [radius=2pt] node[below=2pt,font=\small] {$f(x)$};
   \fill[red!62!black] (1.05,-0.12) circle [radius=2.1pt] node[below=2pt,font=\small,text=red!62!black] {$y$};
-  \draw[-{Latex[length=1.8mm,width=1.3mm]}, red!62!black, very thick] (-0.87,-0.08) .. controls (-0.28,0.26) and (0.35,-0.36) .. (0.96,-0.10) node[pos=0.52,above=4pt,font=\small,text=red!62!black] {$\gamma\colon f(x)=_Y y$};
+  \draw[-{Latex[length=1.8mm,width=1.3mm]}, red!62!black, very thick] (-0.87,-0.08) .. controls (-0.28,0.26) and (0.35,-0.36) .. (0.96,-0.10) node[pos=0.52,above=4pt,font=\small,text=red!62!black] {$\gamma\colon f(x)\simeq y$};
   \node[anchor=west, font=\small] at (2.60,1.58) {$(x,\gamma)\in\operatorname{fib}_y(f)$};
   \node[anchor=west, font=\small] at (2.60,1.12) {$\text{«路径见证点¦Path-witnessed point»}$};
 \end{tikzpicture}
@@ -351,7 +351,7 @@ caption: 围绕任意态射 $f\colon X \to Y$，零对象 $0$ 经左侧拉回方
 \end{tikzcd}
 
 @ category 1
-caption: 以行走三角形 $[2] = \operatorname{Fun}([1], [1])$ 探测范畴 $\mathcal{C}$：由 Segal 公理，每对可复合脊柱 $(f, g)$ 都可延拓为可缩的二维单形见证生象 $\sigma$，实现复合 $h \simeq g \circ f$。¦Probing $\mathcal{C}$ with the walking triangle $[2] = \operatorname{Fun}([1], [1])$: by the Segal axiom, every composable spine $(f, g)$ extends to a contractible anima of $2$-simplex witnesses $\sigma$ exhibiting $h \simeq g \circ f$.
+caption: 范畴 $\mathcal{C}$ 中的交换三角形：除边界态射 $f, g, h$ 外，还显式指定填充二维单形的复合同伦见证 $\sigma \colon h \simeq g \circ f$。¦A commutative triangle in a category $\mathcal{C}$: beyond the boundary morphisms $f, g, h$, it specifies a $2$-simplex homotopy witness $\sigma \colon h \simeq g \circ f$.
 \begin{tikzpicture}[scale=1.0]
   \fill[teal!8] (0.28,0.14) -- (2.3,1.92) -- (4.32,0.14) -- cycle;
   \node (X) at (0,0) {$X$};
@@ -359,9 +359,9 @@ caption: 以行走三角形 $[2] = \operatorname{Fun}([1], [1])$ 探测范畴 $\
   \node (Z) at (4.6,0) {$Z$};
   \draw[->, thick, teal!65!black] (X) -- node[above left] {$f$} (Y);
   \draw[->, thick, teal!65!black] (Y) -- node[above right] {$g$} (Z);
-  \draw[->, thick, red!62!black] (X) -- node[below] {$h \simeq g \circ f$} (Z);
-  \node[text=teal!65!black, font=\small] at (2.3,0.82) {$\sigma \colon [2] \to \mathcal{C}$};
-  \node[text=black!65, font=\footnotesize] at (2.3,0.40) {$\text{«Segal 复合见证¦Segal witness»}$};
+  \draw[->, thick, red!62!black] (X) -- node[below] {$h$} (Z);
+  \node[text=teal!65!black, font=\small] at (2.3,0.82) {$\sigma \colon h \simeq g \circ f$};
+  \node[text=black!65, font=\footnotesize] at (2.3,0.40) {$\text{«同伦填充见证¦homotopy witness»}$};
 \end{tikzpicture}
 
 @ category 3
@@ -646,7 +646,7 @@ caption: 低阶余单纯结构与整体化：从 $\operatorname{Tot}(Q^\bullet)$
 \end{tikzcd}
 
 @ cosimplicial-object 3
-caption: $Q^2$ 中的二阶上闭链填充：认同路径 $h\colon d^1(x) =_{Q^1} d^0(x)$ 的三份余面像围成满足 $d^0(h)\circ d^2(h) = d^1(h)$ 的二单形¦Degree-$2$ cocycle filler in $Q^2$: the three coface images of $h\colon d^1(x) =_{Q^1} d^0(x)$ bound a $2$-simplex witnessing $d^0(h)\circ d^2(h) = d^1(h)$
+caption: $Q^2$ 中的二阶上闭链填充：道路 $h\colon d^1(x) \simeq d^0(x)$ 的三份余面像围成见证 $d^0(h)\circ d^2(h) \simeq d^1(h)$ 的二单形¦Degree-$2$ cocycle filler in $Q^2$: the three coface images of $h\colon d^1(x) \simeq d^0(x)$ bound a $2$-simplex witnessing $d^0(h)\circ d^2(h) \simeq d^1(h)$
 \begin{tikzpicture}[scale=1.05, >=stealth]
 \coordinate (A) at (0,0);
 \coordinate (B) at (1.9,1.35);
@@ -1233,7 +1233,7 @@ caption: Abel 范畴中由截面 $i$ 劈裂的短正合列，给出直和分解 
 \end{tikzcd}
 
 @ right-fibration 1
-caption: 右纤维化的综合范畴论定义：终点求值与底投影诱导箭头范畴到拉回的等价 $(t,p_*)$¦Synthetic definition of a right fibration: target evaluation and base projection induce an equivalence $(t,p_*)$ into the pullback
+caption: 右纤维化的箭头范畴拉回刻画：终点求值与底投影诱导箭头范畴到拉回的等价 $(t,p_*)$¦Arrow-category pullback characterization of a right fibration: target evaluation and base projection induce an equivalence $(t,p_*)$ into the pullback
 \begin{tikzcd}[column sep=3.1em, row sep=2.4em]
 \operatorname{Fun}({[1]},\mathcal E) \arrow[r, "\sim", "{(t,p_*)}"'] & \mathcal E \times_{\mathcal B,t} \operatorname{Fun}({[1]},\mathcal B) \arrow[r, "\mathrm{pr}_2"] \arrow[d, "\mathrm{pr}_1"'] \arrow[dr, phantom, "\lrcorner", very near start] & \operatorname{Fun}({[1]},\mathcal B) \arrow[d, "t = \mathrm{ev}_1"] \\
 & \mathcal E \arrow[r, "p"'] & \mathcal B
@@ -1468,9 +1468,9 @@ caption: 向前单值搬运与纤维汇合：$b$ 上方的两个离散源点各�
 \end{tikzpicture}
 
 @ static-object 1
-caption: 平行态射认同生象：当 $X$ 为静止对象时，拉回切出的 $(f = g)$ 只能是空集 $\varnothing$ 或可缩单点 $*$，无额外同伦选择¦Identity anima of parallel morphisms: when $X$ is static, the pullback $(f = g)$ is either empty $\varnothing$ or contractible $*$, leaving no higher choices
+caption: 平行态射道路生象：当 $X$ 为静止对象时，拉回切出的 $\operatorname{Map}(f,g)$ 只能是空生象 $\varnothing$ 或可缩单点 $*$，无额外同伦选择¦Path anima of parallel morphisms: when $X$ is static, the pullback $\operatorname{Map}(f,g)$ is either empty $\varnothing$ or contractible $*$, leaving no higher choices
 \begin{tikzcd}[column sep=3.2em, row sep=2.3em]
-(f = g) \in \{\varnothing, *\} \arrow[r] \arrow[d] \arrow[dr, phantom, "\lrcorner", very near start] & * \arrow[d, "g"] \\
+\operatorname{Map}(f,g) \in \{\varnothing, *\} \arrow[r] \arrow[d] \arrow[dr, phantom, "\lrcorner", very near start] & * \arrow[d, "g"] \\
 * \arrow[r, "f"'] & \operatorname{Map}_{\mathcal{C}}(T, X)
 \end{tikzcd}
 
@@ -1496,7 +1496,7 @@ a \arrow[r, "v"'] & b \arrow[r, "u"'] & c
 \end{tikzcd}
 
 @ straightening 1
-caption: 直化的纤维搬运机制：底范畴行走三角形 $v\circ u = w$ 上方的余笛卡尔提升在 $E_d$ 内诱导出复合认同 $v_!(u_!(x))\simeq w_!(x)$¦Fiber transport under straightening: cocartesian lifts over a base triangle $v\circ u = w$ induce a canonical composition identification $v_!(u_!(x))\simeq w_!(x)$ inside $E_d$
+caption: 直化的纤维搬运机制：底范畴交换三角形 $v\circ u \simeq w$ 上方的余笛卡尔提升在 $E_d$ 内诱导出复合认同 $v_!(u_!(x))\simeq w_!(x)$¦Fiber transport under straightening: cocartesian lifts over a base triangle $v\circ u \simeq w$ induce a canonical composition identification $v_!(u_!(x))\simeq w_!(x)$ inside $E_d$
 \begin{tikzpicture}[>=Latex, font=\small]
   \draw[fill=teal!8, draw=teal!65!black!70, rounded corners=5pt, thick] (-4.0, 0.80) rectangle (-2.4, 3.48);
   \draw[fill=teal!8, draw=teal!65!black!70, rounded corners=5pt, thick] (-0.8, 0.80) rectangle (0.8, 3.48);
@@ -1630,7 +1630,7 @@ A & & B \\
 \end{tikzcd}
 
 @ unstraightening 1
-caption: 综合范畴论中的反直化：沿 $F\colon B\to\mathsf{An}$ 拉回泛左纤维化 $\pi$，并在点 $b$ 处切出纤维 $F(b)$¦Synthetic unstraightening: pulling back the universal left fibration $\pi$ along $F\colon B\to\mathsf{An}$ recovers fiber $F(b)$ over $b$
+caption: 反直化的泛拉回构造：沿 $F\colon B\to\mathsf{An}$ 拉回泛左纤维化 $\pi$，并在点 $b$ 处切出纤维 $F(b)$¦Universal pullback construction of unstraightening: pulling back the universal left fibration $\pi$ along $F\colon B\to\mathsf{An}$ recovers fiber $F(b)$ over $b$
 \begin{tikzcd}[column sep=2.9em, row sep=2.3em]
 F(b) \arrow[r] \arrow[d] \arrow[dr, phantom, "\lrcorner", very near start] & \operatorname{Un}(F) \arrow[r] \arrow[d, "p"] \arrow[dr, phantom, "\lrcorner", very near start] & \mathsf{An}_* \arrow[d, "\pi"] \\
 * \arrow[r, "b"'] & B \arrow[r, "F"'] & \mathsf{An}
@@ -1750,7 +1750,7 @@ caption: 公共截面在乘积网格 $\{a,b\}^2$ 中的粘合机制：无截面�
 \end{tikzpicture}
 
 @ static-anima 2
-caption: 圆周 $S^1$ 的泛复叠螺旋 $\mathbb R\to S^1$：连接 $x$ 与 $y$ 的路径按绕数提升到离散纤维层 $n\in\mathbb Z$，使认同生象 $(x =_{S^1} y)\simeq\mathbb Z$ 非可缩¦Universal covering helix $\mathbb R\to S^1$: paths from $x$ to $y$ on $S^1$ lift by winding number to discrete sheets $n\in\mathbb Z$, making $(x =_{S^1} y)\simeq\mathbb Z$ non-contractible
+caption: 圆周 $S^1$ 的泛复叠螺旋 $\mathbb R\to S^1$：连接 $x$ 与 $y$ 的路径按绕数提升到离散纤维层 $n\in\mathbb Z$，使道路生象 $\operatorname{Map}_{S^1}(x,y)\simeq\mathbb Z$ 非可缩¦Universal covering helix $\mathbb R\to S^1$: paths from $x$ to $y$ on $S^1$ lift by winding number to discrete sheets $n\in\mathbb Z$, making the path anima $\operatorname{Map}_{S^1}(x,y)\simeq\mathbb Z$ non-contractible
 \begin{tikzpicture}[scale=1.05, >=stealth]
 \fill[teal!8] (0,-1.55) ellipse (1.75 and 0.42);
 \draw[teal!65!black, thick] (0,-1.55) ellipse (1.75 and 0.42);
