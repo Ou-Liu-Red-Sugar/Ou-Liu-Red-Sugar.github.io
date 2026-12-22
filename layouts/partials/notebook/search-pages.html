@@ -1,0 +1,23 @@
+{{- /* A search in one language still needs the other language's Wiki titles.
+       Keep the public index.json intact. Notebook and reading pages already
+       ship their own search records, so don't send their text twice. */ -}}
+{{- range .Sites -}}
+  {{- $lang := .Language.Lang -}}
+  {{- $other := cond (eq $lang "zh") "en" "zh" -}}
+  {{- $pages := slice -}}
+  {{- range .RegularPages -}}
+    {{- if or .Params.searchHidden (in (slice "archives" "search") .Layout) (eq .Section "notebook") }}{{ continue }}{{ end -}}
+    {{- $row := dict "title" .Title "url" .RelPermalink -}}
+    {{- if not (in (slice "notes" "accounting" "blog") .Section) -}}
+      {{- $row = merge $row (dict "summary" .Summary "text" .Plain) -}}
+    {{- end -}}
+    {{- with .Params.sense -}}
+      {{- $term := index site.Data.anima.terms . -}}
+      {{- $refs := index site.Data.anima.crosslinks.filters . -}}
+      {{- $row = merge $row (dict "aliases" (uniq $term.aliases) "translation" (index $term.title $other) "codes" (index $refs 1)) -}}
+    {{- end -}}
+    {{- $pages = $pages | append $row -}}
+  {{- end -}}
+  {{- $file := resources.FromString (printf "notebook/site-search-%s.json" $lang) ($pages | jsonify) | fingerprint -}}
+  <meta id="site-search-{{ $lang }}" name="site-search-{{ $lang }}" content="{{ $file.RelPermalink }}">
+{{- end -}}

@@ -149,15 +149,28 @@ caption: 从普通股总市值到经营企业价值 $\mathrm{EV}$：加回优先
 \end{tikzpicture}
 
 @ risk-reward-ratio 1
-caption: 买入价位置与风险收益比：同一基本面价值区间下，入场价 $P$ 下移同步压缩下行损失并放大上行空间¦Entry price and risk–reward ratio: a lower entry price $P$ simultaneously shrinks downside loss and expands upside gain
-\begin{tikzpicture}[scale=0.86, >=Stealth, every node/.style={font=\scriptsize}]
-  \draw[->, black!75, line width=0.7pt] (0,0) -- (9.4,0) node[right] {«每股价值¦Value / Share»};
-  \foreach \x/\lbl in {1.1/{$V_{\mathrm{bear}}$}, 3.3/{$P$}, 6.1/{$V_{\mathrm{base}}$}, 8.3/{$V_{\mathrm{bull}}$}} {
-    \draw[black!75, line width=0.75pt] (\x,-0.13) -- (\x,0.13);
-    \node[below=3pt] at (\x,-0.1) {\lbl};
+caption: 两端估值不变时，买入价每降低 1 美元，潜在损失就少 1 美元，潜在盈利就多 1 美元。¦With both valuations fixed, each dollar off the entry price cuts the potential loss by a dollar and increases the potential gain by a dollar.
+alt: 下行和上行情景的每股估值分别为 60 和 120 美元。以 100 美元买入，潜在损失 40 美元，潜在盈利 20 美元，风险收益比为 2。以 72 美元买入，潜在损失 12 美元，潜在盈利 48 美元，风险收益比为 0.25。¦Downside and upside values are USD 60 and 120 per share. At an entry price of 100, the potential loss is 40 and the gain is 20, a ratio of 2. At 72, the loss is 12 and the gain is 48, a ratio of 0.25.
+\begin{tikzpicture}[every node/.style={font=\small,inner sep=0pt},
+  loss/.style={text=red!53!black,font=\small\bfseries},
+  gain/.style={text=teal!61!black,font=\small\bfseries}]
+  \node[anchor=west] at (0,0) {$V_{\mathrm{down}}=60$};
+  \node[font=\footnotesize,text=black!72] at (3.75,0) {«美元／股¦USD per share»};
+  \node[anchor=east] at (7.5,0) {$V_{\mathrm{up}}=120$};
+  \foreach \x in {0,7.5} \draw[black!40,densely dashed] (\x,-.25) -- (\x,-4.36);
+  \foreach \y/\price/\risk/\reward/\ratio in {0/100/40/20/2,-2.36/72/12/48/0.25} {
+    \begin{scope}[yshift=\y cm]
+      \pgfmathsetmacro{\entry}{(\price-60)/8}
+      \fill[red!9] (0,-1.52) rectangle (\entry,-.86);
+      \fill[teal!12] (\entry,-1.52) rectangle (7.5,-.86);
+      \draw[red!53!black,line width=1pt] (0,-1.52) -- (\entry,-1.52);
+      \draw[teal!61!black,line width=1pt] (\entry,-1.52) -- (7.5,-1.52);
+      \node at (\entry,-.48) {«买入¦Entry» $P_0=\price$};
+      \draw[black!80,line width=.8pt] (\entry,-.83) -- (\entry,-1.57);
+      \fill[black!80] (\entry,-.87) -- ++(-.10,.16) -- ++(.20,0) -- cycle;
+      \node[loss] at ({\entry/2},-1.19) {«损失¦Loss» \risk};
+      \node[gain] at ({(\entry+7.5)/2},-1.19) {«盈利¦Gain» \reward};
+      \node at (3.75,-1.96) {$\mathrm{RRR}=\textcolor{red!53!black}{\risk}\,/\,\textcolor{teal!61!black}{\reward}=\ratio$};
+    \end{scope}
   }
-  \fill[red!65!black] (3.3,0) circle (2.0pt);
-  \draw[<->, red!62!black, line width=0.9pt] (1.1,0.52) -- node[above=2pt] {«下行情景损失¦Downside Loss» $P-V_{\mathrm{bear}}$} (3.25,0.52);
-  \draw[<->, teal!65!black, line width=0.9pt] (3.35,0.52) -- node[above=2pt] {«上行情景盈利¦Upside Gain» $V_{\mathrm{bull}}-P$} (8.3,0.52);
-  \node[draw=black!55, fill=black!3, rounded corners=3pt, inner sep=4pt] at (4.7,-0.92) {$\mathrm{Risk/Reward}=\dfrac{P-V_{\mathrm{bear}}}{V_{\mathrm{bull}}-P}\quad (\text{«未乘情景概率权重¦Unweighted by scenario probabilities»})$};
 \end{tikzpicture}

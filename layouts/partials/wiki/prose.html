@@ -1,0 +1,7 @@
+{{- /* Short symbols have a box of their own. Keep a surrounding pair of
+       parentheses on the same line, without changing the copied literal. */ -}}
+{{- $html := . -}}
+{{- if strings.Contains $html "w-symbol" -}}
+  {{- $html = replaceRE `[(（]<code class="w-symbol">[^<]+</code>[)）]` `<span class="w-symbol-pair">$0</span>` $html -}}
+{{- end -}}
+{{- $html | safeHTML -}}

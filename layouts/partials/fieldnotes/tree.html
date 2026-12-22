@@ -41,9 +41,9 @@
     </div>
     {{ end }}
     <div class="ft-legend" role="group" aria-label="{{ if $zh }}筛选树上的标记{{ else }}Filter by marker{{ end }}">
-      <button type="button" data-kind="k"><i class="ft-mark k" aria-hidden="true"></i>{{ if $zh }}已登记{{ else }}Registered{{ end }} <span></span></button>
-      <button type="button" data-kind="c"><i class="ft-mark c" aria-hidden="true"></i>{{ if $zh }}仅比较过{{ else }}Compared only{{ end }} <span></span></button>
-      <button type="button" data-kind="revisited"><i class="ft-mark revisited" aria-hidden="true">↺</i>{{ if $zh }}有回访{{ else }}Revisited{{ end }} <span></span></button>
+      <button type="button" data-kind="k" aria-pressed="{{ $home }}"><i class="ft-mark k" aria-hidden="true"></i>{{ if $zh }}已登记{{ else }}Registered{{ end }} <span>{{ len (where $rows "status" "registered") }}</span></button>
+      <button type="button" data-kind="c" aria-pressed="false"><i class="ft-mark c" aria-hidden="true"></i>{{ if $zh }}仅比较过{{ else }}Compared only{{ end }} <span>{{ len (where $rows "status" "compared") }}</span></button>
+      <button type="button" data-kind="revisited" aria-pressed="false"><i class="ft-mark revisited" aria-hidden="true">↺</i>{{ if $zh }}有回访{{ else }}Revisited{{ end }} <span>{{ len (where $rows "revisited" true) }}</span></button>
       {{ if not $home }}
       <button type="button" data-kind="q"><i class="ft-mark q" aria-hidden="true">?</i>{{ if $zh }}待查{{ else }}Open{{ end }} <span></span></button>
       <button type="button" data-kind="x"><i class="ft-mark x" aria-hidden="true">×</i>{{ if $zh }}到此为止{{ else }}Stopped{{ end }} <span></span></button>

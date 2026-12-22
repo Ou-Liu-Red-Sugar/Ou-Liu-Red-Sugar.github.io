@@ -26,7 +26,24 @@
           </a>
         </div>
       </details>
-      <a href="/{{ .Lang }}/wiki/"{{ if eq .Section "wiki" }} aria-current="page"{{ end }}>Wiki</a>
+      <div class="masthead-wiki">
+        <a href="/{{ .Lang }}/wiki/"{{ if eq .Section "wiki" }} aria-current="page"{{ end }}>Wiki</a>
+        <details class="masthead-dropdown wiki-dropdown" data-masthead-dropdown>
+          <summary class="masthead-dropdown-trigger" aria-label="{{ if $zh }}Wiki 分类与速查{{ else }}Wiki subjects and quick reference{{ end }}">
+            {{ partial "notebook/icon.html" (dict "name" "chevron-down") }}
+          </summary>
+          <div class="masthead-dropdown-menu">
+            <a href="/{{ .Lang }}/wiki/"><span class="md-item-title">{{ if $zh }}全部词条{{ else }}All entries{{ end }}</span><span class="md-item-meta">{{ len site.Data.anima.terms }}</span></a>
+            {{ range site.Data.anima.index.domains }}
+              <a href="/{{ $.Lang }}/wiki/?domain={{ .key }}"><span class="md-item-title">{{ index .title $.Lang }}</span><span class="md-item-meta">{{ .count }}</span></a>
+            {{ end }}
+            <button type="button" data-glossary-open aria-controls="w-glossary-dialog" aria-haspopup="dialog">
+              {{ partial "notebook/icon.html" (dict "name" "book-open") }}
+              <span>{{ if $zh }}缩写与准则{{ else }}Codes &amp; standards{{ end }}</span><kbd>⇧ G</kbd>
+            </button>
+          </div>
+        </details>
+      </div>
       <details class="masthead-dropdown" data-masthead-dropdown>
         <summary class="masthead-dropdown-trigger"{{ if $isInvesting }} aria-current="true"{{ end }}>
           <span>{{ if $zh }}投资{{ else }}Investing{{ end }}</span>
@@ -51,9 +68,14 @@
       <a href="/{{ .Lang }}/about/" {{ if $isAbout }}aria-current="page"{{ end }}>{{ if $zh }}关于{{ else }}About{{ end }}</a>
     </nav>
     <div class="masthead-actions">
+      {{ if or $isInvesting (eq .Section "wiki") }}
+        <button class="masthead-reference" type="button" data-glossary-open aria-controls="w-glossary-dialog" aria-haspopup="dialog" aria-keyshortcuts="Shift+G" aria-label="{{ if $zh }}速查缩写与准则{{ else }}Look up codes and standards{{ end }}" title="{{ if $zh }}缩写与准则{{ else }}Codes &amp; standards{{ end }} (Shift+G)">
+          {{ partial "notebook/icon.html" (dict "name" "book-open") }}<span>{{ if $zh }}速查{{ else }}Codes{{ end }}</span>
+        </button>
+      {{ end }}
       <button class="masthead-search" type="button" data-open-search aria-label="{{ if $zh }}全站搜索{{ else }}Search the site{{ end }}">{{ partial "notebook/icon.html" (dict "name" "search") }}<span>{{ if $zh }}搜索{{ else }}Search{{ end }}</span><kbd aria-hidden="true" data-search-shortcut>Ctrl K</kbd></button>
       {{ if or (eq .Layout "anima") (eq .Section "anima") (eq .Section "wiki") }}
-        <div class="type-picker" hidden>
+        <div class="type-picker"{{ if ne .Section "wiki" }} hidden{{ end }}>
           <button class="masthead-icon-btn" type="button" aria-expanded="false" aria-controls="anima-type" aria-label="{{ if $zh }}选择正文字体{{ else }}Choose a reading font{{ end }}" title="{{ if $zh }}正文字体{{ else }}Reading font{{ end }}">{{ if $zh }}字{{ else }}Aa{{ end }}</button>
           <div id="anima-type" role="group" aria-label="{{ if $zh }}正文字体{{ else }}Reading font{{ end }}" hidden>
             {{ if $zh }}

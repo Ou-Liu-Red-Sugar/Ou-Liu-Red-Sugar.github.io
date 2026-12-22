@@ -1,5 +1,4 @@
 import {callOutcome, informationCell, conditionalMean} from './math.js';
-import {mountSearchUI, clearSearchHighlights} from './search-engine.js';
 const zh = document.documentElement.lang.startsWith('zh');
 const q = (s,root=document)=>root.querySelector(s);
 const qa = (s,root=document)=>[...root.querySelectorAll(s)];
@@ -1084,16 +1083,11 @@ qa('[data-print]').forEach(b=>b.addEventListener('click',()=>window.print()));
 
 // Unified fuzzy search & knowledge-graph relation studio (modal command palette + standalone /search/ page).
 const searchDialog=q('#search-dialog'),searchInput=q('#search-query');
-const searchDialogUI=searchDialog?mountSearchUI(searchDialog,{
-  zh,
-  mode:'dialog',
-  onNavigate(url){
-    searchDialog.close();
-    location.href=url;
-  }
-}):null;
+// Keep the search engine and its index off the initial article and home loads.
+let searchDialogUI;
+const searchModule=()=>import(searchDialog.dataset.engine);
 if(searchDialog){
-  searchDialog.addEventListener('close',clearSearchHighlights);
+  searchDialog.addEventListener('close',()=>searchDialogUI?.clearHighlights());
   // A result can point at another node in the tree already on screen.
   searchDialog.addEventListener('click',event=>{
     const link=event.target.closest('a[href]');
@@ -1104,13 +1098,24 @@ if(searchDialog){
   });
 }
 async function openSearch(){
-  if(!searchDialog||!searchDialogUI)return;
+  if(!searchDialog)return;
   closeReference();
   q('#teach-dialog')?.close();
   searchDialog.removeAttribute('data-closing');
   if(!searchDialog.open)searchDialog.showModal();
   searchInput?.focus();
-  await searchDialogUI.ensureLoaded();
+  const status=q('[data-search-status]',searchDialog);
+  if(!searchDialogUI)status.textContent=t('正在载入搜索…','Loading search…');
+  try {
+    const {mountSearchUI}=await searchModule();
+    searchDialogUI??=mountSearchUI(searchDialog,{
+      zh, mode:'dialog',
+      onNavigate(url){searchDialog.close();location.href=url;}
+    });
+    if(searchDialog.open)await searchDialogUI.ensureLoaded();
+  } catch {
+    status.textContent=t('搜索加载失败，请重试或打开独立搜索页。','Retry or open the full search page.');
+  }
 }
 qa('[data-open-search]').forEach(b=>b.addEventListener('click',openSearch));
 
@@ -1171,6 +1176,7 @@ document.addEventListener('keydown',event=>{
   }
   if(shortcutsDialog?.open)return;
   const low=key.toLowerCase();
+  if(low==='g' && event.shiftKey){chordPrefix='';return;}
   if(chordPrefix==='g'){
     chordPrefix='';clearTimeout(chordTimer);
     const langPrefix=zh?'/zh':'/en';
@@ -1209,9 +1215,14 @@ if(backTopBtn){
 
 const searchPageRoot=q('[data-search-page]');
 if(searchPageRoot){
-  const pageUI=mountSearchUI(searchPageRoot,{zh,mode:'page'});
   const params=new URLSearchParams(location.search);
-  pageUI?.ensureLoaded(params.get('q')||'', params.get('kind')||'all', params.get('lang')||null);
+  searchModule().then(({mountSearchUI})=>{
+    const pageUI=mountSearchUI(searchPageRoot,{zh,mode:'page'});
+    return pageUI.ensureLoaded(searchInputValue(), params.get('kind')||'all', params.get('lang')||null);
+  }).catch(()=>{
+    q('[data-search-status]',searchPageRoot).textContent=t('搜索加载失败，请刷新重试。','Reload to try search again.');
+  });
+  function searchInputValue(){return q('[data-search-input]',searchPageRoot)?.value||params.get('q')||'';}
 }
 
 // The company library searches the profiles already present in this language.

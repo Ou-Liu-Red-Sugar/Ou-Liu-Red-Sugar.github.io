@@ -114,6 +114,8 @@ html[data-theme="dark"] .ft {
   margin-block: 1rem;
 }
 .ft-home .ft-stage { grid-template-columns: minmax(0,1fr) 16rem; gap: 1.35rem; margin-bottom: 0; }
+/* Keep the next section below the chart while d3 and the routes arrive. */
+.ft-home:not([data-ready]) .ft-stage { min-height:var(--ft-plot); }
 .ft-home .ft-controls { padding-bottom: 0.6rem; }
 .ft-home .ft-node { font-size: 0.83rem; }
 .ft-home .ft-side { padding: 1rem 1.1rem; }

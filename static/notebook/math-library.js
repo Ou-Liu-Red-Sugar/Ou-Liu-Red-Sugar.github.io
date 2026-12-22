@@ -1,5 +1,4 @@
 /* Permanent links work without scripting. Enhance lookups and copying in place. */
-import {mountGeometry} from "./geometry-lab.js";
 import {bindCopyDialog} from "./math-copy.js";
 import {readingURL} from "./wiki-links.js";
 const book = document.querySelector(".m-library");
@@ -120,7 +119,7 @@ function readingLabel(url) {
   return tr("↩ 回到","↩ Back to ") + label + (code ? " · " + code : "");
 }
 
-function wikiEntry() {
+async function wikiEntry() {
   const back = q("[data-back]");
   if (document.referrer) {
     const ref = new URL(document.referrer);
@@ -130,9 +129,7 @@ function wikiEntry() {
     }
   }
   const button = q("[data-copy]");
-  button.hidden = false;
   const end=q(".w-end");
-  end.hidden=false;
   q("button",end).addEventListener("click",()=>button.click());
   if(q('details[id^="more-"]')){
     q("#manual-info").textContent=tr("已包含补充推导。可以先核对下文，再复制。","This includes the supplementary calculations. Review the text before copying.");
@@ -171,8 +168,9 @@ function wikiEntry() {
     preview.preview(parts.join("\n\n"));
   });
   linkTerms();
-  const diagrams=mountGeometry(book,tr);
-  const activeFigure=diagrams.read(new URLSearchParams(location.search));
+  const diagrams=q("[data-geometry]") && (await import("./geometry-lab.js")).mountGeometry(book,tr);
+  const activeFigure=diagrams?.read(new URLSearchParams(location.search));
+  button.hidden = end.hidden = false;
   const example=q(".w-try");
   if(example&&q("figure:not([hidden])",example)){
     example.hidden=false;
@@ -186,7 +184,7 @@ function wikiEntry() {
       syncLanguage();
     });
   }
-  book.addEventListener("geo-state",()=>{
+  if(diagrams)book.addEventListener("geo-state",()=>{
     const url=new URL(location.href);
     diagrams.write(url);
     history.replaceState(history.state,"",url);
@@ -218,67 +216,12 @@ function wikiEntry() {
     onward.set("from",from.pathname+from.search+from.hash);
   }
   if (onward.size) {
-    for(const a of all("[data-next],.m-text a[data-reference],[data-illustration-link],.w-gl-link")){
+    book.dataset.onward = onward.toString();
+    for(const a of all("[data-next],.m-text a[data-reference],[data-illustration-link]")){
       const url=new URL(a.href);
       for(const [k,v] of onward)url.searchParams.set(k,v);
       a.href=url.href;
     }
-  }
-  const glossary = q("[data-glossary-dialog]");
-  if (glossary) {
-    const openers = all("[data-glossary-open]");
-    for (const btn of openers) btn.hidden = false;
-    const gInput = q("[data-glossary-query]", glossary);
-    const gTabs = all("[data-glossary-tab]", glossary);
-    const gItems = all("[data-gl-item]", glossary);
-    const gGroups = all("[data-glossary-group]", glossary);
-    const gEmpty = q("[data-glossary-empty]", glossary);
-    let activeTab = "all";
-    const filterGlossary = () => {
-      const words = (gInput?.value || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
-      let shown = 0;
-      for (const card of gItems) {
-        const matchTab = activeTab === "all" ||
-          (activeTab === "here" ? card.dataset.glHere === "1" : card.dataset.glKind === activeTab);
-        const hay = card.dataset.glSearch || "";
-        const matchWords = words.every(w => hay.includes(w));
-        const ok = matchTab && matchWords;
-        card.hidden = !ok;
-        if (ok) shown++;
-      }
-      for (const grp of gGroups) {
-        grp.hidden = !all("[data-gl-item]:not([hidden])", grp).length;
-      }
-      if (gEmpty) gEmpty.hidden = shown > 0;
-    };
-    const openGlossary = () => {
-      if (!glossary.open) glossary.showModal();
-      filterGlossary();
-      if (gInput && !matchMedia("(pointer: coarse)").matches) gInput.focus({preventScroll:true});
-    };
-    for (const btn of openers) btn.addEventListener("click", openGlossary);
-    q("[data-glossary-close]", glossary)?.addEventListener("click", () => glossary.close());
-    glossary.addEventListener("click", e => {
-      if (e.target === glossary) glossary.close();
-    });
-    gInput?.addEventListener("input", filterGlossary);
-    for (const tab of gTabs) {
-      tab.addEventListener("click", () => {
-        activeTab = tab.dataset.glossaryTab;
-        for (const t of gTabs) t.setAttribute("aria-pressed", String(t === tab));
-        filterGlossary();
-      });
-    }
-    document.addEventListener("keydown", e => {
-      if ((e.key === "g" || e.key === "G") && !e.metaKey && !e.ctrlKey && !e.altKey && !e.isComposing &&
-        !e.target.closest("input,select,textarea,dialog,[contenteditable]")) {
-        // Defer single-key G only when not followed by chord navigation; Shift+G or toolbar click opens immediately.
-        if (e.shiftKey) {
-          e.preventDefault();
-          openGlossary();
-        }
-      }
-    });
   }
   const home=q(".m-return:not([hidden])")||back;
   q("a",end).href=home.href;
@@ -326,6 +269,12 @@ function index() {
   const subject = q("[name=topic]");
   const reset = q("[data-reset]");
   const collator = new Intl.Collator(tr("zh","en"),{numeric:true,sensitivity:"base"});
+  if (subject) {
+    const mobile = matchMedia("(max-width:820px)");
+    const syncSubject = () => { subject.tabIndex = mobile.matches ? 0 : -1; };
+    syncSubject();
+    mobile.addEventListener("change",syncSubject);
+  }
   for (const g of groups) {
     const ul = q("ul",g);
     const terms = all("li",ul);
@@ -399,6 +348,8 @@ function index() {
         const total = fields.filter(it=>inSubject(it,a.dataset.field)).length;
         q("small",a).textContent = total;
         a.hidden = !total && !!a.dataset.field && a.dataset.field !== subject.value;
+        const option = subject.querySelector('option[value="' + a.dataset.field + '"]');
+        if (option) option.hidden = option.disabled = a.hidden;
         if (a.dataset.field === subject.value) a.setAttribute("aria-current","true");
         else a.removeAttribute("aria-current");
       }
@@ -406,9 +357,15 @@ function index() {
     q("[data-retry]").search = new URLSearchParams({q:query.value}).toString();
     syncLanguage();
   }
-  function readURL() {
+  function readURL(event) {
     const p = new URLSearchParams(location.search);
-    for (const c of controls) c.value = p.get(c.name) || "";
+    // A reader can type into the server-rendered controls before this
+    // module arrives. Preserve that input on startup, but respect history.
+    const edited = !event && !tags && controls.some(c => c.value);
+    for (const c of controls) {
+      if (!edited || !c.value) c.value = p.get(c.name) || "";
+    }
+    if (edited) return apply();
     const tgt = location.hash.slice(1).toUpperCase();
     const target = tags && document.getElementById(tgt)?.matches(".m-row") ? tgt : "";
     if (target) {
@@ -423,6 +380,8 @@ function index() {
     }
   }
   function apply(updateSize=true) {
+    const directory = !tags && q(".w-directory");
+    const scrolled = directory && directory.getBoundingClientRect().top < 112;
     if (updateSize) limit = 48;
     syncChapters();
     const url = new URL(location.href);
@@ -431,6 +390,7 @@ function index() {
     if (limit > 48) url.searchParams.set("n",limit);
     history.replaceState(null,"",url);
     render();
+    if (scrolled) q(".w-domains").scrollIntoView({block:"start"});
   }
   query.addEventListener("input",()=>apply());
   for (const c of controls.slice(1)) c.addEventListener("change",()=>{
@@ -473,7 +433,6 @@ function index() {
       event.preventDefault();
       subject.value = a.dataset.field;
       apply();
-      if (filters.getBoundingClientRect().top < 70) filters.scrollIntoView({block:"start"});
     });
   }
   document.addEventListener("keydown",e=>{
@@ -487,7 +446,7 @@ function index() {
   const questions = all(".w-questions a");
   if (shuffle && questions.length > 1) {
     const image = q(".w-feature img");
-    const faces = ["ch07","ch01","ch08","appB","ch05","ch11","ch03","appA","ch06","ch09"];
+    const faces = image.dataset.faces.split(" ");
     let turn = 0;
     shuffle.hidden = false;
     shuffle.addEventListener("click",event=>{
@@ -495,7 +454,7 @@ function index() {
       questions[turn % questions.length].hidden = true;
       turn++;
       questions[turn % questions.length].hidden = false;
-      image.src = "/notebook/anima/tail-" + faces[turn % faces.length] + ".png";
+      image.src = faces[turn % faces.length];
       if (event.detail && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         image.animate([{transform:"translateY(4px) rotate(2deg)"},{transform:"translateY(-3px) rotate(-2deg)"},{transform:"none"}],{duration:260,easing:"cubic-bezier(.23,1,.32,1)"});
       }

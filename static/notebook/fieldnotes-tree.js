@@ -795,6 +795,6 @@ new ResizeObserver(() => {
 if (preview) draw();
 else followLocation();
 root.dataset.ready = 'true';
-document.fonts.ready.then(() => {
+if (!preview || document.fonts.status === 'loading') document.fonts.ready.then(() => {
   if (!matchMedia('print').matches) { draw(); reveal(state.selected); }
 });

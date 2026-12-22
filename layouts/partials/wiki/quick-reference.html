@@ -1,0 +1,49 @@
+{{- /* The same cacheable register serves the whole site. Only the small
+       list of applicable IDs is specific to a particular Wiki entry. */ -}}
+{{- $zh := eq .Lang "zh" -}}
+{{- $lang := .Lang -}}
+{{- $data := slice -}}
+{{- range site.Data.anima.glossary -}}
+  {{- $term := "" -}}
+  {{- with .slug }}{{ $term = index (index site.Data.anima.terms .).title $lang }}{{ end -}}
+  {{- $label := "" -}}
+  {{- with .urlLabel }}{{ $label = index . $lang }}{{ end -}}
+  {{- $data = $data | append (dict "id" .id "kind" .kind "code" .code "full" .full "title" .title.zh "desc" (index .desc $lang) "slug" .slug "term" $term "url" .url "label" $label "other" (index .desc (cond $zh "en" "zh"))) -}}
+{{- end -}}
+{{- $file := resources.FromString (printf "notebook/glossary-%s.json" $lang) ($data | jsonify) | fingerprint -}}
+<aside id="w-glossary-dialog" class="w-glossary" role="dialog" aria-modal="false" aria-labelledby="w-glossary-title" hidden
+       data-glossary-dialog data-source="{{ $file.RelPermalink }}" data-base="/{{ $lang }}/wiki/">
+  <div class="w-gl-head">
+    {{ partial "notebook/icon.html" (dict "name" "book-open") }}
+    <h2 id="w-glossary-title">{{ if $zh }}缩写与准则{{ else }}Codes &amp; standards{{ end }}</h2>
+    <kbd>Shift G</kbd>
+    <button type="button" data-glossary-close aria-label="{{ if $zh }}关闭速查{{ else }}Close quick reference{{ end }}">{{ partial "notebook/icon.html" (dict "name" "close") }}</button>
+  </div>
+  <label class="w-gl-search">
+    {{ partial "notebook/icon.html" (dict "name" "search") }}
+    <input type="search" data-glossary-query autocomplete="off" spellcheck="false" placeholder="{{ if $zh }}查缩写、准则号或中文名{{ else }}Code, number or name{{ end }}" aria-label="{{ if $zh }}搜索缩写与准则{{ else }}Search codes and standards{{ end }}" aria-controls="w-gl-results">
+  </label>
+  <div class="w-gl-tabs" role="group" aria-label="{{ if $zh }}速查范围{{ else }}Filter results{{ end }}">
+    <button type="button" data-glossary-tab="all" aria-pressed="true">{{ if $zh }}全部{{ else }}All{{ end }}</button>
+    <button type="button" data-glossary-tab="here" aria-pressed="false" hidden>{{ if $zh }}本页{{ else }}Here{{ end }} <small></small></button>
+    <button type="button" data-glossary-tab="abbr" aria-pressed="false">{{ if $zh }}缩写{{ else }}Codes{{ end }}</button>
+    <button type="button" data-glossary-tab="std" aria-pressed="false">{{ if $zh }}准则{{ else }}Standards{{ end }}</button>
+    <span data-glossary-count role="status"></span>
+  </div>
+  <div class="w-gl-body" id="w-gl-results" tabindex="0" aria-label="{{ if $zh }}速查结果{{ else }}Lookup results{{ end }}">
+    <div data-glossary-list></div>
+    <p data-glossary-empty hidden>
+      {{ if $zh }}没查到匹配的条目。{{ else }}No matching entries.{{ end }}
+      <button type="button" data-glossary-all hidden>{{ if $zh }}在全部条目中查找{{ else }}Search all entries{{ end }}</button>
+    </p>
+    <button type="button" data-glossary-retry hidden>{{ if $zh }}加载失败，点击重试{{ else }}Could not load. Retry{{ end }}</button>
+  </div>
+  <footer class="w-gl-foot">
+    <a class="w-gl-guide w-gl-link" href="/{{ $lang }}/wiki/accounting-standards/#standards-map">{{ if $zh }}准则对照图{{ else }}Standards map{{ end }}</a>
+    <a href="https://asc.fasb.org/" target="_blank" rel="noopener">ASC</a>
+    <a href="https://www.ifrs.org/issued-standards/list-of-standards/" target="_blank" rel="noopener">IFRS</a>
+    <a href="https://www.hkicpa.org.hk/en/Standards-setting/Standards/Members-Handbook-and-Due-Process/HandBook" target="_blank" rel="noopener">HKICPA</a>
+    <a href="https://kjs.mof.gov.cn/zt/kjzzss/" target="_blank" rel="noopener">CAS</a>
+  </footer>
+</aside>
+<script type="module" src="{{ partial "notebook/asset.html" "/notebook/quick-reference.js" }}"></script>

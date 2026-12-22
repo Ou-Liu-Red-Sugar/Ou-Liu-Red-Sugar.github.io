@@ -13,17 +13,17 @@
 {{- if $entry.other }}{{ $primary = index (split .Title (cond $zh "（" " (")) 0 }}{{ end -}}
 {{- $hasGlossary := and (in (slice "investing" "accounting") $entry.domain) $lib.glossary -}}
 {{- $entryCodes := $entry.codes | default slice -}}
-<article class="m-library m-entry" data-entry="{{ $slug }}" data-domain="{{ $entry.domain }}" data-site="{{ site.Params.discussions.publicBaseURL | default site.BaseURL }}">
+<article class="m-library m-entry" data-entry="{{ $slug }}"{{ if $hasGlossary }} data-entry-codes="{{ delimit $entryCodes " " }}" data-lookup-labels="{{ range $lib.glossary }}{{ .code }} · {{ end }}"{{ end }} data-domain="{{ $entry.domain }}" data-site="{{ site.Params.discussions.publicBaseURL | default site.BaseURL }}">
   <header class="m-title">
     <nav>
       <a data-back href="/{{ $lang }}/wiki/">{{ partial "notebook/icon.html" (dict "name" "arrow-left") }}Wiki</a>
       <a class="m-return" href="{{ $root }}read/" hidden></a>
       <span class="w-nav-tools">
-        {{ if $hasGlossary }}
-          <button type="button" class="w-glossary-btn" data-glossary-open hidden aria-haspopup="dialog" aria-controls="w-glossary-dialog">
+        {{ if $entryCodes }}
+          <button type="button" class="w-glossary-btn" data-glossary-open="here" aria-haspopup="dialog" aria-controls="w-glossary-dialog">
             {{- partial "notebook/icon.html" (dict "name" "book-open") -}}
-            <span class="w-gl-lbl-full">{{ if $zh }}缩写与准则{{ else }}Codes &amp; Standards{{ end }}</span>
-            <span class="w-gl-lbl-compact">{{ if $zh }}速查{{ else }}Codes{{ end }}</span>
+            <span class="w-gl-lbl-full">{{ if $zh }}本页缩写与准则{{ else }}Codes on this page{{ end }}</span>
+            <span class="w-gl-lbl-compact">{{ if $zh }}本页{{ else }}Here{{ end }}</span>
             {{- with $entryCodes }}<b>{{ len . }}</b>{{ end -}}
           </button>
         {{ end }}
@@ -54,9 +54,6 @@
       <a href="#connections">{{ if $zh }}关联{{ else }}Connections{{ end }}</a>
     {{ end }}
     <a href="#sources">{{ if $zh }}出处与相关{{ else }}Sources{{ end }}</a>
-    {{ if $hasGlossary }}
-      <button type="button" class="w-jump-glossary" data-glossary-open hidden>{{ if $zh }}缩写与准则{{ else }}Codes{{ end }}{{ with $entryCodes }} ({{ len . }}){{ end }}</button>
-    {{ end }}
   </nav>
   <div class="w-reading">
     <div class="m-text">
@@ -65,15 +62,18 @@
       <section class="w-part{{ if eq $i 1 }} w-def{{ end }}" id="{{ index (slice "intro" "definition" "example" "properties" "connections") $i }}">
         {{ if $i }}<h2>{{ index $subheads $i }}</h2>{{ end }}
         <div>
-          {{ index $item $lang | safeHTML }}
+          {{ partial "wiki/prose.html" (index $item $lang) }}
           {{ with index $entry.diagrams $slot }}
             <div class="w-diagrams{{ if gt (len .) 1 }} w-diagrams-pair{{ end }}">
             {{ range . }}
               {{- $w := index .w $lang -}}
               {{- $h := index .h $lang -}}
-              <div class="w-diagram" data-tex="{{ index .tex $lang }}">
-                <div class="w-art"><img src="{{ index .svg $lang }}" width="{{ math.Ceil $w }}" height="{{ math.Ceil $h }}" style="--cd-size:{{ div (math.Round (mul (div $w 9.4) 100)) 100 }}em" alt="{{ if $zh }}图表与示意图{{ else }}Diagram{{ end }}" decoding="async"></div>
+              <div class="w-diagram"{{ if eq $slug "accounting-standards" }} id="standards-map"{{ else if eq $slug "risk-reward-ratio" }} id="risk-reward-map"{{ end }} data-tex="{{ index .tex $lang }}">
+                <div class="w-art"><img src="{{ index .svg $lang }}" width="{{ math.Ceil $w }}" height="{{ math.Ceil $h }}" style="--cd-size:{{ div (math.Round (mul (div $w 9.4) 100)) 100 }}em" alt="{{ with .alt }}{{ index . $lang }}{{ else }}{{ cond $zh "图表与示意图" "Diagram" }}{{ end }}" decoding="async"></div>
                 {{ with .caption }}<div class="w-caption">{{ index . $lang | safeHTML }}</div>{{ end }}
+                {{ if eq $slug "accounting-standards" }}
+                  <button type="button" class="w-lookup-revenue" data-glossary-open data-lookup-code="ASC 606">{{ if $zh }}查收入确认准则{{ else }}Look up revenue recognition{{ end }} {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</button>
+                {{ end }}
               </div>
             {{ end }}
             </div>
@@ -100,14 +100,14 @@
               {{- $eslot := printf "extra-%d" (add 1 $j) -}}
               <details class="m-aside" id="more-{{ add 1 $j }}">
                 <summary>{{ index $part.title $lang | safeHTML }}{{ partial "notebook/icon.html" (dict "name" "chevron-down") }}</summary>
-                {{ range $part.body }}{{ index . $lang | safeHTML }}{{ end }}
+                {{ range $part.body }}{{ partial "wiki/prose.html" (index . $lang) }}{{ end }}
                 {{ with index $entry.diagrams $eslot }}
                   <div class="w-diagrams{{ if gt (len .) 1 }} w-diagrams-pair{{ end }}">
                   {{ range . }}
                     {{- $w := index .w $lang -}}
                     {{- $h := index .h $lang -}}
                     <div class="w-diagram" data-tex="{{ index .tex $lang }}">
-                      <div class="w-art"><img src="{{ index .svg $lang }}" width="{{ math.Ceil $w }}" height="{{ math.Ceil $h }}" style="--cd-size:{{ div (math.Round (mul (div $w 9.4) 100)) 100 }}em" alt="{{ if $zh }}图表与示意图{{ else }}Diagram{{ end }}" decoding="async"></div>
+                      <div class="w-art"><img src="{{ index .svg $lang }}" width="{{ math.Ceil $w }}" height="{{ math.Ceil $h }}" style="--cd-size:{{ div (math.Round (mul (div $w 9.4) 100)) 100 }}em" alt="{{ with .alt }}{{ index . $lang }}{{ else }}{{ cond $zh "图表与示意图" "Diagram" }}{{ end }}" decoding="async"></div>
                       {{ with .caption }}<div class="w-caption">{{ index . $lang | safeHTML }}</div>{{ end }}
                     </div>
                   {{ end }}
@@ -177,108 +177,6 @@
     <a href="/{{ $lang }}/wiki/"></a>
     <button type="button">{{ partial "notebook/icon.html" (dict "name" "copy") }}Copy for Agent</button>
   </div>
-  {{ if $hasGlossary }}
-  {{- $byId := dict -}}
-  {{- range $lib.glossary }}{{ $byId = merge $byId (dict .id .) }}{{ end -}}
-  <dialog id="w-glossary-dialog" class="w-glossary" data-glossary-dialog closedby="any" aria-labelledby="w-glossary-title">
-    <div class="w-gl-head">
-      <div>
-        <span class="w-gl-kicker">{{ if $zh }}投资与会计速查手册 · 快捷键 Shift+G{{ else }}QUICK REFERENCE · SHORTCUT SHIFT+G{{ end }}</span>
-        <h2 id="w-glossary-title">{{ if $zh }}常用缩写与会计准则速查{{ else }}Abbreviations &amp; Accounting Standards{{ end }}</h2>
-      </div>
-      <button type="button" class="w-gl-close" data-glossary-close aria-label="{{ if $zh }}关闭速查表{{ else }}Close reference sheet{{ end }}">{{ partial "notebook/icon.html" (dict "name" "close") }}</button>
-    </div>
-    <div class="w-gl-controls">
-      <label class="w-gl-search">
-        {{ partial "notebook/icon.html" (dict "name" "search") }}
-        <input type="search" data-glossary-query autocomplete="off" spellcheck="false" placeholder="{{ if $zh }}搜索缩写、公式记号或准则号（如 COGS、ASC 606、IAS 38、DEALER）…{{ else }}Filter codes, formula symbols or standards (e.g. COGS, ASC 606, IAS 38, DEALER)…{{ end }}" aria-label="{{ if $zh }}搜索缩写或会计准则{{ else }}Filter abbreviations and standards{{ end }}">
-      </label>
-      <div class="w-gl-tabs" role="group" aria-label="{{ if $zh }}速查筛选{{ else }}Filter category{{ end }}">
-        <button type="button" data-glossary-tab="all" aria-pressed="true">{{ if $zh }}全部{{ else }}All{{ end }} <small>{{ len $lib.glossary }}</small></button>
-        {{ if gt (len $entryCodes) 0 }}
-        <button type="button" data-glossary-tab="here" aria-pressed="false">{{ if $zh }}本页用到{{ else }}In this entry{{ end }} <small>{{ len $entryCodes }}</small></button>
-        {{ end }}
-        <button type="button" data-glossary-tab="abbr" aria-pressed="false">{{ if $zh }}指标与缩写{{ else }}Abbreviations{{ end }}</button>
-        <button type="button" data-glossary-tab="std" aria-pressed="false">{{ if $zh }}会计与审计准则{{ else }}Standards{{ end }}</button>
-      </div>
-    </div>
-    <div class="w-gl-body">
-      {{ if gt (len $entryCodes) 0 }}
-      <section class="w-gl-group is-here" data-glossary-group="here">
-        <h3>{{ if $zh }}本词条用到的缩写与准则（置顶）{{ else }}Used in this entry (Pinned){{ end }}</h3>
-        <div class="w-gl-list">
-          {{ range $cid := $entryCodes }}
-            {{- with index $byId $cid -}}
-            <article class="w-gl-card is-here" data-gl-item data-gl-here="1" data-gl-kind="{{ .kind }}" data-gl-search="{{ lower (printf "%s %s %s %s %s" .code .full .title.zh .desc.zh .desc.en) }}">
-              <div class="w-gl-top">
-                <span class="w-gl-code">{{ .code }}</span>
-                <span class="w-gl-badge is-{{ .kind }}">{{ if eq .kind "std" }}{{ if $zh }}准则 / 法规{{ else }}Standard{{ end }}{{ else }}{{ if $zh }}缩写 / 记号{{ else }}Abbrev{{ end }}{{ end }}</span>
-                <strong class="w-gl-name">{{ if $zh }}{{ .title.zh }} · <span lang="en">{{ .full }}</span>{{ else }}{{ .full }}{{ end }}</strong>
-              </div>
-              <p class="w-gl-desc">{{ index .desc $lang }}</p>
-              <div class="w-gl-links">
-                {{ with .slug }}
-                  {{ if eq . $slug }}
-                    <span class="w-gl-current">{{ if $zh }}当前所在词条{{ else }}Current entry{{ end }}</span>
-                  {{ else }}
-                    {{- $targetTerm := index $lib.terms . -}}
-                    <a class="w-gl-link" href="/{{ $lang }}/wiki/{{ . }}/">{{ if $zh }}词条：{{ else }}Entry: {{ end }}{{ index $targetTerm.title $lang }} {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a>
-                  {{ end }}
-                {{ end }}
-                {{ if .url }}
-                  <a class="w-gl-ext" href="{{ .url }}" target="_blank" rel="noopener">{{ index .urlLabel $lang }} {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
-                {{ end }}
-              </div>
-            </article>
-            {{- end -}}
-          {{ end }}
-        </div>
-      </section>
-      {{ end }}
-      <section class="w-gl-group" data-glossary-group="other">
-        <h3>{{ if gt (len $entryCodes) 0 }}{{ if $zh }}其他常用缩写与会计准则{{ else }}Other abbreviations &amp; standards{{ end }}{{ else }}{{ if $zh }}全部常用缩写与会计准则{{ else }}All abbreviations &amp; standards{{ end }}{{ end }}</h3>
-        <div class="w-gl-list">
-          {{ range $lib.glossary }}
-            {{ if not (in $entryCodes .id) }}
-            <article class="w-gl-card" data-gl-item data-gl-here="0" data-gl-kind="{{ .kind }}" data-gl-search="{{ lower (printf "%s %s %s %s %s" .code .full .title.zh .desc.zh .desc.en) }}">
-              <div class="w-gl-top">
-                <span class="w-gl-code">{{ .code }}</span>
-                <span class="w-gl-badge is-{{ .kind }}">{{ if eq .kind "std" }}{{ if $zh }}准则 / 法规{{ else }}Standard{{ end }}{{ else }}{{ if $zh }}缩写 / 记号{{ else }}Abbrev{{ end }}{{ end }}</span>
-                <strong class="w-gl-name">{{ if $zh }}{{ .title.zh }} · <span lang="en">{{ .full }}</span>{{ else }}{{ .full }}{{ end }}</strong>
-              </div>
-              <p class="w-gl-desc">{{ index .desc $lang }}</p>
-              <div class="w-gl-links">
-                {{ with .slug }}
-                  {{ if eq . $slug }}
-                    <span class="w-gl-current">{{ if $zh }}当前所在词条{{ else }}Current entry{{ end }}</span>
-                  {{ else }}
-                    {{- $targetTerm := index $lib.terms . -}}
-                    <a class="w-gl-link" href="/{{ $lang }}/wiki/{{ . }}/">{{ if $zh }}词条：{{ else }}Entry: {{ end }}{{ index $targetTerm.title $lang }} {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a>
-                  {{ end }}
-                {{ end }}
-                {{ if .url }}
-                  <a class="w-gl-ext" href="{{ .url }}" target="_blank" rel="noopener">{{ index .urlLabel $lang }} {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
-                {{ end }}
-              </div>
-            </article>
-            {{ end }}
-          {{ end }}
-        </div>
-      </section>
-      <p class="w-gl-empty" data-glossary-empty hidden>{{ if $zh }}未找到匹配的缩写或准则号，可尝试输入英文简称或准则数字（如 606、38、LIFO）。{{ else }}No matching code or standard found. Try searching by acronym or topic number (e.g. 606, 38, LIFO).{{ end }}</p>
-    </div>
-    <footer class="w-gl-foot">
-      <span>{{ if $zh }}最新官方准则免费库：{{ else }}Free official portals:{{ end }}</span>
-      <a href="https://asc.fasb.org/" target="_blank" rel="noopener">US GAAP (ASC) ↗</a>
-      <a href="https://www.ifrs.org/issued-standards/list-of-standards/" target="_blank" rel="noopener">IFRS / IAS ↗</a>
-      <a href="https://www.hkicpa.org.hk/en/Standards-setting/Standards/Members-Handbook-and-Due-Process/HandBook" target="_blank" rel="noopener">HKFRS / HKSA ↗</a>
-      <a href="http://kjs.mof.gov.cn/zt/kjzzss/" target="_blank" rel="noopener">{{ if $zh }}中国大陆 CAS ↗{{ else }}PRC CAS ↗{{ end }}</a>
-      {{ if ne $slug "accounting-standards" }}
-      <a class="w-gl-guide w-gl-link" href="/{{ $lang }}/wiki/accounting-standards/">{{ if $zh }}准则体系详解 →{{ else }}Standards guide →{{ end }}</a>
-      {{ end }}
-    </footer>
-  </dialog>
-  {{ end }}
   {{ partial "notebook/math-copy.html" (dict "lang" $lang "link" false) }}
 </article>
 {{ range $entry.related }}{{ partial "wiki/preview.html" (dict "lang" $lang "slug" . "example" true) }}{{ end }}

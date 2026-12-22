@@ -11,16 +11,16 @@
 {{ $first := false }}{{ with $route }}{{ if gt (len .steps) 0 }}{{ $first = index .steps 0 }}{{ end }}{{ end }}
 {{ $posts := where (index .Sites 0).RegularPages "Section" "blog" }}
 <div class="home-editorial">
-  <section class="home-hero home-reveal" aria-labelledby="home-title">
+  <section class="home-hero" aria-labelledby="home-title">
     <div class="home-wrap home-hero-grid">
       <div class="home-identity">
         <h1 id="home-title">
           {{ if $zh }}刘欧<span class="home-name-sub" lang="en">Ou Liu</span>{{ else }}Ou Liu<span class="home-name-sub" lang="zh">刘欧</span>{{ end }}
         </h1>
         {{ if $zh }}
-        <p class="home-bio">本科与硕士阶段学习数学，目前做个人投资与家族资产管理，偏向基本面研究。这里有我的田野笔记、投资学笔记、数学讲义和一些随笔。</p>
+        <p class="home-bio">本科与硕士阶段学习数学，目前做个人投资与家族资产管理，偏向基本面研究。这里有我的<a href="#fieldnotes">田野笔记</a>、<a href="#investment-notebook">投资学笔记</a>、<a href="#mathematics">数学讲义</a>和一些<a href="#blog">随笔</a>。</p>
         {{ else }}
-        <p class="home-bio">I studied mathematics at Shanxi University and spent a year in the master's programme at the University of Regensburg. I now work on personal investing and family asset management with a focus on fundamental analysis. Here you'll find my Fieldnotes on companies, mathematics notes, investment notebook, and occasional posts.</p>
+        <p class="home-bio">I studied mathematics at Shanxi University and spent a year in the master's programme at the University of Regensburg. I now work on personal investing and family asset management with a focus on fundamental analysis. Here you'll find my <a href="#fieldnotes">Fieldnotes on companies</a>, <a href="#mathematics">mathematics notes</a>, <a href="#investment-notebook">investment notebook</a>, and <a href="#blog">occasional posts</a>.</p>
         {{ end }}
         <ul class="home-links" aria-label="{{ if $zh }}链接与联系{{ else }}Links and contact{{ end }}">
           {{ range site.Data.profile.contacts }}
@@ -105,6 +105,13 @@
           </div>
         </div>
         {{ end }}
+        <div class="hld-wiki">
+          <a href="/{{ $lang }}/wiki/">{{ partial "notebook/icon.html" (dict "name" "book-open") }} Wiki <span>{{ len site.Data.anima.terms }} {{ if $zh }}个义项{{ else }}entries{{ end }}</span></a>
+          <button type="button" data-glossary-open aria-controls="w-glossary-dialog" aria-haspopup="dialog">
+            {{ if $zh }}缩写与准则{{ else }}Codes &amp; standards{{ end }}
+            <span class="home-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
       </aside>
     </div>
   </section>
@@ -116,7 +123,7 @@
     {{ if $zh }}{{ partial "home/math-shelf.html" (dict "zh" $zh) }}{{ end }}
 
     {{ with $posts }}
-    <section class="home-section home-blog-section home-reveal" id="blog" aria-labelledby="home-blog-title">
+    <section class="home-section home-blog-section" id="blog" aria-labelledby="home-blog-title">
       <header class="home-sec-head">
         <div class="home-sec-title">
           <div>

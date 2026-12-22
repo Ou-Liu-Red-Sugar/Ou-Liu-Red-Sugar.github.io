@@ -43,16 +43,20 @@ async function toWiki(page, slug, preview = true) {
 }
 
 async function previewMath(page) {
-  await visit(page, "/zh/notebook/profit-capex-cash/");
+  // The EBIT definition now contains MathML. Use a text-only preview
+  // to verify that plain definitions never load the formula module.
+  await visit(page, "/zh/notebook/revenue-collections-working-capital/");
   const preview = page.locator("#reference-content .m-preview");
-  await lookup(page, "ebit");
+  await lookup(page, "revenue-recognition");
   await preview.waitFor();
+  assert.equal(await preview.locator("math").count(), 0);
   assert.equal(await page.evaluate(() => performance.getEntriesByType("resource")
     .some(r => r.name.includes("/notebook/anima-type.js"))), false);
   await page.locator("#reference-close").click();
 
   // Exercise both the first import and a replacement preview on the same page.
-  for (const slug of ["invested-capital", "free-cash-flow"]) {
+  await visit(page, "/zh/notebook/profit-capex-cash/");
+  for (const slug of ["invested-capital", "free-cash-flow", "ebit"]) {
     await lookup(page, slug);
     await preview.locator(".formula.a-measured").first().waitFor();
     await page.evaluate(() => document.fonts.ready);
@@ -194,6 +198,7 @@ async function directory(page) {
   await page.locator("input[name=q]").fill("MSFT");
   assert.equal(await page.locator(".m-terms li:visible").count(), 1);
   await page.locator(".masthead-language").click();
+  await page.waitForURL(url => url.pathname === "/en/wiki/" && url.searchParams.get("collection") === "fieldnotes");
   await page.locator(".m-filter:visible").waitFor();
   assert.equal(await select.inputValue(), "fieldnotes");
   assert.equal(await page.locator(".m-terms li:visible").getAttribute("id"), "term-lease-accounting");
@@ -206,6 +211,7 @@ async function directory(page) {
   }
   await visit(page, "/zh/notes/?q=ROIC");
   await page.locator("[data-try-wiki]").click();
+  await page.waitForURL(url => url.pathname === "/zh/wiki/" && url.searchParams.get("q") === "ROIC");
   await page.locator(".m-filter:visible").waitFor();
   assert.equal(await page.locator(".m-filter input").inputValue(), "ROIC");
   assert(await page.locator("#term-roic").isVisible());

@@ -90,6 +90,11 @@ languages:
 disableKinds: []
 module:
   mounts:
+    - source: assets
+      target: assets
+    - source: static/notebook/anima
+      target: assets/wiki-tails
+      includeFiles: "tail-*.png"
     - source: content-zh
       target: content
       lang: zh

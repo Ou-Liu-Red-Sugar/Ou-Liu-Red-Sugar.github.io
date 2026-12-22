@@ -1,5 +1,5 @@
 {{ $zh := eq .Lang "zh" }}
-<dialog id="search-dialog" class="reader-dialog search-studio-dialog" closedby="any" aria-labelledby="search-title">
+<dialog id="search-dialog" class="reader-dialog search-studio-dialog" closedby="any" aria-labelledby="search-title" data-engine="{{ partialCached "notebook/asset.html" "/notebook/search-engine.js" "/notebook/search-engine.js" }}">
   <h2 id="search-title" class="sr-only">{{ if $zh }}全站搜索与知识关联{{ else }}Site search and knowledge relations{{ end }}</h2>
   <div class="search-bar">
     <label class="search-input-wrap" for="search-query">
@@ -65,6 +65,7 @@
         <div><dt><kbd>Ctrl/⌘ K</kbd>{{ if not $localFilter }} {{ if $zh }}或{{ else }}or{{ end }} <kbd>/</kbd>{{ end }}</dt><dd>{{ if $zh }}打开全站搜索{{ else }}Search the site{{ end }}</dd></div>
         {{ if $localFilter }}<div><dt><kbd>/</kbd></dt><dd>{{ if $zh }}在本页索引中查找{{ else }}Filter this index{{ end }}</dd></div>{{ end }}
         <div><dt><kbd>T</kbd></dt><dd>{{ if $zh }}切换浅色 / 深林暗色主题{{ else }}Toggle light / dark theme{{ end }}</dd></div>
+        <div><dt><kbd>Shift</kbd> <kbd>G</kbd></dt><dd>{{ if $zh }}速查缩写与准则{{ else }}Look up codes and standards{{ end }}</dd></div>
         <div><dt><kbd>?</kbd></dt><dd>{{ if $zh }}显示或关闭此面板{{ else }}Show or hide shortcuts{{ end }}</dd></div>
         <div><dt><kbd>Esc</kbd></dt><dd>{{ if $zh }}关闭当前浮层或抽屉{{ else }}Close active dialog or drawer{{ end }}</dd></div>
       </dl>
@@ -106,9 +107,13 @@
   </div>
   <div id="reference-content"></div>
 </aside>
+{{ partialCached "wiki/quick-reference.html" . .Lang }}
 {{ if and (ne .Section "wiki") (ne .Section "anima") (not (in (slice "anima" "anima-tags" "series") .Layout)) }}
 <div id="reference-templates" hidden>
 {{ range $id,$r := .Site.Data.notebook.references }}
+{{- /* The home graph links only to entries and topics, never to their
+       individual sources, figure captions or section references. */ -}}
+{{ if and $.IsHome (not (in (slice "concept" "domain") $r.kind)) }}{{ continue }}{{ end }}
 <template data-ref="{{ $id }}" data-url="{{ $r.url }}"{{ with $r.additional_urls }} data-additional-urls="{{ . | jsonify }}"{{ end }}>
 <header class="reference-heading">
 <div class="reference-label">{{ if eq $r.kind "source" }}{{ if $zh }}参考文献{{ else }}REFERENCE{{ end }}{{ else if eq $r.kind "notation" }}{{ if $zh }}符号与单位{{ else }}NOTATION & UNITS{{ end }}{{ else }}{{ if $zh }}关联词条{{ else }}RELATED NOTE{{ end }}{{ end }}{{ with $r.cutoff }}<span>{{ . }}</span>{{ end }}</div>

@@ -11,21 +11,34 @@
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-notes.js" }}"></script>
   {{ end }}
   {{ partial "head.html" . }}
-  {{ range slice "site" "chrome" "reading" "overlays" "ui-kit" }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" (printf "/notebook/%s.css" .) }}">{{ end }}
+  {{ $wiki := eq .Section "wiki" }}
+  {{ if or .IsHome $wiki }}
+    {{ partialCached "notebook/styles.html" (dict "name" "directory-base" "sheets" (slice "site" "chrome" "overlays" "ui-kit" "swiss-system" "quick-reference")) "directory-base" }}
+    {{ if .IsHome }}
+      {{ partialCached "notebook/styles.html" (dict "name" "home-view" "sheets" (slice "fieldnotes-intro" "fieldnotes-tree" "home")) "home-view" }}
+    {{ else }}
+      {{ partialCached "notebook/styles.html" (dict "name" "wiki-view" "sheets" (slice "math-library" "anima-type")) "wiki-view" }}
+    {{ end }}
+  {{ else }}
+    {{ range slice "site" "chrome" "reading" "overlays" "ui-kit" }}<link rel="stylesheet" href="{{ partialCached "notebook/asset.html" (printf "/notebook/%s.css" .) . }}">{{ end }}
+    {{ if eq .Section "blog" }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/blog.css" }}">{{ end }}
+    {{ if not (in (slice "notebook" "accounting" "fieldnotes" "forest") .Section) }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/pages.css" }}">{{ end }}
+    <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/swiss-system.css" }}">
+    <link rel="stylesheet" href="{{ partialCached "notebook/asset.html" "/notebook/quick-reference.css" "/notebook/quick-reference.css" }}">
+  {{ end }}
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/site.js" }}"></script>
-  {{ if or .IsHome (eq .Section "blog") }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/blog.css" }}">{{ end }}
-  {{ if and (not .IsHome) (not (in (slice "notebook" "accounting" "fieldnotes" "forest") .Section)) }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/pages.css" }}">{{ end }}
-  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/swiss-system.css" }}">
   {{ if eq .Section "anima" }}
     <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/anima.css" }}">
     <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/anima-book.css" }}">
     <script type="module" src="{{ partial "notebook/asset.html" "/notebook/anima-book.js" }}"></script>
   {{ end }}
-  {{ if or (eq .Section "anima") (eq .Section "wiki") (eq .Layout "anima") }}
+  {{ $wikiGeometry := false }}
+  {{ if and $wiki .Params.sense }}{{ $wikiGeometry = (index site.Data.anima.terms .Params.sense).diagram }}{{ end }}
+  {{ if or (eq .Section "anima") $wikiGeometry (eq .Layout "anima") }}
     <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/geometry-lab.css" }}">
   {{ end }}
   {{ if or (eq .Section "wiki") (eq .Layout "anima-tags") }}
-    <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-library.css" }}">
+    {{ if not $wiki }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-library.css" }}">{{ end }}
     <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-library.js" }}"></script>
   {{ end }}
   {{ if eq .Section "notes" }}
@@ -79,24 +92,26 @@
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-notes.js" }}"></script>
   {{ end }}
   {{ end }}
-  {{ if or .IsHome (eq .Section "fieldnotes") }}
+  {{ if eq .Section "fieldnotes" }}
   <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/fieldnotes-intro.css" }}">
   {{ end }}
   {{ if and (eq .Section "fieldnotes") (eq .Layout "register") }}
   <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/fieldnotes.css" }}">
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/fieldnotes.js" }}"></script>
   {{ else if or .IsHome (eq .Section "fieldnotes") }}
-  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/fieldnotes-tree.css" }}">
+  {{ if not .IsHome }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/fieldnotes-tree.css" }}">{{ end }}
   <script defer src="{{ partial "notebook/asset.html" "/notebook/d3-hierarchy.v3.min.js" }}"></script>
   <script defer src="{{ partial "notebook/asset.html" "/notebook/fieldnotes-tree.js" }}"></script>
   {{ end }}
   {{ if in (slice "anima" "notes" "notebook" "accounting" "fieldnotes") .Section }}
     <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/wiki-links.css" }}">
+    {{- /* Refresh return links even when search hasn't opened. Use the same
+           module URL as search-engine.js so its listeners run only once. */ -}}
+    <script type="module" src="/notebook/wiki-links.js"></script>
   {{ end }}
-  {{ if .IsHome }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/home.css" }}">
-  <script type="module" src="{{ partial "notebook/asset.html" "/notebook/home.js" }}"></script>{{ end }}
+  {{ if .IsHome }}<script type="module" src="{{ partial "notebook/asset.html" "/notebook/home.js" }}"></script>{{ end }}
   {{ if $reader }}
-    <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/anima-type.css" }}">
+    {{ if not $wiki }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/anima-type.css" }}">{{ end }}
     <script type="module" src="{{ partial "notebook/asset.html" "/notebook/anima-type.js" }}"></script>
   {{ end }}
 </head>
@@ -106,6 +121,7 @@
 <main id="main" class="site-main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
 {{ partial "site-colophon.html" . }}
 <meta id="reading-search-pages" name="reading-search-pages" content="{{ partialCached "notebook/reading-pages.html" .Site.Home }}">
+{{ partialCached "notebook/search-pages.html" .Site.Home }}
 {{ partial "notebook/overlays.html" . }}
 {{ partial "extend_footer.html" . }}
 </body></html>

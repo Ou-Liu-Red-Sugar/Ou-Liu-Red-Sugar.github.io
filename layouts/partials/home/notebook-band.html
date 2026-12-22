@@ -13,7 +13,7 @@
 {{ $defNode := index $nodes $defId }}
 {{ $defEntries := where $map.entries "node" $defId }}
 {{ $defReady := where $defEntries "status" "available" }}
-<section class="home-section home-nb-section home-reveal" id="investment-notebook" aria-labelledby="home-notebook-title" data-home-tabs="notebook">
+<section class="home-section home-nb-section" id="investment-notebook" aria-labelledby="home-notebook-title" data-home-tabs="notebook">
   <header class="home-sec-head">
     <div class="home-sec-title">
       <div>
@@ -110,7 +110,11 @@
           <span class="home-arrow" aria-hidden="true">→</span>
         </a>
       </aside>
-      <script type="application/json" data-home-graph-data>{{ dict "default_node" $defId "nodes" $map.nodes "edges" $map.edges "entries" $map.entries | jsonify | safeJS }}</script>
+      {{- $entries := slice -}}
+      {{- range $map.entries -}}
+        {{- $entries = $entries | append (dict "node" .node "status" .status "title" .title "url" .url) -}}
+      {{- end -}}
+      <script type="application/json" data-home-graph-data>{{ dict "default_node" $defId "nodes" $map.nodes "edges" $map.edges "entries" $entries | jsonify | safeJS }}</script>
     </div>
   </div>
 

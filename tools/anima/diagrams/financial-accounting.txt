@@ -143,16 +143,40 @@ caption: 控股合并与权属切分：100\% 逐项并入受控子公司并抵�
 
 
 @ accounting-standards 1
-caption: 四大财务报告准则体系与三地独立审计准则的对应关系及官方免费检索入口¦Four financial-reporting frameworks, audit-standard counterparts, and official free lookup portals
-\begin{tikzpicture}[scale=0.86, transform shape, >=Stealth, every node/.style={font=\scriptsize}]
-  \node[draw=teal!70!black, fill=teal!10, rounded corners=3.5pt, minimum width=3.3cm, minimum height=0.92cm, align=center] (ifrs) at (0,0.8) {\textbf{«国际 IASB：IFRS / IAS»¦IASB: IFRS / IAS}\\[1pt]\texttt{ifrs.org}};
-  \node[draw=teal!70!black, fill=teal!10, rounded corners=3.5pt, minimum width=3.65cm, minimum height=0.92cm, align=center] (hk) at (5.4,0.8) {\textbf{«香港：HKFRS / HKAS / SME-FRS»¦HK: HKFRS / SME-FRS}\\[1pt]\texttt{hkicpa.org.hk}};
-  \node[draw=black!65, fill=black!5, rounded corners=3.5pt, minimum width=3.3cm, minimum height=0.92cm, align=center] (cas) at (0,-0.75) {\textbf{«中国大陆：PRC CAS 1–42»¦PRC MOF: CAS 1–42}\\[1pt]\texttt{kjs.mof.gov.cn}};
-  \node[draw=red!62!black, fill=orange!9, rounded corners=3.5pt, minimum width=3.65cm, minimum height=0.92cm, align=center] (us) at (5.4,-0.75) {\textbf{«美国 US GAAP：FASB ASC»¦US GAAP: FASB ASC}\\[1pt]\texttt{asc.fasb.org}};
-  \node[draw=black!70, dashed, fill=black!3, rounded corners=3.5pt, minimum width=3.1cm, minimum height=1.55cm, align=center] (aud) at (10.1,0.02) {\textbf{«独立审计准则（查账）»¦Auditing Standards}\\[2pt]«港¦HK»: \texttt{HKSA}\\«陆¦PRC»: \texttt{CSA}\\«美¦US»: \texttt{PCAOB AS}};
-  \draw[<->, teal!70!black, line width=0.8pt] (ifrs.east) -- node[above=1.5pt] {«逐号同步¦1-to-1 sync»} (hk.west);
-  \draw[->, teal!65!black, line width=0.75pt] (ifrs.south) -- node[left=2pt] {«实质趋同¦Converged»} (cas.north);
-  \draw[<->, dashed, black!55, line width=0.65pt] (cas.east) -- node[below=1.5pt] {«ASC 606 / IFRS 15 局部趋同¦Topic convergence»} (us.west);
-  \draw[->, dashed, black!65, line width=0.7pt] (hk.east) -- (aud.north west);
-  \draw[->, dashed, red!62!black, line width=0.7pt] (us.east) -- (aud.south west);
+caption: 同一笔收入，四套编号。右栏另列审计报告准则。¦Revenue recognition across four frameworks, with auditor reporting standards in a separate column.
+alt: 收入确认的准则号分别为国际 IFRS 15、中国香港 HKFRS 15、中国大陆 CAS 14、美国 ASC 606。审计报告分别对照 ISA 700、HKSA 700、中国审计准则第 1501 号和 PCAOB AS 3101。¦For revenue, compare IFRS 15, HKFRS 15, CAS 14 and ASC 606. For auditor reports, compare ISA 700, HKSA 700, CSA 1501 and PCAOB AS 3101.
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={inner sep=0pt,font=\small},
+  place/.style={anchor=west,font=\small\bfseries},family/.style={anchor=west,font=\footnotesize},
+  portal/.style={anchor=west,font=\footnotesize\ttfamily,text=black!68},
+  rev/.style={font=\small\bfseries,text=teal!60!black},
+  audit/.style={font=\footnotesize\bfseries,text=red!46!black}]
+  \fill[teal!8,rounded corners=3pt] (3.50,0.45) rectangle (5.74,-5.98);
+  \draw[black!40,line width=.55pt] (0,-.23) -- (8,-.23);
+  \foreach \y in {-1.69,-3.15,-4.61} \draw[black!23,line width=.35pt] (0,\y) -- (8,\y);
+  \draw[black!40,line width=.55pt] (0,-6.07) -- (8,-6.07);
+  \node[place] at (.08,.11) {«财务报告¦Reporting»};
+  \node[rev] at (4.62,.11) {«收入确认¦Revenue»};
+  \node[audit] at (6.88,.11) {«审计报告¦Audit report»};
+  \node[place] at (.08,-.55) {«国际¦International»};
+  \node[family] at (.08,-.96) {IASB · IFRS / IAS};
+  \node[portal] at (.08,-1.35) {ifrs.org};
+  \node[rev] at (4.62,-.96) {IFRS 15};
+  \node[audit] at (6.88,-.96) {ISA 700};
+  \node[place] at (.08,-2.01) {«中国香港¦Hong Kong»};
+  \node[family] at (.08,-2.42) {HKFRS / HKAS};
+  \node[portal] at (.08,-2.81) {hkicpa.org.hk};
+  \node[rev] at (4.62,-2.42) {HKFRS 15};
+  \node[audit] at (6.88,-2.42) {HKSA 700};
+  \node[place] at (.08,-3.47) {«中国大陆¦Mainland China»};
+  \node[family] at (.08,-3.88) {«企业会计准则¦PRC CAS»};
+  \node[portal] at (.08,-4.27) {kjs.mof.gov.cn};
+  \node[rev] at (4.62,-3.88) {CAS 14};
+  \node[audit] at (6.88,-3.68) {«审计准则¦CSA»};
+  \node[audit] at (6.88,-4.08) {«第 1501 号¦No. 1501»};
+  \node[place] at (.08,-4.93) {«美国上市公司¦US issuers»};
+  \node[family] at (.08,-5.34) {US GAAP · FASB ASC};
+  \node[portal] at (.08,-5.73) {asc.fasb.org};
+  \node[rev] at (4.62,-5.34) {ASC 606};
+  \node[audit] at (6.88,-5.14) {PCAOB};
+  \node[audit] at (6.88,-5.54) {AS 3101};
 \end{tikzpicture}

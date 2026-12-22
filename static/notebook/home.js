@@ -148,8 +148,8 @@ for (const btn of document.querySelectorAll("[data-copy-email]")) {
 }
 
 // 5. Sync Hero Desk footer when site.js reveals local reading progress
-const resumeLink = document.querySelector(".home-desk [data-continue-reading]");
-const deskNext = document.querySelector(".home-desk [data-desk-next]");
+const resumeLink = document.querySelector(".home-ledger-desk [data-continue-reading]");
+const deskNext = document.querySelector(".home-ledger-desk [data-desk-next]");
 if (resumeLink && deskNext) {
   const syncDeskFooter = () => {
     deskNext.hidden = !resumeLink.hidden;
@@ -333,18 +333,4 @@ if (homeGraph) {
     }
     selectHomeNode(activeId);
   }
-}
-
-// 7. Sync Hero Ledger Desk footer when site.js reveals local reading progress
-const ledgerResume = document.querySelector(".home-ledger-desk [data-continue-reading]");
-const ledgerNext = document.querySelector(".home-ledger-desk [data-desk-next]");
-if (ledgerResume && ledgerNext) {
-  const syncLedgerFooter = () => {
-    ledgerNext.hidden = !ledgerResume.hidden;
-  };
-  syncLedgerFooter();
-  new MutationObserver(syncLedgerFooter).observe(ledgerResume, {
-    attributes: true,
-    attributeFilter: ["hidden"],
-  });
 }

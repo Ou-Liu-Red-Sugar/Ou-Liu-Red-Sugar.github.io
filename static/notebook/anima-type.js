@@ -364,7 +364,10 @@ function grouped(row,width){
         changed=true;
       }else if(depth===1){
         if(s==="|"||s==="∣")bars.push(i);
-        if(s===",")commas.push(i+1);
+        // TeX can encode 1,000 as three tokens. In a weighted sum,
+        // the thousands separator is not an argument boundary.
+        if(s==="," && !(wiki && src[i-1]?.localName==="mn" && src[i+1]?.localName==="mn" &&
+            /^\d{3}$/.test(src[i+1].textContent) && src[i+2]?.textContent==="×"))commas.push(i+1);
         if(s===":")colons.push(i+1);
         if(/^[+−]$/.test(s)&&i>open+1&&!/^[+\-−=×⋅,]$/.test(src[i-1].textContent))sums.push(i);
         const base=symbol.localName==="mover"?symbol.firstElementChild.textContent:s;
@@ -564,9 +567,23 @@ function reflow(box,width=box.clientWidth){
     const fractions=Array.from(current.querySelectorAll("mfrac"));
     const wide=fractions.findIndex(f=>f.getBoundingClientRect().width>width*.85);
     if(wide>=0){
-      const next=current.cloneNode(true);
-      next.querySelectorAll("mfrac")[wide].setAttribute("displaystyle","false");
-      attempt(next);
+      // A long sum in the numerator can wrap *inside* the fraction
+      // bar. Leave the denominator and each operand intact.
+      const top=fractions[wide].firstElementChild;
+      if(top.localName==="mrow"&&top.getBoundingClientRect().width>width){
+        const room=width-box.scrollWidth+top.getBoundingClientRect().width-6;
+        const lines=wikiLines(top,room);
+        if(lines){
+          const next=current.cloneNode(true);
+          next.querySelectorAll("mfrac")[wide].firstElementChild.replaceWith(lines);
+          attempt(next);
+        }
+      }
+      if((width-4)/box.scrollWidth<.855){
+        const next=current.cloneNode(true);
+        next.querySelectorAll("mfrac")[wide].setAttribute("displaystyle","false");
+        attempt(next);
+      }
     }
   }
   // Some arrays miss the measure by less than one glyph. Never shrink

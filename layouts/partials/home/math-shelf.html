@@ -1,7 +1,7 @@
 {{- $zh := .zh -}}
 {{- $lang := site.Language.Lang -}}
 {{- $catalog := partialCached "mathnotes/catalog.html" site.Home $lang -}}
-<section class="home-section home-math-section home-reveal" id="mathematics" aria-labelledby="home-math-title">
+<section class="home-section home-math-section" id="mathematics" aria-labelledby="home-math-title">
   <header class="home-sec-head">
     <div class="home-sec-title">
       <h2 id="home-math-title"><a href="/{{ $lang }}/notes/">{{ if $zh }}数学笔记与讲义{{ else }}Mathematics notes{{ end }}</a></h2>
@@ -13,8 +13,10 @@
       <section class="home-math-group">
         {{ if .series }}
         <div class="home-math-series">
-          <h3><a href="{{ .series.RelPermalink }}">{{ .name }} <span aria-hidden="true">↗</span></a></h3>
-          {{ with .series.Params.html_status }}<p>{{ . }}</p>{{ end }}
+          <a href="{{ .series.RelPermalink }}">
+            <h3>{{ .name }} <span aria-hidden="true">↗</span></h3>
+            {{ with .series.Params.html_status }}<p>{{ . }}</p>{{ end }}
+          </a>
         </div>
         {{ else }}
         <h3><a href="/{{ $lang }}/notes/?subject={{ .id }}">{{ .name }} <span aria-hidden="true">↗</span></a></h3>

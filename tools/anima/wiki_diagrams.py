@@ -41,7 +41,7 @@ def wrap_snippet(tex: str) -> str:
 
 
 def parse_diagram_files():
-    """Yield (slug, slot, caption_pair_or_None, raw_tex, source_file)."""
+    """Yield (slug, slot, localized metadata, raw_tex, source_file)."""
     if not src_dir.exists():
         return
     for path in sorted(src_dir.glob("*.txt")):
@@ -57,27 +57,28 @@ def parse_diagram_files():
             slug, slot = head
             assert slot in ("1", "2", "3", "4") or re.fullmatch(r"extra-[1-9]\d*", slot), (path, slug, slot)
             idx = 1
-            caption = None
-            if idx < len(lines) and lines[idx].startswith("caption:"):
-                cap_raw = lines[idx][len("caption:"):].strip()
-                zh_c, en_c = [x.strip() for x in cap_raw.split("¦")]
-                assert zh_c and en_c and not re.search("[一-鿿]", en_c), (path, slug, cap_raw)
-                caption = {"zh": zh_c, "en": en_c}
+            labels = {}
+            while idx < len(lines) and lines[idx].startswith(("caption:", "alt:")):
+                key, value = lines[idx].split(":", 1)
+                zh, en = [x.strip() for x in value.split("¦")]
+                assert key not in labels and zh and en and not re.search("[一-鿿]", en), (path, slug, value)
+                labels[key] = {"zh": zh, "en": en}
                 idx += 1
             tex = "\n".join(lines[idx:]).strip()
             assert tex, f"Empty diagram TeX for {slug} in {path}"
             for lang in ("zh", "en"):
                 lt = select_lang(tex, lang)
+                assert not re.search(r"[«¦»]", lt), f"Malformed «zh¦en» label in {path} {slug} ({lang})"
                 # Ensure balanced single-$ inside TikZ node math so Copy for Agent never breaks $ parity
                 stripped = re.sub(r"\\\$", "", lt)
                 assert stripped.count("$") % 2 == 0, f"Unbalanced $ in {path} {slug} ({lang})"
-            yield slug, slot, caption, tex, path.name
+            yield slug, slot, labels, tex, path.name
 
 
 def compile_all(again: bool = False):
     records = list(parse_diagram_files())
     work = {}
-    for slug, slot, _cap, tex, fname in records:
+    for slug, slot, _labels, tex, fname in records:
         bilingual = "«" in tex
         langs = ("zh", "en") if bilingual else ("zh",)
         for lang in langs:
@@ -152,7 +153,7 @@ def load_for_library(entries: dict, preview: bool = False):
         entry["diagrams"] = {}
     if not src_dir.exists():
         return captions
-    for slug, slot, caption, tex, fname in parse_diagram_files():
+    for slug, slot, labels, tex, fname in parse_diagram_files():
         if slug not in entries:
             if preview:
                 continue
@@ -175,10 +176,9 @@ def load_for_library(entries: dict, preview: bool = False):
             widths[lang] = round(w, 2)
             heights[lang] = round(h, 2)
             texes[lang] = lt
-        rec = {"svg": urls, "w": widths, "h": heights, "tex": texes}
-        if caption:
-            rec["caption"] = caption
-            captions.append(caption)
+        rec = {"svg": urls, "w": widths, "h": heights, "tex": texes, **labels}
+        if "caption" in labels:
+            captions.append(labels["caption"])
         entry["diagrams"].setdefault(slot, []).append(rec)
     return captions
 

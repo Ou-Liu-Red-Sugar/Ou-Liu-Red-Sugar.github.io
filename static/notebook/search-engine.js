@@ -204,6 +204,7 @@ function expandSynonyms(token) {
 // Shared index singleton cache across dialog & standalone search page.
 let workspacePromise = null;
 let workspaceCache = null;
+const searchFiles = new Map();
 
 async function loadReadingPages() {
   const index = document.getElementById('reading-search-pages');
@@ -213,46 +214,52 @@ async function loadReadingPages() {
   return Array.isArray(pages) ? pages : [];
 }
 
-async function fetchJSON(path) {
-  const res = await fetch(path);
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  return res.json();
+function fetchJSON(path) {
+  if (!searchFiles.has(path)) {
+    const request = fetch(path).then(res => {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).catch(error => {
+      searchFiles.delete(path);
+      throw error;
+    });
+    searchFiles.set(path, request);
+  }
+  return searchFiles.get(path);
 }
 
-export async function loadSearchWorkspace() {
-  if (workspaceCache && !workspaceCache.incomplete) return workspaceCache;
-  if (workspacePromise) return workspacePromise;
+async function sitePagesFor(lang) {
+  const index = document.getElementById('site-search-' + lang);
+  const pages = await fetchJSON(index.content);
+  const parser = new DOMParser();
+  return pages.map(({summary = '', codes, ...row}) => {
+    const plain = /[<&]/.test(summary) ? parser.parseFromString(summary, 'text/html').body.textContent : summary;
+    const wiki = row.url.includes('/wiki/');
+    return {
+      ...row, lang, summary:plain.trim().slice(0, 220), kind:wiki ? 'wiki' : 'page',
+      ...(wiki && {wikiCodes:normalize(codes).split(' ').filter(Boolean)}),
+    };
+  });
+}
+
+export async function loadSearchWorkspace(language = 'all') {
+  // Serialize upgrades if the language changes while the first index is in flight.
+  if (workspacePromise) await workspacePromise;
+  if (workspaceCache && (workspaceCache.language === 'all' || workspaceCache.language === language)) {
+    if (!workspaceCache.incomplete) return workspaceCache;
+  }
+  if (workspaceCache && workspaceCache.language !== language) language = 'all';
 
   workspacePromise = (async () => {
     const results = await Promise.allSettled([
       fetchJSON('/notebook/search.json'),
       fetchJSON('/notebook/search-graph.json'),
-      ...['zh', 'en'].map(async lang => {
-        const list = await fetchJSON(`/${lang}/index.json`);
-        return list
-          .filter(e => !new URL(e.permalink, location.origin).pathname.includes('/notebook/'))
-          .map(e => {
-            const path = new URL(e.permalink, location.origin).pathname;
-            const kind = path.includes('/wiki/') ? 'wiki' : path.includes('/accounting/') ? 'accounting' : path.includes('/notes/') ? 'lecture' : path.includes('/blog/') ? 'blog' : 'page';
-            return {
-              lang,
-              title: e.title,
-              summary: new DOMParser().parseFromString(e.summary || '', 'text/html').body.textContent.trim().slice(0, 220),
-              text: e.content || '',
-              url: path,
-              kind,
-              ...(kind === 'wiki' && {
-                aliases: e.wikiAliases || [],
-                wikiCodes: normalize(e.wikiCodes).split(' ').filter(Boolean),
-              }),
-            };
-          });
-      }),
+      ...['zh', 'en'].map(lang => language === 'all' || language === lang ? sitePagesFor(lang) : []),
       fetchJSON(`/${document.documentElement.lang.startsWith('en') ? 'en' : 'zh'}/fieldnotes/index.json`),
       loadReadingPages(),
     ]);
 
-    const incomplete = results[0].status === 'rejected';
+    const incomplete = results.some(result => result.status === 'rejected');
     const publishedNotebook = results[0].status === 'fulfilled' && Array.isArray(results[0].value) ? results[0].value : [];
     const graphData = results[1].status === 'fulfilled' && results[1].value && typeof results[1].value === 'object' ? results[1].value : null;
     const fieldnotes = results[4].status === 'fulfilled' && Array.isArray(results[4].value) ? results[4].value : [];
@@ -387,11 +394,9 @@ export async function loadSearchWorkspace() {
       const aliases = Array.isArray(doc.aliases) ? [...doc.aliases] : [];
       if (doc.kind === 'wiki') {
         doc.wikiAliases = aliases.map(normalize);
-        const path = doc.url.replace(/^\/(zh|en)\/wiki\//, doc.lang === 'zh' ? '/en/wiki/' : '/zh/wiki/');
-        const translation = docsByKey.get(new URL(path,location.origin).href);
-        if (translation) {
-          doc.pairedTitle = normalize(translation.title);
-          aliases.push(translation.title);
+        if (doc.translation) {
+          doc.pairedTitle = normalize(doc.translation);
+          aliases.push(doc.translation);
         }
       }
       const aliasesText = aliases.join(' ');
@@ -408,6 +413,7 @@ export async function loadSearchWorkspace() {
     });
 
     workspaceCache = {
+      language,
       docs,
       wikiCodes: new Set(docs.flatMap(doc => doc.wikiCodes || [])),
       nodesById,
@@ -1375,7 +1381,7 @@ export function mountSearchUI(root, options = {}) {
   }
 
   if (langSelect) {
-    langSelect.addEventListener('change', render);
+    langSelect.addEventListener('change', () => ensureLoaded());
   }
 
   kindButtons.forEach(btn => {
@@ -1430,11 +1436,19 @@ export function mountSearchUI(root, options = {}) {
     if (typeof initialQuery === 'string') {
       input.value = initialQuery;
     }
+    const language = langSelect?.value || (zh ? 'zh' : 'en');
+    if (workspace && workspace.language !== 'all' && workspace.language !== language) {
+      workspace = null;
+      resultsEl.replaceChildren();
+      if (inspectorEl) inspectorEl.replaceChildren();
+    }
     if (!workspace && statusEl) {
       statusEl.textContent = t('正在载入索引与知识图谱…', 'Loading index & graph…');
     }
     try {
-      workspace = await loadSearchWorkspace();
+      const next = await loadSearchWorkspace(language);
+      if (langSelect && langSelect.value !== language) return;
+      workspace = next;
       render();
     } catch {
       if (statusEl) {

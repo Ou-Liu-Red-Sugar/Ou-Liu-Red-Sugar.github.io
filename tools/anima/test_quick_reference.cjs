@@ -1,0 +1,178 @@
+// Run with the same local Hugo output and clipboard fixture as test_library.cjs.
+const assert = require("node:assert/strict");
+const { chromium, webkit } = require("playwright-core");
+const { open, origin, chrome, folder } = require("./test_reader.cjs");
+const codes = require("../../data/anima/glossary.json");
+const entry = require("../../data/anima/terms.json")["accounting-standards"];
+const wk = process.argv.includes("--webkit");
+const errors = [];
+
+async function check(page, lang, width) {
+  const base = origin + "/" + lang + "/";
+  const sheet = page.locator("[data-glossary-dialog]");
+  const query = sheet.locator("[data-glossary-query]");
+  const results = sheet.locator("[data-gl-item]");
+  const close = () => sheet.locator("[data-glossary-close]").click();
+  const first = async id => {
+    await results.first().waitFor();
+    assert.equal(await results.first().getAttribute("data-gl-item"), id);
+    assert(await results.first().evaluate(row => row.open));
+  };
+  const layout = async () => {
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), page.url());
+    if (await sheet.isVisible()) {
+      assert(await sheet.evaluate(el => {
+        const box = el.getBoundingClientRect();
+        return box.left >= -1 && box.right <= innerWidth + 1 && box.bottom <= innerHeight + 1 &&
+          el.scrollWidth <= el.clientWidth + 1 && el.querySelector(".w-gl-body").clientHeight > 100;
+      }), "lookup panel must fit");
+    }
+  };
+  let requests = 0;
+  page.on("request", request => {
+    if (/\/glossary-(zh|en)\..*\.json/.test(request.url())) requests++;
+  });
+  await page.goto(base);
+  assert.equal(requests, 0);
+  assert.equal(await page.locator(".masthead-wiki > a").evaluate(a => a.href), base + "wiki/");
+  await page.locator(".wiki-dropdown summary").click();
+  await page.locator(".wiki-dropdown [data-glossary-open]").click();
+  await results.first().waitFor();
+  assert.equal(await results.count(), codes.length);
+  assert.equal(await sheet.getAttribute("aria-modal"), "false");
+  await layout();
+  await close();
+  await page.locator(".hld-wiki [data-glossary-open]").click();
+  assert.equal(requests, 1);
+  await page.keyboard.press("Escape");
+  assert(await sheet.isHidden());
+
+  // Let the user get ahead of the directory's module, as on a slow connection.
+  let resume;
+  const gate = new Promise(resolve => { resume = resolve; });
+  await page.route("**/notebook/math-library.js*", async route => {
+    await gate;
+    await route.fulfill({path:folder + "/notebook/math-library.js"});
+  }, {times:1});
+  const navigation = page.goto(base + "wiki/");
+  const filter = page.locator(".m-filter [name=q]");
+  try { await filter.fill("ASC606"); } finally { resume(); }
+  await navigation;
+  assert.equal(new URL(page.url()).searchParams.get("q"), "ASC606");
+  assert.equal(await filter.inputValue(), "ASC606");
+  assert(await page.locator("#term-revenue-recognition").isVisible());
+  await page.locator(".w-lookup").click();
+  assert.equal(await query.inputValue(), "ASC606");
+  await first("std-rev-606");
+  await close();
+  await page.locator(".m-filter [data-reset]").click();
+  await page.locator('[data-domain-tab="accounting"]').click();
+  assert(await page.locator("#term-accounting-standards").isVisible());
+  await layout();
+
+  const from = "/zh/accounting/double-entry-debits-credits-coa/#AC-02";
+  await page.goto(base + "wiki/accounting-standards/?from=" + encodeURIComponent(from));
+  await page.locator(".w-end:visible").waitFor();
+  assert.equal(requests, 2);
+  const map = page.locator("#standards-map");
+  await map.scrollIntoViewIfNeeded();
+  await map.locator("img").evaluate(img => img.decode());
+  assert(await map.evaluate(el => {
+    const img = el.querySelector("img");
+    const box = img.getBoundingClientRect();
+    return img.alt && box.width > 200 && box.height > 140 && box.height <= innerHeight &&
+      box.left >= 0 && box.right <= innerWidth && !/[«»¦]/.test(el.dataset.tex);
+  }), "standards comparison");
+  const y = await page.evaluate(() => scrollY);
+  await page.keyboard.press("Shift+G");
+  await results.first().waitFor();
+  assert.equal(await page.evaluate(() => scrollY), y);
+  assert.equal(await results.count(), codes.length);
+  assert.equal(await results.first().getAttribute("data-gl-item"), entry.codes[0]);
+  await layout();
+  if (width >= 1100) {
+    const graphic = await map.boundingBox();
+    assert(graphic.x + graphic.width <= (await sheet.boundingBox()).x, "map obscured");
+  }
+  await sheet.locator('[data-glossary-tab="here"]').click();
+  assert.deepEqual(await results.evaluateAll(rows => rows.map(row => row.dataset.glItem)), entry.codes);
+  await query.fill("DEALER");
+  await sheet.locator("[data-glossary-all]").click();
+  await first("dealer");
+  for (const [term, id] of [["Dr","dr-cr"],["DR","dr-liab"],["COGS","cogs"],
+    ["IAS38","std-intang-38"],["ASC 606","std-rev-606"]]) {
+    await query.fill(term);
+    await first(id);
+  }
+  const onward = await results.first().locator(".w-gl-link").evaluate(a => new URL(a.href).searchParams.get("from"));
+  assert.equal(onward, from);
+  await query.press("Shift+G");
+  assert(await sheet.isVisible(), "allow capital G in a query");
+  await query.press("Escape");
+  assert(await sheet.isHidden());
+  const code = page.locator('code[data-lookup-code="IAS 38"]').last();
+  await code.evaluate(el => scrollBy(0, el.getBoundingClientRect().top - innerHeight * .8));
+  const before = await page.evaluate(() => scrollY);
+  await code.click();
+  await first("std-intang-38");
+  if (width < 1100) assert((await code.boundingBox()).y < (await sheet.boundingBox()).y);
+  await close();
+  assert(Math.abs(await page.evaluate(() => scrollY) - before) < 2, "restore reading position");
+  await code.evaluate(el => getSelection().selectAllChildren(el));
+  await page.keyboard.press("Shift+G");
+  assert.equal(await query.inputValue(), "IAS 38");
+  await close();
+  await map.locator("[data-lookup-code]").click();
+  await first("std-rev-606");
+  assert.equal(requests, 3);
+  await close();
+  await layout();
+
+  await page.goto(base + "wiki/risk-reward-ratio/#risk-reward-map");
+  const risk = page.locator("#risk-reward-map");
+  await risk.locator("img").evaluate(img => img.decode());
+  assert(await risk.evaluate(el => {
+    const box = el.getBoundingClientRect();
+    return el.querySelector("img").alt.includes("0.25") &&
+      box.top >= document.querySelector(".masthead").getBoundingClientRect().bottom &&
+      box.bottom <= innerHeight && el.scrollWidth <= el.clientWidth + 1;
+  }), "risk/reward figure and caption visible on arrival");
+
+  if (lang === "zh") {
+    await page.goto(base + "notebook/profit-capex-cash/");
+    if (width === 390) {
+      await page.route("**/notebook/glossary-*.json", route => route.fulfill({status:503,body:""}), {times:1});
+    }
+    await page.locator(".masthead-reference").click();
+    if (width === 390) await sheet.locator("[data-glossary-retry]").click();
+    await results.first().waitFor();
+    assert.equal(await results.count(), codes.length);
+    await sheet.locator('[data-glossary-tab="here"]').click();
+    assert(await results.count() < codes.length && await sheet.locator('[data-gl-item="ebit"]').count());
+    if (width === 1440) {
+      const panel = await sheet.boundingBox(), text = await page.locator(".entry-body").boundingBox();
+      assert(panel.x + panel.width <= text.x || panel.x >= text.x + text.width, "article obscured");
+    }
+    await layout();
+    await close();
+  }
+}
+
+(async () => {
+  const browser = wk ? await webkit.launch() : await chromium.launch({executablePath:chrome});
+  try {
+    for (const [width, lang] of [[390,"zh"], [1440,"zh"], [320,"en"], [1150,"en"]]) {
+      const page = await open(browser, width, errors);
+      try {
+        await check(page, lang, width);
+        console.log(wk ? "WebKit" : "Chromium", width, lang, "OK");
+      } catch (error) {
+        errors.push([width, lang, page.url(), error.stack].join(" "));
+      }
+      await page.context().close();
+    }
+  } finally {
+    await browser.close();
+  }
+  assert.deepEqual(errors, []);
+})().catch(error => { console.error(error); process.exitCode = 1; });

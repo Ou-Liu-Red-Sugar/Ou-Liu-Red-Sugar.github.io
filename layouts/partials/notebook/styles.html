@@ -1,0 +1,8 @@
+{{- /* Keep the output beside the source sheets so relative URLs still work. */ -}}
+{{- $parts := slice -}}
+{{- range .sheets -}}
+  {{- $path := printf "notebook/%s.css" . -}}
+  {{- $parts = $parts | append (resources.FromString $path (readFile (printf "static/%s" $path))) -}}
+{{- end -}}
+{{- $bundle := $parts | resources.Concat (printf "notebook/%s.css" .name) | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $bundle.RelPermalink }}">
