@@ -13,6 +13,13 @@
     "svg": "generated/tikzcd/00c564d1315a793222a926937a89fe310ce2282e.svg",
     "updated": "2026-04-24T23:10:17+02:00"
   },
+  "00d96abe37f776584e9853881f491ae30599a604": {
+    "kind": "shortcode",
+    "origin": "content\\notes\\TraceToTHH.md",
+    "source": "X^{S^1} \\ar[r] \\ar[d] \\ar[dr, phantom, very near start, \"\\lrcorner\"] & X \\ar[d, \"\\Delta\"] \\\\\nX \\ar[r, \"\\Delta\"'] & X \\times X",
+    "svg": "generated/tikzcd/00d96abe37f776584e9853881f491ae30599a604.svg",
+    "updated": "2026-12-23T13:12:31+08:00"
+  },
   "0ba770a5365f5b5c4b14d69a2fb64f8efd239fc4": {
     "kind": "shortcode",
     "origin": "C:\\Users\\23980\\Documents\\Ou-Liu-Red-Sugar.github.io\\content\\notes\\SixFunctor.md",
@@ -211,10 +218,10 @@
   },
   "4ecb42a4af4e9fab248462d9dabdbd377f7b71aa": {
     "kind": "shortcode",
-    "origin": "content/notes/Animation.md",
+    "origin": "content\\notes\\Animation.md",
     "source": "\\mathcal C^{\\mathrm{cp}} \\ar[r,hook] \\ar[dr,hook] & \\mathcal C \\ar[r,\"F\"] \\ar[d,hook,\"\\iota\"] & \\mathcal D \\ar[d,hook,\"\\iota\"] \\\\\n& \\mathsf{Ani}(\\mathcal C) \\ar[r,\"\\mathrm{L}F\"',dashed] & \\mathsf{Ani}(\\mathcal D)",
     "svg": "generated/tikzcd/4ecb42a4af4e9fab248462d9dabdbd377f7b71aa.svg",
-    "updated": "2026-12-19T01:00:26+08:00"
+    "updated": "2026-12-23T13:12:31+08:00"
   },
   "5a4502a178abf3e311ac3667d8591fc8c6d5e2a8": {
     "kind": "shortcode",
@@ -253,10 +260,10 @@
   },
   "641009a1aca4ec5d1e3d6d3007f44fce1db12a4e": {
     "kind": "shortcode",
-    "origin": "C:\\Users\\23980\\Documents\\Ou-Liu-Red-Sugar.github.io\\content\\notes\\StableDoldKan.md",
+    "origin": "content\\notes\\StableDoldKan.md",
     "source": "\\cdots \\ar[r,shift left=3,\"\\partial\"]\\ar[r,shift left=1]\\ar[r,shift right= 1]\\ar[r,shift right=3] & C_2 \\ar[r, shift left = 2,\"\\partial\"]\\ar[r, shift left = 0]\\ar[r, shift right = 2] & C_1 \\ar[r, shift left = 1,\"\\partial\"] \\ar[r, shift right = 1] & C_0,",
     "svg": "generated/tikzcd/641009a1aca4ec5d1e3d6d3007f44fce1db12a4e.svg",
-    "updated": "2026-04-24T23:10:14+02:00"
+    "updated": "2026-12-23T13:12:31+08:00"
   },
   "642423ce8332e3af36adbbd6a6ea71a08145c95c": {
     "kind": "shortcode",
@@ -267,10 +274,10 @@
   },
   "6511057c411e4e31379edf9f8bee252b23393d96": {
     "kind": "shortcode",
-    "origin": "content/notes/Animation.md",
+    "origin": "content\\notes\\Animation.md",
     "source": "\\{0 < 2\\} \\ar[r] \\ar[d] \\ar[dr,phantom,very near end,\"\\ulcorner\"] & {[2]} \\ar[d] \\\\\n\\ast \\ar[r] & \\mathsf{Ret}",
     "svg": "generated/tikzcd/6511057c411e4e31379edf9f8bee252b23393d96.svg",
-    "updated": "2026-12-19T01:00:52+08:00"
+    "updated": "2026-12-23T13:12:31+08:00"
   },
   "6957cad028b55f27d34d3243a4cda5803092d69c": {
     "kind": "shortcode",
@@ -307,6 +314,13 @@
     "svg": "generated/tikzcd/7346fe87e1f527c189eb7833edc561fa8f40754e.svg",
     "updated": "2026-02-21T11:05:51+01:00"
   },
+  "7582efb494eea0e3e1973fba33d4d21b98e26552": {
+    "kind": "shortcode",
+    "origin": "content\\notes\\TraceToTHH.md",
+    "source": "\\ast \\sqcup \\ast \\ar[r] \\ar[d] & \\ast \\ar[d] \\\\\n\\ast \\ar[r] & S^1 \\ar[ul, phantom, very near start, \"\\ulcorner\"]",
+    "svg": "generated/tikzcd/7582efb494eea0e3e1973fba33d4d21b98e26552.svg",
+    "updated": "2026-12-23T13:12:31+08:00"
+  },
   "7687357bb55f3900301bb5f50d9cb36238f2d156": {
     "kind": "shortcode",
     "origin": "/sessions/laughing-gifted-lovelace/mnt/Ou-Liu-Red-Sugar.github.io/content/notes/SixFunctor.md",
@@ -337,10 +351,10 @@
   },
   "7ef0327126712335ffa665c25a4fe3c9811618a8": {
     "kind": "shortcode",
-    "origin": "C:\\Users\\23980\\Documents\\Ou-Liu-Red-Sugar.github.io\\content\\notes\\GllobalSection.md",
+    "origin": "content\\notes\\GllobalSection.md",
     "source": "\\Gamma(X, \\mathcal{F}) \\ar[r] \\ar[d] \\ar[dr, phantom, very near start, \"\\lrcorner\"] & \\Gamma(U, \\mathcal{F}) \\ar[d] \\\\\n\\Gamma(V, \\mathcal{F}) \\ar[r] & \\Gamma(U \\cap V, \\mathcal{F}).",
     "svg": "generated/tikzcd/7ef0327126712335ffa665c25a4fe3c9811618a8.svg",
-    "updated": "2026-04-24T23:10:14+02:00"
+    "updated": "2026-12-23T13:12:31+08:00"
   },
   "83cb02d7fa44233990259b93cadefab63f73b3bd": {
     "kind": "shortcode",
@@ -358,10 +372,10 @@
   },
   "846bfa12f8324d9eed8eeab6468e67d555f3cae5": {
     "kind": "shortcode",
-    "origin": "content/notes/Animation.md",
+    "origin": "content\\notes\\Animation.md",
     "source": "\\mathsf{Mod}_{\\ge 0}(A) \\ar[d] \\ar[r] \\ar[dr,phantom,very near start,\"\\lrcorner\"] & \\mathsf{Mod}_{\\ge 0} \\ar[d,\"p\"] \\\\\n\\ast \\ar[r,\"A\"] & \\mathsf{AnCRing}",
     "svg": "generated/tikzcd/846bfa12f8324d9eed8eeab6468e67d555f3cae5.svg",
-    "updated": "2026-12-19T00:57:48+08:00"
+    "updated": "2026-12-23T13:12:31+08:00"
   },
   "86ca2caec73927b7627ed0183c178b0dde0bb5fe": {
     "kind": "shortcode",
@@ -421,10 +435,10 @@
   },
   "a6d1efa9e71733fdeee8874d69a7a0101031b6d0": {
     "kind": "shortcode",
-    "origin": "C:\\Users\\23980\\Documents\\Ou-Liu-Red-Sugar.github.io\\content\\notes\\StableDoldKan.md",
+    "origin": "content\\notes\\StableDoldKan.md",
     "source": "\\coprod \\partial \\Delta^n \\ar[r] \\ar[dr,phantom,pos = 0.8,\"\\ulcorner\"] \\ar[d] & \\operatorname{sk}_{n-1} X \\ar[d] \\\\\n    \\coprod \\Delta^n \\ar[r] & \\operatorname{sk}_n X.",
     "svg": "generated/tikzcd/a6d1efa9e71733fdeee8874d69a7a0101031b6d0.svg",
-    "updated": "2026-04-24T23:10:14+02:00"
+    "updated": "2026-12-23T13:12:31+08:00"
   },
   "a820c0f2e4c21ca07fa579b8d58013c8fd7e986b": {
     "kind": "shortcode",
@@ -463,10 +477,10 @@
   },
   "b514e72b0230173086ecbc9a95b5ef73a84ad888": {
     "kind": "shortcode",
-    "origin": "content/notes/Animation.md",
+    "origin": "content\\notes\\Animation.md",
     "source": "X \\ar[r,\"f\"] \\ar[d] \\ar[dr,phantom,very near end,\"\\ulcorner\"] & Y \\ar[d] \\\\\n0 \\ar[r] & \\operatorname{coker}(f)",
     "svg": "generated/tikzcd/b514e72b0230173086ecbc9a95b5ef73a84ad888.svg",
-    "updated": "2026-12-19T01:00:28+08:00"
+    "updated": "2026-12-23T13:12:31+08:00"
   },
   "b70596f417b0623ba85cbff8544714f95f86532f": {
     "kind": "shortcode",
@@ -491,10 +505,10 @@
   },
   "c611edec03d3152b81975d858c110c4efb029be0": {
     "kind": "shortcode",
-    "origin": "content/notes/StableDoldKan.md",
+    "origin": "content\\notes\\StableDoldKan.md",
     "source": "{(0,[-1])} & {(1,[-1])} & {(2,[-1])} & \\cdots \\\\\n    {(0,[0])}  & {(1,[0])}  & {(2,[0])}  & \\cdots \\\\\n               & {(1,[1])}  & {(2,[1])}  & \\cdots \\\\\n               &            & {(2,[2])}  & \\cdots\n    \\arrow[from=1-3, to=1-4]\n    \\arrow[from=1-2, to=1-3]\n    \\arrow[from=1-1, to=1-2]\n    \\arrow[from=2-3, to=1-3]\n    \\arrow[from=2-3, to=2-4]\n    \\arrow[from=2-3, to=3-3]\n    \\arrow[from=2-2, to=1-2]\n    \\arrow[from=2-2, to=2-3]\n    \\arrow[from=2-2, to=3-2]\n    \\arrow[from=2-1, to=1-1]\n    \\arrow[from=2-1, to=2-2]\n    \\arrow[shift left=3, from=3-3, to=2-3]\n    \\arrow[shift right=3, from=3-3, to=2-3]\n    \\arrow[from=3-3, to=3-4]\n    \\arrow[shift right=2, from=3-3, to=4-3]\n    \\arrow[shift left=2, from=3-3, to=4-3]\n    \\arrow[shift left=3, from=3-2, to=2-2]\n    \\arrow[shift right=3, from=3-2, to=2-2]\n    \\arrow[from=3-2, to=3-3]\n    \\arrow[shift left=4, from=4-3, to=3-3]\n    \\arrow[shift right=4, from=4-3, to=3-3]\n    \\arrow[from=4-3, to=3-3]\n    \\arrow[from=4-3, to=4-4]",
     "svg": "generated/tikzcd/c611edec03d3152b81975d858c110c4efb029be0.svg",
-    "updated": "2026-12-17T01:42:21+08:00"
+    "updated": "2026-12-23T13:12:31+08:00"
   },
   "c6e799820a5930de032fee87f6e806208309a751": {
     "kind": "shortcode",
@@ -533,10 +547,10 @@
   },
   "d9ee0a1371fc71badedbfed89787769906c7c4b4": {
     "kind": "shortcode",
-    "origin": "content/notes/StableDoldKan.md",
+    "origin": "content\\notes\\StableDoldKan.md",
     "source": "\\mathrm{Ch}_{\\geq 0}(\\mathcal{A}) \\ar[r,\"\\mathrm{DK}\"] \\ar[d,\"y\"] & \\mathsf{Fun}(\\Delta^{\\mathrm{op}},\\mathcal{A}) \\ar[d,\"y\"]\\\\\n    \\mathrm{Ch}_{\\geq 0}(\\mathcal{A}') \\ar[r,\"\\mathrm{DK}\"] & \\mathsf{Fun}(\\Delta^{\\mathrm{op}},\\mathcal{A}').",
     "svg": "generated/tikzcd/d9ee0a1371fc71badedbfed89787769906c7c4b4.svg",
-    "updated": "2026-12-17T13:35:32+08:00"
+    "updated": "2026-12-23T13:12:31+08:00"
   },
   "dd6ed5ad9feb11fa2939fbd0d5fedd6c047c7b10": {
     "kind": "shortcode",
@@ -582,10 +596,10 @@
   },
   "f4a6b1f59ceb41467e1524b4265b38de7f799d9a": {
     "kind": "shortcode",
-    "origin": "content/notes/StableDoldKan.md",
+    "origin": "content\\notes\\StableDoldKan.md",
     "source": "{\\mathcal{C}} \\ar[r,shift left=3,\"L\"]\\ar[r,phantom,\"\\bot\"] & \\mathrm{Mod}_A(\\mathcal{C}) \\ar[l,shift left=3,\"U\"]",
     "svg": "generated/tikzcd/f4a6b1f59ceb41467e1524b4265b38de7f799d9a.svg",
-    "updated": "2026-12-17T13:35:32+08:00"
+    "updated": "2026-12-23T13:12:31+08:00"
   },
   "f5acf0960d0d82e3ed5bc53d0642cd0629fe06c8": {
     "kind": "shortcode",

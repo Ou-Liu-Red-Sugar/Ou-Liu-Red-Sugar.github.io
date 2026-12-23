@@ -52,13 +52,18 @@ online:
     order: 8
     en: A presheaf on free groups preserves finite products, with no group axioms assumed. Where do the group laws come from, and what happens when sets become anima?
     zh: 自由群上的一个预层只要求保持有限乘积，群公理从何而来？把集合换成生象又会得到什么？
+  TraceToTHH:
+    subject: algebra
+    order: 9
+    en: Rewrite the trace of a matrix via duality in a symmetric monoidal category. Why do spans and spectral geometry turn it into a circle and lead straight to THH?
+    zh: 把方阵的迹改写成对称幺半范畴里的余求值与求值，放进伸展范畴与谱几何为什么会算出圆周，又怎样一路推出 THH？
   BrownianMotion:
     subject: probability
-    order: 9
+    order: 12
     en: How should a random walk’s step size change as the time between steps shrinks?
     zh: 在二叉树上走得越来越快，每一步要缩短多少，才能得到 Brown 运动？
   BinomialToBlackScholes:
     subject: probability
-    order: 11
+    order: 13
     en: Build a replicating portfolio on a binomial tree, then compare the option price and its curvature as the steps shrink.
     zh: 在二叉树上配出复制组合，再把步长缩短，观察期权价格和曲率怎样变化。
