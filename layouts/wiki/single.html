@@ -123,7 +123,7 @@
       <aside class="w-stub-note">{{ if $zh }}本词条目前为核心定义与记号占位，具体算例、性质与跨篇推导将在后续迭代中补齐。{{ else }}Placeholder entry recording the core definition and notation; worked examples and properties will be expanded incrementally.{{ end }}</aside>
     {{ end }}
     </div>
-    <aside class="w-margin" id="sources" aria-label="{{ if $zh }}站内出处与相关词条{{ else }}Site sources and related entries{{ end }}">
+    <aside class="w-margin" id="sources" aria-label="{{ if $zh }}出处与相关词条{{ else }}Sources and related entries{{ end }}">
       {{ if $entry.locs }}
       <section class="m-loc">
         <h2><a href="{{ $root }}">{{ if $zh }}几何生象{{ else }}The Anima of Geometry{{ end }}</a></h2>
@@ -159,6 +159,24 @@
           {{ range . }}{{ $tag := index $lib.tags .tag }}
             <p><a href="{{ $root }}read/{{ with .step }}?step={{ . }}{{ end }}#{{ .tag }}">{{ if not $tag.vol }}I{{ else }}II{{ end }} · {{ index (index $lib.index.kinds $tag.kind) $lang }} {{ $tag.num }}{{ with .step }} · {{ if $zh }}第 {{ . }} 步{{ else }}Step {{ . }}{{ end }}{{ end }}</a> {{ index .note $lang | safeHTML }}</p>
           {{ end }}
+        </section>
+      {{ end }}
+      {{- $references := where $lib.references (printf "entries.%s" $slug) "ne" nil -}}
+      {{ with $references }}
+        <section class="w-references">
+          <details>
+            <summary>{{ if $zh }}参考文献{{ else }}References{{ end }}</summary>
+            {{ range $work := . }}
+              <div class="m-cite">
+                <span lang="{{ .lang }}">{{ .author }}, <cite>{{ .title }}</cite></span>
+                <div class="w-cite-tools">
+                  {{ range index .entries $slug }}
+                    <a href="{{ $work.url }}#page={{ .page }}" hreflang="{{ $work.lang }}" target="_blank" rel="noopener">{{ .locator }} · PDF {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
+                  {{ end }}
+                </div>
+              </div>
+            {{ end }}
+          </details>
         </section>
       {{ end }}
       <nav class="m-related" aria-label="{{ if $zh }}相关词条{{ else }}Related entries{{ end }}">

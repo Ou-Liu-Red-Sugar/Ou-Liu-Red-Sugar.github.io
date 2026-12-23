@@ -1,0 +1,20 @@
+- title: Yet another introduction to ∞-categories
+  author: Rune Haugseng
+  url: https://runegha.folk.ntnu.no/naivecat_web.pdf
+  lang: en
+  entries:
+    category:
+      - { page: 32, locator: "§§ 2.3–2.5" }
+    functor:
+      - { page: 41, locator: "2.7.1" }
+      - { page: 43, locator: "2.7.6" }
+    orthogonality-and-lifting:
+      - { page: 35, locator: "§§ 2.4–2.7" }
+    bifibration:
+      - { page: 83, locator: "§§ 4.3–4.4" }
+    yoneda-lemma:
+      - { page: 81, locator: "4.2.1" }
+      - { page: 137, locator: "7.3.4" }
+    join-and-cone:
+      - { page: 89, locator: "5.1.2" }
+      - { page: 90, locator: "5.1.5" }

@@ -662,14 +662,14 @@ caption: $Q^2$ 中的二阶上闭链填充：道路 $h\colon d^1(x) \simeq d^0(x
 \end{tikzpicture}
 
 @ diagram 1
-caption: 常值图表发出的锥 $\eta \colon \Delta T \to D$ 将顶点 $T$ 的投射态射同底图表 $D(i) \to D(j) \to D(k)$ 的复合三角形相容绑定。¦A cone $\eta \colon \Delta T \to D$ from a constant diagram binds projections out of $T$ coherently to the composite triangle $D(i) \to D(j) \to D(k)$.
+caption: 锥的各条边 $\eta_i\colon T\to D(i)$ 是自然变换 $\Delta T\to D$ 的分量。¦The legs $\eta_i\colon T\to D(i)$ of the cone are the components of a natural transformation $\Delta T\to D$.
 \begin{tikzcd}[row sep=2.4em, column sep=2.8em]
 & T \arrow[dl, "\eta_i"'] \arrow[d, "\eta_j" description] \arrow[dr, "\eta_k"] & \\
 D(i) \arrow[r, "{D(\alpha)}"] \arrow[rr, bend right=24, "{D(\beta \circ \alpha)}"'] & D(j) \arrow[r, "{D(\beta)}"] & D(k)
 \end{tikzcd}
 
 @ diagram 2
-caption: 在生象范畴 $\mathsf{An}$ 中，四条边界箭头完全相同的方块仍可填入同伦类不同的内部同伦面 $h_0$ 与 $h_1$，给出不等价的图表 $[1] \times [1] \to \mathsf{An}$。¦In $\mathsf{An}$, identical boundary arrows around a square still admit interior homotopy fillers $h_0$ and $h_1$ with distinct classes in $\pi_2(S^2) \cong \mathbb{Z}$, yielding inequivalent diagrams $[1] \times [1] \to \mathsf{An}$.
+caption: 固定四条边后，$h_0$ 和 $h_1$ 仍可代表不同的填充。¦With all four edges fixed, $h_0$ and $h_1$ can still represent distinct fillings.
 \begin{tikzpicture}[>=stealth, scale=1.0]
   \fill[teal!8, rounded corners=3pt] (0.25,0.25) rectangle (3.75,2.55);
   \node (TL) at (0,2.8) {$S^1$};
@@ -939,7 +939,7 @@ X_{10} \arrow[r, "f'"'] & X_{11}
 \end{tikzcd}
 
 @ infinity-one-category 1
-caption: Segal 复合公理：首尾相接态射 $(f,g)$ 在可缩选择下唯一填出交换三角形 $\sigma\colon [2]\to\mathcal C$¦Segal composition axiom: composable morphisms $(f,g)$ fill uniquely up to contractible choice into a triangle $\sigma\colon [2]\to\mathcal C$
+caption: 固定两条短边 $f,g$ 后，长边和填充三角形的同伦一起确定了复合。¦With the short edges $f,g$ fixed, the long edge and the homotopy filling the triangle specify a composite.
 \begin{tikzcd}[column sep=2.6em, row sep=2.3em]
 & y \arrow[dr, "g"] & \\
 x \arrow[ur, "f"] \arrow[rr, dashed, "g\circ f = d_1^*(\sigma)"', ""{name=B, above}] & & z
@@ -947,7 +947,7 @@ x \arrow[ur, "f"] \arrow[rr, dashed, "g\circ f = d_1^*(\sigma)"', ""{name=B, abo
 \end{tikzcd}
 
 @ infinity-one-category 1
-caption: 映射生象纤维积：沿端点求值固定起终点 $(x,y)$ 切出 $\operatorname{Map}_{\mathcal C}(x,y)$¦Mapping anima pullback: fixing endpoints $(x,y)$ along endpoint evaluation carves out $\operatorname{Map}_{\mathcal C}(x,y)$
+caption: 固定起点 $x$ 和终点 $y$，图中左上角的纤维就是 $\operatorname{Map}_{\mathcal C}(x,y)$。¦Fixing the source $x$ and target $y$ gives the fiber $\operatorname{Map}_{\mathcal C}(x,y)$ at the upper left.
 \begin{tikzcd}[column sep=2.8em, row sep=2.3em]
 \operatorname{Map}_{\mathcal C}(x,y) \arrow[r] \arrow[d] \arrow[dr, phantom, "\lrcorner", very near start] & \operatorname{Map}([1],\mathcal C) \arrow[d, "{(d_1^*,d_0^*)}"] \\
 * \arrow[r, "{(x,y)}"'] & \mathcal C^\simeq \times \mathcal C^\simeq
@@ -1665,14 +1665,14 @@ caption: 平凡群作用：纤维两点断开且各自携带二阶稳定子环�
 \end{tikzpicture}
 
 @ yoneda-lemma 3
-caption: Yoneda 自然性方块：追踪左上角 $\operatorname{id}_X\in h_X(X)$ 的两条复合路径，迫使 $\eta_T(f)=P(f)(\eta_X(\operatorname{id}_X))$¦Yoneda naturality square: chasing $\operatorname{id}_X\in h_X(X)$ along both routes forces $\eta_T(f)=P(f)(\eta_X(\operatorname{id}_X))$
+caption: 左上角的 $\operatorname{id}_X$ 沿 $f$ 拉回得到 $f$，沿 $\eta_X$ 映到 $P(X)$ 中的点 $u$。¦The identity $\operatorname{id}_X$ at the upper left pulls back along $f$ to $f$ and maps under $\eta_X$ to a point $u$ of $P(X)$.
 \begin{tikzcd}[column sep=3.8em, row sep=2.5em]
 \operatorname{id}_X \in h_X(X) \arrow[r, "\eta_X"] \arrow[d, "{h_X(f) = -\circ f}"'] & P(X) \ni \eta_X(\operatorname{id}_X) \arrow[d, "P(f)"] \\
 f \in h_X(T) \arrow[r, "\eta_T"'] & P(T) \ni \eta_T(f)
 \end{tikzcd}
 
 @ yoneda-lemma extra-1
-caption: 高阶 Yoneda 提升机制：始对象包含为左零伦态射，左纤维化 $E_P\to\mathcal C^{\mathrm{op}}$ 对纤维点 $u\in(E_P)_X$ 有可缩唯一延拓¦Higher Yoneda lifting: initial-object inclusion is left anodyne, giving a contractibly unique lift $\widetilde{\eta}$ for each $u\in(E_P)_X$
+caption: 上边选出 $u\in P(X)$，虚线给出的截面把每个 $f\colon T\to X$ 送到 $P(f)(u)$。¦The top arrow picks $u\in P(X)$. The dashed lift gives a section sending each $f\colon T\to X$ to $P(f)(u)$.
 \begin{tikzcd}[column sep=3.4em, row sep=2.4em]
 \{\operatorname{id}_X\} \arrow[r, "u"] \arrow[d, hook, "\text{«始对象¦initial»}"'] & E_P \arrow[d, "q"] \\
 (\mathcal C_{/X})^{\mathrm{op}} \arrow[ur, dashed, "\widetilde{\eta}" description] \arrow[r, "p"'] & \mathcal C^{\mathrm{op}}
@@ -1985,7 +1985,7 @@ caption: 正交性 $\ell \perp r$ 的双重读法：左图外框交换时斜向�
 \end{tikzcd}
 
 @ orthogonality-and-lifting 2
-caption: 更换左侧测试映射 $\ell$ 一次刻画三类函子：边界 $\partial[1]\hookrightarrow[1]$ 对应全忠实，坍缩 $[1]\to[0]$ 对应保守函子，起点 $\{0\}\hookrightarrow[1]$ 对应左纤维化¦Varying the left test map $\ell$ characterizes three functor classes at once: $\partial[1]\hookrightarrow[1]$ for full faithfulness, $[1]\to[0]$ for conservativity, and $\{0\}\hookrightarrow[1]$ for left fibrations
+caption: 左图固定两个端点，中图给定一条在 $F$ 下变成等价的态射，右图只固定起点。左纤维化还要求右图的提升与参数相容。¦The first square fixes both endpoints, the second specifies a morphism that becomes invertible under $F$, and the third fixes only the source. For a left fibration the last lift must also be compatible with parameters.
 \begin{tikzpicture}[>=Latex, font=\small]
   \foreach \dx/\head/\topnode/\botnode/\tmap/\bmap/\dmap in {
     0/{\text{«全忠实¦Fully faithful»}}/{\{0,1\}}/{[1]}/{X,Y}/{FX\to FY}/{X\to Y},
@@ -2009,13 +2009,13 @@ caption: 更换左侧测试映射 $\ell$ 一次刻画三类函子：边界 $\par
 \end{tikzpicture}
 
 @ orthogonality-and-lifting extra-1
-caption: 相容逆单元 $E = * \amalg_{\{0<2\}} [3] \amalg_{\{1<3\}} * \simeq [0]$ 的粘合结构：$g\circ f\simeq\operatorname{id}_X$ 与 $h\circ g\simeq\operatorname{id}_Y$ 将 $[3]$ 的两条跨步复合坍缩，使 $(\partial[1]\hookrightarrow[1])\perp F$ 直接推出 $([1]\to[0])\perp F$¦Structure of the coherent-inverse cell $E = * \amalg_{\{0<2\}} [3] \amalg_{\{1<3\}} * \simeq [0]$: collapsing $g\circ f\simeq\operatorname{id}_X$ and $h\circ g\simeq\operatorname{id}_Y$ turns $(\partial[1]\hookrightarrow[1])\perp F$ directly into $([1]\to[0])\perp F$
+caption: 中间的 $g$ 有右逆 $f$ 和左逆 $h$。由 $h\simeq h\circ(g\circ f)\simeq(h\circ g)\circ f\simeq f$ 可知，二者给出同一个逆态射类。¦The middle arrow $g$ has a right inverse $f$ and a left inverse $h$. Since $h\simeq h\circ(g\circ f)\simeq(h\circ g)\circ f\simeq f$, they represent the same inverse in the homotopy category.
 \begin{tikzcd}[column sep=3.4em, row sep=2.3em]
 0 \arrow[r, "f"] \arrow[rr, bend left=26, draw=teal!65!black, text=teal!65!black, "{g\circ f \simeq \operatorname{id}}"] & 1 \arrow[r, draw=red!62!black, text=red!62!black, "g"'] \arrow[rr, bend right=26, draw=teal!65!black, text=teal!65!black, "{h\circ g \simeq \operatorname{id}}"'] & 2 \arrow[r, "h"] & 3
 \end{tikzcd}
 
 @ bifibration 1
-caption: 箭头双纤维化 $(s,t)\colon\operatorname{Ar}(\mathcal C)\to\mathcal C\times\mathcal C$：固定终点切出右纤维化 $\mathcal C_{/Y}\to\mathcal C$，沿 $v\colon Y\to Y'$ 协变推出并经直化一步生成双变元映射函子与 Yoneda 嵌入¦The arrow bifibration $(s,t)\colon\operatorname{Ar}(\mathcal C)\to\mathcal C\times\mathcal C$: fixing targets cuts out right fibrations $\mathcal C_{/Y}\to\mathcal C$ pushed forward covariantly along $v\colon Y\to Y'$, straightening to $\operatorname{Map}_{\mathcal C}(-,-)$ and the Yoneda embedding
+caption: 固定终点 $Y$ 得到俯范畴 $\mathcal C_{/Y}$。沿 $v\colon Y\to Y'$ 后复合，就把 $f\colon X\to Y$ 送到 $v\circ f$。¦Fixing the target $Y$ gives the slice $\mathcal C_{/Y}$. Postcomposing with $v\colon Y\to Y'$ sends $f\colon X\to Y$ to $v\circ f$.
 \begin{tikzcd}[column sep=3.8em, row sep=2.4em]
 \mathcal{C}_{/Y} \arrow[r, "v_*"] \arrow[d, hook] & \mathcal{C}_{/Y'} \arrow[d, hook] & \\
 \operatorname{Ar}(\mathcal{C}) \arrow[r, equal] \arrow[d, "{(s,t)}"'] & \operatorname{Ar}(\mathcal{C}) \arrow[d, "t"] \arrow[r, "\operatorname{St}", dashed, draw=teal!65!black, text=teal!65!black] & {\operatorname{Fun}(\mathcal{C}^{\mathrm{op}}\times\mathcal{C},\mathsf{An})} \\
@@ -2023,21 +2023,21 @@ caption: 箭头双纤维化 $(s,t)\colon\operatorname{Ar}(\mathcal C)\to\mathcal
 \end{tikzcd}
 
 @ bifibration 2
-caption: 伴随的逗号双纤维化刻画：单位 $\eta\colon\operatorname{id}_{\mathcal C}\to GF$ 在基底 $\mathcal C\times\mathcal D$ 上诱导范畴等价 $\Phi_\eta\colon(F\downarrow\mathcal D)\xrightarrow{\sim}(\mathcal C\downarrow G)$，求逆即自动生成 $\varepsilon$ 与全部高阶三角同伦¦Comma-bifibration characterization of an adjunction: a unit $\eta\colon\operatorname{id}_{\mathcal C}\to GF$ induces an equivalence $\Phi_\eta\colon(F\downarrow\mathcal D)\xrightarrow{\sim}(\mathcal C\downarrow G)$ over $\mathcal C\times\mathcal D$, whose inverse furnishes $\varepsilon$ and all higher triangle coherences
+caption: 给定伴随 $F\dashv G$，单位 $\eta$ 把 $a\colon FX\to Y$ 对应到 $G(a)\circ\eta_X\colon X\to GY$。¦For $F\dashv G$, the unit $\eta$ sends $a\colon FX\to Y$ to its adjunct $G(a)\circ\eta_X\colon X\to GY$.
 \begin{tikzcd}[column sep=3.8em, row sep=2.4em]
 (F \downarrow \mathcal{D}) \arrow[rr, draw=teal!65!black, text=teal!65!black, "{\Phi_\eta\colon (X,Y,a)\mapsto(X,Y,G(a)\circ\eta_X)}", "\sim"'] \arrow[dr, "{(p,q)}"'] & & (\mathcal{C} \downarrow G) \arrow[dl, "{(p',q')}"] \\
 & \mathcal{C} \times \mathcal{D} &
 \end{tikzcd}
 
 @ join-and-cone 1
-caption: 范畴联接 $\mathcal A\star\mathcal B$ 的双重推出柱构造：把连接柱 $\mathcal A\times[1]\times\mathcal B$ 的顶底两端分别坍缩为 $\mathcal A$ 与 $\mathcal B$，特化 $\mathcal A=\{-\infty\}$ 即拼出左锥范畴 $\mathcal I^\lhd=\{-\infty\}\star\mathcal I$¦Double-pushout cylinder construction of the join $\mathcal A\star\mathcal B$: collapsing the two ends of $\mathcal A\times[1]\times\mathcal B$ onto $\mathcal A$ and $\mathcal B$ builds $\mathcal A\star\mathcal B$, specializing at $\mathcal A=\{-\infty\}$ to the left cone $\mathcal I^\lhd=\{-\infty\}\star\mathcal I$
+caption: 令左端的 $\mathcal A$ 为单点范畴，右端的 $\mathcal B$ 为 $\mathcal I$，就得到添了始对象的 $\mathcal I^\lhd$。¦Taking $\mathcal A=*$ and $\mathcal B=\mathcal I$ gives $\mathcal I^\lhd$, the result of adjoining an initial object to $\mathcal I$.
 \begin{tikzcd}[column sep=3.0em, row sep=2.4em]
 \mathcal{A}\times\{0\}\times\mathcal{B} \arrow[r, hook] \arrow[d, "\mathrm{pr}_1"'] & \mathcal{A}\times [1]\times\mathcal{B} \arrow[d] & \mathcal{A}\times\{1\}\times\mathcal{B} \arrow[l, hook'] \arrow[d, "\mathrm{pr}_3"] \\
 \mathcal{A} \arrow[r, hook] & \mathcal{A} \star \mathcal{B} \arrow[ul, phantom, "\ulcorner", very near start] \arrow[ur, phantom, "\llcorner", very near start] & \mathcal{B} \arrow[l, hook']
 \end{tikzcd}
 
 @ join-and-cone 3
-caption: 锥范畴 $\mathcal C_{/D}$ 的拉回切片定义：沿常值图表函子 $\Delta$ 拉回 $\operatorname{Fun}(\mathcal I,\mathcal C)_{/D}$，极限锥 $(L,\lambda)$ 恰为 $\mathcal C_{/D}$ 中的终对象¦Pullback definition of the cone category $\mathcal C_{/D}$: pulling back $\operatorname{Fun}(\mathcal I,\mathcal C)_{/D}$ along $\Delta$ exhibits any limit cone $(L,\lambda)$ as a terminal object of $\mathcal C_{/D}$
+caption: 沿 $\Delta$ 拉回，选出的正是从常值图表 $\Delta T$ 到 $D$ 的自然变换。¦Pullback along $\Delta$ selects natural transformations from constant diagrams $\Delta T$ to $D$.
 \begin{tikzcd}[column sep=3.6em, row sep=2.4em]
 \mathcal{C}_{/D} \arrow[r] \arrow[d, "U_D"'] \arrow[dr, phantom, "\lrcorner", very near start] & \operatorname{Fun}(\mathcal{I},\mathcal{C})_{/D} \arrow[d, "s"] \\
 \mathcal{C} \arrow[r, "\Delta"'] & \operatorname{Fun}(\mathcal{I},\mathcal{C})

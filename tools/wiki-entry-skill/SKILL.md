@@ -26,13 +26,16 @@ Within `definition`, `example`, `properties`, `connections`, and `tools/anima/su
 - Use `¶• **Heading**：...` for unordered bullet points and `¶1. **Step**：...` for ordered numbered lists (`¶` separates blocks inside a single `zh` or `en` line).
 - Add companion vector `tikz-cd` commutative diagrams or `TikZ` schematics in `tools/anima/diagrams/<subject>.txt` (`@ <slug> <slot>`, optional `caption: zh¦en`, followed by `\begin{tikzcd}...\end{tikzcd}` or `\begin{tikzpicture}...\end{tikzpicture}`), compiled via `python tools/anima/wiki_diagrams.py`.
 
-## Higher categories and animae as a working language
+## Higher categories and animae
 
-Follow Rune Haugseng's *Yet another introduction to $\infty$-categories* (`https://runegha.folk.ntnu.no/naivecat_web.pdf`) and Bastiaan Cnossen's *Stable Homotopy Theory and Higher Algebra* (`https://animarium.org/stable-homotopy-higher-algebra/`), keeping the terminology and notation of *The Anima of Geometry* (`生象` $\mathsf{An}$, `范畴` $\mathsf{Cat}$, `\operatorname{Map}_{\mathcal C}(x,y)`):
-- Present $(\infty,1)$-categories (called simply *categories* in *The Anima of Geometry*) and animae ($\mathsf{An}$) model-independently, always explaining the concrete mechanism clearly:
-  - Replace morphism sets by mapping animae $\operatorname{Map}_{\mathcal C}(x,y)\in\mathsf{An}$ (cut out as fibers of $(s,t)\colon\operatorname{Ar}(\mathcal C)\to\mathcal C\times\mathcal C$ where $\operatorname{Ar}(\mathcal C)=\operatorname{Fun}([1],\mathcal C)$), strict equality of morphisms by specified homotopies $g\circ f\simeq h$, and uniqueness by contractibility ($\simeq *$).
-  - Deduce categorical results from Haugseng's transparent working facts on $\mathsf{Cat}$ — internal functor categories $\operatorname{Fun}(\mathcal C,\mathcal D)$, the adjoint triple $|{-}|\dashv\iota\dashv(-)^\simeq$ between $\mathsf{An}$ and $\mathsf{Cat}$ (where $|\mathcal C|=\operatorname{colim}_{[n]\in\mathbb{\Delta}^{\mathrm{op}}}\mathcal C_n$ is the geometric realization of $\mathcal C$ viewed as its complete Segal simplicial anima), Segal gluing $[2]\simeq[1]\amalg_{[0]}[1]$, the contractible coherent-inverse cell $E\simeq *$, equivalence detection on cores and arrow animae, orthogonality $\ell\perp r$, bifibrations, cone slices / joins $\mathcal I^\lhd$, and Straightening / Unstraightening as an explicit black box — leaving simplicial horn-chasing or complete Segal space verifications to model-comparison entries.
-- Do **not** frame entries around Cisinski–Cnossen–Walde *synthetic category theory* (`综合范畴论`) meta-axioms, unexplained cube-chasing, subscripted HoTT identity-type notation `(x =_X y)` (write $\operatorname{Map}_X(x,y)$, $\operatorname{Path}_X(x,y)=\{x\}\times_X\{y\}$, $\Omega_x X$, or $f\simeq g$ instead), or repetitive parenthetical disclaimers about quasicategories and Kan complexes outside entries that specifically compare concrete models.
+Keep the notation of *The Anima of Geometry*. Here 范畴 means an $(\infty,1)$-category, $\mathsf{Cat}$ denotes the category of small categories, and $\mathsf{An}$ the category of small animae (生象).
+
+- Start with the construction or question in the entry. Introduce a tool where it is used, specify what it acts on and say what it gives. For example, to recover the element corresponding to $\alpha:h_X\to P$, evaluate $\alpha_X$ at $\operatorname{id}_X$. A list of tools leaves this step unexplained.
+- Write $\operatorname{Map}_{\mathcal C}(x,y)$ for a mapping anima, $f\simeq g$ for a homotopy, and $\operatorname{Path}_X(x,y)=\{x\}\times_X\{y\}$ or $\Omega_x X$ for path or loop animae. Specify which space of choices is contractible when uniqueness matters.
+- Discuss a model when the construction uses it or when comparing presentations. Translate *model-independent* as 模型无关. In a comparison, identify the construction that stays equivalent and the presentations being compared.
+- Retain standard mathematical names. Put lecture titles, authors and section numbers in the references. For a PDF, add the entry slug and its verified page numbers and locators under the work in `data/anima/references.yaml`. These links appear under 出处与相关 → 参考文献. Avoid using the lecturer's name or a methodological label as an entry heading, a premise, or a substitute for an argument.
+
+References for authors: [Rune Haugseng, *Yet another introduction to $\infty$-categories*](https://runegha.folk.ntnu.no/naivecat_web.pdf) and [Bastiaan Cnossen, *Stable Homotopy Theory and Higher Algebra*](https://animarium.org/stable-homotopy-higher-algebra/).
 
 ## Checking the result
 
