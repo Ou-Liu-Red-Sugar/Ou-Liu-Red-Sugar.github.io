@@ -1,0 +1,26 @@
+# Public changes, dated by publication on this site (UTC+8). Keep personal
+# details, tooling, styling changes and private drafts out of the digest.
+- date: "2026-12-24"
+  path: fieldnotes/register/
+  zh: 田野笔记的公司登记表增至 227 条
+  en: Fieldnotes now covers 227 companies and brands
+- date: "2026-12-23"
+  path: wiki/conditional-expectation/
+  zh: 掷一枚骰子，从条件期望算出条件概率
+  en: A die roll connects conditional expectation and probability
+- date: "2026-12-23"
+  path: wiki/portfolio-beta/
+  zh: 换掉一只股票，组合的 β 会变多少？
+  en: How swapping one stock changes a portfolio’s beta
+- date: "2026-12-23"
+  path: wiki/perpetual-futures/
+  zh: 永续合约靠什么贴近现货价？
+  en: What keeps a perpetual contract near the spot price?
+- date: "2026-12-23"
+  path: notes/from-trace-to-thh/
+  zh: 从线性代数的迹到拓扑 Hochschild 同调
+  en: From the matrix trace to topological Hochschild homology
+- date: "2026-12-23"
+  path: wiki/lebesgue-integral/
+  zh: 从 Lebesgue 积分到函数空间
+  en: From the Lebesgue integral to function spaces

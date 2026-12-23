@@ -1,0 +1,50 @@
+[
+  {
+    "file": "trefoil",
+    "angles": [15, -15, 11],
+    "radius": 0.56,
+    "ribs": 128,
+    "lanes": 29,
+    "source": "TrefoilKnot",
+    "zh": {
+      "name": "三叶结",
+      "text": "沿着绳子走一圈。遇到第一处交叉时从上面跨过，下一处就从下面穿过。转动这个结，图上的交叉点会变多。要把三叶结画在纸上，最少得有三处交叉。"
+    },
+    "en": {
+      "name": "Trefoil knot",
+      "text": "Follow the strand around all three lobes. It goes over, then under, then over again. Turning the knot can reveal extra crossings. Three is the fewest you can draw."
+    }
+  },
+  {
+    "file": "figure-eight",
+    "angles": [0, 0, -13],
+    "radius": 0.265,
+    "ribs": 152,
+    "lanes": 19,
+    "source": "FigureEightKnot",
+    "zh": {
+      "name": "八字结",
+      "text": "一笔写个 8，笔画只交叉一次。八字结也是一根绳子首尾相接，可无论怎么摆，画在纸上至少要有四处交叉。转一转，看看哪些绳段又叠到了一起。"
+    },
+    "en": {
+      "name": "Figure-eight knot",
+      "text": "Write an 8 in one stroke and the line crosses itself once. This knot takes at least four crossings. Turn it and watch which parts of the same strand come into view."
+    }
+  },
+  {
+    "file": "hopf",
+    "angles": [45, 20, -18],
+    "radius": 0.43,
+    "ribs": 76,
+    "lanes": 27,
+    "source": "HopfLink",
+    "zh": {
+      "name": "Hopf 链环",
+      "text": "顺着一个环走一圈，你会回到起点，怎么也走不到另一个环上。这两个环像链条里相邻的两节一样套在一起。看图上的两处交叉，同一个环一处在前，一处在后。"
+    },
+    "en": {
+      "name": "Hopf link",
+      "text": "Trace either ring all the way around. You’ll never reach the other one. The two rings fit together like links in a chain. In the starting view, each passes in front of the other once."
+    }
+  }
+]

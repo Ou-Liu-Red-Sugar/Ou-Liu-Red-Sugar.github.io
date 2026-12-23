@@ -1,6 +1,6 @@
 ---
 title: "关于"
-description: "刘欧的学习经历、投资学笔记的写作方式与联系方式."
+description: "刘欧的经历、投资学笔记的写作方式与联系方式。"
 translationKey: "about"
 layout: about
 math: false
@@ -11,6 +11,9 @@ ShowBreadCrumbs: false
 hideAuthor: true
 focus: ["基本面投资", "家族资产管理", "代数几何与同伦论", "与 Agent 协作写作"]
 timeline:
+  - when: "2027"
+    upcoming: true
+    what: "即将出任某公司首席财务官（CFO）"
   - when: "2025–2026"
     what: "数学硕士"
     where: "雷根斯堡大学 Universität Regensburg"

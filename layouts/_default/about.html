@@ -14,8 +14,17 @@
     <aside class="about-aside">
       {{ with .Params.timeline }}
       <section class="about-card" aria-labelledby="about-timeline">
-        <h2 id="about-timeline">{{ if $zh }}经历{{ else }}Education{{ end }}</h2>
-        <ol class="timeline">{{ range . }}<li><time>{{ .when }}</time><strong>{{ .what }}</strong><span>{{ .where }}</span>{{ with .note }}<small>{{ . }}</small>{{ end }}</li>{{ end }}</ol>
+        <h2 id="about-timeline">{{ if $zh }}经历{{ else }}Experience and education{{ end }}</h2>
+        <ol class="timeline">
+          {{ range . }}
+          <li{{ if .upcoming }} class="is-upcoming"{{ end }}>
+            <time>{{ .when }}</time>
+            <strong>{{ .what }}</strong>
+            {{ with .where }}<span>{{ . }}</span>{{ end }}
+            {{ with .note }}<small>{{ . }}</small>{{ end }}
+          </li>
+          {{ end }}
+        </ol>
       </section>
       {{ end }}
       <section class="about-card" aria-labelledby="about-contact">

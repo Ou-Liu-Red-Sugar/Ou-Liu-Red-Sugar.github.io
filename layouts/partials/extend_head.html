@@ -1,3 +1,7 @@
+{{ if .IsHome }}
+  {{ $updates := partialCached "home/feed.html" . .Lang }}
+  <link rel="alternate" type="application/rss+xml" title="{{ if eq .Lang "zh" }}刘欧 · 最近更新{{ else }}Ou Liu · Recent changes{{ end }}" href="{{ $updates.Permalink }}">
+{{ end }}
 {{- /* Keep unchanged assets cacheable across builds. */ -}}
 <link rel="stylesheet" href="{{ partialCached "notebook/asset.html" "/css/custom.css" "/css/custom.css" }}">
 
