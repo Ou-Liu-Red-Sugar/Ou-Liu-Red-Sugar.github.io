@@ -1,0 +1,22 @@
+# Questions used on the front page. Volume names and counts come from the book.
+foundations:
+  zh: 买一股股票，买到了什么？回报从哪儿来？
+  en: What do you own when you buy a share, and where does the return come from?
+business_cash_base:
+  zh: 货卖出去了，钱什么时候才能收回来？
+  en: The sale is on the books. When does the cash arrive?
+business_depth:
+  zh: 销量多一成，利润怎么就翻倍了？
+  en: Why can a 10% rise in sales nearly double one company’s profit?
+financial_capital:
+  zh: 账上有利润，为什么还要借钱发工资？
+  en: Why might a profitable business have to borrow to make payroll?
+judgment:
+  zh: 按今天的股价买入，公司得赚多少才划算？
+  en: How much business would justify the price you pay today?
+portfolio_allocation:
+  zh: 买了十只股票，会不会还在押同一件事？
+  en: Could ten different stocks still be the same bet?
+agent_research:
+  zh: 公司说订单大增，谁的财报能作证？
+  en: One company reports a surge in orders. Whose accounts might confirm it?

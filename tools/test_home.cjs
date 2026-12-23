@@ -3,6 +3,8 @@ const assert = require("node:assert/strict");
 const { chromium, webkit } = require("playwright-core");
 const { open, origin, chrome } = require("./anima/test_reader.cjs");
 const { reading_route: route } = require("../data/notebook_map.json");
+const recent = require("../data/notebook.json").entries.filter(row => row.lang === "zh")
+  .sort((a, b) => b.revised.localeCompare(a.revised)).slice(0, 8);
 const catalog = require("../data/fieldnotes/catalog.json");
 const states = require("../data/fieldnotes/states.json");
 const wk = process.argv.includes("--webkit");
@@ -30,6 +32,66 @@ async function checkHeader(page) {
   assert(metrics[1] < 1 && metrics[2] < 1 && metrics[3] <= 0, "Nav/overflow " + metrics);
 }
 
+async function checkIllustrations(page) {
+  const reader = page.locator("[data-knot-reader]");
+  const caption = page.locator("[data-read-plate]");
+  await caption.press("Enter");
+  await reader.locator("[data-model-ready]").waitFor();
+  for (const [shape, count] of [["trefoil", 3], ["figure-eight", 4], ["hopf", 2]]) {
+    if (shape !== "trefoil") {
+      await reader.locator("[data-next-knot]").click();
+      await page.locator('.plate-print img[data-shape="' + shape + '"]:visible').waitFor();
+    }
+    assert.equal(await reader.locator("#knot-name").textContent(), await caption.locator("[data-plate-title]").textContent());
+    assert.equal(await reader.locator("[data-knot-reference]").getAttribute("href"), await caption.getAttribute("href"));
+    await reader.locator("[data-marks]").check();
+    await page.waitForFunction(n => document.querySelector("[data-total]").textContent.includes(n), count);
+    assert(await reader.evaluate(el => el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1),
+      "Knot figure and controls do not fit");
+    await reader.locator("[data-rotate]").press("End");
+    await page.waitForFunction(() => document.querySelector("[data-degrees]").value === "90°");
+    await reader.locator("[data-reset-knot]").click();
+    await page.waitForFunction(() => document.querySelector("[data-degrees]").value === "0°");
+  }
+  await page.keyboard.press("Escape");
+  await reader.waitFor({state:"hidden"});
+  assert(await caption.evaluate(el => document.activeElement === el), "Return focus to caption");
+}
+
+async function checkReading(page, lang) {
+  const questions = page.locator("#questions details");
+  assert(await questions.first().evaluate(el => el.open));
+  assert.equal(await questions.first().locator('a[href$="#COST"]').getAttribute("href"), "/" + lang + "/fieldnotes/register/#COST");
+  for (const question of (await questions.all()).slice(1)) {
+    await question.locator("summary").click();
+    assert(await question.locator("p").isVisible());
+    assert(await question.locator("a").count() >= 2);
+  }
+  const updates = page.locator("#updates");
+  await updates.locator("details summary").click();
+  const displayed = await updates.locator("li:visible a").evaluateAll(links => links.map(a => [a.href, a.querySelector("span").textContent]));
+  const feed = await updates.locator(".updates-rss").evaluate(async a => {
+    const xml = await (await fetch(a.href)).text();
+    const doc = new DOMParser().parseFromString(xml, "application/xml");
+    return [a.pathname, [...doc.querySelectorAll("channel > item")].map(el =>
+      [el.querySelector("link").textContent, el.querySelector("title").textContent])];
+  });
+  assert.deepEqual(feed, ["/" + lang + "/updates.xml", displayed]);
+}
+
+async function checkAbout(page, lang) {
+  await page.goto(origin + "/" + lang + "/about/#about-timeline");
+  await checkHeader(page);
+  const future = page.locator(".timeline li.is-upcoming");
+  assert.equal(await future.count(), 1);
+  assert.equal(await future.locator("time").textContent(), "2027");
+  assert.equal(await future.locator("span, small").count(), 0);
+  assert.match(await future.locator("strong").textContent(), lang === "zh" ? /^即将出任.*CFO/ : /^Incoming .*CFO/);
+  assert.equal(await future.evaluate(el => getComputedStyle(el).borderLeftStyle), "dashed");
+  assert(await page.locator(".timeline li:not(.is-upcoming)").evaluateAll(items =>
+    items.length > 0 && items.every(el => getComputedStyle(el).borderLeftStyle === "solid")));
+}
+
 async function checkHome(page, lang, width) {
   const $ = s => page.locator(s);
   const urls = [];
@@ -55,8 +117,13 @@ async function checkHome(page, lang, width) {
   await $('.plate-print img[src*="trefoil"]:visible').waitFor();
   assert.equal(await shown(), first);
   assert.deepEqual(await $(".home-directory").boundingBox(), dir, "Plate changed directory position");
+  assert(!urls.some(url => url.endsWith("/knots.js")));
+  await checkIllustrations(page);
   await $("[data-copy-email]").click();
   assert.equal(await page.evaluate(() => window.packet), await $("[data-copy-email]").getAttribute("data-copy-email"));
+
+  await checkReading(page, lang);
+  assert.equal(await $(".home-route a:visible").getAttribute("href"), route.steps[0].url);
 
   const search = $("[data-lookup]");
   await search.fill("楼门钥匙");
@@ -81,16 +148,23 @@ async function checkHome(page, lang, width) {
     await $('[data-home-panel="' + tab + '"]').waitFor();
     assert.equal(await trigger.getAttribute("aria-selected"), "true");
     assert.equal(await $("[data-home-panel]:visible").count(), 1);
+    if (tab === "recent") {
+      const ids = await $(".home-note-list li").evaluateAll(links => links.map(a => a.dataset.article));
+      assert.deepEqual(ids.sort(), recent.map(item => item.node_id).sort());
+      const dates = await $(".home-revision-date time").evaluateAll(times => times.map(t => t.dateTime));
+      assert.deepEqual(dates, [...new Set(recent.map(item => item.revised))]);
+    }
     if (tab === "graph") {
       await $('[data-hg-node="A"]').click();
       assert(await $("[data-hg-svg] path").count() > 1);
     }
   }
-  const saved = route.steps[0];
+  const saved = route.steps[3];
   await page.evaluate(step => localStorage.setItem("nb.last", JSON.stringify(step)), saved);
   await page.reload();
   await $(".home-resume").waitFor();
   assert.equal(await $(".home-resume").getAttribute("href"), saved.url);
+  assert.equal(await $(".home-route a:visible").getAttribute("href"), saved.url);
   assert(await $("[data-desk-next]").isHidden());
   await checkHeader(page);
 }
@@ -161,6 +235,7 @@ async function checkTree(page, lang, width) {
       const page = await open(browser, width, errors);
       try {
         await checkHome(page, lang, width);
+        await checkAbout(page, lang);
         await checkRegister(page, lang);
         await checkTree(page, lang, width);
         console.log(wk ? "WebKit" : "Chromium", width, lang, "OK");

@@ -75,6 +75,7 @@
 .contact-list { list-style:none; padding:0; }
 .timeline { list-style:none; margin:0; padding:0; }
 .timeline li { position:relative; margin:0; padding:0 0 16px 20px; border-left:1px solid var(--rule-strong); }
+.timeline li.is-upcoming { border-left-style:dashed; border-left-color:var(--muted-2); }
 .timeline li:last-child { padding-bottom:2px; border-left-color:transparent; }
 .timeline li::before { content:""; position:absolute; left:-4px; top:6px; width:7px; height:7px; border-radius:50%; background:var(--surface); box-shadow:0 0 0 1.5px var(--seal); }
 .timeline time { display:block; font-size:12px; letter-spacing:.04em; color:var(--muted); }

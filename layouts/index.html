@@ -41,6 +41,7 @@
   </section>
 
   <div class="home-wrap home-flow">
+    {{ partial "home/reading.html" . }}
     {{ if not $zh }}{{ partial "home/math-shelf.html" (dict "zh" $zh) }}{{ end }}
     {{ partial "home/fieldnotes.html" . }}
     {{ partial "home/notebook-band.html" (dict "zh" $zh) }}

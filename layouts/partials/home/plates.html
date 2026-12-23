@@ -1,26 +1,60 @@
 {{- $zh := eq .Lang "zh" -}}
-{{- $plates := slice
-  (dict "file" "trefoil" "zh" "三叶结" "en" "Trefoil knot")
-  (dict "file" "figure-eight" "zh" "八字结" "en" "Figure-eight knot")
-  (dict "file" "hopf" "zh" "Hopf 链环" "en" "Hopf link") -}}
+{{- $plates := site.Data.home.knots -}}
+{{- $first := index $plates 0 -}}
 <figure class="home-plate" data-plates aria-label="{{ if $zh }}扉页插图{{ else }}Frontispiece{{ end }}">
   <div class="plate-print">
     {{ range $i, $plate := $plates }}
       {{ $src := partial "notebook/asset.html" (printf "/notebook/frontispiece/%s.svg" .file) }}
+      {{ $label := index . $.Lang }}
       <img {{ if eq $i 0 }}src="{{ $src }}"{{ else }}data-src="{{ $src }}" hidden{{ end }}
-           width="480" height="324" alt="" data-plate-name="{{ if $zh }}{{ .zh }}{{ else }}{{ .en }}{{ end }}">
+           width="480" height="324" alt="" data-plate-name="{{ $label.name }}" data-shape="{{ .file }}"
+           data-angles="{{ delimit .angles "," }}" data-radius="{{ .radius }}" data-description="{{ $label.text }}"
+           data-source="https://mathworld.wolfram.com/{{ .source }}.html">
     {{ end }}
   </div>
   <figcaption>
     <button type="button" hidden data-turn="-1" aria-label="{{ if $zh }}上一幅插图{{ else }}Previous illustration{{ end }}">
       {{ partial "notebook/icon.html" (dict "name" "arrow-left") }}
     </button>
-    <span class="plate-caption" aria-live="polite" aria-atomic="true">
+    <a class="plate-caption" data-read-plate href="https://mathworld.wolfram.com/{{ $first.source }}.html"
+       aria-live="polite" aria-atomic="true">
       <span class="plate-number" lang="en">Fig. 1</span>
-      <span data-plate-title>{{ if $zh }}{{ (index $plates 0).zh }}{{ else }}{{ (index $plates 0).en }}{{ end }}</span>
-    </span>
+      <span data-plate-title>{{ (index $first .Lang).name }}</span>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" aria-hidden="true"><circle cx="6.7" cy="6.7" r="5.2"/><path d="m10.6 10.6 3.5 3.5M4.4 6.7H9M6.7 4.4V9"/></svg>
+    </a>
     <button type="button" hidden data-turn="1" aria-label="{{ if $zh }}下一幅插图{{ else }}Next illustration{{ end }}">
       {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}
     </button>
+    <span role="status" data-plate-error hidden>{{ if $zh }}这幅图没加载好，可再试一次。{{ else }}Image unavailable. Try again.{{ end }}</span>
   </figcaption>
 </figure>
+<dialog class="knot-reader" data-knot-reader aria-labelledby="knot-name" aria-describedby="knot-text"
+        data-renderer="{{ partial "notebook/asset.html" "/notebook/knots.js" }}">
+  <div class="knot-sheet">
+    <div class="knot-top">
+      <h2 id="knot-name" aria-live="polite"></h2>
+      <form method="dialog"><button autofocus aria-label="{{ if $zh }}关闭插图{{ else }}Close illustration{{ end }}">{{ partial "notebook/icon.html" (dict "name" "close") }}</button></form>
+    </div>
+    <div class="knot-stage">
+      <img data-still width="480" height="324" alt="">
+      <canvas hidden role="img" aria-describedby="knot-text" width="960" height="648"></canvas>
+    </div>
+    <div class="knot-controls" hidden>
+      <div class="knot-slider">
+        <label for="knot-angle">{{ if $zh }}转动{{ else }}Turn{{ end }}</label>
+        <input type="range" step="1" min="-90" max="90" value="0" id="knot-angle" data-rotate>
+        <output for="knot-angle" data-degrees></output>
+      </div>
+      <div class="knot-switch">
+        <label><input type="checkbox" data-marks>{{ if $zh }}标出交叉点{{ else }}Mark crossings{{ end }}<span data-total aria-live="polite"></span></label>
+        <button type="button" data-reset-knot>{{ if $zh }}回到原位{{ else }}Reset view{{ end }}</button>
+      </div>
+    </div>
+    <p id="knot-text"></p>
+    <span role="status" data-reader-error hidden>{{ if $zh }}暂时打不开下一幅，可以再试一次。{{ else }}Couldn’t load the next drawing. Try again.{{ end }}</span>
+    <div class="knot-end">
+      <a data-knot-reference href="https://mathworld.wolfram.com/{{ $first.source }}.html" hreflang="en">MathWorld {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
+      <button type="button" data-next-knot>{{ if $zh }}下一幅{{ else }}Next figure{{ end }} {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</button>
+    </div>
+  </div>
+</dialog>

@@ -1,13 +1,13 @@
 {{ $zh := .zh }}
-{{ $idx := .index | default "01" }}
+{{ $lang := cond $zh "zh" "en" }}
 {{ $map := site.Data.notebook_map }}
 {{ $route := $map.reading_route }}
 {{ with $route }}
 {{ $done := where .steps "status" "available" }}
-{{ $recent := collections.Reverse (last 4 $done) }}
+{{ $recent := first 8 (sort (where site.Data.notebook.entries "lang" "zh") "revised" "desc") }}
 {{ $starter := first 4 $done }}
-{{ $optCount := 0 }}{{ $optReady := 0 }}{{ $optTotal := 0 }}
-{{ range .phases }}{{ if hasPrefix .id "optional_" }}{{ $optCount = add $optCount 1 }}{{ $optReady = add $optReady .available_count }}{{ $optTotal = add $optTotal .total }}{{ end }}{{ end }}
+{{ $optCount := 0 }}{{ $optReady := 0 }}
+{{ range .phases }}{{ if hasPrefix .id "optional_" }}{{ $optCount = add $optCount 1 }}{{ $optReady = add $optReady .available_count }}{{ end }}{{ end }}
 {{ $nodes := dict }}{{ range $map.nodes }}{{ $nodes = merge $nodes (dict .id .) }}{{ end }}
 {{ $defId := $map.default_node | default "S" }}
 {{ $defNode := index $nodes $defId }}
@@ -18,7 +18,7 @@
     <div class="home-sec-title">
       <div>
         <h2 id="home-notebook-title">{{ if $zh }}投资学笔记{{ else }}Investment notebook{{ end }}</h2>
-        <p class="home-sec-sub">{{ if $zh }}已写 {{ .available_count }} / {{ len $map.entries }} 篇 · 从股票与财报到估值组合与 Agent 研究实验{{ else }}{{ .available_count }} / {{ len $map.entries }} entries · Written in Chinese{{ end }}</p>
+        <p class="home-sec-sub">{{ if $zh }}主线 {{ sub .available_count $optReady }} 篇 · 专题 {{ $optReady }} 篇{{ else }}{{ sub .available_count $optReady }} chapters and {{ $optReady }} topical notes in Chinese{{ end }}</p>
       </div>
     </div>
     <div class="home-sec-tools">
@@ -26,51 +26,48 @@
         <span class="home-tab-thumb" aria-hidden="true"></span>
         <button type="button" role="tab" id="home-nb-tab-volumes" data-home-tab="volumes" aria-selected="true" tabindex="0">{{ if $zh }}主线七卷{{ else }}7 Volumes{{ end }}</button>
         <button type="button" role="tab" id="home-nb-tab-graph" data-home-tab="graph" aria-selected="false" tabindex="-1">{{ if $zh }}知识图谱{{ else }}Topic Graph{{ end }}</button>
-        <button type="button" role="tab" id="home-nb-tab-recent" data-home-tab="recent" aria-selected="false" tabindex="-1">{{ if $zh }}最近更新{{ else }}Recent{{ end }}</button>
+        <button type="button" role="tab" id="home-nb-tab-recent" data-home-tab="recent" aria-selected="false" tabindex="-1">{{ if $zh }}最近修订{{ else }}Revised{{ end }}</button>
         <button type="button" role="tab" id="home-nb-tab-start" data-home-tab="start" aria-selected="false" tabindex="-1">{{ if $zh }}从头开始{{ else }}Start here{{ end }}</button>
       </div>
     </div>
   </header>
-  {{ with last 1 $done }}
+  {{ with index $done 0 }}
   <div class="home-route">
-    {{ range . }}
-    <a href="{{ .url }}" data-article="{{ .id }}"><span>{{ if $zh }}阅读路线{{ else }}Reading order{{ end }}</span> <span lang="zh">{{ printf "%02d" (int .number) }} · {{ .title }}</span></a>
-    {{ end }}
-    {{ with $route.next }}
-    <span>{{ if $zh }}下一篇{{ else }}Up next{{ end }} <span lang="zh">{{ printf "%02d" (int .number) }} · {{ .title }}</span></span>
-    {{ end }}
+    <a hidden data-continue-reading="notebook" href="{{ .url }}" hreflang="zh">
+      <span>{{ if $zh }}上次读到{{ else }}Resume{{ end }}</span>
+      <span lang="zh" data-continue-title></span>
+    </a>
+    <a href="{{ .url }}" data-article="{{ .id }}" hreflang="zh">
+      <span>{{ if $zh }}从第一篇读起{{ else }}Start with chapter one{{ end }}</span>
+      <span lang="zh">{{ .title }}</span>
+    </a>
   </div>
   {{ end }}
 
   <div class="home-tab-panel is-active" role="tabpanel" id="home-nb-panel-volumes" data-home-panel="volumes" aria-labelledby="home-nb-tab-volumes">
     <ol class="home-vol-grid">
-      {{ $m := 0 }}{{ $active := false }}
+      {{ $m := 0 }}
       {{ range .phases }}{{ if not (hasPrefix .id "optional_") }}{{ $m = add $m 1 }}
-      {{ $pct := 0 }}{{ if gt .total 0 }}{{ $pct = div (mul .available_count 100) .total }}{{ end }}
-      {{ $state := "todo" }}{{ if and (gt .total 0) (eq .available_count .total) }}{{ $state = "done" }}{{ else if not $active }}{{ $state = "active" }}{{ $active = true }}{{ end }}
-      <li class="home-vol-item" data-state="{{ $state }}">
+      <li class="home-vol-item">
         <a href="/zh/notebook/#phase-{{ .id }}">
           <div class="home-vol-top">
             <span class="home-vol-num">{{ printf "%02d" $m }}</span>
             <strong class="home-vol-title" lang="zh">{{ .title }}</strong>
-            <span class="home-vol-stat">{{ .available_count }}/{{ .total }}</span>
+            <span class="home-vol-stat">{{ .available_count }} {{ if $zh }}篇{{ else }}notes{{ end }}</span>
           </div>
-          <span class="home-vol-bar" aria-hidden="true"><i style="width:{{ $pct }}%"></i></span>
-          <p class="home-vol-goal" lang="zh">{{ .goal }}</p>
+          <p class="home-vol-goal">{{ with index site.Data.home.volumes .id }}{{ index . $lang }}{{ else }}{{ .goal }}{{ end }}</p>
         </a>
       </li>
       {{ end }}{{ end }}
       {{ if gt $optCount 0 }}
-      {{ $optPct := 0 }}{{ if gt $optTotal 0 }}{{ $optPct = div (mul $optReady 100) $optTotal }}{{ end }}
-      <li class="home-vol-item" data-state="optional">
+      <li class="home-vol-item">
         <a href="/zh/notebook/#nb-optional">
           <div class="home-vol-top">
-            <span class="home-vol-num">S+</span>
-            <strong class="home-vol-title" lang="zh">{{ if $zh }}按需专题（{{ $optCount }} 组）{{ else }}Optional Modules ({{ $optCount }}){{ end }}</strong>
-            <span class="home-vol-stat">{{ $optReady }}/{{ $optTotal }}</span>
+            <span class="home-vol-num">{{ if $zh }}选{{ else }}S{{ end }}</span>
+            <strong class="home-vol-title">{{ if $zh }}按需专题（{{ $optCount }} 组）{{ else }}Optional Modules ({{ $optCount }}){{ end }}</strong>
+            <span class="home-vol-stat">{{ $optReady }} {{ if $zh }}篇{{ else }}notes{{ end }}</span>
           </div>
-          <span class="home-vol-bar" aria-hidden="true"><i style="width:{{ $optPct }}%"></i></span>
-          <p class="home-vol-goal" lang="zh">{{ if $zh }}技术分析、对冲合约、期权、永续、预测市场与行业专项，用到时插读。{{ else }}Instruments, contracts, hedging, and sector modules read on demand.{{ end }}</p>
+          <p class="home-vol-goal">{{ if $zh }}想查期权、对冲或某个行业，可以直接翻到相应专题。{{ else }}Go straight to a topic, from hedging and options to individual industries.{{ end }}</p>
         </a>
       </li>
       {{ end }}
@@ -129,24 +126,21 @@
   </div>
 
   <div class="home-tab-panel" role="tabpanel" id="home-nb-panel-recent" data-home-panel="recent" aria-labelledby="home-nb-tab-recent" hidden="until-found">
-    <ol class="home-nb-grid">
-      {{ range $recent }}
-      <li class="home-nb-card" data-article="{{ .id }}">
-        <a href="{{ .url }}">
-          <div class="home-nb-card-top">
-            <span class="home-nb-num">{{ printf "%02d" (int .number) }}</span>
-            {{ if $zh }}{{ with .reading_profile }}<span class="home-nb-tag">{{ .difficulty }} · {{ .depth }}</span>{{ end }}{{ else }}<span class="home-nb-tag">{{ .id }}</span>{{ end }}
-            <span class="home-nb-card-right">
-              <span class="nb-card-read" hidden>{{ if $zh }}已读{{ else }}Read{{ end }}</span>
-              <span class="home-arrow" aria-hidden="true">↗</span>
-            </span>
-          </div>
-          <strong class="home-nb-title" lang="zh">{{ .title }}</strong>
-          {{ with .note }}<p class="home-nb-note" lang="zh">{{ . }}</p>{{ end }}
-        </a>
-      </li>
-      {{ end }}
-    </ol>
+    {{ $dates := slice }}
+    {{ range $recent }}{{ $dates = $dates | append .revised }}{{ end }}
+    {{ range $day := uniq $dates }}
+      <h3 class="home-revision-date"><time datetime="{{ $day }}">{{ time.Format (cond $zh "2006 年 1 月 2 日" "2 Jan 2006") $day }}</time></h3>
+      <ol class="home-note-list">
+        {{ range sort (where $recent "revised" $day) "node_id" }}
+        <li data-article="{{ .node_id }}">
+          <a href="{{ .url }}" hreflang="zh">
+            <span lang="zh">{{ .title }}</span>
+            <small class="nb-card-read" hidden>{{ if $zh }}读过{{ else }}Read{{ end }}</small>
+          </a>
+        </li>
+        {{ end }}
+      </ol>
+    {{ end }}
   </div>
 
   <div class="home-tab-panel" role="tabpanel" id="home-nb-panel-start" data-home-panel="start" aria-labelledby="home-nb-tab-start" hidden="until-found">
@@ -156,14 +150,13 @@
         <a href="{{ .url }}">
           <div class="home-nb-card-top">
             <span class="home-nb-num">{{ printf "%02d" (int .number) }}</span>
-            {{ if $zh }}{{ with .reading_profile }}<span class="home-nb-tag">{{ .difficulty }} · {{ .depth }}</span>{{ end }}{{ else }}<span class="home-nb-tag">{{ .id }}</span>{{ end }}
             <span class="home-nb-card-right">
               <span class="nb-card-read" hidden>{{ if $zh }}已读{{ else }}Read{{ end }}</span>
               <span class="home-arrow" aria-hidden="true">↗</span>
             </span>
           </div>
           <strong class="home-nb-title" lang="zh">{{ .title }}</strong>
-          {{ with .note }}<p class="home-nb-note" lang="zh">{{ . }}</p>{{ end }}
+          {{ with index site.Data.home.starters .id }}<p class="home-nb-note">{{ index . $lang }}</p>{{ end }}
         </a>
       </li>
       {{ end }}
@@ -172,7 +165,7 @@
 
   <footer class="home-sec-foot">
     <p class="home-foot-note">
-      {{ if $zh }}主线七卷与按需专题共用同一套 {{ len $map.nodes }} 节点知识图谱，可按卷次或图谱随时切换{{ else }}All {{ len $map.nodes }} topic nodes link main volumes and optional modules in one graph{{ end }}
+      {{ if $zh }}想按问题找文章，可以从知识图谱里选一个主题。{{ else }}Choose a topic on the graph to find related chapters.{{ end }}
     </p>
     <nav class="home-sec-nav" aria-label="{{ if $zh }}投资学笔记入口{{ else }}Investment notebook links{{ end }}">
       <a class="home-sec-link is-strong" href="/zh/notebook/">{{ if $zh }}全部目录{{ else }}All entries{{ end }}<span class="home-arrow" aria-hidden="true">→</span></a>

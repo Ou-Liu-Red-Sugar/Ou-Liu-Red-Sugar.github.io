@@ -36,44 +36,97 @@ if (field) {
   input.addEventListener('input', () => activate(''), options);
 }
 
-// Leave the first plate in the HTML. Other prints are fetched only on request.
+// The engraving remains the first view. Open a larger, rotatable drawing
+// only when someone follows the caption. The link works without JavaScript.
 const plate = document.querySelector("[data-plates]");
 if (plate) {
   const prints = [...plate.querySelectorAll("[data-plate-name]")];
+  const caption = plate.querySelector("[data-read-plate]");
   const title = plate.querySelector("[data-plate-title]");
-  const number = plate.querySelector(".plate-number");
+  const error = plate.querySelector("[data-plate-error]");
+  const reader = document.querySelector("[data-knot-reader]");
+  const still = reader.querySelector("[data-still]");
+  const nextButton = reader.querySelector("[data-next-knot]");
   let current = 0;
   let wanted = 0;
   let version = 0;
+  let model;
+  let loading;
+
+  function describe() {
+    const image = prints[current];
+    const info = image.dataset;
+    reader.querySelector("#knot-name").textContent = info.plateName;
+    reader.querySelector("#knot-text").textContent = info.description;
+    reader.querySelector("[data-knot-reference]").href = info.source;
+    still.src = image.src;
+    still.alt = info.plateName;
+    reader.querySelector("[data-reader-error]").hidden = true;
+    if (model) model(info);
+  }
+  if (typeof reader.showModal === "function") {
+    caption.setAttribute("aria-haspopup", "dialog");
+    caption.title = zh ? "转动图形，看看绳子怎样交叉" : "Turn the figure to see how the strands cross";
+    caption.addEventListener("click", async event => {
+      if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return;
+      event.preventDefault();
+      describe();
+      reader.showModal();
+      reader.scrollTop = 0;
+      if (model) return;
+      try {
+        loading ??= import(reader.dataset.renderer).then(m => m.setupKnot(reader));
+        model = await loading;
+        if (reader.open) model(prints[current].dataset);
+      } catch {
+        loading = null;
+        // A static engraving, its caption and the reference still work offline.
+      }
+    });
+    reader.addEventListener("click", event => {
+      if (event.target === reader) reader.close();
+    });
+  }
+
   async function turn(step) {
     const id = ++version;
     wanted = (wanted + step + prints.length) % prints.length;
     const next = prints[wanted];
-    plate.toggleAttribute("data-busy", true);
-    if (!next.hasAttribute("src")) next.src = next.dataset.src;
+    plate.setAttribute("data-busy", "");
+    reader.setAttribute("aria-busy", "true");
+    error.hidden = true;
+    reader.querySelector("[data-reader-error]").hidden = true;
     try {
+      if (!next.hasAttribute("src")) next.src = next.dataset.src;
       await next.decode();
     } catch {
       if (version !== id) return;
       wanted = current;
       if (next.dataset.src) next.removeAttribute("src");
-      title.textContent = zh ? "加载失败，请重试" : "Try again";
-      plate.removeAttribute("data-busy");
+      (reader.open ? reader.querySelector("[data-reader-error]") : error).hidden = false;
       return;
+    } finally {
+      if (version === id) {
+        plate.removeAttribute("data-busy");
+        reader.removeAttribute("aria-busy");
+      }
     }
     if (version !== id) return;
     prints[current].hidden = true;
     next.hidden = false;
     current = wanted;
     title.textContent = next.dataset.plateName;
-    number.textContent = "Fig. " + (current + 1);
-    plate.removeAttribute("data-busy");
+    caption.href = next.dataset.source;
+    plate.querySelector(".plate-number").textContent = "Fig. " + (current + 1);
+    if (reader.open) describe();
   }
+
+  nextButton.addEventListener("click", () => turn(1));
   for (const button of plate.querySelectorAll("[data-turn]")) {
     button.hidden = false;
     button.addEventListener("click", () => turn(Number(button.dataset.turn)));
   }
-  plate.addEventListener("keydown", (event) => {
+  plate.addEventListener("keydown", event => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     turn(event.key === "ArrowRight" ? 1 : -1);

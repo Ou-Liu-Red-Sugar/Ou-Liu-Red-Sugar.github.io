@@ -9,6 +9,7 @@ are listed in static/notebook/anima/type/SOURCES.md (Anima Song).
 
 import argparse
 import gzip
+import json
 from hashlib import sha256
 from math import pi
 from pathlib import Path
@@ -262,6 +263,6 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     if args.font:
         title_font(args.font)
-    plate("trefoil", (15, -15, 11), 0.56, 128, 29)
-    plate("figure-eight", (54, 4, -15), 0.35, 152, 19)
-    plate("hopf", (45, 20, -18), 0.43, 76, 27)
+    source = Path(__file__).resolve().parents[1] / "data/home/knots.json"
+    for spec in json.loads(source.read_text(encoding="utf8")):
+        plate(spec["file"], spec["angles"], spec["radius"], spec["ribs"], spec["lanes"])

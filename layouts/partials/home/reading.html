@@ -1,0 +1,46 @@
+{{- $lang := .Lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $updates := sort site.Data.home.updates "date" "desc" -}}
+{{- $chevron := partial "notebook/icon.html" (dict "name" "chevron-down") -}}
+{{- $feed := partialCached "home/feed.html" . $lang -}}
+<div class="home-section home-reading">
+  <section aria-labelledby="questions-heading" id="questions" class="home-questions">
+    <h2 id="questions-heading">{{ if $zh }}最近在想{{ else }}On my mind{{ end }}</h2>
+    {{ range $i, $question := site.Data.home.questions }}
+      {{ $copy := index . $lang }}
+      <details name="reading-questions" id="question-{{ .id }}"{{ if not $i }} open{{ end }}>
+        <summary>{{ $copy.ask }}{{ $chevron }}</summary>
+        <p>{{ $copy.answer }}</p>
+        <div class="question-links">
+          {{ range .links }}
+            {{ if .external }}
+              <a href="{{ .external }}" rel="noopener" hreflang="en">{{ index . $lang }}{{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
+            {{ else }}
+              <a href="/{{ $lang }}/{{ .path }}">{{ index . $lang }}</a>
+            {{ end }}
+          {{ end }}
+        </div>
+      </details>
+    {{ end }}
+  </section>
+  <section aria-labelledby="updates-heading" id="updates" class="home-updates">
+    <div class="updates-head">
+      <h2 id="updates-heading">{{ if $zh }}最近更新{{ else }}Recent changes{{ end }}</h2>
+      <a class="updates-rss" type="application/rss+xml" href="{{ $feed.RelPermalink }}" title="{{ if $zh }}订阅这里的更新{{ else }}Subscribe to these updates{{ end }}">
+        <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="4" cy="16" r="1.1" fill="currentColor"/>
+          <path d="M3 9a8 8 0 0 1 8 8M3 3a14 14 0 0 1 14 14"/>
+        </svg>{{ if $zh }}订阅 RSS{{ else }}RSS{{ end }}
+      </a>
+    </div>
+    <ol>
+      {{ range first 4 $updates }}{{ partial "home/change.html" (dict "lang" $lang "item" .) }}{{ end }}
+    </ol>
+    {{ if gt (len $updates) 4 }}
+      <details>
+        <summary>{{ if $zh }}更多更新{{ else }}More updates{{ end }}{{ $chevron }}</summary>
+        <ol>{{ range after 4 $updates }}{{ partial "home/change.html" (dict "lang" $lang "item" .) }}{{ end }}</ol>
+      </details>
+    {{ end }}
+  </section>
+</div>

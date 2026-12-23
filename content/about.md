@@ -13,6 +13,9 @@ ShowBreadCrumbs: false
 hideAuthor: true
 focus: ["Fundamental investing", "Family asset management", "Algebraic geometry & homotopy theory", "Writing with Agents"]
 timeline:
+  - when: "2027"
+    upcoming: true
+    what: "Incoming Chief Financial Officer (CFO)"
   - when: "2025–2026"
     what: "Master of Mathematics"
     where: "University of Regensburg"
