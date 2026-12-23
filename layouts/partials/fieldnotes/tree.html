@@ -2,9 +2,17 @@
 {{ $home := .IsHome }}
 {{ $rows := partialCached "fieldnotes/records.html" . }}
 {{ $base := printf "/%s/fieldnotes/" .Lang }}
-{{ $index := dict }}
+{{ $index := newScratch }}
 {{ range $rows }}
-  {{ $item := dict "code" .code "name" .name "status" .status "clue" .clue "entry" .entry "visits" .visits "topic" .topic.id "reading" .reading "aliases" .aliases }}
+  {{ $item := dict "code" .code "name" .name "mark" .state.mark "clue" .clue "topic" .topic.id }}
+  {{ with .entry }}{{ $item = merge $item (dict "entry" .) }}{{ end }}
+  {{ with .visits }}{{ $item = merge $item (dict "visits" .) }}{{ end }}
+  {{ with .reading }}{{ $item = merge $item (dict "reading" .) }}{{ end }}
+  {{ if and .aliases (ne .aliases .name) }}{{ $item = merge $item (dict "aliases" .aliases) }}{{ end }}
+  {{ if or (gt (len .trails) 1) (and .trails (ne (index .trails 0).title .clue)) }}
+    {{ $item = merge $item (dict "trails" (apply .trails "index" "." "title")) }}
+  {{ end }}
+  {{ with .dates }}{{ $item = merge $item (dict "dates" .) }}{{ end }}
   {{ with .discussion }}{{ $item = merge $item (dict "discussion" .) }}{{ end }}
   {{ with .pick }}
     {{ $pick := dict "title" .title "en" .titleEn "by" .by }}
@@ -13,9 +21,13 @@
   {{ end }}
   {{ with .price }}{{ $item = merge $item (dict "priceQuestion" .question) }}{{ end }}
   {{ with .sample }}{{ $item = merge $item (dict "alias" .name "period" .years "total" .total "end" .end "method" .method) }}{{ end }}
-  {{ $index = merge $index (dict .code $item) }}
+  {{ $index.SetInMap "entries" .code $item }}
 {{ end }}
-<div class="ft{{ if $home }} ft-home{{ end }}" data-tree data-base="{{ $base }}" data-initial="{{ (index site.Data.fieldnotes.selection.items 0).route }}"{{ if $home }} data-preview{{ end }}>
+{{ $index := $index.Get "entries" }}
+{{ $data := site.Data.fieldnotes }}
+{{ $payload := dict "routes" $data.routes "companies" $index "topics" $data.topics "roundDate" $data.roundtable.date "states" $data.states }}
+{{ $tree := resources.FromString (printf "notebook/tree-%s.json" .Lang) ($payload | jsonify) | fingerprint }}
+<div data-tree-source="{{ $tree.RelPermalink }}" data-hierarchy="{{ partial "notebook/asset.html" "/notebook/d3-hierarchy.v3.min.js" }}" class="ft{{ if $home }} ft-home{{ end }}" data-tree data-base="{{ $base }}" data-initial="{{ (index site.Data.fieldnotes.selection.items 0).route }}"{{ if $home }} data-preview data-cover data-renderer="{{ partial "notebook/asset.html" "/notebook/fieldnotes-tree.js" }}"{{ end }}>
   {{ if not $home }}{{ range $rows }}{{ partial "wiki/lookup.html" (dict "code" .code "tree" true) }}{{ end }}{{ end }}
   {{ if not $home }}
   <header class="ft-intro">
@@ -24,10 +36,11 @@
       {{ partial "fieldnotes/disclosure.html" . }}
     </div>
     <div class="ft-links">
+      <a href="{{ $base }}register/?status=recent">{{ if $zh }}最近{{ else }}Latest{{ end }}<time datetime="{{ $data.catalog.updated }}">{{ substr $data.catalog.updated 5 5 }}</time></a>
       <a href="/{{ .Lang }}/wiki/?collection=fieldnotes">Wiki</a>
       <button type="button" data-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h2"/></svg>{{ if $zh }}打印当前树{{ else }}Print tree{{ end }}</button>
       <a href="{{ $base }}register/?status=shortlist">{{ if $zh }}七年对照{{ else }}Seven years{{ end }}</a>
-      <a href="{{ $base }}register/">{{ if $zh }}公司登记表{{ else }}Register{{ end }} <span>{{ len $rows }}</span><svg aria-hidden="true"><use href="/notebook/brand/icons.svg#arrow-up-right"></use></svg></a>
+      <a href="{{ $base }}register/">{{ if $zh }}公司登记表{{ else }}Register{{ end }} <span>{{ len $data.catalog.companies }}</span><svg aria-hidden="true"><use href="/notebook/brand/icons.svg#arrow-up-right"></use></svg></a>
     </div>
   </header>
   {{ end }}
@@ -41,8 +54,9 @@
     </div>
     {{ end }}
     <div class="ft-legend" role="group" aria-label="{{ if $zh }}筛选树上的标记{{ else }}Filter by marker{{ end }}">
-      <button type="button" data-kind="k" aria-pressed="{{ $home }}"><i class="ft-mark k" aria-hidden="true"></i>{{ if $zh }}已登记{{ else }}Registered{{ end }} <span>{{ len (where $rows "status" "registered") }}</span></button>
-      <button type="button" data-kind="c" aria-pressed="false"><i class="ft-mark c" aria-hidden="true"></i>{{ if $zh }}仅比较过{{ else }}Compared only{{ end }} <span>{{ len (where $rows "status" "compared") }}</span></button>
+      {{ range $data.states }}
+      <button type="button" data-kind="{{ .mark }}" aria-pressed="false"><i class="ft-mark {{ .mark }}" aria-hidden="true"></i>{{ index . $.Lang }} <span>{{ len (where $rows "status" .id) }}</span></button>
+      {{ end }}
       <button type="button" data-kind="revisited" aria-pressed="false"><i class="ft-mark revisited" aria-hidden="true">↺</i>{{ if $zh }}有回访{{ else }}Revisited{{ end }} <span>{{ len (where $rows "revisited" true) }}</span></button>
       {{ if not $home }}
       <button type="button" data-kind="q"><i class="ft-mark q" aria-hidden="true">?</i>{{ if $zh }}待查{{ else }}Open{{ end }} <span></span></button>
@@ -60,7 +74,9 @@
       <input type="search" data-lookup autocomplete="off" spellcheck="false" aria-label="{{ if $zh }}搜索公司、代码和线索{{ else }}Search companies, tickers and clues{{ end }}" placeholder="{{ if $zh }}找公司、代码或线索{{ else }}Company, ticker or clue{{ end }}">
     </label>
   </div>
+  {{ if $home }}{{ partial "home/fieldnotes-shelf.html" . }}{{ end }}
   <div class="ft-stage">
+    <a class="ft-fallback" href="{{ $base }}register/">{{ if $zh }}打开公司登记表{{ else }}Open the register{{ end }}</a>
     <div class="ft-graph">
       <div class="ft-tip" hidden><span data-summary role="status"></span><button type="button" data-clear>{{ if $zh }}清除筛选{{ else }}Clear filters{{ end }}</button></div>
       <div class="ft-scroll" tabindex="-1">
@@ -77,7 +93,7 @@
   {{ if not $home }}
   <div class="ft-footer">
     <span>{{ if $zh }}点「+」展开分枝，点「×」看当时为什么停下来。同一家公司在登记表里只记一行。{{ else }}Open a branch with + or select × to see why the trail ended. Entries are in Chinese. Each company has one row in the register.{{ end }}</span>
-    <time datetime="{{ site.Data.fieldnotes.register.updated }}">{{ site.Data.fieldnotes.register.updated }}</time>
+    <time datetime="{{ site.Data.fieldnotes.catalog.updated }}">{{ site.Data.fieldnotes.catalog.updated }}</time>
   </div>
   {{ end }}
   {{ if not $home }}
@@ -123,8 +139,5 @@
       </section>
     {{ end }}
   </div>
-  {{ else }}
-  <noscript><a href="{{ $base }}register/">{{ if $zh }}查看公司登记表{{ else }}View the company register{{ end }}</a></noscript>
   {{ end }}
-  <script type="application/json" data-tree-source>{{ (dict "routes" site.Data.fieldnotes.routes "companies" $index "topics" site.Data.fieldnotes.topics "roundDate" site.Data.fieldnotes.roundtable.date) | jsonify | safeJS }}</script>
 </div>

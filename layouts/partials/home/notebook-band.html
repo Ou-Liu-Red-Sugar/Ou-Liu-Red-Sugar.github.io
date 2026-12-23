@@ -31,6 +31,16 @@
       </div>
     </div>
   </header>
+  {{ with last 1 $done }}
+  <div class="home-route">
+    {{ range . }}
+    <a href="{{ .url }}" data-article="{{ .id }}"><span>{{ if $zh }}阅读路线{{ else }}Reading order{{ end }}</span> <span lang="zh">{{ printf "%02d" (int .number) }} · {{ .title }}</span></a>
+    {{ end }}
+    {{ with $route.next }}
+    <span>{{ if $zh }}下一篇{{ else }}Up next{{ end }} <span lang="zh">{{ printf "%02d" (int .number) }} · {{ .title }}</span></span>
+    {{ end }}
+  </div>
+  {{ end }}
 
   <div class="home-tab-panel is-active" role="tabpanel" id="home-nb-panel-volumes" data-home-panel="volumes" aria-labelledby="home-nb-tab-volumes">
     <ol class="home-vol-grid">

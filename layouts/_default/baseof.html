@@ -98,10 +98,9 @@
   {{ if and (eq .Section "fieldnotes") (eq .Layout "register") }}
   <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/fieldnotes.css" }}">
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/fieldnotes.js" }}"></script>
-  {{ else if or .IsHome (eq .Section "fieldnotes") }}
-  {{ if not .IsHome }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/fieldnotes-tree.css" }}">{{ end }}
-  <script defer src="{{ partial "notebook/asset.html" "/notebook/d3-hierarchy.v3.min.js" }}"></script>
-  <script defer src="{{ partial "notebook/asset.html" "/notebook/fieldnotes-tree.js" }}"></script>
+  {{ else if eq .Section "fieldnotes" }}
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/fieldnotes-tree.css" }}">
+  <script type="module" src="{{ partial "notebook/asset.html" "/notebook/fieldnotes-tree.js" }}"></script>
   {{ end }}
   {{ if in (slice "anima" "notes" "notebook" "accounting" "fieldnotes") .Section }}
     <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/wiki-links.css" }}">

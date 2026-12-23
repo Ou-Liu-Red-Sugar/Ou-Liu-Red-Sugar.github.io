@@ -1,5 +1,5 @@
-{{- /* The register owns status, first impressions and dates. A comparison
-      adds evidence to a row, never a second row or a registration. */ -}}
+{{- /* A company or brand has one row. The current index owns its status.
+       Previously published fiscal samples remain addressable by their codes. */ -}}
 {{- $data := site.Data.fieldnotes -}}
 {{- $book := $data.register -}}
 {{- $sample := dict -}}
@@ -32,6 +32,33 @@
 {{- range $code, $_ := $recent.companies -}}
   {{- if not (in $codes $code) }}{{ $codes = $codes | append $code }}{{ end -}}
 {{- end -}}
+{{- $catalog := $data.catalog.companies -}}
+{{- $archive := dict "id" "archive" "mark" "h" "zh" "往期样本" "en" "Earlier sample" -}}
+{{- $labels := dict -}}
+{{- range $data.states -}}
+  {{- $labels = merge $labels (dict .id .) -}}
+{{- end -}}
+{{- $byClue := newScratch -}}
+{{- range $code, $item := $catalog -}}
+  {{- range $item.clues -}}
+    {{- $byClue.Add . (slice $code) -}}
+  {{- end -}}
+{{- end -}}
+{{- /* Retain established ordering within each status. Lead with the latest
+       new registration, then show the other companies discussed that day. */ -}}
+{{- $order := slice "RBA" -}}
+{{- range $code, $item := $catalog -}}
+  {{- if and (ne $code "RBA") (in $item.dates $data.catalog.updated) -}}
+    {{- $order = $order | append $code -}}
+  {{- end -}}
+{{- end -}}
+{{- range $code, $_ := $catalog -}}
+  {{- if not (in $codes $code) }}{{ $codes = $codes | append $code }}{{ end -}}
+{{- end -}}
+{{- range $codes -}}
+  {{- if not (in $order .) }}{{ $order = $order | append . }}{{ end -}}
+{{- end -}}
+{{- $codes = $order -}}
 {{- $rows := slice -}}
 {{- range $code := $codes -}}
   {{- $entry := index $entries $code -}}
@@ -39,19 +66,42 @@
   {{- $discussion := index $recent.companies $code -}}
   {{- $topic := index $subjects $code -}}
   {{- $clue := index $data.clues $code -}}
+  {{- $item := index $catalog $code -}}
+  {{- $state := $archive -}}
   {{- $name := "" -}}
+  {{- $trails := slice -}}
+  {{- $dates := slice -}}
+  {{- $visits := slice -}}
+  {{- $terms := slice -}}
+  {{- with $item -}}
+    {{- $state = index $labels .status -}}
+    {{- $name = .name -}}
+    {{- $terms = $terms | append .name -}}
+    {{- with .dates }}{{ $dates = . }}{{ end -}}
+    {{- range .clues -}}
+      {{- if not $clue }}{{ $clue = . }}{{ end -}}
+      {{- $others := complement (slice $code) ($byClue.Get .) -}}
+      {{- $trails = $trails | append (dict "title" . "others" $others) -}}
+    {{- end -}}
+    {{- with .followups }}{{ $visits = . }}{{ end -}}
+  {{- end -}}
+  {{- with (index $data.aliases $code) }}{{ $terms = $terms | append . }}{{ end -}}
   {{- with $discussion }}{{ $name = .name }}{{ end -}}
   {{- with $series }}{{ $name = .name }}{{ end -}}
   {{- with $entry }}{{ $name = .name }}{{ $clue = .trade }}{{ end -}}
   {{- if or (not $name) (not $clue) (not $topic) }}{{ errorf "Incomplete Fieldnotes record for %s" $code }}{{ end -}}
-  {{- $visits := where $book.revisits "code" $code -}}
+  {{- range where $book.revisits "code" $code }}{{ $visits = $visits | append . }}{{ end -}}
   {{- $reading := or (index $desks.first $code) (index $desks.second $code) (index $desks.benchmarks $code) "" -}}
   {{- $rows = $rows | append (dict
     "code" $code "name" $name "clue" $clue "entry" $entry "sample" $series
     "discussion" $discussion "price" (index $prices $code) "pick" (index $picks $code)
-    "aliases" (or (index $data.aliases $code) "")
-    "status" (cond (isset $entries $code) "registered" "compared")
+    "aliases" (delimit $terms " ") "trails" $trails "dates" $dates
+    "status" $state.id "state" $state "recent" (in $dates $data.catalog.updated)
     "visits" $visits "revisited" (gt (len $visits) 0)
     "topic" $topic "reading" $reading "shortlist" (in $desks.shortlist $code)) -}}
 {{- end -}}
-{{- return $rows -}}
+{{- $sorted := slice -}}
+{{- range $data.states | append $archive -}}
+  {{- range where $rows "status" .id }}{{ $sorted = $sorted | append . }}{{ end -}}
+{{- end -}}
+{{- return $sorted -}}

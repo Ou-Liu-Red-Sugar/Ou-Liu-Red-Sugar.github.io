@@ -1,6 +1,7 @@
 """Build the read-only Fieldnotes snapshots used by Hugo. No work files are copied."""
 import argparse
 import csv
+import hashlib
 import json
 import re
 from collections import defaultdict
@@ -24,11 +25,14 @@ sports boa perfume soda dolby coupons oil r fast gloves shop cohort austin
 gww monotaro stock gggback paint beer pot itw kitchen repair airport rol
 route idxx commit roper tuition
 """.split()
+# The original December 18 edition used role names. The four authors have
+# since signed the same pages under their current names.
+SIGNATURES = {"Codex": "拾一", "反向": "小满", "正向": "阿棕", "Antigravity": "轻舟"}
 ORIGINAL_VISITS = {"FAST", "MTD", "SNA", "ADP", "FICO"}
 # Only these reviewed internal references may leave the notebook, as a
 # public citation or a self-contained excerpt. Never copy a local URL.
 REFERENCES = {
-    "./2026-12-16-下一桌-正向.md#离职那天能带走什么": [
+    "./2026-12-16-下一桌-阿棕.md#离职那天能带走什么": [
         ("技师在 ASE Connects 的自述", "https://aseconnects.com/shoptalk/6ao54n"),
     ],
     "./2026-12-16-下一桌.md#adp-的股东多赚了钱有多少来自等发薪的那几天": [
@@ -127,13 +131,17 @@ def selected_routes(root, nodes, selection):
         node = nodes[key]
         if (node["kind"] != "k" or key in result or key in ORIGINAL_PATHS or node["code"] != code
                 or not re.fullmatch(rf"{CODE}|喜诗", code)
-                or by not in {"Codex", "正向", "反向", "Antigravity"}):
+                or by not in SIGNATURES):
             raise ValueError(f"Review selection {key}")
         # A byline and a branch describe different things. Check the byline
         # against the signed page, but never copy the page or its local links.
         path = root / "企业印象档案" / code / f"{day}-{by}.md"
+        signature = by
+        if not path.is_file():
+            signature = SIGNATURES[by]
+            path = path.with_name(f"{day}-{signature}.md")
         header = path.read_text(encoding="utf-8-sig").splitlines()[:5]
-        if not any(by in line and f"{day.year} 年 {day.month} 月 {day.day} 日" in line for line in header):
+        if not any(signature in line and f"{day.year} 年 {day.month} 月 {day.day} 日" in line for line in header):
             raise ValueError(f"Review signature for {code}")
         for field in ("title", "titleEn", "note", "noteEn", "question", "questionEn"):
             if not plain(item[field]).strip():
@@ -150,6 +158,13 @@ def selected_routes(root, nodes, selection):
                            think=item["question"], at=day.isoformat(),
                            links=[(ref["label"], ref["url"]) for ref in item["sources"]])
     result.update((key, nodes[key]) for key in ORIGINAL_PATHS if key != "map")
+    # Preserve the bylines and direction labels of the published edition.
+    for key, role in (("f", "正向"), ("r", "反向")):
+        if result[key]["label"] == SIGNATURES[role]:
+            result[key] = dict(result[key], label=role)
+    graco = result.get("graco")
+    if graco and graco.get("think", "").startswith("小满那边"):
+        result["graco"] = dict(graco, think="反向" + graco["think"][2:])
     return result
 
 
@@ -229,7 +244,7 @@ def read_register(folder, nodes, comparison, selection):
     approved = {n["code"] for n in nodes.values() if n["kind"] == "k"}
     picks = {p["code"]: p for p in selection["items"]}
     for identity, origin, trade, first, question in table_rows(text, "第一眼", headings):
-        match = re.fullmatch(r"\[\*\*([^*]+)\*\*\]\(\./探索树\.html#([\w-]+)\)\s+(.+)", identity)
+        match = re.fullmatch(r"\[\*\*([^*]+)\*\*\]\(\./探索树\.html#(?:walk/)?([\w-]+)\)\s+(.+)", identity)
         if not match:
             raise ValueError(f"Unrecognized company: {identity}")
         code, anchor, name = match.groups()
@@ -241,6 +256,8 @@ def read_register(folder, nodes, comparison, selection):
         if anchor not in {n["id"] for n in visits}:
             raise ValueError(f"Unmatched company link for {code}")
         paths = [make_route(node, nodes) for node in visits]
+        for role, signature in SIGNATURES.items():
+            origin = origin.replace(f"[{signature}]", f"[{role}]")
         if code in picks:
             if anchor != picks[code]["route"] or f"[{picks[code]['by']}]" not in origin:
                 raise ValueError(f"Review original entry for {code}")
@@ -514,6 +531,141 @@ def read_comparison(folder):
     return dict(date=SNAPSHOT, companies=[combined[c] for c in sorted(combined)])
 
 
+# Only the public index is refreshed. An entry in the index isn't an
+# instruction to publish an article, question, recommendation or local URL.
+INDEX_DAY = "2026-12-22"
+INDEX_STATES = {"已登记": "registered", "想再看": "watch", "留作比较": "compared", "读到过": "read"}
+DISCUSSIONS = {"12 月 21 日": "2026-12-21", "12 月 22 日": INDEX_DAY}
+POINTERS = {"七年对读", "入选时的原稿", "原稿", "初记 · 阿棕", "初记 · 小满"}
+# Use neutral search phrases where a working title gives a financial verdict.
+SHORT_TITLES = {
+    "被骂了三十年的数据库没死，却把甲骨文逼上了九百亿资本开支的赌桌": "数据库和机房的资本开支",
+    "十年买了五十四家公司，为什么只有安费诺没被商誉拖垮": "安费诺的收购与商誉",
+    "轻舟写的安费诺买下的厂": "安费诺买下的厂",
+    "轻舟写的车商的贷款和退车": "车商的贷款和退车",
+    "轻舟写的利氏兄弟的重机和估价行": "利氏兄弟的重机和估价行",
+    "创始人交棒两代以后，毛利上限还钉在十一点一": "创始人交棒两代以后的毛利",
+    "把起家的做市商卖给对手以后，三千两百人管着九千六百亿": "卖掉起家的做市业务以后",
+    "连烧五年负现金流造出二十块回报，却把游戏和华纳留在了码头": "流媒体、游戏与现金流",
+    "把对手报价念给顾客听，顺便把九十六分线守了二十五年": "把对手的报价念给顾客听",
+    "把水务船拆出去，买来的生物制药船只挣四块六": "水务业务分拆后的生物制药业务",
+}
+# One subject per follow-up. Verify the cue against the corresponding
+# observation. Do not copy the observation, the changed opinion or its link.
+VISIT_SUBJECTS = """\
+NVDA 存货 存货、成品与租约
+NVR 年底 年底多出来的土地
+UI 换牌子 老顾客换品牌
+CPRT ACV 收购 ACV
+BKNG 找房 老顾客请 AI 找房
+ADBE 印刷厂 更换排版软件
+FAST 七年 与 Ubiquiti 的七年对照
+DECK 店主 店主接到的电话
+IBKR 借出 客户的股票借给了谁
+ROL 灭虫 灭虫车的上门路线
+NVDA 马克 两回都是马克
+NFLX 光盘 寄光盘时的旧账
+NVDA 三个例子 新添的三个例子
+ITW 安费诺 安费诺事先约好的买家
+INTU 免费 免费记账和代理记账
+INTU Mailchimp Mailchimp 的出售协议
+ADBE 专色 印刷厂自己调的专色
+AOS 农场主 农场和体育场的用水
+ITW 试验机 试验机的改装年限
+MSFT 索尼 索尼卖起了微软的游戏
+MSFT 战舰 工作表里的战舰
+COST 十一月二十二日 截至 11 月 22 日当季的毛利率
+ADBE 发货员 一本书从设计到发货
+MSFT 软件 软件与机器分开看
+CTAS 毛巾 送毛巾的人换了东家
+DECK 两头 人离开了店，鞋留在哪儿
+AAPL 云空间 退订音乐和云空间
+INTU 免费 换用免费报税软件
+MSFT 对讲机 佐川的对讲机
+GOOGL 机房 自用的机房方案卖给谁
+GOOGL 付费点击 搜索广告的付费点击
+ORLY 压缩机 等了三天的压缩机
+ORLY 供货表 供货表里的调价与退货
+TXN 孩子 课堂上的计算器
+TJX 蓝椅子 等第二把蓝椅子的人
+NFLX 遥控器 试用广告和遥控器上的按键
+TXN 下一届 给下一届学生选开发板
+INTU 会计 替客户开账的会计
+TXN 挑板子 给学生选了几家的开发板
+CTAS 发票 发票上标着零元的三项服务
+AAPL 工厂 同一个买主换了几家工厂
+NVDA cuDNN 两块显卡与 cuDNN
+GRMN Mark Mark 和 Sharon""".splitlines()
+
+
+def index_text(text):
+    """Allow plain index labels only, never a filename or a formatted link."""
+    text = " ".join(plain(text).split())
+    if not 0 < len(text) <= 96 or re.search(
+            r"[/\\<>[\]{}]|file:|localhost|127[.]0[.]0[.]1|@\w|工作稿|原稿|\.md\b|\.html\b", text, re.I):
+        raise ValueError("Review Fieldnotes index label")
+    return text
+
+
+def read_index(text):
+    rows = table_rows(text, "找一家公司", ["代码或招牌", "记在哪儿", "按篇找"])
+    catalog = {}
+    for identity, status, refs in rows:
+        match = re.fullmatch(r"\[([^]]+)\]\(\./探索树\.html#walk/([A-Za-z0-9.\u4e00-\u9fff]+)\)", identity)
+        if not match or status not in INDEX_STATES:
+            raise ValueError("Review company name or status in index")
+        label, code = match.groups()
+        if code in catalog or code in {"constructor", "prototype"} or ".." in code:
+            raise ValueError(f"Repeated or invalid index code {code}")
+        name = index_text(label.removeprefix(code + " · ").replace("GOOG / GOOGL", "GOOG、GOOGL"))
+        clues, dates = [], []
+        for ref in re.split(r" · (?=\[)", refs):
+            # A display title can also contain a middle dot. Only accept
+            # links to the notebook and discard their targets immediately.
+            link = re.fullmatch(r"\[([^]]+)\]\((?:\.{1,2}/|#)[^()]+\)", ref)
+            if not link:
+                raise ValueError(f"Review reading list for {code}")
+            title = link[1]
+            if title in DISCUSSIONS:
+                dates.append(DISCUSSIONS[title])
+            elif title not in POINTERS:
+                clue = index_text(SHORT_TITLES.get(title, title))
+                if clue not in clues:
+                    clues.append(clue)
+        item = {"name": name, "status": INDEX_STATES[status]}
+        if clues:
+            item["clues"] = clues
+        if dates:
+            item["dates"] = dates
+        catalog[code] = item
+    return catalog
+
+
+def public_index(folder):
+    text = (folder / "公司登记表.md").read_text(encoding="utf-8-sig")
+    catalog = read_index(text)
+    visits = [v for v in table_rows(text, "回头看", ["日期", "公司", "后来看到什么", "看法有什么变化"])
+              if SNAPSHOT < v[0] <= INDEX_DAY]
+    for row, subject in zip(visits, VISIT_SUBJECTS, strict=True):
+        day, key, observation, _ = row
+        code, cue, title = subject.split(" ", 2)
+        if key != f"**{code}**" or cue not in observation:
+            raise ValueError(f"Review follow-up cue for {code}")
+        catalog[code].setdefault("followups", []).insert(0, {
+            "date": date.fromisoformat(day).isoformat(), "subject": index_text(title),
+        })
+    result = {"updated": INDEX_DAY, "companies": catalog}
+    # A changed label or an additional row needs editorial review, even if
+    # it parses. Check only public metadata, never fingerprint private text.
+    serialized = json.dumps(result, ensure_ascii=False, sort_keys=True).encode()
+    if hashlib.sha256(serialized).hexdigest() != INDEX_DIGEST:
+        raise ValueError("Review the new index before publication")
+    return result
+
+
+INDEX_DIGEST = "95eeee5e0d0af5719930a7246f9377bba388c6cc04751fb071f8b1bff3f33e5a"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, help="Fieldnotes folder containing 工作稿")
@@ -525,7 +677,11 @@ def main():
     nodes = selected_routes(args.root, read_routes(folder / "探索树.html"), selection)
     comparison = (read_comparison(folder) if args.comparison else
                   json.loads((DEST / "comparison.json").read_text(encoding="utf-8")))
-    snapshots = {"register": read_register(folder, nodes, comparison, selection), "routes": tree_snapshot(nodes)}
+    snapshots = {
+        "register": read_register(folder, nodes, comparison, selection),
+        "routes": tree_snapshot(nodes),
+        "catalog": public_index(folder),
+    }
     if args.comparison:
         snapshots["comparison"] = comparison
     known = {c["code"] for book in (snapshots["register"], comparison) for c in book["companies"]}

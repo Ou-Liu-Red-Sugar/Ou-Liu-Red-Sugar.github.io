@@ -1,7 +1,84 @@
 // Homepage tactile interactions: sliding segmented controls,
-// one-click email copy, desk-card reading state sync, and topic graph preview.
+// one-click email copy, reading position, and topic graph preview.
 // (Global scroll-reactive .masthead.is-scrolled is handled in site.js.)
 const zh = document.documentElement.lang.startsWith("zh");
+
+// Recent finds and their links are served as HTML. Load the interactive
+// tree once, on demand, preserving input entered while the files arrive.
+const field = document.querySelector('[data-tree][data-preview]');
+if (field) {
+  const input = field.querySelector('[data-lookup]');
+  const filters = [...field.querySelectorAll('button[data-kind]')];
+  const controller = new AbortController();
+  const options = { signal: controller.signal };
+  async function activate(kind) {
+    for (const button of filters) {
+      button.setAttribute('aria-pressed', String(button.dataset.kind === kind));
+    }
+    if (field.hasAttribute('aria-busy')) return;
+    field.setAttribute('aria-busy', 'true');
+    try {
+      const tree = await import(field.dataset.renderer);
+      await tree.loadTree();
+      controller.abort();
+    } catch {
+      // Keep the static links accessible if the interactive preview fails.
+      field.removeAttribute('data-cover');
+      field.dataset.error = 'true';
+    } finally {
+      field.removeAttribute('aria-busy');
+    }
+  }
+  for (const button of filters) button.addEventListener('click', () => {
+    input.value = '';
+    activate(button.dataset.kind);
+  }, options);
+  input.addEventListener('input', () => activate(''), options);
+}
+
+// Leave the first plate in the HTML. Other prints are fetched only on request.
+const plate = document.querySelector("[data-plates]");
+if (plate) {
+  const prints = [...plate.querySelectorAll("[data-plate-name]")];
+  const title = plate.querySelector("[data-plate-title]");
+  const number = plate.querySelector(".plate-number");
+  let current = 0;
+  let wanted = 0;
+  let version = 0;
+  async function turn(step) {
+    const id = ++version;
+    wanted = (wanted + step + prints.length) % prints.length;
+    const next = prints[wanted];
+    plate.toggleAttribute("data-busy", true);
+    if (!next.hasAttribute("src")) next.src = next.dataset.src;
+    try {
+      await next.decode();
+    } catch {
+      if (version !== id) return;
+      wanted = current;
+      if (next.dataset.src) next.removeAttribute("src");
+      title.textContent = zh ? "加载失败，请重试" : "Try again";
+      plate.removeAttribute("data-busy");
+      return;
+    }
+    if (version !== id) return;
+    prints[current].hidden = true;
+    next.hidden = false;
+    current = wanted;
+    title.textContent = next.dataset.plateName;
+    number.textContent = "Fig. " + (current + 1);
+    plate.removeAttribute("data-busy");
+  }
+  for (const button of plate.querySelectorAll("[data-turn]")) {
+    button.hidden = false;
+    button.addEventListener("click", () => turn(Number(button.dataset.turn)));
+  }
+  plate.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    turn(event.key === "ArrowRight" ? 1 : -1);
+  });
+}
 
 // Helper: bind sliding thumb + keyboard navigation to any .home-tabs group
 // Supports both ARIA tablists ([role="tab"] + aria-selected) and segmented filter groups (button + aria-pressed).
@@ -147,7 +224,7 @@ for (const btn of document.querySelectorAll("[data-copy-email]")) {
   });
 }
 
-// 5. Sync Hero Desk footer when site.js reveals local reading progress
+// Replace the notebook shortcut with the saved reading position.
 const resumeLink = document.querySelector(".home-ledger-desk [data-continue-reading]");
 const deskNext = document.querySelector(".home-ledger-desk [data-desk-next]");
 if (resumeLink && deskNext) {

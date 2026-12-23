@@ -216,6 +216,14 @@ body.notebook-app {
   transition: color 0.16s var(--ease-out), background-color 0.16s var(--ease-out), transform 0.1s var(--ease-press);
 }
 
+/* Direct links and disclosure labels share the same text centre, even
+   when touch screens enlarge their hit areas beyond the line box. */
+.notebook-app .masthead-nav > a,
+.notebook-app .masthead-wiki > a {
+  display: inline-flex;
+  align-items: center;
+}
+
 .notebook-app .masthead-nav a:hover {
   color: var(--ink);
   background: rgba(21, 24, 22, 0.048);
@@ -1647,6 +1655,7 @@ html[lang^="zh"] .notebook-app .entry-article .prose {
 /* Touch target comfort on coarse pointers (WCAG 2.5.5 / 2.5.8) */
 @media (pointer: coarse) {
   .notebook-app .masthead-nav a,
+  .notebook-app .masthead-nav .masthead-dropdown-trigger,
   .notebook-app .masthead-search,
   .notebook-app .masthead-language,
   .notebook-app .nb-chip,
@@ -1780,6 +1789,7 @@ html[lang^="zh"] .notebook-app .entry-article .prose {
 
 .notebook-app .masthead-dropdown-trigger {
   position: relative;
+  min-block-size: 32px;
   list-style: none;
   display: inline-flex;
   align-items: center;

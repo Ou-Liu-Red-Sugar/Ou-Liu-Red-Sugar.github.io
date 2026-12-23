@@ -10,9 +10,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 try:
-    from .export_fieldnotes import annual, sample, visit_text, source, checked_shortlist, selected_routes
+    from .export_fieldnotes import annual, sample, visit_text, source, checked_shortlist, selected_routes, read_index
 except ImportError:  # python tools/test_fieldnotes.py
-    from export_fieldnotes import annual, sample, visit_text, source, checked_shortlist, selected_routes
+    from export_fieldnotes import annual, sample, visit_text, source, checked_shortlist, selected_routes, read_index
 
 
 def snapshot(name):
@@ -76,10 +76,61 @@ class FieldnotesTests(unittest.TestCase):
         self.assertTrue(set(snapshot("aliases")) <= codes | registered)
         topics = snapshot("topics")
         self.assertEqual(len({t["id"] for t in topics}), len(topics))
-        self.assertCountEqual([code for t in topics for code in t["codes"]], codes | registered)
+        current = set(snapshot("catalog")["companies"])
+        self.assertCountEqual([code for t in topics for code in t["codes"]], current | codes | registered)
+        self.assertEqual((codes | registered) - current,
+                         {"CMG", "EL", "IPAR", "LYFT", "PZZA", "SBUX", "UBER", "WDAY", "WING"})
         for topic in topics:
             self.assertRegex(topic["id"], r"^[a-z-]+$")
             self.assertTrue(topic["zh"] and topic["en"])
+
+    def test_company_index_keeps_status_separate_from_sources(self):
+        book = snapshot("catalog")
+        companies = book["companies"]
+        self.assertEqual(book["updated"], "2026-12-22")
+        self.assertEqual(len({key.casefold().replace(".", "") for key in companies}), 227)
+        states = {"registered": 44, "watch": 14, "compared": 9, "read": 160}
+        self.assertEqual(Counter(row["status"] for row in companies.values()), states)
+        self.assertEqual({s["id"] for s in snapshot("states")}, states.keys())
+        self.assertEqual(companies["RBA"]["status"], "registered")
+        self.assertIn("楼门钥匙", companies["RBA"]["clues"])
+        self.assertIn("撞碎保险杠以后，车开去了华沙", companies["CPRT"]["clues"])
+        profiles = {row["code"] for row in snapshot("register")["companies"]}
+        self.assertTrue(all(companies[key]["status"] == "registered" for key in profiles))
+        clues = snapshot("clues")
+        topics = Counter()
+        followups = snapshot("register")["revisits"]
+        revisited = {r["code"] for r in followups}
+        dates = Counter()
+        for code, item in companies.items():
+            self.assertLessEqual(item.keys(), {"name", "status", "clues", "dates", "followups"})
+            self.assertTrue(item["name"])
+            self.assertTrue(item.get("clues") or code in profiles or code in clues, code)
+            dates.update(item.get("dates", []))
+            titles = item.get("clues", [])
+            self.assertEqual(len(set(titles)), len(titles))
+            topics.update(titles)
+            for visit in item.get("followups", []):
+                self.assertEqual(visit.keys(), {"date", "subject"})
+                self.assertTrue(visit["subject"])
+                self.assertLessEqual(date.fromisoformat(visit["date"]), date.fromisoformat(book["updated"]))
+                followups.append(visit)
+                revisited.add(code)
+        self.assertEqual(dates, {"2026-12-21": 57, "2026-12-22": 14})
+        self.assertEqual((len(topics), sum(n > 1 for n in topics.values())), (289, 107))
+        self.assertEqual((len(revisited), len(followups)), (27, 48))
+
+    def test_index_retains_titles_and_discards_local_references(self):
+        table = ("## 找一家公司\n| 代码或招牌 | 记在哪儿 | 按篇找 |\n| --- | --- | --- |\n"
+                 "| [BRK.B · Berkshire](./探索树.html#walk/BRK.B) | 读到过 | [糖盒](../散页/secret.md) |\n")
+        self.assertEqual(read_index(table), {"BRK.B": {"name": "Berkshire", "status": "read", "clues": ["糖盒"]}})
+        for bad in ("工作稿", "private.md", "<img>", "file:///private", "https://example.com/"):
+            with self.assertRaises(ValueError):
+                read_index(table.replace("糖盒", bad))
+        with self.assertRaises(ValueError):
+            read_index(table.replace("读到过", "未知"))
+        with self.assertRaises(ValueError):
+            read_index(table + table.splitlines()[-1])
 
     def test_roundtable_preserves_the_original_fiscal_sample(self):
         recent = snapshot("roundtable")
@@ -232,7 +283,7 @@ class FieldnotesTests(unittest.TestCase):
                 selected_routes(root, nodes, edition)
 
     def test_working_links_cannot_silently_leak(self):
-        for name in ("register", "routes", "comparison", "topics", "clues", "aliases", "roundtable", "selection"):
+        for name in ("register", "routes", "comparison", "topics", "clues", "aliases", "roundtable", "selection", "catalog", "states"):
             text = json.dumps(snapshot(name), ensure_ascii=False)
             self.assertNotRegex(text, re.compile(r"工作稿|[a-z]:[\\/](?!/)|file:|localhost|127\.0\.0\.1|\]\(|\.\./|<script", re.I))
         for bad in ["../工作稿.md", "file:///F:/notes", "http://localhost/", "javascript:example",

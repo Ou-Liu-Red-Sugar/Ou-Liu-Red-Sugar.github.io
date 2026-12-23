@@ -1,0 +1,34 @@
+{{- $zh := eq .Lang "zh" -}}
+{{- $book := site.Data.fieldnotes -}}
+{{- $register := printf "/%s/fieldnotes/register/" .Lang -}}
+{{- $latest := where (partialCached "fieldnotes/records.html" .) "recent" true -}}
+{{- $featured := slice
+  (dict "code" "RBA" "title" "撞碎保险杠以后，车开去了华沙" "en" "After the crash, the car went to Warsaw")
+  (dict "code" "COST" "title" "妈妈那张卡上的八十美元" "en" "The $80 on Mom’s card")
+  (dict "code" "GRMN" "title" "赛季结束，把表还给教练" "en" "Return the watch to the coach")
+  (dict "code" "MSI" "title" "隔壁消防队用哪一家" "en" "What does the next fire station use?")
+-}}
+<div class="ft-shelf" data-shelf>
+  <section>
+    <h3><span>{{ if $zh }}接着看哪几家？{{ else }}On the table{{ end }}</span>
+      <a href="{{ $register }}?status=recent"><time datetime="{{ $book.catalog.updated }}">{{ $book.catalog.updated }}</time> · {{ if $zh }}共 {{ len $latest }} 家{{ else }}{{ len $latest }} names{{ end }} <span aria-hidden="true">↗</span></a>
+    </h3>
+    <ul>
+      {{ range $featured }}
+        {{ $item := index $book.catalog.companies .code }}
+        {{ if not (and (in $item.dates $book.catalog.updated) (in $item.clues .title)) }}{{ errorf "Outdated featured Fieldnotes clue for %s" .code }}{{ end }}
+        <li><a href="{{ $register }}#{{ .code }}"><b>{{ .code }}</b><span>{{ if $zh }}{{ .title }}{{ else }}{{ .en }}{{ end }}</span></a></li>
+      {{ end }}
+    </ul>
+  </section>
+  <section>
+    <h3><span>{{ if $zh }}四则选读{{ else }}Four finds{{ end }}</span>
+      <a href="/{{ .Lang }}/fieldnotes/?mode=selected">{{ if $zh }}沿探索树读{{ else }}View in tree{{ end }} <span aria-hidden="true">↗</span></a>
+    </h3>
+    <ul>
+      {{ range $book.selection.items }}
+      <li><a href="{{ $register }}#{{ .code }}"><b>{{ if and (not $zh) (eq .code "喜诗") }}See’s{{ else }}{{ .code }}{{ end }}</b><span>{{ if $zh }}{{ .title }}{{ else }}{{ .titleEn }}{{ end }}</span></a></li>
+      {{ end }}
+    </ul>
+  </section>
+</div>

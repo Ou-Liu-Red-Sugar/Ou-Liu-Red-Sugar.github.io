@@ -1,0 +1,6 @@
+[
+  {"id":"registered","mark":"k","zh":"已登记","en":"Registered"},
+  {"id":"watch","mark":"w","zh":"想再看","en":"Revisit next"},
+  {"id":"compared","mark":"c","zh":"留作比较","en":"For comparison"},
+  {"id":"read","mark":"s","zh":"读到过","en":"Mentioned"}
+]

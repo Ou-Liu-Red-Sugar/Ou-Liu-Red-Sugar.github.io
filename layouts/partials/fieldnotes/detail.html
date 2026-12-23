@@ -16,7 +16,7 @@
     </div>
   </div>
   {{ end }}
-  {{ if .price }}<p class="fn-compact-name">{{ .name }} · {{ if .entry }}{{ if $zh }}已登记{{ else }}Registered{{ end }}{{ else }}{{ if $zh }}仅比较过{{ else }}Compared only{{ end }}{{ end }}</p>{{ end }}
+  {{ if .price }}<p class="fn-compact-name">{{ .name }} · {{ index .state site.Language.Lang }}</p>{{ end }}
   {{ with .entry }}
   <div class="fn-line">
     <div class="fn-side">
@@ -32,6 +32,28 @@
         <h3>{{ if $zh }}下回还想问{{ else }}An open question{{ end }}</h3>
         <p lang="zh">{{ .question }}</p>
       </div>
+    </div>
+  </div>
+  {{ end }}
+  {{ with .trails }}
+  <div class="fn-line fn-readings">
+    <div class="fn-side">{{ if $zh }}探索线索{{ else }}Clues{{ end }}</div>
+    <ul>
+      {{ range . }}
+      <li><span lang="zh">{{ .title }}</span>{{ with .others }}
+        <span class="fn-related">{{ if $zh }}同篇还读到{{ else }}Also mentioned{{ end }}{{ range . }} <a href="#{{ . }}">{{ . }}</a>{{ end }}</span>
+      {{ end }}</li>
+      {{ end }}
+    </ul>
+  </div>
+  {{ end }}
+  {{ with .dates }}
+  <div class="fn-line">
+    <div class="fn-side">{{ if $zh }}同桌{{ else }}Roundtable{{ end }}</div>
+    <div class="fn-dates">
+      {{ range . }}
+      <a href="?q={{ . }}"><time datetime="{{ . }}">{{ . }}</time> · {{ if eq . "2026-12-21" }}{{ if $zh }}哪几家，你愿意说伟大？{{ else }}Which companies would you call great?{{ end }}{{ else }}{{ if $zh }}接着看哪几家？{{ else }}Which ones would you revisit?{{ end }}{{ end }}</a>
+      {{ end }}
     </div>
   </div>
   {{ end }}
@@ -53,7 +75,7 @@
       <span>{{ if $zh }}回头看{{ else }}Revisited{{ end }}</span>
       <time datetime="{{ .date }}">{{ .date }}</time>
     </div>
-    {{ partial "fieldnotes/revisit.html" . }}
+    {{ with .subject }}<p lang="zh">{{ . }}</p>{{ else }}{{ partial "fieldnotes/revisit.html" . }}{{ end }}
   </div>
   {{ end }}
   {{ $desks := site.Data.fieldnotes.register.desks }}
@@ -97,7 +119,7 @@
     <span class="fn-side">{{ if $zh }}探索树{{ else }}Exploration tree{{ end }}</span>
     <div class="fn-trails">
       <a class="fn-trail" href="/{{ site.Language.Lang }}/fieldnotes/#stock-{{ .code }}">
-        <span>{{ if $zh }}仅比较过{{ else }}Compared only{{ end }}</span>
+        <span>{{ index .state site.Language.Lang }}</span>
         <span>{{ if $zh }}{{ .topic.zh }}{{ else }}{{ .topic.en }}{{ end }} · {{ .name }}</span>
         <svg aria-hidden="true"><use href="/notebook/brand/icons.svg#arrow-up-right"></use></svg>
       </a>

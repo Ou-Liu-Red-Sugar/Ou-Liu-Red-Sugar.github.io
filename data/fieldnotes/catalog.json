@@ -1,0 +1,2169 @@
+{
+  "updated": "2026-12-22",
+  "companies": {
+    "AAPL": {
+      "name": "苹果 Apple",
+      "status": "registered",
+      "clues": [
+        "轮到索尼卖《光环》",
+        "她把苹果的电话挂了",
+        "不听苹果音乐，为什么还留着它？",
+        "谁挑了蓝插孔后面那颗芯片",
+        "戴哪副耳机都算",
+        "推开宿舍门以前",
+        "把手机拆开，少算了一张账单",
+        "十五天后，苹果又找了高通",
+        "苹果有时也给代工厂供货",
+        "货多了一倍，成品却少了"
+      ],
+      "dates": [
+        "2026-12-21"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "同一个买主换了几家工厂"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "退订音乐和云空间"
+        }
+      ]
+    },
+    "ADBE": {
+      "name": "Adobe",
+      "status": "registered",
+      "clues": [
+        "没人夸过的那套软件",
+        "一箱书上那张标签",
+        "九点零一分",
+        "为了改一份 PDF，买下整套软件",
+        "老师要中间那一版",
+        "同一门新闻课，有人得多掏三十六美元吗"
+      ],
+      "dates": [
+        "2026-12-21"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "一本书从设计到发货"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "印刷厂自己调的专色"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "更换排版软件"
+        }
+      ]
+    },
+    "ADP": {
+      "name": "ADP 自动数据处理",
+      "status": "registered",
+      "clues": [
+        "工资星期五发，星期三就能花",
+        "星期三就领到了星期五的工资"
+      ]
+    },
+    "AMZN": {
+      "name": "亚马逊 Amazon",
+      "status": "registered",
+      "clues": [
+        "数据库和机房的资本开支",
+        "纸箱上不能有亚马逊",
+        "亚马逊买发电机，还能买到什么？"
+      ]
+    },
+    "AOS": {
+      "name": "A. O. Smith",
+      "status": "registered",
+      "clues": [
+        "两个农场主各有三座塔",
+        "儿童医院给了四个名字",
+        "两行挨在一起，值多少钱？"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "农场和体育场的用水"
+        }
+      ]
+    },
+    "APH": {
+      "name": "Amphenol 安费诺",
+      "status": "registered",
+      "clues": [
+        "这台机器，原厂说不能改了",
+        "安费诺的收购与商誉",
+        "安费诺买下的厂"
+      ],
+      "dates": [
+        "2026-12-21",
+        "2026-12-22"
+      ]
+    },
+    "BKNG": {
+      "name": "Booking Holdings",
+      "status": "registered",
+      "clues": [
+        "两个六块七毛七",
+        "替我再找一次舅舅家",
+        "明天先去看哪一家"
+      ],
+      "dates": [
+        "2026-12-21"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "老顾客请 AI 找房"
+        }
+      ]
+    },
+    "COST": {
+      "name": "好市多 Costco",
+      "status": "registered",
+      "clues": [
+        "创始人交棒两代以后的毛利",
+        "妈妈那张卡上的八十美元",
+        "多付 75 日元，少买 27 个面包",
+        "信封上最大的字",
+        "去隔壁加油，Costco 也有份"
+      ],
+      "dates": [
+        "2026-12-21",
+        "2026-12-22"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "截至 11 月 22 日当季的毛利率"
+        }
+      ]
+    },
+    "CPRT": {
+      "name": "Copart",
+      "status": "registered",
+      "clues": [
+        "撞碎保险杠以后，车开去了华沙",
+        "明天先去看哪一家",
+        "事故车越值钱，保险公司越愿意判全损？",
+        "回购之前，那笔钱也没闲着",
+        "车商的贷款和退车"
+      ],
+      "dates": [
+        "2026-12-21",
+        "2026-12-22"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "收购 ACV"
+        }
+      ]
+    },
+    "CTAS": {
+      "name": "Cintas",
+      "status": "registered",
+      "clues": [
+        "下一张付款凭单",
+        "二十九家都没意见",
+        "Ray 不在了",
+        "三次检查都是零元",
+        "星期五下单",
+        "一个人 35.48 美元，三个人也 35.48 美元",
+        "六十个月的洗衣单，和墙上那张消防签",
+        "两家投行，一张预算表"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "发票上标着零元的三项服务"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "送毛巾的人换了东家"
+        }
+      ]
+    },
+    "DECK": {
+      "name": "Deckers",
+      "status": "registered",
+      "clues": [
+        "跑鞋店老板给谁打了电话",
+        "一双鞋哪天变旧",
+        "该换鞋了",
+        "去年的圣诞节还在里面",
+        "只差两美分"
+      ],
+      "dates": [
+        "2026-12-21"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "人离开了店，鞋留在哪儿"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "店主接到的电话"
+        }
+      ]
+    },
+    "DPZ": {
+      "name": "达美乐",
+      "status": "registered",
+      "clues": [
+        "披萨不用蒙着眼睛吃了",
+        "十七岁那年，爸爸叫她去做披萨"
+      ]
+    },
+    "FAST": {
+      "name": "Fastenal",
+      "status": "registered",
+      "clues": [
+        "两边货架上都摆着二十一块多",
+        "卖卷尺的人，帮工厂省下近九成卷尺",
+        "领料柜几岁了"
+      ],
+      "dates": [
+        "2026-12-21",
+        "2026-12-22"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "与 Ubiquiti 的七年对照"
+        }
+      ]
+    },
+    "FICO": {
+      "name": "Fair Isaac",
+      "status": "registered",
+      "clues": [
+        "九毛九的新分，和十块钱的旧尺子",
+        "输掉一笔房贷，照收三十美元",
+        "九个班的迟到率都升了",
+        "没在这家银行借钱的八十个人"
+      ]
+    },
+    "GAW": {
+      "name": "Games Workshop",
+      "status": "registered",
+      "clues": [
+        "十个学生用完以后"
+      ]
+    },
+    "GGG": {
+      "name": "Graco 固瑞克",
+      "status": "registered",
+      "clues": [
+        "高中有一辆带锁的拖车",
+        "一桶巧克力，两百五十公斤"
+      ]
+    },
+    "GNTX": {
+      "name": "Gentex",
+      "status": "registered",
+      "clues": [
+        "后视镜里少了一只马达"
+      ]
+    },
+    "GOOGL": {
+      "name": "Alphabet 谷歌（GOOG、GOOGL）",
+      "status": "registered",
+      "clues": [
+        "不听苹果音乐，为什么还留着它？",
+        "请在地址栏里搜个土豆",
+        "卖机器的人，要不要接旧货",
+        "同一罐面霜，两个收银台",
+        "今晚就想给弟弟玩",
+        "两个六块七毛七"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "搜索广告的付费点击"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "自用的机房方案卖给谁"
+        }
+      ]
+    },
+    "GRMN": {
+      "name": "Garmin 佳明",
+      "status": "registered",
+      "clues": [
+        "该换鞋了",
+        "两篇《新玩具》",
+        "赛季结束，把表还给教练",
+        "按下求救键的人在山谷对面"
+      ],
+      "dates": [
+        "2026-12-21",
+        "2026-12-22"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-18",
+          "subject": "Mark 和 Sharon"
+        }
+      ]
+    },
+    "GWW": {
+      "name": "W.W. Grainger",
+      "status": "registered",
+      "clues": [
+        "星期五下单",
+        "明天到，送去哪个州",
+        "忙了四十四分钟，等了两个星期"
+      ]
+    },
+    "IBKR": {
+      "name": "盈透证券",
+      "status": "registered",
+      "clues": [
+        "卖掉起家的做市业务以后",
+        "把两个账户合起来",
+        "借走股票，留下现金",
+        "第六股是谁买的"
+      ],
+      "dates": [
+        "2026-12-21"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "客户的股票借给了谁"
+        }
+      ]
+    },
+    "INTU": {
+      "name": "Intuit",
+      "status": "registered",
+      "clues": [
+        "没人夸过的那套软件",
+        "网店顾客",
+        "九十张收据",
+        "账本白送，收钱时再赚？",
+        "一百二十亿买来，三十七亿卖掉，还能记收益",
+        "辞掉会计以后",
+        "用过 Credit Karma Tax 的人，今年又用了一次"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "替客户开账的会计"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "换用免费报税软件"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "Mailchimp 的出售协议"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "免费记账和代理记账"
+        }
+      ]
+    },
+    "ITW": {
+      "name": "Illinois Tool Works",
+      "status": "registered",
+      "clues": [
+        "盘子得先坐一趟车",
+        "这台机器，原厂说不能改了",
+        "安费诺的收购与商誉",
+        "八岁能打开，八十五岁能合上",
+        "学校只打算找一家供货商",
+        "师傅还没出门，路费换了边",
+        "一百块钱都赚十六块八"
+      ],
+      "dates": [
+        "2026-12-21",
+        "2026-12-22"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "试验机的改装年限"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "安费诺事先约好的买家"
+        }
+      ]
+    },
+    "KLAC": {
+      "name": "KLA",
+      "status": "registered",
+      "clues": [
+        "九五届还在上班"
+      ]
+    },
+    "LII": {
+      "name": "Lennox",
+      "status": "registered",
+      "clues": [
+        "屋顶上那一美元",
+        "空调师傅租了间谷仓",
+        "一百一十七亿美元买空调",
+        "明天先去看哪一家"
+      ]
+    },
+    "MAR": {
+      "name": "万豪国际 Marriott 万怡",
+      "status": "registered",
+      "clues": [
+        "这顿饭要不要送"
+      ]
+    },
+    "MNST": {
+      "name": "Monster Beverage",
+      "status": "registered",
+      "clues": [
+        "两只挨着的冰柜",
+        "乐手手里那罐 Monster",
+        "有一栏得用手填"
+      ]
+    },
+    "MSFT": {
+      "name": "微软 Microsoft",
+      "status": "registered",
+      "clues": [
+        "给对手留一天",
+        "第六百四十五号",
+        "轮到索尼卖《光环》",
+        "微软把钱花到哪儿了",
+        "请在地址栏里搜个土豆",
+        "九点零一分",
+        "纸箱里印着谁的名字",
+        "省掉这个人，还给你二十块"
+      ],
+      "dates": [
+        "2026-12-21"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "佐川的对讲机"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "软件与机器分开看"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "工作表里的战舰"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "索尼卖起了微软的游戏"
+        }
+      ]
+    },
+    "MTD": {
+      "name": "梅特勒托利多",
+      "status": "registered",
+      "clues": [
+        "同一托货，两头都买了尺子"
+      ]
+    },
+    "NFLX": {
+      "name": "奈飞 Netflix",
+      "status": "registered",
+      "clues": [
+        "流媒体、游戏与现金流",
+        "纸箱里印着谁的名字"
+      ],
+      "dates": [
+        "2026-12-21"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "试用广告和遥控器上的按键"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "寄光盘时的旧账"
+        }
+      ]
+    },
+    "NVDA": {
+      "name": "英伟达 NVIDIA",
+      "status": "registered",
+      "clues": [
+        "两回都是马克",
+        "他手里多出来的三个例子",
+        "英伟达把钱付给了哪些人",
+        "去外州念书，存档搬不搬",
+        "四月那一栏多了五十二亿",
+        "第十栋楼谁签字",
+        "货多了一倍，成品却少了",
+        "明天先去看哪一家",
+        "有人肯出更好的价钱，你就把我这份卖了"
+      ],
+      "dates": [
+        "2026-12-21"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "两块显卡与 cuDNN"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "新添的三个例子"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "两回都是马克"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "存货、成品与租约"
+        }
+      ]
+    },
+    "NVR": {
+      "name": "NVR 住宅",
+      "status": "registered",
+      "clues": [
+        "这一截水管，分三十年付",
+        "多了将近一万块地",
+        "两家盖房的，都挣十四块七",
+        "明天先去看哪一家"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "年底多出来的土地"
+        }
+      ]
+    },
+    "ORLY": {
+      "name": "O’Reilly 奥莱利",
+      "status": "registered",
+      "clues": [
+        "要说没有，得等三天",
+        "两个百分之五点二",
+        "十八年又回到一半",
+        "第二把蓝椅子",
+        "姑娘没买零件",
+        "这只起动机，谁肯等三百四十六天",
+        "修理厂打的第一通电话",
+        "送零件按小时，付货款按年"
+      ],
+      "dates": [
+        "2026-12-21"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "供货表里的调价与退货"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "等了三天的压缩机"
+        }
+      ]
+    },
+    "PGR": {
+      "name": "Progressive",
+      "status": "registered",
+      "clues": [
+        "把对手的报价念给顾客听",
+        "为了留住他，先把旧保单退了",
+        "保险公司得花几次钱才认识你",
+        "山姆是哪年变成罗宾逊的"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "ROL": {
+      "name": "Rollins",
+      "status": "registered",
+      "clues": [
+        "不用开门的生意，怎么又去敲门了",
+        "第二顿饭谁请",
+        "一百块钱都赚十六块八",
+        "敲门的人认识这栋房子"
+      ],
+      "dates": [
+        "2026-12-21"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "灭虫车的上门路线"
+        }
+      ]
+    },
+    "SNA": {
+      "name": "Snap-on",
+      "status": "registered",
+      "dates": [
+        "2026-12-22"
+      ]
+    },
+    "TJX": {
+      "name": "TJX",
+      "status": "registered",
+      "clues": [
+        "第二把蓝椅子",
+        "一块招牌换掉以后",
+        "衣架旁边多了十美元",
+        "第四十一美元的衣服"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "等第二把蓝椅子的人"
+        }
+      ]
+    },
+    "TXN": {
+      "name": "德州仪器",
+      "status": "registered",
+      "clues": [
+        "这台计算器轮到你答",
+        "第一次接到陌生人的订单",
+        "又卖了两百亿美元",
+        "给下一届写实验手册的人",
+        "右下角有个红叉",
+        "谁挑了蓝插孔后面那颗芯片",
+        "德州仪器的两个 65％"
+      ],
+      "dates": [
+        "2026-12-22"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "给学生选了几家的开发板"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "给下一届学生选开发板"
+        },
+        {
+          "date": "2026-12-17",
+          "subject": "课堂上的计算器"
+        }
+      ]
+    },
+    "UI": {
+      "name": "Ubiquiti",
+      "status": "registered",
+      "clues": [
+        "教女孩写代码的那间屋子没网",
+        "学校相中的那支 NBA 球队",
+        "请谁来帮忙挑下一套",
+        "两边货架上都摆着二十一块多",
+        "明天先去看哪一家"
+      ],
+      "followups": [
+        {
+          "date": "2026-12-17",
+          "subject": "老顾客换品牌"
+        }
+      ]
+    },
+    "ULTA": {
+      "name": "Ulta Beauty",
+      "status": "registered",
+      "clues": [
+        "同一罐面霜，两个收银台"
+      ]
+    },
+    "VLTO": {
+      "name": "Veralto",
+      "status": "registered",
+      "clues": [
+        "水务业务分拆后的生物制药业务"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "WSM": {
+      "name": "Williams-Sonoma",
+      "status": "registered"
+    },
+    "喜诗": {
+      "name": "See’s Candies（伯克希尔旗下）",
+      "status": "registered",
+      "clues": [
+        "装糖的小纸托"
+      ]
+    },
+    "ALLE": {
+      "name": "Allegion 安朗杰",
+      "status": "watch",
+      "clues": [
+        "这门生意能单买吗",
+        "这道门有三个牌子可选"
+      ]
+    },
+    "ANET": {
+      "name": "Arista Networks",
+      "status": "watch",
+      "clues": [
+        "头一家供货商是我自己"
+      ]
+    },
+    "APPF": {
+      "name": "AppFolio",
+      "status": "watch",
+      "clues": [
+        "去披萨店交房租"
+      ]
+    },
+    "EXPD": {
+      "name": "Expeditors",
+      "status": "watch",
+      "clues": [
+        "让报关行带两张支票去"
+      ]
+    },
+    "FDS": {
+      "name": "FactSet",
+      "status": "watch",
+      "clues": [
+        "想买下发号的生意，先领两个号"
+      ]
+    },
+    "FIVE": {
+      "name": "Five Below",
+      "status": "watch",
+      "clues": [
+        "净增买家，比 Roblox 多一万六千人",
+        "五元店要开多少钱"
+      ]
+    },
+    "MA": {
+      "name": "Mastercard 万事达",
+      "status": "watch",
+      "clues": [
+        "退订键是谁装的"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "MANH": {
+      "name": "Manhattan Associates",
+      "status": "watch",
+      "clues": [
+        "第二座仓库迟到了",
+        "为了少寄一只纸箱"
+      ]
+    },
+    "MCO": {
+      "name": "穆迪",
+      "status": "watch",
+      "clues": [
+        "省钱，留下报价贵的那一家",
+        "八千人进了银行，谁交了钱"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "MEDP": {
+      "name": "Medpace",
+      "status": "watch",
+      "clues": [
+        "不垫钱也能写进合同吗"
+      ]
+    },
+    "META": {
+      "name": "Meta",
+      "status": "watch",
+      "clues": [
+        "头一家供货商是我自己",
+        "小号有白色的吗",
+        "一百块钱都赚十六块八",
+        "把朋友还给我"
+      ]
+    },
+    "MSCI": {
+      "name": "MSCI 明晟",
+      "status": "watch",
+      "clues": [
+        "三星电子搬了半年家"
+      ]
+    },
+    "WDFC": {
+      "name": "WD-40",
+      "status": "watch",
+      "clues": [
+        "弄丢那根小红管"
+      ]
+    },
+    "WINA": {
+      "name": "Winmark",
+      "status": "watch",
+      "clues": [
+        "开门两个月，一件也不卖",
+        "开门六个星期，一件衣服都不肯卖"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "CRUS": {
+      "name": "Cirrus Logic",
+      "status": "compared",
+      "clues": [
+        "右下角有个红叉",
+        "谁挑了蓝插孔后面那颗芯片"
+      ]
+    },
+    "DHR": {
+      "name": "丹纳赫 Danaher",
+      "status": "compared",
+      "clues": [
+        "水务业务分拆后的生物制药业务"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "GLW": {
+      "name": "Corning 康宁",
+      "status": "compared",
+      "clues": [
+        "一百七十五年换了八条船，炉子和大客户却分走了大半利润"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "IDXX": {
+      "name": "爱德士 IDEXX",
+      "status": "compared",
+      "clues": [
+        "县里表决了两次，账上有两个零",
+        "那条船照原价卖掉了",
+        "你要一百美元，还是一百一十美元"
+      ],
+      "dates": [
+        "2026-12-21",
+        "2026-12-22"
+      ]
+    },
+    "LULU": {
+      "name": "lululemon",
+      "status": "compared",
+      "clues": [
+        "报纸上登的是老师的店名",
+        "谁请我买了条瑜伽裤",
+        "去年的圣诞节还在里面",
+        "只差两美分"
+      ]
+    },
+    "NVST": {
+      "name": "Envista",
+      "status": "compared",
+      "clues": [
+        "水务业务分拆后的生物制药业务"
+      ]
+    },
+    "ORCL": {
+      "name": "Oracle 甲骨文",
+      "status": "compared",
+      "clues": [
+        "数据库和机房的资本开支"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "ROP": {
+      "name": "Roper Technologies",
+      "status": "compared",
+      "clues": [
+        "把水泵卖成四十五亿以后，买来的垂直软件只挣七块钱"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "VRSN": {
+      "name": "Verisign",
+      "status": "compared",
+      "clues": [
+        "再等五分钟"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "407ETR": {
+      "name": "407 ETR 收费公路",
+      "status": "read",
+      "clues": [
+        "有的车，一分钱不收也想请它上高速"
+      ]
+    },
+    "ABNB": {
+      "name": "Airbnb 爱彼迎",
+      "status": "read",
+      "clues": [
+        "五年对读"
+      ]
+    },
+    "ACN": {
+      "name": "Accenture 埃森哲",
+      "status": "read",
+      "clues": [
+        "省掉这个人，还给你二十块"
+      ]
+    },
+    "ACVA": {
+      "name": "ACV Auctions",
+      "status": "read",
+      "clues": [
+        "撞碎保险杠以后，车开去了华沙"
+      ]
+    },
+    "Adafruit": {
+      "name": "Adafruit",
+      "status": "read",
+      "clues": [
+        "网店顾客"
+      ]
+    },
+    "ADSK": {
+      "name": "Autodesk",
+      "status": "read",
+      "clues": [
+        "去年一半队员毕业了",
+        "德州仪器的两个 65％"
+      ]
+    },
+    "Affinity": {
+      "name": "Affinity（Canva 旗下）",
+      "status": "read",
+      "clues": [
+        "一箱书上那张标签"
+      ]
+    },
+    "AMAT": {
+      "name": "应用材料",
+      "status": "read",
+      "clues": [
+        "做了一半的晶圆，送到谁家去"
+      ]
+    },
+    "AMD": {
+      "name": "超威半导体 AMD",
+      "status": "read",
+      "clues": [
+        "两回都是马克",
+        "他手里多出来的三个例子",
+        "英伟达把钱付给了哪些人"
+      ]
+    },
+    "AME": {
+      "name": "AMETEK",
+      "status": "read",
+      "clues": [
+        "八岁能打开，八十五岁能合上"
+      ]
+    },
+    "Anthropic": {
+      "name": "Anthropic",
+      "status": "read",
+      "clues": [
+        "卖机器的人，要不要接旧货"
+      ]
+    },
+    "ASICS": {
+      "name": "ASICS 亚瑟士",
+      "status": "read",
+      "clues": [
+        "该换鞋了"
+      ]
+    },
+    "ASML": {
+      "name": "阿斯麦",
+      "status": "read",
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "AVT": {
+      "name": "Avnet 安富利",
+      "status": "read",
+      "clues": [
+        "德州仪器的两个 65％"
+      ]
+    },
+    "AXON": {
+      "name": "Axon Enterprise",
+      "status": "read",
+      "clues": [
+        "今年少买两辆巡逻车"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "AXP": {
+      "name": "美国运通 Amex",
+      "status": "read",
+      "clues": [
+        "信封上最大的字",
+        "谁请我买了条瑜伽裤",
+        "给飞机加油，刷哪张卡",
+        "我还清了卡账，运通还在等我起飞",
+        "那十亿美元是怎么还的",
+        "在五金店升了银卡"
+      ]
+    },
+    "AZO": {
+      "name": "AutoZone",
+      "status": "read",
+      "clues": [
+        "要说没有，得等三天",
+        "姑娘没买零件",
+        "送零件按小时，付货款按年"
+      ]
+    },
+    "BBWI": {
+      "name": "Bath & Body Works",
+      "status": "read",
+      "clues": [
+        "四倍的那一家"
+      ]
+    },
+    "BF.B": {
+      "name": "Brown-Forman 百富门",
+      "status": "read",
+      "clues": [
+        "杰克丹尼卖完一桶酒，还有一只空桶可卖"
+      ]
+    },
+    "BR": {
+      "name": "Broadridge",
+      "status": "read",
+      "clues": [
+        "第六股是谁买的",
+        "只调了十万美元"
+      ]
+    },
+    "BRK.B": {
+      "name": "伯克希尔 Berkshire Hathaway",
+      "status": "read",
+      "clues": [
+        "装糖的小纸托",
+        "把对手的报价念给顾客听",
+        "巴菲特的 715 万股"
+      ]
+    },
+    "BROS": {
+      "name": "Dutch Bros",
+      "status": "read",
+      "clues": [
+        "下午三点，副驾有礼"
+      ]
+    },
+    "BXB": {
+      "name": "Brambles",
+      "status": "read",
+      "clues": [
+        "超市清库存，谁省下了 1.6 亿美元？"
+      ]
+    },
+    "C": {
+      "name": "花旗集团",
+      "status": "read",
+      "clues": [
+        "去隔壁加油，Costco 也有份"
+      ]
+    },
+    "CALM": {
+      "name": "Cal-Maine Foods",
+      "status": "read",
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "CARR": {
+      "name": "Carrier 开利",
+      "status": "read",
+      "clues": [
+        "屋顶上那一美元",
+        "新冷媒的钢瓶，和合资账本里的开利"
+      ]
+    },
+    "CART": {
+      "name": "Instacart",
+      "status": "read",
+      "clues": [
+        "妈妈那张卡上的八十美元"
+      ]
+    },
+    "CASY": {
+      "name": "Casey’s",
+      "status": "read",
+      "clues": [
+        "加油站替披萨店守着早晨五点"
+      ]
+    },
+    "CBOE": {
+      "name": "Cboe",
+      "status": "read",
+      "clues": [
+        "换家交易所，能把 SPX 这三个字母也带走吗？",
+        "卖麦片的，怎么也来卖期权交易所的股票？"
+      ]
+    },
+    "CBSH": {
+      "name": "Commerce Bancshares",
+      "status": "read",
+      "clues": [
+        "Visa 一松手，银行就去卖债"
+      ]
+    },
+    "CDNS": {
+      "name": "Cadence",
+      "status": "read",
+      "clues": [
+        "六个人买一份，一个人用十份"
+      ]
+    },
+    "CHWY": {
+      "name": "Chewy",
+      "status": "read",
+      "clues": [
+        "兽医还没毕业，狗先吃上了",
+        "狗窝也订了一年？"
+      ]
+    },
+    "CHYM": {
+      "name": "Chime",
+      "status": "read",
+      "clues": [
+        "没人夸过的那套软件",
+        "工资打给了第三家"
+      ]
+    },
+    "CL": {
+      "name": "高露洁棕榄",
+      "status": "read",
+      "clues": [
+        "兽医还没毕业，狗先吃上了"
+      ]
+    },
+    "CME": {
+      "name": "芝商所",
+      "status": "read",
+      "clues": [
+        "跟踪标普 500，要给谁交钱？",
+        "CME 手上，最后那 5% 有点特别",
+        "冷清的股东大会，保住了三把椅子"
+      ]
+    },
+    "CMI": {
+      "name": "康明斯",
+      "status": "read",
+      "clues": [
+        "数据中心把发电机买齐了，电网能歇一口气吗？"
+      ]
+    },
+    "COF": {
+      "name": "Capital One",
+      "status": "read",
+      "clues": [
+        "星期三就领到了星期五的工资"
+      ]
+    },
+    "COKE": {
+      "name": "Coca-Cola Consolidated 装瓶",
+      "status": "read",
+      "clues": [
+        "超市里那箱百事也不行"
+      ]
+    },
+    "CROX": {
+      "name": "Crocs",
+      "status": "read",
+      "clues": [
+        "一家人有十二双洞洞鞋"
+      ]
+    },
+    "CruiseAmerica": {
+      "name": "Cruise America",
+      "status": "read",
+      "clues": [
+        "每晚 9 美元的房车，还附 400 美元油费补贴"
+      ]
+    },
+    "DAL": {
+      "name": "达美航空",
+      "status": "read",
+      "clues": [
+        "这张卡还能刷",
+        "给飞机加油，刷哪张卡",
+        "我还清了卡账，运通还在等我起飞",
+        "那十亿美元是怎么还的",
+        "在五金店升了银卡"
+      ]
+    },
+    "Dexter": {
+      "name": "Dexter 鞋业",
+      "status": "read",
+      "clues": [
+        "装糖的小纸托"
+      ]
+    },
+    "DHI": {
+      "name": "D.R. Horton",
+      "status": "read",
+      "clues": [
+        "新房开发商怎么也盼着二手房卖得快？"
+      ]
+    },
+    "DLB": {
+      "name": "杜比",
+      "status": "read",
+      "clues": [
+        "戴哪副耳机都算"
+      ]
+    },
+    "DOCS": {
+      "name": "Doximity",
+      "status": "read",
+      "clues": [
+        "第六十一分钟，谁的电话响"
+      ]
+    },
+    "DORM": {
+      "name": "Dorman Products",
+      "status": "read",
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "DUOL": {
+      "name": "多邻国 Duolingo",
+      "status": "read",
+      "clues": [
+        "妹妹没交学费",
+        "六个人买一份，一个人用十份",
+        "一家三口用多邻国，给公司算几个人？"
+      ]
+    },
+    "EBAY": {
+      "name": "eBay",
+      "status": "read",
+      "clues": [
+        "明天期末考，今晚还开播吗",
+        "谁肯花钱排在前面"
+      ]
+    },
+    "ECL": {
+      "name": "艺康",
+      "status": "read",
+      "clues": [
+        "洗碗机一月租多少"
+      ]
+    },
+    "EFX": {
+      "name": "Equifax",
+      "status": "read",
+      "clues": [
+        "从学校离职以后，谁还会买那张工资单",
+        "九毛九的新分，和十块钱的旧尺子",
+        "输掉一笔房贷，照收三十美元",
+        "没在这家银行借钱的八十个人",
+        "换工作那天，工资单断了"
+      ]
+    },
+    "ERIE": {
+      "name": "Erie Indemnity",
+      "status": "read",
+      "clues": [
+        "第十一张保单",
+        "爷爷的椅子"
+      ]
+    },
+    "Estes": {
+      "name": "Estes Express",
+      "status": "read",
+      "clues": [
+        "请别提前送到沃尔玛",
+        "两封报喜信"
+      ]
+    },
+    "ETN": {
+      "name": "Eaton 伊顿",
+      "status": "read",
+      "clues": [
+        "插座后面那台要等四年的变压器"
+      ]
+    },
+    "EXPE": {
+      "name": "Expedia",
+      "status": "read",
+      "clues": [
+        "她俩住在同一间酒店"
+      ]
+    },
+    "EXPO": {
+      "name": "Exponent",
+      "status": "read",
+      "clues": [
+        "三岁的手会往哪里伸"
+      ]
+    },
+    "EZPW": {
+      "name": "EZCORP",
+      "status": "read",
+      "clues": [
+        "金项链没送去熔，已经替当铺挣了一笔"
+      ]
+    },
+    "FCFS": {
+      "name": "FirstCash",
+      "status": "read",
+      "clues": [
+        "英美当铺的两个 14%",
+        "金项链没送去熔，已经替当铺挣了一笔"
+      ]
+    },
+    "FER": {
+      "name": "Ferrovial",
+      "status": "read",
+      "clues": [
+        "同一条高速的两张价签"
+      ]
+    },
+    "FLEX": {
+      "name": "伟创力",
+      "status": "read",
+      "clues": [
+        "拿走数据中心的生意，剩下的工厂多少钱？"
+      ]
+    },
+    "FOX": {
+      "name": "Fox Corporation",
+      "status": "read",
+      "clues": [
+        "默多克家的两张选票，一张加价，一张打折",
+        "福克斯的折扣，谁拿得最踏实？"
+      ]
+    },
+    "FTAI": {
+      "name": "FTAI Aviation",
+      "status": "read",
+      "clues": [
+        "FTAI 收到的 2.34 亿美元，该拿什么数来除？"
+      ]
+    },
+    "FUN": {
+      "name": "Six Flags 六旗",
+      "status": "read",
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "GDDY": {
+      "name": "GoDaddy",
+      "status": "read",
+      "clues": [
+        "再等五分钟",
+        "要是那通电话打通了"
+      ]
+    },
+    "GIS": {
+      "name": "通用磨坊",
+      "status": "read",
+      "clues": [
+        "卖麦片的，怎么也来卖期权交易所的股票？"
+      ]
+    },
+    "GNRC": {
+      "name": "Generac",
+      "status": "read",
+      "clues": [
+        "数据中心把发电机买齐了，电网能歇一口气吗？",
+        "亚马逊买发电机，还能买到什么？"
+      ]
+    },
+    "GPC": {
+      "name": "Genuine Parts",
+      "status": "read",
+      "clues": [
+        "要说没有，得等三天",
+        "这只起动机，谁肯等三百四十六天"
+      ]
+    },
+    "GPRO": {
+      "name": "GoPro",
+      "status": "read",
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "HAS": {
+      "name": "Hasbro 孩之宝",
+      "status": "read",
+      "clues": [
+        "带一个朋友来，少拆四包牌"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "HD": {
+      "name": "Home Depot",
+      "status": "read",
+      "clues": [
+        "后院不挖新泳池了，氯片还得每周倒"
+      ]
+    },
+    "HEI": {
+      "name": "HEICO",
+      "status": "read",
+      "clues": [
+        "停在隔壁的两架飞机"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "HobbyOff": {
+      "name": "Hobby Off",
+      "status": "read",
+      "clues": [
+        "货架上的旧娃娃，还能替店里进货"
+      ]
+    },
+    "HRB": {
+      "name": "H&R Block",
+      "status": "read",
+      "clues": [
+        "那些一分钱也没查出来的人"
+      ]
+    },
+    "HSY": {
+      "name": "好时",
+      "status": "read",
+      "clues": [
+        "两颗花生酱爱心"
+      ]
+    },
+    "IHG": {
+      "name": "洲际酒店",
+      "status": "read",
+      "clues": [
+        "房费一分不退，酒店还盼着你来吗？"
+      ]
+    },
+    "ISRG": {
+      "name": "直觉外科",
+      "status": "read",
+      "clues": [
+        "机器能还，水槽得换"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "IT": {
+      "name": "高德纳 Gartner",
+      "status": "read",
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "JBL": {
+      "name": "捷普 Jabil",
+      "status": "read",
+      "clues": [
+        "股东没选上的董事，隔年又在候选名单里"
+      ]
+    },
+    "JKHY": {
+      "name": "Jack Henry",
+      "status": "read",
+      "clues": [
+        "两位老师没接到一个电话"
+      ]
+    },
+    "JPM": {
+      "name": "摩根大通",
+      "status": "read",
+      "clues": [
+        "一份工资，两门生意"
+      ],
+      "dates": [
+        "2026-12-21",
+        "2026-12-22"
+      ]
+    },
+    "KKR": {
+      "name": "KKR",
+      "status": "read",
+      "clues": [
+        "借满二十六次就自动销毁的电子书"
+      ]
+    },
+    "KO": {
+      "name": "可口可乐 Coca-Cola",
+      "status": "read",
+      "clues": [
+        "装糖的小纸托",
+        "两只挨着的冰柜",
+        "有一栏得用手填",
+        "超市里那箱百事也不行"
+      ]
+    },
+    "KSS": {
+      "name": "Kohl’s",
+      "status": "read",
+      "clues": [
+        "这两家丝芙兰隔多远"
+      ]
+    },
+    "LB": {
+      "name": "LandBridge",
+      "status": "read",
+      "clues": [
+        "西得州的棋盘和水表"
+      ]
+    },
+    "LECO": {
+      "name": "Lincoln Electric",
+      "status": "read",
+      "clues": [
+        "没练够就上场的推销员",
+        "学校只打算找一家供货商"
+      ]
+    },
+    "LEGO": {
+      "name": "乐高",
+      "status": "read",
+      "clues": [
+        "一颗，还是两百四十八颗"
+      ]
+    },
+    "LIF": {
+      "name": "Life360",
+      "status": "read",
+      "clues": [
+        "推开宿舍门以前"
+      ]
+    },
+    "LIN": {
+      "name": "林德 Linde",
+      "status": "read",
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "Mailchimp": {
+      "name": "Mailchimp（协议出售）",
+      "status": "read",
+      "clues": [
+        "网店顾客",
+        "一百二十亿买来，三十七亿卖掉，还能记收益"
+      ]
+    },
+    "MGM": {
+      "name": "米高梅",
+      "status": "read",
+      "clues": [
+        "酒店想省水，怎么惦记上了员工家的草坪？"
+      ]
+    },
+    "MKC": {
+      "name": "味好美 McCormick",
+      "status": "read",
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "MLI": {
+      "name": "Mueller Industries",
+      "status": "read",
+      "clues": [
+        "三批铜管，送去几个地方"
+      ]
+    },
+    "MLM": {
+      "name": "马丁玛丽埃塔 Martin Marietta",
+      "status": "read",
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "MonotaRO": {
+      "name": "MonotaRO",
+      "status": "read",
+      "clues": [
+        "忙了四十四分钟，等了两个星期"
+      ]
+    },
+    "MPWR": {
+      "name": "芯源系统 Monolithic Power Systems",
+      "status": "read",
+      "dates": [
+        "2026-12-21",
+        "2026-12-22"
+      ]
+    },
+    "MSI": {
+      "name": "Motorola Solutions",
+      "status": "read",
+      "clues": [
+        "隔壁消防队用哪一家",
+        "今年少买两辆巡逻车",
+        "买来的公司太争气了"
+      ],
+      "dates": [
+        "2026-12-21",
+        "2026-12-22"
+      ]
+    },
+    "MTS": {
+      "name": "MTS（两门生意已分售）",
+      "status": "read",
+      "clues": [
+        "这台机器，原厂说不能改了",
+        "安费诺的收购与商誉"
+      ]
+    },
+    "NKE": {
+      "name": "耐克",
+      "status": "read",
+      "clues": [
+        "该换鞋了"
+      ]
+    },
+    "NWS": {
+      "name": "新闻集团",
+      "status": "read",
+      "clues": [
+        "默多克家的两张选票，一张加价，一张打折",
+        "没买一股，怎么多了 5% 的澳洲房产网站？"
+      ]
+    },
+    "ODFL": {
+      "name": "Old Dominion",
+      "status": "read",
+      "clues": [
+        "卡车早到了也得赔吗",
+        "请别提前送到沃尔玛",
+        "两封报喜信"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "OTIS": {
+      "name": "奥的斯",
+      "status": "read",
+      "clues": [
+        "电梯墙上那张年检证，和只挣三块钱的新梯"
+      ]
+    },
+    "OverDrive": {
+      "name": "OverDrive",
+      "status": "read",
+      "clues": [
+        "借满二十六次就自动销毁的电子书",
+        "图书馆里少了 99 本书"
+      ]
+    },
+    "PAYX": {
+      "name": "Paychex",
+      "status": "read",
+      "clues": [
+        "球场的名字，软件，和一群老主顾"
+      ]
+    },
+    "PCAR": {
+      "name": "帕卡 PACCAR",
+      "status": "read",
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "PEP": {
+      "name": "百事",
+      "status": "read",
+      "clues": [
+        "有一栏得用手填",
+        "超市里那箱百事也不行"
+      ]
+    },
+    "PG": {
+      "name": "宝洁",
+      "status": "read",
+      "clues": [
+        "刀柄用到四十岁"
+      ]
+    },
+    "PHM": {
+      "name": "PulteGroup",
+      "status": "read",
+      "clues": [
+        "两家盖房的，都挣十四块七"
+      ]
+    },
+    "PIXPRO": {
+      "name": "Kodak PIXPRO",
+      "status": "read",
+      "clues": [
+        "年鉴班已经有好相机了"
+      ]
+    },
+    "PLNT": {
+      "name": "Planet Fitness",
+      "status": "read",
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "POOL": {
+      "name": "Pool Corporation",
+      "status": "read",
+      "clues": [
+        "后院不挖新泳池了，氯片还得每周倒"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "Publix": {
+      "name": "Publix",
+      "status": "read",
+      "clues": [
+        "没上市的超市，股东名册比沃尔玛和克罗格加起来还长"
+      ]
+    },
+    "Puzzle": {
+      "name": "Puzzle 会计软件",
+      "status": "read",
+      "clues": [
+        "没人夸过的那套软件",
+        "辞掉会计以后"
+      ]
+    },
+    "PYPL": {
+      "name": "PayPal",
+      "status": "read",
+      "clues": [
+        "工资打给了第三家"
+      ]
+    },
+    "QCOM": {
+      "name": "高通",
+      "status": "read",
+      "clues": [
+        "把手机拆开，少算了一张账单",
+        "十五天后，苹果又找了高通"
+      ]
+    },
+    "RBA": {
+      "name": "RB Global",
+      "status": "registered",
+      "clues": [
+        "撞碎保险杠以后，车开去了华沙",
+        "楼门钥匙",
+        "利氏兄弟的重机和估价行"
+      ],
+      "dates": [
+        "2026-12-22"
+      ]
+    },
+    "RBLX": {
+      "name": "Roblox",
+      "status": "read",
+      "clues": [
+        "他昨天也二十岁",
+        "今晚就想给弟弟玩",
+        "净增买家，比 Roblox 多一万六千人"
+      ]
+    },
+    "REA": {
+      "name": "REA Group",
+      "status": "read",
+      "clues": [
+        "没买一股，怎么多了 5% 的澳洲房产网站？"
+      ]
+    },
+    "RMD": {
+      "name": "ResMed",
+      "status": "read",
+      "clues": [
+        "呼吸机的九十天考试"
+      ]
+    },
+    "RockAuto": {
+      "name": "RockAuto",
+      "status": "read",
+      "clues": [
+        "要说没有，得等三天"
+      ]
+    },
+    "ROKU": {
+      "name": "Roku",
+      "status": "read",
+      "clues": [
+        "纸箱里印着谁的名字"
+      ]
+    },
+    "ROST": {
+      "name": "Ross Stores",
+      "status": "read",
+      "clues": [
+        "衣架旁边多了十美元",
+        "五元店要开多少钱"
+      ]
+    },
+    "SCI": {
+      "name": "Service Corporation International",
+      "status": "read",
+      "clues": [
+        "骨灰盒的交货日"
+      ]
+    },
+    "Sephora": {
+      "name": "丝芙兰",
+      "status": "read",
+      "clues": [
+        "这两家丝芙兰隔多远"
+      ]
+    },
+    "SHW": {
+      "name": "Sherwin-Williams",
+      "status": "read",
+      "clues": [
+        "露台只能刷这一桶漆",
+        "假如漆店不用养工厂",
+        "老漆店关门，谁继承了它"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "SONY": {
+      "name": "Sony 索尼",
+      "status": "read",
+      "clues": [
+        "轮到索尼卖《光环》"
+      ]
+    },
+    "SPGI": {
+      "name": "标普全球",
+      "status": "read",
+      "clues": [
+        "省钱，留下报价贵的那一家",
+        "谁把这张债买回了家",
+        "学区降了级，学区的债没降",
+        "跟踪标普 500，要给谁交钱？",
+        "CME 手上，最后那 5% 有点特别",
+        "换家交易所，能把 SPX 这三个字母也带走吗？"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "SPOT": {
+      "name": "Spotify",
+      "status": "read",
+      "clues": [
+        "滑板场散了，还是不是这个月",
+        "我丢了耳机，你爱听的乐队多分了钱",
+        "泰勒·斯威夫特替谁谈了合同？"
+      ]
+    },
+    "STM": {
+      "name": "意法半导体",
+      "status": "read",
+      "clues": [
+        "第一次接到陌生人的订单",
+        "给下一届写实验手册的人",
+        "右下角有个红叉",
+        "谁挑了蓝插孔后面那颗芯片"
+      ]
+    },
+    "SYK": {
+      "name": "史赛克 Stryker",
+      "status": "read",
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "TCX": {
+      "name": "Tucows",
+      "status": "read",
+      "clues": [
+        "买下一个姓，给人四个月搬家",
+        "读季报的房东"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "TDG": {
+      "name": "TransDigm",
+      "status": "read",
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "TFC": {
+      "name": "Truist",
+      "status": "read",
+      "clues": [
+        "这张卡还能刷"
+      ]
+    },
+    "TGT": {
+      "name": "Target",
+      "status": "read",
+      "clues": [
+        "同一罐面霜，两个收银台"
+      ]
+    },
+    "TinyTapeout": {
+      "name": "Tiny Tapeout",
+      "status": "read",
+      "clues": [
+        "按了复位，反倒多了十"
+      ]
+    },
+    "TKO": {
+      "name": "TKO Group",
+      "status": "read",
+      "clues": [
+        "她俩住在同一间酒店"
+      ]
+    },
+    "TPL": {
+      "name": "Texas Pacific Land",
+      "status": "read",
+      "clues": [
+        "西得州的棋盘和水表"
+      ]
+    },
+    "Tricida": {
+      "name": "Tricida",
+      "status": "read",
+      "clues": [
+        "三次检查都是零元",
+        "星期五下单"
+      ]
+    },
+    "TRU": {
+      "name": "TransUnion",
+      "status": "read",
+      "clues": [
+        "九毛九的新分，和十块钱的旧尺子"
+      ]
+    },
+    "TSCO": {
+      "name": "Tractor Supply",
+      "status": "read",
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "TTAN": {
+      "name": "ServiceTitan",
+      "status": "read",
+      "clues": [
+        "价目表里的零美元"
+      ]
+    },
+    "TXRH": {
+      "name": "Texas Roadhouse",
+      "status": "read",
+      "clues": [
+        "两万五能当牛排店老板吗",
+        "牛排店想给服务员少分一张桌子",
+        "要是能只买下楼下那家牛排馆"
+      ]
+    },
+    "TYL": {
+      "name": "泰勒科技 Tyler Technologies",
+      "status": "read",
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "UHAL": {
+      "name": "U-Haul",
+      "status": "read",
+      "clues": [
+        "U-Haul 有两份去年的成绩单"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "UNF": {
+      "name": "UniFirst",
+      "status": "read",
+      "clues": [
+        "一个人 35.48 美元，三个人也 35.48 美元",
+        "六十个月的洗衣单，和墙上那张消防签",
+        "第十一套工服",
+        "两家投行，一张预算表"
+      ]
+    },
+    "V": {
+      "name": "Visa",
+      "status": "read",
+      "clues": [
+        "Visa 给官司留了一笔钱，怎么就像回购了股票？"
+      ],
+      "dates": [
+        "2026-12-21"
+      ]
+    },
+    "VEEV": {
+      "name": "Veeva Systems",
+      "status": "read",
+      "dates": [
+        "2026-12-21",
+        "2026-12-22"
+      ]
+    },
+    "VITL": {
+      "name": "Vital Farms",
+      "status": "read",
+      "clues": [
+        "谁替六美元的鸡蛋做了促销？",
+        "多卖了七千多万美元的鸡蛋和黄油"
+      ]
+    },
+    "VRSK": {
+      "name": "Verisk",
+      "status": "read",
+      "clues": [
+        "冰雹砸穿屋顶以后，谁来定那两万二千项单价",
+        "巴菲特的 715 万股",
+        "价目表里的零美元",
+        "第四家保险公司"
+      ]
+    },
+    "Waymo": {
+      "name": "Waymo",
+      "status": "read",
+      "clues": [
+        "一份实习，两个人的班表"
+      ]
+    },
+    "Whatnot": {
+      "name": "Whatnot",
+      "status": "read",
+      "clues": [
+        "明天期末考，今晚还开播吗"
+      ]
+    },
+    "WM": {
+      "name": "WM 垃圾清运",
+      "status": "read",
+      "clues": [
+        "垃圾桶盖没合严，多收十六块二毛二"
+      ]
+    },
+    "WMG": {
+      "name": "华纳音乐",
+      "status": "read",
+      "clues": [
+        "贝多芬买了谁的歌"
+      ]
+    },
+    "WMT": {
+      "name": "Walmart 沃尔玛",
+      "status": "read",
+      "clues": [
+        "纸箱上不能有亚马逊",
+        "在沃尔玛的购物车里，找到了司美格鲁肽",
+        "请别提前送到沃尔玛"
+      ]
+    },
+    "WSO": {
+      "name": "Watsco",
+      "status": "read",
+      "clues": [
+        "新冷媒的钢瓶，和合资账本里的开利",
+        "一百一十七亿美元买空调"
+      ]
+    },
+    "WST": {
+      "name": "West Pharmaceutical Services",
+      "status": "read",
+      "clues": [
+        "一只写进批文的橡胶塞"
+      ]
+    },
+    "Xero": {
+      "name": "Xero 会计软件",
+      "status": "read",
+      "clues": [
+        "没人夸过的那套软件",
+        "辞掉会计以后"
+      ]
+    },
+    "XOM": {
+      "name": "埃克森美孚",
+      "status": "read",
+      "clues": [
+        "关于怎么投票的那一票，已经投了"
+      ]
+    },
+    "XYZ": {
+      "name": "Block",
+      "status": "read",
+      "clues": [
+        "用过 Credit Karma Tax 的人，今年又用了一次",
+        "工资打给了第三家"
+      ]
+    },
+    "ZOLL": {
+      "name": "ZOLL",
+      "status": "read",
+      "clues": [
+        "三次检查都是零元"
+      ]
+    },
+    "ZTS": {
+      "name": "Zoetis 硕腾",
+      "status": "read",
+      "clues": [
+        "刷卡机认得兽医"
+      ]
+    },
+    "佐川": {
+      "name": "佐川急便",
+      "status": "read",
+      "clues": [
+        "九点零一分"
+      ]
+    },
+    "杰瑞": {
+      "name": "杰瑞股份",
+      "status": "read",
+      "clues": [
+        "FTAI 收到的 2.34 亿美元，该拿什么数来除？"
+      ]
+    }
+  }
+}

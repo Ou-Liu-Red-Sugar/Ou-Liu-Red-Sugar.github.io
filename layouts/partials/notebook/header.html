@@ -60,7 +60,7 @@
           </a>
           <a href="/{{ .Lang }}/fieldnotes/" role="menuitem"{{ if eq .Section "fieldnotes" }} aria-current="page"{{ end }}>
             <span class="md-item-title">{{ if $zh }}田野笔记{{ else }}Fieldnotes{{ end }}</span>
-            <span class="md-item-meta">{{ len (partialCached "fieldnotes/records.html" site.Home .Lang) }} {{ if $zh }}家{{ else }}companies{{ end }}</span>
+            <span class="md-item-meta">{{ len site.Data.fieldnotes.catalog.companies }} {{ if $zh }}条{{ else }}entries{{ end }}</span>
           </a>
         </div>
       </details>
