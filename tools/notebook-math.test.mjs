@@ -23,3 +23,34 @@ test('finite information: membership, measurability and preservation of expectat
   assert.equal(conditionalMean(1,'parity'),3);
   assert.equal(conditionalMean(2,'parity'),4);
 });
+
+const betaSource = await readFile(new URL('../static/notebook/math-beta.js',import.meta.url),'utf8');
+const {fit,move} = await import('data:text/javascript;base64,'+Buffer.from(betaSource).toString('base64'));
+
+test('beta: a flat regression can miss every conditional mean', () => {
+  const initial = [-2, 4, -2];
+  assert.deepEqual(fit(initial), {alpha:0, beta:0, fitted:[0,0,0], gaps:initial});
+  const lowered = move(initial, 0, -5, true);
+  assert.deepEqual(lowered, [-5, 4, -5]);
+  assert.equal(fit(lowered).alpha, -2);
+  assert.equal(fit(lowered).beta, 0);
+  const asym = move(lowered, 2, -2, false);
+  assert.equal(fit(asym).beta, 0.3);
+  assert.equal(fit(move(asym, 1, 0, true)).beta, 0.3);
+  assert.deepEqual(move(asym, 2, -6, true), [-6, 4, -3]);
+  assert.deepEqual(move(asym, 0, 6, true), [3, 4, 6]);
+  assert.deepEqual(fit([-5, 0, 5]).gaps, [0, 0, 0]);
+});
+
+test('beta: all half-point edits satisfy both normal equations and leave the fit in view', () => {
+  for (let l = -6; l <= 6; l += 0.5) {
+    for (let m = -6; m <= 6; m += 0.5) {
+      for (let r = -6; r <= 6; r += 0.5) {
+        const {fitted, gaps} = fit([l,m,r]);
+        assert.ok(fitted.every(y => Math.abs(y) <= 8));
+        assert.ok(Math.abs(gaps[0] + gaps[1] + gaps[2]) < 1e-12);
+        assert.ok(Math.abs(-5*gaps[0] + 5*gaps[2]) < 1e-12);
+      }
+    }
+  }
+});

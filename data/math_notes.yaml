@@ -57,6 +57,11 @@ online:
     order: 9
     en: Rewrite the trace of a matrix via duality in a symmetric monoidal category. Why do spans, spectral geometry and the Lurie tensor product turn it into a circle and lead to THH and TC?
     zh: 把方阵的迹改写成对称幺半范畴里的余求值与求值，经伸展范畴、谱几何与 Lurie 张量积为什么会算出圆周，又怎样由圆周的旋转与有限覆盖走到 THH 与 TC？
+  BetaToConditionalExpectation:
+    subject: probability
+    order: 11
+    en: Can a portfolio with zero beta lose money every time the market falls?
+    zh: 组合的 β 等于零，能不能大盘一跌就亏钱？
   BrownianMotion:
     subject: probability
     order: 12
