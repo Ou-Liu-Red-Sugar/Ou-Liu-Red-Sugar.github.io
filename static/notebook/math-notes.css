@@ -31,6 +31,18 @@
   font-size:106% !important;
   margin:0;
 }
+.math-reader .post-content .trace-closure {
+  max-width: min(100%, 36rem);
+}
+.math-reader .post-content .trace-closure > figcaption {
+  font: 400 .94rem/1.7 var(--sans);
+  text-align: start;
+  margin-top: .85rem;
+  color: var(--ink);
+}
+html[data-theme=dark] .math-reader .trace-closure .tikz-img {
+  filter: invert(91%) hue-rotate(180deg);
+}
 :is(.math-index, .math-reader) :is(button, a, select, input, summary):focus-visible {
   outline:2px solid var(--accent);
   outline-offset:4px;

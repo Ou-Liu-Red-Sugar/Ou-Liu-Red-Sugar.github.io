@@ -79,58 +79,63 @@ are homotopic to $\id_X$ and $\id_{X^\vee}$, respectively {{< cite HA "§4.6.1" 
 \]
 {{< /definition >}}
 
-{{< tikz width="530" alt="Left string diagram connecting coevaluation and evaluation into an open S-shaped curve straightening to the identity; right string diagram crossing the strands via symmetry to close into a loop carrying f" caption="Left: the triangle identity joins coevaluation and evaluation end to end, straightening into $\id_X$ on an open interval. Right: the symmetry $\sigma_{X^\vee,X}$ crosses the outputs of $\operatorname{coev}_X$ into $\operatorname{ev}_X$, closing the strand into a loop decorated by $f$." >}}
-\begin{scope}[line width=1.1pt, >=Stealth]
-  % Left panel: Triangle identity (S-bend)
-  \node[font=\footnotesize, text=oxblue] at (2.1, 2.35) {$(\operatorname{ev}_X\otimes\operatorname{id}_X)\circ(\operatorname{id}_X\otimes\operatorname{coev}_X)\simeq\operatorname{id}_X$};
-  \draw[prussianblue, ->] (0.2, 1.45) -- (1.55, 1.45);
-  \node[font=\footnotesize, text=prussianblue, above] at (0.75, 1.48) {$X$};
-  \draw[prussianblue] (1.55, 1.45) -- (2.55, 1.45) arc[start angle=90, end angle=-90, radius=0.425];
-  \node[font=\scriptsize, text=winered, right] at (3.02, 1.025) {$\operatorname{ev}_X$};
-  \draw[burntorange, ->] (2.55, 0.6) -- (1.75, 0.6);
-  \node[font=\footnotesize, text=burntorange, above] at (2.12, 0.62) {$X^\vee$};
-  \draw[burntorange] (1.75, 0.6) -- (1.45, 0.6) arc[start angle=90, end angle=270, radius=0.425];
-  \node[font=\scriptsize, text=agreen, left] at (0.98, 0.175) {$\operatorname{coev}_X$};
-  \draw[prussianblue, ->] (1.45, -0.25) -- (3.85, -0.25);
-  \node[font=\footnotesize, text=prussianblue, below] at (3.2, -0.28) {$X$};
-  \fill[winered] (2.975, 1.025) circle (1.6pt);
-  \fill[agreen] (1.025, 0.175) circle (1.6pt);
-\end{scope}
+Coevaluation $\operatorname{coev}_X$ gives two strands, $X^\vee$ and $X$, joined on the left. After the $X$ strand passes through $f$, the ends on the right are still ordered as $X^\vee\otimes X$. Evaluation takes its factors in the opposite order, so we first swap them and then evaluate. The dashed red bend in the diagram represents these two steps together.
 
-\draw[gray!35, line width=0.6pt, dashed] (4.7, -0.6) -- (4.7, 2.55);
+{{< tikz class="tikz trace-closure" width="500" alt="Above, a strand with two free ends straightens to the identity. Below, coevaluation joins the strands on the left. The dashed bend on the right swaps the factors and evaluates them, closing a single loop through f." caption="The upper strand has two free ends and straightens to $\id_X$. Below, follow the dashed bend from the output of $f$ to the $X^\vee$ strand. The left bend takes us back to the input of $f$, completing a single circle." >}}
+\begin{scope}[line width=1.05pt, >=Stealth, line cap=round,
+  bead/.style={draw=prussianblue,fill=white,rounded corners=1.4pt,
+               text=oxblue,minimum size=16pt,inner sep=0pt}]
+  % The triangle has a free input and a free output.
+  \draw[prussianblue,->] (0,1) -- (1.25,1);
+  \draw[prussianblue] (1.25,1) -- (2.65,1) arc[start angle=90,end angle=0,radius=.5];
+  \draw[burntorange,->] (3.15,.5) arc[start angle=0,end angle=-90,radius=.5] -- (1.99,0);
+  \draw[burntorange] (1.99,0) -- (1.50,0) arc[start angle=90,end angle=180,radius=.5];
+  \draw[prussianblue,->] (1,-.5) arc[start angle=180,end angle=270,radius=.5] -- (4.15,-1);
+  \node[text=prussianblue,above] at (.60,1) {$X$};
+  \node[text=burntorange,above] at (2.08,.03) {$X^\vee$};
+  \node[text=prussianblue,below] at (3.50,-1) {$X$};
+  \fill[agreen] (1,-.5) circle (1.65pt);
+  \fill[winered] (3.15,.5) circle (1.65pt);
+  \node[font=\small,text=agreen,left] at (.96,-.5) {$\operatorname{coev}_X$};
+  \node[font=\small,text=winered,right] at (3.19,.5) {$\operatorname{ev}_X$};
 
-\begin{scope}[xshift=5.25cm, line width=1.1pt, >=Stealth]
-  % Right panel: Categorical trace (closed loop with generous crossing clearance)
-  \node[font=\footnotesize, text=oxblue] at (2.88, 2.35) {$\operatorname{tr}(f)=\operatorname{ev}_X\circ\sigma_{X^\vee,X}\circ(\operatorname{id}_{X^\vee}\otimes f)\circ\operatorname{coev}_X$};
-  % Coev arc on the left: center (1.75, 0.60), radius 0.75
-  \draw[burntorange] (1.00, 0.60) arc[start angle=180, end angle=90, radius=0.75];
-  \draw[burntorange] (2.80, 1.35) -- (2.15, 1.35);
-  \draw[burntorange, ->] (2.80, 1.35) -- (2.18, 1.35);
-  \draw[burntorange] (2.18, 1.35) -- (1.75, 1.35);
-  \node[font=\footnotesize, text=burntorange, above] at (2.28, 1.38) {$X^\vee$};
-  \draw[prussianblue] (1.00, 0.60) arc[start angle=180, end angle=270, radius=0.75] -- (1.90, -0.15);
-  \fill[agreen] (1.00, 0.60) circle (1.7pt);
-  \node[font=\scriptsize, text=agreen, left] at (0.93, 0.60) {$\operatorname{coev}_X$};
-  % Morphism bead f on bottom X strand: x in [1.90, 2.40], centered at y = -0.15
-  \draw[prussianblue, fill=white, line width=0.95pt] (1.90, -0.40) rectangle (2.40, 0.10);
-  \node[font=\footnotesize, text=oxblue] at (2.15, -0.15) {$f$};
-  \draw[prussianblue, ->] (2.40, -0.15) -- (2.78, -0.15);
-  \draw[prussianblue] (2.70, -0.15) -- (2.80, -0.15);
-  \node[font=\footnotesize, text=prussianblue, below] at (2.68, -0.26) {$X$};
-  % Symmetry crossing sigma on x in [2.80, 4.00], exact midpoint (3.40, 0.60)
-  \draw[burntorange] (2.80, 1.35) to[out=0, in=180] (4.00, -0.15);
-  \fill[white] (3.40, 0.60) circle (3.8pt);
-  \draw[prussianblue] (2.80, -0.15) to[out=0, in=180] (4.00, 1.35);
-  \node[font=\scriptsize, text=oxblue, above] at (3.40, 0.98) {$\sigma$};
-  % Ev arc on the right: center (4.00, 0.60), radius 0.75, meeting at (4.75, 0.60)
-  \draw[prussianblue] (4.00, 1.35) arc[start angle=90, end angle=0, radius=0.75];
-  \draw[burntorange] (4.00, -0.15) arc[start angle=-90, end angle=0, radius=0.75];
-  \fill[winered] (4.75, 0.60) circle (1.7pt);
-  \node[font=\scriptsize, text=winered, right] at (4.82, 0.60) {$\operatorname{ev}_X$};
+  \node[text=oxblue,font=\large] at (5.03,0) {$\simeq$};
+  \draw[prussianblue,->] (5.94,0) -- (8.66,0);
+  \node[text=prussianblue,above] at (7.30,.04) {$X$};
+  \node[text=oxblue,below] at (7.30,-.07) {$\operatorname{id}_X$};
+
+  \draw[gray!40,line width=.45pt] (0,-1.72) -- (8.66,-1.72);
+
+  % The two free ends of (id tensor f) coev meet along the dashed cap.
+  \begin{scope}[yshift=-3.53cm]
+    \draw[burntorange,->] (3.20,1) -- (2.33,1);
+    \draw[burntorange] (2.33,1) -- (2,1) arc[start angle=90,end angle=180,radius=1];
+    \draw[prussianblue] (1,0) arc[start angle=180,end angle=270,radius=1] -- (3.20,-1);
+    \draw[prussianblue,->] (2.36,-1) -- (3.07,-1);
+    \node[bead] at (2,-1) {$f$};
+    \node[text=burntorange,above] at (2.55,1.02) {$X^\vee$};
+    \node[text=prussianblue,below] at (2.89,-1.05) {$X$};
+    \fill[agreen] (1,0) circle (1.65pt);
+    \node[font=\small,text=agreen,left] at (.96,0) {$\operatorname{coev}_X$};
+    \draw[winered,dash pattern=on 2.5pt off 2.5pt] (3.2,-1) arc[start angle=-90,end angle=90,radius=1];
+    \node[text=winered,font=\small] at (3.10,0) {$\operatorname{ev}_X\circ\sigma$};
+    \fill[winered] (3.2,-1) circle (1.65pt) (3.2,1) circle (1.65pt);
+    \draw[oxblue,->,line width=.7pt] (4.55,0) -- (5.51,0);
+
+    % The completed trace has no free ends.
+    \begin{scope}[xshift=7.3cm]
+      \draw[prussianblue,postaction={decorate},decoration={
+        markings,mark=at position .26 with {\arrow{Stealth}}}]
+        (0,-1) arc[start angle=-90,end angle=270,radius=1];
+      \node[text=prussianblue,right] at (1.06,0) {$X$};
+      \node[text=oxblue] at (0,0) {$\operatorname{tr}(f)$};
+      \node[bead] at (0,-1) {$f$};
+    \end{scope}
+  \end{scope}
 \end{scope}
 {{< /tikz >}}
 
-In plain vector spaces $\mathsf{Vect}_k$, $\sigma_{V^\vee,V}(\varphi\otimes v)=v\otimes\varphi$ carries no sign, making it easy to overlook that $\operatorname{coev}_X$ and $\operatorname{ev}_X$ order their factors oppositely and require a factor swap $\sigma_{X^\vee,X}$ to close. Once we pass to graded vector spaces, chain complexes $\mathrm{Ch}(k)$, or the higher-categorical incarnation of abelian groups $\mathsf{Ab}$—the symmetric monoidal category of {{< wiki "spectrum" "spectra" >}} $(\mathrm{Sp},\otimes,\mathbb S)$—the braiding $\sigma$ introduces the Koszul sign $(-1)^d$ in degree $d$. Dualisable objects in $(\mathrm{Sp},\otimes,\mathbb S)$ are finite spectra $\mathrm{Sp}^\omega$, and on the suspension spectrum $\Sigma^\infty_+ K$ of any finite anima $K$, that single crossing supplies the alternating signs turning $\operatorname{tr}(\id_{\Sigma^\infty_+ K})\in\pi_0\Map_{\mathrm{Sp}}(\mathbb S,\mathbb S)=\pi_0(\mathbb S)\cong\mathbb Z$ into the Euler characteristic $\chi(K)$ {{< cite DP80 >}}.
+In plain vector spaces $\mathsf{Vect}_k$, $\sigma_{V^\vee,V}(\varphi\otimes v)=v\otimes\varphi$ carries no sign. Once we pass to graded vector spaces, chain complexes $\mathrm{Ch}(k)$, or the higher-categorical incarnation of abelian groups $\mathsf{Ab}$—the symmetric monoidal category of {{< wiki "spectrum" "spectra" >}} $(\mathrm{Sp},\otimes,\mathbb S)$—the braiding $\sigma$ introduces the Koszul sign $(-1)^d$ in degree $d$. Dualisable objects in $(\mathrm{Sp},\otimes,\mathbb S)$ are finite spectra $\mathrm{Sp}^\omega$, and on the suspension spectrum $\Sigma^\infty_+ K$ of any finite anima $K$, the symmetry supplies the alternating signs turning $\operatorname{tr}(\id_{\Sigma^\infty_+ K})\in\pi_0\Map_{\mathrm{Sp}}(\mathbb S,\mathbb S)=\pi_0(\mathbb S)\cong\mathbb Z$ into the Euler characteristic $\chi(K)$ {{< cite DP80 >}}.
 
 ## Trace in span categories and circle powers {#trace-in-spans}
 
