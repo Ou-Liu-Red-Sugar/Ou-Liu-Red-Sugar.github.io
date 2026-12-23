@@ -1,0 +1,26 @@
+{{- $zh := eq .Lang "zh" -}}
+{{- $plates := slice
+  (dict "file" "trefoil" "zh" "三叶结" "en" "Trefoil knot")
+  (dict "file" "figure-eight" "zh" "八字结" "en" "Figure-eight knot")
+  (dict "file" "hopf" "zh" "Hopf 链环" "en" "Hopf link") -}}
+<figure class="home-plate" data-plates aria-label="{{ if $zh }}扉页插图{{ else }}Frontispiece{{ end }}">
+  <div class="plate-print">
+    {{ range $i, $plate := $plates }}
+      {{ $src := partial "notebook/asset.html" (printf "/notebook/frontispiece/%s.svg" .file) }}
+      <img {{ if eq $i 0 }}src="{{ $src }}"{{ else }}data-src="{{ $src }}" hidden{{ end }}
+           width="480" height="324" alt="" data-plate-name="{{ if $zh }}{{ .zh }}{{ else }}{{ .en }}{{ end }}">
+    {{ end }}
+  </div>
+  <figcaption>
+    <button type="button" hidden data-turn="-1" aria-label="{{ if $zh }}上一幅插图{{ else }}Previous illustration{{ end }}">
+      {{ partial "notebook/icon.html" (dict "name" "arrow-left") }}
+    </button>
+    <span class="plate-caption" aria-live="polite" aria-atomic="true">
+      <span class="plate-number" lang="en">Fig. 1</span>
+      <span data-plate-title>{{ if $zh }}{{ (index $plates 0).zh }}{{ else }}{{ (index $plates 0).en }}{{ end }}</span>
+    </span>
+    <button type="button" hidden data-turn="1" aria-label="{{ if $zh }}下一幅插图{{ else }}Next illustration{{ end }}">
+      {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}
+    </button>
+  </figcaption>
+</figure>

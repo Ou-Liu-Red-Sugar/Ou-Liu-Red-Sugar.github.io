@@ -1,119 +1,43 @@
 {{ define "main" }}
 {{ $zh := eq .Lang "zh" }}
-{{ $lang := cond $zh "zh" "en" }}
-{{ $map := site.Data.notebook_map }}
-{{ $route := $map.reading_route }}
-{{ $register := site.Data.fieldnotes.register }}
-{{ $companies := partialCached "fieldnotes/records.html" . }}
-{{ $done := slice }}
-{{ with $route }}{{ $done = where .steps "status" "available" }}{{ end }}
-{{ $latest := false }}{{ if gt (len $done) 0 }}{{ $latest = index (last 1 $done) 0 }}{{ end }}
-{{ $first := false }}{{ with $route }}{{ if gt (len .steps) 0 }}{{ $first = index .steps 0 }}{{ end }}{{ end }}
 {{ $posts := where (index .Sites 0).RegularPages "Section" "blog" }}
 <div class="home-editorial">
-  <section class="home-hero" aria-labelledby="home-title">
-    <div class="home-wrap home-hero-grid">
-      <div class="home-identity">
-        <h1 id="home-title">
-          {{ if $zh }}刘欧<span class="home-name-sub" lang="en">Ou Liu</span>{{ else }}Ou Liu<span class="home-name-sub" lang="zh">刘欧</span>{{ end }}
-        </h1>
-        {{ if $zh }}
-        <p class="home-bio">本科与硕士阶段学习数学，目前做个人投资与家族资产管理，偏向基本面研究。这里有我的<a href="#fieldnotes">田野笔记</a>、<a href="#investment-notebook">投资学笔记</a>、<a href="#mathematics">数学讲义</a>和一些<a href="#blog">随笔</a>。</p>
-        {{ else }}
-        <p class="home-bio">I studied mathematics at Shanxi University and spent a year in the master's programme at the University of Regensburg. I now work on personal investing and family asset management with a focus on fundamental analysis. Here you'll find my <a href="#fieldnotes">Fieldnotes on companies</a>, <a href="#mathematics">mathematics notes</a>, <a href="#investment-notebook">investment notebook</a>, and <a href="#blog">occasional posts</a>.</p>
-        {{ end }}
-        <ul class="home-links" aria-label="{{ if $zh }}链接与联系{{ else }}Links and contact{{ end }}">
-          {{ range site.Data.profile.contacts }}
-          <li class="home-link-item{{ if eq .id "email" }} is-email{{ end }}">
-            <a class="home-link" href="{{ .url }}"{{ if not (hasPrefix .url "mailto:") }} rel="noopener"{{ end }}>
-              <span>{{ if $zh }}{{ .label.zh }}{{ else }}{{ .label.en }}{{ end }}</span>
-              {{ if not (hasPrefix .url "mailto:") }}<span class="home-arrow" aria-hidden="true">↗</span>{{ end }}
-            </a>
-            {{ if eq .id "email" }}
-            <button type="button" class="home-copy-btn" data-copy-email="{{ .value }}" aria-label="{{ if $zh }}复制邮箱 {{ .value }}{{ else }}Copy email {{ .value }}{{ end }}" title="{{ if $zh }}复制邮箱{{ else }}Copy email{{ end }}">
-              <svg class="home-copy-ico is-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <svg class="home-copy-ico is-done" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <span class="home-copy-label" aria-live="polite"></span>
-            </button>
-            {{ end }}
-          </li>
-          {{ end }}
-          <li class="home-link-item">
-            <a class="home-link is-about" href="/{{ .Lang }}/about/">
-              <span>{{ if $zh }}关于{{ else }}About{{ end }}</span>
-              <span class="home-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <aside class="home-ledger-desk" aria-label="{{ if $zh }}案头索引{{ else }}Research desk index{{ end }}">
-        {{ with $register }}
-        <div class="hld-block">
-          <div class="hld-meta">
-            <span class="hld-label">{{ if $zh }}田野笔记{{ else }}Fieldnotes{{ end }}</span>
-            <time class="hld-date" datetime="{{ .updated }}">{{ .updated }}</time>
-          </div>
-          <a class="hld-headline" href="/{{ $lang }}/fieldnotes/register/">
-            <span>{{ if $zh }}公司登记表 · {{ len $companies }} 家{{ else }}Company register · {{ len $companies }} entries{{ end }}</span>
-            <span class="home-arrow" aria-hidden="true">↗</span>
+  <section class="home-wrap home-hero" aria-labelledby="home-title">
+    <div class="home-titlepage">
+      <h1 id="home-title">
+        {{ if not $zh }}<span class="home-roman" lang="en">Ou Liu</span>{{ end }}
+        <span class="home-signature" lang="zh">刘欧<span class="home-seal" aria-hidden="true">红糖</span></span>
+        {{ if $zh }}<span class="home-roman" lang="en">Ou Liu</span>{{ end }}
+      </h1>
+      {{ partial "home/plates.html" . }}
+      <p class="home-bio">{{ if $zh }}<span>本科与硕士阶段学习数学。</span><span>目前做个人投资</span><span>与家族资产管理，</span><span>偏向基本面研究。</span>{{ else }}I studied mathematics at Shanxi University and spent a year in the master's programme at the University of Regensburg. I now work on personal investing and family asset management with a focus on fundamental analysis.{{ end }}</p>
+      <ul class="home-links" aria-label="{{ if $zh }}链接与联系{{ else }}Links and contact{{ end }}">
+        {{ range site.Data.profile.contacts }}
+        <li class="home-link-item{{ if eq .id "email" }} is-email{{ end }}">
+          <a class="home-link" href="{{ .url }}"{{ if not (hasPrefix .url "mailto:") }} rel="noopener"{{ end }}>
+            <span>{{ if $zh }}{{ .label.zh }}{{ else }}{{ .label.en }}{{ end }}</span>
+            {{ if not (hasPrefix .url "mailto:") }}<span class="home-arrow" aria-hidden="true">↗</span>{{ end }}
           </a>
-          {{ with site.Data.fieldnotes.selection.items }}
-          <p class="hld-revisits">
-            <span>{{ if $zh }}AI 选读{{ else }}AI notes{{ end }}</span>
-            {{ range . }}
-            <a href="/{{ $lang }}/fieldnotes/register/#{{ .code }}">{{ if and (not $zh) (eq .code "喜诗") }}See’s{{ else }}{{ .code }}{{ end }}</a>
-            {{ end }}
-          </p>
-          {{ end }}
-        </div>
-        {{ end }}
-
-        {{ with $route }}
-        <div class="hld-block">
-          <div class="hld-meta">
-            <span class="hld-label">{{ if $zh }}投资学笔记{{ else }}Investment Notebook{{ end }}</span>
-            <a class="hld-date" href="/zh/notebook/">{{ .available_count }} / {{ len $map.entries }}</a>
-          </div>
-          {{ with $latest }}
-          <a class="hld-headline" href="{{ .url }}" data-article="{{ .id }}">
-            <span lang="zh">{{ printf "%02d" (int .number) }} · {{ .title }}</span>
-            <span class="home-arrow" aria-hidden="true">↗</span>
-          </a>
-          {{ end }}
-          <div class="home-desk-volumes" aria-label="{{ if $zh }}主线七卷完成进度{{ else }}Progress across seven main volumes{{ end }}">
-            {{ $activeFound := false }}
-            {{ range .phases }}{{ if not (hasPrefix .id "optional_") }}
-            {{ $pct := 0 }}{{ if gt .total 0 }}{{ $pct = div (mul .available_count 100) .total }}{{ end }}
-            {{ $state := "todo" }}{{ if and (gt .total 0) (eq .available_count .total) }}{{ $state = "done" }}{{ else if not $activeFound }}{{ $state = "active" }}{{ $activeFound = true }}{{ end }}
-            <a class="home-desk-seg" href="/zh/notebook/#phase-{{ .id }}" data-state="{{ $state }}" title="{{ .title }} · {{ .available_count }}/{{ .total }}" aria-label="{{ .title }} ({{ .available_count }} / {{ .total }})">
-              <i style="width:{{ $pct }}%"></i>
-            </a>
-            {{ end }}{{ end }}
-          </div>
-          <div class="hld-foot">
-            {{ with $first }}
-            <a class="hld-resume" href="{{ .url }}" data-continue-reading="notebook" hidden>
-              <span>{{ if $zh }}继续阅读{{ else }}Resume{{ end }} · </span>
-              <span data-continue-title></span>
-              <span class="home-arrow" aria-hidden="true">→</span>
-            </a>
-            {{ end }}
-            {{ with .next }}
-            <span class="hld-next" data-desk-next>{{ if $zh }}下一篇{{ else }}Up next{{ end }} · <span lang="zh">{{ printf "%02d" (int .number) }} {{ .title }}</span></span>
-            {{ end }}
-          </div>
-        </div>
-        {{ end }}
-        <div class="hld-wiki">
-          <a href="/{{ $lang }}/wiki/">{{ partial "notebook/icon.html" (dict "name" "book-open") }} Wiki <span>{{ len site.Data.anima.terms }} {{ if $zh }}个义项{{ else }}entries{{ end }}</span></a>
-          <button type="button" data-glossary-open aria-controls="w-glossary-dialog" aria-haspopup="dialog">
-            {{ if $zh }}缩写与准则{{ else }}Codes &amp; standards{{ end }}
-            <span class="home-arrow" aria-hidden="true">→</span>
+          {{ if eq .id "email" }}
+          <button type="button" class="home-copy-btn" data-copy-email="{{ .value }}" aria-label="{{ if $zh }}复制邮箱 {{ .value }}{{ else }}Copy email {{ .value }}{{ end }}" title="{{ if $zh }}复制邮箱{{ else }}Copy email{{ end }}">
+            <svg class="home-copy-ico is-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <svg class="home-copy-ico is-done" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span class="home-copy-label" aria-live="polite"></span>
           </button>
-        </div>
-      </aside>
+          {{ end }}
+        </li>
+        {{ end }}
+        {{ with $posts }}
+        <li class="home-link-item"><a class="home-link" href="#blog">{{ if $zh }}随笔{{ else }}Blog{{ end }}</a></li>
+        {{ end }}
+        <li class="home-link-item">
+          <a class="home-link is-about" href="/{{ .Lang }}/about/">
+            <span>{{ if $zh }}关于{{ else }}About{{ end }}</span>
+          </a>
+        </li>
+      </ul>
     </div>
+    {{ partial "home/directory.html" . }}
   </section>
 
   <div class="home-wrap home-flow">
@@ -127,7 +51,7 @@
       <header class="home-sec-head">
         <div class="home-sec-title">
           <div>
-            <h2 id="home-blog-title">Blog{{ if not $zh }} <small>中文</small>{{ end }}</h2>
+            <h2 id="home-blog-title"><a href="/zh/blog/">Blog</a>{{ if not $zh }} <small>中文</small>{{ end }}</h2>
             <p class="home-sec-sub">{{ if $zh }}写作、研究方法与 Agent 协作随笔{{ else }}Notes on writing, research workflow, and working with Agents{{ end }}</p>
           </div>
         </div>

@@ -1,0 +1,45 @@
+{{- $zh := eq .Lang "zh" -}}
+{{- $lang := .Lang -}}
+{{- $notes := partialCached "mathnotes/catalog.html" . $lang -}}
+{{- $companies := site.Data.fieldnotes.catalog.companies -}}
+{{- $route := site.Data.notebook_map.reading_route -}}
+{{- $arrow := partial "notebook/icon.html" (dict "name" "arrow-up-right") -}}
+<nav class="home-directory" aria-label="{{ if $zh }}主要栏目{{ else }}Collections{{ end }}">
+  <div class="home-entry">
+    <a class="home-entry-title" href="/{{ $lang }}/notes/">
+      {{ partial "home/emblem.html" "math" }}
+      {{ if $zh }}数学讲义{{ else }}Mathematics{{ end }}{{ $arrow }}
+    </a>
+    <a class="home-entry-sub" href="#mathematics">{{ if $zh }}{{ $notes.total }} 篇讲义与短文{{ else }}{{ $notes.total }} notes and essays{{ end }}</a>
+  </div>
+  <div class="home-entry">
+    <a class="home-entry-title" href="/{{ $lang }}/fieldnotes/">
+      {{ partial "home/emblem.html" "field" }}
+      {{ if $zh }}田野笔记{{ else }}Fieldnotes{{ end }}{{ $arrow }}
+    </a>
+    <a class="home-entry-sub" href="/{{ $lang }}/fieldnotes/register/">{{ if $zh }}登记表 · {{ len $companies }} 条{{ else }}{{ len $companies }} entries{{ end }}</a>
+  </div>
+  <div class="home-entry home-ledger-desk">
+    <a class="home-entry-title" href="/zh/notebook/" hreflang="zh">
+      {{ partial "home/emblem.html" "investment" }}
+      {{ if $zh }}投资学笔记{{ else }}Investing{{ end }}{{ $arrow }}
+    </a>
+    {{ with $route }}
+    <a class="home-entry-sub" data-desk-next href="#investment-notebook">{{ if $zh }}七卷与专题 · {{ .available_count }} 篇{{ else }}{{ .available_count }} notes · 中文{{ end }}</a>
+    {{ with index .steps 0 }}
+    <a class="home-entry-sub home-resume" hidden href="{{ .url }}" data-continue-reading="notebook">
+      {{ if $zh }}继续阅读{{ else }}Resume{{ end }}<span data-continue-title lang="zh"></span>
+    </a>
+    {{ end }}
+    {{ end }}
+  </div>
+  <div class="home-entry hld-wiki">
+    <a class="home-entry-title" href="/{{ $lang }}/wiki/">
+      {{ partial "home/emblem.html" "wiki" }}
+      Wiki <span class="home-wiki-count">{{ len site.Data.anima.terms }}</span>{{ $arrow }}
+    </a>
+    <button type="button" class="home-entry-sub" data-glossary-open aria-controls="w-glossary-dialog" aria-haspopup="dialog">
+      {{ if $zh }}缩写与准则速查{{ else }}Codes &amp; standards{{ end }}
+    </button>
+  </div>
+</nav>

@@ -1,14 +1,22 @@
-{{ $zh := eq site.Language.Lang "zh" }}
-{{ $filters := slice
-  (dict "id" "all" "name" (cond $zh "全部" "All") "count" (len .rows))
-  (dict "id" "registered" "name" (cond $zh "已登记" "Registered") "count" (len (where .rows "status" "registered")))
-  (dict "id" "compared" "name" (cond $zh "仅比较过" "Compared only") "count" (len (where .rows "status" "compared")))
+{{- $lang := site.Language.Lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $main := slice (dict "id" "all" "name" (cond $zh "全部" "All") "count" (len site.Data.fieldnotes.catalog.companies)) -}}
+{{- range site.Data.fieldnotes.states -}}
+  {{- $main = $main | append (dict "id" .id "name" (index . $lang) "count" (len (where $.rows "status" .id))) -}}
+{{- end -}}
+{{- $extra := slice
+  (dict "id" "recent" "name" (cond $zh "最近" "Latest") "count" (len (where .rows "recent" true)))
   (dict "id" "revisited" "name" (cond $zh "有回访" "Revisited") "count" (len (where .rows "revisited" true)))
   (dict "id" "shortlist" "name" (cond $zh "七年对照" "Seven years") "count" (len (where .rows "shortlist" true)))
   (dict "id" "price" "name" (cond $zh "股价对照" "Price") "count" (len site.Data.fieldnotes.register.prices.companies))
-}}
-<div class="fn-filters" role="group" aria-label="{{ if $zh }}筛选公司{{ else }}Filter companies{{ end }}" data-fn-tools hidden>
-  {{ range $filters }}
-  <button type="button" data-filter="{{ .id }}" aria-pressed="{{ if eq .id "all" }}true{{ else }}false{{ end }}">{{ .name }} <span>{{ .count }}</span></button>
+  (dict "id" "archive" "name" (cond $zh "往期样本" "Earlier") "count" (len (where .rows "status" "archive")))
+-}}
+<div class="fn-filter-groups" data-fn-tools hidden>
+  {{ range $i, $group := slice $main $extra }}
+  <div class="fn-filters" role="group" aria-label="{{ if eq $i 0 }}{{ if $zh }}按登记状态筛选{{ else }}Status{{ end }}{{ else }}{{ if $zh }}按记录筛选{{ else }}Records{{ end }}{{ end }}">
+    {{ range $group }}
+    <button type="button" data-filter="{{ .id }}" aria-pressed="{{ eq .id "all" }}">{{ .name }} <span>{{ .count }}</span></button>
+    {{ end }}
+  </div>
   {{ end }}
 </div>

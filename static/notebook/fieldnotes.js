@@ -22,13 +22,13 @@ const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[\s.·
 const searchText = new Map(rows.map(row => [row, normalize([
   row.dataset.keywords, row.dataset.alias, row.querySelector('.fn-id').textContent,
   row.querySelector('.fn-clue').textContent,
-  ...[...row.querySelectorAll('.fn-detail p, .fn-selection h3, .fn-selection .fn-side, .fn-trail, .fn-sources')].map(el => el.textContent)
+  ...[...row.querySelectorAll('.fn-readings li > span:first-child, .fn-detail p, .fn-selection h3, .fn-selection .fn-side, .fn-trail, .fn-sources')].map(el => el.textContent)
 ].join(' '))]));
-const tickers = new Set(rows.map(row => normalize(row.id)));
+const tickers = new Map(rows.map(row => [normalize(row.id), row.id]));
 const byCode = new Map(rows.map(row => [row.id, row]));
 let active = 'all', order = '';
 const companyKey = hash => {
-  try { return decodeURIComponent(hash.slice(1)).toUpperCase(); }
+  try { return tickers.get(normalize(decodeURIComponent(hash.slice(1)))) || ''; }
   catch { return ''; }
 };
 const isTarget = row => row.id === companyKey(location.hash);
@@ -39,7 +39,10 @@ function lookup() {
 }
 
 function matches(row, term) {
-  const status = active === 'all' || row.dataset.status === active ||
+  // Keep the previous sample reachable by topic, search and old permalinks.
+  const inIndex = row.dataset.status !== 'archive';
+  const status = (active === 'all' && (inIndex || term || topics.value)) ||
+    row.dataset.status === active || (active === 'recent' && row.hasAttribute('data-recent')) ||
     (active === 'revisited' && row.hasAttribute('data-revisited')) ||
     (active === 'price' && row.hasAttribute('data-cash')) ||
     (active === 'shortlist' && row.hasAttribute('data-shortlist'));
@@ -164,6 +167,7 @@ function refresh(hash) {
   const pricing = active === 'price';
   root.toggleAttribute('data-pricing', pricing);
   find('[data-fn-price-head]').hidden = !pricing;
+  for (const el of all('[data-fn-context]')) el.hidden = active !== el.dataset.fnContext || Boolean(term || topics.value);
   find('[data-fn-recent]').hidden = active !== 'all' || Boolean(term || topics.value);
   let found = 0;
   for (const row of rows) {
@@ -179,7 +183,7 @@ function refresh(hash) {
   overview.hidden = desks.hidden && ranges.hidden;
   if (!ranges.hidden) plot();
   find('[data-fn-empty]').hidden = found !== 0;
-  const count = zh ? found + ' 家公司' : found + (found === 1 ? ' company' : ' companies');
+  const count = zh ? found + ' 条记录' : found + (found === 1 ? ' entry' : ' entries');
   results.hidden = !query.value && !topics.value && found > 0;
   find('[data-fn-count]').textContent = count;
   find('[data-fn-status]').textContent = count;
@@ -287,7 +291,10 @@ function restore() {
   if (!sorters.some(th => th.dataset.fnSort === order.replace(/^-/, ''))) order = '';
   const target = rows.find(isTarget);
   if (target) {
-    if (!matches(target, lookup())) clearFilters();
+    if (!matches(target, lookup())) {
+      clearFilters();
+      if (target.dataset.status === 'archive') active = 'archive';
+    }
     setOpen(target, true);
     restoreYear.get(target.id)?.(params.get('fy'));
   }
@@ -309,7 +316,7 @@ for (const button of filters) button.addEventListener('click', () => {
     arrange();
   }
   active = button.dataset.filter;
-  if (active === 'shortlist' || active === 'price') topics.value = query.value = '';
+  if (['shortlist', 'price', 'recent', 'archive'].includes(active)) topics.value = query.value = '';
   refresh('');
 });
 query.addEventListener('input', () => refresh(''));

@@ -3,9 +3,9 @@
 .notebook-app .masthead-nav .masthead-wiki > a { padding-inline-end:2px; }
 .notebook-app .masthead-nav .masthead-wiki > a[aria-current]::after { inset-inline-end:2px; }
 .notebook-app .masthead-wiki .masthead-dropdown-trigger {
-  padding:0; width:24px; min-height:32px; justify-content:center;
+  padding:0; width:24px; justify-content:center;
 }
-.masthead-wiki summary svg { width:13px; height:13px; }
+.masthead-wiki summary svg { width:11px; height:11px; }
 .notebook-app .masthead-wiki .masthead-dropdown-menu { left:-48px; min-width:15rem; }
 .masthead-wiki button, .masthead-actions .masthead-reference {
   display:inline-flex; align-items:center; gap:6px; color:var(--accent);

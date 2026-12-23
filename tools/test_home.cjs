@@ -1,0 +1,177 @@
+// Run with: node tools/test_home.cjs <built directory> [--webkit]
+const assert = require("node:assert/strict");
+const { chromium, webkit } = require("playwright-core");
+const { open, origin, chrome } = require("./anima/test_reader.cjs");
+const { reading_route: route } = require("../data/notebook_map.json");
+const catalog = require("../data/fieldnotes/catalog.json");
+const states = require("../data/fieldnotes/states.json");
+const wk = process.argv.includes("--webkit");
+const errors = [];
+const total = Object.keys(catalog.companies).length;
+const frequencies = states.map(s => [s.id, Object.values(catalog.companies).filter(c => c.status === s.id).length]);
+
+async function checkHeader(page) {
+  await page.evaluate(() => document.fonts.ready);
+  const metrics = await page.locator(".masthead-nav").evaluate(nav => {
+    const targets = [...nav.querySelectorAll(":scope > details > summary, :scope > .masthead-wiki > a, :scope > a")];
+    const text = targets.map(el => {
+      const range = document.createRange();
+      range.selectNodeContents((el.querySelector("span") || el).firstChild);
+      return range.getBoundingClientRect();
+    });
+    const arrows = [...nav.querySelectorAll("summary svg")].map(el => el.getBoundingClientRect());
+    const delta = boxes => {
+      const centers = boxes.map(r => r.y + r.height / 2);
+      return Math.max(...centers) - Math.min(...centers);
+    };
+    return [targets.length, delta(text), delta(arrows), document.documentElement.scrollWidth - innerWidth];
+  });
+  assert.equal(metrics[0], 5);
+  assert(metrics[1] < 1 && metrics[2] < 1 && metrics[3] <= 0, "Nav/overflow " + metrics);
+}
+
+async function checkHome(page, lang, width) {
+  const $ = s => page.locator(s);
+  const urls = [];
+  page.on("request", req => urls.push(new URL(req.url()).pathname));
+  const base = origin + "/" + lang + "/";
+  await page.goto(base);
+  await checkHeader(page);
+  assert.equal(await $(".home-seal").textContent(), "红糖");
+  assert.deepEqual(await $(".home-entry-title").evaluateAll(links => links.map(a => a.pathname)),
+    ["/" + lang + "/notes/", "/" + lang + "/fieldnotes/", "/zh/notebook/", "/" + lang + "/wiki/"]);
+  assert.equal(await $(".ft-shelf li a").count(), 8);
+  assert(!urls.some(url => /tree-\w+\.|fieldnotes-tree\.js|d3-hierarchy|glossary-|search-engine|MathJax/.test(url)));
+  assert.equal(urls.filter(u => /frontispiece\/.*\.svg$/.test(u)).length, 1);
+  const shown = () => $(".plate-print img:visible").getAttribute("src");
+  const first = await shown();
+  assert(first.includes("trefoil"));
+  const dir = await $(".home-directory").boundingBox();
+  await $('[data-turn="1"]').click();
+  await $('.plate-print img[src*="figure-eight"]:visible').waitFor();
+  await page.locator('[data-turn="1"]').press("ArrowRight");
+  await $('.plate-print img[src*="hopf"]:visible').waitFor();
+  await $('[data-turn="1"]').click();
+  await $('.plate-print img[src*="trefoil"]:visible').waitFor();
+  assert.equal(await shown(), first);
+  assert.deepEqual(await $(".home-directory").boundingBox(), dir, "Plate changed directory position");
+  await $("[data-copy-email]").click();
+  assert.equal(await page.evaluate(() => window.packet), await $("[data-copy-email]").getAttribute("data-copy-email"));
+
+  const search = $("[data-lookup]");
+  await search.fill("楼门钥匙");
+  await $('[data-go="stock-RBA"]').waitFor();
+  await $('[data-go="stock-RBA"]').click();
+  assert.equal(await $(".ft-record:visible").getAttribute("href"), "/" + lang + "/fieldnotes/register/#RBA");
+  if (width <= 930) await $("[data-close-note]").click();
+  await search.fill("");
+  await $(".ft-shelf").waitFor();
+  for (const state of [...states, {mark: "revisited"}]) {
+    const filter = $('[data-kind="' + state.mark + '"]').first();
+    await filter.click();
+    assert.equal(await filter.getAttribute("aria-pressed"), "true");
+    assert(await $(".ft-unit").count());
+  }
+  await $("[data-clear]").click();
+  await $(".ft-shelf").waitFor();
+  assert.equal(urls.filter(u => /\/tree-\w+\..*json/.test(u)).length, 1);
+  for (const tab of ["graph", "recent", "start", "volumes"]) {
+    const trigger = $('[data-home-tab="' + tab + '"]');
+    await trigger.click();
+    await $('[data-home-panel="' + tab + '"]').waitFor();
+    assert.equal(await trigger.getAttribute("aria-selected"), "true");
+    assert.equal(await $("[data-home-panel]:visible").count(), 1);
+    if (tab === "graph") {
+      await $('[data-hg-node="A"]').click();
+      assert(await $("[data-hg-svg] path").count() > 1);
+    }
+  }
+  const saved = route.steps[0];
+  await page.evaluate(step => localStorage.setItem("nb.last", JSON.stringify(step)), saved);
+  await page.reload();
+  await $(".home-resume").waitFor();
+  assert.equal(await $(".home-resume").getAttribute("href"), saved.url);
+  assert(await $("[data-desk-next]").isHidden());
+  await checkHeader(page);
+}
+
+async function checkRegister(page, lang) {
+  const $ = s => page.locator(s);
+  const base = origin + "/" + lang + "/fieldnotes/register/";
+  const count = () => $("[data-fn-row]:not([hidden])").count();
+  await page.goto(base);
+  await checkHeader(page);
+  assert.equal(await count(), total);
+  assert.equal(await $(".masthead-language").evaluate(a => a.pathname),
+    (lang === "zh" ? "/en/" : "/zh/") + "fieldnotes/register/");
+  for (const [filter, n] of [...frequencies, ["recent", 14], ["revisited", 27], ["shortlist", 12], ["price", 9], ["archive", 9], ["all", total]]) {
+    await $('[data-filter="' + filter + '"]').click();
+    assert.equal(await count(), n, filter);
+  }
+  for (const [q, n] of [["ADP JPM", 2], ["2026-12-21", 57], ["2026-12-22", 14], ["楼门钥匙", 1], ["brk.b", 1], ["CMG", 1]]) {
+    await $("[data-fn-query]").fill(q);
+    assert.equal(await count(), n, q);
+  }
+  await $("[data-fn-clear]").click();
+  await $("#RBA .fn-id").click();
+  await $('#RBA .fn-related a[href="#CPRT"]').click();
+  await $("#record-CPRT").waitFor();
+  assert.equal(await $(".masthead-language").evaluate(a => a.hash), "#CPRT");
+  await page.goBack();
+  await $("#record-RBA").waitFor();
+  await $(".masthead-language").click();
+  await $("#record-RBA").waitFor();
+  assert.equal(new URL(page.url()).hash, "#RBA");
+  await page.goto(base + "#TinyTapeout");
+  await $("#record-TinyTapeout").waitFor();
+  await page.goto(base + "#CMG");
+  await $("#record-CMG").waitFor();
+  assert.equal(await count(), 9);
+}
+
+async function checkTree(page, lang, width) {
+  const $ = s => page.locator(s);
+  const base = origin + "/" + lang + "/fieldnotes/";
+  await page.goto(base);
+  await $('[data-ready="true"]').waitFor();
+  await checkHeader(page);
+  for (const [mark, count] of [["k",44],["w",14],["c",9],["s",160],["revisited",27]]) {
+    assert.equal(Number(await $('button[data-kind="' + mark + '"] span').textContent()), count);
+  }
+  for (const code of ["RBA", "BRK.B", "TinyTapeout", "CMG", "TXRH", "IDXX", "ROL", "喜诗"]) {
+    await page.goto(base + "#" + code);
+    await page.locator('.ft-record[href$="#' + code + '"]:visible').waitFor();
+    if (width <= 930) await $("[data-close-note]").click();
+  }
+  await $("[data-reset]").click();
+  await $("[data-lookup]").fill("楼门钥匙");
+  await $('[data-go="stock-RBA"]').waitFor();
+  await $("[data-lookup]").fill("zzznosuchphrase");
+  assert.equal(await $(".ft-unit").count(), 0);
+  await $("[data-clear]").click();
+  await $("[data-expand]").click();
+  assert(await $(".ft-node").count() >= total);
+  await checkHeader(page);
+}
+
+(async () => {
+  const browser = await (wk ? webkit : chromium).launch(wk ? {} : {executablePath: chrome});
+  try {
+    for (const [width, lang] of [[390, "zh"], [320, "en"], [700, "zh"], [1440, "zh"], [1150, "en"]]) {
+      const page = await open(browser, width, errors);
+      try {
+        await checkHome(page, lang, width);
+        await checkRegister(page, lang);
+        await checkTree(page, lang, width);
+        console.log(wk ? "WebKit" : "Chromium", width, lang, "OK");
+      } catch (error) {
+        console.error(width, lang, page.url(), error.stack);
+        errors.push(width + " " + lang + ": " + error.message);
+      }
+      await page.context().close();
+    }
+  } finally {
+    await browser.close();
+  }
+  assert.deepEqual(errors, []);
+})().catch(error => {console.error(error); process.exitCode = 1;});

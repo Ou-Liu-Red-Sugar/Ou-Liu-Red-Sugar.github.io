@@ -7,14 +7,14 @@
   {{- with .sample }}{{ $aliases = $aliases | append .name }}{{ end -}}
   {{- $text := slice .clue .reading -}}
   {{- $summary := .clue -}}
-  {{- $label := cond $zh "仅比较过" "Compared only" -}}
+  {{- $label := index .state $.Lang -}}
+  {{- range .trails }}{{ $text = $text | append .title }}{{ end -}}
   {{- with .entry -}}
-    {{- $label = cond $zh "已登记" "Registered" -}}
     {{- $text = $text | append .question -}}
     {{- $summary = .first -}}
     {{- range .paths }}{{ $aliases = $aliases | append .steps }}{{ end -}}
   {{- end -}}
-  {{- range .visits }}{{ $text = $text | append .observation .change }}{{ end -}}
+  {{- range .visits }}{{ $text = $text | append (or .subject .observation) (or .change "") }}{{ end -}}
   {{- with .pick -}}
     {{- $aliases = $aliases | append .title .titleEn .by -}}
     {{- $text = $text | append .note .question "AI 选读" -}}

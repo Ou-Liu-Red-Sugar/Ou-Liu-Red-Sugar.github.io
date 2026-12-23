@@ -5,7 +5,7 @@
 <div class="fn" data-fieldnotes>
   <div class="fn-top">
   <a class="fn-back" href="/{{ .Lang }}/fieldnotes/"><span aria-hidden="true">←</span> {{ if $zh }}回到探索树{{ else }}Exploration tree{{ end }}</a>
-  <span class="fn-date">{{ if $zh }}更新于{{ else }}Updated{{ end }} <time datetime="{{ $book.updated }}">{{ $book.updated }}</time></span>
+  <span class="fn-date">{{ if $zh }}更新于{{ else }}Updated{{ end }} <time datetime="{{ site.Data.fieldnotes.catalog.updated }}">{{ site.Data.fieldnotes.catalog.updated }}</time></span>
   </div>
   <header class="fn-head">
     <div>
@@ -31,6 +31,8 @@
       <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
     </div>
   </div>
+  <p class="fn-context" data-fn-context="archive" hidden>{{ if $zh }}这 9 家只出现在往期对照里，仍可按代码查阅。{{ else }}These nine companies appear only in earlier comparisons. They remain searchable by ticker.{{ end }}</p>
+  <p class="fn-context" data-fn-context="recent" hidden>{{ if $zh }}12 月 22 日，同桌又谈到了这 14 家。RBA 第一次有了单独的记录。{{ else }}The December 22 discussion covered these 14 names. RBA received its first separate entry.{{ end }}</p>
   <div class="fn-results" data-fn-results hidden>
     <span data-fn-count></span>
     <button type="button" data-fn-clear>{{ if $zh }}清除筛选{{ else }}Clear filters{{ end }}</button>
@@ -84,17 +86,16 @@
     </thead>
     {{ range $rows }}
       {{ $row := . }}
-      {{ $inBook := eq .status "registered" }}
       {{ $operating := and .sample (ne .sample.method "payroll") }}
-      <tbody data-fn-row data-topic="{{ .topic.id }}" data-keywords="{{ .topic.zh }} {{ .topic.en }} {{ .aliases }}"{{ if .shortlist }} data-shortlist{{ end }}{{ with .price }} data-cash="{{ .cash }}"{{ end }} id="{{ .code }}" data-code="{{ .code }}" data-status="{{ .status }}"{{ if .visits }} data-revisited{{ end }}{{ with .sample }} data-alias="{{ .name }}"{{ if $operating }}{{ if eq .method "endpoints" }} data-endpoints{{ end }} data-total="{{ .total }}" data-low="{{ .low }}" data-latest="{{ .latest }}"{{ end }}{{ end }}>
+      <tbody data-fn-row data-topic="{{ .topic.id }}" data-keywords="{{ .topic.zh }} {{ .topic.en }} {{ .aliases }} {{ delimit .dates " " }}"{{ if .shortlist }} data-shortlist{{ end }}{{ with .price }} data-cash="{{ .cash }}"{{ end }} id="{{ .code }}" data-code="{{ .code }}" data-status="{{ .status }}"{{ if .recent }} data-recent{{ end }}{{ if .visits }} data-revisited{{ end }}{{ with .sample }} data-alias="{{ .name }}"{{ if $operating }}{{ if eq .method "endpoints" }} data-endpoints{{ end }} data-total="{{ .total }}" data-low="{{ .low }}" data-latest="{{ .latest }}"{{ end }}{{ end }}>
         <tr class="fn-main">
           <th scope="row">
             <a class="fn-id" href="#{{ .code }}" aria-controls="record-{{ .code }}">
-              <strong>{{ .code }}</strong><span>{{ .name }}</span>
+              <strong>{{ .code }}</strong><span>{{ if ne .code .name }}{{ .name }}{{ end }}</span>
             </a>
           </th>
           <td class="fn-state">
-            <span>{{ if $inBook }}{{ if $zh }}已登记{{ else }}Registered{{ end }}{{ else }}{{ if $zh }}仅比较过{{ else }}Compared only{{ end }}{{ end }}</span>
+            <span>{{ index .state $.Lang }}</span>
             {{ with .visits }}<small>{{ if $zh }}回访 {{ len . }} 次{{ else }}Revisited × {{ len . }}{{ end }}</small>{{ end }}
           </td>
           <td class="fn-clue" lang="zh">{{ if .price }}<span class="fn-original">{{ .clue }}</span><span class="fn-consider">{{ .price.question }}{{ if eq .code "MTD" }}。{{ else }}？{{ end }}</span>{{ else }}{{ .clue }}{{ end }}</td>
@@ -124,7 +125,7 @@
           <td class="fn-value" data-label="{{ if $zh }}最近{{ else }}Latest{{ end }}">{{ printf "%.1f" .latest }}<small data-month="latest">{{ substr .end 0 7 }}</small>
           {{ end }}
           {{ else }}
-          <td class="fn-separate" colspan="4">{{ if .pick }}{{ .pick.by }} · AI{{ else if .sample }}{{ if $zh }}发薪业务另算{{ else }}Payroll figures shown separately{{ end }}{{ else }}{{ if $zh }}未纳入统一财年对照{{ else }}Outside the fiscal-year sample{{ end }}{{ end }}
+          <td class="fn-separate" colspan="4">{{ if .pick }}{{ .pick.by }} · AI{{ else if .sample }}{{ if $zh }}发薪业务另算{{ else }}Payroll figures shown separately{{ end }}{{ else if .trails }}{{ if $zh }}{{ len .trails }} 条线索{{ else }}{{ len .trails }} {{ cond (eq (len .trails) 1) "clue" "clues" }}{{ end }}{{ else }}{{ if $zh }}同桌{{ else }}Discussion{{ end }}{{ with .dates }} · {{ substr (index . (sub (len .) 1)) 5 5 }}{{ end }}{{ end }}
           {{ end }}
             <svg class="fn-expand" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
           </td>

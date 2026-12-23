@@ -1,4 +1,15 @@
 /* Company register */
+@media (scripting: enabled) {
+  /* Leave the full register readable without scripting. With scripting,
+     reserve the filter bar and show the compact view during setup. */
+  [data-fieldnotes]:not(.is-ready) .fn-overview,
+  [data-fieldnotes]:not(.is-ready) tbody:not(:target) .fn-panel { display: none; }
+  [data-fieldnotes]:not(.is-ready) [data-fn-tools][hidden] {
+    visibility: hidden;
+    display: block !important;
+  }
+  [data-fieldnotes]:not(.is-ready) .fn-search[data-fn-tools][hidden] { display: flex !important; }
+}
 [data-fieldnotes] [hidden] { display: none !important; }
 [data-fieldnotes] :is(a, button, summary):focus-visible {
   outline: 2px solid var(--accent);
@@ -113,7 +124,26 @@
 }
 .fn-search input::placeholder { color: var(--muted); opacity: 1; }
 .fn-controls { border-bottom: 1px solid var(--rule-ink); }
+.fn-filter-groups { min-width: 0; }
 .fn-filters { margin-bottom: -1px; }
+.fn-filters + .fn-filters { border-top: 1px solid var(--rule); }
+.fn-filters button { line-height: 1.35; }
+.fn-context { margin: .9rem 0; font-size: .92rem; color: var(--ink-soft); }
+.fn-table [data-status="watch"] .fn-state > span { color: var(--seal); }
+.fn-table .fn-id strong, .fn-table .fn-id span { white-space: normal; overflow-wrap: anywhere; }
+.fn-readings ul { list-style: none; margin: 0; padding: 0; }
+.fn-readings li + li { border-top: 1px solid var(--rule); margin-top: .5rem; padding-top: .5rem; }
+.fn-related { color: var(--muted); font-size: .85rem; display: block; }
+.fn-related a { display: inline-block; margin-inline-start: .4rem; padding-block: .25rem; }
+.fn-dates { display: grid; gap: .55rem; }
+.fn-dates a, .fn-related a { width: fit-content; color: var(--accent); text-underline-offset: .2em; }
+.fn-dates time { font-variant-numeric: tabular-nums; }
+@media (max-width: 945px) {
+  .fn-filter-groups { width: 100%; }
+  .fn-filters { justify-content: space-between; }
+  .fn-topics { width: 100%; border-top: 1px solid var(--rule); }
+  .fn-topics select { width: 100%; text-align: left; }
+}
 .fn-date, .fn-side time { color: var(--muted); font-size: 0.8rem; }
 .fn-topics { position: relative; color: var(--accent); }
 .fn-topics select {
@@ -610,9 +640,14 @@
   .fn-topics select { width: 100%; }
   .fn-table .fn-main .fn-value::before { display: block; }
 }
-@media (max-width: 490px) {
-  .fn-filters { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0; }
-  [data-fieldnotes] .fn-filters button { flex-direction: row; gap: 0.3rem; min-height: 2.45rem; }
+@media (max-width: 620px) {
+  .fn-filters { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 0; }
+  [data-fieldnotes] .fn-filters button { line-height: 1.25; min-width: 0; text-align: center; }
+  html[lang^=en] [data-fieldnotes] .fn-filters button { font-size: .78rem; justify-content: flex-end; }
+}
+@media (max-width: 430px) {
+  html[lang^=en] .fn-filters { display: flex; justify-content: space-between; gap: .24rem; }
+  html[lang^=en] [data-fieldnotes] .fn-filters button { font-size: clamp(.69rem, 3.05vw, .78rem); }
 }
 @media (max-width: 400px) {
   .fn { padding-inline: 0.85rem; }
