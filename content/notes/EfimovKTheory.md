@@ -21,7 +21,7 @@ TocOpen: false
 comments: true
 ---
 
-Apply higher algebraic $K$-theory directly to the derived module category $\mathrm{Mod}_R$ of a ring $R$, and the answer collapses instantly to zero: in any category admitting countable direct sums, $M\oplus M^{\oplus\mathbb N}\simeq M^{\oplus\mathbb N}$ triggers the **Eilenberg swindle**, wiping out every $K$-group. The classical remedy is standard—pass to the compact objects $\mathrm{Perf}(R)=\mathrm{Mod}_R^\omega$, excluding infinite direct sums, and define $\mathbb K(R)\coloneqq\mathbb K(\mathrm{Perf}(R))$ (for the construction and universal property of algebraic $K$-theory on $\mathrm{Cat}^{\mathrm{perf}}$, see [An Introduction to Algebraic K-Theory](/en/notes/introduction-to-algebraic-k-theory/)).
+Apply higher algebraic $K$-theory directly to the derived module category $\mathrm{Mod}_R$ of a ring $R$, and the answer collapses instantly to zero: in any category admitting countable direct sums, $M\oplus M^{\oplus\mathbb N}\simeq M^{\oplus\mathbb N}$ triggers the **Eilenberg swindle**, wiping out every $K$-group. The classical remedy is standard—pass to the {{< wiki "compact-object" "compact objects" >}} $\mathrm{Perf}(R)=\mathrm{Mod}_R^\omega$, excluding infinite direct sums, and define $\mathbb K(R)\coloneqq\mathbb K(\mathrm{Perf}(R))$ (for the construction and universal property of algebraic $K$-theory on $\mathrm{Cat}^{\mathrm{perf}}$, see [An Introduction to Algebraic K-Theory](/en/notes/introduction-to-algebraic-k-theory/)).
 
 Now replace $\mathrm{Mod}_R$ by one of the simplest geometric categories imaginable: sheaves of spectra (or $R$-modules) on the real line, $\operatorname{Shv}(\mathbb R;\mathrm{Sp})$ or $\operatorname{Shv}(\mathbb R;\mathrm{Mod}_R)$. At the top, infinite direct sums still trigger the Eilenberg swindle and return zero. At the bottom, Neeman's theorem tells us that the real line carries not a single non-zero compact sheaf: $\operatorname{Shv}(\mathbb R;\mathrm{Sp})^\omega=0$. Zero at the top, zero at the bottom—can algebraic $K$-theory still extract anything non-trivial from sheaves on the real line?
 
@@ -99,7 +99,7 @@ Let $\mathcal C$ be a presentable stable category, and let $y\colon\mathcal C\ho
     \Map_{\mathcal C}(X,\operatorname{colim}(-))
 \]
 (this factorisation need only exist, not be unique). In particular, $X$ is compact if and only if $\mathrm{id}_X$ is compact.
-- The category $\mathcal C$ is **compactly assembled** if $\operatorname{colim}\colon\operatorname{Ind}(\mathcal C)\to\mathcal C$ admits a **left adjoint** $\hat y\colon\mathcal C\to\operatorname{Ind}(\mathcal C)$ {{< cite SAG "§21.1.2" >}}.
+- The category $\mathcal C$ is **{{< wiki "compactly-assembled-category" "compactly assembled" >}}** if $\operatorname{colim}\colon\operatorname{Ind}(\mathcal C)\to\mathcal C$ admits a **left adjoint** $\hat y\colon\mathcal C\to\operatorname{Ind}(\mathcal C)$ {{< cite SAG "§21.1.2" >}}.
 {{< /definition >}}
 
 Intuitively, $\hat y$ sends each object $Y$ to its formal approximation by compact morphisms in $\operatorname{Ind}(\mathcal C)$—on $\mathbb R$, $\hat y(j_{U!}\mathbb S)$ is literally the formal filtered colimit $\text{``}\operatorname*{colim}_{V\Subset U}\text{''}y(j_{V!}\mathbb S)$. Evaluating the counit of $\hat y\dashv\operatorname{colim}$ at $y(Y)$ supplies a comparison arrow $c_Y\colon\hat y(Y)\to y(Y)$: a morphism $f\colon X\to Y$ is compact precisely when $y(f)$ factors through $c_Y$, and $Y$ is compact precisely when $c_Y$ is an equivalence.
@@ -109,7 +109,7 @@ Inside the symmetric monoidal category $(\mathrm{Pr}^{\mathrm L}_{\mathrm{st}},\
 {{< proposition id="prop-dualisable" title="Characterisations of dualisable categories" >}}
 For a presentable stable category $\mathcal C\in\mathrm{Pr}^{\mathrm L}_{\mathrm{st}}$, the following four conditions are equivalent {{< cite SAG "§21.1.2, §D.7.3" >}} {{< cite Efi24 >}} {{< cite Ram24 "§1.3" >}}:
 
-1. $\mathcal C$ is **dualisable** in the symmetric monoidal category $(\mathrm{Pr}^{\mathrm L}_{\mathrm{st}},\otimes)$;
+1. $\mathcal C$ is **{{< wiki "dualizable-category" "dualisable" >}}** in the symmetric monoidal category $(\mathrm{Pr}^{\mathrm L}_{\mathrm{st}},\otimes)$;
 2. $\mathcal C$ is compactly assembled (i.e. $\operatorname{colim}\colon\operatorname{Ind}(\mathcal C)\to\mathcal C$ admits a left adjoint $\hat y$);
 3. $\mathcal C$ is a retract in $\mathrm{Pr}^{\mathrm L}_{\mathrm{st}}$ of a compactly generated stable category;
 4. for every uncountable regular cardinal $\kappa\ge\omega_1$ (in particular $\kappa=\omega_1$), $\mathcal C$ is $\kappa$-compactly generated and the colimit functor $p_\kappa\colon\operatorname{Ind}(\mathcal C^\kappa)\to\mathcal C$ admits a fully faithful left adjoint $\hat y_\kappa$.
@@ -136,7 +136,7 @@ For the closed point $i\colon\{0\}\hookrightarrow\mathbb R$, the right adjoint $
 
 ## Calkin categories and continuous $K$-theory {#calkin-and-continuous-k-theory}
 
-On small idempotent-complete stable categories $\mathrm{Cat}^{\mathrm{perf}}$, a **Verdier sequence** (or short exact sequence) $\mathcal A\hookrightarrow\mathcal B\twoheadrightarrow\mathcal B/\mathcal A$, with the quotient idempotent-completed, captures categorical localisation. A functor $E\colon\mathrm{Cat}^{\mathrm{perf}}\to\mathcal E$ to a stable category $\mathcal E$ is a **localising invariant** if it sends $0$ to $0$ and every Verdier sequence to a fibre sequence in $\mathcal E$ {{< cite BGT13 >}}; it is **finitary** if it also preserves filtered colimits. Non-connective (Bass–Thomason–Trobaugh) $K$-theory $\mathbb K$ and topological Hochschild homology $\mathrm{THH}$ are finitary localising invariants; by contrast, connective $K$-theory is only additive and fails localisation (missing negative $K$-groups), while $\mathrm{TC}$ is localising but not finitary.
+On small idempotent-complete stable categories $\mathrm{Cat}^{\mathrm{perf}}$, a **Verdier sequence** (or short exact sequence) $\mathcal A\hookrightarrow\mathcal B\twoheadrightarrow\mathcal B/\mathcal A$, with the quotient idempotent-completed, captures categorical localisation. A functor $E\colon\mathrm{Cat}^{\mathrm{perf}}\to\mathcal E$ to a stable category $\mathcal E$ is a **{{< wiki "localizing-invariant" "localising invariant" >}}** if it sends $0$ to $0$ and every Verdier sequence to a fibre sequence in $\mathcal E$ {{< cite BGT13 >}}; it is **finitary** if it also preserves filtered colimits. Non-connective (Bass–Thomason–Trobaugh) $K$-theory $\mathbb K$ and topological Hochschild homology $\mathrm{THH}$ are finitary localising invariants; by contrast, connective $K$-theory is only additive and fails localisation (missing negative $K$-groups), while $\mathrm{TC}$ is localising but not finitary.
 
 In $\mathrm{Cat}_{\mathrm{st}}^{\mathrm{dual}}$ we have the exact counterpart: a Verdier sequence $\mathcal C'\xrightarrow{i}\mathcal C\xrightarrow{q}\mathcal C''$ of strongly continuous functors where $i$ is fully faithful and $q$ is the localisation quotient by $i(\mathcal C')$. How can a localising invariant $E$ on small categories extend uniquely to $\mathrm{Cat}_{\mathrm{st}}^{\mathrm{dual}}$?
 
@@ -156,7 +156,7 @@ Now let $\mathcal C\in\mathrm{Cat}_{\mathrm{st}}^{\mathrm{dual}}$ be **arbitrary
     \hat y_\kappa\dashv p_\kappa\dashv i_R\colon
     \mathcal C\rightleftarrows\operatorname{Ind}(\mathcal C^\kappa).
 \]
-Here $i_R$ is the restricted Yoneda inclusion $\mathcal C\simeq\operatorname{Ind}_\kappa(\mathcal C^\kappa)\hookrightarrow\operatorname{Ind}(\mathcal C^\kappa)$, which is fully faithful ($p_\kappa i_R\simeq\mathrm{id}_{\mathcal C}$); Yoneda on $\Map_{\mathcal C}(p_\kappa\hat y_\kappa X,Z)\simeq\Map(\hat y_\kappa X,i_R Z)\simeq\Map_{\mathcal C}(X,p_\kappa i_R Z)$ then yields $\mathrm{id}_{\mathcal C}\xrightarrow{\sim}p_\kappa\hat y_\kappa$, so $\hat y_\kappa$ is automatically fully faithful. Define the **continuous Calkin category** as the kernel of $p_\kappa$:
+Here $i_R$ is the restricted Yoneda inclusion $\mathcal C\simeq\operatorname{Ind}_\kappa(\mathcal C^\kappa)\hookrightarrow\operatorname{Ind}(\mathcal C^\kappa)$, which is fully faithful ($p_\kappa i_R\simeq\mathrm{id}_{\mathcal C}$); Yoneda on $\Map_{\mathcal C}(p_\kappa\hat y_\kappa X,Z)\simeq\Map(\hat y_\kappa X,i_R Z)\simeq\Map_{\mathcal C}(X,p_\kappa i_R Z)$ then yields $\mathrm{id}_{\mathcal C}\xrightarrow{\sim}p_\kappa\hat y_\kappa$, so $\hat y_\kappa$ is automatically fully faithful. Define the **continuous {{< wiki "calkin-category" "Calkin category" >}}** as the kernel of $p_\kappa$:
 \[
     \operatorname{Calk}_\kappa^{\mathrm{cont}}(\mathcal C)
       \coloneqq\ker\!\left(p_\kappa\colon\operatorname{Ind}(\mathcal C^\kappa)\longrightarrow\mathcal C\right).
@@ -187,7 +187,7 @@ For every localising invariant $E$, its unique extension $E^{\mathrm{cont}}$ is 
 When $\mathcal E$ admits filtered colimits, $E^{\mathrm{cont}}$ preserves filtered colimits in $\mathrm{Cat}_{\mathrm{st}}^{\mathrm{dual}}$ if and only if $E$ is finitary {{< cite Efi24 >}} {{< cite Hoy18 >}}.
 {{< /theorem >}}
 
-Setting $E=\mathbb K$ defines **continuous $K$-theory** $\mathbb K^{\mathrm{cont}}$ (also called **Efimov $K$-theory**). Note the terminology: "continuous" in $E^{\mathrm{cont}}$ refers to extending from compactly generated to dualisable categories (valid equally for non-finitary invariants such as $\mathrm{TC}$), not to preserving filtered colimits.
+Setting $E=\mathbb K$ defines **{{< wiki "continuous-k-theory" "continuous $K$-theory" >}}** $\mathbb K^{\mathrm{cont}}$ (also called **Efimov $K$-theory**). Note the terminology: "continuous" in $E^{\mathrm{cont}}$ refers to extending from compactly generated to dualisable categories (valid equally for non-finitary invariants such as $\mathrm{TC}$), not to preserving filtered colimits.
 
 <details class="ef-aside" id="aside-kappa">
 <summary>Independence of $\kappa$ and why the extension is localising</summary>
@@ -242,7 +242,7 @@ Returning to our opening paradox with $\mathcal C=\mathrm{Mod}_R$ and $d=1$, con
 \]
 Even without a single non-zero compact object, $\operatorname{Shv}(\mathbb R;\mathrm{Mod}_R)$ retains the entire algebraic $K$-theory of $R$, shifted down by one loop: for a field $k$, its $\pi_0$ is $K_1(k)=k^\times$ and its $\pi_{-1}$ is $K_0(k)=\mathbb Z$ (confirming once more why negative $K$-groups are unavoidable); for the integers $\mathbb Z$, its $\pi_0$ is $K_1(\mathbb Z)=\{\pm 1\}$. Just as the opening square of [Stable Dold–Kan and Descent](/en/notes/stable-doldkan-and-descent/#introduction) carves a non-trivial loop space $\Omega$ out of an edge with both endpoints zero, the real line turns a two-sided zero into a single exact loop $\Omega$.
 
-Following this line further, analysing discrete spaces, their compactifications and the real line leads to Efimov's conceptual new proof of the Kasprowski–Winges theorem that algebraic $K$-theory commutes with arbitrary infinite products of small stable categories {{< cite KW19 >}} {{< cite Efi24 >}}. Meanwhile, condensed mathematics and analytic geometry supply a second major family of dualisable categories that fail to be compactly generated: categories of nuclear modules.
+Following this line further, analysing discrete spaces, their compactifications and the real line leads to Efimov's conceptual new proof of the Kasprowski–Winges theorem that algebraic $K$-theory commutes with arbitrary infinite products of small stable categories {{< cite KW19 >}} {{< cite Efi24 >}}. Meanwhile, condensed mathematics and analytic geometry supply a second major family of dualisable categories that fail to be compactly generated: categories of {{< wiki "nuclear-module" "nuclear modules" >}}.
 
 ## Nuclear modules and continuous $K$-theory of formal completions {#nuclear-modules}
 

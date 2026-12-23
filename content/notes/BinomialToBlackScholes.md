@@ -44,9 +44,9 @@ Hold the spot price and maturity fixed and increase the step count from $4$ to $
 
 {{< bs-geometry-lab "melt" >}}
 
-Each log move has magnitude $\sigma(\Delta t)^\alpha$. The squared moves sum to $N\sigma^2(T/N)^{2\alpha}$. For $\alpha=1$ this goes to zero and the price approaches the payoff. For $\alpha=1/4$ it grows like $\sqrt N$. Only $\alpha=1/2$ keeps the sum equal to $\sigma^2T$. This is the scaling in the Cox–Ross–Rubinstein tree, whose prices converge to the **Black–Scholes** price.
+Each log move has magnitude $\sigma(\Delta t)^\alpha$. The squared moves sum to $N\sigma^2(T/N)^{2\alpha}$. For $\alpha=1$ this goes to zero and the price approaches the payoff. For $\alpha=1/4$ it grows like $\sqrt N$. Only $\alpha=1/2$ keeps the sum equal to $\sigma^2T$. This is the scaling in the Cox–Ross–Rubinstein tree, whose prices converge to the **{{< wiki "black-scholes-formula" "Black–Scholes" >}}** price.
 
-Switch to “Near expiry” to zoom in on the strike of $100$. The slope $\Delta$ gives hedge shares per call. Its sensitivity to spot is $\Gamma$. We use $252$ trading days of $390$ minutes each, $r=0$ and $\sigma=25\%$. With ten minutes left, a move from $99.5$ to $100.5$ changes $\Delta$ from about $0.02$ to $0.98$. Repeated crossings of the strike can require large hedge adjustments.
+Switch to “Near expiry” to zoom in on the strike of $100$. The {{< wiki "option-greeks" "slope" >}} $\Delta$ gives hedge shares per call. Its sensitivity to spot is $\Gamma$. We use $252$ trading days of $390$ minutes each, $r=0$ and $\sigma=25\%$. With ten minutes left, a move from $99.5$ to $100.5$ changes $\Delta$ from about $0.02$ to $0.98$. Repeated crossings of the strike can require large hedge adjustments.
 
 ## Curvature, time decay and the Black–Scholes equation {#curvature-and-gamma}
 
@@ -81,13 +81,13 @@ As time to expiry $\tau\gt 0$ increases, diffusion rounds off the sharp initial 
 
 Fix a maturity. For each strike $K$, solve the Black–Scholes formula for the volatility $\sigma_{\mathrm{imp}}(K)$ that matches the call quote. If the quotes come from the same constant-volatility model, the resulting curve is flat.
 
-The experiment below uses $r=3\%$ and $T=0.5$ years. Compare “Flat BS”, “Crash jump” and “Two regimes”. Move the shared guide to $K=70$ and compare implied volatility and risk-neutral density at that strike. Then choose “Break convexity”. Can the average of the two neighbouring quotes fall below the middle quote?
+The experiment below uses $r=3\%$ and $T=0.5$ years. Compare “Flat BS”, “Crash jump” and “Two regimes”. Move the shared guide to $K=70$ and compare {{< wiki "implied-volatility" "implied volatility" >}} and risk-neutral density at that strike. Then choose “Break convexity”. Can the average of the two neighbouring quotes fall below the middle quote?
 
 {{< bs-geometry-lab "smile" >}}
 
 The jump model allows large downward moves and raises implied volatility at low strikes. The two-regime model mixes prices computed at $16\%$ and $42\%$ volatility with weights of $75\%$ and $25\%$. Its implied volatilities rise in both wings.
 
-Assume a continuous risk-neutral density $q$ for the terminal price. The call price is $C(K)=e^{-rT}\int_K^\infty(s-K)q(s)\,ds$. The integrand vanishes at the lower limit, so $\partial_K C=-e^{-rT}\int_K^\infty q(s)\,ds$. A second derivative gives the **Breeden–Litzenberger identity**
+Assume a continuous {{< wiki "risk-neutral-measure" "risk-neutral density" >}} $q$ for the terminal price. The call price is $C(K)=e^{-rT}\int_K^\infty(s-K)q(s)\,ds$. The integrand vanishes at the lower limit, so $\partial_K C=-e^{-rT}\int_K^\infty q(s)\,ds$. A second derivative gives the **Breeden–Litzenberger identity**
 \[
     q(K) = e^{rT}\,\frac{\partial^2 C}{\partial K^2}.
 \]

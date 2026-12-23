@@ -18,7 +18,7 @@ comments: true
 \[
     \ast\times_{BG}\ast\simeq G,
 \]
-其中 $BG$ 是只有一个对象 $\bullet$、自同构群为 $G$ 的群胚，$\ast$ 是终群胚。然而若直接把两份 $\ast\to BG$ 放进普通群胚范畴中作严格拉回，得到的只有一个点。群元素 $g\in G$ 丢失在了哪一步？
+其中 $BG$ 是只有一个对象 $\bullet$、自同构群为 $G$ 的群胚，$\ast$ 是终群胚。然而若直接把两份 $\ast\to BG$ 放进普通群胚范畴中作{{< wiki "pullback-category" "严格拉回" >}}，得到的只有一个点。群元素 $g\in G$ 丢失在了哪一步？
 
 这一落差指向两个彼此呼应的问题：在普通群胚中，需要什么提升性质才能让严格拉回算出同伦拉回；将这套性质抽离为综合范畴论与依值类型论的公理后，又如何仅凭道路归纳构造出相应的弱分解系统？[^origin]
 
@@ -98,7 +98,7 @@ comments: true
 
 将 $2m$ 代入 $n$，类型变为 $\mathbb Z/2m\mathbb Z$，项 $s$ 随之变为 $[1]_{2m}$。或者把所有 $m$ 与 $(n,a)$ 配对并施加等式 $n=2m$，留下的正是满足 $a\in A(2m)$ 的有序对 $(m,a)$，即投影 $\pi$ 沿 $m\mapsto 2m$ 的拉回。
 
-在**语境范畴**（category of contexts）中，空语境 $()$ 是终对象，态射 $f\colon\Delta\to\Gamma$ 是 $\Delta$ 中按序代入 $\Gamma$ 各变量的一列项，复合即接连代入。态射按**判断相同**（judgemental equality，记作 $\equiv$）识别——即仅靠语法计算规则直接归约成立的严格相等，有别于下一节作为类型内部的项而引入的命题相同。将 $f$ 代入类型 $A$ 得到 $A[f]$，并给出拉回方块
+在**语境范畴**（category of contexts）中，空语境 $()$ 是终对象，态射 $f\colon\Delta\to\Gamma$ 是 $\Delta$ 中按序代入 $\Gamma$ 各变量的一列项，复合即接连代入。态射按**判断相同**（judgemental equality，记作 $\equiv$）识别——即仅靠语法计算规则直接归约成立的严格相等，有别于下一节作为类型内部的项而引入的命题相同。将 $f$ 代入类型 $A$ 得到 $A[f]$，并给出{{< wiki "cartesian-square" "拉回方块" >}}
 \[
     \begin{CD}
         \Delta.A[f] @>{(f,\mathrm{id})}>> \Gamma.A \\

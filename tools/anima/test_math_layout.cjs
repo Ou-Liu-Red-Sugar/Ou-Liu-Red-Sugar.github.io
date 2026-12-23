@@ -20,13 +20,14 @@ async function checkGlyph(page,selector,tex){
   const mark=page.locator(selector).first();
   await mark.scrollIntoViewIfNeeded();
   await settle(page);
+  // Hugo minifies the Wiki stylesheet and can lowercase family names.
   const result=await mark.evaluate(el=>({
     content:el.closest("math").querySelector("annotation").textContent,
     face:getComputedStyle(el).fontFamily,
-    loaded:[...document.fonts].some(f=>f.family.includes("Anima Blackboard")&&f.status==="loaded"),
+    loaded:[...document.fonts].some(f=>/anima blackboard/i.test(f.family)&&f.status==="loaded"),
     width:el.getBoundingClientRect().width
   }));
-  assert(result.loaded&&result.face.includes("Anima Blackboard")&&result.width>3&&result.content.includes(tex),
+  assert(result.loaded&&/anima blackboard/i.test(result.face)&&result.width>3&&result.content.includes(tex),
     JSON.stringify(result));
 }
 async function copyText(page){

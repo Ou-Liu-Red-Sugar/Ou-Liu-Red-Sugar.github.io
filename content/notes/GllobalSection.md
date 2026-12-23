@@ -66,7 +66,7 @@ To test whether $\omega$ lies in the image of $\delta$, express the difference m
 \]
 Terms from $U$ span all non-negative powers of $t$, while terms from $V$ span all powers $t^m$ with $m\le -2$; the two ranges are disjoint and miss precisely the power $t^{-1}$ corresponding to $\omega$. Thus $\ker\delta=0$ and $\operatorname{coker}\delta=k\cdot[\omega]$: if $P_{\mathcal F}$ were a derived sheaf, its value on $X$ would carry this non-zero first cohomology, yet by definition $P_{\mathcal F}(X)=\mathcal F(X)[0]=0$.
 
-So $P_{\mathcal F}$ genuinely requires derived sheafification. Yet sheafifying alters a presheaf globally: why does it change the value on $X$ while leaving the values on $U$, $V$ and $U\cap V$ unchanged? All three opens are affine, and for quasi-coherent modules affineness forces higher cohomology to vanish; we establish this vanishing theorem below.
+So $P_{\mathcal F}$ genuinely requires derived {{< wiki "sheafification" "sheafification" >}}. Yet sheafifying alters a presheaf globally: why does it change the value on $X$ while leaving the values on $U$, $V$ and $U\cap V$ unchanged? All three opens are affine, and for quasi-coherent modules affineness forces higher cohomology to vanish; we establish this vanishing theorem below.
 
 ## Sheafification and derived sections {#the-thesis-cohomology--sheafification--global-sections}
 
@@ -126,7 +126,7 @@ For an arbitrary open cover $\mathfrak U=(U_i)_{i\in I}$, write $U_{i_0\ldots i_
     C^p(\mathfrak U,\mathcal F)=
     \prod_{i_0,\ldots,i_p}\Gamma(U_{i_0\ldots i_p},\mathcal F).
 \]
-Derived descent reads $\Gamma(X,\mathcal F)\simeq\mathrm{Tot}\,C^\bullet(\mathfrak U,\mathcal F)$, where the right-hand side is the **derived Čech complex** and totalisation $\mathrm{Tot}$ denotes the limit over $\Delta$.
+Derived descent reads $\Gamma(X,\mathcal F)\simeq\mathrm{Tot}\,C^\bullet(\mathfrak U,\mathcal F)$, where the right-hand side is the **{{< wiki "cech-cohomology" "derived Čech complex" >}}** and totalisation $\mathrm{Tot}$ denotes the limit over $\mathbb{\Delta}$.
 
 <span id="rmk-naive-cech"></span>Truncating the sections on each intersection to $H^0$ before totalising yields the classical **naïve Čech complex**. Whenever higher cohomology vanishes on every finite intersection, this truncation loses nothing; in general, however, information is lost—for instance, covering $X$ by itself via $\{X\}$ produces $\mathcal F(X)[0]$ from the naïve Čech complex, whereas the derived Čech complex still recovers $\Gamma(X,\mathcal F)$.
 
@@ -134,7 +134,7 @@ The same viewpoint also describes **derived pushforward** directly: given a morp
 \[
     \Gamma(W,f_\ast\mathcal G)\simeq\Gamma(f^{-1}W,\mathcal G).
 \]
-Setting $W=X$ yields the equivalence on global sections, while the higher direct images $R^if_\ast\mathcal G$ arise by sheafifying $W\mapsto H^i(f^{-1}W,\mathcal G)$ to obtain the homotopy sheaves $\pi_{-i}(f_\ast\mathcal G)$.
+Setting $W=X$ yields the equivalence on {{< wiki "global-sections" "global sections" >}}, while the higher direct images $R^if_\ast\mathcal G$ arise by sheafifying $W\mapsto H^i(f^{-1}W,\mathcal G)$ to obtain the homotopy sheaves $\pi_{-i}(f_\ast\mathcal G)$.
 
 ## Affine descent for quasi-coherent modules {#quasi-coherent-sheaves-are-sheaves}
 
@@ -150,7 +150,7 @@ extending scalars along $R\to A$ and then viewing the result as an $R$-module by
 For any connective $\mathbb E_\infty$-ring $R$ and any $M\in\mathrm{Mod}_R$, the presheaf $\mathcal F_M$ satisfies Zariski descent: for every connective $R$-algebra $A$ and every finite principal open cover $(D(f_i))_i$ of $\Spec A$, there is a natural equivalence
 \[
     M\otimes_R A \xrightarrow{\;\sim\;}
-    \lim_{[p]\in\Delta}\prod_{i_0,\ldots,i_p}
+    \lim_{[p]\in\mathbb{\Delta}}\prod_{i_0,\ldots,i_p}
     \bigl(M\otimes_R A_{f_{i_0}\cdots f_{i_p}}\bigr).
 \]
 {{< /theorem >}}
@@ -169,7 +169,7 @@ Restrict the sheaf of {{< thmref "thm-qcoh-sheaf" >}} to the basis of principal 
 
 Accepting {{< thmref "thm-qcoh-sheaf" >}}, one may jump directly to [the first cohomology of the projective line](#projective-line) to complete the opening computation.
 
-To prove {{< thmref "thm-qcoh-sheaf" >}}, combine the finite principal cover into a single ring map $A\to S=\prod_{i=1}^r A_{f_i}$; it is faithfully flat because each localisation is flat, the product is finite and the principal opens cover $\Spec A$. Setting $N=M\otimes_R A$, the tensor product formula for localisations identifies the product of sections on $(p+1)$-fold intersections with
+To prove {{< thmref "thm-qcoh-sheaf" >}}, combine the finite principal cover into a single ring map $A\to S=\prod_{i=1}^r A_{f_i}$; it is {{< wiki "faithfully-flat" "faithfully flat" >}} because each localisation is flat, the product is finite and the principal opens cover $\Spec A$. Setting $N=M\otimes_R A$, the tensor product formula for localisations identifies the product of sections on $(p+1)$-fold intersections with
 \[
     N\otimes_A S^{\otimes_A(p+1)}.
 \]
@@ -204,9 +204,9 @@ all have right-hand term in $\langle S\rangle$. Working backwards from $E_r=0$ t
 The remaining obstacle is that totalisation $\mathrm{Tot}$ is an infinite limit, which tensoring with an arbitrary object need not preserve. Consider instead the partial totalisations of a cosimplicial object $Y^\bullet$,
 \[
     T_n(Y^\bullet)=\mathrm{Tot}_{\le n}Y^\bullet
-        =\lim_{[p]\in\Delta_{\le n}}Y^p,
+        =\lim_{[p]\in\mathbb{\Delta}_{\le n}}Y^p,
 \]
-forming an inverse tower $\cdots\to T_2\to T_1\to T_0$ (by coinitiality of the poset of non-empty faces $\mathcal P_\ast([n])\to\Delta_{\le n}$, each stage reduces to a finite limit; see [Stable Dold–Kan and Descent](/en/notes/stable-doldkan-and-descent/#coinitial)).
+forming an inverse tower $\cdots\to T_2\to T_1\to T_0$ (by coinitiality of the poset of non-empty faces $\mathcal P_\ast([n])\to\mathbb{\Delta}_{\le n}$, each stage reduces to a finite limit; see [Stable Dold–Kan and Descent](/en/notes/stable-doldkan-and-descent/#coinitial)).
 
 {{< definition id="def-pro-constant" title="Pro-constancy" >}}
 A cosimplicial object $Y^\bullet$ is **pro-constant** with value $Y$ if its inverse tower $\{T_n(Y^\bullet)\}_n$ is equivalent in $\mathrm{Pro}(\mathcal C)$ to the constant tower on $Y$.
@@ -251,7 +251,7 @@ Conversely, an inverse map from the tower to the constant object $\mathbf 1$ is 
 We can now complete the proof of {{< thmref "thm-qcoh-sheaf" >}}. Fix a connective $R$-algebra $A$ and a finite principal open cover $(D(f_i))_i$. We have already shown that $S=\prod_i A_{f_i}$ is descendable over $A$. Applying {{< thmref "thm-mathew-procon" >}} to $S$ and tensoring with $N=M\otimes_R A$ via {{< thmref "lem-pro-constant" >}} (2) yields
 \[
     N\xrightarrow{\;\sim\;}
-    \lim_{[p]\in\Delta}\bigl(N\otimes_A S^{\otimes_A(p+1)}\bigr).
+    \lim_{[p]\in\mathbb{\Delta}}\bigl(N\otimes_A S^{\otimes_A(p+1)}\bigr).
 \]
 Distributing the tensor products over the finite products gives
 \[
@@ -262,13 +262,13 @@ under which inserting a unit corresponds to restricting to an intersection. The 
 
 ### Descent for module categories {#descent-for-module-categories}
 
-So far we started with a global module $N$, restricted it to a cover and recovered it by totalising. What if we are given only local modules equipped with coherent descent data? That requires descent for the entire module category.
+So far we started with a global module $N$, restricted it to a cover and recovered it by totalising. What if we are given only local modules equipped with coherent {{< wiki "descent-datum" "descent data" >}}? That requires descent for the entire module category.
 
 {{< theorem id="thm-mathew-bbl" title="Mathew's descent for module categories" >}}
 If $B\in\mathrm{CAlg}(\mathcal C)$ is descendable, base change induces an equivalence of $\infty$-categories
 \[
     \mathcal C\xrightarrow{\;\sim\;}
-    \lim_{[p]\in\Delta}\mathrm{Mod}_{B^{\otimes(p+1)}}(\mathcal C).
+    \lim_{[p]\in\mathbb{\Delta}}\mathrm{Mod}_{B^{\otimes(p+1)}}(\mathcal C).
 \]
 See {{< cite "mathew-galois" "Prop. 3.22" >}}.
 {{< /theorem >}}
@@ -309,7 +309,7 @@ With this vanishing lemma in hand, writing $K$ as the shift $C[-1]$ of $C=\cofib
 Let $R\to S$ be a faithfully flat map of connective $\mathbb E_\infty$-rings. If there exists a finite $n$ such that $\pi_0 S$ is $\aleph_n$-presentable as a $\pi_0 R$-module, then $S$ is descendable over $R$, and hence
 \[
     \mathrm{Mod}_R\xrightarrow{\;\sim\;}
-    \lim_{[p]\in\Delta}\mathrm{Mod}_{S^{\otimes_R(p+1)}}.
+    \lim_{[p]\in\mathbb{\Delta}}\mathrm{Mod}_{S^{\otimes_R(p+1)}}.
 \]
 See {{< cite "lurie-sag" "Prop. D.3.3.1" >}}.
 {{< /theorem >}}
@@ -354,7 +354,7 @@ Returning to a finite principal open cover, {{< thmref "thm-ff-descent" >}} give
 Return to a sheaf of abelian groups $\mathcal F$ on an ordinary scheme $X$. Whenever a fixed open cover $\mathfrak U$ satisfies $H^q(W,\mathcal F)=0$ ($q\gt 0$) on every non-empty finite intersection $W$, we may replace each $\Gamma(W,\mathcal F)$ by $\mathcal F(W)[0]$ in the derived Čech complex, so naïve Čech cohomology computes sheaf cohomology.
 
 {{< corollary id="cor-naive-cech-separated" title="Affine covers of separated schemes" >}}
-Let $X$ be a separated scheme, $\mathfrak U$ an affine open cover and $\mathcal F$ a quasi-coherent sheaf. Then
+Let $X$ be a separated scheme, $\mathfrak U$ an affine open cover and $\mathcal F$ a {{< wiki "quasi-coherent-sheaf" "quasi-coherent sheaf" >}}. Then
 \[
     \check H^i(\mathfrak U,\mathcal F)
     \xrightarrow{\;\sim\;} H^i(X,\mathcal F)\qquad(i\ge 0).

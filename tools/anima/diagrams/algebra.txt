@@ -1179,7 +1179,7 @@ caption: 双坐标轴 $\operatorname{Spec}k[x,y]/(xy)$ 上将零因子 $x$ 求�
 \end{tikzpicture}
 
 @ zero-divisor 4
-caption: 零因子 $f\in R$ 的导出 Koszul 余纤维与经典商环 $0$-截断对比：$\operatorname{cofib}(\mu_f)$ 在 $\pi_1$ 中保留零化子核 $\operatorname{Ann}_R(f)$。¦Derived Koszul cofiber versus $0$-truncated quotient for a zero divisor $f\in R$: $\operatorname{cofib}(\mu_f)$ retains $\operatorname{Ann}_R(f)$ in $\pi_1$.
+caption: 零因子 $f\in R$ 的导出 Koszul 余纤维与经典商环的比较：$\operatorname{cofib}(\mu_f)$ 在 $\pi_1$ 中保留零化子核 $\operatorname{Ann}_R(f)$。¦Derived Koszul cofiber versus ordinary quotient for a zero divisor $f\in R$: $\operatorname{cofib}(\mu_f)$ retains $\operatorname{Ann}_R(f)$ in $\pi_1$.
 \begin{tikzcd}[column sep=3.2em, row sep=2.4em]
 R \arrow[r, "{\mu_f}"] \arrow[d, equal] & R \arrow[r, "q"] \arrow[d, equal] & \operatorname{cofib}(\mu_f) \arrow[d, two heads, "{\tau_{\le 0}}"'] \arrow[r, mapsto, draw=teal!65!black, text=teal!65!black, "{\pi_1}"] & \operatorname{Ann}_R(f) \\
 R \arrow[r, "{\mu_f}"'] & R \arrow[r, two heads, "{\mathrm{cl}}"'] & R/(f) \arrow[r, mapsto, draw=red!62!black, text=red!62!black, "{\pi_1}"'] & 0

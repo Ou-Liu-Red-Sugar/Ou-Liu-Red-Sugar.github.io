@@ -194,7 +194,7 @@ stalk	茎	stalk	I:stalk
 standard-etale-algebra	标准平展代数	standard étale algebra	I:standard étale algebra
 static-left-fibration	静止左纤维化	static left fibration	I:static left fibration
 static-module	静止模	static module	I:static module
-static-object	静止对象 / 0-截断对象	static object / 0-truncated object	I:static object / 0-truncated object
+static-object	静止对象	static object	I:static object / 0-truncated object
 static-right-fibration	静止右纤维化	static right fibration	I:static right fibration
 straightening	直化	straightening	I:straightening
 strict-transform	严格变换	strict transform	I:strict transform

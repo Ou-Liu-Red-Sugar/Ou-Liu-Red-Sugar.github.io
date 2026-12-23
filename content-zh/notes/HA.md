@@ -39,14 +39,14 @@ comments: true
 
 先选顶点 $0,2,3$（对应保序映射 $[2]\to[3]$），再从所得三个顶点中只取首尾 $[1]\to[2]$，最终落到 $0,3$；第一步改选 $0,1,3$，复合结果完全相同。于是结合律化作了两次顶点选取的复合。<span id="main-6"></span>一般地记 $[n]=\{0,\ldots,n\}$。保序映射 $\theta\colon[r]\to[n]$ 在 $n$ 条边上选出 $r+1$ 个分界点，相邻分界点圈出的每一段各自相乘，正好把 $n$ 个输入缩成 $r$ 个输出，运算方向由此自然与 $\theta$ 相反。因此在具有有限乘积的范畴 $\mathcal C$ 中，我们考虑单纯对象（simplicial object）
 \[
-    X\colon\Delta^{\mathrm{op}}\longrightarrow\mathcal C,
+    X\colon\mathbb{\Delta}^{\mathrm{op}}\longrightarrow\mathcal C,
     \qquad X_n=X([n]),
 \]
-<span id="ex-assoc"></span>其中 $\Delta$ 是有限非空全序集与保序映射组成的单纯范畴。记 $A=X_1$（在开篇例子中即方阵的集合）。为了把 $X_n$ 识别为一串 $n$ 个输入，我们要求沿 $n$ 条相邻的边分别限制诱导等价
+<span id="ex-assoc"></span>其中 $\mathbb{\Delta}$ 是有限非空全序集与保序映射组成的单形范畴。记 $A=X_1$（在开篇例子中即方阵的集合）。为了把 $X_n$ 识别为一串 $n$ 个输入，我们要求沿 $n$ 条相邻的边分别限制诱导等价
 \[
     X_n\xrightarrow{\;\sim\;} A^n.
 \]
-这就是结合模式 $\mathsf{Assoc}=\Delta^{\mathrm{op}}$ 的 **Segal 条件**。取 $n=2$，从 $[1]$ 到 $[2]$ 有三条保序单射。选 $0,1$ 或 $1,2$，分别从一对输入 $(a,b)$ 中取出 $a$ 或 $b$。选首尾 $0,2$，就把两条边合为一条，得到乘法 $A^2\simeq X_2\to X_1$，把 $(a,b)$ 送到 $ab$。再看 $n=0$，空积给出 $X_0\simeq\ast$，退化映射 $X_0\to X_1$ 给出单位元，正如上图中选两次顶点 $0$ 会在空段处插入单位矩阵。
+这就是结合模式 $\mathsf{Assoc}=\mathbb{\Delta}^{\mathrm{op}}$ 的 **{{< wiki "segal-condition" "Segal 条件" >}}**。取 $n=2$，从 $[1]$ 到 $[2]$ 有三条保序单射。选 $0,1$ 或 $1,2$，分别从一对输入 $(a,b)$ 中取出 $a$ 或 $b$。选首尾 $0,2$，就把两条边合为一条，得到乘法 $A^2\simeq X_2\to X_1$，把 $(a,b)$ 送到 $ab$。再看 $n=0$，空积给出 $X_0\simeq\ast$，退化映射 $X_0\to X_1$ 给出单位元，正如上图中选两次顶点 $0$ 会在空段处插入单位矩阵。
 
 在集合范畴中，两种加括号方式对应同一条保序映射 $[1]\to[3]$，由函子性立得严格等式 $(ab)c=a(bc)$，由此收回幺半群。若将靶范畴换成**生象**（anima，见[《生象化：从乘积预层到生象交换环》](/zh/notes/animation-and-animated-rings/#animation-and-cocompletions)），两个复合由一条道路联系起来；四项相乘的五种加括号方式围成一个五边形，沿五边形从 $((ab)c)d$ 走到 $a(b(cd))$ 的两条路径之间，单纯对象还自动记录了更高维的同伦相容性。下文凡称范畴，除特别说明外均指 $\infty$-范畴。
 
@@ -88,7 +88,7 @@ comments: true
 
 ## 代数模式与 Segal 条件 {#segal-object}
 
-回看这两次计算，所有映射都由两种基本动作复合而成：**惰性态射**（inert morphism）只负责筛选待保留的输入分量而不做运算，**活性态射**（active morphism）则不丢弃任何输入、把全部输入投入运算（允许在空段处添入单位）。具体到 $\Delta^{\mathrm{op}}$，取出连续几条边是惰性态射，把整串边分段相乘是活性态射；给定 $\Delta$ 中任意 $\theta\colon[r]\to[n]$，其对偶箭头 $\theta^{\mathrm{op}}\colon[n]\to[r]$ 先截出从 $\theta(0)$ 到 $\theta(r)$ 的整段，再在其中分段相乘，便唯一地分解为先惰性、后活性。
+回看这两次计算，所有映射都由两种基本动作复合而成：**惰性态射**（inert morphism）只负责筛选待保留的输入分量而不做运算，**活性态射**（active morphism）则不丢弃任何输入、把全部输入投入运算（允许在空段处添入单位）。具体到 $\mathbb{\Delta}^{\mathrm{op}}$，取出连续几条边是惰性态射，把整串边分段相乘是活性态射；给定 $\mathbb{\Delta}$ 中任意 $\theta\colon[r]\to[n]$，其对偶箭头 $\theta^{\mathrm{op}}\colon[n]\to[r]$ 先截出从 $\theta(0)$ 到 $\theta(r)$ 的整段，再在其中分段相乘，便唯一地分解为先惰性、后活性。
 
 {{< definition id="main-1" title="代数模式与 Segal 对象" >}}
 一个**代数模式**（algebraic pattern）是一个范畴 $\mathcal P$，配备惰性–活性分解系统 $(\mathcal P^{\mathrm{int}},\mathcal P^{\mathrm{act}})$，并在惰性态射子范畴 $\mathcal P^{\mathrm{int}}$ 中选定一个全子范畴 $\mathcal P^{\mathrm{el}}$，其对象称为**基本对象**。
@@ -117,23 +117,23 @@ comments: true
 
 </details>
 
-对 $\mathsf{Assoc}$，基本对象只有 $[1]$。对左模模式 $\mathsf{LM}=\Delta^{\mathrm{op}}\times[1]$，有两类串：不带末项的 $U_n=([n],1)$ 与带末项的 $V_n=([n],0)$，因子 $[1]$ 编码了忘掉末尾向量、仅保留整串矩阵的遗忘箭头 $V_n\to U_n$。这里有两个基本对象，$U_1$ 给出 $A$，$V_0$ 给出 $M$；从 $V_n$ 出发沿惰性态射选出 $n$ 条边与一个末项，极限正是 $A^n\times M$。将 $V_n$ 的末项视作额外一条边（即把 $V_n$ 送到 $[n+1]$、$U_n$ 送到 $[n]$），便得到保持惰性态射、活性态射与基本对象的模式态射 $\mathsf{LM}\to\mathsf{Assoc}$，后文将沿它拉回幺半结构以定义其中的左模。
+对 $\mathsf{Assoc}$，基本对象只有 $[1]$。对左模模式 $\mathsf{LM}=\mathbb{\Delta}^{\mathrm{op}}\times[1]$，有两类串：不带末项的 $U_n=([n],1)$ 与带末项的 $V_n=([n],0)$，因子 $[1]$ 编码了忘掉末尾向量、仅保留整串矩阵的遗忘箭头 $V_n\to U_n$。这里有两个基本对象，$U_1$ 给出 $A$，$V_0$ 给出 $M$；从 $V_n$ 出发沿惰性态射选出 $n$ 条边与一个末项，极限正是 $A^n\times M$。将 $V_n$ 的末项视作额外一条边（即把 $V_n$ 送到 $[n+1]$、$U_n$ 送到 $[n]$），便得到保持惰性态射、活性态射与基本对象的模式态射 $\mathsf{LM}\to\mathsf{Assoc}$，后文将沿它拉回幺半结构以定义其中的左模。
 
 <details class="ha-aside" id="lm-maps">
 <summary>结合模式与左模模式中的态射</summary>
 
-写 $\theta\colon[r]\to[n]$ 表示 $\Delta$ 中的映射。在 $\mathsf{Assoc}$ 中，$\theta^{\mathrm{op}}$ 为惰性态射当且仅当 $\theta(j)=s+j$，为活性态射当且仅当 $\theta(0)=0$ 且 $\theta(r)=n$。$\mathsf{LM}$ 中 $U_n\to U_r$ 沿用同一规则，其余两类箭头如下。
+写 $\theta\colon[r]\to[n]$ 表示 $\mathbb{\Delta}$ 中的映射。在 $\mathsf{Assoc}$ 中，$\theta^{\mathrm{op}}$ 为惰性态射当且仅当 $\theta(j)=s+j$，为活性态射当且仅当 $\theta(0)=0$ 且 $\theta(r)=n$。$\mathsf{LM}$ 中 $U_n\to U_r$ 沿用同一规则，其余两类箭头如下。
 
 - $V_n\to V_r$ 为惰性态射当且仅当它选出一个以 $n$ 结尾的连续区间；为活性态射的条件则是 $\theta(0)=0$，因为末尾余下的边可以作用在向量上。
 - $V_n\to U_r$ 先忘掉向量再按 $\theta$ 选取，为惰性态射当且仅当 $\theta$ 是连续区间的包含；这样的箭头都不是活性态射。
 
-也可以把 $V_n$ 的末项看成额外一条边，将 $\theta$ 延拓为 $[r+1]\to[n+1]$ 并把新增末顶点送到 $n+1$，忘掉末项则对应选出前 $n$ 条边。由此得到的函子 $\mathsf{LM}\to\mathsf{Assoc}$ 正是由 $\Delta^{\mathrm{op}}$ 上从 $[n]\mapsto[n]\star[0]$ 到恒等函子的自然变换给出的。{{< cite HA "§4.2.2" >}}
+也可以把 $V_n$ 的末项看成额外一条边，将 $\theta$ 延拓为 $[r+1]\to[n+1]$ 并把新增末顶点送到 $n+1$，忘掉末项则对应选出前 $n$ 条边。由此得到的函子 $\mathsf{LM}\to\mathsf{Assoc}$ 正是由 $\mathbb{\Delta}^{\mathrm{op}}$ 上从 $[n]\mapsto[n]\star[0]$ 到恒等函子的自然变换给出的。{{< cite HA "§4.2.2" >}}
 
 </details>
 
 ### 输入的次序 {#commutative-pattern}
 
-连续区间只能截取相邻的边，无法把 $a$ 与 $c$ 相乘而单独留下 $b$。若想允许任意配对，只需记下每个输入送往哪个输出，并另加一个基点 $0$ 承接未用到的输入；这就把 $\Delta^{\mathrm{op}}$ 换成了有限带点集的范畴 $\mathsf{Fin}_*$。写 $\langle n\rangle=\{0,1,\ldots,n\}$：对保基点映射 $f$，若每个非基点输出恰有一个原像，就称 $f$ 为惰性态射；若没有输入被丢弃（即 $f^{-1}(0)=\{0\}$），就称 $f$ 为活性态射。取 $\langle1\rangle$ 为唯一的基本对象，便得到**交换模式** $\mathsf{Comm}$。
+连续区间只能截取相邻的边，无法把 $a$ 与 $c$ 相乘而单独留下 $b$。若想允许任意配对，只需记下每个输入送往哪个输出，并另加一个基点 $0$ 承接未用到的输入；这就把 $\mathbb{\Delta}^{\mathrm{op}}$ 换成了有限带点集的范畴 $\mathsf{Fin}_*$。写 $\langle n\rangle=\{0,1,\ldots,n\}$：对保基点映射 $f$，若每个非基点输出恰有一个原像，就称 $f$ 为惰性态射；若没有输入被丢弃（即 $f^{-1}(0)=\{0\}$），就称 $f$ 为活性态射。取 $\langle1\rangle$ 为唯一的基本对象，便得到**交换模式** $\mathsf{Comm}$。
 
 <span id="ex-comm"></span>此时 Segal 条件仍给出 $X(\langle n\rangle)\simeq A^n$（其中 $A=X(\langle1\rangle)$），多出来的是输入置换。记 $\tau$ 交换两个输入，$\nabla$ 把它们都送往 $1$；由 $\nabla\tau=\nabla$ 立即得到
 \[
@@ -155,7 +155,7 @@ comments: true
 
 <span id="main-8"></span>若只保留 $[1],\ldots,[n]$ 且要求 $\theta$ 严格递增，便排除了空段，得到无单位模式 $\mathbb A_n^{\mathrm{nu}}$，基本对象仍是 $[1]$；约定 $\mathbb A_0^{\mathrm{nu}}=\varnothing$。
 
-<span id="main-9"></span>还可以把一串输入换成一个 $k$ 维数组并逐方向分段，模式为 $(\Delta^{\mathrm{op}})^k$，基本对象为 $([1],\ldots,[1])$。逐坐标施行 $\operatorname{Cut}$，再把任一坐标为基点的元组合并成一个基点（smash product），其余点恰好给各个格子编号。它的 Segal 对象是迭代 $k$ 次的结合幺半群；由 Dunn–Lurie 可加性，这给出了 $\mathbb E_k$-幺半群的一个模型。{{< cite CH22 "Example 3.3" >}}
+<span id="main-9"></span>还可以把一串输入换成一个 $k$ 维数组并逐方向分段，模式为 $(\mathbb{\Delta}^{\mathrm{op}})^k$，基本对象为 $([1],\ldots,[1])$。逐坐标施行 $\operatorname{Cut}$，再把任一坐标为基点的元组合并成一个基点（smash product），其余点恰好给各个格子编号。它的 Segal 对象是迭代 $k$ 次的结合幺半群；由 Dunn–Lurie 可加性，这给出了 $\mathbb E_k$-幺半群的一个模型。{{< cite CH22 "Example 3.3" >}}
 
 </details>
 
@@ -170,7 +170,7 @@ comments: true
 \]
 其中从乘积里去掉 $i$ 是因为该位置放着 $m$。若 $f(i)=0$，就忘掉这个模元素；其余各组照常相乘。
 
-<span id="main-11"></span>双模使用 $\mathsf{BM}=(\Delta_{/[1]})^{\mathrm{op}}$，惰性态射与活性态射由 $\Delta^{\mathrm{op}}$ 决定。对象是先写若干个 $0$ 再写若干个 $1$ 的串，相邻两项只有三种可能，即三个基本对象 $00,01,11$，分别在其上放 $A,M,B$。例如 $00011$ 的四条边给出
+<span id="main-11"></span>双模使用 $\mathsf{BM}=(\mathbb{\Delta}_{/[1]})^{\mathrm{op}}$，惰性态射与活性态射由 $\mathbb{\Delta}^{\mathrm{op}}$ 决定。对象是先写若干个 $0$ 再写若干个 $1$ 的串，相邻两项只有三种可能，即三个基本对象 $00,01,11$，分别在其上放 $A,M,B$。例如 $00011$ 的四条边给出
 \[
     A\times A\times M\times B,
 \]
@@ -188,7 +188,7 @@ comments: true
 \[
     A\otimes_k M\longrightarrow M.
 \]
-那么在尚未选定张量积之前，能否直接刻画“以 $A,M$ 为输入、以 $M$ 为输出”的多元运算及其复合？**算畴**（operad）正是把多元运算与张量积的对象表示拆分开来的结构。{{< cite Cno26 "Chapter 12" >}}
+那么在尚未选定张量积之前，能否直接刻画“以 $A,M$ 为输入、以 $M$ 为输出”的多元运算及其复合？**{{< wiki "operad" "算畴" >}}**（operad）正是把多元运算与张量积的对象表示拆分开来的结构。{{< cite Cno26 "Chapter 12" >}}
 
 ### 颜色与多元运算 {#main-20}
 
@@ -269,7 +269,7 @@ $\mathsf{Assoc}$ 上的算畴称为平面算畴。沿 $\operatorname{Cut}$ 拉�
 设 $\mathcal P$ 是 Cartesian 模式。一个 **$\mathcal P$-幺半范畴**是一个推出纤维化 $p\colon\mathcal V^\otimes\to\mathcal P$，其拉直（straightening，即经 Grothendieck 构造对应的函子 $\mathcal P\to\mathsf{Cat}_\infty$）满足 Segal 条件——即 $p$ 既是推出纤维化又是 $\mathcal P$-算畴。{{< cite CH22 "§4" >}}
 {{< /definition >}}
 
-<span id="main-28"></span>取 $\mathcal P=\mathsf{Assoc}$ 即得通常的幺半范畴：底层范畴 $\mathcal V$ 是 $[1]$ 上的纤维，在 $\mathsf{Assoc}=\Delta^{\mathrm{op}}$ 中沿活性态射 $[2]\to[1]$ 作 $p$-推出提升给出张量积，沿 $[0]\to[1]$ 给出空串的张量积即单位对象 $\mathbf 1$。<span id="main-29"></span>换成 $\mathsf{Comm}$ 则允许置换输入，给出对称幺半范畴。
+<span id="main-28"></span>取 $\mathcal P=\mathsf{Assoc}$ 即得通常的幺半范畴：底层范畴 $\mathcal V$ 是 $[1]$ 上的纤维，在 $\mathsf{Assoc}=\mathbb{\Delta}^{\mathrm{op}}$ 中沿活性态射 $[2]\to[1]$ 作 $p$-推出提升给出张量积，沿 $[0]\to[1]$ 给出空串的张量积即单位对象 $\mathbf 1$。<span id="main-29"></span>换成 $\mathsf{Comm}$ 则允许置换输入，给出{{< wiki "symmetric-monoidal-category" "对称幺半范畴" >}}。
 
 这里的“对称”比允许交换两个输入多了一条要求。交换两个因子的同构 $c_{X,Y}\colon X\otimes Y\to Y\otimes X$ 若与张量积相容，就给出编织。连续交换两次，因子的顺序回来了，向量也一定回到原值吗？
 

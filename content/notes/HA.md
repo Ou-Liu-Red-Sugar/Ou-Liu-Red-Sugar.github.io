@@ -40,14 +40,14 @@ Put matrices $a,b$ on the first two edges. The last edge can carry a matrix $c$ 
 
 Selecting $0,2,3$ (a monotone map $[2]\to[3]$) and then keeping only the two endpoints ($[1]\to[2]$) yields $0,3$; starting with $0,1,3$ produces the exact same composite. Associativity thus becomes composition of vertex selections. <span id="main-6"></span>In general, write $[n]=\{0,\ldots,n\}$. A monotone map $\theta\colon[r]\to[n]$ marks $r+1$ cut points along the $n$ edges, and multiplying the edges between successive cuts turns $n$ inputs into $r$ outputs, running naturally in the direction opposite to $\theta$. In a category $\mathcal C$ with finite products, we therefore consider a simplicial object
 \[
-    X\colon\Delta^{\mathrm{op}}\longrightarrow\mathcal C,
+    X\colon\mathbb{\Delta}^{\mathrm{op}}\longrightarrow\mathcal C,
     \qquad X_n=X([n]),
 \]
-<span id="ex-assoc"></span>where $\Delta$ is the simplex category of finite non-empty linearly ordered sets and monotone maps. Set $A=X_1$ (the set of square matrices in our example). To identify $X_n$ with a string of $n$ inputs, we require restriction to the $n$ consecutive edges to induce an equivalence
+<span id="ex-assoc"></span>where $\mathbb{\Delta}$ is the simplex category of finite non-empty linearly ordered sets and monotone maps. Set $A=X_1$ (the set of square matrices in our example). To identify $X_n$ with a string of $n$ inputs, we require restriction to the $n$ consecutive edges to induce an equivalence
 \[
     X_n\xrightarrow{\;\sim\;} A^n.
 \]
-This is the **Segal condition** for the associative pattern $\mathsf{Assoc}=\Delta^{\mathrm{op}}$. For $n=2$ there are three order-preserving injections $[1]\to[2]$. Selecting $0,1$ picks out $a$ from the pair $(a,b)$, and selecting $1,2$ picks out $b$. Selecting the endpoints $0,2$ combines the edges into one, giving multiplication $A^2\simeq X_2\to X_1$, which sends $(a,b)$ to $ab$. For $n=0$ the empty product gives $X_0\simeq\ast$ and the degeneracy $X_0\to X_1$ supplies the unit, just as selecting vertex $0$ twice inserts the identity matrix in the empty block above.
+This is the **{{< wiki "segal-condition" "Segal condition" >}}** for the associative pattern $\mathsf{Assoc}=\mathbb{\Delta}^{\mathrm{op}}$. For $n=2$ there are three order-preserving injections $[1]\to[2]$. Selecting $0,1$ picks out $a$ from the pair $(a,b)$, and selecting $1,2$ picks out $b$. Selecting the endpoints $0,2$ combines the edges into one, giving multiplication $A^2\simeq X_2\to X_1$, which sends $(a,b)$ to $ab$. For $n=0$ the empty product gives $X_0\simeq\ast$ and the degeneracy $X_0\to X_1$ supplies the unit, just as selecting vertex $0$ twice inserts the identity matrix in the empty block above.
 
 In sets, the two ways of bracketing three inputs correspond to the same monotone map $[1]\to[3]$, so functoriality yields the strict equality $(ab)c=a(bc)$ and recovers monoids. Replacing sets by **anima** (spaces; see [Animation: From Product-Preserving Presheaves to Animated Rings](/en/notes/animation-and-animated-rings/#animation-and-cocompletions)) produces a path relating the two composites; the five ways of bracketing four inputs form a pentagon, and the simplicial object also encodes a higher homotopy between the two paths around it from $((ab)c)d$ to $a(b(cd))$. Throughout the remainder of this note, categories are $\infty$-categories unless stated otherwise.
 
@@ -89,7 +89,7 @@ Conversely, a monoid acting on a set defines via these formulas both $X_\bullet$
 
 ## Algebraic patterns and the Segal condition {#segal-object}
 
-Looking back at both calculations, every map combines two basic actions: **inert** maps select which inputs to keep without operating on them, whereas **active** maps discard no inputs and feed all of them into the operations (possibly inserting empty-product units). In $\Delta^{\mathrm{op}}$, selecting a consecutive interval is inert and multiplying the whole string in blocks is active; any arrow $\theta^{\mathrm{op}}\colon[n]\to[r]$ (for $\theta\colon[r]\to[n]$ in $\Delta$) factors uniquely as an inert map followed by an active map, by first restricting to the interval from $\theta(0)$ to $\theta(r)$ and then multiplying in blocks within it.
+Looking back at both calculations, every map combines two basic actions: **inert** maps select which inputs to keep without operating on them, whereas **active** maps discard no inputs and feed all of them into the operations (possibly inserting empty-product units). In $\mathbb{\Delta}^{\mathrm{op}}$, selecting a consecutive interval is inert and multiplying the whole string in blocks is active; any arrow $\theta^{\mathrm{op}}\colon[n]\to[r]$ (for $\theta\colon[r]\to[n]$ in $\mathbb{\Delta}$) factors uniquely as an inert map followed by an active map, by first restricting to the interval from $\theta(0)$ to $\theta(r)$ and then multiplying in blocks within it.
 
 {{< definition id="main-1" title="Algebraic patterns and Segal objects" >}}
 An **algebraic pattern** is a category $\mathcal P$ equipped with an inert–active factorisation system $(\mathcal P^{\mathrm{int}},\mathcal P^{\mathrm{act}})$ and a full subcategory $\mathcal P^{\mathrm{el}}$ of $\mathcal P^{\mathrm{int}}$, whose objects are called **elementary**.
@@ -118,23 +118,23 @@ We call $\mathcal C$ **$\mathcal P$-complete** if it admits all limits indexed b
 
 </details>
 
-For $\mathsf{Assoc}$ the sole elementary object is $[1]$. The left module pattern $\mathsf{LM}=\Delta^{\mathrm{op}}\times[1]$ has two kinds of strings—unmarked strings $U_n=([n],1)$ and marked strings $V_n=([n],0)$—where the factor $[1]$ encodes the forgetful arrow $V_n\to U_n$ discarding the vector and keeping the string of matrices. There are two elementary objects, $U_1$ (giving $A$) and $V_0$ (giving $M$); from $V_n$, inert maps extract the $n$ edges and the final entry, yielding the limit $A^n\times M$. Treating the final entry of $V_n$ as an additional edge (sending $V_n\mapsto[n+1]$ and $U_n\mapsto[n]$) defines a map of patterns $\mathsf{LM}\to\mathsf{Assoc}$—preserving inert maps, active maps and elementary objects—which we will use below to construct left modules in a monoidal category.
+For $\mathsf{Assoc}$ the sole elementary object is $[1]$. The left module pattern $\mathsf{LM}=\mathbb{\Delta}^{\mathrm{op}}\times[1]$ has two kinds of strings—unmarked strings $U_n=([n],1)$ and marked strings $V_n=([n],0)$—where the factor $[1]$ encodes the forgetful arrow $V_n\to U_n$ discarding the vector and keeping the string of matrices. There are two elementary objects, $U_1$ (giving $A$) and $V_0$ (giving $M$); from $V_n$, inert maps extract the $n$ edges and the final entry, yielding the limit $A^n\times M$. Treating the final entry of $V_n$ as an additional edge (sending $V_n\mapsto[n+1]$ and $U_n\mapsto[n]$) defines a map of patterns $\mathsf{LM}\to\mathsf{Assoc}$—preserving inert maps, active maps and elementary objects—which we will use below to construct left modules in a monoidal category.
 
 <details class="ha-aside" id="lm-maps">
 <summary>Maps in the associative and left module patterns</summary>
 
-Write $\theta\colon[r]\to[n]$ for a map in $\Delta$. In $\mathsf{Assoc}$, $\theta^{\mathrm{op}}$ is inert precisely when $\theta(j)=s+j$, and active precisely when $\theta(0)=0$ and $\theta(r)=n$. The same rule applies to $U_n\to U_r$ in $\mathsf{LM}$, leaving two other kinds of arrows.
+Write $\theta\colon[r]\to[n]$ for a map in $\mathbb{\Delta}$. In $\mathsf{Assoc}$, $\theta^{\mathrm{op}}$ is inert precisely when $\theta(j)=s+j$, and active precisely when $\theta(0)=0$ and $\theta(r)=n$. The same rule applies to $U_n\to U_r$ in $\mathsf{LM}$, leaving two other kinds of arrows.
 
 - A map $V_n\to V_r$ is inert precisely when it selects a consecutive interval ending at $n$; it is active precisely when $\theta(0)=0$, since any remaining edges at the end can act on the vector.
 - A map $V_n\to U_r$ forgets the vector and then applies $\theta$; it is inert precisely for an interval inclusion, and no such map is active.
 
-Equivalently, treat the final entry of $V_n$ as an extra edge by extending $\theta$ to $[r+1]\to[n+1]$ sending $r+1$ to $n+1$, with forgetting the final entry corresponding to selecting the first $n$ edges. The resulting functor $\mathsf{LM}\to\mathsf{Assoc}$ comes from the natural transformation from $[n]\mapsto[n]\star[0]$ to the identity on $\Delta^{\mathrm{op}}$. {{< cite HA "§4.2.2" >}}
+Equivalently, treat the final entry of $V_n$ as an extra edge by extending $\theta$ to $[r+1]\to[n+1]$ sending $r+1$ to $n+1$, with forgetting the final entry corresponding to selecting the first $n$ edges. The resulting functor $\mathsf{LM}\to\mathsf{Assoc}$ comes from the natural transformation from $[n]\mapsto[n]\star[0]$ to the identity on $\mathbb{\Delta}^{\mathrm{op}}$. {{< cite HA "§4.2.2" >}}
 
 </details>
 
 ### The order of the inputs {#commutative-pattern}
 
-Consecutive intervals cannot multiply $a$ and $c$ while leaving $b$ aside. To allow arbitrary groupings, record instead which output receives each input and adjoin a basepoint $0$ for unused inputs; this replaces $\Delta^{\mathrm{op}}$ by the category $\mathsf{Fin}_*$ of finite pointed sets. Write $\langle n\rangle=\{0,1,\ldots,n\}$: a pointed map $f$ is inert if every non-zero element of the target has exactly one preimage, and active if no input is discarded, i.e. $f^{-1}(0)=\{0\}$. Taking $\langle1\rangle$ as the sole elementary object gives the **commutative pattern** $\mathsf{Comm}$.
+Consecutive intervals cannot multiply $a$ and $c$ while leaving $b$ aside. To allow arbitrary groupings, record instead which output receives each input and adjoin a basepoint $0$ for unused inputs; this replaces $\mathbb{\Delta}^{\mathrm{op}}$ by the category $\mathsf{Fin}_*$ of finite pointed sets. Write $\langle n\rangle=\{0,1,\ldots,n\}$: a pointed map $f$ is inert if every non-zero element of the target has exactly one preimage, and active if no input is discarded, i.e. $f^{-1}(0)=\{0\}$. Taking $\langle1\rangle$ as the sole elementary object gives the **commutative pattern** $\mathsf{Comm}$.
 
 <span id="ex-comm"></span>The Segal condition again yields $X(\langle n\rangle)\simeq A^n$ with $A=X(\langle1\rangle)$, now supplemented by permutations of inputs. Let $\tau$ swap two inputs and let $\nabla$ send both to $1$; from $\nabla\tau=\nabla$ we obtain
 \[
@@ -156,7 +156,7 @@ forcing multiplication to be commutative—which already fails for our opening m
 
 <span id="main-8"></span>Keeping $[1],\ldots,[n]$ and requiring $\theta$ to be strictly increasing rules out empty blocks and defines the non-unital pattern $\mathbb A_n^{\mathrm{nu}}$, still with elementary object $[1]$; by convention $\mathbb A_0^{\mathrm{nu}}=\varnothing$.
 
-<span id="main-9"></span>Replacing a string of inputs by a $k$-dimensional array cut in each direction gives the pattern $(\Delta^{\mathrm{op}})^k$ with elementary object $([1],\ldots,[1])$. Applying $\operatorname{Cut}$ coordinatewise and forming the smash product of pointed sets (collapsing all tuples with a zero coordinate to the basepoint) indexes the cells. Its Segal objects are $k$-fold iterated associative monoids, providing a model for $\mathbb E_k$-monoids by Dunn–Lurie additivity. {{< cite CH22 "Example 3.3" >}}
+<span id="main-9"></span>Replacing a string of inputs by a $k$-dimensional array cut in each direction gives the pattern $(\mathbb{\Delta}^{\mathrm{op}})^k$ with elementary object $([1],\ldots,[1])$. Applying $\operatorname{Cut}$ coordinatewise and forming the smash product of pointed sets (collapsing all tuples with a zero coordinate to the basepoint) indexes the cells. Its Segal objects are $k$-fold iterated associative monoids, providing a model for $\mathbb E_k$-monoids by Dunn–Lurie additivity. {{< cite CH22 "Example 3.3" >}}
 
 </details>
 
@@ -171,7 +171,7 @@ If $i\ne0$ and $f(i)=j\ne0$, output $j$ is
 \]
 excluding $i$ from the product because that slot holds $m$. If $f(i)=0$, the module element is forgotten, while all other blocks multiply as usual.
 
-<span id="main-11"></span>Bimodules use $\mathsf{BM}=(\Delta_{/[1]})^{\mathrm{op}}$, with inert and active maps detected in $\Delta^{\mathrm{op}}$. An object is a string of zeros followed by ones; the three adjacent pairs $00,01,11$ are the elementary objects, carrying $A,M,B$ respectively. For example, the four edges of $00011$ give
+<span id="main-11"></span>Bimodules use $\mathsf{BM}=(\mathbb{\Delta}_{/[1]})^{\mathrm{op}}$, with inert and active maps detected in $\mathbb{\Delta}^{\mathrm{op}}$. An object is a string of zeros followed by ones; the three adjacent pairs $00,01,11$ are the elementary objects, carrying $A,M,B$ respectively. For example, the four edges of $00011$ give
 \[
     A\times A\times M\times B,
 \]
@@ -189,7 +189,7 @@ Taking the identity matrix and any non-zero vector $m\in k^d$ gives an immediate
 \[
     A\otimes_k M\longrightarrow M.
 \]
-Before choosing a tensor product, can we still speak directly of operations with inputs $A,M$ and output $M$, together with their composition rules? An **operad** separates multi-input operations and their composition from representing input tuples by a tensor product object. {{< cite Cno26 "Chapter 12" >}}
+Before choosing a tensor product, can we still speak directly of operations with inputs $A,M$ and output $M$, together with their composition rules? An **{{< wiki "operad" "operad" >}}** separates multi-input operations and their composition from representing input tuples by a tensor product object. {{< cite Cno26 "Chapter 12" >}}
 
 ### Colours and operations {#main-20}
 
@@ -270,7 +270,7 @@ This is literally the universal property of the tensor product, so we may take $
 Let $\mathcal P$ be a cartesian pattern. A **$\mathcal P$-monoidal category** is a cocartesian fibration $p\colon\mathcal V^\otimes\to\mathcal P$ whose straightening $\mathcal P\to\mathsf{Cat}_\infty$ (the functor classified by the Grothendieck construction) satisfies the Segal condition—equivalently, a cocartesian fibration that is also a $\mathcal P$-operad. {{< cite CH22 "§4" >}}
 {{< /definition >}}
 
-<span id="main-28"></span>Taking $\mathcal P=\mathsf{Assoc}$ gives a monoidal category: the underlying category $\mathcal V$ is the fibre over $[1]$, while $p$-cocartesian transport along the active map $[2]\to[1]$ in $\mathsf{Assoc}=\Delta^{\mathrm{op}}$ supplies the tensor product and transport along $[0]\to[1]$ supplies the empty-string tensor product, namely the unit object $\mathbf 1$. <span id="main-29"></span>Replacing $\mathsf{Assoc}$ by $\mathsf{Comm}$ allows permutations of inputs and yields a symmetric monoidal category.
+<span id="main-28"></span>Taking $\mathcal P=\mathsf{Assoc}$ gives a monoidal category: the underlying category $\mathcal V$ is the fibre over $[1]$, while $p$-cocartesian transport along the active map $[2]\to[1]$ in $\mathsf{Assoc}=\mathbb{\Delta}^{\mathrm{op}}$ supplies the tensor product and transport along $[0]\to[1]$ supplies the empty-string tensor product, namely the unit object $\mathbf 1$. <span id="main-29"></span>Replacing $\mathsf{Assoc}$ by $\mathsf{Comm}$ allows permutations of inputs and yields a {{< wiki "symmetric-monoidal-category" "symmetric monoidal category" >}}.
 
 Symmetry requires more than the ability to exchange two inputs. A natural family of swaps $c_{X,Y}\colon X\otimes Y\to Y\otimes X$ compatible with the tensor product gives a braiding. Two swaps restore the order of the factors. Must they also restore each vector?
 

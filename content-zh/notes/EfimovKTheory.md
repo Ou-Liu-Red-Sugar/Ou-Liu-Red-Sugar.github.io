@@ -21,7 +21,7 @@ TocOpen: false
 comments: true
 ---
 
-对环 $R$ 的导出模范畴 $\mathrm{Mod}_R$ 直接取高阶代数 $K$-理论，结果会瞬间塌成零：在允许可数直和的范畴里，$M\oplus M^{\oplus\mathbb N}\simeq M^{\oplus\mathbb N}$ 触发 **Eilenberg 骗局**（Eilenberg swindle），抹杀全部 $K$-群。经典的补救办法人尽皆知——退回紧对象构成的完美复形范畴 $\mathrm{Perf}(R)=\mathrm{Mod}_R^\omega$，封掉无穷直和，从而定义 $\mathbb K(R)\coloneqq\mathbb K(\mathrm{Perf}(R))$（代数 $K$-理论在 $\mathrm{Cat}^{\mathrm{perf}}$ 上的构造与泛性质见[《代数 K-理论导引》](/zh/notes/introduction-to-algebraic-k-theory/)）。
+对环 $R$ 的导出模范畴 $\mathrm{Mod}_R$ 直接取高阶代数 $K$-理论，结果会瞬间塌成零：在允许可数直和的范畴里，$M\oplus M^{\oplus\mathbb N}\simeq M^{\oplus\mathbb N}$ 触发 **Eilenberg 骗局**（Eilenberg swindle），抹杀全部 $K$-群。经典的补救办法人尽皆知——退回{{< wiki "compact-object" "紧对象" >}}构成的完美复形范畴 $\mathrm{Perf}(R)=\mathrm{Mod}_R^\omega$，封掉无穷直和，从而定义 $\mathbb K(R)\coloneqq\mathbb K(\mathrm{Perf}(R))$（代数 $K$-理论在 $\mathrm{Cat}^{\mathrm{perf}}$ 上的构造与泛性质见[《代数 K-理论导引》](/zh/notes/introduction-to-algebraic-k-theory/)）。
 
 现在把 $\mathrm{Mod}_R$ 换成最寻常不过的几何范畴：实直线 $\mathbb R$ 上取值于谱（或 $R$-模）的层范畴 $\operatorname{Shv}(\mathbb R;\mathrm{Sp})$（或 $\operatorname{Shv}(\mathbb R;\mathrm{Mod}_R)$）。顶层依旧有无穷直和，Eilenberg 骗局照样给出零；想退回底层紧对象时，Neeman 的定理却告诉我们，实直线上的非零紧层一个也没有——$\operatorname{Shv}(\mathbb R;\mathrm{Sp})^\omega=0$。顶层归零，底层是空，实直线上的层范畴究竟还有没有非平凡的 $K$-理论？
 
@@ -99,7 +99,7 @@ comments: true
     \Map_{\mathcal C}(X,\operatorname{colim}(-))
 \]
 （这一分解只需存在，不必唯一）。特别地 $X$ 是紧对象当且仅当 $\mathrm{id}_X$ 是紧态射。
-- 若 $\operatorname{colim}\colon\operatorname{Ind}(\mathcal C)\to\mathcal C$ 进一步存在**左伴随** $\hat y\colon\mathcal C\to\operatorname{Ind}(\mathcal C)$，就称 $\mathcal C$ 是**紧组装的**（compactly assembled）{{< cite SAG "§21.1.2" >}}。
+- 若 $\operatorname{colim}\colon\operatorname{Ind}(\mathcal C)\to\mathcal C$ 进一步存在**左伴随** $\hat y\colon\mathcal C\to\operatorname{Ind}(\mathcal C)$，就称 $\mathcal C$ 是<strong>{{< wiki "compactly-assembled-category" "紧组装的" >}}</strong>（compactly assembled）{{< cite SAG "§21.1.2" >}}。
 {{< /definition >}}
 
 直观地看，左伴随 $\hat y$ 把每个对象 $Y$ 送到它在 $\operatorname{Ind}(\mathcal C)$ 中的“形式紧逼近”——在实直线上，$\hat y(j_{U!}\mathbb S)$ 正是形式滤过余极限 $\text{“}\operatorname*{colim}_{V\Subset U}\text{”}y(j_{V!}\mathbb S)$。把伴随 $\hat y\dashv\operatorname{colim}$ 的余单位求值于 $y(Y)$ 得到比较映射 $c_Y\colon\hat y(Y)\to y(Y)$：态射 $f\colon X\to Y$ 是紧态射等价于 $y(f)$ 经由 $c_Y$ 分解，而对象 $Y$ 紧恰好意味着 $c_Y$ 是等价。
@@ -109,7 +109,7 @@ comments: true
 {{< proposition id="prop-dualisable" title="可对偶范畴的等价刻画" >}}
 对可表现稳定范畴 $\mathcal C\in\mathrm{Pr}^{\mathrm L}_{\mathrm{st}}$，以下四个条件等价 {{< cite SAG "§21.1.2, §D.7.3" >}} {{< cite Efi24 >}} {{< cite Ram24 "§1.3" >}}：
 
-1. $\mathcal C$ 在对称幺半范畴 $(\mathrm{Pr}^{\mathrm L}_{\mathrm{st}},\otimes)$ 中是**可对偶范畴**（dualisable category）；
+1. $\mathcal C$ 在对称幺半范畴 $(\mathrm{Pr}^{\mathrm L}_{\mathrm{st}},\otimes)$ 中是<strong>{{< wiki "dualizable-category" "可对偶范畴" >}}</strong>（dualisable category）；
 2. $\mathcal C$ 是紧组装的（即 $\operatorname{colim}\colon\operatorname{Ind}(\mathcal C)\to\mathcal C$ 存在左伴随 $\hat y$）；
 3. $\mathcal C$ 在 $\mathrm{Pr}^{\mathrm L}_{\mathrm{st}}$ 中是某个紧生成稳定范畴的回缩；
 4. 对任意不可数正则基数 $\kappa\ge\omega_1$（特别是 $\kappa=\omega_1$），$\mathcal C$ 是 $\kappa$-紧生成的，且余极限函子 $p_\kappa\colon\operatorname{Ind}(\mathcal C^\kappa)\to\mathcal C$ 存在全忠实左伴随 $\hat y_\kappa$。
@@ -136,7 +136,7 @@ comments: true
 
 ## Calkin 范畴与连续 $K$-理论 {#calkin-and-continuous-k-theory}
 
-在小幂等完备稳定范畴 $\mathrm{Cat}^{\mathrm{perf}}$ 上，一条 **Verdier 序列**（短正合列）$\mathcal A\hookrightarrow\mathcal B\twoheadrightarrow\mathcal B/\mathcal A$（后项取幂等完备商）给出稳定范畴的局部化。取值于稳定范畴 $\mathcal E$ 的函子 $E\colon\mathrm{Cat}^{\mathrm{perf}}\to\mathcal E$ 若把零范畴送到零并把每条 Verdier 序列送到 $\mathcal E$ 中的纤维列，就称为**局部化不变量**（localising invariant）{{< cite BGT13 >}}；若它进一步保持滤过余极限，就称为 **finitary 局部化不变量**。非连合（Bass–Thomason–Trobaugh）代数 $K$-理论 $\mathbb K$ 与拓扑 Hochschild 同调 $\mathrm{THH}$ 都是 finitary 局部化不变量；而连合 $K$-理论仅具加性而不满足一般 Verdier 序列的局部化（漏掉负次 $K$-群），$\mathrm{TC}$ 则是局部化不变量但非 finitary。
+在小幂等完备稳定范畴 $\mathrm{Cat}^{\mathrm{perf}}$ 上，一条 **Verdier 序列**（短正合列）$\mathcal A\hookrightarrow\mathcal B\twoheadrightarrow\mathcal B/\mathcal A$（后项取幂等完备商）给出稳定范畴的局部化。取值于稳定范畴 $\mathcal E$ 的函子 $E\colon\mathrm{Cat}^{\mathrm{perf}}\to\mathcal E$ 若把零范畴送到零并把每条 Verdier 序列送到 $\mathcal E$ 中的纤维列，就称为<strong>{{< wiki "localizing-invariant" "局部化不变量" >}}</strong>（localising invariant）{{< cite BGT13 >}}；若它进一步保持滤过余极限，就称为 **finitary 局部化不变量**。非连合（Bass–Thomason–Trobaugh）代数 $K$-理论 $\mathbb K$ 与拓扑 Hochschild 同调 $\mathrm{THH}$ 都是 finitary 局部化不变量；而连合 $K$-理论仅具加性而不满足一般 Verdier 序列的局部化（漏掉负次 $K$-群），$\mathrm{TC}$ 则是局部化不变量但非 finitary。
 
 在 $\mathrm{Cat}_{\mathrm{st}}^{\mathrm{dual}}$ 中同样有 Verdier 序列：由强连续函子组成的序列 $\mathcal C'\xrightarrow{i}\mathcal C\xrightarrow{q}\mathcal C''$，其中 $i$ 全忠实且 $q$ 是局部化（商掉 $i(\mathcal C')$）。如何把小范畴上的局部化不变量 $E$ 唯一延拓到整个 $\mathrm{Cat}_{\mathrm{st}}^{\mathrm{dual}}$？
 
@@ -156,7 +156,7 @@ comments: true
     \hat y_\kappa\dashv p_\kappa\dashv i_R\colon
     \mathcal C\rightleftarrows\operatorname{Ind}(\mathcal C^\kappa).
 \]
-其中 $i_R$ 是限制 Yoneda 嵌入 $\mathcal C\simeq\operatorname{Ind}_\kappa(\mathcal C^\kappa)\hookrightarrow\operatorname{Ind}(\mathcal C^\kappa)$，它自然全忠实（$p_\kappa i_R\simeq\mathrm{id}_{\mathcal C}$）；由 $\Map_{\mathcal C}(p_\kappa\hat y_\kappa X,Z)\simeq\Map(\hat y_\kappa X,i_R Z)\simeq\Map_{\mathcal C}(X,p_\kappa i_R Z)$ 与 Yoneda 引理立得 $\mathrm{id}_{\mathcal C}\xrightarrow{\sim}p_\kappa\hat y_\kappa$，即 $\hat y_\kappa$ 自动全忠实。定义**连续 Calkin 范畴**为 $p_\kappa$ 的核：
+其中 $i_R$ 是限制 Yoneda 嵌入 $\mathcal C\simeq\operatorname{Ind}_\kappa(\mathcal C^\kappa)\hookrightarrow\operatorname{Ind}(\mathcal C^\kappa)$，它自然全忠实（$p_\kappa i_R\simeq\mathrm{id}_{\mathcal C}$）；由 $\Map_{\mathcal C}(p_\kappa\hat y_\kappa X,Z)\simeq\Map(\hat y_\kappa X,i_R Z)\simeq\Map_{\mathcal C}(X,p_\kappa i_R Z)$ 与 Yoneda 引理立得 $\mathrm{id}_{\mathcal C}\xrightarrow{\sim}p_\kappa\hat y_\kappa$，即 $\hat y_\kappa$ 自动全忠实。定义**连续 {{< wiki "calkin-category" "Calkin 范畴" >}}**为 $p_\kappa$ 的核：
 \[
     \operatorname{Calk}_\kappa^{\mathrm{cont}}(\mathcal C)
       \coloneqq\ker\!\left(p_\kappa\colon\operatorname{Ind}(\mathcal C^\kappa)\longrightarrow\mathcal C\right).
@@ -187,7 +187,7 @@ comments: true
 给出。当 $\mathcal E$ 容许滤过余极限时，$E^{\mathrm{cont}}$ 保持 $\mathrm{Cat}_{\mathrm{st}}^{\mathrm{dual}}$ 中的滤过余极限当且仅当 $E$ 是 finitary 的 {{< cite Efi24 >}} {{< cite Hoy18 >}}。
 {{< /theorem >}}
 
-取 $E=\mathbb K$ 所得到的 $\mathbb K^{\mathrm{cont}}$ 即为**连续 $K$-理论**（又称 **Efimov $K$-理论**）。注意术语上的区分：记号里的“连续”指不变量由小范畴延拓到了可对偶范畴，对 $\mathrm{TC}$ 这类非 finitary 不变量同样成立，本身并不自动等价于保持滤过余极限。
+取 $E=\mathbb K$ 所得到的 $\mathbb K^{\mathrm{cont}}$ 即为<strong>{{< wiki "continuous-k-theory" "连续 $K$-理论" >}}</strong>（又称 **Efimov $K$-理论**）。注意术语上的区分：记号里的“连续”指不变量由小范畴延拓到了可对偶范畴，对 $\mathrm{TC}$ 这类非 finitary 不变量同样成立，本身并不自动等价于保持滤过余极限。
 
 <details class="ef-aside" id="aside-kappa">
 <summary>为何不依赖基数 $\kappa$，以及局部化性质的来源</summary>
@@ -242,7 +242,7 @@ comments: true
 \]
 哪怕 $R$ 是最简单的环，这个没有一个非零紧对象的层范畴也完整保留了 $R$ 的全部代数 $K$-理论，只是向下移了一阶：对域 $k$，它的 $\pi_0$ 是 $K_1(k)=k^\times$、$\pi_{-1}$ 是 $K_0(k)=\mathbb Z$（这本身也印证了为何连续 $K$-理论离不开负次 $K$-群）；对整数环 $\mathbb Z$，它的 $\pi_0$ 是 $K_1(\mathbb Z)=\{\pm 1\}$。与[《稳定 Dold–Kan 对应与下降》](/zh/notes/stable-doldkan-and-descent/#introduction)开篇在两端点皆为零的边上切出环路空间 $\Omega$ 如出一辙，实直线把两头归零的僵局转成了一次环路移位。
 
-沿这条线索往前走，在离散空间及其紧化与实直线上分析局部化，Efimov 给出了 Kasprowski–Winges 定理（小稳定范畴的代数 $K$-理论与任意无穷乘积交换，{{< cite KW19 >}}）的概念性新证明 {{< cite Efi24 >}}。而在凝聚数学与解析几何中，同样存在一大类缺乏紧生成元却天然可对偶的范畴——核模范畴。
+沿这条线索往前走，在离散空间及其紧化与实直线上分析局部化，Efimov 给出了 Kasprowski–Winges 定理（小稳定范畴的代数 $K$-理论与任意无穷乘积交换，{{< cite KW19 >}}）的概念性新证明 {{< cite Efi24 >}}。而在凝聚数学与解析几何中，同样存在一大类缺乏紧生成元却天然可对偶的范畴——{{< wiki "nuclear-module" "核模" >}}范畴。
 
 ## 核模与形式概形的连续 $K$-理论 {#nuclear-modules}
 

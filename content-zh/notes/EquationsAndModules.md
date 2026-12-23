@@ -50,7 +50,7 @@ comments: true
 ### 方程函子与解函子 {#equation-functors}
 
 {{< definition id="def-equation" title="方程函子" >}}
-一个 **$k$-系数方程函子**（equation functor over $k$）是指协变函子
+一个 **$k$-系数{{< wiki "algebraic-functor" "方程函子" >}}**（equation functor over $k$）是指协变函子
 \[
     X\colon\mathsf{CAlg}_k\longrightarrow\mathsf{Set}.
 \]
@@ -89,7 +89,7 @@ comments: true
 回到开篇的曲线，令 $A=\mathbb Z[x,y]/(y^2-x^3+x)$，那么剩余类对 $(\bar x,\bar y)$ 本身就是一个 $A$-点，且对任意环 $R$ 中的解 $(a,b)\in X(R)$，存在唯一的环同态 $A\to R$ 将 $(\bar x,\bar y)$ 映为 $(a,b)$。在这个意义下，$(\bar x,\bar y)$ 是该曲线的**泛解**（universal solution）。
 
 {{< definition id="def-affine" title="仿射概形" >}}
-可表的 $k$-系数方程函子称为 $k$ 上的**仿射概形**（affine scheme）。对 $A\in\mathsf{CAlg}_k$，记
+{{< wiki "representable-presheaf" "可表" >}}的 $k$-系数方程函子称为 $k$ 上的<strong>{{< wiki "affine-scheme" "仿射概形" >}}</strong>（affine scheme）。对 $A\in\mathsf{CAlg}_k$，记
 \[
     \Spec A\coloneqq\Hom_{\mathsf{CAlg}_k}(A,-).
 \]
@@ -98,7 +98,7 @@ comments: true
 
 上面已经看到 $\mathsf{Sol}_\Sigma\simeq\Spec k[\Sigma]$，特别地 $\mathbb A_k^I\simeq\Spec P$。反过来为任意 $k$-代数 $A$ 选取一族生成元并将它们之间的关系写成多项式方程，即可将 $A$ 表示为商代数 $k[\Sigma]$。因此允许任意多个变量和方程之后，仿射概形恰好就是多项式方程组的解函子。
 
-给定两个仿射概形 $\Spec A$ 与 $\Spec B$，一个自然变换 $\Spec A\to\Spec B$ 完全由它在泛点 $\mathrm{id}_A\in(\Spec A)(A)$ 处的像决定，而这个像就是 $(\Spec B)(A)$ 中的一个同态 $B\to A$。由 Yoneda 引理，
+给定两个仿射概形 $\Spec A$ 与 $\Spec B$，一个自然变换 $\Spec A\to\Spec B$ 完全由它在泛点 $\mathrm{id}_A\in(\Spec A)(A)$ 处的像决定，而这个像就是 $(\Spec B)(A)$ 中的一个同态 $B\to A$。由 {{< wiki "yoneda-lemma" "Yoneda 引理" >}}，
 \[
     \Hom_{\mathsf{PStk}_k}(\Spec A,\Spec B)
       \simeq\Hom_{\mathsf{CAlg}_k}(B,A),
@@ -159,10 +159,10 @@ $X\in\mathsf{PStk}_k$ 上的一个**模** $M$ 为每个 $(R,x)\in\operatorname{E
 \]
 
 {{< definition id="def-qcoh" title="拟凝聚模" >}}
-若对 $\operatorname{El}(X)$ 中的每个态射 $\varphi$，比较映射 $\theta_\varphi$ 都是同构，则称 $M$ 为 $X$ 上的**拟凝聚模**（quasi-coherent module）。拟凝聚模在 $\mathsf{Mod}(X)$ 中构成的全子范畴记为 $\mathsf{QCoh}(X)$。
+若对 $\operatorname{El}(X)$ 中的每个态射 $\varphi$，比较映射 $\theta_\varphi$ 都是同构，则称 $M$ 为 $X$ 上的<strong>{{< wiki "quasi-coherent-module" "拟凝聚模" >}}</strong>（quasi-coherent module）。拟凝聚模在 $\mathsf{Mod}(X)$ 中构成的全子范畴记为 $\mathsf{QCoh}(X)$。
 {{< /definition >}}
 
-沿 $R\xrightarrow{\varphi}S\xrightarrow{\psi}T$ 分两步作基变换，还是直接沿 $\psi\circ\varphi$ 作一步？在典范结合同构 $(M_x\otimes_R S)\otimes_S T\simeq M_x\otimes_R T$ 下，两者一致：在生成元 $m\otimes 1\otimes 1$ 上核对即归结为 $M_{\psi\circ\varphi}=M_\psi\circ M_\varphi$（恒等态射同理）。
+沿 $R\xrightarrow{\varphi}S\xrightarrow{\psi}T$ 分两步作{{< wiki "base-change-schemes" "基变换" >}}，还是直接沿 $\psi\circ\varphi$ 作一步？在典范结合同构 $(M_x\otimes_R S)\otimes_S T\simeq M_x\otimes_R T$ 下，两者一致：在生成元 $m\otimes 1\otimes 1$ 上核对即归结为 $M_{\psi\circ\varphi}=M_\psi\circ M_\varphi$（恒等态射同理）。
 
 {{< proposition id="prop-affine-module" title="仿射概形上的拟凝聚模" >}}
 对任意 $A\in\mathsf{CAlg}_k$，在泛点 $\mathrm{id}_A\in(\Spec A)(A)$ 处求值给出范畴等价
@@ -210,20 +210,20 @@ $X\in\mathsf{PStk}_k$ 上的一个**模** $M$ 为每个 $(R,x)\in\operatorname{E
 
 本节暂取基环 $k=\mathbb Z$，记 $\ast=\Spec\mathbb Z$。把集合看成只有恒等态射的离散群胚，并允许预叠取值于群胚的 2-范畴 $\mathsf{Grpd}$，记群胚值预叠的 2-范畴为 $\mathsf{PStk}^{\mathrm{gpd}}$。
 
-给定离散群 $G$，记 $\Delta$ 为有限非空全序集 $[n]=\{0,\ldots,n\}$ 与保序映射组成的单纯范畴。利用群乘法和单位元构造单纯对象 $B_\bullet G\colon\Delta^{\mathrm{op}}\to\mathsf{PStk}^{\mathrm{gpd}}$：令
+给定离散群 $G$，记 $\mathbb{\Delta}$ 为有限非空全序集 $[n]=\{0,\ldots,n\}$ 与保序映射组成的单形范畴。利用群乘法和单位元构造单纯对象 $B_\bullet G\colon\mathbb{\Delta}^{\mathrm{op}}\to\mathsf{PStk}^{\mathrm{gpd}}$：令
 \[
     B_n G=G^{\times n},\qquad B_0 G=\ast,
 \]
 其中 $G^{\times n}$ 表示常值预叠，即以集合 $G^{\times n}$ 为指标的 $\ast$ 的不交并。把 $n$-单形写成 $(g_1,\ldots,g_n)$：外侧的两个面映射分别删去第一项或最后一项，内侧的面映射将相邻两项 $g_i,g_{i+1}$ 乘为 $g_{i+1}g_i$，退化映射则在相应位置插入单位元 $1\in G$。定义**分类预叠** $BG$ 为该单纯对象的几何实现（在 $\mathsf{PStk}^{\mathrm{gpd}}$ 中取 2-余极限）：
 \[
     BG\coloneqq |B_\bullet G|
-      =\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}} G^{\times n}.
+      =\operatorname*{colim}_{[n]\in\mathbb{\Delta}^{\mathrm{op}}} G^{\times n}.
 \]
 这里必须退到群胚里取 2-余极限：如果留在集合范畴中取普通余极限，所有 1-单形 $g\in G$ 只是把唯一顶点与自身等同，余极限会直接坍缩回单点 $\ast$ 而丢掉整个群 $G$。
 
 按测试环逐点在 $\mathsf{Grpd}$ 中计算这一 2-余极限，对每个环 $R$ 都得到同一个常值单对象群胚：零阶给出唯一对象 $\bullet$，每个 1-单形 $g\in G$ 给出 $\bullet$ 的一个自同构，退化边对应恒等态射。至于 2-单形 $(g,h)$，将其视作三角形 $0\xrightarrow{g}1\xrightarrow{h}2$ 并依次删去顶点 $2,0,1$，所得三条边分别为 $g,h,hg$，从而规定“先作 $g$ 再作 $h$ 等于 $hg$”。[^bg-prestack]
 
-再看零阶给出的典范态射 $\ast\to BG$。对每个测试环 $R$，$\ast(R)$ 是终群胚；两份 $\ast\to BG$ 的 2-纤维积（同伦拉回）中，对象由左右各一个点连同像之间的一个同构组成，恰好对应 $\bullet$ 的全体自同构，故 $\ast\times_{BG}\ast\simeq G$。若改在普通群胚范畴中作严格拉回，只会得到单点 $\ast$；关于同伦拉回与同构纤维化的讨论见[《综合范畴论与类型论》](/zh/notes/synthetic-category-theory-and-type-theory/#display-maps-and-isofibrations)。推广到 $n+1$ 份 $\ast$，它们在 $BG$ 上的 2-纤维积对象是一串 $n$ 个首尾相接的自同构，忘掉中间某份恰好复合相邻箭头，因而用来定义 $BG$ 的 $B_\bullet G$ 正是 $\ast\to BG$ 的 Čech 脉（Čech nerve）。
+再看零阶给出的典范态射 $\ast\to BG$。对每个测试环 $R$，$\ast(R)$ 是终群胚；两份 $\ast\to BG$ 的 2-纤维积（同伦拉回）中，对象由左右各一个点连同像之间的一个同构组成，恰好对应 $\bullet$ 的全体自同构，故 $\ast\times_{BG}\ast\simeq G$。若改在普通群胚范畴中作严格拉回，只会得到单点 $\ast$；关于同伦拉回与同构纤维化的讨论见[《综合范畴论与类型论》](/zh/notes/synthetic-category-theory-and-type-theory/#display-maps-and-isofibrations)。推广到 $n+1$ 份 $\ast$，它们在 $BG$ 上的 2-纤维积对象是一串 $n$ 个首尾相接的自同构，忘掉中间某份恰好复合相邻箭头，因而用来定义 $BG$ 的 $B_\bullet G$ 正是 $\ast\to BG$ 的 {{< wiki "cech-nerve" "Čech 脉" >}}（Čech nerve）。
 
 ### 函子范畴的极限与群表示 {#representations}
 
@@ -240,14 +240,14 @@ $X\in\mathsf{PStk}_k$ 上的一个**模** $M$ 为每个 $(R,x)\in\operatorname{E
 对每个交换环 $R$，记 $\mathcal M(R)=\mathsf{Mod}_R^{\simeq}$ 为 $R$-模及其同构构成的群胚；纯量扩张将其组织为群胚值预叠。按定义，$\mathsf{QCoh}(X)^{\simeq}\simeq\Hom_{\mathsf{PStk}^{\mathrm{gpd}}}(X,\mathcal M)$，2-余极限的泛性质先对 $\mathcal M$ 给出核心群胚的等价。为涵盖未必可逆的模同态，改取箭头群胚 $\mathcal M_{\mathrm{arr}}(R)\coloneqq(\mathsf{Mod}_R^{[1]})^{\simeq}$：其对象为任意 $R$-模同态，态射为两侧竖边均为同构的交换方块；同样的泛性质给出箭头群胚的等价，从而拉回是范畴等价。
 {{< /proof >}}
 
-为直接从已知的 $\mathsf{QCoh}(\ast)\simeq\mathsf{Ab}$（{{< thmref "prop-affine-module" >}}）算出 $\mathsf{QCoh}(BG)$，我们将 {{< thmref "lem-qcoh-colimit" >}} 用到 $BG=\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}}G^{\times n}$ 上。每一份 $\ast$ 上的拟凝聚模就是一个 Abel 群，因而在第 $n$ 阶只需给出以 $G^{\times n}$ 为指标的一族 Abel 群，即
+为直接从已知的 $\mathsf{QCoh}(\ast)\simeq\mathsf{Ab}$（{{< thmref "prop-affine-module" >}}）算出 $\mathsf{QCoh}(BG)$，我们将 {{< thmref "lem-qcoh-colimit" >}} 用到 $BG=\operatorname*{colim}_{[n]\in\mathbb{\Delta}^{\mathrm{op}}}G^{\times n}$ 上。每一份 $\ast$ 上的拟凝聚模就是一个 Abel 群，因而在第 $n$ 阶只需给出以 $G^{\times n}$ 为指标的一族 Abel 群，即
 \[
     \mathsf{QCoh}(BG)\simeq
-      \lim_{[n]\in\Delta}\Fun(G^{\times n},\mathsf{Ab}),
+      \lim_{[n]\in\mathbb{\Delta}}\Fun(G^{\times n},\mathsf{Ab}),
 \]
 其中余单纯图式的过渡函子由沿 $B_\bullet G$ 的面映射与退化映射预复合给出。右端所有函子范畴都取固定的靶范畴 $\mathsf{Ab}$，只有源在变化。仿照 {{< thmref "lem-qcoh-colimit" >}}，比较核心群胚与箭头群胚可知 $\Fun(-,\mathsf{Ab})$ 将群胚的 2-余极限送到范畴的 2-极限，而源的 2-余极限正是上面构造的单对象群胚 $BG$，故有
 \[
-    \lim_{[n]\in\Delta}\Fun(G^{\times n},\mathsf{Ab})
+    \lim_{[n]\in\mathbb{\Delta}}\Fun(G^{\times n},\mathsf{Ab})
       \simeq\Fun(BG,\mathsf{Ab}).
 \]
 
@@ -442,7 +442,7 @@ $\Spec R$ 上的**筛**（sieve）是一个子函子 $\mathcal U\hookrightarrow\
 下降数据之间的态射是与下降同构相容的 $S$-线性映射，所构成的范畴记为 $\operatorname{Desc}(S/R)$。
 {{< /definition >}}
 
-集合里两个元素只要相等，就不存在“怎么等同”的选择；两个同构的模之间却往往有许多同构可选，因此在三重交上必须要求“从第一份经由第二份转至第三份”与“直接从第一份转至第三份”给出同一个同构。$\operatorname{Desc}(S/R)$ 正是沿 $R\to S$ 的 Čech 脉 $\Spec(S^{\otimes_R(\bullet+1)})$ 取的 2-极限 $\lim_{[n]\in\Delta}\mathsf{Mod}_{S^{\otimes_R(n+1)}}$，这与此前沿 $B_\bullet G$ 取极限出自同一机制；因为 $\mathsf{Mod}_R$ 是 1-范畴，这个 2-极限在 $n=2$ 处自然截断。
+集合里两个元素只要相等，就不存在“怎么等同”的选择；两个同构的模之间却往往有许多同构可选，因此在三重交上必须要求“从第一份经由第二份转至第三份”与“直接从第一份转至第三份”给出同一个同构。$\operatorname{Desc}(S/R)$ 正是沿 $R\to S$ 的 Čech 脉 $\Spec(S^{\otimes_R(\bullet+1)})$ 取的 2-极限 $\lim_{[n]\in\mathbb{\Delta}}\mathsf{Mod}_{S^{\otimes_R(n+1)}}$，这与此前沿 $B_\bullet G$ 取极限出自同一机制；因为 $\mathsf{Mod}_R$ 是 1-范畴，这个 2-极限在 $n=2$ 处自然截断。
 
 {{< theorem id="thm-module-descent" title="模的忠实平坦下降" >}}
 若 $R\to S$ 忠实平坦，则纯量扩张连同典范下降同构给出范畴等价
@@ -500,13 +500,13 @@ $\Spec R$ 上的**筛**（sieve）是一个子函子 $\mathcal U\hookrightarrow\
 
 ### 商线与两张仿射图 {#quotient-lines}
 
-在域上，射影直线的点常写成一对齐次坐标；在一般交换环 $R$ 上，坐标所在的那条“线”未必有整体基，往往只是可逆模。[^projective]
+在域上，{{< wiki "projective-line" "射影直线" >}}的点常写成一对齐次坐标；在一般交换环 $R$ 上，坐标所在的那条“线”未必有整体基，往往只是可逆模。[^projective]
 
 {{< definition id="def-p1" title="射影直线的点函子" >}}
 射影直线 $\mathbb P^1_k\in\mathsf{PStk}_k$ 的一个 $R$-点定义为二元组 $(L,q)$ 的同构类 $[L,q]$，其中 $L$ 是可逆 $R$-模（即局部秩为 $1$ 的有限生成投射 $R$-模），$q\colon R^2\twoheadrightarrow L$ 是满的 $R$-模同态。同构 $\lambda\colon L\xrightarrow{\sim}L'$ 须满足 $\lambda\circ q=q'$（因 $q$ 满射，此类同构若存在便唯一）。沿环同态 $R\to S$ 的基变换将 $[L,q]$ 送到 $[L\otimes_R S,q\otimes_R S]$。
 {{< /definition >}}
 
-记 $s_0=q(1,0)$ 与 $s_1=q(0,1)$，它们充当广义的齐次坐标 $[s_0:s_1]$。当 $s_0$ 生成 $L$ 时，它就是可逆模 $L$ 的基，可唯一地写出 $s_1=t s_0$；反过来每个 $t\in R$ 也给出以 $1,t$ 为坐标的商线。对称地考虑 $s_1$ 生成 $L$ 的情形，便得到两张标准仿射图
+记 $s_0=q(1,0)$ 与 $s_1=q(0,1)$，它们充当广义的齐次坐标 $[s_0:s_1]$。当 $s_0$ 生成 $L$ 时，它就是可逆模 $L$ 的基，可唯一地写出 $s_1=t s_0$；反过来每个 $t\in R$ 也给出以 $1,t$ 为坐标的{{< wiki "quotient-line" "商线" >}}。对称地考虑 $s_1$ 生成 $L$ 的情形，便得到两张标准仿射图
 \[
     U_0=\Spec k[t],\qquad U_\infty=\Spec k[u],
 \]

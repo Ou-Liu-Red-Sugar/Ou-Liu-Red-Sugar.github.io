@@ -19,7 +19,7 @@ In [computing quasi-coherent modules on $BG$](/en/notes/from-equations-to-quasi-
 \[
     \ast\times_{BG}\ast\simeq G,
 \]
-where $BG$ is the groupoid with a single object $\bullet$ and automorphism group $G$, and $\ast$ is the terminal groupoid. Taking the strict pullback of two copies of $\ast\to BG$ in the ordinary category of groupoids, however, yields only a single point. Where did the elements $g\in G$ go?
+where $BG$ is the groupoid with a single object $\bullet$ and automorphism group $G$, and $\ast$ is the terminal groupoid. Taking the {{< wiki "pullback-category" "strict pullback" >}} of two copies of $\ast\to BG$ in the ordinary category of groupoids, however, yields only a single point. Where did the elements $g\in G$ go?
 
 This discrepancy raises two linked questions: in ordinary groupoids, what lifting property ensures that a strict pullback computes the homotopy pullback, and once that property is axiomatised in synthetic category theory and dependent type theory, how does path induction construct the accompanying weak factorisation system?[^origin]
 
@@ -99,7 +99,7 @@ A general context is formed by finitely many such extensions. The projection $\p
 
 Substituting $2m$ for $n$ turns the type into $\mathbb Z/2m\mathbb Z$ and the term $s$ into $[1]_{2m}$. Equivalently, pairing every $m$ with $(n,a)$ subject to $n=2m$ leaves precisely the pairs $(m,a)$ with $a\in A(2m)$, which is the pullback of $\pi$ along $m\mapsto 2m$.
 
-In the **category of contexts**, the empty context $()$ is terminal, a morphism $f\colon\Delta\to\Gamma$ is a tuple of terms in $\Delta$ substituted sequentially for the variables of $\Gamma$, and composition is successive substitution. Morphisms are identified up to **judgemental equality** ($\equiv$)—strict definitional equality produced directly by syntactic computation rules, as opposed to the propositional equality introduced inside types below. Substituting $f$ into $A$ yields $A[f]$ together with a pullback square
+In the **category of contexts**, the empty context $()$ is terminal, a morphism $f\colon\Delta\to\Gamma$ is a tuple of terms in $\Delta$ substituted sequentially for the variables of $\Gamma$, and composition is successive substitution. Morphisms are identified up to **judgemental equality** ($\equiv$)—strict definitional equality produced directly by syntactic computation rules, as opposed to the propositional equality introduced inside types below. Substituting $f$ into $A$ yields $A[f]$ together with a {{< wiki "cartesian-square" "pullback square" >}}
 \[
     \begin{CD}
         \Delta.A[f] @>{(f,\mathrm{id})}>> \Gamma.A \\

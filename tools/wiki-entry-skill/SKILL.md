@@ -28,6 +28,13 @@ Within `definition`, `example`, `properties`, `connections`, and `tools/anima/su
 
 ## Higher categories and animae
 
+Use the two volumes' terminology and symbol indexes first. Check the bilingual entry in `tools/anima/senses.tsv` and the definition in the book before choosing a Chinese expression. Reuse the same term in connected entries, examples, follow-up proofs, captions and diagram labels. When a term is absent, check the author's existing notes and describe the construction in ordinary language if needed.
+
+- Write the simplex category 单形范畴 as $\mathbb{\Delta}$, including $\mathbb{\Delta}^{\mathrm{op}}$, $\mathbb{\Delta}_+$ and $\mathbb{\Delta}_{\le n}$. Keep $\Delta^n$ for the standard simplex and $\Delta$ for a diagonal.
+- Use 静止生象 and 静止对象 for static animae and static objects. For a property, write e.g. “映射生象都是静止的”. Distinguish the property from applying $\tau_{\le 0}$ and from truncation at other degrees.
+- A span $X\leftarrow Z\to Y$ is 伸展. Its dual $X\to Z\leftarrow Y$ is 余伸展. Check arrow directions before naming a diagram.
+- Use $\mathsf{H}(S)$ for motivic spaces, $\mathsf{H}_*(S)$ for pointed motivic spaces, and $\mathsf{H}^{\mathrm{fr}}(S)$ for framed motivic spaces. Retain the actual base. Distinguish these from $\mathsf{SH}(S)$ for stable motivic homotopy and $\operatorname{Spc}(\mathcal C)$ for the Balmer spectrum.
+
 Keep the notation of *The Anima of Geometry*. Here 范畴 means an $(\infty,1)$-category, $\mathsf{Cat}$ denotes the category of small categories, and $\mathsf{An}$ the category of small animae (生象).
 
 - Start with the construction or question in the entry. Introduce a tool where it is used, specify what it acts on and say what it gives. For example, to recover the element corresponding to $\alpha:h_X\to P$, evaluate $\alpha_X$ at $\operatorname{id}_X$. A list of tools leaves this step unexplained.

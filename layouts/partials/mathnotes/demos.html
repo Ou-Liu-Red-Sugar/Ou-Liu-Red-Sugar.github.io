@@ -6,7 +6,7 @@
   <div class="mn-copy">
     {{ with site.GetPage "notes/HA.md" }}
     <div class="mn-models" role="group" aria-label="{{ if $zh }}选择构造{{ else }}Choose a construction{{ end }}" hidden>
-      <button type="button" data-model="delta" data-note="{{ .RelPermalink }}#main-28" aria-pressed="true" aria-label="{{ if $zh }}Δ 的对偶，幺半范畴{{ else }}Delta opposite, monoidal categories{{ end }}">Δ<sup>op</sup></button>
+      <button type="button" data-model="delta" data-note="{{ .RelPermalink }}#main-28" aria-pressed="true" aria-label="{{ if $zh }}单形范畴的对偶，幺半范畴{{ else }}Opposite of the simplex category, monoidal categories{{ end }}"><span class="mn-simplex">Δ</span><sup>op</sup></button>
       <button type="button" data-model="comm" data-note="{{ .RelPermalink }}#main-29" aria-pressed="false">Comm</button>
       <button type="button" data-model="pentagon" data-note="{{ .RelPermalink }}#algebraic-pattern" aria-pressed="false">{{ if $zh }}五边形{{ else }}Pentagon{{ end }}</button>
       <button type="button" data-model="homotopy" data-note="/papers/notes/spectra-basic-ideas.pdf#page=13" aria-pressed="false">{{ if $zh }}纬悬{{ else }}Suspension{{ end }}</button>

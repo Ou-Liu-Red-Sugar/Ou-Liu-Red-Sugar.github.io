@@ -24,7 +24,7 @@ comments: true
 \[
     P_{\mathcal F}(W)=\mathcal F(W)[0].
 \]
-既然 $\mathcal F$ 已经是普通意义下的层，题目里还有什么要层化的？考察由两个开集构成的覆盖 $X=U\cup V$，并定义限制差映射
+既然 $\mathcal F$ 已经是普通意义下的层，题目里还有什么要{{< wiki "sheafification" "层化" >}}的？考察由两个开集构成的覆盖 $X=U\cup V$，并定义限制差映射
 \[
     \delta\colon \mathcal F(U)\oplus\mathcal F(V)\longrightarrow\mathcal F(U\cap V),
     \qquad \delta(s_U,s_V)=s_U|_{U\cap V}-s_V|_{U\cap V}.
@@ -122,7 +122,7 @@ comments: true
     C^p(\mathfrak U,\mathcal F)=
     \prod_{i_0,\ldots,i_p}\Gamma(U_{i_0\ldots i_p},\mathcal F).
 \]
-导出层条件写作 $\Gamma(X,\mathcal F)\simeq\mathrm{Tot}\,C^\bullet(\mathfrak U,\mathcal F)$，右端称为**导出 Čech 复形**，其中整体化（totalisation）$\mathrm{Tot}$ 是沿单纯范畴 $\Delta$ 取极限。
+导出层条件写作 $\Gamma(X,\mathcal F)\simeq\mathrm{Tot}\,C^\bullet(\mathfrak U,\mathcal F)$，右端称为<strong>{{< wiki "cech-cohomology" "导出 Čech 复形" >}}</strong>，其中整体化（totalisation）$\mathrm{Tot}$ 是沿单形范畴 $\mathbb{\Delta}$ 取极限。
 
 <span id="rmk-naive-cech"></span>若在整体化之前先将每个交集上的导出截面截断至 $H^0$，便得到经典意义下的**朴素 Čech 复形**。只要所有多重交上的高阶上同调消失，这一截断逐项无损；一般情形下则会丢失信息——例如只用开集 $X$ 自身构成平凡覆盖 $\{X\}$ 时，朴素 Čech 复形仅给出 $\mathcal F(X)[0]$，而导出 Čech 复形仍给出完整的 $\Gamma(X,\mathcal F)$。
 
@@ -130,7 +130,7 @@ comments: true
 \[
     \Gamma(W,f_\ast\mathcal G)\simeq\Gamma(f^{-1}W,\mathcal G).
 \]
-取 $W=X$ 即得整体截面等价，经典高阶直像 $R^if_\ast\mathcal G$ 则是将预层 $W\mapsto H^i(f^{-1}W,\mathcal G)$ 层化所得的同伦层 $\pi_{-i}(f_\ast\mathcal G)$。
+取 $W=X$ 即得{{< wiki "global-sections" "整体截面" >}}等价，经典高阶直像 $R^if_\ast\mathcal G$ 则是将预层 $W\mapsto H^i(f^{-1}W,\mathcal G)$ 层化所得的同伦层 $\pi_{-i}(f_\ast\mathcal G)$。
 
 ## 拟凝聚模的仿射下降 {#quasi-coherent-sheaves-are-sheaves}
 
@@ -146,7 +146,7 @@ comments: true
 对任意连合 $\mathbb E_\infty$-环 $R$ 与任意 $M\in\mathrm{Mod}_R$，预层 $\mathcal F_M$ 满足 Zariski 下降：对每个连合 $R$-代数 $A$ 及每个有限主开覆盖 $(D(f_i))_i$，都有自然等价
 \[
     M\otimes_R A \xrightarrow{\;\sim\;}
-    \lim_{[p]\in\Delta}\prod_{i_0,\ldots,i_p}
+    \lim_{[p]\in\mathbb{\Delta}}\prod_{i_0,\ldots,i_p}
     \bigl(M\otimes_R A_{f_{i_0}\cdots f_{i_p}}\bigr).
 \]
 {{< /theorem >}}
@@ -165,7 +165,7 @@ comments: true
 
 若先接受 {{< thmref "thm-qcoh-sheaf" >}}，可直接跳至[射影直线上的一阶上同调](#projective-line)完成开篇例子的计算。
 
-为证明 {{< thmref "thm-qcoh-sheaf" >}}，我们将有限主开覆盖合为单个环映射 $A\to S=\prod_{i=1}^r A_{f_i}$：各局部化平坦且乘积有限，主开集覆盖 $\Spec A$，故该映射忠实平坦。记 $N=M\otimes_R A$，由局部化的张量积公式，$(p+1)$ 重交上的截面乘积恰好是
+为证明 {{< thmref "thm-qcoh-sheaf" >}}，我们将有限主开覆盖合为单个环映射 $A\to S=\prod_{i=1}^r A_{f_i}$：各局部化平坦且乘积有限，主开集覆盖 $\Spec A$，故该映射{{< wiki "faithfully-flat" "忠实平坦" >}}。记 $N=M\otimes_R A$，由局部化的张量积公式，$(p+1)$ 重交上的截面乘积恰好是
 \[
     N\otimes_A S^{\otimes_A(p+1)}.
 \]
@@ -200,9 +200,9 @@ comments: true
 剩下的障碍在于，整体化 $\mathrm{Tot}$ 是无穷极限，与任意对象作张量积未必能与之交换。为此先考察余单纯对象 $Y^\bullet$ 的部分整体化
 \[
     T_n(Y^\bullet)=\mathrm{Tot}_{\le n}Y^\bullet
-        =\lim_{[p]\in\Delta_{\le n}}Y^p,
+        =\lim_{[p]\in\mathbb{\Delta}_{\le n}}Y^p,
 \]
-随 $n$ 增大构成逆向塔 $\cdots\to T_2\to T_1\to T_0$（由非空面偏序集 $\mathcal P_\ast([n])\to\Delta_{\le n}$ 的共首性，每一步确实归结为有限极限，见[《稳定 Dold–Kan 对应与下降》](/zh/notes/stable-doldkan-and-descent/#coinitial)）。
+随 $n$ 增大构成逆向塔 $\cdots\to T_2\to T_1\to T_0$（由非空面偏序集 $\mathcal P_\ast([n])\to\mathbb{\Delta}_{\le n}$ 的共首性，每一步确实归结为有限极限，见[《稳定 Dold–Kan 对应与下降》](/zh/notes/stable-doldkan-and-descent/#coinitial)）。
 
 {{< definition id="def-pro-constant" title="pro-常值" >}}
 若部分整体化逆向塔 $\{T_n(Y^\bullet)\}_n$ 在逆向塔范畴 $\mathrm{Pro}(\mathcal C)$ 中等价于取值为 $Y$ 的常值塔，就称 $Y^\bullet$ 以 $Y$ 为值 **pro-常值**（pro-constant）。
@@ -247,7 +247,7 @@ $B\in\mathrm{CAlg}(\mathcal C)$ 可下降，当且仅当增广 $\mathbf 1\to B^\
 现在可以直接完成 {{< thmref "thm-qcoh-sheaf" >}} 的证明。固定连合 $R$-代数 $A$ 与有限主开覆盖 $(D(f_i))_i$。前文已经证明 $S=\prod_i A_{f_i}$ 作为 $A$-代数可下降。将 {{< thmref "thm-mathew-procon" >}} 用于 $S$，再借由 {{< thmref "lem-pro-constant" >}}（2）与 $N=M\otimes_R A$ 作张量积，便得等价
 \[
     N\xrightarrow{\;\sim\;}
-    \lim_{[p]\in\Delta}\bigl(N\otimes_A S^{\otimes_A(p+1)}\bigr).
+    \lim_{[p]\in\mathbb{\Delta}}\bigl(N\otimes_A S^{\otimes_A(p+1)}\bigr).
 \]
 由于乘积有限，张量积逐项分配给出
 \[
@@ -258,13 +258,13 @@ $B\in\mathrm{CAlg}(\mathcal C)$ 可下降，当且仅当增广 $\mathbf 1\to B^\
 
 ### 模范畴的下降 {#descent-for-module-categories}
 
-前面是从已有的整体模 $N$ 出发，限制到覆盖片后再将其拼回；若只给出一族局部模与相容的下降数据，能否唯一重构出整体模 $N$？这需要整个模范畴的下降定理。
+前面是从已有的整体模 $N$ 出发，限制到覆盖片后再将其拼回；若只给出一族局部模与相容的{{< wiki "descent-datum" "下降数据" >}}，能否唯一重构出整体模 $N$？这需要整个模范畴的下降定理。
 
 {{< theorem id="thm-mathew-bbl" title="Mathew 的模范畴下降" >}}
 若 $B\in\mathrm{CAlg}(\mathcal C)$ 可下降，则基变换诱导范畴等价
 \[
     \mathcal C\xrightarrow{\;\sim\;}
-    \lim_{[p]\in\Delta}\mathrm{Mod}_{B^{\otimes(p+1)}}(\mathcal C).
+    \lim_{[p]\in\mathbb{\Delta}}\mathrm{Mod}_{B^{\otimes(p+1)}}(\mathcal C).
 \]
 见 {{< cite "mathew-galois" "Prop. 3.22" >}}。
 {{< /theorem >}}
@@ -305,7 +305,7 @@ $B\in\mathrm{CAlg}(\mathcal C)$ 可下降，当且仅当增广 $\mathbf 1\to B^\
 设 $R\to S$ 是连合 $\mathbb E_\infty$-环之间的忠实平坦映射。若存在有限的 $n$ 使 $\pi_0 S$ 作为 $\pi_0 R$-模是 $\aleph_n$-可呈的，则 $S$ 作为 $R$-代数可下降，因而
 \[
     \mathrm{Mod}_R\xrightarrow{\;\sim\;}
-    \lim_{[p]\in\Delta}\mathrm{Mod}_{S^{\otimes_R(p+1)}}.
+    \lim_{[p]\in\mathbb{\Delta}}\mathrm{Mod}_{S^{\otimes_R(p+1)}}.
 \]
 参见 {{< cite "lurie-sag" "Prop. D.3.3.1" >}}。
 {{< /theorem >}}
@@ -350,7 +350,7 @@ $B\in\mathrm{CAlg}(\mathcal C)$ 可下降，当且仅当增广 $\mathbf 1\to B^\
 回到普通概形上的 Abel 群层 $\mathcal F$。只要固定开覆盖 $\mathfrak U$ 的每个非空有限多重交 $W$ 上都有 $H^q(W,\mathcal F)=0$（$q\gt 0$），导出 Čech 复形中的各项 $\Gamma(W,\mathcal F)$ 便可替换为 $\mathcal F(W)[0]$，从而由朴素 Čech 复形直接算得层上同调。
 
 {{< corollary id="cor-naive-cech-separated" title="分离概形上的仿射覆盖" >}}
-设 $X$ 是分离概形，$\mathfrak U$ 是仿射开覆盖，$\mathcal F$ 是拟凝聚层。则
+设 $X$ 是分离概形，$\mathfrak U$ 是仿射开覆盖，$\mathcal F$ 是{{< wiki "quasi-coherent-sheaf" "拟凝聚层" >}}。则
 \[
     \check H^i(\mathfrak U,\mathcal F)
     \xrightarrow{\;\sim\;} H^i(X,\mathcal F)\qquad(i\ge 0).

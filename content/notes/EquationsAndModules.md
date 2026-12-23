@@ -50,7 +50,7 @@ Throughout, fix a commutative base ring $k$ with identity; all rings are commuta
 ### Equation functors and solution functors {#equation-functors}
 
 {{< definition id="def-equation" title="Equation functors" >}}
-An **equation functor over $k$** is a covariant functor
+An **{{< wiki "algebraic-functor" "equation functor" >}} over $k$** is a covariant functor
 \[
     X\colon\mathsf{CAlg}_k\longrightarrow\mathsf{Set}.
 \]
@@ -89,7 +89,7 @@ where $\ast$ is the constant one-point functor. On the algebraic side, a $k$-alg
 For our opening curve, put $A=\mathbb Z[x,y]/(y^2-x^3+x)$. The pair of residue classes $(\bar x,\bar y)$ is itself an $A$-point of $X$, and for every solution $(a,b)\in X(R)$ over any ring $R$ there is a unique ring map $A\to R$ sending $(\bar x,\bar y)$ to $(a,b)$. In this sense $(\bar x,\bar y)$ is a **universal solution**.
 
 {{< definition id="def-affine" title="Affine schemes" >}}
-An **affine scheme** over $k$ is a representable equation functor over $k$. For $A\in\mathsf{CAlg}_k$, we write
+An **{{< wiki "affine-scheme" "affine scheme" >}}** over $k$ is a {{< wiki "representable-presheaf" "representable" >}} equation functor over $k$. For $A\in\mathsf{CAlg}_k$, we write
 \[
     \Spec A\coloneqq\Hom_{\mathsf{CAlg}_k}(A,-),
 \]
@@ -98,7 +98,7 @@ and denote by $\mathsf{Aff}_k\subset\mathsf{PStk}_k$ the full subcategory of aff
 
 We have already seen that $\mathsf{Sol}_\Sigma\simeq\Spec k[\Sigma]$, and in particular $\mathbb A_k^I\simeq\Spec P$. Conversely, choosing generators for any $k$-algebra $A$ and expressing their relations as polynomials presents $A$ as a quotient $k[\Sigma]$. Once arbitrarily many variables and equations are allowed, affine schemes are therefore precisely the solution functors of polynomial systems.
 
-A natural transformation $\Spec A\to\Spec B$ is determined uniquely by the image of the universal point $\mathrm{id}_A\in(\Spec A)(A)$, which is an $A$-point of $\Spec B$, i.e. a $k$-algebra map $B\to A$. By the Yoneda lemma,
+A natural transformation $\Spec A\to\Spec B$ is determined uniquely by the image of the universal point $\mathrm{id}_A\in(\Spec A)(A)$, which is an $A$-point of $\Spec B$, i.e. a $k$-algebra map $B\to A$. By the {{< wiki "yoneda-lemma" "Yoneda lemma" >}},
 \[
     \Hom_{\mathsf{PStk}_k}(\Spec A,\Spec B)
       \simeq\Hom_{\mathsf{CAlg}_k}(B,A),
@@ -159,10 +159,10 @@ To compare $M_x$ and $M_y$ over the same ring, extension of scalars extends each
 \]
 
 {{< definition id="def-qcoh" title="Quasi-coherent modules" >}}
-A module $M\in\mathsf{Mod}(X)$ is **quasi-coherent** if $\theta_\varphi$ is an isomorphism for every morphism $\varphi$ in $\operatorname{El}(X)$. These modules form the full subcategory $\mathsf{QCoh}(X)\subset\mathsf{Mod}(X)$.
+A module $M\in\mathsf{Mod}(X)$ is **{{< wiki "quasi-coherent-module" "quasi-coherent" >}}** if $\theta_\varphi$ is an isomorphism for every morphism $\varphi$ in $\operatorname{El}(X)$. These modules form the full subcategory $\mathsf{QCoh}(X)\subset\mathsf{Mod}(X)$.
 {{< /definition >}}
 
-Changing rings in two steps along $R\xrightarrow{\varphi}S\xrightarrow{\psi}T$ agrees with changing rings in one step along $\psi\circ\varphi$: under the canonical isomorphism $(M_x\otimes_R S)\otimes_S T\simeq M_x\otimes_R T$, evaluating on generators $m\otimes 1\otimes 1$ reduces $\theta_\psi\circ(\theta_\varphi\otimes_S\mathrm{id}_T)=\theta_{\psi\circ\varphi}$ directly to $M_{\psi\circ\varphi}=M_\psi\circ M_\varphi$ (and similarly for identities).
+{{< wiki "base-change-schemes" "Changing rings" >}} in two steps along $R\xrightarrow{\varphi}S\xrightarrow{\psi}T$ agrees with changing rings in one step along $\psi\circ\varphi$: under the canonical isomorphism $(M_x\otimes_R S)\otimes_S T\simeq M_x\otimes_R T$, evaluating on generators $m\otimes 1\otimes 1$ reduces $\theta_\psi\circ(\theta_\varphi\otimes_S\mathrm{id}_T)=\theta_{\psi\circ\varphi}$ directly to $M_{\psi\circ\varphi}=M_\psi\circ M_\varphi$ (and similarly for identities).
 
 {{< proposition id="prop-affine-module" title="Quasi-coherent modules on an affine scheme" >}}
 For any $A\in\mathsf{CAlg}_k$, evaluation at the universal point $\mathrm{id}_A\in(\Spec A)(A)$ gives an equivalence of categories
@@ -210,20 +210,20 @@ We have just expressed $\mathsf{QCoh}(X)$ as a 2-limit over all affine points of
 
 In this section we take $k=\mathbb Z$ and write $\ast=\Spec\mathbb Z$. View sets as discrete groupoids, and pass to the 2-category $\mathsf{PStk}^{\mathrm{gpd}}$ of prestacks valued in the 2-category $\mathsf{Grpd}$ of groupoids.
 
-Given a discrete group $G$, write $\Delta$ for the simplex category of finite non-empty linearly ordered sets $[n]=\{0,\ldots,n\}$ and order-preserving maps, and form the simplicial object $B_\bullet G\colon\Delta^{\mathrm{op}}\to\mathsf{PStk}^{\mathrm{gpd}}$ with
+Given a discrete group $G$, write $\mathbb{\Delta}$ for the simplex category of finite non-empty linearly ordered sets $[n]=\{0,\ldots,n\}$ and order-preserving maps, and form the simplicial object $B_\bullet G\colon\mathbb{\Delta}^{\mathrm{op}}\to\mathsf{PStk}^{\mathrm{gpd}}$ with
 \[
     B_n G=G^{\times n},\qquad B_0 G=\ast,
 \]
 where $G^{\times n}$ denotes the constant prestack, namely the coproduct of copies of $\ast$ indexed by the set $G^{\times n}$. Writing an $n$-simplex as $(g_1,\ldots,g_n)$, the outer face maps omit the first or last entry, the inner face maps replace consecutive entries $g_i,g_{i+1}$ by $g_{i+1}g_i$, and the degeneracy maps insert the identity $1\in G$. We define the **classifying prestack** $BG$ as the geometric realisation (2-colimit in $\mathsf{PStk}^{\mathrm{gpd}}$):
 \[
     BG\coloneqq |B_\bullet G|
-      =\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}} G^{\times n}.
+      =\operatorname*{colim}_{[n]\in\mathbb{\Delta}^{\mathrm{op}}} G^{\times n}.
 \]
 Passing to groupoids is essential: an ordinary colimit of $B_\bullet G$ in sets would merely identify the single vertex with itself along every $g\in G$, collapsing back to $\ast$ and losing $G$ altogether.
 
 Computed pointwise in $\mathsf{Grpd}$, this 2-colimit yields the same one-object groupoid for every ring $R$. Degree $0$ supplies the unique object $\bullet$, each $g\in G$ in degree $1$ supplies an automorphism of $\bullet$, and the degenerate edge gives the identity. A $2$-simplex $(g,h)$—pictured as a triangle $0\xrightarrow{g}1\xrightarrow{h}2$ whose edges (omitting vertices $2,0,1$) are $g,h,hg$—prescribes that $g$ followed by $h$ equals $hg$.[^bg-prestack]
 
-Now examine the map $\ast\to BG$ from degree $0$. For every ring $R$, $\ast(R)$ is the terminal groupoid, so an object of the 2-fibre product (homotopy pullback) $\ast\times_{BG}\ast$ consists of the two points together with a chosen isomorphism between their images in $BG$; this yields the automorphisms of $\bullet$, so $\ast\times_{BG}\ast\simeq G$. Taking the strict pullback in the ordinary category of groupoids gives only a single point $\ast$; see [Synthetic Category Theory and Type Theory](/en/notes/synthetic-category-theory-and-type-theory/#display-maps-and-isofibrations) for the relation between homotopy pullbacks and isofibrations. More generally, the $(n+1)$-fold 2-fibre product of $\ast$ over $BG$ has $n$-tuples of composable automorphisms as objects, with projections forgetting an intermediate factor corresponding to composition of adjacent arrows. Hence $B_\bullet G$ is precisely the Čech nerve of $\ast\to BG$.
+Now examine the map $\ast\to BG$ from degree $0$. For every ring $R$, $\ast(R)$ is the terminal groupoid, so an object of the 2-fibre product (homotopy pullback) $\ast\times_{BG}\ast$ consists of the two points together with a chosen isomorphism between their images in $BG$; this yields the automorphisms of $\bullet$, so $\ast\times_{BG}\ast\simeq G$. Taking the strict pullback in the ordinary category of groupoids gives only a single point $\ast$; see [Synthetic Category Theory and Type Theory](/en/notes/synthetic-category-theory-and-type-theory/#display-maps-and-isofibrations) for the relation between homotopy pullbacks and isofibrations. More generally, the $(n+1)$-fold 2-fibre product of $\ast$ over $BG$ has $n$-tuples of composable automorphisms as objects, with projections forgetting an intermediate factor corresponding to composition of adjacent arrows. Hence $B_\bullet G$ is precisely the {{< wiki "cech-nerve" "Čech nerve" >}} of $\ast\to BG$.
 
 ### Limits of functor categories and representations {#representations}
 
@@ -240,14 +240,14 @@ If $X\simeq\operatorname*{colim}_i X_i$ is a 2-colimit of groupoid-valued presta
 For each commutative ring $R$, let $\mathcal M(R)=\mathsf{Mod}_R^{\simeq}$ be the groupoid of $R$-modules and their isomorphisms; extension of scalars makes $\mathcal M$ a groupoid-valued prestack. Since $\mathsf{QCoh}(X)^{\simeq}\simeq\Hom_{\mathsf{PStk}^{\mathrm{gpd}}}(X,\mathcal M)$, the universal property of the 2-colimit yields an equivalence of core groupoids. Replacing $\mathcal M(R)$ by the arrow groupoid $\mathcal M_{\mathrm{arr}}(R)\coloneqq(\mathsf{Mod}_R^{[1]})^{\simeq}$—whose objects are arbitrary $R$-linear maps and whose arrows are commutative squares with invertible vertical sides—gives an equivalence of arrow groupoids as well, so pullback is an equivalence of categories.
 {{< /proof >}}
 
-To compute $\mathsf{QCoh}(BG)$ directly from $\mathsf{QCoh}(\ast)\simeq\mathsf{Ab}$ ({{< thmref "prop-affine-module" >}}), apply {{< thmref "lem-qcoh-colimit" >}} to $BG=\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}}G^{\times n}$. Since a quasi-coherent module on $G^{\times n}$ is simply a family of abelian groups indexed by $G^{\times n}$, this gives
+To compute $\mathsf{QCoh}(BG)$ directly from $\mathsf{QCoh}(\ast)\simeq\mathsf{Ab}$ ({{< thmref "prop-affine-module" >}}), apply {{< thmref "lem-qcoh-colimit" >}} to $BG=\operatorname*{colim}_{[n]\in\mathbb{\Delta}^{\mathrm{op}}}G^{\times n}$. Since a quasi-coherent module on $G^{\times n}$ is simply a family of abelian groups indexed by $G^{\times n}$, this gives
 \[
     \mathsf{QCoh}(BG)\simeq
-      \lim_{[n]\in\Delta}\Fun(G^{\times n},\mathsf{Ab}),
+      \lim_{[n]\in\mathbb{\Delta}}\Fun(G^{\times n},\mathsf{Ab}),
 \]
 with cosimplicial transitions given by precomposition along the nerve $B_\bullet G$. Every functor category on the right shares the same target $\mathsf{Ab}$, while only the source varies. Just as in {{< thmref "lem-qcoh-colimit" >}}, comparing core and arrow groupoids shows that $\Fun(-,\mathsf{Ab})$ converts 2-colimits of groupoids into 2-limits of categories, and the 2-colimit of the sources is precisely the one-object groupoid $BG$:
 \[
-    \lim_{[n]\in\Delta}\Fun(G^{\times n},\mathsf{Ab})
+    \lim_{[n]\in\mathbb{\Delta}}\Fun(G^{\times n},\mathsf{Ab})
       \simeq\Fun(BG,\mathsf{Ab}).
 \]
 
@@ -442,7 +442,7 @@ satisfying the **cocycle condition** on the triple overlap $C$:
 Morphisms of descent data are $S$-linear maps compatible with the descent isomorphisms; write $\operatorname{Desc}(S/R)$ for this category.
 {{< /definition >}}
 
-Between two equal elements of a set there is no choice of how to identify them; between two isomorphic modules there may be many isomorphisms, so on the triple overlap we must require that passing from the first factor to the third via the second agrees with passing directly. Thus $\operatorname{Desc}(S/R)$ is the 2-limit $\lim_{[n]\in\Delta}\mathsf{Mod}_{S^{\otimes_R(n+1)}}$ along the Čech nerve $\Spec(S^{\otimes_R(\bullet+1)})$ of $R\to S$, the same mechanism used on $B_\bullet G$; because module categories are 1-categories (with no higher morphisms between morphisms), this 2-limit truncates naturally at $n=2$.
+Between two equal elements of a set there is no choice of how to identify them; between two isomorphic modules there may be many isomorphisms, so on the triple overlap we must require that passing from the first factor to the third via the second agrees with passing directly. Thus $\operatorname{Desc}(S/R)$ is the 2-limit $\lim_{[n]\in\mathbb{\Delta}}\mathsf{Mod}_{S^{\otimes_R(n+1)}}$ along the Čech nerve $\Spec(S^{\otimes_R(\bullet+1)})$ of $R\to S$, the same mechanism used on $B_\bullet G$; because module categories are 1-categories (with no higher morphisms between morphisms), this 2-limit truncates naturally at $n=2$.
 
 {{< theorem id="thm-module-descent" title="Faithfully flat descent for modules" >}}
 If $R\to S$ is faithfully flat, extension of scalars together with its canonical descent isomorphism gives an equivalence of categories
@@ -500,13 +500,13 @@ Consequently, for any equation functor $X$ and any point $x\in X(R)$, one may co
 
 ### Quotient lines and two affine charts {#quotient-lines}
 
-Over a field, a point of the projective line is specified by homogeneous coordinates; over an arbitrary commutative ring $R$, the line spanned by those coordinates need not admit a global basis and is instead an invertible module.[^projective]
+Over a field, a point of the {{< wiki "projective-line" "projective line" >}} is specified by homogeneous coordinates; over an arbitrary commutative ring $R$, the line spanned by those coordinates need not admit a global basis and is instead an invertible module.[^projective]
 
 {{< definition id="def-p1" title="The projective line" >}}
 An $R$-point of the **projective line** $\mathbb P^1_k\in\mathsf{PStk}_k$ is an isomorphism class $[L,q]$ of pairs consisting of an invertible $R$-module $L$ (a finitely generated projective $R$-module locally of rank one) and a surjection $q\colon R^2\twoheadrightarrow L$. An isomorphism $\lambda\colon L\xrightarrow{\sim}L'$ must satisfy $\lambda\circ q=q'$, so it is unique when it exists by surjectivity of $q$. Base change along $R\to S$ sends $[L,q]$ to $[L\otimes_R S,q\otimes_R S]$.
 {{< /definition >}}
 
-Write $s_0=q(1,0)$ and $s_1=q(0,1)$, playing the role of homogeneous coordinates $[s_0:s_1]$. Whenever $s_0$ generates the invertible module $L$, it is a basis of $L$ and we can write $s_1=t s_0$ uniquely; conversely, every $t\in R$ defines a quotient line with coordinates $1,t$. Repeating with $s_1$ produces the two standard affine charts
+Write $s_0=q(1,0)$ and $s_1=q(0,1)$, playing the role of homogeneous coordinates $[s_0:s_1]$. Whenever $s_0$ generates the invertible module $L$, it is a basis of $L$ and we can write $s_1=t s_0$ uniquely; conversely, every $t\in R$ defines a {{< wiki "quotient-line" "quotient line" >}} with coordinates $1,t$. Repeating with $s_1$ produces the two standard affine charts
 \[
     U_0=\Spec k[t],\qquad U_\infty=\Spec k[u],
 \]

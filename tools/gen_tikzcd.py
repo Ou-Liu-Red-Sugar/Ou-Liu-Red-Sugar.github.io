@@ -174,11 +174,20 @@ def build_tex_document(tikzcd_body_inside_env: str) -> str:
     Build a standalone LaTeX document with a tikzcd environment.
     The input should be ONLY the inside of tikzcd environment.
     """
-    # Keep template free of Python %-format hazards by using f-string with raw triple quotes.
+    # AMS blackboard bold has no Greek Delta. Use the same bbold glyph as
+    # the Wiki, leaving plain diagonals, simplices and other mathbb intact.
+    symbols = ""
+    if r"\mathbb{\Delta}" in tikzcd_body_inside_env:
+        symbols = r'''
+\DeclareSymbolFont{bbold}{U}{bbold}{m}{n}
+\DeclareMathSymbol{\bDelta}{\mathord}{bbold}{"01}
+'''
+        tikzcd_body_inside_env = tikzcd_body_inside_env.replace(r"\mathbb{\Delta}", r"\bDelta")
     # NOTE: We explicitly load tikz-cd.
     return r"""\documentclass[tikz,border=2pt]{standalone}
 \usepackage{tikz-cd}
 \usepackage{amsmath,amssymb}
+""" + symbols + r"""
 
 \begin{document}
 \begin{tikzcd}

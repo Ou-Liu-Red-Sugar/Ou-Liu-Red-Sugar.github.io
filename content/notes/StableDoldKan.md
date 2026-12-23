@@ -23,7 +23,7 @@ aliases:
   - /stable-dold-kan
 ---
 
-Let $X_\bullet$ be a simplicial object in a stable $\infty$-category $\mathcal C$. Realising its skeleta one stage at a time and remembering only the resulting filtration yields a sequence
+Let $X_\bullet$ be a {{< wiki "simplicial-object" "simplicial object" >}} in a stable $\infty$-category $\mathcal C$. Realising its skeleta one stage at a time and remembering only the resulting filtration yields a sequence
 \[
     F_0\longrightarrow F_1\longrightarrow F_2\longrightarrow\cdots.
 \]
@@ -41,7 +41,7 @@ Viewing $X_1$ as an edge, keeping its two endpoints temporarily as separate copi
 \]
 Why do both copies of $X_0$ map to $F_1$ by the same arrow? Precomposing the homotopy in the square with the degeneracy $s_0$ and applying $d_0s_0\simeq d_1s_0\simeq\mathrm{id}_{X_0}$ exhibits a homotopy between them.
 
-In a stable category every pushout square is also a pullback square, giving
+In a {{< wiki "stable-category" "stable category" >}} every pushout square is also a {{< wiki "cartesian-square" "pullback square" >}}, giving
 \[
     X_1\simeq F_0\times_{F_1}F_0.
 \]
@@ -70,7 +70,7 @@ Having quotiented out the degeneracies, the inverse construction adds them back 
     \cdots \ar[r,shift left=3,"\partial"]\ar[r,shift left=1]\ar[r,shift right= 1]\ar[r,shift right=3] & C_2 \ar[r, shift left = 2,"\partial"]\ar[r, shift left = 0]\ar[r, shift right = 2] & C_1 \ar[r, shift left = 1,"\partial"] \ar[r, shift right = 1] & C_0,
 {{< /tikzcd >}}
 
-Write $\Delta$ for the simplex category and $\Delta_{\mathrm{inj}}$ for the subcategory of injections. Left Kan extension along $\Delta_{\mathrm{inj}}^{\mathrm{op}}\hookrightarrow\Delta^{\mathrm{op}}$ freely adjoins degeneracies: since every monotone map factors uniquely as a surjection followed by an injection, passing to $\Delta^{\mathrm{op}}$ splits the left Kan extension colimit into a finite direct sum indexed by surjections $[n]\twoheadrightarrow[r]$:
+Write $\mathbb{\Delta}$ for the simplex category and $\mathbb{\Delta}_{\mathrm{inj}}$ for the subcategory of injections. {{< wiki "kan-extension" "Left Kan extension" >}} along $\mathbb{\Delta}_{\mathrm{inj}}^{\mathrm{op}}\hookrightarrow\mathbb{\Delta}^{\mathrm{op}}$ freely adjoins degeneracies: since every monotone map factors uniquely as a surjection followed by an injection, passing to $\mathbb{\Delta}^{\mathrm{op}}$ splits the left Kan extension colimit into a finite direct sum indexed by surjections $[n]\twoheadrightarrow[r]$:
 \[
     \mathrm{DK}(C)_n=
     \bigoplus_{[n]\twoheadrightarrow[r]} C_r.
@@ -81,7 +81,7 @@ For instance $\mathrm{DK}(C)_1=C_1\oplus C_0$, where the first summand holds $\b
 For an ordinary additive category $\mathcal A$, the functor
 \[
     \mathrm{DK}\colon\mathrm{Ch}_{\geq 0}(\mathcal A)
-        \longrightarrow\Fun(\Delta^{\mathrm{op}},\mathcal A)
+        \longrightarrow\Fun(\mathbb{\Delta}^{\mathrm{op}},\mathcal A)
 \]
 is fully faithful; if $\mathcal A$ is idempotent complete (every idempotent splits off a direct summand), it is an equivalence of categories {{< cite HA "Thm. 1.2.3.7" >}}.
 {{< /theorem >}}
@@ -90,8 +90,8 @@ is fully faithful; if $\mathcal A$ is idempotent complete (every idempotent spli
 Embed $\mathcal A$ via additive Yoneda into the category of additive presheaves $\mathcal A'=\Fun_{\mathrm{add}}(\mathcal A^{\mathrm{op}},\mathsf{Ab})$. Because $\mathrm{DK}$ uses only finite direct sums, which additive Yoneda preserves, we obtain a commutative square
 
 {{< tikzcd width="360" alt="The Dold–Kan construction commutes with additive Yoneda" >}}
-    \mathrm{Ch}_{\geq 0}(\mathcal{A}) \ar[r,"\mathrm{DK}"] \ar[d,"y"] & \mathsf{Fun}(\Delta^{\mathrm{op}},\mathcal{A}) \ar[d,"y"]\\
-    \mathrm{Ch}_{\geq 0}(\mathcal{A}') \ar[r,"\mathrm{DK}"] & \mathsf{Fun}(\Delta^{\mathrm{op}},\mathcal{A}').
+    \mathrm{Ch}_{\geq 0}(\mathcal{A}) \ar[r,"\mathrm{DK}"] \ar[d,"y"] & \mathsf{Fun}(\mathbb{\Delta}^{\mathrm{op}},\mathcal{A}) \ar[d,"y"]\\
+    \mathrm{Ch}_{\geq 0}(\mathcal{A}') \ar[r,"\mathrm{DK}"] & \mathsf{Fun}(\mathbb{\Delta}^{\mathrm{op}},\mathcal{A}').
 
 {{< /tikzcd >}}
 
@@ -126,16 +126,16 @@ Although the composite $k\to 0\to k[1]$ is already zero, choosing a null-homotop
 \]
 Under this identification, a loop corresponds precisely to the attaching map $\lambda$—the same phenomenon encountered when [gluing two local zero morphisms](/en/notes/sheaf-cohomology-as-sheafification/#descent-for-morphisms) in *Sheaf Cohomology as Sheafification*.
 
-We must therefore keep the entire skeletal filtration. Writing $\Delta_{\le n}$ for the full subcategory spanned by $[0],\ldots,[n]$, define the realisation of the $n$-skeleton of $X_\bullet$ by
+We must therefore keep the entire skeletal filtration. Writing $\mathbb{\Delta}_{\le n}$ for the full subcategory spanned by $[0],\ldots,[n]$, define the realisation of the $n$-skeleton of $X_\bullet$ by
 \[
-    F_n X=\operatorname*{colim}_{\Delta_{\le n}^{\mathrm{op}}} X_\bullet.
+    F_n X=\operatorname*{colim}_{\mathbb{\Delta}_{\le n}^{\mathrm{op}}} X_\bullet.
 \]
 As we shall see, each $F_n X$ requires only finite colimits, even when $\mathcal C$ does not admit the realisation of $X_\bullet$ itself.
 
 {{< theorem id="thm-stable-DK" title="Stable Dold–Kan" >}}
 For any stable category $\mathcal C$, the skeletal filtration gives an equivalence of categories
 \[
-    \Fun(\Delta^{\mathrm{op}},\mathcal C)
+    \Fun(\mathbb{\Delta}^{\mathrm{op}},\mathcal C)
     \xrightarrow{\;\sim\;}\Fun(\mathbb N,\mathcal C),
     \qquad X_\bullet\longmapsto F_\ast X,
 \]
@@ -144,44 +144,44 @@ where $\mathbb N=\{0,1,\ldots\}$ has its usual order {{< cite HA "Thm. 1.2.4.1" 
 
 Applying this equivalence to $\mathcal C^{\mathrm{op}}$ matches cosimplicial objects $Y^\bullet$ with inverse towers whose $n$th term is the partial totalisation
 \[
-    \mathrm{Tot}_n Y^\bullet=\lim_{\Delta_{\le n}}Y^\bullet.
+    \mathrm{Tot}_n Y^\bullet=\lim_{\mathbb{\Delta}_{\le n}}Y^\bullet.
 \]
 This is the inverse tower appearing in [Sheaf Cohomology as Sheafification](/en/notes/sheaf-cohomology-as-sheafification/#descendable-algebras) (denoted $T_n(Y^\bullet)$ there). Readers interested primarily in descent may jump straight to [Descent and comonadicity](#chap:application).
 
 ## Two readings of the same cube {#chap:technical-lemmas}
 
-Each of the two opposite corners of the opening square determines the other: given the edge and its faces we form a pushout to find $F_1$, whereas given $F_0\to F_1$ we form a pullback to recover $X_1$. To formulate this duality in all dimensions, adjoin the empty ordinal $[-1]$ to $\Delta$ to obtain $\Delta_+$; an augmented simplicial object evaluates at $[-1]$ to its augmentation target.
+Each of the two opposite corners of the opening square determines the other: given the edge and its faces we form a pushout to find $F_1$, whereas given $F_0\to F_1$ we form a pullback to recover $X_1$. To formulate this duality in all dimensions, adjoin the empty ordinal $[-1]$ to $\mathbb{\Delta}$ to obtain $\mathbb{\Delta}_+$; an augmented simplicial object evaluates at $[-1]$ to its augmentation target.
 
 {{< lemma id="lem-Kan-extension" title="The two Kan extensions" >}}
-Let $n\geq 0$ and $X\colon\Delta_{+,\le n}^{\mathrm{op}}\to\mathcal C$. The following conditions are equivalent {{< cite HA "Lem. 1.2.4.19" >}}:
-1. $X$ is left Kan extended from $\Delta_{\le n}^{\mathrm{op}}$, i.e. $X_{-1}$ is the colimit of the unaugmented diagram;
-2. $X$ is right Kan extended from $\Delta_{+,\le n-1}^{\mathrm{op}}$, i.e. $X_n$ is the limit of the lower degrees together with the augmentation target.
+Let $n\geq 0$ and $X\colon\mathbb{\Delta}_{+,\le n}^{\mathrm{op}}\to\mathcal C$. The following conditions are equivalent {{< cite HA "Lem. 1.2.4.19" >}}:
+1. $X$ is left Kan extended from $\mathbb{\Delta}_{\le n}^{\mathrm{op}}$, i.e. $X_{-1}$ is the colimit of the unaugmented diagram;
+2. $X$ is right Kan extended from $\mathbb{\Delta}_{+,\le n-1}^{\mathrm{op}}$, i.e. $X_n$ is the limit of the lower degrees together with the augmentation target.
 {{< /lemma >}}
 
 ### Non-empty faces and coinitiality {#coinitial}
 
 Let $\mathcal P(S)$ be the poset of subsets of a finite set $S$ ordered by inclusion, and $\mathcal P_\ast(S)$ the subposet of non-empty subsets. Viewing non-empty subsets of $[n]$ as faces yields a functor
 \[
-    u_n\colon\mathcal P_\ast([n])\longrightarrow\Delta_{\le n},
+    u_n\colon\mathcal P_\ast([n])\longrightarrow\mathbb{\Delta}_{\le n},
     \qquad S\longmapsto [|S|-1],
 \]
 sending inclusions to monotone injections. Its source has neither repeated vertices nor degeneracies; by Quillen's Theorem A, restriction along $u_n$ leaves every limit unchanged (meaning $u_n$ is coinitial) once each comma poset $(u_n\downarrow[k])$ is weakly contractible (its nerve has contractible geometric realisation).
 
 {{< lemma id="lem-coinitial" title="The non-empty face functor" >}}
-The functor $u_n\colon\mathcal P_\ast([n])\to\Delta_{\le n}$ is coinitial. Hence for any diagram $Y\colon\Delta_{\le n}\to\mathcal C$,
+The functor $u_n\colon\mathcal P_\ast([n])\to\mathbb{\Delta}_{\le n}$ is coinitial. Hence for any diagram $Y\colon\mathbb{\Delta}_{\le n}\to\mathcal C$,
 \[
-    \lim_{\Delta_{\le n}}Y
+    \lim_{\mathbb{\Delta}_{\le n}}Y
       \simeq\lim_{S\in\mathcal P_\ast([n])}Y([|S|-1]).
 \]
 Finiteness of the poset on the right also establishes existence of the limit on the left; dually, restriction along $u_n^{\mathrm{op}}$ computes colimits.
 {{< /lemma >}}
 
-For $n=1$ the two vertices and the edge form a cospan whose opposite is precisely the span of the opening pushout, explaining why the degeneracy may be omitted when computing $F_1$.
+For $n=1$ the two vertices and the edge form a cospan whose opposite is precisely the {{< wiki "span" "span" >}} of the opening pushout, explaining why the degeneracy may be omitted when computing $F_1$.
 
 {{< proof title="A combinatorial proof of coinitiality" >}}
 <span id="lem-poset-contractibility"></span>First note a **poset covering criterion**: if a poset $P$ is covered by finitely many downward-closed subposets $U_1,\ldots,U_r$ ($r\geq 1$) such that for every non-empty subset $J\subseteq\{1,\ldots,r\}$, the intersection $\bigcap_{j\in J}U_j$ is non-empty and weakly contractible, then $P$ is weakly contractible. Indeed, downward closure places every finite chain in some $U_i$, so $N(P)=\bigcup_{i=1}^r N(U_i)$ with nerves commuting with intersections; induction on the number of pieces via homotopy pushouts (inclusions of subcomplexes are cofibrations) shows that the union is weakly contractible.
 
-Fix $[k]\in\Delta_{\le n}$. By Quillen's Theorem A, it suffices to show that the comma poset $(u_n\downarrow[k])$—whose objects are monotone maps $f\colon S\to[k]$ on non-empty subsets $S\subseteq[n]$, ordered by extension—is weakly contractible.
+Fix $[k]\in\mathbb{\Delta}_{\le n}$. By Quillen's Theorem A, it suffices to show that the comma poset $(u_n\downarrow[k])$—whose objects are monotone maps $f\colon S\to[k]$ on non-empty subsets $S\subseteq[n]$, ordered by extension—is weakly contractible.
 
 Every $f$ extends to all of $[n]$. For each monotone map $\phi\colon[n]\to[k]$, let $U_\phi$ be the downward-closed subposet of all its non-empty restrictions (weakly contractible as it has terminal object $\phi$). Order the maps $\phi$ lexicographically from left to right and adjoin the $U_\phi$ one by one, starting with the constant zero map.
 
@@ -216,7 +216,7 @@ Vanishing on the left is the cartesian condition and vanishing on the right is t
 
 ### Missing vertices and the two Kan extensions {#proof-of-lemma-kan-extension-equivalence}
 
-Reinserting the empty face completes the proof of {{< thmref "lem-Kan-extension" >}}. Given $X\colon\Delta_{+,\le n}^{\mathrm{op}}\to\mathcal C$, form the $(n+1)$-cube
+Reinserting the empty face completes the proof of {{< thmref "lem-Kan-extension" >}}. Given $X\colon\mathbb{\Delta}_{+,\le n}^{\mathrm{op}}\to\mathcal C$, form the $(n+1)$-cube
 \[
     \mathcal P([n])^{\mathrm{op}}\longrightarrow\mathcal C,
     \qquad S\longmapsto X_{|S|-1},
@@ -225,15 +225,15 @@ with initial vertex $X_n$ and terminal vertex $X_{-1}$. For $n=1$ this is the op
 
 **Filling in $X_{-1}$.** Omitting the empty face leaves the restriction of $X$ along $u_n^{\mathrm{op}}$, whose colimit is $F_n X$ by {{< thmref "lem-coinitial" >}}. Thus the left Kan extension condition states precisely that the cube is cocartesian.
 
-**Filling in $X_n$.** The indexing category for right Kan extension consists of arrows in $\Delta_{+,\le n}^{\mathrm{op}}$ out of $[n]$ to lower degrees—written back in $\Delta_+$, maps $f\colon[m]\to[n]$ with $-1\leq m\lt n$ (keeping the empty face and excluding all of $[n]$). The subcategory of injections is the poset of proper subsets ordered by reverse inclusion; including this poset into the indexing category admits the right adjoint $f\mapsto\operatorname{im}f$, since an arrow from a face $S$ to $f$ is a factorisation of $f$ through $S\hookrightarrow[n]$, which exists uniquely precisely when $\operatorname{im}f\subseteq S$ (i.e. when $S\to\operatorname{im}f$ in reverse inclusion). As a left adjoint, this inclusion is coinitial, so the right Kan extension condition states precisely that the cube is cartesian. Applying {{< thmref "lem-cube" >}} finishes the proof of {{< thmref "lem-Kan-extension" >}}.
+**Filling in $X_n$.** The indexing category for right Kan extension consists of arrows in $\mathbb{\Delta}_{+,\le n}^{\mathrm{op}}$ out of $[n]$ to lower degrees—written back in $\mathbb{\Delta}_+$, maps $f\colon[m]\to[n]$ with $-1\leq m\lt n$ (keeping the empty face and excluding all of $[n]$). The subcategory of injections is the poset of proper subsets ordered by reverse inclusion; including this poset into the indexing category admits the right adjoint $f\mapsto\operatorname{im}f$, since an arrow from a face $S$ to $f$ is a factorisation of $f$ through $S\hookrightarrow[n]$, which exists uniquely precisely when $\operatorname{im}f\subseteq S$ (i.e. when $S\to\operatorname{im}f$ in reverse inclusion). As a left adjoint, this inclusion is coinitial, so the right Kan extension condition states precisely that the cube is cartesian. Applying {{< thmref "lem-cube" >}} finishes the proof of {{< thmref "lem-Kan-extension" >}}.
 
 ## Recovering a simplicial object from its filtration {#Stable-DK}
 
 ### Skeleta and graded pieces {#preliminaries-the-skeletal-filtration}
 
-First relate $F_n X$ to the usual skeleton $\operatorname{sk}_n X$, defined by left Kan extension along $\Delta_{\le n}^{\mathrm{op}}\hookrightarrow\Delta^{\mathrm{op}}$. By its universal property, a map from $\operatorname{sk}_n X$ to a constant diagram amounts to a cocone on the first $n+1$ degrees of $X$, whence the geometric realisation satisfies
+First relate $F_n X$ to the usual skeleton $\operatorname{sk}_n X$, defined by left Kan extension along $\mathbb{\Delta}_{\le n}^{\mathrm{op}}\hookrightarrow\mathbb{\Delta}^{\mathrm{op}}$. By its universal property, a map from $\operatorname{sk}_n X$ to a constant diagram amounts to a cocone on the first $n+1$ degrees of $X$, whence the geometric realisation satisfies
 \[
-    |\operatorname{sk}_n X|=\operatorname*{colim}_{\Delta^{\mathrm{op}}}\operatorname{sk}_n X\simeq F_n X.
+    |\operatorname{sk}_n X|=\operatorname*{colim}_{\mathbb{\Delta}^{\mathrm{op}}}\operatorname{sk}_n X\simeq F_n X.
 \]
 
 <span id="the-geometric-intuition"></span>For a simplicial set, passing from $\operatorname{sk}_{n-1}X$ to $\operatorname{sk}_n X$ attaches one $n$-simplex along its boundary for each non-degenerate $n$-simplex:
@@ -256,7 +256,7 @@ This suspension formula follows directly from the total cofibre of a cube. Setti
 
 Given $F_0\to F_1\to\cdots$, set $X_0=F_0$. Having constructed $X_0,\ldots,X_{n-1}$ with their augmentation to $F_{n-1}$, composing with $F_{n-1}\to F_n$ produces an augmented diagram with target $F_n$ missing only $X_n$; by {{< thmref "lem-Kan-extension" >}}, filling in $X_n$ via right Kan extension automatically forces $F_n$ to be the colimit of the completed column.
 
-<span id="the-category"></span>To package all faces, degeneracies and higher coherences into one diagram, let $\mathcal J_+$ be the full subcategory of $\mathbb N\times\Delta_+^{\mathrm{op}}$ spanned by $(n,[m])$ with $-1\leq m\leq n$.
+<span id="the-category"></span>To package all faces, degeneracies and higher coherences into one diagram, let $\mathcal J_+$ be the full subcategory of $\mathbb N\times\mathbb{\Delta}_+^{\mathrm{op}}$ spanned by $(n,[m])$ with $-1\leq m\leq n$.
 
 {{< dold-kan >}}
 {{< tikzcd width="442" alt="Columns 0, 1 and 2 run from left to right. The filtration runs along the top. The bottom slot of column 1 is the missing degree-one term." >}}
@@ -294,7 +294,7 @@ Read the filtration $F_0\to F_1\to F_2\to\cdots$ across the top from left to rig
 
 <span id="the-category--and-the-functor-chain"></span>Delete the augmentation row from $\mathcal J_+$ to obtain $\mathcal J$. Write $\mathcal E$ for the category of $\mathcal J$-diagrams satisfying the horizontal equivalence condition, and $\mathcal E_+$ for the category of $\mathcal J_+$-diagrams satisfying the same condition whose columns are colimit cones. This yields the chain of functors
 \[
-    \Fun(\Delta^{\mathrm{op}},\mathcal C)
+    \Fun(\mathbb{\Delta}^{\mathrm{op}},\mathcal C)
     \xrightarrow{G}\mathcal E
     \xleftarrow{G'}\mathcal E_+
     \xrightarrow{G''}\Fun(\mathbb N,\mathcal C),
@@ -303,7 +303,7 @@ where $G$ repeats each $X_m$ across columns, $G'$ forgets the augmentation row a
 
 ### The three equivalences {#step-2-proving-the-equivalences}
 
-<span id="the-functor--is-an-equivalence"></span>**$G$ is an equivalence (repeating the terms).** Truncate to columns $0$ to $k$ and project onto the last column by sending $(n,[m])$ to $(k,[m])$. The horizontal arrows give a natural transformation from the identity to projection followed by inclusion, which is a pointwise equivalence on diagrams in $\mathcal E$, so restricting to column $k$ and pulling back recovers the diagram; passing to the limit over $k$ shows that $G$ is an equivalence. <span id="alternative-perspective-on"></span>Equivalently, inverting the horizontal arrows of $\mathcal J$ localises $\mathcal J$ to the colimit of the truncations $\Delta_{\le k}^{\mathrm{op}}$, which is $\Delta^{\mathrm{op}}$.
+<span id="the-functor--is-an-equivalence"></span>**$G$ is an equivalence (repeating the terms).** Truncate to columns $0$ to $k$ and project onto the last column by sending $(n,[m])$ to $(k,[m])$. The horizontal arrows give a natural transformation from the identity to projection followed by inclusion, which is a pointwise equivalence on diagrams in $\mathcal E$, so restricting to column $k$ and pulling back recovers the diagram; passing to the limit over $k$ shows that $G$ is an equivalence. <span id="alternative-perspective-on"></span>Equivalently, inverting the horizontal arrows of $\mathcal J$ localises $\mathcal J$ to the colimit of the truncations $\mathbb{\Delta}_{\le k}^{\mathrm{op}}$, which is $\mathbb{\Delta}^{\mathrm{op}}$.
 
 <span id="the-functor--is-an-equivalence-1"></span>**$G'$ is an equivalence (adding the augmentation row).** Left Kan extension along $\mathcal J\hookrightarrow\mathcal J_+$ evaluates at $(n,[-1])$ by taking the colimit over the first $n+1$ columns. The inclusion of column $n$ admits the projection collapsing those $n+1$ columns onto column $n$ as a left adjoint and is therefore cofinal, so the colimit reduces to column $n$ alone, where it exists by {{< thmref "lem-coinitial" >}}. Left Kan extension supplies the maps along the augmentation row as well, making $G'$ an equivalence.
 
@@ -338,14 +338,14 @@ Conversely, given an $A$-module equipped with descent data—that is, a coalgebr
 \[
     \mathcal C\longrightarrow
       \operatorname{CoAlg}_{LU}\bigl(\mathrm{Mod}_A(\mathcal C)\bigr)
-      \simeq\lim_{[p]\in\Delta}\mathrm{Mod}_{A^{\otimes(p+1)}}(\mathcal C)
+      \simeq\lim_{[p]\in\mathbb{\Delta}}\mathrm{Mod}_{A^{\otimes(p+1)}}(\mathcal C)
 \]
 is an equivalence, i.e. that $L$ is **comonadic**. The descendability condition below settles both questions at once.
 
 ### Descendable algebras {#descendable-algebras}
 
 {{< definition id="def-descendable" title="Descendability" >}}
-The **thick tensor ideal** $\langle A\rangle$ is the smallest full subcategory containing $A$ and closed under finite limits, finite colimits, retracts and tensoring with arbitrary objects. We call $A$ **descendable** if $\mathbf 1\in\langle A\rangle$ {{< cite Mathew "Def. 3.18" >}}.
+The **thick tensor ideal** $\langle A\rangle$ is the smallest full subcategory containing $A$ and closed under finite limits, finite colimits, retracts and tensoring with arbitrary objects. We call $A$ **{{< wiki "descendable-algebra" "descendable" >}}** if $\mathbf 1\in\langle A\rangle$ {{< cite Mathew "Def. 3.18" >}}.
 {{< /definition >}}
 
 While descendability uses only finite constructions, totalisation is an infinite limit. To bridge the two, we truncate to finite stage $n$ and examine the fibre of $M\to\mathrm{Tot}_n C^\bullet_A(M)$.
@@ -445,7 +445,7 @@ Descendable maps are far more general: for instance, the diagonal $k\to k\times 
 
 ### Comonadicity {#the-main-result-descendable-barrbeck}
 
-The computation above began with a known object $M$; to recover $\mathcal C$ from arbitrary descent data, we invoke the dual Barr–Beck–Lurie theorem {{< cite HA "Thm. 4.7.3.5" >}}. It suffices to verify two properties: extension of scalars $L$ is **conservative** (detects equivalences), and it preserves totalisations of all cosimplicial objects $X^\bullet$ whose image $LX^\bullet$ extends to a split augmented cosimplicial object. Convergence of the single cobar construction does not suffice for this second condition.
+The computation above began with a known object $M$; to recover $\mathcal C$ from arbitrary descent data, we invoke the dual {{< wiki "monad-and-barr-beck" "Barr–Beck–Lurie theorem" >}} {{< cite HA "Thm. 4.7.3.5" >}}. It suffices to verify two properties: extension of scalars $L$ is **conservative** (detects equivalences), and it preserves totalisations of all cosimplicial objects $X^\bullet$ whose image $LX^\bullet$ extends to a split augmented cosimplicial object. Convergence of the single cobar construction does not suffice for this second condition.
 
 {{< theorem id="thm-descendable" title="Barr–Beck–Lurie for descendable algebras" >}}
 If $A$ is descendable, then extension of scalars $L\colon\mathcal C\to\mathrm{Mod}_A(\mathcal C)$ is comonadic {{< cite Mathew "Prop. 3.22" >}}.

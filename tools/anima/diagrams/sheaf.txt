@@ -703,10 +703,10 @@ caption: 可表预层的万有元字典：恒等态射 $\operatorname{id}_X$ 经
 \end{tikzcd}
 
 @ representable-presheaf 4
-caption: 光滑概形的可表预层落在筛余完备化 $\mathsf{PSh}_\Sigma(\mathsf{Sm}_S)$ 内，经 Nisnevich 下降与 $\mathbb{A}^1$-局部化 $L_{\mathrm{mot}}$ 成为母题空间范畴 $\mathsf{Spc}(S)$ 的稠密生成基石。¦Representable presheaves on $\mathsf{Sm}_S$ land inside the sifted cocompletion $\mathsf{PSh}_\Sigma(\mathsf{Sm}_S)$ and descend under Nisnevich and $\mathbb{A}^1$-localization $L_{\mathrm{mot}}$ to generate motivic spaces $\mathsf{Spc}(S)$.
+caption: 将光滑概形 $X$ 送到可表预层 $h_X$，再作母题局部化，就得到 $\mathsf{H}(S)$ 中的对象 $\mathrm{L}_{\mathrm{mot}}h_X$。¦Motivic localization sends the presheaf $h_X$ represented by a smooth scheme $X$ to the object $\mathrm{L}_{\mathrm{mot}}h_X$ of $\mathsf{H}(S)$.
 \begin{tikzcd}[column sep=3.3em, row sep=2.5em]
-\mathsf{Sm}_S \arrow[r, hook, "h_\bullet"] \arrow[dr, "{L_{\mathrm{mot}} \circ h_\bullet}"'] & \mathsf{PSh}_\Sigma(\mathsf{Sm}_S) \arrow[r, hook] \arrow[d, two heads] & \mathsf{PSh}(\mathsf{Sm}_S) \arrow[dl, two heads, "{L_{\mathrm{mot}}}"] \\
-& \mathsf{Spc}(S) &
+\mathsf{Sm}_S \arrow[r, hook, "h_\bullet"] \arrow[dr, "{\mathrm{L}_{\mathrm{mot}} \circ h_\bullet}"'] & \mathsf{PShv}_\Sigma(\mathsf{Sm}_S) \arrow[r, hook] \arrow[d, two heads] & \mathsf{PShv}(\mathsf{Sm}_S) \arrow[dl, two heads, "{\mathrm{L}_{\mathrm{mot}}}"] \\
+& \mathsf{H}(S) &
 \end{tikzcd}
 
 @ cech-nerve 1

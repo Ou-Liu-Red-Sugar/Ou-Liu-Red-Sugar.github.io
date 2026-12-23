@@ -22,7 +22,7 @@ comments: true
 
 把区间 $[0,1]$ 等分成 $n$ 格、步长 $\Delta t=1/n$，每格抛一枚独立的均匀硬币 $\xi_k=\pm 1$，纵向跳变 $\pm\Delta x$。拿 $n=100$（$\Delta t=0.01$）试算一下：若按经典微积分取线性步长 $\Delta x=\Delta t=0.01$，终点方差塌成 $n(\Delta t)^2=0.01\to 0$；若取过粗的 $\Delta x=(\Delta t)^{1/4}\approx 0.316$，终点方差又膨胀到 $\sqrt{n}=10\to\infty$。要把终点方差稳在 $n(\Delta x)^2=1$，空间步长只能锁定为 $\Delta x=1/\sqrt{n}=\sqrt{\Delta t}$——在 $n=100$ 时，每过 $0.01$ 秒路径就已上下跳动 $\pm 0.1$，局部斜率高达 $\pm 10=\pm\sqrt{n}$。
 
-当 $n\to\infty$ 时，这棵加密的重组二叉树不只是在 $t=1$ 处长出正态钟形曲线，更在连续路径空间 $C([0,1])$ 上收敛到 **Wiener 测度**，其坐标过程正是标准 **Brown 运动**。一路走下去会依次撞上三道关口：为何仅靠中心极限定理的有限维收敛撑不起路径极值，必须引入路径空间上的紧性（Donsker 不变性原理）；为何极限路径处处连续却处处不可微，总变差发散而二次变差 $[B]_t=t$ 确定性地留在有限值；以及这个留存的平方项如何击穿 Riemann–Stieltjes 积分，并在二叉树上提前露出 Itô 公式的二阶项 $\frac{1}{2}f''(B_t)\,\mathrm dt$。
+当 $n\to\infty$ 时，这棵加密的重组二叉树不只是在 $t=1$ 处长出正态钟形曲线，更在连续路径空间 $C([0,1])$ 上收敛到 **Wiener 测度**，其坐标过程正是标准 **{{< wiki "brownian-motion" "Brown 运动" >}}**。一路走下去会依次撞上三道关口：为何仅靠中心极限定理的有限维收敛撑不起路径极值，必须引入路径空间上的紧性（Donsker 不变性原理）；为何极限路径处处连续却处处不可微，总变差发散而{{< wiki "quadratic-variation" "二次变差" >}} $[B]_t=t$ 确定性地留在有限值；以及这个留存的平方项如何击穿 Riemann–Stieltjes 积分，并在二叉树上提前露出 Itô 公式的二阶项 $\frac{1}{2}f''(B_t)\,\mathrm dt$。
 
 下文固定概率空间 $(\Omega,\mathcal F,\mathbb P)$；在路径空间 $C([0,1])$ 上配备一致范数 $\|f\|_\infty\coloneqq\sup_{t\in[0,1]}|f(t)|$ 与 Borel $\sigma$-代数，记 $\Rightarrow$ 为弱收敛、$s\wedge t\coloneqq\min(s,t)$；对 $[0,t]$ 的分割 $\Pi=\{0=t_0\lt t_1\lt\cdots\lt t_N=t\}$，记其网径 $|\Pi|\coloneqq\max_{1\le i\le N}(t_i-t_{i-1})$。
 
@@ -221,7 +221,7 @@ $(C([0,1]),\|\cdot\|_\infty)$ 是 Polish 空间，且其 Borel $\sigma$-代数�
     \;=\;\frac{1}{2}B_t^2+\Bigl(\theta-\frac{1}{2}\Bigr)Q_{\Pi_m}(B;[0,t])
     \;\xrightarrow{\;L^2\;}\;\frac{1}{2}B_t^2+\Bigl(\theta-\frac{1}{2}\Bigr)t.
 \]
-当 $\theta$ 从 $0$ 滑到 $1$ 时，极限连续地偏移了一整段 $(\theta-\frac{1}{2})[B]_t$，因此经典的 Riemann–Stieltjes 积分极限根本不存在。两个端点和中心点各代表一条迥异的微积分路线：取左端点 $\theta=0$（**Itô 积分**）得到 $\frac{1}{2}B_t^2-\frac{1}{2}t$，它偏离经典链式法则 $-\frac{1}{2}t$，却只看当前信息而不偷看未来增量 $\Delta B_i$，于是期望为零且保鞅性，并对任意平方可积的非预期阶梯过程 $H$ 给出正交的离散 **Itô 等距**：
+当 $\theta$ 从 $0$ 滑到 $1$ 时，极限连续地偏移了一整段 $(\theta-\frac{1}{2})[B]_t$，因此经典的 Riemann–Stieltjes 积分极限根本不存在。两个端点和中心点各代表一条迥异的微积分路线：取左端点 $\theta=0$（**{{< wiki "ito-integral" "Itô 积分" >}}**）得到 $\frac{1}{2}B_t^2-\frac{1}{2}t$，它偏离经典链式法则 $-\frac{1}{2}t$，却只看当前信息而不偷看未来增量 $\Delta B_i$，于是期望为零且保鞅性，并对任意平方可积的非预期阶梯过程 $H$ 给出正交的离散 **Itô 等距**：
 \[
     \mathbb E\!\left[\biggl(\sum_{i=1}^{N_m} H_{t_{i-1}}\Delta B_i\biggr)^2\right]
     \;=\;\sum_{i=1}^{N_m}\mathbb E\!\left[H_{t_{i-1}}^2\right]\Delta t_i.

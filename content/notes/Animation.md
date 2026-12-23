@@ -51,7 +51,7 @@ Conversely, every group $G$ defines through the restricted Yoneda embedding a fi
 \[
     \Fun^\times(\mathsf{FinFree}^{\mathrm{op}},\mathsf{Set})\xrightarrow{\;\sim\;}\mathsf{Grp}.
 \]
-Replacing $\mathsf{FinFree}$ by finite sets $\mathsf{FinSet}$, finite-variable integer polynomial rings $\mathsf{fPoly}$, finite free $R$-modules or finitely generated free Lie algebras over a field $k$, the same finite-product condition (Lawvere's algebraic theories, parallel to the Segal condition in [Basic Concepts in Higher Algebra](/en/notes/basic-concepts-on-higher-algebra/#segal-object)) encodes sets, commutative rings, $R$-modules and Lie algebras respectively. Replacing the target $\mathsf{Set}$ by the category $\mathsf{An}$ of anima leads directly to **animation** in higher algebra.
+Replacing $\mathsf{FinFree}$ by finite sets $\mathsf{FinSet}$, finite-variable integer polynomial rings $\mathsf{fPoly}$, finite free $R$-modules or finitely generated free Lie algebras over a field $k$, the same finite-product condition (Lawvere's algebraic theories, parallel to the Segal condition in [Basic Concepts in Higher Algebra](/en/notes/basic-concepts-on-higher-algebra/#segal-object)) encodes sets, commutative rings, $R$-modules and Lie algebras respectively. Replacing the target $\mathsf{Set}$ by the category $\mathsf{An}$ of anima leads directly to **{{< wiki "animation" "animation" >}}** in higher algebra.
 
 ## Product-preserving presheaves and sifted colimits {#sifted-colimits}
 
@@ -60,7 +60,7 @@ In $1$-category theory, the $\mathsf{Set}$-valued presheaf category $\mathsf{PSh
 ### Sifted categories and $1$-sifted cocompletion {#1-sifted-cocompletion}
 
 {{< definition id="def-sifted-cat" title="Sifted category and sifted colimit" >}}
-A $1$-category $\mathcal I$ is **sifted** if $\mathcal I$ is non-empty and the diagonal functor $\Delta\colon\mathcal I\to\mathcal I\times\mathcal I$ is cofinal: for every $(i,j)\in\mathcal I\times\mathcal I$, the comma category $((i,j)\downarrow\Delta)$ is non-empty and connected. A colimit indexed by a sifted category is called a **sifted colimit**.
+A $1$-category $\mathcal I$ is **{{< wiki "sifted-category" "sifted" >}}** if $\mathcal I$ is non-empty and the diagonal functor $\Delta\colon\mathcal I\to\mathcal I\times\mathcal I$ is cofinal: for every $(i,j)\in\mathcal I\times\mathcal I$, the comma category $((i,j)\downarrow\Delta)$ is non-empty and connected. A colimit indexed by a sifted category is called a **{{< wiki "sifted-colimit" "sifted colimit" >}}**.
 {{< /definition >}}
 
 These two clauses govern empty and binary products respectively, ensuring that sifted colimits in $\mathsf{Set}$ commute with all finite products. Non-emptiness gives $\operatorname*{colim}_{\mathcal I}\ast\cong\ast$ (whereas the empty colimit $\varnothing$ breaks the $0$-ary product), and cofinality of $\Delta$ yields for any $X,Y\colon\mathcal I\to\mathsf{Set}$ the natural bijection
@@ -76,7 +76,7 @@ These two clauses govern empty and binary products respectively, ensuring that s
 using that Cartesian products in $\mathsf{Set}$ preserve colimits in each variable.
 
 {{< definition id="def-sInd" title="1-sifted cocompletion" >}}
-Let $\mathcal C$ be a $1$-category with finite coproducts and $y\colon\mathcal C\hookrightarrow\mathsf{PShv}_{\mathsf{Set}}(\mathcal C)$ the Yoneda embedding. The **$1$-sifted cocompletion** $1\text{-}\mathsf{sInd}(\mathcal C)\subseteq\mathsf{PShv}_{\mathsf{Set}}(\mathcal C)$ is the smallest full subcategory containing the essential image $y(\mathcal C)$ and closed under small sifted colimits.
+Let $\mathcal C$ be a $1$-category with finite coproducts and $y\colon\mathcal C\hookrightarrow\mathsf{PShv}_{\mathsf{Set}}(\mathcal C)$ the Yoneda embedding. The **$1$-{{< wiki "sifted-cocompletion" "sifted cocompletion" >}}** $1\text{-}\mathsf{sInd}(\mathcal C)\subseteq\mathsf{PShv}_{\mathsf{Set}}(\mathcal C)$ is the smallest full subcategory containing the essential image $y(\mathcal C)$ and closed under small sifted colimits.
 {{< /definition >}}
 
 Every representable $y(X)=\Hom_{\mathcal C}(-,X)$ satisfies $\Hom_{\mathcal C}(A\sqcup B,X)\cong\Hom_{\mathcal C}(A,X)\times\Hom_{\mathcal C}(B,X)$ and so lies in $\Fun^\times(\mathcal C^{\mathrm{op}},\mathsf{Set})$. Since colimits in $\mathsf{PShv}_{\mathsf{Set}}(\mathcal C)$ are computed pointwise in $\mathsf{Set}$, a sifted colimit $F=\operatorname*{colim}_{i\in\mathcal I}F_i$ of finite-product-preserving presheaves satisfies
@@ -133,7 +133,7 @@ When can a $1$-category $\mathcal D$ be recognised as $1\text{-}\mathsf{sInd}(\m
 
 {{< definition id="def-cp" title="Compact projective objects and compactly projectively generated categories" >}}
 Let $\mathcal D$ be a $1$-category admitting small sifted colimits.
-- An object $P\in\mathcal D$ is **projective** (with respect to reflexive coequalizers) if $\Hom_{\mathcal D}(P,-)\colon\mathcal D\to\mathsf{Set}$ preserves reflexive coequalizers (in regular algebraic categories such as $\mathsf{Grp}$, $\mathsf{CRing}$ and $\mathsf{Mod}_R$, regular epimorphisms are reflexive coequalizers of their kernel pairs, so this agrees with lifting against surjections). If $\Hom_{\mathcal D}(P,-)$ also preserves filtered colimits (making $P$ compact), then by {{< thmref "prop-sInd-decomp" >}} it preserves all small sifted colimits, and $P$ is called **compact projective**. Write $\mathcal D^{\mathrm{cp}}\subseteq\mathcal D$ for the full subcategory of compact projective objects.
+- An object $P\in\mathcal D$ is **projective** (with respect to reflexive coequalizers) if $\Hom_{\mathcal D}(P,-)\colon\mathcal D\to\mathsf{Set}$ preserves reflexive coequalizers (in regular algebraic categories such as $\mathsf{Grp}$, $\mathsf{CRing}$ and $\mathsf{Mod}_R$, regular epimorphisms are reflexive coequalizers of their kernel pairs, so this agrees with lifting against surjections). If $\Hom_{\mathcal D}(P,-)$ also preserves filtered colimits (making $P$ compact), then by {{< thmref "prop-sInd-decomp" >}} it preserves all small sifted colimits, and $P$ is called **{{< wiki "compact-projective-object" "compact projective" >}}**. Write $\mathcal D^{\mathrm{cp}}\subseteq\mathcal D$ for the full subcategory of compact projective objects.
 - If $\mathcal D^{\mathrm{cp}}$ is essentially small and the canonical extension $1\text{-}\mathsf{sInd}(\mathcal D^{\mathrm{cp}})\to\mathcal D$ from {{< thmref "prop-universal-sifted" >}} is an equivalence, $\mathcal D$ is **compactly projectively generated**.
 {{< /definition >}}
 
@@ -167,11 +167,11 @@ Let $\mathcal C$ be a compactly projectively generated $1$-category. The **anima
 Whenever $\mathcal C^{\mathrm{cp}}$ is the retract closure of a small subcategory $\mathcal C_0\subseteq\mathcal C^{\mathrm{cp}}$ closed under finite coproducts (such as finite free objects inside compact projectives), idempotent completeness of $\mathsf{An}$ makes restriction an equivalence $\Fun^\times((\mathcal C^{\mathrm{cp}})^{\mathrm{op}},\mathsf{An})\xrightarrow{\sim}\Fun^\times(\mathcal C_0^{\mathrm{op}},\mathsf{An})$.
 {{< /definition >}}
 
-For $\mathcal C=\mathsf{Set}$ ($\mathsf{Set}^{\mathrm{cp}}=\mathsf{FinSet}$), every finite set is a finite coproduct of singletons, so finite-product-preserving functors $\mathsf{FinSet}^{\mathrm{op}}\to\mathsf{An}$ are determined at the singleton and $\mathsf{Ani}(\mathsf{Set})\simeq\mathsf{An}$. In general, connected components and $0$-truncated inclusion form a finite-product-preserving adjunction $\pi_0\dashv\iota\colon\mathsf{Set}\hookrightarrow\mathsf{An}$, inducing pointwise an adjunction
+For $\mathcal C=\mathsf{Set}$ ($\mathsf{Set}^{\mathrm{cp}}=\mathsf{FinSet}$), every finite set is a finite coproduct of singletons, so finite-product-preserving functors $\mathsf{FinSet}^{\mathrm{op}}\to\mathsf{An}$ are determined at the singleton and $\mathsf{Ani}(\mathsf{Set})\simeq\mathsf{An}$. In general, the connected components functor and the inclusion of sets as static animae form a finite-product-preserving adjunction $\pi_0\dashv\iota\colon\mathsf{Set}\hookrightarrow\mathsf{An}$, inducing pointwise an adjunction
 \[
     \pi_0\colon\mathsf{Ani}(\mathcal C)\rightleftarrows\mathcal C:\!\iota,
 \]
-where $\iota$ is fully faithful onto the **static** objects of $\mathsf{Ani}(\mathcal C)$ (those taking $0$-truncated anima as values).
+where $\iota$ is fully faithful onto the **{{< wiki "static-object" "static" >}}** objects of $\mathsf{Ani}(\mathcal C)$ (those taking values in static animae).
 
 ### Relative cocompletions and complementary classes {#cocompletions-and-complements}
 
@@ -196,7 +196,7 @@ namely those presheaves sending $\mathcal K$-colimits in $\mathcal C$ to limits 
 Let $\mathcal C$ be a small category and $\mathcal K=\varnothing$:
 1. **Presheaves**: $\mathcal K'=\mathrm{all}$ gives $\mathcal P^{\mathrm{all}}(\mathcal C)=\mathsf{PShv}(\mathcal C)$.
 2. **Ind-completion**: for a regular cardinal $\kappa$, $\mathcal K'=\{\kappa\text{-filtered categories}\}$ gives $\mathcal P^{\mathcal K'}(\mathcal C)=\mathsf{Ind}_\kappa(\mathcal C)$ ($\mathsf{Ind}(\mathcal C)$ when $\kappa=\omega$).
-3. **Sifted cocompletion**: $\mathcal K'=\{\text{sifted categories}\}$ gives $\mathcal P^{\mathcal K'}(\mathcal C)=\mathsf{sInd}(\mathcal C)$. In $\infty$-categories, geometric realizations of simplicial objects ($\Delta^{\mathrm{op}}$-colimits) play the role of reflexive coequalizers, decomposing sifted colimits into filtered colimits and geometric realizations; taking $\mathcal K'=\{\Delta^{\mathrm{op}}\}\cup\{\text{filtered categories}\}$ therefore produces the same $\mathsf{sInd}(\mathcal C)$ {{< cite HTT "Prop. 5.5.8.13, Prop. 5.5.8.15" >}}.
+3. **Sifted cocompletion**: $\mathcal K'=\{\text{sifted categories}\}$ gives $\mathcal P^{\mathcal K'}(\mathcal C)=\mathsf{sInd}(\mathcal C)$. In $\infty$-categories, geometric realizations of simplicial objects ($\mathbb{\Delta}^{\mathrm{op}}$-colimits) play the role of reflexive coequalizers, decomposing sifted colimits into filtered colimits and geometric realizations; taking $\mathcal K'=\{\mathbb{\Delta}^{\mathrm{op}}\}\cup\{\text{filtered categories}\}$ therefore produces the same $\mathsf{sInd}(\mathcal C)$ {{< cite HTT "Prop. 5.5.8.13, Prop. 5.5.8.15" >}}.
 4. **Idempotent completion**: $\mathcal K'=\{\mathsf{Idem}\}$ gives $\mathcal C^{\mathrm{idem}}=\mathcal P^{\{\mathsf{Idem}\}}(\mathcal C)$ {{< cite HTT "§4.4.5" >}}. Here the walking retract $\mathsf{Ret}$ is built from the pushout
 {{< tikzcd width="220" alt="Collapsing the edge 0 to 2 of the 2-simplex to a point produces the walking retract Ret" >}}
 \{0 < 2\} \ar[r] \ar[d] \ar[dr,phantom,very near end,"\ulcorner"] & {[2]} \ar[d] \\
@@ -242,12 +242,12 @@ The obstruction disappears upon restricting to the full subcategory of projectiv
 {{< proposition id="prop-derived-vs-ani" title="Geometric realizations on projectives versus animation" >}}
 Let $\mathcal A$ be a small abelian category with enough projectives and $\mathcal A_{\mathrm{proj}}\subseteq\mathcal A$ its full subcategory of projective objects. Then the connective derived category freely adjoins geometric realizations to $\mathcal A_{\mathrm{proj}}$ {{< cite HA "Lem. 1.3.3.17" >}}:
 \[
-    \mathsf D_{\ge 0}(\mathcal A)\simeq\mathcal P^{\{\Delta^{\mathrm{op}}\}}(\mathcal A_{\mathrm{proj}}).
+    \mathsf D_{\ge 0}(\mathcal A)\simeq\mathcal P^{\{\mathbb{\Delta}^{\mathrm{op}}\}}(\mathcal A_{\mathrm{proj}}).
 \]
 Meanwhile, writing $\mathcal A^\wedge\coloneqq 1\text{-}\mathsf{sInd}(\mathcal A_{\mathrm{proj}})$ for the compactly projectively generated $1$-sifted closure,
 \[
     \mathsf{Ani}(\mathcal A^\wedge)\simeq\mathsf{sInd}(\mathcal A_{\mathrm{proj}})
-      \simeq\mathcal P^{\{\Delta^{\mathrm{op}}\}\cup\{\text{filtered categories}\}}(\mathcal A_{\mathrm{proj}})
+      \simeq\mathcal P^{\{\mathbb{\Delta}^{\mathrm{op}}\}\cup\{\text{filtered categories}\}}(\mathcal A_{\mathrm{proj}})
       \simeq\mathsf{Ind}\bigl(\mathsf D_{\ge 0}(\mathcal A)\bigr).
 \]
 {{< /proposition >}}
@@ -302,7 +302,7 @@ Classical homological algebra typically asks $F$ to preserve projectives or send
 Applying animation to commutative rings $\mathsf{CRing}$, whose compact projectives are retracts of finite-variable integer polynomial rings $\mathsf{fPoly}\subseteq\mathsf{CRing}$ (objects $\mathbb Z[x_1,\ldots,x_n]$, with finite coproducts given by tensor products $\mathbb Z[x_1,\ldots,x_m]\otimes_{\mathbb Z}\mathbb Z[y_1,\ldots,y_n]\cong\mathbb Z[x_1,\ldots,x_m,y_1,\ldots,y_n]$), gives the algebraic foundation for derived geometry.
 
 {{< definition id="def-ancring" title="Animated commutative ring" >}}
-An **animated commutative ring** (or **animated ring** for short) is a finite-product-preserving contravariant functor
+An **{{< wiki "animated-commutative-ring" "animated commutative ring" >}}** (or **animated ring** for short) is a finite-product-preserving contravariant functor
 \[
     A\colon\mathsf{fPoly}^{\mathrm{op}}\longrightarrow\mathsf{An}.
 \]

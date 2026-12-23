@@ -57,10 +57,10 @@ comments: true
 \]
 求值配对把全部非对角项消为零，恰好沿着对角线求和并收回矩阵的迹；取 $f=\id_V$ 时即得 $\operatorname{tr}(\id_V)=(\dim_k V)\cdot 1_k$。
 
-整段复合只用到了张量积、单位对象、对偶配对与交换因子的对称同构，因而可以原封不动地搬到任意对称幺半范畴中（幺半范畴的公理框架见[《高阶代数的基本概念》](/zh/notes/basic-concepts-on-higher-algebra/#-monoidal-category-and--algebra)）。自此往后，凡称“范畴”除特别说明外均指 $\infty$-范畴；以 $\mathsf{An}$ 记生象（anima）范畴，$\mathrm{Sp}$ 记谱范畴，$\mathbb S$ 记球谱，$\Map$ 记映射生象。
+整段复合只用到了张量积、单位对象、对偶配对与交换因子的对称同构，因而可以原封不动地搬到任意{{< wiki "symmetric-monoidal-category" "对称幺半范畴" >}}中（幺半范畴的公理框架见[《高阶代数的基本概念》](/zh/notes/basic-concepts-on-higher-algebra/#-monoidal-category-and--algebra)）。自此往后，凡称“范畴”除特别说明外均指 $\infty$-范畴；以 $\mathsf{An}$ 记生象（anima）范畴，$\mathrm{Sp}$ 记谱范畴，$\mathbb S$ 记球谱，$\Map$ 记映射生象。
 
 {{< definition id="def-categorical-trace" title="可对偶对象与范畴迹" >}}
-设 $(\mathcal M,\otimes,\mathbb{1})$ 是对称幺半范畴，对称同构记为 $\sigma_{A,B}\colon A\otimes B\xrightarrow{\sim}B\otimes A$。称对象 $X\in\mathcal M$ 为**可对偶对象**（dualisable object），是指存在对偶对象 $X^\vee\in\mathcal M$ 以及余求值与求值态射
+设 $(\mathcal M,\otimes,\mathbb{1})$ 是对称幺半范畴，对称同构记为 $\sigma_{A,B}\colon A\otimes B\xrightarrow{\sim}B\otimes A$。称对象 $X\in\mathcal M$ 为<strong>{{< wiki "dualizable-object" "可对偶对象" >}}</strong>（dualisable object），是指存在对偶对象 $X^\vee\in\mathcal M$ 以及余求值与求值态射
 \[
     \operatorname{coev}_X\colon\mathbb{1}\longrightarrow X^\vee\otimes X,
     \qquad
@@ -130,11 +130,11 @@ comments: true
 \end{scope}
 {{< /tikz >}}
 
-在普通向量空间 $\mathsf{Vect}_k$ 中，$\sigma_{V^\vee,V}(\varphi\otimes v)=v\otimes\varphi$ 不带任何符号，很容易让人忽略 $\operatorname{coev}_X$ 与 $\operatorname{ev}_X$ 两侧因子的顺序相反、闭合时要经过一次因子交换 $\sigma_{X^\vee,X}$。一旦进入分次向量空间、链复形范畴 $\mathrm{Ch}(k)$，或是 Abel 群范畴 $\mathsf{Ab}$ 在高阶代数中的化身——对称幺半谱范畴 $(\mathrm{Sp},\otimes,\mathbb S)$，对称同构 $\sigma$ 在次数 $d$ 上自带 Koszul 符号 $(-1)^d$。此时 $(\mathrm{Sp},\otimes,\mathbb S)$ 中的可对偶对象恰好是有限谱 $\mathrm{Sp}^\omega$；对任意有限生象 $K$ 的纬悬谱 $\Sigma^\infty_+ K$，那次交叉带来的交错号使 $\operatorname{tr}(\id_{\Sigma^\infty_+ K})\in\pi_0\Map_{\mathrm{Sp}}(\mathbb S,\mathbb S)=\pi_0(\mathbb S)\cong\mathbb Z$ 直接算出拓扑 Euler 示性数 $\chi(K)$ {{< cite DP80 >}}。
+在普通向量空间 $\mathsf{Vect}_k$ 中，$\sigma_{V^\vee,V}(\varphi\otimes v)=v\otimes\varphi$ 不带任何符号，很容易让人忽略 $\operatorname{coev}_X$ 与 $\operatorname{ev}_X$ 两侧因子的顺序相反、闭合时要经过一次因子交换 $\sigma_{X^\vee,X}$。一旦进入分次向量空间、链复形范畴 $\mathrm{Ch}(k)$，或是 Abel 群范畴 $\mathsf{Ab}$ 在高阶代数中的化身——对称幺半{{< wiki "spectrum" "谱范畴" >}} $(\mathrm{Sp},\otimes,\mathbb S)$，对称同构 $\sigma$ 在次数 $d$ 上自带 Koszul 符号 $(-1)^d$。此时 $(\mathrm{Sp},\otimes,\mathbb S)$ 中的可对偶对象恰好是有限谱 $\mathrm{Sp}^\omega$；对任意有限生象 $K$ 的纬悬谱 $\Sigma^\infty_+ K$，那次交叉带来的交错号使 $\operatorname{tr}(\id_{\Sigma^\infty_+ K})\in\pi_0\Map_{\mathrm{Sp}}(\mathbb S,\mathbb S)=\pi_0(\mathbb S)\cong\mathbb Z$ 直接算出拓扑 Euler 示性数 $\chi(K)$ {{< cite DP80 >}}。
 
 ## 伸展范畴中的迹与圆周幂 {#trace-in-spans}
 
-既然 $\mathsf{Ab}$ 升格为 $\mathrm{Sp}$ 后范畴迹给出 Euler 示性数，如果彻底离开加性与稳定世界，在生象范畴 $\mathsf{An}$ 乃至更一般的非加性高阶范畴 $\mathcal C$ 中考察范畴迹，它会呈现出什么几何形态？
+既然 $\mathsf{Ab}$ 升格为 $\mathrm{Sp}$ 后范畴迹给出 Euler 示性数，如果彻底离开加性与稳定世界，在{{< wiki "anima" "生象" >}}范畴 $\mathsf{An}$ 乃至更一般的非加性高阶范畴 $\mathcal C$ 中考察范畴迹，它会呈现出什么几何形态？
 
 先尝试最直接的乘积对称幺半结构 $(\mathcal C,\times,\ast)$，其中 $\mathcal C$ 具有有限积，终对象 $\ast$ 充当幺半单位。若 $X\in\mathcal C$ 在 $(\mathcal C,\times,\ast)$ 中可对偶，由于 $\ast$ 是终对象，任何候选求值态射 $\operatorname{ev}_X\colon X\times X^\vee\to\ast$ 在可缩选择意义下都只能是唯一的终投影，于是第一条三角复合
 \[
@@ -142,13 +142,13 @@ comments: true
 \]
 直接丢弃前两个因子而经由终对象 $\ast$ 分解：$X\to\ast\to X$。要求该复合等价于 $\id_X$，就迫使 $X$ 成为终对象 $\ast$ 的收缩核，从而 $X\simeq\ast$。换言之，在任何乘积幺半范畴 $(\mathcal C,\times,\ast)$ 中，除终对象外没有任何可对偶对象。
 
-卡住的地方一目了然：在 $\mathcal C$ 内部其实早已有终投影 $p\colon X\to\ast$ 与对角态射 $\Delta\colon X\to X\times X$，只是构造 $\operatorname{coev}_X\colon\ast\to X\times X$ 需要把 $p$ 反向，构造 $\operatorname{ev}_X\colon X\times X\to\ast$ 又需要把 $\Delta$ 反向。为获得普遍的可对偶性，自然的选择就是转入**伸展范畴**（span category）$\mathsf{Span}(\mathcal C)$，把反向箭头正式纳入态射之中。
+卡住的地方一目了然：在 $\mathcal C$ 内部其实早已有终投影 $p\colon X\to\ast$ 与对角态射 $\Delta\colon X\to X\times X$，只是构造 $\operatorname{coev}_X\colon\ast\to X\times X$ 需要把 $p$ 反向，构造 $\operatorname{ev}_X\colon X\times X\to\ast$ 又需要把 $\Delta$ 反向。为获得普遍的可对偶性，自然的选择就是转入<strong>{{< wiki "span" "伸展范畴" >}}</strong>（span category）$\mathsf{Span}(\mathcal C)$，把反向箭头正式纳入态射之中。
 
 设 $\mathcal C$ 是具有有限极限（拉回与终对象 $\ast$）的范畴。在伸展范畴 $\mathsf{Span}(\mathcal C)$ 中，对象仍是 $\mathcal C$ 的对象，从 $X$ 到 $Y$ 的态射是屋顶形的伸展
 \[
     X\xleftarrow{\;s\;}Z\xrightarrow{\;t\;}Y,
 \]
-两条伸展 $X\leftarrow Z\rightarrow Y$ 与 $Y\leftarrow W\rightarrow U$ 的复合由 $\mathcal C$ 中的拉回 $Z\times_Y W$ 给出 {{< cite Bar17 "§3" >}} {{< cite Hau18 "§5" >}}。因为 $\mathcal C$ 中的乘积 $\times$ 保持拉回，它在 $\mathsf{Span}(\mathcal C)$ 上诱导出以 $\ast$ 为单位对象的对称幺半结构 $(\mathsf{Span}(\mathcal C),\times,\ast)$。注意在 $\mathsf{Span}(\mathcal C)$ 中 $\ast$ 已不再是终对象：从 $\ast$ 到 $\ast$ 的一条伸展 $\ast\leftarrow Z\rightarrow\ast$ 无非就是 $\mathcal C$ 中的一个对象 $Z$，自同态生象满足
+两条伸展 $X\leftarrow Z\rightarrow Y$ 与 $Y\leftarrow W\rightarrow U$ 的复合由 $\mathcal C$ 中的{{< wiki "pullback-category" "拉回" >}} $Z\times_Y W$ 给出 {{< cite Bar17 "§3" >}} {{< cite Hau18 "§5" >}}。因为 $\mathcal C$ 中的乘积 $\times$ 保持拉回，它在 $\mathsf{Span}(\mathcal C)$ 上诱导出以 $\ast$ 为单位对象的对称幺半结构 $(\mathsf{Span}(\mathcal C),\times,\ast)$。注意在 $\mathsf{Span}(\mathcal C)$ 中 $\ast$ 已不再是终对象：从 $\ast$ 到 $\ast$ 的一条伸展 $\ast\leftarrow Z\rightarrow\ast$ 无非就是 $\mathcal C$ 中的一个对象 $Z$，自同态生象满足
 \[
     \Map_{\mathsf{Span}(\mathcal C)}(\ast,\ast)\;\simeq\;\mathcal C^\simeq.
 \]
@@ -194,7 +194,7 @@ X \ar[r, "\Delta"'] & X \times X
 \[
     \operatorname{tr}(\id_X)\;\simeq\;\Map_{\mathsf{An}}(S^1,X)\;=\;\mathcal LX,
 \]
-即 $X$ 的**自由环空间**（free loop space）；若进一步把普通态射 $f\colon X\to X$ 嵌入为正向伸展 $X\xleftarrow{\id_X}X\xrightarrow{f}X$，同一公式算出的 $\operatorname{tr}(f)\simeq X\times_{(\id_X,f),\,X\times X,\,\Delta}X$ 则是记录点 $x$ 连同回路 $f(x)\simeq x$ 的同伦不动点生象 $\mathcal L_f X$。反观集合范畴 $\mathcal C=\mathsf{Set}$ 等普通 $1$-范畴，由于映射空间全部 $0$-截断（离散），从连通的 $S^1$ 映入离散集合的映射恒为常值，$X^{S^1}$ 当场退化回 $X$ 本身（对有限集而言，$\ast\leftarrow X\rightarrow\ast$ 的基数 $|X|$ 恰是维数）。圆周 $S^1$ 从一开始就藏在迹的定义里，只是 $1$-范畴抹去了对角线自交处的高阶同伦，才将整座自由环空间压扁成了单纯的点集计数。
+即 $X$ 的**自由环空间**（free loop space）；若进一步把普通态射 $f\colon X\to X$ 嵌入为正向伸展 $X\xleftarrow{\id_X}X\xrightarrow{f}X$，同一公式算出的 $\operatorname{tr}(f)\simeq X\times_{(\id_X,f),\,X\times X,\,\Delta}X$ 则是记录点 $x$ 连同回路 $f(x)\simeq x$ 的同伦不动点生象 $\mathcal L_f X$。反观集合范畴 $\mathcal C=\mathsf{Set}$ 等普通 $1$-范畴，由于映射生象都是{{< wiki "static-anima" "静止" >}}的，从连通的 $S^1$ 映入离散集合的映射恒为常值，$X^{S^1}$ 当场退化回 $X$ 本身（对有限集而言，$\ast\leftarrow X\rightarrow\ast$ 的基数 $|X|$ 恰是维数）。圆周 $S^1$ 从一开始就藏在迹的定义里，只是 $1$-范畴抹去了对角线自交处的高阶同伦，才将整座自由环空间压扁成了单纯的点集计数。
 
 ## 谱几何、余伸展与交换环谱的 $\mathrm{THH}$ {#cospans-and-commutative-thh}
 
@@ -210,7 +210,7 @@ X \ar[r, "\Delta"'] & X \times X
     \operatorname{ev}_X=\bigl(X\sqcup X\xrightarrow{\;\nabla\;}X\xleftarrow{\;\eta_X\;}\varnothing\bigr).
 \]
 
-当 $\mathcal C$ 是可表现范畴（presentable category）时，$\mathcal C$ 拥有全部小余极限，天然容许生象范畴 $\mathsf{An}$ 的**余幂张量作用**（tensoring over $\mathsf{An}$）：对任意生象 $K\in\mathsf{An}$ 与对象 $X\in\mathcal C$，常值图式沿 $K$ 的余极限定义出余幂对象
+当 $\mathcal C$ 是{{< wiki "presentable-category" "可表现范畴" >}}（presentable category）时，$\mathcal C$ 拥有全部小余极限，天然容许生象范畴 $\mathsf{An}$ 的**余幂张量作用**（tensoring over $\mathsf{An}$）：对任意生象 $K\in\mathsf{An}$ 与对象 $X\in\mathcal C$，常值图式沿 $K$ 的余极限定义出余幂对象
 \[
     K\odot X\;\coloneqq\;\operatorname*{colim}_{K}X,
 \]
@@ -266,13 +266,13 @@ X \ar[r, "\Delta"'] & X \times X
 \end{scope}
 {{< /tikz >}}
 
-如果改将圆周表为单纯圆周的几何实现 $S^1\simeq|\Delta^1/\partial\Delta^1|$（它在第 $n$ 阶恰好有 $n+1$ 个点），遗忘函子 $\mathrm{CAlg}(\mathrm{Sp})\to\mathrm{Sp}$ 保持一切筛余极限——特别是沿 $\Delta^{\mathrm{op}}$ 的几何实现（见[《生象化：从乘积预层到生象交换环》](/zh/notes/animation-and-animated-rings/#sifted-colimits)）——便将 $\mathrm{THH}(A)$ 的底层谱展开为**循环杠构造**（cyclic bar construction）$\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}}A^{\otimes(n+1)}$。若把 $\mathrm{CAlg}(\mathrm{Sp})$ 换回普通交换环 $k$ 上的导出交换代数范畴 $\mathrm{CAlg}(\mathsf D(k))$，始对象从 $\mathbb S$ 退回 $k$，同一公式还原导出 Hochschild 同调 $\mathrm{HH}(A/k)\simeq A\otimes^{\mathbb L}_{A\otimes^{\mathbb L}_k A}A$。把底环下沉到 $\mathbb S$ 会实质改变同伦群：对 $A=\mathbb F_p$，相对 $\mathbb Z$ 只有除幂代数 $\pi_\ast\mathrm{HH}(\mathbb F_p/\mathbb Z)\cong\Gamma_{\mathbb F_p}(x)$（$|x|=2$，$x^p=0$），而在绝对底环 $\mathbb S$ 上，Bökstedt 定理消去全部幂零截断，给出多项式环 $\pi_\ast\mathrm{THH}(\mathbb F_p)\cong\mathbb F_p[u]$（$|u|=2$）{{< cite Bok85 >}} {{< cite NS18 "Thm. IV.4.11" >}}。
+如果改将圆周表为{{< wiki "simplicial-circle" "单纯圆周" >}}的{{< wiki "geometric-realization-simplicial" "几何实现" >}} $S^1\simeq|\Delta^1/\partial\Delta^1|$（它在第 $n$ 阶恰好有 $n+1$ 个点），遗忘函子 $\mathrm{CAlg}(\mathrm{Sp})\to\mathrm{Sp}$ 保持一切{{< wiki "sifted-colimit" "筛余极限" >}}——特别是沿 $\mathbb{\Delta}^{\mathrm{op}}$ 的几何实现（见[《生象化：从乘积预层到生象交换环》](/zh/notes/animation-and-animated-rings/#sifted-colimits)）——便将 $\mathrm{THH}(A)$ 的底层谱展开为**循环杠构造**（cyclic bar construction）$\operatorname*{colim}_{[n]\in\mathbb{\Delta}^{\mathrm{op}}}A^{\otimes(n+1)}$。若把 $\mathrm{CAlg}(\mathrm{Sp})$ 换回普通交换环 $k$ 上的导出交换代数范畴 $\mathrm{CAlg}(\mathsf D(k))$，始对象从 $\mathbb S$ 退回 $k$，同一公式还原导出 Hochschild 同调 $\mathrm{HH}(A/k)\simeq A\otimes^{\mathbb L}_{A\otimes^{\mathbb L}_k A}A$。把底环下沉到 $\mathbb S$ 会实质改变同伦群：对 $A=\mathbb F_p$，相对 $\mathbb Z$ 只有除幂代数 $\pi_\ast\mathrm{HH}(\mathbb F_p/\mathbb Z)\cong\Gamma_{\mathbb F_p}(x)$（$|x|=2$，$x^p=0$），而在绝对底环 $\mathbb S$ 上，Bökstedt 定理消去全部幂零截断，给出多项式环 $\pi_\ast\mathrm{THH}(\mathbb F_p)\cong\mathbb F_p[u]$（$|u|=2$）{{< cite Bok85 >}} {{< cite NS18 "Thm. IV.4.11" >}}。
 
 ## 非交换情形：模范畴与 Lurie 张量积 {#noncommutative-thh}
 
 当 $A\in\mathrm{Alg}(\mathrm{Sp})$ 只是结合环谱（$\mathbb E_1$-环谱）而不交换时，$A\otimes_{\mathbb S}B$ 不再是 $\mathrm{Alg}(\mathrm{Sp})$ 中的余积，无法再把 $A$ 放进 $\mathsf{Cospan}(\mathrm{Alg}(\mathrm{Sp}))$。要为非交换环谱定义同样的迹，只需将视角抬高一阶，回到第一节的线性代数原型，把向量空间换成**模范畴**。
 
-记 $(\mathrm{Pr}^{\mathrm L}_{\mathrm{st}},\otimes,\mathrm{Sp})$ 为可表现稳定范畴与保余极限函子构成的对称幺半范畴，配备 Lurie 张量积 $\otimes$，单位对象为谱范畴 $\mathrm{Sp}$（其可对偶范畴刻画见[《Efimov K-理论导引》](/zh/notes/introduction-to-efimov-k-theory/#compact-morphisms-and-dualisable-categories)）。考察赋模函子
+记 $(\mathrm{Pr}^{\mathrm L}_{\mathrm{st}},\otimes,\mathrm{Sp})$ 为可表现{{< wiki "stable-category" "稳定范畴" >}}与保余极限函子构成的对称幺半范畴，配备 Lurie 张量积 $\otimes$，单位对象为谱范畴 $\mathrm{Sp}$（其可对偶范畴刻画见[《Efimov K-理论导引》](/zh/notes/introduction-to-efimov-k-theory/#compact-morphisms-and-dualisable-categories)）。考察赋模函子
 \[
     \mathrm{Mod}_{(-)}\colon\mathrm{Alg}(\mathrm{Sp})\longrightarrow\mathrm{Pr}^{\mathrm L}_{\mathrm{st}},
     \qquad A\longmapsto\mathrm{Mod}_A,
@@ -303,7 +303,7 @@ X \ar[r, "\Delta"'] & X \times X
 \[
     \mathrm{THH}(A)\;\coloneqq\;\operatorname{tr}\bigl(\id_{\mathrm{Mod}_A}\bigr)(\mathbb S)\;\simeq\;A\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A.
 \]
-当 $A$ 交换时，$A^{\mathrm{op}}=A$，上式与上一节由 $S^1\odot A$ 算出的结果完全一致；对一般非交换的 $A$，把对角双模 ${}_A A_A$ 展开为双侧杠消解 $B_n(A,A,A)=A\otimes_{\mathbb S}A^{\otimes n}\otimes_{\mathbb S}A$ 再施用 $(-)\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A$，首尾两端的 $A$ 闭合相乘，同样还原出循环杠构造 $\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}}A^{\otimes(n+1)}$ 连同其圆周 $S^1$-作用。不仅如此，既然 $\mathrm{THH}(A)$ 只依赖于模范畴 $\mathrm{Mod}_A\simeq\operatorname{Ind}(\mathrm{Perf}(A))$，只要两个环谱满足 $\mathrm{Mod}_A\simeq\mathrm{Mod}_B$（例如 $B=M_r(A)$ 为矩阵环谱），便自动有 $\mathrm{THH}(A)\simeq\mathrm{THH}(B)$，即 **Morita 不变性**不证自明。
+当 $A$ 交换时，$A^{\mathrm{op}}=A$，上式与上一节由 $S^1\odot A$ 算出的结果完全一致；对一般非交换的 $A$，把对角双模 ${}_A A_A$ 展开为双侧杠消解 $B_n(A,A,A)=A\otimes_{\mathbb S}A^{\otimes n}\otimes_{\mathbb S}A$ 再施用 $(-)\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A$，首尾两端的 $A$ 闭合相乘，同样还原出循环杠构造 $\operatorname*{colim}_{[n]\in\mathbb{\Delta}^{\mathrm{op}}}A^{\otimes(n+1)}$ 连同其圆周 $S^1$-作用。不仅如此，既然 $\mathrm{THH}(A)$ 只依赖于模范畴 $\mathrm{Mod}_A\simeq\operatorname{Ind}(\mathrm{Perf}(A))$，只要两个环谱满足 $\mathrm{Mod}_A\simeq\mathrm{Mod}_B$（例如 $B=M_r(A)$ 为矩阵环谱），便自动有 $\mathrm{THH}(A)\simeq\mathrm{THH}(B)$，即 **Morita 不变性**不证自明。
 
 ## 圆周的旋转、有限覆盖与拓扑循环同调 $\mathrm{TC}$ {#circle-covers-and-tc}
 

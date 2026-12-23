@@ -1,0 +1,17 @@
+{{- /* Mark one chosen occurrence per term. The note's Wiki list already
+       carries the preview and its section-level link back from the entry. */ -}}
+{{- $slug := .Get 0 -}}
+{{- $label := .Get 1 -}}
+{{- $lang := .Page.Lang -}}
+{{- $entry := index site.Data.anima.terms $slug -}}
+{{- $key := strings.TrimPrefix (printf "/%s" $lang) .Page.RelPermalink -}}
+{{- $listed := false -}}
+{{- range index site.Data.anima.crosslinks.pages $key -}}
+  {{- if eq (index . 0) $slug }}{{ $listed = true }}{{ end -}}
+{{- end -}}
+{{- if or (not $entry) (not $listed) (not $label) -}}
+  {{- errorf "Check Wiki term %q and tools/anima/passages.tsv at %s" $slug .Position -}}
+{{- end -}}
+{{- $id := printf "term-%s" $slug -}}
+{{- $return := printf "%s#%s" .Page.RelPermalink $id -}}
+<a id="{{ $id }}" class="wk-inline" href="/{{ $lang }}/wiki/{{ $slug }}/?from={{ $return }}" data-lookup-slug="{{ $slug }}" data-at="{{ $id }}" data-reference="wiki-{{ $slug }}" aria-haspopup="dialog">{{ $label }}</a>{{- /* no trailing space */ -}}

@@ -277,6 +277,21 @@ html[data-theme="dark"] .math-reader {
 .math-reader .post-content .math-env.proof .env-content {
   border:0; padding:1em 0 0; margin:0; background:none;
 }
+/* MathJax reserves its own advance for this glyph. Restrict the local
+   double-struck face to the simplex category, leaving ordinary Δ intact. */
+@font-face {
+  font-family:"Note Blackboard";
+  src:url("anima/type/blackboard.woff2?v=fbeaa652ff33") format("woff2");
+  font-display:swap; unicode-range:U+0394,U+1D6AB,U+1D7D9;
+}
+.mn-demo .mn-simplex,
+.m-preview math .a-blackboard {
+  font-family:"Note Blackboard", math; font-style:normal; font-weight:400; text-transform:none;
+}
+.math-reader mjx-mi[data-semantic-font="double-struck"] > mjx-c.mjx-c1D6AB {
+  font-family:"Note Blackboard", MJX-NCM-ZERO, MJX-NCM-N;
+  width:0; box-sizing:content-box; padding-right:.65em;
+}
 .math-reader .post-content [id] { scroll-margin-top:var(--mn-scroll-gap,18px); }
 .mn-tags { display:flex; gap:8px 18px; flex-wrap:wrap; margin-top:38px; }
 .mn-tags a { font-size:13px; color:var(--accent); text-decoration:underline; text-decoration-color:var(--accent-line); }

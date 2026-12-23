@@ -210,6 +210,14 @@ def check_site(folder, data):
     for path, pairs in expected.items():
         html = read(folder / path.lstrip("/") / "index.html")
         ids = set(id_pattern.findall(html))
+        # Short notes also link one selected occurrence in each translation.
+        # The same term must have a section link with a shared preview.
+        if re.fullmatch(r"/(zh|en)/notes/[^/]+/", path):
+            inline = Counter(re.findall(r"""\sid=["']?term-([\w-]+)(?=["'\s>])""", html))
+            for slug, count in inline.items():
+                if count != 1 or not any(key == slug for key, _ in pairs):
+                    raise ValueError(f"Duplicate or unregistered inline Wiki term in {path}: {slug}")
+                pairs.add((slug, f"term-{slug}"))
         found = set()
         for href in link_pattern.findall(html):
             if "/wiki/" not in href or "?from=" not in href:

@@ -26,7 +26,7 @@ comments: true
 \]
 连同空集归零 $|\varnothing|=0$ 与单点归一化 $|\{\ast\}|=1$，这条切除律便唯一决定了整个计数方式。把有限集升格为有限空间，容斥原理化作**同调论**（homology theory）：一个把空集送到 $0$、把有限空间的同伦推出 $A\cup_C B$ 送到推出 $H(A)\cup_{H(C)} H(B)$ 的谱值函子，同样由它在单点上的值 $H(\ast)$ 唯一决定。广义而言，同调论就是满足某种切除律的计数程序。
 
-**代数 $K$-理论**把这套思路搬到了代数与几何对象——投射模、向量丛、完美复形与小稳定范畴——之上，把计数工具从纯数字升级为高阶代数。对一个小稳定范畴 $\mathcal A$，其极大子群胚（对象的模空间）$\mathcal A^\simeq$ 已经记下了所有对象及其自同构；Barwick 与 Blumberg–Gepner–Tabuada 的定理表明，代数 $K$-理论正是从 $(-)^\simeq$ 出发、对稳定范畴中的“正合列”满足切除律的**万有同调论** {{< cite Bar16 >}} {{< cite BGT13 >}}。更精妙的计数体系换来更强的形式性质（切除律足以把已知计算拼接成新结果），而借助群完备化把范畴机器接回矩阵群与群同调，又能为这台机器提供最基础的算例。
+**代数 $K$-理论**把这套思路搬到了代数与几何对象——投射模、向量丛、完美复形与小{{< wiki "stable-category" "稳定范畴" >}}——之上，把计数工具从纯数字升级为高阶代数。对一个小稳定范畴 $\mathcal A$，其极大子群胚（对象的模空间）$\mathcal A^\simeq$ 已经记下了所有对象及其自同构；Barwick 与 Blumberg–Gepner–Tabuada 的定理表明，代数 $K$-理论正是从 $(-)^\simeq$ 出发、对稳定范畴中的“正合列”满足切除律的**万有同调论** {{< cite Bar16 >}} {{< cite BGT13 >}}。更精妙的计数体系换来更强的形式性质（切除律足以把已知计算拼接成新结果），而借助群完备化把范畴机器接回矩阵群与群同调，又能为这台机器提供最基础的算例。
 
 从第二节起凡称“范畴”除特别说明外均指 $\infty$-范畴；所有极限、余极限与 Verdier 商均取导出版本，以 $\mathsf{An}$ 记生象（anima）范畴、$\mathrm{Sp}$ 记谱范畴、$\mathbb S$ 记球谱、$\Omega$ 记环路（降一阶）函子、$\Map$ 记映射生象（映射空间）、$\Hom$ 记映射谱、$\mathrm{Cat}^{\mathrm{perf}}$ 记小幂等完备稳定范畴及其正合函子构成的范畴。
 
@@ -38,7 +38,7 @@ comments: true
 
 {{< breakable-proof "finite" >}}
 
-记 $\operatorname{Proj}^{\mathrm{fg}}(R)$ 为有限生成右投射 $R$-模构成的范畴。把同构类构成的交换幺半群（运算为直和 $\oplus$）作群完备化，得到 **Grothendieck 群** $K_0(R)$：其中 $[P]=[Q]$ 当且仅当存在 $n\ge 0$ 使 $P\oplus R^n\cong Q\oplus R^n$（稳定同构）。若只拿自由模 $\operatorname{Free}^{\mathrm{fg}}(R)$ 来算，对满足不变基数性质的环只会得到 $\mathbb Z$，漏掉一切非自由投射模；把自由模扩大到投射模（也就是添入所有直和项／幂等元的像），正是**幂等完备化**（idempotent completion）的操作。对一般正合范畴或小稳定范畴 $\mathcal A$，短正合列（或余纤维列）$X\to Y\to Z$ 未必分裂，此时把 $K_0(\mathcal A)$ 定义为由同构类 $[X]$ 生成、模去全部关系 $[Y]=[X]+[Z]$ 所得的 Abel 群。对 $R$ 上的完美复形范畴 $\mathrm{Perf}(R)$（拟同构意义下为有限生成投射模的有界复形），Euler 示性数 $P_\bullet\mapsto\sum_i(-1)^i[P_i]$ 给出同构 $K_0(\mathrm{Perf}(R))\cong K_0(R)$。
+记 $\operatorname{Proj}^{\mathrm{fg}}(R)$ 为有限生成右投射 $R$-模构成的范畴。把同构类构成的交换幺半群（运算为直和 $\oplus$）作群完备化，得到 **Grothendieck 群** $K_0(R)$：其中 $[P]=[Q]$ 当且仅当存在 $n\ge 0$ 使 $P\oplus R^n\cong Q\oplus R^n$（稳定同构）。若只拿自由模 $\operatorname{Free}^{\mathrm{fg}}(R)$ 来算，对满足不变基数性质的环只会得到 $\mathbb Z$，漏掉一切非自由投射模；把自由模扩大到投射模（也就是添入所有直和项／幂等元的像），正是**幂等完备化**（idempotent completion）的操作。对一般正合范畴或小稳定范畴 $\mathcal A$，短正合列（或{{< wiki "cofiber" "余纤维" >}}列）$X\to Y\to Z$ 未必分裂，此时把 $K_0(\mathcal A)$ 定义为由同构类 $[X]$ 生成、模去全部关系 $[Y]=[X]+[Z]$ 所得的 Abel 群。对 $R$ 上的完美复形范畴 $\mathrm{Perf}(R)$（拟同构意义下为有限生成投射模的有界复形），Euler 示性数 $P_\bullet\mapsto\sum_i(-1)^i[P_i]$ 给出同构 $K_0(\mathrm{Perf}(R))\cong K_0(R)$。
 
 两个具体算例立刻拉开 $K_0$ 与单纯维数的距离：
 
@@ -98,7 +98,7 @@ Bass 将 $K_1(R)$ 改写成范畴形式（{{< cite Bas68 >}}）：它由二元�
 {{< definition id="def-s-dot" title="Waldhausen S•-构造与连合 K-理论" >}}
 对每个 $n\ge 0$，记 $\operatorname{Ar}[n]=\Fun([1],[n])$ 为满足 $0\le i\le j\le n$ 的箭头偏序集。定义 $S_n(\mathcal A)\subseteq\Fun(\operatorname{Ar}[n],\mathcal A)$ 为全体满足以下条件的图式 $(X_{i,j})$ 组成的全子范畴：对一切 $i$ 有 $X_{i,i}\simeq 0$，且对一切 $0\le i\le j\le k\le n$，序列 $X_{i,j}\to X_{i,k}\to X_{j,k}$ 是 $\mathcal A$ 中的余纤维列。
 
-逐维取极大子群胚得到简约单纯生象 $S_\bullet(\mathcal A)^\simeq\colon\Delta^{\mathrm{op}}\to\mathsf{An}$。称 $\Omega^\infty K(\mathcal A)\coloneqq\Omega|S_\bullet(\mathcal A)^\simeq|$ 为 $\mathcal A$ 的**连合 $K$-理论空间**，其迭代构造 $m\mapsto|S_\bullet^{(m)}(\mathcal A)^\simeq|$（$m\ge 1$）组装为**连合 $K$-理论谱** $K(\mathcal A)\in\mathrm{Sp}_{\ge 0}$，高阶代数 $K$-群定义为 $K_n(\mathcal A)\coloneqq\pi_n K(\mathcal A)$ {{< cite Wal85 >}} {{< cite BGT13 "§7.1" >}}。
+逐维取极大子群胚得到简约单纯生象 $S_\bullet(\mathcal A)^\simeq\colon\mathbb{\Delta}^{\mathrm{op}}\to\mathsf{An}$。称 $\Omega^\infty K(\mathcal A)\coloneqq\Omega|S_\bullet(\mathcal A)^\simeq|$ 为 $\mathcal A$ 的<strong>{{< wiki "connective-k-theory" "连合 $K$-理论" >}}空间</strong>，其迭代构造 $m\mapsto|S_\bullet^{(m)}(\mathcal A)^\simeq|$（$m\ge 1$）组装为**连合 $K$-理论谱** $K(\mathcal A)\in\mathrm{Sp}_{\ge 0}$，高阶代数 $K$-群定义为 $K_n(\mathcal A)\coloneqq\pi_n K(\mathcal A)$ {{< cite Wal85 >}} {{< cite BGT13 "§7.1" >}}。
 {{< /definition >}}
 
 把图式限制在顶行 $X_{0,1}\to X_{0,2}\to\cdots\to X_{0,n}$ 给出等价 $S_n(\mathcal A)\xrightarrow{\sim}\Fun(\Delta^{n-1},\mathcal A)$（$n\ge 1$；稳定范畴上的滤过结构可对照[《稳定 Dold–Kan 对应与下降》](/zh/notes/stable-doldkan-and-descent/#what-is-the-stable-doldkan-correspondence)），其余项 $X_{i,j}\simeq\cofib(X_{0,i}\to X_{0,j})$ 均由顶行唯一确定。特别地 $S_0(\mathcal A)^\simeq\simeq\ast$ 只有基点 $0$，$S_1(\mathcal A)^\simeq\simeq\mathcal A^\simeq$，$S_2(\mathcal A)^\simeq\simeq\Fun(\Delta^1,\mathcal A)^\simeq$ 参数化全部余纤维列 $A\to B\to C$（三条面映射分别读出 $d_2=A$、$d_0=C$ 与 $d_1=B$）。
@@ -140,7 +140,7 @@ Bass 将 $K_1(R)$ 改写成范畴形式（{{< cite Bas68 >}}）：它由二元�
 
 在 $\mathrm{Cat}^{\mathrm{perf}}$ 中，一条 **Verdier 序列** $\mathcal A\xrightarrow{i}\mathcal B\xrightarrow{q}\mathcal C$ 指 $i$ 全忠实且像恰好是 $\ker(q)$，而 $q$ 给出 $\mathrm{Cat}^{\mathrm{perf}}$ 中的商范畴（即把 $\mathcal B$ 模去 $\mathcal A$ 后再作**幂等完备化**）。若 $i$ 与 $q$ 同时存在右伴随 $i^R,q^R$（等价地 $q^R$ 全忠实、将 $\mathcal C$ 映为右正交补 $\mathcal A^\perp$，构成半正交分解），或对偶地同时存在左伴随，就称它为**分裂 Verdier 序列**（split Verdier sequence，{{< cite BGT13 "Def. 5.18" >}}）。
 
-沿用[《Efimov K-理论导引》](/zh/notes/introduction-to-efimov-k-theory/#calkin-and-continuous-k-theory)的区分（注意 {{< cite BGT13 >}} 把 finitary 直接内置进了加性与局部化不变量的名称中）：对取值于稳定范畴 $\mathcal E$ 的函子 $E\colon\mathrm{Cat}^{\mathrm{perf}}\to\mathcal E$，若 $E(0)\simeq 0$ 且它把每条分裂 Verdier 序列送到 $\mathcal E$ 中的纤维列（即 $E(\mathcal A)\oplus E(\mathcal C)\xrightarrow{\sim}E(\mathcal B)$），称为**加性不变量**；若它把**所有** Verdier 序列都送到纤维列，称为**局部化不变量**；若它进一步保持滤过余极限，称为 **finitary** 的。
+沿用[《Efimov K-理论导引》](/zh/notes/introduction-to-efimov-k-theory/#calkin-and-continuous-k-theory)的区分（注意 {{< cite BGT13 >}} 把 finitary 直接内置进了加性与{{< wiki "localizing-invariant" "局部化不变量" >}}的名称中）：对取值于稳定范畴 $\mathcal E$ 的函子 $E\colon\mathrm{Cat}^{\mathrm{perf}}\to\mathcal E$，若 $E(0)\simeq 0$ 且它把每条分裂 Verdier 序列送到 $\mathcal E$ 中的纤维列（即 $E(\mathcal A)\oplus E(\mathcal C)\xrightarrow{\sim}E(\mathcal B)$），称为**加性不变量**；若它把**所有** Verdier 序列都送到纤维列，称为**局部化不变量**；若它进一步保持滤过余极限，称为 **finitary** 的。
 
 分裂 Verdier 序列立刻把第一节的射影直线提升到全部阶数。对任意交换环 $R$，因为 $R\Gamma(\mathbb P^1_R,\mathcal O)\simeq R$ 且 $R\Gamma(\mathbb P^1_R,\mathcal O(-1))\simeq 0$，嵌入 $i=-\otimes_R\mathcal O\colon\mathrm{Perf}(R)\hookrightarrow\mathrm{Perf}(\mathbb P^1_R)$ 全忠实且具有右伴随 $i^R=R\Gamma(\mathbb P^1_R,-)$；其右正交补 $\langle\mathcal O\rangle^\perp$ 由 $\mathcal O(-1)$ 生成并等价于 $\mathrm{Perf}(R)$（右伴随 $q^R=-\otimes_R\mathcal O(-1)$）。这就组成 Beilinson 分裂 Verdier 序列
 \[
@@ -199,7 +199,7 @@ Barwick 与 Blumberg–Gepner–Tabuada 将开篇“从 $(-)^\simeq$ 出发的�
 
 这里的次数差来自环路：$\pi_j(\Omega E)=\pi_{j+1}(E)$，所以 $K_1(Q)$ 对应 $K_0(\mathcal A)$，两边的下标同时减一，$K_0(Q)$ 才对应 $K_{-1}(\mathcal A)$。直接从 $\mathcal C^{\omega_1}$ 传下来的对象在 $K_0$ 里仍会因 Eilenberg 骗局归零；正是前面在 $\mathrm{Cat}^{\mathrm{perf}}$ 中取商时所作的**幂等完备化**补入了新的直和项，才让非零的 $K_0(Q)=K_{-1}(\mathcal A)$ 得以出现。
 
-反复迭代 Calkin 商，便定义出 Bass–Thomason–Trobaugh–Schlichting **非连合代数 $K$-理论**（{{< cite TT90 >}} {{< cite Sch06 >}} {{< cite BGT13 "§9" >}}）：
+反复迭代 Calkin 商，便定义出 Bass–Thomason–Trobaugh–Schlichting **{{< wiki "nonconnective-k-theory" "非连合代数 $K$-理论" >}}**（{{< cite TT90 >}} {{< cite Sch06 >}} {{< cite BGT13 "§9" >}}）：
 \[
     \mathbb K(\mathcal A)\;\coloneqq\;\operatorname*{colim}_{n\ge 0}\Omega^n K\!\left(\operatorname{Calk}^n(\mathcal A)\right).
 \]

@@ -1117,7 +1117,7 @@ caption: 生象商与经典集合商对照：在 $\mathsf{An}$ 中按 $\mathbb Z
 \end{tikzpicture}
 
 @ ordinary-category 3
-caption: 同伦范畴反射伴随 $\mathrm{h}\dashv\iota$：经典范畴作为映射生象 $0$-截断的反射满子范畴嵌入小范畴宇宙 $\mathsf{Cat}$¦Homotopy-category reflection $\mathrm{h}\dashv\iota$: ordinary categories embed fully faithfully into $\mathsf{Cat}$ as the reflective subcategory of categories with $0$-truncated mapping animae
+caption: 同伦范畴函子 $\mathrm{h}$ 左伴随于包含函子 $\iota$。普通范畴在 $\mathsf{Cat}$ 中的像恰好由映射生象均静止的范畴组成。¦The homotopy category functor $\mathrm{h}$ is left adjoint to the inclusion $\iota$. Its right adjoint identifies ordinary categories with those in $\mathsf{Cat}$ whose mapping animae are static.
 \begin{tikzcd}[column sep=4.0em]
 \mathsf{Cat} \arrow[r, shift left=0.9ex, "\mathrm{h}"] & \mathsf{Cat}_1 \arrow[l, hook', shift left=0.9ex, "\iota"]
 \end{tikzcd}
@@ -1263,7 +1263,7 @@ caption: 右纤维化的逆向提升机制：固定底箭头 $u\colon b'\to b$ �
 \end{tikzpicture}
 
 @ segal-condition 1
-caption: 二阶 Segal 拉回与复合跨度：可逆限制 $\sigma_2=(d_2,d_0)$ 与内面映射 $d_1$ 诱导同伦复合¦Degree-2 Segal pullback and composition span: invertible $\sigma_2=(d_2,d_0)$ and inner face $d_1$ induce composition
+caption: 用伸展描述复合：可逆限制 $\sigma_2=(d_2,d_0)$ 与内面映射 $d_1$ 诱导同伦复合¦Degree-2 Segal pullback and composition span: invertible $\sigma_2=(d_2,d_0)$ and inner face $d_1$ induce composition
 \begin{tikzcd}[column sep=2.9em, row sep=2.3em]
 X_1 & X_2 \arrow[l, "d_1"'] \arrow[d, "{(d_2,d_0)}", "\simeq"'] & \\
 & X_1 \times_{X_0} X_1 \arrow[ul, dashed, "\circ"'] \arrow[r, "\mathrm{pr}_2"] \arrow[d, "\mathrm{pr}_1"'] \arrow[dr, phantom, "\lrcorner", very near start] & X_1 \arrow[d, "d_1"] \\
@@ -1775,14 +1775,14 @@ caption: 可逆对象的范畴迹复合链：余求值、对称交换与求值�
 \end{tikzcd}
 
 @ sifted-category 1
-caption: 余跨度切片范畴 $\mathcal I_{(i,j)/}$ 的拉回定义：沿共尾对角函子 $\Delta$ 从积范畴下切片 $(\mathcal I\times\mathcal I)_{(i,j)/}$ 拉回切出公共后续阶段¦Pullback definition of the cospan slice $\mathcal I_{(i,j)/}$: pulling back $(\mathcal I\times\mathcal I)_{(i,j)/}$ along the cofinal diagonal $\Delta$ carves out shared subsequent stages
+caption: 余伸展切片范畴 $\mathcal I_{(i,j)/}$ 的拉回定义：沿共尾对角函子 $\Delta$ 从积范畴下切片 $(\mathcal I\times\mathcal I)_{(i,j)/}$ 拉回切出公共后续阶段¦Pullback definition of the cospan slice $\mathcal I_{(i,j)/}$: pulling back $(\mathcal I\times\mathcal I)_{(i,j)/}$ along the cofinal diagonal $\Delta$ carves out shared subsequent stages
 \begin{tikzcd}[column sep=3.6em, row sep=2.4em]
 \mathcal I_{(i,j)/} \arrow[r] \arrow[d] \arrow[dr, phantom, "\lrcorner", very near start] & (\mathcal I \times \mathcal I\!)\;{}_{(i,j)/} \arrow[d] \\
 \mathcal I \arrow[r, "\Delta"'] & \mathcal I \times \mathcal I
 \end{tikzcd}
 
 @ sifted-category 2
-caption: 积偏序集 $[2]\times[2]$ 中的洗牌路径：$\mathbb{\Delta}^{\mathrm{op}}$ 中的余跨度 $[2]\to[4]\leftarrow[2]$ 对应松绿色单调链（水平或竖直单步依赖退化映射），整座格可缩至赭红色始对象 $(0,0)$¦Shuffle path inside the product poset $[2]\times[2]$: a cospan $[2]\to[4]\leftarrow[2]$ in $\mathbb{\Delta}^{\mathrm{op}}$ corresponds to the teal monotone chain (horizontal and vertical steps use degeneracies), and the whole poset contracts to the red initial object $(0,0)$
+caption: 积偏序集 $[2]\times[2]$ 中的洗牌路径：$\mathbb{\Delta}^{\mathrm{op}}$ 中的余伸展 $[2]\to[4]\leftarrow[2]$ 对应松绿色单调链（水平或竖直单步依赖退化映射），整座格可缩至赭红色始对象 $(0,0)$¦Shuffle path inside the product poset $[2]\times[2]$: a cospan $[2]\to[4]\leftarrow[2]$ in $\mathbb{\Delta}^{\mathrm{op}}$ corresponds to the teal monotone chain (horizontal and vertical steps use degeneracies), and the whole poset contracts to the red initial object $(0,0)$
 \begin{tikzpicture}[scale=1.2, >=stealth]
 \fill[teal!8, rounded corners=5pt] (-0.75,-0.58) rectangle (2.82,2.58);
 \foreach \x in {0,1,2} {

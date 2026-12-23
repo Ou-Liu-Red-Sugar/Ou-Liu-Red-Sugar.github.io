@@ -17,7 +17,7 @@ notes	basic-concepts-on-higher-algebra/#operad-over-an-algebraic-pattern	operad
 notes	basic-concepts-on-higher-algebra/#-monoidal-category-and--algebra	symmetric-monoidal-category
 notes	animation-and-animated-rings/#sifted-colimits	sifted-colimit sifted-category
 notes	animation-and-animated-rings/#compact-projective-generation	compact-projective-object
-notes	animation-and-animated-rings/#animation-and-cocompletions	animation sifted-cocompletion
+notes	animation-and-animated-rings/#animation-and-cocompletions	animation sifted-cocompletion static-object
 notes	animation-and-animated-rings/#animated-rings-and-modules	animated-commutative-ring
 notes	from-equations-to-quasi-coherent-modules/#affine-schemes	affine-scheme
 notes	from-equations-to-quasi-coherent-modules/#equation-functors	algebraic-functor
@@ -35,9 +35,14 @@ notes	sheaf-cohomology-as-sheafification/#faithfully-flat-descent	faithfully-fla
 notes	sheaf-cohomology-as-sheafification/#quasi-coherent-sheaves-are-sheaves	quasi-coherent-sheaf
 notes	stable-doldkan-and-descent/#what-is-the-stable-doldkan-correspondence	stable-category simplicial-object
 notes	stable-doldkan-and-descent/#the-cube-lemma-in-stable-categories	cartesian-square
+notes	stable-doldkan-and-descent/#coinitial	span
 notes	stable-doldkan-and-descent/#proof-of-lemma-kan-extension-equivalence	kan-extension
 notes	stable-doldkan-and-descent/#descendable-algebras	descendable-algebra
 notes	stable-doldkan-and-descent/#the-main-result-descendable-barrbeck	monad-and-barr-beck
+notes	from-trace-to-thh/#duality-and-categorical-trace	symmetric-monoidal-category dualizable-object spectrum
+notes	from-trace-to-thh/#trace-in-spans	anima span pullback-category static-anima
+notes	from-trace-to-thh/#cospans-and-commutative-thh	presentable-category simplicial-circle geometric-realization-simplicial sifted-colimit
+notes	from-trace-to-thh/#noncommutative-thh	stable-category
 notes	synthetic-category-theory-and-type-theory/#base-change-and-substitution	pullback-category cartesian-square
 notes	synthetic-category-theory-and-type-theory/#path-objects	anima
 # PDF fragments are physical PDF pages. The landing page links back to each term.

@@ -293,6 +293,13 @@
     "svg": "generated/tikzcd/6a533f35e29a4d50239ccf63229ff73f7664f9ec.svg",
     "updated": "2026-04-24T16:09:09+00:00"
   },
+  "710dcf2a3cc036b5eeb78a58bf72b33bc562f28d": {
+    "kind": "shortcode",
+    "origin": "content/notes/StableDoldKan.md",
+    "source": "\\mathrm{Ch}_{\\geq 0}(\\mathcal{A}) \\ar[r,\"\\mathrm{DK}\"] \\ar[d,\"y\"] & \\mathsf{Fun}(\\mathbb{\\Delta}^{\\mathrm{op}},\\mathcal{A}) \\ar[d,\"y\"]\\\\\n    \\mathrm{Ch}_{\\geq 0}(\\mathcal{A}') \\ar[r,\"\\mathrm{DK}\"] & \\mathsf{Fun}(\\mathbb{\\Delta}^{\\mathrm{op}},\\mathcal{A}').",
+    "svg": "generated/tikzcd/710dcf2a3cc036b5eeb78a58bf72b33bc562f28d.svg",
+    "updated": "2026-12-23T13:44:06+08:00"
+  },
   "71265327568064f649e32082574c1db76778dcd3": {
     "kind": "shortcode",
     "origin": "C:\\Users\\23980\\Documents\\Ou-Liu-Red-Sugar.github.io\\content\\notes\\continuous-k-theory\\algebraic-k-theory.md",

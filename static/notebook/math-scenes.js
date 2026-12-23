@@ -169,6 +169,16 @@ function mount(stage) {
     toggle.setAttribute("aria-label",toggle.title);
     if (visible && !stage.hidden && !document.hidden && (running || transit!==index)) frame = requestAnimationFrame(tick);
   }
+  function sceneText(node, text) {
+    node.textContent = text;
+    if (current !== "delta" && current !== "comm") return;
+    const index = text.indexOf("Δ");
+    if (index < 0) return;
+    const symbol = document.createElement("span");
+    symbol.className = "mn-simplex";
+    symbol.textContent = "Δ";
+    node.replaceChildren(text.slice(0, index), symbol, text.slice(index + 1));
+  }
   function setStep(i, animate=false, manual=false) {
     index = i;
     start = performance.now();
@@ -176,7 +186,7 @@ function mount(stage) {
     previous = transit;
     if (!animate || reduce.matches || current==="probability") transit = i;
     const instruction=Array.isArray(config.prompt)?config.prompt[i]:config.prompt;
-    stage.querySelector(".mn-copy p").textContent = instruction;
+    sceneText(stage.querySelector(".mn-copy p"), instruction);
     progress.textContent = config.title ? config.title : "";
     progress.hidden = !config.title;
     const formula=stage.querySelector(".mn-formula");
@@ -187,7 +197,7 @@ function mount(stage) {
       canvas.dataset.steps=config.choices[i];
     }
     const line = Array.isArray(config.caption) ? config.caption[i] : config.caption;
-    caption.querySelector("span").textContent = line;
+    sceneText(caption.querySelector("span"), line);
     canvas.setAttribute("aria-label",instruction+" "+(current==="probability" ? "n = "+config.choices[i]+", Δx = "+config.formula[i]+". " : "")+line);
     [...controls.children].forEach((b,j) => b.setAttribute("aria-pressed",String(i === j)));
     draw();

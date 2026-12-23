@@ -45,6 +45,10 @@ def build():
         metrics[source] = (width, round(bounds.bounds[0]))
         cmap[codepoint] = source
 
+    # MathJax 4 CHTML uses bold capital Delta as its fallback for the
+    # double-struck variant. Only that explicit variant uses this face.
+    cmap[0x1D6AB] = cmap[0x0394]
+
     builder = FontBuilder(1000, isTTF=False)
     builder.setupGlyphOrder(list(metrics))
     builder.setupCharacterMap(cmap)

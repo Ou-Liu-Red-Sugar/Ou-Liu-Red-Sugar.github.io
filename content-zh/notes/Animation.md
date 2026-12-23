@@ -50,7 +50,7 @@ comments: true
 \[
     \Fun^\times(\mathsf{FinFree}^{\mathrm{op}},\mathsf{Set})\xrightarrow{\;\sim\;}\mathsf{Grp}.
 \]
-将 $\mathsf{FinFree}$ 分别替换为有限集范畴 $\mathsf{FinSet}$、有限变元整系数多项式环范畴 $\mathsf{fPoly}$、环 $R$ 上的有限秩自由模范畴或域 $k$ 上的有限生成自由 Lie 代数范畴，同样的有限乘积条件（即 Lawvere 代数理论，可与[《高阶代数的基本概念》](/zh/notes/basic-concepts-on-higher-algebra/#segal-object)中的 Segal 条件对照）便分别编码了集合、交换环、$R$-模与 Lie 代数。一旦把靶范畴从集合范畴 $\mathsf{Set}$ 换成生象范畴 $\mathsf{An}$，这套视角就会直接通向高阶代数中的**生象化**（animation）。
+将 $\mathsf{FinFree}$ 分别替换为有限集范畴 $\mathsf{FinSet}$、有限变元整系数多项式环范畴 $\mathsf{fPoly}$、环 $R$ 上的有限秩自由模范畴或域 $k$ 上的有限生成自由 Lie 代数范畴，同样的有限乘积条件（即 Lawvere 代数理论，可与[《高阶代数的基本概念》](/zh/notes/basic-concepts-on-higher-algebra/#segal-object)中的 Segal 条件对照）便分别编码了集合、交换环、$R$-模与 Lie 代数。一旦把靶范畴从集合范畴 $\mathsf{Set}$ 换成生象范畴 $\mathsf{An}$，这套视角就会直接通向高阶代数中的<strong>{{< wiki "animation" "生象化" >}}</strong>（animation）。
 
 ## 乘积预层与筛余极限 {#sifted-colimits}
 
@@ -59,7 +59,7 @@ comments: true
 ### 筛范畴与 $1$-筛余完备化 {#1-sifted-cocompletion}
 
 {{< definition id="def-sifted-cat" title="筛范畴与筛余极限" >}}
-一个 $1$-范畴 $\mathcal I$ 称为**筛范畴**（sifted category），是指 $\mathcal I$ 非空，且对角函子 $\Delta\colon\mathcal I\to\mathcal I\times\mathcal I$ 共尾（cofinal）：对任意 $(i,j)\in\mathcal I\times\mathcal I$，逗号范畴 $((i,j)\downarrow\Delta)$ 非空且连通。以筛范畴为指标图式所取的余极限称为**筛余极限**（sifted colimit）。
+一个 $1$-范畴 $\mathcal I$ 称为<strong>{{< wiki "sifted-category" "筛范畴" >}}</strong>（sifted category），是指 $\mathcal I$ 非空，且对角函子 $\Delta\colon\mathcal I\to\mathcal I\times\mathcal I$ 共尾（cofinal）：对任意 $(i,j)\in\mathcal I\times\mathcal I$，逗号范畴 $((i,j)\downarrow\Delta)$ 非空且连通。以筛范畴为指标图式所取的余极限称为<strong>{{< wiki "sifted-colimit" "筛余极限" >}}</strong>（sifted colimit）。
 {{< /definition >}}
 
 这两个条件分别管住零元积与二元积，使集合范畴中的筛余极限恰好与一切有限乘积交换。非空性保证常值单点图式的余极限仍是单点 $\operatorname*{colim}_{\mathcal I}\ast\cong\ast$（空图式的余极限是空集 $\varnothing$，会破坏零元积）；对角共尾性则对任意图式 $X,Y\colon\mathcal I\to\mathsf{Set}$ 给出自然双射
@@ -75,7 +75,7 @@ comments: true
 其中第二步用到了 $\mathsf{Set}$ 中笛卡尔积对每个变量保持一切余极限。
 
 {{< definition id="def-sInd" title="1-筛余完备化" >}}
-设 $\mathcal C$ 是带有限余积的 $1$-范畴，记 $y\colon\mathcal C\hookrightarrow\mathsf{PShv}_{\mathsf{Set}}(\mathcal C)$ 为 Yoneda 嵌入。$\mathcal C$ 的 **$1$-筛余完备化** $1\text{-}\mathsf{sInd}(\mathcal C)\subseteq\mathsf{PShv}_{\mathsf{Set}}(\mathcal C)$ 定义为包含本质像 $y(\mathcal C)$ 且对小筛余极限封闭的最小全子范畴。
+设 $\mathcal C$ 是带有限余积的 $1$-范畴，记 $y\colon\mathcal C\hookrightarrow\mathsf{PShv}_{\mathsf{Set}}(\mathcal C)$ 为 Yoneda 嵌入。$\mathcal C$ 的 **$1$-{{< wiki "sifted-cocompletion" "筛余完备化" >}}** $1\text{-}\mathsf{sInd}(\mathcal C)\subseteq\mathsf{PShv}_{\mathsf{Set}}(\mathcal C)$ 定义为包含本质像 $y(\mathcal C)$ 且对小筛余极限封闭的最小全子范畴。
 {{< /definition >}}
 
 对任意可表预层 $y(X)=\Hom_{\mathcal C}(-,X)$，余积的泛性质直接给出 $\Hom_{\mathcal C}(A\sqcup B,X)\cong\Hom_{\mathcal C}(A,X)\times\Hom_{\mathcal C}(B,X)$，即 $y(X)\in\Fun^\times(\mathcal C^{\mathrm{op}},\mathsf{Set})$。又因 $\mathsf{PShv}_{\mathsf{Set}}(\mathcal C)$ 中的余极限逐点在 $\mathsf{Set}$ 中计算，若一族预层沿筛范畴 $\mathcal I$ 取余极限 $F=\operatorname*{colim}_{i\in\mathcal I}F_i$ 且每个 $F_i$ 都保持有限乘积，筛余极限与有限乘积交换便给出
@@ -132,7 +132,7 @@ comments: true
 
 {{< definition id="def-cp" title="紧投射对象与紧投射生成范畴" >}}
 设 $\mathcal D$ 是具备小筛余极限的 $1$-范畴。
-- 若 $\Hom_{\mathcal D}(P,-)\colon\mathcal D\to\mathsf{Set}$ 保持反射余等化子，称 $P\in\mathcal D$ 在反射意义下**投射**（在 $\mathsf{Grp}$、$\mathsf{CRing}$、$\mathsf{Mod}_R$ 等正则代数范畴中，正规满射皆为核对的反射余等化子，该条件与通常的满射提升投射性一致）；若同时保持滤过余极限（即紧对象），则由 {{< thmref "prop-sInd-decomp" >}} 等价于 $\Hom_{\mathcal D}(P,-)$ 保持一切小筛余极限，称 $P$ 为**紧投射对象**（compact projective object）。记全体紧投射对象构成的全子范畴为 $\mathcal D^{\mathrm{cp}}$。
+- 若 $\Hom_{\mathcal D}(P,-)\colon\mathcal D\to\mathsf{Set}$ 保持反射余等化子，称 $P\in\mathcal D$ 在反射意义下**投射**（在 $\mathsf{Grp}$、$\mathsf{CRing}$、$\mathsf{Mod}_R$ 等正则代数范畴中，正规满射皆为核对的反射余等化子，该条件与通常的满射提升投射性一致）；若同时保持滤过余极限（即紧对象），则由 {{< thmref "prop-sInd-decomp" >}} 等价于 $\Hom_{\mathcal D}(P,-)$ 保持一切小筛余极限，称 $P$ 为<strong>{{< wiki "compact-projective-object" "紧投射对象" >}}</strong>（compact projective object）。记全体紧投射对象构成的全子范畴为 $\mathcal D^{\mathrm{cp}}$。
 - 若 $\mathcal D^{\mathrm{cp}}$ 本质小，且由 {{< thmref "prop-universal-sifted" >}} 延拓出的典范函子 $1\text{-}\mathsf{sInd}(\mathcal D^{\mathrm{cp}})\to\mathcal D$ 为范畴等价，则称 $\mathcal D$ 是**紧投射生成**的（compactly projectively generated）。
 {{< /definition >}}
 
@@ -166,11 +166,11 @@ comments: true
 若紧投射对象由其中带有限余积的小子范畴 $\mathcal C_0\subseteq\mathcal C^{\mathrm{cp}}$ 经回缩生成（如自由对象之于紧投射对象），由于生象范畴幂等完备，$\Fun^\times(\mathcal C_0^{\mathrm{op}},\mathsf{An})$ 与 $\Fun^\times((\mathcal C^{\mathrm{cp}})^{\mathrm{op}},\mathsf{An})$ 通过限制自然等价。
 {{< /definition >}}
 
-取 $\mathcal C=\mathsf{Set}$（此时 $\mathsf{Set}^{\mathrm{cp}}=\mathsf{FinSet}$），有限集是单点的有限余积，保持有限乘积的函子 $\mathsf{FinSet}^{\mathrm{op}}\to\mathsf{An}$ 完全由单点处的取值决定，立刻给出 $\mathsf{Ani}(\mathsf{Set})\simeq\mathsf{An}$。对一般紧投射生成的 $\mathcal C$，生象的连通分支与 $0$-截断嵌入构成伴随 $\pi_0\dashv\iota\colon\mathsf{Set}\hookrightarrow\mathsf{An}$；两者皆保持有限乘积，逐点作用便给出伴随对
+取 $\mathcal C=\mathsf{Set}$（此时 $\mathsf{Set}^{\mathrm{cp}}=\mathsf{FinSet}$），有限集是单点的有限余积，保持有限乘积的函子 $\mathsf{FinSet}^{\mathrm{op}}\to\mathsf{An}$ 完全由单点处的取值决定，立刻给出 $\mathsf{Ani}(\mathsf{Set})\simeq\mathsf{An}$。对一般紧投射生成的 $\mathcal C$，连通分支函子与把集合看作静止生象的嵌入构成伴随 $\pi_0\dashv\iota\colon\mathsf{Set}\hookrightarrow\mathsf{An}$；两者皆保持有限乘积，逐点作用便给出伴随对
 \[
     \pi_0\colon\mathsf{Ani}(\mathcal C)\rightleftarrows\mathcal C:\!\iota,
 \]
-其中 $\iota$ 全忠实，其本质像恰好是 $\mathsf{Ani}(\mathcal C)$ 中全体**静止**（static，即各取值生象均为 $0$-截断）的对象。
+其中 $\iota$ 全忠实，其本质像恰好是 $\mathsf{Ani}(\mathcal C)$ 中的<strong>{{< wiki "static-object" "静止对象" >}}</strong>（static objects），也就是取值均为静止生象的预层。
 
 ### 各种余完备化与互补类 {#cocompletions-and-complements}
 
@@ -195,7 +195,7 @@ comments: true
 设 $\mathcal C$ 为小范畴，取 $\mathcal K=\varnothing$：
 1. **预层范畴**：取 $\mathcal K'=\mathrm{all}$，得 $\mathcal P^{\mathrm{all}}(\mathcal C)=\mathsf{PShv}(\mathcal C)$。
 2. **Ind-完备化**：对正则基数 $\kappa$，取 $\mathcal K'=\{\kappa\text{-滤过范畴}\}$，得 $\mathcal P^{\mathcal K'}(\mathcal C)=\mathsf{Ind}_\kappa(\mathcal C)$（$\kappa=\omega$ 时简记为 $\mathsf{Ind}(\mathcal C)$）。
-3. **筛余完备化**：取 $\mathcal K'=\{\text{筛范畴}\}$，得 $\mathcal P^{\mathcal K'}(\mathcal C)=\mathsf{sInd}(\mathcal C)$。在 $\infty$-范畴中，反射余等化子的角色升级为单纯对象的几何实现（$\Delta^{\mathrm{op}}$-余极限），筛余极限分解为滤过余极限与几何实现，因此改取 $\mathcal K'=\{\Delta^{\mathrm{op}}\}\cup\{\text{滤过范畴}\}$ 给出完全相同的 $\mathsf{sInd}(\mathcal C)$ {{< cite HTT "Prop. 5.5.8.13, Prop. 5.5.8.15" >}}。
+3. **筛余完备化**：取 $\mathcal K'=\{\text{筛范畴}\}$，得 $\mathcal P^{\mathcal K'}(\mathcal C)=\mathsf{sInd}(\mathcal C)$。在 $\infty$-范畴中，反射余等化子的角色升级为单纯对象的几何实现（$\mathbb{\Delta}^{\mathrm{op}}$-余极限），筛余极限分解为滤过余极限与几何实现，因此改取 $\mathcal K'=\{\mathbb{\Delta}^{\mathrm{op}}\}\cup\{\text{滤过范畴}\}$ 给出完全相同的 $\mathsf{sInd}(\mathcal C)$ {{< cite HTT "Prop. 5.5.8.13, Prop. 5.5.8.15" >}}。
 4. **幂等完备化**：取 $\mathcal K'=\{\mathsf{Idem}\}$，得幂等完备化 $\mathcal C^{\mathrm{idem}}=\mathcal P^{\{\mathsf{Idem}\}}(\mathcal C)$ {{< cite HTT "§4.4.5" >}}。此处先由推出方块构造万有回缩范畴 $\mathsf{Ret}$：
 {{< tikzcd width="220" alt="将 2-单形的边 0 到 2 坍缩为单点，得到万有回缩范畴 Ret" >}}
 \{0 < 2\} \ar[r] \ar[d] \ar[dr,phantom,very near end,"\ulcorner"] & {[2]} \ar[d] \\
@@ -242,12 +242,12 @@ X \ar[r,"f"] \ar[d] \ar[dr,phantom,very near end,"\ulcorner"] & Y \ar[d] \\
 {{< proposition id="prop-derived-vs-ani" title="投射对象上的几何实现与生象化" >}}
 设 $\mathcal A$ 是带足够投射对象的小 Abel 范畴，记 $\mathcal A_{\mathrm{proj}}\subseteq\mathcal A$ 为投射对象构成的全子范畴。则连合导出范畴等价于在 $\mathcal A_{\mathrm{proj}}$ 上自由添入几何实现 {{< cite HA "Lem. 1.3.3.17" >}}：
 \[
-    \mathsf D_{\ge 0}(\mathcal A)\simeq\mathcal P^{\{\Delta^{\mathrm{op}}\}}(\mathcal A_{\mathrm{proj}}).
+    \mathsf D_{\ge 0}(\mathcal A)\simeq\mathcal P^{\{\mathbb{\Delta}^{\mathrm{op}}\}}(\mathcal A_{\mathrm{proj}}).
 \]
 另一方面，令 $\mathcal A^\wedge\coloneqq 1\text{-}\mathsf{sInd}(\mathcal A_{\mathrm{proj}})$ 为其紧投射生成的 $1$-筛余闭包，则
 \[
     \mathsf{Ani}(\mathcal A^\wedge)\simeq\mathsf{sInd}(\mathcal A_{\mathrm{proj}})
-      \simeq\mathcal P^{\{\Delta^{\mathrm{op}}\}\cup\{\text{滤过范畴}\}}(\mathcal A_{\mathrm{proj}})
+      \simeq\mathcal P^{\{\mathbb{\Delta}^{\mathrm{op}}\}\cup\{\text{滤过范畴}\}}(\mathcal A_{\mathrm{proj}})
       \simeq\mathsf{Ind}\bigl(\mathsf D_{\ge 0}(\mathcal A)\bigr).
 \]
 {{< /proposition >}}
@@ -302,7 +302,7 @@ X \ar[r,"f"] \ar[d] \ar[dr,phantom,very near end,"\ulcorner"] & Y \ar[d] \\
 将生象化施用于交换环范畴 $\mathsf{CRing}$，它的紧投射生成元由整系数有限变元多项式环构成的范畴 $\mathsf{fPoly}\subseteq\mathsf{CRing}$（对象为 $\mathbb Z[x_1,\ldots,x_n]$，有限余积为张量积 $\mathbb Z[x_1,\ldots,x_m]\otimes_{\mathbb Z}\mathbb Z[y_1,\ldots,y_n]\cong\mathbb Z[x_1,\ldots,x_m,y_1,\ldots,y_n]$）经回缩生成。
 
 {{< definition id="def-ancring" title="生象交换环" >}}
-**生象交换环**（animated commutative ring，简称**生象环**）是指保持有限乘积的反变函子
+**{{< wiki "animated-commutative-ring" "生象交换环" >}}**（animated commutative ring，简称**生象环**）是指保持有限乘积的反变函子
 \[
     A\colon\mathsf{fPoly}^{\mathrm{op}}\longrightarrow\mathsf{An}.
 \]

@@ -96,6 +96,28 @@ async function checkReturn(page, target, end = false) {
   await layout(page);
 }
 
+async function inlineNote(page) {
+  // The section list and the word in the sentence share a preview, but
+  // returning from the word must target that exact place in the paragraph.
+  const lang = page.viewportSize().width < 700 ? "zh" : "en";
+  const note = "/" + lang + "/notes/from-trace-to-thh/";
+  await visit(page, note);
+  const link = page.locator(".post-content #term-span");
+  assert.equal(await page.locator('[data-ref="wiki-span"]').count(), 1);
+  await link.click();
+  const entry = page.locator("#reference-content .reference-open");
+  await entry.waitFor();
+  assert.equal(await page.locator("#reference-content .m-preview").count(), 1);
+  await entry.click();
+  await page.locator(".m-return:visible").waitFor();
+  assert.equal(new URL(page.url()).pathname, "/" + lang + "/wiki/span/");
+  await checkReturn(page, note + "#term-span");
+  await page.waitForFunction(() => {
+    const rect = document.getElementById("term-span").getBoundingClientRect();
+    return rect.top >= 0 && rect.bottom <= innerHeight && rect.width > 0;
+  });
+}
+
 async function reading(page) {
   const nb = "/zh/notebook/capital-allocation-incentives-per-share/";
   await visit(page, nb);
@@ -228,7 +250,7 @@ async function directory(page) {
     for (const width of [390, 1150]) {
       const page = await open(browser, width, errors);
       page.setDefaultNavigationTimeout(25000);
-      for (const test of [directory, reading, fieldnotes, glossary, previewMath]) {
+      for (const test of [directory, reading, inlineNote, fieldnotes, glossary, previewMath]) {
         try {
           await test(page);
           console.log(wk ? "WebKit" : "Chromium", width, test.name, "OK");

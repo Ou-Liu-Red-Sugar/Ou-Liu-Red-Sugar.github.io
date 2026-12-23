@@ -42,3 +42,16 @@
 @media print {
   .wk-lookup,.b-edition .b-text .b-gloss li>a.wk-gloss-link {display:none}
 }
+
+/* Terms stay in the sentence and share the existing reference panel. */
+.math-reader .post-content a.wk-inline {
+  color:var(--accent); font-weight:inherit; border:0; box-shadow:none;
+  text-decoration:underline dotted; text-decoration-thickness:1px;
+  text-decoration-color:var(--accent-line); text-underline-offset:.22em;
+}
+.math-reader .post-content a.wk-inline:is(:hover,:focus-visible,[aria-expanded="true"],:target) {
+  text-decoration-style:solid; text-decoration-color:currentColor;
+}
+.math-reader .post-content a.wk-inline:focus-visible {
+  outline:2px solid currentColor; outline-offset:3px;
+}
