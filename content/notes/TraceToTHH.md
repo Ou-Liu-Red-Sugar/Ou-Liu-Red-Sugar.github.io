@@ -1,17 +1,18 @@
 ---
-title: "From the Linear-Algebraic Trace to Topological Hochschild Homology"
+title: "From the Linear-Algebraic Trace to THH and TC"
 slug: from-trace-to-thh
 date: 2026-12-23
 lastmod: 2026-12-23
 isCJKLanguage: false
 math: true
 draft: false
-description: "Rewriting the trace of a matrix as the composite of coevaluation and evaluation in a symmetric monoidal category; passing to Span(C) for universal dualisability produces the circle cotensor X^{S¹}, translating spectral geometry Aff_{E∞} = CAlg(Sp)ᵒᵖ to Cospan(C) produces S¹ ⊙ X, and setting C = CAlg(Sp) yields Topological Hochschild Homology."
+description: "Rewriting the trace of a matrix via duality in a symmetric monoidal category; computing the circle power X^{S¹} in Span(C), passing via spectral algebraic geometry Aff_{E∞} = CAlg(Sp)ᵒᵖ to Cospan(C) for commutative THH(A) ≃ S¹ ⊙ A, extending to noncommutative ring spectra via the Lurie tensor product on Pr^L_st, and arriving at Topological Cyclic Homology TC from rotations and finite covers of S¹."
 tags:
   - Categorical Trace
   - Dualisable Objects
   - Span Categories
   - Topological Hochschild Homology
+  - Topological Cyclic Homology
   - Higher Algebra
 categories:
   - Mathematics
@@ -59,22 +60,22 @@ Evaluation kills all off-diagonal pairs and sums along the diagonal, recovering 
 Because this composite uses only the tensor product, unit object, duality pairings and symmetry braiding, it carries over verbatim to any symmetric monoidal category (for the general operadic framework of monoidal categories, see [Basic Concepts of Higher Algebra](/en/notes/basic-concepts-on-higher-algebra/#-monoidal-category-and--algebra)). From here on, "category" means $\infty$-category unless stated otherwise; $\mathsf{An}$ denotes the category of anima (spaces), $\mathrm{Sp}$ spectra, $\mathbb S$ the sphere spectrum, and $\Map$ mapping anima.
 
 {{< definition id="def-categorical-trace" title="Dualisable objects and categorical trace" >}}
-Let $(\mathcal M,\otimes,\mathbf 1)$ be a symmetric monoidal category with symmetry equivalence $\sigma_{A,B}\colon A\otimes B\xrightarrow{\sim}B\otimes A$. An object $X\in\mathcal M$ is **dualisable** if there exist a dual object $X^\vee\in\mathcal M$ together with coevaluation and evaluation morphisms
+Let $(\mathcal M,\otimes,\mathbb{1})$ be a symmetric monoidal category with symmetry equivalence $\sigma_{A,B}\colon A\otimes B\xrightarrow{\sim}B\otimes A$. An object $X\in\mathcal M$ is **dualisable** if there exist a dual object $X^\vee\in\mathcal M$ together with coevaluation and evaluation morphisms
 \[
-    \operatorname{coev}_X\colon\mathbf 1\longrightarrow X^\vee\otimes X,
+    \operatorname{coev}_X\colon\mathbb{1}\longrightarrow X^\vee\otimes X,
     \qquad
-    \operatorname{ev}_X\colon X\otimes X^\vee\longrightarrow\mathbf 1,
+    \operatorname{ev}_X\colon X\otimes X^\vee\longrightarrow\mathbb{1},
 \]
 such that the two triangle composites
 \[
-    X\simeq X\otimes\mathbf 1\xrightarrow{\;\id_X\otimes\operatorname{coev}_X\;}X\otimes X^\vee\otimes X\xrightarrow{\;\operatorname{ev}_X\otimes\id_X\;}\mathbf 1\otimes X\simeq X,
+    X\simeq X\otimes\mathbb{1}\xrightarrow{\;\id_X\otimes\operatorname{coev}_X\;}X\otimes X^\vee\otimes X\xrightarrow{\;\operatorname{ev}_X\otimes\id_X\;}\mathbb{1}\otimes X\simeq X,
 \]
 \[
-    X^\vee\simeq\mathbf 1\otimes X^\vee\xrightarrow{\;\operatorname{coev}_X\otimes\id_{X^\vee}\;}X^\vee\otimes X\otimes X^\vee\xrightarrow{\;\id_{X^\vee}\otimes\operatorname{ev}_X\;}X^\vee\otimes\mathbf 1\simeq X^\vee
+    X^\vee\simeq\mathbb{1}\otimes X^\vee\xrightarrow{\;\operatorname{coev}_X\otimes\id_{X^\vee}\;}X^\vee\otimes X\otimes X^\vee\xrightarrow{\;\id_{X^\vee}\otimes\operatorname{ev}_X\;}X^\vee\otimes\mathbb{1}\simeq X^\vee
 \]
-are homotopic to $\id_X$ and $\id_{X^\vee}$, respectively {{< cite HA "§4.6.1" >}}. For any endomorphism $f\colon X\to X$ of a dualisable object, its **categorical trace** $\operatorname{tr}(f)\in\Map_{\mathcal M}(\mathbf 1,\mathbf 1)$ is the composite
+are homotopic to $\id_X$ and $\id_{X^\vee}$, respectively {{< cite HA "§4.6.1" >}}. For any endomorphism $f\colon X\to X$ of a dualisable object, its **categorical trace** $\operatorname{tr}(f)\in\Map_{\mathcal M}(\mathbb{1},\mathbb{1})$ is the composite
 \[
-    \operatorname{tr}(f)\colon\mathbf 1\xrightarrow{\;\operatorname{coev}_X\;}X^\vee\otimes X\xrightarrow{\;\id_{X^\vee}\otimes f\;}X^\vee\otimes X\xrightarrow{\;\sigma_{X^\vee,X}\;}X\otimes X^\vee\xrightarrow{\;\operatorname{ev}_X\;}\mathbf 1.
+    \operatorname{tr}(f)\colon\mathbb{1}\xrightarrow{\;\operatorname{coev}_X\;}X^\vee\otimes X\xrightarrow{\;\id_{X^\vee}\otimes f\;}X^\vee\otimes X\xrightarrow{\;\sigma_{X^\vee,X}\;}X\otimes X^\vee\xrightarrow{\;\operatorname{ev}_X\;}\mathbb{1}.
 \]
 {{< /definition >}}
 
@@ -129,17 +130,17 @@ are homotopic to $\id_X$ and $\id_{X^\vee}$, respectively {{< cite HA "§4.6.1" 
 \end{scope}
 {{< /tikz >}}
 
-In plain vector spaces $\mathsf{Vect}_k$, $\sigma_{V^\vee,V}(\varphi\otimes v)=v\otimes\varphi$ carries no sign, making it easy to overlook that $\operatorname{coev}_X$ and $\operatorname{ev}_X$ order their factors oppositely and require a crossing $\sigma_{X^\vee,X}$ to close. Once we pass to graded vector spaces, chain complexes $\mathrm{Ch}(k)$, or the higher-categorical incarnation of abelian groups $\mathsf{Ab}$—the symmetric monoidal category of spectra $(\mathrm{Sp},\otimes,\mathbb S)$—the braiding $\sigma$ introduces the Koszul sign $(-1)^d$ in degree $d$. Dualisable objects in $(\mathrm{Sp},\otimes,\mathbb S)$ are finite spectra $\mathrm{Sp}^\omega$, and on the suspension spectrum $\Sigma^\infty_+ K$ of any finite anima $K$, that single crossing supplies the alternating signs turning $\operatorname{tr}(\id_{\Sigma^\infty_+ K})\in\pi_0\Map_{\mathrm{Sp}}(\mathbb S,\mathbb S)=\pi_0(\mathbb S)\cong\mathbb Z$ into the Euler characteristic $\chi(K)$ {{< cite DP80 >}}.
+In plain vector spaces $\mathsf{Vect}_k$, $\sigma_{V^\vee,V}(\varphi\otimes v)=v\otimes\varphi$ carries no sign, making it easy to overlook that $\operatorname{coev}_X$ and $\operatorname{ev}_X$ order their factors oppositely and require a factor swap $\sigma_{X^\vee,X}$ to close. Once we pass to graded vector spaces, chain complexes $\mathrm{Ch}(k)$, or the higher-categorical incarnation of abelian groups $\mathsf{Ab}$—the symmetric monoidal category of spectra $(\mathrm{Sp},\otimes,\mathbb S)$—the braiding $\sigma$ introduces the Koszul sign $(-1)^d$ in degree $d$. Dualisable objects in $(\mathrm{Sp},\otimes,\mathbb S)$ are finite spectra $\mathrm{Sp}^\omega$, and on the suspension spectrum $\Sigma^\infty_+ K$ of any finite anima $K$, that single crossing supplies the alternating signs turning $\operatorname{tr}(\id_{\Sigma^\infty_+ K})\in\pi_0\Map_{\mathrm{Sp}}(\mathbb S,\mathbb S)=\pi_0(\mathbb S)\cong\mathbb Z$ into the Euler characteristic $\chi(K)$ {{< cite DP80 >}}.
 
 ## Trace in span categories and circle powers {#trace-in-spans}
 
 Leaving additive and stable categories altogether, what geometric shape does categorical trace take on anima $\mathsf{An}$, or on a general non-additive category $\mathcal C$?
 
-Testing the Cartesian monoidal structure $(\mathcal C,\times,\ast)$ directly—where $\mathcal C$ has finite products and terminal unit $\ast$—runs into an immediate obstruction. Because $\ast$ is terminal, any candidate evaluation $\operatorname{ev}_X\colon X\times X^\vee\to\ast$ must be the unique terminal projection up to contractible choice. The first triangle composite
+Testing the product symmetric monoidal structure $(\mathcal C,\times,\ast)$ directly—where $\mathcal C$ has finite products and terminal unit $\ast$—runs into an immediate obstruction. Because $\ast$ is terminal, any candidate evaluation $\operatorname{ev}_X\colon X\times X^\vee\to\ast$ is the unique terminal projection up to contractible choice. The first triangle composite
 \[
     X\simeq X\times\ast\xrightarrow{\;\id_X\times\operatorname{coev}_X\;}X\times X^\vee\times X\xrightarrow{\;\operatorname{ev}_X\times\id_X\;}\ast\times X\simeq X
 \]
-therefore discards the first two factors and factors through $\ast$ as $X\to\ast\to X$. For this composite to be homotopic to $\id_X$, $X$ must be a retract of $\ast$, forcing $X\simeq\ast$. In any Cartesian monoidal category $(\mathcal C,\times,\ast)$, the terminal object is the only dualisable object.
+therefore discards the first two factors and factors through $\ast$ as $X\to\ast\to X$. Requiring this composite to be homotopic to $\id_X$ exhibits $X$ as a retract of $\ast$, forcing $X\simeq\ast$. In any product monoidal category $(\mathcal C,\times,\ast)$, the terminal object is the only dualisable object.
 
 The missing arrows are already visible inside $\mathcal C$: the terminal map $p\colon X\to\ast$ and the diagonal $\Delta\colon X\to X\times X$ provide half of $\operatorname{coev}_X$ and $\operatorname{ev}_X$, while the other half requires reversing $p$ in $\operatorname{coev}_X$ and reversing $\Delta$ in $\operatorname{ev}_X$. Passing to the **span category** $\mathsf{Span}(\mathcal C)$ formally adjoins backward legs precisely so that every object becomes dualisable.
 
@@ -147,7 +148,7 @@ Let $\mathcal C$ be a category admitting finite limits (pullbacks and a terminal
 \[
     X\xleftarrow{\;s\;}Z\xrightarrow{\;t\;}Y,
 \]
-and composition of $X\leftarrow Z\rightarrow Y$ with $Y\leftarrow W\rightarrow U$ is given by the pullback $Z\times_Y W$ in $\mathcal C$ {{< cite Bar17 "§3" >}} {{< cite Hau18 "§5" >}}. Because Cartesian product $\times$ in $\mathcal C$ preserves pullbacks, it induces a symmetric monoidal structure $(\mathsf{Span}(\mathcal C),\times,\ast)$ with unit $\ast$. Inside $\mathsf{Span}(\mathcal C)$, $\ast$ is no longer terminal: a span $\ast\leftarrow Z\rightarrow\ast$ is simply an object $Z\in\mathcal C$, giving
+and composition of $X\leftarrow Z\rightarrow Y$ with $Y\leftarrow W\rightarrow U$ is given by the pullback $Z\times_Y W$ in $\mathcal C$ {{< cite Bar17 "§3" >}} {{< cite Hau18 "§5" >}}. Because the product $\times$ in $\mathcal C$ preserves pullbacks, it induces a symmetric monoidal structure $(\mathsf{Span}(\mathcal C),\times,\ast)$ with unit $\ast$. Inside $\mathsf{Span}(\mathcal C)$, $\ast$ is no longer terminal: a span $\ast\leftarrow Z\rightarrow\ast$ is simply an object $Z\in\mathcal C$, giving
 \[
     \Map_{\mathsf{Span}(\mathcal C)}(\ast,\ast)\;\simeq\;\mathcal C^\simeq.
 \]
@@ -194,18 +195,14 @@ Taking $\mathcal C=\mathsf{An}$, cotensors are mapping anima, so we immediately 
 \]
 and embedding an ordinary morphism $f\colon X\to X$ as the forward span $X\xleftarrow{\id_X}X\xrightarrow{f}X$ yields the homotopy fixed-point anima $\operatorname{tr}(f)\simeq X\times_{(\id_X,f),\,X\times X,\,\Delta}X=\mathcal L_f X$. By contrast, in an ordinary $1$-category such as $\mathcal C=\mathsf{Set}$, mapping spaces are $0$-truncated (discrete), so every map out of the connected anima $S^1$ is constant and $X^{S^1}$ collapses back to $X$ (whose cardinality $|X|$ on finite sets recovers dimension). The circle $S^1$ was present in categorical trace all along; $1$-categories simply truncated away the higher self-homotopies along the diagonal.
 
-## From spectral geometry back to algebra: cospans and circle tensoring {#cospans-and-circle-tensoring}
+## Spectral geometry, cospans, and commutative $\mathrm{THH}$ {#cospans-and-commutative-thh}
 
 Moving from plain anima to algebraic geometry and **spectral algebraic geometry**, affine geometric objects are defined as the opposite category of algebras: just as classical affine schemes form $\mathsf{Aff}=\mathsf{CRing}^{\mathrm{op}}$ (see [From Solutions of Equations to Quasi-Coherent Modules](/en/notes/from-equations-to-quasi-coherent-modules/)), affine $\mathbb E_\infty$-schemes form the opposite category of commutative ring spectra, $\mathsf{Aff}_{\mathbb E_\infty}\coloneqq\mathrm{CAlg}(\mathrm{Sp})^{\mathrm{op}}$. Running the span trace of {{< thmref "prop-span-trace" >}} on a geometric category $\mathcal G=\mathcal C^{\mathrm{op}}$ and rewriting the diagrams on the algebraic side $\mathcal C$ turns spans directly into **cospans**:
 \[
     \mathsf{Span}(\mathcal C^{\mathrm{op}})\;\simeq\;\mathsf{Cospan}(\mathcal C).
 \]
 
-Concretely, let $\mathcal C$ be a category admitting finite colimits (pushouts and an initial object $\varnothing$). In the **cospan category** $\mathsf{Cospan}(\mathcal C)$, morphisms from $X$ to $Y$ are cospans
-\[
-    X\xrightarrow{\;i\;}Z\xleftarrow{\;j\;}Y,
-\]
-composed via pushouts $Z\sqcup_Y W$ in $\mathcal C$. Finite products and the terminal object on the geometric side $\mathcal C^{\mathrm{op}}$ become finite coproducts $\sqcup$ and the initial object $\varnothing$ in $\mathcal C$, endowing $\mathsf{Cospan}(\mathcal C)$ with the symmetric monoidal structure $(\mathsf{Cospan}(\mathcal C),\sqcup,\varnothing)$ where $\Map_{\mathsf{Cospan}(\mathcal C)}(\varnothing,\varnothing)\simeq\mathcal C^\simeq$. Writing $\eta_X\colon\varnothing\to X$ for the unique initial morphism and $\nabla\colon X\sqcup X\to X$ for the codiagonal fold morphism, every $X\in\mathcal C$ is self-dual ($X^\vee=X$) via
+Concretely, let $\mathcal C$ be a category admitting finite colimits (pushouts and an initial object $\varnothing$). In the **cospan category** $\mathsf{Cospan}(\mathcal C)$, morphisms from $X$ to $Y$ are cospans $X\xrightarrow{i}Z\xleftarrow{j}Y$, composed via pushouts $Z\sqcup_Y W$ in $\mathcal C$. Finite products and the terminal object on the geometric side $\mathcal C^{\mathrm{op}}$ become finite coproducts $\sqcup$ and the initial object $\varnothing$ in $\mathcal C$, endowing $\mathsf{Cospan}(\mathcal C)$ with the symmetric monoidal structure $(\mathsf{Cospan}(\mathcal C),\sqcup,\varnothing)$ where $\Map_{\mathsf{Cospan}(\mathcal C)}(\varnothing,\varnothing)\simeq\mathcal C^\simeq$. Writing $\eta_X\colon\varnothing\to X$ for the unique initial morphism and $\nabla\colon X\sqcup X\to X$ for the codiagonal fold morphism, every $X\in\mathcal C$ is self-dual ($X^\vee=X$) via
 \[
     \operatorname{coev}_X=\bigl(\varnothing\xrightarrow{\;\eta_X\;}X\xleftarrow{\;\nabla\;}X\sqcup X\bigr),
     \qquad
@@ -225,16 +222,12 @@ Let $\mathcal C$ be a presentable category (or any category admitting finite col
 \]
 {{< /corollary >}}
 
-## Commutative ring spectra and Topological Hochschild Homology {#calg-sp-and-thh}
-
-Returning now to spectral algebraic geometry $\mathsf{Aff}_{\mathbb E_\infty}=\mathrm{CAlg}(\mathrm{Sp})^{\mathrm{op}}$, specialise {{< thmref "cor-cospan-trace" >}} to the presentable category $\mathcal C=\mathrm{CAlg}(\mathrm{Sp})$ of commutative ($\mathbb E_\infty$-)ring spectra {{< cite HA "§3.2.4" >}}.
-
-Recall the dictionary of finite colimits in $\mathrm{CAlg}(\mathrm{Sp})$ (dual to the terminal scheme $\Spec\mathbb S$, Cartesian products, and fibre products in $\mathsf{Aff}_{\mathbb E_\infty}$):
+Returning to spectral algebraic geometry $\mathsf{Aff}_{\mathbb E_\infty}=\mathrm{CAlg}(\mathrm{Sp})^{\mathrm{op}}$, specialise {{< thmref "cor-cospan-trace" >}} to $\mathcal C=\mathrm{CAlg}(\mathrm{Sp})$ {{< cite HA "§3.2.4" >}}. Recall the dictionary of finite colimits in $\mathrm{CAlg}(\mathrm{Sp})$ (dual to the terminal scheme $\Spec\mathbb S$, products, and fibre products in $\mathsf{Aff}_{\mathbb E_\infty}$):
 - the **initial object** is the sphere spectrum $\mathbb S$, with unique initial morphism the unit map $\eta_A\colon\mathbb S\to A$;
 - the **binary coproduct** is the smash (derived tensor) product $A\otimes_{\mathbb S}B$, so the codiagonal fold $\nabla\colon A\otimes_{\mathbb S}A\to A$ is the ring multiplication $\mu_A$ (dual to the geometric diagonal $\Delta\colon\Spec A\to\Spec A\times_{\Spec\mathbb S}\Spec A$);
 - the **pushout** $B\sqcup_R C$ is given by the relative tensor product $B\otimes_R C$ {{< cite HA "Prop. 3.2.4.7" >}}.
 
-Substituting these three entries into $(\mathsf{Cospan}(\mathrm{CAlg}(\mathrm{Sp})),\otimes_{\mathbb S},\mathbb S)$—equivalently, taking the span trace of the affine $\mathbb E_\infty$-scheme $\Spec A$ inside $\mathsf{Span}(\mathsf{Aff}_{\mathbb E_\infty})$—automatically yields **Topological Hochschild Homology** for any $A\in\mathrm{CAlg}(\mathrm{Sp})$ (McClure–Staffeldt {{< cite MS93 >}}, Nikolaus–Scholze {{< cite NS18 "§IV.2" >}}):
+Substituting these three entries into $(\mathsf{Cospan}(\mathrm{CAlg}(\mathrm{Sp})),\otimes_{\mathbb S},\mathbb S)$—equivalently, taking the span trace of $\Spec A$ inside $\mathsf{Span}(\mathsf{Aff}_{\mathbb E_\infty})$—automatically yields **Topological Hochschild Homology** for any $A\in\mathrm{CAlg}(\mathrm{Sp})$ (McClure–Staffeldt {{< cite MS93 >}}, Nikolaus–Scholze {{< cite NS18 "§IV.2" >}}):
 \[
     \mathrm{THH}(A)\;\coloneqq\;\operatorname{tr}(\id_A)\;\simeq\;S^1\odot A\;=\;\operatorname*{colim}_{S^1}{}^{\mathrm{CAlg}(\mathrm{Sp})}A\;\simeq\;A\otimes_{A\otimes_{\mathbb S}A}A,
 \]
@@ -242,9 +235,7 @@ where $A\otimes_{\mathbb S}A$ acts on both copies of $A$ along multiplication $\
 \[
     \Map_{\mathsf{Aff}_{\mathbb E_\infty}}\bigl(\Spec B,\Spec\mathrm{THH}(A)\bigr)\;\simeq\;\Map_{\mathrm{CAlg}(\mathrm{Sp})}\bigl(S^1\odot A,B\bigr)\;\simeq\;\Map_{\mathsf{An}}\bigl(S^1,\Map_{\mathsf{Aff}_{\mathbb E_\infty}}(\Spec B,\Spec A)\bigr),
 \]
-so $\Spec\mathrm{THH}(A)\simeq(\Spec A)^{S^1}$ is literally the spectral free loop space of $\Spec A$.
-
-Along this route via $S^1\odot A$, the remaining structure drops out without further construction. First, because the colimit $S^1\odot A$ is formed inside $\mathrm{CAlg}(\mathrm{Sp})$, $\mathrm{THH}(A)$ automatically carries an $\mathbb E_\infty$-ring structure; basepoint inclusion $\ast\to S^1$ induces the unit map $A\simeq\ast\odot A\to\mathrm{THH}(A)$, and functoriality of $(-)\odot A$ under the rotation group $S^1\to\operatorname{Aut}_{\mathsf{An}}(S^1)$ endows $\mathrm{THH}(A)$ with a coherent $S^1$-action by $\mathbb E_\infty$-ring equivalences—the starting point for cyclotomic structure and topological cyclic homology $\mathrm{TC}(A)$ {{< cite NS18 >}}.
+so $\Spec\mathrm{THH}(A)\simeq(\Spec A)^{S^1}$ is literally the spectral free loop space of $\Spec A$; moreover, forming $S^1\odot A$ inside $\mathrm{CAlg}(\mathrm{Sp})$ automatically endows $\mathrm{THH}(A)$ with an $\mathbb E_\infty$-ring structure and a coherent $S^1$-action by $\mathbb E_\infty$-ring automorphisms induced from rotations $S^1\to\operatorname{Aut}_{\mathsf{An}}(S^1)$.
 
 {{< tikz width="360" alt="Simplicial circle at degree 3 arranging four tensor factors a_0, a_1, a_2, a_3 around a loop, where inner faces merge adjacent arcs and the last face wraps past the basepoint to multiply a_3 with a_0" caption="At simplicial degree $n=3$, the simplicial circle $\Delta^1/\partial\Delta^1$ has $4$ vertices corresponding to $A^{\otimes 4}$ in the cyclic bar construction: $d_0,d_1,d_2$ merge clockwise adjacent factors, while $d_3$ wraps back across the basepoint to form $(a_3a_0)\otimes a_1\otimes a_2$." >}}
 \begin{scope}[line width=1.05pt, >=Stealth]
@@ -274,26 +265,121 @@ Along this route via $S^1\odot A$, the remaining structure drops out without fur
 \end{scope}
 {{< /tikz >}}
 
-Second, presenting $S^1$ as the geometric realisation of the simplicial circle $S^1\simeq|\Delta^1/\partial\Delta^1|$ (which has $n+1$ points in degree $n$) rather than a two-hemisphere pushout, the forgetful functor $\mathrm{CAlg}(\mathrm{Sp})\to\mathrm{Sp}$ preserves all sifted colimits—in particular geometric realisations over $\Delta^{\mathrm{op}}$ (see [Animation: From Product-Preserving Presheaves to Animated Commutative Rings](/en/notes/animation-and-animated-rings/#sifted-colimits))—unfolding the underlying spectrum of $\mathrm{THH}(A)$ directly into the **cyclic bar construction**:
+Presenting $S^1$ as the geometric realisation of the simplicial circle $S^1\simeq|\Delta^1/\partial\Delta^1|$ (which has $n+1$ points in degree $n$), the forgetful functor $\mathrm{CAlg}(\mathrm{Sp})\to\mathrm{Sp}$ preserves all sifted colimits—in particular geometric realisations over $\Delta^{\mathrm{op}}$ (see [Animation: From Product-Preserving Presheaves to Animated Commutative Rings](/en/notes/animation-and-animated-rings/#sifted-colimits))—unfolding the underlying spectrum of $\mathrm{THH}(A)$ into the **cyclic bar construction** $\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}}A^{\otimes(n+1)}$. Replacing $\mathrm{CAlg}(\mathrm{Sp})$ by derived commutative algebras $\mathrm{CAlg}(\mathsf D(k))$ over an ordinary commutative ring $k$ turns the initial object from $\mathbb S$ back into $k$ and recovers derived Hochschild homology $\mathrm{HH}(A/k)\simeq A\otimes^{\mathbb L}_{A\otimes^{\mathbb L}_k A}A$. Descending to the absolute base $\mathbb S$ changes homotopy groups substantially: for $A=\mathbb F_p$, relative to $\mathbb Z$ one gets only the divided-power algebra $\pi_\ast\mathrm{HH}(\mathbb F_p/\mathbb Z)\cong\Gamma_{\mathbb F_p}(x)$ ($|x|=2$, $x^p=0$), whereas over $\mathbb S$, Bökstedt's theorem eliminates all nilpotent truncations to yield the polynomial ring $\pi_\ast\mathrm{THH}(\mathbb F_p)\cong\mathbb F_p[u]$ ($|u|=2$) {{< cite Bok85 >}} {{< cite NS18 "Thm. IV.4.11" >}}.
+
+## The noncommutative case: module categories and the Lurie tensor product {#noncommutative-thh}
+
+When $A\in\mathrm{Alg}(\mathrm{Sp})$ is merely an associative ($\mathbb E_1$-)ring spectrum without commutativity, $A\otimes_{\mathbb S}B$ is no longer the coproduct in $\mathrm{Alg}(\mathrm{Sp})$, so $A$ cannot be placed into $\mathsf{Cospan}(\mathrm{Alg}(\mathrm{Sp}))$. To define the same trace for noncommutative ring spectra, we step up one categorical level and return directly to the linear-algebraic prototype of the first section, replacing vector spaces by **module categories**.
+
+Write $(\mathrm{Pr}^{\mathrm L}_{\mathrm{st}},\otimes,\mathrm{Sp})$ for the symmetric monoidal category of presentable stable categories and colimit-preserving functors equipped with the Lurie tensor product $\otimes$ and unit $\mathrm{Sp}$ (see [An Introduction to Efimov K-Theory](/en/notes/introduction-to-efimov-k-theory/#compact-morphisms-and-dualisable-categories) for dualisable categories). Consider the module-category functor
 \[
-    \mathrm{THH}(A)\;\simeq\;\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}}\bigl((\Delta^1/\partial\Delta^1)_n\odot A\bigr)\;\simeq\;\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}}A^{\otimes(n+1)},
+    \mathrm{Mod}_{(-)}\colon\mathrm{Alg}(\mathrm{Sp})\longrightarrow\mathrm{Pr}^{\mathrm L}_{\mathrm{st}},
+    \qquad A\longmapsto\mathrm{Mod}_A,
 \]
-where the first $n$ face maps multiply adjacent factors and the final face map wraps around the circle to multiply the last factor into the first.
+where $\mathrm{Mod}_A$ denotes right $A$-modules (so left $A$-modules are $\mathrm{Mod}_{A^{\mathrm{op}}}$) and a ring map $A\to B$ acts by extension of scalars $(-)\otimes_A B$ {{< cite HA "§4.8.5" >}}. Generated under colimits by the compact object $A$, each $\mathrm{Mod}_A$ is dualisable in $(\mathrm{Pr}^{\mathrm L}_{\mathrm{st}},\otimes,\mathrm{Sp})$, with dual given by modules over the opposite ring spectrum: $(\mathrm{Mod}_A)^\vee\simeq\mathrm{Mod}_{A^{\mathrm{op}}}$.
 
-Finally, replacing $\mathrm{CAlg}(\mathrm{Sp})$ by derived commutative algebras $\mathrm{CAlg}(\mathsf D(k))$ over an ordinary commutative ring $k$ turns the initial object from $\mathbb S$ back into $k$, and the same formula $S^1\odot A\simeq A\otimes^{\mathbb L}_{A\otimes^{\mathbb L}_k A}A$ recovers classical derived Hochschild homology $\mathrm{HH}(A/k)$. Working over the absolute base $\mathbb S$ rather than $\mathbb Z$ or $\mathbb F_p$ alters the invariant substantially: for $A=\mathbb F_p$, one has $\mathrm{HH}(\mathbb F_p/\mathbb F_p)\simeq\mathbb F_p$ and divided-power homotopy $\pi_\ast\mathrm{HH}(\mathbb F_p/\mathbb Z)\cong\Gamma_{\mathbb F_p}(x)$ ($|x|=2$, with $x^p=0$), whereas descending to $\mathbb S$ removes every nilpotent truncation by Bökstedt's theorem to give the polynomial ring $\pi_\ast\mathrm{THH}(\mathbb F_p)\cong\mathbb F_p[u]$ ($|u|=2$) {{< cite Bok85 >}} {{< cite NS18 "Thm. IV.4.11" >}}.
-
-<details class="ha-aside" id="noncommutative-thh-via-prl">
-<summary>Noncommutative associative ring spectra via categorical 2-traces</summary>
-
-When $A\in\mathrm{Alg}(\mathrm{Sp})$ is merely an associative ($\mathbb E_1$-)ring spectrum without commutativity, $A\otimes_{\mathbb S}B$ is no longer the coproduct in $\mathrm{Alg}(\mathrm{Sp})$, so $A$ cannot be placed directly into $\mathsf{Cospan}(\mathrm{Alg}(\mathrm{Sp}))$. Stepping up one categorical level to the symmetric monoidal category $(\mathrm{Pr}^{\mathrm L}_{\mathrm{st}},\otimes,\mathrm{Sp})$ of presentable stable categories and colimit-preserving functors under the Lurie tensor product (see [An Introduction to Efimov K-Theory](/en/notes/introduction-to-efimov-k-theory/#compact-morphisms-and-dualisable-categories) for dualisable categories), the right-module category $\mathcal M=\mathrm{RMod}_A$ is dualisable with dual $\mathcal M^\vee=\mathrm{LMod}_A$ and $\mathrm{LMod}_A\otimes\mathrm{RMod}_A\simeq{}_A\mathrm{BMod}_A$.
-
-Here coevaluation $\operatorname{coev}\colon\mathrm{Sp}\to{}_A\mathrm{BMod}_A$ sends $\mathbb S$ to the diagonal bimodule ${}_A A_A$, while evaluation $\operatorname{ev}\colon\mathrm{RMod}_A\otimes\mathrm{LMod}_A\to\mathrm{Sp}$ takes the relative tensor product $(N_A,{}_A M)\mapsto N\otimes_A M$, whose composite with the factor swap $\sigma$ acts on bimodules as $(-)\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A$. Applying {{< thmref "def-categorical-trace" >}} directly in $(\mathrm{Pr}^{\mathrm L}_{\mathrm{st}},\otimes,\mathrm{Sp})$ and evaluating at $\mathbb S$ yields Topological Hochschild Homology for arbitrary associative ring spectra {{< cite HSS17 "§2, §4" >}}:
+Mirroring $\Hom_k(V,W)\cong V^\vee\otimes_k W$ from the first section, the Lurie tensor product computes colimit-preserving functors between two module categories via $\mathrm{Mod}_{A^{\mathrm{op}}}\otimes\mathrm{Mod}_B\simeq\mathrm{Mod}_{A^{\mathrm{op}}\otimes_{\mathbb S}B}$, giving canonical equivalences {{< cite HA "Thm. 4.8.4.6" >}}
 \[
-    \mathrm{THH}(A)\;\coloneqq\;\operatorname{tr}\bigl(\id_{\mathrm{RMod}_A}\bigr)(\mathbb S)\;\simeq\;A\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A.
+    \Fun^{\mathrm L}(\mathrm{Mod}_A,\mathrm{Mod}_B)
+    \;\simeq\;(\mathrm{Mod}_A)^\vee\otimes\mathrm{Mod}_B
+    \;\simeq\;\mathrm{Mod}_{A^{\mathrm{op}}}\otimes\mathrm{Mod}_B
+    \;\simeq\;{}_A\mathrm{Bimod}_B,
 \]
-Closing the two-sided bar resolution of ${}_A A_A$ under $(-)\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A$ again produces the cyclic bar construction $\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}}A^{\otimes(n+1)}$, while depending only on $\mathrm{RMod}_A\simeq\operatorname{Ind}(\mathrm{Perf}(A))$ establishes Morita invariance and localisation properties automatically.
+under which an $(A,B)$-bimodule $P\in{}_A\mathrm{Bimod}_B$ (left $A$-action, right $B$-action) corresponds to the colimit-preserving tensor functor $X\mapsto X\otimes_A P$.
 
-</details>
+Setting $B=A$, and using $\Fun^{\mathrm L}(\mathrm{Sp},\mathcal E)\simeq\mathcal E$ (determined by evaluation at $\mathbb S$), the adjunction translation of our opening section reappears one categorical level higher as
+\[
+    \operatorname{End}_{\mathrm{Pr}^{\mathrm L}_{\mathrm{st}}}(\mathrm{Mod}_A)
+    =\Fun^{\mathrm L}(\mathrm{Mod}_A,\mathrm{Mod}_A)
+    \;\simeq\;\Fun^{\mathrm L}\bigl(\mathrm{Sp},(\mathrm{Mod}_A)^\vee\otimes\mathrm{Mod}_A\bigr)
+    \;\simeq\;{}_A\mathrm{Bimod}_A.
+\]
+Both duality morphisms of $\mathrm{Mod}_A$ now become completely explicit:
+- **coevaluation** $\operatorname{coev}_{\mathrm{Mod}_A}\colon\mathrm{Sp}\to(\mathrm{Mod}_A)^\vee\otimes\mathrm{Mod}_A\simeq{}_A\mathrm{Bimod}_A$ corresponds to the identity endofunctor $\id_{\mathrm{Mod}_A}\simeq(-)\otimes_A A$, sending $\mathbb S$ to the diagonal bimodule ${}_A A_A$;
+- **evaluation** $\operatorname{ev}_{\mathrm{Mod}_A}\colon\mathrm{Mod}_A\otimes\mathrm{Mod}_{A^{\mathrm{op}}}\to\mathrm{Sp}$ contracts right and left modules via the relative tensor product $X_A\boxtimes{}_A Y\mapsto X\otimes_A Y$. Swapping factors via $\sigma\colon\mathrm{Mod}_{A^{\mathrm{op}}}\otimes\mathrm{Mod}_A\xrightarrow{\sim}\mathrm{Mod}_A\otimes\mathrm{Mod}_{A^{\mathrm{op}}}$ before applying $\operatorname{ev}_{\mathrm{Mod}_A}$ sends the free generator ${}_A A\otimes_{\mathbb S}A_A$ to $A_A\otimes_A{}_A A\simeq A$, and by colimit preservation acts on every bimodule $M\in{}_A\mathrm{Bimod}_A$ as $M\mapsto M\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A$.
+
+Applying {{< thmref "def-categorical-trace" >}} directly to $\mathrm{Mod}_A$ in $(\mathrm{Pr}^{\mathrm L}_{\mathrm{st}},\otimes,\mathrm{Sp})$ and evaluating at $\mathbb S\in\mathrm{Sp}$ yields **Topological Hochschild Homology** for any associative ring spectrum $A\in\mathrm{Alg}(\mathrm{Sp})$ {{< cite HSS17 "§2, §4" >}}:
+\[
+    \mathrm{THH}(A)\;\coloneqq\;\operatorname{tr}\bigl(\id_{\mathrm{Mod}_A}\bigr)(\mathbb S)\;\simeq\;A\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A.
+\]
+When $A$ is commutative, $A^{\mathrm{op}}=A$ recovers the formula $A\otimes_{A\otimes_{\mathbb S}A}A$ from $S^1\odot A$; for noncommutative $A$, resolving ${}_A A_A$ by the two-sided bar resolution $B_n(A,A,A)=A\otimes_{\mathbb S}A^{\otimes n}\otimes_{\mathbb S}A$ and applying $(-)\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A$ closes the two outer copies of $A$ into the same cyclic bar construction $\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}}A^{\otimes(n+1)}$ with its $S^1$-action. Moreover, because $\mathrm{THH}(A)$ depends solely on the category $\mathrm{Mod}_A\simeq\operatorname{Ind}(\mathrm{Perf}(A))$, any equivalence $\mathrm{Mod}_A\simeq\mathrm{Mod}_B$ (such as for a matrix ring spectrum $B=M_r(A)$) automatically induces $\mathrm{THH}(A)\simeq\mathrm{THH}(B)$—making **Morita invariance** immediate.
+
+## Rotations and finite covers of the circle: Topological Cyclic Homology $\mathrm{TC}$ {#circle-covers-and-tc}
+
+Across both anima ($\mathcal LX=\Map(S^1,X)$) and ring spectra ($\mathrm{THH}(A)$), categorical trace revolves around one geometric object: the circle $S^1\simeq\mathbb R/\mathbb Z$. Passing from $\mathrm{THH}$ to **Topological Cyclic Homology** ($\mathrm{TC}$) amounts to exploiting both families of self-symmetries of $S^1$:
+1. **continuous rotations**, via the translation action of the circle group $S^1$ on itself;
+2. **finite covers**: for every prime $p$ (and integer $n\ge 1$), the $p$-fold power map gives a $p$-sheeted finite covering of $S^1$ over itself, identifying the quotient back with $S^1$:
+\[
+    \rho_p\colon S^1\twoheadrightarrow S^1/C_p\cong S^1,\qquad z\longmapsto z^p,
+\]
+with kernel the cyclic subgroup $C_p\subset S^1$ of order $p$, so that each fibre is a free $C_p$-orbit of $p$ points.
+
+On the free loop space $\mathcal LX=\Map_{\mathsf{An}}(S^1,X)$ of the second section, these two symmetries interact transparently. Rotations give $\mathcal LX$ an $S^1$-action; when taking homotopy fixed points under $C_p\subset S^1$, freeness of the $C_p$-action on $S^1$ identifies the homotopy quotient $S^1_{hC_p}$ with $S^1/C_p$, so pulling loops back along $S^1/C_p\cong S^1$ (winding a loop $p$ times via $\gamma\mapsto\gamma\circ\rho_p$) produces an $S^1$-equivariant equivalence
+\[
+    \varphi_p^{\mathrm{un}}\colon\mathcal LX=\Map(S^1,X)\xrightarrow{\;\sim\;}\Map(S^1/C_p,X)\simeq(\mathcal LX)^{hC_p}.
+\]
+
+How does pulling back along the $p$-fold cover translate to $\mathrm{THH}(A)$ in spectra? For any spectrum $M$ with a $C_p$-action, homotopy orbits $M_{hC_p}$ and homotopy fixed points $M^{hC_p}$ are linked by the norm map $\mathrm{Nm}_{C_p}$, whose cofibre defines the **Tate construction**:
+\[
+    M_{hC_p}\xrightarrow{\;\mathrm{Nm}_{C_p}\;}M^{hC_p}\xrightarrow{\;\mathrm{can}\;}M^{tC_p}\coloneqq\cofib(\mathrm{Nm}_{C_p}).
+\]
+Inspecting a single fibre of $S^1\twoheadrightarrow S^1/C_p$, a point on the base circle carries one copy of $A$, whereas its $p$ preimages on the covering circle carry $A^{\otimes p}$ with $C_p$ permuting the factors. In rings or spectra, the naive diagonal $a\mapsto a\otimes\cdots\otimes a$ fails to be additive because $(a+b)^{\otimes p}$ produces mixed cross terms; yet all mixed terms are induced from free $C_p$-orbits and vanish once we quotient by $\mathrm{Nm}_{C_p}$ into the Tate construction, yielding for every spectrum $A$ a canonical **Tate diagonal** $\Delta_p\colon A\to(A^{\otimes p})^{tC_p}$ (which is an $\mathbb E_\infty$-ring map when $A\in\mathrm{CAlg}(\mathrm{Sp})$) {{< cite NS18 "§III.1" >}}.
+
+{{< tikz width="500" alt="Left base circle S^1/C_p with a single vertex A and residual circle rotation; right p-fold covering circle S^1 (drawn for p=3) with three fibre points A permuted by C_p, joined by the covering map above and the Tate-diagonal cyclotomic Frobenius below" caption="The $p$-fold cover $\rho_p\colon S^1\twoheadrightarrow S^1/C_p\cong S^1$ (drawn for $p=3$): a copy of $A$ over one point of the base circle lifts to $A^{\otimes p}$ permuted by $C_p$ across the fibre, and assembling the Tate diagonal $\Delta_p$ fibrewise produces the $S^1$-equivariant cyclotomic Frobenius $\varphi_p\colon\mathrm{THH}(A)\to\mathrm{THH}(A)^{tC_p}$." >}}
+\begin{scope}[line width=1.05pt, >=Stealth]
+  % Left circle: Base S^1 / C_p \cong S^1
+  \node[font=\footnotesize, text=oxblue] at (-3.15, 1.82) {$S^1/C_p\cong S^1$};
+  \draw[prussianblue!75, line width=1.2pt] (-3.15, 0) circle (1.08cm);
+  \fill[oxblue] (-3.15, 1.08) circle (2.2pt);
+  \node[font=\footnotesize, text=oxblue, above] at (-3.15, 1.15) {$A$};
+  \draw[agreen, ->, line width=0.95pt] (-3.15, 0) ++(215:0.52cm) arc[start angle=215, end angle=-75, radius=0.52cm];
+  \node[font=\scriptsize, text=agreen] at (-3.15, 0) {$S^1$};
+
+  % Middle arrows: p-fold cover vs Tate diagonal / cyclotomic Frobenius
+  \draw[prussianblue, <-, line width=1.05pt] (-1.45, 0.38) -- (1.45, 0.38);
+  \node[font=\scriptsize, text=prussianblue, above] at (0, 0.42) {$\rho_p\colon z\mapsto z^p$};
+  \draw[winered, ->, line width=1.05pt] (-1.45, -0.32) -- (1.45, -0.32);
+  \node[font=\scriptsize, text=winered, above] at (0, -0.28) {$\Delta_p\colon A\to(A^{\otimes p})^{tC_p}$};
+  \node[font=\scriptsize, text=winered, below] at (0, -0.40) {$\varphi_p\colon\mathrm{THH}(A)\to\mathrm{THH}(A)^{tC_p}$};
+
+  % Right circle: Covering S^1 with p=3 fiber points
+  \node[font=\footnotesize, text=oxblue] at (3.15, 1.82) {$S^1$};
+  \draw[prussianblue!75, line width=1.2pt] (3.15, 0) circle (1.08cm);
+  \fill[prussianblue] (3.15, 1.08) circle (2.1pt);
+  \fill[prussianblue] (3.15, 0) ++(210:1.08cm) circle (2.1pt);
+  \fill[prussianblue] (3.15, 0) ++(330:1.08cm) circle (2.1pt);
+  \node[font=\footnotesize, text=prussianblue, above] at (3.15, 1.15) {$A$};
+  \node[font=\footnotesize, text=prussianblue, below left] at ($(3.15,0)+(210:1.12cm)$) {$A$};
+  \node[font=\footnotesize, text=prussianblue, below right] at ($(3.15,0)+(330:1.12cm)$) {$A$};
+  % Internal C_p cyclic permutation arrows
+  \draw[burntorange, ->, dashed, line width=0.9pt] (3.15, 0) ++(102:0.62cm) arc[start angle=102, end angle=198, radius=0.62cm];
+  \draw[burntorange, ->, dashed, line width=0.9pt] (3.15, 0) ++(222:0.62cm) arc[start angle=222, end angle=318, radius=0.62cm];
+  \draw[burntorange, ->, dashed, line width=0.9pt] (3.15, 0) ++(342:0.62cm) arc[start angle=342, end angle=438, radius=0.62cm];
+  \node[font=\scriptsize, text=burntorange] at (3.15, 0) {$C_p$};
+\end{scope}
+{{< /tikz >}}
+
+Assembling the pointwise Tate diagonal across the fibres of the $p$-fold cover $S^1\twoheadrightarrow S^1/C_p\cong S^1$—directly on $(S^1/C_p)\odot A$ in the commutative setting, and via $p$-fold edgewise subdivision of the cyclic bar construction into levelwise $(A^{\otimes(n+1)})^{\otimes p}$ for general associative ring spectra—produces for each prime $p$ an $S^1$-equivariant **cyclotomic Frobenius** {{< cite NS18 "§III.3, §IV.2" >}}
+\[
+    \varphi_p\colon\mathrm{THH}(A)\longrightarrow\mathrm{THH}(A)^{tC_p},
+\]
+where the target carries the residual circle action via $S^1/C_p\cong S^1$. A spectrum equipped with an $S^1$-action and $S^1$-equivariant maps $\{\varphi_p\}_p$ is a **cyclotomic spectrum** in the sense of Nikolaus–Scholze.
+
+Combining both symmetries of the circle now yields $\mathrm{TC}$. Taking homotopy fixed points and the Tate construction under full circle rotations defines negative and periodic topological cyclic homology:
+\[
+    \mathrm{TC}^-(A)\coloneqq\mathrm{THH}(A)^{hS^1},
+    \qquad
+    \mathrm{TP}(A)\coloneqq\mathrm{THH}(A)^{tS^1}.
+\]
+Out of $\mathrm{THH}(A)^{hS^1}$ into $\bigl(\mathrm{THH}(A)^{tC_p}\bigr)^{h(S^1/C_p)}$ there are two natural maps: the canonical projection $\mathrm{can}_p$ from rotation fixed points to the Tate quotient (using $\mathrm{THH}(A)^{hS^1}\simeq(\mathrm{THH}(A)^{hC_p})^{h(S^1/C_p)}$), and the $S^1$-homotopy fixed points $\varphi_p^{hS^1}$ of the $p$-fold cover Frobenius. Requiring both symmetries to agree across all primes $p$—taking the equaliser, i.e. the homotopy fibre of their difference—defines **Topological Cyclic Homology** for any connective associative ring spectrum $A$ (for which $\mathrm{THH}(A)$ is bounded below, eliminating higher $C_{p^n}$-cover towers by Nikolaus–Scholze's theorem {{< cite NS18 "Def. II.1.8, Thm. II.3.8" >}}):
+\[
+    \mathrm{TC}(A)\;\coloneqq\;\operatorname{Eq}\!\left(
+        \mathrm{THH}(A)^{hS^1}
+        \;\underset{\varphi}{\overset{\mathrm{can}}{\rightrightarrows}}\;
+        \prod_{p}\bigl(\mathrm{THH}(A)^{tC_p}\bigr)^{h(S^1/C_p)}
+    \right).
+\]
+After $p$-adic completion at a single prime $p$, the Tate orbit lemma identifies $(\mathrm{THH}(A)^{tC_p})^{h(S^1/C_p)}\simeq\mathrm{TP}(A)^\wedge_p$, reducing the formula to a single fibre sequence $\mathrm{TC}(A)^\wedge_p\simeq\operatorname{fib}\bigl(\mathrm{can}_p-\varphi_p\colon\mathrm{TC}^-(A)^\wedge_p\to\mathrm{TP}(A)^\wedge_p\bigr)$ {{< cite NS18 "Cor. II.4.9" >}}. Looking back along the entire thread, categorical traces of perfect $A$-modules land in $\mathrm{THH}(A)$ as classes simultaneously invariant under $S^1$-rotations and fixed by every $p$-fold cover Frobenius $\varphi_p$, lifting the Dennis trace $K(A)\to\mathrm{THH}(A)$ to the **cyclotomic trace** $K(A)\to\mathrm{TC}(A)$—the central bridge for computing algebraic $K$-theory (see [An Introduction to Algebraic K-Theory](/en/notes/introduction-to-algebraic-k-theory/)) via homotopy theory {{< cite BHM93 >}} {{< cite DGM13 >}}.
 
 ## References {#references}
 
@@ -306,11 +392,25 @@ Closing the two-sided bar resolution of ${}_A A_A$ under $(-)\otimes_{A\otimes_{
     <a href="https://arxiv.org/abs/1404.0108">arXiv:1404.0108</a>.
   </li>
 
+  <li id="ref-BHM93">
+    <span class="ref-label">[BHM93]</span>
+    <strong>Marcel&nbsp;Bökstedt</strong>, <strong>Wu&nbsp;Chung&nbsp;Hsiang</strong>, and <strong>Ib&nbsp;Madsen</strong>.
+    <em>The cyclotomic trace and algebraic K-theory of spaces</em>.
+    Inventiones Mathematicae 111(3), 1993, 465–539.
+  </li>
+
   <li id="ref-Bok85">
     <span class="ref-label">[Bok85]</span>
     <strong>Marcel&nbsp;Bökstedt</strong>.
     <em>Topological Hochschild homology of $\mathbb Z$ and $\mathbb Z/p$</em>.
     Preprint, Universität Bielefeld, 1985.
+  </li>
+
+  <li id="ref-DGM13">
+    <span class="ref-label">[DGM13]</span>
+    <strong>Bjørn&nbsp;Ian&nbsp;Dundas</strong>, <strong>Thomas&nbsp;G.&nbsp;Goodwillie</strong>, and <strong>Randy&nbsp;McCarthy</strong>.
+    <em>The Local Structure of Algebraic K-Theory</em>.
+    Algebra and Applications 18, Springer, 2013.
   </li>
 
   <li id="ref-DP80">
