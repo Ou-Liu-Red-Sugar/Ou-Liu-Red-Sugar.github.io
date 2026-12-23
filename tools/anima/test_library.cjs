@@ -118,8 +118,22 @@ async function check(page,lang,slug,width) {
     check(text.split("\n")[0]===expectedTitle && text.includes(url),"wrong title or page link");
     // "undefined" also occurs in mathematical prose. Reject stray JS values introduced by serialization.
     const countUndefined = s => (s.match(/\bundefined\b/g)||[]).length;
-    const diagramTex = all(".w-diagram[data-tex]").map(d => d.dataset.tex || "").join(" ");
-    check(countUndefined(text) === countUndefined(q(".m-text").innerText + " " + diagramTex + " " + (q(".m-uses")?.innerText||"")), "stray undefined");
+    const diagramLabels = staticDiagrams.map(d=>d.querySelector("img").alt).join(" ");
+    const authored = q(".m-text").innerText + " " + diagramLabels + " " + (q(".m-uses")?.innerText||"");
+    check(countUndefined(text) === countUndefined(authored), "stray undefined");
+    const includeTex = q("[data-include-tex]");
+    check(!!includeTex === !!staticDiagrams.length, "diagram source option");
+    if(includeTex){
+      const code = staticDiagrams.map(d=>d.dataset.tex);
+      const payload = q(".m-manual textarea");
+      check(!includeTex.checked && code.every(t=>t && !text.includes(t)), "unexpected drawing code");
+      check(staticDiagrams.every(d=>text.includes(d.querySelector("img").src)), "missing diagram link");
+      includeTex.click();
+      check(code.every(t=>payload.value.includes(t)), "missing drawing code");
+      check(countUndefined(payload.value) === countUndefined(authored+" "+code.join(" ")), "stray undefined with drawing code");
+      includeTex.click();
+      check(payload.value===text && window.packet===text, "changed default copy after toggling diagram code");
+    }
     check(!/\[object |127\.0\.0\.1|localhost|<(?:math|span|svg|annotation)\b/.test(text),"markup or local address");
     check((text.match(/\$/g)||[]).length%2===0,"unbalanced TeX in copy");
     check(formulas.every(m=>text.includes(m.querySelector("annotation")?.textContent?.replace(/\s+/g," "))),"lost TeX");
