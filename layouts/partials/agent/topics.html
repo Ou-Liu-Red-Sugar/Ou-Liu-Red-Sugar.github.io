@@ -1,0 +1,25 @@
+{{- /* Readers can open one subject without downloading the full dictionary. */ -}}
+{{- $lang := .Lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $base := printf "agent/%s/wiki/" $lang -}}
+{{- $lib := .Site.Data.anima -}}
+{{- $index := slice (cond $zh "# Wiki · 学科索引" "# Wiki by subject") ""
+  (printf "[%s](%s) · [%s](%s)" (cond $zh "双语词目与别名" "Bilingual titles and aliases")
+  ("agent/wiki.json" | absURL) (cond $zh "缩写与准则" "Abbreviations and standards")
+  (printf "agent/%s/glossary.json" $lang | absURL)) -}}
+{{- range $lib.index.domains -}}
+  {{- $index = $index | append "" (print "## " (index .title $lang)) "" -}}
+  {{- range where $lib.index.fields "domain" .key -}}
+    {{- $title := index .title $lang -}}
+    {{- $rows := slice (print "# " $title) "" -}}
+    {{- range .items -}}
+      {{- $term := index $lib.terms . -}}
+      {{- $row := printf "- [%s](%s)" (index $term.title $lang) (printf "%s%s.md" $base . | absURL) -}}
+      {{- with $term.aliases }}{{ $row = print $row " · " (delimit . " · ") }}{{ end -}}
+      {{- $rows = $rows | append $row -}}
+    {{- end -}}
+    {{- $doc := resources.FromString (printf "%stopics/%s.md" $base .key) (printf "%s\n" (delimit $rows "\n")) -}}
+    {{- $index = $index | append (printf "- [%s](%s) · %d" $title $doc.Permalink (len .items)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (printf "%s\n" (delimit $index "\n")) -}}

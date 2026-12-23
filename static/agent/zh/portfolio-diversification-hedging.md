@@ -4,96 +4,17 @@
 
 Entry: zh-portfolio-diversification-hedging | Node: NB-P01 | Language: zh | Editorial revision: 2026-11-27
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/portfolio-diversification-hedging.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-这是基础十篇的收束篇（NB-P01），建立多资产与风险制衡的组合总图。全篇用 100,000 美元组合讲单票仓位不对称（引 Druckenmiller 集中赔率与快认错的成对纪律，避免只学重仓不学止损）与 VOO 2026-06-30 官方持仓穿透（直持 NVDA 20% + AMZN 15% 叠加 VOO 40% 后，NVDA 真实 23.0%、GICS 信息技术 35.2%、IT+AMZN 合计 51.6%）。跨资产制衡采用 Yahoo Finance 2020 疫情冲击（2020-02-19 至 03-23）与 2022 通胀加息全年（2021-12-31 至 2022-12-30）的真实调整后收盘价（数据见 /notebook/portfolio-basics/cross-asset-daily.csv），突出 VOO–TLT 日相关性由 −0.485 翻正至 +0.086、传统 60/40 在 2022 年跌 −23.4% 甚至深于全仓 VOO（−18.2%）、HYG 与 VOO 高相关（+0.807），以及黄金因流动性充裕、变现最快而在 2020-03-09 至 03-19 美元挤兑与追保潮里 8 个交易日急跌约 12.5%（同期 TLT 3 月 9 日至 18 日亦回落约 15.7%）、待恐慌缓和后才修复的事实。合约级对冲清晰区分期货（线性对称、盯市）、期权（非对称权利金）与 CDS（信用事件凸性赔付、机构 OTC 门槛与 HYG Put 等个人替代），不展开精确保证金或期权定价公式（转介 B03 及期权/期货专题），P02–P05 作为机构组合与对冲范式按需专题承接，主线下一篇转入 NB-D01《客户、产品与收费方式》。组合现金区分于 A02 的刚性生活支出；再平衡强调基本面完好（KO）与恶化（FISV）的前提区分。不给出具体投资配置比例建议。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [持仓理由、赔率与仓位大小](https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-diversification-hedging/nb-p01-sizing.md)
+- [穿透重叠：代码多不等于分散](https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-diversification-hedging/nb-p01-overlap.md)
+- [跨资产制衡与相关性翻转](https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-diversification-hedging/nb-p01-multi-asset.md)
+- [合约级对冲：期货、期权与 CDS](https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-diversification-hedging/nb-p01-hedges.md)
+- [组合里的现金与再平衡](https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-diversification-hedging/nb-p01-cash-rebalance.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-a04-voo-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://fund-docs.vanguard.com/F0968.pdf"
-      },
-      "required_unit": {
-        "locator": "2026-06-30 季度资料第 2 页：前十大持仓（NVDA 7.5%、AMZN 3.6%）与行业权重（Information Technology 38.0%）。",
-        "scope": "用于计算 VOO 与直持个股合并后的穿透暴露。",
-        "purpose": "核对本篇 100,000 美元组合穿透计算的官方持仓权重。"
-      },
-      "title": "VOO 官方资料",
-      "authors": [
-        "VOO 官方资料"
-      ],
-      "version": "本篇核对日期：2026-09-26；历史期间见正文脚注"
-    },
-    {
-      "source_id": "nb-a04-voo-data-1",
-      "access": {
-        "kind": "site_full_text",
-        "uri": "/notebook/portfolio-basics/cross-asset-daily.csv"
-      },
-      "required_unit": {
-        "locator": "2020-02-19 至 2020-03-23、2021-12-31 至 2022-12-30 的调整后收盘价。",
-        "scope": "VOO、TLT、BIL、GLD、DBC、HYG 及四只个股的两段真实区间回报与日相关性计算。",
-        "purpose": "复算本篇跨资产制衡与股债相关性翻转数据。"
-      },
-      "title": "Yahoo Finance：VOO 历史行情",
-      "authors": [
-        "Yahoo Finance"
-      ],
-      "version": "本篇核对日期：2026-09-26；历史期间见正文脚注"
-    },
-    {
-      "source_id": "nb-p01-sec-alloc",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset"
-      },
-      "required_unit": {
-        "locator": "Diversification 101 与 Rebalancing 部分。",
-        "scope": "资产类别间与类别内两层分散，以及卖出再平衡与新增资金再平衡。",
-        "purpose": "核对分散与再平衡的官方基础说明。"
-      },
-      "title": "SEC Investor.gov：Beginners’ Guide to Asset Allocation, Diversification, and Rebalancing",
-      "authors": [
-        "SEC Investor.gov"
-      ],
-      "version": "2026-11-26 核对"
-    },
-    {
-      "source_id": "nb-p01-cds-fed",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.federalreserve.gov/econres/feds/files/2022023pap.pdf"
-      },
-      "required_unit": {
-        "locator": "导论与市场参与者部分：CDS 息差支付、违约赔付、常见 5 年期及 OTC 机构交易结构。",
-        "scope": "说明 CDS 的风险转移机制与机构市场门槛，不展开定价公式。",
-        "purpose": "核对本篇 CDS 机制与现实可得性边界。"
-      },
-      "title": "Federal Reserve Board（FEDS 2022-023）：Credit Default Swaps",
-      "authors": [
-        "Federal Reserve Board"
-      ],
-      "version": "2026-11-26 核对"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261126">
@@ -287,6 +208,97 @@ This is reference material for the learner's current request. Use the supplied e
 [^cds-fed]: Federal Reserve Board（FEDS 2022-023），[Credit Default Swaps](https://www.federalreserve.gov/econres/feds/files/2022023pap.pdf)，2022，CDS 定期息差支付、违约赔付、常见 5 年期、OTC 市场结构与中央对手方清算比例。
 [^cds-sec]: SEC，[Testimony Concerning Credit Default Swaps](https://www.sec.gov/newsroom/speeches-statements/ts101508ers-testimony-concerning-credit-default-swaps)，CDS 在 OTC 市场由成熟机构协商达成、不在传统交易所挂牌及合成信用空头用途。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+这是基础十篇的收束篇（NB-P01），建立多资产与风险制衡的组合总图。全篇用 100,000 美元组合讲单票仓位不对称（引 Druckenmiller 集中赔率与快认错的成对纪律，避免只学重仓不学止损）与 VOO 2026-06-30 官方持仓穿透（直持 NVDA 20% + AMZN 15% 叠加 VOO 40% 后，NVDA 真实 23.0%、GICS 信息技术 35.2%、IT+AMZN 合计 51.6%）。跨资产制衡采用 Yahoo Finance 2020 疫情冲击（2020-02-19 至 03-23）与 2022 通胀加息全年（2021-12-31 至 2022-12-30）的真实调整后收盘价（数据见 /notebook/portfolio-basics/cross-asset-daily.csv），突出 VOO–TLT 日相关性由 −0.485 翻正至 +0.086、传统 60/40 在 2022 年跌 −23.4% 甚至深于全仓 VOO（−18.2%）、HYG 与 VOO 高相关（+0.807），以及黄金因流动性充裕、变现最快而在 2020-03-09 至 03-19 美元挤兑与追保潮里 8 个交易日急跌约 12.5%（同期 TLT 3 月 9 日至 18 日亦回落约 15.7%）、待恐慌缓和后才修复的事实。合约级对冲清晰区分期货（线性对称、盯市）、期权（非对称权利金）与 CDS（信用事件凸性赔付、机构 OTC 门槛与 HYG Put 等个人替代），不展开精确保证金或期权定价公式（转介 B03 及期权/期货专题），P02–P05 作为机构组合与对冲范式按需专题承接，主线下一篇转入 NB-D01《客户、产品与收费方式》。组合现金区分于 A02 的刚性生活支出；再平衡强调基本面完好（KO）与恶化（FISV）的前提区分。不给出具体投资配置比例建议。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-a04-voo-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://fund-docs.vanguard.com/F0968.pdf"
+      },
+      "required_unit": {
+        "locator": "2026-06-30 季度资料第 2 页：前十大持仓（NVDA 7.5%、AMZN 3.6%）与行业权重（Information Technology 38.0%）。",
+        "scope": "用于计算 VOO 与直持个股合并后的穿透暴露。",
+        "purpose": "核对本篇 100,000 美元组合穿透计算的官方持仓权重。"
+      },
+      "title": "VOO 官方资料",
+      "authors": [
+        "VOO 官方资料"
+      ],
+      "version": "本篇核对日期：2026-09-26；历史期间见正文脚注"
+    },
+    {
+      "source_id": "nb-a04-voo-data-1",
+      "access": {
+        "kind": "site_full_text",
+        "uri": "/notebook/portfolio-basics/cross-asset-daily.csv"
+      },
+      "required_unit": {
+        "locator": "2020-02-19 至 2020-03-23、2021-12-31 至 2022-12-30 的调整后收盘价。",
+        "scope": "VOO、TLT、BIL、GLD、DBC、HYG 及四只个股的两段真实区间回报与日相关性计算。",
+        "purpose": "复算本篇跨资产制衡与股债相关性翻转数据。"
+      },
+      "title": "Yahoo Finance：VOO 历史行情",
+      "authors": [
+        "Yahoo Finance"
+      ],
+      "version": "本篇核对日期：2026-09-26；历史期间见正文脚注"
+    },
+    {
+      "source_id": "nb-p01-sec-alloc",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset"
+      },
+      "required_unit": {
+        "locator": "Diversification 101 与 Rebalancing 部分。",
+        "scope": "资产类别间与类别内两层分散，以及卖出再平衡与新增资金再平衡。",
+        "purpose": "核对分散与再平衡的官方基础说明。"
+      },
+      "title": "SEC Investor.gov：Beginners’ Guide to Asset Allocation, Diversification, and Rebalancing",
+      "authors": [
+        "SEC Investor.gov"
+      ],
+      "version": "2026-11-26 核对"
+    },
+    {
+      "source_id": "nb-p01-cds-fed",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.federalreserve.gov/econres/feds/files/2022023pap.pdf"
+      },
+      "required_unit": {
+        "locator": "导论与市场参与者部分：CDS 息差支付、违约赔付、常见 5 年期及 OTC 机构交易结构。",
+        "scope": "说明 CDS 的风险转移机制与机构市场门槛，不展开定价公式。",
+        "purpose": "核对本篇 CDS 机制与现实可得性边界。"
+      },
+      "title": "Federal Reserve Board（FEDS 2022-023）：Credit Default Swaps",
+      "authors": [
+        "Federal Reserve Board"
+      ],
+      "version": "2026-11-26 核对"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [VOO 官方资料](https://fund-docs.vanguard.com/F0968.pdf): Vanguard，VOO 官方资料，基金跟踪对象及分配再投资、税前与扣除基金费用后的业绩口径。本文历史曲线采用下一条列明的市场数据。

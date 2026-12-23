@@ -35,7 +35,9 @@ jobs:
       - name: Check interactive calculations
         run: node --test tools/notebook-math.test.mjs tools/notebook-number-format.test.cjs tools/notebook-labs-regression.test.mjs
       - name: Check Markdown export preservation
-        run: python3 -m unittest discover -s tools -p test_llms_export.py
+        run: |
+          python3 -m unittest discover -s tools -p test_llms_export.py
+          python3 -m unittest discover -s tools -p test_agent_reading.py
       - name: Build with Hugo
         run: hugo --minify --destination "${{ runner.temp }}/site"
       - name: Check Wiki passages and return links
@@ -44,6 +46,9 @@ jobs:
         run: python3 tools/check_notebook.py --build-dir "${{ runner.temp }}/site"
       - name: Check LLMS text and URLs
         run: python3 tools/check_llms.py --build-dir "${{ runner.temp }}/site"
+
+      - name: Check passage citations and bilingual reading indexes
+        run: python3 tools/check_agent_reading.py --build-dir "${{ runner.temp }}/site"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -61,4 +66,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-

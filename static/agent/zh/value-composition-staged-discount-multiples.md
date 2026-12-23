@@ -4,132 +4,16 @@
 
 Entry: zh-value-composition-staged-discount-multiples | Node: NB-F03 | Language: zh | Editorial revision: 2026-11-29
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/value-composition-staged-discount-multiples/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/value-composition-staged-discount-multiples.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线卷五核心篇 NB-F03《价值构成、分阶段折现率与倍数反推》，承接 NB-E06 盈利质量、NB-E07 资本配置与 ROIIC、NB-D04 定价权、NB-D06 周期及 NB-F02 经营路径，建立从路径现金流到企业价值（EV）的折现与倍数校验体系。全篇分四节：一、倍数陷阱（#nb-f03-multiple-trap）：基于恒等式 EV/NOPAT₁ = (1 − g/ROIIC)/(r − g)，量化演示当资本成本由低利率时代 6.50% 升至 8.09% 时合理倍数如何压缩 31%（24.3× 至 16.7×），以及 ROIIC 跌回资本成本时降至 12.4×，并指出 EV/EBITDA 忽略服务器短折旧（如 AMZN 部分服务器 5 年折旧）的失真。二、三层价值拆解（#nb-f03-value-layers）：将路径企业价值分解为存量资产寿命期现金流、竞争优势期 T_c 内超额再投资价值（取决于 ROIIC − r）与受名义经济增速约束的稳态终值边界。三、分阶段折现率与不用价格 β 的风险系数 λ（#nb-f03-staged-discount）：近端锚定 FRED 国债曲线（DTB3 票息等价 4.097%、DGS2 4.61%、DGS10 4.98%），过渡至统一稳态无风险率 4.1725%，叠加同口径 S&P 500 隐含 ERP（3.92%）；摒弃历史股价回归 β，改由信用利差（对照 DAAA 5.98%、DBAA 6.47% 及公司债利差）、同业资本成本与商业杠杆三方印证 λ（如 AMZN λ=0.96、CAT λ=1.00），严防分子分母双重惩罚。四、倍数只作输出校验（#nb-f03-implied-multiples）：将折现价值换算回隐含 EV/NOPAT 与 P/E，对比 CAT 周期顶部估值透支与 AMZN 密集折旧期静态倍数假象，交接至 NB-F04 索取权桥接。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [为什么历史与同业倍数不能直接当估值输入](https://ou-liu-red-sugar.github.io/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-multiple-trap.md)
+- [企业价值三层拆解：存量寿命、再投资与稳态终值](https://ou-liu-red-sugar.github.io/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-value-layers.md)
+- [分阶段折现率与不用价格 β 的风险系数 λ](https://ou-liu-red-sugar.github.io/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-staged-discount.md)
+- [倍数只作输出校验：反推隐含倍数排查盲区](https://ou-liu-red-sugar.github.io/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-implied-multiples.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-m03-fred-dgs10",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2007-01-01&coed=2026-10-31"
-      },
-      "required_unit": {
-        "locator": "2026-10-29 观测值（DGS10 4.98%），配合 DTB3（贴现率 4.00%／票息等价 4.097%）、DGS2（4.61%）、DAAA（5.98%）与 DBAA（6.47%）。",
-        "scope": "核对分阶段折现率近端无风险收益率曲线输入，以及高等级与投资级企业债收益率的机会成本与信用利差参照。",
-        "purpose": "锚定分阶段无风险折现率与相对风险系数 λ 的债市校核标尺。"
-      },
-      "title": "FRED：Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity（DGS10）",
-      "authors": [
-        "Board of Governors of the Federal Reserve System",
-        "Federal Reserve Bank of St. Louis"
-      ],
-      "version": "2026-11-28 核对 FRED"
-    },
-    {
-      "source_id": "nb-m03-damodaran-erp",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPNov26.xlsx"
-      },
-      "required_unit": {
-        "locator": "S&P 500 指数前瞻现金流倒推隐含股权风险溢价（ERP 约 3.92%，2026 年 11 月口径）。",
-        "scope": "核对在同一无风险利率路径下从宽基指数现价与预期回购分红倒推隐含 ERP 的计算口径。",
-        "purpose": "确保个股折现率与宽基市场基准共用一致的风险溢价锚点。"
-      },
-      "title": "Aswath Damodaran：Implied Equity Risk Premium（November 2026）",
-      "authors": [
-        "Aswath Damodaran"
-      ],
-      "version": "2026-11-28 核对公开数据"
-    },
-    {
-      "source_id": "nb-e07-mauboussin-roic",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_returnoninvestedcapital.pdf"
-      },
-      "required_unit": {
-        "locator": "Measuring Incremental ROIC 与 Valuation Multiples（EV/NOPAT 与 ROIIC、增速 g 及资本成本 r 的恒等关系）。",
-        "scope": "核对稳态价值乘数公式 (1 − g/ROIIC)/(r − g) 及当 ROIIC = r 时增长不创造超额价值的原理。",
-        "purpose": "证明为何历史或同业倍数随利率与再投资回报切换而剧烈漂移。"
-      },
-      "title": "Michael J. Mauboussin & Dan Callahan（2022）：Return on Invested Capital: How to Calculate ROIC and Handle Common Issues",
-      "authors": [
-        "Michael J. Mauboussin",
-        "Dan Callahan"
-      ],
-      "version": "2026-11-27 核对原件 PDF"
-    },
-    {
-      "source_id": "nb-e07-mckinsey-roic",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/a-long-term-look-at-roic"
-      },
-      "required_unit": {
-        "locator": "美股长期 ROIC 分布、行业分层持久性与均值回归特征。",
-        "scope": "核对竞争优势期 T_c 结束后增量资本回报向行业中枢与资本成本收敛的经验边界。",
-        "purpose": "约束三层价值分解中的竞争优势期长度与稳态终值边界。"
-      },
-      "title": "McKinsey & Company：Merger valuation: Time to jettison EPS 与 Why bad multiples happen to good companies",
-      "authors": [
-        "McKinsey & Company"
-      ],
-      "version": "2026-11-27 核对公开原文"
-    },
-    {
-      "source_id": "nb-m3-amzn-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Debt 附注（二级市场票据公允价值约面值 89.5%，对应 5.5%–6.5% 收益率）与 Segment Information。",
-        "scope": "配合 FY2025 10-K（部分服务器与网络设备 5 年折旧）核对 AMZN 相对风险系数 λ（0.96）的债市参照及前置折旧期当期 P/E 失真原因。",
-        "purpose": "演示高资本开支与短折旧资产企业的价值分解及隐含倍数反推校验。"
-      },
-      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Amazon.com, Inc."
-      ],
-      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-m3-cat-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Segment Information、Debt 利差参考（长债约 T + 47 bp）与 FY2025 10-K 历史周期利润率。",
-        "scope": "核对 CAT 相对风险系数 λ = 1.00、稳态增长率 2.5% 下对应的中枢倍数与 623.94 美元市价隐含参数（λ = 0.86、g = 3.1%）的差距。",
-        "purpose": "演示如何用隐含倍数反推识别周期景气顶部的估值透支。"
-      },
-      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Caterpillar Inc."
-      ],
-      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p1">
@@ -399,6 +283,133 @@ V_0 = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \frac{C}{(1+r)^3} + \cdots = \frac{C/(
 [^cat-10q-26q3]: Caterpillar Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)（2026-11-04 提交）及 [FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm)，历史周期利润率与二级市场长债利差参考。
 [^amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交，债务公允价值附注（约面值 89.5%，对应 5.5%–6.5% 收益率）与分部营业利润。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线卷五核心篇 NB-F03《价值构成、分阶段折现率与倍数反推》，承接 NB-E06 盈利质量、NB-E07 资本配置与 ROIIC、NB-D04 定价权、NB-D06 周期及 NB-F02 经营路径，建立从路径现金流到企业价值（EV）的折现与倍数校验体系。全篇分四节：一、倍数陷阱（#nb-f03-multiple-trap）：基于恒等式 EV/NOPAT₁ = (1 − g/ROIIC)/(r − g)，量化演示当资本成本由低利率时代 6.50% 升至 8.09% 时合理倍数如何压缩 31%（24.3× 至 16.7×），以及 ROIIC 跌回资本成本时降至 12.4×，并指出 EV/EBITDA 忽略服务器短折旧（如 AMZN 部分服务器 5 年折旧）的失真。二、三层价值拆解（#nb-f03-value-layers）：将路径企业价值分解为存量资产寿命期现金流、竞争优势期 T_c 内超额再投资价值（取决于 ROIIC − r）与受名义经济增速约束的稳态终值边界。三、分阶段折现率与不用价格 β 的风险系数 λ（#nb-f03-staged-discount）：近端锚定 FRED 国债曲线（DTB3 票息等价 4.097%、DGS2 4.61%、DGS10 4.98%），过渡至统一稳态无风险率 4.1725%，叠加同口径 S&P 500 隐含 ERP（3.92%）；摒弃历史股价回归 β，改由信用利差（对照 DAAA 5.98%、DBAA 6.47% 及公司债利差）、同业资本成本与商业杠杆三方印证 λ（如 AMZN λ=0.96、CAT λ=1.00），严防分子分母双重惩罚。四、倍数只作输出校验（#nb-f03-implied-multiples）：将折现价值换算回隐含 EV/NOPAT 与 P/E，对比 CAT 周期顶部估值透支与 AMZN 密集折旧期静态倍数假象，交接至 NB-F04 索取权桥接。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-m03-fred-dgs10",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2007-01-01&coed=2026-10-31"
+      },
+      "required_unit": {
+        "locator": "2026-10-29 观测值（DGS10 4.98%），配合 DTB3（贴现率 4.00%／票息等价 4.097%）、DGS2（4.61%）、DAAA（5.98%）与 DBAA（6.47%）。",
+        "scope": "核对分阶段折现率近端无风险收益率曲线输入，以及高等级与投资级企业债收益率的机会成本与信用利差参照。",
+        "purpose": "锚定分阶段无风险折现率与相对风险系数 λ 的债市校核标尺。"
+      },
+      "title": "FRED：Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity（DGS10）",
+      "authors": [
+        "Board of Governors of the Federal Reserve System",
+        "Federal Reserve Bank of St. Louis"
+      ],
+      "version": "2026-11-28 核对 FRED"
+    },
+    {
+      "source_id": "nb-m03-damodaran-erp",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPNov26.xlsx"
+      },
+      "required_unit": {
+        "locator": "S&P 500 指数前瞻现金流倒推隐含股权风险溢价（ERP 约 3.92%，2026 年 11 月口径）。",
+        "scope": "核对在同一无风险利率路径下从宽基指数现价与预期回购分红倒推隐含 ERP 的计算口径。",
+        "purpose": "确保个股折现率与宽基市场基准共用一致的风险溢价锚点。"
+      },
+      "title": "Aswath Damodaran：Implied Equity Risk Premium（November 2026）",
+      "authors": [
+        "Aswath Damodaran"
+      ],
+      "version": "2026-11-28 核对公开数据"
+    },
+    {
+      "source_id": "nb-e07-mauboussin-roic",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_returnoninvestedcapital.pdf"
+      },
+      "required_unit": {
+        "locator": "Measuring Incremental ROIC 与 Valuation Multiples（EV/NOPAT 与 ROIIC、增速 g 及资本成本 r 的恒等关系）。",
+        "scope": "核对稳态价值乘数公式 (1 − g/ROIIC)/(r − g) 及当 ROIIC = r 时增长不创造超额价值的原理。",
+        "purpose": "证明为何历史或同业倍数随利率与再投资回报切换而剧烈漂移。"
+      },
+      "title": "Michael J. Mauboussin & Dan Callahan（2022）：Return on Invested Capital: How to Calculate ROIC and Handle Common Issues",
+      "authors": [
+        "Michael J. Mauboussin",
+        "Dan Callahan"
+      ],
+      "version": "2026-11-27 核对原件 PDF"
+    },
+    {
+      "source_id": "nb-e07-mckinsey-roic",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/a-long-term-look-at-roic"
+      },
+      "required_unit": {
+        "locator": "美股长期 ROIC 分布、行业分层持久性与均值回归特征。",
+        "scope": "核对竞争优势期 T_c 结束后增量资本回报向行业中枢与资本成本收敛的经验边界。",
+        "purpose": "约束三层价值分解中的竞争优势期长度与稳态终值边界。"
+      },
+      "title": "McKinsey & Company：Merger valuation: Time to jettison EPS 与 Why bad multiples happen to good companies",
+      "authors": [
+        "McKinsey & Company"
+      ],
+      "version": "2026-11-27 核对公开原文"
+    },
+    {
+      "source_id": "nb-m3-amzn-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Debt 附注（二级市场票据公允价值约面值 89.5%，对应 5.5%–6.5% 收益率）与 Segment Information。",
+        "scope": "配合 FY2025 10-K（部分服务器与网络设备 5 年折旧）核对 AMZN 相对风险系数 λ（0.96）的债市参照及前置折旧期当期 P/E 失真原因。",
+        "purpose": "演示高资本开支与短折旧资产企业的价值分解及隐含倍数反推校验。"
+      },
+      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Amazon.com, Inc."
+      ],
+      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-m3-cat-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Segment Information、Debt 利差参考（长债约 T + 47 bp）与 FY2025 10-K 历史周期利润率。",
+        "scope": "核对 CAT 相对风险系数 λ = 1.00、稳态增长率 2.5% 下对应的中枢倍数与 623.94 美元市价隐含参数（λ = 0.86、g = 3.1%）的差距。",
+        "purpose": "演示如何用隐含倍数反推识别周期景气顶部的估值透支。"
+      },
+      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Caterpillar Inc."
+      ],
+      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [Amazon.com, Inc. FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm): Amazon.com, Inc.

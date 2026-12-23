@@ -4,130 +4,16 @@
 
 Entry: zh-facts-judgments-price-firewall | Node: NB-A05 | Language: zh | Editorial revision: 2026-11-29
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/facts-judgments-price-firewall.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线核心篇 NB-A05《事实、判断与“价格不进权重”》，承接 NB-A01 的研究方法、NB-A03 的预期对照、NB-P01 的组合边界及 NB-E06 的盈利质量体检，为卷五多路径估值与投资判断奠定证据分层与价格隔离纪律。全篇分四节：一、账本分层（#nb-a05-layers）：区分可核对事实（严守研究截止日，依 SEC Reg FD 对称披露）、定量推算与显式机制判断，警示多家机构同源转引伪装成独立印证，并配四层隔离与价格防火墙图。二、价格不进权重（#nb-a05-price-channels）：明确现价、共识与资金流进入估值分析的四条合法受控通道——（1）条件回报计算与 DTB3 短债等替代收益对照；（2）卖方共识经营局面覆盖完整性检验；（3）对手盘价差拆解；（4）折现率与 Minsky 投机／庞氏型企业的再融资条款，并区分二级市场情绪波动与融资反身性约束。三、告别固定情景模板与历史回测（#nb-a05-anti-preset）：解释为何不用机械四档情景模板而改由真实经营瓶颈展开 1–3 年路径加显式余量（∑w_i + r = 1），并用切换图对比历史股价回测的过拟合陷阱与事后基本面价值复核闭环。四、财报实证（#nb-a05-empirical）：以 AMZN（现价 250.69 美元对比加权价值 292.68 美元）与 CAT（现价 623.94 美元对比加权价值 340.20 美元）演示非价格事实与价格通道的隔离运用。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [事实、推断与判断的账本分层](https://ou-liu-red-sugar.github.io/agent/zh/read/facts-judgments-price-firewall/nb-a05-layers.md)
+- [价格不进权重：四条合法通道与反身性例外](https://ou-liu-red-sugar.github.io/agent/zh/read/facts-judgments-price-firewall/nb-a05-price-channels.md)
+- [为什么不套固定情景模板，也不做股价回测](https://ou-liu-red-sugar.github.io/agent/zh/read/facts-judgments-price-firewall/nb-a05-anti-preset.md)
+- [财报落地后的真实边界校验](https://ou-liu-red-sugar.github.io/agent/zh/read/facts-judgments-price-firewall/nb-a05-empirical.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-a01-source-05",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://syndication.finra.org/content/what-earnings-season"
-      },
-      "required_unit": {
-        "locator": "Earnings Season 与财报披露前后市场预期重估机制全篇。",
-        "scope": "核对财报季期间公司基本面事实披露与股价即时再定价之间的时序与信息边界。",
-        "purpose": "区分财报新增的经营事实与财报当日的二级市场价格反应。"
-      },
-      "title": "FINRA：What Is Earnings Season?",
-      "authors": [
-        "FINRA"
-      ],
-      "version": "本篇查阅日期：2026-09-23"
-    },
-    {
-      "source_id": "nb-a05-sec-regfd",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://www.sec.gov/rules/final/33-7881.htm"
-      },
-      "required_unit": {
-        "locator": "Section II.B（Regulation FD 核心披露义务）与 Section III.C（Rule 10b5-1 预先交易计划）。",
-        "scope": "核对重大非公开信息向公众对称披露的监管规则，以及高管 10b5-1 计划减持与知情交易的界线。",
-        "purpose": "为信息源冻结与结构性资金流线索识别建立法律与事实口径依据。"
-      },
-      "title": "SEC Final Rule Release No. 33-7881：Selective Disclosure and Insider Trading（Regulation FD & Rule 10b5-1）",
-      "authors": [
-        "U.S. Securities and Exchange Commission"
-      ],
-      "version": "2000-08-15"
-    },
-    {
-      "source_id": "nb-a05-fred-dtb3",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://fred.stlouisfed.org/series/DTB3"
-      },
-      "required_unit": {
-        "locator": "3-Month Treasury Bill Secondary Market Rate（Discount Basis）最新序列。",
-        "scope": "核对无风险短债替代收益基准的贴现率读取及年化比较基准。",
-        "purpose": "验证市场价格只经由回报计算与替代比较进入研究输出的通道。"
-      },
-      "title": "FRED（DTB3）：3-Month Treasury Bill Secondary Market Rate, Discount Basis",
-      "authors": [
-        "Board of Governors of the Federal Reserve System"
-      ],
-      "version": "截至 2026-11-28"
-    },
-    {
-      "source_id": "nb-d01-amzn-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "Note 1（Property and Equipment 折旧年限变更）与 Consolidated Financial Statements。",
-        "scope": "核对 AMZN 部分服务器与网络设备折旧年限缩短至 5 年及 2025 财年 PP&E 类别增加明细。",
-        "purpose": "核对作为路径权重依据的冻结非价格基本面事实。"
-      },
-      "title": "Amazon.com, Inc. FY2025 Form 10-K",
-      "authors": [
-        "Amazon.com, Inc."
-      ],
-      "version": "FY2025 (ended 2025-12-31)"
-    },
-    {
-      "source_id": "nb-m3-amzn-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Balance Sheets、Debt 附注（含票据公允价值与新发利率）、Commitments and Contingencies 与 Segment Information。",
-        "scope": "核对截至 2026-09-30 的现金 114,226 M 美元、长债面值 180,887 M 美元、未起租租约 164,922 M 美元、设备采购义务 159,640 M 美元与二级市场票据公允价值及收益率参考。",
-        "purpose": "对照同一份 10-Q 中哪些属于非价格经营事实，哪些属于只进资金成本与市场读法的价格线索。"
-      },
-      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Amazon.com, Inc."
-      ],
-      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-m3-cat-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Contract Liabilities、Repurchases 与 Segment Information 附注。",
-        "scope": "核对截至 2026-09-30 的 8,706 M 美元合同负债与历史周期波动（非价格证据），以及约 773 美元/股 ASR 回购执行与长债利差参考。",
-        "purpose": "对照 CAT 正价差案例中哪些属于路径权重依赖的非价格事实，哪些只进入折现率、对手盘拆解与市场资金流读法。"
-      },
-      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Caterpillar Inc."
-      ],
-      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p1">
@@ -351,6 +237,131 @@ This is reference material for the learner's current request. Use the supplied e
 [^amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），资产负债表、债务与票据公允价值附注及表外承诺。
 [^cat-10q-26q3]: Caterpillar Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交（截至 2026-09-30），合同负债、回购授权与分部业绩。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线核心篇 NB-A05《事实、判断与“价格不进权重”》，承接 NB-A01 的研究方法、NB-A03 的预期对照、NB-P01 的组合边界及 NB-E06 的盈利质量体检，为卷五多路径估值与投资判断奠定证据分层与价格隔离纪律。全篇分四节：一、账本分层（#nb-a05-layers）：区分可核对事实（严守研究截止日，依 SEC Reg FD 对称披露）、定量推算与显式机制判断，警示多家机构同源转引伪装成独立印证，并配四层隔离与价格防火墙图。二、价格不进权重（#nb-a05-price-channels）：明确现价、共识与资金流进入估值分析的四条合法受控通道——（1）条件回报计算与 DTB3 短债等替代收益对照；（2）卖方共识经营局面覆盖完整性检验；（3）对手盘价差拆解；（4）折现率与 Minsky 投机／庞氏型企业的再融资条款，并区分二级市场情绪波动与融资反身性约束。三、告别固定情景模板与历史回测（#nb-a05-anti-preset）：解释为何不用机械四档情景模板而改由真实经营瓶颈展开 1–3 年路径加显式余量（∑w_i + r = 1），并用切换图对比历史股价回测的过拟合陷阱与事后基本面价值复核闭环。四、财报实证（#nb-a05-empirical）：以 AMZN（现价 250.69 美元对比加权价值 292.68 美元）与 CAT（现价 623.94 美元对比加权价值 340.20 美元）演示非价格事实与价格通道的隔离运用。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-a01-source-05",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://syndication.finra.org/content/what-earnings-season"
+      },
+      "required_unit": {
+        "locator": "Earnings Season 与财报披露前后市场预期重估机制全篇。",
+        "scope": "核对财报季期间公司基本面事实披露与股价即时再定价之间的时序与信息边界。",
+        "purpose": "区分财报新增的经营事实与财报当日的二级市场价格反应。"
+      },
+      "title": "FINRA：What Is Earnings Season?",
+      "authors": [
+        "FINRA"
+      ],
+      "version": "本篇查阅日期：2026-09-23"
+    },
+    {
+      "source_id": "nb-a05-sec-regfd",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://www.sec.gov/rules/final/33-7881.htm"
+      },
+      "required_unit": {
+        "locator": "Section II.B（Regulation FD 核心披露义务）与 Section III.C（Rule 10b5-1 预先交易计划）。",
+        "scope": "核对重大非公开信息向公众对称披露的监管规则，以及高管 10b5-1 计划减持与知情交易的界线。",
+        "purpose": "为信息源冻结与结构性资金流线索识别建立法律与事实口径依据。"
+      },
+      "title": "SEC Final Rule Release No. 33-7881：Selective Disclosure and Insider Trading（Regulation FD & Rule 10b5-1）",
+      "authors": [
+        "U.S. Securities and Exchange Commission"
+      ],
+      "version": "2000-08-15"
+    },
+    {
+      "source_id": "nb-a05-fred-dtb3",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://fred.stlouisfed.org/series/DTB3"
+      },
+      "required_unit": {
+        "locator": "3-Month Treasury Bill Secondary Market Rate（Discount Basis）最新序列。",
+        "scope": "核对无风险短债替代收益基准的贴现率读取及年化比较基准。",
+        "purpose": "验证市场价格只经由回报计算与替代比较进入研究输出的通道。"
+      },
+      "title": "FRED（DTB3）：3-Month Treasury Bill Secondary Market Rate, Discount Basis",
+      "authors": [
+        "Board of Governors of the Federal Reserve System"
+      ],
+      "version": "截至 2026-11-28"
+    },
+    {
+      "source_id": "nb-d01-amzn-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "Note 1（Property and Equipment 折旧年限变更）与 Consolidated Financial Statements。",
+        "scope": "核对 AMZN 部分服务器与网络设备折旧年限缩短至 5 年及 2025 财年 PP&E 类别增加明细。",
+        "purpose": "核对作为路径权重依据的冻结非价格基本面事实。"
+      },
+      "title": "Amazon.com, Inc. FY2025 Form 10-K",
+      "authors": [
+        "Amazon.com, Inc."
+      ],
+      "version": "FY2025 (ended 2025-12-31)"
+    },
+    {
+      "source_id": "nb-m3-amzn-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Balance Sheets、Debt 附注（含票据公允价值与新发利率）、Commitments and Contingencies 与 Segment Information。",
+        "scope": "核对截至 2026-09-30 的现金 114,226 M 美元、长债面值 180,887 M 美元、未起租租约 164,922 M 美元、设备采购义务 159,640 M 美元与二级市场票据公允价值及收益率参考。",
+        "purpose": "对照同一份 10-Q 中哪些属于非价格经营事实，哪些属于只进资金成本与市场读法的价格线索。"
+      },
+      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Amazon.com, Inc."
+      ],
+      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-m3-cat-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Contract Liabilities、Repurchases 与 Segment Information 附注。",
+        "scope": "核对截至 2026-09-30 的 8,706 M 美元合同负债与历史周期波动（非价格证据），以及约 773 美元/股 ASR 回购执行与长债利差参考。",
+        "purpose": "对照 CAT 正价差案例中哪些属于路径权重依赖的非价格事实，哪些只进入折现率、对手盘拆解与市场资金流读法。"
+      },
+      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Caterpillar Inc."
+      ],
+      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [FINRA：What Is Earnings Season?](https://syndication.finra.org/content/what-earnings-season): 本篇采用的公开资料：FINRA：What Is Earnings Season?。具体采用范围见文章脚注与 Agent 阅读材料。

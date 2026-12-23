@@ -4,79 +4,17 @@
 
 Entry: zh-cost-structure-operating-leverage | Node: NB-D03 | Language: zh | Editorial revision: 2026-11-27
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/cost-structure-operating-leverage.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线核心篇 NB-D03《成本结构与经营杠杆》，承接 NB-D01、NB-D02 及三张财报（NB-E01–E07），展开企业内部从营业收入经采购、生产与履约到营业利润的成本传导机制。全篇分五节：一、成本分流：定义变动成本、固定成本、边际贡献（Contribution Margin）、盈亏平衡点及动态经营杠杆系数（DOL = 边际贡献 ÷ 营业利润），配关系流向图。二、产能利用与双向杠杆：以单屏互动经营杠杆推演器对照高固定（DOL 4.0×）、均衡（2.5×）与高变动（2.0×）三种成本结构，实时演示增长期、保持期、退坡期及提价／扩量／原料涨价冲击。三、三家上市公司 SEC 实证：以单公司标签切换图逐家对照 TSM FY23→FY25（正向高固定杠杆，FY25 增量营业利润率 67.1%、营业利润率 50.8%）、INTC FY25（设计部门 +127.4 亿美元 vs 晶圆代工 Intel Foundry 产能不足巨亏 −103.2 亿美元、合并亏损 −22.1 亿美元）与 COST FY24→FY26（商品成本稳占 87.2%、实现杠杆约 1.2×，高毛利会员费贡献 50.6% 营业利润）。四、阶梯固定成本与供给端约束：用双面板图示区分产能触顶转固带来的短期利润率回落，以及同等 10% 冲击下提价（+50%）、扩量（+25%）与变动成本通胀（−25%）的不对称利润弹性。五、财报辨认边界：厘清报表口径（COGS/OpEx）与经济口径（变动/固定成本）的错位，给出增量营业利润率与资本开支核对实务路径，衔接竞争壁垒与产业周期。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [从营业收入到营业利润：成本怎样分流](https://ou-liu-red-sugar.github.io/agent/zh/read/cost-structure-operating-leverage/nb-d03-cost-split.md)
+- [产能利用、增量贡献与双向杠杆](https://ou-liu-red-sugar.github.io/agent/zh/read/cost-structure-operating-leverage/nb-d03-capacity-leverage.md)
+- [三家上市公司的真实对照](https://ou-liu-red-sugar.github.io/agent/zh/read/cost-structure-operating-leverage/nb-d03-real-cases.md)
+- [规模扩大后的阶梯费用与供给端约束](https://ou-liu-red-sugar.github.io/agent/zh/read/cost-structure-operating-leverage/nb-d03-step-supply.md)
+- [在财报里辨认真实成本结构的实用边界](https://ou-liu-red-sugar.github.io/agent/zh/read/cost-structure-operating-leverage/nb-d03-filing-clues.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-e03-tsmc-20f-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "Item 5 Results of Operations（Net Revenue and Gross Margin、Operating Expenses、Income from Operations，FY2023–FY2025）。",
-        "scope": "核对 TSM 连续三年营收、晶圆出货量、毛利率、营业费用率、营业利润及 FY2025 增量营业利润率（67.1%）。",
-        "purpose": "验证高固定成本晶圆厂在产能利用率爬坡与先进制程提价叠加下的正向经营杠杆。"
-      },
-      "title": "Taiwan Semiconductor Manufacturing Company Limited：FY2025 Form 20-F（截至 2025-12-31）",
-      "authors": [
-        "Taiwan Semiconductor Manufacturing Company Limited"
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d03-intc-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000009/q425earningsrelease.htm"
-      },
-      "required_unit": {
-        "locator": "Consolidated Statements of Operations、Segment Reporting（Intel Products vs Intel Foundry）与 Balance Sheets（PP&E）。",
-        "scope": "核对 INTC FY2024–FY2025 合并营收、毛利率、研发与重组费用、Intel Products 营业利润与 Intel Foundry 巨额亏损。",
-        "purpose": "对照同为晶圆制造重资产行业在盈亏平衡线以下触发的反向经营杠杆及削减固定成本的滞后代价。"
-      },
-      "title": "Intel Corporation：Q4 & Full-Year 2025 业绩公告（Form 8-K EX-99.1，截至 2025-12-27）",
-      "authors": [
-        "Intel Corporation"
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e02-cost-fy26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/R3.htm"
-      },
-      "required_unit": {
-        "locator": "Consolidated Statements of Income（FY2024–FY2026）。",
-        "scope": "核对 COST 连续三年总收入、商品成本占比（87.2%）、SG&A 占比（9.0%）、营业利润率与会员费占营业利润比重（50.6%）。",
-        "purpose": "验证高变动成本零售稳态的弱经营杠杆，以及近乎零变动成本的会员费如何充当利润压舱石。"
-      },
-      "title": "Costco Wholesale Corporation：FY2026 Form 10-K（截至 2026-08-30）",
-      "authors": [
-        "Costco Wholesale Corporation"
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p6">
@@ -312,6 +250,80 @@ COST 走了另一条路。它主动把商品加价压到极薄，占比近九成
 [^intc-fy25]: Intel Corporation，[Q4 & Full-Year 2025 业绩公告（Form 8-K EX-99.1）](https://www.sec.gov/Archives/edgar/data/50863/000005086326000009/q425earningsrelease.htm)，2026-01-22 提交，FY2024–FY2025 合并利润表、Intel Products 与 Intel Foundry 分部损益及期末厂房设备净值。
 [^cost-10k]: Costco Wholesale Corporation，[FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/R3.htm)，截至 2026-08-30 的 52 周合并利润表（商品销售额、会员费、商品成本、SG&A 与营业利润）。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线核心篇 NB-D03《成本结构与经营杠杆》，承接 NB-D01、NB-D02 及三张财报（NB-E01–E07），展开企业内部从营业收入经采购、生产与履约到营业利润的成本传导机制。全篇分五节：一、成本分流：定义变动成本、固定成本、边际贡献（Contribution Margin）、盈亏平衡点及动态经营杠杆系数（DOL = 边际贡献 ÷ 营业利润），配关系流向图。二、产能利用与双向杠杆：以单屏互动经营杠杆推演器对照高固定（DOL 4.0×）、均衡（2.5×）与高变动（2.0×）三种成本结构，实时演示增长期、保持期、退坡期及提价／扩量／原料涨价冲击。三、三家上市公司 SEC 实证：以单公司标签切换图逐家对照 TSM FY23→FY25（正向高固定杠杆，FY25 增量营业利润率 67.1%、营业利润率 50.8%）、INTC FY25（设计部门 +127.4 亿美元 vs 晶圆代工 Intel Foundry 产能不足巨亏 −103.2 亿美元、合并亏损 −22.1 亿美元）与 COST FY24→FY26（商品成本稳占 87.2%、实现杠杆约 1.2×，高毛利会员费贡献 50.6% 营业利润）。四、阶梯固定成本与供给端约束：用双面板图示区分产能触顶转固带来的短期利润率回落，以及同等 10% 冲击下提价（+50%）、扩量（+25%）与变动成本通胀（−25%）的不对称利润弹性。五、财报辨认边界：厘清报表口径（COGS/OpEx）与经济口径（变动/固定成本）的错位，给出增量营业利润率与资本开支核对实务路径，衔接竞争壁垒与产业周期。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-e03-tsmc-20f-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "Item 5 Results of Operations（Net Revenue and Gross Margin、Operating Expenses、Income from Operations，FY2023–FY2025）。",
+        "scope": "核对 TSM 连续三年营收、晶圆出货量、毛利率、营业费用率、营业利润及 FY2025 增量营业利润率（67.1%）。",
+        "purpose": "验证高固定成本晶圆厂在产能利用率爬坡与先进制程提价叠加下的正向经营杠杆。"
+      },
+      "title": "Taiwan Semiconductor Manufacturing Company Limited：FY2025 Form 20-F（截至 2025-12-31）",
+      "authors": [
+        "Taiwan Semiconductor Manufacturing Company Limited"
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d03-intc-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000009/q425earningsrelease.htm"
+      },
+      "required_unit": {
+        "locator": "Consolidated Statements of Operations、Segment Reporting（Intel Products vs Intel Foundry）与 Balance Sheets（PP&E）。",
+        "scope": "核对 INTC FY2024–FY2025 合并营收、毛利率、研发与重组费用、Intel Products 营业利润与 Intel Foundry 巨额亏损。",
+        "purpose": "对照同为晶圆制造重资产行业在盈亏平衡线以下触发的反向经营杠杆及削减固定成本的滞后代价。"
+      },
+      "title": "Intel Corporation：Q4 & Full-Year 2025 业绩公告（Form 8-K EX-99.1，截至 2025-12-27）",
+      "authors": [
+        "Intel Corporation"
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e02-cost-fy26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/R3.htm"
+      },
+      "required_unit": {
+        "locator": "Consolidated Statements of Income（FY2024–FY2026）。",
+        "scope": "核对 COST 连续三年总收入、商品成本占比（87.2%）、SG&A 占比（9.0%）、营业利润率与会员费占营业利润比重（50.6%）。",
+        "purpose": "验证高变动成本零售稳态的弱经营杠杆，以及近乎零变动成本的会员费如何充当利润压舱石。"
+      },
+      "title": "Costco Wholesale Corporation：FY2026 Form 10-K（截至 2026-08-30）",
+      "authors": [
+        "Costco Wholesale Corporation"
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [Intel Corporation：Q4 & Full-Year 2025 业绩公告（Form 8-K EX-99.1，截至 2025-12-27）](https://www.sec.gov/Archives/edgar/data/50863/000005086326000009/q425earningsrelease.htm): Intel 2025 财年业绩公告（2026-01-22 提交 SEC）：FY2025 净收入 52,853 M 美元（FY2024 为 53,101 M）、毛利率 34.8%（FY2024 为 32.7%）、研发与管销费用合计 18,398 M（FY2024 为 22,053 M）、重组及其他费用 2,191 M（FY2024 为 6,970 M）、合并 GAAP 营业亏损 −2,214 M（FY2024 为 −11,678 M）。分部层面，FY2025 Intel Products 营业利润 +12,739 M（营业利润率 25.9%），而晶圆代工部门 Intel Foundry 收入 17,826 M、成本与费用 28,144 M、营业亏损 −10,318 M（FY2024 亏损 −13,291 M），期末不动产厂房及设备净值 105,414 M 美元。

@@ -4,96 +4,16 @@
 
 Entry: zh-segments-shared-costs-consolidation | Node: NB-E04 | Language: zh | Editorial revision: 2026-12-08
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/segments-shared-costs-consolidation.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线核心篇 NB-E04《分部、共同成本与合并》，承接 NB-E01 与 NB-E03 的公司整体三表认识，把分业务研究接回母公司合并报表。全篇分四节：一、披露分部与研究口径：依 FASB ASC 280 与 ASU 2023-07 解释 CODM 管理视角（GOOGL 由 CEO Sundar Pichai 仅按 Services / Cloud / Other Bets 审阅，不公开 Search 与 YouTube 独立利润；KO 按四大地理大区加 Bottling Investments 审阅，并于 2025-01-01 撤销 Global Ventures 发生分部改组）。二、内部交易抵销与总部共同成本：双案例对照 KO FY2025（五大分部加 Corporate 收入 48,950 扣分部间抵销 −1,009 得合并净营收 47,941；五分部营业利润 15,578 扣 Corporate −1,816 得合并营业利润 13,762，漏扣高估 13.2%；Corporate 占 CapEx 585 / 2,112 = 27.7%）与 GOOGL FY2025（三分部收入 402,963 扣未分配套保 −127 得 402,836；三分部营业利润 145,799 扣 Alphabet-level activities 通用 AI 共享研发与总部费用 −16,760 得 129,039，漏扣高估 13.0%，若同略 Other Bets 则高估 18.8%）。三、互动分部合并桥（ui.js）：在 KO 与 GOOGL 两套真实 10-K 数据间切换，逐项开关分部间抵销、总部共同成本与营业外权益法／公允价值／NCI 调节，实时量化漏扣高估幅度。四、控股合并、少数股东权益与权益法：厘清 ASC 810（>50% 或 VIE 主受益人全额并表并底端扣 NCI：KO 归母净利 13,107 vs 合并 13,137、期末 NCI 2,106；GOOGL Waymo 等期末 NCI 34 亿美元）、ASC 323（20%–50% 重大影响单行合并且现金流只认实收分红：KO 联营收入 102,800 不并表，记权益法利润 2,031 但仅收现分红 993、CFO 扣回 1,038；MSFT FY26 记 OpenAI 权益法净收益 +65 亿美元 vs 上年 −48 亿美元）与 ASC 321（<20% 公允价值／替代法重估进营业外：GOOGL 期末替代法非上市股权 641 亿美元，FY25 录得股权证券净收益 24,080 M 美元）。衔接下一篇 NB-E05《债务、融资与现金低谷》。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [披露分部与研究口径](https://ou-liu-red-sugar.github.io/agent/zh/read/segments-shared-costs-consolidation/nb-e04-segment-scope.md)
+- [内部交易抵销与总部共同成本](https://ou-liu-red-sugar.github.io/agent/zh/read/segments-shared-costs-consolidation/nb-e04-eliminations-shared.md)
+- [互动分部合并桥](https://ou-liu-red-sugar.github.io/agent/zh/read/segments-shared-costs-consolidation/nb-e04-bridge-section.md)
+- [控股合并、少数股东权益与权益法](https://ou-liu-red-sugar.github.io/agent/zh/read/segments-shared-costs-consolidation/nb-e04-ownership-consolidation.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-e04-fasb-asc280",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://fasb.org/projects/recently-completed-projects/segment-reporting"
-      },
-      "required_unit": {
-        "locator": "FASB ASC Topic 280 管理视角与 ASU 2023-07（Improvements to Reportable Segment Disclosures）核心条款。",
-        "scope": "核对 CODM 身份披露、重要分部费用原则以及经营分部认定口径。",
-        "purpose": "核对本篇披露分部口径与研究口径差异的准则依据。"
-      },
-      "title": "FASB：ASC Topic 280 Segment Reporting 与 ASU 2023-07（Improvements to Reportable Segment Disclosures）",
-      "authors": [
-        "Financial Accounting Standards Board"
-      ],
-      "version": "2026-11-27 核对 FASB 官网"
-    },
-    {
-      "source_id": "nb-e04-ko-10k-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "Item 1（Global Ventures 撤销与改组）、Consolidated Statements、Note 6（Equity Method Investments）与 Note 20（Operating Segments）。",
-        "scope": "核对 KO FY2025 分部加总收入 48,950、抵销 −1,009、合并收入 47,941；分部营业利润之和 15,578、Corporate −1,816、合并营业利润 13,762；Corporate CapEx 585 / 2,112；权益法收益 2,031、实收联营分红 993、CFO 扣回 −1,038；合并净利 13,137、少数股东损益 30、归母净利 13,107 及期末 NCI 2,106（M 美元）。",
-        "purpose": "核对分部抵销、总部费用、分部改组、权益法现金差额与少数股东权益的完整实证。"
-      },
-      "title": "The Coca-Cola Company：FY2025 Form 10-K（Item 1、Note 6 与 Note 20）",
-      "authors": [
-        "The Coca-Cola Company"
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-b01-source-alphabet",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "Consolidated Statements of Income、Note 3（Investments）、Note 7（Other Income (Expense), Net）、Note 10（VIE / NCI）与 Note 15（Information about Segments）。",
-        "scope": "核对 GOOGL FY2025 CODM（Sundar Pichai）、Google Services（342,721 / 139,404）、Google Cloud（58,705 / 13,910）、Other Bets（1,537 / −7,515）、Hedging −127、合并收入 402,836、Alphabet-level activities −16,760、合并营业利润 129,039、股权证券公允价值净收益 24,080、合并净利润 132,170 及期末 NCI 34 亿美元。",
-        "purpose": "核对科技集团共享 AI 研发总部成本、单分部合并多产品线以及财务投资公允价值重估的双案例对照。"
-      },
-      "title": "Alphabet 2025 Form 10-K",
-      "authors": [
-        "Alphabet"
-      ],
-      "version": "本篇材料核查日期：2026-09-24；具体版本与采用范围见正文脚注。"
-    },
-    {
-      "source_id": "nb-e02-msft-10k-fy26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
-      },
-      "required_unit": {
-        "locator": "Item 7 Summary Results of Operations 与 Other Income (Expense), Net 中对 OpenAI 权益法投资损益的披露。",
-        "scope": "核对 MSFT FY2026 因 OpenAI 资本重组确认 65 亿美元税前权益法净收益（增厚净利润 50 亿美元、稀释 EPS 0.67 美元），上年同口径为 −48 亿美元税前净亏损。",
-        "purpose": "核对大型战略联营投资按权益法进营业外收益、剧烈摆动净利润的真实案例。"
-      },
-      "title": "Microsoft Corporation：FY2026 Form 10-K（截至 2026-06-30）",
-      "authors": [
-        "Microsoft Corporation"
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261208b">
@@ -344,6 +264,97 @@ This is reference material for the learner's current request. Use the supplied e
 [^ko-10k]: The Coca-Cola Company，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm)，2026-02-20 提交 SEC，Item 1（2025-01-01 撤销 Global Ventures 分部）、Consolidated Statements of Income / Balance Sheets / Cash Flows、Note 6（Equity Method Investments）与 Note 20（Operating Segments）。
 [^googl-10k]: Alphabet Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm)，2026-02-05 提交 SEC，Consolidated Statements of Income、Note 3（Non-marketable Equity Securities）、Note 7（Other Income (Expense), Net）、Note 10（Waymo / Noncontrolling Interests）与 Note 15（Information about Segments and Geographic Areas）。
 [^msft-10k]: Microsoft Corporation，[FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm)，2026-07-29 提交 SEC，Item 7 Summary Results of Operations 与 Other Income (Expense), Net（OpenAI 权益法投资 FY2026 稀释净收益 65 亿美元、FY2025 净亏损 −48 亿美元）。
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线核心篇 NB-E04《分部、共同成本与合并》，承接 NB-E01 与 NB-E03 的公司整体三表认识，把分业务研究接回母公司合并报表。全篇分四节：一、披露分部与研究口径：依 FASB ASC 280 与 ASU 2023-07 解释 CODM 管理视角（GOOGL 由 CEO Sundar Pichai 仅按 Services / Cloud / Other Bets 审阅，不公开 Search 与 YouTube 独立利润；KO 按四大地理大区加 Bottling Investments 审阅，并于 2025-01-01 撤销 Global Ventures 发生分部改组）。二、内部交易抵销与总部共同成本：双案例对照 KO FY2025（五大分部加 Corporate 收入 48,950 扣分部间抵销 −1,009 得合并净营收 47,941；五分部营业利润 15,578 扣 Corporate −1,816 得合并营业利润 13,762，漏扣高估 13.2%；Corporate 占 CapEx 585 / 2,112 = 27.7%）与 GOOGL FY2025（三分部收入 402,963 扣未分配套保 −127 得 402,836；三分部营业利润 145,799 扣 Alphabet-level activities 通用 AI 共享研发与总部费用 −16,760 得 129,039，漏扣高估 13.0%，若同略 Other Bets 则高估 18.8%）。三、互动分部合并桥（ui.js）：在 KO 与 GOOGL 两套真实 10-K 数据间切换，逐项开关分部间抵销、总部共同成本与营业外权益法／公允价值／NCI 调节，实时量化漏扣高估幅度。四、控股合并、少数股东权益与权益法：厘清 ASC 810（>50% 或 VIE 主受益人全额并表并底端扣 NCI：KO 归母净利 13,107 vs 合并 13,137、期末 NCI 2,106；GOOGL Waymo 等期末 NCI 34 亿美元）、ASC 323（20%–50% 重大影响单行合并且现金流只认实收分红：KO 联营收入 102,800 不并表，记权益法利润 2,031 但仅收现分红 993、CFO 扣回 1,038；MSFT FY26 记 OpenAI 权益法净收益 +65 亿美元 vs 上年 −48 亿美元）与 ASC 321（<20% 公允价值／替代法重估进营业外：GOOGL 期末替代法非上市股权 641 亿美元，FY25 录得股权证券净收益 24,080 M 美元）。衔接下一篇 NB-E05《债务、融资与现金低谷》。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-e04-fasb-asc280",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://fasb.org/projects/recently-completed-projects/segment-reporting"
+      },
+      "required_unit": {
+        "locator": "FASB ASC Topic 280 管理视角与 ASU 2023-07（Improvements to Reportable Segment Disclosures）核心条款。",
+        "scope": "核对 CODM 身份披露、重要分部费用原则以及经营分部认定口径。",
+        "purpose": "核对本篇披露分部口径与研究口径差异的准则依据。"
+      },
+      "title": "FASB：ASC Topic 280 Segment Reporting 与 ASU 2023-07（Improvements to Reportable Segment Disclosures）",
+      "authors": [
+        "Financial Accounting Standards Board"
+      ],
+      "version": "2026-11-27 核对 FASB 官网"
+    },
+    {
+      "source_id": "nb-e04-ko-10k-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "Item 1（Global Ventures 撤销与改组）、Consolidated Statements、Note 6（Equity Method Investments）与 Note 20（Operating Segments）。",
+        "scope": "核对 KO FY2025 分部加总收入 48,950、抵销 −1,009、合并收入 47,941；分部营业利润之和 15,578、Corporate −1,816、合并营业利润 13,762；Corporate CapEx 585 / 2,112；权益法收益 2,031、实收联营分红 993、CFO 扣回 −1,038；合并净利 13,137、少数股东损益 30、归母净利 13,107 及期末 NCI 2,106（M 美元）。",
+        "purpose": "核对分部抵销、总部费用、分部改组、权益法现金差额与少数股东权益的完整实证。"
+      },
+      "title": "The Coca-Cola Company：FY2025 Form 10-K（Item 1、Note 6 与 Note 20）",
+      "authors": [
+        "The Coca-Cola Company"
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-b01-source-alphabet",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "Consolidated Statements of Income、Note 3（Investments）、Note 7（Other Income (Expense), Net）、Note 10（VIE / NCI）与 Note 15（Information about Segments）。",
+        "scope": "核对 GOOGL FY2025 CODM（Sundar Pichai）、Google Services（342,721 / 139,404）、Google Cloud（58,705 / 13,910）、Other Bets（1,537 / −7,515）、Hedging −127、合并收入 402,836、Alphabet-level activities −16,760、合并营业利润 129,039、股权证券公允价值净收益 24,080、合并净利润 132,170 及期末 NCI 34 亿美元。",
+        "purpose": "核对科技集团共享 AI 研发总部成本、单分部合并多产品线以及财务投资公允价值重估的双案例对照。"
+      },
+      "title": "Alphabet 2025 Form 10-K",
+      "authors": [
+        "Alphabet"
+      ],
+      "version": "本篇材料核查日期：2026-09-24；具体版本与采用范围见正文脚注。"
+    },
+    {
+      "source_id": "nb-e02-msft-10k-fy26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+      },
+      "required_unit": {
+        "locator": "Item 7 Summary Results of Operations 与 Other Income (Expense), Net 中对 OpenAI 权益法投资损益的披露。",
+        "scope": "核对 MSFT FY2026 因 OpenAI 资本重组确认 65 亿美元税前权益法净收益（增厚净利润 50 亿美元、稀释 EPS 0.67 美元），上年同口径为 −48 亿美元税前净亏损。",
+        "purpose": "核对大型战略联营投资按权益法进营业外收益、剧烈摆动净利润的真实案例。"
+      },
+      "title": "Microsoft Corporation：FY2026 Form 10-K（截至 2026-06-30）",
+      "authors": [
+        "Microsoft Corporation"
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [Alphabet 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm): Alphabet 2025 Form 10-K，Item 5、Note 11、Note 12；股份权利说明，Voting Rights、Liquidation Rights、Conversion。

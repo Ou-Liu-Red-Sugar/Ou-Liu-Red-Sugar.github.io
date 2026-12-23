@@ -10,6 +10,12 @@
       {{ if $zh }}可先看一遍再复制。内容只留在本机。{{ else }}Preview before copying. Nothing is sent from this page.{{ end }}
     {{- end -}}
   </p>
+  {{ with .wiki }}
+    <div class="w-copy-options">
+      <a href="/agent/{{ $.lang }}/wiki/{{ . }}.md" target="_blank" rel="noopener">{{ if $zh }}词条 Markdown{{ else }}Article Markdown{{ end }} ↗</a>
+      {{ with $.diagrams }}<label><input type="checkbox" data-include-tex> {{ if $zh }}附上绘图源码{{ else }}Include diagram code{{ end }}</label>{{ end }}
+    </div>
+  {{ end }}
   <textarea {{ if .link }}autofocus{{ end }} readonly spellcheck="false" aria-labelledby="manual-title" rows="{{ if .link }}3{{ else }}11{{ end }}"></textarea>
   {{ if not .link }}
     <div class="m-confirm"><span role="status"></span><button type="button" id="copy-confirm">{{ if $zh }}复制内容{{ else }}Copy text{{ end }}</button></div>

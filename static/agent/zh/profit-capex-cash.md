@@ -4,165 +4,16 @@
 
 Entry: zh-profit-capex-cash | Node: NB-E03 | Language: zh | Editorial revision: 2026-12-08
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/profit-capex-cash.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线核心篇 NB-E03《利润、资本开支与现金》，承接 NB-E01 的三表勾稽与 NB-E02 的营运资本错期，专门讲透资本开支（CapEx）、折旧摊销（D&A）、EBIT、EBITDA、Owner Earnings 与自由现金流（FCF）。全篇分四节：一、资本化与费用化分叉及投产时滞：解释买设备建厂房为何当天从投资现金流全额流出、再经 D&A 分多年进入利润表，引用 Warren Buffett 2003 年股东大会将折旧比作 reverse float 的原话，区分扩张期（CapEx >> D&A）、稳态期（CapEx ≈ D&A）与收缩期，并用 MSFT FY24–FY26（CapEx 445 → 646 → 1,159 亿美元 vs 固定资产折旧 152 → 220 → 343 亿美元，另余 267 亿未付采购与 346 亿建设承诺）和 TSMC FY25 20-F（CapEx 12,724 亿新台币、期末在建及安装中设备 15,190 亿新台币占自用固定资产净值 41.2%、投用前不提折旧、投用后机台 5 年直线折旧）实证投产时滞。二、EBIT、EBITDA、Owner Earnings 与 FCF 的精确定义、计算桥、适用场景与失真陷阱：用四把尺子总图对照各自用途，详述 Warren Buffett 2000 年股东信“tooth fairy”原话与 FlightSafety 2.72 亿美元模拟器案例、Charlie Munger 2003 年股东大会“bullshit earnings”原话，以及 Warren Buffett 1986 年股东信附录 Owner Earnings 定义；在详细版补充 Operating Income vs 广义 EBIT、US GAAP vs IFRS 利息归类差异与 FCFF/FCFE 区别。三、维持性投入 vs 扩张性投入与互动推演器（nb-e03-capex-lab）：先用维持性与扩张性 CapEx 分流关系图（nb-e03-capex-split-fig）对照两者经济后果，提供估算维持性 CapEx 的四条实操线索，并通过单屏互动推演器（3 预设：轻资产 KO 型、重资产 AI 扩产 MSFT/TSM 型、高折旧存量更新电信/航空型 + 折旧占比 / CapEx/D&A / 扩张占比滑块）动态呈现 EBITDA = 100 之下四把尺子的背离乃至 FCF 转负。四、真实 SEC 财报对照：并排对照 KO FY25（轻资产，正常化 FCF/EBITDA 76.7%）、AT&T（T）FY25（高折旧存量更新，EBITDA 利润率 35.9% 高于 KO 但 CapEx/D&A = 1.00×、FCF/EBITDA 仅 43.2%，另付 11.81 亿供应商融资）与 MSFT FY26（AI 扩产期，CapEx/D&A = 3.01×、FCF/EBITDA 仅 34.6%），再结合 TSMC FY25（EBITDA 利润率 68.9%、FCF/EBITDA 38.2%）揭示同一低 FCF/EBITDA 比值背后“存量维护消耗”与“前瞻扩产投入”的经济含义差异，并衔接 NB-E04、NB-E05 与 NB-E06。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [利润、折旧摊销与真实现金支出](https://ou-liu-red-sugar.github.io/agent/zh/read/profit-capex-cash/nb-e03-capex-da.md)
+- [EBIT、EBITDA、Owner Earnings 与 FCF：定义、桥接与适用边界](https://ou-liu-red-sugar.github.io/agent/zh/read/profit-capex-cash/nb-e03-four-rulers.md)
+- [维持性投入与扩张性投入：四把尺子怎样背离](https://ou-liu-red-sugar.github.io/agent/zh/read/profit-capex-cash/nb-e03-capex-split.md)
+- [真实 SEC 财报对照：轻资产、存量更新与重资本扩产](https://ou-liu-red-sugar.github.io/agent/zh/read/profit-capex-cash/nb-e03-sec-contrast.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-e03-buffett-1986",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.berkshirehathaway.com/letters/1986.html"
-      },
-      "required_unit": {
-        "locator": "Appendix《Purchase-Price Accounting Adjustments and the “Cash Flow” Fallacy》。",
-        "scope": "核对 Owner Earnings 的原始三项公式及只加回 D&A 不扣维持性资本开支的谬误分析。",
-        "purpose": "核对本篇所有者盈余定义与适用边界。"
-      },
-      "title": "Warren Buffett：1986 年 Berkshire Hathaway 股东信附录《Purchase-Price Accounting Adjustments and the “Cash Flow” Fallacy》",
-      "authors": [
-        "Warren Buffett"
-      ],
-      "version": "2026-11-27 核对官网原文"
-    },
-    {
-      "source_id": "nb-e03-buffett-2000",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.berkshirehathaway.com/2000ar/2000letter.html"
-      },
-      "required_unit": {
-        "locator": "FlightSafety 模拟器资本开支段落及 Full and Fair Reporting 一节。",
-        "scope": "核对 2.72 亿美元模拟器支出与“does management think the tooth fairy pays for capital expenditures?”原文。",
-        "purpose": "核对本篇关于重资产折旧真实性与 EBITDA 陷阱的原件引文。"
-      },
-      "title": "Warren Buffett：2000 年 Berkshire Hathaway 股东信《Full and Fair Reporting》",
-      "authors": [
-        "Warren Buffett"
-      ],
-      "version": "2026-11-27 核对官网原文"
-    },
-    {
-      "source_id": "nb-e03-munger-2003",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://buffett.cnbc.com/video/2003/05/03/afternoon-session---2003-berkshire-hathaway-annual-meeting.html"
-      },
-      "required_unit": {
-        "locator": "2003 年 5 月 3 日下午场第 17 问：Munger on recognizing “bullshit earnings”。",
-        "scope": "核对 Warren Buffett 关于折旧属于 reverse float 及电信业教训的论述，以及 Charlie Munger 对 EBITDA 的原话。",
-        "purpose": "核对本篇对滥用 EBITDA 的经典批评。"
-      },
-      "title": "Warren Buffett & Charlie Munger：2003 年 Berkshire Hathaway 股东大会下午场问答实录",
-      "authors": [
-        "Warren Buffett",
-        "Charlie Munger"
-      ],
-      "version": "2026-11-27 核对 CNBC 实录"
-    },
-    {
-      "source_id": "nb-e01-msft-fy26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm"
-      },
-      "required_unit": {
-        "locator": "FY2026（截至 2026-06-30）Income Statements 与 Cash Flows Statements。",
-        "scope": "核对 MSFT 收入 331,839、营业利润 155,237、折旧摊销及其他 38,534、CFO 182,935、CapEx 115,948 及 FCF 66,987（M 美元）。",
-        "purpose": "核对重资本 AI 扩产期 EBITDA、EBIT 与 FCF 的巨大背离。"
-      },
-      "title": "Microsoft Corporation：FY2026 Q4 及全财年业绩公告与 Form 10-K（截至 2026-06-30）",
-      "authors": [
-        "Microsoft Corporation"
-      ],
-      "version": "2026-11-26 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e02-msft-10k-fy26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
-      },
-      "required_unit": {
-        "locator": "Cash Flows Statements（FY24—FY26）、Note 1 折旧年限政策与 Note 6 Property and Equipment。",
-        "scope": "核对 MSFT 三年 CapEx（44,477 → 64,551 → 115,948）与固定资产折旧（152 → 220 → 343 亿美元）的滞后爬坡，及服务器 2—6 年折旧年限、267 亿美元未付采购与 346 亿美元建设承诺。",
-        "purpose": "核对本篇资本开支领先折旧的实证数据。"
-      },
-      "title": "Microsoft Corporation：FY2026 Form 10-K（截至 2026-06-30）",
-      "authors": [
-        "Microsoft Corporation"
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e01-ko-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm"
-      },
-      "required_unit": {
-        "locator": "FY2025（截至 2025-12-31）利润表、现金流量表与 Free Cash Flow 调节表。",
-        "scope": "核对 KO 收入 47,941、营业利润 13,762、D&A 1,050、EBITDA 14,812、CapEx 2,112、GAAP FCF 5,296 与剔除 fairlife 后 FCF 11,365（M 美元）。",
-        "purpose": "核对轻资产成熟品牌中四把尺子相互靠近的参照样本。"
-      },
-      "title": "The Coca-Cola Company：FY2025 全年业绩与 Form 10-K（截至 2025-12-31）",
-      "authors": [
-        "The Coca-Cola Company"
-      ],
-      "version": "2026-11-26 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e03-att-10k-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/732717/000073271726000120/t-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "FY2025 Consolidated Statements of Income、Cash Flows 与 Note 22 Supplier and Vendor Financing Programs。",
-        "scope": "核对 AT&T 收入 125,648、营业利润 24,162、D&A 20,886、EBITDA 45,048、利息费用 6,804、CFO 40,284、CapEx 20,842、标准 FCF 19,442 与供应商融资付款 1,181（M 美元）。",
-        "purpose": "核对高折旧存量更新行业中 EBITDA 显著高估真实可分配现金的案例。"
-      },
-      "title": "AT&T Inc.：FY2025 Form 10-K（截至 2025-12-31）",
-      "authors": [
-        "AT&T Inc."
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e03-tsmc-20f-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "Item 4 资本开支披露、Item 5 经营回顾、合并利润表与现金流量表、Note 5 会计政策及 Note 15 Property, Plant and Equipment。",
-        "scope": "核对 TSMC 2025 财年净营收 3,809,054、营业利润 1,936,092、D&A 688,096、CFO 2,274,976、CapEx 1,272,411 与期末在建工程及安装中设备 1,518,996（M 新台币，占自用固定资产净值 41.2%）。",
-        "purpose": "核对先进晶圆制造的资本开支、投产起提折旧时滞与自由现金流落差。"
-      },
-      "title": "Taiwan Semiconductor Manufacturing Company Limited：FY2025 Form 20-F（截至 2025-12-31）",
-      "authors": [
-        "Taiwan Semiconductor Manufacturing Company Limited"
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261208b">
@@ -414,6 +265,166 @@ EBITDA 的陷阱是把年年重置的设备磨损当成不算成本。Warren Buf
 [^buffett-1986]: Warren Buffett，[1986 年 Berkshire Hathaway 股东信附录《Purchase-Price Accounting Adjustments and the “Cash Flow” Fallacy》](https://www.berkshirehathaway.com/letters/1986.html)，1987-02-27，Owner Earnings 原始公式与“现金流”谬误批驳。
 [^buffett-2000]: Warren Buffett，[2000 年 Berkshire Hathaway 股东信](https://www.berkshirehathaway.com/2000ar/2000letter.html)，2001-02-28，FlightSafety 2.72 亿美元模拟器资本开支与 Full and Fair Reporting 一节“tooth fairy”原话。
 [^munger-2003]: Warren Buffett & Charlie Munger，[2003 年 Berkshire Hathaway 股东大会下午场实录](https://buffett.cnbc.com/video/2003/05/03/afternoon-session---2003-berkshire-hathaway-annual-meeting.html)，2003-05-03，CNBC Berkshire Hathaway Archive 第 17 问。
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线核心篇 NB-E03《利润、资本开支与现金》，承接 NB-E01 的三表勾稽与 NB-E02 的营运资本错期，专门讲透资本开支（CapEx）、折旧摊销（D&A）、EBIT、EBITDA、Owner Earnings 与自由现金流（FCF）。全篇分四节：一、资本化与费用化分叉及投产时滞：解释买设备建厂房为何当天从投资现金流全额流出、再经 D&A 分多年进入利润表，引用 Warren Buffett 2003 年股东大会将折旧比作 reverse float 的原话，区分扩张期（CapEx >> D&A）、稳态期（CapEx ≈ D&A）与收缩期，并用 MSFT FY24–FY26（CapEx 445 → 646 → 1,159 亿美元 vs 固定资产折旧 152 → 220 → 343 亿美元，另余 267 亿未付采购与 346 亿建设承诺）和 TSMC FY25 20-F（CapEx 12,724 亿新台币、期末在建及安装中设备 15,190 亿新台币占自用固定资产净值 41.2%、投用前不提折旧、投用后机台 5 年直线折旧）实证投产时滞。二、EBIT、EBITDA、Owner Earnings 与 FCF 的精确定义、计算桥、适用场景与失真陷阱：用四把尺子总图对照各自用途，详述 Warren Buffett 2000 年股东信“tooth fairy”原话与 FlightSafety 2.72 亿美元模拟器案例、Charlie Munger 2003 年股东大会“bullshit earnings”原话，以及 Warren Buffett 1986 年股东信附录 Owner Earnings 定义；在详细版补充 Operating Income vs 广义 EBIT、US GAAP vs IFRS 利息归类差异与 FCFF/FCFE 区别。三、维持性投入 vs 扩张性投入与互动推演器（nb-e03-capex-lab）：先用维持性与扩张性 CapEx 分流关系图（nb-e03-capex-split-fig）对照两者经济后果，提供估算维持性 CapEx 的四条实操线索，并通过单屏互动推演器（3 预设：轻资产 KO 型、重资产 AI 扩产 MSFT/TSM 型、高折旧存量更新电信/航空型 + 折旧占比 / CapEx/D&A / 扩张占比滑块）动态呈现 EBITDA = 100 之下四把尺子的背离乃至 FCF 转负。四、真实 SEC 财报对照：并排对照 KO FY25（轻资产，正常化 FCF/EBITDA 76.7%）、AT&T（T）FY25（高折旧存量更新，EBITDA 利润率 35.9% 高于 KO 但 CapEx/D&A = 1.00×、FCF/EBITDA 仅 43.2%，另付 11.81 亿供应商融资）与 MSFT FY26（AI 扩产期，CapEx/D&A = 3.01×、FCF/EBITDA 仅 34.6%），再结合 TSMC FY25（EBITDA 利润率 68.9%、FCF/EBITDA 38.2%）揭示同一低 FCF/EBITDA 比值背后“存量维护消耗”与“前瞻扩产投入”的经济含义差异，并衔接 NB-E04、NB-E05 与 NB-E06。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-e03-buffett-1986",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.berkshirehathaway.com/letters/1986.html"
+      },
+      "required_unit": {
+        "locator": "Appendix《Purchase-Price Accounting Adjustments and the “Cash Flow” Fallacy》。",
+        "scope": "核对 Owner Earnings 的原始三项公式及只加回 D&A 不扣维持性资本开支的谬误分析。",
+        "purpose": "核对本篇所有者盈余定义与适用边界。"
+      },
+      "title": "Warren Buffett：1986 年 Berkshire Hathaway 股东信附录《Purchase-Price Accounting Adjustments and the “Cash Flow” Fallacy》",
+      "authors": [
+        "Warren Buffett"
+      ],
+      "version": "2026-11-27 核对官网原文"
+    },
+    {
+      "source_id": "nb-e03-buffett-2000",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.berkshirehathaway.com/2000ar/2000letter.html"
+      },
+      "required_unit": {
+        "locator": "FlightSafety 模拟器资本开支段落及 Full and Fair Reporting 一节。",
+        "scope": "核对 2.72 亿美元模拟器支出与“does management think the tooth fairy pays for capital expenditures?”原文。",
+        "purpose": "核对本篇关于重资产折旧真实性与 EBITDA 陷阱的原件引文。"
+      },
+      "title": "Warren Buffett：2000 年 Berkshire Hathaway 股东信《Full and Fair Reporting》",
+      "authors": [
+        "Warren Buffett"
+      ],
+      "version": "2026-11-27 核对官网原文"
+    },
+    {
+      "source_id": "nb-e03-munger-2003",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://buffett.cnbc.com/video/2003/05/03/afternoon-session---2003-berkshire-hathaway-annual-meeting.html"
+      },
+      "required_unit": {
+        "locator": "2003 年 5 月 3 日下午场第 17 问：Munger on recognizing “bullshit earnings”。",
+        "scope": "核对 Warren Buffett 关于折旧属于 reverse float 及电信业教训的论述，以及 Charlie Munger 对 EBITDA 的原话。",
+        "purpose": "核对本篇对滥用 EBITDA 的经典批评。"
+      },
+      "title": "Warren Buffett & Charlie Munger：2003 年 Berkshire Hathaway 股东大会下午场问答实录",
+      "authors": [
+        "Warren Buffett",
+        "Charlie Munger"
+      ],
+      "version": "2026-11-27 核对 CNBC 实录"
+    },
+    {
+      "source_id": "nb-e01-msft-fy26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm"
+      },
+      "required_unit": {
+        "locator": "FY2026（截至 2026-06-30）Income Statements 与 Cash Flows Statements。",
+        "scope": "核对 MSFT 收入 331,839、营业利润 155,237、折旧摊销及其他 38,534、CFO 182,935、CapEx 115,948 及 FCF 66,987（M 美元）。",
+        "purpose": "核对重资本 AI 扩产期 EBITDA、EBIT 与 FCF 的巨大背离。"
+      },
+      "title": "Microsoft Corporation：FY2026 Q4 及全财年业绩公告与 Form 10-K（截至 2026-06-30）",
+      "authors": [
+        "Microsoft Corporation"
+      ],
+      "version": "2026-11-26 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e02-msft-10k-fy26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+      },
+      "required_unit": {
+        "locator": "Cash Flows Statements（FY24—FY26）、Note 1 折旧年限政策与 Note 6 Property and Equipment。",
+        "scope": "核对 MSFT 三年 CapEx（44,477 → 64,551 → 115,948）与固定资产折旧（152 → 220 → 343 亿美元）的滞后爬坡，及服务器 2—6 年折旧年限、267 亿美元未付采购与 346 亿美元建设承诺。",
+        "purpose": "核对本篇资本开支领先折旧的实证数据。"
+      },
+      "title": "Microsoft Corporation：FY2026 Form 10-K（截至 2026-06-30）",
+      "authors": [
+        "Microsoft Corporation"
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e01-ko-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm"
+      },
+      "required_unit": {
+        "locator": "FY2025（截至 2025-12-31）利润表、现金流量表与 Free Cash Flow 调节表。",
+        "scope": "核对 KO 收入 47,941、营业利润 13,762、D&A 1,050、EBITDA 14,812、CapEx 2,112、GAAP FCF 5,296 与剔除 fairlife 后 FCF 11,365（M 美元）。",
+        "purpose": "核对轻资产成熟品牌中四把尺子相互靠近的参照样本。"
+      },
+      "title": "The Coca-Cola Company：FY2025 全年业绩与 Form 10-K（截至 2025-12-31）",
+      "authors": [
+        "The Coca-Cola Company"
+      ],
+      "version": "2026-11-26 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e03-att-10k-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/732717/000073271726000120/t-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "FY2025 Consolidated Statements of Income、Cash Flows 与 Note 22 Supplier and Vendor Financing Programs。",
+        "scope": "核对 AT&T 收入 125,648、营业利润 24,162、D&A 20,886、EBITDA 45,048、利息费用 6,804、CFO 40,284、CapEx 20,842、标准 FCF 19,442 与供应商融资付款 1,181（M 美元）。",
+        "purpose": "核对高折旧存量更新行业中 EBITDA 显著高估真实可分配现金的案例。"
+      },
+      "title": "AT&T Inc.：FY2025 Form 10-K（截至 2025-12-31）",
+      "authors": [
+        "AT&T Inc."
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e03-tsmc-20f-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "Item 4 资本开支披露、Item 5 经营回顾、合并利润表与现金流量表、Note 5 会计政策及 Note 15 Property, Plant and Equipment。",
+        "scope": "核对 TSMC 2025 财年净营收 3,809,054、营业利润 1,936,092、D&A 688,096、CFO 2,274,976、CapEx 1,272,411 与期末在建工程及安装中设备 1,518,996（M 新台币，占自用固定资产净值 41.2%）。",
+        "purpose": "核对先进晶圆制造的资本开支、投产起提折旧时滞与自由现金流落差。"
+      },
+      "title": "Taiwan Semiconductor Manufacturing Company Limited：FY2025 Form 20-F（截至 2025-12-31）",
+      "authors": [
+        "Taiwan Semiconductor Manufacturing Company Limited"
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [The Coca-Cola Company：FY2025 全年业绩与 Form 10-K（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm): Coca-Cola 2025 财年（截至 2025 年 12 月 31 日，Form 10-K 于 2026 年 2 月 20 日提交）三张主表：净营业收入 47,941 M 美元、营业利润 13,762 M 美元、合并净利润 13,137 M 美元（归属股东 13,107）；因支付 6,069 M 美元 fairlife 或有对价尾款，GAAP 经营现金流为 7,408 M 美元，资本开支 −2,112 M 美元，现金股息 −8,779 M 美元；期末总资产 104,816、总负债 70,541、总权益 34,275。

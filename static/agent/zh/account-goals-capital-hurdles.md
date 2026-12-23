@@ -4,97 +4,16 @@
 
 Entry: zh-account-goals-capital-hurdles | Node: NB-M02 | Language: zh | Editorial revision: 2026-12-02
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/account-goals-capital-hurdles/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/account-goals-capital-hurdles.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线卷六开篇 NB-M02《从账户目标与研究到资本取舍》，承接 NB-P01 多资产组合地基与 NB-F05 价格位置及现实替代比较，围绕风险收益守恒与宽漏斗高拒绝率建立账户级资本配置门槛。全篇分四节：一、账户约束决策表（#nb-m02-account-ledger）：把期限与近期付款隔离、生活用币与资产币种、低／零佣金与应税利得税结构及单路径生存底线放进同一决策表。二、宽漏斗高拒绝率门槛瀑布（#nb-m02-hurdle-waterfall）：将名义毛预期年化回报依次扣除无风险短债基准（DTB3 票息等价 4.097%）、双层组合保护预算与税费换仓摩擦，明确拆开今天低／零佣金下极轻的交易价差摩擦（约 0.05%–0.1%，免利得税场景下换仓阻力很小）与美股等应税账户卖出大幅浮盈旧仓触发的即期资本利得税拖拽，并配互动推演器实时验算。三、锁定决定性未知（#nb-m02-decisive-unknowns）：先查直接改写结论的 1–2 个卡点。四、按生命周期分层审视资产负债表与四档仓位（#nb-m02-dry-powder-default）：区分成熟期现金牛（看稳态 FCF 与低净杠杆）与成长期企业（看 24–36 个月净现金跑道、正单位经济与可裁量刹车能力，不按成熟期标准一刀切），划分核心进攻仓、试探／成长弹性仓、极端偏斜对冲仓与默认附息短债干粉，并交代低／负实际利率体制下的核心复利底仓规则，交接至 NB-M03。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [先立账户约束表：期限、币种、税务与底线](https://ou-liu-red-sugar.github.io/agent/zh/read/account-goals-capital-hurdles/nb-m02-account-ledger.md)
+- [宽漏斗高拒绝率：从毛回报到净进攻补偿](https://ou-liu-red-sugar.github.io/agent/zh/read/account-goals-capital-hurdles/nb-m02-hurdle-waterfall.md)
+- [锁定决定性未知：研究预算不平均用力](https://ou-liu-red-sugar.github.io/agent/zh/read/account-goals-capital-hurdles/nb-m02-decisive-unknowns.md)
+- [仓位分层与持有短债干粉的默认态](https://ou-liu-red-sugar.github.io/agent/zh/read/account-goals-capital-hurdles/nb-m02-dry-powder-default.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-m03-fred-dtb3",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2007-01-01&coed=2026-10-31"
-      },
-      "required_unit": {
-        "locator": "2026-10-29 观测值（4.00% 银行贴现率，折合 4.097% 票息等价收益率），对照 DGS10（4.98%）与 DBAA（6.47%）。",
-        "scope": "核对账户进攻过关门槛瀑布中的无风险短债起点基准与附息干粉收益率。",
-        "purpose": "量化候选股票预期回报必须跨过的第一道机会成本台阶。"
-      },
-      "title": "FRED：3-Month Treasury Bill Secondary Market Rate, Discount Basis（DTB3）",
-      "authors": [
-        "Board of Governors of the Federal Reserve System",
-        "Federal Reserve Bank of St. Louis"
-      ],
-      "version": "2026-11-28 核对 FRED"
-    },
-    {
-      "source_id": "nb-m02-irs-tc409",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://www.irs.gov/taxtopics/tc409"
-      },
-      "required_unit": {
-        "locator": "短期资本利得（持有满一年及以下）与长期资本利得（持有一年以上）税率分层及亏损抵扣规则。",
-        "scope": "核对应税账户卖出旧盈利仓位换股时立即实现的税负摩擦与持有期限门槛。",
-        "purpose": "论证为何替换现有持仓的过关门槛高于纯新增现金建仓。"
-      },
-      "title": "IRS Tax Topic No. 409：Capital Gains and Losses",
-      "authors": [
-        "Internal Revenue Service"
-      ],
-      "version": "2026-12-02 核对 IRS"
-    },
-    {
-      "source_id": "nb-p01-bil",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1064642/000119312525256752/d50862d497k.htm"
-      },
-      "required_unit": {
-        "locator": "投资目标、1–3 个月国库券持仓结构与费用率说明。",
-        "scope": "核对将拒绝交易后的待命资金停放于低久期附息短债工具的现金流与费用特征。",
-        "purpose": "落实“拒绝并持有短债干粉”作为默认仓位配置的现实载体。"
-      },
-      "title": "State Street SPDR：Bloomberg 1–3 Month T-Bill ETF（BIL）摘要招募说明书",
-      "authors": [
-        "State Street Global Advisors"
-      ],
-      "version": "2026-11-26 核对"
-    },
-    {
-      "source_id": "nb-p05-aqr-puts",
-      "access": {
-        "kind": "pdf_full_text",
-        "uri": "https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts"
-      },
-      "required_unit": {
-        "locator": "保护性看跌期权的长期权利金损耗与风险收益权衡结论。",
-        "scope": "核对组合保护隐含或显性成本为何必须提前计入单票过关门槛瀑布。",
-        "purpose": "呼应风险收益守恒原则，防止忽略风控成本高估单票净补偿。"
-      },
-      "title": "Roni Israelov（AQR，2018）：Pathetic Protection: The Elusive Benefits of Protective Puts",
-      "authors": [
-        "Roni Israelov"
-      ],
-      "version": "2026-11-26 核对"
-    }
-  ],
-  "runtime_reading_log": [],
-  "export_mode": "public",
-  "optional_readings": []
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p2">
@@ -329,6 +248,98 @@ This is reference material for the learner's current request. Use the supplied e
 [^druck-wizards]: Jack D. Schwager，[《The New Market Wizards》— Stanley Druckenmiller 访谈（1992）](https://chian.io/projects/stanley-druckenmiller/sources/new-market-wizards-1992)，关于高选择度与把重仓留给极少数非对称赔率机会的讨论。
 [^bil]: State Street Global Advisors，[SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）摘要招募说明书](https://www.sec.gov/Archives/edgar/data/1064642/000119312525256752/d50862d497k.htm)，2025-10-31。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线卷六开篇 NB-M02《从账户目标与研究到资本取舍》，承接 NB-P01 多资产组合地基与 NB-F05 价格位置及现实替代比较，围绕风险收益守恒与宽漏斗高拒绝率建立账户级资本配置门槛。全篇分四节：一、账户约束决策表（#nb-m02-account-ledger）：把期限与近期付款隔离、生活用币与资产币种、低／零佣金与应税利得税结构及单路径生存底线放进同一决策表。二、宽漏斗高拒绝率门槛瀑布（#nb-m02-hurdle-waterfall）：将名义毛预期年化回报依次扣除无风险短债基准（DTB3 票息等价 4.097%）、双层组合保护预算与税费换仓摩擦，明确拆开今天低／零佣金下极轻的交易价差摩擦（约 0.05%–0.1%，免利得税场景下换仓阻力很小）与美股等应税账户卖出大幅浮盈旧仓触发的即期资本利得税拖拽，并配互动推演器实时验算。三、锁定决定性未知（#nb-m02-decisive-unknowns）：先查直接改写结论的 1–2 个卡点。四、按生命周期分层审视资产负债表与四档仓位（#nb-m02-dry-powder-default）：区分成熟期现金牛（看稳态 FCF 与低净杠杆）与成长期企业（看 24–36 个月净现金跑道、正单位经济与可裁量刹车能力，不按成熟期标准一刀切），划分核心进攻仓、试探／成长弹性仓、极端偏斜对冲仓与默认附息短债干粉，并交代低／负实际利率体制下的核心复利底仓规则，交接至 NB-M03。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-m03-fred-dtb3",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2007-01-01&coed=2026-10-31"
+      },
+      "required_unit": {
+        "locator": "2026-10-29 观测值（4.00% 银行贴现率，折合 4.097% 票息等价收益率），对照 DGS10（4.98%）与 DBAA（6.47%）。",
+        "scope": "核对账户进攻过关门槛瀑布中的无风险短债起点基准与附息干粉收益率。",
+        "purpose": "量化候选股票预期回报必须跨过的第一道机会成本台阶。"
+      },
+      "title": "FRED：3-Month Treasury Bill Secondary Market Rate, Discount Basis（DTB3）",
+      "authors": [
+        "Board of Governors of the Federal Reserve System",
+        "Federal Reserve Bank of St. Louis"
+      ],
+      "version": "2026-11-28 核对 FRED"
+    },
+    {
+      "source_id": "nb-m02-irs-tc409",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://www.irs.gov/taxtopics/tc409"
+      },
+      "required_unit": {
+        "locator": "短期资本利得（持有满一年及以下）与长期资本利得（持有一年以上）税率分层及亏损抵扣规则。",
+        "scope": "核对应税账户卖出旧盈利仓位换股时立即实现的税负摩擦与持有期限门槛。",
+        "purpose": "论证为何替换现有持仓的过关门槛高于纯新增现金建仓。"
+      },
+      "title": "IRS Tax Topic No. 409：Capital Gains and Losses",
+      "authors": [
+        "Internal Revenue Service"
+      ],
+      "version": "2026-12-02 核对 IRS"
+    },
+    {
+      "source_id": "nb-p01-bil",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1064642/000119312525256752/d50862d497k.htm"
+      },
+      "required_unit": {
+        "locator": "投资目标、1–3 个月国库券持仓结构与费用率说明。",
+        "scope": "核对将拒绝交易后的待命资金停放于低久期附息短债工具的现金流与费用特征。",
+        "purpose": "落实“拒绝并持有短债干粉”作为默认仓位配置的现实载体。"
+      },
+      "title": "State Street SPDR：Bloomberg 1–3 Month T-Bill ETF（BIL）摘要招募说明书",
+      "authors": [
+        "State Street Global Advisors"
+      ],
+      "version": "2026-11-26 核对"
+    },
+    {
+      "source_id": "nb-p05-aqr-puts",
+      "access": {
+        "kind": "pdf_full_text",
+        "uri": "https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts"
+      },
+      "required_unit": {
+        "locator": "保护性看跌期权的长期权利金损耗与风险收益权衡结论。",
+        "scope": "核对组合保护隐含或显性成本为何必须提前计入单票过关门槛瀑布。",
+        "purpose": "呼应风险收益守恒原则，防止忽略风控成本高估单票净补偿。"
+      },
+      "title": "Roni Israelov（AQR，2018）：Pathetic Protection: The Elusive Benefits of Protective Puts",
+      "authors": [
+        "Roni Israelov"
+      ],
+      "version": "2026-11-26 核对"
+    }
+  ],
+  "runtime_reading_log": [],
+  "export_mode": "public",
+  "optional_readings": []
+}
+```
 
 ## Sources
 - [IRS Tax Topic No. 409：Capital Gains and Losses](https://www.irs.gov/taxtopics/tc409): 美国国税局（IRS）关于短期与长期资本利得税率分层、持有满一年门槛及资本亏损年度抵扣限额的公开税则说明。

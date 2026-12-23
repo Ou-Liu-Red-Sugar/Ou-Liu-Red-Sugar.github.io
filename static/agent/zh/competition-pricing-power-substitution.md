@@ -4,113 +4,16 @@
 
 Entry: zh-competition-pricing-power-substitution | Node: NB-D04 | Language: zh | Editorial revision: 2026-11-29
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/competition-pricing-power-substitution/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/competition-pricing-power-substitution.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线卷三核心篇 NB-D04《竞争、定价权与替代》，承接 NB-D01 客户收费方式与 NB-D03 成本结构与经营杠杆，并为 NB-D05 上下游利润分配奠定微观议价基础。全篇分四节：一、客户任务与全生命周期成本 TCO（#nb-d04-job-tco）：说明供应商定价权上限由客户次优替代方案的 TCO 加一次性切换成本共同决定，并以 OTIS FY2025 10-K 对比前端新梯竞标薄利（营业利润率约 4.8%）与后端 250 万台井道维保高锁定（营业利润率 25.1%，贡献 90.8% 分部利润）。二、切换摩擦与大客户自研反制（#nb-d04-switching-selfbuild）：结合英国 CMA 云市场调查（数据迁出费与接口重写）、ISRG 与 ASML 拆解嵌入式工作流与法规锁定，同时揭示买方高度集中时（如 AVGO 前五大终端占 55%），GOOGL TPU 与 AMZN Trainium 等买方自研如何无需全面取代即可封顶上游长期溢价。三、短期紧缺溢价 vs 跨周期长期定价权（#nb-d04-scarcity-vs-moat）：以存储芯片（MU 峰值高毛利诱发全行业巨额扩产与标准化接口回归）对照先进制程代工（TSM 良率学习曲线与中立生态 vs INTC 代工巨亏 103.2 亿美元）和品牌浓缩液（KO），给出产品替代性、砸钱可复制性与退坡表现三项试金石。四、四类可核验非价格竞争证据（#nb-d04-nonprice-evidence）：在毛利率下滑前，通过净实现价格与返利、账期拉长与表外担保让步、同行及客户自研扩产密度、存量 NRR 与维保续约率识别壁垒变化，衔接 NB-D05。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [定价权的天花板：客户任务与全生命周期成本](https://ou-liu-red-sugar.github.io/agent/zh/read/competition-pricing-power-substitution/nb-d04-job-tco.md)
+- [切换摩擦、装机锁定与大客户自研反制](https://ou-liu-red-sugar.github.io/agent/zh/read/competition-pricing-power-substitution/nb-d04-switching-selfbuild.md)
+- [短期紧缺溢价 vs. 跨周期长期定价权](https://ou-liu-red-sugar.github.io/agent/zh/read/competition-pricing-power-substitution/nb-d04-scarcity-vs-moat.md)
+- [壁垒松动前兆：四类可核验的非价格证据](https://ou-liu-red-sugar.github.io/agent/zh/read/competition-pricing-power-substitution/nb-d04-nonprice-evidence.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-d01-otis",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1781335/000178133526000011/otis-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "Item 1 Business（New Equipment vs Service）与 Item 7 Segment Results（FY2025 Form 10-K）。",
-        "scope": "核对新梯销售在开发商招投标阶段的低利润率竞争，对比约 250 万台维保装机底座在安全年检与高密度路线下贡献绝大部分营业利润的锁定结构。",
-        "purpose": "说明同家企业内部前端竞标业务与装机后市场业务为何拥有截然不同的定价权。"
-      },
-      "title": "Otis Worldwide 2025 Form 10-K — New Equipment and Service",
-      "authors": [
-        "Otis Worldwide"
-      ],
-      "version": "年度截至 2025-12-31"
-    },
-    {
-      "source_id": "nb-d01-cma",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://assets.publishing.service.gov.uk/media/688b8891fdde2b8f73469544/final_decision_report.pdf"
-      },
-      "required_unit": {
-        "locator": "Technical barriers and egress fees（云基础设施迁移摩擦与数据迁出费章节）。",
-        "scope": "核对企业客户在跨云迁移时面临的数据迁出费（egress fees）、专有接口重写成本与业务中断风险。",
-        "purpose": "量化客户全生命周期成本（TCO）与真实切换门槛如何撑起云厂商定价边界。"
-      },
-      "title": "CMA Cloud Infrastructure Services — Final decision report",
-      "authors": [
-        "CMA"
-      ],
-      "version": "2025-07-31 报告；公布版 2025-08-01"
-    },
-    {
-      "source_id": "nb-d06-mu-10k-fy26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm"
-      },
-      "required_unit": {
-        "locator": "Item 7 Gross Margin、RPO 与 FY2027 资本开支展望（FY2026 Form 10-K）。",
-        "scope": "核对高带宽存储紧缺期高毛利峰值与随之触发的大规模行业扩产承诺。",
-        "purpose": "区分标准化产品的短期产能紧缺溢价与不可复制的长期竞争壁垒。"
-      },
-      "title": "Micron Technology, Inc.：FY2026 Form 10-K（截至 2026-09-03）",
-      "authors": [
-        "Micron Technology, Inc."
-      ],
-      "version": "2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e03-tsmc-20f-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "Item 4 Competitive Position 与 Item 5 Gross Margin / Operating Margin（FY2025 Form 20-F）。",
-        "scope": "核对先进制程晶圆定价、59.9% 毛利率与 50.8% 营业利润率背后的良率学习曲线及设计生态协同。",
-        "purpose": "结合 INTC 代工巨亏对照重资产制造环节何时才算真正具备长期壁垒。"
-      },
-      "title": "Taiwan Semiconductor Manufacturing Company Limited：FY2025 Form 20-F（截至 2025-12-31）",
-      "authors": [
-        "Taiwan Semiconductor Manufacturing Company Limited"
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-m3-googl-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "MD&A 技术基础设施投入与自研 TPU 算力部署说明（2026 Q3 Form 10-Q）。",
-        "scope": "核对超大规模买方通过自研专用芯片摊薄固定研发、压低特定推理与训练负载单位成本的替代机制。",
-        "purpose": "验证买方集中度较高时，自建替代如何给上游供应商的长期提价空间封顶。"
-      },
-      "title": "Alphabet Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Alphabet Inc."
-      ],
-      "version": "2026-10-29 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
@@ -298,6 +201,114 @@ This is reference material for the learner's current request. Use the supplied e
 [^ko-10k]: The Coca-Cola Company，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm)，浓缩液定价组合（Price/Mix）对通胀的传导与装瓶分销网络壁垒。
 [^snow-10q]: Snowflake Inc.，[FY2026 Q2 Form 10-Q](https://d18rn0p25nwr6d.cloudfront.net/CIK-0001640147/1ced529d-f536-4668-bc46-6996092be424.pdf)，按用量计费模式下的净金额留存率（NRR）跟踪口径。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线卷三核心篇 NB-D04《竞争、定价权与替代》，承接 NB-D01 客户收费方式与 NB-D03 成本结构与经营杠杆，并为 NB-D05 上下游利润分配奠定微观议价基础。全篇分四节：一、客户任务与全生命周期成本 TCO（#nb-d04-job-tco）：说明供应商定价权上限由客户次优替代方案的 TCO 加一次性切换成本共同决定，并以 OTIS FY2025 10-K 对比前端新梯竞标薄利（营业利润率约 4.8%）与后端 250 万台井道维保高锁定（营业利润率 25.1%，贡献 90.8% 分部利润）。二、切换摩擦与大客户自研反制（#nb-d04-switching-selfbuild）：结合英国 CMA 云市场调查（数据迁出费与接口重写）、ISRG 与 ASML 拆解嵌入式工作流与法规锁定，同时揭示买方高度集中时（如 AVGO 前五大终端占 55%），GOOGL TPU 与 AMZN Trainium 等买方自研如何无需全面取代即可封顶上游长期溢价。三、短期紧缺溢价 vs 跨周期长期定价权（#nb-d04-scarcity-vs-moat）：以存储芯片（MU 峰值高毛利诱发全行业巨额扩产与标准化接口回归）对照先进制程代工（TSM 良率学习曲线与中立生态 vs INTC 代工巨亏 103.2 亿美元）和品牌浓缩液（KO），给出产品替代性、砸钱可复制性与退坡表现三项试金石。四、四类可核验非价格竞争证据（#nb-d04-nonprice-evidence）：在毛利率下滑前，通过净实现价格与返利、账期拉长与表外担保让步、同行及客户自研扩产密度、存量 NRR 与维保续约率识别壁垒变化，衔接 NB-D05。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-d01-otis",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1781335/000178133526000011/otis-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "Item 1 Business（New Equipment vs Service）与 Item 7 Segment Results（FY2025 Form 10-K）。",
+        "scope": "核对新梯销售在开发商招投标阶段的低利润率竞争，对比约 250 万台维保装机底座在安全年检与高密度路线下贡献绝大部分营业利润的锁定结构。",
+        "purpose": "说明同家企业内部前端竞标业务与装机后市场业务为何拥有截然不同的定价权。"
+      },
+      "title": "Otis Worldwide 2025 Form 10-K — New Equipment and Service",
+      "authors": [
+        "Otis Worldwide"
+      ],
+      "version": "年度截至 2025-12-31"
+    },
+    {
+      "source_id": "nb-d01-cma",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://assets.publishing.service.gov.uk/media/688b8891fdde2b8f73469544/final_decision_report.pdf"
+      },
+      "required_unit": {
+        "locator": "Technical barriers and egress fees（云基础设施迁移摩擦与数据迁出费章节）。",
+        "scope": "核对企业客户在跨云迁移时面临的数据迁出费（egress fees）、专有接口重写成本与业务中断风险。",
+        "purpose": "量化客户全生命周期成本（TCO）与真实切换门槛如何撑起云厂商定价边界。"
+      },
+      "title": "CMA Cloud Infrastructure Services — Final decision report",
+      "authors": [
+        "CMA"
+      ],
+      "version": "2025-07-31 报告；公布版 2025-08-01"
+    },
+    {
+      "source_id": "nb-d06-mu-10k-fy26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm"
+      },
+      "required_unit": {
+        "locator": "Item 7 Gross Margin、RPO 与 FY2027 资本开支展望（FY2026 Form 10-K）。",
+        "scope": "核对高带宽存储紧缺期高毛利峰值与随之触发的大规模行业扩产承诺。",
+        "purpose": "区分标准化产品的短期产能紧缺溢价与不可复制的长期竞争壁垒。"
+      },
+      "title": "Micron Technology, Inc.：FY2026 Form 10-K（截至 2026-09-03）",
+      "authors": [
+        "Micron Technology, Inc."
+      ],
+      "version": "2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e03-tsmc-20f-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "Item 4 Competitive Position 与 Item 5 Gross Margin / Operating Margin（FY2025 Form 20-F）。",
+        "scope": "核对先进制程晶圆定价、59.9% 毛利率与 50.8% 营业利润率背后的良率学习曲线及设计生态协同。",
+        "purpose": "结合 INTC 代工巨亏对照重资产制造环节何时才算真正具备长期壁垒。"
+      },
+      "title": "Taiwan Semiconductor Manufacturing Company Limited：FY2025 Form 20-F（截至 2025-12-31）",
+      "authors": [
+        "Taiwan Semiconductor Manufacturing Company Limited"
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-m3-googl-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "MD&A 技术基础设施投入与自研 TPU 算力部署说明（2026 Q3 Form 10-Q）。",
+        "scope": "核对超大规模买方通过自研专用芯片摊薄固定研发、压低特定推理与训练负载单位成本的替代机制。",
+        "purpose": "验证买方集中度较高时，自建替代如何给上游供应商的长期提价空间封顶。"
+      },
+      "title": "Alphabet Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Alphabet Inc."
+      ],
+      "version": "2026-10-29 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [Amazon.com, Inc. FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm): Amazon.com, Inc.

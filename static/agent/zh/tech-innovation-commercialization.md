@@ -4,113 +4,16 @@
 
 Entry: zh-tech-innovation-commercialization | Node: NB-D07 | Language: zh | Editorial revision: 2026-11-29
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/tech-innovation-commercialization/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/tech-innovation-commercialization.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线卷三核心篇 NB-D07《技术创新与商业化》，承接 NB-D04 客户 TCO 替代边界、NB-D05/D06 产业链时滞与 NB-E03 资本开支回收周期，拆解技术进步转化为股东自由现金流的四道现实关卡。全篇分四节：一、单位经济平价关（#nb-d07-spec-vs-tco）：区分工程可行与商业可采纳，以 GEV 与 EnBW Heilbronn 热电联产项目（具备燃氢能力但须先烧天然气、等待氢能管网与成本平价）及商业化四关漏斗图建立框架。二、工程良率与物理卡口（#nb-d07-yield-physical）：说明放量速度取决于链条最慢短板，双视角对照晶圆良率与 CoWoS 先进封装（TSM 59.9% 毛利率 vs INTC 代工亏损 103.2 亿美元）以及数据中心电网并网与环评许可（CAT 780 亿美元积压、2028 年 62.2 GW 管线近半数受环评进度制约，以及 AMZN 签约 TLN 核电 PPA 买并网时间）。三、资本密度与折旧时钟（#nb-d07-capex-payback）：揭示重资产商业化中芯片 18–24 个月快速换代如何压缩旧设备寿命（如 AMZN 将部分服务器折旧期由 6 年缩至 5 年），并以 GOOGL Other Bets（亏损 −75.15 亿美元）与 CMI Accelera 对比主业造血托底与独立融资断档风险。四、多路线并行与三级商业化证据阶梯（#nb-d07-parallel-routes）：区分样机意向 MOU、带预付款合同负债与客户复购毛利转正三级一手证据，衔接 NB-D08。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [实验室参数不等于生意：单位经济平价关](https://ou-liu-red-sugar.github.io/agent/zh/read/tech-innovation-commercialization/nb-d07-spec-vs-tco.md)
+- [工程良率与物理卡口：最慢的一环决定放量速度](https://ou-liu-red-sugar.github.io/agent/zh/read/tech-innovation-commercialization/nb-d07-yield-physical.md)
+- [资本密度与折旧时钟：技术迭代太快为何反伤股东](https://ou-liu-red-sugar.github.io/agent/zh/read/tech-innovation-commercialization/nb-d07-capex-payback.md)
+- [多路线并行与商业化一手证据分级](https://ou-liu-red-sugar.github.io/agent/zh/read/tech-innovation-commercialization/nb-d07-parallel-routes.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-d01-gev-support-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.enbw.com/company/topics/coal-phaseout/heilbronn-combined-heat-and-power-plant/"
-      },
-      "required_unit": {
-        "locator": "Project phases 与 Fuel switch from natural gas to hydrogen 说明。",
-        "scope": "核对 EnBW Heilbronn 热电联产项目先以天然气投运、待氢能管网与燃料经济性成熟后再切换掺氢／纯氢的阶段安排。",
-        "purpose": "区分设备技术就绪（Hydrogen-capable）与燃料基础设施及商业化平价落地之间的时间差。"
-      },
-      "title": "EnBW Heilbronn combined heat and power plant — Project phases",
-      "authors": [
-        "EnBW"
-      ],
-      "version": "供应方公告 2023-11-06；业主动态项目页读取于 2026-09-27"
-    },
-    {
-      "source_id": "nb-e03-tsmc-20f-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "Item 4 Advanced Packaging（CoWoS）与先进制程节点量产良率及毛利率初期摊薄说明。",
-        "scope": "核对先进逻辑芯片放量同时受制于晶圆良率爬坡与 CoWoS 先进封装产能配套的工程约束。",
-        "purpose": "说明单一环节技术突破为何必须等待配套工艺同步成熟才能释放收入。"
-      },
-      "title": "Taiwan Semiconductor Manufacturing Company Limited：FY2025 Form 20-F（截至 2025-12-31）",
-      "authors": [
-        "Taiwan Semiconductor Manufacturing Company Limited"
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d06-cmi-10q-q326",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/26172/000002617226000037/cmi-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Power Systems 与 Accelera 零排放分部经营业绩对比（2026 Q3 Form 10-Q）。",
-        "scope": "核对传统与数据中心备用动力系统高盈利（EBITDA 利润率 26.3%）同零排放氢能电驱业务持续亏损（年亏损约 2.6–2.9 亿美元）的并存格局。",
-        "purpose": "展示新旧技术路线并行期商业化现金流兑现节奏的真实反差。"
-      },
-      "title": "Cummins Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Cummins Inc."
-      ],
-      "version": "2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d01-amzn-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "Note 1 Property and Equipment（部分服务器与网络设备折旧年限由 6 年缩短至 5 年）。",
-        "scope": "核对算力芯片快速迭代如何缩短存量硬件的经济寿命并抬升当期折旧费用。",
-        "purpose": "揭示高资本密度技术商业化中“硬件折旧时钟快于软件变现爬坡”的财务风险。"
-      },
-      "title": "Amazon.com, Inc. FY2025 Form 10-K",
-      "authors": [
-        "Amazon.com, Inc."
-      ],
-      "version": "FY2025 (ended 2025-12-31)"
-    },
-    {
-      "source_id": "nb-b01-source-alphabet",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "Note 10（Waymo 外部融资与少数股东权益）及 Note 15（Other Bets 收入 15.37 亿美元、营业亏损 −75.15 亿美元）。",
-        "scope": "核对前沿自动驾驶技术在跨越商业化运营门槛前持续多年的百亿美元级研发与资本投入消耗。",
-        "purpose": "量化前沿长周期技术从上路运营到全成本盈亏平衡之间的资金低谷。"
-      },
-      "title": "Alphabet 2025 Form 10-K",
-      "authors": [
-        "Alphabet"
-      ],
-      "version": "本篇材料核查日期：2026-09-24；具体版本与采用范围见正文脚注。"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
@@ -276,6 +179,114 @@ This is reference material for the learner's current request. Use the supplied e
 [^amzn-10q]: Amazon.com, Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，技术基础设施资本开支与折旧摊销变动披露。
 [^googl-10k]: Alphabet Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm)，Note 10（Waymo 外部融资与少数股东权益 34 亿美元）及 Note 15（Other Bets 收入 15.37 亿美元、营业亏损 −75.15 亿美元）。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线卷三核心篇 NB-D07《技术创新与商业化》，承接 NB-D04 客户 TCO 替代边界、NB-D05/D06 产业链时滞与 NB-E03 资本开支回收周期，拆解技术进步转化为股东自由现金流的四道现实关卡。全篇分四节：一、单位经济平价关（#nb-d07-spec-vs-tco）：区分工程可行与商业可采纳，以 GEV 与 EnBW Heilbronn 热电联产项目（具备燃氢能力但须先烧天然气、等待氢能管网与成本平价）及商业化四关漏斗图建立框架。二、工程良率与物理卡口（#nb-d07-yield-physical）：说明放量速度取决于链条最慢短板，双视角对照晶圆良率与 CoWoS 先进封装（TSM 59.9% 毛利率 vs INTC 代工亏损 103.2 亿美元）以及数据中心电网并网与环评许可（CAT 780 亿美元积压、2028 年 62.2 GW 管线近半数受环评进度制约，以及 AMZN 签约 TLN 核电 PPA 买并网时间）。三、资本密度与折旧时钟（#nb-d07-capex-payback）：揭示重资产商业化中芯片 18–24 个月快速换代如何压缩旧设备寿命（如 AMZN 将部分服务器折旧期由 6 年缩至 5 年），并以 GOOGL Other Bets（亏损 −75.15 亿美元）与 CMI Accelera 对比主业造血托底与独立融资断档风险。四、多路线并行与三级商业化证据阶梯（#nb-d07-parallel-routes）：区分样机意向 MOU、带预付款合同负债与客户复购毛利转正三级一手证据，衔接 NB-D08。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-d01-gev-support-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.enbw.com/company/topics/coal-phaseout/heilbronn-combined-heat-and-power-plant/"
+      },
+      "required_unit": {
+        "locator": "Project phases 与 Fuel switch from natural gas to hydrogen 说明。",
+        "scope": "核对 EnBW Heilbronn 热电联产项目先以天然气投运、待氢能管网与燃料经济性成熟后再切换掺氢／纯氢的阶段安排。",
+        "purpose": "区分设备技术就绪（Hydrogen-capable）与燃料基础设施及商业化平价落地之间的时间差。"
+      },
+      "title": "EnBW Heilbronn combined heat and power plant — Project phases",
+      "authors": [
+        "EnBW"
+      ],
+      "version": "供应方公告 2023-11-06；业主动态项目页读取于 2026-09-27"
+    },
+    {
+      "source_id": "nb-e03-tsmc-20f-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "Item 4 Advanced Packaging（CoWoS）与先进制程节点量产良率及毛利率初期摊薄说明。",
+        "scope": "核对先进逻辑芯片放量同时受制于晶圆良率爬坡与 CoWoS 先进封装产能配套的工程约束。",
+        "purpose": "说明单一环节技术突破为何必须等待配套工艺同步成熟才能释放收入。"
+      },
+      "title": "Taiwan Semiconductor Manufacturing Company Limited：FY2025 Form 20-F（截至 2025-12-31）",
+      "authors": [
+        "Taiwan Semiconductor Manufacturing Company Limited"
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d06-cmi-10q-q326",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/26172/000002617226000037/cmi-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Power Systems 与 Accelera 零排放分部经营业绩对比（2026 Q3 Form 10-Q）。",
+        "scope": "核对传统与数据中心备用动力系统高盈利（EBITDA 利润率 26.3%）同零排放氢能电驱业务持续亏损（年亏损约 2.6–2.9 亿美元）的并存格局。",
+        "purpose": "展示新旧技术路线并行期商业化现金流兑现节奏的真实反差。"
+      },
+      "title": "Cummins Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Cummins Inc."
+      ],
+      "version": "2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d01-amzn-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "Note 1 Property and Equipment（部分服务器与网络设备折旧年限由 6 年缩短至 5 年）。",
+        "scope": "核对算力芯片快速迭代如何缩短存量硬件的经济寿命并抬升当期折旧费用。",
+        "purpose": "揭示高资本密度技术商业化中“硬件折旧时钟快于软件变现爬坡”的财务风险。"
+      },
+      "title": "Amazon.com, Inc. FY2025 Form 10-K",
+      "authors": [
+        "Amazon.com, Inc."
+      ],
+      "version": "FY2025 (ended 2025-12-31)"
+    },
+    {
+      "source_id": "nb-b01-source-alphabet",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "Note 10（Waymo 外部融资与少数股东权益）及 Note 15（Other Bets 收入 15.37 亿美元、营业亏损 −75.15 亿美元）。",
+        "scope": "核对前沿自动驾驶技术在跨越商业化运营门槛前持续多年的百亿美元级研发与资本投入消耗。",
+        "purpose": "量化前沿长周期技术从上路运营到全成本盈亏平衡之间的资金低谷。"
+      },
+      "title": "Alphabet 2025 Form 10-K",
+      "authors": [
+        "Alphabet"
+      ],
+      "version": "本篇材料核查日期：2026-09-24；具体版本与采用范围见正文脚注。"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [GE Vernova：2023年 EnBW 发电项目订单公告](https://www.gevernova.com/news/press-releases/ge-vernova-secures-two-h-class-combined-cycle-equipment-orders-hydrogen-capability): 本篇采用的公开资料：GE Vernova：2023年 EnBW 发电项目订单公告。具体采用范围见文章脚注与 Agent 阅读材料。

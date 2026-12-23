@@ -1039,24 +1039,86 @@ async function closeTopLayer(dialog){
   dialog.close();
 }
 
-// Copy the learner's request; complete reference material stays behind its own link.
+// A chapter needs only the teaching request. Fetch one passage on demand,
+// so the reader can ask about its contents even without a browsing Agent.
+const teachScope=q('#teach-scope'), question=q('#teach-question'), preview=q('#teach-copy-text');
+const teachDialog=q('#teach-dialog'), copyButton=q('#copy-teaching'), copyStatus=q('#copy-status');
+const chapterLabel=copyButton.textContent.trim();
+let request, passage='', revision=0;
+function updatePreview(){
+  revision++;
+  copyStatus.textContent='';
+  const ask=question?.value.trim();
+  preview.value=teachScope?.value ? (ask ? ask+'\n\n' : '')+passage : teachingContext.value;
+  preview.scrollTop=0;
+}
+async function choosePassage(){
+  request?.abort();
+  const option=teachScope?.selectedOptions[0];
+  const selected=!!option?.value;
+  if(question){
+    question.hidden=!selected;
+    q('label[for="teach-question"]').hidden=!selected;
+  }
+  copyButton.textContent=selected?t('复制本节','Copy section'):chapterLabel;
+  copyButton.disabled=selected;
+  if(!selected){updatePreview();return;}
+  passage='';
+  updatePreview();
+  const controller=request=new AbortController();
+  preview.value=t('正在读取本节…','Loading section…');
+  try{
+    const response=await fetch(option.value,{signal:controller.signal,mode:'same-origin'});
+    if(!response.ok)throw Error(response.status);
+    const text=await response.text();
+    if(controller.signal.aborted)return;
+    if(!text.startsWith('# ')||!text.includes('#'+option.dataset.anchor+')'))throw Error('Unexpected section');
+    passage=text.replace(/\s*<!-- Generated from published notebook Markdown\. -->\s*$/,'').trim();
+    updatePreview();
+  }catch{
+    if(controller.signal.aborted)return;
+    passage=option.textContent+'\n'+option.dataset.public;
+    updatePreview();
+    copyStatus.textContent=t('未能读取正文，已改为本节链接。','Section unavailable. Preview contains a link.');
+    copyButton.textContent=t('复制本节链接','Copy link');
+  }finally{
+    if(!controller.signal.aborted)copyButton.disabled=false;
+  }
+}
+teachScope?.addEventListener('change',choosePassage);
+question?.addEventListener('input',()=>{if(!copyButton.disabled)updatePreview();});
+teachDialog.addEventListener('close',()=>{
+  request?.abort();
+  revision++;
+  passage='';
+  if(question)question.value='';
+});
 qa('[data-teach]').forEach(b=>b.addEventListener('click',()=>{
   closeReference();
   syncTeachingContext();
-  const context=q('#teaching-context');
-  q('#teach-copy-text').value=context.value;
-  q('#teach-reference-link').href=context.dataset.agentUrl;
+  q('#teach-reference-link').href=teachingContext.dataset.agentUrl;
   q('#teach-preview-note').hidden=location.protocol!=='file:'&&!['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-  q('#copy-status').textContent='';
-  const teachDialog=q('#teach-dialog');
+  if(teachScope){
+    for(const option of teachScope.options){
+      option.hidden=!!option.dataset.branch&&activeTeachingBranch!=='all'&&option.dataset.branch!==activeTeachingBranch;
+      option.disabled=option.hidden;
+    }
+    teachScope.value='';
+  }
+  choosePassage();
   teachDialog.removeAttribute('data-closing');
   teachDialog.showModal();
-  q('#copy-teaching').focus();
+  copyButton.focus({preventScroll:true});
 }));
-q('#copy-teaching').addEventListener('click',async()=>{
-  const text=q('#teach-copy-text');
-  try{await navigator.clipboard.writeText(text.value);q('#copy-status').textContent=t('开课指令已复制。','Learning request copied.');}
-  catch{ text.focus();text.select();q('#copy-status').textContent=t('开课指令已选中，按 Ctrl/⌘C 复制。','Learning request selected. Press Ctrl/⌘C to copy.');}
+copyButton.addEventListener('click',async()=>{
+  const current=revision;
+  try{
+    await navigator.clipboard.writeText(preview.value);
+    if(current===revision)copyStatus.textContent=t('已复制。','Copied.');
+  }catch{
+    if(current!==revision)return;
+    preview.focus();preview.select();copyStatus.textContent=t('已选中文字，请用系统复制。','Text selected. Use your device’s copy command.');
+  }
 });
 qa('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>closeTopLayer(b.closest('dialog'))));
 qa('.reader-dialog').forEach(dialog=>{

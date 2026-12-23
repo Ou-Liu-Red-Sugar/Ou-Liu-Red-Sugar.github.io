@@ -1,0 +1,24 @@
+{{- $zh := eq .Lang "zh" -}}
+{{- $lib := partialCached "mathnotes/catalog.html" . .Lang -}}
+{{- $lines := slice (cond $zh "# 数学讲义与短文" "# Mathematical notes and essays") ""
+    (printf "[%s](%s) · [Wiki](%s)" (cond $zh "数学目录" "Mathematics")
+      (printf "%s/notes/" .Lang | absURL) ("agent/wiki.json" | absURL)) -}}
+{{- range $lib.groups -}}
+  {{- $lines = $lines | append "" (print "## " .name) -}}
+  {{- range .items -}}
+    {{- $url := .url | absURL -}}
+    {{- $title := printf "### [%s](%s)" (.title | plainify | htmlUnescape) $url -}}
+    {{- if eq .format "pdf" -}}
+      {{- $title = print $title " · PDF" -}}
+      {{- with .doc.pages }}{{ $title = printf "%s · %v %s" $title . (cond $zh "页" "pages") }}{{ end -}}
+    {{- end -}}
+    {{- $lines = $lines | append "" $title "" (.text | plainify | htmlUnescape) -}}
+    {{- with .page -}}
+      {{- $lines = $lines | append "" -}}
+      {{- range partial "mathnotes/headings.html" . -}}
+        {{- $lines = $lines | append (printf "%s- [%s](%s#%s)" (cond (eq .level "3") "  " "") .label $url .id) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (printf "%s\n" (delimit $lines "\n" | strings.TrimSpace)) -}}

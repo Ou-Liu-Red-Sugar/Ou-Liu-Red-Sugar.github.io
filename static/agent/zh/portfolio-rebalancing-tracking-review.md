@@ -4,97 +4,16 @@
 
 Entry: zh-portfolio-rebalancing-tracking-review | Node: NB-M05 | Language: zh | Editorial revision: 2026-12-02
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-rebalancing-tracking-review/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/portfolio-rebalancing-tracking-review.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线卷六收官篇 NB-M05《组合再平衡、持续跟踪与复盘》，承接 NB-M03 两层防线与 NB-F06 双向观察路标，建立持仓动态管理与长周期复盘闭环。全篇分四节：一、持仓变动三叉决策树（#nb-m05-three-way-fork）：拒绝按“涨 50% 卖一半”或“跌 20% 补仓”等机械百分比操作，将持仓波动拆分为纯价格漂移、基本面路径升级与逻辑证伪三条分支。二、机械再平衡边界与低摩擦执行次序（#nb-m05-mechanical-rebalance）：援引 Vanguard 实证研究与 SEC 官方指引，明确再平衡的核心职能是控制目标风险漂移，适用条件为业务路径与共同暴露上限未变而权重超偏离阈值（约 ±5%）；执行按“新增资金／股息冲淡 → 免税账户先调 → 应税账户挑满一年长期税率批次或亏损冲抵卖出”三阶次序推进。三、让拐点赢家奔跑与硬性退出纪律（#nb-m05-let-winners-run）：以切换图对照纯估值扩张（如 CAT 在 623.94 美元）与非价格事实抬升价值中枢的拐点赢家（如先进制程订单与毛利上修），明确保留赢家须同时满足新中枢上移、净补偿仍厚与未破生存底线；另一端确立触碰经营证伪线或融资姿态滑入庞氏断裂时的硬性退出纪律，斩断回本锚定，不替失效逻辑套领口期权续命。四、事前调仓日志与过程／结果分离复盘（#nb-m05-decision-journal）：通过 2×2 复盘矩阵警惕“坏过程撞上好运气”，坚持调仓前冻结书面理由与替代测算，衔接卷七 NB-I01。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [价格漂移、路径升级与证伪：三叉决策树](https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-rebalancing-tracking-review/nb-m05-three-way-fork.md)
+- [机械再平衡的边界与低摩擦执行次序](https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-rebalancing-tracking-review/nb-m05-mechanical-rebalance.md)
+- [让拐点赢家奔跑与硬性退出红线](https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-rebalancing-tracking-review/nb-m05-let-winners-run.md)
+- [事前调仓日志与过程、结果分离复盘](https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-rebalancing-tracking-review/nb-m05-decision-journal.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-m05-vanguard-rebal",
-      "access": {
-        "kind": "pdf_full_text",
-        "uri": "https://corporate.vanguard.com/content/dam/corp/research/pdf/rational_rebalancing_analytical_approach_to_multiasset_portfolio_rebalancing.pdf"
-      },
-      "required_unit": {
-        "locator": "多资产组合再平衡的目标函数、偏离阈值与交易成本权衡实证结论。",
-        "scope": "核对为何机械再平衡的首要职责是控制目标风险漂移，以及月度无阈值高频调仓与年度／阈值调仓的成本差距。",
-        "purpose": "为机械再平衡适用边界与低摩擦执行次序建立实证基础。"
-      },
-      "title": "Vanguard Research：Rational Rebalancing: An Analytical Approach to Multiasset Portfolio Rebalancing Decisions and Insights",
-      "authors": [
-        "Vanguard Research"
-      ],
-      "version": "2026-12-02 核对 Vanguard"
-    },
-    {
-      "source_id": "nb-p01-sec-alloc",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset-allocation-diversification-rebalancing"
-      },
-      "required_unit": {
-        "locator": "Rebalancing 章节关于用新增资金配置、股息再投或卖出超配资产恢复目标权重的说明。",
-        "scope": "核对免交易卖出即可压缩偏离的优先现金流再平衡方式及税负注意事项。",
-        "purpose": "支撑低摩擦再平衡三阶执行梯队。"
-      },
-      "title": "SEC Investor.gov：Beginners’ Guide to Asset Allocation, Diversification, and Rebalancing",
-      "authors": [
-        "SEC Investor.gov"
-      ],
-      "version": "2026-11-26 核对"
-    },
-    {
-      "source_id": "nb-m02-irs-tc409",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://www.irs.gov/taxtopics/tc409"
-      },
-      "required_unit": {
-        "locator": "短期与长期资本利得持有满一年分界及资本亏损年度冲抵规则。",
-        "scope": "核对应税账户触发卖出再平衡时，优先选择满一年长期税率批次与损益冲抵的税后成本边界。",
-        "purpose": "防止在应税账户里频繁机械调仓白白损失复利本金。"
-      },
-      "title": "IRS Tax Topic No. 409：Capital Gains and Losses",
-      "authors": [
-        "Internal Revenue Service"
-      ],
-      "version": "2026-12-02 核对 IRS"
-    },
-    {
-      "source_id": "nb-p01-druck-wizards",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://chian.io/projects/stanley-druckenmiller/sources/new-market-wizards-1992"
-      },
-      "required_unit": {
-        "locator": "关于在核心逻辑兑现且赔率仍倾斜时持有赢家、以及看错逻辑时迅速止损退出的访谈段落。",
-        "scope": "对照让拐点赢家奔跑与触碰证伪门槛果断退出两端的仓位纪律。",
-        "purpose": "区分情绪化止盈止损与基于非价格经营事实的动态持仓管理。"
-      },
-      "title": "Jack D. Schwager：《The New Market Wizards》— Stanley Druckenmiller 访谈（1992）",
-      "authors": [
-        "Jack D. Schwager",
-        "Stanley Druckenmiller"
-      ],
-      "version": "2026-11-26 核对公开转录摘录"
-    }
-  ],
-  "runtime_reading_log": [],
-  "export_mode": "public",
-  "optional_readings": []
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
@@ -290,6 +209,98 @@ This is reference material for the learner's current request. Use the supplied e
 
 [^meta-10k-24]: Meta Platforms, Inc.，[FY2024 Form 10-K（截至 2024-12-31）](https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm)，2025-01-30 提交，FY2022–FY2024 三年比较利润表、现金流量表（2024 年经营现金流 91,328 M 美元、FCF 52,103 M 美元）及加权稀释股数。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线卷六收官篇 NB-M05《组合再平衡、持续跟踪与复盘》，承接 NB-M03 两层防线与 NB-F06 双向观察路标，建立持仓动态管理与长周期复盘闭环。全篇分四节：一、持仓变动三叉决策树（#nb-m05-three-way-fork）：拒绝按“涨 50% 卖一半”或“跌 20% 补仓”等机械百分比操作，将持仓波动拆分为纯价格漂移、基本面路径升级与逻辑证伪三条分支。二、机械再平衡边界与低摩擦执行次序（#nb-m05-mechanical-rebalance）：援引 Vanguard 实证研究与 SEC 官方指引，明确再平衡的核心职能是控制目标风险漂移，适用条件为业务路径与共同暴露上限未变而权重超偏离阈值（约 ±5%）；执行按“新增资金／股息冲淡 → 免税账户先调 → 应税账户挑满一年长期税率批次或亏损冲抵卖出”三阶次序推进。三、让拐点赢家奔跑与硬性退出纪律（#nb-m05-let-winners-run）：以切换图对照纯估值扩张（如 CAT 在 623.94 美元）与非价格事实抬升价值中枢的拐点赢家（如先进制程订单与毛利上修），明确保留赢家须同时满足新中枢上移、净补偿仍厚与未破生存底线；另一端确立触碰经营证伪线或融资姿态滑入庞氏断裂时的硬性退出纪律，斩断回本锚定，不替失效逻辑套领口期权续命。四、事前调仓日志与过程／结果分离复盘（#nb-m05-decision-journal）：通过 2×2 复盘矩阵警惕“坏过程撞上好运气”，坚持调仓前冻结书面理由与替代测算，衔接卷七 NB-I01。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-m05-vanguard-rebal",
+      "access": {
+        "kind": "pdf_full_text",
+        "uri": "https://corporate.vanguard.com/content/dam/corp/research/pdf/rational_rebalancing_analytical_approach_to_multiasset_portfolio_rebalancing.pdf"
+      },
+      "required_unit": {
+        "locator": "多资产组合再平衡的目标函数、偏离阈值与交易成本权衡实证结论。",
+        "scope": "核对为何机械再平衡的首要职责是控制目标风险漂移，以及月度无阈值高频调仓与年度／阈值调仓的成本差距。",
+        "purpose": "为机械再平衡适用边界与低摩擦执行次序建立实证基础。"
+      },
+      "title": "Vanguard Research：Rational Rebalancing: An Analytical Approach to Multiasset Portfolio Rebalancing Decisions and Insights",
+      "authors": [
+        "Vanguard Research"
+      ],
+      "version": "2026-12-02 核对 Vanguard"
+    },
+    {
+      "source_id": "nb-p01-sec-alloc",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset-allocation-diversification-rebalancing"
+      },
+      "required_unit": {
+        "locator": "Rebalancing 章节关于用新增资金配置、股息再投或卖出超配资产恢复目标权重的说明。",
+        "scope": "核对免交易卖出即可压缩偏离的优先现金流再平衡方式及税负注意事项。",
+        "purpose": "支撑低摩擦再平衡三阶执行梯队。"
+      },
+      "title": "SEC Investor.gov：Beginners’ Guide to Asset Allocation, Diversification, and Rebalancing",
+      "authors": [
+        "SEC Investor.gov"
+      ],
+      "version": "2026-11-26 核对"
+    },
+    {
+      "source_id": "nb-m02-irs-tc409",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://www.irs.gov/taxtopics/tc409"
+      },
+      "required_unit": {
+        "locator": "短期与长期资本利得持有满一年分界及资本亏损年度冲抵规则。",
+        "scope": "核对应税账户触发卖出再平衡时，优先选择满一年长期税率批次与损益冲抵的税后成本边界。",
+        "purpose": "防止在应税账户里频繁机械调仓白白损失复利本金。"
+      },
+      "title": "IRS Tax Topic No. 409：Capital Gains and Losses",
+      "authors": [
+        "Internal Revenue Service"
+      ],
+      "version": "2026-12-02 核对 IRS"
+    },
+    {
+      "source_id": "nb-p01-druck-wizards",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://chian.io/projects/stanley-druckenmiller/sources/new-market-wizards-1992"
+      },
+      "required_unit": {
+        "locator": "关于在核心逻辑兑现且赔率仍倾斜时持有赢家、以及看错逻辑时迅速止损退出的访谈段落。",
+        "scope": "对照让拐点赢家奔跑与触碰证伪门槛果断退出两端的仓位纪律。",
+        "purpose": "区分情绪化止盈止损与基于非价格经营事实的动态持仓管理。"
+      },
+      "title": "Jack D. Schwager：《The New Market Wizards》— Stanley Druckenmiller 访谈（1992）",
+      "authors": [
+        "Jack D. Schwager",
+        "Stanley Druckenmiller"
+      ],
+      "version": "2026-11-26 核对公开转录摘录"
+    }
+  ],
+  "runtime_reading_log": [],
+  "export_mode": "public",
+  "optional_readings": []
+}
+```
 
 ## Sources
 - [Meta Platforms, Inc.：FY2024 Form 10-K（截至 2024-12-31，2025-01-30 提交）](https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm): Meta Platforms FY2024 Form 10-K 完整三年比较报表：FY2022–FY2024 营收 116,609 → 134,902 → 164,501 M 美元；营业利润 28,944（24.8%）→ 46,751（34.7%）→ 69,380 M 美元（42.2%）；经营现金流 50,475 → 71,113 → 91,328 M 美元；资本开支 31,186 → 27,045 → 37,256 M 美元（2024 年另付融资租赁本金 1,969 M 美元，FCF 52,103 M 美元）；稀释股数 2,702 → 2,629 → 2,614 M 股。

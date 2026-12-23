@@ -4,130 +4,16 @@
 
 Entry: zh-earnings-quality-comparability | Node: NB-E06 | Language: zh | Editorial revision: 2026-12-08
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/earnings-quality-comparability.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线核心篇 NB-E06《盈利质量与可比口径》，承接 NB-E01/E03/E05 的三表、资本开支与资金循环以及 NB-A03 的 GAAP/非 GAAP 预期对照，向 NB-E07《资本配置、激励与每股结果》过渡。全篇分四节：一、GAAP 与 Non-GAAP 的监管护栏及常见调整口径：依 SEC Regulation G、Regulation S-K Item 10(e) 与 Non-GAAP C&DI（Question 100.01–100.04、102.03、102.05/102.07、102.10–102.11、103.01–103.02）明确同等突出度、从 GAAP 出发的定量调节表、禁止剔除正常经常性现金费用、双向对称与两年红线；用流向图拆解 EBITDA / Adjusted EBITDA、Adjusted Operating Income 与 Adjusted EPS 各自的计算桥、适用场景与失效边界，并引 Warren Buffett 2015 年股东信提醒重资产不可将 EBITDA 视作自由现金流。二、逐项拆解 Non-GAAP 调整项：分三类对照真实 SEC 原件——（1）合理剔除且双向对称的噪声：MSFT FY26 对称扣回 OpenAI 权益法投资净收益（ASC 323）−4,963 M（GAAP 133,749 M → Non-GAAP 128,786 M，且未剔除 12,405 M SBC）、KO FY25 对称调整（GAAP 13,107 M → Comparable 12,958 M）及 SNOW FY26 办公退租减值 +108.6 M；（2）视研究用途而定的灰色项：并购无形资产摊销（引 Warren Buffett 区分客户关系摊销与软件摊销，同时提示连续并购的资本代价）；（3）绝不能盲目剔除的伪一次性项：SNOW FY26 靠加回 +1,710.7 M SBC（占收入 36.5%）把 GAAP 亏损 −1,331.6 M 翻成 Non-GAAP +465.9 M，配双路径图揭示 SBC 不回购摊薄每股现金流、回购对冲则于融资端流出 1,546.4 M 现金；HPQ FY23—FY25 连续三年剔除重组费 527 / 301 / 405 M 且同日再宣 FY26—FY28 约 650 M 新计划。三、单屏互动 GAAP → Non-GAAP 调节审查器（SNOW FY26 / HPQ FY25 / MSFT FY26 三预设）：逐项勾选是否认可剔除，联动所得税与反稀释股数切换，实时重算独立可比利润、稀释 EPS 与市盈率落差。四、GAAP 内部盈利质量三道体检：（1）CFO / 净利润与应计项比例（引 Richard G. Sloan 1996 实证，对照 MSFT 1.37x、KO 0.56x→1.03x 与 SNOW SBC 撑高 CFO 的假象）；（2）服务器折旧延寿会计估计变动（配双路径图对照利润表与现金流量表：META FY25 延至 5.5 年减少折旧 2.92 B、增净利 2.59 B / EPS +1.00 美元；GOOGL FY23 由 4 年延至 6 年减少折旧 3.9 B、增净利 3.0 B / EPS +0.24 美元，CFO 与 FCF 变动均为 0）；（3）基本与稀释股数（SNOW 亏损期反稀释 337.5 M 转盈后跳升至 372.3 M 对比 MSFT 7,429 M vs 7,453 M）。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [GAAP 与 Non-GAAP：监管护栏与常见调整指标](https://ou-liu-red-sugar.github.io/agent/zh/read/earnings-quality-comparability/nb-e06-gaap-nongaap.md)
+- [逐项拆解 Non-GAAP 调整项：哪些该剔除，哪些不能剔除](https://ou-liu-red-sugar.github.io/agent/zh/read/earnings-quality-comparability/nb-e06-adjustments.md)
+- [互动调节审查：亲手重算独立可比利润与市盈率落差](https://ou-liu-red-sugar.github.io/agent/zh/read/earnings-quality-comparability/nb-e06-auditor.md)
+- [会计估计、现金印证与股数口径：盈利质量的三道体检](https://ou-liu-red-sugar.github.io/agent/zh/read/earnings-quality-comparability/nb-e06-quality.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-e06-sec-nongaap-cdi",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures"
-      },
-      "required_unit": {
-        "locator": "Section 100（Question 100.01–100.04）、Section 102（Question 102.03、102.05、102.07、102.10、102.11）与 Section 103（Question 103.01–103.02）。",
-        "scope": "核对 SEC 对 Non-GAAP 反误导、同等突出度、禁止剔除正常经常性现金费用、双向对称、EBITDA 起点及禁止每股流动性指标的规定。",
-        "purpose": "核对本篇 GAAP 与 Non-GAAP 监管规则与 EBITDA 定义边界。"
-      },
-      "title": "SEC：Non-GAAP Financial Measures — Compliance & Disclosure Interpretations（C&DI）",
-      "authors": [
-        "U.S. Securities and Exchange Commission"
-      ],
-      "version": "2026-11-27 核对 SEC.gov"
-    },
-    {
-      "source_id": "nb-e02-snow-fy26",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1640147/000162828026011631/fy2026q4earnings.htm"
-      },
-      "required_unit": {
-        "locator": "FY2026（截至 2026-01-31）Condensed Consolidated Statements of Operations、Cash Flows 及 GAAP to Non-GAAP Reconciliations。",
-        "scope": "核对 SNOW 总收入 4,683.9 M、GAAP 归属净亏损 −1,331.6 M（337.5 M 股，EPS −3.95）、SBC 相关加回 +1,710.7 M、无形资产摊销 +110.1 M、退租减值 +108.6 M、税项调节 −138.2 M、Non-GAAP 归属净利润 +465.9 M（372.3 M 稀释股，EPS 1.25）、CFO +1,221.9 M 及融资回购+归属税流出 −1,546.4 M。",
-        "purpose": "核对高 SBC 公司借调节表扭亏、反稀释股数跃升及现金流回购对冲实证。"
-      },
-      "title": "Snowflake Inc.：FY2026 Q4 及全财年业绩公告（EX-99.1，截至 2026-01-31）",
-      "authors": [
-        "Snowflake Inc."
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e01-msft-fy26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm"
-      },
-      "required_unit": {
-        "locator": "FY2026（截至 2026-06-30）Non-GAAP Reconciliation（Impact from OpenAI）、Income Statements 与 Cash Flows Statements。",
-        "scope": "核对 MSFT GAAP 净利润 133,749 M（稀释 EPS 17.95）对称扣回 OpenAI 权益法投资净收益 −4,963 M 得 Non-GAAP 净利润 128,786 M（稀释 EPS 17.28），以及未加回 12,405 M SBC、CFO 182,935 M 与基本/稀释股数 7,429 M / 7,453 M。",
-        "purpose": "核对双向克制型 Non-GAAP 与健康现金转换对照。"
-      },
-      "title": "Microsoft Corporation：FY2026 Q4 及全财年业绩公告与 Form 10-K（截至 2026-06-30）",
-      "authors": [
-        "Microsoft Corporation"
-      ],
-      "version": "2026-11-26 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e06-hpq-fy25",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://www.sec.gov/Archives/edgar/data/47217/000004721725000068/hp103125exhibit991q425.htm"
-      },
-      "required_unit": {
-        "locator": "FY2025（截至 2025-10-31）Adjustments to GAAP Net Earnings 与 Fiscal 2026 Plan 重组公告。",
-        "scope": "核对 HPQ FY25 GAAP 净利润 2,529 M（EPS 2.65）至 Non-GAAP 2,972 M（EPS 3.12）的调节项（含重组 +405 M、无形摊销 +345 M、税项 −427 M），以及 FY23 527 M、FY24 301 M、FY25 405 M 连续重组与 FY26—FY28 预计 650 M 新计划。",
-        "purpose": "核对年年发生的重组费如何扭曲 Non-GAAP 盈利与市盈率。"
-      },
-      "title": "HP Inc.：FY2025 与 FY2024 全财年业绩公告（EX-99.1，截至 2025-10-31）",
-      "authors": [
-        "HP Inc."
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e06-meta-10k-25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "Note 1（Summary of Significant Accounting Policies — Use of Estimates）与合并利润表、现金流量表。",
-        "scope": "核对 META 自 2025-01-01 将大多数服务器与网络资产折旧年限延至 5.5 年，令 2025 年折旧减少 2.92 B 美元、GAAP 净利润增加 2.59 B 美元（稀释 EPS +1.00 美元）。",
-        "purpose": "核对会计估计变动抬升 GAAP 利润而不增加现金流的实证。"
-      },
-      "title": "Meta Platforms, Inc.：FY2025 Form 10-K（截至 2025-12-31）",
-      "authors": [
-        "Meta Platforms, Inc."
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e06-googl-10k-23",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm"
-      },
-      "required_unit": {
-        "locator": "Note 1（Use of Estimates — Change in Accounting Estimate）与 FY2023 主表。",
-        "scope": "核对 GOOGL 自 2023 财年起将服务器折旧由 4 年延至 6 年，令 2023 年折旧减少 3.9 B 美元、GAAP 净利润增加 3.0 B 美元（每股 +0.24 美元）。",
-        "purpose": "核对另一大型云厂商服务器折旧延寿对 GAAP 利润的影响。"
-      },
-      "title": "Alphabet Inc.：FY2023 Form 10-K（截至 2023-12-31）",
-      "authors": [
-        "Alphabet Inc."
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261208b">
@@ -408,6 +294,131 @@ This is reference material for the learner's current request. Use the supplied e
 [^googl-10k-23]: Alphabet Inc.，[FY2023 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm)，2024-01-31 提交，Note 1（Use of Estimates）关于服务器折旧由 4 年延至 6 年减少折旧 3.9 B、增加净利润 3.0 B 美元（每股 +0.24 美元）的披露。
 
 [^khc-10k-18]: The Kraft Heinz Company，[FY2018 Form 10-K（截至 2018-12-29）](https://www.sec.gov/Archives/edgar/data/1637459/000163745919000049/0001637459-19-000049-index.htm)，2019-06-07 提交，Item 7 与 Note 10 Goodwill and Intangible Assets（第四季度约 155 亿美元、全年累计 159 亿美元商誉与无形资产减值）。
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线核心篇 NB-E06《盈利质量与可比口径》，承接 NB-E01/E03/E05 的三表、资本开支与资金循环以及 NB-A03 的 GAAP/非 GAAP 预期对照，向 NB-E07《资本配置、激励与每股结果》过渡。全篇分四节：一、GAAP 与 Non-GAAP 的监管护栏及常见调整口径：依 SEC Regulation G、Regulation S-K Item 10(e) 与 Non-GAAP C&DI（Question 100.01–100.04、102.03、102.05/102.07、102.10–102.11、103.01–103.02）明确同等突出度、从 GAAP 出发的定量调节表、禁止剔除正常经常性现金费用、双向对称与两年红线；用流向图拆解 EBITDA / Adjusted EBITDA、Adjusted Operating Income 与 Adjusted EPS 各自的计算桥、适用场景与失效边界，并引 Warren Buffett 2015 年股东信提醒重资产不可将 EBITDA 视作自由现金流。二、逐项拆解 Non-GAAP 调整项：分三类对照真实 SEC 原件——（1）合理剔除且双向对称的噪声：MSFT FY26 对称扣回 OpenAI 权益法投资净收益（ASC 323）−4,963 M（GAAP 133,749 M → Non-GAAP 128,786 M，且未剔除 12,405 M SBC）、KO FY25 对称调整（GAAP 13,107 M → Comparable 12,958 M）及 SNOW FY26 办公退租减值 +108.6 M；（2）视研究用途而定的灰色项：并购无形资产摊销（引 Warren Buffett 区分客户关系摊销与软件摊销，同时提示连续并购的资本代价）；（3）绝不能盲目剔除的伪一次性项：SNOW FY26 靠加回 +1,710.7 M SBC（占收入 36.5%）把 GAAP 亏损 −1,331.6 M 翻成 Non-GAAP +465.9 M，配双路径图揭示 SBC 不回购摊薄每股现金流、回购对冲则于融资端流出 1,546.4 M 现金；HPQ FY23—FY25 连续三年剔除重组费 527 / 301 / 405 M 且同日再宣 FY26—FY28 约 650 M 新计划。三、单屏互动 GAAP → Non-GAAP 调节审查器（SNOW FY26 / HPQ FY25 / MSFT FY26 三预设）：逐项勾选是否认可剔除，联动所得税与反稀释股数切换，实时重算独立可比利润、稀释 EPS 与市盈率落差。四、GAAP 内部盈利质量三道体检：（1）CFO / 净利润与应计项比例（引 Richard G. Sloan 1996 实证，对照 MSFT 1.37x、KO 0.56x→1.03x 与 SNOW SBC 撑高 CFO 的假象）；（2）服务器折旧延寿会计估计变动（配双路径图对照利润表与现金流量表：META FY25 延至 5.5 年减少折旧 2.92 B、增净利 2.59 B / EPS +1.00 美元；GOOGL FY23 由 4 年延至 6 年减少折旧 3.9 B、增净利 3.0 B / EPS +0.24 美元，CFO 与 FCF 变动均为 0）；（3）基本与稀释股数（SNOW 亏损期反稀释 337.5 M 转盈后跳升至 372.3 M 对比 MSFT 7,429 M vs 7,453 M）。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-e06-sec-nongaap-cdi",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures"
+      },
+      "required_unit": {
+        "locator": "Section 100（Question 100.01–100.04）、Section 102（Question 102.03、102.05、102.07、102.10、102.11）与 Section 103（Question 103.01–103.02）。",
+        "scope": "核对 SEC 对 Non-GAAP 反误导、同等突出度、禁止剔除正常经常性现金费用、双向对称、EBITDA 起点及禁止每股流动性指标的规定。",
+        "purpose": "核对本篇 GAAP 与 Non-GAAP 监管规则与 EBITDA 定义边界。"
+      },
+      "title": "SEC：Non-GAAP Financial Measures — Compliance & Disclosure Interpretations（C&DI）",
+      "authors": [
+        "U.S. Securities and Exchange Commission"
+      ],
+      "version": "2026-11-27 核对 SEC.gov"
+    },
+    {
+      "source_id": "nb-e02-snow-fy26",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1640147/000162828026011631/fy2026q4earnings.htm"
+      },
+      "required_unit": {
+        "locator": "FY2026（截至 2026-01-31）Condensed Consolidated Statements of Operations、Cash Flows 及 GAAP to Non-GAAP Reconciliations。",
+        "scope": "核对 SNOW 总收入 4,683.9 M、GAAP 归属净亏损 −1,331.6 M（337.5 M 股，EPS −3.95）、SBC 相关加回 +1,710.7 M、无形资产摊销 +110.1 M、退租减值 +108.6 M、税项调节 −138.2 M、Non-GAAP 归属净利润 +465.9 M（372.3 M 稀释股，EPS 1.25）、CFO +1,221.9 M 及融资回购+归属税流出 −1,546.4 M。",
+        "purpose": "核对高 SBC 公司借调节表扭亏、反稀释股数跃升及现金流回购对冲实证。"
+      },
+      "title": "Snowflake Inc.：FY2026 Q4 及全财年业绩公告（EX-99.1，截至 2026-01-31）",
+      "authors": [
+        "Snowflake Inc."
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e01-msft-fy26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm"
+      },
+      "required_unit": {
+        "locator": "FY2026（截至 2026-06-30）Non-GAAP Reconciliation（Impact from OpenAI）、Income Statements 与 Cash Flows Statements。",
+        "scope": "核对 MSFT GAAP 净利润 133,749 M（稀释 EPS 17.95）对称扣回 OpenAI 权益法投资净收益 −4,963 M 得 Non-GAAP 净利润 128,786 M（稀释 EPS 17.28），以及未加回 12,405 M SBC、CFO 182,935 M 与基本/稀释股数 7,429 M / 7,453 M。",
+        "purpose": "核对双向克制型 Non-GAAP 与健康现金转换对照。"
+      },
+      "title": "Microsoft Corporation：FY2026 Q4 及全财年业绩公告与 Form 10-K（截至 2026-06-30）",
+      "authors": [
+        "Microsoft Corporation"
+      ],
+      "version": "2026-11-26 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e06-hpq-fy25",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://www.sec.gov/Archives/edgar/data/47217/000004721725000068/hp103125exhibit991q425.htm"
+      },
+      "required_unit": {
+        "locator": "FY2025（截至 2025-10-31）Adjustments to GAAP Net Earnings 与 Fiscal 2026 Plan 重组公告。",
+        "scope": "核对 HPQ FY25 GAAP 净利润 2,529 M（EPS 2.65）至 Non-GAAP 2,972 M（EPS 3.12）的调节项（含重组 +405 M、无形摊销 +345 M、税项 −427 M），以及 FY23 527 M、FY24 301 M、FY25 405 M 连续重组与 FY26—FY28 预计 650 M 新计划。",
+        "purpose": "核对年年发生的重组费如何扭曲 Non-GAAP 盈利与市盈率。"
+      },
+      "title": "HP Inc.：FY2025 与 FY2024 全财年业绩公告（EX-99.1，截至 2025-10-31）",
+      "authors": [
+        "HP Inc."
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e06-meta-10k-25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "Note 1（Summary of Significant Accounting Policies — Use of Estimates）与合并利润表、现金流量表。",
+        "scope": "核对 META 自 2025-01-01 将大多数服务器与网络资产折旧年限延至 5.5 年，令 2025 年折旧减少 2.92 B 美元、GAAP 净利润增加 2.59 B 美元（稀释 EPS +1.00 美元）。",
+        "purpose": "核对会计估计变动抬升 GAAP 利润而不增加现金流的实证。"
+      },
+      "title": "Meta Platforms, Inc.：FY2025 Form 10-K（截至 2025-12-31）",
+      "authors": [
+        "Meta Platforms, Inc."
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e06-googl-10k-23",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm"
+      },
+      "required_unit": {
+        "locator": "Note 1（Use of Estimates — Change in Accounting Estimate）与 FY2023 主表。",
+        "scope": "核对 GOOGL 自 2023 财年起将服务器折旧由 4 年延至 6 年，令 2023 年折旧减少 3.9 B 美元、GAAP 净利润增加 3.0 B 美元（每股 +0.24 美元）。",
+        "purpose": "核对另一大型云厂商服务器折旧延寿对 GAAP 利润的影响。"
+      },
+      "title": "Alphabet Inc.：FY2023 Form 10-K（截至 2023-12-31）",
+      "authors": [
+        "Alphabet Inc."
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [The Coca-Cola Company：FY2025 全年业绩与 Form 10-K（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm): Coca-Cola 2025 财年（截至 2025 年 12 月 31 日，Form 10-K 于 2026 年 2 月 20 日提交）三张主表：净营业收入 47,941 M 美元、营业利润 13,762 M 美元、合并净利润 13,137 M 美元（归属股东 13,107）；因支付 6,069 M 美元 fairlife 或有对价尾款，GAAP 经营现金流为 7,408 M 美元，资本开支 −2,112 M 美元，现金股息 −8,779 M 美元；期末总资产 104,816、总负债 70,541、总权益 34,275。

@@ -4,97 +4,16 @@
 
 Entry: zh-portfolio-two-layer-protection | Node: NB-M03 | Language: zh | Editorial revision: 2026-11-29
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/portfolio-two-layer-protection.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线卷六核心篇 NB-M03《组合共同暴露、共因上限与两层防线》，承接 NB-P01、NB-B03、NB-F04 与 NB-F06，构建单路径生存底线与风险收益守恒下的两层组合风控框架。全篇分四节：一、两道工序与两层防线（#nb-m03-two-layer-architecture）：区分前段客观条件估值研究与后段账户风险配置，建立日常零保费防线加非常态阶段性合约对冲的分工。二、日常防线一：共同暴露上限与一致产业情景（#nb-m03-niche-caps）：通过统一产业周期情景权重乘以公司条件权重防止跨标的自相矛盾假设，以先进制程三家代表公司 TSM、ASML、INTC 对照展示常规周期同向共振（须合并共同暴露上限）与 5% 地缘冲突余量下的替代期权分化。三、日常防线二：生息短债储备与资产负债表缓冲（#nb-m03-dry-powder）：将待命现金停在 1–3 个月超短美债（如 BIL 或 DTB3，4.00% 银行贴现率按 365·dr/(360−91·dr) 折算为 4.097% 票息等价收益），对照 DGS2（4.61%）、DGS10（4.98%）、DAAA（5.98%）、DBAA（6.47%）机会成本标尺，并结合 Minsky 融资姿态筛除短债滚续脆弱标的。四、非常态阶段性对冲（#nb-m03-tactical-hedge）：当跨公司三表账目出现裂痕且预期拥挤时进入戒备，按隐含波动率（IV）水位与个股价值分位（p10 / p90）在 Put Spread、Seagull、Collar 与期货空头之间取舍，且明确区分阶段性风险缓冲与基本面证伪后的直接减仓退出。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [单路径底线与研究、配置两道工序](https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-two-layer-protection/nb-m03-two-layer-architecture.md)
+- [日常防线一：共同暴露上限与一致产业情景](https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-two-layer-protection/nb-m03-niche-caps.md)
+- [日常防线二：生息短债储备与资产负债表缓冲](https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-two-layer-protection/nb-m03-dry-powder.md)
+- [阶段性战术对冲：跨表裂痕、波动率水位与价值锚点](https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-two-layer-protection/nb-m03-tactical-hedge.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-m03-fred-dtb3",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2007-01-01&coed=2026-10-31"
-      },
-      "required_unit": {
-        "locator": "2026-10-29 观测值（4.00% 银行贴现口径）。",
-        "scope": "核对 3 个月美国国库券折现率及票息等价折算（4.097%）与 DGS2（4.61%）、DGS10（4.98%）、DAAA（5.98%）、DBAA（6.47%）无风险及信用机会成本基准。",
-        "purpose": "为常态零保费防线中的生息短债干火药提供可验证的机会成本标尺。"
-      },
-      "title": "FRED：3-Month Treasury Bill Secondary Market Rate, Discount Basis（DTB3）",
-      "authors": [
-        "Board of Governors of the Federal Reserve System",
-        "Federal Reserve Bank of St. Louis"
-      ],
-      "version": "2026-11-28 核对 FRED"
-    },
-    {
-      "source_id": "nb-p05-aqr-puts",
-      "access": {
-        "kind": "pdf_full_text",
-        "uri": "https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts"
-      },
-      "required_unit": {
-        "locator": "全篇核心结论与机械滚动买入看跌期权的长期收益率损耗对比。",
-        "scope": "核对常态下持续购买保护性看跌期权如何因波动率风险溢价与路径依赖拖累长期复合回报。",
-        "purpose": "论证为何常态防守应依赖零保费结构约束而非长期支付期权保费。"
-      },
-      "title": "Roni Israelov（AQR，2018）：Pathetic Protection: The Elusive Benefits of Protective Puts",
-      "authors": [
-        "Roni Israelov"
-      ],
-      "version": "2026-11-26 核对"
-    },
-    {
-      "source_id": "nb-b03-options-2",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://prd-web.optionseducation.org/strategies/all-strategies-en"
-      },
-      "required_unit": {
-        "locator": "Protective Put、Bear Put Spread 与 Collar 策略结构与盈亏边界。",
-        "scope": "核对价差与领口结构在封顶上行、降低净权利金支出以及保证金规则上的差异。",
-        "purpose": "支撑警戒期在低 IV 与高 IV 状态下按赔率与成本比切换衍生工具。"
-      },
-      "title": "OIC：All Strategies",
-      "authors": [
-        "OIC"
-      ],
-      "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文"
-    },
-    {
-      "source_id": "nb-m3-amzn-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Segment Information（AWS 营业收入与营业利润率）及 Commitments and Contingencies。",
-        "scope": "核对 AWS 营业利润率 33% 证伪阈值对应的基准披露口径及资本开支承诺。",
-        "purpose": "说明如何把个股多路径价值分位与 AWS 利润率证伪观察线衔接到组合阶段性对冲与减仓边界。"
-      },
-      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Amazon.com, Inc."
-      ],
-      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    }
-  ],
-  "runtime_reading_log": [],
-  "export_mode": "public",
-  "optional_readings": []
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
@@ -293,6 +212,98 @@ This is reference material for the learner's current request. Use the supplied e
 [^svb-fed]: Board of Governors of the Federal Reserve System，[Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank](https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf)，2023-04-28，关于 913 亿美元长久期 HTM 债券、逾 150 亿美元未实现亏损与单日 420 亿美元挤兑的官方复盘。
 [^irs-pub550]: Internal Revenue Service，[Publication 550: Investment Income and Expenses](https://www.irs.gov/publications/p550)，关于跨式对冲（IRC Section 1092 Straddles）持股期重置及推定出售（IRC Section 1259 Constructive Sales）的联邦税务规则。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线卷六核心篇 NB-M03《组合共同暴露、共因上限与两层防线》，承接 NB-P01、NB-B03、NB-F04 与 NB-F06，构建单路径生存底线与风险收益守恒下的两层组合风控框架。全篇分四节：一、两道工序与两层防线（#nb-m03-two-layer-architecture）：区分前段客观条件估值研究与后段账户风险配置，建立日常零保费防线加非常态阶段性合约对冲的分工。二、日常防线一：共同暴露上限与一致产业情景（#nb-m03-niche-caps）：通过统一产业周期情景权重乘以公司条件权重防止跨标的自相矛盾假设，以先进制程三家代表公司 TSM、ASML、INTC 对照展示常规周期同向共振（须合并共同暴露上限）与 5% 地缘冲突余量下的替代期权分化。三、日常防线二：生息短债储备与资产负债表缓冲（#nb-m03-dry-powder）：将待命现金停在 1–3 个月超短美债（如 BIL 或 DTB3，4.00% 银行贴现率按 365·dr/(360−91·dr) 折算为 4.097% 票息等价收益），对照 DGS2（4.61%）、DGS10（4.98%）、DAAA（5.98%）、DBAA（6.47%）机会成本标尺，并结合 Minsky 融资姿态筛除短债滚续脆弱标的。四、非常态阶段性对冲（#nb-m03-tactical-hedge）：当跨公司三表账目出现裂痕且预期拥挤时进入戒备，按隐含波动率（IV）水位与个股价值分位（p10 / p90）在 Put Spread、Seagull、Collar 与期货空头之间取舍，且明确区分阶段性风险缓冲与基本面证伪后的直接减仓退出。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-m03-fred-dtb3",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2007-01-01&coed=2026-10-31"
+      },
+      "required_unit": {
+        "locator": "2026-10-29 观测值（4.00% 银行贴现口径）。",
+        "scope": "核对 3 个月美国国库券折现率及票息等价折算（4.097%）与 DGS2（4.61%）、DGS10（4.98%）、DAAA（5.98%）、DBAA（6.47%）无风险及信用机会成本基准。",
+        "purpose": "为常态零保费防线中的生息短债干火药提供可验证的机会成本标尺。"
+      },
+      "title": "FRED：3-Month Treasury Bill Secondary Market Rate, Discount Basis（DTB3）",
+      "authors": [
+        "Board of Governors of the Federal Reserve System",
+        "Federal Reserve Bank of St. Louis"
+      ],
+      "version": "2026-11-28 核对 FRED"
+    },
+    {
+      "source_id": "nb-p05-aqr-puts",
+      "access": {
+        "kind": "pdf_full_text",
+        "uri": "https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts"
+      },
+      "required_unit": {
+        "locator": "全篇核心结论与机械滚动买入看跌期权的长期收益率损耗对比。",
+        "scope": "核对常态下持续购买保护性看跌期权如何因波动率风险溢价与路径依赖拖累长期复合回报。",
+        "purpose": "论证为何常态防守应依赖零保费结构约束而非长期支付期权保费。"
+      },
+      "title": "Roni Israelov（AQR，2018）：Pathetic Protection: The Elusive Benefits of Protective Puts",
+      "authors": [
+        "Roni Israelov"
+      ],
+      "version": "2026-11-26 核对"
+    },
+    {
+      "source_id": "nb-b03-options-2",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://prd-web.optionseducation.org/strategies/all-strategies-en"
+      },
+      "required_unit": {
+        "locator": "Protective Put、Bear Put Spread 与 Collar 策略结构与盈亏边界。",
+        "scope": "核对价差与领口结构在封顶上行、降低净权利金支出以及保证金规则上的差异。",
+        "purpose": "支撑警戒期在低 IV 与高 IV 状态下按赔率与成本比切换衍生工具。"
+      },
+      "title": "OIC：All Strategies",
+      "authors": [
+        "OIC"
+      ],
+      "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文"
+    },
+    {
+      "source_id": "nb-m3-amzn-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Segment Information（AWS 营业收入与营业利润率）及 Commitments and Contingencies。",
+        "scope": "核对 AWS 营业利润率 33% 证伪阈值对应的基准披露口径及资本开支承诺。",
+        "purpose": "说明如何把个股多路径价值分位与 AWS 利润率证伪观察线衔接到组合阶段性对冲与减仓边界。"
+      },
+      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Amazon.com, Inc."
+      ],
+      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    }
+  ],
+  "runtime_reading_log": [],
+  "export_mode": "public",
+  "optional_readings": []
+}
+```
 
 ## Sources
 - [OCC：ETF Options](https://www.theocc.com/clearance-and-settlement/clearing/etf-options): OCC：ETF Options，标准合约单位、美式行权与实物交付；CME：Micro E-mini FAQ，MES 每点 5 美元及合约月份。

@@ -4,130 +4,16 @@
 
 Entry: zh-business-paths-drivers-remainder | Node: NB-F02 | Language: zh | Editorial revision: 2026-11-29
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/business-paths-drivers-remainder.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线卷五核心篇 NB-F02《业务路径、关键驱动与余量》，承接 NB-A05 价格隔离原则、NB-D06 产能库存周期、NB-D07 技术商业化良率门槛与 NB-E05 现金低谷分析，构建 1–3 年经营演化路径引擎。全篇分四节：一、从具体经营瓶颈长出路径与显式余量（#nb-f02-bottleneck-paths）：剖析乐观／基准／悲观／尾部固定四档模板的三处失真，改为顺着 2–3 个真实物理或契约卡点展开 1–3 年路径并保留显式余量 r（∑w_i + r = 1），界定承压路径与体制断裂余量的划分标准。二、锚定在手信息（#nb-f02-anchor-backlog）：以 CAT（780 亿美元积压、87.06 亿美元预付款对比建筑机械 16 亿美元经销商去库与 1.5 GW 跨年爬坡）与 AMZN（5,780 亿美元 AWS RPO 对比 1,649.2 亿未起租租约、1,596.4 亿采购承诺与部分服务器 5 年折旧）演示如何先核对在手合同与交期，并对比 TSM、ASML 与 INTC 的管理层历史兑现记录。三、敏感驱动偏斜、凸性与余量防抹平（#nb-f02-drivers-convexity）：聚焦 3–5 个高敏感驱动区分单点估计 V(E[x]) 与偏斜分布均值 E[V(x)]（如 CAT +4.23 美元/股凸性修正），严禁将已知路径除以 (1 − r) 归一化抹平纯下行余量（如 AMZN 10% 余量被抹平会虚增 14.86 美元/股），并防止单分支假设跨路径通扣。四、共享产业情景与市场共识覆盖检验（#nb-f02-shared-niche-consensus）：同一赛道先定行业情景权重与余量（如先进制程 N1=0.42、N2=0.33、N3=0.15、N4=0.05 + 0.05 余量），单家路径权重 = 行业情景权重 × 公司条件权重，最后核查路径集合是否覆盖卖方共识对应的经营世界且不因共识身份高配权重。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [从具体经营瓶颈长出路径与显式余量](https://ou-liu-red-sugar.github.io/agent/zh/read/business-paths-drivers-remainder/nb-f02-bottleneck-paths.md)
+- [锚定在手合同、交期与管理层兑现记录](https://ou-liu-red-sugar.github.io/agent/zh/read/business-paths-drivers-remainder/nb-f02-anchor-backlog.md)
+- [敏感驱动偏斜、凸性差异与余量防抹平](https://ou-liu-red-sugar.github.io/agent/zh/read/business-paths-drivers-remainder/nb-f02-drivers-convexity.md)
+- [共享产业情景与市场共识覆盖检验](https://ou-liu-red-sugar.github.io/agent/zh/read/business-paths-drivers-remainder/nb-f02-shared-niche-consensus.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-m3-amzn-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Commitments and Contingencies（未起租租约与采购承诺）、Segment Information（AWS 收入与营业利润）与收入附注（5,780 亿美元 AWS RPO）。",
-        "scope": "核对截至 2026-09-30 的 5,780 亿美元 AWS 剩余履约义务、1,649.2 亿美元未起租数据中心租约与 1,596.4 亿美元设备采购承诺，以及保留 10% 纯下行余量避免归一化虚高 14.86 美元/股的核算基准。",
-        "purpose": "演示如何从在手云积压与前置折旧承诺推演 1–3 年路径并保留显式下行余量。"
-      },
-      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Amazon.com, Inc."
-      ],
-      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d01-amzn-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "Note 1 Description of Business and Accounting Policies（Property and Equipment 部分服务器与网络设备折旧年限缩短至 5 年）。",
-        "scope": "核对部分服务器及网络设备折旧年限由 6 年调至 5 年对后续扩产期营业利润率的刚性影响。",
-        "purpose": "锁定云算力资本开支转化为利润表折旧阶梯的物理与会计参数。"
-      },
-      "title": "Amazon.com, Inc. FY2025 Form 10-K",
-      "authors": [
-        "Amazon.com, Inc."
-      ],
-      "version": "FY2025 (ended 2025-12-31)"
-    },
-    {
-      "source_id": "nb-m3-cat-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Contract Liabilities、Segment Information（Power & Energy 与 Construction Industries）及 MD&A 积压与经销商库存说明。",
-        "scope": "核对 87.06 亿美元客户预付款、780 亿美元总积压（发电板块单季 +30%）与建筑机械四季度 16 亿美元经销商去库存及 1.5 GW 发动机扩产爬坡时态。",
-        "purpose": "验证多业务周期背离下的在手订单锚定与敏感驱动分布凸性（+4.23 美元/股）。"
-      },
-      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Caterpillar Inc."
-      ],
-      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-m03-tsm-q3-26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26presentatione.htm"
-      },
-      "required_unit": {
-        "locator": "先进制程收入占比、毛利率与资本开支指引。",
-        "scope": "配合 2026 Q2 Form 6-K Note 20c（2,342.3 亿新台币客户产能预付款）核对先进制程长协与产能爬坡。",
-        "purpose": "建立先进制程赛道共享行业情景（N1–N4 + 0.05 余量）的龙头锚点。"
-      },
-      "title": "Taiwan Semiconductor Manufacturing Company：Q3 2026 Form 6-K 业绩简报",
-      "authors": [
-        "Taiwan Semiconductor Manufacturing Company Limited"
-      ],
-      "version": "2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d05-asml-6k-q326",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/financial_statementsxusx.htm"
-      },
-      "required_unit": {
-        "locator": "Condensed Consolidated Balance Sheets（非流动合同负债 93.0 亿欧元）与 EUV / High-NA 交付说明。",
-        "scope": "核对光刻机交付交期与客户定金对共享半导体资本开支情景的交叉印证。",
-        "purpose": "核对上游光刻设备商在共享行业情景下的条件权重联动。"
-      },
-      "title": "ASML Holding N.V.：2026 年 Q3 Form 6-K（US GAAP 合并财务报表）",
-      "authors": [
-        "ASML Holding N.V."
-      ],
-      "version": "2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-f04-intc-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm"
-      },
-      "required_unit": {
-        "locator": "Segment Information（Intel Foundry 外部收入与营业亏损）及结合 FY2025 业绩公告（Foundry 亏损 −103.2 亿美元）。",
-        "scope": "核对外部代工良率与客户导入滞后记录，以及在地缘冲突余量下美国本土晶圆厂的替代定位。",
-        "purpose": "演示同一行业情景下如何根据管理层兑现记录分配差异化的公司条件权重。"
-      },
-      "title": "Intel Corporation：2026 年第三季度 Form 10-Q（截至 2026-09-26）",
-      "authors": [
-        "Intel Corporation"
-      ],
-      "version": "2026-10-30 提交（截至 2026-09-26）"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p1">
@@ -367,6 +253,131 @@ Amazon（AMZN）与 Caterpillar（CAT）在 2026 年三季报披露的两组账�
 [^intc-fy25]: Intel Corporation，[Q4 & Full-Year 2025 业绩公告（Form 8-K EX-99.1）](https://www.sec.gov/Archives/edgar/data/50863/000005086326000009/q425earningsrelease.htm)（2026-01-22，Intel Foundry 年度营业亏损 103.2 亿美元）及 [2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm)（2026-10-30）。
 [^tsm-q3-26]: Taiwan Semiconductor Manufacturing Company Limited，[2026 年第三季度 Form 6-K 业绩简报](https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26presentatione.htm)，2026-10-15 提交，先进制程需求与行业景气参照。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线卷五核心篇 NB-F02《业务路径、关键驱动与余量》，承接 NB-A05 价格隔离原则、NB-D06 产能库存周期、NB-D07 技术商业化良率门槛与 NB-E05 现金低谷分析，构建 1–3 年经营演化路径引擎。全篇分四节：一、从具体经营瓶颈长出路径与显式余量（#nb-f02-bottleneck-paths）：剖析乐观／基准／悲观／尾部固定四档模板的三处失真，改为顺着 2–3 个真实物理或契约卡点展开 1–3 年路径并保留显式余量 r（∑w_i + r = 1），界定承压路径与体制断裂余量的划分标准。二、锚定在手信息（#nb-f02-anchor-backlog）：以 CAT（780 亿美元积压、87.06 亿美元预付款对比建筑机械 16 亿美元经销商去库与 1.5 GW 跨年爬坡）与 AMZN（5,780 亿美元 AWS RPO 对比 1,649.2 亿未起租租约、1,596.4 亿采购承诺与部分服务器 5 年折旧）演示如何先核对在手合同与交期，并对比 TSM、ASML 与 INTC 的管理层历史兑现记录。三、敏感驱动偏斜、凸性与余量防抹平（#nb-f02-drivers-convexity）：聚焦 3–5 个高敏感驱动区分单点估计 V(E[x]) 与偏斜分布均值 E[V(x)]（如 CAT +4.23 美元/股凸性修正），严禁将已知路径除以 (1 − r) 归一化抹平纯下行余量（如 AMZN 10% 余量被抹平会虚增 14.86 美元/股），并防止单分支假设跨路径通扣。四、共享产业情景与市场共识覆盖检验（#nb-f02-shared-niche-consensus）：同一赛道先定行业情景权重与余量（如先进制程 N1=0.42、N2=0.33、N3=0.15、N4=0.05 + 0.05 余量），单家路径权重 = 行业情景权重 × 公司条件权重，最后核查路径集合是否覆盖卖方共识对应的经营世界且不因共识身份高配权重。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-m3-amzn-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Commitments and Contingencies（未起租租约与采购承诺）、Segment Information（AWS 收入与营业利润）与收入附注（5,780 亿美元 AWS RPO）。",
+        "scope": "核对截至 2026-09-30 的 5,780 亿美元 AWS 剩余履约义务、1,649.2 亿美元未起租数据中心租约与 1,596.4 亿美元设备采购承诺，以及保留 10% 纯下行余量避免归一化虚高 14.86 美元/股的核算基准。",
+        "purpose": "演示如何从在手云积压与前置折旧承诺推演 1–3 年路径并保留显式下行余量。"
+      },
+      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Amazon.com, Inc."
+      ],
+      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d01-amzn-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "Note 1 Description of Business and Accounting Policies（Property and Equipment 部分服务器与网络设备折旧年限缩短至 5 年）。",
+        "scope": "核对部分服务器及网络设备折旧年限由 6 年调至 5 年对后续扩产期营业利润率的刚性影响。",
+        "purpose": "锁定云算力资本开支转化为利润表折旧阶梯的物理与会计参数。"
+      },
+      "title": "Amazon.com, Inc. FY2025 Form 10-K",
+      "authors": [
+        "Amazon.com, Inc."
+      ],
+      "version": "FY2025 (ended 2025-12-31)"
+    },
+    {
+      "source_id": "nb-m3-cat-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Contract Liabilities、Segment Information（Power & Energy 与 Construction Industries）及 MD&A 积压与经销商库存说明。",
+        "scope": "核对 87.06 亿美元客户预付款、780 亿美元总积压（发电板块单季 +30%）与建筑机械四季度 16 亿美元经销商去库存及 1.5 GW 发动机扩产爬坡时态。",
+        "purpose": "验证多业务周期背离下的在手订单锚定与敏感驱动分布凸性（+4.23 美元/股）。"
+      },
+      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Caterpillar Inc."
+      ],
+      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-m03-tsm-q3-26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26presentatione.htm"
+      },
+      "required_unit": {
+        "locator": "先进制程收入占比、毛利率与资本开支指引。",
+        "scope": "配合 2026 Q2 Form 6-K Note 20c（2,342.3 亿新台币客户产能预付款）核对先进制程长协与产能爬坡。",
+        "purpose": "建立先进制程赛道共享行业情景（N1–N4 + 0.05 余量）的龙头锚点。"
+      },
+      "title": "Taiwan Semiconductor Manufacturing Company：Q3 2026 Form 6-K 业绩简报",
+      "authors": [
+        "Taiwan Semiconductor Manufacturing Company Limited"
+      ],
+      "version": "2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d05-asml-6k-q326",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/financial_statementsxusx.htm"
+      },
+      "required_unit": {
+        "locator": "Condensed Consolidated Balance Sheets（非流动合同负债 93.0 亿欧元）与 EUV / High-NA 交付说明。",
+        "scope": "核对光刻机交付交期与客户定金对共享半导体资本开支情景的交叉印证。",
+        "purpose": "核对上游光刻设备商在共享行业情景下的条件权重联动。"
+      },
+      "title": "ASML Holding N.V.：2026 年 Q3 Form 6-K（US GAAP 合并财务报表）",
+      "authors": [
+        "ASML Holding N.V."
+      ],
+      "version": "2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-f04-intc-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm"
+      },
+      "required_unit": {
+        "locator": "Segment Information（Intel Foundry 外部收入与营业亏损）及结合 FY2025 业绩公告（Foundry 亏损 −103.2 亿美元）。",
+        "scope": "核对外部代工良率与客户导入滞后记录，以及在地缘冲突余量下美国本土晶圆厂的替代定位。",
+        "purpose": "演示同一行业情景下如何根据管理层兑现记录分配差异化的公司条件权重。"
+      },
+      "title": "Intel Corporation：2026 年第三季度 Form 10-Q（截至 2026-09-26）",
+      "authors": [
+        "Intel Corporation"
+      ],
+      "version": "2026-10-30 提交（截至 2026-09-26）"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [Amazon.com, Inc. FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm): Amazon.com, Inc.

@@ -79,6 +79,12 @@ class MarkdownExportTests(unittest.TestCase):
         body = "来源 <https://example.test/source#part>；联系 <person@example.test>。"
         self.assertEqual(plain_markdown(body, PAGE).strip(), body)
 
+    def test_neighboring_prices_do_not_hide_tags_or_footnotes(self):
+        text = plain_markdown('<b>$12</b><span>增加 $3</span><i></i> $1[^source] 到 $5', PAGE)
+        self.assertEqual(text.strip(), "**$12** 增加 $3  $1[^source] 到 $5")
+        self.assertEqual(namespace_footnotes("$1[^n] 到 $9", "e"), "$1[^e--n] 到 $9")
+        self.assertEqual(plain_markdown(r"$0<x\le 1$ 和 $y<z$", PAGE).strip(), r"$0<x\le 1$ 和 $y<z$")
+
     def test_math_code_footnotes_and_links_survive_html_conversion(self):
         formula = r"$$x < y,\quad A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$$"
         body = ("<script>secret()</script><link href='/style.css'>\n"

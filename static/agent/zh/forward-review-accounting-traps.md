@@ -4,96 +4,16 @@
 
 Entry: zh-forward-review-accounting-traps | Node: NB-J03 | Language: zh | Editorial revision: 2026-11-29
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/forward-review-accounting-traps.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线收束篇 NB-J03《事前留档、口径排雷与前向基本面复盘》，承接 NB-F06 对手盘拆解与 NB-I02 跨公司三表对账，系统总结真实财报研读与批量取数中的九类典型陷阱及前向复盘闭环：（1）估值与反方研读三类失真（#nb-j03-counterparty-postmortem）：AMZN 将 90% 路径除以 0.90 归一化抹平 10% 纯下行余量导致每股虚高 14.86 美元；CAT 反方初稿误把铁路业务由 P&E 调入 RI 的内部重划当成资产剥离、把远期 1.5 GW 扩产规划当成已交付，经 10-Q 原件勘误将待修差额从 +26.04 压回 +5.51 美元/股；UNH 等复杂财报研读中防范 Agent 二手摘录张冠李戴，要求逐项回查 SEC 原件定位。（2）批量取数三处隐蔽盲区（#nb-j03-code-bugs）：分批行情漏接最新交易周掩盖 GOOGL 真实最大回撤（29.27% 误算为 19.31%）；SEC XBRL 科目换代漏抓 DebtSecuritiesCurrent（341.43 亿美元）将 NVDA 净现金 +232.20 亿美元误算成净负债；跨公司简单等权平均制造虚假增速剪刀差。（3）跨附注口径清洗（#nb-j03-filing-dedup）：META 非 GAAP CapEx（349.1 亿美元）已含 9.64 亿美元融资租赁本金，防重复扣除；CRWV 区分 10-K（67%）与 Q2 10-Q（36%）客户集中度频率错配及补齐附注 75.13 亿美元一年到期短债；GOOGL 剔除含在 228 亿美元担保总额内的 66 亿美元 TPU 回购重叠，定标 985 亿美元非重叠表外兜底。（4）四维事前自检与前向基本面复盘（#nb-j03-forward-review）：封存前核查本案逻辑、跨案宿疾、口径链路与研究纪律，不做历史股价回测，待 1–3 年期满代入实际经营结果重算基本面价值检验判断。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [估值与反方复核中的三类高频失真](https://ou-liu-red-sugar.github.io/agent/zh/read/forward-review-accounting-traps/nb-j03-counterparty-postmortem.md)
+- [批量取数与序列更新的三处隐蔽盲区](https://ou-liu-red-sugar.github.io/agent/zh/read/forward-review-accounting-traps/nb-j03-code-bugs.md)
+- [跨财报附注清洗：防重复扣减与报告期错配](https://ou-liu-red-sugar.github.io/agent/zh/read/forward-review-accounting-traps/nb-j03-filing-dedup.md)
+- [四维事前自检与到期基本面复盘闭环](https://ou-liu-red-sugar.github.io/agent/zh/read/forward-review-accounting-traps/nb-j03-forward-review.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-m3-cat-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Note 16 Segment Information（Rail 业务由 Power & Energy 调入 Resource Industries，9M26 外部收入 24.71 亿美元）及 MD&A 1.5 GW 产能计划表述。",
-        "scope": "核对 CAT 申报文件对分部重分类与产能重启时态的原始措辞，与对手盘声称“剥离”及“已交付”的 7 项失真对照。",
-        "purpose": "演示回查原始 10-Q 附注如何澄清分部内部重分类与产能时态误读，将虚假估值修正从 +26.04 压回 +5.51 美元/股。"
-      },
-      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Caterpillar Inc."
-      ],
-      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-j03-unh-q3-26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Form 10-Q 财务附注与研究事实台账核对范围。",
-        "scope": "核对复杂医疗保险财报分析中逐项回查原始 SEC 披露定位、防范二手摘录张冠李戴或虚构出处的必要性。",
-        "purpose": "说明在 Agent 辅助研究中对每条关键事实做原件定位核验的原因。"
-      },
-      "title": "UnitedHealth Group Incorporated：Q3 2026 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "UnitedHealth Group Incorporated"
-      ],
-      "version": "2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d05-nvda-10q-q2fy27",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
-      },
-      "required_unit": {
-        "locator": "Condensed Consolidated Balance Sheets（Cash and cash equivalents 224.43 亿美元、Marketable securities / DebtSecuritiesCurrent 341.43 亿美元、Total debt 333.66 亿美元）。",
-        "scope": "核对遗漏 DebtSecuritiesCurrent（341.43 亿美元流动有价债务证券）时如何将 NVDA 误判为净负债，补齐后现金及短期投资达 565.86 亿美元（净现金 +232.20 亿美元）。",
-        "purpose": "揭示 SEC XBRL 会计标签换代在批量取数中引发的百亿美元级口径偏差。"
-      },
-      "title": "NVIDIA Corporation：FY2027 Q2 Form 10-Q（截至 2026-07-26）",
-      "authors": [
-        "NVIDIA Corporation"
-      ],
-      "version": "2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-m3-meta-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "MD&A Non-GAAP Free Cash Flow 调节表（非 GAAP CapEx 349.1 亿美元 vs GAAP CapEx 339.42 亿美元及融资租赁本金偿付）。",
-        "scope": "核对非 GAAP CapEx 已包含当季 9.64 亿美元融资租赁本金，再重复扣除 35.23 亿美元 TTM 融资租赁会造成双重计算。",
-        "purpose": "建立跨口径自由现金流与现金跑道测算的防重复纪律。"
-      },
-      "title": "Meta Platforms, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Meta Platforms, Inc."
-      ],
-      "version": "2026-10-22 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    }
-  ],
-  "runtime_reading_log": [],
-  "export_mode": "public",
-  "optional_readings": []
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p2">
@@ -285,6 +205,97 @@ This is reference material for the learner's current request. Use the supplied e
 
 [^meta-10k-24]: Meta Platforms, Inc.，[FY2024 Form 10-K（截至 2024-12-31）](https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm)，2025-01-30 提交，Consolidated Statements of Income、Consolidated Statements of Cash Flows（含 Free Cash Flow 调节）及加权稀释股数。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线收束篇 NB-J03《事前留档、口径排雷与前向基本面复盘》，承接 NB-F06 对手盘拆解与 NB-I02 跨公司三表对账，系统总结真实财报研读与批量取数中的九类典型陷阱及前向复盘闭环：（1）估值与反方研读三类失真（#nb-j03-counterparty-postmortem）：AMZN 将 90% 路径除以 0.90 归一化抹平 10% 纯下行余量导致每股虚高 14.86 美元；CAT 反方初稿误把铁路业务由 P&E 调入 RI 的内部重划当成资产剥离、把远期 1.5 GW 扩产规划当成已交付，经 10-Q 原件勘误将待修差额从 +26.04 压回 +5.51 美元/股；UNH 等复杂财报研读中防范 Agent 二手摘录张冠李戴，要求逐项回查 SEC 原件定位。（2）批量取数三处隐蔽盲区（#nb-j03-code-bugs）：分批行情漏接最新交易周掩盖 GOOGL 真实最大回撤（29.27% 误算为 19.31%）；SEC XBRL 科目换代漏抓 DebtSecuritiesCurrent（341.43 亿美元）将 NVDA 净现金 +232.20 亿美元误算成净负债；跨公司简单等权平均制造虚假增速剪刀差。（3）跨附注口径清洗（#nb-j03-filing-dedup）：META 非 GAAP CapEx（349.1 亿美元）已含 9.64 亿美元融资租赁本金，防重复扣除；CRWV 区分 10-K（67%）与 Q2 10-Q（36%）客户集中度频率错配及补齐附注 75.13 亿美元一年到期短债；GOOGL 剔除含在 228 亿美元担保总额内的 66 亿美元 TPU 回购重叠，定标 985 亿美元非重叠表外兜底。（4）四维事前自检与前向基本面复盘（#nb-j03-forward-review）：封存前核查本案逻辑、跨案宿疾、口径链路与研究纪律，不做历史股价回测，待 1–3 年期满代入实际经营结果重算基本面价值检验判断。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-m3-cat-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Note 16 Segment Information（Rail 业务由 Power & Energy 调入 Resource Industries，9M26 外部收入 24.71 亿美元）及 MD&A 1.5 GW 产能计划表述。",
+        "scope": "核对 CAT 申报文件对分部重分类与产能重启时态的原始措辞，与对手盘声称“剥离”及“已交付”的 7 项失真对照。",
+        "purpose": "演示回查原始 10-Q 附注如何澄清分部内部重分类与产能时态误读，将虚假估值修正从 +26.04 压回 +5.51 美元/股。"
+      },
+      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Caterpillar Inc."
+      ],
+      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-j03-unh-q3-26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Form 10-Q 财务附注与研究事实台账核对范围。",
+        "scope": "核对复杂医疗保险财报分析中逐项回查原始 SEC 披露定位、防范二手摘录张冠李戴或虚构出处的必要性。",
+        "purpose": "说明在 Agent 辅助研究中对每条关键事实做原件定位核验的原因。"
+      },
+      "title": "UnitedHealth Group Incorporated：Q3 2026 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "UnitedHealth Group Incorporated"
+      ],
+      "version": "2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d05-nvda-10q-q2fy27",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+      },
+      "required_unit": {
+        "locator": "Condensed Consolidated Balance Sheets（Cash and cash equivalents 224.43 亿美元、Marketable securities / DebtSecuritiesCurrent 341.43 亿美元、Total debt 333.66 亿美元）。",
+        "scope": "核对遗漏 DebtSecuritiesCurrent（341.43 亿美元流动有价债务证券）时如何将 NVDA 误判为净负债，补齐后现金及短期投资达 565.86 亿美元（净现金 +232.20 亿美元）。",
+        "purpose": "揭示 SEC XBRL 会计标签换代在批量取数中引发的百亿美元级口径偏差。"
+      },
+      "title": "NVIDIA Corporation：FY2027 Q2 Form 10-Q（截至 2026-07-26）",
+      "authors": [
+        "NVIDIA Corporation"
+      ],
+      "version": "2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-m3-meta-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "MD&A Non-GAAP Free Cash Flow 调节表（非 GAAP CapEx 349.1 亿美元 vs GAAP CapEx 339.42 亿美元及融资租赁本金偿付）。",
+        "scope": "核对非 GAAP CapEx 已包含当季 9.64 亿美元融资租赁本金，再重复扣除 35.23 亿美元 TTM 融资租赁会造成双重计算。",
+        "purpose": "建立跨口径自由现金流与现金跑道测算的防重复纪律。"
+      },
+      "title": "Meta Platforms, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Meta Platforms, Inc."
+      ],
+      "version": "2026-10-22 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    }
+  ],
+  "runtime_reading_log": [],
+  "export_mode": "public",
+  "optional_readings": []
+}
+```
 
 ## Sources
 - [Amazon.com, Inc. FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm): Amazon.com, Inc.

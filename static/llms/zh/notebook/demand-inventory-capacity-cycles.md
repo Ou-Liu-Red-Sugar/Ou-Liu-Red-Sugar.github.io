@@ -20,12 +20,12 @@
 
 买方资本锁死对照：1.34 万亿美元表外未起租租赁 vs. 短周期硬件弹性
 
-MSFTTTM CapEx 2.68× ** 3,646.0 亿
-METATTM CapEx 3.41× ** 3,557.3 亿
-ORCLTTM CapEx 3.81× ** 2,880.0 亿
-AMZN另 1,596 亿美元承诺 ** 1,649.2 亿
-GOOGL另 219 亿美元承诺 ** 1,305.0 亿
-CRWVTTM CapEx 1.73× ** 355.0 亿
+MSFTTTM CapEx 2.68× 3,646.0 亿
+METATTM CapEx 3.41× 3,557.3 亿
+ORCLTTM CapEx 3.81× 2,880.0 亿
+AMZN另 1,596 亿美元承诺 1,649.2 亿
+GOOGL另 219 亿美元承诺 1,305.0 亿
+CRWVTTM CapEx 1.73× 355.0 亿
 
 弹性轨 · 短周期 IT 服务器（47%–65%）
 

@@ -4,113 +4,16 @@
 
 Entry: zh-counterparty-analysis-firewall | Node: NB-F06 | Language: zh | Editorial revision: 2026-11-29
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/counterparty-analysis-firewall.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线卷五收束篇 NB-F06《对手盘分析、四分法拆解与前向更新》，承接 NB-A05 价格隔离原则与 NB-F05 价格位置读法，并衔接卷六组合保护与卷七前向复盘。全篇分四节：一、对手盘钢人论证（#nb-f06-steelman）：解释为何内部自洽挑刺容易漏掉市价与估值的巨大裂口，引入客观账目核查与对手盘博弈双轨制，区分基本面对手盘与结构性资金（被动篮子、负 FCF 筛选、10b5-1 减持、无价限回购），要求钢人论证严格依据非价格事实。二、A / B / C / D 四步序贯价差拆解（#nb-f06-waterfall）：按 A（己方漏算或口径差错）、B（真基本面分歧：维持原权重并设定带截止日的双向观察指标）、C（折现率与稳态参数分歧）、D（制度约束与资金流：严守反垃圾桶原则，需附真实线索）闭合现价与我方价值差额，并用 AMZN（292.68 美元对比现价 250.69 美元，差 −41.99 美元）与 CAT（340.20 美元对比现价 623.94 美元，差 +283.74 美元）展示完整瀑布与非线性乘数顺序效应。三、独立原件复核与权重隔离（#nb-f06-referee-reflexivity）：通过回查 SEC 原件纠偏反方失实陈述（如 CAT 铁路分部内部重分类被误读为剥离，A 类差额由 +26.04 压回 +5.51 美元/股）与坐实己方疏漏（如 AMZN 10% 下行余量展平虚高 14.86 美元/股），确保在拆解价差时不顺手迎合市价改动路径权重，同时检查跨主体融资反身性。四、前向路径更新与事后基本面复盘（#nb-f06-forward-update）：随季报淘汰失效路径或合并收敛分支，观察期满按实际经营数字重算基本面价值并归因复盘。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [为什么内部挑刺不够：对手盘钢人论证](https://ou-liu-red-sugar.github.io/agent/zh/read/counterparty-analysis-firewall/nb-f06-steelman.md)
+- [四步序贯价差拆解与反垃圾桶原则](https://ou-liu-red-sugar.github.io/agent/zh/read/counterparty-analysis-firewall/nb-f06-waterfall.md)
+- [独立原件复核、反身性检验与权重隔离](https://ou-liu-red-sugar.github.io/agent/zh/read/counterparty-analysis-firewall/nb-f06-referee-reflexivity.md)
+- [前向路径更新与到期基本面复盘](https://ou-liu-red-sugar.github.io/agent/zh/read/counterparty-analysis-firewall/nb-f06-forward-update.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-m3-amzn-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Commitments、Fair Value（Anthropic/OpenAI 投资）、Legal Proceedings（FTC 诉讼）与 Segment Information。",
-        "scope": "核对 AMZN 298,800 M 三级 AI 实验室投资、5,780 亿美元 AWS 积压、164,922 M 未起租租约、FTC 广告诉讼及 223.3 M 股未归属 RSU。",
-        "purpose": "核对 AMZN 卖方对手盘钢人论证与 B 类／D 类归因的原始事实依据。"
-      },
-      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Amazon.com, Inc."
-      ],
-      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d01-amzn-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "Note 1（服务器折旧年限）与 Segment Results（AWS 历史营业利润率与资产）。",
-        "scope": "核对 AMZN 部分服务器 5 年折旧缩短与 AWS 利润率历史基线。",
-        "purpose": "核对 B1 围绕 AWS 长期营业利润率分歧的基准锚。"
-      },
-      "title": "Amazon.com, Inc. FY2025 Form 10-K",
-      "authors": [
-        "Amazon.com, Inc."
-      ],
-      "version": "FY2025 (ended 2025-12-31)"
-    },
-    {
-      "source_id": "nb-m3-cat-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Segment Information（Rail 重分类至 RI 与 Note 15 未分摊差额）、Contract Liabilities 与 Repurchases。",
-        "scope": "核对 CAT 780 亿美元积压、8,706 M 客户预付款、Rail 由 P&E 内部重分类至 RI（非剥离）及前三季 7,745 M 回购（均价约 773 美元/股）。",
-        "purpose": "验证防火墙裁判纠正“剥离铁路”事实幻觉与 A/B/C/D 归因精确闭合。"
-      },
-      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Caterpillar Inc."
-      ],
-      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-f04-cat-10k-25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "Segment Realignment 说明与历史分部营业利润率基线。",
-        "scope": "核对 CAT 2026 年 3 月铁路业务内部分部重分类前的历史基准与周期回撤幅度。",
-        "purpose": "区分模型重分类口径滞后（A2）与真正的周期体制迁移分歧（B1/B2）。"
-      },
-      "title": "Caterpillar Inc.：FY2025 Form 10-K（截至 2025-12-31）",
-      "authors": [
-        "Caterpillar Inc."
-      ],
-      "version": "2026-02-13 提交（截至 2025-12-31）"
-    },
-    {
-      "source_id": "nb-f06-cat-def14a-26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000130817926000358/cat014496-def14a.htm"
-      },
-      "required_unit": {
-        "locator": "Executive Compensation（年度 OPACC／调整后营业利润与长期 ROIC／TSR 权重）。",
-        "scope": "核对 CAT 管理层薪酬考核无回购价格上限约束，与 773 美元/股高位 ASR 回购反身回路的关联。",
-        "purpose": "核对高估值买方对手盘与公司高价回购之间的反身性通道。"
-      },
-      "title": "Caterpillar Inc.：2026 Form DEF 14A（股东大会委托书）",
-      "authors": [
-        "Caterpillar Inc."
-      ],
-      "version": "2026-04-30 提交"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p1">
@@ -279,6 +182,114 @@ Amazon（AMZN）与 CAT 的实证复核直观体现了原件把关的作用：[^
 [^cat-10k-25]: Caterpillar Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm)，2026-02-13 提交（截至 2025-12-31），历史周期营收与分部重分类口径基准。
 [^cat-def14a-26]: Caterpillar Inc.，[2026 Form DEF 14A（股东大会委托书）](https://www.sec.gov/Archives/edgar/data/18230/000130817926000358/cat014496-def14a.htm)，2026-04-30 提交，高管年度 OPACC 与长期 ROIC／TSR 薪酬考核结构（无回购价格上限约束）。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线卷五收束篇 NB-F06《对手盘分析、四分法拆解与前向更新》，承接 NB-A05 价格隔离原则与 NB-F05 价格位置读法，并衔接卷六组合保护与卷七前向复盘。全篇分四节：一、对手盘钢人论证（#nb-f06-steelman）：解释为何内部自洽挑刺容易漏掉市价与估值的巨大裂口，引入客观账目核查与对手盘博弈双轨制，区分基本面对手盘与结构性资金（被动篮子、负 FCF 筛选、10b5-1 减持、无价限回购），要求钢人论证严格依据非价格事实。二、A / B / C / D 四步序贯价差拆解（#nb-f06-waterfall）：按 A（己方漏算或口径差错）、B（真基本面分歧：维持原权重并设定带截止日的双向观察指标）、C（折现率与稳态参数分歧）、D（制度约束与资金流：严守反垃圾桶原则，需附真实线索）闭合现价与我方价值差额，并用 AMZN（292.68 美元对比现价 250.69 美元，差 −41.99 美元）与 CAT（340.20 美元对比现价 623.94 美元，差 +283.74 美元）展示完整瀑布与非线性乘数顺序效应。三、独立原件复核与权重隔离（#nb-f06-referee-reflexivity）：通过回查 SEC 原件纠偏反方失实陈述（如 CAT 铁路分部内部重分类被误读为剥离，A 类差额由 +26.04 压回 +5.51 美元/股）与坐实己方疏漏（如 AMZN 10% 下行余量展平虚高 14.86 美元/股），确保在拆解价差时不顺手迎合市价改动路径权重，同时检查跨主体融资反身性。四、前向路径更新与事后基本面复盘（#nb-f06-forward-update）：随季报淘汰失效路径或合并收敛分支，观察期满按实际经营数字重算基本面价值并归因复盘。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-m3-amzn-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Commitments、Fair Value（Anthropic/OpenAI 投资）、Legal Proceedings（FTC 诉讼）与 Segment Information。",
+        "scope": "核对 AMZN 298,800 M 三级 AI 实验室投资、5,780 亿美元 AWS 积压、164,922 M 未起租租约、FTC 广告诉讼及 223.3 M 股未归属 RSU。",
+        "purpose": "核对 AMZN 卖方对手盘钢人论证与 B 类／D 类归因的原始事实依据。"
+      },
+      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Amazon.com, Inc."
+      ],
+      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d01-amzn-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "Note 1（服务器折旧年限）与 Segment Results（AWS 历史营业利润率与资产）。",
+        "scope": "核对 AMZN 部分服务器 5 年折旧缩短与 AWS 利润率历史基线。",
+        "purpose": "核对 B1 围绕 AWS 长期营业利润率分歧的基准锚。"
+      },
+      "title": "Amazon.com, Inc. FY2025 Form 10-K",
+      "authors": [
+        "Amazon.com, Inc."
+      ],
+      "version": "FY2025 (ended 2025-12-31)"
+    },
+    {
+      "source_id": "nb-m3-cat-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Segment Information（Rail 重分类至 RI 与 Note 15 未分摊差额）、Contract Liabilities 与 Repurchases。",
+        "scope": "核对 CAT 780 亿美元积压、8,706 M 客户预付款、Rail 由 P&E 内部重分类至 RI（非剥离）及前三季 7,745 M 回购（均价约 773 美元/股）。",
+        "purpose": "验证防火墙裁判纠正“剥离铁路”事实幻觉与 A/B/C/D 归因精确闭合。"
+      },
+      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Caterpillar Inc."
+      ],
+      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-f04-cat-10k-25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "Segment Realignment 说明与历史分部营业利润率基线。",
+        "scope": "核对 CAT 2026 年 3 月铁路业务内部分部重分类前的历史基准与周期回撤幅度。",
+        "purpose": "区分模型重分类口径滞后（A2）与真正的周期体制迁移分歧（B1/B2）。"
+      },
+      "title": "Caterpillar Inc.：FY2025 Form 10-K（截至 2025-12-31）",
+      "authors": [
+        "Caterpillar Inc."
+      ],
+      "version": "2026-02-13 提交（截至 2025-12-31）"
+    },
+    {
+      "source_id": "nb-f06-cat-def14a-26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000130817926000358/cat014496-def14a.htm"
+      },
+      "required_unit": {
+        "locator": "Executive Compensation（年度 OPACC／调整后营业利润与长期 ROIC／TSR 权重）。",
+        "scope": "核对 CAT 管理层薪酬考核无回购价格上限约束，与 773 美元/股高位 ASR 回购反身回路的关联。",
+        "purpose": "核对高估值买方对手盘与公司高价回购之间的反身性通道。"
+      },
+      "title": "Caterpillar Inc.：2026 Form DEF 14A（股东大会委托书）",
+      "authors": [
+        "Caterpillar Inc."
+      ],
+      "version": "2026-04-30 提交"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [Amazon.com, Inc. FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm): Amazon.com, Inc.

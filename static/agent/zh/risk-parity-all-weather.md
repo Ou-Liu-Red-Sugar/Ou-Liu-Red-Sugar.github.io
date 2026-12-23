@@ -4,96 +4,16 @@
 
 Entry: zh-risk-parity-all-weather | Node: NB-P04 | Language: zh | Editorial revision: 2026-11-26
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/risk-parity-all-weather/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/risk-parity-all-weather.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线篇目 NB-P04《风险平价与全天候配置》。围绕四条主线展开：一、资金权重与风险贡献的落差：引 Edward Qian（PanAgora，2005）1983—2004 年 60/40 组合 93% 风险来自股票的经典实证，并给出 Euler 波动分解公式 RC_i = w_i (Σw)_i / σ_p，配合 2011—2020 年 SPY（波动 17.2%）与 IEF（波动 5.9%）的互动风险贡献分解器（60/40 在负相关 −0.45 下股票净风险贡献达 106.0%、债券 −6.0%；切到波动倒数 25.5/74.5 后风险占比恒定 50/50，但总波动压低至 4.6%）。二、增长 × 通胀四象限与全天候制衡：依据桥水《The All Weather Story》（1996/2012）建立四个相对预期意外象限各 25% 风险预算的资产映射，并依据 TreasuryDirect 与 TIP Form 497K 辨清 TIPS 防意外通胀但仍承受实际利率久期风险（2022 年 TIP 跌 −12.3%，DBC 涨 +19.3%）。三、温和杠杆的由来：引 AQR（Asness, Frazzini & Pedersen, 2012）杠杆厌恶理论，以 2011—2020 四资产波动倒数权重（12.2% SPY / 13.2% DBC / 35.7% IEF / 38.9% TIP）和实盘 RPAR ETF（SEC Form 497K：35% TIPS / 25% 股票 / 25% 商品黄金 / 15% 短债抵押叠美债期货）说明机构为何借期货抬升低波债券敞口。四、失效边界：用 /notebook/risk-parity/risk-parity-daily.csv 对比 2011—2020 低通胀顺风十年（SPY–IEF 日相关 −0.451、BIL 年化 +0.5%）与 2022—2023 加息挤压期（2022 SPY–IEF 翻正至 +0.190、SPY–TIP +0.278，2023 BIL 升至 +4.9%），实测 2022 年 1.8× 杠杆 RP 跌 −18.8%、实盘 RPAR 跌 −22.8%（两年累计 −15.1% 与 −18.2%），且 2023 年高融资利率令杠杆版（+4.6%）反不如无杠杆版（+5.2%），最后落回个人账户的三条结构边界。不给出具体配置比例或杠杆操作建议。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [资金权重与风险贡献的落差](https://ou-liu-red-sugar.github.io/agent/zh/read/risk-parity-all-weather/nb-p04-risk-contribution.md)
+- [增长 × 通胀四象限与全天候制衡](https://ou-liu-red-sugar.github.io/agent/zh/read/risk-parity-all-weather/nb-p04-quadrants.md)
+- [为什么风险平价常借温和杠杆抬高债券权重](https://ou-liu-red-sugar.github.io/agent/zh/read/risk-parity-all-weather/nb-p04-leverage.md)
+- [失效边界：相关性翻正与融资利率挤压](https://ou-liu-red-sugar.github.io/agent/zh/read/risk-parity-all-weather/nb-p04-boundary.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-p04-rp-data",
-      "access": {
-        "kind": "site_full_text",
-        "uri": "/notebook/risk-parity/risk-parity-daily.csv"
-      },
-      "required_unit": {
-        "locator": "2010-12-31 至 2025-12-31 的 SPY、IEF、TLT、TIP、GLD、DBC、BIL 与 2019-12-13 起的 RPAR 调整后收盘价。",
-        "scope": "复算 2011—2020 年 60/40 风险贡献、四资产波动倒数权重、无杠杆与 1.8 倍杠杆风险平价在 2011—2020 与 2022—2023 的收益、波动、回撤及 Sharpe。",
-        "purpose": "核对本篇所有长周期对比与 2022—2023 失效边界数据。"
-      },
-      "title": "Yahoo Finance：风险平价跨资产长周期历史行情（2010—2026）",
-      "authors": [
-        "Yahoo Finance"
-      ],
-      "version": "2026-11-26 读取"
-    },
-    {
-      "source_id": "nb-p04-qian-2005",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.panagora.com/assets/PanAgora-Risk-Parity-Portfolios-Efficient-Portfolios-Through-True-Diversification.pdf"
-      },
-      "required_unit": {
-        "locator": "Eggs in one basket 与 Table 1—2：60/40 组合中股票贡献 93% 风险及超 95% 大额月度亏损。",
-        "scope": "建立资金权重与风险贡献的定量区分。",
-        "purpose": "核对风险平价概念提出时的原始实证口径。"
-      },
-      "title": "Edward Qian（PanAgora，2005）：Risk Parity Portfolios: Efficient Portfolios Through True Diversification",
-      "authors": [
-        "Edward E. Qian"
-      ],
-      "version": "2026-11-26 核对"
-    },
-    {
-      "source_id": "nb-p04-bridgewater-aw",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.bridgewater.com/resources/all-weather-story.pdf"
-      },
-      "required_unit": {
-        "locator": "Balancing Growth and Inflation：1996 年全天候四象限（各 25% 风险预算）的资产映射。",
-        "scope": "理解不依赖宏观预测的增长 × 通胀四象限制衡结构。",
-        "purpose": "核对全天候框架的四象限设计原件。"
-      },
-      "title": "Bridgewater Associates（2012）：The All Weather Story",
-      "authors": [
-        "Bridgewater Associates"
-      ],
-      "version": "2026-11-26 核对"
-    },
-    {
-      "source_id": "nb-p04-rpar-pros",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1742912/000199937126009444/rpar_497k-043026.htm"
-      },
-      "required_unit": {
-        "locator": "The RPAR Index 表格：四类资产各 25% 风险目标，35% TIPS / 25% 股票 / 25% 商品与黄金 / 15% 短债抵押叠美债期货。",
-        "scope": "核对真实公开市场基金如何用国债期货落地温和债券杠杆。",
-        "purpose": "验证机构风险平价杠杆结构的现实载体与 2022 年实盘表现。"
-      },
-      "title": "Tidal Investments：RPAR Risk Parity ETF（RPAR）摘要招募说明书",
-      "authors": [
-        "Tidal Investments LLC"
-      ],
-      "version": "2026-11-26 核对"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261126">
@@ -260,6 +180,97 @@ RC_i = w_i \frac{\partial \sigma_p}{\partial w_i} = \frac{w_i (\Sigma \mathbf{w}
 [^rpar-pros]: Tidal Investments LLC，[RPAR Risk Parity ETF（RPAR）摘要招募说明书](https://www.sec.gov/Archives/edgar/data/1742912/000199937126009444/rpar_497k-043026.htm)，SEC Form 497K（2026-04-30），四类资产各 25% 长期目标风险、35% 长期 TIPS / 25% 全球股票 / 25% 商品与黄金 / 15% 短债抵押叠加 10 年及超长期美债期货结构，年总费率 0.52%。
 [^rp-data]: [Yahoo Finance：风险平价跨资产长周期历史行情](https://finance.yahoo.com/quote/IEF/history/)，2026-11-26 读取 2010-12-20 至 2026-01-09 共 3,787 个交易日的 SPY、IEF、TLT、TIP、GLD、DBC、BIL 及 2019-12-13 起的 RPAR 调整后收盘价。完整复算数列见[风险平价日频数据](/notebook/risk-parity/risk-parity-daily.csv)。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线篇目 NB-P04《风险平价与全天候配置》。围绕四条主线展开：一、资金权重与风险贡献的落差：引 Edward Qian（PanAgora，2005）1983—2004 年 60/40 组合 93% 风险来自股票的经典实证，并给出 Euler 波动分解公式 RC_i = w_i (Σw)_i / σ_p，配合 2011—2020 年 SPY（波动 17.2%）与 IEF（波动 5.9%）的互动风险贡献分解器（60/40 在负相关 −0.45 下股票净风险贡献达 106.0%、债券 −6.0%；切到波动倒数 25.5/74.5 后风险占比恒定 50/50，但总波动压低至 4.6%）。二、增长 × 通胀四象限与全天候制衡：依据桥水《The All Weather Story》（1996/2012）建立四个相对预期意外象限各 25% 风险预算的资产映射，并依据 TreasuryDirect 与 TIP Form 497K 辨清 TIPS 防意外通胀但仍承受实际利率久期风险（2022 年 TIP 跌 −12.3%，DBC 涨 +19.3%）。三、温和杠杆的由来：引 AQR（Asness, Frazzini & Pedersen, 2012）杠杆厌恶理论，以 2011—2020 四资产波动倒数权重（12.2% SPY / 13.2% DBC / 35.7% IEF / 38.9% TIP）和实盘 RPAR ETF（SEC Form 497K：35% TIPS / 25% 股票 / 25% 商品黄金 / 15% 短债抵押叠美债期货）说明机构为何借期货抬升低波债券敞口。四、失效边界：用 /notebook/risk-parity/risk-parity-daily.csv 对比 2011—2020 低通胀顺风十年（SPY–IEF 日相关 −0.451、BIL 年化 +0.5%）与 2022—2023 加息挤压期（2022 SPY–IEF 翻正至 +0.190、SPY–TIP +0.278，2023 BIL 升至 +4.9%），实测 2022 年 1.8× 杠杆 RP 跌 −18.8%、实盘 RPAR 跌 −22.8%（两年累计 −15.1% 与 −18.2%），且 2023 年高融资利率令杠杆版（+4.6%）反不如无杠杆版（+5.2%），最后落回个人账户的三条结构边界。不给出具体配置比例或杠杆操作建议。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-p04-rp-data",
+      "access": {
+        "kind": "site_full_text",
+        "uri": "/notebook/risk-parity/risk-parity-daily.csv"
+      },
+      "required_unit": {
+        "locator": "2010-12-31 至 2025-12-31 的 SPY、IEF、TLT、TIP、GLD、DBC、BIL 与 2019-12-13 起的 RPAR 调整后收盘价。",
+        "scope": "复算 2011—2020 年 60/40 风险贡献、四资产波动倒数权重、无杠杆与 1.8 倍杠杆风险平价在 2011—2020 与 2022—2023 的收益、波动、回撤及 Sharpe。",
+        "purpose": "核对本篇所有长周期对比与 2022—2023 失效边界数据。"
+      },
+      "title": "Yahoo Finance：风险平价跨资产长周期历史行情（2010—2026）",
+      "authors": [
+        "Yahoo Finance"
+      ],
+      "version": "2026-11-26 读取"
+    },
+    {
+      "source_id": "nb-p04-qian-2005",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.panagora.com/assets/PanAgora-Risk-Parity-Portfolios-Efficient-Portfolios-Through-True-Diversification.pdf"
+      },
+      "required_unit": {
+        "locator": "Eggs in one basket 与 Table 1—2：60/40 组合中股票贡献 93% 风险及超 95% 大额月度亏损。",
+        "scope": "建立资金权重与风险贡献的定量区分。",
+        "purpose": "核对风险平价概念提出时的原始实证口径。"
+      },
+      "title": "Edward Qian（PanAgora，2005）：Risk Parity Portfolios: Efficient Portfolios Through True Diversification",
+      "authors": [
+        "Edward E. Qian"
+      ],
+      "version": "2026-11-26 核对"
+    },
+    {
+      "source_id": "nb-p04-bridgewater-aw",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.bridgewater.com/resources/all-weather-story.pdf"
+      },
+      "required_unit": {
+        "locator": "Balancing Growth and Inflation：1996 年全天候四象限（各 25% 风险预算）的资产映射。",
+        "scope": "理解不依赖宏观预测的增长 × 通胀四象限制衡结构。",
+        "purpose": "核对全天候框架的四象限设计原件。"
+      },
+      "title": "Bridgewater Associates（2012）：The All Weather Story",
+      "authors": [
+        "Bridgewater Associates"
+      ],
+      "version": "2026-11-26 核对"
+    },
+    {
+      "source_id": "nb-p04-rpar-pros",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1742912/000199937126009444/rpar_497k-043026.htm"
+      },
+      "required_unit": {
+        "locator": "The RPAR Index 表格：四类资产各 25% 风险目标，35% TIPS / 25% 股票 / 25% 商品与黄金 / 15% 短债抵押叠美债期货。",
+        "scope": "核对真实公开市场基金如何用国债期货落地温和债券杠杆。",
+        "purpose": "验证机构风险平价杠杆结构的现实载体与 2022 年实盘表现。"
+      },
+      "title": "Tidal Investments：RPAR Risk Parity ETF（RPAR）摘要招募说明书",
+      "authors": [
+        "Tidal Investments LLC"
+      ],
+      "version": "2026-11-26 核对"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [Asness, Frazzini & Pedersen（2012）：Leverage Aversion and Risk Parity](https://www.aqr.com/-/media/AQR/Documents/Insights/Journal-Article/Leverage-Aversion-and-Risk-Parity.pdf): 发表于 Financial Analysts Journal 68(1)（2012）：提出杠杆厌恶假说，解释不愿或不能加杠杆的投资者过度拥挤于高波动股票、压低其风险调整回报，从而让超配低波动债券并施加温和杠杆的风险平价组合在 1926—2010 年美股美债样本中获得高于 60/40 的 Sharpe 比率。

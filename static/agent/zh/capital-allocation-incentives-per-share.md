@@ -4,149 +4,16 @@
 
 Entry: zh-capital-allocation-incentives-per-share | Node: NB-E07 | Language: zh | Editorial revision: 2026-12-08
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/capital-allocation-incentives-per-share.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线核心篇 NB-E07《资本配置、激励与每股结果》，系统讲透 ROE、DuPont 三因子、ROIC（含与不含商誉）、ROIIC 及其适用场景与陷阱，并承接 NB-E06、NB-S02 与 NB-B01 落脚到资本配置、管理层激励与每股结果。全篇分四节：一、ROE 与 DuPont 三因子拆解：精确定义 ROE = 净利率 × 资产周转率 × 权益乘数，说明其适用于银行保险等金融业及低杠杆企业，以 SEC 经审计年报对比 MSFT FY26（34.0%，1.75× 杠杆）、KO FY25（46.0%，3.60× 杠杆）、HD FY25（145.5%，−959.71 亿美元库存股推升权益乘数至 10.34×）与 MCD FY25（−793.16 亿美元库存股令平均权益为 −27.94 亿美元、ROE 失效），揭示高杠杆与回购压薄权益的失真陷阱。二、ROIC：按 Michael J. Mauboussin 与 McKinsey 框架界定 NOPAT = EBIT × (1 − 有效税率) 与经营侧／融资侧等价投入资本（扣除超出收入 2% 的超额现金），解释回购为何不改变去超额现金后的 ROIC，区分含商誉 ROIC（历史并购总账）与不含商誉 ROIC（原厂效率），并对照四家公司排名反转（MSFT 35.2% / 53.1%、KO 18.5% / 25.5%、HD 24.7% [披露 25.7%] / 36.6%、MCD 27.1% / 29.7%），以经济利润 (ROIC − WACC) × IC 界定增长创造价值的条件。三、ROIIC：定义 ΔNOPAT / Δ投入资本并强调 3–5 年滚动滞后窗口，结合 Charlie Munger 1994 演讲引出内在价值复利增速 ≈ 再投资率 × ROIIC，对照 KO（三年 ROIIC 22.1%、低 CapEx 高分红现金牛）、MSFT（滞后三年 29.3%、同期因 FY26 千亿级 AI CapEx 回落至 20.1%）及高存量 ROIC 低效跨界再投资的价值毁灭陷阱，附三大指标完整判别图谱。四、资本配置五条出路、回购价格与管理层激励：沿 Warren Buffett 2012 信与 Mauboussin 2025 报告比较内生再投资、并购（McKinsey 破除商誉不摊销下的 EPS 增厚幻觉）、偿债（HD 并购后暂停回购）、分红与回购（100 美元内在价值下 75 美元折价买 vs 140 美元溢价买算术对照）；以 HD 与 KO 2026 DEF 14A 及 FW Cook Top 250 统计对照激励设计，并对比 MSFT FY26（回购 222.71 亿 vs SBC 124.05 亿、稀释股数仅降 0.16%）与 AAPL FY26（回购 863.90 亿 vs SBC 137.89 亿、期末股数净降 1.63%），配单屏互动五年资本配置推演器，收束至 Topic A 与 Topic F。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [ROE 与 DuPont 三因子拆解：盈利能力还是财务杠杆](https://ou-liu-red-sugar.github.io/agent/zh/read/capital-allocation-incentives-per-share/nb-e07-roe-dupont.md)
+- [ROIC：剥离财务杠杆后的生意底色](https://ou-liu-red-sugar.github.io/agent/zh/read/capital-allocation-incentives-per-share/nb-e07-roic.md)
+- [ROIIC：存量护城河与未来复利跑道](https://ou-liu-red-sugar.github.io/agent/zh/read/capital-allocation-incentives-per-share/nb-e07-roiic.md)
+- [资本配置的五条出路、回购价格与管理层激励](https://ou-liu-red-sugar.github.io/agent/zh/read/capital-allocation-incentives-per-share/nb-e07-allocation-incentives.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-e07-mauboussin-roic",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_returnoninvestedcapital.pdf"
-      },
-      "required_unit": {
-        "locator": "How to Calculate ROIC、Practical Challenges（Excess Cash 与 Share Buybacks）、Measuring Incremental ROIC 与 Limitations of ROIC。",
-        "scope": "核对 NOPAT、经营侧与融资侧投入资本等价关系、2% 收入经营现金经验基准、回购为何不改变去超额现金 ROIC、金融业为何改用 ROE 及三年滞后 ROIIC 计算方式。",
-        "purpose": "核对本篇 ROIC 与 ROIIC 口径及金融业边界。"
-      },
-      "title": "Michael J. Mauboussin & Dan Callahan（2022）：Return on Invested Capital: How to Calculate ROIC and Handle Common Issues",
-      "authors": [
-        "Michael J. Mauboussin",
-        "Dan Callahan"
-      ],
-      "version": "2026-11-27 核对原件 PDF"
-    },
-    {
-      "source_id": "nb-e07-mauboussin-capalloc",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_capitalallocation.pdf"
-      },
-      "required_unit": {
-        "locator": "Assessing Management's Capital Allocation Skills、Corporate Governance and Incentives（Exhibit 45–47）与 Five Principles of Capital Allocation。",
-        "scope": "核对 2024 年美股 SBC 3,140 亿美元与总回购 1.1 万亿美元、FW Cook Top 250 高管长期激励指标权重分布及五条资金用途的比较标准。",
-        "purpose": "核对资本配置原则与管理层激励数据。"
-      },
-      "title": "Michael J. Mauboussin & Dan Callahan（2025）：Capital Allocation: Results, Analysis, and Assessment",
-      "authors": [
-        "Michael J. Mauboussin",
-        "Dan Callahan"
-      ],
-      "version": "2026-11-27 核对原件 PDF"
-    },
-    {
-      "source_id": "nb-e07-hd-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm"
-      },
-      "required_unit": {
-        "locator": "Item 7 Non-GAAP Financial Measures（ROIC 调节表与 Liquidity and Capital Resources）及 Item 8 三张主表。",
-        "scope": "核对 HD FY2025 收入 164,683、营业利润 20,890、净利润 14,156、总债务 55,772、库存股 −95,971、股东权益 12,813（上财年 6,640）、商誉 22,344、公司披露 ROIC 25.7% 及并购后暂停回购政策。",
-        "purpose": "核对高杠杆与大额历史回购拉高 ROE（145.5%）却显著高于 ROIC（24.7% / 25.7%）的实证案例。"
-      },
-      "title": "The Home Depot, Inc.：FY2025 Form 10-K（截至 2026-02-01）",
-      "authors": [
-        "The Home Depot, Inc."
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e07-mcd-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "Consolidated Statement of Income、Consolidated Balance Sheet 与 Statement of Cash Flows。",
-        "scope": "核对 MCD FY2025 收入 26,885、营业利润 12,393、净利润 8,563、库存股 −79,316、长期债务 39,973 及负股东权益 −1,791（2024 年末 −3,797）M 美元。",
-        "purpose": "核对负股东权益令 ROE 失效而 ROIC 仍可准确衡量经营回报的极端案例。"
-      },
-      "title": "McDonald’s Corporation：FY2025 Form 10-K（截至 2025-12-31）",
-      "authors": [
-        "McDonald’s Corporation"
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e07-aapl-fy26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
-      },
-      "required_unit": {
-        "locator": "Consolidated Statements of Operations、Balance Sheets、Shareholders' Equity 与 Cash Flows。",
-        "scope": "核对 AAPL FY2026 收入 478,834、净利润 132,175、股东权益 112,093（上财年 73,733，ROE 142.3%）、回购 86,390、派息 15,721、CapEx 9,041、SBC 13,789 M 美元及期末流通股由 14,773 净减至 14,532 M 股。",
-        "purpose": "核对大额净回购真正压减股本与 MSFT 回购主要用于对冲 SBC 的差异。"
-      },
-      "title": "Apple Inc.：FY2026 Form 10-K（截至 2026-09-26）",
-      "authors": [
-        "Apple Inc."
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e01-msft-fy26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm"
-      },
-      "required_unit": {
-        "locator": "FY2026（截至 2026-06-30）利润表、资产负债表与现金流量表，结合 FY2023 Form 10-K（nb-e07-msft-fy23）核对三年投入资本与 NOPAT 变化。",
-        "scope": "核对 MSFT FY2026 ROE 34.0%、含商誉 ROIC 35.2%、不含商誉 ROIC 53.1%、滞后三年 ROIIC 29.3%、同期三年 ROIIC 20.1% 及 SBC 12,405 与回购 22,271 M 美元。",
-        "purpose": "核对低杠杆高 ROIC 扩产型龙头在 AI 重资本周期中的回报演变。"
-      },
-      "title": "Microsoft Corporation：FY2026 Q4 及全财年业绩公告与 Form 10-K（截至 2026-06-30）",
-      "authors": [
-        "Microsoft Corporation"
-      ],
-      "version": "2026-11-26 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e01-ko-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm"
-      },
-      "required_unit": {
-        "locator": "FY2025（截至 2025-12-31）三张主表，结合 FY2023 Form 10-K（nb-e07-ko-fy23）与 2026 DEF 14A（nb-e07-ko-def14a）。",
-        "scope": "核对 KO FY2025 ROE 46.0%、含商誉 ROIC 18.5%、不含商誉 ROIC 25.5%、三年 ROIIC 22.1%、CapEx 2,112 与现金分红 8,779 M 美元及 PSU 累计自由现金流指标。",
-        "purpose": "核对高杠杆成熟现金牛的 ROE/ROIC 排名反转与分红型资本配置。"
-      },
-      "title": "The Coca-Cola Company：FY2025 全年业绩与 Form 10-K（截至 2025-12-31）",
-      "authors": [
-        "The Coca-Cola Company"
-      ],
-      "version": "2026-11-26 核对 SEC EDGAR"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261208b">
@@ -420,6 +287,150 @@ This is reference material for the learner's current request. Use the supplied e
 [^ko-def14a]: The Coca-Cola Company，[2026 Form DEF 14A](https://www.sec.gov/Archives/edgar/data/21344/000110465926028215/ko-20260429xdef14a.htm)，2026-03-16 提交，2025—2027 周期 PSU 业绩指标与三年累计自由现金流目标（358 亿美元）。
 
 [^khc-10k-18]: The Kraft Heinz Company，[FY2018 Form 10-K（截至 2018-12-29）](https://www.sec.gov/Archives/edgar/data/1637459/000163745919000049/0001637459-19-000049-index.htm)，2019-06-07 提交，Item 7 与 Note 10 商誉与无形资产减值披露。
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线核心篇 NB-E07《资本配置、激励与每股结果》，系统讲透 ROE、DuPont 三因子、ROIC（含与不含商誉）、ROIIC 及其适用场景与陷阱，并承接 NB-E06、NB-S02 与 NB-B01 落脚到资本配置、管理层激励与每股结果。全篇分四节：一、ROE 与 DuPont 三因子拆解：精确定义 ROE = 净利率 × 资产周转率 × 权益乘数，说明其适用于银行保险等金融业及低杠杆企业，以 SEC 经审计年报对比 MSFT FY26（34.0%，1.75× 杠杆）、KO FY25（46.0%，3.60× 杠杆）、HD FY25（145.5%，−959.71 亿美元库存股推升权益乘数至 10.34×）与 MCD FY25（−793.16 亿美元库存股令平均权益为 −27.94 亿美元、ROE 失效），揭示高杠杆与回购压薄权益的失真陷阱。二、ROIC：按 Michael J. Mauboussin 与 McKinsey 框架界定 NOPAT = EBIT × (1 − 有效税率) 与经营侧／融资侧等价投入资本（扣除超出收入 2% 的超额现金），解释回购为何不改变去超额现金后的 ROIC，区分含商誉 ROIC（历史并购总账）与不含商誉 ROIC（原厂效率），并对照四家公司排名反转（MSFT 35.2% / 53.1%、KO 18.5% / 25.5%、HD 24.7% [披露 25.7%] / 36.6%、MCD 27.1% / 29.7%），以经济利润 (ROIC − WACC) × IC 界定增长创造价值的条件。三、ROIIC：定义 ΔNOPAT / Δ投入资本并强调 3–5 年滚动滞后窗口，结合 Charlie Munger 1994 演讲引出内在价值复利增速 ≈ 再投资率 × ROIIC，对照 KO（三年 ROIIC 22.1%、低 CapEx 高分红现金牛）、MSFT（滞后三年 29.3%、同期因 FY26 千亿级 AI CapEx 回落至 20.1%）及高存量 ROIC 低效跨界再投资的价值毁灭陷阱，附三大指标完整判别图谱。四、资本配置五条出路、回购价格与管理层激励：沿 Warren Buffett 2012 信与 Mauboussin 2025 报告比较内生再投资、并购（McKinsey 破除商誉不摊销下的 EPS 增厚幻觉）、偿债（HD 并购后暂停回购）、分红与回购（100 美元内在价值下 75 美元折价买 vs 140 美元溢价买算术对照）；以 HD 与 KO 2026 DEF 14A 及 FW Cook Top 250 统计对照激励设计，并对比 MSFT FY26（回购 222.71 亿 vs SBC 124.05 亿、稀释股数仅降 0.16%）与 AAPL FY26（回购 863.90 亿 vs SBC 137.89 亿、期末股数净降 1.63%），配单屏互动五年资本配置推演器，收束至 Topic A 与 Topic F。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-e07-mauboussin-roic",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_returnoninvestedcapital.pdf"
+      },
+      "required_unit": {
+        "locator": "How to Calculate ROIC、Practical Challenges（Excess Cash 与 Share Buybacks）、Measuring Incremental ROIC 与 Limitations of ROIC。",
+        "scope": "核对 NOPAT、经营侧与融资侧投入资本等价关系、2% 收入经营现金经验基准、回购为何不改变去超额现金 ROIC、金融业为何改用 ROE 及三年滞后 ROIIC 计算方式。",
+        "purpose": "核对本篇 ROIC 与 ROIIC 口径及金融业边界。"
+      },
+      "title": "Michael J. Mauboussin & Dan Callahan（2022）：Return on Invested Capital: How to Calculate ROIC and Handle Common Issues",
+      "authors": [
+        "Michael J. Mauboussin",
+        "Dan Callahan"
+      ],
+      "version": "2026-11-27 核对原件 PDF"
+    },
+    {
+      "source_id": "nb-e07-mauboussin-capalloc",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_capitalallocation.pdf"
+      },
+      "required_unit": {
+        "locator": "Assessing Management's Capital Allocation Skills、Corporate Governance and Incentives（Exhibit 45–47）与 Five Principles of Capital Allocation。",
+        "scope": "核对 2024 年美股 SBC 3,140 亿美元与总回购 1.1 万亿美元、FW Cook Top 250 高管长期激励指标权重分布及五条资金用途的比较标准。",
+        "purpose": "核对资本配置原则与管理层激励数据。"
+      },
+      "title": "Michael J. Mauboussin & Dan Callahan（2025）：Capital Allocation: Results, Analysis, and Assessment",
+      "authors": [
+        "Michael J. Mauboussin",
+        "Dan Callahan"
+      ],
+      "version": "2026-11-27 核对原件 PDF"
+    },
+    {
+      "source_id": "nb-e07-hd-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm"
+      },
+      "required_unit": {
+        "locator": "Item 7 Non-GAAP Financial Measures（ROIC 调节表与 Liquidity and Capital Resources）及 Item 8 三张主表。",
+        "scope": "核对 HD FY2025 收入 164,683、营业利润 20,890、净利润 14,156、总债务 55,772、库存股 −95,971、股东权益 12,813（上财年 6,640）、商誉 22,344、公司披露 ROIC 25.7% 及并购后暂停回购政策。",
+        "purpose": "核对高杠杆与大额历史回购拉高 ROE（145.5%）却显著高于 ROIC（24.7% / 25.7%）的实证案例。"
+      },
+      "title": "The Home Depot, Inc.：FY2025 Form 10-K（截至 2026-02-01）",
+      "authors": [
+        "The Home Depot, Inc."
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e07-mcd-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "Consolidated Statement of Income、Consolidated Balance Sheet 与 Statement of Cash Flows。",
+        "scope": "核对 MCD FY2025 收入 26,885、营业利润 12,393、净利润 8,563、库存股 −79,316、长期债务 39,973 及负股东权益 −1,791（2024 年末 −3,797）M 美元。",
+        "purpose": "核对负股东权益令 ROE 失效而 ROIC 仍可准确衡量经营回报的极端案例。"
+      },
+      "title": "McDonald’s Corporation：FY2025 Form 10-K（截至 2025-12-31）",
+      "authors": [
+        "McDonald’s Corporation"
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e07-aapl-fy26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+      },
+      "required_unit": {
+        "locator": "Consolidated Statements of Operations、Balance Sheets、Shareholders' Equity 与 Cash Flows。",
+        "scope": "核对 AAPL FY2026 收入 478,834、净利润 132,175、股东权益 112,093（上财年 73,733，ROE 142.3%）、回购 86,390、派息 15,721、CapEx 9,041、SBC 13,789 M 美元及期末流通股由 14,773 净减至 14,532 M 股。",
+        "purpose": "核对大额净回购真正压减股本与 MSFT 回购主要用于对冲 SBC 的差异。"
+      },
+      "title": "Apple Inc.：FY2026 Form 10-K（截至 2026-09-26）",
+      "authors": [
+        "Apple Inc."
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e01-msft-fy26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm"
+      },
+      "required_unit": {
+        "locator": "FY2026（截至 2026-06-30）利润表、资产负债表与现金流量表，结合 FY2023 Form 10-K（nb-e07-msft-fy23）核对三年投入资本与 NOPAT 变化。",
+        "scope": "核对 MSFT FY2026 ROE 34.0%、含商誉 ROIC 35.2%、不含商誉 ROIC 53.1%、滞后三年 ROIIC 29.3%、同期三年 ROIIC 20.1% 及 SBC 12,405 与回购 22,271 M 美元。",
+        "purpose": "核对低杠杆高 ROIC 扩产型龙头在 AI 重资本周期中的回报演变。"
+      },
+      "title": "Microsoft Corporation：FY2026 Q4 及全财年业绩公告与 Form 10-K（截至 2026-06-30）",
+      "authors": [
+        "Microsoft Corporation"
+      ],
+      "version": "2026-11-26 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e01-ko-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm"
+      },
+      "required_unit": {
+        "locator": "FY2025（截至 2025-12-31）三张主表，结合 FY2023 Form 10-K（nb-e07-ko-fy23）与 2026 DEF 14A（nb-e07-ko-def14a）。",
+        "scope": "核对 KO FY2025 ROE 46.0%、含商誉 ROIC 18.5%、不含商誉 ROIC 25.5%、三年 ROIIC 22.1%、CapEx 2,112 与现金分红 8,779 M 美元及 PSU 累计自由现金流指标。",
+        "purpose": "核对高杠杆成熟现金牛的 ROE/ROIC 排名反转与分红型资本配置。"
+      },
+      "title": "The Coca-Cola Company：FY2025 全年业绩与 Form 10-K（截至 2025-12-31）",
+      "authors": [
+        "The Coca-Cola Company"
+      ],
+      "version": "2026-11-26 核对 SEC EDGAR"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [The Coca-Cola Company：FY2025 全年业绩与 Form 10-K（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm): Coca-Cola 2025 财年（截至 2025 年 12 月 31 日，Form 10-K 于 2026 年 2 月 20 日提交）三张主表：净营业收入 47,941 M 美元、营业利润 13,762 M 美元、合并净利润 13,137 M 美元（归属股东 13,107）；因支付 6,069 M 美元 fairlife 或有对价尾款，GAAP 经营现金流为 7,408 M 美元，资本开支 −2,112 M 美元，现金股息 −8,779 M 美元；期末总资产 104,816、总负债 70,541、总权益 34,275。

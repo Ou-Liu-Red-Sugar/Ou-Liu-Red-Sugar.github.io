@@ -4,181 +4,16 @@
 
 Entry: zh-value-chain-profit-allocation | Node: NB-D05 | Language: zh | Editorial revision: 2026-12-08
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/value-chain-profit-allocation.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线核心篇 NB-D05《上下游分工与利润分配》，承接 NB-D01、NB-D03 与三张报表基础（NB-E02、NB-E03），聚焦跨公司三张报表传导中的结构性分工与风险分配。全篇围绕四个部分展开：一、五层利润池分布：对比 L1 整机组装（WIWYNN 5.6%–7.3% OM）、L2 算力芯片（NVDA/AVGO）、L3 存储器（MU/SK hynix 75%–80% 峰值 OM）、L4 光刻与代工（ASML/TSM 50.8% OM）及 L5 电力设备（CAT/CMI），区分长期工艺壁垒与周期性供需缺口，并指出买方自研（GOOGL TPU、AMZN Trainium）的定价约束。二、客户预付款与合同负债的跨期现金转移：以 CAT（87.06 亿美元预收占 MP&E OCF 约 35%）、ASML（93.0 亿欧元非流动合同负债）、TSM（Note 20c 2,342.3 亿新台币且可协商退回或抵账）、ORCL（153.6 亿美元 Q1 押金及递延占 OCF 66.5%）与 CRWV（96.92 亿美元递延收入）实证说明预收款如何提前 1–4 季拉升卖方 OCF 并在扩产暂停时率先反转。三、表外担保与厂商融资的逆向风险回流：拆解 NVDA 1,085 亿美元担保加 560 亿美元额外承诺、AVGO 约 430 亿美元 SPV 残值兜底、DELL DFS 融资应收款跳升 43.1% 至 204.30 亿美元对 OCF 的拖累（-64.04 亿美元），以及 AMZN 2,988.0 亿美元三级实验室投资与 GOOGL 剔重后 985 亿美元表外兜底。四、三表核查边界与可证伪触发条件：建立现金转换率、合同负债边际变化与表外担保对照净现金的三道核验标准，衔接 NB-D06 的时滞分析与 NB-F04 的索取权桥接。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [利润池为什么停在少数卡位](https://ou-liu-red-sugar.github.io/agent/zh/read/value-chain-profit-allocation/nb-d05-margin-pool.md)
+- [预收款与合同负债：现金流怎样提前 1–4 季转移](https://ou-liu-red-sugar.github.io/agent/zh/read/value-chain-profit-allocation/nb-d05-advances-ocf.md)
+- [表外担保与厂商融资：下游资金风险怎样逆向回流](https://ou-liu-red-sugar.github.io/agent/zh/read/value-chain-profit-allocation/nb-d05-guarantees-vendor.md)
+- [判断边界：区分真壁垒与赊销兜底](https://ou-liu-red-sugar.github.io/agent/zh/read/value-chain-profit-allocation/nb-d05-boundaries.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-d05-nvda-10q-q2fy27",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
-      },
-      "required_unit": {
-        "locator": "Commitments and Contingencies 附注及资产负债表流动有价债务证券科目（FY27Q2，截至 2026-07-26）。",
-        "scope": "核对 1,085 亿美元表外担保、560 亿美元额外云协议与第三方租赁承诺、2,790 亿美元产能承诺，以及 224.43 亿现金加 341.43 亿流动有价债务证券（合计 565.86 亿美元）。",
-        "purpose": "验证算力芯片龙头如何在账面净现金充足的同时背负远超流动储备的下游租赁兜底。"
-      },
-      "title": "NVIDIA Corporation：FY2027 Q2 Form 10-Q（截至 2026-07-26）",
-      "authors": [
-        "NVIDIA Corporation"
-      ],
-      "version": "2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d05-nvda-8k-202608",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm"
-      },
-      "required_unit": {
-        "locator": "Item 1.01 / 8.01 SB Energy Portsmouth 4.25 GW 租赁担保条款（2026-08-17）。",
-        "scope": "核对最高 1,050 亿美元担保上限、FY2029 起租时间及承租方获得投资级信用评级时终止兜底的触发条件。",
-        "purpose": "展示上游供应商信用如何直接替下游非投资级 AI 实体做表外增信。"
-      },
-      "title": "NVIDIA Corporation：2026-08-17 Form 8-K（OpenAI / SB Energy 4.25 GW 租赁担保）",
-      "authors": [
-        "NVIDIA Corporation"
-      ],
-      "version": "2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d05-avgo-8k-202610",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm"
-      },
-      "required_unit": {
-        "locator": "SPV AI 机柜租赁残值支持安排（2026-10-27）。",
-        "scope": "核对约 430 亿美元未折现敞口及未偿租赁余额 72.5% 残值缺口兜底条款。",
-        "purpose": "对照两家算力芯片供应商合计约 1,480 亿美元核心租赁残值支持（总担保约 1,515 亿美元）的行业结构。"
-      },
-      "title": "Broadcom Inc.：2026-10-27 Form 8-K（SPV AI 机柜租赁残值担保）",
-      "authors": [
-        "Broadcom Inc."
-      ],
-      "version": "2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d05-dell-10q-q2fy27",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm"
-      },
-      "required_unit": {
-        "locator": "Dell Financial Services（DFS）融资应收款附注与合并现金流量表（FY27Q2，截至 2026-07-31）。",
-        "scope": "核对 DFS 净融资应收款 6 个月增长 43.1% 至 204.30 亿美元，以及前 6 个月经营现金流拖累 64.04 亿美元（Q2 单季拖累 66.67 亿美元）。",
-        "purpose": "区分 OEM 厂商融资下销售型租赁提前确认收入与多年回收现金的跨表撕裂。"
-      },
-      "title": "Dell Technologies Inc.：FY2027 Q2 Form 10-Q（截至 2026-07-31）",
-      "authors": [
-        "Dell Technologies Inc."
-      ],
-      "version": "2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-m3-cat-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "资产负债表客户预付款/合同负债、MP&E 现金流量表及积压订单披露（2026-09-30）。",
-        "scope": "核对 87.06 亿美元客户预付款（环比 +19.6%、同比 +96.8%）、前 9 个月流入 40.02 亿美元占 MP&E 经营现金流约 35% 及 780 亿美元积压订单。",
-        "purpose": "验证电力设备卖方如何在 GAAP 营收确认之前提前 1–3 季把客户预付款兑现为经营现金流。"
-      },
-      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Caterpillar Inc."
-      ],
-      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d05-asml-6k-q326",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/financial_statementsxusx.htm"
-      },
-      "required_unit": {
-        "locator": "US GAAP 资产负债表非流动合同负债与现金流量表（2026-09-27）。",
-        "scope": "核对 93.0 亿欧元非流动合同负债、Q3 单季跳升 57.3 亿欧元以及营运资金占 Q3 经营现金流 59.4% 的比重。",
-        "purpose": "展示极长交期光刻设备的客户预收款对卖方当期现金流的放大效应。"
-      },
-      "title": "ASML Holding N.V.：2026 年 Q3 Form 6-K（US GAAP 合并财务报表）",
-      "authors": [
-        "ASML Holding N.V."
-      ],
-      "version": "2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d05-tsmc-6k-q226",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000541/a2026q2consolidatedreport-.htm"
-      },
-      "required_unit": {
-        "locator": "Note 20c Temporary Receipts from Customers（2026-06-30）。",
-        "scope": "核对 2,342.3 亿新台币客户产能预付款（流动 1,418.5 亿加非流动 923.7 亿）及经双方同意可退回或抵扣应收账款的合约条款。",
-        "purpose": "防止把附带可退回／抵扣条款的客户预付款误判为无条件永久沉淀现金。"
-      },
-      "title": "Taiwan Semiconductor Manufacturing Company Limited：2026 年 Q2 Form 6-K（合并财报与附注 20c）",
-      "authors": [
-        "Taiwan Semiconductor Manufacturing Company Limited"
-      ],
-      "version": "2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-m3-googl-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Note 4 未起租租赁、Note 5 股权出资承诺与 MD&A 信用衍生品及设备担保（2026-09-30）。",
-        "scope": "核对剔重后的 985 亿美元非重叠表外兜底（757 亿数据中心兜底加 162 亿能源设备担保加 66 亿 TPU 回购担保），并区分 1,305.0 亿未起租租赁与 219.0 亿股权出资承诺。",
-        "purpose": "演练跨附注剔重核对方法，避免把已并入 MD&A 总额的子项重复计算。"
-      },
-      "title": "Alphabet Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Alphabet Inc."
-      ],
-      "version": "2026-10-29 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-m3-amzn-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "权益投资与 AWS 剩余履约义务附注（2026-09-30）。",
-        "scope": "核对 2,988.0 亿美元三级流动性 AI 实验室投资与 5,780 亿美元 AWS RPO 之间的双向承诺闭环。",
-        "purpose": "识别买方同时充当下游 AI 实验室融资方时形成的账面收入与未实现估值闭环。"
-      },
-      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Amazon.com, Inc."
-      ],
-      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261208b">
@@ -389,6 +224,182 @@ This is reference material for the learner's current request. Use the supplied e
 [^nvda-10q]: NVIDIA Corporation，[FY2027 Q2 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm)，2026-08-26 提交，资产负债表有价债务证券及 Commitments and Contingencies 附注。
 
 [^csco-10k]: Cisco Systems, Inc.，[FY2001–FY2002 Form 10-K（SEC EDGAR 档案）](https://www.sec.gov/edgar/browse/?CIK=0000858877)，2001 财年第三季度 22.49 亿美元过剩存货减值、Cisco Systems Capital 供应商融资与不可撤销采购承诺，以及 FY2001（22,293 M 美元）至 FY2002（18,915 M 美元）营收回落 15.2%。
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线核心篇 NB-D05《上下游分工与利润分配》，承接 NB-D01、NB-D03 与三张报表基础（NB-E02、NB-E03），聚焦跨公司三张报表传导中的结构性分工与风险分配。全篇围绕四个部分展开：一、五层利润池分布：对比 L1 整机组装（WIWYNN 5.6%–7.3% OM）、L2 算力芯片（NVDA/AVGO）、L3 存储器（MU/SK hynix 75%–80% 峰值 OM）、L4 光刻与代工（ASML/TSM 50.8% OM）及 L5 电力设备（CAT/CMI），区分长期工艺壁垒与周期性供需缺口，并指出买方自研（GOOGL TPU、AMZN Trainium）的定价约束。二、客户预付款与合同负债的跨期现金转移：以 CAT（87.06 亿美元预收占 MP&E OCF 约 35%）、ASML（93.0 亿欧元非流动合同负债）、TSM（Note 20c 2,342.3 亿新台币且可协商退回或抵账）、ORCL（153.6 亿美元 Q1 押金及递延占 OCF 66.5%）与 CRWV（96.92 亿美元递延收入）实证说明预收款如何提前 1–4 季拉升卖方 OCF 并在扩产暂停时率先反转。三、表外担保与厂商融资的逆向风险回流：拆解 NVDA 1,085 亿美元担保加 560 亿美元额外承诺、AVGO 约 430 亿美元 SPV 残值兜底、DELL DFS 融资应收款跳升 43.1% 至 204.30 亿美元对 OCF 的拖累（-64.04 亿美元），以及 AMZN 2,988.0 亿美元三级实验室投资与 GOOGL 剔重后 985 亿美元表外兜底。四、三表核查边界与可证伪触发条件：建立现金转换率、合同负债边际变化与表外担保对照净现金的三道核验标准，衔接 NB-D06 的时滞分析与 NB-F04 的索取权桥接。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-d05-nvda-10q-q2fy27",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+      },
+      "required_unit": {
+        "locator": "Commitments and Contingencies 附注及资产负债表流动有价债务证券科目（FY27Q2，截至 2026-07-26）。",
+        "scope": "核对 1,085 亿美元表外担保、560 亿美元额外云协议与第三方租赁承诺、2,790 亿美元产能承诺，以及 224.43 亿现金加 341.43 亿流动有价债务证券（合计 565.86 亿美元）。",
+        "purpose": "验证算力芯片龙头如何在账面净现金充足的同时背负远超流动储备的下游租赁兜底。"
+      },
+      "title": "NVIDIA Corporation：FY2027 Q2 Form 10-Q（截至 2026-07-26）",
+      "authors": [
+        "NVIDIA Corporation"
+      ],
+      "version": "2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d05-nvda-8k-202608",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm"
+      },
+      "required_unit": {
+        "locator": "Item 1.01 / 8.01 SB Energy Portsmouth 4.25 GW 租赁担保条款（2026-08-17）。",
+        "scope": "核对最高 1,050 亿美元担保上限、FY2029 起租时间及承租方获得投资级信用评级时终止兜底的触发条件。",
+        "purpose": "展示上游供应商信用如何直接替下游非投资级 AI 实体做表外增信。"
+      },
+      "title": "NVIDIA Corporation：2026-08-17 Form 8-K（OpenAI / SB Energy 4.25 GW 租赁担保）",
+      "authors": [
+        "NVIDIA Corporation"
+      ],
+      "version": "2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d05-avgo-8k-202610",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm"
+      },
+      "required_unit": {
+        "locator": "SPV AI 机柜租赁残值支持安排（2026-10-27）。",
+        "scope": "核对约 430 亿美元未折现敞口及未偿租赁余额 72.5% 残值缺口兜底条款。",
+        "purpose": "对照两家算力芯片供应商合计约 1,480 亿美元核心租赁残值支持（总担保约 1,515 亿美元）的行业结构。"
+      },
+      "title": "Broadcom Inc.：2026-10-27 Form 8-K（SPV AI 机柜租赁残值担保）",
+      "authors": [
+        "Broadcom Inc."
+      ],
+      "version": "2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d05-dell-10q-q2fy27",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm"
+      },
+      "required_unit": {
+        "locator": "Dell Financial Services（DFS）融资应收款附注与合并现金流量表（FY27Q2，截至 2026-07-31）。",
+        "scope": "核对 DFS 净融资应收款 6 个月增长 43.1% 至 204.30 亿美元，以及前 6 个月经营现金流拖累 64.04 亿美元（Q2 单季拖累 66.67 亿美元）。",
+        "purpose": "区分 OEM 厂商融资下销售型租赁提前确认收入与多年回收现金的跨表撕裂。"
+      },
+      "title": "Dell Technologies Inc.：FY2027 Q2 Form 10-Q（截至 2026-07-31）",
+      "authors": [
+        "Dell Technologies Inc."
+      ],
+      "version": "2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-m3-cat-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "资产负债表客户预付款/合同负债、MP&E 现金流量表及积压订单披露（2026-09-30）。",
+        "scope": "核对 87.06 亿美元客户预付款（环比 +19.6%、同比 +96.8%）、前 9 个月流入 40.02 亿美元占 MP&E 经营现金流约 35% 及 780 亿美元积压订单。",
+        "purpose": "验证电力设备卖方如何在 GAAP 营收确认之前提前 1–3 季把客户预付款兑现为经营现金流。"
+      },
+      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Caterpillar Inc."
+      ],
+      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d05-asml-6k-q326",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/financial_statementsxusx.htm"
+      },
+      "required_unit": {
+        "locator": "US GAAP 资产负债表非流动合同负债与现金流量表（2026-09-27）。",
+        "scope": "核对 93.0 亿欧元非流动合同负债、Q3 单季跳升 57.3 亿欧元以及营运资金占 Q3 经营现金流 59.4% 的比重。",
+        "purpose": "展示极长交期光刻设备的客户预收款对卖方当期现金流的放大效应。"
+      },
+      "title": "ASML Holding N.V.：2026 年 Q3 Form 6-K（US GAAP 合并财务报表）",
+      "authors": [
+        "ASML Holding N.V."
+      ],
+      "version": "2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d05-tsmc-6k-q226",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000541/a2026q2consolidatedreport-.htm"
+      },
+      "required_unit": {
+        "locator": "Note 20c Temporary Receipts from Customers（2026-06-30）。",
+        "scope": "核对 2,342.3 亿新台币客户产能预付款（流动 1,418.5 亿加非流动 923.7 亿）及经双方同意可退回或抵扣应收账款的合约条款。",
+        "purpose": "防止把附带可退回／抵扣条款的客户预付款误判为无条件永久沉淀现金。"
+      },
+      "title": "Taiwan Semiconductor Manufacturing Company Limited：2026 年 Q2 Form 6-K（合并财报与附注 20c）",
+      "authors": [
+        "Taiwan Semiconductor Manufacturing Company Limited"
+      ],
+      "version": "2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-m3-googl-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Note 4 未起租租赁、Note 5 股权出资承诺与 MD&A 信用衍生品及设备担保（2026-09-30）。",
+        "scope": "核对剔重后的 985 亿美元非重叠表外兜底（757 亿数据中心兜底加 162 亿能源设备担保加 66 亿 TPU 回购担保），并区分 1,305.0 亿未起租租赁与 219.0 亿股权出资承诺。",
+        "purpose": "演练跨附注剔重核对方法，避免把已并入 MD&A 总额的子项重复计算。"
+      },
+      "title": "Alphabet Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Alphabet Inc."
+      ],
+      "version": "2026-10-29 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-m3-amzn-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "权益投资与 AWS 剩余履约义务附注（2026-09-30）。",
+        "scope": "核对 2,988.0 亿美元三级流动性 AI 实验室投资与 5,780 亿美元 AWS RPO 之间的双向承诺闭环。",
+        "purpose": "识别买方同时充当下游 AI 实验室融资方时形成的账面收入与未实现估值闭环。"
+      },
+      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Amazon.com, Inc."
+      ],
+      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [ASML Holding N.V.：2026 年 Q3 Form 6-K（US GAAP 合并财务报表）](https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/financial_statementsxusx.htm): ASML 2026 年第三季度 Form 6-K（2026-10-14 提交 SEC）：截至 2026-09-27 非流动合同负债增至 93.0 亿欧元（Q3 单季增加 57.3 亿欧元），营运资金流入占 Q3 经营现金流的 59.4%；Q3 TTM 自由现金流对利息及短期债务覆盖率升至 11.42 倍（高于 FY25 20-F 的 6.16 倍）。

@@ -1,0 +1,12 @@
+{{- /* The Wiki source contains generated MathML, with the author's TeX in
+       each annotation. Decode entities last so TeX inequalities stay intact. */ -}}
+{{- $s := replaceRE `(?s)<math\b[^>]* display="block"[^>]*>.*?<annotation encoding="application/x-tex">(.*?)</annotation>.*?</math>` "\n\n\\[\n$1\n\\]\n\n" . -}}
+{{- $s = replaceRE `(?s)<math\b[^>]*>.*?<annotation encoding="application/x-tex">(.*?)</annotation>.*?</math>` `\($1\)` $s -}}
+{{- $s = replaceRE `<a href="/([^"]*)"[^>]*>` (printf `<a href="%s$1">` site.BaseURL) $s -}}
+{{- $s = replaceRE `(?s)<a href="([^"]+)"[^>]*>(.*?)</a>` `[$2]($1)` $s -}}
+{{- $s = replaceRE `<li\b[^>]*>` "\n- " $s -}}
+{{- $s = replaceRE `</(p|ul|ol|div)>` "\n\n" $s -}}
+{{- $s = replaceRE `</?strong>` "**" $s -}}
+{{- $s = replaceRE `</?code\b[^>]*>` "`" $s -}}
+{{- $s = replaceRE `</?(p|li|ul|ol|div|span)\b[^>]*>` "" $s -}}
+{{- return (replaceRE `\n{3,}` "\n\n" $s | htmlUnescape | strings.TrimSpace) -}}

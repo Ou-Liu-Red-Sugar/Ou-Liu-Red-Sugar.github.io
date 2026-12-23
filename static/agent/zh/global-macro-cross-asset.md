@@ -4,99 +4,16 @@
 
 Entry: zh-global-macro-cross-asset | Node: NB-P03 | Language: zh | Editorial revision: 2026-11-26
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/global-macro-cross-asset/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/global-macro-cross-asset.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线篇目 NB-P03《全球宏观与跨资产配置》。围绕三条主线展开：一、同一宏观判断的表达载体选择：引 Druckenmiller 1992 年英镑／德国马克案例，并用 Yahoo Finance 2022—2024 真实数据（/notebook/global-macro/macro-cross-asset-daily.csv）检验“美联储紧缩 vs 日本央行宽松”在 USD/JPY、DXJ（汇率对冲日股）、EWJ（未对冲日股）、TLT 与 QQQ 上的路径差异——突出 2023 年高利率下 QQQ 因 AI 盈利大涨 +54.9% 打破“做空科技股表达高利率”逻辑，以及 2021-12-31 至 2024-07-10 期间 DXJ（+102.6%）与 EWJ（+10.8%）相差 91.8 个百分点，而在 2024-07-10 至 08-05 平仓期 DXJ（−22.2%）反而比 EWJ（−11.0%）深跌一倍。二、跨国伪分散穿透：以美 NVDA、台 TSM、韩 000660.KS、荷 ASML、日 8035.T（及美电力 ETN）2022—2025 共 209 周美元周收益实测，显示五地链两两平均相关达 +0.585，2022 年跌 −42.0%、2024 夏跌 −28.5%、年化周波动 35.7%；配入相关性低于 +0.10 的 BIL/GLD/DBC/TLT（60%）后两段回撤缩至 −16.9% 与 −11.4%、波动降至 15.9%。三、局部背离与流动性纪律：沿汇率乘法折算（(1+r_local)(1+r_fx)−1）、TSMC FY2025 20-F（北美占 75%、美元兑台币贬 1% 营业利润率降约 0.3 个百分点）、ASML FY2025 20-F（中国收入占比由 36.1% 降至 29.1% 及 2024H2 独立跌 −36.7%）、SK hynix 2023 亏 7.73 万亿韩元至 2025 盈 47.21 万亿韩元的周期时滞解释分化；最后以 BIS Bulletin No. 90 复盘 2024 年 8 月日元套息去杠杆（约 40 万亿日元估算、8 月 5 日 TOPIX 跌 12%）并落回个人账户的三条现实边界。不提供具体宏观交易或配置比例建议。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [选最干净的载体：同一判断的跨资产表达](https://ou-liu-red-sugar.github.io/agent/zh/read/global-macro-cross-asset/nb-p03-expression.md)
+- [穿透伪分散：五地算力链的共同底层因子](https://ou-liu-red-sugar.github.io/agent/zh/read/global-macro-cross-asset/nb-p03-common-factor.md)
+- [同一产业链上的四条局部背离通道](https://ou-liu-red-sugar.github.io/agent/zh/read/global-macro-cross-asset/nb-p03-divergence.md)
+- [流动性拐点、套息踩踏与宏观退场纪律](https://ou-liu-red-sugar.github.io/agent/zh/read/global-macro-cross-asset/nb-p03-discipline.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-p03-macro-data",
-      "access": {
-        "kind": "site_full_text",
-        "uri": "/notebook/global-macro/macro-cross-asset-daily.csv"
-      },
-      "required_unit": {
-        "locator": "2021-12-31 至 2025-12-31 的跨资产调整后收盘价与汇率数列。",
-        "scope": "复算 2022—2024.07 利差走阔期、2024.07—08 套息平仓期收益，以及五地半导体链 209 周美元周收益相关性与压力回撤。",
-        "purpose": "核对本篇所有跨市场区间收益、相关性与双腿汇率折算数字。"
-      },
-      "title": "Yahoo Finance：全球跨资产与五地半导体链日频行情（2021—2026）",
-      "authors": [
-        "Yahoo Finance"
-      ],
-      "version": "2026-11-26 读取"
-    },
-    {
-      "source_id": "nb-p03-dxj-pros",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1350487/000121465926012301/dxj926497k.htm"
-      },
-      "required_unit": {
-        "locator": "Principal Investment Strategies：以一月期美元兑日元远期／期货合约按月展期对冲日元波动。",
-        "scope": "区分汇率对冲 ETF（DXJ）与未对冲 ETF（EWJ）在美元升贬时的回报机制。",
-        "purpose": "核对跨境股票的汇率对冲载体规则。"
-      },
-      "title": "WisdomTree：WisdomTree Japan Hedged Equity Fund（DXJ）摘要招募说明书",
-      "authors": [
-        "WisdomTree Asset Management"
-      ],
-      "version": "2026-11-26 核对"
-    },
-    {
-      "source_id": "nb-p03-tsmc-20f",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf"
-      },
-      "required_unit": {
-        "locator": "Risk Factors（汇率敏感性：美元兑新台币每贬 1% 营业利润率约降 0.3 个百分点）及 Markets and Customers（2025 北美客户占 75%）。",
-        "scope": "说明营收币种、客户地域与本地成本币种错配如何制造局部背离。",
-        "purpose": "核对跨国产业链中上市地与真实营收敞口分离的原件证据。"
-      },
-      "title": "TSMC：FY2025 Form 20-F 年度报告",
-      "authors": [
-        "Taiwan Semiconductor Manufacturing Company Limited"
-      ],
-      "version": "2026-11-26 核对"
-    },
-    {
-      "source_id": "nb-p03-bis-90",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.bis.org/publications/bulletin-90-market-turbulence-and-carry-trade-unwind-august-2024.pdf"
-      },
-      "required_unit": {
-        "locator": "Key takeaways 与 The amplifiers 节：2024 年 7 月 31 日 BOJ 加息至 0.25%、8 月 5 日 TOPIX 跌 12%、表内外日元套息约 40 万亿日元估计。",
-        "scope": "解释低波动期累积的宏观套息杠杆如何在政策拐点触发顺周期平仓。",
-        "purpose": "核对本篇日元套息踩踏与流动性纪律案例。"
-      },
-      "title": "BIS Bulletin No. 90：The market turbulence and carry trade unwind of August 2024",
-      "authors": [
-        "Matteo Aquilina",
-        "Marco Lombardi",
-        "Andreas Schrimpf",
-        "Vladyslav Sushko"
-      ],
-      "version": "2026-11-26 核对"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261126">
@@ -270,6 +187,100 @@ R_{\text{USD}}=(1+r_{\text{local}})(1+r_{\text{fx}})-1=r_{\text{local}}+r_{\text
 [^dbc]: Invesco Capital Management，[Invesco DB Commodity Index Tracking Fund（DBC）招募说明书](https://www.sec.gov/Archives/edgar/data/1328237/000119312525273344/d50866d497k.htm)，2025-11-10 修订。
 [^tlt]: BlackRock iShares，[iShares 20+ Year Treasury Bond ETF（TLT）产品资料](https://www.blackrock.com/us/financial-professionals/products/239454/ishares-20-year-treasury-bond-etf)。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线篇目 NB-P03《全球宏观与跨资产配置》。围绕三条主线展开：一、同一宏观判断的表达载体选择：引 Druckenmiller 1992 年英镑／德国马克案例，并用 Yahoo Finance 2022—2024 真实数据（/notebook/global-macro/macro-cross-asset-daily.csv）检验“美联储紧缩 vs 日本央行宽松”在 USD/JPY、DXJ（汇率对冲日股）、EWJ（未对冲日股）、TLT 与 QQQ 上的路径差异——突出 2023 年高利率下 QQQ 因 AI 盈利大涨 +54.9% 打破“做空科技股表达高利率”逻辑，以及 2021-12-31 至 2024-07-10 期间 DXJ（+102.6%）与 EWJ（+10.8%）相差 91.8 个百分点，而在 2024-07-10 至 08-05 平仓期 DXJ（−22.2%）反而比 EWJ（−11.0%）深跌一倍。二、跨国伪分散穿透：以美 NVDA、台 TSM、韩 000660.KS、荷 ASML、日 8035.T（及美电力 ETN）2022—2025 共 209 周美元周收益实测，显示五地链两两平均相关达 +0.585，2022 年跌 −42.0%、2024 夏跌 −28.5%、年化周波动 35.7%；配入相关性低于 +0.10 的 BIL/GLD/DBC/TLT（60%）后两段回撤缩至 −16.9% 与 −11.4%、波动降至 15.9%。三、局部背离与流动性纪律：沿汇率乘法折算（(1+r_local)(1+r_fx)−1）、TSMC FY2025 20-F（北美占 75%、美元兑台币贬 1% 营业利润率降约 0.3 个百分点）、ASML FY2025 20-F（中国收入占比由 36.1% 降至 29.1% 及 2024H2 独立跌 −36.7%）、SK hynix 2023 亏 7.73 万亿韩元至 2025 盈 47.21 万亿韩元的周期时滞解释分化；最后以 BIS Bulletin No. 90 复盘 2024 年 8 月日元套息去杠杆（约 40 万亿日元估算、8 月 5 日 TOPIX 跌 12%）并落回个人账户的三条现实边界。不提供具体宏观交易或配置比例建议。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-p03-macro-data",
+      "access": {
+        "kind": "site_full_text",
+        "uri": "/notebook/global-macro/macro-cross-asset-daily.csv"
+      },
+      "required_unit": {
+        "locator": "2021-12-31 至 2025-12-31 的跨资产调整后收盘价与汇率数列。",
+        "scope": "复算 2022—2024.07 利差走阔期、2024.07—08 套息平仓期收益，以及五地半导体链 209 周美元周收益相关性与压力回撤。",
+        "purpose": "核对本篇所有跨市场区间收益、相关性与双腿汇率折算数字。"
+      },
+      "title": "Yahoo Finance：全球跨资产与五地半导体链日频行情（2021—2026）",
+      "authors": [
+        "Yahoo Finance"
+      ],
+      "version": "2026-11-26 读取"
+    },
+    {
+      "source_id": "nb-p03-dxj-pros",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1350487/000121465926012301/dxj926497k.htm"
+      },
+      "required_unit": {
+        "locator": "Principal Investment Strategies：以一月期美元兑日元远期／期货合约按月展期对冲日元波动。",
+        "scope": "区分汇率对冲 ETF（DXJ）与未对冲 ETF（EWJ）在美元升贬时的回报机制。",
+        "purpose": "核对跨境股票的汇率对冲载体规则。"
+      },
+      "title": "WisdomTree：WisdomTree Japan Hedged Equity Fund（DXJ）摘要招募说明书",
+      "authors": [
+        "WisdomTree Asset Management"
+      ],
+      "version": "2026-11-26 核对"
+    },
+    {
+      "source_id": "nb-p03-tsmc-20f",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf"
+      },
+      "required_unit": {
+        "locator": "Risk Factors（汇率敏感性：美元兑新台币每贬 1% 营业利润率约降 0.3 个百分点）及 Markets and Customers（2025 北美客户占 75%）。",
+        "scope": "说明营收币种、客户地域与本地成本币种错配如何制造局部背离。",
+        "purpose": "核对跨国产业链中上市地与真实营收敞口分离的原件证据。"
+      },
+      "title": "TSMC：FY2025 Form 20-F 年度报告",
+      "authors": [
+        "Taiwan Semiconductor Manufacturing Company Limited"
+      ],
+      "version": "2026-11-26 核对"
+    },
+    {
+      "source_id": "nb-p03-bis-90",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.bis.org/publications/bulletin-90-market-turbulence-and-carry-trade-unwind-august-2024.pdf"
+      },
+      "required_unit": {
+        "locator": "Key takeaways 与 The amplifiers 节：2024 年 7 月 31 日 BOJ 加息至 0.25%、8 月 5 日 TOPIX 跌 12%、表内外日元套息约 40 万亿日元估计。",
+        "scope": "解释低波动期累积的宏观套息杠杆如何在政策拐点触发顺周期平仓。",
+        "purpose": "核对本篇日元套息踩踏与流动性纪律案例。"
+      },
+      "title": "BIS Bulletin No. 90：The market turbulence and carry trade unwind of August 2024",
+      "authors": [
+        "Matteo Aquilina",
+        "Marco Lombardi",
+        "Andreas Schrimpf",
+        "Vladyslav Sushko"
+      ],
+      "version": "2026-11-26 核对"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [State Street SPDR：Bloomberg 1–3 Month T-Bill ETF（BIL）摘要招募说明书](https://www.sec.gov/Archives/edgar/data/1064642/000119312525256752/d50862d497k.htm): SEC EDGAR 披露的 BIL 摘要招募说明书（2025-10-31）：跟踪剩余期限 1 至 3 个月的美国短期国库券指数，总费用率约 0.14%。
