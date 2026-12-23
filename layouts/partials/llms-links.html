@@ -1,8 +1,14 @@
-{{- /* Machine-readable discovery; generated from current canonical notebook prose. */ -}}
+{{- /* Machine-readable discovery; one public text per article, no data embedded here. */ -}}
 <link rel="alternate" type="text/plain" title="LLM content index" href="{{ "llms.txt" | absURL }}">
 <link rel="alternate" type="text/plain" title="Notebook full text" href="{{ "llms-full.txt" | absURL }}">
 {{- with .Params.notebookid -}}
   {{- range where site.Data.notebook.entries "id" . -}}
     {{- with .markdown }}<link rel="alternate" type="text/markdown" title="Plain Markdown" href="{{ . | absURL }}">{{ end -}}
   {{- end -}}
+{{- end -}}
+{{- if .IsHome }}{{ partial "agent/directory.html" . }}{{ end -}}
+<link rel="alternate" type="application/json" title="Agent directory" href="{{ "agent/index.json" | absURL }}">
+{{- if and (eq .Section "wiki") .Params.sense -}}
+  {{- $text := resources.FromString (printf "agent/%s/wiki/%s.md" .Lang .Params.sense) (partial "agent/wiki.html" .) -}}
+  <link rel="alternate" type="text/markdown" title="Wiki Markdown" href="{{ $text.Permalink }}">
 {{- end -}}

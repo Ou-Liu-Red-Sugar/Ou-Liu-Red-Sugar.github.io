@@ -183,7 +183,11 @@ async function fieldnotes(page) {
   assert(await page.locator("#MSFT .fn-calc").isVisible());
   assert.equal(await year.locator("button").getAttribute("aria-pressed"), "true");
   await visit(page, "/en/fieldnotes/#stock-MSFT");
+  // Loading the company tree resolves the legacy anchor and its status filter.
+  // Fonts can be ready before the tree's data request completes in WebKit.
+  await page.locator('[data-tree][data-ready="true"]').waitFor({state:"attached"});
   const selected = page.url().slice(origin.length);
+  assert.equal(new URL(page.url()).hash, "#stock-MSFT");
   await toWiki(page, "lease-accounting", false);
   await checkReturn(page, selected);
   assert(await page.locator(".ft-note .wk-term").isVisible());

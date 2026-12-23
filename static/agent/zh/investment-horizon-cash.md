@@ -4,113 +4,18 @@
 
 Entry: zh-investment-horizon-cash | Node: NB-A02 | Language: zh | Editorial revision: 2026-11-26
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/investment-horizon-cash.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇用简明版建立用钱时间与投资期限的关系，详细版保留计算口径。VOO 数据采用 Yahoo Finance 调整后收盘价（含分红与拆股调整），样本 2015-12-31 至 2025-12-31，属事后数据，不作预测。主要数字：2021-12-31 至 2022-12-30 含分红约 −18.2%，10,000 美元约剩 8,183；一年持有期约 14% 亏损（2,266 个起点中 318 个）、最差约 −20.3%（2019-03-21 至 2020-03-23，起点加一年落在周末，取其后首个交易日，即 2020 年 3 月低点）；2020-02-19 至 03-23 约 −34%，8 月恢复；2022-01-03 高点至 10-12 低点约 −24.5%，2023-12-13 恢复；五年期在样本内全部上涨，不能推广为保证。被迫卖出比较：全部买入并在 2022 年底卖出 2,000 美元，2025 年底约 11,500；预留 2,000 现金、8,000 买入，约 12,177。借款周转为教学设定：8% 年利率，2023-12-29 还 2,160，剩约 8,177，2025 年底约 12,040；若价格停在 2022 年底水平，还款后约 6,023，比直接卖出少约 160。现金工具、债券和期权的细节分别属于按需专题；保证金约束在《亏损、波动与持有能力》继续展开。不给出具体配置比例或投资建议。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [用钱的时间与投资期限](https://ou-liu-red-sugar.github.io/agent/zh/read/investment-horizon-cash/nb-a02-horizon.md)
+- [按用途给资金分层](https://ou-liu-red-sugar.github.io/agent/zh/read/investment-horizon-cash/nb-a02-layers.md)
+- [变现时间与付款日的金额](https://ou-liu-red-sugar.github.io/agent/zh/read/investment-horizon-cash/nb-a02-liquidity.md)
+- [被迫卖出的代价](https://ou-liu-red-sugar.github.io/agent/zh/read/investment-horizon-cash/nb-a02-forced.md)
+- [借钱周转与还款日](https://ou-liu-red-sugar.github.io/agent/zh/read/investment-horizon-cash/nb-a02-borrowing.md)
+- [把期限放回整体资金](https://ou-liu-red-sugar.github.io/agent/zh/read/investment-horizon-cash/nb-a02-plan.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-a04-voo-data-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://finance.yahoo.com/quote/VOO/history/"
-      },
-      "required_unit": {
-        "locator": "Yahoo Finance：VOO 历史行情，调整后收盘价；2021-12-31、2022-12-30、2023-12-29、2025-12-31 及 2020、2022 年高低点。每日输入见 /notebook/compounding/voo-daily.csv。",
-        "scope": "Yahoo Finance：VOO 历史行情，调整后收盘价；2021-12-31、2022-12-30、2023-12-29、2025-12-31 及 2020、2022 年高低点。每日输入见 /notebook/compounding/voo-daily.csv。",
-        "purpose": "核对本篇采用的 VOO 行情、交收时间与资金规则。"
-      },
-      "title": "Yahoo Finance：VOO 历史行情",
-      "authors": [
-        "Yahoo Finance"
-      ],
-      "version": "本篇核对日期：2026-09-26；历史期间见正文脚注"
-    },
-    {
-      "source_id": "nb-a02-source-settlement",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin"
-      },
-      "required_unit": {
-        "locator": "SEC：New “T+1” Settlement Cycle – What Investors Need To Know，2024-03-27，What is Settlement?",
-        "scope": "SEC：New “T+1” Settlement Cycle – What Investors Need To Know，2024-03-27，What is Settlement?",
-        "purpose": "核对本篇采用的 VOO 行情、交收时间与资金规则。"
-      },
-      "title": "SEC：New T+1 Settlement Cycle – What Investors Need To Know",
-      "authors": [
-        "SEC Office of Investor Education and Advocacy"
-      ],
-      "version": "本篇实际阅读日期：2026-09-24"
-    },
-    {
-      "source_id": "nb-b03-cash-account-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.fidelity.com/trading/faqs-about-account"
-      },
-      "required_unit": {
-        "locator": "Fidelity：About Your Account，现金账户已交收资金与可提款余额。",
-        "scope": "Fidelity：About Your Account，现金账户已交收资金与可提款余额。",
-        "purpose": "核对本篇采用的 VOO 行情、交收时间与资金规则。"
-      },
-      "title": "Fidelity：About Your Account",
-      "authors": [
-        "Fidelity"
-      ],
-      "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文"
-    },
-    {
-      "source_id": "nb-b03-cash-account-2",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.fidelity.com/trading/faqs-trading-restrictions"
-      },
-      "required_unit": {
-        "locator": "Fidelity：Trading Restrictions，现金账户用未交收卖款交易的限制。",
-        "scope": "Fidelity：Trading Restrictions，现金账户用未交收卖款交易的限制。",
-        "purpose": "核对本篇采用的 VOO 行情、交收时间与资金规则。"
-      },
-      "title": "Trading Restrictions",
-      "authors": [
-        "Trading Restrictions"
-      ],
-      "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文"
-    },
-    {
-      "source_id": "nb-a03-source-margin-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.finra.org/investors/investing/investment-accounts/brokerage-accounts"
-      },
-      "required_unit": {
-        "locator": "FINRA：Brokerage Accounts，Margin Requirements、Firm Practices、Know Before You Trade。",
-        "scope": "FINRA：Brokerage Accounts，Margin Requirements、Firm Practices、Know Before You Trade。",
-        "purpose": "核对本篇采用的 VOO 行情、交收时间与资金规则。"
-      },
-      "title": "FINRA：Brokerage Accounts",
-      "authors": [
-        "FINRA"
-      ],
-      "version": "本篇查阅日期：2026-09-25；历史事实日期见采用范围"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/period-cash.css">
@@ -289,6 +194,114 @@ This is reference material for the learner's current request. Use the supplied e
 [^cash-account]: [Fidelity：About Your Account](https://www.fidelity.com/trading/faqs-about-account) 与 [Trading Restrictions](https://www.fidelity.com/trading/faqs-trading-restrictions)，现金账户已交收资金、可交易与可提款余额的不同用途。
 [^margin]: [FINRA：Brokerage Accounts](https://www.finra.org/investors/investing/investment-accounts/brokerage-accounts)，Margin Requirements、Firm Practices、Know Before You Trade。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇用简明版建立用钱时间与投资期限的关系，详细版保留计算口径。VOO 数据采用 Yahoo Finance 调整后收盘价（含分红与拆股调整），样本 2015-12-31 至 2025-12-31，属事后数据，不作预测。主要数字：2021-12-31 至 2022-12-30 含分红约 −18.2%，10,000 美元约剩 8,183；一年持有期约 14% 亏损（2,266 个起点中 318 个）、最差约 −20.3%（2019-03-21 至 2020-03-23，起点加一年落在周末，取其后首个交易日，即 2020 年 3 月低点）；2020-02-19 至 03-23 约 −34%，8 月恢复；2022-01-03 高点至 10-12 低点约 −24.5%，2023-12-13 恢复；五年期在样本内全部上涨，不能推广为保证。被迫卖出比较：全部买入并在 2022 年底卖出 2,000 美元，2025 年底约 11,500；预留 2,000 现金、8,000 买入，约 12,177。借款周转为教学设定：8% 年利率，2023-12-29 还 2,160，剩约 8,177，2025 年底约 12,040；若价格停在 2022 年底水平，还款后约 6,023，比直接卖出少约 160。现金工具、债券和期权的细节分别属于按需专题；保证金约束在《亏损、波动与持有能力》继续展开。不给出具体配置比例或投资建议。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-a04-voo-data-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://finance.yahoo.com/quote/VOO/history/"
+      },
+      "required_unit": {
+        "locator": "Yahoo Finance：VOO 历史行情，调整后收盘价；2021-12-31、2022-12-30、2023-12-29、2025-12-31 及 2020、2022 年高低点。每日输入见 /notebook/compounding/voo-daily.csv。",
+        "scope": "Yahoo Finance：VOO 历史行情，调整后收盘价；2021-12-31、2022-12-30、2023-12-29、2025-12-31 及 2020、2022 年高低点。每日输入见 /notebook/compounding/voo-daily.csv。",
+        "purpose": "核对本篇采用的 VOO 行情、交收时间与资金规则。"
+      },
+      "title": "Yahoo Finance：VOO 历史行情",
+      "authors": [
+        "Yahoo Finance"
+      ],
+      "version": "本篇核对日期：2026-09-26；历史期间见正文脚注"
+    },
+    {
+      "source_id": "nb-a02-source-settlement",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin"
+      },
+      "required_unit": {
+        "locator": "SEC：New “T+1” Settlement Cycle – What Investors Need To Know，2024-03-27，What is Settlement?",
+        "scope": "SEC：New “T+1” Settlement Cycle – What Investors Need To Know，2024-03-27，What is Settlement?",
+        "purpose": "核对本篇采用的 VOO 行情、交收时间与资金规则。"
+      },
+      "title": "SEC：New T+1 Settlement Cycle – What Investors Need To Know",
+      "authors": [
+        "SEC Office of Investor Education and Advocacy"
+      ],
+      "version": "本篇实际阅读日期：2026-09-24"
+    },
+    {
+      "source_id": "nb-b03-cash-account-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.fidelity.com/trading/faqs-about-account"
+      },
+      "required_unit": {
+        "locator": "Fidelity：About Your Account，现金账户已交收资金与可提款余额。",
+        "scope": "Fidelity：About Your Account，现金账户已交收资金与可提款余额。",
+        "purpose": "核对本篇采用的 VOO 行情、交收时间与资金规则。"
+      },
+      "title": "Fidelity：About Your Account",
+      "authors": [
+        "Fidelity"
+      ],
+      "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文"
+    },
+    {
+      "source_id": "nb-b03-cash-account-2",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.fidelity.com/trading/faqs-trading-restrictions"
+      },
+      "required_unit": {
+        "locator": "Fidelity：Trading Restrictions，现金账户用未交收卖款交易的限制。",
+        "scope": "Fidelity：Trading Restrictions，现金账户用未交收卖款交易的限制。",
+        "purpose": "核对本篇采用的 VOO 行情、交收时间与资金规则。"
+      },
+      "title": "Trading Restrictions",
+      "authors": [
+        "Trading Restrictions"
+      ],
+      "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文"
+    },
+    {
+      "source_id": "nb-a03-source-margin-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.finra.org/investors/investing/investment-accounts/brokerage-accounts"
+      },
+      "required_unit": {
+        "locator": "FINRA：Brokerage Accounts，Margin Requirements、Firm Practices、Know Before You Trade。",
+        "scope": "FINRA：Brokerage Accounts，Margin Requirements、Firm Practices、Know Before You Trade。",
+        "purpose": "核对本篇采用的 VOO 行情、交收时间与资金规则。"
+      },
+      "title": "FINRA：Brokerage Accounts",
+      "authors": [
+        "FINRA"
+      ],
+      "version": "本篇查阅日期：2026-09-25；历史事实日期见采用范围"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [SEC：New T+1 Settlement Cycle – What Investors Need To Know](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin): 成交与证券、款项正式交付的区别；本文不推广美国特定周期。

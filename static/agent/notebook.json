@@ -1,0 +1,2722 @@
+[
+ {
+  "node": "NB-A01",
+  "title": "Agent 时代的基本面投资",
+  "language": "zh",
+  "revised": "2026-11-29",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/investment-returns.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/investment-returns.md",
+  "sections": [
+   {
+    "id": "nb-a01-order",
+    "title": "从一则订单公告读起",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/investment-returns/nb-a01-order.md",
+    "citations": [
+     "gev-order",
+     "enbw-share",
+     "stocks"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/#nb-a01-order"
+   },
+   {
+    "id": "nb-a01-business",
+    "title": "企业与业务",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/investment-returns/nb-a01-business.md",
+    "citations": [
+     "stocks",
+     "gev-suppliers",
+     "gev-order",
+     "gev-annual"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/#nb-a01-business"
+   },
+   {
+    "id": "nb-a01-money",
+    "title": "收入、现金与每股所得",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/investment-returns/nb-a01-money.md",
+    "citations": [
+     "gev-annual",
+     "stocks"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/#nb-a01-money"
+   },
+   {
+    "id": "nb-a01-events",
+    "title": "事件、预期与市场计价",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/investment-returns/nb-a01-events.md",
+    "citations": [
+     "earnings",
+     "returns",
+     "bil",
+     "aqr-puts",
+     "universa-2020"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/#nb-a01-events"
+   },
+   {
+    "id": "nb-a01-agents",
+    "title": "Agent 辅助的持续研究",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/investment-returns/nb-a01-agents.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/#nb-a01-agents"
+   },
+   {
+    "id": "nb-a01-goals",
+    "title": "投资目标、流派版图与资金匹配",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/investment-returns/nb-a01-goals.md",
+    "citations": [
+     "quant-2007",
+     "bailey-1",
+     "bridgewater-aw",
+     "aqr-2012",
+     "buffett-1989",
+     "munger-1994",
+     "druck-wizards",
+     "druck-losttree"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/#nb-a01-goals"
+   },
+   {
+    "id": "nb-a01-assets",
+    "title": "主要资产与投资工具",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/investment-returns/nb-a01-assets.md",
+    "citations": [
+     "asset-overview",
+     "returns"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/#nb-a01-assets"
+   },
+   {
+    "id": "nb-a01-path",
+    "title": "这套笔记的路线",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/investment-returns/nb-a01-path.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/#nb-a01-path"
+   }
+  ]
+ },
+ {
+  "node": "NB-S01",
+  "title": "股票、公司与股价",
+  "language": "zh",
+  "revised": "2026-11-26",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/stocks-company-price.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/stocks-company-price.md",
+  "sections": [
+   {
+    "id": "nb-s01-ownership",
+    "title": "100 股 AAPL 意味着什么",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/stocks-company-price/nb-s01-ownership.md",
+    "citations": [
+     "stock",
+     "apple-shares",
+     "apple-business",
+     "apple-dividend"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/#nb-s01-ownership"
+   },
+   {
+    "id": "nb-s01-price",
+    "title": "股价、股数与市值",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/stocks-company-price/nb-s01-price.md",
+    "citations": [
+     "apple-price",
+     "apple-shares"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/#nb-s01-price"
+   },
+   {
+    "id": "nb-s01-expectations",
+    "title": "股价怎样形成",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/stocks-company-price/nb-s01-expectations.md",
+    "citations": [
+     "nvda-results"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/#nb-s01-expectations"
+   },
+   {
+    "id": "nb-s01-splits",
+    "title": "拆股与并股",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/stocks-company-price/nb-s01-splits.md",
+    "citations": [
+     "nvda-split",
+     "ge-reverse",
+     "split-liquidity",
+     "reverse-purpose"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/#nb-s01-splits"
+   },
+   {
+    "id": "nb-s01-separation",
+    "title": "公司分拆",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/stocks-company-price/nb-s01-separation.md",
+    "citations": [
+     "ge-spinoffs"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/#nb-s01-separation"
+   },
+   {
+    "id": "nb-s01-instruments",
+    "title": "交易载体与对应权益",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/stocks-company-price/nb-s01-instruments.md",
+    "citations": [
+     "adr",
+     "skhy",
+     "skhy-price",
+     "dtc"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/#nb-s01-instruments"
+   }
+  ]
+ },
+ {
+  "node": "NB-B01",
+  "title": "股票的类型、发行与交易形式",
+  "language": "zh",
+  "revised": "2026-11-26",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/stock-types-issuance-trading/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/stock-types-issuance-trading.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/stock-types-issuance-trading.md",
+  "sections": [
+   {
+    "id": "nb-b01-rights",
+    "title": "股份的类型与权利",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/stock-types-issuance-trading/nb-b01-rights.md",
+    "citations": [
+     "reddit-ipo",
+     "stock-types",
+     "alphabet"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/stock-types-issuance-trading/#nb-b01-rights"
+   },
+   {
+    "id": "nb-b01-issuance",
+    "title": "新股与旧股：发行和转手",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/stock-types-issuance-trading/nb-b01-issuance.md",
+    "citations": [
+     "reddit-ipo",
+     "ipo-trading"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/stock-types-issuance-trading/#nb-b01-issuance"
+   },
+   {
+    "id": "nb-b01-vesting",
+    "title": "员工股份：授予、归属与解禁",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/stock-types-issuance-trading/nb-b01-vesting.md",
+    "citations": [
+     "sbc",
+     "sbc-example",
+     "vesting-lockup",
+     "reddit-rsu",
+     "reddit-lockup",
+     "lockup"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/stock-types-issuance-trading/#nb-b01-vesting"
+   },
+   {
+    "id": "nb-b01-adr",
+    "title": "ADR 与存托安排",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/stock-types-issuance-trading/nb-b01-adr.md",
+    "citations": [
+     "adr",
+     "skhy",
+     "skhy-terms"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/stock-types-issuance-trading/#nb-b01-adr"
+   }
+  ]
+ },
+ {
+  "node": "NB-S02",
+  "title": "股东回报：分红、回购与增发",
+  "language": "zh",
+  "revised": "2026-11-26",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/shareholder-returns-buybacks-issuance.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/shareholder-returns-buybacks-issuance.md",
+  "sections": [
+   {
+    "id": "nb-s02-dividends-tax",
+    "title": "分红与除息",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/shareholder-returns-buybacks-issuance/nb-s02-dividends-tax.md",
+    "citations": [
+     "apple",
+     "dividends",
+     "tax"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-dividends-tax"
+   },
+   {
+    "id": "nb-s02-buybacks",
+    "title": "回购与持股比例",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/shareholder-returns-buybacks-issuance/nb-s02-buybacks.md",
+    "citations": [
+     "tax",
+     "apple"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-buybacks"
+   },
+   {
+    "id": "nb-s02-issuance",
+    "title": "增发、稀释与新增资本",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/shareholder-returns-buybacks-issuance/nb-s02-issuance.md",
+    "citations": [
+     "alphabet-release",
+     "alphabet"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-issuance"
+   },
+   {
+    "id": "nb-s02-price",
+    "title": "交易价格与每股价值",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/shareholder-returns-buybacks-issuance/nb-s02-price.md",
+    "citations": [
+     "berkshire",
+     "apple"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-price"
+   },
+   {
+    "id": "nb-s02-holding-return",
+    "title": "从公司动作看到持有结果",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/shareholder-returns-buybacks-issuance/nb-s02-holding-return.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-holding-return"
+   }
+  ]
+ },
+ {
+  "node": "NB-V01",
+  "title": "指数、基金与 ETF",
+  "language": "zh",
+  "revised": "2026-11-28",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/indices-funds-etfs.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/indices-funds-etfs.md",
+  "sections": [
+   {
+    "id": "nb-v01-index",
+    "title": "指数的定义与样本",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/indices-funds-etfs/nb-v01-index.md",
+    "citations": [
+     "voo-sheet",
+     "voo-prospectus",
+     "sp-method",
+     "msci",
+     "index-math"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/#nb-v01-index"
+   },
+   {
+    "id": "nb-v01-weights",
+    "title": "市值加权、等权与再平衡",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/indices-funds-etfs/nb-v01-weights.md",
+    "citations": [
+     "sp-method",
+     "equal",
+     "rsp"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/#nb-v01-weights"
+   },
+   {
+    "id": "nb-v01-nav",
+    "title": "基金份额与净值",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/indices-funds-etfs/nb-v01-nav.md",
+    "citations": [
+     "nav"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/#nb-v01-nav"
+   },
+   {
+    "id": "nb-v01-trading",
+    "title": "场内买卖与场外申赎",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/indices-funds-etfs/nb-v01-trading.md",
+    "citations": [
+     "fund-structure",
+     "etf"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/#nb-v01-trading"
+   },
+   {
+    "id": "nb-v01-management",
+    "title": "指数跟踪、主动管理与主题投资",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/indices-funds-etfs/nb-v01-management.md",
+    "citations": [
+     "rsp",
+     "urth",
+     "cgdv",
+     "sox",
+     "soxq",
+     "roundhill"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/#nb-v01-management"
+   },
+   {
+    "id": "nb-v01-fees",
+    "title": "基金费用与投资者所得",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/indices-funds-etfs/nb-v01-fees.md",
+    "citations": [
+     "fee-rules",
+     "voo-prospectus",
+     "cgdv",
+     "chat-fee",
+     "voo-sheet",
+     "aivsx",
+     "vanguard-fees"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/#nb-v01-fees"
+   }
+  ]
+ },
+ {
+  "node": "NB-B02",
+  "title": "报价、订单与实际成交",
+  "language": "zh",
+  "revised": "2026-11-28",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/quotes-orders-execution.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/quotes-orders-execution.md",
+  "sections": [
+   {
+    "id": "nb-b02-quotes",
+    "title": "报价、盘口与流动性",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/quotes-orders-execution/nb-b02-quotes.md",
+    "citations": [
+     "aug24",
+     "quotes"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/#nb-b02-quotes"
+   },
+   {
+    "id": "nb-b02-orders",
+    "title": "常见订单与挂单结构",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/quotes-orders-execution/nb-b02-orders.md",
+    "citations": [
+     "orders",
+     "liquidity",
+     "aug24",
+     "time",
+     "stop",
+     "linked"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/#nb-b02-orders"
+   },
+   {
+    "id": "nb-b02-settlement",
+    "title": "成交对手、交易成本与交收",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/quotes-orders-execution/nb-b02-settlement.md",
+    "citations": [
+     "makers",
+     "settlement",
+     "cash-account"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/#nb-b02-settlement"
+   }
+  ]
+ },
+ {
+  "node": "NB-A04",
+  "title": "复利、通胀与机会成本",
+  "language": "zh",
+  "revised": "2026-11-28",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/compounding-inflation-opportunity-cost.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/compounding-inflation-opportunity-cost.md",
+  "sections": [
+   {
+    "id": "nb-a04-compounding",
+    "title": "复利世界与回报的累积",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/compounding-inflation-opportunity-cost/nb-a04-compounding.md",
+    "citations": [
+     "voo-data",
+     "cpi",
+     "buffett-1989",
+     "buffett-2022",
+     "compound",
+     "voo",
+     "voo-adjustment"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/#nb-a04-compounding"
+   },
+   {
+    "id": "nb-a04-purchasing-power",
+    "title": "净所得与实际购买力",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/compounding-inflation-opportunity-cost/nb-a04-purchasing-power.md",
+    "citations": [
+     "fees",
+     "cpi",
+     "fed"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/#nb-a04-purchasing-power"
+   },
+   {
+    "id": "nb-a04-opportunity-cost",
+    "title": "机会成本与风险补偿",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/compounding-inflation-opportunity-cost/nb-a04-opportunity-cost.md",
+    "citations": [
+     "bill",
+     "voo-data",
+     "sharpe"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/#nb-a04-opportunity-cost"
+   }
+  ]
+ },
+ {
+  "node": "NB-A02",
+  "title": "投资期限与现金需要",
+  "language": "zh",
+  "revised": "2026-11-26",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/investment-horizon-cash.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/investment-horizon-cash.md",
+  "sections": [
+   {
+    "id": "nb-a02-horizon",
+    "title": "用钱的时间与投资期限",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/investment-horizon-cash/nb-a02-horizon.md",
+    "citations": [
+     "voo-data"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/#nb-a02-horizon"
+   },
+   {
+    "id": "nb-a02-layers",
+    "title": "按用途给资金分层",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/investment-horizon-cash/nb-a02-layers.md",
+    "citations": [
+     "voo-data"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/#nb-a02-layers"
+   },
+   {
+    "id": "nb-a02-liquidity",
+    "title": "变现时间与付款日的金额",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/investment-horizon-cash/nb-a02-liquidity.md",
+    "citations": [
+     "settlement",
+     "cash-account"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/#nb-a02-liquidity"
+   },
+   {
+    "id": "nb-a02-forced",
+    "title": "被迫卖出的代价",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/investment-horizon-cash/nb-a02-forced.md",
+    "citations": [
+     "voo-data"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/#nb-a02-forced"
+   },
+   {
+    "id": "nb-a02-borrowing",
+    "title": "借钱周转与还款日",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/investment-horizon-cash/nb-a02-borrowing.md",
+    "citations": [
+     "voo-data",
+     "margin"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/#nb-a02-borrowing"
+   },
+   {
+    "id": "nb-a02-plan",
+    "title": "把期限放回整体资金",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/investment-horizon-cash/nb-a02-plan.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/#nb-a02-plan"
+   }
+  ]
+ },
+ {
+  "node": "NB-A03",
+  "title": "亏损、波动与持有能力",
+  "language": "zh",
+  "revised": "2026-11-28",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/loss-volatility-holding-capacity.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/loss-volatility-holding-capacity.md",
+  "sections": [
+   {
+    "id": "nb-a03-loss",
+    "title": "亏损与回本预期",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/loss-volatility-holding-capacity/nb-a03-loss.md",
+    "citations": [
+     "prices-fisv",
+     "ticker"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/#nb-a03-loss"
+   },
+   {
+    "id": "nb-a03-industry",
+    "title": "行业参照与两种结果",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/loss-volatility-holding-capacity/nb-a03-industry.md",
+    "citations": [
+     "wsj",
+     "prices-ko",
+     "ipay",
+     "prices-fisv"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/#nb-a03-industry"
+   },
+   {
+    "id": "nb-a03-risk-reward",
+    "title": "基本面变化与 Risk-Reward",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/loss-volatility-holding-capacity/nb-a03-risk-reward.md",
+    "citations": [
+     "ko-results",
+     "fiserv-q2",
+     "fiserv-q3",
+     "fiserv-2026"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/#nb-a03-risk-reward"
+   },
+   {
+    "id": "nb-a03-repricing",
+    "title": "交易心理与重新定价",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/loss-volatility-holding-capacity/nb-a03-repricing.md",
+    "citations": [
+     "msft-results",
+     "msft-prices"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/#nb-a03-repricing"
+   },
+   {
+    "id": "nb-a03-capacity",
+    "title": "资金、心态与持有能力",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/loss-volatility-holding-capacity/nb-a03-capacity.md",
+    "citations": [
+     "margin"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/#nb-a03-capacity"
+   }
+  ]
+ },
+ {
+  "node": "NB-P01",
+  "title": "投资组合：分散、多资产与风险制衡",
+  "language": "zh",
+  "revised": "2026-11-27",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/portfolio-diversification-hedging.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/portfolio-diversification-hedging.md",
+  "sections": [
+   {
+    "id": "nb-p01-sizing",
+    "title": "持仓理由、赔率与仓位大小",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-diversification-hedging/nb-p01-sizing.md",
+    "citations": [
+     "prices",
+     "tlt",
+     "sec-alloc",
+     "druck-wizards",
+     "druck-losttree"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/#nb-p01-sizing"
+   },
+   {
+    "id": "nb-p01-overlap",
+    "title": "穿透重叠：代码多不等于分散",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-diversification-hedging/nb-p01-overlap.md",
+    "citations": [
+     "voo-sheet",
+     "finra-div"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/#nb-p01-overlap"
+   },
+   {
+    "id": "nb-p01-multi-asset",
+    "title": "跨资产制衡与相关性翻转",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-diversification-hedging/nb-p01-multi-asset.md",
+    "citations": [
+     "sec-alloc",
+     "finra-div",
+     "druck-losttree",
+     "bil",
+     "tlt",
+     "hyg",
+     "gld",
+     "dbc",
+     "prices"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/#nb-p01-multi-asset"
+   },
+   {
+    "id": "nb-p01-hedges",
+    "title": "合约级对冲：期货、期权与 CDS",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-diversification-hedging/nb-p01-hedges.md",
+    "citations": [
+     "contracts",
+     "cds-fed",
+     "cds-sec",
+     "hyg"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/#nb-p01-hedges"
+   },
+   {
+    "id": "nb-p01-cash-rebalance",
+    "title": "组合里的现金与再平衡",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-diversification-hedging/nb-p01-cash-rebalance.md",
+    "citations": [
+     "sec-alloc"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/#nb-p01-cash-rebalance"
+   }
+  ]
+ },
+ {
+  "node": "NB-D01",
+  "title": "客户、产品与收费方式",
+  "language": "zh",
+  "revised": "2026-11-28",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/customers-products-pricing.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/customers-products-pricing.md",
+  "sections": [
+   {
+    "id": "nb-d01-business",
+    "title": "使用者、采购者与付款者",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-business.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-business"
+   },
+   {
+    "id": "nb-d01-consumer-story",
+    "title": "消费品与零售：商品、渠道与库存",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-consumer-story.md",
+    "citations": [
+     "nke",
+     "wmt"
+    ],
+    "branch": "consumer",
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-consumer-story"
+   },
+   {
+    "id": "nb-d01-software-story",
+    "title": "软件与云服务：使用、许可与账单",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-software-story.md",
+    "citations": [
+     "msft",
+     "msft-fy26",
+     "aws",
+     "amzn-fy25",
+     "netflix",
+     "talen",
+     "cma"
+    ],
+    "branch": "software",
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-software-story"
+   },
+   {
+    "id": "nb-d01-platform-story",
+    "title": "互联网平台与广告：参与者与付款关系",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-platform-story.md",
+    "citations": [
+     "seller",
+     "amzn-fy25",
+     "alphabet",
+     "bkng"
+    ],
+    "branch": "platform",
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-platform-story"
+   },
+   {
+    "id": "nb-d01-semiconductor-story",
+    "title": "半导体与硬件：生产、交付与使用",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-semiconductor-story.md",
+    "citations": [
+     "nvda",
+     "tsmc",
+     "tsm-20f",
+     "asml",
+     "asml-20f",
+     "coreweave",
+     "aws-gpu",
+     "kgi"
+    ],
+    "branch": "semiconductor",
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-semiconductor-story"
+   },
+   {
+    "id": "nb-d01-industrial-story",
+    "title": "工业设备与工程服务：从安装到持续运行",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-industrial-story.md",
+    "citations": [
+     "otis",
+     "fluor",
+     "gev"
+    ],
+    "branch": "industrial",
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-industrial-story"
+   },
+   {
+    "id": "nb-d01-healthcare-story",
+    "title": "医药与医疗服务：采用、采购与支付",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-healthcare-story.md",
+    "citations": [
+     "jnj",
+     "isrg",
+     "hca",
+     "hca-10k"
+    ],
+    "branch": "healthcare",
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-healthcare-story"
+   },
+   {
+    "id": "nb-d01-finance-story",
+    "title": "银行、支付与保险：资金与未来承诺",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-finance-story.md",
+    "citations": [
+     "jpm",
+     "jpm-10k",
+     "visa",
+     "chubb"
+    ],
+    "branch": "finance",
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-finance-story"
+   },
+   {
+    "id": "nb-d01-energy-story",
+    "title": "能源与原材料：商品、加工与输运",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-energy-story.md",
+    "citations": [
+     "xom",
+     "xom-10k",
+     "kmi",
+     "kmi-10k",
+     "wic"
+    ],
+    "branch": "energy",
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-energy-story"
+   },
+   {
+    "id": "nb-d01-evidence",
+    "title": "需求判断与证据核对",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-evidence.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-evidence"
+   }
+  ]
+ },
+ {
+  "node": "NB-D02",
+  "title": "收入增长与市场预期",
+  "language": "zh",
+  "revised": "2026-11-28",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-growth-expectations.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/revenue-growth-expectations.md",
+  "sections": [
+   {
+    "id": "nb-d02-drivers",
+    "title": "销量、净价与产品组合",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-drivers.md",
+    "citations": [
+     "ko-growth"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-drivers"
+   },
+   {
+    "id": "nb-d02-consumer-story",
+    "title": "消费品与零售：销量与组合",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-consumer-story.md",
+    "citations": [
+     "nke",
+     "ko-growth",
+     "wmt"
+    ],
+    "branch": "consumer",
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-consumer-story"
+   },
+   {
+    "id": "nb-d02-software-story",
+    "title": "软件与云服务：新增客户与原有客户",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-software-story.md",
+    "citations": [
+     "snow",
+     "msft-fy26"
+    ],
+    "branch": "software",
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-software-story"
+   },
+   {
+    "id": "nb-d02-platform-story",
+    "title": "互联网平台与广告：交易与收费",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-platform-story.md",
+    "citations": [
+     "alphabet",
+     "amzn-fy25",
+     "bkng"
+    ],
+    "branch": "platform",
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-platform-story"
+   },
+   {
+    "id": "nb-d02-semiconductor-story",
+    "title": "半导体与硬件：交付量与产品结构",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-semiconductor-story.md",
+    "citations": [
+     "asml-20f",
+     "nvda",
+     "mrvl"
+    ],
+    "branch": "semiconductor",
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-semiconductor-story"
+   },
+   {
+    "id": "nb-d02-industrial-story",
+    "title": "工业设备与工程服务：订单与履约",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-industrial-story.md",
+    "citations": [
+     "otis",
+     "otis-call"
+    ],
+    "branch": "industrial",
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-industrial-story"
+   },
+   {
+    "id": "nb-d02-healthcare-story",
+    "title": "医药与医疗服务：采用与支付",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-healthcare-story.md",
+    "citations": [
+     "jnj",
+     "isrg",
+     "hca"
+    ],
+    "branch": "healthcare",
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-healthcare-story"
+   },
+   {
+    "id": "nb-d02-finance-story",
+    "title": "银行、支付与保险：规模与收费",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-finance-story.md",
+    "citations": [
+     "jpm",
+     "visa",
+     "chubb"
+    ],
+    "branch": "finance",
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-finance-story"
+   },
+   {
+    "id": "nb-d02-energy-story",
+    "title": "能源与原材料：销量、售价与服务",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-energy-story.md",
+    "citations": [
+     "xom",
+     "xom-10k",
+     "kmi",
+     "wic"
+    ],
+    "branch": "energy",
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-energy-story"
+   },
+   {
+    "id": "nb-d02-comparison",
+    "title": "增长的期间与比较口径",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-comparison.md",
+    "citations": [
+     "ko-growth",
+     "snow"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-comparison"
+   },
+   {
+    "id": "nb-d02-expectations",
+    "title": "增长预期与事件报价",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-expectations.md",
+    "citations": [
+     "pm",
+     "mrvl-base",
+     "pm-history",
+     "mrvl",
+     "mrvl-outlook"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-expectations"
+   },
+   {
+    "id": "nb-d02-price-in",
+    "title": "股价对应的增长要求",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-price-in.md",
+    "citations": [
+     "ko-base",
+     "dbs"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-price-in"
+   },
+   {
+    "id": "nb-d02-next",
+    "title": "从增长到盈利",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-next.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-next"
+   }
+  ]
+ },
+ {
+  "node": "NB-E01",
+  "title": "三张财报与经营活动",
+  "language": "zh",
+  "revised": "2026-12-08",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/three-financial-statements.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/three-financial-statements.md",
+  "sections": [
+   {
+    "id": "nb-e01-three-statements",
+    "title": "三张报表的分工：时点快照与期间录像",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/three-financial-statements/nb-e01-three-statements.md",
+    "citations": [
+     "sec-guide"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/#nb-e01-three-statements"
+   },
+   {
+    "id": "nb-e01-walkthrough",
+    "title": "跟随一家简化制造厂：六笔交易同步改写三张表",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/three-financial-statements/nb-e01-walkthrough.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/#nb-e01-walkthrough"
+   },
+   {
+    "id": "nb-e01-cash-flows",
+    "title": "经营、投资与融资现金流：真实财报里的两种背离",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/three-financial-statements/nb-e01-cash-flows.md",
+    "citations": [
+     "msft-fy26",
+     "ko-fy25"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/#nb-e01-cash-flows"
+   },
+   {
+    "id": "nb-e01-fiscal-calendar",
+    "title": "财年、自然年、季度编号与报告时滞",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/three-financial-statements/nb-e01-fiscal-calendar.md",
+    "citations": [
+     "sec-deadlines",
+     "nvda-fy26"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/#nb-e01-fiscal-calendar"
+   }
+  ]
+ },
+ {
+  "node": "NB-E02",
+  "title": "收入、回款与营运资本",
+  "language": "zh",
+  "revised": "2026-12-08",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-collections-working-capital.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/revenue-collections-working-capital.md",
+  "sections": [
+   {
+    "id": "nb-e02-working-capital-cycle",
+    "title": "从赊购到回款：净营运资本与四把周转标尺",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-collections-working-capital/nb-e02-working-capital-cycle.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/#nb-e02-working-capital-cycle"
+   },
+   {
+    "id": "nb-e02-growth-cash-lab",
+    "title": "正营运资本与负营运资本：增长怎样反向牵动现金",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-collections-working-capital/nb-e02-growth-cash-lab.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/#nb-e02-growth-cash-lab"
+   },
+   {
+    "id": "nb-e02-real-10k",
+    "title": "真实 10-K 对照：NVDA、COST 与 MSFT 的三种资金结构",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-collections-working-capital/nb-e02-real-10k.md",
+    "citations": [
+     "nvda-fy26",
+     "cost-fy26",
+     "wmt-fy26",
+     "msft-fy26",
+     "msft-10k-fy26",
+     "snow-fy26",
+     "msft-q1fy27"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/#nb-e02-real-10k"
+   },
+   {
+    "id": "nb-e02-reversal-risk",
+    "title": "退坡与周期反转：营运资本怎样从助力变成反噬",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-collections-working-capital/nb-e02-reversal-risk.md",
+    "citations": [
+     "tgt-fy25",
+     "nvda-fy26",
+     "nvda-q2fy24"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/#nb-e02-reversal-risk"
+   }
+  ]
+ },
+ {
+  "node": "NB-E03",
+  "title": "利润、资本开支与现金",
+  "language": "zh",
+  "revised": "2026-12-08",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/profit-capex-cash.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/profit-capex-cash.md",
+  "sections": [
+   {
+    "id": "nb-e03-capex-da",
+    "title": "利润、折旧摊销与真实现金支出",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/profit-capex-cash/nb-e03-capex-da.md",
+    "citations": [
+     "msft-fy26",
+     "munger-2003",
+     "msft-10k",
+     "tsmc-20f",
+     "att-10k"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/#nb-e03-capex-da"
+   },
+   {
+    "id": "nb-e03-four-rulers",
+    "title": "EBIT、EBITDA、Owner Earnings 与 FCF：定义、桥接与适用边界",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/profit-capex-cash/nb-e03-four-rulers.md",
+    "citations": [
+     "buffett-2000",
+     "munger-2003",
+     "buffett-1986",
+     "tsmc-20f",
+     "ko-fy25"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/#nb-e03-four-rulers"
+   },
+   {
+    "id": "nb-e03-capex-split",
+    "title": "维持性投入与扩张性投入：四把尺子怎样背离",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/profit-capex-cash/nb-e03-capex-split.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/#nb-e03-capex-split"
+   },
+   {
+    "id": "nb-e03-sec-contrast",
+    "title": "真实 SEC 财报对照：轻资产、存量更新与重资本扩产",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/profit-capex-cash/nb-e03-sec-contrast.md",
+    "citations": [
+     "ko-fy25",
+     "att-10k",
+     "msft-fy26",
+     "tsmc-20f"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/#nb-e03-sec-contrast"
+   }
+  ]
+ },
+ {
+  "node": "NB-D03",
+  "title": "成本结构与经营杠杆",
+  "language": "zh",
+  "revised": "2026-11-27",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/cost-structure-operating-leverage.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/cost-structure-operating-leverage.md",
+  "sections": [
+   {
+    "id": "nb-d03-cost-split",
+    "title": "从营业收入到营业利润：成本怎样分流",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/cost-structure-operating-leverage/nb-d03-cost-split.md",
+    "citations": [
+     "tsmc-20f",
+     "intc-fy25"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/#nb-d03-cost-split"
+   },
+   {
+    "id": "nb-d03-capacity-leverage",
+    "title": "产能利用、增量贡献与双向杠杆",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/cost-structure-operating-leverage/nb-d03-capacity-leverage.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/#nb-d03-capacity-leverage"
+   },
+   {
+    "id": "nb-d03-real-cases",
+    "title": "三家上市公司的真实对照",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/cost-structure-operating-leverage/nb-d03-real-cases.md",
+    "citations": [
+     "tsmc-20f",
+     "intc-fy25",
+     "cost-10k"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/#nb-d03-real-cases"
+   },
+   {
+    "id": "nb-d03-step-supply",
+    "title": "规模扩大后的阶梯费用与供给端约束",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/cost-structure-operating-leverage/nb-d03-step-supply.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/#nb-d03-step-supply"
+   },
+   {
+    "id": "nb-d03-filing-clues",
+    "title": "在财报里辨认真实成本结构的实用边界",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/cost-structure-operating-leverage/nb-d03-filing-clues.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/#nb-d03-filing-clues"
+   }
+  ]
+ },
+ {
+  "node": "NB-D04",
+  "title": "竞争、定价权与替代",
+  "language": "zh",
+  "revised": "2026-11-29",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/competition-pricing-power-substitution/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/competition-pricing-power-substitution.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/competition-pricing-power-substitution.md",
+  "sections": [
+   {
+    "id": "nb-d04-job-tco",
+    "title": "定价权的天花板：客户任务与全生命周期成本",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/competition-pricing-power-substitution/nb-d04-job-tco.md",
+    "citations": [
+     "otis-10k"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/competition-pricing-power-substitution/#nb-d04-job-tco"
+   },
+   {
+    "id": "nb-d04-switching-selfbuild",
+    "title": "切换摩擦、装机锁定与大客户自研反制",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/competition-pricing-power-substitution/nb-d04-switching-selfbuild.md",
+    "citations": [
+     "cma-cloud",
+     "isrg-10k",
+     "asml-20f",
+     "nvda-10k",
+     "avgo-10q",
+     "googl-10q",
+     "amzn-10k"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/competition-pricing-power-substitution/#nb-d04-switching-selfbuild"
+   },
+   {
+    "id": "nb-d04-scarcity-vs-moat",
+    "title": "短期紧缺溢价 vs. 跨周期长期定价权",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/competition-pricing-power-substitution/nb-d04-scarcity-vs-moat.md",
+    "citations": [
+     "mu-10k",
+     "tsm-20f",
+     "intc-fy25",
+     "ko-10k"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/competition-pricing-power-substitution/#nb-d04-scarcity-vs-moat"
+   },
+   {
+    "id": "nb-d04-nonprice-evidence",
+    "title": "壁垒松动前兆：四类可核验的非价格证据",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/competition-pricing-power-substitution/nb-d04-nonprice-evidence.md",
+    "citations": [
+     "snow-10q"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/competition-pricing-power-substitution/#nb-d04-nonprice-evidence"
+   }
+  ]
+ },
+ {
+  "node": "NB-D05",
+  "title": "上下游分工与利润分配",
+  "language": "zh",
+  "revised": "2026-12-08",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/value-chain-profit-allocation.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/value-chain-profit-allocation.md",
+  "sections": [
+   {
+    "id": "nb-d05-margin-pool",
+    "title": "利润池为什么停在少数卡位",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/value-chain-profit-allocation/nb-d05-margin-pool.md",
+    "citations": [
+     "csco-10k",
+     "googl-10q"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/#nb-d05-margin-pool"
+   },
+   {
+    "id": "nb-d05-advances-ocf",
+    "title": "预收款与合同负债：现金流怎样提前 1–4 季转移",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/value-chain-profit-allocation/nb-d05-advances-ocf.md",
+    "citations": [
+     "e02-wc",
+     "tsm-6k",
+     "orcl-10q",
+     "crwv-10q"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/#nb-d05-advances-ocf"
+   },
+   {
+    "id": "nb-d05-guarantees-vendor",
+    "title": "表外担保与厂商融资：下游资金风险怎样逆向回流",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/value-chain-profit-allocation/nb-d05-guarantees-vendor.md",
+    "citations": [
+     "nvda-8k",
+     "avgo-8k",
+     "dell-10q",
+     "amzn-10q",
+     "nvda-10q"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/#nb-d05-guarantees-vendor"
+   },
+   {
+    "id": "nb-d05-boundaries",
+    "title": "判断边界：区分真壁垒与赊销兜底",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/value-chain-profit-allocation/nb-d05-boundaries.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/#nb-d05-boundaries"
+   }
+  ]
+ },
+ {
+  "node": "NB-D06",
+  "title": "需求、库存与产能周期",
+  "language": "zh",
+  "revised": "2026-11-29",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/demand-inventory-capacity-cycles.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/demand-inventory-capacity-cycles.md",
+  "sections": [
+   {
+    "id": "nb-d06-capex-vs-ratchet",
+    "title": "短周期服务器弹性与 1.34 万亿表外租赁棘轮",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/demand-inventory-capacity-cycles/nb-d06-capex-vs-ratchet.md",
+    "citations": [
+     "mu-10k-24",
+     "csco-10k",
+     "fred-z1",
+     "amzn-10q",
+     "googl-10q",
+     "meta-10q"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/#nb-d06-capex-vs-ratchet"
+   },
+   {
+    "id": "nb-d06-runway-tiers",
+    "title": "买方现金跑道分层：为什么不会同时踩刹车",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/demand-inventory-capacity-cycles/nb-d06-runway-tiers.md",
+    "citations": [
+     "fred-baa"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/#nb-d06-runway-tiers"
+   },
+   {
+    "id": "nb-d06-seller-lags",
+    "title": "卖方五层传导时滞（0–8 季）与双业务周期错位",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/demand-inventory-capacity-cycles/nb-d06-seller-lags.md",
+    "citations": [
+     "cat-10q",
+     "cmi-10q"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/#nb-d06-seller-lags"
+   },
+   {
+    "id": "nb-d06-measurement-falsification",
+    "title": "历史闭环对照与周期转折的先导信号",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/demand-inventory-capacity-cycles/nb-d06-measurement-falsification.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/#nb-d06-measurement-falsification"
+   }
+  ]
+ },
+ {
+  "node": "NB-D07",
+  "title": "技术创新与商业化",
+  "language": "zh",
+  "revised": "2026-11-29",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/tech-innovation-commercialization/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/tech-innovation-commercialization.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/tech-innovation-commercialization.md",
+  "sections": [
+   {
+    "id": "nb-d07-spec-vs-tco",
+    "title": "实验室参数不等于生意：单位经济平价关",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/tech-innovation-commercialization/nb-d07-spec-vs-tco.md",
+    "citations": [
+     "gev-order",
+     "enbw-phases"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/tech-innovation-commercialization/#nb-d07-spec-vs-tco"
+   },
+   {
+    "id": "nb-d07-yield-physical",
+    "title": "工程良率与物理卡口：最慢的一环决定放量速度",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/tech-innovation-commercialization/nb-d07-yield-physical.md",
+    "citations": [
+     "tsm-20f",
+     "asml-20f",
+     "talen-ppa",
+     "cat-10q",
+     "cmi-10q"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/tech-innovation-commercialization/#nb-d07-yield-physical"
+   },
+   {
+    "id": "nb-d07-capex-payback",
+    "title": "资本密度与折旧时钟：技术迭代太快为何反伤股东",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/tech-innovation-commercialization/nb-d07-capex-payback.md",
+    "citations": [
+     "amzn-10k",
+     "amzn-10q",
+     "googl-10k",
+     "cmi-10q"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/tech-innovation-commercialization/#nb-d07-capex-payback"
+   },
+   {
+    "id": "nb-d07-parallel-routes",
+    "title": "多路线并行与商业化一手证据分级",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/tech-innovation-commercialization/nb-d07-parallel-routes.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/tech-innovation-commercialization/#nb-d07-parallel-routes"
+   }
+  ]
+ },
+ {
+  "node": "NB-D08",
+  "title": "业务集合与共享资源",
+  "language": "zh",
+  "revised": "2026-11-29",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/business-portfolios-shared-resources/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/business-portfolios-shared-resources.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/business-portfolios-shared-resources.md",
+  "sections": [
+   {
+    "id": "nb-d08-unit-split",
+    "title": "穿透单一代码：按客户驱动与资产池切分业务",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/business-portfolios-shared-resources/nb-d08-unit-split.md",
+    "citations": [
+     "cat-10q"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/business-portfolios-shared-resources/#nb-d08-unit-split"
+   },
+   {
+    "id": "nb-d08-cycle-mismatch",
+    "title": "同一屋檐下的周期错位：CAT 与 CMI 实证",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/business-portfolios-shared-resources/nb-d08-cycle-mismatch.md",
+    "citations": [
+     "cat-10q",
+     "cat-10k",
+     "cmi-10q"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/business-portfolios-shared-resources/#nb-d08-cycle-mismatch"
+   },
+   {
+    "id": "nb-d08-captive-finance",
+    "title": "制造主业与金融子公司的防火墙隔离",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/business-portfolios-shared-resources/nb-d08-captive-finance.md",
+    "citations": [
+     "cat-10q",
+     "dell-10q"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/business-portfolios-shared-resources/#nb-d08-captive-finance"
+   },
+   {
+    "id": "nb-d08-shared-interface",
+    "title": "共享资源池与交接合并报表的三道规则",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/business-portfolios-shared-resources/nb-d08-shared-interface.md",
+    "citations": [
+     "amzn-10k",
+     "googl-10k"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/business-portfolios-shared-resources/#nb-d08-shared-interface"
+   }
+  ]
+ },
+ {
+  "node": "NB-E04",
+  "title": "分部、共同成本与合并",
+  "language": "zh",
+  "revised": "2026-12-08",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/segments-shared-costs-consolidation.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/segments-shared-costs-consolidation.md",
+  "sections": [
+   {
+    "id": "nb-e04-segment-scope",
+    "title": "披露分部与研究口径",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/segments-shared-costs-consolidation/nb-e04-segment-scope.md",
+    "citations": [
+     "ko-10k",
+     "googl-10k",
+     "asc280"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/#nb-e04-segment-scope"
+   },
+   {
+    "id": "nb-e04-eliminations-shared",
+    "title": "内部交易抵销与总部共同成本",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/segments-shared-costs-consolidation/nb-e04-eliminations-shared.md",
+    "citations": [
+     "ko-10k",
+     "googl-10k"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/#nb-e04-eliminations-shared"
+   },
+   {
+    "id": "nb-e04-bridge-section",
+    "title": "互动分部合并桥",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/segments-shared-costs-consolidation/nb-e04-bridge-section.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/#nb-e04-bridge-section"
+   },
+   {
+    "id": "nb-e04-ownership-consolidation",
+    "title": "控股合并、少数股东权益与权益法",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/segments-shared-costs-consolidation/nb-e04-ownership-consolidation.md",
+    "citations": [
+     "ko-10k",
+     "googl-10k",
+     "msft-10k"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/#nb-e04-ownership-consolidation"
+   }
+  ]
+ },
+ {
+  "node": "NB-E05",
+  "title": "债务、融资与现金低谷",
+  "language": "zh",
+  "revised": "2026-12-08",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/debt-financing-cash-troughs.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/debt-financing-cash-troughs.md",
+  "sections": [
+   {
+    "id": "nb-e05-debt-structure",
+    "title": "总债务、净债务与表外刚性义务",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/debt-financing-cash-troughs/nb-e05-debt-structure.md",
+    "citations": [
+     "we-10k-22",
+     "svb-fed",
+     "ba-10k",
+     "t-10k",
+     "msft-10k"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/#nb-e05-debt-structure"
+   },
+   {
+    "id": "nb-e05-solvency-ratios",
+    "title": "两把偿债标尺：净债务／EBITDA 与 EBIT 利息保障倍数",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/debt-financing-cash-troughs/nb-e05-solvency-ratios.md",
+    "citations": [
+     "t-10k",
+     "hyoas"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/#nb-e05-solvency-ratios"
+   },
+   {
+    "id": "nb-e05-cash-trough",
+    "title": "债务到期墙、循环信贷与现金低谷",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/debt-financing-cash-troughs/nb-e05-cash-trough.md",
+    "citations": [
+     "t-10k"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/#nb-e05-cash-trough"
+   },
+   {
+    "id": "nb-e05-real-cases",
+    "title": "净现金与高杠杆的分叉：MSFT FY26 对照 BA FY24–FY25",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/debt-financing-cash-troughs/nb-e05-real-cases.md",
+    "citations": [
+     "msft-10k",
+     "msft-ex",
+     "ba-10k"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/#nb-e05-real-cases"
+   }
+  ]
+ },
+ {
+  "node": "NB-E06",
+  "title": "盈利质量与可比口径",
+  "language": "zh",
+  "revised": "2026-12-08",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/earnings-quality-comparability.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/earnings-quality-comparability.md",
+  "sections": [
+   {
+    "id": "nb-e06-gaap-nongaap",
+    "title": "GAAP 与 Non-GAAP：监管护栏与常见调整指标",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/earnings-quality-comparability/nb-e06-gaap-nongaap.md",
+    "citations": [
+     "snow-fy26",
+     "market-closes",
+     "sec-nongaap-cdi",
+     "sec-frm-nongaap",
+     "buffett-2015"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/#nb-e06-gaap-nongaap"
+   },
+   {
+    "id": "nb-e06-adjustments",
+    "title": "逐项拆解 Non-GAAP 调整项：哪些该剔除，哪些不能剔除",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/earnings-quality-comparability/nb-e06-adjustments.md",
+    "citations": [
+     "msft-fy26",
+     "ko-fy25",
+     "buffett-2015",
+     "snow-fy26",
+     "hpq-fy25",
+     "hpq-fy24"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/#nb-e06-adjustments"
+   },
+   {
+    "id": "nb-e06-auditor",
+    "title": "互动调节审查：亲手重算独立可比利润与市盈率落差",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/earnings-quality-comparability/nb-e06-auditor.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/#nb-e06-auditor"
+   },
+   {
+    "id": "nb-e06-quality",
+    "title": "会计估计、现金印证与股数口径：盈利质量的三道体检",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/earnings-quality-comparability/nb-e06-quality.md",
+    "citations": [
+     "sloan-1996",
+     "khc-10k-18",
+     "ko-fy25",
+     "msft-fy26",
+     "snow-fy26",
+     "meta-10k-25",
+     "googl-10k-23"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/#nb-e06-quality"
+   }
+  ]
+ },
+ {
+  "node": "NB-E07",
+  "title": "资本配置、激励与每股结果",
+  "language": "zh",
+  "revised": "2026-12-08",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/capital-allocation-incentives-per-share.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/capital-allocation-incentives-per-share.md",
+  "sections": [
+   {
+    "id": "nb-e07-roe-dupont",
+    "title": "ROE 与 DuPont 三因子拆解：盈利能力还是财务杠杆",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/capital-allocation-incentives-per-share/nb-e07-roe-dupont.md",
+    "citations": [
+     "mauboussin-roic",
+     "msft-fy26",
+     "ko-fy25",
+     "hd-fy25",
+     "aapl-fy26",
+     "mcd-fy25"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/#nb-e07-roe-dupont"
+   },
+   {
+    "id": "nb-e07-roic",
+    "title": "ROIC：剥离财务杠杆后的生意底色",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/capital-allocation-incentives-per-share/nb-e07-roic.md",
+    "citations": [
+     "mauboussin-roic",
+     "mckinsey-roic",
+     "hd-fy25",
+     "mcd-fy25"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/#nb-e07-roic"
+   },
+   {
+    "id": "nb-e07-roiic",
+    "title": "ROIIC：存量护城河与未来复利跑道",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/capital-allocation-incentives-per-share/nb-e07-roiic.md",
+    "citations": [
+     "mauboussin-roic",
+     "mauboussin-capalloc",
+     "khc-10k-18",
+     "munger-1994",
+     "ko-fy25",
+     "ko-fy23",
+     "msft-fy26",
+     "msft-fy23",
+     "mckinsey-roic"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/#nb-e07-roiic"
+   },
+   {
+    "id": "nb-e07-allocation-incentives",
+    "title": "资本配置的五条出路、回购价格与管理层激励",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/capital-allocation-incentives-per-share/nb-e07-allocation-incentives.md",
+    "citations": [
+     "berkshire-2012",
+     "mauboussin-capalloc",
+     "mckinsey-roic",
+     "hd-fy25",
+     "hd-def14a",
+     "ko-def14a",
+     "msft-fy26",
+     "aapl-fy26"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/#nb-e07-allocation-incentives"
+   }
+  ]
+ },
+ {
+  "node": "NB-A05",
+  "title": "事实、判断与“价格不进权重”",
+  "language": "zh",
+  "revised": "2026-11-29",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/facts-judgments-price-firewall.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/facts-judgments-price-firewall.md",
+  "sections": [
+   {
+    "id": "nb-a05-layers",
+    "title": "事实、推断与判断的账本分层",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/facts-judgments-price-firewall/nb-a05-layers.md",
+    "citations": [
+     "finra-earnings",
+     "sec-regfd"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/#nb-a05-layers"
+   },
+   {
+    "id": "nb-a05-price-channels",
+    "title": "价格不进权重：四条合法通道与反身性例外",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/facts-judgments-price-firewall/nb-a05-price-channels.md",
+    "citations": [
+     "fred-dtb3"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/#nb-a05-price-channels"
+   },
+   {
+    "id": "nb-a05-anti-preset",
+    "title": "为什么不套固定情景模板，也不做股价回测",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/facts-judgments-price-firewall/nb-a05-anti-preset.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/#nb-a05-anti-preset"
+   },
+   {
+    "id": "nb-a05-empirical",
+    "title": "财报落地后的真实边界校验",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/facts-judgments-price-firewall/nb-a05-empirical.md",
+    "citations": [
+     "amzn-10q-26q3",
+     "cat-10q-26q3",
+     "amzn-fy25"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/#nb-a05-empirical"
+   }
+  ]
+ },
+ {
+  "node": "NB-F02",
+  "title": "业务路径、关键驱动与余量",
+  "language": "zh",
+  "revised": "2026-11-29",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/business-paths-drivers-remainder.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/business-paths-drivers-remainder.md",
+  "sections": [
+   {
+    "id": "nb-f02-bottleneck-paths",
+    "title": "从具体经营瓶颈长出路径与显式余量",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/business-paths-drivers-remainder/nb-f02-bottleneck-paths.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/#nb-f02-bottleneck-paths"
+   },
+   {
+    "id": "nb-f02-anchor-backlog",
+    "title": "锚定在手合同、交期与管理层兑现记录",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/business-paths-drivers-remainder/nb-f02-anchor-backlog.md",
+    "citations": [
+     "amzn-10q-26q3",
+     "cat-10q-26q3",
+     "amzn-fy25",
+     "tsm-q2-6k",
+     "asml-q3-26",
+     "intc-fy25"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/#nb-f02-anchor-backlog"
+   },
+   {
+    "id": "nb-f02-drivers-convexity",
+    "title": "敏感驱动偏斜、凸性差异与余量防抹平",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/business-paths-drivers-remainder/nb-f02-drivers-convexity.md",
+    "citations": [
+     "amzn-10q-26q3"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/#nb-f02-drivers-convexity"
+   },
+   {
+    "id": "nb-f02-shared-niche-consensus",
+    "title": "共享产业情景与市场共识覆盖检验",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/business-paths-drivers-remainder/nb-f02-shared-niche-consensus.md",
+    "citations": [
+     "tsm-q3-26"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/#nb-f02-shared-niche-consensus"
+   }
+  ]
+ },
+ {
+  "node": "NB-F03",
+  "title": "价值构成、分阶段折现率与倍数反推",
+  "language": "zh",
+  "revised": "2026-11-29",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/value-composition-staged-discount-multiples/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/value-composition-staged-discount-multiples.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/value-composition-staged-discount-multiples.md",
+  "sections": [
+   {
+    "id": "nb-f03-multiple-trap",
+    "title": "为什么历史与同业倍数不能直接当估值输入",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-multiple-trap.md",
+    "citations": [
+     "mauboussin-roic",
+     "amzn-fy25",
+     "ko-fy25",
+     "msft-fy26"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/value-composition-staged-discount-multiples/#nb-f03-multiple-trap"
+   },
+   {
+    "id": "nb-f03-value-layers",
+    "title": "企业价值三层拆解：存量寿命、再投资与稳态终值",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-value-layers.md",
+    "citations": [
+     "mckinsey-roic"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/value-composition-staged-discount-multiples/#nb-f03-value-layers"
+   },
+   {
+    "id": "nb-f03-staged-discount",
+    "title": "分阶段折现率与不用价格 β 的风险系数 λ",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-staged-discount.md",
+    "citations": [
+     "fred-dtb3",
+     "fred-dgs10",
+     "damodaran-erp"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/value-composition-staged-discount-multiples/#nb-f03-staged-discount"
+   },
+   {
+    "id": "nb-f03-implied-multiples",
+    "title": "倍数只作输出校验：反推隐含倍数排查盲区",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-implied-multiples.md",
+    "citations": [
+     "cat-10q-26q3",
+     "amzn-10q-26q3"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/value-composition-staged-discount-multiples/#nb-f03-implied-multiples"
+   }
+  ]
+ },
+ {
+  "node": "NB-F04",
+  "title": "索取权桥接、Minsky 融资姿态与普通股所得",
+  "language": "zh",
+  "revised": "2026-11-29",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/claims-bridge-minsky-posture.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/claims-bridge-minsky-posture.md",
+  "sections": [
+   {
+    "id": "nb-f04-claims-bridge",
+    "title": "从企业价值到普通股：完整索取权清单",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/claims-bridge-minsky-posture/nb-f04-claims-bridge.md",
+    "citations": [
+     "cat-10q-26q3",
+     "cat-10k-25",
+     "amzn-10q-26q3",
+     "nvda-guarantees",
+     "avgo-8k",
+     "googl-10q-26q3"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/#nb-f04-claims-bridge"
+   },
+   {
+    "id": "nb-f04-minsky-dual",
+    "title": "双口径 Minsky 姿态：OCF vs. 扣除 CapEx",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/claims-bridge-minsky-posture/nb-f04-minsky-dual.md",
+    "citations": [
+     "we-10k-22",
+     "minsky-1992",
+     "orcl-10q-q1fy27",
+     "crwv-10q-26q2",
+     "cat-10q-26q3"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/#nb-f04-minsky-dual"
+   },
+   {
+    "id": "nb-f04-financing-window",
+    "title": "投机与庞氏路径的融资节点与窗口分层",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/claims-bridge-minsky-posture/nb-f04-financing-window.md",
+    "citations": [
+     "crwv-10q-26q2"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/#nb-f04-financing-window"
+   },
+   {
+    "id": "nb-f04-dilution-alignment",
+    "title": "净股数路径与管理层一致性校验",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/claims-bridge-minsky-posture/nb-f04-dilution-alignment.md",
+    "citations": [
+     "cat-def14a-26",
+     "cat-10q-26q3",
+     "amzn-10q-26q3",
+     "amzn-def14a-26"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/#nb-f04-dilution-alignment"
+   }
+  ]
+ },
+ {
+  "node": "NB-F05",
+  "title": "价格位置、Risk-Reward 与替代比较",
+  "language": "zh",
+  "revised": "2026-12-02",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/price-position-risk-reward-alternatives.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/price-position-risk-reward-alternatives.md",
+  "sections": [
+   {
+    "id": "nb-f05-price-ruler",
+    "title": "价格位置读法与落出区间触发纪律",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/price-position-risk-reward-alternatives/nb-f05-price-ruler.md",
+    "citations": [
+     "amzn-10q-26q3",
+     "cat-10q-26q3"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/#nb-f05-price-ruler"
+   },
+   {
+    "id": "nb-f05-counterparty-sketch",
+    "title": "按价格落点初绘反向交易对手盘",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/price-position-risk-reward-alternatives/nb-f05-counterparty-sketch.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/#nb-f05-counterparty-sketch"
+   },
+   {
+    "id": "nb-f05-annualized-rr",
+    "title": "同期限年化条件回报与价格滑块推演",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/price-position-risk-reward-alternatives/nb-f05-annualized-rr.md",
+    "citations": [
+     "irs-tc409",
+     "irs-pub550"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/#nb-f05-annualized-rr"
+   },
+   {
+    "id": "nb-f05-alternatives-hurdle",
+    "title": "横向对照现实替代：建仓还是持短债等待",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/price-position-risk-reward-alternatives/nb-f05-alternatives-hurdle.md",
+    "citations": [
+     "fred-dtb3",
+     "bil",
+     "damodaran-erp",
+     "voo-prospectus"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/#nb-f05-alternatives-hurdle"
+   }
+  ]
+ },
+ {
+  "node": "NB-F06",
+  "title": "对手盘分析、四分法拆解与前向更新",
+  "language": "zh",
+  "revised": "2026-11-29",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/counterparty-analysis-firewall.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/counterparty-analysis-firewall.md",
+  "sections": [
+   {
+    "id": "nb-f06-steelman",
+    "title": "为什么内部挑刺不够：对手盘钢人论证",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/counterparty-analysis-firewall/nb-f06-steelman.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/#nb-f06-steelman"
+   },
+   {
+    "id": "nb-f06-waterfall",
+    "title": "四步序贯价差拆解与反垃圾桶原则",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/counterparty-analysis-firewall/nb-f06-waterfall.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/#nb-f06-waterfall"
+   },
+   {
+    "id": "nb-f06-referee-reflexivity",
+    "title": "独立原件复核、反身性检验与权重隔离",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/counterparty-analysis-firewall/nb-f06-referee-reflexivity.md",
+    "citations": [
+     "cat-10q-26q3",
+     "amzn-10q-26q3",
+     "cat-10k-25",
+     "cat-def14a-26"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/#nb-f06-referee-reflexivity"
+   },
+   {
+    "id": "nb-f06-forward-update",
+    "title": "前向路径更新与到期基本面复盘",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/counterparty-analysis-firewall/nb-f06-forward-update.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/#nb-f06-forward-update"
+   }
+  ]
+ },
+ {
+  "node": "NB-M02",
+  "title": "从账户目标与研究到资本取舍",
+  "language": "zh",
+  "revised": "2026-12-02",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/account-goals-capital-hurdles/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/account-goals-capital-hurdles.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/account-goals-capital-hurdles.md",
+  "sections": [
+   {
+    "id": "nb-m02-account-ledger",
+    "title": "先立账户约束表：期限、币种、税务与底线",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/account-goals-capital-hurdles/nb-m02-account-ledger.md",
+    "citations": [
+     "sec-alloc",
+     "irs-tc409"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/account-goals-capital-hurdles/#nb-m02-account-ledger"
+   },
+   {
+    "id": "nb-m02-hurdle-waterfall",
+    "title": "宽漏斗高拒绝率：从毛回报到净进攻补偿",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/account-goals-capital-hurdles/nb-m02-hurdle-waterfall.md",
+    "citations": [
+     "fred-dtb3",
+     "aqr-puts",
+     "irs-pub550",
+     "irs-tc409"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/account-goals-capital-hurdles/#nb-m02-hurdle-waterfall"
+   },
+   {
+    "id": "nb-m02-decisive-unknowns",
+    "title": "锁定决定性未知：研究预算不平均用力",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/account-goals-capital-hurdles/nb-m02-decisive-unknowns.md",
+    "citations": [
+     "amzn-10q-26q3",
+     "cat-10q-26q3",
+     "crwv-10q-26q2"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/account-goals-capital-hurdles/#nb-m02-decisive-unknowns"
+   },
+   {
+    "id": "nb-m02-dry-powder-default",
+    "title": "仓位分层与持有短债干粉的默认态",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/account-goals-capital-hurdles/nb-m02-dry-powder-default.md",
+    "citations": [
+     "druck-wizards",
+     "bil"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/account-goals-capital-hurdles/#nb-m02-dry-powder-default"
+   }
+  ]
+ },
+ {
+  "node": "NB-M03",
+  "title": "组合共同暴露、共因上限与两层防线",
+  "language": "zh",
+  "revised": "2026-11-29",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/portfolio-two-layer-protection.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/portfolio-two-layer-protection.md",
+  "sections": [
+   {
+    "id": "nb-m03-two-layer-architecture",
+    "title": "单路径底线与研究、配置两道工序",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-two-layer-protection/nb-m03-two-layer-architecture.md",
+    "citations": [
+     "aqr-puts",
+     "aqr-fastslow"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/#nb-m03-two-layer-architecture"
+   },
+   {
+    "id": "nb-m03-niche-caps",
+    "title": "日常防线一：共同暴露上限与一致产业情景",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-two-layer-protection/nb-m03-niche-caps.md",
+    "citations": [
+     "tsm-q3",
+     "asml-q3",
+     "intc-q3"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/#nb-m03-niche-caps"
+   },
+   {
+    "id": "nb-m03-dry-powder",
+    "title": "日常防线二：生息短债储备与资产负债表缓冲",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-two-layer-protection/nb-m03-dry-powder.md",
+    "citations": [
+     "svb-fed",
+     "bil",
+     "fred-dtb3",
+     "fred-dgs10"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/#nb-m03-dry-powder"
+   },
+   {
+    "id": "nb-m03-tactical-hedge",
+    "title": "阶段性战术对冲：跨表裂痕、波动率水位与价值锚点",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-two-layer-protection/nb-m03-tactical-hedge.md",
+    "citations": [
+     "amzn-q3",
+     "oic-strat",
+     "irs-pub550",
+     "druck-wizards",
+     "druck-losttree"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/#nb-m03-tactical-hedge"
+   }
+  ]
+ },
+ {
+  "node": "NB-M05",
+  "title": "组合再平衡、持续跟踪与复盘",
+  "language": "zh",
+  "revised": "2026-12-02",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-rebalancing-tracking-review/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/portfolio-rebalancing-tracking-review.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/portfolio-rebalancing-tracking-review.md",
+  "sections": [
+   {
+    "id": "nb-m05-three-way-fork",
+    "title": "价格漂移、路径升级与证伪：三叉决策树",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-rebalancing-tracking-review/nb-m05-three-way-fork.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-rebalancing-tracking-review/#nb-m05-three-way-fork"
+   },
+   {
+    "id": "nb-m05-mechanical-rebalance",
+    "title": "机械再平衡的边界与低摩擦执行次序",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-rebalancing-tracking-review/nb-m05-mechanical-rebalance.md",
+    "citations": [
+     "vanguard-rebal",
+     "sec-alloc",
+     "irs-tc409",
+     "irs-pub550"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-rebalancing-tracking-review/#nb-m05-mechanical-rebalance"
+   },
+   {
+    "id": "nb-m05-let-winners-run",
+    "title": "让拐点赢家奔跑与硬性退出红线",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-rebalancing-tracking-review/nb-m05-let-winners-run.md",
+    "citations": [
+     "cat-10q-26q3",
+     "fred-dtb3",
+     "tsm-q3",
+     "druck-wizards",
+     "druck-losttree",
+     "meta-10k-24",
+     "amzn-10q-26q3",
+     "crwv-10q-26q2"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-rebalancing-tracking-review/#nb-m05-let-winners-run"
+   },
+   {
+    "id": "nb-m05-decision-journal",
+    "title": "事前调仓日志与过程、结果分离复盘",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/portfolio-rebalancing-tracking-review/nb-m05-decision-journal.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-rebalancing-tracking-review/#nb-m05-decision-journal"
+   }
+  ]
+ },
+ {
+  "node": "NB-I01",
+  "title": "Agent 协作分工：机制判断与事实核对",
+  "language": "zh",
+  "revised": "2026-12-02",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/agent-collaboration-judgment-verification/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/agent-collaboration-judgment-verification.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/agent-collaboration-judgment-verification.md",
+  "sections": [
+   {
+    "id": "nb-i01-triad-boundary",
+    "title": "研究者、Agent 与确定性程序的三方分工",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-triad-boundary.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/agent-collaboration-judgment-verification/#nb-i01-triad-boundary"
+   },
+   {
+    "id": "nb-i01-layered-dossier",
+    "title": "结构化三层底稿与裸写研报实证对照",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-layered-dossier.md",
+    "citations": [
+     "sec-ixbrl",
+     "unh-q3",
+     "cat-q3",
+     "nvda-q2"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/agent-collaboration-judgment-verification/#nb-i01-layered-dossier"
+   },
+   {
+    "id": "nb-i01-cutoff-quality",
+    "title": "截止日冻结与五档披露质量标记",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-cutoff-quality.md",
+    "citations": [
+     "sec-regfd",
+     "finra-earnings",
+     "crwv-q2",
+     "crwv-10k"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/agent-collaboration-judgment-verification/#nb-i01-cutoff-quality"
+   },
+   {
+    "id": "nb-i01-transcript-firewall",
+    "title": "电话会原话定位与价格隔离核查",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-transcript-firewall.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/agent-collaboration-judgment-verification/#nb-i01-transcript-firewall"
+   }
+  ]
+ },
+ {
+  "node": "NB-I02",
+  "title": "跨公司三表印证与产业链对账",
+  "language": "zh",
+  "revised": "2026-11-29",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/cross-company-three-statements.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/cross-company-three-statements.md",
+  "sections": [
+   {
+    "id": "nb-i02-four-statements",
+    "title": "从单家财报到跨公司四层对账网",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/cross-company-three-statements/nb-i02-four-statements.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/#nb-i02-four-statements"
+   },
+   {
+    "id": "nb-i02-data-discipline",
+    "title": "跨公司数据的三道防错纪律",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/cross-company-three-statements/nb-i02-data-discipline.md",
+    "citations": [
+     "nvda-8k",
+     "avgo-8k"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/#nb-i02-data-discipline"
+   },
+   {
+    "id": "nb-i02-reading-layer",
+    "title": "行业读数的三项校准：领跑背离、口径断点与金额加权",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/cross-company-three-statements/nb-i02-reading-layer.md",
+    "citations": [
+     "orcl-q1",
+     "crwv-q2"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/#nb-i02-reading-layer"
+   },
+   {
+    "id": "nb-i02-ai-capex-study",
+    "title": "全景案例：AI 资本开支链条的三环对账",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/cross-company-three-statements/nb-i02-ai-capex-study.md",
+    "citations": [
+     "csco-10k",
+     "fed-z1",
+     "googl-q3",
+     "cat-q3"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/#nb-i02-ai-capex-study"
+   }
+  ]
+ },
+ {
+  "node": "NB-J03",
+  "title": "事前留档、口径排雷与前向基本面复盘",
+  "language": "zh",
+  "revised": "2026-11-29",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/forward-review-accounting-traps.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/forward-review-accounting-traps.md",
+  "sections": [
+   {
+    "id": "nb-j03-counterparty-postmortem",
+    "title": "估值与反方复核中的三类高频失真",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/forward-review-accounting-traps/nb-j03-counterparty-postmortem.md",
+    "citations": [
+     "amzn-q3",
+     "cat-q3",
+     "unh-q3"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/#nb-j03-counterparty-postmortem"
+   },
+   {
+    "id": "nb-j03-code-bugs",
+    "title": "批量取数与序列更新的三处隐蔽盲区",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/forward-review-accounting-traps/nb-j03-code-bugs.md",
+    "citations": [
+     "nvda-q2",
+     "googl-q3"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/#nb-j03-code-bugs"
+   },
+   {
+    "id": "nb-j03-filing-dedup",
+    "title": "跨财报附注清洗：防重复扣减与报告期错配",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/forward-review-accounting-traps/nb-j03-filing-dedup.md",
+    "citations": [
+     "meta-q3",
+     "crwv-10k",
+     "crwv-q2"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/#nb-j03-filing-dedup"
+   },
+   {
+    "id": "nb-j03-forward-review",
+    "title": "四维事前自检与到期基本面复盘闭环",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/forward-review-accounting-traps/nb-j03-forward-review.md",
+    "citations": [
+     "meta-10k-24"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/#nb-j03-forward-review"
+   }
+  ]
+ },
+ {
+  "node": "NB-N08",
+  "title": "保险业：浮存金、综合成本率与准备金",
+  "language": "zh",
+  "revised": "2026-11-28",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/industry-insurance-float.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/industry-insurance-float.md",
+  "sections": [
+   {
+    "id": "nb-n08-float",
+    "title": "浮存金：先收钱的循环负债池",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/industry-insurance-float/nb-n08-float.md",
+    "citations": [
+     "brk",
+     "cb"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/#nb-n08-float"
+   },
+   {
+    "id": "nb-n08-combined",
+    "title": "综合成本率：剥离天气运气与渠道结构",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/industry-insurance-float/nb-n08-combined.md",
+    "citations": [
+     "cb",
+     "brk"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/#nb-n08-combined"
+   },
+   {
+    "id": "nb-n08-reserves",
+    "title": "准备金周期：短尾看快纠错，长尾防爆雷",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/industry-insurance-float/nb-n08-reserves.md",
+    "citations": [
+     "pgr"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/#nb-n08-reserves"
+   },
+   {
+    "id": "nb-n08-valuation",
+    "title": "估值尺子：为何看 `P/B` 与 `ROE` 而非单年 `P/E`",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/industry-insurance-float/nb-n08-valuation.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/#nb-n08-valuation"
+   }
+  ]
+ },
+ {
+  "node": "NB-P02",
+  "title": "股票多空与市场中性",
+  "language": "zh",
+  "revised": "2026-11-26",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/long-short-market-neutral.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/long-short-market-neutral.md",
+  "sections": [
+   {
+    "id": "nb-p02-exposure",
+    "title": "总敞口与净敞口",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/long-short-market-neutral/nb-p02-exposure.md",
+    "citations": [
+     "pair-data"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/#nb-p02-exposure"
+   },
+   {
+    "id": "nb-p02-neutrality",
+    "title": "美元中性、beta 中性与因子暴露",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/long-short-market-neutral/nb-p02-neutrality.md",
+    "citations": [
+     "pair-data"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/#nb-p02-neutrality"
+   },
+   {
+    "id": "nb-p02-economics",
+    "title": "卖空机制、利息回扣与净回报拆解",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/long-short-market-neutral/nb-p02-economics.md",
+    "citations": [
+     "sec-short",
+     "ibkr-int",
+     "ibkr-fee",
+     "ibkr-borrow"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/#nb-p02-economics"
+   },
+   {
+    "id": "nb-p02-risks",
+    "title": "两大失效模式：轧空与因子拥挤踩踏",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/long-short-market-neutral/nb-p02-risks.md",
+    "citations": [
+     "finra-margin",
+     "sec-gme",
+     "pair-data",
+     "quant-2007"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/#nb-p02-risks"
+   },
+   {
+    "id": "nb-p02-retail",
+    "title": "个人账户的现实边界与用法",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/long-short-market-neutral/nb-p02-retail.md",
+    "citations": [
+     "druck-2026"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/#nb-p02-retail"
+   }
+  ]
+ },
+ {
+  "node": "NB-P03",
+  "title": "全球宏观与跨资产配置",
+  "language": "zh",
+  "revised": "2026-11-26",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/global-macro-cross-asset/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/global-macro-cross-asset.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/global-macro-cross-asset.md",
+  "sections": [
+   {
+    "id": "nb-p03-expression",
+    "title": "选最干净的载体：同一判断的跨资产表达",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/global-macro-cross-asset/nb-p03-expression.md",
+    "citations": [
+     "druck-losttree",
+     "macro-data",
+     "dxj-pros",
+     "ewj-pros"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/global-macro-cross-asset/#nb-p03-expression"
+   },
+   {
+    "id": "nb-p03-common-factor",
+    "title": "穿透伪分散：五地算力链的共同底层因子",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/global-macro-cross-asset/nb-p03-common-factor.md",
+    "citations": [
+     "macro-data",
+     "bil",
+     "gld",
+     "dbc",
+     "tlt"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/global-macro-cross-asset/#nb-p03-common-factor"
+   },
+   {
+    "id": "nb-p03-divergence",
+    "title": "同一产业链上的四条局部背离通道",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/global-macro-cross-asset/nb-p03-divergence.md",
+    "citations": [
+     "tsmc-20f",
+     "asml-20f",
+     "skh-2024",
+     "skh-2025"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/global-macro-cross-asset/#nb-p03-divergence"
+   },
+   {
+    "id": "nb-p03-discipline",
+    "title": "流动性拐点、套息踩踏与宏观退场纪律",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/global-macro-cross-asset/nb-p03-discipline.md",
+    "citations": [
+     "druck-losttree",
+     "bis-90",
+     "druck-wizards",
+     "druck-2026"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/global-macro-cross-asset/#nb-p03-discipline"
+   }
+  ]
+ },
+ {
+  "node": "NB-P04",
+  "title": "风险平价与全天候配置",
+  "language": "zh",
+  "revised": "2026-11-26",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/risk-parity-all-weather/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/risk-parity-all-weather.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/risk-parity-all-weather.md",
+  "sections": [
+   {
+    "id": "nb-p04-risk-contribution",
+    "title": "资金权重与风险贡献的落差",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/risk-parity-all-weather/nb-p04-risk-contribution.md",
+    "citations": [
+     "qian-2005"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/risk-parity-all-weather/#nb-p04-risk-contribution"
+   },
+   {
+    "id": "nb-p04-quadrants",
+    "title": "增长 × 通胀四象限与全天候制衡",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/risk-parity-all-weather/nb-p04-quadrants.md",
+    "citations": [
+     "bridgewater-aw",
+     "tips-td",
+     "tip-pros",
+     "rp-data"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/risk-parity-all-weather/#nb-p04-quadrants"
+   },
+   {
+    "id": "nb-p04-leverage",
+    "title": "为什么风险平价常借温和杠杆抬高债券权重",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/risk-parity-all-weather/nb-p04-leverage.md",
+    "citations": [
+     "rp-data",
+     "aqr-2012",
+     "rpar-pros"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/risk-parity-all-weather/#nb-p04-leverage"
+   },
+   {
+    "id": "nb-p04-boundary",
+    "title": "失效边界：相关性翻正与融资利率挤压",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/risk-parity-all-weather/nb-p04-boundary.md",
+    "citations": [
+     "rp-data",
+     "rpar-pros"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/risk-parity-all-weather/#nb-p04-boundary"
+   }
+  ]
+ },
+ {
+  "node": "NB-P05",
+  "title": "信用与尾部风险对冲",
+  "language": "zh",
+  "revised": "2026-11-27",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/credit-tail-risk-hedging.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/credit-tail-risk-hedging.md",
+  "sections": [
+   {
+    "id": "nb-p05-credit-crunch",
+    "title": "信用利差与三类完全不同的危机",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/credit-tail-risk-hedging/nb-p05-credit-crunch.md",
+    "citations": [
+     "fred-hyoas",
+     "credit-data"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/#nb-p05-credit-crunch"
+   },
+   {
+    "id": "nb-p05-cds",
+    "title": "CDS：为企业违约与信用恶化买一份合约保险",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/credit-tail-risk-hedging/nb-p05-cds.md",
+    "citations": [
+     "cds-fed",
+     "isda-cds"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/#nb-p05-cds"
+   },
+   {
+    "id": "nb-p05-tail-puts",
+    "title": "深度虚值期权：常态保费损耗与崩盘抄底现金",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/credit-tail-risk-hedging/nb-p05-tail-puts.md",
+    "citations": [
+     "universa-2020",
+     "aqr-puts",
+     "aqr-fastslow",
+     "credit-data"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/#nb-p05-tail-puts"
+   },
+   {
+    "id": "nb-p05-retail",
+    "title": "机构 OTC 门槛与个人账户的现实替代",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/credit-tail-risk-hedging/nb-p05-retail.md",
+    "citations": [
+     "cds-sec",
+     "cds-fed",
+     "hyg",
+     "bil"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/#nb-p05-retail"
+   }
+  ]
+ },
+ {
+  "node": "NB-B05",
+  "title": "指标与趋势交易",
+  "language": "zh",
+  "revised": "2026-11-26",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/indicators-trend-trading.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/indicators-trend-trading.md",
+  "sections": [
+   {
+    "id": "nb-b05-bands",
+    "title": "布林带与 Keltner 通道",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/indicators-trend-trading/nb-b05-bands.md",
+    "citations": [
+     "spy",
+     "prices",
+     "psych",
+     "bands",
+     "kc",
+     "squeeze"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/#nb-b05-bands"
+   },
+   {
+    "id": "nb-b05-kdj",
+    "title": "KDJ：最近两周买入的人",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/indicators-trend-trading/nb-b05-kdj.md",
+    "citations": [
+     "kdj",
+     "bdh"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/#nb-b05-kdj"
+   },
+   {
+    "id": "nb-b05-macd",
+    "title": "MACD：近期均价与较早均价",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/indicators-trend-trading/nb-b05-macd.md",
+    "citations": [
+     "macd"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/#nb-b05-macd"
+   },
+   {
+    "id": "nb-b05-vwap",
+    "title": "VWAP：当天买入者的平均成本",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/indicators-trend-trading/nb-b05-vwap.md",
+    "citations": [
+     "vwap",
+     "intraday"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/#nb-b05-vwap"
+   },
+   {
+    "id": "nb-b05-angles",
+    "title": "观察角度与时间尺度",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/indicators-trend-trading/nb-b05-angles.md",
+    "citations": [
+     "prices",
+     "ghm"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/#nb-b05-angles"
+   },
+   {
+    "id": "nb-b05-rules",
+    "title": "把观察写成规则",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/indicators-trend-trading/nb-b05-rules.md",
+    "citations": [
+     "stop"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/#nb-b05-rules"
+   },
+   {
+    "id": "nb-b05-replay",
+    "title": "两段行情的回放",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/indicators-trend-trading/nb-b05-replay.md",
+    "citations": [
+     "prices",
+     "kl",
+     "lr",
+     "neely",
+     "rules",
+     "overfit"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/#nb-b05-replay"
+   }
+  ]
+ },
+ {
+  "node": "NB-B03",
+  "title": "保证金、对冲与期间现金",
+  "language": "zh",
+  "revised": "2026-11-26",
+  "html": "https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/",
+  "markdown": "https://ou-liu-red-sugar.github.io/llms/zh/notebook/settlement-margin-cash.md",
+  "packet": "https://ou-liu-red-sugar.github.io/agent/zh/settlement-margin-cash.md",
+  "sections": [
+   {
+    "id": "nb-b03-portfolio",
+    "title": "持仓理由与组合建立",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/settlement-margin-cash/nb-b03-portfolio.md",
+    "citations": [
+     "quotes",
+     "amzn",
+     "googl",
+     "research",
+     "voo"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/#nb-b03-portfolio"
+   },
+   {
+    "id": "nb-b03-beta",
+    "title": "市场状态、beta 与收益理解",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/settlement-margin-cash/nb-b03-beta.md",
+    "citations": [
+     "beta-data",
+     "horizon",
+     "performance"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/#nb-b03-beta"
+   },
+   {
+    "id": "nb-b03-hedging",
+    "title": "Agent 的情景判断与对冲选择",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/settlement-margin-cash/nb-b03-hedging.md",
+    "citations": [
+     "contracts",
+     "futures-hedge"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/#nb-b03-hedging"
+   },
+   {
+    "id": "nb-b03-margin",
+    "title": "保证金账户与资金支持",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/settlement-margin-cash/nb-b03-margin.md",
+    "citations": [
+     "ordinary",
+     "pm",
+     "balances",
+     "mes-margin",
+     "futures",
+     "options",
+     "perpetual"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/#nb-b03-margin"
+   },
+   {
+    "id": "nb-b03-cash",
+    "title": "持有期间的现金变化",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/settlement-margin-cash/nb-b03-cash.md",
+    "citations": [
+     "settlement",
+     "cash-account"
+    ],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/#nb-b03-cash"
+   },
+   {
+    "id": "nb-b03-decision",
+    "title": "条件变化、方案取舍与基本面",
+    "url": "https://ou-liu-red-sugar.github.io/agent/zh/read/settlement-margin-cash/nb-b03-decision.md",
+    "citations": [],
+    "html": "https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/#nb-b03-decision"
+   }
+  ]
+ }
+]

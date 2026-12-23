@@ -4,147 +4,17 @@
 
 Entry: zh-shareholder-returns-buybacks-issuance | Node: NB-S02 | Language: zh | Editorial revision: 2026-11-26
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/shareholder-returns-buybacks-issuance.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-沿公司现金用途与净股数变化解释股东回报。回购买盘能支持股价，继续持有者也可能受益；结合执行、价格和公司资金代价理解效果。Apple 采用截至2025-12-27的财季，现金流量表回购付款与回购交易金额分开；期初期末股数减少70,557,000股，不用单项RSU归属量拼股数桥。税务采用美国普通应税账户中收付实现制个人：股息再投资仍需申报，本人未处置股票的普通公开市场回购通常不使本人实现资本利得。Alphabet采用截至2026-06-30的披露，496亿美元为普通股与强制可转换优先股融资合计净额；400亿美元ATM截至该日未执行，上半年没有回购A/C股，695亿美元为未用授权。其他笔记写明篇名和链接，必要背景在本篇解释，不假设读者按顺序读过。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [分红与除息](https://ou-liu-red-sugar.github.io/agent/zh/read/shareholder-returns-buybacks-issuance/nb-s02-dividends-tax.md)
+- [回购与持股比例](https://ou-liu-red-sugar.github.io/agent/zh/read/shareholder-returns-buybacks-issuance/nb-s02-buybacks.md)
+- [增发、稀释与新增资本](https://ou-liu-red-sugar.github.io/agent/zh/read/shareholder-returns-buybacks-issuance/nb-s02-issuance.md)
+- [交易价格与每股价值](https://ou-liu-red-sugar.github.io/agent/zh/read/shareholder-returns-buybacks-issuance/nb-s02-price.md)
+- [从公司动作看到持有结果](https://ou-liu-red-sugar.github.io/agent/zh/read/shareholder-returns-buybacks-issuance/nb-s02-holding-return.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-s02-source-apple-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/aapl-20251227.htm"
-      },
-      "required_unit": {
-        "locator": "Apple：2026 财年第一季度 Form 10-Q，季度截至 2025-12-27。现金流量表的股息及股息等价物支付、普通股回购付款；资产负债表的发行在外普通股；Note 7 与 Part II Item 2 的回购披露。本文的净股数变化由两个资产负债表时点相减，未将单项 RSU 归属量直接作为新增普通股量。",
-        "scope": "Apple：2026 财年第一季度 Form 10-Q，季度截至 2025-12-27。现金流量表的股息及股息等价物支付、普通股回购付款；资产负债表的发行在外普通股；Note 7 与 Part II Item 2 的回购披露。本文的净股数变化由两个资产负债表时点相减，未将单项 RSU 归属量直接作为新增普通股量。",
-        "purpose": "核对正文引用的实际事实、时点及适用关系。"
-      },
-      "title": "Apple：2026 财年第一季度 Form 10-Q",
-      "authors": [
-        "Apple"
-      ],
-      "version": "本篇核对日期：2026-09-25；各财报期间见标题与采用范围"
-    },
-    {
-      "source_id": "nb-s02-source-berkshire-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.berkshirehathaway.com/letters/2012ltr.pdf"
-      },
-      "required_unit": {
-        "locator": "Berkshire Hathaway：2012 年股东信，Dividends 部分，讨论业务投入、收购、回购价格与股东分配的取舍；本文采用资金用途与回购价格的比较关系，不沿用其中的估值假设或历史回购门槛。",
-        "scope": "Berkshire Hathaway：2012 年股东信，Dividends 部分，讨论业务投入、收购、回购价格与股东分配的取舍；本文采用资金用途与回购价格的比较关系，不沿用其中的估值假设或历史回购门槛。",
-        "purpose": "核对正文引用的实际事实、时点及适用关系。"
-      },
-      "title": "Berkshire Hathaway：2012 年股东信",
-      "authors": [
-        "Berkshire Hathaway"
-      ],
-      "version": "本篇核对日期：2026-09-25；各财报期间见标题与采用范围"
-    },
-    {
-      "source_id": "nb-s02-source-dividends-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.investor.gov/introduction-investing/investing-basics/glossary/ex-dividend-dates-when-are-you-entitled-stock-and"
-      },
-      "required_unit": {
-        "locator": "Investor.gov：Ex-Dividend Dates—When Are You Entitled to Stock and Cash Dividends，普通现金股息的除息与支付说明。",
-        "scope": "Investor.gov：Ex-Dividend Dates—When Are You Entitled to Stock and Cash Dividends，普通现金股息的除息与支付说明。",
-        "purpose": "核对正文引用的实际事实、时点及适用关系。"
-      },
-      "title": "Investor.gov：Ex-Dividend Dates—When Are You Entitled to Stock and Cash Dividends",
-      "authors": [
-        "Investor.gov"
-      ],
-      "version": "本篇核对日期：2026-09-25；各财报期间见标题与采用范围"
-    },
-    {
-      "source_id": "nb-s02-source-tax-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.irs.gov/publications/p538"
-      },
-      "required_unit": {
-        "locator": "IRS Publication 538，Cash Method—Income、Constructive receipt；IRS Publication 550，Dividends Used To Buy More Stock、What Is a Sale or Trade?、Redemption of stock、Capital Gains and Losses。未出售者的表述是将处置规则用于普通公开市场回购的情形。",
-        "scope": "IRS Publication 538，Cash Method—Income、Constructive receipt；IRS Publication 550，Dividends Used To Buy More Stock、What Is a Sale or Trade?、Redemption of stock、Capital Gains and Losses。未出售者的表述是将处置规则用于普通公开市场回购的情形。",
-        "purpose": "核对正文引用的实际事实、时点及适用关系。"
-      },
-      "title": "IRS Publication 538",
-      "authors": [
-        "IRS"
-      ],
-      "version": "本篇核对日期：2026-09-25；各财报期间见标题与采用范围"
-    },
-    {
-      "source_id": "nb-s02-source-tax-2",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.irs.gov/publications/p550"
-      },
-      "required_unit": {
-        "locator": "IRS Publication 538，Cash Method—Income、Constructive receipt；IRS Publication 550，Dividends Used To Buy More Stock、What Is a Sale or Trade?、Redemption of stock、Capital Gains and Losses。未出售者的表述是将处置规则用于普通公开市场回购的情形。",
-        "scope": "IRS Publication 538，Cash Method—Income、Constructive receipt；IRS Publication 550，Dividends Used To Buy More Stock、What Is a Sale or Trade?、Redemption of stock、Capital Gains and Losses。未出售者的表述是将处置规则用于普通公开市场回购的情形。",
-        "purpose": "核对正文引用的实际事实、时点及适用关系。"
-      },
-      "title": "IRS Publication 550",
-      "authors": [
-        "IRS"
-      ],
-      "version": "本篇核对日期：2026-09-25；各财报期间见标题与采用范围"
-    },
-    {
-      "source_id": "nb-s02-source-alphabet-release-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm"
-      },
-      "required_unit": {
-        "locator": "Alphabet：2026 年第二季度业绩公告，Equity Capital Raise。",
-        "scope": "Alphabet：2026 年第二季度业绩公告，Equity Capital Raise。",
-        "purpose": "核对正文引用的实际事实、时点及适用关系。"
-      },
-      "title": "Alphabet：2026 年第二季度业绩公告",
-      "authors": [
-        "Alphabet"
-      ],
-      "version": "本篇核对日期：2026-09-25；各财报期间见标题与采用范围"
-    },
-    {
-      "source_id": "nb-s02-source-alphabet-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000071/goog-20260630.htm"
-      },
-      "required_unit": {
-        "locator": "Alphabet：截至 2026-06-30 的 Form 10-Q，Note 11、Equity Capital Raise、ATM Program、Share Repurchases；采用已完成融资、披露的资金用途、期末未执行发行额度及上半年回购状态。",
-        "scope": "Alphabet：截至 2026-06-30 的 Form 10-Q，Note 11、Equity Capital Raise、ATM Program、Share Repurchases；采用已完成融资、披露的资金用途、期末未执行发行额度及上半年回购状态。",
-        "purpose": "核对正文引用的实际事实、时点及适用关系。"
-      },
-      "title": "Alphabet：截至 2026-06-30 的 Form 10-Q",
-      "authors": [
-        "Alphabet"
-      ],
-      "version": "本篇核对日期：2026-09-25；各财报期间见标题与采用范围"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261126">
@@ -296,6 +166,148 @@ This is reference material for the learner's current request. Use the supplied e
 [^alphabet-release]: [Alphabet：2026 年第二季度业绩公告](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm)，Equity Capital Raise。
 [^alphabet]: [Alphabet：截至 2026-06-30 的 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000071/goog-20260630.htm)，Note 11、Equity Capital Raise、ATM Program、Share Repurchases；采用已完成融资、披露的资金用途、期末未执行发行额度及上半年回购状态。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+沿公司现金用途与净股数变化解释股东回报。回购买盘能支持股价，继续持有者也可能受益；结合执行、价格和公司资金代价理解效果。Apple 采用截至2025-12-27的财季，现金流量表回购付款与回购交易金额分开；期初期末股数减少70,557,000股，不用单项RSU归属量拼股数桥。税务采用美国普通应税账户中收付实现制个人：股息再投资仍需申报，本人未处置股票的普通公开市场回购通常不使本人实现资本利得。Alphabet采用截至2026-06-30的披露，496亿美元为普通股与强制可转换优先股融资合计净额；400亿美元ATM截至该日未执行，上半年没有回购A/C股，695亿美元为未用授权。其他笔记写明篇名和链接，必要背景在本篇解释，不假设读者按顺序读过。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-s02-source-apple-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/aapl-20251227.htm"
+      },
+      "required_unit": {
+        "locator": "Apple：2026 财年第一季度 Form 10-Q，季度截至 2025-12-27。现金流量表的股息及股息等价物支付、普通股回购付款；资产负债表的发行在外普通股；Note 7 与 Part II Item 2 的回购披露。本文的净股数变化由两个资产负债表时点相减，未将单项 RSU 归属量直接作为新增普通股量。",
+        "scope": "Apple：2026 财年第一季度 Form 10-Q，季度截至 2025-12-27。现金流量表的股息及股息等价物支付、普通股回购付款；资产负债表的发行在外普通股；Note 7 与 Part II Item 2 的回购披露。本文的净股数变化由两个资产负债表时点相减，未将单项 RSU 归属量直接作为新增普通股量。",
+        "purpose": "核对正文引用的实际事实、时点及适用关系。"
+      },
+      "title": "Apple：2026 财年第一季度 Form 10-Q",
+      "authors": [
+        "Apple"
+      ],
+      "version": "本篇核对日期：2026-09-25；各财报期间见标题与采用范围"
+    },
+    {
+      "source_id": "nb-s02-source-berkshire-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.berkshirehathaway.com/letters/2012ltr.pdf"
+      },
+      "required_unit": {
+        "locator": "Berkshire Hathaway：2012 年股东信，Dividends 部分，讨论业务投入、收购、回购价格与股东分配的取舍；本文采用资金用途与回购价格的比较关系，不沿用其中的估值假设或历史回购门槛。",
+        "scope": "Berkshire Hathaway：2012 年股东信，Dividends 部分，讨论业务投入、收购、回购价格与股东分配的取舍；本文采用资金用途与回购价格的比较关系，不沿用其中的估值假设或历史回购门槛。",
+        "purpose": "核对正文引用的实际事实、时点及适用关系。"
+      },
+      "title": "Berkshire Hathaway：2012 年股东信",
+      "authors": [
+        "Berkshire Hathaway"
+      ],
+      "version": "本篇核对日期：2026-09-25；各财报期间见标题与采用范围"
+    },
+    {
+      "source_id": "nb-s02-source-dividends-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.investor.gov/introduction-investing/investing-basics/glossary/ex-dividend-dates-when-are-you-entitled-stock-and"
+      },
+      "required_unit": {
+        "locator": "Investor.gov：Ex-Dividend Dates—When Are You Entitled to Stock and Cash Dividends，普通现金股息的除息与支付说明。",
+        "scope": "Investor.gov：Ex-Dividend Dates—When Are You Entitled to Stock and Cash Dividends，普通现金股息的除息与支付说明。",
+        "purpose": "核对正文引用的实际事实、时点及适用关系。"
+      },
+      "title": "Investor.gov：Ex-Dividend Dates—When Are You Entitled to Stock and Cash Dividends",
+      "authors": [
+        "Investor.gov"
+      ],
+      "version": "本篇核对日期：2026-09-25；各财报期间见标题与采用范围"
+    },
+    {
+      "source_id": "nb-s02-source-tax-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.irs.gov/publications/p538"
+      },
+      "required_unit": {
+        "locator": "IRS Publication 538，Cash Method—Income、Constructive receipt；IRS Publication 550，Dividends Used To Buy More Stock、What Is a Sale or Trade?、Redemption of stock、Capital Gains and Losses。未出售者的表述是将处置规则用于普通公开市场回购的情形。",
+        "scope": "IRS Publication 538，Cash Method—Income、Constructive receipt；IRS Publication 550，Dividends Used To Buy More Stock、What Is a Sale or Trade?、Redemption of stock、Capital Gains and Losses。未出售者的表述是将处置规则用于普通公开市场回购的情形。",
+        "purpose": "核对正文引用的实际事实、时点及适用关系。"
+      },
+      "title": "IRS Publication 538",
+      "authors": [
+        "IRS"
+      ],
+      "version": "本篇核对日期：2026-09-25；各财报期间见标题与采用范围"
+    },
+    {
+      "source_id": "nb-s02-source-tax-2",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.irs.gov/publications/p550"
+      },
+      "required_unit": {
+        "locator": "IRS Publication 538，Cash Method—Income、Constructive receipt；IRS Publication 550，Dividends Used To Buy More Stock、What Is a Sale or Trade?、Redemption of stock、Capital Gains and Losses。未出售者的表述是将处置规则用于普通公开市场回购的情形。",
+        "scope": "IRS Publication 538，Cash Method—Income、Constructive receipt；IRS Publication 550，Dividends Used To Buy More Stock、What Is a Sale or Trade?、Redemption of stock、Capital Gains and Losses。未出售者的表述是将处置规则用于普通公开市场回购的情形。",
+        "purpose": "核对正文引用的实际事实、时点及适用关系。"
+      },
+      "title": "IRS Publication 550",
+      "authors": [
+        "IRS"
+      ],
+      "version": "本篇核对日期：2026-09-25；各财报期间见标题与采用范围"
+    },
+    {
+      "source_id": "nb-s02-source-alphabet-release-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm"
+      },
+      "required_unit": {
+        "locator": "Alphabet：2026 年第二季度业绩公告，Equity Capital Raise。",
+        "scope": "Alphabet：2026 年第二季度业绩公告，Equity Capital Raise。",
+        "purpose": "核对正文引用的实际事实、时点及适用关系。"
+      },
+      "title": "Alphabet：2026 年第二季度业绩公告",
+      "authors": [
+        "Alphabet"
+      ],
+      "version": "本篇核对日期：2026-09-25；各财报期间见标题与采用范围"
+    },
+    {
+      "source_id": "nb-s02-source-alphabet-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000071/goog-20260630.htm"
+      },
+      "required_unit": {
+        "locator": "Alphabet：截至 2026-06-30 的 Form 10-Q，Note 11、Equity Capital Raise、ATM Program、Share Repurchases；采用已完成融资、披露的资金用途、期末未执行发行额度及上半年回购状态。",
+        "scope": "Alphabet：截至 2026-06-30 的 Form 10-Q，Note 11、Equity Capital Raise、ATM Program、Share Repurchases；采用已完成融资、披露的资金用途、期末未执行发行额度及上半年回购状态。",
+        "purpose": "核对正文引用的实际事实、时点及适用关系。"
+      },
+      "title": "Alphabet：截至 2026-06-30 的 Form 10-Q",
+      "authors": [
+        "Alphabet"
+      ],
+      "version": "本篇核对日期：2026-09-25；各财报期间见标题与采用范围"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [Alphabet：截至 2026-06-30 的 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000071/goog-20260630.htm): Alphabet：截至 2026-06-30 的 Form 10-Q，Note 11、Equity Capital Raise、ATM Program、Share Repurchases；采用已完成融资、披露的资金用途、期末未执行发行额度及上半年回购状态。

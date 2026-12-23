@@ -13,14 +13,17 @@ from urllib.parse import urljoin
 
 SCOPE = ("全文范围：当前正式投资学词条与符号约定，保留原语言并优先列中文。"
          "互动图表以正文中的文字和完整表格展开，不执行交互。"
-         "数学讲义、Blog、论文、wiki 及独立 Investing Lab 仅提供栏目入口，尚未转换全文；"
+         "Wiki 词条和田野笔记索引单独提供。数学讲义、Blog、论文及独立 Investing Lab 尚未转换全文。"
          "写作计划、草稿、工作记录与历史归档不在全文中。"
          "本文件与单篇 Markdown 不包含 Agent 教学指令，教学指南与参考材料另见 Agent 索引。")
 PROTECTED = re.compile(
     r"(?P<fence>^`{3,}[^\n]*\n.*?^`{3,}[ \t]*(?:\n|$)|^~{3,}[^\n]*\n.*?^~{3,}[ \t]*(?:\n|$))"
     r"|(?P<code>`+[^`\n]+`+)"
     r"|(?P<autolink><(?:https?://|mailto:)[^<>\s]+>|<[^<>\s@]+@[^<>\s@]+\.[^<>\s@]+>)"
-    r"|(?P<math>\$\$.*?\$\$|\\\[.*?\\\]|\\\(.*?\\\)|(?<!\\)\$(?!\$)(?:\\.|[^$\n])+?(?<!\\)\$)",
+    # Prices on adjacent chart labels are not one TeX expression. Do not
+    # protect intervening markup or interpret a currency prefix as a closer.
+    r"|(?P<math>\$\$.*?\$\$|\\\[.*?\\\]|\\\(.*?\\\)|"
+    r"(?<!\\)\$(?![\s$])(?:\\.|[^$\\<\n]|<(?!/?[a-zA-Z][\w:-]*(?:\s[^<>\n]*)?>))+?(?<![\\\s])\$(?!\d))",
     re.M | re.S,
 )
 MD_LINK = re.compile(r'(!?\[[^\]\n]*\])\(([^\s)]+)([^)]*)\)')
@@ -147,6 +150,8 @@ class Markdown:
             return f'![{node.attrs.get("alt", "")}]({absolute(node.attrs["src"], self.page_url)})' if node.attrs.get("src") else content
         if tag == "iframe":
             return f'\n\n[{node.attrs.get("title", "交互内容 / Interactive content")}]({absolute(node.attrs["src"], self.page_url)})\n\n' if node.attrs.get("src") else content
+        if tag in {"strong", "b", "em", "i", "figcaption", "summary"} and not content.strip():
+            return ""
         if tag in {"strong", "b"}:
             return "**" + content.strip() + "** "
         if tag in {"em", "i"}:
@@ -239,7 +244,11 @@ def llms_outputs(source_root, entries, bodies, notation_documents, base_url):
         files[Path("static") / url.lstrip("/")] = text
         documents.append((f"notation-{lang}", title, "共用符号与单位 / Shared notation and units", url, text))
     index = ["# 刘欧 · 笔记 / Ou Liu · Notes", "", "> 中文数学与投资笔记、讲义及研究资料。Chinese and English notes and teaching material.",
-             "", SCOPE, "", "## 正文 Markdown / Full-text Markdown", ""]
+             "", f'[中文查阅入口]({base_url}agent/zh/index.md) · [English reading index]({base_url}agent/en/index.md)']
+    if (Path(source_root) / "layouts/partials/agent/directory.html").is_file():
+        index += [f'[全站目录 / Directory]({base_url}agent/index.json) · [Wiki]({base_url}agent/wiki.json) · '
+                  f'[笔记分节 / Passages]({base_url}agent/notebook.json)']
+    index += ["", SCOPE, "", "## 正文 Markdown / Full-text Markdown", ""]
     index += [f'- [{title}]({urljoin(base_url, url)}): {summary}' for _, title, summary, url, _ in documents]
     index += ["", "## 汇总与教学参考 / Bundle and teaching references", "",
               f'- [全文汇总 / Full-text bundle]({urljoin(base_url, "/llms-full.txt")}): 仅含上述正文，脚注按篇编号。',

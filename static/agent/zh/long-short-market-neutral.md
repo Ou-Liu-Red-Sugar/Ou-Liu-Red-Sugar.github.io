@@ -4,97 +4,17 @@
 
 Entry: zh-long-short-market-neutral | Node: NB-P02 | Language: zh | Editorial revision: 2026-11-26
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/long-short-market-neutral.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线篇目 NB-P02《股票多空与市场中性》。重点建立总敞口（Gross = Long + Short）与净敞口（Net = Long − Short）的区分：Net 决定大盘方向暴露，Gross 决定多空双杀时的亏损烈度。用 Yahoo Finance 2022 年真实数据（/notebook/market-neutral/pair-daily.csv）对照 1:1 美元中性配对：Long WMT / Short TGT 因两腿 beta 错配（0.44 vs 1.15）暗藏 −0.71 净 beta 与 39.9% 年化波动，而 Long KO / Short PEP 两腿 beta 均为 0.49，合成净 beta 0.00、相关性 +0.003、年化波动降至 11.2%，直观区分美元中性、beta 中性与行业／风格因子中性。严格依据 SEC、FINRA 与 IBKR 官方融券文档说明：卖空现金必须充当借股抵押品，不能直接用于新买单；净回报由选股价差 + 抵押利息回扣（Short Rebate）− 借券费（按日历日浮动，如 BYND 2024-11 三天内由 34% 跃至 195%）− 分红补偿 − 交易成本组成。两类尾部失效分别采用 SEC 2021 报告中 GME 122.97% 空头比例轧空与 Khandani & Lo（2007/2011）复盘的 2007 年 8 月高总敞口因子拥挤踩踏。清楚说明个人账户与机构主经纪商在回扣、券源与保证金上的边界：对小资金散户而言，转成现金或超短美债就是 Gross 0% / Net 0% 且无借券摩擦的最干净市场中性；同时指出空仓拿现金与留有小观察仓在心理注意力与止损难度上的差别（引 Druckenmiller 2026-11-18 访谈中前景不明时保持 flat 以及掌握约 15% 传统研究信息时先建初始仓位再深挖两三周的自述，并提醒持仓后的沉没成本与认输阻力），不提供具体做空标的建议。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [总敞口与净敞口](https://ou-liu-red-sugar.github.io/agent/zh/read/long-short-market-neutral/nb-p02-exposure.md)
+- [美元中性、beta 中性与因子暴露](https://ou-liu-red-sugar.github.io/agent/zh/read/long-short-market-neutral/nb-p02-neutrality.md)
+- [卖空机制、利息回扣与净回报拆解](https://ou-liu-red-sugar.github.io/agent/zh/read/long-short-market-neutral/nb-p02-economics.md)
+- [两大失效模式：轧空与因子拥挤踩踏](https://ou-liu-red-sugar.github.io/agent/zh/read/long-short-market-neutral/nb-p02-risks.md)
+- [个人账户的现实边界与用法](https://ou-liu-red-sugar.github.io/agent/zh/read/long-short-market-neutral/nb-p02-retail.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-b05-prices-1",
-      "access": {
-        "kind": "site_full_text",
-        "uri": "/notebook/market-neutral/pair-daily.csv"
-      },
-      "required_unit": {
-        "locator": "2021-12-31 至 2022-12-30 与 2023-12-29 至 2024-12-31 的 SPY、WMT、TGT、KO、PEP 调整后收盘价。",
-        "scope": "计算两组同行业配对的 2022 年 beta、相关性、年化波动率与区间价差。",
-        "purpose": "复算美元中性与 beta 中性的实证对照。"
-      },
-      "title": "Yahoo Finance：SPY 历史行情",
-      "authors": [
-        "Yahoo Finance"
-      ],
-      "version": "本篇核对日期：2026-10-12；采用期间见正文脚注"
-    },
-    {
-      "source_id": "nb-p02-ibkr-borrow",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.interactivebrokers.com/campus/traders-insight/securities/short-selling/the-risks-of-shorting-series-part-ii-borrow-fees/"
-      },
-      "required_unit": {
-        "locator": "General Collateral（AAPL）与 Hard-to-Borrow（BYND）对比及借券费按日历日浮动计收说明。",
-        "scope": "核对易借股与难借股的费率差异及动态跃升案例。",
-        "purpose": "核对本篇借券费率与净融券利息机制。"
-      },
-      "title": "Interactive Brokers Securities Lending Desk：The Risks of Shorting Series, Part II: Borrow Fees",
-      "authors": [
-        "Interactive Brokers Securities Lending Desk"
-      ],
-      "version": "2026-11-26 核对"
-    },
-    {
-      "source_id": "nb-p02-sec-gme",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf"
-      },
-      "required_unit": {
-        "locator": "第 3.4 节 Short Selling and Covering Short Positions：GME 空头比例 122.97%、卖空保证金与轧空机制。",
-        "scope": "核对单票空头比例突破流通股本与回补买盘正反馈。",
-        "purpose": "核对本篇单票轧空失效模式。"
-      },
-      "title": "SEC：Staff Report on Equity and Options Market Structure Conditions in Early 2021",
-      "authors": [
-        "U.S. Securities and Exchange Commission"
-      ],
-      "version": "2026-11-26 核对"
-    },
-    {
-      "source_id": "nb-p02-quant-2007",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://econpapers.repec.org/article/eeefinmar/v_3a14_3ay_3a2011_3ai_3a1_3ap_3a1-46.htm"
-      },
-      "required_unit": {
-        "locator": "2007 年 8 月 6—10 日量化市场中性基金强平、同业去杠杆与 8 月 10 日反弹。",
-        "scope": "说明低净敞口配高总敞口在策略拥挤时的流动性传染机制。",
-        "purpose": "核对本篇因子拥挤踩踏失效模式。"
-      },
-      "title": "Khandani & Lo：What Happened to the Quants in August 2007?",
-      "authors": [
-        "Amir E. Khandani",
-        "Andrew W. Lo"
-      ],
-      "version": "2026-11-26 核对"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261126">
@@ -297,6 +217,98 @@ This is reference material for the learner's current request. Use the supplied e
 [^quant-2007]: Amir E. Khandani & Andrew W. Lo，[What Happened to the Quants in August 2007? Evidence from Factors and Transactions Data](https://econpapers.repec.org/article/eeefinmar/v_3a14_3ay_3a2011_3ai_3a1_3ap_3a1-46.htm)，Journal of Financial Markets 14(1)，2011（初稿 2007 年 9 月），2007 年 8 月 6—10 日量化市场中性基金拥挤去杠杆、−5% 至 −30% 重挫及 8 月 10 日反弹的实证分析。
 [^druck-2026]: Stanley Druckenmiller，[TomorrowX Summit 访谈记录（2026-11-18）](https://longbridge.com/en/news/306050958)，与摩根士丹利 Iliana Bouzali 对话，采用前景不明时保持股票敞口接近归零（flat）以及“先买后研”（掌握约 15% 传统研究信息时先建初始仓位、再由研究团队核查两三周决定加仓或清仓）的公开自述，2026-11-26 查阅。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线篇目 NB-P02《股票多空与市场中性》。重点建立总敞口（Gross = Long + Short）与净敞口（Net = Long − Short）的区分：Net 决定大盘方向暴露，Gross 决定多空双杀时的亏损烈度。用 Yahoo Finance 2022 年真实数据（/notebook/market-neutral/pair-daily.csv）对照 1:1 美元中性配对：Long WMT / Short TGT 因两腿 beta 错配（0.44 vs 1.15）暗藏 −0.71 净 beta 与 39.9% 年化波动，而 Long KO / Short PEP 两腿 beta 均为 0.49，合成净 beta 0.00、相关性 +0.003、年化波动降至 11.2%，直观区分美元中性、beta 中性与行业／风格因子中性。严格依据 SEC、FINRA 与 IBKR 官方融券文档说明：卖空现金必须充当借股抵押品，不能直接用于新买单；净回报由选股价差 + 抵押利息回扣（Short Rebate）− 借券费（按日历日浮动，如 BYND 2024-11 三天内由 34% 跃至 195%）− 分红补偿 − 交易成本组成。两类尾部失效分别采用 SEC 2021 报告中 GME 122.97% 空头比例轧空与 Khandani & Lo（2007/2011）复盘的 2007 年 8 月高总敞口因子拥挤踩踏。清楚说明个人账户与机构主经纪商在回扣、券源与保证金上的边界：对小资金散户而言，转成现金或超短美债就是 Gross 0% / Net 0% 且无借券摩擦的最干净市场中性；同时指出空仓拿现金与留有小观察仓在心理注意力与止损难度上的差别（引 Druckenmiller 2026-11-18 访谈中前景不明时保持 flat 以及掌握约 15% 传统研究信息时先建初始仓位再深挖两三周的自述，并提醒持仓后的沉没成本与认输阻力），不提供具体做空标的建议。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-b05-prices-1",
+      "access": {
+        "kind": "site_full_text",
+        "uri": "/notebook/market-neutral/pair-daily.csv"
+      },
+      "required_unit": {
+        "locator": "2021-12-31 至 2022-12-30 与 2023-12-29 至 2024-12-31 的 SPY、WMT、TGT、KO、PEP 调整后收盘价。",
+        "scope": "计算两组同行业配对的 2022 年 beta、相关性、年化波动率与区间价差。",
+        "purpose": "复算美元中性与 beta 中性的实证对照。"
+      },
+      "title": "Yahoo Finance：SPY 历史行情",
+      "authors": [
+        "Yahoo Finance"
+      ],
+      "version": "本篇核对日期：2026-10-12；采用期间见正文脚注"
+    },
+    {
+      "source_id": "nb-p02-ibkr-borrow",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.interactivebrokers.com/campus/traders-insight/securities/short-selling/the-risks-of-shorting-series-part-ii-borrow-fees/"
+      },
+      "required_unit": {
+        "locator": "General Collateral（AAPL）与 Hard-to-Borrow（BYND）对比及借券费按日历日浮动计收说明。",
+        "scope": "核对易借股与难借股的费率差异及动态跃升案例。",
+        "purpose": "核对本篇借券费率与净融券利息机制。"
+      },
+      "title": "Interactive Brokers Securities Lending Desk：The Risks of Shorting Series, Part II: Borrow Fees",
+      "authors": [
+        "Interactive Brokers Securities Lending Desk"
+      ],
+      "version": "2026-11-26 核对"
+    },
+    {
+      "source_id": "nb-p02-sec-gme",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf"
+      },
+      "required_unit": {
+        "locator": "第 3.4 节 Short Selling and Covering Short Positions：GME 空头比例 122.97%、卖空保证金与轧空机制。",
+        "scope": "核对单票空头比例突破流通股本与回补买盘正反馈。",
+        "purpose": "核对本篇单票轧空失效模式。"
+      },
+      "title": "SEC：Staff Report on Equity and Options Market Structure Conditions in Early 2021",
+      "authors": [
+        "U.S. Securities and Exchange Commission"
+      ],
+      "version": "2026-11-26 核对"
+    },
+    {
+      "source_id": "nb-p02-quant-2007",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://econpapers.repec.org/article/eeefinmar/v_3a14_3ay_3a2011_3ai_3a1_3ap_3a1-46.htm"
+      },
+      "required_unit": {
+        "locator": "2007 年 8 月 6—10 日量化市场中性基金强平、同业去杠杆与 8 月 10 日反弹。",
+        "scope": "说明低净敞口配高总敞口在策略拥挤时的流动性传染机制。",
+        "purpose": "核对本篇因子拥挤踩踏失效模式。"
+      },
+      "title": "Khandani & Lo：What Happened to the Quants in August 2007?",
+      "authors": [
+        "Amir E. Khandani",
+        "Andrew W. Lo"
+      ],
+      "version": "2026-11-26 核对"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [Yahoo Finance：SPY 历史行情](https://finance.yahoo.com/quote/SPY/history/): Yahoo Finance：SPY 2020-01-02 至 2026-10-09 日线 OHLCV 与分红，价格未按分红调整。2026-01-27、03-30、06-02、10-09 收盘分别为 695.49、631.97、759.57、778.57 美元；2022-01-03 开盘 476.30、收盘 477.71 美元，2022-10-12 收盘 356.56 美元，2022-12-30 收盘 382.43 美元。指标自 2020-01-02 起算，数列见数据表。

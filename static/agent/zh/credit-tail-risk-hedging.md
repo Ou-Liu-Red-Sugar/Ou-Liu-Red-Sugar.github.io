@@ -4,96 +4,16 @@
 
 Entry: zh-credit-tail-risk-hedging | Node: NB-P05 | Language: zh | Editorial revision: 2026-11-27
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/credit-tail-risk-hedging.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为 NB-P05《信用与尾部风险对冲》，作为组合与制衡范式的收束篇。围绕四条主线展开：一、三类危机实测（/notebook/credit-tail/credit-tail-daily.csv 与 ICE BofA US High Yield OAS）：2008 金融危机（HY OAS 峰值 21.82%、VIX 峰值 80.86、SPY −55.2%、HYG −32.9%、TLT +25.1%）、2020 疫情 23 日闪崩（HY OAS 20 日由 4.18% 跳至 10.87%、VIX 收盘峰值 82.69、SPY −33.7%、HYG −21.9%、LQD 最深 −19.6%）与 2022 利率慢熊（VIX 峰值仅 36.45、SPY 全年 −18.2%／最深 −24.1%、HYG −11.0% 反浅于 TLT −31.2%），揭示尾部保护工具高度依赖下跌速度与信用冻结。二、CDS 机制：依 Federal Reserve FEDS 2022-023、SEC 证词与 ISDA 2014 信用衍生品定义拆解按季息差支付、利差走阔盯市重估、标准信用事件裁定（Bankruptcy、Failure to Pay 及 2020 年信用恶化修订）与拍卖回收差额赔付。三、深度虚值期权尾部对冲的正反对照：以 Mark Spitznagel / Universa（顾问 Nassim Nicholas Taleb）的“极小预算保费换崩盘抄底现金与高股票仓位几何复利”对照 AQR（Roni Israelov 2018 与 AQR 2020—2022 慢熊研究）的“波动率风险溢价、2011—2019 九年慢牛失血与 2022 慢熊路径依赖失效”，并配 100,000 美元教学推演器比较 100% 股票、80/20 短债缓冲与 97/3 尾部 Put 预算。四、机构 OTC 门槛与个人账户替代：明确 CDS 为机构场外市场，个人可用低杠杆与超短美债 BIL 作零损耗主防御，并在明确窗口以 HYG 或股指 Put 作有限预算阶段防护。不提供具体期权或信用交易建议。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [信用利差与三类完全不同的危机](https://ou-liu-red-sugar.github.io/agent/zh/read/credit-tail-risk-hedging/nb-p05-credit-crunch.md)
+- [CDS：为企业违约与信用恶化买一份合约保险](https://ou-liu-red-sugar.github.io/agent/zh/read/credit-tail-risk-hedging/nb-p05-cds.md)
+- [深度虚值期权：常态保费损耗与崩盘抄底现金](https://ou-liu-red-sugar.github.io/agent/zh/read/credit-tail-risk-hedging/nb-p05-tail-puts.md)
+- [机构 OTC 门槛与个人账户的现实替代](https://ou-liu-red-sugar.github.io/agent/zh/read/credit-tail-risk-hedging/nb-p05-retail.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-p05-credit-data",
-      "access": {
-        "kind": "site_full_text",
-        "uri": "/notebook/credit-tail/credit-tail-daily.csv"
-      },
-      "required_unit": {
-        "locator": "2007-10-09 至 2009-03-09、2020-02-19 至 2020-03-23、2021-12-31 至 2022-12-30 及 2010-12-31 至 2019-12-31 的 SPY、HYG、LQD、TLT、BIL 与 VIX 数据。",
-        "scope": "复算 2008 金融危机、2020 疫情闪崩、2022 利率慢熊与 2011—2019 慢牛的资产表现与 VIX 峰值。",
-        "purpose": "核对本篇三类下跌窗口的实证对照数据。"
-      },
-      "title": "Yahoo Finance：信用债、美股与 VIX 长周期历史行情（2007—2026）",
-      "authors": [
-        "Yahoo Finance"
-      ],
-      "version": "2026-11-26 读取"
-    },
-    {
-      "source_id": "nb-p01-cds-fed",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.federalreserve.gov/econres/feds/files/2022023pap.pdf"
-      },
-      "required_unit": {
-        "locator": "CDS 定期息差、违约赔付、中央对手方清算比例与 OTC 机构交易结构。",
-        "scope": "核对 CDS 风险转移、盯市估值与机构市场门槛。",
-        "purpose": "核对本篇 CDS 机制与现实可得性说明。"
-      },
-      "title": "Federal Reserve Board（FEDS 2022-023）：Credit Default Swaps",
-      "authors": [
-        "Federal Reserve Board"
-      ],
-      "version": "2026-11-26 核对"
-    },
-    {
-      "source_id": "nb-p05-isda-cds",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.isda.org/a/ur4TE/Guidelines-for-Smart-Contracts-CDS.pdf"
-      },
-      "required_unit": {
-        "locator": "2014 Credit Derivatives Definitions 的标准信用事件（Bankruptcy、Failure to Pay 等）与拍卖结算流程。",
-        "scope": "说明 CDS 触发条件并非随意判定，而是由标准条款与认定委员会裁定。",
-        "purpose": "核对本篇信用事件触发与结算机制。"
-      },
-      "title": "ISDA：2014 Credit Derivatives Definitions & Credit Event Guidelines",
-      "authors": [
-        "International Swaps and Derivatives Association"
-      ],
-      "version": "2026-11-26 核对"
-    },
-    {
-      "source_id": "nb-p05-aqr-fastslow",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.aqr.com/Insights/Research/White-Papers/Tail-Risk-Hedging-Contrasting-Put-and-Trend-Strategies"
-      },
-      "required_unit": {
-        "locator": "深度虚值 Put 在极速闪崩与持续慢熊中的表现差异及长期保费损耗。",
-        "scope": "对照 Mark Spitznagel 的干火药复利逻辑与 AQR 的波动率风险溢价警示。",
-        "purpose": "核对尾部期权对冲的适用边界与竞争观点。"
-      },
-      "title": "AQR Capital Management（2020 / 2022）：Tail Risk Hedging — Fast vs Slow Drawdowns",
-      "authors": [
-        "AQR Capital Management"
-      ],
-      "version": "2026-11-26 核对"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261126">
@@ -253,6 +173,97 @@ This is reference material for the learner's current request. Use the supplied e
 [^hyg]: BlackRock iShares，[iShares iBoxx USD High Yield Corporate Bond ETF（HYG）](https://www.ishares.com/us/products/239565/ishares-iboxx-high-yield-corporate-bond-etf)，跟踪美元计价的非投资级高收益企业债指数。
 [^bil]: State Street Global Advisors，[SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）摘要招募说明书](https://www.sec.gov/Archives/edgar/data/1064642/000119312525256752/d50862d497k.htm)，2025-10-31。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为 NB-P05《信用与尾部风险对冲》，作为组合与制衡范式的收束篇。围绕四条主线展开：一、三类危机实测（/notebook/credit-tail/credit-tail-daily.csv 与 ICE BofA US High Yield OAS）：2008 金融危机（HY OAS 峰值 21.82%、VIX 峰值 80.86、SPY −55.2%、HYG −32.9%、TLT +25.1%）、2020 疫情 23 日闪崩（HY OAS 20 日由 4.18% 跳至 10.87%、VIX 收盘峰值 82.69、SPY −33.7%、HYG −21.9%、LQD 最深 −19.6%）与 2022 利率慢熊（VIX 峰值仅 36.45、SPY 全年 −18.2%／最深 −24.1%、HYG −11.0% 反浅于 TLT −31.2%），揭示尾部保护工具高度依赖下跌速度与信用冻结。二、CDS 机制：依 Federal Reserve FEDS 2022-023、SEC 证词与 ISDA 2014 信用衍生品定义拆解按季息差支付、利差走阔盯市重估、标准信用事件裁定（Bankruptcy、Failure to Pay 及 2020 年信用恶化修订）与拍卖回收差额赔付。三、深度虚值期权尾部对冲的正反对照：以 Mark Spitznagel / Universa（顾问 Nassim Nicholas Taleb）的“极小预算保费换崩盘抄底现金与高股票仓位几何复利”对照 AQR（Roni Israelov 2018 与 AQR 2020—2022 慢熊研究）的“波动率风险溢价、2011—2019 九年慢牛失血与 2022 慢熊路径依赖失效”，并配 100,000 美元教学推演器比较 100% 股票、80/20 短债缓冲与 97/3 尾部 Put 预算。四、机构 OTC 门槛与个人账户替代：明确 CDS 为机构场外市场，个人可用低杠杆与超短美债 BIL 作零损耗主防御，并在明确窗口以 HYG 或股指 Put 作有限预算阶段防护。不提供具体期权或信用交易建议。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-p05-credit-data",
+      "access": {
+        "kind": "site_full_text",
+        "uri": "/notebook/credit-tail/credit-tail-daily.csv"
+      },
+      "required_unit": {
+        "locator": "2007-10-09 至 2009-03-09、2020-02-19 至 2020-03-23、2021-12-31 至 2022-12-30 及 2010-12-31 至 2019-12-31 的 SPY、HYG、LQD、TLT、BIL 与 VIX 数据。",
+        "scope": "复算 2008 金融危机、2020 疫情闪崩、2022 利率慢熊与 2011—2019 慢牛的资产表现与 VIX 峰值。",
+        "purpose": "核对本篇三类下跌窗口的实证对照数据。"
+      },
+      "title": "Yahoo Finance：信用债、美股与 VIX 长周期历史行情（2007—2026）",
+      "authors": [
+        "Yahoo Finance"
+      ],
+      "version": "2026-11-26 读取"
+    },
+    {
+      "source_id": "nb-p01-cds-fed",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.federalreserve.gov/econres/feds/files/2022023pap.pdf"
+      },
+      "required_unit": {
+        "locator": "CDS 定期息差、违约赔付、中央对手方清算比例与 OTC 机构交易结构。",
+        "scope": "核对 CDS 风险转移、盯市估值与机构市场门槛。",
+        "purpose": "核对本篇 CDS 机制与现实可得性说明。"
+      },
+      "title": "Federal Reserve Board（FEDS 2022-023）：Credit Default Swaps",
+      "authors": [
+        "Federal Reserve Board"
+      ],
+      "version": "2026-11-26 核对"
+    },
+    {
+      "source_id": "nb-p05-isda-cds",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.isda.org/a/ur4TE/Guidelines-for-Smart-Contracts-CDS.pdf"
+      },
+      "required_unit": {
+        "locator": "2014 Credit Derivatives Definitions 的标准信用事件（Bankruptcy、Failure to Pay 等）与拍卖结算流程。",
+        "scope": "说明 CDS 触发条件并非随意判定，而是由标准条款与认定委员会裁定。",
+        "purpose": "核对本篇信用事件触发与结算机制。"
+      },
+      "title": "ISDA：2014 Credit Derivatives Definitions & Credit Event Guidelines",
+      "authors": [
+        "International Swaps and Derivatives Association"
+      ],
+      "version": "2026-11-26 核对"
+    },
+    {
+      "source_id": "nb-p05-aqr-fastslow",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.aqr.com/Insights/Research/White-Papers/Tail-Risk-Hedging-Contrasting-Put-and-Trend-Strategies"
+      },
+      "required_unit": {
+        "locator": "深度虚值 Put 在极速闪崩与持续慢熊中的表现差异及长期保费损耗。",
+        "scope": "对照 Mark Spitznagel 的干火药复利逻辑与 AQR 的波动率风险溢价警示。",
+        "purpose": "核对尾部期权对冲的适用边界与竞争观点。"
+      },
+      "title": "AQR Capital Management（2020 / 2022）：Tail Risk Hedging — Fast vs Slow Drawdowns",
+      "authors": [
+        "AQR Capital Management"
+      ],
+      "version": "2026-11-26 核对"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [State Street SPDR：Bloomberg 1–3 Month T-Bill ETF（BIL）摘要招募说明书](https://www.sec.gov/Archives/edgar/data/1064642/000119312525256752/d50862d497k.htm): SEC EDGAR 披露的 BIL 摘要招募说明书（2025-10-31）：跟踪剩余期限 1 至 3 个月的美国短期国库券指数，总费用率约 0.14%。

@@ -4,97 +4,16 @@
 
 Entry: zh-debt-financing-cash-troughs | Node: NB-E05 | Language: zh | Editorial revision: 2026-12-08
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/debt-financing-cash-troughs.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线核心篇 NB-E05《债务、融资与现金低谷》，承接 NB-A02 的个人资金期限错配、NB-E03 的资本开支先于现金回报、以及 NB-E04 的公司级共同义务，建立企业流动性与偿债能力判断框架。全篇分四节：一、总债务、净债务与表外刚性义务：区分短债与一年内到期长债、长期债务（账面净额 vs 到期面值）、ASC 842 账内融资与经营租赁负债、以及未起租合约等表外承诺；明确净债务必须剔除受限现金（举 BA 2025 末受限 742 M、T 受限 293 M），并以 MSFT FY26 为例展示主表净现金 365.5 亿美元背后还挂着 885.2 亿美元账内租赁与 3,291 亿美元未起租数据中心承诺。二、两把偿债标尺（净债务／EBITDA vs EBIT 利息保障倍数及（EBITDA−维持性 CapEx）／利息）：以 AT&T（T）FY25 10-K 实证（EBITDA 45,048、D&A 20,886、CapEx 20,842、EBIT 24,162、利息 6,804、净债务 117,866、银行契约上限 3.75x），说明高资本开支行业下净债务／EBITDA（2.62x）与 EBITDA／利息（6.62x）偏乐观，扣除折旧或资本开支后覆盖倍数骤降至 3.55x／3.56x，并对照 T 2026–2028 年 245.1 亿美元低息旧债（3.1%–3.8%）与 2025–2026 年新发债（5.0%–5.2%）解释再融资利率跳升，及高收益债利差走阔（FRED BAMLH0A0HYM2）。三、债务到期墙、循环信贷与现金低谷（12 季度交互推演器）：同一家期初现金 180 M、债务 800 M、三年总息前 FCF 同为 +465 M、到期本金同为 400 M 的公司，在梯度分散到期（最低 +179 M）、Y2 Q2 集中债墙（跌至 −83 M，契约达标时可由 120 M 循环信贷过桥）、高息再融资＋105 M 回款延迟（暴跌至 −254 M 且四季为负，击穿额度并触发契约冻结）三种情景下出现截然不同的存续路径。四、真实 10-K 分叉对照：MSFT FY26（净现金 365.5 亿、74.5% 债务面值于 FY31 后到期、50.9x EBIT 利息保障、重资本周期仍持续分红回购令股数微降）对照 BA FY24–FY25（2024 年 FCF −143.1 亿，2024 年 10 月被迫增发 1.294 亿普通股＋575 万股 6.00% 强制可转优先股净募 238.6 亿，流通股从 609.5 M 激增至 749.2 M［+22.9%］及 784.7 M，2025 年末仍面 2026 年 83.5 亿到期债墙且剔除 96.7 亿处置收益后主业与 FCF 仍负），自然衔接 NB-E06 盈利质量与可比口径。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [总债务、净债务与表外刚性义务](https://ou-liu-red-sugar.github.io/agent/zh/read/debt-financing-cash-troughs/nb-e05-debt-structure.md)
+- [两把偿债标尺：净债务／EBITDA 与 EBIT 利息保障倍数](https://ou-liu-red-sugar.github.io/agent/zh/read/debt-financing-cash-troughs/nb-e05-solvency-ratios.md)
+- [债务到期墙、循环信贷与现金低谷](https://ou-liu-red-sugar.github.io/agent/zh/read/debt-financing-cash-troughs/nb-e05-cash-trough.md)
+- [净现金与高杠杆的分叉：MSFT FY26 对照 BA FY24–FY25](https://ou-liu-red-sugar.github.io/agent/zh/read/debt-financing-cash-troughs/nb-e05-real-cases.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-e02-msft-10k-fy26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
-      },
-      "required_unit": {
-        "locator": "FY2026 Form 10-K（截至 2026-06-30）Balance Sheets、Other Income (Expense), Net、Note 10 Debt 与 Note 13 Leases。",
-        "scope": "核对 MSFT 现金及短投 76,843、账面债务 40,294（面值 46,136）、融资租赁 66,594、经营租赁 21,925、未起租数据中心承诺 3,291 亿美元，以及 EBIT 155,237 与利息支出 3,051（M 美元）。",
-        "purpose": "核对净现金主表与账内租赁、表外承诺之间的层级差异，以及高安全垫下的股东回报路径。"
-      },
-      "title": "Microsoft Corporation：FY2026 Form 10-K（截至 2026-06-30）",
-      "authors": [
-        "Microsoft Corporation"
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e03-att-10k-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/732717/000073271726000120/t-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "FY2025 Form 10-K（截至 2025-12-31）Consolidated Statements、Debt（含 Credit Facilities 与 Scheduled Repayments）、Leases 及 Restricted Cash 附注。",
-        "scope": "核对 T 营业利润 24,162、折旧摊销 20,886、EBITDA 45,048、资本开支 20,842、利息支出 6,804、总债务 136,100、非受限现金 18,234（受限现金 293）、经营租赁 22,524、3.75 倍净债务／EBITDA 契约及 2026–2030 年到期利率阶梯。",
-        "purpose": "核对高资本开支行业下净债务／EBITDA 与 EBIT 利息保障倍数的背离，以及低息旧债滚续的再融资利率抬升。"
-      },
-      "title": "AT&T Inc.：FY2025 Form 10-K（截至 2025-12-31）",
-      "authors": [
-        "AT&T Inc."
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e05-ba-10k-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "FY2025 Form 10-K（截至 2025-12-31，含 FY2024 比较期）Consolidated Statements、Debt、Leases 与 Shareholders’ Equity 附注。",
-        "scope": "核对 BA 2024 年 CFO −12,080、CapEx −2,230（FCF −14,310）、2024 年 10 月增发普通股净募 18,200 与强制可转优先股净募 5,657、流通股由 609.5 M 增至 749.2 M 与 784.7 M；及 2025 年末非受限现金与短投 29,400（受限现金 742）、总债务 54,098、2026 年到期 8,351 与未动用循环信贷 10,000（M 美元）。",
-        "purpose": "核对高杠杆企业在现金低谷被迫大幅增发摊薄普通股的真实路径。"
-      },
-      "title": "The Boeing Company：FY2025 Form 10-K（Consolidated Statements、Debt、Leases 与 Shareholders’ Equity）",
-      "authors": [
-        "The Boeing Company"
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-p05-fred-hyoas",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
-      },
-      "required_unit": {
-        "locator": "ICE BofA US High Yield Index Option-Adjusted Spread（BAMLH0A0HYM2）历史极端走阔区间。",
-        "scope": "核对信用紧缩期高收益债期权调整利差从常态低位急剧跳升至 10% 以上（如 2020 年 3 月 10.87%、2008 年 12 月 21.82%）的再融资环境变化。",
-        "purpose": "说明集中到期撞上信用收紧时，市场再融资窗口为何会骤然收窄且成本飙升。"
-      },
-      "title": "ICE Data Indices / FRED（BAMLH0A0HYM2）：ICE BofA US High Yield Index Option-Adjusted Spread",
-      "authors": [
-        "ICE Data Indices",
-        "Federal Reserve Bank of St. Louis"
-      ],
-      "version": "2026-11-26 核对"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261208b">
@@ -367,6 +286,98 @@ This is reference material for the learner's current request. Use the supplied e
 
 [^we-10k-22]: WeWork Inc.，[FY2022 Form 10-K（截至 2022-12-31）](https://www.sec.gov/Archives/edgar/data/1813756/000181375623000016/we-20221231.htm)，2023-03-29 提交，合并资产负债表经营租赁负债（16,496 M 美元）及附注未来未折现最低租赁承诺（279 亿美元）。
 [^svb-fed]: Board of Governors of the Federal Reserve System，[Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank](https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf)，2023-04-28，关于 2022 年末 913 亿美元 HTM 债券、逾 150 亿美元未实现亏损与 2023-03-09 单日 420 亿美元存款挤兑的官方复盘。
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线核心篇 NB-E05《债务、融资与现金低谷》，承接 NB-A02 的个人资金期限错配、NB-E03 的资本开支先于现金回报、以及 NB-E04 的公司级共同义务，建立企业流动性与偿债能力判断框架。全篇分四节：一、总债务、净债务与表外刚性义务：区分短债与一年内到期长债、长期债务（账面净额 vs 到期面值）、ASC 842 账内融资与经营租赁负债、以及未起租合约等表外承诺；明确净债务必须剔除受限现金（举 BA 2025 末受限 742 M、T 受限 293 M），并以 MSFT FY26 为例展示主表净现金 365.5 亿美元背后还挂着 885.2 亿美元账内租赁与 3,291 亿美元未起租数据中心承诺。二、两把偿债标尺（净债务／EBITDA vs EBIT 利息保障倍数及（EBITDA−维持性 CapEx）／利息）：以 AT&T（T）FY25 10-K 实证（EBITDA 45,048、D&A 20,886、CapEx 20,842、EBIT 24,162、利息 6,804、净债务 117,866、银行契约上限 3.75x），说明高资本开支行业下净债务／EBITDA（2.62x）与 EBITDA／利息（6.62x）偏乐观，扣除折旧或资本开支后覆盖倍数骤降至 3.55x／3.56x，并对照 T 2026–2028 年 245.1 亿美元低息旧债（3.1%–3.8%）与 2025–2026 年新发债（5.0%–5.2%）解释再融资利率跳升，及高收益债利差走阔（FRED BAMLH0A0HYM2）。三、债务到期墙、循环信贷与现金低谷（12 季度交互推演器）：同一家期初现金 180 M、债务 800 M、三年总息前 FCF 同为 +465 M、到期本金同为 400 M 的公司，在梯度分散到期（最低 +179 M）、Y2 Q2 集中债墙（跌至 −83 M，契约达标时可由 120 M 循环信贷过桥）、高息再融资＋105 M 回款延迟（暴跌至 −254 M 且四季为负，击穿额度并触发契约冻结）三种情景下出现截然不同的存续路径。四、真实 10-K 分叉对照：MSFT FY26（净现金 365.5 亿、74.5% 债务面值于 FY31 后到期、50.9x EBIT 利息保障、重资本周期仍持续分红回购令股数微降）对照 BA FY24–FY25（2024 年 FCF −143.1 亿，2024 年 10 月被迫增发 1.294 亿普通股＋575 万股 6.00% 强制可转优先股净募 238.6 亿，流通股从 609.5 M 激增至 749.2 M［+22.9%］及 784.7 M，2025 年末仍面 2026 年 83.5 亿到期债墙且剔除 96.7 亿处置收益后主业与 FCF 仍负），自然衔接 NB-E06 盈利质量与可比口径。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-e02-msft-10k-fy26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+      },
+      "required_unit": {
+        "locator": "FY2026 Form 10-K（截至 2026-06-30）Balance Sheets、Other Income (Expense), Net、Note 10 Debt 与 Note 13 Leases。",
+        "scope": "核对 MSFT 现金及短投 76,843、账面债务 40,294（面值 46,136）、融资租赁 66,594、经营租赁 21,925、未起租数据中心承诺 3,291 亿美元，以及 EBIT 155,237 与利息支出 3,051（M 美元）。",
+        "purpose": "核对净现金主表与账内租赁、表外承诺之间的层级差异，以及高安全垫下的股东回报路径。"
+      },
+      "title": "Microsoft Corporation：FY2026 Form 10-K（截至 2026-06-30）",
+      "authors": [
+        "Microsoft Corporation"
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e03-att-10k-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/732717/000073271726000120/t-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "FY2025 Form 10-K（截至 2025-12-31）Consolidated Statements、Debt（含 Credit Facilities 与 Scheduled Repayments）、Leases 及 Restricted Cash 附注。",
+        "scope": "核对 T 营业利润 24,162、折旧摊销 20,886、EBITDA 45,048、资本开支 20,842、利息支出 6,804、总债务 136,100、非受限现金 18,234（受限现金 293）、经营租赁 22,524、3.75 倍净债务／EBITDA 契约及 2026–2030 年到期利率阶梯。",
+        "purpose": "核对高资本开支行业下净债务／EBITDA 与 EBIT 利息保障倍数的背离，以及低息旧债滚续的再融资利率抬升。"
+      },
+      "title": "AT&T Inc.：FY2025 Form 10-K（截至 2025-12-31）",
+      "authors": [
+        "AT&T Inc."
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e05-ba-10k-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "FY2025 Form 10-K（截至 2025-12-31，含 FY2024 比较期）Consolidated Statements、Debt、Leases 与 Shareholders’ Equity 附注。",
+        "scope": "核对 BA 2024 年 CFO −12,080、CapEx −2,230（FCF −14,310）、2024 年 10 月增发普通股净募 18,200 与强制可转优先股净募 5,657、流通股由 609.5 M 增至 749.2 M 与 784.7 M；及 2025 年末非受限现金与短投 29,400（受限现金 742）、总债务 54,098、2026 年到期 8,351 与未动用循环信贷 10,000（M 美元）。",
+        "purpose": "核对高杠杆企业在现金低谷被迫大幅增发摊薄普通股的真实路径。"
+      },
+      "title": "The Boeing Company：FY2025 Form 10-K（Consolidated Statements、Debt、Leases 与 Shareholders’ Equity）",
+      "authors": [
+        "The Boeing Company"
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-p05-fred-hyoas",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+      },
+      "required_unit": {
+        "locator": "ICE BofA US High Yield Index Option-Adjusted Spread（BAMLH0A0HYM2）历史极端走阔区间。",
+        "scope": "核对信用紧缩期高收益债期权调整利差从常态低位急剧跳升至 10% 以上（如 2020 年 3 月 10.87%、2008 年 12 月 21.82%）的再融资环境变化。",
+        "purpose": "说明集中到期撞上信用收紧时，市场再融资窗口为何会骤然收窄且成本飙升。"
+      },
+      "title": "ICE Data Indices / FRED（BAMLH0A0HYM2）：ICE BofA US High Yield Index Option-Adjusted Spread",
+      "authors": [
+        "ICE Data Indices",
+        "Federal Reserve Bank of St. Louis"
+      ],
+      "version": "2026-11-26 核对"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [Microsoft Corporation：FY2026 Q4 及全财年业绩公告与 Form 10-K（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm): Microsoft 2026 年 7 月 29 日披露之 2026 财年（截至 2026 年 6 月 30 日）三张主表：总收入 331,839 M 美元、营业利润 155,237 M 美元、净利润 133,749 M 美元；经营现金流 182,935 M 美元、固定资产资本开支 −115,948 M 美元、投资现金流 −139,500 M 美元、融资现金流 −52,546 M 美元；期末总资产 758,376 M 美元（固定资产净值 313,076、现金及等价物 20,935）、总负债 315,989、股东权益 442,387。

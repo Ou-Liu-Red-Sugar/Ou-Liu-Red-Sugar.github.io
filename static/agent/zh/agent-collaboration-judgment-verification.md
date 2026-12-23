@@ -4,113 +4,16 @@
 
 Entry: zh-agent-collaboration-judgment-verification | Node: NB-I01 | Language: zh | Editorial revision: 2026-12-02
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/agent-collaboration-judgment-verification/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/agent-collaboration-judgment-verification.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线卷七开篇 NB-I01《Agent 协作分工：机制判断与事实核对》，承接 NB-A05 价格防火墙、NB-E06 盈利质量与 NB-F06 对手盘复核，为 NB-I02 跨公司三表对账与 NB-J03 前向复盘确立人机与程序分工底盘。全篇分四节：一、三方协作边界（#nb-i01-triad-boundary）：厘清研究者（提出决定性问题、商业机制推理、非价格权重与仓位主权）、Agent（广谱扫描 SEC 原件、抽取表外附注、定位电话会原话与起草反方钢人初稿）与确定性程序（提交日截断、Inline XBRL 解析、三表恒等式与权重闭合复算）的职责划分，拒把商业判断交给死板量化公式，也拒让语言模型凭记忆裸算比率。二、结构化三层底稿（#nb-i01-layered-dossier）：以切换图对比“直接让 Agent 裸写综合投研报告”（引发 UNH 附注幻觉、CAT 铁路分部重分类误读为剥离、NVDA 漏抓 341.43 亿美元流动有价债）与“一手原件摘录层＋程序验算层＋机制判断层”三层分离流水线。三、截止日冻结与五档披露质量标记（#nb-i01-cutoff-quality）：严格按 SEC 文件公开提交日（filing_date）而非会计期末截断防后见穿越，并建立直接申报、口径代理（CRWV 61.8 亿 vs 75.13 亿短债）、年度／滚动折算（CRWV 67% vs 36% 频率差）、重分类断点（CAT 铁路调入 RI）与未单列披露（未知绝不补零）五档质量标记。四、电话会原话定位与价格隔离核查（#nb-i01-transcript-firewall）：要求电话会摘录绑定逐字引文、发言人、已交付／在建／意向三态标签及 10-Q 报表勾稽，并在提交研究者定权重前清理混入文本的卖方目标价、倍数点评与涨跌叙事，衔接到 NB-I02。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [研究者、Agent 与确定性程序的三方分工](https://ou-liu-red-sugar.github.io/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-triad-boundary.md)
+- [结构化三层底稿与裸写研报实证对照](https://ou-liu-red-sugar.github.io/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-layered-dossier.md)
+- [截止日冻结与五档披露质量标记](https://ou-liu-red-sugar.github.io/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-cutoff-quality.md)
+- [电话会原话定位与价格隔离核查](https://ou-liu-red-sugar.github.io/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-transcript-firewall.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-i01-sec-ixbrl",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://www.sec.gov/structureddata/inline-xbrl"
-      },
-      "required_unit": {
-        "locator": "Inline XBRL 机读标签与人读原始财报统一结构及 EDGAR 披露规范。",
-        "scope": "核对自动化脚本提取 XBRL 科目与回查原始 HTML 附注文本之间的对应关系及标签换代边界。",
-        "purpose": "支撑 Agent 原件定位与确定性程序自动复算恒等式的底层数据分工。"
-      },
-      "title": "SEC：Inline XBRL Structured Data Overview",
-      "authors": [
-        "U.S. Securities and Exchange Commission"
-      ],
-      "version": "2026-12-02 核对 SEC"
-    },
-    {
-      "source_id": "nb-a05-sec-regfd",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://www.sec.gov/rules/final/33-7881.htm"
-      },
-      "required_unit": {
-        "locator": "Section II.B（Regulation FD 公平披露原则与业绩电话会公开信息范围）。",
-        "scope": "核对上市公司业绩电话会与正式申报文件的公开披露时点约束。",
-        "purpose": "为材料截止日冻结与电话会原话提取设定合规时间边界。"
-      },
-      "title": "SEC Final Rule Release No. 33-7881：Selective Disclosure and Insider Trading（Regulation FD & Rule 10b5-1）",
-      "authors": [
-        "U.S. Securities and Exchange Commission"
-      ],
-      "version": "2000-08-15"
-    },
-    {
-      "source_id": "nb-m3-cat-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Note 16（Rail 业务由 P&E 内部重分类至 RI）与 MD&A 1.5 GW 发动机扩产计划表述。",
-        "scope": "核对重分类断点标记与电话会／MD&A 时态核验（区分远期规划与已交付产出）。",
-        "purpose": "演示 Agent 裸写综合报告时常见的重分类误读与时态混淆如何被结构化工作流拦下。"
-      },
-      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Caterpillar Inc."
-      ],
-      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d05-nvda-10q-q2fy27",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
-      },
-      "required_unit": {
-        "locator": "Condensed Consolidated Balance Sheets（Cash and cash equivalents 224.43 亿美元与 Marketable securities / DebtSecuritiesCurrent 341.43 亿美元）。",
-        "scope": "核对程序自动恒等式与人工原件抽检如何发现 XBRL 科目遗漏导致的净现金误判。",
-        "purpose": "说明确定性脚本须同原始报表首页核对才能守住广谱研究精度。"
-      },
-      "title": "NVIDIA Corporation：FY2027 Q2 Form 10-Q（截至 2026-07-26）",
-      "authors": [
-        "NVIDIA Corporation"
-      ],
-      "version": "2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-j03-unh-q3-26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Form 10-Q 分部消抵与医疗赔付准备金附注结构。",
-        "scope": "核对高复杂度财报中逐条绑定 SEC 文件表项、拦截二手摘录编造出处的必要性。",
-        "purpose": "验证结构化一手事实底稿对控制模型幻觉的关键作用。"
-      },
-      "title": "UnitedHealth Group Incorporated：Q3 2026 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "UnitedHealth Group Incorporated"
-      ],
-      "version": "2026-11-28 核对 SEC EDGAR"
-    }
-  ],
-  "runtime_reading_log": [],
-  "export_mode": "public",
-  "optional_readings": []
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
@@ -307,6 +210,114 @@ This is reference material for the learner's current request. Use the supplied e
 [^crwv-q2]: CoreWeave, Inc.，[Q2 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm)，2026-08-12 提交，Note 2（Q2 单季客户集中度 36%）与 Note 10（合并追索与非追索一年内到期债务 75.13 亿美元）。
 [^crwv-10k]: CoreWeave, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm)，2026-03-02 提交，2025 年度客户集中度 67.0%，与季报口径对照。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线卷七开篇 NB-I01《Agent 协作分工：机制判断与事实核对》，承接 NB-A05 价格防火墙、NB-E06 盈利质量与 NB-F06 对手盘复核，为 NB-I02 跨公司三表对账与 NB-J03 前向复盘确立人机与程序分工底盘。全篇分四节：一、三方协作边界（#nb-i01-triad-boundary）：厘清研究者（提出决定性问题、商业机制推理、非价格权重与仓位主权）、Agent（广谱扫描 SEC 原件、抽取表外附注、定位电话会原话与起草反方钢人初稿）与确定性程序（提交日截断、Inline XBRL 解析、三表恒等式与权重闭合复算）的职责划分，拒把商业判断交给死板量化公式，也拒让语言模型凭记忆裸算比率。二、结构化三层底稿（#nb-i01-layered-dossier）：以切换图对比“直接让 Agent 裸写综合投研报告”（引发 UNH 附注幻觉、CAT 铁路分部重分类误读为剥离、NVDA 漏抓 341.43 亿美元流动有价债）与“一手原件摘录层＋程序验算层＋机制判断层”三层分离流水线。三、截止日冻结与五档披露质量标记（#nb-i01-cutoff-quality）：严格按 SEC 文件公开提交日（filing_date）而非会计期末截断防后见穿越，并建立直接申报、口径代理（CRWV 61.8 亿 vs 75.13 亿短债）、年度／滚动折算（CRWV 67% vs 36% 频率差）、重分类断点（CAT 铁路调入 RI）与未单列披露（未知绝不补零）五档质量标记。四、电话会原话定位与价格隔离核查（#nb-i01-transcript-firewall）：要求电话会摘录绑定逐字引文、发言人、已交付／在建／意向三态标签及 10-Q 报表勾稽，并在提交研究者定权重前清理混入文本的卖方目标价、倍数点评与涨跌叙事，衔接到 NB-I02。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-i01-sec-ixbrl",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://www.sec.gov/structureddata/inline-xbrl"
+      },
+      "required_unit": {
+        "locator": "Inline XBRL 机读标签与人读原始财报统一结构及 EDGAR 披露规范。",
+        "scope": "核对自动化脚本提取 XBRL 科目与回查原始 HTML 附注文本之间的对应关系及标签换代边界。",
+        "purpose": "支撑 Agent 原件定位与确定性程序自动复算恒等式的底层数据分工。"
+      },
+      "title": "SEC：Inline XBRL Structured Data Overview",
+      "authors": [
+        "U.S. Securities and Exchange Commission"
+      ],
+      "version": "2026-12-02 核对 SEC"
+    },
+    {
+      "source_id": "nb-a05-sec-regfd",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://www.sec.gov/rules/final/33-7881.htm"
+      },
+      "required_unit": {
+        "locator": "Section II.B（Regulation FD 公平披露原则与业绩电话会公开信息范围）。",
+        "scope": "核对上市公司业绩电话会与正式申报文件的公开披露时点约束。",
+        "purpose": "为材料截止日冻结与电话会原话提取设定合规时间边界。"
+      },
+      "title": "SEC Final Rule Release No. 33-7881：Selective Disclosure and Insider Trading（Regulation FD & Rule 10b5-1）",
+      "authors": [
+        "U.S. Securities and Exchange Commission"
+      ],
+      "version": "2000-08-15"
+    },
+    {
+      "source_id": "nb-m3-cat-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Note 16（Rail 业务由 P&E 内部重分类至 RI）与 MD&A 1.5 GW 发动机扩产计划表述。",
+        "scope": "核对重分类断点标记与电话会／MD&A 时态核验（区分远期规划与已交付产出）。",
+        "purpose": "演示 Agent 裸写综合报告时常见的重分类误读与时态混淆如何被结构化工作流拦下。"
+      },
+      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Caterpillar Inc."
+      ],
+      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d05-nvda-10q-q2fy27",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+      },
+      "required_unit": {
+        "locator": "Condensed Consolidated Balance Sheets（Cash and cash equivalents 224.43 亿美元与 Marketable securities / DebtSecuritiesCurrent 341.43 亿美元）。",
+        "scope": "核对程序自动恒等式与人工原件抽检如何发现 XBRL 科目遗漏导致的净现金误判。",
+        "purpose": "说明确定性脚本须同原始报表首页核对才能守住广谱研究精度。"
+      },
+      "title": "NVIDIA Corporation：FY2027 Q2 Form 10-Q（截至 2026-07-26）",
+      "authors": [
+        "NVIDIA Corporation"
+      ],
+      "version": "2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-j03-unh-q3-26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Form 10-Q 分部消抵与医疗赔付准备金附注结构。",
+        "scope": "核对高复杂度财报中逐条绑定 SEC 文件表项、拦截二手摘录编造出处的必要性。",
+        "purpose": "验证结构化一手事实底稿对控制模型幻觉的关键作用。"
+      },
+      "title": "UnitedHealth Group Incorporated：Q3 2026 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "UnitedHealth Group Incorporated"
+      ],
+      "version": "2026-11-28 核对 SEC EDGAR"
+    }
+  ],
+  "runtime_reading_log": [],
+  "export_mode": "public",
+  "optional_readings": []
+}
+```
 
 ## Sources
 - [FINRA：What Is Earnings Season?](https://syndication.finra.org/content/what-earnings-season): 本篇采用的公开资料：FINRA：What Is Earnings Season?。具体采用范围见文章脚注与 Agent 阅读材料。

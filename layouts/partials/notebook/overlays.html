@@ -43,10 +43,21 @@
     <div><span class="dialog-kicker">{{ if $zh }}开始学习{{ else }}START LEARNING{{ end }}</span><h2 id="teach-title">{{ if $zh }}教学 Prompt{{ else }}Teaching prompt{{ end }}</h2></div>
     <button class="dialog-close" type="button" data-close-dialog aria-label="{{ if $zh }}关闭教学材料{{ else }}Close teaching material{{ end }}"><svg aria-hidden="true"><use href="/notebook/brand/icons.svg#close"></use></svg></button>
   </div>
-  <p class="teach-intro">{{ if $zh }}复制到 Chat 或其他 Agent 即可开课，也可以接着写出你想先学的问题。正文、实验与数据从链接按需读取。{{ else }}Paste into Chat or another Agent to start learning. You can add the question you want to begin with. The article, experiments and data are read from links as needed.{{ end }}</p>
-  <p id="teach-preview-note" hidden>{{ if $zh }}本地改动发布后，Chat 才能从公开链接读取；当前可粘贴所需正文段落。{{ else }}Chat can read local changes from public links after publication; for now, paste the passage you need.{{ end }}</p>
-  <div class="teach-material-label"><label for="teach-copy-text">{{ if $zh }}开课指令与网页入口{{ else }}Learning request and web links{{ end }}</label><a id="teach-reference-link" href="#">{{ if $zh }}完整 Agent 参考材料{{ else }}Complete Agent reference material{{ end }}</a></div>
-  <textarea id="teach-copy-text" readonly aria-label="{{ if $zh }}简短开课指令{{ else }}Short learning request{{ end }}"></textarea>
+  <p class="teach-intro">{{ if $zh }}整篇只复制开课指令和链接。选一节，可连同原文和脚注一起复制。{{ else }}Send the learning request to an Agent, or pick a section to include its text and footnotes.{{ end }}</p>
+  {{ with .Params.notebookid }}{{ range where site.Data.notebook.entries "id" . }}{{ with .agent_sections }}
+    <div class="teach-options">
+      <label for="teach-scope">{{ if $zh }}复制范围{{ else }}Include{{ end }}</label>
+      <select id="teach-scope">
+        <option value="">{{ if $zh }}整篇 · 开课指令与链接{{ else }}Chapter · request and links{{ end }}</option>
+        {{ range . }}<option value="{{ .url }}" data-public="{{ .url | absURL }}" data-anchor="{{ .id }}"{{ with .branch }} data-branch="{{ . }}"{{ end }}>{{ .title }}</option>{{ end }}
+      </select>
+      <label for="teach-question" hidden>{{ if $zh }}我的问题{{ else }}Question{{ end }}</label>
+      <input type="text" id="teach-question" autocomplete="off" hidden placeholder="{{ if $zh }}可选，例如这一步为什么用这个数？{{ else }}Optional, e.g. why use this number?{{ end }}">
+    </div>
+  {{ end }}{{ end }}{{ end }}
+  <p id="teach-preview-note" hidden>{{ if $zh }}本地预览中的链接指向已发布的网页。{{ else }}Links in this preview point to the published site.{{ end }}</p>
+  <div class="teach-material-label"><label for="teach-copy-text">{{ if $zh }}复制预览{{ else }}Preview{{ end }}</label><a id="teach-reference-link" href="#" target="_blank" rel="noopener">{{ if $zh }}完整 Agent 参考材料 ↗{{ else }}Full reference packet ↗{{ end }}</a></div>
+  <textarea id="teach-copy-text" readonly spellcheck="false"></textarea>
   <div class="teach-footer"><a class="teach-guide-button" href="/zh/notebook/teaching-guide/" target="_blank" rel="noopener">{{ if $zh }}Agent 教学指南{{ else }}Teaching guide (Chinese){{ end }} <span aria-hidden="true">↗</span></a><p id="copy-status" role="status" aria-live="polite"></p><button class="primary-button" type="button" id="copy-teaching" autofocus>{{ if $zh }}复制开课指令{{ else }}Copy learning request{{ end }} <span aria-hidden="true">↗</span></button></div>
 </dialog>
 
@@ -128,4 +139,3 @@
 {{ end }}
 </div>
 {{ end }}
-

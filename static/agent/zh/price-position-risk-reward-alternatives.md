@@ -4,114 +4,16 @@
 
 Entry: zh-price-position-risk-reward-alternatives | Node: NB-F05 | Language: zh | Editorial revision: 2026-12-02
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/price-position-risk-reward-alternatives.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线卷五核心篇 NB-F05《价格位置、Risk-Reward 与替代比较》，承接 NB-A04 机会成本、NB-A03 亏损与持有能力及 NB-F02–F04 多路径估值与索取权桥接，完成打开二级市场报价后的位置反读、对手盘初绘与现实替代对比。全篇分四节：一、价格位置读法与落出区间触发纪律（#nb-f05-price-ruler）：把现价放进路径价值分布标尺辨认市场押注（对比 AMZN 现价 250.69 美元落在第 35.8 百分位 vs CAT 现价 623.94 美元落出常规周期路径上沿）；阐明现价落出全部路径区间时按算术口径→遗漏路径→结构性资金顺序核查，严禁迎合市价改动权重。二、初绘反向交易对手盘（#nb-f05-counterparty-sketch）：区分卖方对手盘、买方对手盘与“同价不同梦”的双向对手盘，并把基本面分歧者与制度约束型结构资金分开，为 NB-F06 四步价差拆解铺路。三、同期限年化条件回报与价格滑块推演（#nb-f05-annualized-rr）：纠正用今日折现现值直接除以现价算 CAGR 而遗漏折现率复利积累的误区，按终点价值加税后分红对含摩擦买价折算同期限同币种年化条件回报，配 2 年期交互价格滑块（150–410 美元，含 $190/$250/$278/$340/$390 预设）动态展示各分支年化、对手盘站位与相对 DTB3/DBAA 利差。四、现实替代横向比较（#nb-f05-alternatives-hurdle）：对齐 2026-11 截面 DTB3（票息等价 4.097%／BIL）、DGS2（4.61%）、DGS10（4.98%）、DAAA（5.98%）、DBAA（6.47%）与 S&P 500 稳态预期（8.09%），确立赔率不足时继续持有生息短债等待的纪律，并交棒 NB-F06。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [价格位置读法与落出区间触发纪律](https://ou-liu-red-sugar.github.io/agent/zh/read/price-position-risk-reward-alternatives/nb-f05-price-ruler.md)
+- [按价格落点初绘反向交易对手盘](https://ou-liu-red-sugar.github.io/agent/zh/read/price-position-risk-reward-alternatives/nb-f05-counterparty-sketch.md)
+- [同期限年化条件回报与价格滑块推演](https://ou-liu-red-sugar.github.io/agent/zh/read/price-position-risk-reward-alternatives/nb-f05-annualized-rr.md)
+- [横向对照现实替代：建仓还是持短债等待](https://ou-liu-red-sugar.github.io/agent/zh/read/price-position-risk-reward-alternatives/nb-f05-alternatives-hurdle.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-m03-fred-dtb3",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2007-01-01&coed=2026-10-31"
-      },
-      "required_unit": {
-        "locator": "2026-10-29 观测值（4.00% 银行贴现率，票息等价收益率 4.097%），配合 DGS2（4.61%）、DGS10（4.98%）、DAAA（5.98%）与 DBAA（6.47%）。",
-        "scope": "核对无风险短债与各期限国债、企业债收益率的机会成本阶梯及 360/365 天口径折算。",
-        "purpose": "为个股年化条件回报分布建立同币种、同口径的现实替代参照。"
-      },
-      "title": "FRED：3-Month Treasury Bill Secondary Market Rate, Discount Basis（DTB3）",
-      "authors": [
-        "Board of Governors of the Federal Reserve System",
-        "Federal Reserve Bank of St. Louis"
-      ],
-      "version": "2026-11-28 核对 FRED"
-    },
-    {
-      "source_id": "nb-m03-damodaran-erp",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPNov26.xlsx"
-      },
-      "required_unit": {
-        "locator": "S&P 500 指数隐含股权风险溢价（ERP 约 3.92%，配合稳态无风险率 4.1725% 构成 8.0925% 宽基基准）。",
-        "scope": "核对宽基股票指数在同截面利率环境下的隐含预期年化回报基准。",
-        "purpose": "区分单票条件回报是否真正跨过宽基指数与企业债的现实机会成本。"
-      },
-      "title": "Aswath Damodaran：Implied Equity Risk Premium（November 2026）",
-      "authors": [
-        "Aswath Damodaran"
-      ],
-      "version": "2026-11-28 核对公开数据"
-    },
-    {
-      "source_id": "nb-m3-amzn-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Segment Information、Debt 附注与 Stockholders' Equity（未归属 RSU 与零回购背景），对照 2026-11-03 收盘价 250.69 美元与路径价值分布（p10 154.40 / 含余量基准 277.82 / p90 419.97 美元）。",
-        "scope": "核对现价落在路径价值区间偏下分位（第 35.8 百分位）时的价格位置读法与卖方对手盘画像。",
-        "purpose": "演示折价状态下的年化条件回报、不对称赔率与替代资产比较。"
-      },
-      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Amazon.com, Inc."
-      ],
-      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-m3-cat-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Contract Liabilities、Segment Information 与 Repurchases，对照 2026-11-03 收盘价 623.94 美元与跨周期加权价值 340.20 美元。",
-        "scope": "核对现价大幅落出常规路径区间上沿时的核查流程与买方对手盘画像。",
-        "purpose": "演示高溢价状态下如何避免迎合市价调权重，并确认持短债等待的合理性。"
-      },
-      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Caterpillar Inc."
-      ],
-      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-m02-irs-tc409",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://www.irs.gov/taxtopics/tc409"
-      },
-      "required_unit": {
-        "locator": "短期与长期资本利得持有满一年分界及对应税率层级说明。",
-        "scope": "核对 1–3 年股票持有期内不同卖出时点对应的税后年化净回报差异。",
-        "purpose": "确保替代比较统一扣除税费与交易摩擦，不拿税前名义涨幅硬比免税或低波动基准。"
-      },
-      "title": "IRS Tax Topic No. 409：Capital Gains and Losses",
-      "authors": [
-        "Internal Revenue Service"
-      ],
-      "version": "2026-12-02 核对 IRS"
-    }
-  ],
-  "runtime_reading_log": [],
-  "export_mode": "public",
-  "optional_readings": []
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p1">
@@ -315,6 +217,115 @@ This is reference material for the learner's current request. Use the supplied e
 [^damodaran-erp]: Aswath Damodaran，[Implied Equity Risk Premium（November 2026）](https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPNov26.xlsx)，NYU Stern，S&P 500 指数隐含股权风险溢价（3.92%，配合稳态无风险率 4.1725% 得出 8.0925% 宽基基准）。
 [^voo-prospectus]: The Vanguard Group，[Vanguard S&P 500 ETF（VOO）Summary Prospectus](https://www.sec.gov/Archives/edgar/data/36405/000003640526000183/f44783d1.htm)，低费率宽基股票替代参照。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线卷五核心篇 NB-F05《价格位置、Risk-Reward 与替代比较》，承接 NB-A04 机会成本、NB-A03 亏损与持有能力及 NB-F02–F04 多路径估值与索取权桥接，完成打开二级市场报价后的位置反读、对手盘初绘与现实替代对比。全篇分四节：一、价格位置读法与落出区间触发纪律（#nb-f05-price-ruler）：把现价放进路径价值分布标尺辨认市场押注（对比 AMZN 现价 250.69 美元落在第 35.8 百分位 vs CAT 现价 623.94 美元落出常规周期路径上沿）；阐明现价落出全部路径区间时按算术口径→遗漏路径→结构性资金顺序核查，严禁迎合市价改动权重。二、初绘反向交易对手盘（#nb-f05-counterparty-sketch）：区分卖方对手盘、买方对手盘与“同价不同梦”的双向对手盘，并把基本面分歧者与制度约束型结构资金分开，为 NB-F06 四步价差拆解铺路。三、同期限年化条件回报与价格滑块推演（#nb-f05-annualized-rr）：纠正用今日折现现值直接除以现价算 CAGR 而遗漏折现率复利积累的误区，按终点价值加税后分红对含摩擦买价折算同期限同币种年化条件回报，配 2 年期交互价格滑块（150–410 美元，含 $190/$250/$278/$340/$390 预设）动态展示各分支年化、对手盘站位与相对 DTB3/DBAA 利差。四、现实替代横向比较（#nb-f05-alternatives-hurdle）：对齐 2026-11 截面 DTB3（票息等价 4.097%／BIL）、DGS2（4.61%）、DGS10（4.98%）、DAAA（5.98%）、DBAA（6.47%）与 S&P 500 稳态预期（8.09%），确立赔率不足时继续持有生息短债等待的纪律，并交棒 NB-F06。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-m03-fred-dtb3",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2007-01-01&coed=2026-10-31"
+      },
+      "required_unit": {
+        "locator": "2026-10-29 观测值（4.00% 银行贴现率，票息等价收益率 4.097%），配合 DGS2（4.61%）、DGS10（4.98%）、DAAA（5.98%）与 DBAA（6.47%）。",
+        "scope": "核对无风险短债与各期限国债、企业债收益率的机会成本阶梯及 360/365 天口径折算。",
+        "purpose": "为个股年化条件回报分布建立同币种、同口径的现实替代参照。"
+      },
+      "title": "FRED：3-Month Treasury Bill Secondary Market Rate, Discount Basis（DTB3）",
+      "authors": [
+        "Board of Governors of the Federal Reserve System",
+        "Federal Reserve Bank of St. Louis"
+      ],
+      "version": "2026-11-28 核对 FRED"
+    },
+    {
+      "source_id": "nb-m03-damodaran-erp",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPNov26.xlsx"
+      },
+      "required_unit": {
+        "locator": "S&P 500 指数隐含股权风险溢价（ERP 约 3.92%，配合稳态无风险率 4.1725% 构成 8.0925% 宽基基准）。",
+        "scope": "核对宽基股票指数在同截面利率环境下的隐含预期年化回报基准。",
+        "purpose": "区分单票条件回报是否真正跨过宽基指数与企业债的现实机会成本。"
+      },
+      "title": "Aswath Damodaran：Implied Equity Risk Premium（November 2026）",
+      "authors": [
+        "Aswath Damodaran"
+      ],
+      "version": "2026-11-28 核对公开数据"
+    },
+    {
+      "source_id": "nb-m3-amzn-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Segment Information、Debt 附注与 Stockholders' Equity（未归属 RSU 与零回购背景），对照 2026-11-03 收盘价 250.69 美元与路径价值分布（p10 154.40 / 含余量基准 277.82 / p90 419.97 美元）。",
+        "scope": "核对现价落在路径价值区间偏下分位（第 35.8 百分位）时的价格位置读法与卖方对手盘画像。",
+        "purpose": "演示折价状态下的年化条件回报、不对称赔率与替代资产比较。"
+      },
+      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Amazon.com, Inc."
+      ],
+      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-m3-cat-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Contract Liabilities、Segment Information 与 Repurchases，对照 2026-11-03 收盘价 623.94 美元与跨周期加权价值 340.20 美元。",
+        "scope": "核对现价大幅落出常规路径区间上沿时的核查流程与买方对手盘画像。",
+        "purpose": "演示高溢价状态下如何避免迎合市价调权重，并确认持短债等待的合理性。"
+      },
+      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Caterpillar Inc."
+      ],
+      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-m02-irs-tc409",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://www.irs.gov/taxtopics/tc409"
+      },
+      "required_unit": {
+        "locator": "短期与长期资本利得持有满一年分界及对应税率层级说明。",
+        "scope": "核对 1–3 年股票持有期内不同卖出时点对应的税后年化净回报差异。",
+        "purpose": "确保替代比较统一扣除税费与交易摩擦，不拿税前名义涨幅硬比免税或低波动基准。"
+      },
+      "title": "IRS Tax Topic No. 409：Capital Gains and Losses",
+      "authors": [
+        "Internal Revenue Service"
+      ],
+      "version": "2026-12-02 核对 IRS"
+    }
+  ],
+  "runtime_reading_log": [],
+  "export_mode": "public",
+  "optional_readings": []
+}
+```
 
 ## Sources
 - [IRS Tax Topic No. 409：Capital Gains and Losses](https://www.irs.gov/taxtopics/tc409): 美国国税局（IRS）关于短期与长期资本利得税率分层、持有满一年门槛及资本亏损年度抵扣限额的公开税则说明。

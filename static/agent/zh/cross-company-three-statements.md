@@ -4,96 +4,16 @@
 
 Entry: zh-cross-company-three-statements | Node: NB-I02 | Language: zh | Editorial revision: 2026-11-29
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/cross-company-three-statements.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线卷七核心篇 NB-I02《跨公司三表印证与产业链对账》，承接 NB-D05、NB-D06、NB-A05 与 NB-M03，讲解如何把单家企业三表分析升级为跨公司产业链全景对账。全篇分四部分：一、跨公司四层对账结构（#nb-i02-four-statements）：按利润传导层、资产负债存量层、现金流与筹资层、跨表勾稽对账层组织几十家上下游企业的一手披露，只记录客观读数与传导时滞，不混入主观目标价。二、三道数据防错纪律（#nb-i02-data-discipline）：区分流量、存量与价格属性（如 NVDA 1,085 亿美元与 AVGO 约 430 亿美元长期表外担保归属存量或有义务），未单列科目严格标记“未披露”而不静默补零，严守原始文件公开披露日防止事后视角穿越。三、三项行业读数校准（#nb-i02-reading-layer）：区分领先、同步与滞后指标的早期背离（如民航客运周转量对航空制造产出、新签合同对完工收入），切开会计重分类与新股基数断点，以及用美元总规模加权替代简单等权平均（6 家买方 7,115.8 亿美元 +94.56% 对 2 家卖方 3,920.7 亿美元 +74.14%，消除等权平均 +44.57 个百分点的虚假警报）。四、AI 资本开支三环对账全景案例（#nb-i02-ai-capex-study）：贯通宏观债市挤出（5 家买方占全美非金融净发债 61.8%）、买方现金缺口与 1.34 万亿美元未起租租赁棘轮，以及卖方预收款与约 1,515 亿美元表外担保回流，衔接组合两层防线预警。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [从单家财报到跨公司四层对账网](https://ou-liu-red-sugar.github.io/agent/zh/read/cross-company-three-statements/nb-i02-four-statements.md)
+- [跨公司数据的三道防错纪律](https://ou-liu-red-sugar.github.io/agent/zh/read/cross-company-three-statements/nb-i02-data-discipline.md)
+- [行业读数的三项校准：领跑背离、口径断点与金额加权](https://ou-liu-red-sugar.github.io/agent/zh/read/cross-company-three-statements/nb-i02-reading-layer.md)
+- [全景案例：AI 资本开支链条的三环对账](https://ou-liu-red-sugar.github.io/agent/zh/read/cross-company-three-statements/nb-i02-ai-capex-study.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-i02-fed-z1",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BOGZ1FU104122005Q&cosd=1990-01-01&coed=2026-11-01"
-      },
-      "required_unit": {
-        "locator": "2026-06-30 季度美国非金融企业净债券发行总额（3,654.56 亿美元）。",
-        "scope": "核对 AI 买家资本开支净发债（2,259.77 亿美元）对全美企业债市场 61.83% 的挤出比。",
-        "purpose": "核对跨公司资金面对账中 AI 买方净发债对全美非金融企业债市场的挤出比例。"
-      },
-      "title": "Federal Reserve Z.1：Nonfinancial Corporate Business Debt Securities Net Issuance（BOGZ1FU104122005Q）",
-      "authors": [
-        "Board of Governors of the Federal Reserve System"
-      ],
-      "version": "2026-11-28 核对 Federal Reserve / FRED"
-    },
-    {
-      "source_id": "nb-m3-orcl-10q-q1fy27",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"
-      },
-      "required_unit": {
-        "locator": "Consolidated Statements of Cash Flows（CapEx、客户押金 ProceedsFromDepositsFromCustomers 160.0 亿美元）及 Commitments 附注（2,880.0 亿美元未起租租赁）。",
-        "scope": "核对 ORCL 纳入算力买方资本开支对账口径，以及区分客户押金与内生经营现金流的边界。",
-        "purpose": "演示跨公司三表对账层如何处理大额客户押金与表外租赁承诺。"
-      },
-      "title": "Oracle Corporation：FY2027 Q1 Form 10-Q（截至 2026-08-31）",
-      "authors": [
-        "Oracle Corporation"
-      ],
-      "version": "2026-09-11 提交（截至 2026-08-31）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d05-nvda-8k-202608",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm"
-      },
-      "required_unit": {
-        "locator": "Item 1.01 数据中心租赁兜底担保安排（最高 1,050 亿美元）。",
-        "scope": "核对上游芯片卖方长期表外租赁担保属于资产负债存量或有义务而非单期利润表费用。",
-        "purpose": "说明存量、流量与价格属性分离在跨公司比较中的重要性。"
-      },
-      "title": "NVIDIA Corporation：2026-08-17 Form 8-K（OpenAI / SB Energy 4.25 GW 租赁担保）",
-      "authors": [
-        "NVIDIA Corporation"
-      ],
-      "version": "2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-m3-cat-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Note 12 客户预付款（87.06 亿美元，环比 +19.6%）及 Power & Energy 营业现金流线索。",
-        "scope": "核对下游资本开支向中上游发电与半导体设备卖方预收款（S1–S4）传导的时滞。",
-        "purpose": "连接跨公司现金流对账与中上游设备商预收款领先信号。"
-      },
-      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Caterpillar Inc."
-      ],
-      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    }
-  ],
-  "runtime_reading_log": [],
-  "export_mode": "public",
-  "optional_readings": []
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
@@ -303,6 +223,97 @@ This is reference material for the learner's current request. Use the supplied e
 
 [^csco-10k]: Cisco Systems, Inc.，[FY2001–FY2002 Form 10-K（SEC EDGAR 档案）](https://www.sec.gov/edgar/browse/?CIK=0000858877)，2001 财年第三季度 22.49 亿美元过剩存货减值、Cisco Systems Capital 供应商融资，以及 FY2001 至 FY2002 营收由 22,293 M 美元回落至 18,915 M 美元。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线卷七核心篇 NB-I02《跨公司三表印证与产业链对账》，承接 NB-D05、NB-D06、NB-A05 与 NB-M03，讲解如何把单家企业三表分析升级为跨公司产业链全景对账。全篇分四部分：一、跨公司四层对账结构（#nb-i02-four-statements）：按利润传导层、资产负债存量层、现金流与筹资层、跨表勾稽对账层组织几十家上下游企业的一手披露，只记录客观读数与传导时滞，不混入主观目标价。二、三道数据防错纪律（#nb-i02-data-discipline）：区分流量、存量与价格属性（如 NVDA 1,085 亿美元与 AVGO 约 430 亿美元长期表外担保归属存量或有义务），未单列科目严格标记“未披露”而不静默补零，严守原始文件公开披露日防止事后视角穿越。三、三项行业读数校准（#nb-i02-reading-layer）：区分领先、同步与滞后指标的早期背离（如民航客运周转量对航空制造产出、新签合同对完工收入），切开会计重分类与新股基数断点，以及用美元总规模加权替代简单等权平均（6 家买方 7,115.8 亿美元 +94.56% 对 2 家卖方 3,920.7 亿美元 +74.14%，消除等权平均 +44.57 个百分点的虚假警报）。四、AI 资本开支三环对账全景案例（#nb-i02-ai-capex-study）：贯通宏观债市挤出（5 家买方占全美非金融净发债 61.8%）、买方现金缺口与 1.34 万亿美元未起租租赁棘轮，以及卖方预收款与约 1,515 亿美元表外担保回流，衔接组合两层防线预警。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-i02-fed-z1",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BOGZ1FU104122005Q&cosd=1990-01-01&coed=2026-11-01"
+      },
+      "required_unit": {
+        "locator": "2026-06-30 季度美国非金融企业净债券发行总额（3,654.56 亿美元）。",
+        "scope": "核对 AI 买家资本开支净发债（2,259.77 亿美元）对全美企业债市场 61.83% 的挤出比。",
+        "purpose": "核对跨公司资金面对账中 AI 买方净发债对全美非金融企业债市场的挤出比例。"
+      },
+      "title": "Federal Reserve Z.1：Nonfinancial Corporate Business Debt Securities Net Issuance（BOGZ1FU104122005Q）",
+      "authors": [
+        "Board of Governors of the Federal Reserve System"
+      ],
+      "version": "2026-11-28 核对 Federal Reserve / FRED"
+    },
+    {
+      "source_id": "nb-m3-orcl-10q-q1fy27",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"
+      },
+      "required_unit": {
+        "locator": "Consolidated Statements of Cash Flows（CapEx、客户押金 ProceedsFromDepositsFromCustomers 160.0 亿美元）及 Commitments 附注（2,880.0 亿美元未起租租赁）。",
+        "scope": "核对 ORCL 纳入算力买方资本开支对账口径，以及区分客户押金与内生经营现金流的边界。",
+        "purpose": "演示跨公司三表对账层如何处理大额客户押金与表外租赁承诺。"
+      },
+      "title": "Oracle Corporation：FY2027 Q1 Form 10-Q（截至 2026-08-31）",
+      "authors": [
+        "Oracle Corporation"
+      ],
+      "version": "2026-09-11 提交（截至 2026-08-31）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d05-nvda-8k-202608",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm"
+      },
+      "required_unit": {
+        "locator": "Item 1.01 数据中心租赁兜底担保安排（最高 1,050 亿美元）。",
+        "scope": "核对上游芯片卖方长期表外租赁担保属于资产负债存量或有义务而非单期利润表费用。",
+        "purpose": "说明存量、流量与价格属性分离在跨公司比较中的重要性。"
+      },
+      "title": "NVIDIA Corporation：2026-08-17 Form 8-K（OpenAI / SB Energy 4.25 GW 租赁担保）",
+      "authors": [
+        "NVIDIA Corporation"
+      ],
+      "version": "2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-m3-cat-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Note 12 客户预付款（87.06 亿美元，环比 +19.6%）及 Power & Energy 营业现金流线索。",
+        "scope": "核对下游资本开支向中上游发电与半导体设备卖方预收款（S1–S4）传导的时滞。",
+        "purpose": "连接跨公司现金流对账与中上游设备商预收款领先信号。"
+      },
+      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Caterpillar Inc."
+      ],
+      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    }
+  ],
+  "runtime_reading_log": [],
+  "export_mode": "public",
+  "optional_readings": []
+}
+```
 
 ## Sources
 - [Alphabet 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm): Alphabet 2025 Form 10-K，Item 5、Note 11、Note 12；股份权利说明，Voting Rights、Liquidation Rights、Conversion。

@@ -73,9 +73,17 @@ html[lang^=en] .m-title h1 {letter-spacing:-.024em}
 .m-library .m-manual form button {position:absolute;top:9px;right:9px;width:44px;height:44px;font-size:25px;line-height:1;color:var(--muted)}
 .m-confirm {display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:14px;color:var(--accent);font:400 14px/1.5 var(--sans)}
 .m-library .m-confirm button {flex-shrink:0;min-height:42px;padding:9px 15px;background:var(--accent);color:var(--surface);font:550 14px/1.6 var(--sans);border-radius:6px}
+.w-copy-options {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:0 0 12px;color:var(--accent);font:500 14px/1.45 var(--sans)}
+.w-copy-options :is(a,label){display:inline-flex;align-items:center;min-height:36px;gap:6px;cursor:pointer}
+.w-copy-options input{width:17px;height:17px;accent-color:var(--accent)}
 .m-manual textarea {display:block;box-sizing:border-box;max-height:42dvh;resize:vertical;font:400 16px/1.6 var(--sans);width:100%;padding:10px;color:var(--ink);background:var(--surface);border:1px solid var(--rule-ink)}
 .m-entry .m-manual textarea {font:14px/1.65 Consolas,monospace;border-radius:6px}
-@media(max-width:620px) { .m-entry .m-manual textarea {font-size:16px} }
+@media(max-width:620px) { .m-entry .m-manual textarea {font:400 16px/1.65 var(--sans)} }
+@media(max-height:680px) {
+  .m-entry .m-manual{padding:16px 14px}
+  .m-entry .m-manual textarea{max-height:35dvh}
+  .m-entry .m-manual p,.w-copy-options{margin-bottom:6px}
+}
 @media(max-width:850px) {
   .m-tags .m-filter {flex-wrap:wrap}
   .m-tags .m-query {flex-basis:100%}

@@ -4,79 +4,16 @@
 
 Entry: zh-industry-insurance-float | Node: NB-N08 | Language: zh | Editorial revision: 2026-11-28
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/industry-insurance-float.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为保险业独立专题，以 BRK、CB 与 PGR 2025 年一手年报拆解浮存金、综合成本率、准备金开发周期及 P/B 与 ROE 估值框架。讲解时守住三条边界：浮存金属负债而非自有资本，仅当综合成本率长期低于 100% 时才形成负成本；跨险种比较赔付率必须结合渠道费用率与 CAY ex-Cat；再保险分担赔款但不解除原保险人对投保人的法定责任。BRK 追溯再保的账面承保亏损系会计递延摊销与长期浮存金时间价值权衡，不得外推替普通直保亏损辩护。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [浮存金：先收钱的循环负债池](https://ou-liu-red-sugar.github.io/agent/zh/read/industry-insurance-float/nb-n08-float.md)
+- [综合成本率：剥离天气运气与渠道结构](https://ou-liu-red-sugar.github.io/agent/zh/read/industry-insurance-float/nb-n08-combined.md)
+- [准备金周期：短尾看快纠错，长尾防爆雷](https://ou-liu-red-sugar.github.io/agent/zh/read/industry-insurance-float/nb-n08-reserves.md)
+- [估值尺子：为何看 `P/B` 与 `ROE` 而非单年 `P/E`](https://ou-liu-red-sugar.github.io/agent/zh/read/industry-insurance-float/nb-n08-valuation.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-n08-brk-10k",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "FY2025 10-K K-35–K-40 Insurance Underwriting & Float",
-        "scope": "2025 年末浮存金 1,760 亿、税前承保 94.6 亿（GEICO 84.7% CR、BH Primary 95.8% CR、BHRG 含追溯再保 −10.7 亿）、税后投资收益 125.1 亿及浮存金组成定义。",
-        "purpose": "核对浮存金定义、负成本杠杆计算及短尾／直保／再保结构对照。"
-      },
-      "title": "Berkshire Hathaway Inc. FY2025 Form 10-K",
-      "authors": [
-        "Berkshire Hathaway Inc."
-      ],
-      "version": "FY2025 (ended 2025-12-31)"
-    },
-    {
-      "source_id": "nb-d02-chubb-premiums",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.chubb.com/content/dam/annual-corporate-governance/2026/a-chubb-limited/chubb-limited-annual-report-2025.pdf"
-      },
-      "required_unit": {
-        "locator": "2025 Annual Report p4, p44, p97",
-        "scope": "P&C 综合成本率 85.7% 分项（赔付 59.1%、获客 18.6%、行政 8.0%；巨灾 6.3%、PPD −2.5%、CAY ex-Cat 81.9%）、承保与投资收益、未付赔款 880.2 亿、BVPS 与 ROE/ROTE。",
-        "purpose": "核对综合成本率逐项拆解、准备金释放及 P/B 与 ROE 估值体检。"
-      },
-      "title": "Chubb Limited Annual Report 2025 — Premiums; Financial Highlights",
-      "authors": [
-        "Chubb Limited"
-      ],
-      "version": "本篇核读：2026-09-27"
-    },
-    {
-      "source_id": "nb-n08-pgr-10k",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/80661/000008066126000086/pgr-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "FY2025 10-K Item 1 Business & Schedule II",
-        "scope": "全公司日历年综合成本率不超过 96% 盈利优先纪律与个人车险短尾结构。",
-        "purpose": "对照短尾车险定价纪律与长尾商业责任险的准备金周期差异。"
-      },
-      "title": "The Progressive Corporation FY2025 Form 10-K",
-      "authors": [
-        "The Progressive Corporation"
-      ],
-      "version": "FY2025 (ended 2025-12-31)"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 普通企业借钱扩张要付利息，到期还得还本；保险公司却能先从成千上万名投保人手里收进保费，把钱投入债券等生息资产（受监管风险资本金 RBC 约束，险企投资组合通常以固定收益为主，大幅配置股票的 Berkshire Hathaway 属于少数），等到日后出险再赔付。Berkshire Hathaway（BRK.A／BRK.B）在 2025 年末手里握着约 **1,760 亿美元**保险浮存金，当年不但一分钱利息没付，还从承保端净赚 94.6 亿美元税前利润，再叠加 125.1 亿美元税后保险投资收益。[^brk]
@@ -228,6 +165,80 @@ This is reference material for the learner's current request. Use the supplied e
 [^cb]: [Chubb Limited 2025 Annual Report — Financial Highlights, Combined Ratio and Balance Sheet](https://www.chubb.com/content/dam/annual-corporate-governance/2026/a-chubb-limited/chubb-limited-annual-report-2025.pdf)。2025 年度；p4、p44、p97：净签单 548.4 亿、净已赚 530.1 亿、P&C 综合成本率 85.7%（赔付 59.1%、获客 18.6%、行政 8.0%；巨灾 6.3%、PPD −2.5%、CAY ex-Cat 81.9%）、P&C 承保利润 65.0 亿、税前投资收益 64.7 亿、总投资 1,687 亿、未付赔款 880.2 亿、未赚保费 262.8 亿、股东权益 737.6 亿、BVPS 188.59（剔 AOCI 201.31）、ROE 15.0%、核心 ROTE 20.5%。
 [^pgr]: [The Progressive Corporation FY2025 Form 10-K — Business Strategy and Reserves](https://www.sec.gov/Archives/edgar/data/80661/000008066126000086/pgr-20251231.htm)。年度截至 2025-12-31；全公司日历年综合成本率不超过 96% 的盈利优先纪律、个人车险占比（Personal Lines 占净签单 87%，其中车险占 96%）与总投资 939.5 亿美元。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为保险业独立专题，以 BRK、CB 与 PGR 2025 年一手年报拆解浮存金、综合成本率、准备金开发周期及 P/B 与 ROE 估值框架。讲解时守住三条边界：浮存金属负债而非自有资本，仅当综合成本率长期低于 100% 时才形成负成本；跨险种比较赔付率必须结合渠道费用率与 CAY ex-Cat；再保险分担赔款但不解除原保险人对投保人的法定责任。BRK 追溯再保的账面承保亏损系会计递延摊销与长期浮存金时间价值权衡，不得外推替普通直保亏损辩护。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-n08-brk-10k",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "FY2025 10-K K-35–K-40 Insurance Underwriting & Float",
+        "scope": "2025 年末浮存金 1,760 亿、税前承保 94.6 亿（GEICO 84.7% CR、BH Primary 95.8% CR、BHRG 含追溯再保 −10.7 亿）、税后投资收益 125.1 亿及浮存金组成定义。",
+        "purpose": "核对浮存金定义、负成本杠杆计算及短尾／直保／再保结构对照。"
+      },
+      "title": "Berkshire Hathaway Inc. FY2025 Form 10-K",
+      "authors": [
+        "Berkshire Hathaway Inc."
+      ],
+      "version": "FY2025 (ended 2025-12-31)"
+    },
+    {
+      "source_id": "nb-d02-chubb-premiums",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.chubb.com/content/dam/annual-corporate-governance/2026/a-chubb-limited/chubb-limited-annual-report-2025.pdf"
+      },
+      "required_unit": {
+        "locator": "2025 Annual Report p4, p44, p97",
+        "scope": "P&C 综合成本率 85.7% 分项（赔付 59.1%、获客 18.6%、行政 8.0%；巨灾 6.3%、PPD −2.5%、CAY ex-Cat 81.9%）、承保与投资收益、未付赔款 880.2 亿、BVPS 与 ROE/ROTE。",
+        "purpose": "核对综合成本率逐项拆解、准备金释放及 P/B 与 ROE 估值体检。"
+      },
+      "title": "Chubb Limited Annual Report 2025 — Premiums; Financial Highlights",
+      "authors": [
+        "Chubb Limited"
+      ],
+      "version": "本篇核读：2026-09-27"
+    },
+    {
+      "source_id": "nb-n08-pgr-10k",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/80661/000008066126000086/pgr-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "FY2025 10-K Item 1 Business & Schedule II",
+        "scope": "全公司日历年综合成本率不超过 96% 盈利优先纪律与个人车险短尾结构。",
+        "purpose": "对照短尾车险定价纪律与长尾商业责任险的准备金周期差异。"
+      },
+      "title": "The Progressive Corporation FY2025 Form 10-K",
+      "authors": [
+        "The Progressive Corporation"
+      ],
+      "version": "FY2025 (ended 2025-12-31)"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [Chubb Limited Annual Report 2025 — Premiums; Financial Highlights](https://www.chubb.com/content/dam/annual-corporate-governance/2026/a-chubb-limited/chubb-limited-annual-report-2025.pdf): 保费定义跨页完整读取，经营增长说明读取对应段落；其他命中页只作定位上下文，不作为新增研究内容。未称304页全文已审读。

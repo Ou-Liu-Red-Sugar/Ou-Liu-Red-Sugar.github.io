@@ -1,0 +1,96 @@
+{{- $lang := .Lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $other := cond $zh "en" "zh" -}}
+{{- $slug := .Params.sense -}}
+{{- $lib := site.Data.anima -}}
+{{- $entry := index $lib.terms $slug -}}
+{{- $url := .Permalink -}}
+{{- $names := cond $zh (slice "引言" "定义" "例子" "性质" "关联") (slice "Introduction" "Definition" "Example" "Properties" "Connections") -}}
+{{- $ids := slice "intro" "definition" "example" "properties" "connections" -}}
+{{- $lines := slice (print "# " .Title) ""
+  (printf "[%s](%s) · [%s](%s)" (cond $zh "网页原文" "Article") $url
+    (index $entry.title $other) (printf "agent/%s/wiki/%s.md" $other $slug | absURL)) -}}
+{{- with $entry.aliases }}{{ $lines = $lines | append "" (delimit . " · ") }}{{ end -}}
+{{- range $entry.other -}}
+  {{- $lines = $lines | append "" (printf "%s · [%s](%s)" (cond $zh "另一义项" "Other sense")
+    (index (index $lib.terms .).title $lang) (printf "agent/%s/wiki/%s.md" $lang . | absURL)) -}}
+{{- end -}}
+{{- range $i, $part := $entry.body -}}
+  {{- if $i -}}
+    {{- $lines = $lines | append "" (printf "## [%s](%s#%s)" (index $names $i) $url (index $ids $i)) -}}
+  {{- end -}}
+  {{- $lines = $lines | append "" (partial "agent/text.html" (index $part $lang)) -}}
+  {{- with index $entry.diagrams (string $i) -}}
+    {{- $lines = $lines | append (partial "agent/figures.html" (dict "lang" $lang "items" .)) -}}
+  {{- end -}}
+  {{- if and $entry.diagram (eq $i (int $entry.section)) -}}
+    {{- $lines = $lines | append "" (printf "[%s](%s#illustration)" (cond $zh "交互图示" "Interactive diagram") $url) -}}
+  {{- end -}}
+  {{- if eq $i 2 -}}
+    {{- with $entry.exampleLink -}}
+      {{- $lines = $lines | append "" (printf "[%s](%s)" (partial "agent/text.html" (index .caption $lang))
+        (printf "%s/wiki/%s/?diagram=%v#illustration" $lang .target .state | absURL)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if eq $i 3 -}}
+    {{- range $j, $extra := $entry.extra -}}
+      {{- $n := add 1 $j -}}
+      {{- $lines = $lines | append "" (printf "### [%s](%s#more-%d)" (partial "agent/text.html" (index .title $lang)) $url $n) -}}
+      {{- range .body }}{{ $lines = $lines | append "" (partial "agent/text.html" (index . $lang)) }}{{ end -}}
+      {{- with index $entry.diagrams (printf "extra-%d" $n) -}}
+        {{- $lines = $lines | append (partial "agent/figures.html" (dict "lang" $lang "items" .)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $lines = $lines | append "" (printf "## [%s](%s#sources)" (cond $zh "出处与相关词条" "Sources and related entries") $url) "" -}}
+{{- range $i, $loc := $entry.locs -}}
+  {{- $source := index (index $lib.crosslinks.book $slug) $i -}}
+  {{- $lines = $lines | append (printf "- [%s %s · %s](%s) · [PDF %s](%s)"
+    (cond $zh "几何生象" "The Anima of Geometry") (cond (not .v) "I" "II") (or .tag .f)
+    ($source | absURL) .f (.pdf | absURL)) -}}
+{{- end -}}
+{{- range $entry.sources -}}
+  {{- $lines = $lines | append (printf "- [%s](%s)" (index .label $lang) (index .url $lang | absURL)) -}}
+{{- end -}}
+{{- range $work := where $lib.references (printf "entries.%s" $slug) "ne" nil -}}
+  {{- range index .entries $slug -}}
+    {{- $source := $work.url -}}
+    {{- with .page }}{{ $source = printf "%s#page=%v" $source . }}{{ end -}}
+    {{- $lines = $lines | append (printf "- [%s, %s · %s](%s)" $work.author $work.title .locator ($source | absURL)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $reading := slice -}}
+{{- range index $lib.crosslinks.sources $slug -}}
+  {{- $src := partial "wiki/destination.html" (dict "path" . "lang" $lang "term" $entry) -}}
+  {{- if not (where $entry.sources (print "url." $lang) $src.url) -}}
+    {{- $reading = $reading | append (printf "- [%s](%s)" $src.label ($src.url | absURL)) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $reading -}}
+  {{- $lines = $lines | append "" (cond $zh "### 相关讲义与笔记" "### Related reading") "" -}}
+  {{- $lines = $lines | append . -}}
+{{- end -}}
+{{- with $entry.uses -}}
+  {{- $lines = $lines | append "" (cond $zh "### 正文里的用法" "### In the text") "" -}}
+  {{- range . -}}
+    {{- $step := "" -}}
+    {{- with .step }}{{ $step = printf "?step=%v" . }}{{ end -}}
+    {{- $lines = $lines | append (printf "- [%s](%s) %s" .tag
+      (printf "%s/notes/anima-of-geometry/read/%s#%s" $lang $step .tag | absURL)
+      (partial "agent/text.html" (index .note $lang))) -}}
+  {{- end -}}
+{{- end -}}
+{{- $links := slice -}}
+{{- range $entry.related -}}
+  {{- if not (in $entry.other .) -}}
+    {{- $links = $links | append (printf "[%s](%s)" (index (index $lib.terms .).title $lang)
+      (printf "agent/%s/wiki/%s.md" $lang . | absURL)) -}}
+  {{- end -}}
+{{- end -}}
+{{- if $entry.codes -}}
+  {{- $links = $links | append (printf "[%s](%s)" (cond $zh "缩写与准则" "Abbreviations and standards")
+    (printf "agent/%s/glossary.json" $lang | absURL)) -}}
+{{- end -}}
+{{- with $links }}{{ $lines = $lines | append "" (delimit . " · ") }}{{ end -}}
+{{- return (printf "%s\n" (delimit $lines "\n" | strings.TrimSpace)) -}}

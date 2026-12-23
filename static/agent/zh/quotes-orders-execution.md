@@ -4,232 +4,15 @@
 
 Entry: zh-quotes-orders-execution | Node: NB-B02 | Language: zh | Editorial revision: 2026-11-28
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/quotes-orders-execution.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-以2015-08-24开盘IVV为开篇实例（SEC工作人员研究说明，2015-12）：IVV一度低于前日收盘20%以上，SPY NAV按实时成交价最多约−8%，SPY最低−7.8%，IVV约9:43恢复；同期ETP最优报价19美分内深度较对照期降九成以上，NYSE Arca重新开盘竞价卖方未匹配量94%来自市价单。研究说明不对原因作结论，正文只按盘口机制说明“可能”。再沿报价盘口、常见订单、成交对手与交易成本、交收四部分讲解。真实证券报价与简化订单簿保持各自身份；简化盘口美元/股，买价99.98/99.95/99.90，卖价100.02/100.05/100.10，厚数量100/200/500，薄数量10/20/50。厚盘口买入300股市价成交均价100.04、总额30012；600股市价均价100.07、总额60042；限价100.05买600股仅300股成交，余300等待。报价不足不假设市价订单被取消。Stop与Stop-limit触发和执行分开，Bracket父子关系与OCO撤单关系分开。以中点100.00为参照，300股买入的隐含成本为12美元，佣金和规费另计。T+1指交付时间，与当日回转交易可以同时存在；现金账户能否使用未交收卖款依账户规则。保证金、期货对冲与期间现金属于按需专题《保证金、对冲与期间现金》。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [报价、盘口与流动性](https://ou-liu-red-sugar.github.io/agent/zh/read/quotes-orders-execution/nb-b02-quotes.md)
+- [常见订单与挂单结构](https://ou-liu-red-sugar.github.io/agent/zh/read/quotes-orders-execution/nb-b02-orders.md)
+- [成交对手、交易成本与交收](https://ou-liu-red-sugar.github.io/agent/zh/read/quotes-orders-execution/nb-b02-settlement.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-b02-aug24-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/marketstructure/research/equity_market_volatility.pdf"
-      },
-      "required_unit": {
-        "locator": "SEC Division of Trading and Markets 分析与研究办公室工作人员，Research Note: Equity Market Volatility on August 24, 2015，2015 年 12 月，PDF 第 1、3–5 页摘要（SPY 开盘与最低价、SPY 净值、开盘成交量与报价深度、市价单在 NYSE Arca 重新开盘竞价中的占比）与第 16 页（IVV 最低价及 9:43 前后恢复）。",
-        "scope": "SEC Division of Trading and Markets 分析与研究办公室工作人员，Research Note: Equity Market Volatility on August 24, 2015，2015 年 12 月，PDF 第 1、3–5 页摘要（SPY 开盘与最低价、SPY 净值、开盘成交量与报价深度、市价单在 NYSE Arca 重新开盘竞价中的占比）与第 16 页（IVV 最低价及 9:43 前后恢复）。",
-        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
-      },
-      "title": "Research Note: Equity Market Volatility on August 24, 2015",
-      "authors": [
-        "SEC Division of Trading and Markets"
-      ],
-      "version": "2015 年 12 月；2026-10-12 读取"
-    },
-    {
-      "source_id": "nb-b02-quotes-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.nasdaq.com/articles/why-real-time-data-matters-when-trading-stocks"
-      },
-      "required_unit": {
-        "locator": "Nasdaq：Why Real-Time Data Matters When Trading Stocks，2024-03-25，Last、Bid、Ask、Size 和 Trading Volume。正文数值盘口为独立构造的简化模型。",
-        "scope": "Nasdaq：Why Real-Time Data Matters When Trading Stocks，2024-03-25，Last、Bid、Ask、Size 和 Trading Volume。正文数值盘口为独立构造的简化模型。",
-        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
-      },
-      "title": "Nasdaq：Why Real-Time Data Matters When Trading Stocks",
-      "authors": [
-        "Nasdaq"
-      ],
-      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注"
-    },
-    {
-      "source_id": "nb-b02-orders-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders"
-      },
-      "required_unit": {
-        "locator": "SEC Investor.gov：Types of Orders，市价、限价和买卖方向的定义。",
-        "scope": "SEC Investor.gov：Types of Orders，市价、限价和买卖方向的定义。",
-        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
-      },
-      "title": "SEC Investor.gov：Types of Orders",
-      "authors": [
-        "SEC Investor.gov"
-      ],
-      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注"
-    },
-    {
-      "source_id": "nb-b02-liquidity-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://investors.interactivebrokers.com/en/index.php?f=936"
-      },
-      "required_unit": {
-        "locator": "IBKR：NASDAQ/Island Exchange Fees，Notes 1–2 关于添加和消耗流动性的说明；本文不采用该页费率。",
-        "scope": "IBKR：NASDAQ/Island Exchange Fees，Notes 1–2 关于添加和消耗流动性的说明；本文不采用该页费率。",
-        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
-      },
-      "title": "IBKR：NASDAQ/Island Exchange Fees",
-      "authors": [
-        "IBKR"
-      ],
-      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注"
-    },
-    {
-      "source_id": "nb-b02-time-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.finra.org/investors/insights/time-parameters-qualifiers-stock-orders"
-      },
-      "required_unit": {
-        "locator": "FINRA：Trading Terms — Time Parameters and Qualifiers on Stock Orders，2024-07-17 更新，Day、GTC、IOC 与 FOK，以及订单路由。",
-        "scope": "FINRA：Trading Terms — Time Parameters and Qualifiers on Stock Orders，2024-07-17 更新，Day、GTC、IOC 与 FOK，以及订单路由。",
-        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
-      },
-      "title": "FINRA：Trading Terms — Time Parameters and Qualifiers on Stock Orders",
-      "authors": [
-        "FINRA"
-      ],
-      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注"
-    },
-    {
-      "source_id": "nb-b02-stop-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/files/trading101basics.pdf"
-      },
-      "required_unit": {
-        "locator": "SEC：Trading Basics，2011-03，第 2 页，Stop 和 Stop-limit 的触发与成交区别；正文跳价路径为简化示意。",
-        "scope": "SEC：Trading Basics，2011-03，第 2 页，Stop 和 Stop-limit 的触发与成交区别；正文跳价路径为简化示意。",
-        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
-      },
-      "title": "SEC：Trading Basics",
-      "authors": [
-        "SEC"
-      ],
-      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注"
-    },
-    {
-      "source_id": "nb-b02-linked-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.schwab.com/learn/story/how-to-use-advanced-stock-order-types"
-      },
-      "required_unit": {
-        "locator": "Charles Schwab：How to Use Advanced Stock Order Types，2025-05-21，OCO、Bracket 与 Trailing stop。",
-        "scope": "Charles Schwab：How to Use Advanced Stock Order Types，2025-05-21，OCO、Bracket 与 Trailing stop。",
-        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
-      },
-      "title": "Charles Schwab：How to Use Advanced Stock Order Types",
-      "authors": [
-        "Charles Schwab"
-      ],
-      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注"
-    },
-    {
-      "source_id": "nb-b02-makers-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.citadelsecurities.com/what-we-do/equities/"
-      },
-      "required_unit": {
-        "locator": "Citadel Securities：Equities，股票、ETF 与做市业务；SEC：Market Centers — Buying and Selling Stock，订单经券商送往交易所或做市商执行的说明。",
-        "scope": "Citadel Securities：Equities，股票、ETF 与做市业务；SEC：Market Centers — Buying and Selling Stock，订单经券商送往交易所或做市商执行的说明。",
-        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
-      },
-      "title": "Citadel Securities：Equities",
-      "authors": [
-        "Citadel Securities"
-      ],
-      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注"
-    },
-    {
-      "source_id": "nb-b02-makers-2",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/answers/market.htm"
-      },
-      "required_unit": {
-        "locator": "Citadel Securities：Equities，股票、ETF 与做市业务；SEC：Market Centers — Buying and Selling Stock，订单经券商送往交易所或做市商执行的说明。",
-        "scope": "Citadel Securities：Equities，股票、ETF 与做市业务；SEC：Market Centers — Buying and Selling Stock，订单经券商送往交易所或做市商执行的说明。",
-        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
-      },
-      "title": "SEC：Market Centers — Buying and Selling Stock",
-      "authors": [
-        "SEC"
-      ],
-      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注"
-    },
-    {
-      "source_id": "nb-a02-source-settlement",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin"
-      },
-      "required_unit": {
-        "locator": "SEC：New “T+1” Settlement Cycle – What Investors Need To Know，2024-03-27，What is Settlement?",
-        "scope": "SEC：New “T+1” Settlement Cycle – What Investors Need To Know，2024-03-27，What is Settlement?",
-        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
-      },
-      "title": "SEC：New T+1 Settlement Cycle – What Investors Need To Know",
-      "authors": [
-        "SEC Office of Investor Education and Advocacy"
-      ],
-      "version": "本篇实际阅读日期：2026-09-24"
-    },
-    {
-      "source_id": "nb-b03-cash-account-1",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.fidelity.com/trading/faqs-about-account"
-      },
-      "required_unit": {
-        "locator": "Fidelity：About Your Account，现金账户已交收资金与可提款余额。",
-        "scope": "Fidelity：About Your Account，现金账户已交收资金与可提款余额。",
-        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
-      },
-      "title": "Fidelity：About Your Account",
-      "authors": [
-        "Fidelity"
-      ],
-      "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文"
-    },
-    {
-      "source_id": "nb-b03-cash-account-2",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.fidelity.com/trading/faqs-trading-restrictions"
-      },
-      "required_unit": {
-        "locator": "Fidelity：Trading Restrictions，现金账户用未交收卖款交易的限制。",
-        "scope": "Fidelity：Trading Restrictions，现金账户用未交收卖款交易的限制。",
-        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
-      },
-      "title": "Trading Restrictions",
-      "authors": [
-        "Trading Restrictions"
-      ],
-      "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 [《指数、基金与 ETF》](/zh/notebook/indices-funds-etfs/#nb-v01-trading)里默认那 10,000 美元按一个价格买到了 VOO；真到下单那一刻，实际成交价取决于市场上此刻有谁愿意接手、愿意出什么价。2015 年 8 月 24 日美股开盘后几分钟里，同样跟踪 S&P 500 的 iShares Core S&P 500 ETF（IVV）成交价一度跌穿前日收盘 20% 以上，而按成分股实时价估算的 SPDR S&P 500 ETF Trust（SPY）净值最多只跌约 8%，9:43 左右 IVV 便恢复到与其他 S&P 500 产品一致的价位。[^aug24]
@@ -483,6 +266,233 @@ Last 只记录过去，定不了下一笔买卖的价格；8 月 24 日开盘前
 [^settlement]: [SEC：New “T+1” Settlement Cycle – What Investors Need To Know](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin)，2024-03-27，What is Settlement?。这里采用美国通常证券交易的交收周期，不推广到所有市场。
 [^cash-account]: [Fidelity：About Your Account](https://www.fidelity.com/trading/faqs-about-account) 与 [Trading Restrictions](https://www.fidelity.com/trading/faqs-trading-restrictions)，现金账户已交收资金、可交易与可提款余额的不同用途。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+以2015-08-24开盘IVV为开篇实例（SEC工作人员研究说明，2015-12）：IVV一度低于前日收盘20%以上，SPY NAV按实时成交价最多约−8%，SPY最低−7.8%，IVV约9:43恢复；同期ETP最优报价19美分内深度较对照期降九成以上，NYSE Arca重新开盘竞价卖方未匹配量94%来自市价单。研究说明不对原因作结论，正文只按盘口机制说明“可能”。再沿报价盘口、常见订单、成交对手与交易成本、交收四部分讲解。真实证券报价与简化订单簿保持各自身份；简化盘口美元/股，买价99.98/99.95/99.90，卖价100.02/100.05/100.10，厚数量100/200/500，薄数量10/20/50。厚盘口买入300股市价成交均价100.04、总额30012；600股市价均价100.07、总额60042；限价100.05买600股仅300股成交，余300等待。报价不足不假设市价订单被取消。Stop与Stop-limit触发和执行分开，Bracket父子关系与OCO撤单关系分开。以中点100.00为参照，300股买入的隐含成本为12美元，佣金和规费另计。T+1指交付时间，与当日回转交易可以同时存在；现金账户能否使用未交收卖款依账户规则。保证金、期货对冲与期间现金属于按需专题《保证金、对冲与期间现金》。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-b02-aug24-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/marketstructure/research/equity_market_volatility.pdf"
+      },
+      "required_unit": {
+        "locator": "SEC Division of Trading and Markets 分析与研究办公室工作人员，Research Note: Equity Market Volatility on August 24, 2015，2015 年 12 月，PDF 第 1、3–5 页摘要（SPY 开盘与最低价、SPY 净值、开盘成交量与报价深度、市价单在 NYSE Arca 重新开盘竞价中的占比）与第 16 页（IVV 最低价及 9:43 前后恢复）。",
+        "scope": "SEC Division of Trading and Markets 分析与研究办公室工作人员，Research Note: Equity Market Volatility on August 24, 2015，2015 年 12 月，PDF 第 1、3–5 页摘要（SPY 开盘与最低价、SPY 净值、开盘成交量与报价深度、市价单在 NYSE Arca 重新开盘竞价中的占比）与第 16 页（IVV 最低价及 9:43 前后恢复）。",
+        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
+      },
+      "title": "Research Note: Equity Market Volatility on August 24, 2015",
+      "authors": [
+        "SEC Division of Trading and Markets"
+      ],
+      "version": "2015 年 12 月；2026-10-12 读取"
+    },
+    {
+      "source_id": "nb-b02-quotes-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.nasdaq.com/articles/why-real-time-data-matters-when-trading-stocks"
+      },
+      "required_unit": {
+        "locator": "Nasdaq：Why Real-Time Data Matters When Trading Stocks，2024-03-25，Last、Bid、Ask、Size 和 Trading Volume。正文数值盘口为独立构造的简化模型。",
+        "scope": "Nasdaq：Why Real-Time Data Matters When Trading Stocks，2024-03-25，Last、Bid、Ask、Size 和 Trading Volume。正文数值盘口为独立构造的简化模型。",
+        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
+      },
+      "title": "Nasdaq：Why Real-Time Data Matters When Trading Stocks",
+      "authors": [
+        "Nasdaq"
+      ],
+      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注"
+    },
+    {
+      "source_id": "nb-b02-orders-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders"
+      },
+      "required_unit": {
+        "locator": "SEC Investor.gov：Types of Orders，市价、限价和买卖方向的定义。",
+        "scope": "SEC Investor.gov：Types of Orders，市价、限价和买卖方向的定义。",
+        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
+      },
+      "title": "SEC Investor.gov：Types of Orders",
+      "authors": [
+        "SEC Investor.gov"
+      ],
+      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注"
+    },
+    {
+      "source_id": "nb-b02-liquidity-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://investors.interactivebrokers.com/en/index.php?f=936"
+      },
+      "required_unit": {
+        "locator": "IBKR：NASDAQ/Island Exchange Fees，Notes 1–2 关于添加和消耗流动性的说明；本文不采用该页费率。",
+        "scope": "IBKR：NASDAQ/Island Exchange Fees，Notes 1–2 关于添加和消耗流动性的说明；本文不采用该页费率。",
+        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
+      },
+      "title": "IBKR：NASDAQ/Island Exchange Fees",
+      "authors": [
+        "IBKR"
+      ],
+      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注"
+    },
+    {
+      "source_id": "nb-b02-time-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.finra.org/investors/insights/time-parameters-qualifiers-stock-orders"
+      },
+      "required_unit": {
+        "locator": "FINRA：Trading Terms — Time Parameters and Qualifiers on Stock Orders，2024-07-17 更新，Day、GTC、IOC 与 FOK，以及订单路由。",
+        "scope": "FINRA：Trading Terms — Time Parameters and Qualifiers on Stock Orders，2024-07-17 更新，Day、GTC、IOC 与 FOK，以及订单路由。",
+        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
+      },
+      "title": "FINRA：Trading Terms — Time Parameters and Qualifiers on Stock Orders",
+      "authors": [
+        "FINRA"
+      ],
+      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注"
+    },
+    {
+      "source_id": "nb-b02-stop-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/files/trading101basics.pdf"
+      },
+      "required_unit": {
+        "locator": "SEC：Trading Basics，2011-03，第 2 页，Stop 和 Stop-limit 的触发与成交区别；正文跳价路径为简化示意。",
+        "scope": "SEC：Trading Basics，2011-03，第 2 页，Stop 和 Stop-limit 的触发与成交区别；正文跳价路径为简化示意。",
+        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
+      },
+      "title": "SEC：Trading Basics",
+      "authors": [
+        "SEC"
+      ],
+      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注"
+    },
+    {
+      "source_id": "nb-b02-linked-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.schwab.com/learn/story/how-to-use-advanced-stock-order-types"
+      },
+      "required_unit": {
+        "locator": "Charles Schwab：How to Use Advanced Stock Order Types，2025-05-21，OCO、Bracket 与 Trailing stop。",
+        "scope": "Charles Schwab：How to Use Advanced Stock Order Types，2025-05-21，OCO、Bracket 与 Trailing stop。",
+        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
+      },
+      "title": "Charles Schwab：How to Use Advanced Stock Order Types",
+      "authors": [
+        "Charles Schwab"
+      ],
+      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注"
+    },
+    {
+      "source_id": "nb-b02-makers-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.citadelsecurities.com/what-we-do/equities/"
+      },
+      "required_unit": {
+        "locator": "Citadel Securities：Equities，股票、ETF 与做市业务；SEC：Market Centers — Buying and Selling Stock，订单经券商送往交易所或做市商执行的说明。",
+        "scope": "Citadel Securities：Equities，股票、ETF 与做市业务；SEC：Market Centers — Buying and Selling Stock，订单经券商送往交易所或做市商执行的说明。",
+        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
+      },
+      "title": "Citadel Securities：Equities",
+      "authors": [
+        "Citadel Securities"
+      ],
+      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注"
+    },
+    {
+      "source_id": "nb-b02-makers-2",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/answers/market.htm"
+      },
+      "required_unit": {
+        "locator": "Citadel Securities：Equities，股票、ETF 与做市业务；SEC：Market Centers — Buying and Selling Stock，订单经券商送往交易所或做市商执行的说明。",
+        "scope": "Citadel Securities：Equities，股票、ETF 与做市业务；SEC：Market Centers — Buying and Selling Stock，订单经券商送往交易所或做市商执行的说明。",
+        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
+      },
+      "title": "SEC：Market Centers — Buying and Selling Stock",
+      "authors": [
+        "SEC"
+      ],
+      "version": "本篇核对日期：2026-09-26；资料时点见正文脚注"
+    },
+    {
+      "source_id": "nb-a02-source-settlement",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin"
+      },
+      "required_unit": {
+        "locator": "SEC：New “T+1” Settlement Cycle – What Investors Need To Know，2024-03-27，What is Settlement?",
+        "scope": "SEC：New “T+1” Settlement Cycle – What Investors Need To Know，2024-03-27，What is Settlement?",
+        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
+      },
+      "title": "SEC：New T+1 Settlement Cycle – What Investors Need To Know",
+      "authors": [
+        "SEC Office of Investor Education and Advocacy"
+      ],
+      "version": "本篇实际阅读日期：2026-09-24"
+    },
+    {
+      "source_id": "nb-b03-cash-account-1",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.fidelity.com/trading/faqs-about-account"
+      },
+      "required_unit": {
+        "locator": "Fidelity：About Your Account，现金账户已交收资金与可提款余额。",
+        "scope": "Fidelity：About Your Account，现金账户已交收资金与可提款余额。",
+        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
+      },
+      "title": "Fidelity：About Your Account",
+      "authors": [
+        "Fidelity"
+      ],
+      "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文"
+    },
+    {
+      "source_id": "nb-b03-cash-account-2",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.fidelity.com/trading/faqs-trading-restrictions"
+      },
+      "required_unit": {
+        "locator": "Fidelity：Trading Restrictions，现金账户用未交收卖款交易的限制。",
+        "scope": "Fidelity：Trading Restrictions，现金账户用未交收卖款交易的限制。",
+        "purpose": "核对本篇报价、订单、交易成本及交收的实际采用内容。"
+      },
+      "title": "Trading Restrictions",
+      "authors": [
+        "Trading Restrictions"
+      ],
+      "version": "本篇核对日期：2026-09-26；各输入时点及采用范围见正文"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [SEC：New T+1 Settlement Cycle – What Investors Need To Know](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin): 成交与证券、款项正式交付的区别；本文不推广美国特定周期。

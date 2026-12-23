@@ -4,96 +4,16 @@
 
 Entry: zh-three-financial-statements | Node: NB-E01 | Language: zh | Editorial revision: 2026-12-08
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/three-financial-statements.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线核心篇 NB-E01《三张财报与经营活动》，承接 NB-A01 的签单／确认收入／回款错期与 NB-A03 留下的 MSFT 财年口径问题。全篇分四节：一、三张报表分工：依 SEC Beginners’ Guide 区分资产负债表（时点快照，Assets = Liabilities + Equity）、利润表（期间权责发生制）与现金流量表（期间经营 CFO / 投资 CFI / 融资 CFF），用勾稽总图建立期初时点→期间录像→期末时点的双条硬连接。二、简化制造厂六步联动推演（交互式账本）：股东出资 100,000 + 借款 50,000 → 现金 60,000 买设备 → 赊购 40,000 原料 → 消耗 30,000 存货交付售出 75,000（现收 45,000 + 应收 30,000）→ 付现工资房租利息税 25,000 + 非现金折旧 3,000（净利 +17,000、CFO +20,000）→ 派发股息 5,000（净利不变、期末现金 105,000、留存收益 12,000、总资产 = 总负债 + 权益 = 202,000），精准消除四大常见误区。三、真实 10-K 对照两种“利润 ≠ 现金”方向：Microsoft FY2026（截至 2026-06-30，收入 331,839、净利 133,749、CFO 182,935、CapEx −115,948、期末现金反降 9,307 而固定资产净值增至 313,076 M 美元）vs Coca-Cola FY2025（截至 2025-12-31，收入 47,941、合并净利 13,137、GAAP CFO 因支付 6,069 M 美元 fairlife 或有对价尾款落至 7,408，CapEx 仅 2,112，剔除该一次性清偿后自由现金流 11,365 M 美元）。四、财年与自然年时间线：对照 KO（12 月 31 日）、NVDA（1 月末周日，FY26 截至 2026-01-25）与 MSFT（6 月 30 日，FY26 Q4 为 2026 年 4—6 月并于 7 月 29 日披露），说明 SEC 10-K/10-Q 提交期限（60/40 日）与跨公司 TTM 对齐。不展开细粒度营运资本周转或复杂会计调整（留待 E02/E03/E06）。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [三张报表的分工：时点快照与期间录像](https://ou-liu-red-sugar.github.io/agent/zh/read/three-financial-statements/nb-e01-three-statements.md)
+- [跟随一家简化制造厂：六笔交易同步改写三张表](https://ou-liu-red-sugar.github.io/agent/zh/read/three-financial-statements/nb-e01-walkthrough.md)
+- [经营、投资与融资现金流：真实财报里的两种背离](https://ou-liu-red-sugar.github.io/agent/zh/read/three-financial-statements/nb-e01-cash-flows.md)
+- [财年、自然年、季度编号与报告时滞](https://ou-liu-red-sugar.github.io/agent/zh/read/three-financial-statements/nb-e01-fiscal-calendar.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-e01-sec-guide",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
-      },
-      "required_unit": {
-        "locator": "Balance Sheets、Income Statements 与 Cash Flow Statements 基础定义与会计恒等式。",
-        "scope": "核对三张主表各自的时点／期间口径与基本分类。",
-        "purpose": "核对本篇三表分工与基本术语。"
-      },
-      "title": "SEC：Beginners’ Guide to Financial Statements",
-      "authors": [
-        "U.S. Securities and Exchange Commission"
-      ],
-      "version": "2026-11-26 核对"
-    },
-    {
-      "source_id": "nb-e01-msft-fy26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm"
-      },
-      "required_unit": {
-        "locator": "FY2026（截至 2026-06-30）Income Statements、Balance Sheets 与 Cash Flows Statements。",
-        "scope": "核对 MSFT 收入 331,839、净利润 133,749、CFO 182,935、CapEx −115,948、期末现金 20,935 及固定资产净值 313,076（M 美元）。",
-        "purpose": "核对经营现金流高于净利润但期末现金反降的真实案例。"
-      },
-      "title": "Microsoft Corporation：FY2026 Q4 及全财年业绩公告与 Form 10-K（截至 2026-06-30）",
-      "authors": [
-        "Microsoft Corporation"
-      ],
-      "version": "2026-11-26 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e01-ko-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm"
-      },
-      "required_unit": {
-        "locator": "FY2025（截至 2025-12-31）Consolidated Statements of Income、Balance Sheets、Cash Flows 及 Free Cash Flow 调节表。",
-        "scope": "核对 KO 收入 47,941、合并净利润 13,137、CFO 7,408、fairlife 或有对价现金支付 6,069、CapEx −2,112 及分红 −8,779（M 美元）。",
-        "purpose": "核对一次性负债清偿导致经营现金流低于净利润的真实案例。"
-      },
-      "title": "The Coca-Cola Company：FY2025 全年业绩与 Form 10-K（截至 2025-12-31）",
-      "authors": [
-        "The Coca-Cola Company"
-      ],
-      "version": "2026-11-26 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d01-nvda",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
-      },
-      "required_unit": {
-        "locator": "Form 10-K 封面：Fiscal year ended January 25, 2026（每年一月最后一个周日）。",
-        "scope": "对照 KO（12 月底）、MSFT（6 月底）与 NVDA（1 月底）的财年与自然年差异。",
-        "purpose": "核对本篇财年与季度编号时间线。"
-      },
-      "title": "NVIDIA FY2026 Form 10-K — Markets, Manufacturing and Customers",
-      "authors": [
-        "NVIDIA"
-      ],
-      "version": "财年截至 2026-01-25"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261208b">
@@ -312,6 +232,97 @@ This is reference material for the learner's current request. Use the supplied e
 [^ko-fy25]: The Coca-Cola Company，[FY2025 全年业绩公告（EX-99.1）](https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm)与 [FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm)（2026-02-20 提交），截至 2025-12-31 的三张主表与 fairlife 6,069 M 美元或有对价自由现金流调节表。
 [^sec-deadlines]: U.S. Securities and Exchange Commission，[Final Rule 33-8644: Revisions to Accelerated Filer Definition and Accelerated Deadlines for Filing Periodic Reports](https://www.sec.gov/files/rules/final/33-8644.pdf)，大型加速申报人 10-K（60 日）与 10-Q（40 日）提交期限规则。
 [^nvda-fy26]: NVIDIA Corporation，[FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm)，2026-02-25 提交，财年截至每年一月最后一个周日（FY2026 截至 2026-01-25）。
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线核心篇 NB-E01《三张财报与经营活动》，承接 NB-A01 的签单／确认收入／回款错期与 NB-A03 留下的 MSFT 财年口径问题。全篇分四节：一、三张报表分工：依 SEC Beginners’ Guide 区分资产负债表（时点快照，Assets = Liabilities + Equity）、利润表（期间权责发生制）与现金流量表（期间经营 CFO / 投资 CFI / 融资 CFF），用勾稽总图建立期初时点→期间录像→期末时点的双条硬连接。二、简化制造厂六步联动推演（交互式账本）：股东出资 100,000 + 借款 50,000 → 现金 60,000 买设备 → 赊购 40,000 原料 → 消耗 30,000 存货交付售出 75,000（现收 45,000 + 应收 30,000）→ 付现工资房租利息税 25,000 + 非现金折旧 3,000（净利 +17,000、CFO +20,000）→ 派发股息 5,000（净利不变、期末现金 105,000、留存收益 12,000、总资产 = 总负债 + 权益 = 202,000），精准消除四大常见误区。三、真实 10-K 对照两种“利润 ≠ 现金”方向：Microsoft FY2026（截至 2026-06-30，收入 331,839、净利 133,749、CFO 182,935、CapEx −115,948、期末现金反降 9,307 而固定资产净值增至 313,076 M 美元）vs Coca-Cola FY2025（截至 2025-12-31，收入 47,941、合并净利 13,137、GAAP CFO 因支付 6,069 M 美元 fairlife 或有对价尾款落至 7,408，CapEx 仅 2,112，剔除该一次性清偿后自由现金流 11,365 M 美元）。四、财年与自然年时间线：对照 KO（12 月 31 日）、NVDA（1 月末周日，FY26 截至 2026-01-25）与 MSFT（6 月 30 日，FY26 Q4 为 2026 年 4—6 月并于 7 月 29 日披露），说明 SEC 10-K/10-Q 提交期限（60/40 日）与跨公司 TTM 对齐。不展开细粒度营运资本周转或复杂会计调整（留待 E02/E03/E06）。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-e01-sec-guide",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+      },
+      "required_unit": {
+        "locator": "Balance Sheets、Income Statements 与 Cash Flow Statements 基础定义与会计恒等式。",
+        "scope": "核对三张主表各自的时点／期间口径与基本分类。",
+        "purpose": "核对本篇三表分工与基本术语。"
+      },
+      "title": "SEC：Beginners’ Guide to Financial Statements",
+      "authors": [
+        "U.S. Securities and Exchange Commission"
+      ],
+      "version": "2026-11-26 核对"
+    },
+    {
+      "source_id": "nb-e01-msft-fy26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm"
+      },
+      "required_unit": {
+        "locator": "FY2026（截至 2026-06-30）Income Statements、Balance Sheets 与 Cash Flows Statements。",
+        "scope": "核对 MSFT 收入 331,839、净利润 133,749、CFO 182,935、CapEx −115,948、期末现金 20,935 及固定资产净值 313,076（M 美元）。",
+        "purpose": "核对经营现金流高于净利润但期末现金反降的真实案例。"
+      },
+      "title": "Microsoft Corporation：FY2026 Q4 及全财年业绩公告与 Form 10-K（截至 2026-06-30）",
+      "authors": [
+        "Microsoft Corporation"
+      ],
+      "version": "2026-11-26 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e01-ko-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/a2025q4earningsreleaseex-9.htm"
+      },
+      "required_unit": {
+        "locator": "FY2025（截至 2025-12-31）Consolidated Statements of Income、Balance Sheets、Cash Flows 及 Free Cash Flow 调节表。",
+        "scope": "核对 KO 收入 47,941、合并净利润 13,137、CFO 7,408、fairlife 或有对价现金支付 6,069、CapEx −2,112 及分红 −8,779（M 美元）。",
+        "purpose": "核对一次性负债清偿导致经营现金流低于净利润的真实案例。"
+      },
+      "title": "The Coca-Cola Company：FY2025 全年业绩与 Form 10-K（截至 2025-12-31）",
+      "authors": [
+        "The Coca-Cola Company"
+      ],
+      "version": "2026-11-26 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d01-nvda",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+      },
+      "required_unit": {
+        "locator": "Form 10-K 封面：Fiscal year ended January 25, 2026（每年一月最后一个周日）。",
+        "scope": "对照 KO（12 月底）、MSFT（6 月底）与 NVDA（1 月底）的财年与自然年差异。",
+        "purpose": "核对本篇财年与季度编号时间线。"
+      },
+      "title": "NVIDIA FY2026 Form 10-K — Markets, Manufacturing and Customers",
+      "authors": [
+        "NVIDIA"
+      ],
+      "version": "财年截至 2026-01-25"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [NVIDIA FY2026 Form 10-K — Markets, Manufacturing and Customers](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm): NVDA 的计算平台可以以机架系统、子系统、模块及相关软件服务交付。；直接采购者与实际部署使用者可以不同。；公司采用晶圆代工和合同制造，明确提到 TSMC 制造晶圆与 CoWoS 封装技术。

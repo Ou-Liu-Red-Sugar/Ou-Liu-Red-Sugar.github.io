@@ -4,96 +4,16 @@
 
 Entry: zh-business-portfolios-shared-resources | Node: NB-D08 | Language: zh | Editorial revision: 2026-11-29
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/business-portfolios-shared-resources/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/business-portfolios-shared-resources.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线卷三收束篇 NB-D08《业务集合与共享资源》，承接 NB-D01、NB-D03、NB-D06、NB-D07，并为 NB-E04《分部、共同成本与合并》与 NB-F04 索取权桥接确定经济拆分接口。全篇分四节：一、经济业务单元切分（#nb-d08-unit-split）：按终端需求驱动、收费模式与资产负债性质切分业务集合，警示组织架构重划（如 CAT 2026 年 3 月将前三季收入 24.71 亿美元的铁路业务由动力与能源调入资源工业）带来的表面口径错觉。二、同一屋檐下的周期错位（#nb-d08-cycle-mismatch）：以切换图实证对照 CAT（发电 Q3 +30% 与 780 亿美元积压上行 vs 建筑工程机械 Q4 约 16 亿美元去库存及 20%–31% 历史下行经营杠杆）与 CMI（Power Systems 26.3% EBITDA 利润率与 81 亿美元 RPO vs 北美 Class 8 重卡新单同比降 36%–45% 及 Accelera 年亏 2.6–2.9 亿美元），说明为何不能给合并总收入套单一高景气倍数。三、制造主业与专属金融子公司防火墙隔离（#nb-d08-captive-finance）：对照 CAT MP&E（外部净债务仅 7.75 亿美元、扣 CapEx 覆盖率 23.59 倍）与 Cat Financial（占合并 130.35 亿美元一年内到期债中的 129.99 亿美元，对应客户应收款，按 54.3 亿美元净资产独立估值），并警示 DELL DFS 融资应收激增拖累主业现金流。四、共享资源池与合并接口（#nb-d08-shared-interface）：以 AMZN 仓储履约支持高毛利广告、GOOGL 未分配共享 AI 研发（−167.6 亿美元）为例，明确不可硬拆底座与 SOTP 扣实总部费用的交接规则。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [穿透单一代码：按客户驱动与资产池切分业务](https://ou-liu-red-sugar.github.io/agent/zh/read/business-portfolios-shared-resources/nb-d08-unit-split.md)
+- [同一屋檐下的周期错位：CAT 与 CMI 实证](https://ou-liu-red-sugar.github.io/agent/zh/read/business-portfolios-shared-resources/nb-d08-cycle-mismatch.md)
+- [制造主业与金融子公司的防火墙隔离](https://ou-liu-red-sugar.github.io/agent/zh/read/business-portfolios-shared-resources/nb-d08-captive-finance.md)
+- [共享资源池与交接合并报表的三道规则](https://ou-liu-red-sugar.github.io/agent/zh/read/business-portfolios-shared-resources/nb-d08-shared-interface.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-m3-cat-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Note 16 Segment Information（含 2026 年 3 月铁路业务重分类）与 Supplemental Consolidating Data（MP&E vs Cat Financial）。",
-        "scope": "核对发电业务三季度 +30% 增长与 780 亿美元全集团积压、建筑工程机械四季度约 16 亿美元经销商去库存，以及合并 130.35 亿美元一年内到期债务中 129.99 亿美元归属 Cat Financial 的账目结构。",
-        "purpose": "演示如何在同一家工业龙头内部拆开多业务周期背离并剥离金融子公司杠杆。"
-      },
-      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Caterpillar Inc."
-      ],
-      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d06-cmi-10q-q326",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/26172/000002617226000037/cmi-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Segment Results（Engine、Components、Distribution、Power Systems、Accelera）及在手 RPO 披露（2026 Q3 Form 10-Q）。",
-        "scope": "核对 Power Systems 前 9 个月 26.3% EBITDA 利润率与 81 亿美元 RPO，对比北美重卡发动机周期下滑及 Accelera 零排放业务每年约 2.6–2.9 亿美元亏损。",
-        "purpose": "验证成熟周期主业、高景气电力卡位与烧钱孵化业务同处一家公司时的分拆估值必要性。"
-      },
-      "title": "Cummins Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Cummins Inc."
-      ],
-      "version": "2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d05-dell-10q-q2fy27",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm"
-      },
-      "required_unit": {
-        "locator": "Financing Receivables 附注（Dell Financial Services 净融资应收款 204.30 亿美元）与合并经营现金流。",
-        "scope": "核对厂商金融部门半年增长 43.1% 的融资应收款如何拖累合并经营现金流 64.04 亿美元。",
-        "purpose": "说明金融子公司不仅改变负债率读数，还可能成为主业向客户放宽信用促销的隐蔽通道。"
-      },
-      "title": "Dell Technologies Inc.：FY2027 Q2 Form 10-Q（截至 2026-07-31）",
-      "authors": [
-        "Dell Technologies Inc."
-      ],
-      "version": "2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-d01-amzn-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
-      },
-      "required_unit": {
-        "locator": "Item 1 Business 与 Segment Information（North America、International、AWS 及广告与履约网络协同）。",
-        "scope": "核对自营零售、第三方卖家抽佣与高毛利广告业务如何共用同一套仓储履约网络与 Prime 会员流量池。",
-        "purpose": "界定不可机械硬拆的底层共享基础设施与分部加总估值（SOTP）边界。"
-      },
-      "title": "Amazon.com, Inc. FY2025 Form 10-K",
-      "authors": [
-        "Amazon.com, Inc."
-      ],
-      "version": "FY2025 (ended 2025-12-31)"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
@@ -276,6 +196,97 @@ This is reference material for the learner's current request. Use the supplied e
 [^amzn-10k]: Amazon.com, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm)，北美与国际零售履约网络、Prime 会员体系与广告及 AWS 业务结构说明。
 [^googl-10k]: Alphabet Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm)，Note 15 分部披露与 Alphabet-level 未分配共享 AI 研发及总部成本（−167.6 亿美元）。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线卷三收束篇 NB-D08《业务集合与共享资源》，承接 NB-D01、NB-D03、NB-D06、NB-D07，并为 NB-E04《分部、共同成本与合并》与 NB-F04 索取权桥接确定经济拆分接口。全篇分四节：一、经济业务单元切分（#nb-d08-unit-split）：按终端需求驱动、收费模式与资产负债性质切分业务集合，警示组织架构重划（如 CAT 2026 年 3 月将前三季收入 24.71 亿美元的铁路业务由动力与能源调入资源工业）带来的表面口径错觉。二、同一屋檐下的周期错位（#nb-d08-cycle-mismatch）：以切换图实证对照 CAT（发电 Q3 +30% 与 780 亿美元积压上行 vs 建筑工程机械 Q4 约 16 亿美元去库存及 20%–31% 历史下行经营杠杆）与 CMI（Power Systems 26.3% EBITDA 利润率与 81 亿美元 RPO vs 北美 Class 8 重卡新单同比降 36%–45% 及 Accelera 年亏 2.6–2.9 亿美元），说明为何不能给合并总收入套单一高景气倍数。三、制造主业与专属金融子公司防火墙隔离（#nb-d08-captive-finance）：对照 CAT MP&E（外部净债务仅 7.75 亿美元、扣 CapEx 覆盖率 23.59 倍）与 Cat Financial（占合并 130.35 亿美元一年内到期债中的 129.99 亿美元，对应客户应收款，按 54.3 亿美元净资产独立估值），并警示 DELL DFS 融资应收激增拖累主业现金流。四、共享资源池与合并接口（#nb-d08-shared-interface）：以 AMZN 仓储履约支持高毛利广告、GOOGL 未分配共享 AI 研发（−167.6 亿美元）为例，明确不可硬拆底座与 SOTP 扣实总部费用的交接规则。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-m3-cat-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Note 16 Segment Information（含 2026 年 3 月铁路业务重分类）与 Supplemental Consolidating Data（MP&E vs Cat Financial）。",
+        "scope": "核对发电业务三季度 +30% 增长与 780 亿美元全集团积压、建筑工程机械四季度约 16 亿美元经销商去库存，以及合并 130.35 亿美元一年内到期债务中 129.99 亿美元归属 Cat Financial 的账目结构。",
+        "purpose": "演示如何在同一家工业龙头内部拆开多业务周期背离并剥离金融子公司杠杆。"
+      },
+      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Caterpillar Inc."
+      ],
+      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d06-cmi-10q-q326",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/26172/000002617226000037/cmi-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Segment Results（Engine、Components、Distribution、Power Systems、Accelera）及在手 RPO 披露（2026 Q3 Form 10-Q）。",
+        "scope": "核对 Power Systems 前 9 个月 26.3% EBITDA 利润率与 81 亿美元 RPO，对比北美重卡发动机周期下滑及 Accelera 零排放业务每年约 2.6–2.9 亿美元亏损。",
+        "purpose": "验证成熟周期主业、高景气电力卡位与烧钱孵化业务同处一家公司时的分拆估值必要性。"
+      },
+      "title": "Cummins Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Cummins Inc."
+      ],
+      "version": "2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d05-dell-10q-q2fy27",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000046/dell-20260731.htm"
+      },
+      "required_unit": {
+        "locator": "Financing Receivables 附注（Dell Financial Services 净融资应收款 204.30 亿美元）与合并经营现金流。",
+        "scope": "核对厂商金融部门半年增长 43.1% 的融资应收款如何拖累合并经营现金流 64.04 亿美元。",
+        "purpose": "说明金融子公司不仅改变负债率读数，还可能成为主业向客户放宽信用促销的隐蔽通道。"
+      },
+      "title": "Dell Technologies Inc.：FY2027 Q2 Form 10-Q（截至 2026-07-31）",
+      "authors": [
+        "Dell Technologies Inc."
+      ],
+      "version": "2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-d01-amzn-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+      },
+      "required_unit": {
+        "locator": "Item 1 Business 与 Segment Information（North America、International、AWS 及广告与履约网络协同）。",
+        "scope": "核对自营零售、第三方卖家抽佣与高毛利广告业务如何共用同一套仓储履约网络与 Prime 会员流量池。",
+        "purpose": "界定不可机械硬拆的底层共享基础设施与分部加总估值（SOTP）边界。"
+      },
+      "title": "Amazon.com, Inc. FY2025 Form 10-K",
+      "authors": [
+        "Amazon.com, Inc."
+      ],
+      "version": "FY2025 (ended 2025-12-31)"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [Alphabet 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm): Alphabet 2025 Form 10-K，Item 5、Note 11、Note 12；股份权利说明，Voting Rights、Liquidation Rights、Conversion。

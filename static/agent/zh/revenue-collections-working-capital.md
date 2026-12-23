@@ -4,181 +4,16 @@
 
 Entry: zh-revenue-collections-working-capital | Node: NB-E02 | Language: zh | Editorial revision: 2026-12-08
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-collections-working-capital.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线篇 NB-E02《收入、回款与营运资本》，承接 NB-E01 的六笔交易三表联动与 NB-D01 的收费交付时序，拆解短期经营资产负债怎样改写经营现金流。全篇分四节：一、净营运资本与四把周转标尺：以应收账款、存货（占资）与应付账款、预收／未实现收入（供资）定义核心 NWC，讲清分母一致性（应收与预收对收入，存货与应付对营业成本）及 DSO、DIO、DPO、CCC（= DSO + DIO − DPO）与预收天数，并用现金转换时间轴图展示四项科目在间接法下的正负号。二、正负营运资本与增速的交互（互动推演器）：固定基期收入 1,000 M 美元、营业成本率 65%、变动前现金利润率 15%，以四组预设（重账期硬件 +40%、高周转零售 +40%、预收订阅软件 +40%、预收模式退坡 −25%）与五个滑块直观展示 ΔNWC 在相同 +40% 增速下怎样把 CFO 从 +96.0 拉开到 +297.1，以及退坡 −25% 时负营运资本怎样反噬抽血 −54.5。三、真实 FY2026 SEC 10-K 对照：NVIDIA（NVDA，DSO 52.0 / DIO 92.0 / DPO 47.1 / CCC +96.9 天，应收与存货扩张抽走 267 亿、CFO 102,718 低于净利 120,067）、Costco（COST，DSO 4.3 / DIO 25.9 / DPO 29.3 / 传统 CCC +0.9 天、含 3,006M 递延会员费核心 NWC −2,314M、营运资本净注入 +2,320M，并对照 WMT FY26 CCC +3.2 天）与 Microsoft（MSFT，短期未实现收入 72,965M、全年预收与经营应付合计 +14,629M 抵销应收 −12,737M；并对照纯预收样本 SNOW FY26 递延收入 3,347M 占收入 71.5%），同时借助附注排雷 MSFT 应付账款中 267 亿美元设备资本开支、Q4 集中开票季节性（Q1 FY27 回款 +17,104M）及高增速下均值与期末天数口径差。四、退坡与周期反转反噬：用 Target（TGT FY25 销售 −1.7%，存货回笼 +436M 被应付收缩 −501M 抵销）说明负营运资本退坡抽血，用 NVDA（Q1 FY26 H20 单季减值 45 亿美元、FY23 Q2 减值 13.4 亿美元致毛利率降至 43.5%，及前三大直接客户占应收 56%）说明重存货长账期反转的存货跌价与坏账双击，并自然过渡到 NB-E03《利润、资本开支与现金》。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [从赊购到回款：净营运资本与四把周转标尺](https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-collections-working-capital/nb-e02-working-capital-cycle.md)
+- [正营运资本与负营运资本：增长怎样反向牵动现金](https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-collections-working-capital/nb-e02-growth-cash-lab.md)
+- [真实 10-K 对照：NVDA、COST 与 MSFT 的三种资金结构](https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-collections-working-capital/nb-e02-real-10k.md)
+- [退坡与周期反转：营运资本怎样从助力变成反噬](https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-collections-working-capital/nb-e02-reversal-risk.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-d01-nvda",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
-      },
-      "required_unit": {
-        "locator": "FY2026 Form 10-K（截至 2026-01-25）三张主表、MD&A 毛利与 H20 减值说明、Note 9（应收集中度、存货与超额采购义务）。",
-        "scope": "核对 NVDA 收入 215,938、营业成本 62,475、净利润 120,067、CFO 102,718、应收 23,065→38,466（前三大直接客户占 56%）、存货 10,080→21,403、应付 6,310→9,812（M 美元），以及 Q1 FY26 H20 45 亿美元与全年 72 亿美元存货及采购准备。",
-        "purpose": "核对正 CCC 重备货硬件扩张期吞噬现金及需求骤停期存货减值的真实案例。"
-      },
-      "title": "NVIDIA FY2026 Form 10-K — Markets, Manufacturing and Customers",
-      "authors": [
-        "NVIDIA"
-      ],
-      "version": "财年截至 2026-01-25"
-    },
-    {
-      "source_id": "nb-e02-cost-fy26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
-      },
-      "required_unit": {
-        "locator": "FY2026 Form 10-K（52 周截至 2026-08-30）Consolidated Statements of Income、Balance Sheets 与 Cash Flows。",
-        "scope": "核对 COST 总收入 303,154（净销售 297,247 加会员费 5,907）、商品成本 264,279、净利润 9,226、CFO 15,817、应收 3,203→3,959、存货 18,116→19,324、应付 19,783→22,591、递延会员费 2,854→3,006（M 美元）。",
-        "purpose": "核对高周转零售近零 CCC 与递延会员费共同构成负净营运资本的真实案例。"
-      },
-      "title": "Costco Wholesale Corporation：FY2026 Form 10-K（截至 2026-08-30）",
-      "authors": [
-        "Costco Wholesale Corporation"
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e02-wmt-fy26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm"
-      },
-      "required_unit": {
-        "locator": "FY2026 Form 10-K（截至 2026-01-31）Consolidated Statements of Income、Balance Sheets 与 Cash Flows。",
-        "scope": "核对 WMT 总收入 713,163、营业成本 535,395、应收 9,975→11,172、存货 56,435→58,851、应付 58,666→63,061（M 美元）及 DSO 5.4 / DIO 39.3 / DPO 41.5 / CCC +3.2 天。",
-        "purpose": "验证高周转商超的近零 CCC 结构并非个案。"
-      },
-      "title": "Walmart Inc.：FY2026 Form 10-K（截至 2026-01-31）",
-      "authors": [
-        "Walmart Inc."
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e01-msft-fy26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm"
-      },
-      "required_unit": {
-        "locator": "FY2026（截至 2026-06-30）Income Statements、Balance Sheets 与 Cash Flows Statements。",
-        "scope": "核对 MSFT 收入 331,839、营业成本 106,374、应收 69,905→80,876、存货 938→1,397、应付 27,724→42,416、短期未实现收入 64,555→72,965 及现金流调节项（应收 −12,737、应付 +5,268、未实现收入 +9,361，M 美元）。",
-        "purpose": "核对预收订阅云合同的营运资本结构与现金流调节。"
-      },
-      "title": "Microsoft Corporation：FY2026 Q4 及全财年业绩公告与 Form 10-K（截至 2026-06-30）",
-      "authors": [
-        "Microsoft Corporation"
-      ],
-      "version": "2026-11-26 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e02-msft-10k-fy26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
-      },
-      "required_unit": {
-        "locator": "FY2026 Form 10-K Note 6（Property and Equipment 含应付账款中资本开支金额）与 Note 12（Unearned Revenue 变动表）。",
-        "scope": "核对期末应付账款中含 267 亿美元固定资产采购应付款（上年 69 亿美元），以及未实现收入年初 67,265＋新增递延 194,184−当期确认 185,737＝期末 75,712（M 美元）。",
-        "purpose": "核对机械套用 DPO 公式的附注排雷依据。"
-      },
-      "title": "Microsoft Corporation：FY2026 Form 10-K（截至 2026-06-30）",
-      "authors": [
-        "Microsoft Corporation"
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e02-msft-q1fy27",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "FY2027 Q1 Form 10-Q（截至 2026-09-30）Balance Sheets 与 Cash Flows Statements。",
-        "scope": "核对期末应收账款由 80,876 回落至 62,084、单季应收回款现金流入 +17,104（M 美元），验证 Q4 集中续约开票的季节性特征。",
-        "purpose": "核对软件年末集中开票与次季回款对 DSO 的影响。"
-      },
-      "title": "Microsoft Corporation：FY2027 Q1 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Microsoft Corporation"
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e02-snow-fy26",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1640147/000162828026011631/fy2026q4earnings.htm"
-      },
-      "required_unit": {
-        "locator": "FY2026 Q4 及全财年业绩公告（截至 2026-01-31）三张主表。",
-        "scope": "核对 SNOW 收入 4,683.9、GAAP 净亏损 −1,329.0、零存货、应收 1,303.7、应付 145.6、短期递延收入 3,347.0（占全年收入 71.5%）与 CFO +1,221.9（递延收入变动 +755.2，M 美元）。",
-        "purpose": "核对纯粹预收型云软件以客户预付款托起经营现金流的案例。"
-      },
-      "title": "Snowflake Inc.：FY2026 Q4 及全财年业绩公告（EX-99.1，截至 2026-01-31）",
-      "authors": [
-        "Snowflake Inc."
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e02-tgt-fy25",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000012/a2025q4ex-99.htm"
-      },
-      "required_unit": {
-        "locator": "FY2025 全年业绩公告（截至 2026-01-31）Statements of Operations、Financial Position 与 Cash Flows。",
-        "scope": "核对 TGT 净销售额 104,780（同比 −1.7%）、现金流存货 +436 与应付账款 −501，对比 FY2024 存货 −854 与应付 +1,008（M 美元）。",
-        "purpose": "核对负营运资本零售商在销售退坡时应付账款收缩反噬现金的真实案例。"
-      },
-      "title": "Target Corporation：FY2025 Q4 及全财年业绩公告（EX-99.1，截至 2026-01-31）",
-      "authors": [
-        "Target Corporation"
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-e02-nvda-q2fy24",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/nvda-20230730.htm"
-      },
-      "required_unit": {
-        "locator": "FY2024 Q2 Form 10-Q（截至 2023-07-30）MD&A Gross Margin 与 Note 10 存货跌价对比。",
-        "scope": "核对 FY2023 Q2 因游戏芯片周期下行计提 13.4 亿美元存货及相关准备、当季 GAAP 毛利率降至 43.5% 的历史对照。",
-        "purpose": "核对重存货周期反转时存货跌价直接冲击毛利与现金流的机制。"
-      },
-      "title": "NVIDIA Corporation：FY2024 Q2 Form 10-Q（截至 2023-07-30，含 FY2023 存货跌价对比）",
-      "authors": [
-        "NVIDIA Corporation"
-      ],
-      "version": "2026-11-27 核对 SEC EDGAR"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261208b">
@@ -435,6 +270,182 @@ This is reference material for the learner's current request. Use the supplied e
 [^msft-q1fy27]: Microsoft Corporation，[FY2027 Q1 Form 10-Q](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm)（截至 2026-09-30），Balance Sheets 与 Cash Flows Statements（应收由 80,876 降至 62,084、单季应收现金流入 +17,104 M 美元）。
 [^tgt-fy25]: Target Corporation，[FY2025 全年业绩公告（EX-99.1，截至 2026-01-31）](https://www.sec.gov/Archives/edgar/data/27419/000002741926000012/a2025q4ex-99.htm)（2026-03-03 发布），Consolidated Statements of Operations、Financial Position 与 Cash Flows。
 [^nvda-q2fy24]: NVIDIA Corporation，[FY2024 Q2 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/nvda-20230730.htm)（截至 2023-07-30），MD&A Gross Margin 与 Note 10（FY2023 Q2 计提 13.4 亿美元存货及相关准备、毛利率降至 43.5%）。
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线篇 NB-E02《收入、回款与营运资本》，承接 NB-E01 的六笔交易三表联动与 NB-D01 的收费交付时序，拆解短期经营资产负债怎样改写经营现金流。全篇分四节：一、净营运资本与四把周转标尺：以应收账款、存货（占资）与应付账款、预收／未实现收入（供资）定义核心 NWC，讲清分母一致性（应收与预收对收入，存货与应付对营业成本）及 DSO、DIO、DPO、CCC（= DSO + DIO − DPO）与预收天数，并用现金转换时间轴图展示四项科目在间接法下的正负号。二、正负营运资本与增速的交互（互动推演器）：固定基期收入 1,000 M 美元、营业成本率 65%、变动前现金利润率 15%，以四组预设（重账期硬件 +40%、高周转零售 +40%、预收订阅软件 +40%、预收模式退坡 −25%）与五个滑块直观展示 ΔNWC 在相同 +40% 增速下怎样把 CFO 从 +96.0 拉开到 +297.1，以及退坡 −25% 时负营运资本怎样反噬抽血 −54.5。三、真实 FY2026 SEC 10-K 对照：NVIDIA（NVDA，DSO 52.0 / DIO 92.0 / DPO 47.1 / CCC +96.9 天，应收与存货扩张抽走 267 亿、CFO 102,718 低于净利 120,067）、Costco（COST，DSO 4.3 / DIO 25.9 / DPO 29.3 / 传统 CCC +0.9 天、含 3,006M 递延会员费核心 NWC −2,314M、营运资本净注入 +2,320M，并对照 WMT FY26 CCC +3.2 天）与 Microsoft（MSFT，短期未实现收入 72,965M、全年预收与经营应付合计 +14,629M 抵销应收 −12,737M；并对照纯预收样本 SNOW FY26 递延收入 3,347M 占收入 71.5%），同时借助附注排雷 MSFT 应付账款中 267 亿美元设备资本开支、Q4 集中开票季节性（Q1 FY27 回款 +17,104M）及高增速下均值与期末天数口径差。四、退坡与周期反转反噬：用 Target（TGT FY25 销售 −1.7%，存货回笼 +436M 被应付收缩 −501M 抵销）说明负营运资本退坡抽血，用 NVDA（Q1 FY26 H20 单季减值 45 亿美元、FY23 Q2 减值 13.4 亿美元致毛利率降至 43.5%，及前三大直接客户占应收 56%）说明重存货长账期反转的存货跌价与坏账双击，并自然过渡到 NB-E03《利润、资本开支与现金》。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-d01-nvda",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+      },
+      "required_unit": {
+        "locator": "FY2026 Form 10-K（截至 2026-01-25）三张主表、MD&A 毛利与 H20 减值说明、Note 9（应收集中度、存货与超额采购义务）。",
+        "scope": "核对 NVDA 收入 215,938、营业成本 62,475、净利润 120,067、CFO 102,718、应收 23,065→38,466（前三大直接客户占 56%）、存货 10,080→21,403、应付 6,310→9,812（M 美元），以及 Q1 FY26 H20 45 亿美元与全年 72 亿美元存货及采购准备。",
+        "purpose": "核对正 CCC 重备货硬件扩张期吞噬现金及需求骤停期存货减值的真实案例。"
+      },
+      "title": "NVIDIA FY2026 Form 10-K — Markets, Manufacturing and Customers",
+      "authors": [
+        "NVIDIA"
+      ],
+      "version": "财年截至 2026-01-25"
+    },
+    {
+      "source_id": "nb-e02-cost-fy26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+      },
+      "required_unit": {
+        "locator": "FY2026 Form 10-K（52 周截至 2026-08-30）Consolidated Statements of Income、Balance Sheets 与 Cash Flows。",
+        "scope": "核对 COST 总收入 303,154（净销售 297,247 加会员费 5,907）、商品成本 264,279、净利润 9,226、CFO 15,817、应收 3,203→3,959、存货 18,116→19,324、应付 19,783→22,591、递延会员费 2,854→3,006（M 美元）。",
+        "purpose": "核对高周转零售近零 CCC 与递延会员费共同构成负净营运资本的真实案例。"
+      },
+      "title": "Costco Wholesale Corporation：FY2026 Form 10-K（截至 2026-08-30）",
+      "authors": [
+        "Costco Wholesale Corporation"
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e02-wmt-fy26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm"
+      },
+      "required_unit": {
+        "locator": "FY2026 Form 10-K（截至 2026-01-31）Consolidated Statements of Income、Balance Sheets 与 Cash Flows。",
+        "scope": "核对 WMT 总收入 713,163、营业成本 535,395、应收 9,975→11,172、存货 56,435→58,851、应付 58,666→63,061（M 美元）及 DSO 5.4 / DIO 39.3 / DPO 41.5 / CCC +3.2 天。",
+        "purpose": "验证高周转商超的近零 CCC 结构并非个案。"
+      },
+      "title": "Walmart Inc.：FY2026 Form 10-K（截至 2026-01-31）",
+      "authors": [
+        "Walmart Inc."
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e01-msft-fy26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm"
+      },
+      "required_unit": {
+        "locator": "FY2026（截至 2026-06-30）Income Statements、Balance Sheets 与 Cash Flows Statements。",
+        "scope": "核对 MSFT 收入 331,839、营业成本 106,374、应收 69,905→80,876、存货 938→1,397、应付 27,724→42,416、短期未实现收入 64,555→72,965 及现金流调节项（应收 −12,737、应付 +5,268、未实现收入 +9,361，M 美元）。",
+        "purpose": "核对预收订阅云合同的营运资本结构与现金流调节。"
+      },
+      "title": "Microsoft Corporation：FY2026 Q4 及全财年业绩公告与 Form 10-K（截至 2026-06-30）",
+      "authors": [
+        "Microsoft Corporation"
+      ],
+      "version": "2026-11-26 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e02-msft-10k-fy26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+      },
+      "required_unit": {
+        "locator": "FY2026 Form 10-K Note 6（Property and Equipment 含应付账款中资本开支金额）与 Note 12（Unearned Revenue 变动表）。",
+        "scope": "核对期末应付账款中含 267 亿美元固定资产采购应付款（上年 69 亿美元），以及未实现收入年初 67,265＋新增递延 194,184−当期确认 185,737＝期末 75,712（M 美元）。",
+        "purpose": "核对机械套用 DPO 公式的附注排雷依据。"
+      },
+      "title": "Microsoft Corporation：FY2026 Form 10-K（截至 2026-06-30）",
+      "authors": [
+        "Microsoft Corporation"
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e02-msft-q1fy27",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "FY2027 Q1 Form 10-Q（截至 2026-09-30）Balance Sheets 与 Cash Flows Statements。",
+        "scope": "核对期末应收账款由 80,876 回落至 62,084、单季应收回款现金流入 +17,104（M 美元），验证 Q4 集中续约开票的季节性特征。",
+        "purpose": "核对软件年末集中开票与次季回款对 DSO 的影响。"
+      },
+      "title": "Microsoft Corporation：FY2027 Q1 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Microsoft Corporation"
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e02-snow-fy26",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1640147/000162828026011631/fy2026q4earnings.htm"
+      },
+      "required_unit": {
+        "locator": "FY2026 Q4 及全财年业绩公告（截至 2026-01-31）三张主表。",
+        "scope": "核对 SNOW 收入 4,683.9、GAAP 净亏损 −1,329.0、零存货、应收 1,303.7、应付 145.6、短期递延收入 3,347.0（占全年收入 71.5%）与 CFO +1,221.9（递延收入变动 +755.2，M 美元）。",
+        "purpose": "核对纯粹预收型云软件以客户预付款托起经营现金流的案例。"
+      },
+      "title": "Snowflake Inc.：FY2026 Q4 及全财年业绩公告（EX-99.1，截至 2026-01-31）",
+      "authors": [
+        "Snowflake Inc."
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e02-tgt-fy25",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000012/a2025q4ex-99.htm"
+      },
+      "required_unit": {
+        "locator": "FY2025 全年业绩公告（截至 2026-01-31）Statements of Operations、Financial Position 与 Cash Flows。",
+        "scope": "核对 TGT 净销售额 104,780（同比 −1.7%）、现金流存货 +436 与应付账款 −501，对比 FY2024 存货 −854 与应付 +1,008（M 美元）。",
+        "purpose": "核对负营运资本零售商在销售退坡时应付账款收缩反噬现金的真实案例。"
+      },
+      "title": "Target Corporation：FY2025 Q4 及全财年业绩公告（EX-99.1，截至 2026-01-31）",
+      "authors": [
+        "Target Corporation"
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-e02-nvda-q2fy24",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/nvda-20230730.htm"
+      },
+      "required_unit": {
+        "locator": "FY2024 Q2 Form 10-Q（截至 2023-07-30）MD&A Gross Margin 与 Note 10 存货跌价对比。",
+        "scope": "核对 FY2023 Q2 因游戏芯片周期下行计提 13.4 亿美元存货及相关准备、当季 GAAP 毛利率降至 43.5% 的历史对照。",
+        "purpose": "核对重存货周期反转时存货跌价直接冲击毛利与现金流的机制。"
+      },
+      "title": "NVIDIA Corporation：FY2024 Q2 Form 10-Q（截至 2023-07-30，含 FY2023 存货跌价对比）",
+      "authors": [
+        "NVIDIA Corporation"
+      ],
+      "version": "2026-11-27 核对 SEC EDGAR"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [NVIDIA FY2026 Form 10-K — Markets, Manufacturing and Customers](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm): NVDA 的计算平台可以以机架系统、子系统、模块及相关软件服务交付。；直接采购者与实际部署使用者可以不同。；公司采用晶圆代工和合同制造，明确提到 TSMC 制造晶圆与 CoWoS 封装技术。

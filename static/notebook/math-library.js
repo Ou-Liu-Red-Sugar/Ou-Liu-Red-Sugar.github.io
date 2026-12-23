@@ -134,11 +134,13 @@ async function wikiEntry() {
   if(q('details[id^="more-"]')){
     q("#manual-info").textContent=tr("已包含补充推导。可以先核对下文，再复制。","This includes the supplementary calculations. Review the text before copying.");
   }
+  const includeTex=q("[data-include-tex]");
+  includeTex?.addEventListener("change",()=>button.click());
   button.addEventListener("click",() => {
     // Flattening a MathML heading would turn 𝔸¹ into 𝔸1.
     const heading = q("h1");
     const intro = [heading.getAttribute("aria-label") || heading.textContent,q(".m-trans").textContent];
-    const parts = ["# " + intro.join(" · "),published(location.pathname)];
+    const parts = ["# " + intro.join(" · ")];
     for (const el of all(".m-text :is(h2,p,li,div.formula,div.w-diagram,summary,figure[data-caption]),.m-uses :is(h2,p),.m-loc :is(h2,.m-cite),.m-sources :is(h2,.m-cite)")) {
       // Supplements are part of the article. A live experiment only has
       // a state worth reporting if the reader can see it.
@@ -152,8 +154,10 @@ async function wikiEntry() {
         const question=trial?passage(q("summary",trial))+"\n":"";
         parts.push("### "+tr("图中状态","Figure state")+"\n"+question+el.dataset.caption,published(active));
       }else if(el.matches("div.w-diagram")){
-        const cap=q(".w-caption",el);
-        parts.push((cap?passage(cap)+"\n":"")+"```latex\n"+el.dataset.tex+"\n```");
+        const cap=q(".w-caption",el), image=q("img",el);
+        const link="["+image.alt+"]("+published(image.src)+")";
+        parts.push((cap?passage(cap)+"\n":"")+link);
+        if(includeTex?.checked)parts.push("```latex\n"+el.dataset.tex+"\n```");
       }else if(el.matches("div.formula")){
         if(!el.closest("li,.w-try,figure,.w-diagram"))parts.push(passage(el));
       }else if(!el.closest(".w-try,figure,.w-diagram")){
@@ -165,6 +169,8 @@ async function wikiEntry() {
     }
     for(const a of all("[data-illustration-link]"))parts.push("["+passage(a)+"]("+published(a.href)+")");
     parts.push("## "+tr("相关词条", "Related entries") + "\n" + all("[data-next]").map(a => "- [" + passage(a) + "](" + published(a.href) + ")").join("\n"));
+    parts.push("["+tr("网页原文","Article")+"]("+published(location.pathname)+") · "+
+      "[Markdown]("+published(q(".w-copy-options a").href)+")");
     preview.preview(parts.join("\n\n"));
   });
   linkTerms();

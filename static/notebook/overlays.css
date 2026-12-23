@@ -622,10 +622,20 @@
 }
 
 /* The entire teaching packet remains selectable and travels in one copy. */
-.notebook-app #teach-dialog .teach-intro{margin:0 28px 22px;max-width:600px;color:var(--muted);font-size:14px;line-height:1.9}
-.notebook-app #teach-dialog .teach-material-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 28px 9px;color:var(--muted);font-size:10px;line-height:1.5}
+.notebook-app #teach-dialog{overflow:auto;overscroll-behavior:contain}
+@media(min-width:761px) and (min-height:681px){
+  .notebook-app #teach-dialog{height:min(760px,calc(100dvh - 80px))}
+}
+.notebook-app #teach-dialog .teach-options{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 16px;margin:0 28px 16px;color:var(--ink-soft);font:500 13px/1.5 var(--sans)}
+.notebook-app #teach-dialog .teach-options :is(select,input){min-width:0;width:100%;height:44px;padding:0 12px;color:var(--ink);background:var(--surface);border:1px solid var(--rule-strong);border-radius:6px;font:400 15px/1.5 var(--sans);text-overflow:ellipsis}
+.notebook-app #teach-dialog .teach-options :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.notebook-app #teach-dialog .teach-options [hidden]{display:none}
+.notebook-app #teach-dialog #teach-preview-note{margin:0 28px 12px;font-size:12px;color:var(--muted)}
+.notebook-app #teach-dialog #copy-teaching:disabled{opacity:.55;cursor:wait}
+.notebook-app #teach-dialog .teach-intro{margin:0 28px 14px;max-width:600px;color:var(--muted);font-size:14px;line-height:1.9}
+.notebook-app #teach-dialog .teach-material-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 28px 9px;color:var(--muted);font-size:12px;line-height:1.5}
 .notebook-app #teach-dialog .teach-material-label label{color:var(--ink-soft);font-weight:550}
-.notebook-app #teach-copy-text{display:block;flex:1;min-height:180px;height:38dvh;width:calc(100% - 56px);margin:0 28px;padding:18px;border:1px solid var(--rule);border-radius:6px;resize:none;background:var(--surface-subtle,#f3f5f7);color:var(--ink-soft);font-family:var(--mono,ui-monospace,SFMono-Regular,Consolas,monospace);font-size:11px;line-height:1.9;tab-size:2}
+.notebook-app #teach-copy-text{display:block;flex:1;min-height:180px;height:38dvh;width:calc(100% - 56px);margin:0 28px;padding:18px;border:1px solid var(--rule);border-radius:6px;resize:none;background:var(--surface-subtle,#f3f5f7);color:var(--ink-soft);font-family:var(--sans);font-size:15px;line-height:1.75;tab-size:2}
 .notebook-app #teach-dialog .teach-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 28px 24px;flex:none}
 .notebook-app #teach-dialog .teach-guide-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;padding:10px 14px;border:1px solid var(--rule-strong);border-radius:5px;color:#526451;background:transparent;font-size:12px;line-height:1.5;text-decoration:none}
 .notebook-app #teach-dialog .teach-guide-button:hover{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
@@ -791,13 +801,17 @@
   .notebook-app .search-panes.is-page .search-inspector-pane{display:block;border-top:1px solid var(--rule);padding:16px}
   .notebook-app #search-dialog .search-footer{padding:11px 16px calc(11px + env(safe-area-inset-bottom))}
   .notebook-app #search-dialog #search-keyboard-hint{display:none}
-  .notebook-app #teach-dialog .teach-intro{margin:0 20px 18px;font-size:13px}
-  .notebook-app #teach-dialog .teach-material-label{margin:0 20px 9px;font-size:9px}
-  .notebook-app #teach-copy-text{width:calc(100% - 40px);margin:0 20px;height:37dvh;min-height:130px;padding:14px;font-size:11px}
-  .notebook-app #teach-dialog .teach-footer{padding:18px 20px calc(20px + env(safe-area-inset-bottom));flex-wrap:wrap;gap:12px}
-  .notebook-app #teach-dialog #copy-status{width:100%;font-size:11px}
+  .notebook-app #teach-dialog .teach-options{margin:0 20px 14px;gap:8px 10px}
+  .notebook-app #teach-dialog .teach-options :is(select,input){font-size:16px;padding:0 8px}
+  .notebook-app #teach-dialog #teach-preview-note{margin:0 20px 10px}
+  .notebook-app #teach-dialog .teach-intro{margin:0 20px 12px;font-size:13px}
+  .notebook-app #teach-dialog .teach-material-label{margin:0 20px 8px;font-size:12px}
+  .notebook-app #teach-copy-text{width:calc(100% - 40px);margin:0 20px;height:30dvh;min-height:115px;padding:12px;font-size:14px}
+  .notebook-app #teach-dialog .teach-footer{padding:14px 20px calc(16px + env(safe-area-inset-bottom));flex-wrap:wrap;gap:8px}
+  .notebook-app #teach-dialog #copy-status{order:-1;width:100%;font-size:12px}
+  .notebook-app #teach-dialog .teach-guide-button{border:0;padding:8px 0;min-height:44px;color:var(--accent)}
   .notebook-app #teach-dialog #copy-status:empty{display:none}
-  .notebook-app #teach-dialog #copy-teaching{width:100%;padding:13px 18px}
+  .notebook-app #teach-dialog #copy-teaching{justify-content:center;min-height:44px;min-width:43%;padding:11px 12px;gap:8px;font-size:14px}
   .notebook-app #reference-panel,
   .notebook-app #reference-panel.is-anchored,
   .notebook-app #reference-panel:has(.notation-reference){
@@ -843,4 +857,15 @@
 }
 @media print{
   .notebook-app #reference-backdrop,.notebook-app #reference-panel,.notebook-app .reader-dialog{display:none!important}
+}
+
+@media(max-height:680px){
+  .notebook-app #teach-dialog{max-height:96dvh;height:96dvh}
+  .notebook-app #teach-dialog .dialog-top{padding:12px 20px 10px}
+  .notebook-app #teach-dialog .dialog-top h2{font-size:22px}
+  .notebook-app #teach-dialog .dialog-kicker{display:none}
+  .notebook-app #teach-dialog .teach-intro{line-height:1.55;margin-bottom:9px}
+  .notebook-app #teach-dialog .teach-options{margin-bottom:10px}
+  .notebook-app #teach-dialog .teach-footer{padding-block:10px calc(10px + env(safe-area-inset-bottom))}
+  .notebook-app #teach-copy-text{min-height:84px}
 }

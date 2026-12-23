@@ -195,7 +195,7 @@
     <a href="/{{ $lang }}/wiki/"></a>
     <button type="button">{{ partial "notebook/icon.html" (dict "name" "copy") }}Copy for Agent</button>
   </div>
-  {{ partial "notebook/math-copy.html" (dict "lang" $lang "link" false) }}
+  {{ partial "notebook/math-copy.html" (dict "lang" $lang "link" false "wiki" $slug "diagrams" $entry.diagrams) }}
 </article>
 {{ range $entry.related }}{{ partial "wiki/preview.html" (dict "lang" $lang "slug" . "example" true) }}{{ end }}
 {{ end }}

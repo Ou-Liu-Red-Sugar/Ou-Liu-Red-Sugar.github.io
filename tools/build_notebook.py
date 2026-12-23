@@ -13,7 +13,9 @@ from pathlib import Path
 from urllib.parse import urljoin
 from notebook_notation import load_notation, notation_markdown, notation_instruction
 from notebook_learning_plan import learning_plan_outputs
-from llms_export import exportable, llms_outputs, markdown_url, prune_obsolete_markdown
+from agent_reading import (notebook_catalogue, notebook_index, ordered, packet_intro,
+                           prune_passages, reading_sections)
+from llms_export import plain_markdown, exportable, llms_outputs, markdown_url, prune_obsolete_markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = "https://ou-liu-red-sugar.github.io/"
@@ -515,13 +517,13 @@ def compile_notebook(source_root=ROOT, output_root=None):
                  f'Entry: {entry["id"]} | Node: {entry.get("node_id", "")} | Language: {lang} | Editorial revision: {entry["revised"]}']
         if entry.get("cutoff"):
             lines += [f'Research cutoff: {entry["cutoff"]} | Data period: {entry.get("period", "")}']
-        lines += ["", "## Reference use", READING_PROTOCOL,
+        appendices = ["", "## Reference use", READING_PROTOCOL,
                   "", "## Author-supplied scope notes (reference only)",
                   "<author_scope_notes>", entry["prompt"], "</author_scope_notes>",
                   "", "## Shared notation and writing conventions", notation_instruction(notation, lang),
                   f'[Notation and units]({BASE_URL}agent/{lang}/notation.md)',
                   "", "## Required readings and runtime protocol", "```json",
-                  json.dumps(packet, ensure_ascii=False, indent=2), "```", "", "## Supplied entry"]
+                  json.dumps(packet, ensure_ascii=False, indent=2), "```"]
         used = {target_id(sid, lang) for sid in entry.get("sources", [])}
         for branch, readings in required_reading_groups(packet, entry["id"]):
             used.update(reading["source_id"] for reading in readings)
@@ -530,10 +532,16 @@ def compile_notebook(source_root=ROOT, output_root=None):
         public_body = ""
         if entry["body_format"] == "markdown":
             raw_body = entry["body_markdown"]
-            lines.append(resolve(raw_body, lang, False))
+            resolved = resolve(raw_body, lang, False)
             if exportable(entry):
                 entry["markdown"] = markdown_url(entry)
-                plain_bodies[entry["id"]] = resolve(raw_body, lang, False)
+                plain_bodies[entry["id"]] = resolved
+                plain = plain_markdown(resolved, urljoin(BASE_URL, entry["url"]))
+                entry["agent_sections"] = []
+                for section, text in reading_sections(entry, plain, BASE_URL):
+                    entry["agent_sections"].append(section)
+                    write(Path("static") / section["url"].lstrip("/"), text)
+            lines += packet_intro(entry, BASE_URL) + ["", "## Supplied entry", resolved]
             public_body = resolve(raw_body, lang)
             search_body = raw_body
         else:
@@ -551,8 +559,9 @@ def compile_notebook(source_root=ROOT, output_root=None):
                     used.update(target_id(sid, lang) for sid in case["sources"])
                     if case.get("diagram"):
                         legacy_body += diagram_text(case["diagram"])
-            lines += legacy_body
+            lines += packet_intro(entry, BASE_URL) + ["", "## Supplied entry"] + legacy_body
             search_body = "\n".join(legacy_body)
+        lines += appendices
         if entry.get("agent_markdown"):
             lines += ["", "## Additional teaching material", resolve(entry["agent_markdown"], lang, False)]
         experiments = {experiment["id"] for experiment in entry.get("experiments", [])}
@@ -673,19 +682,23 @@ def compile_notebook(source_root=ROOT, output_root=None):
         if any(entry["kind"] in COMPANY_KINDS and entry["lang"] == lang for entry in entries):
             require((lang, "companies") not in document_keys, "Company index collides with an entry/path")
             page(f"{folder}/notebook/companies.md", dict(title="公司资料库" if lang == "zh" else "Company library", layout="companies"))
-        agent_index = f"# Agent notebook\n\n- [{notation_title}]({BASE_URL}agent/{lang}/notation.md)\n" + "\n".join(
-            f'- [{entry["title"]}]({urljoin(BASE_URL, entry["agent"])})' for entry in entries if entry["lang"] == lang)
-        write(f"static/agent/{lang}/index.md", agent_index.rstrip() + "\n")
     for path, value in learning_plan_outputs(source_root, entries).items():
         write(path, value)
+    plan = json.loads(files.get(Path("data/notebook_map.json"), "{}"))
+    public = ordered([e for e in entries if exportable(e) or e["body_format"] == "sections"], plan)
+    write("static/agent/notebook.json", notebook_catalogue(public, BASE_URL))
+    readers = (source_root / "layouts/partials/agent/directory.html").exists()
+    for lang in ("zh", "en"):
+        write(f"static/agent/{lang}/index.md", notebook_index(lang, public, plan, BASE_URL, readers))
     for path, value in llms_outputs(source_root, entries, plain_bodies, notation_documents, BASE_URL).items():
         write(path, value)
     # Validation is complete before the first generated file is written.
     for path, value in files.items():
         target = output_root / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(value, encoding="utf-8")
+        target.write_text(value, encoding="utf-8", newline="\n")
     prune_obsolete_markdown(output_root, files)
+    prune_passages(output_root, files)
     return book
 
 

@@ -4,130 +4,16 @@
 
 Entry: zh-claims-bridge-minsky-posture | Node: NB-F04 | Language: zh | Editorial revision: 2026-11-29
 
-## Reference use
-This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/claims-bridge-minsky-posture.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
 
-## Author-supplied scope notes (reference only)
-<author_scope_notes>
-本篇为主线核心篇 NB-F04《索取权桥接、Minsky 融资姿态与普通股所得》，承接 NB-E04 合并与分部边界、NB-E05 债务与现金低谷、NB-E07 资本配置与每股结果及 NB-F03 企业价值分解，完成从企业级价值向普通股每股内在价值的精准桥接。全篇分四节：一、完整索取权清单（#nb-f04-claims-bridge）：将表内外项目划入（1）进净索取权桥（现金及有价债、债务面值、融资租赁与融资义务、税后退休金/OPEB、优先股与少数股东权益）、（2）金融子公司单独计价（如 CAT 将 Cat Financial 34,551 M 外部债与制造业 MP&E 775 M 外部净债务剥离）、（3）留在经营利润率与营运资本（如 AMZN 164,922 M 未起租租约与 AI 六家买方合计 1.34 万亿美元表外未起租租赁、AMZN 159,640 M 设备采购义务、CAT 8,706 M 合同负债与 1,794 M 质保）及（4）或有边界备忘（CAT 631 M、NVDA 1,085 亿美元、AVGO 约 430 亿美元、GOOGL 985 亿美元非重叠兜底，未触发不进基线净债务），配四抽屉桥接图。二、双口径 Minsky 融资姿态（#nb-f04-minsky-dual）：给出 OCF 与 OCF − CapEx 对 Interest + Principal_12M 的对冲/投机/庞氏三态定义及资本化利息备忘，以双视角切换图对比 6 家 AI 买方（MSFT 25.73x/7.87x、META 24.93x/5.37x、GOOGL 43.88x/4.83x、AMZN 14.40x/−4.01x 庞氏、ORCL 3.69x/−2.26x 庞氏、CRWV 0.89x/−1.75x）与卖方及 CAT 口径对照组（NVDA、AVGO、INTC 3.49x/0.75x、CAT 合并 1.58x/1.26x vs MP&E 28.64x/23.59x），并揭示 ORCL 160 亿客户存款与 CRWV 追索到期债务的口径坑。三、融资节点与窗口分层（#nb-f04-financing-window）：说明扣 CapEx 为投机或庞氏的公司在每条活着的路径显式列明外部资金缺口、筹资渠道、发行条款与融资窗口开合状态，并纳入窗口收窄或关闭的承压情形，配 CRWV 三态融资窗口图并明确 ATM 锚现价与远期增发随路径定价的纪律。四、净股数路径与管理层一致性（#nb-f04-dilution-alignment）：明确回购、RSU 归属与增发的净股数“只计一次”纪律，并用 CAT 无价格上限 773 美元/股回购与 AMZN 223.3 M 未归属 RSU 校准管理层路径行为。
-</author_scope_notes>
+## 按节读取
 
-## Shared notation and writing conventions
-数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+- [从企业价值到普通股：完整索取权清单](https://ou-liu-red-sugar.github.io/agent/zh/read/claims-bridge-minsky-posture/nb-f04-claims-bridge.md)
+- [双口径 Minsky 姿态：OCF vs. 扣除 CapEx](https://ou-liu-red-sugar.github.io/agent/zh/read/claims-bridge-minsky-posture/nb-f04-minsky-dual.md)
+- [投机与庞氏路径的融资节点与窗口分层](https://ou-liu-red-sugar.github.io/agent/zh/read/claims-bridge-minsky-posture/nb-f04-financing-window.md)
+- [净股数路径与管理层一致性校验](https://ou-liu-red-sugar.github.io/agent/zh/read/claims-bridge-minsky-posture/nb-f04-dilution-alignment.md)
 
-## Required readings and runtime protocol
-```json
-{
-  "required_readings": [
-    {
-      "source_id": "nb-f04-minsky-1992",
-      "access": {
-        "kind": "pdf_full_text",
-        "uri": "https://www.levyinstitute.org/pubs/wp74.pdf"
-      },
-      "required_unit": {
-        "locator": "The Financial Instability Hypothesis（pp. 6–8，Hedge / Speculative / Ponzi finance units 定义）。",
-        "scope": "核对 Hyman P. Minsky 按现金流覆盖利息与到期本金的融资姿态三分法原定义。",
-        "purpose": "为双口径 Minsky 姿态分类建立理论基准。"
-      },
-      "title": "Hyman P. Minsky（1992）：The Financial Instability Hypothesis（Working Paper No. 74）",
-      "authors": [
-        "Hyman P. Minsky"
-      ],
-      "version": "Working Paper No. 74（1992-05）"
-    },
-    {
-      "source_id": "nb-m3-amzn-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Balance Sheets、Cash Flows、Debt / Leases / Commitments 附注与 Stockholders' Equity（RSU 未归属明细）。",
-        "scope": "核对 AMZN 现金 114,226 M、债务面值 180,887 M、融资租赁 17,955 M、融资义务 11,565 M、未起租租约 164,922 M、设备采购义务 159,640 M、未归属 RSU 223.3 M 股及扣 CapEx 后 −4.01 倍覆盖姿态。",
-        "purpose": "核对索取权进桥与留在经营利润率之间的划界，以及庞氏姿态实证。"
-      },
-      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Amazon.com, Inc."
-      ],
-      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-m3-cat-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Supplemental Consolidating Data（MP&E vs Cat Financial）、Contract Liabilities 与 Guarantees 附注。",
-        "scope": "核对 CAT 合并 12 个月到期债务 13,035 M 中 12,999 M 属 Cat Financial、MP&E 外部净债务 775 M、MP&E 姿态 28.64x / 23.59x，以及合同负债 8,706 M、质保 1,794 M 与担保 631 M 美元。",
-        "purpose": "验证制造主体与金融子公司单独计价及 Minsky 口径分拆原则。"
-      },
-      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Caterpillar Inc."
-      ],
-      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-m3-crwv-10q-26q2",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm"
-      },
-      "required_unit": {
-        "locator": "Balance Sheets、Debt 附注（追索与非追索 12 个月到期拆分）、Deferred Revenue 与 Commitments（未起租租约）。",
-        "scope": "核对 CRWV 现金 5,539 M、总债务 35,551 M、一年内到期债务 7,513 M（对比 XBRL 年报代理 6,180 M）、未起租租约 355 亿美元及双口径 0.89x / −1.75x 姿态。",
-        "purpose": "验证投机／庞氏企业在路径内配置融资节点与三态窗口传动的边界。"
-      },
-      "title": "CoreWeave, Inc.：2026 年 Q2 Form 10-Q（截至 2026-06-30）",
-      "authors": [
-        "CoreWeave, Inc."
-      ],
-      "version": "2026-08-12 提交（截至 2026-06-30）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-m3-orcl-10q-q1fy27",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"
-      },
-      "required_unit": {
-        "locator": "Cash Flows Statements（客户存款与递延收入）与 Commitments（未起租数据中心租约）。",
-        "scope": "核对 ORCL TTM 经营现金流 469.4 亿内含 160.0 亿美元客户存款流入、CapEx 756.6 亿、2,880 亿美元未起租租约及扣 CapEx −2.26 倍覆盖姿态。",
-        "purpose": "核对客户存款垫高 OCF 时双口径姿态与备忘核对的必要性。"
-      },
-      "title": "Oracle Corporation：FY2027 Q1 Form 10-Q（截至 2026-08-31）",
-      "authors": [
-        "Oracle Corporation"
-      ],
-      "version": "2026-09-11 提交（截至 2026-08-31）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-f04-intc-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm"
-      },
-      "required_unit": {
-        "locator": "Statements of Cash Flows、Debt 附注与 Property, Plant and Equipment（资本化利息披露）。",
-        "scope": "核对 INTC OCF 174.7 亿、CapEx 137.0 亿、费用化利息 11.9 亿、资本化利息 10.4 亿与 12 个月到期债务 38.2 亿美元，及扣 CapEx 覆盖从 0.75 倍降至 0.62 倍。",
-        "purpose": "验证硬件制造企业处于 OCF 对冲／扣 CapEx 投机的中间地带及资本化利息敏感性。"
-      },
-      "title": "Intel Corporation：2026 年第三季度 Form 10-Q（截至 2026-09-26）",
-      "authors": [
-        "Intel Corporation"
-      ],
-      "version": "2026-10-30 提交（截至 2026-09-26）"
-    }
-  ],
-  "runtime_reading_log": [],
-  "optional_readings": [],
-  "export_mode": "public"
-}
-```
+单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p1">
@@ -375,6 +261,131 @@ This is reference material for the learner's current request. Use the supplied e
 
 [^we-10k-22]: WeWork Inc.，[FY2022 Form 10-K（截至 2022-12-31）](https://www.sec.gov/Archives/edgar/data/1813756/000181375623000016/we-20221231.htm)，2023-03-29 提交，合并资产负债表经营租赁负债 16,496 M 美元、附注未折现最低租赁承诺 279 亿美元，以及 2023 年 11 月 Chapter 11 破产重组。
 
+
+## Reference use
+This is reference material for the learner's current request. Use the supplied entry to teach the selected concept. Retrieve the relevant original unit when explaining a claim that depends on its assumptions, figures or rules; the reading list is a map for that work, not a prerequisite to the first lesson. Keep facts, supplied examples and inference distinct. Editorial access dates describe the author's work. The empty runtime_reading_log is an optional record field, not a requested response. Author-supplied scope notes below constrain factual use of the material; the learner's request determines the teaching task and first response.
+
+## Author-supplied scope notes (reference only)
+<author_scope_notes>
+本篇为主线核心篇 NB-F04《索取权桥接、Minsky 融资姿态与普通股所得》，承接 NB-E04 合并与分部边界、NB-E05 债务与现金低谷、NB-E07 资本配置与每股结果及 NB-F03 企业价值分解，完成从企业级价值向普通股每股内在价值的精准桥接。全篇分四节：一、完整索取权清单（#nb-f04-claims-bridge）：将表内外项目划入（1）进净索取权桥（现金及有价债、债务面值、融资租赁与融资义务、税后退休金/OPEB、优先股与少数股东权益）、（2）金融子公司单独计价（如 CAT 将 Cat Financial 34,551 M 外部债与制造业 MP&E 775 M 外部净债务剥离）、（3）留在经营利润率与营运资本（如 AMZN 164,922 M 未起租租约与 AI 六家买方合计 1.34 万亿美元表外未起租租赁、AMZN 159,640 M 设备采购义务、CAT 8,706 M 合同负债与 1,794 M 质保）及（4）或有边界备忘（CAT 631 M、NVDA 1,085 亿美元、AVGO 约 430 亿美元、GOOGL 985 亿美元非重叠兜底，未触发不进基线净债务），配四抽屉桥接图。二、双口径 Minsky 融资姿态（#nb-f04-minsky-dual）：给出 OCF 与 OCF − CapEx 对 Interest + Principal_12M 的对冲/投机/庞氏三态定义及资本化利息备忘，以双视角切换图对比 6 家 AI 买方（MSFT 25.73x/7.87x、META 24.93x/5.37x、GOOGL 43.88x/4.83x、AMZN 14.40x/−4.01x 庞氏、ORCL 3.69x/−2.26x 庞氏、CRWV 0.89x/−1.75x）与卖方及 CAT 口径对照组（NVDA、AVGO、INTC 3.49x/0.75x、CAT 合并 1.58x/1.26x vs MP&E 28.64x/23.59x），并揭示 ORCL 160 亿客户存款与 CRWV 追索到期债务的口径坑。三、融资节点与窗口分层（#nb-f04-financing-window）：说明扣 CapEx 为投机或庞氏的公司在每条活着的路径显式列明外部资金缺口、筹资渠道、发行条款与融资窗口开合状态，并纳入窗口收窄或关闭的承压情形，配 CRWV 三态融资窗口图并明确 ATM 锚现价与远期增发随路径定价的纪律。四、净股数路径与管理层一致性（#nb-f04-dilution-alignment）：明确回购、RSU 归属与增发的净股数“只计一次”纪律，并用 CAT 无价格上限 773 美元/股回购与 AMZN 223.3 M 未归属 RSU 校准管理层路径行为。
+</author_scope_notes>
+
+## Shared notation and writing conventions
+数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
+[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+
+## Required readings and runtime protocol
+```json
+{
+  "required_readings": [
+    {
+      "source_id": "nb-f04-minsky-1992",
+      "access": {
+        "kind": "pdf_full_text",
+        "uri": "https://www.levyinstitute.org/pubs/wp74.pdf"
+      },
+      "required_unit": {
+        "locator": "The Financial Instability Hypothesis（pp. 6–8，Hedge / Speculative / Ponzi finance units 定义）。",
+        "scope": "核对 Hyman P. Minsky 按现金流覆盖利息与到期本金的融资姿态三分法原定义。",
+        "purpose": "为双口径 Minsky 姿态分类建立理论基准。"
+      },
+      "title": "Hyman P. Minsky（1992）：The Financial Instability Hypothesis（Working Paper No. 74）",
+      "authors": [
+        "Hyman P. Minsky"
+      ],
+      "version": "Working Paper No. 74（1992-05）"
+    },
+    {
+      "source_id": "nb-m3-amzn-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Balance Sheets、Cash Flows、Debt / Leases / Commitments 附注与 Stockholders' Equity（RSU 未归属明细）。",
+        "scope": "核对 AMZN 现金 114,226 M、债务面值 180,887 M、融资租赁 17,955 M、融资义务 11,565 M、未起租租约 164,922 M、设备采购义务 159,640 M、未归属 RSU 223.3 M 股及扣 CapEx 后 −4.01 倍覆盖姿态。",
+        "purpose": "核对索取权进桥与留在经营利润率之间的划界，以及庞氏姿态实证。"
+      },
+      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Amazon.com, Inc."
+      ],
+      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-m3-cat-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
+      },
+      "required_unit": {
+        "locator": "Supplemental Consolidating Data（MP&E vs Cat Financial）、Contract Liabilities 与 Guarantees 附注。",
+        "scope": "核对 CAT 合并 12 个月到期债务 13,035 M 中 12,999 M 属 Cat Financial、MP&E 外部净债务 775 M、MP&E 姿态 28.64x / 23.59x，以及合同负债 8,706 M、质保 1,794 M 与担保 631 M 美元。",
+        "purpose": "验证制造主体与金融子公司单独计价及 Minsky 口径分拆原则。"
+      },
+      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
+      "authors": [
+        "Caterpillar Inc."
+      ],
+      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-m3-crwv-10q-26q2",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm"
+      },
+      "required_unit": {
+        "locator": "Balance Sheets、Debt 附注（追索与非追索 12 个月到期拆分）、Deferred Revenue 与 Commitments（未起租租约）。",
+        "scope": "核对 CRWV 现金 5,539 M、总债务 35,551 M、一年内到期债务 7,513 M（对比 XBRL 年报代理 6,180 M）、未起租租约 355 亿美元及双口径 0.89x / −1.75x 姿态。",
+        "purpose": "验证投机／庞氏企业在路径内配置融资节点与三态窗口传动的边界。"
+      },
+      "title": "CoreWeave, Inc.：2026 年 Q2 Form 10-Q（截至 2026-06-30）",
+      "authors": [
+        "CoreWeave, Inc."
+      ],
+      "version": "2026-08-12 提交（截至 2026-06-30）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-m3-orcl-10q-q1fy27",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"
+      },
+      "required_unit": {
+        "locator": "Cash Flows Statements（客户存款与递延收入）与 Commitments（未起租数据中心租约）。",
+        "scope": "核对 ORCL TTM 经营现金流 469.4 亿内含 160.0 亿美元客户存款流入、CapEx 756.6 亿、2,880 亿美元未起租租约及扣 CapEx −2.26 倍覆盖姿态。",
+        "purpose": "核对客户存款垫高 OCF 时双口径姿态与备忘核对的必要性。"
+      },
+      "title": "Oracle Corporation：FY2027 Q1 Form 10-Q（截至 2026-08-31）",
+      "authors": [
+        "Oracle Corporation"
+      ],
+      "version": "2026-09-11 提交（截至 2026-08-31）；2026-11-28 核对 SEC EDGAR"
+    },
+    {
+      "source_id": "nb-f04-intc-10q-26q3",
+      "access": {
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm"
+      },
+      "required_unit": {
+        "locator": "Statements of Cash Flows、Debt 附注与 Property, Plant and Equipment（资本化利息披露）。",
+        "scope": "核对 INTC OCF 174.7 亿、CapEx 137.0 亿、费用化利息 11.9 亿、资本化利息 10.4 亿与 12 个月到期债务 38.2 亿美元，及扣 CapEx 覆盖从 0.75 倍降至 0.62 倍。",
+        "purpose": "验证硬件制造企业处于 OCF 对冲／扣 CapEx 投机的中间地带及资本化利息敏感性。"
+      },
+      "title": "Intel Corporation：2026 年第三季度 Form 10-Q（截至 2026-09-26）",
+      "authors": [
+        "Intel Corporation"
+      ],
+      "version": "2026-10-30 提交（截至 2026-09-26）"
+    }
+  ],
+  "runtime_reading_log": [],
+  "optional_readings": [],
+  "export_mode": "public"
+}
+```
 
 ## Sources
 - [Alphabet 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm): Alphabet 2025 Form 10-K，Item 5、Note 11、Note 12；股份权利说明，Voting Rights、Liquidation Rights、Conversion。

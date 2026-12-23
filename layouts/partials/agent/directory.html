@@ -1,0 +1,57 @@
+{{- /* Build on the two home renders. Only the URLs, never these data sets,
+       belong in the HTML. The two languages share one Wiki dictionary. */ -}}
+{{- $lang := .Lang -}}
+{{- $prefix := printf "agent/%s/" $lang -}}
+{{- $lib := .Site.Data.anima -}}
+{{- if eq $lang "zh" -}}
+  {{- $terms := slice -}}
+  {{- range $slug, $entry := $lib.terms -}}
+    {{- $terms = $terms | append (dict "slug" $slug "title" $entry.title
+      "aliases" ($entry.aliases | default slice) "domain" $entry.domain "subject" $entry.cat
+      "codes" ($entry.codes | default slice)
+      "zh" (printf "agent/zh/wiki/%s.md" $slug | absURL)
+      "en" (printf "agent/en/wiki/%s.md" $slug | absURL)) -}}
+  {{- end -}}
+  {{- $wiki := (resources.FromString "agent/wiki.json" ($terms | jsonify (dict "indent" " "))).RelPermalink -}}
+  {{- $directory := dict "version" 1 "site" .Site.BaseURL
+      "wiki" ($wiki | absURL) "notebook" ("agent/notebook.json" | absURL)
+      "notebookText" ("llms-full.txt" | absURL) -}}
+  {{- range slice "zh" "en" -}}
+    {{- $directory = merge $directory (dict . (dict
+      "index" (printf "agent/%s/index.md" . | absURL)
+      "topics" (printf "agent/%s/wiki/index.md" . | absURL)
+      "notes" (printf "agent/%s/notes.md" . | absURL)
+      "glossary" (printf "agent/%s/glossary.json" . | absURL)
+      "fieldnotes" (printf "agent/%s/fieldnotes.json" . | absURL)
+      "updates" (printf "%s/updates.xml" . | absURL))) -}}
+  {{- end -}}
+  {{- $root := (resources.FromString "agent/index.json" ($directory | jsonify)).RelPermalink -}}
+{{- end -}}
+
+{{- $topics := (resources.FromString (print $prefix "wiki/index.md") (partial "agent/topics.html" .)).RelPermalink -}}
+{{- $glossary := slice -}}
+{{- range $lib.glossary -}}
+  {{- $record := dict "id" .id "code" .code "kind" .kind "title" (index .title $lang)
+     "full" .full "description" (index .desc $lang)
+     "html" (printf "%s/wiki/%s/" $lang .slug | absURL)
+     "markdown" (printf "%swiki/%s.md" $prefix .slug | absURL) -}}
+  {{- if .url }}{{ $record = merge $record (dict "source" .url "label" (index .urlLabel $lang)) }}{{ end -}}
+  {{- $glossary = $glossary | append $record -}}
+{{- end -}}
+{{- $glossaryURL := (resources.FromString (print $prefix "glossary.json") ($glossary | jsonify (dict "indent" " "))).RelPermalink -}}
+
+{{- /* Keep the public register's statuses and distinguish its older samples.
+       Project only the published code, name, dates and brief leads. */ -}}
+{{- $current := slice -}}
+{{- $archive := slice -}}
+{{- range partialCached "fieldnotes/records.html" . -}}
+  {{- $row := dict "code" .code "name" .name "status" .status "label" (index .state $lang)
+      "clue" .clue "dates" .dates "trails" .trails
+      "html" (printf "%s/fieldnotes/register/#%s" $lang .code | absURL) -}}
+  {{- if eq .status "archive" }}{{ $archive = $archive | append $row }}
+  {{- else }}{{ $current = $current | append $row }}{{ end -}}
+{{- end -}}
+{{- $records := dict "updated" .Site.Data.fieldnotes.catalog.updated "clueLanguage" "zh"
+    "current" $current "archive" $archive -}}
+{{- $register := (resources.FromString (print $prefix "fieldnotes.json") ($records | jsonify (dict "indent" " "))).RelPermalink -}}
+{{- $notes := (resources.FromString (print $prefix "notes.md") (partial "agent/notes.html" .)).RelPermalink -}}

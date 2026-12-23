@@ -2,7 +2,10 @@
 
 > 中文数学与投资笔记、讲义及研究资料。Chinese and English notes and teaching material.
 
-全文范围：当前正式投资学词条与符号约定，保留原语言并优先列中文。互动图表以正文中的文字和完整表格展开，不执行交互。数学讲义、Blog、论文、wiki 及独立 Investing Lab 仅提供栏目入口，尚未转换全文；写作计划、草稿、工作记录与历史归档不在全文中。本文件与单篇 Markdown 不包含 Agent 教学指令，教学指南与参考材料另见 Agent 索引。
+[中文查阅入口](https://ou-liu-red-sugar.github.io/agent/zh/index.md) · [English reading index](https://ou-liu-red-sugar.github.io/agent/en/index.md)
+[全站目录 / Directory](https://ou-liu-red-sugar.github.io/agent/index.json) · [Wiki](https://ou-liu-red-sugar.github.io/agent/wiki.json) · [笔记分节 / Passages](https://ou-liu-red-sugar.github.io/agent/notebook.json)
+
+全文范围：当前正式投资学词条与符号约定，保留原语言并优先列中文。互动图表以正文中的文字和完整表格展开，不执行交互。Wiki 词条和田野笔记索引单独提供。数学讲义、Blog、论文及独立 Investing Lab 尚未转换全文。写作计划、草稿、工作记录与历史归档不在全文中。本文件与单篇 Markdown 不包含 Agent 教学指令，教学指南与参考材料另见 Agent 索引。
 
 ## 正文 Markdown / Full-text Markdown
 
