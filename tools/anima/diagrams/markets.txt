@@ -163,3 +163,102 @@ caption: 等资金配置与风险平价对比：股票高波动率主导等权�
   \filldraw[draw=black!60, fill=black!10] (7.3,0.12) rectangle (9.2,0.59);
   \node at (8.25,0.355) {$\mathrm{RC}_{\mathrm{bd}}=50\%$};
 \end{tikzpicture}
+
+@ futures-contract 3
+caption: 第一天的亏损已经结算。补回 200 美元后，第二天的盈利才把余额推到 1,800 美元。扣除两次入金，盈亏合计为 100 美元。¦The first loss settles before the rebound. After the 200-dollar deposit and the second day’s gain, the account holds 1,800 dollars. Subtracting both deposits leaves a gain of 100 dollars.
+alt: 账户起初有 1,500 美元，第一天跌到维持线下的 1,300 美元。补入 200 美元，第二天再赚 300 美元。¦The account starts at 1,500 dollars, drops to 1,300 below maintenance, receives a 200-dollar deposit and gains 300 on day two.
+\begin{tikzpicture}[>=Stealth, line cap=round, line join=round]
+  \definecolor{gain}{HTML}{176455}
+  \definecolor{loss}{HTML}{A42E21}
+  \definecolor{fund}{HTML}{28548A}
+  \draw[loss!75,dashed] (-.16,1.28) -- (8.04,1.28);
+  \node[right,anchor=west,text=loss,font=\small] at (5.32,.90) {«维持线¦Maint.» $1{,}400$};
+  \foreach \x/\y/\v/\col in {0.48/1.95/1500/black,2.83/0.61/1300/loss,5.13/1.95/1500/fund,7.48/3.96/1800/gain}{
+    \fill[\col] (\x,\y) circle (1.65pt);
+    \node[above=4.5pt,text=\col] at ({\x-0.22*(\x>5 && \x<6)},\y) {$\v$};
+  }
+  \draw[loss,->,thick] (.53,1.92) -- (2.73,.66);
+  \draw[fund,->,thick] (2.90,.65) -- (5.03,1.89);
+  \draw[gain,->,thick] (5.20,2.01) -- (7.39,3.88);
+  \node[above,text=loss] at (1.88,1.65) {$-200$};
+  \node[above,text=fund] at (3.70,1.71) {$+200$};
+  \node[above,text=gain] at (5.85,3.03) {$+300$};
+  \node[font=\small,anchor=west] at (-.19,4.19) {«账户余额（美元）¦Balance (USD)»};
+  \node[font=\small] at (.48,.02) {«开仓¦Open»};
+  \node[font=\small] at (2.83,.02) {«首日结算¦Day 1»};
+  \node[font=\small,text=fund] at (5.13,.02) {«补入资金¦Deposit»};
+  \node[font=\small] at (7.48,.02) {«次日结算¦Day 2»};
+\end{tikzpicture}
+
+@ perpetual-futures 2
+caption: 同样是 10,000 美元的头寸，资金费率从正变负，付钱的一方也随之改变。¦For the same 10,000-dollar notional, reversing the sign of the funding rate reverses the payment.
+alt: 资金费率为正 0.01% 时多头付给空头 1 美元，负 0.01% 时空头付给多头 1 美元。¦At positive 0.01 percent the long pays the short one dollar. At negative 0.01 percent the short pays the long one dollar.
+\begin{tikzpicture}[>=Stealth, line cap=round]
+  \definecolor{cost}{HTML}{92351D}
+  \definecolor{gain}{HTML}{176455}
+  \node at (0,2.72) {«多头（美元）¦Long (USD)»};
+  \node at (3.38,2.72) {«资金费率¦Funding rate»};
+  \node at (6.76,2.72) {«空头（美元）¦Short (USD)»};
+  \draw[black!35] (-.8,2.31) -- (7.56,2.31);
+  \node at (3.38,1.86) {$+0.01\%$};
+  \node at (3.38,.46) {$-0.01\%$};
+  \node[text=cost] at (0,1.41) {$-1$};
+  \node[text=gain] at (6.76,1.41) {$+1$};
+  \node[text=gain] at (0,.01) {$+1$};
+  \node[text=cost] at (6.76,.01) {$-1$};
+  \draw[thick,->,cost] (.54,1.41) -- (6.20,1.41);
+  \draw[thick,->,gain] (6.20,.01) -- (.54,.01);
+\end{tikzpicture}
+
+@ binary-option 2
+caption: 到期股价恰好为 100 美元时，实心点表示支付为零。超过 100 美元就支付 10 美元。图中未扣权利金。¦At exactly 100 dollars, the filled dot gives a payoff of zero. Any higher price pays 10 dollars. Both payoffs exclude premiums.
+alt: 看涨二元期权在股价 100 美元及以下支付零，超过 100 美元支付 10 美元。普通看涨期权的支付从执行价起逐美元增加。¦The binary call pays zero at or below 100 dollars and 10 above it. A standard call gains one dollar per dollar above 100.
+\begin{tikzpicture}[>=Stealth, line cap=round, line join=round]
+  \definecolor{fixed}{HTML}{176455}
+  \definecolor{ordinary}{HTML}{92351D}
+  \draw[->,black!60] (0,0) -- (8.18,0) node[above=3pt] {$S_T$};
+  \draw[->,black!60] (0,0) -- (0,4.68);
+  \node[anchor=west] at (.08,4.55) {«到期支付（美元）¦Payoff (USD)»};
+  \foreach \p/\v in {0/0,1.35/10,4.05/30}{
+    \draw (-.08,\p) -- (0,\p) node[left=2pt] {$\v$}; }
+  \foreach \p/\v in {2.4/100,4.15/110,7.65/130}{
+    \draw (\p,0) -- (\p,-.10) node[below=2pt] {$\v$}; }
+  \draw[densely dashed,black!35] (0,4.05) -| (7.65,0);
+  \draw[densely dashed,black!35] (0,1.35) -| (2.40,0);
+  \draw[densely dashed,black!35] (4.15,1.35) -- (4.15,0);
+  \draw[ordinary,line width=1.05pt] (0,0) -- (2.4,0) -- (7.65,4.05);
+  \draw[fixed,line width=1.35pt] (0,0) -- (2.4,0) (2.4,1.35) -- (7.65,1.35);
+  \fill[fixed] (2.40,0) circle (2pt);
+  \draw[fill=white,draw=fixed,thick] (2.40,1.35) circle (2.1pt);
+  \node[anchor=west,text=ordinary] at (.47,3.08) {«普通看涨期权¦Standard call»};
+  \draw[ordinary,thin] (3.00,3.08) -- (5.19,3.08) -- (5.95,2.74);
+  \node[text=fixed] at (5.93,.83) {«看涨二元期权¦Binary call»};
+\end{tikzpicture}
+
+@ portfolio-beta 3
+caption: 同一条拟合直线，斜率都是 1。给定市场收益率，$U$ 落在直线上，$V$ 可能高出或低于它 20 个百分点。图中均为超额收益率。¦Both stocks have the same fitted line with slope one. For each market return, $U$ lies on the line and $V$ is 20 percentage points above or below it. All returns are excess returns.
+alt: 横轴按市场超额收益率负 10% 和正 10% 分组，两组内 V 都在 U 上下各 20 个百分点处取值。¦At market excess returns of minus and plus 10 percent, V takes values 20 percentage points above or below U.
+\begin{tikzpicture}[>=Stealth, line cap=round]
+  \definecolor{linecol}{HTML}{176455}
+  \definecolor{shock}{HTML}{92351D}
+  \node[anchor=west] at (-1.02,5.22) {«股票超额收益率¦Stock excess return»};
+  \fill[linecol] (4.62,5.22) circle (2.1pt);
+  \node[anchor=west,text=linecol] at (4.82,5.22) {$U$};
+  \draw[shock,line width=.95pt] (5.98,5.22) circle (2.3pt);
+  \node[anchor=west,text=shock] at (6.18,5.22) {$V$};
+  \foreach \y/\v in {0/-30,1.5/-10,3/10,4.5/30}{
+   \node[left=1pt] at (.22,\y) {$\v\%$};
+   \draw[black!21] (.28,\y) -- (6.98,\y);
+  }
+  \draw[black!40] (.28,2.25) -- (6.98,2.25);
+  \node[left=1pt] at (.22,2.25) {$0$};
+  \draw[densely dashed,shock!65] (1.65,0) -- (1.65,3) (5.65,1.50) -- (5.65,4.50);
+  \draw[linecol,thick] (.55,1.0875) -- (6.75,3.4125);
+  \foreach \x/\y in {1.65/0,1.65/3,5.65/1.5,5.65/4.5}
+    \draw[shock,line width=1pt,fill=white] (\x,\y) circle (2.5pt);
+  \foreach \x/\y in {1.65/1.5,5.65/3}
+    \fill[linecol] (\x,\y) circle (2.4pt);
+  \node at (1.65,-.50) {$-10\%$};
+  \node at (5.65,-.50) {$+10\%$};
+  \node at (3.65,-1.04) {«市场超额收益率¦Market excess return» $M$};
+\end{tikzpicture}

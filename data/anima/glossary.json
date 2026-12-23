@@ -561,6 +561,66 @@
     "urlLabel": null
   },
   {
+    "id": "market-beta",
+    "code": "β · Beta",
+    "kind": "abbr",
+    "full": "Market beta",
+    "title": {
+      "zh": "市场贝塔",
+      "en": "Market beta"
+    },
+    "desc": {
+      "zh": "相对同一基准，把各持仓的贝塔按固定权重相加，就得到组合的贝塔。它衡量收益率对市场的线性敏感度，个别公司的风险仍可能很大。",
+      "en": "Beta measures linear sensitivity to the market. With a common benchmark and fixed weights, portfolio beta is the weighted sum of asset betas. Company-specific risk can still be large."
+    },
+    "slug": "portfolio-beta",
+    "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/411d7d9df37d4d0440b18e17e8cea3a9_MIT15_401F08_lec15.pdf#page=6",
+    "urlLabel": {
+      "zh": "MIT 讲义第 6 页",
+      "en": "MIT lecture, slide 6"
+    }
+  },
+  {
+    "id": "capm",
+    "code": "CAPM",
+    "kind": "abbr",
+    "full": "Capital Asset Pricing Model",
+    "title": {
+      "zh": "资本资产定价模型",
+      "en": "Capital Asset Pricing Model"
+    },
+    "desc": {
+      "zh": "在 CAPM 的假设下，资产的预期超额收益率等于它相对市场组合的贝塔乘以市场风险溢价。",
+      "en": "Under the CAPM assumptions, expected excess return equals beta relative to the market portfolio times the market risk premium."
+    },
+    "slug": "portfolio-beta",
+    "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/411d7d9df37d4d0440b18e17e8cea3a9_MIT15_401F08_lec15.pdf#page=6",
+    "urlLabel": {
+      "zh": "MIT 讲义第 6 页",
+      "en": "MIT lecture, slide 6"
+    }
+  },
+  {
+    "id": "perp",
+    "code": "Perp",
+    "kind": "abbr",
+    "full": "Perpetual futures",
+    "title": {
+      "zh": "永续合约",
+      "en": "Perpetual futures"
+    },
+    "desc": {
+      "zh": "没有固定到期日。资金费率为正时多头向空头付费，为负时方向相反。计算持仓盈亏时还要计入开仓和平仓的价差。",
+      "en": "A contract with no fixed expiry. Longs pay shorts when funding is positive and receive funding when it is negative. Trading gains and losses also depend on entry and exit prices."
+    },
+    "slug": "perpetual-futures",
+    "url": "https://www.coinbase.com/learn/perpetual-futures/understanding-funding-rates-in-perpetual-futures",
+    "urlLabel": {
+      "zh": "Coinbase 资金费说明",
+      "en": "Coinbase on funding"
+    }
+  },
+  {
     "id": "wacc",
     "code": "WACC",
     "kind": "abbr",

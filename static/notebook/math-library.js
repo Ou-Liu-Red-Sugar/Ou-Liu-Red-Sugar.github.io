@@ -282,12 +282,25 @@ function index() {
     terms.sort((a,b)=>collator.compare(titleOf(a),titleOf(b)));
     ul.append(...terms);
   }
-  const items = all("[data-search]").map(el => ({
-    el, attrs:el.dataset, groups:(el.dataset.collection || "").split(" "),
-    codes:(el.dataset.codes || "").split(" ").map(norm).filter(Boolean),
-    key:norm(el.dataset.search + " " +
-      (tags ? el.id + " " + q("small",el).textContent : all("span",el).map(s=>s.textContent).join(" ")))
-  }));
+  const items = all("[data-search]").map(el => {
+    const titles = tags ? [] : all("span",el).map(s=>s.textContent);
+    return {
+      el, attrs:el.dataset, groups:(el.dataset.collection || "").split(" "),
+      codes:(el.dataset.codes || "").split(" ").map(norm).filter(Boolean),
+      titles:titles.map(norm),
+      key:norm(el.dataset.search + " " +
+        (tags ? el.id + " " + q("small",el).textContent : titles.join(" ")))
+    };
+  });
+  // A title can also match words spread across another entry's aliases.
+  // Move just the exact hit within its topic, preserving the original order.
+  let pinned = null;
+  function pinTitle(el) {
+    if (el === pinned?.el) return;
+    if (pinned) pinned.el.parentNode.insertBefore(pinned.el,pinned.next);
+    pinned = el?.previousElementSibling ? {el, next:el.nextElementSibling} : null;
+    if (pinned) el.parentNode.prepend(el);
+  }
   const identifiers = new Set(items.flatMap(it=>it.codes));
   const inCollection = item => !collection?.value || item.groups.includes(collection.value);
   const inSubject = (item, field) => !field || (field === "more" ?
@@ -306,6 +319,8 @@ function index() {
     const filter = controls.filter(c=>c.value && c !== query && c !== collection);
     const phrase = query.value.trim().replace(/^(?:tag\s*[:：]?\s*|#)(?=g[a-z0-9]{3}$)/i, "");
     const words = phrase.split(/\s+/).map(norm).filter(Boolean);
+    const title = norm(phrase);
+    let exact = null;
     let n = 0;
     for (const item of items) {
       const {el,attrs,key,codes} = item;
@@ -313,9 +328,13 @@ function index() {
         words.every(w=>identifiers.has(w) ? codes.includes(w) : key.includes(w)) &&
         filter.every(c=>c.value === "html" ? el.hasAttribute("data-html") :
           c === subject ? inSubject(item,c.value) : attrs[c.name] === c.value);
-      if (hit) n++;
+      if (hit) {
+        n++;
+        if (title && !exact && item.titles.includes(title)) exact = el;
+      }
       el.hidden = !hit || (tags && n > limit);
     }
+    if (!tags) pinTitle(exact);
     for (const g of groups) {
       const found = all("li:not([hidden])",g).length;
       g.hidden = !found;

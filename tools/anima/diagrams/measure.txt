@@ -58,54 +58,58 @@ caption: 二进阶梯简单函数 $s_n(x)\uparrow f(x)$：沿纵轴按步长 $2^
 \end{tikzpicture}
 
 @ lebesgue-integral 1
-caption: Riemann 纵向切分定义域区间 $\sum_i f(\xi_i)\Delta x_i$（左）与 Lebesgue 横向切分值域水平集 $E_k=\{y_k\le f<y_{k+1}\}$ 并按测度加权 $\sum_k y_k\mu(E_k)$（右）¦Riemann vertical domain partition $\sum_i f(\xi_i)\Delta x_i$ (left) contrasted with Lebesgue horizontal value-level slicing $E_k=\{y_k\le f<y_{k+1}\}$ and $\sum_k y_k\mu(E_k)$ (right)
-\begin{tikzpicture}[scale=0.88, >=Stealth]
-  % Bimodal curve: g(x) = 0.35 + 1.45*exp(-2.6*(x-1.05)^2) + 1.15*exp(-2.8*(x-2.85)^2) on [0.15, 3.75]
-  % Left: Riemann vertical domain partition
-  \begin{scope}
-    \foreach \xa/\xb/\ym in {
-      0.20/0.65/0.86,
-      0.65/1.10/1.74,
-      1.10/1.55/1.52,
-      1.55/2.00/0.76,
-      2.00/2.45/0.92,
-      2.45/2.90/1.46,
-      2.90/3.35/1.26,
-      3.35/3.75/0.58
-    } {
-      \filldraw[fill=teal!14, draw=teal!65!black, line width=0.5pt] (\xa,0) rectangle (\xb,\ym);
-    }
-    \draw[black!85, line width=0.95pt, domain=0.15:3.80, samples=75]
-      plot (\x, {0.35 + 1.45*exp(-2.6*(\x-1.05)^2) + 1.15*exp(-2.8*(\x-2.85)^2)});
-    \draw[->, black!75, line width=0.6pt] (0,0) -- (4.05,0) node[right, font=\scriptsize] {$x$};
-    \draw[->, black!75, line width=0.6pt] (0,0) -- (0,2.25) node[above, font=\scriptsize] {$f(x)$};
-    \draw[<->, red!62!black, line width=0.6pt] (0.65,-0.16) -- (1.10,-0.16)
-      node[midway, below=1pt, font=\scriptsize] {$\Delta x_i$};
-    \node[font=\scriptsize, text=black!82] at (2.0,-0.84) {$\text{«定义域竖切¦Domain slice»}\colon \sum_i f(\xi_i)\Delta x_i$};
+caption: 对同一个函数，左图在每个小区间取一个高度，右图把函数值落在同一档 $[a,b)$ 的点收在一起。这里的 $E=\{a\le f<b\}$ 分成两小段。¦On the same graph, the left panel samples a height in each subinterval. The right groups points with values in $[a,b)$. The set $E=\{a\le f<b\}$ consists of two intervals.
+alt: 左图在横轴上分割区间作近似矩形。右图的同一水平带在横轴上对应两个互不相交的区间。¦The left graph uses vertical rectangles. A horizontal band in the right graph selects two disjoint intervals on the horizontal axis.
+\begin{tikzpicture}[>=Stealth,line join=round,line cap=round]
+  \definecolor{sea}{HTML}{176455}
+  \definecolor{rust}{HTML}{92351D}
+  \foreach \i in {0,1,2,3,4,5,6,7}{
+    \pgfmathsetmacro{\h}{2.25-(.5*\i-1.75)^2*.5625}
+    \filldraw[draw=sea!65,fill=sea!11] (.5*\i,0) rectangle ++(.5,\h);
+  }
+  \node[text=sea] at (2,-.74) {Riemann};
+  \begin{scope}[xshift=5.25cm]
+    \fill[rust!13] (0,.984375) rectangle (4,1.6875);
+    \foreach \y/\v in {.984375/a,1.6875/b}
+     \draw[rust!75,dashed] (4,\y) -- (0,\y) node[left=1pt,text=rust] {$\v$};
+    \foreach \x/\h in {.5/.984375,1/1.6875,3/1.6875,3.5/.984375}
+     \draw[rust!72,densely dotted] (\x,0) -- (\x,\h);
+    \node[text=rust] at (2,-.74) {Lebesgue};
   \end{scope}
-
-  % Right: Lebesgue horizontal range slicing highlighting disconnected E_k = {y_k <= f < y_{k+1}}
-  \begin{scope}[xshift=5.35cm]
-    % Band y in [0.95, 1.35]: on hump 1, f>=0.95 is [0.47, 1.64], f>=1.35 is [0.67, 1.43]
-    % so E_k on hump 1 = [0.47,0.67] U [1.43,1.64]; on hump 2, f>=0.95 is [2.35, 3.35], f>=1.35 is [2.62, 3.08]
-    % so E_k on hump 2 = [2.35,2.62] U [3.08,3.35]
-    \fill[teal!10] (0,0.95) rectangle (3.85,1.35);
-    \draw[dashed, teal!65!black, line width=0.55pt] (0,0.95) -- (3.85,0.95);
-    \draw[dashed, teal!65!black, line width=0.55pt] (0,1.35) -- (3.85,1.35);
-    \node[left=1pt, font=\scriptsize, text=teal!65!black] at (0,0.95) {$y_k$};
-    \node[left=1pt, font=\scriptsize, text=teal!65!black] at (0,1.35) {$y_{k+1}$};
-
-    \foreach \xa/\xb in {0.47/0.67, 1.43/1.64, 2.35/2.62, 3.08/3.35} {
-      \filldraw[fill=red!62!black!18, draw=red!62!black, line width=0.5pt] (\xa,0) rectangle (\xb,0.95);
-      \draw[red!62!black, line width=1.8pt] (\xa,0) -- (\xb,0);
-    }
-    \draw[black!85, line width=0.95pt, domain=0.15:3.80, samples=75]
-      plot (\x, {0.35 + 1.45*exp(-2.6*(\x-1.05)^2) + 1.15*exp(-2.8*(\x-2.85)^2)});
-    \draw[->, black!75, line width=0.6pt] (0,0) -- (4.05,0) node[right, font=\scriptsize] {$x$};
-    \draw[->, black!75, line width=0.6pt] (0,0) -- (0,2.25) node[above, font=\scriptsize] {$f(x)$};
-    \node[font=\scriptsize, text=red!62!black] at (1.98,-0.30) {$E_k=\{y_k\le f<y_{k+1}\}$};
-    \node[font=\scriptsize, text=black!82] at (2.0,-0.84) {$\text{«值域横切¦Range slice»}\colon \sum_k y_k\,\mu(E_k)$};
+  \foreach \offset in {0,5.25}{
+    \begin{scope}[xshift=\offset cm]
+      \draw[->,black!65] (0,0) -- (4.37,0);
+      \draw[->,black!65] (0,0) -- (0,2.58);
+      \draw[thick,domain=0:4,samples=65] plot(\x,{2.25-(\x-2)^2*.5625});
+    \end{scope}
+  }
+  \begin{scope}[xshift=5.25cm]
+    \draw[rust,line width=1.6pt] (.5,0)--(1,0) (3,0)--(3.5,0);
+    \foreach \x in {.5,3.5} \fill[rust] (\x,0) circle (1.5pt);
+    \foreach \x in {1,3} \draw[rust,fill=white] (\x,0) circle (1.5pt);
   \end{scope}
+\end{tikzpicture}
+
+@ lebesgue-integral 2
+caption: 取 $n=2$。在 $(0,1/8)$ 上，$f_2$ 保持在高度 2。从 $1/8$ 起两条曲线重合。计算平方误差时，只需在左侧那段区间上积分。¦With $n=2$, the approximation stays at height 2 on $(0,1/8)$. The two curves agree from $1/8$ onwards, so only the interval to the left contributes to the squared error.
+alt: 绿色曲线在靠近零的区间上保持在高度 2，原函数随 x 接近零而无界增大。其余部分两者重合。¦The capped curve stays at height 2 near zero, where the original function grows without bound. The curves coincide elsewhere.
+\begin{tikzpicture}[>=Stealth,line cap=round, line join=round]
+  \definecolor{sea}{HTML}{176455}
+  \definecolor{rust}{HTML}{92351D}
+  \draw[->,black!65] (-.10,0) -- (8.13,0) node[below] {$x$};
+  \draw[->,black!65] (0,-.08) -- (0,4.15);
+  \draw[dashed,black!30] (0,1) -- (7.6,1) -- (7.6,0);
+  \foreach \y in {1,2} \draw (0,\y)--(-.08,\y) node[left] {$\y$};
+  \foreach \x/\s in {0/0,.95/{1/8},7.6/1} \draw (\x,0) -- (\x,-.08) node[below=2pt] {$\s$};
+  \draw[densely dashed,rust!65] (.95,2) -- (.95,0);
+  \draw[rust,thick,->,domain=2:4.04,variable=\t,samples=75] plot ({7.6/(\t*\t*\t)},\t);
+  \draw[sea,line width=1.25pt] (0,2)--(.95,2) plot[domain=.95:7.6,samples=80] (\x,{(7.6/\x)^(.333333)});
+  \fill[sea] (0,2) circle (1.6pt);
+  \fill[rust] (0,0) circle (1.6pt);
+  \node[anchor=west,text=rust] at (1.42,3.48) {$f(x)=x^{-1/3}\quad (x>0)$};
+  \draw[rust] (1.34,3.48)--(.23,3.48);
+  \node[text=sea] at (.47,1.60) {$f_2$};
+  \node[text=sea] at (5.7,1.65) {$f_2=f$};
 \end{tikzpicture}
 
 @ product-measure-and-fubini-tonelli 1
@@ -166,47 +170,21 @@ caption: Lebesgue–Radon–Nikodym 正交分解 $\nu=\nu_{\mathrm{ac}}+\nu_{\ma
   \draw[->, black!75, line width=0.6pt] (0,0) -- (9.15,0) node[right, font=\scriptsize] {$X$};
 \end{tikzpicture}
 
-@ lp-spaces 1
-caption: $L^2(\mu)$ 闭子空间正交投影与勾股误差分解（左），以及有限测度空间 $\mu(X)<\infty$ 下的包含嵌套 $L^\infty\subseteq L^2\subseteq L^1$（右）¦Orthogonal projection and Pythagorean decomposition in $L^2(\mu)$ (left), alongside finite-measure nesting $L^\infty\subseteq L^2\subseteq L^1$ for $\mu(X)<\infty$ (right)
-\begin{tikzpicture}[scale=0.86, >=Stealth]
-  % Left panel: Hilbert orthogonal projection in L^2(mu)
-  \begin{scope}
-    \filldraw[fill=teal!8, draw=teal!65!black, line width=0.6pt]
-      (0,0) -- (4.45,0) -- (5.45,1.22) -- (1.0,1.22) -- cycle;
-    \node[font=\scriptsize, text=teal!65!black, anchor=east] at (5.15,0.96) {$\mathcal H_0\subseteq L^2(\mu)$};
-
-    \coordinate (Fh) at (1.85,0.62);
-    \coordinate (F)  at (1.85,2.42);
-    \coordinate (H)  at (3.35,0.48);
-
-    % Right-angle marker at Fh
-    \draw[teal!65!black, line width=0.55pt] (1.85,0.86) -- (2.09,0.84) -- (2.09,0.60);
-
-    \draw[teal!65!black, line width=0.9pt] (Fh) -- (F)
-      node[midway, left=2pt, font=\scriptsize] {$f-\widehat f\perp\mathcal H_0$};
-    \draw[teal!65!black, line width=0.8pt] (Fh) -- (H);
-    \draw[dashed, red!62!black, line width=0.85pt] (F) -- (H)
-      node[pos=0.42, above right=1pt, font=\scriptsize] {$f-h$};
-
-    \fill[black!85] (F) circle (1.7pt) node[above=1pt, font=\scriptsize] {$f\in L^2$};
-    \fill[teal!65!black] (Fh) circle (1.7pt) node[below left=0.5pt, font=\scriptsize, text=teal!65!black] {$\widehat f$};
-    \fill[black!75] (H) circle (1.7pt) node[below=1.5pt, font=\scriptsize] {$h\in\mathcal H_0$};
-
-    \node[font=\scriptsize, text=black!80] at (2.70,-0.42)
-      {$\|f-h\|_2^2 = \|f-\widehat f\|_2^2 + \|\widehat f-h\|_2^2$};
-  \end{scope}
-
-  % Right panel: Finite-measure nesting L^\infty \subseteq L^2 \subseteq L^1
-  \begin{scope}[xshift=6.25cm]
-    \filldraw[fill=teal!6, draw=black!70, line width=0.6pt] (2.15,1.22) ellipse (2.12 and 1.38);
-    \filldraw[fill=teal!14, draw=teal!65!black, line width=0.65pt] (2.15,1.02) ellipse (1.55 and 0.94);
-    \filldraw[fill=red!62!black!14, draw=red!62!black, line width=0.65pt] (2.15,0.80) ellipse (0.82 and 0.44);
-
-    \node[font=\scriptsize, text=black!82] at (2.15,2.24) {$L^1(\mu)$};
-    \node[font=\scriptsize, text=teal!65!black] at (2.15,1.58) {$L^2(\mu)\ \text{«（Hilbert）¦(Hilbert)»}$};
-    \node[font=\scriptsize, text=red!62!black] at (2.15,0.80) {$L^\infty(\mu)$};
-
-    \node[font=\scriptsize, text=black!80] at (2.15,-0.42)
-      {$\mu(X)<\infty\colon\ \|f\|_p\le\mu(X)^{\frac1p-\frac1q}\|f\|_q$};
-  \end{scope}
+@ lp-spaces 2
+caption: 箭头表示包含。概率空间中，平方可积推出可积。对于序列，绝对可和推出平方可和。¦Arrows indicate inclusion. On a probability space, square integrability implies integrability. For sequences, absolute summability implies square summability.
+alt: 概率空间中的包含关系从 L 无穷到 L 二再到 L 一。序列的包含关系从绝对可和到平方可和再到有界。¦On a probability space, bounded functions belong to L2 and L2 is contained in L1. For sequences the inclusions go the other way.
+\begin{tikzpicture}[line cap=round]
+ \definecolor{sea}{HTML}{176455}
+ \definecolor{rust}{HTML}{92351D}
+ \node[text=sea] at (3.35,2.98) {«概率测度¦Probability measure»};
+ \foreach \x/\p in {.73/1,3.35/2,5.97/{\infty}}{
+   \node[text=sea] at (\x,2.18) {$L^{\p}(P)$};
+   \node[text=rust] at (\x,.08) {$\ell^{\p}$};
+ }
+ \foreach \x in {2.04,4.66}{
+   \node[text=sea] at (\x,2.18) {$\hookleftarrow$};
+   \node[text=rust] at (\x,.08) {$\hookrightarrow$};
+ }
+ \draw[black!27] (0,1.5) -- (6.7,1.5);
+ \node[text=rust] at (3.35,.85) {«正整数上的计数测度¦Counting measure on $\mathbb N$»};
 \end{tikzpicture}

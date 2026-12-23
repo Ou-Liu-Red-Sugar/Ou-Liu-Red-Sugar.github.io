@@ -23,66 +23,86 @@ caption: Itô 随机链式法则：二阶扩散项 $(\mathrm dW_t)^2 = \mathrm d
 f(t,X_t) \arrow[r, "{\bigl(\partial_t f+\mu_t\partial_x f+\frac{1}{2}\sigma_t^2\partial_{xx}f\bigr)\mathrm dt+\sigma_t\partial_x f\,\mathrm dW_t}"'] & f(t+\mathrm dt, X_{t+\mathrm dt})
 \end{tikzcd}
 
-@ conditional-expectation 1
-caption: $L^2$ 正交投影与塔性质：残差 $X-\mathbb E[X\mid\mathcal G]$ 垂直于闭子空间 $L^2(\mathcal G)$，向粗子空间 $L^2(\mathcal H)$ 二次投影保持一致¦$L^2$ orthogonal projection and tower law: residual $X-\mathbb E[X\mid\mathcal G]\perp L^2(\mathcal G)$, and iterated projection onto $L^2(\mathcal H)\subset L^2(\mathcal G)$ commutes
-\begin{tikzpicture}[scale=0.95, >=Stealth]
-  % Subspace L^2(G) tilted plane
-  \fill[teal!8] (-2.5,-0.92) -- (2.85,-0.92) -- (3.95,0.85) -- (-1.4,0.85) -- cycle;
-  \draw[teal!65!black, thick] (-2.5,-0.92) -- (2.85,-0.92) -- (3.95,0.85) -- (-1.4,0.85) -- cycle;
-  \node[font=\scriptsize, text=teal!65!black, anchor=north west] at (-2.40,-0.94) {$L^2(\Omega,\mathcal G,P)$};
-  % Sub-subspace L^2(H) line inside plane
-  \draw[teal!70!black, very thick] (-1.85,-0.30) -- (2.95,-0.30) node[right, font=\scriptsize] {$L^2(\mathcal H)\subset L^2(\mathcal G)$};
-  % Origin 0, projections M_H and M_G, and point X
-  \coordinate (O) at (-1.15,-0.30);
-  \coordinate (MH) at (0.80,-0.30);
-  \coordinate (MG) at (1.35,0.40);
-  \coordinate (X) at (1.35,2.25);
-  % Right-angle markers
-  \draw[black!60, line width=0.55pt] (1.35,0.62) -- (1.15,0.48) -- (1.15,0.26);
-  \draw[black!60, line width=0.55pt] (0.62,-0.30) -- (0.72,-0.16) -- (0.90,-0.16);
-  % Vectors and projection lines
-  \draw[->, black!75, thick] (O) -- (X) node[midway, above left, font=\scriptsize] {$X\in L^2(\mathcal F)$};
-  \draw[->, teal!65!black, thick] (O) -- (MG);
-  \draw[->, teal!75!black, thick] (O) -- (MH);
-  \draw[->, red!62!black, dashed, thick] (X) -- (MG) node[midway, right, font=\scriptsize] {$X-\mathbb E[X\mid\mathcal G]\perp L^2(\mathcal G)$};
-  \draw[->, red!62!black, dashed, line width=0.8pt] (MG) -- (MH);
-  \draw[->, red!62!black!70, dotted, line width=0.8pt] (X) -- (MH);
-  \fill[black!80] (O) circle (1.6pt) node[below left, font=\scriptsize] {$0$};
-  \fill[red!62!black] (X) circle (2.0pt) node[above, font=\scriptsize] {$X$};
-  \fill[teal!65!black] (MG) circle (2.0pt) node[right, font=\scriptsize] {$\mathbb E[X\mid\mathcal G]$};
-  \fill[teal!75!black] (MH) circle (2.0pt) node[below, font=\scriptsize] {$\mathbb E[X\mid\mathcal H]=\mathbb E[\mathbb E[X\mid\mathcal G]\mid\mathcal H]$};
+@ conditional-expectation 2
+caption: 每组第一行取点数的平均，第二行把偶数记成 1、奇数记成 0，再取平均。后一行算出的正是这一组里掷出偶数的概率。¦In each group, the first row averages the scores. The second assigns 1 to even scores and 0 to odd ones. Its average is the probability of an even score in that group.
+alt: 点数不超过 3 的一组中，1、2、3 平均为 2，0、1、0 平均为三分之一。点数大于 3 时，4、5、6 平均为 5，1、0、1 平均为三分之二。¦The scores 1, 2, 3 average 2 and the indicators 0, 1, 0 average one third. The scores 4, 5, 6 average 5 and the indicators 1, 0, 1 average two thirds.
+\begin{tikzpicture}[>=Stealth,line cap=round]
+  \definecolor{sea}{HTML}{176455}
+  \definecolor{rust}{HTML}{92351D}
+  \node at (.58,4.32) {«已知¦Given»};
+  \node at (4.12,4.32) {«组内取值¦Values»};
+  \node at (7.39,4.32) {«平均¦Mean»};
+  \draw[black!42] (-.21,3.88)--(8.12,3.88);
+  \draw[black!25] (-.21,1.68)--(8.12,1.68);
+  \foreach \y/\evt/\a/\b/\c/\d/\e/\f/\mn/\pr in {
+   3.28/{X\le3}/1/2/3/0/1/0/2/1,
+   1.09/{X>3}/4/5/6/1/0/1/5/2}{
+    \node at (.58,{\y-.46}) {$\evt$};
+    \node at (2.20,\y) {$X$};
+    \node at (2.20,{\y-.92}) {$\mathbf 1_A$};
+    \foreach \x/\v/\w in {3.34/\a/\d,4.38/\b/\e,5.42/\c/\f}{
+      \ifnum\w=1
+        \fill[rust!10,rounded corners=3pt] ({\x-.31},{\y+.33}) rectangle ({\x+.31},{\y-1.25});
+        \node[text=rust] at (\x,\y) {$\v$};
+        \node[text=rust] at (\x,{\y-.92}) {$\w$};
+      \else
+        \node at (\x,\y) {$\v$};
+        \node at (\x,{\y-.92}) {$\w$};
+      \fi
+    }
+    \draw[->,thick,sea] (6.00,\y)--(6.85,\y);
+    \draw[->,thick,sea] (6.00,{\y-.92})--(6.85,{\y-.92});
+    \node[text=sea] at (7.39,\y) {$\mn$};
+    \node[text=sea] at (7.39,{\y-.92}) {$\pr/3$};
+  }
+\end{tikzpicture}
+
+@ conditional-expectation 3
+caption: $Y$ 是 $X$ 在 $L^2(\mathcal G)$ 上的投影。换用另一个预测 $Z$，均方误差就会多出 $\|Y-Z\|_2^2$。¦The projection of $X$ onto $L^2(\mathcal G)$ is $Y$. Using another predictor $Z$ increases the mean squared error by $\|Y-Z\|_2^2$.
+alt: 水平线上是可用的预测。X 到水平线的垂足为条件期望 Y，另一个预测 Z 到 X 的斜边更长。¦The horizontal line represents the available predictors. The perpendicular from X meets it at the conditional expectation Y. Any other predictor Z lies farther from X.
+\begin{tikzpicture}[>=Stealth,line join=round,line cap=round]
+  \definecolor{sea}{HTML}{176455}
+  \definecolor{rust}{HTML}{92351D}
+  \draw[black!58,thick] (-.35,0)--(7.82,0);
+  \node[anchor=west] at (-.34,.44) {$L^2(\mathcal G)$};
+  \draw[sea,line width=1.20pt] (2.43,3.34)--(2.43,0);
+  \draw[sea,thick] (2.43,.28)--(2.71,.28)--(2.71,0);
+  \draw[sea,thick] (2.43,0)--(6.82,0);
+  \draw[rust,dashed,thick] (2.43,3.34)--(6.82,0);
+  \fill (2.43,3.34) circle (2pt) node[above=2pt] {$X$};
+  \fill[sea] (2.43,0) circle (2pt) node[below=4pt,text=sea] {$Y=\mathbb E[X\mid\mathcal G]$};
+  \fill[rust] (6.82,0) circle (2pt) node[below=4pt,text=rust] {$Z$};
+  \node[anchor=east,text=sea] at (2.21,1.73) {$X-Y$};
+  \node[text=rust] at (5.60,1.76) {$X-Z$};
 \end{tikzpicture}
 
 @ ito-integral 1
-caption: Itô 随机积分的非预见配对：子区间左端点可料持仓 $H_{t_j}\in\mathcal F_{t_j}$ 与未来独立增量 $\Delta W_j$ 正交¦Non-anticipative pairing in the Itô integral: left-endpoint holding $H_{t_j}\in\mathcal F_{t_j}$ is orthogonal to future increment $\Delta W_j$
-\begin{tikzpicture}[scale=0.92, >=Stealth]
-  \draw[->, black!75, line width=0.6pt] (0,0) -- (6.5,0) node[right, font=\small] {$t$};
-  \draw[->, black!75, line width=0.6pt] (0,-1.15) -- (0,2.15);
-  \foreach \x/\lbl in {0.0/t_0, 1.8/t_1, 3.8/t_2, 5.7/t_3} {
-    \draw[dotted, black!45] (\x,-0.95) -- (\x,1.95);
-    \node[below, font=\scriptsize] at (\x,-0.95) {$\lbl$};
+caption: 在 $t_1$ 时刻就确定 $\eta_1$，用它乘随后才知道的增量 $\Delta W_1$。上图的空心点和实心点分别标出区间 $(t_1,t_2]$ 的左、右端。¦At time $t_1$ we choose $\eta_1$ and multiply it by the subsequent increment $\Delta W_1$. The open and filled endpoints above represent the interval $(t_1,t_2]$.
+alt: 上方的可预测过程在每段区间上取常数，左端开右端闭。下方画出同一时段的 Brown 运动增量。¦The predictable process is constant on each interval, open on the left and closed on the right. The lower plot marks the Brownian increment over the same interval.
+\begin{tikzpicture}[>=Stealth,line join=round,line cap=round]
+  \definecolor{sea}{HTML}{176455}
+  \definecolor{rust}{HTML}{92351D}
+  \fill[sea!7] (2.22,.04) rectangle (4.72,4.63);
+  \foreach \x/\labelt in {0/t_0,2.22/t_1,4.72/t_2,7.13/t_3}{
+    \draw[black!30,dashed] (\x,.03)--(\x,4.62);
+    \node[below=2pt] at (\x,0) {$\labelt$};
   }
-  % Shaded active interval (t_1, t_2]
-  \fill[teal!8] (1.8,-0.90) rectangle (3.8,1.90);
-  % Predictable step process H_t (left-endpoint determined, left-continuous on (t_j, t_{j+1}])
-  \draw[teal!65!black, very thick] (0.0,0.55) -- (1.8,0.55);
-  \fill[teal!65!black] (0.0,0.55) circle (2.0pt);
-  \fill[white, draw=teal!65!black, thick] (1.8,0.55) circle (2.0pt);
-  \draw[teal!65!black, very thick] (1.8,1.25) -- (3.8,1.25);
-  \fill[teal!65!black] (1.8,1.25) circle (2.1pt) node[above left, font=\scriptsize] {$H_{t_1}\in\mathcal F_{t_1}$};
-  \fill[white, draw=teal!65!black, thick] (3.8,1.25) circle (2.0pt);
-  \draw[teal!65!black, very thick] (3.8,-0.42) -- (5.7,-0.42) node[right, font=\scriptsize] {$H_t\ \text{«（左端点持仓）¦(left-endpoint)»}$};
-  \fill[teal!65!black] (3.8,-0.42) circle (2.0pt);
-  \fill[white, draw=teal!65!black, thick] (5.7,-0.42) circle (2.0pt);
-  % Brownian path W_t
-  \draw[red!62!black, line width=0.9pt, line join=round]
-    (0.0,0.0) -- (0.45,0.28) -- (0.9,0.06) -- (1.35,-0.24) -- (1.8,-0.10)
-    -- (2.3,0.34) -- (2.8,0.16) -- (3.3,0.78) -- (3.8,0.62)
-    -- (4.3,0.94) -- (4.8,0.52) -- (5.25,0.85) -- (5.7,0.68) node[right, font=\scriptsize] {$W_t$};
-  \fill[red!62!black] (1.8,-0.10) circle (1.8pt);
-  \fill[red!62!black] (3.8,0.62) circle (1.8pt);
-  \draw[dashed, red!62!black!70] (1.8,-0.10) -- (3.95,-0.10);
-  \draw[<->, red!62!black, thick] (3.95,-0.10) -- (3.95,0.62) node[midway, right, font=\scriptsize] {$\Delta W_1\perp\mathcal F_{t_1}$};
+  \draw[black!55,->] (-.12,0)--(7.6,0) node[right] {$t$};
+  \node[anchor=east,text=sea] at (-.14,3.45) {$H$};
+  \foreach \xa/\xb/\y/\v in {0/2.22/3.55/0,2.22/4.72/4.09/1,4.72/7.13/3.09/2}{
+    \draw[sea,line width=1.12pt] (\xa,\y)--(\xb,\y);
+    \draw[sea,thick,fill=white] (\xa,\y) circle (1.90pt);
+    \fill[sea] (\xb,\y) circle (2.08pt);
+    \node[text=sea,above] at ({.5*(\xa+\xb)},\y) {$\eta_{\v}$};
+  }
+  \draw[black!28] (-.10,2.54)--(7.20,2.54);
+  \node[anchor=east,text=rust] at (-.14,1.32) {$W$};
+  \draw[rust!80,thick] (0,.87)--(.53,1.1)--(.77,.68)--(1.23,.92)--(1.68,.47)--(1.9,.84)--(2.22,.62);
+  \draw[rust,line width=1.08pt] (2.22,.62)--(2.75,1.04)--(3.15,.90)--(3.66,1.48)--(3.88,1.31)--(4.40,1.82)--(4.72,1.62);
+  \draw[rust!80,thick] (4.72,1.62)--(5.04,1.97)--(5.69,1.80)--(6.17,2.18)--(6.60,1.88)--(7.13,2.08);
+  \foreach \x/\y in {2.22/.62,4.72/1.62} \fill[rust] (\x,\y) circle (1.8pt);
+  \draw[rust!65,dashed] (2.22,.62)--(5.2,.62) (4.72,1.62)--(5.2,1.62);
+  \draw[rust,<->,thick] (5.19,.64)--(5.19,1.60) node[midway,right=2pt] {$\Delta W_1$};
 \end{tikzpicture}
 
 @ girsanov-theorem 1
@@ -118,22 +138,15 @@ caption: Feynman–Kac 对偶：从 $(t,x)$ 正向发散的扩散轨道在终值
 \end{tikzpicture}
 
 @ modes-of-convergence-and-limit-theorems 1
-caption: 随机变量的四种收敛关系：实线箭头无条件成立，虚线箭头在附加紧性或一致可积条件下逆向成立¦Hierarchy of convergence modes: solid arrows hold unconditionally, while dashed converses hold under side conditions
-\begin{tikzpicture}[scale=0.90, >=Stealth]
-  \tikzset{cbox/.style={draw=teal!65!black, fill=teal!6, rounded corners=3pt, thick, align=center, font=\scriptsize, minimum width=2.22cm, minimum height=0.80cm}}
-  \node[cbox] (AS) at (0,1.32) {«几乎必然收敛¦Almost sure»\\$X_n\xrightarrow{\mathrm{a.s.}}X$};
-  \node[cbox] (LP) at (0,-1.32) {$L^p$ «收敛¦convergence»\\$X_n\xrightarrow{L^p}X$};
-  \node[cbox] (PR) at (4.45,0) {«依概率收敛¦In probability»\\$X_n\xrightarrow{P}X$};
-  \node[cbox] (DI) at (8.55,0) {«依分布收敛¦In distribution»\\$X_n\xrightarrow{d}X$};
-  % Unconditional solid implications
-  \draw[->, teal!65!black, thick] ([yshift=5pt]AS.east) to[bend left=14] node[midway, above right, font=\scriptsize] {DCT} ([yshift=11pt]PR.west);
-  \draw[->, teal!65!black, thick] ([yshift=-5pt]LP.east) to[bend right=14] node[midway, below right, font=\scriptsize] {Markov} ([yshift=-11pt]PR.west);
-  \draw[->, teal!65!black, thick] ([yshift=4pt]PR.east) -- ([yshift=4pt]DI.west);
-  % Conditional dashed converses
-  \draw[->, red!62!black, dashed, line width=0.8pt] ([yshift=4pt]PR.west) to[bend left=8] ([yshift=-6pt]AS.east);
-  \node[font=\scriptsize, text=red!62!black, fill=white, inner sep=1.5pt] at (2.25,0.44) {«抽子列¦subseq.»};
-  \draw[->, red!62!black, dashed, line width=0.8pt] ([yshift=-4pt]PR.west) to[bend right=8] ([yshift=6pt]LP.east);
-  \node[font=\scriptsize, text=red!62!black, fill=white, inner sep=1.5pt] at (2.25,-0.44) {«一致可积¦UI (Vitali)»};
-  \draw[->, red!62!black, dashed, line width=0.8pt] ([yshift=-5pt]DI.west) -- node[midway, below, font=\scriptsize] {«常值极限 $c$¦constant $c$»} ([yshift=-5pt]PR.east);
-  \node[font=\scriptsize, text=black!60, align=center] at (0,0) {«互不推出¦incomparable»};
+caption: 对 $1\le p<\infty$，几乎必然收敛和 $L^p$ 收敛都能推出依概率收敛。左侧两种收敛一般互不推出。¦For $1\le p<\infty$, almost sure convergence and convergence in $L^p$ both imply convergence in probability. Neither implies the other in general.
+alt: 几乎必然收敛与 Lp 收敛分别指向依概率收敛，依概率收敛再指向依分布收敛。¦Almost sure and Lp convergence each imply convergence in probability, which in turn implies convergence in distribution.
+\begin{tikzpicture}[>=Stealth,line cap=round]
+  \definecolor{sea}{HTML}{176455}
+  \node[align=center] (as) at (0,1.43) {«几乎必然收敛¦Almost surely»\\[4pt]$X_n\xrightarrow{\mathrm{a.s.}}X$};
+  \node[align=center] (lp) at (0,-1.43) {«$L^p$ 收敛¦In $L^p$»\\[4pt]$X_n\xrightarrow{L^p}X$};
+  \node[align=center,text=sea] (prob) at (3.71,0) {«依概率收敛¦In probability»\\[4pt]$X_n\xrightarrow{P}X$};
+  \node[align=center] (law) at (7.39,0) {«依分布收敛¦In distribution»\\[4pt]$X_n\xrightarrow{d}X$};
+  \draw[->,thick,sea,shorten >=2pt] ([yshift=6pt]as.south east)--([yshift=-5pt]prob.north west);
+  \draw[->,thick,sea,shorten >=2pt] ([yshift=-6pt]lp.north east)--([yshift=5pt]prob.south west);
+  \draw[->,thick,sea] (prob.east)--(law.west);
 \end{tikzpicture}

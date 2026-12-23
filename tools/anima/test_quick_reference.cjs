@@ -100,6 +100,16 @@ async function check(page, lang, width) {
   assert.equal(await results.count(), codes.length);
   assert.equal(await sheet.getAttribute("aria-modal"), "false");
   await layout();
+  for (const [text,id,slug] of [
+    ["β","market-beta","portfolio-beta"],["Beta","market-beta","portfolio-beta"],
+    ["CAPM","capm","portfolio-beta"],["Perp","perp","perpetual-futures"]
+  ]) {
+    await query.fill(text);
+    await first(id);
+    assert.equal(await results.first().locator(".w-gl-link").evaluate(a=>a.href),base+"wiki/"+slug+"/");
+    await layout();
+  }
+  await query.fill("");
   await close();
   await page.locator(".hld-wiki [data-glossary-open]").click();
   assert.equal(requests, 1);
