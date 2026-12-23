@@ -18,3 +18,54 @@
     join-and-cone:
       - { page: 89, locator: "5.1.2" }
       - { page: 90, locator: "5.1.5" }
+- title: Mark-to-Market
+  author: CME Group
+  url: https://www.cmegroup.com/education/courses/introduction-to-futures/mark-to-market
+  lang: en
+  entries:
+    futures-contract:
+      - { locator: "Daily settlement" }
+- title: "Margin: Know What's Needed"
+  author: CME Group
+  url: https://www.cmegroup.com/education/courses/introduction-to-futures/margin-know-what-is-needed
+  lang: en
+  entries:
+    futures-contract:
+      - { locator: "Initial and maintenance margin" }
+- title: Get to Know Futures Expiration and Settlement
+  author: CME Group
+  url: https://www.cmegroup.com/education/courses/introduction-to-futures/get-to-know-futures-expiration-and-settlement
+  lang: en
+  entries:
+    futures-contract:
+      - { locator: "Expiration and settlement" }
+- title: Understanding Funding Rates in Perpetual Futures and Their Impact
+  author: Coinbase
+  url: https://www.coinbase.com/learn/perpetual-futures/understanding-funding-rates-in-perpetual-futures
+  lang: en
+  entries:
+    perpetual-futures:
+      - { locator: "Funding payments" }
+- title: Global Derivatives Glossary
+  author: Coinbase
+  url: https://help.coinbase.com/en/coinbase/derivatives/global-derivatives-glossary
+  lang: en
+  entries:
+    perpetual-futures:
+      - { locator: "Mark price and liquidation" }
+- title: Binary Options
+  author: U.S. Securities and Exchange Commission
+  url: https://www.investor.gov/introduction-investing/investing-basics/glossary/binary-options
+  lang: en
+  entries:
+    binary-option:
+      - { locator: "Payoff" }
+
+- title: "Finance Theory I, Lectures 15–17: The CAPM and APT"
+  author: Andrew W. Lo
+  url: https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/411d7d9df37d4d0440b18e17e8cea3a9_MIT15_401F08_lec15.pdf
+  lang: en
+  entries:
+    portfolio-beta:
+      - { page: 6, locator: "CAPM and market beta" }
+      - { page: 15, locator: "Multiple sources of systematic risk" }

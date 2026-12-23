@@ -171,7 +171,7 @@
                 <span lang="{{ .lang }}">{{ .author }}, <cite>{{ .title }}</cite></span>
                 <div class="w-cite-tools">
                   {{ range index .entries $slug }}
-                    <a href="{{ $work.url }}#page={{ .page }}" hreflang="{{ $work.lang }}" target="_blank" rel="noopener">{{ .locator }} · PDF {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
+                    <a href="{{ $work.url }}{{ with .page }}#page={{ . }}{{ end }}" hreflang="{{ $work.lang }}" target="_blank" rel="noopener">{{ .locator }}{{ if .page }} · PDF{{ end }} {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
                   {{ end }}
                 </div>
               </div>

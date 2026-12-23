@@ -156,7 +156,17 @@ async function indices(page,lang) {
     assert.equal(await count(),field.items.length,field.key);
   }
   await page.locator("[data-reset]").click();
-  await page.locator(".m-filter input").fill("smash product");
+  const input = page.locator(".m-filter input");
+  const measure = page.locator("#measure li");
+  const ids = () => measure.evaluateAll(rows=>rows.map(el=>el.id));
+  const order = await ids();
+  for (const term of ["Lebesgue 积分","Lebesgue integral"]) {
+    await input.fill(term);
+    assert.equal(await page.locator("#measure li:visible").first().getAttribute("id"),"term-lebesgue-integral");
+    await input.fill("");
+    assert.deepEqual(await ids(),order);
+  }
+  await input.fill("smash product");
   assert.ok(await count()>0);
   await page.locator("#term-smash-product a").first().click();
   await page.locator(".m-title [data-back]").click();
