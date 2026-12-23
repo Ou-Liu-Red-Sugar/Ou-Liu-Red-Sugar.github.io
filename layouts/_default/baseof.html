@@ -73,6 +73,10 @@
   <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-brownian.css" }}">
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-brownian.js" }}"></script>
   {{ end }}
+  {{ if .HasShortcode "beta-lab" }}
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-beta.css" }}">
+  <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-beta.js" }}"></script>
+  {{ end }}
   {{ if .HasShortcode "bs-geometry-lab" }}
   <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-options.css" }}">
   <script type="module" src="{{ partial "notebook/asset.html" "/notebook/math-options.js" }}"></script>

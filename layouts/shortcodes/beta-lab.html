@@ -1,0 +1,56 @@
+{{- $zh := eq .Page.Lang "zh" -}}
+{{- $market := slice "−5%" "0%" "+5%" -}}
+{{- $returns := slice -2 4 -2 -}}
+{{- $uid := printf "beta-lab-%d" .Ordinal -}}
+{{- $name := cond $zh "三种市况下的组合月收益率与回归直线" "Monthly portfolio returns and the regression line in three market states" -}}
+<figure class="beta-lab tex2jax_ignore" id="{{ $uid }}" data-lang="{{ .Page.Lang }}" aria-label="{{ $name }}">
+  <div class="bl-summary">
+    <span class="bl-slope">β = <span data-beta>0</span></span>
+    <span>{{ if $zh }}截距{{ else }}Intercept{{ end }} <b data-alpha>0%</b></span>
+    <button type="button" data-reset hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 4v6h6 M3 10a9 9 0 1 1 2 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ if $zh }}复原{{ else }}Reset{{ end }}</button>
+  </div>
+  <div class="bl-key" aria-hidden="true">
+    <span>{{ if $zh }}组合收益率{{ else }}Portfolio{{ end }}</span>
+    <span>{{ if $zh }}回归直线{{ else }}Fitted line{{ end }}</span>
+    <span>{{ if $zh }}残差{{ else }}Residual{{ end }}</span>
+  </div>
+  <div class="bl-chart">
+    <div class="bl-grid" aria-hidden="true">
+      {{ range slice "+8%" "+4%" "0%" "−4%" "−8%" }}<span>{{ . }}</span>{{ end }}
+    </div>
+    <svg viewBox="0 0 6 16" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="bl-guides" d="M1 0V16 M3 0V16 M5 0V16"/>
+      <path class="bl-line" d="M0 8H6"/>
+      {{ range $i,$r := $returns -}}
+        <path class="bl-error" d="M{{ add 1 (mul 2 $i) }} 8V{{ sub 8 $r }}"/>
+      {{ end }}
+    </svg>
+    {{ range $i,$r := $returns -}}
+      <div class="bl-column"{{ if lt $r 0 }} data-below{{ end }} style="--level:{{ $r }}">
+        <span class="bl-point" aria-hidden="true"><b>{{ if gt $r 0 }}+{{ else }}−{{ end }}{{ math.Abs $r }}%</b></span>
+        <input type="range" aria-orientation="vertical" min="-6" max="6" step="0.5" value="{{ $r }}" autocomplete="off"
+          aria-label="{{ if $zh }}大盘收益率为 {{ index $market $i }} 时的组合收益率{{ else }}Portfolio return when the market returns {{ index $market $i }}{{ end }}"
+          aria-describedby="{{ $uid }}-guide" hidden>
+      </div>
+    {{ end }}
+  </div>
+  <div class="bl-numbers">
+    <div class="bl-market">
+      <span>{{ if $zh }}大盘{{ else }}Market{{ end }}</span>
+      {{ range $market }}<b>{{ . }}</b>{{ end }}
+    </div>
+    <div class="bl-fits">
+      <span>{{ if $zh }}拟合值{{ else }}Fitted{{ end }}</span>
+      {{ range $returns }}<span data-fit>0%</span>{{ end }}
+    </div>
+    <div class="bl-gaps">
+      <span>{{ if $zh }}残差{{ else }}Residual{{ end }} <small>{{ if $zh }}(百分点){{ else }}(pp){{ end }}</small></span>
+      {{ range $returns }}<span data-gap>{{ if gt . 0 }}+{{ else }}−{{ end }}{{ math.Abs . }}</span>{{ end }}
+    </div>
+  </div>
+  <div class="bl-controls" hidden>
+    <label><input type="checkbox" data-pair checked autocomplete="off">{{ if $zh }}两端联动{{ else }}Link ends{{ end }}</label>
+    <span id="{{ $uid }}-guide">{{ if $zh }}上下拖动圆点，或用方向键调整。{{ else }}Drag a dot or use the arrow keys.{{ end }}</span>
+  </div>
+  <span class="bl-sr" role="status" aria-atomic="true"></span>
+</figure>

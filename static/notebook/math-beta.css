@@ -1,0 +1,211 @@
+/* This sheet loads only on the beta note. A scrollbar that changes width at
+   768px can toggle WebKit back across the breakpoint mid-drag. */
+::-webkit-scrollbar { width:auto; height:auto; }
+
+/* Three market states. The chart and the figures below share the same columns. */
+.math-reader .post-content .beta-lab {
+  --label:clamp(66px,15%,104px);
+  --dot:var(--fig-mint);
+  --fit:var(--fig-blue);
+  --gap:var(--fig-gold);
+  --hair:color-mix(in srgb, var(--ink) 16%, var(--paper));
+  container:beta / inline-size;
+  position:relative;
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  margin:1.7em auto;
+  padding:6px 0;
+  border:0;
+  border-block:1px solid var(--rule-strong);
+  border-radius:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:500 14px/1.35 var(--sans);
+  font-variant-numeric:tabular-nums;
+  break-inside:avoid;
+}
+.beta-lab :is(.bl-summary,.bl-key,.bl-controls,.bl-key span,button,label) {
+  display:flex;
+  align-items:center;
+}
+.beta-lab .bl-summary { gap:20px; min-height:44px; }
+.bl-summary .bl-slope {
+  color:var(--dot);
+  min-width:4em;
+  letter-spacing:-.02em;
+  font:600 25px/1.15 var(--display);
+  font-variant-numeric:tabular-nums;
+}
+.bl-summary button {
+  margin-left:auto;
+  gap:6px;
+  padding:6px 10px;
+  min-height:38px;
+  font:inherit;
+  color:var(--ink-soft);
+  border:1px solid var(--rule-strong);
+  border-radius:7px;
+  background:transparent;
+  cursor:pointer;
+}
+.bl-summary button:hover { color:var(--dot); background:var(--fig-wash); }
+.bl-summary button svg { flex:none; }
+.bl-key { justify-content:center; gap:clamp(12px,4cqi,36px); margin:3px 0 14px; font-size:13px; }
+.bl-key span { gap:6px; }
+.bl-key span::before {
+  content:"";
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--dot);
+}
+.bl-key span:nth-child(2)::before { width:20px; height:2px; border-radius:0; background:var(--fit); }
+.bl-key span:last-child::before { width:17px; height:0; border-block-start:2px dashed var(--gap); border-radius:0; background:none; }
+.bl-chart {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  position:relative;
+  margin:0 0 8px var(--label);
+  height:clamp(170px,32svh,276px);
+  user-select:none;
+  -webkit-user-select:none;
+}
+.bl-grid,.beta-lab .bl-chart svg {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  margin:0;
+  pointer-events:none;
+}
+.beta-lab .bl-chart svg { overflow:hidden; }
+.bl-grid {
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.bl-grid span {
+  display:flex;
+  align-items:center;
+  height:0;
+  width:100%;
+  justify-content:flex-end;
+  margin-left:calc(-100% - 12px);
+  font-size:12px;
+  color:var(--ink-soft);
+  white-space:nowrap;
+}
+.bl-grid span::after {
+  content:"";
+  position:absolute;
+  width:100%;
+  left:0;
+  height:1px;
+  background:var(--hair);
+}
+.bl-grid span:nth-child(3)::after { background:var(--fig-line); }
+.bl-chart path { fill:none; vector-effect:non-scaling-stroke; }
+.bl-guides { stroke:var(--hair); stroke-width:1; }
+.bl-line { stroke:var(--fit); stroke-width:2.5; }
+.bl-error { stroke:var(--gap); stroke-width:2; stroke-dasharray:4 3; }
+.bl-column {
+  --y:calc(50% - var(--level) * 6.25%);
+  position:relative;
+}
+.bl-point {
+  position:absolute;
+  left:50%;
+  top:var(--y);
+  transform:translate(-50%,-50%);
+  height:14px;
+  width:14px;
+  background:var(--dot);
+  border-radius:50%;
+  box-shadow:0 0 0 2px var(--paper),0 0 0 6px var(--fig-wash);
+  pointer-events:none;
+}
+.bl-point b {
+  position:absolute;
+  left:50%;
+  bottom:calc(100% + 6px);
+  transform:translateX(-50%);
+  font-weight:650;
+  color:var(--dot);
+  line-height:1.2;
+  background:var(--paper);
+  padding-inline:3px;
+  white-space:nowrap;
+}
+.bl-column[data-below] .bl-point b {
+  top:calc(100% + 6px);
+  bottom:auto;
+}
+.beta-lab .bl-column input[type=range] {
+  /* Thumb centre spans −6 to +6 on an axis from −8 to +8. */
+  appearance:none;
+  -webkit-appearance:none;
+  writing-mode:vertical-lr;
+  direction:rtl;
+  position:absolute;
+  height:calc(75% + 44px);
+  width:44px;
+  top:calc(12.5% - 22px);
+  left:calc(50% - 22px);
+  border:none;
+  padding:0;
+  margin:0;
+  box-sizing:border-box;
+  background:transparent;
+  opacity:0;
+  cursor:ns-resize;
+  touch-action:none;
+}
+.bl-column input::-webkit-slider-thumb { appearance:none; -webkit-appearance:none; height:44px; width:44px; }
+.bl-column input::-moz-range-thumb { width:44px; height:44px; border:none; }
+.bl-column:has(:is(input:focus-visible,input:active)) .bl-point {
+  outline:2px solid var(--dot);
+  outline-offset:5px;
+}
+.bl-numbers > div {
+  display:grid;
+  grid-template-columns:var(--label) repeat(3,minmax(0,1fr));
+  align-items:center;
+  min-height:27px;
+  text-align:center;
+}
+.bl-numbers > div > :first-child { text-align:left; font-size:13px; }
+.bl-market { padding-bottom:3px; border-bottom:1px solid var(--hair); margin-bottom:3px; }
+.bl-fits { color:var(--fit); }
+.bl-gaps { color:var(--gap); }
+.bl-gaps small { font-size:11px; white-space:nowrap; }
+.bl-controls {
+  gap:10px;
+  justify-content:space-between;
+  border-top:1px solid var(--hair);
+  margin-top:6px;
+  padding-top:3px;
+  font-size:13px;
+  color:var(--ink-soft);
+}
+.bl-controls label { gap:7px; cursor:pointer; min-height:42px; flex:none; color:var(--ink); }
+.bl-controls input { width:18px; height:18px; margin:0; accent-color:var(--dot); cursor:pointer; }
+.bl-controls span { text-align:right; }
+.bl-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@container beta (max-width:410px) {
+  .beta-lab .bl-summary { gap:8px; font-size:13px; }
+  .bl-summary .bl-slope { font-size:21px; min-width:3.5em; }
+  .bl-summary button { padding:5px 7px; gap:4px; }
+  .bl-key,.bl-controls,.bl-numbers > div > :first-child { font-size:12px; }
+  .bl-chart { height:clamp(166px,27svh,222px); margin-bottom:12px; }
+  .bl-key { margin-bottom:18px; }
+  .bl-point b { font-size:13px; }
+  .bl-gaps small { display:block; font-size:10px; }
+  .bl-controls { gap:12px; }
+}
+@media print {
+  .beta-lab :is(.bl-controls,.bl-summary button,.bl-column input) { display:none !important; }
+  .beta-lab .bl-chart { height:210px; }
+  .beta-lab .bl-point,.bl-key span::before { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+}

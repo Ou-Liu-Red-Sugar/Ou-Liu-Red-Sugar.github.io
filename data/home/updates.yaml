@@ -1,6 +1,10 @@
 # Public changes, dated by publication on this site (UTC+8). Keep personal
 # details, tooling, styling changes and private drafts out of the digest.
 - date: "2026-12-24"
+  path: notes/from-beta-to-conditional-expectation/
+  zh: 从 β 到条件期望
+  en: From Beta to Conditional Expectation
+- date: "2026-12-24"
   path: fieldnotes/register/
   zh: 田野笔记的公司登记表增至 227 条
   en: Fieldnotes now covers 227 companies and brands
