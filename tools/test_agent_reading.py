@@ -28,10 +28,8 @@ class AgentReading(unittest.TestCase):
             index = notebook_index(lang, [], {}, BASE, site_readers=True)
             self.assertEqual(json.loads(index.split("```json\n")[1].split("```")[0]), directory)
             self.assertIn(crawler_rules(BASE), index)
-            self.assertIn("User-agent: OAI-SearchBot\nAllow: /", index)
-            self.assertIn("User-agent: ChatGPT-User\nAllow: /", index)
-            self.assertIn("User-agent: Google-Extended\nAllow: /", index)
-            self.assertIn("User-agent: GPTBot\nAllow: /", index)
+            for agent in ("OAI-SearchBot", "ChatGPT-User", "Google-Extended", "GPTBot", "*"):
+                self.assertIn(f"User-agent: {agent}\nDisallow: /wish/\nAllow: /", index)
             self.assertIn("User-agent: ClaudeBot", index)
             self.assertIn(BASE + "sitemap.xml", index)
 

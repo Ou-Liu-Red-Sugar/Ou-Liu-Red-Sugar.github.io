@@ -90,9 +90,10 @@ def check(root):
     parser = RobotFileParser()
     parser.parse(rules.splitlines())
     for bot in ("OAI-SearchBot", "ChatGPT-User", "Googlebot", "Google-Extended", "GoogleOther",
-                "GPTBot", "CCBot", "Claude-SearchBot", "Claude-User", "Claude-Agent"):
+                "GPTBot", "CCBot", "Claude-SearchBot", "Claude-User", "Claude-Agent", "UnlistedBot"):
         for url in (directory_url, directory["html"], directory["robots"], directory["zh"]["index"]):
             require(parser.can_fetch(bot, url), f"Site rules block {bot} on {url}")
+        require(not parser.can_fetch(bot, BASE_URL + "wish/example/"), f"Missing path exclusion for {bot}")
     for bot in ("ClaudeBot", "anthropic-ai", "Claude-Web"):
         require(not parser.can_fetch(bot, directory_url), f"Missing training exclusion for {bot}")
     require(parser.site_maps() == [directory["sitemap"]], "Incorrect sitemap in robots.txt")
@@ -106,10 +107,13 @@ def check(root):
         require(len(values) == len(set(values)), f"Duplicate location in {url}")
         for loc in values:
             require(loc.startswith(BASE_URL), f"Wrong origin in {url}")
+            require(not urlsplit(loc).path.casefold().startswith("/wish/"), "Excluded page in sitemap")
             verify(loc)
         return set(values)
 
     maps = locations(directory["sitemap"])
+    for language in ("zh", "en"):
+        locations(BASE_URL + language + "/sitemap.xml")
     book_map = BASE_URL + "sitemap-books.xml"
     require(maps == {book_map, BASE_URL + "zh/sitemap.xml", BASE_URL + "en/sitemap.xml"}, "Sitemap index")
     books = data("anima/books")

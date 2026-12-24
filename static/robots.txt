@@ -6,25 +6,35 @@ User-agent: Claude-Web
 Disallow: /
 
 User-agent: Claude-SearchBot
+Disallow: /wish/
+Allow: /
+
 User-agent: Claude-User
+Disallow: /wish/
 Allow: /
 
 User-agent: Google-Extended
+Disallow: /wish/
 Allow: /
 
 User-agent: GoogleOther
+Disallow: /wish/
 Allow: /
 
 User-agent: GPTBot
+Disallow: /wish/
 Allow: /
 
 User-agent: OAI-SearchBot
+Disallow: /wish/
 Allow: /
 
 User-agent: ChatGPT-User
+Disallow: /wish/
 Allow: /
 
 User-agent: *
+Disallow: /wish/
 Allow: /
 
 Sitemap: https://ou-liu-redsugar.com/sitemap.xml
