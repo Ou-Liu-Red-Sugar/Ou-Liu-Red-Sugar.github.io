@@ -51,6 +51,6 @@ NB-E03 · 利润、资本开支与现金 · 修订于 2026-12-08
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/#nb-e03-capex-split) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/profit-capex-cash.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/profit-capex-cash.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/profit-capex-cash/#nb-e03-capex-split) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/profit-capex-cash.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/profit-capex-cash.md)
 
 <!-- Generated from published notebook Markdown. -->

@@ -24,6 +24,6 @@ KO FY2025 已完整还原官方 10-K 合并报表：收入 47,941、营业利润
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/#nb-e04-bridge-section) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/segments-shared-costs-consolidation.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/segments-shared-costs-consolidation.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/segments-shared-costs-consolidation/#nb-e04-bridge-section) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/segments-shared-costs-consolidation.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/segments-shared-costs-consolidation.md)
 
 <!-- Generated from published notebook Markdown. -->

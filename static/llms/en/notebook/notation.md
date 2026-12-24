@@ -1,6 +1,6 @@
 # Notation and units
 
-网页 / HTML: [Notation and units](https://ou-liu-red-sugar.github.io/en/notebook/notation/)
+网页 / HTML: [Notation and units](https://ou-liu-redsugar.com/en/notebook/notation/)
 
 These notes share the conventions below. Expectation is written as $\mathbb{E}$, and quantities use K, M and B for scale.
 

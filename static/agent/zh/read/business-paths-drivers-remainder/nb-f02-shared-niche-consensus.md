@@ -30,12 +30,12 @@ r5%
 
 收束整棵路径树前，还需走完最后一道防盲区工序——**市场共识覆盖检验**（呼应前篇受控通道二）。拿卖方一致预期的未来两年营收与营业利润率去对照已建好的路径集合：如果全部路径都偏在悲观一侧、连市场共识所描绘的经营局面都容纳不下，说明路径树漏掉了主流多头正在交易的世界线，应当按实现该业绩所需的物理产能与定价条件补出对应分支；但补出分支之后，给它分配多少权重依然只看在手订单、交期与竞争证据，绝不因为它是“市场共识”就顺手奉上最高权重。[^tsm-q3-26]
 
-至此，未来 1–3 年各条经营路径的收入、成本、资本开支与显式余量已经锁定。下一步进入[《价值构成、分阶段折现率与倍数反推》](https://ou-liu-red-sugar.github.io/zh/notebook/value-composition-staged-discount-multiples/)，把每一条路径上的经营现金流与远期再投资价值折算成企业内在价值，并用隐含倍数完成结果核验。
+至此，未来 1–3 年各条经营路径的收入、成本、资本开支与显式余量已经锁定。下一步进入[《价值构成、分阶段折现率与倍数反推》](https://ou-liu-redsugar.com/zh/notebook/value-composition-staged-discount-multiples/)，把每一条路径上的经营现金流与远期再投资价值折算成企业内在价值，并用隐含倍数完成结果核验。
 
 [^tsm-q3-26]: Taiwan Semiconductor Manufacturing Company Limited，[2026 年第三季度 Form 6-K 业绩简报](https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26presentatione.htm)，2026-10-15 提交，先进制程需求与行业景气参照。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/#nb-f02-shared-niche-consensus) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/business-paths-drivers-remainder.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/business-paths-drivers-remainder.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/#nb-f02-shared-niche-consensus) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/business-paths-drivers-remainder.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/business-paths-drivers-remainder.md)
 
 <!-- Generated from published notebook Markdown. -->

@@ -2,11 +2,11 @@
 
 从宏观判断的跨资产表达出发，用 2022—2024 美日利差周期对照债券、外汇、对冲与未对冲日股及科技股的噪音差异，再穿透五地半导体—AI 算力链的共同因子与局部背离，并复盘 2024 年 8 月日元套息踩踏与流动性纪律。
 
-网页 / HTML: [全球宏观与跨资产配置](https://ou-liu-red-sugar.github.io/zh/notebook/global-macro-cross-asset/)
+网页 / HTML: [全球宏观与跨资产配置](https://ou-liu-redsugar.com/zh/notebook/global-macro-cross-asset/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-26
 
-[《股票多空与市场中性》](https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/)把战场留在股票内部，靠同一行业里好公司跑赢差公司赚钱。可一旦行情的主驱动变成央行加息、财政扩张、通胀反复或跨境资本改道，挑哪只个股往往不如选对**资产类别与国家市场**决定胜负。
+[《股票多空与市场中性》](https://ou-liu-redsugar.com/zh/notebook/long-short-market-neutral/)把战场留在股票内部，靠同一行业里好公司跑赢差公司赚钱。可一旦行情的主驱动变成央行加息、财政扩张、通胀反复或跨境资本改道，挑哪只个股往往不如选对**资产类别与国家市场**决定胜负。
 
 **全球宏观**（Global Macro）策略反过来做：先从增长、通胀、利率与汇率周期出发，在股票、债券／利率期货、外汇和商品四个大池子里，找对当前判断**赔率更干净、噪音更少**的表达载体；与此同时，它也帮普通投资者看清一件事——资金分散在五个国家的股票、货币和设备商里，往往只是在从不同侧面押注同一条底层周期。
 
@@ -24,7 +24,7 @@
 
 两年半累计：USD/JPY 涨 40.5%，同一片日本股市里，汇率对冲版 DXJ 翻倍（+102.6%），未对冲 EWJ 仅 +10.8%，相差 91.8 个百分点。
 
-**均采用 Yahoo Finance 调整后收盘价（含分红）与汇率现货收盘；点击上方按钮可切换 2022、2023 及 2024 年 7—8 月平仓窗口。[查看完整日频数据](https://ou-liu-red-sugar.github.io/notebook/global-macro/macro-cross-asset-daily.csv)。**
+**均采用 Yahoo Finance 调整后收盘价（含分红）与汇率现货收盘；点击上方按钮可切换 2022、2023 及 2024 年 7—8 月平仓窗口。[查看完整日频数据](https://ou-liu-redsugar.com/notebook/global-macro/macro-cross-asset-daily.csv)。**
 
 点到 **2023 高利率＋AI** 窗口，载体选择的重要性立刻显露出来：2023 年美联储依然把政策利率维持在高位，美日利差继续扩大，如果靠做空 Invesco QQQ Trust（QQQ）表达“高利率压低科技股估值”，就会迎头撞上 AI 资本开支浪潮——QQQ 全年大涨 **+54.9%**，利率判断没算错，股票盈利噪音却把空头打穿。反过来看，同是押注“日本维持宽松、出口企业受益”，把美元换成未对冲的 iShares MSCI Japan ETF（EWJ），2021 年底至 2024 年 7 月 10 日累计只拿到 **+10.8%**；改用按月远期对冲日元的 WisdomTree Japan Hedged Equity Fund（DXJ），同期涨幅高达 **+102.6%**，拉开整整 **91.8 个百分点**（按照 DXJ 的 SEC Form 497K 招募说明书，基金每月滚动卖出与股票市值相当的一月期美元兑日元远期／期货合约以中和日元波动；在美元短期利率显著高于日元的阶段，卖出远期日元、买入远期美元不仅挡住了日元兑美元从 115.06 贬至 161.61 的汇兑损失，还额外收进了两国短期利差带来的远期正收益，俗称 FX hedge carry。相对应地，未对冲的 EWJ 同时承受日股走势与日元汇率双向暴露，两者成分权重亦有差异，DXJ 更偏出口与分红股）。[^macro-data]，[^dxj-pros]，[^ewj-pros]
 
@@ -32,7 +32,7 @@
 
 ## 穿透伪分散：五地算力链的共同底层因子 {#nb-p03-common-factor}
 
-[《投资组合：分散、多资产与风险制衡》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/#nb-p01-overlap)提过单一市场里的基金穿透；把视野扩到全球以后，一种更隐蔽的错觉叫**按交易所和国家数人头**。假设一个组合平均买入五只分属不同国家与币种的行业龙头：美国 NVIDIA（NVDA，GPU 设计）、台湾 TSMC（TSM／2330，先进晶圆代工）、韩国 SK hynix（000660.KS，HBM 存储）、荷兰 ASML Holding（ASML，EUV 光刻机）与日本 Tokyo Electron（8035.T，半导体制造设备），甚至再加一只美国工业与数据中心电力设备商 Eaton（ETN）。
+[《投资组合：分散、多资产与风险制衡》](https://ou-liu-redsugar.com/zh/notebook/portfolio-diversification-hedging/#nb-p01-overlap)提过单一市场里的基金穿透；把视野扩到全球以后，一种更隐蔽的错觉叫**按交易所和国家数人头**。假设一个组合平均买入五只分属不同国家与币种的行业龙头：美国 NVIDIA（NVDA，GPU 设计）、台湾 TSMC（TSM／2330，先进晶圆代工）、韩国 SK hynix（000660.KS，HBM 存储）、荷兰 ASML Holding（ASML，EUV 光刻机）与日本 Tokyo Electron（8035.T，半导体制造设备），甚至再加一只美国工业与数据中心电力设备商 Eaton（ETN）。
 
 账面上横跨北美、东亚和欧洲五个交易市场、四种本币，还分属芯片设计、制造、存储、光刻和电力设备六个环节。可把 2022 至 2025 年共 209 周的美元口径周收益拉出来算相关性，会发现它们几乎随同一根弦起舞：
 
@@ -42,7 +42,7 @@
 
 2022 至 2025 年共 209 周美元口径周收益实测：相对 NVDA 的周相关性方面，五地产业链与配套电力高度共振：TSM +0.658、ASML +0.645、ETN +0.584、8035.T（折美元） +0.570、000660.KS（折美元） +0.468（五地半导体股票两两平均相关 +0.585）；而跨资产宏观工具与 NVDA 几乎独立：TLT +0.094、DBC +0.067、FXY +0.059、GLD +0.030。组合压力对照：100% 五地跨国算力链等权在 2022 年跌 −42.0%、2024 年 7 月 10 日至 8 月 5 日跌 −28.5%、四年年化周波动 35.7%；若改为 40% 五地算力链加 20% BIL、15% GLD、15% DBC、10% TLT，2022 年回撤收窄至 −16.9%、2024 年夏收窄至 −11.4%、年化周波动降至 15.9%。
 
-**采用周五收盘（周频）计算相关性以消除美、欧、亚时区收盘错位；000660.KS 与 8035.T 分别按同期 KRW=X、JPY=X 折算为美元。[查看完整日频数据](https://ou-liu-red-sugar.github.io/notebook/global-macro/macro-cross-asset-daily.csv)。**
+**采用周五收盘（周频）计算相关性以消除美、欧、亚时区收盘错位；000660.KS 与 8035.T 分别按同期 KRW=X、JPY=X 折算为美元。[查看完整日频数据](https://ou-liu-redsugar.com/notebook/global-macro/macro-cross-asset-daily.csv)。**
 
 横跨五个国家和四种货币，五只半导体股两两之间的周收益平均相关性依然高达 **+0.585**（最低的 000660.KS 与 ASML 也达 +0.432，连换到工业板块的数据中心电力设备 ETN 与 NVDA 也有 +0.584）。遇到 2022 年加息冲击，五地算力链等权组合暴跌 **−42.0%**；2024 年 7 月 10 日至 8 月 5 日仅仅 18 个交易日的流动性平仓，五地又一起砸出 **−28.5%**。原因直截了当：它们共享同一批北美云巨头资本开支预算、同一条美元全球流动性曲线，以及相近的高估值风险偏好。把算力链压到四成，配入四年全样本相关性都在 +0.10 以下的短债（BIL）、黄金（GLD）、商品（DBC）与长债（TLT）后，两段危机回撤分别收窄到 **−16.9%** 与 **−11.4%**，四年年化波动也从 35.7% 砍半至 15.9%。这里不能把全样本接近零的相关性当成恒定常数：TLT 全样本仅 +0.094，其实掩盖了体制翻转——2022 年通胀急加息时 TLT 与科技股同跌逾三成，到了 2024 年夏平仓冲击才恢复负相关避险；极端美元流动性挤兑日里，连黄金与长债也会短暂同跌，因此须同时保留多体制资产腿与超短债 BIL 底座（采用 2021-12-31 至 2025-12-31 共 209 个自然周的最后美股交易日对齐计算，避免东京／首尔收盘较纽约早 13 至 14 小时造成的日频相关性低估。上述四年累计回报对比为：100% 五地算力链 +219.9% vs 40% 算力链加 60% 宏观制衡 +111.4%，均按期初固定权重、不计再平衡与税费。分散的代价往往体现在牛市斜率更平缓，换来的是危机期间仍能拿得住的持有能力）。[^macro-data]，[^bil]，[^gld]，[^dbc]，[^tlt]
 
@@ -104,9 +104,9 @@ R_{\text{USD}}=(1+r_{\text{local}})(1+r_{\text{fx}})-1=r_{\text{local}}+r_{\text
 2. **区分股票判断与汇率判断**：配置海外市场时，明确自己愿不愿意顺带押注当地货币兑美元走势；只看好本地企业盈利、不看好本币汇率时，留意是否存在成本合理的汇率对冲载体（如 DXJ 与 EWJ 的差别），同时算清远期利差方向。
 3. **用低杠杆跨资产与现金应对流动性拐点**：远离靠低波动和高杠杆堆出来的拥挤套息，在组合里保留真正低相关的短债、黄金、商品或长债制衡，遇到央行政策与市场流动性骤变时，手里才有不用低位割肉的余粮。
 
-下一篇[《风险平价与全天候配置》](https://ou-liu-red-sugar.github.io/zh/notebook/risk-parity-all-weather/)将把视野从“主动择时切换宏观仓位”转向另一套机构范式——放弃预测下一阶段是衰退还是通胀，改按各类资产的波动贡献去均摊风险预算。
+下一篇[《风险平价与全天候配置》](https://ou-liu-redsugar.com/zh/notebook/risk-parity-all-weather/)将把视野从“主动择时切换宏观仓位”转向另一套机构范式——放弃预测下一阶段是衰退还是通胀，改按各类资产的波动贡献去均摊风险预算。
 
-[^macro-data]: [Yahoo Finance：全球跨资产与五地半导体链历史行情](https://finance.yahoo.com/quote/DXJ/history/)，2026-11-26 读取 2021-12-20 至 2026-01-09 共 1,018 个美股交易日的调整后收盘价（含分红与拆股调整）及汇率收盘价。完整复算数列见[全球跨资产日频数据](https://ou-liu-red-sugar.github.io/notebook/global-macro/macro-cross-asset-daily.csv)。
+[^macro-data]: [Yahoo Finance：全球跨资产与五地半导体链历史行情](https://finance.yahoo.com/quote/DXJ/history/)，2026-11-26 读取 2021-12-20 至 2026-01-09 共 1,018 个美股交易日的调整后收盘价（含分红与拆股调整）及汇率收盘价。完整复算数列见[全球跨资产日频数据](https://ou-liu-redsugar.com/notebook/global-macro/macro-cross-asset-daily.csv)。
 [^druck-losttree]: Stanley Druckenmiller，[Lost Tree Club 演讲与问答（2015 年 1 月）](https://www.danielscrivner.com/stanley-druckenmiller-rare-lost-tree-club-lecture/)，关于“向前看 18 个月”“推动大盘的是央行与流动性”及 1992 年做空英镑、做多德国马克案例的公开记录，2026-11-26 查阅。
 [^druck-wizards]: Jack D. Schwager，[《The New Market Wizards》— Stanley Druckenmiller 访谈（1992）](https://chian.io/projects/stanley-druckenmiller/sources/new-market-wizards-1992)，关于快速止损与跨资产仓位切换纪律的公开摘录，2026-11-26 查阅。
 [^druck-2026]: Stanley Druckenmiller，[TomorrowX Summit 访谈记录（2026-11-18）](https://longbridge.com/en/news/306050958)，关于方向不明时保持敞口归零（flat）与灵活退场的公开自述，2026-11-26 查阅。

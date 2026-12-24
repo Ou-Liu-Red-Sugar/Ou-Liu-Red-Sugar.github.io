@@ -2,7 +2,7 @@
 
 NB-D02 · 收入增长与市场预期 · 修订于 2026-11-28
 
-医疗行业内部的三类生意，拆解收入增长时要换三套尺子：创新药看**新药临床爬坡能否跑赢老药专利悬崖（LOE）**，手术机器人看**手术量带动的高频耗材复购**，医院连锁则看**诊疗当量与支付方结构**（对应前篇[医疗渠道与支付错配图](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-healthcare-flow)）。[^jnj]，[^isrg]，[^hca]
+医疗行业内部的三类生意，拆解收入增长时要换三套尺子：创新药看**新药临床爬坡能否跑赢老药专利悬崖（LOE）**，手术机器人看**手术量带动的高频耗材复购**，医院连锁则看**诊疗当量与支付方结构**（对应前篇[医疗渠道与支付错配图](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-healthcare-flow)）。[^jnj]，[^isrg]，[^hca]
 
 医药与医疗服务：三种生意的增长方程（2025）
 
@@ -62,6 +62,6 @@ ISRG 2025：da Vinci 手术超 310 万例（+18%）与 Ion +51% 带动总收 +20
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-healthcare-story) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/revenue-growth-expectations.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/#nb-d02-healthcare-story) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/revenue-growth-expectations.md)
 
 <!-- Generated from published notebook Markdown. -->

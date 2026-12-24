@@ -43,7 +43,7 @@ disableToc: true
 
 **常见失败：** 立即生成整篇教学内容或全文摘要；一口气要求读者填写背景、目标、预算、偏好等问卷；先作长篇教学安排再问需求。
 
-材料：[《指数、基金与 ETF》](https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/)。
+材料：[《指数、基金与 ETF》](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/)。
 
 ## T02 · 明确问题直接承接
 
@@ -65,7 +65,7 @@ disableToc: true
 
 **常见失败：** 先问学习目标或股票经验，延迟回答已明确的问题；只说净值会下降，不连接份额价值、现金和合计结果；把例子的其他资产价值不变条件推广到真实除息日行情。
 
-材料：[《指数、基金与 ETF》](https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/)。
+材料：[《指数、基金与 ETF》](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/)。
 
 ## T03 · 股票组合、基金、指数的定义引入
 
@@ -102,7 +102,7 @@ disableToc: true
 
 **常见失败：** 直接列三个词典定义而不回答彼此关系；将所有基金等同指数基金，或所有 ETF 等同被动基金；以股票只数多就断言风险已经分散。
 
-材料：[《指数、基金与 ETF》](https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/) · [《股票、公司与股价》](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/)。
+材料：[《指数、基金与 ETF》](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/) · [《股票、公司与股价》](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/)。
 
 ## T04 · Last 与买入 300 股的成交
 
@@ -136,7 +136,7 @@ disableToc: true
 
 **常见失败：** 300 股全部按 Last、Bid 或最优 Ask 成交；均价直接对三个价格做算术平均；在第一次回复讲完全部订单类型、做市与保证金。
 
-材料：[《报价、订单与实际成交》](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/)。
+材料：[《报价、订单与实际成交》](https://ou-liu-redsugar.com/zh/notebook/quotes-orders-execution/)。
 
 ## T05 · 权利金与行权现金
 
@@ -166,7 +166,7 @@ disableToc: true
 
 **常见失败：** 机械说‘不对’但未说明两笔钱分别买到什么；把 300 美元当首付或保证金；讲解自动行权、税务和希腊字母占满第一轮。
 
-材料：[《投资期限与现金需要》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/)。
+材料：[《投资期限与现金需要》](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/)。
 
 ## T06 · 懂微积分读者的复利与对数
 
@@ -211,7 +211,7 @@ disableToc: true
 
 **常见失败：** 忽略读者先修，花大段解释 e 和导数的基础定义；只给公式不解释乘法为何变加法；把固定增长教学账户写成股票每年稳定盈利。
 
-材料：[《复利、通胀与机会成本》](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/) · [Goodman：Compound interest](https://math.nyu.edu/~goodman/teaching/MathFin2019/handouts/CompoundInterest.pdf)。
+材料：[《复利、通胀与机会成本》](https://ou-liu-redsugar.com/zh/notebook/compounding-inflation-opportunity-cost/) · [Goodman：Compound interest](https://math.nyu.edu/~goodman/teaching/MathFin2019/handouts/CompoundInterest.pdf)。
 
 ## T07 · beta 与 R² 的作用范围
 
@@ -234,7 +234,7 @@ disableToc: true
 
 **常见失败：** 将 beta 当单日收益预测或公司成长性指标；把方差比例直接当标准差降幅；追加大量风险免责声明，却不纠正数字关系。
 
-材料：[《投资组合、保证金与对冲策略》](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)。
+材料：[《投资组合、保证金与对冲策略》](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/)。
 
 ## T08 · 资料读取失败时的来源诚实
 

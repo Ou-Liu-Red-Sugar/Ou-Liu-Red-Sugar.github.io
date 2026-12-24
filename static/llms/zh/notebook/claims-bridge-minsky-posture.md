@@ -2,13 +2,13 @@
 
 建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，界定重算边界与禁止重复扣减准则，并说明扣 CapEx 后处于投机或庞氏姿态的公司如何在每条路径显式配置融资节点与窗口分层。
 
-网页 / HTML: [索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)
+网页 / HTML: [索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-29
 
 两家经营侧企业价值（EV）完全相同的公司，落到普通股每股内在价值时，却可能差出几成。原因出在企业价值与普通股股东之间隔着一整张资产负债表与融资契约：债务本金、融资租赁、金融子公司负债、未起租的长期合约，以及在亏损或扩产期低价增发的股本，都会改写普通股最终分到的份额。
 
-承接[《分部、共同成本与合并》](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/)的母子公司拆分、[《债务、融资与现金低谷》](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/)的到期墙分析，以及上一篇[《价值构成、分阶段折现率与倍数反推》](https://ou-liu-red-sugar.github.io/zh/notebook/value-composition-staged-discount-multiples/)得出的路径企业价值，本篇将企业价值向普通股的桥接走到底：清点表内外索取权、测算双口径 Minsky 融资姿态，并沿净股数路径核定每股所得。
+承接[《分部、共同成本与合并》](https://ou-liu-redsugar.com/zh/notebook/segments-shared-costs-consolidation/)的母子公司拆分、[《债务、融资与现金低谷》](https://ou-liu-redsugar.com/zh/notebook/debt-financing-cash-troughs/)的到期墙分析，以及上一篇[《价值构成、分阶段折现率与倍数反推》](https://ou-liu-redsugar.com/zh/notebook/value-composition-staged-discount-multiples/)得出的路径企业价值，本篇将企业价值向普通股的桥接走到底：清点表内外索取权、测算双口径 Minsky 融资姿态，并沿净股数路径核定每股所得。
 
 ## 从企业价值到普通股：完整索取权清单 {#nb-f04-claims-bridge}
 
@@ -53,7 +53,7 @@ Cat Financial 独立计价，不混债
 
 ## 双口径 Minsky 姿态：OCF vs. 扣除 CapEx {#nb-f04-minsky-dual}
 
-清算口径只是一张静态快照；大额扩产周期里，外部融资窗口决定公司能否把资产建出来。在卷四[《债务、融资与现金低谷》](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/)引入的 Minsky 三分法之上，先看一则已完全闭环的真实反例：**WeWork Inc.**（WE）在 FY2022 Form 10-K 账面背负 **16,496 M 美元**经营租赁负债、附注未折现未来最低租约更高达 **279 亿美元**，长租短收的刚性失血叠加外部融资窗口关闭，直接引爆 2023 年 11 月 Chapter 11 破产重组。[^we-10k-22]
+清算口径只是一张静态快照；大额扩产周期里，外部融资窗口决定公司能否把资产建出来。在卷四[《债务、融资与现金低谷》](https://ou-liu-redsugar.com/zh/notebook/debt-financing-cash-troughs/)引入的 Minsky 三分法之上，先看一则已完全闭环的真实反例：**WeWork Inc.**（WE）在 FY2022 Form 10-K 账面背负 **16,496 M 美元**经营租赁负债、附注未折现未来最低租约更高达 **279 亿美元**，长租短收的刚性失血叠加外部融资窗口关闭，直接引爆 2023 年 11 月 Chapter 11 破产重组。[^we-10k-22]
 
 要把这套教训量化成不误杀也不漏杀的检验工具，必须拆成**两把分工明确的标尺**（设硬性到期本息与租赁付款 \(\text{Due}_{12\text{M}} = \text{Interest} + \text{Principal}_{12\text{M}} + \text{LeaseDue}_{12\text{M}}\)）：[^minsky-1992]
 
@@ -174,7 +174,7 @@ CRWV 三态融资窗口传导链：筹资渠道、发行条款与非价格权重
 
 ## 净股数路径与管理层一致性校验 {#nb-f04-dilution-alignment}
 
-完成索取权桥接和融资节点后，普通股每股价值的最后一步落在分母——**净股数路径**（期初流通股减去期内回购股数，加上 RSU 与期权归属及路径融资增发股数）。其中只有一条铁律：**同一项稀释或成本在整座模型里只准计一次**——实操中有两条互斥但自洽的闭合路径，切忌混用：路径 A 若在预测期自由现金流（FCFF）里已将未来新授股权激励（SBC）按真实经营费用扣减，则分母净股数**只加回研究日（T=0）存量未归属股份（Overhang）**，不再把未来新授归属全额加进分母（否则构成分子分母双重扣减）；路径 B 若把未来新授归属全额计入分母股数膨胀，则分子需加回非现金 SBC 费用，同时单扣筹资现金流（CFF）中为员工代扣税流出的**净额结算真实现金**（即卷四[《盈利质量与可比口径》](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)在 SNOW 报表里抓出的 6.73 亿美元现金流出）。同样地，未支付的回购款不能既留账面现金又扣减股数。评价管理层回购与稀释纪律时，也须结合内生再投资回报：当企业处于高 ROIIC 扩张窗口（如内生项目回报远超 \(k_u\)）时，暂停回购留存现金属理性配置，真正需要警惕的是股价低迷期固定美元授予包引发的逆周期加速稀释。
+完成索取权桥接和融资节点后，普通股每股价值的最后一步落在分母——**净股数路径**（期初流通股减去期内回购股数，加上 RSU 与期权归属及路径融资增发股数）。其中只有一条铁律：**同一项稀释或成本在整座模型里只准计一次**——实操中有两条互斥但自洽的闭合路径，切忌混用：路径 A 若在预测期自由现金流（FCFF）里已将未来新授股权激励（SBC）按真实经营费用扣减，则分母净股数**只加回研究日（T=0）存量未归属股份（Overhang）**，不再把未来新授归属全额加进分母（否则构成分子分母双重扣减）；路径 B 若把未来新授归属全额计入分母股数膨胀，则分子需加回非现金 SBC 费用，同时单扣筹资现金流（CFF）中为员工代扣税流出的**净额结算真实现金**（即卷四[《盈利质量与可比口径》](https://ou-liu-redsugar.com/zh/notebook/earnings-quality-comparability/)在 SNOW 报表里抓出的 6.73 亿美元现金流出）。同样地，未支付的回购款不能既留账面现金又扣减股数。评价管理层回购与稀释纪律时，也须结合内生再投资回报：当企业处于高 ROIIC 扩张窗口（如内生项目回报远超 \(k_u\)）时，暂停回购留存现金属理性配置，真正需要警惕的是股价低迷期固定美元授予包引发的逆周期加速稀释。
 
 净股数路径与管理层一致性校验：只计一次铁律与两类极端样本
 
@@ -198,9 +198,9 @@ AMZN：零回购叠加固定美元包 RSU
 
 **来源：CAT 与 AMZN 2026 年 DEF 14A 股东大会委托书及 Q3 2026 Form 10-Q；任何路径里的融资增发与 RSU 归属均只计一次。**
 
-回购价格与管理层激励结构，直接决定净股数路径最终增厚还是摊薄留存股东价值，这正是[《资本配置、激励与每股结果》](https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/)与管理层利益一致性核查的落脚点。[^cat-def14a-26]，[^cat-10q-26q3] 当高管考核只锚定营业利润、ROIC 与相对 TSR 而不设回购价位上限时，高位回购仍会消耗现金；而零回购叠加固定美元包股权激励，在股价低迷期则会反向放大未来授予股数。[^amzn-10q-26q3]，[^amzn-def14a-26]
+回购价格与管理层激励结构，直接决定净股数路径最终增厚还是摊薄留存股东价值，这正是[《资本配置、激励与每股结果》](https://ou-liu-redsugar.com/zh/notebook/capital-allocation-incentives-per-share/)与管理层利益一致性核查的落脚点。[^cat-def14a-26]，[^cat-10q-26q3] 当高管考核只锚定营业利润、ROIC 与相对 TSR 而不设回购价位上限时，高位回购仍会消耗现金；而零回购叠加固定美元包股权激励，在股价低迷期则会反向放大未来授予股数。[^amzn-10q-26q3]，[^amzn-def14a-26]
 
-把索取权桥接、双口径 Minsky 姿态与净股数路径全部锁定后，我们才拿到真正站得住脚的“模型推算的每股价值”。接下来进入[《价格位置、Risk-Reward 与替代比较》](https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/)把当前市价放回这套价值区间做现实替代对照，一旦两者拉出明显缺口，再进入[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)请出站在对面交易的对手盘检验盲区。
+把索取权桥接、双口径 Minsky 姿态与净股数路径全部锁定后，我们才拿到真正站得住脚的“模型推算的每股价值”。接下来进入[《价格位置、Risk-Reward 与替代比较》](https://ou-liu-redsugar.com/zh/notebook/price-position-risk-reward-alternatives/)把当前市价放回这套价值区间做现实替代对照，一旦两者拉出明显缺口，再进入[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)请出站在对面交易的对手盘检验盲区。
 
 [^minsky-1992]: Hyman P. Minsky，[The Financial Instability Hypothesis（Working Paper No. 74）](https://www.levyinstitute.org/pubs/wp74.pdf)，Jerome Levy Economics Institute，1992 年 5 月。
 [^amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），债务面值、融资租赁、未起租租约、设备采购义务、对外投资及未归属 RSU 明细。

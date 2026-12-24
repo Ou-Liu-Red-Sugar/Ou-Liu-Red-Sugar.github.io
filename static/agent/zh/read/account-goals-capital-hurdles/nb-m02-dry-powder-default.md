@@ -2,7 +2,7 @@
 
 NB-M02 · 从账户目标与研究到资本取舍 · 修订于 2026-12-02
 
-许多公募或相对收益经理之所以在估值高位依然满仓硬扛，是因为基金契约强迫他们贴近指数基准，手里留三成现金就会被质疑“收管理费却不干活”。独立个人或灵活资金最大的制度优势，恰恰在于可以把**“拒绝交易、持有附息短期国债”设为合法且高频的默认结果**（现实替代阶梯详见卷五[《价格位置、Risk-Reward 与替代比较》](https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/)）。这里还要留一条跨宏观周期的边界约束：当短期国债扣除通胀后的**真实收益率长期逼近零甚至为负**时，全仓停在现金会持续丧失购买力，账户宜预先划定一笔**核心宽基指数或高现金流复利底仓**承担保值底盘（例如 2010–2021 年多数年份美债短端名义利率接近 0%–2%、扣除通胀后实际收益率为负，一味等待绝对高票息容易造成多年踏空；留住核心复利底仓后，其余增量进攻资金与高估值阶段再继续严守宽漏斗与短债等待纪律）。
+许多公募或相对收益经理之所以在估值高位依然满仓硬扛，是因为基金契约强迫他们贴近指数基准，手里留三成现金就会被质疑“收管理费却不干活”。独立个人或灵活资金最大的制度优势，恰恰在于可以把**“拒绝交易、持有附息短期国债”设为合法且高频的默认结果**（现实替代阶梯详见卷五[《价格位置、Risk-Reward 与替代比较》](https://ou-liu-redsugar.com/zh/notebook/price-position-risk-reward-alternatives/)）。这里还要留一条跨宏观周期的边界约束：当短期国债扣除通胀后的**真实收益率长期逼近零甚至为负**时，全仓停在现金会持续丧失购买力，账户宜预先划定一笔**核心宽基指数或高现金流复利底仓**承担保值底盘（例如 2010–2021 年多数年份美债短端名义利率接近 0%–2%、扣除通胀后实际收益率为负，一味等待绝对高票息容易造成多年踏空；留住核心复利底仓后，其余增量进攻资金与高估值阶段再继续严守宽漏斗与短债等待纪律）。
 
 评估一只股票能不能进核心仓、该配多大比例时，**切忌用成熟现金牛的资产负债表标尺去一刀切要求成长期企业**。处于高速扩张阶段的科技、软件、医药或基础设施成长股，前置研发、获客与资本开支天然会压低当期自由现金流，如果机械要求它们当下就录得成熟龙头那样丰厚的 FCF 覆盖或极低市盈率，反而会在复利斜率较高的扩张窗口把优质成长标的提前筛掉。
 
@@ -48,7 +48,7 @@ NB-M02 · 从账户目标与研究到资本取舍 · 修订于 2026-12-02
 
 把短债干粉设为默认底座以后，账户的容错率与从容度截然不同：当市场狂热把绝大多数标的推到门槛上方时，现金比例自然抬高，既省下保费又锁定正票息；当恐慌把基本面稳健的龙头砸回折价区时，手头现成的短债立刻变身无杠杆逆势弹药。[^bil]
 
-不过，哪怕每一只入选核心仓的个股单独看都跨过了门槛，如果三四只股票恰好绑在同一条半导体或算力资本开支周期上，整个账户依然会暴露在单一共因回撤之下。下一篇[《组合共同暴露、共因上限与两层防线》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)接着解决跨标的共同暴露上限，以及何时从日常零保费防线切换至阶段性衍生品保护。
+不过，哪怕每一只入选核心仓的个股单独看都跨过了门槛，如果三四只股票恰好绑在同一条半导体或算力资本开支周期上，整个账户依然会暴露在单一共因回撤之下。下一篇[《组合共同暴露、共因上限与两层防线》](https://ou-liu-redsugar.com/zh/notebook/portfolio-two-layer-protection/)接着解决跨标的共同暴露上限，以及何时从日常零保费防线切换至阶段性衍生品保护。
 
 [^druck-wizards]: Jack D. Schwager，[《The New Market Wizards》— Stanley Druckenmiller 访谈（1992）](https://chian.io/projects/stanley-druckenmiller/sources/new-market-wizards-1992)，关于高选择度与把重仓留给极少数非对称赔率机会的讨论。
 
@@ -56,6 +56,6 @@ NB-M02 · 从账户目标与研究到资本取舍 · 修订于 2026-12-02
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/account-goals-capital-hurdles/#nb-m02-dry-powder-default) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/account-goals-capital-hurdles.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/account-goals-capital-hurdles.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/account-goals-capital-hurdles/#nb-m02-dry-powder-default) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/account-goals-capital-hurdles.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/account-goals-capital-hurdles.md)
 
 <!-- Generated from published notebook Markdown. -->

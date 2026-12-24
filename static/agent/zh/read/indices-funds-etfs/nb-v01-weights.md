@@ -28,7 +28,7 @@ NB-V01 · 指数、基金与 ETF · 修订于 2026-11-28
 
 起点：两种方式各投入 10,000 美元。市值加权按 40% / 30% / 20% / 10% 分配，等权各占 25%。
 
-**设定 B 下跌 10%，C 不变，D 上涨 10%；成分股数及可交易比例保持不变。四只股票用来单独观察权重机制，忽略分红、税费和交易成本。[默认情形与计算数据](https://ou-liu-red-sugar.github.io/notebook/index-funds/calculations.csv)。**
+**设定 B 下跌 10%，C 不变，D 上涨 10%；成分股数及可交易比例保持不变。四只股票用来单独观察权重机制，忽略分红、税费和交易成本。[默认情形与计算数据](https://ou-liu-redsugar.com/notebook/index-funds/calculations.csv)。**
 
 切到第 ③ 步可以看到两者的机制分叉：等权到期要卖出涨超目标的股票、补进落后的股票，把比例拉回原点（忽略费用，调整瞬间总资产不变，只改写后续权重）；市值加权则顺着股价涨跌自然浮动，不需要为了恢复比例而卖出赢家，当少数巨头持续走强时，资金会越来越向它们集中。
 
@@ -42,6 +42,6 @@ NB-V01 · 指数、基金与 ETF · 修订于 2026-11-28
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/#nb-v01-weights) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/indices-funds-etfs.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/indices-funds-etfs.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/#nb-v01-weights) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/indices-funds-etfs.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/indices-funds-etfs.md)
 
 <!-- Generated from published notebook Markdown. -->

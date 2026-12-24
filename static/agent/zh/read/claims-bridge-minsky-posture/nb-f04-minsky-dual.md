@@ -2,7 +2,7 @@
 
 NB-F04 · 索取权桥接、Minsky 融资姿态与普通股所得 · 修订于 2026-11-29
 
-清算口径只是一张静态快照；大额扩产周期里，外部融资窗口决定公司能否把资产建出来。在卷四[《债务、融资与现金低谷》](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/)引入的 Minsky 三分法之上，先看一则已完全闭环的真实反例：**WeWork Inc.**（WE）在 FY2022 Form 10-K 账面背负 **16,496 M 美元**经营租赁负债、附注未折现未来最低租约更高达 **279 亿美元**，长租短收的刚性失血叠加外部融资窗口关闭，直接引爆 2023 年 11 月 Chapter 11 破产重组。[^we-10k-22]
+清算口径只是一张静态快照；大额扩产周期里，外部融资窗口决定公司能否把资产建出来。在卷四[《债务、融资与现金低谷》](https://ou-liu-redsugar.com/zh/notebook/debt-financing-cash-troughs/)引入的 Minsky 三分法之上，先看一则已完全闭环的真实反例：**WeWork Inc.**（WE）在 FY2022 Form 10-K 账面背负 **16,496 M 美元**经营租赁负债、附注未折现未来最低租约更高达 **279 亿美元**，长租短收的刚性失血叠加外部融资窗口关闭，直接引爆 2023 年 11 月 Chapter 11 破产重组。[^we-10k-22]
 
 要把这套教训量化成不误杀也不漏杀的检验工具，必须拆成**两把分工明确的标尺**（设硬性到期本息与租赁付款 \(\text{Due}_{12\text{M}} = \text{Interest} + \text{Principal}_{12\text{M}} + \text{LeaseDue}_{12\text{M}}\)）：[^minsky-1992]
 
@@ -64,6 +64,6 @@ Cat Financial：345.5 亿债配金融应收 · 单独估值
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/#nb-f04-minsky-dual) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/claims-bridge-minsky-posture.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/claims-bridge-minsky-posture.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/#nb-f04-minsky-dual) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/claims-bridge-minsky-posture.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/claims-bridge-minsky-posture.md)
 
 <!-- Generated from published notebook Markdown. -->

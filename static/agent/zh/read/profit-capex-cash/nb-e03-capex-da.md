@@ -2,11 +2,11 @@
 
 NB-E03 · 利润、资本开支与现金 · 修订于 2026-12-08
 
-前两篇[《三张财报与经营活动》](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/)与[《收入、回款与营运资本》](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/)留下一道悬念：Microsoft（MSFT）在 FY2026 的营业利润比上年多赚 267 亿美元，可全年自由现金流反而从 716.11 亿美元跌至 669.87 亿美元。[^msft-fy26]
+前两篇[《三张财报与经营活动》](https://ou-liu-redsugar.com/zh/notebook/three-financial-statements/)与[《收入、回款与营运资本》](https://ou-liu-redsugar.com/zh/notebook/revenue-collections-working-capital/)留下一道悬念：Microsoft（MSFT）在 FY2026 的营业利润比上年多赚 267 亿美元，可全年自由现金流反而从 716.11 亿美元跌至 669.87 亿美元。[^msft-fy26]
 
 应收与存货只能解释短期周转错期，把利润与现金拉开上千亿美元鸿沟的，是长期资产的**资本开支**（Capital Expenditures，简称 CapEx）及其**折旧与摊销**（Depreciation & Amortization，简称 D&A）。同一份财报换用 **EBIT**、**EBITDA**、**所有者盈余**（Owner Earnings）和**自由现金流**（Free Cash Flow，简称 FCF）去量，会得出截然不同的盈利印象。
 
-企业花出去的钱，在会计上先过一道**费用化**与**资本化**的分岔口。薪酬、房租这类当期耗尽的支出，直接全额扣减利润并流出经营现金流；买厂房、光刻机或 AI 服务器，现金在付款当天全额从投资现金流流出，账面先记为**固定资产**（PP&E），再按预计年限分年计提**折旧**（外购专利与软件等有限寿命无形资产则计提**摊销**；设备原值与累计折旧备抵的底层记账方式见[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](https://ou-liu-red-sugar.github.io/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)）。这里藏着一项常令成长股失真的会计不对称：按 US GAAP（ASC 730）规则，一般研发和获客费用当期费用化，合资格软件开发（ASC 350-40／985-20）与合同取得佣金可以资本化，而 IFRS（IAS 38）／香港 HKAS 38／中国大陆 CAS 6 则允许达标开发阶段支出资本化，因此跨区或轻资产成长股的当期账面营业利润常有口径差；不过对于同一笔现金支出，费用化还是资本化的会计分类本身并不会降低同口径 FCF。
+企业花出去的钱，在会计上先过一道**费用化**与**资本化**的分岔口。薪酬、房租这类当期耗尽的支出，直接全额扣减利润并流出经营现金流；买厂房、光刻机或 AI 服务器，现金在付款当天全额从投资现金流流出，账面先记为**固定资产**（PP&E），再按预计年限分年计提**折旧**（外购专利与软件等有限寿命无形资产则计提**摊销**；设备原值与累计折旧备抵的底层记账方式见[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](https://ou-liu-redsugar.com/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)）。这里藏着一项常令成长股失真的会计不对称：按 US GAAP（ASC 730）规则，一般研发和获客费用当期费用化，合资格软件开发（ASC 350-40／985-20）与合同取得佣金可以资本化，而 IFRS（IAS 38）／香港 HKAS 38／中国大陆 CAS 6 则允许达标开发阶段支出资本化，因此跨区或轻资产成长股的当期账面营业利润常有口径差；不过对于同一笔现金支出，费用化还是资本化的会计分类本身并不会降低同口径 FCF。
 
 正是这种“花钱在前、记账在后”的错位，让不少人误把折旧当成不用掏钱的纸面扣除。Warren Buffett 在 2003 年 Berkshire Hathaway 股东大会上直言，折旧其实是“反向浮存金”（reverse float）：企业先垫出真金白银，利润表里每年的折旧不过是那笔前置支出的延迟入账。[^munger-2003]
 
@@ -40,6 +40,6 @@ TSMC FY2025 在建工程蓄水池（M 新台币）：全年 CapEx 1,272,411（�
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/#nb-e03-capex-da) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/profit-capex-cash.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/profit-capex-cash.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/profit-capex-cash/#nb-e03-capex-da) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/profit-capex-cash.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/profit-capex-cash.md)
 
 <!-- Generated from published notebook Markdown. -->

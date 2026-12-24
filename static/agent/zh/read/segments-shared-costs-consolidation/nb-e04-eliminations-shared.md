@@ -72,6 +72,6 @@ NB-E04 · 分部、共同成本与合并 · 修订于 2026-12-08
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/#nb-e04-eliminations-shared) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/segments-shared-costs-consolidation.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/segments-shared-costs-consolidation.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/segments-shared-costs-consolidation/#nb-e04-eliminations-shared) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/segments-shared-costs-consolidation.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/segments-shared-costs-consolidation.md)
 
 <!-- Generated from published notebook Markdown. -->

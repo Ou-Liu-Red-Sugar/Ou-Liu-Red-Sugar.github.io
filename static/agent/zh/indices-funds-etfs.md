@@ -4,16 +4,16 @@
 
 Entry: zh-indices-funds-etfs | Node: NB-V01 | Language: zh | Editorial revision: 2026-11-28
 
-[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/indices-funds-etfs.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
+[网页原文](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/indices-funds-etfs.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
 ## 按节读取
 
-- [指数的定义与样本](https://ou-liu-red-sugar.github.io/agent/zh/read/indices-funds-etfs/nb-v01-index.md)
-- [市值加权、等权与再平衡](https://ou-liu-red-sugar.github.io/agent/zh/read/indices-funds-etfs/nb-v01-weights.md)
-- [基金份额与净值](https://ou-liu-red-sugar.github.io/agent/zh/read/indices-funds-etfs/nb-v01-nav.md)
-- [场内买卖与场外申赎](https://ou-liu-red-sugar.github.io/agent/zh/read/indices-funds-etfs/nb-v01-trading.md)
-- [指数跟踪、主动管理与主题投资](https://ou-liu-red-sugar.github.io/agent/zh/read/indices-funds-etfs/nb-v01-management.md)
-- [基金费用与投资者所得](https://ou-liu-red-sugar.github.io/agent/zh/read/indices-funds-etfs/nb-v01-fees.md)
+- [指数的定义与样本](https://ou-liu-redsugar.com/agent/zh/read/indices-funds-etfs/nb-v01-index.md)
+- [市值加权、等权与再平衡](https://ou-liu-redsugar.com/agent/zh/read/indices-funds-etfs/nb-v01-weights.md)
+- [基金份额与净值](https://ou-liu-redsugar.com/agent/zh/read/indices-funds-etfs/nb-v01-nav.md)
+- [场内买卖与场外申赎](https://ou-liu-redsugar.com/agent/zh/read/indices-funds-etfs/nb-v01-trading.md)
+- [指数跟踪、主动管理与主题投资](https://ou-liu-redsugar.com/agent/zh/read/indices-funds-etfs/nb-v01-management.md)
+- [基金费用与投资者所得](https://ou-liu-redsugar.com/agent/zh/read/indices-funds-etfs/nb-v01-fees.md)
 
 单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
@@ -285,7 +285,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Shared notation and writing conventions
 数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+[Notation and units](https://ou-liu-redsugar.com/agent/zh/notation.md)
 
 ## Required readings and runtime protocol
 ```json
@@ -782,8 +782,8 @@ This is reference material for the learner's current request. Use the supplied e
 - [URTH 产品资料](https://www.ishares.com/us/products/239696/URTH): iShares，URTH 产品资料，跟踪发达市场股票指数的目标，2026-09-27 查阅。
 - [共同基金费用与最低投资额](https://investor.vanguard.com/investment-products/mutual-funds/fees): Vanguard，共同基金费用与最低投资额，不收前后端销售负担，持续费用及部分买入/赎回费用另列，2026-09-27 查阅。
 - [VOO Summary Prospectus](https://www.sec.gov/Archives/edgar/data/36405/000003640526000183/f44783d1.htm): Vanguard，VOO Summary Prospectus，2026-04-28，投资目标、策略和费用表：管理 0.02%、其他 0.01%、合计 0.03%。
-- [本篇数据](https://ou-liu-red-sugar.github.io/notebook/index-funds/inputs.json): Vanguard，VOO 官方季度资料，2026-06-30，第 2 页持仓公司与行业分布。前十大公司合计 37.9% 采用源表合计。图表输入和设定计算见本篇数据与计算结果。
-- [计算结果](https://ou-liu-red-sugar.github.io/notebook/index-funds/calculations.csv): Vanguard，VOO 官方季度资料，2026-06-30，第 2 页持仓公司与行业分布。前十大公司合计 37.9% 采用源表合计。图表输入和设定计算见本篇数据与计算结果。
+- [本篇数据](https://ou-liu-redsugar.com/notebook/index-funds/inputs.json): Vanguard，VOO 官方季度资料，2026-06-30，第 2 页持仓公司与行业分布。前十大公司合计 37.9% 采用源表合计。图表输入和设定计算见本篇数据与计算结果。
+- [计算结果](https://ou-liu-redsugar.com/notebook/index-funds/calculations.csv): Vanguard，VOO 官方季度资料，2026-06-30，第 2 页持仓公司与行业分布。前十大公司合计 37.9% 采用源表合计。图表输入和设定计算见本篇数据与计算结果。
 
 ## Content relations
 ```json
@@ -798,7 +798,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Related entries
-- [股票、公司与股价](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/)
-- [保证金、对冲与期间现金](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)
-- [复利、通胀与机会成本](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/)
-- [报价、订单与实际成交](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/)
+- [股票、公司与股价](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/)
+- [保证金、对冲与期间现金](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/)
+- [复利、通胀与机会成本](https://ou-liu-redsugar.com/zh/notebook/compounding-inflation-opportunity-cost/)
+- [报价、订单与实际成交](https://ou-liu-redsugar.com/zh/notebook/quotes-orders-execution/)

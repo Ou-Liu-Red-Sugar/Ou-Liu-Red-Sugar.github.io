@@ -12,7 +12,7 @@ NB-S01 · 股票、公司与股价 · 修订于 2026-11-26
 
 持有 100 股 AAPL：按 2025 年 4 月 18 日约 149.36 亿股在外普通股计算，约占其中的 1.49 亿分之一；2025 年 5 月每股分红 0.26 美元，100 股税前收到 26 美元；按 2025 年 4 月 25 日收盘价 209.28 美元计算，持仓市值为 20,928 美元。
 
-股东看重的当然不只是已经发到手的分红。买 AAPL 产品的人越来越多、产品一直有竞争力时，生意就有机会继续往上走；反过来，一旦需求转弱、竞争加剧，盈利也会跟着承压。公司怎样使用赚到的钱——继续投入业务，还是拿出更多资金回报股东——同样关系到持有这些股份以后能得到什么。公司的业务、盈利能力、竞争地位和资金使用，以及由此形成的经营前景，合起来就是我们要研究的基本面；抱着买入公司一部分的眼光看股票，基本面自然成为判断投资价值的出发点，[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)正是从这里讲起。
+股东看重的当然不只是已经发到手的分红。买 AAPL 产品的人越来越多、产品一直有竞争力时，生意就有机会继续往上走；反过来，一旦需求转弱、竞争加剧，盈利也会跟着承压。公司怎样使用赚到的钱——继续投入业务，还是拿出更多资金回报股东——同样关系到持有这些股份以后能得到什么。公司的业务、盈利能力、竞争地位和资金使用，以及由此形成的经营前景，合起来就是我们要研究的基本面；抱着买入公司一部分的眼光看股票，基本面自然成为判断投资价值的出发点，[《Agent 时代的基本面投资》](https://ou-liu-redsugar.com/zh/notebook/investment-returns/)正是从这里讲起。
 
 [^stock]: [Investor.gov：Stocks](https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks)，What are stocks?；[Apple：Investor Relations FAQ](https://investor.apple.com/faq/)，Stock 部分。
 
@@ -24,6 +24,6 @@ NB-S01 · 股票、公司与股价 · 修订于 2026-11-26
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/#nb-s01-ownership) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/stocks-company-price.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/stocks-company-price.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/#nb-s01-ownership) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/stocks-company-price.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/stocks-company-price.md)
 
 <!-- Generated from published notebook Markdown. -->

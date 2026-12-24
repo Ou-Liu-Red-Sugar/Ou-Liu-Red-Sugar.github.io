@@ -70,7 +70,7 @@ NII 954 亿（息收 1,933 − 息支 979）＋ 非息 870 亿
 
 保险的生意与利差、过路费截然不同，卖的是“先收钱、后兜底”的风险承诺。Chubb（CB）收进投保人保费后，保障义务才刚刚开始：一旦保单约定的财产损坏、营业中断或责任事故发生，公司就要依约赔付，部分责任险的理赔甚至会拖到保单到期数年之后才最终结案。[^chubb]
 
-保费落袋与赔款流出之间的时间差，既造就了可用于投资的浮存金，也留下了庞大的估算负债（资产负债表上的未付赔款及理赔费用准备金是对已发生但尚未结清赔案的精算估计；一旦未来通胀或诉讼推高实际赔付，公司必须在后续年度补提准备金，直接冲击当期利润。银行的资产负债表重定价、支付网络的客户激励博弈与保险的浮存金成本，各自构成一套独立的分析体系）。关于保险浮存金、综合成本率与准备金释放的完整机制，可在独立行业专题[《保险业：浮存金、综合成本率与准备金》](https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/)中继续深潜。
+保费落袋与赔款流出之间的时间差，既造就了可用于投资的浮存金，也留下了庞大的估算负债（资产负债表上的未付赔款及理赔费用准备金是对已发生但尚未结清赔案的精算估计；一旦未来通胀或诉讼推高实际赔付，公司必须在后续年度补提准备金，直接冲击当期利润。银行的资产负债表重定价、支付网络的客户激励博弈与保险的浮存金成本，各自构成一套独立的分析体系）。关于保险浮存金、综合成本率与准备金释放的完整机制，可在独立行业专题[《保险业：浮存金、综合成本率与准备金》](https://ou-liu-redsugar.com/zh/notebook/industry-insurance-float/)中继续深潜。
 
 沿这三类业务核对需求时，Agent 要问出三组不同的问题：看银行，查贷款增量投向了哪类借款人、存款成本和坏账拨备有没有同步抬头；看支付网络，分清流水增长是真实消费扩大还是现金转电子化，并紧盯客户激励占毛收入的比率有没有继续走高；看保险，把新签保单、费率提价与背后同时背进来的巨灾和长尾赔付敞口放在同一张表上核对。
 
@@ -84,6 +84,6 @@ NII 954 亿（息收 1,933 − 息支 979）＋ 非息 870 亿
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-finance-story) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/customers-products-pricing.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/customers-products-pricing.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-finance-story) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/customers-products-pricing.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/customers-products-pricing.md)
 
 <!-- Generated from published notebook Markdown. -->

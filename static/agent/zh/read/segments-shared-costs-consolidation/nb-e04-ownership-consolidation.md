@@ -58,7 +58,7 @@ NB-E04 · 分部、共同成本与合并 · 修订于 2026-12-08
 
 最后补一条实务边界：20% 和 50% 只是方便判断的经验线，会计归类最终盯的是控制权与重大影响的实质。比如 KO 对 **Coca-Cola Europacific Partners**（CCEP）的持股只有 18%，没过 20% 这道线，但靠着董事会席位和装瓶体系协议实实在在握有重大影响，依然按权益法核算；反过来，只要一家公司满足**可变利益实体**（Variable Interest Entity，简称 VIE）的主要受益人条件——能主导对方最核心的经营决策并承担主要损益——哪怕投票权不到 50%，也得纳入全额控股合并（国际准则 IFRS 10 与中国大陆 CAS 33 未单设美式 VIE 轨道，统一适用“权力、可变回报及运用权力影响回报的能力”三要素控制模型。此外，母公司与权益法联营公司之间的内部交易同样须按持股比例抵销未实现利润——KO FY2025 附注 6 披露向权益法联营装瓶商净销售额达 19,044 M 美元，相关内部未实现利润已按比例剔除）。[^ko-10k]
 
-分部怎么切、内部交易和总部开销怎么扣、不同持股比例怎样进表，把这些账一层层核清楚之后，摆在我们面前的才是真正属于母公司股东的盈利和现金底座。不过利润表上算得再干净，债务本息和刚性付款仍挂在集团层面、按日历准点扣款；下一篇[《债务、融资与现金低谷》](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/)接着看，当经营现金流碰上周期低谷或回款推迟，资产负债表上的到期结构和融资渠道能不能扛过去。
+分部怎么切、内部交易和总部开销怎么扣、不同持股比例怎样进表，把这些账一层层核清楚之后，摆在我们面前的才是真正属于母公司股东的盈利和现金底座。不过利润表上算得再干净，债务本息和刚性付款仍挂在集团层面、按日历准点扣款；下一篇[《债务、融资与现金低谷》](https://ou-liu-redsugar.com/zh/notebook/debt-financing-cash-troughs/)接着看，当经营现金流碰上周期低谷或回款推迟，资产负债表上的到期结构和融资渠道能不能扛过去。
 
 [^ko-10k]: The Coca-Cola Company，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm)，2026-02-20 提交 SEC，Item 1（2025-01-01 撤销 Global Ventures 分部）、Consolidated Statements of Income / Balance Sheets / Cash Flows、Note 6（Equity Method Investments）与 Note 20（Operating Segments）。
 
@@ -68,6 +68,6 @@ NB-E04 · 分部、共同成本与合并 · 修订于 2026-12-08
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/#nb-e04-ownership-consolidation) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/segments-shared-costs-consolidation.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/segments-shared-costs-consolidation.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/segments-shared-costs-consolidation/#nb-e04-ownership-consolidation) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/segments-shared-costs-consolidation.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/segments-shared-costs-consolidation.md)
 
 <!-- Generated from published notebook Markdown. -->

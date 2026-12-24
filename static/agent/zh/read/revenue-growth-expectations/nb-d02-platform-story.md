@@ -2,7 +2,7 @@
 
 NB-D02 · 收入增长与市场预期 · 修订于 2026-11-28
 
-平台流量涨上去以后，要沿着收费层逐一拆解：搜索广告拆**付费点击量 × 平均单次点击收入（CPC）**，电商平台拆**成交件数与履约／广告渗透率**，再回查广告主获客账本确认这轮增长是需求变旺还是获客变贵。前篇[《互联网平台与广告》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-platform-flow)已画出 AMZN、BKNG 与 GOOGL 的资金链，这里直接落到 2025 年的变动上。[^alphabet]，[^amzn-fy25]，[^bkng]
+平台流量涨上去以后，要沿着收费层逐一拆解：搜索广告拆**付费点击量 × 平均单次点击收入（CPC）**，电商平台拆**成交件数与履约／广告渗透率**，再回查广告主获客账本确认这轮增长是需求变旺还是获客变贵。前篇[《互联网平台与广告》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-platform-flow)已画出 AMZN、BKNG 与 GOOGL 的资金链，这里直接落到 2025 年的变动上。[^alphabet]，[^amzn-fy25]，[^bkng]
 
 互联网平台与广告：搜索量价乘积与增长质量核验（2025）
 
@@ -54,6 +54,6 @@ GOOGL 的拆解给出了一个极好的核对示范：付费点击 +6% 乘以平
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-platform-story) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/revenue-growth-expectations.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/#nb-d02-platform-story) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/revenue-growth-expectations.md)
 
 <!-- Generated from published notebook Markdown. -->

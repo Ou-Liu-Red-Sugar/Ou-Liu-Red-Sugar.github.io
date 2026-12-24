@@ -16,7 +16,7 @@ NB-P04 · 风险平价与全天候配置 · 修订于 2026-11-26
 
 **杠杆后的组合回报可写为 R_lev = L·R_RP − (L − 1)·r_fin；利率曲线倒挂或融资利差扩大时，正利差优势随之消失。**
 
-[^rp-data]: [Yahoo Finance：风险平价跨资产长周期历史行情](https://finance.yahoo.com/quote/IEF/history/)，2026-11-26 读取 2010-12-20 至 2026-01-09 共 3,787 个交易日的 SPY、IEF、TLT、TIP、GLD、DBC、BIL 及 2019-12-13 起的 RPAR 调整后收盘价。完整复算数列见[风险平价日频数据](https://ou-liu-red-sugar.github.io/notebook/risk-parity/risk-parity-daily.csv)。
+[^rp-data]: [Yahoo Finance：风险平价跨资产长周期历史行情](https://finance.yahoo.com/quote/IEF/history/)，2026-11-26 读取 2010-12-20 至 2026-01-09 共 3,787 个交易日的 SPY、IEF、TLT、TIP、GLD、DBC、BIL 及 2019-12-13 起的 RPAR 调整后收盘价。完整复算数列见[风险平价日频数据](https://ou-liu-redsugar.com/notebook/risk-parity/risk-parity-daily.csv)。
 
 [^aqr-2012]: Clifford S. Asness, Andrea Frazzini & Lasse H. Pedersen，[Leverage Aversion and Risk Parity](https://www.aqr.com/-/media/AQR/Documents/Insights/Journal-Article/Leverage-Aversion-and-Risk-Parity.pdf)，Financial Analysts Journal 68(1)，2012，提出杠杆厌恶假说及 1926—2010 年杠杆风险平价的实证检验。
 
@@ -24,6 +24,6 @@ NB-P04 · 风险平价与全天候配置 · 修订于 2026-11-26
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/risk-parity-all-weather/#nb-p04-leverage) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/risk-parity-all-weather.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/risk-parity-all-weather.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/risk-parity-all-weather/#nb-p04-leverage) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/risk-parity-all-weather.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/risk-parity-all-weather.md)
 
 <!-- Generated from published notebook Markdown. -->

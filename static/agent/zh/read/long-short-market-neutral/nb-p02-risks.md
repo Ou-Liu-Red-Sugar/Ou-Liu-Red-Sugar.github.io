@@ -22,12 +22,12 @@ NB-P02 · 股票多空与市场中性 · 修订于 2026-11-26
 
 [^sec-gme]: SEC，[Staff Report on Equity and Options Market Structure Conditions in Early 2021](https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf)，2021 年 10 月，第 3.4 节关于 GME 空头比例达流通股本 122.97%、卖空保证金与轧空回补机制的调查记录。
 
-[^pair-data]: [Yahoo Finance：SPY、WMT、TGT、KO、PEP 与 GME 历史行情](https://finance.yahoo.com/quote/SPY/history/)，2026-11-26 读取调整后收盘价（含分红与拆股调整）；GME 拆股前价格按 2022 年 7 月一拆四还原（2020-12-31 约 18.84 美元，2021-01-27 约 347.51 美元）。配对复算数列见[配对日频数据](https://ou-liu-red-sugar.github.io/notebook/market-neutral/pair-daily.csv)。
+[^pair-data]: [Yahoo Finance：SPY、WMT、TGT、KO、PEP 与 GME 历史行情](https://finance.yahoo.com/quote/SPY/history/)，2026-11-26 读取调整后收盘价（含分红与拆股调整）；GME 拆股前价格按 2022 年 7 月一拆四还原（2020-12-31 约 18.84 美元，2021-01-27 约 347.51 美元）。配对复算数列见[配对日频数据](https://ou-liu-redsugar.com/notebook/market-neutral/pair-daily.csv)。
 
 [^quant-2007]: Amir E. Khandani & Andrew W. Lo，[What Happened to the Quants in August 2007? Evidence from Factors and Transactions Data](https://econpapers.repec.org/article/eeefinmar/v_3a14_3ay_3a2011_3ai_3a1_3ap_3a1-46.htm)，Journal of Financial Markets 14(1)，2011（初稿 2007 年 9 月），2007 年 8 月 6—10 日量化市场中性基金拥挤去杠杆、−5% 至 −30% 重挫及 8 月 10 日反弹的实证分析。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/#nb-p02-risks) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/long-short-market-neutral.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/long-short-market-neutral.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/long-short-market-neutral/#nb-p02-risks) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/long-short-market-neutral.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/long-short-market-neutral.md)
 
 <!-- Generated from published notebook Markdown. -->

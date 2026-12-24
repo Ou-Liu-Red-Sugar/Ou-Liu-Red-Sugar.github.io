@@ -4,16 +4,16 @@
 
 Entry: zh-stocks-company-price | Node: NB-S01 | Language: zh | Editorial revision: 2026-11-26
 
-[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/stocks-company-price.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
+[网页原文](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/stocks-company-price.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
 ## 按节读取
 
-- [100 股 AAPL 意味着什么](https://ou-liu-red-sugar.github.io/agent/zh/read/stocks-company-price/nb-s01-ownership.md)
-- [股价、股数与市值](https://ou-liu-red-sugar.github.io/agent/zh/read/stocks-company-price/nb-s01-price.md)
-- [股价怎样形成](https://ou-liu-red-sugar.github.io/agent/zh/read/stocks-company-price/nb-s01-expectations.md)
-- [拆股与并股](https://ou-liu-red-sugar.github.io/agent/zh/read/stocks-company-price/nb-s01-splits.md)
-- [公司分拆](https://ou-liu-red-sugar.github.io/agent/zh/read/stocks-company-price/nb-s01-separation.md)
-- [交易载体与对应权益](https://ou-liu-red-sugar.github.io/agent/zh/read/stocks-company-price/nb-s01-instruments.md)
+- [100 股 AAPL 意味着什么](https://ou-liu-redsugar.com/agent/zh/read/stocks-company-price/nb-s01-ownership.md)
+- [股价、股数与市值](https://ou-liu-redsugar.com/agent/zh/read/stocks-company-price/nb-s01-price.md)
+- [股价怎样形成](https://ou-liu-redsugar.com/agent/zh/read/stocks-company-price/nb-s01-expectations.md)
+- [拆股与并股](https://ou-liu-redsugar.com/agent/zh/read/stocks-company-price/nb-s01-splits.md)
+- [公司分拆](https://ou-liu-redsugar.com/agent/zh/read/stocks-company-price/nb-s01-separation.md)
+- [交易载体与对应权益](https://ou-liu-redsugar.com/agent/zh/read/stocks-company-price/nb-s01-instruments.md)
 
 单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
@@ -185,7 +185,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Shared notation and writing conventions
 数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+[Notation and units](https://ou-liu-redsugar.com/agent/zh/notation.md)
 
 ## Required readings and runtime protocol
 ```json
@@ -550,5 +550,5 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Related entries
-- [Agent 时代的基本面投资](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)
-- [投资期限与现金需要](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/)
+- [Agent 时代的基本面投资](https://ou-liu-redsugar.com/zh/notebook/investment-returns/)
+- [投资期限与现金需要](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/)

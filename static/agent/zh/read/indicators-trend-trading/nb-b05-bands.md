@@ -19,7 +19,7 @@ SPY 2026 年 1 月 2 日至 10 月 9 日的收盘价与布林带（20 日收盘�
 
 收盘价 中轨：20 日均值 上下轨：±2 倍标准差
 
-**① 3 月 6 日至 30 日六次收在下轨下方；② 4 月 14、15 日收在上轨之上，此后贴着上轨上行；③ 8 月 4、5 日收在上轨之上，随后横盘并回到中轨；④ 8 月底至 9 月，带宽为年内最窄。[查看数据](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-2026-daily.csv)。**
+**① 3 月 6 日至 30 日六次收在下轨下方；② 4 月 14、15 日收在上轨之上，此后贴着上轨上行；③ 8 月 4、5 日收在上轨之上，随后横盘并回到中轨；④ 8 月底至 9 月，带宽为年内最窄。[查看数据](https://ou-liu-redsugar.com/notebook/indicators/spy-2026-daily.csv)。**
 
 2026 年里，这条轨道的宽窄变化很大。1、2 月 SPY 在约 677 到 700 美元之间窄幅来回，带宽只有中轨的 2.4% 到 3.6%。3 月下跌时，收盘价先后六次跌到下轨下方（①），轨道随之张开，3 月 30 日带宽扩大到 9.0%。收在下轨外面并没有立刻换来反弹：下跌还在延续，大家一个月来习惯的价位天天往下挪，急着卖的人还没出清。
 
@@ -39,13 +39,13 @@ SPY 2026 年 1 月 2 日至 4 月 17 日的收盘价、布林带（20 日收盘�
 
 收盘价 布林带：20 日 ±2 倍标准差 Keltner 通道：20 日均线 ±1.5 倍 ATR
 
-**浅褐色区间是布林带完全落在 Keltner 通道之内的日子，常称为挤压：收盘价比日内常见的波幅更集中。2 月 6 日至 3 月 12 日的挤压结束时，价格向下离开。[查看数据](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-2026-daily.csv)。**
+**浅褐色区间是布林带完全落在 Keltner 通道之内的日子，常称为挤压：收盘价比日内常见的波幅更集中。2 月 6 日至 3 月 12 日的挤压结束时，价格向下离开。[查看数据](https://ou-liu-redsugar.com/notebook/indicators/spy-2026-daily.csv)。**
 
 2026 年 SPY 一共出现过三段挤压：1 月 30 日至 2 月 4 日、2 月 6 日至 3 月 12 日，以及 7 月 2 日至 8 日。最长的一段持续了 24 个交易日，直到 3 月 13 日才结束：当天 SPY 收在 662.29 美元、跌破布林带下轨，两周后就落到了 634.09 美元。挤压只告诉我们平衡僵持了多久，并没有预告打破平衡的方向；Schwab 的说明也指出，挤压之后价格既可能向上突破，也可能向下离开。[^squeeze] 另外，指标定义本身也会左右判断：8 月底到 9 月布林带虽是全年最窄的一段，可那时 ATR 也降到每天约 5.6 美元，Keltner 通道同步收窄，布林带始终没有缩进通道内部，按这条口径并不算出现挤压。
 
 [^spy]: [State Street：SPDR S&P 500 ETF Trust（SPY）](https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy)，基金目标为在扣除费用前，大致对应 S&P 500 指数的价格与收益表现。
 
-[^prices]: [Yahoo Finance：SPY 历史行情](https://finance.yahoo.com/quote/SPY/history/)，2020-01-02 至 2026-10-09 的日线开盘价、最高价、最低价、收盘价、成交量与分红，价格未按分红调整。指标从 2020 年 1 月 2 日起计算，正文采用 2022 年与 2026 年部分；[2026 年](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-2026-daily.csv)与 [2022 年](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-2022-daily.csv)的日线输入、指标与规则条件见数据表。
+[^prices]: [Yahoo Finance：SPY 历史行情](https://finance.yahoo.com/quote/SPY/history/)，2020-01-02 至 2026-10-09 的日线开盘价、最高价、最低价、收盘价、成交量与分红，价格未按分红调整。指标从 2020 年 1 月 2 日起计算，正文采用 2022 年与 2026 年部分；[2026 年](https://ou-liu-redsugar.com/notebook/indicators/spy-2026-daily.csv)与 [2022 年](https://ou-liu-redsugar.com/notebook/indicators/spy-2022-daily.csv)的日线输入、指标与规则条件见数据表。
 
 [^psych]: [Grinblatt & Han：Prospect Theory, Mental Accounting, and Momentum](https://ideas.repec.org/a/eee/jfinec/v78y2005i2p311-339.html)，Journal of Financial Economics，2005，持有人整体浮盈浮亏与动量；[Avramov, Kaplanski & Subrahmanyam：Moving Average Distance as a Predictor of Equity Returns](https://ideas.repec.org/a/wly/revfec/v39y2021i2p127-145.html)，Review of Financial Economics，2021，短期与长期均线的距离与股票的相对收益。
 
@@ -57,6 +57,6 @@ SPY 2026 年 1 月 2 日至 4 月 17 日的收盘价、布林带（20 日收盘�
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/#nb-b05-bands) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/indicators-trend-trading.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/indicators-trend-trading.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/indicators-trend-trading/#nb-b05-bands) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/indicators-trend-trading.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/indicators-trend-trading.md)
 
 <!-- Generated from published notebook Markdown. -->

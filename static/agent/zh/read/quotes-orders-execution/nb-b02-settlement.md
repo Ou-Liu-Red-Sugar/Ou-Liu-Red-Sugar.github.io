@@ -46,7 +46,7 @@ NB-B02 · 报价、订单与实际成交 · 修订于 2026-11-28
 
 T+1 管的是交收日，与美股当日买卖的回转交易互不冲突；至于能否立刻动用未交收卖款买别的股票或提现，取决于账户类型与券商规则（现金账户用已交收资金当日买卖，与用未交收卖款买入新股并在付款交收前卖出，受不同付款限制；可交易余额与可提款余额也分别核算。本节仅指美国通常证券交易，其他市场按当地规则执行）。[^settlement]，[^cash-account]
 
-有了实际成交价、交易成本与资金交收起点，回报计算才算脚踏实地。下一篇[《复利、通胀与机会成本》](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/)接着看回报怎样跨年滚动，又要扣掉哪些购买力折损。
+有了实际成交价、交易成本与资金交收起点，回报计算才算脚踏实地。下一篇[《复利、通胀与机会成本》](https://ou-liu-redsugar.com/zh/notebook/compounding-inflation-opportunity-cost/)接着看回报怎样跨年滚动，又要扣掉哪些购买力折损。
 
 [^makers]: [Citadel Securities：Equities](https://www.citadelsecurities.com/what-we-do/equities/)，股票、ETF 与做市业务；[SEC：Market Centers — Buying and Selling Stock](https://www.sec.gov/answers/market.htm)，订单经券商送往交易所或做市商执行的说明。
 
@@ -56,6 +56,6 @@ T+1 管的是交收日，与美股当日买卖的回转交易互不冲突；至�
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/#nb-b02-settlement) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/quotes-orders-execution.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/quotes-orders-execution.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/quotes-orders-execution/#nb-b02-settlement) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/quotes-orders-execution.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/quotes-orders-execution.md)
 
 <!-- Generated from published notebook Markdown. -->

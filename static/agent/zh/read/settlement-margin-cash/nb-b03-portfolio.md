@@ -46,12 +46,12 @@ VOO 本身也持有 AMZN 和 GOOGL，增加这两只股票的直接持仓，会�
 
 [^googl]: [Alphabet Q2 2026 Earnings Release](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm)，资本付款、经营现金与融资；[2026-06-30 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000071/goog-20260630.htm)，财报页 11—12 的托管、TPU 与库存，页 27 的未投用资产。
 
-[^research]: [AMZN 与 GOOGL 演化路径与两层防线教学输入](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/research-snapshot.md)，列示非预设业务路径、非价格权重、显式余量与 9 月 25 日观察价位置；为教学示范输入，非发行人指引。
+[^research]: [AMZN 与 GOOGL 演化路径与两层防线教学输入](https://ou-liu-redsugar.com/notebook/portfolio-hedging/research-snapshot.md)，列示非预设业务路径、非价格权重、显式余量与 9 月 25 日观察价位置；为教学示范输入，非发行人指引。
 
 [^voo]: [Vanguard：VOO Portfolio Composition](https://investor.vanguard.com/investment-products/etfs/profile/voo#portfolio-composition)，基金穿透持股用于识别与直接持股的重叠；正文未采用一个未经同步核对的固定持仓百分比。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/#nb-b03-portfolio) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/settlement-margin-cash.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/settlement-margin-cash.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/#nb-b03-portfolio) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/settlement-margin-cash.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/settlement-margin-cash.md)
 
 <!-- Generated from published notebook Markdown. -->

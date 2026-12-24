@@ -10,7 +10,7 @@ NB-B05 · 指标与趋势交易 · 修订于 2026-11-26
 2. **离场**：持仓期间，某日收盘 K 跌破 D，同时收盘低于当天的 VWAP，下一个交易日开盘卖出。最近两周的买家和当天的买家同时转弱，就先撤出；之后进场条件再次满足，可以重新买入。
 3. **失效**：买入的同时挂出止损单，止损价是信号日及之前共 9 个交易日的最低价。价格跌破这里，最近两周买入的人就全部处于亏损，规则不再等收盘判断。
 
-第 1、2 条都在收盘后判定、次日开盘执行，因为收盘价和当天 VWAP 要等收盘才落定。隔夜开盘价和前一天收盘价之间常有落差，实际成交价未必就是看到信号时的价格。第 3 条挂的是止损市价单，价格触及止损位即转为市价单卖出；万一开盘直接跳空跌破止损价，成交价就会比止损价更低，具体订单机制见[《报价、订单与实际成交》](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/#nb-b02-orders)。[^stop] 平时规则只看日线收盘，只要没碰到止损价，盘中的上蹿下跳都不会触发买卖。
+第 1、2 条都在收盘后判定、次日开盘执行，因为收盘价和当天 VWAP 要等收盘才落定。隔夜开盘价和前一天收盘价之间常有落差，实际成交价未必就是看到信号时的价格。第 3 条挂的是止损市价单，价格触及止损位即转为市价单卖出；万一开盘直接跳空跌破止损价，成交价就会比止损价更低，具体订单机制见[《报价、订单与实际成交》](https://ou-liu-redsugar.com/zh/notebook/quotes-orders-execution/#nb-b02-orders)。[^stop] 平时规则只看日线收盘，只要没碰到止损价，盘中的上蹿下跳都不会触发买卖。
 
 每次都把全部资金投进去，判断失效时的亏损就会随止损距离宽窄而变。1 月 7 日以 692.19 美元买入 14 股，止损价 679.82 美元，触发止损会亏约 173 美元，占账户的 1.7%；4 月 6 日以 655.86 美元买入 15 股，止损价落在 3 月 30 日低点 629.28 美元，触发止损便会亏约 399 美元，占账户的 4.0%。也可以反过来先锁死单笔风险：定下每次失效最多亏账户的 1%，再用“可承受亏损÷（买入价－止损价）”倒推股数，这两笔就只能买 8 股和 3 股，仓位分别约占账户的 55% 和 20%（按这种仓位回放，2026 年账户最终增加约 1.1%，2022 年增加约 0.5%，最大回撤分别约为 1.1% 和 2.2%，代价是大部分资金长期闲置）。后面的回放仍按全部资金计算，方便和用同样本金一直持有 SPY 直接对照。
 
@@ -18,6 +18,6 @@ NB-B05 · 指标与趋势交易 · 修订于 2026-11-26
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/#nb-b05-rules) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/indicators-trend-trading.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/indicators-trend-trading.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/indicators-trend-trading/#nb-b05-rules) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/indicators-trend-trading.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/indicators-trend-trading.md)
 
 <!-- Generated from published notebook Markdown. -->

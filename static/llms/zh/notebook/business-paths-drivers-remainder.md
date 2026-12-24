@@ -2,13 +2,13 @@
 
 告别好、中、差对称情景抽屉，从在手合同、产能交期与管理层兑现记录出发，顺着具体商业瓶颈展开未来 1–3 年演化路径与显式余量；区分敏感驱动的点估计与偏斜分布均值，防范将纯下行余量归一化抹平，并建立同周期企业的共享情景条件权重与市场共识覆盖检验。
 
-网页 / HTML: [业务路径、关键驱动与余量](https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/)
+网页 / HTML: [业务路径、关键驱动与余量](https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-29
 
 打开常见的估值电子表格，往往会看到预先画好的四个对称抽屉：乐观、基准、悲观与极端尾部，分别填上加减几个百分点的收入增速，再配上一组“基准 50%、乐观与悲观各 20%”的整齐权重。可真实企业的未来一至三年很少顺着对称旋钮平滑增减——经营结果常常在两三个具体卡点上骤然分叉：大宗算力积压能否按期通电交付、新一代制程能否跨过盈亏平衡良率，或者前置签下的租赁与折旧阶梯会不会在利用率爬满前先一步啃蚀营业利润。
 
-承接[《事实、判断与“价格不进权重”》](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)的证据隔离纪律、[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)的传导时滞、[《技术创新与商业化》](https://ou-liu-red-sugar.github.io/zh/notebook/tech-innovation-commercialization/)的量产门槛，以及[《债务、融资与现金低谷》](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/)的偿债测试，本篇把企业经营分析正式推进到多路径推演：先盘清在手合同与兑现记录，顺着商业瓶颈长出 1–3 年演化路径与显式余量，校准关键驱动的偏斜凸性，并在同一产业周期内对齐跨公司情景权重。
+承接[《事实、判断与“价格不进权重”》](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)的证据隔离纪律、[《需求、库存与产能周期》](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/)的传导时滞、[《技术创新与商业化》](https://ou-liu-redsugar.com/zh/notebook/tech-innovation-commercialization/)的量产门槛，以及[《债务、融资与现金低谷》](https://ou-liu-redsugar.com/zh/notebook/debt-financing-cash-troughs/)的偿债测试，本篇把企业经营分析正式推进到多路径推演：先盘清在手合同与兑现记录，顺着商业瓶颈长出 1–3 年演化路径与显式余量，校准关键驱动的偏斜凸性，并在同一产业周期内对齐跨公司情景权重。
 
 ## 从具体经营瓶颈长出路径与显式余量 {#nb-f02-bottleneck-paths}
 
@@ -185,7 +185,7 @@ r5%
 
 收束整棵路径树前，还需走完最后一道防盲区工序——**市场共识覆盖检验**（呼应前篇受控通道二）。拿卖方一致预期的未来两年营收与营业利润率去对照已建好的路径集合：如果全部路径都偏在悲观一侧、连市场共识所描绘的经营局面都容纳不下，说明路径树漏掉了主流多头正在交易的世界线，应当按实现该业绩所需的物理产能与定价条件补出对应分支；但补出分支之后，给它分配多少权重依然只看在手订单、交期与竞争证据，绝不因为它是“市场共识”就顺手奉上最高权重。[^tsm-q3-26]
 
-至此，未来 1–3 年各条经营路径的收入、成本、资本开支与显式余量已经锁定。下一步进入[《价值构成、分阶段折现率与倍数反推》](https://ou-liu-red-sugar.github.io/zh/notebook/value-composition-staged-discount-multiples/)，把每一条路径上的经营现金流与远期再投资价值折算成企业内在价值，并用隐含倍数完成结果核验。
+至此，未来 1–3 年各条经营路径的收入、成本、资本开支与显式余量已经锁定。下一步进入[《价值构成、分阶段折现率与倍数反推》](https://ou-liu-redsugar.com/zh/notebook/value-composition-staged-discount-multiples/)，把每一条路径上的经营现金流与远期再投资价值折算成企业内在价值，并用隐含倍数完成结果核验。
 
 [^amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），AWS 剩余履约义务（5,780 亿美元）、未起租租约（1,649.2 亿美元）与设备采购承诺（1,596.4 亿美元）附注。
 [^amzn-fy25]: Amazon.com, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm)，2026-02-06 提交，Note 1 关于部分服务器与网络设备使用寿命由 6 年缩短至 5 年的会计估计变更。

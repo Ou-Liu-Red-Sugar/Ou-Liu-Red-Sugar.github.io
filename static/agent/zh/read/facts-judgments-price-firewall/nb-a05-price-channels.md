@@ -6,9 +6,9 @@ NB-A05 · 事实、判断与“价格不进权重” · 修订于 2026-11-29
 
 - **条件回报与位置反读**：拿到各路径终点价值后，现价作为分母计算条件回报并与短期国库券（`DTB3`）横向对比，同时标出市场正押注哪一段经营区间。[^fred-dtb3]
 - **共识世界覆盖检验**：用卖方一致预期反查现有路径是否漏掉了市场共识描绘的经营世界；若漏掉则按非价格逻辑补出分支，权重仍只看订单与产能证据。
-- **对手盘价差拆解**：现价与加权价值拉出明显裂口时，经[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)排查己方漏算，不拿现价或资金流本身挪动权重。
-- **折现率与再融资条款**：债市利差与股价经[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)进入折现率，并决定 Minsky 投机或庞氏型企业的新债票息与增发稀释股数。
-- **逆向选择异常跌幅冻结门（风控加锁）**：价格不进权重并不等于无视准公开先导信息。面对如卷一[《亏损、波动与持有能力》](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)中 Fiserv（FISV）相对行业 ETF 连续深跌的局面——当个股在缺乏同业共振下持续大幅跑输行业时，市场可能已提前一至两个季度嗅到财报尚未落地的经营恶化。此时应**暂停逆势加仓**、临时扩大未知余量 \(r\) 并启动渠道与客户非财报核查，待下一季原件证伪或证实后再动仓位。
+- **对手盘价差拆解**：现价与加权价值拉出明显裂口时，经[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)排查己方漏算，不拿现价或资金流本身挪动权重。
+- **折现率与再融资条款**：债市利差与股价经[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)进入折现率，并决定 Minsky 投机或庞氏型企业的新债票息与增发稀释股数。
+- **逆向选择异常跌幅冻结门（风控加锁）**：价格不进权重并不等于无视准公开先导信息。面对如卷一[《亏损、波动与持有能力》](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)中 Fiserv（FISV）相对行业 ETF 连续深跌的局面——当个股在缺乏同业共振下持续大幅跑输行业时，市场可能已提前一至两个季度嗅到财报尚未落地的经营恶化。此时应**暂停逆势加仓**、临时扩大未知余量 \(r\) 并启动渠道与客户非财报核查，待下一季原件证伪或证实后再动仓位。
 
 反身性例外边界：股价波动与债务融资窗口的隔离门
 
@@ -40,6 +40,6 @@ NB-A05 · 事实、判断与“价格不进权重” · 修订于 2026-11-29
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/#nb-a05-price-channels) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/facts-judgments-price-firewall.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/facts-judgments-price-firewall.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/#nb-a05-price-channels) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/facts-judgments-price-firewall.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/facts-judgments-price-firewall.md)
 
 <!-- Generated from published notebook Markdown. -->

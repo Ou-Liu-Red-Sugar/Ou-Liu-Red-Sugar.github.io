@@ -6,8 +6,11 @@
 {{- $items := slice -}}
 {{- range sort site.Data.home.updates "date" "desc" -}}
   {{- $url := printf "%s/%s" $lang .path | absURL | htmlEscape -}}
+  {{- /* Preserve published item identities when the website moves. */ -}}
+  {{- $guid := $url -}}
+  {{- if le .date "2026-12-24" }}{{ $guid = printf "https://ou-liu-red-sugar.github.io/%s/%s" $lang .path | htmlEscape }}{{ end -}}
   {{- $date := time.AsTime (printf "%sT00:00:00+08:00" .date) -}}
-  {{- $items = $items | append (printf "<item><title>%s</title><link>%s</link><guid isPermaLink=\"false\">%s@%s</guid><pubDate>%s</pubDate></item>" (htmlEscape (index . $lang)) $url $url .date ($date.Format "Mon, 02 Jan 2006 15:04:05 -0700")) -}}
+  {{- $items = $items | append (printf "<item><title>%s</title><link>%s</link><guid isPermaLink=\"false\">%s@%s</guid><pubDate>%s</pubDate></item>" (htmlEscape (index . $lang)) $url $guid .date ($date.Format "Mon, 02 Jan 2006 15:04:05 -0700")) -}}
 {{- end -}}
 {{- $xml := printf `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">

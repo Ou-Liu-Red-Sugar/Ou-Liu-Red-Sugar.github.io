@@ -2,11 +2,11 @@
 
 从 10,000 美元买入 VOO 出发，看这笔钱怎样按指数权重分到各家公司，再认识等权与再平衡、基金净值、ETF 的场内价格、主动与主题管理以及各项费用。
 
-网页 / HTML: [指数、基金与 ETF](https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/)
+网页 / HTML: [指数、基金与 ETF](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-28
 
-[《股票、公司与股价》](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/#nb-s01-ownership)和[《股东回报：分红、回购与增发》](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-returns)都跟着同一笔 100 股 AAPL，资金只压在一家公司上。换一种买法，用 10,000 美元买入 Vanguard S&P 500 ETF（VOO），同一笔钱会经过基金分到约 500 家美国公司；只是按 2026 年 6 月 30 日的持仓权重，这 500 家拿到的份额悬殊得多。[^voo-sheet]
+[《股票、公司与股价》](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/#nb-s01-ownership)和[《股东回报：分红、回购与增发》](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-returns)都跟着同一笔 100 股 AAPL，资金只压在一家公司上。换一种买法，用 10,000 美元买入 Vanguard S&P 500 ETF（VOO），同一笔钱会经过基金分到约 500 家美国公司；只是按 2026 年 6 月 30 日的持仓权重，这 500 家拿到的份额悬殊得多。[^voo-sheet]
 
 10,000 美元买入 VOO，按持仓比例分到各公司
 
@@ -18,7 +18,7 @@
 
 信息技术：半导体 其他信息技术 通信服务 其他行业
 
-**金额为 10,000 美元乘以各公司占 VOO 净资产的比例，忽略费用和买卖价差；GOOGL 与 GOOG 按 Alphabet 一家合并。[基金资料](https://fund-docs.vanguard.com/F0968.pdf) · [图表输入](https://ou-liu-red-sugar.github.io/notebook/index-funds/inputs.json)。**
+**金额为 10,000 美元乘以各公司占 VOO 净资产的比例，忽略费用和买卖价差；GOOGL 与 GOOG 按 Alphabet 一家合并。[基金资料](https://fund-docs.vanguard.com/F0968.pdf) · [图表输入](https://ou-liu-redsugar.com/notebook/index-funds/inputs.json)。**
 
 账户里实际持有的是 VOO 基金份额，股价波动与公司派发的股息先汇入基金资产，再体现在每份 VOO 上。前十家公司就占去近四成资金，按行业统计，整只基金更有 38.0%（约 3,800 美元）落在信息技术上。即便分属不同行业，头部公司也常共享相近的客户与资本开支周期，评估分散度时要把这些共同暴露算进去（公司与行业是两个观察维度，比例不能相加。VOO 原表将 Alphabet 的 GOOGL 与 GOOG 合并为一家公司；前十行取整相加为 37.8%，合计保留源表公布的 37.9%；NVDA、AAPL、MSFT、AVGO 与 MU 属于信息技术，合计约 2,320 美元。时点固定为 2026 年 6 月 30 日）。
 
@@ -82,7 +82,7 @@ MSCI World · 23 发达市场
 
 起点：两种方式各投入 10,000 美元。市值加权按 40% / 30% / 20% / 10% 分配，等权各占 25%。
 
-**设定 B 下跌 10%，C 不变，D 上涨 10%；成分股数及可交易比例保持不变。四只股票用来单独观察权重机制，忽略分红、税费和交易成本。[默认情形与计算数据](https://ou-liu-red-sugar.github.io/notebook/index-funds/calculations.csv)。**
+**设定 B 下跌 10%，C 不变，D 上涨 10%；成分股数及可交易比例保持不变。四只股票用来单独观察权重机制，忽略分红、税费和交易成本。[默认情形与计算数据](https://ou-liu-redsugar.com/notebook/index-funds/calculations.csv)。**
 
 切到第 ③ 步可以看到两者的机制分叉：等权到期要卖出涨超目标的股票、补进落后的股票，把比例拉回原点（忽略费用，调整瞬间总资产不变，只改写后续权重）；市值加权则顺着股价涨跌自然浮动，不需要为了恢复比例而卖出赢家，当少数巨头持续走强时，资金会越来越向它们集中。
 
@@ -240,7 +240,7 @@ ETF 说的是“在交易所交易”的形式，并不自动等于被动跟踪�
 
 20 年后，三档费用率分别留下 31,879、30,020 和 27,588 美元。
 
-**本金 10,000 美元，三档采用同样的费用前年收益 6%，每年末按资产扣除相应比例，金额单位为美元，不代表三只实际基金的业绩。[查看计算数据](https://ou-liu-red-sugar.github.io/notebook/index-funds/calculations.csv) · [费表摘录](https://ou-liu-red-sugar.github.io/notebook/index-funds/fund-fee-extracts.md) · [计算方法](https://ou-liu-red-sugar.github.io/notebook/index-funds/model.py)。**
+**本金 10,000 美元，三档采用同样的费用前年收益 6%，每年末按资产扣除相应比例，金额单位为美元，不代表三只实际基金的业绩。[查看计算数据](https://ou-liu-redsugar.com/notebook/index-funds/calculations.csv) · [费表摘录](https://ou-liu-redsugar.com/notebook/index-funds/fund-fee-extracts.md) · [计算方法](https://ou-liu-redsugar.com/notebook/index-funds/model.py)。**
 
 因为基金公布的净值回报已经扣过持续费用，比较历史业绩时不要再重复减去一次费率；对比主动基金，关键看扣除费用后的结果是否值得这笔额外支出（文中三只产品所核费用表均无当期减免使净费率低于总费率；其他产品若列有费率减免，需留意净费率及到期日。上图按 6% 费用前年收益、年末扣费 \(10000[(1+0.06)(1-f)]^{20}\) 测算，不计税费与销售费；实际基金通常按日计提）。[^voo-sheet]
 
@@ -254,13 +254,13 @@ ETF 说的是“在交易所交易”的形式，并不自动等于被动跟踪�
 
 一次性销售费直接削减起投本金，年度持续费则每年按资产比例滚扣，两者发生时点与分母不同，不能简单相加；同一只基金在不同份额类别和销售渠道下的成本也可能相差很大（The Investment Company of America Class A（AIVSX）年度持续费用 0.55% 含 0.23% 管理费、0.08% 其他费用和 0.24% 持续销售服务费 12b-1，取自产品页标注的 2026 年 3 月 1 日招募书；5.75% 为最高前端销售费，具体折扣、豁免及合并账户资格依销售安排确定，不能与 0.55% 相加称作每年 6.30%）。 上述 5.75% 属于传统投顾或银行代销份额（Class A）的最高标牌前端费，并非如今自助投资的常态：个人直接购买无销售费（No-Load）指数基金（如 Vanguard 自家共同基金不收前后端销售费，国内三方平台申购费也常打折至约 0.1%–0.15%）或零佣金场内 ETF 已非常普遍，只需重点盯住年度持续费率与场内买卖价差即可。[^vanguard-fees]，[^fee-rules]
 
-真正下单买入 VOO 时，屏幕报价怎样变成实际成交价、买卖价差又从何而来，下一篇[《报价、订单与实际成交》](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/)接着展开。
+真正下单买入 VOO 时，屏幕报价怎样变成实际成交价、买卖价差又从何而来，下一篇[《报价、订单与实际成交》](https://ou-liu-redsugar.com/zh/notebook/quotes-orders-execution/)接着展开。
 
 [^sp-method]: S&P Dow Jones Indices，[S&P U.S. Indices Methodology](https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-us-indices.pdf)，2026 年 7 月，选样、自由流通市值加权、公司多股类及再平衡。正文只列所需条件类型。
 [^msci]: MSCI，[MSCI World Index factsheet](https://www.msci.com/documents/10199/255599/msci-world-index-usd-net.pdf)，2026-08-31，23 个发达市场的大中盘范围及覆盖比例。
 [^index-math]: S&P Dow Jones Indices，[S&P U.S. Indices Methodology](https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-us-indices.pdf)，2026 年 7 月，第 16 页 Index Calculations、第 21 页 Calculation Return Types，指数计算与价格、总回报口径。
 [^equal]: S&P Dow Jones Indices，[S&P 500 Equal Weight Index](https://www.spglobal.com/spdji/en/indices/equity/sp-500-equal-weight-index/) 与[等权指数 FAQ](https://www.spglobal.com/spdji/en/education/article/sp-500-equal-weight-index-faq/)，按公司等权、季度再平衡；具体定权参考日与生效规则采用前列 2026 年 7 月方法书。
-[^voo-sheet]: Vanguard，[VOO 官方季度资料](https://fund-docs.vanguard.com/F0968.pdf)，2026-06-30，第 2 页持仓公司与行业分布。前十大公司合计 37.9% 采用源表合计。图表输入和设定计算见[本篇数据](https://ou-liu-red-sugar.github.io/notebook/index-funds/inputs.json)与[计算结果](https://ou-liu-red-sugar.github.io/notebook/index-funds/calculations.csv)。
+[^voo-sheet]: Vanguard，[VOO 官方季度资料](https://fund-docs.vanguard.com/F0968.pdf)，2026-06-30，第 2 页持仓公司与行业分布。前十大公司合计 37.9% 采用源表合计。图表输入和设定计算见[本篇数据](https://ou-liu-redsugar.com/notebook/index-funds/inputs.json)与[计算结果](https://ou-liu-redsugar.com/notebook/index-funds/calculations.csv)。
 [^voo-prospectus]: Vanguard，[VOO Summary Prospectus](https://www.sec.gov/Archives/edgar/data/36405/000003640526000183/f44783d1.htm)，2026-04-28，投资目标、策略和费用表：管理 0.02%、其他 0.01%、合计 0.03%。
 [^nav]: SEC Investor.gov，[Net Asset Value](https://www.investor.gov/introduction-investing/investing-basics/glossary/net-asset-value)，净资产及每份净值定义，2026-09-27 查阅。
 [^fund-structure]: SEC Investor.gov，[Characteristics of Mutual Funds and Exchange-Traded Funds](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/characteristics-mutual-funds-exchange-traded-funds)，2025-04-29，份额买卖及定价；申请后定价的机制另见 SEC [共同基金定价规则背景说明](https://www.sec.gov/rules-regulations/2003/12/amendments-rules-governing-pricing-mutual-fund-shares)，只采用其对 forward pricing 的背景解释。

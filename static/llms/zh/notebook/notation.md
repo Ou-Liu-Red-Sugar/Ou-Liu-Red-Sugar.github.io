@@ -1,6 +1,6 @@
 # 符号与单位
 
-网页 / HTML: [符号与单位](https://ou-liu-red-sugar.github.io/zh/notebook/notation/)
+网页 / HTML: [符号与单位](https://ou-liu-redsugar.com/zh/notebook/notation/)
 
 这份表统一笔记中的常用记号。数学期望写作 $\mathbb{E}$；金额与数量的量级使用 K、M、B。
 

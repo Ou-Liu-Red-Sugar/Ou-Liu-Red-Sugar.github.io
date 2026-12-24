@@ -25,7 +25,7 @@ AMZN：反推倍数穿透前置折旧的静态假象
 
 **把折现结果翻译成隐含倍数，既能拦住自身终值假设失控，也能一眼读懂现价倍数背后的真实赌注。**
 
-拿到各条路径的企业级内在价值（EV）之后，距离普通股股东真正能装进口袋的每股价值还隔着整张资产负债表与融资契约——债务本金、金融子公司负债、表外未起租租约、扩产期外部发债或增发稀释，将在下一篇[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)逐一完成桥接。
+拿到各条路径的企业级内在价值（EV）之后，距离普通股股东真正能装进口袋的每股价值还隔着整张资产负债表与融资契约——债务本金、金融子公司负债、表外未起租租约、扩产期外部发债或增发稀释，将在下一篇[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)逐一完成桥接。
 
 [^cat-10q-26q3]: Caterpillar Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)（2026-11-04 提交）及 [FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm)，历史周期利润率与二级市场长债利差参考。
 
@@ -33,6 +33,6 @@ AMZN：反推倍数穿透前置折旧的静态假象
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/value-composition-staged-discount-multiples/#nb-f03-implied-multiples) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/value-composition-staged-discount-multiples.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/value-composition-staged-discount-multiples.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/value-composition-staged-discount-multiples/#nb-f03-implied-multiples) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/value-composition-staged-discount-multiples.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/value-composition-staged-discount-multiples.md)
 
 <!-- Generated from published notebook Markdown. -->

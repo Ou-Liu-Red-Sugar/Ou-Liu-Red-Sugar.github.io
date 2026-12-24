@@ -43,6 +43,6 @@ CRWV · 决定性未知
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/account-goals-capital-hurdles/#nb-m02-decisive-unknowns) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/account-goals-capital-hurdles.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/account-goals-capital-hurdles.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/account-goals-capital-hurdles/#nb-m02-decisive-unknowns) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/account-goals-capital-hurdles.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/account-goals-capital-hurdles.md)
 
 <!-- Generated from published notebook Markdown. -->

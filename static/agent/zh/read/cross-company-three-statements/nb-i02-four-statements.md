@@ -4,7 +4,7 @@ NB-I02 · 跨公司三表印证与产业链对账 · 修订于 2026-11-29
 
 只盯住一家公司的财报做研究，容易被管理层的口径选择牵着走；可一旦把上下游二三十家企业和宏观信用数据同时摊开，零散的行业新闻与财务比率又很容易乱成一团麻。真正能够让多公司研究立得住的抓手，依然是复式记账背后的朴素公理：**在剔除统计边界差异后，下游买方的资本开支终究要对应上游卖方的营业收入或合同负债；下游买方的资金缺口，迟早会在债券净发行、表外租约或上游厂商担保里现出原形。**
 
-承接[《上下游分工与利润分配》](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)、[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)与上一篇[《Agent 协作分工：机制判断与事实核对》](https://ou-liu-red-sugar.github.io/zh/notebook/agent-collaboration-judgment-verification/)，本篇介绍如何借 Agent 搭建**跨公司三表对账网**，把散落在上下游几十份财报里的利润、存量承诺与现金流连成可核验的产业链账本，为[《组合共同暴露、共因上限与两层防线》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)提供客观预警信号。
+承接[《上下游分工与利润分配》](https://ou-liu-redsugar.com/zh/notebook/value-chain-profit-allocation/)、[《需求、库存与产能周期》](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/)与上一篇[《Agent 协作分工：机制判断与事实核对》](https://ou-liu-redsugar.com/zh/notebook/agent-collaboration-judgment-verification/)，本篇介绍如何借 Agent 搭建**跨公司三表对账网**，把散落在上下游几十份财报里的利润、存量承诺与现金流连成可核验的产业链账本，为[《组合共同暴露、共因上限与两层防线》](https://ou-liu-redsugar.com/zh/notebook/portfolio-two-layer-protection/)提供客观预警信号。
 
 搭建跨公司产业图景时，首先要管住“替各家公司自动算命”的冲动：跨公司网络只记录可核对的财务读数、业务上下游方向与传导时滞，不存放主观目标价，也不做“下游预算砍 20% 就把所有供应商收入自动减 20%”的机械外推——因为不同环节的议价权、在手积压与客户多元度截然不同，具体影响仍需回到单家公司的业务模型里独立推算。
 
@@ -48,6 +48,6 @@ SEC XBRL 与附注定义 · 财年月份 · 币种 · 滞后日
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/#nb-i02-four-statements) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/cross-company-three-statements.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/cross-company-three-statements.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/#nb-i02-four-statements) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/cross-company-three-statements.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/cross-company-three-statements.md)
 
 <!-- Generated from published notebook Markdown. -->

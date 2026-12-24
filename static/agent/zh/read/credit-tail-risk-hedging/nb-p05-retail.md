@@ -16,7 +16,7 @@ NB-P05 · 信用与尾部风险对冲 · 修订于 2026-11-27
 
 对绝大多数个人投资者而言，理解信用与尾部对冲最实用的收获有三点：第一，把**信用利差**（高收益债相对国债的溢价）当成观察市场融资冷暖的晴雨表，避免在利差极窄、全市场忽视违约风险时去追逐高杠杆垃圾债或债台高筑的脆弱公司；第二，不把“常年花高价买深度虚值 Put”当成万能护身符，明白它只擅长极速恐慌闪崩、在慢牛和慢熊里都会持续扣血；第三，在日常组合里用**低杠杆结构、避开高信用风险标的以及保留超短美债现金**承担主要防御，把 HYG 或股指看跌期权留给真正有明确边界和预算的阶段性防护。[^hyg]，[^bil]
 
-到这里，机构组合与对冲范式四篇专题（股票多空、全球宏观、风险平价与信用尾部对冲）已经完整收束。回到基本面主线可接读[《客户、产品与收费方式》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/)进入企业经营研究；需要把保证金、盯市与期权／期货实操落进账户时，可接读[《保证金、对冲与期间现金》](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)。
+到这里，机构组合与对冲范式四篇专题（股票多空、全球宏观、风险平价与信用尾部对冲）已经完整收束。回到基本面主线可接读[《客户、产品与收费方式》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/)进入企业经营研究；需要把保证金、盯市与期权／期货实操落进账户时，可接读[《保证金、对冲与期间现金》](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/)。
 
 [^cds-sec]: SEC，[Testimony Concerning Credit Default Swaps](https://www.sec.gov/newsroom/speeches-statements/ts101508ers-testimony-concerning-credit-default-swaps)，说明 CDS 在场外市场由成熟机构协商达成、不在传统交易所挂牌。
 
@@ -28,6 +28,6 @@ NB-P05 · 信用与尾部风险对冲 · 修订于 2026-11-27
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/#nb-p05-retail) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/credit-tail-risk-hedging.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/credit-tail-risk-hedging.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/credit-tail-risk-hedging/#nb-p05-retail) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/credit-tail-risk-hedging.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/credit-tail-risk-hedging.md)
 
 <!-- Generated from published notebook Markdown. -->

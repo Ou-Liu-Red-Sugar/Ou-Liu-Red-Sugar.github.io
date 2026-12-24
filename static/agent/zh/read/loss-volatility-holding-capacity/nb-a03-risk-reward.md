@@ -68,7 +68,7 @@ FISV 的预期与经营怎样被改写
 
 **空心标记为原先的数字，实心为后来的数字，箭头指向下修方向；每行各用自己的刻度，竖虚线为 0%。均为公司披露的非 GAAP 口径。**
 
-正如[《股票、公司与股价》](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/#nb-s01-expectations)所讨论的，股价下跌后是不是更划算，取决于未来所得的预期怎么变：经营仍有支撑而价格走低，赔率会变好；若经营预期下调得比股价还深，哪怕跌了一大截也未必划算（本节有机收入增长与调整后每股收益均采用各公司披露的非 GAAP 口径；比较在同一公司、同一指标内进行，并保留各自的季度同比或全年指引期间；重估公司前景时还需把受冲击业务占比、共同费用、债务和资本投入一并算入）。
+正如[《股票、公司与股价》](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/#nb-s01-expectations)所讨论的，股价下跌后是不是更划算，取决于未来所得的预期怎么变：经营仍有支撑而价格走低，赔率会变好；若经营预期下调得比股价还深，哪怕跌了一大截也未必划算（本节有机收入增长与调整后每股收益均采用各公司披露的非 GAAP 口径；比较在同一公司、同一指标内进行，并保留各自的季度同比或全年指引期间；重估公司前景时还需把受冲击业务占比、共同费用、债务和资本投入一并算入）。
 
 要把眼前的上行回报与下行损失放在同一架天平上，就要算当前价格下的 Risk–Reward。假设分红留作现金，从今天起的情景持有回报为：
 
@@ -105,6 +105,6 @@ FISV 的预期与经营怎样被改写
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/#nb-a03-risk-reward) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/loss-volatility-holding-capacity.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/loss-volatility-holding-capacity.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/#nb-a03-risk-reward) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/loss-volatility-holding-capacity.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/loss-volatility-holding-capacity.md)
 
 <!-- Generated from published notebook Markdown. -->

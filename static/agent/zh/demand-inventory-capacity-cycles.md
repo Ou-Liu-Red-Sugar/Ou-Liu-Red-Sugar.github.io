@@ -4,14 +4,14 @@
 
 Entry: zh-demand-inventory-capacity-cycles | Node: NB-D06 | Language: zh | Editorial revision: 2026-11-29
 
-[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/demand-inventory-capacity-cycles.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
+[网页原文](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/demand-inventory-capacity-cycles.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
 ## 按节读取
 
-- [短周期服务器弹性与 1.34 万亿表外租赁棘轮](https://ou-liu-red-sugar.github.io/agent/zh/read/demand-inventory-capacity-cycles/nb-d06-capex-vs-ratchet.md)
-- [买方现金跑道分层：为什么不会同时踩刹车](https://ou-liu-red-sugar.github.io/agent/zh/read/demand-inventory-capacity-cycles/nb-d06-runway-tiers.md)
-- [卖方五层传导时滞（0–8 季）与双业务周期错位](https://ou-liu-red-sugar.github.io/agent/zh/read/demand-inventory-capacity-cycles/nb-d06-seller-lags.md)
-- [历史闭环对照与周期转折的先导信号](https://ou-liu-red-sugar.github.io/agent/zh/read/demand-inventory-capacity-cycles/nb-d06-measurement-falsification.md)
+- [短周期服务器弹性与 1.34 万亿表外租赁棘轮](https://ou-liu-redsugar.com/agent/zh/read/demand-inventory-capacity-cycles/nb-d06-capex-vs-ratchet.md)
+- [买方现金跑道分层：为什么不会同时踩刹车](https://ou-liu-redsugar.com/agent/zh/read/demand-inventory-capacity-cycles/nb-d06-runway-tiers.md)
+- [卖方五层传导时滞（0–8 季）与双业务周期错位](https://ou-liu-redsugar.com/agent/zh/read/demand-inventory-capacity-cycles/nb-d06-seller-lags.md)
+- [历史闭环对照与周期转折的先导信号](https://ou-liu-redsugar.com/agent/zh/read/demand-inventory-capacity-cycles/nb-d06-measurement-falsification.md)
 
 单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
@@ -207,7 +207,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Shared notation and writing conventions
 数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+[Notation and units](https://ou-liu-redsugar.com/agent/zh/notation.md)
 
 ## Required readings and runtime protocol
 ```json
@@ -428,8 +428,8 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Related entries
-- [收入增长与市场预期](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/)
-- [成本结构与经营杠杆](https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/)
-- [收入、回款与营运资本](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/)
-- [上下游分工与利润分配](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)
-- [索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)
+- [收入增长与市场预期](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/)
+- [成本结构与经营杠杆](https://ou-liu-redsugar.com/zh/notebook/cost-structure-operating-leverage/)
+- [收入、回款与营运资本](https://ou-liu-redsugar.com/zh/notebook/revenue-collections-working-capital/)
+- [上下游分工与利润分配](https://ou-liu-redsugar.com/zh/notebook/value-chain-profit-allocation/)
+- [索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)

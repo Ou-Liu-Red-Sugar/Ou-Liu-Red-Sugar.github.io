@@ -18,12 +18,12 @@ NB-A01 · Agent 时代的基本面投资 · 修订于 2026-11-29
 
 **按需专题 43 篇** 行业研究与商业模式深潜 机构组合与对冲范式 金融条件与替代资产 基金跟踪与业绩比较 趋势规则与量化检验 保证金、对冲与股票合约 实物资产与期货 期权价格与策略 永续机制与持有结果 预测市场与经营判断
 
-**主线七卷按顺序读；按需专题在实际用到时选读。完整篇目见[阅读路线](https://ou-liu-red-sugar.github.io/zh/notebook/reading-route/)。**
+**主线七卷按顺序读；按需专题在实际用到时选读。完整篇目见[阅读路线](https://ou-liu-redsugar.com/zh/notebook/reading-route/)。**
 
-卷一基础十篇从股份权利、交易成交、期限与持有能力一直搭到跨资产组合底座；卷二至卷四沿“生意与财报双螺旋”依次打通收入现金底座、成本壁垒与产业周期、合并口径与资本配置；卷五完成多路径估值、融资底线与对手盘检验；卷六把共同暴露上限、短债现金储备与阶段性衍生品对冲合回账户；卷七收束于 Agent 辅助的跨公司三表印证、事前留档与前向基本面复盘。十组按需专题留在主线之外，随具体工具、行业或流派问题随时调阅。下一篇[《股票、公司与股价》](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/)从买入一股股票开始，拆解每股所有权与市值怎样连回公司经营。
+卷一基础十篇从股份权利、交易成交、期限与持有能力一直搭到跨资产组合底座；卷二至卷四沿“生意与财报双螺旋”依次打通收入现金底座、成本壁垒与产业周期、合并口径与资本配置；卷五完成多路径估值、融资底线与对手盘检验；卷六把共同暴露上限、短债现金储备与阶段性衍生品对冲合回账户；卷七收束于 Agent 辅助的跨公司三表印证、事前留档与前向基本面复盘。十组按需专题留在主线之外，随具体工具、行业或流派问题随时调阅。下一篇[《股票、公司与股价》](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/)从买入一股股票开始，拆解每股所有权与市值怎样连回公司经营。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/#nb-a01-path) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/investment-returns.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/investment-returns.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/investment-returns/#nb-a01-path) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/investment-returns.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/investment-returns.md)
 
 <!-- Generated from published notebook Markdown. -->

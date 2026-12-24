@@ -4,7 +4,7 @@ NB-J03 · 事前留档、口径排雷与前向基本面复盘 · 修订于 2026-
 
 纸面上的估值公式总是整洁漂亮，真正动手翻阅几十份年报季报时，把结论带偏的却往往是藏在角落里的细节：随手做了一次权重归一化就抹掉了尾部风险，漏看一行附注就把内部重分类当成了资产剥离，或是因为财报切换了会计科目名称而漏算了三百多亿美元短期债券。
 
-承接[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)与[《跨公司三表印证与产业链对账》](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/)，作为整套笔记主线的收束篇，我们把真实公司研读中最具代表性的九类算账与读表陷阱摊开剖析，并说明在不依赖历史股价回测的前提下，怎样靠**事前留档、四维自检与到期基本面复盘**让研究能力逐年复利积累。
+承接[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)与[《跨公司三表印证与产业链对账》](https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/)，作为整套笔记主线的收束篇，我们把真实公司研读中最具代表性的九类算账与读表陷阱摊开剖析，并说明在不依赖历史股价回测的前提下，怎样靠**事前留档、四维自检与到期基本面复盘**让研究能力逐年复利积累。
 
 把多路径推演与对手盘拆解落到具体公司时，最容易放过三类看似合理、实则扭曲估值的失误：数学上的尾部抹平、财报附注的时态与语义误读，以及二手摘录的凭空拼凑。
 
@@ -55,6 +55,6 @@ UNH 二手摘录与幻觉风险
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/#nb-j03-counterparty-postmortem) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/forward-review-accounting-traps.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/forward-review-accounting-traps.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/#nb-j03-counterparty-postmortem) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/forward-review-accounting-traps.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/forward-review-accounting-traps.md)
 
 <!-- Generated from published notebook Markdown. -->

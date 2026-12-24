@@ -20,12 +20,12 @@ NB-D06 · 需求、库存与产能周期 · 修订于 2026-11-29
 
 **先用走完的周期建立“存货跌价—减产出清—毛利反转”基准，再跟踪当代周期的现金剪刀差与预收净流向。**
 
-追踪正在展开的产业周期时，最容易被两组表面读数误导：一是把小体量高增速公司与巨头做简单算术平均，夸大产业链失衡；二是用过期的年报口径替代最新季报变动。跨公司美元加权对账的具体算法留到卷七[《跨公司三表印证与产业链对账》](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/)系统展开，财报频率与附注排雷留到[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)。本篇先立住周期转折的双向先导门：当信用利差明显走阔（如投资级 Baa 利差显著抬升、高收益债利差大幅扩张）且上游设备与代工单季预收款转为净流出时，意味着紧缩波正穿透长交期环节兑现；反之，若买方经营现金流加速追赶、把资本开支与 OCF 的增速剪刀差压回温和区间且高杠杆租户利差收窄，则表明内生盈利重新跟上了扩产步伐（以 2026 Q3 截面作参考阈值：Moody's Baa 利差由 1.54% 升破 2.13% 或高收益与投资级利差走阔至 3.50 个百分点以上，同时 CAT、ASML、TSM 预收款转净流出为紧缩触发；买方 CapEx 与 OCF 增速差回落至 25 个百分点以内为消化触发）。
+追踪正在展开的产业周期时，最容易被两组表面读数误导：一是把小体量高增速公司与巨头做简单算术平均，夸大产业链失衡；二是用过期的年报口径替代最新季报变动。跨公司美元加权对账的具体算法留到卷七[《跨公司三表印证与产业链对账》](https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/)系统展开，财报频率与附注排雷留到[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/)。本篇先立住周期转折的双向先导门：当信用利差明显走阔（如投资级 Baa 利差显著抬升、高收益债利差大幅扩张）且上游设备与代工单季预收款转为净流出时，意味着紧缩波正穿透长交期环节兑现；反之，若买方经营现金流加速追赶、把资本开支与 OCF 的增速剪刀差压回温和区间且高杠杆租户利差收窄，则表明内生盈利重新跟上了扩产步伐（以 2026 Q3 截面作参考阈值：Moody's Baa 利差由 1.54% 升破 2.13% 或高收益与投资级利差走阔至 3.50 个百分点以上，同时 CAT、ASML、TSM 预收款转净流出为紧缩触发；买方 CapEx 与 OCF 增速差回落至 25 个百分点以内为消化触发）。
 
-产业周期放大了产能投放与需求波动的错位，但有些变化会直接改写整条产业链的成本曲线与产品形态。接下来在[《技术创新与商业化》](https://ou-liu-red-sugar.github.io/zh/notebook/tech-innovation-commercialization/)检验一项新技术怎样跨过单位经济、良率爬坡与配套瓶颈，才算真正转化为股东自由现金流。
+产业周期放大了产能投放与需求波动的错位，但有些变化会直接改写整条产业链的成本曲线与产品形态。接下来在[《技术创新与商业化》](https://ou-liu-redsugar.com/zh/notebook/tech-innovation-commercialization/)检验一项新技术怎样跨过单位经济、良率爬坡与配套瓶颈，才算真正转化为股东自由现金流。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/#nb-d06-measurement-falsification) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/demand-inventory-capacity-cycles.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/demand-inventory-capacity-cycles.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/#nb-d06-measurement-falsification) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/demand-inventory-capacity-cycles.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/demand-inventory-capacity-cycles.md)
 
 <!-- Generated from published notebook Markdown. -->

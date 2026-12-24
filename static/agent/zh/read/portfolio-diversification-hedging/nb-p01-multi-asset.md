@@ -12,11 +12,11 @@ Yahoo Finance 调整后收盘价（含分红）· 共同标尺 −40% 至 +25%
 
 两段真实冲击的含分红总回报对照：第一段为 2020 年疫情衰退冲击（2020-02-19 至 2020-03-23）：VOO −34.0%、TLT +14.2%、BIL +0.3%、GLD −3.6%、DBC −25.7%、HYG −21.9%；组合结果：100% VOO −34.0%、40% VOO 加 60% 科技三股（NVDA/AMZN/MSFT） −28.0%、传统 60/40（VOO/TLT） −14.7%、多资产组合（40% VOO、15% TLT、25% BIL、10% GLD、10% DBC） −14.3%。第二段为 2022 年通胀急加息全年（2021-12-31 至 2022-12-30）：VOO −18.2%、TLT −31.2%、BIL +1.4%、GLD −0.8%、DBC +19.3%、HYG −11.0%；组合结果：100% VOO −18.2%、40% VOO 加 60% 科技三股 −32.9%、传统 60/40 −23.4%、多资产组合 −9.8%。VOO 与 TLT 的日收益相关性由 2020 全年的 −0.485 翻正至 2022 全年的 +0.086；2022 年 VOO 与 HYG 的日相关性高达 +0.807。
 
-**实测日收益相关性：VOO 与 TLT 由 2020 全年的 −0.485 翻正至 2022 全年的 +0.086；2022 年 VOO 与 HYG 的日相关性为 +0.807。[查看完整日频数据](https://ou-liu-red-sugar.github.io/notebook/portfolio-basics/cross-asset-daily.csv)。**
+**实测日收益相关性：VOO 与 TLT 由 2020 全年的 −0.485 翻正至 2022 全年的 +0.086；2022 年 VOO 与 HYG 的日相关性为 +0.807。[查看完整日频数据](https://ou-liu-redsugar.com/notebook/portfolio-basics/cross-asset-daily.csv)。**
 
 两段行情并排暴露出两个容易踩空的规律。第一，**股债相关性会随宏观状态翻转**：衰退降息时 TLT 充当强力避险盾牌，到了通胀推动急加息的年份，长债与美股同步深跌，把固定 60/40 拖到全仓 VOO 以下。第二，**名字带“债”未必对冲股票**：HYG 底层是高收益企业债，两段冲击都紧跟股市同跌；真正托住 2022 年多资产组合的，是几乎无久期损伤的超短美债 BIL、稳住的黄金 GLD 与受益于通胀的商品 DBC（采用 Yahoo Finance 调整后收盘价近似含分红再投资总回报，组合收益按各段起始日固定权重、期间不再平衡计算，不计税费和交易成本；2022 年全年四套组合的最大日回撤依次为：100% VOO −24.5%、40% VOO 加 60% 科技三股 −36.4%、60/40 −27.3%、五类多资产组合 −13.8%）。[^prices]
 
-黄金同样存在一层常被忽略的**流动性挤兑边界**：正因为黄金全球流动性充裕、变现最快，系统性追保潮爆发的最初几天，杠杆机构往往率先抛售黄金和长债套现，让避险资产短线跟着风险资产一起下挫，等恐慌缓和或央行注入流动性后才重拾对冲（2020 年 3 月 9 日至 3 月 19 日美元挤兑最急的 8 个交易日里，GLD 从 157.81 美元急跌至 138.04 美元、单段回撤约 12.5%；同期 TLT 在 3 月 9 日至 18 日从 139.31 美元回落至 117.40 美元、跌约 15.7%。GLD 直到 4 月 14 日才修复至 162.68 美元之上）。至于组合整体跟着大盘晃动的幅度，可先用加权市场敏感度（beta）建立直觉；精确样本回归与对冲张数计算见按需专题[《保证金、对冲与期间现金》](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)。[^prices]
+黄金同样存在一层常被忽略的**流动性挤兑边界**：正因为黄金全球流动性充裕、变现最快，系统性追保潮爆发的最初几天，杠杆机构往往率先抛售黄金和长债套现，让避险资产短线跟着风险资产一起下挫，等恐慌缓和或央行注入流动性后才重拾对冲（2020 年 3 月 9 日至 3 月 19 日美元挤兑最急的 8 个交易日里，GLD 从 157.81 美元急跌至 138.04 美元、单段回撤约 12.5%；同期 TLT 在 3 月 9 日至 18 日从 139.31 美元回落至 117.40 美元、跌约 15.7%。GLD 直到 4 月 14 日才修复至 162.68 美元之上）。至于组合整体跟着大盘晃动的幅度，可先用加权市场敏感度（beta）建立直觉；精确样本回归与对冲张数计算见按需专题[《保证金、对冲与期间现金》](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/)。[^prices]
 
 把现货资产与下一节的衍生合约放进同一张宏观棋盘，就能按冲击类型对照各自的制衡方向：
 
@@ -44,10 +44,10 @@ Yahoo Finance 调整后收盘价（含分红）· 共同标尺 −40% 至 +25%
 
 [^dbc]: Invesco Capital Management，[Invesco DB Commodity Index Tracking Fund（DBC）招募说明书](https://www.sec.gov/Archives/edgar/data/1328237/000119312525273344/d50866d424b3.htm)，2025-11-10 修订，通过能源、金属与农产品期货合约跟踪商品指数并以短期美债等作保证金管理。
 
-[^prices]: [Yahoo Finance：历史行情](https://finance.yahoo.com/quote/VOO/history/)，2026-11-26 读取 VOO、TLT、BIL、GLD、DBC、HYG、NVDA、AMZN、MSFT、KO 在 2019-12-20 至 2023-01-09 共 768 个共同交易日的调整后收盘价（含分红与拆股调整）。完整复算数列见[跨资产日频数据](https://ou-liu-red-sugar.github.io/notebook/portfolio-basics/cross-asset-daily.csv)。
+[^prices]: [Yahoo Finance：历史行情](https://finance.yahoo.com/quote/VOO/history/)，2026-11-26 读取 VOO、TLT、BIL、GLD、DBC、HYG、NVDA、AMZN、MSFT、KO 在 2019-12-20 至 2023-01-09 共 768 个共同交易日的调整后收盘价（含分红与拆股调整）。完整复算数列见[跨资产日频数据](https://ou-liu-redsugar.com/notebook/portfolio-basics/cross-asset-daily.csv)。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/#nb-p01-multi-asset) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/portfolio-diversification-hedging.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/portfolio-diversification-hedging.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/portfolio-diversification-hedging/#nb-p01-multi-asset) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/portfolio-diversification-hedging.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/portfolio-diversification-hedging.md)
 
 <!-- Generated from published notebook Markdown. -->

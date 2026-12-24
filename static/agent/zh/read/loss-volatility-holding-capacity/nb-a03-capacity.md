@@ -2,7 +2,7 @@
 
 NB-A03 · 亏损、波动与持有能力 · 修订于 2026-11-28
 
-前景和赔率都站得住，账户里还得有足够的资金撑到兑现。[《投资期限与现金需要》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/#nb-a02-forced-lanes)展示过：刚性付款日碰上低位，满仓买入的人只能割肉凑钱，卖掉的股份也再分不到后来的修复（例如前例股价跌到 80 美元时急需 2,000 美元，就得卖掉 25 股）。
+前景和赔率都站得住，账户里还得有足够的资金撑到兑现。[《投资期限与现金需要》](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/#nb-a02-forced-lanes)展示过：刚性付款日碰上低位，满仓买入的人只能割肉凑钱，卖掉的股份也再分不到后来的修复（例如前例股价跌到 80 美元时急需 2,000 美元，就得卖掉 25 股）。
 
 如果买股还动用了借款，约束会进一步收紧：借款本金纹丝不动，股价的全部跌幅都由自有资金硬吃，触发维持保证金线时还会被迫平仓。
 
@@ -58,12 +58,12 @@ NB-A03 · 亏损、波动与持有能力 · 修订于 2026-11-28
 
 避开用款与追保 · 撑到预期兑现
 
-以上讨论针对的是单笔持仓；当手里同时握有几只股票和基金时，它们常常会同涨同跌，现金也得在多项持仓之间统筹安排。下一篇[《投资组合：分散、多资产与风险制衡》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/#nb-p01-sizing)会把这些持仓合在一起来看；若需要进一步了解保证金与衍生工具实务，可接读按需专题[《保证金、对冲与期间现金》](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)。
+以上讨论针对的是单笔持仓；当手里同时握有几只股票和基金时，它们常常会同涨同跌，现金也得在多项持仓之间统筹安排。下一篇[《投资组合：分散、多资产与风险制衡》](https://ou-liu-redsugar.com/zh/notebook/portfolio-diversification-hedging/#nb-p01-sizing)会把这些持仓合在一起来看；若需要进一步了解保证金与衍生工具实务，可接读按需专题[《保证金、对冲与期间现金》](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/)。
 
 [^margin]: [FINRA：Brokerage Accounts](https://www.finra.org/investors/investing/investment-accounts/brokerage-accounts)，Margin Requirements、Firm Practices、Know Before You Trade。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/#nb-a03-capacity) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/loss-volatility-holding-capacity.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/loss-volatility-holding-capacity.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/#nb-a03-capacity) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/loss-volatility-holding-capacity.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/loss-volatility-holding-capacity.md)
 
 <!-- Generated from published notebook Markdown. -->

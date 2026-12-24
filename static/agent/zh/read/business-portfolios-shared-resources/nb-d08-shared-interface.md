@@ -28,7 +28,7 @@ NB-D08 · 业务集合与共享资源 · 修订于 2026-11-29
 
 **分部加总估值（SOTP）最忌“只挑肥肉加总、忘扣共享骨架”——不可分割的底座费用必须在集团层面足额扣回。**
 
-到这里，卷二与卷三经营侧从客户收费、成本杠杆、替代定价权、上下游利润分配、库存产能周期、技术商业化到多业务集合已经全部跑通。接下来带着这套分清主次与共享边界的业务拆解图回到会计准则一侧，在下一篇[《分部、共同成本与合并》](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/)里逐项核对分部间内部交易抵销、总部未分配成本与少数股东权益怎样合拢为归母净利润。
+到这里，卷二与卷三经营侧从客户收费、成本杠杆、替代定价权、上下游利润分配、库存产能周期、技术商业化到多业务集合已经全部跑通。接下来带着这套分清主次与共享边界的业务拆解图回到会计准则一侧，在下一篇[《分部、共同成本与合并》](https://ou-liu-redsugar.com/zh/notebook/segments-shared-costs-consolidation/)里逐项核对分部间内部交易抵销、总部未分配成本与少数股东权益怎样合拢为归母净利润。
 
 [^amzn-10k]: Amazon.com, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm)，北美与国际零售履约网络、Prime 会员体系与广告及 AWS 业务结构说明。
 
@@ -36,6 +36,6 @@ NB-D08 · 业务集合与共享资源 · 修订于 2026-11-29
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/business-portfolios-shared-resources/#nb-d08-shared-interface) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/business-portfolios-shared-resources.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/business-portfolios-shared-resources.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/business-portfolios-shared-resources/#nb-d08-shared-interface) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/business-portfolios-shared-resources.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/business-portfolios-shared-resources.md)
 
 <!-- Generated from published notebook Markdown. -->

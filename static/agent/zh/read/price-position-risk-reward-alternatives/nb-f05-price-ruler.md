@@ -4,7 +4,7 @@ NB-F05 · 价格位置、Risk-Reward 与替代比较 · 修订于 2026-12-02
 
 沿着前四篇把路径、折现率、索取权与净股数全部算平后，手里终于握住了每一条经营世界对应的普通股每股价值。到这一步，股票究竟该不该买依然没有答案——只要买入价格一变，同一门生意在未来两年的条件回报与盈亏不对称性就会彻底反转。
 
-承接[《事实、判断与“价格不进权重”》](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)的受控通道一与上一篇[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)输出的每股价值分布，本篇正式打开市场报价：先看现价落在路径标尺的哪一格、初步辨认今天站在对面的交易对手盘，再把 1–3 年终点所得折算为含费税的年化条件回报，同具名现实替代逐档对照。
+承接[《事实、判断与“价格不进权重”》](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)的受控通道一与上一篇[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)输出的每股价值分布，本篇正式打开市场报价：先看现价落在路径标尺的哪一格、初步辨认今天站在对面的交易对手盘，再把 1–3 年终点所得折算为含费税的年化条件回报，同具名现实替代逐档对照。
 
 孤立报出一个“目标价 278 美元”用处有限，因为单个期望数字抹平了分叉路径的宽度与尾部。把当前市价直接放进完整的路径价值标尺里，通常能立刻读出两层信息：其一，市价正卡在**哪两条具体路径的价值之间**，也就是二级市场此刻默认定价了怎样的经营兑现程度；其二，市价距离下行底线（如第 10 百分位与显式余量）和上行空间（如第 90 百分位）各自留出了多宽的缓冲。
 
@@ -38,6 +38,6 @@ p10 $154.40 基准 $277.82 p90 $419.97
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/#nb-f05-price-ruler) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/price-position-risk-reward-alternatives.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/price-position-risk-reward-alternatives.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/price-position-risk-reward-alternatives/#nb-f05-price-ruler) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/price-position-risk-reward-alternatives.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/price-position-risk-reward-alternatives.md)
 
 <!-- Generated from published notebook Markdown. -->

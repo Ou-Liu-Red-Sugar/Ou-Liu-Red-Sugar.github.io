@@ -2,13 +2,13 @@
 
 作为主线收束篇，系统梳理真实财报研读与跨公司对账中最易踩空的余量展平、分部重分类误读、XBRL 标签换代漏计现金、非 GAAP 租赁双扣与报告期错配等口径陷阱，建立事前留档、四维复核与到期按实际基本面价值检验的完整闭环。
 
-网页 / HTML: [事前留档、口径排雷与前向基本面复盘](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)
+网页 / HTML: [事前留档、口径排雷与前向基本面复盘](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-29
 
 纸面上的估值公式总是整洁漂亮，真正动手翻阅几十份年报季报时，把结论带偏的却往往是藏在角落里的细节：随手做了一次权重归一化就抹掉了尾部风险，漏看一行附注就把内部重分类当成了资产剥离，或是因为财报切换了会计科目名称而漏算了三百多亿美元短期债券。
 
-承接[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)与[《跨公司三表印证与产业链对账》](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/)，作为整套笔记主线的收束篇，我们把真实公司研读中最具代表性的九类算账与读表陷阱摊开剖析，并说明在不依赖历史股价回测的前提下，怎样靠**事前留档、四维自检与到期基本面复盘**让研究能力逐年复利积累。
+承接[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)与[《跨公司三表印证与产业链对账》](https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/)，作为整套笔记主线的收束篇，我们把真实公司研读中最具代表性的九类算账与读表陷阱摊开剖析，并说明在不依赖历史股价回测的前提下，怎样靠**事前留档、四维自检与到期基本面复盘**让研究能力逐年复利积累。
 
 ## 估值与反方复核中的三类高频失真 {#nb-j03-counterparty-postmortem}
 
@@ -139,7 +139,7 @@ GOOGL · 跨段落担保去重
 - **硬验证层（前 1–3 年实际经营兑现）**：营收、营业利润率、资本开支、自由现金流与稀释股数在到期日已是经审计披露的历史基准（审计 GAAP 仍含折旧年限与准备金等管理层估计，且不覆盖非上市关联方，必要时须与产业链一手证据互证）。对尚未成熟的高成长公司，1–3 年硬验证层改盯**单位经济模型、分群留存（NRR）、毛利率趋势与获客回本周期**，不机械要求当期 FCF 转正或回购。若 2022 年末旧底稿把 META 2024 年营业利润率压死在 25% 以下，且未将“费用纪律与 AI 推荐提效”列为独立分支，复盘就能直接归因到遗漏管理层费用弹性或误把短期情绪当永久衰退。
 - **终值敏感度层（第 3 年末不可直接观测的 \(TV_3\)）**：即便第 3 年底前三年现金流全部落袋，第 3 年末对未来永续现金流的终值估值 \(TV_3\) 依然无法像历史收入那样唯一观测。因此事后重算“当初到底值多少”时，不能只代一个固定退出倍数，而应把已实现的三年自由现金流加上一组**稳态终值倍数敏感度区间**（例如成熟龙头可参照 12×–18× 稳态 NOPAT，高增长或不同资本密集度企业按对应稳态 ROIIC 与资本成本重算），检验当初的买入价是否即便落在偏保守终值下沿仍具备厚实安全边际——唯有在硬验证层与终值敏感度层同时站稳，才算一次真正经得起跨周期考验的独立判断。
 
-回望整套主线，从[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)确立的单路径生存底线与风险收益守恒出发，经由商业模式与[三张财务报表](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/)，走到[索取权桥接与 Minsky 融资姿态](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)、[对手盘四分法拆解](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)与[两层组合防线](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)，最终落回跨公司三表对账与前向基本面复盘：先排除低谷强平的生存风险，再靠可核验的一手账目与事前留档积累认知复利。
+回望整套主线，从[《Agent 时代的基本面投资》](https://ou-liu-redsugar.com/zh/notebook/investment-returns/)确立的单路径生存底线与风险收益守恒出发，经由商业模式与[三张财务报表](https://ou-liu-redsugar.com/zh/notebook/three-financial-statements/)，走到[索取权桥接与 Minsky 融资姿态](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)、[对手盘四分法拆解](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)与[两层组合防线](https://ou-liu-redsugar.com/zh/notebook/portfolio-two-layer-protection/)，最终落回跨公司三表对账与前向基本面复盘：先排除低谷强平的生存风险，再靠可核验的一手账目与事前留档积累认知复利。
 
 [^amzn-q3]: Amazon.com, Inc.，[Q3 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)（2026-10-30）及 [FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm)，关于 AWS 分部利润率、服务器折旧年限、经营租赁与表外承诺的原始披露。
 [^cat-q3]: Caterpillar Inc.，[Q3 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)（2026-11-04，Note 16 分部重分类披露）与 [Q2 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000046/cat-20260630.htm)。

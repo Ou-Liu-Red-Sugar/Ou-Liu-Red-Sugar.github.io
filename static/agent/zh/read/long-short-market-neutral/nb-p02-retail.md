@@ -6,20 +6,20 @@ NB-P02 · 股票多空与市场中性 · 修订于 2026-11-26
 
 因此，对资金量不大的个人投资者来说，如果眼前找不到高把握的相对强弱机会、又不想承受大盘波动，**直接把风险仓位换成现金或超短期国债，往往就是成本最低、也最干净的市场中性策略**——它天然做到 Gross 0% / Net 0%，既没有借券费、分红补偿与轧空风险，在正利率环境里还能拿到短期无风险利息（低或负实际利率期则须计入现金购买力折损）。连 Stanley Druckenmiller 在 2026 年 11 月的 TomorrowX 峰会访谈里也直言，当未来 12 个月方向不明朗时，干脆先退出观望、让股票敞口基本归零（flat），把本金留到信号更清楚的时候。[^druck-2026]
 
-不过，空仓拿现金与“手里留着仓位”在心理与研究行为上截然不同。人在账户里放了真金白银以后，注意力往往会紧贴着持仓转，读财报、查上下游和盯价格变化都会更上心。Druckenmiller 在同一场访谈里谈到自己常用的“先买后研”（invest first, research later）习惯：当某个想法的逻辑和走势初步吸引他、手里往往还只掌握传统投资者所需信息的约 15% 时，就会先建一笔不算孤注一掷、但看错足以感到疼的初始仓位，再交由团队深挖两三周，决定加仓还是清仓。[^druck-2026] 这种做法把仓位当成督促深入研究的触发器；反过来看，一旦有了实际持仓，沉没成本与自我验证偏误（呼应[《亏损、波动与持有能力》](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)里的回本锚定）会让“发现看错后干脆认输”变得困难得多。如果借用小观察仓来保持跟踪敏感度，就需要把试错仓位放轻，并提前写好证伪退出条件，免得观察仓慢慢变成不肯割肉的套牢仓。
+不过，空仓拿现金与“手里留着仓位”在心理与研究行为上截然不同。人在账户里放了真金白银以后，注意力往往会紧贴着持仓转，读财报、查上下游和盯价格变化都会更上心。Druckenmiller 在同一场访谈里谈到自己常用的“先买后研”（invest first, research later）习惯：当某个想法的逻辑和走势初步吸引他、手里往往还只掌握传统投资者所需信息的约 15% 时，就会先建一笔不算孤注一掷、但看错足以感到疼的初始仓位，再交由团队深挖两三周，决定加仓还是清仓。[^druck-2026] 这种做法把仓位当成督促深入研究的触发器；反过来看，一旦有了实际持仓，沉没成本与自我验证偏误（呼应[《亏损、波动与持有能力》](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)里的回本锚定）会让“发现看错后干脆认输”变得困难得多。如果借用小观察仓来保持跟踪敏感度，就需要把试错仓位放轻，并提前写好证伪退出条件，免得观察仓慢慢变成不肯割肉的套牢仓。
 
 撇开高杠杆纯个股中性，股票多空与市场中性的框架对个人投资者仍有三条直接用处：
 
 1. **用 Gross、Net 与净 beta 体检账户**：除仓位百分比外，还要分清账户承受了多少大盘方向风险、多少总杠杆风险，以及多空配对后有没有暗藏负 beta 或单一风格暴露。
-2. **优先用宽基或行业工具做空头腿**：如果看好一家公司、只想剥离行业或大盘估值回落风险，与其直接融券做空高波动同行单股（面对高借券费与轧空），不如用行业 ETF 或股指期货（如 MES）抵销一部分共同暴露（留意做空行业 ETF 仍需承担借券费与股息补偿，且不同市场融券可及性悬殊，例如 A 股个人融券受限较多），具体保证金与盯市现金核算见[《保证金、对冲与期间现金》](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)。
+2. **优先用宽基或行业工具做空头腿**：如果看好一家公司、只想剥离行业或大盘估值回落风险，与其直接融券做空高波动同行单股（面对高借券费与轧空），不如用行业 ETF 或股指期货（如 MES）抵销一部分共同暴露（留意做空行业 ETF 仍需承担借券费与股息补偿，且不同市场融券可及性悬殊，例如 A 股个人融券受限较多），具体保证金与盯市现金核算见[《保证金、对冲与期间现金》](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/)。
 3. **拆解市面上的“中性”产品**：遇到标榜“低回撤、市场中性”的基金时，先核查四项指标——总敞口（Gross）开了几倍、是否做了行业与风格因子中性、历史收益里有多少来自高利率下的现金回扣，以及极端挤兑期风控怎样降杠杆。
 
-下一篇[《全球宏观与跨资产配置》](https://ou-liu-red-sugar.github.io/zh/notebook/global-macro-cross-asset/)将走出单一股票市场，看宏观基金如何在债券、外汇、商品与跨国股票之间表达判断，并辨认跨市场配置背后共享的底层风险。
+下一篇[《全球宏观与跨资产配置》](https://ou-liu-redsugar.com/zh/notebook/global-macro-cross-asset/)将走出单一股票市场，看宏观基金如何在债券、外汇、商品与跨国股票之间表达判断，并辨认跨市场配置背后共享的底层风险。
 
 [^druck-2026]: Stanley Druckenmiller，[TomorrowX Summit 访谈记录（2026-11-18）](https://longbridge.com/en/news/306050958)，与摩根士丹利 Iliana Bouzali 对话，采用前景不明时保持股票敞口接近归零（flat）以及“先买后研”（掌握约 15% 传统研究信息时先建初始仓位、再由研究团队核查两三周决定加仓或清仓）的公开自述，2026-11-26 查阅。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/#nb-p02-retail) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/long-short-market-neutral.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/long-short-market-neutral.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/long-short-market-neutral/#nb-p02-retail) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/long-short-market-neutral.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/long-short-market-neutral.md)
 
 <!-- Generated from published notebook Markdown. -->

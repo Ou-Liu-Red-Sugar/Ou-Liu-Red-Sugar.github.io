@@ -82,7 +82,7 @@ TTM 递延流入 +47.96 亿
 
 核对预收款现金含量时，不能只看现金流量表那一行的增额，还要翻进附注核查退还条款与对手方质量。TSM 2026 年二季报附注 20c 约定，客户预付款经双方同意可退回或抵扣应收账款[^tsm-6k]；云租赁侧的 Oracle（ORCL）押金与 CoreWeave（CRWV）递延收入已占当期 OCF 三分之二以上[^orcl-10q]，[^crwv-10q]，将其视作内生盈利会高估偿债能力（在 XBRL 现金流量标签中，ORCL 把客户押金单列为 `ProceedsFromDepositsFromCustomers`，过去 12 个月达 160.0 亿美元；测算买方资金跑道时要把这笔依赖续约流水的押金与内生 OCF 剥离开，避免重复计入长期偿债来源）。
 
-[^e02-wc]: 营运资金与预收款如何改变当期经营现金流的基础分录机制（卖方收订金记 Dr 银行存款 ／ Cr 合同负债，不增收入），见[《收入、回款与营运资本》](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/)与[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](https://ou-liu-red-sugar.github.io/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)；资本开支与自由现金流扣减见[《利润、资本开支与现金》](https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/)。
+[^e02-wc]: 营运资金与预收款如何改变当期经营现金流的基础分录机制（卖方收订金记 Dr 银行存款 ／ Cr 合同负债，不增收入），见[《收入、回款与营运资本》](https://ou-liu-redsugar.com/zh/notebook/revenue-collections-working-capital/)与[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](https://ou-liu-redsugar.com/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)；资本开支与自由现金流扣减见[《利润、资本开支与现金》](https://ou-liu-redsugar.com/zh/notebook/profit-capex-cash/)。
 
 [^tsm-6k]: Taiwan Semiconductor Manufacturing Company Limited，[2026 年 Q2 Form 6-K](https://www.sec.gov/Archives/edgar/data/1046179/000104617926000541/a2026q2consolidatedreport-.htm)，2026-08-14 提交，Note 20c（截至 2026-06-30 客户产能预付款 2,342.3 亿新台币及可协商退回或抵扣应收账款条款）。
 
@@ -92,6 +92,6 @@ TTM 递延流入 +47.96 亿
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/#nb-d05-advances-ocf) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/value-chain-profit-allocation.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/value-chain-profit-allocation.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/value-chain-profit-allocation/#nb-d05-advances-ocf) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/value-chain-profit-allocation.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/value-chain-profit-allocation.md)
 
 <!-- Generated from published notebook Markdown. -->

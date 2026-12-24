@@ -11,6 +11,7 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
+from site_origin import BASE_URL
 from notebook_notation import load_notation, notation_markdown, notation_instruction
 from notebook_learning_plan import learning_plan_outputs
 from agent_reading import (notebook_catalogue, notebook_index, ordered, packet_intro,
@@ -18,7 +19,6 @@ from agent_reading import (notebook_catalogue, notebook_index, ordered, packet_i
 from llms_export import plain_markdown, exportable, llms_outputs, markdown_url, prune_obsolete_markdown
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE_URL = "https://ou-liu-red-sugar.github.io/"
 LINK = re.compile(r"\[\[([A-Za-z0-9_.:#/-]+)\|([^\]]+)\]\]")
 RELATIONS = {"part_of", "requires", "uses_method", "derived_from", "has_mechanism",
              "illustrated_by", "supported_by", "analyzes", "informs", "updates", "compares_with"}
@@ -668,10 +668,12 @@ def compile_notebook(source_root=ROOT, output_root=None):
     write("data/notebook.json", json.dumps(book, ensure_ascii=False, indent=2))
     write("static/notebook/search.json", json.dumps(search, ensure_ascii=False))
     notation_documents = []
-    for lang, folder, title in [("zh", "content-zh", "投资与金融笔记"), ("en", "content", "Finance notebook")]:
+    for lang, folder, title in [("zh", "content-zh", "投资与金融笔记"), ("en", "content", "Investment Notebook")]:
         index_meta = dict(title=title, layout="catalogue")
         if lang == "zh":
             index_meta["description"] = "关于业务、市场与不确定性的持续笔记。"
+        elif not any(entry["lang"] == "en" for entry in entries):
+            index_meta["description"] = "The investment notebook is currently available in Chinese only."
         page(f"{folder}/notebook/_index.md", index_meta)
         notation_title = notation["text"][lang]["title"]
         notation_body = notation_markdown(notation, lang)

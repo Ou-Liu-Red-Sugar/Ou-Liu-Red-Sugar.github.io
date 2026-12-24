@@ -6,7 +6,8 @@ const assert = require("node:assert/strict");
 const {chromium} = require("playwright-core");
 const tags = require("./tags.json");
 const folder = path.resolve(process.argv[2] || "public");
-const origin = "https://ou-liu-red-sugar.github.io";
+const config = fs.readFileSync(path.join(__dirname, "../../hugo.yaml"), "utf8");
+const origin = new URL(config.match(/^baseURL: +(\S+)/m)[1]).origin;
 const chrome = process.env.CHROME_PATH || [
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",

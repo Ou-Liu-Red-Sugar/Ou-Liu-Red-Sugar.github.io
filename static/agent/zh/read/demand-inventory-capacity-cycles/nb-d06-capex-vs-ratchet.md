@@ -6,7 +6,7 @@ NB-D06 · 需求、库存与产能周期 · 修订于 2026-11-29
 
 过去几年刚走完的一轮真实历史周期，把这套机制刻得一清二楚。存储芯片龙头 **Micron Technology**（MU）FY2024 Form 10-K 记录了完整三年反转：2022 财年景气高峰营收 **30,758 M 美元**、营业利润 **+9,702 M 美元**；下游电脑与服务器客户集中去库存后，2023 财年营收腰斩至 **15,540 M 美元**、营业利润剧烈翻转为 **−5,745 M 美元**（其中单计提存货跌价至可变现净值就吞掉 **1,831 M 美元**）；等到行业削减资本开支、高带宽存储需求接棒，2024 财年营收回升至 **25,111 M 美元**、营业利润转正至 **+1,304 M 美元**（先前跌价的存货在涨价期售出反过来增厚毛利）。[^mu-10k-24] 更早的 2001 财年，**Cisco Systems**（CSCO）也在电信资本开支骤停后计提 **22.49 亿美元**过剩存货减值，次年营收下跌 15.2%。[^csco-10k] 这也是为什么强周期底部不能拿静态市盈率估值——谷底亏损把分母打成负数，看似“最贵”时往往已过最坏阶段。
 
-带着奶茶杯小账与 MU、CSCO 两段已闭环的历史周期，再来看尚未走完的 2026 年三季报 AI 算力投资截面，就能分清哪些属于可调节的短周期弹性、哪些属于锁死退路的固定承诺。截至 2026 年三季报，Microsoft（MSFT）、Meta Platforms（META）、Alphabet（GOOGL）与 Amazon（AMZN）过去十二个月（TTM）资本开支升至 6,153.6 亿美元（同比 +86.6%），经营现金流（OCF，即前文所称 CFO）仅增 26.1%；纳入 Oracle（ORCL）与 CoreWeave（CRWV）后，六家买方 TTM 资本开支达 7,115.8 亿美元，相对 7,306.7 亿美元 OCF，自由现金流缓冲已压薄至 +190.9 亿美元，且五家买方占去同期全美非金融企业公司债净发行的 61.8%。[^fred-z1] 承接[《上下游分工与利润分配》](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)，下面沿时间轴拆解表外租约棘轮、买方现金跑道分层与卖方 0–8 季传导时滞。
+带着奶茶杯小账与 MU、CSCO 两段已闭环的历史周期，再来看尚未走完的 2026 年三季报 AI 算力投资截面，就能分清哪些属于可调节的短周期弹性、哪些属于锁死退路的固定承诺。截至 2026 年三季报，Microsoft（MSFT）、Meta Platforms（META）、Alphabet（GOOGL）与 Amazon（AMZN）过去十二个月（TTM）资本开支升至 6,153.6 亿美元（同比 +86.6%），经营现金流（OCF，即前文所称 CFO）仅增 26.1%；纳入 Oracle（ORCL）与 CoreWeave（CRWV）后，六家买方 TTM 资本开支达 7,115.8 亿美元，相对 7,306.7 亿美元 OCF，自由现金流缓冲已压薄至 +190.9 亿美元，且五家买方占去同期全美非金融企业公司债净发行的 61.8%。[^fred-z1] 承接[《上下游分工与利润分配》](https://ou-liu-redsugar.com/zh/notebook/value-chain-profit-allocation/)，下面沿时间轴拆解表外租约棘轮、买方现金跑道分层与卖方 0–8 季传导时滞。
 
 从表内折旧结构看，云厂商的资本开支似乎保有随时收手的调节阀。自建资产里，折旧期仅 4 至 6 年的服务器与网络硬件占到 47%–65%（AMZN 2025 年毛 PP&E 新增中服务器占 46.9%，GOOGL 资本开支中约 65% 为服务器与网络、35% 为数据中心基建）[^amzn-10q]，[^googl-10q]。一旦终端商业化放缓，买方削减服务器订单理论上只需 1 至 2 个季度就能起效。
 
@@ -59,6 +59,6 @@ AMZN 46.9% · GOOGL 65%
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/#nb-d06-capex-vs-ratchet) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/demand-inventory-capacity-cycles.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/demand-inventory-capacity-cycles.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/#nb-d06-capex-vs-ratchet) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/demand-inventory-capacity-cycles.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/demand-inventory-capacity-cycles.md)
 
 <!-- Generated from published notebook Markdown. -->

@@ -2,13 +2,13 @@
 
 把单家公司的三张财务报表扩展为产业链跨公司对账网络：按利润传导、资产负债存量、现金流筹资与跨表勾稽四层组织多主体关系，守住存量流量分离、缺失不补零与披露时点三道数据纪律，并以 2026 年 AI 资本开支链条演示领先滞后背离、美元规模加权与系统性资金裂痕识别。
 
-网页 / HTML: [跨公司三表印证与产业链对账](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/)
+网页 / HTML: [跨公司三表印证与产业链对账](https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-29
 
 只盯住一家公司的财报做研究，容易被管理层的口径选择牵着走；可一旦把上下游二三十家企业和宏观信用数据同时摊开，零散的行业新闻与财务比率又很容易乱成一团麻。真正能够让多公司研究立得住的抓手，依然是复式记账背后的朴素公理：**在剔除统计边界差异后，下游买方的资本开支终究要对应上游卖方的营业收入或合同负债；下游买方的资金缺口，迟早会在债券净发行、表外租约或上游厂商担保里现出原形。**
 
-承接[《上下游分工与利润分配》](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)、[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)与上一篇[《Agent 协作分工：机制判断与事实核对》](https://ou-liu-red-sugar.github.io/zh/notebook/agent-collaboration-judgment-verification/)，本篇介绍如何借 Agent 搭建**跨公司三表对账网**，把散落在上下游几十份财报里的利润、存量承诺与现金流连成可核验的产业链账本，为[《组合共同暴露、共因上限与两层防线》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)提供客观预警信号。
+承接[《上下游分工与利润分配》](https://ou-liu-redsugar.com/zh/notebook/value-chain-profit-allocation/)、[《需求、库存与产能周期》](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/)与上一篇[《Agent 协作分工：机制判断与事实核对》](https://ou-liu-redsugar.com/zh/notebook/agent-collaboration-judgment-verification/)，本篇介绍如何借 Agent 搭建**跨公司三表对账网**，把散落在上下游几十份财报里的利润、存量承诺与现金流连成可核验的产业链账本，为[《组合共同暴露、共因上限与两层防线》](https://ou-liu-redsugar.com/zh/notebook/portfolio-two-layer-protection/)提供客观预警信号。
 
 ## 从单家财报到跨公司四层对账网 {#nb-i02-four-statements}
 
@@ -171,7 +171,7 @@ AI 基础设施资金链三环资金与信用回流图（2026 Q3 压力截面）
 
 **与 2001 年 CSCO 供应商融资历史闭环对照：主干流向上游确认收入，回流线标示的担保与循环投资一旦遇下游融资收缩，就会反向转为表内赔付与存货减值。**
 
-三环并置后，分散在十几份季报与宏观统计里的发债挤出、表外租约棘轮和上游担保回流便连成同一条传导链，直接提示组合层“哪些持仓正绑在同一根信用绳索上、何时需收紧共同暴露或评估阶段性对冲”。跨公司汇总的数据越多，附注重算与标签漏抓的风险也随之放大，主线收束篇[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)接着拆解口径排雷与前向复盘闭环。
+三环并置后，分散在十几份季报与宏观统计里的发债挤出、表外租约棘轮和上游担保回流便连成同一条传导链，直接提示组合层“哪些持仓正绑在同一根信用绳索上、何时需收紧共同暴露或评估阶段性对冲”。跨公司汇总的数据越多，附注重算与标签漏抓的风险也随之放大，主线收束篇[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/)接着拆解口径排雷与前向复盘闭环。
 
 [^nvda-8k]: NVIDIA Corporation，[Form 8-K（2026-08-17 SB Energy / Portsmouth 租赁担保公告）](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm) 及 [Q2 FY2027 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm)，合计 1,085 亿美元长期租赁及云担保上限归属存量或有义务。
 [^avgo-8k]: Broadcom Inc.，[Form 8-K（2026-10-27 SPV 机柜残值担保公告）](https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm)，72.5% SPV 机柜残值支持敞口约 430 亿美元。

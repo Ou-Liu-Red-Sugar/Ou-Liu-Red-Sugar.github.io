@@ -28,7 +28,7 @@ NB-D08 · 业务集合与共享资源 · 修订于 2026-11-29
 
 **凡附注提供补充合并分拆表（Supplemental Consolidating Data）的工业公司，估值与偿债测试一律先拆开制造端与金融端。**
 
-隔离核算同时守住两头：对 CAT 这类客户资信分散、不良率常年温和的设备龙头，把金融子公司的滚动短债（占合并一年内到期债务 130.35 亿美元中的 129.99 亿美元）从制造端剥离出去，才能看清制造主业极度稳健的现金缓冲[^cat-10q]；反过来对 DELL 这类在服务器竞争激烈期用金融服务替买方垫资的公司，单盯住 DFS 净融资应收款半年暴增 43.1% 至 204.30 亿美元、拖累合并经营现金流 64.04 亿美元，就能及时识破“利润前置入表、信用风险留给未来”的增长代价[^dell-10q]（在企业价值桥接中，金融子公司按独立金融机构的账面净资产与合理市净率单独计价后加回普通股权益，绝不把金融子公司的外部债务塞进制造业 EV 净债务桥，详见卷五[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)；但这条隔离并非无条件防火墙——实务中必须核查附注里的母公司维好协议（Keepwell）、流动资金支持承诺与交叉违约条款，防范类似 2008 年 GE Capital 或 GMAC 那样在主业衰退与客户坏账同步爆发时，金融端亏损反噬母公司信用与股权的风险）。
+隔离核算同时守住两头：对 CAT 这类客户资信分散、不良率常年温和的设备龙头，把金融子公司的滚动短债（占合并一年内到期债务 130.35 亿美元中的 129.99 亿美元）从制造端剥离出去，才能看清制造主业极度稳健的现金缓冲[^cat-10q]；反过来对 DELL 这类在服务器竞争激烈期用金融服务替买方垫资的公司，单盯住 DFS 净融资应收款半年暴增 43.1% 至 204.30 亿美元、拖累合并经营现金流 64.04 亿美元，就能及时识破“利润前置入表、信用风险留给未来”的增长代价[^dell-10q]（在企业价值桥接中，金融子公司按独立金融机构的账面净资产与合理市净率单独计价后加回普通股权益，绝不把金融子公司的外部债务塞进制造业 EV 净债务桥，详见卷五[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)；但这条隔离并非无条件防火墙——实务中必须核查附注里的母公司维好协议（Keepwell）、流动资金支持承诺与交叉违约条款，防范类似 2008 年 GE Capital 或 GMAC 那样在主业衰退与客户坏账同步爆发时，金融端亏损反噬母公司信用与股权的风险）。
 
 [^cat-10q]: Caterpillar Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交，Note 16 分部业绩与铁路业务内部重划、780 亿美元积压、建筑工程机械去库存，以及 MP&E 与 Cat Financial 补充合并分拆数据。
 
@@ -36,6 +36,6 @@ NB-D08 · 业务集合与共享资源 · 修订于 2026-11-29
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/business-portfolios-shared-resources/#nb-d08-captive-finance) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/business-portfolios-shared-resources.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/business-portfolios-shared-resources.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/business-portfolios-shared-resources/#nb-d08-captive-finance) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/business-portfolios-shared-resources.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/business-portfolios-shared-resources.md)
 
 <!-- Generated from published notebook Markdown. -->

@@ -36,7 +36,7 @@ NB-A01 · Agent 时代的基本面投资 · 修订于 2026-11-29
 
 **合同额 100、成本 80 和各期付款都是假设数字，不代表 GEV 的实际合同条款。虚线标出交付并确认收入的月份。**
 
-两种安排在利润表上都记下 20 的利润，现金却走出完全不同的轨迹：交付后收款迫使企业连续一年先垫出最高 80 的资金缺口。投资账户同样运行在**单条不可重来的时间路径**上——哪怕一项策略的长期算术平均回报很诱人，只要中途一次现金挤兑、刚性开支或保证金追缴逼迫人在低谷砍仓，后面的复利增长便与自己无关了（形式上，算术期望 \(\mathbb{E}[R] > 0\) 并不保证单路径安全；存在高杠杆、过度集中或短期刚性支出时，单次深幅回撤通过几何复利衰减会直接打断持有能力）。反赌徒的第一条底线，就是先把不可逆归零与低谷强平排除在外，再去谈进攻回报；资金期限与风险承受边界见[《投资期限与现金需要》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/)与[《亏损、波动与持有能力》](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)。
+两种安排在利润表上都记下 20 的利润，现金却走出完全不同的轨迹：交付后收款迫使企业连续一年先垫出最高 80 的资金缺口。投资账户同样运行在**单条不可重来的时间路径**上——哪怕一项策略的长期算术平均回报很诱人，只要中途一次现金挤兑、刚性开支或保证金追缴逼迫人在低谷砍仓，后面的复利增长便与自己无关了（形式上，算术期望 \(\mathbb{E}[R] > 0\) 并不保证单路径安全；存在高杠杆、过度集中或短期刚性支出时，单次深幅回撤通过几何复利衰减会直接打断持有能力）。反赌徒的第一条底线，就是先把不可逆归零与低谷强平排除在外，再去谈进攻回报；资金期限与风险承受边界见[《投资期限与现金需要》](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/)与[《亏损、波动与持有能力》](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)。
 
 单项业务赚到的钱还要放回公司整体，扣掉共同费用、税款与偿债安排，再按总股数摊到每一股上，才是股东真正能够拿来与买入价比较的每股所得：[^stocks]
 
@@ -64,6 +64,6 @@ NB-A01 · Agent 时代的基本面投资 · 修订于 2026-11-29
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/#nb-a01-money) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/investment-returns.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/investment-returns.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/investment-returns/#nb-a01-money) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/investment-returns.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/investment-returns.md)
 
 <!-- Generated from published notebook Markdown. -->

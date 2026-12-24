@@ -15,7 +15,7 @@ NB-P04 · 风险平价与全天候配置 · 修订于 2026-11-26
 
 2022 至 2023 加息挤压期（2022 SPY–IEF +0.190、2023 BIL +4.9%）：两年累计 60/40 −2.2%、无杠杆 RP −5.2%、1.8 倍 RP −15.1%、实盘 RPAR −18.2%。
 
-**点击切换两个宏观时期。1.8× 杠杆按 BIL + 0.50% 年化模拟融资；RPAR 为实盘净值总回报。[查看完整日频数据](https://ou-liu-red-sugar.github.io/notebook/risk-parity/risk-parity-daily.csv)。**
+**点击切换两个宏观时期。1.8× 杠杆按 BIL + 0.50% 年化模拟融资；RPAR 为实盘净值总回报。[查看完整日频数据](https://ou-liu-redsugar.com/notebook/risk-parity/risk-parity-daily.csv)。**
 
 在 2011—2020 年，哪怕商品 DBC 十年大跌 −45.1%，无杠杆 RP 依然把最大回撤压在 −10.6%（只有 60/40 的一半出头）；到了 2022 年，无杠杆 RP 靠商品上涨（DBC +19.3%）也把全年跌幅控在 **−9.8%**，浅于 60/40 的 −16.4%。让杠杆风险平价受重伤的，是**低利率起步下的债券大跌遇上杠杆放大，再接上 2023 年接近 5% 的高融资成本**：1.8 倍杠杆 RP 在 2022 年跌 **−18.8%**，2023 年市场企稳时，扣完融资成本只拿到 **+4.6%**，反而不如无杠杆版本的 **+5.2%**；实盘自带超长期美债期货与长期 TIPS 的 RPAR 在 2022 年跌 **−22.8%**（最大回撤 −29.0%），两年累计仍亏 **−18.2%**，远逊于同期 60/40 的 −2.2%（若把黄金 GLD 也纳入五资产风险平价，2022 年无杠杆版跌 −8.7%、1.6 倍杠杆版跌 −15.0%，2020—2025 六年受益于黄金累计大涨 +177.3%，五资产无杠杆与 1.6 倍杠杆累计回报分别达 +41.8% 与 +54.3%，仍低于同期受益于美股大牛市的 60/40 的 +71.9%。全天候瞄准的是用更低的波动和更分散的回报来源穿越未知的宏观意外，在单边股市牛市里通常会跑输纯股或 60/40）。[^rp-data]，[^rpar-pros]
 
@@ -25,14 +25,14 @@ NB-P04 · 风险平价与全天候配置 · 修订于 2026-11-26
 2. **普通账户慎用高息融资给低波资产加杠杆**：机构靠国债期货的隐含利率接近无风险基准，个人账户若用高出基准 1%—2% 的券商融资去杠杆化持有中长期债券，在利率倒挂期很容易陷入负利差；无杠杆状态下，适当配入名义债、TIPS、黄金／商品与超短债，已经能建立较稳的四象限缓冲。
 3. **警惕极低利率起点的长久期集中度**：全天候不是永动机；当长债名义利率和实际利率都压在历史低位时，把超长期名义债与超长期 TIPS 叠上杠杆，会同时暴露于利率抬升和相关性翻正，此时保留一部分超短美债（BIL）与实物资产权重，能替组合留出关键的安全垫。
 
-下一篇[《信用与尾部风险对冲》](https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/)将进入最后一条对冲范式，拆解信用利差、CDS 与深度虚值期权怎样在极端崩盘时提供凸性赔付，以及个人账户的现实替代方案。
+下一篇[《信用与尾部风险对冲》](https://ou-liu-redsugar.com/zh/notebook/credit-tail-risk-hedging/)将进入最后一条对冲范式，拆解信用利差、CDS 与深度虚值期权怎样在极端崩盘时提供凸性赔付，以及个人账户的现实替代方案。
 
-[^rp-data]: [Yahoo Finance：风险平价跨资产长周期历史行情](https://finance.yahoo.com/quote/IEF/history/)，2026-11-26 读取 2010-12-20 至 2026-01-09 共 3,787 个交易日的 SPY、IEF、TLT、TIP、GLD、DBC、BIL 及 2019-12-13 起的 RPAR 调整后收盘价。完整复算数列见[风险平价日频数据](https://ou-liu-red-sugar.github.io/notebook/risk-parity/risk-parity-daily.csv)。
+[^rp-data]: [Yahoo Finance：风险平价跨资产长周期历史行情](https://finance.yahoo.com/quote/IEF/history/)，2026-11-26 读取 2010-12-20 至 2026-01-09 共 3,787 个交易日的 SPY、IEF、TLT、TIP、GLD、DBC、BIL 及 2019-12-13 起的 RPAR 调整后收盘价。完整复算数列见[风险平价日频数据](https://ou-liu-redsugar.com/notebook/risk-parity/risk-parity-daily.csv)。
 
 [^rpar-pros]: Tidal Investments LLC，[RPAR Risk Parity ETF（RPAR）摘要招募说明书](https://www.sec.gov/Archives/edgar/data/1742912/000199937126009444/rpar_497k-043026.htm)，SEC Form 497K（2026-04-30），四类资产各 25% 长期目标风险、35% 长期 TIPS / 25% 全球股票 / 25% 商品与黄金 / 15% 短债抵押叠加 10 年及超长期美债期货结构，年总费率 0.52%。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/risk-parity-all-weather/#nb-p04-boundary) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/risk-parity-all-weather.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/risk-parity-all-weather.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/risk-parity-all-weather/#nb-p04-boundary) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/risk-parity-all-weather.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/risk-parity-all-weather.md)
 
 <!-- Generated from published notebook Markdown. -->

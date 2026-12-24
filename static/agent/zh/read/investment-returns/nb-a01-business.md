@@ -33,7 +33,7 @@ GEV 向电厂项目与运营商提供设备和服务；客户依约下单并付�
 
 **订单与付款沿相应交易关系反向发生；图中省去工程合作方与电力交易环节。**
 
-GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用于替换老旧燃煤电厂；配套的十年维护服务则依附于已装机数量和运行时长，现金流的持续度比新机销售稳得多。[^gev-suppliers]，[^gev-order]，[^gev-annual] 同时，上下游往来还会把账期、信用与资本开支压力传导给彼此——买方的预付款比例或扩产节奏，直接决定卖方手里的现金缓冲与产能利用率，这条跨公司传导链会在卷三[《上下游分工与利润分配》](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)专门拆开。
+GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用于替换老旧燃煤电厂；配套的十年维护服务则依附于已装机数量和运行时长，现金流的持续度比新机销售稳得多。[^gev-suppliers]，[^gev-order]，[^gev-annual] 同时，上下游往来还会把账期、信用与资本开支压力传导给彼此——买方的预付款比例或扩产节奏，直接决定卖方手里的现金缓冲与产能利用率，这条跨公司传导链会在卷三[《上下游分工与利润分配》](https://ou-liu-redsugar.com/zh/notebook/value-chain-profit-allocation/)专门拆开。
 
 [^stocks]: [FINRA：Stocks](https://www.finra.org/investors/investing/investment-products/stocks)。
 
@@ -45,6 +45,6 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/#nb-a01-business) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/investment-returns.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/investment-returns.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/investment-returns/#nb-a01-business) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/investment-returns.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/investment-returns.md)
 
 <!-- Generated from published notebook Markdown. -->

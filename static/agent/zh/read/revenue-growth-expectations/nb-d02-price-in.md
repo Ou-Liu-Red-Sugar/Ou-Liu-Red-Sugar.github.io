@@ -35,7 +35,7 @@ R_{\mathrm{要求}}=\frac{PN}{Mm}.
 
 只需改变 PE、净利率或股数中的任意一项条件，反推出来的收入增长要求就会大幅移动（DBS 报告未在该处完整界定其 forward PE 的盈利期间，本篇限定为 2026 全年可比口径，不用于复刻报告目标价；计算采用 129.58 ÷ 480.62 的精确净利率，股数维持 2025 年稀释加权平均股数）。在下方推演器里拖动滑块就能切身体会：单凭一个 78.76 美元的股价，解不出增长率、利润率与估值倍数三个未知数。
 
-固定净利率与股数、只把 PE 从 26 倍压到 22 倍，KO 需要增长约 19.2% 才能托住当前股价；若市场给到 30 倍，哪怕收入回落约 12.6% 也能站稳。需特别注意两点现实边界：其一，这里展示的是纯代数敏感度，真实市场里市盈率与增速高度正向联动，收入下滑逾一成时估值通常会同步压缩而非逆势涨到 30 倍；其二，这套单年 `EPS × PE` 反推只适用于盈利稳定的成熟企业，对前置研发或尚未规模化盈利的成长股，须改用多期稳态利润率与现金流折现反推（见卷五[《价值构成、分阶段折现率与倍数反推》](https://ou-liu-red-sugar.github.io/zh/notebook/value-composition-staged-discount-multiples/)）。反推的价值是把不同估值假设对应的经营成绩单摊到桌面上，不用去猜唯一市场共识，交给前面拆过的销量、净价、渠道与留存证据逐条检验。
+固定净利率与股数、只把 PE 从 26 倍压到 22 倍，KO 需要增长约 19.2% 才能托住当前股价；若市场给到 30 倍，哪怕收入回落约 12.6% 也能站稳。需特别注意两点现实边界：其一，这里展示的是纯代数敏感度，真实市场里市盈率与增速高度正向联动，收入下滑逾一成时估值通常会同步压缩而非逆势涨到 30 倍；其二，这套单年 `EPS × PE` 反推只适用于盈利稳定的成熟企业，对前置研发或尚未规模化盈利的成长股，须改用多期稳态利润率与现金流折现反推（见卷五[《价值构成、分阶段折现率与倍数反推》](https://ou-liu-redsugar.com/zh/notebook/value-composition-staged-discount-multiples/)）。反推的价值是把不同估值假设对应的经营成绩单摊到桌面上，不用去猜唯一市场共识，交给前面拆过的销量、净价、渠道与留存证据逐条检验。
 
 [^ko-base]: [The Coca-Cola Company — Fourth Quarter and Full Year 2025 Earnings Release](https://www.coca-colacompany.com/content/dam/corporate/us/en/media-center/Coca-Cola%20Q4%202025%20Earnings%20Release_Full%20Release_2.10.26.pdf)。2025 全年可比净营收 480.62 亿、归属股东可比净利 129.58 亿、稀释加权平均股数 43.13 亿股。
 
@@ -43,6 +43,6 @@ R_{\mathrm{要求}}=\frac{PN}{Mm}.
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-price-in) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/revenue-growth-expectations.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/#nb-d02-price-in) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/revenue-growth-expectations.md)
 
 <!-- Generated from published notebook Markdown. -->

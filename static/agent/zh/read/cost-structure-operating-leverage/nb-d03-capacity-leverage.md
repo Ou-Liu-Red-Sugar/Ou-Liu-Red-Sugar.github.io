@@ -26,6 +26,6 @@ NB-D03 · 成本结构与经营杠杆 · 修订于 2026-11-27
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/#nb-d03-capacity-leverage) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/cost-structure-operating-leverage.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/cost-structure-operating-leverage.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/cost-structure-operating-leverage/#nb-d03-capacity-leverage) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/cost-structure-operating-leverage.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/cost-structure-operating-leverage.md)
 
 <!-- Generated from published notebook Markdown. -->

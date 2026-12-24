@@ -22,7 +22,7 @@ NB-A01 · Agent 时代的基本面投资 · 修订于 2026-11-29
 
 相关词条
 
-[存款、货币基金与短债](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-U)
+[存款、货币基金与短债](https://ou-liu-redsugar.com/zh/notebook/#topic-U)
 
 #### 债券
 
@@ -40,7 +40,7 @@ NB-A01 · Agent 时代的基本面投资 · 修订于 2026-11-29
 
 相关词条
 
-[债券的现金流与收益](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-R)； [信用、违约与偿债能力](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-R)
+[债券的现金流与收益](https://ou-liu-redsugar.com/zh/notebook/#topic-R)； [信用、违约与偿债能力](https://ou-liu-redsugar.com/zh/notebook/#topic-R)
 
 #### 股票与非上市股权
 
@@ -58,7 +58,7 @@ NB-A01 · Agent 时代的基本面投资 · 修订于 2026-11-29
 
 相关词条
 
-[股票、公司与股价](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/)； [股东回报：分红、回购与增发](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/)
+[股票、公司与股价](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/)； [股东回报：分红、回购与增发](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/)
 
 #### 房地产
 
@@ -76,7 +76,7 @@ NB-A01 · Agent 时代的基本面投资 · 修订于 2026-11-29
 
 相关词条
 
-[房地产、租金与持有成本](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-X)
+[房地产、租金与持有成本](https://ou-liu-redsugar.com/zh/notebook/#topic-X)
 
 #### 商品与黄金
 
@@ -94,7 +94,7 @@ NB-A01 · Agent 时代的基本面投资 · 修订于 2026-11-29
 
 相关词条
 
-[商品、黄金与回报来源](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-X)； [实物资产、基金与期货的持有差别](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-X)
+[商品、黄金与回报来源](https://ou-liu-redsugar.com/zh/notebook/#topic-X)； [实物资产、基金与期货的持有差别](https://ou-liu-redsugar.com/zh/notebook/#topic-X)
 
 #### 数字资产
 
@@ -112,7 +112,7 @@ NB-A01 · Agent 时代的基本面投资 · 修订于 2026-11-29
 
 相关词条
 
-[永续合约的价格锚定与资金费](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-L)； [合约计价与完整持有结果](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-L)（相关工具）
+[永续合约的价格锚定与资金费](https://ou-liu-redsugar.com/zh/notebook/#topic-L)； [合约计价与完整持有结果](https://ou-liu-redsugar.com/zh/notebook/#topic-L)（相关工具）
 
 #### 外币
 
@@ -130,7 +130,7 @@ NB-A01 · Agent 时代的基本面投资 · 修订于 2026-11-29
 
 相关词条
 
-[存款、货币基金与短债](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-U)； [复利、通胀与机会成本](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/)
+[存款、货币基金与短债](https://ou-liu-redsugar.com/zh/notebook/#topic-U)； [复利、通胀与机会成本](https://ou-liu-redsugar.com/zh/notebook/compounding-inflation-opportunity-cost/)
 
 ### 基金与合约
 
@@ -150,7 +150,7 @@ NB-A01 · Agent 时代的基本面投资 · 修订于 2026-11-29
 
 相关词条
 
-[指数、基金与 ETF](https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/)； [基金跟踪与投资者回报](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-V)
+[指数、基金与 ETF](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/)； [基金跟踪与投资者回报](https://ou-liu-redsugar.com/zh/notebook/#topic-V)
 
 #### REITs
 
@@ -168,7 +168,7 @@ REITs（房地产投资信托）提供参与经营性房地产或房地产融资
 
 相关词条
 
-[房地产、租金与持有成本](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-X)； [指数、基金与 ETF](https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/)
+[房地产、租金与持有成本](https://ou-liu-redsugar.com/zh/notebook/#topic-X)； [指数、基金与 ETF](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/)
 
 #### 期权
 
@@ -186,7 +186,7 @@ REITs（房地产投资信托）提供参与经营性房地产或房地产融资
 
 相关词条
 
-[期权权利、盈亏与退出](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-G)
+[期权权利、盈亏与退出](https://ou-liu-redsugar.com/zh/notebook/#topic-G)
 
 #### 期货
 
@@ -204,7 +204,7 @@ REITs（房地产投资信托）提供参与经营性房地产或房地产融资
 
 相关词条
 
-[个股期货、股票永续与代币化股票](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-K)； [保证金、对冲与期间现金](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)
+[个股期货、股票永续与代币化股票](https://ou-liu-redsugar.com/zh/notebook/#topic-K)； [保证金、对冲与期间现金](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/)
 
 #### 永续合约
 
@@ -222,7 +222,7 @@ REITs（房地产投资信托）提供参与经营性房地产或房地产融资
 
 相关词条
 
-[永续合约的价格锚定与资金费](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-L)
+[永续合约的价格锚定与资金费](https://ou-liu-redsugar.com/zh/notebook/#topic-L)
 
 #### 预测市场
 
@@ -240,7 +240,7 @@ REITs（房地产投资信托）提供参与经营性房地产或房地产融资
 
 相关词条
 
-[事件合约与概率报价](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-H)
+[事件合约与概率报价](https://ou-liu-redsugar.com/zh/notebook/#topic-H)
 
 这些资产和工具的现金流和风险结构各不相同。无论持有哪一种，算清一笔投资的真实结果，都要把期间落袋的现金、手里剩余资产的价值和最初的投入放在一起，并扣除相应的费用。[^returns]
 
@@ -250,6 +250,6 @@ REITs（房地产投资信托）提供参与经营性房地产或房地产融资
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/#nb-a01-assets) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/investment-returns.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/investment-returns.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/investment-returns/#nb-a01-assets) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/investment-returns.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/investment-returns.md)
 
 <!-- Generated from published notebook Markdown. -->

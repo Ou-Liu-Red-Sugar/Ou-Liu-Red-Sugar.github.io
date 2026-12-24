@@ -4,14 +4,14 @@
 
 Entry: zh-debt-financing-cash-troughs | Node: NB-E05 | Language: zh | Editorial revision: 2026-12-08
 
-[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/debt-financing-cash-troughs.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
+[网页原文](https://ou-liu-redsugar.com/zh/notebook/debt-financing-cash-troughs/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/debt-financing-cash-troughs.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
 ## 按节读取
 
-- [总债务、净债务与表外刚性义务](https://ou-liu-red-sugar.github.io/agent/zh/read/debt-financing-cash-troughs/nb-e05-debt-structure.md)
-- [两把偿债标尺：净债务／EBITDA 与 EBIT 利息保障倍数](https://ou-liu-red-sugar.github.io/agent/zh/read/debt-financing-cash-troughs/nb-e05-solvency-ratios.md)
-- [债务到期墙、循环信贷与现金低谷](https://ou-liu-red-sugar.github.io/agent/zh/read/debt-financing-cash-troughs/nb-e05-cash-trough.md)
-- [净现金与高杠杆的分叉：MSFT FY26 对照 BA FY24–FY25](https://ou-liu-red-sugar.github.io/agent/zh/read/debt-financing-cash-troughs/nb-e05-real-cases.md)
+- [总债务、净债务与表外刚性义务](https://ou-liu-redsugar.com/agent/zh/read/debt-financing-cash-troughs/nb-e05-debt-structure.md)
+- [两把偿债标尺：净债务／EBITDA 与 EBIT 利息保障倍数](https://ou-liu-redsugar.com/agent/zh/read/debt-financing-cash-troughs/nb-e05-solvency-ratios.md)
+- [债务到期墙、循环信贷与现金低谷](https://ou-liu-redsugar.com/agent/zh/read/debt-financing-cash-troughs/nb-e05-cash-trough.md)
+- [净现金与高杠杆的分叉：MSFT FY26 对照 BA FY24–FY25](https://ou-liu-redsugar.com/agent/zh/read/debt-financing-cash-troughs/nb-e05-real-cases.md)
 
 单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
@@ -297,7 +297,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Shared notation and writing conventions
 数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+[Notation and units](https://ou-liu-redsugar.com/agent/zh/notation.md)
 
 ## Required readings and runtime protocol
 ```json
@@ -401,8 +401,8 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Related entries
-- [三张财报与经营活动](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/)
-- [投资期限与现金需要](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/)
-- [股东回报：分红、回购与增发](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/)
-- [亏损、波动与持有能力](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)
-- [信用与尾部风险对冲](https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/)
+- [三张财报与经营活动](https://ou-liu-redsugar.com/zh/notebook/three-financial-statements/)
+- [投资期限与现金需要](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/)
+- [股东回报：分红、回购与增发](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/)
+- [亏损、波动与持有能力](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)
+- [信用与尾部风险对冲](https://ou-liu-redsugar.com/zh/notebook/credit-tail-risk-hedging/)

@@ -46,6 +46,6 @@ MES 则放在期货分部，需要留出履约保证金，并结算持有期间�
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/#nb-b03-margin) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/settlement-margin-cash.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/settlement-margin-cash.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/#nb-b03-margin) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/settlement-margin-cash.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/settlement-margin-cash.md)
 
 <!-- Generated from published notebook Markdown. -->

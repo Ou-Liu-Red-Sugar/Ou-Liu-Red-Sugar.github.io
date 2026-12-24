@@ -36,6 +36,6 @@ NB-I01 · Agent 协作分工：机制判断与事实核对 · 修订于 2026-12-
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/agent-collaboration-judgment-verification/#nb-i01-cutoff-quality) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/agent-collaboration-judgment-verification.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/agent-collaboration-judgment-verification.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/agent-collaboration-judgment-verification/#nb-i01-cutoff-quality) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/agent-collaboration-judgment-verification.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/agent-collaboration-judgment-verification.md)
 
 <!-- Generated from published notebook Markdown. -->

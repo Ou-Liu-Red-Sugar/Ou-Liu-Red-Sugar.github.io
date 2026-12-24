@@ -26,6 +26,6 @@ NB-S02 · 股东回报：分红、回购与增发 · 修订于 2026-11-26
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-price) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/shareholder-returns-buybacks-issuance.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/shareholder-returns-buybacks-issuance.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-price) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/shareholder-returns-buybacks-issuance.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/shareholder-returns-buybacks-issuance.md)
 
 <!-- Generated from published notebook Markdown. -->

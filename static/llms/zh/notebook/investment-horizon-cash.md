@@ -2,13 +2,13 @@
 
 从用钱的时间出发，按用途给资金分层，用 VOO 在 2022 年的下跌比较预留现金、被迫卖出与借钱周转。
 
-网页 / HTML: [投资期限与现金需要](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/)
+网页 / HTML: [投资期限与现金需要](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-26
 
 ## 用钱的时间与投资期限 {#nb-a02-horizon}
 
-[《复利、通胀与机会成本》](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/)比较过同一笔 10,000 美元在 2023 年 6 月到 2024 年 6 月间的三种安排：保留现金仍是 10,000 美元，持有到期的短期国债约为 10,523 美元，持有 VOO 并把分红继续投入则约为 12,444 美元。可只要把起点往前挪一年半，结果就大不一样了：2021 年底把 10,000 美元买成 VOO，到 2022 年底，连同分红也只剩约 8,183 美元，跌去了约 18%。[^voo-data]
+[《复利、通胀与机会成本》](https://ou-liu-redsugar.com/zh/notebook/compounding-inflation-opportunity-cost/)比较过同一笔 10,000 美元在 2023 年 6 月到 2024 年 6 月间的三种安排：保留现金仍是 10,000 美元，持有到期的短期国债约为 10,523 美元，持有 VOO 并把分红继续投入则约为 12,444 美元。可只要把起点往前挪一年半，结果就大不一样了：2021 年底把 10,000 美元买成 VOO，到 2022 年底，连同分红也只剩约 8,183 美元，跌去了约 18%。[^voo-data]
 
 如果这笔钱原本就留着在 2022 年底支付 10,000 美元，比如一笔已经确定的学费，到了付款日，手头就会缺约 1,817 美元。VOO 在 2015 年底到 2025 年底的十年里，含分红的复合年化回报约为 14.8%，可这对一年后就要付款的人帮助不大：付款那天的市场价格是多少，手里的份额就只能换回多少。相比之下，短期国债在买入时就写明了到期收回的金额；只要到期日早于付款日，到那天能拿到多少钱便心里有底。
 
@@ -42,7 +42,7 @@ VOO 从 2015 年底约 157 美元上升到 2025 年底约 623 美元（调整后
 
 持有五年：横轴同样是买入日期，从 2015 年 12 月 30 日到 2020 年 12 月 31 日，2021 年以后买入的还不满五年。1,261 个买入日全部以上涨结束，最低是 2018 年 3 月 12 日 买入，+51.1%。
 
-**每个交易日算一次：在这天按调整后收盘价买入，取一年或五年后首个交易日的调整后收盘价比较，含分红，不计税费。[每日输入](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-daily.csv)。**
+**每个交易日算一次：在这天按调整后收盘价买入，取一年或五年后首个交易日的调整后收盘价比较，含分红，不计税费。[每日输入](https://ou-liu-redsugar.com/notebook/compounding/voo-daily.csv)。**
 
 这样一来，资金分层就有了具体的落脚点：近期支出和备用金放在能按时、按确定金额取回的地方，比如现金、存款，或到期日与付款日相匹配的短期国债；能够安心放上几年的钱，才适合投入股票和股票基金。
 
@@ -84,9 +84,9 @@ VOO 从 2015 年底约 157 美元上升到 2025 年底约 623 美元（调整后
 
 **指示条表示付款日金额的可预期程度；暖褐标签标出股票变现中容易漏算的 T+1 交收与转出银行等待环节。**
 
-最后一行里，还藏着一段很容易漏算的时间。[《报价、订单与实际成交》](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/)介绍过，美国多数证券交易按 T+1 交收：周五卖出 VOO，要到下周一才完成交收，之后再把资金从券商账户转到银行，还要按账户和银行的流程排队处理。如果付款日就在周一，等到周五才卖股票，时间就已经来不及了。因此，凡是打算靠卖出资产来付款，都要把卖出、交收和银行转账的时间一并留出来。[^settlement]，[^cash-account]
+最后一行里，还藏着一段很容易漏算的时间。[《报价、订单与实际成交》](https://ou-liu-redsugar.com/zh/notebook/quotes-orders-execution/)介绍过，美国多数证券交易按 T+1 交收：周五卖出 VOO，要到下周一才完成交收，之后再把资金从券商账户转到银行，还要按账户和银行的流程排队处理。如果付款日就在周一，等到周五才卖股票，时间就已经来不及了。因此，凡是打算靠卖出资产来付款，都要把卖出、交收和银行转账的时间一并留出来。[^settlement]，[^cash-account]
 
-债券和期权这类合约，自身还约定了付息、到期或行权付款的日期，持有它们时也要把这些节点放进同一张时间表；具体怎样计算，留给按需专题[《债券的现金流与收益》](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-R)和[《期权权利、盈亏与退出》](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-G)。
+债券和期权这类合约，自身还约定了付息、到期或行权付款的日期，持有它们时也要把这些节点放进同一张时间表；具体怎样计算，留给按需专题[《债券的现金流与收益》](https://ou-liu-redsugar.com/zh/notebook/#topic-R)和[《期权权利、盈亏与退出》](https://ou-liu-redsugar.com/zh/notebook/#topic-G)。
 
 ## 被迫卖出的代价 {#nb-a02-forced}
 
@@ -136,9 +136,9 @@ VOO 含分红，美元
 
 手里同时有几项投资时，还要留意各笔收付款的时间能不能错开。要是几笔大开销凑在差不多的时候，而投资回款全排在后面，手头一下子就会紧起来；万一几笔持仓又在同一波行情里一起下跌，想靠卖股票凑钱更会左右为难。提前留出一笔现金，既能顶住已经定下来的付款、缓冲回款晚到，真遇上好机会或需要调仓时，手里也更有回旋余地。
 
-钱的期限排妥以后，长期持仓在途中依然会遇到账面亏损。下一篇[《亏损、波动与持有能力》](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)从亏损后的回本预期讲起，结合经营前景、当前价格以及现金和杠杆条件，看怎样判断是否继续持有。
+钱的期限排妥以后，长期持仓在途中依然会遇到账面亏损。下一篇[《亏损、波动与持有能力》](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)从亏损后的回本预期讲起，结合经营前景、当前价格以及现金和杠杆条件，看怎样判断是否继续持有。
 
-[^voo-data]: [Yahoo Finance：VOO 历史行情](https://finance.yahoo.com/quote/VOO/history/)，读取于 2026-09-26，采用调整后收盘价（含分红与拆股调整）。2021-12-31、2022-12-30、2023-12-29、2025-12-31 的调整后收盘价分别为 409.54、335.11、423.32、623.34 美元；2022 年 1 月 3 日的高点与 10 月 12 日的低点分别为 412.05、311.01 美元，2023-12-13 回到 417.41 美元；2020 年 2 月 19 日与 3 月 23 日分别为 282.47、186.45 美元，8 月 10 日回到 282.90 美元。[每日输入](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-daily.csv)供复算。
+[^voo-data]: [Yahoo Finance：VOO 历史行情](https://finance.yahoo.com/quote/VOO/history/)，读取于 2026-09-26，采用调整后收盘价（含分红与拆股调整）。2021-12-31、2022-12-30、2023-12-29、2025-12-31 的调整后收盘价分别为 409.54、335.11、423.32、623.34 美元；2022 年 1 月 3 日的高点与 10 月 12 日的低点分别为 412.05、311.01 美元，2023-12-13 回到 417.41 美元；2020 年 2 月 19 日与 3 月 23 日分别为 282.47、186.45 美元，8 月 10 日回到 282.90 美元。[每日输入](https://ou-liu-redsugar.com/notebook/compounding/voo-daily.csv)供复算。
 [^settlement]: [SEC：New “T+1” Settlement Cycle – What Investors Need To Know](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin)，2024-03-27，What is Settlement?。这里采用美国通常证券交易的交收周期，不推广到所有市场。
 [^cash-account]: [Fidelity：About Your Account](https://www.fidelity.com/trading/faqs-about-account) 与 [Trading Restrictions](https://www.fidelity.com/trading/faqs-trading-restrictions)，现金账户已交收资金、可交易与可提款余额的不同用途。
 [^margin]: [FINRA：Brokerage Accounts](https://www.finra.org/investors/investing/investment-accounts/brokerage-accounts)，Margin Requirements、Firm Practices、Know Before You Trade。

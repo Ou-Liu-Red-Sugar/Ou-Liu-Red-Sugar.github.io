@@ -2,13 +2,13 @@
 
 拆穿直接套用历史或同业估值倍数的利率与资本密集度幻觉；将路径企业价值分解为存量资产寿命期现金流、竞争优势期再投资超额价值与稳态终值边界，用近期国债曲线衔接稳态利率、S&P 500 隐含风险溢价与非价格相对风险系数 λ 构建分阶段折现率，并把隐含 P/E 与 EV/NOPAT 严格留作输出核验。
 
-网页 / HTML: [价值构成、分阶段折现率与倍数反推](https://ou-liu-red-sugar.github.io/zh/notebook/value-composition-staged-discount-multiples/)
+网页 / HTML: [价值构成、分阶段折现率与倍数反推](https://ou-liu-redsugar.com/zh/notebook/value-composition-staged-discount-multiples/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-29
 
 日常股票讨论里最省事的估值办法，是算出明年每股收益，再乘上一个“过去十年平均 25 倍 P/E”或“同业平均 15 倍 EV/EBITDA”得出目标价。这套捷径把估值倍数当成了脱离宏观利率与资产寿命独立存在的常数：一旦无风险利率从零利率时代抬升三百多个基点，或者企业为了保住市场份额不得不加大重资产投入、缩短设备折旧年限，照搬旧倍数就会把原本亏钱的买卖算成便宜货。
 
-承接[《盈利质量与可比口径》](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)的税后经营利润清洗、[《资本配置、激励与每股结果》](https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/)的增量投入资本回报率（ROIIC）、[《竞争、定价权与替代》](https://ou-liu-red-sugar.github.io/zh/notebook/competition-pricing-power-substitution/)的竞争优势期，以及上一篇[《业务路径、关键驱动与余量》](https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/)锁定的 1–3 年经营路径，本篇回答怎样把每一条路径上的经营现金流折算成企业价值（EV）：拆清三层价值来源、搭起不依赖股价历史波动回归的分阶段折现率，最后把估值倍数放回它真正该待的位置——输出结果的反推体检表。
+承接[《盈利质量与可比口径》](https://ou-liu-redsugar.com/zh/notebook/earnings-quality-comparability/)的税后经营利润清洗、[《资本配置、激励与每股结果》](https://ou-liu-redsugar.com/zh/notebook/capital-allocation-incentives-per-share/)的增量投入资本回报率（ROIIC）、[《竞争、定价权与替代》](https://ou-liu-redsugar.com/zh/notebook/competition-pricing-power-substitution/)的竞争优势期，以及上一篇[《业务路径、关键驱动与余量》](https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/)锁定的 1–3 年经营路径，本篇回答怎样把每一条路径上的经营现金流折算成企业价值（EV）：拆清三层价值来源、搭起不依赖股价历史波动回归的分阶段折现率，最后把估值倍数放回它真正该待的位置——输出结果的反推体检表。
 
 ## 为什么历史与同业倍数不能直接当估值输入 {#nb-f03-multiple-trap}
 
@@ -219,7 +219,7 @@ AMZN：反推倍数穿透前置折旧的静态假象
 
 **把折现结果翻译成隐含倍数，既能拦住自身终值假设失控，也能一眼读懂现价倍数背后的真实赌注。**
 
-拿到各条路径的企业级内在价值（EV）之后，距离普通股股东真正能装进口袋的每股价值还隔着整张资产负债表与融资契约——债务本金、金融子公司负债、表外未起租租约、扩产期外部发债或增发稀释，将在下一篇[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)逐一完成桥接。
+拿到各条路径的企业级内在价值（EV）之后，距离普通股股东真正能装进口袋的每股价值还隔着整张资产负债表与融资契约——债务本金、金融子公司负债、表外未起租租约、扩产期外部发债或增发稀释，将在下一篇[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)逐一完成桥接。
 
 [^mauboussin-roic]: Michael J. Mauboussin & Dan Callahan，[Return on Invested Capital: How to Calculate ROIC and Handle Common Issues](https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_returnoninvestedcapital.pdf)，Morgan Stanley Investment Management，关于 NOPAT、ROIIC 与稳态估值倍数恒等式的推导。
 [^amzn-fy25]: Amazon.com, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm)，2026-02-06 提交，Note 1 部分服务器与网络设备折旧年限缩短至 5 年。

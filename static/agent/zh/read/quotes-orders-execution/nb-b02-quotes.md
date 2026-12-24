@@ -2,7 +2,7 @@
 
 NB-B02 · 报价、订单与实际成交 · 修订于 2026-11-28
 
-[《指数、基金与 ETF》](https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/#nb-v01-trading)里默认那 10,000 美元按一个价格买到了 VOO；真到下单那一刻，实际成交价取决于市场上此刻有谁愿意接手、愿意出什么价。2015 年 8 月 24 日美股开盘后几分钟里，同样跟踪 S&P 500 的 iShares Core S&P 500 ETF（IVV）成交价一度跌穿前日收盘 20% 以上，而按成分股实时价估算的 SPDR S&P 500 ETF Trust（SPY）净值最多只跌约 8%，9:43 左右 IVV 便恢复到与其他 S&P 500 产品一致的价位。[^aug24]
+[《指数、基金与 ETF》](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/#nb-v01-trading)里默认那 10,000 美元按一个价格买到了 VOO；真到下单那一刻，实际成交价取决于市场上此刻有谁愿意接手、愿意出什么价。2015 年 8 月 24 日美股开盘后几分钟里，同样跟踪 S&P 500 的 iShares Core S&P 500 ETF（IVV）成交价一度跌穿前日收盘 20% 以上，而按成分股实时价估算的 SPDR S&P 500 ETF Trust（SPY）净值最多只跌约 8%，9:43 左右 IVV 便恢复到与其他 S&P 500 产品一致的价位。[^aug24]
 
 同一组股票，开盘几分钟里的最低点
 
@@ -34,6 +34,6 @@ Last 只记录过去，定不了下一笔买卖的价格；8 月 24 日开盘前
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/#nb-b02-quotes) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/quotes-orders-execution.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/quotes-orders-execution.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/quotes-orders-execution/#nb-b02-quotes) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/quotes-orders-execution.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/quotes-orders-execution.md)
 
 <!-- Generated from published notebook Markdown. -->

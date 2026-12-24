@@ -58,6 +58,6 @@ Amazon（AMZN）与 Caterpillar（CAT）在 2026 年三季报披露的两组账�
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/#nb-f02-anchor-backlog) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/business-paths-drivers-remainder.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/business-paths-drivers-remainder.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/#nb-f02-anchor-backlog) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/business-paths-drivers-remainder.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/business-paths-drivers-remainder.md)
 
 <!-- Generated from published notebook Markdown. -->

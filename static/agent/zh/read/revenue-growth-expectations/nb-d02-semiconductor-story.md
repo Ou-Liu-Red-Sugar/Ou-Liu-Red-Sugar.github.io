@@ -2,7 +2,7 @@
 
 NB-D02 · 收入增长与市场预期 · 修订于 2026-11-28
 
-读半导体公司的收入增长，最危险的捷径是把所有产品加总成“出货台数”或“芯片颗数”。前篇[半导体四层产业链图](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-semi-chain)已经区分了设计、代工与设备三层，落到年度增幅上，**代际结构迁移**与**系统配套率提升**的威力远大于单纯出货量变化。[^asml-20f]，[^nvda]，[^mrvl]
+读半导体公司的收入增长，最危险的捷径是把所有产品加总成“出货台数”或“芯片颗数”。前篇[半导体四层产业链图](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-semi-chain)已经区分了设计、代工与设备三层，落到年度增幅上，**代际结构迁移**与**系统配套率提升**的威力远大于单纯出货量变化。[^asml-20f]，[^nvda]，[^mrvl]
 
 半导体与硬件：结构迁移（ASML）与整柜配套爆发（NVDA）
 
@@ -36,6 +36,6 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-semiconductor-story) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/revenue-growth-expectations.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/#nb-d02-semiconductor-story) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/revenue-growth-expectations.md)
 
 <!-- Generated from published notebook Markdown. -->

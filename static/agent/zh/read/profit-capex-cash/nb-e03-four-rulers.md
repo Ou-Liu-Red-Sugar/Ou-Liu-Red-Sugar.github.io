@@ -18,11 +18,11 @@ NB-E03 · 利润、资本开支与现金 · 修订于 2026-12-08
 \text{EBITDA} = \text{EBIT} + \text{折旧与摊销（D\&A）}.
 \]
 
-**EBITDA**（Earnings Before Interest, Taxes, Depreciation and Amortization）在 EBIT 基础上加回全部折旧与摊销，量的是付息、交税与资本开支前的毛现金规模。当需要撇开跨国折旧政策差异、加回轻资产并购遗留的历史摊销，或作短期偿债杠杆参照（见[《债务、融资与现金低谷》](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/)）时，它有实用价值。
+**EBITDA**（Earnings Before Interest, Taxes, Depreciation and Amortization）在 EBIT 基础上加回全部折旧与摊销，量的是付息、交税与资本开支前的毛现金规模。当需要撇开跨国折旧政策差异、加回轻资产并购遗留的历史摊销，或作短期偿债杠杆参照（见[《债务、融资与现金低谷》](https://ou-liu-redsugar.com/zh/notebook/debt-financing-cash-troughs/)）时，它有实用价值。
 
 EBITDA 的陷阱是把年年重置的设备磨损当成不算成本。Warren Buffett 在 2000 年股东信里举了 FlightSafety 的例子——当年投入 2.72 亿美元添置飞行模拟器，几乎每年都要花掉等同折旧的现金才能原地不退步——随后反问：“难道管理层以为资本开支是牙仙付钱吗？”（“does management think the tooth fairy pays for capital expenditures?”）[^buffett-2000]
 
-三年后的股东大会上，Warren Buffett 再次点名电信业曾借 EBITDA 掩盖巨额资本吞噬，Charlie Munger 随即补刀：在演示材料里看到 EBITDA，直接替换成“bullshit earnings”就能看懂真相。[^munger-2003] 至于管理层再加回股权激励与重组费造出的 **Adjusted EBITDA**，留到[《盈利质量与可比口径》](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)拆解。
+三年后的股东大会上，Warren Buffett 再次点名电信业曾借 EBITDA 掩盖巨额资本吞噬，Charlie Munger 随即补刀：在演示材料里看到 EBITDA，直接替换成“bullshit earnings”就能看懂真相。[^munger-2003] 至于管理层再加回股权激励与重组费造出的 **Adjusted EBITDA**，留到[《盈利质量与可比口径》](https://ou-liu-redsugar.com/zh/notebook/earnings-quality-comparability/)拆解。
 
 ### 3. FCF（自由现金流）
 
@@ -70,7 +70,7 @@ CFO **1,829 亿** 含预收与股权激励（SBC）
 
 **点击切换 MSFT FY2026 尺子落差与四把尺子边界。对比轻资产 KO，剔除一次性尾款后 FCF 占 EBITDA 高达 76.7%。**
 
-跨国比较 FCF 时，还要留意会计准则对利息归类的差别：US GAAP 把实付利息计入经营现金流，美股常见的 CFO − CapEx 属于扣完债息的股权口径；采用 IFRS 的公司（如 TSMC）常将已付利息列在融资活动、已收利息列在投资活动，且 **2027-01-01 强制生效的 IFRS 18／HKFRS 18**（配套修订 IAS 7／HKAS 7）将取消一般企业的利息分类选择权，统一锁定已付利息与股息入筹资（CFF）、已收利息与股息入投资（CFI）并规定间接法 CFO 改从标准化“营业利润”起步（实务中另须区分两组口径并关注 2027 新规：第一，严格定义下的 EBIT 为税前利润加回利息费用，当公司存在大额联营收益或公允价值重估损益时——如 KO FY2025 录得 20.31 亿美元联营收益，MSFT FY2026 录得 106.97 亿美元其他净收益——该口径会明显偏离 Operating Income，比较主业通常以 Operating Income 近似 EBIT。第二，无杠杆企业自由现金流 FCFF ＝ EBIT × (1 − 税率) ＋ D&A − CapEx − ΔNWC，供债权人与股东共享；而 CFO − CapEx 属于扣息后的股权口径。TSMC FY2025 现金流量表将已付利息 19,129 M 新台币列在融资活动、已收利息 98,955 M 新台币列在投资活动，与美股比对 FCF 须先对齐利息口径。第三，美股 **US GAAP ASU 2024-03**（利润表费用分拆 DISE，2027 财年起对公众企业生效）将强制在附注拆出营业成本与费用中的折旧、无形资产摊销、员工薪酬与存货采购，IFRS 18 则强制审计调节管理层自定义指标如 Adjusted EBITDA，三地制度分界见[《会计的边界、账簿流转与三地体制总图》](https://ou-liu-red-sugar.github.io/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-three-jurisdictions)）。[^tsmc-20f]，[^ko-fy25]
+跨国比较 FCF 时，还要留意会计准则对利息归类的差别：US GAAP 把实付利息计入经营现金流，美股常见的 CFO − CapEx 属于扣完债息的股权口径；采用 IFRS 的公司（如 TSMC）常将已付利息列在融资活动、已收利息列在投资活动，且 **2027-01-01 强制生效的 IFRS 18／HKFRS 18**（配套修订 IAS 7／HKAS 7）将取消一般企业的利息分类选择权，统一锁定已付利息与股息入筹资（CFF）、已收利息与股息入投资（CFI）并规定间接法 CFO 改从标准化“营业利润”起步（实务中另须区分两组口径并关注 2027 新规：第一，严格定义下的 EBIT 为税前利润加回利息费用，当公司存在大额联营收益或公允价值重估损益时——如 KO FY2025 录得 20.31 亿美元联营收益，MSFT FY2026 录得 106.97 亿美元其他净收益——该口径会明显偏离 Operating Income，比较主业通常以 Operating Income 近似 EBIT。第二，无杠杆企业自由现金流 FCFF ＝ EBIT × (1 − 税率) ＋ D&A − CapEx − ΔNWC，供债权人与股东共享；而 CFO − CapEx 属于扣息后的股权口径。TSMC FY2025 现金流量表将已付利息 19,129 M 新台币列在融资活动、已收利息 98,955 M 新台币列在投资活动，与美股比对 FCF 须先对齐利息口径。第三，美股 **US GAAP ASU 2024-03**（利润表费用分拆 DISE，2027 财年起对公众企业生效）将强制在附注拆出营业成本与费用中的折旧、无形资产摊销、员工薪酬与存货采购，IFRS 18 则强制审计调节管理层自定义指标如 Adjusted EBITDA，三地制度分界见[《会计的边界、账簿流转与三地体制总图》](https://ou-liu-redsugar.com/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-three-jurisdictions)）。[^tsmc-20f]，[^ko-fy25]
 
 [^buffett-2000]: Warren Buffett，[2000 年 Berkshire Hathaway 股东信](https://www.berkshirehathaway.com/2000ar/2000letter.html)，2001-02-28，FlightSafety 2.72 亿美元模拟器资本开支与 Full and Fair Reporting 一节“tooth fairy”原话。
 
@@ -84,6 +84,6 @@ CFO **1,829 亿** 含预收与股权激励（SBC）
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/#nb-e03-four-rulers) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/profit-capex-cash.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/profit-capex-cash.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/profit-capex-cash/#nb-e03-four-rulers) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/profit-capex-cash.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/profit-capex-cash.md)
 
 <!-- Generated from published notebook Markdown. -->

@@ -45,6 +45,6 @@ NB-D04 · 竞争、定价权与替代 · 修订于 2026-11-29
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/competition-pricing-power-substitution/#nb-d04-switching-selfbuild) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/competition-pricing-power-substitution.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/competition-pricing-power-substitution.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/competition-pricing-power-substitution/#nb-d04-switching-selfbuild) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/competition-pricing-power-substitution.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/competition-pricing-power-substitution.md)
 
 <!-- Generated from published notebook Markdown. -->

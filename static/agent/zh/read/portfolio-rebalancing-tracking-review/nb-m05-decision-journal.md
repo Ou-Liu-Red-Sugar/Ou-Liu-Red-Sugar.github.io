@@ -34,10 +34,10 @@ NB-M05 · 组合再平衡、持续跟踪与复盘 · 修订于 2026-12-02
 
 **每隔一至三年再把事前日志里的经营预期同实际兑现的财报结果对账，才能持续打磨真正站得住脚的组合能力。**
 
-到了这一步，从资金期限、单家企业生意与财报、多路径估值到真实账户的组合筛选、两层防线与再平衡，整套基本面投资骨架已经全部合拢。可真正要把这套方法落到几十家上下游企业、每季度上百份 SEC 申报与电话会原件的持续跟踪上，纯靠人工翻表很快会撞上带宽天花板。进入最后卷七的第一篇[《Agent 协作分工：机制判断与事实核对》](https://ou-liu-red-sugar.github.io/zh/notebook/agent-collaboration-judgment-verification/)，我们来看怎样把广谱原件检索与算术验算安全地交给 Agent 与确定性程序，而把商业机制判断牢牢留在研究者手里。
+到了这一步，从资金期限、单家企业生意与财报、多路径估值到真实账户的组合筛选、两层防线与再平衡，整套基本面投资骨架已经全部合拢。可真正要把这套方法落到几十家上下游企业、每季度上百份 SEC 申报与电话会原件的持续跟踪上，纯靠人工翻表很快会撞上带宽天花板。进入最后卷七的第一篇[《Agent 协作分工：机制判断与事实核对》](https://ou-liu-redsugar.com/zh/notebook/agent-collaboration-judgment-verification/)，我们来看怎样把广谱原件检索与算术验算安全地交给 Agent 与确定性程序，而把商业机制判断牢牢留在研究者手里。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-rebalancing-tracking-review/#nb-m05-decision-journal) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/portfolio-rebalancing-tracking-review.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/portfolio-rebalancing-tracking-review.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/portfolio-rebalancing-tracking-review/#nb-m05-decision-journal) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/portfolio-rebalancing-tracking-review.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/portfolio-rebalancing-tracking-review.md)
 
 <!-- Generated from published notebook Markdown. -->

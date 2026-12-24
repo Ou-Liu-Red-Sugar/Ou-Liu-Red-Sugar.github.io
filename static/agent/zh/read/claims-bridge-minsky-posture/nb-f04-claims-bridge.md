@@ -4,7 +4,7 @@ NB-F04 · 索取权桥接、Minsky 融资姿态与普通股所得 · 修订于 2
 
 两家经营侧企业价值（EV）完全相同的公司，落到普通股每股内在价值时，却可能差出几成。原因出在企业价值与普通股股东之间隔着一整张资产负债表与融资契约：债务本金、融资租赁、金融子公司负债、未起租的长期合约，以及在亏损或扩产期低价增发的股本，都会改写普通股最终分到的份额。
 
-承接[《分部、共同成本与合并》](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/)的母子公司拆分、[《债务、融资与现金低谷》](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/)的到期墙分析，以及上一篇[《价值构成、分阶段折现率与倍数反推》](https://ou-liu-red-sugar.github.io/zh/notebook/value-composition-staged-discount-multiples/)得出的路径企业价值，本篇将企业价值向普通股的桥接走到底：清点表内外索取权、测算双口径 Minsky 融资姿态，并沿净股数路径核定每股所得。
+承接[《分部、共同成本与合并》](https://ou-liu-redsugar.com/zh/notebook/segments-shared-costs-consolidation/)的母子公司拆分、[《债务、融资与现金低谷》](https://ou-liu-redsugar.com/zh/notebook/debt-financing-cash-troughs/)的到期墙分析，以及上一篇[《价值构成、分阶段折现率与倍数反推》](https://ou-liu-redsugar.com/zh/notebook/value-composition-staged-discount-multiples/)得出的路径企业价值，本篇将企业价值向普通股的桥接走到底：清点表内外索取权、测算双口径 Minsky 融资姿态，并沿净股数路径核定每股所得。
 
 先用一家 **1,000 元、10 股的小工厂**把整座索取权桥走通一遍：假设按上篇折现算出工厂全部经营资产值 **1,000 元**（企业价值 EV），账上趴着 **150 元**闲置现金，同时欠银行 **250 元**借款、签了折现值 **100 元**的厂房融资租约。卖掉工厂后先还债和租约，归普通股股东净得的权益价值是 \(1,000 + 150 - 250 - 100 = 800\) 元，分摊到 10 股为 **80 元/股**；若低谷期现金告急、被迫按 **40 元/股**折价增发 2 股救援股（募资 80 元入账、总股数涨至 12 股），每股净得立刻被稀释至 \((800 + 80) / 12 = 73.3\) **元**。上市公司报表只是把这个四抽屉算盘放大到了百亿美元级别。
 
@@ -59,6 +59,6 @@ Cat Financial 独立计价，不混债
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/#nb-f04-claims-bridge) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/claims-bridge-minsky-posture.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/claims-bridge-minsky-posture.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/#nb-f04-claims-bridge) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/claims-bridge-minsky-posture.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/claims-bridge-minsky-posture.md)
 
 <!-- Generated from published notebook Markdown. -->

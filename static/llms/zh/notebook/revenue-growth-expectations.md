@@ -2,13 +2,13 @@
 
 拆开销量、净价、客户和产品组合，用真实业绩与预测市场辨认增长预期，再从股价反推所需收入，交给经营证据检验。
 
-网页 / HTML: [收入增长与市场预期](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/)
+网页 / HTML: [收入增长与市场预期](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-28
 
 收入增长，可能因为卖得更多，也可能因为卖得更贵。Coca-Cola（KO）在 2025 年第二季度的报表净营收同比增长 1%，全球标准箱销量却下降 1%。收入在涨、销量在跌，不把增长拆开，根本看不清多出来的钱究竟靠什么撑着。[^ko-growth]
 
-[《客户、产品与收费方式》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/)拆清了八类生意谁买单、怎么收费。收入一旦开始变化，接下来就要追问增长的质量与延续性：究竟是真实用量扩张、结构上移，还是仅仅受惠于发货时点、折扣回补或并购并表？真到买卖决策时，还要把经营拆解拿去跟公开预期门槛对表，再从眼前股价反推出公司需要交出怎样的成绩单。
+[《客户、产品与收费方式》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/)拆清了八类生意谁买单、怎么收费。收入一旦开始变化，接下来就要追问增长的质量与延续性：究竟是真实用量扩张、结构上移，还是仅仅受惠于发货时点、折扣回补或并购并表？真到买卖决策时，还要把经营拆解拿去跟公开预期门槛对表，再从眼前股价反推出公司需要交出怎样的成绩单。
 
 ## 销量、净价与产品组合 {#nb-d02-drivers}
 
@@ -34,7 +34,7 @@ A 款，每件 10 元 B 款，每件 20 元
 
 ## 消费品与零售：销量与组合 {#nb-d02-consumer-story}
 
-拆消费品牌与零售商的收入变化，要先核对三条分界线：**批发与直营渠道**、**上游出货与终端动销**，以及**老店可比销售与新店／会费增量**。前篇[《消费品与零售》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-consumer-flow)已经拆开了 NKE 与 WMT 的收费结构，把它们拉进两期对比，差异立刻显现。[^nke]，[^ko-growth]，[^wmt]
+拆消费品牌与零售商的收入变化，要先核对三条分界线：**批发与直营渠道**、**上游出货与终端动销**，以及**老店可比销售与新店／会费增量**。前篇[《消费品与零售》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-consumer-flow)已经拆开了 NKE 与 WMT 的收费结构，把它们拉进两期对比，差异立刻显现。[^nke]，[^ko-growth]，[^wmt]
 
 消费品与零售：渠道量价、发货时点与老店拆解（2025）
 
@@ -81,7 +81,7 @@ WMT U.S. 净销售
 
 ## 软件与云服务：新增客户与原有客户 {#nb-d02-software-story}
 
-软件与云服务的增长来自两头：新客户买进来了没有，老客户花得比去年多了没有。按席位收费的办公软件看付费许可与套餐升级（参考前篇[席位与用量双轨图](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-software-flow)），按用量计费的云数据平台则看同一群老客的实际消耗扩张。[^snow]，[^msft-fy26]
+软件与云服务的增长来自两头：新客户买进来了没有，老客户花得比去年多了没有。按席位收费的办公软件看付费许可与套餐升级（参考前篇[席位与用量双轨图](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-software-flow)），按用量计费的云数据平台则看同一群老客的实际消耗扩张。[^snow]，[^msft-fy26]
 
 软件与云服务：老客留存口径错位（SNOW）与席位／云分化（MSFT）
 
@@ -107,7 +107,7 @@ Snowflake（SNOW）的净收入留存率（NRR）125%，打包反映了选定老
 
 ## 互联网平台与广告：交易与收费 {#nb-d02-platform-story}
 
-平台流量涨上去以后，要沿着收费层逐一拆解：搜索广告拆**付费点击量 × 平均单次点击收入（CPC）**，电商平台拆**成交件数与履约／广告渗透率**，再回查广告主获客账本确认这轮增长是需求变旺还是获客变贵。前篇[《互联网平台与广告》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-platform-flow)已画出 AMZN、BKNG 与 GOOGL 的资金链，这里直接落到 2025 年的变动上。[^alphabet]，[^amzn-fy25]，[^bkng]
+平台流量涨上去以后，要沿着收费层逐一拆解：搜索广告拆**付费点击量 × 平均单次点击收入（CPC）**，电商平台拆**成交件数与履约／广告渗透率**，再回查广告主获客账本确认这轮增长是需求变旺还是获客变贵。前篇[《互联网平台与广告》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-platform-flow)已画出 AMZN、BKNG 与 GOOGL 的资金链，这里直接落到 2025 年的变动上。[^alphabet]，[^amzn-fy25]，[^bkng]
 
 互联网平台与广告：搜索量价乘积与增长质量核验（2025）
 
@@ -153,7 +153,7 @@ GOOGL 的拆解给出了一个极好的核对示范：付费点击 +6% 乘以平
 
 ## 半导体与硬件：交付量与产品结构 {#nb-d02-semiconductor-story}
 
-读半导体公司的收入增长，最危险的捷径是把所有产品加总成“出货台数”或“芯片颗数”。前篇[半导体四层产业链图](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-semi-chain)已经区分了设计、代工与设备三层，落到年度增幅上，**代际结构迁移**与**系统配套率提升**的威力远大于单纯出货量变化。[^asml-20f]，[^nvda]，[^mrvl]
+读半导体公司的收入增长，最危险的捷径是把所有产品加总成“出货台数”或“芯片颗数”。前篇[半导体四层产业链图](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-semi-chain)已经区分了设计、代工与设备三层，落到年度增幅上，**代际结构迁移**与**系统配套率提升**的威力远大于单纯出货量变化。[^asml-20f]，[^nvda]，[^mrvl]
 
 半导体与硬件：结构迁移（ASML）与整柜配套爆发（NVDA）
 
@@ -181,7 +181,7 @@ NVDA FY2026 的数据中心爆发则展示了另一层结构杠杆：从单卡�
 
 ## 工业设备与工程服务：订单与履约 {#nb-d02-industrial-story}
 
-工业与工程公司最常让新手困惑的现象，是“订单没跌、在手积压还在涨，当期收入却跌了”。原因在于新签合同、在手待履约（Backlog）与当期完工确认分属三个时间节点；只要大项目施工或现场土建延后几周，收入就会滑进下一季度。前篇[OTIS 利润翻转图](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-industrial-flow)已经表明九成利润藏在服务里，拆增长时自然要把新设备与服务彻底拆开。[^otis]，[^otis-call]
+工业与工程公司最常让新手困惑的现象，是“订单没跌、在手积压还在涨，当期收入却跌了”。原因在于新签合同、在手待履约（Backlog）与当期完工确认分属三个时间节点；只要大项目施工或现场土建延后几周，收入就会滑进下一季度。前篇[OTIS 利润翻转图](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-industrial-flow)已经表明九成利润藏在服务里，拆增长时自然要把新设备与服务彻底拆开。[^otis]，[^otis-call]
 
 工业设备与工程服务：新梯订单错位与服务存量双推（OTIS 2025）
 
@@ -215,7 +215,7 @@ OTIS 服务 94.4 亿美元（有机 +5% · 在保梯约 250 万台，池子 +4%�
 
 ## 医药与医疗服务：采用与支付 {#nb-d02-healthcare-story}
 
-医疗行业内部的三类生意，拆解收入增长时要换三套尺子：创新药看**新药临床爬坡能否跑赢老药专利悬崖（LOE）**，手术机器人看**手术量带动的高频耗材复购**，医院连锁则看**诊疗当量与支付方结构**（对应前篇[医疗渠道与支付错配图](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-healthcare-flow)）。[^jnj]，[^isrg]，[^hca]
+医疗行业内部的三类生意，拆解收入增长时要换三套尺子：创新药看**新药临床爬坡能否跑赢老药专利悬崖（LOE）**，手术机器人看**手术量带动的高频耗材复购**，医院连锁则看**诊疗当量与支付方结构**（对应前篇[医疗渠道与支付错配图](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-healthcare-flow)）。[^jnj]，[^isrg]，[^hca]
 
 医药与医疗服务：三种生意的增长方程（2025）
 
@@ -269,7 +269,7 @@ ISRG 2025：da Vinci 手术超 310 万例（+18%）与 Ion +51% 带动总收 +20
 
 ## 银行、支付与保险：规模与收费 {#nb-d02-finance-story}
 
-比较金融业务的收入增长，第一步是沿着前篇[资金规模与收入对照图](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-finance-flow)的边界，把**表内本金／支付流水／签单保费**同**损益表确认收入**的转换时间差对齐。2025 年三家龙头的真实转换桥摆在一起，就能看出为什么不能拿规模增速直接预测当季收入。[^jpm]，[^visa]，[^chubb]
+比较金融业务的收入增长，第一步是沿着前篇[资金规模与收入对照图](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-finance-flow)的边界，把**表内本金／支付流水／签单保费**同**损益表确认收入**的转换时间差对齐。2025 年三家龙头的真实转换桥摆在一起，就能看出为什么不能拿规模增速直接预测当季收入。[^jpm]，[^visa]，[^chubb]
 
 金融业收入增长：规模基数怎样落进损益表（2025）
 
@@ -301,11 +301,11 @@ Chubb：一张 10 月生效的 1,200 美元年单怎样跨年确认
 
 **点击切换银行、支付与财险视角（金额以美元计）。数据来自 JPM 2025 年报、V FY2025 10-K 与 CB 2025 年报及全年业绩公告。**
 
-三类金融账单里各藏着一个反直觉机制：银行在利率下行阶段，即便利息收入微降，只要存款与批发融资成本降得更快，净利息收入照样增长；支付网络的服务费按**上一季度**名义支付额计费，且大客户谈判拉高了客户激励（+14% 跑赢净收入 +11%），研究费率弹性时必须盯着激励占毛收入的比例；财险则因签单保费要沿 12 个月保障期逐月赚取，涨价周期里已赚保费往往滞后于签单增速。想进一步深挖保险浮存金、准备金释放与综合成本率拆解，可直接进入专题[《保险业：浮存金、综合成本率与准备金》](https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/#nb-n08-combined-ratio)。
+三类金融账单里各藏着一个反直觉机制：银行在利率下行阶段，即便利息收入微降，只要存款与批发融资成本降得更快，净利息收入照样增长；支付网络的服务费按**上一季度**名义支付额计费，且大客户谈判拉高了客户激励（+14% 跑赢净收入 +11%），研究费率弹性时必须盯着激励占毛收入的比例；财险则因签单保费要沿 12 个月保障期逐月赚取，涨价周期里已赚保费往往滞后于签单增速。想进一步深挖保险浮存金、准备金释放与综合成本率拆解，可直接进入专题[《保险业：浮存金、综合成本率与准备金》](https://ou-liu-redsugar.com/zh/notebook/industry-insurance-float/#nb-n08-combined-ratio)。
 
 ## 能源与原材料：销量、售价与服务 {#nb-d02-energy-story}
 
-能源板块的收入增长常出现两极画面：上游资源商辛辛苦苦把产量拉高，只要油价掉头向下，报表收入照样缩水；中游管网即便客户输送量翻倍，账单也未必跟着翻倍。结合前篇[三条能源盈利曲线](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-energy-flow)，把 XOM 2025 年报与 KMI 旗下管输协议并列，原因一目了然。[^xom]，[^xom-10k]，[^kmi]，[^wic]
+能源板块的收入增长常出现两极画面：上游资源商辛辛苦苦把产量拉高，只要油价掉头向下，报表收入照样缩水；中游管网即便客户输送量翻倍，账单也未必跟着翻倍。结合前篇[三条能源盈利曲线](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-energy-flow)，把 XOM 2025 年报与 KMI 旗下管输协议并列，原因一目了然。[^xom]，[^xom-10k]，[^kmi]，[^wic]
 
 能源与原材料：油价弹性（XOM）vs 固定预留费托底（KMI WIC）
 
@@ -336,7 +336,7 @@ XOM 2025：产量上升盖不住油价走弱
 
 回到开篇 KO 2025 年第二季度的案例：报表净营收仅增 1%，剔除 −3% 汇率拖累及结构变动后的**有机收入**实为 +5%，其中价格与组合（`price/mix`）贡献 +6%，浓缩液与标准箱销量双双小幅回落 −1%。[^ko-growth]
 
-![KO 2025年第二季度报告净营收增长1%、有机收入增长5%、price/mix增长6%，浓缩液销量和标准箱销量均下降1%；不同指标分别比较。](https://ou-liu-red-sugar.github.io/notebook/revenue-growth/ko-growth.svg?v=20261126)
+![KO 2025年第二季度报告净营收增长1%、有机收入增长5%、price/mix增长6%，浓缩液销量和标准箱销量均下降1%；不同指标分别比较。](https://ou-liu-redsugar.com/notebook/revenue-growth/ko-growth.svg?v=20261126)
 
 **KO 2025 年第二季度。报表收入、有机收入及量价指标按各自定义列示；横向比较方向与幅度。**
 
@@ -386,7 +386,7 @@ MRVL FY2027 第一季度数据中心收入两项 Polymarket 门槛合约对照�
 
 这两组价格取自财报前一日同一时刻的历史成交序列，直观标出了门槛每抬高 0.5 亿美元时市场过线把握的衰减（观察时点为 2026-05-26 16:00:04 UTC 官方历史序列，未还原当时盘口买卖价差与深度，不视作可即时成交价；两道门槛可同时成立，并非互斥区间；结算按官方原始金额判定）。[^pm-history]
 
-![2026年3月5日MRVL给出公司展望，5月26日记录数据中心收入门槛的预测市场事前价格，5月27日报告实际收入18.327亿美元，两项门槛均未超过。](https://ou-liu-red-sugar.github.io/notebook/revenue-growth/mrvl-expectations.svg?v=20261126)
+![2026年3月5日MRVL给出公司展望，5月26日记录数据中心收入门槛的预测市场事前价格，5月27日报告实际收入18.327亿美元，两项门槛均未超过。](https://ou-liu-redsugar.com/notebook/revenue-growth/mrvl-expectations.svg?v=20261126)
 
 **先留档事前指引与事件报价，再与财报公布后的同口径实数对照。**
 
@@ -427,11 +427,11 @@ R_{\mathrm{要求}}=\frac{PN}{Mm}.
 
 只需改变 PE、净利率或股数中的任意一项条件，反推出来的收入增长要求就会大幅移动（DBS 报告未在该处完整界定其 forward PE 的盈利期间，本篇限定为 2026 全年可比口径，不用于复刻报告目标价；计算采用 129.58 ÷ 480.62 的精确净利率，股数维持 2025 年稀释加权平均股数）。在下方推演器里拖动滑块就能切身体会：单凭一个 78.76 美元的股价，解不出增长率、利润率与估值倍数三个未知数。
 
-固定净利率与股数、只把 PE 从 26 倍压到 22 倍，KO 需要增长约 19.2% 才能托住当前股价；若市场给到 30 倍，哪怕收入回落约 12.6% 也能站稳。需特别注意两点现实边界：其一，这里展示的是纯代数敏感度，真实市场里市盈率与增速高度正向联动，收入下滑逾一成时估值通常会同步压缩而非逆势涨到 30 倍；其二，这套单年 `EPS × PE` 反推只适用于盈利稳定的成熟企业，对前置研发或尚未规模化盈利的成长股，须改用多期稳态利润率与现金流折现反推（见卷五[《价值构成、分阶段折现率与倍数反推》](https://ou-liu-red-sugar.github.io/zh/notebook/value-composition-staged-discount-multiples/)）。反推的价值是把不同估值假设对应的经营成绩单摊到桌面上，不用去猜唯一市场共识，交给前面拆过的销量、净价、渠道与留存证据逐条检验。
+固定净利率与股数、只把 PE 从 26 倍压到 22 倍，KO 需要增长约 19.2% 才能托住当前股价；若市场给到 30 倍，哪怕收入回落约 12.6% 也能站稳。需特别注意两点现实边界：其一，这里展示的是纯代数敏感度，真实市场里市盈率与增速高度正向联动，收入下滑逾一成时估值通常会同步压缩而非逆势涨到 30 倍；其二，这套单年 `EPS × PE` 反推只适用于盈利稳定的成熟企业，对前置研发或尚未规模化盈利的成长股，须改用多期稳态利润率与现金流折现反推（见卷五[《价值构成、分阶段折现率与倍数反推》](https://ou-liu-redsugar.com/zh/notebook/value-composition-staged-discount-multiples/)）。反推的价值是把不同估值假设对应的经营成绩单摊到桌面上，不用去猜唯一市场共识，交给前面拆过的销量、净价、渠道与留存证据逐条检验。
 
 ## 从增长到盈利 {#nb-d02-next}
 
-MRVL 提醒我们高增长不等于跑赢预期门槛，KO 反推又把增长要求绑到了净利率与股数之上。要检验账面确认的收入最终有没有变成利润与到账现金，必须打通公司的整套会计账本。下一篇[《三张财报与经营活动》](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/)就沿同一段经营过程贯通利润表、资产负债表与现金流量表，补齐分析营运资本、资本开支与成本结构的底座。
+MRVL 提醒我们高增长不等于跑赢预期门槛，KO 反推又把增长要求绑到了净利率与股数之上。要检验账面确认的收入最终有没有变成利润与到账现金，必须打通公司的整套会计账本。下一篇[《三张财报与经营活动》](https://ou-liu-redsugar.com/zh/notebook/three-financial-statements/)就沿同一段经营过程贯通利润表、资产负债表与现金流量表，补齐分析营运资本、资本开支与成本结构的底座。
 
 [^ko-growth]: [The Coca-Cola Company — Second Quarter 2025 Earnings Release](https://www.coca-colacompany.com/content/dam/corporate/us/en/media-center/Coca-Cola-2025-Q2-Earnings-Release-Full-Release-7.22.25.pdf)。PDF p1、p3、p5、p8、p15、p25；全球报表 +1%、有机 +5%（price/mix +6%、浓缩液 −1%、标准箱 −1%），亚太标准箱 −3% 与浓缩液 −5%。
 [^nke]: [NIKE FY2025 Form 10-K — Consolidated Operating Results](https://www.sec.gov/Archives/edgar/data/320187/000032018725000047/nke-20250531.htm)。财年截至 2025-05-31；批发 277.6→258.8 亿（−7%／剔汇率 −6%）、NIKE Direct 215.2→187.8 亿（−13%／剔汇率 −12%，数字 −20%）、鞋类销量 −8% 及均价拖累约 3 pct。

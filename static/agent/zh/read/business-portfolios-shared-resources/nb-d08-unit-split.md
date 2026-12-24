@@ -4,7 +4,7 @@ NB-D08 · 业务集合与共享资源 · 修订于 2026-11-29
 
 二级市场习惯给每只股票贴上一张单一主题标签——把重型机械龙头当成“AI 发电股”，或把零售与云巨头当成纯算力标的，再给整家公司的合并盈利套上同一个高景气估值倍数。可打开年报就会看到，绝大多数成熟上市公司都是一组**周期位置、资本密度与竞争壁垒截然不同的业务集合**。
 
-承接开篇[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)“先拆出一项主业，再放回公司整体”的脉络，以及[《成本结构与经营杠杆》](https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/)与[《技术创新与商业化》](https://ou-liu-red-sugar.github.io/zh/notebook/tech-innovation-commercialization/)的分析工具，本篇作为卷三经营侧的收束篇，解决进入合并财务报表前的最后一道实务问题：怎样把一家复杂集团拆成可独立推演的经济单元，同时守住金融子公司隔离与底层共享资源的边界。
+承接开篇[《Agent 时代的基本面投资》](https://ou-liu-redsugar.com/zh/notebook/investment-returns/)“先拆出一项主业，再放回公司整体”的脉络，以及[《成本结构与经营杠杆》](https://ou-liu-redsugar.com/zh/notebook/cost-structure-operating-leverage/)与[《技术创新与商业化》](https://ou-liu-redsugar.com/zh/notebook/tech-innovation-commercialization/)的分析工具，本篇作为卷三经营侧的收束篇，解决进入合并财务报表前的最后一道实务问题：怎样把一家复杂集团拆成可独立推演的经济单元，同时守住金融子公司隔离与底层共享资源的边界。
 
 拆分一家多业务公司时，第一步不能直接照搬管理层新闻稿里的分部大标题，而要按**谁在买单（需求驱动）**与**靠什么履约（专用产能或网络）**重新划定经济分析单元。只要两块业务面对不同的宏观周期、或者一块靠卖硬件一次结清而另一块靠二十年维保收租，混在一条收入曲线里外推就会掩盖真实的拐点。
 
@@ -38,6 +38,6 @@ NB-D08 · 业务集合与共享资源 · 修订于 2026-11-29
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/business-portfolios-shared-resources/#nb-d08-unit-split) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/business-portfolios-shared-resources.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/business-portfolios-shared-resources.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/business-portfolios-shared-resources/#nb-d08-unit-split) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/business-portfolios-shared-resources.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/business-portfolios-shared-resources.md)
 
 <!-- Generated from published notebook Markdown. -->

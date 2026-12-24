@@ -62,6 +62,6 @@ HPC 58% · ≤7nm 74% · CapEx 409 亿美元
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-semiconductor-story) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/customers-products-pricing.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/customers-products-pricing.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-semiconductor-story) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/customers-products-pricing.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/customers-products-pricing.md)
 
 <!-- Generated from published notebook Markdown. -->

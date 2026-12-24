@@ -2,7 +2,7 @@
 
 从一笔 100 股 AAPL 的持仓出发，理解股权份额、分红、股价与市值，再看拆股、分拆和存托凭证怎样改变持有的形式。
 
-网页 / HTML: [股票、公司与股价](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/)
+网页 / HTML: [股票、公司与股价](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-26
 
@@ -18,7 +18,7 @@
 
 持有 100 股 AAPL：按 2025 年 4 月 18 日约 149.36 亿股在外普通股计算，约占其中的 1.49 亿分之一；2025 年 5 月每股分红 0.26 美元，100 股税前收到 26 美元；按 2025 年 4 月 25 日收盘价 209.28 美元计算，持仓市值为 20,928 美元。
 
-股东看重的当然不只是已经发到手的分红。买 AAPL 产品的人越来越多、产品一直有竞争力时，生意就有机会继续往上走；反过来，一旦需求转弱、竞争加剧，盈利也会跟着承压。公司怎样使用赚到的钱——继续投入业务，还是拿出更多资金回报股东——同样关系到持有这些股份以后能得到什么。公司的业务、盈利能力、竞争地位和资金使用，以及由此形成的经营前景，合起来就是我们要研究的基本面；抱着买入公司一部分的眼光看股票，基本面自然成为判断投资价值的出发点，[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)正是从这里讲起。
+股东看重的当然不只是已经发到手的分红。买 AAPL 产品的人越来越多、产品一直有竞争力时，生意就有机会继续往上走；反过来，一旦需求转弱、竞争加剧，盈利也会跟着承压。公司怎样使用赚到的钱——继续投入业务，还是拿出更多资金回报股东——同样关系到持有这些股份以后能得到什么。公司的业务、盈利能力、竞争地位和资金使用，以及由此形成的经营前景，合起来就是我们要研究的基本面；抱着买入公司一部分的眼光看股票，基本面自然成为判断投资价值的出发点，[《Agent 时代的基本面投资》](https://ou-liu-redsugar.com/zh/notebook/investment-returns/)正是从这里讲起。
 
 ## 股价、股数与市值 {#nb-s01-price}
 
@@ -44,7 +44,7 @@
 
 股价来自买卖双方的成交，而读到同一份财报，投资者常常看法不一。NVIDIA（NVDA）在 2024 年 5 月公布，上一财季的收入已经达到约 260 亿美元。看好业务与盈利继续增长的人愿意出更高的价，对增长预期较谨慎的人出价就会低一些。不过判断今后的经营，单看收入还不够，还得接着了解需求来自哪里、成本和费用有多少，以及这份增长能否持续。[^nvda-results]
 
-交易也不全由对公司的看法驱动，投资者还得安排自己的资金。即使对公司经营的看法分毫未变，等到一笔既定付款临近，也可能需要卖出股票准备现金，[《投资期限与现金需要》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/)会专门讨论这类安排。这些判断加上各自的资金需要，决定了每个人愿意在什么价位买入或卖出；买卖双方在同一个价格上达成一致，就成交了一笔，市场上也就有了最新的成交价。
+交易也不全由对公司的看法驱动，投资者还得安排自己的资金。即使对公司经营的看法分毫未变，等到一笔既定付款临近，也可能需要卖出股票准备现金，[《投资期限与现金需要》](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/)会专门讨论这类安排。这些判断加上各自的资金需要，决定了每个人愿意在什么价位买入或卖出；买卖双方在同一个价格上达成一致，就成交了一笔，市场上也就有了最新的成交价。
 
 看一家公司时，不能只问生意好不好，还得同时问一句：按今天这个价格买进去，划算吗？持有期相同、未来拿到的分红和卖出价也一样时，起初买得越贵，最后落袋的回报就越低：
 
@@ -86,7 +86,7 @@ GE 八合一之后：这位股东持有 1 股，每股价格调整为 P 的八�
 
 ## 公司分拆 {#nb-s01-separation}
 
-拆股和并股只改变同一家公司的股份单位，公司分拆改变的则是业务归属。2023 年，GE 的医疗业务以 GE HealthCare（GEHC）独立上市；2024 年，GE Vernova（GEV）也完成分拆，留下的航空业务以 GE Aerospace（GE）继续经营。原 GE 股东在两次分拆中都按方案取得了新公司的股份，[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/#nb-a01-business)里的设备业务就来自其中的 GEV。[^ge-spinoffs]
+拆股和并股只改变同一家公司的股份单位，公司分拆改变的则是业务归属。2023 年，GE 的医疗业务以 GE HealthCare（GEHC）独立上市；2024 年，GE Vernova（GEV）也完成分拆，留下的航空业务以 GE Aerospace（GE）继续经营。原 GE 股东在两次分拆中都按方案取得了新公司的股份，[《Agent 时代的基本面投资》](https://ou-liu-redsugar.com/zh/notebook/investment-returns/#nb-a01-business)里的设备业务就来自其中的 GEV。[^ge-spinoffs]
 
 一位原 GE 股东持有的公司
 
@@ -136,7 +136,7 @@ GEV 分拆
 
 证券权益的记录方式也在变化。比如美国证券存管机构 DTC 在 2025 年 12 月 11 日公布了一项代币化试点方案，提出用区块链上的代币记录和转移证券权益（本方案记录的是参与者对 DTC 托管证券的权益；底层证券仍登记在其名义持有人 Cede & Co. 名下，适用的法律框架不因记录形式改变）。理解这项方案时，我们仍要看代币记录的是谁对哪些证券的权益。[^dtc]
 
-同一家公司的股份还可能分成不同类别，附带不同的权利；公司发行新股和股东之间转手，资金的去向也不一样。下一篇[《股票的类型、发行与交易形式》](https://ou-liu-red-sugar.github.io/zh/notebook/stock-types-issuance-trading/)就从这些差别讲起。
+同一家公司的股份还可能分成不同类别，附带不同的权利；公司发行新股和股东之间转手，资金的去向也不一样。下一篇[《股票的类型、发行与交易形式》](https://ou-liu-redsugar.com/zh/notebook/stock-types-issuance-trading/)就从这些差别讲起。
 
 [^stock]: [Investor.gov：Stocks](https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks)，What are stocks?；[Apple：Investor Relations FAQ](https://investor.apple.com/faq/)，Stock 部分。
 [^apple-business]: [Apple 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm)，Item 1 Business；[Apple 2025 财年第二季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/320193/000032019325000057/aapl-20250329.htm)，损益表。

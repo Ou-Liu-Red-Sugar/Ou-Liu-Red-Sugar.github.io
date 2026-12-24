@@ -18,9 +18,9 @@ Boeing FY2024–FY2025（M 美元）：2024 FCF −14,310，被迫于 2024 年 1
 
 这轮巨额融资帮 BA 跨过了 2024 年末的流动性悬崖，债务存量本身依然压在账上。2025 年主业自由现金流仍未转正，2026 年迎面又是一道 **83.5 亿美元**债墙（其中逾七成是 2.20%–2.50% 的低息旧债），每年逾 31 亿美元的利息与优先股息依旧沉重；老股东保住了公司存续，代价是把未来复苏后近五分之一的每股收益永久分给了 2024 年普通股增发资金。[^ba-10k]
 
-把上述偿债标尺与现金低谷合在一起，就可以借经济学家 Hyman Minsky 的三分法给**成熟期或背负刚性有息负债的非金融企业**定档，作为后续卷五估值桥接的共同语言：**对冲型**（Hedge）指内生现金流足以同时覆盖利息与当期到期本金（如净现金充裕的 MSFT）；**投机型**（Speculative）指现金流够付利息，但到期本金需要借新还旧（多数正常发债企业）；**庞氏型**（Ponzi）指连当期刚性本息与不可撤销租约都须依赖持续新增外部融资或变卖资产才能填平（如流动性收紧前的 WE，或陷入现金低谷时的 BA）——而以股权净现金跑道覆盖可裁量研发扩产、无近期刚性债墙的成长期企业，不应被机械归入庞氏型。同样地，BA 呈现的是低谷期被迫折价增发，若成长企业在景气高估值窗口主动股权融资或发行低息可转债提前备足安全垫，只要资金投向高于资本成本的项目，反而可能增厚每股价值（详见[《股东回报：分红、回购与增发》](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-price)）。这套三分法会在卷五[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)接进普通股稀释与融资窗口测算。
+把上述偿债标尺与现金低谷合在一起，就可以借经济学家 Hyman Minsky 的三分法给**成熟期或背负刚性有息负债的非金融企业**定档，作为后续卷五估值桥接的共同语言：**对冲型**（Hedge）指内生现金流足以同时覆盖利息与当期到期本金（如净现金充裕的 MSFT）；**投机型**（Speculative）指现金流够付利息，但到期本金需要借新还旧（多数正常发债企业）；**庞氏型**（Ponzi）指连当期刚性本息与不可撤销租约都须依赖持续新增外部融资或变卖资产才能填平（如流动性收紧前的 WE，或陷入现金低谷时的 BA）——而以股权净现金跑道覆盖可裁量研发扩产、无近期刚性债墙的成长期企业，不应被机械归入庞氏型。同样地，BA 呈现的是低谷期被迫折价增发，若成长企业在景气高估值窗口主动股权融资或发行低息可转债提前备足安全垫，只要资金投向高于资本成本的项目，反而可能增厚每股价值（详见[《股东回报：分红、回购与增发》](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-price)）。这套三分法会在卷五[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)接进普通股稀释与融资窗口测算。
 
-读 BA 的 FY2025 利润表时，还要警惕一个误导偿债判断的细节：账面营业利润看似转正至 **+4,281 M 美元**，仿佛足以覆盖当年利息；翻开现金流量表才会发现，其中包含 **9,672 M 美元**一次性资产处置收益，剔除后主业盈利与自由现金流均仍为负值。[^ba-10k] 怎样把一次性项目、非 GAAP 调整与经常性盈利拆干净，正是下一篇[《盈利质量与可比口径》](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)要解决的问题。
+读 BA 的 FY2025 利润表时，还要警惕一个误导偿债判断的细节：账面营业利润看似转正至 **+4,281 M 美元**，仿佛足以覆盖当年利息；翻开现金流量表才会发现，其中包含 **9,672 M 美元**一次性资产处置收益，剔除后主业盈利与自由现金流均仍为负值。[^ba-10k] 怎样把一次性项目、非 GAAP 调整与经常性盈利拆干净，正是下一篇[《盈利质量与可比口径》](https://ou-liu-redsugar.com/zh/notebook/earnings-quality-comparability/)要解决的问题。
 
 [^msft-10k]: Microsoft Corporation，[FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm)（2026-07-29 提交，截至 2026-06-30），Consolidated Balance Sheets、Other Income (Expense), Net、Note 10 Debt 与 Note 13 Leases（含 66,594 M 美元融资租赁、21,925 M 美元经营租赁及 3,291 亿美元未起租数据中心等租赁承诺）。
 
@@ -30,6 +30,6 @@ Boeing FY2024–FY2025（M 美元）：2024 FCF −14,310，被迫于 2024 年 1
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/#nb-e05-real-cases) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/debt-financing-cash-troughs.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/debt-financing-cash-troughs.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/debt-financing-cash-troughs/#nb-e05-real-cases) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/debt-financing-cash-troughs.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/debt-financing-cash-troughs.md)
 
 <!-- Generated from published notebook Markdown. -->

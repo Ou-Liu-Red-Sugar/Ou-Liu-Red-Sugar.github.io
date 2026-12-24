@@ -2,7 +2,7 @@
 
 NB-E05 · 债务、融资与现金低谷 · 修订于 2026-12-08
 
-在[《投资期限与现金需要》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/)里，个人把短期要付的钱投进波动资产，就可能在低点被迫卖出；上市公司面对的期限错配往往更剧烈。[《利润、资本开支与现金》](https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/)已经说明，建厂、扩产与备货总是先花现金、回报落在后面；[《分部、共同成本与合并》](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/)则指出，债务本息挂在总部层面，由全部业务共同承担。
+在[《投资期限与现金需要》](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/)里，个人把短期要付的钱投进波动资产，就可能在低点被迫卖出；上市公司面对的期限错配往往更剧烈。[《利润、资本开支与现金》](https://ou-liu-redsugar.com/zh/notebook/profit-capex-cash/)已经说明，建厂、扩产与备货总是先花现金、回报落在后面；[《分部、共同成本与合并》](https://ou-liu-redsugar.com/zh/notebook/segments-shared-costs-consolidation/)则指出，债务本息挂在总部层面，由全部业务共同承担。
 
 一旦经营现金还没兑现，企业却先撞上集中到期的债务、高额利息与刚性资本付款，哪怕长期生意依然赚钱，普通股股东也可能在低谷被迫承受大比例折价增发，甚至面临债务重组。
 
@@ -10,7 +10,7 @@ NB-E05 · 债务、融资与现金低谷 · 修订于 2026-12-08
 
 - **短期借款与一年内到期长期债务**（Short-Term Debt & Current Portion of Long-Term Debt）：包括商业票据、短期贷款，以及未来 12 个月内到期须清偿或续借的长期债券本金，后者一旦扎堆就会把偿债压力压进眼前四季。
 - **长期债务**（Long-Term Debt）：一年以上到期的企业债与银团贷款。主表通常列示扣除折价和发行费后的账面净额，而到期须按票面本金全额兑付，核对真实还款额要回债务附注里的到期表。
-- **租赁负债**（Operating & Finance Lease Liabilities）：自美国会计准则 ASC 842 与国际准则 IFRS 16（香港 HKFRS 16、中国大陆 CAS 21）实施后，一年以上租赁原则上均须折现上表，但常分散在“其他流动负债”“应计费用”或“其他非流动负债”里，略过附注就容易低估杠杆；跨法域对比时还要留意，IFRS 16／HKFRS 16／CAS 21 采取单一模型把全部租金拆成折旧与利息（自然抬高 EBITDA 与利息支出），而 US GAAP ASC 842 保留双模型、经营租赁仍以直线租金入营业费用（三地体制总图见[会计边界与三地准则](https://ou-liu-red-sugar.github.io/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-three-jurisdictions)，租赁单／双模型具体分录对照见[复式记账与科目设账](https://ou-liu-red-sugar.github.io/zh/accounting/double-entry-debits-credits-coa/#ac-02-fig-coa-sim)）。
+- **租赁负债**（Operating & Finance Lease Liabilities）：自美国会计准则 ASC 842 与国际准则 IFRS 16（香港 HKFRS 16、中国大陆 CAS 21）实施后，一年以上租赁原则上均须折现上表，但常分散在“其他流动负债”“应计费用”或“其他非流动负债”里，略过附注就容易低估杠杆；跨法域对比时还要留意，IFRS 16／HKFRS 16／CAS 21 采取单一模型把全部租金拆成折旧与利息（自然抬高 EBITDA 与利息支出），而 US GAAP ASC 842 保留双模型、经营租赁仍以直线租金入营业费用（三地体制总图见[会计边界与三地准则](https://ou-liu-redsugar.com/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-three-jurisdictions)，租赁单／双模型具体分录对照见[复式记账与科目设账](https://ou-liu-redsugar.com/zh/accounting/double-entry-debits-credits-coa/#ac-02-fig-coa-sim)）。
 - **表外刚性义务**（Off-Balance-Sheet Commitments）：包括已签约但机房或设备尚未交付起租的长期租赁承诺、无条件采购合约（Take-or-Pay）及对外担保，虽未进资产负债表数字，仍会按合约陆续流出真金白银。
 
 摸清总债务之后，再扣掉手头能自由调度的现金资产，才是**净债务**（Net Debt）：
@@ -21,7 +21,7 @@ NB-E05 · 债务、融资与现金低谷 · 修订于 2026-12-08
 
 两段刚走完的真实历史案例说明了忽略表外刚性义务与期限错配的代价：共享办公平台 **WeWork Inc.**（WE）在 FY2022 Form 10-K 资产负债表上背负 **16,496 M 美元**经营租赁负债，附注披露的未来未折现最低租赁承诺更达 **279 亿美元**，长期刚性租金与灵活短租收入的期限错配最终引发 2023 年 11 月 Chapter 11 破产重组；[^we-10k-22] 同年 3 月，**Silicon Valley Bank**（SIVB）则因把高集中度无保险活期存款配置进 **913 亿美元**长久期持有至到期（HTM）债券（2022 年末未实现亏损逾 **150 亿美元**），在加息与恐慌中遭遇单日 **420 亿美元**存款挤兑而于次日关闭。[^svb-fed]
 
-算减项时有一条硬边界：**受限现金**（Restricted Cash）不能算进来。托管保证金、偿债专户存款虽会并入现金流量表期末余额，企业却无法挪去偿还一般债务——如 **The Boeing Company**（BA）与 **AT&T Inc.**（T）2025 年末便分别剔除了 7.4 亿与 2.9 亿美元。[^ba-10k]，[^t-10k] 保守核对偿债余粮时，除按[会计主体边界](https://ou-liu-red-sugar.github.io/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-assumptions)区分母子公司法律隔离外，在法定受限现金之外还要留意四类隐性不可自由动用资金：维持日常运转的**最低营运现金与客户押金**、受汇回税或外汇管制约束的**跨境滞留现金**、躺在非全资控股子公司账上需与少数股东共享的现金，以及压力期变现存在折价的长期有价证券。 把三家公司的四层口径并排摊开，账面与真实的落差就很清楚：
+算减项时有一条硬边界：**受限现金**（Restricted Cash）不能算进来。托管保证金、偿债专户存款虽会并入现金流量表期末余额，企业却无法挪去偿还一般债务——如 **The Boeing Company**（BA）与 **AT&T Inc.**（T）2025 年末便分别剔除了 7.4 亿与 2.9 亿美元。[^ba-10k]，[^t-10k] 保守核对偿债余粮时，除按[会计主体边界](https://ou-liu-redsugar.com/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-assumptions)区分母子公司法律隔离外，在法定受限现金之外还要留意四类隐性不可自由动用资金：维持日常运转的**最低营运现金与客户押金**、受汇回税或外汇管制约束的**跨境滞留现金**、躺在非全资控股子公司账上需与少数股东共享的现金，以及压力期变现存在折价的长期有价证券。 把三家公司的四层口径并排摊开，账面与真实的落差就很清楚：
 
 债务与流动性的四层拆解：从账面净债务到表外承诺
 
@@ -61,6 +61,6 @@ Boeing（BA）FY2025（亿美元）：非受限现金及短投 294.0 亿（已�
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/#nb-e05-debt-structure) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/debt-financing-cash-troughs.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/debt-financing-cash-troughs.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/debt-financing-cash-troughs/#nb-e05-debt-structure) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/debt-financing-cash-troughs.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/debt-financing-cash-troughs.md)
 
 <!-- Generated from published notebook Markdown. -->

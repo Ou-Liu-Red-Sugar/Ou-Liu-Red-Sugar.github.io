@@ -47,6 +47,6 @@ BH Primary 商险 **95.8%** 赔付 66.9% + 费用 28.9% · 赚 7.9 亿
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/#nb-n08-combined) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/industry-insurance-float.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/industry-insurance-float.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/industry-insurance-float/#nb-n08-combined) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/industry-insurance-float.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/industry-insurance-float.md)
 
 <!-- Generated from published notebook Markdown. -->

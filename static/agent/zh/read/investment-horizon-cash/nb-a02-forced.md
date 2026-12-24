@@ -24,10 +24,10 @@ VOO 含分红，美元
 
 当然，预留现金也有自己的代价：假如 2022 年市场大涨，全部买入的做法多投了 2,000 美元，赚得反而更多。提前把现金留出来，换来的是付款那天不必看行情脸色——无论市场跌成什么样，要付的钱都在手边，长期投资的那部分仓位也不必在低点被迫卖出。
 
-[^voo-data]: [Yahoo Finance：VOO 历史行情](https://finance.yahoo.com/quote/VOO/history/)，读取于 2026-09-26，采用调整后收盘价（含分红与拆股调整）。2021-12-31、2022-12-30、2023-12-29、2025-12-31 的调整后收盘价分别为 409.54、335.11、423.32、623.34 美元；2022 年 1 月 3 日的高点与 10 月 12 日的低点分别为 412.05、311.01 美元，2023-12-13 回到 417.41 美元；2020 年 2 月 19 日与 3 月 23 日分别为 282.47、186.45 美元，8 月 10 日回到 282.90 美元。[每日输入](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-daily.csv)供复算。
+[^voo-data]: [Yahoo Finance：VOO 历史行情](https://finance.yahoo.com/quote/VOO/history/)，读取于 2026-09-26，采用调整后收盘价（含分红与拆股调整）。2021-12-31、2022-12-30、2023-12-29、2025-12-31 的调整后收盘价分别为 409.54、335.11、423.32、623.34 美元；2022 年 1 月 3 日的高点与 10 月 12 日的低点分别为 412.05、311.01 美元，2023-12-13 回到 417.41 美元；2020 年 2 月 19 日与 3 月 23 日分别为 282.47、186.45 美元，8 月 10 日回到 282.90 美元。[每日输入](https://ou-liu-redsugar.com/notebook/compounding/voo-daily.csv)供复算。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/#nb-a02-forced) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/investment-horizon-cash.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/investment-horizon-cash.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/#nb-a02-forced) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/investment-horizon-cash.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/investment-horizon-cash.md)
 
 <!-- Generated from published notebook Markdown. -->

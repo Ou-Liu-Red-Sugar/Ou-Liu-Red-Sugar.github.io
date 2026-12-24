@@ -44,6 +44,6 @@ ROE、ROIC 与 ROIIC 判别对照：ROE 适用金融业与低杠杆公司，警�
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/#nb-e07-roiic) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/capital-allocation-incentives-per-share.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/capital-allocation-incentives-per-share.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/capital-allocation-incentives-per-share/#nb-e07-roiic) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/capital-allocation-incentives-per-share.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/capital-allocation-incentives-per-share.md)
 
 <!-- Generated from published notebook Markdown. -->

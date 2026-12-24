@@ -2,7 +2,7 @@
 
 从业务与 Risk-Reward 建立组合，理解 beta 对冲的范围，由 Agent 结合市场状态比较期货、Put 与减持，再把保证金、盯市和交收接到现金安排。
 
-网页 / HTML: [保证金、对冲与期间现金](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)
+网页 / HTML: [保证金、对冲与期间现金](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-26
 
@@ -57,7 +57,7 @@ VOO 本身也持有 AMZN 和 GOOGL，增加这两只股票的直接持仓，会�
 股票
 估计口径
 
-![AMZN与VOO的日超额收益散点；beta约1.43，R平方约0.278](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/beta-default.svg?v=20261126)
+![AMZN与VOO的日超额收益散点；beta约1.43，R平方约0.278](https://ou-liu-redsugar.com/notebook/portfolio-hedging/beta-default.svg?v=20261126)
 
 历史 beta1.43
 
@@ -105,7 +105,7 @@ r_i-r_f=\alpha_i+\beta_i(r_m-r_f)+\varepsilon_i.
 
 alpha 是这套模型里的截距，残差 \(\varepsilon_i\) 则保留当期尚未由前两项解释的变化。在上述一年日频样本中，GOOGL 的截距约为每日 0.115%，AMZN 约为每日 −0.022%。这些数值描述的是那段历史，不能直接拿来填未来每天的收益；看到 GOOGL 跑赢以后，Agent 还要回到经营和价格资料，辨认其来源以及当前价格已经反映了多少。
 
-若要将超额收益与整体波动一起比较，可以接回[《复利、通胀与机会成本》](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/)中的 Sharpe。同一日频口径下，用样本平均超额收益除以其标准差，AMZN 约为 0.031，GOOGL 约为 0.098；两项都是日频数值，尚未年化。beta 描述市场联动，alpha 概括模型调整后的平均表现，Sharpe 则使用总波动评价超额收益。[^performance]
+若要将超额收益与整体波动一起比较，可以接回[《复利、通胀与机会成本》](https://ou-liu-redsugar.com/zh/notebook/compounding-inflation-opportunity-cost/)中的 Sharpe。同一日频口径下，用样本平均超额收益除以其标准差，AMZN 约为 0.031，GOOGL 约为 0.098；两项都是日频数值，尚未年化。beta 描述市场联动，alpha 概括模型调整后的平均表现，Sharpe 则使用总波动评价超额收益。[^performance]
 
 beta 降低多少，还不能直接告诉我们总波动会减少多少。一年样本里，两只股票与 VOO 的回归 \(R^2\) 都在 0.28 左右，也就是这条市场回归解释了约 28% 的样本超额收益方差。即使在同一样本内按拟合结果完全抵销市场分量，仍会留下约 72% 的方差，换算成标准差，降幅大约只有 15%。所以，管理市场联动以后，个股仍可能保留相当大的波动：
 
@@ -143,7 +143,7 @@ Put 提供另一种安排。这里使用 2026 年 12 月 18 日到期、行权�
 
 到期时，这张 Put 与 100 份 VOO 配在一起，为这部分持仓设下了保护：VOO 低于 685 美元后，进一步下跌由 Put 的到期所得抵补；高于行权价时，股票继续参与上涨，组合承担已经付出的权利金（只看这 100 份 VOO 和 1 张 Put，以本例买入价及另设的 1 美元期权费用计算，到期损益下限约为 −3,586 美元；其他税费、执行差异、股息和融资均不计入。本张期权是美式、实物交付。该保护针对 VOO，AMZN 与 GOOGL 的个股风险仍单独保留）。
 
-![100 份 VOO 在到期时的损益：直接持有与加买一张 685 美元 Put 的比较](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/payoff.svg?v=20261126)
+![100 份 VOO 在到期时的损益：直接持有与加买一张 685 美元 Put 的比较](https://ou-liu-redsugar.com/notebook/portfolio-hedging/payoff.svg?v=20261126)
 
 在到期之前，Put 需要按当时的标的价格、剩余期限和波动率估值。E 中的两张 MES 用来降低一部分共同市场暴露，Put 则保护 VOO 这部分持仓；每换一个情景，就要重新计算各项持仓的价值，才能算出整个组合的盈亏。
 
@@ -211,7 +211,7 @@ C 方案在上涨路径中的盯市结算与分部划转
 
 换到“先涨后跌”和“先跌后回升”，两条路径都以 VOO 下跌 5% 结束，其他股票、剩余期限和期权波动率的终点也保持相同。C 在两条路径的期末损益均约为 −4,122 美元，但先涨的路径中累计调入了约 5,328 美元，先跌的路径没有发生这项补入。终点结果相同，途中需要准备的钱仍然不同。
 
-如果要靠卖出股票补足现金，还得把[《报价、订单与实际成交》](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/)讲过的 T+1 交收时间算进去。若在本例报价所在的周五卖出 50 股 GOOGL，且之后没有额外假日，成交先确定约 17,190 美元价款，到周一才完成交收；这与当天买入后当天卖出的 T+0 回转交易不同，卖款何时能转入期货分部或银行，仍要结合账户的交收与付款安排（例如现金账户用已交收资金买入后当日卖出，与再拿未交收卖款买另一只证券并在付款资金交收前卖出，存在不同的付款条件；是否还有其他已交收资金也会影响判断。美国股票、ETF 和标准股票期权的通常交易交收按 T+1，期货盯市、期权行权及永续资金费分别依合约处理。图中的初始现金按各方案所需建仓交收已经完成的共同起点记录；此处单独说明之后调仓卖款的等待）。[^settlement]，[^cash-account]
+如果要靠卖出股票补足现金，还得把[《报价、订单与实际成交》](https://ou-liu-redsugar.com/zh/notebook/quotes-orders-execution/)讲过的 T+1 交收时间算进去。若在本例报价所在的周五卖出 50 股 GOOGL，且之后没有额外假日，成交先确定约 17,190 美元价款，到周一才完成交收；这与当天买入后当天卖出的 T+0 回转交易不同，卖款何时能转入期货分部或银行，仍要结合账户的交收与付款安排（例如现金账户用已交收资金买入后当日卖出，与再拿未交收卖款买另一只证券并在付款资金交收前卖出，存在不同的付款条件；是否还有其他已交收资金也会影响判断。美国股票、ETF 和标准股票期权的通常交易交收按 T+1，期货盯市、期权行权及永续资金费分别依合约处理。图中的初始现金按各方案所需建仓交收已经完成的共同起点记录；此处单独说明之后调仓卖款的等待）。[^settlement]，[^cash-account]
 
 ## 条件变化、方案取舍与基本面 {#nb-b03-decision}
 
@@ -299,14 +299,14 @@ VOO 100份 · AMZN 200股 · GOOGL 100股 · Put 0张 · MES空头 0张
 
 对本例而言，如果这一个月主要想减轻广泛市场风险、继续持有股票，并愿意支付约 1,038 美元的 Put 成本，E 就值得进一步比较：它在所列两种共同下行情景中提供了保护，在上涨路径末尾留足期货初始保证金后，还能留下约 29,901 美元现金，高于设定的 20,000 美元目标。若主要担忧 GOOGL 自身的业务兑现，B 则更直接地减少这项暴露。
 
-这些工具改变的是风险暴露与期间现金安排，持有或对冲的底子仍依赖对公司业务的判断。[《客户、产品与收费方式》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/)将从客户为什么付款、公司交付什么开始，展开收入背后的经营关系。
+这些工具改变的是风险暴露与期间现金安排，持有或对冲的底子仍依赖对公司业务的判断。[《客户、产品与收费方式》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/)将从客户为什么付款、公司交付什么开始，展开收入背后的经营关系。
 
-计算材料：[行情、持仓与设定](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/inputs.json) · [历史价格与 RF](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/history.csv) · [全部情景结果](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/calculation-results.csv) · [复算程序](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/model.py)。
+计算材料：[行情、持仓与设定](https://ou-liu-redsugar.com/notebook/portfolio-hedging/inputs.json) · [历史价格与 RF](https://ou-liu-redsugar.com/notebook/portfolio-hedging/history.csv) · [全部情景结果](https://ou-liu-redsugar.com/notebook/portfolio-hedging/calculation-results.csv) · [复算程序](https://ou-liu-redsugar.com/notebook/portfolio-hedging/model.py)。
 
 [^quotes]: [Yahoo Finance：VOO](https://finance.yahoo.com/quote/VOO/)、[AMZN](https://finance.yahoo.com/quote/AMZN/)、[GOOGL](https://finance.yahoo.com/quote/GOOGL/)、[MESZ26.CME](https://finance.yahoo.com/quote/MESZ26.CME/)；[Cboe VOO 期权快照](https://cdn.cboe.com/api/global/delayed_quotes/options/VOO.json)。正文使用 2026-09-25 13:06 EDT 分钟观察，Put 的实际成交发生于 13:06:43，当日仅成交 1 张；历史观察与模型情景的身份分别保留。
 [^amzn]: [Amazon Q2 2026 Results](https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Second-Quarter-Results/default.aspx?mode=light)，2026-07-30，季度分部表及过去十二个月现金流说明。
 [^googl]: [Alphabet Q2 2026 Earnings Release](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm)，资本付款、经营现金与融资；[2026-06-30 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000071/goog-20260630.htm)，财报页 11—12 的托管、TPU 与库存，页 27 的未投用资产。
-[^research]: [AMZN 与 GOOGL 演化路径与两层防线教学输入](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/research-snapshot.md)，列示非预设业务路径、非价格权重、显式余量与 9 月 25 日观察价位置；为教学示范输入，非发行人指引。
+[^research]: [AMZN 与 GOOGL 演化路径与两层防线教学输入](https://ou-liu-redsugar.com/notebook/portfolio-hedging/research-snapshot.md)，列示非预设业务路径、非价格权重、显式余量与 9 月 25 日观察价位置；为教学示范输入，非发行人指引。
 [^voo]: [Vanguard：VOO Portfolio Composition](https://investor.vanguard.com/investment-products/etfs/profile/voo#portfolio-composition)，基金穿透持股用于识别与直接持股的重叠；正文未采用一个未经同步核对的固定持仓百分比。
 [^beta-data]: [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html)，2026 年 8 月文件中的日频 RF；该文件将一月国库券利率折为日收益。股票总回报近似来自 Yahoo 调整收盘价，回归基准为 VOO，没有采用 French 市场因子替代 VOO。
 [^horizon]: [Handa、Kothari、Wasley，1989](https://doi.org/10.1016/0304-405X%2889%2990006-8)，收益间隔与 beta；[Chen、Lee、Shrestha，2004](https://ir.lib.nycu.edu.tw/server/api/core/bitstreams/35c195a6-adc8-4e07-8f16-132758488eb9/content)，正文 363—365 页的对冲期限与估计；[Engle，Dynamic Conditional Beta](https://www.frbsf.org/wp-content/uploads/Thu_1340_Engle.pdf)，第 1—5 页的条件协方差与时变参数。

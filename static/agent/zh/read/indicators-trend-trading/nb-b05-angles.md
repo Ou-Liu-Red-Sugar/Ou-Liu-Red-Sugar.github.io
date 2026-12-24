@@ -28,12 +28,12 @@ SPY 收盘价与布林带，美元
 
 覆盖时间越长的指标反应越慢，但也越不容易被一两天的杂波带偏；窗口越短的指标出手越快，假警报也跟着变多。一项研究用快慢两种动量信号把美国股市分成四种状态：慢的向上、快的也向上是牛市，慢的向上、快的向下是回调，两者都向下是熊市，慢的向下、快的向上是反弹。慢信号在拐点反应偏迟，快信号又常常误报，把两者混在一起的中速组合反而拿到了正的超额收益（研究中的慢信号和快信号分别是过去 12 个月和过去 1 个月的收益，按月调整；本文用的是日线指标，时间尺度短得多）。[^ghm]
 
-[^prices]: [Yahoo Finance：SPY 历史行情](https://finance.yahoo.com/quote/SPY/history/)，2020-01-02 至 2026-10-09 的日线开盘价、最高价、最低价、收盘价、成交量与分红，价格未按分红调整。指标从 2020 年 1 月 2 日起计算，正文采用 2022 年与 2026 年部分；[2026 年](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-2026-daily.csv)与 [2022 年](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-2022-daily.csv)的日线输入、指标与规则条件见数据表。
+[^prices]: [Yahoo Finance：SPY 历史行情](https://finance.yahoo.com/quote/SPY/history/)，2020-01-02 至 2026-10-09 的日线开盘价、最高价、最低价、收盘价、成交量与分红，价格未按分红调整。指标从 2020 年 1 月 2 日起计算，正文采用 2022 年与 2026 年部分；[2026 年](https://ou-liu-redsugar.com/notebook/indicators/spy-2026-daily.csv)与 [2022 年](https://ou-liu-redsugar.com/notebook/indicators/spy-2022-daily.csv)的日线输入、指标与规则条件见数据表。
 
 [^ghm]: [Goulding, Harvey & Mazzoleni：Momentum Turning Points](https://ideas.repec.org/a/eee/jfinec/v149y2023i3p378-406.html)，Journal of Financial Economics，2023，用快慢两种时间序列动量划分牛市、回调、熊市与反弹，以及混合快慢信号的组合。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/#nb-b05-angles) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/indicators-trend-trading.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/indicators-trend-trading.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/indicators-trend-trading/#nb-b05-angles) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/indicators-trend-trading.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/indicators-trend-trading.md)
 
 <!-- Generated from published notebook Markdown. -->

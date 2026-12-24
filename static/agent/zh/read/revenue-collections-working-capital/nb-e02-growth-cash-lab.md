@@ -32,6 +32,6 @@ NB-E02 · 收入、回款与营运资本 · 修订于 2026-12-08
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/#nb-e02-growth-cash-lab) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-collections-working-capital.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/revenue-collections-working-capital.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/revenue-collections-working-capital/#nb-e02-growth-cash-lab) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/revenue-collections-working-capital.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/revenue-collections-working-capital.md)
 
 <!-- Generated from published notebook Markdown. -->

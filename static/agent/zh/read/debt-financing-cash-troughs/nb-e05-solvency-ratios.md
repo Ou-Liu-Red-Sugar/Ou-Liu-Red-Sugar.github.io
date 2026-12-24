@@ -42,6 +42,6 @@ AT&T 2026 至 2030 年到期债务与旧息（M 美元）：2026 年 8,652（3.1
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/#nb-e05-solvency-ratios) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/debt-financing-cash-troughs.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/debt-financing-cash-troughs.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/debt-financing-cash-troughs/#nb-e05-solvency-ratios) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/debt-financing-cash-troughs.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/debt-financing-cash-troughs.md)
 
 <!-- Generated from published notebook Markdown. -->

@@ -101,6 +101,6 @@ EV/NOPAT **25.7×**
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/value-composition-staged-discount-multiples/#nb-f03-staged-discount) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/value-composition-staged-discount-multiples.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/value-composition-staged-discount-multiples.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/value-composition-staged-discount-multiples/#nb-f03-staged-discount) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/value-composition-staged-discount-multiples.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/value-composition-staged-discount-multiples.md)
 
 <!-- Generated from published notebook Markdown. -->

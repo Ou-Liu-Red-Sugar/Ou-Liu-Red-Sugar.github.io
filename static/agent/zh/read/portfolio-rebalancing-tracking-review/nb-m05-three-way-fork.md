@@ -4,7 +4,7 @@ NB-M05 · 组合再平衡、持续跟踪与复盘 · 修订于 2026-12-02
 
 建好组合只是起点。真正拉开长期复利差距的时刻，往往出现在某只重仓股半年翻倍、仓位冲破上限，或者连续两季财报不及预期、浮亏逼近三成之后。民间投资里流传最广的两句口诀——“涨了一倍先卖一半落袋为安”与“跌了 20% 越跌越买摊低成本”——恰好把三种性质完全不同的经济变化混为一谈。
 
-承接[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)的双向观察路标与上一篇[《组合共同暴露、共因上限与两层防线》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)的仓位上限规则，本篇为卷六收官：先拆清调仓三叉决策树，再划定**机械再平衡**、**让拐点赢家奔跑**与**硬性退出**的明确边界，并建立把过程质量同短期噪音拆开的长期复盘闭环。
+承接[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)的双向观察路标与上一篇[《组合共同暴露、共因上限与两层防线》](https://ou-liu-redsugar.com/zh/notebook/portfolio-two-layer-protection/)的仓位上限规则，本篇为卷六收官：先拆清调仓三叉决策树，再划定**机械再平衡**、**让拐点赢家奔跑**与**硬性退出**的明确边界，并建立把过程质量同短期噪音拆开的长期复盘闭环。
 
 股价本身只是一面不断晃动的报价牌，单凭“涨了 60%”或“跌了 25%”根本无法决定该加仓还是减仓。每当单票或同周期赛道权重偏离预设边界，或者财报季触发剧烈重估时，首要动作是回到冻结后的非价格事实与事前写死的双向观察指标，把眼前的变化分进三条互不混淆的岔路：
 
@@ -34,6 +34,6 @@ NB-M05 · 组合再平衡、持续跟踪与复盘 · 修订于 2026-12-02
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-rebalancing-tracking-review/#nb-m05-three-way-fork) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/portfolio-rebalancing-tracking-review.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/portfolio-rebalancing-tracking-review.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/portfolio-rebalancing-tracking-review/#nb-m05-three-way-fork) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/portfolio-rebalancing-tracking-review.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/portfolio-rebalancing-tracking-review.md)
 
 <!-- Generated from published notebook Markdown. -->

@@ -54,6 +54,6 @@ NB-I02 · 跨公司三表印证与产业链对账 · 修订于 2026-11-29
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/#nb-i02-reading-layer) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/cross-company-three-statements.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/cross-company-three-statements.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/#nb-i02-reading-layer) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/cross-company-three-statements.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/cross-company-three-statements.md)
 
 <!-- Generated from published notebook Markdown. -->

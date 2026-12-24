@@ -90,6 +90,6 @@ AP 把买入的份额交回基金赎回，取得相应的证券篮子。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/#nb-v01-trading) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/indices-funds-etfs.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/indices-funds-etfs.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/#nb-v01-trading) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/indices-funds-etfs.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/indices-funds-etfs.md)
 
 <!-- Generated from published notebook Markdown. -->

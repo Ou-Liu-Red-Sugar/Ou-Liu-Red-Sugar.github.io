@@ -42,6 +42,6 @@ NB-V01 · 指数、基金与 ETF · 修订于 2026-11-28
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/#nb-v01-nav) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/indices-funds-etfs.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/indices-funds-etfs.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/#nb-v01-nav) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/indices-funds-etfs.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/indices-funds-etfs.md)
 
 <!-- Generated from published notebook Markdown. -->

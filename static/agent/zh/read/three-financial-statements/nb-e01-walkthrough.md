@@ -23,10 +23,10 @@ NB-E01 · 三张财报与经营活动 · 修订于 2026-12-08
 3. **确认收入不等于收到现金**（步骤 ③ 与 ④）：产品交付客户就记 75,000 美元收入和 30,000 美元存货成本，可现金只收回 45,000 美元，其余 30,000 美元挂在应收账款上；同时欠着供应商 40,000 美元原料款还没付，这两头错期正是营运资本调节的来源。
 4. **现金分红不是利润表费用**（步骤 ⑥）：派发 5,000 美元股息后，净利润仍是 17,000 美元，真正减少的是银行现金和期末留存收益（由 17,000 降至 12,000）。
 
-如果想顺着账簿上游看清这六笔交易怎样经由 Debit / Credit 复式分录和科目表写入总账并时刻守恒，可衔接基础会计学笔记[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](https://ou-liu-red-sugar.github.io/zh/accounting/double-entry-debits-credits-coa/)。
+如果想顺着账簿上游看清这六笔交易怎样经由 Debit / Credit 复式分录和科目表写入总账并时刻守恒，可衔接基础会计学笔记[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](https://ou-liu-redsugar.com/zh/accounting/double-entry-debits-credits-coa/)。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/#nb-e01-walkthrough) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/three-financial-statements.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/three-financial-statements.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/three-financial-statements/#nb-e01-walkthrough) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/three-financial-statements.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/three-financial-statements.md)
 
 <!-- Generated from published notebook Markdown. -->

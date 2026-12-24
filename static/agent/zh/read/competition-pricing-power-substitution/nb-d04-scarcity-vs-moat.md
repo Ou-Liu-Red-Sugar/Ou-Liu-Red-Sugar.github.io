@@ -50,6 +50,6 @@ MU 紧缺期毛利率冲高至 **~81%** ，看似护城河极宽
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/competition-pricing-power-substitution/#nb-d04-scarcity-vs-moat) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/competition-pricing-power-substitution.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/competition-pricing-power-substitution.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/competition-pricing-power-substitution/#nb-d04-scarcity-vs-moat) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/competition-pricing-power-substitution.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/competition-pricing-power-substitution.md)
 
 <!-- Generated from published notebook Markdown. -->

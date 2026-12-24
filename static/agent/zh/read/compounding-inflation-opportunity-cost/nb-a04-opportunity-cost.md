@@ -39,16 +39,16 @@ Sharpe 原文假设数字 · 纵轴自 2% 起
 
 Sharpe 提供了收益与波动的比较尺，但它把上行波动与下行暴跌同等计入分母，难以识别“平时平稳、极端崩盘”的负偏度策略（如卖波动率），且图示用无风险利率加杠杆沿直线外推的前提在个人账户里并不成立——真实融资利率明显高于无风险短债；落回决策时还须一并看基本面前景、价格与资金取用时间（标准 Sharpe 使用同频普通超额收益，不能直接把复合年化或平均对数收益代入分子。原文设无风险收益固定、无交易成本；历史样本常用样本均值与样本标准差，换算年度口径还需处理收益相关性）。
 
-资金什么时候要用，决定了一笔钱能投入多久、期间要不要预留付款。下一篇[《投资期限与现金需要》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/#nb-a02-layers)就从资金用途与付款时间线展开。
+资金什么时候要用，决定了一笔钱能投入多久、期间要不要预留付款。下一篇[《投资期限与现金需要》](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/#nb-a02-layers)就从资金用途与付款时间线展开。
 
 [^bill]: TreasuryDirect，[2023-06-13 拍卖结果](https://www.treasurydirect.gov/instit/annceresult/press/preanre/2023/R_20230613_2.pdf)及[发行公告](https://www.treasurydirect.gov/instit/annceresult/press/preanre/2023/A_20230608_2.pdf)：364 天国债，CUSIP 912797FS1，每 100 美元面值价格 95.015222，2023-06-15 发行，2024-06-13 到期。10,500 美元面值的成本按美分取整，为 9,976.60 美元。
 
-[^voo-data]: [Yahoo Finance：VOO 历史行情](https://finance.yahoo.com/quote/VOO/history/)，读取于 2026-09-26。2015-12-31 至 2025-12-31，调整后收盘价由 156.8276978 至 623.3413696，累计增长约 297.47%；2023-06-15 至 2024-06-13 的对应值为 389.5532837、484.7463074，增长约 24.44%。[每日输入](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-daily.csv)与[月末资金路径及购买力计算](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-growth-purchasing-power.csv)供复算。
+[^voo-data]: [Yahoo Finance：VOO 历史行情](https://finance.yahoo.com/quote/VOO/history/)，读取于 2026-09-26。2015-12-31 至 2025-12-31，调整后收盘价由 156.8276978 至 623.3413696，累计增长约 297.47%；2023-06-15 至 2024-06-13 的对应值为 389.5532837、484.7463074，增长约 24.44%。[每日输入](https://ou-liu-redsugar.com/notebook/compounding/voo-daily.csv)与[月末资金路径及购买力计算](https://ou-liu-redsugar.com/notebook/compounding/voo-growth-purchasing-power.csv)供复算。
 
 [^sharpe]: William F. Sharpe，[The Sharpe Ratio](https://web.stanford.edu/~wfsharpe/art/sr/SR.htm)，The Ratio、Time Dependence、Related Measures。X、Y 以及半仓 Y 的比较均来自原文假设，所有收益和标准差采用同一期口径。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/#nb-a04-opportunity-cost) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/compounding-inflation-opportunity-cost.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/compounding-inflation-opportunity-cost.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/compounding-inflation-opportunity-cost/#nb-a04-opportunity-cost) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/compounding-inflation-opportunity-cost.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/compounding-inflation-opportunity-cost.md)
 
 <!-- Generated from published notebook Markdown. -->

@@ -125,8 +125,8 @@ class CompilerTests(unittest.TestCase):
         self.assertNotIn("讲完出一道", prompt)
         self.assertIn("若网页无法读取，请说明需要我提供指南或正文的哪些片段", prompt)
         self.assertEqual(len(re.findall(r"https://[^\s]+", prompt)), 2)
-        self.assertIn("https://ou-liu-red-sugar.github.io/zh/notebook/qt01/", prompt)
-        self.assertIn("https://ou-liu-red-sugar.github.io/zh/notebook/teaching-guide/", prompt)
+        self.assertIn("https://ou-liu-redsugar.com/zh/notebook/qt01/", prompt)
+        self.assertIn("https://ou-liu-redsugar.com/zh/notebook/teaching-guide/", prompt)
         for reference_only in ("AUTHOR_SCOPE_ONLY", "BODY_ONLY", "EXPERIMENT_DETAILS_ONLY", "runtime_reading_log", "```", "<html"):
             self.assertNotIn(reference_only, prompt)
         agent = (self.out / "static/agent/zh/qt01.md").read_text(encoding="utf-8")
@@ -142,7 +142,7 @@ class CompilerTests(unittest.TestCase):
         self.assertIn("otherwise ask which part I want to understand and wait for my answer", prompt)
         self.assertLess(prompt.index("Agent teaching guide: https://"), prompt.index("Article: https://"))
         self.assertNotIn("Choose a small table", prompt)
-        self.assertIn("https://ou-liu-red-sugar.github.io/en/notebook/qt01/", prompt)
+        self.assertIn("https://ou-liu-redsugar.com/en/notebook/qt01/", prompt)
         self.assertNotIn("Reasoning.[^unit]", prompt)
 
     def test_selected_teaching_cues_and_sources_survive_without_full_packet(self):
@@ -204,7 +204,7 @@ class CompilerTests(unittest.TestCase):
             with self.subTest(branch=key):
                 prompt = contexts[key]
                 self.assertIn(f'我选择的行业是“{label}”', prompt)
-                self.assertIn(f'https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-{key}', prompt)
+                self.assertIn(f'https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-{key}', prompt)
                 self.assertIn("COMMON_DISTINCTION", prompt)
                 self.assertIn("COMMON_EXAMPLE", prompt)
                 self.assertIn(key.upper() + "_DISTINCTION", prompt)
@@ -259,7 +259,7 @@ class CompilerTests(unittest.TestCase):
         compiled = self.compile([item])["entries"][0]
         prompt = compiled["teaching_context_by_branch"]["software"]
         self.assertIn('I have selected “Software and cloud services”', prompt)
-        self.assertIn('https://ou-liu-red-sugar.github.io/en/notebook/qt01/#software', prompt)
+        self.assertIn('https://ou-liu-redsugar.com/en/notebook/qt01/#software', prompt)
         self.assertNotIn("我选择的行业", prompt)
 
     def test_typed_edges_shared_experiments_and_planned_nodes(self):

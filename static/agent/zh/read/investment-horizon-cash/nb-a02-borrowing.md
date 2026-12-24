@@ -18,12 +18,12 @@ VOO 含分红，美元
 
 用账户里的证券作抵押借款，还会多出一层被动约束。一旦证券跌价、账户权益降到要求以下，券商可以要求补充资金，也可以直接卖出账户里的证券，什么时候退出就不再由自己单方面决定（这里指证券账户中的融资借款，券商可以在法规最低要求之上设定更高的维持要求，并可能不经事先通知处置证券；具体条件依账户协议而定）。[^margin]
 
-[^voo-data]: [Yahoo Finance：VOO 历史行情](https://finance.yahoo.com/quote/VOO/history/)，读取于 2026-09-26，采用调整后收盘价（含分红与拆股调整）。2021-12-31、2022-12-30、2023-12-29、2025-12-31 的调整后收盘价分别为 409.54、335.11、423.32、623.34 美元；2022 年 1 月 3 日的高点与 10 月 12 日的低点分别为 412.05、311.01 美元，2023-12-13 回到 417.41 美元；2020 年 2 月 19 日与 3 月 23 日分别为 282.47、186.45 美元，8 月 10 日回到 282.90 美元。[每日输入](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-daily.csv)供复算。
+[^voo-data]: [Yahoo Finance：VOO 历史行情](https://finance.yahoo.com/quote/VOO/history/)，读取于 2026-09-26，采用调整后收盘价（含分红与拆股调整）。2021-12-31、2022-12-30、2023-12-29、2025-12-31 的调整后收盘价分别为 409.54、335.11、423.32、623.34 美元；2022 年 1 月 3 日的高点与 10 月 12 日的低点分别为 412.05、311.01 美元，2023-12-13 回到 417.41 美元；2020 年 2 月 19 日与 3 月 23 日分别为 282.47、186.45 美元，8 月 10 日回到 282.90 美元。[每日输入](https://ou-liu-redsugar.com/notebook/compounding/voo-daily.csv)供复算。
 
 [^margin]: [FINRA：Brokerage Accounts](https://www.finra.org/investors/investing/investment-accounts/brokerage-accounts)，Margin Requirements、Firm Practices、Know Before You Trade。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/#nb-a02-borrowing) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/investment-horizon-cash.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/investment-horizon-cash.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/#nb-a02-borrowing) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/investment-horizon-cash.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/investment-horizon-cash.md)
 
 <!-- Generated from published notebook Markdown. -->

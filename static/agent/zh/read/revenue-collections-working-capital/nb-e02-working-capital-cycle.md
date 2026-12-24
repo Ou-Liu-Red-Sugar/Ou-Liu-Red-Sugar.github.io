@@ -2,16 +2,16 @@
 
 NB-E02 · 收入、回款与营运资本 · 修订于 2026-12-08
 
-[《三张财报与经营活动》](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/)里的装配小厂卖出了 75,000 美元零件，利润表如实记下 75,000 美元收入，银行账户当天却只进账 45,000 美元——剩下 30,000 美元变成客户欠条，仓库压着 10,000 美元原料，厂里也欠供应商 40,000 美元货款没结。这三笔进出错期的短期资金，就是日常运转里的**营运资本**。
+[《三张财报与经营活动》](https://ou-liu-redsugar.com/zh/notebook/three-financial-statements/)里的装配小厂卖出了 75,000 美元零件，利润表如实记下 75,000 美元收入，银行账户当天却只进账 45,000 美元——剩下 30,000 美元变成客户欠条，仓库压着 10,000 美元原料，厂里也欠供应商 40,000 美元货款没结。这三笔进出错期的短期资金，就是日常运转里的**营运资本**。
 
 放到真实股市里，两家增速和利润率相同的公司，现金命运可能截然相反：有的订单越爆、账上越缺钱，利润多半压在仓库和客户账期里；有的越扩张、现金反而比净利润涨得更快，靠上游账期或客户年付预付款免费垫资。分岔口就在**净营运资本**（Net Working Capital，简称 NWC）的结构与方向。
 
-[《客户、产品与收费方式》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/)讲过收费与交付的先后顺序。落到资产负债表上，日常收付错期主要沉淀在四个科目里，正好分成“占钱”和“垫钱”两队：
+[《客户、产品与收费方式》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/)讲过收费与交付的先后顺序。落到资产负债表上，日常收付错期主要沉淀在四个科目里，正好分成“占钱”和“垫钱”两队：
 
 - **存货**（Inventory，占用现金）：商品卖出前，采购与制造成本全部押在仓库里。
 - **应收账款**（Accounts Receivable，占用现金）：货已交付并记收入，客户按账期还没汇来的货款。
 - **应付账款**（Accounts Payable，提供现金）：商品已入库，按上游信用条款延后结算的货款。
-- **预收／未实现收入**（Deferred / Unearned Revenue，提供现金）：客户提前付清年费或定金、待未来分期履约确认的合同负债——正如[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)里预付定金先落袋的现金。
+- **预收／未实现收入**（Deferred / Unearned Revenue，提供现金）：客户提前付清年费或定金、待未来分期履约确认的合同负债——正如[《Agent 时代的基本面投资》](https://ou-liu-redsugar.com/zh/notebook/investment-returns/)里预付定金先落袋的现金。
 
 用占用现金的两项资产减去提供现金的两项负债，就是衡量主业短期占资的**核心净营运资本**（NWC）：
 
@@ -57,6 +57,6 @@ t₀ 采购 t₁ 付供应商 t₂ 交付 t₃ 客户回款
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/#nb-e02-working-capital-cycle) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-collections-working-capital.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/revenue-collections-working-capital.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/revenue-collections-working-capital/#nb-e02-working-capital-cycle) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/revenue-collections-working-capital.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/revenue-collections-working-capital.md)
 
 <!-- Generated from published notebook Markdown. -->

@@ -40,6 +40,6 @@ RDDT 把新发股份交给认购者；认购者把认购款付给 RDDT，公司�
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/stock-types-issuance-trading/#nb-b01-issuance) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/stock-types-issuance-trading.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/stock-types-issuance-trading.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/stock-types-issuance-trading/#nb-b01-issuance) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/stock-types-issuance-trading.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/stock-types-issuance-trading.md)
 
 <!-- Generated from published notebook Markdown. -->

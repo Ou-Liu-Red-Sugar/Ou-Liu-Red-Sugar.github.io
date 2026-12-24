@@ -16,9 +16,9 @@ NB-E02 · 收入、回款与营运资本 · 修订于 2026-12-08
 
 再看路径 B：不少人以为正营运资本在下滑期能靠“清存货＋收欠款”自动回血，但这只在货能原价卖掉时成立。需求骤停或政策受限时，滞销库存要计提**存货跌价准备**（Inventory Provisions），刚性采购协议也会追加损失——除了上图里 NVDA 的 H20 减值，FY2023 Q2 游戏显卡反转时它就曾单季计提 **13.4 亿美元**、把毛利率压至 **43.5%**（NVDA FY2026 Q1 因美国对 H20 芯片加征出口许可限制，单季计提 45 亿美元过剩存货与采购准备，全年合计 72 亿美元，拉低全年 GAAP 毛利率 2.6 个百分点；FY2023 全年存货及相关准备合计 21.7 亿美元）。[^nvda-fy26]，[^nvda-q2fy24]
 
-应收账款这一头同样如此。当 B2B 账期较长且客户高度集中时，下游资金链一旦趋紧，应收款就会面临展期甚至计提**坏账准备**（现行 US GAAP ASC 326 与 IFRS 9／PRC CAS 22 均改按前瞻“预期信用损失”计提，称 Allowance for Credit Losses，俗称坏账准备），利润表和现金流一起受伤——像 NVDA FY2026 期末仅前三大直接客户就占去全部应收账款的 **56%**（分别占期末应收余额 38,466 M 美元的 25%、18% 与 13%，集中在少数大型云客户与系统集成商手中；在底层账簿中，坏账准备与存货跌价准备均以 Credit 余额的资产备抵科目挂在主科目名下，在不抹除合同原值的前提下抵减净额，详见[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](https://ou-liu-red-sugar.github.io/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)）。[^nvda-fy26]
+应收账款这一头同样如此。当 B2B 账期较长且客户高度集中时，下游资金链一旦趋紧，应收款就会面临展期甚至计提**坏账准备**（现行 US GAAP ASC 326 与 IFRS 9／PRC CAS 22 均改按前瞻“预期信用损失”计提，称 Allowance for Credit Losses，俗称坏账准备），利润表和现金流一起受伤——像 NVDA FY2026 期末仅前三大直接客户就占去全部应收账款的 **56%**（分别占期末应收余额 38,466 M 美元的 25%、18% 与 13%，集中在少数大型云客户与系统集成商手中；在底层账簿中，坏账准备与存货跌价准备均以 Credit 余额的资产备抵科目挂在主科目名下，在不抹除合同原值的前提下抵减净额，详见[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](https://ou-liu-redsugar.com/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)）。[^nvda-fy26]
 
-拆清营运资本，从利润表净利润走到经营现金流（CFO）之间的短期错期就落到实处了。不过拿到 1,829 亿美元经营现金流的 MSFT，还要在下一栏投出 1,159 亿美元买服务器和建数据中心——这类跨越多年的长期资本开支怎样通过折旧进入利润表、又怎样改写股东可支配的自由现金流，下一篇[《利润、资本开支与现金》](https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/)接着拆解。
+拆清营运资本，从利润表净利润走到经营现金流（CFO）之间的短期错期就落到实处了。不过拿到 1,829 亿美元经营现金流的 MSFT，还要在下一栏投出 1,159 亿美元买服务器和建数据中心——这类跨越多年的长期资本开支怎样通过折旧进入利润表、又怎样改写股东可支配的自由现金流，下一篇[《利润、资本开支与现金》](https://ou-liu-redsugar.com/zh/notebook/profit-capex-cash/)接着拆解。
 
 [^tgt-fy25]: Target Corporation，[FY2025 全年业绩公告（EX-99.1，截至 2026-01-31）](https://www.sec.gov/Archives/edgar/data/27419/000002741926000012/a2025q4ex-99.htm)（2026-03-03 发布），Consolidated Statements of Operations、Financial Position 与 Cash Flows。
 
@@ -28,6 +28,6 @@ NB-E02 · 收入、回款与营运资本 · 修订于 2026-12-08
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/#nb-e02-reversal-risk) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-collections-working-capital.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/revenue-collections-working-capital.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/revenue-collections-working-capital/#nb-e02-reversal-risk) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/revenue-collections-working-capital.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/revenue-collections-working-capital.md)
 
 <!-- Generated from published notebook Markdown. -->

@@ -2,7 +2,7 @@
 
 从一则燃气发电设备订单的垫资低谷与市场计价出发，建立单路径生存底线、风险收益守恒与宽漏斗拐点选股三条基本原则；顺着业务链条说明 Agent 如何辅助跨公司一手研究与多路径推演，客观对照八类主流投资流派的收益机理、禀赋匹配与有舍有得，并展开常见资产工具与全书 80 篇路线。
 
-网页 / HTML: [Agent 时代的基本面投资](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)
+网页 / HTML: [Agent 时代的基本面投资](https://ou-liu-redsugar.com/zh/notebook/investment-returns/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-29
 
@@ -47,7 +47,7 @@ GEV 向电厂项目与运营商提供设备和服务；客户依约下单并付�
 
 **订单与付款沿相应交易关系反向发生；图中省去工程合作方与电力交易环节。**
 
-GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用于替换老旧燃煤电厂；配套的十年维护服务则依附于已装机数量和运行时长，现金流的持续度比新机销售稳得多。[^gev-suppliers]，[^gev-order]，[^gev-annual] 同时，上下游往来还会把账期、信用与资本开支压力传导给彼此——买方的预付款比例或扩产节奏，直接决定卖方手里的现金缓冲与产能利用率，这条跨公司传导链会在卷三[《上下游分工与利润分配》](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)专门拆开。
+GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用于替换老旧燃煤电厂；配套的十年维护服务则依附于已装机数量和运行时长，现金流的持续度比新机销售稳得多。[^gev-suppliers]，[^gev-order]，[^gev-annual] 同时，上下游往来还会把账期、信用与资本开支压力传导给彼此——买方的预付款比例或扩产节奏，直接决定卖方手里的现金缓冲与产能利用率，这条跨公司传导链会在卷三[《上下游分工与利润分配》](https://ou-liu-redsugar.com/zh/notebook/value-chain-profit-allocation/)专门拆开。
 
 ## 收入、现金与每股所得 {#nb-a01-money}
 
@@ -85,7 +85,7 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 
 **合同额 100、成本 80 和各期付款都是假设数字，不代表 GEV 的实际合同条款。虚线标出交付并确认收入的月份。**
 
-两种安排在利润表上都记下 20 的利润，现金却走出完全不同的轨迹：交付后收款迫使企业连续一年先垫出最高 80 的资金缺口。投资账户同样运行在**单条不可重来的时间路径**上——哪怕一项策略的长期算术平均回报很诱人，只要中途一次现金挤兑、刚性开支或保证金追缴逼迫人在低谷砍仓，后面的复利增长便与自己无关了（形式上，算术期望 \(\mathbb{E}[R] > 0\) 并不保证单路径安全；存在高杠杆、过度集中或短期刚性支出时，单次深幅回撤通过几何复利衰减会直接打断持有能力）。反赌徒的第一条底线，就是先把不可逆归零与低谷强平排除在外，再去谈进攻回报；资金期限与风险承受边界见[《投资期限与现金需要》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/)与[《亏损、波动与持有能力》](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)。
+两种安排在利润表上都记下 20 的利润，现金却走出完全不同的轨迹：交付后收款迫使企业连续一年先垫出最高 80 的资金缺口。投资账户同样运行在**单条不可重来的时间路径**上——哪怕一项策略的长期算术平均回报很诱人，只要中途一次现金挤兑、刚性开支或保证金追缴逼迫人在低谷砍仓，后面的复利增长便与自己无关了（形式上，算术期望 \(\mathbb{E}[R] > 0\) 并不保证单路径安全；存在高杠杆、过度集中或短期刚性支出时，单次深幅回撤通过几何复利衰减会直接打断持有能力）。反赌徒的第一条底线，就是先把不可逆归零与低谷强平排除在外，再去谈进攻回报；资金期限与风险承受边界见[《投资期限与现金需要》](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/)与[《亏损、波动与持有能力》](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)。
 
 单项业务赚到的钱还要放回公司整体，扣掉共同费用、税款与偿债安排，再按总股数摊到每一股上，才是股东真正能够拿来与买入价比较的每股所得：[^stocks]
 
@@ -117,9 +117,9 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 
 **示意图，不对应某家公司的实际股价。公告以后的价格还会受到同期其他消息的影响。**
 
-把合同条款与二级市场定价合在一起看，还会碰上第二条硬约束——**风险收益守恒**。风险不会凭空消失，它只会在交易对手之间转移，或在不同代价形态之间切换：设备商拿到客户预付定金压低了垫资风险，电厂买方就要承担资金提前锁定与需求落空的风险；投资人想用做空或保险型期权合约截断股市大跌，平时就得付出融资利差、放弃一部分上涨空间，或持续支付保费损耗。既然公开共识已经按常态风险给出了常态回报，主动选股就没有必要到处出手，更适合走**宽漏斗、高拒绝率**的路子：借广谱研究淘汰掉绝大多数赔率平庸或已被充分计价的标的，只在基本面出现非共识拐点、且潜在回报足以同时覆盖经营风险、保护成本与交易税费摩擦时才下重注（关于组合层资本过关门槛与取舍见卷六[《从账户目标与研究到资本取舍》](https://ou-liu-red-sugar.github.io/zh/notebook/account-goals-capital-hurdles/)；不同回报口径的计算规则见[^returns]）。
+把合同条款与二级市场定价合在一起看，还会碰上第二条硬约束——**风险收益守恒**。风险不会凭空消失，它只会在交易对手之间转移，或在不同代价形态之间切换：设备商拿到客户预付定金压低了垫资风险，电厂买方就要承担资金提前锁定与需求落空的风险；投资人想用做空或保险型期权合约截断股市大跌，平时就得付出融资利差、放弃一部分上涨空间，或持续支付保费损耗。既然公开共识已经按常态风险给出了常态回报，主动选股就没有必要到处出手，更适合走**宽漏斗、高拒绝率**的路子：借广谱研究淘汰掉绝大多数赔率平庸或已被充分计价的标的，只在基本面出现非共识拐点、且潜在回报足以同时覆盖经营风险、保护成本与交易税费摩擦时才下重注（关于组合层资本过关门槛与取舍见卷六[《从账户目标与研究到资本取舍》](https://ou-liu-redsugar.com/zh/notebook/account-goals-capital-hurdles/)；不同回报口径的计算规则见[^returns]）。
 
-同样受制于风险收益守恒，账户防守不能靠全年不间断地买下跌保险硬扛——常态市场里偏贵的保费会持续侵蚀复利（实务中即全年滚动买入虚值看跌期权，在平静市场里持续支付隐含波动率溢价与时间价值损耗）。更克制的做法是把保护拆成两道防线：平时依靠不付持续权利金的仓位上限、SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等计息短债储备与稳健资产负债表抗震；等到上下游账目浮现裂痕且预期高度拥挤时，再按隐含波动率（IV）高低阶段性启用期权组合或期货空头，风险释放后及时撤防（两层防线的分工见下图，具体工具取舍见卷六[《组合共同暴露、共因上限与两层防线》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)、按需专题[《信用与尾部风险对冲》](https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/)、[《保证金、对冲与期间现金》](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)及[期权策略专题](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-G)）。[^bil]，[^aqr-puts]，[^universa-2020]
+同样受制于风险收益守恒，账户防守不能靠全年不间断地买下跌保险硬扛——常态市场里偏贵的保费会持续侵蚀复利（实务中即全年滚动买入虚值看跌期权，在平静市场里持续支付隐含波动率溢价与时间价值损耗）。更克制的做法是把保护拆成两道防线：平时依靠不付持续权利金的仓位上限、SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等计息短债储备与稳健资产负债表抗震；等到上下游账目浮现裂痕且预期高度拥挤时，再按隐含波动率（IV）高低阶段性启用期权组合或期货空头，风险释放后及时撤防（两层防线的分工见下图，具体工具取舍见卷六[《组合共同暴露、共因上限与两层防线》](https://ou-liu-redsugar.com/zh/notebook/portfolio-two-layer-protection/)、按需专题[《信用与尾部风险对冲》](https://ou-liu-redsugar.com/zh/notebook/credit-tail-risk-hedging/)、[《保证金、对冲与期间现金》](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/)及[期权策略专题](https://ou-liu-redsugar.com/zh/notebook/#topic-G)）。[^bil]，[^aqr-puts]，[^universa-2020]
 
 底层原则与两层组合防线
 
@@ -133,7 +133,7 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 
 要把“宽漏斗、高拒绝率”真正做起来，最费功夫的是持续搜集与核对分散的一手材料。一家企业的真实处境散落在自身财报、客户项目进度、上游供应商排产与竞争对手报价里，顺着业务链条追查又会不断冒出新问题。Agent 很适合承担这部分广谱检索、交叉印证与资料留档工作：仍拿开头的 GEV 订单来说，我们可以请 Agent 去查 EBK 替换燃煤电厂的建设工期与预算来源，核对上游耐高温涡轮叶片与锻件的产能交期，再横向比对其他燃气轮机厂商的在手订单与服务条款。过去只够粗看一两份摘要的时间，如今可以把上下游多家公司的一手披露摊在一张桌面上逐项核实，从而更快筛掉经不起推敲的平庸机会。
 
-材料汇总回来以后，判断始终围绕两件事展开：**业务现在处在什么位置**，以及**眼前的股价正押注哪一种未来**。顺着在手合同、产能瓶颈与客户付款能力往下推，无需硬套好、中、差机械模板，直接按真实瓶颈列出未来一到三年的几种经营走向并留出未知余量（如电厂按期并网带动长协服务放量、叶片交付卡顿吃掉预收现金，或欧洲电力投资放缓压低新单；整理时把既成事实、管理层指引与研究假设分开记账，见卷五[《事实、判断与“价格不进权重”》](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)与[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)）。分配各走向权重时只看订单、产能与偿债条件等非价格证据，不因近期股价大涨就给乐观剧本加码；股价留到下一步同价值区间比对，用来辨认市场正在为哪一种局面出价。
+材料汇总回来以后，判断始终围绕两件事展开：**业务现在处在什么位置**，以及**眼前的股价正押注哪一种未来**。顺着在手合同、产能瓶颈与客户付款能力往下推，无需硬套好、中、差机械模板，直接按真实瓶颈列出未来一到三年的几种经营走向并留出未知余量（如电厂按期并网带动长协服务放量、叶片交付卡顿吃掉预收现金，或欧洲电力投资放缓压低新单；整理时把既成事实、管理层指引与研究假设分开记账，见卷五[《事实、判断与“价格不进权重”》](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)与[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)）。分配各走向权重时只看订单、产能与偿债条件等非价格证据，不因近期股价大涨就给乐观剧本加码；股价留到下一步同价值区间比对，用来辨认市场正在为哪一种局面出价。
 
 Agent 参与的持续研究循环
 
@@ -144,11 +144,11 @@ Agent 参与的持续研究循环
 
 新的财报、订单或信用信号出现：对照原先留档的依据更新业务路径，再决定是否调整仓位或保护
 
-等到新的季报、客户工期或上游排产数据公布，回头翻出当初留档的事实与推演依据，就能看清哪些判断得到了经营结果验证、哪一环假设需要修正，也能顺势定出下一步追查的问题。基本面研究不靠在历史股价上反复微调参数去凑回测曲线，判断对错的标尺是一至三年后企业实际兑现的现金流与基本面价值，而非短期股价的情绪起伏（为什么多轮参数寻优容易落入回测过拟合，以及如何通过跨公司三表对账与事前留档排掉财报口径陷阱，分别见[量化检验专题](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-B)、卷七[《跨公司三表印证与产业链对账》](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/)与[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)）。
+等到新的季报、客户工期或上游排产数据公布，回头翻出当初留档的事实与推演依据，就能看清哪些判断得到了经营结果验证、哪一环假设需要修正，也能顺势定出下一步追查的问题。基本面研究不靠在历史股价上反复微调参数去凑回测曲线，判断对错的标尺是一至三年后企业实际兑现的现金流与基本面价值，而非短期股价的情绪起伏（为什么多轮参数寻优容易落入回测过拟合，以及如何通过跨公司三表对账与事前留档排掉财报口径陷阱，分别见[量化检验专题](https://ou-liu-redsugar.com/zh/notebook/#topic-B)、卷七[《跨公司三表印证与产业链对账》](https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/)与[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/)）。
 
 ## 投资目标、流派版图与资金匹配 {#nb-a01-goals}
 
-把方法落进具体账户，先要看清这笔钱什么时候动用、最多能承受多大回撤。几年内要付的刚性开支与十年以上不用的长期资金，容错空间截然不同，具体分层见[《投资期限与现金需要》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/)。
+把方法落进具体账户，先要看清这笔钱什么时候动用、最多能承受多大回撤。几年内要付的刚性开支与十年以上不用的长期资金，容错空间截然不同，具体分层见[《投资期限与现金需要》](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/)。
 
 放眼整个金融市场，不同投资流派之所以能长期并存，是因为它们各自抓住了一类真实的收益来源，并同从业者的资金规模、负债与赎回期限、交易基础设施及性格禀赋严密咬合。下面先把八类代表性流派与本笔记的定位放在同一坐标系里对照：
 
@@ -162,7 +162,7 @@ Agent 参与的持续研究循环
 
 **点击切换三组流派视角。每种长期存续的流派都以真实收益机理匹配特定资金约束，差别落在各自的取舍边界上。**
 
-把几类范式并排摆开就能看出，长期有效的方法都是特定资本禀赋与制度约束下的生态解：资金体量、负债久期或交易设施一旦改变，占优打法随之切换（例如高频与统计套利受制于容量与同业去杠杆踩踏，见[《报价、订单与实际成交》](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/)、[《指标与趋势交易》](https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/)、[《股票多空与市场中性》](https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/)与[量化检验专题](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-B)；风险平价在 2022 年股债同跌与加息中双向承压，见[《风险平价与全天候配置》](https://ou-liu-red-sugar.github.io/zh/notebook/risk-parity-all-weather/)与[《全球宏观与跨资产配置》](https://ou-liu-red-sugar.github.io/zh/notebook/global-macro-cross-asset/)）。[^quant-2007]，[^bailey-1]，[^bridgewater-aw]，[^aqr-2012] 同一次波动在不同账户里甚至触发相反动作：季度硬止损逼高杠杆平台砍仓，恰为无赎回压力的长期资金让出折价买点；同样看基本面，Buffett 与 Munger 依托永续浮存金赚取数十年税后留存复利，深度价值与资本周期则分别仰仗清偿条款功底与熬过产能出清的耐心（分别见[《复利、通胀与机会成本》](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/)、[《保险业：浮存金、综合成本率与准备金》](https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/)、[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)及[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)）。[^buffett-1989]，[^munger-1994]
+把几类范式并排摆开就能看出，长期有效的方法都是特定资本禀赋与制度约束下的生态解：资金体量、负债久期或交易设施一旦改变，占优打法随之切换（例如高频与统计套利受制于容量与同业去杠杆踩踏，见[《报价、订单与实际成交》](https://ou-liu-redsugar.com/zh/notebook/quotes-orders-execution/)、[《指标与趋势交易》](https://ou-liu-redsugar.com/zh/notebook/indicators-trend-trading/)、[《股票多空与市场中性》](https://ou-liu-redsugar.com/zh/notebook/long-short-market-neutral/)与[量化检验专题](https://ou-liu-redsugar.com/zh/notebook/#topic-B)；风险平价在 2022 年股债同跌与加息中双向承压，见[《风险平价与全天候配置》](https://ou-liu-redsugar.com/zh/notebook/risk-parity-all-weather/)与[《全球宏观与跨资产配置》](https://ou-liu-redsugar.com/zh/notebook/global-macro-cross-asset/)）。[^quant-2007]，[^bailey-1]，[^bridgewater-aw]，[^aqr-2012] 同一次波动在不同账户里甚至触发相反动作：季度硬止损逼高杠杆平台砍仓，恰为无赎回压力的长期资金让出折价买点；同样看基本面，Buffett 与 Munger 依托永续浮存金赚取数十年税后留存复利，深度价值与资本周期则分别仰仗清偿条款功底与熬过产能出清的耐心（分别见[《复利、通胀与机会成本》](https://ou-liu-redsugar.com/zh/notebook/compounding-inflation-opportunity-cost/)、[《保险业：浮存金、综合成本率与准备金》](https://ou-liu-redsugar.com/zh/notebook/industry-insurance-float/)、[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)及[《需求、库存与产能周期》](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/)）。[^buffett-1989]，[^munger-1994]
 
 本系列选择的主线，对应 Agent 时代独立或家族长期资金的现实条件：没有高频机房、中央净额授信与低成本浮存金，也不背负季末排名、短期赎回与容量包袱。借助 Agent 大幅压低跨公司一手财报与产业链对账的研读门槛，独立账户可以专注捕捉 1–3 年基本面拐点，结合 Stanley Druckenmiller 重视非对称赔率与看错快退的纪律，用两层防线守住单路径生存底线（同时坦然让渡日内价差与数千标的统计广度、多团队杠杆换取的平滑月度曲线、不问估值的永续持仓递延税优势，以及全天候组合的自动跨象限缓冲）。[^druck-wizards]，[^druck-losttree]
 
@@ -188,7 +188,7 @@ Agent 参与的持续研究循环
 
 相关词条
 
-[存款、货币基金与短债](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-U)
+[存款、货币基金与短债](https://ou-liu-redsugar.com/zh/notebook/#topic-U)
 
 #### 债券
 
@@ -206,7 +206,7 @@ Agent 参与的持续研究循环
 
 相关词条
 
-[债券的现金流与收益](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-R)； [信用、违约与偿债能力](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-R)
+[债券的现金流与收益](https://ou-liu-redsugar.com/zh/notebook/#topic-R)； [信用、违约与偿债能力](https://ou-liu-redsugar.com/zh/notebook/#topic-R)
 
 #### 股票与非上市股权
 
@@ -224,7 +224,7 @@ Agent 参与的持续研究循环
 
 相关词条
 
-[股票、公司与股价](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/)； [股东回报：分红、回购与增发](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/)
+[股票、公司与股价](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/)； [股东回报：分红、回购与增发](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/)
 
 #### 房地产
 
@@ -242,7 +242,7 @@ Agent 参与的持续研究循环
 
 相关词条
 
-[房地产、租金与持有成本](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-X)
+[房地产、租金与持有成本](https://ou-liu-redsugar.com/zh/notebook/#topic-X)
 
 #### 商品与黄金
 
@@ -260,7 +260,7 @@ Agent 参与的持续研究循环
 
 相关词条
 
-[商品、黄金与回报来源](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-X)； [实物资产、基金与期货的持有差别](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-X)
+[商品、黄金与回报来源](https://ou-liu-redsugar.com/zh/notebook/#topic-X)； [实物资产、基金与期货的持有差别](https://ou-liu-redsugar.com/zh/notebook/#topic-X)
 
 #### 数字资产
 
@@ -278,7 +278,7 @@ Agent 参与的持续研究循环
 
 相关词条
 
-[永续合约的价格锚定与资金费](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-L)； [合约计价与完整持有结果](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-L)（相关工具）
+[永续合约的价格锚定与资金费](https://ou-liu-redsugar.com/zh/notebook/#topic-L)； [合约计价与完整持有结果](https://ou-liu-redsugar.com/zh/notebook/#topic-L)（相关工具）
 
 #### 外币
 
@@ -296,7 +296,7 @@ Agent 参与的持续研究循环
 
 相关词条
 
-[存款、货币基金与短债](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-U)； [复利、通胀与机会成本](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/)
+[存款、货币基金与短债](https://ou-liu-redsugar.com/zh/notebook/#topic-U)； [复利、通胀与机会成本](https://ou-liu-redsugar.com/zh/notebook/compounding-inflation-opportunity-cost/)
 
 ### 基金与合约
 
@@ -316,7 +316,7 @@ Agent 参与的持续研究循环
 
 相关词条
 
-[指数、基金与 ETF](https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/)； [基金跟踪与投资者回报](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-V)
+[指数、基金与 ETF](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/)； [基金跟踪与投资者回报](https://ou-liu-redsugar.com/zh/notebook/#topic-V)
 
 #### REITs
 
@@ -334,7 +334,7 @@ REITs（房地产投资信托）提供参与经营性房地产或房地产融资
 
 相关词条
 
-[房地产、租金与持有成本](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-X)； [指数、基金与 ETF](https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/)
+[房地产、租金与持有成本](https://ou-liu-redsugar.com/zh/notebook/#topic-X)； [指数、基金与 ETF](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/)
 
 #### 期权
 
@@ -352,7 +352,7 @@ REITs（房地产投资信托）提供参与经营性房地产或房地产融资
 
 相关词条
 
-[期权权利、盈亏与退出](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-G)
+[期权权利、盈亏与退出](https://ou-liu-redsugar.com/zh/notebook/#topic-G)
 
 #### 期货
 
@@ -370,7 +370,7 @@ REITs（房地产投资信托）提供参与经营性房地产或房地产融资
 
 相关词条
 
-[个股期货、股票永续与代币化股票](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-K)； [保证金、对冲与期间现金](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)
+[个股期货、股票永续与代币化股票](https://ou-liu-redsugar.com/zh/notebook/#topic-K)； [保证金、对冲与期间现金](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/)
 
 #### 永续合约
 
@@ -388,7 +388,7 @@ REITs（房地产投资信托）提供参与经营性房地产或房地产融资
 
 相关词条
 
-[永续合约的价格锚定与资金费](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-L)
+[永续合约的价格锚定与资金费](https://ou-liu-redsugar.com/zh/notebook/#topic-L)
 
 #### 预测市场
 
@@ -406,7 +406,7 @@ REITs（房地产投资信托）提供参与经营性房地产或房地产融资
 
 相关词条
 
-[事件合约与概率报价](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-H)
+[事件合约与概率报价](https://ou-liu-redsugar.com/zh/notebook/#topic-H)
 
 这些资产和工具的现金流和风险结构各不相同。无论持有哪一种，算清一笔投资的真实结果，都要把期间落袋的现金、手里剩余资产的价值和最初的投入放在一起，并扣除相应的费用。[^returns]
 
@@ -428,9 +428,9 @@ REITs（房地产投资信托）提供参与经营性房地产或房地产融资
 
 **按需专题 43 篇** 行业研究与商业模式深潜 机构组合与对冲范式 金融条件与替代资产 基金跟踪与业绩比较 趋势规则与量化检验 保证金、对冲与股票合约 实物资产与期货 期权价格与策略 永续机制与持有结果 预测市场与经营判断
 
-**主线七卷按顺序读；按需专题在实际用到时选读。完整篇目见[阅读路线](https://ou-liu-red-sugar.github.io/zh/notebook/reading-route/)。**
+**主线七卷按顺序读；按需专题在实际用到时选读。完整篇目见[阅读路线](https://ou-liu-redsugar.com/zh/notebook/reading-route/)。**
 
-卷一基础十篇从股份权利、交易成交、期限与持有能力一直搭到跨资产组合底座；卷二至卷四沿“生意与财报双螺旋”依次打通收入现金底座、成本壁垒与产业周期、合并口径与资本配置；卷五完成多路径估值、融资底线与对手盘检验；卷六把共同暴露上限、短债现金储备与阶段性衍生品对冲合回账户；卷七收束于 Agent 辅助的跨公司三表印证、事前留档与前向基本面复盘。十组按需专题留在主线之外，随具体工具、行业或流派问题随时调阅。下一篇[《股票、公司与股价》](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/)从买入一股股票开始，拆解每股所有权与市值怎样连回公司经营。
+卷一基础十篇从股份权利、交易成交、期限与持有能力一直搭到跨资产组合底座；卷二至卷四沿“生意与财报双螺旋”依次打通收入现金底座、成本壁垒与产业周期、合并口径与资本配置；卷五完成多路径估值、融资底线与对手盘检验；卷六把共同暴露上限、短债现金储备与阶段性衍生品对冲合回账户；卷七收束于 Agent 辅助的跨公司三表印证、事前留档与前向基本面复盘。十组按需专题留在主线之外，随具体工具、行业或流派问题随时调阅。下一篇[《股票、公司与股价》](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/)从买入一股股票开始，拆解每股所有权与市值怎样连回公司经营。
 
 [^stocks]: [FINRA：Stocks](https://www.finra.org/investors/investing/investment-products/stocks)。
 [^gev-order]: [GE Vernova：2023 年 EnBW 发电项目订单公告](https://www.gevernova.com/news/press-releases/ge-vernova-secures-two-h-class-combined-cycle-equipment-orders-hydrogen-capability)。

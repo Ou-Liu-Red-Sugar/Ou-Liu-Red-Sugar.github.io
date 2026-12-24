@@ -34,10 +34,10 @@ NB-I01 · Agent 协作分工：机制判断与事实核对 · 修订于 2026-12-
 
 **先验原话时态、再清价格污染，能保证交给研究者和反方钢人论证的每一条线索都既真实可溯，又不夹带盘面情绪。**
 
-至此，单家公司从 SEC 原件抽取、程序复算、质量标定到电话会清洗的人机协作规矩全部立稳。下一篇[《跨公司三表印证与产业链对账》](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/)将把这套分工一次性扩展到整条上下游产业链，用几十份财报织成客观的跨公司对账网，最后在[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)完成全书收束。
+至此，单家公司从 SEC 原件抽取、程序复算、质量标定到电话会清洗的人机协作规矩全部立稳。下一篇[《跨公司三表印证与产业链对账》](https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/)将把这套分工一次性扩展到整条上下游产业链，用几十份财报织成客观的跨公司对账网，最后在[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/)完成全书收束。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/agent-collaboration-judgment-verification/#nb-i01-transcript-firewall) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/agent-collaboration-judgment-verification.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/agent-collaboration-judgment-verification.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/agent-collaboration-judgment-verification/#nb-i01-transcript-firewall) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/agent-collaboration-judgment-verification.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/agent-collaboration-judgment-verification.md)
 
 <!-- Generated from published notebook Markdown. -->

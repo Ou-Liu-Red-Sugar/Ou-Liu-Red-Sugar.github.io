@@ -16,7 +16,7 @@ NB-S02 · 股东回报：分红、回购与增发 · 修订于 2026-11-26
 
 实际的回购大多在公开市场上执行，公司于是成了市场上的一个买家。AAPL 一个季度花约 247 亿美元、买回约 9,300 万股，等于持续接下了相当一部分卖盘；平时说大公司的回购有“托市”作用，指的就是这股买盘。当然，价格同时受经营消息和其他投资者买卖的影响，回购买盘只是其中一股力量。读回购消息时，我们还要把授权和执行分开：授权额度规定公司最多可以动用多少资金，实际买入才形成买盘和股数减少（这里的季度截至 2025 年 12 月 27 日。AAPL 披露的回购交易金额约为 250 亿美元，现金流量表中当期支付的回购款为 247.01 亿美元；正文比较现金收付时采用后者。回购计划允许公司按情况执行，没有最低购买数量义务）。[^apple]
 
-回购减少股数的同时，以股票或相关权利支付员工报酬的股权报酬（SBC）等安排又会增加股数，具体形式见[《股票的类型、发行与交易形式》](https://ou-liu-red-sugar.github.io/zh/notebook/stock-types-issuance-trading/)。AAPL 这一季度买回约 9,300 万股，期末发行在外股数却只比期初少了约 7,056 万股，中间约 2,240 万股是同期新增股份等其他变化（资产负债表列示，2025 年 9 月 27 日发行在外普通股为 14,773,260,000 股，12 月 27 日为 14,702,703,000 股，减少 70,557,000 股。此处比较期初与期末股数；正式每股收益另按相应期间的加权平均股数及摊薄规则计算）。开头算出的 0.48%，用的就是净减少后的股数；只看回购股数，会把持股比例的提升算多。[^apple]
+回购减少股数的同时，以股票或相关权利支付员工报酬的股权报酬（SBC）等安排又会增加股数，具体形式见[《股票的类型、发行与交易形式》](https://ou-liu-redsugar.com/zh/notebook/stock-types-issuance-trading/)。AAPL 这一季度买回约 9,300 万股，期末发行在外股数却只比期初少了约 7,056 万股，中间约 2,240 万股是同期新增股份等其他变化（资产负债表列示，2025 年 9 月 27 日发行在外普通股为 14,773,260,000 股，12 月 27 日为 14,702,703,000 股，减少 70,557,000 股。此处比较期初与期末股数；正式每股收益另按相应期间的加权平均股数及摊薄规则计算）。开头算出的 0.48%，用的就是净减少后的股数；只看回购股数，会把持股比例的提升算多。[^apple]
 
 AAPL 发行在外股数的变化
 
@@ -30,6 +30,6 @@ AAPL 发行在外普通股从 2025 年 9 月 27 日的 14,773,260,000 股减少�
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-buybacks) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/shareholder-returns-buybacks-issuance.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/shareholder-returns-buybacks-issuance.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-buybacks) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/shareholder-returns-buybacks-issuance.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/shareholder-returns-buybacks-issuance.md)
 
 <!-- Generated from published notebook Markdown. -->

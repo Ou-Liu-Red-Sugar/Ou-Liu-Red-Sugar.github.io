@@ -6,7 +6,7 @@ NB-S02 · 股东回报：分红、回购与增发 · 修订于 2026-11-26
 
 新筹来的资金投向何处，决定了每股价值此后怎样演变。投入能带来高回报的业务，公司新增价值超过募集的 10,000 美元，每股价值随之上升；用得不好，新增价值抵不上筹来的钱，每股价值就会下降。看到公司规模变大时，还不能顺手推定每一股也得到了同样比例的增长。
 
-Alphabet（GOOGL／GOOG）在 2026 年的融资是一个实际例子。公司披露，2026 年 6 月通过发行 Class A、Class C 股票及强制可转换优先股，合计取得约 496 亿美元净募集资金，用途包括扩充 AI 基础设施和全球算力（这项金额是上述权益融资合计的净所得，并非全部来自普通股发行。强制可转换优先股先以优先股形式存在，再按条款转换为普通股，其分红权利与未来转股另有安排，不能直接把全部融资额换算成当期新增普通股）。普通股与优先股的权利区别见[《股票的类型、发行与交易形式》](https://ou-liu-red-sugar.github.io/zh/notebook/stock-types-issuance-trading/)；对没有掏钱认购的老股东来说，这笔融资究竟划算不划算，既要看新证券卖了什么价，也要看这笔钱投进算力以后能不能赚回足够的回报。[^alphabet-release]，[^alphabet]
+Alphabet（GOOGL／GOOG）在 2026 年的融资是一个实际例子。公司披露，2026 年 6 月通过发行 Class A、Class C 股票及强制可转换优先股，合计取得约 496 亿美元净募集资金，用途包括扩充 AI 基础设施和全球算力（这项金额是上述权益融资合计的净所得，并非全部来自普通股发行。强制可转换优先股先以优先股形式存在，再按条款转换为普通股，其分红权利与未来转股另有安排，不能直接把全部融资额换算成当期新增普通股）。普通股与优先股的权利区别见[《股票的类型、发行与交易形式》](https://ou-liu-redsugar.com/zh/notebook/stock-types-issuance-trading/)；对没有掏钱认购的老股东来说，这笔融资究竟划算不划算，既要看新证券卖了什么价，也要看这笔钱投进算力以后能不能赚回足够的回报。[^alphabet-release]，[^alphabet]
 
 增发：公司取得资金，认购者取得新证券
 
@@ -28,6 +28,6 @@ Alphabet（GOOGL／GOOG）在 2026 年的融资是一个实际例子。公司披
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-issuance) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/shareholder-returns-buybacks-issuance.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/shareholder-returns-buybacks-issuance.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-issuance) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/shareholder-returns-buybacks-issuance.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/shareholder-returns-buybacks-issuance.md)
 
 <!-- Generated from published notebook Markdown. -->

@@ -4,20 +4,20 @@
 
 Entry: zh-customers-products-pricing | Node: NB-D01 | Language: zh | Editorial revision: 2026-11-28
 
-[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/customers-products-pricing.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
+[网页原文](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/customers-products-pricing.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
 ## 按节读取
 
-- [使用者、采购者与付款者](https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-business.md)
-- [消费品与零售：商品、渠道与库存](https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-consumer-story.md)
-- [软件与云服务：使用、许可与账单](https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-software-story.md)
-- [互联网平台与广告：参与者与付款关系](https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-platform-story.md)
-- [半导体与硬件：生产、交付与使用](https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-semiconductor-story.md)
-- [工业设备与工程服务：从安装到持续运行](https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-industrial-story.md)
-- [医药与医疗服务：采用、采购与支付](https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-healthcare-story.md)
-- [银行、支付与保险：资金与未来承诺](https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-finance-story.md)
-- [能源与原材料：商品、加工与输运](https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-energy-story.md)
-- [需求判断与证据核对](https://ou-liu-red-sugar.github.io/agent/zh/read/customers-products-pricing/nb-d01-evidence.md)
+- [使用者、采购者与付款者](https://ou-liu-redsugar.com/agent/zh/read/customers-products-pricing/nb-d01-business.md)
+- [消费品与零售：商品、渠道与库存](https://ou-liu-redsugar.com/agent/zh/read/customers-products-pricing/nb-d01-consumer-story.md)
+- [软件与云服务：使用、许可与账单](https://ou-liu-redsugar.com/agent/zh/read/customers-products-pricing/nb-d01-software-story.md)
+- [互联网平台与广告：参与者与付款关系](https://ou-liu-redsugar.com/agent/zh/read/customers-products-pricing/nb-d01-platform-story.md)
+- [半导体与硬件：生产、交付与使用](https://ou-liu-redsugar.com/agent/zh/read/customers-products-pricing/nb-d01-semiconductor-story.md)
+- [工业设备与工程服务：从安装到持续运行](https://ou-liu-redsugar.com/agent/zh/read/customers-products-pricing/nb-d01-industrial-story.md)
+- [医药与医疗服务：采用、采购与支付](https://ou-liu-redsugar.com/agent/zh/read/customers-products-pricing/nb-d01-healthcare-story.md)
+- [银行、支付与保险：资金与未来承诺](https://ou-liu-redsugar.com/agent/zh/read/customers-products-pricing/nb-d01-finance-story.md)
+- [能源与原材料：商品、加工与输运](https://ou-liu-redsugar.com/agent/zh/read/customers-products-pricing/nb-d01-energy-story.md)
+- [需求判断与证据核对](https://ou-liu-redsugar.com/agent/zh/read/customers-products-pricing/nb-d01-evidence.md)
 
 单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
@@ -477,7 +477,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Shared notation and writing conventions
 数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+[Notation and units](https://ou-liu-redsugar.com/agent/zh/notation.md)
 
 ## Required readings and runtime protocol
 ```json
@@ -1295,7 +1295,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Related entries
-- [保证金、对冲与期间现金](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)
-- [Agent 时代的基本面投资](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)
-- [股票、公司与股价](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/)
-- [股东回报：分红、回购与增发](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/)
+- [保证金、对冲与期间现金](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/)
+- [Agent 时代的基本面投资](https://ou-liu-redsugar.com/zh/notebook/investment-returns/)
+- [股票、公司与股价](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/)
+- [股东回报：分红、回购与增发](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/)

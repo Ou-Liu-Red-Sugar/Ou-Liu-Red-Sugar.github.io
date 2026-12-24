@@ -6,7 +6,7 @@ NB-D05 · 上下游分工与利润分配 · 修订于 2026-12-08
 
 这一历史闭环揭示了产业链研究的重心：单看一家公司财报很难辨明利润的持久度，须把上下游报表并排对齐。先用一笔 **100 元算力机房小账**建立直觉——假设买方花 100 元新建机房：其中 55 元买独占芯片（卖方拿走 30 元营业利润）、30 元买电力与机柜（卖方拿走 7 元）、15 元交给标准化组装厂（卖方只留 1 元）；若买方还提前打给设备厂 20 元订金（买方现金流出提前、卖方经营现金流 OCF 即前文所称 CFO 提前增厚），同时上游芯片商为了促成交易又替买方担保了 15 元机房租约，账面上的利润、现金流与信用风险便明显分了家。
 
-承接[《客户、产品与收费方式》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/)与[《成本结构与经营杠杆》](https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/)，下面以 CSCO 历史周期为镜，再把这套三表追踪框架放进 2026 年三季报截面的 AI 算力扩产链做当代压力检验（下游买方自由现金流转负的融资底线分析留到卷四[《债务、融资与现金低谷》](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/)与卷五[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)系统展开）。
+承接[《客户、产品与收费方式》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/)与[《成本结构与经营杠杆》](https://ou-liu-redsugar.com/zh/notebook/cost-structure-operating-leverage/)，下面以 CSCO 历史周期为镜，再把这套三表追踪框架放进 2026 年三季报截面的 AI 算力扩产链做当代压力检验（下游买方自由现金流转负的融资底线分析留到卷四[《债务、融资与现金低谷》](https://ou-liu-redsugar.com/zh/notebook/debt-financing-cash-troughs/)与卷五[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)系统展开）。
 
 同一笔基础设施预算流经不同环节，谁能截留超额利润，取决于买方当期有没有第二供应源可切，以及对手扩产要跨过多少工程与交期门槛。标准化程度高的整机组装（L1）如 Wiwynn（6669，台湾）与 Dell Technologies（DELL）虽握有庞大积压订单，却因易替代而利润微薄；相反，卡住软件生态的算力芯片（L2）NVIDIA（NVDA）与 Broadcom（AVGO）、独占极紫外光刻与先进良率的（L4）ASML Holding（ASML）与 TSMC（TSM／2330），以及受制于重型燃机交期的（L5）Caterpillar（CAT）与 Cummins（CMI），则稳稳截留了产业链利润池。
 
@@ -28,6 +28,6 @@ AI 算力价值链五层卡位：各环节利润率与壁垒来源对照
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/#nb-d05-margin-pool) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/value-chain-profit-allocation.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/value-chain-profit-allocation.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/value-chain-profit-allocation/#nb-d05-margin-pool) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/value-chain-profit-allocation.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/value-chain-profit-allocation.md)
 
 <!-- Generated from published notebook Markdown. -->

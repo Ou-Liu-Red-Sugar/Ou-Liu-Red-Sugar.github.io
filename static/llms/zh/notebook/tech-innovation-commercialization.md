@@ -2,19 +2,19 @@
 
 拆解实验室技术突破到股东自由现金流之间的四道现实关卡：客户单位经济（TCO）平价、晶圆良率与电网许可等物理瓶颈、短寿命硬件折旧时钟下的资金低谷，以及多技术路线并行期的一手商业化证据分级。
 
-网页 / HTML: [技术创新与商业化](https://ou-liu-red-sugar.github.io/zh/notebook/tech-innovation-commercialization/)
+网页 / HTML: [技术创新与商业化](https://ou-liu-redsugar.com/zh/notebook/tech-innovation-commercialization/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-29
 
 每逢新一代芯片、清洁能源或自动驾驶技术发布惊艳的演示参数，二级市场常把“十年后的潜在市场总量”一口气折算进当下的市值里。然而翻开多年后的财务报表就会发现，改写人类生活方式的技术突破，未必都能变成早期股东口袋里的自由现金流。
 
-承接[《竞争、定价权与替代》](https://ou-liu-red-sugar.github.io/zh/notebook/competition-pricing-power-substitution/)的客户成本视角与上篇[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)的资本开支回收约束，一项新技术从实验室样机走到报表上的持续盈利，中间横亘着四道硬关卡：客户单位经济平价、工程良率爬坡、物理基础设施配套，以及技术快速迭代下的资本回收时钟。
+承接[《竞争、定价权与替代》](https://ou-liu-redsugar.com/zh/notebook/competition-pricing-power-substitution/)的客户成本视角与上篇[《需求、库存与产能周期》](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/)的资本开支回收约束，一项新技术从实验室样机走到报表上的持续盈利，中间横亘着四道硬关卡：客户单位经济平价、工程良率爬坡、物理基础设施配套，以及技术快速迭代下的资本回收时钟。
 
 ## 实验室参数不等于生意：单位经济平价关 {#nb-d07-spec-vs-tco}
 
 评估一项新技术的商业前景，第一步要把**工程可行**与**经济可采纳**拆开。实验室只关心峰值效率、能量密度或模型准确率能不能刷出新纪录；掏钱买单的企业客户算的是净投资回报账——要么新方案完成单位任务的综合成本（TCO）算赢成熟旧方案，要么新方案能解锁旧方案无法提供的增量收入、临床疗效或监管合规能力，令客户愿意支付更高单价。
 
-开篇[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)提到的 GE Vernova（GEV）德国 Heilbronn 热电联产订单就是一个鲜活例子：GEV 交付的燃气轮机在工程上早已具备掺烧乃至纯烧氢气的能力，但业主 EnBW（EBK，德国）的项目规划依然先用天然气发电供热，等到 2030 年代周边输氢管网建成且绿氢制取成本降下来之后，再分阶段切换燃料[^gev-order]，[^enbw-phases]。设备端“技术就绪”，并不意味着全链条已经跨过商业平价线。
+开篇[《Agent 时代的基本面投资》](https://ou-liu-redsugar.com/zh/notebook/investment-returns/)提到的 GE Vernova（GEV）德国 Heilbronn 热电联产订单就是一个鲜活例子：GEV 交付的燃气轮机在工程上早已具备掺烧乃至纯烧氢气的能力，但业主 EnBW（EBK，德国）的项目规划依然先用天然气发电供热，等到 2030 年代周边输氢管网建成且绿氢制取成本降下来之后，再分阶段切换燃料[^gev-order]，[^enbw-phases]。设备端“技术就绪”，并不意味着全链条已经跨过商业平价线。
 
 从技术突破到股东现金流的四道现实关卡
 
@@ -88,7 +88,7 @@
 
 **点击切换晶圆制造与能源并网两类卡口。研究商业化节奏时，先找准不可跳过的物理慢变量，才能校准收入落地年份。**
 
-正是看清了电网扩容与新建电厂环评的漫长周期，超大规模云买方才会直接绕到存量核电站门口签长协——例如 Amazon（AMZN）与 Talen Energy（TLN）签署直连核电购电协议（PPA），真正看重的是现成并网容量带来的提前两年通电时间，远不止电价高低[^talen-ppa]（在设备供给端，Caterpillar（CAT）780 亿美元积压订单与 Cummins（CMI）81 亿美元动力系统剩余履约义务同样受交付排期与当地排放许可节奏约束；如[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)所述，多州环评趋严使 2028 年约 62.2 GW 数据中心电力管线中约 48% 面临延期风险，直接决定了算力变现的真实上限）。[^cat-10q]，[^cmi-10q]
+正是看清了电网扩容与新建电厂环评的漫长周期，超大规模云买方才会直接绕到存量核电站门口签长协——例如 Amazon（AMZN）与 Talen Energy（TLN）签署直连核电购电协议（PPA），真正看重的是现成并网容量带来的提前两年通电时间，远不止电价高低[^talen-ppa]（在设备供给端，Caterpillar（CAT）780 亿美元积压订单与 Cummins（CMI）81 亿美元动力系统剩余履约义务同样受交付排期与当地排放许可节奏约束；如[《需求、库存与产能周期》](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/)所述，多州环评趋严使 2028 年约 62.2 GW 数据中心电力管线中约 48% 面临延期风险，直接决定了算力变现的真实上限）。[^cat-10q]，[^cmi-10q]
 
 ## 资本密度与折旧时钟：技术迭代太快为何反伤股东 {#nb-d07-capex-payback}
 
@@ -147,7 +147,7 @@
 
 **不带预付款的战略合作备忘录不进收入基准；只有看到合同负债入表与老客户二期扩单，商业化飞轮才算真正咬合。**
 
-刚刚我们在 GOOGL、CMI 与 CAT 身上都看到了同一个结构性现象：成熟现金牛主业、高景气增长分部与仍在烧钱的新技术孵化，常常被装在同一家上市公司壳子里。如果直接拿合并报表的单一增速或单一市盈率去给整家公司画像，就会把方向相反的几条周期搅成一团。下一篇[《业务集合与共享资源》](https://ou-liu-red-sugar.github.io/zh/notebook/business-portfolios-shared-resources/)专门拆解多业务企业内部的周期错配与金融子公司隔离边界。
+刚刚我们在 GOOGL、CMI 与 CAT 身上都看到了同一个结构性现象：成熟现金牛主业、高景气增长分部与仍在烧钱的新技术孵化，常常被装在同一家上市公司壳子里。如果直接拿合并报表的单一增速或单一市盈率去给整家公司画像，就会把方向相反的几条周期搅成一团。下一篇[《业务集合与共享资源》](https://ou-liu-redsugar.com/zh/notebook/business-portfolios-shared-resources/)专门拆解多业务企业内部的周期错配与金融子公司隔离边界。
 
 [^gev-order]: GE Vernova，[2023 年 EnBW 燃气热电联产发电设备订单公告](https://www.gevernova.com/news/press-releases/ge-vernova-secures-two-h-class-combined-cycle-equipment-orders-hydrogen-capability)，关于 H 级燃气轮机氢能掺烧与未来转换能力的说明。
 [^enbw-phases]: EnBW，[Heilbronn Combined Heat and Power Plant — Project Phases](https://www.enbw.com/company/topics/coal-phaseout/heilbronn-combined-heat-and-power-plant/)，项目先以天然气替代燃煤投运、待氢能基础设施完备后再过渡至氢气的分阶段安排。

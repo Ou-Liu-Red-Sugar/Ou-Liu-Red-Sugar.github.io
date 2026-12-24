@@ -7,9 +7,9 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from llms_export import namespace_footnotes
+from site_origin import HOST as LOCAL_ORIGIN
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCAL_ORIGIN = "ou-liu-red-sugar.github.io"
 CODE = re.compile(r"(?ms)^`{3,}[^\n]*\n.*?^`{3,}[ \t]*(?:\n|$)|^~{3,}[^\n]*\n.*?^~{3,}[ \t]*(?:\n|$)|`+[^`\n]+`+")
 
 

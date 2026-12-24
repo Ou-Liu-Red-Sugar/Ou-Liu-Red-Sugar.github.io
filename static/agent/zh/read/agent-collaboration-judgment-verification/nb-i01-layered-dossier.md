@@ -47,7 +47,7 @@ NVDA 科目漏算
 
 错因可精确落到具体哪一层
 
-**点击切换两种协作流程。UnitedHealth Group（UNH）、Caterpillar（CAT）与 NVIDIA（NVDA）的实证纠错均源于把原件定位与程序复算从散文中独立拆出（具体九类财报口径排雷细案集中收在收官篇[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)，本篇聚焦分工契约本身）。**
+**点击切换两种协作流程。UnitedHealth Group（UNH）、Caterpillar（CAT）与 NVIDIA（NVDA）的实证纠错均源于把原件定位与程序复算从散文中独立拆出（具体九类财报口径排雷细案集中收在收官篇[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/)，本篇聚焦分工契约本身）。**
 
 这三层分开以后，审核效率反而成倍提高：研究者不再需要逐字怀疑一篇两万字长文里的每个百分比，可优先抽检第一层原件链接与第二层恒等式报警，把主要精力收回第三层的商业机制推演上。不过这套分工仍有两道不能放手的边界：一是**程序恒等式能抓算术错，抓不住 Agent 对未入表文字附注的静默漏读**（如隐藏的债务契约触发条款、SPV 担保或管理层口径微调，抽出的数字本身完全配平），重大仓位仍需人工定向精读关键附注；二是 **Inline XBRL 与季度 Reg FD 属美股本土标准**，港股、A 股、欧洲及日韩市场常见半年报 PDF 与较稀疏的机器标签，取数颗粒度与披露时滞需因地制宜。[^unh-q3]，[^cat-q3]，[^nvda-q2]
 
@@ -61,6 +61,6 @@ NVDA 科目漏算
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/agent-collaboration-judgment-verification/#nb-i01-layered-dossier) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/agent-collaboration-judgment-verification.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/agent-collaboration-judgment-verification.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/agent-collaboration-judgment-verification/#nb-i01-layered-dossier) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/agent-collaboration-judgment-verification.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/agent-collaboration-judgment-verification.md)
 
 <!-- Generated from published notebook Markdown. -->
