@@ -251,19 +251,19 @@ def agent_directory(base):
 
 def crawler_rules(base):
     """One policy for the custom domain, Pages origin and human-readable exports."""
+    readers = ("Claude-SearchBot", "Claude-User", "Google-Extended", "GoogleOther",
+               "GPTBot", "OAI-SearchBot", "ChatGPT-User", "*")
+    # Specific groups supersede the wildcard group. Keep the same exclusions
+    # in each one, including for parsers that match the first applicable rule.
+    public = "".join(f"User-agent: {bot}\nDisallow: /wish/\nAllow: /\n\n" for bot in readers)
     return ("# Public pages may be used for model training except by Anthropic.\n"
             "# Claude search and user-requested browsing remain available.\n"
             "User-agent: ClaudeBot\nUser-agent: anthropic-ai\nUser-agent: Claude-Web\nDisallow: /\n\n"
-            "User-agent: Claude-SearchBot\nUser-agent: Claude-User\nAllow: /\n\n"
-            "User-agent: Google-Extended\nAllow: /\n\n"
-            "User-agent: GoogleOther\nAllow: /\n\n"
-            "User-agent: GPTBot\nAllow: /\n\n"
-            "User-agent: OAI-SearchBot\nAllow: /\n\n"
-            "User-agent: ChatGPT-User\nAllow: /\n\n"
-            "User-agent: *\nAllow: /\n\n"
+            f"{public}"
             f"Sitemap: {urljoin(base, '/sitemap.xml')}\n"
             f"# Agent directory: {urljoin(base, '/agent/')}\n"
             f"# Markdown: {urljoin(base, '/llms.txt')}\n")
+
 
 
 def access_links(base, lang):
