@@ -1,6 +1,6 @@
 {
   "title": "组合再平衡、持续跟踪与复盘",
-  "description": "在真实持仓波动中划清机械再平衡、让拐点赢家奔跑（Let Winner Run）与硬性退出三条边界：区分纯价格漂移、非价格基本面路径升级与逻辑证伪，按低摩擦税费顺序执行再平衡，并以事前调仓日志分离决策过程质量与短期市场噪音。",
+  "description": "一笔持仓从 2 万元涨到 3 万元，为什么占比会超过上限？试着补入现金或卖出部分股票，再看两种做法分别改变了什么。",
   "layout": "entry",
   "notebookid": "zh-portfolio-rebalancing-tracking-review",
   "math": true,
@@ -8,195 +8,125 @@
   "translationKey": "zh-portfolio-rebalancing-tracking-review"
 }
 
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p1">
+<link rel="stylesheet" href="/notebook/conditions.css?v=20261224a">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
-建好组合只是起点。真正拉开长期复利差距的时刻，往往出现在某只重仓股半年翻倍、仓位冲破上限，或者连续两季财报不及预期、浮亏逼近三成之后。民间投资里流传最广的两句口诀——“涨了一倍先卖一半落袋为安”与“跌了 20% 越跌越买摊低成本”——恰好把三种性质完全不同的经济变化混为一谈。
+假如一笔持仓从 2 万元涨到 3 万元，公司刚公布的财报也证实了我们看好的生意在增长。这个时候，为什么还会有人考虑减仓？
 
-承接[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)的双向观察路标与上一篇[《组合共同暴露、共因上限与两层防线》](/zh/notebook/portfolio-two-layer-protection/)的仓位上限规则，本篇为卷六收官：先拆清调仓三叉决策树，再划定**机械再平衡**、**让拐点赢家奔跑**与**硬性退出**的明确边界，并建立把过程质量同短期噪音拆开的长期复盘闭环。
+先回到[上篇的账户](/zh/notebook/portfolio-two-layer-protection/)。即使我们一股都没多买，这家公司在账户里占的份额也可能已经超过原来定下的上限。
 
-## 价格漂移、路径升级与证伪：三叉决策树 {#nb-m05-three-way-fork}
+## 持仓比例的变化 {#nb-m05-three-way-fork}
 
-股价本身只是一面不断晃动的报价牌，单凭“涨了 60%”或“跌了 25%”根本无法决定该加仓还是减仓。每当单票或同周期赛道权重偏离预设边界，或者财报季触发剧烈重估时，首要动作是回到冻结后的非价格事实与事前写死的双向观察指标，把眼前的变化分进三条互不混淆的岔路：
+假设账户原有 10 万元，其中 2 万元买了这只股票，给它定的持仓上限是 25%。当这笔持仓涨到 3 万元时，它占账户的比例会升到 30% 吗？
 
-<figure class="flow-figure" id="nb-m05-fork-fig">
-<div class="ff-head"><p class="ff-title">持仓变动三叉决策树：先查非价格事实，再定调仓动作</p><span class="ff-sub">同样是权重超限或剧烈波动，纯价格漂移、基本面升级与逻辑证伪对应截然不同的处理</span></div>
-<div class="nb-fig-stage">
-<div class="nb-fork is-2stage">
-  <div class="nb-step is-core">
-    <p class="nb-step-title">权重偏离或剧烈波动</p>
-    <p class="nb-step-text">先对照非价格事实与事前双向观察线</p>
-  </div>
-  <span class="nb-arrow" aria-hidden="true"></span>
-  <div class="nb-branches">
-    <div class="nb-pair-row" style="--row-c:#a8743f;--row-bg:#fcf8f3">
-      <div class="nb-pair-a"><strong style="color:#8f6033">① 纯价格漂移（路径与中枢未变）</strong>仅估值扩张推高占比，条件回报压薄</div>
-      <div class="nb-pair-b"><strong style="color:#8f6033">→ 机械再平衡</strong>优先现金流冲淡／控税减回上限</div>
-    </div>
-    <div class="nb-pair-row" style="--row-c:#145343;--row-bg:#f3f8f4">
-      <div class="nb-pair-a"><strong style="color:#145343">② 基本面路径升级（中枢实质抬升）</strong>新事实抬高估值区间，赔率仍厚且未破上限</div>
-      <div class="nb-pair-b"><strong style="color:#145343">→ 让拐点赢家奔跑</strong>上移估值锚 · 必要时配阶段保护</div>
-    </div>
-    <div class="nb-pair-row" style="--row-c:#b5483a;--row-bg:#faeae7">
-      <div class="nb-pair-a"><strong style="color:#b5483a">③ 逻辑证伪（击穿路标或融资断裂）</strong>利润率塌方或 Minsky 姿态失血恶化</div>
-      <div class="nb-pair-b"><strong style="color:#b5483a">→ 硬性减仓或清仓</strong>斩断回本锚定 · 回收现金</div>
-    </div>
-  </div>
+<figure class="flow-figure nc-fig " id="nb-m05-fork-fig" aria-labelledby="nb-m05-fork-fig-head">
+<div class="ff-head"><p class="ff-title" id="nb-m05-fork-fig-head">持仓从 20% 变成约 27.3%</p><span class="ff-sub">假设另外 8 万元资产的市值不变</span></div>
+<div class="nc-rows">
+<div class="nc-row"><strong>原持仓</strong><span>2 万元 ÷ 10 万元</span><b>20.0%</b></div>
+<div class="nc-row"><strong>上涨后</strong><span>3 万元 ÷ 11 万元</span><b>27.3%</b></div>
+<div class="nc-row"><strong>若上限为 25%</strong><span>11 万元 × 25%</span><b>27,500 元</b></div>
 </div>
-</div>
-<figcaption>把“涨多了”拆分成估值透支还是盈利中枢升级，把“跌多了”拆分成情绪错杀还是逻辑证伪，调仓才不会沦为条件反射。</figcaption>
+<figcaption>原持仓上涨一半后，整个账户也跟着增值。分母要用新的账户总额。</figcaption>
 </figure>
 
-拆开这三条分支之后，很多困扰持仓者的两难就解开了：机械再平衡只管“经营没变、比例飘了”，让赢家奔跑只留给“非价格事实改写了估值天花板”，而硬性退出则兜住“原来那套商业剧本已经失效”的下行底线。
+新占比比上限多出约 2.3 个百分点。要不要调整，取决于当初为什么设这条上限。若它是为了给一笔确定的付款留出钱，公司多签了几份订单也不会让付款日期推迟。
 
 ## 机械再平衡的边界与低摩擦执行次序 {#nb-m05-mechanical-rebalance}
 
 关于再平衡最常见的误解，是以为频繁“高抛低吸”能稳赚一笔额外超额收益。Vanguard 针对多资产组合的长期实证早已给出了冷静结论：再平衡的核心职责是**把组合风险拉回预设目标，防止资产漂移让账户暗中变成高波动单边押注**，而非刻意追逐收益增强。[^vanguard-rebal]
 
-当业务演化路径与共同暴露上限都未发生变化，仅仅因为行情起伏导致某类资产或某只个股权重越过偏离阈值（常见实操为相对目标权重偏离 ±5 个百分点，或触及单一产业链共同暴露硬红线）时，就该启动机械再平衡。[^sec-alloc] 执行顺序因账户税务形态而异：在免利得税账户、免征个人股票资本利得税的辖区（如 A 股、港股、新加坡）或卖出持平／浮亏批次时，低／零佣金时代大盘标的的执行价差极轻（约 0.05%），直接调仓阻力很小（港股／A 股另计印花税）；而在美股等应税账户面临厚重浮盈时，即期资本利得税才是大头，宜按如下三阶顺序压低税负：
+如果原来的目标比例没有变，价格波动却让持仓偏离了目标，我们可以比较补入新资金和卖出部分持仓的效果。[^sec-alloc] 若同一只股票放在不同账户里，还得把它们合起来看。
 
 <figure class="flow-figure" id="nb-m05-rebal-order-fig">
-<div class="ff-head"><p class="ff-title">机械再平衡的三阶低摩擦执行梯队</p><span class="ff-sub">先用新增现金流与股息自然冲淡偏离，确需卖出时再严控税负与冲击成本</span></div>
+<div class="ff-head"><p class="ff-title">调整比例时可以用哪些钱？</p><span class="ff-sub">先看资金来源，再比较交易成本</span></div>
 <div class="nb-fig-stage">
 <div class="nb-flow">
   <div class="nb-step is-core">
-    <p class="nb-step-title">第一优先：现金流冲淡</p>
+    <p class="nb-step-title">新增资金</p>
     <ul class="nb-step-list">
       <li>新增薪资／存入资金、持仓股息与到期短债回款</li>
       <li>定向补入低配资产或短债</li>
     </ul>
-    <p class="nb-step-foot" style="color:#145343;font-weight:700">零卖出税负 · 零双边滑点</p>
+    <p class="nb-step-foot">能否减少卖出旧仓的数量？</p>
   </div>
   <span class="nb-arrow" aria-hidden="true"></span>
   <div class="nb-step">
-    <p class="nb-step-title">第二优先：免税／无税先调</p>
+    <p class="nb-step-title">合并看各个账户</p>
     <ul class="nb-step-list">
-      <li>税优账户、免利得税辖区或持平／浮亏批次（零实现税）</li>
+      <li>把同一股票在不同账户的份额加起来</li>
       <li>从整体家庭资产表看权重</li>
     </ul>
-    <p class="nb-step-foot">跨账户协同 · 延迟税单兑现</p>
+    <p class="nb-step-foot">检查取款限制和可用日期</p>
   </div>
   <span class="nb-arrow" aria-hidden="true"></span>
   <div class="nb-step is-warn">
-    <p class="nb-step-title">第三顺位：应税阈值卖出</p>
+    <p class="nb-step-title">卖出原有持仓</p>
     <ul class="nb-step-list">
-      <li>触及 ±5% 阈值或集中红线，优先挑满一年长期税率批次</li>
-      <li>结合亏损仓冲抵应税利得</li>
+      <li>核对各批股份的取得日期、成本和税务处理</li>
+      <li>估算支付税款和交易费用后的余额</li>
     </ul>
-    <p class="nb-step-foot" style="color:#8f6033;font-weight:700">仅当风险超界时才付税卖出</p>
+    <p class="nb-step-foot">按实际可用款重新核算</p>
   </div>
 </div>
 </div>
-<figcaption>对美股等应税大额浮盈账户，三阶梯队能显著延迟税单兑现；在免利得税且低／零佣金的账户里，设 ±5% 偏离阈值则主要为了避免过早截断趋势、减少频繁操作失误以及控制非美市场印花税。</figcaption>
+<figcaption>如果一笔钱已经指定用途，就不能再拿同一笔钱去补另一项持仓。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-m05-text-freq">在检视频率上，高频无阈值调仓往往得不偿失——即便免佣金免利得税，频繁小幅逆向调仓也会过早切掉中期动量并诱发情绪化操作<span data-text-detail>（Vanguard 研究测算显示，月度、季度与年度再平衡在风险调整后表现上差异甚微，月度无阈值调仓却会制造数倍换手；在应税高浮盈账户里叠加密集税单损耗尤甚，在应税账户里，参考 IRS Topic 409 与 Publication 550，将调仓节奏锚定在半年度／年度例检或偏离超 5 个百分点触发，并优先动用持有超一年的低税率批次，能大幅减少复利漏损）</span>。[^vanguard-rebal]<sup>，</sup>[^irs-tc409]<sup>，</sup>[^irs-pub550]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-m05-text-freq">检查比例不一定要交易。每次小幅偏离都买卖，增加的费用和提前缴纳的税款可能抵消调整的好处<span data-text-detail>。例如，美国联邦所得税对资本利得的常见分类中，持有超过一年通常才算长期。具体税负还要看计税基础、其他损益和账户规则</span>。[^vanguard-rebal]<sup>，</sup>[^irs-tc409]<sup>，</sup>[^irs-pub550]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-## 让拐点赢家奔跑与硬性退出红线 {#nb-m05-let-winners-run}
+## 新增资金与持仓理由 {#nb-m05-let-winners-run}
 
-机械再平衡一旦被生搬硬套到少数真正迎来商业拐点的成长龙头上，就会犯下投资者最痛惜的错误——**在企业基本面加速改善的中途，仅因股价翻倍就一刀刀把最好的筹码卖光**。反过来，若对所有大涨持仓都喊着“长期持有”，又会在周期股泡沫顶部坐完过山车。
+假定刚才的 25% 是我们决定遵守的上限。要是恰好有一笔工资到账，能不能一股都不卖？
 
-区分“估值透支该减仓”与**“让拐点赢家奔跑（Let Winner Run）”**，只需要逐项核对三条硬判据：第一，推动上涨的究竟是倍数膨胀，还是新增订单预收、产能良率或市场份额等**非价格事实**把路径价值中枢实质抬上了新台阶；第二，用现价对照上移后的新价值区间，扣完当期 `DTB3` 短债或替代基准（2026-10 截面约 4.1%，随利率体制平移）与保护成本后，是否依然留出充足净进攻补偿；第三，该持仓加同周期关联标的仍未突破账户单路径生存红线。这里最隐蔽的陷阱是**把周期顶部的短暂盈利暴增误判成结构性拐点**：缺芯涨价、疫情需求透支或大宗商品冲顶期，当季财报同样会亮出翻倍的利润率与现金流，因此即便经营数字跳升，仍要严守单票与同周期共因仓位上限，并用上下游产能扩建与库存周期交叉校验持续性。
+把这笔钱放进账户，保留原有的 3 万元持仓。要让它只占四分之一，总资产得有 12 万元。
 
-<figure class="flow-figure tex2jax_ignore" id="nb-m05-winners-fig" data-ff-views>
-<div class="ff-head"><p class="ff-title">两类大涨重仓股分化与逻辑证伪后的硬性退出纪律</p><div class="ff-switch" role="group" aria-label="切换情景" hidden><button type="button" data-ff-view-choice="run" aria-pressed="true">估值扩张 vs. 拐点赢家奔跑</button><button type="button" data-ff-view-choice="exit" aria-pressed="false">证伪红线：告别回本锚定</button></div></div>
-<div class="nb-fig-stage" data-ff-only="run">
-<div class="nb-cols">
-  <div class="nb-step is-warn">
-    <p class="nb-step-title">甲股：纯估值扩张（如 CAT $623.94）</p>
-    <ul class="nb-step-list">
-      <li>非价格路径中枢仍锚定 ~$340，涨幅由倍数推动</li>
-      <li style="color:#b5483a">未来 2 年条件回报远低于 DTB3 4.10% 基准</li>
-      <li>买方对手盘拥挤于单一电力主题与无价限回购</li>
-    </ul>
-    <p class="nb-step-foot" style="color:#b5483a;font-weight:700">动作：触发再平衡减仓，收回现金转短债等待</p>
-  </div>
-  <div class="nb-step is-core">
-    <p class="nb-step-title">META（FY22–24）：基本面升级（拐点赢家）</p>
-    <ul class="nb-step-list">
-      <li>2022–24 营收 1,166→1,645 亿 · 营业利润率 25%→42%</li>
-      <li class="is-em">现价相对新中枢仍留出厚实净进攻补偿与凸性</li>
-      <li>单票与同周期总敞口仍严守账户单路径生存上限</li>
-    </ul>
-    <p class="nb-step-foot" style="color:#145343;font-weight:700">动作：保留赢家 · 上移估值锚，必要时配阶段保护</p>
-  </div>
+<figure class="flow-figure nc-fig " id="nb-m05-winners-fig" data-ff-views aria-labelledby="nb-m05-winners-fig-head">
+<div class="ff-head"><p class="ff-title" id="nb-m05-winners-fig-head">新增一笔钱，能把占比降回 25% 吗？</p><div class="ff-switch" role="group" aria-label="新增一笔钱，能把占比降回 25% 吗？" hidden><button type="button" data-ff-view-choice="0" aria-pressed="true">没有新钱</button><button type="button" data-ff-view-choice="1" aria-pressed="false">新存 1 万元</button></div></div>
+<div data-ff-only="0" class="nc-view">
+<div class="nc-rows">
+<div class="nc-row"><strong>总资产</strong><span>持仓 3 万元，其他资产 8 万元</span><b>11 万元</b></div>
+<div class="nc-row"><strong>按上限持有</strong><span>11 万元 × 25%</span><b>27,500 元</b></div>
+<div class="nc-row"><strong>需转出</strong><span>30,000 − 27,500</span><b>2,500 元</b></div>
 </div>
 </div>
-<div class="nb-fig-stage" data-ff-only="exit" hidden>
-<div class="nb-cols">
-  <div class="nb-step is-risk">
-    <p class="nb-step-title">致命误区：回本锚定与假对冲拖延</p>
-    <ul class="nb-step-list">
-      <li>盯住买入成本，幻想“等涨回原价就卖”</li>
-      <li>把事前证伪线改成“再多看两个季度试试”</li>
-      <li style="color:#b5483a">给逻辑已坏的持仓套 Collar 掩耳盗铃</li>
-    </ul>
-    <p class="nb-step-foot">后果：浪费机会成本并在融资恶化期承受永久减记</p>
-  </div>
-  <div class="nb-step is-core">
-    <p class="nb-step-title">硬性退出双红线（触线即切）</p>
-    <ul class="nb-step-list">
-      <li>1. 经营证伪：击穿事前双向观察指标截止线（如 AMZN AWS 利润率持续跌破核心门槛）</li>
-      <li>2. 融资断裂：扣 CapEx 无缓冲滑入庞氏窗口关闭（如 CRWV 面临无担保闭门与低价救援稀释）</li>
-    </ul>
-    <p class="nb-step-foot" style="color:#145343;font-weight:700">→ 呼应 Stanley Druckenmiller：逻辑证伪即刻清仓</p>
-  </div>
+<div data-ff-only="1" class="nc-view">
+<div class="nc-rows">
+<div class="nc-row"><strong>总资产</strong><span>11 万元 ＋ 1 万元</span><b>12 万元</b></div>
+<div class="nc-row"><strong>按上限持有</strong><span>12 万元 × 25%</span><b>30,000 元</b></div>
+<div class="nc-row"><strong>需转出</strong><span>原持仓 30,000 元</span><b>0 元</b></div>
 </div>
 </div>
-<figcaption>点击切换两类大涨对照与硬性退出红线。让赢家奔跑的前提是基本面中枢同步抬升且未破生存边界；一旦核心路标证伪则零妥协退出。</figcaption>
+<figcaption>假定卖出的资金继续留在账户，暂不计税费和价格波动。把原有现金挪到另一个子账户，不会增加总资产。</figcaption>
 </figure>
 
-对照 Caterpillar（CAT）与先进制程等真正经历产能和订单上修的龙头，差异一目了然：当股价上涨只靠主题溢价拉高倍数、把未来两年的条件回报压到短期国债以下时，及时再平衡锁住利润并回补短债干粉，是在兑现纪律；[^cat-10q-26q3]<sup>，</sup>[^fred-dtb3] 相反，若持续攀升的客户预收款与产能利用率让企业内在价值中枢逐季上移（如 TSMC（TSM）长协与高毛利兑现阶段），守住赢家仓位并在行业账目出现过热拥挤时改用[《组合共同暴露、共因上限与两层防线》](/zh/notebook/portfolio-two-layer-protection/)的警示期看跌价差或领口保护，才能真正吃到复利的长尾。[^tsm-q3]
+这两种办法都能回到 25%。卖掉部分股票，股数会减少。补入新钱，原有股数不变。但如果担心的是这家公司本身，补入现金并不能减少它每跌一元给我们造成的损失。
 
-另一端的**硬性退出纪律**同样不容讨价还价。呼应[《亏损、波动与持有能力》](/zh/notebook/loss-volatility-holding-capacity/)对回本锚定的剖析，以及 Stanley Druckenmiller 反复强调的“看错逻辑立刻认赔离场”原则，[^druck-wizards]<sup>，</sup>[^druck-losttree] 一旦财报证实核心盈利前提崩塌（如 Amazon（AMZN）核心云利润率长期跌穿预设底线），或高杠杆标的在扣 CapEx 庞氏状态下撞上融资窗口关闭（如 CoreWeave（CRWV）被迫低价增发），此时应果断减仓或清仓，绝不靠买看跌期权替失效逻辑续命。
+比如一笔订单原来是我们持股的理由，后来客户取消订单，就得回到[当初的证据](/zh/notebook/counterparty-analysis-firewall/)，看原有判断还剩多少依据。Stanley Druckenmiller 在访谈里谈到改变判断和调整仓位。[^druck-wizards]<sup>，</sup>[^druck-losttree] 至于自己的持股成本，它能帮我们算盈亏，却不能回答客户会不会回来。
 
-<span data-text-versions id="nb-m05-text-meta-run">历史上走完完整周期的拐点赢家正例，可以看 **Meta Platforms**（META）2022 至 2024 财年的经营跃迁：公司收紧费用并借助 AI 推荐提效，两年间营业利润翻倍有余、营业利润率由 24.8% 跃升至 **42.2%**，自由现金流与回购净缩股同步兑现<span data-text-detail>（据 META FY2024 Form 10-K：FY2022–FY2024 营收由 116,609 M 增至 134,902 M 再至 164,501 M 美元；营业利润由 28,944 M 增至 46,751 M 再至 69,380 M 美元；经营现金流由 50,475 M 增至 91,328 M 美元，2024 年 FCF 达 52,103 M 美元；加权稀释股数由 2,702 M 稳步降至 2,614 M 股）</span>。[^meta-10k-24] 若在 2023 年股价刚反弹 40% 时就机械触发再平衡卖光，就会错失随后由盈利驱动的主升段；只有当赢家市值涨破**单票或同周期生存上限**时，才启动**分档减仓阶梯**，并在应税账户里逐笔核算**税务锁仓效应（Tax Lock-in）**<span data-text-detail>（实操可设超限 5 个百分点先减超额部分一半、保留核心仓位继续吃复利；换仓前确认新标的预期年化超额收益足以覆盖卖出浮盈旧仓当期缴纳的资本利得税拖拽）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>[^amzn-10q-26q3]<sup>，</sup>[^crwv-10q-26q2]
+<span data-text-versions id="nb-m05-text-meta-run">反过来，公司赚到的钱也可能随着股价上涨而增加。例如 Meta Platforms（META）2022 年营业利润约为 289 亿美元，到 2024 年已增至约 694 亿美元<span data-text-detail>。按 2024 年年报的三年对照，2022、2023 和 2024 年的营业利润分别为 289.44 亿、467.51 亿和 693.80 亿美元</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>[^meta-10k-24] 现在能把三年的数字放在一起读。若要复盘 2023 年的一次调仓，就得先查当时已经有哪些材料。
 
-## 事前调仓日志与过程、结果分离复盘 {#nb-m05-decision-journal}
+## 调仓记录与事后得失 {#nb-m05-decision-journal}
 
-二级市场短期走势夹杂着大量估值情绪波动，这给复盘埋下了一颗天然暗雷：**如果只按半年后股价涨没涨来打分，坏习惯常常会被好运气奖赏，好纪律反倒容易被短期踏空惩罚**。<span data-text-versions id="nb-m05-text-journal">为了避免事后诸葛亮篡改记忆，每一次加仓、减仓、再平衡或启用对冲之前，都应先留下一份不可事后涂改的**事前调仓日志**，把触发依据与后续证伪路标锁在交易发生之前<span data-text-detail>（日志至少固化五项字段：① 触发分支属于价格漂移、路径升级还是逻辑证伪；② 支撑判断的一手非价格事实出处与披露日；③ 更新后的路径价值区间；④ 扣除税费与保护成本后的替代资产测算；⑤ 下一季改主意的双向观察指标）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-m05-text-journal">假如我们卖出 2,500 元的股票以后，股价又涨了一倍，原来那次减仓算错了吗？先看当时记下的理由<span data-text-detail>。例如，持仓涨到 3 万元，账户总额 11 万元，单家公司上限 25%。付款日前没有新资金到账，卖出 2,500 元，所得留在账户内</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>照这份记录，减仓解决的是占比超限。事后少赚了多少钱，可以另算。
 
-<figure class="flow-figure" id="nb-m05-journal-fig">
-<div class="ff-head"><p class="ff-title">决策过程质量 × 短期行情结果的四象限复盘矩阵</p><span class="ff-sub">事前留档锁住当下依据，防止好运掩盖风控漏洞，也防止卖飞泡沫否定正确纪律</span></div>
-<div class="nb-fig-stage">
-<div class="nb-quad">
-  <div class="nb-step is-core">
-    <span class="nb-quad-tag" style="background:#dff0e8;color:#145343">过程合规 × 短期行情有利</span>
-    <p class="nb-step-title">可复制复利</p>
-    <p class="nb-step-text">验证路径与门槛有效，记录关键驱动供复用（账面盈利／卖在高点）。</p>
-  </div>
-  <div class="nb-step">
-    <span class="nb-quad-tag">过程合规 × 短期行情不利</span>
-    <p class="nb-step-title">合理损耗 ／ 短期市场噪音</p>
-    <p class="nb-step-text">减仓后错失泡沫尾部或止损后反弹属正常代价，绝不破坏规则。</p>
-  </div>
-  <div class="nb-step is-warn">
-    <span class="nb-quad-tag" style="background:#f5e6d3;color:#8f6033">过程越界 × 短期行情有利</span>
-    <p class="nb-step-title">最危险的“运气奖赏”</p>
-    <p class="nb-step-text">超限硬扛碰巧赚大钱，易放大下次单路径爆仓风险。</p>
-  </div>
-  <div class="nb-step is-risk">
-    <span class="nb-quad-tag" style="background:#f5dbd6;color:#b5483a">过程越界 × 短期行情不利</span>
-    <p class="nb-step-title">系统性漏洞暴露</p>
-    <p class="nb-step-text">拆清漏查事实还是忽视红线，直接修补账户纪律。</p>
-  </div>
+<figure class="flow-figure nc-fig" id="nb-m05-journal-fig" aria-labelledby="nb-m05-journal-head">
+<div class="ff-head"><p class="ff-title" id="nb-m05-journal-head">减仓 2,500 元以后</p><span class="ff-sub">卖出所得留作现金，其他资产不变</span></div>
+<div class="nc-rows">
+<div class="nc-case"><strong>减仓当天</strong><b>持仓占 25%</b><span>27,500 ÷ 110,000，刚好回到上限。</span></div>
+<div class="nc-case"><strong>如果随后股价翻倍</strong><b>少赚 2,500 元</b><span>卖出的那部分本来能涨到 5,000 元。</span></div>
+<div class="nc-case"><strong>如果随后股价减半</strong><b>少亏 1,250 元</b><span>卖出的那部分本来会跌到 1,250 元。</span></div>
 </div>
-</div>
-<figcaption>每隔一至三年再把事前日志里的经营预期同实际兑现的财报结果对账，才能持续打磨真正站得住脚的组合能力。</figcaption>
+<figcaption>两种结果都和一直持有 3 万元股票相比。暂不计利息、分红、税费和后续交易。</figcaption>
 </figure>
 
-到了这一步，从资金期限、单家企业生意与财报、多路径估值到真实账户的组合筛选、两层防线与再平衡，整套基本面投资骨架已经全部合拢。可真正要把这套方法落到几十家上下游企业、每季度上百份 SEC 申报与电话会原件的持续跟踪上，纯靠人工翻表很快会撞上带宽天花板。进入最后卷七的第一篇[《Agent 协作分工：机制判断与事实核对》](/zh/notebook/agent-collaboration-judgment-verification/)，我们来看怎样把广谱原件检索与算术验算安全地交给 Agent 与确定性程序，而把商业机制判断牢牢留在研究者手里。
+如果涉及几家相互供货的公司，先得把各家的公告日期和交易对象对上。卷七的[《Agent 协作分工：机制判断与事实核对》](/zh/notebook/agent-collaboration-judgment-verification/)讨论怎样让 Agent 帮我们核对这些记录。
 
 [^vanguard-rebal]: Vanguard Research，[Rational Rebalancing: An Analytical Approach to Multiasset Portfolio Rebalancing Decisions and Insights](https://corporate.vanguard.com/content/dam/corp/research/pdf/rational_rebalancing_analytical_approach_to_multiasset_portfolio_rebalancing.pdf)，2026-12-02 查阅，关于再平衡风险控制目标、频率与阈值及交易税费成本权衡的实证研究。
-[^sec-alloc]: U.S. Securities and Exchange Commission（Investor.gov），[Beginners' Guide to Asset Allocation, Diversification, and Rebalancing](https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset-allocation-diversification-rebalancing)，关于利用新增资金、股息与偏离阈值执行组合再平衡的官方指引。
+[^sec-alloc]: U.S. Securities and Exchange Commission（Investor.gov），[Beginners' Guide to Asset Allocation, Diversification, and Rebalancing](https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset)，关于利用新增资金、股息与偏离阈值执行组合再平衡的官方指引。
 [^irs-tc409]: Internal Revenue Service，[Tax Topic No. 409: Capital Gains and Losses](https://www.irs.gov/taxtopics/tc409)，2026-12-02 查阅，长短期资本利得持有期限分界与亏损抵扣规则。
 [^irs-pub550]: Internal Revenue Service，[Publication 550: Investment Income and Expenses](https://www.irs.gov/publications/p550)，投资账户税务批次与资本利得计算口径。
-[^cat-10q-26q3]: Caterpillar Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交，对照 623.94 美元现价与 340.20 美元跨周期估值中枢。
-[^fred-dtb3]: Federal Reserve Bank of St. Louis FRED，[3-Month Treasury Bill Secondary Market Rate（DTB3）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2007-01-01&coed=2026-10-31)，2026-10-29 票息等价收益率 4.097%。
-[^tsm-q3]: Taiwan Semiconductor Manufacturing Company，[Q3 2026 Form 6-K 业绩简报](https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26presentatione.htm)，2026-10-15 提交，先进制程需求与毛利率兑现参照。
 [^druck-wizards]: Jack D. Schwager，[《The New Market Wizards》— Stanley Druckenmiller 访谈（1992）](https://chian.io/projects/stanley-druckenmiller/sources/new-market-wizards-1992)，关于紧握基本面兑现的赢家与看错逻辑时迅速离场的仓位纪律。
 [^druck-losttree]: Stanley Druckenmiller，[Lost Tree Club 演讲与问答（2015 年 1 月）](https://www.danielscrivner.com/stanley-druckenmiller-rare-lost-tree-club-lecture/)，关于集中持仓风险控制与回撤管理的公开讨论。
-[^amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交，AWS 分部营业利润率观察基线。
-[^crwv-10q-26q2]: CoreWeave, Inc.，[2026 年第二季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm)，2026-08-12 提交，高杠杆扩张下的偿债覆盖与融资窗口边界。
 
 [^meta-10k-24]: Meta Platforms, Inc.，[FY2024 Form 10-K（截至 2024-12-31）](https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm)，2025-01-30 提交，FY2022–FY2024 三年比较利润表、现金流量表（2024 年经营现金流 91,328 M 美元、FCF 52,103 M 美元）及加权稀释股数。

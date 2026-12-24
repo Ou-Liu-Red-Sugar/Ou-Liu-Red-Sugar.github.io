@@ -1,8 +1,8 @@
 # Agent 时代的基本面投资
 
-从一则燃气发电设备订单的垫资低谷与市场计价出发，建立单路径生存底线、风险收益守恒与宽漏斗拐点选股三条基本原则；顺着业务链条说明 Agent 如何辅助跨公司一手研究与多路径推演，客观对照八类主流投资流派的收益机理、禀赋匹配与有舍有得，并展开常见资产工具与全书 80 篇路线。
+GE Vernova 接到两笔设备订单时还没有独立上市。从这件事出发，看看公司什么时候收到钱，买股票的人能分到多少，以及 Agent 可以帮我们查哪些材料。
 
-Entry: zh-investment-returns | Node: NB-A01 | Language: zh | Editorial revision: 2026-11-29
+Entry: zh-investment-returns | Node: NB-A01 | Language: zh | Editorial revision: 2026-12-24
 
 [网页原文](https://ou-liu-redsugar.com/zh/notebook/investment-returns/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/investment-returns.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
@@ -21,13 +21,13 @@ Entry: zh-investment-returns | Node: NB-A01 | Language: zh | Editorial revision:
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/intro-interactions.css?v=20261126">
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261202a">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261224b">
 
 ## 从一则订单公告读起 {#nb-a01-order}
 
-2023 年 11 月，GE Vernova（GEV）宣布取得德国能源公司 EnBW（EBK，德国）的两项燃气发电设备订单。两个项目都要替换燃煤机组，同时供电和供热；GEV 与工程合作方一起提供燃气轮机、配套发电机、工程建设以及此后十年的维护服务。[^gev-order]<sup>，</sup>[^enbw-share]
+2023 年 11 月 6 日，GE Vernova 宣布取得德国能源公司 EnBW（EBK）的两项燃气发电设备订单。两座电厂都要替换燃煤机组，同时供电和供热。GE Vernova 和工程合作方负责提供设备和工程服务，合同还涉及此后十年的维护。[^gev-order]<sup>，</sup>[^enbw-share]
 
-假如我们正在考虑买入 GEV 的股票，这则利好消息离真正下注还隔着三道现实问题：设备交付前要先垫多少现金，眼前的股价在公告前已经反映了多少预期，以及万一项目延期或市场在回款之前剧烈震荡，自己的账户能否安稳度过低谷而不被迫在底部出局。[^stocks]
+如果当时想买这家公司的股票，第一步就会碰到一个问题。GE Vernova 那时还属于 General Electric（GE），直到 2024 年 4 月 2 日才完成分拆，以 GEV 为代码独立上市。[^gev-separation] 今天回过头看，这笔订单对 GEV 的股东意味着什么？我们得先弄清公司何时花钱、何时收到钱，以及其中有多少能留给股东。[^stocks]
 
 顺着这笔订单往深处追，就能串起整套笔记关心的脉络：企业怎样通过上下游把合同变成现金流与每股所得，预期与风险怎样在市场价格里换算，Agent 能怎样帮我们把一手研究持续做宽做深，以及面对市场上各有所长的投资流派与金融工具，一笔独立资金该如何有舍有得地安排进攻与防守。
 
@@ -101,7 +101,7 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 <figcaption>合同额 100、成本 80 和各期付款都是假设数字，不代表 GEV 的实际合同条款。虚线标出交付并确认收入的月份。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-a01-text-survival">两种安排在利润表上都记下 20 的利润，现金却走出完全不同的轨迹：交付后收款迫使企业连续一年先垫出最高 80 的资金缺口。投资账户同样运行在**单条不可重来的时间路径**上——哪怕一项策略的长期算术平均回报很诱人，只要中途一次现金挤兑、刚性开支或保证金追缴逼迫人在低谷砍仓，后面的复利增长便与自己无关了<span data-text-detail>（形式上，算术期望 \(\mathbb{E}[R] > 0\) 并不保证单路径安全；存在高杠杆、过度集中或短期刚性支出时，单次深幅回撤通过几何复利衰减会直接打断持有能力）</span>。反赌徒的第一条底线，就是先把不可逆归零与低谷强平排除在外，再去谈进攻回报；资金期限与风险承受边界见[《投资期限与现金需要》](/zh/notebook/investment-horizon-cash/)与[《亏损、波动与持有能力》](/zh/notebook/loss-volatility-holding-capacity/)。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-survival">两份合同都能赚 20，交付后才收款的那一份却要先垫出 80。假如公司手上只有 50，又借不到钱，就算最后能赚钱，机器也未必做得完<span data-text-detail>。买股票也会碰到类似的时间差。若一笔学费下个月就得交，股票又恰好下跌，我们可能等不到公司收回货款就得卖出</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 单项业务赚到的钱还要放回公司整体，扣掉共同费用、税款与偿债安排，再按总股数摊到每一股上，才是股东真正能够拿来与买入价比较的每股所得：[^stocks]
 
@@ -120,11 +120,11 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 
 ## 事件、预期与市场计价 {#nb-a01-events}
 
-回到开头的订单：哪怕它确实改善了经营，股价也未必在公告当天上涨。买方按对未来的判断出价，市场早就料到的部分往往在消息落地前就已经写进价格；当合同条款透露出需求持续度、定价能力或资金周转上的超预期变化时，买卖双方才有理由重新定价，财报季的业绩反应也是同样道理。[^earnings]
+如果一家已经上市的公司拿到了新订单，消息公布后股价就会上涨吗？假设客户此前已经公布招标结果，投资者知道谁中标了。等到厂商正式公告，大家更想知道的也许是交货日期、预付款比例，以及公司要为此添置多少设备。[^earnings]
 
 <figure class="flow-figure expect-path g1-expect-polish" id="nb-a01-expectation">
 <div class="ff-head"><p class="ff-title">订单公告前后的股价（示意）</p></div>
-<div class="ep-plot business-exchange" aria-label="示意图：市场预期 GEV 会取得这笔订单，公告前股价已经逐步上涨，这部分预期已经计入价格。公告时，如果订单内容高于原有预期，价格继续上调；与预期相符，价格变化有限；低于预期，价格下调。">
+<div class="ep-plot business-exchange" aria-label="假设一家上市公司披露订单。若股价在公告前已经上涨，公告后的价格仍可能上涨、变动不大或下跌。">
 <div class="ep-chart">
 <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="ep-start" points="0,84 60,84"/><polyline class="ep-before" points="0,84 6,82 12,83 18,78 24,75 30,72 36,73.6 42,64 48,59 54,54 60,48"/><polyline class="ep-up" points="60,48 64,28 100,22"/><polyline class="ep-flat" points="60,48 64,46.8 100,49.2"/><polyline class="ep-down" points="60,48 64,70 100,74"/></svg>
 <span class="ep-event"><span>订单公告</span></span>
@@ -137,64 +137,64 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 <span class="ep-time" style="left:calc(60% + 6px)">公告后</span>
 </div>
 </div>
-<figcaption>示意图，不对应某家公司的实际股价。公告以后的价格还会受到同期其他消息的影响。</figcaption>
+<figcaption>假设一家已上市公司公布订单。图中只改变订单内容与原有预期的差别，未使用 GEV 的历史股价。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-a01-text-conservation">把合同条款与二级市场定价合在一起看，还会碰上第二条硬约束——**风险收益守恒**。风险不会凭空消失，它只会在交易对手之间转移，或在不同代价形态之间切换：设备商拿到客户预付定金压低了垫资风险，电厂买方就要承担资金提前锁定与需求落空的风险；投资人想用做空或保险型期权合约截断股市大跌，平时就得付出融资利差、放弃一部分上涨空间，或持续支付保费损耗。既然公开共识已经按常态风险给出了常态回报，主动选股就没有必要到处出手，更适合走**宽漏斗、高拒绝率**的路子：借广谱研究淘汰掉绝大多数赔率平庸或已被充分计价的标的，只在基本面出现非共识拐点、且潜在回报足以同时覆盖经营风险、保护成本与交易税费摩擦时才下重注<span data-text-detail>（关于组合层资本过关门槛与取舍见卷六[《从账户目标与研究到资本取舍》](/zh/notebook/account-goals-capital-hurdles/)；不同回报口径的计算规则见[^returns]）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-conservation">即使合同金额和利润都不变，把一笔款从交货后挪到开工前，厂商也能少借一笔钱。客户却得更早拿出现金，还要考虑厂商万一交不了货怎么办<span data-text-detail>。假如要比较两家厂商的报价，把付款日和交货日同时列出来，就容易看出谁承担了这段时间的资金成本</span>。[^returns]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-<span data-text-versions id="nb-a01-text-protection">同样受制于风险收益守恒，账户防守不能靠全年不间断地买下跌保险硬扛——常态市场里偏贵的保费会持续侵蚀复利<span data-text-detail>（实务中即全年滚动买入虚值看跌期权，在平静市场里持续支付隐含波动率溢价与时间价值损耗）</span>。更克制的做法是把保护拆成两道防线：平时依靠不付持续权利金的仓位上限、SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等计息短债储备与稳健资产负债表抗震；等到上下游账目浮现裂痕且预期高度拥挤时，再按隐含波动率（IV）高低阶段性启用期权组合或期货空头，风险释放后及时撤防<span data-text-detail>（两层防线的分工见下图，具体工具取舍见卷六[《组合共同暴露、共因上限与两层防线》](/zh/notebook/portfolio-two-layer-protection/)、按需专题[《信用与尾部风险对冲》](/zh/notebook/credit-tail-risk-hedging/)、[《保证金、对冲与期间现金》](/zh/notebook/settlement-margin-cash/)及[期权策略专题](/zh/notebook/#topic-G)）</span>。[^bil]<sup>，</sup>[^aqr-puts]<sup>，</sup>[^universa-2020]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-protection">换到自己的账户，先看看哪笔钱近期就要用，哪几只股票又会因为同一个项目延期而一起受影响。再考虑花多少钱为剩下的风险买保护<span data-text-detail>。例如，留一部分资金买短期国债基金 SPDR Bloomberg 1–3 Month T-Bill ETF（BIL），与给已有股票买看跌期权，解决的是两个问题。前者留出可以变现的资产，后者让持有人在约定条件下有权按行权价卖出标的。合约的期限、覆盖对象和权利金会影响保护效果</span>。[^bil]<sup>，</sup>[^aqr-puts]<sup>，</sup>[^universa-2020]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure p05-cds-flow" id="nb-a01-philosophy-frame" data-ff-views>
-<div class="ff-head"><p class="ff-title">底层原则与两层组合防线</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="pillars" aria-pressed="true">三条底层原则</button><button type="button" data-ff-view-choice="layers" aria-pressed="false">两层组合防线</button></div></div>
-<div data-ff-only="pillars" class="business-exchange" aria-label="三条底层原则：一、单路径生存底线：账户只在单一时间路径上运行，先排除不可逆归零与低谷强平，再谈长期回报；二、风险收益守恒：风险只会转移给对手盘或换形为保费与折价，进攻潜在补偿需覆盖底层风险、保护成本与交易摩擦；三、宽漏斗拐点选股：多数已计价标的赔率平庸，靠广谱一手研究筛掉绝大多数机会，只在非共识基本面拐点集中配置。">
+<div class="ff-head"><p class="ff-title">从合同到自己的账户</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="pillars" aria-pressed="true">三笔现金账</button><button type="button" data-ff-view-choice="layers" aria-pressed="false">两层组合防线</button></div></div>
+<div data-ff-only="pillars" class="business-exchange" aria-label="分别查看厂商、客户和股东的收付款时间">
 <div class="p05-flane">
-<div class="p05-fhead"><strong>三条底层原则</strong><span>先守住不归零，再衡量赔率与出手门槛</span></div>
+<div class="p05-fhead"><strong>三笔现金账</strong><span>同一份合同，谁得先拿出钱？</span></div>
 <div class="p05-fsteps">
-<div class="p05-fbox"><b>① 单路径生存底线</b>账户只在唯一现实路径上运行；哪怕平均期望为正，一次低谷强平也会终结复利。</div>
-<div class="p05-fbox"><b>② 风险收益守恒</b>风险只会转移给对手盘或换形为保费与折价；进攻补偿须覆盖风险、保护与摩擦。</div>
-<div class="p05-fbox"><b>③ 宽漏斗拐点选股</b>用广谱一手研究筛掉赔率平庸的多数标的，只在非共识基本面拐点下重注。</div>
+<div class="p05-fbox"><b>① 厂商</b>要先付多少材料款和工资？哪一步完成以后才能收款？</div>
+<div class="p05-fbox"><b>② 客户</b>交设备以前已经付了多少钱？交付延期，预付款能退吗？</div>
+<div class="p05-fbox"><b>③ 股东</b>公司的钱何时能分到自己手里？这期间有没有非付不可的开支？</div>
 </div>
 </div>
 </div>
-<div data-ff-only="layers" hidden class="business-exchange" aria-label="两层组合防线分工：第一层日常零权利金结构防线，包含限制多只股票在同一周期驱动上的共同暴露上限、以 SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等短期国库券保持近零久期流动性并在正利率期获取票息（低或负实际利率期配合核心底仓防现金拖累），以及按企业发展阶段核对资产负债表缓冲；第二层阶段性合约对冲，当上下游现金流与订单账目出现背离且市场预期拥挤时进入警戒，按隐含波动率（IV）与基本面价值区间选用看跌价差（Put Spread）、领口（Collar）或股指期货空头，并在风险释放或价格回到安全区间后撤防平仓。">
+<div data-ff-only="layers" hidden class="business-exchange" aria-label="先看持仓与用款，再核对合约能覆盖什么风险">
 <div class="p05-flane">
-<div class="p05-fhead"><strong>第一层：日常零权利金结构防线</strong><span>不付持续保费 · 靠仓位结构、短债储备与资产负债表抗震</span></div>
+<div class="p05-fhead"><strong>账户里的安排</strong><span>持仓、用款与偿债</span></div>
 <div class="p05-fsteps">
-<div class="p05-fbox"><b>① 共同暴露上限</b>识别跨公司的共同下游与瓶颈，防止多只代码隐性押注同一周期。</div>
-<div class="p05-fbox"><b>② 短债流动性储备</b>以 BIL 等短债保近零久期流动性（正利率期拿票息，低利率期配底仓防拖累），急跌时提供补仓现金。</div>
-<div class="p05-fbox"><b>③ 资产负债表缓冲</b>核对债务到期与自由现金流覆盖，远离靠借新还旧维持的脆弱企业。</div>
+<div class="p05-fbox"><b>① 共同风险</b>几家厂商的订单是否都靠同一个项目开工？</div>
+<div class="p05-fbox"><b>② 可用资金</b>房款到期那天，手头现金和能及时变现的短债够不够？</div>
+<div class="p05-fbox"><b>③ 公司债务</b>客户晚付款，公司还得按期偿还多少本息？</div>
 </div>
 </div>
 <div class="p05-flane">
-<div class="p05-fhead"><strong>第二层：阶段性合约对冲</strong><span>基本面裂痕 × 波动率定价 · 锚定价值区间有进有退</span></div>
+<div class="p05-fhead"><strong>合约能提供的保护</strong><span>以买入看跌期权为例</span></div>
 <div class="p05-fsteps">
-<div class="p05-fbox"><b>① 跨公司账目预警</b>下游现金流转紧、上游扩产不止且市场预期高度拥挤时进入戒备。</div>
-<div class="p05-fbox"><b>② 按波动率选工具</b>低 IV 时单腿 Put 或宽价差性价比更高；高 IV 时借领口等结构控保费，极高 IV 改用股指期货空头。</div>
-<div class="p05-fbox"><b>③ 风险释放即撤防</b>账目裂口收敛或股价回到安全价值区间后平掉对冲腿，避免长期保费失血。</div>
+<div class="p05-fbox"><b>① 标的</b>手里的股票与合约保护的股票相同吗？</div>
+<div class="p05-fbox"><b>② 期限</b>保护会不会在这笔钱派上用场以前到期？</div>
+<div class="p05-fbox"><b>③ 成本</b>如果还需要续买，新的权利金从哪里来？</div>
 </div>
 </div>
 </div>
-<figcaption>点击切换底层原则与组合防线。日常靠仓位上限与短债储备零保费抗震，出现跨公司基本面裂痕时再阶段性启用衍生品保护。</figcaption>
+<figcaption>把交货日、收款日和自己需要用钱的日子放在一起，看看中间哪一段需要资金。</figcaption>
 </figure>
 
 ## Agent 辅助的持续研究 {#nb-a01-agents}
 
-要把“宽漏斗、高拒绝率”真正做起来，最费功夫的是持续搜集与核对分散的一手材料。一家企业的真实处境散落在自身财报、客户项目进度、上游供应商排产与竞争对手报价里，顺着业务链条追查又会不断冒出新问题。Agent 很适合承担这部分广谱检索、交叉印证与资料留档工作：仍拿开头的 GEV 订单来说，我们可以请 Agent 去查 EBK 替换燃煤电厂的建设工期与预算来源，核对上游耐高温涡轮叶片与锻件的产能交期，再横向比对其他燃气轮机厂商的在手订单与服务条款。过去只够粗看一两份摘要的时间，如今可以把上下游多家公司的一手披露摊在一张桌面上逐项核实，从而更快筛掉经不起推敲的平庸机会。
+要追查 GEV 的这两笔订单，可以让 Agent 分头找厂商和客户的公告。厂商写明设备和服务的范围，客户可能更早披露电厂何时动工、哪一步要停掉旧机组。核对时，先确认两份记录讲的是同一座电厂、同一台机组。
 
-<span data-text-versions id="nb-a01-text-firewall">材料汇总回来以后，判断始终围绕两件事展开：**业务现在处在什么位置**，以及**眼前的股价正押注哪一种未来**。顺着在手合同、产能瓶颈与客户付款能力往下推，无需硬套好、中、差机械模板，直接按真实瓶颈列出未来一到三年的几种经营走向并留出未知余量<span data-text-detail>（如电厂按期并网带动长协服务放量、叶片交付卡顿吃掉预收现金，或欧洲电力投资放缓压低新单；整理时把既成事实、管理层指引与研究假设分开记账，见卷五[《事实、判断与“价格不进权重”》](/zh/notebook/facts-judgments-price-firewall/)与[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)）</span>。分配各走向权重时只看订单、产能与偿债条件等非价格证据，不因近期股价大涨就给乐观剧本加码；股价留到下一步同价值区间比对，用来辨认市场正在为哪一种局面出价。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-firewall">假如设备已经运到，电厂仍然没有投产，我们能据此断定 GEV 收不到钱吗？得看合同把哪一步算成交付，哪一步又触发付款<span data-text-detail>。如果付款条件没有公开，就把这项空缺留下。[《经营瓶颈与条件推演》](/zh/notebook/business-paths-drivers-remainder/)用一个例子比较了同样晚交付两个月，合同到期日不同时收款会有什么区别</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure research-loop" id="nb-a01-research-loop">
-<div class="ff-head"><p class="ff-title">Agent 参与的持续研究循环</p></div>
+<div class="ff-head"><p class="ff-title">沿着一笔订单查下去</p></div>
 <ol class="rl-steps">
-<li><span class="rl-who rl-who-agent">Agent 广谱检索</span><strong>核对上下游一手材料</strong><small>公司财报、客户工期、上游产能与同行备选</small></li>
-<li><span class="rl-who g1-who-human">非价格经营证据</span><strong>推演 1–3 年几种走向</strong><small>按真实业务瓶颈展开路径，留出未知余量</small></li>
-<li><span class="rl-who rl-who-both">对照当前市价</span><strong>辨认市场正在押注什么</strong><small>比较现价落点，衡量潜在补偿能否覆盖全成本</small></li>
-<li><span class="rl-who rl-who-agent">事前留档复盘</span><strong>按后续经营事实校准</strong><small>新财报落地后核对基本面兑现，调整判断与防线</small></li>
+<li><span class="rl-who rl-who-agent">Agent 查资料</span><strong>核对项目和合同范围</strong><small>找出订单、客户公告和各自的发布日期</small></li>
+<li><span class="rl-who rl-who-both">查交付</span><strong>机器到了，客户能用了吗？</strong><small>分清设备到货、安装、试运行和验收</small></li>
+<li><span class="rl-who rl-who-both">查收款</span><strong>哪一步完成后才能收钱？</strong><small>核对预付款、进度款和尾款的条件</small></li>
+<li><span class="rl-who rl-who-agent">留记录</span><strong>把没有查到的条件单独记下</strong><small>保留原文、日期与需要再查的问题</small></li>
 </ol>
-<div class="rl-return"><span>新的财报、订单或信用信号出现：对照原先留档的依据更新业务路径，再决定是否调整仓位或保护</span></div>
+<div class="rl-return"><span>客户公布了投产日期，回到交付记录，核对哪一个判断需要修改。</span></div>
 </figure>
 
-<span data-text-versions id="nb-a01-text-review">等到新的季报、客户工期或上游排产数据公布，回头翻出当初留档的事实与推演依据，就能看清哪些判断得到了经营结果验证、哪一环假设需要修正，也能顺势定出下一步追查的问题。基本面研究不靠在历史股价上反复微调参数去凑回测曲线，判断对错的标尺是一至三年后企业实际兑现的现金流与基本面价值，而非短期股价的情绪起伏<span data-text-detail>（为什么多轮参数寻优容易落入回测过拟合，以及如何通过跨公司三表对账与事前留档排掉财报口径陷阱，分别见[量化检验专题](/zh/notebook/#topic-B)、卷七[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)与[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/)）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-review">下次读到电厂投产的消息，可以把“客户能否使用设备”这一项补上。至于尾款是否到账，还得另找付款记录<span data-text-detail>。在[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)里，我们会把几家公司的账并排读，看看哪些数字可以对得上</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 投资目标、流派版图与资金匹配 {#nb-a01-goals}
 
@@ -256,7 +256,7 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 </dl>
 </div>
 </div>
-<div data-ff-only="macro-ours" hidden class="p05-agrid business-exchange" aria-label="第三组对比宏观配置与本笔记定位：一、多资产风险平价如 Ray Dalio 按增长与通胀四象限分配等风险预算并用温和债券杠杆平衡回撤，化解传统 60/40 组合波动九成由股票主导的失衡，边界在于股债相关性翻正与加息融资成本抬升如 2022 年；二、宏观集中赔率如 Stanley Druckenmiller 结合跨资产视角与基本面拐点重仓高赔率标的并快速认错止损，边界在于依赖极高流动性和严格纠错纪律；三、本笔记 Agent 时代独立资金路径匹配无千亿美元体量拖累、无高频或机构场外衍生品（OTC）台且需守单路径生存的独立或家族资金，用 Agent 压低一手研读成本聚焦 1 至 3 年拐点并配两层防线，明确放弃日内微结构价差与数千标的统计平滑、多团队低净敞口加总杠杆换取的平滑月度曲线、不计估值的永久持有与资本利得税递延、逐笔硬资产清算兜底，以及滞胀期多资产自动均衡。">
+<div data-ff-only="macro-ours" hidden class="p05-agrid business-exchange" aria-label="比较多资产风险平价、宏观投机与独立账户研究">
 <div class="p05-acard" style="--p05-c:#5986a1">
 <div class="p05-ahead"><strong>多资产风险平价</strong><span>如 Ray Dalio</span></div>
 <dl>
@@ -274,11 +274,11 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 </dl>
 </div>
 <div class="p05-acard" style="--p05-c:#23695a">
-<div class="p05-ahead"><strong>本笔记：Agent 时代独立资金</strong><span>有舍有得</span></div>
+<div class="p05-ahead"><strong>这套笔记的读者</strong><span>自己管理账户</span></div>
 <dl>
-<div><dt>收益机理</dt><dd>借 Agent 压低跨公司一手研读成本，聚焦 1–3 年非共识拐点，配合日常仓位缓冲与阶段性衍生品对冲守住底线。</dd></div>
-<div><dt>适配禀赋</dt><dd>无千亿美元容量拖累与季度赎回止损，也没有高频机房或机构定制场外衍生品柜台，专守单路径复利生存。</dd></div>
-<div><dt>主动所舍</dt><dd>放弃日内价差捕捉、数千标的统计广度、多团队净额杠杆换来的平滑月度曲线，以及不计估值的永续持仓递延税优势、逐笔清算折价兜底与全天候自动均衡。</dd></div>
+<div><dt>研究对象</dt><dd>从公司的生意和报表查到每股所得，比较不同买价下的持有回报。</dd></div>
+<div><dt>可用工具</dt><dd>请 Agent 核对原始披露，按项目、合同与日期整理材料。</dd></div>
+<div><dt>实际限制</dt><dd>公司何时回款、账户何时用钱，会影响自己能等多久。</dd></div>
 </dl>
 </div>
 </div>
@@ -287,7 +287,7 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 
 <span data-text-versions id="nb-a01-text-endowment">把几类范式并排摆开就能看出，长期有效的方法都是特定资本禀赋与制度约束下的生态解：资金体量、负债久期或交易设施一旦改变，占优打法随之切换<span data-text-detail>（例如高频与统计套利受制于容量与同业去杠杆踩踏，见[《报价、订单与实际成交》](/zh/notebook/quotes-orders-execution/)、[《指标与趋势交易》](/zh/notebook/indicators-trend-trading/)、[《股票多空与市场中性》](/zh/notebook/long-short-market-neutral/)与[量化检验专题](/zh/notebook/#topic-B)；风险平价在 2022 年股债同跌与加息中双向承压，见[《风险平价与全天候配置》](/zh/notebook/risk-parity-all-weather/)与[《全球宏观与跨资产配置》](/zh/notebook/global-macro-cross-asset/)）</span>。[^quant-2007]<sup>，</sup>[^bailey-1]<sup>，</sup>[^bridgewater-aw]<sup>，</sup>[^aqr-2012] 同一次波动在不同账户里甚至触发相反动作：季度硬止损逼高杠杆平台砍仓，恰为无赎回压力的长期资金让出折价买点；同样看基本面，Buffett 与 Munger 依托永续浮存金赚取数十年税后留存复利，深度价值与资本周期则分别仰仗清偿条款功底与熬过产能出清的耐心<span data-text-detail>（分别见[《复利、通胀与机会成本》](/zh/notebook/compounding-inflation-opportunity-cost/)、[《保险业：浮存金、综合成本率与准备金》](/zh/notebook/industry-insurance-float/)、[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)及[《需求、库存与产能周期》](/zh/notebook/demand-inventory-capacity-cycles/)）</span>。[^buffett-1989]<sup>，</sup>[^munger-1994]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-<span data-text-versions id="nb-a01-text-positioning">本系列选择的主线，对应 Agent 时代独立或家族长期资金的现实条件：没有高频机房、中央净额授信与低成本浮存金，也不背负季末排名、短期赎回与容量包袱。借助 Agent 大幅压低跨公司一手财报与产业链对账的研读门槛，独立账户可以专注捕捉 1–3 年基本面拐点，结合 Stanley Druckenmiller 重视非对称赔率与看错快退的纪律，用两层防线守住单路径生存底线<span data-text-detail>（同时坦然让渡日内价差与数千标的统计广度、多团队杠杆换取的平滑月度曲线、不问估值的永续持仓递延税优势，以及全天候组合的自动跨象限缓冲）</span>。[^druck-wizards]<sup>，</sup>[^druck-losttree]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a01-text-positioning">自己管理账户，可以借鉴这些投资者怎样查资料、怎样处理判断失误。至于一笔投资能拿多久、最多能承担多大亏损，得回到自己的收入和支出来算<span data-text-detail>。例如，读 Stanley Druckenmiller 的访谈时，可以留意他在什么情况下改变判断，再想想自己手里的资产能否同样迅速地卖出去</span>。[^druck-wizards]<sup>，</sup>[^druck-losttree]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 主要资产与投资工具 {#nb-a01-assets}
 
@@ -422,27 +422,29 @@ GEV 的新设备需求跟着电厂建设周期起落，EBK 这两套机组就用
 
 ## 这套笔记的路线 {#nb-a01-path}
 
-顺着 GEV 的订单拆解、底层风控原则与多流派对照，整套笔记按主线七卷与十组按需专题推进：
+从 GEV 的订单出发，我们碰到了企业垫资、股东所得和自己何时要用钱这几个问题。七卷主线会逐一展开，另外十组专题可以按需选读。
 
 <figure class="flow-figure research-loop route-strip route-strip-7" id="nb-a01-route">
 <div class="ff-head"><p class="ff-title">这套笔记的主线七卷</p><span class="ff-sub">共 80 篇，主线 37 篇</span></div>
 <ol class="rl-steps">
-<li class="rs-here"><span class="rl-who rl-who-agent">卷一 · 10 篇</span><strong>认识股票、市场与组合</strong><small>本篇所在的地基起点</small></li>
+<li class="rs-here"><span class="rl-who rl-who-agent">卷一 · 10 篇</span><strong>认识股票、市场与组合</strong><small>账户、交易与持有回报</small></li>
 <li><span class="rl-who">卷二 · 5 篇</span><strong>生意、收入与现金底座</strong><small>收费模式、收入与三张财报</small></li>
 <li><span class="rl-who">卷三 · 6 篇</span><strong>成本、壁垒与产业周期</strong><small>经营杠杆、定价权与供给周期</small></li>
 <li><span class="rl-who">卷四 · 4 篇</span><strong>合并口径与资本配置</strong><small>分部合并、债务低谷与每股回报</small></li>
-<li><span class="rl-who">卷五 · 6 篇</span><strong>路径、估值与投资判断</strong><small>非价格防火墙、融资底线与对手盘</small></li>
-<li><span class="rl-who">卷六 · 3 篇</span><strong>回到组合与资本取舍</strong><small>过关门槛、两层防线与再平衡</small></li>
-<li><span class="rl-who">卷七 · 3 篇</span><strong>跨公司印证与复盘</strong><small>Agent 协作、三表对账与到期复核</small></li>
+<li><span class="rl-who">卷五 · 6 篇</span><strong>经营判断、估值与持有回报</strong><small>交付、收款与每股价值</small></li>
+<li><span class="rl-who">卷六 · 3 篇</span><strong>从个股回到组合与资金安排</strong><small>用款日期、换仓成本与再平衡</small></li>
+<li><span class="rl-who">卷七 · 3 篇</span><strong>跨公司印证与复盘</strong><small>Agent 协作、三表对账与事后核对</small></li>
 </ol>
 <p class="rs-optional"><strong>按需专题 43 篇</strong><span>行业研究与商业模式深潜</span><span>机构组合与对冲范式</span><span>金融条件与替代资产</span><span>基金跟踪与业绩比较</span><span>趋势规则与量化检验</span><span>保证金、对冲与股票合约</span><span>实物资产与期货</span><span>期权价格与策略</span><span>永续机制与持有结果</span><span>预测市场与经营判断</span></p>
-<figcaption>主线七卷按顺序读；按需专题在实际用到时选读。完整篇目见<a href="/zh/notebook/reading-route/">阅读路线</a>。</figcaption>
+<figcaption>主线可按顺序读，专题随用随查。完整篇目见<a href="/zh/notebook/reading-route/">阅读路线</a>。</figcaption>
 </figure>
 
-卷一基础十篇从股份权利、交易成交、期限与持有能力一直搭到跨资产组合底座；卷二至卷四沿“生意与财报双螺旋”依次打通收入现金底座、成本壁垒与产业周期、合并口径与资本配置；卷五完成多路径估值、融资底线与对手盘检验；卷六把共同暴露上限、短债现金储备与阶段性衍生品对冲合回账户；卷七收束于 Agent 辅助的跨公司三表印证、事前留档与前向基本面复盘。十组按需专题留在主线之外，随具体工具、行业或流派问题随时调阅。下一篇[《股票、公司与股价》](/zh/notebook/stocks-company-price/)从买入一股股票开始，拆解每股所有权与市值怎样连回公司经营。
+我们已经知道，GE Vernova 拿到订单时还没有独立上市。如果那时买入 GE，股东还会一起持有哪些生意？下一篇[《股票、公司与股价》](/zh/notebook/stocks-company-price/)就从买下一股股票能得到什么讲起。
 
 <script type="module" src="/notebook/intro-interactions.js"></script>
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
+
+[^gev-separation]: GE Aerospace，[完成 GE Vernova 分拆](https://www.geaerospace.com/news/press-releases/ge-aerospace-launches-independent-investment-grade-public-company-following-0)，2024 年 4 月 2 日。
 
 [^stocks]: [FINRA：Stocks](https://www.finra.org/investors/investing/investment-products/stocks)。
 [^gev-order]: [GE Vernova：2023 年 EnBW 发电项目订单公告](https://www.gevernova.com/news/press-releases/ge-vernova-secures-two-h-class-combined-cycle-equipment-orders-hydrogen-capability)。
@@ -470,7 +472,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-这是整套笔记的总起篇（NB-A01）。按读者问题讲清：一、从 GEV 取得 EnBW（EBK）燃气发电设备订单切入，区分订单金额、收入确认、会计利润与垫资现金低谷；二、由现金低谷与预期计价自然引出三条底层原则——单条实现路径上的反赌徒生存底线、风险收益守恒，以及宽漏斗高拒绝率的非共识拐点定价；三、说明日常零权利金结构防线（共同暴露上限、短期国库券现金储备、资产负债表缓冲）与阶段性合约对冲（上下游账目出现裂痕时按隐含波动率选用封顶期权或期货空头）的分工；四、顺着 GEV 订单说明 Agent 如何辅助跨公司一手材料核对，围绕“业务现在在哪里”和“现价正在押注哪条路径”做多路径推演，坚持非价格证据决定路径权重、事前留档并以事后基本面价值复核判断；五、不带主观偏见地介绍短线流动性交易、统计量化、市场中性多策略平台、深度价值、护城河长期复利、供给侧资本周期、多资产风险平价与宏观集中赔率八类流派的机理、适配禀赋与边界，说明本笔记面向独立资金的有舍有得；六、浏览 13 类常见资产工具与全书 80 篇学习路线（主线 37 篇 + 10 组按需专题 43 篇）。共同资料先读，流派与 13 类资产按提问展开对应分支。
+用 GE Vernova 与 EnBW 的订单解释收款时点，再说明公告时的上市主体、分拆后持股与每股所得的区别。结合现金需要和研究能力比较不同投资方法，沿七卷路线找到可以继续核对的材料。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -601,6 +603,23 @@ This is reference material for the learner's current request. Use the supplied e
         "Roni Israelov"
       ],
       "version": "2026-11-26 核对"
+    },
+    {
+      "source_id": "nb-s01-source-ge-vernova-spinoff",
+      "access": {
+        "kind": "html_full_text",
+        "uri": "https://www.geaerospace.com/news/press-releases/ge-aerospace-launches-independent-investment-grade-public-company-following-0"
+      },
+      "required_unit": {
+        "locator": "2024 年 4 月 2 日分拆公告。",
+        "scope": "核对 GE 与 GEV 的上市主体和分拆日期。",
+        "purpose": "区分设备订单公告与 GEV 独立上市。"
+      },
+      "title": "GE Aerospace：GE Vernova 分拆完成后独立运营",
+      "authors": [
+        "GE"
+      ],
+      "version": "2024-04-02"
     }
   ],
   "required_readings_by_branch": {
@@ -1217,6 +1236,7 @@ This is reference material for the learner's current request. Use the supplied e
 - [Bridgewater Associates（2012）：The All Weather Story](https://www.bridgewater.com/resources/all-weather-story.pdf): 桥水基金官方白皮书：记录 1996 年为 Ray Dalio 家族信托创立全天候（All Weather）策略的演进，按增长超／低于预期与通胀超／低于预期四个象限各分配 25% 风险预算，不依赖宏观预测实现结构制衡。
 - [Roni Israelov（AQR，2018）：Pathetic Protection: The Elusive Benefits of Protective Puts](https://www.aqr.com/Insights/Research/White-Papers/Pathetic-Protection-The-Elusive-Benefits-of-Protective-Puts): 发表于 The Journal of Alternative Investments（2018）：实证检验标普 500 保护性看跌期权策略，指出股指期权长期存在波动率风险溢价且受到期路径依赖制约，机械滚动买入看跌期权在多数环境下弱于直接降低股票仓位或分散配置。
 - [Mark Spitznagel / Universa Investments（2020）：尾部风险对冲与复利增长公开讨论记录](https://www.cnbc.com/2020/08/17/universas-mark-spitznagel-on-the-hedge-funds-4000percent-return.html): Universa Investments 首席投资官 Mark Spitznagel 2020 年公开访谈与客户端信摘要：阐述将极小比例资金（示例约 3.3%）配入深度虚值尾部看跌期权，在崩盘时提供高凸性抄底现金，从而允许组合其余部分保持较高权益仓位以提升长期几何复利。
+- [GE Aerospace：GE Vernova 分拆完成后独立运营](https://www.geaerospace.com/news/press-releases/ge-aerospace-launches-independent-investment-grade-public-company-following-0): GE Vernova分拆完成、GE Aerospace继续以GE代码交易、向GE股东分配GEV股份
 
 ## Content relations
 ```json

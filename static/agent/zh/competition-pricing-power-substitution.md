@@ -2,7 +2,7 @@
 
 从客户待完成的任务与全生命周期成本（TCO）出发，界定切换成本、装机后市场锁定与大客户自研替代的议价边界，区分产能紧缺期的阶段性提价与可跨周期维持的长期定价权，并给出四类可核验的非价格竞争证据。
 
-Entry: zh-competition-pricing-power-substitution | Node: NB-D04 | Language: zh | Editorial revision: 2026-11-29
+Entry: zh-competition-pricing-power-substitution | Node: NB-D04 | Language: zh | Editorial revision: 2026-12-24
 
 [网页原文](https://ou-liu-redsugar.com/zh/notebook/competition-pricing-power-substitution/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/competition-pricing-power-substitution.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
@@ -11,7 +11,7 @@ Entry: zh-competition-pricing-power-substitution | Node: NB-D04 | Language: zh |
 - [定价权的天花板：客户任务与全生命周期成本](https://ou-liu-redsugar.com/agent/zh/read/competition-pricing-power-substitution/nb-d04-job-tco.md)
 - [切换摩擦、装机锁定与大客户自研反制](https://ou-liu-redsugar.com/agent/zh/read/competition-pricing-power-substitution/nb-d04-switching-selfbuild.md)
 - [短期紧缺溢价 vs. 跨周期长期定价权](https://ou-liu-redsugar.com/agent/zh/read/competition-pricing-power-substitution/nb-d04-scarcity-vs-moat.md)
-- [壁垒松动前兆：四类可核验的非价格证据](https://ou-liu-redsugar.com/agent/zh/read/competition-pricing-power-substitution/nb-d04-nonprice-evidence.md)
+- [竞争壁垒松动的四类迹象](https://ou-liu-redsugar.com/agent/zh/read/competition-pricing-power-substitution/nb-d04-nonprice-evidence.md)
 
 单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
@@ -152,14 +152,14 @@ Entry: zh-competition-pricing-power-substitution | Node: NB-D04 | Language: zh |
 
 <span data-text-versions id="nb-d04-text-tsm-mu">对照两组半导体财报最为清晰：Micron Technology（MU）在高带宽存储紧缺高峰期毛利率冲上八成，但存储颗粒遵循行业统一标准，高盈利立刻吸引三大原厂同步投入巨额资本开支扩产[^mu-10k]；反观 TSMC（TSM），即便竞争对手 Intel（INTC）账面投入逾千亿美元厂房设备，代工分部仍在 2025 年录得 103.2 亿美元营业亏损[^tsm-20f]<sup>，</sup>[^intc-fy25]<span data-text-detail>（有钱买下光刻机并不等于跨过 TSM 的护城河，真正卡住追赶者的是数千名客户芯片流片积累的良率学习曲线、第三方 IP 核生态以及“绝不与客户自研芯片争利”的中立信任；同样在消费品端，Coca-Cola（KO）无需巨额扩产，单靠全球冷饮陈列网络与品牌习惯便能在通胀期提价保住约 60% 毛利率）</span>。[^ko-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-## 壁垒松动前兆：四类可核验的非价格证据 {#nb-d04-nonprice-evidence}
+## 竞争壁垒松动的四类迹象 {#nb-d04-nonprice-evidence}
 
-按照本系列“价格不进权重”的原则，不能因为一只股票跌了三成就推断它护城河失守，也不能因为股价连创新高就认定它壁垒永固。更不能坐等合并毛利率暴跌才后知后觉——因为在权责发生制下，老合同尾盘与会计折旧调整常常能把表面毛利率多撑两三个季度。
+要看竞争对手有没有抢走生意，可以先把本季的新合同和上一轮合同放在一起。老客户还愿意续约吗？为了留住他们，公司有没有降低报价，或者答应承担更多维修费用？即使旧合同仍在贡献利润，新合同里的让步也可能已经出现。
 
 真正敏锐的预警藏在四类**非价格经营与合同证据**里：
 
 <figure class="flow-figure" id="nb-d04-evidence-fig">
-<div class="ff-head"><p class="ff-title">检验竞争壁垒成色的四类一手非价格证据</p><span class="ff-sub">不看二级市场股价涨跌，在利润表恶化前从量价、条款、扩产与留存率核查真相</span></div>
+<div class="ff-head"><p class="ff-title">检验竞争优势的四类经营数据</p><span class="ff-sub">从量价、条款、扩产与留存率查找变化</span></div>
 <div class="nb-fig-stage">
 <div class="nb-cols">
   <div class="nb-step is-core">

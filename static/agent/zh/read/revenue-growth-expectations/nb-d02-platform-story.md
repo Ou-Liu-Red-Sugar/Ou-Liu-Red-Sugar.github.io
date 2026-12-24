@@ -1,6 +1,6 @@
 # 互联网平台与广告：交易与收费
 
-NB-D02 · 收入增长与市场预期 · 修订于 2026-11-28
+NB-D02 · 收入增长与市场预期 · 修订于 2026-12-24
 
 平台流量涨上去以后，要沿着收费层逐一拆解：搜索广告拆**付费点击量 × 平均单次点击收入（CPC）**，电商平台拆**成交件数与履约／广告渗透率**，再回查广告主获客账本确认这轮增长是需求变旺还是获客变贵。前篇[《互联网平台与广告》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-platform-flow)已画出 AMZN、BKNG 与 GOOGL 的资金链，这里直接落到 2025 年的变动上。[^alphabet]，[^amzn-fy25]，[^bkng]
 

@@ -34,49 +34,49 @@ The chapters are currently in Chinese only. The notation guide is available in b
 
 ### 按篇阅读 / Individual chapters and notation
 
-- [从账户目标与研究到资本取舍](https://ou-liu-redsugar.com/llms/zh/notebook/account-goals-capital-hurdles.md) · 承接多资产组合地基与单票价格位置分析，把账户期限、币种、税务与生存底线放进同一决策表；用宽漏斗高拒绝率瀑布把名义预期回报剥皮至净进攻补偿，锁定能改写仓位的决定性未知，并将“拒绝并持有附息短债干粉”确立为合法且常见的默认结果。
-- [Agent 协作分工：机制判断与事实核对](https://ou-liu-redsugar.com/llms/zh/notebook/agent-collaboration-judgment-verification.md) · 界定研究者、Agent 与确定性程序在广谱一手基本面研究中的职责边界：拆开原始摘录、程序验算与主观判断三层底稿，建立按 SEC 提交日截断的防穿越机制、五档披露读数质量标记、电话会原话时态核验与价格污染清理门，衔接跨公司三表对账。
-- [业务路径、关键驱动与余量](https://ou-liu-redsugar.com/llms/zh/notebook/business-paths-drivers-remainder.md) · 告别好、中、差对称情景抽屉，从在手合同、产能交期与管理层兑现记录出发，顺着具体商业瓶颈展开未来 1–3 年演化路径与显式余量；区分敏感驱动的点估计与偏斜分布均值，防范将纯下行余量归一化抹平，并建立同周期企业的共享情景条件权重与市场共识覆盖检验。
+- [用钱日期、持仓与换仓成本](https://ou-liu-redsugar.com/llms/zh/notebook/account-goals-capital-hurdles.md) · 股票赚了钱，账单仍可能付不清。把用款日期排好，再比较继续持有和现在换股，两年后各能留下多少钱。
+- [Agent 协作分工：机制判断与事实核对](https://ou-liu-redsugar.com/llms/zh/notebook/agent-collaboration-judgment-verification.md) · 客户付了首款，供应商说设备预计 9 月交付。到了 10 月，怎样核实设备究竟有没有交？把原件摘录、程序验算与经营判断分别留下来。
+- [经营瓶颈与条件推演](https://ou-liu-redsugar.com/llms/zh/notebook/business-paths-drivers-remainder.md) · 机房晚通电两个月，公司是少收两个月的钱，还是晚两个月收齐？先查哪一步拖住交付，再看合同怎样规定服务期和到期日。
 - [业务集合与共享资源](https://ou-liu-redsugar.com/llms/zh/notebook/business-portfolios-shared-resources.md) · 把单一股票代码还原为多条周期方向各异的业务集合：以 CAT 与 CMI 实证拆解高景气数据中心动力与传统建筑重卡周期的内部对冲，建立制造主业与金融子公司的独立核算防火墙，并界定共享研发与渠道资源交回合并报表的接口。
 - [资本配置、激励与每股结果](https://ou-liu-redsugar.com/llms/zh/notebook/capital-allocation-incentives-per-share.md) · 厘清 ROE、DuPont 三因子、ROIC（含与不含商誉）与 ROIIC 的公式边界、适用场景与失真陷阱；以 MSFT、KO、HD、MCD 与 AAPL 的 SEC 年报实证剥离杠杆幻觉，再拆解五条资金出路、回购价格纪律、管理层激励与 SBC 净股数影响，并附单屏五年资本配置推演器。
-- [索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-redsugar.com/llms/zh/notebook/claims-bridge-minsky-posture.md) · 建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，界定重算边界与禁止重复扣减准则，并说明扣 CapEx 后处于投机或庞氏姿态的公司如何在每条路径显式配置融资节点与窗口分层。
+- [索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-redsugar.com/llms/zh/notebook/claims-bridge-minsky-posture.md) · 从一家小厂算起，厘清企业价值里有多少归普通股股东。再看贷款能否按时接续、增发能筹到多少钱，以及老股东手中的每一股会怎样变化。
 - [竞争、定价权与替代](https://ou-liu-redsugar.com/llms/zh/notebook/competition-pricing-power-substitution.md) · 从客户待完成的任务与全生命周期成本（TCO）出发，界定切换成本、装机后市场锁定与大客户自研替代的议价边界，区分产能紧缺期的阶段性提价与可跨周期维持的长期定价权，并给出四类可核验的非价格竞争证据。
 - [复利、通胀与机会成本](https://ou-liu-redsugar.com/llms/zh/notebook/compounding-inflation-opportunity-cost.md) · 从 10,000 美元十年间持有 VOO 的名义金额与购买力出发，用复利、指数与对数、年化和物价换算理解持有回报，再与同期短债比较机会成本，并引入 Sharpe。
 - [成本结构与经营杠杆](https://ou-liu-redsugar.com/llms/zh/notebook/cost-structure-operating-leverage.md) · 把收入到营业利润的转化拆成变动成本、边际贡献、固定成本与阶梯费用；以单屏经营杠杆推演器与 TSM、INTC、COST 三家最新 SEC 财报实证，对照正向产能摊薄、反向开工不足、高变动稳态，以及提价、扩量与供给端成本通胀对利润的不对称冲击。
-- [对手盘分析、四分法拆解与前向更新](https://ou-liu-redsugar.com/llms/zh/notebook/counterparty-analysis-firewall.md) · 从内部自洽挑刺走向交易对手盘视角：站在当前市价反向交易一侧构建纯非价格钢人论证，按四步序贯瀑布拆解现价与内在价值的差额，结合原件复核、融资反身性校验与前向路径更新，在 AMZN 与 CAT 财报案例中守住“拆解价差而不迎合股价改权重”的底线。
+- [估值分歧与证据核查](https://ou-liu-redsugar.com/llms/zh/notebook/counterparty-analysis-firewall.md) · 卖出一股要收到 106.25 美元，公司的每股收益得有多少？从两种算法的分歧查到经销商库存，再读 CAT 如何解释不同地区的销量变化。
 - [信用与尾部风险对冲](https://ou-liu-redsugar.com/llms/zh/notebook/credit-tail-risk-hedging.md) · 用 2008 信用冻结、2020 疫情闪崩与 2022 利率慢熊三段实测看清信用利差与恐慌波动率怎样同时冲击股债；拆解 CDS 违约赔付与深度虚值期权尾部对冲的凸性逻辑、常态保费损耗及个人账户的现实替代。
 - [跨公司三表印证与产业链对账](https://ou-liu-redsugar.com/llms/zh/notebook/cross-company-three-statements.md) · 把单家公司的三张财务报表扩展为产业链跨公司对账网络：按利润传导、资产负债存量、现金流筹资与跨表勾稽四层组织多主体关系，守住存量流量分离、缺失不补零与披露时点三道数据纪律，并以 2026 年 AI 资本开支链条演示领先滞后背离、美元规模加权与系统性资金裂痕识别。
 - [客户、产品与收费方式](https://ou-liu-redsugar.com/llms/zh/notebook/customers-products-pricing.md) · 从客户付款和企业交付认清一门生意，选择行业继续拆解业务，再沿上下游、具体订单与企业研报核验需求。
 - [债务、融资与现金低谷](https://ou-liu-redsugar.com/llms/zh/notebook/debt-financing-cash-troughs.md) · 拆解总债务、受限现金、净债务、账内租赁与表外刚性义务的口径差异，用 AT&T（T）FY25 对照净债务／EBITDA 与 EBIT 利息保障倍数的盲区及再融资冲击，借 12 季度现金低谷模拟器演示到期墙怎样在经营兑现前击穿流动性，再以 Microsoft（MSFT）FY26 对照 The Boeing Company（BA）FY24–FY25 呈现净现金与高杠杆面对低谷时的股东结果分叉。
 - [需求、库存与产能周期](https://ou-liu-redsugar.com/llms/zh/notebook/demand-inventory-capacity-cycles.md) · 从 2026 年 AI 买方资本开支与经营现金流剪刀差出发，拆解短周期服务器弹性与 1.34 万亿美元表外未起租租赁棘轮的冲突、买方现金跑道分层、卖方 0–8 季五层时滞，以及双业务周期错位与加权口径陷阱。
 - [盈利质量与可比口径](https://ou-liu-redsugar.com/llms/zh/notebook/earnings-quality-comparability.md) · 厘清 GAAP 与 Non-GAAP 利润的 SEC 监管护栏及 Adjusted EBITDA、Adjusted Operating Income、Adjusted EPS 的适用边界；对照 MSFT、KO、SNOW 与 HPQ 真实调节表辨别合理剔除项与股权激励 SBC、连续重组等伪一次性项，并以现金印证、META 与 GOOGL 服务器折旧延寿及股数稀释完成盈利质量体检。
-- [事实、判断与“价格不进权重”](https://ou-liu-redsugar.com/llms/zh/notebook/facts-judgments-price-firewall.md) · 建立可核对事实、定量计算与显式判断的三层研究底稿，界定现价、市场共识与资金流进入估值分析的四条受控通道及“价格不进权重”原则，并说明为何用多路径加显式余量替代机械四档情景、用事后基本面价值复核替代股价回测。
-- [事前留档、口径排雷与前向基本面复盘](https://ou-liu-redsugar.com/llms/zh/notebook/forward-review-accounting-traps.md) · 作为主线收束篇，系统梳理真实财报研读与跨公司对账中最易踩空的余量展平、分部重分类误读、XBRL 标签换代漏计现金、非 GAAP 租赁双扣与报告期错配等口径陷阱，建立事前留档、四维复核与到期按实际基本面价值检验的完整闭环。
+- [事实、推算与经营判断](https://ou-liu-redsugar.com/llms/zh/notebook/facts-judgments-price-firewall.md) · AMZN 缩短了部分服务器的折旧年限。多计了多少费用、实际换了多少机器、往后要多花多少钱，这三个问题各需要什么证据？
+- [事前记录与基本面复盘](https://ou-liu-redsugar.com/llms/zh/notebook/forward-review-accounting-traps.md) · 经营现金流增加了，就能证明某位客户按时付了款吗？从 CAT 铁路业务的季度口径，到 META 连续三年的现金收支，看看怎样用新材料核对旧判断。
 - [全球宏观与跨资产配置](https://ou-liu-redsugar.com/llms/zh/notebook/global-macro-cross-asset.md) · 从宏观判断的跨资产表达出发，用 2022—2024 美日利差周期对照债券、外汇、对冲与未对冲日股及科技股的噪音差异，再穿透五地半导体—AI 算力链的共同因子与局部背离，并复盘 2024 年 8 月日元套息踩踏与流动性纪律。
 - [指标与趋势交易](https://ou-liu-redsugar.com/llms/zh/notebook/indicators-trend-trading.md) · 把布林带、Keltner 通道、KDJ、MACD 与 VWAP 读作对多数参与者处境的观察，按观察角度与时间尺度组合成进场慢、离场快的规则，在 2026 年与 2022 年熊市中完整回放，并与一直持有比较。
 - [指数、基金与 ETF](https://ou-liu-redsugar.com/llms/zh/notebook/indices-funds-etfs.md) · 从 10,000 美元买入 VOO 出发，看这笔钱怎样按指数权重分到各家公司，再认识等权与再平衡、基金净值、ETF 的场内价格、主动与主题管理以及各项费用。
 - [保险业：浮存金、综合成本率与准备金](https://ou-liu-redsugar.com/llms/zh/notebook/industry-insurance-float.md) · 以 BRK、CB 与 PGR 2025 年报实数拆解保险业原生机制：浮存金负成本杠杆、综合成本率与 CAY ex-Cat、短尾与长尾准备金开发周期，以及为何保险估值锚定 P/B 与 ROE。
 - [投资期限与现金需要](https://ou-liu-redsugar.com/llms/zh/notebook/investment-horizon-cash.md) · 从用钱的时间出发，按用途给资金分层，用 VOO 在 2022 年的下跌比较预留现金、被迫卖出与借钱周转。
-- [Agent 时代的基本面投资](https://ou-liu-redsugar.com/llms/zh/notebook/investment-returns.md) · 从一则燃气发电设备订单的垫资低谷与市场计价出发，建立单路径生存底线、风险收益守恒与宽漏斗拐点选股三条基本原则；顺着业务链条说明 Agent 如何辅助跨公司一手研究与多路径推演，客观对照八类主流投资流派的收益机理、禀赋匹配与有舍有得，并展开常见资产工具与全书 80 篇路线。
+- [Agent 时代的基本面投资](https://ou-liu-redsugar.com/llms/zh/notebook/investment-returns.md) · GE Vernova 接到两笔设备订单时还没有独立上市。从这件事出发，看看公司什么时候收到钱，买股票的人能分到多少，以及 Agent 可以帮我们查哪些材料。
 - [股票多空与市场中性](https://ou-liu-redsugar.com/llms/zh/notebook/long-short-market-neutral.md) · 拆分总敞口与净敞口，用 WMT/TGT 与 KO/PEP 实测辨别美元中性与 beta 中性，再拆解卖空利息回扣、借券费、轧空与 2007 年量化因子拥挤踩踏。
-- [亏损、波动与持有能力](https://ou-liu-redsugar.com/llms/zh/notebook/loss-volatility-holding-capacity.md) · 从 FISV 财报后暴跌、又继续下跌的持有经历出发，对照 KO 的修复，结合行业比较、Risk–Reward、重新定价和资金安排，理解持有与退出。
+- [亏损、波动与持有能力](https://ou-liu-redsugar.com/llms/zh/notebook/loss-volatility-holding-capacity.md) · FISV 股价在财报发布后大跌，后来还在跌。KO 也有过一轮下跌，随后却收复了失地。对照两家公司的经营变化，再看自己的资金能等多久。
 - [投资组合：分散、多资产与风险制衡](https://ou-liu-redsugar.com/llms/zh/notebook/portfolio-diversification-hedging.md) · 从仓位大小与 VOO 穿透重叠出发，用 2020 与 2022 两段真实行情看清跨资产制衡与相关性翻转，再建立期货、期权与 CDS 的合约对冲地图，并落回组合现金与再平衡。
-- [组合再平衡、持续跟踪与复盘](https://ou-liu-redsugar.com/llms/zh/notebook/portfolio-rebalancing-tracking-review.md) · 在真实持仓波动中划清机械再平衡、让拐点赢家奔跑（Let Winner Run）与硬性退出三条边界：区分纯价格漂移、非价格基本面路径升级与逻辑证伪，按低摩擦税费顺序执行再平衡，并以事前调仓日志分离决策过程质量与短期市场噪音。
-- [组合共同暴露、共因上限与两层防线](https://ou-liu-redsugar.com/llms/zh/notebook/portfolio-two-layer-protection.md) · 以单路径生存底线与风险收益守恒统筹组合风控：日常依靠共同暴露仓位上限、生息短债现金储备与企业资产负债表缓冲实现零保费抗震；当跨公司三表对账亮起裂痕且预期拥挤时，再按隐含波动率（IV）水位与基本面价值分位启用看跌价差、领口、海鸥或期货空头做阶段性保护。
-- [价格位置、Risk-Reward 与替代比较](https://ou-liu-redsugar.com/llms/zh/notebook/price-position-risk-reward-alternatives.md) · 把当前市价放进已桥接好的普通股路径价值区间，反读市场押注位置与反向交易对手盘立场；说明现价落出全部路径区间时的排查纪律，将 1–3 年终点所得折算为同期限、同币种、含费税的年化条件回报分布，并与 DTB3 短债、国债、企业债与宽基指数基准横向取舍。
+- [组合再平衡、持续跟踪与复盘](https://ou-liu-redsugar.com/llms/zh/notebook/portfolio-rebalancing-tracking-review.md) · 一笔持仓从 2 万元涨到 3 万元，为什么占比会超过上限？试着补入现金或卖出部分股票，再看两种做法分别改变了什么。
+- [组合共同暴露、共因上限与两层防线](https://ou-liu-redsugar.com/llms/zh/notebook/portfolio-two-layer-protection.md) · 机房运营商和设备供应商都靠同一笔订单收钱，两只股票一起跌会让账户亏多少？先算合计持仓的影响，再比较留现金、减仓和买期权各能解决什么问题。
+- [买入价格、持有回报与替代选择](https://ou-liu-redsugar.com/llms/zh/notebook/price-position-risk-reward-alternatives.md) · 同一只股票，花 100 美元和 110 美元买入，持有两年的结果差多少？换一笔卖价，再把分红算进去，看看哪一笔还能保本。
 - [利润、资本开支与现金](https://ou-liu-redsugar.com/llms/zh/notebook/profit-capex-cash.md) · 拆解资本化与费用化的会计分叉、折旧摊销的投产时滞，系统界定 EBIT、EBITDA、Owner Earnings 与自由现金流（FCF）的计算桥、适用场景与失真陷阱；借互动推演器与 KO、T、MSFT、TSMC 四家公司真实 SEC 披露，把账面利润与可分配现金的落差讲透。
 - [报价、订单与实际成交](https://ou-liu-redsugar.com/llms/zh/notebook/quotes-orders-execution.md) · 从 2015 年 8 月 24 日开盘几分钟里 IVV 的成交价出发，读懂报价、盘口与流动性，再看市价、限价和触发订单怎样决定成交，以及成交对手、交易成本和 T+1 交收。
 - [收入、回款与营运资本](https://ou-liu-redsugar.com/llms/zh/notebook/revenue-collections-working-capital.md) · 承接三表勾稽，拆解应收账款、存货、应付账款与预收／未实现收入如何组成净营运资本与现金转换周期（CCC）；借互动推演器与 NVIDIA（NVDA）、Costco（COST）、Microsoft（MSFT）等真实 FY2026 SEC 披露，对照正负营运资本在扩张与退坡时的反向现金效应。
 - [收入增长与市场预期](https://ou-liu-redsugar.com/llms/zh/notebook/revenue-growth-expectations.md) · 拆开销量、净价、客户和产品组合，用真实业绩与预测市场辨认增长预期，再从股价反推所需收入，交给经营证据检验。
 - [风险平价与全天候配置](https://ou-liu-redsugar.com/llms/zh/notebook/risk-parity-all-weather.md) · 区分资金权重与风险贡献，拆解 60/40 组合为何超九成波动仍由股票主导；建立增长与通胀四象限的等风险预算框架，解释温和债券杠杆的由来，并用 2011—2020 与 2022—2023 两段实测看清相关性翻转与融资挤压的失效边界。
 - [分部、共同成本与合并](https://ou-liu-redsugar.com/llms/zh/notebook/segments-shared-costs-consolidation.md) · 从 KO 与 GOOGL 2025 财年 10-K 分部加总与合并表对不上号的真实落差切入，讲清 CODM 分部划界与改组陷阱、内部交易抵销与总部共同成本，并通过互动合并桥和股权边界图厘清控股合并、少数股东权益、权益法与财务投资怎样改写三张表。
-- [保证金、对冲与期间现金](https://ou-liu-redsugar.com/llms/zh/notebook/settlement-margin-cash.md) · 从业务与 Risk-Reward 建立组合，理解 beta 对冲的范围，由 Agent 结合市场状态比较期货、Put 与减持，再把保证金、盯市和交收接到现金安排。
+- [保证金、对冲与期间现金](https://ou-liu-redsugar.com/llms/zh/notebook/settlement-margin-cash.md) · 20 万美元的账户里有股票，也要预留现金。比较减持、期货和看跌期权，看看市场涨跌怎样影响股票市值、保证金与每天能用的钱。
 - [股东回报：分红、回购与增发](https://ou-liu-redsugar.com/llms/zh/notebook/shareholder-returns-buybacks-issuance.md) · 从 100 股 AAPL 的一个季度出发，比较分红与回购怎样把同样的现金交给股东，再看增发、稀释和成交价格怎样改变继续持有者的每股价值。
 - [股票的类型、发行与交易形式](https://ou-liu-redsugar.com/llms/zh/notebook/stock-types-issuance-trading.md) · 从同样一股 RDDT 的钱流向谁说起，理解股份类别与权利、新股与旧股、员工股份的归属与解禁，再看 ADR 怎样对应境外原股。
 - [股票、公司与股价](https://ou-liu-redsugar.com/llms/zh/notebook/stocks-company-price.md) · 从一笔 100 股 AAPL 的持仓出发，理解股权份额、分红、股价与市值，再看拆股、分拆和存托凭证怎样改变持有的形式。
 - [技术创新与商业化](https://ou-liu-redsugar.com/llms/zh/notebook/tech-innovation-commercialization.md) · 拆解实验室技术突破到股东自由现金流之间的四道现实关卡：客户单位经济（TCO）平价、晶圆良率与电网许可等物理瓶颈、短寿命硬件折旧时钟下的资金低谷，以及多技术路线并行期的一手商业化证据分级。
 - [三张财报与经营活动](https://ou-liu-redsugar.com/llms/zh/notebook/three-financial-statements.md) · 区分时点快照与期间录像，借一家简化制造厂的六笔交易联动看懂利润表、资产负债表与现金流量表怎样同步改写；再以 Microsoft（MSFT）FY26 与 Coca-Cola（KO）FY25 真实财报拆解“利润不等于现金”的两种方向，并厘清财年、自然年与报告时滞。
 - [上下游分工与利润分配](https://ou-liu-redsugar.com/llms/zh/notebook/value-chain-profit-allocation.md) · 以 2026 年 AI 资本开支链条为例，拆解产业五层卡位如何分配利润池、客户预付款如何提前 1–4 季转移经营现金流，以及表外担保与厂商融资如何把下游高杠杆信用风险逆向回流到上游资产负债表。
-- [价值构成、分阶段折现率与倍数反推](https://ou-liu-redsugar.com/llms/zh/notebook/value-composition-staged-discount-multiples.md) · 拆穿直接套用历史或同业估值倍数的利率与资本密集度幻觉；将路径企业价值分解为存量资产寿命期现金流、竞争优势期再投资超额价值与稳态终值边界，用近期国债曲线衔接稳态利率、S&P 500 隐含风险溢价与非价格相对风险系数 λ 构建分阶段折现率，并把隐含 P/E 与 EV/NOPAT 严格留作输出核验。
+- [价值构成、分阶段折现率与倍数反推](https://ou-liu-redsugar.com/llms/zh/notebook/value-composition-staged-discount-multiples.md) · 同样收回八笔服务费，为什么晚两个月到账就少值一些？从收款时间算到再投资，再用一家咖啡馆的开价倒推折现率和增长率。
 - [符号与单位](https://ou-liu-redsugar.com/llms/zh/notebook/notation.md) · 共用符号与单位 / Shared notation and units
 - [Notation and units](https://ou-liu-redsugar.com/llms/en/notebook/notation.md) · 共用符号与单位 / Shared notation and units

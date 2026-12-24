@@ -73,26 +73,26 @@
 - [NB-E06 · 盈利质量与可比口径](https://ou-liu-redsugar.com/agent/zh/earnings-quality-comparability.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/earnings-quality-comparability.md)
 - [NB-E07 · 资本配置、激励与每股结果](https://ou-liu-redsugar.com/agent/zh/capital-allocation-incentives-per-share.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/capital-allocation-incentives-per-share.md)
 
-### 路径、估值与投资判断
+### 经营判断、估值与持有回报
 
-- [NB-A05 · 事实、判断与“价格不进权重”](https://ou-liu-redsugar.com/agent/zh/facts-judgments-price-firewall.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/facts-judgments-price-firewall.md)
-- [NB-F02 · 业务路径、关键驱动与余量](https://ou-liu-redsugar.com/agent/zh/business-paths-drivers-remainder.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/business-paths-drivers-remainder.md)
+- [NB-A05 · 事实、推算与经营判断](https://ou-liu-redsugar.com/agent/zh/facts-judgments-price-firewall.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/facts-judgments-price-firewall.md)
+- [NB-F02 · 经营瓶颈与条件推演](https://ou-liu-redsugar.com/agent/zh/business-paths-drivers-remainder.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/business-paths-drivers-remainder.md)
 - [NB-F03 · 价值构成、分阶段折现率与倍数反推](https://ou-liu-redsugar.com/agent/zh/value-composition-staged-discount-multiples.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/value-composition-staged-discount-multiples.md)
 - [NB-F04 · 索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-redsugar.com/agent/zh/claims-bridge-minsky-posture.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/claims-bridge-minsky-posture.md)
-- [NB-F05 · 价格位置、Risk-Reward 与替代比较](https://ou-liu-redsugar.com/agent/zh/price-position-risk-reward-alternatives.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/price-position-risk-reward-alternatives.md)
-- [NB-F06 · 对手盘分析、四分法拆解与前向更新](https://ou-liu-redsugar.com/agent/zh/counterparty-analysis-firewall.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/counterparty-analysis-firewall.md)
+- [NB-F05 · 买入价格、持有回报与替代选择](https://ou-liu-redsugar.com/agent/zh/price-position-risk-reward-alternatives.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/price-position-risk-reward-alternatives.md)
+- [NB-F06 · 估值分歧与证据核查](https://ou-liu-redsugar.com/agent/zh/counterparty-analysis-firewall.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/counterparty-analysis-firewall.md)
 
-### 从单票回到组合与资本取舍
+### 从个股回到组合与资金安排
 
-- [NB-M02 · 从账户目标与研究到资本取舍](https://ou-liu-redsugar.com/agent/zh/account-goals-capital-hurdles.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/account-goals-capital-hurdles.md)
+- [NB-M02 · 用钱日期、持仓与换仓成本](https://ou-liu-redsugar.com/agent/zh/account-goals-capital-hurdles.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/account-goals-capital-hurdles.md)
 - [NB-M03 · 组合共同暴露、共因上限与两层防线](https://ou-liu-redsugar.com/agent/zh/portfolio-two-layer-protection.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/portfolio-two-layer-protection.md)
 - [NB-M05 · 组合再平衡、持续跟踪与复盘](https://ou-liu-redsugar.com/agent/zh/portfolio-rebalancing-tracking-review.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/portfolio-rebalancing-tracking-review.md)
 
-### 跨公司印证、Agent 协作与前向复盘
+### 跨公司印证、Agent 协作与基本面复盘
 
 - [NB-I01 · Agent 协作分工：机制判断与事实核对](https://ou-liu-redsugar.com/agent/zh/agent-collaboration-judgment-verification.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/agent-collaboration-judgment-verification.md)
 - [NB-I02 · 跨公司三表印证与产业链对账](https://ou-liu-redsugar.com/agent/zh/cross-company-three-statements.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/cross-company-three-statements.md)
-- [NB-J03 · 事前留档、口径排雷与前向基本面复盘](https://ou-liu-redsugar.com/agent/zh/forward-review-accounting-traps.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/forward-review-accounting-traps.md)
+- [NB-J03 · 事前记录与基本面复盘](https://ou-liu-redsugar.com/agent/zh/forward-review-accounting-traps.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/forward-review-accounting-traps.md)
 
 ### 按需专题：行业研究与商业模式深潜
 

@@ -1,241 +1,88 @@
-# 事实、判断与“价格不进权重”
+# 事实、推算与经营判断
 
-建立可核对事实、定量计算与显式判断的三层研究底稿，界定现价、市场共识与资金流进入估值分析的四条受控通道及“价格不进权重”原则，并说明为何用多路径加显式余量替代机械四档情景、用事后基本面价值复核替代股价回测。
+AMZN 缩短了部分服务器的折旧年限。多计了多少费用、实际换了多少机器、往后要多花多少钱，这三个问题各需要什么证据？
 
-Entry: zh-facts-judgments-price-firewall | Node: NB-A05 | Language: zh | Editorial revision: 2026-11-29
+Entry: zh-facts-judgments-price-firewall | Node: NB-A05 | Language: zh | Editorial revision: 2026-12-24
 
 [网页原文](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/facts-judgments-price-firewall.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
 ## 按节读取
 
-- [事实、推断与判断的账本分层](https://ou-liu-redsugar.com/agent/zh/read/facts-judgments-price-firewall/nb-a05-layers.md)
-- [价格不进权重：四条合法通道与反身性例外](https://ou-liu-redsugar.com/agent/zh/read/facts-judgments-price-firewall/nb-a05-price-channels.md)
-- [为什么不套固定情景模板，也不做股价回测](https://ou-liu-redsugar.com/agent/zh/read/facts-judgments-price-firewall/nb-a05-anti-preset.md)
-- [财报落地后的真实边界校验](https://ou-liu-redsugar.com/agent/zh/read/facts-judgments-price-firewall/nb-a05-empirical.md)
+- [折旧年限与设备更换](https://ou-liu-redsugar.com/agent/zh/read/facts-judgments-price-firewall/nb-a05-layers.md)
+- [股价与筹资条件](https://ou-liu-redsugar.com/agent/zh/read/facts-judgments-price-firewall/nb-a05-price-channels.md)
+- [同一笔支出的两种解释](https://ou-liu-redsugar.com/agent/zh/read/facts-judgments-price-firewall/nb-a05-anti-preset.md)
+- [留给下一份财报的问题](https://ou-liu-redsugar.com/agent/zh/read/facts-judgments-price-firewall/nb-a05-empirical.md)
 
 单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p1">
-<script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
+<link rel="stylesheet" href="/notebook/conditions.css?v=20261224a">
 
-财报季盘后同一份公告发出，股价常在几分钟内跳涨或重挫 10% 以上。面对同一段刚公布的营收、毛利率与资本开支，第一种做法是先盯住盘面涨跌，再用股价反推“市场一定知道了什么”，顺手下调或上调自己的信念；第二种做法先把截至研究日的一切申报与通话记录冻结成事实底稿，再独立对照经营假设与市场报价。[^finra-earnings]
+Amazon（AMZN）把一部分服务器和网络设备的预计使用年限从六年缩短到了五年。[^amzn-fy25] 读到这里，我们很容易顺着往下想。设备要提前一年换，公司就得更早掏钱，能留给股东的钱恐怕也少了。可这几步里，年报究竟证实了哪一步？
 
-前文在[《Agent 时代的基本面投资》](/zh/notebook/investment-returns/)确立了“读清楚业务现在在哪里、市场现在押在哪条路径上”两个核心问题，在[《盈利质量与可比口径》](/zh/notebook/earnings-quality-comparability/)与[《资本配置、激励与每股结果》](/zh/notebook/capital-allocation-incentives-per-share/)完成了财务口径清洗与每股回报体检。要把大规模 Agent 研究接进组合决策，需要先将事实与判断拆成两本账，并把市场价格挡在路径权重之外。
+## 折旧年限与设备更换 {#nb-a05-layers}
 
-## 事实、推断与判断的账本分层 {#nb-a05-layers}
+早在 2024 年，AMZN 就决定提前淘汰一部分服务器和网络设备。公司在当年的年报里还披露，从 2025 年 1 月 1 日起，部分设备的预计使用年限将缩短一年。[^amzn-fy24] 那么，一台到了第三年还在机房里照常运行的服务器，账上会有什么变化？
 
-研究里最常见的问题，是把原始记录、推算结果和主观猜测揉进同一句话里。一旦后续新消息落地，读者根本分不清究竟是原始数据看错了、公式算错了，还是对竞争格局的判断错了。按信息性质把每一项输入拆进三层账本，能把可核查部分与可证伪部分彻底分开：
+我们先单看一批服务器。假定一家小厂在第一年年初付清 180 万元，当天就把这批服务器投入使用。小厂起初估计它们能用六年，按直线法计提折旧，预计残值为零。用了两年以后，小厂把这批服务器的预计使用年限改为从买来算起一共五年。
 
-1. **可核对事实**：截至研究日已公开的 SEC 报表科目、Regulation FD 电话会原话与宏观序列，逐条标明出处与披露日，隔绝后见信息。[^sec-regfd]
-2. **定量推算**：由已核实的事实与公开公式直接算出的周转率、覆盖倍数与折现现值，同一组输入可精确复算。
-3. **显式机制判断**：对业务演化路径、敏感区间与权重的因果推演，同步写明未来触发改主意的经营信号。
-
-<figure class="flow-figure" id="nb-a05-firewall-fig">
-<div class="ff-head"><p class="ff-title">四层隔离与“价格不进权重”防火墙</p><span class="ff-sub">非价格事实驱动权重；价格与共识仅通过四条受控通道进入</span></div>
-<div class="nb-fig-stage">
-<div class="nb-branches">
-  <div class="nb-flow-2">
-    <div class="nb-step is-core">
-      <p class="nb-step-title">1. 冻结事实库（严守研究截止日）</p>
-      <ul class="nb-step-list">
-        <li>10-K / 10-Q / 8-K 与电话会原话行号</li>
-        <li>上下游与宏观序列 · 公式可复算、零后见信息</li>
-      </ul>
-    </div>
-    <span class="nb-arrow" aria-hidden="true"></span>
-    <div class="nb-step is-core">
-      <p class="nb-step-title">2. 模型与路径权重（1–3 年演化与余量）</p>
-      <ul class="nb-step-list">
-        <li>路径权重 ∑w + r = 1 · 敏感判断分布</li>
-        <li class="is-em">事前改主意信号 · 仅凭非价格证据</li>
-      </ul>
-    </div>
-  </div>
-  <div class="nb-firewall"><span>防火墙：现价、卖方共识与资金流不进路径权重</span></div>
-  <div class="nb-flow-2">
-    <div class="nb-step is-warn">
-      <p class="nb-step-title">3. 现价、共识与资金流</p>
-      <p class="nb-step-text">收盘价 · 卖方共识 · 债市利差 · 资金流</p>
-    </div>
-    <span class="nb-arrow is-warn" aria-hidden="true"></span>
-    <div class="nb-step is-warn">
-      <p class="nb-step-title">4. 四条合法受控通道</p>
-      <ul class="nb-step-list">
-        <li>① 条件回报计算与替代收益对照</li>
-        <li>② 共识经营世界覆盖完整性检验</li>
-        <li>③ 对手盘价差拆解（只查不改权重）</li>
-        <li>④ 折现率与投机／庞氏融资条件</li>
-      </ul>
-    </div>
-  </div>
-</div>
-</div>
-<figcaption>价格类来源绝不参与路径权重分配，也不直接修改经营假设；四条受控通道让市场定价只服务于读懂押注、计算回报与检验盲区。</figcaption>
+<figure class="flow-figure nc-fig " id="nb-a05-firewall-fig" aria-labelledby="nb-a05-firewall-fig-head">
+<div class="ff-head"><p class="ff-title" id="nb-a05-firewall-fig-head">180 万元设备成本怎样分摊</p><span class="ff-sub">从左到右每格一年，宽度按折旧额绘制 · 单位为万元</span></div>
+<div class="nc-compare"><strong>总共用六年，剩余 120 万元分四年摊</strong><div class="nc-bands"><span class="used" style="--share:30" aria-label="第 1 年 30 万元">30</span><span class="used line" style="--share:30" aria-label="第 2 年 30 万元">30</span><span class="" style="--share:30" aria-label="第 3 年 30 万元">30</span><span class="" style="--share:30" aria-label="第 4 年 30 万元">30</span><span class="" style="--share:30" aria-label="第 5 年 30 万元">30</span><span class="" style="--share:30" aria-label="第 6 年 30 万元">30</span></div><strong>改为五年，剩余 120 万元分三年摊</strong><div class="nc-bands"><span class="used" style="--share:30" aria-label="第 1 年 30 万元">30</span><span class="used line" style="--share:30" aria-label="第 2 年 30 万元">30</span><span class="new" style="--share:40" aria-label="第 3 年 40 万元">40</span><span class="new" style="--share:40" aria-label="第 4 年 40 万元">40</span><span class="new" style="--share:40" aria-label="第 5 年 40 万元">40</span></div></div>
+<figcaption>竖线标在第三年初。到第五年末，原估计下还剩 30 万元待摊，新估计下已提足折旧。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-a05-text-bookkeeping">在人机协作分工里，程序与电子表格适合承担严格的“记账”工作——核对资料披露日期是否早于研究时点、引用的财报数字能否在原件里定位、加减乘除与路径权重加总是否闭合；至于一门生意的壁垒强弱和各条路径的权重分配，则留给研究者根据商业逻辑拍板<span data-text-detail>（把事实出处、公式步骤与机制假设拆开留档，等到一两年后财报揭晓时，就能一眼看清当初的偏差究竟出在读错附注口径、算错资本成本，还是高估了客户留存，不至于用模糊的事后印象掩盖真实错因）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+前两年的折旧不用重算。到了第三年年初，账上还剩 120 万元要分摊，原来可以分四年摊完，现在只剩三年了。假定折旧都计入当期费用，其他项目不变，暂不计税，第三年的利润就会比沿用原估计少 10 万元。可设备款早就付清了，调整估计这一天，小厂并没有再付一笔钱。
 
-同源转引伪装成独立印证，是事实层最隐蔽的失真：十家券商研报与八篇媒体快讯同时转述同一句管理层指引时，独立证据依然只有一条；只有当客户订单、上游设备预付款或监管文件从不同主体的原件里指向同一变化时，才构成额外的证据增量。把这套核验交给程序后，Agent 才能真正承担宽漏斗筛查，研究者则把注意力集中在辨认竞争解释与决定何时改主意上。
+<span data-text-versions id="nb-a05-estimate-scope">再看 AMZN 的 2025 年年报。公司把这次调整归因于技术进步加快，尤其是在人工智能和机器学习领域。据 AMZN 测算，跟沿用原估计相比，2025 年的折旧与摊销费用因此增加了 14 亿美元，净利润减少了 10 亿美元，主要影响 AWS。<span data-text-detail>这项测算涵盖受此次调整影响的两批设备，一批在 2024 年末已经入账，另一批是 2025 年新取得的。到 2025 年末，AMZN 的服务器和网络设备仍有按五年和六年计提折旧的两种情况。</span><button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>[^amzn-fy25]
 
-## 价格不进权重：四条合法通道与反身性例外 {#nb-a05-price-channels}
+把这几笔数字分开记，往后就容易核对了。AMZN 改了哪些设备的预计使用年限、公司披露了多少费用差额，都是可以查回年报的**事实**。小厂第三年的利润会少 10 万元，是按给定条件做的**推算**。至于技术进步会不会让 AMZN 更早换掉这批设备，属于**经营判断**。要检验这个判断，得去找设备实际用了多久的记录。
 
-守住“价格不是基本面”，并不意味着研究过程要蒙上眼睛假装看不见股价和信用利差。真正有效的纪律，是把价格、卖方一致预期和资金流严格收束在四条有明确边界的合法通道里：
+## 股价与筹资条件 {#nb-a05-price-channels}
 
-- **条件回报与位置反读**：拿到各路径终点价值后，现价作为分母计算条件回报并与短期国库券（`DTB3`）横向对比，同时标出市场正押注哪一段经营区间。[^fred-dtb3]
-- **共识世界覆盖检验**：用卖方一致预期反查现有路径是否漏掉了市场共识描绘的经营世界；若漏掉则按非价格逻辑补出分支，权重仍只看订单与产能证据。
-- **对手盘价差拆解**：现价与加权价值拉出明显裂口时，经[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)排查己方漏算，不拿现价或资金流本身挪动权重。
-- **折现率与再融资条款**：债市利差与股价经[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)进入折现率，并决定 Minsky 投机或庞氏型企业的新债票息与增发稀释股数。
-- **逆向选择异常跌幅冻结门（风控加锁）**：价格不进权重并不等于无视准公开先导信息。面对如卷一[《亏损、波动与持有能力》](/zh/notebook/loss-volatility-holding-capacity/)中 Fiserv（FISV）相对行业 ETF 连续深跌的局面——当个股在缺乏同业共振下持续大幅跑输行业时，市场可能已提前一至两个季度嗅到财报尚未落地的经营恶化。此时应**暂停逆势加仓**、临时扩大未知余量 \(r\) 并启动渠道与客户非财报核查，待下一季原件证伪或证实后再动仓位。
+假如消息公布后股价也跌了，能不能据此认定旧设备确实会提前退役？单看成交价，连买卖双方各自看了哪条消息都无从得知。
 
-<figure class="flow-figure" id="nb-a05-reflexivity-fig">
-<div class="ff-head"><p class="ff-title">反身性例外边界：股价波动与债务融资窗口的隔离门</p><span class="ff-sub">情绪摆动不改权重，唯有投机／庞氏主体的实际筹资条件进入路径内物理约束</span></div>
-<div class="nb-fig-stage">
-<div class="nb-cols">
-  <div class="nb-step is-core">
-    <p class="nb-step-title">常规情形：内生自筹公司股价波动</p>
-    <ul class="nb-step-list">
-      <li>触发：二级市场情绪抛售或风格轮动下跌</li>
-      <li>通道：仅进回报分母（①）与对手盘归因（③）</li>
-      <li style="font-weight:700;color:#b5483a">✕ 切忌顺势调高衰退路径权重</li>
-    </ul>
-    <p class="nb-step-foot">权重仍锁死于订单、产能与资产负债表</p>
-  </div>
-  <div class="nb-step is-warn">
-    <p class="nb-step-title">反身性例外：投机／庞氏融资约束</p>
-    <ul class="nb-step-list">
-      <li>触发：债息跳升或股价比价腰斩收窄筹资窗口</li>
-      <li>通道：经通道④改写新债利率与增发稀释股数</li>
-      <li class="is-em">✓ 窗口开合权重仍依契约与到期表分配</li>
-    </ul>
-    <p class="nb-step-foot">改变路径内物理 CapEx 上限与增发股数</p>
-  </div>
+不过，假如公司打算发行新股买设备，股价就跟筹资有了关系。我们可以拿二级市场的成交价作参考，替另一家准备筹 600 万元的公司算一算。假定新股能全部发行出去，不计发行费用，每股少卖 10 元，公司得多发多少股？
+
+<figure class="flow-figure nc-fig " id="nb-a05-reflexivity-fig" aria-labelledby="nb-a05-reflexivity-fig-head">
+<div class="ff-head"><p class="ff-title" id="nb-a05-reflexivity-fig-head">筹足 600 万元需要发行多少股</p><span class="ff-sub">假定普通股增发全部完成，不计发行费用</span></div>
+<div class="nc-rows">
+<div class="nc-row"><strong>每股 30 元</strong><span>600 万元 ÷ 30 元/股</span><b>增发 20 万股</b></div>
+<div class="nc-row"><strong>每股 20 元</strong><span>600 万元 ÷ 20 元/股</span><b>增发 30 万股</b></div>
 </div>
-</div>
-<figcaption>区分普通情绪波动与再融资约束，才能既看清股债成本对扩产企业的真实制约，又不让股价涨跌篡改基本面权重。</figcaption>
+<figcaption>筹得的现金一样，第二种发行条件下要多发 10 万股。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-a05-text-taint">实际研究里，除了直接看 K 线图改预期，更隐蔽的干扰来自披着基本面外衣的间接价格信号<span data-text-detail>（例如某篇行业评论看似在论证下游景气高涨，细查其核心依据却只是“板块估值倍数集体抬升”或“多家券商上调目标价”。一旦把这类由二级市场情绪派生的二手结论当成经营证据塞进模型，表面上在做独立推演，实质上仍是顺着近期涨跌随波逐流）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+发行前的股数相同，原股东手里的股数也不变，发行价越低，筹足这笔钱以后，原股东的持股比例就越小。至于每股价值怎样变化，还要看公司拿这笔钱买来的设备能赚多少。等发行完成，我们才能用公告里的实际发行价和股数，核对先前的推算。
 
-这里最容易混淆的是 George Soros 讨论的**反身性**（Reflexivity）例外。股价下跌通常只是投资人情绪摆动，绝不应该让一家现金充裕、自筹资金扩张的公司突然调高衰退路径权重；然而当企业高度依赖外部股债续命时，债券利差跳升或股价腰斩会真实收窄它的融资窗口，迫使管理层削减资本开支或折价增发。反身性改变的是路径内的资金成本与物理投入约束，而融资窗口本身开合的概率权重，仍由债务到期表、银行授信契约与客户现金预付等非价格事实决定。
+## 同一笔支出的两种解释 {#nb-a05-anti-preset}
 
-## 为什么不套固定情景模板，也不做股价回测 {#nb-a05-anti-preset}
+回到 AMZN 的机房。即使下一份报表里设备采购额增加了，旧机器也未必换得更快了。公司可以把新买的服务器装进原来的机房，替换旧机器，也可以用它们扩建机房。两件事还可以同时发生。
 
-传统卖方报告习惯先摆好乐观、基准、悲观、极端（Bull / Base / Bear / Tail）四个对称抽屉，往往让“基准情景”不自觉地向当前股价靠拢，并用 5% 的尾部桶掩盖真实未知风险（四档模板的完整拆解与余量数学留到下篇[《业务路径、关键驱动与余量》](/zh/notebook/business-paths-drivers-remainder/)展开）。
-
-更贴合经营现实的做法，是从[《业务路径、关键驱动与余量》](/zh/notebook/business-paths-drivers-remainder/)出发，顺着具体业务瓶颈推演未来 1–3 年的几条演化路径，同时单列一项显式**余量** \(r\)，满足 \(\sum w_i + r = 1\)。路径权重度量当前冻结证据对不同经营世界线的支持分配，余量则坦率标明“哪些世界尚未被任何路径完整刻画”，不拿虚构的全知比例自欺欺人。
-
-<figure class="flow-figure" id="nb-a05-verify-fig" data-ff-views>
-<div class="ff-head"><p class="ff-title">拒绝事后拟合股价回测，按事后基本面价值验证研究质量</p><div class="ff-switch" role="group" aria-label="切换视角" hidden><button type="button" data-ff-view-choice="nobacktest" aria-pressed="true">拒绝事后拟合回测</button><button type="button" data-ff-view-choice="expost" aria-pressed="false">事后基本面验证闭环</button></div></div>
-<div class="nb-fig-stage" data-ff-only="nobacktest">
-<div class="nb-fork">
-  <div class="nb-step is-warn">
-    <p class="nb-step-title">历史截面回测</p>
-    <p class="nb-step-text">站在已知结局的历史时点挑选解释得通的指标权重</p>
-    <p class="nb-step-foot" style="color:#b5483a">大脑无法真正抹掉事后记忆</p>
-  </div>
-  <span class="nb-arrow is-risk" aria-hidden="true"></span>
-  <div class="nb-branches">
-    <div class="nb-step is-risk"><p class="nb-step-title" style="margin:0">1. 未来信息泄漏（选股幸存偏差）</p></div>
-    <div class="nb-step is-risk"><p class="nb-step-title" style="margin:0">2. 单一利率／景气制度过拟合</p></div>
-    <div class="nb-step is-risk"><p class="nb-step-title" style="margin:0">3. 把机械规则误当市场规律</p></div>
-  </div>
-  <span class="nb-arrow is-risk" aria-hidden="true"></span>
-  <div class="nb-step is-solid-risk">
-    <p class="nb-step-title">虚幻的预测自信</p>
-    <p class="nb-step-text">一旦利率或行业体制切换，样本外同步失灵</p>
-    <p class="nb-step-foot">禁事后拟合，只做截断盲测／前向</p>
-  </div>
+<figure class="flow-figure nc-fig " id="nb-a05-empirical-fig" aria-labelledby="nb-a05-empirical-fig-head">
+<div class="ff-head"><p class="ff-title" id="nb-a05-empirical-fig-head">新增采购用在哪里</p><span class="ff-sub">从采购记录往下查，先区分两种用途</span></div>
+<div class="nc-pair">
+<div class="nc-case"><strong>替换旧机器</strong><span>查同一批设备的退役、处置或转用记录</span><b>旧设备实际用了几年？</b></div>
+<div class="nc-case"><strong>扩建机房</strong><span>查新机房的安装与验收记录</span><b>新增了多少可用容量？</b></div>
 </div>
-</div>
-<div class="nb-fig-stage" data-ff-only="expost" hidden>
-<div class="nb-flow-4">
-  <div class="nb-step is-core">
-    <p class="nb-step-title">T₀ 冻结研究输出</p>
-    <p class="nb-step-text">路径集合＋权重、当时价值区间、改主意信号与截止日</p>
-  </div>
-  <span class="nb-arrow" aria-hidden="true"></span>
-  <div class="nb-step">
-    <p class="nb-step-title">T₁ 实际经营落地</p>
-    <p class="nb-step-text">1–3 年后实际收入、利润率、CapEx 与稀释</p>
-    <p class="nb-step-foot" style="color:#8f6033">不拿 T₁ 股价判对错</p>
-  </div>
-  <span class="nb-arrow" aria-hidden="true"></span>
-  <div class="nb-step is-core">
-    <p class="nb-step-title">重算“当时值多少”</p>
-    <p class="nb-step-text">将实际经营数字代回原估值结构，核对价值区间落点</p>
-  </div>
-  <span class="nb-arrow" aria-hidden="true"></span>
-  <div class="nb-step is-solid-core">
-    <p class="nb-step-title">归因复盘</p>
-    <p class="nb-step-text">没问到／没搜到／读了没想到，写回研究日志</p>
-  </div>
-</div>
-</div>
-<figcaption>点击切换视角。市场既对未来 1–3 年经营兑现高频重定价，也会在长久期成长股上把远期格局与利率变动一次性折回当下，路径是当下的推演而非算命；检验只能在真实经营数据落地后用事后基本面价值完成。</figcaption>
+<figcaption>两种用途可以并存。仅凭采购总额，分不出各自占了多少。</figcaption>
 </figure>
 
-同样重要的一条边界是**拒绝事后调参的股价拟合回测**。拿过去十年的股价和财报反复调参，大脑和代码都会无意间偷看已经发生的宏观结局，把单一低利率时代有效的经验当成铁律；若要借助历史周期训练框架，只允许严格按财报公开提交日（`filing_date`）截断输入、屏蔽后续信息的**历史闭环基本面盲测**（详见卷七[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/#nb-j03-forward-review)）。日常研究则坚持前向冻结：先在当下写清路径、价值区间与改主意条件，等 1–3 年后实际财报落地，再把实际经营数字代回原来的估值结构，核对“当初那家公司按实际结果算到底值多少钱”，借此把误差归类为没问到、没搜到还是读了没想到。
+假如我们请 Agent 去查旧机器的去向，它找回了五家媒体的报道。点开引文一看，五家都在转述 AMZN 年报里那段关于预计使用年限的披露。读完这五篇，我们仍然不知道旧机器去了哪里。
 
-## 财报落地后的真实边界校验 {#nb-a05-empirical}
+要是供应商另有发货记录，我们还可以核对客户、设备和交货时间。对得上这批采购，就多了一份交货的证据。至于 AMZN 把设备装在哪里，又撤下了哪些旧机器，供货方未必知道。
 
-把防火墙规则放到 2026 年三季报后的两家真实公司上，可以直观看到边界如何运转。2026 年 11 月初，Amazon（AMZN）收盘价 250.69 美元，低于非价格经营证据推算的同日加权初稿 292.68 美元（下篇[《业务路径、关键驱动与余量》](/zh/notebook/business-paths-drivers-remainder/)补扣 10% 未知余量后的审定基准为 277.82 美元，依然高于同日现价）；同期 Caterpillar（CAT）收盘价 623.94 美元，显著高于其同日加权价值 340.20 美元。[^amzn-10q-26q3]<sup>，</sup>[^cat-10q-26q3]
+## 留给下一份财报的问题 {#nb-a05-empirical}
 
-<figure class="flow-figure tex2jax_ignore" id="nb-a05-empirical-fig" data-ff-views>
-<div class="ff-head"><p class="ff-title">2026 Q3 财报后的防火墙隔离实证：AMZN 负价差 vs. CAT 正价差</p><div class="ff-switch" role="group" aria-label="切换公司样本" hidden><button type="button" data-ff-view-choice="amzn" aria-pressed="true">AMZN（−41.99 美元）</button><button type="button" data-ff-view-choice="cat" aria-pressed="false">CAT（+283.74 美元）</button></div></div>
-<div class="nb-fig-stage" data-ff-only="amzn">
-<div class="nb-cols">
-  <div class="nb-step is-core">
-    <p class="nb-step-title">留在路径权重内（非价格 10-K/10-Q 事实）</p>
-    <ul class="nb-step-list">
-      <li>现金及有价证券：1,142.3 亿美元</li>
-      <li>部分服务器与网络设备折旧缩至 5 年</li>
-      <li>未起租租约 1,649.2 亿＋设备采购 1,596.4 亿</li>
-    </ul>
-    <p class="nb-step-foot" style="color:#145343;font-weight:700">→ 加权初稿 $292.68（补扣余量后 $277.82）</p>
-  </div>
-  <div class="nb-step is-warn">
-    <p class="nb-step-title">挡在权重外（仅走受控通道）</p>
-    <ul class="nb-step-list">
-      <li>收盘价 $250.69（较期望折价 −$41.99）→ 触发通道③对手盘归因，不向下迎合调权</li>
-      <li>票据公允价值约面值 89.5%（5.5%–6.5% 利率）→ 仅经通道④进入折现率与融资条款</li>
-    </ul>
-  </div>
-</div>
-</div>
-<div class="nb-fig-stage" data-ff-only="cat" hidden>
-<div class="nb-cols">
-  <div class="nb-step is-core">
-    <p class="nb-step-title">留在路径权重内（非价格 10-K/10-Q 事实）</p>
-    <ul class="nb-step-list">
-      <li>合同负债／客户预付款：87.06 亿美元</li>
-      <li>电力积压与工程机械历史周期波动</li>
-      <li>高管薪酬考核未设回购价格上限（DEF 14A）</li>
-    </ul>
-    <p class="nb-step-foot" style="color:#145343;font-weight:700">→ 得出同日加权期望价值 $340.20</p>
-  </div>
-  <div class="nb-step is-warn">
-    <p class="nb-step-title">挡在权重外（仅走受控通道）</p>
-    <ul class="nb-step-list">
-      <li>收盘价 $623.94（较期望溢价 +$283.74）→ 主题资金流与 ~$773 ASR 仅进通道③读法</li>
-      <li>二级市场长债利差 同期限美债收益率 + 47 bp → 仅经通道④校核折现率，禁上调长周期权重</li>
-    </ul>
-  </div>
-</div>
-</div>
-<figcaption>点击切换两家实证（金额单位：亿美元；每股价值单位：美元）。正负价差都只触发受控通道检查，不反向改写路径权重。</figcaption>
-</figure>
+假定我们在 2026 年 2 月 6 日读完 AMZN 的 2025 年年报，当天就能记下两件事。公司已经缩短了部分设备的预计使用年限，也曾决定提前淘汰一部分设备。至于这次调整涉及的设备有多少实际提前了一年退役，两份年报还给不出答案。[^amzn-fy24]
 
-面对 41.99 美元的折价，对 AMZN 的基本面推演并不为了迎合盘面报价而下调路径权重，而是通过第三条通道进入对手盘拆解，同时将同一份 10-Q 披露的票据公允价值与二级市场收益率留在第四条通道核算资金成本。对称地，CAT 出现 283.74 美元正价差时，主题资金流与无价格上限回购均价也不得污染长周期权重，其余价差拆给带截止日的裁判信号与资金流读法。[^amzn-fy25]<sup>，</sup>[^amzn-10q-26q3]<sup>，</sup>[^cat-10q-26q3]
+往后如果 AMZN 披露了同一批设备的实际使用年数，我们就能核对“提前一年换”这个猜想。假如旧设备仍在承担别的计算任务，新买的服务器都装进了新机房，那就得重新估计有多少钱花在了替换旧机器上。
 
-当单家公司的事实底稿与跨公司上下游账目连成一体时，这套隔离原则还会延伸到卷七[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)与[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/)；守住非价格证据防火墙后，接下来在[《业务路径、关键驱动与余量》](/zh/notebook/business-paths-drivers-remainder/)拆解如何从在手合同与物理瓶颈展开 1–3 年业务演化路径，并为未知风险保留显式余量。
+要判断留给股东的钱会不会减少，还得看新设备带来的经营现金净流入能否抵过多付的购置款，以及这些钱分别在什么时候付出去、收回来。从买下服务器到客户用上算力、公司开始收费，中间还要等多久？下一篇[《经营瓶颈与条件推演》](/zh/notebook/business-paths-drivers-remainder/)接着追这笔投入。
 
-[^finra-earnings]: FINRA，[What Is Earnings Season?](https://syndication.finra.org/content/what-earnings-season)，2026-09-23 查阅，关于季度财报披露与市场预期重估的说明。
-[^sec-regfd]: U.S. Securities and Exchange Commission，[Final Rule Release No. 33-7881：Selective Disclosure and Insider Trading（Regulation FD & Rule 10b5-1）](https://www.sec.gov/rules/final/33-7881.htm)，2000-08-15 发布。
-[^fred-dtb3]: Board of Governors of the Federal Reserve System / FRED，[3-Month Treasury Bill Secondary Market Rate, Discount Basis（DTB3）](https://fred.stlouisfed.org/series/DTB3)，截至 2026-11-28。
-[^amzn-fy25]: Amazon.com, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm)，2026-02-06 提交，Note 1 关于部分服务器与网络设备折旧年限由 6 年调至 5 年及 2025 年 PP&E 类别增加明细。
-[^amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），资产负债表、债务与票据公允价值附注及表外承诺。
-[^cat-10q-26q3]: Caterpillar Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交（截至 2026-09-30），合同负债、回购授权与分部业绩。
+[^amzn-fy25]: Amazon.com, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm)，2026 年 2 月 6 日提交。Note 1 的 Use of Estimates 说明调整范围、生效日及对当年费用和净利润的影响，Property and Equipment 列明折旧方法和使用年限。
+[^amzn-fy24]: Amazon.com, Inc.，[FY2024 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm)，Note 1 的 Use of Estimates 分别说明预计使用年限变更和提前淘汰部分设备的决定。
 
 
 ## Reference use
@@ -243,7 +90,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线核心篇 NB-A05《事实、判断与“价格不进权重”》，承接 NB-A01 的研究方法、NB-A03 的预期对照、NB-P01 的组合边界及 NB-E06 的盈利质量体检，为卷五多路径估值与投资判断奠定证据分层与价格隔离纪律。全篇分四节：一、账本分层（#nb-a05-layers）：区分可核对事实（严守研究截止日，依 SEC Reg FD 对称披露）、定量推算与显式机制判断，警示多家机构同源转引伪装成独立印证，并配四层隔离与价格防火墙图。二、价格不进权重（#nb-a05-price-channels）：明确现价、共识与资金流进入估值分析的四条合法受控通道——（1）条件回报计算与 DTB3 短债等替代收益对照；（2）卖方共识经营局面覆盖完整性检验；（3）对手盘价差拆解；（4）折现率与 Minsky 投机／庞氏型企业的再融资条款，并区分二级市场情绪波动与融资反身性约束。三、告别固定情景模板与历史回测（#nb-a05-anti-preset）：解释为何不用机械四档情景模板而改由真实经营瓶颈展开 1–3 年路径加显式余量（∑w_i + r = 1），并用切换图对比历史股价回测的过拟合陷阱与事后基本面价值复核闭环。四、财报实证（#nb-a05-empirical）：以 AMZN（现价 250.69 美元对比加权价值 292.68 美元）与 CAT（现价 623.94 美元对比加权价值 340.20 美元）演示非价格事实与价格通道的隔离运用。
+先核对 AMZN 连续两份年报中的会计估计与设备淘汰决定。用假设小厂和另一家筹资公司的算例，区分折旧、购置付款与发行股数，再比较替换与扩建分别需要哪些证据。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -255,55 +102,21 @@ This is reference material for the learner's current request. Use the supplied e
 {
   "required_readings": [
     {
-      "source_id": "nb-a01-source-05",
+      "source_id": "nb-a05-amzn-fy24",
       "access": {
-        "kind": "html_full_text",
-        "uri": "https://syndication.finra.org/content/what-earnings-season"
+        "kind": "selected_chapters",
+        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm"
       },
       "required_unit": {
-        "locator": "Earnings Season 与财报披露前后市场预期重估机制全篇。",
-        "scope": "核对财报季期间公司基本面事实披露与股价即时再定价之间的时序与信息边界。",
-        "purpose": "区分财报新增的经营事实与财报当日的二级市场价格反应。"
+        "locator": "Note 1, Use of Estimates，年报第 41 页。",
+        "scope": "预计使用年限的变更及提前淘汰部分设备的决定。",
+        "purpose": "区分会计估计变更和实际更换设备。"
       },
-      "title": "FINRA：What Is Earnings Season?",
+      "title": "Amazon.com, Inc. FY2024 Form 10-K",
       "authors": [
-        "FINRA"
+        "Amazon.com, Inc."
       ],
-      "version": "本篇查阅日期：2026-09-23"
-    },
-    {
-      "source_id": "nb-a05-sec-regfd",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://www.sec.gov/rules/final/33-7881.htm"
-      },
-      "required_unit": {
-        "locator": "Section II.B（Regulation FD 核心披露义务）与 Section III.C（Rule 10b5-1 预先交易计划）。",
-        "scope": "核对重大非公开信息向公众对称披露的监管规则，以及高管 10b5-1 计划减持与知情交易的界线。",
-        "purpose": "为信息源冻结与结构性资金流线索识别建立法律与事实口径依据。"
-      },
-      "title": "SEC Final Rule Release No. 33-7881：Selective Disclosure and Insider Trading（Regulation FD & Rule 10b5-1）",
-      "authors": [
-        "U.S. Securities and Exchange Commission"
-      ],
-      "version": "2000-08-15"
-    },
-    {
-      "source_id": "nb-a05-fred-dtb3",
-      "access": {
-        "kind": "html_full_text",
-        "uri": "https://fred.stlouisfed.org/series/DTB3"
-      },
-      "required_unit": {
-        "locator": "3-Month Treasury Bill Secondary Market Rate（Discount Basis）最新序列。",
-        "scope": "核对无风险短债替代收益基准的贴现率读取及年化比较基准。",
-        "purpose": "验证市场价格只经由回报计算与替代比较进入研究输出的通道。"
-      },
-      "title": "FRED（DTB3）：3-Month Treasury Bill Secondary Market Rate, Discount Basis",
-      "authors": [
-        "Board of Governors of the Federal Reserve System"
-      ],
-      "version": "截至 2026-11-28"
+      "version": "FY2024 (ended 2024-12-31)"
     },
     {
       "source_id": "nb-d01-amzn-fy25",
@@ -312,49 +125,15 @@ This is reference material for the learner's current request. Use the supplied e
         "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
       },
       "required_unit": {
-        "locator": "Note 1（Property and Equipment 折旧年限变更）与 Consolidated Financial Statements。",
-        "scope": "核对 AMZN 部分服务器与网络设备折旧年限缩短至 5 年及 2025 财年 PP&E 类别增加明细。",
-        "purpose": "核对作为路径权重依据的冻结非价格基本面事实。"
+        "locator": "Note 1，Use of Estimates 及 Property and Equipment, Net，年报第 41、47 页。",
+        "scope": "2025 年改变部分设备预计使用年限的原因与当期影响。",
+        "purpose": "核对适用范围，区分折旧费用和设备付款。"
       },
       "title": "Amazon.com, Inc. FY2025 Form 10-K",
       "authors": [
         "Amazon.com, Inc."
       ],
       "version": "FY2025 (ended 2025-12-31)"
-    },
-    {
-      "source_id": "nb-m3-amzn-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Balance Sheets、Debt 附注（含票据公允价值与新发利率）、Commitments and Contingencies 与 Segment Information。",
-        "scope": "核对截至 2026-09-30 的现金 114,226 M 美元、长债面值 180,887 M 美元、未起租租约 164,922 M 美元、设备采购义务 159,640 M 美元与二级市场票据公允价值及收益率参考。",
-        "purpose": "对照同一份 10-Q 中哪些属于非价格经营事实，哪些属于只进资金成本与市场读法的价格线索。"
-      },
-      "title": "Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Amazon.com, Inc."
-      ],
-      "version": "2026-10-30 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
-    },
-    {
-      "source_id": "nb-m3-cat-10q-26q3",
-      "access": {
-        "kind": "selected_chapters",
-        "uri": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm"
-      },
-      "required_unit": {
-        "locator": "Contract Liabilities、Repurchases 与 Segment Information 附注。",
-        "scope": "核对截至 2026-09-30 的 8,706 M 美元合同负债与历史周期波动（非价格证据），以及约 773 美元/股 ASR 回购执行与长债利差参考。",
-        "purpose": "对照 CAT 正价差案例中哪些属于路径权重依赖的非价格事实，哪些只进入折现率、对手盘拆解与市场资金流读法。"
-      },
-      "title": "Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）",
-      "authors": [
-        "Caterpillar Inc."
-      ],
-      "version": "2026-11-04 提交（截至 2026-09-30）；2026-11-28 核对 SEC EDGAR"
     }
   ],
   "runtime_reading_log": [],
@@ -364,12 +143,8 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Sources
-- [FINRA：What Is Earnings Season?](https://syndication.finra.org/content/what-earnings-season): 本篇采用的公开资料：FINRA：What Is Earnings Season?。具体采用范围见文章脚注与 Agent 阅读材料。
-- [FRED（DTB3）：3-Month Treasury Bill Secondary Market Rate, Discount Basis](https://fred.stlouisfed.org/series/DTB3): 圣路易斯联储 FRED 公布的 3 个月美国国库券二级市场贴现收益率基准序列，用于折算无风险短债替代收益与组合防线机会成本。
-- [SEC Final Rule Release No. 33-7881：Selective Disclosure and Insider Trading（Regulation FD & Rule 10b5-1）](https://www.sec.gov/rules/final/33-7881.htm): 美国证监会（SEC）公平披露规则（Regulation FD）与 10b5-1 预先交易计划规则终稿，界定上市公司重大非公开信息的对称公开要求及高管按预设 10b5-1 计划减持的监管边界。
+- [Amazon.com, Inc. FY2024 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm): Note 1 分列使用年限的调整与提前淘汰设备的决定。
 - [Amazon.com, Inc. FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm): Amazon.com, Inc.
-- [Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm): Amazon 2026 年第三季度 Form 10-Q（2026-10-30 提交 SEC）：截至 2026-09-30，现金及有价证券 114,226 M 美元、长期债务面值 180,887 M、融资租赁 17,955 M、融资义务 11,565 M、未归属 RSU 223.3 M 股；披露表外未起租租赁承诺 1,649.2 亿美元、设备与无条件采购承诺 1,596.4 亿美元、TTM 未付 PP&E 变动 +267.8 亿美元，以及 2,988.0 亿美元三级流动性 AI 实验室投资（含 Anthropic 与 OpenAI 优先股及可转债）对应 5,780 亿美元 AWS RPO。
-- [Caterpillar Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm): Caterpillar 2026 年第三季度 Form 10-Q（2026-11-04 提交 SEC）：截至 2026-09-30，客户预付款与合同负债升至 8,706 M 美元（环比 +19.6%、同比 +96.8%，前 9 个月净流入 4,002 M 美元占 MP&E 经营现金流 11,534 M 约 35%）；发电板块高景气（Q3 +30%、积压 780 亿美元）与工程机械 Q4 16 亿美元经销商去库形成周期背离；MP&E 制造口径外部净债务 775 M、TTM 经营现金流 16,067 M、CapEx 2,831 M、利息 525 M、一年到期本金 36 M（双口径覆盖 28.64 倍 / 23.59 倍，对照合并 13,035 M 一年到期债务中 99.7% 属 Cat Financial）；质保准备 1,794 M、未执行回购授权 7,192 M 美元，Rail 由 P&E 内部分部重分类至 RI。
 
 ## Content relations
 ```json
@@ -388,6 +163,6 @@ This is reference material for the learner's current request. Use the supplied e
 - [亏损、波动与持有能力](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)
 - [盈利质量与可比口径](https://ou-liu-redsugar.com/zh/notebook/earnings-quality-comparability/)
 - [投资组合：分散、多资产与风险制衡](https://ou-liu-redsugar.com/zh/notebook/portfolio-diversification-hedging/)
-- [业务路径、关键驱动与余量](https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/)
+- [经营瓶颈与条件推演](https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/)
 - [索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)
-- [对手盘分析、四分法拆解与前向更新](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)
+- [估值分歧与证据核查](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)

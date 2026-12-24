@@ -1,6 +1,6 @@
 # 穿透重叠：代码多不等于分散
 
-NB-P01 · 投资组合：分散、多资产与风险制衡 · 修订于 2026-11-27
+NB-P01 · 投资组合：分散、多资产与风险制衡 · 修订于 2026-12-24
 
 就算单只股票的账面权重都不算太重，几笔持仓叠在一起，真实集中度也可能远高于表面数字。假设手里有 100,000 美元长期资金，按 40% VOO、20% NVIDIA（NVDA）、15% Amazon（AMZN）、10% Coca-Cola（KO）加 15% 现金配置；对照[《指数、基金与 ETF》](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/#nb-v01-concentration)拆解过的 VOO 持仓（NVDA 占 7.5%、AMZN 占 3.6%、信息技术占 38.0%），把藏在宽基里的重叠份额穿透合并，真实敞口立刻改观：[^voo-sheet]
 

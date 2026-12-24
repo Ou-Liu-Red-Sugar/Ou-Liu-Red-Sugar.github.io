@@ -101,10 +101,10 @@
   </div>
 </div>
 </div>
-<figcaption>点击切换 CAT 与 CMI 分部全景。按分部各自所处的周期位置独立建模，才能算准整家公司穿越周期的真实盈利中枢。</figcaption>
+<figcaption>切换 CAT 与 CMI，看看同一家公司有哪些业务会在不同时间接到订单。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-d08-text-mismatch">把两家公司的内部账本摊开，估值方法便不言自明：无论是 CAT 还是 CMI，都不能因为发电分部订单饱满，就把整家公司重估成没有周期波动的稳态成长股；稳妥的做法是给发电业务按在手积压与环评交期单独推演产能爬坡，同时给建筑机械或重卡发动机保留完整的历史下行周期回撤弹性[^cat-10q]<sup>，</sup>[^cat-10k]<sup>，</sup>[^cmi-10q]<span data-text-detail>（例如在[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)的 CAT 案例中，二级市场买方对手盘之所以给出 623.94 美元高价，很大一部分估值溢价分歧（合计约 +139.15 美元/股）正是假定发电高利润率外溢的同时，建筑与矿业板块不再重演历史周期回撤）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-d08-text-mismatch">即使 CAT 和 CMI 的发电设备订单都在增加，也不能跟着调高建筑机械或重卡发动机的销量。电厂的交付进度、工地开工和车队换车，各有各的时间表<span data-text-detail>。同一个部门还可能有地区差异。[卷五的 CAT 例子](/zh/notebook/counterparty-analysis-firewall/#nb-f06-referee-reflexivity)会把建筑机械部门和拉美地区的销量说明放在一起读</span>。[^cat-10q]<sup>，</sup>[^cat-10k]<sup>，</sup>[^cmi-10q]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 制造主业与金融子公司的防火墙隔离 {#nb-d08-captive-finance}
 

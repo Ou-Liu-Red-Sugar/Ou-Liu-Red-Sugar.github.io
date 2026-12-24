@@ -1,8 +1,8 @@
 # Agent 协作分工：机制判断与事实核对
 
-界定研究者、Agent 与确定性程序在广谱一手基本面研究中的职责边界：拆开原始摘录、程序验算与主观判断三层底稿，建立按 SEC 提交日截断的防穿越机制、五档披露读数质量标记、电话会原话时态核验与价格污染清理门，衔接跨公司三表对账。
+客户付了首款，供应商说设备预计 9 月交付。到了 10 月，怎样核实设备究竟有没有交？把原件摘录、程序验算与经营判断分别留下来。
 
-Entry: zh-agent-collaboration-judgment-verification | Node: NB-I01 | Language: zh | Editorial revision: 2026-12-02
+Entry: zh-agent-collaboration-judgment-verification | Node: NB-I01 | Language: zh | Editorial revision: 2026-12-24
 
 [网页原文](https://ou-liu-redsugar.com/zh/notebook/agent-collaboration-judgment-verification/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/agent-collaboration-judgment-verification.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
@@ -11,23 +11,24 @@ Entry: zh-agent-collaboration-judgment-verification | Node: NB-I01 | Language: z
 - [研究者、Agent 与确定性程序的三方分工](https://ou-liu-redsugar.com/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-triad-boundary.md)
 - [结构化三层底稿与裸写研报实证对照](https://ou-liu-redsugar.com/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-layered-dossier.md)
 - [截止日冻结与五档披露质量标记](https://ou-liu-redsugar.com/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-cutoff-quality.md)
-- [电话会原话定位与价格隔离核查](https://ou-liu-redsugar.com/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-transcript-firewall.md)
+- [电话会里的计划与实际交付](https://ou-liu-redsugar.com/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-transcript-firewall.md)
 
 单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p4">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p1">
+<link rel="stylesheet" href="/notebook/conditions.css?v=20261224a">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
-沿着前六卷建立的方法，评估一家大型公司往往要同时翻阅它和上下游七八家企业的年报、季报、重大事项公告与电话会记录。单靠个人肉眼精读，很容易因为精力耗尽只盯住熟悉的两三家公司；可一旦把研究交给自动化工具，又常滑向两种极端——要么把商业壁垒压缩成死板的量化打分公式，要么直接扔一句“帮我写一份深度投研报告”给 Agent，换回一篇行文流畅、却暗藏编造附注与算术硬伤的二手拼贴稿。
+假如 Agent 找到一段电话会记录，说供应商“预计明年交货”，又从客户季报里找出一笔预付款，能把它们合在一起，写成供应商已经交了货吗？
 
-承接[《事实、判断与“价格不进权重”》](/zh/notebook/facts-judgments-price-firewall/)的证据分层、[《盈利质量与可比口径》](/zh/notebook/earnings-quality-comparability/)的财报清洗，以及[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)的复核框架，本篇作为卷七的起点，明确界定**研究者、Agent 与确定性程序**在广谱一手研究里的职责边界。
+在[《事实、推算与经营判断》](/zh/notebook/facts-judgments-price-firewall/)里，我们已经碰到过这类区别。要让另一个人能复查这句话，除了贴出原文，还得交代两份材料说的是不是同一批设备，款项属于哪一期，哪些地方仍需要判断。
 
 ## 研究者、Agent 与确定性程序的三方分工 {#nb-i01-triad-boundary}
 
-在基本面研究里，把人类、Agent 与确定性代码混成一团使用，往往会把三者各自的短板叠加在一起：语言模型擅长跨文档阅读与抽取结构，却容易在多步加减乘除与长串附注页码上出现幻觉；程序代码算得零误差且严守时间截断，却读不懂新合同条款里的议价权转移；研究者善于洞察商业机制与取舍赔率，覆盖宽度却远不及工具。
+查几十份文件时，Agent 可以先定位相关段落，把公司、日期和原句带回来。数字一多，交给程序复算更方便。至于一笔预付款能说明什么，得有人回到合同核对付款条件。
 
-让三方各守一摊、互不越界，广谱研究才能同时兼顾覆盖面与可核查精度：
+如果程序把两个数加得分毫不差，其中一笔却属于另一批设备，最后仍会算错。下面把三方要交给下一位核查的东西列出来。
 
 <figure class="flow-figure" id="nb-i01-triad-fig">
 <div class="ff-head"><p class="ff-title">广谱一手研究的三方协作契约：机制判断、广谱检索与确定性验算</p><span class="ff-sub">每类工作交给最不容易出错的执行者，不把商业推理交给公式，也不把算账交给语言模型</span></div>
@@ -36,8 +37,8 @@ Entry: zh-agent-collaboration-judgment-verification | Node: NB-I01 | Language: z
   <div class="nb-step is-core">
     <p class="nb-step-title">研究者 · 机制与决策</p>
     <ul class="nb-step-list">
-      <li>提出决定性商业卡点问题，界定路径分叉与竞争壁垒</li>
-      <li>凭非价格事实定权重与余量，拍板账户门槛与仓位取舍</li>
+      <li>界定要查的项目、合同与报告期间</li>
+      <li>判断材料能支持什么，记下还有哪些解释</li>
     </ul>
     <p class="nb-step-foot" style="color:#145343;font-weight:700">不允许外包给因子打分表</p>
   </div>
@@ -45,7 +46,7 @@ Entry: zh-agent-collaboration-judgment-verification | Node: NB-I01 | Language: z
     <p class="nb-step-title">Agent · 广谱一手检索</p>
     <ul class="nb-step-list">
       <li>批量扫描多公司 SEC 原件，抽取表外租约、担保与口径差</li>
-      <li>定位电话会原话与发言时态，依据原件起草对手盘钢人稿</li>
+      <li>找出电话会原话、发言人、日期和上下文</li>
     </ul>
     <p class="nb-step-foot" style="color:#b5483a;font-weight:700">不允许凭记忆裸算财务比率</p>
   </div>
@@ -68,7 +69,7 @@ Entry: zh-agent-collaboration-judgment-verification | Node: NB-I01 | Language: z
 
 传统单文件研究报告把原始数据、计算过程和投资观点揉在同一段散文里。一旦让 Agent 照这种格式“一键生成”复杂公司分析，哪怕文中混进了一个错误的附注数字或一处过时的会计口径，流畅的修辞也会把它严密包住，肉眼通读极难察觉。
 
-<span data-text-versions id="nb-i01-text-dossier">更稳妥的防错做法，是把单家公司的研究底稿物理拆成**三层独立文件**——一手原件摘录层、确定性程序验算层与机制判断留档层——让出处核对、数学复算与商业推理各自独立验收<span data-text-detail>（第一层每条数据强制绑定 SEC EDGAR 申报文件、附注编号、会计期间与原文定位，隔绝二手媒体转述；第二层依据统一 Inline XBRL 词典自动重算资产负债表平衡、自由现金流调节、索取权桥接与路径加权期望，恒等式偏差直接报错停机；第三层专供研究者留档路径权重依据与双向证伪指标）</span>。[^sec-ixbrl]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-i01-text-dossier">底稿里可以把原件摘录、计算和判断分开保存。发现一项差错时，先找到最早出错的那一步，再检查哪些结论用到了它<span data-text-detail>。原件摘录写清表名、日期、行名和单位。计算保留输入和公式，例如按现金流量表复算自由现金流。判断则写清哪条材料支持哪一句话，还有什么情况也能解释同一组数字</span>。[^sec-ixbrl]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure" id="nb-i01-workflow-fig" data-ff-views>
 <div class="ff-head"><p class="ff-title">复杂财报协作实证：直接让 Agent 写综合研报 vs. 三层结构化底稿</p><div class="ff-switch" role="group" aria-label="切换协作模式" hidden><button type="button" data-ff-view-choice="monolith" aria-pressed="true">高风险做法：一键裸写综合研报</button><button type="button" data-ff-view-choice="layered" aria-pressed="false">稳健做法：原件定位＋程序验算＋机制留档</button></div></div>
@@ -87,7 +88,7 @@ Entry: zh-agent-collaboration-judgment-verification | Node: NB-I01 | Language: z
     </div>
     <div class="nb-step is-risk">
       <p class="nb-step-title">CAT 分部与时态误读</p>
-      <p class="nb-step-text">把铁路内部分部重划写成“资产剥离”夸大偏差；反方论述为凑圆价差顺手模糊时态。</p>
+      <p class="nb-step-text">铁路业务从一个分部调到另一个分部，摘要却把它写成了出售资产。</p>
     </div>
     <div class="nb-step is-risk">
       <p class="nb-step-title">NVDA 科目漏算</p>
@@ -119,17 +120,17 @@ Entry: zh-agent-collaboration-judgment-verification | Node: NB-I01 | Language: z
   <div class="nb-step is-solid-core">
     <p class="nb-step-title">第三层：机制判断底稿</p>
     <ul class="nb-step-list">
-      <li>因果路径与瓶颈权重 · 带截止日双向证伪线</li>
+      <li>哪些判断还有别的解释？下一份材料能核对哪一项？</li>
       <li>事前冻结供 1–3 年复盘</li>
     </ul>
     <p class="nb-step-foot">错因可精确落到具体哪一层</p>
   </div>
 </div>
 </div>
-<figcaption>点击切换两种协作流程。UnitedHealth Group（UNH）、Caterpillar（CAT）与 NVIDIA（NVDA）的实证纠错均源于把原件定位与程序复算从散文中独立拆出（具体九类财报口径排雷细案集中收在收官篇<a href="/zh/notebook/forward-review-accounting-traps/">《事前留档、口径排雷与前向基本面复盘》</a>，本篇聚焦分工契约本身）。</figcaption>
+<figcaption>核对 UnitedHealth Group（UNH）、Caterpillar（CAT）和 NVIDIA（NVDA）的材料时，可以先从摘要回到原表，再复算引用的数字。</figcaption>
 </figure>
 
-这三层分开以后，审核效率反而成倍提高：研究者不再需要逐字怀疑一篇两万字长文里的每个百分比，可优先抽检第一层原件链接与第二层恒等式报警，把主要精力收回第三层的商业机制推演上。不过这套分工仍有两道不能放手的边界：一是**程序恒等式能抓算术错，抓不住 Agent 对未入表文字附注的静默漏读**（如隐藏的债务契约触发条款、SPV 担保或管理层口径微调，抽出的数字本身完全配平），重大仓位仍需人工定向精读关键附注；二是 **Inline XBRL 与季度 Reg FD 属美股本土标准**，港股、A 股、欧洲及日韩市场常见半年报 PDF 与较稀疏的机器标签，取数颗粒度与披露时滞需因地制宜。[^unh-q3]<sup>，</sup>[^cat-q3]<sup>，</sup>[^nvda-q2]
+比如，发现 CAT 某个分部少了一项业务，得接着查其他分部有没有多出同一项。收入是否仍在合并报表里，跟这笔收入划到哪个分部，是两个问题。[^cat-q3] 查 UNH 的出处和 NVDA 的现金流量表时，同样可以先核对表名、报告期间和原始行名，再看程序取的是哪个数。[^unh-q3]<sup>，</sup>[^nvda-q2]
 
 ## 截止日冻结与五档披露质量标记 {#nb-i01-cutoff-quality}
 
@@ -155,51 +156,23 @@ Entry: zh-agent-collaboration-judgment-verification | Node: NB-I01 | Language: z
 
 <span data-text-versions id="nb-i01-text-quality">其中最容易被忽视的是第二档与第五档的交叉隐患<span data-text-detail>（以 CoreWeave（CRWV）为例：若自动化脚本只读取主表 XBRL 简项标签，会抓到 61.8 亿美元的一年内到期债务代理值，漏掉债务附注 Note 10 中追索与非追索合并后的 75.13 亿美元全口径；而一旦在程序里强制标注“主表代理，待附注核实”，研究者在触碰偿债红线前就会立刻翻开附注补齐 13.33 亿美元差额。同样地，某家供应商未披露客户预付款时保留“未单列”标记，才能避免跨公司汇总把缺数当成零预收）</span>。[^crwv-q2]<sup>，</sup>[^crwv-10k]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-## 电话会原话定位与价格隔离核查 {#nb-i01-transcript-firewall}
+## 电话会里的计划与实际交付 {#nb-i01-transcript-firewall}
 
 除正式财务报表外，业绩电话会问答是捕捉产能交期、涨价阻力与客户心态变化的重要窗口。可管理层在口头表达里常常夹杂修饰与远期愿景，Agent 摘要一不小心就会把“我们正在筹划 2027 年爬坡的新产线”浓缩成“新增产能已开始贡献营收”。
 
-让电话会材料安全进入研究流程，需要过两道闸门：第一道是**原话与时态核验**——每条电话会摘录必须保留逐字原话、发言人职位、明确的时态标签（区分“已确认交付”、“在建爬坡”与“远期意向”），并标明它能否在 10-Q 预付款、资本开支或采购承诺里找到报表印证（例如核查 CAT 1.5 GW 发动机扩产计划尚处起步爬坡阶段，并未在当季完成交付）；第二道是**价格污染隔离检查**——在把 Agent 整理的简报与反方钢人初稿交给研究者定权重之前，程序与人工先扫除所有混入正文的卖方目标价、估值倍数变化、资金流猜测及近期股价涨跌幅表述，只留纯非价格一手事实。
+假设管理层在 5 月的电话会上说，客户已预付首款，设备预计 9 月交付。到了 10 月，我们再翻出这句话，能确定的仍是管理层在 5 月作过什么说明。要回答设备到底交了没有，得找后来的记录。
 
-<figure class="flow-figure" id="nb-i01-gate-fig">
-<div class="ff-head"><p class="ff-title">电话会原话核验与入权前价格隔离清洗门</p><span class="ff-sub">先锁死原话时态与报表勾稽，再剔除价格信号污染，才能把干净材料交给权重与跨表环节</span></div>
-<div class="nb-fig-stage">
-<div class="nb-flow-4">
-  <div class="nb-step">
-    <p class="nb-step-title">原始口头与公开文本</p>
-    <ul class="nb-step-list">
-      <li>Reg FD 业绩电话会、投资者日与 8-K 简报</li>
-      <li>上下游同行口径对比</li>
-    </ul>
-  </div>
-  <span class="nb-arrow" aria-hidden="true"></span>
-  <div class="nb-step is-core">
-    <p class="nb-step-title">闸门一：原话与时态</p>
-    <ul class="nb-step-list">
-      <li>1. 逐字原话＋发言人职位 · 区分已交付／在建／意向</li>
-      <li>2. 核对 10-Q 预收或采购</li>
-    </ul>
-    <p class="nb-step-foot" style="color:#145343">防远期规划混成即期业绩</p>
-  </div>
-  <span class="nb-arrow" aria-hidden="true"></span>
-  <div class="nb-step is-risk">
-    <p class="nb-step-title">闸门二：价格清理</p>
-    <ul class="nb-step-list">
-      <li>✕ 剥离卖方目标价、近期涨跌叙事与倍数扩张点评</li>
-    </ul>
-    <p class="nb-step-foot" style="color:#b5483a">守住非价格权重红线</p>
-  </div>
-  <span class="nb-arrow" aria-hidden="true"></span>
-  <div class="nb-step is-solid-core">
-    <p class="nb-step-title">洁净事实包</p>
-    <p class="nb-step-text">入路径权重 · 入反方钢人 · 入跨表对账</p>
-  </div>
+<figure class="flow-figure nc-fig " id="nb-i01-gate-fig" aria-labelledby="nb-i01-gate-fig-head">
+<div class="ff-head"><p class="ff-title" id="nb-i01-gate-fig-head">九月已经过去，设备交了吗？</p><span class="ff-sub">以下为虚构的项目记录</span></div>
+<div class="nc-rows">
+<div class="nc-row"><strong>5 月电话会</strong><span>管理层预计 9 月发货</span><b>当时的计划</b></div>
+<div class="nc-row"><strong>9 月出库单</strong><span>同一批设备已运出</span><b>厂商已发货</b></div>
+<div class="nc-row"><strong>10 月客户公告</strong><span>设备仍在调试</span><b>尚待验收</b></div>
 </div>
-</div>
-<figcaption>先验原话时态、再清价格污染，能保证交给研究者和反方钢人论证的每一条线索都既真实可溯，又不夹带盘面情绪。</figcaption>
+<figcaption>若约定验收后才付尾款，出库单可以证明发货，不能替客户确认验收。</figcaption>
 </figure>
 
-至此，单家公司从 SEC 原件抽取、程序复算、质量标定到电话会清洗的人机协作规矩全部立稳。下一篇[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)将把这套分工一次性扩展到整条上下游产业链，用几十份财报织成客观的跨公司对账网，最后在[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/)完成全书收束。
+接下来，我们把客户和供应商的账放在一起读。客户列出的预付款，能不能在供应商的账上找到对应的合同负债？[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)从这类问题展开。
 
 [^sec-ixbrl]: U.S. Securities and Exchange Commission，[Inline XBRL Structured Data Overview](https://www.sec.gov/structureddata/inline-xbrl)，2026-12-02 查阅，关于机读 XBRL 标签与人读财务报表统一披露及 EDGAR 数据核对的官方规范。
 [^unh-q3]: UnitedHealth Group Incorporated，[Q3 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm)，2026-11-03 提交，复杂医疗保险分部消抵与准备金附注结构。
@@ -216,7 +189,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线卷七开篇 NB-I01《Agent 协作分工：机制判断与事实核对》，承接 NB-A05 价格防火墙、NB-E06 盈利质量与 NB-F06 对手盘复核，为 NB-I02 跨公司三表对账与 NB-J03 前向复盘确立人机与程序分工底盘。全篇分四节：一、三方协作边界（#nb-i01-triad-boundary）：厘清研究者（提出决定性问题、商业机制推理、非价格权重与仓位主权）、Agent（广谱扫描 SEC 原件、抽取表外附注、定位电话会原话与起草反方钢人初稿）与确定性程序（提交日截断、Inline XBRL 解析、三表恒等式与权重闭合复算）的职责划分，拒把商业判断交给死板量化公式，也拒让语言模型凭记忆裸算比率。二、结构化三层底稿（#nb-i01-layered-dossier）：以切换图对比“直接让 Agent 裸写综合投研报告”（引发 UNH 附注幻觉、CAT 铁路分部重分类误读为剥离、NVDA 漏抓 341.43 亿美元流动有价债）与“一手原件摘录层＋程序验算层＋机制判断层”三层分离流水线。三、截止日冻结与五档披露质量标记（#nb-i01-cutoff-quality）：严格按 SEC 文件公开提交日（filing_date）而非会计期末截断防后见穿越，并建立直接申报、口径代理（CRWV 61.8 亿 vs 75.13 亿短债）、年度／滚动折算（CRWV 67% vs 36% 频率差）、重分类断点（CAT 铁路调入 RI）与未单列披露（未知绝不补零）五档质量标记。四、电话会原话定位与价格隔离核查（#nb-i01-transcript-firewall）：要求电话会摘录绑定逐字引文、发言人、已交付／在建／意向三态标签及 10-Q 报表勾稽，并在提交研究者定权重前清理混入文本的卖方目标价、倍数点评与涨跌叙事，衔接到 NB-I02。
+从客户预付款与供应商交货计划出发，说明研究者、Agent 与计算程序怎样协作。把原文、日期和口径放到计算旁边，区分计划、发货和验收，说明哪些判断需要新的材料才能成立。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -324,7 +297,7 @@ This is reference material for the learner's current request. Use the supplied e
 - [SEC Final Rule Release No. 33-7881：Selective Disclosure and Insider Trading（Regulation FD & Rule 10b5-1）](https://www.sec.gov/rules/final/33-7881.htm): 美国证监会（SEC）公平披露规则（Regulation FD）与 10b5-1 预先交易计划规则终稿，界定上市公司重大非公开信息的对称公开要求及高管按预设 10b5-1 计划减持的监管边界。
 - [NVIDIA Corporation：FY2027 Q2 Form 10-Q（截至 2026-07-26）](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm): NVIDIA 2027 财年第二季度 Form 10-Q（2026-08-26 提交 SEC）：披露表外担保合计 1,085 亿美元（含 1,050 亿美元 Portsmouth 担保与 35 亿美元 AI 云租赁担保）、额外云协议与第三方租赁承诺 560 亿美元、供应与产能承诺 2,790 亿美元，以及现金及等价物 224.43 亿美元加流动有价债务证券 341.43 亿美元（合计 565.86 亿美元，净现金 +232.20 亿美元）。
 - [SEC：Inline XBRL Structured Data Overview](https://www.sec.gov/structureddata/inline-xbrl): 美国证券交易委员会（SEC）关于 Inline XBRL 结构化财务申报规范、机读标签与人读原件统一及 EDGAR 检索口径的官方说明。
-- [Caterpillar Inc.：Q2 2026 Form 10-Q（截至 2026-06-30）](https://www.sec.gov/Archives/edgar/data/18230/000001823026000046/cat-20260630.htm): Caterpillar 2026 年第 2 季度 Form 10-Q（2026-08-05 提交 SEC）：配合 Q3 Form 10-Q 核对 Rail 分部重分类与产能重启时态表述，验证对手盘“剥离”误读与裁判修正。
+- [Caterpillar Inc. · Q2 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000046/cat-20260630.htm): 按 Rail 行核查第二季度和上半年的对外销售额。
 - [CoreWeave, Inc.：FY2025 Form 10-K（截至 2025-12-31）](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm): CoreWeave 2025 财年年报（2026-03-02 提交 SEC）：披露年度客户集中度 67.0%，与 2026 年 Q2 Form 10-Q 的 36% 形成年报—季报频率错配除错样本。
 - [UnitedHealth Group Incorporated：Q3 2026 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm): UnitedHealth Group 2026 年第 3 季度 Form 10-Q（2026-11-03 提交 SEC）：用于说明复杂分部与准备金附注研读中逐条回查 SEC 原始披露定位、防范二手摘录失真的核验方法。
 - [Amazon.com, Inc.：2026 年 Q3 Form 10-Q（截至 2026-09-30）](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm): Amazon 2026 年第三季度 Form 10-Q（2026-10-30 提交 SEC）：截至 2026-09-30，现金及有价证券 114,226 M 美元、长期债务面值 180,887 M、融资租赁 17,955 M、融资义务 11,565 M、未归属 RSU 223.3 M 股；披露表外未起租租赁承诺 1,649.2 亿美元、设备与无条件采购承诺 1,596.4 亿美元、TTM 未付 PP&E 变动 +267.8 亿美元，以及 2,988.0 亿美元三级流动性 AI 实验室投资（含 Anthropic 与 OpenAI 优先股及可转债）对应 5,780 亿美元 AWS RPO。
@@ -344,9 +317,9 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Related entries
-- [事实、判断与“价格不进权重”](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)
+- [事实、推算与经营判断](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)
 - [盈利质量与可比口径](https://ou-liu-redsugar.com/zh/notebook/earnings-quality-comparability/)
-- [对手盘分析、四分法拆解与前向更新](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)
+- [估值分歧与证据核查](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)
 - [组合再平衡、持续跟踪与复盘](https://ou-liu-redsugar.com/zh/notebook/portfolio-rebalancing-tracking-review/)
 - [跨公司三表印证与产业链对账](https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/)
-- [事前留档、口径排雷与前向基本面复盘](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/)
+- [事前记录与基本面复盘](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/)

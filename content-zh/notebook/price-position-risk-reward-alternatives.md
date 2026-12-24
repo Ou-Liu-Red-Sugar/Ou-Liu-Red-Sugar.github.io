@@ -1,6 +1,6 @@
 {
-  "title": "价格位置、Risk-Reward 与替代比较",
-  "description": "把当前市价放进已桥接好的普通股路径价值区间，反读市场押注位置与反向交易对手盘立场；说明现价落出全部路径区间时的排查纪律，将 1–3 年终点所得折算为同期限、同币种、含费税的年化条件回报分布，并与 DTB3 短债、国债、企业债与宽基指数基准横向取舍。",
+  "title": "买入价格、持有回报与替代选择",
+  "description": "同一只股票，花 100 美元和 110 美元买入，持有两年的结果差多少？换一笔卖价，再把分红算进去，看看哪一笔还能保本。",
   "layout": "entry",
   "notebookid": "zh-price-position-risk-reward-alternatives",
   "math": true,
@@ -9,202 +9,77 @@
 }
 
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p1">
-<link rel="stylesheet" href="/notebook/price-position/ui.css?v=20261203n">
-<script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
+<link rel="stylesheet" href="/notebook/conditions.css?v=20261224a">
+<link rel="stylesheet" href="/notebook/price-position/ui.css?v=20261224b">
 
-沿着前四篇把路径、折现率、索取权与净股数全部算平后，手里终于握住了每一条经营世界对应的普通股每股价值。到这一步，股票究竟该不该买依然没有答案——只要买入价格一变，同一门生意在未来两年的条件回报与盈亏不对称性就会彻底反转。
+再看[《股票、公司与股价》](/zh/notebook/stocks-company-price/#nb-s01-expectations)里的那笔交易。假设我们各买一股，你花了 100 美元，我花了 110 美元。两人都持有两年，期间每股一共分到 4 美元，最后都以 120 美元卖出。两年后我们手里的钱一样多，回报差了多少？
 
-承接[《事实、判断与“价格不进权重”》](/zh/notebook/facts-judgments-price-firewall/)的受控通道一与上一篇[《索取权桥接、Minsky 融资姿态与普通股所得》](/zh/notebook/claims-bridge-minsky-posture/)输出的每股价值分布，本篇正式打开市场报价：先看现价落在路径标尺的哪一格、初步辨认今天站在对面的交易对手盘，再把 1–3 年终点所得折算为含费税的年化条件回报，同具名现实替代逐档对照。
+## 买入成本与收回的钱 {#nb-f05-price-ruler}
 
-## 价格位置读法与落出区间触发纪律 {#nb-f05-price-ruler}
+我们把收到的分红留作现金，不计利息，也先不考虑税费。
 
-孤立报出一个“目标价 278 美元”用处有限，因为单个期望数字抹平了分叉路径的宽度与尾部。把当前市价直接放进完整的路径价值标尺里，通常能立刻读出两层信息：其一，市价正卡在**哪两条具体路径的价值之间**，也就是二级市场此刻默认定价了怎样的经营兑现程度；其二，市价距离下行底线（如第 10 百分位与显式余量）和上行空间（如第 90 百分位）各自留出了多宽的缓冲。
-
-当现价落在已知路径区间内部时，读法直截了当；真正考验研究纪律的，是**现价彻底落出全部路径上沿或下沿**的极端局面。此时第一反应切忌顺着股价去改路径权重，而应立即触发三步排查清单：先核查算术与附注口径有无硬伤（例如漏算现金或重扣租约），再核查是否漏掉了市场正在交易的一条合法经营路径（呼应共识世界覆盖检验），最后辨认推动价格越界的是不是脱离基本面的结构性资金。
-
-<figure class="flow-figure tex2jax_ignore" id="nb-f05-ruler-fig" data-ff-views>
-<div class="ff-head"><p class="ff-title">现价在路径价值标尺上的位置读法（2026-11-03 截面）</p><div class="ff-switch" role="group" aria-label="切换公司标尺" hidden><button type="button" data-ff-view-choice="amzn" aria-pressed="true">AMZN · 区间偏下</button><button type="button" data-ff-view-choice="cat" aria-pressed="false">CAT · 区间外</button></div></div>
-<div class="nb-fig-stage" data-ff-only="amzn">
-<div class="nb-ruler-box">
-  <div class="nb-ruler-bar">
-    <i class="nb-ruler-zone" style="--start:15.1%;--len:73.8%;--c:#cfe3d8" aria-hidden="true"></i>
-    <i class="nb-wf-mark" style="--x:15.1%;--mark-c:#8f6033" aria-hidden="true"></i>
-    <i class="nb-wf-mark" style="--x:49.4%;--mark-c:#23695a" aria-hidden="true"></i>
-    <i class="nb-wf-mark" style="--x:88.9%;--mark-c:#23695a" aria-hidden="true"></i>
-    <span class="nb-ruler-pin" style="--x:41.9%;--c:#145343"><span class="nb-ruler-tag">现价 $250.69（35.8%）</span></span>
-  </div>
-  <div class="nb-x-ticks" style="margin-block-start:-18px"><span style="--x:15.1%">p10 $154.40</span><span style="--x:49.4%">基准 $277.82</span><span class="is-end" style="--x:94%">p90 $419.97</span></div>
-  <div class="nb-step is-core">
-    <p class="nb-step-text"><strong>区间坐标：</strong>p10 承压底线 $154.40 · 含余量基准 $277.82（p50 $293.30）· p90 顺畅上沿 $419.97。</p>
-    <p class="nb-step-foot" style="color:#22392f">读法：现价落入区间偏下（较含余量基准折价 −$27.13），保留非价格权重不变，优先深挖卖方担忧的折旧与诉讼风险。</p>
-  </div>
+<figure class="flow-figure nc-fig " id="nb-f05-ruler-fig" aria-labelledby="nb-f05-ruler-fig-head">
+<div class="ff-head"><p class="ff-title" id="nb-f05-ruler-fig-head">两年后，每人手里都有 124 美元</p><span class="ff-sub">每人一股，金额均为美元</span></div>
+<div class="nc-rows">
+<div class="nc-row"><strong>你付了 100</strong><span>120 ＋ 4 − 100</span><b>赚 24</b></div>
+<div class="nc-row"><strong>我付了 110</strong><span>120 ＋ 4 − 110</span><b>赚 14</b></div>
 </div>
-</div>
-<div class="nb-fig-stage" data-ff-only="cat" hidden>
-<div class="nb-ruler-box">
-  <div class="nb-ruler-bar" style="background:#faeae7">
-    <i class="nb-ruler-zone" style="--start:4.5%;--len:50.0%;--c:#cfe3d8" aria-hidden="true"></i>
-    <i class="nb-wf-mark" style="--x:27.3%;--mark-c:#23695a" aria-hidden="true"></i>
-    <i class="nb-wf-mark" style="--x:54.5%;--mark-c:#8f6033" aria-hidden="true"></i>
-    <span class="nb-ruler-pin is-edge-r" style="--x:91.8%;--c:#b5483a"><span class="nb-ruler-tag">现价 $623.94（区间外）</span></span>
-  </div>
-  <div class="nb-x-ticks" style="margin-block-start:-18px"><span style="--x:27.3%">加权 $340.20</span><span style="--x:54.5%">常规上沿</span><span class="is-end is-warn" style="--x:96%">+$283.74</span></div>
-  <div class="nb-step is-risk">
-    <p class="nb-step-text"><strong>区间坐标：</strong>跨周期加权 $340.20（λ = 1.00 · g = 2.5%），常规周期上沿未假设永续峰值利润率。</p>
-    <p class="nb-step-foot" style="color:#b5483a">触发纪律：现价落出全部常规路径（+$283.74）→ 先核查分部附注有无漏算，再单列长期景气与主题资金溢价，绝不迎合调权重。</p>
-  </div>
-</div>
-</div>
-<figcaption>点击切换两家实证标尺。Amazon（AMZN）与 Caterpillar（CAT）在同日呈现相反落点，分别指向不同的核查起点与等待纪律。</figcaption>
+<figcaption>持有期内分红合计 4 美元，卖出一股收到 120 美元。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-f05-text-outofrange">对比 Amazon（AMZN）与 Caterpillar（CAT）在 2026 年三季报后的落点，能直观看出“区间内折价”与“区间外越界”的处理差异<span data-text-detail>（AMZN 现价 250.69 美元落在第 35.8 百分位，距含余量基准 277.82 美元留出折价，核查重心放在确认部分服务器 5 年折旧与反垄断诉讼是否被低估；CAT 现价 623.94 美元冲出常规周期上沿，先按排查清单回查 10-Q 分部重分类排除漏算，确认无硬伤后再将大幅正价差交由下一篇拆解给长期发电景气假设、较低稳态折现率与电力主题资金流）</span>。[^amzn-10q-26q3]<sup>，</sup>[^cat-10q-26q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+你比我多赚了 10 美元，恰好是买入时少付的 10 美元。算两年总回报率时，还得把赚到的钱分别除以各自的买入成本。你的回报率是 24%，我的约为 12.7%，相差约 11.3 个百分点。
 
-## 按价格落点初绘反向交易对手盘 {#nb-f05-counterparty-sketch}
+## 卖价和分红的变化 {#nb-f05-counterparty-sketch}
 
-每一笔二级市场成交背后，都有一个按同样价格做反向动作的对手盘。只要把现价与独立推算的路径中枢摆在同一把标尺上，对手盘的站位与核心诉求立刻浮出水面——而这正是把单票估值过渡到下一篇完整四步拆解的桥梁。
+站在买入那天，买价已经定了，两年后能卖多少钱、期间能分到多少红利还不知道。假如最后每股只能卖 100 美元，分红仍有 4 美元，你还赚了 4 美元，我却亏了 6 美元。
 
-具体来看，价格落点会对应三类截然不同的反向对手盘情景，每一类都需要先分清对面站的是**基本面分歧者**还是受规则约束的**结构性资金**：
+要是能拿足 4 美元分红，你卖到 96 美元就能收回本金，我得卖到 106 美元。分红每少 1 美元，保本所需的卖价就得再高 1 美元。
 
-<figure class="flow-figure" id="nb-f05-counterparty-fig">
-<div class="ff-head"><p class="ff-title">由价格位置初绘反向对手盘：三类落点与两类资金动机</p><span class="ff-sub">先识别对面是谁、凭什么交易，再进入完整钢人论证与四步价差闭合</span></div>
-<div class="nb-fig-stage">
-<div class="nb-cols-3">
-  <div class="nb-step is-core">
-    <p class="nb-step-title">现价 ＜ 底稿中枢（卖方对手盘）</p>
-    <ul class="nb-step-list">
-      <li><strong>基本面卖方：</strong>押注毛利下台阶、折旧吃掉现金流或监管重罚</li>
-      <li class="is-warn"><strong>结构性卖方：</strong>剔除负 FCF 筛选、无回购期 RSU 供给、季度止损</li>
-    </ul>
-    <p class="nb-step-foot" style="color:#145343;font-weight:700">代表：AMZN 折价区</p>
-  </div>
-  <div class="nb-step is-warn">
-    <p class="nb-step-title">现价 ≈ 底稿中枢（双向对手盘）</p>
-    <ul class="nb-step-list">
-      <li><strong>表象：</strong>价差极窄，看似达成共识</li>
-      <li><strong>盲区：</strong>“同价不同梦”——高盈利配高折现率与低盈利配低折现率碰出同一现价</li>
-    </ul>
-    <p class="nb-step-foot" style="color:#8f6033;font-weight:700">动作：仍需核查驱动分歧</p>
-  </div>
-  <div class="nb-step is-risk">
-    <p class="nb-step-title">现价 ＞ 底稿中枢（买方对手盘）</p>
-    <ul class="nb-step-list">
-      <li><strong>基本面买方：</strong>押注周期永久上移、新赛道放量且折现参数下移</li>
-      <li class="is-warn"><strong>结构性买方：</strong>主题 ETF 资金流入、指数被动配置、无价限加速回购</li>
-    </ul>
-    <p class="nb-step-foot" style="color:#b5483a;font-weight:700">代表：CAT 溢价区</p>
-  </div>
-</div>
-</div>
-<figcaption>把“对面是不是因为制度限制在交易”先单列出来，既防把被动抛压错当成基本面坍塌，也防把主题拥挤错当成长期盈利护城河。</figcaption>
-</figure>
+## 两年总回报与年化回报 {#nb-f05-annualized-rr}
 
-区分基本面分歧与结构性资金，直接决定接下来该问什么问题。如果卖方主要是因为某家公司处于重资本扩产期、当期自由现金流转负而触碰了某些基金的红线被迫卖出，只要资产负债表与融资窗口稳健，这种供给错位反而可能留出赔率；反之，如果卖方手里握着真实的客户流失或折旧悬崖线索，表面便宜的折扣就可能是估值陷阱。完整的反方钢人论证与序贯价差闭合，会在下一篇[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)展开。
-
-## 同期限年化条件回报与价格滑块推演 {#nb-f05-annualized-rr}
-
-看清价格位置后，要把“现价折价 10%”翻译成可以跨资产横向对比的**年化条件回报分布**。实务里最常踩错的一步，是拿“今日折现后的内在价值 \(V_0\) 直接除以现价 \(P_0\)”再开 \(T\) 次方——这种算法漏掉了 \(T\) 年持有期间原本就包含在折现率 \(r\) 里的复利积累。
-
-正确口径应把每条路径滚动至未来 \(T\) 年的终点普通股价值 \(V_{T,i}\)，加上期间实得税后净分红 \(D_{\text{net},i}\)，再相对含买入价差与佣金的实际建仓成本 \(P_0(1 + c_{\text{buy}})\) 折算同期限、同币种的年化复利回报；同时必须对两项现实摩擦留出安全折算：一是**估值收敛系数 \(\theta \in [0, 1]\)**——如果缺乏硬催化剂（如大额回购注销、分拆或周期反转兑现），市场未必在 24 个月内 100% 填平折价，无催化剂的深度价值股应将终点市价按 \(P_{T,i} = P_0 + \theta(V_{T,i} - P_0)\)（例如取 \(\theta = 0.5\)）或拉长收敛期折算，防止把“慢修复”高估成年化暴利；二是**税后不对称与几何复利视角**——在美股等应税账户中，盈利须缴资本利得税，而净资本亏损在全额冲抵同类资本利得后，每年抵扣普通所得存在上限（免税退休账户或免征个人股票利得税的辖区则无此不对称）；此外，大幅回撤对单路径复利（对数效用 \(\mathbb{E}[\ln(1+R)]\)）的伤害远大于同等幅度的算术均值收益：[^irs-tc409]
+回到你花 100 美元买入、两年后手里有 124 美元的例子。假如这笔钱每年都按同一个比率 \(r\) 增长，\(r\) 取多少，才能让 100 美元恰好在两年后变成 124 美元？
 
 \[
-\text{CAGR}_i(P_0) = \left(\frac{V_{T,i} + D_{\text{net},i}}{P_0(1 + c_{\text{buy}})}\right)^{1/T} - 1
+100(1+r)^2=124,\qquad r=\sqrt{124/100}-1\approx11.36\%.
 \]
 
-<span data-text-versions id="nb-f05-text-rollforward">照这条公式算下来，哪怕现价 \(P_0\) 恰好等于今日内在价值 \(V_0\)，只要公司按预期路径兑现且估值未恶化，持有 \(T\) 年的税前期望回报就约等于折现率 \(r\) 本身，而非 0%<span data-text-detail>（以无现金分红、稳态折现率 \(r = 7.94\%\) 的 AMZN 教学分布为例：若某条路径今日折现值为 \(V_0\)，两年后未扭曲的终点价值约为 \(V_2 = V_0 \times 1.0794^2 \approx 1.1651\,V_0\)。因此按今日中枢 278 美元买入时，扣 0.05% 大盘建仓价差后的两年加权年化约为 +7.9%（低／零佣金时代美股高流动大盘股买卖价差极窄；若涉及跨境换汇、非美市场印花税或中小盘滑点，可把 `c_buy` 相应调高至 0.2%–0.5%）。只有在买价低于 278 美元、额外叠加估值回归收益时，年化回报才会显著甩开折现率与企业债门槛。若涉及跨境持仓或美国应税账户，还须换算至账户主币种，并按 IRS Publication 550 与 Topic 409 区分短期与长期利得税率）</span>。[^irs-pub550]<sup>，</sup>[^irs-tc409]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-f05-text-a">这个固定的年增长率就是这笔投资的年化回报率<span data-text-detail>。期末的 124 美元包括卖股款和一直留在手里的分红。如果中途把分红取走另作他用，就要按每笔钱收付的日期另算回报</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>为什么不能把 24% 除以二？按每年 12% 算，第一年末就有 112 美元。第二年，连前一年赚到的 12 美元也能再赚 12%，到第二年末就有 125.44 美元，比手里的钱多了 1.44 美元。
 
-滑动下方买入价格，或直接点选预设价位，观察同一组路径分布下各分支 2 年期年化回报、对手盘站位以及相对无风险短债（`DTB3`）与投资级企业债（`DBAA`）的超额利差如何同步重排：
+把图里的买价调到 104 美元，再调到 124 美元。两种卖价下，各在哪个买价刚好保本？再看看同一笔钱如果每年增长 5%，两年后能有多少。
 
-<figure class="flow-figure f05-sim tex2jax_ignore" id="nb-f05-slider-fig" data-f05-sim>
-<div class="ff-head"><p class="ff-title">价格位置、2 年期年化条件回报与对手盘站位推演器</p><span class="ff-sub">教学分布锚定 AMZN 折现框架（r = 7.94%、零分红、0.05% 低佣大盘价差，θ = 1.0，含余量今日中枢 $278）</span></div>
-<div class="f05-controls">
-  <label for="nb-f05-price-in">假设买入价 <output for="nb-f05-price-in" data-f05-price-out>$250</output></label>
-  <input id="nb-f05-price-in" type="range" min="150" max="410" step="2" value="250" aria-valuetext="250 美元，位于承压与中枢之间，算术年化 +13.8%，对数复利 +11.3%" disabled>
-  <div class="f05-presets" hidden>
-    <button type="button" data-f05-preset="190">$190</button>
-    <button type="button" data-f05-preset="250" aria-pressed="true">$250</button>
-    <button type="button" data-f05-preset="278">$278</button>
-    <button type="button" data-f05-preset="340">$340</button>
-    <button type="button" data-f05-preset="390">$390</button>
-  </div>
+<figure class="flow-figure nc-fig f05-sim tex2jax_ignore" id="nb-f05-slider-fig" aria-labelledby="nb-f05-slider-fig-head" data-f05-sim>
+<div class="ff-head"><p class="ff-title" id="nb-f05-slider-fig-head">买价变动时，两笔投资各赚多少？</p><span class="ff-sub">持有两年，每股累计分红 4 美元</span></div>
+<div class="f05-input"><label for="nb-f05-price-in">每股买价</label><output for="nb-f05-price-in" data-f05-price>100 美元</output></div>
+<input id="nb-f05-price-in" type="range" min="70" max="140" step="1" value="100" disabled>
+<div class="f05-presets" role="group" aria-label="选择买价（美元）"><button type="button" data-f05-preset="100" disabled aria-pressed="true">100</button><button type="button" data-f05-preset="104" disabled aria-pressed="false">104</button><button type="button" data-f05-preset="110" disabled aria-pressed="false">110</button><button type="button" data-f05-preset="124" disabled aria-pressed="false">124</button></div>
+<div aria-live="polite" aria-atomic="true">
+<div class="f05-case" data-f05-cash="124" style="--f05-span: 26.66667%">
+<div class="f05-label"><strong>卖价 120 ＋ 分红 4</strong><span>合计 124 美元</span></div>
+<div class="f05-track" aria-hidden="true"></div>
+<div class="f05-result"><span>盈亏 <b data-f05-net>+24 美元</b></span><span>年化 <b data-f05-rate>+11.4%</b></span></div>
 </div>
-<div class="f05-ruler" aria-hidden="true">
-  <div class="f05-ruler-track">
-    <div class="f05-ruler-band"></div>
-    <div class="f05-tick" style="left:17.3%"><span>承压 $195</span></div>
-    <div class="f05-tick" style="left:49.2%"><span>中枢 $278</span></div>
-    <div class="f05-tick" style="left:84.6%"><span>上行 $370</span></div>
-    <div class="f05-pin" data-f05-pin style="left:38.5%"><span class="f05-pin-tag" data-f05-pin-tag>现价 $250</span></div>
-  </div>
+<div class="f05-case" data-f05-cash="104" style="--f05-span: 4.44444%">
+<div class="f05-label"><strong>卖价 100 ＋ 分红 4</strong><span>合计 104 美元</span></div>
+<div class="f05-track" aria-hidden="true"></div>
+<div class="f05-result"><span>盈亏 <b data-f05-net>+4 美元</b></span><span>年化 <b data-f05-rate>+2.0%</b></span></div>
 </div>
-<div class="f05-rows">
-  <div class="f05-row" data-f05-path="up">
-    <div class="f05-path-name"><strong>上行 · 积压顺畅兑现</strong><small>今日 V₀ $370 → 2 年终点 $431.1</small></div>
-    <div class="f05-num">权重 30%</div>
-    <div class="f05-num">2 年年化</div>
-    <div class="f05-bar-cell"><div class="f05-bar-track"><div class="f05-bar-zero"></div><div class="f05-bar-fill" data-f05-bar style="left:44%;width:31.8%;background:#145343"></div></div><span class="f05-cagr-val is-pos" data-f05-cagr>+31.3%</span></div>
-  </div>
-  <div class="f05-row" data-f05-path="mid">
-    <div class="f05-path-name"><strong>中枢 · 折旧前置消化</strong><small>今日 V₀ $285 → 2 年终点 $332.1</small></div>
-    <div class="f05-num">权重 40%</div>
-    <div class="f05-num">2 年年化</div>
-    <div class="f05-bar-cell"><div class="f05-bar-track"><div class="f05-bar-zero"></div><div class="f05-bar-fill" data-f05-bar style="left:44%;width:15.4%;background:#145343"></div></div><span class="f05-cagr-val is-pos" data-f05-cagr>+15.2%</span></div>
-  </div>
-  <div class="f05-row" data-f05-path="stress">
-    <div class="f05-path-name"><strong>承压 · 利润率与融资收窄</strong><small>今日 V₀ $195 → 2 年终点 $227.2</small></div>
-    <div class="f05-num">权重 20%</div>
-    <div class="f05-num">2 年年化</div>
-    <div class="f05-bar-cell"><div class="f05-bar-track"><div class="f05-bar-zero"></div><div class="f05-bar-fill" data-f05-bar style="left:38.7%;width:5.3%;background:#b5483a"></div></div><span class="f05-cagr-val is-neg" data-f05-cagr>−4.7%</span></div>
-  </div>
-  <div class="f05-row f05-row-rem" data-f05-path="rem">
-    <div class="f05-path-name"><strong>显式余量 · 体制或诉讼下行</strong><small>今日 V₀ $140 → 2 年终点 $163.1</small></div>
-    <div class="f05-num">余量 10%</div>
-    <div class="f05-num">2 年年化</div>
-    <div class="f05-bar-cell"><div class="f05-bar-track"><div class="f05-bar-zero"></div><div class="f05-bar-fill" data-f05-bar style="left:22.8%;width:21.2%;background:#b5483a"></div></div><span class="f05-cagr-val is-neg" data-f05-cagr>−19.2%</span></div>
-  </div>
+<div class="f05-alt"><span>年复利 5% 存放两年</span><b data-f05-alt>110.25 美元</b></div>
 </div>
-<div class="f05-kpis">
-  <div class="f05-kpi"><span class="f05-kpi-label">2 年加权期望年化（税前净摩擦）</span><strong class="f05-kpi-val is-pos" data-f05-wcagr>+13.8% / 年</strong><span class="f05-kpi-sub" data-f05-spread>对数复利 +11.3% · 相对 DTB3 +9.7 pp · DBAA +7.3 pp</span></div>
-  <div class="f05-kpi"><span class="f05-kpi-label">价格落点与对手盘站位</span><strong class="f05-kpi-val is-pos" data-f05-cp>卖方对手盘（折价区）</strong><span class="f05-kpi-sub" data-f05-zone>位于承压与中枢之间</span></div>
-  <div class="f05-kpi"><span class="f05-kpi-label">本步决策提示</span><strong class="f05-kpi-val" style="font-size:12.5px" data-f05-action>条件回报显著跨过 DTB3 与 DBAA，进入对手盘深挖</strong><span class="f05-kpi-sub">切换至 $390 可见区间外触发规则</span></div>
-</div>
-<figcaption>静默默认显示 $250 读数（按 θ = 1.0 完全收敛演示；无脚本与打印完整保留）。上方主值按算术期望终点折算，副栏同步给出对数复利期望折算值以暴露左尾拖累；向左拉至 $190 时连承压路径均转正（+9.3%/年），向右越过 $370 后触发遗漏核查。</figcaption>
+<figcaption>竖线表示保本。横条向右表示盈利，向左表示亏损，长短按每股盈亏金额绘制。</figcaption>
 </figure>
+<script src="/notebook/price-position/ui.js?v=20261224b" defer></script>
 
-把滑块从 190 美元拉到 390 美元，能一眼看出**上行凸性与下行底线**怎样被价格重塑：在 250 美元处，只要不撞上 10% 极端余量，承压路径两年累计回撤不过个位数，而中枢与上行分支分别给出 15% 与 31% 的年化空间；一旦追涨到 340 美元以上，中枢分支立刻翻负，买方实质上只剩三成权重的单一上行剧本能跑赢企业债，赔率结构完全倒挂。
+现在倒过来算。假如你希望这 100 美元能赚到 5% 的年化回报，两年后手里就要有 \(100\times1.05^2=110.25\) 美元。扣掉已经收到的 4 美元分红，卖出这一股还要拿到 106.25 美元。
 
-## 横向对照现实替代：建仓还是持短债等待 {#nb-f05-alternatives-hurdle}
+## 同一笔钱的其他去处 {#nb-f05-alternatives-hurdle}
 
-算出单只股票的年化条件回报分布后，不能只在“正收益还是负收益”里打转，而要把它放进投资人当天真正买得到的**现实替代阶梯**里比划——呼应[《复利、通胀与机会成本》](/zh/notebook/compounding-inflation-opportunity-cost/)确立的机会成本尺子。对美元投资账户而言，手头的现金至少摆着五级无需承担单票经营风险的公开去处：
+为什么偏偏选 5%？假设这 100 美元还可以买一张两年期的零息债券，发行人约定两年后一次兑付 110.25 美元。只要发行人如约付款，持有到期就能拿到这笔钱。再看你花 100 美元买入、又以 100 美元卖出的那一股。算上分红，你虽然赚了 4 美元，两年后手里的钱却比买债券少了 6.25 美元。
 
-<figure class="flow-figure" id="nb-f05-alternatives-fig">
-<div class="ff-head"><p class="ff-title">2026-11 截面现实替代收益阶梯与单票进攻过关区</p><span class="ff-sub">公开美元同币种年化基准（0%–15% 同标尺）：单票须扣税费与保护成本后显著跨过宽基</span></div>
-<div class="nb-fig-stage">
-<div class="nb-wf">
-  <div class="nb-wf-row"><span class="nb-wf-lbl">DTB3（3M 短债）</span><span class="nb-wf-meta"><strong>4.10%</strong><span>零久期待命底座</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:27.33%;--bar-c:#23695a"></i></div></div>
-  <div class="nb-wf-row"><span class="nb-wf-lbl">DGS2 / DGS10</span><span class="nb-wf-meta"><strong class="is-ink">4.61%—4.98%</strong><span>2–10 年国债</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:33.20%;--bar-c:#518778"></i></div></div>
-  <div class="nb-wf-row"><span class="nb-wf-lbl">DAAA / DBAA</span><span class="nb-wf-meta"><strong class="is-warn">5.98%—6.47%</strong><span>优先受偿企业债</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:43.13%;--bar-c:#c2925e"></i></div></div>
-  <div class="nb-wf-row"><span class="nb-wf-lbl">S&amp;P 500 稳态</span><span class="nb-wf-meta"><strong class="is-warn">8.09%</strong><span>分散宽基基准</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:53.93%;--bar-c:#8f6033"></i></div></div>
-  <div class="nb-wf-row"><span class="nb-wf-lbl">单票进攻候选区</span><span class="nb-wf-meta"><strong>＞12%</strong><span>跨过宽基＋保护税费</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:53.93%;--bar-c:#d4dfd9"></i><i class="nb-wf-bar" style="--start:53.93%;--len:26.07%;--bar-c:#145343"></i></div></div>
-  <p class="nb-step-foot" style="margin-top:2px">本截面下落在 5%–9%（相对当期宽基利差偏薄）多属灰区，宜留短债或宽基等待。</p>
-</div>
-</div>
-<figcaption>口径：FRED 2026-10-29 国债与 Moody's 企业债收益率、Aswath Damodaran 2026-11 S&amp;P 500 隐含 ERP（3.92%）及 BIL／VOO 公开招募说明书。</figcaption>
-</figure>
+如果换成 13 周的美国短期国债，第一张到期以后，离卖出股票的日子还早，这笔钱接下来怎么放？<span data-text-versions id="nb-f05-text-b">在 TreasuryDirect 上可以预先安排七次续投，连同第一期，按每期 13 周算共 104 周，约两年。后面七期的买价要等各次拍卖结束才知道，今天还不能锁定这七期的收益率<span data-text-detail>。短期国债按面值或折价发行，到期按面值兑付。FRED 的 DTB3 是三个月期美国短期国债的二级市场贴现率，按面值和一年 360 天折算。算单期持有回报率时，要把面值与买价之差除以实际买价，不能把 DTB3 直接代进两年复利公式</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>要和持股两年比较，还得把最后一次兑付和卖出股票的日期对齐，并把每次续投剩下的现金也算进去。[^bills]<sup>，</sup>[^reinvest]
 
-把单只股票摆到这五级阶梯旁，许多看似“便宜 10%”的买点会立刻露怯。既然持有 3 个月美国国库券或短期国债 ETF（SPDR Bloomberg 1–3 Month T-Bill ETF，BIL）几乎无需承受久期与信用波动就能拿到约 4% 的正票息[^fred-dtb3]<sup>，</sup>[^bil]，买进一篮子高度分散的标普 500 指数基金（如 Vanguard S&P 500 ETF，VOO）也能在同截面隐含约 8.1% 的长期回报[^damodaran-erp]<sup>，</sup>[^voo-prospectus]，一只承担着单家企业折旧、诉讼与融资尾部的个股，如果预期年化只比国债多出两三个百分点，根本不值得动用稀缺的风险预算。
+回到那张假设的两年期债券。股票卖到 106.25 美元，加上 4 美元分红，刚好赶上这张债券的到期款。要判断每股能不能分到 4 美元，可以从客户回款查起，看看公司支付经营开支、完成必要的再投资和偿还到期债务后还剩多少现金，再对照股数变化和公司的分红决定。
 
-需要留意利率体制的迁移：2026-11 截面的 `DTB3` 约 4.1% 提供了正实际票息，等待现金不至于白白贬值；若处在 2010–2021 年那样的零利率或负实际利率时期，长期满仓停在短债会持续折损购买力并踏空复利，默认等待底座应向核心宽基指数偏移，个股出手门槛始终看**相对当期基准的超额利差**而非写死的绝对数字。
+至于两年后有没有人肯出 106.25 美元买下这一股，我们从买入时的回报要求里找不到答案。若买家按利润给公司估价，就要看公司届时每股能赚多少，买家又愿意为每一美元利润付多少钱。下一篇[《估值分歧与证据核查》](/zh/notebook/counterparty-analysis-firewall/)接着看这两项判断各有什么依据。
 
-因此，**“算完以后选择不买、继续停在当期合适的低风险或宽基替代里等更好价格”本身就是完整的研究产出**。只有当个股同时满足三项条件——年化期望显著跨过现实替代、下行底线贴合资金期限与持有能力（衔接[《亏损、波动与持有能力》](/zh/notebook/loss-volatility-holding-capacity/)），且上行不对称性足以覆盖后续保护与税费摩擦——才值得推进到单票研究的最后一步：进入[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)，让站在盘面对面的反向交易方把我们可能漏掉的硬伤全部摊在桌上。
-
-<script src="/notebook/price-position/ui.js?v=20261203c" defer></script>
-
-[^amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），业务与资产负债底稿用于构建 2026-11-03 截面路径价值分布教学示例。
-[^cat-10q-26q3]: Caterpillar Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交（截至 2026-09-30），对比 2026-11-03 截面 623.94 美元市价与 340.20 美元跨周期加权估值。
-[^irs-tc409]: Internal Revenue Service，[Tax Topic No. 409: Capital Gains and Losses](https://www.irs.gov/taxtopics/tc409)，2026-12-02 查阅，短期与长期资本利得持有满一年门槛与税率分层。
-[^irs-pub550]: Internal Revenue Service，[Publication 550: Investment Income and Expenses](https://www.irs.gov/publications/p550)，投资利息、分红与资本利得计税规则。
-[^fred-dtb3]: Federal Reserve Bank of St. Louis FRED，[3-Month Treasury Bill Secondary Market Rate（DTB3）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2007-01-01&coed=2026-10-31)（2026-10-29 贴现率 4.00%，票息等价 4.097%），及同期 [DGS2（4.61%）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2007-01-01&coed=2026-10-31)、[DGS10（4.98%）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2007-01-01&coed=2026-10-31)、[DAAA（5.98%）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DAAA&cosd=2007-01-01&coed=2026-10-31)与 [DBAA（6.47%）](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DBAA&cosd=2007-01-01&coed=2026-10-31)。
-[^bil]: State Street Global Advisors，[SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）摘要招募说明书](https://www.sec.gov/Archives/edgar/data/1064642/000119312525256752/d50862d497k.htm)，2025-10-31。
-[^damodaran-erp]: Aswath Damodaran，[Implied Equity Risk Premium（November 2026）](https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPNov26.xlsx)，NYU Stern，S&P 500 指数隐含股权风险溢价（3.92%，配合稳态无风险率 4.1725% 得出 8.0925% 宽基基准）。
-[^voo-prospectus]: The Vanguard Group，[Vanguard S&P 500 ETF（VOO）Summary Prospectus](https://www.sec.gov/Archives/edgar/data/36405/000003640526000183/f44783d1.htm)，低费率宽基股票替代参照。
+[^bills]: TreasuryDirect，[Treasury Bills](https://treasurydirect.gov/marketable-securities/treasury-bills/) 与 [Understanding Pricing and Interest Rates](https://treasurydirect.gov/marketable-securities/understanding-pricing/)，短期国债的期限、兑付与贴现定价。FRED，[3-Month Treasury Bill Secondary Market Rate, Discount Basis（DTB3）](https://fred.stlouisfed.org/series/DTB3)。
+[^reinvest]: TreasuryDirect，[Reinvesting a Marketable Security](https://treasurydirect.gov/marketable-securities/reinvesting-a-marketable-security/)，关于 13 周国债的续投安排。

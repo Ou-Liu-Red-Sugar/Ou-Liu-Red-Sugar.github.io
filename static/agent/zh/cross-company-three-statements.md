@@ -2,7 +2,7 @@
 
 把单家公司的三张财务报表扩展为产业链跨公司对账网络：按利润传导、资产负债存量、现金流筹资与跨表勾稽四层组织多主体关系，守住存量流量分离、缺失不补零与披露时点三道数据纪律，并以 2026 年 AI 资本开支链条演示领先滞后背离、美元规模加权与系统性资金裂痕识别。
 
-Entry: zh-cross-company-three-statements | Node: NB-I02 | Language: zh | Editorial revision: 2026-11-29
+Entry: zh-cross-company-three-statements | Node: NB-I02 | Language: zh | Editorial revision: 2026-12-24
 
 [网页原文](https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/cross-company-three-statements.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
@@ -25,7 +25,7 @@ Entry: zh-cross-company-three-statements | Node: NB-I02 | Language: zh | Editori
 
 ## 从单家财报到跨公司四层对账网 {#nb-i02-four-statements}
 
-搭建跨公司产业图景时，首先要管住“替各家公司自动算命”的冲动：跨公司网络只记录可核对的财务读数、业务上下游方向与传导时滞，不存放主观目标价，也不做“下游预算砍 20% 就把所有供应商收入自动减 20%”的机械外推——因为不同环节的议价权、在手积压与客户多元度截然不同，具体影响仍需回到单家公司的业务模型里独立推算。
+假设一家云服务商把采购预算削减了 20%，它的几家供应商会各少卖多少？已经锁定的采购订单能否取消、这家客户占供应商多大份额、产能能否转给其他客户，都会改变答案。跨公司对账时，我们可以把这些条件和各自的生效日期一起记下。
 
 先用一笔 **两家公司的 100 元跨表对账小账**建立直觉：下游买方甲订购 **100 元**设备，分两步走账——签单预付 **20 元**订金时，甲记预付款 20 元、乙记合同负债（预收款）20 元；设备交付并再付尾款 **80 元**后，甲累计现金资本开支达 100 元，确认设备 100 元并结转预付款 20 元，乙确认收入 100 元并冲销合同负债 20 元。两张报表跨期一对齐，立刻能抓出两类单看一家看不到的异动：其一，若乙声称高增长，公开样本买方的资本开支却没同步涨，须先排除四项良性口径断层——非上市或主权客户采购不在公开样本内、买方资本开支夹带大量内部资本化人工与土建、ASC 842 非现金融资租赁不进买方现金 CapEx 却记为卖方全额收入，以及买方以云租用或订阅形式计入 OpEx 而非 CapEx——排净这四项后仍对不上账，才指向渠道压货或一次性挪移；其二，若乙另替甲担保 **15 元**机房租约，这属于**信用支持**而非现金回流，应单列卖方尾部敞口；若乙向甲注资 **15 元**支持采购，则须追踪实际回流金额并核查合并口径是否重复计数。
 
@@ -34,7 +34,7 @@ Entry: zh-cross-company-three-statements | Node: NB-I02 | Language: zh | Editori
 <span data-text-versions id="nb-i02-text-shard">前三个层面对应大家熟悉的三张财务报表——**利润传导层**追踪终端景气、量价联动与领先滞后指标，**资产负债存量层**清点积压订单、债务到期墙、未起租租约与或有担保，**现金流与筹资层**监测经营现金流、自由现金流及双口径 Minsky 偿债姿态；第四层单独设立**跨表勾稽对账层**，专门把买方的支出与卖方的收款、利润表的应计增长与现金表的真金白银摆到一起核对差额<span data-text-detail>（分置四层之后，Agent 检索与人工复核都能各司其职：查景气拐点看利润传导层的领先订单，查隐性杠杆看资产负债存量层的附注承诺，查断裂风险看现金流层的跑道覆盖，而一旦上下游增速或利润与现金拉出异常裂口，全部在对账层集中亮灯）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 <figure class="flow-figure" id="nb-i02-fig-arch">
-<div class="ff-head"><p class="ff-title">跨公司四层对账结构：从单家三表披露到产业链勾稽</p><span class="ff-sub">只汇总客观披露与结构传导方向，与个股主观估值权重严格隔离</span></div>
+<div class="ff-head"><p class="ff-title">跨公司对账的四类记录</p><span class="ff-sub">对齐交易对象、金额、期间与披露日期</span></div>
 <div class="nb-fig-stage">
 <div class="nb-fork">
   <div class="nb-branches">
@@ -211,7 +211,7 @@ Entry: zh-cross-company-three-statements | Node: NB-I02 | Language: zh | Editori
 <figcaption>与 2001 年 CSCO 供应商融资历史闭环对照：主干流向上游确认收入，回流线标示的担保与循环投资一旦遇下游融资收缩，就会反向转为表内赔付与存货减值。</figcaption>
 </figure>
 
-三环并置后，分散在十几份季报与宏观统计里的发债挤出、表外租约棘轮和上游担保回流便连成同一条传导链，直接提示组合层“哪些持仓正绑在同一根信用绳索上、何时需收紧共同暴露或评估阶段性对冲”。跨公司汇总的数据越多，附注重算与标签漏抓的风险也随之放大，主线收束篇[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/)接着拆解口径排雷与前向复盘闭环。
+把三笔账放到一起看，厂商能不能收回货款，可能也取决于自己替客户担保的贷款能否续上。要是漏掉这条附注，我们就会低估几家持仓之间的联系。下一篇[《事前记录与基本面复盘》](/zh/notebook/forward-review-accounting-traps/)接着看，后来发现一条漏读的附注，该怎样修正原来的判断。
 
 [^nvda-8k]: NVIDIA Corporation，[Form 8-K（2026-08-17 SB Energy / Portsmouth 租赁担保公告）](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm) 及 [Q2 FY2027 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm)，合计 1,085 亿美元长期租赁及云担保上限归属存量或有义务。
 [^avgo-8k]: Broadcom Inc.，[Form 8-K（2026-10-27 SPV 机柜残值担保公告）](https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm)，72.5% SPV 机柜残值支持敞口约 430 亿美元。
@@ -229,7 +229,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Author-supplied scope notes (reference only)
 <author_scope_notes>
-本篇为主线卷七核心篇 NB-I02《跨公司三表印证与产业链对账》，承接 NB-D05、NB-D06、NB-A05 与 NB-M03，讲解如何把单家企业三表分析升级为跨公司产业链全景对账。全篇分四部分：一、跨公司四层对账结构（#nb-i02-four-statements）：按利润传导层、资产负债存量层、现金流与筹资层、跨表勾稽对账层组织几十家上下游企业的一手披露，只记录客观读数与传导时滞，不混入主观目标价。二、三道数据防错纪律（#nb-i02-data-discipline）：区分流量、存量与价格属性（如 NVDA 1,085 亿美元与 AVGO 约 430 亿美元长期表外担保归属存量或有义务），未单列科目严格标记“未披露”而不静默补零，严守原始文件公开披露日防止事后视角穿越。三、三项行业读数校准（#nb-i02-reading-layer）：区分领先、同步与滞后指标的早期背离（如民航客运周转量对航空制造产出、新签合同对完工收入），切开会计重分类与新股基数断点，以及用美元总规模加权替代简单等权平均（6 家买方 7,115.8 亿美元 +94.56% 对 2 家卖方 3,920.7 亿美元 +74.14%，消除等权平均 +44.57 个百分点的虚假警报）。四、AI 资本开支三环对账全景案例（#nb-i02-ai-capex-study）：贯通宏观债市挤出（5 家买方占全美非金融净发债 61.8%）、买方现金缺口与 1.34 万亿美元未起租租赁棘轮，以及卖方预收款与约 1,515 亿美元表外担保回流，衔接组合两层防线预警。
+本篇为主线卷七核心篇 NB-I02《跨公司三表印证与产业链对账》，承接 NB-D05、NB-D06、NB-A05 与 NB-M03，讲解如何把单家企业三表分析升级为跨公司产业链全景对账。全篇分四部分：一、跨公司四层对账结构（#nb-i02-four-statements）：按利润传导层、资产负债存量层、现金流与筹资层、跨表勾稽对账层组织几十家上下游企业的一手披露，对齐交易金额、期间与传导时滞。二、三道数据防错纪律（#nb-i02-data-discipline）：区分流量、存量与价格属性（如 NVDA 1,085 亿美元与 AVGO 约 430 亿美元长期表外担保归属存量或有义务），未单列科目严格标记“未披露”而不静默补零，严守原始文件公开披露日防止事后视角穿越。三、三项行业读数校准（#nb-i02-reading-layer）：区分领先、同步与滞后指标的早期背离（如民航客运周转量对航空制造产出、新签合同对完工收入），切开会计重分类与新股基数断点，以及用美元总规模加权替代简单等权平均（6 家买方 7,115.8 亿美元 +94.56% 对 2 家卖方 3,920.7 亿美元 +74.14%，消除等权平均 +44.57 个百分点的虚假警报）。四、AI 资本开支三环对账全景案例（#nb-i02-ai-capex-study）：贯通宏观债市挤出（5 家买方占全美非金融净发债 61.8%）、买方现金缺口与 1.34 万亿美元未起租租赁棘轮，以及卖方预收款与约 1,515 亿美元表外担保回流，衔接组合两层防线预警。
 </author_scope_notes>
 
 ## Shared notation and writing conventions
@@ -356,8 +356,8 @@ This is reference material for the learner's current request. Use the supplied e
 ## Related entries
 - [上下游分工与利润分配](https://ou-liu-redsugar.com/zh/notebook/value-chain-profit-allocation/)
 - [需求、库存与产能周期](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/)
-- [事实、判断与“价格不进权重”](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)
+- [事实、推算与经营判断](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)
 - [索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)
 - [组合共同暴露、共因上限与两层防线](https://ou-liu-redsugar.com/zh/notebook/portfolio-two-layer-protection/)
 - [Agent 协作分工：机制判断与事实核对](https://ou-liu-redsugar.com/zh/notebook/agent-collaboration-judgment-verification/)
-- [事前留档、口径排雷与前向基本面复盘](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/)
+- [事前记录与基本面复盘](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/)

@@ -1,6 +1,6 @@
 # 资本配置的五条出路、回购价格与管理层激励
 
-NB-E07 · 资本配置、激励与每股结果 · 修订于 2026-12-08
+NB-E07 · 资本配置、激励与每股结果 · 修订于 2026-12-24
 
 留存自由现金流交到管理层手里共有五条出路。Warren Buffett 在 2012 年股东信中概括过配置次序：先满足主业回报高于资本成本的内生扩张，剩余资金在并购、还债、回购与分红之间横向比价，流向风险调整后最能增厚每股内在价值的去处：[^berkshire-2012]，[^mauboussin-capalloc]
 
@@ -54,7 +54,7 @@ ROE / ROIC / ROIIC 与五年资本配置推演器
 
 **杠杆恒等式：ROE ＝ ROIC ＋（债务 ÷ 权益）×（ROIC − 税后债务利率）。把预设切到“③ 借债拉高 ROE 但 ROIC 平庸型”后，试着拖动“财务杠杆”与“利润再投资率”，可以直观看到加杠杆只抬高 ROE、不增加一分经营现金流，而把低回报再投资率降到 0% 反而止住价值毁灭。**
 
-到这里，从三表勾稽、营运资本、盈利质量到回报指标与资本配置已全盘合拢。如何把这份历史体检转成未来路径判断与赔率取舍，接下来进入卷五，先从[《事实、判断与“价格不进权重”》](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)立住证据与报价的防火墙，再沿[《业务路径、关键驱动与余量》](https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/)展开未来经营推演。
+如果一家公司缩短了服务器的预计使用年限，当年多计的折旧，会让股东少拿到同样多的钱吗？卷五的[《事实、推算与经营判断》](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)从 AMZN 年报里的这项调整讲起。
 
 [^berkshire-2012]: Warren Buffett，[Berkshire Hathaway 2012 Shareholder Letter（Dividends 节）](https://www.berkshirehathaway.com/letters/2012ltr.pdf)，资本配置排序与低于内在价值回购原则。
 

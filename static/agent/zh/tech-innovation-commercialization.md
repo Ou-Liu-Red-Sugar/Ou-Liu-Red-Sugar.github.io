@@ -2,7 +2,7 @@
 
 拆解实验室技术突破到股东自由现金流之间的四道现实关卡：客户单位经济（TCO）平价、晶圆良率与电网许可等物理瓶颈、短寿命硬件折旧时钟下的资金低谷，以及多技术路线并行期的一手商业化证据分级。
 
-Entry: zh-tech-innovation-commercialization | Node: NB-D07 | Language: zh | Editorial revision: 2026-11-29
+Entry: zh-tech-innovation-commercialization | Node: NB-D07 | Language: zh | Editorial revision: 2026-12-24
 
 [网页原文](https://ou-liu-redsugar.com/zh/notebook/tech-innovation-commercialization/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/tech-innovation-commercialization.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
@@ -27,7 +27,7 @@ Entry: zh-tech-innovation-commercialization | Node: NB-D07 | Language: zh | Edit
 
 评估一项新技术的商业前景，第一步要把**工程可行**与**经济可采纳**拆开。实验室只关心峰值效率、能量密度或模型准确率能不能刷出新纪录；掏钱买单的企业客户算的是净投资回报账——要么新方案完成单位任务的综合成本（TCO）算赢成熟旧方案，要么新方案能解锁旧方案无法提供的增量收入、临床疗效或监管合规能力，令客户愿意支付更高单价。
 
-开篇[《Agent 时代的基本面投资》](/zh/notebook/investment-returns/)提到的 GE Vernova（GEV）德国 Heilbronn 热电联产订单就是一个鲜活例子：GEV 交付的燃气轮机在工程上早已具备掺烧乃至纯烧氢气的能力，但业主 EnBW（EBK，德国）的项目规划依然先用天然气发电供热，等到 2030 年代周边输氢管网建成且绿氢制取成本降下来之后，再分阶段切换燃料[^gev-order]<sup>，</sup>[^enbw-phases]。设备端“技术就绪”，并不意味着全链条已经跨过商业平价线。
+还记得[开篇的两笔订单](/zh/notebook/investment-returns/)吗？GE Vernova（GEV）为德国 Heilbronn 热电联产项目提供的燃气轮机具备掺氢能力。业主 EnBW（EBK）安排的第一步却是用天然气替换燃煤。什么时候能改用氢气，还要看输氢设施和燃料供应。[^gev-order]<sup>，</sup>[^enbw-phases]
 
 <figure class="flow-figure" id="nb-d07-bridge-fig">
 <div class="ff-head"><p class="ff-title">从技术突破到股东现金流的四道现实关卡</p><span class="ff-sub">任何一关未打通，账面技术领先都只会停留在研发费用或低毛利样机阶段</span></div>
@@ -47,7 +47,7 @@ Entry: zh-tech-innovation-commercialization | Node: NB-D07 | Language: zh | Edit
 
 ## 工程良率与物理卡口：最慢的一环决定放量速度 {#nb-d07-yield-physical}
 
-就算客户愿意签单，新技术放量的速度也不由代码迭代或设计图纸决定，而由整条交付链上**最慢的那处工程与物理卡口**决定。忽略木桶短板的预测，往往会把三五年的分批交付压缩成一年爆发的幻觉。
+客户签了订单，厂商也得等厂房、设备、供电和验收都准备好，才能交付。我们可以把这些工序按时间排开，看看哪一项提前完成，才会让客户更早用上设备。
 
 在半导体与算力基础设施里，这种“快设计撞上慢物理”的约束尤为突出：芯片设计公司每年都能推出新架构，但晶圆制造端既要爬升新节点的晶体管良率，又要排队等待 TSMC（TSM）的 CoWoS 先进封装产能与 ASML Holding（ASML）极紫外光刻系统的装机调试[^tsm-20f]<sup>，</sup>[^asml-20f]；等服务器终于下线运抵园区，数据中心通电投运又撞上高压变压器交期与州级环保排放许可的硬天花板。
 
@@ -138,7 +138,7 @@ Entry: zh-tech-innovation-commercialization | Node: NB-D07 | Language: zh | Edit
 为了不在概念热潮里把愿景当业绩，跟踪一项新技术的商业化进度时，应当把公开材料按含金量严格排成三级证据阶梯：
 
 <figure class="flow-figure" id="nb-d07-ladder-fig">
-<div class="ff-head"><p class="ff-title">技术商业化的一手证据三级阶梯</p><span class="ff-sub">从发布会叙事走向财报科目兑现，每一级对应不同的确定性与路径权重</span></div>
+<div class="ff-head"><p class="ff-title">技术从演示到交付</p><span class="ff-sub">产品演示、客户订单和经营记录各能证明什么？</span></div>
 <div class="nb-fig-stage">
 <div class="nb-flow">
   <div class="nb-step">
@@ -158,7 +158,7 @@ Entry: zh-tech-innovation-commercialization | Node: NB-D07 | Language: zh | Edit
     <p class="nb-step-title">三级 · 复购扩量与单业务毛利转正</p>
     <ul class="nb-step-list">
       <li>首批客户算清 TCO 后主动追加二期，剔除补贴后分部毛利与单位经济转正</li>
-      <li class="is-em">规模摊薄清晰（扩产期 FCF 可暂负）→ 可赋予主权重</li>
+      <li class="is-em">产量提高以后，单位成本是否下降？</li>
     </ul>
   </div>
 </div>

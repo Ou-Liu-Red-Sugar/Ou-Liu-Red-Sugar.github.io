@@ -1,6 +1,6 @@
 {
   "title": "索取权桥接、Minsky 融资姿态与普通股所得",
-  "description": "建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，界定重算边界与禁止重复扣减准则，并说明扣 CapEx 后处于投机或庞氏姿态的公司如何在每条路径显式配置融资节点与窗口分层。",
+  "description": "从一家小厂算起，厘清企业价值里有多少归普通股股东。再看贷款能否按时接续、增发能筹到多少钱，以及老股东手中的每一股会怎样变化。",
   "layout": "entry",
   "notebookid": "zh-claims-bridge-minsky-posture",
   "math": true,
@@ -9,12 +9,13 @@
 }
 
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p1">
+<link rel="stylesheet" href="/notebook/conditions.css?v=20261224a">
 <link rel="stylesheet" href="/notebook/labs/lab-base.css?v=20261203n">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
-两家经营侧企业价值（EV）完全相同的公司，落到普通股每股内在价值时，却可能差出几成。原因出在企业价值与普通股股东之间隔着一整张资产负债表与融资契约：债务本金、融资租赁、金融子公司负债、未起租的长期合约，以及在亏损或扩产期低价增发的股本，都会改写普通股最终分到的份额。
+[上篇咖啡馆的开价](/zh/notebook/value-composition-staged-discount-multiples/)是 125 元。假如这笔钱只买下经营资产，店主另有 25 元贷款要结清，又没有闲钱可以抵债，卖完店、还完款，他手里就只剩下 100 元。
 
-承接[《分部、共同成本与合并》](/zh/notebook/segments-shared-costs-consolidation/)的母子公司拆分、[《债务、融资与现金低谷》](/zh/notebook/debt-financing-cash-troughs/)的到期墙分析，以及上一篇[《价值构成、分阶段折现率与倍数反推》](/zh/notebook/value-composition-staged-discount-multiples/)得出的路径企业价值，本篇将企业价值向普通股的桥接走到底：清点表内外索取权、测算双口径 Minsky 融资姿态，并沿净股数路径核定每股所得。
+换成上市公司，除了借款，我们还得核对租赁、子公司的债务以及已经答应支付的钱。等到算清普通股股东一共能分得多少，还要看届时有多少股一起来分。
 
 ## 从企业价值到普通股：完整索取权清单 {#nb-f04-claims-bridge}
 
@@ -25,15 +26,15 @@
 1. **进净索取权桥（区分债务久期折价与信用折价）**：加回非受限现金及流动有价债务证券；扣除有息债务、融资租赁负债、融资义务、税后退休金及退休后福利义务（OPEB）缺口与优先股、少数股东权益。扣除旧债时必须分清两类公允价值折价：**无风险利率大幅上行造成的久期折价**（例如企业在低息期锁定 2% 票息长债、利率升至 5% 时公允价值降至面值的 89.5%，类似 AMZN 旧低息债），这部分省息现值属于普通股股东的经济红利，应按公允价值扣除或在桥中加回锁息现值，避免用高市场利率折现资产端却按满额面值扣旧债的双重错配；相反，**企业自身信用恶化引发的违约折价**（如高收益债到期收益率 YTM 飙至 15%）在持续经营假设下到期仍须按全额偿本，必须按面值扣除。
 2. **金融子公司单独计价**：工业龙头旗下的金融部门借债对应着客户融资应收款，不能混入制造业净债务。例如 Caterpillar（CAT）旗下 Cat Financial 外部债务达 345.5 亿美元，应按其 54.3 亿美元账面权益独立计价，制造端（MP&E）桥接仅扣自身 7.75 亿美元外部净债务。[^cat-10q-26q3]<sup>，</sup>[^cat-10k-25]
 3. **留在经营流不重扣**：经营租赁、未起租数据中心租约（如 Amazon（AMZN）1,649.2 亿美元，六家核心算力买方合计 1.34 万亿美元）、设备采购承诺与客户预付款，未来会逐期进入营业费用、资本开支或营运资本，不在净债务桥里重复扣减。[^amzn-10q-26q3]
-4. **或有担保单列备忘**：租赁担保与诉讼仅在触发违约的承压路径里折现进桥，基线净债务不预先扣除——例如 NVIDIA（NVDA）1,085 亿美元租赁担保、Broadcom（AVGO）约 430 亿美元残值支持及 Alphabet（GOOGL）剔重后 985 亿美元表外兜底。[^nvda-guarantees]<sup>，</sup>[^avgo-8k]<sup>，</sup>[^googl-10q-26q3]
+4. **或有担保单列备忘**：租赁担保与未决诉讼需核对触发条件和已确认的负债。若假定发生额外赔付，就按付款时间折现，避免与已扣金额重复——例如 NVIDIA（NVDA）1,085 亿美元租赁担保、Broadcom（AVGO）约 430 亿美元残值支持及 Alphabet（GOOGL）剔重后 985 亿美元表外兜底。[^nvda-guarantees]<sup>，</sup>[^avgo-8k]<sup>，</sup>[^googl-10q-26q3]
 
 <figure class="flow-figure" id="nb-f04-bridge-fig">
-<div class="ff-head"><p class="ff-title">从企业价值（EV）到每股普通股的四抽屉桥接规则</p><span class="ff-sub">先按经济归属分流，再沿路径净股数得出普通股每股价值</span></div>
+<div class="ff-head"><p class="ff-title">从企业价值（EV）到每股普通股的四抽屉桥接规则</p><span class="ff-sub">按经济归属分开，再根据在外股数得出普通股每股价值</span></div>
 <div class="nb-fig-stage">
 <div class="nb-fork">
   <div class="nb-step is-core">
     <p class="nb-step-title">经营 EV</p>
-    <p class="nb-step-text">路径经营现金流分阶段折现总和＋非经营投资</p>
+    <p class="nb-step-text">经营现金流分阶段折现总和＋非经营投资</p>
   </div>
   <span class="nb-arrow" aria-hidden="true"></span>
   <div class="nb-branches">
@@ -48,20 +49,20 @@
   </div>
   <span class="nb-arrow" aria-hidden="true"></span>
   <div class="nb-step is-solid-core">
-    <p class="nb-step-title">普通股总权益 ÷ 净股数路径 → 每股内在价值</p>
-    <p class="nb-step-text">净股数＝期初 − 回购 + RSU + 路径融资增发</p>
+    <p class="nb-step-title">普通股总权益 ÷ 期末股数 → 每股内在价值</p>
+    <p class="nb-step-text">净股数＝期初 − 回购 + RSU + 融资增发</p>
     <p class="nb-step-foot">只计一次 · 零漏算</p>
   </div>
 </div>
 <div class="nb-step is-risk is-dashed">
-  <p class="nb-step-title">③ 不重复进桥（已在路径流里）</p>
+  <p class="nb-step-title">③ 不重复进桥（已在现金流中扣除）</p>
   <p class="nb-step-text">未起租租约 · 采购 · 预付／质保</p>
 </div>
 </div>
-<figcaption>或有担保（如 CAT 6.31 亿美元）与未决诉讼单列为边界备忘，仅当触发赔付进入特定路径时按实付现金折现。</figcaption>
+<figcaption>或有担保（如 CAT 6.31 亿美元）与未决诉讼单列为边界备忘，若触发赔付，按付款时间和金额估算影响。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-f04-text-claims">以 AMZN 截至 2026 年三季末的资产负债表为例，把四类抽屉对平口径，就能避免将远期租约与采购承诺当成即时债务双扣<span data-text-detail>（折合亿美元：AMZN 净索取权桥计入长期债务面值 1,808.9 亿、融资租赁 179.6 亿与融资义务 115.7 亿，冲抵现金及有价证券 1,142.3 亿；1,649.2 亿未起租租约交房起租后每年约以 120 亿进入运营成本，1,596.4 亿设备采购承诺留在各路径资本开支中，另有 2,988.0 亿三级流动性 AI 实验室投资与 2.23 亿股未归属 RSU 分别计入非经营资产与股数分母。CAT 制造端另含 20.8 亿税后退休福利、7.28 亿经营租赁、87.06 亿客户预付款与 17.94 亿质保准备，同样各归其位）</span>。[^amzn-10q-26q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-f04-text-claims">以 AMZN 截至 2026 年三季末的资产负债表为例，把四类抽屉对平口径，就能避免将远期租约与采购承诺当成即时债务双扣<span data-text-detail>（折合亿美元：AMZN 净索取权桥计入长期债务面值 1,808.9 亿、融资租赁 179.6 亿与融资义务 115.7 亿，冲抵现金及有价证券 1,142.3 亿；1,649.2 亿未起租租约交房起租后每年约以 120 亿进入运营成本，1,596.4 亿设备采购承诺在预计付款时计入资本开支，另有 2,988.0 亿三级流动性 AI 实验室投资与 2.23 亿股未归属 RSU 分别计入非经营资产与股数分母。CAT 制造端另含 20.8 亿税后退休福利、7.28 亿经营租赁、87.06 亿客户预付款与 17.94 亿质保准备，同样各归其位）</span>。[^amzn-10q-26q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 ## 双口径 Minsky 姿态：OCF vs. 扣除 CapEx {#nb-f04-minsky-dual}
 
@@ -118,46 +119,23 @@
 
 <span data-text-versions id="nb-f04-text-minsky-edge">实务核表还需排掉三处口径假象：ORCL 近四季 469.4 亿美元 OCF 内含 160.0 亿美元客户押金流入，CRWV 二季报合并追索与非追索口径后的一年内到期债务实为 75.13 亿美元（高于主表简项 61.80 亿美元）[^orcl-10q-q1fy27]<sup>，</sup>[^crwv-10q-26q2]，而工业企业的金融子公司短债更需提前剥离<span data-text-detail>（例如 CAT 合并报表 130.35 亿美元一年内到期债务中，有 129.99 亿美元属于 Cat Financial 滚动短债，资产端对应着 110.51 亿美元一年到期融资应收款与 157.74 亿美元投资回款；改按制造端 MP&amp;E 自身的 5.25 亿美元利息与 0.36 亿美元到期本金核算，覆盖率即从合并层面的 1.26 倍还原为 23.59 倍强对冲）</span>。[^cat-10q-26q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-## 投机与庞氏路径的融资节点与窗口分层 {#nb-f04-financing-window}
+## 融资缺口与增发条件 {#nb-f04-financing-window}
 
-一旦一家公司在扣除资本开支后持续出现资金缺口，且自由净现金缓冲不足以覆盖 24–36 个月刚性开支（例如 ORCL、CRWV 与扩产承压期的 INTC；而高评级、短周期可刹车的 AMZN 则保有主动减速选项），扩产节奏便不再全由管理层说了算，债券利差与二级市场股价会直接变成能否继续拿地建厂的现实约束。推演这类公司的未来路径时，**每条演化路径都要把外部筹资账单列清楚**：未来两三年的累计资金缺口有多大、准备通过资产抵押授信还是高收益债或股权增发补缺口、对应的发债利率或增发价格是多少，以及当时的外部融资窗口处在**畅通**、**收窄**还是**关闭**状态。
+短债到期时，公司能动用多少钱？我们可以把每笔到期本息和不能推迟的支出按月排开，再填入可动用的现金和同期经营回款。授信要等符合提款条件、资金能及时到账时才算得上数。
 
-为了避免只顺着景气高点推演一路绿灯的扩张剧本，面对扣除资本开支后依赖外部输血的企业，多路径推演中应当明确纳入融资窗口收窄或关闭的承压路径；即便短期债务尚未到期、暂不足以单列完整路径，也需在未知余量里标明外部融资受阻时的下行风险敞口。[^crwv-10q-26q2]
+回到[筹集 600 万元的例子](/zh/notebook/facts-judgments-price-firewall/#nb-a05-price-channels)。假设这笔钱下个月就要用，银行只愿意借一部分，剩下的要向股东募集。
 
-<figure class="flow-figure tex2jax_ignore" id="nb-f04-crwv-window">
-<div class="ff-head"><p class="ff-title">CRWV 三态融资窗口传导链：筹资渠道、发行条款与非价格权重隔离</p><span class="ff-sub">股价与利差用于测算新债票息和增发稀释股数，窗口开合权重仍依据债务契约与到期结构判断</span></div>
-<div class="nb-fig-stage">
-<div class="nb-cols-3">
-  <div class="nb-step is-core">
-    <p class="nb-step-title">窗口一：畅通（正常续贷）</p>
-    <ul class="nb-step-list">
-      <li>渠道：资产层 DDTL ＋ 无担保债</li>
-      <li>条款：SPV SOFR + 2.25%–5.5% · 推进 4.2 GW</li>
-    </ul>
-    <p class="nb-step-foot" style="color:#145343">权重依据：积压合同、已承诺额度、2029 年前无母公司大额到期</p>
-  </div>
-  <div class="nb-step is-warn">
-    <p class="nb-step-title">窗口二：收窄（高息增发）</p>
-    <ul class="nb-step-list">
-      <li>渠道：发债昂贵，切换市价随行增发（ATM）</li>
-      <li>条款：2032 债 15% YTM · $50 · 建设递延未停摆</li>
-    </ul>
-    <p class="nb-step-foot" style="color:#8f6033">权重依据：5Y CDS 1,194.5 bp、交付延误与 CapEx 超支史</p>
-  </div>
-  <div class="nb-step is-risk">
-    <p class="nb-step-title">窗口三：关闭（救援承压，必含）</p>
-    <ul class="nb-step-list">
-      <li>渠道：无担保关门，只剩救援</li>
-      <li>条款：SOFR + 5.5% · $15 增发 · 停在 2.3 GW 空房付租</li>
-    </ul>
-    <p class="nb-step-foot" style="color:#b5483a">权重依据：非投资级客户、现金陷阱契约与 355 亿未起租租约</p>
-  </div>
+<figure class="flow-figure nc-fig " id="nb-f04-crwv-window" aria-labelledby="nb-f04-crwv-window-head">
+<div class="ff-head"><p class="ff-title" id="nb-f04-crwv-window-head">还缺 600 万元，能按时筹到多少？</p><span class="ff-sub">假设发行价为每股 20 元，暂不计费用</span></div>
+<div class="nc-rows">
+<div class="nc-row"><strong>能借 400 万元</strong><span>仍需增发筹款 200 万元</span><b>发行 10 万股</b></div>
+<div class="nc-row"><strong>借不到款</strong><span>全靠增发筹款 600 万元</span><b>发行 30 万股</b></div>
+<div class="nc-row"><strong>只能发 10 万股</strong><span>借不到款，增发筹得 200 万元</span><b>还差 400 万元</b></div>
 </div>
-</div>
-<figcaption>每条路径内部按对应局面的筹资条款重算利息支出、股权增发量与资本开支上限，同时严守窗口权重只来自契约与非价格事实。</figcaption>
+<figcaption>第一种办法少发了 20 万股，往后要还本付息。第三种办法下，公司需要另找资金或推迟支出。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-f04-text-atm">融资节点里增发价格的设定，同样要防住偷懒照抄现价的偏差<span data-text-detail>（近期已在执行的 ATM 市价增发，发行价可以锚定当前市价；但如果是推演未来 1–3 年面临信用或盈利冲击时的救援增发，发行价必须跟着那条路径自身的经营基本面与估值结果走——例如 CRWV 停产收缩路径里按 15 美元发行救援股本募资 30.0 亿美元，而不是仍按 53 美元以上市价虚构低稀释筹资）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-f04-text-atm">如果借不到钱，原先每股 20 元的发行条件还成立吗？按每股 15 元重算，筹齐 600 万元就要增发 40 万股<span data-text-detail>。这里还假定新股能全部卖出。若投资者只肯认购 10 万股，低价发行只能筹到 150 万元，缺口反而扩大到 450 万元</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>银行肯借多少、投资者肯认购多少，分别限制了公司能按期开工的项目规模。
 
 <figure class="flow-figure nb-lab" id="nb-f04-bridge-lab" data-f04-bridge-lab>
 <div class="ff-head"><p class="ff-title">互动沙盒：索取权桥接防重扣与 Minsky 融资窗口稀释测算</p><span class="ff-sub">切换低息债公允价值、金融子公司剥离与窗口开合，实时观察老股东每股净得如何被稀释</span></div>
@@ -202,12 +180,14 @@
 <figcaption>对比“高成长净现金扩产”与“高杠杆扩产租户”：前者凭自由净现金缓冲即使在融资窗口关闭时也免受低价救援摊薄，后者旧债回归面值扣除并承受高折价增发稀释（0% 折价平价增发对老股东无稀释）。</figcaption>
 </figure>
 
-## 净股数路径与管理层一致性校验 {#nb-f04-dilution-alignment}
+## 股数变动与管理层激励 {#nb-f04-dilution-alignment}
 
-完成索取权桥接和融资节点后，普通股每股价值的最后一步落在分母——**净股数路径**（期初流通股减去期内回购股数，加上 RSU 与期权归属及路径融资增发股数）。其中只有一条铁律：**同一项稀释或成本在整座模型里只准计一次**——实操中有两条互斥但自洽的闭合路径，切忌混用：路径 A 若在预测期自由现金流（FCFF）里已将未来新授股权激励（SBC）按真实经营费用扣减，则分母净股数**只加回研究日（T=0）存量未归属股份（Overhang）**，不再把未来新授归属全额加进分母（否则构成分子分母双重扣减）；路径 B 若把未来新授归属全额计入分母股数膨胀，则分子需加回非现金 SBC 费用，同时单扣筹资现金流（CFF）中为员工代扣税流出的**净额结算真实现金**（即卷四[《盈利质量与可比口径》](/zh/notebook/earnings-quality-comparability/)在 SNOW 报表里抓出的 6.73 亿美元现金流出）。同样地，未支付的回购款不能既留账面现金又扣减股数。评价管理层回购与稀释纪律时，也须结合内生再投资回报：当企业处于高 ROIIC 扩张窗口（如内生项目回报远超 \(k_u\)）时，暂停回购留存现金属理性配置，真正需要警惕的是股价低迷期固定美元授予包引发的逆周期加速稀释。
+即使公司筹到了钱，老股东所持的每一股还能分到多少，也要看股数的变化。期初在外股数减去回购的股份，再加上增发、期权行权和限制性股票单位（RSU）归属后实际交付的新股，才是期末在外股数。
+
+碰到股权激励（SBC），先认清是在算哪一批股份。若已把未来新授激励的成本从经营现金流里扣除，再按同一批新股稀释每股价值，就多扣了一次。若选择逐期计入新发股数，现金流里就要相应加回这批激励的非现金费用。无论采用哪种算法，已经授出、尚未归属的部分仍要单独核对。
 
 <figure class="flow-figure tex2jax_ignore" id="nb-f04-dilution-fig">
-<div class="ff-head"><p class="ff-title">净股数路径与管理层一致性校验：只计一次铁律与两类极端样本</p><span class="ff-sub">期末净股数 ＝ 期初 − 回购 + RSU/期权归属 + 路径融资增发；SBC 不在利润表与分母重复扣减</span></div>
+<div class="ff-head"><p class="ff-title">期末股数与管理层一致性校验：只计一次铁律与两类极端样本</p><span class="ff-sub">期末净股数 ＝ 期初 − 回购 + RSU/期权归属 + 融资增发；SBC 不在利润表与分母重复扣减</span></div>
 <div class="nb-fig-stage">
 <div class="nb-cols">
   <div class="nb-step is-warn">
@@ -217,7 +197,7 @@
       <li>回购纪律：无回购价位上限约束</li>
       <li class="is-warn">2026 前三季均价 ~$773/股 · 余授权 71.92 亿美元</li>
     </ul>
-    <p class="nb-step-foot">→ 高位执行消耗现金，需单独校验估值赔率</p>
+    <p class="nb-step-foot">→ 高位执行消耗现金，需核对回购价格与每股价值</p>
   </div>
   <div class="nb-step is-risk">
     <p class="nb-step-title">AMZN：零回购叠加固定美元包 RSU</p>
@@ -230,13 +210,12 @@
   </div>
 </div>
 </div>
-<figcaption>来源：CAT 与 AMZN 2026 年 DEF 14A 股东大会委托书及 Q3 2026 Form 10-Q；任何路径里的融资增发与 RSU 归属均只计一次。</figcaption>
+<figcaption>来源：CAT 与 AMZN 2026 年 DEF 14A 股东大会委托书及 Q3 2026 Form 10-Q；融资增发与 RSU 归属均只计一次。</figcaption>
 </figure>
 
-回购价格与管理层激励结构，直接决定净股数路径最终增厚还是摊薄留存股东价值，这正是[《资本配置、激励与每股结果》](/zh/notebook/capital-allocation-incentives-per-share/)与管理层利益一致性核查的落脚点。[^cat-def14a-26]<sup>，</sup>[^cat-10q-26q3] 当高管考核只锚定营业利润、ROIC 与相对 TSR 而不设回购价位上限时，高位回购仍会消耗现金；而零回购叠加固定美元包股权激励，在股价低迷期则会反向放大未来授予股数。[^amzn-10q-26q3]<sup>，</sup>[^amzn-def14a-26]
+回购价格与管理层激励结构，直接决定期末股数最终增厚还是摊薄留存股东价值，这正是[《资本配置、激励与每股结果》](/zh/notebook/capital-allocation-incentives-per-share/)与管理层利益一致性核查的落脚点。[^cat-def14a-26]<sup>，</sup>[^cat-10q-26q3] 当高管考核只锚定营业利润、ROIC 与相对 TSR 而不设回购价位上限时，高位回购仍会消耗现金；而零回购叠加固定美元包股权激励，在股价低迷期则会反向放大未来授予股数。[^amzn-10q-26q3]<sup>，</sup>[^amzn-def14a-26]
 
-把索取权桥接、双口径 Minsky 姿态与净股数路径全部锁定后，我们才拿到真正站得住脚的“模型推算的每股价值”。接下来进入[《价格位置、Risk-Reward 与替代比较》](/zh/notebook/price-position-risk-reward-alternatives/)把当前市价放回这套价值区间做现实替代对照，一旦两者拉出明显缺口，再进入[《对手盘分析、四分法拆解与前向更新》](/zh/notebook/counterparty-analysis-firewall/)请出站在对面交易的对手盘检验盲区。
-
+到这里，我们算清了经营资产有多少归普通股股东，也知道一股能分到多少。换到买股票的人这一边，还要把付出去的钱和持有期间收到的钱放在一起看。下一篇[《买入价格、持有回报与替代选择》](/zh/notebook/price-position-risk-reward-alternatives/)就从两笔买价算起。
 
 <script src="/notebook/claims-minsky/ui.js?v=20261203c" defer></script>
 [^minsky-1992]: Hyman P. Minsky，[The Financial Instability Hypothesis（Working Paper No. 74）](https://www.levyinstitute.org/pubs/wp74.pdf)，Jerome Levy Economics Institute，1992 年 5 月。

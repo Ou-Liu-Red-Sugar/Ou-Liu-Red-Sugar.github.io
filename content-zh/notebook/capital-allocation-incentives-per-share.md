@@ -259,7 +259,7 @@
 <figcaption>杠杆恒等式：ROE ＝ ROIC ＋（债务 ÷ 权益）×（ROIC − 税后债务利率）。把预设切到“③ 借债拉高 ROE 但 ROIC 平庸型”后，试着拖动“财务杠杆”与“利润再投资率”，可以直观看到加杠杆只抬高 ROE、不增加一分经营现金流，而把低回报再投资率降到 0% 反而止住价值毁灭。</figcaption>
 </figure>
 
-到这里，从三表勾稽、营运资本、盈利质量到回报指标与资本配置已全盘合拢。如何把这份历史体检转成未来路径判断与赔率取舍，接下来进入卷五，先从[《事实、判断与“价格不进权重”》](/zh/notebook/facts-judgments-price-firewall/)立住证据与报价的防火墙，再沿[《业务路径、关键驱动与余量》](/zh/notebook/business-paths-drivers-remainder/)展开未来经营推演。
+如果一家公司缩短了服务器的预计使用年限，当年多计的折旧，会让股东少拿到同样多的钱吗？卷五的[《事实、推算与经营判断》](/zh/notebook/facts-judgments-price-firewall/)从 AMZN 年报里的这项调整讲起。
 
 <script src="/notebook/capital-allocation/ui.js?v=20261202a" defer></script>
 
