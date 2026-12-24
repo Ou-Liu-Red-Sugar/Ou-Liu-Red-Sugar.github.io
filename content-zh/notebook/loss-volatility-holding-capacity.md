@@ -1,6 +1,6 @@
 {
   "title": "亏损、波动与持有能力",
-  "description": "从 FISV 财报后暴跌、又继续下跌的持有经历出发，对照 KO 的修复，结合行业比较、Risk–Reward、重新定价和资金安排，理解持有与退出。",
+  "description": "FISV 股价在财报发布后大跌，后来还在跌。KO 也有过一轮下跌，随后却收复了失地。对照两家公司的经营变化，再看自己的资金能等多久。",
   "layout": "entry",
   "notebookid": "zh-loss-volatility-holding-capacity",
   "math": true,
@@ -48,7 +48,7 @@
 
 <span data-text-versions id="nb-a03-text-1">一般而言，同业齐跌且持仓大致同步时，能初步排除公司独有的经营毛病，但仍需核查整个行业是否正遭遇结构性技术替代、监管改写或估值泡沫整体出清；相反，持续明显跑输行业时，就该重点检查需求、竞争位置和盈利预期是否已经相对转弱<span data-text-detail>（KO 图观察 2023 年 9 月 29 日至 12 月 29 日，KO 从 55.98 跌至 10 月 5 日的 52.38、年底收于 58.93 美元；FISV 图观察 2025 年 1 月 2 日至 2026 年 9 月 24 日。两图均用拆股调整后收盘价，期初定为 100，不含分红。XLP 与 IPAY 的业务范围均比对应单一公司更广；相对股价还受起始估值和市场预期变化影响）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-## 基本面变化与 Risk-Reward {#nb-a03-risk-reward}
+## 经营变化与持有回报 {#nb-a03-risk-reward}
 
 行业坐标指出了检查方向，接下来拿公司财报直接核验：当初的利空担忧有没有落进报表，原先的盈利预期兑现了几分？把 KO 与 FISV 各自的财报证据摆在一起，两条分叉一目了然：[^ko-results]<sup>，</sup>[^fiserv-q2]<sup>，</sup>[^fiserv-q3]<sup>，</sup>[^fiserv-2026]
 
@@ -90,16 +90,16 @@
 <figcaption>空心标记为原先的数字，实心为后来的数字，箭头指向下修方向；每行各用自己的刻度，竖虚线为 0%。均为公司披露的非 GAAP 口径。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-a03-text-2">正如[《股票、公司与股价》](/zh/notebook/stocks-company-price/#nb-s01-expectations)所讨论的，股价下跌后是不是更划算，取决于未来所得的预期怎么变：经营仍有支撑而价格走低，赔率会变好；若经营预期下调得比股价还深，哪怕跌了一大截也未必划算<span data-text-detail>（本节有机收入增长与调整后每股收益均采用各公司披露的非 GAAP 口径；比较在同一公司、同一指标内进行，并保留各自的季度同比或全年指引期间；重估公司前景时还需把受冲击业务占比、共同费用、债务和资本投入一并算入）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a03-text-2">正如[《股票、公司与股价》](/zh/notebook/stocks-company-price/#nb-s01-expectations)所讨论的，如果以后能收回的钱一样，今天买得越便宜，回报就越高。可要是公司少赚了钱，分红和卖出时能收回的钱也可能变少<span data-text-detail>（本节有机收入增长与调整后每股收益均采用各公司披露的非 GAAP 口径；比较在同一公司、同一指标内进行，并保留各自的季度同比或全年指引期间；重估公司前景时还需把受冲击业务占比、共同费用、债务和资本投入一并算入）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
-要把眼前的上行回报与下行损失放在同一架天平上，就要算当前价格下的 Risk–Reward。假设分红留作现金，从今天起的情景持有回报为：
+已经持有这只股票的人，今天也可以卖掉它。要比较继续持有和现在卖出，我们用今天能卖到的价钱作分母。假设分红留作现金，从今天起的持有回报可以这样算。
 
 \[
 \text{情景持有回报}
 =\frac{\text{情景期末股价}+\text{期间每股分红}-\text{当前股价}}{\text{当前股价}}.
 \]
 
-下面按“年每股收益 × 市盈率”估算两年后的三种情景；拖动当前股价滑块，看同一套经营假设下，价格变化怎样瞬间改写赔率：
+我们给两年后的每股收益和市盈率分别设几组数。拖动滑块，只改今天买一股要付的钱，看看各自能赚多少或亏多少。
 
 <figure class="flow-figure g3-calc-tune" id="nb-a03-scenario-chain" data-calc-chain>
 <div class="ff-head"><p class="ff-title">从经营情景到持有回报</p><p class="ff-legend"><span class="ff-key-share">上行</span><span class="ff-key-cash">下行</span></p></div>
@@ -108,23 +108,23 @@
 <input id="nb-a03-price" type="range" min="70" max="140" step="1" value="100" disabled>
 <div class="cc-presets" hidden><button type="button" data-cc-price="80">80</button><button type="button" data-cc-price="100" aria-pressed="true">100</button><button type="button" data-cc-price="130">130</button></div>
 </div>
-<div class="cc-table business-exchange" aria-label="两年后三种经营情景的持有回报计算链（期间累计分红 2 美元）：顺利情景年 EPS 6 美元乘以 25 倍得期末股价 150 美元，加分红共 152 美元；中性情景 5 美元乘以 20 倍得 100 美元，加分红共 102 美元；不利情景盈利下修伴随估值压缩，按 3 美元乘以 12 倍得 36 美元，加分红共 38 美元。当前股价 100 美元时，三者回报分别为 +52.0%、+2.0%、−62.0%，上行比下行约 0.84 比 1；当前股价 80 美元时上行 +90.0%、下行 −52.5%（约 1.71 比 1）；130 美元时上行约 +16.9%、下行约 −70.8%。">
+<div class="cc-table business-exchange" aria-label="两年后三种经营情景的持有回报计算链（期间累计分红 2 美元）：顺利情景年 EPS 6 美元乘以 25 倍得期末股价 150 美元，加分红共 152 美元；中性情景 5 美元乘以 20 倍得 100 美元，加分红共 102 美元；不利情景盈利下修伴随估值压缩，按 3 美元乘以 12 倍得 36 美元，加分红共 38 美元。当前股价 100 美元时，三者回报分别为 +52.0%、+2.0%、−62.0%；当前股价 80 美元时上行 +90.0%、下行 −52.5%；130 美元时上行约 +16.9%、下行约 −70.8%。">
 <div class="cc-head" aria-hidden="true"><span>两年后的经营情景</span><span>年每股收益 × 市盈率</span><span>期末股价</span><span>＋分红</span><span>＝每股所得</span><span>相对当前股价</span></div>
-<div class="cc-lane" data-cc-outcome="152" data-cc-role="up"><div class="cc-name"><strong>顺利</strong><small>需求增加，利润增长</small></div><div class="cc-step cc-eps">6 <em>美元</em> × 25 <em>倍</em></div><div class="cc-step cc-price">150</div><div class="cc-step cc-div cc-step-cash">＋2</div><div class="cc-step cc-total cc-step-total">152</div><div class="cc-return" data-cc-return><div class="cc-bar cc-up" style="width:43.3%"></div><span class="cc-value cc-up" style="left:calc(50% + 21.7% + 6px)">+52.0%</span></div></div>
-<div class="cc-lane" data-cc-outcome="102"><div class="cc-name"><strong>中性</strong><small>业务大致维持</small></div><div class="cc-step cc-eps">5 <em>美元</em> × 20 <em>倍</em></div><div class="cc-step cc-price">100</div><div class="cc-step cc-div cc-step-cash">＋2</div><div class="cc-step cc-total cc-step-total">102</div><div class="cc-return" data-cc-return><div class="cc-bar cc-up" style="width:1.7%"></div><span class="cc-value cc-up" style="left:calc(50% + 0.8% + 6px)">+2.0%</span></div></div>
-<div class="cc-lane" data-cc-outcome="38" data-cc-role="down"><div class="cc-name"><strong>不利</strong><small>盈利下修兼估值压缩</small></div><div class="cc-step cc-eps">3 <em>美元</em> × 12 <em>倍</em></div><div class="cc-step cc-price">36</div><div class="cc-step cc-div cc-step-cash">＋2</div><div class="cc-step cc-total cc-step-total">38</div><div class="cc-return" data-cc-return><div class="cc-bar cc-down" style="width:51.7%"></div><span class="cc-value cc-down" style="right:calc(50% + 25.8% + 6px)">−62.0%</span></div></div>
+<div class="cc-lane" data-cc-outcome="152"><div class="cc-name"><strong>顺利</strong><small>需求增加，利润增长</small></div><div class="cc-step cc-eps">6 <em>美元</em> × 25 <em>倍</em></div><div class="cc-step cc-price">150</div><div class="cc-step cc-div cc-step-cash">＋2</div><div class="cc-step cc-total cc-step-total">152</div><div class="cc-return" data-cc-return><div class="cc-bar cc-up" style="width:43.3%"></div><span class="cc-value cc-up">+52.0%</span></div></div>
+<div class="cc-lane" data-cc-outcome="102"><div class="cc-name"><strong>中性</strong><small>业务大致维持</small></div><div class="cc-step cc-eps">5 <em>美元</em> × 20 <em>倍</em></div><div class="cc-step cc-price">100</div><div class="cc-step cc-div cc-step-cash">＋2</div><div class="cc-step cc-total cc-step-total">102</div><div class="cc-return" data-cc-return><div class="cc-bar cc-up" style="width:1.7%"></div><span class="cc-value cc-up">+2.0%</span></div></div>
+<div class="cc-lane" data-cc-outcome="38"><div class="cc-name"><strong>不利</strong><small>盈利下修兼估值压缩</small></div><div class="cc-step cc-eps">3 <em>美元</em> × 12 <em>倍</em></div><div class="cc-step cc-price">36</div><div class="cc-step cc-div cc-step-cash">＋2</div><div class="cc-step cc-total cc-step-total">38</div><div class="cc-return" data-cc-return><div class="cc-bar cc-down" style="width:51.7%"></div><span class="cc-value cc-down">−62.0%</span></div></div>
 </div>
-<div class="cc-foot"><span>每股所得 ÷ 当前股价 − 1，即从今天起的情景回报；金额单位为美元／股。</span><span>上行∶下行 = <strong data-cc-ratio>0.84∶1</strong></span></div>
-<figcaption>教学设定（未指定概率）：不利情景按盈利下滑叠加估值压缩折算，防止按静态 20 倍低估下行幅度；未盈利或高投入成长股不能直接套用两年 GAAP 市盈率，需改按稳态利润率与远期现金流折现锚定（见卷五）。</figcaption>
+<div class="cc-foot"><span>每股所得 ÷ 当前股价 − 1，即从今天起的情景回报；金额单位为美元／股。</span></div>
+<figcaption>三行都是假设。最后一行里，每股收益和买家愿意给的市盈率同时降低。公司还在亏损时，市盈率就不适合用来做这笔计算。</figcaption>
 </figure>
 
-把滑块在 80、100、130 美元之间来回拖动可以看到，哪怕公司经营分毫未变，价格涨太高时减仓同样顺理成章。反过来，如果中性情景的年每股收益本身从 5 美元下修到 4 美元（仍按 20 倍计，期末股价降到 80 美元），即便眼前股价同步跌到 80 美元，中性两年回报也只剩分红带来的 2.5%——过去跌掉的那一截，不会自动变成从今天算起的上行空间。
+把买价从 100 美元调到 130 美元。若每股收益仍为 5 美元，卖出时仍按 20 倍计价，加上分红只能收回 102 美元。公司照常经营，你却要亏 28 美元。
 
-<span data-text-versions id="nb-a03-text-3">算清幅度后，还要结合各情景的发生可能性、等待时间以及有没有更好的资金去处来权衡<span data-text-detail>（本例每个情景均设两年累计每股分红 2 美元，暂不计税费、融资成本与分红再投资，且未指定概率；同样的累计回报，等两年与等十年吸引力相去甚远）</span>。持有理由和现价 Risk–Reward 依然站得住，继续拿着才有依据；前提变了，即便还没回本也可以调整持仓。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-a03-text-3">另一种情况是买价仍为 100 美元，每股收益却从 5 美元降到 4 美元。即使还能按 20 倍卖出，算上分红也只能收回 82 美元<span data-text-detail>。这里假定两年累计每股分红 2 美元，留作现金，不计利息、税费和融资成本</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>所以，看到股价跌了，我们还得查一查原先估计的利润和分红有没有变化。
 
 ## 交易心理与重新定价 {#nb-a03-repricing}
 
-从今天走到两年后的情景兑现，盘面每天都在跳动：止损、追涨和“一解套就卖”的心态都会写进成交价与成交量。技术指标用来整理这些量价记录（布林带、MACD、KDJ 与 VWAP 的读法见按需专题[《指标与趋势交易》](/zh/notebook/indicators-trend-trading/)），可以当作观察线索，但不能替代基本面核查——亏钱盼反弹时，一次转强信号很容易迎合心里的愿望，而多个由同一段价格算出的指标齐转强，有时只是同一次跳动。
+两年里，股价每天都在变。有人止损，有人追涨，还有人等着一回本就卖。这样的交易也会影响成交价和成交量。技术指标用来整理这些量价记录（布林带、MACD、KDJ 与 VWAP 的读法见按需专题[《指标与趋势交易》](/zh/notebook/indicators-trend-trading/)），可以当作观察线索，但不能替代基本面核查——亏钱盼反弹时，一次转强信号很容易迎合心里的愿望，而多个由同一段价格算出的指标齐转强，有时只是同一次跳动。
 
 日常波动之外，一旦重大信息改写了经营预期，旧的价格区间还会一夜之间失去参照意义。2026 年 7 月 29 日盘后，Microsoft（MSFT）发布 FY26 Q4 财报（当季收入同比 +18%，Azure 及其他云服务收入 +43%），次日收盘价跳升约 15.5% 至 451.10 美元，成交量放大至前一天的约 2.3 倍：[^msft-results]<sup>，</sup>[^msft-prices]
 
@@ -137,7 +137,7 @@
 
 ## 资金、心态与持有能力 {#nb-a03-capacity}
 
-前景和赔率都站得住，账户里还得有足够的资金撑到兑现。[《投资期限与现金需要》](/zh/notebook/investment-horizon-cash/#nb-a02-forced-lanes)展示过：刚性付款日碰上低位，满仓买入的人只能割肉凑钱，卖掉的股份也再分不到后来的修复（例如前例股价跌到 80 美元时急需 2,000 美元，就得卖掉 25 股）。
+即使我们还愿意持有两年，账户里的现金也得够用。[《投资期限与现金需要》](/zh/notebook/investment-horizon-cash/#nb-a02-forced-lanes)展示过：刚性付款日碰上低位，满仓买入的人只能割肉凑钱，卖掉的股份也再分不到后来的修复（例如前例股价跌到 80 美元时急需 2,000 美元，就得卖掉 25 股）。
 
 如果买股还动用了借款，约束会进一步收紧：借款本金纹丝不动，股价的全部跌幅都由自有资金硬吃，触发维持保证金线时还会被迫平仓。
 
@@ -167,7 +167,7 @@
   <span class="nb-arrow" aria-hidden="true"></span>
   <div class="nb-step"><p class="nb-step-title">02 对照行业</p><p class="nb-step-text">板块同跌查大势 · 独自跑输立刻查</p></div>
   <span class="nb-arrow" aria-hidden="true"></span>
-  <div class="nb-step is-core"><p class="nb-step-title">03 重算赔率</p><p class="nb-step-text">核对财报与预期 · 前提变了就调整</p></div>
+  <div class="nb-step is-core"><p class="nb-step-title">03 重算回报</p><p class="nb-step-text">核对盈利和分红 · 用今天的价格算</p></div>
   <span class="nb-arrow" aria-hidden="true"></span>
   <div class="nb-step is-warn"><p class="nb-step-title">04 守住现金</p><p class="nb-step-text">避开用款与追保 · 撑到预期兑现</p></div>
 </div>
@@ -176,10 +176,9 @@
 
 以上讨论针对的是单笔持仓；当手里同时握有几只股票和基金时，它们常常会同涨同跌，现金也得在多项持仓之间统筹安排。下一篇[《投资组合：分散、多资产与风险制衡》](/zh/notebook/portfolio-diversification-hedging/#nb-p01-sizing)会把这些持仓合在一起来看；若需要进一步了解保证金与衍生工具实务，可接读按需专题[《保证金、对冲与期间现金》](/zh/notebook/settlement-margin-cash/)。
 
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p6">
-<script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261224b">
+<script src="/notebook/flow-figures.js?v=20261224a" defer></script>
 <link rel="stylesheet" href="/notebook/holding.css?v=20261126">
-<script src="/notebook/holding.js" defer></script>
 
 [^wsj]: [Spencer Jakab：How to Tell Whether a Plunging Stock Will Keep Plunging](https://www.wsj.com/finance/stocks/how-to-tell-whether-a-plunging-stock-will-keep-plunging-bf0be3ed)，WSJ，2026-09-18，Missing the bounce 部分。采用 GLP-1 担忧下食品饮料股的修复案例及相对行业比较的思路。
 [^prices-ko]: Yahoo Finance：[KO](https://finance.yahoo.com/quote/KO/history/)、[XLP](https://finance.yahoo.com/quote/XLP/history/)，2023-09-29 至 2023-12-29 日收盘价。KO 三个文中时点分别为 55.98、52.38、58.93 美元，其中 52.38 为 10 月 5 日收盘价。KO、XLP 在该区间的价格变化分别约为 +5.3%、+4.7%。数列见[数据表](/notebook/holding/ko-recovery.csv)。

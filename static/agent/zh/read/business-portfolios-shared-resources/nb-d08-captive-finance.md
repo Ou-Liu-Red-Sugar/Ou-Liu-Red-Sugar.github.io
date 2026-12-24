@@ -1,6 +1,6 @@
 # 制造主业与金融子公司的防火墙隔离
 
-NB-D08 · 业务集合与共享资源 · 修订于 2026-11-29
+NB-D08 · 业务集合与共享资源 · 修订于 2026-12-24
 
 工业装备、汽车与企业级硬件集团里，还常住着一位特殊的“室友”——为买方提供分期信贷或设备租赁的**专属金融子公司**（Captive Finance），例如 CAT 旗下的 Cat Financial，以及 Dell Technologies（DELL）旗下的 Dell Financial Services（DFS）。
 

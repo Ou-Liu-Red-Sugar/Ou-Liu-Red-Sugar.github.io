@@ -109,10 +109,10 @@ pdf	/learning/stochastic.pdf#page=188	put-call-parity
 pdf	/learning/stochastic.pdf#page=208	valuation-multiples-and-implied-expectations
 pdf	/papers/notes/Monad.pdf#page=32	monad-and-barr-beck
 # The Chinese notebook uses stable section anchors that include the node ID.
-notebook	account-goals-capital-hurdles/#nb-m02-hurdle-waterfall	wacc-and-discount-rate hurdle-rate
+notebook	account-goals-capital-hurdles/#nb-m02-hurdle-waterfall	hurdle-rate
 notebook	agent-collaboration-judgment-verification/#nb-i01-cutoff-quality	cross-company-triangulation
 notebook	agent-collaboration-judgment-verification/#nb-i01-transcript-firewall	customer-concentration
-notebook	business-paths-drivers-remainder/#nb-f02-bottleneck-paths	discounted-cash-flow free-cash-flow
+notebook	business-paths-drivers-remainder/#nb-f02-drivers-convexity	free-cash-flow
 notebook	business-portfolios-shared-resources/#nb-d08-unit-split	roic
 notebook	business-portfolios-shared-resources/#nb-d08-shared-interface	economic-moat
 notebook	capital-allocation-incentives-per-share/#nb-e07-roic	roic invested-capital nopat
@@ -132,7 +132,8 @@ notebook	cost-structure-operating-leverage/#nb-d03-cost-split	fixed-variable-cos
 notebook	cost-structure-operating-leverage/#nb-d03-filing-clues	gross-margin
 notebook	cost-structure-operating-leverage/#nb-d03-step-supply	step-cost capacity-utilization
 notebook	cost-structure-operating-leverage/#nb-d03-text-cogs	cost-of-goods-sold
-notebook	counterparty-analysis-firewall/#nb-f06-waterfall	discounted-cash-flow
+notebook	counterparty-analysis-firewall/#nb-f06-waterfall	inventory capacity-and-inventory-cycle
+notebook	counterparty-analysis-firewall/#nb-f06-steelman	price-earnings-ratio earnings-per-share
 notebook	credit-tail-risk-hedging/#nb-p05-tail-puts	option-greeks implied-volatility credit-spread-and-repo-funding put-option
 notebook	cross-company-three-statements/#nb-i02-four-statements	three-statement-linkage cross-company-triangulation
 notebook	cross-company-three-statements/#nb-i02-ai-capex-study	value-chain-bargaining
@@ -148,7 +149,8 @@ notebook	demand-inventory-capacity-cycles/#nb-d06-seller-lags	capacity-and-inven
 notebook	earnings-quality-comparability/#nb-e06-gaap-nongaap	earnings-quality earnings-per-share
 notebook	earnings-quality-comparability/#nb-e06-adjustments	stock-based-compensation
 notebook	earnings-quality-comparability/#nb-e06-quality	lease-accounting goodwill-and-impairment
-notebook	facts-judgments-price-firewall/#nb-a05-price-channels	margin-of-safety
+notebook	facts-judgments-price-firewall/#nb-a05-layers	depreciation-amortization
+notebook	facts-judgments-price-firewall/#nb-a05-price-channels	share-dilution
 notebook	forward-review-accounting-traps/#nb-j03-filing-dedup	earnings-quality customer-concentration
 notebook	forward-review-accounting-traps/#nb-j03-forward-review	cross-company-triangulation
 notebook	global-macro-cross-asset/#nb-p03-common-factor	two-layer-portfolio-protection yield-curve-and-duration
@@ -173,7 +175,8 @@ notebook	portfolio-rebalancing-tracking-review/#nb-m05-let-winners-run	two-layer
 notebook	portfolio-rebalancing-tracking-review/#nb-m05-mechanical-rebalance	portfolio-rebalancing
 notebook	portfolio-two-layer-protection/#nb-m03-two-layer-architecture	two-layer-portfolio-protection
 notebook	portfolio-two-layer-protection/#nb-m03-tactical-hedge	put-option call-option
-notebook	price-position-risk-reward-alternatives/#nb-f05-annualized-rr	margin-of-safety risk-reward-ratio
+notebook	price-position-risk-reward-alternatives/#nb-f05-annualized-rr	compound-annual-growth-rate total-shareholder-return
+notebook	price-position-risk-reward-alternatives/#nb-f05-counterparty-sketch	margin-of-safety risk-reward-ratio
 notebook	profit-capex-cash/#nb-e03-four-rulers	free-cash-flow ebit ebitda
 notebook	profit-capex-cash/#nb-e03-capex-split	capex-maintenance-vs-growth
 notebook	profit-capex-cash/#nb-e03-sec-contrast	invested-capital
@@ -215,9 +218,9 @@ notebook	three-financial-statements/#nb-e01-fiscal-calendar	accounting-period
 notebook	value-chain-profit-allocation/#nb-d05-margin-pool	value-chain-bargaining
 notebook	value-chain-profit-allocation/#nb-d05-advances-ocf	deferred-revenue
 notebook	value-chain-profit-allocation/#nb-d05-guarantees-vendor	vendor-financing
-notebook	value-composition-staged-discount-multiples/#nb-f03-value-layers	discounted-cash-flow terminal-value valuation-multiples-and-implied-expectations
+notebook	value-composition-staged-discount-multiples/#nb-f03-value-layers	discounted-cash-flow terminal-value
 notebook	value-composition-staged-discount-multiples/#nb-f03-staged-discount	wacc-and-discount-rate
-notebook	value-composition-staged-discount-multiples/#nb-f03-multiple-trap	price-earnings-ratio
+notebook	value-composition-staged-discount-multiples/#nb-f03-multiple-trap	valuation-multiples-and-implied-expectations
 notebook	value-composition-staged-discount-multiples/#nb-f03-text-ebitda	ev-to-ebitda
 accounting	accounting-boundaries-three-jurisdictions/#ac-01-assumptions	accrual-accounting accounting-entity going-concern accounting-period
 accounting	accounting-boundaries-three-jurisdictions/#ac-01-three-jurisdictions	audit-opinion accounting-standards

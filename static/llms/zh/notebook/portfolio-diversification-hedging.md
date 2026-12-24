@@ -4,9 +4,9 @@
 
 网页 / HTML: [投资组合：分散、多资产与风险制衡](https://ou-liu-redsugar.com/zh/notebook/portfolio-diversification-hedging/)
 
-语言 / Language: zh · 更新 / Revised: 2026-11-27
+语言 / Language: zh · 更新 / Revised: 2026-12-24
 
-[《亏损、波动与持有能力》](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)看的是单只股票的 Risk–Reward 与回撤。回到真实账户，我们手里常常同时拿着宽基基金、几只个股、债券和现金：占总资金 10% 的股票腰斩，组合只掉 5%；可一旦利率急升、通胀抬头或行业周期转向，几笔重仓股一起下跌，整套账户的回撤才会考验持有能力。
+[《亏损、波动与持有能力》](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)讨论了单只股票的持有回报与回撤。回到真实账户，我们手里常常同时拿着宽基基金、几只个股、债券和现金：占总资金 10% 的股票腰斩，组合只掉 5%；可一旦利率急升、通胀抬头或行业周期转向，几笔重仓股一起下跌，整套账户的回撤才会考验持有能力。
 
 2022 年美联储持续加息，跟踪 S&P 500 的 Vanguard S&P 500 ETF（VOO）含分红全年跌去约 18.2%，20 年以上长期美债 ETF（iShares 20+ Year Treasury Bond ETF，TLT）同步大跌约 31.2%，传统 60/40 股债组合全年跌约 23.4%，回撤超过单买 VOO。[^prices]，[^tlt] 只靠股票内部多买几只代码，或套用固定不变的股债比例，都挡不住所有宏观冲击。把整套账户搭稳，要把仓位大小、跨资产制衡与合约级对冲放在一起看。
 

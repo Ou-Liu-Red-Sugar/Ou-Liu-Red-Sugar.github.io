@@ -298,17 +298,19 @@ html[data-theme="dark"] .flow-figure.e05-trough-lab .e05-dot-chip.e05-dotlbl-sho
 .flow-figure .cc-step em { font-style: normal; color: var(--ff-muted); font-size: 11.5px; }
 .flow-figure .cc-step-cash { background: var(--ff-cash-bg); border-color: #ead9c4; color: var(--ff-cash-text); }
 .flow-figure .cc-step-total { font-weight: 650; background: #eef3ec; border-color: #cddbcf; }
+/* Keep the numbers in a separate column while the bars move. */
 .flow-figure .cc-return {
+  --cc-label: 4.2rem;
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr var(--cc-label);
   align-items: center;
   height: 26px;
 }
 .flow-figure .cc-return::before {
   content: "";
   position: absolute;
-  left: 50%;
+  left: calc((100% - var(--cc-label)) / 2);
   top: -4px;
   bottom: -4px;
   width: 1px;
@@ -316,6 +318,7 @@ html[data-theme="dark"] .flow-figure.e05-trough-lab .e05-dot-chip.e05-dotlbl-sho
 }
 .flow-figure .cc-bar {
   height: 14px;
+  grid-row: 1;
   border-radius: 3px;
   background: var(--ff-share);
   transition: width .18s ease;
@@ -323,16 +326,16 @@ html[data-theme="dark"] .flow-figure.e05-trough-lab .e05-dot-chip.e05-dotlbl-sho
 .flow-figure .cc-bar.cc-down { justify-self: end; grid-column: 1; background: var(--ff-cash); }
 .flow-figure .cc-bar.cc-up { justify-self: start; grid-column: 2; }
 .flow-figure .cc-value {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
   font-size: 12.5px;
   font-weight: 650;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .flow-figure .cc-value.cc-up { color: var(--ff-share); }
 .flow-figure .cc-value.cc-down { color: var(--ff-cash-text); }
-.flow-figure .cc-value.cc-inside { color: #fff; }
 .flow-figure .cc-foot {
   display: flex;
   flex-wrap: wrap;
@@ -4428,188 +4431,6 @@ html[data-theme="dark"] .flow-figure.e05-trough-lab .e05-dot-chip.e05-dotlbl-sho
   color: var(--ff-muted);
 }
 
-/* 5. NB-B03 Figure 2: 9/20 Research snapshot scenario distribution & expected bridge */
-.g4-scenario-dist .g4-sd-panels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-.g4-scenario-dist .g4-sd-card {
-  display: flex;
-  flex-direction: column;
-  padding: 12px 13px;
-  border: 1px solid var(--ff-rule);
-  border-radius: 8px;
-  background: var(--ff-card);
-}
-.g4-scenario-dist .g4-sd-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-.g4-scenario-dist .g4-sd-head strong {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ff-ink);
-}
-.g4-scenario-dist .g4-sd-head span {
-  font-size: 11.5px;
-  color: var(--ff-muted);
-}
-.g4-scenario-dist .g4-sd-probs {
-  display: flex;
-  gap: 2px;
-  height: 18px;
-  margin-bottom: 10px;
-}
-.g4-scenario-dist .g4-sd-probs i {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--w);
-  font-style: normal;
-  font-size: 10.5px;
-  font-weight: 600;
-  color: #fff;
-  background: var(--c);
-  overflow: hidden;
-  white-space: nowrap;
-}
-.g4-scenario-dist .g4-sd-probs i:first-child { border-radius: 4px 0 0 4px; }
-.g4-scenario-dist .g4-sd-probs i:last-child { border-radius: 0 4px 4px 0; }
-.g4-scenario-dist .g4-sd-rows {
-  display: grid;
-  gap: 6px;
-}
-.g4-scenario-dist .g4-sd-row {
-  display: grid;
-  grid-template-columns: 60px minmax(0, 1fr) 94px;
-  align-items: center;
-  gap: 6px;
-}
-.g4-scenario-dist .g4-sd-key {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--ff-ink);
-  white-space: nowrap;
-}
-.g4-scenario-dist .g4-sd-key small {
-  font-weight: 500;
-  color: var(--ff-muted);
-}
-.g4-scenario-dist .g4-sd-track {
-  position: relative;
-  height: 14px;
-  border-radius: 3px;
-  background: #f2f4ef;
-}
-.g4-scenario-dist .g4-sd-track::before {
-  content: "";
-  position: absolute;
-  left: 44.44%;
-  top: -3px;
-  bottom: -3px;
-  width: 1px;
-  background: #8fa195;
-}
-.g4-scenario-dist .g4-sd-bar {
-  position: absolute;
-  top: 1px;
-  bottom: 1px;
-  width: var(--w);
-}
-.g4-scenario-dist .g4-sd-bar.g4-up {
-  left: 44.44%;
-  border-radius: 0 3px 3px 0;
-  background: var(--c, var(--ff-share));
-}
-.g4-scenario-dist .g4-sd-bar.g4-down {
-  right: 55.56%;
-  border-radius: 3px 0 0 3px;
-  background: var(--c, var(--ff-cash));
-}
-.g4-scenario-dist .g4-sd-price {
-  font-size: 12px;
-  font-weight: 650;
-  text-align: right;
-  white-space: nowrap;
-  color: var(--ff-ink);
-}
-.g4-scenario-dist .g4-sd-price small {
-  margin-left: 3px;
-  font-size: 10.5px;
-  font-weight: 500;
-  color: var(--ff-muted);
-}
-.g4-scenario-dist .g4-sd-price .g4-pos { color: var(--ff-share); }
-.g4-scenario-dist .g4-sd-price .g4-neg { color: var(--ff-cash-text); }
-.g4-scenario-dist .g4-sd-axis {
-  display: grid;
-  grid-template-columns: 60px minmax(0, 1fr) 94px;
-  gap: 6px;
-  margin-top: 2px;
-}
-.g4-scenario-dist .g4-sd-ticks {
-  grid-column: 2;
-  position: relative;
-  height: 14px;
-  font-size: 10px;
-  color: var(--ff-muted);
-}
-.g4-scenario-dist .g4-sd-ticks span {
-  position: absolute;
-  top: 0;
-  white-space: nowrap;
-}
-.g4-scenario-dist .g4-sd-ticks .g4-sd-t0 { left: 0; }
-.g4-scenario-dist .g4-sd-ticks .g4-sd-tref { left: 44.44%; transform: translateX(-50%); color: var(--ff-ink); font-weight: 600; }
-.g4-scenario-dist .g4-sd-ticks .g4-sd-t1 { right: 0; }
-.g4-scenario-dist .g4-sd-bridge {
-  margin-top: 10px;
-  padding-top: 9px;
-  border-top: 1px dashed #cfd8cc;
-}
-.g4-scenario-dist .g4-sd-result {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 8px;
-  font-size: 12.5px;
-  color: var(--ff-text);
-}
-.g4-scenario-dist .g4-sd-result strong {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ff-ink);
-}
-.g4-scenario-dist .g4-sd-pill {
-  padding: 1px 8px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 650;
-  background: var(--ff-share-bg);
-  color: var(--ff-share);
-}
-.g4-scenario-dist .g4-sd-pill.g4-thin {
-  background: var(--ff-cash-bg);
-  color: var(--ff-cash-text);
-}
-.g4-scenario-dist .g4-sd-verdict {
-  margin: 6px 0 0;
-  font-size: 11.5px;
-  line-height: 1.5;
-  color: var(--ff-muted);
-}
-.g4-scenario-dist .ff-legend span::before {
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  background: var(--c);
-}
-
 /* 6. NB-B03 Figure 3: Market regression R^2 and volatility reduction */
 .g4-r2-vol .g4-rv-grid {
   display: grid;
@@ -5046,12 +4867,6 @@ html[data-theme="dark"] .flow-figure.e05-trough-lab .e05-dot-chip.e05-dotlbl-sho
   .g4-alloc-bar .g4-al-item { padding: 6px 9px; }
 
   /* 5. NB-B03 scenario distribution */
-  .g4-scenario-dist .g4-sd-panels { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .g4-scenario-dist .g4-sd-card { padding: 10px 11px; }
-  .g4-scenario-dist .g4-sd-row,
-  .g4-scenario-dist .g4-sd-axis { grid-template-columns: 54px minmax(0, 1fr) 84px; gap: 5px; }
-  .g4-scenario-dist .g4-sd-key { font-size: 11px; }
-  .g4-scenario-dist .g4-sd-price { font-size: 11.5px; }
 
   /* 6. NB-B03 R2 & volatility */
   .g4-r2-vol .g4-rv-head { display: none; }
@@ -5130,7 +4945,6 @@ html[data-theme="dark"] .flow-figure.e05-trough-lab .e05-dot-chip.e05-dotlbl-sho
   .g4-role-split .g4-rs-span,
   .g4-fin-revenue .g4-fin-box,
   .g4-alloc-bar .g4-al-seg,
-  .g4-scenario-dist .g4-sd-bar,
   .g4-r2-vol .g4-rv-mkt,
   .g4-r2-vol .g4-rv-res,
   .g4-hedge-pnl .g4-hp-half i,
@@ -5391,7 +5205,7 @@ html[data-theme="dark"] .flow-figure.e05-trough-lab .e05-dot-chip.e05-dotlbl-sho
   background: #f3f8f4;
   border-radius: 6px;
   padding: 6px 6px;
-  margin: 2px -6px;
+  margin: 2px 0;
   border-bottom: 0;
 }
 .p01-regimes .p01-rg-name {
@@ -11955,14 +11769,6 @@ html[data-theme="dark"] .flow-figure.e05-trough-lab .e05-dot-chip.e05-dotlbl-sho
   .flow-figure.g1-stock-rights .g1-sr-arrow::before { height: 6px; }
   .flow-figure.g1-stock-rights figcaption { margin-top: 5px; }
 
-  .flow-figure.g4-scenario-dist .ff-head { margin-bottom: 5px; }
-  .flow-figure.g4-scenario-dist .g4-sd-panels { gap: 6px; }
-  .flow-figure.g4-scenario-dist .g4-sd-card { padding: 7px 9px; }
-  .flow-figure.g4-scenario-dist .g4-sd-head { margin-bottom: 4px; }
-  .flow-figure.g4-scenario-dist .g4-sd-probs { height: 15px; margin-bottom: 6px; }
-  .flow-figure.g4-scenario-dist .g4-sd-rows { gap: 3px; }
-  .flow-figure.g4-scenario-dist .g4-sd-bridge { margin-top: 5px; padding-top: 5px; }
-  .flow-figure.g4-scenario-dist figcaption { margin-top: 5px; }
 }
 
 /* 3-child fork (root -> arrow -> branches) without empty trailing columns on desktop */
@@ -12363,4 +12169,31 @@ html[data-theme="dark"] .flow-figure .nb-step-foot {
   .flow-figure [data-ff-only][hidden] {
     display: block !important;
   }
+}
+
+/* Keep the outer axis labels inside the two introductory charts. */
+#nb-a01-cash-timeline .ct-grid { margin-inline-end: 10px; }
+#nb-a03-cost-bases .pc-plot { margin-inline: 36px 8px; }
+
+/* A volume number already appears on each badge. */
+#nb-a01-route .rl-steps strong::before { content: none; }
+@media (max-width: 840px) {
+  #nb-a01-route .rl-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #nb-a01-route .rl-steps li { padding: 6px 9px; }
+  #nb-a01-route .rl-steps strong { display: block; }
+}
+@media (max-width: 540px) {
+  #nb-a01-route .rl-steps { grid-template-columns: minmax(0, 1fr); }
+  #nb-a01-route .rl-steps li {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    column-gap: 8px;
+  }
+  #nb-a01-route .rl-who { grid-area: 1 / 1 / 3; margin: 0; }
+  #nb-a01-route .rl-steps small { grid-column: 2; line-height: 1.35; }
+  #nb-a01-route .rs-optional { margin-top: 8px; padding-top: 6px; }
 }

@@ -1,6 +1,6 @@
 # 卖方五层传导时滞（0–8 季）与双业务周期错位
 
-NB-D06 · 需求、库存与产能周期 · 修订于 2026-11-29
+NB-D06 · 需求、库存与产能周期 · 修订于 2026-12-24
 
 买方分批踩刹车后，紧缩冲击会沿“订单—排产—预收—交付”跨越 0 至 8 个季度逐层上传：短交期的 L1 整机组装 Dell Technologies（DELL）、Wiwynn（6669，台湾）与高价格弹性的 L3 存储 Nanya Technology（2408，台湾）、Micron Technology（MU）、SK hynix（000660，韩国）在 0–4 季率先降温；而 L2 芯片 NVIDIA（NVDA）、Broadcom（AVGO）、L4 光刻代工 ASML Holding（ASML）、TSMC（TSM）、Intel（INTC）及 L5 重型电力设备因积压深厚，买方砍单初季的 GAAP 营收往往仍在创新高。
 

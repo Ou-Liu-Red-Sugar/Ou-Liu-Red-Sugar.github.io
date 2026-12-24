@@ -2,7 +2,7 @@
 
 从仓位大小与 VOO 穿透重叠出发，用 2020 与 2022 两段真实行情看清跨资产制衡与相关性翻转，再建立期货、期权与 CDS 的合约对冲地图，并落回组合现金与再平衡。
 
-Entry: zh-portfolio-diversification-hedging | Node: NB-P01 | Language: zh | Editorial revision: 2026-11-27
+Entry: zh-portfolio-diversification-hedging | Node: NB-P01 | Language: zh | Editorial revision: 2026-12-24
 
 [网页原文](https://ou-liu-redsugar.com/zh/notebook/portfolio-diversification-hedging/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/portfolio-diversification-hedging.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
@@ -17,9 +17,9 @@ Entry: zh-portfolio-diversification-hedging | Node: NB-P01 | Language: zh | Edit
 单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
 ## Supplied entry
-<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261126">
+<link rel="stylesheet" href="/notebook/flow-figures.css?v=20261224b">
 
-[《亏损、波动与持有能力》](/zh/notebook/loss-volatility-holding-capacity/)看的是单只股票的 Risk–Reward 与回撤。回到真实账户，我们手里常常同时拿着宽基基金、几只个股、债券和现金：占总资金 10% 的股票腰斩，组合只掉 5%；可一旦利率急升、通胀抬头或行业周期转向，几笔重仓股一起下跌，整套账户的回撤才会考验持有能力。
+[《亏损、波动与持有能力》](/zh/notebook/loss-volatility-holding-capacity/)讨论了单只股票的持有回报与回撤。回到真实账户，我们手里常常同时拿着宽基基金、几只个股、债券和现金：占总资金 10% 的股票腰斩，组合只掉 5%；可一旦利率急升、通胀抬头或行业周期转向，几笔重仓股一起下跌，整套账户的回撤才会考验持有能力。
 
 2022 年美联储持续加息，跟踪 S&P 500 的 Vanguard S&P 500 ETF（VOO）含分红全年跌去约 18.2%，20 年以上长期美债 ETF（iShares 20+ Year Treasury Bond ETF，TLT）同步大跌约 31.2%，传统 60/40 股债组合全年跌约 23.4%，回撤超过单买 VOO。[^prices]<sup>，</sup>[^tlt] 只靠股票内部多买几只代码，或套用固定不变的股债比例，都挡不住所有宏观冲击。把整套账户搭稳，要把仓位大小、跨资产制衡与合约级对冲放在一起看。
 
@@ -183,7 +183,7 @@ Entry: zh-portfolio-diversification-hedging | Node: NB-P01 | Language: zh | Edit
 <p class="p01-rb-fork-title">补仓前的关键检查：这笔仓位为什么跌成了低配？</p>
 <div class="p01-rb-forks">
 <div class="p01-rb-branch p01-rb-good"><strong>经营完好，仅遇情绪或周期波动（如 2023 秋 KO）</strong>盈利基础未变，逢低补回目标权重等于用更低价格增持同一门生意。</div>
-<div class="p01-rb-branch p01-rb-bad"><strong>经营预期已被改写（如 2025—2026 FISV）</strong>机械按比例补仓会放大永久性亏损，应先重算 Risk–Reward 决定减仓或退出。</div>
+<div class="p01-rb-branch p01-rb-bad"><strong>经营预期已被改写（如 2025—2026 FISV）</strong>先核对盈利和回款情况。如果当初的持股理由已经不成立，按原比例补仓反而会扩大损失。</div>
 </div>
 </div>
 <figcaption>宽基指数与跨资产大类多适用纪律化再平衡；个股仓位在补仓前需要先核对最新经营证据。</figcaption>

@@ -113,7 +113,7 @@
       var noteEl = root.querySelector("[data-f03-note]");
 
       if (nonConv || ev <= 0) {
-        if (evLbl) evLbl.textContent = "既定路径净现值";
+        if (evLbl) evLbl.textContent = "按当前假设算出的净现值";
         setOut("ev", nonConv ? "不收敛" : fmtVal(ev) + " 元");
         if (evOutEl) evOutEl.className = "is-neg";
         setOut("mult", "—");
@@ -128,7 +128,7 @@
         if (noteEl) {
           noteEl.textContent = nonConv
             ? "稳态折现率 k_u,ss（" + (kuSs * 100).toFixed(2) + "%）不高于永续增速（" + G_SS + "%），永续终值不收敛。"
-            : "增量 ROIIC（" + roiic + "%）低于 k_u（" + (ku * 100).toFixed(1) + "%）且高再投资率（" + (b * 100).toFixed(0) + "%）持续吞噬现金流，既定路径净现值为 " + fmtVal(ev) + " 元，正向市场倍数与构成占比不适用。";
+            : "增量 ROIIC（" + roiic + "%）低于 k_u（" + (ku * 100).toFixed(1) + "%）且高再投资率（" + (b * 100).toFixed(0) + "%）持续吞噬现金流，按当前假设算出的净现值为 " + fmtVal(ev) + " 元，正向市场倍数与构成占比不适用。";
         }
       } else {
         var evMult = ev / (nopat0 * (1 + g / 100));

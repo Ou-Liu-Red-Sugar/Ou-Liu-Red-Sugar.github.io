@@ -1,6 +1,6 @@
 {
   "title": "Agent 时代的基本面投资",
-  "description": "从资金、股票、交易与组合地基进入企业生意与财报双螺旋，再完成业务演化路径、分阶段折现率估值与组合两层防线取舍，最后收束于 Agent 辅助的跨公司三表印证与前向基本面复盘；机构对冲范式与金融合约专题按需选读。",
+  "description": "从资金用途、股票交易和组合安排出发，沿一笔生意读懂财报，考察竞争、融资与资本配置。再从交付和收款推算普通股价值，比较不同买入价格下的持有回报。最后回到账户里的资金安排，用多家公司的披露核对原来的判断。",
   "default_node": "S",
   "groups": [
     {
@@ -107,13 +107,13 @@
       "from": "F",
       "to": "M",
       "kind": "main",
-      "label": "将单票多路径价值区间、索取权边界与对手盘拆解带入账户组合取舍与两层防线"
+      "label": "把持有回报和融资风险放回账户，结合用款日期与其他持仓考察"
     },
     {
       "from": "M",
       "to": "I",
       "kind": "main",
-      "label": "个人账户配置与两层防线立稳后，进入 Agent 辅助的跨公司三表印证与全链条核对"
+      "label": "从几笔持仓共同依赖的订单出发，核对上下游的披露"
     },
     {
       "from": "P",
@@ -125,13 +125,13 @@
       "from": "I",
       "to": "J",
       "kind": "main",
-      "label": "用事前留档、财报口径排雷与到期基本面复核持续校准跨公司研究方法"
+      "label": "对齐披露时间和财报口径，核对原来的判断"
     },
     {
       "from": "J",
       "to": "M",
       "kind": "research",
-      "label": "将前向复盘经验与读表防错清单反馈到后续组合配置与持续跟踪"
+      "label": "根据复盘中发现的问题，修订下次要查的项目"
     },
     {
       "from": "A",
@@ -311,7 +311,7 @@
       "from": "H",
       "to": "F",
       "kind": "knowledge",
-      "label": "合约收付用于回报比较；事件报价与研究概率作对照"
+      "label": "比较合约成本、结算条件与实际收付"
     },
     {
       "from": "V",
@@ -479,7 +479,7 @@
       "from": "D",
       "to": "F",
       "kind": "economic",
-      "label": "需求、成本、竞争与周期关系约束业务路径与现金流推演"
+      "label": "需求、成本、竞争与周期变化影响订单和现金流"
     },
     {
       "from": "E",
@@ -521,7 +521,7 @@
       "from": "F",
       "to": "I",
       "kind": "research",
-      "label": "影响投资取舍的敏感未知决定研究范围与复核优先级"
+      "label": "找出对估值影响较大、还需查证的经营条件"
     },
     {
       "from": "I",
@@ -587,7 +587,7 @@
       "from": "F",
       "to": "M",
       "kind": "decision",
-      "label": "同口径的路径价值、价格位置与替代回报直接进入账户资本取舍"
+      "label": "在同一用款日比较继续持有和换仓后的税后金额"
     },
     {
       "from": "P",
@@ -635,7 +635,7 @@
       "from": "N",
       "to": "F",
       "kind": "decision",
-      "label": "用行业关键变量限定路径边界与估值锚（如保险 P/B 与 ROE）"
+      "label": "借助行业指标检查估值假设，例如保险公司的 P/B 与 ROE"
     }
   ],
   "nodes": [
@@ -709,7 +709,7 @@
       "id": "H",
       "title": "预测市场与经营判断",
       "short": "预测市场",
-      "description": "将可核对的事件合约和证据变化接入公司经营情景。"
+      "description": "对照事件的结算标准和公司的业务条款，区分合约结算、项目开工和款项到账的时间。"
     },
     {
       "id": "D",
@@ -725,9 +725,9 @@
     },
     {
       "id": "F",
-      "title": "业务路径、估值与投资判断",
-      "short": "定价与判断",
-      "description": "从业务模型推出未来 1–3 年演化路径与显式余量，用双口径 Minsky 姿态完成索取权桥接，以现价反读市场押注并通过对手盘钢人拆解更新判断。"
+      "title": "经营判断、估值与持有回报",
+      "short": "估值与回报",
+      "description": "同一笔订单晚交付两个月，少收的钱有多少，垫款又增加了多少？从收支时点算到普通股股东的所得，再比较不同价格下的持有回报。"
     },
     {
       "id": "P",
@@ -737,9 +737,9 @@
     },
     {
       "id": "M",
-      "title": "组合配置与持续资本取舍",
+      "title": "组合配置与资金安排",
       "short": "组合配置",
-      "description": "承接 P01 的组合基础与单票估值判断，围绕单路径生存底线与风险收益守恒，完成账户筛选门槛、日常零权利金＋阶段性合约两层防线及持续再平衡。"
+      "description": "从到期账单算出要留多少钱，再核对换仓成本、几笔持仓同时下跌时的损失，以及合约到期能补回多少。"
     },
     {
       "id": "I",
@@ -749,9 +749,9 @@
     },
     {
       "id": "J",
-      "title": "事前留档与前向基本面复盘",
-      "short": "前向复盘",
-      "description": "通过事前留档、财报与取数口径排雷以及到期按实际基本面价值复核，持续校准基本面研究方法。"
+      "title": "事前记录与基本面复盘",
+      "short": "基本面复盘",
+      "description": "按当时能取得的材料写下判断、依据与待核事项。等下一份财报公布后，先对齐期间和口径，再检查哪些判断有了答案。"
     },
     {
       "id": "N",
@@ -1131,13 +1131,13 @@
       "id": "NB-A01",
       "node": "A",
       "title": "Agent 时代的基本面投资",
-      "goal": "作为整套笔记的总起，从一则燃气发电设备订单的垫资低谷与市场计价立起三条底层原则、Agent 辅助跨公司研究方式与两层组合防线，无偏见对照八类主流投资流派的机理与禀赋，并展开全书 80 篇路线。",
+      "goal": "从一笔订单看公司何时要垫钱、股东能分到什么，以及自己的账户能持有多久。",
       "status": "available",
       "url": "/zh/notebook/investment-returns/",
       "reading_profile": {
         "difficulty": "入门",
         "depth": "概览",
-        "note": "从一则设备订单建立单路径生存底线、风险收益守恒、Agent 辅助研究方式、主流投资流派版图与常见资产工具概览，用于全书定向。"
+        "note": "从一笔订单读到公司、股东与自己的现金需要。"
       }
     },
     {
@@ -1235,7 +1235,7 @@
       "id": "NB-A03",
       "node": "A",
       "title": "亏损、波动与持有能力",
-      "goal": "结合行业和基本面重新判断亏损，用 Risk–Reward 与资金条件理解持有和退出。",
+      "goal": "股价下跌后，结合同行表现、盈利变化和用款时间，重新判断持有或卖出的得失。",
       "status": "available",
       "url": "/zh/notebook/loss-volatility-holding-capacity/",
       "reading_profile": {
@@ -1455,131 +1455,131 @@
     {
       "id": "NB-A05",
       "node": "A",
-      "title": "事实、判断与“价格不进权重”",
-      "goal": "严格区分可核对事实、推断与判断，用现价与共识反读市场押注，同时守住路径权重只凭非价格证据的防火墙。",
+      "title": "事实、推算与经营判断",
+      "goal": "从设备折旧与更换辨别原始事实、条件推算和仍需核查的经营判断。",
       "status": "available",
       "url": "/zh/notebook/facts-judgments-price-firewall/",
       "reading_profile": {
         "difficulty": "进阶",
         "depth": "概览",
-        "note": "建立可核对事实、定量推算与机制判断的三层底稿纪律，厘清现价进入估值分析的四条受控通道与反身性边界，并说明多路径加显式余量及事后基本面复核的原理。"
+        "note": "从折旧年限变更辨别可核实事实、条件计算与经营判断。"
       }
     },
     {
       "id": "NB-F02",
       "node": "F",
-      "title": "业务路径、关键驱动与余量",
-      "goal": "告别机械四档涨跌情景模板，从具体业务瓶颈展开未来 1–3 年演化路径、敏感驱动分布、共享产业情景与显式余量。",
+      "title": "经营瓶颈与条件推演",
+      "goal": "从机房交付和收费条件看，某一项延误怎样改变现金需要。",
       "status": "available",
       "url": "/zh/notebook/business-paths-drivers-remainder/",
       "reading_profile": {
-        "difficulty": "深度实务",
+        "difficulty": "进阶",
         "depth": "详解",
-        "note": "掌握从在手合同与物理瓶颈构建 1–3 年演化路径、校准敏感驱动凸性、保留显式余量及统合跨公司共享行业情景的完整方法。"
+        "note": "需要同时考虑并行准备、服务条件、交付时间与垫款。"
       }
     },
     {
       "id": "NB-F03",
       "node": "F",
       "title": "价值构成、分阶段折现率与倍数反推",
-      "goal": "用资产寿命、再投资回报与分阶段折现率推出路径现金流价值，并用具名无风险／信用收益率及隐含倍数做结果核验。",
+      "goal": "从现金流推导估值倍数，辨认折现率、再投资与增长之间的关系。",
       "status": "available",
       "url": "/zh/notebook/value-composition-staged-discount-multiples/",
       "reading_profile": {
         "difficulty": "深度实务",
         "depth": "详解",
-        "note": "掌握企业价值三层拆解、基于国债曲线与隐含 ERP 的分阶段折现率、非价格风险系数 λ 校核，以及隐含倍数输出反推检验。"
+        "note": "先推导现金流倍数，再分别改变再投资回报和折现率。"
       }
     },
     {
       "id": "NB-F04",
       "node": "F",
       "title": "索取权桥接、Minsky 融资姿态与普通股所得",
-      "goal": "把企业级路径价值经表内外全部索取权、双口径 Minsky 融资姿态与净股数变化桥接到普通股每股结果。",
+      "goal": "由经营资产推到每股价值，识别债务与增发对普通股的影响。",
       "status": "available",
       "url": "/zh/notebook/claims-bridge-minsky-posture/",
       "reading_profile": {
         "difficulty": "深度实务",
         "depth": "详解",
-        "note": "建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，说明扣 CapEx 后投机或庞氏公司的融资节点与窗口分层约束。"
+        "note": "先算普通股股东合计能分到多少钱，再核对融资条款和股数变化。"
       }
     },
     {
       "id": "NB-F05",
       "node": "F",
-      "title": "价格位置、Risk-Reward 与替代比较",
-      "goal": "把现价放进路径价值区间反读市场押注与对手盘结构，并与具名现实替代比较年化条件回报与亏损边界。",
+      "title": "买入价格、持有回报与替代选择",
+      "goal": "从买入成本、分红和卖出款算出持有回报，再比较同一笔钱的其他去处。",
       "status": "available",
       "url": "/zh/notebook/price-position-risk-reward-alternatives/",
       "reading_profile": {
         "difficulty": "进阶",
         "depth": "详解",
-        "note": "掌握价格位置标尺读法、落出区间排查纪律、反向对手盘初步画像、同期限含费税年化条件回报折算与五档现实替代比较。"
+        "note": "用两种卖价比较盈亏、年化回报和同期限的另一种选择。"
       }
     },
     {
       "id": "NB-F06",
       "node": "F",
-      "title": "对手盘分析、四分法拆解与前向更新",
-      "goal": "用客观账目核查与交易对手盘钢人论证双轨替代表面内部挑刺，按 A/B/C/D 四步序贯拆解现价与我方价值差额，结合原件复核守住非价格权重底线并持续前向更新。",
+      "title": "估值分歧与证据核查",
+      "goal": "从同一笔出价分清每股收益与倍数的假设，选择能检验经营解释的证据。",
       "status": "available",
       "url": "/zh/notebook/counterparty-analysis-firewall/",
       "reading_profile": {
-        "difficulty": "深度实务",
+        "difficulty": "进阶",
         "depth": "详解",
-        "note": "建立站在交易对手盘一侧的非价格钢人论证、A/B/C/D 四步序贯价差拆解、原件勘误与前向基本面复盘方法。"
+        "note": "借助同一笔出价，分开核查盈利假设和估值倍数。"
       }
     },
     {
       "id": "NB-M02",
       "node": "M",
-      "title": "从账户目标与研究到资本取舍",
-      "goal": "围绕风险收益守恒与宽漏斗高拒绝率原则，建立覆盖经营风险、保护成本与税费摩擦的账户选股过关门槛及仓位分层规则。",
+      "title": "用钱日期、持仓与换仓成本",
+      "goal": "按账单到期日检查账户现金，再比较持有与换仓的税后所得。",
       "status": "available",
       "url": "/zh/notebook/account-goals-capital-hurdles/",
       "reading_profile": {
         "difficulty": "进阶",
-        "depth": "概览",
-        "note": "建立账户约束决策表、扣除短债基准与保护税费摩擦的净进攻补偿门槛瀑布、决定性未知筛查及短债干粉默认态。"
+        "depth": "详解",
+        "note": "对齐用款日，按同一天卖出后到手的现金比较两种安排。"
       }
     },
     {
       "id": "NB-M03",
       "node": "M",
       "title": "组合共同暴露、共因上限与两层防线",
-      "goal": "立足单路径生存底线与风险收益守恒，构建“日常零权利金结构防线＋阶段性合约对冲”的两层组合保护架构，并以共同暴露上限约束同一周期敞口。",
+      "goal": "按共同下跌时的损失估算持仓上限，再分清持有现金与合约保护的作用。",
       "status": "available",
       "url": "/zh/notebook/portfolio-two-layer-protection/",
       "reading_profile": {
         "difficulty": "深度实务",
         "depth": "详解",
-        "note": "围绕单路径生存底线与风险收益守恒，建立共同暴露上限、生息短债储备与阶段性期权／期货对冲相结合的两层组合防线。"
+        "note": "分清共同下跌时的账面损失、到期可用现金和合约赔付。"
       }
     },
     {
       "id": "NB-M05",
       "node": "M",
       "title": "组合再平衡、持续跟踪与复盘",
-      "goal": "明确机械再平衡与让拐点赢家奔跑的边界规则，区分价格漂移、基本面升级与逻辑证伪，建立长周期组合复盘闭环。",
+      "goal": "用原有持仓上限核对比重，再区分增加资金和减少股份。",
       "status": "available",
       "url": "/zh/notebook/portfolio-rebalancing-tracking-review/",
       "reading_profile": {
         "difficulty": "进阶",
         "depth": "详解",
-        "note": "划清纯价格漂移触发的低摩擦机械再平衡、基本面中枢上移后的赢家奔跑与逻辑证伪后的硬性退出边界，建立事前日志复盘闭环。"
+        "note": "分开检查持股数量、账户占比和经营依据。"
       }
     },
     {
       "id": "NB-I01",
       "node": "I",
       "title": "Agent 协作分工：机制判断与事实核对",
-      "goal": "界定研究者、Agent 与确定性程序在广谱一手研究中的职责边界，建立材料截止日冻结、披露质量标记与非价格隔离工作流。",
+      "goal": "安排研究者、Agent 与程序各自能核对的工作。",
       "status": "available",
       "url": "/zh/notebook/agent-collaboration-judgment-verification/",
       "reading_profile": {
         "difficulty": "进阶",
         "depth": "概览",
-        "note": "厘清研究者、Agent 与确定性程序在广谱一手研究中的职责边界，建立三层结构化底稿、提交日冻结、五档披露质量标记与电话会原话价格隔离流程。"
+        "note": "从结论回到原文和计算，区分已发生的事与管理层计划。"
       }
     },
     {
@@ -1598,14 +1598,14 @@
     {
       "id": "NB-J03",
       "node": "J",
-      "title": "事前留档、口径排雷与前向基本面复盘",
-      "goal": "系统梳理真实财报研读与跨公司取数中的九类典型口径陷阱，建立事前留档、四维自检与 1–3 年期满按实际基本面价值复核的研究闭环。",
+      "title": "事前记录与基本面复盘",
+      "goal": "保留原来的判断，用后来取得的材料逐项核对。",
       "status": "available",
       "url": "/zh/notebook/forward-review-accounting-traps/",
       "reading_profile": {
         "difficulty": "进阶",
         "depth": "详解",
-        "note": "梳理真实财报研读与跨公司对账中的九类典型口径陷阱，建立事前留档、四维自检与到期按实际基本面价值复核的完整研究闭环。"
+        "note": "还原记录日期，找出能支持或修正一句经营判断的材料。"
       }
     },
     {
@@ -1858,7 +1858,7 @@
       "id": "NB-G05",
       "node": "G",
       "title": "备兑与期权持仓的取舍",
-      "goal": "比较备兑卖出、保护性持仓与直接持股的权利、机会与成本，并接入多路径价值分位作为行权价与期限锚定参考。",
+      "goal": "比较直接持股、备兑卖出看涨期权与买入保护性看跌期权的成本和到期结果。",
       "status": "planned",
       "url": null
     },
@@ -1866,7 +1866,7 @@
       "id": "NB-G06",
       "node": "G",
       "title": "价差组合与策略选择",
-      "goal": "按基本面价值区间、跨表风险信号与隐含波动率（IV）水位，比较 Put Spread、Collar 与 Seagull 等多腿期权的净结果与执行约束。",
+      "goal": "逐笔合并期权的现金收付，比较价差、领口与海鸥式组合的保护范围和履约义务。",
       "status": "planned",
       "url": null
     },
@@ -1906,7 +1906,7 @@
       "id": "NB-H04",
       "node": "H",
       "title": "预测市场与经营判断",
-      "goal": "用事件证据与报价更新公司经营判断，说明事件影响经过哪些条件。",
+      "goal": "分清合约结算与实际经营进展，追踪一项许可从获批到产生收入还差哪些条件。",
       "status": "planned",
       "url": null
     },
@@ -1990,19 +1990,19 @@
   ],
   "reading_route": {
     "title": "从投资基础到公司研究",
-    "description": "按“市场与组合地基 → 生意、收入与现金底座 → 成本竞争与产业周期 → 合并底线与资本配置 → 路径估值与组合防线 → 跨公司印证与前向复盘”推进；机构对冲范式与金融合约专题按实际需要选读。",
+    "description": "主线从资金和股票开始。读懂企业的生意与财报后，再研究估值、持有回报和账户安排，最后用上下游披露核对原来的判断。行业、组合与合约专题可按需选读。",
     "steps": [
       {
         "id": "NB-A01",
         "number": 1,
         "title": "Agent 时代的基本面投资",
-        "note": "从 GEV 订单与单路径生存底线出发，确立风险收益守恒、Agent 辅助研究方式、两层组合防线、八大流派机理对照与全书 80 篇路线。",
+        "note": "从一笔订单读到公司、股东与自己的现金需要。",
         "status": "available",
         "url": "/zh/notebook/investment-returns/",
         "reading_profile": {
           "difficulty": "入门",
           "depth": "概览",
-          "note": "从一则设备订单建立单路径生存底线、风险收益守恒、Agent 辅助研究方式、主流投资流派版图与常见资产工具概览，用于全书定向。"
+          "note": "从一笔订单读到公司、股东与自己的现金需要。"
         }
       },
       {
@@ -2222,13 +2222,13 @@
           "id": "NB-A01",
           "number": 1,
           "title": "Agent 时代的基本面投资",
-          "note": "从 GEV 订单与单路径生存底线出发，确立风险收益守恒、Agent 辅助研究方式、两层组合防线、八大流派机理对照与全书 80 篇路线。",
+          "note": "从一笔订单读到公司、股东与自己的现金需要。",
           "status": "available",
           "url": "/zh/notebook/investment-returns/",
           "reading_profile": {
             "difficulty": "入门",
             "depth": "概览",
-            "note": "从一则设备订单建立单路径生存底线、风险收益守恒、Agent 辅助研究方式、主流投资流派版图与常见资产工具概览，用于全书定向。"
+            "note": "从一笔订单读到公司、股东与自己的现金需要。"
           }
         },
         "previous": null,
@@ -2264,13 +2264,13 @@
           "id": "NB-A01",
           "number": 1,
           "title": "Agent 时代的基本面投资",
-          "note": "从 GEV 订单与单路径生存底线出发，确立风险收益守恒、Agent 辅助研究方式、两层组合防线、八大流派机理对照与全书 80 篇路线。",
+          "note": "从一笔订单读到公司、股东与自己的现金需要。",
           "status": "available",
           "url": "/zh/notebook/investment-returns/",
           "reading_profile": {
             "difficulty": "入门",
             "depth": "概览",
-            "note": "从一则设备订单建立单路径生存底线、风险收益守恒、Agent 辅助研究方式、主流投资流派版图与常见资产工具概览，用于全书定向。"
+            "note": "从一笔订单读到公司、股东与自己的现金需要。"
           }
         },
         "next": {
@@ -3219,14 +3219,14 @@
         "next": {
           "id": "NB-A05",
           "number": 26,
-          "title": "事实、判断与“价格不进权重”",
-          "note": "区分事实、推算与判断，明确现价进入分析的四条受控通道与反身性边界，不用固定情景模板与股价回测。",
+          "title": "事实、推算与经营判断",
+          "note": "分清报表事实、按条件算出的数字和需要另找证据的判断。",
           "status": "available",
           "url": "/zh/notebook/facts-judgments-price-firewall/",
           "reading_profile": {
             "difficulty": "进阶",
             "depth": "概览",
-            "note": "建立可核对事实、定量推算与机制判断的三层底稿纪律，厘清现价进入估值分析的四条受控通道与反身性边界，并说明多路径加显式余量及事后基本面复核的原理。"
+            "note": "从折旧年限变更辨别可核实事实、条件计算与经营判断。"
           }
         }
       },
@@ -3234,14 +3234,14 @@
         "current": {
           "id": "NB-A05",
           "number": 26,
-          "title": "事实、判断与“价格不进权重”",
-          "note": "区分事实、推算与判断，明确现价进入分析的四条受控通道与反身性边界，不用固定情景模板与股价回测。",
+          "title": "事实、推算与经营判断",
+          "note": "分清报表事实、按条件算出的数字和需要另找证据的判断。",
           "status": "available",
           "url": "/zh/notebook/facts-judgments-price-firewall/",
           "reading_profile": {
             "difficulty": "进阶",
             "depth": "概览",
-            "note": "建立可核对事实、定量推算与机制判断的三层底稿纪律，厘清现价进入估值分析的四条受控通道与反身性边界，并说明多路径加显式余量及事后基本面复核的原理。"
+            "note": "从折旧年限变更辨别可核实事实、条件计算与经营判断。"
           }
         },
         "previous": {
@@ -3260,14 +3260,14 @@
         "next": {
           "id": "NB-F02",
           "number": 27,
-          "title": "业务路径、关键驱动与余量",
-          "note": "由真实业务瓶颈展开 1–3 年演化路径、敏感驱动分布、共享产业情景与显式余量。",
+          "title": "经营瓶颈与条件推演",
+          "note": "改变一次交付日期，比较不同合同下的回款和资金缺口。",
           "status": "available",
           "url": "/zh/notebook/business-paths-drivers-remainder/",
           "reading_profile": {
-            "difficulty": "深度实务",
+            "difficulty": "进阶",
             "depth": "详解",
-            "note": "掌握从在手合同与物理瓶颈构建 1–3 年演化路径、校准敏感驱动凸性、保留显式余量及统合跨公司共享行业情景的完整方法。"
+            "note": "需要同时考虑并行准备、服务条件、交付时间与垫款。"
           }
         }
       },
@@ -3275,40 +3275,40 @@
         "current": {
           "id": "NB-F02",
           "number": 27,
-          "title": "业务路径、关键驱动与余量",
-          "note": "由真实业务瓶颈展开 1–3 年演化路径、敏感驱动分布、共享产业情景与显式余量。",
+          "title": "经营瓶颈与条件推演",
+          "note": "改变一次交付日期，比较不同合同下的回款和资金缺口。",
           "status": "available",
           "url": "/zh/notebook/business-paths-drivers-remainder/",
           "reading_profile": {
-            "difficulty": "深度实务",
+            "difficulty": "进阶",
             "depth": "详解",
-            "note": "掌握从在手合同与物理瓶颈构建 1–3 年演化路径、校准敏感驱动凸性、保留显式余量及统合跨公司共享行业情景的完整方法。"
+            "note": "需要同时考虑并行准备、服务条件、交付时间与垫款。"
           }
         },
         "previous": {
           "id": "NB-A05",
           "number": 26,
-          "title": "事实、判断与“价格不进权重”",
-          "note": "区分事实、推算与判断，明确现价进入分析的四条受控通道与反身性边界，不用固定情景模板与股价回测。",
+          "title": "事实、推算与经营判断",
+          "note": "分清报表事实、按条件算出的数字和需要另找证据的判断。",
           "status": "available",
           "url": "/zh/notebook/facts-judgments-price-firewall/",
           "reading_profile": {
             "difficulty": "进阶",
             "depth": "概览",
-            "note": "建立可核对事实、定量推算与机制判断的三层底稿纪律，厘清现价进入估值分析的四条受控通道与反身性边界，并说明多路径加显式余量及事后基本面复核的原理。"
+            "note": "从折旧年限变更辨别可核实事实、条件计算与经营判断。"
           }
         },
         "next": {
           "id": "NB-F03",
           "number": 28,
           "title": "价值构成、分阶段折现率与倍数反推",
-          "note": "用现金流、再投资回报与分阶段折现率推出价值区间，把倍数留作结果反推校验。",
+          "note": "先推导现金流倍数，再分别改变再投资回报和折现率。",
           "status": "available",
           "url": "/zh/notebook/value-composition-staged-discount-multiples/",
           "reading_profile": {
             "difficulty": "深度实务",
             "depth": "详解",
-            "note": "掌握企业价值三层拆解、基于国债曲线与隐含 ERP 的分阶段折现率、非价格风险系数 λ 校核，以及隐含倍数输出反推检验。"
+            "note": "先推导现金流倍数，再分别改变再投资回报和折现率。"
           }
         }
       },
@@ -3317,39 +3317,39 @@
           "id": "NB-F03",
           "number": 28,
           "title": "价值构成、分阶段折现率与倍数反推",
-          "note": "用现金流、再投资回报与分阶段折现率推出价值区间，把倍数留作结果反推校验。",
+          "note": "先推导现金流倍数，再分别改变再投资回报和折现率。",
           "status": "available",
           "url": "/zh/notebook/value-composition-staged-discount-multiples/",
           "reading_profile": {
             "difficulty": "深度实务",
             "depth": "详解",
-            "note": "掌握企业价值三层拆解、基于国债曲线与隐含 ERP 的分阶段折现率、非价格风险系数 λ 校核，以及隐含倍数输出反推检验。"
+            "note": "先推导现金流倍数，再分别改变再投资回报和折现率。"
           }
         },
         "previous": {
           "id": "NB-F02",
           "number": 27,
-          "title": "业务路径、关键驱动与余量",
-          "note": "由真实业务瓶颈展开 1–3 年演化路径、敏感驱动分布、共享产业情景与显式余量。",
+          "title": "经营瓶颈与条件推演",
+          "note": "改变一次交付日期，比较不同合同下的回款和资金缺口。",
           "status": "available",
           "url": "/zh/notebook/business-paths-drivers-remainder/",
           "reading_profile": {
-            "difficulty": "深度实务",
+            "difficulty": "进阶",
             "depth": "详解",
-            "note": "掌握从在手合同与物理瓶颈构建 1–3 年演化路径、校准敏感驱动凸性、保留显式余量及统合跨公司共享行业情景的完整方法。"
+            "note": "需要同时考虑并行准备、服务条件、交付时间与垫款。"
           }
         },
         "next": {
           "id": "NB-F04",
           "number": 29,
           "title": "索取权桥接、Minsky 融资姿态与普通股所得",
-          "note": "按全部表内外索取权、双口径 Minsky 姿态与分档融资节点精准桥接到普通股每股所得。",
+          "note": "先算普通股股东合计能分到多少钱，再核对融资条款和股数变化。",
           "status": "available",
           "url": "/zh/notebook/claims-bridge-minsky-posture/",
           "reading_profile": {
             "difficulty": "深度实务",
             "depth": "详解",
-            "note": "建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，说明扣 CapEx 后投机或庞氏公司的融资节点与窗口分层约束。"
+            "note": "先算普通股股东合计能分到多少钱，再核对融资条款和股数变化。"
           }
         }
       },
@@ -3358,39 +3358,39 @@
           "id": "NB-F04",
           "number": 29,
           "title": "索取权桥接、Minsky 融资姿态与普通股所得",
-          "note": "按全部表内外索取权、双口径 Minsky 姿态与分档融资节点精准桥接到普通股每股所得。",
+          "note": "先算普通股股东合计能分到多少钱，再核对融资条款和股数变化。",
           "status": "available",
           "url": "/zh/notebook/claims-bridge-minsky-posture/",
           "reading_profile": {
             "difficulty": "深度实务",
             "depth": "详解",
-            "note": "建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，说明扣 CapEx 后投机或庞氏公司的融资节点与窗口分层约束。"
+            "note": "先算普通股股东合计能分到多少钱，再核对融资条款和股数变化。"
           }
         },
         "previous": {
           "id": "NB-F03",
           "number": 28,
           "title": "价值构成、分阶段折现率与倍数反推",
-          "note": "用现金流、再投资回报与分阶段折现率推出价值区间，把倍数留作结果反推校验。",
+          "note": "先推导现金流倍数，再分别改变再投资回报和折现率。",
           "status": "available",
           "url": "/zh/notebook/value-composition-staged-discount-multiples/",
           "reading_profile": {
             "difficulty": "深度实务",
             "depth": "详解",
-            "note": "掌握企业价值三层拆解、基于国债曲线与隐含 ERP 的分阶段折现率、非价格风险系数 λ 校核，以及隐含倍数输出反推检验。"
+            "note": "先推导现金流倍数，再分别改变再投资回报和折现率。"
           }
         },
         "next": {
           "id": "NB-F05",
           "number": 30,
-          "title": "价格位置、Risk-Reward 与替代比较",
-          "note": "把现价放进路径价值区间反读市场预期与对手盘立场，并与现实替代比较 Risk-Reward。",
+          "title": "买入价格、持有回报与替代选择",
+          "note": "用两种卖价比较盈亏、年化回报和同期限的另一种选择。",
           "status": "available",
           "url": "/zh/notebook/price-position-risk-reward-alternatives/",
           "reading_profile": {
             "difficulty": "进阶",
             "depth": "详解",
-            "note": "掌握价格位置标尺读法、落出区间排查纪律、反向对手盘初步画像、同期限含费税年化条件回报折算与五档现实替代比较。"
+            "note": "用两种卖价比较盈亏、年化回报和同期限的另一种选择。"
           }
         }
       },
@@ -3398,40 +3398,40 @@
         "current": {
           "id": "NB-F05",
           "number": 30,
-          "title": "价格位置、Risk-Reward 与替代比较",
-          "note": "把现价放进路径价值区间反读市场预期与对手盘立场，并与现实替代比较 Risk-Reward。",
+          "title": "买入价格、持有回报与替代选择",
+          "note": "用两种卖价比较盈亏、年化回报和同期限的另一种选择。",
           "status": "available",
           "url": "/zh/notebook/price-position-risk-reward-alternatives/",
           "reading_profile": {
             "difficulty": "进阶",
             "depth": "详解",
-            "note": "掌握价格位置标尺读法、落出区间排查纪律、反向对手盘初步画像、同期限含费税年化条件回报折算与五档现实替代比较。"
+            "note": "用两种卖价比较盈亏、年化回报和同期限的另一种选择。"
           }
         },
         "previous": {
           "id": "NB-F04",
           "number": 29,
           "title": "索取权桥接、Minsky 融资姿态与普通股所得",
-          "note": "按全部表内外索取权、双口径 Minsky 姿态与分档融资节点精准桥接到普通股每股所得。",
+          "note": "先算普通股股东合计能分到多少钱，再核对融资条款和股数变化。",
           "status": "available",
           "url": "/zh/notebook/claims-bridge-minsky-posture/",
           "reading_profile": {
             "difficulty": "深度实务",
             "depth": "详解",
-            "note": "建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，说明扣 CapEx 后投机或庞氏公司的融资节点与窗口分层约束。"
+            "note": "先算普通股股东合计能分到多少钱，再核对融资条款和股数变化。"
           }
         },
         "next": {
           "id": "NB-F06",
           "number": 31,
-          "title": "对手盘分析、四分法拆解与前向更新",
-          "note": "用双轨复核、对手盘非价格钢人论证、A/B/C/D 四步序贯价差拆解与原件核查检验盲区并前向更新。",
+          "title": "估值分歧与证据核查",
+          "note": "借助同一笔出价，分开核查盈利假设和估值倍数。",
           "status": "available",
           "url": "/zh/notebook/counterparty-analysis-firewall/",
           "reading_profile": {
-            "difficulty": "深度实务",
+            "difficulty": "进阶",
             "depth": "详解",
-            "note": "建立站在交易对手盘一侧的非价格钢人论证、A/B/C/D 四步序贯价差拆解、原件勘误与前向基本面复盘方法。"
+            "note": "借助同一笔出价，分开核查盈利假设和估值倍数。"
           }
         }
       },
@@ -3439,40 +3439,40 @@
         "current": {
           "id": "NB-F06",
           "number": 31,
-          "title": "对手盘分析、四分法拆解与前向更新",
-          "note": "用双轨复核、对手盘非价格钢人论证、A/B/C/D 四步序贯价差拆解与原件核查检验盲区并前向更新。",
+          "title": "估值分歧与证据核查",
+          "note": "借助同一笔出价，分开核查盈利假设和估值倍数。",
           "status": "available",
           "url": "/zh/notebook/counterparty-analysis-firewall/",
           "reading_profile": {
-            "difficulty": "深度实务",
+            "difficulty": "进阶",
             "depth": "详解",
-            "note": "建立站在交易对手盘一侧的非价格钢人论证、A/B/C/D 四步序贯价差拆解、原件勘误与前向基本面复盘方法。"
+            "note": "借助同一笔出价，分开核查盈利假设和估值倍数。"
           }
         },
         "previous": {
           "id": "NB-F05",
           "number": 30,
-          "title": "价格位置、Risk-Reward 与替代比较",
-          "note": "把现价放进路径价值区间反读市场预期与对手盘立场，并与现实替代比较 Risk-Reward。",
+          "title": "买入价格、持有回报与替代选择",
+          "note": "用两种卖价比较盈亏、年化回报和同期限的另一种选择。",
           "status": "available",
           "url": "/zh/notebook/price-position-risk-reward-alternatives/",
           "reading_profile": {
             "difficulty": "进阶",
             "depth": "详解",
-            "note": "掌握价格位置标尺读法、落出区间排查纪律、反向对手盘初步画像、同期限含费税年化条件回报折算与五档现实替代比较。"
+            "note": "用两种卖价比较盈亏、年化回报和同期限的另一种选择。"
           }
         },
         "next": {
           "id": "NB-M02",
           "number": 32,
-          "title": "从账户目标与研究到资本取舍",
-          "note": "用宽漏斗高拒绝率门槛把单票判断放回真实账户：预期补偿必须覆盖保护成本与税费摩擦，否则保留短债干粉。",
+          "title": "用钱日期、持仓与换仓成本",
+          "note": "对齐用款日，按同一天卖出后到手的现金比较两种安排。",
           "status": "available",
           "url": "/zh/notebook/account-goals-capital-hurdles/",
           "reading_profile": {
             "difficulty": "进阶",
-            "depth": "概览",
-            "note": "建立账户约束决策表、扣除短债基准与保护税费摩擦的净进攻补偿门槛瀑布、决定性未知筛查及短债干粉默认态。"
+            "depth": "详解",
+            "note": "对齐用款日，按同一天卖出后到手的现金比较两种安排。"
           }
         }
       },
@@ -3480,40 +3480,40 @@
         "current": {
           "id": "NB-M02",
           "number": 32,
-          "title": "从账户目标与研究到资本取舍",
-          "note": "用宽漏斗高拒绝率门槛把单票判断放回真实账户：预期补偿必须覆盖保护成本与税费摩擦，否则保留短债干粉。",
+          "title": "用钱日期、持仓与换仓成本",
+          "note": "对齐用款日，按同一天卖出后到手的现金比较两种安排。",
           "status": "available",
           "url": "/zh/notebook/account-goals-capital-hurdles/",
           "reading_profile": {
             "difficulty": "进阶",
-            "depth": "概览",
-            "note": "建立账户约束决策表、扣除短债基准与保护税费摩擦的净进攻补偿门槛瀑布、决定性未知筛查及短债干粉默认态。"
+            "depth": "详解",
+            "note": "对齐用款日，按同一天卖出后到手的现金比较两种安排。"
           }
         },
         "previous": {
           "id": "NB-F06",
           "number": 31,
-          "title": "对手盘分析、四分法拆解与前向更新",
-          "note": "用双轨复核、对手盘非价格钢人论证、A/B/C/D 四步序贯价差拆解与原件核查检验盲区并前向更新。",
+          "title": "估值分歧与证据核查",
+          "note": "借助同一笔出价，分开核查盈利假设和估值倍数。",
           "status": "available",
           "url": "/zh/notebook/counterparty-analysis-firewall/",
           "reading_profile": {
-            "difficulty": "深度实务",
+            "difficulty": "进阶",
             "depth": "详解",
-            "note": "建立站在交易对手盘一侧的非价格钢人论证、A/B/C/D 四步序贯价差拆解、原件勘误与前向基本面复盘方法。"
+            "note": "借助同一笔出价，分开核查盈利假设和估值倍数。"
           }
         },
         "next": {
           "id": "NB-M03",
           "number": 33,
           "title": "组合共同暴露、共因上限与两层防线",
-          "note": "建立单路径生存底线下的两层组合防线（日常零权利金结构防线＋阶段性合约对冲）与共同暴露上限。",
+          "note": "分清共同下跌时的账面损失、到期可用现金和合约赔付。",
           "status": "available",
           "url": "/zh/notebook/portfolio-two-layer-protection/",
           "reading_profile": {
             "difficulty": "深度实务",
             "depth": "详解",
-            "note": "围绕单路径生存底线与风险收益守恒，建立共同暴露上限、生息短债储备与阶段性期权／期货对冲相结合的两层组合防线。"
+            "note": "分清共同下跌时的账面损失、到期可用现金和合约赔付。"
           }
         }
       },
@@ -3522,39 +3522,39 @@
           "id": "NB-M03",
           "number": 33,
           "title": "组合共同暴露、共因上限与两层防线",
-          "note": "建立单路径生存底线下的两层组合防线（日常零权利金结构防线＋阶段性合约对冲）与共同暴露上限。",
+          "note": "分清共同下跌时的账面损失、到期可用现金和合约赔付。",
           "status": "available",
           "url": "/zh/notebook/portfolio-two-layer-protection/",
           "reading_profile": {
             "difficulty": "深度实务",
             "depth": "详解",
-            "note": "围绕单路径生存底线与风险收益守恒，建立共同暴露上限、生息短债储备与阶段性期权／期货对冲相结合的两层组合防线。"
+            "note": "分清共同下跌时的账面损失、到期可用现金和合约赔付。"
           }
         },
         "previous": {
           "id": "NB-M02",
           "number": 32,
-          "title": "从账户目标与研究到资本取舍",
-          "note": "用宽漏斗高拒绝率门槛把单票判断放回真实账户：预期补偿必须覆盖保护成本与税费摩擦，否则保留短债干粉。",
+          "title": "用钱日期、持仓与换仓成本",
+          "note": "对齐用款日，按同一天卖出后到手的现金比较两种安排。",
           "status": "available",
           "url": "/zh/notebook/account-goals-capital-hurdles/",
           "reading_profile": {
             "difficulty": "进阶",
-            "depth": "概览",
-            "note": "建立账户约束决策表、扣除短债基准与保护税费摩擦的净进攻补偿门槛瀑布、决定性未知筛查及短债干粉默认态。"
+            "depth": "详解",
+            "note": "对齐用款日，按同一天卖出后到手的现金比较两种安排。"
           }
         },
         "next": {
           "id": "NB-M05",
           "number": 34,
           "title": "组合再平衡、持续跟踪与复盘",
-          "note": "明确机械再平衡与让拐点赢家奔跑的边界判据，建立带事前理由记录的持续复盘闭环。",
+          "note": "分开检查持股数量、账户占比和经营依据。",
           "status": "available",
           "url": "/zh/notebook/portfolio-rebalancing-tracking-review/",
           "reading_profile": {
             "difficulty": "进阶",
             "depth": "详解",
-            "note": "划清纯价格漂移触发的低摩擦机械再平衡、基本面中枢上移后的赢家奔跑与逻辑证伪后的硬性退出边界，建立事前日志复盘闭环。"
+            "note": "分开检查持股数量、账户占比和经营依据。"
           }
         }
       },
@@ -3563,39 +3563,39 @@
           "id": "NB-M05",
           "number": 34,
           "title": "组合再平衡、持续跟踪与复盘",
-          "note": "明确机械再平衡与让拐点赢家奔跑的边界判据，建立带事前理由记录的持续复盘闭环。",
+          "note": "分开检查持股数量、账户占比和经营依据。",
           "status": "available",
           "url": "/zh/notebook/portfolio-rebalancing-tracking-review/",
           "reading_profile": {
             "difficulty": "进阶",
             "depth": "详解",
-            "note": "划清纯价格漂移触发的低摩擦机械再平衡、基本面中枢上移后的赢家奔跑与逻辑证伪后的硬性退出边界，建立事前日志复盘闭环。"
+            "note": "分开检查持股数量、账户占比和经营依据。"
           }
         },
         "previous": {
           "id": "NB-M03",
           "number": 33,
           "title": "组合共同暴露、共因上限与两层防线",
-          "note": "建立单路径生存底线下的两层组合防线（日常零权利金结构防线＋阶段性合约对冲）与共同暴露上限。",
+          "note": "分清共同下跌时的账面损失、到期可用现金和合约赔付。",
           "status": "available",
           "url": "/zh/notebook/portfolio-two-layer-protection/",
           "reading_profile": {
             "difficulty": "深度实务",
             "depth": "详解",
-            "note": "围绕单路径生存底线与风险收益守恒，建立共同暴露上限、生息短债储备与阶段性期权／期货对冲相结合的两层组合防线。"
+            "note": "分清共同下跌时的账面损失、到期可用现金和合约赔付。"
           }
         },
         "next": {
           "id": "NB-I01",
           "number": 35,
           "title": "Agent 协作分工：机制判断与事实核对",
-          "note": "厘清研究者、Agent 与程序在广谱一手研究中的判断与核对分工，守住截止日冻结与原件定位底线。",
+          "note": "从结论回到原文和计算，区分已发生的事与管理层计划。",
           "status": "available",
           "url": "/zh/notebook/agent-collaboration-judgment-verification/",
           "reading_profile": {
             "difficulty": "进阶",
             "depth": "概览",
-            "note": "厘清研究者、Agent 与确定性程序在广谱一手研究中的职责边界，建立三层结构化底稿、提交日冻结、五档披露质量标记与电话会原话价格隔离流程。"
+            "note": "从结论回到原文和计算，区分已发生的事与管理层计划。"
           }
         }
       },
@@ -3604,26 +3604,26 @@
           "id": "NB-I01",
           "number": 35,
           "title": "Agent 协作分工：机制判断与事实核对",
-          "note": "厘清研究者、Agent 与程序在广谱一手研究中的判断与核对分工，守住截止日冻结与原件定位底线。",
+          "note": "从结论回到原文和计算，区分已发生的事与管理层计划。",
           "status": "available",
           "url": "/zh/notebook/agent-collaboration-judgment-verification/",
           "reading_profile": {
             "difficulty": "进阶",
             "depth": "概览",
-            "note": "厘清研究者、Agent 与确定性程序在广谱一手研究中的职责边界，建立三层结构化底稿、提交日冻结、五档披露质量标记与电话会原话价格隔离流程。"
+            "note": "从结论回到原文和计算，区分已发生的事与管理层计划。"
           }
         },
         "previous": {
           "id": "NB-M05",
           "number": 34,
           "title": "组合再平衡、持续跟踪与复盘",
-          "note": "明确机械再平衡与让拐点赢家奔跑的边界判据，建立带事前理由记录的持续复盘闭环。",
+          "note": "分开检查持股数量、账户占比和经营依据。",
           "status": "available",
           "url": "/zh/notebook/portfolio-rebalancing-tracking-review/",
           "reading_profile": {
             "difficulty": "进阶",
             "depth": "详解",
-            "note": "划清纯价格漂移触发的低摩擦机械再平衡、基本面中枢上移后的赢家奔跑与逻辑证伪后的硬性退出边界，建立事前日志复盘闭环。"
+            "note": "分开检查持股数量、账户占比和经营依据。"
           }
         },
         "next": {
@@ -3658,26 +3658,26 @@
           "id": "NB-I01",
           "number": 35,
           "title": "Agent 协作分工：机制判断与事实核对",
-          "note": "厘清研究者、Agent 与程序在广谱一手研究中的判断与核对分工，守住截止日冻结与原件定位底线。",
+          "note": "从结论回到原文和计算，区分已发生的事与管理层计划。",
           "status": "available",
           "url": "/zh/notebook/agent-collaboration-judgment-verification/",
           "reading_profile": {
             "difficulty": "进阶",
             "depth": "概览",
-            "note": "厘清研究者、Agent 与确定性程序在广谱一手研究中的职责边界，建立三层结构化底稿、提交日冻结、五档披露质量标记与电话会原话价格隔离流程。"
+            "note": "从结论回到原文和计算，区分已发生的事与管理层计划。"
           }
         },
         "next": {
           "id": "NB-J03",
           "number": 37,
-          "title": "事前留档、口径排雷与前向基本面复盘",
-          "note": "梳理财报研读与取数中的九类典型口径陷阱，建立事前留档与到期按实际基本面价值复核的闭环。",
+          "title": "事前记录与基本面复盘",
+          "note": "还原记录日期，找出能支持或修正一句经营判断的材料。",
           "status": "available",
           "url": "/zh/notebook/forward-review-accounting-traps/",
           "reading_profile": {
             "difficulty": "进阶",
             "depth": "详解",
-            "note": "梳理真实财报研读与跨公司对账中的九类典型口径陷阱，建立事前留档、四维自检与到期按实际基本面价值复核的完整研究闭环。"
+            "note": "还原记录日期，找出能支持或修正一句经营判断的材料。"
           }
         }
       },
@@ -3685,14 +3685,14 @@
         "current": {
           "id": "NB-J03",
           "number": 37,
-          "title": "事前留档、口径排雷与前向基本面复盘",
-          "note": "梳理财报研读与取数中的九类典型口径陷阱，建立事前留档与到期按实际基本面价值复核的闭环。",
+          "title": "事前记录与基本面复盘",
+          "note": "还原记录日期，找出能支持或修正一句经营判断的材料。",
           "status": "available",
           "url": "/zh/notebook/forward-review-accounting-traps/",
           "reading_profile": {
             "difficulty": "进阶",
             "depth": "详解",
-            "note": "梳理真实财报研读与跨公司对账中的九类典型口径陷阱，建立事前留档、四维自检与到期按实际基本面价值复核的完整研究闭环。"
+            "note": "还原记录日期，找出能支持或修正一句经营判断的材料。"
           }
         },
         "previous": {
@@ -4003,13 +4003,13 @@
             "id": "NB-A01",
             "number": 1,
             "title": "Agent 时代的基本面投资",
-            "note": "从 GEV 订单与单路径生存底线出发，确立风险收益守恒、Agent 辅助研究方式、两层组合防线、八大流派机理对照与全书 80 篇路线。",
+            "note": "从一笔订单读到公司、股东与自己的现金需要。",
             "status": "available",
             "url": "/zh/notebook/investment-returns/",
             "reading_profile": {
               "difficulty": "入门",
               "depth": "概览",
-              "note": "从一则设备订单建立单路径生存底线、风险收益守恒、Agent 辅助研究方式、主流投资流派版图与常见资产工具概览，用于全书定向。"
+              "note": "从一笔订单读到公司、股东与自己的现金需要。"
             }
           },
           {
@@ -4378,8 +4378,8 @@
       },
       {
         "id": "judgment",
-        "title": "路径、估值与投资判断",
-        "goal": "守住“价格不进权重”边界，由业务模型展开未来 1–3 年演化路径与显式余量，以分阶段折现率推出价值区间并用倍数反推核对，完成双口径 Minsky 融资姿态桥接与对手盘四步价差拆解。",
+        "title": "经营判断、估值与持有回报",
+        "goal": "区分披露、推算与判断，考察交付时间和融资条件怎样影响每股价值。从买入价格算到持有回报，再查清不同估值各自依赖的假设。",
         "entry_ids": [
           "NB-A05",
           "NB-F02",
@@ -4392,79 +4392,79 @@
           {
             "id": "NB-A05",
             "number": 26,
-            "title": "事实、判断与“价格不进权重”",
-            "note": "区分事实、推算与判断，明确现价进入分析的四条受控通道与反身性边界，不用固定情景模板与股价回测。",
+            "title": "事实、推算与经营判断",
+            "note": "分清报表事实、按条件算出的数字和需要另找证据的判断。",
             "status": "available",
             "url": "/zh/notebook/facts-judgments-price-firewall/",
             "reading_profile": {
               "difficulty": "进阶",
               "depth": "概览",
-              "note": "建立可核对事实、定量推算与机制判断的三层底稿纪律，厘清现价进入估值分析的四条受控通道与反身性边界，并说明多路径加显式余量及事后基本面复核的原理。"
+              "note": "从折旧年限变更辨别可核实事实、条件计算与经营判断。"
             }
           },
           {
             "id": "NB-F02",
             "number": 27,
-            "title": "业务路径、关键驱动与余量",
-            "note": "由真实业务瓶颈展开 1–3 年演化路径、敏感驱动分布、共享产业情景与显式余量。",
+            "title": "经营瓶颈与条件推演",
+            "note": "改变一次交付日期，比较不同合同下的回款和资金缺口。",
             "status": "available",
             "url": "/zh/notebook/business-paths-drivers-remainder/",
             "reading_profile": {
-              "difficulty": "深度实务",
+              "difficulty": "进阶",
               "depth": "详解",
-              "note": "掌握从在手合同与物理瓶颈构建 1–3 年演化路径、校准敏感驱动凸性、保留显式余量及统合跨公司共享行业情景的完整方法。"
+              "note": "需要同时考虑并行准备、服务条件、交付时间与垫款。"
             }
           },
           {
             "id": "NB-F03",
             "number": 28,
             "title": "价值构成、分阶段折现率与倍数反推",
-            "note": "用现金流、再投资回报与分阶段折现率推出价值区间，把倍数留作结果反推校验。",
+            "note": "先推导现金流倍数，再分别改变再投资回报和折现率。",
             "status": "available",
             "url": "/zh/notebook/value-composition-staged-discount-multiples/",
             "reading_profile": {
               "difficulty": "深度实务",
               "depth": "详解",
-              "note": "掌握企业价值三层拆解、基于国债曲线与隐含 ERP 的分阶段折现率、非价格风险系数 λ 校核，以及隐含倍数输出反推检验。"
+              "note": "先推导现金流倍数，再分别改变再投资回报和折现率。"
             }
           },
           {
             "id": "NB-F04",
             "number": 29,
             "title": "索取权桥接、Minsky 融资姿态与普通股所得",
-            "note": "按全部表内外索取权、双口径 Minsky 姿态与分档融资节点精准桥接到普通股每股所得。",
+            "note": "先算普通股股东合计能分到多少钱，再核对融资条款和股数变化。",
             "status": "available",
             "url": "/zh/notebook/claims-bridge-minsky-posture/",
             "reading_profile": {
               "difficulty": "深度实务",
               "depth": "详解",
-              "note": "建立从企业价值经表内外索取权、金融子公司剥离、双口径 Minsky 融资姿态到净股数路径的完整桥接，说明扣 CapEx 后投机或庞氏公司的融资节点与窗口分层约束。"
+              "note": "先算普通股股东合计能分到多少钱，再核对融资条款和股数变化。"
             }
           },
           {
             "id": "NB-F05",
             "number": 30,
-            "title": "价格位置、Risk-Reward 与替代比较",
-            "note": "把现价放进路径价值区间反读市场预期与对手盘立场，并与现实替代比较 Risk-Reward。",
+            "title": "买入价格、持有回报与替代选择",
+            "note": "用两种卖价比较盈亏、年化回报和同期限的另一种选择。",
             "status": "available",
             "url": "/zh/notebook/price-position-risk-reward-alternatives/",
             "reading_profile": {
               "difficulty": "进阶",
               "depth": "详解",
-              "note": "掌握价格位置标尺读法、落出区间排查纪律、反向对手盘初步画像、同期限含费税年化条件回报折算与五档现实替代比较。"
+              "note": "用两种卖价比较盈亏、年化回报和同期限的另一种选择。"
             }
           },
           {
             "id": "NB-F06",
             "number": 31,
-            "title": "对手盘分析、四分法拆解与前向更新",
-            "note": "用双轨复核、对手盘非价格钢人论证、A/B/C/D 四步序贯价差拆解与原件核查检验盲区并前向更新。",
+            "title": "估值分歧与证据核查",
+            "note": "借助同一笔出价，分开核查盈利假设和估值倍数。",
             "status": "available",
             "url": "/zh/notebook/counterparty-analysis-firewall/",
             "reading_profile": {
-              "difficulty": "深度实务",
+              "difficulty": "进阶",
               "depth": "详解",
-              "note": "建立站在交易对手盘一侧的非价格钢人论证、A/B/C/D 四步序贯价差拆解、原件勘误与前向基本面复盘方法。"
+              "note": "借助同一笔出价，分开核查盈利假设和估值倍数。"
             }
           }
         ],
@@ -4473,8 +4473,8 @@
       },
       {
         "id": "portfolio_allocation",
-        "title": "从单票回到组合与资本取舍",
-        "goal": "在 P01 的组合地基与单票判断之上，围绕单路径生存底线与风险收益守恒，建立高拒绝率筛选门槛、日常零权利金＋阶段性合约两层防线、共同暴露上限及机械再平衡与拐点赢家边界。",
+        "title": "从个股回到组合与资金安排",
+        "goal": "按用款日期留出资金，比较继续持有与换仓的成本。合并计算多只股票一起下跌的损失，再看持仓调整和期权各能提供多少保护。",
         "entry_ids": [
           "NB-M02",
           "NB-M03",
@@ -4484,40 +4484,40 @@
           {
             "id": "NB-M02",
             "number": 32,
-            "title": "从账户目标与研究到资本取舍",
-            "note": "用宽漏斗高拒绝率门槛把单票判断放回真实账户：预期补偿必须覆盖保护成本与税费摩擦，否则保留短债干粉。",
+            "title": "用钱日期、持仓与换仓成本",
+            "note": "对齐用款日，按同一天卖出后到手的现金比较两种安排。",
             "status": "available",
             "url": "/zh/notebook/account-goals-capital-hurdles/",
             "reading_profile": {
               "difficulty": "进阶",
-              "depth": "概览",
-              "note": "建立账户约束决策表、扣除短债基准与保护税费摩擦的净进攻补偿门槛瀑布、决定性未知筛查及短债干粉默认态。"
+              "depth": "详解",
+              "note": "对齐用款日，按同一天卖出后到手的现金比较两种安排。"
             }
           },
           {
             "id": "NB-M03",
             "number": 33,
             "title": "组合共同暴露、共因上限与两层防线",
-            "note": "建立单路径生存底线下的两层组合防线（日常零权利金结构防线＋阶段性合约对冲）与共同暴露上限。",
+            "note": "分清共同下跌时的账面损失、到期可用现金和合约赔付。",
             "status": "available",
             "url": "/zh/notebook/portfolio-two-layer-protection/",
             "reading_profile": {
               "difficulty": "深度实务",
               "depth": "详解",
-              "note": "围绕单路径生存底线与风险收益守恒，建立共同暴露上限、生息短债储备与阶段性期权／期货对冲相结合的两层组合防线。"
+              "note": "分清共同下跌时的账面损失、到期可用现金和合约赔付。"
             }
           },
           {
             "id": "NB-M05",
             "number": 34,
             "title": "组合再平衡、持续跟踪与复盘",
-            "note": "明确机械再平衡与让拐点赢家奔跑的边界判据，建立带事前理由记录的持续复盘闭环。",
+            "note": "分开检查持股数量、账户占比和经营依据。",
             "status": "available",
             "url": "/zh/notebook/portfolio-rebalancing-tracking-review/",
             "reading_profile": {
               "difficulty": "进阶",
               "depth": "详解",
-              "note": "划清纯价格漂移触发的低摩擦机械再平衡、基本面中枢上移后的赢家奔跑与逻辑证伪后的硬性退出边界，建立事前日志复盘闭环。"
+              "note": "分开检查持股数量、账户占比和经营依据。"
             }
           }
         ],
@@ -4526,8 +4526,8 @@
       },
       {
         "id": "agent_research",
-        "title": "跨公司印证、Agent 协作与前向复盘",
-        "goal": "厘清人机在广谱一手研究中的判断与核对分工，把多家上下游企业的三张财报连成产业链对账网，并通过事前留档、口径排雷与事后基本面复核形成闭环。",
+        "title": "跨公司印证、Agent 协作与基本面复盘",
+        "goal": "借助 Agent 查阅上下游披露，核对相同业务在各家报表里的记录。分清当时已有的证据与事后才知道的结果，找出原有解释中需要修改的部分。",
         "entry_ids": [
           "NB-I01",
           "NB-I02",
@@ -4538,13 +4538,13 @@
             "id": "NB-I01",
             "number": 35,
             "title": "Agent 协作分工：机制判断与事实核对",
-            "note": "厘清研究者、Agent 与程序在广谱一手研究中的判断与核对分工，守住截止日冻结与原件定位底线。",
+            "note": "从结论回到原文和计算，区分已发生的事与管理层计划。",
             "status": "available",
             "url": "/zh/notebook/agent-collaboration-judgment-verification/",
             "reading_profile": {
               "difficulty": "进阶",
               "depth": "概览",
-              "note": "厘清研究者、Agent 与确定性程序在广谱一手研究中的职责边界，建立三层结构化底稿、提交日冻结、五档披露质量标记与电话会原话价格隔离流程。"
+              "note": "从结论回到原文和计算，区分已发生的事与管理层计划。"
             }
           },
           {
@@ -4563,14 +4563,14 @@
           {
             "id": "NB-J03",
             "number": 37,
-            "title": "事前留档、口径排雷与前向基本面复盘",
-            "note": "梳理财报研读与取数中的九类典型口径陷阱，建立事前留档与到期按实际基本面价值复核的闭环。",
+            "title": "事前记录与基本面复盘",
+            "note": "还原记录日期，找出能支持或修正一句经营判断的材料。",
             "status": "available",
             "url": "/zh/notebook/forward-review-accounting-traps/",
             "reading_profile": {
               "difficulty": "进阶",
               "depth": "详解",
-              "note": "梳理真实财报研读与跨公司对账中的九类典型口径陷阱，建立事前留档、四维自检与到期按实际基本面价值复核的完整研究闭环。"
+              "note": "还原记录日期，找出能支持或修正一句经营判断的材料。"
             }
           }
         ],
@@ -5026,7 +5026,7 @@
             "id": "NB-G05",
             "number": 74,
             "title": "备兑与期权持仓的取舍",
-            "note": "按相应工具或判断问题选读。把备兑卖 Call 与保护性 Put 的行权价锚定到路径价值区间，并与 NB-M03 常态零权利金／警示期保护接口衔接。",
+            "note": "比较持股、备兑卖出和买入保护的到期损益，核对提前退出时的费用和资金安排。",
             "status": "planned",
             "url": null
           },
@@ -5034,7 +5034,7 @@
             "id": "NB-G06",
             "number": 75,
             "title": "价差组合与策略选择",
-            "note": "按相应工具或判断问题选读。在路径价值区间与跨表张力 × IV 框架下比较 Put Spread、Collar 与 Seagull 等多腿战术对冲结构。",
+            "note": "把同一到期日的各笔合约放在一起，检查保护从哪里开始、在哪里结束。",
             "status": "planned",
             "url": null
           }
@@ -5101,7 +5101,7 @@
             "id": "NB-H04",
             "number": 80,
             "title": "预测市场与经营判断",
-            "note": "按相应工具或判断问题选读。用事件证据与报价更新公司经营判断，说明事件影响经过哪些条件。",
+            "note": "从事件合约回到公司披露，辨认哪些经营问题在合约结算后仍然没有答案。",
             "status": "planned",
             "url": null
           }

@@ -19,6 +19,8 @@
 {{ $relations := dict "main" "学习衔接" "knowledge" "知识支持" "economic" "经济联系" "decision" "决策用途" "research" "研究与反馈" }}
 {{ $available := where $map.entries "status" "available" }}
 {{ $first := index $route.steps 0 }}
+{{ $mainReady := 0 }}
+{{ range $available }}{{ if not (in $optionalIds .id) }}{{ $mainReady = add $mainReady 1 }}{{ end }}{{ end }}
 <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/learning-map.css" }}">
 <script type="module" src="{{ partial "notebook/asset.html" "/notebook/learning-map.js" }}"></script>
 <script defer src="{{ partial "notebook/asset.html" "/notebook/notebook-home.js" }}"></script>
@@ -40,7 +42,7 @@
     <dl class="nb-hero-stats" aria-label="笔记进度">
       <div><dt>已完成</dt><dd>{{ len $available }}<small> 篇</small></dd></div>
       <div><dt>总规划</dt><dd>{{ len $map.entries }}<small> 篇</small></dd></div>
-      {{ with $route.next }}<div class="nb-hero-next"><dt>下一篇规划</dt><dd>{{ printf "%02d" (int .number) }} · {{ .title }}</dd></div>{{ end }}
+      <div class="nb-hero-next"><dt>主线七卷</dt><dd>{{ $mainReady }} / {{ sub (len $map.entries) (len $optionalIds) }} 篇</dd></div>
     </dl>
   </header>
 
@@ -66,7 +68,7 @@
         </div>
       </div>
 
-      <p class="nb-volume-group-label" data-nb-group-label="main">主线七卷 · 从基本面框架、估值组合到 Agent 研究实验</p>
+      <p class="nb-volume-group-label" data-nb-group-label="main">主线七卷 · 从企业经营、估值与组合安排到跨公司核对</p>
       <div class="nb-volumes">
         {{ $m := 0 }}{{ $active := false }}
         {{ range $route.phases }}{{ if not (hasPrefix .id "optional_") }}{{ $m = add $m 1 }}

@@ -431,7 +431,7 @@ R_{\mathrm{要求}}=\frac{PN}{Mm}.
 <figcaption>净利率按 2025 年可比口径计算：129.58 ÷ 480.62 ≈ 27.0%。股价为实际收盘价，PE、股数与净利率均为本篇设定的条件。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-d02-price-text-1">只需改变 PE、净利率或股数中的任意一项条件，反推出来的收入增长要求就会大幅移动<span data-text-detail>（DBS 报告未在该处完整界定其 forward PE 的盈利期间，本篇限定为 2026 全年可比口径，不用于复刻报告目标价；计算采用 129.58 ÷ 480.62 的精确净利率，股数维持 2025 年稀释加权平均股数）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>在下方推演器里拖动滑块就能切身体会：单凭一个 78.76 美元的股价，解不出增长率、利润率与估值倍数三个未知数。
+<span data-text-versions id="nb-d02-price-text-1">只需改变 PE、净利率或股数中的任意一项条件，反推出来的收入增长要求就会大幅移动<span data-text-detail>（DBS 报告未在该处完整界定其 forward PE 的盈利期间，这里把盈利期间定为 2026 全年。计算采用 129.58 ÷ 480.62 的精确净利率，股数维持 2025 年稀释加权平均股数）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>在下方推演器里拖动滑块就能切身体会：单凭一个 78.76 美元的股价，解不出增长率、利润率与估值倍数三个未知数。
 
 <div data-experiment-slot="nb-d02-price-lab"></div>
 

@@ -2,7 +2,7 @@
 
 拆开销量、净价、客户和产品组合，用真实业绩与预测市场辨认增长预期，再从股价反推所需收入，交给经营证据检验。
 
-Entry: zh-revenue-growth-expectations | Node: NB-D02 | Language: zh | Editorial revision: 2026-11-28
+Entry: zh-revenue-growth-expectations | Node: NB-D02 | Language: zh | Editorial revision: 2026-12-24
 
 [网页原文](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/revenue-growth-expectations.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
@@ -448,7 +448,7 @@ R_{\mathrm{要求}}=\frac{PN}{Mm}.
 <figcaption>净利率按 2025 年可比口径计算：129.58 ÷ 480.62 ≈ 27.0%。股价为实际收盘价，PE、股数与净利率均为本篇设定的条件。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-d02-price-text-1">只需改变 PE、净利率或股数中的任意一项条件，反推出来的收入增长要求就会大幅移动<span data-text-detail>（DBS 报告未在该处完整界定其 forward PE 的盈利期间，本篇限定为 2026 全年可比口径，不用于复刻报告目标价；计算采用 129.58 ÷ 480.62 的精确净利率，股数维持 2025 年稀释加权平均股数）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>在下方推演器里拖动滑块就能切身体会：单凭一个 78.76 美元的股价，解不出增长率、利润率与估值倍数三个未知数。
+<span data-text-versions id="nb-d02-price-text-1">只需改变 PE、净利率或股数中的任意一项条件，反推出来的收入增长要求就会大幅移动<span data-text-detail>（DBS 报告未在该处完整界定其 forward PE 的盈利期间，这里把盈利期间定为 2026 全年。计算采用 129.58 ÷ 480.62 的精确净利率，股数维持 2025 年稀释加权平均股数）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>在下方推演器里拖动滑块就能切身体会：单凭一个 78.76 美元的股价，解不出增长率、利润率与估值倍数三个未知数。
 
 <div data-experiment-slot="nb-d02-price-lab"></div>
 
@@ -653,7 +653,7 @@ This is reference material for the learner's current request. Use the supplied e
       },
       "required_unit": {
         "locator": "PDF p1右上 4 May 2026；PDF p1 Key Financial Data / Share Price (USD) 78.76；表下 Closing Price as of 30 Apr 2026；PDF p1 Investment Overview，Maintain BUY段：TP86 pegged to a higher 26x fwd PE；PDF p1 12-mth Target Price (USD) 86.0",
-        "scope": "当前URL取得的本地PDF实际为2026-05-04版，报告列示2026-04-30收盘价78.76。；26倍是分析师为其目标价选择的forward PE；本篇可把这个已公开数值作为有出处、可调整的条件输入。",
+        "scope": "2026 年 5 月 4 日版报告列出 4 月 30 日收盘价 78.76 美元。分析师使用的 26 倍远期市盈率在本例中只是一项可调假设。",
         "purpose": "按当前学习问题核对本篇采用的数字、期间或经营机制，其余内容按需读取。"
       },
       "title": "DBS US Equity Research — Coca-Cola: The world remains thirsty for Coke",

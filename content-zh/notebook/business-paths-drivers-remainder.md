@@ -1,6 +1,6 @@
 {
-  "title": "业务路径、关键驱动与余量",
-  "description": "告别好、中、差对称情景抽屉，从在手合同、产能交期与管理层兑现记录出发，顺着具体商业瓶颈展开未来 1–3 年演化路径与显式余量；区分敏感驱动的点估计与偏斜分布均值，防范将纯下行余量归一化抹平，并建立同周期企业的共享情景条件权重与市场共识覆盖检验。",
+  "title": "经营瓶颈与条件推演",
+  "description": "机房晚通电两个月，公司是少收两个月的钱，还是晚两个月收齐？先查哪一步拖住交付，再看合同怎样规定服务期和到期日。",
   "layout": "entry",
   "notebookid": "zh-business-paths-drivers-remainder",
   "math": true,
@@ -9,238 +9,98 @@
 }
 
 <link rel="stylesheet" href="/notebook/flow-figures.css?v=20261203p1">
+<link rel="stylesheet" href="/notebook/conditions.css?v=20261224a">
 <script src="/notebook/flow-figures.js?v=20261012-6" defer></script>
 
-打开常见的估值电子表格，往往会看到预先画好的四个对称抽屉：乐观、基准、悲观与极端尾部，分别填上加减几个百分点的收入增速，再配上一组“基准 50%、乐观与悲观各 20%”的整齐权重。可真实企业的未来一至三年很少顺着对称旋钮平滑增减——经营结果常常在两三个具体卡点上骤然分叉：大宗算力积压能否按期通电交付、新一代制程能否跨过盈亏平衡良率，或者前置签下的租赁与折旧阶梯会不会在利用率爬满前先一步啃蚀营业利润。
+设备款付出去了，服务器也运到了机房。什么时候才能收到客户的钱？假如通电比原计划晚了两个月，我们会少收两个月的钱，还是晚两个月收到同样多的钱？
 
-承接[《事实、判断与“价格不进权重”》](/zh/notebook/facts-judgments-price-firewall/)的证据隔离纪律、[《需求、库存与产能周期》](/zh/notebook/demand-inventory-capacity-cycles/)的传导时滞、[《技术创新与商业化》](/zh/notebook/tech-innovation-commercialization/)的量产门槛，以及[《债务、融资与现金低谷》](/zh/notebook/debt-financing-cash-troughs/)的偿债测试，本篇把企业经营分析正式推进到多路径推演：先盘清在手合同与兑现记录，顺着商业瓶颈长出 1–3 年演化路径与显式余量，校准关键驱动的偏斜凸性，并在同一产业周期内对齐跨公司情景权重。
+## 交付前的最后一步 {#nb-f02-bottleneck-paths}
 
-## 从具体经营瓶颈长出路径与显式余量 {#nb-f02-bottleneck-paths}
+先站到客户这一边。我们租了一批算力训练模型，机房运营商把服务器的签收单发过来了，可训练任务还跑不起来。机器得通电、联网，还得一起通过测试。只要供电没跟上，即使再运来一车服务器，我们也得接着等。
 
-预设好、中、差固定模板之所以屡屡失灵，根源出在三处结构错位。首先，只要把中间一列命名为“基准情景”，建模者就会不自觉地朝当前卖方一致预期与二级市场股价靠拢；其次，对总收入做机械的上下微调，抓不住重资产折旧悬崖或长期照付不议租约触发时的非线性利润跳变；最后，把所有说不清的冲击统统塞进一个 5% 的尾部桶，容易制造“百分之百未来都已算尽”的虚假安全感。
+假设设备安装和供电准备可以同时进行。两项工作都完成后，机房还要花一整周做联合测试，假定测试一次通过，客户随即验收。现在运营商愿意付一笔加急费，让其中一项准备工作提前一周完成。花在哪一项上，客户才能早一周用上算力？
 
-贴合商业现实的做法，是找出决定未来 1–3 年走向的两三个物理或契约瓶颈，顺着每个瓶颈的不同兑现结果自然长出若干条经营路径 \(P_i\)（对应非价格权重 \(w_i\)），同时单列一项**显式余量** \(r\)，使 \(\sum_i w_i + r = 1\)。已知路径刻画商业逻辑可追踪、财务三表可闭合的世界线；显式余量则坦率留给那些一旦发生便会打断常规经营定价、在当下无法靠加减几个参数硬凑现金流的体制断裂情形。
-
-<figure class="flow-figure" id="nb-f02-fork-fig" data-ff-views>
-<div class="ff-head"><p class="ff-title">机械四档情景模板 vs. 从真实瓶颈长出的路径与显式余量</p><div class="ff-switch" role="group" aria-label="切换路径构建方式" hidden><button type="button" data-ff-view-choice="preset" aria-pressed="true">机械四档模板</button><button type="button" data-ff-view-choice="bottleneck" aria-pressed="false">瓶颈路径与余量</button></div></div>
-<div class="nb-fig-stage" data-ff-only="preset">
-<div class="nb-fork">
-  <div class="nb-step is-warn">
-    <p class="nb-step-title">先摆四个固定抽屉</p>
-    <p class="nb-step-text">Bull 25% · Base 50% · Bear 20% · Tail 5%</p>
-    <p class="nb-step-foot" style="color:#b5483a">总权重强行凑满 100%</p>
-  </div>
-  <span class="nb-arrow is-risk" aria-hidden="true"></span>
-  <div class="nb-branches">
-    <div class="nb-step is-risk"><p class="nb-step-title" style="margin:0">1. “基准列”隐性向现价与共识靠拢</p></div>
-    <div class="nb-step is-risk"><p class="nb-step-title" style="margin:0">2. 对称加减增速漏掉折旧与租约断崖</p></div>
-    <div class="nb-step is-risk"><p class="nb-step-title" style="margin:0">3. 5% 尾部桶制造“未知已算清”错觉</p></div>
-  </div>
-  <span class="nb-arrow is-risk" aria-hidden="true"></span>
-  <div class="nb-step is-solid-risk">
-    <p class="nb-step-title">因果脱节的估值表</p>
-    <p class="nb-step-text">新财报落地时不知哪条经营卡点被印证或证伪</p>
-    <p class="nb-step-foot">极易沦为目标价倒推工具</p>
-  </div>
+<figure class="flow-figure nc-fig " id="nb-f02-bottleneck-fig" data-ff-views aria-labelledby="nb-f02-bottleneck-fig-head">
+<div class="ff-head"><p class="ff-title" id="nb-f02-bottleneck-fig-head">哪笔加急费能让客户早一周用上设备？</p><div class="ff-switch" role="group" aria-label="哪笔加急费能让客户早一周用上设备？" hidden><button type="button" data-ff-view-choice="0" aria-pressed="true">原计划</button><button type="button" data-ff-view-choice="1" aria-pressed="false">安装早一周</button><button type="button" data-ff-view-choice="2" aria-pressed="false">供电早一周</button></div></div>
+<div data-ff-only="0" class="nc-view">
+<strong>原计划</strong><div class="nc-dates"><span>工作进度</span><span>第 1 周</span><span>第 2 周</span><span>第 3 周</span><span>第 4 周</span><span>第 5 周</span></div><div class="nc-dates"><span>安装</span><b class="nc-equip" style="grid-column:2/4">第 2 周末</b></div><div class="nc-dates"><span>供电</span><b class="nc-power" style="grid-column:2/6">第 4 周末</b></div><div class="nc-dates"><span>测试</span><b class="nc-check" style="grid-column:6/7">第 5 周末</b></div><div class="nc-issue">第 4 周末两项准备都已完成，最早在第 5 周末验收。</div>
 </div>
+<div data-ff-only="1" class="nc-view">
+<strong>安装早一周</strong><div class="nc-dates"><span>工作进度</span><span>第 1 周</span><span>第 2 周</span><span>第 3 周</span><span>第 4 周</span><span>第 5 周</span></div><div class="nc-dates"><span>安装</span><b class="nc-equip" style="grid-column:2/3">第 1 周末</b></div><div class="nc-dates"><span>供电</span><b class="nc-power" style="grid-column:2/6">第 4 周末</b></div><div class="nc-dates"><span>测试</span><b class="nc-check" style="grid-column:6/7">第 5 周末</b></div><div class="nc-issue">第 4 周末两项准备都已完成，最早在第 5 周末验收。</div>
 </div>
-<div class="nb-fig-stage" data-ff-only="bottleneck" hidden>
-<div class="nb-fork">
-  <div class="nb-step is-core">
-    <p class="nb-step-title">核心经营卡点（AMZN）</p>
-    <ul class="nb-step-list">
-      <li>AWS 5,780 亿积压通电消化</li>
-      <li>部分服务器 5 年折旧压力</li>
-      <li>履约自动化与广告利润率</li>
-      <li class="is-warn">扩产期债市再融资窗口</li>
-    </ul>
-  </div>
-  <span class="nb-arrow" aria-hidden="true"></span>
-  <div class="nb-branches">
-    <div class="nb-step is-core">
-      <p class="nb-step-title">可闭合 1–3 年演化路径（∑w = 0.90）</p>
-      <ul class="nb-step-list">
-        <li>积压顺畅转化＋零售提效增厚利润</li>
-        <li>折旧前置挤压云利润率／自研芯片让利</li>
-        <li>外部融资收窄迫使推迟非核心机房</li>
-      </ul>
-    </div>
-    <div class="nb-step is-warn is-dashed">
-      <p class="nb-step-title">显式未知／下行余量（r = 0.10）</p>
-      <p class="nb-step-foot" style="margin-top:2px">结构性反垄断拆分或算力需求断崖重估</p>
-    </div>
-  </div>
-  <span class="nb-arrow" aria-hidden="true"></span>
-  <div class="nb-step is-solid-core">
-    <p class="nb-step-title">∑w_i + r = 1</p>
-    <p class="nb-step-text">每条路径均附带季度可核验路标</p>
-    <p class="nb-step-foot">余量单列不硬凑</p>
-  </div>
+<div data-ff-only="2" class="nc-view">
+<strong>供电早一周</strong><div class="nc-dates"><span>工作进度</span><span>第 1 周</span><span>第 2 周</span><span>第 3 周</span><span>第 4 周</span><span>第 5 周</span></div><div class="nc-dates"><span>安装</span><b class="nc-equip" style="grid-column:2/4">第 2 周末</b></div><div class="nc-dates"><span>供电</span><b class="nc-power" style="grid-column:2/5">第 3 周末</b></div><div class="nc-dates"><span>测试</span><b class="nc-check" style="grid-column:5/6">第 4 周末</b></div><div class="nc-issue">第 3 周末两项准备都已完成，最早在第 4 周末验收。</div>
 </div>
-</div>
-<figcaption>点击切换两种构建方式。顺着具体经营瓶颈展开路径，才能让后续每份季报都成为印证或剪枝的客观标尺。</figcaption>
+<figcaption>安装和供电可以并行。两项都完成后开始测试，假定用时一周，一次通过。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-f02-text-horizon">之所以把显式分叉定在未来 1–3 年，是由订单可见度与建设周期共同决定的：往后看超过三年，现有的在手积压大多已经履约完毕，竞争对手的新建产线也足以投产改写供需，继续按年度细拆十条分支只会徒增伪精度；不过对新药管线、新晶圆厂或尚处亏损爬坡期的长孕育成长股，第 3 年往往还未跨过商业化或利润率拐点，显式路径应顺延至关键拐点兑现（如 3–5 年），避免把最关键的商业拐点整块塞进终值黑箱<span data-text-detail>（至于某项不利情形究竟该单列成一条承压路径还是放进显式余量 \(r\)，判别标准看三表传导能否定量落盘：像融资利差跳升 200 个基点或服务器利用率推迟两季爬满，完全可以算出利息与折旧影响，应当单列为承压路径；而涉及跨国供应链物理中断或核心业务强制分拆等体制剧变，强行点估现金流缺乏依据，归入显式余量并标明方向更为诚实）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+设备先装好，测试还得等通电。反过来，哪怕供电已经就绪，设备没装好也没法开始测试。要找出这里的**经营瓶颈**，我们可以像图中这样，每次只把一项工作提前，看看交付日期能不能跟着往前挪。假如两项工作恰好在同一天完成，单催哪一项都没用了。
 
-## 锚定在手合同、交期与管理层兑现记录 {#nb-f02-anchor-backlog}
+## 未售算力的购买条件 {#nb-f02-anchor-backlog}
 
-动笔填写第一年营收增速之前，稳健的顺序是先把截至研究日已经签字生效的物理与契约底牌全部摊在桌面上：最近一期的分部运行基数、剩余履约义务（RPO）与客户预付款、不可撤销的采购与未起租租赁承诺，以及设备从下订到通电投产的真实交期。唯有先把这些已经锁死未来几季现金流去向的硬约束对平，逐年的销量、净价与固定成本分摊才不会变成空中楼阁。对消费零售、广告或自助产品驱动（PLG）等天然没有多年期 RPO 与大型设备交期的行业，首年起点锚则切换为分群客户留存率（NRR／复购）、同店增速、门店坪效与获客回本周期。
+即使算力已经能用了，客户也未必会把它全部买走。CoreWeave（CRWV）在 2025 年 9 月 15 日提交的公告里披露了它在 9 月 9 日与 NVIDIA（NVDA）签下的一份订单。对于订单覆盖的数据中心，如果 CRWV 自己的客户没有用完约定范围内的算力，且 CRWV 满足交付和服务可用性要求，NVDA 就有义务买下剩余未售的算力。[^order]
 
-Amazon（AMZN）与 Caterpillar（CAT）在 2026 年三季报披露的两组账目，展示了在手合同怎样同时构成增长底垫与成本硬约束。[^amzn-10q-26q3]<sup>，</sup>[^cat-10q-26q3] 在 CAT 一侧，发电设备积压高企与客户大额预付款锁住了近端排产，但建筑工程机械经销商去库存与发动机扩产的跨年建设期，同时限制了短期交付上限；在 AMZN 一侧，云业务庞大的长期积压提供了收入能见度，而提前签下的机房租约、设备采购与部分服务器及网络设备缩短至 5 年的折旧年限，则意味着一旦客户提货放缓，折旧与租金会先一步挤压利润率。[^amzn-fy25]
+我们把两批还没人用的服务器放在一起看。一批已经能按约定提供服务，只是暂时没找到足够多的客户。另一批还在等通电，交付不了。哪一批能算进 NVDA 的购买承诺？
 
-<figure class="flow-figure" id="nb-f02-anchor-fig" data-ff-views>
-<div class="ff-head"><p class="ff-title">在手合同、交期与折旧承诺的双向锁定（2026 Q3 财报实证）</p><div class="ff-switch" role="group" aria-label="切换公司样本" hidden><button type="button" data-ff-view-choice="cat" aria-pressed="true">CAT · 积压与交期</button><button type="button" data-ff-view-choice="amzn" aria-pressed="false">AMZN · 云与折旧</button></div></div>
-<div class="nb-fig-stage" data-ff-only="cat">
-<div class="nb-cols">
-  <div class="nb-step is-core">
-    <p class="nb-step-title">在手需求底垫（10-Q 已核实事实）</p>
-    <ul class="nb-step-list">
-      <li>全集团确定积压：780 亿美元</li>
-      <li>客户预付款／合同负债：87.06 亿美元（+96.8%）</li>
-      <li>发电业务（Power &amp; Energy）单季同比 +30%</li>
-    </ul>
-    <p class="nb-step-foot" style="color:#145343">真金白银定金锁住近端大型机组排产</p>
-  </div>
-  <div class="nb-step is-warn">
-    <p class="nb-step-title">交付交期与传统周期反制</p>
-    <ul class="nb-step-list">
-      <li>建筑工程机械：Q4 预计 16 亿美元经销商去库</li>
-      <li>1.5 GW 发动机扩产：2027 年起逐步爬坡释放</li>
-      <li>铁路业务：由 P&amp;E 内部调入 RI（非资产剥离）</li>
-    </ul>
-    <p class="nb-step-foot" style="color:#8f6033">防把跨年扩产规划误当即期已交付收入</p>
-  </div>
+<figure class="flow-figure nc-fig " id="nb-f02-anchor-fig" aria-labelledby="nb-f02-anchor-fig-head">
+<div class="ff-head"><p class="ff-title" id="nb-f02-anchor-fig-head">NVDA 的购买义务覆盖哪些算力</p><span class="ff-sub">按 CRWV 的 8-K 摘要逐项核对</span></div>
+<div class="nc-rows">
+<div class="nc-row"><strong>订单范围</strong><span>这批算力在所披露的订单范围内吗？</span><b>先对订单</b></div>
+<div class="nc-row"><strong>协议期限</strong><span>协议及订单是否仍然有效？</span><b>核对终止条款</b></div>
+<div class="nc-row"><strong>服务条件</strong><span>交付和服务可用性要求是否已经满足？</span><b>查履约记录</b></div>
 </div>
-</div>
-<div class="nb-fig-stage" data-ff-only="amzn" hidden>
-<div class="nb-cols">
-  <div class="nb-step is-core">
-    <p class="nb-step-title">在手需求底垫（10-Q 已核实事实）</p>
-    <ul class="nb-step-list">
-      <li>AWS 剩余履约义务（RPO）：5,780 亿美元</li>
-      <li>北美与国际履约网络区域化持续压降单均成本</li>
-      <li>高毛利电商广告收入随商业搜索流量稳步扩张</li>
-    </ul>
-    <p class="nb-step-foot" style="color:#145343">长协合同支撑未来 3–4 年云收入底盘</p>
-  </div>
-  <div class="nb-step is-risk">
-    <p class="nb-step-title">前置资本承诺与折旧阶梯</p>
-    <ul class="nb-step-list">
-      <li>未起租数据中心租约：1,649.2 亿美元</li>
-      <li>设备与无条件采购承诺：1,596.4 亿美元</li>
-      <li>部分服务器与网络设备折旧：6→5 年</li>
-    </ul>
-    <p class="nb-step-foot" style="color:#b5483a">通电上架与客户提货一旦错期即压缩云利润率</p>
-  </div>
-</div>
-</div>
-<figcaption>点击切换两家实证。把在手积压与不可撤销支出放在同一张时间表上核对，才能抓准量价与折旧的真实咬合节奏。</figcaption>
+<figcaption>符合条件时，NVDA 承担约定范围内剩余未售算力的购买义务，期限至 2032 年 4 月 13 日。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-f02-text-trackrecord">同样需要回查原件的还有**管理层过往兑现记录**。把三年前年报电话会上的扩产、良率或利润率目标拿出来，同今日实际入账的财务数字逐项对表，管理层的话语权折扣就有了客观标尺<span data-text-detail>（例如对比半导体制造环节：TSMC（TSM）与 ASML Holding（ASML）的扩产指引背后，分别有 2,342.3 亿新台币客户产能预付款与 93.0 亿欧元非流动合同负债提供真金白银背书；反观 Intel（INTC）晶圆代工部门在外部大客户导入屡次延后、2025 财年分部营业亏损达 103.2 亿美元的记录下，对其远期外部代工目标自然需要赋予更审慎的转化权重）</span>。[^tsm-q2-6k]<sup>，</sup>[^asml-q3-26]<sup>，</sup>[^intc-fy25]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-f02-order-terms">这项承诺能减轻第一批服务器投入使用后算力卖不完的压力。<span data-text-detail id="nb-f02-order-terms-detail">公告列明，这项购买义务持续至 2032 年 4 月 13 日，另有提前终止的约定。这个日期限定的是 NVDA 的购买义务。</span>至于第二批，光凭这份公告，我们不能把等通电的两个月也算成 NVDA 应该付钱的月份。迟交以后还能服务多久、什么时候能收到钱，还得看具体合同怎么写。<button type="button" class="text-version-toggle" data-text-version-toggle aria-controls="nb-f02-order-terms-detail" hidden></button></span>[^order]
 
-## 敏感驱动偏斜、凸性差异与余量防抹平 {#nb-f02-drivers-convexity}
+## 晚交付两个月的现金账 {#nb-f02-drivers-convexity}
 
-即便在同一条经营路径内部，估值对不同输入变量的敏感度也高度悬殊。与其给几十个次要科目逐一编造随机数，不如聚焦最牵动现金流的 3–5 个关键驱动——如满产附近的产能利用率、净定价、核心良率或维持性资本开支强度——逐一写明合理区间与上下偏斜理由。
+现在另设一家小机房，我们自己拟两份合同。两份合同原本都约定从第 1 月起服务八个月。每提供一个月服务，机房就在当月末收到 12 万元。第 0 月末，机房先付清设备款 60 万元。从第 1 月起，直到合同到期的那个月，机房每月末还要付 4 万元场租。
 
-先用一笔 **100 元三路径心算小账**看清余量漏算与非线性凸性怎样扭曲结论：假设某小厂未来三条具名路径的每股现值分别是 140 元（权重 30%）、100 元（40%）与 60 元（20%），另留 **10% 纯下行未知余量**（落至 40 元）。按完整概率求加权期望：
+我们从零开始，逐月记下设备款、场租和服务费，月末同时收付，其他费用、税款、设备残值和融资暂不计入。要是按期交付，从第 1 月起每个月末都能净收 8 万元。
 
-\[
-140\times 0.30 + 100\times 0.40 + 60\times 0.20 + 40\times 0.10 = 98.0 \text{ 元}.
-\]
+这一次，通电晚了两个月，交付也跟着推迟了两个月。机房到第 3 月初才能开始服务。甲合同保证客户能用满八个月，乙合同写定第 8 月末到期，过期不补。只换这条约定，机房最多要垫多少钱？等到最后一笔服务费到账，累计收支又差多少？
 
-如果图省事把 10% 余量直接删掉、将前三条路径除以 \(0.9\) 重新归一化（权重变成 33.3%／44.4%／22.2%），算出的加权期望会凭空跳升至 **104.44 元**（虚增 +6.44 元）——因为原本属于“最差 10%”的权重被按比例分给了 140 元的乐观路径。下文 AMZN 从初稿 292.68 美元回落至审定基准 277.82 美元，正是同一笔算术。
-
-在单条路径内部，区分**单点估计代入值** \(V(\mathbb{E}[x])\) 与**参数分布期望值** \(\mathbb{E}[V(x)]\)，能避免漏掉经营杠杆与折现公式自带的凸性差异（Jensen 不等式）。当固定成本已经被在手订单覆盖、增量涨价高比例落入营业利润，或者稳态增长率靠近折现率分母形成右偏放大时，分布均值会高于众数单点估计；反过来，当产能利用率逼近债务契约违约线或面临折旧断崖时，左偏亏损则会把分布均值拉到单点估计下方。
-
-比凸性误差更普遍也更危险的算术陷阱，是随手把已知路径加权和除以 \((1 - r)\) 做**归一化抹平**。当已知路径权重之和为 \(1 - r\) 时，强行除以 \((1 - r)\) 等于暗中假设“那块未建模的余量世界，平均也能卖出与正常路径一模一样的高估值”。一旦余量实质上承载的是反垄断重罚、地缘断供或技术路线颠覆等纯下行冲击，这种归一化就会凭空抹掉尾部拖累。
-
-<figure class="flow-figure tex2jax_ignore" id="nb-f02-convexity-fig" data-ff-views>
-<div class="ff-head"><p class="ff-title">显式余量防抹平条形对照 &amp; 非线性凸性（Jensen 不等式）曲线</p><div class="ff-switch" role="group" aria-label="切换算术校验" hidden><button type="button" data-ff-view-choice="remainder" aria-pressed="true">AMZN 删余量虚增</button><button type="button" data-ff-view-choice="convexity" aria-pressed="false">非线性凸性曲线</button></div></div>
-<div class="nb-fig-stage" data-ff-only="remainder">
-<div class="nb-wf">
-  <p class="nb-hbar-hd">Amazon（AMZN）每股价值：删去 10% 余量凭空虚增 +$14.86</p>
-  <div class="nb-wf-row"><span class="nb-wf-lbl">含 10% 余量基准</span><span class="nb-wf-meta"><strong>$277.82</strong></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:92.61%;--bar-c:#145343"></i></div></div>
-  <div class="nb-wf-row"><span class="nb-wf-lbl">错误除以 (1−r)</span><span class="nb-wf-meta"><strong class="is-neg">$292.68</strong><span>虚增 +$14.86</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:92.61%;--bar-c:#6b9f8c"></i><i class="nb-wf-bar" style="--start:92.61%;--len:4.95%;--bar-c:#b5483a"></i></div></div>
-  <p class="nb-hbar-hd" style="margin-block-start:6px;padding-block-start:8px;border-block-start:1px dashed var(--ff-rule)">百元三路径小账（同口径校验）</p>
-  <div class="nb-wf-row"><span class="nb-wf-lbl">含余量真实期望</span><span class="nb-wf-meta"><strong>98.00 元</strong></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:89.09%;--bar-c:#23695a"></i></div></div>
-  <div class="nb-wf-row"><span class="nb-wf-lbl">删余量归一化</span><span class="nb-wf-meta"><strong class="is-neg">104.44 元</strong><span>虚增 +6.44 元</span></span><div class="nb-wf-track" aria-hidden="true"><i class="nb-wf-bar" style="--start:0%;--len:89.09%;--bar-c:#7ba895"></i><i class="nb-wf-bar" style="--start:89.09%;--len:5.85%;--bar-c:#b5483a"></i></div></div>
+<figure class="flow-figure nc-fig " id="nb-f02-drivers-fig" data-ff-views aria-labelledby="nb-f02-drivers-fig-head">
+<div class="ff-head"><p class="ff-title" id="nb-f02-drivers-fig-head">同一间机房的现金进出</p><div class="ff-switch" role="group" aria-label="同一间机房的现金进出" hidden><button type="button" data-ff-view-choice="0" aria-pressed="true">按期</button><button type="button" data-ff-view-choice="1" aria-pressed="false">甲 · 顺延</button><button type="button" data-ff-view-choice="2" aria-pressed="false">乙 · 不顺延</button></div></div>
+<div data-ff-only="0" class="nc-view">
+<strong>按期交付 · 第 1 至 8 月提供服务</strong>
+<svg class="nc-plot" role="img" aria-label="按期交付。从第 0 月至第 8 月，各月末累计净额依次为 −60、−52、−44、−36、−28、−20、−12、−4、+4 万元。" viewBox="0 0 346 194" xmlns="http://www.w3.org/2000/svg"><text x="5" y="14">累计净额（万元）</text><text x="32" y="40.0" text-anchor="end">0</text><path d="M40 36.0H310" class="nc-rule" /><text x="32" y="69.6" text-anchor="end">−20</text><path d="M40 65.6H310" class="nc-rule" /><text x="32" y="99.2" text-anchor="end">−40</text><path d="M40 95.2H310" class="nc-rule" /><text x="32" y="128.8" text-anchor="end">−60</text><path d="M40 124.8H310" class="nc-rule" /><text x="40" y="181" text-anchor="middle">0</text><text x="94" y="181" text-anchor="middle">2</text><text x="148" y="181" text-anchor="middle">4</text><text x="202" y="181" text-anchor="middle">6</text><text x="256" y="181" text-anchor="middle">8</text><text x="310" y="181" text-anchor="middle">10</text><text x="331" y="181">月</text><polyline fill="none" stroke="var(--ff-share)" stroke-width="2.8" points="40,124.80 67,112.96 94,101.12 121,89.28 148,77.44 175,65.60 202,53.76 229,41.92 256,30.08"/><circle cx="40" cy="124.8" r="3.3" fill="var(--ff-cash)"/><circle cx="67" cy="112.96" r="3.3" fill="var(--ff-share)"/><circle cx="94" cy="101.12" r="3.3" fill="var(--ff-share)"/><circle cx="121" cy="89.28" r="3.3" fill="var(--ff-share)"/><circle cx="148" cy="77.44" r="3.3" fill="var(--ff-share)"/><circle cx="175" cy="65.6" r="3.3" fill="var(--ff-share)"/><circle cx="202" cy="53.76" r="3.3" fill="var(--ff-share)"/><circle cx="229" cy="41.92" r="3.3" fill="var(--ff-share)"/><circle cx="256" cy="30.08" r="3.3" fill="var(--ff-share)"/><text class="nc-low" x="41" y="143.8">−60</text><text class="nc-end" x="256" y="20.08" text-anchor="middle">+4</text></svg>
+<div class="nc-sums"><span>最低累计净额<b>第 0 月 · −60 万元</b></span><span>最后一笔回款后<b>第 8 月 · +4 万元</b></span></div>
+<div class="nc-issue">服务费 96 − 设备款 60 − 场租 32 = +4 万元</div>
 </div>
+<div data-ff-only="1" class="nc-view">
+<strong>晚交付，服务满八个月 · 第 3 至 10 月提供服务</strong>
+<svg class="nc-plot" role="img" aria-label="晚交付，服务满八个月。从第 0 月至第 10 月，各月末累计净额依次为 −60、−64、−68、−60、−52、−44、−36、−28、−20、−12、−4 万元。" viewBox="0 0 346 194" xmlns="http://www.w3.org/2000/svg"><text x="5" y="14">累计净额（万元）</text><text x="32" y="40.0" text-anchor="end">0</text><path d="M40 36.0H310" class="nc-rule" /><text x="32" y="69.6" text-anchor="end">−20</text><path d="M40 65.6H310" class="nc-rule" /><text x="32" y="99.2" text-anchor="end">−40</text><path d="M40 95.2H310" class="nc-rule" /><text x="32" y="128.8" text-anchor="end">−60</text><path d="M40 124.8H310" class="nc-rule" /><text x="40" y="181" text-anchor="middle">0</text><text x="94" y="181" text-anchor="middle">2</text><text x="148" y="181" text-anchor="middle">4</text><text x="202" y="181" text-anchor="middle">6</text><text x="256" y="181" text-anchor="middle">8</text><text x="310" y="181" text-anchor="middle">10</text><text x="331" y="181">月</text><polyline fill="none" stroke="var(--ff-share)" stroke-width="2.8" points="40,124.80 67,130.72 94,136.64 121,124.80 148,112.96 175,101.12 202,89.28 229,77.44 256,65.60 283,53.76 310,41.92"/><circle cx="40" cy="124.8" r="3.3" fill="var(--ff-share)"/><circle cx="67" cy="130.72" r="3.3" fill="var(--ff-share)"/><circle cx="94" cy="136.64" r="3.3" fill="var(--ff-cash)"/><circle cx="121" cy="124.8" r="3.3" fill="var(--ff-share)"/><circle cx="148" cy="112.96" r="3.3" fill="var(--ff-share)"/><circle cx="175" cy="101.12" r="3.3" fill="var(--ff-share)"/><circle cx="202" cy="89.28" r="3.3" fill="var(--ff-share)"/><circle cx="229" cy="77.44" r="3.3" fill="var(--ff-share)"/><circle cx="256" cy="65.6" r="3.3" fill="var(--ff-share)"/><circle cx="283" cy="53.76" r="3.3" fill="var(--ff-share)"/><circle cx="310" cy="41.92" r="3.3" fill="var(--ff-share)"/><text class="nc-low" x="95" y="155.64">−68</text><text class="nc-end" x="310" y="31.92" text-anchor="middle">−4</text></svg>
+<div class="nc-sums"><span>最低累计净额<b>第 2 月 · −68 万元</b></span><span>最后一笔回款后<b>第 10 月 · −4 万元</b></span></div>
+<div class="nc-issue">服务费 96 − 设备款 60 − 场租 40 = −4 万元</div>
 </div>
-<div class="nb-fig-stage" data-ff-only="convexity" hidden>
-<div class="nb-plot-split">
-  <div class="nb-coord-wrap">
-    <div class="nb-legend-row" style="margin-block-end:4px">
-      <span class="nb-legend-item"><i class="nb-swatch is-dot" style="--c:#b5483a"></i>E[V(x)] 分布期望</span>
-      <span class="nb-legend-item"><i class="nb-swatch is-dot" style="--c:#145343"></i>V(E[x]) 单点代入</span>
-      <span class="nb-legend-item"><i class="nb-swatch" style="--c:#a8743f"></i>割线连结 x₁–x₂</span>
-      <span class="nb-legend-item">纵轴：企业价值 V(x)</span>
-    </div>
-    <svg class="nb-coord-svg" viewBox="0 0 360 154" role="img" aria-label="非线性凸性曲线（Jensen 不等式）：横轴关键驱动 x、纵轴企业价值 V(x) 向上弯曲，连接低位 x₁ 与高位 x₂ 的割线中点 E[V(x)] 明显高于均值单点代入点 V(E[x])。" xmlns="http://www.w3.org/2000/svg">
-      <line x1="24" y1="140" x2="344" y2="140" stroke="#5e6d65" stroke-width="1.4"/>
-      <line x1="24" y1="12" x2="24" y2="140" stroke="#5e6d65" stroke-width="1.4"/>
-      <path d="M42 130 Q 190 120 328 18" fill="none" stroke="#145343" stroke-width="2.6"/>
-      <line x1="78" y1="123" x2="302" y2="39" stroke="#a8743f" stroke-width="1.8" stroke-dasharray="5 3"/>
-      <circle cx="78" cy="123" r="4" fill="#8f6033"/>
-      <circle cx="302" cy="39" r="4" fill="#8f6033"/>
-      <line x1="190" y1="81" x2="190" y2="140" stroke="#9aa89f" stroke-dasharray="3 2"/>
-      <line x1="190" y1="81" x2="190" y2="97" stroke="#b5483a" stroke-width="2.4"/>
-      <circle cx="190" cy="81" r="4.5" fill="#b5483a"/>
-      <circle cx="190" cy="97" r="4.5" fill="#145343"/>
-    </svg>
-    <div class="nb-x-ticks"><span style="--x:21.667%">x₁</span><span style="--x:52.778%">E[x]</span><span style="--x:83.889%">x₂</span></div>
-  </div>
-  <div class="nb-step is-core">
-    <p class="nb-step-title">为什么必须算分布期望</p>
-    <ul class="nb-step-list">
-      <li>折现分母 1/(r−g) 与经营杠杆让估值对驱动呈非线性弯曲</li>
-      <li>仅代单点均值会漏掉凸性：右偏低估上行，左偏低估断崖</li>
-    </ul>
-  </div>
+<div data-ff-only="2" class="nc-view">
+<strong>晚交付，到期不补 · 第 3 至 8 月提供服务</strong>
+<svg class="nc-plot" role="img" aria-label="晚交付，到期不补。从第 0 月至第 8 月，各月末累计净额依次为 −60、−64、−68、−60、−52、−44、−36、−28、−20 万元。" viewBox="0 0 346 194" xmlns="http://www.w3.org/2000/svg"><text x="5" y="14">累计净额（万元）</text><text x="32" y="40.0" text-anchor="end">0</text><path d="M40 36.0H310" class="nc-rule" /><text x="32" y="69.6" text-anchor="end">−20</text><path d="M40 65.6H310" class="nc-rule" /><text x="32" y="99.2" text-anchor="end">−40</text><path d="M40 95.2H310" class="nc-rule" /><text x="32" y="128.8" text-anchor="end">−60</text><path d="M40 124.8H310" class="nc-rule" /><text x="40" y="181" text-anchor="middle">0</text><text x="94" y="181" text-anchor="middle">2</text><text x="148" y="181" text-anchor="middle">4</text><text x="202" y="181" text-anchor="middle">6</text><text x="256" y="181" text-anchor="middle">8</text><text x="310" y="181" text-anchor="middle">10</text><text x="331" y="181">月</text><polyline fill="none" stroke="var(--ff-share)" stroke-width="2.8" points="40,124.80 67,130.72 94,136.64 121,124.80 148,112.96 175,101.12 202,89.28 229,77.44 256,65.60"/><circle cx="40" cy="124.8" r="3.3" fill="var(--ff-share)"/><circle cx="67" cy="130.72" r="3.3" fill="var(--ff-share)"/><circle cx="94" cy="136.64" r="3.3" fill="var(--ff-cash)"/><circle cx="121" cy="124.8" r="3.3" fill="var(--ff-share)"/><circle cx="148" cy="112.96" r="3.3" fill="var(--ff-share)"/><circle cx="175" cy="101.12" r="3.3" fill="var(--ff-share)"/><circle cx="202" cy="89.28" r="3.3" fill="var(--ff-share)"/><circle cx="229" cy="77.44" r="3.3" fill="var(--ff-share)"/><circle cx="256" cy="65.6" r="3.3" fill="var(--ff-share)"/><text class="nc-low" x="95" y="155.64">−68</text><text class="nc-end" x="256" y="55.599999999999994" text-anchor="middle">−20</text></svg>
+<div class="nc-sums"><span>最低累计净额<b>第 2 月 · −68 万元</b></span><span>最后一笔回款后<b>第 8 月 · −20 万元</b></span></div>
+<div class="nc-issue">服务费 72 − 设备款 60 − 场租 32 = −20 万元</div>
 </div>
-</div>
-<figcaption>第一页用真比例条形展示删除纯下行余量的虚增幅度；第二页画出非线性估值曲线，直观呈现单点代入 V(E[x]) 与分布期望 E[V(x)] 之间的 Jensen 落差。</figcaption>
+<figcaption>第 0 月从付清设备款后算起。各月末同时收付，橙点为累计净额最低点。合同结束后停止计数。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-f02-text-isolation">多分支建模还要严防**单分支假设跨路径串味**：某条竞争恶化分支里的让利或减值假设，只能作用于那条特定分支的利润表，不能误写成全局通扣去压低顺畅履约路径的现金流<span data-text-detail>（例如在 AMZN 路径树中，自研芯片向大客户让利属于特定竞争分支内的毛利率折让，按该分支权重折算对整体每股价值的影响为 −1.93 美元；若在汇总脚本里误写成全路径统一扣减，就会把影响夸大近四倍至 −7.63 美元/股）</span>。[^amzn-10q-26q3]<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+第 2 月末，无论签了哪份合同，机房都比按期交付少收了 24 万元。可要问为这次延期得多准备多少钱，答案是 8 万元。为什么这两个数不同？
 
-## 共享产业情景与市场共识覆盖检验 {#nb-f02-shared-niche-consensus}
+按期交付时，机房最缺钱的那一刻就在第 0 月末，刚付完 60 万元设备款，此后每个月都能净收钱。交付推迟以后，机房还得先垫两个月的场租，直到第 2 月末，累计缺口才达到 68 万元。比较两种安排各自最大的缺口，就知道要多垫多少。即使客户同意顺延，眼前的场租也省不下来。
 
-当组合同时跟踪同一条产业链上的多家公司时，各自独立拍脑袋定权重很容易闹出左右互搏的矛盾：一边在晶圆代工龙头模型里给“先进制程持续紧缺”配七成权重，转头又在光刻机或本土代工追赶者模型里按“明年行业全面过剩”定基准。消除跨公司假设打架的纪律，是先在赛道层面依据非价格供需证据统一定出**行业共享情景权重** \(w_{N_k}\) 与行业显式余量 \(r_N\)，再在每条行业情景内部拆出各家公司的执行分支与**条件权重** \(w_{i \mid N_k}\)（满足同一行业情景下 \(\sum_i w_{i \mid N_k} = 1\)），使单家公司的最终路径权重严格等于 \(w_{N_k} \times w_{i \mid N_k}\)。
+到了第 8 月末，甲乙两份合同下累计都还差 20 万元。乙到此为止，少收了两个月的服务费。甲还可以再做两个月，到第 10 月末收足原定的服务费。扣掉这两个月的场租，机房又收回了 16 万元，最后还差 4 万元。
 
-<figure class="flow-figure" id="nb-f02-shared-fig">
-<div class="ff-head"><p class="ff-title">同周期共享情景面积树：行业权重 × 公司条件权重（先进制程示例）</p><span class="ff-sub">各列宽度严格按行业概率等比绘制（总和 1.00），避免跨公司假设左右互搏</span></div>
-<div class="nb-fig-stage">
-<div class="nb-branches">
-  <div class="nb-mosaic" role="img" aria-label="先进制程共享情景等比面积树：N1 紧缺延续 42%（垂直拆出 INTC 良率达标 30% 即 12.6% 与偏慢 70% 即 29.4%）、N2 产能消化 33%、N3 出口管制 15%、N4 超级周期 5%、地缘冲突余量 5%，面积之和等于 1.00。">
-    <div class="nb-mosaic-col" style="--w:42">
-      <div class="nb-mosaic-cell" style="--h:30;--c:#145343">12.6%</div>
-      <div class="nb-mosaic-cell" style="--h:70;--c:#3a7d6a">N1 · 29.4%</div>
-    </div>
-    <div class="nb-mosaic-col" style="--w:33"><div class="nb-mosaic-cell" style="--c:#7ba895">N2 33%</div></div>
-    <div class="nb-mosaic-col" style="--w:15"><div class="nb-mosaic-cell" style="--c:#a8743f">N3 15%</div></div>
-    <div class="nb-mosaic-col" style="--w:5"><div class="nb-mosaic-cell" style="--c:#4e8777">5%</div></div>
-    <div class="nb-mosaic-col" style="--w:5"><div class="nb-mosaic-cell" style="--c:#b5483a">r5%</div></div>
-  </div>
-  <div class="nb-matrix">
-    <div class="nb-m-row" style="--row-c:#145343"><strong>N1 紧缺延续 42%</strong><span>INTC 达标 30% → <strong>12.6%</strong>（外部代工放量）；偏慢 70% → <strong>29.4%</strong>（TSM 稳收红利、INTC 承压）</span></div>
-    <div class="nb-m-row" style="--row-c:#7ba895"><strong>N2 产能消化 33%</strong><span>扩产放缓、稼动率回落</span></div>
-    <div class="nb-m-row" style="--row-c:#a8743f"><strong>N3 出口管制 15% · N4 超级周期 5% · 地缘余量 r 5%</strong><span>同一行业底盘下，任意公司全部路径概率之和严格闭合为 1.00</span></div>
-  </div>
-</div>
-</div>
-<figcaption>等比面积图把抽象的联合概率 \(w_{N_k} \cdot w_{i|N_k}\) 变成肉眼可比的面积块：每家公司只在各自的垂直条带内拆分执行概率，行业底盘完全统一。</figcaption>
-</figure>
+这 4 万元是到合同结束时，服务费还没抵掉的设备款和场租。机房手上还有设备，接下来能不能接到新订单、转卖能收回多少钱，都会改变这笔投资的结果。
 
-收束整棵路径树前，还需走完最后一道防盲区工序——**市场共识覆盖检验**（呼应前篇受控通道二）。拿卖方一致预期的未来两年营收与营业利润率去对照已建好的路径集合：如果全部路径都偏在悲观一侧、连市场共识所描绘的经营局面都容纳不下，说明路径树漏掉了主流多头正在交易的世界线，应当按实现该业绩所需的物理产能与定价条件补出对应分支；但补出分支之后，给它分配多少权重依然只看在手订单、交期与竞争证据，绝不因为它是“市场共识”就顺手奉上最高权重。[^tsm-q3-26]
+## 沿着同一次交付核查 {#nb-f02-shared-niche-consensus}
 
-至此，未来 1–3 年各条经营路径的收入、成本、资本开支与显式余量已经锁定。下一步进入[《价值构成、分阶段折现率与倍数反推》](/zh/notebook/value-composition-staged-discount-multiples/)，把每一条路径上的经营现金流与远期再投资价值折算成企业内在价值，并用隐含倍数完成结果核验。
+回到真实的机房，设备商说已经发货，运营商说设备到了，客户却说还没开始用。把三句话按日期排开，它们完全可以同时成立。
 
-[^amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），AWS 剩余履约义务（5,780 亿美元）、未起租租约（1,649.2 亿美元）与设备采购承诺（1,596.4 亿美元）附注。
-[^amzn-fy25]: Amazon.com, Inc.，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm)，2026-02-06 提交，Note 1 关于部分服务器与网络设备使用寿命由 6 年缩短至 5 年的会计估计变更。
-[^cat-10q-26q3]: Caterpillar Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交（截至 2026-09-30），合同负债（87.06 亿美元）、全集团积压（780 亿美元）、发电业务增速、建筑机械去库及分部内部重分类披露。
-[^tsm-q2-6k]: Taiwan Semiconductor Manufacturing Company Limited，[2026 年第二季度 Form 6-K 合并财报](https://www.sec.gov/Archives/edgar/data/1046179/000104617926000541/a2026q2consolidatedreport-.htm)，2026-08-14 提交，Note 20c 关于 2,342.3 亿新台币客户产能预付款的披露。
-[^asml-q3-26]: ASML Holding N.V.，[2026 年第三季度 Form 6-K US GAAP 报表](https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/financial_statementsxusx.htm)，2026-10-14 提交，非流动合同负债 93.0 亿欧元及光刻系统交付说明。
-[^intc-fy25]: Intel Corporation，[Q4 & Full-Year 2025 业绩公告（Form 8-K EX-99.1）](https://www.sec.gov/Archives/edgar/data/50863/000005086326000009/q425earningsrelease.htm)（2026-01-22，Intel Foundry 年度营业亏损 103.2 亿美元）及 [2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm)（2026-10-30）。
-[^tsm-q3-26]: Taiwan Semiconductor Manufacturing Company Limited，[2026 年第三季度 Form 6-K 业绩简报](https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26presentatione.htm)，2026-10-15 提交，先进制程需求与行业景气参照。
+不妨先对一下机房地点、设备批次和合同范围。如果客户说的是另一个园区，三份材料就拼不出这次交付的经过。要是说的确实是同一批设备，接下来就去找通电和验收的日期。假如客户已经验收，运营商还没收到钱，我们就要转去查开票和付款条件了。
+
+手上只有发货记录时，可以把两个问题留给下一次披露。服务从哪天算起？迟交以后，合同到期日跟不跟着往后挪？
+
+最后，单看按期交付和甲合同下的客户回款。两种情况下，机房都能收足 96 万元，可甲合同下的每笔款都晚到两个月。早收到的钱可以先拿去还债或添置设备，晚收到的钱还要再等两个月才能用。下一篇[《价值构成、分阶段折现率与倍数反推》](/zh/notebook/value-composition-staged-discount-multiples/)把不同日子收到的钱折算到同一天来比较。
+
+[^order]: CoreWeave, Inc.，[2025 年 9 月 15 日提交的 Form 8-K](https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm)，Item 1.01，订单范围、服务要求、购买义务期限与终止条款。

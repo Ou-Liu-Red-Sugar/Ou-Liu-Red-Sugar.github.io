@@ -126,10 +126,10 @@ test("#1/#2 F03 staged-valuation: raw signed DCF, no clamp distortion, negative 
   assert.equal(evLbl.textContent, "基期 10 元 EV");
   assert.equal(stack.hidden, false);
 
-  // Case 1b: negative path PV = -120.2 -> labeled 既定路径净现值, em-dash for mult/tv-share
+  // Case 1b: negative path PV = -120.2 -> labeled 按当前假设算出的净现值, em-dash for mult/tv-share
   rf.value = "6"; lam.value = "1.5"; roiic.value = "8"; g.value = "26"; tc.value = "10";
   rf.trigger("input");
-  assert.equal(evLbl.textContent, "既定路径净现值");
+  assert.equal(evLbl.textContent, "按当前假设算出的净现值");
   assert.equal(evOut.textContent, "\u2212120.2 元");
   assert.equal(multOut.textContent, "—");
   assert.equal(tvOut.textContent, "—");
@@ -262,36 +262,94 @@ test("#17 P04 risk-parity: 2022 regime weight changes update note accurately", (
   assert.match(note.textContent, /当前权重（60% \/ 40%）/);
 });
 
-test("#20 M02 capital-hurdles & #21 F05 price-position & #25 P05 credit-tail", () => {
-  // #20 M02 verdict wording
-  const mVerdict = makeEl();
-  runLab("static/notebook/capital-hurdles/ui.js", "[data-m02-hurdle-lab]", {
-    '[data-m02-in="gross"]': makeEl({}, { value: "14.5" }),
-    '[data-m02-in="rf"]': makeEl({}, { value: "4.1" }),
-    '[data-m02-in="gain"]': makeEl({}, { value: "60" }),
-    '[data-m02-out="verdict"]': mVerdict,
-    '[data-m02-out="net"]': makeEl(),
-    "[data-m02-note]": makeEl(),
-    "[data-m02-preset]": [],
-  });
-  assert.equal(mVerdict.textContent, "达到预设净补偿门槛");
-
-  // #21 F05 $250 default, $296/$298 > DTB3, $300 < DTB3
-  const slider = makeEl({}, { value: "250", min: "150", max: "410" });
-  const wcagr = makeEl();
-  const action = makeEl();
+test("#21 F05: separate two-year returns, break-even points and equal-period comparison", () => {
+  const slider = makeEl({}, { value: "100", min: "70", max: "140" });
+  function outcome(cash) {
+    const row = makeEl({ "data-f05-cash": String(cash) });
+    row.net = makeEl();
+    row.rate = makeEl();
+    row.querySelector = (sel) => ({ "[data-f05-net]": row.net, "[data-f05-rate]": row.rate })[sel];
+    return row;
+  }
+  const high = outcome(124);
+  const low = outcome(104);
+  const alt = makeEl();
+  const preset = makeEl({ "data-f05-preset": "110" });
   runLab("static/notebook/price-position/ui.js", "[data-f05-sim]", {
     "#nb-f05-price-in": slider,
-    "[data-f05-wcagr]": wcagr,
-    "[data-f05-action]": action,
-    "[data-f05-preset]": [],
+    "[data-f05-price]": makeEl(),
+    "[data-f05-alt]": alt,
+    "[data-f05-cash]": [high, low],
+    "[data-f05-preset]": [preset],
   });
-  assert.equal(wcagr.textContent, "+13.8% / 年");
-  slider.value = "296"; slider.trigger("input");
-  assert.equal(action.textContent, "算术期望高于短债、低于企业债基准，继续持有短债等待");
-  slider.value = "300"; slider.trigger("input");
-  assert.equal(action.textContent, "回报低于短债与企业债基准，继续持有短债等待");
+  assert.equal(slider.disabled, false);
+  assert.equal(high.rate.textContent, "+11.4%");
+  assert.equal(low.rate.textContent, "+2.0%");
+  assert.equal(alt.textContent, "110.25 美元");
+  preset.trigger("click");
+  assert.equal(preset.getAttribute("aria-pressed"), "true");
+  assert.equal(high.net.textContent, "+14 美元");
+  assert.equal(low.net.textContent, "−6 美元");
+  assert.equal(low.rate.textContent, "−2.8%");
+  assert.equal(alt.textContent, "121.28 美元");
+  for (let p = 70; p <= 140; p++) {
+    slider.value = String(p);
+    slider.trigger("input");
+    for (const [row, cash] of [[high, 124], [low, 104]]) {
+      assert.equal(row.classList.contains("is-loss"), p > cash);
+      assert.equal(row.classList.contains("is-flat"), p === cash);
+      const rate = parseFloat(row.rate.textContent.replace("−", "-"));
+      assert.ok(Math.abs(rate - 100 * ((cash / p) ** 0.5 - 1)) < 0.051);
+      const span = parseFloat(row.style.props["--f05-span"]);
+      assert.ok(Math.abs(span - Math.abs(cash - p) / 0.9) < 1e-9);
+    }
+  }
+});
 
+test("#20 M02: compare after both sales, including tax on the original gain", () => {
+  const controls = Object.entries({ gain: 60, tax: 20, old: 25, new: 25 })
+    .map(([key, v]) => {
+      const el = makeEl({ "data-m02-in": key }, { value: String(v) });
+      el.defaultValue = String(v);
+      return el;
+    });
+  const reset = makeEl();
+  const outputs = {};
+  const nodes = { "[data-m02-in]": controls, "[data-m02-reset]": reset };
+  for (const key of ["gain", "tax", "old", "new", "reserve", "comparison",
+    "hold-start", "hold-sale", "hold-tax", "hold-cash",
+    "swap-start", "swap-sale", "swap-tax", "swap-cash"]) {
+    nodes['[data-m02-out="' + key + '"]'] = outputs[key] = makeEl();
+  }
+  runLab("static/notebook/capital-hurdles/ui.js", "[data-m02-hurdle-lab]", nodes);
+  const cash = key => outputs[key].textContent;
+  assert.equal(cash("hold-cash"), "180.00");
+  assert.equal(cash("reserve"), "12.00");
+  assert.equal(cash("swap-start"), "148.00");
+  assert.equal(cash("swap-tax"), "7.40");
+  assert.equal(cash("swap-cash"), "177.60");
+  assert.equal(cash("comparison"), "换股后比继续持有少拿 2.40 美元");
+  function change(index, value) {
+    controls[index].value = String(value);
+    controls[index].trigger("input");
+  }
+  change(3, 27);
+  assert.equal(cash("swap-cash"), "179.97");
+  change(3, 28);
+  assert.equal(cash("swap-cash"), "181.15");
+  reset.trigger("click");
+  change(1, 0);
+  assert.equal(cash("hold-cash"), cash("swap-cash"));
+  change(0, 100);
+  change(1, 30);
+  change(2, 50);
+  change(3, 50);
+  assert.equal(cash("comparison"), "换股后比继续持有少拿 10.50 美元");
+  change(0, 0);
+  assert.equal(cash("hold-cash"), cash("swap-cash"));
+});
+
+test("#25 P05 credit-tail", () => {
   // #25 P05 99,050 / 100,000 - 1 = -0.95% -> −1.0% matching static HTML
   const eqIn = makeEl({}, { value: "-35", min: "-55", max: "30" });
   const bgIn = makeEl({}, { value: "3", min: "1", max: "6" });

@@ -3,7 +3,7 @@
   "node": "NB-A01",
   "title": "Agent 时代的基本面投资",
   "language": "zh",
-  "revised": "2026-11-29",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/investment-returns/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/investment-returns.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/investment-returns.md",
@@ -15,6 +15,7 @@
     "citations": [
      "gev-order",
      "enbw-share",
+     "gev-separation",
      "stocks"
     ],
     "html": "https://ou-liu-redsugar.com/zh/notebook/investment-returns/#nb-a01-order"
@@ -533,7 +534,7 @@
   "node": "NB-A03",
   "title": "亏损、波动与持有能力",
   "language": "zh",
-  "revised": "2026-11-28",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/loss-volatility-holding-capacity.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/loss-volatility-holding-capacity.md",
@@ -562,7 +563,7 @@
    },
    {
     "id": "nb-a03-risk-reward",
-    "title": "基本面变化与 Risk-Reward",
+    "title": "经营变化与持有回报",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/loss-volatility-holding-capacity/nb-a03-risk-reward.md",
     "citations": [
      "ko-results",
@@ -597,7 +598,7 @@
   "node": "NB-P01",
   "title": "投资组合：分散、多资产与风险制衡",
   "language": "zh",
-  "revised": "2026-11-27",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/portfolio-diversification-hedging/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/portfolio-diversification-hedging.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/portfolio-diversification-hedging.md",
@@ -803,7 +804,7 @@
   "node": "NB-D02",
   "title": "收入增长与市场预期",
   "language": "zh",
-  "revised": "2026-11-28",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/revenue-growth-expectations.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/revenue-growth-expectations.md",
@@ -1165,7 +1166,7 @@
   "node": "NB-D04",
   "title": "竞争、定价权与替代",
   "language": "zh",
-  "revised": "2026-11-29",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/competition-pricing-power-substitution/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/competition-pricing-power-substitution.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/competition-pricing-power-substitution.md",
@@ -1208,7 +1209,7 @@
    },
    {
     "id": "nb-d04-nonprice-evidence",
-    "title": "壁垒松动前兆：四类可核验的非价格证据",
+    "title": "竞争壁垒松动的四类迹象",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/competition-pricing-power-substitution/nb-d04-nonprice-evidence.md",
     "citations": [
      "snow-10q"
@@ -1274,7 +1275,7 @@
   "node": "NB-D06",
   "title": "需求、库存与产能周期",
   "language": "zh",
-  "revised": "2026-11-29",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/demand-inventory-capacity-cycles.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/demand-inventory-capacity-cycles.md",
@@ -1325,7 +1326,7 @@
   "node": "NB-D07",
   "title": "技术创新与商业化",
   "language": "zh",
-  "revised": "2026-11-29",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/tech-innovation-commercialization/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/tech-innovation-commercialization.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/tech-innovation-commercialization.md",
@@ -1378,7 +1379,7 @@
   "node": "NB-D08",
   "title": "业务集合与共享资源",
   "language": "zh",
-  "revised": "2026-11-29",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/business-portfolios-shared-resources/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/business-portfolios-shared-resources.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/business-portfolios-shared-resources.md",
@@ -1593,7 +1594,7 @@
   "node": "NB-E07",
   "title": "资本配置、激励与每股结果",
   "language": "zh",
-  "revised": "2026-12-08",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/capital-allocation-incentives-per-share/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/capital-allocation-incentives-per-share.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/capital-allocation-incentives-per-share.md",
@@ -1661,47 +1662,43 @@
  },
  {
   "node": "NB-A05",
-  "title": "事实、判断与“价格不进权重”",
+  "title": "事实、推算与经营判断",
   "language": "zh",
-  "revised": "2026-11-29",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/facts-judgments-price-firewall.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/facts-judgments-price-firewall.md",
   "sections": [
    {
     "id": "nb-a05-layers",
-    "title": "事实、推断与判断的账本分层",
+    "title": "折旧年限与设备更换",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/facts-judgments-price-firewall/nb-a05-layers.md",
     "citations": [
-     "finra-earnings",
-     "sec-regfd"
+     "amzn-fy25",
+     "amzn-fy24"
     ],
     "html": "https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/#nb-a05-layers"
    },
    {
     "id": "nb-a05-price-channels",
-    "title": "价格不进权重：四条合法通道与反身性例外",
+    "title": "股价与筹资条件",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/facts-judgments-price-firewall/nb-a05-price-channels.md",
-    "citations": [
-     "fred-dtb3"
-    ],
+    "citations": [],
     "html": "https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/#nb-a05-price-channels"
    },
    {
     "id": "nb-a05-anti-preset",
-    "title": "为什么不套固定情景模板，也不做股价回测",
+    "title": "同一笔支出的两种解释",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/facts-judgments-price-firewall/nb-a05-anti-preset.md",
     "citations": [],
     "html": "https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/#nb-a05-anti-preset"
    },
    {
     "id": "nb-a05-empirical",
-    "title": "财报落地后的真实边界校验",
+    "title": "留给下一份财报的问题",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/facts-judgments-price-firewall/nb-a05-empirical.md",
     "citations": [
-     "amzn-10q-26q3",
-     "cat-10q-26q3",
-     "amzn-fy25"
+     "amzn-fy24"
     ],
     "html": "https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/#nb-a05-empirical"
    }
@@ -1709,50 +1706,41 @@
  },
  {
   "node": "NB-F02",
-  "title": "业务路径、关键驱动与余量",
+  "title": "经营瓶颈与条件推演",
   "language": "zh",
-  "revised": "2026-11-29",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/business-paths-drivers-remainder.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/business-paths-drivers-remainder.md",
   "sections": [
    {
     "id": "nb-f02-bottleneck-paths",
-    "title": "从具体经营瓶颈长出路径与显式余量",
+    "title": "交付前的最后一步",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/business-paths-drivers-remainder/nb-f02-bottleneck-paths.md",
     "citations": [],
     "html": "https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/#nb-f02-bottleneck-paths"
    },
    {
     "id": "nb-f02-anchor-backlog",
-    "title": "锚定在手合同、交期与管理层兑现记录",
+    "title": "未售算力的购买条件",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/business-paths-drivers-remainder/nb-f02-anchor-backlog.md",
     "citations": [
-     "amzn-10q-26q3",
-     "cat-10q-26q3",
-     "amzn-fy25",
-     "tsm-q2-6k",
-     "asml-q3-26",
-     "intc-fy25"
+     "order"
     ],
     "html": "https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/#nb-f02-anchor-backlog"
    },
    {
     "id": "nb-f02-drivers-convexity",
-    "title": "敏感驱动偏斜、凸性差异与余量防抹平",
+    "title": "晚交付两个月的现金账",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/business-paths-drivers-remainder/nb-f02-drivers-convexity.md",
-    "citations": [
-     "amzn-10q-26q3"
-    ],
+    "citations": [],
     "html": "https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/#nb-f02-drivers-convexity"
    },
    {
     "id": "nb-f02-shared-niche-consensus",
-    "title": "共享产业情景与市场共识覆盖检验",
+    "title": "沿着同一次交付核查",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/business-paths-drivers-remainder/nb-f02-shared-niche-consensus.md",
-    "citations": [
-     "tsm-q3-26"
-    ],
+    "citations": [],
     "html": "https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/#nb-f02-shared-niche-consensus"
    }
   ]
@@ -1761,26 +1749,24 @@
   "node": "NB-F03",
   "title": "价值构成、分阶段折现率与倍数反推",
   "language": "zh",
-  "revised": "2026-11-29",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/value-composition-staged-discount-multiples/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/value-composition-staged-discount-multiples.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/value-composition-staged-discount-multiples.md",
   "sections": [
    {
     "id": "nb-f03-multiple-trap",
-    "title": "为什么历史与同业倍数不能直接当估值输入",
+    "title": "现金流折现与估值倍数",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-multiple-trap.md",
     "citations": [
      "mauboussin-roic",
-     "amzn-fy25",
-     "ko-fy25",
-     "msft-fy26"
+     "amzn-fy25"
     ],
     "html": "https://ou-liu-redsugar.com/zh/notebook/value-composition-staged-discount-multiples/#nb-f03-multiple-trap"
    },
    {
     "id": "nb-f03-value-layers",
-    "title": "企业价值三层拆解：存量寿命、再投资与稳态终值",
+    "title": "已有业务、再投资与终值",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-value-layers.md",
     "citations": [
      "mckinsey-roic"
@@ -1789,23 +1775,18 @@
    },
    {
     "id": "nb-f03-staged-discount",
-    "title": "分阶段折现率与不用价格 β 的风险系数 λ",
+    "title": "分阶段折现率",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-staged-discount.md",
     "citations": [
-     "fred-dtb3",
-     "fred-dgs10",
-     "damodaran-erp"
+     "apv"
     ],
     "html": "https://ou-liu-redsugar.com/zh/notebook/value-composition-staged-discount-multiples/#nb-f03-staged-discount"
    },
    {
     "id": "nb-f03-implied-multiples",
-    "title": "倍数只作输出校验：反推隐含倍数排查盲区",
+    "title": "从倍数反推假设",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-implied-multiples.md",
-    "citations": [
-     "cat-10q-26q3",
-     "amzn-10q-26q3"
-    ],
+    "citations": [],
     "html": "https://ou-liu-redsugar.com/zh/notebook/value-composition-staged-discount-multiples/#nb-f03-implied-multiples"
    }
   ]
@@ -1814,7 +1795,7 @@
   "node": "NB-F04",
   "title": "索取权桥接、Minsky 融资姿态与普通股所得",
   "language": "zh",
-  "revised": "2026-11-29",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/claims-bridge-minsky-posture.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/claims-bridge-minsky-posture.md",
@@ -1848,16 +1829,14 @@
    },
    {
     "id": "nb-f04-financing-window",
-    "title": "投机与庞氏路径的融资节点与窗口分层",
+    "title": "融资缺口与增发条件",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/claims-bridge-minsky-posture/nb-f04-financing-window.md",
-    "citations": [
-     "crwv-10q-26q2"
-    ],
+    "citations": [],
     "html": "https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/#nb-f04-financing-window"
    },
    {
     "id": "nb-f04-dilution-alignment",
-    "title": "净股数路径与管理层一致性校验",
+    "title": "股数变动与管理层激励",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/claims-bridge-minsky-posture/nb-f04-dilution-alignment.md",
     "citations": [
      "cat-def14a-26",
@@ -1871,49 +1850,41 @@
  },
  {
   "node": "NB-F05",
-  "title": "价格位置、Risk-Reward 与替代比较",
+  "title": "买入价格、持有回报与替代选择",
   "language": "zh",
-  "revised": "2026-12-02",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/price-position-risk-reward-alternatives/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/price-position-risk-reward-alternatives.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/price-position-risk-reward-alternatives.md",
   "sections": [
    {
     "id": "nb-f05-price-ruler",
-    "title": "价格位置读法与落出区间触发纪律",
+    "title": "买入成本与收回的钱",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/price-position-risk-reward-alternatives/nb-f05-price-ruler.md",
-    "citations": [
-     "amzn-10q-26q3",
-     "cat-10q-26q3"
-    ],
+    "citations": [],
     "html": "https://ou-liu-redsugar.com/zh/notebook/price-position-risk-reward-alternatives/#nb-f05-price-ruler"
    },
    {
     "id": "nb-f05-counterparty-sketch",
-    "title": "按价格落点初绘反向交易对手盘",
+    "title": "卖价和分红的变化",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/price-position-risk-reward-alternatives/nb-f05-counterparty-sketch.md",
     "citations": [],
     "html": "https://ou-liu-redsugar.com/zh/notebook/price-position-risk-reward-alternatives/#nb-f05-counterparty-sketch"
    },
    {
     "id": "nb-f05-annualized-rr",
-    "title": "同期限年化条件回报与价格滑块推演",
+    "title": "两年总回报与年化回报",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/price-position-risk-reward-alternatives/nb-f05-annualized-rr.md",
-    "citations": [
-     "irs-tc409",
-     "irs-pub550"
-    ],
+    "citations": [],
     "html": "https://ou-liu-redsugar.com/zh/notebook/price-position-risk-reward-alternatives/#nb-f05-annualized-rr"
    },
    {
     "id": "nb-f05-alternatives-hurdle",
-    "title": "横向对照现实替代：建仓还是持短债等待",
+    "title": "同一笔钱的其他去处",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/price-position-risk-reward-alternatives/nb-f05-alternatives-hurdle.md",
     "citations": [
-     "fred-dtb3",
-     "bil",
-     "damodaran-erp",
-     "voo-prospectus"
+     "bills",
+     "reinvest"
     ],
     "html": "https://ou-liu-redsugar.com/zh/notebook/price-position-risk-reward-alternatives/#nb-f05-alternatives-hurdle"
    }
@@ -1921,98 +1892,86 @@
  },
  {
   "node": "NB-F06",
-  "title": "对手盘分析、四分法拆解与前向更新",
+  "title": "估值分歧与证据核查",
   "language": "zh",
-  "revised": "2026-11-29",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/counterparty-analysis-firewall.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/counterparty-analysis-firewall.md",
   "sections": [
    {
     "id": "nb-f06-steelman",
-    "title": "为什么内部挑刺不够：对手盘钢人论证",
+    "title": "同一笔出价的两种解释",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/counterparty-analysis-firewall/nb-f06-steelman.md",
     "citations": [],
     "html": "https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/#nb-f06-steelman"
    },
    {
     "id": "nb-f06-waterfall",
-    "title": "四步序贯价差拆解与反垃圾桶原则",
+    "title": "厂商发货与客户购买",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/counterparty-analysis-firewall/nb-f06-waterfall.md",
     "citations": [],
     "html": "https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/#nb-f06-waterfall"
    },
    {
     "id": "nb-f06-referee-reflexivity",
-    "title": "独立原件复核、反身性检验与权重隔离",
+    "title": "季报里的经销商库存",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/counterparty-analysis-firewall/nb-f06-referee-reflexivity.md",
     "citations": [
-     "cat-10q-26q3",
-     "amzn-10q-26q3",
-     "cat-10k-25",
-     "cat-def14a-26"
+     "cat-release"
     ],
     "html": "https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/#nb-f06-referee-reflexivity"
    },
    {
     "id": "nb-f06-forward-update",
-    "title": "前向路径更新与到期基本面复盘",
+    "title": "新材料能改动的判断",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/counterparty-analysis-firewall/nb-f06-forward-update.md",
-    "citations": [],
+    "citations": [
+     "cat-filing"
+    ],
     "html": "https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/#nb-f06-forward-update"
    }
   ]
  },
  {
   "node": "NB-M02",
-  "title": "从账户目标与研究到资本取舍",
+  "title": "用钱日期、持仓与换仓成本",
   "language": "zh",
-  "revised": "2026-12-02",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/account-goals-capital-hurdles/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/account-goals-capital-hurdles.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/account-goals-capital-hurdles.md",
   "sections": [
    {
     "id": "nb-m02-account-ledger",
-    "title": "先立账户约束表：期限、币种、税务与底线",
+    "title": "账户里的付款日",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/account-goals-capital-hurdles/nb-m02-account-ledger.md",
     "citations": [
-     "sec-alloc",
-     "irs-tc409"
+     "allocation"
     ],
     "html": "https://ou-liu-redsugar.com/zh/notebook/account-goals-capital-hurdles/#nb-m02-account-ledger"
    },
    {
     "id": "nb-m02-hurdle-waterfall",
-    "title": "宽漏斗高拒绝率：从毛回报到净进攻补偿",
+    "title": "换仓时的税款",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/account-goals-capital-hurdles/nb-m02-hurdle-waterfall.md",
     "citations": [
-     "fred-dtb3",
-     "aqr-puts",
-     "irs-pub550",
-     "irs-tc409"
+     "gains"
     ],
     "html": "https://ou-liu-redsugar.com/zh/notebook/account-goals-capital-hurdles/#nb-m02-hurdle-waterfall"
    },
    {
     "id": "nb-m02-decisive-unknowns",
-    "title": "锁定决定性未知：研究预算不平均用力",
+    "title": "会改变决定的材料",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/account-goals-capital-hurdles/nb-m02-decisive-unknowns.md",
-    "citations": [
-     "amzn-10q-26q3",
-     "cat-10q-26q3",
-     "crwv-10q-26q2"
-    ],
+    "citations": [],
     "html": "https://ou-liu-redsugar.com/zh/notebook/account-goals-capital-hurdles/#nb-m02-decisive-unknowns"
    },
    {
     "id": "nb-m02-dry-powder-default",
-    "title": "仓位分层与持有短债干粉的默认态",
+    "title": "预留款与持仓规模",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/account-goals-capital-hurdles/nb-m02-dry-powder-default.md",
-    "citations": [
-     "druck-wizards",
-     "bil"
-    ],
+    "citations": [],
     "html": "https://ou-liu-redsugar.com/zh/notebook/account-goals-capital-hurdles/#nb-m02-dry-powder-default"
    }
   ]
@@ -2021,14 +1980,14 @@
   "node": "NB-M03",
   "title": "组合共同暴露、共因上限与两层防线",
   "language": "zh",
-  "revised": "2026-11-29",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/portfolio-two-layer-protection/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/portfolio-two-layer-protection.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/portfolio-two-layer-protection.md",
   "sections": [
    {
     "id": "nb-m03-two-layer-architecture",
-    "title": "单路径底线与研究、配置两道工序",
+    "title": "持仓安排与合约保护",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/portfolio-two-layer-protection/nb-m03-two-layer-architecture.md",
     "citations": [
      "aqr-puts",
@@ -2038,7 +1997,7 @@
    },
    {
     "id": "nb-m03-niche-caps",
-    "title": "日常防线一：共同暴露上限与一致产业情景",
+    "title": "共同风险与合计持仓上限",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/portfolio-two-layer-protection/nb-m03-niche-caps.md",
     "citations": [
      "tsm-q3",
@@ -2049,7 +2008,7 @@
    },
    {
     "id": "nb-m03-dry-powder",
-    "title": "日常防线二：生息短债储备与资产负债表缓冲",
+    "title": "账户的备用金与公司的偿债能力",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/portfolio-two-layer-protection/nb-m03-dry-powder.md",
     "citations": [
      "svb-fed",
@@ -2061,10 +2020,9 @@
    },
    {
     "id": "nb-m03-tactical-hedge",
-    "title": "阶段性战术对冲：跨表裂痕、波动率水位与价值锚点",
+    "title": "行权价与到期保护范围",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/portfolio-two-layer-protection/nb-m03-tactical-hedge.md",
     "citations": [
-     "amzn-q3",
      "oic-strat",
      "irs-pub550",
      "druck-wizards",
@@ -2078,14 +2036,14 @@
   "node": "NB-M05",
   "title": "组合再平衡、持续跟踪与复盘",
   "language": "zh",
-  "revised": "2026-12-02",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/portfolio-rebalancing-tracking-review/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/portfolio-rebalancing-tracking-review.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/portfolio-rebalancing-tracking-review.md",
   "sections": [
    {
     "id": "nb-m05-three-way-fork",
-    "title": "价格漂移、路径升级与证伪：三叉决策树",
+    "title": "持仓比例的变化",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/portfolio-rebalancing-tracking-review/nb-m05-three-way-fork.md",
     "citations": [],
     "html": "https://ou-liu-redsugar.com/zh/notebook/portfolio-rebalancing-tracking-review/#nb-m05-three-way-fork"
@@ -2104,23 +2062,18 @@
    },
    {
     "id": "nb-m05-let-winners-run",
-    "title": "让拐点赢家奔跑与硬性退出红线",
+    "title": "新增资金与持仓理由",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/portfolio-rebalancing-tracking-review/nb-m05-let-winners-run.md",
     "citations": [
-     "cat-10q-26q3",
-     "fred-dtb3",
-     "tsm-q3",
      "druck-wizards",
      "druck-losttree",
-     "meta-10k-24",
-     "amzn-10q-26q3",
-     "crwv-10q-26q2"
+     "meta-10k-24"
     ],
     "html": "https://ou-liu-redsugar.com/zh/notebook/portfolio-rebalancing-tracking-review/#nb-m05-let-winners-run"
    },
    {
     "id": "nb-m05-decision-journal",
-    "title": "事前调仓日志与过程、结果分离复盘",
+    "title": "调仓记录与事后得失",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/portfolio-rebalancing-tracking-review/nb-m05-decision-journal.md",
     "citations": [],
     "html": "https://ou-liu-redsugar.com/zh/notebook/portfolio-rebalancing-tracking-review/#nb-m05-decision-journal"
@@ -2131,7 +2084,7 @@
   "node": "NB-I01",
   "title": "Agent 协作分工：机制判断与事实核对",
   "language": "zh",
-  "revised": "2026-12-02",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/agent-collaboration-judgment-verification/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/agent-collaboration-judgment-verification.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/agent-collaboration-judgment-verification.md",
@@ -2149,8 +2102,8 @@
     "url": "https://ou-liu-redsugar.com/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-layered-dossier.md",
     "citations": [
      "sec-ixbrl",
-     "unh-q3",
      "cat-q3",
+     "unh-q3",
      "nvda-q2"
     ],
     "html": "https://ou-liu-redsugar.com/zh/notebook/agent-collaboration-judgment-verification/#nb-i01-layered-dossier"
@@ -2169,7 +2122,7 @@
    },
    {
     "id": "nb-i01-transcript-firewall",
-    "title": "电话会原话定位与价格隔离核查",
+    "title": "电话会里的计划与实际交付",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-transcript-firewall.md",
     "citations": [],
     "html": "https://ou-liu-redsugar.com/zh/notebook/agent-collaboration-judgment-verification/#nb-i01-transcript-firewall"
@@ -2180,7 +2133,7 @@
   "node": "NB-I02",
   "title": "跨公司三表印证与产业链对账",
   "language": "zh",
-  "revised": "2026-11-29",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/cross-company-three-statements.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/cross-company-three-statements.md",
@@ -2228,19 +2181,18 @@
  },
  {
   "node": "NB-J03",
-  "title": "事前留档、口径排雷与前向基本面复盘",
+  "title": "事前记录与基本面复盘",
   "language": "zh",
-  "revised": "2026-11-29",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/forward-review-accounting-traps.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/forward-review-accounting-traps.md",
   "sections": [
    {
     "id": "nb-j03-counterparty-postmortem",
-    "title": "估值与反方复核中的三类高频失真",
+    "title": "原始披露与统计期间",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/forward-review-accounting-traps/nb-j03-counterparty-postmortem.md",
     "citations": [
-     "amzn-q3",
      "cat-q3",
      "unh-q3"
     ],
@@ -2269,9 +2221,10 @@
    },
    {
     "id": "nb-j03-forward-review",
-    "title": "四维事前自检与到期基本面复盘闭环",
+    "title": "事前记录与事后核对",
     "url": "https://ou-liu-redsugar.com/agent/zh/read/forward-review-accounting-traps/nb-j03-forward-review.md",
     "citations": [
+     "meta-filing",
      "meta-10k-24"
     ],
     "html": "https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/#nb-j03-forward-review"
@@ -2646,7 +2599,7 @@
   "node": "NB-B03",
   "title": "保证金、对冲与期间现金",
   "language": "zh",
-  "revised": "2026-11-26",
+  "revised": "2026-12-24",
   "html": "https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/",
   "markdown": "https://ou-liu-redsugar.com/llms/zh/notebook/settlement-margin-cash.md",
   "packet": "https://ou-liu-redsugar.com/agent/zh/settlement-margin-cash.md",

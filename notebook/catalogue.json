@@ -50,15 +50,15 @@
     },
     {
       "id": "topic-F",
-      "zh": "业务路径、估值与投资判断",
-      "en": "Business paths, valuation and judgment",
-      "desc_zh": "从业务模型推出未来 1–3 年演化路径、索取权桥接、价格反读与反方校验。"
+      "zh": "经营判断、估值与持有回报",
+      "en": "Operating Assumptions, Valuation and Holding-Period Returns",
+      "desc_zh": "同一笔订单晚交付两个月，少收的钱有多少，垫款又增加了多少？从收支时点算到普通股股东的所得，再比较不同价格下的持有回报。"
     },
     {
       "id": "topic-M",
-      "zh": "组合配置与持续资本取舍",
-      "en": "Portfolio allocation and ongoing capital trade-offs",
-      "desc_zh": "承接 P01 组合基础与单票估值判断，围绕反赌徒生存底线与风险收益守恒，完成账户筛选门槛、常态零权利金＋警示期双层保护及持续再平衡。"
+      "zh": "组合配置与资金安排",
+      "en": "Portfolio Allocation and Cash Needs",
+      "desc_zh": "从到期账单算出要留多少钱，再核对换仓成本、几笔持仓同时下跌时的损失，以及合约到期能补回多少。"
     },
     {
       "id": "topic-I",
@@ -68,9 +68,9 @@
     },
     {
       "id": "topic-J",
-      "zh": "事前留档与前向基本面复盘",
-      "en": "Ex-ante archiving and forward fundamental review",
-      "desc_zh": "通过事前留档、财报口径排雷与到期按实际经营价值复核，持续校准基本面研究方法。"
+      "zh": "事前记录与基本面复盘",
+      "en": "Contemporaneous Records and Fundamental Review",
+      "desc_zh": "按当时能取得的材料写下判断、依据与待核事项。等下一份财报公布后，先对齐期间和口径，再检查哪些判断有了答案。"
     }
   ],
   "sources": [
@@ -1295,10 +1295,10 @@
     },
     {
       "source_id": "nb-b03-integrated-research-1",
-      "title": "AMZN 与 GOOGL：演化路径与两层防线教学输入",
+      "title": "AMZN 与 GOOGL 的持仓和现金算例",
       "url": "/notebook/portfolio-hedging/research-snapshot.md",
-      "body": "AMZN 与 GOOGL 演化路径与两层防线教学输入（按真实经营分歧展开多条路径并保留显式余量，权重与余量合计为 1，价格不进权重），对齐 2026-09-25 观察价与 2026 Q2 公开财务披露；为教学示例输入，非发行人指引。",
-      "version": "本篇材料核对：2026-11-28；历史样本与观察时点分别见正文",
+      "body": "按 2026 年 9 月 25 日观察价比较共同下跌与减持后的股票市值、现金和预留款。",
+      "version": "2026-12-24",
       "authors": [
         "本项目教学示例输入"
       ]
@@ -3531,7 +3531,7 @@
       "source_id": "nb-m03-fred-dtb3",
       "title": "FRED：3-Month Treasury Bill Secondary Market Rate, Discount Basis（DTB3）",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2007-01-01&coed=2026-10-31",
-      "body": "美联储圣路易斯分行 FRED 3 个月美国国库券二级市场银行贴现率（DTB3）：2026-10-29 观测值为 4.00%（银行贴现口径），按票息等价收益率公式 365·dr/(360−91·dr)×100 折算为 4.097%，于观测日次一工作日（T−1 日历日滞后规则）进入研究可知基准。",
+      "body": "美联储圣路易斯分行 FRED 3 个月美国国库券二级市场银行贴现率（DTB3）。2026 年 10 月 29 日读数为 4.00%，假定剩余 91 天，折算的票息等价收益率约为 4.097%。",
       "version": "2026-11-28 核对 FRED",
       "authors": [
         "Board of Governors of the Federal Reserve System",
@@ -3564,7 +3564,7 @@
       "source_id": "nb-m03-fred-daaa",
       "title": "FRED：Moody's Seasoned Aaa Corporate Bond Yield（DAAA）",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DAAA&cosd=2007-01-01&coed=2026-10-31",
-      "body": "美联储圣路易斯分行 FRED Moody's Aaa 级企业债收益率（DAAA）：2026-10-29 观测值为 5.98%，用于比较高等级企业债与股权预期回报。",
+      "body": "美联储圣路易斯分行 FRED Moody's Aaa 级企业债收益率（DAAA）：2026-10-29 观测值为 5.98%，与同日国债及 Baa 级企业债收益率对照。",
       "version": "2026-11-28 核对 FRED",
       "authors": [
         "Moody's",
@@ -3575,7 +3575,7 @@
       "source_id": "nb-m03-fred-dbaa",
       "title": "FRED：Moody's Seasoned Baa Corporate Bond Yield（DBAA）",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DBAA&cosd=2007-01-01&coed=2026-10-31",
-      "body": "美联储圣路易斯分行 FRED Moody's Baa 级企业债收益率（DBAA）：2026-10-29 观测值为 6.47%，用于对照信用下沉门槛与股权风险溢价补偿。",
+      "body": "美联储圣路易斯分行 FRED Moody's Baa 级企业债收益率（DBAA）：2026-10-29 观测值为 6.47%，用于比较不同信用等级债券的收益率。",
       "version": "2026-11-28 核对 FRED",
       "authors": [
         "Moody's",
@@ -3666,10 +3666,10 @@
     },
     {
       "source_id": "nb-j03-cat-q2-26",
-      "title": "Caterpillar Inc.：Q2 2026 Form 10-Q（截至 2026-06-30）",
+      "title": "Caterpillar Inc. · Q2 2026 Form 10-Q",
       "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000046/cat-20260630.htm",
-      "body": "Caterpillar 2026 年第 2 季度 Form 10-Q（2026-08-05 提交 SEC）：配合 Q3 Form 10-Q 核对 Rail 分部重分类与产能重启时态表述，验证对手盘“剥离”误读与裁判修正。",
-      "version": "2026-11-28 核对 SEC EDGAR",
+      "body": "按 Rail 行核查第二季度和上半年的对外销售额。",
+      "version": "2026-08-05",
       "authors": [
         "Caterpillar Inc."
       ]
@@ -3732,7 +3732,11 @@
       "source_id": "nb-hist-meta-10k-24",
       "title": "Meta Platforms, Inc.：FY2024 Form 10-K（截至 2024-12-31，2025-01-30 提交）",
       "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
-      "body": "Meta Platforms FY2024 Form 10-K 完整三年比较报表：FY2022–FY2024 营收 116,609 → 134,902 → 164,501 M 美元；营业利润 28,944（24.8%）→ 46,751（34.7%）→ 69,380 M 美元（42.2%）；经营现金流 50,475 → 71,113 → 91,328 M 美元；资本开支 31,186 → 27,045 → 37,256 M 美元（2024 年另付融资租赁本金 1,969 M 美元，FCF 52,103 M 美元）；稀释股数 2,702 → 2,629 → 2,614 M 股。"
+      "body": "Meta Platforms FY2024 Form 10-K 完整三年比较报表：FY2022–FY2024 营收 116,609 → 134,902 → 164,501 M 美元；营业利润 28,944（24.8%）→ 46,751（34.7%）→ 69,380 M 美元（42.2%）；经营现金流 50,475 → 71,113 → 91,328 M 美元；资本开支 31,186 → 27,045 → 37,256 M 美元（2024 年另付融资租赁本金 1,969 M 美元，FCF 52,103 M 美元）；稀释股数 2,702 → 2,629 → 2,614 M 股。",
+      "authors": [
+        "Meta Platforms, Inc."
+      ],
+      "version": "2025-01-30"
     },
     {
       "source_id": "nb-hist-khc-10k-18",
@@ -3745,6 +3749,116 @@
       "title": "Internal Revenue Service：Publication 550（Investment Income and Expenses — Straddles & Constructive Sales）",
       "url": "https://www.irs.gov/publications/p550",
       "body": "美国国税局 IRS Publication 550 关于跨式对冲（IRC Section 1092 Straddles）导致持股期暂停或重置、损失递延，以及推定出售（IRC Section 1259 Constructive Sales）触发应税确认的联邦税法规则。"
+    },
+    {
+      "source_id": "nb-a05-amzn-fy24",
+      "title": "Amazon.com, Inc. FY2024 Form 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm",
+      "body": "Note 1 分列使用年限的调整与提前淘汰设备的决定。",
+      "version": "FY2024 (ended 2024-12-31)",
+      "authors": [
+        "Amazon.com, Inc."
+      ]
+    },
+    {
+      "source_id": "nb-f02-crwv-order-20250909",
+      "title": "CoreWeave, Inc. · Form 8-K, Item 1.01 (September 2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm",
+      "body": "2025 年 9 月 9 日签署的订单中剩余未售算力的适用范围、服务与终止条件。",
+      "version": "2025-09-15",
+      "authors": [
+        "CoreWeave, Inc."
+      ]
+    },
+    {
+      "source_id": "nb-f03-damodaran-apv",
+      "title": "The Adjusted Present Value Approach",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/apv.htm",
+      "body": "无杠杆经营资产估值与融资影响的分别处理。",
+      "version": "NYU Stern 讲义",
+      "authors": [
+        "Aswath Damodaran"
+      ]
+    },
+    {
+      "source_id": "nb-f05-bills",
+      "title": "Treasury Bills",
+      "url": "https://treasurydirect.gov/marketable-securities/treasury-bills/",
+      "body": "13 周国债的期限、价格和到期兑付方式。",
+      "version": "TreasuryDirect",
+      "authors": [
+        "U.S. Department of the Treasury"
+      ]
+    },
+    {
+      "source_id": "nb-f05-reinvest",
+      "title": "Reinvesting a Marketable Security",
+      "url": "https://treasurydirect.gov/marketable-securities/reinvesting-a-marketable-security/",
+      "body": "同期限国债到期续投的次数和拍卖安排。",
+      "version": "TreasuryDirect",
+      "authors": [
+        "U.S. Department of the Treasury"
+      ]
+    },
+    {
+      "source_id": "nb-f05-pricing",
+      "title": "Understanding Pricing and Interest Rates",
+      "url": "https://treasurydirect.gov/marketable-securities/understanding-pricing/",
+      "body": "短期国债的折价与面值计算。",
+      "version": "TreasuryDirect",
+      "authors": [
+        "U.S. Department of the Treasury"
+      ]
+    },
+    {
+      "source_id": "nb-f05-fred-dtb3",
+      "title": "3-Month Treasury Bill Secondary Market Rate, Discount Basis (DTB3)",
+      "url": "https://fred.stlouisfed.org/series/DTB3",
+      "body": "三个月美国国库券二级市场贴现率。",
+      "version": "FRED H.15",
+      "authors": [
+        "Board of Governors of the Federal Reserve System"
+      ]
+    },
+    {
+      "source_id": "nb-f06-cat-earnings-2026q3",
+      "title": "Caterpillar Reports Third-Quarter 2026 Results",
+      "url": "https://www.caterpillar.com/content/dam/caterpillarDotCom/releases/3q26/3q26-caterpillar-inc-financial-results.pdf",
+      "body": "建筑机械分部与拉美地区的销售额和销量变动原因。",
+      "version": "2026-10-29",
+      "authors": [
+        "Caterpillar Inc."
+      ]
+    },
+    {
+      "source_id": "nb-f06-cat-filing-2026q3",
+      "title": "Caterpillar Inc. · Form 10-Q Filing Detail",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/0000018230-26-000057-index.htm",
+      "body": "CAT 截至 2026 年 9 月 30 日的季度申报记录。",
+      "version": "2026-11-04",
+      "authors": [
+        "U.S. Securities and Exchange Commission"
+      ]
+    },
+    {
+      "source_id": "nb-m02-investor-time-horizon",
+      "title": "Time Horizon",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/time-horizon",
+      "body": "用款目标与投资期限。",
+      "version": "Investor.gov Glossary",
+      "authors": [
+        "U.S. Securities and Exchange Commission"
+      ]
+    },
+    {
+      "source_id": "nb-j03-meta-2022-filing",
+      "title": "Meta Platforms, Inc. · FY2022 Form 10-K Filing Detail",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000013/0001326801-23-000013-index.html",
+      "body": "2022 年报的报告期间与实际提交日期。",
+      "version": "2023-02-02",
+      "authors": [
+        "U.S. Securities and Exchange Commission"
+      ]
     }
   ],
   "paths": []

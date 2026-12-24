@@ -2,7 +2,7 @@
 
 从 2026 年 AI 买方资本开支与经营现金流剪刀差出发，拆解短周期服务器弹性与 1.34 万亿美元表外未起租租赁棘轮的冲突、买方现金跑道分层、卖方 0–8 季五层时滞，以及双业务周期错位与加权口径陷阱。
 
-Entry: zh-demand-inventory-capacity-cycles | Node: NB-D06 | Language: zh | Editorial revision: 2026-11-29
+Entry: zh-demand-inventory-capacity-cycles | Node: NB-D06 | Language: zh | Editorial revision: 2026-12-24
 
 [网页原文](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/demand-inventory-capacity-cycles.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
@@ -179,7 +179,7 @@ Entry: zh-demand-inventory-capacity-cycles | Node: NB-D06 | Language: zh | Edito
 <figcaption>先用走完的周期建立“存货跌价—减产出清—毛利反转”基准，再跟踪当代周期的现金剪刀差与预收净流向。</figcaption>
 </figure>
 
-<span data-text-versions id="nb-d06-text-reconcile">追踪正在展开的产业周期时，最容易被两组表面读数误导：一是把小体量高增速公司与巨头做简单算术平均，夸大产业链失衡；二是用过期的年报口径替代最新季报变动。跨公司美元加权对账的具体算法留到卷七[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)系统展开，财报频率与附注排雷留到[《事前留档、口径排雷与前向基本面复盘》](/zh/notebook/forward-review-accounting-traps/)。本篇先立住周期转折的双向先导门：当信用利差明显走阔（如投资级 Baa 利差显著抬升、高收益债利差大幅扩张）且上游设备与代工单季预收款转为净流出时，意味着紧缩波正穿透长交期环节兑现；反之，若买方经营现金流加速追赶、把资本开支与 OCF 的增速剪刀差压回温和区间且高杠杆租户利差收窄，则表明内生盈利重新跟上了扩产步伐<span data-text-detail>（以 2026 Q3 截面作参考阈值：Moody's Baa 利差由 1.54% 升破 2.13% 或高收益与投资级利差走阔至 3.50 个百分点以上，同时 CAT、ASML、TSM 预收款转净流出为紧缩触发；买方 CapEx 与 OCF 增速差回落至 25 个百分点以内为消化触发）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
+<span data-text-versions id="nb-d06-text-reconcile">追踪正在展开的产业周期时，最容易被两组表面读数误导：一是把小体量高增速公司与巨头做简单算术平均，夸大产业链失衡；二是用过期的年报口径替代最新季报变动。跨公司美元加权对账的具体算法留到卷七[《跨公司三表印证与产业链对账》](/zh/notebook/cross-company-three-statements/)系统展开，财报频率与附注排雷留到[《事前记录与基本面复盘》](/zh/notebook/forward-review-accounting-traps/)。本篇先立住周期转折的双向先导门：当信用利差明显走阔（如投资级 Baa 利差显著抬升、高收益债利差大幅扩张）且上游设备与代工单季预收款转为净流出时，意味着紧缩波正穿透长交期环节兑现；反之，若买方经营现金流加速追赶、把资本开支与 OCF 的增速剪刀差压回温和区间且高杠杆租户利差收窄，则表明内生盈利重新跟上了扩产步伐<span data-text-detail>（以 2026 Q3 截面作参考阈值：Moody's Baa 利差由 1.54% 升破 2.13% 或高收益与投资级利差走阔至 3.50 个百分点以上，同时 CAT、ASML、TSM 预收款转净流出为紧缩触发；买方 CapEx 与 OCF 增速差回落至 25 个百分点以内为消化触发）</span>。<button type="button" class="text-version-toggle" data-text-version-toggle hidden></button></span>
 
 产业周期放大了产能投放与需求波动的错位，但有些变化会直接改写整条产业链的成本曲线与产品形态。接下来在[《技术创新与商业化》](/zh/notebook/tech-innovation-commercialization/)检验一项新技术怎样跨过单位经济、良率爬坡与配套瓶颈，才算真正转化为股东自由现金流。
 
