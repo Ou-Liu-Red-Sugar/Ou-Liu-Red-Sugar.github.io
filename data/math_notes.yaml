@@ -60,8 +60,8 @@ online:
   BetaToConditionalExpectation:
     subject: probability
     order: 11
-    en: Can a portfolio with zero beta lose money every time the market falls?
-    zh: 组合的 β 等于零，能不能大盘一跌就亏钱？
+    en: A short straddle has zero beta yet loses whenever the market falls. Follow projection from a straight line to L² subspaces, Radon–Nikodym conditional expectation and tail hedging.
+    zh: 卖出跨式期权的组合 β 等于零，大盘一跌却必然亏钱。从二维回归直线走到 L² 子空间投影、Radon–Nikodym 条件期望与尾部对冲。
   BrownianMotion:
     subject: probability
     order: 12

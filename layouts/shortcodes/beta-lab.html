@@ -1,18 +1,22 @@
+{{- $kind := .Get 0 | default "slope" -}}
 {{- $zh := eq .Page.Lang "zh" -}}
+{{- $uid := printf "beta-lab-%d" .Ordinal -}}
+
+{{- if eq $kind "slope" -}}
 {{- $market := slice "−5%" "0%" "+5%" -}}
 {{- $returns := slice -2 4 -2 -}}
-{{- $uid := printf "beta-lab-%d" .Ordinal -}}
-{{- $name := cond $zh "三种市况下的组合月收益率与回归直线" "Monthly portfolio returns and the regression line in three market states" -}}
-<figure class="beta-lab tex2jax_ignore" id="{{ $uid }}" data-lang="{{ .Page.Lang }}" aria-label="{{ $name }}">
+{{- $name := cond $zh "三种市况下的组合月收益率、条件均值折线与回归直线" "Monthly portfolio returns, conditional mean curve and regression line in three market states" -}}
+<figure class="beta-lab bl-mode-slope tex2jax_ignore" id="{{ $uid }}" data-beta-kind="slope" data-lang="{{ .Page.Lang }}" aria-label="{{ $name }}">
   <div class="bl-summary">
     <span class="bl-slope">β = <span data-beta>0</span></span>
     <span>{{ if $zh }}截距{{ else }}Intercept{{ end }} <b data-alpha>0%</b></span>
-    <button type="button" data-reset hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 4v6h6 M3 10a9 9 0 1 1 2 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ if $zh }}复原{{ else }}Reset{{ end }}</button>
+    <span><i>R</i>² <b data-r2>0%</b></span>
+    <button type="button" data-reset hidden><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 4v6h6 M3 10a9 9 0 1 1 2 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ if $zh }}复原{{ else }}Reset{{ end }}</button>
   </div>
   <div class="bl-key" aria-hidden="true">
-    <span>{{ if $zh }}组合收益率{{ else }}Portfolio{{ end }}</span>
-    <span>{{ if $zh }}回归直线{{ else }}Fitted line{{ end }}</span>
-    <span>{{ if $zh }}残差{{ else }}Residual{{ end }}</span>
+    <span class="bl-k-dot">{{ if $zh }}条件均值 m(X){{ else }}Cond. mean m(X){{ end }}</span>
+    <span class="bl-k-line">{{ if $zh }}回归直线 a + βX{{ else }}Fitted line a + βX{{ end }}</span>
+    <span class="bl-k-gap">{{ if $zh }}残差{{ else }}Residual{{ end }}</span>
   </div>
   <div class="bl-chart">
     <div class="bl-grid" aria-hidden="true">
@@ -20,6 +24,7 @@
     </div>
     <svg viewBox="0 0 6 16" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path class="bl-guides" d="M1 0V16 M3 0V16 M5 0V16"/>
+      <path class="bl-cond" d="M1 10L3 4L5 10"/>
       <path class="bl-line" d="M0 8H6"/>
       {{ range $i,$r := $returns -}}
         <path class="bl-error" d="M{{ add 1 (mul 2 $i) }} 8V{{ sub 8 $r }}"/>
@@ -36,7 +41,7 @@
   </div>
   <div class="bl-numbers">
     <div class="bl-market">
-      <span>{{ if $zh }}大盘{{ else }}Market{{ end }}</span>
+      <span>{{ if $zh }}大盘 X{{ else }}Market X{{ end }}</span>
       {{ range $market }}<b>{{ . }}</b>{{ end }}
     </div>
     <div class="bl-fits">
@@ -50,7 +55,105 @@
   </div>
   <div class="bl-controls" hidden>
     <label><input type="checkbox" data-pair checked autocomplete="off">{{ if $zh }}两端联动{{ else }}Link ends{{ end }}</label>
-    <span id="{{ $uid }}-guide">{{ if $zh }}上下拖动圆点，或用方向键调整。{{ else }}Drag a dot or use the arrow keys.{{ end }}</span>
+    <span id="{{ $uid }}-guide">{{ if $zh }}拖动圆点或用方向键调整。{{ else }}Drag a dot or use arrow keys.{{ end }}</span>
   </div>
   <span class="bl-sr" role="status" aria-atomic="true"></span>
 </figure>
+
+{{- else if eq $kind "projection" -}}
+{{- $name := cond $zh "二维线性投影与 L²(σ(X)) 条件期望及三段方差分解" "Two-dimensional linear projection versus L²(σ(X)) conditional expectation and three-way variance decomposition" -}}
+<figure class="beta-lab bl-mode-projection tex2jax_ignore" id="{{ $uid }}" data-beta-kind="projection" data-lang="{{ .Page.Lang }}" aria-label="{{ $name }}">
+  <div class="bl-toolbar">
+    <div class="bl-pills" role="group" aria-label="{{ if $zh }}收益分布形态{{ else }}Return distribution regime{{ end }}">
+      <button type="button" class="bl-pill" data-regime="gauss" aria-pressed="false">{{ if $zh }}联合 Gauss{{ else }}Jointly Gauss{{ end }}</button>
+      <button type="button" class="bl-pill" data-regime="straddle" aria-pressed="true">{{ if $zh }}卖出跨式{{ else }}Short straddle{{ end }}</button>
+      <button type="button" class="bl-pill" data-regime="crash" aria-pressed="false">{{ if $zh }}左尾加速{{ else }}Crash skew{{ end }}</button>
+    </div>
+    <div class="bl-sliders">
+      <div class="bl-hslider">
+        <label for="{{ $uid }}-kappa">{{ if $zh }}曲率 κ{{ else }}Curvature κ{{ end }}</label>
+        <input id="{{ $uid }}-kappa" class="bl-hrange" type="range" min="0" max="1.5" step="0.1" value="1.2" data-kappa autocomplete="off">
+        <output for="{{ $uid }}-kappa" data-kappa-out>1.2</output>
+      </div>
+      <div class="bl-hslider">
+        <label for="{{ $uid }}-slice">{{ if $zh }}切面 X{{ else }}Slice X{{ end }}</label>
+        <input id="{{ $uid }}-slice" class="bl-hrange" type="range" min="-6" max="6" step="1.5" value="-4.5" data-slice autocomplete="off">
+        <output for="{{ $uid }}-slice" data-slice-out>−4.5%</output>
+      </div>
+    </div>
+  </div>
+  <svg class="bl-stage" viewBox="0 0 360 154" aria-hidden="true" focusable="false">
+    <g class="bl-axes" data-axes></g>
+    <line class="bl-slice-line" data-slice-line x1="87" y1="10" x2="87" y2="136"/>
+    <g class="bl-cloud" data-cloud></g>
+    <path class="bl-fit-curve" data-lin-path d="M36 73L342 73"/>
+    <path class="bl-cond-curve" data-cond-path d="M36 115L189 35L342 115"/>
+    <line class="bl-slice-gap" data-slice-gap x1="87" y1="73" x2="87" y2="96"/>
+    <circle class="bl-dot-lin" data-dot-lin cx="87" cy="73" r="3.6"/>
+    <circle class="bl-dot-cond" data-dot-cond cx="87" cy="96" r="4.3"/>
+  </svg>
+  <div class="bl-varwrap">
+    <div class="bl-varbar" aria-hidden="true">
+      <span class="bl-v-lin" data-bar-lin style="width:0%"></span>
+      <span class="bl-v-nonlin" data-bar-nonlin style="width:82%"></span>
+      <span class="bl-v-noise" data-bar-noise style="width:18%"></span>
+    </div>
+    <div class="bl-varlegend">
+      <span class="bl-vl-lin">{{ if $zh }}线性 β²Var(X){{ else }}Linear β²Var(X){{ end }} <b data-pct-lin>0%</b></span>
+      <span class="bl-vl-nonlin">{{ if $zh }}非线性偏离{{ else }}Nonlinear gap{{ end }} <b data-pct-nonlin>82%</b></span>
+      <span class="bl-vl-noise">{{ if $zh }}组内噪声{{ else }}Slice noise{{ end }} <b data-pct-noise>18%</b></span>
+    </div>
+  </div>
+  <div class="bl-readout" data-proj-readout>
+    <span>β = <b data-proj-beta>0</b></span>
+    <span>m(X) = <b class="bl-c-mint" data-proj-cond>−1.7%</b></span>
+    <span>a + βX = <b class="bl-c-blue" data-proj-lin>0%</b></span>
+    <span>E[e | X] = <b class="bl-c-gold" data-proj-gap>−1.7 pp</b></span>
+  </div>
+  <span class="bl-sr" role="status" aria-atomic="true"></span>
+</figure>
+
+{{- else if eq $kind "hedge" -}}
+{{- $name := cond $zh "备兑与负凸性组合的指数对冲比例及左尾条件亏损" "Index hedge ratio and conditional left-tail loss for a capped-upside portfolio" -}}
+<figure class="beta-lab bl-mode-hedge tex2jax_ignore" id="{{ $uid }}" data-beta-kind="hedge" data-lang="{{ .Page.Lang }}" aria-label="{{ $name }}">
+  <div class="bl-toolbar">
+    <div class="bl-pills" role="group" aria-label="{{ if $zh }}预设对冲比例{{ else }}Preset hedge ratios{{ end }}">
+      <button type="button" class="bl-pill" data-hpreset="0" aria-pressed="false">{{ if $zh }}未对冲 (0){{ else }}Unhedged (0){{ end }}</button>
+      <button type="button" class="bl-pill" data-hpreset="0.9" aria-pressed="true">{{ if $zh }}β 中性 (0.9){{ else }}β-neutral (0.9){{ end }}</button>
+      <button type="button" class="bl-pill" data-hpreset="1.2" aria-pressed="false">{{ if $zh }}−5% 配平 (1.2){{ else }}−5% flat (1.2){{ end }}</button>
+      <button type="button" class="bl-pill" data-hpreset="1.8" aria-pressed="false">{{ if $zh }}左斜率归零 (1.8){{ else }}Left-flat (1.8){{ end }}</button>
+    </div>
+    <div class="bl-sliders">
+      <div class="bl-hslider bl-hslider-wide">
+        <label for="{{ $uid }}-hedge">{{ if $zh }}空头对冲比例 h{{ else }}Short index ratio h{{ end }}</label>
+        <input id="{{ $uid }}-hedge" class="bl-hrange" type="range" min="0" max="1.8" step="0.1" value="0.9" data-hinput autocomplete="off">
+        <output for="{{ $uid }}-hedge" data-hout>0.90</output>
+      </div>
+    </div>
+  </div>
+  <div class="bl-key" style="margin:2px 0 4px" aria-hidden="true">
+    <span class="bl-k-raw">{{ if $zh }}未对冲 m(X){{ else }}Unhedged m(X){{ end }}</span>
+    <span class="bl-k-dot">{{ if $zh }}对冲后 m(X) − hX{{ else }}Hedged m(X) − hX{{ end }}</span>
+    <span class="bl-k-line">{{ if $zh }}对冲后回归线{{ else }}Hedged fit{{ end }}</span>
+  </div>
+  <svg class="bl-stage" viewBox="0 0 360 150" aria-hidden="true" focusable="false">
+    <rect class="bl-tail-zone" x="36" y="10" width="57" height="122"/>
+    <g class="bl-axes" data-hedge-axes></g>
+    <path class="bl-raw-curve" data-raw-path d="M36 125L189 48L342 48"/>
+    <path class="bl-fit-curve" data-hlin-path d="M36 69L342 69"/>
+    <path class="bl-cond-curve" data-hcond-path d="M36 97L189 48L342 97"/>
+    <g data-hedge-dots></g>
+  </svg>
+  <div class="bl-readout">
+    <span>{{ if $zh }}对冲后{{ else }}Hedged{{ end }} β = <b data-h-beta>0</b></span>
+    <span>X = −5%: <b class="bl-c-gold" data-h-down>−1.5%</b></span>
+    <span>X = 0%: <b class="bl-c-mint" data-h-flat>+3%</b></span>
+    <span>X = +5%: <b data-h-up>−1.5%</b></span>
+    <span>X = −8%: <b class="bl-c-gold" data-h-crash>−4.2%</b></span>
+  </div>
+  <span class="bl-sr" role="status" aria-atomic="true"></span>
+</figure>
+
+{{- else -}}
+  {{- errorf "beta-lab: unknown kind %q" $kind -}}
+{{- end -}}

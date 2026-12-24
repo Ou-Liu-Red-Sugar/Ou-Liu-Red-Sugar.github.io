@@ -25,11 +25,13 @@ test('finite information: membership, measurability and preservation of expectat
 });
 
 const betaSource = await readFile(new URL('../static/notebook/math-beta.js',import.meta.url),'utf8');
-const {fit,move} = await import('data:text/javascript;base64,'+Buffer.from(betaSource).toString('base64'));
+const {fit,move,rSquaredThreeState,conditionalMeanAt,decomposeProjection,hedgedProfile} =
+  await import('data:text/javascript;base64,'+Buffer.from(betaSource).toString('base64'));
 
 test('beta: a flat regression can miss every conditional mean', () => {
   const initial = [-2, 4, -2];
   assert.deepEqual(fit(initial), {alpha:0, beta:0, fitted:[0,0,0], gaps:initial});
+  assert.equal(rSquaredThreeState(initial), 0);
   const lowered = move(initial, 0, -5, true);
   assert.deepEqual(lowered, [-5, 4, -5]);
   assert.equal(fit(lowered).alpha, -2);
@@ -40,6 +42,7 @@ test('beta: a flat regression can miss every conditional mean', () => {
   assert.deepEqual(move(asym, 2, -6, true), [-6, 4, -3]);
   assert.deepEqual(move(asym, 0, 6, true), [3, 4, 6]);
   assert.deepEqual(fit([-5, 0, 5]).gaps, [0, 0, 0]);
+  assert.ok(Math.abs(rSquaredThreeState([-5, 0, 5]) - 1) < 1e-12);
 });
 
 test('beta: all half-point edits satisfy both normal equations and leave the fit in view', () => {
@@ -53,4 +56,46 @@ test('beta: all half-point edits satisfy both normal equations and leave the fit
       }
     }
   }
+});
+
+test('projection: three-way Pythagorean variance split across Gauss, straddle and crash skew', () => {
+  const gauss = decomposeProjection('gauss', 1.2, 1.2);
+  assert.ok(Math.abs(gauss.beta - 0.75) < 1e-12);
+  assert.ok(gauss.nonlinVar < 1e-12);
+  assert.ok(Math.abs(gauss.linVar + gauss.nonlinVar + gauss.noiseVar - gauss.totalVar) < 1e-12);
+
+  const straddle = decomposeProjection('straddle', 1.2, 1.2);
+  assert.ok(Math.abs(straddle.beta) < 1e-12);
+  assert.ok(Math.abs(straddle.alpha) < 1e-12);
+  assert.ok(straddle.linVar < 1e-12);
+  assert.ok(straddle.nonlinVar > 1.5);
+  assert.ok(Math.abs(straddle.linVar + straddle.nonlinVar + straddle.noiseVar - straddle.totalVar) < 1e-12);
+
+  const crash = decomposeProjection('crash', 1.2, 1.2);
+  assert.ok(crash.beta > 0.45);
+  assert.ok(crash.nonlinVar > 0.5);
+  const tailGap = conditionalMeanAt('crash', 1.2, -6) - (crash.alpha + crash.beta * (-6));
+  assert.ok(tailGap < -1.0);
+});
+
+test('hedge: linear beta hedging removes slope while preserving short-straddle concavity', () => {
+  const raw = hedgedProfile(0);
+  assert.ok(Math.abs(raw.beta - 0.9) < 1e-12);
+  assert.deepEqual([raw.down5, raw.flat0, raw.up5].map(v => Number(v.toFixed(4))), [-6, 3, 3]);
+
+  const neutral = hedgedProfile(0.9);
+  assert.ok(Math.abs(neutral.beta) < 1e-12);
+  assert.ok(Math.abs(neutral.alpha) < 1e-12);
+  assert.deepEqual([neutral.down5, neutral.flat0, neutral.up5].map(v => Number(v.toFixed(4))), [-1.5, 3, -1.5]);
+  assert.ok(Math.abs(neutral.crash8 - (-4.2)) < 1e-12);
+
+  const break5 = hedgedProfile(1.2);
+  assert.ok(Math.abs(break5.down5) < 1e-12);
+  assert.ok(break5.crash8 < -1.7);
+
+  const leftFlat = hedgedProfile(1.8);
+  assert.ok(Math.abs(leftFlat.beta - (-0.9)) < 1e-12);
+  assert.ok(Math.abs(leftFlat.down5 - 3) < 1e-12);
+  assert.ok(Math.abs(leftFlat.crash8 - 3) < 1e-12);
+  assert.ok(Math.abs(leftFlat.up5 - (-6)) < 1e-12);
 });
