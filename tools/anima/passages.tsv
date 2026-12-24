@@ -1,7 +1,9 @@
 # Collection, location within the collection, Wiki slugs. One destination per line.
 # Both translations share the section IDs. Notebook and accounting are in Chinese.
-notes	from-beta-to-conditional-expectation/#regression-line	portfolio-beta
-notes	from-beta-to-conditional-expectation/#conditional-means	conditional-expectation lebesgue-integral
+notes	from-beta-to-conditional-expectation/#regression-line	portfolio-beta lebesgue-integral
+notes	from-beta-to-conditional-expectation/#conditional-means	conditional-expectation lp-spaces
+notes	from-beta-to-conditional-expectation/#radon-nikodym	sigma-algebra-and-measurable-space radon-nikodym-and-lebesgue-decomposition
+notes	from-beta-to-conditional-expectation/#portfolio-hedge	hedging
 notes	from-binomial-trees-to-brownian-motion/#existence-and-donsker	brownian-motion
 notes	from-binomial-trees-to-brownian-motion/#qv-and-roughness	quadratic-variation
 notes	from-binomial-trees-to-brownian-motion/#rs-failure-and-ito-germ	ito-integral
