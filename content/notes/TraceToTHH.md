@@ -2,7 +2,8 @@
 title: "From the Linear-Algebraic Trace to THH and TC"
 slug: from-trace-to-thh
 date: 2026-12-23
-lastmod: 2026-12-23
+lastmod: 2026-12-25T00:00:00+08:00
+traceSeries: true
 isCJKLanguage: false
 math: true
 draft: false
@@ -20,6 +21,10 @@ ShowToc: true
 TocOpen: false
 comments: true
 ---
+
+<nav class="trace-path" aria-label="Series">
+  <a href="/en/notes/from-the-trace/">Starting from the Trace in Linear Algebra</a> <span>Opening note</span>
+</nav>
 
 To compute the trace of a linear operator $f\in\operatorname{End}_k(V)$ on a finite-dimensional vector space $V$ over a field $k$, one customarily picks a basis $e_1,\dots,e_n$, writes $f(e_j)=\sum_{i=1}^n a_{ij}e_i$ as a square matrix $A=(a_{ij})$, sums the diagonal entries $\operatorname{tr}(f)=\sum_{i=1}^n a_{ii}$, and verifies $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(A)$ afterwards to check independence of the basis. Because $\operatorname{tr}\colon\operatorname{End}_k(V)\to k$ depends solely on $f$, it admits a coordinate-free formulation purely in terms of categorical composition.
 
@@ -384,7 +389,13 @@ Out of $\mathrm{THH}(A)^{hS^1}$ into $\bigl(\mathrm{THH}(A)^{tC_p}\bigr)^{h(S^1/
         \prod_{p}\bigl(\mathrm{THH}(A)^{tC_p}\bigr)^{h(S^1/C_p)}
     \right).
 \]
-After $p$-adic completion at a single prime $p$, the Tate orbit lemma identifies $(\mathrm{THH}(A)^{tC_p})^{h(S^1/C_p)}\simeq\mathrm{TP}(A)^\wedge_p$, reducing the formula to a single fibre sequence $\mathrm{TC}(A)^\wedge_p\simeq\operatorname{fib}\bigl(\mathrm{can}_p-\varphi_p\colon\mathrm{TC}^-(A)^\wedge_p\to\mathrm{TP}(A)^\wedge_p\bigr)$ {{< cite NS18 "Cor. II.4.9" >}}. Looking back along the entire thread, categorical traces of perfect $A$-modules land in $\mathrm{THH}(A)$ as classes simultaneously invariant under $S^1$-rotations and fixed by every $p$-fold cover Frobenius $\varphi_p$, lifting the Dennis trace $K(A)\to\mathrm{THH}(A)$ to the **cyclotomic trace** $K(A)\to\mathrm{TC}(A)$—the central bridge for computing algebraic $K$-theory (see [An Introduction to Algebraic K-Theory](/en/notes/introduction-to-algebraic-k-theory/)) via homotopy theory {{< cite BHM93 >}} {{< cite DGM13 >}}.
+After $p$-adic completion at a single prime $p$, the Tate orbit lemma identifies $(\mathrm{THH}(A)^{tC_p})^{h(S^1/C_p)}\simeq\mathrm{TP}(A)^\wedge_p$, reducing the formula to a single fibre sequence $\mathrm{TC}(A)^\wedge_p\simeq\operatorname{fib}\bigl(\mathrm{can}_p-\varphi_p\colon\mathrm{TC}^-(A)^\wedge_p\to\mathrm{TP}(A)^\wedge_p\bigr)$ {{< cite NS18 "Cor. II.4.9" >}}.
+
+Return to a perfect $A$-module. Its identity map gives a trace in $\mathrm{THH}(A)$. The **cyclotomic trace** $K(A)\to\mathrm{TC}(A)$ retains more information. Projection to $\mathrm{TC}^-(A)$ gives a coherent structure of invariance under circle rotations. For each prime $p$ we also have a specified homotopy between the images under $\mathrm{can}_p$ and $\varphi_p^{hS^1}$ in their common target. Forgetting these structures gives the Dennis trace as the composite $K(A)\to\mathrm{TC}(A)\to\mathrm{THH}(A)$. The cyclotomic trace lets us compute algebraic $K$-theory (see [An Introduction to Algebraic K-Theory](/en/notes/introduction-to-algebraic-k-theory/)) via homotopy theory {{< cite BHM93 >}} {{< cite DGM13 >}}.
+
+<nav class="trace-next" aria-label="Series">
+  <a href="/en/notes/the-circle-in-the-trace/">Next · The Circle in the Trace</a>
+</nav>
 
 ## References {#references}
 

@@ -1,5 +1,9 @@
 # Public changes, dated by publication on this site (UTC+8). Keep personal
 # details, tooling, styling changes and private drafts out of the digest.
+- date: "2026-12-25"
+  path: notes/from-the-trace/
+  zh: 从线性代数的迹出发
+  en: Starting from the Trace in Linear Algebra
 - date: "2026-12-24"
   path: notes/from-beta-to-conditional-expectation/
   zh: 从 β 到条件期望

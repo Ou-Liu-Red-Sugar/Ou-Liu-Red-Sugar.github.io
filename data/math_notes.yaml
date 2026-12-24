@@ -72,3 +72,23 @@ online:
     order: 13
     en: Build a replicating portfolio on a binomial tree, then compare the option price and its curvature as the steps shrink.
     zh: 在二叉树上配出复制组合，再把步长缩短，观察期权价格和曲率怎样变化。
+  TraceSeries:
+    subject: k-theory
+    order: 14
+    en: "How does one circle connect the trace of a matrix to free loops and THH, and reappear in higher traces and characters of group representations?"
+    zh: "同一个圆周，怎样从矩阵迹走进自由环路空间与 THH，又在高阶迹和群表示的特征标里出现？"
+  TraceCircle:
+    subject: k-theory
+    order: 15
+    en: "Can we recover the circle acting on dimension from the operation of taking dimension itself? Start with two intervals, then pass to oriented bordisms and the universal dimension in Gestalten."
+    zh: "给定取维数的运算，能找回作用在维数上的圆周吗？从两段区间走到有向配边，再到 Gestalten 中的泛维数。"
+  HigherTraces:
+    subject: k-theory
+    order: 16
+    en: "Which endomorphism survives a trace in one direction of a torus? A square and a two-point set test when we can trace again and lead to a construction of higher traces."
+    zh: "沿环面的一个方向取迹，会留下怎样的自态射？用一个方块和一个两点集检验第二次取迹的条件，再逐层构造高阶迹。"
+  TraceCharacters:
+    subject: k-theory
+    order: 17
+    en: "Permute three points to get a character. Transport around a circle gives one value, the trace of a square gives the whole character, and lifting loops leads to induction, orthogonality and multiplicities."
+    zh: "从三个点的置换算起，用圆上的平行移动读出一个特征标值，用方块的迹得到整支特征标，再由环的提升计算诱导、正交性与重数。"

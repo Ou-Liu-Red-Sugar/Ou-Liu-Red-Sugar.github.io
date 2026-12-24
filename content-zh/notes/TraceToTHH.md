@@ -2,7 +2,8 @@
 title: "从线性代数的迹到拓扑 Hochschild 同调与 TC"
 slug: from-trace-to-thh
 date: 2026-12-23
-lastmod: 2026-12-23
+lastmod: 2026-12-25T00:00:00+08:00
+traceSeries: true
 isCJKLanguage: true
 math: true
 draft: false
@@ -20,6 +21,10 @@ ShowToc: true
 TocOpen: false
 comments: true
 ---
+
+<nav class="trace-path" aria-label="合集">
+  <a href="/zh/notes/from-the-trace/">从线性代数的迹出发</a> <span>开篇</span>
+</nav>
 
 在域 $k$ 上的有限维向量空间 $V$ 中，计算线性算子 $f\in\operatorname{End}_k(V)$ 的迹，通常要先选定一组基底 $e_1,\dots,e_n$，把 $f(e_j)=\sum_{i=1}^n a_{ij}e_i$ 写成方阵 $A=(a_{ij})$，再取对角元素之和 $\operatorname{tr}(f)=\sum_{i=1}^n a_{ii}$，事后通过 $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(A)$ 验证结果与基底选取无关。既然 $\operatorname{tr}\colon\operatorname{End}_k(V)\to k$ 只取决于算子 $f$ 自身，我们自然希望直接用范畴论的态射复合把它表出，从定义之初就绕开坐标。
 
@@ -385,7 +390,13 @@ X \ar[r, "\Delta"'] & X \times X
         \prod_{p}\bigl(\mathrm{THH}(A)^{tC_p}\bigr)^{h(S^1/C_p)}
     \right).
 \]
-在单个素数 $p$ 处作 $p$-进完备化后，Tate 轨道引理进一步给出 $(\mathrm{THH}(A)^{tC_p})^{h(S^1/C_p)}\simeq\mathrm{TP}(A)^\wedge_p$，上式随之化简为单条纤维列 $\mathrm{TC}(A)^\wedge_p\simeq\operatorname{fib}\bigl(\mathrm{can}_p-\varphi_p\colon\mathrm{TC}^-(A)^\wedge_p\to\mathrm{TP}(A)^\wedge_p\bigr)$ {{< cite NS18 "Cor. II.4.9" >}}。回望整条线索，完美 $A$-模上的范畴迹在 $\mathrm{THH}(A)$ 中落下的类天然既对 $S^1$ 旋转不变、又被一切 $p$ 重覆盖的 $\varphi_p$ 所固定，因而从 Dennis 迹 $K(A)\to\mathrm{THH}(A)$ 一路提升为**分圆迹**（cyclotomic trace）$K(A)\to\mathrm{TC}(A)$，成为借助同伦论计算代数 $K$-理论（见[《代数 K-理论导引》](/zh/notes/introduction-to-algebraic-k-theory/)）的主干桥梁 {{< cite BHM93 >}} {{< cite DGM13 >}}。
+在单个素数 $p$ 处作 $p$-进完备化后，Tate 轨道引理进一步给出 $(\mathrm{THH}(A)^{tC_p})^{h(S^1/C_p)}\simeq\mathrm{TP}(A)^\wedge_p$，上式随之化简为单条纤维列 $\mathrm{TC}(A)^\wedge_p\simeq\operatorname{fib}\bigl(\mathrm{can}_p-\varphi_p\colon\mathrm{TC}^-(A)^\wedge_p\to\mathrm{TP}(A)^\wedge_p\bigr)$ {{< cite NS18 "Cor. II.4.9" >}}。
+
+回到一个完美 $A$-模。它的恒等态射给出 $\mathrm{THH}(A)$ 中的一个迹。**分圆迹**（cyclotomic trace）$K(A)\to\mathrm{TC}(A)$ 保留了更多信息。投到 $\mathrm{TC}^-(A)$ 后，我们得到一份随圆周旋转同伦相容的不变结构。对每个素数 $p$，还指定了 $\mathrm{can}_p$ 与 $\varphi_p^{hS^1}$ 把它送到同一目标后的同伦。忘掉这些结构，复合 $K(A)\to\mathrm{TC}(A)\to\mathrm{THH}(A)$ 就是 Dennis 迹。借助分圆迹，可以用同伦论的方法计算代数 $K$-理论（见[《代数 K-理论导引》](/zh/notes/introduction-to-algebraic-k-theory/)） {{< cite BHM93 >}} {{< cite DGM13 >}}。
+
+<nav class="trace-next" aria-label="合集">
+  <a href="/zh/notes/the-circle-in-the-trace/">下篇 · 迹里的圆周</a>
+</nav>
 
 ## 参考文献 {#references}
 

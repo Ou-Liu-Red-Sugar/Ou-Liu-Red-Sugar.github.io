@@ -43,6 +43,10 @@
   {{ end }}
   {{ if eq .Section "notes" }}
   <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-notes.css" }}">
+  {{ if .Params.traceSeries }}
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/trace.css" }}">
+  <script type="module" src="{{ partial "notebook/asset.html" "/notebook/trace.js" }}"></script>
+  {{ end }}
   {{ if eq .Layout "series" }}<link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/math-series.css" }}">{{ end }}
   {{ if eq .Layout "anima" }}
     <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/anima.css" }}">
