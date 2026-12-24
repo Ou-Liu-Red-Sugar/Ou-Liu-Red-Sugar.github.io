@@ -13,7 +13,7 @@ focus: ["基本面投资", "家族资产管理", "代数几何与同伦论", "�
 timeline:
   - when: "2027"
     upcoming: true
-    what: "即将出任某公司首席财务官（CFO）"
+    what: "即将出任家族企业（小微企业）首席财务官（CFO）"
   - when: "2025–2026"
     what: "数学硕士"
     where: "雷根斯堡大学 Universität Regensburg"
