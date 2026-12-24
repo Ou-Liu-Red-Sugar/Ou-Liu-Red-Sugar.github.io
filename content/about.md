@@ -25,7 +25,7 @@ timeline:
     where: "Shanxi University"
 ---
 
-I'm Ou Liu (刘欧). I now work mainly on personal investing and managing family assets, with a focus on fundamental analysis.
+I'm Ou Liu (刘欧), born in February 2004. I now work mainly on personal investing and managing family assets, with a focus on fundamental analysis.
 
 My training is in mathematics. After a bachelor's degree in Mathematics and Applied Mathematics at Shanxi University, I enrolled in the Master of Mathematics programme at the University of Regensburg and withdrew in June 2026 for health reasons. During my year in Regensburg I wrote lecture and seminar notes for courses and seminars on algebraic geometry, motivic cohomology and related topics; afterwards I prepared Chinese notes on algebraic geometry, spectra, category theory and stochastic processes. All of them are collected under [Mathematics](/en/notes/).
 
