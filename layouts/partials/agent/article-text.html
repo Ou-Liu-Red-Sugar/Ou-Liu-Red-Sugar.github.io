@@ -1,0 +1,80 @@
+{{- /* Input is Hugo-rendered article content (before minification), never an
+       entire page. Convert links and TeX before dropping presentational markup. */ -}}
+{{- $s := replace (string .html) "\r" "" -}}
+{{- $page := .url -}}
+{{- $zh := eq .lang "zh" -}}
+{{- /* The plotted labels and axes are not a data table. Read the initial
+       controls from the live component, including their units and labels. */ -}}
+{{- range findRESubmatch `(?s)<figure class="beta-lab[^"]*" id="([^"]+)"[^>]*aria-label="([^"]+)"[^>]*>(.*?)</figure>` $s -}}
+  {{- $lines := slice (printf "**[%s](%s#%s)**" (index . 2) $page (index . 1)) "" -}}
+  {{- $body := index . 3 -}}
+  {{- range findRESubmatch `<button[^>]*aria-pressed="true"[^>]*>([^<>]+)</button>` $body -}}
+    {{- $lines = $lines | append (printf "- %s · %s" (cond $zh "初始情景" "Initial selection") (index . 1)) -}}
+  {{- end -}}
+  {{- range findRESubmatch `(?s)<input[^>]*value="([^"]+)"[^>]*aria-label="([^"]+)"` $body -}}
+    {{- $lines = $lines | append (printf "- %s = %s%%" (index . 2) (index . 1)) -}}
+  {{- end -}}
+  {{- range findRESubmatch `(?s)<label[^>]*>([^<>]+)</label>\s*<input[^>]*value="([^"]+)"([^>]*)>` $body -}}
+    {{- $lines = $lines | append (printf "- %s = %s%s" (index . 1) (index . 2) (cond (in (index . 3) "data-slice") "%" "")) -}}
+  {{- end -}}
+  {{- $s = replace $s (index . 0) (printf "\n\n%s\n\n" (delimit $lines "\n")) -}}
+{{- end -}}
+{{- /* Proof graph nodes contain labels and formulae in their buttons. */ -}}
+{{- $s = replaceRE `(?s)<button\b[^>]*\bdata-(?:node|lat|degree|flip|case)\b[^>]*>(.*?)</button>` "\n- $1\n" $s -}}
+{{- $s = replaceRE `(?s)<template data-applied="[^"]+">(.*?)</template>` (printf "\n\n**%s**\n\n$1\n\n" (cond $zh "在这里怎样使用" "Application")) $s -}}
+{{- $s = replaceRE `(?s)<span\b[^>]*\bdata-graph-hint[^>]*>.*?</span>` "" $s -}}
+{{- $s = replaceRE `(?s)<!--.*?-->|<(?:script|style|template|dialog|button|noscript)\b[^>]*>.*?</(?:script|style|template|dialog|button|noscript)>` "" $s -}}
+{{- $s = replaceRE `<span class="b-section-no">(.*?)</span>` "$1 " $s -}}
+{{- $s = replaceRE `<a class="b-tag"[^>]*title="[^"]*Tag (G[A-Z0-9]{3})"[^>]*href="([^"]+)"[^>]*>引用</a>` `[Tag $1]($2)` $s -}}
+{{- $s = replaceRE `</a>\s*<a\b` "</a> · <a" $s -}}
+{{- $s = replaceRE `</nav>` "\n\n" $s -}}
+{{- $s = replaceRE `(?s)<a\b[^>]*class="[^"]*(?:footnote-backref|header-anchor|anchor-link)[^"]*"[^>]*>.*?</a>` "" $s -}}
+{{- $s = replaceRE `(?s)<math\b[^>]*display="block"[^>]*>.*?<annotation encoding="application/x-tex">(.*?)</annotation>.*?</math>` "\n\n\\[\n$1\n\\]\n\n" $s -}}
+{{- $s = replaceRE `(?s)<math\b[^>]*>.*?<annotation encoding="application/x-tex">(.*?)</annotation>.*?</math>` `\($1\)` $s -}}
+{{- $s = replaceRE `<span>` " " $s -}}
+{{- $s = replaceRE `(?s)<svg\b[^>]*aria-label="([^"]+)"[^>]*>.*?</svg>` "\n\n$1\n\n" $s -}}
+{{- $s = replaceRE `(?s)<svg\b[^>]*>.*?</svg>` "" $s -}}
+{{- $s = replaceRE `(?s)<img\b[^>]*src="([^"]+)"[^>]*alt="([^"]*)"[^>]*>` `![$2]($1)` $s -}}
+{{- $s = replaceRE `(?s)<img\b[^>]*alt="([^"]*)"[^>]*src="([^"]+)"[^>]*>` `![$1]($2)` $s -}}
+{{- $s = replaceRE `(?s)<img\b[^>]*src="([^"]+)"[^>]*>` `![]($1)` $s -}}
+{{- $s = replaceRE `(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>` `[$2]($1)` $s -}}
+{{- $s = replaceRE `(\]\([^)]+\))\[` "$1 · [" $s -}}
+{{- $s = replaceRE `\]\(/([^/])` (printf "](%s$1" site.BaseURL) $s -}}
+{{- $parent := replaceRE `[^/]+/$` "" $page -}}
+{{- $s = replace $s "](../" (print "](" $parent) -}}
+{{- $s = replace $s "](#" (printf "](%s#" $page) -}}
+{{- /* Headings carry their original HTML fragment even when the text is
+       translated, contains a formula or has repeated display labels. */ -}}
+{{- range $n := seq 1 6 -}}
+  {{- $prefix := strings.Repeat $n "#" -}}
+  {{- $s = replaceRE (printf `(?s)<h%d\b[^>]*id="([^"]+)"[^>]*>(.*?)</h%d>` $n $n)
+        (printf "\n\n%s [$2](%s#$1)\n\n" $prefix $page) $s -}}
+  {{- $s = replaceRE (printf `<h%d\b[^>]*>` $n) (printf "\n\n%s " $prefix) $s -}}
+{{- end -}}
+{{- $s = replaceRE `(?s)<figure\b[^>]*id="([^"]+)"[^>]*>` (printf "\n\n[%s](%s#$1)\n\n" (cond (eq .lang "zh") "原图与交互" "Original figure") $page) $s -}}
+{{- $s = replaceRE `(?s)<li id="fn:([0-9]+)"[^>]*>\s*<p>` "\n\n[$1] " $s -}}
+{{- $s = replaceRE `<li\b[^>]*>` "\n- " $s -}}
+{{- $s = replaceRE `(?s)<(?:strong|b)\b[^>]*>([^<>]+)</(?:strong|b)>` "**$1**" $s -}}
+{{- $s = replaceRE `(?s)<code\b[^>]*>([^<>]+)</code>` "\x60$1\x60" $s -}}
+{{- $s = replaceRE `(?s)<sup\b[^>]*>([^<>]+)</sup>` "^{$1}" $s -}}
+{{- $s = replaceRE `(?s)<sub\b[^>]*>([^<>]+)</sub>` "_{$1}" $s -}}
+{{- range findRE `(?s)<table\b[^>]*>.*?</table>` $s -}}
+  {{- $table := slice -}}
+  {{- range $row,$match := findRESubmatch `(?s)<tr\b[^>]*>(.*?)</tr>` . -}}
+    {{- $cells := slice -}}
+    {{- range findRESubmatch `(?s)<t[dh]\b[^>]*>(.*?)</t[dh]>` (index $match 1) -}}
+      {{- $cell := replaceRE `<br\s*/?>` " / " (index . 1) | replaceRE `\s+` " " | strings.TrimSpace -}}
+      {{- $cells = $cells | append (replace $cell "|" "\\|") -}}
+    {{- end -}}
+    {{- $table = $table | append (printf "| %s |" (delimit $cells " | ")) -}}
+    {{- if not $row }}{{ $table = $table | append (print "|" (strings.Repeat (len $cells) " --- |")) }}{{ end -}}
+  {{- end -}}
+  {{- $s = replace $s . (printf "\n\n%s\n\n" (delimit $table "\n")) -}}
+{{- end -}}
+{{- $s = replaceRE `</(?:p|ul|ol|dl|h[1-6]|section|article|figure|table|blockquote|aside|details|header|figcaption)>` "\n\n" $s -}}
+{{- $s = replaceRE `<(?:div|summary|figcaption|p|table|dt|blockquote|aside)\b[^>]*>|</(?:div|summary|dt|dd)>|<br\s*/?>` "\n" $s -}}
+{{- $s = replaceRE `</(?:span|small)>\s*<(?:span|small)\b[^>]*>` " " $s -}}
+{{- $s = replaceRE `</?[a-zA-Z][^>]*>` "" $s | htmlUnescape -}}
+{{- $s = replaceRE `[ \t]*\n[ \t]*` "\n" $s -}}
+{{- $s = replaceRE `\n{3,}` "\n\n" $s -}}
+{{- return (strings.TrimSpace $s) -}}

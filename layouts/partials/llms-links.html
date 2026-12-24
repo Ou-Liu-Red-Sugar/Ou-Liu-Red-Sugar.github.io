@@ -7,6 +7,12 @@
   {{- end -}}
 {{- end -}}
 {{- if .IsHome }}{{ partial "agent/directory.html" . }}{{ end -}}
+{{- with partial "agent/article-path.html" . -}}
+  <link rel="alternate" type="text/markdown" title="Article Markdown" href="{{ . | absURL }}">
+{{- end -}}
+{{- if and .Params.bookpage (not .Params.booktag) -}}
+  <link rel="alternate" type="text/markdown" title="Book Markdown" href="{{ printf "agent/zh/geometry/%s.md" .Params.bookpage | absURL }}">
+{{- end -}}
 <link rel="alternate" type="application/json" title="Agent directory" href="{{ "agent/index.json" | absURL }}">
 {{- if and (eq .Section "wiki") .Params.sense -}}
   {{- $text := resources.FromString (printf "agent/%s/wiki/%s.md" .Lang .Params.sense) (partial "agent/wiki.html" .) -}}

@@ -3,6 +3,7 @@ import argparse
 import html
 import json
 import re
+import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -73,6 +74,75 @@ def check(root):
     directory = decoded(directory_url)
     require(directory["site"] == BASE_URL, "Noncanonical site origin")
     verify(directory["notebookText"])
+    lookup = BASE_URL + ".well-known/search?q={query}"
+    overview = read(root / "llms.txt")
+    require(directory["search"] == {"method": "GET", "url": lookup, "type": "text/markdown"}
+            and lookup in overview, "Search discovery mismatch")
+    for key in ("llms", "sitemap", "geometry", "fieldnotesTree"):
+        verify(directory[key])
+
+    def locations(url):
+        tree = ET.parse(target(url))
+        values = [loc.text for loc in tree.findall(".//{*}loc")]
+        require(len(values) == len(set(values)), f"Duplicate location in {url}")
+        for loc in values:
+            require(loc.startswith(BASE_URL), f"Wrong origin in {url}")
+            verify(loc)
+        return set(values)
+
+    maps = locations(directory["sitemap"])
+    book_map = BASE_URL + "sitemap-books.xml"
+    require(maps == {book_map, BASE_URL + "zh/sitemap.xml", BASE_URL + "en/sitemap.xml"}, "Sitemap index")
+    books = data("anima/books")
+    book_urls = {BASE_URL + item["url"].lstrip("/") for item in [*books["volumes"], *books["pages"].values()]}
+    require(locations(book_map) == book_urls, "Book sitemap differs from published volumes")
+    for url in book_urls:
+        page = read(target(url))
+        require("noindex" not in page and url in page, f"Unindexable book page {url}")
+    stats["book_urls"] = len(book_urls)
+
+    def verify_tex(raw, text, name):
+        # Paragraph whitespace and Markdown table separators can change in transit.
+        compact = "".join(text.replace(r"\|", "|").split())
+        for formula in TEX.findall(raw):
+            value = "".join(html.unescape(formula).replace(r"\|", "|").split())
+            require(value in compact, f"Missing formula in {name}: {formula[:58]}")
+            stats["book_formulas"] += 1
+
+    book_index = document(directory["zh"]["geometry"])
+    book_text = {}
+    for key, page in books["pages"].items():
+        url = BASE_URL + f"agent/zh/geometry/{key}.md"
+        text = document(url)
+        require(url in book_index and url in read(target(page["url"])), f"Undiscoverable book text {key}")
+        require(BASE_URL + page["url"].lstrip("/") in text, f"Missing return link {key}")
+        verify_tex(read(ROOT / f"assets/anima/books/{key}.html"), text, key)
+        book_text[key] = text
+    tags = data("anima/tags")
+    geometry = decoded(directory["geometry"])
+    require(geometry.keys() == books["tags"].keys(), "Book Tag set mismatch")
+    for tag, row in geometry.items():
+        item, source = books["tags"][tag], tags[tag]
+        require(row["markdown"] == BASE_URL + "agent/zh/geometry/" + item["file"] + ".md"
+                and "Tag " + tag in book_text[item["file"]], f"Incorrect chapter for {tag}")
+        require(row["html"] == BASE_URL + item["link"].lstrip("/")
+                and row["pdf"] == BASE_URL + source["pdf"].lstrip("/")
+                and row["folio"] == source["folio"] and row["volume"] == source["vol"] + 1, f"Location of {tag}")
+        for key in ("html", "pdf", "markdown"):
+            verify(row[key])
+    stats["book_tags"] = len(geometry)
+    tree = decoded(directory["fieldnotesTree"])
+    tree_text = document(directory["zh"]["tree"])
+    routes = data("fieldnotes/routes")
+    require([r["id"] for r in tree["routes"]] == [r["id"] for r in routes], "Missing exploration branch")
+    for row, source in zip(tree["routes"], routes):
+        require(row["parent"] == source.get("p") and row["note"] == source["note"]
+                and row["question"] == source.get("think") and source["note"] in tree_text, f"Branch {row['id']}")
+        expected = [{"label": s["label"], "url": s["url"]} for s in source.get("sources", [])]
+        require(row["sources"] == expected and all(s["url"] in tree_text for s in expected),
+                f"Sources of {row['id']}")
+    stats["fieldnotes_routes"] = len(routes)
+    stats["fieldnotes_topics"] = len(tree["topics"])
     terms = data("anima/terms")
     wiki = decoded(directory["wiki"])
     require(Counter(row["slug"] for row in wiki) == Counter(terms.keys()), "Wiki dictionary differs from source")
@@ -81,10 +151,42 @@ def check(root):
     for lang in ("zh", "en"):
         menu = directory[lang]
         index = document(menu["index"])
-        for key in ("notes", "topics", "glossary", "fieldnotes", "updates"):
+        require(lookup in index and directory["geometry"] in index, f"Missing discovery in {lang}")
+        language_keys = ("accounting", "blog", "tree") if lang == "zh" else ("invest", "papers")
+        for key in ("notes", "topics", "glossary", "fieldnotes", "updates", "fieldnotesGuide",
+                    "geometry", "library", "about", *language_keys):
             require(menu[key] in index, f"{lang}: missing {key} link")
             verify(menu[key])
-        document(menu["notes"])
+        library = decoded(menu["library"])
+        sections = {key: document(menu[key]) for key in (["notes", "accounting", "blog"] if lang == "zh"
+                                                          else ["notes", "invest", "papers"])}
+        require({r["section"] for r in library["articles"]} == (sections.keys() - {"papers"}) | {"about"},
+                f"Unexpected library sections for {lang}")
+        for row in library["articles"]:
+            url = row["markdown"]
+            text = document(url)
+            require(row["html"] in text and url in read(target(row["html"])), f"Article return links {url}")
+            require(url in sections.get(row["section"], index), f"Missing library listing {url}")
+            require(not re.search(r'\]\((?:\.\.?/|/|#)', text), f"Relative article link in {url}")
+            for heading in row["headings"]:
+                require(heading["html"] in text, f"Missing section {heading['html']}")
+            if url.endswith("/from-beta-to-conditional-expectation.md"):
+                require("#radon-nikodym" in text and text.count("#beta-lab-") == 3, f"Missing beta lab {url}")
+            stats["library_articles"] += 1
+        for pdf in library["pdfs"]:
+            verify(pdf["url"])
+            require(pdf["pages"] > 0 and pdf["language"] == lang, f"PDF details {pdf['url']}")
+            stats["pdfs"] += 1
+        guide = document(menu["geometry"])
+        guided = read(ROOT / f"assets/anima/{lang}.html")
+        for key, body in re.findall(r'<article\b[^>]*\bid="(G[A-Z0-9]{3})"[^>]*>(.*?)</article>', guided, re.S):
+            url = geometry[key]["guided"][lang]
+            require(url in guide, f"Missing guided reading {key}")
+            text = document(url)
+            verify_tex(body, text, url)
+            for nested in re.findall(r'\bid="(G[A-Z0-9]{3})"', body):
+                require(geometry[nested]["guided"][lang] == url and nested in text, f"Guided Tag {nested}")
+            stats["guided_readings"] += 1
         topic_index = document(menu["topics"])
         topics = {}
         for field in data("anima/index")["fields"]:
@@ -99,6 +201,18 @@ def check(root):
             require(row["description"] == original["desc"][lang] and row["code"] == original["code"]
                     and row.get("source", "") == original["url"], f'{lang}: glossary {row["id"]}')
         records = decoded(menu["fieldnotes"])
+        companies = {r["code"]: r for r in records["current"] + records["archive"]}
+        fieldnotes = document(menu["fieldnotesGuide"])
+        require(Counter(code for t in tree["topics"] for code in t["codes"]) == Counter(companies.keys()),
+                f"{lang}: a company is missing or repeated in the topic index")
+        for topic in tree["topics"]:
+            url = topic["markdown"][lang]
+            require(url in fieldnotes, f"Missing topic {url}")
+            text = document(url)
+            for code in topic["codes"]:
+                company = companies[code]
+                require(unquote(company["html"]) in unquote(text)
+                        and company["label"] in text and company["clue"] in text, f"{lang}: topic {code}")
         require(records["updated"] == catalog["updated"], f"{lang}: stale public index")
         require(Counter(row["code"] for row in records["current"]) == Counter(catalog["companies"].keys()),
                 f"{lang}: Fieldnotes coverage")

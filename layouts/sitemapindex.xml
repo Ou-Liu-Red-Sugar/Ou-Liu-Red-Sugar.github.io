@@ -1,0 +1,22 @@
+{{- /* Hugo excludes the books from regular page collections. Keep the
+       language sitemaps and supply the two books as a separate sitemap. */ -}}
+{{- $books := site.Data.anima.books -}}
+{{- $urls := slice -}}
+{{- range $books.volumes -}}
+  {{- $urls = $urls | append .url -}}
+  {{- range .chapters -}}
+    {{- range .pages }}{{ $urls = $urls | append (index $books.pages .).url }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $xml := slice `<?xml version="1.0" encoding="utf-8"?>` `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` -}}
+{{- range $urls | uniq }}{{ $xml = $xml | append (printf "<url><loc>%s</loc></url>" (. | absURL)) }}{{ end -}}
+{{- $file := resources.FromString "sitemap-books.xml" (delimit ($xml | append "</urlset>") "\n") -}}
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{ range . }}
+    <sitemap>
+      <loc>{{ .SitemapAbsURL }}</loc>
+      {{ with .Lastmod }}<lastmod>{{ .Format "2006-01-02T15:04:05Z07:00" }}</lastmod>{{ end }}
+    </sitemap>
+  {{ end }}
+  <sitemap><loc>{{ $file.Permalink }}</loc></sitemap>
+</sitemapindex>

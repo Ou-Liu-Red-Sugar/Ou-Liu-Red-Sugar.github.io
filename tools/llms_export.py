@@ -11,11 +11,10 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 
-SCOPE = ("全文范围：当前正式投资学词条与符号约定，保留原语言并优先列中文。"
-         "互动图表以正文中的文字和完整表格展开，不执行交互。"
-         "Wiki 词条和田野笔记索引单独提供。数学讲义、Blog、论文及独立 Investing Lab 尚未转换全文。"
-         "写作计划、草稿、工作记录与历史归档不在全文中。"
-         "本文件与单篇 Markdown 不包含 Agent 教学指令，教学指南与参考材料另见 Agent 索引。")
+SCOPE = ("《投资学笔记》正文目前只有中文版，符号与单位有中英两版。"
+         "`llms-full.txt` 收录下列正式篇目和符号约定，图表保留文字和表格，脚注按篇编号。"
+         "其余栏目请按目录分篇查阅。仅有 PDF 或外部链接的材料尚未转换全文。"
+         "写作计划、草稿、工作记录和历史归档不在汇总中。")
 PROTECTED = re.compile(
     r"(?P<fence>^`{3,}[^\n]*\n.*?^`{3,}[ \t]*(?:\n|$)|^~{3,}[^\n]*\n.*?^~{3,}[ \t]*(?:\n|$))"
     r"|(?P<code>`+[^`\n]+`+)"
@@ -226,6 +225,45 @@ def namespace_footnotes(body, prefix):
     return "".join(pieces)
 
 
+def search_instructions(base, lang):
+    endpoint = urljoin(base, "/.well-known/search")
+    hint = ("将检索词按 UTF-8 做 URL 编码。结果以 Markdown 返回，附原文链接。引用时请核对相应段落。"
+            if lang == "zh" else
+            "URL-encode the query in UTF-8. Results are Markdown excerpts with source links. Cite the original passage.")
+    return [f"`GET {endpoint}?q={{query}}`", "", hint, ""]
+
+
+def site_sections(base, lang):
+    """Keep the two language indexes and llms.txt on the same public routes."""
+    zh = lang == "zh"
+
+    def link(path, cn, en):
+        return f"[{cn if zh else en}]({urljoin(base, '/agent/' + path)})"
+
+    def row(*parts):
+        return "- " + " · ".join(parts)
+
+    return [
+        row(link(f"{lang}/notes.md", "数学笔记与讲义", "Mathematical notes and lectures"),
+            link(f"{lang}/library.json", "文章、小节与 PDF 目录", "Articles, sections and PDFs")),
+        row(link(f"{lang}/geometry.md", "《几何生象》两卷与精读", "The Anima of Geometry · guided readings"),
+            link("geometry.json", "按 Tag 查原文、书页和证明", "Look up a Tag, passage or PDF page"),
+            "全书为中文，精读有中英两版" if zh else link("zh/geometry.md", "", "Both volumes in Chinese")),
+        row(link(f"{lang}/wiki/index.md", "按学科查 Wiki", "Wiki by subject"),
+            link("wiki.json", "双语词目与别名", "Bilingual terms and aliases"),
+            link(f"{lang}/glossary.json", "缩写与准则", "Abbreviations and standards")),
+        row(link("zh/accounting/index.md", "基础会计学原理", "Accounting (Chinese)"),
+            link("zh/blog/index.md", "随笔", "Blog (Chinese)"),
+            link("en/invest/index.md", "Investing Lab（英文独立专栏）", "Investing Lab (separate English series)")),
+        row(link(f"{lang}/fieldnotes.md", "田野笔记选读与主题", "Fieldnotes by topic"),
+            link("zh/fieldnotes/tree.md", "探索经过与出处", "Observations and sources (Chinese)"),
+            link(f"{lang}/fieldnotes.json", "公司登记表与往期样本", "Companies and earlier samples"),
+            link("fieldnotes-tree.json", "探索树数据", "Tree data")),
+        row(link("en/papers.md", "论文题录与期刊链接", "Publication details and journal links"),
+            link(f"{lang}/about.md", "关于作者", "About the author")),
+    ]
+
+
 def llms_outputs(source_root, entries, bodies, notation_documents, base_url):
     files, documents = {}, []
     for entry in sorted((entry for entry in entries if exportable(entry)),
@@ -243,39 +281,28 @@ def llms_outputs(source_root, entries, bodies, notation_documents, base_url):
         text = f"# {title}\n\n网页 / HTML: [{title}]({urljoin(base_url, f'/{lang}/notebook/notation/')})\n\n" + plain_markdown(body, urljoin(base_url, f"/{lang}/notebook/notation/"))
         files[Path("static") / url.lstrip("/")] = text
         documents.append((f"notation-{lang}", title, "共用符号与单位 / Shared notation and units", url, text))
-    index = ["# 刘欧 · 笔记 / Ou Liu · Notes", "", "> 中文数学与投资笔记、讲义及研究资料。Chinese and English notes and teaching material.",
-             "", f'[中文查阅入口]({base_url}agent/zh/index.md) · [English reading index]({base_url}agent/en/index.md)']
+    index = ["# 刘欧 · Ou Liu", "",
+             "> 数学笔记、投资学笔记、会计、田野笔记与随笔。Mathematics, investing, accounting, Fieldnotes and essays.", "",
+             f'[中文阅读索引]({base_url}agent/zh/index.md) · [English reading index]({base_url}agent/en/index.md) · '
+             f'[中文主页]({base_url}zh/) · [English home]({base_url}en/)', ""]
     if (Path(source_root) / "layouts/partials/agent/directory.html").is_file():
-        index += [f'[全站目录 / Directory]({base_url}agent/index.json) · [Wiki]({base_url}agent/wiki.json) · '
-                  f'[笔记分节 / Passages]({base_url}agent/notebook.json)']
-    index += ["", SCOPE, "", "## 正文 Markdown / Full-text Markdown", ""]
-    index += [f'- [{title}]({urljoin(base_url, url)}): {summary}' for _, title, summary, url, _ in documents]
-    index += ["", "## 汇总与教学参考 / Bundle and teaching references", "",
-              f'- [全文汇总 / Full-text bundle]({urljoin(base_url, "/llms-full.txt")}): 仅含上述正文，脚注按篇编号。',
-              f'- [Agent 教学指南]({urljoin(base_url, "/zh/notebook/teaching-guide/")}): 需求承接、讲解方法、教学工具与反馈。',
-              f'- [教学基准与示范]({urljoin(base_url, "/zh/notebook/teaching-benchmarks/")}): 具体学习任务、示范与核对依据。',
-              f'- [中文 Agent 参考材料]({urljoin(base_url, "/agent/zh/index.md")}): 正文、事实口径、实验输入与来源。',
-              f'- [English Agent packets]({urljoin(base_url, "/agent/en/index.md")}): Article text, factual scope, experiment inputs and sources.',
-              "", "## 全站栏目 / Site sections", "",
-              f'- [中文首页]({urljoin(base_url, "/zh/")})',
-              f'- [English home]({urljoin(base_url, "/en/")})',
-              f'- [投资学笔记]({urljoin(base_url, "/zh/notebook/")}): 含当前正文与明确标识的写作计划；计划不计入全文。',
-              f'- [English investment notebook]({urljoin(base_url, "/en/notebook/")})']
-    for relative, label, url in [
-        ("content-zh/notes/_index.md", "数学笔记与讲义", "/zh/notes/"),
-        ("content/notes/_index.md", "Mathematics notes", "/en/notes/"),
-        ("content-zh/notes/jihe-shengxiang.md", "几何生象", "/zh/notes/anima-of-geometry/"),
-        ("content/notes/jihe-shengxiang.md", "The Anima of Geometry", "/en/notes/anima-of-geometry/"),
-        ("content-zh/notes/anima-tags.md", "几何生象 · 两卷 Tag 索引", "/zh/notes/anima-of-geometry/tags/"),
-        ("content/notes/anima-tags.md", "The Anima of Geometry · Tag index", "/en/notes/anima-of-geometry/tags/"),
-        ("content-zh/blog/_index.md", "Blog", "/zh/blog/"),
-        ("content/papers/_index.md", "Papers", "/en/papers/"),
-        ("content-zh/wiki/_index.md", "数学 Wiki", "/zh/wiki/"),
-        ("content/wiki/_index.md", "Mathematics Wiki", "/en/wiki/"),
-        ("content/invest/_index.md", "Independent Investing Lab", "/en/invest/"),
-    ]:
-        if (Path(source_root) / relative).is_file():
-            index.append(f'- [{label}]({urljoin(base_url, url)}): 网页／PDF 栏目，未纳入全文汇总。')
+        index += [f'[全站目录 / Directory]({base_url}agent/index.json) · [站点地图 / Sitemap]({base_url}sitemap.xml) · '
+                  f'[近期更新]({base_url}zh/updates.xml) · [Latest updates]({base_url}en/updates.xml)', "",
+                  "## 站内搜索 / Search", "", *search_instructions(base_url, "zh"),
+                  "## 分栏阅读 / Reading by subject", "", *site_sections(base_url, "zh"),
+                  f'- [Mathematics]({base_url}agent/en/notes.md) · [English library]({base_url}agent/en/library.json) · '
+                  f'[Guided readings]({base_url}agent/en/geometry.md) · [Wiki]({base_url}agent/en/wiki/index.md) · '
+                  f'[Fieldnotes]({base_url}agent/en/fieldnotes.md)', ""]
+    index += ["## 投资学笔记 / Investment notebook", "", SCOPE, "",
+              "The chapters are currently in Chinese only. The notation guide is available in both languages.", "",
+              f'- [中文目录]({base_url}zh/notebook/) · [English overview]({base_url}en/notebook/) · '
+              f'[按小节查找 / Passages]({base_url}agent/notebook.json)',
+              f'- [笔记全文 / Notebook bundle]({base_url}llms-full.txt) · [符号与单位]({base_url}agent/zh/notation.md) · '
+              f'[Notation and units]({base_url}agent/en/notation.md)',
+              f'- [Agent 教学指南]({base_url}zh/notebook/teaching-guide/) · '
+              f'[教学基准与示范]({base_url}zh/notebook/teaching-benchmarks/)', "",
+              "### 按篇阅读 / Individual chapters and notation", ""]
+    index += [f'- [{title}]({urljoin(base_url, url)}) · {summary}' for _, title, summary, url, _ in documents]
     files[Path("static/llms.txt")] = "\n".join(index) + "\n"
     full = ["# 投资学笔记全文 / Investment notebook full text\n\n" + SCOPE]
     full += [namespace_footnotes(text, identity) for identity, _, _, _, text in documents]
