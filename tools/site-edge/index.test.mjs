@@ -38,6 +38,35 @@ test("training preference keeps robots, search and user-requested pages availabl
   }
 });
 
+test("subdomain robots exclude training without relaxing a host's own rules", async t => {
+  const host = "https://journal.ou-liu-redsugar.com";
+  const robots = host + "/robots.txt";
+  const get = t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(url, robots);
+    assert.deepEqual(options, {headers: {Accept:"text/plain"}, redirect:"manual"});
+    return new Response("User-agent: *\nDisallow: /\n", {headers: {"Content-Type":"text/plain"}});
+  });
+  assert.equal((await send(host + "/zh/")).status, 404);
+  assert.equal((await send("https://other.invalid/robots.txt")).status, 404);
+  assert.equal(get.mock.callCount(), 0);
+  const file = await send(robots, {headers: {Cookie: "private=1", "User-Agent":"ClaudeBot/1.0"}});
+  const content = await file.text();
+  assert.match(content, /User-agent: ClaudeBot[\s\S]*?Disallow: \//);
+  assert.match(content, /User-agent: \*\nDisallow: \/\n/);
+  assert(content.indexOf("User-agent: *\nDisallow: /\n") < content.indexOf("Disallow: /wish/"));
+  assert.equal((await send(robots, {method:"HEAD"})).body, null);
+  get.mock.mockImplementation(async () => new Response(null, {status:404}));
+  const defaultRules = await (await send(robots)).text();
+  assert.match(defaultRules, /User-agent: \*\nDisallow: \/wish\//);
+  assert.doesNotMatch(defaultRules, /User-agent: \*\nDisallow: \/\n/);
+  get.mock.mockImplementation(async () => new Response("<html>application</html>", {headers:{"Content-Type":"text/html"}}));
+  assert.equal(await (await send(robots)).text(), defaultRules);
+  get.mock.mockImplementation(async () => new Response(null, {status:403}));
+  assert.match(await (await send(robots)).text(), /User-agent: \*\nDisallow: \/\n/);
+  get.mock.mockImplementation(async () => { throw Error("unavailable"); });
+  assert.equal((await send(robots)).status, 503);
+});
+
 test("stream byte ranges and send only public request headers", async t => {
   const range = "bytes=0-3";
   t.mock.method(globalThis, "fetch", async (url, init) => {
