@@ -14,6 +14,9 @@
     {{- end -}}
     {{- $lines = $lines | append "" $title "" (.text | plainify | htmlUnescape) -}}
     {{- with .page -}}
+      {{- with partial "agent/article-path.html" . -}}
+        {{- $lines = $lines | append "" (printf "[%s](%s)" (cond $zh "阅读正文 Markdown" "Read the article in Markdown") (. | absURL)) -}}
+      {{- end -}}
       {{- $lines = $lines | append "" -}}
       {{- range partial "mathnotes/headings.html" . -}}
         {{- $lines = $lines | append (printf "%s- [%s](%s#%s)" (cond (eq .level "3") "  " "") .label $url .id) -}}

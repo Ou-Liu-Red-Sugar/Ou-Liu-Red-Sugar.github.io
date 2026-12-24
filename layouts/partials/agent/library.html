@@ -1,0 +1,77 @@
+{{- $lang := .Lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $prefix := printf "agent/%s/" $lang -}}
+{{- $index := slice -}}
+{{- $groups := newScratch -}}
+{{- $groups.Set "titles" (dict "blog" "Blog" "accounting" "基础会计学原理" "invest" "Investing Lab") -}}
+{{- range .Site.Pages.ByDate.Reverse -}}
+  {{- $path := partial "agent/article-path.html" . -}}
+  {{- if not $path }}{{ continue }}{{ end -}}
+  {{- $pageURL := .Permalink -}}
+  {{- $raw := string .Content -}}
+  {{- $section := cond (eq .Layout "about") "about" .Section -}}
+  {{- $title := .Title | plainify | htmlUnescape -}}
+  {{- with .Params.ac_id }}{{ $title = printf "%s · %s" . $title }}{{ end -}}
+  {{- $revised := "" -}}
+  {{- with .Params.revised }}{{ $revised = . }}{{ else }}{{ with .Lastmod }}{{ $revised = .Format "2006-01-02" }}{{ end }}{{ end -}}
+  {{- $byline := printf "[%s](%s)" (cond $zh "网页原文" "Original page") $pageURL -}}
+  {{- with $revised }}{{ $byline = print $byline " · " . }}{{ end -}}
+  {{- $top := slice (print "# " $title) "" $byline -}}
+  {{- with .Params.period }}{{ $top = $top | append "" . }}{{ end -}}
+  {{- if eq $section "notes" -}}
+    {{- range where $.Site.Data.notes_pdfs "online_ref" (printf "notes/%s.md" .File.ContentBaseName) -}}
+      {{- $top = $top | append "" (printf "[%s · PDF](%s)" .title (.pdf | absURL)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $html := partial "agent/article-text.html" (dict "html" $raw "url" $pageURL "lang" $lang) -}}
+  {{- $text := printf "%s\n\n%s\n" (delimit $top "\n") $html -}}
+  {{- $md := (resources.FromString $path $text).Permalink -}}
+  {{- $headings := slice -}}
+  {{- range partial "mathnotes/headings.html" . -}}
+    {{- $headings = $headings | append (dict "title" .label "level" .level "html" (printf "%s#%s" $pageURL .id)) -}}
+  {{- end -}}
+  {{- $record := dict "title" $title "section" $section "language" $lang "html" $pageURL "markdown" $md
+      "description" (.Description | plainify | htmlUnescape) "date" $revised "headings" $headings -}}
+  {{- $index = $index | append $record -}}
+  {{- with index ($groups.Get "titles") $section -}}
+    {{- $groups.Add $section (slice $record) -}}
+  {{- end -}}
+{{- end -}}
+{{- range $section,$name := $groups.Get "titles" -}}
+  {{- $items := $groups.Get $section -}}
+  {{- if not $items }}{{ continue }}{{ end -}}
+  {{- $lines := slice (printf "# %s" $name) "" (printf "[%s](%s)" (cond $zh "网页目录" "On the web") (printf "%s/%s/" $lang $section | absURL)) -}}
+  {{- if eq $section "accounting" -}}
+    {{- $items = sort $items "title" -}}
+    {{- $lines = $lines | append "" "这里列出已有正文的篇目。网页目录还列有后续计划。" -}}
+  {{- else if eq $section "invest" -}}
+    {{- $lines = $lines | append "" (printf "These English essays, logs and reviews belong to Investing Lab. The [investment notebook](%s) is a separate series in Chinese." ("agent/zh/index.md" | absURL)) -}}
+  {{- end -}}
+  {{- range $items -}}
+    {{- $row := printf "- [%s](%s) · [%s](%s)" .title .markdown (cond $zh "网页" "HTML") .html -}}
+    {{- with .date }}{{ $row = print $row " · " . }}{{ end -}}
+    {{- $lines = $lines | append "" $row -}}
+    {{- with .description }}{{ $lines = $lines | append (print "  " .) }}{{ end -}}
+  {{- end -}}
+  {{- $list := (resources.FromString (printf "%s%s/index.md" $prefix $section) (printf "%s\n" (delimit $lines "\n"))).Permalink -}}
+{{- end -}}
+{{- $pdfs := slice -}}
+{{- range sort (where .Site.Data.notes_pdfs "lang" $lang) "weight" -}}
+  {{- $pdfs = $pdfs | append (dict "title" .title "url" (.pdf | absURL) "pages" .pages "language" $lang "updated" .updated) -}}
+{{- end -}}
+{{- $library := dict "articles" $index "pdfs" $pdfs -}}
+{{- $published := (resources.FromString (print $prefix "library.json") ($library | jsonify (dict "indent" " "))).Permalink -}}
+{{- if not $zh -}}
+  {{- $lines := slice "# Publications" "" (printf "[Publications archive](%s)" ("en/papers/" | absURL)) -}}
+  {{- range $group := slice "publications" "preprints" -}}
+    {{- range index $.Site.Data.publications $group -}}
+      {{- $lines = $lines | append "" (print "## " .title) "" .authors -}}
+      {{- $citation := slice .venue -}}
+      {{- with .volume }}{{ $citation = $citation | append (printf "vol. %v" .) }}{{ end -}}
+      {{- with .year }}{{ $citation = $citation | append (print .) }}{{ end -}}
+      {{- $lines = $lines | append "" (delimit $citation ", ") -}}
+      {{- range .links }}{{ $lines = $lines | append "" (printf "- [%s](%s)" .label .url) }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $papers := (resources.FromString (print $prefix "papers.md") (printf "%s\n" (delimit $lines "\n"))).Permalink -}}
+{{- end -}}

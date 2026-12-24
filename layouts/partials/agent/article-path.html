@@ -1,0 +1,11 @@
+{{- /* Mirror the path of each authored page. Generated indexes and drafts
+       are not articles. Some Investing Lab entries are Hugo branch bundles. */ -}}
+{{- $path := "" -}}
+{{- if and (not .Draft) (not .Params.robotsNoIndex) (or
+    (and (eq .Section "notes") .Params.math .IsPage)
+    (and (in (slice "blog" "accounting") .Section) .IsPage)
+    (and (eq .Section "invest") (strings.TrimSpace .RawContent))
+    (eq .Layout "about")) -}}
+  {{- $path = printf "agent/%s.md" (strings.Trim .RelPermalink "/") -}}
+{{- end -}}
+{{- return $path -}}

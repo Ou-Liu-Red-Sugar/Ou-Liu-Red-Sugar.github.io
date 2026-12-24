@@ -1,0 +1,81 @@
+{{- /* Match the public tree and register. Do not project the internal
+       company records, pricing workbooks or comparisons into the index. */ -}}
+{{- $lang := .Lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $data := .Site.Data.fieldnotes -}}
+{{- $prefix := printf "agent/%s/fieldnotes" $lang -}}
+{{- $base := printf "%s/fieldnotes/" $lang | absURL -}}
+{{- $register := print $base "register/" -}}
+{{- $index := slice (cond $zh "# 田野笔记" "# Fieldnotes") ""
+    (printf "[%s](%s) · [%s](%s) · [%s](%s)"
+      (cond $zh "探索树" "Exploration tree") $base (cond $zh "公司登记表" "Company register") $register
+      (cond $zh "按代码查找" "Companies by code") (print $prefix ".json" | absURL)) ""
+    (cond $zh "每家公司只列一次。登记状态与往期样本沿用公司登记表，同一条线索下提到的公司列在一起。"
+      "Each company has one record. The register distinguishes current status from earlier samples. The original observations and questions are in Chinese.") ""
+    (printf "[%s](%s) · [%s](%s)"
+      (cond $zh "探索经过与出处" "Explorations and sources in Chinese") ("agent/zh/fieldnotes/tree.md" | absURL)
+      (cond $zh "分支与主题数据" "Branches and topics") ("agent/fieldnotes-tree.json" | absURL))
+    "" (cond $zh "## 选读" "## Selected observations") "" -}}
+{{- range $data.selection.items -}}
+  {{- $index = $index | append (printf "### [%s](%s#%s) · %s" (cond $zh .title .titleEn) $register .code .by)
+    "" (cond $zh .note .noteEn) "" (cond $zh .question .questionEn) "" -}}
+  {{- range .sources }}{{ $index = $index | append (printf "- [%s](%s)" .label .url) }}{{ end -}}
+  {{- $index = $index | append "" -}}
+{{- end -}}
+{{- $index = $index | append (cond $zh "## 按主题查公司" "## Companies by topic") "" -}}
+{{- $map := newScratch -}}
+{{- range partialCached "fieldnotes/records.html" . -}}
+  {{- $map.SetInMap "byCode" .code . -}}
+{{- end -}}
+{{- $topics := slice -}}
+{{- range $topic := $data.topics -}}
+  {{- $name := index $topic $lang -}}
+  {{- $lines := slice (print "# " $name) ""
+    (printf "[%s](%s) · [%s](%s)" (cond $zh "全部主题" "All topics") (print $prefix ".md" | absURL)
+      (cond $zh "公司登记表" "Company register") $register) -}}
+  {{- if not $zh }}{{ $lines = $lines | append "" "Notes and questions retain their original Chinese wording." }}{{ end -}}
+  {{- range $code := $topic.codes -}}
+    {{- $r := index ($map.Get "byCode") $code -}}
+    {{- $lines = $lines | append "" (printf "## [%s · %s](%s#%s)" $code $r.name $register $code) ""
+        (delimit ((slice (index $r.state $lang)) | append ($r.dates | default slice)) " · ") "" $r.clue -}}
+    {{- with $r.entry -}}
+      {{- with .first }}{{ $lines = $lines | append "" . }}{{ end -}}
+      {{- with .question }}{{ $lines = $lines | append "" . }}{{ end -}}
+    {{- end -}}
+    {{- range $r.trails -}}
+      {{- if and (not .others) (eq .title $r.clue) }}{{ continue }}{{ end -}}
+      {{- $row := print "- " .title -}}
+      {{- range .others }}{{ $row = print $row (printf " · [%s](%s#%s)" . $register .) }}{{ end -}}
+      {{- $lines = $lines | append "" $row -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $file := (resources.FromString (printf "%s/%s.md" $prefix $topic.id) (printf "%s\n" (delimit $lines "\n"))).Permalink -}}
+  {{- $index = $index | append (printf "- [%s](%s) · %s" $name $file (delimit .codes " · ")) -}}
+  {{- $topics = $topics | append (dict "id" .id "zh" .zh "en" .en "codes" .codes
+      "markdown" (dict "zh" (printf "agent/zh/fieldnotes/%s.md" .id | absURL) "en" (printf "agent/en/fieldnotes/%s.md" .id | absURL))) -}}
+{{- end -}}
+{{- $out := (resources.FromString (print $prefix ".md") (printf "%s\n" (delimit $index "\n"))).Permalink -}}
+{{- if $zh -}}
+  {{- $routes := slice -}}
+  {{- $tree := slice "# 田野笔记 · 探索经过" "" (printf "[探索树](%s) · [公司登记表](%s)" $base $register) -}}
+  {{- range $r := $data.routes -}}
+    {{- $map.SetInMap "labels" $r.id $r.label -}}
+  {{- end -}}
+  {{- range $r := $data.routes -}}
+    {{- $line := $r.label -}}
+    {{- with $r.p }}{{ $line = printf "%s / %s" (index ($map.Get "labels") .) $line }}{{ end -}}
+    {{- with $r.code }}{{ $line = print $line (printf " · [%s](%s#%s)" . $register .) }}{{ end -}}
+    {{- $tree = $tree | append "" (print "## " $line) "" $r.note -}}
+    {{- with $r.think }}{{ $tree = $tree | append "" . }}{{ end -}}
+    {{- $sources := slice -}}
+    {{- range $r.sources -}}
+      {{- $tree = $tree | append "" (printf "- [%s](%s)" .label .url) -}}
+      {{- $sources = $sources | append (dict "label" .label "url" .url) -}}
+    {{- end -}}
+    {{- $routes = $routes | append (dict "id" $r.id "parent" $r.p "label" $r.label "date" $r.at
+        "code" $r.code "note" $r.note "question" $r.think "sources" $sources "html" (print $base "#" $r.id)) -}}
+  {{- end -}}
+  {{- $treeFile := (resources.FromString (print $prefix "/tree.md") (printf "%s\n" (delimit $tree "\n"))).Permalink -}}
+  {{- $json := dict "updated" $data.catalog.updated "language" "zh" "topics" $topics "routes" $routes -}}
+  {{- $routeFile := (resources.FromString "agent/fieldnotes-tree.json" ($json | jsonify (dict "indent" " "))).Permalink -}}
+{{- end -}}

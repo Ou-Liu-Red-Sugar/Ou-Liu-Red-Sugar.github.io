@@ -1,14 +1,27 @@
 # 刘欧 · Agent 阅读索引
 
-先按问题找一节、一条定义或一家公司的记录。引用时，网页链接可以把读者带回具体段落。
+[English](https://ou-liu-redsugar.com/agent/en/index.md) · [全站目录](https://ou-liu-redsugar.com/agent/index.json) · [近期更新](https://ou-liu-redsugar.com/zh/updates.xml) · [站点地图](https://ou-liu-redsugar.com/sitemap.xml)
 
-- [数学讲义与短文](https://ou-liu-redsugar.com/agent/zh/notes.md) · 网页小节、讲义与 PDF
+## 站内搜索
+
+`GET https://ou-liu-redsugar.com/.well-known/search?q={query}`
+
+将检索词按 UTF-8 做 URL 编码。结果以 Markdown 返回，附原文链接。引用时请核对相应段落。
+
+## 分栏阅读
+
+- [数学笔记与讲义](https://ou-liu-redsugar.com/agent/zh/notes.md) · [文章、小节与 PDF 目录](https://ou-liu-redsugar.com/agent/zh/library.json)
+- [《几何生象》两卷与精读](https://ou-liu-redsugar.com/agent/zh/geometry.md) · [按 Tag 查原文、书页和证明](https://ou-liu-redsugar.com/agent/geometry.json) · 全书为中文，精读有中英两版
 - [按学科查 Wiki](https://ou-liu-redsugar.com/agent/zh/wiki/index.md) · [双语词目与别名](https://ou-liu-redsugar.com/agent/wiki.json) · [缩写与准则](https://ou-liu-redsugar.com/agent/zh/glossary.json)
-- [田野笔记](https://ou-liu-redsugar.com/agent/zh/fieldnotes.json) · 按代码查公司、状态和公开线索，往期样本另列。
-- [结构化目录](https://ou-liu-redsugar.com/agent/index.json) · [近期更新](https://ou-liu-redsugar.com/zh/updates.xml)
+- [基础会计学原理](https://ou-liu-redsugar.com/agent/zh/accounting/index.md) · [随笔](https://ou-liu-redsugar.com/agent/zh/blog/index.md) · [Investing Lab（英文独立专栏）](https://ou-liu-redsugar.com/agent/en/invest/index.md)
+- [田野笔记选读与主题](https://ou-liu-redsugar.com/agent/zh/fieldnotes.md) · [探索经过与出处](https://ou-liu-redsugar.com/agent/zh/fieldnotes/tree.md) · [公司登记表与往期样本](https://ou-liu-redsugar.com/agent/zh/fieldnotes.json) · [探索树数据](https://ou-liu-redsugar.com/agent/fieldnotes-tree.json)
+- [论文题录与期刊链接](https://ou-liu-redsugar.com/agent/en/papers.md) · [关于作者](https://ou-liu-redsugar.com/agent/zh/about.md)
+- [投资学笔记分节目录](https://ou-liu-redsugar.com/agent/notebook.json) · [笔记全文与符号约定](https://ou-liu-redsugar.com/llms-full.txt)
 
-## 试着查一个问题
+## 按问题查阅
 
+- [为什么 β 为零，组合仍可能随大盘下跌而亏损？](https://ou-liu-redsugar.com/agent/zh/notes/from-beta-to-conditional-expectation.md)
+- [G7QF 的证明用到了什么？](https://ou-liu-redsugar.com/agent/zh/geometry/read/G7QF.md)
 - [已知公平骰子的点数超过 3，掷出偶数的概率是多少？](https://ou-liu-redsugar.com/agent/zh/wiki/conditional-expectation.md)
 - [矩阵的迹为什么画成一个圈？](https://ou-liu-redsugar.com/zh/notes/from-trace-to-thh/#duality-and-categorical-trace)
 - [COST 在田野笔记里有哪些线索？](https://ou-liu-redsugar.com/zh/fieldnotes/register/#COST)
@@ -19,7 +32,7 @@
 - [按章节号和小节标题查找](https://ou-liu-redsugar.com/agent/notebook.json)
 - [同一个 AAPL 股价，持仓市值和公司市值各用哪个股数？](https://ou-liu-redsugar.com/agent/zh/read/stocks-company-price/nb-s01-price.md)
 - [符号与单位](https://ou-liu-redsugar.com/agent/zh/notation.md)
-- [教学指南](https://ou-liu-redsugar.com/zh/notebook/teaching-guide/)
+- [教学指南](https://ou-liu-redsugar.com/zh/notebook/teaching-guide/) · [教学基准与示范](https://ou-liu-redsugar.com/zh/notebook/teaching-benchmarks/)
 
 每篇标题链接到完整参考材料，开头可选读小节。只读原文可直接打开「正文」。修订日记录文章改动，数据期间和出处见原文脚注。
 
