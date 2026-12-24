@@ -16,6 +16,48 @@
   margin:2rem 0 1rem;
   padding-top:1.1rem;
 }
+/* Keep each side of a relation together. Only rejoin automatic line breaks
+   inside aligned cells, leaving the author's rows and the original TeX intact. */
+.math-reader mjx-container[display="true"]:has(mjx-mtable[data-latex-item="{aligned}"]) {
+  container-type:inline-size;
+}
+@container (width >= 14em) {
+  .math-reader mjx-mtable[data-latex-item="{aligned}"]:has(mjx-linestack) {
+    /* The widest pair of columns in these notes occupies just under 20em. */
+    font-size:min(1em, 4.9cqi);
+    min-width:0 !important;
+  }
+  .math-reader mjx-mtable[data-latex-item="{aligned}"] :is(mjx-linestack, mjx-linebox) {
+    display:inline;
+    margin:0 !important;
+  }
+  .math-reader mjx-mtable[data-latex-item="{aligned}"] mjx-linebox + mjx-linebox {
+    padding-inline-start:.2em;
+  }
+}
+@container (14em <= width < 17.5em) {
+  /* On small phones break at the alignment point instead of shrinking the
+     subscripts further. Four-column rows contain two complete equations. */
+  .math-reader mjx-mtable[data-latex-item="{aligned}"]:has(mjx-linestack) {
+    font-size:min(1em, 6cqi);
+    & > mjx-table > mjx-itable {
+      display:inline-grid;
+      justify-items:center;
+      &:has(> mjx-mtr > mjx-mtd:nth-child(4)) {
+        grid-template-columns:auto auto;
+        justify-items:normal;
+      }
+      & > mjx-mtr + mjx-mtr > mjx-mtd:first-child:nth-last-child(2) {
+        margin-block-start:.3em;
+      }
+      & > mjx-mtr {
+        display:contents;
+        & > mjx-mtd { padding-inline:0 !important; }
+        & > mjx-mtd:has(> mjx-tstrut:only-child) { display:none; }
+      }
+    }
+  }
+}
 .math-reader .post-content .trace-figure {
   display:block;
   background:transparent;
