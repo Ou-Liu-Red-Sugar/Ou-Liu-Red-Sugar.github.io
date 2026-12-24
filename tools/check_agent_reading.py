@@ -292,6 +292,9 @@ def check(root):
     route_url = directory["zh"]["readingRoute"]
     verify(route_url)
     route = read(target(route_url))
+    for label, body in (("agent directory", landing), ("reading route", route)):
+        require("<template data-ref=" not in body and "data-reference=" not in body,
+                f"Check whether {label} needs any reference previews")
     require(route_url == BASE_URL + "zh/notebook/reading-route/", "Wrong reading route")
     require("已读" not in re.sub(r"<[^>]+>", "", route), "Read state must come from the reader's browser")
     require(re.findall(r'data-route-entry="?([\w-]+)', route) ==

@@ -14,7 +14,8 @@ await writeFile(new URL("worker.config.json", worker), JSON.stringify({
   compatibilityDate: "2026-12-24",
   workersDev: false,
   previewUrls: false,
-  triggers: [zone, "www." + zone].map(host => ({ type: "fetch", pattern: host + "/*", zone })),
+  triggers: [zone + "/*", "www." + zone + "/*", "*." + zone + "/robots.txt"]
+    .map(pattern => ({ type: "fetch", pattern, zone })),
   observability: {
     enabled: true,
     redactQueryString: true,

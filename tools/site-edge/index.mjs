@@ -3,6 +3,8 @@ const SITE = "ou-liu-redsugar.com";
 const PAGES = "ou-liu-red-sugar.github.io";
 // Keep training separate from Claude-User, Claude-SearchBot and Claude-Agent.
 const claudeTraining = /\b(?:ClaudeBot|anthropic-ai|Claude-Web)\b/i;
+const trainingOptOut = "User-agent: ClaudeBot\nUser-agent: anthropic-ai\nUser-agent: Claude-Web\nDisallow: /\n";
+const nonPublicPaths = "User-agent: *\nDisallow: /wish/\n";
 const forwarded = [
   "Accept", "Range", "If-Range", "If-Match", "If-None-Match",
   "If-Modified-Since", "If-Unmodified-Since",
@@ -15,13 +17,42 @@ function failure(status) {
   });
 }
 
+// Other hosts keep their own applications, sitemaps and any stricter rules.
+// Only the exact /robots.txt route uses this handler. Do not pass cookies,
+// redirects or an application's HTML fallback through as a text file.
+async function subdomainRobots(hostname, method) {
+  const headers = {"Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=300"};
+  const reply = (policy, status = 200) => new Response(method === "HEAD" ? null : policy, {status, headers});
+  const reserved = trainingOptOut + "\n" + nonPublicPaths;
+  try {
+    const upstream = await fetch("https://" + hostname + "/robots.txt", {
+      redirect: "manual", headers: {Accept: "text/plain"},
+    });
+    if (upstream.status === 404 || upstream.status === 410) return reply(reserved);
+    if (upstream.status !== 200) return reply(trainingOptOut + "\nUser-agent: *\nDisallow: /\n");
+    const type = upstream.headers.get("Content-Type") || "";
+    if (/^text\/html\b/i.test(type)) return reply(reserved);
+    if (!/^text\/plain\b/i.test(type)) return reply("User-agent: *\nDisallow: /\n", 503);
+    const rules = (await upstream.text()).trim();
+    if (/<(?:!doctype|html|script)\b/i.test(rules)) return reply(reserved);
+    // Keep existing wildcard restrictions first for clients that use only
+    // the first matching group. Standards-compliant clients merge both.
+    return reply(rules ? trainingOptOut + "\n" + rules + "\n\n" + nonPublicPaths : reserved);
+  } catch {
+    return reply("User-agent: *\nDisallow: /\n", 503);
+  }
+}
+
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    if (url.hostname !== SITE && url.hostname !== "www." + SITE) return failure(404);
+    const homepage = url.hostname === SITE || url.hostname === "www." + SITE;
+    const hostRules = url.hostname.endsWith("." + SITE) && url.pathname === "/robots.txt";
+    if (!homepage && !hostRules) return failure(404);
     if (!["GET", "HEAD"].includes(request.method)) {
       return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
     }
+    if (!homepage) return subdomainRobots(url.hostname, request.method);
 
     const target = new URL("https://" + SITE);
     target.pathname = url.pathname === "/" ? "/zh/" : url.pathname;
