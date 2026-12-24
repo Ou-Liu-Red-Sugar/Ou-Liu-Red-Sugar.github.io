@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "site": "https://ou-liu-redsugar.com/",
+  "html": "https://ou-liu-redsugar.com/agent/",
+  "robots": "https://ou-liu-redsugar.com/robots.txt",
+  "sitemap": "https://ou-liu-redsugar.com/sitemap.xml",
+  "llms": "https://ou-liu-redsugar.com/llms.txt",
+  "search": {
+    "method": "GET",
+    "url": "https://ou-liu-redsugar.com/.well-known/search?q={query}",
+    "type": "text/markdown"
+  },
+  "wiki": "https://ou-liu-redsugar.com/agent/wiki.json",
+  "geometry": "https://ou-liu-redsugar.com/agent/geometry.json",
+  "fieldnotesTree": "https://ou-liu-redsugar.com/agent/fieldnotes-tree.json",
+  "notebook": "https://ou-liu-redsugar.com/agent/notebook.json",
+  "notebookText": "https://ou-liu-redsugar.com/llms-full.txt",
+  "zh": {
+    "index": "https://ou-liu-redsugar.com/agent/zh/index.md",
+    "topics": "https://ou-liu-redsugar.com/agent/zh/wiki/index.md",
+    "notes": "https://ou-liu-redsugar.com/agent/zh/notes.md",
+    "library": "https://ou-liu-redsugar.com/agent/zh/library.json",
+    "geometry": "https://ou-liu-redsugar.com/agent/zh/geometry.md",
+    "fieldnotesGuide": "https://ou-liu-redsugar.com/agent/zh/fieldnotes.md",
+    "fieldnotes": "https://ou-liu-redsugar.com/agent/zh/fieldnotes.json",
+    "glossary": "https://ou-liu-redsugar.com/agent/zh/glossary.json",
+    "about": "https://ou-liu-redsugar.com/agent/zh/about.md",
+    "accounting": "https://ou-liu-redsugar.com/agent/zh/accounting/index.md",
+    "blog": "https://ou-liu-redsugar.com/agent/zh/blog/index.md",
+    "tree": "https://ou-liu-redsugar.com/agent/zh/fieldnotes/tree.md",
+    "updates": "https://ou-liu-redsugar.com/zh/updates.xml",
+    "readingRoute": "https://ou-liu-redsugar.com/zh/notebook/reading-route/"
+  },
+  "en": {
+    "index": "https://ou-liu-redsugar.com/agent/en/index.md",
+    "topics": "https://ou-liu-redsugar.com/agent/en/wiki/index.md",
+    "notes": "https://ou-liu-redsugar.com/agent/en/notes.md",
+    "library": "https://ou-liu-redsugar.com/agent/en/library.json",
+    "geometry": "https://ou-liu-redsugar.com/agent/en/geometry.md",
+    "fieldnotesGuide": "https://ou-liu-redsugar.com/agent/en/fieldnotes.md",
+    "fieldnotes": "https://ou-liu-redsugar.com/agent/en/fieldnotes.json",
+    "glossary": "https://ou-liu-redsugar.com/agent/en/glossary.json",
+    "about": "https://ou-liu-redsugar.com/agent/en/about.md",
+    "invest": "https://ou-liu-redsugar.com/agent/en/invest/index.md",
+    "papers": "https://ou-liu-redsugar.com/agent/en/papers.md",
+    "updates": "https://ou-liu-redsugar.com/en/updates.xml"
+  }
+}

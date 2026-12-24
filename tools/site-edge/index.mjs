@@ -1,6 +1,8 @@
 // GitHub Actions still publishes one Hugo build. Only the HTTP host changes.
 const SITE = "ou-liu-redsugar.com";
 const PAGES = "ou-liu-red-sugar.github.io";
+// Keep training separate from Claude-User, Claude-SearchBot and Claude-Agent.
+const claudeTraining = /\b(?:ClaudeBot|anthropic-ai|Claude-Web)\b/i;
 const forwarded = [
   "Accept", "Range", "If-Range", "If-Match", "If-None-Match",
   "If-Modified-Since", "If-Unmodified-Since",
@@ -26,6 +28,11 @@ export default {
     target.search = url.search;
     if (url.origin !== target.origin || url.pathname !== target.pathname) {
       return Response.redirect(target.href, 301);
+    }
+    if (url.pathname !== "/robots.txt" && claudeTraining.test(request.headers.get("User-Agent") || "")) {
+      return new Response("Forbidden", {
+        status: 403, headers: { "Cache-Control": "no-store", "Content-Type": "text/plain; charset=utf-8" },
+      });
     }
 
     // Keep the host fixed even for paths beginning with two slashes. A static

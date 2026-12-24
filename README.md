@@ -13,6 +13,7 @@ The investment notebook was archived on 2026-09-23 at the author's request. Its 
 - Check interactive calculations and numeric display: `node --test tools/notebook-math.test.mjs tools/notebook-number-format.test.cjs`.
 - Preview: `hugo server --destination .git/notebook-preview --disableFastRender`.
 - Build into a fresh temporary directory without overwriting existing public changes: `hugo --destination .git/notebook-build`, then `python tools/check_notebook.py --build-dir .git/notebook-build`.
+- With `playwright-core` and Chrome available, run `node tools/test_reading_route.cjs <build-directory>` to check volume layout, reading history and links back from chapters.
 - The Pages workflow compiles notebook content and Agent exports, checks calculations, builds with Hugo 0.152.2 into a clean temporary directory, and checks site links before deploying. A push to `main` publishes to GitHub Pages.
 - Local editorial packets, reviews and staging builds under `docs/production/` stay on the author's machine. Published entries use the canonical source in `notebook/entries/`; these local production records are not needed to build the site.
 
@@ -24,6 +25,8 @@ Mathematics notes, Blog, papers, wiki, the separate Investing Lab section (`cont
 ## LLM-readable text
 
 Start with [llms.txt](https://ou-liu-redsugar.com/llms.txt), [中文](https://ou-liu-redsugar.com/agent/zh/index.md), [English](https://ou-liu-redsugar.com/agent/en/index.md) or the [JSON directory](https://ou-liu-redsugar.com/agent/index.json). Search for Agents serves Markdown passages with source links at `GET https://ou-liu-redsugar.com/.well-known/search?q={query}`. URL-encode the query. The static indexes also work on the GitHub Pages origin. The sitemap index includes the two language maps and `sitemap-books.xml` for the book contents and chapters.
+
+The [HTML directory](https://ou-liu-redsugar.com/agent/) and both Markdown indexes embed the JSON directory and crawler rules so readers can get them in a single request. `tools/llms_export.py` generates `static/agent/index.json` and `static/robots.txt` together. The site allows public searches and user requests, including Claude search and browsing, and opts out of training Claude. Keep the same policy at the edge and on GitHub Pages.
 
 Hugo generates `/agent/{lang}/library.json`, Markdown articles and reading guides from the published site. These cover mathematical notes, the Chinese accounting series and Blog, the separate English Investing Lab, author pages, publication references and the PDF catalogue. `/agent/geometry.json` maps each Tag to its Chinese text, original HTML, PDF page and any bilingual guided reading. `/agent/wiki.json` lists bilingual terms. `/agent/fieldnotes-tree.json` carries the public branches and sources, with company status and earlier samples in `/agent/{lang}/fieldnotes.json`.
 

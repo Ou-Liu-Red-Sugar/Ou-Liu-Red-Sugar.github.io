@@ -1,5 +1,4 @@
-{{- /* Build on the two home renders. Only the URLs, never these data sets,
-       belong in the HTML. The two languages share one Wiki dictionary. */ -}}
+{{- /* Build the two libraries on the home renders. Both languages share one Wiki dictionary. */ -}}
 {{- $lang := .Lang -}}
 {{- $prefix := printf "agent/%s/" $lang -}}
 {{- $lib := .Site.Data.anima -}}
@@ -16,34 +15,6 @@
       "en" (printf "agent/en/wiki/%s.md" $slug | absURL)) -}}
   {{- end -}}
   {{- $wiki := (resources.FromString "agent/wiki.json" ($terms | jsonify (dict "indent" " "))).RelPermalink -}}
-  {{- $directory := dict "version" 1 "site" .Site.BaseURL
-      "search" (dict "method" "GET" "url" (printf "%s.well-known/search?q={query}" .Site.BaseURL) "type" "text/markdown")
-      "sitemap" ("sitemap.xml" | absURL) "llms" ("llms.txt" | absURL)
-      "geometry" ("agent/geometry.json" | absURL) "fieldnotesTree" ("agent/fieldnotes-tree.json" | absURL)
-      "wiki" ($wiki | absURL) "notebook" ("agent/notebook.json" | absURL)
-      "notebookText" ("llms-full.txt" | absURL) -}}
-  {{- range slice "zh" "en" -}}
-    {{- $sections := dict
-      "index" (printf "agent/%s/index.md" . | absURL)
-      "library" (printf "agent/%s/library.json" . | absURL)
-      "geometry" (printf "agent/%s/geometry.md" . | absURL)
-      "fieldnotesGuide" (printf "agent/%s/fieldnotes.md" . | absURL)
-      "about" (printf "agent/%s/about.md" . | absURL)
-      "topics" (printf "agent/%s/wiki/index.md" . | absURL)
-      "notes" (printf "agent/%s/notes.md" . | absURL)
-      "glossary" (printf "agent/%s/glossary.json" . | absURL)
-      "fieldnotes" (printf "agent/%s/fieldnotes.json" . | absURL)
-      "updates" (printf "%s/updates.xml" . | absURL) -}}
-    {{- if eq . "zh" -}}
-      {{- $sections = merge $sections (dict "accounting" ("agent/zh/accounting/index.md" | absURL)
-          "blog" ("agent/zh/blog/index.md" | absURL) "tree" ("agent/zh/fieldnotes/tree.md" | absURL)) -}}
-    {{- else -}}
-      {{- $sections = merge $sections (dict "invest" ("agent/en/invest/index.md" | absURL)
-          "papers" ("agent/en/papers.md" | absURL)) -}}
-    {{- end -}}
-    {{- $directory = merge $directory (dict . $sections) -}}
-  {{- end -}}
-  {{- $root := (resources.FromString "agent/index.json" ($directory | jsonify)).RelPermalink -}}
 {{- end -}}
 
 {{- $topics := (resources.FromString (print $prefix "wiki/index.md") (partial "agent/topics.html" .)).RelPermalink -}}

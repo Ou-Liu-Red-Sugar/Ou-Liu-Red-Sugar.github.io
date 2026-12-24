@@ -1,6 +1,8 @@
 # 刘欧 · Agent 阅读索引
 
-[English](https://ou-liu-redsugar.com/agent/en/index.md) · [全站目录](https://ou-liu-redsugar.com/agent/index.json) · [近期更新](https://ou-liu-redsugar.com/zh/updates.xml) · [站点地图](https://ou-liu-redsugar.com/sitemap.xml)
+[English](https://ou-liu-redsugar.com/agent/en/index.md) · [近期更新](https://ou-liu-redsugar.com/zh/updates.xml) · [网页目录](https://ou-liu-redsugar.com/agent/) · [结构化目录](https://ou-liu-redsugar.com/agent/index.json) · [robots.txt](https://ou-liu-redsugar.com/robots.txt) · [站点地图](https://ou-liu-redsugar.com/sitemap.xml)
+
+本页末尾附有完整的 JSON 目录和站点抓取规则，可直接在文内查阅。
 
 ## 站内搜索
 
@@ -32,7 +34,7 @@
 - [按章节号和小节标题查找](https://ou-liu-redsugar.com/agent/notebook.json)
 - [同一个 AAPL 股价，持仓市值和公司市值各用哪个股数？](https://ou-liu-redsugar.com/agent/zh/read/stocks-company-price/nb-s01-price.md)
 - [符号与单位](https://ou-liu-redsugar.com/agent/zh/notation.md)
-- [教学指南](https://ou-liu-redsugar.com/zh/notebook/teaching-guide/) · [教学基准与示范](https://ou-liu-redsugar.com/zh/notebook/teaching-benchmarks/)
+- [顺序阅读（网页）](https://ou-liu-redsugar.com/zh/notebook/reading-route/) · [教学指南](https://ou-liu-redsugar.com/zh/notebook/teaching-guide/) · [教学基准与示范](https://ou-liu-redsugar.com/zh/notebook/teaching-benchmarks/)
 
 每篇标题链接到完整参考材料，开头可选读小节。只读原文可直接打开「正文」。修订日记录文章改动，数据期间和出处见原文脚注。
 
@@ -112,3 +114,95 @@
 ### 按需专题：保证金、对冲与股票合约
 
 - [NB-B03 · 保证金、对冲与期间现金](https://ou-liu-redsugar.com/agent/zh/settlement-margin-cash.md) · [正文](https://ou-liu-redsugar.com/llms/zh/notebook/settlement-margin-cash.md)
+
+## 全站目录与抓取规则
+
+[网页目录](https://ou-liu-redsugar.com/agent/) · [结构化目录](https://ou-liu-redsugar.com/agent/index.json) · [robots.txt](https://ou-liu-redsugar.com/robots.txt) · [站点地图](https://ou-liu-redsugar.com/sitemap.xml)
+
+```json
+{
+  "version": 1,
+  "site": "https://ou-liu-redsugar.com/",
+  "html": "https://ou-liu-redsugar.com/agent/",
+  "robots": "https://ou-liu-redsugar.com/robots.txt",
+  "sitemap": "https://ou-liu-redsugar.com/sitemap.xml",
+  "llms": "https://ou-liu-redsugar.com/llms.txt",
+  "search": {
+    "method": "GET",
+    "url": "https://ou-liu-redsugar.com/.well-known/search?q={query}",
+    "type": "text/markdown"
+  },
+  "wiki": "https://ou-liu-redsugar.com/agent/wiki.json",
+  "geometry": "https://ou-liu-redsugar.com/agent/geometry.json",
+  "fieldnotesTree": "https://ou-liu-redsugar.com/agent/fieldnotes-tree.json",
+  "notebook": "https://ou-liu-redsugar.com/agent/notebook.json",
+  "notebookText": "https://ou-liu-redsugar.com/llms-full.txt",
+  "zh": {
+    "index": "https://ou-liu-redsugar.com/agent/zh/index.md",
+    "topics": "https://ou-liu-redsugar.com/agent/zh/wiki/index.md",
+    "notes": "https://ou-liu-redsugar.com/agent/zh/notes.md",
+    "library": "https://ou-liu-redsugar.com/agent/zh/library.json",
+    "geometry": "https://ou-liu-redsugar.com/agent/zh/geometry.md",
+    "fieldnotesGuide": "https://ou-liu-redsugar.com/agent/zh/fieldnotes.md",
+    "fieldnotes": "https://ou-liu-redsugar.com/agent/zh/fieldnotes.json",
+    "glossary": "https://ou-liu-redsugar.com/agent/zh/glossary.json",
+    "about": "https://ou-liu-redsugar.com/agent/zh/about.md",
+    "accounting": "https://ou-liu-redsugar.com/agent/zh/accounting/index.md",
+    "blog": "https://ou-liu-redsugar.com/agent/zh/blog/index.md",
+    "tree": "https://ou-liu-redsugar.com/agent/zh/fieldnotes/tree.md",
+    "updates": "https://ou-liu-redsugar.com/zh/updates.xml",
+    "readingRoute": "https://ou-liu-redsugar.com/zh/notebook/reading-route/"
+  },
+  "en": {
+    "index": "https://ou-liu-redsugar.com/agent/en/index.md",
+    "topics": "https://ou-liu-redsugar.com/agent/en/wiki/index.md",
+    "notes": "https://ou-liu-redsugar.com/agent/en/notes.md",
+    "library": "https://ou-liu-redsugar.com/agent/en/library.json",
+    "geometry": "https://ou-liu-redsugar.com/agent/en/geometry.md",
+    "fieldnotesGuide": "https://ou-liu-redsugar.com/agent/en/fieldnotes.md",
+    "fieldnotes": "https://ou-liu-redsugar.com/agent/en/fieldnotes.json",
+    "glossary": "https://ou-liu-redsugar.com/agent/en/glossary.json",
+    "about": "https://ou-liu-redsugar.com/agent/en/about.md",
+    "invest": "https://ou-liu-redsugar.com/agent/en/invest/index.md",
+    "papers": "https://ou-liu-redsugar.com/agent/en/papers.md",
+    "updates": "https://ou-liu-redsugar.com/en/updates.xml"
+  }
+}
+```
+
+公开页面可供搜索和用户主动访问。本站允许 Google-Extended 和 GPTBot 等使用公开内容训练模型，但不允许 Anthropic 将其用于训练 Claude。
+
+```text
+# Public pages may be used for model training except by Anthropic.
+# Claude search and user-requested browsing remain available.
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ou-liu-redsugar.com/sitemap.xml
+# Agent directory: https://ou-liu-redsugar.com/agent/
+# Markdown: https://ou-liu-redsugar.com/llms.txt
+```

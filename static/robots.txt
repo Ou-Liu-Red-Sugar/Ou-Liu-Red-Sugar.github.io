@@ -1,0 +1,32 @@
+# Public pages may be used for model training except by Anthropic.
+# Claude search and user-requested browsing remain available.
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ou-liu-redsugar.com/sitemap.xml
+# Agent directory: https://ou-liu-redsugar.com/agent/
+# Markdown: https://ou-liu-redsugar.com/llms.txt

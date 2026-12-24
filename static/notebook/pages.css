@@ -109,3 +109,28 @@
   .about-body.post-content { font-size:16px; }
   .about-body.post-content>p:first-child { font-size:18px; }
 }
+
+/* The same index is readable without scripting or a JSON viewer. */
+.agent-directory { max-width: 860px; padding-bottom: 3rem; }
+.agent-directory .page-deck { margin-top: .5rem; }
+.agent-directory :is(nav,dd,.agent-source) { display: flex; flex-wrap: wrap; gap: .4rem 1.35rem; }
+.agent-directory nav { margin-top: 1.35rem; }
+.agent-directory section + section { margin-top: 2.6rem; }
+.agent-directory h2 { margin: 0 0 1rem; font: 600 1.36rem/1.5 var(--serif); scroll-margin-top: 6rem; }
+.agent-directory h2 small { display: inline-block; margin-left: .4rem; color: var(--muted); font: 450 .94rem/1.5 var(--sans); }
+.agent-directory p { margin: .8rem 0; line-height: 1.8; }
+.agent-directory a { color: var(--accent); text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+.agent-directory a:hover { color: var(--ink); }
+.agent-directory a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.agent-directory .agent-shelves { margin: 0; }
+.agent-shelves>div { display: grid; grid-template-columns: 13rem minmax(0,1fr); gap: .6rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.agent-shelves dt { font-weight: 550; }
+.agent-shelves dt span { display: block; color: var(--muted); font: 440 .9rem/1.6 var(--sans); }
+.agent-shelves dd { margin: 0; align-content: center; line-height: 1.7; }
+.agent-directory pre { margin: 1rem 0 0; padding: 1.15rem; white-space: pre-wrap; overflow-wrap: anywhere; border-left: 2px solid var(--accent); background: color-mix(in srgb,var(--ink) 4%,transparent); }
+.agent-directory pre code { font: .88rem/1.65 ui-monospace,Consolas,monospace; color: var(--ink); white-space: inherit; overflow-wrap: inherit; }
+@media (max-width: 680px) {
+  .agent-shelves>div { grid-template-columns: 1fr; }
+  .agent-shelves dt span { display: inline; margin-left: .4rem; }
+  .agent-directory pre { padding: .8rem; }
+}
