@@ -86,16 +86,16 @@
   reading: G3AJ
   excerpt: 两条直线怎样拼成一个球面
   cover: /papers/notes/AG-zh-cover.png
-  pages: 435
+  pages: 439
   bookmarks:
-    - {label: 序言, en: Preface, page: 6, folio: vi}
-    - {label: 概形论基础, en: Foundations, page: 8, folio: 1}
-    - {label: 概形的几何, en: Geometry of schemes, page: 245, folio: 238}
-    - {label: 附录, en: Appendices, page: 369, folio: 362}
-    - {label: 序言续读, en: Further reading, page: 419, folio: 412}
-    - {label: 习题提示, en: Exercise hints, page: 425, folio: 418}
-    - {label: 中英文术语对照表, en: Bilingual glossary, page: 428, folio: 421}
-    - {label: 中文术语索引, en: Chinese index, page: 433, folio: 426}
+    - {label: 序言, en: Preface, page: 6, folio: vi, html: "preface/"}
+    - {label: 概形论基础, en: Foundations, page: 8, folio: 1, html: "#part-1", before: "1", part: 第一部分}
+    - {label: 概形的几何, en: Geometry of schemes, page: 249, folio: 242, html: "#part-2", before: "8", part: 第二部分}
+    - {label: 附录, en: Appendices, page: 373, folio: 366, html: "#appendices", before: "A"}
+    - {label: 序言续读, en: Further reading, page: 423, folio: 416, html: "postscript/"}
+    - {label: 习题提示, en: Exercise hints, page: 429, folio: 422, html: "hints/"}
+    - {label: 中英文术语对照表, en: Bilingual glossary, page: 432, folio: 425, html: "terms/"}
+    - {label: 中文术语索引, en: Chinese index, page: 437, folio: 430, html: "index/"}
   counterpart: /papers/notes/AG.pdf
   description: 同一道方程，换一个环来解，解集会怎样变化？我们从这些解集和它们之间的映射认识概形，再讨论光滑性、除子与爆破。讲义由 Marc Hoyois 的代数几何课程发展而来。
   seminar:
@@ -139,14 +139,14 @@
   cover: /papers/notes/Motivic-zh-cover.png
   pages: 167
   bookmarks:
-    - {label: 前言, en: Preface, page: 4, folio: iv}
-    - {label: 不稳定母题同伦论, en: Unstable theory, page: 7, folio: 1}
-    - {label: 稳定母题同伦论 I, en: Stable theory I, page: 29, folio: 23}
-    - {label: 推迟 A¹-局部化, en: Interlude, page: 60, folio: 54}
-    - {label: 稳定母题同伦论 II, en: Stable theory II, page: 70, folio: 64}
-    - {label: 习题提示, en: Exercise hints, page: 156, folio: 149}
-    - {label: 中英术语索引, en: Bilingual glossary, page: 162, folio: 155}
-    - {label: 符号索引, en: Notation, page: 165, folio: 158}
+    - {label: 前言, en: Preface, page: 4, folio: iv, html: "preface/"}
+    - {label: 不稳定母题同伦论, en: Unstable theory, page: 7, folio: 1, html: "1/"}
+    - {label: 稳定母题同伦论 I, en: Stable theory I, page: 29, folio: 23, html: "2/"}
+    - {label: 推迟 A¹-局部化, en: Interlude, page: 60, folio: 54, html: "3/"}
+    - {label: 稳定母题同伦论 II, en: Stable theory II, page: 70, folio: 64, html: "4/"}
+    - {label: 习题提示, en: Exercise hints, page: 156, folio: 149, html: "hints/"}
+    - {label: 中英术语索引, en: Bilingual glossary, page: 162, folio: 155, html: "terms/"}
+    - {label: 符号索引, en: Notation, page: 165, folio: 158, html: "notation/"}
   counterpart: /papers/notes/Motivic.pdf
   description: 怎样从一个解走到另一个解？从 Nisnevich 拓扑与 A¹-局部化出发，构造母题空间与母题谱，进而讨论六函子理论、代数 K-理论、母题上同调与代数配边。
   seminar:

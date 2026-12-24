@@ -153,6 +153,9 @@ html:has(.b-edition){scroll-padding-top:0}
 .b-cover-actions{font:540 1.04rem/1.7 var(--sans)}
 .b-cover #contents{margin:2.32em 0 2.8em}
 .b-cover h2,.b-paths h2{font:600 1.5rem/1.5 var(--serif);margin-bottom:.8rem}
+.b-edition .b-cover h3[id]{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.35em .8em;scroll-margin-top:5rem}
+.b-edition .b-cover h3[id] a{font-size:.87rem;font-weight:450;white-space:nowrap}
+.b-edition .b-cover h3:target{border-bottom-color:var(--accent)}
 .b-edition .b-cover h3{font:565 .97rem/1.6 var(--sans);color:var(--accent);margin-top:2rem;border-bottom:1px solid var(--b-rule);padding:0 0 .68em}
 .b-edition .b-contents-line,.b-cover .b-contents-entry>a{display:block;color:var(--ink);font:540 1.14rem/1.6 var(--serif);padding:.78em 1.4em .78em 0;position:relative}
 .b-edition .b-contents-line,.b-cover .b-contents-entry,.b-paths>details{border-bottom:1px solid var(--b-rule)}

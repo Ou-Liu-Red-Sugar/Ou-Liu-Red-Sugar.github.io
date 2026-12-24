@@ -18,6 +18,37 @@ async function fit(p){
   const overflow=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
   assert(overflow<=1,p.url()+" page overflow "+overflow);
 }
+async function bookmarks(p){
+  const parts=[
+    ["part-1","概形论基础","1","8","范畴论基础"],
+    ["part-2","概形的几何","242","249","概形的性质"],
+    ["appendices","附录","366","373","附录 A"]
+  ];
+  for(const width of [320,390,1280]){
+    await p.setViewportSize({width,height:width===320?568:812});
+    for(const [fragment,label,folio,page,chapter] of parts){
+      await visit(p,"");
+      const item=p.locator('.series-bookmarks a[href$="#'+fragment+'"]');
+      assert.equal((await item.textContent()).trim(),label+" "+folio);
+      await item.click();
+      await p.waitForURL(origin+root+"i/#"+fragment);
+      await ready(p);
+      const heading=p.locator("#"+fragment);
+      assert((await heading.innerText()).includes(label));
+      assert.equal(await heading.locator("a").getAttribute("href"),book.volumes[0].pdf+"#page="+page);
+      const result=await heading.evaluate(h=>({
+        top:h.getBoundingClientRect().top,end:h.nextElementSibling.getBoundingClientRect().bottom,
+        next:h.nextElementSibling.innerText,height:innerHeight
+      }));
+      assert(result.top>=0&&result.end<=result.height&&result.next.includes(chapter),JSON.stringify(result));
+      await fit(p);
+    }
+  }
+  await visit(p,"/en/notes/anima-of-geometry/");
+  const pages=await p.locator(".series-bookmarks a").evaluateAll(links=>links.map(a=>a.hash));
+  assert.deepEqual(pages,[6,8,249,373,423,429,432,437,4,7,29,60,70,156,162,165].map(n=>"#page="+n));
+  console.log("Book parts and first chapters at three widths, plus all PDF targets");
+}
 async function chapters(p){
   await visit(p,"");
   const front=await p.locator("h2 a,.series-read").evaluateAll(aa=>aa.map(a=>a.getAttribute("href")));
@@ -279,7 +310,7 @@ async function maths(p){
   const errors=[];
   try{
     const p=await open(browser,695,errors);
-    for(const test of [chapters,diagram,citations,agent,maths,variants,proofLinks]){
+    for(const test of [bookmarks,chapters,diagram,citations,agent,maths,variants,proofLinks]){
       if(process.env.ONLY&&!process.env.ONLY.split(",").includes(test.name))continue;
       await p.setViewportSize({width:wk?375:695,height:812});
       try{await test(p)}catch(e){console.error(test.name,p.url(),e);process.exitCode=1}

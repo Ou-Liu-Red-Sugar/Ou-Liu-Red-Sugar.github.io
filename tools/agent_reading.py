@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from urllib.parse import urljoin
 
-from llms_export import PROTECTED
+from llms_export import PROTECTED, search_instructions, site_sections
 
 HEADING = re.compile(r"^##[ \t]+(.+?)[ \t]*\{#([A-Za-z0-9_-]+)\}[ \t]*$", re.M)
 NOTE = re.compile(r"^ {0,3}\[\^([^\]\n]+)\]:[^\n]*(?:\n(?:\n)*(?: {4}|\t)[^\n]*)*", re.M)
@@ -139,18 +139,20 @@ def notebook_index(lang, entries, plan, base, site_readers=False):
     lines = ["# 刘欧 · Agent 阅读索引" if zh else "# Ou Liu · Reading index for agents", ""]
     if site_readers:
         lines += [
-            ("先按问题找一节、一条定义或一家公司的记录。引用时，网页链接可以把读者带回具体段落。"
-             if zh else "Start with a passage, a definition or a company. Use the linked article and section for citations."), "",
-            "- " + link("数学讲义与短文" if zh else "Mathematics notes and essays", f"/agent/{lang}/notes.md")
-            + (" · 网页小节、讲义与 PDF" if zh else " · Sections, lecture notes and PDFs"),
-            "- " + link("按学科查 Wiki" if zh else "Wiki by subject", f"/agent/{lang}/wiki/index.md")
-            + " · " + link("双语词目与别名" if zh else "Bilingual dictionary", "/agent/wiki.json")
-            + " · " + link("缩写与准则" if zh else "Abbreviations and standards", f"/agent/{lang}/glossary.json"),
-            "- " + link("田野笔记" if zh else "Fieldnotes", f"/agent/{lang}/fieldnotes.json")
-            + (" · 按代码查公司、状态和公开线索，往期样本另列。" if zh else " · Find a company, status and public leads by code. Earlier samples are separate."),
-            "- " + link("结构化目录" if zh else "Machine-readable directory", "/agent/index.json") +
-            " · " + link("近期更新" if zh else "Recent changes", f"/{lang}/updates.xml"), "",
-            "## 试着查一个问题" if zh else "## Example lookups", "",
+            link("English" if zh else "中文", "/agent/en/index.md" if zh else "/agent/zh/index.md")
+            + " · " + link("全站目录" if zh else "Directory", "/agent/index.json")
+            + " · " + link("近期更新" if zh else "Recent changes", f"/{lang}/updates.xml")
+            + " · " + link("站点地图" if zh else "Sitemap", "/sitemap.xml"), "",
+            "## 站内搜索" if zh else "## Search the site", "", *search_instructions(base, lang),
+            "## 分栏阅读" if zh else "## Browse by subject", "", *site_sections(base, lang),
+            "- " + link("投资学笔记分节目录" if zh else "Investment notebook by section (Chinese)", "/agent/notebook.json")
+            + " · " + link("笔记全文与符号约定" if zh else "Notebook and notation bundle", "/llms-full.txt"), "",
+            "## 按问题查阅" if zh else "## Example lookups", "",
+            "- " + link("为什么 β 为零，组合仍可能随大盘下跌而亏损？" if zh else
+                       "How can a zero-beta portfolio lose money when the market falls?",
+                       f"/agent/{lang}/notes/from-beta-to-conditional-expectation.md"),
+            "- " + link("G7QF 的证明用到了什么？" if zh else "What does the proof of G7QF use?",
+                       f"/agent/{lang}/geometry/read/G7QF.md"),
             "- " + link("已知公平骰子的点数超过 3，掷出偶数的概率是多少？" if zh else
                        "Given a fair die roll above 3, how likely is an even number?", f"/agent/{lang}/wiki/conditional-expectation.md"),
             "- " + link("矩阵的迹为什么画成一个圈？" if zh else "Why draw a matrix trace as a loop?",
@@ -174,7 +176,8 @@ def notebook_index(lang, entries, plan, base, site_readers=False):
                                         "100 AAPL shares vs. the whole company. Which share count goes where? (Chinese)", passage["url"])]
     lines += ["- " + link("符号与单位" if zh else "Notation and units", f"/agent/{lang}/notation.md")]
     if site_readers:
-        lines.append("- " + link("教学指南" if zh else "Teaching guide (Chinese)", "/zh/notebook/teaching-guide/"))
+        lines.append("- " + link("教学指南" if zh else "Teaching guide (Chinese)", "/zh/notebook/teaching-guide/")
+                     + " · " + link("教学基准与示范" if zh else "Teaching examples (Chinese)", "/zh/notebook/teaching-benchmarks/"))
     if own:
         lines += ["", ("每篇标题链接到完整参考材料，开头可选读小节。只读原文可直接打开「正文」。"
                        "修订日记录文章改动，数据期间和出处见原文脚注。"

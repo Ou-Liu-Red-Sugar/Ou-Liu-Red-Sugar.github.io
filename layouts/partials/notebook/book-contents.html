@@ -2,6 +2,7 @@
 {{ $book := $lib.books }}
 {{ $i := int .Params.volume }}
 {{ $v := index $book.volumes $i }}
+{{ $edition := index (where site.Data.notes_pdfs "pdf" $v.pdf) 0 }}
 <article class="b-cover">
   <nav><a href="/zh/notes/anima-of-geometry/">← 几何生象</a><a href="#contents">全卷目录</a><a href="#routes">学习路线</a><a href="{{ $v.pdf }}">PDF ↗</a></nav>
   <header>
@@ -15,10 +16,11 @@
   <section id="contents">
     <h2>全卷目录</h2>
     {{ range $v.chapters }}
-      {{ if not $i }}
-        {{ if eq .number "1" }}<h3>第一部分　概形论基础</h3>{{ end }}
-        {{ if eq .number "8" }}<h3>第二部分　概形的几何</h3>{{ end }}
-        {{ if eq .number "A" }}<h3>附录</h3>{{ end }}
+      {{ range where $edition.bookmarks "before" .number }}
+        <h3 id="{{ strings.TrimPrefix "#" .html }}" tabindex="-1">
+          <span>{{ with .part }}{{ . }}　{{ end }}{{ .label }}</span>
+          <a href="{{ $v.pdf }}#page={{ .page }}" target="_blank" rel="noopener">PDF 第 {{ .folio }} 页 ↗</a>
+        </h3>
       {{ end }}
       {{ if .sections }}
         <div class="b-contents-entry b-entry" id="chapter-{{ .id }}">

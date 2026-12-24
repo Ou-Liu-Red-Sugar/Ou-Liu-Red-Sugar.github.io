@@ -1,0 +1,86 @@
+{{- $lang := .Lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $lib := .Site.Data.anima -}}
+{{- $books := $lib.books -}}
+{{- $reader := printf "%s/notes/anima-of-geometry/read/" $lang | absURL -}}
+{{- $prefix := printf "agent/%s/geometry" $lang -}}
+{{- $lines := slice (cond $zh "# 几何生象" "# The Anima of Geometry") ""
+  (printf "[%s](%s) · [%s](%s) · [Tag · JSON](%s)"
+  (cond $zh "两卷目录" "Both volumes") (printf "%s/notes/anima-of-geometry/" $lang | absURL)
+  (cond $zh "互动精读" "Interactive reader") $reader ("agent/geometry.json" | absURL)) "" -}}
+{{- if not $zh -}}
+  {{- $lines = $lines | append (printf "The guided readings below are in English. [Both complete volumes in Markdown](%s) are in Chinese." ("agent/zh/geometry.md" | absURL)) "" -}}
+{{- end -}}
+{{- $lines = $lines | append (cond $zh "## 精读与证明" "## Guided readings and proofs") "" -}}
+{{- $map := newScratch -}}
+{{- $html := (resources.Get (printf "anima/%s.html" $lang)).Content -}}
+{{- range findRESubmatch `(?s)<article\b[^>]*\bid="(G[A-Z0-9]{3})"[^>]*>(.*?)</article>` $html -}}
+  {{- $key := index . 1 -}}
+  {{- $body := index . 2 -}}
+  {{- $body = replaceRE `(?s)<div class="meta">.*?</div>` "" $body -}}
+  {{- $body = replaceRE `(?s)<span class="meta">.*?<a [^>]*class="tag"[^>]*>.*?</a></span>` "" $body -}}
+  {{- $body = replaceRE `(<(?:figure|section|aside|div|header)\b[^>]* id="(G[A-Z0-9]{3})"[^>]*>)` (printf "$1\n\n[Tag $2](%s#$2)\n\n" $reader) $body -}}
+  {{- $ref := index $lib.tags $key -}}
+  {{- $url := print $reader "#" $key -}}
+  {{- $md := partial "agent/article-text.html" (dict "lang" $lang "html" $body "url" $reader) -}}
+  {{- $loc := printf "[Tag %s](%s) · [%s](%s) · [PDF · %s](%s)" $key ((index $books.tags $key).link | absURL) (cond $zh "互动精读" "Interactive reading") $url $ref.folio ($ref.pdf | absURL) -}}
+  {{- $out := printf "%s\n\n%s\n" $loc $md -}}
+  {{- $path := (resources.FromString (printf "%s/read/%s.md" $prefix $key) $out).Permalink -}}
+  {{- $map.SetInMap "owners" $key $key -}}
+  {{- range findRESubmatch `\bid="(G[A-Z0-9]{3})"` $body }}{{ $map.SetInMap "owners" (index . 1) $key }}{{ end -}}
+  {{- $lines = $lines | append (printf "- [%s · %s](%s) · [HTML](%s)" $key (partial "agent/text.html" (index $ref.title $lang)) $path $url) -}}
+{{- end -}}
+{{- if $zh -}}
+  {{- $lines = $lines | append "" "## 阅读路线" "" -}}
+  {{- range $books.routes -}}
+    {{- $steps := slice -}}
+    {{- range .steps -}}
+      {{- with index $books.tags .tag -}}
+        {{- $steps = $steps | append (printf "[%s](%s)" .label (printf "agent/zh/geometry/%s.md" .file | absURL)) -}}
+      {{- else -}}
+        {{- $steps = $steps | append (printf "[只许问一次](%s)" (.url | absURL)) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $lines = $lines | append (printf "- **%s**　%s %s" .name .lead (delimit $steps " · ")) -}}
+  {{- end -}}
+  {{- range $v := $books.volumes -}}
+    {{- $edition := index (where $.Site.Data.notes_pdfs "pdf" $v.pdf) 0 -}}
+    {{- $lines = $lines | append "" (printf "## %s　%s" $v.short $v.title) ""
+        (printf "[网页目录](%s) · [PDF](%s)" ($v.url | absURL) ($v.pdf | absURL)) -}}
+    {{- range $v.chapters -}}
+      {{- range where $edition.bookmarks "before" .number -}}
+        {{- $label := .label -}}
+        {{- with .part }}{{ $label = print . "　" $label }}{{ end -}}
+        {{- $lines = $lines | append "" (printf "**[%s](%s%s)** · [书内第 %v 页](%s#page=%v)" $label ($v.url | absURL) .html .folio ($v.pdf | absURL) .page) -}}
+      {{- end -}}
+      {{- $lines = $lines | append "" (print "### " (partial "agent/text.html" .name)) "" -}}
+      {{- range .pages -}}
+        {{- $pg := index $books.pages . -}}
+        {{- $url := $pg.url | absURL -}}
+        {{- $src := resources.Get (printf "anima/books/%s.html" $pg.id) -}}
+        {{- $md := partial "agent/article-text.html" (dict "lang" $lang "html" $src.Content "url" $url) -}}
+        {{- $pdf := $v.pdf | absURL -}}
+        {{- with $pg.paper }}{{ $pdf = print $pdf "#page=" . }}{{ end -}}
+        {{- $label := partial "agent/text.html" $pg.title -}}
+        {{- $out := printf "%s · [%s](%s) · [PDF](%s)\n\n%s\n" $v.title $label $url $pdf $md -}}
+        {{- $path := (resources.FromString (printf "%s/%s.md" $prefix $pg.id) $out).Permalink -}}
+        {{- $lines = $lines | append (printf "- [%s](%s) · [网页](%s) · [PDF](%s)" $label $path $url $pdf) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- /* A Tag is a locator into the chapter, not a second copy of it. */ -}}
+  {{- range $tag,$item := $books.tags -}}
+    {{- $ref := index $lib.tags $tag -}}
+    {{- $data := dict "title" (dict "zh" (partial "agent/text.html" $ref.title.zh) "en" (partial "agent/text.html" $ref.title.en))
+      "label" $item.label "volume" (add 1 $ref.vol) "folio" $ref.folio "html" ($item.link | absURL) "pdf" ($ref.pdf | absURL)
+      "markdown" (printf "agent/zh/geometry/%s.md" $item.file | absURL) -}}
+    {{- with index ($map.Get "owners") $tag -}}
+      {{- $data = merge $data (dict "guided" (dict
+        "zh" (printf "agent/zh/geometry/read/%s.md" . | absURL)
+        "en" (printf "agent/en/geometry/read/%s.md" . | absURL))) -}}
+    {{- end -}}
+    {{- $map.SetInMap "tags" $tag $data -}}
+  {{- end -}}
+  {{- $tags := (resources.FromString "agent/geometry.json" (($map.Get "tags") | jsonify (dict "indent" " "))).Permalink -}}
+{{- end -}}
+{{- $index := (resources.FromString (print $prefix ".md") (printf "%s\n" (delimit $lines "\n"))).Permalink -}}
