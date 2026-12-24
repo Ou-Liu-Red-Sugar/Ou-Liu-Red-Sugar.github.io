@@ -15,7 +15,7 @@ focus: ["Fundamental investing", "Family asset management", "Algebraic geometry 
 timeline:
   - when: "2027"
     upcoming: true
-    what: "Incoming Chief Financial Officer (CFO)"
+    what: "Incoming Chief Financial Officer (CFO) of a small family-owned business"
   - when: "2025–2026"
     what: "Master of Mathematics"
     where: "University of Regensburg"
