@@ -27,7 +27,7 @@
   lang: en
   language: English
 - title: Stable Dold–Kan Correspondence
-  subject: algebra
+  subject: k-theory
   brief: A proof of the stable correspondence via skeletal filtrations and the cube lemma.
   pages: 19
   edition: '2025-12-26'
@@ -195,7 +195,7 @@
   lang: en
   language: English
 - title: 谱的基本观念
-  subject: algebra
+  subject: k-theory
   pages: 145
   description: 围绕谱与稳定范畴，讨论 Brown 可表性、广义上同调、同调代数、高阶代数、单子与下降。
   pdf: /papers/notes/spectra-basic-ideas.pdf

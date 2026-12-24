@@ -1,8 +1,8 @@
 # Online notes share their filename and section anchors across languages.
 subjects:
-  - {id: k-theory, en: K-theory, zh: K-理论}
+  - {id: k-theory, en: "Homotopy theory & algebraic K-theory", zh: 同伦论与代数 K-理论}
   - {id: geometry, en: Algebraic geometry, zh: 代数几何}
-  - {id: algebra, en: "Category theory, higher algebra & homotopy", zh: 范畴论、高阶代数与同伦论}
+  - {id: algebra, en: "Category theory & higher algebra", zh: 范畴论与高阶代数}
   - {id: probability, en: Probability, zh: 概率论}
   - {id: other, en: Other notes, zh: 其他笔记}
 
@@ -38,7 +38,7 @@ online:
     en: Matrix multiplication and the action of matrices on vectors lead to operads and the Segal condition.
     zh: 从矩阵相乘与矩阵作用于向量的两条结合律，讲到代数模式、Segal 条件与算畴。
   StableDoldKan:
-    subject: algebra
+    subject: k-theory
     order: 6
     en: How much of a simplicial object can we recover from its skeletal filtration?
     zh: 只知道骨架滤过，能找回单纯对象的哪些信息？
@@ -53,7 +53,7 @@ online:
     en: A presheaf on free groups preserves finite products, with no group axioms assumed. Where do the group laws come from, and what happens when sets become anima?
     zh: 自由群上的一个预层只要求保持有限乘积，群公理从何而来？把集合换成生象又会得到什么？
   TraceToTHH:
-    subject: algebra
+    subject: k-theory
     order: 9
     en: Rewrite the trace of a matrix via duality in a symmetric monoidal category. Why do spans, spectral geometry and the Lurie tensor product turn it into a circle and lead to THH and TC?
     zh: 把方阵的迹改写成对称幺半范畴里的余求值与求值，经伸展范畴、谱几何与 Lurie 张量积为什么会算出圆周，又怎样由圆周的旋转与有限覆盖走到 THH 与 TC？

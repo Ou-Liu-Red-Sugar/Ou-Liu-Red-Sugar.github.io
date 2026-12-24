@@ -192,10 +192,11 @@
   .mn-copy { padding-block:26px; }
 }
 @media(max-width:970px) {
+  /* Keep the canvas layout stable when WebKit reserves a scrollbar at the column break. */
+  html:has(.math-index) { scrollbar-width:thin; }
   .mn-topics { column-gap:16px; }
   .mn-search { max-width:164px; margin-block:4px; padding-inline:8px; }
-  .mn-topics button { font-size:13px; }
-  .mn-stage .mn-topics button { height:44px; }
+  .mn-stage .mn-topics button { height:44px; font-size:13px; }
   .mn-demo .mn-formula { font-size:20px; }
   .mn-demo .mn-fields button { min-width:33px; padding-inline:9px; }
 }
@@ -226,8 +227,6 @@
 
 /* Keep the construction and its controls in the same place at each step. */
 .mn-demo .mn-copy h1 { font-size:clamp(35px,3.8vw,52px); }
-.mn-step-name { display:block; margin-top:6px; color:var(--mn-mint); font:italic 400 21px/1.35 var(--display); }
-[data-lang=zh] .mn-step-name { font:500 18px/1.45 var(--serif); }
 .mn-demo .mn-copy p { margin-top:10px; font-size:16px; line-height:1.55; max-width:55ch; min-height:4.65em; }
 .mn-demo .mn-experiment { margin-top:14px; }
 .mn-demo .mn-caption { margin-top:10px; }
@@ -242,7 +241,6 @@
 @media(max-width:760px) {
   .mn-demo .mn-copy h1 { font-size:clamp(28px,7vw,36px); }
   .mn-demo .mn-copy p { display:block; min-height:4.35em; line-height:1.45; font-size:14px; margin:0; max-width:100%; }
-  .mn-step-name { display:none; }
   .mn-demo .mn-fields button { font-size:12px; padding-inline:7px; }
   .mn-demo .mn-formula { font-size:clamp(15px,4.3vw,19px); }
   .mn-demo .mn-visual { height:clamp(168px,50vw,233px); margin:4px 0; }
@@ -264,25 +262,34 @@
 .mn-stage .mn-models button[aria-pressed=true],.mn-stage .mn-models button:hover {
   color:var(--mn-mint); border-color:currentColor;
 }
-.mn-demo[data-scene=algebra] h1 { font-size:clamp(31px,3.1vw,45px); }
-.mn-demo[data-scene=algebra] .mn-copy { padding-block:14px 20px; }
-.mn-demo[data-scene=algebra] .mn-copy p { min-height:3.1em; }
-.mn-demo[data-scene=algebra] .mn-fields button { font:500 14px/1 var(--sans); padding-inline:11px; }
+.mn-demo.has-models h1 { font-size:clamp(31px,3.1vw,45px); }
+.mn-demo.has-models .mn-copy { padding-block:14px 20px; }
+.mn-demo.has-models .mn-copy p { min-height:3.1em; }
+.mn-demo.has-models .mn-fields button { font:500 14px/1 var(--sans); padding-inline:11px; }
 @media(max-width:760px) {
-  .mn-demo[data-scene=algebra] .mn-visual { grid-row:3; }
-  .mn-demo[data-scene=algebra] h1 { font-size:clamp(24px,6.2vw,33px); }
-  .mn-demo[data-scene=algebra] .mn-fields button { padding-inline:7px; font-size:12px; }
-  .mn-demo[data-scene=algebra] .mn-models { gap:clamp(10px,4vw,20px); margin:0 0 8px; }
+  .mn-demo.has-models .mn-visual { grid-row:3; }
+  .mn-demo.has-models h1 { font-size:clamp(24px,6.2vw,33px); }
+  .mn-demo.has-models .mn-fields button { padding-inline:7px; font-size:12px; }
+  .mn-demo.has-models .mn-models { gap:clamp(10px,4vw,20px); margin:0 0 8px; }
   .mn-stage .mn-models button { font-size:clamp(12px,3.3vw,14px); }
-  .mn-demo[data-scene=algebra] { padding-top:10px; }
+  .mn-demo.has-models { padding-top:10px; }
   .mn-stage .mn-topics button { white-space:normal; text-wrap:balance; height:auto; min-height:40px; }
   .mn-topics { justify-content:flex-start; column-gap:clamp(10px,3.4vw,18px); }
-  [data-lang=en] .mn-topics [data-subject=algebra] { max-width:calc(100% - 103px - 6.8vw); text-align:left; }
-  [data-lang=en] .mn-demo[data-scene=algebra] h1 { text-wrap:balance; }
+  [data-lang=en] .mn-demo.has-models h1 { text-wrap:balance; }
 }
 
-@media (max-width:470px) {
-  [data-lang=en] .mn-topics [data-subject=algebra] { max-width:min(145px,calc(100% - 103px - 6.8vw)); }
+@media (max-width:470px), (min-width:700px) and (max-width:970px) {
+  [data-lang=en] .mn-topics button {
+    max-width:145px;
+    text-align:left;
+    white-space:normal;
+    text-wrap:balance;
+  }
+}
+@media (max-width:375px) {
+  [data-lang=en] .mn-topics { display:grid; grid-template-columns:max-content 1fr; }
+  [data-lang=en] .mn-topics button { justify-self:start; }
+  [data-lang=en] .mn-search { margin-left:0; width:100%; }
 }
 
 @media(max-width:760px) {
