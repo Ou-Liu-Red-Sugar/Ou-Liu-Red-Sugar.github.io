@@ -13,7 +13,8 @@ const labels = (cn,en) => zh ? cn : en;
 
 const scenes = {
   "k-theory": {
-    title: labels("K₀ 的群完备化","Group completion"),
+    heading: labels("从直和到 K₀","From direct sums to K₀"),
+    autoAdvance: true,
     prompt: labels([
       "域 k 上的有限维向量空间由维数分类。用一对自然数 (m, n) 记录两个空间，准备做减法。",
       "给两个空间各添一个相同的直和项。两维数一起增加，金线上的点都代表同一个形式差。",
@@ -78,6 +79,7 @@ const scenes = {
   },
   homotopy: {
     heading: labels("圆的纬悬","Suspending a circle"),
+    autoAdvance: true,
     prompt:labels([
       "把一个圆沿区间 I 拉开，得到圆柱面。上、下两个边界圆各有一种颜色。",
       "把上边界的所有点认作同一个点 N。圆柱面变成一个圆盘，另一端仍是圆。",
@@ -110,18 +112,11 @@ function mount(stage) {
   motionIcon(toggle);
   const controls = stage.querySelector(".mn-fields");
   const caption = stage.querySelector(".mn-caption");
-  const models = stage.querySelector(".mn-models");
-  const variants = [...models.querySelectorAll("button")];
-  const algebra = document.querySelector('[data-subject="algebra"]');
-  for(const button of variants) button.addEventListener("click",()=>{
-    algebra.dataset.model = button.dataset.model;
-    stage.dispatchEvent(new CustomEvent("notes:model",{bubbles:true}));
-  });
+  const modelGroups = [...stage.querySelectorAll("[data-models]")];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let current = "", config, index, running = !reduce.matches, visible = true;
   let yaw = -.6, tilt = .44, clock = 0, last = 0, frame = 0, drag;
   let previous = 0, transit = 0, start = 0, advanceAt = Infinity;
-  const progress = stage.querySelector(".mn-step-name");
   function resize() {
     const {width,height} = canvas.getBoundingClientRect();
     if (width < 2 || height < 2) return;
@@ -182,13 +177,11 @@ function mount(stage) {
   function setStep(i, animate=false, manual=false) {
     index = i;
     start = performance.now();
-    advanceAt = (config.title || current==="homotopy") && !manual && !reduce.matches ? start + 6100 : Infinity;
+    advanceAt = config.autoAdvance && !manual && !reduce.matches ? start + 6100 : Infinity;
     previous = transit;
     if (!animate || reduce.matches || current==="probability") transit = i;
     const instruction=Array.isArray(config.prompt)?config.prompt[i]:config.prompt;
     sceneText(stage.querySelector(".mn-copy p"), instruction);
-    progress.textContent = config.title ? config.title : "";
-    progress.hidden = !config.title;
     const formula=stage.querySelector(".mn-formula");
     formula.replaceChildren();
     if (!htmlMath(formula,config.formula[i])) formula.textContent=config.formula[i];
@@ -209,7 +202,9 @@ function mount(stage) {
   let overviewField="complex";
   function show(button) {
     const group = button.dataset.subject;
-    const model = group === "algebra" && (variants.find(b=>b.dataset.model===button.dataset.model) || variants[0]);
+    const models = modelGroups.find(list => list.dataset.models === group);
+    const variants = models ? [...models.querySelectorAll("[data-model]")] : [];
+    const model = variants.find(b => b.dataset.model === button.dataset.demo) || variants[0];
     const topic = model ? model.dataset.model : group;
     if (topic===current) return;
     current = topic;
@@ -236,10 +231,11 @@ function mount(stage) {
     }
     if (!config) { sync(); return; }
     stage.dataset.scene = group;
-    models.hidden = !model;
+    modelGroups.forEach(list => { list.hidden = list !== models; });
+    stage.classList.toggle("has-models", Boolean(models));
     variants.forEach(b=>b.setAttribute("aria-pressed",String(b===model)));
     stage.querySelector("h1").textContent = config.heading || button.textContent.trim();
-    caption.href = (model || button).dataset.note;
+    caption.href = model?.dataset.note || button.dataset.note;
     if (caption.pathname.endsWith(".pdf")) {
       caption.target="_blank";
       caption.rel="noopener";
@@ -264,7 +260,7 @@ function mount(stage) {
     resize();
   }
   document.addEventListener("notes:subject",event => show(event.detail));
-  toggle.addEventListener("click", () => { running=!running; advanceAt=running && (config.title || current==="homotopy") ? performance.now()+6100 : Infinity; sync(); });
+  toggle.addEventListener("click", () => { running=!running; advanceAt=running && config.autoAdvance ? performance.now()+6100 : Infinity; sync(); });
   canvas.addEventListener("pointerdown",e => {
     if (canvas.tabIndex < 0 || e.button || !e.isPrimary) return;
     canvas.setPointerCapture(e.pointerId);

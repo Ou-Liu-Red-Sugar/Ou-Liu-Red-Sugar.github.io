@@ -3,8 +3,16 @@ const zh = document.body.dataset.lang === "zh";
 function mountCatalogue(root) {
   const entry = new URL(location.href);
   const params = entry.searchParams;
-  // Old bookmarks should open the entire subject, with no invisible filters.
-  if (params.has("format")) {
+  // Keep both generations of suspension bookmarks on the same construction.
+  const oldSubject = params.get("subject");
+  if (oldSubject === "homotopy" || (oldSubject === "algebra" && params.get("demo") === "homotopy")) {
+    params.set("subject", "k-theory");
+    params.set("demo", "homotopy");
+  } else if (oldSubject === "categories") {
+    params.set("subject", "algebra");
+    params.set("demo", "pentagon");
+  }
+  if (params.has("format") || oldSubject !== params.get("subject")) {
     params.delete("format");
     history.replaceState(history.state, "", entry);
   }
@@ -42,12 +50,21 @@ function mountCatalogue(root) {
   window.addEventListener("hashchange",()=>{ if (location.hash==="#proofs") shelf.open=true; });
   let expanded=shelf.open;
   shelf.addEventListener("toggle",()=>{ if (!search.value.trim()) expanded=shelf.open; });
-  // Keep links to the former individual subjects usable.
-  const oldSubject = params.get("subject");
-  const group = ["homotopy","categories"].includes(oldSubject) ? "algebra" : oldSubject;
-  let subject = subjects.find(btn => btn.dataset.subject === group) || subjects[0];
-  const algebra = subjects.find(btn => btn.dataset.subject==="algebra");
-  if (algebra) algebra.dataset.model = oldSubject==="homotopy" ? "homotopy" : oldSubject==="categories" ? "pentagon" : params.get("demo") || "delta";
+  let subject = subjects.find(btn => btn.dataset.subject === params.get("subject")) || subjects[0];
+  // Each subject remembers its own construction. The first needs no URL parameter.
+  for (const list of root.querySelectorAll("[data-models]")) {
+    const owner = subjects.find(btn => btn.dataset.subject === list.dataset.models);
+    if (!owner) continue;
+    const choices = list.querySelectorAll("[data-model]");
+    for (const choice of choices) {
+      const value = choice === choices[0] ? "" : choice.dataset.model;
+      if (owner === subject && value === params.get("demo")) owner.dataset.demo = value;
+      choice.addEventListener("click", () => {
+        owner.dataset.demo = value;
+        apply();
+      });
+    }
+  }
   search.value = params.get("q") || "";
 
   function apply(updateURL = true) {
@@ -83,7 +100,7 @@ function mountCatalogue(root) {
         else next.searchParams.delete(key);
       }
       next.searchParams.delete("view");
-      if (subject.dataset.model && subject.dataset.model!=="delta") next.searchParams.set("demo",subject.dataset.model);
+      if (subject.dataset.demo) next.searchParams.set("demo",subject.dataset.demo);
       else next.searchParams.delete("demo");
       if (groups.some(group => "#" + group.id === next.hash)) next.hash = "";
       history.replaceState(history.state, "", next);
@@ -103,7 +120,6 @@ function mountCatalogue(root) {
     subject = btn;
     apply();
   }));
-  root.addEventListener("notes:model",()=>apply());
   search.addEventListener("input", () => apply());
   empty.querySelector("button").addEventListener("click", () => {
     subject = subjects[0];

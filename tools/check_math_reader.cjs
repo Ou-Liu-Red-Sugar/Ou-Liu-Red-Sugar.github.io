@@ -45,9 +45,38 @@ async function checkGuide(page, selector, count) {
   for (const [id, visible] of rows) assert.ok(visible, 'Missing instructions above ' + id);
 }
 
+async function checkSubjects(page, lang, width) {
+  const notes = '/' + lang + '/notes/';
+  const bookmark = width < 600 ? 'homotopy' : 'algebra&demo=homotopy';
+  await page.goto(new URL(notes + '?subject=' + bookmark, base).href);
+  await page.locator('.mn-switcher:visible').waitFor();
+  const selected = () => page.locator('.mn-models:visible [aria-pressed=true]').getAttribute('data-model');
+  const caption = () => page.locator('.mn-demo .mn-caption').getAttribute('href');
+  assert.equal(await selected(), 'homotopy');
+  assert.equal(await caption(), '/papers/notes/spectra-basic-ideas.pdf#page=13');
+  assert.equal(new URL(page.url()).search, '?subject=k-theory&demo=homotopy');
+  assert.match(await page.locator('.masthead-language').getAttribute('href'), /\?subject=k-theory&demo=homotopy$/);
+  const visible = await page.locator('.mn-item:visible h3 a').evaluateAll(links => links.map(a => a.pathname));
+  for (const slug of ['introduction-to-algebraic-k-theory', 'stable-doldkan-and-descent', 'from-trace-to-thh']) {
+    assert(visible.includes(notes + slug + '/'), slug);
+  }
+  assert(visible.includes('/papers/notes/' + (lang === 'zh' ? 'Motivic-zh.pdf' : 'Motivic.pdf')));
+  assert(!visible.includes(notes + 'basic-concepts-on-higher-algebra/'));
+  await page.locator('[data-subject=algebra]').click();
+  assert.equal(await selected(), 'delta');
+  assert.equal(await caption(), notes + 'basic-concepts-on-higher-algebra/#main-28');
+  assert(!await page.locator('[data-model=homotopy]').isVisible());
+  await page.locator('[data-subject=k-theory]').click();
+  assert.equal(await selected(), 'homotopy');
+  await page.locator('[data-model=k-theory]').click();
+  assert.equal(await caption(), notes + 'introduction-to-algebraic-k-theory/#k0-and-k1');
+  assert.equal(new URL(page.url()).search, '?subject=k-theory');
+}
+
 async function check(browser, lang, width) {
   const {page, errors} = await makeReader(browser, width);
   try {
+    await checkSubjects(page, lang, width);
     await page.goto(new URL('/' + lang + '/notes/from-binomial-trees-to-black-scholes/', base).href);
     await page.evaluate(() => MathJax.startup.promise.then(() => true));
     const melt = page.locator('.bsg-melt');
