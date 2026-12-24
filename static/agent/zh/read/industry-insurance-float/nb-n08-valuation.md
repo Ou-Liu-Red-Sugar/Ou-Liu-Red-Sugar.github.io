@@ -34,10 +34,10 @@ ROE 15.0%
 
 把这三道体检关串成一条研究主线，Agent 在分析任何一家财险或再保险公司时都可以按顺序排查：先翻 5–10 年历史综合成本率与 CAY ex-Cat 判断承保文化，再查往年准备金开发三角表排雷，接着核对投资资产久期、信用评级与巨灾最大可能损失（PML），最后用跨周期 ROE 和 BVPS 复利增速去衡量眼前的 `P/B` 倍数有没有留出安全边际。
 
-如果想把保险的资产负债表逻辑放回更广的跨行业财务框架中对照，可回到[《收入增长与市场预期》](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-fin-revenue)核对金融收入确认边界，或衔接[《三张财报与经营活动》](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/)继续打通现金流与资本投入分析。
+如果想把保险的资产负债表逻辑放回更广的跨行业财务框架中对照，可回到[《收入增长与市场预期》](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/#nb-d02-fin-revenue)核对金融收入确认边界，或衔接[《三张财报与经营活动》](https://ou-liu-redsugar.com/zh/notebook/three-financial-statements/)继续打通现金流与资本投入分析。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/#nb-n08-valuation) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/industry-insurance-float.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/industry-insurance-float.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/industry-insurance-float/#nb-n08-valuation) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/industry-insurance-float.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/industry-insurance-float.md)
 
 <!-- Generated from published notebook Markdown. -->

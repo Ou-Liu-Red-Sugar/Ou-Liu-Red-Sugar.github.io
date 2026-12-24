@@ -33,10 +33,10 @@ NB-P05 · 信用与尾部风险对冲 · 修订于 2026-11-27
 
 [^aqr-fastslow]: AQR Capital Management，[Tail Risk Hedging: Contrasting Put and Trend Strategies](https://www.aqr.com/Insights/Research/White-Papers/Tail-Risk-Hedging-Contrasting-Put-and-Trend-Strategies)，2020，对比直接买入深度虚值 Put 在极速闪崩与持续慢熊中的表现差异及长期保费损耗。
 
-[^credit-data]: [Yahoo Finance：SPY、HYG、LQD、TLT、BIL 与 VIX 历史行情](https://finance.yahoo.com/quote/HYG/history/)，2026-11-26 读取 2007-06-01 至 2026-01-09 共 4,683 个交易日的调整后收盘价与 VIX 收盘价。完整复算数列见[信用与尾部风险日频数据](https://ou-liu-red-sugar.github.io/notebook/credit-tail/credit-tail-daily.csv)。
+[^credit-data]: [Yahoo Finance：SPY、HYG、LQD、TLT、BIL 与 VIX 历史行情](https://finance.yahoo.com/quote/HYG/history/)，2026-11-26 读取 2007-06-01 至 2026-01-09 共 4,683 个交易日的调整后收盘价与 VIX 收盘价。完整复算数列见[信用与尾部风险日频数据](https://ou-liu-redsugar.com/notebook/credit-tail/credit-tail-daily.csv)。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/#nb-p05-tail-puts) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/credit-tail-risk-hedging.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/credit-tail-risk-hedging.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/credit-tail-risk-hedging/#nb-p05-tail-puts) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/credit-tail-risk-hedging.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/credit-tail-risk-hedging.md)
 
 <!-- Generated from published notebook Markdown. -->

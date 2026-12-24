@@ -42,7 +42,7 @@ NB-D07 · 技术创新与商业化 · 修订于 2026-11-29
 
 **点击切换晶圆制造与能源并网两类卡口。研究商业化节奏时，先找准不可跳过的物理慢变量，才能校准收入落地年份。**
 
-正是看清了电网扩容与新建电厂环评的漫长周期，超大规模云买方才会直接绕到存量核电站门口签长协——例如 Amazon（AMZN）与 Talen Energy（TLN）签署直连核电购电协议（PPA），真正看重的是现成并网容量带来的提前两年通电时间，远不止电价高低[^talen-ppa]（在设备供给端，Caterpillar（CAT）780 亿美元积压订单与 Cummins（CMI）81 亿美元动力系统剩余履约义务同样受交付排期与当地排放许可节奏约束；如[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)所述，多州环评趋严使 2028 年约 62.2 GW 数据中心电力管线中约 48% 面临延期风险，直接决定了算力变现的真实上限）。[^cat-10q]，[^cmi-10q]
+正是看清了电网扩容与新建电厂环评的漫长周期，超大规模云买方才会直接绕到存量核电站门口签长协——例如 Amazon（AMZN）与 Talen Energy（TLN）签署直连核电购电协议（PPA），真正看重的是现成并网容量带来的提前两年通电时间，远不止电价高低[^talen-ppa]（在设备供给端，Caterpillar（CAT）780 亿美元积压订单与 Cummins（CMI）81 亿美元动力系统剩余履约义务同样受交付排期与当地排放许可节奏约束；如[《需求、库存与产能周期》](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/)所述，多州环评趋严使 2028 年约 62.2 GW 数据中心电力管线中约 48% 面临延期风险，直接决定了算力变现的真实上限）。[^cat-10q]，[^cmi-10q]
 
 [^tsm-20f]: Taiwan Semiconductor Manufacturing Company Limited，[FY2025 Form 20-F](https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm)，先进制程节点良率学习曲线、新厂初期毛利率摊薄与 CoWoS 先进封装产能说明。
 
@@ -56,6 +56,6 @@ NB-D07 · 技术创新与商业化 · 修订于 2026-11-29
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/tech-innovation-commercialization/#nb-d07-yield-physical) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/tech-innovation-commercialization.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/tech-innovation-commercialization.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/tech-innovation-commercialization/#nb-d07-yield-physical) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/tech-innovation-commercialization.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/tech-innovation-commercialization.md)
 
 <!-- Generated from published notebook Markdown. -->

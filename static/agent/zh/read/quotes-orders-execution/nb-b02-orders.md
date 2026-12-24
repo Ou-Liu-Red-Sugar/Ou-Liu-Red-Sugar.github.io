@@ -142,6 +142,6 @@ NB-B02 · 报价、订单与实际成交 · 修订于 2026-11-28
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/#nb-b02-orders) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/quotes-orders-execution.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/quotes-orders-execution.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/quotes-orders-execution/#nb-b02-orders) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/quotes-orders-execution.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/quotes-orders-execution.md)
 
 <!-- Generated from published notebook Markdown. -->

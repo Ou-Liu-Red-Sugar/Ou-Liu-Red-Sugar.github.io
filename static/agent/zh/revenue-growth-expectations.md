@@ -4,23 +4,23 @@
 
 Entry: zh-revenue-growth-expectations | Node: NB-D02 | Language: zh | Editorial revision: 2026-11-28
 
-[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-growth-expectations.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
+[网页原文](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/revenue-growth-expectations.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
 ## 按节读取
 
-- [销量、净价与产品组合](https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-drivers.md)
-- [消费品与零售：销量与组合](https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-consumer-story.md)
-- [软件与云服务：新增客户与原有客户](https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-software-story.md)
-- [互联网平台与广告：交易与收费](https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-platform-story.md)
-- [半导体与硬件：交付量与产品结构](https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-semiconductor-story.md)
-- [工业设备与工程服务：订单与履约](https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-industrial-story.md)
-- [医药与医疗服务：采用与支付](https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-healthcare-story.md)
-- [银行、支付与保险：规模与收费](https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-finance-story.md)
-- [能源与原材料：销量、售价与服务](https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-energy-story.md)
-- [增长的期间与比较口径](https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-comparison.md)
-- [增长预期与事件报价](https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-expectations.md)
-- [股价对应的增长要求](https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-price-in.md)
-- [从增长到盈利](https://ou-liu-red-sugar.github.io/agent/zh/read/revenue-growth-expectations/nb-d02-next.md)
+- [销量、净价与产品组合](https://ou-liu-redsugar.com/agent/zh/read/revenue-growth-expectations/nb-d02-drivers.md)
+- [消费品与零售：销量与组合](https://ou-liu-redsugar.com/agent/zh/read/revenue-growth-expectations/nb-d02-consumer-story.md)
+- [软件与云服务：新增客户与原有客户](https://ou-liu-redsugar.com/agent/zh/read/revenue-growth-expectations/nb-d02-software-story.md)
+- [互联网平台与广告：交易与收费](https://ou-liu-redsugar.com/agent/zh/read/revenue-growth-expectations/nb-d02-platform-story.md)
+- [半导体与硬件：交付量与产品结构](https://ou-liu-redsugar.com/agent/zh/read/revenue-growth-expectations/nb-d02-semiconductor-story.md)
+- [工业设备与工程服务：订单与履约](https://ou-liu-redsugar.com/agent/zh/read/revenue-growth-expectations/nb-d02-industrial-story.md)
+- [医药与医疗服务：采用与支付](https://ou-liu-redsugar.com/agent/zh/read/revenue-growth-expectations/nb-d02-healthcare-story.md)
+- [银行、支付与保险：规模与收费](https://ou-liu-redsugar.com/agent/zh/read/revenue-growth-expectations/nb-d02-finance-story.md)
+- [能源与原材料：销量、售价与服务](https://ou-liu-redsugar.com/agent/zh/read/revenue-growth-expectations/nb-d02-energy-story.md)
+- [增长的期间与比较口径](https://ou-liu-redsugar.com/agent/zh/read/revenue-growth-expectations/nb-d02-comparison.md)
+- [增长预期与事件报价](https://ou-liu-redsugar.com/agent/zh/read/revenue-growth-expectations/nb-d02-expectations.md)
+- [股价对应的增长要求](https://ou-liu-redsugar.com/agent/zh/read/revenue-growth-expectations/nb-d02-price-in.md)
+- [从增长到盈利](https://ou-liu-redsugar.com/agent/zh/read/revenue-growth-expectations/nb-d02-next.md)
 
 单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
@@ -503,7 +503,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Shared notation and writing conventions
 数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+[Notation and units](https://ou-liu-redsugar.com/agent/zh/notation.md)
 
 ## Required readings and runtime protocol
 ```json
@@ -1125,7 +1125,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Related entries
-- [客户、产品与收费方式](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/)
-- [股票、公司与股价](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/)
-- [亏损、波动与持有能力](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)
-- [股东回报：分红、回购与增发](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/)
+- [客户、产品与收费方式](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/)
+- [股票、公司与股价](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/)
+- [亏损、波动与持有能力](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)
+- [股东回报：分红、回购与增发](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/)

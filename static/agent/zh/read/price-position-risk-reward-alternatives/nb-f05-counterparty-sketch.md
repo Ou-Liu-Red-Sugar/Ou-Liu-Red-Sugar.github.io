@@ -33,10 +33,10 @@ NB-F05 · 价格位置、Risk-Reward 与替代比较 · 修订于 2026-12-02
 
 **把“对面是不是因为制度限制在交易”先单列出来，既防把被动抛压错当成基本面坍塌，也防把主题拥挤错当成长期盈利护城河。**
 
-区分基本面分歧与结构性资金，直接决定接下来该问什么问题。如果卖方主要是因为某家公司处于重资本扩产期、当期自由现金流转负而触碰了某些基金的红线被迫卖出，只要资产负债表与融资窗口稳健，这种供给错位反而可能留出赔率；反之，如果卖方手里握着真实的客户流失或折旧悬崖线索，表面便宜的折扣就可能是估值陷阱。完整的反方钢人论证与序贯价差闭合，会在下一篇[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)展开。
+区分基本面分歧与结构性资金，直接决定接下来该问什么问题。如果卖方主要是因为某家公司处于重资本扩产期、当期自由现金流转负而触碰了某些基金的红线被迫卖出，只要资产负债表与融资窗口稳健，这种供给错位反而可能留出赔率；反之，如果卖方手里握着真实的客户流失或折旧悬崖线索，表面便宜的折扣就可能是估值陷阱。完整的反方钢人论证与序贯价差闭合，会在下一篇[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)展开。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/#nb-f05-counterparty-sketch) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/price-position-risk-reward-alternatives.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/price-position-risk-reward-alternatives.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/price-position-risk-reward-alternatives/#nb-f05-counterparty-sketch) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/price-position-risk-reward-alternatives.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/price-position-risk-reward-alternatives.md)
 
 <!-- Generated from published notebook Markdown. -->

@@ -58,6 +58,6 @@ RDDT 员工 RSU 的两条线：取得股份要经过授予奖励、完成服务�
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/stock-types-issuance-trading/#nb-b01-vesting) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/stock-types-issuance-trading.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/stock-types-issuance-trading.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/stock-types-issuance-trading/#nb-b01-vesting) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/stock-types-issuance-trading.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/stock-types-issuance-trading.md)
 
 <!-- Generated from published notebook Markdown. -->

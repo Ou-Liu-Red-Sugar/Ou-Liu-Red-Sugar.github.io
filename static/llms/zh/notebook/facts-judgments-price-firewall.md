@@ -2,13 +2,13 @@
 
 建立可核对事实、定量计算与显式判断的三层研究底稿，界定现价、市场共识与资金流进入估值分析的四条受控通道及“价格不进权重”原则，并说明为何用多路径加显式余量替代机械四档情景、用事后基本面价值复核替代股价回测。
 
-网页 / HTML: [事实、判断与“价格不进权重”](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)
+网页 / HTML: [事实、判断与“价格不进权重”](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-29
 
 财报季盘后同一份公告发出，股价常在几分钟内跳涨或重挫 10% 以上。面对同一段刚公布的营收、毛利率与资本开支，第一种做法是先盯住盘面涨跌，再用股价反推“市场一定知道了什么”，顺手下调或上调自己的信念；第二种做法先把截至研究日的一切申报与通话记录冻结成事实底稿，再独立对照经营假设与市场报价。[^finra-earnings]
 
-前文在[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)确立了“读清楚业务现在在哪里、市场现在押在哪条路径上”两个核心问题，在[《盈利质量与可比口径》](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)与[《资本配置、激励与每股结果》](https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/)完成了财务口径清洗与每股回报体检。要把大规模 Agent 研究接进组合决策，需要先将事实与判断拆成两本账，并把市场价格挡在路径权重之外。
+前文在[《Agent 时代的基本面投资》](https://ou-liu-redsugar.com/zh/notebook/investment-returns/)确立了“读清楚业务现在在哪里、市场现在押在哪条路径上”两个核心问题，在[《盈利质量与可比口径》](https://ou-liu-redsugar.com/zh/notebook/earnings-quality-comparability/)与[《资本配置、激励与每股结果》](https://ou-liu-redsugar.com/zh/notebook/capital-allocation-incentives-per-share/)完成了财务口径清洗与每股回报体检。要把大规模 Agent 研究接进组合决策，需要先将事实与判断拆成两本账，并把市场价格挡在路径权重之外。
 
 ## 事实、推断与判断的账本分层 {#nb-a05-layers}
 
@@ -57,9 +57,9 @@
 
 - **条件回报与位置反读**：拿到各路径终点价值后，现价作为分母计算条件回报并与短期国库券（`DTB3`）横向对比，同时标出市场正押注哪一段经营区间。[^fred-dtb3]
 - **共识世界覆盖检验**：用卖方一致预期反查现有路径是否漏掉了市场共识描绘的经营世界；若漏掉则按非价格逻辑补出分支，权重仍只看订单与产能证据。
-- **对手盘价差拆解**：现价与加权价值拉出明显裂口时，经[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)排查己方漏算，不拿现价或资金流本身挪动权重。
-- **折现率与再融资条款**：债市利差与股价经[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)进入折现率，并决定 Minsky 投机或庞氏型企业的新债票息与增发稀释股数。
-- **逆向选择异常跌幅冻结门（风控加锁）**：价格不进权重并不等于无视准公开先导信息。面对如卷一[《亏损、波动与持有能力》](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)中 Fiserv（FISV）相对行业 ETF 连续深跌的局面——当个股在缺乏同业共振下持续大幅跑输行业时，市场可能已提前一至两个季度嗅到财报尚未落地的经营恶化。此时应**暂停逆势加仓**、临时扩大未知余量 \(r\) 并启动渠道与客户非财报核查，待下一季原件证伪或证实后再动仓位。
+- **对手盘价差拆解**：现价与加权价值拉出明显裂口时，经[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)排查己方漏算，不拿现价或资金流本身挪动权重。
+- **折现率与再融资条款**：债市利差与股价经[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)进入折现率，并决定 Minsky 投机或庞氏型企业的新债票息与增发稀释股数。
+- **逆向选择异常跌幅冻结门（风控加锁）**：价格不进权重并不等于无视准公开先导信息。面对如卷一[《亏损、波动与持有能力》](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)中 Fiserv（FISV）相对行业 ETF 连续深跌的局面——当个股在缺乏同业共振下持续大幅跑输行业时，市场可能已提前一至两个季度嗅到财报尚未落地的经营恶化。此时应**暂停逆势加仓**、临时扩大未知余量 \(r\) 并启动渠道与客户非财报核查，待下一季原件证伪或证实后再动仓位。
 
 反身性例外边界：股价波动与债务融资窗口的隔离门
 
@@ -89,9 +89,9 @@
 
 ## 为什么不套固定情景模板，也不做股价回测 {#nb-a05-anti-preset}
 
-传统卖方报告习惯先摆好乐观、基准、悲观、极端（Bull / Base / Bear / Tail）四个对称抽屉，往往让“基准情景”不自觉地向当前股价靠拢，并用 5% 的尾部桶掩盖真实未知风险（四档模板的完整拆解与余量数学留到下篇[《业务路径、关键驱动与余量》](https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/)展开）。
+传统卖方报告习惯先摆好乐观、基准、悲观、极端（Bull / Base / Bear / Tail）四个对称抽屉，往往让“基准情景”不自觉地向当前股价靠拢，并用 5% 的尾部桶掩盖真实未知风险（四档模板的完整拆解与余量数学留到下篇[《业务路径、关键驱动与余量》](https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/)展开）。
 
-更贴合经营现实的做法，是从[《业务路径、关键驱动与余量》](https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/)出发，顺着具体业务瓶颈推演未来 1–3 年的几条演化路径，同时单列一项显式**余量** \(r\)，满足 \(\sum w_i + r = 1\)。路径权重度量当前冻结证据对不同经营世界线的支持分配，余量则坦率标明“哪些世界尚未被任何路径完整刻画”，不拿虚构的全知比例自欺欺人。
+更贴合经营现实的做法，是从[《业务路径、关键驱动与余量》](https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/)出发，顺着具体业务瓶颈推演未来 1–3 年的几条演化路径，同时单列一项显式**余量** \(r\)，满足 \(\sum w_i + r = 1\)。路径权重度量当前冻结证据对不同经营世界线的支持分配，余量则坦率标明“哪些世界尚未被任何路径完整刻画”，不拿虚构的全知比例自欺欺人。
 
 拒绝事后拟合股价回测，按事后基本面价值验证研究质量
 
@@ -133,11 +133,11 @@ T₁ 实际经营落地
 
 **点击切换视角。市场既对未来 1–3 年经营兑现高频重定价，也会在长久期成长股上把远期格局与利率变动一次性折回当下，路径是当下的推演而非算命；检验只能在真实经营数据落地后用事后基本面价值完成。**
 
-同样重要的一条边界是**拒绝事后调参的股价拟合回测**。拿过去十年的股价和财报反复调参，大脑和代码都会无意间偷看已经发生的宏观结局，把单一低利率时代有效的经验当成铁律；若要借助历史周期训练框架，只允许严格按财报公开提交日（`filing_date`）截断输入、屏蔽后续信息的**历史闭环基本面盲测**（详见卷七[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/#nb-j03-forward-review)）。日常研究则坚持前向冻结：先在当下写清路径、价值区间与改主意条件，等 1–3 年后实际财报落地，再把实际经营数字代回原来的估值结构，核对“当初那家公司按实际结果算到底值多少钱”，借此把误差归类为没问到、没搜到还是读了没想到。
+同样重要的一条边界是**拒绝事后调参的股价拟合回测**。拿过去十年的股价和财报反复调参，大脑和代码都会无意间偷看已经发生的宏观结局，把单一低利率时代有效的经验当成铁律；若要借助历史周期训练框架，只允许严格按财报公开提交日（`filing_date`）截断输入、屏蔽后续信息的**历史闭环基本面盲测**（详见卷七[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/#nb-j03-forward-review)）。日常研究则坚持前向冻结：先在当下写清路径、价值区间与改主意条件，等 1–3 年后实际财报落地，再把实际经营数字代回原来的估值结构，核对“当初那家公司按实际结果算到底值多少钱”，借此把误差归类为没问到、没搜到还是读了没想到。
 
 ## 财报落地后的真实边界校验 {#nb-a05-empirical}
 
-把防火墙规则放到 2026 年三季报后的两家真实公司上，可以直观看到边界如何运转。2026 年 11 月初，Amazon（AMZN）收盘价 250.69 美元，低于非价格经营证据推算的同日加权初稿 292.68 美元（下篇[《业务路径、关键驱动与余量》](https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/)补扣 10% 未知余量后的审定基准为 277.82 美元，依然高于同日现价）；同期 Caterpillar（CAT）收盘价 623.94 美元，显著高于其同日加权价值 340.20 美元。[^amzn-10q-26q3]，[^cat-10q-26q3]
+把防火墙规则放到 2026 年三季报后的两家真实公司上，可以直观看到边界如何运转。2026 年 11 月初，Amazon（AMZN）收盘价 250.69 美元，低于非价格经营证据推算的同日加权初稿 292.68 美元（下篇[《业务路径、关键驱动与余量》](https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/)补扣 10% 未知余量后的审定基准为 277.82 美元，依然高于同日现价）；同期 Caterpillar（CAT）收盘价 623.94 美元，显著高于其同日加权价值 340.20 美元。[^amzn-10q-26q3]，[^cat-10q-26q3]
 
 2026 Q3 财报后的防火墙隔离实证：AMZN 负价差 vs. CAT 正价差
 
@@ -171,7 +171,7 @@ T₁ 实际经营落地
 
 面对 41.99 美元的折价，对 AMZN 的基本面推演并不为了迎合盘面报价而下调路径权重，而是通过第三条通道进入对手盘拆解，同时将同一份 10-Q 披露的票据公允价值与二级市场收益率留在第四条通道核算资金成本。对称地，CAT 出现 283.74 美元正价差时，主题资金流与无价格上限回购均价也不得污染长周期权重，其余价差拆给带截止日的裁判信号与资金流读法。[^amzn-fy25]，[^amzn-10q-26q3]，[^cat-10q-26q3]
 
-当单家公司的事实底稿与跨公司上下游账目连成一体时，这套隔离原则还会延伸到卷七[《跨公司三表印证与产业链对账》](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/)与[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)；守住非价格证据防火墙后，接下来在[《业务路径、关键驱动与余量》](https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/)拆解如何从在手合同与物理瓶颈展开 1–3 年业务演化路径，并为未知风险保留显式余量。
+当单家公司的事实底稿与跨公司上下游账目连成一体时，这套隔离原则还会延伸到卷七[《跨公司三表印证与产业链对账》](https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/)与[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/)；守住非价格证据防火墙后，接下来在[《业务路径、关键驱动与余量》](https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/)拆解如何从在手合同与物理瓶颈展开 1–3 年业务演化路径，并为未知风险保留显式余量。
 
 [^finra-earnings]: FINRA，[What Is Earnings Season?](https://syndication.finra.org/content/what-earnings-season)，2026-09-23 查阅，关于季度财报披露与市场预期重估的说明。
 [^sec-regfd]: U.S. Securities and Exchange Commission，[Final Rule Release No. 33-7881：Selective Disclosure and Insider Trading（Regulation FD & Rule 10b5-1）](https://www.sec.gov/rules/final/33-7881.htm)，2000-08-15 发布。

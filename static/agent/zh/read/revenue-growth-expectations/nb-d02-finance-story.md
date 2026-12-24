@@ -2,7 +2,7 @@
 
 NB-D02 · 收入增长与市场预期 · 修订于 2026-11-28
 
-比较金融业务的收入增长，第一步是沿着前篇[资金规模与收入对照图](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-finance-flow)的边界，把**表内本金／支付流水／签单保费**同**损益表确认收入**的转换时间差对齐。2025 年三家龙头的真实转换桥摆在一起，就能看出为什么不能拿规模增速直接预测当季收入。[^jpm]，[^visa]，[^chubb]
+比较金融业务的收入增长，第一步是沿着前篇[资金规模与收入对照图](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-finance-flow)的边界，把**表内本金／支付流水／签单保费**同**损益表确认收入**的转换时间差对齐。2025 年三家龙头的真实转换桥摆在一起，就能看出为什么不能拿规模增速直接预测当季收入。[^jpm]，[^visa]，[^chubb]
 
 金融业收入增长：规模基数怎样落进损益表（2025）
 
@@ -34,7 +34,7 @@ Chubb：一张 10 月生效的 1,200 美元年单怎样跨年确认
 
 **点击切换银行、支付与财险视角（金额以美元计）。数据来自 JPM 2025 年报、V FY2025 10-K 与 CB 2025 年报及全年业绩公告。**
 
-三类金融账单里各藏着一个反直觉机制：银行在利率下行阶段，即便利息收入微降，只要存款与批发融资成本降得更快，净利息收入照样增长；支付网络的服务费按**上一季度**名义支付额计费，且大客户谈判拉高了客户激励（+14% 跑赢净收入 +11%），研究费率弹性时必须盯着激励占毛收入的比例；财险则因签单保费要沿 12 个月保障期逐月赚取，涨价周期里已赚保费往往滞后于签单增速。想进一步深挖保险浮存金、准备金释放与综合成本率拆解，可直接进入专题[《保险业：浮存金、综合成本率与准备金》](https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/#nb-n08-combined-ratio)。
+三类金融账单里各藏着一个反直觉机制：银行在利率下行阶段，即便利息收入微降，只要存款与批发融资成本降得更快，净利息收入照样增长；支付网络的服务费按**上一季度**名义支付额计费，且大客户谈判拉高了客户激励（+14% 跑赢净收入 +11%），研究费率弹性时必须盯着激励占毛收入的比例；财险则因签单保费要沿 12 个月保障期逐月赚取，涨价周期里已赚保费往往滞后于签单增速。想进一步深挖保险浮存金、准备金释放与综合成本率拆解，可直接进入专题[《保险业：浮存金、综合成本率与准备金》](https://ou-liu-redsugar.com/zh/notebook/industry-insurance-float/#nb-n08-combined-ratio)。
 
 [^jpm]: [JPMorgan Chase 2025 Annual Report & Form 10-K](https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/annualreport-2025.pdf)。2025 年度；集团 GAAP 利息收入 1,939.3→1,933.4 亿、利息支出 1,013.5→979.0 亿、净利息收入 925.8→954.4 亿美元（+3.1%）。
 
@@ -44,6 +44,6 @@ Chubb：一张 10 月生效的 1,200 美元年单怎样跨年确认
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-finance-story) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/revenue-growth-expectations.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/#nb-d02-finance-story) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/revenue-growth-expectations.md)
 
 <!-- Generated from published notebook Markdown. -->

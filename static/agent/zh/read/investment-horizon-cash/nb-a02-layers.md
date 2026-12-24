@@ -28,7 +28,7 @@ VOO 从 2015 年底约 157 美元上升到 2025 年底约 623 美元（调整后
 
 持有五年：横轴同样是买入日期，从 2015 年 12 月 30 日到 2020 年 12 月 31 日，2021 年以后买入的还不满五年。1,261 个买入日全部以上涨结束，最低是 2018 年 3 月 12 日 买入，+51.1%。
 
-**每个交易日算一次：在这天按调整后收盘价买入，取一年或五年后首个交易日的调整后收盘价比较，含分红，不计税费。[每日输入](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-daily.csv)。**
+**每个交易日算一次：在这天按调整后收盘价买入，取一年或五年后首个交易日的调整后收盘价比较，含分红，不计税费。[每日输入](https://ou-liu-redsugar.com/notebook/compounding/voo-daily.csv)。**
 
 这样一来，资金分层就有了具体的落脚点：近期支出和备用金放在能按时、按确定金额取回的地方，比如现金、存款，或到期日与付款日相匹配的短期国债；能够安心放上几年的钱，才适合投入股票和股票基金。
 
@@ -56,10 +56,10 @@ VOO 从 2015 年底约 157 美元上升到 2025 年底约 623 美元（调整后
 
 **圆点表示日期已经确定的付款，虚线表示随时可能发生的开支；时间轴不按比例。**
 
-[^voo-data]: [Yahoo Finance：VOO 历史行情](https://finance.yahoo.com/quote/VOO/history/)，读取于 2026-09-26，采用调整后收盘价（含分红与拆股调整）。2021-12-31、2022-12-30、2023-12-29、2025-12-31 的调整后收盘价分别为 409.54、335.11、423.32、623.34 美元；2022 年 1 月 3 日的高点与 10 月 12 日的低点分别为 412.05、311.01 美元，2023-12-13 回到 417.41 美元；2020 年 2 月 19 日与 3 月 23 日分别为 282.47、186.45 美元，8 月 10 日回到 282.90 美元。[每日输入](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-daily.csv)供复算。
+[^voo-data]: [Yahoo Finance：VOO 历史行情](https://finance.yahoo.com/quote/VOO/history/)，读取于 2026-09-26，采用调整后收盘价（含分红与拆股调整）。2021-12-31、2022-12-30、2023-12-29、2025-12-31 的调整后收盘价分别为 409.54、335.11、423.32、623.34 美元；2022 年 1 月 3 日的高点与 10 月 12 日的低点分别为 412.05、311.01 美元，2023-12-13 回到 417.41 美元；2020 年 2 月 19 日与 3 月 23 日分别为 282.47、186.45 美元，8 月 10 日回到 282.90 美元。[每日输入](https://ou-liu-redsugar.com/notebook/compounding/voo-daily.csv)供复算。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/#nb-a02-layers) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/investment-horizon-cash.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/investment-horizon-cash.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/#nb-a02-layers) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/investment-horizon-cash.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/investment-horizon-cash.md)
 
 <!-- Generated from published notebook Markdown. -->

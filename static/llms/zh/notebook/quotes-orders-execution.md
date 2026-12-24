@@ -2,11 +2,11 @@
 
 从 2015 年 8 月 24 日开盘几分钟里 IVV 的成交价出发，读懂报价、盘口与流动性，再看市价、限价和触发订单怎样决定成交，以及成交对手、交易成本和 T+1 交收。
 
-网页 / HTML: [报价、订单与实际成交](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/)
+网页 / HTML: [报价、订单与实际成交](https://ou-liu-redsugar.com/zh/notebook/quotes-orders-execution/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-28
 
-[《指数、基金与 ETF》](https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/#nb-v01-trading)里默认那 10,000 美元按一个价格买到了 VOO；真到下单那一刻，实际成交价取决于市场上此刻有谁愿意接手、愿意出什么价。2015 年 8 月 24 日美股开盘后几分钟里，同样跟踪 S&P 500 的 iShares Core S&P 500 ETF（IVV）成交价一度跌穿前日收盘 20% 以上，而按成分股实时价估算的 SPDR S&P 500 ETF Trust（SPY）净值最多只跌约 8%，9:43 左右 IVV 便恢复到与其他 S&P 500 产品一致的价位。[^aug24]
+[《指数、基金与 ETF》](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/#nb-v01-trading)里默认那 10,000 美元按一个价格买到了 VOO；真到下单那一刻，实际成交价取决于市场上此刻有谁愿意接手、愿意出什么价。2015 年 8 月 24 日美股开盘后几分钟里，同样跟踪 S&P 500 的 iShares Core S&P 500 ETF（IVV）成交价一度跌穿前日收盘 20% 以上，而按成分股实时价估算的 SPDR S&P 500 ETF Trust（SPY）净值最多只跌约 8%，9:43 左右 IVV 便恢复到与其他 S&P 500 产品一致的价位。[^aug24]
 
 同一组股票，开盘几分钟里的最低点
 
@@ -208,7 +208,7 @@ Last 只记录过去，定不了下一笔买卖的价格；8 月 24 日开盘前
 
 T+1 管的是交收日，与美股当日买卖的回转交易互不冲突；至于能否立刻动用未交收卖款买别的股票或提现，取决于账户类型与券商规则（现金账户用已交收资金当日买卖，与用未交收卖款买入新股并在付款交收前卖出，受不同付款限制；可交易余额与可提款余额也分别核算。本节仅指美国通常证券交易，其他市场按当地规则执行）。[^settlement]，[^cash-account]
 
-有了实际成交价、交易成本与资金交收起点，回报计算才算脚踏实地。下一篇[《复利、通胀与机会成本》](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/)接着看回报怎样跨年滚动，又要扣掉哪些购买力折损。
+有了实际成交价、交易成本与资金交收起点，回报计算才算脚踏实地。下一篇[《复利、通胀与机会成本》](https://ou-liu-redsugar.com/zh/notebook/compounding-inflation-opportunity-cost/)接着看回报怎样跨年滚动，又要扣掉哪些购买力折损。
 
 [^aug24]: SEC Division of Trading and Markets 分析与研究办公室工作人员，[Research Note: Equity Market Volatility on August 24, 2015](https://www.sec.gov/marketstructure/research/equity_market_volatility.pdf)，2015 年 12 月，PDF 第 1、3–5 页摘要（SPY 开盘与最低价、SPY 净值、开盘成交量与报价深度、市价单在 NYSE Arca 重新开盘竞价中的占比）与第 16 页（IVV 最低价及 9:43 前后恢复）。研究说明只提供数据，不对当天波动的原因作出结论。
 [^quotes]: [Nasdaq：Why Real-Time Data Matters When Trading Stocks](https://www.nasdaq.com/articles/why-real-time-data-matters-when-trading-stocks)，2024-03-25，Last、Bid、Ask、Size 和 Trading Volume。正文数值盘口为独立构造的简化模型。

@@ -2,11 +2,11 @@
 
 拆分总敞口与净敞口，用 WMT/TGT 与 KO/PEP 实测辨别美元中性与 beta 中性，再拆解卖空利息回扣、借券费、轧空与 2007 年量化因子拥挤踩踏。
 
-网页 / HTML: [股票多空与市场中性](https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/)
+网页 / HTML: [股票多空与市场中性](https://ou-liu-redsugar.com/zh/notebook/long-short-market-neutral/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-26
 
-[《投资组合：分散、多资产与风险制衡》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/)讨论的是用跨资产与衍生合约制衡宏观波动。如果我们的研究强项留在股票本身，既不想硬扛大盘熊市，又想把“好公司跑赢差公司”的判断兑现出来，对冲基金最常用的办法是把股票拆成多头与空头两边，组成**股票多空**（Long / Short Equity）乃至**市场中性**（Market Neutral）组合。
+[《投资组合：分散、多资产与风险制衡》](https://ou-liu-redsugar.com/zh/notebook/portfolio-diversification-hedging/)讨论的是用跨资产与衍生合约制衡宏观波动。如果我们的研究强项留在股票本身，既不想硬扛大盘熊市，又想把“好公司跑赢差公司”的判断兑现出来，对冲基金最常用的办法是把股票拆成多头与空头两边，组成**股票多空**（Long / Short Equity）乃至**市场中性**（Market Neutral）组合。
 
 2022 年美股 SPDR S&P 500 ETF Trust（SPY）全年下跌约 18.2%，可同属美国大型零售的 Walmart（WMT）几乎持平（−0.5%），Target（TGT）却跌去约 34.2%；同属饮料行业的 Coca-Cola（KO）上涨约 10.6%，PepsiCo（PEP）上涨约 6.8%。[^pair-data] 即使大盘一路向下，同行之间的相对强弱依然拉得很开。不过，一旦从纸面配对走进真实账户，股票多空马上会带出四件纯多头账户遇不到的事：**总敞口与净敞口的分离**、**美元中性与 beta／因子中性的差距**、**借券费与卖空利息回扣**，以及**轧空和高杠杆因子踩踏**。
 
@@ -49,7 +49,7 @@
 
 2022 年两组 1 比 1 美元中性配对实测对照：一、多 WMT 空 TGT：WMT 当年相对 SPY 的 beta 为 0.44、TGT 为 1.15，等金额配对后净 beta 达 −0.71，与 SPY 日相关性为 −0.430，100/100 配对年化波动率高达 39.9%（高于 SPY 的 24.2%）；虽然后验 2022 熊市里获得显著价差，但实际隐含重度做空大盘的负 beta 暴露。二、多 KO 空 PEP：KO 与 PEP 2022 年相对 SPY 的 beta 均为 0.49，等金额配对后净 beta 降至 0.00，与 SPY 日相关性仅 +0.003，配对年化波动率由各自约 19.6% 降至 11.2%，真正剥离大盘方向。
 
-**beta 满格按 1.50 绘制。WMT/TGT 与 KO/PEP 的事前 2021 年 beta 同样分别呈现错配（0.48 vs 0.88）与接近（0.56 vs 0.53）。[查看完整日频数据](https://ou-liu-red-sugar.github.io/notebook/market-neutral/pair-daily.csv)。**
+**beta 满格按 1.50 绘制。WMT/TGT 与 KO/PEP 的事前 2021 年 beta 同样分别呈现错配（0.48 vs 0.88）与接近（0.56 vs 0.53）。[查看完整日频数据](https://ou-liu-redsugar.com/notebook/market-neutral/pair-daily.csv)。**
 
 在“多 WMT／空 TGT”里，因为 TGT 相对大盘的敏感度远高于 WMT，等金额配对留下了 −0.71 的净 beta，配对年化波动高达 39.9%，比单买 SPY（24.2%）波动还大得多。要想把净 beta 压近零，两腿金额就不能 1∶1，得按各自 beta 倒数调整仓位。相比之下，“多 KO／空 PEP”两腿的 beta 原本就接近，1∶1 配对就把相对 SPY 的净 beta 压到了 0.00，2022 年熊市（SPY −18.2%）和 2024 年牛市（SPY +24.9%）里，KO 相对 PEP 的价差都分别走出正值（约 +3.8% 与 +16.5%，未扣借券与交易成本）（这里采用 Yahoo Finance 调整后收盘价计算 2021-12-31 至 2022-12-30 及 2023-12-29 至 2024-12-31 的总回报与日收益率线性回归，未再减同期无风险利率；2024 年 KO 含分红涨 8.9%、PEP 跌 7.6%。需要留意的是，历史 beta 会随公司经营状态变化，事前用 2021 年 beta 算出的中性比例在 2022 年仍会出现偏离）。[^pair-data]
 
@@ -107,17 +107,17 @@
 
 因此，对资金量不大的个人投资者来说，如果眼前找不到高把握的相对强弱机会、又不想承受大盘波动，**直接把风险仓位换成现金或超短期国债，往往就是成本最低、也最干净的市场中性策略**——它天然做到 Gross 0% / Net 0%，既没有借券费、分红补偿与轧空风险，在正利率环境里还能拿到短期无风险利息（低或负实际利率期则须计入现金购买力折损）。连 Stanley Druckenmiller 在 2026 年 11 月的 TomorrowX 峰会访谈里也直言，当未来 12 个月方向不明朗时，干脆先退出观望、让股票敞口基本归零（flat），把本金留到信号更清楚的时候。[^druck-2026]
 
-不过，空仓拿现金与“手里留着仓位”在心理与研究行为上截然不同。人在账户里放了真金白银以后，注意力往往会紧贴着持仓转，读财报、查上下游和盯价格变化都会更上心。Druckenmiller 在同一场访谈里谈到自己常用的“先买后研”（invest first, research later）习惯：当某个想法的逻辑和走势初步吸引他、手里往往还只掌握传统投资者所需信息的约 15% 时，就会先建一笔不算孤注一掷、但看错足以感到疼的初始仓位，再交由团队深挖两三周，决定加仓还是清仓。[^druck-2026] 这种做法把仓位当成督促深入研究的触发器；反过来看，一旦有了实际持仓，沉没成本与自我验证偏误（呼应[《亏损、波动与持有能力》](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)里的回本锚定）会让“发现看错后干脆认输”变得困难得多。如果借用小观察仓来保持跟踪敏感度，就需要把试错仓位放轻，并提前写好证伪退出条件，免得观察仓慢慢变成不肯割肉的套牢仓。
+不过，空仓拿现金与“手里留着仓位”在心理与研究行为上截然不同。人在账户里放了真金白银以后，注意力往往会紧贴着持仓转，读财报、查上下游和盯价格变化都会更上心。Druckenmiller 在同一场访谈里谈到自己常用的“先买后研”（invest first, research later）习惯：当某个想法的逻辑和走势初步吸引他、手里往往还只掌握传统投资者所需信息的约 15% 时，就会先建一笔不算孤注一掷、但看错足以感到疼的初始仓位，再交由团队深挖两三周，决定加仓还是清仓。[^druck-2026] 这种做法把仓位当成督促深入研究的触发器；反过来看，一旦有了实际持仓，沉没成本与自我验证偏误（呼应[《亏损、波动与持有能力》](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)里的回本锚定）会让“发现看错后干脆认输”变得困难得多。如果借用小观察仓来保持跟踪敏感度，就需要把试错仓位放轻，并提前写好证伪退出条件，免得观察仓慢慢变成不肯割肉的套牢仓。
 
 撇开高杠杆纯个股中性，股票多空与市场中性的框架对个人投资者仍有三条直接用处：
 
 1. **用 Gross、Net 与净 beta 体检账户**：除仓位百分比外，还要分清账户承受了多少大盘方向风险、多少总杠杆风险，以及多空配对后有没有暗藏负 beta 或单一风格暴露。
-2. **优先用宽基或行业工具做空头腿**：如果看好一家公司、只想剥离行业或大盘估值回落风险，与其直接融券做空高波动同行单股（面对高借券费与轧空），不如用行业 ETF 或股指期货（如 MES）抵销一部分共同暴露（留意做空行业 ETF 仍需承担借券费与股息补偿，且不同市场融券可及性悬殊，例如 A 股个人融券受限较多），具体保证金与盯市现金核算见[《保证金、对冲与期间现金》](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)。
+2. **优先用宽基或行业工具做空头腿**：如果看好一家公司、只想剥离行业或大盘估值回落风险，与其直接融券做空高波动同行单股（面对高借券费与轧空），不如用行业 ETF 或股指期货（如 MES）抵销一部分共同暴露（留意做空行业 ETF 仍需承担借券费与股息补偿，且不同市场融券可及性悬殊，例如 A 股个人融券受限较多），具体保证金与盯市现金核算见[《保证金、对冲与期间现金》](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/)。
 3. **拆解市面上的“中性”产品**：遇到标榜“低回撤、市场中性”的基金时，先核查四项指标——总敞口（Gross）开了几倍、是否做了行业与风格因子中性、历史收益里有多少来自高利率下的现金回扣，以及极端挤兑期风控怎样降杠杆。
 
-下一篇[《全球宏观与跨资产配置》](https://ou-liu-red-sugar.github.io/zh/notebook/global-macro-cross-asset/)将走出单一股票市场，看宏观基金如何在债券、外汇、商品与跨国股票之间表达判断，并辨认跨市场配置背后共享的底层风险。
+下一篇[《全球宏观与跨资产配置》](https://ou-liu-redsugar.com/zh/notebook/global-macro-cross-asset/)将走出单一股票市场，看宏观基金如何在债券、外汇、商品与跨国股票之间表达判断，并辨认跨市场配置背后共享的底层风险。
 
-[^pair-data]: [Yahoo Finance：SPY、WMT、TGT、KO、PEP 与 GME 历史行情](https://finance.yahoo.com/quote/SPY/history/)，2026-11-26 读取调整后收盘价（含分红与拆股调整）；GME 拆股前价格按 2022 年 7 月一拆四还原（2020-12-31 约 18.84 美元，2021-01-27 约 347.51 美元）。配对复算数列见[配对日频数据](https://ou-liu-red-sugar.github.io/notebook/market-neutral/pair-daily.csv)。
+[^pair-data]: [Yahoo Finance：SPY、WMT、TGT、KO、PEP 与 GME 历史行情](https://finance.yahoo.com/quote/SPY/history/)，2026-11-26 读取调整后收盘价（含分红与拆股调整）；GME 拆股前价格按 2022 年 7 月一拆四还原（2020-12-31 约 18.84 美元，2021-01-27 约 347.51 美元）。配对复算数列见[配对日频数据](https://ou-liu-redsugar.com/notebook/market-neutral/pair-daily.csv)。
 [^sec-short]: SEC Investor.gov，[Investor Bulletin: An Introduction to Short Sales](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-51)，2026-09-09 更新，借股卖出、分红补偿、保证金要求与无限亏损不对称性。
 [^finra-margin]: FINRA，[Know What Triggers a Margin Call](https://www.finra.org/investors/insights/margin-calls)，券商上调单股或板块 house 维持保证金及无须事先通知即可强平的规则。
 [^ibkr-int]: Interactive Brokers FAQ，[What is the difference between USD Debit Interest and USD Net Short Stock Interest?](https://www.interactivebrokers.com/support/faq/content/difference-between-usd-debit-interest-41559475)，卖空所得现金必须充当出借方抵押品、不可直接顶替新买单保证金，以及净融券利息的轧差列示。

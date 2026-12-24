@@ -10,9 +10,9 @@ NB-A01 · Agent 时代的基本面投资 · 修订于 2026-11-29
 
 **示意图，不对应某家公司的实际股价。公告以后的价格还会受到同期其他消息的影响。**
 
-把合同条款与二级市场定价合在一起看，还会碰上第二条硬约束——**风险收益守恒**。风险不会凭空消失，它只会在交易对手之间转移，或在不同代价形态之间切换：设备商拿到客户预付定金压低了垫资风险，电厂买方就要承担资金提前锁定与需求落空的风险；投资人想用做空或保险型期权合约截断股市大跌，平时就得付出融资利差、放弃一部分上涨空间，或持续支付保费损耗。既然公开共识已经按常态风险给出了常态回报，主动选股就没有必要到处出手，更适合走**宽漏斗、高拒绝率**的路子：借广谱研究淘汰掉绝大多数赔率平庸或已被充分计价的标的，只在基本面出现非共识拐点、且潜在回报足以同时覆盖经营风险、保护成本与交易税费摩擦时才下重注（关于组合层资本过关门槛与取舍见卷六[《从账户目标与研究到资本取舍》](https://ou-liu-red-sugar.github.io/zh/notebook/account-goals-capital-hurdles/)；不同回报口径的计算规则见[^returns]）。
+把合同条款与二级市场定价合在一起看，还会碰上第二条硬约束——**风险收益守恒**。风险不会凭空消失，它只会在交易对手之间转移，或在不同代价形态之间切换：设备商拿到客户预付定金压低了垫资风险，电厂买方就要承担资金提前锁定与需求落空的风险；投资人想用做空或保险型期权合约截断股市大跌，平时就得付出融资利差、放弃一部分上涨空间，或持续支付保费损耗。既然公开共识已经按常态风险给出了常态回报，主动选股就没有必要到处出手，更适合走**宽漏斗、高拒绝率**的路子：借广谱研究淘汰掉绝大多数赔率平庸或已被充分计价的标的，只在基本面出现非共识拐点、且潜在回报足以同时覆盖经营风险、保护成本与交易税费摩擦时才下重注（关于组合层资本过关门槛与取舍见卷六[《从账户目标与研究到资本取舍》](https://ou-liu-redsugar.com/zh/notebook/account-goals-capital-hurdles/)；不同回报口径的计算规则见[^returns]）。
 
-同样受制于风险收益守恒，账户防守不能靠全年不间断地买下跌保险硬扛——常态市场里偏贵的保费会持续侵蚀复利（实务中即全年滚动买入虚值看跌期权，在平静市场里持续支付隐含波动率溢价与时间价值损耗）。更克制的做法是把保护拆成两道防线：平时依靠不付持续权利金的仓位上限、SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等计息短债储备与稳健资产负债表抗震；等到上下游账目浮现裂痕且预期高度拥挤时，再按隐含波动率（IV）高低阶段性启用期权组合或期货空头，风险释放后及时撤防（两层防线的分工见下图，具体工具取舍见卷六[《组合共同暴露、共因上限与两层防线》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)、按需专题[《信用与尾部风险对冲》](https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/)、[《保证金、对冲与期间现金》](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)及[期权策略专题](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-G)）。[^bil]，[^aqr-puts]，[^universa-2020]
+同样受制于风险收益守恒，账户防守不能靠全年不间断地买下跌保险硬扛——常态市场里偏贵的保费会持续侵蚀复利（实务中即全年滚动买入虚值看跌期权，在平静市场里持续支付隐含波动率溢价与时间价值损耗）。更克制的做法是把保护拆成两道防线：平时依靠不付持续权利金的仓位上限、SPDR Bloomberg 1–3 Month T-Bill ETF（BIL）等计息短债储备与稳健资产负债表抗震；等到上下游账目浮现裂痕且预期高度拥挤时，再按隐含波动率（IV）高低阶段性启用期权组合或期货空头，风险释放后及时撤防（两层防线的分工见下图，具体工具取舍见卷六[《组合共同暴露、共因上限与两层防线》](https://ou-liu-redsugar.com/zh/notebook/portfolio-two-layer-protection/)、按需专题[《信用与尾部风险对冲》](https://ou-liu-redsugar.com/zh/notebook/credit-tail-risk-hedging/)、[《保证金、对冲与期间现金》](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/)及[期权策略专题](https://ou-liu-redsugar.com/zh/notebook/#topic-G)）。[^bil]，[^aqr-puts]，[^universa-2020]
 
 底层原则与两层组合防线
 
@@ -34,6 +34,6 @@ NB-A01 · Agent 时代的基本面投资 · 修订于 2026-11-29
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/#nb-a01-events) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/investment-returns.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/investment-returns.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/investment-returns/#nb-a01-events) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/investment-returns.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/investment-returns.md)
 
 <!-- Generated from published notebook Markdown. -->

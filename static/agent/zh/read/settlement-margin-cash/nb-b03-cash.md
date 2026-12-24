@@ -20,7 +20,7 @@ C 方案在上涨路径中的盯市结算与分部划转
 
 换到“先涨后跌”和“先跌后回升”，两条路径都以 VOO 下跌 5% 结束，其他股票、剩余期限和期权波动率的终点也保持相同。C 在两条路径的期末损益均约为 −4,122 美元，但先涨的路径中累计调入了约 5,328 美元，先跌的路径没有发生这项补入。终点结果相同，途中需要准备的钱仍然不同。
 
-如果要靠卖出股票补足现金，还得把[《报价、订单与实际成交》](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/)讲过的 T+1 交收时间算进去。若在本例报价所在的周五卖出 50 股 GOOGL，且之后没有额外假日，成交先确定约 17,190 美元价款，到周一才完成交收；这与当天买入后当天卖出的 T+0 回转交易不同，卖款何时能转入期货分部或银行，仍要结合账户的交收与付款安排（例如现金账户用已交收资金买入后当日卖出，与再拿未交收卖款买另一只证券并在付款资金交收前卖出，存在不同的付款条件；是否还有其他已交收资金也会影响判断。美国股票、ETF 和标准股票期权的通常交易交收按 T+1，期货盯市、期权行权及永续资金费分别依合约处理。图中的初始现金按各方案所需建仓交收已经完成的共同起点记录；此处单独说明之后调仓卖款的等待）。[^settlement]，[^cash-account]
+如果要靠卖出股票补足现金，还得把[《报价、订单与实际成交》](https://ou-liu-redsugar.com/zh/notebook/quotes-orders-execution/)讲过的 T+1 交收时间算进去。若在本例报价所在的周五卖出 50 股 GOOGL，且之后没有额外假日，成交先确定约 17,190 美元价款，到周一才完成交收；这与当天买入后当天卖出的 T+0 回转交易不同，卖款何时能转入期货分部或银行，仍要结合账户的交收与付款安排（例如现金账户用已交收资金买入后当日卖出，与再拿未交收卖款买另一只证券并在付款资金交收前卖出，存在不同的付款条件；是否还有其他已交收资金也会影响判断。美国股票、ETF 和标准股票期权的通常交易交收按 T+1，期货盯市、期权行权及永续资金费分别依合约处理。图中的初始现金按各方案所需建仓交收已经完成的共同起点记录；此处单独说明之后调仓卖款的等待）。[^settlement]，[^cash-account]
 
 [^settlement]: [SEC：T+1 Settlement](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin)；[OIC：The Impact of T+1 on Options](https://www.optionseducation.org/news/understanding-t-1-conversion)，美国通常证券交易的交收周期。
 
@@ -28,6 +28,6 @@ C 方案在上涨路径中的盯市结算与分部划转
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/#nb-b03-cash) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/settlement-margin-cash.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/settlement-margin-cash.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/#nb-b03-cash) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/settlement-margin-cash.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/settlement-margin-cash.md)
 
 <!-- Generated from published notebook Markdown. -->

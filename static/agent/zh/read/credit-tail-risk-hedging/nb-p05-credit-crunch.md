@@ -18,16 +18,16 @@ NB-P05 · 信用与尾部风险对冲 · 修订于 2026-11-27
 
 2022 加息慢熊：无系统性信用冻结、VIX 峰值 36.45、SPY 全年 −18.2%（最深 −24.1%）、HYG −11.0%、TLT −31.2%。
 
-**点击切换三类下跌窗口。利差极值参照 ICE BofA US High Yield OAS。[查看完整日频数据](https://ou-liu-red-sugar.github.io/notebook/credit-tail/credit-tail-daily.csv)。**
+**点击切换三类下跌窗口。利差极值参照 ICE BofA US High Yield OAS。[查看完整日频数据](https://ou-liu-redsugar.com/notebook/credit-tail/credit-tail-daily.csv)。**
 
 这三张卡片解释了为何信用与尾部保护的回报高度挑“跌法”。2008 年和 2020 年 3 月，市场同时遭遇信用利差飙升（2008 年从 2.41% 冲到 21.82%、2020 年 20 个交易日内从 4.18% 冲到 10.87%）和 VIX 冲破 80，连投资级企业债 LQD 都在 2020 年 3 月盘中一度跌近两成。[^credit-data]，[^fred-hyoas] 到了 2022 年，压垮估值的推手是无风险利率飙升，企业违约没有失控，VIX 全年最高收盘只到 36.45，信用久期更短的 HYG（−11.0%）反而比 TLT（−31.2%）跌得更浅。
 
 [^fred-hyoas]: ICE Data Indices / FRED，[ICE BofA US High Yield Index Option-Adjusted Spread（BAMLH0A0HYM2）](https://fred.stlouisfed.org/series/BAMLH0A0HYM2)，美国高收益企业债相对国债曲线的期权调整利差口径；全样本历史低点为 2007-06-01 的 2.41%，峰值分别为 2008-12-15 的 21.82% 与 2020-03-23 的 10.87%。
 
-[^credit-data]: [Yahoo Finance：SPY、HYG、LQD、TLT、BIL 与 VIX 历史行情](https://finance.yahoo.com/quote/HYG/history/)，2026-11-26 读取 2007-06-01 至 2026-01-09 共 4,683 个交易日的调整后收盘价与 VIX 收盘价。完整复算数列见[信用与尾部风险日频数据](https://ou-liu-red-sugar.github.io/notebook/credit-tail/credit-tail-daily.csv)。
+[^credit-data]: [Yahoo Finance：SPY、HYG、LQD、TLT、BIL 与 VIX 历史行情](https://finance.yahoo.com/quote/HYG/history/)，2026-11-26 读取 2007-06-01 至 2026-01-09 共 4,683 个交易日的调整后收盘价与 VIX 收盘价。完整复算数列见[信用与尾部风险日频数据](https://ou-liu-redsugar.com/notebook/credit-tail/credit-tail-daily.csv)。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/#nb-p05-credit-crunch) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/credit-tail-risk-hedging.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/credit-tail-risk-hedging.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/credit-tail-risk-hedging/#nb-p05-credit-crunch) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/credit-tail-risk-hedging.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/credit-tail-risk-hedging.md)
 
 <!-- Generated from published notebook Markdown. -->

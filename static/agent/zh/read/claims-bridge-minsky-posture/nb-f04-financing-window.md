@@ -73,6 +73,6 @@ CRWV 三态融资窗口传导链：筹资渠道、发行条款与非价格权重
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/#nb-f04-financing-window) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/claims-bridge-minsky-posture.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/claims-bridge-minsky-posture.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/#nb-f04-financing-window) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/claims-bridge-minsky-posture.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/claims-bridge-minsky-posture.md)
 
 <!-- Generated from published notebook Markdown. -->

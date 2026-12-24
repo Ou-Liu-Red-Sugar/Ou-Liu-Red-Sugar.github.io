@@ -2,9 +2,9 @@
 
 NB-D04 · 竞争、定价权与替代 · 修订于 2026-11-29
 
-上一篇[《成本结构与经营杠杆》](https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/)算过一笔敏感账：对一家均衡成本结构的公司，销量增长 10% 只能让营业利润增加 25%，而平均售价提高 10% 却能让营业利润跃升 50%；反过来，一旦上游原料涨价 10% 而无法向客户转嫁，薄利企业的利润便会大幅缩水。
+上一篇[《成本结构与经营杠杆》](https://ou-liu-redsugar.com/zh/notebook/cost-structure-operating-leverage/)算过一笔敏感账：对一家均衡成本结构的公司，销量增长 10% 只能让营业利润增加 25%，而平均售价提高 10% 却能让营业利润跃升 50%；反过来，一旦上游原料涨价 10% 而无法向客户转嫁，薄利企业的利润便会大幅缩水。
 
-企业究竟能不能提价、提价后客户会不会流失，答案不在它自己的利润表里，而在**客户手头有没有划算的第二选择**。承接[《客户、产品与收费方式》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/)，本篇顺着客户待完成的任务拆解全生命周期成本、切换摩擦与买方自研反制，并把周期紧缺带来的暴利同真正的长期定价权区分开来。
+企业究竟能不能提价、提价后客户会不会流失，答案不在它自己的利润表里，而在**客户手头有没有划算的第二选择**。承接[《客户、产品与收费方式》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/)，本篇顺着客户待完成的任务拆解全生命周期成本、切换摩擦与买方自研反制，并把周期紧缺带来的暴利同真正的长期定价权区分开来。
 
 客户采购一项产品或服务，图的是以可接受的代价完成一项具体经营任务，而非单为参数表买单——电厂买燃气轮机是为了稳定发出低度电成本的电力，医院买手术机器人是为了缩短住院天数与降低并发症，企业买云数据库是为了高并发不宕机。因此，供应商定价权的硬天花板，始终由客户眼里的**次优替代方案**决定。
 
@@ -58,6 +58,6 @@ NB-D04 · 竞争、定价权与替代 · 修订于 2026-11-29
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/competition-pricing-power-substitution/#nb-d04-job-tco) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/competition-pricing-power-substitution.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/competition-pricing-power-substitution.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/competition-pricing-power-substitution/#nb-d04-job-tco) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/competition-pricing-power-substitution.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/competition-pricing-power-substitution.md)
 
 <!-- Generated from published notebook Markdown. -->

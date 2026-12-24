@@ -20,10 +20,10 @@ NB-S02 · 股东回报：分红、回购与增发 · 修订于 2026-11-26
 
 算自己这笔投资一共赚了多少，得把持有期间收到的现金和期末手里股票的价值加在一起，再跟最初投进去的本金比。分红直接落进现金口袋，股息一到账通常就得算税；回购、增发和股权报酬则通过股数和每股价值的变化留在股价里，要等我们真正卖出股票那天，才变成落袋的盈亏。
 
-这些都是一家公司内部的资本动作。想同时持有许多家公司时，我们还可以借助指数规则和基金份额，下一篇[《指数、基金与 ETF》](https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/)从这里讲起。
+这些都是一家公司内部的资本动作。想同时持有许多家公司时，我们还可以借助指数规则和基金份额，下一篇[《指数、基金与 ETF》](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/)从这里讲起。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-holding-return) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/shareholder-returns-buybacks-issuance.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/shareholder-returns-buybacks-issuance.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-holding-return) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/shareholder-returns-buybacks-issuance.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/shareholder-returns-buybacks-issuance.md)
 
 <!-- Generated from published notebook Markdown. -->

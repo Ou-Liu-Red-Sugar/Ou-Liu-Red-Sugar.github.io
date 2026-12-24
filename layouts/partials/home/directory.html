@@ -25,10 +25,10 @@
       {{ if $zh }}投资学笔记{{ else }}Investing{{ end }}{{ $arrow }}
     </a>
     {{ with $route }}
-    <a class="home-entry-sub" data-desk-next href="#investment-notebook">{{ if $zh }}七卷与专题 · {{ .available_count }} 篇{{ else }}{{ .available_count }} notes · 中文{{ end }}</a>
+    <a class="home-entry-sub" data-desk-next href="#investment-notebook">{{ if $zh }}七卷与专题 · {{ .available_count }} 篇{{ else }}Chinese only{{ end }}</a>
     {{ with index .steps 0 }}
     <a class="home-entry-sub home-resume" hidden href="{{ .url }}" data-continue-reading="notebook">
-      {{ if $zh }}继续阅读{{ else }}Resume{{ end }}<span data-continue-title lang="zh"></span>
+      {{ if $zh }}继续阅读{{ else }}Resume in Chinese{{ end }}<span data-continue-title lang="zh"{{ if not $zh }} class="sr-only"{{ end }}></span>
     </a>
     {{ end }}
     {{ end }}

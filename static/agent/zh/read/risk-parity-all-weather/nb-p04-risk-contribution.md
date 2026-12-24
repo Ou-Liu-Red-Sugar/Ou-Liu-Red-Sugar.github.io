@@ -2,7 +2,7 @@
 
 NB-P04 · 风险平价与全天候配置 · 修订于 2026-11-26
 
-[《全球宏观与跨资产配置》](https://ou-liu-red-sugar.github.io/zh/notebook/global-macro-cross-asset/)讲的是主动判断利率、通胀和汇率周期，再挑干净的工具顺势下注。如果一家家族信托或长期资金明确**放弃预测下一阶段是衰退还是通胀**，只想靠资产本身的结构相互抵销，走出来的就是另一条机构路线：**风险平价**（Risk Parity）与**全天候配置**（All Weather）。
+[《全球宏观与跨资产配置》](https://ou-liu-redsugar.com/zh/notebook/global-macro-cross-asset/)讲的是主动判断利率、通胀和汇率周期，再挑干净的工具顺势下注。如果一家家族信托或长期资金明确**放弃预测下一阶段是衰退还是通胀**，只想靠资产本身的结构相互抵销，走出来的就是另一条机构路线：**风险平价**（Risk Parity）与**全天候配置**（All Weather）。
 
 这套方法从一条直觉起步：把 60% 资金放进股票、40% 放进国债，账面上像是稳妥的平衡组合，可因为股票的年化波动率常常是中长期国债的三倍左右，组合里超过九成的波动和亏损依然由股市决定。风险平价改按**风险贡献**分配资产权重，再通过温和杠杆把低波动组合的收益空间拉回合理水平——它把“要不要赌方向”换成了“能不能扛住相关性翻转和融资成本抬升”。
 
@@ -36,6 +36,6 @@ RC_i = w_i \frac{\partial \sigma_p}{\partial w_i} = \frac{w_i (\Sigma \mathbf{w}
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/risk-parity-all-weather/#nb-p04-risk-contribution) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/risk-parity-all-weather.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/risk-parity-all-weather.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/risk-parity-all-weather/#nb-p04-risk-contribution) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/risk-parity-all-weather.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/risk-parity-all-weather.md)
 
 <!-- Generated from published notebook Markdown. -->

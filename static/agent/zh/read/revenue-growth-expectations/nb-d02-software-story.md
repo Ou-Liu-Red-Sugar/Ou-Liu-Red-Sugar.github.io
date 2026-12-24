@@ -2,7 +2,7 @@
 
 NB-D02 · 收入增长与市场预期 · 修订于 2026-11-28
 
-软件与云服务的增长来自两头：新客户买进来了没有，老客户花得比去年多了没有。按席位收费的办公软件看付费许可与套餐升级（参考前篇[席位与用量双轨图](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-software-flow)），按用量计费的云数据平台则看同一群老客的实际消耗扩张。[^snow]，[^msft-fy26]
+软件与云服务的增长来自两头：新客户买进来了没有，老客户花得比去年多了没有。按席位收费的办公软件看付费许可与套餐升级（参考前篇[席位与用量双轨图](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-software-flow)），按用量计费的云数据平台则看同一群老客的实际消耗扩张。[^snow]，[^msft-fy26]
 
 软件与云服务：老客留存口径错位（SNOW）与席位／云分化（MSFT）
 
@@ -32,6 +32,6 @@ Snowflake（SNOW）的净收入留存率（NRR）125%，打包反映了选定老
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-software-story) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/revenue-growth-expectations.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/#nb-d02-software-story) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/revenue-growth-expectations.md)
 
 <!-- Generated from published notebook Markdown. -->

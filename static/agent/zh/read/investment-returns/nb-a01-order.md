@@ -16,6 +16,6 @@ NB-A01 · Agent 时代的基本面投资 · 修订于 2026-11-29
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/#nb-a01-order) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/investment-returns.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/investment-returns.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/investment-returns/#nb-a01-order) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/investment-returns.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/investment-returns.md)
 
 <!-- Generated from published notebook Markdown. -->

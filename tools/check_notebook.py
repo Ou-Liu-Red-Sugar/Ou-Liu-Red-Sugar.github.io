@@ -13,9 +13,9 @@ from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urljoin, urlsplit
+from site_origin import ORIGIN
 
 ROOT = Path(__file__).resolve().parents[1]
-ORIGIN = "https://ou-liu-red-sugar.github.io"
 COMPANY_KINDS = {"company", "research"}
 READABLE_KINDS = {"html_full_text", "pdf_full_text", "tex_full_text", "publisher_full_text",
                   "supplied_excerpt", "selected_chapters", "site_body", "site_full_text"}

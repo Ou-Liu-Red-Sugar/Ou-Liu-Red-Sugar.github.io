@@ -2,7 +2,7 @@
 
 NB-S01 · 股票、公司与股价 · 修订于 2026-11-26
 
-拆股和并股只改变同一家公司的股份单位，公司分拆改变的则是业务归属。2023 年，GE 的医疗业务以 GE HealthCare（GEHC）独立上市；2024 年，GE Vernova（GEV）也完成分拆，留下的航空业务以 GE Aerospace（GE）继续经营。原 GE 股东在两次分拆中都按方案取得了新公司的股份，[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/#nb-a01-business)里的设备业务就来自其中的 GEV。[^ge-spinoffs]
+拆股和并股只改变同一家公司的股份单位，公司分拆改变的则是业务归属。2023 年，GE 的医疗业务以 GE HealthCare（GEHC）独立上市；2024 年，GE Vernova（GEV）也完成分拆，留下的航空业务以 GE Aerospace（GE）继续经营。原 GE 股东在两次分拆中都按方案取得了新公司的股份，[《Agent 时代的基本面投资》](https://ou-liu-redsugar.com/zh/notebook/investment-returns/#nb-a01-business)里的设备业务就来自其中的 GEV。[^ge-spinoffs]
 
 一位原 GE 股东持有的公司
 
@@ -26,6 +26,6 @@ GEV 分拆
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/#nb-s01-separation) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/stocks-company-price.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/stocks-company-price.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/#nb-s01-separation) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/stocks-company-price.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/stocks-company-price.md)
 
 <!-- Generated from published notebook Markdown. -->

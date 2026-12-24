@@ -2,7 +2,7 @@
 
 NB-D02 · 收入增长与市场预期 · 修订于 2026-11-28
 
-拆消费品牌与零售商的收入变化，要先核对三条分界线：**批发与直营渠道**、**上游出货与终端动销**，以及**老店可比销售与新店／会费增量**。前篇[《消费品与零售》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-consumer-flow)已经拆开了 NKE 与 WMT 的收费结构，把它们拉进两期对比，差异立刻显现。[^nke]，[^ko-growth]，[^wmt]
+拆消费品牌与零售商的收入变化，要先核对三条分界线：**批发与直营渠道**、**上游出货与终端动销**，以及**老店可比销售与新店／会费增量**。前篇[《消费品与零售》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-consumer-flow)已经拆开了 NKE 与 WMT 的收费结构，把它们拉进两期对比，差异立刻显现。[^nke]，[^ko-growth]，[^wmt]
 
 消费品与零售：渠道量价、发货时点与老店拆解（2025）
 
@@ -55,6 +55,6 @@ WMT U.S. 净销售
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-consumer-story) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/revenue-growth-expectations.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/#nb-d02-consumer-story) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/revenue-growth-expectations.md)
 
 <!-- Generated from published notebook Markdown. -->

@@ -16,7 +16,7 @@ NB-P03 · 全球宏观与跨资产配置 · 修订于 2026-11-26
 2. **区分股票判断与汇率判断**：配置海外市场时，明确自己愿不愿意顺带押注当地货币兑美元走势；只看好本地企业盈利、不看好本币汇率时，留意是否存在成本合理的汇率对冲载体（如 DXJ 与 EWJ 的差别），同时算清远期利差方向。
 3. **用低杠杆跨资产与现金应对流动性拐点**：远离靠低波动和高杠杆堆出来的拥挤套息，在组合里保留真正低相关的短债、黄金、商品或长债制衡，遇到央行政策与市场流动性骤变时，手里才有不用低位割肉的余粮。
 
-下一篇[《风险平价与全天候配置》](https://ou-liu-red-sugar.github.io/zh/notebook/risk-parity-all-weather/)将把视野从“主动择时切换宏观仓位”转向另一套机构范式——放弃预测下一阶段是衰退还是通胀，改按各类资产的波动贡献去均摊风险预算。
+下一篇[《风险平价与全天候配置》](https://ou-liu-redsugar.com/zh/notebook/risk-parity-all-weather/)将把视野从“主动择时切换宏观仓位”转向另一套机构范式——放弃预测下一阶段是衰退还是通胀，改按各类资产的波动贡献去均摊风险预算。
 
 [^druck-losttree]: Stanley Druckenmiller，[Lost Tree Club 演讲与问答（2015 年 1 月）](https://www.danielscrivner.com/stanley-druckenmiller-rare-lost-tree-club-lecture/)，关于“向前看 18 个月”“推动大盘的是央行与流动性”及 1992 年做空英镑、做多德国马克案例的公开记录，2026-11-26 查阅。
 
@@ -28,6 +28,6 @@ NB-P03 · 全球宏观与跨资产配置 · 修订于 2026-11-26
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/global-macro-cross-asset/#nb-p03-discipline) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/global-macro-cross-asset.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/global-macro-cross-asset.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/global-macro-cross-asset/#nb-p03-discipline) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/global-macro-cross-asset.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/global-macro-cross-asset.md)
 
 <!-- Generated from published notebook Markdown. -->

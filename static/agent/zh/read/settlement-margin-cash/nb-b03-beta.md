@@ -11,7 +11,7 @@ NB-B03 · 保证金、对冲与期间现金 · 修订于 2026-11-26
 股票
 估计口径
 
-![AMZN与VOO的日超额收益散点；beta约1.43，R平方约0.278](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/beta-default.svg?v=20261126)
+![AMZN与VOO的日超额收益散点；beta约1.43，R平方约0.278](https://ou-liu-redsugar.com/notebook/portfolio-hedging/beta-default.svg?v=20261126)
 
 历史 beta1.43
 
@@ -59,7 +59,7 @@ r_i-r_f=\alpha_i+\beta_i(r_m-r_f)+\varepsilon_i.
 
 alpha 是这套模型里的截距，残差 \(\varepsilon_i\) 则保留当期尚未由前两项解释的变化。在上述一年日频样本中，GOOGL 的截距约为每日 0.115%，AMZN 约为每日 −0.022%。这些数值描述的是那段历史，不能直接拿来填未来每天的收益；看到 GOOGL 跑赢以后，Agent 还要回到经营和价格资料，辨认其来源以及当前价格已经反映了多少。
 
-若要将超额收益与整体波动一起比较，可以接回[《复利、通胀与机会成本》](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/)中的 Sharpe。同一日频口径下，用样本平均超额收益除以其标准差，AMZN 约为 0.031，GOOGL 约为 0.098；两项都是日频数值，尚未年化。beta 描述市场联动，alpha 概括模型调整后的平均表现，Sharpe 则使用总波动评价超额收益。[^performance]
+若要将超额收益与整体波动一起比较，可以接回[《复利、通胀与机会成本》](https://ou-liu-redsugar.com/zh/notebook/compounding-inflation-opportunity-cost/)中的 Sharpe。同一日频口径下，用样本平均超额收益除以其标准差，AMZN 约为 0.031，GOOGL 约为 0.098；两项都是日频数值，尚未年化。beta 描述市场联动，alpha 概括模型调整后的平均表现，Sharpe 则使用总波动评价超额收益。[^performance]
 
 beta 降低多少，还不能直接告诉我们总波动会减少多少。一年样本里，两只股票与 VOO 的回归 \(R^2\) 都在 0.28 左右，也就是这条市场回归解释了约 28% 的样本超额收益方差。即使在同一样本内按拟合结果完全抵销市场分量，仍会留下约 72% 的方差，换算成标准差，降幅大约只有 15%。所以，管理市场联动以后，个股仍可能保留相当大的波动：
 
@@ -85,6 +85,6 @@ beta 降低多少，还不能直接告诉我们总波动会减少多少。一年
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/#nb-b03-beta) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/settlement-margin-cash.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/settlement-margin-cash.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/#nb-b03-beta) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/settlement-margin-cash.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/settlement-margin-cash.md)
 
 <!-- Generated from published notebook Markdown. -->

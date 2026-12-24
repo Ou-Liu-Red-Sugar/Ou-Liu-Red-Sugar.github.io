@@ -37,6 +37,6 @@ GOOGL · 跨段落担保去重
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/#nb-j03-filing-dedup) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/forward-review-accounting-traps.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/forward-review-accounting-traps.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/#nb-j03-filing-dedup) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/forward-review-accounting-traps.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/forward-review-accounting-traps.md)
 
 <!-- Generated from published notebook Markdown. -->

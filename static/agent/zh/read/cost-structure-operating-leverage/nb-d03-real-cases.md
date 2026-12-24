@@ -78,6 +78,6 @@ COST 走了另一条路。它主动把商品加价压到极薄，占比近九成
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/#nb-d03-real-cases) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/cost-structure-operating-leverage.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/cost-structure-operating-leverage.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/cost-structure-operating-leverage/#nb-d03-real-cases) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/cost-structure-operating-leverage.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/cost-structure-operating-leverage.md)
 
 <!-- Generated from published notebook Markdown. -->

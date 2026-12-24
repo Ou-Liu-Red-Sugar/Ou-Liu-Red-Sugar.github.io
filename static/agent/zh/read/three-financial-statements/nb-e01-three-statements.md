@@ -2,7 +2,7 @@
 
 NB-E01 · 三张财报与经营活动 · 修订于 2026-12-08
 
-前两篇[《客户、产品与收费方式》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/)与[《收入增长与市场预期》](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/)把公司怎么收钱、收入怎样增长拆清了，下一个问题立刻落到账本上：像[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)里的 GE Vernova（GEV）燃气轮机订单，签单、交付确认收入与收到货款往往不在同一天；[《亏损、波动与持有能力》](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)里提到的 Microsoft（MSFT）在 2026 年 7 月 29 日就发了 **FY26 Q4** 财报，为何刚过七月就结束了“2026 财年”？
+前两篇[《客户、产品与收费方式》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/)与[《收入增长与市场预期》](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/)把公司怎么收钱、收入怎样增长拆清了，下一个问题立刻落到账本上：像[《Agent 时代的基本面投资》](https://ou-liu-redsugar.com/zh/notebook/investment-returns/)里的 GE Vernova（GEV）燃气轮机订单，签单、交付确认收入与收到货款往往不在同一天；[《亏损、波动与持有能力》](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)里提到的 Microsoft（MSFT）在 2026 年 7 月 29 日就发了 **FY26 Q4** 财报，为何刚过七月就结束了“2026 财年”？
 
 要读懂一家上市公司的全部财务数字，得把**利润表**（Income Statement）、**资产负债表**（Balance Sheet）和**现金流量表**（Cash Flow Statement）合在一起看。它们分别从权责成果、存量家底和现金流转三个机位，记录同一段经营活动。
 
@@ -53,6 +53,6 @@ CFO +20k · CFI −60k · CFF +145k
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/#nb-e01-three-statements) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/three-financial-statements.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/three-financial-statements.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/three-financial-statements/#nb-e01-three-statements) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/three-financial-statements.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/three-financial-statements.md)
 
 <!-- Generated from published notebook Markdown. -->

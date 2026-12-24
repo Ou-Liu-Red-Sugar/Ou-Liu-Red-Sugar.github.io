@@ -39,7 +39,7 @@ AI 基础设施资金链三环资金与信用回流图（2026 Q3 压力截面）
 
 **与 2001 年 CSCO 供应商融资历史闭环对照：主干流向上游确认收入，回流线标示的担保与循环投资一旦遇下游融资收缩，就会反向转为表内赔付与存货减值。**
 
-三环并置后，分散在十几份季报与宏观统计里的发债挤出、表外租约棘轮和上游担保回流便连成同一条传导链，直接提示组合层“哪些持仓正绑在同一根信用绳索上、何时需收紧共同暴露或评估阶段性对冲”。跨公司汇总的数据越多，附注重算与标签漏抓的风险也随之放大，主线收束篇[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)接着拆解口径排雷与前向复盘闭环。
+三环并置后，分散在十几份季报与宏观统计里的发债挤出、表外租约棘轮和上游担保回流便连成同一条传导链，直接提示组合层“哪些持仓正绑在同一根信用绳索上、何时需收紧共同暴露或评估阶段性对冲”。跨公司汇总的数据越多，附注重算与标签漏抓的风险也随之放大，主线收束篇[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/)接着拆解口径排雷与前向复盘闭环。
 
 [^csco-10k]: Cisco Systems, Inc.，[FY2001–FY2002 Form 10-K（SEC EDGAR 档案）](https://www.sec.gov/edgar/browse/?CIK=0000858877)，2001 财年第三季度 22.49 亿美元过剩存货减值、Cisco Systems Capital 供应商融资，以及 FY2001 至 FY2002 营收由 22,293 M 美元回落至 18,915 M 美元。
 
@@ -51,6 +51,6 @@ AI 基础设施资金链三环资金与信用回流图（2026 Q3 压力截面）
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/#nb-i02-ai-capex-study) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/cross-company-three-statements.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/cross-company-three-statements.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/#nb-i02-ai-capex-study) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/cross-company-three-statements.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/cross-company-three-statements.md)
 
 <!-- Generated from published notebook Markdown. -->

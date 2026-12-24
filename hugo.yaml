@@ -1,4 +1,4 @@
-baseURL: https://ou-liu-red-sugar.github.io/
+baseURL: https://ou-liu-redsugar.com/
 title: Ou Liu
 theme: PaperMod
 languageCode: en-us
@@ -38,7 +38,7 @@ params:
     enabled: true
     repo: Ou-Liu-Red-Sugar/Ou-Liu-Red-Sugar.github.io
     repoId: R_kgDOQt9h3w
-    publicBaseURL: https://ou-liu-red-sugar.github.io/
+    publicBaseURL: https://ou-liu-redsugar.com/
     category: Announcements
     categoryId: DIC_kwDOQt9h384DGD5i
   customCSS:

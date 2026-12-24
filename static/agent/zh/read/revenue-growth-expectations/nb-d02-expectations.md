@@ -16,7 +16,7 @@ MRVL FY2027 第一季度数据中心收入两项 Polymarket 门槛合约对照�
 
 这两组价格取自财报前一日同一时刻的历史成交序列，直观标出了门槛每抬高 0.5 亿美元时市场过线把握的衰减（观察时点为 2026-05-26 16:00:04 UTC 官方历史序列，未还原当时盘口买卖价差与深度，不视作可即时成交价；两道门槛可同时成立，并非互斥区间；结算按官方原始金额判定）。[^pm-history]
 
-![2026年3月5日MRVL给出公司展望，5月26日记录数据中心收入门槛的预测市场事前价格，5月27日报告实际收入18.327亿美元，两项门槛均未超过。](https://ou-liu-red-sugar.github.io/notebook/revenue-growth/mrvl-expectations.svg?v=20261126)
+![2026年3月5日MRVL给出公司展望，5月26日记录数据中心收入门槛的预测市场事前价格，5月27日报告实际收入18.327亿美元，两项门槛均未超过。](https://ou-liu-redsugar.com/notebook/revenue-growth/mrvl-expectations.svg?v=20261126)
 
 **先留档事前指引与事件报价，再与财报公布后的同口径实数对照。**
 
@@ -34,6 +34,6 @@ MRVL FY2027 第一季度数据中心收入两项 Polymarket 门槛合约对照�
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-expectations) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/revenue-growth-expectations.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/#nb-d02-expectations) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/revenue-growth-expectations.md)
 
 <!-- Generated from published notebook Markdown. -->

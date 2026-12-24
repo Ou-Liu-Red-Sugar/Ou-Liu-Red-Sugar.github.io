@@ -30,7 +30,7 @@ NB-S01 · 股票、公司与股价 · 修订于 2026-11-26
 
 证券权益的记录方式也在变化。比如美国证券存管机构 DTC 在 2025 年 12 月 11 日公布了一项代币化试点方案，提出用区块链上的代币记录和转移证券权益（本方案记录的是参与者对 DTC 托管证券的权益；底层证券仍登记在其名义持有人 Cede & Co. 名下，适用的法律框架不因记录形式改变）。理解这项方案时，我们仍要看代币记录的是谁对哪些证券的权益。[^dtc]
 
-同一家公司的股份还可能分成不同类别，附带不同的权利；公司发行新股和股东之间转手，资金的去向也不一样。下一篇[《股票的类型、发行与交易形式》](https://ou-liu-red-sugar.github.io/zh/notebook/stock-types-issuance-trading/)就从这些差别讲起。
+同一家公司的股份还可能分成不同类别，附带不同的权利；公司发行新股和股东之间转手，资金的去向也不一样。下一篇[《股票的类型、发行与交易形式》](https://ou-liu-redsugar.com/zh/notebook/stock-types-issuance-trading/)就从这些差别讲起。
 
 [^adr]: [SEC：Investor Bulletin—American Depositary Receipts](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-88)，2012-08-17，What is an ADR?。
 
@@ -42,6 +42,6 @@ NB-S01 · 股票、公司与股价 · 修订于 2026-11-26
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/#nb-s01-instruments) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/stocks-company-price.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/stocks-company-price.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/#nb-s01-instruments) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/stocks-company-price.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/stocks-company-price.md)
 
 <!-- Generated from published notebook Markdown. -->

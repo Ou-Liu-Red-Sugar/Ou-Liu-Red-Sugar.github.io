@@ -16,7 +16,7 @@ Coca-Cola（KO）FY2025（M 美元）：营收 47,941、合并净利润 13,137�
 
 反过来读 KO，GAAP 经营现金流比净利润低 57 亿美元，主因是在 2025 年一次性结清了 **60.69 亿美元**按并购后业绩表现追加结算的 fairlife 收购尾款（会计称或有对价）；对照资产负债表里“应付及应计费用”同步锐减近 69 亿美元便能确认，剔除这笔历史负债清偿后，全年自由现金流仍达 **113.65 亿美元**（Microsoft FY2026 经营现金流高出净利润 491.86 亿美元，主要加回项包括非现金折旧与摊销 385.34 亿、股权激励费用 124.05 亿、递延所得税 141.89 亿以及客户预付未实现收入净增 93.61 亿，同时扣减应收账款净增 127.37 亿与投资重估收益 110.47 亿；资产负债表上现金及等价物为 209.35 亿，另持短期投资 559.08 亿。Coca-Cola FY2025 资本开支仅 21.12 亿美元，资产负债表总负债 70,541 M 美元为流动负债 21,281 加长期债务 42,119、其他非流动负债 4,735 与递延税负债 2,406 之和，总权益 34,275 含少数股东权益 2,106）。[^ko-fy25]
 
-应收账款、存货、应付账款怎样吞吐短期资金，留到下一篇[《收入、回款与营运资本》](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/)专门展开；资本开支与折旧的时间差怎样改写利润和自由现金流，则由[《利润、资本开支与现金》](https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/)承接。
+应收账款、存货、应付账款怎样吞吐短期资金，留到下一篇[《收入、回款与营运资本》](https://ou-liu-redsugar.com/zh/notebook/revenue-collections-working-capital/)专门展开；资本开支与折旧的时间差怎样改写利润和自由现金流，则由[《利润、资本开支与现金》](https://ou-liu-redsugar.com/zh/notebook/profit-capex-cash/)承接。
 
 [^msft-fy26]: Microsoft Corporation，[FY2026 Q4 及全财年业绩公告（EX-99.1，同日提交 FY2026 Form 10-K）](https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm)，2026-07-29，截至 2026-06-30 的利润表、资产负债表与现金流量表原件。
 
@@ -24,6 +24,6 @@ Coca-Cola（KO）FY2025（M 美元）：营收 47,941、合并净利润 13,137�
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/#nb-e01-cash-flows) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/three-financial-statements.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/three-financial-statements.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/three-financial-statements/#nb-e01-cash-flows) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/three-financial-statements.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/three-financial-statements.md)
 
 <!-- Generated from published notebook Markdown. -->

@@ -2,7 +2,7 @@
 
 NB-D02 · 收入增长与市场预期 · 修订于 2026-11-28
 
-能源板块的收入增长常出现两极画面：上游资源商辛辛苦苦把产量拉高，只要油价掉头向下，报表收入照样缩水；中游管网即便客户输送量翻倍，账单也未必跟着翻倍。结合前篇[三条能源盈利曲线](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-energy-flow)，把 XOM 2025 年报与 KMI 旗下管输协议并列，原因一目了然。[^xom]，[^xom-10k]，[^kmi]，[^wic]
+能源板块的收入增长常出现两极画面：上游资源商辛辛苦苦把产量拉高，只要油价掉头向下，报表收入照样缩水；中游管网即便客户输送量翻倍，账单也未必跟着翻倍。结合前篇[三条能源盈利曲线](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-energy-flow)，把 XOM 2025 年报与 KMI 旗下管输协议并列，原因一目了然。[^xom]，[^xom-10k]，[^kmi]，[^wic]
 
 能源与原材料：油价弹性（XOM）vs 固定预留费托底（KMI WIC）
 
@@ -37,6 +37,6 @@ XOM 2025：产量上升盖不住油价走弱
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-energy-story) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/revenue-growth-expectations.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/#nb-d02-energy-story) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/revenue-growth-expectations.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/revenue-growth-expectations.md)
 
 <!-- Generated from published notebook Markdown. -->

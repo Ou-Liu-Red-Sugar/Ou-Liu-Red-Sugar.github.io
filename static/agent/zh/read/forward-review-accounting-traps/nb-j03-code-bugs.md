@@ -32,6 +32,6 @@ NB-J03 · 事前留档、口径排雷与前向基本面复盘 · 修订于 2026-
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/#nb-j03-code-bugs) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/forward-review-accounting-traps.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/forward-review-accounting-traps.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/#nb-j03-code-bugs) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/forward-review-accounting-traps.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/forward-review-accounting-traps.md)
 
 <!-- Generated from published notebook Markdown. -->

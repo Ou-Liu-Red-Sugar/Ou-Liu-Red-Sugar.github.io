@@ -4,7 +4,7 @@ NB-A05 · 事实、判断与“价格不进权重” · 修订于 2026-11-29
 
 财报季盘后同一份公告发出，股价常在几分钟内跳涨或重挫 10% 以上。面对同一段刚公布的营收、毛利率与资本开支，第一种做法是先盯住盘面涨跌，再用股价反推“市场一定知道了什么”，顺手下调或上调自己的信念；第二种做法先把截至研究日的一切申报与通话记录冻结成事实底稿，再独立对照经营假设与市场报价。[^finra-earnings]
 
-前文在[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)确立了“读清楚业务现在在哪里、市场现在押在哪条路径上”两个核心问题，在[《盈利质量与可比口径》](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)与[《资本配置、激励与每股结果》](https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/)完成了财务口径清洗与每股回报体检。要把大规模 Agent 研究接进组合决策，需要先将事实与判断拆成两本账，并把市场价格挡在路径权重之外。
+前文在[《Agent 时代的基本面投资》](https://ou-liu-redsugar.com/zh/notebook/investment-returns/)确立了“读清楚业务现在在哪里、市场现在押在哪条路径上”两个核心问题，在[《盈利质量与可比口径》](https://ou-liu-redsugar.com/zh/notebook/earnings-quality-comparability/)与[《资本配置、激励与每股结果》](https://ou-liu-redsugar.com/zh/notebook/capital-allocation-incentives-per-share/)完成了财务口径清洗与每股回报体检。要把大规模 Agent 研究接进组合决策，需要先将事实与判断拆成两本账，并把市场价格挡在路径权重之外。
 
 研究里最常见的问题，是把原始记录、推算结果和主观猜测揉进同一句话里。一旦后续新消息落地，读者根本分不清究竟是原始数据看错了、公式算错了，还是对竞争格局的判断错了。按信息性质把每一项输入拆进三层账本，能把可核查部分与可证伪部分彻底分开：
 
@@ -51,6 +51,6 @@ NB-A05 · 事实、判断与“价格不进权重” · 修订于 2026-11-29
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/#nb-a05-layers) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/facts-judgments-price-firewall.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/facts-judgments-price-firewall.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/#nb-a05-layers) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/facts-judgments-price-firewall.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/facts-judgments-price-firewall.md)
 
 <!-- Generated from published notebook Markdown. -->

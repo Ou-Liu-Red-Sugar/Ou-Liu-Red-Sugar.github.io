@@ -4,14 +4,14 @@
 
 Entry: zh-counterparty-analysis-firewall | Node: NB-F06 | Language: zh | Editorial revision: 2026-11-29
 
-[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/counterparty-analysis-firewall.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
+[网页原文](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/counterparty-analysis-firewall.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
 ## 按节读取
 
-- [为什么内部挑刺不够：对手盘钢人论证](https://ou-liu-red-sugar.github.io/agent/zh/read/counterparty-analysis-firewall/nb-f06-steelman.md)
-- [四步序贯价差拆解与反垃圾桶原则](https://ou-liu-red-sugar.github.io/agent/zh/read/counterparty-analysis-firewall/nb-f06-waterfall.md)
-- [独立原件复核、反身性检验与权重隔离](https://ou-liu-red-sugar.github.io/agent/zh/read/counterparty-analysis-firewall/nb-f06-referee-reflexivity.md)
-- [前向路径更新与到期基本面复盘](https://ou-liu-red-sugar.github.io/agent/zh/read/counterparty-analysis-firewall/nb-f06-forward-update.md)
+- [为什么内部挑刺不够：对手盘钢人论证](https://ou-liu-redsugar.com/agent/zh/read/counterparty-analysis-firewall/nb-f06-steelman.md)
+- [四步序贯价差拆解与反垃圾桶原则](https://ou-liu-redsugar.com/agent/zh/read/counterparty-analysis-firewall/nb-f06-waterfall.md)
+- [独立原件复核、反身性检验与权重隔离](https://ou-liu-redsugar.com/agent/zh/read/counterparty-analysis-firewall/nb-f06-referee-reflexivity.md)
+- [前向路径更新与到期基本面复盘](https://ou-liu-redsugar.com/agent/zh/read/counterparty-analysis-firewall/nb-f06-forward-update.md)
 
 单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
@@ -193,7 +193,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Shared notation and writing conventions
 数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+[Notation and units](https://ou-liu-redsugar.com/agent/zh/notation.md)
 
 ## Required readings and runtime protocol
 ```json
@@ -312,11 +312,11 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Related entries
-- [事实、判断与“价格不进权重”](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)
-- [索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)
-- [价格位置、Risk-Reward 与替代比较](https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/)
-- [从账户目标与研究到资本取舍](https://ou-liu-red-sugar.github.io/zh/notebook/account-goals-capital-hurdles/)
-- [组合再平衡、持续跟踪与复盘](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-rebalancing-tracking-review/)
-- [投资组合：分散、多资产与风险制衡](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/)
-- [保证金、对冲与期间现金](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)
-- [资本配置、激励与每股结果](https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/)
+- [事实、判断与“价格不进权重”](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)
+- [索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)
+- [价格位置、Risk-Reward 与替代比较](https://ou-liu-redsugar.com/zh/notebook/price-position-risk-reward-alternatives/)
+- [从账户目标与研究到资本取舍](https://ou-liu-redsugar.com/zh/notebook/account-goals-capital-hurdles/)
+- [组合再平衡、持续跟踪与复盘](https://ou-liu-redsugar.com/zh/notebook/portfolio-rebalancing-tracking-review/)
+- [投资组合：分散、多资产与风险制衡](https://ou-liu-redsugar.com/zh/notebook/portfolio-diversification-hedging/)
+- [保证金、对冲与期间现金](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/)
+- [资本配置、激励与每股结果](https://ou-liu-redsugar.com/zh/notebook/capital-allocation-incentives-per-share/)

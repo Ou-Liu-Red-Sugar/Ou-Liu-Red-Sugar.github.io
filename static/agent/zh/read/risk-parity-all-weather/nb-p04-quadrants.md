@@ -22,10 +22,10 @@ NB-P04 · 风险平价与全天候配置 · 修订于 2026-11-26
 
 [^tip-pros]: BlackRock iShares，[iShares TIPS Bond ETF（TIP）摘要招募说明书](https://www.sec.gov/Archives/edgar/data/1100663/000119312526081826/d191245d497k.htm)，SEC Form 497K（2026-02-27），年费率 0.18%，CPI 本金调整与实际利率久期风险说明。
 
-[^rp-data]: [Yahoo Finance：风险平价跨资产长周期历史行情](https://finance.yahoo.com/quote/IEF/history/)，2026-11-26 读取 2010-12-20 至 2026-01-09 共 3,787 个交易日的 SPY、IEF、TLT、TIP、GLD、DBC、BIL 及 2019-12-13 起的 RPAR 调整后收盘价。完整复算数列见[风险平价日频数据](https://ou-liu-red-sugar.github.io/notebook/risk-parity/risk-parity-daily.csv)。
+[^rp-data]: [Yahoo Finance：风险平价跨资产长周期历史行情](https://finance.yahoo.com/quote/IEF/history/)，2026-11-26 读取 2010-12-20 至 2026-01-09 共 3,787 个交易日的 SPY、IEF、TLT、TIP、GLD、DBC、BIL 及 2019-12-13 起的 RPAR 调整后收盘价。完整复算数列见[风险平价日频数据](https://ou-liu-redsugar.com/notebook/risk-parity/risk-parity-daily.csv)。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/risk-parity-all-weather/#nb-p04-quadrants) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/risk-parity-all-weather.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/risk-parity-all-weather.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/risk-parity-all-weather/#nb-p04-quadrants) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/risk-parity-all-weather.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/risk-parity-all-weather.md)
 
 <!-- Generated from published notebook Markdown. -->

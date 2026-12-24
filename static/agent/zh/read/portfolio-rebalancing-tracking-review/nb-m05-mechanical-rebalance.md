@@ -45,6 +45,6 @@ NB-M05 · 组合再平衡、持续跟踪与复盘 · 修订于 2026-12-02
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-rebalancing-tracking-review/#nb-m05-mechanical-rebalance) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/portfolio-rebalancing-tracking-review.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/portfolio-rebalancing-tracking-review.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/portfolio-rebalancing-tracking-review/#nb-m05-mechanical-rebalance) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/portfolio-rebalancing-tracking-review.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/portfolio-rebalancing-tracking-review.md)
 
 <!-- Generated from published notebook Markdown. -->

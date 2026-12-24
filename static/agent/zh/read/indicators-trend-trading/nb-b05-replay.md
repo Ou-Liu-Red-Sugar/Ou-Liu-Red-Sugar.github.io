@@ -30,7 +30,7 @@ NB-B05 · 指标与趋势交易 · 修订于 2026-11-26
 
 21 次买入，持仓 100 个交易日（共 251 个）；卖出的 21 笔中 6 笔盈利，1 次止损。账户 9,636.10 美元，−3.6%，最大回撤 −10.3%；一直持有 −17.5%，最大回撤 −23.3%。
 
-**SPY 收盘价，美元；账户 10,000 美元，每次进场用全部资金买入整股。浅色区间为持仓，绿色盈利、褐色亏损；虚线为止损价。“规则条件”副图中深色表示条件在当天收盘时成立：前三行同时深色时次日开盘买入，持仓中 VWAP 与 KDJ 两行同时变浅时次日开盘卖出。止损按止损价成交，跳空越过时按开盘价；计入分红，不计佣金、买卖价差和滑点。[逐笔记录](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-rule-trades.csv)。**
+**SPY 收盘价，美元；账户 10,000 美元，每次进场用全部资金买入整股。浅色区间为持仓，绿色盈利、褐色亏损；虚线为止损价。“规则条件”副图中深色表示条件在当天收盘时成立：前三行同时深色时次日开盘买入，持仓中 VWAP 与 KDJ 两行同时变浅时次日开盘卖出。止损按止损价成交，跳空越过时按开盘价；计入分红，不计佣金、买卖价差和滑点。[逐笔记录](https://ou-liu-redsugar.com/notebook/indicators/spy-rule-trades.csv)。**
 
 2026 年，规则一共买入 11 次，在 194 个交易日里持仓 58 天，已卖出的 10 笔中有 6 笔盈利；到 10 月 9 日账户余额为 10,846.38 美元，收益 8.5%，期间最大回撤只有 2.7%。同样 10,000 美元若在 1 月 2 日开盘买入 SPY 并一直持有，到 10 月 9 日收益达 13.8%，最大回撤 8.5%，落在 3 月 30 日。规则 2 月 5 日离场、直到 4 月 6 日才重新进场，确实躲开了 3 月那波急跌；可之后几轮上涨途中，规则因为 KDJ 和 VWAP 短暂转弱就提前卖出，行情很快又拉起来，结果只能花更高的价钱买回。
 
@@ -100,9 +100,9 @@ NB-B05 · 指标与趋势交易 · 修订于 2026-11-26
 
 从这张图一眼就能看出共同的取舍：四种规则都把最大回撤压浅了不少，在 2022 年的亏损也都远小于一直持有，可没有一种在下跌的一年里赚到钱，在上涨的一年里也全数跑输一直持有。更有意思的是，规则之间的名次随年份直接翻转——本文规则在 2026 年排第一，到了 2022 年反而垫底；只看 MACD 的写法恰恰倒了过来。最后一种写法吃亏在趋势判定偏慢上：它要求收盘站上向上倾斜的 20 日中轨，3 月底急跌之后，中轨要等到 4 月 13 日才重新拐头向上，规则因此拖到 4 月 14 日才以 687.69 美元进场；到了 8 月至 9 月横盘，布林带和 Keltner 通道一起收窄、未触发挤压，规则又把横盘误判成上涨，期间四次买入全部以亏损收尾。
 
-还有一点要记在心上：这些写法和参数，都是看过 2026 年这段行情以后才敲定的；为了写这一篇，我们在同一段数据上试过十来种组合。用更长历史检验技术交易规则的文献大多发现，只要剔除“从大量规则里挑优”带来的选择偏差，再扣掉交易成本，指数上的简单规则很难稳稳胜过一直持有；[^rules] 回测时试过的组合越多，挑出来的那一套只是碰巧贴合样本行情的可能性就越高。[^overfit] 这条规则拉长到更久的历史里表现如何，计入买卖价差、跳空滑点及各市场税费后还剩多少，在规则定稿之后的新行情里又能站住几分，留到[《量化交易》](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-B)继续检验。
+还有一点要记在心上：这些写法和参数，都是看过 2026 年这段行情以后才敲定的；为了写这一篇，我们在同一段数据上试过十来种组合。用更长历史检验技术交易规则的文献大多发现，只要剔除“从大量规则里挑优”带来的选择偏差，再扣掉交易成本，指数上的简单规则很难稳稳胜过一直持有；[^rules] 回测时试过的组合越多，挑出来的那一套只是碰巧贴合样本行情的可能性就越高。[^overfit] 这条规则拉长到更久的历史里表现如何，计入买卖价差、跳空滑点及各市场税费后还剩多少，在规则定稿之后的新行情里又能站住几分，留到[《量化交易》](https://ou-liu-redsugar.com/zh/notebook/#topic-B)继续检验。
 
-[^prices]: [Yahoo Finance：SPY 历史行情](https://finance.yahoo.com/quote/SPY/history/)，2020-01-02 至 2026-10-09 的日线开盘价、最高价、最低价、收盘价、成交量与分红，价格未按分红调整。指标从 2020 年 1 月 2 日起计算，正文采用 2022 年与 2026 年部分；[2026 年](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-2026-daily.csv)与 [2022 年](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-2022-daily.csv)的日线输入、指标与规则条件见数据表。
+[^prices]: [Yahoo Finance：SPY 历史行情](https://finance.yahoo.com/quote/SPY/history/)，2020-01-02 至 2026-10-09 的日线开盘价、最高价、最低价、收盘价、成交量与分红，价格未按分红调整。指标从 2020 年 1 月 2 日起计算，正文采用 2022 年与 2026 年部分；[2026 年](https://ou-liu-redsugar.com/notebook/indicators/spy-2026-daily.csv)与 [2022 年](https://ou-liu-redsugar.com/notebook/indicators/spy-2022-daily.csv)的日线输入、指标与规则条件见数据表。
 
 [^kl]: [Kaminski & Lo：When Do Stop-Loss Rules Stop Losses?](https://swopec.hhs.se/sifrwp/abs/sifrwp0063.htm)，工作论文摘要：随机游走下简单止损规则降低预期收益，存在动量时可能增加价值；[期刊版](https://ideas.repec.org/a/eee/finmar/v18y2014icp234-254.html)，Journal of Financial Markets，2014。
 
@@ -116,6 +116,6 @@ NB-B05 · 指标与趋势交易 · 修订于 2026-11-26
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/#nb-b05-replay) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/indicators-trend-trading.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/indicators-trend-trading.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/indicators-trend-trading/#nb-b05-replay) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/indicators-trend-trading.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/indicators-trend-trading.md)
 
 <!-- Generated from published notebook Markdown. -->

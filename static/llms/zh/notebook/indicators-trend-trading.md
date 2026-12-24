@@ -2,7 +2,7 @@
 
 把布林带、Keltner 通道、KDJ、MACD 与 VWAP 读作对多数参与者处境的观察，按观察角度与时间尺度组合成进场慢、离场快的规则，在 2026 年与 2022 年熊市中完整回放，并与一直持有比较。
 
-网页 / HTML: [指标与趋势交易](https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/)
+网页 / HTML: [指标与趋势交易](https://ou-liu-redsugar.com/zh/notebook/indicators-trend-trading/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-26
 
@@ -25,7 +25,7 @@ SPY 2026 年 1 月 2 日至 10 月 9 日的收盘价与布林带（20 日收盘�
 
 收盘价 中轨：20 日均值 上下轨：±2 倍标准差
 
-**① 3 月 6 日至 30 日六次收在下轨下方；② 4 月 14、15 日收在上轨之上，此后贴着上轨上行；③ 8 月 4、5 日收在上轨之上，随后横盘并回到中轨；④ 8 月底至 9 月，带宽为年内最窄。[查看数据](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-2026-daily.csv)。**
+**① 3 月 6 日至 30 日六次收在下轨下方；② 4 月 14、15 日收在上轨之上，此后贴着上轨上行；③ 8 月 4、5 日收在上轨之上，随后横盘并回到中轨；④ 8 月底至 9 月，带宽为年内最窄。[查看数据](https://ou-liu-redsugar.com/notebook/indicators/spy-2026-daily.csv)。**
 
 2026 年里，这条轨道的宽窄变化很大。1、2 月 SPY 在约 677 到 700 美元之间窄幅来回，带宽只有中轨的 2.4% 到 3.6%。3 月下跌时，收盘价先后六次跌到下轨下方（①），轨道随之张开，3 月 30 日带宽扩大到 9.0%。收在下轨外面并没有立刻换来反弹：下跌还在延续，大家一个月来习惯的价位天天往下挪，急着卖的人还没出清。
 
@@ -45,7 +45,7 @@ SPY 2026 年 1 月 2 日至 4 月 17 日的收盘价、布林带（20 日收盘�
 
 收盘价 布林带：20 日 ±2 倍标准差 Keltner 通道：20 日均线 ±1.5 倍 ATR
 
-**浅褐色区间是布林带完全落在 Keltner 通道之内的日子，常称为挤压：收盘价比日内常见的波幅更集中。2 月 6 日至 3 月 12 日的挤压结束时，价格向下离开。[查看数据](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-2026-daily.csv)。**
+**浅褐色区间是布林带完全落在 Keltner 通道之内的日子，常称为挤压：收盘价比日内常见的波幅更集中。2 月 6 日至 3 月 12 日的挤压结束时，价格向下离开。[查看数据](https://ou-liu-redsugar.com/notebook/indicators/spy-2026-daily.csv)。**
 
 2026 年 SPY 一共出现过三段挤压：1 月 30 日至 2 月 4 日、2 月 6 日至 3 月 12 日，以及 7 月 2 日至 8 日。最长的一段持续了 24 个交易日，直到 3 月 13 日才结束：当天 SPY 收在 662.29 美元、跌破布林带下轨，两周后就落到了 634.09 美元。挤压只告诉我们平衡僵持了多久，并没有预告打破平衡的方向；Schwab 的说明也指出，挤压之后价格既可能向上突破，也可能向下离开。[^squeeze] 另外，指标定义本身也会左右判断：8 月底到 9 月布林带虽是全年最窄的一段，可那时 ATR 也降到每天约 5.6 美元，Keltner 通道同步收窄，布林带始终没有缩进通道内部，按这条口径并不算出现挤压。
 
@@ -69,7 +69,7 @@ SPY 2026 年 3 月 2 日至 6 月 5 日收盘价与 KDJ（9，3，3）的 K、D 
 ① ② ③
 **K**  · **D**
 
-**方框是最近 9 个交易日的最高价与最低价。① 3 月 30 日收在区间底部，K 约 12；② 4 月 8 日至 5 月 15 日 K 几乎一直在 80 以上，5 月 14 日收在区间顶部；其间 4 月 21 日、28 日 K 两次在高位跌破 D（圆点），价格仍继续上涨；③ 5 月 15 日 K 跌破 D。[查看数据](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-2026-daily.csv)。**
+**方框是最近 9 个交易日的最高价与最低价。① 3 月 30 日收在区间底部，K 约 12；② 4 月 8 日至 5 月 15 日 K 几乎一直在 80 以上，5 月 14 日收在区间顶部；其间 4 月 21 日、28 日 K 两次在高位跌破 D（圆点），价格仍继续上涨；③ 5 月 15 日 K 跌破 D。[查看数据](https://ou-liu-redsugar.com/notebook/indicators/spy-2026-daily.csv)。**
 
 3 月 30 日，最近 9 个交易日的最高价是 3 月 18 日的 669.72 美元，最低价就是当天的 629.28 美元，631.97 美元的收盘几乎贴着区间底部，RSV 约为 6.7，K 也降到约 12（①）。这两周买入 SPY 的人，几乎全被套在收盘价上方。他们接下来怎么行动，取决于各自的资金和判断（一项基于七万多个券商账户的研究发现，个人投资者卖出的可能性随浮盈和浮亏变大而上升，在刚好回本的价位上并没有明显跳升）[^bdh]；KDJ 告诉我们的，是这群人此刻普遍处于亏损。
 
@@ -93,7 +93,7 @@ SPY 2026 年 3 月 2 日至 6 月 5 日收盘价、12 日与 26 日指数移动�
 -10 0 10 3 月 4 月 5 月
 **DIF**  · **DEA**  · 柱体
 
-**DIF 是 12 日均线减 26 日均线，DEA 是 DIF 的 9 日指数平均，柱体为两者之差的 2 倍。① 4 月 2 日金叉；② 4 月 13 日 DIF 回到 0 以上；③ 4 月 17 日柱体最长；④ 5 月 18 日死叉。[查看数据](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-2026-daily.csv)。**
+**DIF 是 12 日均线减 26 日均线，DEA 是 DIF 的 9 日指数平均，柱体为两者之差的 2 倍。① 4 月 2 日金叉；② 4 月 13 日 DIF 回到 0 以上；③ 4 月 17 日柱体最长；④ 5 月 18 日死叉。[查看数据](https://ou-liu-redsugar.com/notebook/indicators/spy-2026-daily.csv)。**
 
 3 月 30 日价格见底时，12 日均线比 26 日均线低 11.49 美元，DIF 落在年内最低。三个交易日后的 4 月 2 日，DIF 上穿 DEA 形成金叉（①），当天收盘 655.83 美元，已经比低点反弹了 3.8%。4 月 13 日 DIF 由负转正（②），近两三周的平均成交价重新站回五六周均价之上。柱体在 4 月 17 日拉到最长（③），随后逐步缩短，价格却照旧涨到 5 月 14 日——走势仍在抬升，只是斜率已经放缓。5 月 18 日 DIF 跌破 DEA（④），当天收盘 738.65 美元，只比 5 月 14 日高点低 1.3%，到了 6 月 2 日价格又创下新高。
 
@@ -111,7 +111,7 @@ SPY 两个交易日的五分钟收盘价与日内 VWAP，纵轴为相对当日�
 
 五分钟收盘价 VWAP：当日累计成交均价
 
-**VWAP 按每根五分钟 K 线最高价、最低价与收盘价的平均值乘以成交量累计计算，从 9:30 起算；纵轴为相对当日开盘价的涨跌。[查看数据](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-intraday-vwap.csv)。**
+**VWAP 按每根五分钟 K 线最高价、最低价与收盘价的平均值乘以成交量累计计算，从 9:30 起算；纵轴为相对当日开盘价的涨跌。[查看数据](https://ou-liu-redsugar.com/notebook/indicators/spy-intraday-vwap.csv)。**
 
 8 月 4 日，SPY 以 760.63 美元开盘，开盘那几分钟便是全天最低点，此后 78 根五分钟 K 线全部收在 VWAP 上方，收盘价高出当日均价约 2.3 美元——这一天买进的人，到收盘时平均都在盈利。反过来，9 月 23 日以 772.79 美元开盘，第一根五分钟 K 线就是全天最高点，78 根里只有 10:50 那一根收在 VWAP 之上；开盘买入的人到收盘亏了约 0.65%，当天整体买家同样处于浮亏（图中 VWAP 按每根五分钟 K 线的最高价、最低价与收盘价的平均值乘以成交量累计，与逐笔成交计算的结果略有差异；只计 9:30 到 16:00 的常规交易时段。五分钟数据的最后一根收盘价与日线的官方收盘价可能相差几美分，8 月 4 日、9 月 23 日的日线收盘分别为 771.33、767.81 美元）。[^intraday]后文的交易规则，就会把“收盘是否高于当天 VWAP”放进条件里。
 
@@ -153,7 +153,7 @@ SPY 收盘价与布林带，美元
 2. **离场**：持仓期间，某日收盘 K 跌破 D，同时收盘低于当天的 VWAP，下一个交易日开盘卖出。最近两周的买家和当天的买家同时转弱，就先撤出；之后进场条件再次满足，可以重新买入。
 3. **失效**：买入的同时挂出止损单，止损价是信号日及之前共 9 个交易日的最低价。价格跌破这里，最近两周买入的人就全部处于亏损，规则不再等收盘判断。
 
-第 1、2 条都在收盘后判定、次日开盘执行，因为收盘价和当天 VWAP 要等收盘才落定。隔夜开盘价和前一天收盘价之间常有落差，实际成交价未必就是看到信号时的价格。第 3 条挂的是止损市价单，价格触及止损位即转为市价单卖出；万一开盘直接跳空跌破止损价，成交价就会比止损价更低，具体订单机制见[《报价、订单与实际成交》](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/#nb-b02-orders)。[^stop] 平时规则只看日线收盘，只要没碰到止损价，盘中的上蹿下跳都不会触发买卖。
+第 1、2 条都在收盘后判定、次日开盘执行，因为收盘价和当天 VWAP 要等收盘才落定。隔夜开盘价和前一天收盘价之间常有落差，实际成交价未必就是看到信号时的价格。第 3 条挂的是止损市价单，价格触及止损位即转为市价单卖出；万一开盘直接跳空跌破止损价，成交价就会比止损价更低，具体订单机制见[《报价、订单与实际成交》](https://ou-liu-redsugar.com/zh/notebook/quotes-orders-execution/#nb-b02-orders)。[^stop] 平时规则只看日线收盘，只要没碰到止损价，盘中的上蹿下跳都不会触发买卖。
 
 每次都把全部资金投进去，判断失效时的亏损就会随止损距离宽窄而变。1 月 7 日以 692.19 美元买入 14 股，止损价 679.82 美元，触发止损会亏约 173 美元，占账户的 1.7%；4 月 6 日以 655.86 美元买入 15 股，止损价落在 3 月 30 日低点 629.28 美元，触发止损便会亏约 399 美元，占账户的 4.0%。也可以反过来先锁死单笔风险：定下每次失效最多亏账户的 1%，再用“可承受亏损÷（买入价－止损价）”倒推股数，这两笔就只能买 8 股和 3 股，仓位分别约占账户的 55% 和 20%（按这种仓位回放，2026 年账户最终增加约 1.1%，2022 年增加约 0.5%，最大回撤分别约为 1.1% 和 2.2%，代价是大部分资金长期闲置）。后面的回放仍按全部资金计算，方便和用同样本金一直持有 SPY 直接对照。
 
@@ -187,7 +187,7 @@ SPY 收盘价与布林带，美元
 
 21 次买入，持仓 100 个交易日（共 251 个）；卖出的 21 笔中 6 笔盈利，1 次止损。账户 9,636.10 美元，−3.6%，最大回撤 −10.3%；一直持有 −17.5%，最大回撤 −23.3%。
 
-**SPY 收盘价，美元；账户 10,000 美元，每次进场用全部资金买入整股。浅色区间为持仓，绿色盈利、褐色亏损；虚线为止损价。“规则条件”副图中深色表示条件在当天收盘时成立：前三行同时深色时次日开盘买入，持仓中 VWAP 与 KDJ 两行同时变浅时次日开盘卖出。止损按止损价成交，跳空越过时按开盘价；计入分红，不计佣金、买卖价差和滑点。[逐笔记录](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-rule-trades.csv)。**
+**SPY 收盘价，美元；账户 10,000 美元，每次进场用全部资金买入整股。浅色区间为持仓，绿色盈利、褐色亏损；虚线为止损价。“规则条件”副图中深色表示条件在当天收盘时成立：前三行同时深色时次日开盘买入，持仓中 VWAP 与 KDJ 两行同时变浅时次日开盘卖出。止损按止损价成交，跳空越过时按开盘价；计入分红，不计佣金、买卖价差和滑点。[逐笔记录](https://ou-liu-redsugar.com/notebook/indicators/spy-rule-trades.csv)。**
 
 2026 年，规则一共买入 11 次，在 194 个交易日里持仓 58 天，已卖出的 10 笔中有 6 笔盈利；到 10 月 9 日账户余额为 10,846.38 美元，收益 8.5%，期间最大回撤只有 2.7%。同样 10,000 美元若在 1 月 2 日开盘买入 SPY 并一直持有，到 10 月 9 日收益达 13.8%，最大回撤 8.5%，落在 3 月 30 日。规则 2 月 5 日离场、直到 4 月 6 日才重新进场，确实躲开了 3 月那波急跌；可之后几轮上涨途中，规则因为 KDJ 和 VWAP 短暂转弱就提前卖出，行情很快又拉起来，结果只能花更高的价钱买回。
 
@@ -257,10 +257,10 @@ SPY 收盘价与布林带，美元
 
 从这张图一眼就能看出共同的取舍：四种规则都把最大回撤压浅了不少，在 2022 年的亏损也都远小于一直持有，可没有一种在下跌的一年里赚到钱，在上涨的一年里也全数跑输一直持有。更有意思的是，规则之间的名次随年份直接翻转——本文规则在 2026 年排第一，到了 2022 年反而垫底；只看 MACD 的写法恰恰倒了过来。最后一种写法吃亏在趋势判定偏慢上：它要求收盘站上向上倾斜的 20 日中轨，3 月底急跌之后，中轨要等到 4 月 13 日才重新拐头向上，规则因此拖到 4 月 14 日才以 687.69 美元进场；到了 8 月至 9 月横盘，布林带和 Keltner 通道一起收窄、未触发挤压，规则又把横盘误判成上涨，期间四次买入全部以亏损收尾。
 
-还有一点要记在心上：这些写法和参数，都是看过 2026 年这段行情以后才敲定的；为了写这一篇，我们在同一段数据上试过十来种组合。用更长历史检验技术交易规则的文献大多发现，只要剔除“从大量规则里挑优”带来的选择偏差，再扣掉交易成本，指数上的简单规则很难稳稳胜过一直持有；[^rules] 回测时试过的组合越多，挑出来的那一套只是碰巧贴合样本行情的可能性就越高。[^overfit] 这条规则拉长到更久的历史里表现如何，计入买卖价差、跳空滑点及各市场税费后还剩多少，在规则定稿之后的新行情里又能站住几分，留到[《量化交易》](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-B)继续检验。
+还有一点要记在心上：这些写法和参数，都是看过 2026 年这段行情以后才敲定的；为了写这一篇，我们在同一段数据上试过十来种组合。用更长历史检验技术交易规则的文献大多发现，只要剔除“从大量规则里挑优”带来的选择偏差，再扣掉交易成本，指数上的简单规则很难稳稳胜过一直持有；[^rules] 回测时试过的组合越多，挑出来的那一套只是碰巧贴合样本行情的可能性就越高。[^overfit] 这条规则拉长到更久的历史里表现如何，计入买卖价差、跳空滑点及各市场税费后还剩多少，在规则定稿之后的新行情里又能站住几分，留到[《量化交易》](https://ou-liu-redsugar.com/zh/notebook/#topic-B)继续检验。
 
 [^spy]: [State Street：SPDR S&P 500 ETF Trust（SPY）](https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy)，基金目标为在扣除费用前，大致对应 S&P 500 指数的价格与收益表现。
-[^prices]: [Yahoo Finance：SPY 历史行情](https://finance.yahoo.com/quote/SPY/history/)，2020-01-02 至 2026-10-09 的日线开盘价、最高价、最低价、收盘价、成交量与分红，价格未按分红调整。指标从 2020 年 1 月 2 日起计算，正文采用 2022 年与 2026 年部分；[2026 年](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-2026-daily.csv)与 [2022 年](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-2022-daily.csv)的日线输入、指标与规则条件见数据表。
+[^prices]: [Yahoo Finance：SPY 历史行情](https://finance.yahoo.com/quote/SPY/history/)，2020-01-02 至 2026-10-09 的日线开盘价、最高价、最低价、收盘价、成交量与分红，价格未按分红调整。指标从 2020 年 1 月 2 日起计算，正文采用 2022 年与 2026 年部分；[2026 年](https://ou-liu-redsugar.com/notebook/indicators/spy-2026-daily.csv)与 [2022 年](https://ou-liu-redsugar.com/notebook/indicators/spy-2022-daily.csv)的日线输入、指标与规则条件见数据表。
 [^psych]: [Grinblatt & Han：Prospect Theory, Mental Accounting, and Momentum](https://ideas.repec.org/a/eee/jfinec/v78y2005i2p311-339.html)，Journal of Financial Economics，2005，持有人整体浮盈浮亏与动量；[Avramov, Kaplanski & Subrahmanyam：Moving Average Distance as a Predictor of Equity Returns](https://ideas.repec.org/a/wly/revfec/v39y2021i2p127-145.html)，Review of Financial Economics，2021，短期与长期均线的距离与股票的相对收益。
 [^bands]: [Fidelity：Bollinger Bands](https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/bollinger-bands)，Description、How this indicator works、Calculation；20 日简单均值加减 2 倍标准差，带宽收窄与扩大，以及强势趋势中价格贴着轨道运行的说明。
 [^kc]: [thinkorswim：KeltnerChannels](https://toslc.thinkorswim.com/center/reference/Tech-Indicators/studies-library/G-L/KeltnerChannels)，移动平均线上下加减 ATR 的若干倍，默认 2 倍，与布林带使用标准差的区别。
@@ -269,7 +269,7 @@ SPY 收盘价与布林带，美元
 [^bdh]: [Ben-David & Hirshleifer：Are Investors Really Reluctant to Realize Their Losses?](https://ideas.repec.org/a/oup/rfinst/v25y2012i8p2485-2532.html)，Review of Financial Studies，2012，1990—1996 年券商账户的卖出概率与浮盈浮亏。
 [^macd]: [Fidelity：MACD](https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/macd)，Description、How this indicator works、Calculation；12 日与 26 日指数均线之差、9 日信号线，以及区间行情中的来回信号。
 [^vwap]: [Charles Schwab：How to Use Volume-Weighted Indicators in Trading](https://www.schwab.com/learn/story/how-to-use-volume-weighted-indicators-trading)，2025-08-04，VWAP 的定义、按当日成交量加权的计算与开盘起算，以及机构交易员用它衡量大额订单的平均成交价。
-[^intraday]: [Yahoo Finance：SPY 行情图表](https://finance.yahoo.com/chart/SPY)，2026-08-04 与 2026-09-23 常规交易时段的五分钟 OHLCV，各 78 根，[日内输入与 VWAP](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-intraday-vwap.csv)；规则所用的日线 VWAP 由 2023-11-10 起的每小时 OHLCV 计算。时间为纽约时间。
+[^intraday]: [Yahoo Finance：SPY 行情图表](https://finance.yahoo.com/chart/SPY)，2026-08-04 与 2026-09-23 常规交易时段的五分钟 OHLCV，各 78 根，[日内输入与 VWAP](https://ou-liu-redsugar.com/notebook/indicators/spy-intraday-vwap.csv)；规则所用的日线 VWAP 由 2023-11-10 起的每小时 OHLCV 计算。时间为纽约时间。
 [^ghm]: [Goulding, Harvey & Mazzoleni：Momentum Turning Points](https://ideas.repec.org/a/eee/jfinec/v149y2023i3p378-406.html)，Journal of Financial Economics，2023，用快慢两种时间序列动量划分牛市、回调、熊市与反弹，以及混合快慢信号的组合。
 [^stop]: [SEC：Trading Basics](https://www.sec.gov/files/trading101basics.pdf)，2011-03，第 2 页，Stop 与 Stop-limit 的触发与成交区别。
 [^kl]: [Kaminski & Lo：When Do Stop-Loss Rules Stop Losses?](https://swopec.hhs.se/sifrwp/abs/sifrwp0063.htm)，工作论文摘要：随机游走下简单止损规则降低预期收益，存在动量时可能增加价值；[期刊版](https://ideas.repec.org/a/eee/finmar/v18y2014icp234-254.html)，Journal of Financial Markets，2014。

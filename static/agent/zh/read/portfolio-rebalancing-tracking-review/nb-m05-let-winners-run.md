@@ -41,9 +41,9 @@ META（FY22–24）：基本面升级（拐点赢家）
 
 **点击切换两类大涨对照与硬性退出红线。让赢家奔跑的前提是基本面中枢同步抬升且未破生存边界；一旦核心路标证伪则零妥协退出。**
 
-对照 Caterpillar（CAT）与先进制程等真正经历产能和订单上修的龙头，差异一目了然：当股价上涨只靠主题溢价拉高倍数、把未来两年的条件回报压到短期国债以下时，及时再平衡锁住利润并回补短债干粉，是在兑现纪律；[^cat-10q-26q3]，[^fred-dtb3] 相反，若持续攀升的客户预收款与产能利用率让企业内在价值中枢逐季上移（如 TSMC（TSM）长协与高毛利兑现阶段），守住赢家仓位并在行业账目出现过热拥挤时改用[《组合共同暴露、共因上限与两层防线》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)的警示期看跌价差或领口保护，才能真正吃到复利的长尾。[^tsm-q3]
+对照 Caterpillar（CAT）与先进制程等真正经历产能和订单上修的龙头，差异一目了然：当股价上涨只靠主题溢价拉高倍数、把未来两年的条件回报压到短期国债以下时，及时再平衡锁住利润并回补短债干粉，是在兑现纪律；[^cat-10q-26q3]，[^fred-dtb3] 相反，若持续攀升的客户预收款与产能利用率让企业内在价值中枢逐季上移（如 TSMC（TSM）长协与高毛利兑现阶段），守住赢家仓位并在行业账目出现过热拥挤时改用[《组合共同暴露、共因上限与两层防线》](https://ou-liu-redsugar.com/zh/notebook/portfolio-two-layer-protection/)的警示期看跌价差或领口保护，才能真正吃到复利的长尾。[^tsm-q3]
 
-另一端的**硬性退出纪律**同样不容讨价还价。呼应[《亏损、波动与持有能力》](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)对回本锚定的剖析，以及 Stanley Druckenmiller 反复强调的“看错逻辑立刻认赔离场”原则，[^druck-wizards]，[^druck-losttree] 一旦财报证实核心盈利前提崩塌（如 Amazon（AMZN）核心云利润率长期跌穿预设底线），或高杠杆标的在扣 CapEx 庞氏状态下撞上融资窗口关闭（如 CoreWeave（CRWV）被迫低价增发），此时应果断减仓或清仓，绝不靠买看跌期权替失效逻辑续命。
+另一端的**硬性退出纪律**同样不容讨价还价。呼应[《亏损、波动与持有能力》](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)对回本锚定的剖析，以及 Stanley Druckenmiller 反复强调的“看错逻辑立刻认赔离场”原则，[^druck-wizards]，[^druck-losttree] 一旦财报证实核心盈利前提崩塌（如 Amazon（AMZN）核心云利润率长期跌穿预设底线），或高杠杆标的在扣 CapEx 庞氏状态下撞上融资窗口关闭（如 CoreWeave（CRWV）被迫低价增发），此时应果断减仓或清仓，绝不靠买看跌期权替失效逻辑续命。
 
 历史上走完完整周期的拐点赢家正例，可以看 **Meta Platforms**（META）2022 至 2024 财年的经营跃迁：公司收紧费用并借助 AI 推荐提效，两年间营业利润翻倍有余、营业利润率由 24.8% 跃升至 **42.2%**，自由现金流与回购净缩股同步兑现（据 META FY2024 Form 10-K：FY2022–FY2024 营收由 116,609 M 增至 134,902 M 再至 164,501 M 美元；营业利润由 28,944 M 增至 46,751 M 再至 69,380 M 美元；经营现金流由 50,475 M 增至 91,328 M 美元，2024 年 FCF 达 52,103 M 美元；加权稀释股数由 2,702 M 稳步降至 2,614 M 股）。[^meta-10k-24] 若在 2023 年股价刚反弹 40% 时就机械触发再平衡卖光，就会错失随后由盈利驱动的主升段；只有当赢家市值涨破**单票或同周期生存上限**时，才启动**分档减仓阶梯**，并在应税账户里逐笔核算**税务锁仓效应（Tax Lock-in）**（实操可设超限 5 个百分点先减超额部分一半、保留核心仓位继续吃复利；换仓前确认新标的预期年化超额收益足以覆盖卖出浮盈旧仓当期缴纳的资本利得税拖拽）。[^amzn-10q-26q3]，[^crwv-10q-26q2]
 
@@ -65,6 +65,6 @@ META（FY22–24）：基本面升级（拐点赢家）
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-rebalancing-tracking-review/#nb-m05-let-winners-run) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/portfolio-rebalancing-tracking-review.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/portfolio-rebalancing-tracking-review.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/portfolio-rebalancing-tracking-review/#nb-m05-let-winners-run) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/portfolio-rebalancing-tracking-review.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/portfolio-rebalancing-tracking-review.md)
 
 <!-- Generated from published notebook Markdown. -->

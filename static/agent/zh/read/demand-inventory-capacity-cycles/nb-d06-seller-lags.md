@@ -4,7 +4,7 @@ NB-D06 · 需求、库存与产能周期 · 修订于 2026-11-29
 
 买方分批踩刹车后，紧缩冲击会沿“订单—排产—预收—交付”跨越 0 至 8 个季度逐层上传：短交期的 L1 整机组装 Dell Technologies（DELL）、Wiwynn（6669，台湾）与高价格弹性的 L3 存储 Nanya Technology（2408，台湾）、Micron Technology（MU）、SK hynix（000660，韩国）在 0–4 季率先降温；而 L2 芯片 NVIDIA（NVDA）、Broadcom（AVGO）、L4 光刻代工 ASML Holding（ASML）、TSMC（TSM）、Intel（INTC）及 L5 重型电力设备因积压深厚，买方砍单初季的 GAAP 营收往往仍在创新高。
 
-单家工业龙头内部的多业务周期错位还会掩盖真实拐点：Caterpillar（CAT）发电业务三季度增长 30% 并握有 780 亿美元积压，工程机械却面临四季度 16 亿美元经销商去库存[^cat-10q]；Cummins（CMI）动力系统手握 81 亿美元 RPO，同时承受北美重卡萎缩与零排放部门亏损[^cmi-10q]（多业务合并分析见[《分部、共同成本与合并》](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/)）。
+单家工业龙头内部的多业务周期错位还会掩盖真实拐点：Caterpillar（CAT）发电业务三季度增长 30% 并握有 780 亿美元积压，工程机械却面临四季度 16 亿美元经销商去库存[^cat-10q]；Cummins（CMI）动力系统手握 81 亿美元 RPO，同时承受北美重卡萎缩与零排放部门亏损[^cmi-10q]（多业务合并分析见[《分部、共同成本与合并》](https://ou-liu-redsugar.com/zh/notebook/segments-shared-costs-consolidation/)）。
 
 卖方五层传导时滞（0–8 季）：从整机与存储到光刻代工与电力交付
 
@@ -58,6 +58,6 @@ Q4 探底出清
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/#nb-d06-seller-lags) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/demand-inventory-capacity-cycles.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/demand-inventory-capacity-cycles.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/#nb-d06-seller-lags) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/demand-inventory-capacity-cycles.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/demand-inventory-capacity-cycles.md)
 
 <!-- Generated from published notebook Markdown. -->

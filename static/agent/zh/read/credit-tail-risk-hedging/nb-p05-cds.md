@@ -22,6 +22,6 @@ CDS 赔付之所以严格依赖标准合同，是因为历史上曾出现过围�
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/credit-tail-risk-hedging/#nb-p05-cds) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/credit-tail-risk-hedging.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/credit-tail-risk-hedging.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/credit-tail-risk-hedging/#nb-p05-cds) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/credit-tail-risk-hedging.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/credit-tail-risk-hedging.md)
 
 <!-- Generated from published notebook Markdown. -->

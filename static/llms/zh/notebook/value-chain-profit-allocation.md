@@ -2,7 +2,7 @@
 
 以 2026 年 AI 资本开支链条为例，拆解产业五层卡位如何分配利润池、客户预付款如何提前 1–4 季转移经营现金流，以及表外担保与厂商融资如何把下游高杠杆信用风险逆向回流到上游资产负债表。
 
-网页 / HTML: [上下游分工与利润分配](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)
+网页 / HTML: [上下游分工与利润分配](https://ou-liu-redsugar.com/zh/notebook/value-chain-profit-allocation/)
 
 语言 / Language: zh · 更新 / Revised: 2026-12-08
 
@@ -10,7 +10,7 @@
 
 这一历史闭环揭示了产业链研究的重心：单看一家公司财报很难辨明利润的持久度，须把上下游报表并排对齐。先用一笔 **100 元算力机房小账**建立直觉——假设买方花 100 元新建机房：其中 55 元买独占芯片（卖方拿走 30 元营业利润）、30 元买电力与机柜（卖方拿走 7 元）、15 元交给标准化组装厂（卖方只留 1 元）；若买方还提前打给设备厂 20 元订金（买方现金流出提前、卖方经营现金流 OCF 即前文所称 CFO 提前增厚），同时上游芯片商为了促成交易又替买方担保了 15 元机房租约，账面上的利润、现金流与信用风险便明显分了家。
 
-承接[《客户、产品与收费方式》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/)与[《成本结构与经营杠杆》](https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/)，下面以 CSCO 历史周期为镜，再把这套三表追踪框架放进 2026 年三季报截面的 AI 算力扩产链做当代压力检验（下游买方自由现金流转负的融资底线分析留到卷四[《债务、融资与现金低谷》](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/)与卷五[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)系统展开）。
+承接[《客户、产品与收费方式》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/)与[《成本结构与经营杠杆》](https://ou-liu-redsugar.com/zh/notebook/cost-structure-operating-leverage/)，下面以 CSCO 历史周期为镜，再把这套三表追踪框架放进 2026 年三季报截面的 AI 算力扩产链做当代压力检验（下游买方自由现金流转负的融资底线分析留到卷四[《债务、融资与现金低谷》](https://ou-liu-redsugar.com/zh/notebook/debt-financing-cash-troughs/)与卷五[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)系统展开）。
 
 ## 利润池为什么停在少数卡位 {#nb-d05-margin-pool}
 
@@ -114,7 +114,7 @@ TTM 递延流入 +47.96 亿
 
 比预付款时间错位更隐蔽的，是信用风险的逆向传导。常规理解里，上游卖方卖出高毛利芯片或设备后风险即告结束，下游买方背着负自由现金流去外部市场举债即可。但 CSCO 在 2001 年已经给出反例：当供应商为了维持订单增速亲自向高杠杆客户放贷或担保时，卖方实际上是在替自己兜底应收款。一旦算力基础设施的单体投资额跨越百亿乃至千亿美元、而部分云与模型客户尚未取得投资级信用评级，项目方与融资债权人往往拒绝独自承担租赁违约风险，转而要求最上游、资产负债表最干净的芯片供应商签下兜底合约。
 
-这种逆向回流首先走通了两条卖方通道：一是**表外租赁与残值担保**——NVDA 与 AVGO 报表正文几乎不见沉重有息债务（依 ASC 460，担保方签约初期通常仅按承担担保承诺本身的公允价值［准则称“待命义务”］确认少量表内负债，并视适用范围按 ASC 326-20 预期信用损失或 ASC 450-20 或有赔付同步评估，通常远低于潜在最大赔付额，见[三套账与表外边界](https://ou-liu-red-sugar.github.io/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-direction-three-books)），却在附注与 Form 8-K 合计签下约 1,515 亿美元表外担保敞口[^nvda-8k]，[^avgo-8k]，一旦下游利用率不及预期或非投资级（非 IG）租户违约即转为真实赔付；二是**厂商融资应收款膨胀**——DELL 旗下金融服务部门（DFS）向买方提供销售型租赁，交货当季照常确认整机收入与利润，现金却被锁进多年分期应收款并直接拖累当期 OCF[^dell-10q]。
+这种逆向回流首先走通了两条卖方通道：一是**表外租赁与残值担保**——NVDA 与 AVGO 报表正文几乎不见沉重有息债务（依 ASC 460，担保方签约初期通常仅按承担担保承诺本身的公允价值［准则称“待命义务”］确认少量表内负债，并视适用范围按 ASC 326-20 预期信用损失或 ASC 450-20 或有赔付同步评估，通常远低于潜在最大赔付额，见[三套账与表外边界](https://ou-liu-redsugar.com/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-direction-three-books)），却在附注与 Form 8-K 合计签下约 1,515 亿美元表外担保敞口[^nvda-8k]，[^avgo-8k]，一旦下游利用率不及预期或非投资级（非 IG）租户违约即转为真实赔付；二是**厂商融资应收款膨胀**——DELL 旗下金融服务部门（DFS）向买方提供销售型租赁，交货当季照常确认整机收入与利润，现金却被锁进多年分期应收款并直接拖累当期 OCF[^dell-10q]。
 
 信用风险回流双通道：表外租赁兜底与厂商融资／闭环投资
 
@@ -163,7 +163,7 @@ GOOGL：非重叠兜底
 
 **口径说明（金额单位：亿美元）：NVDA 取 FY27 Q2 10-Q 与 2026-08-17 8-K，AVGO 取 2026-10-27 8-K 与 FY26 Q3 10-Q，DELL 取 FY27 Q2 10-Q，AMZN 与 GOOGL 取 2026 Q3 10-Q。**
 
-第三条通道出现在买方与前沿模型实验室之间：买方以股权或可转债注资大模型公司，再签回多年云算力采购合约，形成投资与剩余履约义务（RPO）相互支撑的闭环[^amzn-10q]。即便是表内稳健的云厂商，也会通过信用衍生品与回购条款把部分电力和芯片风险留在表外；这些或有负债在企业索取权桥接与 Minsky 分级中的扣除方式，会在[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)进一步展开。
+第三条通道出现在买方与前沿模型实验室之间：买方以股权或可转债注资大模型公司，再签回多年云算力采购合约，形成投资与剩余履约义务（RPO）相互支撑的闭环[^amzn-10q]。即便是表内稳健的云厂商，也会通过信用衍生品与回购条款把部分电力和芯片风险留在表外；这些或有负债在企业索取权桥接与 Minsky 分级中的扣除方式，会在[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)进一步展开。
 
 对比表外担保与表内流动性时，容易在两个财报口径上失手。一是 XBRL 标签变更：NVDA 自 2025 年 10 月停用旧有价证券标签后，若只读现金及等价物会漏计流动有价债务证券[^nvda-10q]；二是附注跨表重复加总，例如把已包含子项的 MD&A 汇总金额与明细项再加一遍（以 NVDA 为例，FY27 Q2 现金及等价物 224.43 亿美元加流动有价债务证券 `DebtSecuritiesCurrent` 341.43 亿美元合计 565.86 亿美元，扣除 333.66 亿美元有息债务后净现金为 +232.20 亿美元，且另持有 427.83 亿美元有价股权投资；而 GOOGL 2026 Q3 MD&A 披露的 228 亿美元能源与硬件担保已包含 66 亿美元 TPU 担保，剔除重复后非重叠表外兜底应为 985 亿美元而非 1,051 亿美元）。
 
@@ -197,10 +197,10 @@ GOOGL：非重叠兜底
 
 结构性利润池与脆弱赊销之间的分水岭，同样需要预先写明可证伪触发条件：只要下游承租方凭商业化现金流跨过投资级门槛、卖方预收款随新产能落地平滑转化为收入，高利润卡位就属于真实溢价；反之，若关键租户信用恶化触发担保赔付事件，或厂商融资减值损失明显抬头，上游卖方就会遭遇跨周期反噬（在 2026 年样本中，可把 OpenAI 关联实体取得投资级评级从而终止 NVDA 1,050 亿美元担保视为正向证伪条件；负向边界则观察是否出现 Form 8-K 担保触发事件，或 DELL 金融应收款减值损失率突破 2% 且单期超 4.0 亿美元）。
 
-弄清利润、预收现金与信用兜底怎样在上下游企业间横向搬运之后，接下来需要回答时间维度的问题：当买方资本开支突然收手时，不同层级为什么不会在同一季度踩下刹车？这正是下一篇[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)以及[《跨公司三表印证与产业链对账》](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/)要接手追踪的跨期时滞与全景对账。
+弄清利润、预收现金与信用兜底怎样在上下游企业间横向搬运之后，接下来需要回答时间维度的问题：当买方资本开支突然收手时，不同层级为什么不会在同一季度踩下刹车？这正是下一篇[《需求、库存与产能周期》](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/)以及[《跨公司三表印证与产业链对账》](https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/)要接手追踪的跨期时滞与全景对账。
 
 [^googl-10q]: Alphabet Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm)，2026-10-29 提交，Note 4（1,305.0 亿美元未起租租赁）、Note 5（219.0 亿美元股权出资承诺）及 MD&A 数据中心、能源设备与 TPU 回购表外兜底披露。
-[^e02-wc]: 营运资金与预收款如何改变当期经营现金流的基础分录机制（卖方收订金记 Dr 银行存款 ／ Cr 合同负债，不增收入），见[《收入、回款与营运资本》](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/)与[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](https://ou-liu-red-sugar.github.io/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)；资本开支与自由现金流扣减见[《利润、资本开支与现金》](https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/)。
+[^e02-wc]: 营运资金与预收款如何改变当期经营现金流的基础分录机制（卖方收订金记 Dr 银行存款 ／ Cr 合同负债，不增收入），见[《收入、回款与营运资本》](https://ou-liu-redsugar.com/zh/notebook/revenue-collections-working-capital/)与[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](https://ou-liu-redsugar.com/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)；资本开支与自由现金流扣减见[《利润、资本开支与现金》](https://ou-liu-redsugar.com/zh/notebook/profit-capex-cash/)。
 [^tsm-6k]: Taiwan Semiconductor Manufacturing Company Limited，[2026 年 Q2 Form 6-K](https://www.sec.gov/Archives/edgar/data/1046179/000104617926000541/a2026q2consolidatedreport-.htm)，2026-08-14 提交，Note 20c（截至 2026-06-30 客户产能预付款 2,342.3 亿新台币及可协商退回或抵扣应收账款条款）。
 [^orcl-10q]: Oracle Corporation，[FY2027 Q1 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm)，2026-09-11 提交，现金流量表客户押金流入与未起租租赁披露。
 [^crwv-10q]: CoreWeave, Inc.，[2026 年 Q2 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm)，2026-08-12 提交，期末递延收入 96.92 亿美元与经营现金流构成。

@@ -18,7 +18,7 @@ SPY 2026 年 3 月 2 日至 6 月 5 日收盘价、12 日与 26 日指数移动�
 -10 0 10 3 月 4 月 5 月
 **DIF**  · **DEA**  · 柱体
 
-**DIF 是 12 日均线减 26 日均线，DEA 是 DIF 的 9 日指数平均，柱体为两者之差的 2 倍。① 4 月 2 日金叉；② 4 月 13 日 DIF 回到 0 以上；③ 4 月 17 日柱体最长；④ 5 月 18 日死叉。[查看数据](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-2026-daily.csv)。**
+**DIF 是 12 日均线减 26 日均线，DEA 是 DIF 的 9 日指数平均，柱体为两者之差的 2 倍。① 4 月 2 日金叉；② 4 月 13 日 DIF 回到 0 以上；③ 4 月 17 日柱体最长；④ 5 月 18 日死叉。[查看数据](https://ou-liu-redsugar.com/notebook/indicators/spy-2026-daily.csv)。**
 
 3 月 30 日价格见底时，12 日均线比 26 日均线低 11.49 美元，DIF 落在年内最低。三个交易日后的 4 月 2 日，DIF 上穿 DEA 形成金叉（①），当天收盘 655.83 美元，已经比低点反弹了 3.8%。4 月 13 日 DIF 由负转正（②），近两三周的平均成交价重新站回五六周均价之上。柱体在 4 月 17 日拉到最长（③），随后逐步缩短，价格却照旧涨到 5 月 14 日——走势仍在抬升，只是斜率已经放缓。5 月 18 日 DIF 跌破 DEA（④），当天收盘 738.65 美元，只比 5 月 14 日高点低 1.3%，到了 6 月 2 日价格又创下新高。
 
@@ -28,6 +28,6 @@ SPY 2026 年 3 月 2 日至 6 月 5 日收盘价、12 日与 26 日指数移动�
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/#nb-b05-macd) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/indicators-trend-trading.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/indicators-trend-trading.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/indicators-trend-trading/#nb-b05-macd) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/indicators-trend-trading.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/indicators-trend-trading.md)
 
 <!-- Generated from published notebook Markdown. -->

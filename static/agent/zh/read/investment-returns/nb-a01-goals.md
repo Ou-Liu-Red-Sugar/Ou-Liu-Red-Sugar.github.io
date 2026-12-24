@@ -2,7 +2,7 @@
 
 NB-A01 · Agent 时代的基本面投资 · 修订于 2026-11-29
 
-把方法落进具体账户，先要看清这笔钱什么时候动用、最多能承受多大回撤。几年内要付的刚性开支与十年以上不用的长期资金，容错空间截然不同，具体分层见[《投资期限与现金需要》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/)。
+把方法落进具体账户，先要看清这笔钱什么时候动用、最多能承受多大回撤。几年内要付的刚性开支与十年以上不用的长期资金，容错空间截然不同，具体分层见[《投资期限与现金需要》](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/)。
 
 放眼整个金融市场，不同投资流派之所以能长期并存，是因为它们各自抓住了一类真实的收益来源，并同从业者的资金规模、负债与赎回期限、交易基础设施及性格禀赋严密咬合。下面先把八类代表性流派与本笔记的定位放在同一坐标系里对照：
 
@@ -16,7 +16,7 @@ NB-A01 · Agent 时代的基本面投资 · 修订于 2026-11-29
 
 **点击切换三组流派视角。每种长期存续的流派都以真实收益机理匹配特定资金约束，差别落在各自的取舍边界上。**
 
-把几类范式并排摆开就能看出，长期有效的方法都是特定资本禀赋与制度约束下的生态解：资金体量、负债久期或交易设施一旦改变，占优打法随之切换（例如高频与统计套利受制于容量与同业去杠杆踩踏，见[《报价、订单与实际成交》](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/)、[《指标与趋势交易》](https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/)、[《股票多空与市场中性》](https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/)与[量化检验专题](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-B)；风险平价在 2022 年股债同跌与加息中双向承压，见[《风险平价与全天候配置》](https://ou-liu-red-sugar.github.io/zh/notebook/risk-parity-all-weather/)与[《全球宏观与跨资产配置》](https://ou-liu-red-sugar.github.io/zh/notebook/global-macro-cross-asset/)）。[^quant-2007]，[^bailey-1]，[^bridgewater-aw]，[^aqr-2012] 同一次波动在不同账户里甚至触发相反动作：季度硬止损逼高杠杆平台砍仓，恰为无赎回压力的长期资金让出折价买点；同样看基本面，Buffett 与 Munger 依托永续浮存金赚取数十年税后留存复利，深度价值与资本周期则分别仰仗清偿条款功底与熬过产能出清的耐心（分别见[《复利、通胀与机会成本》](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/)、[《保险业：浮存金、综合成本率与准备金》](https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/)、[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)及[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)）。[^buffett-1989]，[^munger-1994]
+把几类范式并排摆开就能看出，长期有效的方法都是特定资本禀赋与制度约束下的生态解：资金体量、负债久期或交易设施一旦改变，占优打法随之切换（例如高频与统计套利受制于容量与同业去杠杆踩踏，见[《报价、订单与实际成交》](https://ou-liu-redsugar.com/zh/notebook/quotes-orders-execution/)、[《指标与趋势交易》](https://ou-liu-redsugar.com/zh/notebook/indicators-trend-trading/)、[《股票多空与市场中性》](https://ou-liu-redsugar.com/zh/notebook/long-short-market-neutral/)与[量化检验专题](https://ou-liu-redsugar.com/zh/notebook/#topic-B)；风险平价在 2022 年股债同跌与加息中双向承压，见[《风险平价与全天候配置》](https://ou-liu-redsugar.com/zh/notebook/risk-parity-all-weather/)与[《全球宏观与跨资产配置》](https://ou-liu-redsugar.com/zh/notebook/global-macro-cross-asset/)）。[^quant-2007]，[^bailey-1]，[^bridgewater-aw]，[^aqr-2012] 同一次波动在不同账户里甚至触发相反动作：季度硬止损逼高杠杆平台砍仓，恰为无赎回压力的长期资金让出折价买点；同样看基本面，Buffett 与 Munger 依托永续浮存金赚取数十年税后留存复利，深度价值与资本周期则分别仰仗清偿条款功底与熬过产能出清的耐心（分别见[《复利、通胀与机会成本》](https://ou-liu-redsugar.com/zh/notebook/compounding-inflation-opportunity-cost/)、[《保险业：浮存金、综合成本率与准备金》](https://ou-liu-redsugar.com/zh/notebook/industry-insurance-float/)、[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)及[《需求、库存与产能周期》](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/)）。[^buffett-1989]，[^munger-1994]
 
 本系列选择的主线，对应 Agent 时代独立或家族长期资金的现实条件：没有高频机房、中央净额授信与低成本浮存金，也不背负季末排名、短期赎回与容量包袱。借助 Agent 大幅压低跨公司一手财报与产业链对账的研读门槛，独立账户可以专注捕捉 1–3 年基本面拐点，结合 Stanley Druckenmiller 重视非对称赔率与看错快退的纪律，用两层防线守住单路径生存底线（同时坦然让渡日内价差与数千标的统计广度、多团队杠杆换取的平滑月度曲线、不问估值的永续持仓递延税优势，以及全天候组合的自动跨象限缓冲）。[^druck-wizards]，[^druck-losttree]
 
@@ -38,6 +38,6 @@ NB-A01 · Agent 时代的基本面投资 · 修订于 2026-11-29
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/#nb-a01-goals) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/investment-returns.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/investment-returns.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/investment-returns/#nb-a01-goals) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/investment-returns.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/investment-returns.md)
 
 <!-- Generated from published notebook Markdown. -->

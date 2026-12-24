@@ -30,12 +30,12 @@ NB-D04 · 竞争、定价权与替代 · 修订于 2026-11-29
 
 尤其值得警惕上图右上角的“名义守价、条款让步”：不少工业与硬件厂商为了保住财报上的高毛利率，宁可维持出厂标价不变，暗地里却由金融子公司提供低息分期，或是替信用薄弱的买方出具巨额租赁担保；还有些按用量计费的软件公司（如 Snowflake（SNOW）），一旦客户优化查询架构或将冷数据迁回开源方案，净金额留存率（NRR）便会先于总营收增速持续滑落[^snow-10q]（回查财报时，可将应收账款增速与营收增速之差、合同负债环比增量，以及附注 Commitments and Contingencies 中新增的客户融资或残值担保并排核对——凡是靠垫资或背回信用风险换来的高毛利，在估值时都不能享有真定价权的稳态折现率）。
 
-看清单一环节的替代边界与议价筹码之后，把视野拉升到整条产业链就会浮现下一个问题：当一笔千亿美元级的终端投资流经上游五六个环节时，利润池、预收现金和表外信用风险究竟怎样在上下游公司的三张报表之间横向搬运？下一篇[《上下游分工与利润分配》](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)接着展开。
+看清单一环节的替代边界与议价筹码之后，把视野拉升到整条产业链就会浮现下一个问题：当一笔千亿美元级的终端投资流经上游五六个环节时，利润池、预收现金和表外信用风险究竟怎样在上下游公司的三张报表之间横向搬运？下一篇[《上下游分工与利润分配》](https://ou-liu-redsugar.com/zh/notebook/value-chain-profit-allocation/)接着展开。
 
 [^snow-10q]: Snowflake Inc.，[FY2026 Q2 Form 10-Q](https://d18rn0p25nwr6d.cloudfront.net/CIK-0001640147/1ced529d-f536-4668-bc46-6996092be424.pdf)，按用量计费模式下的净金额留存率（NRR）跟踪口径。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/competition-pricing-power-substitution/#nb-d04-nonprice-evidence) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/competition-pricing-power-substitution.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/competition-pricing-power-substitution.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/competition-pricing-power-substitution/#nb-d04-nonprice-evidence) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/competition-pricing-power-substitution.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/competition-pricing-power-substitution.md)
 
 <!-- Generated from published notebook Markdown. -->

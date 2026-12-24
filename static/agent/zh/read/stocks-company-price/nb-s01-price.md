@@ -26,6 +26,6 @@ NB-S01 · 股票、公司与股价 · 修订于 2026-11-26
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/#nb-s01-price) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/stocks-company-price.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/stocks-company-price.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/#nb-s01-price) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/stocks-company-price.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/stocks-company-price.md)
 
 <!-- Generated from published notebook Markdown. -->

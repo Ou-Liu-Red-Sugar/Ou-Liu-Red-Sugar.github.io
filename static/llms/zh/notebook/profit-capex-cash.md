@@ -2,17 +2,17 @@
 
 拆解资本化与费用化的会计分叉、折旧摊销的投产时滞，系统界定 EBIT、EBITDA、Owner Earnings 与自由现金流（FCF）的计算桥、适用场景与失真陷阱；借互动推演器与 KO、T、MSFT、TSMC 四家公司真实 SEC 披露，把账面利润与可分配现金的落差讲透。
 
-网页 / HTML: [利润、资本开支与现金](https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/)
+网页 / HTML: [利润、资本开支与现金](https://ou-liu-redsugar.com/zh/notebook/profit-capex-cash/)
 
 语言 / Language: zh · 更新 / Revised: 2026-12-08
 
-前两篇[《三张财报与经营活动》](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/)与[《收入、回款与营运资本》](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/)留下一道悬念：Microsoft（MSFT）在 FY2026 的营业利润比上年多赚 267 亿美元，可全年自由现金流反而从 716.11 亿美元跌至 669.87 亿美元。[^msft-fy26]
+前两篇[《三张财报与经营活动》](https://ou-liu-redsugar.com/zh/notebook/three-financial-statements/)与[《收入、回款与营运资本》](https://ou-liu-redsugar.com/zh/notebook/revenue-collections-working-capital/)留下一道悬念：Microsoft（MSFT）在 FY2026 的营业利润比上年多赚 267 亿美元，可全年自由现金流反而从 716.11 亿美元跌至 669.87 亿美元。[^msft-fy26]
 
 应收与存货只能解释短期周转错期，把利润与现金拉开上千亿美元鸿沟的，是长期资产的**资本开支**（Capital Expenditures，简称 CapEx）及其**折旧与摊销**（Depreciation & Amortization，简称 D&A）。同一份财报换用 **EBIT**、**EBITDA**、**所有者盈余**（Owner Earnings）和**自由现金流**（Free Cash Flow，简称 FCF）去量，会得出截然不同的盈利印象。
 
 ## 利润、折旧摊销与真实现金支出 {#nb-e03-capex-da}
 
-企业花出去的钱，在会计上先过一道**费用化**与**资本化**的分岔口。薪酬、房租这类当期耗尽的支出，直接全额扣减利润并流出经营现金流；买厂房、光刻机或 AI 服务器，现金在付款当天全额从投资现金流流出，账面先记为**固定资产**（PP&E），再按预计年限分年计提**折旧**（外购专利与软件等有限寿命无形资产则计提**摊销**；设备原值与累计折旧备抵的底层记账方式见[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](https://ou-liu-red-sugar.github.io/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)）。这里藏着一项常令成长股失真的会计不对称：按 US GAAP（ASC 730）规则，一般研发和获客费用当期费用化，合资格软件开发（ASC 350-40／985-20）与合同取得佣金可以资本化，而 IFRS（IAS 38）／香港 HKAS 38／中国大陆 CAS 6 则允许达标开发阶段支出资本化，因此跨区或轻资产成长股的当期账面营业利润常有口径差；不过对于同一笔现金支出，费用化还是资本化的会计分类本身并不会降低同口径 FCF。
+企业花出去的钱，在会计上先过一道**费用化**与**资本化**的分岔口。薪酬、房租这类当期耗尽的支出，直接全额扣减利润并流出经营现金流；买厂房、光刻机或 AI 服务器，现金在付款当天全额从投资现金流流出，账面先记为**固定资产**（PP&E），再按预计年限分年计提**折旧**（外购专利与软件等有限寿命无形资产则计提**摊销**；设备原值与累计折旧备抵的底层记账方式见[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](https://ou-liu-redsugar.com/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)）。这里藏着一项常令成长股失真的会计不对称：按 US GAAP（ASC 730）规则，一般研发和获客费用当期费用化，合资格软件开发（ASC 350-40／985-20）与合同取得佣金可以资本化，而 IFRS（IAS 38）／香港 HKAS 38／中国大陆 CAS 6 则允许达标开发阶段支出资本化，因此跨区或轻资产成长股的当期账面营业利润常有口径差；不过对于同一笔现金支出，费用化还是资本化的会计分类本身并不会降低同口径 FCF。
 
 正是这种“花钱在前、记账在后”的错位，让不少人误把折旧当成不用掏钱的纸面扣除。Warren Buffett 在 2003 年 Berkshire Hathaway 股东大会上直言，折旧其实是“反向浮存金”（reverse float）：企业先垫出真金白银，利润表里每年的折旧不过是那笔前置支出的延迟入账。[^munger-2003]
 
@@ -52,11 +52,11 @@ TSMC FY2025 在建工程蓄水池（M 新台币）：全年 CapEx 1,272,411（�
 \text{EBITDA} = \text{EBIT} + \text{折旧与摊销（D\&A）}.
 \]
 
-**EBITDA**（Earnings Before Interest, Taxes, Depreciation and Amortization）在 EBIT 基础上加回全部折旧与摊销，量的是付息、交税与资本开支前的毛现金规模。当需要撇开跨国折旧政策差异、加回轻资产并购遗留的历史摊销，或作短期偿债杠杆参照（见[《债务、融资与现金低谷》](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/)）时，它有实用价值。
+**EBITDA**（Earnings Before Interest, Taxes, Depreciation and Amortization）在 EBIT 基础上加回全部折旧与摊销，量的是付息、交税与资本开支前的毛现金规模。当需要撇开跨国折旧政策差异、加回轻资产并购遗留的历史摊销，或作短期偿债杠杆参照（见[《债务、融资与现金低谷》](https://ou-liu-redsugar.com/zh/notebook/debt-financing-cash-troughs/)）时，它有实用价值。
 
 EBITDA 的陷阱是把年年重置的设备磨损当成不算成本。Warren Buffett 在 2000 年股东信里举了 FlightSafety 的例子——当年投入 2.72 亿美元添置飞行模拟器，几乎每年都要花掉等同折旧的现金才能原地不退步——随后反问：“难道管理层以为资本开支是牙仙付钱吗？”（“does management think the tooth fairy pays for capital expenditures?”）[^buffett-2000]
 
-三年后的股东大会上，Warren Buffett 再次点名电信业曾借 EBITDA 掩盖巨额资本吞噬，Charlie Munger 随即补刀：在演示材料里看到 EBITDA，直接替换成“bullshit earnings”就能看懂真相。[^munger-2003] 至于管理层再加回股权激励与重组费造出的 **Adjusted EBITDA**，留到[《盈利质量与可比口径》](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)拆解。
+三年后的股东大会上，Warren Buffett 再次点名电信业曾借 EBITDA 掩盖巨额资本吞噬，Charlie Munger 随即补刀：在演示材料里看到 EBITDA，直接替换成“bullshit earnings”就能看懂真相。[^munger-2003] 至于管理层再加回股权激励与重组费造出的 **Adjusted EBITDA**，留到[《盈利质量与可比口径》](https://ou-liu-redsugar.com/zh/notebook/earnings-quality-comparability/)拆解。
 
 ### 3. FCF（自由现金流）
 
@@ -104,7 +104,7 @@ CFO **1,829 亿** 含预收与股权激励（SBC）
 
 **点击切换 MSFT FY2026 尺子落差与四把尺子边界。对比轻资产 KO，剔除一次性尾款后 FCF 占 EBITDA 高达 76.7%。**
 
-跨国比较 FCF 时，还要留意会计准则对利息归类的差别：US GAAP 把实付利息计入经营现金流，美股常见的 CFO − CapEx 属于扣完债息的股权口径；采用 IFRS 的公司（如 TSMC）常将已付利息列在融资活动、已收利息列在投资活动，且 **2027-01-01 强制生效的 IFRS 18／HKFRS 18**（配套修订 IAS 7／HKAS 7）将取消一般企业的利息分类选择权，统一锁定已付利息与股息入筹资（CFF）、已收利息与股息入投资（CFI）并规定间接法 CFO 改从标准化“营业利润”起步（实务中另须区分两组口径并关注 2027 新规：第一，严格定义下的 EBIT 为税前利润加回利息费用，当公司存在大额联营收益或公允价值重估损益时——如 KO FY2025 录得 20.31 亿美元联营收益，MSFT FY2026 录得 106.97 亿美元其他净收益——该口径会明显偏离 Operating Income，比较主业通常以 Operating Income 近似 EBIT。第二，无杠杆企业自由现金流 FCFF ＝ EBIT × (1 − 税率) ＋ D&A − CapEx − ΔNWC，供债权人与股东共享；而 CFO − CapEx 属于扣息后的股权口径。TSMC FY2025 现金流量表将已付利息 19,129 M 新台币列在融资活动、已收利息 98,955 M 新台币列在投资活动，与美股比对 FCF 须先对齐利息口径。第三，美股 **US GAAP ASU 2024-03**（利润表费用分拆 DISE，2027 财年起对公众企业生效）将强制在附注拆出营业成本与费用中的折旧、无形资产摊销、员工薪酬与存货采购，IFRS 18 则强制审计调节管理层自定义指标如 Adjusted EBITDA，三地制度分界见[《会计的边界、账簿流转与三地体制总图》](https://ou-liu-red-sugar.github.io/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-three-jurisdictions)）。[^tsmc-20f]，[^ko-fy25]
+跨国比较 FCF 时，还要留意会计准则对利息归类的差别：US GAAP 把实付利息计入经营现金流，美股常见的 CFO − CapEx 属于扣完债息的股权口径；采用 IFRS 的公司（如 TSMC）常将已付利息列在融资活动、已收利息列在投资活动，且 **2027-01-01 强制生效的 IFRS 18／HKFRS 18**（配套修订 IAS 7／HKAS 7）将取消一般企业的利息分类选择权，统一锁定已付利息与股息入筹资（CFF）、已收利息与股息入投资（CFI）并规定间接法 CFO 改从标准化“营业利润”起步（实务中另须区分两组口径并关注 2027 新规：第一，严格定义下的 EBIT 为税前利润加回利息费用，当公司存在大额联营收益或公允价值重估损益时——如 KO FY2025 录得 20.31 亿美元联营收益，MSFT FY2026 录得 106.97 亿美元其他净收益——该口径会明显偏离 Operating Income，比较主业通常以 Operating Income 近似 EBIT。第二，无杠杆企业自由现金流 FCFF ＝ EBIT × (1 − 税率) ＋ D&A − CapEx − ΔNWC，供债权人与股东共享；而 CFO − CapEx 属于扣息后的股权口径。TSMC FY2025 现金流量表将已付利息 19,129 M 新台币列在融资活动、已收利息 98,955 M 新台币列在投资活动，与美股比对 FCF 须先对齐利息口径。第三，美股 **US GAAP ASU 2024-03**（利润表费用分拆 DISE，2027 财年起对公众企业生效）将强制在附注拆出营业成本与费用中的折旧、无形资产摊销、员工薪酬与存货采购，IFRS 18 则强制审计调节管理层自定义指标如 Adjusted EBITDA，三地制度分界见[《会计的边界、账簿流转与三地体制总图》](https://ou-liu-redsugar.com/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-three-jurisdictions)）。[^tsmc-20f]，[^ko-fy25]
 
 ## 维持性投入与扩张性投入：四把尺子怎样背离 {#nb-e03-capex-split}
 
@@ -175,7 +175,7 @@ MSFT FY2026（M 美元）：EBITDA 193,771、EBIT 155,237、账面 FCF 66,987，
 
 三者的分水岭，在于资本开支到底流向哪里。T 收入仅增 2.7%，巨额投入大多用于守住存量网络，Owner Earnings 贴着偏低的 FCF 走；而 MSFT（全年收入增 18%）与 TSM（毛利率 59.9%）的高额支出重在新建算力与先进晶圆厂。这些产能两三年后陆续转固，会带来成倍放大的折旧账单，最终回报取决于投产后的利用率与定价权。
 
-走通三张报表、营运资本与资本开支自由现金流后，从收入到现金的财务底座已经合拢。下一篇[《成本结构与经营杠杆》](https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/)带着刚建立的折旧与利润表视角回到经营内部，拆解收入变动怎样经变动成本、固定成本与产能利用折出迥异的利润振幅；多业务分部合并、债务低谷与盈利质量清洗，则待产业与业务结构拆清后在第四卷[《分部、共同成本与合并》](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/)至[《盈利质量与可比口径》](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)接续展开。
+走通三张报表、营运资本与资本开支自由现金流后，从收入到现金的财务底座已经合拢。下一篇[《成本结构与经营杠杆》](https://ou-liu-redsugar.com/zh/notebook/cost-structure-operating-leverage/)带着刚建立的折旧与利润表视角回到经营内部，拆解收入变动怎样经变动成本、固定成本与产能利用折出迥异的利润振幅；多业务分部合并、债务低谷与盈利质量清洗，则待产业与业务结构拆清后在第四卷[《分部、共同成本与合并》](https://ou-liu-redsugar.com/zh/notebook/segments-shared-costs-consolidation/)至[《盈利质量与可比口径》](https://ou-liu-redsugar.com/zh/notebook/earnings-quality-comparability/)接续展开。
 
 [^msft-fy26]: Microsoft Corporation，[FY2026 Q4 及全财年业绩公告（EX-99.1）](https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm)，2026-07-29，截至 2026-06-30 的利润表、现金流量表与分部业绩原件。
 [^msft-10k]: Microsoft Corporation，[FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm)，2026-07-29 提交 SEC，Note 1 固定资产折旧年限政策、FY24—FY26 三年现金流量表与 Note 6 Property and Equipment 附注。

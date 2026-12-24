@@ -2,13 +2,13 @@
 
 从内部自洽挑刺走向交易对手盘视角：站在当前市价反向交易一侧构建纯非价格钢人论证，按四步序贯瀑布拆解现价与内在价值的差额，结合原件复核、融资反身性校验与前向路径更新，在 AMZN 与 CAT 财报案例中守住“拆解价差而不迎合股价改权重”的底线。
 
-网页 / HTML: [对手盘分析、四分法拆解与前向更新](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)
+网页 / HTML: [对手盘分析、四分法拆解与前向更新](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-29
 
 自己给自己的研究报告挑刺，很容易流于表面自洽：只要模型备忘录里提过一句“已考虑行业周期波动”或“利润率已留保守余地”，内部复核往往就会放行，却漏掉了模型估值与二级市场现价之间高达三四成的巨大裂口。真正能逼出盲区的问题只有一个——**今天在盘面上按现价跟你做反向交易的那批人，手里究竟握着什么证据，或者受制于什么制度约束？**
 
-承接[《事实、判断与“价格不进权重”》](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)的证据隔离原则与[《价格位置、Risk-Reward 与替代比较》](https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/)的反读起点，本篇把投资判断的最后一道复核拆成**对手盘钢人论证**与**独立原件核查**：既强迫自己用最硬的非价格事实替交易对手辩护，又守住不因股价涨跌而暗中迎合市场调权重的底线。
+承接[《事实、判断与“价格不进权重”》](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)的证据隔离原则与[《价格位置、Risk-Reward 与替代比较》](https://ou-liu-redsugar.com/zh/notebook/price-position-risk-reward-alternatives/)的反读起点，本篇把投资判断的最后一道复核拆成**对手盘钢人论证**与**独立原件核查**：既强迫自己用最硬的非价格事实替交易对手辩护，又守住不因股价涨跌而暗中迎合市场调权重的底线。
 
 ## 为什么内部挑刺不够：对手盘钢人论证 {#nb-f06-steelman}
 
@@ -123,7 +123,7 @@ Amazon（AMZN）与 CAT 的实证复核直观体现了原件把关的作用：[^
 
 随着后续季报、客户合同与行业数据一季季披露，原先推演的几条路径也要按事实自然演进：若某条路径赖以成立的关键前提已被新事实证伪，就正式淘汰该路径并记明失效原因；若两条原本分叉的路径随着不确定性消除而殊途同归，就合并简化。留档时不涂改历史判断记录，哪怕日后行业出现相似新逻辑，也按新证据另立分支，以便事后清楚回溯认知演变。
 
-每次重大财报落地、或个股触发[《事实、判断与“价格不进权重”》](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)所述的无同业共振异常深跌冻结门（如卷一 FISV 案例）时，重新跑一遍 A、B、C、D 四步拆解，就能迅速分辨眼前的异动究竟来自基本面新变化，还是被动资金调仓与情绪摆动。
+每次重大财报落地、或个股触发[《事实、判断与“价格不进权重”》](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)所述的无同业共振异常深跌冻结门（如卷一 FISV 案例）时，重新跑一遍 A、B、C、D 四步拆解，就能迅速分辨眼前的异动究竟来自基本面新变化，还是被动资金调仓与情绪摆动。
 
 持续跟踪更新与 1–3 年到期基本面复盘
 
@@ -142,7 +142,7 @@ Amazon（AMZN）与 CAT 的实证复核直观体现了原件把关的作用：[^
 
 **事前留档配合到期基本面复核，把每一次研究偏差转化为下一轮跨公司研究的防错经验。**
 
-等到 1–3 年观察期满，检验研究质量看的是真实经营结果，不看到期当天的股价：把实际兑现的收入、利润率、资本开支与净股数代回原估值框架，重算“按真实经营结果看当初到底值多少”（详细口径排雷与事后复核流程留到卷七[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)展开）。单家公司的多路径估值、融资底线与对手盘复核走到这里已经闭合，接下来进入卷六[《从账户目标与研究到资本取舍》](https://ou-liu-red-sugar.github.io/zh/notebook/account-goals-capital-hurdles/)，把通过检验的候选放回真实账户的税费、保护成本与替代基准里做取舍。
+等到 1–3 年观察期满，检验研究质量看的是真实经营结果，不看到期当天的股价：把实际兑现的收入、利润率、资本开支与净股数代回原估值框架，重算“按真实经营结果看当初到底值多少”（详细口径排雷与事后复核流程留到卷七[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/)展开）。单家公司的多路径估值、融资底线与对手盘复核走到这里已经闭合，接下来进入卷六[《从账户目标与研究到资本取舍》](https://ou-liu-redsugar.com/zh/notebook/account-goals-capital-hurdles/)，把通过检验的候选放回真实账户的税费、保护成本与替代基准里做取舍。
 
 [^amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），三级 AI 实验室投资、AWS 积压、未起租租约、FTC 广告诉讼与未归属 RSU 明细。
 [^cat-10q-26q3]: Caterpillar Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交（截至 2026-09-30），确定积压、合同负债、Rail 分部内部重分类与 ASR 回购执行。

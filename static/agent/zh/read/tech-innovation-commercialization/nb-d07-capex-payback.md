@@ -40,6 +40,6 @@ NB-D07 · 技术创新与商业化 · 修订于 2026-11-29
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/tech-innovation-commercialization/#nb-d07-capex-payback) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/tech-innovation-commercialization.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/tech-innovation-commercialization.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/tech-innovation-commercialization/#nb-d07-capex-payback) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/tech-innovation-commercialization.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/tech-innovation-commercialization.md)
 
 <!-- Generated from published notebook Markdown. -->

@@ -2,13 +2,13 @@
 
 界定研究者、Agent 与确定性程序在广谱一手基本面研究中的职责边界：拆开原始摘录、程序验算与主观判断三层底稿，建立按 SEC 提交日截断的防穿越机制、五档披露读数质量标记、电话会原话时态核验与价格污染清理门，衔接跨公司三表对账。
 
-网页 / HTML: [Agent 协作分工：机制判断与事实核对](https://ou-liu-red-sugar.github.io/zh/notebook/agent-collaboration-judgment-verification/)
+网页 / HTML: [Agent 协作分工：机制判断与事实核对](https://ou-liu-redsugar.com/zh/notebook/agent-collaboration-judgment-verification/)
 
 语言 / Language: zh · 更新 / Revised: 2026-12-02
 
 沿着前六卷建立的方法，评估一家大型公司往往要同时翻阅它和上下游七八家企业的年报、季报、重大事项公告与电话会记录。单靠个人肉眼精读，很容易因为精力耗尽只盯住熟悉的两三家公司；可一旦把研究交给自动化工具，又常滑向两种极端——要么把商业壁垒压缩成死板的量化打分公式，要么直接扔一句“帮我写一份深度投研报告”给 Agent，换回一篇行文流畅、却暗藏编造附注与算术硬伤的二手拼贴稿。
 
-承接[《事实、判断与“价格不进权重”》](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)的证据分层、[《盈利质量与可比口径》](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)的财报清洗，以及[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)的复核框架，本篇作为卷七的起点，明确界定**研究者、Agent 与确定性程序**在广谱一手研究里的职责边界。
+承接[《事实、判断与“价格不进权重”》](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)的证据分层、[《盈利质量与可比口径》](https://ou-liu-redsugar.com/zh/notebook/earnings-quality-comparability/)的财报清洗，以及[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)的复核框架，本篇作为卷七的起点，明确界定**研究者、Agent 与确定性程序**在广谱一手研究里的职责边界。
 
 ## 研究者、Agent 与确定性程序的三方分工 {#nb-i01-triad-boundary}
 
@@ -92,7 +92,7 @@ NVDA 科目漏算
 
 错因可精确落到具体哪一层
 
-**点击切换两种协作流程。UnitedHealth Group（UNH）、Caterpillar（CAT）与 NVIDIA（NVDA）的实证纠错均源于把原件定位与程序复算从散文中独立拆出（具体九类财报口径排雷细案集中收在收官篇[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)，本篇聚焦分工契约本身）。**
+**点击切换两种协作流程。UnitedHealth Group（UNH）、Caterpillar（CAT）与 NVIDIA（NVDA）的实证纠错均源于把原件定位与程序复算从散文中独立拆出（具体九类财报口径排雷细案集中收在收官篇[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/)，本篇聚焦分工契约本身）。**
 
 这三层分开以后，审核效率反而成倍提高：研究者不再需要逐字怀疑一篇两万字长文里的每个百分比，可优先抽检第一层原件链接与第二层恒等式报警，把主要精力收回第三层的商业机制推演上。不过这套分工仍有两道不能放手的边界：一是**程序恒等式能抓算术错，抓不住 Agent 对未入表文字附注的静默漏读**（如隐藏的债务契约触发条款、SPV 担保或管理层口径微调，抽出的数字本身完全配平），重大仓位仍需人工定向精读关键附注；二是 **Inline XBRL 与季度 Reg FD 属美股本土标准**，港股、A 股、欧洲及日韩市场常见半年报 PDF 与较稀疏的机器标签，取数颗粒度与披露时滞需因地制宜。[^unh-q3]，[^cat-q3]，[^nvda-q2]
 
@@ -156,7 +156,7 @@ NVDA 科目漏算
 
 **先验原话时态、再清价格污染，能保证交给研究者和反方钢人论证的每一条线索都既真实可溯，又不夹带盘面情绪。**
 
-至此，单家公司从 SEC 原件抽取、程序复算、质量标定到电话会清洗的人机协作规矩全部立稳。下一篇[《跨公司三表印证与产业链对账》](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/)将把这套分工一次性扩展到整条上下游产业链，用几十份财报织成客观的跨公司对账网，最后在[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)完成全书收束。
+至此，单家公司从 SEC 原件抽取、程序复算、质量标定到电话会清洗的人机协作规矩全部立稳。下一篇[《跨公司三表印证与产业链对账》](https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/)将把这套分工一次性扩展到整条上下游产业链，用几十份财报织成客观的跨公司对账网，最后在[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/)完成全书收束。
 
 [^sec-ixbrl]: U.S. Securities and Exchange Commission，[Inline XBRL Structured Data Overview](https://www.sec.gov/structureddata/inline-xbrl)，2026-12-02 查阅，关于机读 XBRL 标签与人读财务报表统一披露及 EDGAR 数据核对的官方规范。
 [^unh-q3]: UnitedHealth Group Incorporated，[Q3 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm)，2026-11-03 提交，复杂医疗保险分部消抵与准备金附注结构。

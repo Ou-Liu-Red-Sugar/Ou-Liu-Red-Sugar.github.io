@@ -2,13 +2,13 @@
 
 厘清 ROE、DuPont 三因子、ROIC（含与不含商誉）与 ROIIC 的公式边界、适用场景与失真陷阱；以 MSFT、KO、HD、MCD 与 AAPL 的 SEC 年报实证剥离杠杆幻觉，再拆解五条资金出路、回购价格纪律、管理层激励与 SBC 净股数影响，并附单屏五年资本配置推演器。
 
-网页 / HTML: [资本配置、激励与每股结果](https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/)
+网页 / HTML: [资本配置、激励与每股结果](https://ou-liu-redsugar.com/zh/notebook/capital-allocation-incentives-per-share/)
 
 语言 / Language: zh · 更新 / Revised: 2026-12-08
 
 最新 SEC 年报里，四家蓝筹企业的净资产收益率排出了反直觉座次：Coca-Cola（KO）以 46.0% 高出 Microsoft（MSFT）的 34.0%，Home Depot（HD）高达 145.5%，McDonald's（MCD）反而落为负值。
 
-在[《盈利质量与可比口径》](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)核实当期利润真伪之后，还要继续追问这笔利润占用了多少资本、新投入的资金能赚回多少，以及管理层分配自由现金流的方式怎样改写每股结果——这需要依次用 ROE、ROIC 与 ROIIC 三把标尺拆开衡量。
+在[《盈利质量与可比口径》](https://ou-liu-redsugar.com/zh/notebook/earnings-quality-comparability/)核实当期利润真伪之后，还要继续追问这笔利润占用了多少资本、新投入的资金能赚回多少，以及管理层分配自由现金流的方式怎样改写每股结果——这需要依次用 ROE、ROIC 与 ROIIC 三把标尺拆开衡量。
 
 ## ROE 与 DuPont 三因子拆解：盈利能力还是财务杠杆 {#nb-e07-roe-dupont}
 
@@ -28,7 +28,7 @@ DuPont 三因子拆解：四家公司账面 ROE 为何拉出巨大落差
 
 **各家平均总资产与平均股东权益均取期初与期末均值；KO 归母净利润 13,107 M 美元对应归母平均权益 28,513 M 美元。橙底标出权益乘数偏高或权益为负的情形。**
 
-放大效应来自负债与回购对分母的压缩：长期举债叠加持续回购令资产负债表上的**库存股**（权益类的 Debit 余额[备抵科目](https://ou-liu-red-sugar.github.io/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)，并非金融资产，直接冲减股东权益）累积为大额负项，股东权益被不断压薄乃至归负，稳健利润除以极小分母便推高甚至扭曲了 ROE，Apple（AAPL）同样呈现这一特征（据各家最新 Form 10-K，金额折合亿美元：KO 总债务 454.92 亿叠加库存股 −564.23 亿，将平均归母权益压至 285.13 亿；HD 累计库存股 −959.71 亿与总债务 557.72 亿使平均权益仅剩 97.27 亿；AAPL FY2026 单年回购 863.90 亿，4.11 倍权益乘数将 ROE 推至 142.3%；MCD 营业利润率高达 46.1%、净利润 85.63 亿，但 −793.16 亿库存股与 399.73 亿长债令期末股东权益从 −37.97 亿延续为 −17.91 亿，分母为负导致 ROE 失效）。[^msft-fy26]，[^ko-fy25]，[^hd-fy25]，[^aapl-fy26]，[^mcd-fy25]
+放大效应来自负债与回购对分母的压缩：长期举债叠加持续回购令资产负债表上的**库存股**（权益类的 Debit 余额[备抵科目](https://ou-liu-redsugar.com/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)，并非金融资产，直接冲减股东权益）累积为大额负项，股东权益被不断压薄乃至归负，稳健利润除以极小分母便推高甚至扭曲了 ROE，Apple（AAPL）同样呈现这一特征（据各家最新 Form 10-K，金额折合亿美元：KO 总债务 454.92 亿叠加库存股 −564.23 亿，将平均归母权益压至 285.13 亿；HD 累计库存股 −959.71 亿与总债务 557.72 亿使平均权益仅剩 97.27 亿；AAPL FY2026 单年回购 863.90 亿，4.11 倍权益乘数将 ROE 推至 142.3%；MCD 营业利润率高达 46.1%、净利润 85.63 亿，但 −793.16 亿库存股与 399.73 亿长债令期末股东权益从 −37.97 亿延续为 −17.91 亿，分母为负导致 ROE 失效）。[^msft-fy26]，[^ko-fy25]，[^hd-fy25]，[^aapl-fy26]，[^mcd-fy25]
 
 正因如此，ROE 更适合存款与保单负债本身就是经营原料的银行和保险业——如 Michael J. Mauboussin 所言，ROE 之于金融业相当于 ROIC 之于实体企业；在非金融行业里，单看高 ROE 很容易把财务杠杆错当成经营护城河。[^mauboussin-roic]
 
@@ -153,11 +153,11 @@ ROE、ROIC 与 ROIIC 判别对照：ROE 适用金融业与低杠杆公司，警�
 
 并购与偿债藏着两处常见误区：McKinsey 的实证指出，只要被收购标的的盈利盖过举债税后利息，哪怕全价投资回报率低于 WACC、实质毁灭价值，首年每股收益（EPS）账面上照样会显示“增厚”。[^mckinsey-roic] 溢价并购推高负债后主动停掉回购优先降杠杆，反而更能守住信用底线——HD 收购 SRS 后便暂停股票回购，仅保留 36.79 亿美元资本开支与 91.52 亿美元分红。[^hd-fy25]
 
-分红与回购对每股价值的改写并不对称：调查显示逾六成 CFO 宁可放弃好项目也不愿削减刚性股息[^mauboussin-capalloc]；股票回购虽更灵活，成败却完全取决于买入价与每股内在价值的对比（详见[《股东回报：分红、回购与增发》](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/)）。[^berkshire-2012] 假设一家公司拥有 900 美元经营资产与 100 美元现金、共 10 股（每股内在价值 100 美元）：拿 100 美元现金按 75 美元折价回购注销 1.333 股，留存每股价值升至 103.85 美元（+3.8%）；若按 140 美元高价追买，仅注销 0.714 股，留存每股价值反而跌至 96.92 美元（−3.1%）。这套价格纪律同样适用于反向动作——当高成长企业面临远超内生现金流的高 ROIIC 扩张机会，或股价显著高于内在价值时，主动股权增发或发行低息可转债既能以更低稀释筹足弹药，又能避免债务违约壁垒（具体算术见[《股东回报：分红、回购与增发》](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-price)）。
+分红与回购对每股价值的改写并不对称：调查显示逾六成 CFO 宁可放弃好项目也不愿削减刚性股息[^mauboussin-capalloc]；股票回购虽更灵活，成败却完全取决于买入价与每股内在价值的对比（详见[《股东回报：分红、回购与增发》](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/)）。[^berkshire-2012] 假设一家公司拥有 900 美元经营资产与 100 美元现金、共 10 股（每股内在价值 100 美元）：拿 100 美元现金按 75 美元折价回购注销 1.333 股，留存每股价值升至 103.85 美元（+3.8%）；若按 140 美元高价追买，仅注销 0.714 股，留存每股价值反而跌至 96.92 美元（−3.1%）。这套价格纪律同样适用于反向动作——当高成长企业面临远超内生现金流的高 ROIIC 扩张机会，或股价显著高于内在价值时，主动股权增发或发行低息可转债既能以更低稀释筹足弹药，又能避免债务违约壁垒（具体算术见[《股东回报：分红、回购与增发》](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-price)）。
 
 管理层为何偏离最优配置，答案往往写在股东大会委托书（Form DEF 14A）的薪酬考核表里：奖金若只挂钩营收规模或调整后 EBITDA，极易诱发冲规模的低效并购；当长期绩效股像 HD 那样把 50% 权重绑定三年平均 ROIC，或像 KO 那样纳入三年累计自由现金流，更能约束盲目低效并购；但仍须防备指标异化（Goodhart 定律）——成熟现金牛适用 FCF 与平均 ROIC 考核，若硬套到成长期或高存量回报公司，反而会诱发为冲三年 FCF 削减长期研发与品牌投入（类似前文 KHC 的教训），或因怕拉低存量平均 ROIC 而拒绝回报高于 WACC 的优质扩张项目（改用经济利润增量考核更能避免此弊）（据 FW Cook 对美股前 250 家大公司长期激励的统计，采用相对股东总回报 TSR 的占 73%、利润指标占 53%，而挂钩 ROIC 等资本效率指标的仅占 34%、现金流指标占 16%。HD 2026 DEF 14A 披露 FY2023–FY2025 平均 ROIC 目标为 39.2%、实际完成 37.4%，绩效股最终按 70.1% 折减兑现；KO 2025–2027 期绩效股则挂钩三年累计 358 亿美元自由现金流目标）。[^hd-def14a]，[^ko-def14a]，[^mauboussin-capalloc]
 
-最后还要结合[《股票的类型、发行与交易形式》](https://ou-liu-red-sugar.github.io/zh/notebook/stock-types-issuance-trading/)，将股票回购与股权激励（SBC）放在一起核对**期末净股数**：MSFT FY2026 斥资 222.71 亿美元回购，但大半用于抵消 124.05 亿美元 SBC 新发股份，全年稀释股数仅微降 0.16%；AAPL 同年回购 863.90 亿美元远超 137.89 亿美元 SBC，期末流通股本净缩减 1.63%，真正提高了每一股背后的权益份额（2024 年标普成分股 SBC 总额达 3,140 亿美元，对照约 1.1 万亿美元总回购。按 FY2026 年报股数表核对：MSFT 加权稀释股数由 74.65 亿股微降至 74.53 亿股；AAPL 期末实际流通股数则由 147.73 亿股净减至 145.32 亿股。跨市场核对库存股时还须区分法域规则：香港注册上市公司自 2025 年 4 月 17 日《公司（修订）条例》生效起可合法持有库存股而非强制注销［香港非上市私人公司回购后仍须即刻注销］，中国大陆 A 股依《公司法》（2023 修订）第 162 条按用途设硬期限：用于减资的回购须自收购起 10 日内注销，用于股权激励、可转债转股或维护公司价值的库存股合计不超总股本 10% 且须在三年内转让或注销，三地制度差异见[《会计的边界、账簿流转与三地体制总图》](https://ou-liu-red-sugar.github.io/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-three-jurisdictions)）。[^mauboussin-capalloc]，[^msft-fy26]，[^aapl-fy26]
+最后还要结合[《股票的类型、发行与交易形式》](https://ou-liu-redsugar.com/zh/notebook/stock-types-issuance-trading/)，将股票回购与股权激励（SBC）放在一起核对**期末净股数**：MSFT FY2026 斥资 222.71 亿美元回购，但大半用于抵消 124.05 亿美元 SBC 新发股份，全年稀释股数仅微降 0.16%；AAPL 同年回购 863.90 亿美元远超 137.89 亿美元 SBC，期末流通股本净缩减 1.63%，真正提高了每一股背后的权益份额（2024 年标普成分股 SBC 总额达 3,140 亿美元，对照约 1.1 万亿美元总回购。按 FY2026 年报股数表核对：MSFT 加权稀释股数由 74.65 亿股微降至 74.53 亿股；AAPL 期末实际流通股数则由 147.73 亿股净减至 145.32 亿股。跨市场核对库存股时还须区分法域规则：香港注册上市公司自 2025 年 4 月 17 日《公司（修订）条例》生效起可合法持有库存股而非强制注销［香港非上市私人公司回购后仍须即刻注销］，中国大陆 A 股依《公司法》（2023 修订）第 162 条按用途设硬期限：用于减资的回购须自收购起 10 日内注销，用于股权激励、可转债转股或维护公司价值的库存股合计不超总股本 10% 且须在三年内转让或注销，三地制度差异见[《会计的边界、账簿流转与三地体制总图》](https://ou-liu-redsugar.com/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-three-jurisdictions)）。[^mauboussin-capalloc]，[^msft-fy26]，[^aapl-fy26]
 
 ROE / ROIC / ROIIC 与五年资本配置推演器
 
@@ -175,7 +175,7 @@ ROE / ROIC / ROIIC 与五年资本配置推演器
 
 **杠杆恒等式：ROE ＝ ROIC ＋（债务 ÷ 权益）×（ROIC − 税后债务利率）。把预设切到“③ 借债拉高 ROE 但 ROIC 平庸型”后，试着拖动“财务杠杆”与“利润再投资率”，可以直观看到加杠杆只抬高 ROE、不增加一分经营现金流，而把低回报再投资率降到 0% 反而止住价值毁灭。**
 
-到这里，从三表勾稽、营运资本、盈利质量到回报指标与资本配置已全盘合拢。如何把这份历史体检转成未来路径判断与赔率取舍，接下来进入卷五，先从[《事实、判断与“价格不进权重”》](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)立住证据与报价的防火墙，再沿[《业务路径、关键驱动与余量》](https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/)展开未来经营推演。
+到这里，从三表勾稽、营运资本、盈利质量到回报指标与资本配置已全盘合拢。如何把这份历史体检转成未来路径判断与赔率取舍，接下来进入卷五，先从[《事实、判断与“价格不进权重”》](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)立住证据与报价的防火墙，再沿[《业务路径、关键驱动与余量》](https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/)展开未来经营推演。
 
 [^mauboussin-roic]: Michael J. Mauboussin & Dan Callahan，[Return on Invested Capital: How to Calculate ROIC and Handle Common Issues](https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_returnoninvestedcapital.pdf)，Morgan Stanley Counterpoint Global Insights，2022-10-06。
 [^mauboussin-capalloc]: Michael J. Mauboussin & Dan Callahan，[Capital Allocation: Results, Analysis, and Assessment](https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_capitalallocation.pdf)，Morgan Stanley Counterpoint Global Insights，2025-11-05。

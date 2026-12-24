@@ -4,7 +4,7 @@ NB-N08 · 保险业：浮存金、综合成本率与准备金 · 修订于 2026-
 
 普通企业借钱扩张要付利息，到期还得还本；保险公司却能先从成千上万名投保人手里收进保费，把钱投入债券等生息资产（受监管风险资本金 RBC 约束，险企投资组合通常以固定收益为主，大幅配置股票的 Berkshire Hathaway 属于少数），等到日后出险再赔付。Berkshire Hathaway（BRK.A／BRK.B）在 2025 年末手里握着约 **1,760 亿美元**保险浮存金，当年不但一分钱利息没付，还从承保端净赚 94.6 亿美元税前利润，再叠加 125.1 亿美元税后保险投资收益。[^brk]
 
-前序主线[《客户、产品与收费方式》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/#nb-d01-finance-flow)和[《收入增长与市场预期》](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/#nb-d02-fin-revenue)已经立住了保险账本的底线：签单保费要随保障期分摊确认，收进来的钱同时挂着巨额未来赔付负债。作为独立行业深潜专题，本篇拆解保险业独有的四套核心机制：**浮存金成本、综合成本率拆解、长短尾准备金周期，以及为何保险估值要盯 `P/B` 与 `ROE`**。
+前序主线[《客户、产品与收费方式》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/#nb-d01-finance-flow)和[《收入增长与市场预期》](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/#nb-d02-fin-revenue)已经立住了保险账本的底线：签单保费要随保障期分摊确认，收进来的钱同时挂着巨额未来赔付负债。作为独立行业深潜专题，本篇拆解保险业独有的四套核心机制：**浮存金成本、综合成本率拆解、长短尾准备金周期，以及为何保险估值要盯 `P/B` 与 `ROE`**。
 
 保险业常说的**浮存金（Float）**，既属于负债而不属于股东自有资本，又因为老保单赔付的同时源源不断有新保单续费进账，在稳健经营的险企账上呈现出类似“循环永续资金池”的特征。按照 BRK 2025 年报的定义，浮存金主体由**未付赔款及理赔费用准备金**、**未赚保费**与寿险／年金给付负债构成，再减去应收保费、应收再保险赔款及递延保单获取成本（DAC）。[^brk] 需要划清子行业边界：下文围绕综合成本率、巨灾赔付率与准备金开发三角的分析，主要适用于**财产与意外险（P&C）及再保险公司**；寿险／年金公司重在利差管理、久期匹配与退保挤兑，健康险则盯紧医疗赔付率（MLR），不能混用同一套财险标尺。
 
@@ -40,6 +40,6 @@ NB-N08 · 保险业：浮存金、综合成本率与准备金 · 修订于 2026-
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/#nb-n08-float) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/industry-insurance-float.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/industry-insurance-float.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/industry-insurance-float/#nb-n08-float) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/industry-insurance-float.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/industry-insurance-float.md)
 
 <!-- Generated from published notebook Markdown. -->

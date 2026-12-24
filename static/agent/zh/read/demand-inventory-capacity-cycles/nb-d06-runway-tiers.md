@@ -4,7 +4,7 @@ NB-D06 · 需求、库存与产能周期 · 修订于 2026-11-29
 
 外部资金一旦收紧，六家 AI 买方不会在同一季度集体停止下单，原因在于它们自身的**资金跑道**（Cash Runway）拉开了五档落差。若做一次严苛冻结压力测试——假设外部发债窗口突然关闭，账面现金扣除依赖于继续扩产的客户押金、扣除 12 个月到期债务再扣除三级流动性 AI 实验室股权——高杠杆的算力租户会最先撞墙，而完全内生自足的软件巨头则几乎不受外部利率摆布。
 
-债市定价已提前映射这五档分化：投资级基准 Moody's Baa 利差（`BAA10Y`）仍处 1.538% 低位[^fred-baa]，CRWV 2032 年无担保债收益率却已升至约 15.0%、五年期 CDS 走阔至 1,194.5 bp。严苛冻结口径与防守方融资口径的跑道落差（及其与[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)的衔接）见下图。读图时需守住一条物理边界：**严苛冻结口径测的是“假设维持峰值扩产不减速且外部债市冰封，账面现金能撑几个月”，并不等同于企业真实生存跑道**——像 AMZN 这类核心主业现金流厚实且近半 CapEx 为短周期服务器的巨头，一旦信用收紧可在 1–2 个季度内主动砍单转正 FCF，与 CRWV 等背负刚性债墙与不可撤销长租、停扩仍持续失血的借款人不可混为一谈：
+债市定价已提前映射这五档分化：投资级基准 Moody's Baa 利差（`BAA10Y`）仍处 1.538% 低位[^fred-baa]，CRWV 2032 年无担保债收益率却已升至约 15.0%、五年期 CDS 走阔至 1,194.5 bp。严苛冻结口径与防守方融资口径的跑道落差（及其与[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)的衔接）见下图。读图时需守住一条物理边界：**严苛冻结口径测的是“假设维持峰值扩产不减速且外部债市冰封，账面现金能撑几个月”，并不等同于企业真实生存跑道**——像 AMZN 这类核心主业现金流厚实且近半 CapEx 为短周期服务器的巨头，一旦信用收紧可在 1–2 个季度内主动砍单转正 FCF，与 CRWV 等背负刚性债墙与不可撤销长租、停扩仍持续失血的借款人不可混为一谈：
 
 买方现金流跑道五档分层：严苛冻结口径 vs. 防守方融资口径
 
@@ -20,6 +20,6 @@ NB-D06 · 需求、库存与产能周期 · 修订于 2026-11-29
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/#nb-d06-runway-tiers) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/demand-inventory-capacity-cycles.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/demand-inventory-capacity-cycles.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/#nb-d06-runway-tiers) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/demand-inventory-capacity-cycles.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/demand-inventory-capacity-cycles.md)
 
 <!-- Generated from published notebook Markdown. -->

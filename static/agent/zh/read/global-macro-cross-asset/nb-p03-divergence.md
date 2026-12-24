@@ -50,6 +50,6 @@ R_{\text{USD}}=(1+r_{\text{local}})(1+r_{\text{fx}})-1=r_{\text{local}}+r_{\text
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/global-macro-cross-asset/#nb-p03-divergence) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/global-macro-cross-asset.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/global-macro-cross-asset.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/global-macro-cross-asset/#nb-p03-divergence) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/global-macro-cross-asset.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/global-macro-cross-asset.md)
 
 <!-- Generated from published notebook Markdown. -->

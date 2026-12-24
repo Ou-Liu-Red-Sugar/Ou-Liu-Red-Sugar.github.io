@@ -30,7 +30,7 @@ SNOW 股票报酬
 
 **SNOW FY2026 融资流出 15.5 亿美元含回购 8.74 亿与员工归属税净额结算 6.73 亿；两条路径都躲不开真实人力代价。**
 
-正因如此，核对[《股东回报：分红、回购与增发》](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/)里的回购时，得先扣掉对冲 SBC 摊薄的部分。另一大雷区是**连续重组**（Restructuring）：十几年关厂一次可以单列，可 **HP Inc.**（HPQ）连剔三年重组费，年报当天又推未来三年新计划，[^hpq-fy25]，[^hpq-fy24] 说明它已是常态经营开支。把 MSFT、SNOW 与 HPQ 并排看，同一规则下的正反走向清清楚楚：
+正因如此，核对[《股东回报：分红、回购与增发》](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/)里的回购时，得先扣掉对冲 SBC 摊薄的部分。另一大雷区是**连续重组**（Restructuring）：十几年关厂一次可以单列，可 **HP Inc.**（HPQ）连剔三年重组费，年报当天又推未来三年新计划，[^hpq-fy25]，[^hpq-fy24] 说明它已是常态经营开支。把 MSFT、SNOW 与 HPQ 并排看，同一规则下的正反走向清清楚楚：
 
 同套 Non-GAAP 规则的三种用法：克制扣回、高 SBC 洗白与连续重组
 
@@ -56,6 +56,6 @@ HP Inc.（HPQ）连续重组警示：FY23 剔除 527 M、FY24 剔除 301 M、FY2
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/#nb-e06-adjustments) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/earnings-quality-comparability.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/earnings-quality-comparability.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/earnings-quality-comparability/#nb-e06-adjustments) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/earnings-quality-comparability.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/earnings-quality-comparability.md)
 
 <!-- Generated from published notebook Markdown. -->

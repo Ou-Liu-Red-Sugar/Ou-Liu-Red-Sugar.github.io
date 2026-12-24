@@ -18,7 +18,7 @@
     <div class="home-sec-title">
       <div>
         <h2 id="home-notebook-title">{{ if $zh }}投资学笔记{{ else }}Investment notebook{{ end }}</h2>
-        <p class="home-sec-sub">{{ if $zh }}主线 {{ sub .available_count $optReady }} 篇 · 专题 {{ $optReady }} 篇{{ else }}{{ sub .available_count $optReady }} chapters and {{ $optReady }} topical notes in Chinese{{ end }}</p>
+        <p class="home-sec-sub">{{ if $zh }}主线 {{ sub .available_count $optReady }} 篇 · 专题 {{ $optReady }} 篇{{ else }}Currently available in Chinese only.{{ end }}</p>
       </div>
     </div>
     <div class="home-sec-tools">
@@ -168,10 +168,10 @@
       {{ if $zh }}想按问题找文章，可以从知识图谱里选一个主题。{{ else }}Choose a topic on the graph to find related chapters.{{ end }}
     </p>
     <nav class="home-sec-nav" aria-label="{{ if $zh }}投资学笔记入口{{ else }}Investment notebook links{{ end }}">
-      <a class="home-sec-link is-strong" href="/zh/notebook/">{{ if $zh }}全部目录{{ else }}All entries{{ end }}<span class="home-arrow" aria-hidden="true">→</span></a>
+      <a class="home-sec-link is-strong" href="/zh/notebook/" hreflang="zh">{{ if $zh }}全部目录{{ else }}All {{ .available_count }} notes in Chinese{{ end }}<span class="home-arrow" aria-hidden="true">→</span></a>
       <a class="home-sec-link" href="/zh/notebook/#nb-graph">{{ if $zh }}知识图谱{{ else }}Topic graph{{ end }}</a>
       <a class="home-sec-link" href="/zh/notebook/reading-route/">{{ if $zh }}顺序路线{{ else }}Reading route{{ end }}</a>
-      <a class="home-sec-link" href="/zh/accounting/">{{ if $zh }}会计学原理{{ else }}Accounting (中文){{ end }}</a>
+      <a class="home-sec-link" href="/zh/accounting/" hreflang="zh">{{ if $zh }}会计学原理{{ else }}Accounting (Chinese only){{ end }}</a>
     </nav>
   </footer>
 </section>

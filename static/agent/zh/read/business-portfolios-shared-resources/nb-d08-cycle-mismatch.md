@@ -45,7 +45,7 @@ NB-D08 · 业务集合与共享资源 · 修订于 2026-11-29
 
 **点击切换 CAT 与 CMI 分部全景。按分部各自所处的周期位置独立建模，才能算准整家公司穿越周期的真实盈利中枢。**
 
-把两家公司的内部账本摊开，估值方法便不言自明：无论是 CAT 还是 CMI，都不能因为发电分部订单饱满，就把整家公司重估成没有周期波动的稳态成长股；稳妥的做法是给发电业务按在手积压与环评交期单独推演产能爬坡，同时给建筑机械或重卡发动机保留完整的历史下行周期回撤弹性[^cat-10q]，[^cat-10k]，[^cmi-10q]（例如在[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)的 CAT 案例中，二级市场买方对手盘之所以给出 623.94 美元高价，很大一部分估值溢价分歧（合计约 +139.15 美元/股）正是假定发电高利润率外溢的同时，建筑与矿业板块不再重演历史周期回撤）。
+把两家公司的内部账本摊开，估值方法便不言自明：无论是 CAT 还是 CMI，都不能因为发电分部订单饱满，就把整家公司重估成没有周期波动的稳态成长股；稳妥的做法是给发电业务按在手积压与环评交期单独推演产能爬坡，同时给建筑机械或重卡发动机保留完整的历史下行周期回撤弹性[^cat-10q]，[^cat-10k]，[^cmi-10q]（例如在[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)的 CAT 案例中，二级市场买方对手盘之所以给出 623.94 美元高价，很大一部分估值溢价分歧（合计约 +139.15 美元/股）正是假定发电高利润率外溢的同时，建筑与矿业板块不再重演历史周期回撤）。
 
 [^cat-10q]: Caterpillar Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交，Note 16 分部业绩与铁路业务内部重划、780 亿美元积压、建筑工程机械去库存，以及 MP&E 与 Cat Financial 补充合并分拆数据。
 
@@ -55,6 +55,6 @@ NB-D08 · 业务集合与共享资源 · 修订于 2026-11-29
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/business-portfolios-shared-resources/#nb-d08-cycle-mismatch) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/business-portfolios-shared-resources.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/business-portfolios-shared-resources.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/business-portfolios-shared-resources/#nb-d08-cycle-mismatch) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/business-portfolios-shared-resources.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/business-portfolios-shared-resources.md)
 
 <!-- Generated from published notebook Markdown. -->

@@ -14,9 +14,9 @@ NB-A02 · 投资期限与现金需要 · 修订于 2026-11-26
 
 **指示条表示付款日金额的可预期程度；暖褐标签标出股票变现中容易漏算的 T+1 交收与转出银行等待环节。**
 
-最后一行里，还藏着一段很容易漏算的时间。[《报价、订单与实际成交》](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/)介绍过，美国多数证券交易按 T+1 交收：周五卖出 VOO，要到下周一才完成交收，之后再把资金从券商账户转到银行，还要按账户和银行的流程排队处理。如果付款日就在周一，等到周五才卖股票，时间就已经来不及了。因此，凡是打算靠卖出资产来付款，都要把卖出、交收和银行转账的时间一并留出来。[^settlement]，[^cash-account]
+最后一行里，还藏着一段很容易漏算的时间。[《报价、订单与实际成交》](https://ou-liu-redsugar.com/zh/notebook/quotes-orders-execution/)介绍过，美国多数证券交易按 T+1 交收：周五卖出 VOO，要到下周一才完成交收，之后再把资金从券商账户转到银行，还要按账户和银行的流程排队处理。如果付款日就在周一，等到周五才卖股票，时间就已经来不及了。因此，凡是打算靠卖出资产来付款，都要把卖出、交收和银行转账的时间一并留出来。[^settlement]，[^cash-account]
 
-债券和期权这类合约，自身还约定了付息、到期或行权付款的日期，持有它们时也要把这些节点放进同一张时间表；具体怎样计算，留给按需专题[《债券的现金流与收益》](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-R)和[《期权权利、盈亏与退出》](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-G)。
+债券和期权这类合约，自身还约定了付息、到期或行权付款的日期，持有它们时也要把这些节点放进同一张时间表；具体怎样计算，留给按需专题[《债券的现金流与收益》](https://ou-liu-redsugar.com/zh/notebook/#topic-R)和[《期权权利、盈亏与退出》](https://ou-liu-redsugar.com/zh/notebook/#topic-G)。
 
 [^settlement]: [SEC：New “T+1” Settlement Cycle – What Investors Need To Know](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin)，2024-03-27，What is Settlement?。这里采用美国通常证券交易的交收周期，不推广到所有市场。
 
@@ -24,6 +24,6 @@ NB-A02 · 投资期限与现金需要 · 修订于 2026-11-26
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/#nb-a02-liquidity) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/investment-horizon-cash.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/investment-horizon-cash.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/#nb-a02-liquidity) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/investment-horizon-cash.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/investment-horizon-cash.md)
 
 <!-- Generated from published notebook Markdown. -->

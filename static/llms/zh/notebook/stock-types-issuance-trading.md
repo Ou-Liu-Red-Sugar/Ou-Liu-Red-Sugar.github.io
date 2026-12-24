@@ -2,7 +2,7 @@
 
 从同样一股 RDDT 的钱流向谁说起，理解股份类别与权利、新股与旧股、员工股份的归属与解禁，再看 ADR 怎样对应境外原股。
 
-网页 / HTML: [股票的类型、发行与交易形式](https://ou-liu-red-sugar.github.io/zh/notebook/stock-types-issuance-trading/)
+网页 / HTML: [股票的类型、发行与交易形式](https://ou-liu-redsugar.com/zh/notebook/stock-types-issuance-trading/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-26
 
@@ -126,7 +126,7 @@ RDDT 员工 RSU 的两条线：取得股份要经过授予奖励、完成服务�
 
 ## ADR 与存托安排 {#nb-b01-adr}
 
-除了直接买公司发行的股票，我们在市场上买到的也可能是存托证券。[《股票、公司与股价》](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/)里提到的 SKHY 就在美国市场交易，每份对应十分之一股 SK hynix（000660）韩国普通股。这两边怎样连在一起，顺着托管和存托的安排就能看明白。[^adr]，[^skhy]
+除了直接买公司发行的股票，我们在市场上买到的也可能是存托证券。[《股票、公司与股价》](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/)里提到的 SKHY 就在美国市场交易，每份对应十分之一股 SK hynix（000660）韩国普通股。这两边怎样连在一起，顺着托管和存托的安排就能看明白。[^adr]，[^skhy]
 
 韩国原股存入当地托管机构，托管方确认收妥后，存托银行据此发行相应的存托证券。在 SKHY 的公开存托文件中，Citibank 担任存托银行，Korea Securities Depository（KSD）担任韩国托管机构。投资者在美股市场买入已有的 SKHY 时，持有的是存托证券，买款付给卖方，原股仍留在托管安排中。与二级市场转让已有股份一样，市场上转让已有存托凭证也不会为 SK hynix 带来新增融资。[^skhy-terms]
 
@@ -152,11 +152,11 @@ SKHY 持有人美国市场
 
 存托机构还要处理持有期间的事务。公司支付现金分红后，款项经托管与存托安排处理，再分配给存托证券持有人；公司信息和投票事项也通过这条渠道传递，持有人按通知发出投票指示，再由存托机构依约办理（SKHY 公开存托文件规定，现金分红换成美元、扣除有关税费后分配；投票指示须及时提交，并对应整股股份。费用、汇兑和投票程序会影响持有人实际收到的现金及权利行使）。[^skhy-terms]
 
-存托凭证与原股之间还可以按规定转换：存入原股可以形成相应凭证，交回凭证注销则可以提取对应原股。不过双向转换受券商支持、存托费用及两地市场规则约束；若遇外资持股上限或存托银行关闭创设窗口（如部分韩国、台湾热门标的），套利通道受阻便会令 ADR 长期维持高额溢价，持有期间还需留意存托银行按股收取的年度托管费，以及发行人主动设立的“有赞助 ADR”与机构自行发行的“无赞助 ADR”在信息披露上的差异（办理转换还涉及文件、税费、适用规则和处理时间；发行或注销费用之外，也可能有登记、通讯及汇兑成本）。有了这层联系，就可以继续比较[《股票、公司与股价》](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/)中的两地价格：除了统一股数和币种，还要考虑买卖时点、转换条件与交易成本，两个市场显示的价差才有具体含义。[^skhy-terms]
+存托凭证与原股之间还可以按规定转换：存入原股可以形成相应凭证，交回凭证注销则可以提取对应原股。不过双向转换受券商支持、存托费用及两地市场规则约束；若遇外资持股上限或存托银行关闭创设窗口（如部分韩国、台湾热门标的），套利通道受阻便会令 ADR 长期维持高额溢价，持有期间还需留意存托银行按股收取的年度托管费，以及发行人主动设立的“有赞助 ADR”与机构自行发行的“无赞助 ADR”在信息披露上的差异（办理转换还涉及文件、税费、适用规则和处理时间；发行或注销费用之外，也可能有登记、通讯及汇兑成本）。有了这层联系，就可以继续比较[《股票、公司与股价》](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/)中的两地价格：除了统一股数和币种，还要考虑买卖时点、转换条件与交易成本，两个市场显示的价差才有具体含义。[^skhy-terms]
 
-认清底层是哪家公司以后，我们还要弄清手里实际拿着什么。直接持有的股份由公司发行，权利写在股份类别里；SKHY 这样的存托证券由存托银行发行，分红、投票和转换都要经过存托渠道。围绕同一只股票，市场上还有代币化产品、个股期货和股票永续等形式，对应的权益与资金要求各不相同，按需专题[《个股期货、股票永续与代币化股票》](https://ou-liu-red-sugar.github.io/zh/notebook/#topic-K)会把它们放在一起比较。
+认清底层是哪家公司以后，我们还要弄清手里实际拿着什么。直接持有的股份由公司发行，权利写在股份类别里；SKHY 这样的存托证券由存托银行发行，分红、投票和转换都要经过存托渠道。围绕同一只股票，市场上还有代币化产品、个股期货和股票永续等形式，对应的权益与资金要求各不相同，按需专题[《个股期货、股票永续与代币化股票》](https://ou-liu-redsugar.com/zh/notebook/#topic-K)会把它们放在一起比较。
 
-回到直接持有的股份，公司还会通过分红、回购和增发改变每股能分到什么。下一篇[《股东回报：分红、回购与增发》](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/)从 AAPL 的分红与回购讲起。
+回到直接持有的股份，公司还会通过分红、回购和增发改变每股能分到什么。下一篇[《股东回报：分红、回购与增发》](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/)从 AAPL 的分红与回购讲起。
 
 [^stock-types]: [Investor.gov：Stocks](https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks)，What kinds of stocks are there? 及清算顺序说明。
 [^alphabet]: [Alphabet 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm)，Item 5、Note 11、Note 12；[股份权利说明](https://www.sec.gov/Archives/edgar/data/1652044/000165204423000016/googexhibit420q42022.htm)，Voting Rights、Liquidation Rights、Conversion。

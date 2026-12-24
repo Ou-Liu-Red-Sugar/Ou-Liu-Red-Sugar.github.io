@@ -1,9 +1,11 @@
 """Local proof reader. Read only the two compiled chapters, never write in Mathwriting."""
-import json, re, subprocess, os, html, unicodedata
+import json, re, subprocess, os, html, unicodedata, sys
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
 repo = here.parents[1]
+sys.path.insert(0, str(repo / "tools"))
+from site_origin import BASE_URL
 books = Path(os.environ.get("MATHWRITING", "F:/Mathwriting"))
 katex = os.environ.get("KATEX", "katex")
 read = lambda name: (here/name).read_text(encoding="utf-8")
@@ -36,7 +38,7 @@ for tag,(vol,chapter,label,kind,title,physical) in tags.items():
     name = "§"+number if kind=="节" else f"{kind} {number}"
     pdf=f"papers/notes/{vol}.pdf#page={physical}"
     meta[tag]=dict(tag=tag,vol=volume,book=book,name=name,title=title,number=number,label=label,
-                   page=folio,href="/"+pdf,pdf="https://ou-liu-red-sugar.github.io/"+pdf)
+                   page=folio,href="/"+pdf,pdf=BASE_URL+pdf)
     if tag in ('GZGM','GQX7','GRNN','GKDC','G8V6','GP44','GMDG','GP5X','G9JJ','GQ3H'):
         # These have a manually transcribed bilingual statement in the reader,
         # including a text equivalent for each original diagram. Keep the

@@ -27,7 +27,7 @@
 @media (max-width:760px) {
   .notebook-app .masthead-wiki .masthead-dropdown-menu { left:-72px; }
   .notebook-app .masthead-inner .masthead-dropdown:not(.wiki-dropdown,.math-dropdown) .masthead-dropdown-menu {
-    left:auto; right:-42px;
+    left:auto; right:-70px;
   }
   html[lang^=zh] .notebook-app .masthead-inner .masthead-dropdown:not(.wiki-dropdown,.math-dropdown) .masthead-dropdown-menu {
     right:-56px;

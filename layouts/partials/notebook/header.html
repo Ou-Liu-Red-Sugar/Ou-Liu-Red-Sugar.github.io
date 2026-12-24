@@ -52,11 +52,11 @@
         <div class="masthead-dropdown-menu" role="menu">
           <a href="/{{ .Lang }}/notebook/" role="menuitem"{{ if eq .Section "notebook" }} aria-current="page"{{ end }}>
             <span class="md-item-title">{{ if $zh }}投资学笔记{{ else }}Investment Notebook{{ end }}</span>
-            <span class="md-item-meta">{{ with $route }}{{ .available_count }}/{{ len $map.entries }}{{ end }}</span>
+            <span class="md-item-meta">{{ if and (not $zh) (not (where site.Data.notebook.entries "lang" "en")) }}Chinese only{{ else }}{{ with $route }}{{ .available_count }}/{{ len $map.entries }}{{ end }}{{ end }}</span>
           </a>
           <a href="/zh/accounting/" role="menuitem"{{ if eq .Section "accounting" }} aria-current="page"{{ end }}>
             <span class="md-item-title">{{ if $zh }}会计学原理{{ else }}Accounting{{ end }}</span>
-            <span class="md-item-meta">{{ if not $zh }}中文{{ else if gt $acTotal 0 }}{{ $acAvail }}/{{ $acTotal }}{{ else }}基础课{{ end }}</span>
+            <span class="md-item-meta">{{ if not $zh }}Chinese only{{ else if gt $acTotal 0 }}{{ $acAvail }}/{{ $acTotal }}{{ else }}基础课{{ end }}</span>
           </a>
           <a href="/{{ .Lang }}/fieldnotes/" role="menuitem"{{ if eq .Section "fieldnotes" }} aria-current="page"{{ end }}>
             <span class="md-item-title">{{ if $zh }}田野笔记{{ else }}Fieldnotes{{ end }}</span>

@@ -2,13 +2,13 @@
 
 厘清 GAAP 与 Non-GAAP 利润的 SEC 监管护栏及 Adjusted EBITDA、Adjusted Operating Income、Adjusted EPS 的适用边界；对照 MSFT、KO、SNOW 与 HPQ 真实调节表辨别合理剔除项与股权激励 SBC、连续重组等伪一次性项，并以现金印证、META 与 GOOGL 服务器折旧延寿及股数稀释完成盈利质量体检。
 
-网页 / HTML: [盈利质量与可比口径](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)
+网页 / HTML: [盈利质量与可比口径](https://ou-liu-redsugar.com/zh/notebook/earnings-quality-comparability/)
 
 语言 / Language: zh · 更新 / Revised: 2026-12-08
 
 2026 年 2 月 25 日，**Snowflake**（SNOW）发布 2026 财年业绩，同一份公告摆出两份相反成绩单：按美国公认会计准则（GAAP），全年净亏损 **13.32 亿美元**（每股 −3.95 美元）；按**非 GAAP**（Non-GAAP）口径，公司反而盈利 **4.66 亿美元**（每股 1.25 美元，按次日收盘 173.06 美元算约 138.3 倍市盈率）。[^snow-fy26]，[^market-closes]
 
-同一家公司、同一段十二个月的经营，为什么既能写成“巨亏 13.3 亿”，又能写成“盈利 4.7 亿”？就像上篇[《债务、融资与现金低谷》](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/)末尾看到的 BA 账面营业利润混入了 9,672 M 美元一次性资产处置收益一样，真要拿利润去比较两家公司、判断偿债能力或算市盈率，还得把一次性项和管理层的调整口径拆开，再用现金流、折旧估计和稀释股数做一轮体检。
+同一家公司、同一段十二个月的经营，为什么既能写成“巨亏 13.3 亿”，又能写成“盈利 4.7 亿”？就像上篇[《债务、融资与现金低谷》](https://ou-liu-redsugar.com/zh/notebook/debt-financing-cash-troughs/)末尾看到的 BA 账面营业利润混入了 9,672 M 美元一次性资产处置收益一样，真要拿利润去比较两家公司、判断偿债能力或算市盈率，还得把一次性项和管理层的调整口径拆开，再用现金流、折旧估计和稀释股数做一轮体检。
 
 ## GAAP 与 Non-GAAP：监管护栏与常见调整指标 {#nb-e06-gaap-nongaap}
 
@@ -23,7 +23,7 @@
 
 一般而言，SEC 护栏只管“不误导、有披露、可回溯”，并不替投资者裁定每一项加回值不值得认可——例如股权激励属于非现金薪酬，监管并不一刀切禁止加回，最终取舍只能由读者自己完成（上述护栏源自 SEC Regulation G、Regulation S-K Item 10(e) 及 Non-GAAP Financial Measures C&DI：同等突出度对应 Item 10(e)(1)(i)(A) 与 Question 102.10(a)；定量调节表对应 Regulation G 与 Item 10(e)(1)(i)(B)；禁止剔除常态现金费用对应 Rule 100(b) 与 Question 100.01；双向对称与两年红线对应 Question 100.03 与 Item 10(e)(1)(ii)(B)。此外，Question 100.02 要求跨期口径一致，变更须说明并视重要性重述；Question 100.04 禁止改写 GAAP 确认计量原则，如将分期确认的订阅收入改为按开票确认；Question 102.11 规定调整项不可直接以税后净额打包，所得税影响须单独列行并说明依据；Question 102.05 与 102.07 明确自由现金流无统一定义，禁止列报“每股自由现金流”或“每股 EBITDA”）。
 
-跨市场对照港股与国际财报时，还须留意即将落地的准则升级：国际财务报告准则 **IFRS 18**（香港同步实施 **HKFRS 18**）将于 **2027 年 1 月 1 日**起强制生效，把“营业利润”划为统一法定小计，并首次把管理层对外披露的自定义盈利指标（**MPM**，Management-Defined Performance Measures）纳入经审计附注调节表；中国大陆亦已于 2026 年 8 月正式发布对标 IFRS 18 的新 CAS 30（财会〔2026〕11 号，境内外同时上市及境外上市采用 IFRS／CAS 企业自 2027-01-01 同步执行，其余境内上市企业 2029 年起执行；三地准则框架对照见[《会计的边界、账簿流转与三地体制总图》](https://ou-liu-red-sugar.github.io/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-three-jurisdictions)）（IFRS 18／HKFRS 18 要求 2027 年首年追溯重述 2026 年比较期利润表，将收支统一划分为经营、投资、筹资、所得税与终止经营五大类，并在经审计附注中逐项披露 MPM 与最直接可比法定小计之间的调节额、所得税影响及非控制性权益效应，在国际准则端补齐了与美股 SEC Regulation G 对等的透明度）。
+跨市场对照港股与国际财报时，还须留意即将落地的准则升级：国际财务报告准则 **IFRS 18**（香港同步实施 **HKFRS 18**）将于 **2027 年 1 月 1 日**起强制生效，把“营业利润”划为统一法定小计，并首次把管理层对外披露的自定义盈利指标（**MPM**，Management-Defined Performance Measures）纳入经审计附注调节表；中国大陆亦已于 2026 年 8 月正式发布对标 IFRS 18 的新 CAS 30（财会〔2026〕11 号，境内外同时上市及境外上市采用 IFRS／CAS 企业自 2027-01-01 同步执行，其余境内上市企业 2029 年起执行；三地准则框架对照见[《会计的边界、账簿流转与三地体制总图》](https://ou-liu-redsugar.com/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-three-jurisdictions)）（IFRS 18／HKFRS 18 要求 2027 年首年追溯重述 2026 年比较期利润表，将收支统一划分为经营、投资、筹资、所得税与终止经营五大类，并在经审计附注中逐项披露 MPM 与最直接可比法定小计之间的调节额、所得税影响及非控制性权益效应，在国际准则端补齐了与美股 SEC Regulation G 对等的透明度）。
 
 看懂监管底线后，财报和电话会里最常碰到的三类调整口径——**Adjusted EBITDA**、**Adjusted Operating Income** 与 **Adjusted EPS**——各自站在利润表的不同台阶，用途和踩坑边界一目了然：
 
@@ -65,7 +65,7 @@ SNOW 股票报酬
 
 **SNOW FY2026 融资流出 15.5 亿美元含回购 8.74 亿与员工归属税净额结算 6.73 亿；两条路径都躲不开真实人力代价。**
 
-正因如此，核对[《股东回报：分红、回购与增发》](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/)里的回购时，得先扣掉对冲 SBC 摊薄的部分。另一大雷区是**连续重组**（Restructuring）：十几年关厂一次可以单列，可 **HP Inc.**（HPQ）连剔三年重组费，年报当天又推未来三年新计划，[^hpq-fy25]，[^hpq-fy24] 说明它已是常态经营开支。把 MSFT、SNOW 与 HPQ 并排看，同一规则下的正反走向清清楚楚：
+正因如此，核对[《股东回报：分红、回购与增发》](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/)里的回购时，得先扣掉对冲 SBC 摊薄的部分。另一大雷区是**连续重组**（Restructuring）：十几年关厂一次可以单列，可 **HP Inc.**（HPQ）连剔三年重组费，年报当天又推未来三年新计划，[^hpq-fy25]，[^hpq-fy24] 说明它已是常态经营开支。把 MSFT、SNOW 与 HPQ 并排看，同一规则下的正反走向清清楚楚：
 
 同套 Non-GAAP 规则的三种用法：克制扣回、高 SBC 洗白与连续重组
 
@@ -106,9 +106,9 @@ Snowflake FY2026（截至 2026-01-31）· 参考价 173.06 美元（2026-02-26 �
 
 **Richard G. Sloan** 在 1996 年检验了三十年间四万余个美股公司年度样本后发现，靠应收账款激增、存货积压或费用资本化撑起的“高应计盈利”，次年持续性明显弱于有现金流托底的盈利；市场常常只盯利润数字，导致高应计公司随后一年普遍跑输。[^sloan-1996]
 
-有两类跨准则与并购期常见失真，光看当期利润表很难察觉：一是**研发与软件资本化双向口径差**——国际准则 IFRS（IAS 38）、香港 HKAS 38 与中国大陆 CAS 6 均允许满足技术可行性等条件的开发阶段支出资本化为无形资产（具体科目落点见[复式记账与科目表](https://ou-liu-red-sugar.github.io/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)），美股内部开发软件准则（ASC 350-40）与对外销售软件准则（ASC 985-20）亦允许类似处理，相较全额费用化会同时抬高当期营业利润与经营现金流（流出转入投资现金流）；但反过来，US GAAP 强制把绝大部分有机研发与获客当期费用化，也会系统性压低有机研发型成长股的表观利润与净资产（相对于建厂资本化的重资产公司或并购入账无形资产的同行），因此跨公司对比须把研发处理拉到同一口径（统一费用化或统一资本化摊销）后再比较；二是**连续并购积累的商誉与品牌减值风险**——例如 **The Kraft Heinz Company**（KHC）在激进并购整合后多年呈现高账面利润率，却在 FY2018 Form 10-K 中一次性确认约 **155 亿美元**第四季度（全年累计 **159 亿美元**，含约 70 亿美元商誉与 89 亿美元 Kraft、Oscar Mayer 等商标）非现金减值，暴露出长期压缩品牌投入换取短期利润的真实代价。[^khc-10k-18]
+有两类跨准则与并购期常见失真，光看当期利润表很难察觉：一是**研发与软件资本化双向口径差**——国际准则 IFRS（IAS 38）、香港 HKAS 38 与中国大陆 CAS 6 均允许满足技术可行性等条件的开发阶段支出资本化为无形资产（具体科目落点见[复式记账与科目表](https://ou-liu-redsugar.com/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)），美股内部开发软件准则（ASC 350-40）与对外销售软件准则（ASC 985-20）亦允许类似处理，相较全额费用化会同时抬高当期营业利润与经营现金流（流出转入投资现金流）；但反过来，US GAAP 强制把绝大部分有机研发与获客当期费用化，也会系统性压低有机研发型成长股的表观利润与净资产（相对于建厂资本化的重资产公司或并购入账无形资产的同行），因此跨公司对比须把研发处理拉到同一口径（统一费用化或统一资本化摊销）后再比较；二是**连续并购积累的商誉与品牌减值风险**——例如 **The Kraft Heinz Company**（KHC）在激进并购整合后多年呈现高账面利润率，却在 FY2018 Form 10-K 中一次性确认约 **155 亿美元**第四季度（全年累计 **159 亿美元**，含约 70 亿美元商誉与 89 亿美元 Kraft、Oscar Mayer 等商标）非现金减值，暴露出长期压缩品牌投入换取短期利润的真实代价。[^khc-10k-18]
 
-不过，这一比值切忌机械照套，双向背离都得顺着现金流量表查明原因。CFO 远低于净利，有时只因偶发大额付款（例如 KO FY25 付清一次性 fairlife 尾款，还原后便回到 1 倍以上）[^ko-fy25]，或是高增速正营运资本企业正常扩产备货（如[《收入、回款与营运资本》](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/)里的 NVDA）；CFO 远高于净利，则要分清是 MSFT 式折旧与预收款支撑（仍须对照[《利润、资本开支与现金》](https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/)查资本开支）、衰退企业清库存收旧账带来的短期回血，还是 SNOW 式被巨额 SBC 加回撑胖的表观现金流。[^msft-fy26]，[^snow-fy26]
+不过，这一比值切忌机械照套，双向背离都得顺着现金流量表查明原因。CFO 远低于净利，有时只因偶发大额付款（例如 KO FY25 付清一次性 fairlife 尾款，还原后便回到 1 倍以上）[^ko-fy25]，或是高增速正营运资本企业正常扩产备货（如[《收入、回款与营运资本》](https://ou-liu-redsugar.com/zh/notebook/revenue-collections-working-capital/)里的 NVDA）；CFO 远高于净利，则要分清是 MSFT 式折旧与预收款支撑（仍须对照[《利润、资本开支与现金》](https://ou-liu-redsugar.com/zh/notebook/profit-capex-cash/)查资本开支）、衰退企业清库存收旧账带来的短期回血，还是 SNOW 式被巨额 SBC 加回撑胖的表观现金流。[^msft-fy26]，[^snow-fy26]
 
 **第二道体检**查**会计估计变动**。一台数据中心服务器到底能用 4 年、5.5 年还是 6 年，并没有固定物理标准，全凭管理层估计。近年来算力开支大增，**Meta Platforms**（META）与 **Alphabet**（GOOGL）等云巨头陆续拉长了服务器折旧年限：[^meta-10k-25]，[^googl-10k-23] 账面折旧一降，当期 GAAP 利润立刻变厚，可公司银行账户并没有多进一分钱。
 
@@ -150,7 +150,7 @@ GAAP 盈利质量的三道体检：现金、折旧与分母
 
 **点击切换三道 GAAP 体检。估值与跨年比较时，须将分子调整、现金流与稀释分母合在一起核验。**
 
-把利润分子、现金印证、折旧估计和股数分母校准到同一把尺子后，财报里的盈利才真正可比。接下来要追问的是：公司赚回来的真现金流向了再投资、并购、还债还是回购，管理层激励又怎样塑造这些取舍——下一篇[《资本配置、激励与每股结果》](https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/)继续展开。
+把利润分子、现金印证、折旧估计和股数分母校准到同一把尺子后，财报里的盈利才真正可比。接下来要追问的是：公司赚回来的真现金流向了再投资、并购、还债还是回购，管理层激励又怎样塑造这些取舍——下一篇[《资本配置、激励与每股结果》](https://ou-liu-redsugar.com/zh/notebook/capital-allocation-incentives-per-share/)继续展开。
 
 [^snow-fy26]: Snowflake Inc.，[FY2026 Q4 及全财年业绩公告（EX-99.1）](https://www.sec.gov/Archives/edgar/data/1640147/000162828026011631/fy2026q4earnings.htm)（2026-02-25）与 [FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm)，截至 2026-01-31 的利润表、现金流量表、GAAP—Non-GAAP 调节表及稀释股数明细。
 [^market-closes]: 财报后次一交易日收盘参考价：SNOW 2026-02-26 收盘 173.06 美元、HPQ 2025-11-26 收盘 23.98 美元，以及 MSFT 2026-07-30 收盘 451.10 美元（与《亏损、波动与持有能力》一致），见 [Yahoo Finance 历史行情](https://finance.yahoo.com/quote/SNOW/history/)。

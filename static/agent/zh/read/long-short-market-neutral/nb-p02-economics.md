@@ -38,6 +38,6 @@ NB-P02 · 股票多空与市场中性 · 修订于 2026-11-26
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/#nb-p02-economics) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/long-short-market-neutral.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/long-short-market-neutral.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/long-short-market-neutral/#nb-p02-economics) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/long-short-market-neutral.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/long-short-market-neutral.md)
 
 <!-- Generated from published notebook Markdown. -->

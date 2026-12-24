@@ -18,7 +18,7 @@ Microsoft（MSFT）FY2026（M 美元）：DSO 82.9 天、短期预收 75.6 天�
 
 另一端的 **COST** 走了相反的路径：门店几乎现款现结，精简单品品项（SKU）又把货架周转压得比上游账期还短，商品在结清供应商货款之前平均就已变成现金落袋，再叠加年付预收会员费，扩张期反而多吐出资金。[^cost-fy26] 这种结构在头部商超并不罕见——同为 FY2026，**Walmart**（WMT）的传统 CCC 也只有 **+3.2 天**，期末应付账款同样盖过存货（WMT FY2026 总收入 713,163 M 美元，DSO 5.4 天、DIO 39.3 天、DPO 41.5 天，期末应付账款 63,061 M 美元高出期末存货 58,851 M 美元）。[^wmt-fy26]
 
-到了 **MSFT** 这类企业软件与云平台，实物存货几乎可以忽略，负营运资本的主力换成了**预收／未实现收入**（同一笔跨年预收合同怎样在管理账、法定合同负债与税务表里分流，见[《会计的边界、账簿流转与三地体制总图》](https://ou-liu-red-sugar.github.io/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-direction-three-books)）。[^msft-fy26] 企业多年度合同通常在年初一次性开票收款、再随服务按月滴入利润表；只要新签预收快于当期确认，递延收入就像一座水位持续抬升的蓄水池。[^msft-10k-fy26] 在[《收入增长与市场预期》](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/)拆过的 **Snowflake**（SNOW）身上，这座蓄水池甚至能在利润表大额亏损时撑出充沛现金流：[^snow-fy26]
+到了 **MSFT** 这类企业软件与云平台，实物存货几乎可以忽略，负营运资本的主力换成了**预收／未实现收入**（同一笔跨年预收合同怎样在管理账、法定合同负债与税务表里分流，见[《会计的边界、账簿流转与三地体制总图》](https://ou-liu-redsugar.com/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-direction-three-books)）。[^msft-fy26] 企业多年度合同通常在年初一次性开票收款、再随服务按月滴入利润表；只要新签预收快于当期确认，递延收入就像一座水位持续抬升的蓄水池。[^msft-10k-fy26] 在[《收入增长与市场预期》](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/)拆过的 **Snowflake**（SNOW）身上，这座蓄水池甚至能在利润表大额亏损时撑出充沛现金流：[^snow-fy26]
 
 订阅预收“蓄水池”：MSFT 递延流转与 SNOW 对照（FY2026）
 
@@ -70,6 +70,6 @@ GAAP 净利润 **−13.3 亿美元**
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/#nb-e02-real-10k) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/revenue-collections-working-capital.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/revenue-collections-working-capital.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/revenue-collections-working-capital/#nb-e02-real-10k) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/revenue-collections-working-capital.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/revenue-collections-working-capital.md)
 
 <!-- Generated from published notebook Markdown. -->

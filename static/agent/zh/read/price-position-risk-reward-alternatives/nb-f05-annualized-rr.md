@@ -76,6 +76,6 @@ NB-F05 · 价格位置、Risk-Reward 与替代比较 · 修订于 2026-12-02
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/#nb-f05-annualized-rr) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/price-position-risk-reward-alternatives.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/price-position-risk-reward-alternatives.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/price-position-risk-reward-alternatives/#nb-f05-annualized-rr) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/price-position-risk-reward-alternatives.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/price-position-risk-reward-alternatives.md)
 
 <!-- Generated from published notebook Markdown. -->

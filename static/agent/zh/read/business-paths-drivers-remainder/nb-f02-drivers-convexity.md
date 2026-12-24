@@ -52,6 +52,6 @@ x₁ E[x] x₂
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/#nb-f02-drivers-convexity) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/business-paths-drivers-remainder.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/business-paths-drivers-remainder.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/#nb-f02-drivers-convexity) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/business-paths-drivers-remainder.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/business-paths-drivers-remainder.md)
 
 <!-- Generated from published notebook Markdown. -->

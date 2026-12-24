@@ -4,14 +4,14 @@
 
 Entry: zh-value-composition-staged-discount-multiples | Node: NB-F03 | Language: zh | Editorial revision: 2026-11-29
 
-[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/value-composition-staged-discount-multiples/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/value-composition-staged-discount-multiples.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
+[网页原文](https://ou-liu-redsugar.com/zh/notebook/value-composition-staged-discount-multiples/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/value-composition-staged-discount-multiples.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
 ## 按节读取
 
-- [为什么历史与同业倍数不能直接当估值输入](https://ou-liu-red-sugar.github.io/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-multiple-trap.md)
-- [企业价值三层拆解：存量寿命、再投资与稳态终值](https://ou-liu-red-sugar.github.io/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-value-layers.md)
-- [分阶段折现率与不用价格 β 的风险系数 λ](https://ou-liu-red-sugar.github.io/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-staged-discount.md)
-- [倍数只作输出校验：反推隐含倍数排查盲区](https://ou-liu-red-sugar.github.io/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-implied-multiples.md)
+- [为什么历史与同业倍数不能直接当估值输入](https://ou-liu-redsugar.com/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-multiple-trap.md)
+- [企业价值三层拆解：存量寿命、再投资与稳态终值](https://ou-liu-redsugar.com/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-value-layers.md)
+- [分阶段折现率与不用价格 β 的风险系数 λ](https://ou-liu-redsugar.com/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-staged-discount.md)
+- [倍数只作输出校验：反推隐含倍数排查盲区](https://ou-liu-redsugar.com/agent/zh/read/value-composition-staged-discount-multiples/nb-f03-implied-multiples.md)
 
 单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
@@ -294,7 +294,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Shared notation and writing conventions
 数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+[Notation and units](https://ou-liu-redsugar.com/agent/zh/notation.md)
 
 ## Required readings and runtime protocol
 ```json
@@ -440,10 +440,10 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Related entries
-- [盈利质量与可比口径](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)
-- [资本配置、激励与每股结果](https://ou-liu-red-sugar.github.io/zh/notebook/capital-allocation-incentives-per-share/)
-- [竞争、定价权与替代](https://ou-liu-red-sugar.github.io/zh/notebook/competition-pricing-power-substitution/)
-- [需求、库存与产能周期](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)
-- [业务路径、关键驱动与余量](https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/)
-- [索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)
-- [组合共同暴露、共因上限与两层防线](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-two-layer-protection/)
+- [盈利质量与可比口径](https://ou-liu-redsugar.com/zh/notebook/earnings-quality-comparability/)
+- [资本配置、激励与每股结果](https://ou-liu-redsugar.com/zh/notebook/capital-allocation-incentives-per-share/)
+- [竞争、定价权与替代](https://ou-liu-redsugar.com/zh/notebook/competition-pricing-power-substitution/)
+- [需求、库存与产能周期](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/)
+- [业务路径、关键驱动与余量](https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/)
+- [索取权桥接、Minsky 融资姿态与普通股所得](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)
+- [组合共同暴露、共因上限与两层防线](https://ou-liu-redsugar.com/zh/notebook/portfolio-two-layer-protection/)

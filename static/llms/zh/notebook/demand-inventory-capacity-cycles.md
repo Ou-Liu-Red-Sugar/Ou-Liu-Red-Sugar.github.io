@@ -2,7 +2,7 @@
 
 从 2026 年 AI 买方资本开支与经营现金流剪刀差出发，拆解短周期服务器弹性与 1.34 万亿美元表外未起租租赁棘轮的冲突、买方现金跑道分层、卖方 0–8 季五层时滞，以及双业务周期错位与加权口径陷阱。
 
-网页 / HTML: [需求、库存与产能周期](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)
+网页 / HTML: [需求、库存与产能周期](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-29
 
@@ -10,7 +10,7 @@
 
 过去几年刚走完的一轮真实历史周期，把这套机制刻得一清二楚。存储芯片龙头 **Micron Technology**（MU）FY2024 Form 10-K 记录了完整三年反转：2022 财年景气高峰营收 **30,758 M 美元**、营业利润 **+9,702 M 美元**；下游电脑与服务器客户集中去库存后，2023 财年营收腰斩至 **15,540 M 美元**、营业利润剧烈翻转为 **−5,745 M 美元**（其中单计提存货跌价至可变现净值就吞掉 **1,831 M 美元**）；等到行业削减资本开支、高带宽存储需求接棒，2024 财年营收回升至 **25,111 M 美元**、营业利润转正至 **+1,304 M 美元**（先前跌价的存货在涨价期售出反过来增厚毛利）。[^mu-10k-24] 更早的 2001 财年，**Cisco Systems**（CSCO）也在电信资本开支骤停后计提 **22.49 亿美元**过剩存货减值，次年营收下跌 15.2%。[^csco-10k] 这也是为什么强周期底部不能拿静态市盈率估值——谷底亏损把分母打成负数，看似“最贵”时往往已过最坏阶段。
 
-带着奶茶杯小账与 MU、CSCO 两段已闭环的历史周期，再来看尚未走完的 2026 年三季报 AI 算力投资截面，就能分清哪些属于可调节的短周期弹性、哪些属于锁死退路的固定承诺。截至 2026 年三季报，Microsoft（MSFT）、Meta Platforms（META）、Alphabet（GOOGL）与 Amazon（AMZN）过去十二个月（TTM）资本开支升至 6,153.6 亿美元（同比 +86.6%），经营现金流（OCF，即前文所称 CFO）仅增 26.1%；纳入 Oracle（ORCL）与 CoreWeave（CRWV）后，六家买方 TTM 资本开支达 7,115.8 亿美元，相对 7,306.7 亿美元 OCF，自由现金流缓冲已压薄至 +190.9 亿美元，且五家买方占去同期全美非金融企业公司债净发行的 61.8%。[^fred-z1] 承接[《上下游分工与利润分配》](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)，下面沿时间轴拆解表外租约棘轮、买方现金跑道分层与卖方 0–8 季传导时滞。
+带着奶茶杯小账与 MU、CSCO 两段已闭环的历史周期，再来看尚未走完的 2026 年三季报 AI 算力投资截面，就能分清哪些属于可调节的短周期弹性、哪些属于锁死退路的固定承诺。截至 2026 年三季报，Microsoft（MSFT）、Meta Platforms（META）、Alphabet（GOOGL）与 Amazon（AMZN）过去十二个月（TTM）资本开支升至 6,153.6 亿美元（同比 +86.6%），经营现金流（OCF，即前文所称 CFO）仅增 26.1%；纳入 Oracle（ORCL）与 CoreWeave（CRWV）后，六家买方 TTM 资本开支达 7,115.8 亿美元，相对 7,306.7 亿美元 OCF，自由现金流缓冲已压薄至 +190.9 亿美元，且五家买方占去同期全美非金融企业公司债净发行的 61.8%。[^fred-z1] 承接[《上下游分工与利润分配》](https://ou-liu-redsugar.com/zh/notebook/value-chain-profit-allocation/)，下面沿时间轴拆解表外租约棘轮、买方现金跑道分层与卖方 0–8 季传导时滞。
 
 ## 短周期服务器弹性与 1.34 万亿表外租赁棘轮 {#nb-d06-capex-vs-ratchet}
 
@@ -55,7 +55,7 @@ AMZN 46.9% · GOOGL 65%
 
 外部资金一旦收紧，六家 AI 买方不会在同一季度集体停止下单，原因在于它们自身的**资金跑道**（Cash Runway）拉开了五档落差。若做一次严苛冻结压力测试——假设外部发债窗口突然关闭，账面现金扣除依赖于继续扩产的客户押金、扣除 12 个月到期债务再扣除三级流动性 AI 实验室股权——高杠杆的算力租户会最先撞墙，而完全内生自足的软件巨头则几乎不受外部利率摆布。
 
-债市定价已提前映射这五档分化：投资级基准 Moody's Baa 利差（`BAA10Y`）仍处 1.538% 低位[^fred-baa]，CRWV 2032 年无担保债收益率却已升至约 15.0%、五年期 CDS 走阔至 1,194.5 bp。严苛冻结口径与防守方融资口径的跑道落差（及其与[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)的衔接）见下图。读图时需守住一条物理边界：**严苛冻结口径测的是“假设维持峰值扩产不减速且外部债市冰封，账面现金能撑几个月”，并不等同于企业真实生存跑道**——像 AMZN 这类核心主业现金流厚实且近半 CapEx 为短周期服务器的巨头，一旦信用收紧可在 1–2 个季度内主动砍单转正 FCF，与 CRWV 等背负刚性债墙与不可撤销长租、停扩仍持续失血的借款人不可混为一谈：
+债市定价已提前映射这五档分化：投资级基准 Moody's Baa 利差（`BAA10Y`）仍处 1.538% 低位[^fred-baa]，CRWV 2032 年无担保债收益率却已升至约 15.0%、五年期 CDS 走阔至 1,194.5 bp。严苛冻结口径与防守方融资口径的跑道落差（及其与[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)的衔接）见下图。读图时需守住一条物理边界：**严苛冻结口径测的是“假设维持峰值扩产不减速且外部债市冰封，账面现金能撑几个月”，并不等同于企业真实生存跑道**——像 AMZN 这类核心主业现金流厚实且近半 CapEx 为短周期服务器的巨头，一旦信用收紧可在 1–2 个季度内主动砍单转正 FCF，与 CRWV 等背负刚性债墙与不可撤销长租、停扩仍持续失血的借款人不可混为一谈：
 
 买方现金流跑道五档分层：严苛冻结口径 vs. 防守方融资口径
 
@@ -71,7 +71,7 @@ AMZN 46.9% · GOOGL 65%
 
 买方分批踩刹车后，紧缩冲击会沿“订单—排产—预收—交付”跨越 0 至 8 个季度逐层上传：短交期的 L1 整机组装 Dell Technologies（DELL）、Wiwynn（6669，台湾）与高价格弹性的 L3 存储 Nanya Technology（2408，台湾）、Micron Technology（MU）、SK hynix（000660，韩国）在 0–4 季率先降温；而 L2 芯片 NVIDIA（NVDA）、Broadcom（AVGO）、L4 光刻代工 ASML Holding（ASML）、TSMC（TSM）、Intel（INTC）及 L5 重型电力设备因积压深厚，买方砍单初季的 GAAP 营收往往仍在创新高。
 
-单家工业龙头内部的多业务周期错位还会掩盖真实拐点：Caterpillar（CAT）发电业务三季度增长 30% 并握有 780 亿美元积压，工程机械却面临四季度 16 亿美元经销商去库存[^cat-10q]；Cummins（CMI）动力系统手握 81 亿美元 RPO，同时承受北美重卡萎缩与零排放部门亏损[^cmi-10q]（多业务合并分析见[《分部、共同成本与合并》](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/)）。
+单家工业龙头内部的多业务周期错位还会掩盖真实拐点：Caterpillar（CAT）发电业务三季度增长 30% 并握有 780 亿美元积压，工程机械却面临四季度 16 亿美元经销商去库存[^cat-10q]；Cummins（CMI）动力系统手握 81 亿美元 RPO，同时承受北美重卡萎缩与零排放部门亏损[^cmi-10q]（多业务合并分析见[《分部、共同成本与合并》](https://ou-liu-redsugar.com/zh/notebook/segments-shared-costs-consolidation/)）。
 
 卖方五层传导时滞（0–8 季）：从整机与存储到光刻代工与电力交付
 
@@ -139,9 +139,9 @@ Q4 探底出清
 
 **先用走完的周期建立“存货跌价—减产出清—毛利反转”基准，再跟踪当代周期的现金剪刀差与预收净流向。**
 
-追踪正在展开的产业周期时，最容易被两组表面读数误导：一是把小体量高增速公司与巨头做简单算术平均，夸大产业链失衡；二是用过期的年报口径替代最新季报变动。跨公司美元加权对账的具体算法留到卷七[《跨公司三表印证与产业链对账》](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/)系统展开，财报频率与附注排雷留到[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)。本篇先立住周期转折的双向先导门：当信用利差明显走阔（如投资级 Baa 利差显著抬升、高收益债利差大幅扩张）且上游设备与代工单季预收款转为净流出时，意味着紧缩波正穿透长交期环节兑现；反之，若买方经营现金流加速追赶、把资本开支与 OCF 的增速剪刀差压回温和区间且高杠杆租户利差收窄，则表明内生盈利重新跟上了扩产步伐（以 2026 Q3 截面作参考阈值：Moody's Baa 利差由 1.54% 升破 2.13% 或高收益与投资级利差走阔至 3.50 个百分点以上，同时 CAT、ASML、TSM 预收款转净流出为紧缩触发；买方 CapEx 与 OCF 增速差回落至 25 个百分点以内为消化触发）。
+追踪正在展开的产业周期时，最容易被两组表面读数误导：一是把小体量高增速公司与巨头做简单算术平均，夸大产业链失衡；二是用过期的年报口径替代最新季报变动。跨公司美元加权对账的具体算法留到卷七[《跨公司三表印证与产业链对账》](https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/)系统展开，财报频率与附注排雷留到[《事前留档、口径排雷与前向基本面复盘》](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/)。本篇先立住周期转折的双向先导门：当信用利差明显走阔（如投资级 Baa 利差显著抬升、高收益债利差大幅扩张）且上游设备与代工单季预收款转为净流出时，意味着紧缩波正穿透长交期环节兑现；反之，若买方经营现金流加速追赶、把资本开支与 OCF 的增速剪刀差压回温和区间且高杠杆租户利差收窄，则表明内生盈利重新跟上了扩产步伐（以 2026 Q3 截面作参考阈值：Moody's Baa 利差由 1.54% 升破 2.13% 或高收益与投资级利差走阔至 3.50 个百分点以上，同时 CAT、ASML、TSM 预收款转净流出为紧缩触发；买方 CapEx 与 OCF 增速差回落至 25 个百分点以内为消化触发）。
 
-产业周期放大了产能投放与需求波动的错位，但有些变化会直接改写整条产业链的成本曲线与产品形态。接下来在[《技术创新与商业化》](https://ou-liu-red-sugar.github.io/zh/notebook/tech-innovation-commercialization/)检验一项新技术怎样跨过单位经济、良率爬坡与配套瓶颈，才算真正转化为股东自由现金流。
+产业周期放大了产能投放与需求波动的错位，但有些变化会直接改写整条产业链的成本曲线与产品形态。接下来在[《技术创新与商业化》](https://ou-liu-redsugar.com/zh/notebook/tech-innovation-commercialization/)检验一项新技术怎样跨过单位经济、良率爬坡与配套瓶颈，才算真正转化为股东自由现金流。
 
 [^fred-z1]: Board of Governors of the Federal Reserve System / FRED，[BOGZ1FU104122005Q：美国非金融企业公司债净发行](https://fred.stlouisfed.org/series/BOGZ1FU104122005Q)，截至 2026-06-30 基数 3,654.56 亿美元；五家跟踪买方净发债合计 2,259.77 亿美元（占比 61.8%）。
 [^amzn-10q]: Amazon.com, Inc.，[2026 年 Q3 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交，未起租租赁 1,649.2 亿美元、设备采购承诺 1,596.4 亿美元及 TTM 未付 PP&E 变动 +267.8 亿美元（服务器占比取自 FY2025 Form 10-K）。

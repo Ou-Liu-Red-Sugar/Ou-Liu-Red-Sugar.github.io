@@ -2,13 +2,13 @@
 
 把当前市价放进已桥接好的普通股路径价值区间，反读市场押注位置与反向交易对手盘立场；说明现价落出全部路径区间时的排查纪律，将 1–3 年终点所得折算为同期限、同币种、含费税的年化条件回报分布，并与 DTB3 短债、国债、企业债与宽基指数基准横向取舍。
 
-网页 / HTML: [价格位置、Risk-Reward 与替代比较](https://ou-liu-red-sugar.github.io/zh/notebook/price-position-risk-reward-alternatives/)
+网页 / HTML: [价格位置、Risk-Reward 与替代比较](https://ou-liu-redsugar.com/zh/notebook/price-position-risk-reward-alternatives/)
 
 语言 / Language: zh · 更新 / Revised: 2026-12-02
 
 沿着前四篇把路径、折现率、索取权与净股数全部算平后，手里终于握住了每一条经营世界对应的普通股每股价值。到这一步，股票究竟该不该买依然没有答案——只要买入价格一变，同一门生意在未来两年的条件回报与盈亏不对称性就会彻底反转。
 
-承接[《事实、判断与“价格不进权重”》](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)的受控通道一与上一篇[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-red-sugar.github.io/zh/notebook/claims-bridge-minsky-posture/)输出的每股价值分布，本篇正式打开市场报价：先看现价落在路径标尺的哪一格、初步辨认今天站在对面的交易对手盘，再把 1–3 年终点所得折算为含费税的年化条件回报，同具名现实替代逐档对照。
+承接[《事实、判断与“价格不进权重”》](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)的受控通道一与上一篇[《索取权桥接、Minsky 融资姿态与普通股所得》](https://ou-liu-redsugar.com/zh/notebook/claims-bridge-minsky-posture/)输出的每股价值分布，本篇正式打开市场报价：先看现价落在路径标尺的哪一格、初步辨认今天站在对面的交易对手盘，再把 1–3 年终点所得折算为含费税的年化条件回报，同具名现实替代逐档对照。
 
 ## 价格位置读法与落出区间触发纪律 {#nb-f05-price-ruler}
 
@@ -71,7 +71,7 @@ p10 $154.40 基准 $277.82 p90 $419.97
 
 **把“对面是不是因为制度限制在交易”先单列出来，既防把被动抛压错当成基本面坍塌，也防把主题拥挤错当成长期盈利护城河。**
 
-区分基本面分歧与结构性资金，直接决定接下来该问什么问题。如果卖方主要是因为某家公司处于重资本扩产期、当期自由现金流转负而触碰了某些基金的红线被迫卖出，只要资产负债表与融资窗口稳健，这种供给错位反而可能留出赔率；反之，如果卖方手里握着真实的客户流失或折旧悬崖线索，表面便宜的折扣就可能是估值陷阱。完整的反方钢人论证与序贯价差闭合，会在下一篇[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)展开。
+区分基本面分歧与结构性资金，直接决定接下来该问什么问题。如果卖方主要是因为某家公司处于重资本扩产期、当期自由现金流转负而触碰了某些基金的红线被迫卖出，只要资产负债表与融资窗口稳健，这种供给错位反而可能留出赔率；反之，如果卖方手里握着真实的客户流失或折旧悬崖线索，表面便宜的折扣就可能是估值陷阱。完整的反方钢人论证与序贯价差闭合，会在下一篇[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)展开。
 
 ## 同期限年化条件回报与价格滑块推演 {#nb-f05-annualized-rr}
 
@@ -145,7 +145,7 @@ p10 $154.40 基准 $277.82 p90 $419.97
 
 ## 横向对照现实替代：建仓还是持短债等待 {#nb-f05-alternatives-hurdle}
 
-算出单只股票的年化条件回报分布后，不能只在“正收益还是负收益”里打转，而要把它放进投资人当天真正买得到的**现实替代阶梯**里比划——呼应[《复利、通胀与机会成本》](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/)确立的机会成本尺子。对美元投资账户而言，手头的现金至少摆着五级无需承担单票经营风险的公开去处：
+算出单只股票的年化条件回报分布后，不能只在“正收益还是负收益”里打转，而要把它放进投资人当天真正买得到的**现实替代阶梯**里比划——呼应[《复利、通胀与机会成本》](https://ou-liu-redsugar.com/zh/notebook/compounding-inflation-opportunity-cost/)确立的机会成本尺子。对美元投资账户而言，手头的现金至少摆着五级无需承担单票经营风险的公开去处：
 
 2026-11 截面现实替代收益阶梯与单票进攻过关区
 
@@ -169,7 +169,7 @@ S&P 500 稳态 **8.09%** 分散宽基基准
 
 需要留意利率体制的迁移：2026-11 截面的 `DTB3` 约 4.1% 提供了正实际票息，等待现金不至于白白贬值；若处在 2010–2021 年那样的零利率或负实际利率时期，长期满仓停在短债会持续折损购买力并踏空复利，默认等待底座应向核心宽基指数偏移，个股出手门槛始终看**相对当期基准的超额利差**而非写死的绝对数字。
 
-因此，**“算完以后选择不买、继续停在当期合适的低风险或宽基替代里等更好价格”本身就是完整的研究产出**。只有当个股同时满足三项条件——年化期望显著跨过现实替代、下行底线贴合资金期限与持有能力（衔接[《亏损、波动与持有能力》](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)），且上行不对称性足以覆盖后续保护与税费摩擦——才值得推进到单票研究的最后一步：进入[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)，让站在盘面对面的反向交易方把我们可能漏掉的硬伤全部摊在桌上。
+因此，**“算完以后选择不买、继续停在当期合适的低风险或宽基替代里等更好价格”本身就是完整的研究产出**。只有当个股同时满足三项条件——年化期望显著跨过现实替代、下行底线贴合资金期限与持有能力（衔接[《亏损、波动与持有能力》](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)），且上行不对称性足以覆盖后续保护与税费摩擦——才值得推进到单票研究的最后一步：进入[《对手盘分析、四分法拆解与前向更新》](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)，让站在盘面对面的反向交易方把我们可能漏掉的硬伤全部摊在桌上。
 
 [^amzn-10q-26q3]: Amazon.com, Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)，2026-10-30 提交（截至 2026-09-30），业务与资产负债底稿用于构建 2026-11-03 截面路径价值分布教学示例。
 [^cat-10q-26q3]: Caterpillar Inc.，[2026 年第三季度 Form 10-Q](https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm)，2026-11-04 提交（截至 2026-09-30），对比 2026-11-03 截面 623.94 美元市价与 340.20 美元跨周期加权估值。

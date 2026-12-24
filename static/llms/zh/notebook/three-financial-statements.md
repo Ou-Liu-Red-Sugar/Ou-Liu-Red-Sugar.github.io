@@ -2,11 +2,11 @@
 
 区分时点快照与期间录像，借一家简化制造厂的六笔交易联动看懂利润表、资产负债表与现金流量表怎样同步改写；再以 Microsoft（MSFT）FY26 与 Coca-Cola（KO）FY25 真实财报拆解“利润不等于现金”的两种方向，并厘清财年、自然年与报告时滞。
 
-网页 / HTML: [三张财报与经营活动](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/)
+网页 / HTML: [三张财报与经营活动](https://ou-liu-redsugar.com/zh/notebook/three-financial-statements/)
 
 语言 / Language: zh · 更新 / Revised: 2026-12-08
 
-前两篇[《客户、产品与收费方式》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/)与[《收入增长与市场预期》](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/)把公司怎么收钱、收入怎样增长拆清了，下一个问题立刻落到账本上：像[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)里的 GE Vernova（GEV）燃气轮机订单，签单、交付确认收入与收到货款往往不在同一天；[《亏损、波动与持有能力》](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)里提到的 Microsoft（MSFT）在 2026 年 7 月 29 日就发了 **FY26 Q4** 财报，为何刚过七月就结束了“2026 财年”？
+前两篇[《客户、产品与收费方式》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/)与[《收入增长与市场预期》](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/)把公司怎么收钱、收入怎样增长拆清了，下一个问题立刻落到账本上：像[《Agent 时代的基本面投资》](https://ou-liu-redsugar.com/zh/notebook/investment-returns/)里的 GE Vernova（GEV）燃气轮机订单，签单、交付确认收入与收到货款往往不在同一天；[《亏损、波动与持有能力》](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)里提到的 Microsoft（MSFT）在 2026 年 7 月 29 日就发了 **FY26 Q4** 财报，为何刚过七月就结束了“2026 财年”？
 
 要读懂一家上市公司的全部财务数字，得把**利润表**（Income Statement）、**资产负债表**（Balance Sheet）和**现金流量表**（Cash Flow Statement）合在一起看。它们分别从权责成果、存量家底和现金流转三个机位，记录同一段经营活动。
 
@@ -78,7 +78,7 @@ CFO +20k · CFI −60k · CFF +145k
 3. **确认收入不等于收到现金**（步骤 ③ 与 ④）：产品交付客户就记 75,000 美元收入和 30,000 美元存货成本，可现金只收回 45,000 美元，其余 30,000 美元挂在应收账款上；同时欠着供应商 40,000 美元原料款还没付，这两头错期正是营运资本调节的来源。
 4. **现金分红不是利润表费用**（步骤 ⑥）：派发 5,000 美元股息后，净利润仍是 17,000 美元，真正减少的是银行现金和期末留存收益（由 17,000 降至 12,000）。
 
-如果想顺着账簿上游看清这六笔交易怎样经由 Debit / Credit 复式分录和科目表写入总账并时刻守恒，可衔接基础会计学笔记[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](https://ou-liu-red-sugar.github.io/zh/accounting/double-entry-debits-credits-coa/)。
+如果想顺着账簿上游看清这六笔交易怎样经由 Debit / Credit 复式分录和科目表写入总账并时刻守恒，可衔接基础会计学笔记[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](https://ou-liu-redsugar.com/zh/accounting/double-entry-debits-credits-coa/)。
 
 ## 经营、投资与融资现金流：真实财报里的两种背离 {#nb-e01-cash-flows}
 
@@ -96,13 +96,13 @@ Coca-Cola（KO）FY2025（M 美元）：营收 47,941、合并净利润 13,137�
 
 反过来读 KO，GAAP 经营现金流比净利润低 57 亿美元，主因是在 2025 年一次性结清了 **60.69 亿美元**按并购后业绩表现追加结算的 fairlife 收购尾款（会计称或有对价）；对照资产负债表里“应付及应计费用”同步锐减近 69 亿美元便能确认，剔除这笔历史负债清偿后，全年自由现金流仍达 **113.65 亿美元**（Microsoft FY2026 经营现金流高出净利润 491.86 亿美元，主要加回项包括非现金折旧与摊销 385.34 亿、股权激励费用 124.05 亿、递延所得税 141.89 亿以及客户预付未实现收入净增 93.61 亿，同时扣减应收账款净增 127.37 亿与投资重估收益 110.47 亿；资产负债表上现金及等价物为 209.35 亿，另持短期投资 559.08 亿。Coca-Cola FY2025 资本开支仅 21.12 亿美元，资产负债表总负债 70,541 M 美元为流动负债 21,281 加长期债务 42,119、其他非流动负债 4,735 与递延税负债 2,406 之和，总权益 34,275 含少数股东权益 2,106）。[^ko-fy25]
 
-应收账款、存货、应付账款怎样吞吐短期资金，留到下一篇[《收入、回款与营运资本》](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/)专门展开；资本开支与折旧的时间差怎样改写利润和自由现金流，则由[《利润、资本开支与现金》](https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/)承接。
+应收账款、存货、应付账款怎样吞吐短期资金，留到下一篇[《收入、回款与营运资本》](https://ou-liu-redsugar.com/zh/notebook/revenue-collections-working-capital/)专门展开；资本开支与折旧的时间差怎样改写利润和自由现金流，则由[《利润、资本开支与现金》](https://ou-liu-redsugar.com/zh/notebook/profit-capex-cash/)承接。
 
 ## 财年、自然年、季度编号与报告时滞 {#nb-e01-fiscal-calendar}
 
 读懂单家公司的三张表之后，跨公司对比前还要过一道时间口径关：**上市公司的财年未必等于自然年**（1 月 1 日至 12 月 31 日）。
 
-美股公司可以按自身业务淡旺季选定财年（Fiscal Year，简称 FY）截止日，惯例往往按**财年结束那一天的自然年份**来给整个财年命名。把本系列反复出现的三家公司摆在同一条时间轴上，就能解开[《亏损、波动与持有能力》](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)里“MSFT 为何在 2026 年 7 月发 FY26 Q4 财报”的疑问：
+美股公司可以按自身业务淡旺季选定财年（Fiscal Year，简称 FY）截止日，惯例往往按**财年结束那一天的自然年份**来给整个财年命名。把本系列反复出现的三家公司摆在同一条时间轴上，就能解开[《亏损、波动与持有能力》](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)里“MSFT 为何在 2026 年 7 月发 FY26 Q4 财报”的疑问：
 
 财年与自然年错位对照：KO、MSFT 与 NVDA 的“Q4”各在几月
 
@@ -114,9 +114,9 @@ Coca-Cola（KO）FY2025（M 美元）：营收 47,941、合并净利润 13,137�
 
 除此之外，还要区分**报告截止日**与**实际披露日**之间的时滞。按 SEC 规则，MSFT、KO、NVDA 这类大型加速申报人须在财年结束后 **60 个自然日内**提交经审计的 **Form 10-K**、季末后 **40 个自然日内**提交 **Form 10-Q**，通常先经 8-K 业绩新闻稿公布主要数字，再补交附注全文（SEC Rule 12b-2 另规定：加速申报人 Accelerated Filer 的 10-K / 10-Q 期限为 75 / 40 个自然日，非加速申报人 Non-Accelerated Filer 为 90 / 45 个自然日；外国私人发行人如 TSMC、ASML 则通常提交 Form 20-F 年报。部分零售与消费公司采用 52/53 周财年，如 KO 前三季截至周五、第四季截至 12 月 31 日，遇到 53 周财年时还需留意同比多出一周的日历效应）。[^sec-deadlines]，[^nvda-fy26]
 
-跨公司比较不同财年截止日的企业——比如拿 1 月末结账的 NVDA 对照 6 月末结账的 MSFT——不能直接把各自的“FY26”硬比，需要先将最近四个季度加总成同一窗口附近的 **TTM**（Trailing Twelve Months，滚动十二个月）；中国大陆企业则依《会计法》强制实行公历自然年（1 月 1 日至 12 月 31 日），香港、大陆与美国三地账簿体制及管理账／法定报表／税务表的上游生成链见基础会计学[《会计的边界、账簿流转与三地体制总图》](https://ou-liu-red-sugar.github.io/zh/accounting/accounting-boundaries-three-jurisdictions/)。
+跨公司比较不同财年截止日的企业——比如拿 1 月末结账的 NVDA 对照 6 月末结账的 MSFT——不能直接把各自的“FY26”硬比，需要先将最近四个季度加总成同一窗口附近的 **TTM**（Trailing Twelve Months，滚动十二个月）；中国大陆企业则依《会计法》强制实行公历自然年（1 月 1 日至 12 月 31 日），香港、大陆与美国三地账簿体制及管理账／法定报表／税务表的上游生成链见基础会计学[《会计的边界、账簿流转与三地体制总图》](https://ou-liu-redsugar.com/zh/accounting/accounting-boundaries-three-jurisdictions/)。
 
-读财报时养成固定顺序——先核对报告期间与截止时点、再看利润表权责结果、对照现金流量表经营与投资净额、最后回到资产负债表检验现金、应收、存货、固定资产与债务的存量变化——三张报表就能拼出企业完整的资金循环。下一篇[《收入、回款与营运资本》](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/)紧接着拆解应收、存货与应付怎样在短期内吞吐现金。
+读财报时养成固定顺序——先核对报告期间与截止时点、再看利润表权责结果、对照现金流量表经营与投资净额、最后回到资产负债表检验现金、应收、存货、固定资产与债务的存量变化——三张报表就能拼出企业完整的资金循环。下一篇[《收入、回款与营运资本》](https://ou-liu-redsugar.com/zh/notebook/revenue-collections-working-capital/)紧接着拆解应收、存货与应付怎样在短期内吞吐现金。
 
 [^sec-guide]: U.S. Securities and Exchange Commission，[Beginners’ Guide to Financial Statements](https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements)，三张主表与股东权益变动表分工及会计恒等式说明，2026-11-26 查阅。
 [^msft-fy26]: Microsoft Corporation，[FY2026 Q4 及全财年业绩公告（EX-99.1，同日提交 FY2026 Form 10-K）](https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm)，2026-07-29，截至 2026-06-30 的利润表、资产负债表与现金流量表原件。

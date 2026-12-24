@@ -2,22 +2,22 @@
 
 承接三表勾稽，拆解应收账款、存货、应付账款与预收／未实现收入如何组成净营运资本与现金转换周期（CCC）；借互动推演器与 NVIDIA（NVDA）、Costco（COST）、Microsoft（MSFT）等真实 FY2026 SEC 披露，对照正负营运资本在扩张与退坡时的反向现金效应。
 
-网页 / HTML: [收入、回款与营运资本](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-collections-working-capital/)
+网页 / HTML: [收入、回款与营运资本](https://ou-liu-redsugar.com/zh/notebook/revenue-collections-working-capital/)
 
 语言 / Language: zh · 更新 / Revised: 2026-12-08
 
-[《三张财报与经营活动》](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/)里的装配小厂卖出了 75,000 美元零件，利润表如实记下 75,000 美元收入，银行账户当天却只进账 45,000 美元——剩下 30,000 美元变成客户欠条，仓库压着 10,000 美元原料，厂里也欠供应商 40,000 美元货款没结。这三笔进出错期的短期资金，就是日常运转里的**营运资本**。
+[《三张财报与经营活动》](https://ou-liu-redsugar.com/zh/notebook/three-financial-statements/)里的装配小厂卖出了 75,000 美元零件，利润表如实记下 75,000 美元收入，银行账户当天却只进账 45,000 美元——剩下 30,000 美元变成客户欠条，仓库压着 10,000 美元原料，厂里也欠供应商 40,000 美元货款没结。这三笔进出错期的短期资金，就是日常运转里的**营运资本**。
 
 放到真实股市里，两家增速和利润率相同的公司，现金命运可能截然相反：有的订单越爆、账上越缺钱，利润多半压在仓库和客户账期里；有的越扩张、现金反而比净利润涨得更快，靠上游账期或客户年付预付款免费垫资。分岔口就在**净营运资本**（Net Working Capital，简称 NWC）的结构与方向。
 
 ## 从赊购到回款：净营运资本与四把周转标尺 {#nb-e02-working-capital-cycle}
 
-[《客户、产品与收费方式》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/)讲过收费与交付的先后顺序。落到资产负债表上，日常收付错期主要沉淀在四个科目里，正好分成“占钱”和“垫钱”两队：
+[《客户、产品与收费方式》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/)讲过收费与交付的先后顺序。落到资产负债表上，日常收付错期主要沉淀在四个科目里，正好分成“占钱”和“垫钱”两队：
 
 - **存货**（Inventory，占用现金）：商品卖出前，采购与制造成本全部押在仓库里。
 - **应收账款**（Accounts Receivable，占用现金）：货已交付并记收入，客户按账期还没汇来的货款。
 - **应付账款**（Accounts Payable，提供现金）：商品已入库，按上游信用条款延后结算的货款。
-- **预收／未实现收入**（Deferred / Unearned Revenue，提供现金）：客户提前付清年费或定金、待未来分期履约确认的合同负债——正如[《Agent 时代的基本面投资》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)里预付定金先落袋的现金。
+- **预收／未实现收入**（Deferred / Unearned Revenue，提供现金）：客户提前付清年费或定金、待未来分期履约确认的合同负债——正如[《Agent 时代的基本面投资》](https://ou-liu-redsugar.com/zh/notebook/investment-returns/)里预付定金先落袋的现金。
 
 用占用现金的两项资产减去提供现金的两项负债，就是衡量主业短期占资的**核心净营运资本**（NWC）：
 
@@ -109,7 +109,7 @@ Microsoft（MSFT）FY2026（M 美元）：DSO 82.9 天、短期预收 75.6 天�
 
 另一端的 **COST** 走了相反的路径：门店几乎现款现结，精简单品品项（SKU）又把货架周转压得比上游账期还短，商品在结清供应商货款之前平均就已变成现金落袋，再叠加年付预收会员费，扩张期反而多吐出资金。[^cost-fy26] 这种结构在头部商超并不罕见——同为 FY2026，**Walmart**（WMT）的传统 CCC 也只有 **+3.2 天**，期末应付账款同样盖过存货（WMT FY2026 总收入 713,163 M 美元，DSO 5.4 天、DIO 39.3 天、DPO 41.5 天，期末应付账款 63,061 M 美元高出期末存货 58,851 M 美元）。[^wmt-fy26]
 
-到了 **MSFT** 这类企业软件与云平台，实物存货几乎可以忽略，负营运资本的主力换成了**预收／未实现收入**（同一笔跨年预收合同怎样在管理账、法定合同负债与税务表里分流，见[《会计的边界、账簿流转与三地体制总图》](https://ou-liu-red-sugar.github.io/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-direction-three-books)）。[^msft-fy26] 企业多年度合同通常在年初一次性开票收款、再随服务按月滴入利润表；只要新签预收快于当期确认，递延收入就像一座水位持续抬升的蓄水池。[^msft-10k-fy26] 在[《收入增长与市场预期》](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/)拆过的 **Snowflake**（SNOW）身上，这座蓄水池甚至能在利润表大额亏损时撑出充沛现金流：[^snow-fy26]
+到了 **MSFT** 这类企业软件与云平台，实物存货几乎可以忽略，负营运资本的主力换成了**预收／未实现收入**（同一笔跨年预收合同怎样在管理账、法定合同负债与税务表里分流，见[《会计的边界、账簿流转与三地体制总图》](https://ou-liu-redsugar.com/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-direction-three-books)）。[^msft-fy26] 企业多年度合同通常在年初一次性开票收款、再随服务按月滴入利润表；只要新签预收快于当期确认，递延收入就像一座水位持续抬升的蓄水池。[^msft-10k-fy26] 在[《收入增长与市场预期》](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/)拆过的 **Snowflake**（SNOW）身上，这座蓄水池甚至能在利润表大额亏损时撑出充沛现金流：[^snow-fy26]
 
 订阅预收“蓄水池”：MSFT 递延流转与 SNOW 对照（FY2026）
 
@@ -161,9 +161,9 @@ GAAP 净利润 **−13.3 亿美元**
 
 再看路径 B：不少人以为正营运资本在下滑期能靠“清存货＋收欠款”自动回血，但这只在货能原价卖掉时成立。需求骤停或政策受限时，滞销库存要计提**存货跌价准备**（Inventory Provisions），刚性采购协议也会追加损失——除了上图里 NVDA 的 H20 减值，FY2023 Q2 游戏显卡反转时它就曾单季计提 **13.4 亿美元**、把毛利率压至 **43.5%**（NVDA FY2026 Q1 因美国对 H20 芯片加征出口许可限制，单季计提 45 亿美元过剩存货与采购准备，全年合计 72 亿美元，拉低全年 GAAP 毛利率 2.6 个百分点；FY2023 全年存货及相关准备合计 21.7 亿美元）。[^nvda-fy26]，[^nvda-q2fy24]
 
-应收账款这一头同样如此。当 B2B 账期较长且客户高度集中时，下游资金链一旦趋紧，应收款就会面临展期甚至计提**坏账准备**（现行 US GAAP ASC 326 与 IFRS 9／PRC CAS 22 均改按前瞻“预期信用损失”计提，称 Allowance for Credit Losses，俗称坏账准备），利润表和现金流一起受伤——像 NVDA FY2026 期末仅前三大直接客户就占去全部应收账款的 **56%**（分别占期末应收余额 38,466 M 美元的 25%、18% 与 13%，集中在少数大型云客户与系统集成商手中；在底层账簿中，坏账准备与存货跌价准备均以 Credit 余额的资产备抵科目挂在主科目名下，在不抹除合同原值的前提下抵减净额，详见[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](https://ou-liu-red-sugar.github.io/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)）。[^nvda-fy26]
+应收账款这一头同样如此。当 B2B 账期较长且客户高度集中时，下游资金链一旦趋紧，应收款就会面临展期甚至计提**坏账准备**（现行 US GAAP ASC 326 与 IFRS 9／PRC CAS 22 均改按前瞻“预期信用损失”计提，称 Allowance for Credit Losses，俗称坏账准备），利润表和现金流一起受伤——像 NVDA FY2026 期末仅前三大直接客户就占去全部应收账款的 **56%**（分别占期末应收余额 38,466 M 美元的 25%、18% 与 13%，集中在少数大型云客户与系统集成商手中；在底层账簿中，坏账准备与存货跌价准备均以 Credit 余额的资产备抵科目挂在主科目名下，在不抹除合同原值的前提下抵减净额，详见[《复式记账的守恒结构：Debit / Credit 方向、科目表与会计分录》](https://ou-liu-redsugar.com/zh/accounting/double-entry-debits-credits-coa/#ac-02-chart-of-accounts)）。[^nvda-fy26]
 
-拆清营运资本，从利润表净利润走到经营现金流（CFO）之间的短期错期就落到实处了。不过拿到 1,829 亿美元经营现金流的 MSFT，还要在下一栏投出 1,159 亿美元买服务器和建数据中心——这类跨越多年的长期资本开支怎样通过折旧进入利润表、又怎样改写股东可支配的自由现金流，下一篇[《利润、资本开支与现金》](https://ou-liu-red-sugar.github.io/zh/notebook/profit-capex-cash/)接着拆解。
+拆清营运资本，从利润表净利润走到经营现金流（CFO）之间的短期错期就落到实处了。不过拿到 1,829 亿美元经营现金流的 MSFT，还要在下一栏投出 1,159 亿美元买服务器和建数据中心——这类跨越多年的长期资本开支怎样通过折旧进入利润表、又怎样改写股东可支配的自由现金流，下一篇[《利润、资本开支与现金》](https://ou-liu-redsugar.com/zh/notebook/profit-capex-cash/)接着拆解。
 
 [^nvda-fy26]: NVIDIA Corporation，[FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm)（2026-02-25 提交，截至 2026-01-25），三张主表、MD&A（H20 45 亿美元准备及全年 72 亿美元存货与采购准备）与 Note 9（前三大直接客户占应收余额 25%、18%、13%）。
 [^cost-fy26]: Costco Wholesale Corporation，[FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm)（2026-10-07 提交，52 周截至 2026-08-30），Consolidated Statements of Income、Balance Sheets 与 Cash Flows。

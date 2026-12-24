@@ -4,16 +4,16 @@
 
 Entry: zh-settlement-margin-cash | Node: NB-B03 | Language: zh | Editorial revision: 2026-11-26
 
-[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/settlement-margin-cash.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
+[网页原文](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/settlement-margin-cash.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
 ## 按节读取
 
-- [持仓理由与组合建立](https://ou-liu-red-sugar.github.io/agent/zh/read/settlement-margin-cash/nb-b03-portfolio.md)
-- [市场状态、beta 与收益理解](https://ou-liu-red-sugar.github.io/agent/zh/read/settlement-margin-cash/nb-b03-beta.md)
-- [Agent 的情景判断与对冲选择](https://ou-liu-red-sugar.github.io/agent/zh/read/settlement-margin-cash/nb-b03-hedging.md)
-- [保证金账户与资金支持](https://ou-liu-red-sugar.github.io/agent/zh/read/settlement-margin-cash/nb-b03-margin.md)
-- [持有期间的现金变化](https://ou-liu-red-sugar.github.io/agent/zh/read/settlement-margin-cash/nb-b03-cash.md)
-- [条件变化、方案取舍与基本面](https://ou-liu-red-sugar.github.io/agent/zh/read/settlement-margin-cash/nb-b03-decision.md)
+- [持仓理由与组合建立](https://ou-liu-redsugar.com/agent/zh/read/settlement-margin-cash/nb-b03-portfolio.md)
+- [市场状态、beta 与收益理解](https://ou-liu-redsugar.com/agent/zh/read/settlement-margin-cash/nb-b03-beta.md)
+- [Agent 的情景判断与对冲选择](https://ou-liu-redsugar.com/agent/zh/read/settlement-margin-cash/nb-b03-hedging.md)
+- [保证金账户与资金支持](https://ou-liu-redsugar.com/agent/zh/read/settlement-margin-cash/nb-b03-margin.md)
+- [持有期间的现金变化](https://ou-liu-redsugar.com/agent/zh/read/settlement-margin-cash/nb-b03-cash.md)
+- [条件变化、方案取舍与基本面](https://ou-liu-redsugar.com/agent/zh/read/settlement-margin-cash/nb-b03-decision.md)
 
 单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
@@ -386,7 +386,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Shared notation and writing conventions
 数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+[Notation and units](https://ou-liu-redsugar.com/agent/zh/notation.md)
 
 ## Required readings and runtime protocol
 ```json
@@ -1033,7 +1033,7 @@ This is reference material for the learner's current request. Use the supplied e
 - [Bybit：Margin Modes](https://www.bybit.com/en/help-center/article/Differences-Between-the-Margin-Modes-Under-the-Unified-Trading-Account): Bybit：Margin Modes 与 Funding Fee Calculation，逐仓、全仓及资金费；10,000 USDT 与 0.01% 为本文的一次收付设定。
 - [AMZN](https://finance.yahoo.com/quote/AMZN/): Yahoo Finance：VOO、AMZN、GOOGL、MESZ26.CME；Cboe VOO 期权快照。正文使用 2026-09-25 13:06 EDT 分钟观察，Put 的实际成交发生于 13:06:43，当日仅成交 1 张；历史观察与模型情景的身份分别保留。
 - [GOOGL](https://finance.yahoo.com/quote/GOOGL/): Yahoo Finance：VOO、AMZN、GOOGL、MESZ26.CME；Cboe VOO 期权快照。正文使用 2026-09-25 13:06 EDT 分钟观察，Put 的实际成交发生于 13:06:43，当日仅成交 1 张；历史观察与模型情景的身份分别保留。
-- [AMZN 与 GOOGL：演化路径与两层防线教学输入](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/research-snapshot.md): AMZN 与 GOOGL 演化路径与两层防线教学输入（按真实经营分歧展开多条路径并保留显式余量，权重与余量合计为 1，价格不进权重），对齐 2026-09-25 观察价与 2026 Q2 公开财务披露；为教学示例输入，非发行人指引。
+- [AMZN 与 GOOGL：演化路径与两层防线教学输入](https://ou-liu-redsugar.com/notebook/portfolio-hedging/research-snapshot.md): AMZN 与 GOOGL 演化路径与两层防线教学输入（按真实经营分歧展开多条路径并保留显式余量，权重与余量合计为 1，价格不进权重），对齐 2026-09-25 观察价与 2026 Q2 公开财务披露；为教学示例输入，非发行人指引。
 - [Vanguard：VOO Portfolio Composition](https://investor.vanguard.com/investment-products/etfs/profile/voo#portfolio-composition): Vanguard：VOO Portfolio Composition，基金穿透持股用于识别与直接持股的重叠；正文未采用一个未经同步核对的固定持仓百分比。
 - [IBKR：US Futures Margin](https://portal.interactivebrokers.com/en/trading/margin-futures-fops.php?ex=us&hm=us&pm=0&rgt=0&rsk=1&rst=101004110808): IBKR：US Futures Margin，2026-09-26 读取的 MES 空头隔夜初始 2,875.64 美元、维持 2,614.22 美元，本文固定为参考参数。
 - [OIC：The Impact of T+1 on Options](https://www.optionseducation.org/news/understanding-t-1-conversion): OIC：The Impact of T+1 on Options，交易权利金与行权交收；OIC：All Strategies，现金担保看跌等资金关系。
@@ -1062,8 +1062,8 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Related entries
-- [报价、订单与实际成交](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/)
-- [投资期限与现金需要](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/)
-- [Agent 时代的基本面投资](https://ou-liu-red-sugar.github.io/zh/notebook/investment-returns/)
-- [复利、通胀与机会成本](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/)
-- [股票、公司与股价](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/)
+- [报价、订单与实际成交](https://ou-liu-redsugar.com/zh/notebook/quotes-orders-execution/)
+- [投资期限与现金需要](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/)
+- [Agent 时代的基本面投资](https://ou-liu-redsugar.com/zh/notebook/investment-returns/)
+- [复利、通胀与机会成本](https://ou-liu-redsugar.com/zh/notebook/compounding-inflation-opportunity-cost/)
+- [股票、公司与股价](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/)

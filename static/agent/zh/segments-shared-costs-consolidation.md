@@ -4,14 +4,14 @@
 
 Entry: zh-segments-shared-costs-consolidation | Node: NB-E04 | Language: zh | Editorial revision: 2026-12-08
 
-[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/segments-shared-costs-consolidation.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
+[网页原文](https://ou-liu-redsugar.com/zh/notebook/segments-shared-costs-consolidation/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/segments-shared-costs-consolidation.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
 ## 按节读取
 
-- [披露分部与研究口径](https://ou-liu-red-sugar.github.io/agent/zh/read/segments-shared-costs-consolidation/nb-e04-segment-scope.md)
-- [内部交易抵销与总部共同成本](https://ou-liu-red-sugar.github.io/agent/zh/read/segments-shared-costs-consolidation/nb-e04-eliminations-shared.md)
-- [互动分部合并桥](https://ou-liu-red-sugar.github.io/agent/zh/read/segments-shared-costs-consolidation/nb-e04-bridge-section.md)
-- [控股合并、少数股东权益与权益法](https://ou-liu-red-sugar.github.io/agent/zh/read/segments-shared-costs-consolidation/nb-e04-ownership-consolidation.md)
+- [披露分部与研究口径](https://ou-liu-redsugar.com/agent/zh/read/segments-shared-costs-consolidation/nb-e04-segment-scope.md)
+- [内部交易抵销与总部共同成本](https://ou-liu-redsugar.com/agent/zh/read/segments-shared-costs-consolidation/nb-e04-eliminations-shared.md)
+- [互动分部合并桥](https://ou-liu-redsugar.com/agent/zh/read/segments-shared-costs-consolidation/nb-e04-bridge-section.md)
+- [控股合并、少数股东权益与权益法](https://ou-liu-redsugar.com/agent/zh/read/segments-shared-costs-consolidation/nb-e04-ownership-consolidation.md)
 
 单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
@@ -275,7 +275,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Shared notation and writing conventions
 数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+[Notation and units](https://ou-liu-redsugar.com/agent/zh/notation.md)
 
 ## Required readings and runtime protocol
 ```json
@@ -375,7 +375,7 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Related entries
-- [三张财报与经营活动](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/)
-- [客户、产品与收费方式](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/)
-- [收入增长与市场预期](https://ou-liu-red-sugar.github.io/zh/notebook/revenue-growth-expectations/)
-- [股东回报：分红、回购与增发](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/)
+- [三张财报与经营活动](https://ou-liu-redsugar.com/zh/notebook/three-financial-statements/)
+- [客户、产品与收费方式](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/)
+- [收入增长与市场预期](https://ou-liu-redsugar.com/zh/notebook/revenue-growth-expectations/)
+- [股东回报：分红、回购与增发](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/)

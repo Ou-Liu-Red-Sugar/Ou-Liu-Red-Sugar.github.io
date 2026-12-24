@@ -46,6 +46,6 @@ Amazon（AMZN）与 CAT 的实证复核直观体现了原件把关的作用：[^
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/#nb-f06-referee-reflexivity) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/counterparty-analysis-firewall.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/counterparty-analysis-firewall.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/#nb-f06-referee-reflexivity) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/counterparty-analysis-firewall.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/counterparty-analysis-firewall.md)
 
 <!-- Generated from published notebook Markdown. -->

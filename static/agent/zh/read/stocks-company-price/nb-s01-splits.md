@@ -38,6 +38,6 @@ GE 八合一之后：这位股东持有 1 股，每股价格调整为 P 的八�
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/#nb-s01-splits) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/stocks-company-price.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/stocks-company-price.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/#nb-s01-splits) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/stocks-company-price.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/stocks-company-price.md)
 
 <!-- Generated from published notebook Markdown. -->

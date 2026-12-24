@@ -2,7 +2,7 @@
 
 从 FISV 财报后暴跌、又继续下跌的持有经历出发，对照 KO 的修复，结合行业比较、Risk–Reward、重新定价和资金安排，理解持有与退出。
 
-网页 / HTML: [亏损、波动与持有能力](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)
+网页 / HTML: [亏损、波动与持有能力](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-28
 
@@ -12,7 +12,7 @@
 
 ## 亏损与回本预期 {#nb-a03-loss}
 
-先分清两种常见记账口径：相对买入成本的涨跌记的是这笔投资的得失，从阶段高点算起的回撤量的是回落幅度；卖出前叫浮亏，卖出换成现金才成为已实现盈亏，若期间收过分红，则要像[《股东回报：分红、回购与增发》](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-returns)那样把现金与剩余股份合在一起算。
+先分清两种常见记账口径：相对买入成本的涨跌记的是这笔投资的得失，从阶段高点算起的回撤量的是回落幅度；卖出前叫浮亏，卖出换成现金才成为已实现盈亏，若期间收过分红，则要像[《股东回报：分红、回购与增发》](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-returns)那样把现金与剩余股份合在一起算。
 
 过去的账记清楚即可，决定今天留不留，只能往前看。下图把三位在不同时点买入 FISV 的持有人放在同一条价格线上：
 
@@ -25,7 +25,7 @@ FISV 拆股调整后收盘价，2025 年 1 月 2 日 至 2026 年 9 月 24 日�
 50 100 150 200 250 2025.07 2026.01 2026.07
 高点 237.79 ① ② ③ ① **−77.7%**  ② **−63.6%**  ③ **−34.9%**  现价 45.98
 
-**① 2025 年初以 205.98 买入；② 10 月 28 日财报前以 126.17 买入；③ 10 月 29 日暴跌后以 70.60 买入。虚线是三个买入价，右端为各自到 2026 年 9 月 24 日的盈亏；拆股调整后收盘价，不含分红。[查看数据](https://ou-liu-red-sugar.github.io/notebook/holding/fiserv-underperformance.csv)。**
+**① 2025 年初以 205.98 买入；② 10 月 28 日财报前以 126.17 买入；③ 10 月 29 日暴跌后以 70.60 买入。虚线是三个买入价，右端为各自到 2026 年 9 月 24 日的盈亏；拆股调整后收盘价，不含分红。[查看数据](https://ou-liu-redsugar.com/notebook/holding/fiserv-underperformance.csv)。**
 
 三位持有人的历史账面盈亏相差悬殊，但从 2026 年 9 月 24 日往后看，三人握着同一只 45.98 美元的股票，接下来的涨跌分毫不差。市场不会因为有人当初花 205.98 美元买进，就替他拉回成本线；还值不值得继续拿，只取决于眼前的价格和公司往后能赚多少。[^prices-fisv]
 
@@ -33,15 +33,15 @@ FISV 拆股调整后收盘价，2025 年 1 月 2 日 至 2026 年 9 月 24 日�
 
 股票下跌时，第一步先把它放回行业坐标系里，区分这是板块一起承压，还是这家公司独自失速。2023 年秋天 GLP-1 减肥药走红，市场担心食品饮料销量缩水，KO 10 月初曾随板块急跌（55.98 → 52.38 美元），但到年底与消费必需品 ETF XLP 同步收复失地：[^wsj]，[^prices-ko]
 
-![2023年9月29日至12月29日，KO和消费必需品ETF XLP收盘价均以期初为100。KO在10月初下跌后逐步修复，期末KO上涨约5.3%，XLP上涨约4.7%；标记10月24日的财报发布。](https://ou-liu-red-sugar.github.io/notebook/holding/ko-recovery.svg?v=20261126)
+![2023年9月29日至12月29日，KO和消费必需品ETF XLP收盘价均以期初为100。KO在10月初下跌后逐步修复，期末KO上涨约5.3%，XLP上涨约4.7%；标记10月24日的财报发布。](https://ou-liu-redsugar.com/notebook/holding/ko-recovery.svg?v=20261126)
 
-**KO 的修复过程与消费必需品板块的同期表现。两条线各自从 100 起步，比较价格变化；[查看数据](https://ou-liu-red-sugar.github.io/notebook/holding/ko-recovery.csv)。**
+**KO 的修复过程与消费必需品板块的同期表现。两条线各自从 100 起步，比较价格变化；[查看数据](https://ou-liu-redsugar.com/notebook/holding/ko-recovery.csv)。**
 
 再把主营支付处理与金融技术的 FISV，放进支付行业 ETF IPAY 旁边对照。同期整个支付板块虽然走弱，但 FISV 落后的幅度远超行业，立刻指明了排查方向——回到公司财报查清经营与盈利预期到底变了什么：[^ipay]，[^prices-fisv]
 
-![2025年1月2日至2026年9月24日，FISV和支付行业ETF IPAY收盘价均以期初为100。期末FISV下跌约77.7%，IPAY下跌约18.1%；FISV在2025年10月指引大幅下修时暴跌，随后仍持续承压。](https://ou-liu-red-sugar.github.io/notebook/holding/fiserv-underperformance.svg?v=20261126)
+![2025年1月2日至2026年9月24日，FISV和支付行业ETF IPAY收盘价均以期初为100。期末FISV下跌约77.7%，IPAY下跌约18.1%；FISV在2025年10月指引大幅下修时暴跌，随后仍持续承压。](https://ou-liu-redsugar.com/notebook/holding/fiserv-underperformance.svg?v=20261126)
 
-**FISV 相对支付行业 ETF IPAY 的明显落后。虚线标出几次公司披露，区间末的数字为相对期初的价格变化；[查看数据](https://ou-liu-red-sugar.github.io/notebook/holding/fiserv-underperformance.csv)。**
+**FISV 相对支付行业 ETF IPAY 的明显落后。虚线标出几次公司披露，区间末的数字为相对期初的价格变化；[查看数据](https://ou-liu-redsugar.com/notebook/holding/fiserv-underperformance.csv)。**
 
 一般而言，同业齐跌且持仓大致同步时，能初步排除公司独有的经营毛病，但仍需核查整个行业是否正遭遇结构性技术替代、监管改写或估值泡沫整体出清；相反，持续明显跑输行业时，就该重点检查需求、竞争位置和盈利预期是否已经相对转弱（KO 图观察 2023 年 9 月 29 日至 12 月 29 日，KO 从 55.98 跌至 10 月 5 日的 52.38、年底收于 58.93 美元；FISV 图观察 2025 年 1 月 2 日至 2026 年 9 月 24 日。两图均用拆股调整后收盘价，期初定为 100，不含分红。XLP 与 IPAY 的业务范围均比对应单一公司更广；相对股价还受起始估值和市场预期变化影响）。
 
@@ -113,7 +113,7 @@ FISV 的预期与经营怎样被改写
 
 **空心标记为原先的数字，实心为后来的数字，箭头指向下修方向；每行各用自己的刻度，竖虚线为 0%。均为公司披露的非 GAAP 口径。**
 
-正如[《股票、公司与股价》](https://ou-liu-red-sugar.github.io/zh/notebook/stocks-company-price/#nb-s01-expectations)所讨论的，股价下跌后是不是更划算，取决于未来所得的预期怎么变：经营仍有支撑而价格走低，赔率会变好；若经营预期下调得比股价还深，哪怕跌了一大截也未必划算（本节有机收入增长与调整后每股收益均采用各公司披露的非 GAAP 口径；比较在同一公司、同一指标内进行，并保留各自的季度同比或全年指引期间；重估公司前景时还需把受冲击业务占比、共同费用、债务和资本投入一并算入）。
+正如[《股票、公司与股价》](https://ou-liu-redsugar.com/zh/notebook/stocks-company-price/#nb-s01-expectations)所讨论的，股价下跌后是不是更划算，取决于未来所得的预期怎么变：经营仍有支撑而价格走低，赔率会变好；若经营预期下调得比股价还深，哪怕跌了一大截也未必划算（本节有机收入增长与调整后每股收益均采用各公司披露的非 GAAP 口径；比较在同一公司、同一指标内进行，并保留各自的季度同比或全年指引期间；重估公司前景时还需把受冲击业务占比、共同费用、债务和资本投入一并算入）。
 
 要把眼前的上行回报与下行损失放在同一架天平上，就要算当前价格下的 Risk–Reward。假设分红留作现金，从今天起的情景持有回报为：
 
@@ -142,19 +142,19 @@ FISV 的预期与经营怎样被改写
 
 ## 交易心理与重新定价 {#nb-a03-repricing}
 
-从今天走到两年后的情景兑现，盘面每天都在跳动：止损、追涨和“一解套就卖”的心态都会写进成交价与成交量。技术指标用来整理这些量价记录（布林带、MACD、KDJ 与 VWAP 的读法见按需专题[《指标与趋势交易》](https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/)），可以当作观察线索，但不能替代基本面核查——亏钱盼反弹时，一次转强信号很容易迎合心里的愿望，而多个由同一段价格算出的指标齐转强，有时只是同一次跳动。
+从今天走到两年后的情景兑现，盘面每天都在跳动：止损、追涨和“一解套就卖”的心态都会写进成交价与成交量。技术指标用来整理这些量价记录（布林带、MACD、KDJ 与 VWAP 的读法见按需专题[《指标与趋势交易》](https://ou-liu-redsugar.com/zh/notebook/indicators-trend-trading/)），可以当作观察线索，但不能替代基本面核查——亏钱盼反弹时，一次转强信号很容易迎合心里的愿望，而多个由同一段价格算出的指标齐转强，有时只是同一次跳动。
 
 日常波动之外，一旦重大信息改写了经营预期，旧的价格区间还会一夜之间失去参照意义。2026 年 7 月 29 日盘后，Microsoft（MSFT）发布 FY26 Q4 财报（当季收入同比 +18%，Azure 及其他云服务收入 +43%），次日收盘价跳升约 15.5% 至 451.10 美元，成交量放大至前一天的约 2.3 倍：[^msft-results]，[^msft-prices]
 
-![MSFT在2026年7月29日盘后发布FY26 Q4财报，次日收盘价上升到451.10美元并明显放量；图中虚线保留财报前约401.7美元的区间上沿作对照。](https://ou-liu-red-sugar.github.io/notebook/holding/msft-repricing.svg?v=20261126)
+![MSFT在2026年7月29日盘后发布FY26 Q4财报，次日收盘价上升到451.10美元并明显放量；图中虚线保留财报前约401.7美元的区间上沿作对照。](https://ou-liu-redsugar.com/notebook/holding/msft-repricing.svg?v=20261126)
 
-**财报后的新价格与旧区间。虚线固定在财报前按近 20 个交易日收盘价画出的区间上沿，下方显示成交量；[查看数据](https://ou-liu-red-sugar.github.io/notebook/holding/msft-repricing.csv)。**
+**财报后的新价格与旧区间。虚线固定在财报前按近 20 个交易日收盘价画出的区间上沿，下方显示成交量；[查看数据](https://ou-liu-redsugar.com/notebook/holding/msft-repricing.csv)。**
 
-如果只因股价远高于财报前约 401.7 美元的旧上沿就断定“涨过头该回落”，便忽略了新信息正在抬高市场愿意支付的估值；面对跳空重估，得先更新对经营前景的判断，再观察新的量价关系（虚线为截至 7 月 29 日的 20 日布林带上轨：20 个交易日收盘均值加 2 倍总体标准差，约 401.68 美元，固定原位置作对照；即便把 7 月 30 日大涨纳入重算，当日更新后的上轨约 422.16 美元，仍落在 451.10 美元下方）。至于 FY26 Q4 这种财年与自然季度的对应，留到[《三张财报与经营活动》](https://ou-liu-red-sugar.github.io/zh/notebook/three-financial-statements/)展开。
+如果只因股价远高于财报前约 401.7 美元的旧上沿就断定“涨过头该回落”，便忽略了新信息正在抬高市场愿意支付的估值；面对跳空重估，得先更新对经营前景的判断，再观察新的量价关系（虚线为截至 7 月 29 日的 20 日布林带上轨：20 个交易日收盘均值加 2 倍总体标准差，约 401.68 美元，固定原位置作对照；即便把 7 月 30 日大涨纳入重算，当日更新后的上轨约 422.16 美元，仍落在 451.10 美元下方）。至于 FY26 Q4 这种财年与自然季度的对应，留到[《三张财报与经营活动》](https://ou-liu-redsugar.com/zh/notebook/three-financial-statements/)展开。
 
 ## 资金、心态与持有能力 {#nb-a03-capacity}
 
-前景和赔率都站得住，账户里还得有足够的资金撑到兑现。[《投资期限与现金需要》](https://ou-liu-red-sugar.github.io/zh/notebook/investment-horizon-cash/#nb-a02-forced-lanes)展示过：刚性付款日碰上低位，满仓买入的人只能割肉凑钱，卖掉的股份也再分不到后来的修复（例如前例股价跌到 80 美元时急需 2,000 美元，就得卖掉 25 股）。
+前景和赔率都站得住，账户里还得有足够的资金撑到兑现。[《投资期限与现金需要》](https://ou-liu-redsugar.com/zh/notebook/investment-horizon-cash/#nb-a02-forced-lanes)展示过：刚性付款日碰上低位，满仓买入的人只能割肉凑钱，卖掉的股份也再分不到后来的修复（例如前例股价跌到 80 美元时急需 2,000 美元，就得卖掉 25 股）。
 
 如果买股还动用了借款，约束会进一步收紧：借款本金纹丝不动，股价的全部跌幅都由自有资金硬吃，触发维持保证金线时还会被迫平仓。
 
@@ -210,17 +210,17 @@ FISV 的预期与经营怎样被改写
 
 避开用款与追保 · 撑到预期兑现
 
-以上讨论针对的是单笔持仓；当手里同时握有几只股票和基金时，它们常常会同涨同跌，现金也得在多项持仓之间统筹安排。下一篇[《投资组合：分散、多资产与风险制衡》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/#nb-p01-sizing)会把这些持仓合在一起来看；若需要进一步了解保证金与衍生工具实务，可接读按需专题[《保证金、对冲与期间现金》](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/)。
+以上讨论针对的是单笔持仓；当手里同时握有几只股票和基金时，它们常常会同涨同跌，现金也得在多项持仓之间统筹安排。下一篇[《投资组合：分散、多资产与风险制衡》](https://ou-liu-redsugar.com/zh/notebook/portfolio-diversification-hedging/#nb-p01-sizing)会把这些持仓合在一起来看；若需要进一步了解保证金与衍生工具实务，可接读按需专题[《保证金、对冲与期间现金》](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/)。
 
 [^wsj]: [Spencer Jakab：How to Tell Whether a Plunging Stock Will Keep Plunging](https://www.wsj.com/finance/stocks/how-to-tell-whether-a-plunging-stock-will-keep-plunging-bf0be3ed)，WSJ，2026-09-18，Missing the bounce 部分。采用 GLP-1 担忧下食品饮料股的修复案例及相对行业比较的思路。
-[^prices-ko]: Yahoo Finance：[KO](https://finance.yahoo.com/quote/KO/history/)、[XLP](https://finance.yahoo.com/quote/XLP/history/)，2023-09-29 至 2023-12-29 日收盘价。KO 三个文中时点分别为 55.98、52.38、58.93 美元，其中 52.38 为 10 月 5 日收盘价。KO、XLP 在该区间的价格变化分别约为 +5.3%、+4.7%。数列见[数据表](https://ou-liu-red-sugar.github.io/notebook/holding/ko-recovery.csv)。
+[^prices-ko]: Yahoo Finance：[KO](https://finance.yahoo.com/quote/KO/history/)、[XLP](https://finance.yahoo.com/quote/XLP/history/)，2023-09-29 至 2023-12-29 日收盘价。KO 三个文中时点分别为 55.98、52.38、58.93 美元，其中 52.38 为 10 月 5 日收盘价。KO、XLP 在该区间的价格变化分别约为 +5.3%、+4.7%。数列见[数据表](https://ou-liu-redsugar.com/notebook/holding/ko-recovery.csv)。
 [^ipay]: [Amplify：Digital Payments ETF（IPAY）](https://amplifyetfs.com/ipay/)，跟踪 Nasdaq CTA Global Digital Payments Index，覆盖支付网络、基础设施与软件、处理商及解决方案公司。
-[^prices-fisv]: Yahoo Finance：[FISV](https://finance.yahoo.com/quote/FISV/history/)、[IPAY](https://finance.yahoo.com/quote/IPAY/history/)，观察期为 2025-01-02 至 2026-09-24，按共同有报价的交易日比较。FISV 在 2025-10-28、10-29 与 2026-09-24 的收盘价分别为 126.17、70.60 与 45.98 美元，对应单日约 −44.0% 及其后约 −34.9%；完整观察期内 FISV、IPAY 的价格变化分别约为 −77.7%、−18.1%。数列见[数据表](https://ou-liu-red-sugar.github.io/notebook/holding/fiserv-underperformance.csv)。
+[^prices-fisv]: Yahoo Finance：[FISV](https://finance.yahoo.com/quote/FISV/history/)、[IPAY](https://finance.yahoo.com/quote/IPAY/history/)，观察期为 2025-01-02 至 2026-09-24，按共同有报价的交易日比较。FISV 在 2025-10-28、10-29 与 2026-09-24 的收盘价分别为 126.17、70.60 与 45.98 美元，对应单日约 −44.0% 及其后约 −34.9%；完整观察期内 FISV、IPAY 的价格变化分别约为 −77.7%、−18.1%。数列见[数据表](https://ou-liu-redsugar.com/notebook/holding/fiserv-underperformance.csv)。
 [^ticker]: [Nasdaq：Fiserv 上市与交易代码公告](https://www.nasdaqtrader.com/TraderNews.aspx?id=DTN2025-32)，自 2025-11-11 起使用 FISV，此前使用 FI。
 [^ko-results]: [Coca-Cola：2023 年第三季度业绩公告](https://www.coca-colacompany.com/media-center/coca-cola-reports-third-quarter-2023-results)，2023-10-24，季度截至 2023-09-29。采用全球销量、营业利润及全年有机收入增长指引；销量为公司披露的 unit case volume。
 [^fiserv-q2]: [Fiserv：2025 年第二季度业绩公告](https://www.sec.gov/Archives/edgar/data/798354/000079835425000161/fiq225earningsrelease.htm)，2025-07-23，2025 年全年指引及两个业务部门的有机收入增长。
 [^fiserv-q3]: [Fiserv：2025 年第三季度业绩公告](https://investors.fiserv.com/news-releases/news-release-details/fiserv-reports-third-quarter-2025-results)，2025-10-29，全年指引重设、季度有机收入与调整后每股收益。
 [^fiserv-2026]: [Fiserv：2026 年第二季度业绩公告](https://investors.fiserv.com/news-releases/news-release-details/fiserv-reports-second-quarter-2026-results)，2026-08-06，季度有机收入与调整后每股收益的同比变化。
 [^msft-results]: [Microsoft：FY26 Q4 业绩公告](https://www.microsoft.com/en-us/investor/earnings/fy-2026-q4/press-release-webcast)，2026-07-29，收入及 Azure 与其他云服务收入增长；[财报发布时间公告](https://news.microsoft.com/source/2026/07/08/microsoft-announces-quarterly-earnings-release-date-68/)，确认盘后发布。
-[^msft-prices]: [Yahoo Finance：MSFT 历史行情](https://finance.yahoo.com/quote/MSFT/history/)。2026-07-29 收盘 390.54 美元，7 月 30 日收盘 451.10 美元，变化约 15.5%；两个交易日成交量分别为 47,209,000 股、110,160,700 股。图与旧上轨的计算输入见[数据表](https://ou-liu-red-sugar.github.io/notebook/holding/msft-repricing.csv)。
+[^msft-prices]: [Yahoo Finance：MSFT 历史行情](https://finance.yahoo.com/quote/MSFT/history/)。2026-07-29 收盘 390.54 美元，7 月 30 日收盘 451.10 美元，变化约 15.5%；两个交易日成交量分别为 47,209,000 股、110,160,700 股。图与旧上轨的计算输入见[数据表](https://ou-liu-redsugar.com/notebook/holding/msft-repricing.csv)。
 [^margin]: [FINRA：Brokerage Accounts](https://www.finra.org/investors/investing/investment-accounts/brokerage-accounts)，Margin Requirements、Firm Practices、Know Before You Trade。

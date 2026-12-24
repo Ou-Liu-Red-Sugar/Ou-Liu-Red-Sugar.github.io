@@ -100,6 +100,16 @@ async function checkHome(page, lang, width) {
   await page.goto(base);
   await checkHeader(page);
   assert.equal(await $(".home-seal").textContent(), "红糖");
+  if (lang === "en") {
+    const investing = $("details.masthead-dropdown").filter({hasText: "Investment Notebook"});
+    await investing.locator("summary").click();
+    const menu = await investing.locator(".masthead-dropdown-menu").boundingBox();
+    assert(menu.x >= 0 && menu.x + menu.width <= width, "Investing menu clips the viewport");
+    assert.equal(await investing.locator('a[href="/en/notebook/"] .md-item-meta').innerText(), "Chinese only");
+    await investing.locator("summary").click();
+    assert.equal(await $("[data-desk-next]").innerText(), "Chinese only");
+    assert.match(await $("#investment-notebook .home-sec-sub").innerText(), /currently available in Chinese only/i);
+  }
   assert.deepEqual(await $(".home-entry-title").evaluateAll(links => links.map(a => a.pathname)),
     ["/" + lang + "/notes/", "/" + lang + "/fieldnotes/", "/zh/notebook/", "/" + lang + "/wiki/"]);
   assert.equal(await $(".ft-shelf li a").count(), 8);
@@ -167,6 +177,12 @@ async function checkHome(page, lang, width) {
   assert.equal(await $(".home-route a:visible").getAttribute("href"), saved.url);
   assert(await $("[data-desk-next]").isHidden());
   await checkHeader(page);
+  if (lang === "en") {
+    await page.goto(base + "notebook/");
+    assert.match(await $("main").innerText(), /currently available in Chinese only/i);
+    assert.equal(await $('main a[hreflang="zh"]').getAttribute("href"), "/zh/notebook/");
+    assert(await $('main a[href="/en/notebook/notation/"]').isVisible());
+  }
 }
 
 async function checkRegister(page, lang) {
@@ -231,7 +247,7 @@ async function checkTree(page, lang, width) {
 (async () => {
   const browser = await (wk ? webkit : chromium).launch(wk ? {} : {executablePath: chrome});
   try {
-    for (const [width, lang] of [[390, "zh"], [320, "en"], [700, "zh"], [1440, "zh"], [1150, "en"]]) {
+    for (const [width, lang] of [[390, "zh"], [320, "en"], [390, "en"], [700, "zh"], [1440, "zh"], [1150, "en"]]) {
       const page = await open(browser, width, errors);
       try {
         await checkHome(page, lang, width);

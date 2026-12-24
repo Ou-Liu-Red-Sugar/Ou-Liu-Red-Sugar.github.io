@@ -26,6 +26,6 @@ NB-N08 · 保险业：浮存金、综合成本率与准备金 · 修订于 2026-
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/industry-insurance-float/#nb-n08-reserves) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/industry-insurance-float.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/industry-insurance-float.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/industry-insurance-float/#nb-n08-reserves) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/industry-insurance-float.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/industry-insurance-float.md)
 
 <!-- Generated from published notebook Markdown. -->

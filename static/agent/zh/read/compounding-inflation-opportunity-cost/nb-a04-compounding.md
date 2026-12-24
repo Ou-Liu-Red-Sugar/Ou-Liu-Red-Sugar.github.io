@@ -2,7 +2,7 @@
 
 NB-A04 · 复利、通胀与机会成本 · 修订于 2026-11-28
 
-假如[《指数、基金与 ETF》](https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/#nb-v01-concentration)里那 10,000 美元在 2015 年底就买入 Vanguard S&P 500 ETF（VOO）并把每次分红继续投入，十年后账户名义金额走到约 39,747 美元；可同期美国物价也涨了约 37%，折回 2015 年底的购买力，实际相当于 29,011 美元。[^voo-data]，[^cpi]
+假如[《指数、基金与 ETF》](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/#nb-v01-concentration)里那 10,000 美元在 2015 年底就买入 Vanguard S&P 500 ETF（VOO）并把每次分红继续投入，十年后账户名义金额走到约 39,747 美元；可同期美国物价也涨了约 37%，折回 2015 年底的购买力，实际相当于 29,011 美元。[^voo-data]，[^cpi]
 
 VOO 这笔投资的名义金额与购买力
 
@@ -22,7 +22,7 @@ VOO 这笔投资的名义金额与购买力
 
 从 10,000 滚到 39,747、再折回 29,011，运转的是同一条规律：每一期的结果都会变成下一期的新基数。账户收益、企业经营与物价上涨，都在按这套复利机制推进。
 
-把每期留下的结果继续滚入下一期基数，就是复利——上涨如此，先跌再涨同样如此。分红取走还是再投，也会改写下一期参与复利的本金（现金安排可对照[《股东回报：分红、回购与增发》](https://ou-liu-red-sugar.github.io/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-returns)）（以下跨期计算把现金分配计入再投资结果，期间无额外存取。一般形式为 \(V_n=V_0\prod_{t=1}^{n}(1+R_t)\)，其中 \(R_t\) 为第 \(t\) 期普通收益率；外部追加本金另行记录）。
+把每期留下的结果继续滚入下一期基数，就是复利——上涨如此，先跌再涨同样如此。分红取走还是再投，也会改写下一期参与复利的本金（现金安排可对照[《股东回报：分红、回购与增发》](https://ou-liu-redsugar.com/zh/notebook/shareholder-returns-buybacks-issuance/#nb-s02-returns)）（以下跨期计算把现金分配计入再投资结果，期间无额外存取。一般形式为 \(V_n=V_0\prod_{t=1}^{n}(1+R_t)\)，其中 \(R_t\) 为第 \(t\) 期普通收益率；外部追加本金另行记录）。
 
 每一期都在上一期的结果上计算
 
@@ -71,7 +71,7 @@ R_{\text{累计}}=\exp\!\left(\sum_t g_t\right)-1.
 
 无论把每日数据接成月，还是把各月接成年，走的都是这套“对数相加、指数还原”的步骤；当涨跌幅很小、时间很短时（例如两次 1% 累计 2.01%），才有 \(\exp(x)\approx 1+x\) 与 \(\ln(1+R)\approx R\) 的线性近似（两期 10% 的每期对数收益为 \(\ln(1.1)\approx 0.09531\)，相加还原得 \(\exp(2\ln 1.1)-1=21\%\)；对数收益为零对应不变，负值对应减少）。 切换下图时长，就能直观看见线性近似在短期几乎重合、长期却被复利迅速甩开：
 
-[![固定连续复利率5%，比较初始1万美元在十年内的指数累积与线性近似。指数结果约16487美元，线性结果15000美元。](https://ou-liu-red-sugar.github.io/notebook/compounding/compound-ten.svg?v=20261126)](https://ou-liu-red-sugar.github.io/notebook/compounding/compound-ten.svg?v=20261126)
+[![固定连续复利率5%，比较初始1万美元在十年内的指数累积与线性近似。指数结果约16487美元，线性结果15000美元。](https://ou-liu-redsugar.com/notebook/compounding/compound-ten.svg?v=20261126)](https://ou-liu-redsugar.com/notebook/compounding/compound-ten.svg?v=20261126)
 
 **十年后，指数累积约 16,487 美元，线性近似为 15,000 美元，相差约 1,487 美元。  点击图可查看大图。**
 
@@ -79,15 +79,15 @@ R_{\text{累计}}=\exp\!\left(\sum_t g_t\right)-1.
 
 回到开头那笔 VOO 投资：十年含分红再投资增至约 3.975 倍，复合年化约 14.8%（若只算股价变化，期末约 33,549 美元，差额体现分红再投资的复利作用）。[^voo]，[^voo-data]，[^voo-adjustment] 切换下方视图，同时对照“实际波动 vs 平滑年化”与“名义金额 vs 实际购买力”：
 
-[![VOO 从 2015 年底至 2025 年底的月末含分红再投资回报估计，与同起点同终点的等效年化路径比较；初始1万美元，期末约39747美元。](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-nominal.svg?v=20261126)](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-nominal.svg?v=20261126)
+[![VOO 从 2015 年底至 2025 年底的月末含分红再投资回报估计，与同起点同终点的等效年化路径比较；初始1万美元，期末约39747美元。](https://ou-liu-redsugar.com/notebook/compounding/voo-nominal.svg?v=20261126)](https://ou-liu-redsugar.com/notebook/compounding/voo-nominal.svg?v=20261126)
 
-**按含分红再投资口径估算的月末路径与等效年化路径，十年后都到达约 39,747 美元。  大图：[实际路径与年化](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-nominal.svg?v=20261126) · [金额与购买力](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-real.svg?v=20261126)；[查看数据](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-growth-purchasing-power.csv)。**
+**按含分红再投资口径估算的月末路径与等效年化路径，十年后都到达约 39,747 美元。  大图：[实际路径与年化](https://ou-liu-redsugar.com/notebook/compounding/voo-nominal.svg?v=20261126) · [金额与购买力](https://ou-liu-redsugar.com/notebook/compounding/voo-real.svg?v=20261126)；[查看数据](https://ou-liu-redsugar.com/notebook/compounding/voo-growth-purchasing-power.csv)。**
 
 年化 14.8% 只是拉平后的结果，途中 VOO 在 2022 年单年就跌去约 18.2%；期间要动用资金时，面对的是当下的真实曲线而非平滑年化线（采用 Yahoo Finance 调整后收盘价近似税前分红再投资总回报，每月取最后交易日，2015-12-31 至 2025-12-31 按十个完整年度年化；允许分数份额，基金费用已反映在价格中。按 40 次分红逐次以除息日收盘价再投期末约 39,721 美元；分红留作不计息现金合计约 36,525 美元）。[^voo-data]，[^voo-adjustment]
 
-[^voo-data]: [Yahoo Finance：VOO 历史行情](https://finance.yahoo.com/quote/VOO/history/)，读取于 2026-09-26。2015-12-31 至 2025-12-31，调整后收盘价由 156.8276978 至 623.3413696，累计增长约 297.47%；2023-06-15 至 2024-06-13 的对应值为 389.5532837、484.7463074，增长约 24.44%。[每日输入](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-daily.csv)与[月末资金路径及购买力计算](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-growth-purchasing-power.csv)供复算。
+[^voo-data]: [Yahoo Finance：VOO 历史行情](https://finance.yahoo.com/quote/VOO/history/)，读取于 2026-09-26。2015-12-31 至 2025-12-31，调整后收盘价由 156.8276978 至 623.3413696，累计增长约 297.47%；2023-06-15 至 2024-06-13 的对应值为 389.5532837、484.7463074，增长约 24.44%。[每日输入](https://ou-liu-redsugar.com/notebook/compounding/voo-daily.csv)与[月末资金路径及购买力计算](https://ou-liu-redsugar.com/notebook/compounding/voo-growth-purchasing-power.csv)供复算。
 
-[^cpi]: BLS，[Purchasing power and constant dollars](https://www.bls.gov/cpi/factsheets/purchasing-power-constant-dollars.htm)及[CUUR0000SA0 数据](https://data.bls.gov/timeseries/CUUR0000SA0)，美国城市消费者、全项目、未季调 CPI。2015 年 12 月为 236.525，2025 年 12 月为 324.054。截至 2026-09-26 复核，本图所用未季调全项目 CPI-U 的 2025 年 10 月官方值仍缺失。BLS 为季调计算采用了 9 月与 11 月指数的几何平均估补，并补发部分非调查分项；这与发布本系列 10 月正式值有别，见[缺失数据与后续处理说明](https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm)第 2、3、12 项。图中虚线连接相邻已知月份，数据表中该月仍留空；[计算输入](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-growth-purchasing-power.csv)。
+[^cpi]: BLS，[Purchasing power and constant dollars](https://www.bls.gov/cpi/factsheets/purchasing-power-constant-dollars.htm)及[CUUR0000SA0 数据](https://data.bls.gov/timeseries/CUUR0000SA0)，美国城市消费者、全项目、未季调 CPI。2015 年 12 月为 236.525，2025 年 12 月为 324.054。截至 2026-09-26 复核，本图所用未季调全项目 CPI-U 的 2025 年 10 月官方值仍缺失。BLS 为季调计算采用了 9 月与 11 月指数的几何平均估补，并补发部分非调查分项；这与发布本系列 10 月正式值有别，见[缺失数据与后续处理说明](https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm)第 2、3、12 项。图中虚线连接相邻已知月份，数据表中该月仍留空；[计算输入](https://ou-liu-redsugar.com/notebook/compounding/voo-growth-purchasing-power.csv)。
 
 [^buffett-1989]: Warren Buffett，[Berkshire Hathaway 1989 年股东信](https://www.berkshirehathaway.com/letters/1989.html)，Mistakes of the First Twenty-five Years：优秀企业、合理价格与时间的关系。
 
@@ -97,10 +97,10 @@ R_{\text{累计}}=\exp\!\left(\sum_t g_t\right)-1.
 
 [^voo]: Vanguard，[VOO 官方资料](https://fund-docs.vanguard.com/F0968.pdf)，基金跟踪对象及分配再投资、税前与扣除基金费用后的业绩口径。本文历史曲线采用下一条列明的市场数据。
 
-[^voo-adjustment]: [Yahoo：What is the adjusted close?](https://help.yahoo.com/kb/SLN28256.html)，调整后收盘价包含分红与拆股调整。本文原始数据中有 40 次分红事件，以除息日前一交易日价格计算分红调整因子；这与逐笔按实际成交价再投资的规则不同。起止普通收盘价分别为 186.9299927、627.1300049 美元，仅价格变化对应的期末金额为 33,548.92 美元；[分红事件与复算输入](https://ou-liu-red-sugar.github.io/notebook/compounding/voo-dividends.csv)列出两种再投资口径及现金分红。
+[^voo-adjustment]: [Yahoo：What is the adjusted close?](https://help.yahoo.com/kb/SLN28256.html)，调整后收盘价包含分红与拆股调整。本文原始数据中有 40 次分红事件，以除息日前一交易日价格计算分红调整因子；这与逐笔按实际成交价再投资的规则不同。起止普通收盘价分别为 186.9299927、627.1300049 美元，仅价格变化对应的期末金额为 33,548.92 美元；[分红事件与复算输入](https://ou-liu-redsugar.com/notebook/compounding/voo-dividends.csv)列出两种再投资口径及现金分红。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/compounding-inflation-opportunity-cost/#nb-a04-compounding) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/compounding-inflation-opportunity-cost.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/compounding-inflation-opportunity-cost.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/compounding-inflation-opportunity-cost/#nb-a04-compounding) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/compounding-inflation-opportunity-cost.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/compounding-inflation-opportunity-cost.md)
 
 <!-- Generated from published notebook Markdown. -->

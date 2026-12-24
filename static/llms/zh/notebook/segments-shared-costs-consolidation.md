@@ -2,19 +2,19 @@
 
 从 KO 与 GOOGL 2025 财年 10-K 分部加总与合并表对不上号的真实落差切入，讲清 CODM 分部划界与改组陷阱、内部交易抵销与总部共同成本，并通过互动合并桥和股权边界图厘清控股合并、少数股东权益、权益法与财务投资怎样改写三张表。
 
-网页 / HTML: [分部、共同成本与合并](https://ou-liu-red-sugar.github.io/zh/notebook/segments-shared-costs-consolidation/)
+网页 / HTML: [分部、共同成本与合并](https://ou-liu-redsugar.com/zh/notebook/segments-shared-costs-consolidation/)
 
 语言 / Language: zh · 更新 / Revised: 2026-12-08
 
 翻开 **The Coca-Cola Company**（KO）2025 财年年报的分部附注，把几个区域分部、装瓶投资和总部的收入一项项加起来，你会得到约 489.5 亿美元；可翻回前面的合并利润表，总收入明明写着 479.4 亿美元。营业利润差得更明显——五个经营分部加起来有 155.8 亿美元，合并利润表上却只剩 137.6 亿美元。[^ko-10k] 这多出来的 10.1 亿美元收入和 18.2 亿美元利润，去哪儿了？
 
-上一篇[《业务集合与共享资源》](https://ou-liu-red-sugar.github.io/zh/notebook/business-portfolios-shared-resources/)让我们把多业务集团按经济逻辑拆开了，可真要把拆出来的分部数字拼回合并报表，常常会在三个地方卡壳：公司披露的分部和我们想看的产品线对不上号；直接把各分部相加，会漏掉内部抵销和总部开销；走到营业利润以下，不同持股比例的外部实体还会按各自规则改写三张表。
+上一篇[《业务集合与共享资源》](https://ou-liu-redsugar.com/zh/notebook/business-portfolios-shared-resources/)让我们把多业务集团按经济逻辑拆开了，可真要把拆出来的分部数字拼回合并报表，常常会在三个地方卡壳：公司披露的分部和我们想看的产品线对不上号；直接把各分部相加，会漏掉内部抵销和总部开销；走到营业利润以下，不同持股比例的外部实体还会按各自规则改写三张表。
 
 ## 披露分部与研究口径 {#nb-e04-segment-scope}
 
 第一次翻 **Alphabet**（GOOGL）年报的人，多半想先查两件事：YouTube 一年到底赚多少钱，搜索广告的利润率还在不在高位？顺着附注 15 找下去，Search、YouTube、订阅与硬件各自的收入摆得清清楚楚，可一找对应的营业利润，线索却停在了整个 **Google Services** 的汇总行上。[^googl-10k] 这是因为美国公认会计准则（US GAAP）下的 **FASB ASC 280** 按“管理视角”划定分部：对外披露哪几个分部、细到哪一层，取决于公司内部拍板拨预算的**首席经营决策者**（Chief Operating Decision Maker，简称 CODM）平时怎么看账，未必顺着外部投资者想看的产品线来切（按 ASC 280 数量门槛，一个经营分部的收入、损益绝对值或总资产只要达到全部经营分部合计的 10% 即须单独报告，且所有可报告分部对外收入合计至少覆盖合并外部收入的 75%。已于 2024—2025 年在年报与季报全面生效的 FASB ASU 2023-07 要求明示 CODM 职位头衔，并披露向其常规汇报的重要分部费用——GOOGL FY2025 附注 15 据此拆分了 Google Services 与 Google Cloud 各自的员工薪酬与其他成本费用；2027 财年对公众企业生效的 ASU 2024-03（DISE）还将要求在合并附注拆出营业成本与费用中的员工薪酬、折旧、摊销与存货采购，与分部费用披露形成互补）。[^asc280]
 
-在 GOOGL，CODM 是首席执行官 **Sundar Pichai**，他内部把搜索、YouTube、Android 和硬件当成共用服务器与流量的同一套生态来考核，只同 Google Cloud 和 Other Bets 分开算利润，外部能看到的利润也就止步于这一层。反过来，KO 把浓缩液按四大地理大区拆开，却把直营装瓶厂单独拎出来，正是因为轻资产卖糖浆和重资产开装瓶厂的毛利率与资本密度差太远——混在一张区域表里，连管理层自己都分不清业绩波动来自糖浆卖得好，还是装瓶厂新开了产线。企业内部管理账与对外法定合并财报怎样从同一套总账分流，可对照[《会计的边界、账簿流转与三地体制总图》](https://ou-liu-red-sugar.github.io/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-direction-three-books)。
+在 GOOGL，CODM 是首席执行官 **Sundar Pichai**，他内部把搜索、YouTube、Android 和硬件当成共用服务器与流量的同一套生态来考核，只同 Google Cloud 和 Other Bets 分开算利润，外部能看到的利润也就止步于这一层。反过来，KO 把浓缩液按四大地理大区拆开，却把直营装瓶厂单独拎出来，正是因为轻资产卖糖浆和重资产开装瓶厂的毛利率与资本密度差太远——混在一张区域表里，连管理层自己都分不清业绩波动来自糖浆卖得好，还是装瓶厂新开了产线。企业内部管理账与对外法定合并财报怎样从同一套总账分流，可对照[《会计的边界、账簿流转与三地体制总图》](https://ou-liu-redsugar.com/zh/accounting/accounting-boundaries-three-jurisdictions/#ac-01-direction-three-books)。
 
 研究视角 vs CODM 分部口径：归并切分与跨年改组
 
@@ -172,7 +172,7 @@ KO FY2025 已完整还原官方 10-K 合并报表：收入 47,941、营业利润
 
 最后补一条实务边界：20% 和 50% 只是方便判断的经验线，会计归类最终盯的是控制权与重大影响的实质。比如 KO 对 **Coca-Cola Europacific Partners**（CCEP）的持股只有 18%，没过 20% 这道线，但靠着董事会席位和装瓶体系协议实实在在握有重大影响，依然按权益法核算；反过来，只要一家公司满足**可变利益实体**（Variable Interest Entity，简称 VIE）的主要受益人条件——能主导对方最核心的经营决策并承担主要损益——哪怕投票权不到 50%，也得纳入全额控股合并（国际准则 IFRS 10 与中国大陆 CAS 33 未单设美式 VIE 轨道，统一适用“权力、可变回报及运用权力影响回报的能力”三要素控制模型。此外，母公司与权益法联营公司之间的内部交易同样须按持股比例抵销未实现利润——KO FY2025 附注 6 披露向权益法联营装瓶商净销售额达 19,044 M 美元，相关内部未实现利润已按比例剔除）。[^ko-10k]
 
-分部怎么切、内部交易和总部开销怎么扣、不同持股比例怎样进表，把这些账一层层核清楚之后，摆在我们面前的才是真正属于母公司股东的盈利和现金底座。不过利润表上算得再干净，债务本息和刚性付款仍挂在集团层面、按日历准点扣款；下一篇[《债务、融资与现金低谷》](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/)接着看，当经营现金流碰上周期低谷或回款推迟，资产负债表上的到期结构和融资渠道能不能扛过去。
+分部怎么切、内部交易和总部开销怎么扣、不同持股比例怎样进表，把这些账一层层核清楚之后，摆在我们面前的才是真正属于母公司股东的盈利和现金底座。不过利润表上算得再干净，债务本息和刚性付款仍挂在集团层面、按日历准点扣款；下一篇[《债务、融资与现金低谷》](https://ou-liu-redsugar.com/zh/notebook/debt-financing-cash-troughs/)接着看，当经营现金流碰上周期低谷或回款推迟，资产负债表上的到期结构和融资渠道能不能扛过去。
 
 [^asc280]: Financial Accounting Standards Board，[Segment Reporting (Topic 280) & ASU 2023-07 Completed Project Summary](https://fasb.org/projects/recently-completed-projects/segment-reporting)，CODM 管理视角、10% 数量门槛、75% 收入覆盖要求及重要分部费用披露规则，2026-11-27 查阅。
 [^ko-10k]: The Coca-Cola Company，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm)，2026-02-20 提交 SEC，Item 1（2025-01-01 撤销 Global Ventures 分部）、Consolidated Statements of Income / Balance Sheets / Cash Flows、Note 6（Equity Method Investments）与 Note 20（Operating Segments）。

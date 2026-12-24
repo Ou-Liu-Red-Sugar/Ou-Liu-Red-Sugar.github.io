@@ -4,17 +4,17 @@
 
 Entry: zh-indicators-trend-trading | Node: NB-B05 | Language: zh | Editorial revision: 2026-11-26
 
-[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/indicators-trend-trading.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
+[网页原文](https://ou-liu-redsugar.com/zh/notebook/indicators-trend-trading/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/indicators-trend-trading.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
 ## 按节读取
 
-- [布林带与 Keltner 通道](https://ou-liu-red-sugar.github.io/agent/zh/read/indicators-trend-trading/nb-b05-bands.md)
-- [KDJ：最近两周买入的人](https://ou-liu-red-sugar.github.io/agent/zh/read/indicators-trend-trading/nb-b05-kdj.md)
-- [MACD：近期均价与较早均价](https://ou-liu-red-sugar.github.io/agent/zh/read/indicators-trend-trading/nb-b05-macd.md)
-- [VWAP：当天买入者的平均成本](https://ou-liu-red-sugar.github.io/agent/zh/read/indicators-trend-trading/nb-b05-vwap.md)
-- [观察角度与时间尺度](https://ou-liu-red-sugar.github.io/agent/zh/read/indicators-trend-trading/nb-b05-angles.md)
-- [把观察写成规则](https://ou-liu-red-sugar.github.io/agent/zh/read/indicators-trend-trading/nb-b05-rules.md)
-- [两段行情的回放](https://ou-liu-red-sugar.github.io/agent/zh/read/indicators-trend-trading/nb-b05-replay.md)
+- [布林带与 Keltner 通道](https://ou-liu-redsugar.com/agent/zh/read/indicators-trend-trading/nb-b05-bands.md)
+- [KDJ：最近两周买入的人](https://ou-liu-redsugar.com/agent/zh/read/indicators-trend-trading/nb-b05-kdj.md)
+- [MACD：近期均价与较早均价](https://ou-liu-redsugar.com/agent/zh/read/indicators-trend-trading/nb-b05-macd.md)
+- [VWAP：当天买入者的平均成本](https://ou-liu-redsugar.com/agent/zh/read/indicators-trend-trading/nb-b05-vwap.md)
+- [观察角度与时间尺度](https://ou-liu-redsugar.com/agent/zh/read/indicators-trend-trading/nb-b05-angles.md)
+- [把观察写成规则](https://ou-liu-redsugar.com/agent/zh/read/indicators-trend-trading/nb-b05-rules.md)
+- [两段行情的回放](https://ou-liu-redsugar.com/agent/zh/read/indicators-trend-trading/nb-b05-replay.md)
 
 单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
@@ -354,7 +354,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Shared notation and writing conventions
 数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+[Notation and units](https://ou-liu-redsugar.com/agent/zh/notation.md)
 
 ## Required readings and runtime protocol
 ```json
@@ -776,6 +776,6 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Related entries
-- [亏损、波动与持有能力](https://ou-liu-red-sugar.github.io/zh/notebook/loss-volatility-holding-capacity/)
-- [报价、订单与实际成交](https://ou-liu-red-sugar.github.io/zh/notebook/quotes-orders-execution/)
-- [指数、基金与 ETF](https://ou-liu-red-sugar.github.io/zh/notebook/indices-funds-etfs/)
+- [亏损、波动与持有能力](https://ou-liu-redsugar.com/zh/notebook/loss-volatility-holding-capacity/)
+- [报价、订单与实际成交](https://ou-liu-redsugar.com/zh/notebook/quotes-orders-execution/)
+- [指数、基金与 ETF](https://ou-liu-redsugar.com/zh/notebook/indices-funds-etfs/)

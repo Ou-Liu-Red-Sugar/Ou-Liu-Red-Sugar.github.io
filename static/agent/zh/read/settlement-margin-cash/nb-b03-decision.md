@@ -86,12 +86,12 @@ VOO 100份 · AMZN 200股 · GOOGL 100股 · Put 0张 · MES空头 0张
 
 对本例而言，如果这一个月主要想减轻广泛市场风险、继续持有股票，并愿意支付约 1,038 美元的 Put 成本，E 就值得进一步比较：它在所列两种共同下行情景中提供了保护，在上涨路径末尾留足期货初始保证金后，还能留下约 29,901 美元现金，高于设定的 20,000 美元目标。若主要担忧 GOOGL 自身的业务兑现，B 则更直接地减少这项暴露。
 
-这些工具改变的是风险暴露与期间现金安排，持有或对冲的底子仍依赖对公司业务的判断。[《客户、产品与收费方式》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/)将从客户为什么付款、公司交付什么开始，展开收入背后的经营关系。
+这些工具改变的是风险暴露与期间现金安排，持有或对冲的底子仍依赖对公司业务的判断。[《客户、产品与收费方式》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/)将从客户为什么付款、公司交付什么开始，展开收入背后的经营关系。
 
-计算材料：[行情、持仓与设定](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/inputs.json) · [历史价格与 RF](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/history.csv) · [全部情景结果](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/calculation-results.csv) · [复算程序](https://ou-liu-red-sugar.github.io/notebook/portfolio-hedging/model.py)。
+计算材料：[行情、持仓与设定](https://ou-liu-redsugar.com/notebook/portfolio-hedging/inputs.json) · [历史价格与 RF](https://ou-liu-redsugar.com/notebook/portfolio-hedging/history.csv) · [全部情景结果](https://ou-liu-redsugar.com/notebook/portfolio-hedging/calculation-results.csv) · [复算程序](https://ou-liu-redsugar.com/notebook/portfolio-hedging/model.py)。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/settlement-margin-cash/#nb-b03-decision) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/settlement-margin-cash.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/settlement-margin-cash.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/settlement-margin-cash/#nb-b03-decision) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/settlement-margin-cash.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/settlement-margin-cash.md)
 
 <!-- Generated from published notebook Markdown. -->

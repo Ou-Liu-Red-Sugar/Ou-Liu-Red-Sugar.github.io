@@ -4,14 +4,14 @@
 
 Entry: zh-agent-collaboration-judgment-verification | Node: NB-I01 | Language: zh | Editorial revision: 2026-12-02
 
-[网页原文](https://ou-liu-red-sugar.github.io/zh/notebook/agent-collaboration-judgment-verification/) · [纯正文与脚注](https://ou-liu-red-sugar.github.io/llms/zh/notebook/agent-collaboration-judgment-verification.md) · [Agent 索引](https://ou-liu-red-sugar.github.io/agent/zh/index.md)
+[网页原文](https://ou-liu-redsugar.com/zh/notebook/agent-collaboration-judgment-verification/) · [纯正文与脚注](https://ou-liu-redsugar.com/llms/zh/notebook/agent-collaboration-judgment-verification.md) · [Agent 索引](https://ou-liu-redsugar.com/agent/zh/index.md)
 
 ## 按节读取
 
-- [研究者、Agent 与确定性程序的三方分工](https://ou-liu-red-sugar.github.io/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-triad-boundary.md)
-- [结构化三层底稿与裸写研报实证对照](https://ou-liu-red-sugar.github.io/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-layered-dossier.md)
-- [截止日冻结与五档披露质量标记](https://ou-liu-red-sugar.github.io/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-cutoff-quality.md)
-- [电话会原话定位与价格隔离核查](https://ou-liu-red-sugar.github.io/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-transcript-firewall.md)
+- [研究者、Agent 与确定性程序的三方分工](https://ou-liu-redsugar.com/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-triad-boundary.md)
+- [结构化三层底稿与裸写研报实证对照](https://ou-liu-redsugar.com/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-layered-dossier.md)
+- [截止日冻结与五档披露质量标记](https://ou-liu-redsugar.com/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-cutoff-quality.md)
+- [电话会原话定位与价格隔离核查](https://ou-liu-redsugar.com/agent/zh/read/agent-collaboration-judgment-verification/nb-i01-transcript-firewall.md)
 
 单节文件保留本节引用的脚注。下文收录原稿，文后列出核对资料。
 
@@ -221,7 +221,7 @@ This is reference material for the learner's current request. Use the supplied e
 
 ## Shared notation and writing conventions
 数学期望统一写成 \mathbb{E}，条件期望用 \mathbb{E}[X\mid\mathcal{G}]，需要时注明测度 P 或 Q。保留局部变量的明确定义。金额与数量使用 K=10^3、M=10^6、B=10^9；表格标明币种、量级与期间，变更量级时同步换算数值。主文通常保留不超过三位小数，很小的数值或复算输入保留必要精度；计算使用原始数据。直接解释对象、机制与推理；保留影响结论的假设和事实来源，把编辑流程留在记录中。中文语句使用中文标点，代码、公式和原文引用保留各自格式。基础定义与推导直接讲内容，出处放在紧邻脚注；来源读取、复审和采用范围等编辑经过留在记录中。
-[Notation and units](https://ou-liu-red-sugar.github.io/agent/zh/notation.md)
+[Notation and units](https://ou-liu-redsugar.com/agent/zh/notation.md)
 
 ## Required readings and runtime protocol
 ```json
@@ -344,9 +344,9 @@ This is reference material for the learner's current request. Use the supplied e
 ```
 
 ## Related entries
-- [事实、判断与“价格不进权重”](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)
-- [盈利质量与可比口径](https://ou-liu-red-sugar.github.io/zh/notebook/earnings-quality-comparability/)
-- [对手盘分析、四分法拆解与前向更新](https://ou-liu-red-sugar.github.io/zh/notebook/counterparty-analysis-firewall/)
-- [组合再平衡、持续跟踪与复盘](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-rebalancing-tracking-review/)
-- [跨公司三表印证与产业链对账](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/)
-- [事前留档、口径排雷与前向基本面复盘](https://ou-liu-red-sugar.github.io/zh/notebook/forward-review-accounting-traps/)
+- [事实、判断与“价格不进权重”](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)
+- [盈利质量与可比口径](https://ou-liu-redsugar.com/zh/notebook/earnings-quality-comparability/)
+- [对手盘分析、四分法拆解与前向更新](https://ou-liu-redsugar.com/zh/notebook/counterparty-analysis-firewall/)
+- [组合再平衡、持续跟踪与复盘](https://ou-liu-redsugar.com/zh/notebook/portfolio-rebalancing-tracking-review/)
+- [跨公司三表印证与产业链对账](https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/)
+- [事前留档、口径排雷与前向基本面复盘](https://ou-liu-redsugar.com/zh/notebook/forward-review-accounting-traps/)

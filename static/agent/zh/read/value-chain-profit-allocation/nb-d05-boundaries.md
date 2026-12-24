@@ -30,10 +30,10 @@ NB-D05 · 上下游分工与利润分配 · 修订于 2026-12-08
 
 结构性利润池与脆弱赊销之间的分水岭，同样需要预先写明可证伪触发条件：只要下游承租方凭商业化现金流跨过投资级门槛、卖方预收款随新产能落地平滑转化为收入，高利润卡位就属于真实溢价；反之，若关键租户信用恶化触发担保赔付事件，或厂商融资减值损失明显抬头，上游卖方就会遭遇跨周期反噬（在 2026 年样本中，可把 OpenAI 关联实体取得投资级评级从而终止 NVDA 1,050 亿美元担保视为正向证伪条件；负向边界则观察是否出现 Form 8-K 担保触发事件，或 DELL 金融应收款减值损失率突破 2% 且单期超 4.0 亿美元）。
 
-弄清利润、预收现金与信用兜底怎样在上下游企业间横向搬运之后，接下来需要回答时间维度的问题：当买方资本开支突然收手时，不同层级为什么不会在同一季度踩下刹车？这正是下一篇[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)以及[《跨公司三表印证与产业链对账》](https://ou-liu-red-sugar.github.io/zh/notebook/cross-company-three-statements/)要接手追踪的跨期时滞与全景对账。
+弄清利润、预收现金与信用兜底怎样在上下游企业间横向搬运之后，接下来需要回答时间维度的问题：当买方资本开支突然收手时，不同层级为什么不会在同一季度踩下刹车？这正是下一篇[《需求、库存与产能周期》](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/)以及[《跨公司三表印证与产业链对账》](https://ou-liu-redsugar.com/zh/notebook/cross-company-three-statements/)要接手追踪的跨期时滞与全景对账。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/#nb-d05-boundaries) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/value-chain-profit-allocation.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/value-chain-profit-allocation.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/value-chain-profit-allocation/#nb-d05-boundaries) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/value-chain-profit-allocation.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/value-chain-profit-allocation.md)
 
 <!-- Generated from published notebook Markdown. -->

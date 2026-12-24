@@ -2,13 +2,13 @@
 
 从客户待完成的任务与全生命周期成本（TCO）出发，界定切换成本、装机后市场锁定与大客户自研替代的议价边界，区分产能紧缺期的阶段性提价与可跨周期维持的长期定价权，并给出四类可核验的非价格竞争证据。
 
-网页 / HTML: [竞争、定价权与替代](https://ou-liu-red-sugar.github.io/zh/notebook/competition-pricing-power-substitution/)
+网页 / HTML: [竞争、定价权与替代](https://ou-liu-redsugar.com/zh/notebook/competition-pricing-power-substitution/)
 
 语言 / Language: zh · 更新 / Revised: 2026-11-29
 
-上一篇[《成本结构与经营杠杆》](https://ou-liu-red-sugar.github.io/zh/notebook/cost-structure-operating-leverage/)算过一笔敏感账：对一家均衡成本结构的公司，销量增长 10% 只能让营业利润增加 25%，而平均售价提高 10% 却能让营业利润跃升 50%；反过来，一旦上游原料涨价 10% 而无法向客户转嫁，薄利企业的利润便会大幅缩水。
+上一篇[《成本结构与经营杠杆》](https://ou-liu-redsugar.com/zh/notebook/cost-structure-operating-leverage/)算过一笔敏感账：对一家均衡成本结构的公司，销量增长 10% 只能让营业利润增加 25%，而平均售价提高 10% 却能让营业利润跃升 50%；反过来，一旦上游原料涨价 10% 而无法向客户转嫁，薄利企业的利润便会大幅缩水。
 
-企业究竟能不能提价、提价后客户会不会流失，答案不在它自己的利润表里，而在**客户手头有没有划算的第二选择**。承接[《客户、产品与收费方式》](https://ou-liu-red-sugar.github.io/zh/notebook/customers-products-pricing/)，本篇顺着客户待完成的任务拆解全生命周期成本、切换摩擦与买方自研反制，并把周期紧缺带来的暴利同真正的长期定价权区分开来。
+企业究竟能不能提价、提价后客户会不会流失，答案不在它自己的利润表里，而在**客户手头有没有划算的第二选择**。承接[《客户、产品与收费方式》](https://ou-liu-redsugar.com/zh/notebook/customers-products-pricing/)，本篇顺着客户待完成的任务拆解全生命周期成本、切换摩擦与买方自研反制，并把周期紧缺带来的暴利同真正的长期定价权区分开来。
 
 ## 定价权的天花板：客户任务与全生命周期成本 {#nb-d04-job-tco}
 
@@ -159,7 +159,7 @@ MU 紧缺期毛利率冲高至 **~81%** ，看似护城河极宽
 
 尤其值得警惕上图右上角的“名义守价、条款让步”：不少工业与硬件厂商为了保住财报上的高毛利率，宁可维持出厂标价不变，暗地里却由金融子公司提供低息分期，或是替信用薄弱的买方出具巨额租赁担保；还有些按用量计费的软件公司（如 Snowflake（SNOW）），一旦客户优化查询架构或将冷数据迁回开源方案，净金额留存率（NRR）便会先于总营收增速持续滑落[^snow-10q]（回查财报时，可将应收账款增速与营收增速之差、合同负债环比增量，以及附注 Commitments and Contingencies 中新增的客户融资或残值担保并排核对——凡是靠垫资或背回信用风险换来的高毛利，在估值时都不能享有真定价权的稳态折现率）。
 
-看清单一环节的替代边界与议价筹码之后，把视野拉升到整条产业链就会浮现下一个问题：当一笔千亿美元级的终端投资流经上游五六个环节时，利润池、预收现金和表外信用风险究竟怎样在上下游公司的三张报表之间横向搬运？下一篇[《上下游分工与利润分配》](https://ou-liu-red-sugar.github.io/zh/notebook/value-chain-profit-allocation/)接着展开。
+看清单一环节的替代边界与议价筹码之后，把视野拉升到整条产业链就会浮现下一个问题：当一笔千亿美元级的终端投资流经上游五六个环节时，利润池、预收现金和表外信用风险究竟怎样在上下游公司的三张报表之间横向搬运？下一篇[《上下游分工与利润分配》](https://ou-liu-redsugar.com/zh/notebook/value-chain-profit-allocation/)接着展开。
 
 [^otis-10k]: Otis Worldwide Corporation，[FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1781335/000178133526000011/otis-20251231.htm)，Item 1 Business 与 Item 7 Segment Results（New Equipment 与 Service 分部收入、营业利润率及全球约 250 万台维保组合）。
 [^cma-cloud]: UK Competition and Markets Authority（CMA），[Cloud Infrastructure Services Market Investigation — Final Decision Report](https://assets.publishing.service.gov.uk/media/688b8891fdde2b8f73469544/final_decision_report.pdf)，2025，关于公有云数据迁出费（egress fees）与专有技术接口切换壁垒的实证调查。

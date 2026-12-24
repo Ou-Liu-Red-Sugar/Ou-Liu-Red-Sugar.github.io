@@ -4,7 +4,7 @@ NB-F02 · 业务路径、关键驱动与余量 · 修订于 2026-11-29
 
 打开常见的估值电子表格，往往会看到预先画好的四个对称抽屉：乐观、基准、悲观与极端尾部，分别填上加减几个百分点的收入增速，再配上一组“基准 50%、乐观与悲观各 20%”的整齐权重。可真实企业的未来一至三年很少顺着对称旋钮平滑增减——经营结果常常在两三个具体卡点上骤然分叉：大宗算力积压能否按期通电交付、新一代制程能否跨过盈亏平衡良率，或者前置签下的租赁与折旧阶梯会不会在利用率爬满前先一步啃蚀营业利润。
 
-承接[《事实、判断与“价格不进权重”》](https://ou-liu-red-sugar.github.io/zh/notebook/facts-judgments-price-firewall/)的证据隔离纪律、[《需求、库存与产能周期》](https://ou-liu-red-sugar.github.io/zh/notebook/demand-inventory-capacity-cycles/)的传导时滞、[《技术创新与商业化》](https://ou-liu-red-sugar.github.io/zh/notebook/tech-innovation-commercialization/)的量产门槛，以及[《债务、融资与现金低谷》](https://ou-liu-red-sugar.github.io/zh/notebook/debt-financing-cash-troughs/)的偿债测试，本篇把企业经营分析正式推进到多路径推演：先盘清在手合同与兑现记录，顺着商业瓶颈长出 1–3 年演化路径与显式余量，校准关键驱动的偏斜凸性，并在同一产业周期内对齐跨公司情景权重。
+承接[《事实、判断与“价格不进权重”》](https://ou-liu-redsugar.com/zh/notebook/facts-judgments-price-firewall/)的证据隔离纪律、[《需求、库存与产能周期》](https://ou-liu-redsugar.com/zh/notebook/demand-inventory-capacity-cycles/)的传导时滞、[《技术创新与商业化》](https://ou-liu-redsugar.com/zh/notebook/tech-innovation-commercialization/)的量产门槛，以及[《债务、融资与现金低谷》](https://ou-liu-redsugar.com/zh/notebook/debt-financing-cash-troughs/)的偿债测试，本篇把企业经营分析正式推进到多路径推演：先盘清在手合同与兑现记录，顺着商业瓶颈长出 1–3 年演化路径与显式余量，校准关键驱动的偏斜凸性，并在同一产业周期内对齐跨公司情景权重。
 
 预设好、中、差固定模板之所以屡屡失灵，根源出在三处结构错位。首先，只要把中间一列命名为“基准情景”，建模者就会不自觉地朝当前卖方一致预期与二级市场股价靠拢；其次，对总收入做机械的上下微调，抓不住重资产折旧悬崖或长期照付不议租约触发时的非线性利润跳变；最后，把所有说不清的冲击统统塞进一个 5% 的尾部桶，容易制造“百分之百未来都已算尽”的虚假安全感。
 
@@ -59,6 +59,6 @@ Bull 25% · Base 50% · Bear 20% · Tail 5%
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/business-paths-drivers-remainder/#nb-f02-bottleneck-paths) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/business-paths-drivers-remainder.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/business-paths-drivers-remainder.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/business-paths-drivers-remainder/#nb-f02-bottleneck-paths) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/business-paths-drivers-remainder.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/business-paths-drivers-remainder.md)
 
 <!-- Generated from published notebook Markdown. -->

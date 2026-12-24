@@ -20,7 +20,7 @@ SPY 2026 年 3 月 2 日至 6 月 5 日收盘价与 KDJ（9，3，3）的 K、D 
 ① ② ③
 **K**  · **D**
 
-**方框是最近 9 个交易日的最高价与最低价。① 3 月 30 日收在区间底部，K 约 12；② 4 月 8 日至 5 月 15 日 K 几乎一直在 80 以上，5 月 14 日收在区间顶部；其间 4 月 21 日、28 日 K 两次在高位跌破 D（圆点），价格仍继续上涨；③ 5 月 15 日 K 跌破 D。[查看数据](https://ou-liu-red-sugar.github.io/notebook/indicators/spy-2026-daily.csv)。**
+**方框是最近 9 个交易日的最高价与最低价。① 3 月 30 日收在区间底部，K 约 12；② 4 月 8 日至 5 月 15 日 K 几乎一直在 80 以上，5 月 14 日收在区间顶部；其间 4 月 21 日、28 日 K 两次在高位跌破 D（圆点），价格仍继续上涨；③ 5 月 15 日 K 跌破 D。[查看数据](https://ou-liu-redsugar.com/notebook/indicators/spy-2026-daily.csv)。**
 
 3 月 30 日，最近 9 个交易日的最高价是 3 月 18 日的 669.72 美元，最低价就是当天的 629.28 美元，631.97 美元的收盘几乎贴着区间底部，RSV 约为 6.7，K 也降到约 12（①）。这两周买入 SPY 的人，几乎全被套在收盘价上方。他们接下来怎么行动，取决于各自的资金和判断（一项基于七万多个券商账户的研究发现，个人投资者卖出的可能性随浮盈和浮亏变大而上升，在刚好回本的价位上并没有明显跳升）[^bdh]；KDJ 告诉我们的，是这群人此刻普遍处于亏损。
 
@@ -32,6 +32,6 @@ SPY 2026 年 3 月 2 日至 6 月 5 日收盘价与 KDJ（9，3，3）的 K、D 
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/indicators-trend-trading/#nb-b05-kdj) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/indicators-trend-trading.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/indicators-trend-trading.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/indicators-trend-trading/#nb-b05-kdj) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/indicators-trend-trading.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/indicators-trend-trading.md)
 
 <!-- Generated from published notebook Markdown. -->

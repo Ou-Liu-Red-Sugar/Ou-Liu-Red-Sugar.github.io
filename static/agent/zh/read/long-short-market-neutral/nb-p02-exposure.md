@@ -2,7 +2,7 @@
 
 NB-P02 · 股票多空与市场中性 · 修订于 2026-11-26
 
-[《投资组合：分散、多资产与风险制衡》](https://ou-liu-red-sugar.github.io/zh/notebook/portfolio-diversification-hedging/)讨论的是用跨资产与衍生合约制衡宏观波动。如果我们的研究强项留在股票本身，既不想硬扛大盘熊市，又想把“好公司跑赢差公司”的判断兑现出来，对冲基金最常用的办法是把股票拆成多头与空头两边，组成**股票多空**（Long / Short Equity）乃至**市场中性**（Market Neutral）组合。
+[《投资组合：分散、多资产与风险制衡》](https://ou-liu-redsugar.com/zh/notebook/portfolio-diversification-hedging/)讨论的是用跨资产与衍生合约制衡宏观波动。如果我们的研究强项留在股票本身，既不想硬扛大盘熊市，又想把“好公司跑赢差公司”的判断兑现出来，对冲基金最常用的办法是把股票拆成多头与空头两边，组成**股票多空**（Long / Short Equity）乃至**市场中性**（Market Neutral）组合。
 
 2022 年美股 SPDR S&P 500 ETF Trust（SPY）全年下跌约 18.2%，可同属美国大型零售的 Walmart（WMT）几乎持平（−0.5%），Target（TGT）却跌去约 34.2%；同属饮料行业的 Coca-Cola（KO）上涨约 10.6%，PepsiCo（PEP）上涨约 6.8%。[^pair-data] 即使大盘一路向下，同行之间的相对强弱依然拉得很开。不过，一旦从纸面配对走进真实账户，股票多空马上会带出四件纯多头账户遇不到的事：**总敞口与净敞口的分离**、**美元中性与 beta／因子中性的差距**、**借券费与卖空利息回扣**，以及**轧空和高杠杆因子踩踏**。
 
@@ -31,10 +31,10 @@ NB-P02 · 股票多空与市场中性 · 修订于 2026-11-26
 
 因此，评估一只多空基金的风险不能只看净仓位高不高。150/150 的净敞口虽然是 0%，一旦选股逻辑或风格反转、多头跌 8% 而空头涨 8%，300% 的总敞口会把单次逆风放大成 −24% 的本金回撤，跌幅超过 100/0 纯多头在大盘跌 15% 时的 −15%。
 
-[^pair-data]: [Yahoo Finance：SPY、WMT、TGT、KO、PEP 与 GME 历史行情](https://finance.yahoo.com/quote/SPY/history/)，2026-11-26 读取调整后收盘价（含分红与拆股调整）；GME 拆股前价格按 2022 年 7 月一拆四还原（2020-12-31 约 18.84 美元，2021-01-27 约 347.51 美元）。配对复算数列见[配对日频数据](https://ou-liu-red-sugar.github.io/notebook/market-neutral/pair-daily.csv)。
+[^pair-data]: [Yahoo Finance：SPY、WMT、TGT、KO、PEP 与 GME 历史行情](https://finance.yahoo.com/quote/SPY/history/)，2026-11-26 读取调整后收盘价（含分红与拆股调整）；GME 拆股前价格按 2022 年 7 月一拆四还原（2020-12-31 约 18.84 美元，2021-01-27 约 347.51 美元）。配对复算数列见[配对日频数据](https://ou-liu-redsugar.com/notebook/market-neutral/pair-daily.csv)。
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/long-short-market-neutral/#nb-p02-exposure) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/long-short-market-neutral.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/long-short-market-neutral.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/long-short-market-neutral/#nb-p02-exposure) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/long-short-market-neutral.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/long-short-market-neutral.md)
 
 <!-- Generated from published notebook Markdown. -->

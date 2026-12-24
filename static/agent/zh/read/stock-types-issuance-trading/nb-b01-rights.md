@@ -48,6 +48,6 @@ Alphabet 的三类股份对比：A 类以 GOOGL 交易，每股股息与清算�
 
 ---
 
-[原文位置](https://ou-liu-red-sugar.github.io/zh/notebook/stock-types-issuance-trading/#nb-b01-rights) · [本篇全文](https://ou-liu-red-sugar.github.io/llms/zh/notebook/stock-types-issuance-trading.md) · [资料与口径](https://ou-liu-red-sugar.github.io/agent/zh/stock-types-issuance-trading.md)
+[原文位置](https://ou-liu-redsugar.com/zh/notebook/stock-types-issuance-trading/#nb-b01-rights) · [本篇全文](https://ou-liu-redsugar.com/llms/zh/notebook/stock-types-issuance-trading.md) · [资料与口径](https://ou-liu-redsugar.com/agent/zh/stock-types-issuance-trading.md)
 
 <!-- Generated from published notebook Markdown. -->
