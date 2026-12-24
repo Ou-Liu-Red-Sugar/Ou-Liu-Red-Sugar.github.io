@@ -191,7 +191,11 @@ if(routeArticle){
     const last=scope==='accounting'?acLast:nbLast;
     const isRead=read.has(card.dataset.article);
     card.classList.toggle('is-read',isRead);
-    const badge=q('.nb-card-read',card);if(badge)badge.hidden=!isRead;
+    const badge=q('.nb-card-read',card);
+    if(badge){
+      if(badge.dataset.readLabel)badge.textContent=isRead?badge.dataset.readLabel:'';
+      badge.hidden=!isRead;
+    }
     card.classList.toggle('is-current',!!last&&last.id===card.dataset.article);
   }
   for(const step of qa('.route-steps [data-route-entry]'))step.classList.toggle('is-read',nbRead.has(step.dataset.routeEntry));
