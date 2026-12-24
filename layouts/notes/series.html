@@ -21,7 +21,6 @@
     {{ $read := printf "%sread/#%s" $.RelPermalink $book.reading }}
     {{ $vol := index $.Site.Data.anima.books.volumes $num }}
     {{ if $zh }}{{ $read = $vol.url }}{{ end }}
-    {{ $chapters := cond (eq $num 0) (slice "preface" "1" "8" "a" "postscript" "hints" "terms" "index") (slice "preface" "1" "2" "3" "4" "hints" "terms" "notation") }}
     <section class="series-book" id="{{ $id }}" aria-labelledby="{{ $id }}-title">
       <a class="series-cover" href="{{ $read }}" tabindex="-1" aria-hidden="true">
         {{ $size := imageConfig (printf "static%s" $book.cover) }}
@@ -53,10 +52,10 @@
       </div>
       {{ with $book.bookmarks }}
       <nav class="series-bookmarks" aria-label="{{ $edition.volume }} {{ if $zh }}书签{{ else }}bookmarks{{ end }}">
-        <h3>{{ if $zh }}书签 <span>书内页码</span>{{ else }}Chinese PDF <span>Book page</span>{{ end }}</h3>
+        <h3>{{ if $zh }}书签 <span> 书内页码</span>{{ else }}Chinese PDF <span> Book page</span>{{ end }}</h3>
         <ul>
-          {{ range $k,$bm := . }}
-            <li><a {{ if $zh }}href="{{ $read }}{{ index $chapters $k }}/"{{ else }}href="{{ $book.pdf }}#page={{ .page }}" target="_blank" rel="noopener" hreflang="zh"{{ end }}>{{ if $zh }}{{ .label }}{{ else }}{{ .en }}{{ end }} <span>{{ .folio }}</span></a></li>
+          {{ range . }}
+            <li><a {{ if $zh }}href="{{ $read }}{{ .html }}"{{ else }}href="{{ $book.pdf }}#page={{ .page }}" target="_blank" rel="noopener" hreflang="zh"{{ end }}>{{ if $zh }}{{ .label }}{{ else }}{{ .en }}{{ end }}<span> {{ .folio }}</span></a></li>
           {{ end }}
         </ul>
       </nav>
