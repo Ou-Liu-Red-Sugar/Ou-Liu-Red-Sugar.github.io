@@ -1,0 +1,43 @@
+{{- define "main" -}}
+{{- $json := readFile "static/agent/index.json" -}}
+{{- $urls := transform.Unmarshal $json -}}
+{{- $robots := readFile "static/robots.txt" -}}
+<article class="section-page agent-directory" aria-labelledby="agent-title">
+  <header class="page-head">
+    <h1 id="agent-title">{{ .Title }}</h1>
+    <p class="page-deck" lang="en">Reading guides, site directory and crawler rules</p>
+    <nav aria-label="阅读索引">
+      <a href="/agent/zh/index.md">中文 Markdown</a>
+      <a href="/agent/en/index.md" lang="en">English Markdown</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="#directory">JSON</a>
+      <a href="#robots">robots.txt</a>
+    </nav>
+  </header>
+  <section aria-labelledby="browse">
+    <h2 id="browse">分栏阅读 <small lang="en">Browse by subject</small></h2>
+    <dl class="agent-shelves">
+      <div><dt>数学 <span lang="en">Mathematics</span></dt><dd><a href="/agent/zh/notes.md">中文讲义与短文</a><a href="/agent/en/notes.md" lang="en">English notes</a><a href="/agent/zh/geometry.md">几何生象</a><a href="/agent/en/geometry.md" lang="en">Guided readings</a></dd></div>
+      <div><dt>投资与会计 <span lang="en">Investing &amp; accounting</span></dt><dd><a href="/zh/notebook/reading-route/">投资学笔记（中文）</a><a href="/agent/en/notation.md" lang="en">English notation</a><a href="/agent/zh/accounting/index.md">基础会计学原理</a><a href="/agent/en/invest/index.md" lang="en">Investing Lab</a></dd></div>
+      <div><dt>田野笔记 <span lang="en">Fieldnotes</span></dt><dd><a href="/agent/zh/fieldnotes.md">按主题查公司</a><a href="/agent/zh/fieldnotes/tree.md">探索经过与出处</a><a href="/agent/en/fieldnotes.md" lang="en">Topics</a></dd></div>
+      <div><dt>词条与资料 <span lang="en">Reference</span></dt><dd><a href="/agent/zh/wiki/index.md">中文 Wiki</a><a href="/agent/en/wiki/index.md" lang="en">English Wiki</a><a href="/agent/zh/blog/index.md">随笔</a><a href="/agent/en/papers.md" lang="en">Publications</a></dd></div>
+    </dl>
+  </section>
+  <section aria-labelledby="search-api">
+    <h2 id="search-api">站内搜索 <small lang="en">Search</small></h2>
+    <p>将查询词按 UTF-8 做 URL 编码。结果以 Markdown 返回，附原文链接。</p>
+    <pre><code>{{ $urls.search.method }} {{ $urls.search.url }}</code></pre>
+  </section>
+  <section aria-labelledby="robots">
+    <h2 id="robots">抓取规则 <small lang="en">Crawler rules</small></h2>
+    <p>公开页面可供搜索和用户主动访问。本站允许 <code>Google-Extended</code> 和 <code>GPTBot</code> 等使用公开内容训练模型，但不允许 Anthropic 将其用于训练 Claude。Claude 搜索和用户主动访问照常开放。</p>
+    <p class="agent-source"><a href="{{ $urls.robots }}">查看域名当前的 robots.txt</a> <a href="/sitemap.xml">站点地图</a></p>
+    <pre id="site-rules"><code>{{ $robots }}</code></pre>
+  </section>
+  <section aria-labelledby="directory">
+    <h2 id="directory">全站目录 <small lang="en">Site directory</small></h2>
+    <p class="agent-source"><a href="/agent/index.json">原始 JSON</a> <a href="https://ou-liu-red-sugar.github.io/agent/" lang="en">GitHub Pages mirror</a></p>
+    <pre id="site-directory"><code>{{ $json }}</code></pre>
+  </section>
+</article>
+{{- end -}}

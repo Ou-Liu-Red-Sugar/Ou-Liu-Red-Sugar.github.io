@@ -20,6 +20,24 @@ test("root, HTTPS and www redirects retain the page and its query", async () => 
   assert.equal((await send(site + "/zh/", {method: "POST"})).status, 405);
 });
 
+test("training preference keeps robots, search and user-requested pages available", async t => {
+  const get = t.mock.method(globalThis, "fetch", async () => new Response("ok"));
+  const as = (name, path) => send(site + path, {
+    headers: {"User-Agent": "Mozilla/5.0 (compatible; " + name + "/1.0)"},
+  });
+  for (const name of ["ClaudeBot", "claudebot", "anthropic-ai", "Claude-Web"]) {
+    const blocked = await as(name, "/zh/");
+    assert.equal(blocked.status, 403);
+    assert.equal(blocked.headers.get("Cache-Control"), "no-store");
+  }
+  assert.equal(get.mock.callCount(), 0);
+  assert.equal((await as("ClaudeBot", "/robots.txt")).status, 200);
+  for (const name of ["Claude-User", "Claude-SearchBot", "Claude-Agent", "Googlebot",
+                      "GoogleOther", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "CCBot"]) {
+    assert.equal((await as(name, "/agent/index.json")).status, 200);
+  }
+});
+
 test("stream byte ranges and send only public request headers", async t => {
   const range = "bytes=0-3";
   t.mock.method(globalThis, "fetch", async (url, init) => {

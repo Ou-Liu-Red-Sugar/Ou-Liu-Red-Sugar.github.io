@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from urllib.parse import urljoin
 
-from llms_export import PROTECTED, search_instructions, site_sections
+from llms_export import PROTECTED, access_blocks, access_links, search_instructions, site_sections
 
 HEADING = re.compile(r"^##[ \t]+(.+?)[ \t]*\{#([A-Za-z0-9_-]+)\}[ \t]*$", re.M)
 NOTE = re.compile(r"^ {0,3}\[\^([^\]\n]+)\]:[^\n]*(?:\n(?:\n)*(?: {4}|\t)[^\n]*)*", re.M)
@@ -140,9 +140,10 @@ def notebook_index(lang, entries, plan, base, site_readers=False):
     if site_readers:
         lines += [
             link("English" if zh else "中文", "/agent/en/index.md" if zh else "/agent/zh/index.md")
-            + " · " + link("全站目录" if zh else "Directory", "/agent/index.json")
             + " · " + link("近期更新" if zh else "Recent changes", f"/{lang}/updates.xml")
-            + " · " + link("站点地图" if zh else "Sitemap", "/sitemap.xml"), "",
+            + " · " + access_links(base, lang), "",
+            ("本页末尾附有完整的 JSON 目录和站点抓取规则，可直接在文内查阅。"
+             if zh else "The complete JSON directory and site crawler rules appear at the end of this page."), "",
             "## 站内搜索" if zh else "## Search the site", "", *search_instructions(base, lang),
             "## 分栏阅读" if zh else "## Browse by subject", "", *site_sections(base, lang),
             "- " + link("投资学笔记分节目录" if zh else "Investment notebook by section (Chinese)", "/agent/notebook.json")
@@ -176,7 +177,8 @@ def notebook_index(lang, entries, plan, base, site_readers=False):
                                         "100 AAPL shares vs. the whole company. Which share count goes where? (Chinese)", passage["url"])]
     lines += ["- " + link("符号与单位" if zh else "Notation and units", f"/agent/{lang}/notation.md")]
     if site_readers:
-        lines.append("- " + link("教学指南" if zh else "Teaching guide (Chinese)", "/zh/notebook/teaching-guide/")
+        lines.append("- " + link("顺序阅读（网页）" if zh else "Reading order (Chinese)", "/zh/notebook/reading-route/")
+                     + " · " + link("教学指南" if zh else "Teaching guide (Chinese)", "/zh/notebook/teaching-guide/")
                      + " · " + link("教学基准与示范" if zh else "Teaching examples (Chinese)", "/zh/notebook/teaching-benchmarks/"))
     if own:
         lines += ["", ("每篇标题链接到完整参考材料，开头可选读小节。只读原文可直接打开「正文」。"
@@ -196,6 +198,8 @@ def notebook_index(lang, entries, plan, base, site_readers=False):
         if entry.get("markdown"):
             row += " · " + link("正文" if zh else "Plain text", entry["markdown"])
         lines.append(row)
+    if site_readers:
+        lines += ["", *access_blocks(base, lang)]
     return "\n".join(lines).rstrip() + "\n"
 
 

@@ -4,7 +4,11 @@
 
 [中文阅读索引](https://ou-liu-redsugar.com/agent/zh/index.md) · [English reading index](https://ou-liu-redsugar.com/agent/en/index.md) · [中文主页](https://ou-liu-redsugar.com/zh/) · [English home](https://ou-liu-redsugar.com/en/)
 
-[全站目录 / Directory](https://ou-liu-redsugar.com/agent/index.json) · [站点地图 / Sitemap](https://ou-liu-redsugar.com/sitemap.xml) · [近期更新](https://ou-liu-redsugar.com/zh/updates.xml) · [Latest updates](https://ou-liu-redsugar.com/en/updates.xml)
+[网页目录](https://ou-liu-redsugar.com/agent/) · [结构化目录](https://ou-liu-redsugar.com/agent/index.json) · [robots.txt](https://ou-liu-redsugar.com/robots.txt) · [站点地图](https://ou-liu-redsugar.com/sitemap.xml)
+
+本站允许 Google-Extended、OAI-SearchBot 和 ChatGPT-User 等读取公开内容。中英文阅读索引末尾均附有完整的 JSON 目录与站点抓取规则。
+
+[近期更新](https://ou-liu-redsugar.com/zh/updates.xml) · [Latest updates](https://ou-liu-redsugar.com/en/updates.xml)
 
 ## 站内搜索 / Search
 

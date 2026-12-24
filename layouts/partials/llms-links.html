@@ -13,6 +13,9 @@
 {{- if and .Params.bookpage (not .Params.booktag) -}}
   <link rel="alternate" type="text/markdown" title="Book Markdown" href="{{ printf "agent/zh/geometry/%s.md" .Params.bookpage | absURL }}">
 {{- end -}}
+{{- if or .IsHome (in (slice "agent-directory" "reading-route") .Layout) -}}
+  <link rel="alternate" type="text/markdown" title="Agent reading index" href="{{ printf "agent/%s/index.md" .Lang | absURL }}">
+{{- end -}}
 <link rel="alternate" type="application/json" title="Agent directory" href="{{ "agent/index.json" | absURL }}">
 {{- if and (eq .Section "wiki") .Params.sense -}}
   {{- $text := resources.FromString (printf "agent/%s/wiki/%s.md" .Lang .Params.sense) (partial "agent/wiki.html" .) -}}

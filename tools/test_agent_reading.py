@@ -6,7 +6,7 @@ from pathlib import Path
 
 from agent_reading import (GENERATED, notebook_catalogue, notebook_index, ordered, packet_intro,
                            prune_passages, reading_sections)
-from llms_export import plain_markdown
+from llms_export import agent_directory, crawler_rules, plain_markdown
 
 BASE = "https://example.org/"
 ARTICLE = dict(id="zh-sample", lang="zh", slug="sample", node_id="NB-T01", title="样本",
@@ -20,6 +20,21 @@ def passages(text):
 
 
 class AgentReading(unittest.TestCase):
+    def test_single_fetch_directory_and_rules(self):
+        directory = json.loads(agent_directory(BASE))
+        self.assertEqual(directory["html"], BASE + "agent/")
+        self.assertEqual(directory["search"]["url"], BASE + ".well-known/search?q={query}")
+        for lang in ["zh", "en"]:
+            index = notebook_index(lang, [], {}, BASE, site_readers=True)
+            self.assertEqual(json.loads(index.split("```json\n")[1].split("```")[0]), directory)
+            self.assertIn(crawler_rules(BASE), index)
+            self.assertIn("User-agent: OAI-SearchBot\nAllow: /", index)
+            self.assertIn("User-agent: ChatGPT-User\nAllow: /", index)
+            self.assertIn("User-agent: Google-Extended\nAllow: /", index)
+            self.assertIn("User-agent: GPTBot\nAllow: /", index)
+            self.assertIn("User-agent: ClaudeBot", index)
+            self.assertIn(BASE + "sitemap.xml", index)
+
     def test_notes_stay_with_the_passage_including_indirect_sources(self):
         (first, a), (second, b) = passages("""前言[^a]
 

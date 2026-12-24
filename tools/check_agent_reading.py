@@ -6,6 +6,7 @@ import re
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
+from urllib.robotparser import RobotFileParser
 from urllib.parse import unquote, urlsplit
 
 from agent_reading import CITE, HEADING, NOTE, mask
@@ -78,8 +79,26 @@ def check(root):
     overview = read(root / "llms.txt")
     require(directory["search"] == {"method": "GET", "url": lookup, "type": "text/markdown"}
             and lookup in overview, "Search discovery mismatch")
-    for key in ("llms", "sitemap", "geometry", "fieldnotesTree"):
+    for key in ("llms", "sitemap", "geometry", "fieldnotesTree", "html", "robots"):
         verify(directory[key])
+    landing = read(target(directory["html"]))
+    rules = read(target(directory["robots"])).strip()
+    require(directory["html"] == BASE_URL + "agent/" and directory["robots"] == BASE_URL + "robots.txt",
+            "Agent landing page and crawler rules must be at the root")
+    for key in ("html", "robots"):
+        require(directory[key] in overview, f"Missing {key} discovery link in llms.txt")
+    parser = RobotFileParser()
+    parser.parse(rules.splitlines())
+    for bot in ("OAI-SearchBot", "ChatGPT-User", "Googlebot", "Google-Extended", "GoogleOther",
+                "GPTBot", "CCBot", "Claude-SearchBot", "Claude-User", "Claude-Agent"):
+        for url in (directory_url, directory["html"], directory["robots"], directory["zh"]["index"]):
+            require(parser.can_fetch(bot, url), f"Site rules block {bot} on {url}")
+    for bot in ("ClaudeBot", "anthropic-ai", "Claude-Web"):
+        require(not parser.can_fetch(bot, directory_url), f"Missing training exclusion for {bot}")
+    require(parser.site_maps() == [directory["sitemap"]], "Incorrect sitemap in robots.txt")
+    for field, expected in (("site-rules", rules), ("site-directory", read(target(directory_url)).strip())):
+        block = re.search(rf'<pre id="?{field}"?><code>(.*?)</code></pre>', landing, re.S)
+        require(block and html.unescape(block[1]).strip() == expected, f"Stale or missing HTML block {field}")
 
     def locations(url):
         tree = ET.parse(target(url))
@@ -151,6 +170,10 @@ def check(root):
     for lang in ("zh", "en"):
         menu = directory[lang]
         index = document(menu["index"])
+        require("```json\n" + read(target(directory_url)).strip() + "\n```" in index,
+                f"{lang}: inline JSON differs from index.json")
+        require("```text\n" + rules + "\n```" in index, f"{lang}: inline robots.txt mismatch")
+        require(directory["html"] in index and directory["robots"] in index, f"{lang}: directory discovery")
         require(lookup in index and directory["geometry"] in index, f"Missing discovery in {lang}")
         language_keys = ("accounting", "blog", "tree") if lang == "zh" else ("invest", "papers")
         for key in ("notes", "topics", "glossary", "fieldnotes", "updates", "fieldnotesGuide",
@@ -262,11 +285,23 @@ def check(root):
 
     articles = {entry["url"]: entry for entry in data("notebook")["entries"] if exportable(entry)}
     catalogue = decoded(directory["notebook"])
+    route_url = directory["zh"]["readingRoute"]
+    verify(route_url)
+    route = read(target(route_url))
+    require(route_url == BASE_URL + "zh/notebook/reading-route/", "Wrong reading route")
+    require("已读" not in re.sub(r"<[^>]+>", "", route), "Read state must come from the reader's browser")
+    require(re.findall(r'data-route-entry="?([\w-]+)', route) ==
+            [s["id"] for p in data("notebook_map")["reading_route"]["phases"] for s in p["steps"]],
+            "Reading route does not follow the plan")
     require(Counter(urlsplit(row["html"]).path for row in catalogue) == Counter(articles.keys()), "Chapter set mismatch")
     expected = set()
     for row in catalogue:
         entry = articles[urlsplit(row["html"]).path]
         verify(row["html"])
+        fragment = "#entry-" + row["node"]
+        verify(route_url + fragment)
+        require(read(target(row["html"])).count(urlsplit(route_url).path + fragment) == 2,
+                f'Missing return link at the top or bottom of {row["html"]}')
         packet = read(target(row["packet"]))
         full = document(row["markdown"])
         require([s["id"] for s in row["sections"]] == [m[2] for m in HEADING.finditer(mask(entry["body_markdown"]))],

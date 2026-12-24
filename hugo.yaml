@@ -64,7 +64,8 @@ markup:
   tableOfContents:
     startLevel: 2
     endLevel: 3
-enableRobotsTXT: true
+# robots.txt is generated alongside the Markdown and HTML reading guides.
+enableRobotsTXT: false
 sitemap:
   changefreq: weekly
   priority: 0.5

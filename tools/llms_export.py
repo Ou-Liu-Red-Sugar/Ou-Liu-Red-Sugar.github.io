@@ -4,6 +4,7 @@ Only canonical, complete notebook Markdown and notation enter the full bundle.
 This is a bounded HTML-to-Markdown adapter, not a converter for legacy Hugo
 shortcodes or a crawler. It keeps all authored panels, irrespective of visibility.
 """
+import json
 import re
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
@@ -225,6 +226,64 @@ def namespace_footnotes(body, prefix):
     return "".join(pieces)
 
 
+def agent_directory(base):
+    """One manifest for the JSON, browser and plain-text readers."""
+    root = urljoin(base, "/agent/")
+    directory = {
+        "version": 1, "site": base, "html": root,
+        "robots": urljoin(base, "/robots.txt"),
+        "sitemap": urljoin(base, "/sitemap.xml"), "llms": urljoin(base, "/llms.txt"),
+        "search": {"method": "GET", "url": urljoin(base, "/.well-known/search?q={query}"), "type": "text/markdown"},
+        "wiki": root + "wiki.json", "geometry": root + "geometry.json",
+        "fieldnotesTree": root + "fieldnotes-tree.json",
+        "notebook": root + "notebook.json", "notebookText": urljoin(base, "/llms-full.txt"),
+    }
+    common = dict(index="index.md", topics="wiki/index.md", notes="notes.md", library="library.json",
+                  geometry="geometry.md", fieldnotesGuide="fieldnotes.md", fieldnotes="fieldnotes.json",
+                  glossary="glossary.json", about="about.md")
+    for lang, extra in (("zh", dict(accounting="accounting/index.md", blog="blog/index.md", tree="fieldnotes/tree.md")),
+                        ("en", dict(invest="invest/index.md", papers="papers.md"))):
+        directory[lang] = {k: root + lang + "/" + path for k, path in {**common, **extra}.items()}
+        directory[lang]["updates"] = urljoin(base, f"/{lang}/updates.xml")
+    directory["zh"]["readingRoute"] = urljoin(base, "/zh/notebook/reading-route/")
+    return json.dumps(directory, indent=2, ensure_ascii=False) + "\n"
+
+
+def crawler_rules(base):
+    """One policy for the custom domain, Pages origin and human-readable exports."""
+    return ("# Public pages may be used for model training except by Anthropic.\n"
+            "# Claude search and user-requested browsing remain available.\n"
+            "User-agent: ClaudeBot\nUser-agent: anthropic-ai\nUser-agent: Claude-Web\nDisallow: /\n\n"
+            "User-agent: Claude-SearchBot\nUser-agent: Claude-User\nAllow: /\n\n"
+            "User-agent: Google-Extended\nAllow: /\n\n"
+            "User-agent: GoogleOther\nAllow: /\n\n"
+            "User-agent: GPTBot\nAllow: /\n\n"
+            "User-agent: OAI-SearchBot\nAllow: /\n\n"
+            "User-agent: ChatGPT-User\nAllow: /\n\n"
+            "User-agent: *\nAllow: /\n\n"
+            f"Sitemap: {urljoin(base, '/sitemap.xml')}\n"
+            f"# Agent directory: {urljoin(base, '/agent/')}\n"
+            f"# Markdown: {urljoin(base, '/llms.txt')}\n")
+
+
+def access_links(base, lang):
+    zh = lang == "zh"
+    return " · ".join(f"[{label}]({urljoin(base, path)})" for label, path in [
+        ("网页目录" if zh else "HTML directory", "/agent/"),
+        ("结构化目录" if zh else "JSON directory", "/agent/index.json"),
+        ("robots.txt", "/robots.txt"), ("站点地图" if zh else "Sitemap", "/sitemap.xml")])
+
+
+def access_blocks(base, lang):
+    # Some readers accept only the page a user explicitly shared.
+    zh = lang == "zh"
+    return ["## 全站目录与抓取规则" if zh else "## Directory and crawler rules", "",
+            access_links(base, lang), "", "```json", agent_directory(base).rstrip(), "```", "",
+            ("公开页面可供搜索和用户主动访问。本站允许 Google-Extended 和 GPTBot 等使用公开内容训练模型，但不允许 Anthropic 将其用于训练 Claude。"
+             if zh else "Search and user-requested browsing are welcome. The site permits model training on public content, including by Google and OpenAI, except for training Claude."),
+            "", "```text", crawler_rules(base).rstrip(), "```"]
+
+
 def search_instructions(base, lang):
     endpoint = urljoin(base, "/.well-known/search")
     hint = ("将检索词按 UTF-8 做 URL 编码。结果以 Markdown 返回，附原文链接。引用时请核对相应段落。"
@@ -286,7 +345,10 @@ def llms_outputs(source_root, entries, bodies, notation_documents, base_url):
              f'[中文阅读索引]({base_url}agent/zh/index.md) · [English reading index]({base_url}agent/en/index.md) · '
              f'[中文主页]({base_url}zh/) · [English home]({base_url}en/)', ""]
     if (Path(source_root) / "layouts/partials/agent/directory.html").is_file():
-        index += [f'[全站目录 / Directory]({base_url}agent/index.json) · [站点地图 / Sitemap]({base_url}sitemap.xml) · '
+        files[Path("static/agent/index.json")] = agent_directory(base_url)
+        files[Path("static/robots.txt")] = crawler_rules(base_url)
+        index += [access_links(base_url, "zh"), "",
+                  "本站允许 Google-Extended、OAI-SearchBot 和 ChatGPT-User 等读取公开内容。中英文阅读索引末尾均附有完整的 JSON 目录与站点抓取规则。", "",
                   f'[近期更新]({base_url}zh/updates.xml) · [Latest updates]({base_url}en/updates.xml)', "",
                   "## 站内搜索 / Search", "", *search_instructions(base_url, "zh"),
                   "## 分栏阅读 / Reading by subject", "", *site_sections(base_url, "zh"),
