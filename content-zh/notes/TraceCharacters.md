@@ -1,18 +1,18 @@
 ---
-title: "从高阶迹看特征标"
+title: "迹与特征标"
 slug: characters-from-higher-traces
 date: 2026-12-25T00:00:00+08:00
-lastmod: 2026-12-25T00:00:00+08:00
+lastmod: 2026-12-25T18:00:00+08:00
 isCJKLanguage: true
 math: true
 traceSeries: true
 draft: false
-description: "从三个点的置换算起，用圆上的平行移动读出一个特征标值，用方块的迹得到整支特征标，再由环的提升计算诱导、正交性与重数。"
+description: "从三点置换走到空间上的局部系：直接从局部系范畴的维数长出自由环圆周与整支特征标，再由换底映射导出自由环转移与诱导特征标公式。"
 tags:
   - 特征标
   - 表示论
   - 高阶迹
-  - Gestalten
+  - 局部系
 categories:
   - 数学
 ShowToc: true
@@ -21,15 +21,19 @@ comments: true
 ---
 
 <nav class="trace-path" aria-label="合集">
-  <a href="/zh/notes/from-the-trace/">从线性代数的迹出发</a> <span>应用篇</span>
+  <a href="/zh/notes/from-the-trace/">从线性代数的迹出发</a> <span>特征标与局部系 · 三</span>
 </nav>
 
-在[上一篇的图 4](/zh/notes/from-universal-dimension-to-higher-traces/#square)里，我们把方块的上下两条边各自闭合，得到两个迹之间的一支箭头。一个群表示的全部特征标值，能不能也写成这样一支箭头？
+先从矩阵算起。把三个点编上号，让它们的置换群 $S_3$ 作用在 $V=\mathbb C^3$ 上。置换 $g$ 把第 $j$ 个基向量 $e_j$ 送到 $e_{g(j)}$。这样得到的线性算子 $\rho(g)$ 满足 $\rho(gh)=\rho(g)\rho(h)$。
 
-先从矩阵算起。把三个点编上号，让它们的置换群 $S_3$ 作用在 $V=\mathbb C^3$ 上。置换 $g$ 把第 $j$ 个基向量 $e_j$ 送到 $e_{g(j)}$。这样得到的线性算子 $\rho(g)$ 满足 $\rho(gh)=\rho(g)\rho(h)$。一般地，群同态 $\rho\colon G\to\mathrm{GL}(V)$ 叫作 $G$ 在 $V$ 上的一个**表示**。当 $V$ 有限维时，给每个 $g$ 所对应的算子取迹，就得到这个表示的**特征标**
+{{< definition id="def-character" title="群表示与特征标" >}}
+
+设 $G$ 为群，$V$ 为域 $k$ 上的向量空间。群同态 $\rho\colon G\to\mathrm{GL}(V)$ 称为 $G$ 在 $V$ 上的一个**表示**。当 $V$ 有限维时，对每个群元素 $g\in G$ 所对应的线性算子取迹，所得函数
 $$
- \chi_V(g)=\operatorname{tr}(\rho(g)).
+ \chi_V(g)\;\coloneqq\;\operatorname{tr}\bigl(\rho(g)\bigr)
 $$
+称为表示 $(V,\rho)$ 的**特征标**。
+{{< /definition >}}
 
 置换矩阵的第 $j$ 个对角元在 $g(j)=j$ 时等于 $1$，否则为零。所以迹就是不动点的个数。恒等置换固定三个点，对换固定一个，三循环一个也不固定。往后我们都按 $e,(12),(123)$ 的顺序记这三类置换上的取值，因而 $\chi_V=(3,1,0)$。
 
@@ -42,8 +46,8 @@ $$
  \chi_W=(2,0,-1).
 $$
 
-<figure id="trace-fig-6" class="trace-figure">
-  <a href="/notebook/trace/zh/fig-char-triangle-splitting.svg" data-trace-view="image" aria-label="放大图6 · 在实零和平面内，三个基向量分别减去重心，恒等、对换、三循环的迹分别是二、零、负一">
+<figure id="trace-fig-7" class="trace-figure">
+  <a href="/notebook/trace/zh/fig-char-triangle-splitting.svg" data-trace-view="image" aria-label="放大图7 · 在实零和平面内，三个基向量分别减去重心，恒等、对换、三循环的迹分别是二、零、负一">
     <picture>
       <source media="(max-width: 630px)" srcset="/notebook/trace/zh/compact/fig-char-triangle-splitting.svg">
       <img src="/notebook/trace/zh/fig-char-triangle-splitting.svg" alt="在实零和平面内，三个基向量分别减去重心，恒等、对换、三循环的迹分别是二、零、负一" width="794" height="313" loading="lazy" decoding="async">
@@ -51,318 +55,200 @@ $$
   </a>
 </figure>
 
-**图 6　常值直线以外的迹。** 取 $b=(e_1+e_2+e_3)/3$，三个顶点 $u_j=e_j-b$ 就落在 $W$ 中坐标全为实数的平面里。对换固定一条轴，在垂直方向上乘 $-1$，迹为零。三循环把平面转过 $120^\circ$，迹是 $2\cos(120^\circ)=-1$。
+**图 7　常值直线以外的迹。** 取 $b=(e_1+e_2+e_3)/3$，三个顶点 $u_j=e_j-b$ 就落在 $W$ 中坐标全为实数的平面里。对换固定一条轴，在垂直方向上乘 $-1$，迹为零。三循环把平面转过 $120^\circ$，迹是 $2\cos(120^\circ)=-1$。
 
-从表示算出三个数只须取迹。倒过来，单看 $(3,1,0)$，还能读出 $L$ 和 $W$ 各出现了一次吗？
+## 从几何迹到经典特征标 {#geometric-trace-to-character}
 
-## 圆上的表示 {#character-on-loops}
-
-先看这三个数为什么只要按共轭类来记。把群 $G$ 写成只有一个对象的群胚 $BG$，箭头就是群元素。于是
+把群 $G$ 写成只有一个对象的群胚 $BG$，唯一对象上的箭头就是群元素 $g\in G$。由于圆周满足 $S^1\simeq B\mathbb Z$，由自由生成元 $1\in\mathbb Z$ 的去向唯一决定，给出一支映射
 $$
- \operatorname{Rep}^{\mathrm{fd}}_{\mathbb C}(G)
- \simeq\operatorname{Fun}(BG,\mathsf{Vect}^{\mathrm{fd}}_{\mathbb C}).
+ \gamma_g\colon S^1\simeq B\mathbb Z\longrightarrow BG,\qquad 1\longmapsto g,
 $$
-函子在唯一的对象上取值 $V$，在箭头 $g$ 上取值 $\rho(g)$。由于 $g$ 有逆，每个这样的函子都取值于向量空间和同构组成的群胚。两个表示之间的自然变换则可以是任意与作用相容的线性映射。
+本身就相当于在 $G$ 里指定一个群元素 $g$。在切口处用 $h\in G$ 改换基点平凡化会把 $g$ 共轭成 $hgh^{-1}$（譬如用 $(123)$ 共轭 $(12)$ 得到 $(23)$），全体自由环组成的空间恰好是[开篇在伸展范畴 $\mathsf{Span}(\mathsf{An})$ 中算出的几何迹](/zh/notes/from-trace-to-thh/#trace-in-spans)
+$$
+ \operatorname{tr}_{\mathsf{Span}(\mathsf{An})}(\mathrm{id}_{BG})
+ \;\simeq\;(BG)^{S^1}\;=\;\mathcal L BG
+ \;\simeq\;\coprod_{[g]}BC_G(g),
+$$
+其中每个连通分支对应一个共轭类 $[g]$，环 $\gamma_g$ 的自同构群是中心化子 $C_G(g)=\{h\in G\mid hg=gh\}$。选定 $\gamma_g\colon S^1\to BG$，无非是在 $BG$ 的几何迹里挑出一个点。
 
-在 $BG$ 中取一条自由环。选定一个切口，沿正向走一圈，就读到一支箭头 $g$。说得精确些，$S^1\simeq B\mathbb Z$，映射 $\gamma_g\colon S^1\to BG$ 把 $1\in\mathbb Z$ 送到 $g$。沿 $\gamma_g$ 拉回这个表示，得到一个圆上的局部系统，它的纤维是 $V$，走一圈的平行移动是 $\rho(g)$。所以特征标可以看成在带 $G$-丛的有向圆上取值的函数
+再把有限维复表示 $\rho\colon G\to\mathrm{GL}(V)$ 写成函子 $\rho\colon BG\to(\mathsf{Vect}^{\mathrm{fd}}_{\mathbb C})^\simeq$（唯一对象映为可对偶空间 $V$，箭头 $g$ 映为自同构 $\rho(g)$）。沿 $\rho$ 把几何迹里的环 $\gamma_g$ 转移到 $\mathsf{Vect}_{\mathbb C}$ 一侧，得到带单值自同构的对 $(V,\rho(g))$，随后在 $\mathsf{Vect}_{\mathbb C}$ 上取一次范畴迹：
 $$
  \mathcal L BG
- \xrightarrow{\ \mathcal L\rho\ }
+ \xrightarrow{\;\mathcal L\rho\;}
  \mathcal L\bigl((\mathsf{Vect}^{\mathrm{fd}}_{\mathbb C})^\simeq\bigr)
- \xrightarrow{\ \operatorname{tr}\ }\mathbb C.
+ \xrightarrow{\;\operatorname{tr}_{\mathsf{Vect}_{\mathbb C}}\;}
+ \mathbb C,
+ \qquad
+ \gamma_g\longmapsto\bigl(V,\rho(g)\bigr)\longmapsto\operatorname{tr}\bigl(\rho(g)\bigr)=\chi_V(g).
 $$
-第一支箭头把环送到 $(V,\rho(g))$，第二支箭头取迹，得到 $\chi_V(g)$。
+由于 $\mathsf{Vect}_{\mathbb C}$ 中张量单位的自同态生象 $\mathbb C$ 是静止对象，中心化子分支 $BC_G(g)$ 的高阶同伦映入 $\mathbb C$ 后全部退化为常值，逐条环转移再取迹算出的依然是每个共轭类上一个数的经典类函数 $\chi_V(g)=\operatorname{tr}(\rho(g))$。
 
-在切口处用 $h$ 改换平凡化，$g$ 就变成 $hgh^{-1}$。譬如用 $(123)$ 去共轭 $(12)$，读到的是 $(23)$，迹仍是 $1$。一般地，从 $g$ 到 $g'$ 的一支同构就是满足 $hg=g'h$ 的群元素 $h$。这也就算出了整个自由环路空间
+## 局部系：空间上的平行移动 {#local-systems}
+
+回头看刚才写下的两支函子 $\rho\colon BG\to(\mathsf{Vect}^{\mathrm{fd}}_{\mathbb C})^\simeq$ 与 $\rho\circ\gamma_g\colon S^1\to(\mathsf{Vect}^{\mathrm{fd}}_{\mathbb C})^\simeq$：它们的源生象一个是 $BG$，一个是圆周 $S^1$，做的都是同一件事——在底生象的每一点上放一个对象，并给连接两点的每条路径配上一支可逆的平行移动。把底生象放宽为任意生象 $A\in\mathsf{An}$、目标放宽为任意范畴 $\mathcal C$，就得到了**[局部系](https://ou-liu-red-sugar.github.io/zh/wiki/local-system/)**（local system）。
+
+{{< definition id="def-local-system" title="局部系与可对偶局部系" >}}
+
+设 $A\in\mathsf{An}$ 为生象，$\mathcal C$ 为 $\infty$-范畴。$A$ 上取值于 $\mathcal C$ 的**局部系范畴**定义为函子范畴
 $$
- \mathcal L BG\simeq G/\!/G
- \simeq\coprod_{[g]} BC_G(g),
- \qquad C_G(g)=\{h\in G\mid hg=gh\}.
+ \operatorname{Loc}_{\mathcal C}(A)\;\coloneqq\;\operatorname{Fun}(A,\mathcal C).
 $$
-这里把复数看成离散的生象，所以 $\chi_V$ 在每个共轭类上为常数。这样的函数称为**类函数**。环 $g$ 的自同构群是它的中心化子 $C_G(g)$。下面算重数时，它的阶会出现在分母上。
-
-## 带群作用的可对偶对象 {#group-actions}
-
-回到[第一篇](/zh/notes/the-circle-in-the-trace/#universal-trace)的 $\operatorname{tr}\colon\mathcal L\mathfrak D\to\mathbb A^1_0$。带 $G$ 作用的可对偶对象由下面的 Gestalt 分类
+具体而言，一个局部系 $X\in\operatorname{Loc}_{\mathcal C}(A)$ 给每一点 $a\in A$ 指定纤维 $X_a\in\mathcal C$，给每条路径 $\alpha\colon a\to b$ 指定平行移动 $X(\alpha)\colon X_a\xrightarrow{\sim}X_b$（因生象 $A$ 中的路径皆有同伦逆，$X(\alpha)$ 自动是 $\mathcal C$ 中的等价），并为路径之间的高阶同伦配备相容的高阶等价；两个局部系之间的态射则是自然变换 $f\colon X\Rightarrow Y$（即与平行移动同伦交换的一族态射 $f_a\colon X_a\to Y_a$，$f_a$ 自身无须可逆）。由于每个局部系在对象与路径上只取等价，局部系范畴的群胚核直接等同于生象映射空间 $\operatorname{Loc}_{\mathcal C}(A)^\simeq\simeq\operatorname{Map}_{\mathsf{An}}(A,\mathcal C^\simeq)$。当 $(\mathcal C,\otimes,\mathbb 1)$ 为对称幺半范畴时，若每个纤维 $X_a$ 都在 $\mathcal C$ 中可对偶，则称 $X$ 为**可对偶局部系**（在 $A$ 的同一连通分支内，任一基点处的纤维可对偶即沿平行移动等价传遍整个分支），全体可对偶局部系组成的群胚核为
 $$
- \mathfrak D^{BG}(R)=\operatorname{Map}(BG,\mathfrak D(R)).
+ \operatorname{Loc}_{\mathcal C}^{\mathrm{dual}}(A)^\simeq
+ \;\simeq\;\operatorname{Map}_{\mathsf{An}}\bigl(A,(\mathcal C^{\mathrm{dual}})^\simeq\bigr).
 $$
-例如取 $R=i_1\mathsf{Vect}_{\mathbb C}$，这里读到的就是有限维复表示和它们之间的同构。一般地，给定 $X\colon BG\to\mathfrak D(R)$，把一条环 $\gamma$ 送到 $X\circ\gamma$，再代入一次泛迹。让 $X$ 也变化，便得到
+{{< /definition >}}
+
+拿几类底空间和目标范畴对照，能看清局部系记录了哪些几何信息：
+
+- **群表示、圆周单值化与覆盖空间**：取 $A=BG$、$\mathcal C=\mathsf{Vect}_{\mathbb C}$，局部系范畴 $\operatorname{Fun}(BG,\mathsf{Vect}_{\mathbb C})\simeq\operatorname{Rep}_{\mathbb C}(G)$ 就是全体复表示与 $G$-等变线性映射，其中可对偶局部系恰为有限维表示；取 $A=S^1\simeq B\mathbb Z$，局部系就是带单值自等价的对 $(V,F)$。若取目标为集合范畴 $\mathcal C=\mathsf{Set}$，局部系 $E\colon A\to\mathsf{Set}$ 在各点放点集纤维、沿闭路作纤维置换，取总空间 $\operatorname*{colim}_A E\to A$ 便还原拓扑学中的**覆盖空间**（例如将三叶覆盖的三点纤维逐点自由生成复向量空间，就得到与开头同型的三维置换局部系）。
+
+- **$1$-范畴截断与高阶单值性**：只要目标 $\mathcal C$（如 $\mathsf{Set}$ 或 $\mathsf{Vect}_{\mathbb C}$）是映射生象皆为静止对象的普通 $1$-范畴，$A$ 中二维及更高维胞腔上的同伦映入 $\mathcal C$ 后恒为平凡，连通空间 $A$ 上的局部系就只看得见基本群 $\pi_1(A,a)$ 的作用。一旦把目标换成映射生象带有高阶同伦的范畴（例如谱范畴 $\mathrm{Sp}$ 或生象范畴 $\mathsf{An}$），底空间的高阶同伦群也会参与进来：单连通二维球面 $S^2$（$\pi_1(S^2)=0$，$\pi_2(S^2)\cong\mathbb Z$）上的 $\mathsf{Vect}_{\mathbb C}$-值局部系恒为常值，而谱值局部系 $S^2\to\mathrm{Sp}$ 则会在纤维谱 $M\in\mathrm{Sp}$ 的恒等自同构 $\mathrm{id}_M$ 上额外指定一条自同伦回路。
+
+把上一节在 $BG$ 上做的两步移到任意底生象 $A$ 与对称幺半范畴 $\mathcal C$ 上：给定可对偶局部系 $X\colon A\to(\mathcal C^{\mathrm{dual}})^\simeq$，先取 $A$ 在 $\mathsf{Span}(\mathsf{An})$ 中的几何迹 $\mathcal L A=\operatorname{Map}(S^1,A)$，把每条自由环 $\gamma\colon S^1\to A$ 沿 $X$ 转移成圆周上的可对偶局部系 $X\circ\gamma$，再接上 $\mathcal C$ 的范畴迹，便得到自由环特征标
 $$
- \begin{aligned}
- \chi_G\colon\mathfrak D^{BG}
- &\longrightarrow(\mathbb A^1_0)^{\mathcal L BG},\\
- X&\longmapsto
- \bigl(\gamma\mapsto\operatorname{tr}(X\circ\gamma)\bigr).
- \end{aligned}
+ \mathcal L A
+ \xrightarrow{\;\mathcal L X\;}
+ \mathcal L\bigl((\mathcal C^{\mathrm{dual}})^\simeq\bigr)
+ \xrightarrow{\;\operatorname{tr}_{\mathcal C}\;}
+ \operatorname{Map}_{\mathcal C}(\mathbb 1,\mathbb 1)
 $$
-这里每一步都与换测试环相容。把 $BG$ 换成任意小生象 $A$，同一公式就给出可对偶局部系统的特征标。
+（放到 [Gestalten](/zh/notes/the-circle-in-the-trace/#universal-trace) 的测试环 $R$ 上，这正是态射 $\mathfrak D^A\to(\mathbb A^1_0)^{\mathcal L A}$）。
 
-固定 $R$，对求值映射 $BG\times\mathfrak D^{BG}(R)\to\mathfrak D(R)$ 取自由环。现在两个变量都能沿环走一圈。让第二个变量取常值环，再接上一次迹，便回到刚才的 $\chi_G$。也可以让第二个变量沿 $X$ 的一支 $G$-等变自等价 $F$ 走一圈，同时让第一个变量沿 $g$ 走一圈。记纤维上的群作用为 $\rho_X$，这时读到的是 $F\circ\rho_X(g)$，取值随之变成 $\operatorname{tr}(F\circ\rho_X(g))$。
+## 局部系范畴的维数与圆筒上的整支特征标 {#character-circle-and-square}
 
-## 两个迹之间的特征标 {#character-square}
+前两节里的圆周 $S^1$，都是我们从外面拿来逐条探测 $A$ 的辅助参数。倘若先把外面的 $S^1$ 收起来，手里只握着底生象 $A$ 上的整座局部系范畴 $\operatorname{Loc}_{\mathcal C}(A)=\operatorname{Fun}(A,\mathcal C)$，能不能不人为塞入环路，直接从范畴迹本身把那个圆周连同整支特征标一次性找出来？
 
-刚才先选了一条环，再算这条环上的特征标值。回到开头的问题，能否一次取迹就得到整支特征标？
+[Carmeli、Cnossen、Ramzi 与 Yanovski（CCRY）](https://arxiv.org/pdf/2210.17364#page=42)给出的舞台，是往上抬高一层。设 $\mathcal C$ 是可表现对称幺半范畴，张量积对每个变量都保持小余极限，记 $\mathcal M=\operatorname{Mod}_{\mathcal C}(\mathrm{Pr}^{\mathrm L})$ 为可表现 $\mathcal C$-线性范畴与保小余极限的 $\mathcal C$-线性函子组成的对称幺半 $(\infty,2)$-范畴。它的张量单位就是 $\mathcal C$ 自身，单位充实自态射范畴恰为 $\Omega\mathcal M\simeq\mathcal C$，因此在 $\mathcal M$ 里取一次范畴化迹 $\operatorname{Tr}_{\mathcal C}$ 会直接落回 $\mathcal C$ 中的对象。对任意生象 $K$，把[开篇的余幂](/zh/notes/from-trace-to-thh/#cospans-and-commutative-thh) $K\odot\mathbb 1=\operatorname*{colim}_K\mathbb 1\in\mathcal C$ 简记为线性化对象 $\mathbb 1[K]$；局部系范畴 $\mathcal C[A]\coloneqq\operatorname{Fun}(A,\mathcal C)$ 正是由 $A$ 自由生成的 $\mathcal C$-线性可表现范畴，由各点 $a\colon\ast\to A$ 推前单位所得的 $a_!\mathbb 1$ 在余极限与 $\mathcal C$-张量下生成。
 
-先看这支箭头的定义域。给 $\mathcal L BG$ 的每个连通分支配一个基向量，张成的复向量空间恰好是
+现在把开篇的伸展范畴 $\mathsf{Span}(\mathsf{An})$ 沿 $\mathcal C[-]$ 送进 $\mathcal M$：对伸展 $A\xleftarrow{u}Z\xrightarrow{v}B$，先沿后向腿拉回 $u^*\colon\mathcal C[A]\to\mathcal C[Z]$，再沿前向腿作左 Kan 延拓 $v_!\colon\mathcal C[Z]\to\mathcal C[B]$。拉回方块上的余极限基变换（Beck–Chevalley 等价）使 $\mathcal C[-]$ 保持伸展的复合，配合 $\mathcal C[A]\otimes_{\mathcal C}\mathcal C[B]\simeq\mathcal C[A\times B]$ 与 $\mathcal C[\ast]\simeq\mathcal C$，给出对称幺半函子 $\mathcal C[-]\colon\mathsf{Span}(\mathsf{An})\to\mathcal M$。于是根本不用提 $S^1$，$\mathcal C[A]$ 在 $\mathcal M$ 里就已经自对偶：余求值是 $\Delta_!\circ p^*$，求值是 $p_!\circ\Delta^*$（其中 $p\colon A\to\ast$，$\Delta\colon A\to A\times A$）。在 $\mathcal M$ 中对 $\mathcal C[A]$ 计算恒等态射的迹，基变换在中间拉回处自动触发底空间的对角自交 $A\times_{A\times A}A\simeq A^{S^1}=\mathcal L A$，再推前到一点 $p_!$ 便对常值单位取余极限，一步算出（[CCRY 定理 4.40](https://arxiv.org/pdf/2210.17364#page=46)）
+$$
+ \dim_{\mathcal M}\bigl(\mathcal C[A]\bigr)
+ \;=\;\operatorname{Tr}_{\mathcal C}\bigl(\mathrm{id}_{\mathcal C[A]}\bigr)
+ \;\simeq\;\mathbb 1[\mathcal L A].
+$$
+圆周 $S^1$ 从 $\mathcal C[A]$ 自身的范畴维数里直接跳了出来。而且按[第一篇](/zh/notes/the-circle-in-the-trace/#rotation)，$\mathcal M$ 中任何可对偶对象的维数都自带 $\operatorname{Aut}(\dim)\simeq\mathbb T=S^1$ 诱导的内蕴圆周作用；由于 $\mathcal C[-]$ 是对称幺半函子，一维配边假说的唯一性给出单圆分支上的等同 $Z_{\mathcal C[A]}\simeq\mathcal C[-]\circ Z_A$，说明**第一篇在 $\operatorname{Tr}_{\mathcal C}(\mathrm{id}_{\mathcal C[A]})$ 上造出的抽象维数圆周作用，落到 $\mathbb 1[\mathcal L A]$ 上就是转动 $\mathcal L A$ 中自由环参数的几何 $\mathbb T$-作用**（而在单位对象 $\mathcal C=\mathcal C[\ast]$ 一端，$\operatorname{Tr}_{\mathcal C}(\mathrm{id}_{\mathcal C})\simeq\mathbb 1$ 上的圆周作用是平凡作用）。
+
+在 $A=BG$、$\mathcal C=\mathsf{Vect}_{\mathbb C}$ 的经典情形下，$\mathbb C[\mathcal L BG]$ 给 $\mathcal L BG$ 的每个连通分支配一个基向量，恰好同构于群代数的零阶 Hochschild 同调：
 $$
  \mathbb C[\pi_0\mathcal L BG]
- \simeq\mathrm{HH}_0(\mathbb C[G])
- =\mathbb C[G]/[\mathbb C[G],\mathbb C[G]].
+ \;\cong\;\mathrm{HH}_0(\mathbb C[G])
+ \;=\;\mathbb C[G]\big/[\mathbb C[G],\mathbb C[G]].
 $$
-右边商去的是所有 $xy-yx$ 张成的线性子空间。由双线性，只须看 $x,y$ 都是群元素的情形。这时 $xy$ 和 $yx$ 共轭。反过来，同一个共轭类里两个元素的差 $hgh^{-1}-g$ 恰好是 $h$ 与 $gh^{-1}$ 的代数交换子。因此商空间里每个共轭类恰好给出一个基向量。把每个基向量送到相应的特征标值，线性延拓便得到从这个空间到 $\mathbb C$ 的映射。
+右边商去所有交换子 $xy-yx$ 张成的子空间：当 $x,y\in G$ 时 $xy$ 与 $yx=y(xy)y^{-1}$ 共轭；反过来，同一共轭类中任意两元之差 $hgh^{-1}-g=(hg)h^{-1}-h^{-1}(hg)$ 本身就是交换子，故商空间以共轭类为一组基。
 
-一般地，取一个可表现对称幺半 $\infty$-范畴 $\mathcal C$，其张量积对每个变量都保余极限。对生象 $K$，记 $\mathbb 1[K]=\operatorname{colim}_K\mathbb 1$。给出一支 $\mathbb 1[K]\to Y$，等价于给出一族随 $K$ 变化的 $\mathbb 1\to Y$。在刚才的例子里，$\mathbb 1[\mathcal L BG]$ 便是以共轭类为基的复向量空间。
-
-当 $K=\mathcal L A$ 时，这个对象本身就是一个迹。在可表现 $\mathcal C$-模范畴里，让 $\mathcal C[A]$ 表示由 $A$ 自由生成的模范畴，底层可写成 $\operatorname{Fun}(A,\mathcal C)$。把开篇的伸展用 $\mathcal C[-]$ 线性化，沿左腿拉回，再沿右腿作左 Kan 延拓。两份对角的自交是 $\mathcal L A$，所以
+找到了承载圆周的源对象 $\mathbb 1[\mathcal L A]$，整支特征标怎样一次性切出来？给定局部系 $X\colon A\to\mathcal C$，由 $\mathcal C[A]$ 的自由性，$X$ 延拓为保小余极限的 $\mathcal C$-线性函子
 $$
- \operatorname{Tr}_{\mathcal C}(\mathrm{id}_{\mathcal C[A]})
- \simeq\mathbb 1[\mathcal L A].
+ \bar X\colon\mathcal C[A]\longrightarrow\mathcal C,\qquad a_!\mathbb 1\longmapsto X_a.
 $$
-这正是 [Carmeli、Cnossen、Ramzi 和 Yanovski（CCRY）的定理 4.40](https://arxiv.org/pdf/2210.17364#page=46)。
+（在 $A=BG$ 的右模模型 $\mathcal C[BG]\simeq\mathrm{Mod}_{\mathbb 1[G]}(\mathcal C)$ 里，$\bar X(M)=M\otimes_{\mathbb 1[G]}X$，正向环 $g$ 诱导的左乘经张量后恰变为纤维作用 $X(g)$，见 [CCRY 引理 4.49](https://arxiv.org/pdf/2210.17364#page=50)。）$\bar X$ 的底层右伴随在点 $a\in A$ 处取值为 $V\mapsto\underline{\operatorname{Hom}}_{\mathcal C}(X_a,V)$；**当 $X$ 是可对偶局部系时**，各纤维 $X_a$ 可对偶使右伴随化为 $V\mapsto X_a^\vee\otimes V$，同样保小余极限且 $\mathcal C$-线性，从而 $\bar X$ 成为 $\mathcal M$ **内部**拥有右伴随的一态射（[CCRY 引理 4.18](https://arxiv.org/pdf/2210.17364#page=38)）。这就满足了[上一篇图 4](/zh/notes/from-universal-dimension-to-higher-traces/#square) 对松交换方块取横向迹所需的伴随条件——只是这回我们允许方块的上下两条横边分属不同的范畴。
 
-给定一族可对偶对象 $X\colon A\to\mathcal C$。每一点 $a\colon *\to A$ 给出一个生成元 $a_!\mathbb 1$。由自由性，$X$ 延拓成 $\mathcal C$-线性函子
+{{< definition id="def-categorified-character" title="范畴化迹给出的整支特征标（CCRY）" >}}
+
+设 $X\in\mathcal C[A]$ 为可对偶局部系。固定目标对象 $Y\in\mathcal C$（记自函子 $T_Y=(-)\otimes Y\colon\mathcal C\to\mathcal C$，其迹为 $\operatorname{Tr}_{\mathcal C}(T_Y)\simeq Y$）以及与平行移动相容的一族态射 $f_a\colon X_a\to X_a\otimes Y$，即自然变换 $f\colon\bar X\Rightarrow T_Y\circ\bar X$。在对称幺半 $(\infty,2)$-范畴 $\mathcal M=\operatorname{Mod}_{\mathcal C}(\mathrm{Pr}^{\mathrm L})$ 中对上边为 $T_Y$、下边为 $\mathrm{id}_{\mathcal C[A]}$、竖边为 $\bar X$、内部填 $f$ 的松交换方块沿横向取一次迹，所得 $\mathcal C$ 中态射
 $$
- \bar X\colon\mathcal C[A]\longrightarrow\mathcal C,
- \qquad a_!\mathbb 1\longmapsto X_a.
+ \chi_f\;\coloneqq\;\operatorname{Tr}_{\mathcal C}(\bar X,f)\colon\mathbb 1[\mathcal L A]\longrightarrow Y
 $$
-在 $A=BG$ 的例子里，若像开篇一样用右模来写 $\mathcal C[BG]$，那么 $\bar X(M)=M\otimes_{\mathbb 1[G]}X$，这里 $X$ 带左作用。正向环 $g$ 在右正则模上给出左乘 $g$ 的映射，张量后恰好给出 $X(g)$（见 [CCRY 引理 4.49](https://arxiv.org/pdf/2210.17364#page=50)）。
-
-一般地，$\bar X$ 的右伴随在 $a$ 处取值为 $X_a^\vee\otimes-$，因而也保余极限且 $\mathcal C$-线性。这正是[给方块取迹所需的伴随条件](https://arxiv.org/pdf/2210.17364#page=42)。
-
-固定 $Y\in\mathcal C$。若再给一族与平行移动相容的映射 $f_a\colon X_a\to X_a\otimes Y$，便有从 $\bar X$ 到 $T_Y\bar X$ 的自然变换，其中 $T_Y=(-)\otimes Y$。取 $Y=\mathbb 1$、$f=\mathrm{id}$ 就回到最初的例子。我们用这族 $f_a$ 填上图 7 上方的方块。
-
-<figure id="trace-fig-7" class="trace-figure">
-  <a href="/notebook/trace/zh/fig-char-conjugacy-hh0.svg" data-trace-view="image" aria-label="放大图7 · 下方的方块放入一条环，上方的方块放入局部系统。沿横向取迹，先由环选定输入，再用整支特征标求值">
-    <picture>
-      <source media="(max-width: 630px)" srcset="/notebook/trace/zh/compact/fig-char-conjugacy-hh0.svg">
-      <img src="/notebook/trace/zh/fig-char-conjugacy-hh0.svg" alt="下方的方块放入一条环，上方的方块放入局部系统。沿横向取迹，先由环选定输入，再用整支特征标求值" width="838" height="472" loading="lazy" decoding="async">
-    </picture>
-  </a>
-</figure>
-
-**图 7　一条环上的取值。** 从下往上读。沿横向取迹，中间一行给出 $\mathbb 1[\mathcal L A]$。下方的方块选定一条环，上方的方块给出整支特征标 $\chi_f$。
-
-下方的方块用到一条基于 $a$ 的环 $\gamma$。让 $a_!$ 沿它走一周，便有一支自等价 $\gamma_!$。由 [CCRY 推论 5.13](https://arxiv.org/pdf/2210.17364#page=60)，下方方块的迹恰好是环 $\gamma$ 指定的 $[\gamma]\colon\mathbb 1\to\mathbb 1[\mathcal L A]$。
-
-再看上方的方块。$T_Y$ 是单位模范畴 $\mathcal C$ 的一支自函子，它的迹就是 $Y$。所以这一步得到
+称为 $(X,f)$ 的**扭特征标**；取 $Y=\mathbb 1$、$f=\mathrm{id}$ 时，即得局部系 $X$ 的**整支特征标**
 $$
- \chi_f=\operatorname{Tr}_{\mathcal C}(\bar X,f)
- \colon\mathbb 1[\mathcal L A]\longrightarrow Y.
+ \chi_X\;\coloneqq\;\operatorname{Tr}_{\mathcal C}(\bar X,\mathrm{id})\colon\mathbb 1[\mathcal L A]\longrightarrow\mathbb 1.
 $$
-
-也可以先把两个方块接起来，再沿横向取迹。因为 $\bar X(a_!\mathbb 1)=X_a$，沿 $\gamma$ 的移动就变成 $X(\gamma)$，接着施用 $f_a$。迹保持方块的复合，故
-$$
- \chi_f\circ[\gamma]\simeq
- \operatorname{tr}\bigl(
- X_a\xrightarrow{\,X(\gamma)\,}X_a
- \xrightarrow{\,f_a\,}X_a\otimes Y
- \,\big|\, X_a\bigr).
-$$
-这里沿 $X_a$ 收缩，留下 $Y$。这就是 [CCRY 第 57 页的命题 5.7](https://arxiv.org/pdf/2210.17364#page=57) 所给的逐点公式。[命题 5.14](https://arxiv.org/pdf/2210.17364#page=61) 还说明这个等价随 $\gamma$ 同伦相容。因此取 $Y=\mathbb 1$、$f=\mathrm{id}$，两种构造在整族环上给出同一个特征标。
-
-拿开头的置换表示验算。下方的方块选出对换 $(12)$ 所在共轭类的基向量，上方的方块把这个基向量送到 $1$。若先把两个方块接起来，算的就是交换前两个基向量、固定第三个基向量的算子的迹，仍是 $1$。上一篇还要对诱导出的自等价取第二次迹。这里上下两边可以不同，第一次取迹就得到了我们要的箭头。
-
-## 诱导与环的提升 {#induction}
-
-把局部系统从一个空间换到另一个空间，特征标怎样跟着变？给定 $q\colon A\to B$，把 $B$ 上的局部系统拉回 $A$，特征标只须沿 $\mathcal Lq$ 限制。反过来，把 $A$ 上的 $X$ 沿 $q$ 作左 Kan 延拓，得到 $q_!X$。给定底空间上的一条环，怎样计算诱导后的特征标值？
-
-按 [CCRY 推论 4.12](https://arxiv.org/pdf/2210.17364#page=35)，延拓后的函子是 $\bar X\circ q^*$。在图 7 里，这就相当于在上方的方块之前接上限制函子 $q^*$ 给出的方块。由[诱导公式，定理 5.20](https://arxiv.org/pdf/2210.17364#page=63)，有
-$$
- \chi_{q_!X}\colon
- \mathbb 1[\mathcal L B]
- \xrightarrow{\ \operatorname{Tr}_{\mathcal C}(q^*)\ }
- \mathbb 1[\mathcal L A]\xrightarrow{\ \chi_X\ }\mathbb 1.
-$$
-这里需要 $q^*$ 在模范畴中有右伴随。也就是说，[右 Kan 延拓 $q_*$ 要保余极限且满足投影公式](https://arxiv.org/pdf/2210.17364#page=38)。限制函子从 $\mathcal C[B]$ 映到 $\mathcal C[A]$，所以取迹以后，第一支箭头也从 $B$ 这一边指向 $A$ 这一边。拿普通复表示算一算，就能看出一条环被送到了哪里。
-
-以下的群都取有限群。先用有限维复表示来算。给定群同态 $\phi\colon H\to G$，令 $q=B\phi$，取 $H$ 的一个表示 $X$。诱导表示是
-$$
- \operatorname{Ind}_\phi X
- =\mathbb C[G]\otimes_{\mathbb C[H]}X.
-$$
-取 $|G|$ 份 $X$ 的直和，按 $x\in G$ 编号。让 $h\in H$ 把第 $x$ 份中的向量 $v$ 送到第 $x\phi(h)^{-1}$ 份中的 $\rho_X(h)v$。对这个作用取余不变量，恰好把相对张量积要求的两种作用认同起来。
-
-在复数域上，可以用平均投影 $P_H=|H|^{-1}\sum_{h\in H}h$ 把余不变量认作不变量。一个向量和它的平均在商里相等，而平均固定每一个不变向量。
-
-用同样的平均也能核对诱导公式的条件。$q$ 的同伦纤维是有限群胚 $G/\!/H$，每个分支中任一点的自同构群都同构于 $\ker\phi$。在每个分支上取极限，只须取有限群的不变量。再把这些极限作有限直积，也就是作有限直和。平均投影同张量积相容，取不变量又与取余不变量同构，因而 $q_*$ 满足上面的条件。
-
-现在让 $g\in G$ 左乘各项的编号。这个作用与 $P_H$ 交换，所以在投影像上取它的迹，等于在整个直和上取 $gP_H$ 的迹。算第 $h$ 项时，只有满足 $gx\phi(h)^{-1}=x$ 的项回到原位。每个这样的对角块的迹都是 $\chi_X(h)$。于是
-$$
- \chi_{\operatorname{Ind}_\phi X}(g)
- =\frac1{|H|}\sum_{\substack{x\in G,\ h\in H\\x^{-1}gx=\phi(h)}}\chi_X(h).
-$$
-
-当 $H\subseteq G$ 时，给定 $x$，符合条件的 $h$ 至多有一个。它存在的充要条件是 $gxH=xH$。把 $x$ 换成同一左陪集的另一个代表，$h$ 只差一次共轭，特征标值不变。一个陪集有 $|H|$ 个代表，正好抵消分母，所以上式变成
-$$
- \chi_{\operatorname{Ind}_H^G X}(g)
- =\sum_{xH\,:\,gxH=xH}\chi_X(x^{-1}gx).
-$$
-从 $xH$ 出发把环 $g$ 提升到 $BH$，终点是 $gxH$。只有闭合的提升才留下迹。
+{{< /definition >}}
 
 <figure id="trace-fig-8" class="trace-figure">
-  <a href="/notebook/trace/zh/fig-char-lifts.svg" data-trace-view="image" aria-label="放大图8 · 对换使两条提升交换终点，只有从第三个点出发的提升闭合。恒等有三条闭合提升，三循环没有">
+  <a href="/notebook/trace/zh/fig-char-conjugacy-hh0.svg" data-trace-view="image" aria-label="放大图8 · 左栏上下叠放选定环与局部系两块松方块，中栏逐块沿横向取迹再竖向复合，右栏对合成方块取迹化为基点纤维上的对偶闭环">
     <picture>
-      <source media="(max-width: 630px)" srcset="/notebook/trace/zh/compact/fig-char-lifts.svg">
-      <img src="/notebook/trace/zh/fig-char-lifts.svg" alt="对换使两条提升交换终点，只有从第三个点出发的提升闭合。恒等有三条闭合提升，三循环没有" width="794" height="313" loading="lazy" decoding="async">
+      <source media="(max-width: 630px)" srcset="/notebook/trace/zh/compact/fig-char-conjugacy-hh0.svg">
+      <img src="/notebook/trace/zh/fig-char-conjugacy-hh0.svg" alt="左栏上下叠放选定环与局部系两块松方块，中栏逐块沿横向取迹再竖向复合，右栏对合成方块取迹化为基点纤维上的对偶闭环" width="920" height="468" loading="lazy" decoding="async">
     </picture>
   </a>
 </figure>
 
-**图 8　从三个不同的点出发。** 取 $H\subset S_3$ 为固定 $3$ 的子群。借 $xH\mapsto x(3)$，这张三重覆盖的纤维正好是开头的三个点。对平凡表示，每条闭合提升都贡献 $1$。
+**图 8　用双层方块检验单条环上的取值。** 从下往上读：逐块横向封口时，下方方块选定输入 $[\gamma]\colon\mathbb 1\to\mathbb 1[\mathcal L A]$，上方方块接上整支特征标 $\chi_f$；先竖向粘贴两块方块再横向封口时，$\bar X\circ a_!\simeq(-)\otimes X_a$ 把中间层收拢到基点纤维，对偶支 $X_a^\vee$ 沿闭环收缩并向上吐出到 $Y$ 的箭头。
 
-所以把 $H$ 的平凡表示诱导到 $S_3$，按恒等、对换、三循环的次序数闭合提升，又得到 $(3,1,0)$。沿用图 8 的编号，这个诱导表示就是开头的置换表示。
+图 8 把这支整体箭头与上一节的逐环取迹严密接拢：下方方块让点推前函子 $a_!\colon\mathcal C\to\mathcal C[A]$ 沿基于 $a$ 的自由环 $\gamma$ 走一圈得到自等价 $\gamma_!$，横向取迹恰好给出环的包含 $[\gamma]\colon\mathbb 1\to\mathbb 1[\mathcal L A]$（[CCRY 推论 5.13](https://arxiv.org/pdf/2210.17364#page=60)）；范畴化迹保持松交换方块的竖向粘贴，先粘贴上下两块再横向封口时，$\bar X(a_!\mathbb 1)\simeq X_a$ 把 $\gamma_!$ 送成纤维上的单值自等价 $X(\gamma)$ 再接 $f_a$，收缩 $X_a$ 后在整个 $\mathcal L A$ 上同伦相容地给出 $\chi_f\circ[\gamma]\simeq\operatorname{tr}_{X_a}(f_a\circ X(\gamma))$（[CCRY 命题 5.7 与命题 5.14](https://arxiv.org/pdf/2210.17364#page=57)）。拿开头的 $S_3$ 置换表示与 $Y=\mathbb C,f=\mathrm{id}$ 验算：下方方块选出对换 $[(12)]\in\mathrm{HH}_0(\mathbb C[S_3])$，上方方块把它送到 $1$；先粘贴再取迹算的是对换矩阵的迹，同样是 $1$。
 
-## 正交性与重数 {#orthogonality}
-
-再把群同态换成 $G\to\{1\}$。沿 $p\colon BG\to *$ 诱导一个表示 $Z$，得到余不变量 $Z_G\simeq Z^G$。底空间只剩一条常值环，把它代入诱导公式，得到
+再看圆周旋转在整支特征标 $\chi_X\colon\mathbb 1[\mathcal L A]\to\mathbb 1$ 身上留下了什么。把 $\bar X$ 的恒等方块左右两条竖边黏合，几何上拼成一截有向**圆筒** $S^1\times[0,1]$：底圈标着 $\mathcal C[A]$，顶圈标着单位 $\mathcal C$，中间腰线上绕着一圈内部左伴随 $\bar X$。绕圆筒轴作刚性旋转会同时转动底圈与顶圈（代数上对应[第一篇末尾](/zh/notes/the-circle-in-the-trace/#universal-trace)一次迹随参数圆旋转不变结构的可缩性 $(S^1)_{h\mathbb T}\simeq\ast$）：底圈 $\mathbb 1[\mathcal L A]$ 按自由环旋转变换，顶圈 $\mathbb 1$ 保持不动，迫使 $\chi_X$ 自动成为 **$\mathbb T$-等变态射**，穿过[第一篇定义的 Borel 同伦商](/zh/notes/the-circle-in-the-trace/#def-borel)：
 $$
- \dim Z^G=\frac1{|G|}\sum_{g\in G}\chi_Z(g)
- =\sum_{[g]}\frac{\chi_Z(g)}{|C_G(g)|}.
+ \mathbb 1[\mathcal L A]
+ \longrightarrow\mathbb 1\bigl[(\mathcal L A)_{h\mathbb T}\bigr]
+ \xrightarrow{\;\overline{\chi}_X\;}\mathbb 1.
 $$
-最后一步把同一共轭类的 $|G|/|C_G(g)|$ 项合在了一起。这就解释了为什么要记住自由环的自同构群。从 $BG$ 推到一点，每个共轭类的权重正是相应自同构群阶数的倒数。
+这里的 $(\mathcal L A)_{h\mathbb T}$ 恰恰回到[第一篇](/zh/notes/the-circle-in-the-trace/#universal-trace)算出的带 $A$-标记闭配边单圆模空间：抹掉每条环人为选定的起始切口后，整支特征标依然良定。在经典复表示（$A=BG,\mathcal C=\mathsf{Vect}_{\mathbb C}$）里，绕环 $\gamma_g$ 自身转一整圈在分支 $BC_G(g)$ 的基本群上乘中心元 $g\in Z(C_G(g))$，只因标量 $\mathbb C$ 是静止对象且 $\mathbb T$ 连通，$\mathbb C[(\mathcal L BG)_{h\mathbb T}]$ 与 $\mathbb C[\mathcal L BG]$ 一并压成 $\mathrm{HH}_0(\mathbb C[G])$，这圈旋转才隐了身；一旦把 $\mathcal C$ 换成谱范畴 $\mathrm{Sp}$，源端 $\operatorname{Tr}_{\mathrm{Sp}}(\mathrm{id}_{\mathrm{Sp}[BG]})\simeq\mathbb S[\mathcal L BG]\simeq\mathrm{THH}(\mathbb S[G])$ 身上的整圈 $\mathbb T$-作用以及穿过同伦轨道 $\mathbb S[(\mathcal L BG)_{h\mathbb T}]\to\mathbb S$ 的等变特征标就原封不动地显现出来。
 
-不可约表示 $U$ 在 $V$ 里出现了几次？我们来算 $\operatorname{Hom}_G(U,V)$ 的维数。这个映射空间正是 $Z=U^\vee\otimes V$ 的不变子空间，因为 $g$ 在一支线性映射 $T$ 上作用为 $\rho_V(g)T\rho_U(g)^{-1}$。对偶表示的迹是 $\chi_U(g^{-1})$，再乘以 $\chi_V(g)$ 就是张量积的迹。代入平均公式，便有
+## 换底映射、自由环转移与诱导特征标公式 {#base-change-transfer-induction}
+
+上一节固定单个底生象 $A$，从 $\mathcal C[A]$ 的维数里找出了 $\mathbb 1[\mathcal L A]$。现在让底生象沿着一支映射 $q\colon A\to B$ 变动，局部系的特征标怎样跟着换底？
+
+两个方向恰成对照。先把 $B$ 上的可对偶局部系 $Y$ 沿 $q$ 拉回成 $q^*Y=Y\circ q$：由于函子范畴中的余极限与 $\mathcal C$-张量积逐点计算，拉回函子 $q^*\colon\mathcal C[B]\to\mathcal C[A]$ 天然保持小余极限且 $\mathcal C$-线性，因此左 Kan 延拓与拉回组成的伴随 $q_!\dashv q^*$ 在 $\mathcal M=\operatorname{Mod}_{\mathcal C}(\mathrm{Pr}^{\mathrm L})$ 内部无条件成立。对 $q_!\colon\mathcal C[A]\to\mathcal C[B]$ 的恒等方块沿横向取一次迹，就得到协变的自由环推前 $\operatorname{Tr}_{\mathcal C}(q_!)\simeq\mathbb 1[\mathcal L q]\colon\mathbb 1[\mathcal L A]\to\mathbb 1[\mathcal L B]$；在上方叠上 $\overline Y$（利用 $\overline{q^*Y}\simeq\overline Y\circ q_!$），直接还原逐环限制公式 $\chi_{q^*Y}\simeq\chi_Y\circ\mathbb 1[\mathcal L q]$。
+
+反过来，把 $A$ 上的可对偶局部系 $X$ 沿 $q$ 作左 Kan 延拓，诱导成 $B$ 上的局部系 $q_!X$。按 $\mathcal C[B]$ 的自由性（[CCRY 推论 4.12](https://arxiv.org/pdf/2210.17364#page=35)），延拓后的线性函子满足
+$$
+ \overline{q_!X}\;\simeq\;\bar X\circ q^*\colon
+ \mathcal C[B]\xrightarrow{\;q^*\;}\mathcal C[A]\xrightarrow{\;\bar X\;}\mathcal C.
+$$
+这回轮到**拉回函子 $q^*$** 站到下方方块的左右两条竖边上。要对这格方块沿横向取迹，前提是 $q^*$ 在 $\mathcal M$ **内部**也拥有右伴随——即它的底层右伴随（右 Kan 延拓 $q_*\colon\mathcal C[A]\to\mathcal C[B]$）同样保持小余极限并满足 $\mathcal C$-线性投影公式（[CCRY 引理 4.19](https://arxiv.org/pdf/2210.17364#page=38)）。一旦这一双伴随条件成立，$\overline{q_!X}\simeq\bar X\circ q^*$ 作为两支内部左伴随的复合仍是内部左伴随，再像图 8 那样把 $\bar X$ 的方块叠在 $q^*$ 的方块上方，范畴化迹对竖向粘贴的函子性一步拼出诱导公式。
+
+{{< proposition id="prop-induced-character" title="自由环转移与诱导特征标公式（CCRY）" >}}
+
+设 $q\colon A\to B$ 为生象映射，满足拉回函子 $q^*\colon\mathcal C[B]\to\mathcal C[A]$ 在 $\mathcal M=\operatorname{Mod}_{\mathcal C}(\mathrm{Pr}^{\mathrm L})$ 中为内部左伴随。
+
+1. 对 $q^*$ 的恒等方块沿横向取迹，给出一支逆向的 $\mathbb T$-等变态射，称为沿 $q$ 的**自由环转移**
+   $$
+    \operatorname{Tr}_{\mathcal C}(q^*)\colon\mathbb 1[\mathcal L B]\longrightarrow\mathbb 1[\mathcal L A].
+   $$
+
+2. 对 $A$ 上任意可对偶局部系 $X\in\mathcal C[A]$，诱导局部系 $q_!X\in\mathcal C[B]$ 仍可对偶，且其整支特征标分解为（[CCRY 定理 5.20](https://arxiv.org/pdf/2210.17364#page=63)）
+   $$
+    \chi_{q_!X}\;\simeq\;\chi_X\circ\operatorname{Tr}_{\mathcal C}(q^*)\colon
+    \mathbb 1[\mathcal L B]\xrightarrow{\;\operatorname{Tr}_{\mathcal C}(q^*)\;}\mathbb 1[\mathcal L A]\xrightarrow{\;\chi_X\;}\mathbb 1.
+   $$
+{{< /proposition >}}
+
+这里的 $\mathbb T$-等变性同样来自有向圆筒 $S^1\times[0,1]$ 绕轴的刚性旋转：黏合 $q^*$ 的恒等方块左右两条竖边后，绕轴转动同时旋转底圈 $\mathbb 1[\mathcal L B]$ 与顶圈 $\mathbb 1[\mathcal L A]$ 上的自由环参数。
+
+先拿有限群的有限维复表示（$\mathcal C=\mathsf{Vect}_{\mathbb C}$）检验内部左伴随条件并算出这支逆向转移。设 $\phi\colon H\to G$ 是有限群同态，令 $q=B\phi\colon BH\to BG$。$q$ 的同伦纤维只有有限多个连通分支，每个分支内任一点的自同构群同构于有限群 $\ker\phi$；在复数域上，沿有限群取不变量可由平均幂等元 $|\ker\phi|^{-1}\sum_{k\in\ker\phi}k$ 分裂为余不变量的直和项，有限积又是有限直和，既保小余极限又与 $\otimes_{\mathbb C}$ 交换，故 $q^*$ 确为 $\mathcal M$ 内部的左伴随。
+
+对 $H$ 的有限维表示 $X$，左 Kan 延拓给出诱导表示 $\operatorname{Ind}_\phi X=\mathbb C[G]\otimes_{\mathbb C[H]}X$：按 $x\in G$ 编号取 $|G|$ 份 $X$ 的直和，让 $h\in H$ 把第 $x$ 份的向量 $v$ 送到第 $x\phi(h)^{-1}$ 份的 $\rho_X(h)v$，平均算子 $P_H=|H|^{-1}\sum_{h\in H}h$ 便将相对张量积投到不变子空间上。左乘 $g\in G$ 与 $P_H$ 交换，在投影像上取迹等于在整个直和上取 $gP_H$ 的迹；展开求和后，只有满足 $gx\phi(h)^{-1}=x$（即 $x^{-1}gx=\phi(h)$）的项留作第 $x$ 份自身的对角块并贡献 $\chi_X(h)$。这就同时读出了自由环转移 $\operatorname{Tr}_{\mathsf{Vect}_{\mathbb C}}(q^*)\colon\mathrm{HH}_0(\mathbb C[G])\to\mathrm{HH}_0(\mathbb C[H])$ 与经典诱导特征标公式：
 $$
  \begin{aligned}
- \dim\operatorname{Hom}_G(U,V)
- &=\frac1{|G|}\sum_{g\in G}\chi_U(g^{-1})\chi_V(g)\\
- &=\langle\chi_U,\chi_V\rangle_G.
+ \operatorname{Tr}_{\mathsf{Vect}_{\mathbb C}}(q^*)\bigl([g]\bigr)
+ &=\;\frac{1}{|H|}\sum_{\substack{x\in G,\;h\in H\\ x^{-1}gx=\phi(h)}}[h],\\[.35em]
+ \chi_{\operatorname{Ind}_\phi X}(g)
+ &=\;\frac{1}{|H|}\sum_{\substack{x\in G,\;h\in H\\ x^{-1}gx=\phi(h)}}\chi_X(h).
  \end{aligned}
 $$
-有限阶复矩阵的特征值都是单位根，所以 $\chi_U(g^{-1})=\overline{\chi_U(g)}$。若 $U,V$ 都不可约，Schur 引理说左边在两者同构时为 $1$，不同构时为 $0$。这就得到了[不可约特征标的正交性](https://arxiv.org/pdf/0901.0827#page=37)。
 
-带着这个内积再看诱导公式。固定 $h$，若 $\phi(h)$ 与 $g$ 共轭，满足 $x^{-1}gx=\phi(h)$ 的 $x$ 恰有 $|C_G(g)|$ 个。把求和按 $H$ 的共轭类整理，得到
-$$
- \frac{\chi_{\operatorname{Ind}_\phi X}(g)}{|C_G(g)|}
- =\sum_{[h]\,:\,[\phi(h)]=[g]}
- \frac{\chi_X(h)}{|C_H(h)|}.
-$$
-把映到同一共轭类的各项按权重相加，得到的正是带权的诱导特征标值。要同 $G$ 上的 $\chi_V$ 作内积，先把上式两边取复共轭，再乘 $\chi_V(g)$，对 $[g]$ 求和。右边每个 $[h]$ 只出现一次，乘上的恰是 $\chi_V(\phi(h))$。这便得到 Frobenius 互反公式
-$$
- \langle\chi_{\operatorname{Ind}_\phi X},\chi_V\rangle_G
- =\langle\chi_X,\chi_{\operatorname{Res}_\phi V}\rangle_H .
-$$
+代进两个极端情形，分母里的群阶与环路提升的几何分工便一目了然：
 
-回到开头。$S_3$ 三个共轭类的大小是 $1,3,2$。由 $\chi_W=(2,0,-1)$ 得到
-$$
- \langle\chi_W,\chi_W\rangle=\frac{4+0+2}{6}=1.
-$$
-由 [Maschke 定理](https://arxiv.org/pdf/0901.0827#page=33)，有限群的有限维复表示能分解成不可约表示的直和。若 $W$ 能分成两个非零子表示的直和，投影到这两项的等变自同态就线性无关，这会使自同态空间的维数至少为 $2$，与上式矛盾。因此 $W$ 不可约。现在只用 $\chi_V=(3,1,0)$ 就能算回
-$$
- \langle\chi_L,\chi_V\rangle=\frac{3+3+0}{6}=1,\qquad
- \langle\chi_W,\chi_V\rangle=\frac{6+0+0}{6}=1.
-$$
-一份常值直线和一份零和平面的维数相加，正好是 $\chi_V(e)=3$。我们从三个数读回了 $V\simeq L\oplus W$。
+- **推向单点与共轭类权重**：取终同态 $G\to\{1\}$（$q\colon BG\to\ast$），诱导把表示 $Z$ 送到不变量 $Z_G\cong Z^G$，底空间只剩唯一常值环，上式化为 $\dim_{\mathbb C}Z^G=|G|^{-1}\sum_{g\in G}\chi_Z(g)=\sum_{[g]}\chi_Z(g)/|C_G(g)|$——每个共轭类的权重恰好是自由环自同构群 $C_G(g)$ 阶数的倒数（再令 $Z=U^\vee\otimes V$ 即收回经典特征标内积 $\dim_{\mathbb C}\operatorname{Hom}_G(U,V)=|G|^{-1}\sum_{g\in G}\overline{\chi_U(g)}\chi_V(g)$）。
 
-## 从重数回到对象 {#multiplicities}
-
-对普通有限维复表示，知道每一个不可约表示的重数，就知道了这个表示的同构类。在 Gestalten 里，表示本身也可以随测试环变化。这时，什么对象扮演重数空间的角色？
-
-前面取 $\chi_G$ 只用了对偶。现在要取直和、作平均，还得给出复线性结构。令 $\Lambda=i_1\mathsf{Vect}_{\mathbb C}$，这里用的是所有普通复向量空间。只看带有指定映射 $\Lambda\to R$ 的测试环。以下用下标 $\Lambda$ 表示换到这个基底上，幂和积都在 $\operatorname{Gest}(\Lambda)$ 上取。
-
-把复向量空间 $U$ 在 $R_1$ 里的像记作 $U_R$。选定这个基底后，$R_1$ 就是一个普通复线性范畴。事实上，固定 $Z\in R_1$，保余极限的函子 $U\mapsto U_R\otimes Z$ 有右伴随 $[Z,-]$，故
-$$
- \operatorname{Map}_{R_1}(Z,X)
- \simeq\operatorname{Map}_{\mathsf{Vect}_{\mathbb C}}
- (\mathbb C,[Z,X]).
-$$
-右边是一个普通向量空间的底层集合，复合对两个变量分别线性。特别地，$R_0=\operatorname{End}_{R_1}(\mathbb 1)$ 是交换复代数。
-
-从每个不可约复表示的同构类里选一个代表，组成有限集 $I$。给定 $R_1$ 中带 $G$ 作用的可对偶对象 $X$，对每个 $U\in I$，定义相应的**重数对象**
-$$
- M_U(X)=(U_R^\vee\otimes X)^G.
-$$
-这里取的是对角作用下的不变量。可表现范畴里的幂等元都能分裂，因而仍可取平均幂等元的像。把幂等元与它的对偶同时分裂，便知可对偶对象的收缩项仍可对偶。换测试环时，这个分裂会保留下来，因而取 $M_U$ 也与换底相容。
-
-现在来验算求值映射
-$$
- \bigoplus_{U\in I}U_R\otimes M_U(X)\longrightarrow X.
-$$
-先用 $\operatorname{Hom}_{R_1}(Z,-)$ 检验每个重数对象。把对偶移到映射的另一边，再取不变量，就有
-$$
- \operatorname{Hom}_{R_1}(Z,M_U(X))
- \cong\operatorname{Hom}_G
- \bigl(U,\operatorname{Hom}_{R_1}(Z,X)\bigr).
-$$
-因此，把 $\operatorname{Hom}_{R_1}(Z,-)$ 作用在整个求值映射上，得到的正是普通复表示 $\operatorname{Hom}_{R_1}(Z,X)$ 按不可约表示的分解。即使这个向量空间是无限维的，每个向量也都落在它的有限轨道张成的有限维子表示里。对每个 $Z$ 都得到同构，所以求值映射本身就是同构。
-
-反过来，从任意一族可对偶对象 $N_U$ 作出 $\bigoplus_U U_R\otimes N_U$，再取第 $V$ 个重数对象，Schur 引理只留下 $N_V$。
-
-这两个构造都与换测试环相容，取群胚核后便有相对 Gestalten 的等价
-$$
- \boxed{\quad(\mathfrak D_\Lambda)^{BG}
- \simeq\prod_{U\in I}\mathfrak D_\Lambda.\quad}
-$$
-左边给出一个带 $G$ 作用的可对偶对象，右边给出一族不带群作用的可对偶对象。比如 $R=\Lambda$ 时，$M_U(X)$ 就是通常的重数空间 $\operatorname{Hom}_G(U,X)$。
-
-## 特征标表的两组坐标 {#character-coordinates}
-
-从刚才那个等价的两边出发，可以把同一个函数环算两次。记 $\mathcal O_G$ 为从 $(\mathfrak D_\Lambda)^{BG}$ 到 $\mathbb A^1_{0,\Lambda}$ 的相对标量函数环。具体说来，这样一个函数给每个 $X$ 指定一个 $R_0$ 中的值，随 $\Lambda$ 上的测试环映射自然变化。
-
-先看左边。用第一篇带标记的配边范畴 $\mathcal B(BG)$，再换到基底 $\Lambda$ 上，得到表示环
-$$
- A_G=\Lambda\sqcup i_1\mathcal P(\mathcal B(BG)).
-$$
-由于 $i_1$ 是全忠实左伴随，保持余积，第一层就是[复向量空间值的预层范畴](https://animarium.org/gestalten.pdf#page=8)
-$$
- \begin{aligned}
- (A_G)_1
- &\simeq\mathsf{Vect}_{\mathbb C}\otimes\mathcal P(\mathcal B(BG))\\
- &\simeq\operatorname{Fun}\bigl(\mathcal B(BG)^{\mathrm{op}},
- \mathsf{Vect}_{\mathbb C}\bigr).
- \end{aligned}
-$$
-把空集所表示的预层复线性化，就得到 Day 卷积的单位。像第一篇那样在泛点处求值，再用线性 Yoneda 引理，便有
-$$
- \mathcal O_G\cong(A_G)_0
- \cong\mathbb C\bigl[\pi_0\operatorname{Map}_{\mathcal B(BG)}
- (\varnothing,\varnothing)\bigr].
-$$
-一个连通的闭配边是一个带 $BG$ 标记的有向圆。源圆的旋转群连通，取同伦商不改变连通分支，所以这种圆按 $G$ 的共轭类编号。乘法是不交并，一个闭配边恰好指定每种圆各有几个。于是
-$$
- \mathcal O_G\cong\mathbb C[x_{[g]}\mid [g]\in\pi_0\mathcal L BG],
- \qquad x_{[g]}(X)=\chi_X(g).
-$$
-方括号在这里是多项式环的记号。前面 $\mathrm{HH}_0$ 的基只取一个圆，这里还可以让许多圆同时出现。
-
-再看右边。给出一族由 $I$ 编号的可对偶对象，就是用离散生象 $I$ 代替 $BG$ 作标记。一个连通的圆只能取 $I$ 里的一种颜色 $U$。它在重数对象上的取值是 $d_U(X)=\dim M_U(X)$。所以同一计算给出 $\mathcal O_G\cong\mathbb C[d_U\mid U\in I]$。
-
-这两组变量怎样互换？对上节的直和分解取迹。利用迹对直和可加、对张量积可乘，得到第一式。再把第一式乘以 $\chi_U(g^{-1})$，对 $g$ 取平均，由正交性得到第二式。
-$$
- \begin{aligned}
- x_{[g]}&=\sum_{U\in I}\chi_U(g)\,d_U,\\
- d_U&=\frac1{|G|}\sum_{g\in G}\chi_U(g^{-1})\,x_{[g]}.
- \end{aligned}
-$$
-两组变量都自由生成整个多项式环，过渡公式又都是线性的。因而**特征标表就是这两组坐标之间的可逆线性变换**。特别地，不可约复表示和共轭类一样多，不可约特征标构成全体类函数的一组基。
-
-把第二式代回第一式，比较 $x_{[h]}$ 的系数。求和中与 $h$ 共轭的项都相同，合并后的权重正是 $1/|C_G(h)|$。左边只有 $x_{[g]}$，所以这个系数在 $[h]=[g]$ 时为 $1$，其余时候为 $0$。两边乘上 $|C_G(h)|$，再用共轭元素的中心化子等阶这一点，便得到列正交性
-$$
- \sum_{U\in I}\chi_U(g)\chi_U(h^{-1})
- =\begin{cases}
- |C_G(g)|,&[g]=[h],\\
- 0,&[g]\ne[h].
- \end{cases}
-$$
-右边正好是从环 $h$ 到环 $g$ 的同构个数。再用图 8 数闭合提升的办法算一遍。取对角子群 $\Delta G\subset G\times G$，把 $(a,b)\Delta G$ 认作 $ab^{-1}$。于是 $(g,h)$ 把编号 $x$ 送到 $gxh^{-1}$，闭合的提升恰好是那些满足 $gx=xh$ 的 $x$。这就是说，列正交公式的右边就是 $\operatorname{Ind}_{\Delta G}^{G\times G}\mathbb C$ 的特征标。
-
-还可以倒过来问，什么样的复值类函数能作特征标？类函数 $a$ 来自有限维复表示，当且仅当每个 $\langle\chi_U,a\rangle_G$ 都是非负整数。必要性已由重数公式给出。反过来，不可约特征标构成一组基，按这些重数取直和，所得表示的特征标就恰好是 $a$。比如 $S_3$ 上只在单位元取 $1$、其余地方取 $0$ 的函数，算出的平凡表示重数是 $1/6$，所以它不可能是特征标。
-
-在 $S_3$ 里，除去 $L$ 和 $W$，还有一个由置换矩阵的行列式给出的符号表示 $\varepsilon$，它的特征标是 $(1,-1,1)$。三个共轭类，三个互不同构的不可约表示，恰好列全。用图 9 的三行便可以检验任意一组三个数。
+- **子群包含与有限覆盖的闭合提升**：当 $H\subseteq G$ 为子群时，$q\colon BH\to BG$ 是一张 $[G:H]$ 叶有限覆盖，基点上方的纤维是左陪集 $G/H$。对每个 $x\in G$，满足 $x^{-1}gx\in H$ 的元素至多有一个，存在当且仅当 $gxH=xH$；同一左陪集 $xH$ 的 $|H|$ 个代表元只把 $x^{-1}gx$ 在 $H$ 内共轭，正好约去分母 $|H|$：
+  $$
+   \begin{aligned}
+   \operatorname{Tr}_{\mathsf{Vect}_{\mathbb C}}(q^*)\bigl([g]\bigr)
+   &=\;\sum_{xH\,:\,gxH=xH}[x^{-1}gx],\\[.35em]
+   \chi_{\operatorname{Ind}_H^G X}(g)
+   &=\;\sum_{xH\,:\,gxH=xH}\chi_X(x^{-1}gx).
+   \end{aligned}
+  $$
+  从叶片 $xH$ 出发把底空间上的闭路 $\gamma_g$ 提升到覆盖空间 $BH$，终点落在 $gxH$；只有首尾闭合的提升（$gxH=xH$）才成为 $\mathcal L BH$ 中的自由环并留进转移求和。
 
 <figure id="trace-fig-9" class="trace-figure">
-  <a href="/notebook/trace/zh/fig-char-coordinates/" data-trace-view="lab" aria-label="打开交互图9 · 在三个共轭类上的取值按自同构群阶数的倒数加权，再分别与三个不可约特征标配对，恢复重数">
+  <a href="/notebook/trace/zh/fig-char-lifts.svg" data-trace-view="image" aria-label="放大图9 · 对换使两条提升交换终点，只有从第三个点出发的提升闭合；恒等有三条闭合提升，三循环没有">
     <picture>
-      <source media="(max-width: 630px)" srcset="/notebook/trace/zh/compact/fig-char-coordinates.svg">
-      <img src="/notebook/trace/zh/fig-char-coordinates.svg" alt="在三个共轭类上的取值按自同构群阶数的倒数加权，再分别与三个不可约特征标配对，恢复重数" width="882" height="275" loading="lazy" decoding="async">
+      <source media="(max-width: 630px)" srcset="/notebook/trace/zh/compact/fig-char-lifts.svg">
+      <img src="/notebook/trace/zh/fig-char-lifts.svg" alt="对换使两条提升交换终点，只有从第三个点出发的提升闭合；恒等有三条闭合提升，三循环没有" width="794" height="313" loading="lazy" decoding="async">
     </picture>
   </a>
 </figure>
 
-**图 9　从特征标读回重数。** 三列依次是恒等、对换和三循环。在[交互图](/notebook/trace/zh/fig-char-coordinates/)里把开头的 $(3,1,0)$ 改成 $(1,0,0)$，比较三行算出的重数。
+**图 9　有限覆盖上的闭合提升计数。** 取 $H=\{e,(12)\}\subset S_3$ 为固定点 $3$ 的子群，借 $xH\mapsto x(3)$ 将三张陪集叶片编为 $1,2,3$。对 $H$ 的一维平凡表示 $\mathbb C$，每条闭合提升贡献 $1$，按 $e,(12),(123)$ 数出闭合提升条数，直接算回篇首的三点置换特征标 $(3,1,0)$。
 
-在 $\Lambda$ 上换测试环后，特征标仍能恢复每一个 $d_U$。可要是维数认不出重数对象呢？取带通常符号规则的超向量空间和偶线性映射，让 $G$ 平凡地作用在一条偶直线与一条奇直线的直和上。奇直线同自己交换时多出一个负号，所以这个对象的维数是 $1-1=0$。它和零对象有相同的特征标，却不同构。由两组坐标的计算，所有随 $\Lambda$ 上的测试环自然变化的标量函数都分不开这两个对象。
+最后把系数范畴从静止标量的 $\mathsf{Vect}_{\mathbb C}$ 换成谱范畴 $\mathrm{Sp}$。整数群阶 $|G|$ 在球谱 $\mathbb S$ 中不可逆，一般群同态（如 $BG\to\ast$）不再满足双伴随条件，同伦轨道与同伦不动点之间的缺口正是[开篇](/zh/notes/from-trace-to-thh/#circle-covers-and-tc)引入的 Tate 构造。但只要 $q\colon A\to B$ 是同伦纤维为有限集的**有限覆盖**（例如沿自由群同态 $F_2\to S_3$、$a\mapsto(123),b\mapsto(12)$ 在两圆楔和 $B=S^1\vee S^1$ 上拉回图 9 的那张三叶覆盖），稳定范畴中的有限积仍与有限直和一致，保持一切小余极限并与球谱张量积交换，因此 $q^*\colon\mathrm{Sp}[B]\to\mathrm{Sp}[A]$ 依然是 $\mathrm{Pr}^{\mathrm L}_{\mathrm{st}}$ 内部的左伴随，继续给出 $\mathbb T$-等变的谱自由环转移 $\operatorname{Tr}_{\mathrm{Sp}}(q^*)\colon\mathbb S[\mathcal L B]\to\mathbb S[\mathcal L A]$。
+
+在这张三叶覆盖上比较 $B=S^1\vee S^1$ 的两条闭路：常值环 $e$ 与绕生成圆 $a$ 连走三圈的 $a^3$（单值置换为 $(123)^3=e$）。两条闭路在覆盖空间上都恰好有 $3$ 条闭合提升，诱导球谱局部系 $q_!\mathbb S$ 在 $\pi_0(\mathbb S)\cong\mathbb Z$ 上算出的普通迹都是同一个整数 $3$；一旦保留参数圆上的旋转，把源圆转过三分之一圈（子群 $C_3\subset\mathbb T$），常值环 $e$ 的三条提升逐条不动，而 $a^3$ 的三条闭合提升彼此轮换过一圈 $a$，拼成一条自由的 $C_3$-轨道——送进[开篇末尾](/zh/notes/from-trace-to-thh/#circle-covers-and-tc)的 Tate 构造 $(-)^{tC_3}$ 后，自由轨道整条归零，三个不动点则在 $3$-进整数环 $\pi_0(\mathbb S^{tC_3})\cong\mathbb Z_3$ 中留下 $3\neq 0$。从矩阵对角线上的求和起步，那条首尾相接的圆周先在伸展与配边里现身，在泛维数的自同构里定下旋转，又穿过高阶方块的环面封口与局部系的换底转移，最终凭圆周自身的对称把两个在普通线性代数里毫无二致的 $3$ 分了开来。
 
 <nav class="trace-next" aria-label="合集">
   <a href="/zh/notes/from-universal-dimension-to-higher-traces/">上篇 · 从泛维数到高阶迹</a>

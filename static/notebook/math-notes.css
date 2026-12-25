@@ -22,6 +22,30 @@
   overflow-x:auto;
   overflow-y:hidden;
 }
+/* MathJax 4 can assign a zero width to a populated column when it breaks
+   an aligned equation. Let the table measure each column from its contents.
+   Only touch direct cells so nested matrices keep their own column widths. */
+.math-reader mjx-mtable[data-latex-item="{aligned}"] > mjx-table > mjx-itable > mjx-mtr > mjx-mtd {
+  width:auto !important;
+  min-width:max-content !important;
+  max-width:none !important;
+}
+.math-reader mjx-mtable[data-latex-item="{aligned}"] mjx-linebox {
+  /* The default continuation offset is outside the measured cell. */
+  left:auto !important;
+}
+/* Let the complementary pairs wrap between terms, keeping each name and
+   its braces together. WebKit treats the whole inline expression as one box. */
+@media (max-width:520px) {
+  #ex-complementary-pairs:lang(en) li mjx-container:not([display]) > mjx-math {
+    display:inline;
+    white-space:normal;
+  }
+  #ex-complementary-pairs:lang(en) li mjx-math > mjx-mrow { white-space:nowrap; }
+}
+@media (max-width:350px) {
+  #ex-complementary-pairs:lang(en) li mjx-math:has(mjx-mtext) { font-size:.88em; }
+}
 /* A formula inside a control belongs to that control. The MathJax explorer
    remains available on the surrounding text and the captions. */
 .math-reader figure :is(button,label) :is(mjx-container,mjx-container *) {

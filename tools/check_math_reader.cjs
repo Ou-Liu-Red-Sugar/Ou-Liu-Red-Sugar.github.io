@@ -45,6 +45,50 @@ async function checkGuide(page, selector, count) {
   for (const [id, visible] of rows) assert.ok(visible, 'Missing instructions above ' + id);
 }
 
+async function checkAlignedMath(browser, lang, width) {
+  const {page, errors} = await makeReader(browser, width);
+  try {
+    for (const slug of ['the-circle-in-the-trace', 'from-universal-dimension-to-higher-traces',
+      'characters-from-higher-traces', 'animation-and-animated-rings']) {
+      await page.goto(new URL('/' + lang + '/notes/' + slug + '/', base).href);
+      await page.evaluate(async () => { await MathJax.startup.promise; await document.fonts.ready; });
+      const result = await page.evaluate(() => {
+        const tables = document.querySelectorAll('.post-content mjx-mtable[data-latex-item="{aligned}"]');
+        const problems = [];
+        if (document.documentElement.scrollWidth > innerWidth + 1) problems.push('page overflow');
+        for (const [i, table] of tables.entries()) {
+          const display = table.closest('mjx-container');
+          const bounds = display.getBoundingClientRect();
+          if (display.scrollWidth > display.clientWidth + 1) problems.push([i, 'overflow']);
+          for (const row of table.querySelectorAll(':scope > mjx-table > mjx-itable > mjx-mtr')) {
+            // A whole display can fit while two columns paint on top of one another.
+            // Measure glyphs, since a nonempty MathJax cell can have zero width.
+            const previous = [];
+            for (const cell of row.children) {
+              const glyphs = [...cell.querySelectorAll('mjx-c, mjx-utext')]
+                .map(g => g.getBoundingClientRect()).filter(r => r.width && r.height);
+              for (const g of glyphs) {
+                if (g.left < bounds.left - 1 || g.right > bounds.right + 1) problems.push([i, 'clipped']);
+                if (previous.some(p => p.right > g.left + 1 && p.left < g.right - 1 &&
+                  p.bottom > g.top + 1 && p.top < g.bottom - 1)) problems.push([i, 'overlap']);
+              }
+              previous.push(...glyphs);
+            }
+          }
+        }
+        return {count:tables.length, problems};
+      });
+      const label = [lang, slug, width].join(' ');
+      assert.ok(result.count, label + ' missing aligned equations');
+      assert.deepEqual(result.problems, [], label);
+    }
+    assert.deepEqual(errors, []);
+    console.log(lang, width, 'aligned equations passed');
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkSubjects(page, lang, width) {
   const notes = '/' + lang + '/notes/';
   const bookmark = width < 600 ? 'homotopy' : 'algebra&demo=homotopy';
@@ -328,6 +372,7 @@ async function checkFigures(browser, lang) {
     for (const lang of ['zh', 'en']) {
       for (const width of [390, 1280]) await check(browser, lang, width);
       await checkFigures(browser, lang);
+      for (const width of [393, 320, 1280]) await checkAlignedMath(browser, lang, width);
     }
   } finally {
     await browser.close();
