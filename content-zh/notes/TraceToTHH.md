@@ -202,9 +202,9 @@ X \ar[r, "\Delta"'] & X \times X
 
 取 $\mathcal C=\mathsf{An}$，幂对象就是映射生象，立得
 \[
-    \operatorname{tr}(\id_X)\;\simeq\;\Map_{\mathsf{An}}(S^1,X)\;=\;\mathcal LX,
+    \operatorname{tr}(\id_X)\;\simeq\;\Map_{\mathsf{An}}(S^1,X)\;=\;\mathcal L X,
 \]
-即 $X$ 的**自由环路空间**（free loop space）；若进一步把普通态射 $f\colon X\to X$ 嵌入为正向伸展 $X\xleftarrow{\id_X}X\xrightarrow{f}X$，同一公式算出的 $\operatorname{tr}(f)\simeq X\times_{(\id_X,f),\,X\times X,\,\Delta}X$ 则是记录点 $x$ 连同回路 $f(x)\simeq x$ 的同伦不动点生象 $\mathcal L_f X$。反观集合范畴 $\mathcal C=\mathsf{Set}$ 等普通 $1$-范畴，由于映射生象都是{{< wiki "static-anima" "静止" >}}的，从连通的 $S^1$ 映入离散集合的映射恒为常值，$X^{S^1}$ 当场退化回 $X$ 本身（对有限集而言，$\ast\leftarrow X\rightarrow\ast$ 的基数 $|X|$ 恰是维数）。圆周 $S^1$ 从一开始就藏在迹的定义里，只是 $1$-范畴抹去了对角线自交处的高阶同伦，才将整座自由环路空间压扁成了单纯的点集计数。
+即 $X$ 的**自由环路空间**（free loop space）；若进一步把普通态射 $f\colon X\to X$ 嵌入为正向伸展 $X\xleftarrow{\id_X}X\xrightarrow{f}X$，同一公式算出的 $\operatorname{tr}(f)\simeq X\times_{(\id_X,f),\,X\times X,\,\Delta}X$ 则是记录点 $x$ 连同回路 $f(x)\simeq x$ 的同伦不动点生象 $\mathcal L_f X$。反观集合范畴 $\mathcal C=\mathsf{Set}$ 等普通 $1$-范畴，由于映射生象都是{{< wiki "static-anima" "静止" >}}的，从连通的 $S^1$ 映入静止生象的映射恒为常值，$X^{S^1}$ 当场退化回 $X$ 本身（对有限集而言，$\ast\leftarrow X\rightarrow\ast$ 的基数 $|X|$ 恰是维数）。圆周 $S^1$ 从一开始就藏在迹的定义里，只是 $1$-范畴抹去了对角线自交处的高阶同伦，才将整座自由环路空间压扁成了单纯的点集计数。
 
 ## 谱几何、余伸展与交换环谱的 $\mathrm{THH}$ {#cospans-and-commutative-thh}
 
@@ -315,11 +315,11 @@ X \ar[r, "\Delta"'] & X \times X
 \]
 当 $A$ 交换时，$A^{\mathrm{op}}=A$，上式与上一节由 $S^1\odot A$ 算出的结果一致。由于 $\mathrm{THH}(A)$ 完全由右模范畴 $\mathrm{Mod}_A\simeq\operatorname{Ind}(\mathrm{Perf}(A))$ 在 $\mathrm{Pr}^{\mathrm L}_{\mathrm{st}}$ 中的可对偶结构决定，只要两个结合环谱满足 $\mathrm{Mod}_A\simeq\mathrm{Mod}_B$（例如 $B=M_r(A)$ 为矩阵环谱），便直接给出 $\mathrm{THH}(A)\simeq\mathrm{THH}(B)$，即 **Morita 不变性**不假外求。
 
-与此同时，在交换情形 $S^1\odot A$ 与生象伸展 $X^{S^1}$ 中一眼可见的圆周 $S^1$，到了非交换公式 $A\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A$ 里却隐去了踪迹：不退回生成环展开任何单纯消解，单凭对称幺半范畴里的余求值与求值，这个谱身上为什么仍然自带连续的圆周 $S^1$-作用？这正是下一篇[《迹里的圆周》](/zh/notes/the-circle-in-the-trace/)要正面解开的问题；在本文余下部分，我们先承认 $\mathrm{THH}(A)$ 携带着与交换情形相容的圆周作用，看圆周自身的对称结构如何进一步引出 $\mathrm{TC}$。
+与此同时，在交换情形 $S^1\odot A$ 与生象伸展 $X^{S^1}$ 中一眼可见的圆周 $S^1$，到了非交换公式 $A\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A$ 里却隐去了踪迹：如果不借助 $A$ 的任何单纯消解，单凭对称幺半范畴里的余求值与求值，这个谱身上为什么仍然自带连续的圆周 $S^1$-作用？这正是下一篇[《迹里的圆周》](/zh/notes/the-circle-in-the-trace/)要正面解开的问题；在本文余下部分，我们先承认 $\mathrm{THH}(A)$ 携带着与交换情形相容的圆周作用，看圆周自身的对称结构如何进一步引出 $\mathrm{TC}$。
 
 ## 圆周的旋转、有限覆盖与拓扑循环同调 $\mathrm{TC}$ {#circle-covers-and-tc}
 
-走到这里，无论是生象上的 $\mathcal LX=\Map(S^1,X)$ 还是环谱上的 $\mathrm{THH}(A)$，范畴迹算出的不变量都围绕着同一个几何核心——圆周 $S^1\simeq\mathbb R/\mathbb Z$。要从 $\mathrm{THH}$ 跨向**拓扑循环同调**（Topological Cyclic Homology，$\mathrm{TC}$），只需把圆周自身拥有的两类对称性全部用足：
+走到这里，无论是生象上的 $\mathcal L X=\Map(S^1,X)$ 还是环谱上的 $\mathrm{THH}(A)$，范畴迹算出的不变量都围绕着同一个几何核心——圆周 $S^1\simeq\mathbb R/\mathbb Z$。要从 $\mathrm{THH}$ 跨向**拓扑循环同调**（Topological Cyclic Homology，$\mathrm{TC}$），只需把圆周自身拥有的两类对称性全部用足：
 1. **连续旋转**：圆周群 $S^1$ 通过平移对自身连续作用；
 2. **有限覆盖**：对每个素数 $p$（以及正整数 $n$），$p$ 倍角映射给出 $S^1$ 到自身的 $p$ 重有限覆盖，把商圆周重新等同于自身：
 \[
@@ -327,9 +327,9 @@ X \ar[r, "\Delta"'] & X \times X
 \]
 其中核 $C_p\subset S^1$ 为 $p$ 阶循环子群，覆盖的每个纤维都是由 $p$ 个点组成的自由 $C_p$-轨道。
 
-先在第二节的自由环路空间 $\mathcal LX=\Map_{\mathsf{An}}(S^1,X)$ 上看这两套结构如何配合。旋转赋予 $\mathcal LX$ 天然的 $S^1$-作用；限制到子群 $C_p\subset S^1$ 取同伦不动点时，由于 $C_p$ 在源空间 $S^1$ 上自由作用，同伦商 $S^1_{hC_p}$ 等价于拓扑商 $S^1/C_p$，从而沿同构 $S^1/C_p\cong S^1$（即把一条环路绕行 $p$ 圈：$\gamma\mapsto\gamma\circ\rho_p$）直接给出 $S^1$-等变等价
+先在第二节的自由环路空间 $\mathcal L X=\Map_{\mathsf{An}}(S^1,X)$ 上看这两套结构如何配合。旋转赋予 $\mathcal L X$ 天然的 $S^1$-作用；限制到子群 $C_p\subset S^1$ 取同伦不动点时，由于 $C_p$ 在源空间 $S^1$ 上自由作用，同伦商 $S^1_{hC_p}$ 等价于拓扑商 $S^1/C_p$，从而沿同构 $S^1/C_p\cong S^1$（即把一条环路绕行 $p$ 圈：$\gamma\mapsto\gamma\circ\rho_p$）直接给出 $S^1$-等变等价
 \[
-    \varphi_p^{\mathrm{un}}\colon\mathcal LX=\Map(S^1,X)\xrightarrow{\;\sim\;}\Map(S^1/C_p,X)\simeq(\mathcal LX)^{hC_p}.
+    \varphi_p^{\mathrm{un}}\colon\mathcal L X=\Map(S^1,X)\xrightarrow{\;\sim\;}\Map(S^1/C_p,X)\simeq(\mathcal L X)^{hC_p}.
 \]
 
 转到谱范畴中的 $\mathrm{THH}(A)$，如何把这套“沿 $p$ 重覆盖拉回”搬到代数侧？对任意带 $C_p$-作用的谱 $M$，同伦轨道 $M_{hC_p}$ 与同伦不动点 $M^{hC_p}$ 之间由范数映射 $\mathrm{Nm}_{C_p}$ 相连，其余纤维定义为 **Tate 构造**（Tate construction）

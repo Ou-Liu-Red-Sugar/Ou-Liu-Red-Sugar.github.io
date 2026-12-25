@@ -174,6 +174,13 @@
     "svg": "generated/tikzcd/3295eda477f6418b0e55619f7d239153dc342ba8.svg",
     "updated": "2026-04-24T16:09:09+00:00"
   },
+  "33f3b0953c0f1f4ff762f4d4ee31acac096f20bd": {
+    "kind": "shortcode",
+    "origin": "content\\notes\\TraceCircle.md",
+    "source": "& \\mathrm{Mor}(\\mathrm{Sp}_{\\mathbb{U}}) \\ar[dd, hook, \"\\mathrm{Mod}_{(-)}\"] \\\\\n\\mathcal{B} \\ar[ur, \"Z_A\"] \\ar[dr, \"Z_{\\mathrm{Mod}_A}\"'] & \\\\\n& \\mathrm{Pr}^{\\mathrm{L}}_{\\mathrm{st},\\mathbb{U}}",
+    "svg": "generated/tikzcd/33f3b0953c0f1f4ff762f4d4ee31acac096f20bd.svg",
+    "updated": "2026-12-25T21:27:16+08:00"
+  },
   "3d5618a535f611528905821760043ae25588743d": {
     "kind": "shortcode",
     "origin": "C:\\Users\\23980\\Documents\\Ou-Liu-Red-Sugar.github.io\\content\\notes\\gestalten\\StRing.md",
@@ -222,6 +229,13 @@
     "source": "\\mathcal C^{\\mathrm{cp}} \\ar[r,hook] \\ar[dr,hook] & \\mathcal C \\ar[r,\"F\"] \\ar[d,hook,\"\\iota\"] & \\mathcal D \\ar[d,hook,\"\\iota\"] \\\\\n& \\mathsf{Ani}(\\mathcal C) \\ar[r,\"\\mathrm{L}F\"',dashed] & \\mathsf{Ani}(\\mathcal D)",
     "svg": "generated/tikzcd/4ecb42a4af4e9fab248462d9dabdbd377f7b71aa.svg",
     "updated": "2026-12-23T13:12:31+08:00"
+  },
+  "52c21b23464b03b5ae4a53370681bb7b10c7956f": {
+    "kind": "shortcode",
+    "origin": "content\\notes\\TraceCircle.md",
+    "source": "& BH_m \\simeq B\\mathbb{T} \\ar[dl, \"B(u\\mapsto u)\"', \"\\sim\"] \\ar[dr, \"B(u\\mapsto u^m)\"'] & \\\\\nB\\mathbb{T}_{\\mathrm{bord}} & & B\\mathbb{T}_{\\mathrm{par}} \\ar[ul, dashed, bend right=30, \"s\"'] \\ar[ll, \"B(v\\mapsto v^k)\"]",
+    "svg": "generated/tikzcd/52c21b23464b03b5ae4a53370681bb7b10c7956f.svg",
+    "updated": "2026-12-25T21:27:17+08:00"
   },
   "5a4502a178abf3e311ac3667d8591fc8c6d5e2a8": {
     "kind": "shortcode",
@@ -295,10 +309,10 @@
   },
   "710dcf2a3cc036b5eeb78a58bf72b33bc562f28d": {
     "kind": "shortcode",
-    "origin": "content/notes/StableDoldKan.md",
+    "origin": "content\\notes\\StableDoldKan.md",
     "source": "\\mathrm{Ch}_{\\geq 0}(\\mathcal{A}) \\ar[r,\"\\mathrm{DK}\"] \\ar[d,\"y\"] & \\mathsf{Fun}(\\mathbb{\\Delta}^{\\mathrm{op}},\\mathcal{A}) \\ar[d,\"y\"]\\\\\n    \\mathrm{Ch}_{\\geq 0}(\\mathcal{A}') \\ar[r,\"\\mathrm{DK}\"] & \\mathsf{Fun}(\\mathbb{\\Delta}^{\\mathrm{op}},\\mathcal{A}').",
     "svg": "generated/tikzcd/710dcf2a3cc036b5eeb78a58bf72b33bc562f28d.svg",
-    "updated": "2026-12-23T13:44:06+08:00"
+    "updated": "2026-12-25T21:27:15+08:00"
   },
   "71265327568064f649e32082574c1db76778dcd3": {
     "kind": "shortcode",
@@ -306,6 +320,13 @@
     "source": "\\operatorname*{colim}_i \\mathcal{C}_i \\ar[r] \\ar[d, equal] & \\operatorname*{colim}_i \\mathsf{Ind}(\\mathcal{C}_i)^{\\aleph_1} \\ar[r] \\ar[d, \"\\simeq\"] & \\operatorname*{colim}_i \\mathsf{Calk}(\\mathcal{C}_i) \\ar[d] \\\\\n        \\mathcal{C} \\ar[r] & \\mathsf{Ind}(\\mathcal{C})^{\\aleph_1} \\ar[r] & \\mathsf{Calk}(\\mathcal{C}).",
     "svg": "generated/tikzcd/71265327568064f649e32082574c1db76778dcd3.svg",
     "updated": "2026-04-24T23:10:14+02:00"
+  },
+  "7145242c0fae2ccc866e0d40a90ad888e723f84e": {
+    "kind": "shortcode",
+    "origin": "content\\notes\\TraceCharacters.md",
+    "source": "\\text{\\usefont{U}{bbold}{m}{n}1} \\\\\n\\text{\\usefont{U}{bbold}{m}{n}1}[\\mathcal{L} A] \\ar[u, \"\\chi_X\"'] \\\\\n\\text{\\usefont{U}{bbold}{m}{n}1}[\\mathcal{L} B] \\ar[u, \"\\operatorname{Tr}_{\\mathcal{C}}(q^*)\"'] \\ar[uu, start anchor=east, bend right=55, \"\\chi_{q_! X}\"']",
+    "svg": "generated/tikzcd/7145242c0fae2ccc866e0d40a90ad888e723f84e.svg",
+    "updated": "2026-12-25T21:27:18+08:00"
   },
   "71a49eb731c3feb6eb50ddc8a1f80ad03601c895": {
     "kind": "shortcode",
@@ -320,6 +341,13 @@
     "source": "\\mathsf{CAlg}(A_{n+1}) \\ar[r,\"\\operatorname{Spec}_{n+1}\"]\\ar[d,\"g^*_n\"'] & \\mathsf{CAlg}(A_{n+2}) \\ar[r]\\ar[d,\"g^*_{n+1}\"'] & \\cdots \\ar[r] & \\mathsf{StRing}_{A/} \\ar[d,\"g^*\"]\\\\\n\\mathsf{CAlg}(C_{n+1}) \\ar[r,\"\\operatorname{Spec}_{n+1}\"] & \\mathsf{CAlg}(C_{n+2}) \\ar[r] & \\cdots \\ar[r] & \\mathsf{StRing}_{C/}",
     "svg": "generated/tikzcd/7346fe87e1f527c189eb7833edc561fa8f40754e.svg",
     "updated": "2026-02-21T11:05:51+01:00"
+  },
+  "742db54716406545db0edfda06ff07693efa7871": {
+    "kind": "shortcode",
+    "origin": "content\\notes\\TraceCircle.md",
+    "source": "\\mathcal{B} \\ar[r, hook, \"y\"] \\ar[dr, \"Z\"'] & \\mathcal{P}(\\mathcal{B}) \\ar[d, dashed, \"\\exists!\"] \\\\\n& R_1",
+    "svg": "generated/tikzcd/742db54716406545db0edfda06ff07693efa7871.svg",
+    "updated": "2026-12-25T21:27:19+08:00"
   },
   "7582efb494eea0e3e1973fba33d4d21b98e26552": {
     "kind": "shortcode",
@@ -412,6 +440,13 @@
     "svg": "generated/tikzcd/8e4d8ac8d740d53d1dae8895e954f05474c8db65.svg",
     "updated": "2026-04-24T23:10:14+02:00"
   },
+  "920f6ee605e5e1f1529d16eb5f91fd11080d193d": {
+    "kind": "shortcode",
+    "origin": "content\\notes\\TraceCharacters.md",
+    "source": "\\mathcal{C} \\ar[r, \"\\mathrm{id}_{\\mathcal{C}}\"] & \\mathcal{C} \\\\\n\\mathcal{C}[A] \\ar[u, \"\\bar{X}\"] \\ar[r, \"\\mathrm{id}_{\\mathcal{C}[A]}\"] & \\mathcal{C}[A] \\ar[u, \"\\bar{X}\"'] \\\\\n\\mathcal{C}[B] \\ar[u, \"q^*\"] \\ar[r, \"\\mathrm{id}_{\\mathcal{C}[B]}\"'] \\ar[uu, bend left=48, \"\\overline{q_! X}\"] & \\mathcal{C}[B] \\ar[u, \"q^*\"']",
+    "svg": "generated/tikzcd/920f6ee605e5e1f1529d16eb5f91fd11080d193d.svg",
+    "updated": "2026-12-25T21:27:20+08:00"
+  },
   "9e416ff9a4a37aa6de8ac139f12bbc4602a6a66f": {
     "kind": "shortcode",
     "origin": "/sessions/laughing-gifted-lovelace/mnt/Ou-Liu-Red-Sugar.github.io/content/notes/SixFunctor.md",
@@ -496,12 +531,33 @@
     "svg": "generated/tikzcd/b70596f417b0623ba85cbff8544714f95f86532f.svg",
     "updated": "2026-04-24T23:10:14+02:00"
   },
+  "b78862c9c5cc9bd0222d3d687d1b0d70cb318b87": {
+    "kind": "shortcode",
+    "origin": "content\\notes\\HigherTraces.md",
+    "source": "\\mathcal{L}^j\\mathfrak{D}_j \\ar[r, \"\\mathcal{L}^{j-1}\\tau_j\"] \\ar[d, hook] & \\mathcal{L}^{j-1}\\mathfrak{D}_{j-1} \\ar[d, hook] & \\\\\n\\mathfrak{U}_j \\ar[r, \"\\operatorname{pr}_2\"] \\ar[d, hook, \"\\operatorname{pr}_1\"'] \\ar[dr, phantom, very near start, \"\\lrcorner\"] & \\mathfrak{U}_{j-1} \\ar[d, hook] \\ar[r, \"T_{j-1}\"] & \\mathbb{A}^1_0 \\\\\n\\mathcal{L}^j E_j \\ar[r, \"\\mathcal{L}^{j-1} t_j\"'] & \\mathcal{L}^{j-1} V_{j-1} &",
+    "svg": "generated/tikzcd/b78862c9c5cc9bd0222d3d687d1b0d70cb318b87.svg",
+    "updated": "2026-12-25T21:27:21+08:00"
+  },
   "beab128b413de730c8b585712b584e890ef7d05d": {
     "kind": "shortcode",
     "origin": "/sessions/laughing-gifted-lovelace/mnt/Ou-Liu-Red-Sugar.github.io/content/notes/SixFunctor.md",
     "source": "& Y \\ar[dl] \\ar[dr] & \\\\\n  X & Y'' \\ar[u, \"a\"] \\ar[d, \"b\"'] & Z \\\\\n  & Y' \\ar[ul] \\ar[ur] &",
     "svg": "generated/tikzcd/beab128b413de730c8b585712b584e890ef7d05d.svg",
     "updated": "2026-04-24T19:47:56+00:00"
+  },
+  "c0c03429c839423ffecae63bb95f597a57deef94": {
+    "kind": "shortcode",
+    "origin": "content\\notes\\HigherTraces.md",
+    "source": "\\mathfrak{U}_2 \\ar[r, \"\\operatorname{pr}_2\"] \\ar[d, hook, \"\\operatorname{pr}_1\"'] \\ar[dr, phantom, very near start, \"\\lrcorner\"] & \\mathcal{L}\\mathfrak{D} \\ar[d, hook] \\ar[r, \"t_1\"] & \\mathbb{A}^1_0 \\\\\n\\mathcal{L}^2 E_2 \\ar[r, \"\\mathcal{L} t_2\"'] & \\mathcal{L} V_1 &",
+    "svg": "generated/tikzcd/c0c03429c839423ffecae63bb95f597a57deef94.svg",
+    "updated": "2026-12-25T21:27:22+08:00"
+  },
+  "c3bb89bd6f5370629dd5f5d473e4fd415b87ff21": {
+    "kind": "shortcode",
+    "origin": "content\\notes\\TraceCharacters.md",
+    "source": "\\mathcal{C} \\ar[r, \"p^*\"] \\ar[dr, \"q^*\"'] & \\mathcal{C}[A] \\ar[r, \"\\Delta_!\"] \\ar[d, \"\\mathrm{pr}_1^*\"'] & \\mathcal{C}[A\\times A] \\ar[d, \"\\Delta^*\"] \\\\\n& \\mathcal{C}[\\mathcal{L} A] \\ar[r, \"\\mathrm{pr}_{2!}\"'] \\ar[dr, \"q_!\"'] & \\mathcal{C}[A] \\ar[d, \"p_!\"] \\\\\n& & \\mathcal{C}",
+    "svg": "generated/tikzcd/c3bb89bd6f5370629dd5f5d473e4fd415b87ff21.svg",
+    "updated": "2026-12-25T21:27:23+08:00"
   },
   "c4ed88c195598c6d2a2de095a8d47e327bd618ba": {
     "kind": "shortcode",
@@ -614,5 +670,12 @@
     "source": "0 \\ar[r] & x_{0,1} \\ar[r] \\ar[d] & \\cdots \\ar[r] & x_{0,n-1} \\ar[r] \\ar[d] & x_{0,n} \\ar[d] \\\\\n    & 0 \\ar[r] & \\cdots \\ar[r] & x_{1,n-1} \\ar[r] \\ar[d] & x_{1,n} \\ar[d] \\\\\n    && \\ddots & \\vdots \\ar[d] & \\vdots \\ar[d] \\\\\n    &&& 0 \\ar[r] & x_{n-1,n} \\ar[d] \\\\\n    &&&& 0",
     "svg": "generated/tikzcd/f5acf0960d0d82e3ed5bc53d0642cd0629fe06c8.svg",
     "updated": "2026-04-24T23:10:14+02:00"
+  },
+  "f64dd70bb88ef7b63547651d05b98461744ba50b": {
+    "kind": "shortcode",
+    "origin": "content\\notes\\TraceCircle.md",
+    "source": "& \\mathrm{Sp}_{\\mathbb{U}}^{\\simeq} \\\\\nB\\mathbb{T} \\ar[ur, \"\\int_{S^1} A\"] \\ar[dr, \"\\dim_{\\mathcal{M}}(\\mathrm{Mod}_A)\"'] & \\\\\n& \\operatorname{Map}_{\\mathcal{M}}(\\mathrm{Sp}_{\\mathbb{U}},\\mathrm{Sp}_{\\mathbb{U}}) \\ar[uu, \"\\sim\", \"H\\mapsto H(\\mathbb{S})\"']",
+    "svg": "generated/tikzcd/f64dd70bb88ef7b63547651d05b98461744ba50b.svg",
+    "updated": "2026-12-25T21:27:24+08:00"
   }
 }

@@ -2,7 +2,7 @@
 <title>双层松交换方块沿横向取迹：逐块横向取迹再竖向复合，等价于对合成方块在基点纤维上沿对偶闭环取迹。</title>
 <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif}</style>
 <rect x="0.7" y="0.7" width="530.6" height="794.6" rx="10" fill="#ffffff" stroke="#cfdbdf"/>
-<text x="152" y="26" font-size="16" fill="#172f49" font-weight="600" text-anchor="middle" dy=".35em">两块松方块竖向接合</text>
+<text x="152" y="26" font-size="16" fill="#172f49" font-weight="600" text-anchor="middle" dy=".35em">两块松方块竖向粘贴</text>
 <text x="442" y="26" font-size="16" fill="#172f49" font-weight="600" text-anchor="middle" dy=".35em">逐块沿横向取迹</text>
 <g class="math" role="img" aria-label="\mathcal{C}" fill="#172f49" stroke="#172f49" stroke-width=".12" stroke-linejoin="round" transform="translate(52.409 66.193) scale(2.1500) translate(-76.8319 -55.7410)">
 <defs>

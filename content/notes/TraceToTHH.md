@@ -201,9 +201,9 @@ In $\mathsf{An}$, the circle $S^1$ is the pushout $S^1\simeq\ast\sqcup_{\ast\sqc
 
 Taking $\mathcal C=\mathsf{An}$, cotensors are mapping anima, so we immediately obtain the **free loop space**
 \[
-    \operatorname{tr}(\id_X)\;\simeq\;\Map_{\mathsf{An}}(S^1,X)\;=\;\mathcal LX,
+    \operatorname{tr}(\id_X)\;\simeq\;\Map_{\mathsf{An}}(S^1,X)\;=\;\mathcal L X,
 \]
-and embedding an ordinary morphism $f\colon X\to X$ as the forward span $X\xleftarrow{\id_X}X\xrightarrow{f}X$ yields the homotopy fixed-point anima $\operatorname{tr}(f)\simeq X\times_{(\id_X,f),\,X\times X,\,\Delta}X=\mathcal L_f X$. By contrast, in an ordinary $1$-category such as $\mathcal C=\mathsf{Set}$, the mapping animae are {{< wiki "static-anima" "static" >}}, so every map out of the connected anima $S^1$ is constant and $X^{S^1}$ collapses back to $X$ (whose cardinality $|X|$ on finite sets recovers dimension). The circle $S^1$ was present in categorical trace all along; $1$-categories simply truncated away the higher self-homotopies along the diagonal.
+and embedding an ordinary morphism $f\colon X\to X$ as the forward span $X\xleftarrow{\id_X}X\xrightarrow{f}X$ yields the homotopy fixed-point anima $\operatorname{tr}(f)\simeq X\times_{(\id_X,f),\,X\times X,\,\Delta}X=\mathcal L_f X$. By contrast, in an ordinary $1$-category such as $\mathcal C=\mathsf{Set}$, the mapping anima are {{< wiki "static-anima" "static" >}}, so every map out of the connected anima $S^1$ is constant and $X^{S^1}$ collapses back to $X$ (whose cardinality $|X|$ on finite sets recovers dimension). The circle $S^1$ was present in categorical trace all along; $1$-categories simply truncated away the higher self-homotopies along the diagonal.
 
 ## Spectral geometry, cospans, and commutative $\mathrm{THH}$ {#cospans-and-commutative-thh}
 
@@ -314,11 +314,11 @@ Applying {{< thmref "def-categorical-trace" >}} directly to $\mathrm{Mod}_A$ in 
 \]
 When $A$ is commutative, $A^{\mathrm{op}}=A$ recovers the formula $A\otimes_{A\otimes_{\mathbb S}A}A$ from $S^1\odot A$. Moreover, because $\mathrm{THH}(A)$ depends solely on the dualisable module category $\mathrm{Mod}_A\simeq\operatorname{Ind}(\mathrm{Perf}(A))$ inside $\mathrm{Pr}^{\mathrm L}_{\mathrm{st}}$, any equivalence $\mathrm{Mod}_A\simeq\mathrm{Mod}_B$ (such as for a matrix ring spectrum $B=M_r(A)$) immediately induces $\mathrm{THH}(A)\simeq\mathrm{THH}(B)$—giving **Morita invariance** directly from the definition.
 
-At the same time, the circle $S^1$ that stood in plain sight in $S^1\odot A$ and in the span trace $X^{S^1}$ is no longer visible in $A\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A$: without falling back on any simplicial bar resolution of the ring $A$, why does coevaluation and evaluation alone still endow $\mathrm{THH}(A)$ with a continuous $S^1$-action? That question opens the next note, [The Circle in the Trace](/en/notes/the-circle-in-the-trace/); for the remainder of this opening note we take that compatible $S^1$-action on $\mathrm{THH}(A)$ as given and see how the symmetries of the circle itself lead on to $\mathrm{TC}$.
+At the same time, the circle $S^1$ that stood in plain sight in $S^1\odot A$ and in the span trace $X^{S^1}$ is no longer visible in $A\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A$: without falling back on any simplicial resolution of the ring $A$, why does coevaluation and evaluation alone still endow $\mathrm{THH}(A)$ with a continuous $S^1$-action? That question opens the next note, [The Circle in the Trace](/en/notes/the-circle-in-the-trace/); for the remainder of this opening note we take that compatible $S^1$-action on $\mathrm{THH}(A)$ as given and see how the symmetries of the circle itself lead on to $\mathrm{TC}$.
 
 ## Rotations and finite covers of the circle: Topological Cyclic Homology $\mathrm{TC}$ {#circle-covers-and-tc}
 
-Across both anima ($\mathcal LX=\Map(S^1,X)$) and ring spectra ($\mathrm{THH}(A)$), categorical trace revolves around one geometric object: the circle $S^1\simeq\mathbb R/\mathbb Z$. Passing from $\mathrm{THH}$ to **Topological Cyclic Homology** ($\mathrm{TC}$) amounts to exploiting both families of self-symmetries of $S^1$:
+Across both anima ($\mathcal L X=\Map(S^1,X)$) and ring spectra ($\mathrm{THH}(A)$), categorical trace revolves around one geometric object: the circle $S^1\simeq\mathbb R/\mathbb Z$. Passing from $\mathrm{THH}$ to **Topological Cyclic Homology** ($\mathrm{TC}$) amounts to exploiting both families of self-symmetries of $S^1$:
 1. **continuous rotations**, via the translation action of the circle group $S^1$ on itself;
 2. **finite covers**: for every prime $p$ (and integer $n\ge 1$), the $p$-fold power map gives a $p$-sheeted finite covering of $S^1$ over itself, identifying the quotient back with $S^1$:
 \[
@@ -326,9 +326,9 @@ Across both anima ($\mathcal LX=\Map(S^1,X)$) and ring spectra ($\mathrm{THH}(A)
 \]
 with kernel the cyclic subgroup $C_p\subset S^1$ of order $p$, so that each fibre is a free $C_p$-orbit of $p$ points.
 
-On the free loop space $\mathcal LX=\Map_{\mathsf{An}}(S^1,X)$ of the second section, these two symmetries interact transparently. Rotations give $\mathcal LX$ an $S^1$-action; when taking homotopy fixed points under $C_p\subset S^1$, freeness of the $C_p$-action on $S^1$ identifies the homotopy quotient $S^1_{hC_p}$ with $S^1/C_p$, so pulling loops back along $S^1/C_p\cong S^1$ (winding a loop $p$ times via $\gamma\mapsto\gamma\circ\rho_p$) produces an $S^1$-equivariant equivalence
+On the free loop space $\mathcal L X=\Map_{\mathsf{An}}(S^1,X)$ of the second section, these two symmetries interact transparently. Rotations give $\mathcal L X$ an $S^1$-action; when taking homotopy fixed points under $C_p\subset S^1$, freeness of the $C_p$-action on $S^1$ identifies the homotopy quotient $S^1_{hC_p}$ with $S^1/C_p$, so pulling loops back along $S^1/C_p\cong S^1$ (winding a loop $p$ times via $\gamma\mapsto\gamma\circ\rho_p$) produces an $S^1$-equivariant equivalence
 \[
-    \varphi_p^{\mathrm{un}}\colon\mathcal LX=\Map(S^1,X)\xrightarrow{\;\sim\;}\Map(S^1/C_p,X)\simeq(\mathcal LX)^{hC_p}.
+    \varphi_p^{\mathrm{un}}\colon\mathcal L X=\Map(S^1,X)\xrightarrow{\;\sim\;}\Map(S^1/C_p,X)\simeq(\mathcal L X)^{hC_p}.
 \]
 
 How does pulling back along the $p$-fold cover translate to $\mathrm{THH}(A)$ in spectra? For any spectrum $M$ with a $C_p$-action, homotopy orbits $M_{hC_p}$ and homotopy fixed points $M^{hC_p}$ are linked by the norm map $\mathrm{Nm}_{C_p}$, whose cofibre defines the **Tate construction**:

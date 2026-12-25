@@ -1219,7 +1219,7 @@ function draw(){
  $('normal').setAttribute('aria-pressed',!flip?'true':'false');
  $('swap').setAttribute('aria-pressed',flip?'true':'false');
  $('swap').disabled=iszero;
- const text=iszero?'Zero has no inverse. The lax square still gives the zero map of the line, with second trace 0.':val==='1'?'The edges and comparison are identities. Set the comparison to −1. Which arrow changes?':val==='-1'?'The same edges now give double trace −1. Swapping axes takes the inverse, still −1.':flip?'We now compare green to blue. Reversing the comparison replaces 2 by one half.':'From blue to green the map multiplies by 2. Swapping axes exchanges the paths.';
+ const text=iszero?'Zero has no inverse, so the axes cannot be swapped; the four-step formula still gives the zero map on the line, with double trace 0.':val==='1'?(flip?'Swapping axes compares green to blue; the inverse of 1 is still 1, keeping the double trace at 1.':'All four edges and the central comparison are identities (×1), giving the identity on the line and double trace 1.'):val==='-1'?(flip?'Swapping axes inverts the comparison; the reciprocal of −1 is still −1, so the double trace stays −1.':'With the same four identity edges, setting the comparison to −1 flips the induced operator and double trace to −1.'):flip?'Swapping axes now compares green to blue, inverting ×2 into ×1/2 and changing the double trace to 1/2.':'In the original axis order, comparing blue to green multiplies by 2 and gives double trace 2.';
  $('compare').textContent=text;
 }
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{val=b.dataset.v;draw()});

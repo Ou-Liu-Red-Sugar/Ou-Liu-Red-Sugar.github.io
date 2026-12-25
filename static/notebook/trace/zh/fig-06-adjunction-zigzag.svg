@@ -144,8 +144,8 @@
 </g>
 </g>
 <rect x="6" y="242" width="244" height="46" rx="6" fill="#eef5fa"/>
-<text x="128" y="257" font-size="12.8" fill="#172f49" text-anchor="middle" dy=".35em">上下并排：一态射横向复合</text>
-<text x="128" y="275" font-size="12.8" fill="#4d6474" text-anchor="middle" dy=".35em">从左到右：二态射纵向复合</text></g>
+<text x="128" y="257" font-size="12.8" fill="#172f49" text-anchor="middle" dy=".35em">上下并排：一态射复合</text>
+<text x="128" y="275" font-size="12.8" fill="#4d6474" text-anchor="middle" dy=".35em">从左到右：二态射复合</text></g>
 <path d="M255.0 136.0 L307.8 136.0" stroke="#1b507f" stroke-width="1.85" fill="none" stroke-linecap="round"/><g transform="translate(313.00 136.00) rotate(0.0) scale(1.05)"><path d="M0 0 L-9.4 -4.4 L-7.4 0 L-9.4 4.4 Z" fill="#1b507f"/></g>
 <g class="math" role="img" aria-label="u\dashv u^R" fill="#1b507f" stroke="#1b507f" stroke-width=".12" stroke-linejoin="round" transform="translate(261.071 105.210) scale(1.6000) translate(-77.0012 -54.3861)">
 <defs>
@@ -253,7 +253,7 @@
 </g>
 </g>
 <text x="602" y="158" font-size="13.2" fill="#4d6474" text-anchor="middle" dy=".35em">再拉直外层</text>
-<g transform="translate(636 0)"><text x="126" y="22" font-size="16" fill="#172f49" font-weight="600" text-anchor="middle" dy=".35em">两股一并拉直为恒等</text>
+<g transform="translate(636 0)"><text x="126" y="22" font-size="16" fill="#172f49" font-weight="600" text-anchor="middle" dy=".35em">两弦一并拉直为恒等</text>
 <g transform="translate(0 44)">
 <rect x="28" y="38" width="196" height="110" rx="8" fill="#f7fbf9" stroke="#d7e8e2" stroke-width="1.1"/>
 <path d="M36 70 L216 70" stroke="#106f65" stroke-width="2.9" fill="none" stroke-linecap="round"/>
