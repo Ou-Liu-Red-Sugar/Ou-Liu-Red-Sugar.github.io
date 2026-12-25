@@ -50,7 +50,7 @@ $$
 
 不妨把问题再往前推一步。任给一个对称幺半范畴 $(\mathcal C,\otimes,\mathbb 1)$ 与其中的可对偶对象 $X$，定义恒等态射的迹 $\dim_{\mathcal C}(X)=\operatorname{tr}(\mathrm{id}_X)$ 从头到尾只用到了张量积、对称交换与对偶配对，并未出现过圆周 $S^1$。单凭“取迹”这项运算本身，能不能反过来把圆周还原出来？
 
-倘若只盯着某一个固定的范畴 $\mathcal C$，这条路立刻会碰壁。取普通有理向量空间范畴 $\mathcal C=\mathsf{Vect}_{\mathbb Q}$，张量单位 $\mathbb Q$ 的自同态生象只是<strong>[静止生象](/zh/wiki/static-anima/)</strong> $\mathbb Q$（高阶同伦群全消失的生象）；二维平面 $\mathbb Q^2$ 代入迹公式算出数字 $2$，它的自同构空间只剩单点，不可能再从单个输出结果 $2$ 里把圆周 $S^1$ 找回来。反过来，若只盯着 $\mathsf{Span}(\mathsf{An})$，那里每个对象碰巧自对偶（$X^\vee=X$），算出的 $\mathcal L X$ 除旋转外还可以整条倒着走，很难分清哪些对称来自迹公式本身、哪些只是伸展范畴附赠的偶然对称。
+倘若只盯着某一个固定的范畴 $\mathcal C$，这条路立刻会碰壁。取普通有理向量空间范畴 $\mathcal C=\mathsf{Vect}_{\mathbb Q}$，张量单位 $\mathbb Q$ 的自同态生象只是<strong>[静止生象](/zh/wiki/static-anima/)</strong> $\mathbb Q$（高阶同伦群全平凡的生象）；二维平面 $\mathbb Q^2$ 代入迹公式算出数字 $2$，它的自同构空间只剩单点，不可能再从单个输出结果 $2$ 里把圆周 $S^1$ 找回来。反过来，若只盯着 $\mathsf{Span}(\mathsf{An})$，那里每个对象碰巧自对偶（$X^\vee=X$），算出的 $\mathcal L X$ 除旋转外还可以整条倒着走，很难分清哪些对称来自迹公式本身、哪些只是伸展范畴附赠的偶然对称。
 
 既然单看某一次求值的结果既可能把对称抹平、又可能混入额外的偶然对称，我们就应该直接考察“取恒等态射的迹”这项**自然操作本身**。因为任何对称幺半函子 $\mathcal C\to\mathcal D$ 都保持可对偶对象，也把 $\mathcal C$ 中张量单位的自同态送到 $\mathcal D$ 中张量单位的自同态，我们在全体小对称幺半范畴（态射取对称幺半函子；大范畴届时换到更大宇宙处理，见[后文](#rotation)）上得到两个取值于生象范畴 $\mathsf{An}$ 的函子
 $$
@@ -78,7 +78,7 @@ $$
 
 ## 同时分类 $F$ 与 $G$：从层级差引出 Gestalten {#gestalten-from-level-gap}
 
-要算出整座映射生象 $\operatorname{Nat}(F,G)$，干脆的办法是看 $F$ 和 $G$ 这两个函子各自怎样被分类——用范畴论的话说，能不能为 $F$ 和 $G$ 分别找到表示对象，再用 Yoneda 引理把它们之间的自然变换直接读出来？
+要算出映射生象 $\operatorname{Nat}(F,G)$，可以直接看 $F$ 和 $G$ 这两个函子各自怎样被分类——用范畴论的话说，能不能为 $F$ 和 $G$ 分别找到表示对象，再用 Yoneda 引理把它们之间的自然变换直接读出来？
 
 一旦把 $F$ 和 $G$ 摆在一起找表示对象，一道**范畴层级差**立刻显现出来：
 
@@ -86,7 +86,7 @@ $$
 
 - 函子 $G(\mathcal C)=\operatorname{Map}_{\mathcal C}(\mathbb 1,\mathbb 1)$ 只在张量单位的自同态生象（一个带复合乘法的交换幺半生象）里挑出一个**标量点**，它探测的是低一级的第 $0$ 层生象结构。
 
-在普通代数几何里，挑一个几何点或者挑一个标量函数值，都在同一层交换环 $\mathrm{CAlg}$ 里由自由代数（比如多项式环 $k[t]$）统一分类。但现在 $F$ 住在范畴这一层，$G$ 住在标量生象这一层；本篇处理的 $\mathrm{Mod}_A\in\mathrm{Pr}^{\mathrm L}_{\mathrm{st}}$ 本身已是范畴，到[下一篇](/zh/notes/from-universal-dimension-to-higher-traces/)讨论高阶迹时，还要进一步保留函子之间的自然变换而升入 $(\infty,2)$-范畴乃至更高层。要想在**同一个几何范畴**里同时表出 $F$ 和 $G$，充当测试“坐标环”的代数结构就必须把第 $0$ 层的交换幺半生象 $R_0$、第 $1$ 层的对称幺半可表现范畴 $R_1$ 以及更高层的 $R_2,\ldots$ 串成一列逐层衔接的整体。这正是 Peter Scholze 与 Germán Stefanich 发展 **Gestalten** 理论的出发点（以下沿用 [Bastiaan Cnossen 的讲义](https://animarium.org/gestalten/)与 [Scholze 的讲义](https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf#page=5)记号）。
+在普通代数几何里，挑一个几何点或者挑一个标量函数值，都在同一层交换环 $\mathrm{CAlg}$ 里由自由代数（比如多项式环 $k[t]$）统一分类。但现在 $F$ 处在范畴这一层，$G$ 处在标量生象这一层；本篇处理的 $\mathrm{Mod}_A\in\mathrm{Pr}^{\mathrm L}_{\mathrm{st}}$ 本身已是范畴，到[下一篇](/zh/notes/from-universal-dimension-to-higher-traces/)讨论高阶迹时，还要进一步保留函子之间的自然变换而升入 $(\infty,2)$-范畴乃至更高层。要想在**同一个几何范畴**里同时表出 $F$ 和 $G$，充当测试环的代数结构就必须把第 $0$ 层的交换幺半生象 $R_0$、第 $1$ 层的对称幺半可表现范畴 $R_1$ 以及更高层的 $R_2,\ldots$ 串成一列逐层衔接的整体。这正是 Peter Scholze 与 Germán Stefanich 发展 **Gestalten** 理论的出发点（以下沿用 [Bastiaan Cnossen 的讲义](https://animarium.org/gestalten/)与 [Scholze 的讲义](https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf#page=5)记号）。
 
 {{< definition id="def-gestalten" title="Stefanich 环、Gestalten 与 $j$-仿射对象" >}}
 固定基数 $\kappa=\aleph_1$，令各层环境范畴依次为 $0\mathrm{Pr}=\mathsf{An}$、$1\mathrm{Pr}=\mathrm{Pr}^{\mathrm L}_\kappa$（对象为 $\kappa$-可表现范畴，态射为保持小余极限与 $\kappa$-紧对象的函子）以及更高层的 $j\mathrm{Pr}$。一个 **Stefanich 环** $R\in\mathrm{StRing}$ 是一列分层交换代数 $(R_0,R_1,R_2,\ldots)$（其中 $R_j\in\mathrm{CAlg}(j\mathrm{Pr})$），每层 $R_j$ 等同于上一层 $R_{j+1}$ 中张量单位在 $j\mathrm{Pr}$ 里的充实自同态对象；特别地，在第 $1$ 层与第 $0$ 层之间满足
@@ -134,17 +134,17 @@ $$
 
 ## 表出 $\mathfrak D$：泛可对偶对象与 $\operatorname{Aut}(\dim)$ {#universal-point}
 
-我们先不预设任何小余极限，直接在小对称幺半范畴里动手搭一搭：如果只给一个可对偶对象，最少需要往范畴里放进哪些积木？
+我们先不预设任何小余极限，直接看小对称幺半范畴：如果只由单个可对偶对象自由生成，范畴里需要包含哪些对象、态射与同伦关系？
 
 首先得有两个基本记号来区分对象本身和它的对偶：记承载原对象的位置为正向点 $+$，承载对偶对象的位置为负向点 $-$。在一般对称幺半范畴里，$X$ 与 $X^\vee$ 未必同构（例如非交换环谱上的 $\mathrm{Mod}_A$ 与 $\mathrm{Mod}_{A^{\mathrm{op}}}$），因此 $+$ 与 $-$ 不能混成同一种点。有限个 $+$ 与 $-$ 并排摆在一起代表它们的张量积，空集 $\varnothing$ 代表张量单位 $\mathbb 1$。
 
 再看这两类点之间有哪些由对偶结构生成的态射与同伦关系：
 
-- **基本弧段**：除了保持 $+$ 或 $-$ 不动的恒等直线段外，余求值 $\operatorname{coev}\colon\varnothing\to -\sqcup +$ 就像左端弯过来的一只杯，从空集生出一负一正两个切点；对称交换后接求值 $\operatorname{ev}\circ\sigma\colon -\sqcup +\to\varnothing$ 则像右端扣上去的一只帽，把这两个切点重新配对回空集。
+- **基本弧段**：除了保持 $+$ 或 $-$ 不动的恒等线段外，余求值 $\operatorname{coev}\colon\varnothing\to -\sqcup +$ 对应从空集连向一负一正两个端点的左端弯弧（下称左杯）；对称交换后接求值 $\operatorname{ev}\circ\sigma\colon -\sqcup +\to\varnothing$ 对应把这两个端点重新配对回空集的右端弯弧（下称右帽）。
 
-- **拉直与闭合**：把一只杯的其中一端和一只帽的同号端接拢、留出一进一出两个自由端时，对偶配对的三角恒等式要求这条 S 形弯线同伦于笔直的恒等线段；而把杯和帽的两对端点全部接拢时，整条线首尾闭合，成为空集到空集的一条有向闭圆 $d\colon\varnothing\to\varnothing$，再也没有自由端可以把它拉回空集。
+- **拉直与闭合**：把左杯的一端与右帽的同号端接拢、留出一进一出两个自由端时，对偶配对的三角恒等式要求这条折线同伦于恒等线段；而把两对端点全部接拢时，弧段首尾闭合为空集到空集的有向闭圆 $d\colon\varnothing\to\varnothing$。
 
-- **形变空间的保留**：在高阶范畴中，把弯线拉直或者让闭圆自身滑动，光记下静止的“同构与否”还不够，需要保留固定边界领圈时一切保向光滑形变（保向微分同胚）组成的完整同伦型——一旦压扁成静止的微分同胚类，闭圆自身的所有非平凡运动都会消失。
+- **形变空间的保留**：在高阶范畴中，把弯弧拉直或让闭圆自身重参数化时，只记下静止的“同构与否”还不够，需要保留固定边界领圈时全体保向微分同胚组成的完整同伦型——一旦截断成静止的微分同胚类，闭圆自身的非平凡自同伦就会消失。
 
 把这几样东西原封不动地合拢，就得到了一维有向配边范畴。
 
@@ -340,7 +340,7 @@ $$
 
 把泛维数的单圆分支 $M_1\simeq B\mathbb T$ 先在 $y(\mathrm{Mod}_A)$ 处求值、再代入球谱 $\mathbb S$，便得到一支保基点映射 $B\mathbb T\to\mathrm{Sp}_{\mathbb U}^\simeq$，使 $\mathrm{THH}(A)$ 直接成为带圆周 $\mathbb T$-作用的谱 $\mathrm{THH}(A)\in\operatorname{Fun}(B\mathbb T,\mathrm{Sp}_{\mathbb U})$。而且由于这份作用只依赖 $\mathfrak D(R)$ 中的点 $y(\mathrm{Mod}_A)$，只要两个结合环谱满足 $\mathrm{Mod}_A\simeq\mathrm{Mod}_B$（例如矩阵环谱 $B=M_r(A)$），便在 $\operatorname{Fun}(B\mathbb T,\mathrm{Sp}_{\mathbb U})$ 中直接得到 **$\mathbb T$-等变的 Morita 不变性** $\mathrm{THH}(A)\simeq\mathrm{THH}(B)$。
 
-要直接回到环谱 $A$ 本身来看这套圆周作用的几何面貌，并解释为什么 $A$ 的非交换性不会妨碍圆周旋转，需要先换掉环谱之间的态射。倘若留在以环谱同态为态射的代数范畴 $(\mathrm{Alg}(\mathrm{Sp}_{\mathbb U}),\otimes_{\mathbb S},\mathbb S)$ 里，非交换环谱 $A$ 根本不可对偶：一般不存在从 $A\otimes_{\mathbb S}A^{\mathrm{op}}$ 映回球谱 $\mathbb S$ 的环同态来充当求值。把环与环之间的态射从“环同态”放宽为“双模谱”，便进入结合环谱的 **Morita 范畴**。
+要直接在环谱 $A$ 上写出这套圆周作用，并解释为什么 $A$ 的非交换性不会妨碍圆周旋转，需要先放宽环谱之间的态射。倘若留在以环谱同态为态射的代数范畴 $(\mathrm{Alg}(\mathrm{Sp}_{\mathbb U}),\otimes_{\mathbb S},\mathbb S)$ 里，非交换环谱 $A$ 根本不可对偶：一般不存在从 $A\otimes_{\mathbb S}A^{\mathrm{op}}$ 映回球谱 $\mathbb S$ 的环同态来充当求值。把环与环之间的态射从“环同态”放宽为“双模谱”，便进入结合环谱的 **Morita 范畴**。
 
 {{< definition id="def-morita" title="结合环谱的 Morita 范畴" >}}
 结合环谱的 **Morita $(\infty,1)$-范畴** $\mathrm{Mor}(\mathrm{Sp}_{\mathbb U})$ 是高阶 Morita $(\infty,2)$-范畴 $\mathrm{Alg}_1(\mathrm{Sp}_{\mathbb U})$ 舍去不可逆双模态射后的底层 $(\infty,1)$-范畴（见 [Lurie《Higher Algebra》第 4.4 节与第 4.8.4 节](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=746)），按如下数据组装：
@@ -382,7 +382,7 @@ B\mathbb{T} \ar[ur, "\int_{S^1} A"] \ar[dr, "\dim_{\mathcal{M}}(\mathrm{Mod}_A)"
 
 像图 2 那样沿 $Z_A\colon\mathcal B\to\mathrm{Mor}(\mathrm{Sp}_{\mathbb U})$ 把有向圆 $S^1$ 切开：左杯 $\varnothing\to -\sqcup +$ 与右帽 $-\sqcup +\to\varnothing$ 在一负一正两处切口分别放上 $A^{\mathrm{op}}$ 与 $A$，中间沿正向支还可任意串接有向弧 $+\to +$。$Z_A$ 在每段正向弧上都放进恒等对角双模 ${}_A A_A$，弧的入端承载左 $A$-作用，出端承载右 $A$-作用。抹去中间正向切点把相邻两段弧合拢时，双模合并 ${}_A A_A\otimes_A{}_A A_A\xrightarrow{\sim}{}_A A_A$ 始终拿前一段弧出端的**右** $A$-作用去配后一段弧入端的**左** $A$-作用；最后把左杯与右帽沿两处切口一并封口，便同时消去一左一右两套作用而回到 $A\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A$。
 
-顺着圆周定向滑动切口时，外张量积上的因子换位只用到底层谱范畴 $(\mathrm{Sp}_{\mathbb U},\otimes_{\mathbb S},\mathbb S)$ 的对称幺半换位，无须交换 $A$ 内部的两个元素，而每一处切口“前右配后左”的对接次序在保向旋转下丝毫未变。反过来，倘若想把圆反转倒走，就得把正向点 $+$ 与负向点 $-$ 对调（把 $A$ 换成 $A^{\mathrm{op}}$），除非环谱 $A$ 额外配有反对合 $A\simeq A^{\mathrm{op}}$，否则左右作用无法原地掉头——这恰与上一节 $\operatorname{Aut}(\dim)\simeq\mathbb T$ 只含保向旋转、不含反射倒走的结论一致。
+顺着圆周定向滑动切口时，外张量积上的因子换位只用到底层谱范畴 $(\mathrm{Sp}_{\mathbb U},\otimes_{\mathbb S},\mathbb S)$ 的对称幺半换位，无须交换 $A$ 内部的两个元素，而每一处切口“前右配后左”的对接次序在保向旋转下保持不变。反过来，倘若想把圆反转倒走，就得把正向点 $+$ 与负向点 $-$ 对调（把 $A$ 换成 $A^{\mathrm{op}}$），除非环谱 $A$ 额外配有反对合 $A\simeq A^{\mathrm{op}}$，否则左右作用无法互换——这恰与上一节 $\operatorname{Aut}(\dim)\simeq\mathbb T$ 只含保向旋转、不含反射倒走的结论一致。
 
 ## 一次泛迹：从常值维数到圆周上的局部系 {#universal-trace}
 
@@ -432,7 +432,7 @@ $$
 而同伦不动点 $X^{hG}$ 恰好等价于这条 Borel 投影 $X_{hG}\to BG$ 的同伦截面空间。
 {{< /definition >}}
 
-对自由环路空间 $\mathcal L K$ 先按 $\mathbb T$ 重参数化取同伦商 $(\mathcal L K)_{h\mathbb T}$，再考虑有限个圆的不交并及其置换同伦商，便算出整座带标记闭流形的模空间：
+对自由环路空间 $\mathcal L K$ 先按 $\mathbb T$ 重参数化取同伦商 $(\mathcal L K)_{h\mathbb T}$，再考虑有限个圆的不交并及其置换同伦商，便算出带标记闭流形的模空间：
 $$
  \operatorname{Map}_{\mathrm{Gest}}(\mathfrak D^K,\mathbb A^1_0)
  \;\simeq\;\operatorname{Mfd}_1^K

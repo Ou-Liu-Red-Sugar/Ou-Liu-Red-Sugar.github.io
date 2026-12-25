@@ -81,7 +81,7 @@ $$
  \qquad
  \gamma_g\longmapsto\bigl(V,\rho(g)\bigr)\longmapsto\operatorname{tr}\bigl(\rho(g)\bigr)=\chi_V(g).
 $$
-由于 $\mathsf{Vect}_{\mathbb C}$ 中张量单位的自同态生象 $\mathbb C$ 是静止生象，各分支 $BC_G(g)$ 的高阶同伦映入 $\mathbb C$ 后悉数退化为常值。把环路逐条推前再取迹，在每个共轭类上得到的仍是一个复数，从而还原出经典类函数 $\chi_V(g)=\operatorname{tr}(\rho(g))$。
+由于 $\mathsf{Vect}_{\mathbb C}$ 中张量单位的自同态生象 $\mathbb C$ 是静止生象，各分支 $BC_G(g)$ 的高阶同伦映入 $\mathbb C$ 后均退化为常值。把环路逐条推前再取迹，在每个共轭类上得到的仍是一个复数，从而还原出经典类函数 $\chi_V(g)=\operatorname{tr}(\rho(g))$。
 
 ## 局部系与平行移动 {#local-systems}
 
@@ -106,7 +106,7 @@ $$
 
 - **群表示、圆周局部系与覆盖空间**：取 $A=BG$、$\mathcal C=\mathsf{Vect}_{\mathbb C}$，局部系范畴 $\operatorname{Fun}(BG,\mathsf{Vect}_{\mathbb C})\simeq\operatorname{Rep}_{\mathbb C}(G)$ 由全体复表示与 $G$-等变线性映射组成，其中可对偶局部系恰为有限维表示。取 $A=S^1\simeq B\mathbb Z$，局部系就是由对象 $V$ 与单值自等价 $F$ 组成的二元组 $(V,F)$。若取集合范畴 $\mathcal C=\mathsf{Set}$，局部系 $E\colon A\to\mathsf{Set}$ 在各点放集合纤维、沿闭路作纤维置换；将集合视作静止生象并在 $\mathsf{An}$ 中取余极限 $\operatorname*{colim}_A E\to A$，便还原出拓扑学中的**覆盖空间**。例如在三叶覆盖的三点纤维上逐点取自由复向量空间，就得到与篇首同型的三维置换局部系。
 
-- **$1$-范畴截断与高阶单值性**：若目标 $\mathcal C$ 是 $\mathsf{Set}$ 或 $\mathsf{Vect}_{\mathbb C}$ 这类普通 $1$-范畴，其映射生象皆为静止生象，$A$ 中二维及更高维胞腔上的同伦映入 $\mathcal C$ 后恒为平凡，因此连通底生象 $A$ 上的局部系只受基本群 $\pi_1(A,a)$ 支配。换成谱范畴 $\mathrm{Sp}$ 或生象范畴 $\mathsf{An}$ 后，映射生象自身带有高阶同伦，底生象的高阶同伦群也随之参与进来。以单连通二维球面 $S^2$ 为例，它满足 $\pi_1(S^2)=0$、$\pi_2(S^2)\cong\mathbb Z$，其上的 $\mathsf{Vect}_{\mathbb C}$-值局部系在等价意义下皆为常值，而谱值局部系 $S^2\to\mathrm{Sp}$ 还会在纤维谱 $M\in\mathrm{Sp}$ 的恒等自同构 $\mathrm{id}_M$ 处指定一条自同伦回路。
+- **$1$-范畴截断与高阶单值性**：若目标 $\mathcal C$ 是 $\mathsf{Set}$ 或 $\mathsf{Vect}_{\mathbb C}$ 这类普通 $1$-范畴，其映射生象皆为静止生象，$A$ 中二维及更高维胞腔上的同伦映入 $\mathcal C$ 后恒为平凡，因此连通底生象 $A$ 上的局部系完全由基本群 $\pi_1(A,a)$ 决定。换成谱范畴 $\mathrm{Sp}$ 或生象范畴 $\mathsf{An}$ 后，映射生象自身带有高阶同伦，底生象的高阶同伦群也随之参与进来。以单连通二维球面 $S^2$ 为例，它满足 $\pi_1(S^2)=0$、$\pi_2(S^2)\cong\mathbb Z$，其上的 $\mathsf{Vect}_{\mathbb C}$-值局部系在等价意义下皆为常值，而谱值局部系 $S^2\to\mathrm{Sp}$ 还会在纤维谱 $M\in\mathrm{Sp}$ 的恒等自同构 $\mathrm{id}_M$ 处指定一条自同伦回路。
 
 把上一节在 $BG$ 上做的两步移到任意底生象 $A$ 与对称幺半范畴 $\mathcal C$ 上：给定可对偶局部系 $X\colon A\to(\mathcal C^{\mathrm{dual}})^\simeq$，先取 $A$ 在 $\mathsf{Span}(\mathsf{An})$ 中的几何迹 $\mathcal L A=\operatorname{Map}(S^1,A)$，把每条自由环路 $\gamma\colon S^1\to A$ 沿 $X$ 推前成圆周上的可对偶局部系 $X\circ\gamma$，再接上 $\mathcal C$ 的范畴迹，便得到自由环路特征标
 $$
@@ -181,7 +181,7 @@ $$
 
 图 8 把这支整体特征标与上一节的逐条环路取迹接了起来。取以 $a\in A$ 为基点的闭路 $\gamma$，点推前函子 $a_!\colon\mathcal C\to\mathcal C[A]$ 沿 $\gamma$ 平行移动一周，给出自然自等价 $\gamma_!\colon a_!\Rightarrow a_!$；对下方方块取横向迹，恰好得到该环路的包含态射 $[\gamma]\colon\mathbb 1\to\mathbb 1[\mathcal L A]$（[CCRY 推论 5.13](https://arxiv.org/pdf/2210.17364#page=60)）。另一方面，范畴化迹保持松交换方块的竖向粘贴。先将上下两格粘贴，复合函子 $\bar X\circ a_!\simeq(-)\otimes X_a$ 把内部的二态射化为纤维上的复合 $f_a\circ X(\gamma)\colon X_a\to X_a\otimes Y$；再取横向迹，即用 $\operatorname{coev}_{X_a}$ 与 $\operatorname{ev}_{X_a}\otimes\mathrm{id}_Y$ 将可对偶因子 $X_a$ 收缩掉。记这一部分迹为 $\operatorname{tr}_{X_a}\colon\operatorname{Hom}_{\mathcal C}(X_a,X_a\otimes Y)\to\operatorname{Hom}_{\mathcal C}(\mathbb 1,Y)$，两种封口次序相等便在整个 $\mathcal L A$ 上同伦相容地给出 $\chi_f\circ[\gamma]\simeq\operatorname{tr}_{X_a}(f_a\circ X(\gamma))$（[CCRY 命题 5.7、5.14](https://arxiv.org/pdf/2210.17364#page=57)）。拿篇首的 $S_3$ 置换表示与 $Y=\mathbb C,f=\mathrm{id}$ 验算：下方方块选出对换类 $[(12)]\in\mathrm{HH}_0(\mathbb C[S_3])$，上方方块将它送到 $1$；先粘贴再取迹算的是对换矩阵的迹，同样是 $1$。
 
-再看圆周旋转在特征标 $\chi_X\colon\mathbb 1[\mathcal L A]\to\mathbb 1$ 身上留下了什么。把 $\bar X$ 的恒等方块左右两条竖边黏合，几何上拼成一截有向**圆筒** $S^1\times[0,1]$：底圈标着 $\mathcal C[A]$，顶圈标着单位 $\mathcal C$，中间腰线上绕着一圈内部左伴随 $\bar X$。绕圆筒轴作刚性旋转会同时转动底圈与顶圈；代数上，这来自泛维数自同构 $\operatorname{Aut}(\dim)\simeq\mathbb T$ 对内部左伴随的自然性（[HSS 定理 2.14](https://arxiv.org/pdf/1511.03589#page=14)）。底圈 $\mathbb 1[\mathcal L A]$ 随自由环路的参数旋转而变换，顶圈 $\mathbb 1$ 则保持不动，因此 $\chi_X$ 自动是 **$\mathbb T$-等变态射**，经由[第一篇定义的 Borel 同伦商](/zh/notes/the-circle-in-the-trace/#def-borel)分解：
+再看圆周旋转对特征标 $\chi_X\colon\mathbb 1[\mathcal L A]\to\mathbb 1$ 的作用。把 $\bar X$ 的恒等方块左右两条竖边黏合，几何上得到有向**圆筒** $S^1\times[0,1]$：底圆对应 $\mathcal C[A]$，顶圆对应单位 $\mathcal C$，纵向连接两端的则是内部左伴随 $\bar X$。绕圆筒轴作刚性旋转会同时转动底圆与顶圆；代数上，这来自泛维数自同构 $\operatorname{Aut}(\dim)\simeq\mathbb T$ 对内部左伴随的自然性（[HSS 定理 2.14](https://arxiv.org/pdf/1511.03589#page=14)）。底圆上的 $\mathbb 1[\mathcal L A]$ 随自由环路的参数旋转而变换，顶圆上的 $\mathbb 1$ 则保持不动，因此 $\chi_X$ 自动是 **$\mathbb T$-等变态射**，经由[第一篇定义的 Borel 同伦商](/zh/notes/the-circle-in-the-trace/#def-borel)分解：
 $$
  \mathbb 1[\mathcal L A]
  \longrightarrow\mathbb 1\bigl[(\mathcal L A)_{h\mathbb T}\bigr]
@@ -189,7 +189,7 @@ $$
 $$
 这里的 $(\mathcal L A)_{h\mathbb T}$ 正是[第一篇](/zh/notes/the-circle-in-the-trace/#universal-trace)算出的模空间，参数化一切带 $A$-标记的有向闭圆：抹去每条环路人为选定的起始切口后，特征标依然良定。
 
-在经典复表示（$A=BG,\mathcal C=\mathsf{Vect}_{\mathbb C}$）里，按 $(u\cdot\gamma_g)(z)=\gamma_g(u^{-1}z)$ 让 $u\in\mathbb T$ 正向转一整圈，在分支 $BC_G(g)$ 的基本群上给出中心元 $g^{-1}\in Z(C_G(g))$；只因标量生象 $\mathbb C$ 是静止生象且 $\mathbb T$ 连通，$\mathbb C[(\mathcal L BG)_{h\mathbb T}]$ 与 $\mathbb C[\mathcal L BG]$ 一并压成 $\mathrm{HH}_0(\mathbb C[G])$，这圈旋转才隐了身。一旦把 $\mathcal C$ 换成谱范畴 $\mathrm{Sp}$，源对象 $\operatorname{Tr}_{\mathrm{Sp}}(\mathrm{id}_{\mathrm{Sp}[BG]})\simeq\mathbb S[\mathcal L BG]\simeq\mathrm{THH}(\mathbb S[G])$ 便完整保留了这份 $\mathbb T$-作用，等变特征标也经同伦轨道分解为 $\mathbb S[(\mathcal L BG)_{h\mathbb T}]\to\mathbb S$。
+在经典复表示（$A=BG,\mathcal C=\mathsf{Vect}_{\mathbb C}$）里，按 $(u\cdot\gamma_g)(z)=\gamma_g(u^{-1}z)$ 让 $u\in\mathbb T$ 正向转一整圈，在分支 $BC_G(g)$ 的基本群上给出中心元 $g^{-1}\in Z(C_G(g))$；只因标量生象 $\mathbb C$ 是静止生象且 $\mathbb T$ 连通，$\mathbb C[(\mathcal L BG)_{h\mathbb T}]$ 与 $\mathbb C[\mathcal L BG]$ 一并压成 $\mathrm{HH}_0(\mathbb C[G])$，这圈旋转才退化为平凡作用。一旦把 $\mathcal C$ 换成谱范畴 $\mathrm{Sp}$，源对象 $\operatorname{Tr}_{\mathrm{Sp}}(\mathrm{id}_{\mathrm{Sp}[BG]})\simeq\mathbb S[\mathcal L BG]\simeq\mathrm{THH}(\mathbb S[G])$ 便完整保留了这份 $\mathbb T$-作用，等变特征标也经同伦轨道分解为 $\mathbb S[(\mathcal L BG)_{h\mathbb T}]\to\mathbb S$。
 
 ## 换底映射、自由环路转移与诱导特征标公式 {#base-change-transfer-induction}
 
@@ -202,7 +202,7 @@ $$
  \overline{q_!X}\;\simeq\;\bar X\circ q^*\colon
  \mathcal C[B]\xrightarrow{\;q^*\;}\mathcal C[A]\xrightarrow{\;\bar X\;}\mathcal C.
 $$
-这回轮到**拉回函子 $q^*$** 站到下方方块的左右两条竖边上。要对这格方块沿横向取迹，光有固有的伴随 $q_!\dashv q^*$ 还不够，$q^*$ 自身还必须在 $\mathcal M$ **内部**拥有右伴随 $q^*\dashv q_*$：也就是说，右 Kan 延拓 $q_*\colon\mathcal C[A]\to\mathcal C[B]$ 同样保持小余极限，并满足 $\mathcal C$-线性投影公式（[CCRY 引理 4.19](https://arxiv.org/pdf/2210.17364#page=38)）。一旦这一内部伴随条件成立，$\overline{q_!X}\simeq\bar X\circ q^*$ 作为两支内部左伴随的复合仍是内部左伴随。把 $\bar X$ 的恒等方块叠在 $q^*$ 的恒等方块上方，范畴化迹对竖向粘贴的函子性直接给出右方的特征标分解：
+这回下方方块的左右两条竖边换成了**拉回函子 $q^*$**。要对这格方块沿横向取迹，光有固有的伴随 $q_!\dashv q^*$ 还不够，$q^*$ 自身还必须在 $\mathcal M$ **内部**拥有右伴随 $q^*\dashv q_*$：也就是说，右 Kan 延拓 $q_*\colon\mathcal C[A]\to\mathcal C[B]$ 同样保持小余极限，并满足 $\mathcal C$-线性投影公式（[CCRY 引理 4.19](https://arxiv.org/pdf/2210.17364#page=38)）。一旦这一内部伴随条件成立，$\overline{q_!X}\simeq\bar X\circ q^*$ 作为两支内部左伴随的复合仍是内部左伴随。把 $\bar X$ 的恒等方块叠在 $q^*$ 的恒等方块上方，范畴化迹对竖向粘贴的函子性直接给出右方的特征标分解：
 
 {{< cdrow >}}
 {{< tikzcd width="215" alt="拉回函子方块与局部系延拓方块沿竖向粘贴得到诱导局部系方块的交换图" >}}
@@ -234,7 +234,7 @@ $$
    $$
 {{< /proposition >}}
 
-这里的 $\mathbb T$-等变性同样来自有向圆筒 $S^1\times[0,1]$ 绕轴的刚性旋转：黏合 $q^*$ 的恒等方块左右两条竖边后，绕轴转动同时旋转底圈 $\mathbb 1[\mathcal L B]$ 与顶圈 $\mathbb 1[\mathcal L A]$ 上的自由环路参数。
+这里的 $\mathbb T$-等变性同样来自有向圆筒 $S^1\times[0,1]$ 绕轴的刚性旋转：黏合 $q^*$ 的恒等方块左右两条竖边后，绕轴转动同时旋转底圆 $\mathbb 1[\mathcal L B]$ 与顶圆 $\mathbb 1[\mathcal L A]$ 上的自由环路参数。
 
 先拿有限群的有限维复表示（$\mathcal C=\mathsf{Vect}_{\mathbb C}$）检验内部左伴随条件，并算出这支逆向转移。设 $\phi\colon H\to G$ 是有限群同态，令 $q=B\phi\colon BH\to BG$。$q$ 的同伦纤维只有有限多个连通分支，每个分支中点的自同构群都同构于有限群 $\ker\phi$，因此右 Kan 延拓 $q_*$ 逐点先在各纤维分支上取 $\ker\phi$-不变量，再作有限积。在复数域上，平均幂等元 $|\ker\phi|^{-1}\sum_{k\in\ker\phi}k$ 将不变量分裂成余不变量的直和项，有限积又与有限直和一致；两步运算都保持小余极限并与 $\otimes_{\mathbb C}$ 交换，故 $q^*$ 确为 $\mathcal M$ 内部的左伴随。
 
@@ -278,7 +278,7 @@ $$
 
 令自由群同态 $F_2\to S_3$ 将两个生成元映为 $a\mapsto(123)$、$b\mapsto(12)$，沿它把图 9 的三叶覆盖拉回到两圆楔和 $B=S^1\vee S^1$ 上，记为 $q\colon A\to B$。比较底空间 $B$ 上的两条闭路：一条是常值环路 $e$，另一条是绕生成圆 $a$ 连走三圈的 $a^3$，其单值置换同样满足 $(123)^3=e$。两条闭路在覆盖空间 $A$ 上各有 $3$ 条闭合提升，诱导球谱局部系 $q_!\mathbb S$ 在 $\pi_0(\mathbb S)\cong\mathbb Z$ 中算出的普通迹都是同一个整数 $3$。
 
-现在保留自由环路上的圆周旋转，取转过三分之一圈的子群 $C_3\subset\mathbb T$。在底空间的自由环路空间 $\mathcal L B$ 中，$e$ 与 $a^3$ 本身都是 $C_3$-不动点，故 $[e],[a^3]\colon\mathbb S\to\mathbb S[\mathcal L B]$ 皆为 $C_3$-等变态射。升到上方的自由环路空间 $\mathcal L A$ 中，$e$ 的三条常值提升逐条不动；而对 $a^3$ 而言，环路参数每转三分之一圈就沿底圈 $a$ 推进一周，将它的三条闭合提升依次轮换，拼成一条自由的 $C_3$-轨道。接上等变转移与特征标，再送进[开篇末尾](/zh/notes/from-trace-to-thh/#circle-covers-and-tc)的 Tate 构造 $(-)^{tC_3}$，自由轨道整条归零，三个不动点则在 $3$-进整数环 $\pi_0(\mathbb S^{tC_3})\cong\mathbb Z_3$ 中留下 $3\neq 0$。从矩阵对角线上的求和起步，那条把输出接回输入的圆周先在伸展与配边里现身，在泛维数的自同构里定下旋转，又穿过高阶方块的环面封口与局部系的换底转移，最终凭自身的旋转对称，把两个在普通线性代数里毫无二致的 $3$ 分了开来。
+现在保留自由环路上的圆周旋转，取转过三分之一圈的子群 $C_3\subset\mathbb T$。在底空间的自由环路空间 $\mathcal L B$ 中，$e$ 与 $a^3$ 本身都是 $C_3$-不动点，故 $[e],[a^3]\colon\mathbb S\to\mathbb S[\mathcal L B]$ 皆为 $C_3$-等变态射。升到上方的自由环路空间 $\mathcal L A$ 中，$e$ 的三条常值提升逐条不动；而对 $a^3$ 而言，环路参数每转三分之一圈就沿底圈 $a$ 推进一周，将它的三条闭合提升依次轮换，拼成一条自由的 $C_3$-轨道。接上等变转移与特征标，再送进[开篇末尾](/zh/notes/from-trace-to-thh/#circle-covers-and-tc)的 Tate 构造 $(-)^{tC_3}$，自由轨道归零，三个不动点则在 $3$-进整数环 $\pi_0(\mathbb S^{tC_3})\cong\mathbb Z_3$ 中留下 $3\neq 0$，从而凭自由环路上的圆周旋转把普通迹中相等的两个 $3$ 区分开来。
 
 <nav class="trace-next" aria-label="合集">
   <a href="/zh/notes/from-universal-dimension-to-higher-traces/">上篇 · 从泛维数到高阶迹</a>

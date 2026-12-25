@@ -25,7 +25,7 @@ comments: true
 
 在[开篇](/zh/notes/from-trace-to-thh/#noncommutative-thh)与[上一篇](/zh/notes/the-circle-in-the-trace/)里，我们在两类范畴中算过一次迹，落点截然不同：在普通有理向量空间范畴 $\mathsf{Vect}_{\mathbb Q}$ 里，对 $\mathbb Q^2$ 的恒等自同态取迹得到有理数 $2$，计算到此为止。换到可表现稳定范畴组成的 $\mathrm{Pr}^{\mathrm L}_{\mathrm{st}}$，保留保余极限函子之间的自然变换作为二态射，将它视作对称幺半 $(\infty,2)$-范畴；此时对右模范畴 $\mathrm{Mod}_A$ 取维数并在球谱上求值，所得的 $\mathrm{THH}(A)\in\mathrm{Sp}$ 本身仍是一个**谱对象**。假如这个谱在 $\mathrm{Sp}$ 里也恰巧可对偶，再给它配上一支自同态，我们就能在 $\mathrm{Sp}$ 里对它取**第二次迹**。
 
-把这件事放到一般的对称幺半 $(\infty,2)$-范畴 $\mathcal C$ 里看，就引出了**高阶迹**。设 $X\in\mathcal C$ 是在底层 $(\infty,1)$-范畴中可对偶的对象（下称 **$1$-可对偶对象**），$F\colon X\to X$ 是它的一支自同态。第一次取迹得到张量单位 $\mathbb 1_{\mathcal C}$ 的一支自同态，记作大写 $\operatorname{Tr}(F)$。它落在低一层由 $\mathbb 1_{\mathcal C}$ 的**充实自同态 $(\infty,1)$-范畴** $\Omega\mathcal C\coloneqq\underline{\operatorname{End}}_{\mathcal C}(\mathbb 1_{\mathcal C})$ 中；$\Omega\mathcal C$ 自身以自同态的复合为对称幺半积，以恒等自同态 $\mathrm{id}_{\mathbb 1_{\mathcal C}}$ 为单位。只有站在 $\Omega\mathcal C$ 里再对 $\mathrm{id}_{\mathbb 1_{\mathcal C}}$ 取一次**自同态生象**，才会降到第 $0$ 层的 $\Omega^2\mathcal C\coloneqq\operatorname{Map}_{\Omega\mathcal C}(\mathrm{id}_{\mathbb 1_{\mathcal C}},\mathrm{id}_{\mathbb 1_{\mathcal C}})$（其点即 $\mathrm{id}_{\mathbb 1_{\mathcal C}}$ 的 $2$-自同态），我们把落入第 $0$ 层的迹仍记作小写 $\operatorname{tr}$。要想在 $\Omega\mathcal C$ 里对 $\operatorname{Tr}(F)$ 再取一次迹落入 $\Omega^2\mathcal C$，除了要求 $\operatorname{Tr}(F)$ 自身在 $\Omega\mathcal C$ 中可对偶外，还得先回答一个问题：作用在 $\operatorname{Tr}(F)$ 身上的那支自同态从哪里来？
+把这件事放到一般的对称幺半 $(\infty,2)$-范畴 $\mathcal C$ 里看，就引出了**高阶迹**。设 $X\in\mathcal C$ 是在底层 $(\infty,1)$-范畴中可对偶的对象（下称 **$1$-可对偶对象**），$F\colon X\to X$ 是它的一支自同态。第一次取迹得到张量单位 $\mathbb 1_{\mathcal C}$ 的一支自同态，记作大写 $\operatorname{Tr}(F)$。它落在低一层由 $\mathbb 1_{\mathcal C}$ 的**充实自同态 $(\infty,1)$-范畴** $\Omega\mathcal C\coloneqq\underline{\operatorname{End}}_{\mathcal C}(\mathbb 1_{\mathcal C})$ 中；$\Omega\mathcal C$ 自身以自同态的复合为对称幺半积，以恒等自同态 $\mathrm{id}_{\mathbb 1_{\mathcal C}}$ 为单位。只有站在 $\Omega\mathcal C$ 里再对 $\mathrm{id}_{\mathbb 1_{\mathcal C}}$ 取一次**自同态生象**，才会降到第 $0$ 层的 $\Omega^2\mathcal C\coloneqq\operatorname{Map}_{\Omega\mathcal C}(\mathrm{id}_{\mathbb 1_{\mathcal C}},\mathrm{id}_{\mathbb 1_{\mathcal C}})$（其点即 $\mathrm{id}_{\mathbb 1_{\mathcal C}}$ 的 $2$-自同态），我们把落入第 $0$ 层的迹仍记作小写 $\operatorname{tr}$。要想在 $\Omega\mathcal C$ 里对 $\operatorname{Tr}(F)$ 再取一次迹落入 $\Omega^2\mathcal C$，除了要求 $\operatorname{Tr}(F)$ 自身在 $\Omega\mathcal C$ 中可对偶外，还得先回答一个问题：$\operatorname{Tr}(F)$ 上的那支自同态从哪里来？
 
 ## 方块的两次封口与高阶迹 {#square}
 
@@ -71,9 +71,9 @@ $$
 $$
 {{< /definition >}}
 
-在定义式的四步复合里，先借单位 $\eta$ 插入一对 $G^R G$，再沿一次迹的圆周循环换位把左端的 $G^R$ 挪到右端；接着用方块中央的 $\alpha$ 把 $GF$ 换成 $FG$，使 $G$ 与 $G^R$ 重新相邻，最后用余单位 $\varepsilon$ 把 $G G^R$ 消去——倘若丢掉方块内部的 $\alpha$，第三支箭头便无从落笔。推广到对称幺半 $(\infty,n)$-范畴 $\mathcal C$ 时，HSS 用累次松交换图式记录 $n$ 维输入及其各阶相容资料，按选定次序逐层取迹（$\mathcal C\leadsto\Omega\mathcal C\leadsto\cdots\leadsto\Omega^n\mathcal C$），给出 **$n$ 重迹** $\operatorname{Tr}^{(n)}$。
+在定义式的四步复合里，先借单位 $\eta$ 插入一对 $G^R G$，再沿一次迹的圆周循环换位把左端的 $G^R$ 挪到右端；接着用方块中央的 $\alpha$ 把 $GF$ 换成 $FG$，使 $G$ 与 $G^R$ 重新相邻，最后用余单位 $\varepsilon$ 把 $G G^R$ 消去——倘若没有方块内部的 $\alpha$，第三步就无法把 $GF$ 换成 $FG$。推广到对称幺半 $(\infty,n)$-范畴 $\mathcal C$ 时，HSS 用累次松交换图式记录 $n$ 维输入及其各阶相容资料，按选定次序逐层取迹（$\mathcal C\leadsto\Omega\mathcal C\leadsto\cdots\leadsto\Omega^n\mathcal C$），给出 **$n$ 重迹** $\operatorname{Tr}^{(n)}$。
 
-先拿四条边全是恒等的方块试算一次，看清方块中央的二态射 $\alpha$ 怎样独自决定二重迹。取对称幺半 $(\infty,2)$-范畴 $\mathcal C$，使其满足 $\Omega\mathcal C\simeq\mathsf{Vect}_{\mathbb Q}$（例如有理线性可表现范畴组成的 $(\infty,2)$-范畴），记 $\mathcal C$ 的张量单位为 $U$。在 $\Omega\mathcal C\simeq\mathsf{Vect}_{\mathbb Q}$ 中，恒等自同态 $\mathrm{id}_U$ 对应一维有理直线 $\mathbb Q$。令方块四角都放 $U$，四条边都取 $F=G=\mathrm{id}_U$，此时 $GF$ 与 $FG$ 都是 $\mathrm{id}_U$，两者之间的二态射就是有理直线 $\mathbb Q$ 上的数乘映射
+先拿四条边全是恒等的方块试算一次，看清方块中央的二态射 $\alpha$ 怎样决定二重迹。取对称幺半 $(\infty,2)$-范畴 $\mathcal C$，使其满足 $\Omega\mathcal C\simeq\mathsf{Vect}_{\mathbb Q}$（例如有理线性可表现范畴组成的 $(\infty,2)$-范畴），记 $\mathcal C$ 的张量单位为 $U$。在 $\Omega\mathcal C\simeq\mathsf{Vect}_{\mathbb Q}$ 中，恒等自同态 $\mathrm{id}_U$ 对应一维有理直线 $\mathbb Q$。令方块四角都放 $U$，四条边都取 $F=G=\mathrm{id}_U$，此时 $GF$ 与 $FG$ 都是 $\mathrm{id}_U$，两者之间的二态射就是有理直线 $\mathbb Q$ 上的数乘映射
 $$
  \alpha_\lambda\;=\;\lambda\,\mathrm{id}_{\mathbb Q},
  \qquad \lambda\in\mathbb Q.
@@ -98,7 +98,7 @@ $$
 
 改变参数 $\lambda$，这个算例呈现出高阶迹的三项特征：
 
-- **高阶比较决定迹值**：把 $\lambda$ 从 $1$ 改成 $-1$，方块的四个顶点与四条边分毫未动，二重迹却从 $1$ 变成了 $-1$。只看底层同伦 $1$-范畴中方块是否交换，无法区分这两个方块。
+- **高阶比较决定迹值**：把 $\lambda$ 从 $1$ 改成 $-1$，方块的四个顶点与四条边均未改变，二重迹却从 $1$ 变成了 $-1$。只看底层同伦 $1$-范畴中方块是否交换，无法区分这两个方块。
 
 - **可逆比较下交换两轴会取逆**：当中央二态射 $\alpha$ **可逆**时（对应 $\lambda\in\mathbb Q^\times$），对调横纵两个坐标轴（图 5 右）会使原先的“先横后纵”与“先纵后横”互换位置；按同一定向约定重读对调后的方块，就得改填逆二态射 $\alpha_\lambda^{-1}=\alpha_{1/\lambda}$。取 $\lambda=\pm 1$ 时倒数仍是自身，看不出差异；取 $\lambda=2$ 时，换轴前算出 $2$，换轴后变成 $1/2$——说明在环面上平移切口与对调两个坐标轴是两件不同的事。若 $\alpha$ 不可逆，则不存在 $\alpha^{-1}$，不能按这一方式对调两轴。
 
@@ -114,7 +114,7 @@ $$
 $$
 能不能顺着它直接把 $n$ 维环面 $T^n=(S^1)^n$ 参数族与环面上的高阶泛迹在 Gestalten 里一并推出来？
 
-单看参数空间，$T^n=(S^1)^n$ 的确是从泛维数里自然长出来的。回顾上一篇末尾的单圆同伦纤维：任取小生象 $K$，考虑参数族上的自然标量函数 $a\colon\mathfrak D^K\to\mathbb A^1_0$，并配上一份沿常值族 $c_K\colon\mathfrak D\to\mathfrak D^K$ 限制后与泛维数的等同 $\eta\colon a\circ c_K\simeq\dim$；记这类配对 $(a,\eta)$ 组成的生象为 $\mathcal P_{\dim}(K)$。在 $\operatorname{Map}_{\mathrm{Gest}}(\mathfrak D,\mathbb A^1_0)\simeq\operatorname{Free}_{\mathbb E_\infty}(B\mathbb T)$ 中，$\dim$ 对应单圆连通分支 $B\mathbb T$ 里的标准单圆 $d$；将忘掉 $K$-标记的投射限制在单圆分支上，它在 $d$ 处的同伦纤维直接由 [Borel 纤维序列](/zh/notes/the-circle-in-the-trace/#def-borel) $\mathcal L K\to(\mathcal L K)_{h\mathbb T}\to B\mathbb T$ 给出：
+单看参数空间，$T^n=(S^1)^n$ 的确可以直接从泛维数推出。回顾上一篇末尾的单圆同伦纤维：任取小生象 $K$，考虑参数族上的自然标量函数 $a\colon\mathfrak D^K\to\mathbb A^1_0$，并配上一份沿常值族 $c_K\colon\mathfrak D\to\mathfrak D^K$ 限制后与泛维数的等同 $\eta\colon a\circ c_K\simeq\dim$；记这类配对 $(a,\eta)$ 组成的生象为 $\mathcal P_{\dim}(K)$。在 $\operatorname{Map}_{\mathrm{Gest}}(\mathfrak D,\mathbb A^1_0)\simeq\operatorname{Free}_{\mathbb E_\infty}(B\mathbb T)$ 中，$\dim$ 对应单圆连通分支 $B\mathbb T$ 里的标准单圆 $d$；将忘掉 $K$-标记的投射限制在单圆分支上，它在 $d$ 处的同伦纤维直接由 [Borel 纤维序列](/zh/notes/the-circle-in-the-trace/#def-borel) $\mathcal L K\to(\mathcal L K)_{h\mathbb T}\to B\mathbb T$ 给出：
 $$
  \mathcal P_{\dim}(K)
  \;\simeq\;\operatorname{hofib}_d\Bigl((\mathcal L K)_{h\mathbb T}\longrightarrow B\mathbb T\Bigr)
@@ -149,7 +149,7 @@ $$
 $$
 这里同时遇到两重阻碍：
 
-1. **第一次取迹已降到第 $0$ 层**：第二次调用 $\operatorname{tr}$ 需要输入落在 $\mathcal L\mathfrak D$（第 $1$ 层对称幺半范畴里可对偶对象上的闭路），而 $\mathcal L\operatorname{tr}$ 吐出的是第 $0$ 层标量生象里的闭路 $\mathcal L\mathbb A^1_0$，标量身上不再有范畴和对偶结构可供再取一次迹。回看图 5 的输入端也一样：若只拿第 $1$ 层群胚核 $\mathfrak D(i_1\mathsf{Vect}_{\mathbb Q})$ 去接环面 $(S^1)^2$，一维有理直线 $\mathbb Q$ 的自同构群 $\mathbb Q^\times$ 只是静止群，分类空间 $B\mathbb Q^\times$ 的二阶同伦群 $\pi_2(B\mathbb Q^\times)=0$，连方块中央填的非平凡可逆二态射 $\alpha_\lambda$（$\lambda\in\mathbb Q^\times\setminus\{1\}$）都装不进去；图 5 里的 $U$ 之所以能承载 $\alpha_\lambda$，正因为它始于**第 $2$ 层**，第一次取迹下降一层后才落到第 $1$ 层的 $\mathsf{Vect}_{\mathbb Q}$。
+1. **第一次取迹已降到第 $0$ 层**：第二次调用 $\operatorname{tr}$ 需要输入落在 $\mathcal L\mathfrak D$（第 $1$ 层对称幺半范畴里可对偶对象上的闭路），而 $\mathcal L\operatorname{tr}$ 的值落在第 $0$ 层标量生象的环路空间 $\mathcal L\mathbb A^1_0$ 中，标量不再带有范畴和对偶结构，无法再取第二次迹。回看图 5 的输入端也一样：若只拿第 $1$ 层群胚核 $\mathfrak D(i_1\mathsf{Vect}_{\mathbb Q})$ 去接环面 $(S^1)^2$，一维有理直线 $\mathbb Q$ 的自同构群 $\mathbb Q^\times$ 只是静止群，分类空间 $B\mathbb Q^\times$ 的二阶同伦群 $\pi_2(B\mathbb Q^\times)=0$，连方块中央填的非平凡可逆二态射 $\alpha_\lambda$（$\lambda\in\mathbb Q^\times\setminus\{1\}$）都装不进去；图 5 里的 $U$ 之所以能承载 $\alpha_\lambda$，正因为它始于**第 $2$ 层**，第一次取迹下降一层后才落到第 $1$ 层的 $\mathsf{Vect}_{\mathbb Q}$。
 
 2. **抬高输入层级未必保持可对偶性**：顺着上一条，做二重迹应当从 Stefanich 环 $R=(R_0,R_1,R_2,\ldots)$ 的第 $2$ 层 $R_2$ 起步（做 $n$ 重迹则从第 $n$ 层 $R_n$ 起步），每次取迹下降一层。即便从 $R_2$ 出发沿内圈取完第一次迹落回 $R_1$、并带上了外圈诱导的自等价，图 5 之所以能继续取第二次迹，还用到了有理直线 $\mathbb Q$ 在 $\mathsf{Vect}_{\mathbb Q}$ 中可对偶这一事实。换作一般测试环 $R$ 与 $R_2$ 中的 $1$-可对偶对象 $X$，哪怕方块四边与中央比较全是恒等，第一次算出的迹落到 $R_1$ 里**一定还保持可对偶吗**？
 
@@ -260,13 +260,13 @@ $$
 
 回头检查 $X=\mathcal P(\{1,2\})\in 1\mathrm{Pr}$ 的求值函子 $\operatorname{ev}_X\colon(M_{ij})\mapsto M_{11}\sqcup M_{22}$。在底层大范畴之间，它的右伴随把生象 $A\in\mathsf{An}$ 送到主对角元为 $A$、非对角元为终对象 $\ast$ 的二阶矩阵 $\begin{pmatrix}A&\ast\\ \ast&A\end{pmatrix}$；将始对象 $\varnothing$ 代入这支右伴随，非对角线上残留的 $\ast$ 使结果异于始对象，破坏了保余极限条件——换言之，$\operatorname{ev}_X$ **在 $1\mathrm{Pr}$ 内部没有右伴随**，$X$ 只是 $1$-可对偶而未达到 $2$-可对偶。对比稳定情形 $\mathrm{Pr}^{\mathrm L}_{\mathrm{st}}$，在谱范畴 $\mathrm{Sp}$ 中始对象与终对象重合为零谱 $0$，$\mathrm{Sp}\times\mathrm{Sp}$ 的求值右伴随在非对角元填入 $0$ 后依然保余极限，第一次迹 $\mathbb S\oplus\mathbb S$ 在 $\mathrm{Sp}$ 里也确实继续可对偶。
 
-要把“求值与余求值在各层内部继续拥有伴随”写严格，我们先从测试环 $R$ 的第 $j$ 层精确萃取出对称幺半 $(\infty,j)$-范畴 $\mathcal C_j(R)$ 及其完全可对偶群胚核。
+要把“求值与余求值在各层内部继续拥有伴随”写严格，我们先从测试环 $R$ 的第 $j$ 层取出对称幺半 $(\infty,j)$-范畴 $\mathcal C_j(R)$ 及其完全可对偶群胚核。
 
 {{< definition id="def-cj" title="第 $j$ 层对称幺半 $(\infty,j)$-范畴 $\mathcal C_j(R)$ 与完全可对偶群胚核 $\mathfrak D_j(R)$" >}}
 
 对测试 Stefanich 环 $R\in\mathrm{StRing}$，按层级 $j\ge 0$ 递归构造对称幺半 $(\infty,j)$-范畴 $\mathcal C_j(R)$：
 
-1. **对象与充实态射对象**：当 $j=0$ 时，置 $\mathcal C_0(R)\coloneqq R_0\in\mathrm{CAlg}(\mathsf{An})$。当 $j\ge 1$ 时，$\mathcal C_j(R)$ 的对象取底层范畴 $\mathcal M_j(R)=(\sigma^{j-1}R)_1\in 1\mathrm{Pr}$ 中的全体 $\kappa$-紧对象 $\mathrm{Ob}(\mathcal M_j(R)^\kappa)$；单位态射 $\mathsf{An}\to\mathcal M_j(R)$ 属于 $1\mathrm{Pr}$ 从而保 $\kappa$-紧对象，张量单位 $\mathbb 1$ 自动在列。对任意 $X,Y\in\mathcal M_j(R)^\kappa$，取它们在 $R_j\in\mathrm{CAlg}(j\mathrm{Pr})$ 中的充实态射对象 $\underline{\operatorname{Hom}}_{R_j}(X,Y)\in\mathrm{Mod}_{R_{j-1}}((j-1)\mathrm{Pr})$（当 $j=1$ 时即映射生象 $\operatorname{Map}_{R_1}(X,Y)\in\mathsf{An}$），忘掉 $R_{j-1}$-模结构落入 $(j-1)\mathrm{Pr}$ 后，按同一工序在各低阶充实层上归纳截取 $\kappa$-紧对象，即得 $(\infty,j-1)$-范畴 $\operatorname{Hom}_{\mathcal C_j(R)}(X,Y)$。结合[充实伴随](https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf#page=27)与前面的全局点生象等价，舍去不可逆高阶态射后，$\mathcal C_j(R)$ 的底层 $(\infty,1)$-范畴恰为满子范畴 $\mathcal M_j(R)^\kappa$。
+1. **对象与充实态射对象**：当 $j=0$ 时，置 $\mathcal C_0(R)\coloneqq R_0\in\mathrm{CAlg}(\mathsf{An})$。当 $j\ge 1$ 时，$\mathcal C_j(R)$ 的对象取底层范畴 $\mathcal M_j(R)=(\sigma^{j-1}R)_1\in 1\mathrm{Pr}$ 中的全体 $\kappa$-紧对象 $\mathrm{Ob}(\mathcal M_j(R)^\kappa)$；单位态射 $\mathsf{An}\to\mathcal M_j(R)$ 属于 $1\mathrm{Pr}$ 从而保 $\kappa$-紧对象，故张量单位 $\mathbb 1\in\mathcal M_j(R)^\kappa$。对任意 $X,Y\in\mathcal M_j(R)^\kappa$，取它们在 $R_j\in\mathrm{CAlg}(j\mathrm{Pr})$ 中的充实态射对象 $\underline{\operatorname{Hom}}_{R_j}(X,Y)\in\mathrm{Mod}_{R_{j-1}}((j-1)\mathrm{Pr})$（当 $j=1$ 时即映射生象 $\operatorname{Map}_{R_1}(X,Y)\in\mathsf{An}$），忘掉 $R_{j-1}$-模结构落入 $(j-1)\mathrm{Pr}$ 后，按同一方式在各低阶充实层上归纳截取 $\kappa$-紧对象，即得 $(\infty,j-1)$-范畴 $\operatorname{Hom}_{\mathcal C_j(R)}(X,Y)$。结合[充实伴随](https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf#page=27)与前面的全局点生象等价，舍去不可逆高阶态射后，$\mathcal C_j(R)$ 的底层 $(\infty,1)$-范畴恰为满子范畴 $\mathcal M_j(R)^\kappa$。
 
 2. **运算封闭性与层间降阶等价**：$R_j\in\mathrm{CAlg}(j\mathrm{Pr})$ 的代数乘法与内部复合态射分别属于 $j\mathrm{Pr}$ 与 $(j-1)\mathrm{Pr}$ 的态射类；这些态射类由各级 $\mathrm{Pr}^{\mathrm L}_\kappa$ 归纳生成，按定义保持各级 $\kappa$-紧对象（见 [Cnossen 讲义第 8 页](https://animarium.org/gestalten.pdf#page=8)与 [Scholze 定义 2.10](https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf#page=25)），从而使张量积与复合在各级所选紧对象上封闭，借充实换底组装为对称幺半 $(\infty,j)$-范畴 $\mathcal C_j(R)$（参见 [Gepner–Haugseng](https://arxiv.org/pdf/1312.3178#page=43)）。由环公理 $\underline{\operatorname{End}}_{R_j}(\mathbb 1)\simeq R_{j-1}$，对张量单位的充实自同态对象逐层截取 $\kappa$-紧对象，所得结果与 $\mathcal C_{j-1}(R)$ 的构造完全一致，由此给出对称幺半 $(\infty,j-1)$-范畴的典范等价
    $$
@@ -312,7 +312,7 @@ $$
 
 **图 6　复合伴随 $(v\circ u)\dashv(u^R\circ v^R)$ 的三角恒等式。** 实线正向弦表示 $u$（蓝）与 $v$（绿），虚线反向弦表示右伴随 $u^R$ 与 $v^R$。
 
-2. **对偶三角恒等式**：在图 6 中，内帽 $\varepsilon_u$ 与内杯 $\eta_v$ 处在上下不相交的水平带内，由 $2$-范畴的互换律可将 $\varepsilon_u$ 向左滑过 $\eta_v$ 与 $\eta_u$ 相接，再依次用 $u\dashv u^R$ 与 $v\dashv v^R$ 的三角恒等式由内向外拉直为 $\mathrm{id}_{v\circ u}$；右伴随 $u^R\circ v^R$ 的双层锯齿对称地拉直为 $\mathrm{id}_{u^R\circ v^R}$。沿四段因子递推并按上述字典译回 $(\Omega\mathcal C,\otimes_{\Omega\mathcal C},\mathrm{id}_{\mathbb 1_{\mathcal C}})$，即得 $(A,A^\vee,\operatorname{coev}_A,\operatorname{ev}_A)$ 的两条对偶三角恒等式。当 $j=2$ 时，$\Omega\mathcal C$ 已是 $(\infty,1)$-范畴，引理证毕。
+2. **对偶三角恒等式**：在图 6 中，内帽 $\varepsilon_u$ 与内杯 $\eta_v$ 处在上下不相交的水平带内，由 $2$-范畴的互换律可将 $\varepsilon_u$ 向左滑过 $\eta_v$ 与 $\eta_u$ 相接，再依次用 $u\dashv u^R$ 与 $v\dashv v^R$ 的三角恒等式由内向外拉直为 $\mathrm{id}_{v\circ u}$；右伴随 $u^R\circ v^R$ 的双层锯齿对称地拉直为 $\mathrm{id}_{u^R\circ v^R}$。沿四段因子递推并按上述对应改写回 $(\Omega\mathcal C,\otimes_{\Omega\mathcal C},\mathrm{id}_{\mathbb 1_{\mathcal C}})$，即得 $(A,A^\vee,\operatorname{coev}_A,\operatorname{ev}_A)$ 的两条对偶三角恒等式。当 $j=2$ 时，$\Omega\mathcal C$ 已是 $(\infty,1)$-范畴，引理证毕。
 
 3. **余求值与求值的高阶伴随（$j\ge 3$）**：此时 $\operatorname{coev}_A=\eta_A$ 与 $\operatorname{ev}_A=\varepsilon_A$ 作为 $\Omega\mathcal C$ 中的一态射（即 $\mathcal C$ 中的二态射），还需具备直至 $\Omega\mathcal C$ 第 $j-2$ 阶（即 $\mathcal C$ 第 $j-1$ 阶）的左右伴随。在图 6 左栏中，$\eta_A$ 与 $\varepsilon_A$ 是先把四对基本伴随的单位、余单位同恒等一态射作胡须复合（上下并排恒等弦），再从左到右合成的。由于 $X$ 在 $\mathcal C$ 中 $j$-可对偶，$\operatorname{coev}_X\dashv(\operatorname{coev}_X)^R$ 与 $\operatorname{ev}_X\dashv(\operatorname{ev}_X)^R$ 的单位和余单位已拥有直至 $\mathcal C$ 第 $j-1$ 阶的左右伴随；两支等价 $\mathrm{id}_{X^\vee}\otimes F$ 与 $\beta_{X^\vee,X}$ 的单位和余单位是可逆二态射，自动拥有各阶左右伴随；而胡须复合作为充实态射 $(\infty,j-1)$-范畴之间的函子保持各级伴随及其单位、余单位。至于每一阶充实态射范畴内从左到右的复合，将同一幅双层杯帽构造升至第 $r$ 与 $r+1$ 阶（左右伴随均按反序复合），对 $r=2,\ldots,j-1$ 归纳即得 $\operatorname{coev}_A$ 与 $\operatorname{ev}_A$ 直至第 $j-2$ 阶的全部左右伴随。
 
@@ -341,7 +341,7 @@ $$
 
 - **逐层筛选（相对固定封口顺序的最大拉回域）** $\mathfrak U_n\hookrightarrow\mathcal L^n E_n$：沿预先选定的坐标封口次序，保留每一步迹值仍可对偶的环面局部系。
 
-- **入口完全可对偶（与封口顺序无关的充分定义域）** $\mathcal L^n\mathfrak D_n\hookrightarrow\mathfrak U_n$：顶层完全可对偶性保证每次取迹后仍留在下一层完全可对偶对象中，任意置换环面坐标轴都不会掉出定义域。
+- **入口完全可对偶（与封口顺序无关的充分定义域）** $\mathcal L^n\mathfrak D_n\hookrightarrow\mathfrak U_n$：顶层完全可对偶性保证每次取迹后仍留在下一层完全可对偶对象中，任意置换环面坐标轴都不会越出定义域。
 
 当 $n\ge 2$ 时，充分定义域到拉回定义域的包含 $\mathcal L^n\mathfrak D_n\hookrightarrow\mathfrak U_n$ **可以是严格真包含**。把前面绝对基 $R=\mathbb P$ 上的两点集换成**三点集** $I=\{1,2,3\}$，取 $X=\mathcal P(I)\simeq\mathsf{An}^3\in E_2(\mathbb P)$：令内圈自等价 $F=w^*$ 由对换 $w=(12)\in S_3$（交换前两项、固定第 $3$ 项）诱导，外圈取 $G=\mathrm{id}_X$，中央比较取 $\alpha=\mathrm{id}$。先沿内圈对 $F=w^*$ 取迹时，$\mathrm{id}_X\otimes w^*$ 把三阶对角阵 $\mathrm{diag}(\ast,\ast,\ast)$ 的前两列互换，主对角线上只剩第 $3$ 项不动点：
 $$
@@ -351,7 +351,7 @@ $$
 $$
 单点 $\ast$ 正是 $(\mathsf{An},\times,\ast)$ 的张量单位，天然可对偶，故这组环面局部系**属于** $\mathfrak U_2(\mathbb P)$（第二次取迹算出 $\ast$）。然而 $\operatorname{Tr}_{1\mathrm{Pr}}(\mathrm{id}_X)\simeq\{1,2,3\}\notin\mathfrak D_1(\mathbb P)$，对照上面的迹稳定性引理可知 $X\notin\mathfrak D_2(\mathbb P)$，该点**不属于** $\mathcal L^2\mathfrak D_2(\mathbb P)$，直接证实 $\mathcal L^2\mathfrak D_2(\mathbb P)\subsetneq\mathfrak U_2(\mathbb P)$。
 
-同一个例子也展示了 $\mathfrak U_n$ 对封口顺序的依赖：若对这组环面局部系对调横纵两轴，改先沿 $G=\mathrm{id}_X$ 取第一次迹，算出的三点集 $\{1,2,3\}$ 不可对偶，对调后的环面映射便掉出 $\mathfrak U_2(\mathbb P)$。$\mathfrak U_n$ 只相对于选定的逐层封口顺序最大，而 $\mathcal L^n\mathfrak D_n$ 才是对一切轴序都适用的充分定义域。
+同一个例子也展示了 $\mathfrak U_n$ 对封口顺序的依赖：若对这组环面局部系对调横纵两轴，改先沿 $G=\mathrm{id}_X$ 取第一次迹，算出的三点集 $\{1,2,3\}$ 不可对偶，对调后的环面映射便越出 $\mathfrak U_2(\mathbb P)$。$\mathfrak U_n$ 只相对于选定的逐层封口顺序最大，而 $\mathcal L^n\mathfrak D_n$ 才是对一切轴序都适用的充分定义域。
 
 ## 与 HSS 迭代迹的整族比较及环面平移不变性 {#comparison-and-translations}
 
@@ -367,7 +367,7 @@ $$
 
 第一篇末尾还证明过，对配边圆旋转 $\mathbb T_{\mathrm{bord}}$ 取同伦商后，环绕数 $m=1$ 的一次迹所在分支 $N_1\simeq(S^1)_{h\mathbb T_{\mathrm{bord}}}\simeq\ast$ 可缩，因此参数圆作用的同伦不动点空间 $N_1^{h\mathbb T_{\mathrm{par}}}\simeq\ast$ 同样可缩，给出一次迹随参数圆旋转的典范同伦不变结构（与 [HSS 定理 2.14](https://arxiv.org/pdf/1511.03589#page=14) 一致）。在逐层拉回 $\mathfrak U_j=\mathcal L^j E_j\times_{\mathcal L^{j-1}V_{j-1}}\mathfrak U_{j-1}$ 中，最内圈 $\mathbb T$ 在 $\mathcal L^{j-1}V_{j-1}$ 与 $\mathfrak U_{j-1}$ 上作用平凡，单步迹 $t_j$ 的旋转不变结构恰好使下底边 $\mathcal L^{j-1}t_j$ 与之等变相容；外侧其余 $j-1$ 个参数圆则通过预合成同时作用在拉回图的三项上。逐层取等变同伦拉回，便赋予 $T_n\colon\mathfrak U_n\to\mathbb A^1_0$ 及其在 $\mathcal L^n\mathfrak D_n$ 上的限制 $\operatorname{Tr}^{(n)}$ 一套**环面 $(S^1)^n$ 的同伦相容平移不变结构**（与 [HSS 备注 2.16](https://arxiv.org/pdf/1511.03589#page=14) 相合）。
 
-环面平移只挪动各道切口的起点，不改变各轴定向或封口次序。至于对调两条坐标轴——它在图 5 中把迹从 $2$ 翻成 $1/2$，也使三点集对换的例子掉出 $\mathfrak U_2(\mathbb P)$——那属于 $\mathrm{GL}_2(\mathbb Z)$ 中行列式为 $-1$ 的换基，落在环面平移群之外。
+环面平移只挪动各道切口的起点，不改变各轴定向或封口次序。至于对调两条坐标轴——它在图 5 中把迹从 $2$ 翻成 $1/2$，也使三点集对换的例子越出 $\mathfrak U_2(\mathbb P)$——那属于 $\mathrm{GL}_2(\mathbb Z)$ 中行列式为 $-1$ 的换基，落在环面平移群之外。
 
 再回头看一眼图 4：倘若方块的上下两条横边分别是两个**不同** $1$-可对偶对象的自同态，竖向由一支带右伴随的一态射相连，沿横向取第一次迹照样能把整块松交换方块压成两个迹对象之间的一支箭头。在[下一篇《迹与特征标》](/zh/notes/characters-from-higher-traces/)里，我们将从群表示的经典特征标出发，把局部系在整个自由环路空间上的特征标表为这样一支连接两个范畴维数的箭头。
 
