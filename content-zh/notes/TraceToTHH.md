@@ -26,11 +26,11 @@ comments: true
   <a href="/zh/notes/from-the-trace/">从线性代数的迹出发</a> <span>开篇</span>
 </nav>
 
-在域 $k$ 上的有限维向量空间 $V$ 中，计算线性算子 $f\in\operatorname{End}_k(V)$ 的迹，通常要先选定一组基底 $e_1,\dots,e_n$，把 $f(e_j)=\sum_{i=1}^n a_{ij}e_i$ 写成方阵 $A=(a_{ij})$，再取对角元素之和 $\operatorname{tr}(f)=\sum_{i=1}^n a_{ii}$，事后通过 $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(A)$ 验证结果与基底选取无关。既然 $\operatorname{tr}\colon\operatorname{End}_k(V)\to k$ 只取决于算子 $f$ 自身，我们自然希望直接用范畴论的态射复合把它表出，从定义之初就绕开坐标。
+在域 $k$ 上的有限维向量空间 $V$ 中，计算线性算子 $f\in\operatorname{End}_k(V)$ 的迹，通常要先选定一组基 $e_1,\dots,e_n$，把 $f(e_j)=\sum_{i=1}^n a_{ij}e_i$ 写成方阵 $A=(a_{ij})$，再取对角元素之和 $\operatorname{tr}(f)=\sum_{i=1}^n a_{ii}$，事后通过 $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(A)$ 验证结果与基的选取无关。既然 $\operatorname{tr}\colon\operatorname{End}_k(V)\to k$ 只取决于算子 $f$ 自身，我们自然希望直接用范畴论的态射复合把它表出，从定义之初就绕开坐标。
 
 ## 无基底的迹与可对偶对象 {#duality-and-categorical-trace}
 
-记 $V^\vee=\Hom_k(V,k)$ 为对偶空间。考察无需选取基底的典范线性映射
+记 $V^\vee=\Hom_k(V,k)$ 为对偶空间。考察不依赖基的典范线性映射
 \[
     \Phi_V\colon V^\vee\otimes_k V\longrightarrow\Hom_k(V,V)=\operatorname{End}_k(V),
     \qquad \varphi\otimes v\longmapsto\bigl(w\mapsto\varphi(w)\,v\bigr).
@@ -56,7 +56,7 @@ comments: true
 \]
 之所以能把任意 $w\in V$ 原样送回 $\sum_{j=1}^n e^j(w)e_j=w$，正是因为 $\operatorname{coev}_V(1)=\sum_{j=1}^n e^j\otimes e_j$，从而 $\tilde f(1)=\sum_{i,j=1}^n a_{ij}\,e^j\otimes e_i$。
 
-现在从 $k\to V^\vee\otimes_k V$ 出发，先借张量积的对称同构 $\sigma_{V^\vee,V}\colon V^\vee\otimes_k V\xrightarrow{\sim}V\otimes_k V^\vee$ 交换两个因子，再施用求值 $\operatorname{ev}_V\colon V\otimes_k V^\vee\to k$。在基底下，$1\in k$ 依次送到
+现在从 $k\to V^\vee\otimes_k V$ 出发，先借张量积的对称同构 $\sigma_{V^\vee,V}\colon V^\vee\otimes_k V\xrightarrow{\sim}V\otimes_k V^\vee$ 交换两个因子，再施用求值 $\operatorname{ev}_V\colon V\otimes_k V^\vee\to k$。在这组基下，$1\in k$ 依次送到
 \[
     1\longmapsto\sum_{i,j=1}^n a_{ij}\,e_i\otimes e^j\longmapsto\sum_{i,j=1}^n a_{ij}\,e^j(e_i)=\sum_{i=1}^n a_{ii}=\operatorname{tr}(f).
 \]

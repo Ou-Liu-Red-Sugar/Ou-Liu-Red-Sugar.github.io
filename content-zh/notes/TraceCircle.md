@@ -93,7 +93,7 @@ $$
 $$
  R_0\;\simeq\;\operatorname{Map}_{R_1}(\mathbb 1,\mathbb 1)\;\in\;\mathrm{CAlg}(\mathsf{An}).
 $$
-各层环境范畴的张量单位串成 $\mathrm{StRing}$ 的始对象，称为绝对基底环 $\mathbb P=(\ast,\mathsf{An},1\mathrm{Pr},\ldots)$；在 $\mathbb P$ 上，$R_0$ 只记录复合乘法与同伦，不预设加法或线性底域。
+各层环境范畴的张量单位串成 $\mathrm{StRing}$ 的始对象，称为绝对基环 $\mathbb P=(\ast,\mathsf{An},1\mathrm{Pr},\ldots)$；在 $\mathbb P$ 上，$R_0$ 只记录复合乘法与同伦，不预设加法或线性底域。
 
 几何范畴定义为反范畴 $\mathrm{Gest}\coloneqq\mathrm{StRing}^{\mathrm{op}}$，环 $A\in\mathrm{StRing}$ 对应的几何对象记作 $\operatorname{Gest}(A)$。对每个层级 $j\ge 0$，遗忘函子 $(-)_j\colon\mathrm{StRing}\to\mathrm{CAlg}(j\mathrm{Pr})$ 都拥有全忠实的左伴随 $i_j\colon\mathrm{CAlg}(j\mathrm{Pr})\hookrightarrow\mathrm{StRing}$（[Cnossen 推论 5.9](https://animarium.org/gestalten/entry/inclusion-n-affine-a-algebras/index.html)）；形如 $\operatorname{Gest}(i_j C)$ 的几何对象称为 **$j$-仿射 Gestalt**。
 {{< /definition >}}
@@ -239,7 +239,7 @@ $$
 $$
 这就是泛维数在 $\dim_{R_1}(Y)$ 上诱导的标准圆周作用。
 
-换从几何一侧看，若只允许 $0$-仿射目标 $\operatorname{Gest}(i_0C)$ 来探测 $\mathfrak D\simeq\operatorname{Gest}(\mathcal A)$，伴随 $i_0\dashv(-)_0$ 使一切映射都经由[绝对基底上的 $0$-仿射化](https://animarium.org/gestalten.pdf#page=94) $\operatorname{Aff}_0(\mathfrak D)=\operatorname{Gest}(i_0\mathcal A_0)$ 分解；在测试环 $R$ 上求值并代入 $\mathcal A_0\simeq\operatorname{Free}_{\mathbb E_\infty}(B\mathbb T)$，得到
+换从几何一侧看，若只允许 $0$-仿射目标 $\operatorname{Gest}(i_0C)$ 来探测 $\mathfrak D\simeq\operatorname{Gest}(\mathcal A)$，伴随 $i_0\dashv(-)_0$ 使一切映射都经由[绝对基上的 $0$-仿射化](https://animarium.org/gestalten.pdf#page=94) $\operatorname{Aff}_0(\mathfrak D)=\operatorname{Gest}(i_0\mathcal A_0)$ 分解；在测试环 $R$ 上求值并代入 $\mathcal A_0\simeq\operatorname{Free}_{\mathbb E_\infty}(B\mathbb T)$，得到
 $$
  \operatorname{Aff}_0(\mathfrak D)(R)
  \;\simeq\;\operatorname{Map}_{\mathrm{CAlg}(\mathsf{An})}\bigl(\mathcal A_0,R_0\bigr)

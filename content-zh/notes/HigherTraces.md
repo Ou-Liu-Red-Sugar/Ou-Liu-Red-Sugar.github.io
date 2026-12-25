@@ -159,13 +159,13 @@ $$
 $$
  \underline{\operatorname{End}}_{R_2}(\mathbb 1)\;\simeq\;R_1.
 $$
-为了把上一篇的一次泛迹搬到更高层使用，引入 [Scholze 命题 6.4](https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf#page=49) 与 [Cnossen 讲义第 48 页](https://animarium.org/gestalten.pdf#page=48)的**移位函子** $\sigma$。移位会连同基底环一并改变：对绝对基底环 $\mathbb P=(\ast,\mathsf{An},1\mathrm{Pr},\ldots)$ 移位一次得到新基底环 $\sigma\mathbb P$，其第 $0$ 层为 $(\sigma\mathbb P)_0\simeq(\mathsf{An}^\kappa)^\simeq$、第 $1$ 层为 $(\sigma\mathbb P)_1=1\mathrm{Pr}$，已与 $\mathbb P$ 不同；连移 $k$ 次则落到基底环 $\sigma^k\mathbb P$ 上。对任意 $\mathbb P$-代数 $R\in\mathrm{StRing}$，向上移位 $k$ 层首先给出 $\sigma^k\mathbb P$ 上的相对代数 $\sigma^k\mathbb P\to\sigma^k R$，构成范畴等价
+为了把上一篇的一次泛迹搬到更高层使用，引入 [Scholze 命题 6.4](https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf#page=49) 与 [Cnossen 讲义第 48 页](https://animarium.org/gestalten.pdf#page=48)的**移位函子** $\sigma$。移位会连同基环一并改变：对绝对基环 $\mathbb P=(\ast,\mathsf{An},1\mathrm{Pr},\ldots)$ 移位一次得到新的基环 $\sigma\mathbb P$，其第 $0$ 层为 $(\sigma\mathbb P)_0\simeq(\mathsf{An}^\kappa)^\simeq$、第 $1$ 层为 $(\sigma\mathbb P)_1=1\mathrm{Pr}$，已与 $\mathbb P$ 不同；连移 $k$ 次则落到基环 $\sigma^k\mathbb P$ 上。对任意 $\mathbb P$-代数 $R\in\mathrm{StRing}$，向上移位 $k$ 层首先给出 $\sigma^k\mathbb P$ 上的相对代数 $\sigma^k\mathbb P\to\sigma^k R$，构成范畴等价
 $$
  \bar\sigma_k\colon\mathrm{StRing}\xrightarrow{\;\sim\;}\mathrm{StRing}_{\sigma^k\mathbb P/},
 $$
-再沿始对象发出的唯一态射 $\mathbb P\to\sigma^k\mathbb P$ 忘掉相对基底结构映射（即复合遗忘函子 $\mathrm{StRing}_{\sigma^k\mathbb P/}\to\mathrm{StRing}$），便得到原环范畴上的自函子 $\sigma^k\colon\mathrm{StRing}\to\mathrm{StRing}$。
+再沿始对象发出的唯一态射 $\mathbb P\to\sigma^k\mathbb P$ 忘掉相对基环的结构映射（即复合遗忘函子 $\mathrm{StRing}_{\sigma^k\mathbb P/}\to\mathrm{StRing}$），便得到原环范畴上的自函子 $\sigma^k\colon\mathrm{StRing}\to\mathrm{StRing}$。
 
-特别在 $k=1$ 时，$\sigma R$ 的第 $1$ 层 $(\sigma R)_1\in\mathrm{CAlg}(1\mathrm{Pr})$ 是将 $R_2\in\mathrm{CAlg}(2\mathrm{Pr})$ 沿基底遗忘函子忘到 $1\mathrm{Pr}=\mathrm{Pr}^{\mathrm L}_\kappa$ 所得的对称幺半 $\infty$-范畴，第 $0$ 层 $(\sigma R)_0$ 则是充实自同态范畴 $R_1$ 的全局点生象。在 $\sigma R$ 上调用上一篇的 $\mathfrak D$、$\mathbb A^1_0$ 与一次泛迹 $\operatorname{tr}$，记作
+特别在 $k=1$ 时，$\sigma R$ 的第 $1$ 层 $(\sigma R)_1\in\mathrm{CAlg}(1\mathrm{Pr})$ 是将 $R_2\in\mathrm{CAlg}(2\mathrm{Pr})$ 沿遗忘函子忘到 $1\mathrm{Pr}=\mathrm{Pr}^{\mathrm L}_\kappa$ 所得的对称幺半 $\infty$-范畴，第 $0$ 层 $(\sigma R)_0$ 则是充实自同态范畴 $R_1$ 的全局点生象。在 $\sigma R$ 上调用上一篇的 $\mathfrak D$、$\mathbb A^1_0$ 与一次泛迹 $\operatorname{tr}$，记作
 $$
  \begin{aligned}
  E_2(R)&=\mathfrak D(\sigma R),\qquad
@@ -187,7 +187,7 @@ $$
 $$
 它与 {{< thmref "def-double-trace" >}} 中诱导自同态 $G_\alpha$ 的整族一致性留到[末节](#comparison-and-translations)核对。但 $\mathcal L t_2$ 只保证一次迹 $\operatorname{Tr}(F)$ 落在 $\kappa$-紧对象的群胚核 $V_1(R)\simeq(R_1^\kappa)^\simeq$ 里，而下一层的迹 $t_1=\operatorname{tr}\colon\mathcal L\mathfrak D\to\mathbb A^1_0$ 只定义在可对偶对象组成的子生象 $\mathfrak D(R)=(R_1^{\mathrm{dual}})^\simeq\subset V_1(R)$ 上。
 
-拿绝对基底本身 $R=\mathbb P$ 试算一个例子，就能看到一次取迹怎样越出 $\mathfrak D$。$\mathbb P$ 的第 $2$ 层是 $1\mathrm{Pr}$（以 Lurie 张量积为幺半积，单位为 $\mathsf{An}$），第 $1$ 层是以乘积为幺半结构的生象范畴 $(\mathsf{An},\times,\ast)$。取静止两点集 $I=\{1,2\}$，在第 $2$ 层考虑生象预层范畴
+拿绝对基 $R=\mathbb P$ 本身试算一个例子，就能看到一次取迹怎样越出 $\mathfrak D$。$\mathbb P$ 的第 $2$ 层是 $1\mathrm{Pr}$（以 Lurie 张量积为幺半积，单位为 $\mathsf{An}$），第 $1$ 层是以乘积为幺半结构的生象范畴 $(\mathsf{An},\times,\ast)$。取静止两点集 $I=\{1,2\}$，在第 $2$ 层考虑生象预层范畴
 $$
  X\;=\;\mathcal P(I)\;\simeq\;\mathsf{An}\times\mathsf{An}\;\in\;1\mathrm{Pr},
 $$
@@ -244,7 +244,7 @@ $$
 其中第一投影 $\operatorname{pr}_1\colon\mathfrak U_j\hookrightarrow\mathcal L^j E_j$ 继续充当下一步的连通分支包含。
 {{< /definition >}}
 
-这套逐层筛出的定义域 $\mathfrak U_j\hookrightarrow\mathcal L^j E_j$ 全部是可表 Gestalt。记 $h_S(R)=\operatorname{Map}_{\mathrm{StRing}}(S,R)$，$\mathfrak D$ 与 $\mathbb A^1_0$ 在第一篇中已有表示环。对于移位，由于 $\sigma^k$ 是相对移位等价 $\bar\sigma_k\colon\mathrm{StRing}\xrightarrow{\sim}\mathrm{StRing}_{\sigma^k\mathbb P/}$ 与遗忘基底函子的复合，先取遗忘基底函子的左伴随 $S\mapsto(\sigma^k\mathbb P\to\sigma^k\mathbb P\sqcup S)$，再接逆等价 $\bar\sigma_k^{-1}$，所得的环 $\bar\sigma_k^{-1}(\sigma^k\mathbb P\to\sigma^k\mathbb P\sqcup S)$ 便表示 $h_S\circ\sigma^k$；对 $h_S$ 取自由环路 $\mathcal L h_S$，对应将表示环 $S$ 与生象 $S^1$ 在 $\mathrm{StRing}$ 中取余幂 $S^1\odot S\coloneqq\operatorname*{colim}_{S^1}S$；至于同伦拉回，若 $\mathcal L^2 E_2$、$\mathcal L V_1$ 与 $\mathcal L\mathfrak D$ 依次由环 $A,B,C$ 表示，环范畴中的同伦推出 $A\sqcup_B C$ 便满足
+这套逐层筛出的定义域 $\mathfrak U_j\hookrightarrow\mathcal L^j E_j$ 全部是可表 Gestalt。记 $h_S(R)=\operatorname{Map}_{\mathrm{StRing}}(S,R)$，$\mathfrak D$ 与 $\mathbb A^1_0$ 在第一篇中已有表示环。对于移位，由于 $\sigma^k$ 是相对移位等价 $\bar\sigma_k\colon\mathrm{StRing}\xrightarrow{\sim}\mathrm{StRing}_{\sigma^k\mathbb P/}$ 与忘掉基环的遗忘函子的复合，先取该遗忘函子的左伴随 $S\mapsto(\sigma^k\mathbb P\to\sigma^k\mathbb P\sqcup S)$，再接逆等价 $\bar\sigma_k^{-1}$，所得的环 $\bar\sigma_k^{-1}(\sigma^k\mathbb P\to\sigma^k\mathbb P\sqcup S)$ 便表示 $h_S\circ\sigma^k$；对 $h_S$ 取自由环路 $\mathcal L h_S$，对应将表示环 $S$ 与生象 $S^1$ 在 $\mathrm{StRing}$ 中取余幂 $S^1\odot S\coloneqq\operatorname*{colim}_{S^1}S$；至于同伦拉回，若 $\mathcal L^2 E_2$、$\mathcal L V_1$ 与 $\mathcal L\mathfrak D$ 依次由环 $A,B,C$ 表示，环范畴中的同伦推出 $A\sqcup_B C$ 便满足
 $$
  \operatorname{Map}_{\mathrm{StRing}}(A\sqcup_B C,R)
  \;\simeq\;\mathcal L^2 E_2(R)\times_{\mathcal L V_1(R)}\mathcal L\mathfrak D(R)
@@ -343,7 +343,7 @@ $$
 
 - **入口完全可对偶（与封口顺序无关的充分定义域）** $\mathcal L^n\mathfrak D_n\hookrightarrow\mathfrak U_n$：顶层完全可对偶性保证每次取迹后仍留在下一层完全可对偶对象中，任意置换环面坐标轴都不会掉出定义域。
 
-当 $n\ge 2$ 时，充分定义域到拉回定义域的包含 $\mathcal L^n\mathfrak D_n\hookrightarrow\mathfrak U_n$ **可以是严格真包含**。把前面绝对基底 $R=\mathbb P$ 上的两点集换成**三点集** $I=\{1,2,3\}$，取 $X=\mathcal P(I)\simeq\mathsf{An}^3\in E_2(\mathbb P)$：令内圈自等价 $F=w^*$ 由对换 $w=(12)\in S_3$（交换前两项、固定第 $3$ 项）诱导，外圈取 $G=\mathrm{id}_X$，中央比较取 $\alpha=\mathrm{id}$。先沿内圈对 $F=w^*$ 取迹时，$\mathrm{id}_X\otimes w^*$ 把三阶对角阵 $\mathrm{diag}(\ast,\ast,\ast)$ 的前两列互换，主对角线上只剩第 $3$ 项不动点：
+当 $n\ge 2$ 时，充分定义域到拉回定义域的包含 $\mathcal L^n\mathfrak D_n\hookrightarrow\mathfrak U_n$ **可以是严格真包含**。把前面绝对基 $R=\mathbb P$ 上的两点集换成**三点集** $I=\{1,2,3\}$，取 $X=\mathcal P(I)\simeq\mathsf{An}^3\in E_2(\mathbb P)$：令内圈自等价 $F=w^*$ 由对换 $w=(12)\in S_3$（交换前两项、固定第 $3$ 项）诱导，外圈取 $G=\mathrm{id}_X$，中央比较取 $\alpha=\mathrm{id}$。先沿内圈对 $F=w^*$ 取迹时，$\mathrm{id}_X\otimes w^*$ 把三阶对角阵 $\mathrm{diag}(\ast,\ast,\ast)$ 的前两列互换，主对角线上只剩第 $3$ 项不动点：
 $$
  \operatorname{Tr}_{1\mathrm{Pr}}(w^*)
  \;\simeq\;\varnothing\sqcup\varnothing\sqcup\ast
