@@ -50,14 +50,14 @@ In the commutative case $\mathrm{THH}(A)\simeq S^1\odot A$, the circle came dire
 
 Push the question one step further. Given an arbitrary symmetric monoidal category $(\mathcal C,\otimes,\mathbb 1)$ and a dualisable object $X\in\mathcal C$, the definition of $\dim_{\mathcal C}(X)=\operatorname{tr}(\mathrm{id}_X)$ uses only tensor products, the symmetry isomorphism and duality pairings—never mentioning $S^1$. Can the operation of taking the trace recover the circle by itself?
 
-Looking at a single fixed category $\mathcal C$ hits a wall immediately. In ordinary rational vector spaces $\mathcal C=\mathsf{Vect}_{\mathbb Q}$, the endomorphism anima of the tensor unit $\mathbb Q$ is just the <strong>[static anima](/en/wiki/static-anima/)</strong> $\mathbb Q$ (all higher homotopy groups vanish); the plane $\mathbb Q^2$ evaluates to the number $2$, whose automorphism space is a single point, so there is no way to recover $S^1$ from the single output $2$. Conversely, if we look only at $\mathsf{Span}(\mathsf{An})$, every object happens to be self-dual ($X^\vee=X$), so $\mathcal L X$ can be traversed backwards as well as rotated, making it hard to tell which symmetries come from the trace formula itself and which are accidental gifts of spans.
+Fixing a category $\mathcal C$ cannot recover the circle from trace values alone. In the category $\mathcal C=\mathsf{Vect}_{\mathbb Q}$ of rational vector spaces, the endomorphism anima of the tensor unit $\mathbb Q$ is just the [static anima](/en/wiki/static-anima/) $\mathbb Q$ (all higher homotopy groups vanish); the plane $\mathbb Q^2$ evaluates to $2\in\mathbb Q$, whose loop space $\Omega_2(\mathbb Q)$ in the static anima $\mathbb Q$ is a single point, so there is no way to recover $S^1$ from the single output $2$. Conversely, if we look only at $\mathsf{Span}(\mathsf{An})$, every object happens to be self-dual ($X^\vee=X$), so $\mathcal L X$ can be traversed backwards as well as rotated, making it hard to tell which symmetries come from the trace formula itself and which are extra symmetries specific to spans.
 
-Because a single evaluation can either collapse genuine symmetries or mix in accidental ones, we should examine **the natural operation of taking categorical dimension itself**. Every symmetric monoidal functor $\mathcal C\to\mathcal D$ preserves dualisable objects and sends endomorphisms of the unit in $\mathcal C$ to endomorphisms of the unit in $\mathcal D$. On the category of small symmetric monoidal categories and symmetric monoidal functors (a large category will be handled by passing to a larger universe [below](#rotation)), this defines two $\mathsf{An}$-valued functors,
+Because evaluating in a single category is obscured by symmetries specific to that category, we examine **the natural operation of taking categorical dimension itself**. Every symmetric monoidal functor $\mathcal C\to\mathcal D$ preserves dualisable objects and sends endomorphisms of the unit in $\mathcal C$ to endomorphisms of the unit in $\mathcal D$. On the category of small symmetric monoidal categories and symmetric monoidal functors (a large category will be handled by passing to a larger universe [below](#rotation)), this defines two $\mathsf{An}$-valued functors,
 $$
  F(\mathcal C)\;=\;(\mathcal C^{\mathrm{dual}})^\simeq,\qquad
  G(\mathcal C)\;=\;\operatorname{Map}_{\mathcal C}(\mathbb 1,\mathbb 1),
 $$
-the groupoid core of dualisable objects and the endomorphism anima of the tensor unit. Sending $X\in F(\mathcal C)$ to $\dim_{\mathcal C}(X)=\operatorname{tr}(\mathrm{id}_X)$ assembles into a natural transformation
+the groupoid core of dualisable objects and the endomorphism anima of the tensor unit. Because the anima of duality data on a given dualisable object is contractible ([Lurie, *Higher Algebra* §4.6.1](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=653)), sending $X\in F(\mathcal C)$ to $\dim_{\mathcal C}(X)=\operatorname{tr}(\mathrm{id}_X)$ defines a canonical natural transformation
 $$
  \dim\colon F\Longrightarrow G.
 $$
@@ -76,26 +76,26 @@ Equivalently, the connected component of $\dim$ in $\operatorname{Nat}(F,G)$ is 
 
 Notice that the automorphism group anima itself must be the connected circle $S^1\simeq B\mathbb Z$, not the static group $\mathbb Z$. A static $\mathbb Z$-action on $\mathrm{THH}(A)$ would merely iterate a single self-equivalence; only the connected group anima $S^1\simeq B\mathbb Z$ lets every finite cyclic subgroup $C_p\subset S^1$ restrict along $BC_p\to BS^1$ to a nontrivial homotopy action (as needed for $\mathrm{TC}$). Conversely, because $\pi_0(S^1)=\ast$, rotation by any fixed angle is individually homotopic to the identity, which is why the entire circle action vanishes upon $1$-categorical truncation.
 
-## Classifying $F$ and $G$ together: Gestalten from the level gap {#gestalten-from-level-gap}
+## The categorical level gap and Gestalten {#gestalten-from-level-gap}
 
-To compute the entire mapping anima $\operatorname{Nat}(F,G)$, the cleanest route is to ask how $F$ and $G$ are classified—can we represent both $F$ and $G$ by geometric objects and read off $\operatorname{Nat}(F,G)$ at once via the Yoneda lemma?
+To compute the mapping anima $\operatorname{Nat}(F,G)$, ask how $F$ and $G$ are classified—can we represent both $F$ and $G$ by geometric objects and read off $\operatorname{Nat}(F,G)$ via the Yoneda lemma?
 
-Putting $F$ and $G$ side by side immediately exposes a **categorical level gap**:
+Putting $F$ and $G$ side by side exposes a **categorical level gap**:
 
-- $F(\mathcal C)=(\mathcal C^{\mathrm{dual}})^\simeq$ picks out a **dualisable object** inside $\mathcal C$, probing level-$1$ categorical and duality structure;
+- $F(\mathcal C)=(\mathcal C^{\mathrm{dual}})^\simeq$ picks out a **dualisable object** inside $\mathcal C$, sitting at level $1$ of categories and duality;
 
-- $G(\mathcal C)=\operatorname{Map}_{\mathcal C}(\mathbb 1,\mathbb 1)$ picks out a **scalar point** in the endomorphism anima of the unit (a commutative monoid in $\mathsf{An}$ under composition), probing level-$0$ anima structure.
+- $G(\mathcal C)=\operatorname{Map}_{\mathcal C}(\mathbb 1,\mathbb 1)$ picks out a point in the endomorphism anima of the unit (a commutative monoid in $\mathsf{An}$ under composition), sitting one level down at level $0$.
 
-In ordinary algebraic geometry, picking a geometric point and picking a scalar function value are both classified within the same category of commutative rings $\mathrm{CAlg}$ (say by $k[t]$). Here, however, $F$ lives at the level of categories while $G$ lives at the level of scalar anima; $\mathrm{Mod}_A\in\mathrm{Pr}^{\mathrm L}_{\mathrm{st}}$ is already a category in this note, and [higher traces](/en/notes/from-universal-dimension-to-higher-traces/) will keep natural transformations between functors and climb to $(\infty,2)$-categories and beyond. Representing $F$ and $G$ inside **a single geometric category** therefore requires test "coordinate rings" that weld level-$0$ commutative monoid anima $R_0$, level-$1$ symmetric monoidal presentable categories $R_1$, and higher levels $R_2,\ldots$ into one coherent tower. This is the starting point of **Gestalten**, developed by Peter Scholze and Germán Stefanich (following the notation of [Bastiaan Cnossen’s lecture notes](https://animarium.org/gestalten/) and [Scholze’s notes](https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf#page=5)).
+In classical algebraic geometry, specifying a point or a function to the affine line is classified within a single category of commutative rings (for instance by $\mathbb Z[t]$). Here, however, $F$ and $G$ sit at levels $1$ and $0$ respectively; $\mathrm{Mod}_A\in\mathrm{Pr}^{\mathrm L}_{\mathrm{st}}$ is already a category in this note, and [higher traces](/en/notes/from-universal-dimension-to-higher-traces/) will keep natural transformations between functors and climb to $(\infty,2)$-categories and beyond. Representing these cross-level functors inside **a single geometric category** calls for coordinate rings that combine level-$0$ $\mathbb E_\infty$-monoids $R_0$ (commutative monoids in $\mathsf{An}$), level-$1$ symmetric monoidal presentable categories $R_1$, and higher levels $R_2,\ldots$ into one coherent tower. This is the starting point of **Gestalten**, developed by Peter Scholze and Germán Stefanich (following the notation of [Bastiaan Cnossen’s lecture notes](https://animarium.org/gestalten/) and [Scholze’s notes](https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf#page=5)).
 
 {{< definition id="def-gestalten" title="Stefanich rings, Gestalten and $j$-affine objects" >}}
-Fix $\kappa=\aleph_1$ and set $0\mathrm{Pr}=\mathsf{An}$, $1\mathrm{Pr}=\mathrm{Pr}^{\mathrm L}_\kappa$ (whose objects are $\kappa$-presentable categories and whose morphisms are functors preserving small colimits and $\kappa$-compact objects), and inductively $j\mathrm{Pr}$. A **Stefanich ring** $R\in\mathrm{StRing}$ is a tower of commutative algebras $(R_0,R_1,R_2,\ldots)$ with $R_j\in\mathrm{CAlg}(j\mathrm{Pr})$, where each $R_j$ is locked to $R_{j+1}$ as the $j\mathrm{Pr}$-enriched endomorphism object of its tensor unit; in particular, between levels $1$ and $0$,
+Fix $\kappa=\aleph_1$ and set $0\mathrm{Pr}=\mathsf{An}$, $1\mathrm{Pr}=\mathrm{Pr}^{\mathrm L}_\kappa$ (whose objects are $\kappa$-presentable categories and whose morphisms are functors preserving small colimits and $\kappa$-compact objects), and inductively $j\mathrm{Pr}$. A **Stefanich ring** $R\in\mathrm{StRing}$ is a tower of commutative algebras $(R_0,R_1,R_2,\ldots)$ with $R_j\in\mathrm{CAlg}(j\mathrm{Pr})$, equipped with coherent equivalences identifying each $R_j$ with the $j\mathrm{Pr}$-enriched endomorphism object of the tensor unit in $R_{j+1}$; in particular, between levels $1$ and $0$,
 $$
  R_0\;\simeq\;\operatorname{Map}_{R_1}(\mathbb 1,\mathbb 1)\;\in\;\mathrm{CAlg}(\mathsf{An}).
 $$
 The tensor units of the ambient levels form the initial object of $\mathrm{StRing}$, the absolute base ring $\mathbb P=(\ast,\mathsf{An},1\mathrm{Pr},\ldots)$; over $\mathbb P$, the bottom level $R_0$ records only composition multiplication and homotopies, without presupposing addition or a base field.
 
-Set $\mathrm{Gest}\coloneqq\mathrm{StRing}^{\mathrm{op}}$ and write $\operatorname{Gest}(A)$ for the geometric object corresponding to $A\in\mathrm{StRing}$. For every $j\ge 0$, the forgetful functor $(-)_j\colon\mathrm{StRing}\to\mathrm{CAlg}(j\mathrm{Pr})$ admits a fully faithful left adjoint $i_j\colon\mathrm{CAlg}(j\mathrm{Pr})\hookrightarrow\mathrm{StRing}$ ([Cnossen, Corollary 5.9](https://animarium.org/gestalten/entry/inclusion-n-affine-a-algebras/index.html)); an object of the form $\operatorname{Gest}(i_j C)$ is called a **$j$-affine Gestalt**.
+Set $\mathrm{Gest}\coloneqq\mathrm{StRing}^{\mathrm{op}}$ and write $\operatorname{Gest}(R)$ for the geometric object corresponding to $R\in\mathrm{StRing}$. For every $j\ge 0$, the forgetful functor $(-)_j\colon\mathrm{StRing}\to\mathrm{CAlg}(j\mathrm{Pr})$ admits a fully faithful left adjoint $i_j\colon\mathrm{CAlg}(j\mathrm{Pr})\hookrightarrow\mathrm{StRing}$ ([Cnossen, Corollary 5.9](https://animarium.org/gestalten/entry/inclusion-n-affine-a-algebras/index.html)); an object of the form $\operatorname{Gest}(i_j C)$ is called a **$j$-affine Gestalt**.
 {{< /definition >}}
 
 Evaluating on Stefanich rings $R$ (as we see shortly, any small symmetric monoidal category embeds into a Stefanich ring via presheaves without altering unit endomorphisms), $F$ and $G$ become two functors of points $\mathrm{StRing}\to\mathsf{An}$ (presheaves on $\mathrm{Gest}$),
@@ -105,13 +105,13 @@ $$
 $$
 connected by $\dim\colon\mathfrak D\to\mathbb A^1_0$. Using the adjunctions $i_j\dashv(-)_j$, we represent $G=\mathbb A^1_0$ immediately and isolate what is needed for $F=\mathfrak D$:
 
-1. **$0$-affine representation of the scalar line $\mathbb A^1_0$**: Picking an element of $R_0\in\mathrm{CAlg}(\mathsf{An})$ is classified by the free $\mathbb E_\infty$-anima on one point, $\operatorname{Free}_{\mathbb E_\infty}(\ast)$. Composing with $i_0\dashv(-)_0$ gives
+1. **$0$-affine representation of $\mathbb A^1_0$**: Picking an element of $R_0\in\mathrm{CAlg}(\mathsf{An})$ is classified by the free $\mathbb E_\infty$-anima on one point, $\operatorname{Free}_{\mathbb E_\infty}(\ast)$. Composing with $i_0\dashv(-)_0$ gives
    $$
     \operatorname{Map}_{\mathrm{StRing}}\bigl(i_0\operatorname{Free}_{\mathbb E_\infty}(\ast),\,R\bigr)
     \;\simeq\;\operatorname{Map}_{\mathrm{CAlg}(\mathsf{An})}\bigl(\operatorname{Free}_{\mathbb E_\infty}(\ast),\,R_0\bigr)
     \;\simeq\;R_0\;=\;\mathbb A^1_0(R),
    $$
-   so $\mathbb A^1_0\simeq\operatorname{Gest}\bigl(i_0\operatorname{Free}_{\mathbb E_\infty}(\ast)\bigr)$ is $0$-affine. Consequently, whenever a Gestalt $\mathfrak X\simeq\operatorname{Gest}(\mathcal A)$ is represented by $\mathcal A\in\mathrm{StRing}$, the mapping anima from $\mathfrak X$ to $\mathbb A^1_0$—the space of natural scalar functions on $\mathfrak X$—is simply the level-$0$ anima of $\mathcal A$:
+   so $\mathbb A^1_0\simeq\operatorname{Gest}\bigl(i_0\operatorname{Free}_{\mathbb E_\infty}(\ast)\bigr)$ is $0$-affine. Consequently, whenever a Gestalt $\mathfrak X\simeq\operatorname{Gest}(\mathcal A)$ is represented by $\mathcal A\in\mathrm{StRing}$, the mapping anima from $\mathfrak X$ to $\mathbb A^1_0$ is simply the level-$0$ anima of $\mathcal A$:
    $$
     \operatorname{Map}_{\mathrm{Gest}}\bigl(\operatorname{Gest}(\mathcal A),\,\mathbb A^1_0\bigr)
     \;\simeq\;\operatorname{Map}_{\mathrm{StRing}}\bigl(i_0\operatorname{Free}_{\mathbb E_\infty}(\ast),\,\mathcal A\bigr)
@@ -142,7 +142,7 @@ Next, inspect the morphisms and homotopies generated by duality between signed p
 
 - **Elementary arcs**: Beyond identity intervals on $+$ and $-$, coevaluation $\operatorname{coev}\colon\varnothing\to -\sqcup +$ is a left-hand cup creating a negative and a positive point out of $\varnothing$, while symmetry followed by evaluation $\operatorname{ev}\circ\sigma\colon -\sqcup +\to\varnothing$ is a right-hand cap pairing them back into $\varnothing$.
 
-- **Straightening and closing**: Joining one end of a cup to the matching end of a cap while leaving one incoming and one outgoing end free forms an S-bend, which the triangle identities straighten homotopically to an identity interval; joining both pairs of ends closes the strand into an oriented circle $d\colon\varnothing\to\varnothing$ with no free ends left to pull back to $\varnothing$.
+- **Straightening and closing**: Joining one end of a cup to the matching end of a cap while leaving one incoming and one outgoing end free forms an S-bend, which the triangle identities straighten homotopically to an identity interval; joining both pairs of ends closes the strand into an oriented circle $d\colon\varnothing\to\varnothing$.
 
 - **Retaining deformation spaces**: In an $\infty$-category, straightening an S-bend or sliding a closed circle around requires more than recording static diffeomorphism classes: we must retain the full homotopy type of orientation-preserving diffeomorphisms fixing boundary collars, or every nontrivial motion of the circle disappears at the outset.
 
@@ -170,7 +170,7 @@ To place the small category $\mathcal B$ into $1\mathrm{Pr}=\mathrm{Pr}^{\mathrm
 & R_1
 {{< /tikzcd >}}
 
-To check that this extension belongs to $1\mathrm{Pr}$, we verify preservation of $\kappa$-compact objects. On the source side, representable presheaves are completely compact, closed under Day convolution, and generate all $\kappa$-compact presheaves under $\kappa$-small colimits, placing $\mathcal P(\mathcal B)$ in $\mathrm{CAlg}(1\mathrm{Pr})$. On the target side, in any $R_1\in\mathrm{CAlg}(1\mathrm{Pr})$ the unit map $\mathsf{An}\to R_1$ belongs to $1\mathrm{Pr}$ and sends the $\kappa$-compact point $\ast$ to $\mathbb 1$, so $\mathbb 1$ is $\kappa$-compact in $R_1$; for every dualisable $X\in R_1^{\mathrm{dual}}$, the functor $\operatorname{Map}_{R_1}(X,-)\simeq\operatorname{Map}_{R_1}(\mathbb 1,X^\vee\otimes-)$ preserves $\kappa$-filtered colimits, making $X$ itself $\kappa$-compact. Setting $X=Z(+)$, each $y(P)$ maps to a finite tensor product of copies of $X$ and $X^\vee$ (still dualisable and hence $\kappa$-compact), so $\mathcal P(\mathcal B)\to R_1$ automatically preserves $\kappa$-compact objects (see [Adam Dauser, MFO Report 37/2026, p. 12](https://publications.mfo.de/bitstream/handle/mfo/4464/OWR_2026_37.pdf?sequence=1#page=12)).
+To check that this extension belongs to $1\mathrm{Pr}$, we verify preservation of $\kappa$-compact objects. On the source side, representable presheaves are compact objects (hence $\kappa$-compact), closed under Day convolution, and generate all $\kappa$-compact presheaves under $\kappa$-small colimits ($\kappa=\aleph_1$ includes countable colimits and is therefore closed under splitting idempotents), placing $\mathcal P(\mathcal B)$ in $\mathrm{CAlg}(1\mathrm{Pr})$. On the target side, in any $R_1\in\mathrm{CAlg}(1\mathrm{Pr})$ the unit map $\mathsf{An}\to R_1$ belongs to $1\mathrm{Pr}$ and sends the $\kappa$-compact point $\ast$ to $\mathbb 1$, so $\mathbb 1$ is $\kappa$-compact in $R_1$; for every dualisable $X\in R_1^{\mathrm{dual}}$, the functor $\operatorname{Map}_{R_1}(X,-)\simeq\operatorname{Map}_{R_1}(\mathbb 1,X^\vee\otimes-)$ preserves $\kappa$-filtered colimits, making $X$ itself $\kappa$-compact. Setting $X=Z(+)$, each $y(P)$ maps to a finite tensor product of copies of $X$ and $X^\vee$ (still dualisable and hence $\kappa$-compact), so $\mathcal P(\mathcal B)\to R_1$ automatically preserves $\kappa$-compact objects (see [Adam Dauser, MFO Report 37/2026, p. 12](https://publications.mfo.de/bitstream/handle/mfo/4464/OWR_2026_37.pdf?sequence=1#page=12)).
 
 Setting
 $$
@@ -184,20 +184,20 @@ $$
  \;\simeq\;\operatorname{Fun}^{\otimes}(\mathcal B,R_1)^\simeq
  \;\simeq\;\mathfrak D(R),
 $$
-exhibiting $\mathfrak D\simeq\operatorname{Gest}(\mathcal A)$ as a $1$-affine Gestalt with universal dualisable point $u=y(+)$.
+exhibiting $\mathfrak D\simeq\operatorname{Gest}(\mathcal A)$ as a $1$-affine Gestalt with universal dualisable object $u=y(+)$.
 
-Substituting $\mathcal U=\mathcal P(\mathcal B)$ into our reduction formula and using full faithfulness of the symmetric monoidal Yoneda embedding $y\colon\mathcal B\hookrightarrow\mathcal P(\mathcal B)$ now computes the space of natural scalar functions in one stroke:
+Substituting $\mathcal U=\mathcal P(\mathcal B)$ into our reduction formula and using full faithfulness of the symmetric monoidal Yoneda embedding $y\colon\mathcal B\hookrightarrow\mathcal P(\mathcal B)$ now identifies the mapping anima from $\mathfrak D$ to $\mathbb A^1_0$:
 $$
  \operatorname{Map}_{\mathrm{Gest}}(\mathfrak D,\mathbb A^1_0)
  \;\simeq\;\mathcal A_0
  \;\simeq\;\operatorname{Map}_{\mathcal P(\mathcal B)}\bigl(y(\varnothing),y(\varnothing)\bigr)
  \;\simeq\;\operatorname{Map}_{\mathcal B}(\varnothing,\varnothing).
 $$
-The right-hand side is the moduli space of closed oriented $1$-manifolds. Every such manifold is a disjoint union of $m\ge 0$ oriented circles: a single circle has automorphism group $\mathrm{Diff}^+(S^1)$ and classifying component $B\mathrm{Diff}^+(S^1)$, while $m$ circles also carry the permutation action of $\Sigma_m$ ([Steinebrunner, Lemma 5.8](https://arxiv.org/pdf/1811.11654#page=22)).
+(Because the small category $\mathcal B$ likewise corepresents $F$ among small symmetric monoidal categories, Yoneda's lemma gives $\operatorname{Nat}(F,G)\simeq G(\mathcal B)=\operatorname{Map}_{\mathcal B}(\varnothing,\varnothing)$ as well.) The right-hand side is the moduli space of closed oriented $1$-manifolds. Every such manifold is a disjoint union of $m\ge 0$ oriented circles: a single circle has automorphism group $\mathrm{Diff}^+(S^1)$ and classifying component $B\mathrm{Diff}^+(S^1)$, while $m$ circles also carry the permutation action of $\Sigma_m$ ([Steinebrunner, Lemma 5.8](https://arxiv.org/pdf/1811.11654#page=22)).
 
 Write $\mathbb T=\mathbb R/\mathbb Z\cong S^1$ for rigid rotations and consider evaluation at the basepoint, $\mathrm{Diff}^+(S^1)\to S^1,\;g\mapsto g(0)$. Post-composing any $g\in\mathrm{Diff}^+(S^1)$ with the inverse rotation $r_{-g(0)}$ lands in the fibre fixing $0\in\mathbb R/\mathbb Z$, where $r_{-g(0)}\circ g$ lifts uniquely to a smooth $f\colon\mathbb R\to\mathbb R$ with $f(0)=0$, $f(t+1)=f(t)+1$ and $f'(t)>0$; linear interpolation $f_s(t)=(1-s)f(t)+st$ ($s\in[0,1]$) preserves positive derivative and periodicity throughout, contracting the basepoint-fixing fibre onto $\mathrm{id}_{S^1}$.
 
-Hence $\mathbb T\hookrightarrow\mathrm{Diff}^+(S^1)$ is a homotopy equivalence, $B\mathrm{Diff}^+(S^1)\simeq B\mathbb T$, and the space of natural scalar functions decomposes by circle count $m\ge 0$ into the free $\mathbb E_\infty$-anima (where $h\Sigma_m$ denotes homotopy orbits; see {{< thmref "def-borel" >}} below)
+Hence $\mathbb T\hookrightarrow\mathrm{Diff}^+(S^1)$ is a homotopy equivalence, $B\mathrm{Diff}^+(S^1)\simeq B\mathbb T$, and $\operatorname{Map}_{\mathrm{Gest}}(\mathfrak D,\mathbb A^1_0)$ decomposes by circle count $m\ge 0$ into the free $\mathbb E_\infty$-anima (where $h\Sigma_m$ denotes homotopy orbits; see {{< thmref "def-borel" >}} below)
 $$
  \operatorname{Map}_{\mathrm{Gest}}(\mathfrak D,\mathbb A^1_0)
  \;\simeq\;\coprod_{m\ge 0}\bigl((B\mathbb T)^m\bigr)_{h\Sigma_m}
@@ -205,25 +205,25 @@ $$
 $$
 
 <figure id="trace-fig-1" class="trace-figure">
-  <a href="/notebook/trace/en/fig-03-disjoint-circles.svg" data-trace-view="image" aria-label="Enlarge figure 1 · Natural scalar functions and symmetries from the empty bordism, one circle, and two circles">
+  <a href="/notebook/trace/en/fig-03-disjoint-circles.svg" data-trace-view="image" aria-label="Enlarge figure 1 · Morphisms and symmetries from the empty bordism, one circle, and two circles">
     <picture>
       <source media="(max-width: 630px)" srcset="/notebook/trace/en/compact/fig-03-disjoint-circles.svg">
-      <img src="/notebook/trace/en/fig-03-disjoint-circles.svg" alt="Natural scalar functions and symmetries from the empty bordism, one circle, and two circles" width="838" height="250" loading="lazy" decoding="async">
+      <img src="/notebook/trace/en/fig-03-disjoint-circles.svg" alt="Morphisms and symmetries from the empty bordism, one circle, and two circles" width="838" height="250" loading="lazy" decoding="async">
     </picture>
   </a>
 </figure>
 
-**Figure 1. Reading natural scalar functions from closed bordisms.** Connected components are indexed by the number of closed circles $m=0,1,2,\ldots$, corresponding to $1,\dim,\dim^2,\ldots$ with pointwise multiplication given by disjoint union. Apart from the unit $m=0$, only the single-circle component $m=1$ is indecomposable.
+**Figure 1. Components of the closed-bordism moduli space and powers of dimension.** Connected components are indexed by the number of closed circles $m=0,1,2,\ldots$, corresponding to $1,\dim,\dim^2,\ldots\colon\mathfrak D\to\mathbb A^1_0$ with pointwise multiplication given by disjoint union. Apart from the unit $m=0$, only the single-circle component $m=1$ is indecomposable.
 
-Evaluated at the universal point $u=y(+)$, universal dimension corresponds to $\dim_{\mathcal P(\mathcal B)}(u)=y(d)$, landing right in the single-circle component $m=1$, namely $B\mathbb T$. Looping at $\dim$ answers our opening question in the affirmative:
+Evaluated at the universal dualisable object $u=y(+)$, $\dim$ yields $\dim_{\mathcal P(\mathcal B)}(u)=y(d)$, landing in the single-circle component $m=1$, namely $B\mathbb T$. Looping at $\dim$ answers our opening question in the affirmative:
 $$
  \operatorname{Aut}_{\operatorname{Map}_{\mathrm{Gest}}(\mathfrak D,\mathbb A^1_0)}(\dim)
  \;=\;\Omega_{\dim}(B\mathbb T)
  \;\simeq\;\mathbb T\;=\;S^1\;\simeq\;B\mathbb Z.
 $$
-Even if we put the bordism pictures away and look purely at the multiplicative monoid of natural scalar functions, $\dim$ is the unique indecomposable non-unit component in $\pi_0\simeq(\mathbb N,+)$; multiplication alone isolates its $B\mathbb T$ component and its loop group $\mathbb T$.
+Even if we put the bordism pictures away and look purely at the multiplicative monoid structure of $\operatorname{Map}_{\mathrm{Gest}}(\mathfrak D,\mathbb A^1_0)$, $\dim$ is the unique indecomposable non-unit component in $\pi_0\simeq(\mathbb N,+)$; multiplication alone isolates its $B\mathbb T$ component and its loop group $\mathbb T$.
 
-## The induced circle action and the free loop test {#rotation}
+## The induced circle action and free loop spaces {#rotation}
 
 Restricting $M=\operatorname{Map}_{\mathrm{Gest}}(\mathfrak D,\mathbb A^1_0)\simeq\operatorname{Free}_{\mathbb E_\infty}(B\mathbb T)$ to the single-circle component $M_1\simeq B\mathbb T$ containing $\dim$ shows how $\operatorname{Aut}(\dim)\simeq\mathbb T$ acts on every concrete dimension. For any $R\in\mathrm{StRing}$ and $Y\in\mathfrak D(R)$, evaluation at $Y$ gives a pointed map
 $$
@@ -239,7 +239,7 @@ $$
 $$
 the canonical circle action on $\dim_{R_1}(Y)$.
 
-Geometrically, probing $\mathfrak D\simeq\operatorname{Gest}(\mathcal A)$ exclusively with $0$-affine targets $\operatorname{Gest}(i_0C)$ factors via $i_0\dashv(-)_0$ through the [$0$-affinisation over the absolute base](https://animarium.org/gestalten.pdf#page=94), $\operatorname{Aff}_0(\mathfrak D)=\operatorname{Gest}(i_0\mathcal A_0)$, whose $R$-points satisfy
+Geometrically, morphisms from $\mathfrak D\simeq\operatorname{Gest}(\mathcal A)$ into $0$-affine objects $\operatorname{Gest}(i_0C)$ factor via $i_0\dashv(-)_0$ through the [$0$-affinisation over the absolute base](https://animarium.org/gestalten.pdf#page=94), $\operatorname{Aff}_0(\mathfrak D)=\operatorname{Gest}(i_0\mathcal A_0)$, whose $R$-points satisfy
 $$
  \operatorname{Aff}_0(\mathfrak D)(R)
  \;\simeq\;\operatorname{Map}_{\mathrm{CAlg}(\mathsf{An})}\bigl(\mathcal A_0,R_0\bigr)
@@ -311,7 +311,7 @@ $$
 
 **Figure 3. Orbit of the identity loop under rotation.** Set $u=e^{2\pi it}$. At $t=1/4$, $u$ reaches $i$ while evaluation at $1\in S^1$ reads $-i$. Switch to $\gamma_2$ in the [interactive diagram](/notebook/trace/en/fig-02-bordism-circle/): half a turn of $u$ already returns the value at $1$ to $1$, and a full turn winds backwards twice.
 
-If the $\mathbb T$-action on $\mathcal L S^1$ could be trivialised homotopically, every orbit loop $u\mapsto u\cdot\gamma_m$ would contract in $\mathcal L S^1$ and remain contractible after $\mathrm{ev}_1$; yet for $m=1$ in Figure 3, the readout at $1$ winds $-1$ times (its lift to $\mathbb R$ runs from $0$ to $-1$), even though at each instant the loop $z\mapsto u^{-1}z$ retains winding number $+1$.
+If the $\mathbb T$-action on $\mathcal L S^1$ could be trivialised homotopically, every orbit loop $u\mapsto u\cdot\gamma_m$ would contract in $\mathcal L S^1$ and remain contractible after $\mathrm{ev}_1$; yet for $m=1$ in Figure 3, evaluation at $1$ winds $-1$ times (its lift to $\mathbb R$ runs from $0$ to $-1$), even though at each instant the loop $z\mapsto u^{-1}z$ retains winding number $+1$.
 
 This single test object $X=S^1$ also separates all natural circle actions on universal dimension. Equipping $\dim$ with a natural $\mathbb T$-action amounts to choosing a pointed map into the single-circle component $B\mathbb T\to M_1\simeq B\operatorname{Aut}(\dim)\simeq B\mathbb T\simeq K(\mathbb Z,2)$. Because $H^2(B\mathbb T;\mathbb Z)\cong\mathbb Z$ with vanishing lower reduced cohomology, the mapping anima of natural circle actions is a static anima indexed by $\mathbb Z$:
 $$
@@ -324,7 +324,7 @@ Do not confuse action $k=-1$ with loop reversal in $\mathsf{Span}(\mathsf{An})$.
 
 Reflecting the geometric circle reverses its orientation in $\mathcal B$, giving an orientation-preserving isomorphism from $\dim_{\mathcal B}(-)$ to $\dim_{\mathcal B}(+)$ that evaluates to a natural equivalence between two different inputs, $\dim_{\mathcal M}(Y^\vee)\xrightarrow{\sim}\dim_{\mathcal M}(Y)$. Only when $Y$ carries an extra symmetric self-duality $Y\simeq Y^\vee$—as every anima $X$ in spans happens to do—does this comparison close into a reflection involution $r$ on a single output.
 
-## The Morita category of associative ring spectra and right-module dimension {#morita}
+## The Morita category of ring spectra and noncommutative $\mathrm{THH}$ {#morita}
 
 Fix a base universe $\mathbb U$. For a noncommutative associative ring spectrum $A\in\mathrm{Alg}(\mathrm{Sp}_{\mathbb U})$ and its right-module category $Y=\mathrm{Mod}_A\in\mathcal M=\mathrm{Pr}^{\mathrm L}_{\mathrm{st},\mathbb U}$, [the opening note](/en/notes/from-trace-to-thh/#noncommutative-thh) defined
 $$
@@ -343,7 +343,7 @@ Evaluating the single-circle component $M_1\simeq B\mathbb T$ at $y(\mathrm{Mod}
 To see this circle action directly on $A$ itself—and why noncommutativity of $A$ never obstructs rotation—we change the morphisms between ring spectra. Inside $(\mathrm{Alg}(\mathrm{Sp}_{\mathbb U}),\otimes_{\mathbb S},\mathbb S)$ with ring homomorphisms, a noncommutative $A$ is not dualisable because $A\otimes_{\mathbb S}A^{\mathrm{op}}$ generally admits no ring map back to $\mathbb S$. Relaxing morphisms from ring maps to bimodule spectra brings us to the **Morita category**.
 
 {{< definition id="def-morita" title="The Morita category of associative ring spectra" >}}
-The **Morita $(\infty,1)$-category** $\mathrm{Mor}(\mathrm{Sp}_{\mathbb U})$ of associative ring spectra is the underlying $(\infty,1)$-category of the Morita $(\infty,2)$-category $\mathrm{Alg}_1(\mathrm{Sp}_{\mathbb U})$ obtained by discarding non-invertible bimodule maps ([Lurie, *Higher Algebra* §§4.4, 4.8.4](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=746)), assembled from:
+The **Morita $(\infty,1)$-category** $\mathrm{Mor}(\mathrm{Sp}_{\mathbb U})$ of associative ring spectra is the underlying $(\infty,1)$-category of the Morita $(\infty,2)$-category $\mathrm{Alg}_1(\mathrm{Sp}_{\mathbb U})$ obtained by discarding non-invertible bimodule maps ([Lurie, *Higher Algebra* §§4.4, 4.8.4](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=746)), specified by:
 
 - **Objects**: associative ring spectra $A\in\mathrm{Alg}(\mathrm{Sp}_{\mathbb U})$;
 
@@ -351,16 +351,16 @@ The **Morita $(\infty,1)$-category** $\mathrm{Mor}(\mathrm{Sp}_{\mathbb U})$ of 
 
 - **Composition and identities**: relative tensor product ${}_A(P\otimes_B Q)_C$ with identity ${}_A A_A$. Under the higher Eilenberg–Watts equivalence $\operatorname{Fun}^{\mathrm L}(\mathrm{Mod}_A,\mathrm{Mod}_B)\simeq{}_A\mathrm{Bimod}_B$, relative tensor product matches composition of colimit-preserving functors $M\mapsto M\otimes_A P$, thereby inheriting all higher associativity coherences;
 
-- **Symmetric monoidal structure**: exterior smash product $-\otimes_{\mathbb S}-$ with unit $\mathbb S$, whose endomorphism anima is $\operatorname{Map}_{\mathrm{Mor}(\mathrm{Sp}_{\mathbb U})}(\mathbb S,\mathbb S)\simeq({}_{\mathbb S}\mathrm{Bimod}_{\mathbb S})^\simeq\simeq\mathrm{Sp}_{\mathbb U}^\simeq$.
+- **Symmetric monoidal structure**: exterior tensor product $-\otimes_{\mathbb S}-$ over $\mathbb S$ with unit $\mathbb S$, whose endomorphism anima is $\operatorname{Map}_{\mathrm{Mor}(\mathrm{Sp}_{\mathbb U})}(\mathbb S,\mathbb S)\simeq({}_{\mathbb S}\mathrm{Bimod}_{\mathbb S})^\simeq\simeq\mathrm{Sp}_{\mathbb U}^\simeq$.
 {{< /definition >}}
 
-Inside $\mathrm{Mor}(\mathrm{Sp}_{\mathbb U})$, every associative ring spectrum $A$ is dualisable with dual $A^{\mathrm{op}}$: $A$ itself viewed as an $(\mathbb S,A^{\mathrm{op}}\otimes_{\mathbb S}A)$-bimodule gives $\operatorname{coev}_A\colon\mathbb S\to A^{\mathrm{op}}\otimes_{\mathbb S}A$, and viewed as an $(A\otimes_{\mathbb S}A^{\mathrm{op}},\mathbb S)$-bimodule gives $\operatorname{ev}_A\colon A\otimes_{\mathbb S}A^{\mathrm{op}}\to\mathbb S$. The three-factor relative tensor product
+Inside $\mathrm{Mor}(\mathrm{Sp}_{\mathbb U})$, every associative ring spectrum $A$ is dualisable with dual $A^{\mathrm{op}}$: $A$ itself viewed as an $(\mathbb S,A^{\mathrm{op}}\otimes_{\mathbb S}A)$-bimodule gives $\operatorname{coev}_A\colon\mathbb S\to A^{\mathrm{op}}\otimes_{\mathbb S}A$, and viewed as an $(A\otimes_{\mathbb S}A^{\mathrm{op}},\mathbb S)$-bimodule gives $\operatorname{ev}_A\colon A\otimes_{\mathbb S}A^{\mathrm{op}}\to\mathbb S$. Because both $\mathrm{id}_A$ and $\operatorname{coev}_A$ have underlying bimodule $A$, the relative tensor product in the triangle composite satisfies
 $$
- (A\otimes_{\mathbb S}\mathbb S)\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}\otimes_{\mathbb S}A}(A\otimes_{\mathbb S}A)
- \;\simeq\;(A\otimes_{\mathbb S}A)\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A
+ (A\otimes_{\mathbb S}A)\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}\otimes_{\mathbb S}A}(A\otimes_{\mathbb S}A)
+ \;\simeq\;(A\otimes_{\mathbb S}A^{\mathrm{op}})\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A
  \;\simeq\;{}_A A_A
 $$
-(and symmetrically on the other side) verifies the triangle identities. The bordism functor $Z_A\colon\mathcal B\to\mathrm{Mor}(\mathrm{Sp}_{\mathbb U})$ sending $+\mapsto A$ evaluates on the single-circle component $B\mathbb T$ to factorisation homology $\int_{S^1}A$ ([Lurie, Example 4.2.2](https://www.math.ias.edu/~lurie/papers/cobordism.pdf#page=92)).
+(and symmetrically on the other side), verifying the triangle identities. The bordism functor $Z_A\colon\mathcal B\to\mathrm{Mor}(\mathrm{Sp}_{\mathbb U})$ sending $+\mapsto A$ evaluates on the single-circle component $B\mathbb T$ to factorisation homology $\int_{S^1}A$ ([Lurie, Example 4.2.2](https://www.math.ias.edu/~lurie/papers/cobordism.pdf#page=92)).
 
 Composing $Z_A$ with the fully faithful symmetric monoidal right-module embedding $\mathrm{Mod}_{(-)}\colon A\mapsto\mathrm{Mod}_A,\;{}_A P_B\mapsto(-\otimes_A P)$ ([Lurie, Theorems 4.8.4.1, 4.8.4.6](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=746)) produces a symmetric monoidal bordism functor taking $+$ to $\mathrm{Mod}_A$, just like $Z_{\mathrm{Mod}_A}$. By uniqueness in the $1$-dimensional Cobordism Hypothesis, the left triangle commutes, and restricting to the single-circle component $B\mathbb T\subset\operatorname{Map}_{\mathcal B}(\varnothing,\varnothing)$ yields the equivariant evaluation triangle on the right:
 
@@ -398,7 +398,7 @@ $$
 $$
 which restricts along constant loops $c(Y)=(Y,\mathrm{id}_Y)$ to $\operatorname{tr}\circ c\simeq\dim$ (non-invertible endomorphisms also have traces inside $R_1$, whereas bundling $(Y,F)$ into a local system on the groupoid core $\mathfrak D(R)$ uses invertibility of $F$).
 
-Writing $(Y,F)\mapsto\operatorname{tr}(F)$ pointwise does not by itself supply all higher conjugation coherences required of a morphism in $\mathrm{Gest}$, nor does it reveal what other natural scalar functions exist on $\mathcal L\mathfrak D$. Representing parametrised families directly computes this entire function space at once. For any small anima $K$, let $\mathcal B(K)=\mathrm{Bord}^{\mathrm{or}}_1(K)$ be the $K$-labelled oriented $1$-bordism category, whose objects and bordisms carry maps to $K$ glued along boundary collars. Every path $\gamma\colon[0,1]\to K$ becomes an interval bordism from $(+,\gamma(0))$ to $(+,\gamma(1))$ encoding parallel transport. By the [$1$-dimensional Cobordism Hypothesis](https://arxiv.org/pdf/1811.11654#page=15), evaluating at $K$-labelled positive points yields
+Writing $(Y,F)\mapsto\operatorname{tr}(F)$ pointwise does not by itself supply all higher conjugation coherences required of a morphism in $\mathrm{Gest}$, nor does it reveal what other morphisms exist from $\mathcal L\mathfrak D$ to $\mathbb A^1_0$. Representing parametrised families $\mathfrak D^K$ directly computes this entire mapping anima at once. For any small anima $K$, let $\mathcal B(K)=\mathrm{Bord}^{\mathrm{or}}_1(K)$ be the $K$-labelled oriented $1$-bordism category, whose objects and bordisms carry maps to $K$ glued along boundary collars. Every path $\gamma\colon[0,1]\to K$ becomes an interval bordism from $(+,\gamma(0))$ to $(+,\gamma(1))$ encoding parallel transport. By the [$1$-dimensional Cobordism Hypothesis](https://arxiv.org/pdf/1811.11654#page=15), evaluating at $K$-labelled positive points yields
 $$
  \mathfrak D^K(R)\;=\;\operatorname{Map}\bigl(K,\mathfrak D(R)\bigr)
  \;\simeq\;\operatorname{Fun}^{\otimes}\bigl(\mathcal B(K),R_1\bigr)^\simeq,
@@ -445,7 +445,7 @@ $$
 $$
 cancelling the bordism-circle quotient to recover $\mathcal L K=\operatorname{Map}(S^1,K)$: only the parametrisation of the closed bordism circle is fixed, while the loop in $K$ remains completely free.
 
-Finally set $K=S^1$ to return to $\mathfrak D^{S^1}=\mathcal L\mathfrak D$ and inspect the full function space $\operatorname{Map}_{\mathrm{Gest}}(\mathcal L\mathfrak D,\mathbb A^1_0)$ without fixing $\eta$ in advance. Single labelled circles break up by winding number $m\in\mathbb Z$, reading monodromy $F^m$ and evaluating to $\operatorname{tr}(F^m)$: on $\mathbb Q$ with multiplication by $2$, $m=1,-1,2$ give $2,1/2,4$, yet along constant loops $F=\mathrm{id}_Y$ all integers $m$ collapse to the same dimension $\dim(Y)$. Can we single out $m=1$ without bordism pictures by requiring rotation invariance under the parameter circle together with the standard circle action $k=1$ on constant loops?
+Finally set $K=S^1$ to return to $\mathfrak D^{S^1}=\mathcal L\mathfrak D$ and inspect the full mapping anima $\operatorname{Map}_{\mathrm{Gest}}(\mathcal L\mathfrak D,\mathbb A^1_0)$ without fixing $\eta$ in advance. Requiring restriction to the $\dim$ component along constant loops already fixes a single closed circle, and in the bordism model $\operatorname{tr}$ corresponds to the identity label $\mathrm{id}_{S^1}$ ($m=1$). Yet single labelled circles still break up by winding number $m\in\mathbb Z$, reading monodromy $F^m$ and evaluating to $\operatorname{tr}(F^m)$: on $\mathbb Q$ with multiplication by $2$, $m=1,-1,2$ give $2,1/2,4$, whereas along constant loops $F=\mathrm{id}_Y$ all integers $m$ collapse to the same dimension $\dim(Y)$. Can we single out $m=1$ without bordism pictures by requiring rotation invariance under the parameter circle together with the standard circle action $k=1$ on constant loops?
 
 Two circles act here: the bordism circle $\mathbb T_{\mathrm{bord}}$ and the parameter circle $\mathbb T_{\mathrm{par}}$ carrying the local system. On the winding-$m$ component of $\mathcal L S^1$, evaluation at $1$ has contractible fibre, so the rigid subfamily $\gamma_b(z)=bz^m$ ($b\in S^1$) is an equivariant equivalence for both rotations ([Steinebrunner, Lemma 5.9](https://arxiv.org/pdf/1811.11654#page=22)): rotating the bordism circle by $u\in\mathbb T_{\mathrm{bord}}$ and the parameter circle by $v\in\mathbb T_{\mathrm{par}}$ sends $\gamma_b$ to $v\gamma_b(u^{-1}z)=(vbu^{-m})z^m$, transforming the phase $b\in S^1$ by
 $$
@@ -453,14 +453,14 @@ $$
 $$
 Quotienting first by $\mathbb T_{\mathrm{bord}}$ ($v=1$) gives the component $N_m\simeq(S^1)_{h\mathbb T_{\mathrm{bord}}}\subset\operatorname{Map}_{\mathrm{Gest}}(\mathcal L\mathfrak D,\mathbb A^1_0)$ of $\operatorname{tr}(F^m)$; when $m=1$, $b\mapsto bu^{-1}$ acts freely and transitively on $b\in S^1$, making $N_1\simeq(S^1)_{h\mathbb T_{\mathrm{bord}}}\simeq\ast$ contractible.
 
-For general $m\in\mathbb Z$, the combined action $b\mapsto vbu^{-m}$ is transitive on $b\in S^1$ with stabiliser at $b=1$ equal to the graph subgroup $H_m=\{(u,u^m)\mid u\in\mathbb T\}\cong\mathbb T$. Passing to $\mathbb T_{\mathrm{par}}$-homotopy orbits identifies the Borel space $(N_m)_{h\mathbb T_{\mathrm{par}}}\simeq(S^1)_{h(\mathbb T_{\mathrm{bord}}\times\mathbb T_{\mathrm{par}})}$ with $BH_m\simeq B\mathbb T$, whose two projections give label-forgetting restriction to constant loops (left leg, degree $1$) and the Borel projection onto the parameter circle (right leg, degree $m$):
+For general $m\in\mathbb Z$, the combined action $b\mapsto vbu^{-m}$ is transitive on $b\in S^1$ with stabiliser at $b=1$ equal to the subgroup $H_m=\{(u,u^m)\mid u\in\mathbb T\}\cong\mathbb T$. Passing to $\mathbb T_{\mathrm{par}}$-homotopy orbits identifies the Borel space $(N_m)_{h\mathbb T_{\mathrm{par}}}\simeq(S^1)_{h(\mathbb T_{\mathrm{bord}}\times\mathbb T_{\mathrm{par}})}$ with $BH_m\simeq B\mathbb T$, whose two projections give label-forgetting restriction to constant loops (left leg, degree $1$) and the Borel projection onto the parameter circle (right leg, degree $m$):
 
 {{< tikzcd width="340" alt="Commutative diagram of projections from BH_m to the bordism and parameter circles with homotopy section s forcing mk=1" >}}
 & BH_m \simeq B\mathbb{T} \ar[dl, "B(u\mapsto u)"', "\sim"] \ar[dr, "B(u\mapsto u^m)"'] & \\
 B\mathbb{T}_{\mathrm{bord}} & & B\mathbb{T}_{\mathrm{par}} \ar[ul, dashed, bend right=30, "s"'] \ar[ll, "B(v\mapsto v^k)"]
 {{< /tikzcd >}}
 
-A coherent rotation-invariance structure on $\operatorname{tr}(F^m)$ (a point of $N_m^{h\mathbb T_{\mathrm{par}}}$) is a homotopy section $s$ of the right leg—for $m=2$, one full turn of $v\in\mathbb T_{\mathrm{par}}$ forces half a turn of $u$ ending at $-1$ in $H_2$, obstructing a continuous square-root section—while composing $s$ with the left leg gives the induced circle action $k$ on constant-loop dimensions. Reading degrees on $\pi_2\cong\mathbb Z$, composition with the left leg gives $\deg(s)=k$ and the section condition along the right leg gives $m\cdot\deg(s)=1$, forcing $mk=1$. Fixing the standard action $k=1$ from Figure 3 uniquely singles out $m=1$, namely $\operatorname{tr}\colon\mathcal L\mathfrak D\to\mathbb A^1_0$, for which the right leg is an equivalence and the anima of rotation-invariance data is contractible ([HSS, Theorem 2.14 and Remark 2.17](https://arxiv.org/pdf/1511.03589#page=13)).
+A coherent rotation-invariance structure on $\operatorname{tr}(F^m)$ (a point of $N_m^{h\mathbb T_{\mathrm{par}}}$) is a homotopy section $s$ of the right leg—for $m=2$, one full turn of $v\in\mathbb T_{\mathrm{par}}$ forces half a turn of $u$ ending at $-1$ in $H_2$, obstructing a continuous square-root section—while $\mathbb T_{\mathrm{par}}$ acts trivially on constant loops, so composing $s$ with the left leg gives the induced circle action $k$ on constant-loop dimensions. Reading degrees on $\pi_2\cong\mathbb Z$, the section condition $m\cdot\deg(s)=1$ along the right leg already rules out $m=0$ and all $|m|\ge 2$, leaving only $m=\pm 1$ ($\operatorname{tr}(F)$ and $\operatorname{tr}(F^{-1})$); composing with the left leg gives $\deg(s)=k$, so fixing the standard orientation $k=1$ from Figure 3 uniquely singles out $m=1$, namely $\operatorname{tr}\colon\mathcal L\mathfrak D\to\mathbb A^1_0$, for which the right leg is an equivalence and the anima of rotation-invariance data is contractible ([Hoyois–Scherotzke–Sibilla, Theorem 2.14 and Remark 2.17](https://arxiv.org/pdf/1511.03589#page=14)).
 
 <nav class="trace-next" aria-label="Series">
   <a href="/en/notes/from-trace-to-thh/">Previous · From the Linear-Algebraic Trace to THH and TC</a>

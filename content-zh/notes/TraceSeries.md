@@ -33,11 +33,11 @@ comments: true
 
 **[一　迹里的圆周](/zh/notes/the-circle-in-the-trace/)**
 
-非交换 $\mathrm{THH}(A)$ 里的圆周从何而来？把取维数写成小对称幺半范畴上的自然变换 $\dim\colon F\Rightarrow G$，两端的范畴层级差引出 Gestalten，进而在[泛可对偶对象](/zh/notes/the-circle-in-the-trace/#universal-point)处算出 $\operatorname{Aut}(\dim)\simeq S^1$。把这份对称代入 $\mathrm{Mod}_A$，便赋予 $\mathrm{THH}(A)$ 圆周作用，并经 [Morita 范畴](/zh/notes/the-circle-in-the-trace/#morita)等变地等同于 $\int_{S^1}A$；最后借带标记闭配边的 [Borel 构造](/zh/notes/the-circle-in-the-trace/#def-borel)与双圆旋转相容性，唯一筛出[一次泛迹](/zh/notes/the-circle-in-the-trace/#universal-trace)。
+非交换 $\mathrm{THH}(A)$ 里的圆周从何而来？把范畴维数 $\dim$ 写成小对称幺半范畴上的自然变换，两端的范畴层级差引出 Gestalten，进而在[泛可对偶对象](/zh/notes/the-circle-in-the-trace/#universal-point)处算出 $\operatorname{Aut}(\dim)\simeq S^1$。将这一自同构群作用到 $\mathrm{Mod}_A$ 的维数上，便赋予 $\mathrm{THH}(A)$ 圆周作用，并经 [Morita 范畴](/zh/notes/the-circle-in-the-trace/#morita)将 $\mathrm{THH}(A)$ 与 $\int_{S^1}A$ 等变地等同；最后借带标记闭配边的 [Borel 构造](/zh/notes/the-circle-in-the-trace/#def-borel)与双圆旋转相容性，唯一确定[泛迹](/zh/notes/the-circle-in-the-trace/#universal-trace)。
 
 **[二　从泛维数到高阶迹](/zh/notes/from-universal-dimension-to-higher-traces/)**
 
-取完一次迹以后，怎样再取第二次迹？对称幺半 $(\infty,2)$-范畴中的[松交换方块](/zh/notes/from-universal-dimension-to-higher-traces/#square)经两次封口给出二重迹与环面。在 Gestalten 中迭代一次泛迹时，[两点集的反例](/zh/notes/from-universal-dimension-to-higher-traces/#trace-domain)表明第一次取迹就可能丢掉可对偶性：要么按固定封口次序[逐层拉回](/zh/notes/from-universal-dimension-to-higher-traces/#successive-traces)筛出定义域，要么在入口要求完全可对偶，由[迹稳定性](/zh/notes/from-universal-dimension-to-higher-traces/#lem-trace-stability)给出与坐标次序无关的 $n$ 重迹。
+取完一次迹以后，怎样再取第二次迹？对称幺半 $(\infty,2)$-范畴中的[松交换方块](/zh/notes/from-universal-dimension-to-higher-traces/#square)经两次闭合给出二重迹与环面。在 Gestalten 中迭代泛迹时，[两点集的反例](/zh/notes/from-universal-dimension-to-higher-traces/#trace-domain)表明第一次取迹就可能丢掉可对偶性：要么按选定次序[逐层拉回](/zh/notes/from-universal-dimension-to-higher-traces/#successive-traces)定义域，要么预先要求完全可对偶，由[迹稳定性](/zh/notes/from-universal-dimension-to-higher-traces/#lem-trace-stability)给出与坐标次序无关的 $n$ 重迹。
 
 ## 特征标与局部系 {#characters-and-local-systems}
 

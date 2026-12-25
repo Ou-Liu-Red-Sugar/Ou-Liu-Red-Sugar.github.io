@@ -146,13 +146,13 @@ comments: true
 
 既然 $\mathsf{Ab}$ 升格为 $\mathrm{Sp}$ 后范畴迹给出 Euler 示性数，如果彻底离开加性与稳定世界，在{{< wiki "anima" "生象" >}}范畴 $\mathsf{An}$ 乃至更一般的非加性高阶范畴 $\mathcal C$ 中考察范畴迹，它会呈现出什么几何形态？
 
-先尝试最直接的乘积对称幺半结构 $(\mathcal C,\times,\ast)$，其中 $\mathcal C$ 具有有限积，终对象 $\ast$ 充当幺半单位。若 $X\in\mathcal C$ 在 $(\mathcal C,\times,\ast)$ 中可对偶，由于 $\ast$ 是终对象，任何候选求值态射 $\operatorname{ev}_X\colon X\times X^\vee\to\ast$ 在可缩选择意义下都只能是唯一的终投影，于是第一条三角复合
+先尝试最直接的乘积对称幺半结构 $(\mathcal C,\times,\ast)$，其中 $\mathcal C$ 具有有限积，终对象 $\ast$ 充当幺半单位。若 $X\in\mathcal C$ 在 $(\mathcal C,\times,\ast)$ 中可对偶，由于 $\ast$ 是终对象，任何映射 $\operatorname{ev}_X\colon X\times X^\vee\to\ast$ 在可缩选择意义下都只能是唯一的投影，于是第一条三角复合
 \[
     X\simeq X\times\ast\xrightarrow{\;\id_X\times\operatorname{coev}_X\;}X\times X^\vee\times X\xrightarrow{\;\operatorname{ev}_X\times\id_X\;}\ast\times X\simeq X
 \]
 直接丢弃前两个因子而经由终对象 $\ast$ 分解：$X\to\ast\to X$。要求该复合等价于 $\id_X$，就迫使 $X$ 成为终对象 $\ast$ 的收缩核，从而 $X\simeq\ast$。换言之，在任何乘积幺半范畴 $(\mathcal C,\times,\ast)$ 中，除终对象外没有任何可对偶对象。
 
-卡住的地方一目了然：在 $\mathcal C$ 内部其实早已有终投影 $p\colon X\to\ast$ 与对角态射 $\Delta\colon X\to X\times X$，只是构造 $\operatorname{coev}_X\colon\ast\to X\times X$ 需要把 $p$ 反向，构造 $\operatorname{ev}_X\colon X\times X\to\ast$ 又需要把 $\Delta$ 反向。为获得普遍的可对偶性，自然的选择就是转入<strong>{{< wiki "span" "伸展范畴" >}}</strong>（span category）$\mathsf{Span}(\mathcal C)$，把反向箭头正式纳入态射之中。
+卡住的地方一目了然：在 $\mathcal C$ 内部其实早已有投影 $p\colon X\to\ast$ 与对角态射 $\Delta\colon X\to X\times X$，只是构造 $\operatorname{coev}_X\colon\ast\to X\times X$ 需要把 $p$ 反向，构造 $\operatorname{ev}_X\colon X\times X\to\ast$ 又需要把 $\Delta$ 反向。为获得普遍的可对偶性，自然的选择就是转入<strong>{{< wiki "span" "伸展范畴" >}}</strong>（span category）$\mathsf{Span}(\mathcal C)$，把反向箭头正式纳入态射之中。
 
 设 $\mathcal C$ 是具有有限极限（拉回与终对象 $\ast$）的范畴。在伸展范畴 $\mathsf{Span}(\mathcal C)$ 中，对象仍是 $\mathcal C$ 的对象，从 $X$ 到 $Y$ 的态射是屋顶形的伸展
 \[
@@ -204,7 +204,7 @@ X \ar[r, "\Delta"'] & X \times X
 \[
     \operatorname{tr}(\id_X)\;\simeq\;\Map_{\mathsf{An}}(S^1,X)\;=\;\mathcal L X,
 \]
-即 $X$ 的**自由环路空间**（free loop space）；若进一步把普通态射 $f\colon X\to X$ 嵌入为正向伸展 $X\xleftarrow{\id_X}X\xrightarrow{f}X$，同一公式算出的 $\operatorname{tr}(f)\simeq X\times_{(\id_X,f),\,X\times X,\,\Delta}X$ 则是记录点 $x$ 连同回路 $f(x)\simeq x$ 的同伦不动点生象 $\mathcal L_f X$。反观集合范畴 $\mathcal C=\mathsf{Set}$ 等普通 $1$-范畴，由于映射生象都是{{< wiki "static-anima" "静止" >}}的，从连通的 $S^1$ 映入静止生象的映射恒为常值，$X^{S^1}$ 当场退化回 $X$ 本身（对有限集而言，$\ast\leftarrow X\rightarrow\ast$ 的基数 $|X|$ 恰是维数）。圆周 $S^1$ 从一开始就藏在迹的定义里，只是 $1$-范畴抹去了对角线自交处的高阶同伦，才将整座自由环路空间压扁成了单纯的点集计数。
+即 $X$ 的**自由环路空间**（free loop space）；若进一步把普通态射 $f\colon X\to X$ 嵌入为伸展 $X\xleftarrow{\id_X}X\xrightarrow{f}X$，同一公式算出的 $\operatorname{tr}(f)\simeq X\times_{(\id_X,f),\,X\times X,\,\Delta}X$ 则是记录点 $x$ 连同回路 $f(x)\simeq x$ 的同伦不动点生象 $\mathcal L_f X$。反观集合范畴 $\mathcal C=\mathsf{Set}$ 等普通 $1$-范畴，由于映射生象都是{{< wiki "static-anima" "静止" >}}的，从连通的 $S^1$ 映入静止生象的映射恒为常值，$X^{S^1}$ 当场退化回 $X$ 本身（对有限集而言，$\ast\leftarrow X\rightarrow\ast$ 的基数 $|X|$ 恰是维数）。圆周 $S^1$ 从一开始就藏在迹的定义里，只是 $1$-范畴抹去了对角线自交处的高阶同伦，才将整座自由环路空间压扁成了单纯的点集计数。
 
 ## 谱几何、余伸展与交换环谱的 $\mathrm{THH}$ {#cospans-and-commutative-thh}
 
@@ -213,7 +213,7 @@ X \ar[r, "\Delta"'] & X \times X
     \mathsf{Span}(\mathcal C^{\mathrm{op}})\;\simeq\;\mathsf{Cospan}(\mathcal C).
 \]
 
-一般地，设 $\mathcal C$ 是具有有限余极限（推出与始对象 $\varnothing$）的范畴。在**余伸展范畴** $\mathsf{Cospan}(\mathcal C)$ 中，从 $X$ 到 $Y$ 的态射是余伸展 $X\xrightarrow{i}Z\xleftarrow{j}Y$，复合由 $\mathcal C$ 中的推出 $Z\sqcup_Y W$ 给出。几何侧 $\mathcal C^{\mathrm{op}}$ 的有限积与终对象，翻到代数侧 $\mathcal C$ 就是有限余积 $\sqcup$ 与始对象 $\varnothing$，因而在 $\mathsf{Cospan}(\mathcal C)$ 上赋予对称幺半结构 $(\mathsf{Cospan}(\mathcal C),\sqcup,\varnothing)$，自同态生象满足 $\Map_{\mathsf{Cospan}(\mathcal C)}(\varnothing,\varnothing)\simeq\mathcal C^\simeq$。记唯一始态射为 $\eta_X\colon\varnothing\to X$，余对角折叠态射为 $\nabla\colon X\sqcup X\to X$，每个对象 $X\in\mathcal C$ 在 $(\mathsf{Cospan}(\mathcal C),\sqcup,\varnothing)$ 中都以 $X^\vee=X$ 自对偶：
+一般地，设 $\mathcal C$ 是具有有限余极限（推出与始对象 $\varnothing$）的范畴。在**余伸展范畴** $\mathsf{Cospan}(\mathcal C)$ 中，从 $X$ 到 $Y$ 的态射是余伸展 $X\xrightarrow{i}Z\xleftarrow{j}Y$，复合由 $\mathcal C$ 中的推出 $Z\sqcup_Y W$ 给出。几何侧 $\mathcal C^{\mathrm{op}}$ 的有限积与终对象，翻到代数侧 $\mathcal C$ 就是有限余积 $\sqcup$ 与始对象 $\varnothing$，因而在 $\mathsf{Cospan}(\mathcal C)$ 上赋予对称幺半结构 $(\mathsf{Cospan}(\mathcal C),\sqcup,\varnothing)$，自同态生象满足 $\Map_{\mathsf{Cospan}(\mathcal C)}(\varnothing,\varnothing)\simeq\mathcal C^\simeq$。记始对象发出的唯一态射为 $\eta_X\colon\varnothing\to X$，折叠态射为 $\nabla\colon X\sqcup X\to X$，每个对象 $X\in\mathcal C$ 在 $(\mathsf{Cospan}(\mathcal C),\sqcup,\varnothing)$ 中都以 $X^\vee=X$ 自对偶：
 \[
     \operatorname{coev}_X=\bigl(\varnothing\xrightarrow{\;\eta_X\;}X\xleftarrow{\;\nabla\;}X\sqcup X\bigr),
     \qquad
@@ -234,8 +234,8 @@ X \ar[r, "\Delta"'] & X \times X
 {{< /corollary >}}
 
 现在回到谱代数几何 $\mathsf{Aff}_{\mathbb E_\infty}=\mathrm{CAlg}(\mathrm{Sp})^{\mathrm{op}}$，在 {{< thmref "cor-cospan-trace" >}} 中取可表现范畴 $\mathcal C=\mathrm{CAlg}(\mathrm{Sp})$ {{< cite HA "§3.2.4" >}}。对照 $\mathrm{CAlg}(\mathrm{Sp})$ 中的有限余极限字典（对应几何侧 $\mathsf{Aff}_{\mathbb E_\infty}$ 中的终概形 $\Spec\mathbb S$、乘积与纤维积）：
-- **始对象**是球谱 $\mathbb S$，对任意 $A\in\mathrm{CAlg}(\mathrm{Sp})$，唯一始态射即单位映射 $\eta_A\colon\mathbb S\to A$；
-- **二元余积**是球谱上的导出张量积 $A\otimes_{\mathbb S}B$，余对角折叠态射 $\nabla\colon A\otimes_{\mathbb S}A\to A$ 恰好是环谱的乘法映射 $\mu_A$（对应几何对角线 $\Delta\colon\Spec A\to\Spec A\times_{\Spec\mathbb S}\Spec A$）；
+- **始对象**是球谱 $\mathbb S$，对任意 $A\in\mathrm{CAlg}(\mathrm{Sp})$，始对象发出的唯一态射即单位映射 $\eta_A\colon\mathbb S\to A$；
+- **二元余积**是球谱上的导出张量积 $A\otimes_{\mathbb S}B$，折叠态射 $\nabla\colon A\otimes_{\mathbb S}A\to A$ 恰好是环谱的乘法映射 $\mu_A$（对应几何对角线 $\Delta\colon\Spec A\to\Spec A\times_{\Spec\mathbb S}\Spec A$）；
 - **推出** $B\sqcup_R C$ 由相对张量积 $B\otimes_R C$ 给出 {{< cite HA "Prop. 3.2.4.7" >}}。
 
 将这三项字典代入 $(\mathsf{Cospan}(\mathrm{CAlg}(\mathrm{Sp})),\otimes_{\mathbb S},\mathbb S)$——等价于在谱几何侧 $\mathsf{Span}(\mathsf{Aff}_{\mathbb E_\infty})$ 中对仿射 $\mathbb E_\infty$-概形 $\Spec A$ 取迹——任意交换环谱 $A\in\mathrm{CAlg}(\mathrm{Sp})$ 上恒等态射的范畴迹便自动给出**拓扑 Hochschild 同调**（Topological Hochschild Homology，McClure–Staffeldt {{< cite MS93 >}}、Nikolaus–Scholze {{< cite NS18 "§IV.2" >}}）：
@@ -296,7 +296,7 @@ X \ar[r, "\Delta"'] & X \times X
     \;\simeq\;\mathrm{Mod}_{A^{\mathrm{op}}}\otimes\mathrm{Mod}_B
     \;\simeq\;{}_A\mathrm{Bimod}_B,
 \]
-其中 $(A,B)$-双模 $P\in{}_A\mathrm{Bimod}_B$（左 $A$-作用、右 $B$-作用）对应的保余极限函子正是张量核运算 $X\mapsto X\otimes_A P$。
+其中 $(A,B)$-双模 $P\in{}_A\mathrm{Bimod}_B$（左 $A$-作用、右 $B$-作用）对应的保余极限函子正是相对张量积 $X\mapsto X\otimes_A P$。
 
 取 $B=A$，又因为从单位对象 $\mathrm{Sp}$ 出发的保余极限函子 $\Fun^{\mathrm L}(\mathrm{Sp},\mathcal E)\simeq\mathcal E$ 完全由球谱 $\mathbb S$ 的像决定，第一节开篇的伴随转译在二阶层面上重现为
 \[
@@ -372,7 +372,7 @@ X \ar[r, "\Delta"'] & X \times X
 \end{scope}
 {{< /tikz >}}
 
-把点上的 Tate 对角沿 $p$ 重覆盖 $S^1\twoheadrightarrow S^1/C_p\cong S^1$ 的纤维组装起来——在交换情形下直接对 $(S^1/C_p)\odot A$ 逐纤维作用，在一般结合环谱情形下对循环杠构造做 $p$ 重边细分使第 $n$ 阶变为 $(A^{\otimes(n+1)})^{\otimes p}$ 再逐阶施用 $\Delta_p$——便对每个素数 $p$ 给出 $S^1$-等变的**分圆 Frobenius**（cyclotomic Frobenius）{{< cite NS18 "§III.3, §IV.2" >}}
+将点上的 Tate 对角沿 $p$ 重覆盖 $S^1\twoheadrightarrow S^1/C_p\cong S^1$ 逐纤维拼合——在交换情形下直接对 $(S^1/C_p)\odot A$ 逐纤维作用，在一般结合环谱情形下对循环杠构造做 $p$ 重边细分使第 $n$ 阶变为 $(A^{\otimes(n+1)})^{\otimes p}$ 再逐阶施用 $\Delta_p$——便对每个素数 $p$ 给出 $S^1$-等变的**分圆 Frobenius**（cyclotomic Frobenius）{{< cite NS18 "§III.3, §IV.2" >}}
 \[
     \varphi_p\colon\mathrm{THH}(A)\longrightarrow\mathrm{THH}(A)^{tC_p},
 \]
