@@ -2,12 +2,12 @@
 title: "Starting from the Trace in Linear Algebra"
 slug: from-the-trace
 date: 2026-12-25T00:00:00+08:00
-lastmod: 2026-12-25T00:00:00+08:00
+lastmod: 2026-12-25T18:00:00+08:00
 isCJKLanguage: false
 math: true
 traceSeries: true
 draft: false
-description: "How does one circle connect the trace of a matrix to free loops and THH, and reappear in higher traces and characters of group representations?"
+description: "How does one circle connect the trace of a matrix to free loop spaces and THH, and reappear in higher traces and characters of local systems?"
 tags:
   - Categorical Trace
   - Higher Algebra
@@ -33,14 +33,14 @@ These two notes use the notation of [Bastiaan Cnossen’s notes on Gestalten](ht
 
 **[I. The Circle in the Trace](/en/notes/the-circle-in-the-trace/)**
 
-Start with two intervals and find the circle action on dimension. [Evaluating the universal dimension at the universal point](/en/notes/the-circle-in-the-trace/#universal-point) explains why rotation generalises and reversal does not. A label on the circle singles out [the universal trace](/en/notes/the-circle-in-the-trace/#universal-trace).
+Write categorical dimension as a natural transformation $\dim\colon F\Rightarrow G$ across symmetric monoidal categories; the categorical level gap between $F$ and $G$ leads to Gestalten, where evaluation at the [universal dualisable point](/en/notes/the-circle-in-the-trace/#universal-point) yields $\operatorname{Aut}(\dim)\simeq S^1$. This intrinsic symmetry rules out loop reversal, endows noncommutative $\mathrm{THH}(A)$ directly with its circle action and equivariant Morita invariance via the [Morita category](/en/notes/the-circle-in-the-trace/#morita), and—once we label bordism circles and take the homotopy fibre of the [Borel construction](/en/notes/the-circle-in-the-trace/#def-borel)—singles out the [universal trace](/en/notes/the-circle-in-the-trace/#universal-trace).
 
 **[II. From Universal Dimension to Higher Traces](/en/notes/from-universal-dimension-to-higher-traces/)**
 
-A loop of loops gives a torus. Cut it into [a square](/en/notes/from-universal-dimension-to-higher-traces/#square) to see which arrow survives the first trace. [A two-point set](/en/notes/from-universal-dimension-to-higher-traces/#trace-domain) tests whether we can take another trace. We then construct [the ordered $n$-fold trace](/en/notes/from-universal-dimension-to-higher-traces/#higher-trace).
+Start from a [lax commutative square](/en/notes/from-universal-dimension-to-higher-traces/#square) in a symmetric monoidal $(\infty,2)$-category, where closing both pairs of opposite sides produces double traces and a torus. Iterating the universal trace in Gestalten hits a [two-point counterexample](/en/notes/from-universal-dimension-to-higher-traces/#trace-domain) under relative shifts where dualisability is lost: pulling back stage by stage at the exit carves out $\mathfrak U_n$ for a fixed closing order, whereas full dualisability at the entrance gives order-independent $n$-fold traces via [trace stability](/en/notes/from-universal-dimension-to-higher-traces/#lem-trace-stability).
 
-## Application {#application}
+## Characters and local systems {#characters-and-local-systems}
 
-**[Characters from Higher Traces](/en/notes/characters-from-higher-traces/)**
+**[III. Traces and Characters](/en/notes/characters-from-higher-traces/)**
 
-Start by permuting three points. One loop gives a character value. [One square](/en/notes/characters-from-higher-traces/#character-square) gives the whole character. [Induction](/en/notes/characters-from-higher-traces/#induction) along a group homomorphism leads to [orthogonality and multiplicities](/en/notes/characters-from-higher-traces/#orthogonality). Back in Gestalten, [two coordinate systems](/en/notes/characters-from-higher-traces/#character-coordinates) on a single ring of scalar functions show how much we can recover from the character table.
+Start by permuting three points. A map $S^1\to BG$ picks a point in the [geometric trace](/en/notes/characters-from-higher-traces/#geometric-trace-to-character), and pushing it to complex vector spaces before taking the trace recovers the classical character; generalising the base anima and target category yields [local systems](/en/notes/characters-from-higher-traces/#local-systems). Without inserting a circle by hand, the [dimension of the local-system category itself](/en/notes/characters-from-higher-traces/#character-circle-and-square) produces the free-loop object $\mathbb 1[\mathcal L A]$ together with its loop rotation, while a lax square and an oriented cylinder cut out the global character descending through homotopy orbits. Base change along a map then yields the [free-loop transfer](/en/notes/characters-from-higher-traces/#base-change-transfer-induction) and the induced character formula, separating two identical $3$s on a three-sheeted cover over the sphere spectrum by circle symmetry.

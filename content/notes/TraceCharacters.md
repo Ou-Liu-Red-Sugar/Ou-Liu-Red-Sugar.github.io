@@ -1,18 +1,18 @@
 ---
-title: "Characters from Higher Traces"
+title: "Traces and Characters"
 slug: characters-from-higher-traces
 date: 2026-12-25T00:00:00+08:00
-lastmod: 2026-12-25T00:00:00+08:00
+lastmod: 2026-12-25T18:00:00+08:00
 isCJKLanguage: false
 math: true
 traceSeries: true
 draft: false
-description: "Permute three points to get a character. Transport around a circle gives one value, the trace of a square gives the whole character, and lifting loops leads to induction, orthogonality and multiplicities."
+description: "From permuting three points to local systems: extract the free-loop circle and global character directly from the dimension of the local-system category, then derive the free-loop transfer and induced character formula."
 tags:
   - Characters
   - Representation Theory
   - Higher Traces
-  - Gestalten
+  - Local Systems
 categories:
   - Mathematics
 ShowToc: true
@@ -21,348 +21,234 @@ comments: true
 ---
 
 <nav class="trace-path" aria-label="Series">
-  <a href="/en/notes/from-the-trace/">Starting from the Trace in Linear Algebra</a> <span>Application</span>
+  <a href="/en/notes/from-the-trace/">Starting from the Trace in Linear Algebra</a> <span>Characters and local systems · III</span>
 </nav>
 
-In [Figure 4 of the previous note](/en/notes/from-universal-dimension-to-higher-traces/#square) we closed the top and bottom edges of a square to obtain an arrow between two traces. Can all the character values of a group representation be expressed by a single such arrow?
+Start with a matrix. Number three points and let their permutation group $S_3$ act on $V=\mathbb C^3$. A permutation $g$ sends the $j$-th basis vector $e_j$ to $e_{g(j)}$. The resulting linear operators $\rho(g)$ satisfy $\rho(gh)=\rho(g)\rho(h)$.
 
-Start with matrices. Number three points and let their permutation group $S_3$ act on $V=\mathbb C^3$. A permutation $g$ sends the $j$-th basis vector $e_j$ to $e_{g(j)}$. The resulting linear maps $\rho(g)$ satisfy $\rho(gh)=\rho(g)\rho(h)$. More generally, a group homomorphism $\rho\colon G\to\mathrm{GL}(V)$ is a **representation** of $G$ on $V$. When $V$ is finite-dimensional, taking the trace of the operator assigned to each $g$ gives the **character** of the representation,
+{{< definition id="def-character" title="Group representations and characters" >}}
+
+Let $G$ be a group and $V$ a vector space over a field $k$. A group homomorphism $\rho\colon G\to\mathrm{GL}(V)$ is a **representation** of $G$ on $V$. When $V$ is finite-dimensional, take the trace of the linear operator associated to each $g\in G$. The resulting function
 $$
- \chi_V(g)=\operatorname{tr}(\rho(g)).
+ \chi_V(g)\;\coloneqq\;\operatorname{tr}\bigl(\rho(g)\bigr)
 $$
+is the **character** of the representation $(V,\rho)$.
+{{< /definition >}}
 
-The $j$-th diagonal entry of the permutation matrix is nonzero only when $g(j)=j$, in which case it equals $1$. Thus the trace counts fixed points. The identity fixes three points, a transposition one, and a three-cycle none. We will always list the three classes in the order $e,(12),(123)$, so $\chi_V=(3,1,0)$.
+The $j$-th diagonal entry of a permutation matrix is $1$ if $g(j)=j$ and zero otherwise. Thus the trace counts fixed points. The identity fixes three points, a transposition fixes one and a three-cycle fixes none. Throughout we list the values on these three classes in the order $e,(12),(123)$, so $\chi_V=(3,1,0)$.
 
-To get a negative value, remove a line from $V$. The permutations fix the constant line $L=\mathbb C(1,1,1)$ pointwise and preserve the plane of vectors whose coordinates sum to zero,
+To get a negative value we need only remove a line from $V$. Permutations fix the line $L=\mathbb C(1,1,1)$ of constant vectors pointwise. They also preserve the plane of vectors whose coordinates sum to zero,
 $$
  W=\{(x_1,x_2,x_3)\mid x_1+x_2+x_3=0\}.
 $$
-Subtract the mean of the three coordinates from each coordinate. The resulting vector lies in $W$. Thus $V=L\oplus W$. In a basis adapted to this decomposition every permutation matrix splits into two diagonal blocks. From $\chi_V$ subtract $\chi_L=(1,1,1)$ entry by entry to obtain
+Subtract the mean of the three coordinates from each coordinate. The result lies in $W$, giving $V=L\oplus W$. In a basis adapted to this decomposition every permutation matrix has two diagonal blocks. Subtracting $\chi_L=(1,1,1)$ from $\chi_V$ entry by entry gives
 $$
  \chi_W=(2,0,-1).
 $$
 
-<figure id="trace-fig-6" class="trace-figure">
-  <a href="/notebook/trace/en/fig-char-triangle-splitting.svg" data-trace-view="image" aria-label="Enlarge figure 6 · Subtract the centroid from each basis vector. In the real plane of coordinate sum zero the identity, a transposition and a three-cycle have traces two, zero and minus one.">
+<figure id="trace-fig-7" class="trace-figure">
+  <a href="/notebook/trace/en/fig-char-triangle-splitting.svg" data-trace-view="image" aria-label="Enlarge figure 7 · Subtract the centroid from each basis vector. On the real plane of coordinate sum zero, the traces of the identity, a transposition and a three-cycle are two, zero and minus one.">
     <picture>
       <source media="(max-width: 630px)" srcset="/notebook/trace/en/compact/fig-char-triangle-splitting.svg">
-      <img src="/notebook/trace/en/fig-char-triangle-splitting.svg" alt="Subtract the centroid from each basis vector. In the real plane of coordinate sum zero the identity, a transposition and a three-cycle have traces two, zero and minus one." width="794" height="313" loading="lazy" decoding="async">
+      <img src="/notebook/trace/en/fig-char-triangle-splitting.svg" alt="Subtract the centroid from each basis vector. On the real plane of coordinate sum zero, the traces of the identity, a transposition and a three-cycle are two, zero and minus one." width="794" height="313" loading="lazy" decoding="async">
     </picture>
   </a>
 </figure>
 
-**Figure 6. The trace off the constant line.** Put $b=(e_1+e_2+e_3)/3$. The vertices $u_j=e_j-b$ lie in the real plane inside $W$. A transposition fixes an axis and acts by $-1$ in the perpendicular direction, giving trace zero. A three-cycle rotates the plane through $120^\circ$ and has trace $2\cos(120^\circ)=-1$.
+**Figure 7. The trace after removing the constant line.** Set $b=(e_1+e_2+e_3)/3$. The vertices $u_j=e_j-b$ lie in the real plane inside $W$. A transposition fixes an axis and multiplies the perpendicular direction by $-1$, giving trace zero. A three-cycle rotates the plane by $120^\circ$, with trace $2\cos(120^\circ)=-1$.
 
-Going from the representation to three numbers just took a trace. Can we read the decomposition backwards? Do the numbers $(3,1,0)$ tell us that $L$ and $W$ occur once each?
+## From the geometric trace to the classical character {#geometric-trace-to-character}
 
-## A representation on a circle {#character-on-loops}
-
-First let us see why conjugacy classes suffice. Regard the group $G$ as a one-object groupoid $BG$ whose arrows are group elements. Then
+View $G$ as the one-object groupoid $BG$. Its arrows are the elements $g\in G$. Since $S^1\simeq B\mathbb Z$, a functor from the circle in this model is determined by the image of the free generator $1\in\mathbb Z$. Thus a map
 $$
- \operatorname{Rep}^{\mathrm{fd}}_{\mathbb C}(G)
- \simeq\operatorname{Fun}(BG,\mathsf{Vect}^{\mathrm{fd}}_{\mathbb C}).
+ \gamma_g\colon S^1\simeq B\mathbb Z\longrightarrow BG,\qquad 1\longmapsto g,
 $$
-A functor takes the value $V$ at the sole object and sends the arrow $g$ to $\rho(g)$. As $g$ is invertible, each such functor factors through the groupoid of vector spaces and isomorphisms. Natural transformations between two representations can still be arbitrary intertwining linear maps.
+with a chosen trivialisation at the cut amounts to a choice of an element $g$ in $G$. Changing that trivialisation by $h\in G$ conjugates $g$ to $hgh^{-1}$. For example, conjugating $(12)$ by $(123)$ gives $(23)$. The space of all free loops is precisely the [geometric trace computed in $\mathsf{Span}(\mathsf{An})$ in the opening note](/en/notes/from-trace-to-thh/#trace-in-spans),
+$$
+ \operatorname{tr}_{\mathsf{Span}(\mathsf{An})}(\mathrm{id}_{BG})
+ \;\simeq\;(BG)^{S^1}\;=\;\mathcal L BG
+ \;\simeq\;\coprod_{[g]}BC_G(g),
+$$
+with one component for each conjugacy class $[g]$. The automorphism group of the loop $\gamma_g$ is the centraliser $C_G(g)=\{h\in G\mid hg=gh\}$. Choosing $\gamma_g\colon S^1\to BG$ simply picks a point of the geometric trace of $BG$.
 
-Take a free loop in $BG$. Choose a cut and go once around in the positive direction. We read an arrow $g$. More precisely, $S^1\simeq B\mathbb Z$ and the map $\gamma_g\colon S^1\to BG$ takes $1\in\mathbb Z$ to $g$. Pulling the representation back along $\gamma_g$ gives a local system on a circle with fibre $V$ and transport $\rho(g)$ around the circle. Thus the character is a function on oriented circles carrying a $G$-bundle,
+Now write a finite-dimensional complex representation $\rho\colon G\to\mathrm{GL}(V)$ as a functor $\rho\colon BG\to(\mathsf{Vect}^{\mathrm{fd}}_{\mathbb C})^\simeq$. It sends the unique object to the dualisable vector space $V$ and the arrow $g$ to the automorphism $\rho(g)$. Following a loop $\gamma_g$ in the geometric trace along $\rho$ gives a vector space in $\mathsf{Vect}_{\mathbb C}$ together with its monodromy, the pair $(V,\rho(g))$. Taking the categorical trace in $\mathsf{Vect}_{\mathbb C}$ gives the composite
 $$
  \mathcal L BG
- \xrightarrow{\ \mathcal L\rho\ }
+ \xrightarrow{\;\mathcal L\rho\;}
  \mathcal L\bigl((\mathsf{Vect}^{\mathrm{fd}}_{\mathbb C})^\simeq\bigr)
- \xrightarrow{\ \operatorname{tr}\ }\mathbb C.
+ \xrightarrow{\;\operatorname{tr}_{\mathsf{Vect}_{\mathbb C}}\;}
+ \mathbb C,
+ \qquad
+ \gamma_g\longmapsto\bigl(V,\rho(g)\bigr)\longmapsto\operatorname{tr}\bigl(\rho(g)\bigr)=\chi_V(g).
 $$
-The first arrow takes the loop to $(V,\rho(g))$. The second takes the trace, giving $\chi_V(g)$.
+The endomorphism anima $\mathbb C$ of the tensor unit of $\mathsf{Vect}_{\mathbb C}$ is discrete. All higher homotopies in a component $BC_G(g)$ become constant in $\mathbb C$. Following the loops and taking traces therefore recovers the classical class function $\chi_V(g)=\operatorname{tr}(\rho(g))$, with one number for each conjugacy class.
 
-A change of trivialisation by $h$ at the cut replaces $g$ by $hgh^{-1}$. For example, conjugating by $(123)$ takes $(12)$ to $(23)$ and the trace is still $1$. In general an isomorphism from $g$ to $g'$ is given by a solution of $hg=g'h$ in group elements $h$. This computes the entire free loop space,
+## Local systems and parallel transport {#local-systems}
+
+Look at the functors $\rho\colon BG\to(\mathsf{Vect}^{\mathrm{fd}}_{\mathbb C})^\simeq$ and $\rho\circ\gamma_g\colon S^1\to(\mathsf{Vect}^{\mathrm{fd}}_{\mathbb C})^\simeq$. One has source $BG$, the other the circle $S^1$. Each assigns an object to every point of the base and an invertible transport to every path between points. Allowing an arbitrary base anima $A\in\mathsf{An}$ and an arbitrary target category $\mathcal C$ gives a **[local system](https://ou-liu-red-sugar.github.io/zh/wiki/local-system/)**.
+
+{{< definition id="def-local-system" title="Local systems and dualisable local systems" >}}
+
+Let $A\in\mathsf{An}$ be an anima and $\mathcal C$ an $\infty$-category. The **category of local systems** on $A$ with values in $\mathcal C$ is the functor category
 $$
- \mathcal L BG\simeq G/\!/G
- \simeq\coprod_{[g]} BC_G(g),
- \qquad C_G(g)=\{h\in G\mid hg=gh\}.
+ \operatorname{Loc}_{\mathcal C}(A)\;\coloneqq\;\operatorname{Fun}(A,\mathcal C).
 $$
-We regard the complex numbers as a discrete anima, so $\chi_V$ is constant on each conjugacy class. Such a function is called a **class function**. The automorphism group of the loop $g$ is its centraliser $C_G(g)$. The order of this group will appear in the denominator when we compute multiplicities.
-
-## Dualisable objects with a group action {#group-actions}
-
-Return to the map in [the first note](/en/notes/the-circle-in-the-trace/#universal-trace), $\operatorname{tr}\colon\mathcal L\mathfrak D\to\mathbb A^1_0$. Dualisable objects with a $G$-action are classified by the Gestalt
+A local system $X\in\operatorname{Loc}_{\mathcal C}(A)$ assigns a fibre $X_a\in\mathcal C$ to each point $a\in A$ and a parallel transport $X(\alpha)\colon X_a\xrightarrow{\sim}X_b$ to each path $\alpha\colon a\to b$. Every path in $A$ has a homotopy inverse, so $X(\alpha)$ is automatically an equivalence in $\mathcal C$. Higher homotopies of paths give compatible higher equivalences. A morphism of local systems is a natural transformation $f\colon X\Rightarrow Y$, a family of maps $f_a\colon X_a\to Y_a$ commuting with transport up to compatible homotopy. The maps $f_a$ need not be invertible. Since local systems send every path to an equivalence, the core of the category is the mapping space $\operatorname{Loc}_{\mathcal C}(A)^\simeq\simeq\operatorname{Map}_{\mathsf{An}}(A,\mathcal C^\simeq)$. When $(\mathcal C,\otimes,\mathbb 1)$ is symmetric monoidal, we call $X$ a **dualisable local system** if each fibre $X_a$ is dualisable in $\mathcal C$. Parallel transport carries dualisability from any one fibre to every other fibre in the same component of $A$. The core of all such systems is
 $$
- \mathfrak D^{BG}(R)=\operatorname{Map}(BG,\mathfrak D(R)).
+ \operatorname{Loc}_{\mathcal C}^{\mathrm{dual}}(A)^\simeq
+ \;\simeq\;\operatorname{Map}_{\mathsf{An}}\bigl(A,(\mathcal C^{\mathrm{dual}})^\simeq\bigr).
 $$
-For instance at $R=i_1\mathsf{Vect}_{\mathbb C}$ we find the finite-dimensional complex representations and their isomorphisms. In general, given $X\colon BG\to\mathfrak D(R)$, send a loop $\gamma$ to $X\circ\gamma$ and apply the universal trace. Letting $X$ vary too gives
+{{< /definition >}}
+
+Varying the base and the target shows how much geometry a local system can record.
+
+- **Representations, monodromy on the circle and coverings.** For $A=BG$ and $\mathcal C=\mathsf{Vect}_{\mathbb C}$, the category $\operatorname{Fun}(BG,\mathsf{Vect}_{\mathbb C})\simeq\operatorname{Rep}_{\mathbb C}(G)$ consists of all complex representations and $G$-equivariant linear maps. Its dualisable local systems are precisely the finite-dimensional representations. For $A=S^1\simeq B\mathbb Z$ a local system is a pair $(V,F)$ consisting of an object and a monodromy autoequivalence. With target $\mathcal C=\mathsf{Set}$ a local system $E\colon A\to\mathsf{Set}$ assigns sets to points and permutes each fibre along loops. Passing to the total space $\operatorname*{colim}_A E\to A$ recovers a **covering space**. Taking the free complex vector space on each fibre of a three-sheeted covering gives a permutation local system of rank three, just as in the opening example.
+
+- **Truncation at the level of $1$-categories and higher monodromy.** Suppose $\mathcal C$ is an ordinary $1$-category such as $\mathsf{Set}$ or $\mathsf{Vect}_{\mathbb C}$. Its mapping spaces are discrete. Homotopies on the cells of $A$ of dimension two and above carry no extra data in $\mathcal C$, so on a connected base $A$ a local system sees only the action of the fundamental group $\pi_1(A,a)$. With a target such as $\mathrm{Sp}$ or $\mathsf{An}$ the mapping spaces themselves have higher homotopy and the higher homotopy groups of the base can enter. Consider the simply connected sphere $S^2$, where $\pi_1(S^2)=0$ and $\pi_2(S^2)\cong\mathbb Z$. Every $\mathsf{Vect}_{\mathbb C}$-valued local system on it is constant up to equivalence. A spectrum-valued local system $S^2\to\mathrm{Sp}$ also specifies, for the fibre spectrum $M\in\mathrm{Sp}$, a loop based at the identity automorphism $\mathrm{id}_M$.
+
+We can now repeat the two steps for $BG$ over any base anima $A$ with values in a symmetric monoidal category $\mathcal C$. Given a dualisable local system $X\colon A\to(\mathcal C^{\mathrm{dual}})^\simeq$, first take the geometric trace of $A$ in $\mathsf{Span}(\mathsf{An})$, namely $\mathcal L A=\operatorname{Map}(S^1,A)$. Following each free loop $\gamma\colon S^1\to A$ along $X$ gives the dualisable local system $X\circ\gamma$ on the circle. Composing with the categorical trace in $\mathcal C$ gives the free loop character
 $$
- \begin{aligned}
- \chi_G\colon\mathfrak D^{BG}
- &\longrightarrow(\mathbb A^1_0)^{\mathcal L BG},\\
- X&\longmapsto
- \bigl(\gamma\mapsto\operatorname{tr}(X\circ\gamma)\bigr).
- \end{aligned}
+ \mathcal L A
+ \xrightarrow{\;\mathcal L X\;}
+ \mathcal L\bigl((\mathcal C^{\mathrm{dual}})^\simeq\bigr)
+ \xrightarrow{\;\operatorname{tr}_{\mathcal C}\;}
+ \operatorname{Map}_{\mathcal C}(\mathbb 1,\mathbb 1)
 $$
-Every step is compatible with change of test ring. Replacing $BG$ by any small anima $A$ gives the character of a dualisable local system.
+Evaluated on a test ring $R$ in [Gestalten](/en/notes/the-circle-in-the-trace/#universal-trace), this is the map $\mathfrak D^A\to(\mathbb A^1_0)^{\mathcal L A}$.
 
-Fix $R$ and take free loops on the evaluation map $BG\times\mathfrak D^{BG}(R)\to\mathfrak D(R)$. Both variables can now travel round a circle. Taking the constant loop in the second variable and then the trace recovers $\chi_G$. Alternatively, let the second variable move along a self-equivalence of $X$ that is $G$-equivariant, say $F$, while the first moves around $g$. Write $\rho_X$ for the action on the fibre. We read $F\circ\rho_X(g)$, so the value becomes $\operatorname{tr}(F\circ\rho_X(g))$.
+## The dimension of the category of local systems and the character on a cylinder {#character-circle-and-square}
 
-## The character as a map between traces {#character-square}
+In the last two sections we supplied the circle $S^1$ ourselves to probe $A$ one loop at a time. Now put $S^1$ aside. If we start just with the category $\operatorname{Loc}_{\mathcal C}(A)=\operatorname{Fun}(A,\mathcal C)$ of local systems on $A$, can the categorical trace itself recover the circle and the whole character at once?
 
-Until now we have picked a loop and computed the character at that loop. Can one trace give the whole character at once?
+[Carmeli, Cnossen, Ramzi and Yanovski (CCRY)](https://arxiv.org/pdf/2210.17364#page=42) go up one categorical level. Let $\mathcal C$ be a presentable symmetric monoidal category whose tensor product preserves small colimits separately in each variable. Write $\mathcal M=\operatorname{Mod}_{\mathcal C}(\mathrm{Pr}^{\mathrm L})$ for the symmetric monoidal $(\infty,2)$-category of presentable $\mathcal C$-linear categories and colimit-preserving $\mathcal C$-linear functors. Its tensor unit is $\mathcal C$ itself and its enriched endomorphism category is $\Omega\mathcal M\simeq\mathcal C$. A single categorified trace $\operatorname{Tr}_{\mathcal C}$ in $\mathcal M$ therefore gives an object of $\mathcal C$. For any anima $K$ we write $\mathbb 1[K]$ for its linearisation, the [copower from the opening note](/en/notes/from-trace-to-thh/#cospans-and-commutative-thh) $K\odot\mathbb 1=\operatorname*{colim}_K\mathbb 1\in\mathcal C$. The category of local systems $\mathcal C[A]\coloneqq\operatorname{Fun}(A,\mathcal C)$ is the free presentable $\mathcal C$-linear category on $A$. The objects $a_!\mathbb 1$ obtained by pushing the unit forward along the points $a\colon\ast\to A$ generate it under colimits and tensoring by objects of $\mathcal C$.
 
-Consider the source of the desired map. Assigning a basis vector to each connected component of $\mathcal L BG$ gives precisely the complex vector space
+Send the category of spans $\mathsf{Span}(\mathsf{An})$ of the opening note into $\mathcal M$ via $\mathcal C[-]$. A span $A\xleftarrow{u}Z\xrightarrow{v}B$ acts by pullback $u^*\colon\mathcal C[A]\to\mathcal C[Z]$ along the backward leg followed by left Kan extension $v_!\colon\mathcal C[Z]\to\mathcal C[B]$ along the forward leg. Base change for colimits in pullback squares, the Beck–Chevalley equivalence, makes $\mathcal C[-]$ compatible with composition of spans. Together with $\mathcal C[A]\otimes_{\mathcal C}\mathcal C[B]\simeq\mathcal C[A\times B]$ and $\mathcal C[\ast]\simeq\mathcal C$ this gives a symmetric monoidal functor $\mathcal C[-]\colon\mathsf{Span}(\mathsf{An})\to\mathcal M$. Even before mentioning $S^1$ we see that $\mathcal C[A]$ is self-dual in $\mathcal M$. Coevaluation is $\Delta_!\circ p^*$ and evaluation is $p_!\circ\Delta^*$, where $p\colon A\to\ast$ and $\Delta\colon A\to A\times A$. To compute the trace of the identity of $\mathcal C[A]$ in $\mathcal M$, apply base change in the middle. The diagonal intersects itself in $A\times_{A\times A}A\simeq A^{S^1}=\mathcal L A$. Pushing forward to a point by $p_!$ then takes the colimit of the constant unit, giving [CCRY, Theorem 4.40](https://arxiv.org/pdf/2210.17364#page=46),
+$$
+ \dim_{\mathcal M}\bigl(\mathcal C[A]\bigr)
+ \;=\;\operatorname{Tr}_{\mathcal C}\bigl(\mathrm{id}_{\mathcal C[A]}\bigr)
+ \;\simeq\;\mathbb 1[\mathcal L A].
+$$
+The circle $S^1$ has appeared in the dimension of $\mathcal C[A]$ itself. As we saw in the [first note](/en/notes/the-circle-in-the-trace/#rotation), the dimension of every dualisable object in $\mathcal M$ carries the intrinsic circle action induced by $\operatorname{Aut}(\dim)\simeq\mathbb T=S^1$. Because $\mathcal C[-]$ is symmetric monoidal, uniqueness in the one-dimensional cobordism hypothesis gives $Z_{\mathcal C[A]}\simeq\mathcal C[-]\circ Z_A$ on the single-circle component. Thus **the action on $\operatorname{Tr}_{\mathcal C}(\mathrm{id}_{\mathcal C[A]})$ constructed from dimension in the first note becomes, on $\mathbb 1[\mathcal L A]$, the geometric $\mathbb T$-action rotating the parameters of free loops in $\mathcal L A$**. At the other end, for the unit $\mathcal C=\mathcal C[\ast]$, the circle acts trivially on $\operatorname{Tr}_{\mathcal C}(\mathrm{id}_{\mathcal C})\simeq\mathbb 1$.
+
+In the classical case $A=BG$ and $\mathcal C=\mathsf{Vect}_{\mathbb C}$, the vector space $\mathbb C[\mathcal L BG]$ has one basis vector for each component of $\mathcal L BG$. It is isomorphic to the zeroth Hochschild homology of the group algebra,
 $$
  \mathbb C[\pi_0\mathcal L BG]
- \simeq\mathrm{HH}_0(\mathbb C[G])
- =\mathbb C[G]/[\mathbb C[G],\mathbb C[G]].
+ \;\cong\;\mathrm{HH}_0(\mathbb C[G])
+ \;=\;\mathbb C[G]\big/[\mathbb C[G],\mathbb C[G]].
 $$
-On the right we quotient by the linear span of all $xy-yx$. By bilinearity it suffices to take $x,y$ to be group elements. Then $xy$ and $yx$ are conjugate. Conversely, the difference $hgh^{-1}-g$ of two conjugate elements is the algebra commutator of $h$ and $gh^{-1}$. Hence each conjugacy class gives exactly one basis vector in the quotient. Sending it to the corresponding character value and extending linearly gives a map from this space to $\mathbb C$.
+On the right we quotient by the subspace spanned by commutators $xy-yx$. For $x,y\in G$ the elements $xy$ and $yx=y(xy)y^{-1}$ are conjugate. Conversely the difference of two conjugates $hgh^{-1}-g=(hg)h^{-1}-h^{-1}(hg)$ is itself a commutator. Thus the conjugacy classes form a basis of the quotient.
 
-More generally take a presentable symmetric monoidal $\infty$-category $\mathcal C$ with tensor product preserving colimits in each variable. For an anima $K$ write $\mathbb 1[K]=\operatorname{colim}_K\mathbb 1$. A map $\mathbb 1[K]\to Y$ amounts to a family parametrised by $K$ of maps $\mathbb 1\to Y$. In the example above, $\mathbb 1[\mathcal L BG]$ is the complex vector space on the conjugacy classes.
-
-When $K=\mathcal L A$, this object is itself a trace. Among presentable $\mathcal C$-module categories, let $\mathcal C[A]$ denote the free module category on $A$. Its underlying category can be written as $\operatorname{Fun}(A,\mathcal C)$. Linearise the spans in the opening note by $\mathcal C[-]$, pulling back along the left leg and then taking left Kan extension along the right leg. The self-intersection of the diagonal is $\mathcal L A$, hence
+We have found the source $\mathbb 1[\mathcal L A]$ with its circle action. How can we obtain the whole character at once? Given a local system $X\colon A\to\mathcal C$, the universal property of $\mathcal C[A]$ extends $X$ to a colimit-preserving $\mathcal C$-linear functor
 $$
- \operatorname{Tr}_{\mathcal C}(\mathrm{id}_{\mathcal C[A]})
- \simeq\mathbb 1[\mathcal L A].
+ \bar X\colon\mathcal C[A]\longrightarrow\mathcal C,\qquad a_!\mathbb 1\longmapsto X_a.
 $$
-This is [Theorem 4.40 of Carmeli, Cnossen, Ramzi and Yanovski (CCRY)](https://arxiv.org/pdf/2210.17364#page=46).
+In the right-module model $\mathcal C[BG]\simeq\mathrm{Mod}_{\mathbb 1[G]}(\mathcal C)$ for $A=BG$ this reads $\bar X(M)=M\otimes_{\mathbb 1[G]}X$. Left multiplication by a positive loop $g$ becomes the action $X(g)$ on the fibre after tensoring, as in [CCRY, Lemma 4.49](https://arxiv.org/pdf/2210.17364#page=50). The underlying right adjoint of $\bar X$ has value $V\mapsto\underline{\operatorname{Hom}}_{\mathcal C}(X_a,V)$ at $a\in A$. **When $X$ is a dualisable local system**, dualisability of each $X_a$ identifies this functor with $V\mapsto X_a^\vee\otimes V$. It too preserves small colimits and is $\mathcal C$-linear, so $\bar X$ has a right adjoint **inside** $\mathcal M$ by [CCRY, Lemma 4.18](https://arxiv.org/pdf/2210.17364#page=38). This is exactly the adjointability needed to take the horizontal trace of the lax square in [Figure 4 of the previous note](/en/notes/from-universal-dimension-to-higher-traces/#square). This time its top and bottom edges belong to different categories.
 
-Given a family of dualisable objects $X\colon A\to\mathcal C$, each point $a\colon *\to A$ determines a generator $a_!\mathbb 1$. By freeness, $X$ extends to a $\mathcal C$-linear functor
+{{< definition id="def-categorified-character" title="The character as a categorified trace (CCRY)" >}}
+
+Let $X\in\mathcal C[A]$ be a dualisable local system. Fix a target object $Y\in\mathcal C$ and write $T_Y=(-)\otimes Y\colon\mathcal C\to\mathcal C$ for the corresponding endofunctor, with trace $\operatorname{Tr}_{\mathcal C}(T_Y)\simeq Y$. Choose maps $f_a\colon X_a\to X_a\otimes Y$ compatible with parallel transport, or equivalently a natural transformation $f\colon\bar X\Rightarrow T_Y\circ\bar X$. In the symmetric monoidal $(\infty,2)$-category $\mathcal M=\operatorname{Mod}_{\mathcal C}(\mathrm{Pr}^{\mathrm L})$ form the lax square with $T_Y$ at the top, $\mathrm{id}_{\mathcal C[A]}$ at the bottom, $\bar X$ on the vertical edges and $f$ in the interior. Its horizontal trace is a morphism in $\mathcal C$,
 $$
- \bar X\colon\mathcal C[A]\longrightarrow\mathcal C,
- \qquad a_!\mathbb 1\longmapsto X_a.
+ \chi_f\;\coloneqq\;\operatorname{Tr}_{\mathcal C}(\bar X,f)\colon\mathbb 1[\mathcal L A]\longrightarrow Y
 $$
-For $A=BG$ write $\mathcal C[BG]$ in terms of right modules as in the opening note. Then $\bar X(M)=M\otimes_{\mathbb 1[G]}X$ with $X$ carrying a left action. A positive loop $g$ acts on the right regular module by left multiplication by $g$. After tensoring we get exactly $X(g)$ (see [CCRY, Lemma 4.49](https://arxiv.org/pdf/2210.17364#page=50)).
-
-In general the right adjoint of $\bar X$ is given at $a$ by $X_a^\vee\otimes-$. It too preserves colimits and is $\mathcal C$-linear. This is precisely [the adjointability condition needed to trace a square](https://arxiv.org/pdf/2210.17364#page=42).
-
-Fix $Y\in\mathcal C$. A family of maps $f_a\colon X_a\to X_a\otimes Y$ compatible with transport gives a natural transformation from $\bar X$ to $T_Y\bar X$ where $T_Y=(-)\otimes Y$. Taking $Y=\mathbb 1$ and $f=\mathrm{id}$ recovers our original example. Use the family $f_a$ to fill the upper square of Figure 7.
-
-<figure id="trace-fig-7" class="trace-figure">
-  <a href="/notebook/trace/en/fig-char-conjugacy-hh0.svg" data-trace-view="image" aria-label="Enlarge figure 7 · The lower square supplies a loop. The upper square supplies a local system. Taking horizontal traces selects an input and then applies the full character.">
-    <picture>
-      <source media="(max-width: 630px)" srcset="/notebook/trace/en/compact/fig-char-conjugacy-hh0.svg">
-      <img src="/notebook/trace/en/fig-char-conjugacy-hh0.svg" alt="The lower square supplies a loop. The upper square supplies a local system. Taking horizontal traces selects an input and then applies the full character." width="838" height="472" loading="lazy" decoding="async">
-    </picture>
-  </a>
-</figure>
-
-**Figure 7. The value on a loop.** Read from bottom to top. After the horizontal trace the middle row gives $\mathbb 1[\mathcal L A]$. The lower square selects a loop, and the upper square gives the whole character $\chi_f$.
-
-The lower square uses a loop based at $a$, say $\gamma$. Transport of $a_!$ around it gives a self-equivalence $\gamma_!$. By [CCRY, Corollary 5.13](https://arxiv.org/pdf/2210.17364#page=60) the trace of this square is the map specified by the loop $\gamma$, namely $[\gamma]\colon\mathbb 1\to\mathbb 1[\mathcal L A]$.
-
-Now consider the upper square. The functor $T_Y$ is an endofunctor of the unit module category $\mathcal C$. Its trace is $Y$. Thus this step gives
+called the **twisted character** of $(X,f)$. Taking $Y=\mathbb 1$ and $f=\mathrm{id}$ gives the **whole character** of the local system $X$,
 $$
- \chi_f=\operatorname{Tr}_{\mathcal C}(\bar X,f)
- \colon\mathbb 1[\mathcal L A]\longrightarrow Y.
+ \chi_X\;\coloneqq\;\operatorname{Tr}_{\mathcal C}(\bar X,\mathrm{id})\colon\mathbb 1[\mathcal L A]\longrightarrow\mathbb 1.
 $$
-
-Alternatively, paste the squares first and then take horizontal traces. Since $\bar X(a_!\mathbb 1)=X_a$, moving along $\gamma$ acts by $X(\gamma)$, followed by $f_a$. The trace preserves composition of squares, hence
-$$
- \chi_f\circ[\gamma]\simeq
- \operatorname{tr}\bigl(
- X_a\xrightarrow{\,X(\gamma)\,}X_a
- \xrightarrow{\,f_a\,}X_a\otimes Y
- \,\big|\, X_a\bigr).
-$$
-Contracting along $X_a$ leaves $Y$. This is the pointwise formula of [CCRY, Proposition 5.7 on page 57](https://arxiv.org/pdf/2210.17364#page=57). [Proposition 5.14](https://arxiv.org/pdf/2210.17364#page=61) gives the equivalence coherently in $\gamma$. Thus for $Y=\mathbb 1$ and $f=\mathrm{id}$ the two constructions give the same character over the entire family of loops.
-
-Test this on our permutation representation. The lower square selects the basis vector for the conjugacy class of $(12)$. The upper square sends it to $1$. Pasting the squares first gives the trace of the map exchanging the first two basis vectors and fixing the third, again $1$. In the previous note we took a second trace of the induced self-equivalence. Here the top and bottom edges may differ, and the first trace already gives the arrow we want.
-
-## Induction and lifts of loops {#induction}
-
-How does the character change when we move a local system from one space to another? Given $q\colon A\to B$, pulling a local system on $B$ back to $A$ just restricts its character along $\mathcal Lq$. In the other direction, take a local system on $A$, say $X$, and left Kan extend along $q$ to get $q_!X$. Given a loop in the base, how do we compute the induced character on it?
-
-By [CCRY, Corollary 4.12](https://arxiv.org/pdf/2210.17364#page=35) the extended functor is $\bar X\circ q^*$. In Figure 7 this inserts the square for restriction $q^*$ just before the upper square. The [induction formula, Theorem 5.20](https://arxiv.org/pdf/2210.17364#page=63) gives
-$$
- \chi_{q_!X}\colon
- \mathbb 1[\mathcal L B]
- \xrightarrow{\ \operatorname{Tr}_{\mathcal C}(q^*)\ }
- \mathbb 1[\mathcal L A]\xrightarrow{\ \chi_X\ }\mathbb 1.
-$$
-Here $q^*$ must have a right adjoint in module categories. That is, [right Kan extension $q_*$ must preserve colimits and satisfy the projection formula](https://arxiv.org/pdf/2210.17364#page=38). Restriction goes from $\mathcal C[B]$ to $\mathcal C[A]$, so the first arrow after tracing also goes from the $B$ side to the $A$ side. With ordinary complex representations we can see where a loop goes.
-
-From now on the groups are finite. Start with finite-dimensional complex representations. Given a group homomorphism $\phi\colon H\to G$, put $q=B\phi$ and take a representation of $H$, say $X$. The induced representation is
-$$
- \operatorname{Ind}_\phi X
- =\mathbb C[G]\otimes_{\mathbb C[H]}X.
-$$
-Take the direct sum of $|G|$ copies of $X$ indexed by $x\in G$. Let $h\in H$ send the vector in summand $x$ with value $v$ to summand $x\phi(h)^{-1}$ with value $\rho_X(h)v$. Taking coinvariants identifies precisely the two actions required by the relative tensor product.
-
-Over the complex numbers the averaging projection $P_H=|H|^{-1}\sum_{h\in H}h$ identifies coinvariants with invariants. A vector and its average agree in the quotient, and averaging fixes every invariant vector.
-
-Averaging also verifies the hypotheses of the induction formula. The homotopy fibre of $q$ is the finite groupoid $G/\!/H$ with each automorphism group isomorphic to $\ker\phi$. The limit on each component takes invariants under a finite group. Their finite product is also their direct sum. The averaging projection commutes with tensoring, and invariants are naturally isomorphic to coinvariants, so $q_*$ satisfies the conditions above.
-
-Now let $g\in G$ multiply the indices on the left. This action commutes with $P_H$. Its trace on the image of the projection equals the trace of $gP_H$ on the whole direct sum. In the contribution of $h$, only summands with $gx\phi(h)^{-1}=x$ return to their original positions. Each such diagonal block has trace $\chi_X(h)$. Hence
-$$
- \chi_{\operatorname{Ind}_\phi X}(g)
- =\frac1{|H|}\sum_{\substack{x\in G,\ h\in H\\x^{-1}gx=\phi(h)}}\chi_X(h).
-$$
-
-When $H\subseteq G$, for each $x$ there is at most one such $h$. It exists precisely when $gxH=xH$. Changing $x$ to another representative of the same left coset changes $h$ by conjugation and leaves its character value alone. There are $|H|$ representatives per coset, cancelling the denominator. The formula becomes
-$$
- \chi_{\operatorname{Ind}_H^G X}(g)
- =\sum_{xH\,:\,gxH=xH}\chi_X(x^{-1}gx).
-$$
-Starting at $xH$, the lift of the loop $g$ to $BH$ ends at $gxH$. Only closed lifts contribute to the trace.
+{{< /definition >}}
 
 <figure id="trace-fig-8" class="trace-figure">
-  <a href="/notebook/trace/en/fig-char-lifts.svg" data-trace-view="image" aria-label="Enlarge figure 8 · A transposition exchanges the endpoints of two lifts. Only the lift starting at the third point closes. The identity has three closed lifts and a three-cycle has none.">
+  <a href="/notebook/trace/en/fig-char-conjugacy-hh0.svg" data-trace-view="image" aria-label="Enlarge figure 8 · At left, the square for a loop lies below the square for a local system. In the middle, their horizontal traces compose. At right, tracing the pasted square closes the duality loop on the fibre at the basepoint.">
     <picture>
-      <source media="(max-width: 630px)" srcset="/notebook/trace/en/compact/fig-char-lifts.svg">
-      <img src="/notebook/trace/en/fig-char-lifts.svg" alt="A transposition exchanges the endpoints of two lifts. Only the lift starting at the third point closes. The identity has three closed lifts and a three-cycle has none." width="794" height="313" loading="lazy" decoding="async">
+      <source media="(max-width: 630px)" srcset="/notebook/trace/en/compact/fig-char-conjugacy-hh0.svg">
+      <img src="/notebook/trace/en/fig-char-conjugacy-hh0.svg" alt="At left, the square for a loop lies below the square for a local system. In the middle, their horizontal traces compose. At right, tracing the pasted square closes the duality loop on the fibre at the basepoint." width="920" height="468" loading="lazy" decoding="async">
     </picture>
   </a>
 </figure>
 
-**Figure 8. Three starting points.** Take $H\subset S_3$ to be the stabiliser of $3$. The map $xH\mapsto x(3)$ identifies the fibre of this three-sheeted cover with our original three points. For the trivial representation each closed lift contributes $1$.
+**Figure 8. Evaluating a character on one loop by pasting two squares.** Read from the bottom up. Taking the horizontal traces separately, the lower square selects the input $[\gamma]\colon\mathbb 1\to\mathbb 1[\mathcal L A]$ and the upper square applies the whole character $\chi_f$. If we paste vertically first and then trace horizontally, $\bar X\circ a_!\simeq(-)\otimes X_a$ reduces the middle layer to the fibre at the basepoint. The strand $X_a^\vee$ contracts along the closed loop, leaving the arrow to $Y$.
 
-Thus inducing the trivial representation of $H$ to $S_3$ and counting closed lifts of the identity, a transposition and a three-cycle gives $(3,1,0)$ once more. With the numbering of Figure 8 this induced representation is our original permutation representation.
+Figure 8 connects this single map with the previous calculation one loop at a time. In the lower square, transporting the pushforward $a_!\colon\mathcal C\to\mathcal C[A]$ around the loop $\gamma$ based at $a$ gives an autoequivalence $\gamma_!$. Its horizontal trace is the inclusion of the loop $[\gamma]\colon\mathbb 1\to\mathbb 1[\mathcal L A]$ by [CCRY, Corollary 5.13](https://arxiv.org/pdf/2210.17364#page=60). The categorified trace respects vertical pasting of lax squares. If we paste the squares first, the identification $\bar X(a_!\mathbb 1)\simeq X_a$ takes $\gamma_!$ to the monodromy $X(\gamma)$ of the fibre, followed by $f_a$. Contracting $X_a$ gives $\chi_f\circ[\gamma]\simeq\operatorname{tr}_{X_a}(f_a\circ X(\gamma))$ compatibly over the entire space $\mathcal L A$, by [CCRY, Propositions 5.7 and 5.14](https://arxiv.org/pdf/2210.17364#page=57). Try the permutation representation of $S_3$ from the opening example with $Y=\mathbb C,f=\mathrm{id}$. The lower square picks out the transposition $[(12)]\in\mathrm{HH}_0(\mathbb C[S_3])$ and the upper square sends it to $1$. Pasting first gives the trace of the transposition matrix, again $1$.
 
-## Orthogonality and multiplicities {#orthogonality}
-
-Take the group homomorphism $G\to\{1\}$. Induction along $p\colon BG\to *$ sends a representation $Z$ to its coinvariants $Z_G\simeq Z^G$. The base has just one constant loop. Substituting it into the induction formula gives
+What does rotation do to the character $\chi_X\colon\mathbb 1[\mathcal L A]\to\mathbb 1$? Glue the vertical sides of the identity square of $\bar X$. This gives an oriented **cylinder** $S^1\times[0,1]$, with $\mathcal C[A]$ labelling the bottom circle, the unit $\mathcal C$ labelling the top circle and the internal left adjoint $\bar X$ running around the middle. Rotating the cylinder rigidly about its axis rotates both ends together. In algebraic terms, recall the contractibility $(S^1)_{h\mathbb T}\simeq\ast$ at the [end of the first note](/en/notes/the-circle-in-the-trace/#universal-trace) that gives the trace its canonical invariance under rotation. The bottom $\mathbb 1[\mathcal L A]$ transforms by free loop rotation while the top $\mathbb 1$ stays fixed. Hence $\chi_X$ is a **$\mathbb T$-equivariant map** and factors through the [Borel homotopy orbits of the first note](/en/notes/the-circle-in-the-trace/#def-borel),
 $$
- \dim Z^G=\frac1{|G|}\sum_{g\in G}\chi_Z(g)
- =\sum_{[g]}\frac{\chi_Z(g)}{|C_G(g)|}.
+ \mathbb 1[\mathcal L A]
+ \longrightarrow\mathbb 1\bigl[(\mathcal L A)_{h\mathbb T}\bigr]
+ \xrightarrow{\;\overline{\chi}_X\;}\mathbb 1.
 $$
-The last equality groups the $|G|/|C_G(g)|$ terms of each conjugacy class. This is why we kept the automorphism groups of the free loops. In pushing forward from $BG$ to a point each conjugacy class receives the reciprocal order of its automorphism group as weight.
+The space $(\mathcal L A)_{h\mathbb T}$ is the moduli space of single closed circles labelled by $A$ from the [first note](/en/notes/the-circle-in-the-trace/#universal-trace). The character is still well defined after we forget where each loop was cut. For ordinary complex representations, $A=BG,\mathcal C=\mathsf{Vect}_{\mathbb C}$, traversing $\gamma_g$ once gives the central element $g\in Z(C_G(g))$ in the fundamental group of the component $BC_G(g)$. The rotation is invisible because the scalars $\mathbb C$ are discrete and $\mathbb T$ is connected. Both $\mathbb C[(\mathcal L BG)_{h\mathbb T}]$ and $\mathbb C[\mathcal L BG]$ reduce to $\mathrm{HH}_0(\mathbb C[G])$. When we take $\mathcal C$ to be the category $\mathrm{Sp}$ of spectra, we see the full $\mathbb T$-action on $\operatorname{Tr}_{\mathrm{Sp}}(\mathrm{id}_{\mathrm{Sp}[BG]})\simeq\mathbb S[\mathcal L BG]\simeq\mathrm{THH}(\mathbb S[G])$ and the equivariant character factoring through homotopy orbits, $\mathbb S[(\mathcal L BG)_{h\mathbb T}]\to\mathbb S$.
 
-How many times does an irreducible $U$ occur in $V$? Let us compute the dimension of $\operatorname{Hom}_G(U,V)$. This is the invariant subspace of $Z=U^\vee\otimes V$, since $g$ acts on a linear map $T$ by $\rho_V(g)T\rho_U(g)^{-1}$. The dual representation has trace $\chi_U(g^{-1})$. Multiplying by $\chi_V(g)$ gives the trace of the tensor product. Substitution into the averaging formula yields
+## Change of base, free loop transfer and induced characters {#base-change-transfer-induction}
+
+For a fixed base $A$ we recovered $\mathbb 1[\mathcal L A]$ from the dimension of $\mathcal C[A]$. Now let the base vary along a map $q\colon A\to B$. What happens to the character of a local system?
+
+First pull a dualisable local system $Y$ on $B$ back along $q$ to $q^*Y=Y\circ q$. Colimits and the action of $\mathcal C$ in a functor category are computed pointwise, so pullback $q^*\colon\mathcal C[B]\to\mathcal C[A]$ preserves small colimits and is $\mathcal C$-linear. Thus the adjunction $q_!\dashv q^*$ between left Kan extension and pullback always holds inside $\mathcal M=\operatorname{Mod}_{\mathcal C}(\mathrm{Pr}^{\mathrm L})$. The horizontal trace of the identity square of $q_!\colon\mathcal C[A]\to\mathcal C[B]$ gives the covariant pushforward on free loops $\operatorname{Tr}_{\mathcal C}(q_!)\simeq\mathbb 1[\mathcal L q]\colon\mathbb 1[\mathcal L A]\to\mathbb 1[\mathcal L B]$. Paste the square of $\overline Y$ on top. The identification $\overline{q^*Y}\simeq\overline Y\circ q_!$ immediately recovers the restriction formula $\chi_{q^*Y}\simeq\chi_Y\circ\mathbb 1[\mathcal L q]$ on loops.
+
+In the opposite direction, take a dualisable local system $X$ on $A$ and use left Kan extension along $q$ to induce a local system $q_!X$ on $B$. By the universal property of $\mathcal C[B]$ and [CCRY, Corollary 4.12](https://arxiv.org/pdf/2210.17364#page=35), the resulting linear functor satisfies
+$$
+ \overline{q_!X}\;\simeq\;\bar X\circ q^*\colon
+ \mathcal C[B]\xrightarrow{\;q^*\;}\mathcal C[A]\xrightarrow{\;\bar X\;}\mathcal C.
+$$
+This time **pullback $q^*$** occupies the vertical edges of the lower square. Taking its horizontal trace requires $q^*$ to have a right adjoint **inside** $\mathcal M$. Equivalently, its underlying right adjoint, the right Kan extension $q_*\colon\mathcal C[A]\to\mathcal C[B]$, must preserve small colimits and satisfy the projection formula for $\mathcal C$-linearity. See [CCRY, Lemma 4.19](https://arxiv.org/pdf/2210.17364#page=38). When both adjunctions exist internally, the composite $\overline{q_!X}\simeq\bar X\circ q^*$ of two internal left adjoints is again an internal left adjoint. Paste the square of $\bar X$ above the square of $q^*$ as in Figure 8. Functoriality of the categorified trace for vertical pasting gives the induction formula.
+
+{{< proposition id="prop-induced-character" title="The free loop transfer and the induced character formula (CCRY)" >}}
+
+Let $q\colon A\to B$ be a map of anima such that pullback $q^*\colon\mathcal C[B]\to\mathcal C[A]$ is an internal left adjoint in $\mathcal M=\operatorname{Mod}_{\mathcal C}(\mathrm{Pr}^{\mathrm L})$.
+
+1. The horizontal trace of the identity square of $q^*$ is a $\mathbb T$-equivariant map in the reverse direction. It is called the **free loop transfer** along $q$,
+   $$
+    \operatorname{Tr}_{\mathcal C}(q^*)\colon\mathbb 1[\mathcal L B]\longrightarrow\mathbb 1[\mathcal L A].
+   $$
+
+2. For every dualisable local system $X\in\mathcal C[A]$ on $A$, the induced local system $q_!X\in\mathcal C[B]$ is dualisable. By [CCRY, Theorem 5.20](https://arxiv.org/pdf/2210.17364#page=63) its character factors as
+   $$
+    \chi_{q_!X}\;\simeq\;\chi_X\circ\operatorname{Tr}_{\mathcal C}(q^*)\colon
+    \mathbb 1[\mathcal L B]\xrightarrow{\;\operatorname{Tr}_{\mathcal C}(q^*)\;}\mathbb 1[\mathcal L A]\xrightarrow{\;\chi_X\;}\mathbb 1.
+   $$
+{{< /proposition >}}
+
+Again $\mathbb T$-equivariance comes from rigid rotation of the oriented cylinder $S^1\times[0,1]$. Once we glue the vertical sides of the identity square of $q^*$, rotation about the axis rotates the free loop parameters simultaneously at the bottom $\mathbb 1[\mathcal L B]$ and at the top $\mathbb 1[\mathcal L A]$.
+
+Let us check the internal adjunction and compute the transfer for finite-dimensional complex representations of finite groups, taking $\mathcal C=\mathsf{Vect}_{\mathbb C}$. Let $\phi\colon H\to G$ be a homomorphism of finite groups and put $q=B\phi\colon BH\to BG$. The homotopy fibres of $q$ have finitely many components, and the automorphism group of every point in each component is isomorphic to the finite group $\ker\phi$. Over the complex numbers, the averaging idempotent $|\ker\phi|^{-1}\sum_{k\in\ker\phi}k$ identifies coinvariants with the direct summand of invariants. Finite products are finite direct sums. Taking these invariants and products therefore preserves small colimits and commutes with $\otimes_{\mathbb C}$. Thus $q^*$ is indeed a left adjoint internal to $\mathcal M$.
+
+For a finite-dimensional representation $X$ of $H$, left Kan extension gives the induced representation $\operatorname{Ind}_\phi X=\mathbb C[G]\otimes_{\mathbb C[H]}X$. Take the direct sum of $|G|$ copies of $X$ indexed by $x\in G$. Let $h\in H$ send a vector $v$ in the copy indexed by $x$ to $\rho_X(h)v$ in the copy indexed by $x\phi(h)^{-1}$. The averaging operator $P_H=|H|^{-1}\sum_{h\in H}h$ projects onto the invariants and identifies them with the relative tensor product. Left multiplication by $g\in G$ commutes with $P_H$, so its trace on the image of the projection is the trace of $gP_H$ on the whole sum. In the expansion, a term contributes to the diagonal block indexed by $x$ only when $gx\phi(h)^{-1}=x$, or equivalently $x^{-1}gx=\phi(h)$. It then contributes $\chi_X(h)$. We can read off both the free loop transfer $\operatorname{Tr}_{\mathsf{Vect}_{\mathbb C}}(q^*)\colon\mathrm{HH}_0(\mathbb C[G])\to\mathrm{HH}_0(\mathbb C[H])$ and the classical induced character formula,
 $$
  \begin{aligned}
- \dim\operatorname{Hom}_G(U,V)
- &=\frac1{|G|}\sum_{g\in G}\chi_U(g^{-1})\chi_V(g)\\
- &=\langle\chi_U,\chi_V\rangle_G.
+ \operatorname{Tr}_{\mathsf{Vect}_{\mathbb C}}(q^*)\bigl([g]\bigr)
+ &=\;\frac{1}{|H|}\sum_{\substack{x\in G,\;h\in H\\ x^{-1}gx=\phi(h)}}[h],\\[.35em]
+ \chi_{\operatorname{Ind}_\phi X}(g)
+ &=\;\frac{1}{|H|}\sum_{\substack{x\in G,\;h\in H\\ x^{-1}gx=\phi(h)}}\chi_X(h).
  \end{aligned}
 $$
-A finite-order complex matrix has roots of unity as eigenvalues, so $\chi_U(g^{-1})=\overline{\chi_U(g)}$. If $U,V$ are irreducible, Schur’s lemma gives $1$ on the left when they are isomorphic and $0$ otherwise. This proves [orthogonality of irreducible characters](https://arxiv.org/pdf/0901.0827#page=37).
 
-Return to induction with this inner product in hand. Fix $h$. If $\phi(h)$ is conjugate to $g$, the equation $x^{-1}gx=\phi(h)$ has solutions $x$ numbering exactly $|C_G(g)|$. Grouping the sum by conjugacy classes in $H$ gives
-$$
- \frac{\chi_{\operatorname{Ind}_\phi X}(g)}{|C_G(g)|}
- =\sum_{[h]\,:\,[\phi(h)]=[g]}
- \frac{\chi_X(h)}{|C_H(h)|}.
-$$
-Summing the weighted contributions over a given conjugacy class gives the weighted induced character value. To pair it on $G$ with $\chi_V$, conjugate both sides, multiply by $\chi_V(g)$ and sum over $[g]$. Each $[h]$ now occurs exactly once on the right, multiplied by $\chi_V(\phi(h))$. This gives Frobenius reciprocity,
-$$
- \langle\chi_{\operatorname{Ind}_\phi X},\chi_V\rangle_G
- =\langle\chi_X,\chi_{\operatorname{Res}_\phi V}\rangle_H .
-$$
+Two extreme cases explain the group order in the denominator and the geometry of lifting loops.
 
-Return to our example. In $S_3$ the three conjugacy classes have sizes $1,3,2$. Using $\chi_W=(2,0,-1)$ gives
-$$
- \langle\chi_W,\chi_W\rangle=\frac{4+0+2}{6}=1.
-$$
-By [Maschke’s theorem](https://arxiv.org/pdf/0901.0827#page=33), a finite-dimensional complex representation of a finite group splits as a direct sum of irreducibles. If $W$ split as a sum of two nonzero subrepresentations, the projections onto the two summands would be linearly independent equivariant endomorphisms. Its endomorphism space would have dimension at least $2$, contradicting the calculation. Hence $W$ is irreducible. We can now use just $\chi_V=(3,1,0)$ to recover
-$$
- \langle\chi_L,\chi_V\rangle=\frac{3+3+0}{6}=1,\qquad
- \langle\chi_W,\chi_V\rangle=\frac{6+0+0}{6}=1.
-$$
-The dimensions of one constant line and one plane of coordinate sum zero add up to $\chi_V(e)=3$. From three numbers we have recovered $V\simeq L\oplus W$.
+- **The map to a point and the weights of conjugacy classes.** Take the unique homomorphism $G\to\{1\}$, giving $q\colon BG\to\ast$. Induction sends a representation $Z$ to the coinvariants, canonically identified here with the invariants $Z_G\cong Z^G$. There is just one constant loop downstairs. The formula becomes $\dim_{\mathbb C}Z^G=|G|^{-1}\sum_{g\in G}\chi_Z(g)=\sum_{[g]}\chi_Z(g)/|C_G(g)|$. Each conjugacy class has weight equal to the reciprocal of the order of the automorphism group $C_G(g)$ of its free loop. Setting $Z=U^\vee\otimes V$ recovers the classical character inner product $\dim_{\mathbb C}\operatorname{Hom}_G(U,V)=|G|^{-1}\sum_{g\in G}\overline{\chi_U(g)}\chi_V(g)$.
 
-## From multiplicities back to objects {#multiplicities}
-
-For finite-dimensional complex representations the multiplicities of all the irreducibles determine the isomorphism class. In Gestalten the representation itself can vary with the test ring. What takes the place of a multiplicity space?
-
-Constructing $\chi_G$ required only duality. To take direct sums and averages we also want a complex-linear structure. Put $\Lambda=i_1\mathsf{Vect}_{\mathbb C}$, using all ordinary complex vector spaces. Consider test rings with a specified map $\Lambda\to R$. A subscript $\Lambda$ will indicate base change, and we take powers and products over $\operatorname{Gest}(\Lambda)$.
-
-Write the image of a complex vector space $U$ in $R_1$ as $U_R$. With this choice of base, $R_1$ is an ordinary complex-linear category. Indeed, fix $Z\in R_1$. The colimit-preserving functor $U\mapsto U_R\otimes Z$ has a right adjoint $[Z,-]$, so
-$$
- \operatorname{Map}_{R_1}(Z,X)
- \simeq\operatorname{Map}_{\mathsf{Vect}_{\mathbb C}}
- (\mathbb C,[Z,X]).
-$$
-The right side is the underlying set of an ordinary vector space, and composition is linear in each variable. In particular $R_0=\operatorname{End}_{R_1}(\mathbb 1)$ is a commutative complex algebra.
-
-Choose one representative of each isomorphism class of irreducible complex representations, forming a finite set $I$. In $R_1$ consider a dualisable object with a $G$-action, say $X$. For each $U\in I$ define the **multiplicity object**
-$$
- M_U(X)=(U_R^\vee\otimes X)^G.
-$$
-We take invariants for the diagonal action. Idempotents split in a presentable category, so we can still take the image of the averaging idempotent. Splitting an idempotent and its dual together shows that retracts of dualisable objects are dualisable. Change of test ring preserves the splitting. Thus forming $M_U$ commutes with base change.
-
-Let us check the evaluation map
-$$
- \bigoplus_{U\in I}U_R\otimes M_U(X)\longrightarrow X.
-$$
-First test each multiplicity object with $\operatorname{Hom}_{R_1}(Z,-)$. Moving the dual across the Hom and taking invariants gives
-$$
- \operatorname{Hom}_{R_1}(Z,M_U(X))
- \cong\operatorname{Hom}_G
- \bigl(U,\operatorname{Hom}_{R_1}(Z,X)\bigr).
-$$
-Consequently, applying $\operatorname{Hom}_{R_1}(Z,-)$ to the whole evaluation map gives the ordinary decomposition of the complex representation $\operatorname{Hom}_{R_1}(Z,X)$ into its irreducibles. Even if this vector space is infinite-dimensional, every vector lies in the finite-dimensional subrepresentation spanned by its finite orbit. The result is an isomorphism for every $Z$, so the evaluation map itself is an isomorphism.
-
-Conversely, start with any family of dualisable objects $N_U$ and form $\bigoplus_U U_R\otimes N_U$. Taking the multiplicity object for $V$, Schur’s lemma leaves only $N_V$.
-
-Both constructions commute with change of test ring. Taking cores gives an equivalence of relative Gestalten,
-$$
- \boxed{\quad(\mathfrak D_\Lambda)^{BG}
- \simeq\prod_{U\in I}\mathfrak D_\Lambda.\quad}
-$$
-On the left we have a dualisable object with a $G$-action and on the right a family of dualisable objects without an action. For instance at $R=\Lambda$, $M_U(X)$ is the ordinary multiplicity space $\operatorname{Hom}_G(U,X)$.
-
-## Two coordinate systems for the character table {#character-coordinates}
-
-The two sides of this equivalence let us compute one ring of functions twice. Write $\mathcal O_G$ for the ring of relative scalar functions from $(\mathfrak D_\Lambda)^{BG}$ to $\mathbb A^1_{0,\Lambda}$. Such a function assigns to each $X$ a value in $R_0$, naturally in test rings over $\Lambda$.
-
-Begin on the left. Take the category $\mathcal B(BG)$ of labelled bordisms from the first note and change base to $\Lambda$. This gives the representing ring
-$$
- A_G=\Lambda\sqcup i_1\mathcal P(\mathcal B(BG)).
-$$
-Since $i_1$ is a fully faithful left adjoint and preserves coproducts, level one is the [category of presheaves of complex vector spaces](https://animarium.org/gestalten.pdf#page=8)
-$$
- \begin{aligned}
- (A_G)_1
- &\simeq\mathsf{Vect}_{\mathbb C}\otimes\mathcal P(\mathcal B(BG))\\
- &\simeq\operatorname{Fun}\bigl(\mathcal B(BG)^{\mathrm{op}},
- \mathsf{Vect}_{\mathbb C}\bigr).
- \end{aligned}
-$$
-Linearising the presheaf represented by the empty set gives the unit for Day convolution. Evaluate at the universal point as in the first note and apply the linear Yoneda lemma to obtain
-$$
- \mathcal O_G\cong(A_G)_0
- \cong\mathbb C\bigl[\pi_0\operatorname{Map}_{\mathcal B(BG)}
- (\varnothing,\varnothing)\bigr].
-$$
-A connected closed bordism is an oriented circle labelled by a map to $BG$. The source rotation group is connected, so taking homotopy orbits leaves the set of components unchanged. The circles are therefore indexed by conjugacy classes of $G$. Multiplication is disjoint union. A closed bordism records how many circles of each kind there are. Thus
-$$
- \mathcal O_G\cong\mathbb C[x_{[g]}\mid [g]\in\pi_0\mathcal L BG],
- \qquad x_{[g]}(X)=\chi_X(g).
-$$
-The brackets here denote a polynomial ring. Our earlier basis of $\mathrm{HH}_0$ used one circle at a time. Here any number of circles can occur together.
-
-On the right, giving a family of dualisable objects indexed by $I$ amounts to using the discrete anima $I$ in place of $BG$ for the labels. A connected circle can carry only one colour from $I$, say $U$. Evaluated on the multiplicity objects it gives $d_U(X)=\dim M_U(X)$. The same calculation therefore gives $\mathcal O_G\cong\mathbb C[d_U\mid U\in I]$.
-
-How do the two sets of variables transform into one another? Take the trace of the direct sum decomposition in the previous section. Additivity on direct sums and multiplicativity on tensor products give the first formula below. Multiply it by $\chi_U(g^{-1})$ and average over $g$. Orthogonality gives the second.
-$$
- \begin{aligned}
- x_{[g]}&=\sum_{U\in I}\chi_U(g)\,d_U,\\
- d_U&=\frac1{|G|}\sum_{g\in G}\chi_U(g^{-1})\,x_{[g]}.
- \end{aligned}
-$$
-Both sets of variables freely generate the whole polynomial ring, and the changes of variables are linear. Thus **the character table is the invertible linear change between these two coordinate systems**. In particular there are as many irreducible complex representations up to isomorphism as there are conjugacy classes, and the irreducible characters form a basis of the class functions.
-
-Substitute the second formula into the first and compare coefficients of $x_{[h]}$. All terms conjugate to $h$ have the same value and their combined weight is $1/|C_G(h)|$. On the left there is only $x_{[g]}$. Hence when $[h]=[g]$ the coefficient is $1$ and otherwise it is $0$. Multiply by $|C_G(h)|$ and use equality of the centraliser orders of conjugate elements to obtain column orthogonality,
-$$
- \sum_{U\in I}\chi_U(g)\chi_U(h^{-1})
- =\begin{cases}
- |C_G(g)|,&[g]=[h],\\
- 0,&[g]\ne[h].
- \end{cases}
-$$
-The right side counts isomorphisms from the loop $h$ to the loop $g$. We can count them again using the closed lifts in Figure 8. Take the diagonal subgroup $\Delta G\subset G\times G$ and identify $(a,b)\Delta G$ with $ab^{-1}$. The pair $(g,h)$ now sends the index $x$ to $gxh^{-1}$. A lift closes precisely when $gx=xh$ holds for its index $x$. Thus the right side of column orthogonality is the character of $\operatorname{Ind}_{\Delta G}^{G\times G}\mathbb C$.
-
-Which complex-valued class functions can be characters? A class function $a$ comes from a finite-dimensional complex representation precisely when all the numbers $\langle\chi_U,a\rangle_G$ are nonnegative integers. Necessity follows from the multiplicity formula. Conversely, the irreducible characters form a basis, so taking the direct sum with these multiplicities produces a representation of character $a$. For instance the function on $S_3$ with value $1$ at the identity and $0$ elsewhere assigns multiplicity $1/6$ to the trivial representation. It cannot be a character.
-
-In $S_3$, besides $L$ and $W$ we have the sign representation $\varepsilon$, given by the determinant of the permutation matrix. Its character is $(1,-1,1)$. Three conjugacy classes and three pairwise nonisomorphic irreducibles exhaust the list. The three rows of Figure 9 test any proposed triple of values.
+- **Subgroup inclusions and closed lifts of finite coverings.** For a subgroup $H\subseteq G$, the map $q\colon BH\to BG$ is a finite covering of degree $[G:H]$ with fibre the set of left cosets $G/H$. For a given $x\in G$ there is at most one matching element of the subgroup. It exists when $x^{-1}gx\in H$, equivalently when $gxH=xH$. The $|H|$ representatives of one coset $xH$ change $x^{-1}gx$ only by conjugation within $H$, cancelling the denominator $|H|$. Thus
+  $$
+   \begin{aligned}
+   \operatorname{Tr}_{\mathsf{Vect}_{\mathbb C}}(q^*)\bigl([g]\bigr)
+   &=\;\sum_{xH\,:\,gxH=xH}[x^{-1}gx],\\[.35em]
+   \chi_{\operatorname{Ind}_H^G X}(g)
+   &=\;\sum_{xH\,:\,gxH=xH}\chi_X(x^{-1}gx).
+   \end{aligned}
+  $$
+  Lift the loop $\gamma_g$ to $BH$ starting on the sheet $xH$. Its endpoint lies on $gxH$. Only closed lifts, those with $gxH=xH$, define free loops in $\mathcal L BH$ and contribute to the transfer.
 
 <figure id="trace-fig-9" class="trace-figure">
-  <a href="/notebook/trace/en/fig-char-coordinates/" data-trace-view="lab" aria-label="Open interactive figure 9 · Weight each class value by the reciprocal of its automorphism group order, then pair with each of the three irreducible characters to recover multiplicities.">
+  <a href="/notebook/trace/en/fig-char-lifts.svg" data-trace-view="image" aria-label="Enlarge figure 9 · A transposition exchanges the endpoints of two lifts. Only the lift from the third point closes. The identity has three closed lifts and a three-cycle has none.">
     <picture>
-      <source media="(max-width: 630px)" srcset="/notebook/trace/en/compact/fig-char-coordinates.svg">
-      <img src="/notebook/trace/en/fig-char-coordinates.svg" alt="Weight each class value by the reciprocal of its automorphism group order, then pair with each of the three irreducible characters to recover multiplicities." width="882" height="275" loading="lazy" decoding="async">
+      <source media="(max-width: 630px)" srcset="/notebook/trace/en/compact/fig-char-lifts.svg">
+      <img src="/notebook/trace/en/fig-char-lifts.svg" alt="A transposition exchanges the endpoints of two lifts. Only the lift from the third point closes. The identity has three closed lifts and a three-cycle has none." width="794" height="313" loading="lazy" decoding="async">
     </picture>
   </a>
 </figure>
 
-**Figure 9. Recovering multiplicities.** The columns are the identity, a transposition and a three-cycle in that order. In the [interactive figure](/notebook/trace/en/fig-char-coordinates/), replace our original $(3,1,0)$ with $(1,0,0)$ and compare the multiplicities in the three rows.
+**Figure 9. Counting closed lifts in a finite covering.** Take the subgroup $H=\{e,(12)\}\subset S_3$ fixing $3$ and label the coset sheets $1,2,3$ by $xH\mapsto x(3)$. For the one-dimensional trivial representation $\mathbb C$ of $H$, each closed lift contributes $1$. Counting them over $e,(12),(123)$ gives the character $(3,1,0)$ of the three-point permutation representation with which we began.
 
-As the test ring varies over $\Lambda$, the character still recovers every $d_U$. But what if dimension fails to distinguish multiplicity objects? Take super vector spaces with the usual sign rule and even linear maps. Let $G$ act trivially on the sum of one even line and one odd line. Interchanging two odd factors contributes a minus sign, so this object has dimension $1-1=0$. It has the same character as the zero object, although they are not isomorphic. By the calculation in two coordinate systems, no scalar function natural in test rings over $\Lambda$ can distinguish the two.
+Finally, replace $\mathsf{Vect}_{\mathbb C}$ with its discrete scalars by the category $\mathrm{Sp}$ of spectra. For a nontrivial finite group the order $|G|$ is not invertible in the sphere spectrum $\mathbb S$. The two internal adjunctions no longer exist for general group homomorphisms, as the example $BG\to\ast$ shows. The gap between homotopy orbits and homotopy fixed points is measured by the Tate construction from the [opening note](/en/notes/from-trace-to-thh/#circle-covers-and-tc). Suppose, however, that $q\colon A\to B$ is a **finite covering**, with finite sets as homotopy fibres. For example, pull back the three-sheeted covering of Figure 9 to the wedge $B=S^1\vee S^1$ of two circles along the map classified by the homomorphism $F_2\to S_3$ of the free group, $a\mapsto(123),b\mapsto(12)$. In a stable category finite products are still finite direct sums, so they preserve all small colimits and commute with tensoring by spectra. Hence $q^*\colon\mathrm{Sp}[B]\to\mathrm{Sp}[A]$ remains an internal left adjoint in $\mathrm{Pr}^{\mathrm L}_{\mathrm{st}}$ and gives the $\mathbb T$-equivariant free loop transfer of spectra $\operatorname{Tr}_{\mathrm{Sp}}(q^*)\colon\mathbb S[\mathcal L B]\to\mathbb S[\mathcal L A]$.
+
+Compare two loops in $B=S^1\vee S^1$ for this three-sheeted covering. One is the constant loop $e$. The other goes three times around the generating circle $a$, giving $a^3$ with monodromy $(123)^3=e$. Each has exactly $3$ closed lifts. The ordinary traces of the induced sphere local system $q_!\mathbb S$ in $\pi_0(\mathbb S)\cong\mathbb Z$ are therefore the same integer $3$. Now retain the rotation of the parameter circle. Rotation by a third of a turn generates $C_3\subset\mathbb T$. It fixes each of the three lifts of $e$, but cyclically permutes the three closed lifts of $a^3$ by advancing them one turn around $a$. They form a single free $C_3$-orbit. Under the Tate construction $(-)^{tC_3}$ from the [end of the opening note](/en/notes/from-trace-to-thh/#circle-covers-and-tc), the entire free orbit vanishes, while the three fixed points leave $3\neq 0$ in the ring $\pi_0(\mathbb S^{tC_3})\cong\mathbb Z_3$ of $3$-adic integers. We began by summing the diagonal entries of a matrix. The circle that joins outputs to inputs appeared in spans and bordisms, its rotations in the automorphisms of universal dimension. We followed it through the torus of a higher trace and the transfer for local systems. Its symmetry now distinguishes two copies of $3$ that ordinary linear algebra counts alike.
 
 <nav class="trace-next" aria-label="Series">
   <a href="/en/notes/from-universal-dimension-to-higher-traces/">Previous · From Universal Dimension to Higher Traces</a>

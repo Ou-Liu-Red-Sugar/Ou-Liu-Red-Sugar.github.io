@@ -2,12 +2,12 @@
 title: "从线性代数的迹出发"
 slug: from-the-trace
 date: 2026-12-25T00:00:00+08:00
-lastmod: 2026-12-25T00:00:00+08:00
+lastmod: 2026-12-25T18:00:00+08:00
 isCJKLanguage: true
 math: true
 traceSeries: true
 draft: false
-description: "同一个圆周，怎样从矩阵迹走进自由环路空间与 THH，又在高阶迹和群表示的特征标里出现？"
+description: "同一个圆周，怎样从矩阵迹走进自由环路空间与 THH，又在高阶迹和局部系的特征标里出现？"
 tags:
   - 范畴迹
   - 高阶代数
@@ -33,14 +33,14 @@ comments: true
 
 **[一　迹里的圆周](/zh/notes/the-circle-in-the-trace/)**
 
-从两段区间出发，找出维数上的圆周作用。把[泛维数放到泛点上](/zh/notes/the-circle-in-the-trace/#universal-point)计算，能看出为什么旋转可以推广，倒走却不行。给圆加上标记，便得到[一次泛迹](/zh/notes/the-circle-in-the-trace/#universal-trace)。
+把取维数写成对称幺半范畴上的自然变换 $\dim\colon F\Rightarrow G$，两端的层级差引出 Gestalten，在[泛可对偶点](/zh/notes/the-circle-in-the-trace/#universal-point)上算出 $\operatorname{Aut}(\dim)\simeq S^1$。这套内蕴作用排除了自由环倒走，经 [Morita 范畴](/zh/notes/the-circle-in-the-trace/#morita)直接赋予非交换 $\mathrm{THH}(A)$ 圆周作用与等变 Morita 不变性；给配边圆添上标记并用 [Borel 构造](/zh/notes/the-circle-in-the-trace/#def-borel)取同伦纤维，便筛出[一次泛迹](/zh/notes/the-circle-in-the-trace/#universal-trace)。
 
 **[二　从泛维数到高阶迹](/zh/notes/from-universal-dimension-to-higher-traces/)**
 
-在一个圆上再标一条环，得到环面。把它剪成[一个方块](/zh/notes/from-universal-dimension-to-higher-traces/#square)，看看第一次取迹留下了哪支箭头。再用[两点集](/zh/notes/from-universal-dimension-to-higher-traces/#trace-domain)检验什么时候能继续取迹，最后算出[有序的 $n$ 重迹](/zh/notes/from-universal-dimension-to-higher-traces/#higher-trace)。
+从对称幺半 $(\infty,2)$-范畴里的[松交换方块](/zh/notes/from-universal-dimension-to-higher-traces/#square)出发，两次封口给出二重迹与环面。回到 Gestalten 迭代一次泛迹时，相对移位下的[两点集反例](/zh/notes/from-universal-dimension-to-higher-traces/#trace-domain)暴露出可对偶性的丢失：按固定封口次序在出口逐层拉回得到 $\mathfrak U_n$，在入口要求完全可对偶则由[迹稳定性引理](/zh/notes/from-universal-dimension-to-higher-traces/#lem-trace-stability)给出与轴序无关的 $n$ 重迹。
 
-## 应用篇 {#application}
+## 特征标与局部系 {#characters-and-local-systems}
 
-**[从高阶迹看特征标](/zh/notes/characters-from-higher-traces/)**
+**[三　迹与特征标](/zh/notes/characters-from-higher-traces/)**
 
-从三个点的置换算起。一条环给出一个值，[一个方块](/zh/notes/characters-from-higher-traces/#character-square)给出整支特征标。把它沿群同态[诱导](/zh/notes/characters-from-higher-traces/#induction)，得到[正交性与重数公式](/zh/notes/characters-from-higher-traces/#orthogonality)。回到 Gestalten，同一个标量函数环的[两组坐标](/zh/notes/characters-from-higher-traces/#character-coordinates)解释了特征标表能恢复什么。
+从三个点的置换算起。选定一条环 $S^1\to BG$ 在[几何迹](/zh/notes/characters-from-higher-traces/#geometric-trace-to-character)里挑出一个点，推到复向量空间再取迹便是经典特征标；放宽底生象与目标范畴得到[局部系](/zh/notes/characters-from-higher-traces/#local-systems)。不从外部塞入圆周，[局部系范畴自身的维数](/zh/notes/characters-from-higher-traces/#character-circle-and-square)直接算出自由环对象 $\mathbb 1[\mathcal L A]$ 与它的旋转，松交换方块与有向圆筒切出穿过同伦商的整支特征标；再沿底空间映射作[自由环转移](/zh/notes/characters-from-higher-traces/#base-change-transfer-induction)，便拼出诱导特征标公式，并在球谱的三叶覆盖上凭圆周对称分开两个相同的 $3$。

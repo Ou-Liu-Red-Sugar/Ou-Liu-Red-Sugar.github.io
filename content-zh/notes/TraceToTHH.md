@@ -204,7 +204,7 @@ X \ar[r, "\Delta"'] & X \times X
 \[
     \operatorname{tr}(\id_X)\;\simeq\;\Map_{\mathsf{An}}(S^1,X)\;=\;\mathcal LX,
 \]
-即 $X$ 的**自由环空间**（free loop space）；若进一步把普通态射 $f\colon X\to X$ 嵌入为正向伸展 $X\xleftarrow{\id_X}X\xrightarrow{f}X$，同一公式算出的 $\operatorname{tr}(f)\simeq X\times_{(\id_X,f),\,X\times X,\,\Delta}X$ 则是记录点 $x$ 连同回路 $f(x)\simeq x$ 的同伦不动点生象 $\mathcal L_f X$。反观集合范畴 $\mathcal C=\mathsf{Set}$ 等普通 $1$-范畴，由于映射生象都是{{< wiki "static-anima" "静止" >}}的，从连通的 $S^1$ 映入离散集合的映射恒为常值，$X^{S^1}$ 当场退化回 $X$ 本身（对有限集而言，$\ast\leftarrow X\rightarrow\ast$ 的基数 $|X|$ 恰是维数）。圆周 $S^1$ 从一开始就藏在迹的定义里，只是 $1$-范畴抹去了对角线自交处的高阶同伦，才将整座自由环空间压扁成了单纯的点集计数。
+即 $X$ 的**自由环路空间**（free loop space）；若进一步把普通态射 $f\colon X\to X$ 嵌入为正向伸展 $X\xleftarrow{\id_X}X\xrightarrow{f}X$，同一公式算出的 $\operatorname{tr}(f)\simeq X\times_{(\id_X,f),\,X\times X,\,\Delta}X$ 则是记录点 $x$ 连同回路 $f(x)\simeq x$ 的同伦不动点生象 $\mathcal L_f X$。反观集合范畴 $\mathcal C=\mathsf{Set}$ 等普通 $1$-范畴，由于映射生象都是{{< wiki "static-anima" "静止" >}}的，从连通的 $S^1$ 映入离散集合的映射恒为常值，$X^{S^1}$ 当场退化回 $X$ 本身（对有限集而言，$\ast\leftarrow X\rightarrow\ast$ 的基数 $|X|$ 恰是维数）。圆周 $S^1$ 从一开始就藏在迹的定义里，只是 $1$-范畴抹去了对角线自交处的高阶同伦，才将整座自由环路空间压扁成了单纯的点集计数。
 
 ## 谱几何、余伸展与交换环谱的 $\mathrm{THH}$ {#cospans-and-commutative-thh}
 
@@ -246,7 +246,7 @@ X \ar[r, "\Delta"'] & X \times X
 \[
     \Map_{\mathsf{Aff}_{\mathbb E_\infty}}\bigl(\Spec B,\Spec\mathrm{THH}(A)\bigr)\;\simeq\;\Map_{\mathrm{CAlg}(\mathrm{Sp})}\bigl(S^1\odot A,B\bigr)\;\simeq\;\Map_{\mathsf{An}}\bigl(S^1,\Map_{\mathsf{Aff}_{\mathbb E_\infty}}(\Spec B,\Spec A)\bigr),
 \]
-即 $\Spec\mathrm{THH}(A)\simeq(\Spec A)^{S^1}$ 在字面上就是 $\Spec A$ 的谱自由环空间；同时余极限直接在 $\mathrm{CAlg}(\mathrm{Sp})$ 内取定，使 $\mathrm{THH}(A)$ 天然带有 $\mathbb E_\infty$-环谱结构，并由圆周旋转 $S^1\to\operatorname{Aut}_{\mathsf{An}}(S^1)$ 继承每一步皆为 $\mathbb E_\infty$-自同构的相容 $S^1$-作用。
+即 $\Spec\mathrm{THH}(A)\simeq(\Spec A)^{S^1}$ 在字面上就是 $\Spec A$ 的谱自由环路空间；同时余极限直接在 $\mathrm{CAlg}(\mathrm{Sp})$ 内取定，使 $\mathrm{THH}(A)$ 天然带有 $\mathbb E_\infty$-环谱结构，并由圆周旋转 $S^1\to\operatorname{Aut}_{\mathsf{An}}(S^1)$ 继承每一步皆为 $\mathbb E_\infty$-自同构的相容 $S^1$-作用。
 
 {{< tikz width="360" alt="单纯圆周在三阶处沿圆环排列四个张量因子 a_0, a_1, a_2, a_3，相邻面映射合并相邻弧段，末一个面映射绕过基点将 a_3 与 a_0 相乘" caption="单纯圆周 $\Delta^1/\partial\Delta^1$ 在 $n=3$ 阶有 $4$ 个顶点，对应循环杠构造中的 $A^{\otimes 4}$：$d_0,d_1,d_2$ 依次合并顺时针相邻因子，末面映射 $d_3$ 绕回基点给出 $(a_3a_0)\otimes a_1\otimes a_2$。" >}}
 \begin{scope}[line width=1.05pt, >=Stealth]
@@ -313,7 +313,9 @@ X \ar[r, "\Delta"'] & X \times X
 \[
     \mathrm{THH}(A)\;\coloneqq\;\operatorname{tr}\bigl(\id_{\mathrm{Mod}_A}\bigr)(\mathbb S)\;\simeq\;A\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A.
 \]
-当 $A$ 交换时，$A^{\mathrm{op}}=A$，上式与上一节由 $S^1\odot A$ 算出的结果完全一致；对一般非交换的 $A$，把对角双模 ${}_A A_A$ 展开为双侧杠消解 $B_n(A,A,A)=A\otimes_{\mathbb S}A^{\otimes n}\otimes_{\mathbb S}A$ 再施用 $(-)\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A$，首尾两端的 $A$ 闭合相乘，同样还原出循环杠构造 $\operatorname*{colim}_{[n]\in\mathbb{\Delta}^{\mathrm{op}}}A^{\otimes(n+1)}$ 连同其圆周 $S^1$-作用。不仅如此，既然 $\mathrm{THH}(A)$ 只依赖于模范畴 $\mathrm{Mod}_A\simeq\operatorname{Ind}(\mathrm{Perf}(A))$，只要两个环谱满足 $\mathrm{Mod}_A\simeq\mathrm{Mod}_B$（例如 $B=M_r(A)$ 为矩阵环谱），便自动有 $\mathrm{THH}(A)\simeq\mathrm{THH}(B)$，即 **Morita 不变性**不证自明。
+当 $A$ 交换时，$A^{\mathrm{op}}=A$，上式与上一节由 $S^1\odot A$ 算出的结果一致。由于 $\mathrm{THH}(A)$ 完全由右模范畴 $\mathrm{Mod}_A\simeq\operatorname{Ind}(\mathrm{Perf}(A))$ 在 $\mathrm{Pr}^{\mathrm L}_{\mathrm{st}}$ 中的可对偶结构决定，只要两个结合环谱满足 $\mathrm{Mod}_A\simeq\mathrm{Mod}_B$（例如 $B=M_r(A)$ 为矩阵环谱），便直接给出 $\mathrm{THH}(A)\simeq\mathrm{THH}(B)$，即 **Morita 不变性**不假外求。
+
+与此同时，在交换情形 $S^1\odot A$ 与生象伸展 $X^{S^1}$ 中一眼可见的圆周 $S^1$，到了非交换公式 $A\otimes_{A\otimes_{\mathbb S}A^{\mathrm{op}}}A$ 里却隐去了踪迹：不退回生成环展开任何单纯消解，单凭对称幺半范畴里的余求值与求值，这个谱身上为什么仍然自带连续的圆周 $S^1$-作用？这正是下一篇[《迹里的圆周》](/zh/notes/the-circle-in-the-trace/)要正面解开的问题；在本文余下部分，我们先承认 $\mathrm{THH}(A)$ 携带着与交换情形相容的圆周作用，看圆周自身的对称结构如何进一步引出 $\mathrm{TC}$。
 
 ## 圆周的旋转、有限覆盖与拓扑循环同调 $\mathrm{TC}$ {#circle-covers-and-tc}
 
@@ -325,7 +327,7 @@ X \ar[r, "\Delta"'] & X \times X
 \]
 其中核 $C_p\subset S^1$ 为 $p$ 阶循环子群，覆盖的每个纤维都是由 $p$ 个点组成的自由 $C_p$-轨道。
 
-先在第二节的自由环空间 $\mathcal LX=\Map_{\mathsf{An}}(S^1,X)$ 上看这两套结构如何配合。旋转赋予 $\mathcal LX$ 天然的 $S^1$-作用；限制到子群 $C_p\subset S^1$ 取同伦不动点时，由于 $C_p$ 在源空间 $S^1$ 上自由作用，同伦商 $S^1_{hC_p}$ 等价于拓扑商 $S^1/C_p$，从而沿同构 $S^1/C_p\cong S^1$（即把一条环路绕行 $p$ 圈：$\gamma\mapsto\gamma\circ\rho_p$）直接给出 $S^1$-等变等价
+先在第二节的自由环路空间 $\mathcal LX=\Map_{\mathsf{An}}(S^1,X)$ 上看这两套结构如何配合。旋转赋予 $\mathcal LX$ 天然的 $S^1$-作用；限制到子群 $C_p\subset S^1$ 取同伦不动点时，由于 $C_p$ 在源空间 $S^1$ 上自由作用，同伦商 $S^1_{hC_p}$ 等价于拓扑商 $S^1/C_p$，从而沿同构 $S^1/C_p\cong S^1$（即把一条环路绕行 $p$ 圈：$\gamma\mapsto\gamma\circ\rho_p$）直接给出 $S^1$-等变等价
 \[
     \varphi_p^{\mathrm{un}}\colon\mathcal LX=\Map(S^1,X)\xrightarrow{\;\sim\;}\Map(S^1/C_p,X)\simeq(\mathcal LX)^{hC_p}.
 \]

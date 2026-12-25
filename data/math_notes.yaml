@@ -75,20 +75,20 @@ online:
   TraceSeries:
     subject: k-theory
     order: 14
-    en: "How does one circle connect the trace of a matrix to free loops and THH, and reappear in higher traces and characters of group representations?"
-    zh: "同一个圆周，怎样从矩阵迹走进自由环路空间与 THH，又在高阶迹和群表示的特征标里出现？"
+    en: "How does one circle connect the trace of a matrix to free loop spaces and THH, and reappear in higher traces and characters of local systems?"
+    zh: "同一个圆周，怎样从矩阵迹走进自由环路空间与 THH，又在高阶迹和局部系的特征标里出现？"
   TraceCircle:
     subject: k-theory
     order: 15
-    en: "Can we recover the circle acting on dimension from the operation of taking dimension itself? Start with two intervals, then pass to oriented bordisms and the universal dimension in Gestalten."
-    zh: "给定取维数的运算，能找回作用在维数上的圆周吗？从两段区间走到有向配边，再到 Gestalten 中的泛维数。"
+    en: "Write categorical dimension as a natural transformation across symmetric monoidal categories. Its level gap leads to Gestalten, where Aut(dim) ≃ S¹ endows THH(A) with its circle action and singles out the universal trace."
+    zh: "把取维数写成对称幺半范畴上的自然变换，两端的层级差引出 Gestalten；算出 Aut(dim) ≃ S¹，经 Morita 范畴赋予非交换 THH(A) 圆周作用，并由 Borel 同伦纤维筛出一次泛迹。"
   HigherTraces:
     subject: k-theory
     order: 16
-    en: "Which endomorphism survives a trace in one direction of a torus? A square and a two-point set test when we can trace again and lead to a construction of higher traces."
-    zh: "沿环面的一个方向取迹，会留下怎样的自态射？用一个方块和一个两点集检验第二次取迹的条件，再逐层构造高阶迹。"
+    en: "Close a lax square twice into a torus, expose the loss of dualisability on a two-point set under relative shifts, and compare stagewise pullback domains with trace stability on fully dualisable objects."
+    zh: "把松交换方块两次封口成环面，用相对移位下的两点集反例暴露可对偶性的丢失，再对照出口逐层拉回定义域与完全可对偶对象的迹稳定性。"
   TraceCharacters:
     subject: k-theory
     order: 17
-    en: "Permute three points to get a character. Transport around a circle gives one value, the trace of a square gives the whole character, and lifting loops leads to induction, orthogonality and multiplicities."
-    zh: "从三个点的置换算起，用圆上的平行移动读出一个特征标值，用方块的迹得到整支特征标，再由环的提升计算诱导、正交性与重数。"
+    en: "From permuting three points to local systems: extract the free-loop circle and global character directly from the dimension of the local-system category, then derive the free-loop transfer and induced character formula."
+    zh: "从三点置换走到空间上的局部系：直接从局部系范畴的维数长出自由环圆周与整支特征标，再由换底映射导出自由环转移与诱导特征标公式。"
