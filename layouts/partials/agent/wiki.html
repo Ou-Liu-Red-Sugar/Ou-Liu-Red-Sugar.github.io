@@ -10,7 +10,7 @@
 {{- $lines := slice (print "# " .Title) ""
   (printf "[%s](%s) · [%s](%s)" (cond $zh "网页原文" "Article") $url
     (index $entry.title $other) (printf "agent/%s/wiki/%s.md" $other $slug | absURL)) ""
-  (cond $zh "> 目前内容为 AI 生成，正在逐步核对。" "> Content is currently AI-generated and being verified step by step.") -}}
+  (printf "> %s" (partial "wiki/status.html" $lang)) -}}
 {{- with $entry.aliases }}{{ $lines = $lines | append "" (delimit . " · ") }}{{ end -}}
 {{- range $entry.other -}}
   {{- $lines = $lines | append "" (printf "%s · [%s](%s)" (cond $zh "另一义项" "Other sense")

@@ -470,6 +470,7 @@ def build(preview=False, *, include_drafts=False):
             ))
     save("index", dict(
         sourceHash=wiki_source.digest(articles),
+        **({"includesDrafts": True} if include_drafts or preview else {}),
         order=list(tags),
         chapters=chapters,
         expanded=[k for k, e in entries.items() if e["extra"]],

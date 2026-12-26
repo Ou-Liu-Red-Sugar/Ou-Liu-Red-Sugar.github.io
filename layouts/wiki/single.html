@@ -49,7 +49,7 @@
       {{ with $entry.aliases }}<div class="m-alias"><span>{{ if $zh }}别名{{ else }}Also indexed as{{ end }}</span>{{ delimit . " · " }}</div>{{ end }}
     </div>
     <div class="w-status-row">
-      <p class="w-status-note">{{ if $zh }}目前内容为 AI 生成，正在逐步核对。{{ else }}Content is currently AI-generated and being verified step by step.{{ end }}</p>
+      <p class="w-status-note">{{ partial "wiki/status.html" $lang }}</p>
       {{ if $canDiscuss }}
         <div class="w-talk-tools" hidden>
           <button type="button" data-discuss-entry aria-haspopup="dialog" aria-controls="discussion-dialog">

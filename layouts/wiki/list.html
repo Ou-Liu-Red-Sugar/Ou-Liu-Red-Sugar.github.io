@@ -12,7 +12,7 @@
   <header class="w-front">
     <div class="w-hero-text">
       <h1><i>Wiki</i> <span>{{ if $zh }}双语词典{{ else }}Bilingual dictionary{{ end }}</span></h1>
-      <p class="w-status-note">{{ if $zh }}目前内容为 AI 生成，正在逐步核对。{{ else }}Content is currently AI-generated and being verified step by step.{{ end }}</p>
+      <p class="w-status-note">{{ partial "wiki/status.html" $lang }}</p>
       <nav aria-label="{{ if $zh }}站内栏目入口{{ else }}Site collections{{ end }}">
         <a href="{{ $series }}">{{ if $zh }}几何生象{{ else }}Anima of Geometry{{ end }}</a>
         <a href="/{{ $lang }}/notes/">{{ if $zh }}数学讲义{{ else }}Math notes{{ end }}</a>
