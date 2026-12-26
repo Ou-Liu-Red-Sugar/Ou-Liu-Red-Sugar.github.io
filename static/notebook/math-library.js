@@ -470,17 +470,27 @@ function index() {
     }
   }
   function apply(updateSize=true) {
-    const directory = !tags && q(".w-directory");
-    const scrolled = directory && directory.getBoundingClientRect().top < 112;
+    const domains = !tags && q(".w-domains");
     if (updateSize) limit = 48;
     syncChapters();
     const url = new URL(location.href);
     url.search = url.hash = "";
     for (const c of controls) if (c.value) url.searchParams.set(c.name,c.value);
     if (limit > 48) url.searchParams.set("n",limit);
-    history.replaceState(null,"",url);
+    // Filtering still works when a webview restricts history writes.
+    if (url.href !== location.href) {
+      try { history.replaceState(history.state, "", url); }
+      catch (error) { if (error.name !== "SecurityError") throw error; }
+    }
     render();
-    if (scrolled) q(".w-domains").scrollIntoView({block:"start"});
+    if (domains) {
+      const search = q(".w-search-row");
+      const header = document.querySelector(".masthead");
+      const top = Math.max(header?.getBoundingClientRect().bottom || 0,
+        getComputedStyle(search).position === "sticky" ? search.getBoundingClientRect().bottom : 0);
+      const offset = domains.getBoundingClientRect().top - top - 6;
+      if (offset < 0) window.scrollBy({top:offset, behavior:"instant"});
+    }
   }
   query.addEventListener("input",()=>apply());
   for (const c of controls.slice(1)) c.addEventListener("change",()=>{
@@ -505,16 +515,44 @@ function index() {
     apply();
     query.focus({preventScroll:true});
   });
+  function chooseDomain(tab) {
+    const domain = tab.dataset.domainTab;
+    const topicDomain = subject?.selectedOptions[0]?.dataset.domain;
+    if (topicDomain && topicDomain !== domain) subject.value = "";
+    domainSelect.value = domain;
+    apply();
+  }
   for (const tab of domainTabs) {
-    tab.addEventListener("click",event=>{
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !domainSelect) return;
+    // A native click may not arrive after a touch in an embedded browser.
+    // Handle a short stationary tap once, leaving drags and long presses alone.
+    let start;
+    tab.addEventListener("touchstart", event => {
+      const touch = event.touches[0];
+      start = event.touches.length === 1 ? {
+        id:touch.identifier, x:touch.clientX, y:touch.clientY, time:event.timeStamp
+      } : null;
+    }, {passive:true});
+    tab.addEventListener("touchmove", event => {
+      const touch = event.touches[0];
+      if (start && (event.touches.length !== 1 ||
+          Math.hypot(start.x - touch.clientX, start.y - touch.clientY) > 10)) start = null;
+    }, {passive:true});
+    tab.addEventListener("touchcancel", () => { start = null; });
+    tab.addEventListener("touchend", event => {
+      const first = start;
+      start = null;
+      if (!first || event.touches.length || !event.changedTouches.length || !event.cancelable || event.defaultPrevented ||
+          event.timeStamp - first.time > 450) return;
+      const touch = event.changedTouches[0];
+      if (touch.identifier !== first.id ||
+          Math.hypot(first.x - touch.clientX, first.y - touch.clientY) > 10) return;
       event.preventDefault();
-      domainSelect.value = tab.dataset.domainTab;
-      if (domainSelect.value && subject?.value) {
-        const optDom = subject.selectedOptions[0]?.dataset.domain || "";
-        if (optDom && optDom !== domainSelect.value) subject.value = "";
-      }
-      apply();
+      chooseDomain(tab);
+    }, {passive:false});
+    tab.addEventListener("click",event=>{
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+      event.preventDefault();
+      chooseDomain(tab);
     });
   }
   for (const a of topics) {

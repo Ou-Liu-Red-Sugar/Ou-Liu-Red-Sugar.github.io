@@ -241,6 +241,55 @@ async function glossary(page) {
   }
 }
 
+async function domainNavigation(page) {
+  const touch = await page.evaluate(() => navigator.maxTouchPoints > 0);
+  const keys = [...new Set(Object.values(terms).map(t => t.domain))];
+  const tabs = page.locator(".w-domains");
+  for (const lang of ["zh", "en"]) {
+    await visit(page, "/" + lang + "/wiki/");
+    const y = (await tabs.boundingBox()).y;
+    for (const key of [...keys, "", ...keys.slice().reverse(), ""]) {
+      const tab = tabs.locator('[data-domain-tab="' + key + '"]');
+      if (touch) {
+        const tap = (await tab.getAttribute("aria-current")) ? tab : tab.locator("small");
+        await tap.tap();
+      } else {
+        await tab.press("Enter");
+      }
+      const expected = Object.values(terms).filter(t => !key || t.domain === key).length;
+      const active = await tabs.locator("[aria-current]").getAttribute("data-domain-tab");
+      assert.equal(active, key);
+      assert.equal(new URL(page.url()).searchParams.get("domain") || "", key);
+      assert.equal(Number(await page.locator("[data-count]").textContent()), expected);
+      assert.equal(await page.locator(".m-terms li:visible").count(), expected);
+      if (touch) assert(Math.abs((await tabs.boundingBox()).y - y) <= 1, "Domain row moved");
+    }
+    await layout(page);
+  }
+  if (!touch) return;
+  // Simulate a mobile webview without history writes or synthesized mouse clicks.
+  await visit(page, "/zh/wiki/?domain=" + keys[0]);
+  await page.evaluate(() => {
+    history.replaceState = () => { throw new DOMException("Blocked", "SecurityError"); };
+    document.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, true);
+  });
+  const next = tabs.locator('[data-domain-tab="' + keys[1] + '"]');
+  await next.tap();
+  assert.equal(await next.getAttribute("aria-current"), "true");
+  assert.equal(await page.locator(".m-terms li:visible").count(),
+    Object.values(terms).filter(t => t.domain === keys[1]).length);
+  await visit(page, "/zh/wiki/abelian-category/");
+  const firstLine = await page.locator("#intro p").first().evaluate(p => {
+    const r = document.createRange();
+    r.selectNodeContents(p);
+    return r.getClientRects()[0].width / p.getBoundingClientRect().width;
+  });
+  assert(firstLine > 0.9, "Early line break in Chinese introduction");
+}
+
 async function directory(page) {
   await visit(page, "/zh/wiki/");
   const select = page.locator("select[name=collection]");
@@ -287,7 +336,7 @@ async function directory(page) {
     for (const width of [390, 1150]) {
       const page = await open(browser, width, errors);
       page.setDefaultNavigationTimeout(25000);
-      for (const test of [directory, reading, inlineNote, fieldnotes, glossary, previewMath]) {
+      for (const test of [domainNavigation, directory, reading, inlineNote, fieldnotes, glossary, previewMath]) {
         try {
           await test(page);
           console.log(wk ? "WebKit" : "Chromium", width, test.name, "OK");
