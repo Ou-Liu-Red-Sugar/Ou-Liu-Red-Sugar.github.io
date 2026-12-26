@@ -1,0 +1,7 @@
+{{- if site.Data.anima.index.includesDrafts -}}
+  {{- if eq . "zh" -}}本预览含尚未核对的 AI 生成稿。{{- else -}}This preview includes AI-generated drafts awaiting review.{{- end -}}
+{{- else if eq . "zh" -}}
+  内容由 AI 生成，经核对基本无误。语言和表达仍在打磨。
+{{- else -}}
+  We’ve checked the AI-generated text and found no major errors. We’re still refining the wording.
+{{- end -}}
