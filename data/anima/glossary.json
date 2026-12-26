@@ -78,77 +78,9 @@
     },
     "desc": {
       "zh": "期末汇总全部总账科目余额以检验 ΣDr = ΣCr 的算术检查表，分调整前、调整后与结账后三档。",
-      "en": "Schedule listing all general-ledger account balances to verify arithmetic parity (ΣDr = ΣCr) before and after period-end adjustments."
+      "en": "Schedule listing all general-ledger account balances to verify debit–credit equality (ΣDr = ΣCr) before and after period-end adjustments."
     },
     "slug": "trial-balance",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "ar",
-    "code": "AR",
-    "kind": "abbr",
-    "full": "Accounts Receivable",
-    "title": {
-      "zh": "应收账款",
-      "en": "Accounts Receivable"
-    },
-    "desc": {
-      "zh": "已向客户交付商品或服务但尚未收现的短期商业债权，资产负债表按扣除坏账准备（ACL）后的可变现净额列报。",
-      "en": "Amounts owed by customers for delivered goods or services on credit, carried on the balance sheet net of the allowance for credit losses."
-    },
-    "slug": "accounts-receivable",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "ap",
-    "code": "AP",
-    "kind": "abbr",
-    "full": "Accounts Payable",
-    "title": {
-      "zh": "应付账款",
-      "en": "Accounts Payable"
-    },
-    "desc": {
-      "zh": "已验收入库原材料或接受服务但尚在供应商账期内未付现的短期经营性无息负债。",
-      "en": "Short-term non-interest-bearing operating obligations owed to suppliers for goods or services already received."
-    },
-    "slug": "accounts-payable",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "inv",
-    "code": "Inv",
-    "kind": "abbr",
-    "full": "Inventory",
-    "title": {
-      "zh": "存货",
-      "en": "Inventory"
-    },
-    "desc": {
-      "zh": "持作销售的产成品／商品、车间在产品（WIP）与原材料；售出当期通过配比结转入销售成本（COGS）。",
-      "en": "Raw materials, work in progress (WIP), and finished goods held for sale, transferred into cost of goods sold (COGS) when delivered."
-    },
-    "slug": "inventory",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "cogs",
-    "code": "COGS",
-    "kind": "abbr",
-    "full": "Cost of Goods Sold",
-    "title": {
-      "zh": "销售成本（主营业务成本）",
-      "en": "Cost of Goods Sold"
-    },
-    "desc": {
-      "zh": "与当期已确认营业收入直接配比的产成品料工费或采购成本及履约直接开支，扣除后即得毛利。",
-      "en": "Direct material, labor, manufacturing overhead, or merchandise purchase costs matched to goods and services delivered during the period."
-    },
-    "slug": "cost-of-goods-sold",
     "url": "",
     "urlLabel": null
   },
@@ -166,23 +98,6 @@
       "en": "Period selling, general, administrative, and expensed R&D costs charged directly to the income statement as incurred rather than inventoried."
     },
     "slug": "income-statement",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "rd",
-    "code": "R&D",
-    "kind": "abbr",
-    "full": "Research and Development",
-    "title": {
-      "zh": "研究与开发支出",
-      "en": "Research and Development"
-    },
-    "desc": {
-      "zh": "新产品与技术研发开支：US GAAP（ASC 730）一般全额当期费用化，IFRS/HKFRS（IAS 38）与大陆 CAS 6 对达标开发阶段允许资本化。",
-      "en": "Outlays for new technologies: generally expensed immediately under US GAAP (ASC 730), whereas IAS 38 / HKAS 38 / CAS 6 capitalize qualifying development-phase costs."
-    },
-    "slug": "capitalization-expensing",
     "url": "",
     "urlLabel": null
   },
@@ -238,108 +153,6 @@
     "urlLabel": null
   },
   {
-    "id": "dso",
-    "code": "DSO",
-    "kind": "abbr",
-    "full": "Days Sales Outstanding",
-    "title": {
-      "zh": "应收账款周转天数",
-      "en": "Days Sales Outstanding"
-    },
-    "desc": {
-      "zh": "赊销回款平均耗时天数：（平均应收账款 / 营业收入）× 365；异常拉长常提示渠道塞货或回款恶化。",
-      "en": "Average number of days taken to collect cash after a sale: (Average Accounts Receivable / Revenue) × 365."
-    },
-    "slug": "days-sales-outstanding",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "dio",
-    "code": "DIO",
-    "kind": "abbr",
-    "full": "Days Inventory Outstanding",
-    "title": {
-      "zh": "存货周转天数",
-      "en": "Days Inventory Outstanding"
-    },
-    "desc": {
-      "zh": "存货从入库到售出结转平均停留天数：（平均存货 / 销售成本 COGS）× 365。",
-      "en": "Average days inventory sits on hand before being sold: (Average Inventory / COGS) × 365."
-    },
-    "slug": "days-inventory-outstanding",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "dpo",
-    "code": "DPO",
-    "kind": "abbr",
-    "full": "Days Payable Outstanding",
-    "title": {
-      "zh": "应付账款周转天数",
-      "en": "Days Payable Outstanding"
-    },
-    "desc": {
-      "zh": "占用上游供应商货款的平均账期天数：（平均应付账款 / 销售成本 COGS）× 365。",
-      "en": "Average days a company takes to pay its suppliers: (Average Accounts Payable / COGS) × 365."
-    },
-    "slug": "days-payable-outstanding",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "ppe",
-    "code": "PP&E",
-    "kind": "abbr",
-    "full": "Property, Plant and Equipment",
-    "title": {
-      "zh": "不动产、厂房及设备（固定资产）",
-      "en": "Property, Plant and Equipment"
-    },
-    "desc": {
-      "zh": "用于生产经营且使用期超一年的有形长期资产，表内按历史购置原值减累计折旧与减值准备后的净额列报。",
-      "en": "Long-lived tangible operating assets carried on the balance sheet at historical cost less accumulated depreciation and impairment."
-    },
-    "slug": "depreciation-amortization",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "wip",
-    "code": "WIP",
-    "kind": "abbr",
-    "full": "Work in Progress (Work in Process)",
-    "title": {
-      "zh": "在产品（在制品）",
-      "en": "Work in Progress (Work in Process)"
-    },
-    "desc": {
-      "zh": "已领料投产但尚未完工验收入库的半成品：港美直接列入流动资产存货，中国大陆先在 5001 生产成本归集期末重分类入存货。",
-      "en": "Partially completed goods in production: booked directly in Inventory under HKFRS/US GAAP, or pooled in 5xxx Cost accounts before balance-sheet grouping under PRC CAS."
-    },
-    "slug": "inventory",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "da",
-    "code": "D&A",
-    "kind": "abbr",
-    "full": "Depreciation and Amortization",
-    "title": {
-      "zh": "折旧与摊销",
-      "en": "Depreciation and Amortization"
-    },
-    "desc": {
-      "zh": "将已资本化的固定资产与有限寿命无形资产历史成本按预计受益年限分摊进各期损益的非现金费用。",
-      "en": "Non-cash periodic allocation of capitalized tangible (depreciation) and finite-lived intangible (amortization) asset costs over useful lives."
-    },
-    "slug": "depreciation-amortization",
-    "url": "",
-    "urlLabel": null
-  },
-  {
     "id": "rou",
     "code": "ROU",
     "kind": "abbr",
@@ -353,40 +166,6 @@
       "en": "Lessee asset representing the right to use a leased item over the lease term, paired against a lease liability at discounted present value."
     },
     "slug": "lease-accounting",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "ebit",
-    "code": "EBIT",
-    "kind": "abbr",
-    "full": "Earnings Before Interest and Taxes",
-    "title": {
-      "zh": "息税前利润（营业利润口径）",
-      "en": "Earnings Before Interest and Taxes"
-    },
-    "desc": {
-      "zh": "扣除包括折旧摊销与股份支付在内的全部经营成本费用后、扣除利息与所得税前的核心经营利润。",
-      "en": "Operating profit after all operating expenses (including D&A and SBC) before financing interest and income taxes."
-    },
-    "slug": "ebit",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "ebitda",
-    "code": "EBITDA",
-    "kind": "abbr",
-    "full": "Earnings Before Interest, Taxes, Depreciation and Amortization",
-    "title": {
-      "zh": "息税折旧摊销前利润",
-      "en": "Earnings Before Interest, Taxes, Depreciation and Amortization"
-    },
-    "desc": {
-      "zh": "在 EBIT 基础上加回非现金折旧与摊销（EBIT + D&A），常用于跨资本结构与折旧政策粗略对比，但未扣维持性资本开支。",
-      "en": "EBIT plus non-cash depreciation and amortization; widely used in credit and buyout multiples though it ignores maintenance CapEx, taxes, and working-capital drains."
-    },
-    "slug": "ebitda",
     "url": "",
     "urlLabel": null
   },
@@ -536,7 +315,7 @@
       "en": "Return on (Incremental) Invested Capital"
     },
     "desc": {
-      "zh": "税后经营利润除以实际投入经营资本（ROIC = NOPAT / IC），剥离资本结构杠杆差异检验核心生意造血效率；ROIIC 度量新增再投资边际回报。",
+      "zh": "税后经营利润除以实际投入经营资本（ROIC = NOPAT / IC），剥离资本结构杠杆差异衡量核心业务资本回报效率；ROIIC 度量新增再投资边际回报。",
       "en": "NOPAT divided by Operating Invested Capital, measuring unlevered business return quality; ROIIC measures marginal return on newly reinvested capital."
     },
     "slug": "roic",
@@ -559,66 +338,6 @@
     "slug": "invested-capital",
     "url": "",
     "urlLabel": null
-  },
-  {
-    "id": "market-beta",
-    "code": "β · Beta",
-    "kind": "abbr",
-    "full": "Market beta",
-    "title": {
-      "zh": "市场贝塔",
-      "en": "Market beta"
-    },
-    "desc": {
-      "zh": "相对同一基准，把各持仓的贝塔按固定权重相加，就得到组合的贝塔。它衡量收益率对市场的线性敏感度，个别公司的风险仍可能很大。",
-      "en": "Beta measures linear sensitivity to the market. With a common benchmark and fixed weights, portfolio beta is the weighted sum of asset betas. Company-specific risk can still be large."
-    },
-    "slug": "portfolio-beta",
-    "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/411d7d9df37d4d0440b18e17e8cea3a9_MIT15_401F08_lec15.pdf#page=6",
-    "urlLabel": {
-      "zh": "MIT 讲义第 6 页",
-      "en": "MIT lecture, slide 6"
-    }
-  },
-  {
-    "id": "capm",
-    "code": "CAPM",
-    "kind": "abbr",
-    "full": "Capital Asset Pricing Model",
-    "title": {
-      "zh": "资本资产定价模型",
-      "en": "Capital Asset Pricing Model"
-    },
-    "desc": {
-      "zh": "在 CAPM 的假设下，资产的预期超额收益率等于它相对市场组合的贝塔乘以市场风险溢价。",
-      "en": "Under the CAPM assumptions, expected excess return equals beta relative to the market portfolio times the market risk premium."
-    },
-    "slug": "portfolio-beta",
-    "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/411d7d9df37d4d0440b18e17e8cea3a9_MIT15_401F08_lec15.pdf#page=6",
-    "urlLabel": {
-      "zh": "MIT 讲义第 6 页",
-      "en": "MIT lecture, slide 6"
-    }
-  },
-  {
-    "id": "perp",
-    "code": "Perp",
-    "kind": "abbr",
-    "full": "Perpetual futures",
-    "title": {
-      "zh": "永续合约",
-      "en": "Perpetual futures"
-    },
-    "desc": {
-      "zh": "没有固定到期日。资金费率为正时多头向空头付费，为负时方向相反。计算持仓盈亏时还要计入开仓和平仓的价差。",
-      "en": "A contract with no fixed expiry. Longs pay shorts when funding is positive and receive funding when it is negative. Trading gains and losses also depend on entry and exit prices."
-    },
-    "slug": "perpetual-futures",
-    "url": "https://www.coinbase.com/learn/perpetual-futures/understanding-funding-rates-in-perpetual-futures",
-    "urlLabel": {
-      "zh": "Coinbase 资金费说明",
-      "en": "Coinbase on funding"
-    }
   },
   {
     "id": "wacc",
@@ -689,23 +408,6 @@
     "urlLabel": null
   },
   {
-    "id": "eps",
-    "code": "EPS",
-    "kind": "abbr",
-    "full": "Earnings Per Share",
-    "title": {
-      "zh": "每股收益（基本 / 稀释）",
-      "en": "Earnings Per Share"
-    },
-    "desc": {
-      "zh": "归属普通股股东的净利润除以加权平均流通股数；稀释 EPS 按库存股法等计入价内期权、未归属 RSU 与可转债的潜在扩股。",
-      "en": "Net income available to common shareholders divided by weighted-average basic or diluted shares outstanding."
-    },
-    "slug": "earnings-per-share",
-    "url": "",
-    "urlLabel": null
-  },
-  {
     "id": "ev",
     "code": "EV",
     "kind": "abbr",
@@ -715,7 +417,7 @@
       "en": "Enterprise Value"
     },
     "desc": {
-      "zh": "收购整家公司核心经营资产所需的总索取权对价：普通股总市值＋优先股＋总有息债务（含租赁负债）＋少数股东权益−无受限现金。",
+      "zh": "收购整家公司核心经营资产所需的总索取权对价：普通股总市值＋优先股＋总有息债务（含租赁负债）＋少数股东权益−非受限现金。",
       "en": "Total market price of the operating business across all capital claims: Market Cap + Total Debt + Preferred Stock + NCI − Cash."
     },
     "slug": "enterprise-value",
@@ -740,74 +442,6 @@
     "urlLabel": null
   },
   {
-    "id": "nav",
-    "code": "NAV",
-    "kind": "abbr",
-    "full": "Net Asset Value",
-    "title": {
-      "zh": "基金份额净值（或组合净资产）",
-      "en": "Net Asset Value"
-    },
-    "desc": {
-      "zh": "估值时点基金投资组合总资产减去总负债后的净额（除以总份额即每份 NAV）；场内 ETF 市价由 AP 申赎套利锚定于 NAV 附近。",
-      "en": "Total portfolio assets minus liabilities at valuation time (divided by shares outstanding for per-share fund NAV)."
-    },
-    "slug": "net-asset-value",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "etf-ap",
-    "code": "ETF · AP",
-    "kind": "abbr",
-    "full": "Exchange-Traded Fund & Authorized Participant",
-    "title": {
-      "zh": "交易型开放式指数基金与授权参与人",
-      "en": "Exchange-Traded Fund & Authorized Participant"
-    },
-    "desc": {
-      "zh": "场内连续竞价交易的基金份额；当二级市价偏离底层篮子净值（NAV）时，授权参与人（AP）在一级市场通过一篮子证券实物申购／赎回平抑折溢价。",
-      "en": "Exchange-traded fund shares kept near basket NAV through primary-market in-kind creation and redemption by Authorized Participants (APs)."
-    },
-    "slug": "etf-creation-redemption-and-arbitrage",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "adr",
-    "code": "ADR / ADS",
-    "kind": "abbr",
-    "full": "American Depositary Receipt / Share",
-    "title": {
-      "zh": "美国存托凭证（及存托股份）",
-      "en": "American Depositary Receipt / Share"
-    },
-    "desc": {
-      "zh": "美国存托银行以托管在境外的非美公司原股为底层签发的美元交易凭证；估值与股息换算须核准每份 ADR 对应的原股存托比率。",
-      "en": "US-dollar negotiable certificate issued by a depositary bank representing a specified ratio of foreign underlying ordinary shares."
-    },
-    "slug": "american-depositary-receipt",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "lob",
-    "code": "LOB · NBBO",
-    "kind": "abbr",
-    "full": "Limit Order Book & National Best Bid and Offer",
-    "title": {
-      "zh": "限价订单簿与全市场最优买卖报价",
-      "en": "Limit Order Book & National Best Bid and Offer"
-    },
-    "desc": {
-      "zh": "按价格优先、时间优先排列双边未成交限价买单（Bid）与限价卖单（Ask）的撮合账簿；最优买一与卖一之差即买卖价差。",
-      "en": "Electronic queue of resting limit buy (bid) and sell (ask) orders prioritized by price and arrival time; NBBO marks the tightest national spread."
-    },
-    "slug": "market-microstructure-orders",
-    "url": "",
-    "urlLabel": null
-  },
-  {
     "id": "oci",
     "code": "OCI / AOCI",
     "kind": "abbr",
@@ -817,8 +451,8 @@
       "en": "(Accumulated) Other Comprehensive Income"
     },
     "desc": {
-      "zh": "按准则暂不计入当期净利润、直接停泊在股东权益变动中的未实现损益（如境外子公司外币报表折算差额、有效现金流量套期储备等）。",
-      "en": "Unrealized gains and losses (such as foreign-currency translation adjustments and cash-flow hedge reserves) parked directly in equity outside net income."
+      "zh": "按准则暂不计入当期净利润、直接计入股东权益（其他综合收益）的未实现损益（如境外子公司外币报表折算差额、有效现金流量套期储备等）。",
+      "en": "Unrealized gains and losses (such as foreign-currency translation adjustments and cash-flow hedge reserves) recorded directly in equity outside net income."
     },
     "slug": "balance-sheet",
     "url": "",
@@ -838,23 +472,6 @@
       "en": "Equity capital contributed above statutory par value (paired with Common Stock par in US GAAP and 4002 Capital Reserve in PRC CAS; abolished under HK Cap. 622 no-par shares)."
     },
     "slug": "chart-of-accounts",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "nci",
-    "code": "NCI",
-    "kind": "abbr",
-    "full": "Noncontrolling Interest (Minority Interest)",
-    "title": {
-      "zh": "非控股权益（少数股东权益）",
-      "en": "Noncontrolling Interest (Minority Interest)"
-    },
-    "desc": {
-      "zh": "合并报表将非全资控股子公司资产负债与营收 100% 纳入后，在权益端与利润分配端单独切出归属外部少数股东的份额。",
-      "en": "Portion of a consolidated non-wholly-owned subsidiary's net assets and net income belonging to outside minority shareholders."
-    },
-    "slug": "noncontrolling-interest",
     "url": "",
     "urlLabel": null
   },
@@ -923,74 +540,6 @@
       "en": "Three-way match clearing sub-ledger pairing Purchase Orders, Goods Receipts, and Invoices; accrues unbilled inventory receipts at period-end."
     },
     "slug": "subsidiary-ledger",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "ibnr",
-    "code": "IBNR · LAE",
-    "kind": "abbr",
-    "full": "Incurred But Not Reported & Loss Adjustment Expenses",
-    "title": {
-      "zh": "已发生未报案赔款准备金与理赔费用准备金",
-      "en": "Incurred But Not Reported & Loss Adjustment Expenses"
-    },
-    "desc": {
-      "zh": "财险公司针对资产负债表日前已发生事故但受害方尚未报案（或已报案赔额后续将继续恶化）计提的精算负债准备金及配套法律查勘理赔费。",
-      "en": "Actuarial insurance liability reserves for insured accidents that have already occurred before period-end but have not yet been reported or fully settled, plus legal/claims expenses."
-    },
-    "slug": "loss-reserves",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "arr-nrr",
-    "code": "ARR · NRR · RPO",
-    "kind": "abbr",
-    "full": "Annual Recurring Revenue, Net Revenue Retention & Remaining Performance Obligations",
-    "title": {
-      "zh": "订阅经常性收入、净收入留存率与剩余履约义务",
-      "en": "Annual Recurring Revenue, Net Revenue Retention & Remaining Performance Obligations"
-    },
-    "desc": {
-      "zh": "ARR 为活跃订阅合同的年化运行速率（非 GAAP 运营指标）；NRR 度量同一批老客户一年后含扩容减流失的留存比例；RPO 为财报附注法定披露的已签约未确认收入总额（递延收入＋未开票不可撤销积压）。",
-      "en": "ARR measures annualized active subscription run-rate; NRR tracks existing-cohort expansion net of churn; RPO is statutory GAAP/IFRS contracted backlog (deferred + unbilled)."
-    },
-    "slug": "annual-recurring-revenue",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "cac-ltv",
-    "code": "CAC · LTV · GMV · TCO",
-    "kind": "abbr",
-    "full": "Customer Acquisition Cost, Lifetime Value, Gross Merchandise Value & Total Cost of Ownership",
-    "title": {
-      "zh": "单客经济与平台采购核心运营指标",
-      "en": "Customer Acquisition Cost, Lifetime Value, Gross Merchandise Value & Total Cost of Ownership"
-    },
-    "desc": {
-      "zh": "CAC 为获取一名新付费客户的全部销售营销开支；LTV 为单客生命周期贡献毛利现值；GMV 为平台撮合流水总额（非平台净佣金收入）；TCO 为买方购置加全周期运维切换的总拥有成本。",
-      "en": "Core commercial metrics: CAC (cost to acquire a customer), LTV (discounted gross margin per customer), GMV (marketplace gross transaction volume, not take-rate revenue), and TCO (full lifecycle ownership cost)."
-    },
-    "slug": "unit-economics",
-    "url": "",
-    "urlLabel": null
-  },
-  {
-    "id": "icfr-kam",
-    "code": "ICFR · KAM / CAM",
-    "kind": "abbr",
-    "full": "Internal Control over Financial Reporting & Key / Critical Audit Matters",
-    "title": {
-      "zh": "财务报告内部控制与关键／核心审计事项",
-      "en": "Internal Control over Financial Reporting & Key / Critical Audit Matters"
-    },
-    "desc": {
-      "zh": "美国 SOX 404(b) 要求大型美股审计师对 ICFR 有效性单独发表审计意见；KAM（HKSA 701 / CSA 1504）与 CAM（PCAOB AS 3101）在标准无保留审计报告中披露本期最复杂、依赖重大判断的高风险审计领域。",
-      "en": "ICFR covers internal accounting controls audited under US SOX 404(b); KAMs (HK/IFRS/PRC) and CAMs (US PCAOB) highlight high-judgment audit areas inside an unmodified opinion."
-    },
-    "slug": "audit-opinion",
     "url": "",
     "urlLabel": null
   },
@@ -1095,46 +644,6 @@
     }
   },
   {
-    "id": "std-intang-38",
-    "code": "IAS 38 · HKAS 38 · CAS 6",
-    "kind": "std",
-    "full": "Intangible Assets & Development Capitalization",
-    "title": {
-      "zh": "无形资产与研究／开发阶段分轨准则",
-      "en": "Intangible Assets & Development Capitalization"
-    },
-    "desc": {
-      "zh": "国际、香港与大陆无形资产准则：要求内部“研究阶段”支出全额费用化，但进入“开发阶段”且同时满足技术可行性、商业意图与可靠计量等六项条件后须资本化为无形资产（与美股 ASC 730 原则全额费用化形成核心分歧）。",
-      "en": "Governs non-goodwill intangible assets under IFRS, HKFRS, and PRC CAS: requires expensing research outlays while capitalizing development-phase costs once technical and commercial feasibility criteria are met."
-    },
-    "slug": "capitalization-expensing",
-    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-38-intangible-assets/",
-    "urlLabel": {
-      "zh": "查最新版 · IAS 38 官方页",
-      "en": "Official text · IAS 38 (ifrs.org)"
-    }
-  },
-  {
-    "id": "std-rd-software",
-    "code": "ASC 730 · ASC 350-40 · ASC 985-20",
-    "kind": "std",
-    "full": "US GAAP R&D Expensing & Software Capitalization Subtopics",
-    "title": {
-      "zh": "美股一般研发费用化与自用／外售软件资本化专则",
-      "en": "US GAAP R&D Expensing & Software Capitalization Subtopics"
-    },
-    "desc": {
-      "zh": "US GAAP 下 ASC 730 规定一般研发支出全部当期费用化；唯独两类软件设专门例外——ASC 350-40 规范“内部自用软件与云计算实施成本”在应用开发阶段的资本化，ASC 985-20 规范“对外销售软件”达技术可行性后的资本化。",
-      "en": "Under US GAAP, ASC 730 expenses general R&D as incurred, while ASC 350-40 governs capitalizing application-development costs of internal-use software/cloud setups and ASC 985-20 covers external-sale software after technological feasibility."
-    },
-    "slug": "capitalization-expensing",
-    "url": "https://asc.fasb.org/",
-    "urlLabel": {
-      "zh": "查最新版 · FASB ASC 350-40 / 730",
-      "en": "Official text · asc.fasb.org"
-    }
-  },
-  {
     "id": "std-lease-842",
     "code": "ASC 842 · IFRS 16 · HKFRS 16 · CAS 21",
     "kind": "std",
@@ -1152,26 +661,6 @@
     "urlLabel": {
       "zh": "查 IFRS 16 / ASC 842 原文",
       "en": "Official text · IFRS 16"
-    }
-  },
-  {
-    "id": "std-inv-2",
-    "code": "IAS 2 · HKAS 2 · CAS 1 · ASC 330",
-    "kind": "std",
-    "full": "Inventories (FIFO / Weighted Average vs US LIFO)",
-    "title": {
-      "zh": "存货计价与跌价准备准则",
-      "en": "Inventories (FIFO / Weighted Average vs US LIFO)"
-    },
-    "desc": {
-      "zh": "规范存货历史成本归集与期末减值：US GAAP（ASC 330）允许后进先出法（LIFO）且严禁存货跌价转回；IFRS/HKFRS（IAS 2 / HKAS 2）与大陆 CAS 1 严禁 LIFO，且在可变现净值回升时允许在原计提额内转回跌价准备。",
-      "en": "Inventory standards: US GAAP (ASC 330) permits LIFO costing and forbids write-down reversals, whereas IAS 2 / HKAS 2 / PRC CAS 1 ban LIFO and allow write-down reversals up to original write-offs."
-    },
-    "slug": "inventory",
-    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/",
-    "urlLabel": {
-      "zh": "查 IAS 2 / ASC 330 原文",
-      "en": "Official text · IAS 2"
     }
   },
   {
@@ -1235,26 +724,6 @@
     }
   },
   {
-    "id": "std-consol-10",
-    "code": "ASC 810 · IFRS 10 · CAS 33 · IAS 28 · ASC 323",
-    "kind": "std",
-    "full": "Consolidated Financial Statements & Equity Method",
-    "title": {
-      "zh": "集团合并财务报表与联营企业权益法准则",
-      "en": "Consolidated Financial Statements & Equity Method"
-    },
-    "desc": {
-      "zh": "按实质控制权（权力＋可变回报敞口＋运用权力影响回报的能力，含美股 VIE 模型）界定合并范围并全额抵销内部交易（IFRS 10 / CAS 33 / ASC 810）；对具有重大影响但未控制的联营／合营企业采用单行权益法核算（IAS 28 / CAS 2 / ASC 323）。",
-      "en": "Defines control-based consolidation scope and intercompany eliminations (IFRS 10 / CAS 33 / ASC 810 including VIEs) alongside single-line equity-method accounting for significant-influence associates (IAS 28 / CAS 2 / ASC 323)."
-    },
-    "slug": "consolidated-statements",
-    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-10-consolidated-financial-statements/",
-    "urlLabel": {
-      "zh": "查 IFRS 10 / IAS 28 原文",
-      "en": "Official text · IFRS 10"
-    }
-  },
-  {
     "id": "std-ma-goodwill",
     "code": "ASC 805 · IFRS 3 · ASC 350 · IAS 36 · CAS 8",
     "kind": "std",
@@ -1272,26 +741,6 @@
     "urlLabel": {
       "zh": "查 IAS 36 / IFRS 3 原文",
       "en": "Official text · IAS 36"
-    }
-  },
-  {
-    "id": "std-seg-280",
-    "code": "ASC 280 · IFRS 8 · HKFRS 8",
-    "kind": "std",
-    "full": "Operating Segments & Major Customer Disclosures",
-    "title": {
-      "zh": "经营分部报告与 10% 大客户强制披露准则",
-      "en": "Operating Segments & Major Customer Disclosures"
-    },
-    "desc": {
-      "zh": "采用“管理层视角法”，要求按首席经营决策者（CODM）内部审阅口径披露各经营分部收入利润与总部未分配开支调节，并强制披露贡献合并总收入 10% 及以上的任一单一外部客户。",
-      "en": "Applies the management-approach (CODM view) to operating segment reporting and requires footnote disclosure of any single external customer generating 10% or more of consolidated revenue."
-    },
-    "slug": "segment-reporting",
-    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-8-operating-segments/",
-    "urlLabel": {
-      "zh": "查 IFRS 8 / ASC 280 原文",
-      "en": "Official text · IFRS 8"
     }
   },
   {
@@ -1332,26 +781,6 @@
     "urlLabel": {
       "zh": "查最新版 · 电子版香港法例",
       "en": "Official text · elegislation.gov.hk"
-    }
-  },
-  {
-    "id": "std-audit",
-    "code": "PCAOB AS · HKSA · CSA · SOX 404",
-    "kind": "std",
-    "full": "Auditing Standards (PCAOB AS / HKSA / CSA) & SOX 404",
-    "title": {
-      "zh": "三地独立审计准则与美股萨班斯内控审计（切勿与 IAS 混淆）",
-      "en": "Auditing Standards (PCAOB AS / HKSA / CSA) & SOX 404"
-    },
-    "desc": {
-      "zh": "约束注册会计师查账与出具审计意见的执业准则（区别于约束企业编表的会计准则）：美国公众公司适用 PCAOB AS（如 AS 3101 审计报告、AS 2201 / SOX 404 内控整合审计；缩写 AS 指 Auditing Standard 而非国际会计准则 IAS），香港适用 HKSA（如 HKSA 570 持续经营、HKSA 700/705），大陆适用 CSA。",
-      "en": "Independent auditing standards governing external CPAs (distinct from accounting standards): US public-company audits follow PCAOB Auditing Standards (AS 3101, AS 2201 / SOX 404 ICFR—not to be confused with IAS), Hong Kong follows HKSA, and Mainland China follows CSA."
-    },
-    "slug": "audit-opinion",
-    "url": "https://pcaobus.org/oversight/standards/auditing-standards",
-    "urlLabel": {
-      "zh": "查最新版 · PCAOB 审计准则库",
-      "en": "Official text · pcaobus.org"
     }
   }
 ]

@@ -11,6 +11,8 @@ from pathlib import Path
 import re
 from urllib.parse import parse_qs, urlsplit
 
+import wiki_source
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DATA = ROOT / "data" / "anima"
@@ -23,22 +25,20 @@ def read(path):
     return path.read_text(encoding="utf-8")
 
 
-def records(name):
-    for no, line in enumerate(read(HERE / name).splitlines(), 1):
-        if not line or line.startswith("#"):
-            continue
-        yield no, line.split("\t")
-
-
-def glossary_links(terms):
+def glossary_links(terms, articles):
     """Join on the printed English key, never on approximate title matches.
 
     Unnumbered terms have a stable r- anchor but no book Tag. Preserve those
     targets from the two generated bilingual indexes, including page breaks.
     """
     keys = {}
-    for _, (slug, _, _, glossary, *_) in records("senses.tsv"):
-        for key in filter(None, glossary.split("|")):
+    if list(terms) != [doc.slug for doc in articles if doc.slug in terms]:
+        raise ValueError("Stale Wiki terms or catalog order. Run python tools/anima/library.py")
+    for doc in articles:
+        slug = doc.slug
+        if slug in terms and (terms[slug]["title"] != doc.title or terms[slug]["cat"] != doc.topic):
+            raise ValueError(f"Stale Wiki term {doc.path}. Run python tools/anima/library.py")
+        for key in doc.meta.get("glossary", []):
             if keys.setdefault(key, slug) != slug:
                 raise ValueError(f"Ambiguous printed glossary key {key}")
     links = defaultdict(dict)
@@ -75,6 +75,10 @@ def glossary_links(terms):
             raise ValueError(f"Unexpected glossary layout in {page}")
     if set(keys.values()) != {k for items in indexes.values() for k in items}:
         raise ValueError("Inconsistent Wiki and book glossaries")
+    # Keep a slot for every printed row so a hidden entry cannot shift the
+    # next row's Wiki button onto the wrong line.
+    indexes = {page: [slug if slug in terms else "" for slug in items]
+               for page, items in indexes.items()}
     tags = json.loads(read(DATA / "books.json"))["tags"]
     book = defaultdict(list)
     for slug, term in terms.items():
@@ -85,10 +89,21 @@ def glossary_links(terms):
     return book, indexes
 
 
-def compile_links():
+def checked_links(*, include_drafts=False):
+    """Check the files on disk when the link checker runs independently."""
+    articles = wiki_source.load()
+    index = json.loads(read(DATA / "index.json"))
+    selected = wiki_source.for_readers(articles, include_drafts=include_drafts)
     terms = json.loads(read(DATA / "terms.json"))
+    if index.get("sourceHash") != wiki_source.digest(selected) or list(terms) != [d.slug for d in selected]:
+        raise ValueError("Wiki selection or manuscripts changed. Regenerate the reader with tools/anima/build.py")
+    return compile_links(wiki_source.with_pending(articles), terms)
+
+
+def compile_links(articles, terms):
+    """Use the same source snapshot for titles, captions, reading destinations and backlinks."""
     pages = defaultdict(list)
-    book, indexes = glossary_links(terms)
+    book, indexes = glossary_links(terms, articles)
     sources = defaultdict(list)
     examples = defaultdict(list)
     seen = set()
@@ -105,35 +120,27 @@ def compile_links():
             add(path, slug, anchor)
     # URLs beginning with /notes/ and /fieldnotes/ exist in both languages.
     # All other destinations retain their authored language, including PDFs.
-    for no, row in records("passages.tsv"):
-        collection, location, names = row
-        if collection == "fieldnotes":
-            url = "/fieldnotes/register/#" + location
-        elif collection in {"pdf", "pdf-example"}:
-            url = location
-            if not re.fullmatch(r"/[\w./-]+\.pdf#page=[1-9][0-9]*", url):
-                raise ValueError(f"Invalid physical PDF page on line {no}: {url}")
-        elif collection in {"notes", "notebook", "accounting"}:
-            prefix = "/" if collection == "notes" else "/zh/"
-            url = prefix + collection + "/" + location
-        else:
-            raise ValueError(f"Unknown collection on line {no}")
-        if not re.fullmatch(r"/[A-Za-z0-9./-]+#[\w:=-]+", url) or ".." in url:
-            raise ValueError(f"Invalid reading destination on line {no}: {url}")
+    links = [(doc.slug, row) for doc in articles if doc.slug in terms for row in doc.meta.get("passages", [])]
+    for slug, row in sorted(links, key=lambda pair: pair[1].get("order", wiki_source.DEFAULT_ORDER)):
+        url = row["url"]
+        pdf = bool(wiki_source.PDF_PAGE.fullmatch(url))
+        if not pdf and not re.fullmatch(r"/(?:notes/|zh/(?:notebook|accounting)/|fieldnotes/register/)[\w./-]*#[\w:=-]+", url):
+            raise ValueError(f"Invalid reading destination for {slug}: {url}")
+        if ".." in url or url in sources[slug]:
+            raise ValueError(f"Invalid or duplicate reading destination for {slug}: {url}")
         path, fragment = url.split("#")
-        for slug in names.split():
-            if slug not in terms or url in sources[slug]:
-                raise ValueError(f"Invalid or duplicate term on line {no}: {slug}")
-            sources[slug].append(url)
-            if collection == "fieldnotes":
-                add(url, slug, fragment)
-            elif collection.startswith("pdf"):
-                if collection == "pdf-example":
-                    examples[slug].append(url)
-                if path == STOCHASTIC:
-                    add(LECTURE, slug, "wiki-" + slug)
-            else:
-                add(path, slug, fragment)
+        sources[slug].append(url)
+        if row.get("example"):
+            if not pdf:
+                raise ValueError(f"Example marker requires a PDF page: {slug} {url}")
+            examples[slug].append(url)
+        if path == "/fieldnotes/register/":
+            add(url, slug, fragment)
+        elif pdf:
+            if path == STOCHASTIC:
+                add(LECTURE, slug, "wiki-" + slug)
+        else:
+            add(path, slug, fragment)
     filters = {}
     for slug, term in terms.items():
         categories = {"book"} if book.get(slug) else set()
@@ -141,16 +148,23 @@ def compile_links():
         # Retain original related reading with no known subsection. Never
         # assign a made-up anchor. Company records supersede the tree root.
         for src in term.get("sources", []):
+            # Only HTML readings can substitute one subsection for the document.
+            # Check page-specific labels against the actual navigation output.
+            for url in dict.fromkeys(src["url"].values()):
+                try:
+                    wiki_source.validate_pdf_source(url, sources.get(slug, []))
+                except ValueError as exc:
+                    raise ValueError(f"{slug}: {exc}") from exc
             path = src["url"]["zh"].split("#")[0]
+            if path.endswith(".pdf"):
+                continue
             if path.startswith(("/zh/notes/", "/zh/fieldnotes/")):
                 path = path.removeprefix("/zh")
             if any(u.split("#")[0] == path or (path == "/fieldnotes/" and u.startswith(path))
                    for u in sources.get(slug, [])):
                 continue
-            if path.endswith(".pdf"):
-                raise ValueError(f"No physical PDF page for {slug} in {path}")
             sources[slug].append(path)
-        if not book.get(slug) and not sources.get(slug):
+        if not book.get(slug) and not sources.get(slug) and not term.get("references"):
             raise ValueError(f"No reading destination for {slug}")
         for url in sources.get(slug, []):
             path, _, fragment = url.partition("#")
@@ -175,8 +189,36 @@ def encode(data):
     ) + "\n}\n"
 
 
+def check_visibility(folder, terms):
+    """Catch old pages left by an incremental build and references outside the Wiki."""
+    published = set(terms)
+    routes = published | {s for item in terms.values() for s in item.get("formerSlugs", [])}
+    for lang in ("zh", "en"):
+        html = {f.parent.name for f in (folder / lang / "wiki").glob("*/index.html")}
+        markdown = {f.stem for f in (folder / "agent" / lang / "wiki").glob("*.md") if f.stem != "index"}
+        for kind, actual in (("HTML", html), ("Markdown", markdown)):
+            if actual != routes:
+                raise ValueError(f"{lang} {kind} Wiki routes differ from the reader edition: {sorted(routes ^ actual)[:8]}")
+    directory = [row["slug"] for row in json.loads(read(folder / "agent/wiki.json"))]
+    if set(directory) != published or len(directory) != len(published):
+        raise ValueError("Stale or duplicate entries in agent/wiki.json")
+    hidden = {doc.slug.encode() for doc in wiki_source.with_pending(wiki_source.load())} - {k.encode() for k in routes}
+    if hidden:
+        targets = re.compile(
+            rb"""(?:/wiki/|data-(?:lookup-slug|wiki)=['"]?|data-ref(?:erence)?=['"]?(?:term-G[A-Z0-9]{3}-|wiki-)|[?&#]term-)"""
+            rb"""([a-z0-9-]+)(?=[/#\s"'?&>,]|\.md\b)""")
+        for path in folder.rglob("*"):
+            if path.suffix not in (".html", ".md", ".json", ".xml", ".js", ".txt", ".css") or not path.is_file():
+                continue
+            leaked = hidden.intersection(targets.findall(path.read_bytes()))
+            if leaked:
+                raise ValueError(f"{path.relative_to(folder)} refers to hidden Wiki entries: {sorted(leaked)[:5]}")
+    print(f"Checked {len(published)} bilingual Wiki entries, {len(routes - published)} redirects and {len(hidden)} hidden manuscripts")
+
+
 def check_site(folder, data):
     """Ordinary link checks cannot see a fragment encoded inside ?from=."""
+    check_visibility(folder, json.loads(read(DATA / "terms.json")))
     books = json.loads(read(DATA / "books.json"))
     tags = json.loads(read(DATA / "tags.json"))
     expected = defaultdict(set)
@@ -195,6 +237,8 @@ def check_site(folder, data):
         for path in routes:
             seen = Counter()
             for slug in items:
+                if not slug:
+                    continue
                 seen[slug] += 1
                 suffix = "" if seen[slug] == 1 else f"-{seen[slug]}"
                 expected[path].add((slug, f"wiki-{slug}{suffix}"))
@@ -241,12 +285,13 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--check", action="store_true", help="Check instead of rewriting the navigation index")
     cli.add_argument("--build-dir", type=Path, help="Also verify encoded return links in this Hugo build")
+    cli.add_argument("--include-drafts", action="store_true", help="Check an isolated editorial build including all manuscripts")
     args = cli.parse_args()
-    data = compile_links()
+    data = checked_links(include_drafts=args.include_drafts)
     payload = encode(data)
     if args.check:
         if not OUT.is_file() or read(OUT) != payload:
-            raise SystemExit("Stale Wiki navigation. Run python tools/anima/crosslinks.py")
+            raise SystemExit("Stale Wiki navigation. Run python tools/anima/library.py")
     else:
         OUT.write_text(payload, encoding="utf-8", newline="\n")
     print(len(data["book"]), "book senses,", len(data["sources"]), "other linked senses,",

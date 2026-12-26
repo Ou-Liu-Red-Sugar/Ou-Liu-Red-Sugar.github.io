@@ -39,7 +39,7 @@
     <button type="button" data-glossary-retry hidden>{{ if $zh }}加载失败，点击重试{{ else }}Could not load. Retry{{ end }}</button>
   </div>
   <footer class="w-gl-foot">
-    <a class="w-gl-guide w-gl-link" href="/{{ $lang }}/wiki/accounting-standards/#standards-map">{{ if $zh }}准则对照图{{ else }}Standards map{{ end }}</a>
+    {{ if index site.Data.anima.terms "accounting-standards" }}<a class="w-gl-guide w-gl-link" href="/{{ $lang }}/wiki/accounting-standards/#standards-map">{{ if $zh }}准则对照图{{ else }}Standards map{{ end }}</a>{{ end }}
     <a href="https://asc.fasb.org/" target="_blank" rel="noopener">ASC</a>
     <a href="https://www.ifrs.org/issued-standards/list-of-standards/" target="_blank" rel="noopener">IFRS</a>
     <a href="https://www.hkicpa.org.hk/en/Standards-setting/Standards/Members-Handbook-and-Due-Process/HandBook" target="_blank" rel="noopener">HKICPA</a>

@@ -101,7 +101,7 @@
         {{- with index $lib.crosslinks.glossaries $pg.id -}}
           {{- partial "wiki/glossary.html" (dict "body" $body "items" . "path" $.RelPermalink) -}}
         {{- else -}}
-          {{ $body | safeHTML }}
+          {{ partial "wiki/filter-links.html" $body | safeHTML }}
         {{- end -}}
         {{ if $intro }}
           {{ partial "notebook/book-outline.html" (dict "chapterlabel" (index $lib.tags $pg.chapter).num "list" $pg.outline "volume" (int .Params.volume)) }}

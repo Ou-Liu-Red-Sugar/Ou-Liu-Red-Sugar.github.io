@@ -24,7 +24,7 @@ URL-encode the query in UTF-8. Results are Markdown excerpts with source links. 
 
 - [How can a zero-beta portfolio lose money when the market falls?](https://ou-liu-redsugar.com/agent/en/notes/from-beta-to-conditional-expectation.md)
 - [What does the proof of G7QF use?](https://ou-liu-redsugar.com/agent/en/geometry/read/G7QF.md)
-- [Given a fair die roll above 3, how likely is an even number?](https://ou-liu-redsugar.com/agent/en/wiki/conditional-expectation.md)
+- [At which points do two functions agree?](https://ou-liu-redsugar.com/agent/en/wiki/equalizer.md)
 - [Why draw a matrix trace as a loop?](https://ou-liu-redsugar.com/en/notes/from-trace-to-thh/#duality-and-categorical-trace)
 - [Where does COST occur in Fieldnotes?](https://ou-liu-redsugar.com/en/fieldnotes/register/#COST)
 - [When is cash received recognised as revenue?](https://ou-liu-redsugar.com/agent/en/wiki/deferred-revenue.md)

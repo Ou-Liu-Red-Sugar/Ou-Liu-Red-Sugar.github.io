@@ -1,5 +1,6 @@
 """Presentation layer shared by the two HTML languages; all locations refer to the Chinese books."""
 from copy import deepcopy
+from html import escape
 from pathlib import Path
 import json, re
 
@@ -215,8 +216,34 @@ def typeset(lang, original, before, end, read, excerpt, inline_math, entries):
     # At narrow widths keep the last punctuation mark attached to its formula.
     src=re.sub(r'(<math\b[^>]*>(?:(?!</math>).)*?</math>)([，。！？、；：,.?!])',
                r'<span class="a-atom">\1\2</span>',src)
-    # A single Tag also indexes its own applied definitions. The same authored
-    # paragraph appears here and in the margin of the corresponding Wiki page.
+    # The reader's dialog already displays a Wiki excerpt. Inside that
+    # dialog, keep article links navigable without opening a second dialog.
+    def wiki_excerpt(markup):
+        return re.sub(r' data-reference="wiki-[^"]+" data-no-preview aria-haspopup="dialog"',
+                      ' data-no-preview', markup)
+
+    def wiki_section(entry, slot):
+        # Follow the figure positions in the bilingual manuscript. A single
+        # marker can introduce several figures, just as in wiki/section-parts.
+        blocks = wiki_excerpt(entry["body"][slot][lang]).split("<!--wiki-diagram-->")
+        figures = entry["diagrams"].get(str(slot), [])
+        if len(blocks) == 1:
+            return blocks[0]
+        parts = [blocks[0]]
+        for i, block in enumerate(blocks[1:]):
+            for figure in (figures if len(blocks) == 2 else [figures[i]]):
+                src = escape(figure["svg"][lang])
+                alt = escape(figure.get("alt", {}).get(lang, tr("图示", "Diagram")))
+                width = round(figure["w"][lang] / 9.4, 2)
+                caption = figure.get("caption", {}).get(lang)
+                parts.append(f'<figure class="a-wiki-art"><img src="{src}" alt="{alt}" style="width:{width}em" decoding="async">')
+                if caption:
+                    parts.append(f'<figcaption>{wiki_excerpt(caption)}</figcaption>')
+                parts.append("</figure>")
+            parts.append(block)
+        return "".join(parts)
+
+    # Applications use the same paragraphs and displays as the Wiki margin.
     templates=[]
     for t,obj in meta.items():
         src=src.replace(f'class="tag" href="#{t}"',f'href="#{t}" class="tag"')
@@ -237,9 +264,9 @@ def typeset(lang, original, before, end, read, excerpt, inline_math, entries):
                 templates.append(f'''<template data-ref="{handle}" data-wiki="{key}" data-tag="{t}">
                   <header class="reference-heading"><div class="reference-label">Wiki · {obj["name"]}</div>
                   <h2 data-reference-title tabindex="-1">{word}</h2></header>
-                  <div class="prose a-ref" data-for="{handle}"><p>{use["note"][lang]}</p>
-                  <details class="a-cited"><summary>{tr("定义和例子","Definition and example")}</summary>
-                  {entry["body"][1][lang]}{entry["body"][2][lang]}</details></div>
+                  <div class="prose a-ref m-preview" data-for="{handle}">{wiki_excerpt(use["note"][lang])}
+                  <details class="a-cited"><summary>{tr("定义和例子","Definition and examples")}</summary>
+                  {wiki_section(entry, 1)}{wiki_section(entry, 2)}</details></div>
                   <a class="reference-open" href="{url}">{tr("去 Wiki 读完整词条","Read the Wiki entry")}</a></template>''')
         if links:
             vocab='<nav class="a-terms" data-terms="'+t+'" aria-label="'+tr("这段用到的词","Terms in this passage")+' · '+t+'"><a href="/'+lang+'/wiki/">Wiki</a>'+''.join(links)+'</nav>'

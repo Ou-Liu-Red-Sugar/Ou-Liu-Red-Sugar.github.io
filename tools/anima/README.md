@@ -54,14 +54,13 @@ legibility and mathematical content separately.
    and `Motivic-zh/main.pdf`, the two `main.tex` files, chapter TeX and
    matching auxiliary files, and the two terminology lists. The PDFs must
    match `static/papers/notes/{AG-zh,Motivic-zh}.pdf` byte for byte.
-2. Use Python with lxml, Pillow, and PyMuPDF (tested with 1.27.2.3) and Node with KaTeX
+2. Use Python 3.11+ with lxml, Pillow, and PyMuPDF (tested with 1.27.2.3) and Node with KaTeX
    (tested with 0.19.1). If KaTeX is outside Node's lookup path, set
    `KATEX` to the absolute path of the installed `katex` package directory.
 3. Run `python -B tools/anima/build.py` with Python assertions enabled.
    This checks registered source locations, paired language records and
    citations, then compiles formulas to MathML with TeX annotations.
-   The optional `--preview` flag permits incomplete Wiki entries during
-   local editing. Run the full command before publishing.
+   Run the [Wiki checks](#checking-and-building) after editing an article.
 4. For new or updated TeX figures, run `python -B tools/anima/books/diagrams.py 1`
    and `python -B tools/anima/books/diagrams.py 2`. Pass `--again` after
    changing the LaTeX preamble or fonts. Run `python -B tools/anima/books/roadmap.py`
@@ -138,22 +137,203 @@ available below the explanation.
 
 ## Wiki entries
 
-* Each row in `senses.tsv` has a slug, Chinese title, English title,
-  glossary keys separated by `|`, and optionally additional Tags separated
-  by spaces. Use parentheses to distinguish senses. Multiple source keys
-  may name one sense.
-* In `wiki/<field>.txt`, begin a record with `@ slug related-slug ...`.
-  The next five lines each use `Chinese¦English` and give the motivation,
-  definition, example, properties and relationship to other concepts.
-  Use `$...$` for inline mathematics and `$$...$$` for displays.
-* In `supplements/*.txt`, put the slug after `@ `, followed by the paired
-  title and the paired paragraphs of a calculation. A collapsed calculation
-  remains available in Copy for Agent.
-* In `uses.txt`, a header such as `@ G7QF compatible-basepoints 2` and
-  one paired explanation create links in both directions. The optional
-  final number is the proof step, counting from one. Check it whenever
-  the proof is reorganized.
-* A diagram has one home in `illustrations.txt`. A paired question makes
-  it opt-in. Point to a specific state from `examples.txt` when another
-  article needs the same example. The drawing modules, fonts, reader
-  controls and export code are under `static/notebook/`.
+Each bilingual article has one editable file in [wiki/](wiki/), grouped by
+subject. The filename (without `.md`) is the slug used under both `/zh/wiki/`
+and `/en/wiki/`. Moving an article between subjects keeps its URLs. Edit this
+file for changes to either language, the search terms, sources, links, notes
+or figures. The compiler reads these files directly. The JSON in `data/anima/`
+and the pages in the Hugo destination are generated.
+
+Examples in the source tree include [Thom space](wiki/motivic/thom-space.md),
+[complete Segal anima](wiki/category/complete-segal-anima.md),
+[σ-algebra and measurable space](wiki/measure/sigma-algebra-and-measurable-space.md),
+[discounted cash flow](wiki/valuation/discounted-cash-flow.md) and
+[going concern](wiki/financial-accounting/going-concern.md). The
+[editorial guide](../../docs/wiki-style-guide.md) covers planning, references
+and review. Keep review notes and superseded drafts outside `wiki/`.
+
+### Which articles appear
+
+[wiki-reviewed.txt](wiki-reviewed.txt) lists the articles available to readers.
+Add the canonical slug once both editions have completed review. Remove the slug
+to hide both editions while keeping their shared Markdown file. An existing
+article's former URLs follow its canonical slug. An unlisted article has no
+reader page, search result or Agent export. Links in prose keep their wording
+and printed book indexes keep their original rows and page numbers.
+
+After changing this list, rebuild with `python -B tools/anima/build.py` to
+refresh the annotated reader as well as the Wiki indexes. Give Hugo an empty
+destination so it cannot serve output left over from a previous selection.
+The link check below also checks the set of generated pages and scans for
+references to hidden articles. `wiki_source.py --find` still searches all
+manuscripts available locally.
+
+Before preparing a public checkout, run `python -B tools/anima/wiki_source.py --write-pending`
+in the editorial checkout. Commit the Markdown files listed in the review register.
+The generated `wiki-pending.json` stores only bilingual titles and printed
+glossary keys for the other entries. This lets a clean checkout build the same
+reader while the unfinished manuscripts stay local. A catalog record cannot
+stand in for a missing reviewed file.
+
+To proofread unlisted manuscripts, use an isolated copy of the site.
+In that copy only, add `--include-drafts` to both `build.py` and the
+`crosslinks.py --check` command. Keep that output separate from the reader
+edition. The older `--preview` option also includes drafts, relaxes printed
+glossary validation and skips the navigation rebuild. Reserve it for debugging
+individual manuscripts in a separate copy.
+
+### Public comments
+
+Each Wiki page uses the site's GitHub Discussions integration. Open Feedback
+for an article or the discussion button beside a heading for a section.
+Select text and choose Annotate, or start a note and tap a paragraph, formula
+or figure. Check the highlighted passage before posting. Comments and excerpts
+are public, including those posted from a local preview. A link back to a
+changed paragraph may lead to its section instead.
+
+To review comments, use the read-only command below with an authenticated
+GitHub CLI. Omit the author filter to include reader feedback. Check the
+quoted text against the current manuscript before editing it.
+
+```sh
+python -B tools/anima/wiki_discussions.py --author "@me" --since 2026-12-26 --json
+python -B tools/anima/test_wiki_discussions.py
+node tools/anima/test_wiki_discussions.cjs /path/to/preview
+node tools/anima/test_wiki_discussions.cjs /path/to/preview --webkit
+```
+
+### Editing an article
+
+Use UTF-8. The `+++` header is TOML. Write the Chinese H1 and its whole article
+first, then the English H1 and its article. The H1s set the two titles.
+Paragraphs are separated by blank lines. A single newline can wrap a sentence
+or a display. The two editions may use different sentences and paragraphs.
+Use the section names below, in order.
+
+| Chinese heading | English heading | Content |
+| --- | --- | --- |
+| Text after the H1 | Text after the H1 | Introduction. Mathematics entries may omit it. |
+| `## 定义` | `## Definition` | First section for a concept |
+| `## 陈述` | `## Statement` | Alternative first section for a theorem |
+| `## 陈述与证明` | `## Statement and proof` | Alternative when the proof follows in the same section |
+| `## 等价刻画` | `## Equivalent characterizations` | Optional for full mathematics entries |
+| `## 例子` | `## Examples` | Examples |
+| `## 性质` | `## Properties` | Properties |
+| `## 关联` | `## Connections` | Connections |
+| `## 补充` | `## Supplements` | Optional. Use a `###` heading per supplement. |
+| `## 书中用法` | `## Uses in the book` | Optional. Use `### G7QF` or `### G7QF.2` for proof step 2. |
+
+Choose one matching pair of first section headings. The existing
+`#definition` link and the positions of figures stay the same for all three.
+A stub has an introduction and the first section in each language. Within a
+supplement, ordinary paragraphs can break independently. A standalone
+`---` separates groups of paragraphs paired across languages. Use it only
+when those groups need to stay distinct.
+
+The reader supports `**emphasis**`, inline code, `- ` and numbered lists,
+`[[slug]]`, `[[slug|label]]`, inline `$...$` and display `$$...$$` mathematics.
+The site compiles math to MathML. A diagram reference occupies its own
+paragraph at the exact place where the reader needs it. Write the caption on
+the next line in the same paragraph. Supply alt text, a caption or both.
+
+```markdown
+![The projections from the product.](#fig-product)
+*The maps are the two projections.*
+
+Write the next paragraph here.
+```
+
+After both articles, collect the drawing code under `# 图源 / Figure sources`.
+For example, the corresponding source is
+
+````markdown
+# 图源 / Figure sources
+
+```tikz fig-product
+\begin{tikzcd}
+X & X\times Y \arrow[l,"p"'] \arrow[r,"q"] & Y
+\end{tikzcd}
+```
+````
+
+Use one shared block for an untranslated drawing. When the drawing contains
+words, supply two blocks with the same ID and the suffixes `zh` and `en`, as
+in `tikz fig-product zh`. IDs start with `fig-` and are local to a file.
+The two languages use the same IDs in the same sequence within a section.
+A figure can follow a different paragraph in each language. Figures within
+the explanation also appear in quick lookup. To include a final figure in
+lookup, use `![…](#fig-product "preview")`. The site resolves figure IDs to SVG.
+A generic Markdown viewer cannot compile these drawings or expand Wiki links.
+
+### Header and reading links
+
+* `related` lists the other slugs to display. An explicit Wiki link in
+  the text adds its target to this list automatically. `aliases` lists
+  alternate names. Use `keywords` for related search terms and special
+  cases without calling them synonyms.
+* After merging entries, add the former slugs to `redirect_from` in the
+  surviving manuscript. Keep both printed glossary keys, use `aliases`
+  for the former titles, and point all internal links at the retained slug.
+  Each old URL forwards to the corresponding language and preserves its
+  query string and fragment. Old Agent Markdown URLs serve the same text.
+  The former slugs remain searchable with `--find` and have no separate
+  entry in the Wiki index. Do not leave a second manuscript at an old URL.
+* `order` sets the position in a subject. `catalog_order` preserves the book
+  index order, including repeated printed keys. Both are optional for new
+  entries. Entries without a number sort by slug after the numbered entries.
+* `glossary` lists the exact volume and printed keys, e.g. `["II:Thom space"]`.
+  `tags` lists additional book locations. `use_order` records the order of
+  multiple backlinks at the same proof.
+* `[[sources]]` describes a course or notebook link with `collection`,
+  `url`, optional `url_en`, and the two link labels `zh` and `en`.
+  Collections are `notes`, `notebook`, `accounting` and `fieldnotes`.
+  In `passages`, each `url` points to a specific section or PDF page.
+  For each PDF page named in `[[sources]]` (including `url_en`), put the
+  same URL in `passages`, including `#page=N`. A link to page 20 does not
+  cover page 66 of the same PDF. Use a single source label without a
+  fragment if it applies to every listed page of that document.
+  Optional `order` maintains the order of links in the source document.
+  Use `example = true` for a worked example in a PDF.
+* `[[references]]` holds an external work's `author`, `title`, `url`, `lang`
+  and `locators`. Each locator has a label `locator` and optionally a physical
+  PDF page `page`, counted from one. Use as many works as needed.
+* `[illustration]` assigns an interactive model to its home article,
+  with `model`, `section` (0–3) and an optional pair of questions in
+  `zh` and `en`. Another article can link to it with `[example]`, specifying
+  the `target`, `state`, `zh` and `en`. Shared drawing modules stay under
+  `static/notebook/`. The shared abbreviation dictionary, printed book
+  registry and fonts are separate site resources.
+
+### Checking and building
+
+With Python 3.11 or later, validate a single draft or the full tree without
+TeX or the book checkout. The file argument is optional.
+
+```sh
+python -B tools/anima/wiki_source.py --find "Thom 空间"
+python -B tools/anima/wiki_source.py tools/anima/wiki/motivic/thom-space.md
+python -B tools/anima/wiki_source.py
+python -B tools/anima/test_wiki_source.py
+```
+
+To regenerate the reader data, use the book prerequisites above, including
+XeLaTeX for uncached figures, then build to a fresh local destination.
+
+```sh
+python -B tools/anima/build.py
+hugo --minify --destination /path/to/preview --noBuildLock
+python -B tools/anima/crosslinks.py --check --build-dir /path/to/preview
+node tools/anima/test_library.cjs /path/to/preview --all-widths
+```
+
+For a focused browser check, run
+`node tools/anima/test_library.cjs /path/to/preview --slug=thom-space`.
+It opens the article at 320 and 1150 pixels in both languages and checks
+the page, references, figures, math and export. Repeat the `--slug=` option
+to check several changed articles. The full run also exercises the directory.
+
+The compiler generates entry and navigation data from the same set of
+manuscripts in memory. The link check reads the files again to flag any
+edits to the selected edition since that build. For a parallel review, build
+and check an isolated snapshot. Check the
+rendered article, its diagrams, lookup and exported text in both languages.

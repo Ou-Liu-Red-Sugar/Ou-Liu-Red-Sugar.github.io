@@ -12,7 +12,7 @@
 :is(.anima,.m-library) .formula:focus-visible {outline-offset:0}
 html[lang^=zh] :is(.anima .heading :is(h1,h2),.m-entry .w-title h1,.m-library .w-front h1,.m-terms li>a span:first-child) {font-family:var(--prose-face)}
 html[data-face=kai] :is(.anima .heading :is(h1,h2),.m-entry .w-title h1,.m-terms li>a span:first-child) {font-weight:400;font-synthesis:none}
-html[lang^=en][data-face=sans] :is(.anima .a-reader>article,.anima .heading :is(h1,h2),.m-entry .m-text,.m-entry .w-title h1,.m-entry .w-part:first-child,.m-terms li>a span:lang(en)) {font-family:var(--sans)}
+html[lang^=en][data-face=sans] :is(.anima .a-reader>article,.anima .heading :is(h1,h2),.m-entry .m-text,.m-entry .w-title h1,.m-entry .w-part[id=intro],.m-terms li>a span:lang(en)) {font-family:var(--sans)}
 html[lang^=en][data-face=sans] .m-entry .m-text {font-size:1.075rem;line-height:1.8}
 .m-entry .w-title [data-translate]{color:inherit;text-decoration:underline dotted;text-underline-offset:5px;text-decoration-color:var(--rule-ink)}
 .m-entry .w-part {scroll-margin-top:122px}
@@ -55,7 +55,7 @@ html[lang^=zh] :is(.anima .a-reader>article,.m-entry .m-text){
   font:var(--prose-wt) var(--prose-size)/var(--prose-lead) var(--prose-face);
   color:var(--ink);letter-spacing:.018em;line-break:strict;text-spacing-trim:trim-start;
 }
-html[lang^=zh] .m-entry .w-part:first-child {
+html[lang^=zh] .m-entry .w-part[id=intro] {
   font:var(--prose-wt) calc(var(--prose-size) + .105rem)/1.85 var(--prose-face);
 }
 html[lang^=zh] .m-entry .w-part h2{font:580 1rem/1.5 var(--sans)}
@@ -193,6 +193,13 @@ html[lang] body .geo :is(.plate-question,figcaption,.geo-quick,.geo-options) mat
   .anima .a-disks .a-turn input{width:100%}
 }
 @media print{.anima .a-drag-hint{display:none}}
+
+/* MathML Core does not draw the rules in a TeX array. Keep the lines
+   continuous across the cells when the first row or column is separated. */
+:is(.m-library,.m-preview,.a-ref) mtable:is([rowlines^="solid"],[columnlines^="solid"]){border-spacing:0;border-collapse:collapse}
+:is(.m-library,.m-preview,.a-ref) mtable:is([rowlines^="solid"],[columnlines^="solid"])>mtr>mtd{padding:.18em .48em}
+:is(.m-library,.m-preview,.a-ref) mtable[rowlines^="solid"]>mtr:first-child>mtd{border-bottom:1px solid currentColor}
+:is(.m-library,.m-preview,.a-ref) mtable[columnlines^="solid"]>mtr>mtd:first-child{border-right:1px solid currentColor}
 
 /* Match TeX alignment tabs. MathML Core engines may center the cells
    despite columnalign. Keep the gutter between distinct pairs. */

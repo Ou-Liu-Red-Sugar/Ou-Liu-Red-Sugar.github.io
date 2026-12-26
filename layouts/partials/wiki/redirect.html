@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="{{ .Lang }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ .Title }}</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <script>location.replace({{ .RelPermalink }} + location.search + location.hash)</script>
+  <noscript><meta http-equiv="refresh" content="0;url={{ .RelPermalink }}"></noscript>
+</head>
+<body><a href="{{ .RelPermalink }}">{{ .Title }}</a></body>
+</html>

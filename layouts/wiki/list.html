@@ -12,6 +12,7 @@
   <header class="w-front">
     <div class="w-hero-text">
       <h1><i>Wiki</i> <span>{{ if $zh }}双语词典{{ else }}Bilingual dictionary{{ end }}</span></h1>
+      <p class="w-status-note">{{ if $zh }}目前内容为 AI 生成，正在逐步核对。{{ else }}Content is currently AI-generated and being verified step by step.{{ end }}</p>
       <nav aria-label="{{ if $zh }}站内栏目入口{{ else }}Site collections{{ end }}">
         <a href="{{ $series }}">{{ if $zh }}几何生象{{ else }}Anima of Geometry{{ end }}</a>
         <a href="/{{ $lang }}/notes/">{{ if $zh }}数学讲义{{ else }}Math notes{{ end }}</a>
@@ -20,6 +21,7 @@
         <a href="/{{ $lang }}/fieldnotes/">{{ if $zh }}田野笔记{{ else }}Fieldnotes{{ end }} {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a>
       </nav>
     </div>
+    {{ if $lib.index.expanded }}
     <div class="w-feature">
       <div class="w-feature-body">
         <div class="w-question-tools">
@@ -27,8 +29,11 @@
           <button type="button" data-shuffle>{{ if $zh }}换一问{{ else }}Another{{ end }} <span aria-hidden="true">↻</span></button>
         </div>
         <div class="w-questions" aria-live="polite">
-          {{ $first := "projective-line" }}
-          {{ range $i,$key := (slice $first | append (complement (slice $first) $lib.index.expanded)) }}
+          {{ $questions := $lib.index.expanded }}
+          {{ if in $questions "projective-line" }}
+            {{ $questions = slice "projective-line" | append (complement (slice "projective-line") $questions) }}
+          {{ end }}
+          {{ range $i,$key := $questions }}
             {{ with index $lib.terms $key }}{{ with .extra }}
               <a href="/{{ $lang }}/wiki/{{ $key }}/#more-1"{{ if $i }} hidden{{ end }}>{{ index (index . 0).title $lang | safeHTML }}</a>
             {{ end }}{{ end }}
@@ -43,6 +48,7 @@
       {{- $urls := slice -}}{{ range $faces }}{{ $urls = $urls | append .RelPermalink }}{{ end -}}
       {{ with index $faces 0 }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" data-faces="{{ delimit $urls " " }}" alt="" decoding="async">{{ end }}
     </div>
+    {{ end }}
   </header>
 
   <div class="w-search-row">
@@ -108,7 +114,7 @@
           {{ $entry := index $lib.terms . }}
           {{ $hasFig := or $entry.diagrams $entry.diagram $entry.exampleLink }}
           {{ $refs := index $lib.crosslinks.filters . }}
-          <li id="term-{{ . }}" data-domain="{{ $entry.domain }}" data-topic="{{ $entry.cat }}" data-collection="{{ index $refs 0 }}" data-codes="{{ index $refs 1 }}" data-search="{{ . }} {{ delimit $entry.aliases " " }}{{ with index $codes . }} {{ . }}{{ end }}"{{ if $entry.extra }} data-extra{{ end }}{{ if $hasFig }} data-fig{{ end }}{{ if $entry.stub }} data-stub{{ end }}>
+          <li id="term-{{ . }}" data-domain="{{ $entry.domain }}" data-topic="{{ $entry.cat }}" data-collection="{{ index $refs 0 }}" data-codes="{{ index $refs 1 }}" data-search="{{ . }} {{ delimit $entry.aliases " " }}{{ with $entry.keywords }} {{ delimit . " " }}{{ end }}{{ with index $codes . }} {{ . }}{{ end }}"{{ if $entry.extra }} data-extra{{ end }}{{ if $hasFig }} data-fig{{ end }}{{ if $entry.stub }} data-stub{{ end }}>
             <a href="/{{ $lang }}/wiki/{{ . }}/">
               <span>{{ index $entry.title $lang }}</span>
               <span lang="{{ $other }}">{{ index $entry.title $other }}</span>

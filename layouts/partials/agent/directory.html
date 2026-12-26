@@ -9,7 +9,8 @@
   {{- $terms := slice -}}
   {{- range $slug, $entry := $lib.terms -}}
     {{- $terms = $terms | append (dict "slug" $slug "title" $entry.title
-      "aliases" ($entry.aliases | default slice) "domain" $entry.domain "subject" $entry.cat
+      "aliases" ($entry.aliases | default slice) "keywords" ($entry.keywords | default slice)
+      "domain" $entry.domain "subject" $entry.cat
       "codes" ($entry.codes | default slice)
       "zh" (printf "agent/zh/wiki/%s.md" $slug | absURL)
       "en" (printf "agent/en/wiki/%s.md" $slug | absURL)) -}}

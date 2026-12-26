@@ -154,8 +154,8 @@ def notebook_index(lang, entries, plan, base, site_readers=False):
                        f"/agent/{lang}/notes/from-beta-to-conditional-expectation.md"),
             "- " + link("G7QF 的证明用到了什么？" if zh else "What does the proof of G7QF use?",
                        f"/agent/{lang}/geometry/read/G7QF.md"),
-            "- " + link("已知公平骰子的点数超过 3，掷出偶数的概率是多少？" if zh else
-                       "Given a fair die roll above 3, how likely is an even number?", f"/agent/{lang}/wiki/conditional-expectation.md"),
+            "- " + link("两个函数在哪些点取值相同？" if zh else
+                       "At which points do two functions agree?", f"/agent/{lang}/wiki/equalizer.md"),
             "- " + link("矩阵的迹为什么画成一个圈？" if zh else "Why draw a matrix trace as a loop?",
                        f"/{lang}/notes/from-trace-to-thh/#duality-and-categorical-trace"),
             "- " + link("COST 在田野笔记里有哪些线索？" if zh else "Where does COST occur in Fieldnotes?", f"/{lang}/fieldnotes/register/#COST"),

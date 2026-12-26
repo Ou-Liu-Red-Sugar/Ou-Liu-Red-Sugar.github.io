@@ -6,9 +6,11 @@ import json
 import re
 
 import catalog
+import crosslinks
 from catalog import here, repo, text
 from build import inline_math
 import wiki_diagrams
+import wiki_source
 
 languages = ("zh", "en")
 domains = {
@@ -44,31 +46,20 @@ pack = lambda z, e: dict(zh=z, en=e)
 pdfs = ["/papers/notes/" + v + ".pdf" for v in catalog.volumes]
 
 
-def parse_general_sources(raw_sources, slug):
-    out = []
-    if not raw_sources.strip():
-        return out
-    for item in filter(None, raw_sources.split("|")):
-        parts = [p.strip() for p in item.split("::")]
-        if len(parts) == 4:
-            col, url, lzh, len_ = parts
-            uzh = uen = url
-        elif len(parts) == 5:
-            col, uzh, uen, lzh, len_ = parts
-        else:
-            raise ValueError(f"Invalid general source in {slug}: {item}")
-        assert col in source_collections, (slug, col)
-        assert lzh and len_ and not re.search("[一-鿿]", len_), (slug, item)
-        out.append(dict(
-            col=col,
-            group=pack(*source_collections[col]),
-            url=pack(uzh, uen),
-            label=pack(lzh, len_),
-        ))
-    return out
+def references(doc):
+    for item in doc.meta.get("sources", []):
+        col = item["collection"]
+        assert col in source_collections, (doc.path, col)
+        assert not re.search("[一-鿿]", item["en"]), (doc.path, item)
+        yield dict(
+            col=col, group=pack(*source_collections[col]),
+            url=pack(item["url"], item.get("url_en", item["url"])),
+            label=pack(item["zh"], item["en"]),
+        )
 
 
-def senses(rows, pages):
+def senses(rows, pages, articles, preview=False):
+    """Resolve printed index keys to pages, in the order of the book catalog."""
     entries = {}
     sources = defaultdict(list)
     lookup = {(r["v"], r["anchor"]): r["t"] for r in rows}
@@ -76,64 +67,39 @@ def senses(rows, pages):
     for v in range(2):
         for item in catalog.glossary(v):
             sources[("I", "II")[v] + ":" + item["e"]].append(item)
-    for line in text(here / "senses.tsv").splitlines():
-        if not line or line.startswith("#"):
-            continue
-        columns = line.split("\t")
-        if len(columns) == 4:
-            columns.append("")
-        slug, z, e, keys, more = columns
-        assert re.fullmatch("[a-z0-9-]+", slug) and slug not in entries, slug
-        locs, aliases = {}, []
+    related = defaultdict(list)
+    for doc in articles:
+        slug, meta = doc.slug, doc.meta
+        locs = {}
+
         def add(v, p, t=""):
-            value = dict(v=v, p=p, f=pages[v][p - 1], tag=t, pdf=pdfs[v] + f"#page={p}")
-            locs[v, p, t] = value
-        for key in filter(None, keys.split("|")):
+            locs[v, p, t] = dict(v=v, p=p, f=pages[v][p - 1], tag=t, pdf=pdfs[v] + f"#page={p}")
+
+        for key in meta.get("glossary", []):
+            assert sources[key], (doc.path, "missing or exhausted glossary key", key)
             src = sources[key].pop(0)
-            aliases.extend([src["z"].split("，见")[0], src["e"]])
             add(src["v"], src["p"], lookup.get((src["v"], src["anchor"]), ""))
-        for t in more.split():
-            r = labels[t]
-            add(r["v"], r["p"], t)
-        assert locs, slug
-        aliases = list(dict.fromkeys(x for x in aliases if x not in (z, e)))
-        entries[slug] = dict(title=pack(z, e), aliases=aliases, locs=list(locs.values()), sources=[])
-    assert not any(sources.values())
+        for tag in meta.get("tags", []):
+            row = labels[tag]
+            add(row["v"], row["p"], tag)
+        aliases = meta.get("aliases", [])
+        entry = entries[slug] = dict(title=doc.title, aliases=aliases,
+                                      locs=list(locs.values()), sources=list(references(doc)))
+        if meta.get("references"):
+            entry["references"] = meta["references"]
+        if meta.get("keywords"):
+            entry["keywords"] = meta["keywords"]
+        if meta.get("redirect_from"):
+            entry["formerSlugs"] = meta["redirect_from"]
+        related[doc.title["zh"].split("（")[0]].append(slug)
 
-    general_path = here / "general_senses.tsv"
-    if general_path.exists():
-        for line in text(general_path).splitlines():
-            if not line or line.startswith("#"):
-                continue
-            columns = line.split("\t")
-            while len(columns) < 5:
-                columns.append("")
-            slug, z, e, raw_aliases, raw_sources = columns[:5]
-            assert re.fullmatch("[a-z0-9-]+", slug) and slug not in entries, slug
-            assert z and e and not re.search("[一-鿿]", e), (slug, z, e)
-            aliases = [a.strip() for a in raw_aliases.split("|") if a.strip() and a.strip() not in (z, e)]
-            aliases = list(dict.fromkeys(aliases))
-            gen_sources = parse_general_sources(raw_sources, slug)
-            entries[slug] = dict(title=pack(z, e), aliases=aliases, locs=[], sources=gen_sources)
-
+    if not preview:
+        assert not any(sources.values()), [key for key, values in sources.items() if values]
     for lang in languages:
         assert len({item["title"][lang] for item in entries.values()}) == len(entries)
-    related = defaultdict(list)
-    for slug, item in entries.items():
-        related[item["title"]["zh"].split("（")[0]].append(slug)
-    for item in entries.values():
-        item["other"] = []
-    for name, slugs in related.items():
-        if len(slugs) < 2:
-            continue
+    for slugs in related.values():
         for slug in slugs:
-            item = entries[slug]
-            item["other"] = [s for s in slugs if s != slug]
-            item["aliases"] = [a for a in item["aliases"] if a not in (name, item["title"]["en"].split(" (")[0])]
-    if "distinguished-square" in entries:
-        entries["distinguished-square"]["aliases"].extend(["区分方块", "Nisnevich 方形"])
-    if "a1-homotopy" in entries:
-        entries["a1-homotopy"]["aliases"].append("仿射直线同伦")
+            entries[slug]["other"] = [s for s in slugs if s != slug]
     return entries
 
 
@@ -157,7 +123,7 @@ def normalize_display_punct(s):
 INLINE_LINK_RE = re.compile(r"\[\[([a-z0-9][a-z0-9-]{2,})(?:\|([^\]\n]+))?\]\]")
 
 
-def format_inline(html_seg, lang="zh", titles=None):
+def format_inline(html_seg, lang="zh", titles=None, visible=None):
     # Prose has already been escaped. Keep literal code, explicit Wiki links,
     # and MathML (including its TeX annotation) out of the strong-emphasis pass.
     tokens = []
@@ -175,6 +141,9 @@ def format_inline(html_seg, lang="zh", titles=None):
         slug = m[1]
         raw_lbl = m[2].strip() if m[2] else escape(titles[slug][lang], quote=False)
         lbl = re.sub(r"\*\*([^*\n]+?)\*\*", r"<strong>\1</strong>", raw_lbl)
+        # Preserve the author's label, including any emphasis and inline math.
+        if visible is not None and slug not in visible:
+            return lbl
         token = (
             f'<a href="/{lang}/wiki/{slug}/" data-reference="wiki-{slug}" '
             f'data-no-preview aria-haspopup="dialog">{lbl}</a>'
@@ -188,7 +157,7 @@ def format_inline(html_seg, lang="zh", titles=None):
     return masked
 
 
-def format_blocks(raw_html, lang="zh", titles=None):
+def format_blocks(raw_html, lang="zh", titles=None, visible=None):
     out, items, list_kind = [], [], None
     def flush():
         nonlocal list_kind
@@ -199,11 +168,21 @@ def format_blocks(raw_html, lang="zh", titles=None):
             items.clear()
             list_kind = None
     for seg in raw_html.split("¶"):
-        seg = format_inline(seg.strip(), lang, titles)
+        seg = seg.strip()
+        if lang == "zh":
+            # A run-in list heading takes a period. Leave sentence endings alone.
+            seg = re.sub(r"^((?:•|\d+\.)\s*\*\*[^*¶]+?)(?:\*\*。|。\*\*)\s*(?=\S)", r"\1.** ", seg)
+        seg = format_inline(seg, lang, titles, visible)
         if not seg:
             continue
+        # A full-width space after a bold list label can hang outside the
+        # line box on phones. A word space collapses at the line break.
+        seg = re.sub(r"^((?:•|\d+\.)\s*<strong>.*?</strong>)\u3000", r"\1 ", seg, count=1, flags=re.S)
         m_ol = re.match(r"^(\d+)\.\s+(.*)$", seg, flags=re.S)
-        if seg.startswith("•"):
+        if seg == "[diagram]":
+            flush()
+            out.append("<!--wiki-diagram-->")
+        elif seg.startswith("•"):
             if list_kind == "ol":
                 flush()
             list_kind = "ul"
@@ -224,21 +203,27 @@ def format_blocks(raw_html, lang="zh", titles=None):
     return "".join(out)
 
 
-def read_pairs(path):
-    """A leading @ names the record. Each subsequent line holds a zh/en pair."""
-    raw = text(path)
-    parts = re.split(r"^@ ", raw, flags=re.M)
-    assert not parts[0].strip(), path
-    for section in parts[1:]:
-        first, *lines = section.strip().splitlines()
-        pairs = []
-        for line in lines:
-            zh, en = line.split("¦")
-            assert zh and en and not re.search("[一-鿿]", en), first
-            check_math_balance(zh, (first, line))
-            check_math_balance(en, (first, line))
-            pairs.append(pack(normalize_display_punct(zh), normalize_display_punct(en)))
-        yield first.split(), pairs
+def prepare_pair(pair, key):
+    assert pair["zh"] and pair["en"] and not re.search("[一-鿿]", pair["en"]), key
+    for lang in languages:
+        check_math_balance(pair[lang], (key, lang))
+        pair[lang] = normalize_display_punct(pair[lang])
+    return pair
+
+
+def check_links(key, parts, entries):
+    item = entries[key]
+    for part in parts:
+        assert not re.search(r"\[\[[a-z0-9][a-z0-9-]{2,}(?:\|[^\]\n]+)?\]\]s\b", part["en"]), (
+            key, "plural suffix outside [[...]] link", part["en"])
+        for lang in languages:
+            for match in INLINE_LINK_RE.finditer(part[lang]):
+                target = match[1]
+                assert target in entries and target != key, (key, "invalid inline link", target)
+                # An inline link needs a preview even for another sense of the
+                # same name. The page already deduplicates navigation links.
+                if target not in item["related"]:
+                    item["related"].append(target)
 
 
 def typeset_texts(items):
@@ -254,7 +239,7 @@ def typeset_texts(items):
             d[l] = parts[2 * i + j]
 
 
-def load_glossary(entries):
+def load_glossary(entries, visible):
     gpath = here / "glossary_codes.tsv"
     if not gpath.exists():
         return [], []
@@ -270,6 +255,8 @@ def load_glossary(entries):
         seen_ids.add(gid)
         assert kind in ("abbr", "std"), (no, kind)
         assert not slug or slug in entries, (no, gid, slug)
+        if slug and slug not in visible:
+            continue
         assert not re.search("[一-鿿]", full_en + " " + desc_en + " " + url_en), (no, gid)
         rx = re.compile(pattern)
         item = dict(
@@ -288,80 +275,70 @@ def load_glossary(entries):
     return items, compiled
 
 
-def build(preview=False):
+def build(preview=False, *, include_drafts=False):
     rows, pages, selected = catalog.assemble()
-    entries = senses(rows, pages)
+    manuscripts = wiki_source.load()
+    articles = wiki_source.for_readers(manuscripts, include_drafts=include_drafts or preview)
+    visible = {doc.slug for doc in articles}
+    # Resolve printed glossary positions and link labels against the full catalog.
+    # Only the selected manuscripts are typeset or exposed to the site.
+    catalog_docs = wiki_source.with_pending(manuscripts)
+    entries = senses(rows, pages, catalog_docs, preview=preview)
+    titles_map = {k: e["title"] for k, e in entries.items()}
     topics = defaultdict(list)
     snippets = []
-    seen = set()
     raw_blobs = {}
 
     def plain(s, lang="zh"):
+        s = s.replace("[diagram]", "")
         s = INLINE_LINK_RE.sub(lambda m: (m[2].strip() if m[2] else entries[m[1]]["title"][lang]), s)
         s = re.sub(r"`([^`\n]+)`", r"\1", s).replace("$", "").replace("**", "")
         s = re.sub(r"(?:^|¶)\s*(?:•|\d+\.)\s*", " ", s)
         return re.sub(r"\s+", " ", s.replace("¶", " ")).strip()
 
-    for file in sorted((here / "wiki").glob("*.txt")):
-        cat = file.stem
+    for doc in wiki_source.by_topic(articles):
+        key, cat = doc.slug, doc.topic
         assert cat in fields, cat
         dom = fields[cat][0]
-        for (key, *refs), body in read_pairs(file):
-            assert key not in seen and key not in refs and len(body) in (2, 5), (key, len(body))
-            assert refs and len(refs) == len(set(refs)) and all(k in entries for k in refs), (key, refs)
-            entry = entries[key]
-            for p in body:
-                assert not re.search(r"\[\[[a-z0-9][a-z0-9-]{2,}(?:\|[^\]\n]+)?\]\]s\b", p["en"]), (key, "plural suffix outside [[...]] link", p["en"])
-                for l in languages:
-                    for m in INLINE_LINK_RE.finditer(p[l]):
-                        target = m[1]
-                        assert target in entries and target != key, (key, "invalid inline link", target)
-                        if target not in refs and target not in entry["other"]:
-                            refs.append(target)
-            raw_blobs[key] = " ".join(
-                [entry["title"]["zh"], entry["title"]["en"], *entry["aliases"], *(p["zh"] + " " + p["en"] for p in body)]
-            )
-            is_stub = len(body) == 2
-            entry.update(cat=cat, domain=dom, stub=is_stub, related=refs, body=body, extra=[], uses=[], codes=[])
-            entry["lead"] = {l: plain(body[0][l], l) for l in languages}
-            entry["text"] = {
-                l: " ".join([*entry["title"].values(), *entry["aliases"], *(plain(p[l], l) for p in body)])
-                for l in languages
-            }
-            topics[cat].append(key)
-            snippets.extend(body)
-            seen.add(key)
-    missing = set(entries) - seen
-    if missing:
-        assert preview, f"Missing {len(missing)} senses: {sorted(missing)[:10]}"
-        for key in missing:
-            del entries[key]
-        for item in entries.values():
-            item["related"] = [t for t in item["related"] if t in entries]
-            item["other"] = [t for t in item["other"] if t in entries]
+        entry = entries[key]
+        refs = list(doc.meta["related"])
+        assert key not in refs and all(k in entries for k in refs), (doc.path, refs)
+        content = [prepare_pair(pair, key) for pair in doc.sections.values()]
+        no_intro = "0" not in doc.sections
+        is_stub = "2" not in doc.sections
+        assert dom == "math" or not (no_intro or "characterization" in doc.sections), doc.path
+        assert not (is_stub and doc.extras), f"Expand {key} before adding supplements"
+        if doc.primary_heading != wiki_source.SECTIONS["1"]:
+            entry["primaryHeading"] = pack(*doc.primary_heading)
+        if "characterization" in doc.sections:
+            entry["characterization"] = doc.sections["characterization"]
+        # Slots 0–4 are stable even without an introduction. The characterization
+        # and the supplements are separate from the numbered sections.
+        sections = [doc.sections.get(str(i), pack("", "")) for i in range(2 if is_stub else 5)]
+        entry.update(cat=cat, domain=dom, stub=is_stub, related=refs, body=sections, extra=doc.extras, uses=[], codes=[])
+        check_links(key, content, entries)
+        entry["lead"] = {
+            l: plain(content[0][l].split("¶", 1)[0] if dom == "math" else content[0][l], l)
+            for l in languages
+        }
+        names = [*entry["title"].values(), *entry["aliases"], *entry.get("keywords", [])]
+        entry["text"] = {l: " ".join([*names, *(plain(p[l], l) for p in content)]) for l in languages}
+        raw_blobs[key] = " ".join([*names, *(p["zh"] + " " + p["en"] for p in content)])
+        topics[cat].append(key)
+        snippets.extend(content)
+        for extra in doc.extras:
+            parts = [prepare_pair(pair, key) for pair in [extra["title"], *extra["body"]]]
+            check_links(key, extra["body"], entries)
+            for lang in languages:
+                entry["text"][lang] += " " + " ".join(plain(p[lang], lang) for p in parts)
+            raw_blobs[key] += " " + " ".join(p["zh"] + " " + p["en"] for p in parts)
+            snippets.extend(parts)
 
-    for path in sorted((here / "supplements").glob("*.txt")):
-        for (key,), body in read_pairs(path):
-            if preview and key in missing:
-                continue
-            entry = entries[key]
-            assert not entry["stub"], f"Stub entry {key} cannot carry supplements until expanded"
-            assert 2 <= len(body), key
-            entry["extra"].append(dict(title=body[0], body=body[1:]))
-            for p in body[1:]:
-                assert not re.search(r"\[\[[a-z0-9][a-z0-9-]{2,}(?:\|[^\]\n]+)?\]\]s\b", p["en"]), (key, "plural suffix outside [[...]] link", p["en"])
-                for l in languages:
-                    for m in INLINE_LINK_RE.finditer(p[l]):
-                        target = m[1]
-                        assert target in entries and target != key, (key, "invalid inline link", target)
-                        if target not in entry["related"] and target not in entry["other"]:
-                            entry["related"].append(target)
-            for l in languages:
-                entry["text"][l] += " " + " ".join(plain(p[l], l) for p in body)
-            raw_blobs[key] += " " + " ".join(p["zh"] + " " + p["en"] for p in body)
-            snippets.extend(body)
-    glossary_items, compiled_glossary = load_glossary(entries)
+    glossary_items, compiled_glossary = load_glossary(entries, visible)
+    entries = {key: e for key, e in entries.items() if key in visible}
     for key, entry in entries.items():
+        for field in ("related", "other"):
+            entry[field] = [slug for slug in entry[field] if slug in visible]
         if entry["domain"] in ("investing", "accounting") and compiled_glossary:
             blob = raw_blobs.get(key, "")
             hits = []
@@ -374,53 +351,60 @@ def build(preview=False):
             hits.sort()
             entry["codes"] = [gid for _, _, gid in hits]
     diagrams = set()
-    for line in text(here / "illustrations.txt").splitlines():
-        if not line or line.startswith("#"):
-            continue
-        key, diagram, section, *prompt = line.split(maxsplit=3)
-        if preview and key in missing:
-            continue
-        assert diagram.isidentifier() and section in ("0", "1", "2", "3") and "diagram" not in entries[key], key
-        assert diagram not in diagrams, f"Link to the first example instead of repeating {diagram}"
-        diagrams.add(diagram)
-        entries[key].update(diagram=diagram, section=int(section))
-        if prompt:
-            question = pack(*prompt[0].split("¦"))
-            entries[key]["prompt"] = question
-            snippets.append(question)
-    for line in text(here / "examples.txt").splitlines():
-        if not line or line.startswith("#"):
-            continue
-        key, target, state, words = line.split(maxsplit=3)
-        if preview and (key in missing or target in missing):
-            continue
-        assert target != key and state.split(".")[0] == entries[target]["diagram"], line
-        assert re.fullmatch(r"[a-z]+(?:\.-?\d+)+", state) and "exampleLink" not in entries[key]
-        caption = pack(*words.split("¦"))
-        entries[key]["exampleLink"] = dict(target=target, state=state, caption=caption)
-        snippets.append(caption)
-    wiki_diagrams.compile_all()
-    diagram_captions = wiki_diagrams.load_for_library(entries, preview)
+    for doc in articles:
+        spec = doc.meta.get("illustration")
+        if spec:
+            model = spec["model"]
+            assert model.isidentifier() and model not in diagrams, (doc.path, model)
+            diagrams.add(model)
+            entry = entries[doc.slug]
+            entry.update(diagram=model, section=spec["section"])
+            if "zh" in spec:
+                entry["prompt"] = prepare_pair(pack(spec["zh"], spec["en"]), doc.slug)
+                snippets.append(entry["prompt"])
+    for doc in articles:
+        link = doc.meta.get("example")
+        if link:
+            target, state = link["target"], link["state"]
+            assert target in titles_map, doc.path
+            if target not in visible:
+                continue
+            assert target != doc.slug and state.split(".")[0] == entries[target]["diagram"], doc.path
+            assert re.fullmatch(r"[a-z]+(?:\.-?\d+)+", state), doc.path
+            caption = prepare_pair(pack(link["zh"], link["en"]), doc.slug)
+            entries[doc.slug]["exampleLink"] = dict(target=target, state=state, caption=caption)
+            snippets.append(caption)
+    figures = wiki_diagrams.compile_all(articles=articles)
+    diagram_captions = wiki_diagrams.load_for_library(entries, figures)
     snippets.extend(diagram_captions)
+    for key, entry in entries.items():
+        sections = {str(i): [part] for i, part in enumerate(entry["body"])}
+        if "characterization" in entry:
+            sections["characterization"] = [entry["characterization"]]
+        sections.update({f"extra-{i}": part["body"] for i, part in enumerate(entry["extra"], 1)})
+        for slot, parts in sections.items():
+            for lang in languages:
+                raw = "¶".join(part[lang] for part in parts)
+                markers = raw.count("[diagram]")
+                if markers:
+                    assert markers == raw.split("¶").count("[diagram]"), (key, slot, lang, "diagram must be a separate paragraph")
+                    figures = entry["diagrams"].get(slot, [])
+                    assert figures, (key, slot, lang, "missing diagram")
+                    assert markers == 1 or markers == len(figures), (key, slot, lang, markers, "markers for", len(figures), "figures")
     book_terms = defaultdict(list)
     for key, entry in entries.items():
         for loc in entry["locs"]:
             if loc["tag"]:
                 book_terms[loc["tag"]].append(key)
-    if (here / "uses.txt").exists():
-        for (t, key, *steps), body in read_pairs(here / "uses.txt"):
-            if preview and key in missing:
-                continue
-            assert t in selected and len(body) == 1, (t, key)
-            assert len(steps) <= 1, (t, key)
-            step = int(steps[0]) if steps else 0
-            assert step > 0 or not steps, (t, key, step)
-            entry = entries[key]
-            assert all(x["tag"] != t for x in entry["uses"]), (t, key)
-            entry["uses"].append(dict(tag=t, note=body[0], step=step))
-            if key not in book_terms[t]:
-                book_terms[t].append(key)
-            snippets.extend(body)
+    uses = [(n, doc.slug, tag, step, note) for doc in articles for n, tag, step, note in doc.uses]
+    for _, key, tag, step, note in sorted(uses, key=lambda item: item[0]):
+        assert tag in selected, (tag, key)
+        entry = entries[key]
+        assert all(x["tag"] != tag for x in entry["uses"]), (tag, key)
+        entry["uses"].append(dict(tag=tag, note=prepare_pair(note, key), step=step))
+        if key not in book_terms[tag]:
+            book_terms[tag].append(key)
+        snippets.append(note)
     tags = {}
     chapters = []
     for row in rows:
@@ -443,16 +427,24 @@ def build(preview=False):
     for cap in diagram_captions:
         for l in languages:
             cap[l] = inline_punct.sub(r'<span class="m-atom">\1\2</span>', cap[l])
-    titles_map = {k: e["title"] for k, e in entries.items()}
     for entry in entries.values():
         parts = entry["body"] + [p for extra in entry["extra"] for p in extra["body"]]
+        # A book application may contain prose on both sides of a display.
+        # Render its paragraphs and equations as sibling blocks in both readers.
+        parts.extend(use["note"] for use in entry["uses"])
+        if "characterization" in entry:
+            parts.append(entry["characterization"])
         for part in parts:
             for l in languages:
                 part[l] = inline_punct.sub(r'<span class="m-atom">\1\2</span>', part[l])
-                part[l] = format_blocks(part[l], l, titles_map)
+                part[l] = format_blocks(part[l], l, titles_map, visible)
+    # Another author may save a manuscript while TeX is running. Resolve the
+    # reading links from the same parsed articles before writing any index.
+    if not preview:
+        navigation = crosslinks.encode(crosslinks.compile_links(catalog_docs, entries))
     output = repo / "data" / "anima"
     output.mkdir(exist_ok=True, parents=True)
-    if glossary_items:
+    if glossary_items or not preview:
         (output / "glossary.json").write_text(
             json.dumps(glossary_items, ensure_ascii=False, indent=2) + "\n",
             encoding="utf8",
@@ -477,6 +469,7 @@ def build(preview=False):
                 fields=dfields,
             ))
     save("index", dict(
+        sourceHash=wiki_source.digest(articles),
         order=list(tags),
         chapters=chapters,
         expanded=[k for k, e in entries.items() if e["extra"]],
@@ -489,11 +482,15 @@ def build(preview=False):
         ],
         kinds={k: pack(*v) for k, v in catalog.kinds.items() if any(r["k"] == k for r in rows)},
     ))
-    print(len(tags), "Tags,", len(seen), "bilingual senses,", len(domain_list), "domains,", len(snippets), "text pairs")
+    if not preview:
+        crosslinks.OUT.write_text(navigation, encoding="utf8", newline="\n")
+    print(len(tags), "Tags,", len(articles), "of", len(manuscripts), "bilingual senses,", len(domain_list), "domains,", len(snippets), "text pairs")
     return entries
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--preview", action="store_true", help="Local check while editing incomplete entries.")
-    build(parser.parse_args().preview)
+    parser.add_argument("--preview", action="store_true", help="Allow unmatched printed glossary keys in a local draft.")
+    parser.add_argument("--include-drafts", action="store_true", help="Include all manuscripts for an isolated editorial build.")
+    args = parser.parse_args()
+    build(args.preview, include_drafts=args.include_drafts)

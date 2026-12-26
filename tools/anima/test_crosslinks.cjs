@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const { chromium, webkit } = require("playwright-core");
 const { open, origin, chrome } = require("./test_reader.cjs");
 const { filters, glossaries, book, sources } = require("../../data/anima/crosslinks.json");
+const terms = require("../../data/anima/terms.json");
 const wk = process.argv.includes("--webkit");
 const errors = [];
 const geometry = "/zh/notes/anima-of-geometry/";
@@ -38,7 +39,14 @@ async function toWiki(page, slug, preview = true) {
     await jump.click();
   }
   await page.locator(".m-return:visible").waitFor();
-  assert(new URL(page.url()).pathname.endsWith("/wiki/" + slug + "/"));
+  const cleanUrl = new URL(page.url());
+  assert(cleanUrl.pathname.endsWith("/wiki/" + slug + "/"));
+  assert.equal(cleanUrl.search, "");
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), origin + cleanUrl.pathname);
+  assert(await page.evaluate(() =>
+    [...document.querySelectorAll("[data-next], .m-text a[data-reference], [data-translate], .masthead-language")]
+      .every(a => !new URL(a.href).searchParams.has("from"))
+  ));
   await layout(page);
 }
 
@@ -47,16 +55,17 @@ async function previewMath(page) {
   // to verify that plain definitions never load the formula module.
   await visit(page, "/zh/notebook/revenue-collections-working-capital/");
   const preview = page.locator("#reference-content .m-preview");
-  await lookup(page, "revenue-recognition");
+  await lookup(page, terms["revenue-recognition"] ? "revenue-recognition" : "accrual-accounting");
   await preview.waitFor();
   assert.equal(await preview.locator("math").count(), 0);
   assert.equal(await page.evaluate(() => performance.getEntriesByType("resource")
     .some(r => r.name.includes("/notebook/anima-type.js"))), false);
   await page.locator("#reference-close").click();
 
-  // Exercise both the first import and a replacement preview on the same page.
-  await visit(page, "/zh/notebook/profit-capex-cash/");
-  for (const slug of ["invested-capital", "free-cash-flow", "ebit"]) {
+  // Switch from prose to formulas in the first note, then replace a
+  // formula preview with another one in the second note.
+  for (const slug of ["working-capital", "free-cash-flow", terms.ebit ? "ebit" : "invested-capital"]) {
+    if (slug === "free-cash-flow") await visit(page, "/zh/notebook/profit-capex-cash/");
     await lookup(page, slug);
     await preview.locator(".formula.a-measured").first().waitFor();
     await page.evaluate(() => document.fonts.ready);
@@ -67,21 +76,32 @@ async function previewMath(page) {
         original: tex(source), actual: tex(root),
         overflow: [root, ...root.querySelectorAll(".formula,.line-math,.m-atom")].some(el =>
           el.classList.contains("w-wide") || el.scrollWidth > el.clientWidth + 1),
-        reflow: !!root.querySelector(".formula.a-reflowed mtable"),
+        formulasFit: [...root.querySelectorAll(".formula")].every(line =>
+          line.classList.contains("a-reflowed") ? !!line.querySelector("mtable") :
+            line.querySelector("math").getBoundingClientRect().width <= line.clientWidth + 1),
         outside: [...document.querySelectorAll(".a-measured")].some(el => !root.contains(el))
       };
     }, slug);
     assert(check.original.length && !check.overflow && !check.outside, slug);
     assert.deepEqual(check.actual, check.original);
-    if (slug === "invested-capital") assert(check.reflow, slug);
+    assert(check.formulasFit, slug);
     await layout(page);
     await page.locator("#reference-close").click();
   }
 
   await visit(page, "/zh/notes/stochastic-processes-financial-markets/");
-  await lookup(page, "filtration-and-stopping-time");
+  const filtration = !!terms["filtration-and-stopping-time"];
+  await lookup(page, filtration ? "filtration-and-stopping-time" : "lebesgue-integral");
   await preview.locator(".formula.a-measured").first().waitFor();
-  const atom = preview.locator(".m-atom").filter({hasText: "s\\le t\\implies"});
+  assert.ok((await preview.locator("annotation").allTextContents()).includes(filtration ? "s\\le t" : "(X,\\mathcal F,\\mu)"));
+  await page.locator("#reference-close").click();
+  if (!terms["credit-spread-and-repo-funding"]) {
+    assert.equal(await page.locator('[data-lookup-slug="credit-spread-and-repo-funding"]').count(), 0);
+    return;
+  }
+  await lookup(page, "credit-spread-and-repo-funding");
+  const atom = preview.locator(".m-atom").filter({hasText: "0<h<1"});
+  await atom.waitFor();
   assert.match(await atom.textContent(), /^[（(].+[）)]/s);
   assert.equal(await atom.evaluate(el => el.getClientRects().length), 1);
 }
@@ -93,6 +113,7 @@ async function checkReturn(page, target, end = false) {
   await page.locator(end ? ".w-end a" : ".m-return").click();
   await page.waitForURL(origin + target);
   await page.evaluate(() => document.fonts.ready);
+  assert.equal(await page.evaluate(() => sessionStorage.getItem("wiki.return")), null);
   await layout(page);
 }
 
@@ -102,20 +123,22 @@ async function inlineNote(page) {
   const lang = page.viewportSize().width < 700 ? "zh" : "en";
   const note = "/" + lang + "/notes/from-trace-to-thh/";
   await visit(page, note);
-  const link = page.locator(".post-content #term-span");
-  assert.equal(await page.locator('[data-ref="wiki-span"]').count(), 1);
+  const slug = terms.span ? "span" : "anima";
+  const link = page.locator(".post-content #term-" + slug);
+  assert.equal(await page.locator('[data-ref="wiki-' + slug + '"]').count(), 1);
+  if (!terms.span) assert.equal(await page.locator("#term-span,[data-ref=wiki-span]").count(), 0);
   await link.click();
   const entry = page.locator("#reference-content .reference-open");
   await entry.waitFor();
   assert.equal(await page.locator("#reference-content .m-preview").count(), 1);
   await entry.click();
   await page.locator(".m-return:visible").waitFor();
-  assert.equal(new URL(page.url()).pathname, "/" + lang + "/wiki/span/");
-  await checkReturn(page, note + "#term-span");
-  await page.waitForFunction(() => {
-    const rect = document.getElementById("term-span").getBoundingClientRect();
+  assert.equal(new URL(page.url()).pathname, "/" + lang + "/wiki/" + slug + "/");
+  await checkReturn(page, note + "#term-" + slug);
+  await page.waitForFunction(slug => {
+    const rect = document.getElementById("term-" + slug).getBoundingClientRect();
     return rect.top >= 0 && rect.bottom <= innerHeight && rect.width > 0;
-  });
+  }, slug);
 }
 
 async function reading(page) {
@@ -144,12 +167,18 @@ async function reading(page) {
   await page.keyboard.press("Enter");
   await page.locator(".m-return:visible").waitFor();
   await checkReturn(page, nb + "#nb-e07-roic");
+  // After returning, an independent visit to Wiki must not inherit the old origin.
+  await visit(page, "/zh/wiki/roic/");
+  await page.locator(".w-end:visible").waitFor();
+  assert(await page.locator(".m-return").isHidden());
 
   for (const [slug, href] of [
     ["double-entry-bookkeeping", sources["double-entry-bookkeeping"].find(x=>x.includes("#ac-02-"))],
-    ["affine-scheme", "/en/notes/from-equations-to-quasi-coherent-modules/#affine-schemes"],
+    terms["affine-scheme"] ? ["affine-scheme", "/en/notes/from-equations-to-quasi-coherent-modules/#affine-schemes"]
+      : ["faithfully-flat", "/en/notes/sheaf-cohomology-as-sheafification/#faithfully-flat-descent"],
     ["accessible-category", book["accessible-category"][0]],
-    ["affine-scheme", geometry + "tag/G6PV/#G6PV"],
+    terms["affine-scheme"] ? ["affine-scheme", geometry + "tag/G6PV/#G6PV"]
+      : ["residue-field", geometry + "tag/GRNN/#GRNN"],
   ]) {
     await visit(page, href.split("#")[0]);
     await toWiki(page, slug);
@@ -162,9 +191,11 @@ async function reading(page) {
   }
   const landing = "/zh/notes/stochastic-processes-financial-markets/";
   await visit(page, landing);
-  assert.equal(await page.locator("#wiki-ito-lemma .wk-page").getAttribute("href"), "/learning/stochastic.pdf#page=112");
-  await toWiki(page, "ito-lemma");
-  await checkReturn(page, landing + "#wiki-ito-lemma");
+  const [name,num] = terms["ito-lemma"] ? ["ito-lemma",112] : ["sigma-algebra-and-measurable-space",9];
+  const pages = await page.locator("#wiki-" + name + " .wk-page").evaluateAll(links => links.map(a => a.getAttribute("href")));
+  assert.equal(pages.filter(href => href === "/learning/stochastic.pdf#page=" + num).length, 1);
+  await toWiki(page, name);
+  await checkReturn(page, landing + "#wiki-" + name);
 }
 
 async function fieldnotes(page) {
@@ -198,7 +229,7 @@ async function glossary(page) {
     const path = geometry + id.replace("-", "/") + "/";
     await visit(page, path);
     const rows = page.locator(".b-gloss .wk-gloss-link");
-    assert.deepEqual(await rows.evaluateAll(list => list.map(a => a.dataset.lookupSlug)), names);
+    assert.deepEqual(await rows.evaluateAll(list => list.map(a => a.dataset.lookupSlug)), names.filter(Boolean));
     await layout(page);
     if (id !== "i-terms") continue;
     const input = page.locator("[data-term-filter]");
@@ -229,7 +260,9 @@ async function directory(page) {
   assert.equal(await select.inputValue(), "fieldnotes");
   assert.equal(await page.locator(".m-terms li:visible").getAttribute("id"), "term-lease-accounting");
   await page.locator("[data-reset]").click();
-  for (const code of ["NB-E07", "AC-02", "G6PV", "UI"]) {
+  // An identifier with no entries is an ordinary substring, e.g. "ui" in "equity".
+  const codes = new Set(Object.values(filters).flatMap(item=>item[1].split(" ")));
+  for (const code of ["NB-E07", "AC-02", "G6PV", "GRNN", "UI", "MSFT"].filter(c=>codes.has(c))) {
     await page.locator("input[name=q]").fill(code.toLowerCase());
     const expected = Object.keys(filters).filter(slug => filters[slug][1].split(" ").includes(code));
     const actual = await page.locator(".m-terms li:visible").evaluateAll(items => items.map(li => li.id.slice(5)));

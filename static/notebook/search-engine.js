@@ -244,6 +244,7 @@ function indexTitles(rows) {
   return rows.map(term => ({
     ...term,
     names: [term.zh, term.en, ...term.aliases].map(titleKey),
+    queryTerms: (term.keywords || []).map(titleKey),
     glossaryKeys: glossaryKeys(term.glossary),
   }));
 }
@@ -414,6 +415,10 @@ export async function loadSearchWorkspace(language = 'all') {
       const aliases = Array.isArray(doc.aliases) ? [...doc.aliases] : [];
       if (doc.kind === 'wiki') {
         doc.wikiAliases = aliases.map(normalize);
+        if (doc.keywords) {
+          doc.wikiKeywords = doc.keywords.map(normalize);
+          aliases.push(...doc.keywords);
+        }
         if (doc.translation) {
           doc.pairedTitle = normalize(doc.translation);
           aliases.push(doc.translation);
@@ -474,13 +479,15 @@ export function scoreDocument(doc, rawQuery) {
       if (section) return { score: 145, matchType: 'heading', matchedHeading: section, highlights: [cleaned] };
     }
   }
-  if (doc.kind === 'wiki' && (doc._title === cleaned || doc.pairedTitle === cleaned)) {
-    return { score: doc._title === cleaned ? 180 : 170, matchType: 'exact', matchedHeading: null, highlights: [cleaned] };
-  }
   if (doc.kind === 'wiki') {
-    const score = glossaryScore(doc.glossaryKeys, rawQuery);
-    if (score || doc.wikiAliases?.includes(cleaned)) {
-      return { score: score || 155, matchType: 'exact', matchedHeading: null, highlights: [cleaned] };
+    const exact = doc._title === cleaned ? 180 : doc.pairedTitle === cleaned ? 170 :
+      glossaryScore(doc.glossaryKeys, rawQuery) ||
+      (doc.wikiAliases?.includes(cleaned) ? 155 : doc.wikiKeywords?.includes(cleaned) ? 92 : 0);
+    if (exact) {
+      // Partial matches below accumulate a score for every word. Use the
+      // same scale for full matches. Related keywords rank below title prefixes.
+      const score = exact * cleaned.split(/\s+/).length;
+      return { score, matchType: 'exact', matchedHeading: null, highlights: [cleaned] };
     }
   }
   // Support explicit node filter syntax: "node:D" or "#D"
@@ -1260,7 +1267,8 @@ export function mountSearchUI(root, options = {}) {
     if (!langs.length) return hits;
     for (const term of titles) {
       const code = glossaryScore(term.glossaryKeys, query);
-      if (!code && !term.names.some(name => name.includes(key))) continue;
+      if (!code && !term.names.some(name => name.includes(key)) &&
+          !term.queryTerms.some(word => word.includes(key))) continue;
       for (const language of langs) {
         const ref = nearby.get(term.slug);
         const doc = {
@@ -1269,7 +1277,8 @@ export function mountSearchUI(root, options = {}) {
           url: '/' + language + '/wiki/' + term.slug + '/' + (ref?.search || ''),
         };
         const title = titleKey(doc.title);
-        const score = title === key ? 180 : code || (term.names.includes(key) ? 155 : title.startsWith(key) ? 105 : 62);
+        const score = title === key ? 180 : code || (term.names.includes(key) ? 155 :
+          title.startsWith(key) ? 105 : term.queryTerms.includes(key) ? 92 : 62);
         hits.push({doc, score, highlights: [query]});
       }
     }

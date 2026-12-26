@@ -152,7 +152,15 @@ html body.notebook-app:has(.m-wiki) .w-front h1 {font:600 clamp(2.6rem,4.8vw,3.6
 .w-front h1 {display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
 .w-front h1 i {font-weight:500;font-style:italic;letter-spacing:-.045em;color:var(--accent)}
 .w-front h1 span {font:600 1.12rem/1.45 var(--serif);color:var(--ink-soft);letter-spacing:.035em}
-.w-front nav {margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font:500 .865rem/1.5 var(--sans)}
+.m-library .w-status-note {
+  margin-top:10px;font:450 .84rem/1.55 var(--sans);color:var(--muted);
+  display:flex;align-items:baseline;gap:7px;max-width:52em;
+}
+.m-library .w-status-note::before {
+  content:"";flex:none;width:6px;height:6px;border-radius:50%;
+  background:var(--fine);transform:translateY(-.12em);opacity:.82;
+}
+.w-front nav {margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font:500 .865rem/1.5 var(--sans)}
 .w-front nav a {display:inline-flex;align-items:center;gap:4px;min-height:30px;color:var(--muted)}
 .w-front nav a:hover {color:var(--accent)}
 .w-search-row {
@@ -340,11 +348,11 @@ html[lang^=en] .m-entry .m-text {font:400 1.15rem/1.74 var(--serif)}
 .w-part {display:block;margin-top:26px}
 .w-part>div {min-width:0}
 .w-part p+p,.m-preview p+p,.a-cited p+p {margin-top:.74em}
-.m-entry .w-part:first-child {
+.m-entry .w-part[id=intro] {
   color:var(--ink);font:500 1.18rem/1.82 var(--serif);
   margin:0 0 24px;padding-bottom:20px;border-bottom:1px solid var(--rule);
 }
-html[lang^=en] .m-entry .w-part:first-child {font-size:1.28rem;line-height:1.58}
+html[lang^=en] .m-entry .w-part[id=intro] {font-size:1.28rem;line-height:1.58}
 
 .w-part h2 {
   display:flex;align-items:center;gap:8px;color:var(--fine);
@@ -420,12 +428,15 @@ html[lang^=en] .w-part h2 {font-size:.94rem;font-weight:620;text-transform:upper
 .w-cite-tools {display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;margin-top:4px;padding-top:4px;border-top:1px dashed var(--rule)}
 .w-cite-tools a {color:var(--ink-soft);font:500 .78rem/1.5 var(--mono)}
 .m-cite .w-src-group,.m-cite [data-book-passage] small {font:500 .75rem/1.4 var(--sans);color:var(--muted)}
-.m-uses p {
+.m-use {
   padding:9px 12px;background:var(--surface);border:1px solid var(--rule);
   border-left:2.5px solid var(--fine);border-radius:8px;color:var(--ink-soft);font-size:.88rem;line-height:1.68;
 }
-.m-uses p a {font-weight:560;white-space:nowrap}
-.m-uses p+p {margin-top:10px}
+.m-use p {margin:0}
+.m-use p+p {margin-top:.6em}
+.m-use>p:first-child>a:first-child {font-weight:560;white-space:nowrap}
+.m-use+.m-use {margin-top:10px}
+.m-library .m-use .formula {margin:.45em 0;padding:0}
 .w-chips {display:flex;flex-wrap:wrap;gap:7px;width:100%}
 .w-margin .m-related {display:block}
 .w-margin .m-related a {
@@ -492,6 +503,13 @@ html[lang^=en] .w-part h2 {font-size:.94rem;font-weight:620;text-transform:upper
     padding:8px 0 10px;margin:0 0 18px;border-block:1px solid var(--rule);
   }
   .w-jumps::-webkit-scrollbar {display:none}
+  .w-jumps:has(a[href="#characterization"]) {
+    display:grid;grid-template-columns:repeat(3,auto);overflow-x:visible;
+  }
+  .w-jumps:has(a[href="#characterization"]) a {justify-content:center}
+  @media (max-width:410px) {
+    html[lang^=en] .w-jumps:has(a[href="#characterization"]) {grid-template-columns:repeat(2,1fr)}
+  }
   .w-jumps a {
     flex:none;display:inline-flex;align-items:center;min-height:31px;padding:3px 11px;
     border-radius:999px;background:var(--surface);border:1px solid var(--rule-strong);
@@ -544,7 +562,7 @@ html[lang^=en] .w-part h2 {font-size:.94rem;font-weight:620;text-transform:upper
   .m-entry .w-title h1 {font-size:1.92rem}
   .m-entry .w-title p {font-size:1.08rem}
   .m-entry .m-title .m-return {order:3;flex-basis:100%;min-height:30px}
-  .m-entry .w-part:first-child {font-size:1.08rem;margin-bottom:18px;padding-bottom:16px}
+  .m-entry .w-part[id=intro] {font-size:1.08rem;margin-bottom:18px;padding-bottom:16px}
   .w-part.w-def {padding:13px 14px 15px;border-radius:10px}
   /* A display below a list label can use the label's gutter. Keep the
      prose and numbering in place, and stay inside the definition card. */
@@ -558,7 +576,7 @@ html[lang^=en] .w-part h2 {font-size:.94rem;font-weight:620;text-transform:upper
   .m-aside {padding:2px 12px}
   .m-entry .m-text {font-size:1.02rem;line-height:1.88}
   html[lang^=en] .m-entry .m-text {font-size:1.09rem;line-height:1.68}
-  html[lang^=en] .m-entry .w-part:first-child {font-size:1.18rem}
+  html[lang^=en] .m-entry .w-part[id=intro] {font-size:1.18rem}
   .m-loc {grid-template-columns:1fr}
 }
 

@@ -1,6 +1,6 @@
 {{- /* Input is Hugo-rendered article content (before minification), never an
        entire page. Convert links and TeX before dropping presentational markup. */ -}}
-{{- $s := replace (string .html) "\r" "" -}}
+{{- $s := replace (partial "wiki/filter-links.html" .html) "\r" "" -}}
 {{- $page := .url -}}
 {{- $zh := eq .lang "zh" -}}
 {{- /* The plotted labels and axes are not a data table. Read the initial

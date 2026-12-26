@@ -1,0 +1,22 @@
+{{- /* Ordinary Markdown links and the older book vocabulary menus predate
+       the Wiki shortcode. Leave prose intact, but drop unavailable actions. */ -}}
+{{- $body := string . -}}
+{{- if in $body "/wiki/" -}}
+  {{- range findRESubmatch `(?s)<nav class="(?:b-vocab|a-terms)"[^>]*>.*?</nav>` $body -}}
+    {{- $original := index . 0 -}}
+    {{- $menu := $original -}}
+    {{- range findRESubmatch `(?s)<a [^>]*href="/(?:zh|en)/wiki/([a-z0-9-]+)/(?:[?#][^"]*)?"[^>]*>.*?</a>` $original -}}
+      {{- if not (index site.Data.anima.terms (index . 1)) -}}
+        {{- $menu = replace $menu (index . 0) "" -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if not (findRE `/wiki/[a-z0-9-]+/` $menu 1) }}{{ $menu = "" }}{{ end -}}
+    {{- $body = replace $body $original $menu -}}
+  {{- end -}}
+  {{- range findRESubmatch `(?s)<a [^>]*href="/(?:zh|en)/wiki/([a-z0-9-]+)/(?:[?#][^"]*)?"[^>]*>(.*?)</a>` $body -}}
+    {{- if not (index site.Data.anima.terms (index . 1)) -}}
+      {{- $body = replace $body (index . 0) (index . 2) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $body -}}

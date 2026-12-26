@@ -1,9 +1,0 @@
-# One home per illustration. A bilingual question makes the example opt-in.
-# slug model section [Chinese question¦English question]
-tangent-space tangents 2
-blowup blowup 2
-projective-closure projective 2
-affine-scheme solutions 2 换到对偶数环上，原点附近为什么会多出四个解？¦Why do four more solutions appear near the origin over the dual numbers?
-descent-datum descent 2 只验零向量，能发现换基系数写错了吗？¦Can testing only the zero vector reveal a wrong change-of-basis factor?
-faithfully-flat residues 2 哪两片开集合在一起能唯一还原原来的余数？¦Which two open pieces together uniquely recover the original residue?
-global-sections twists 3 换一个线丛，整体截面空间的维数怎样变化？¦How does changing the line bundle change the dimension of its global sections?

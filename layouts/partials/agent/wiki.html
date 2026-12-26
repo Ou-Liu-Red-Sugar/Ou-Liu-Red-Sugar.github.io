@@ -5,23 +5,28 @@
 {{- $lib := site.Data.anima -}}
 {{- $entry := index $lib.terms $slug -}}
 {{- $url := .Permalink -}}
-{{- $names := cond $zh (slice "引言" "定义" "例子" "性质" "关联") (slice "Introduction" "Definition" "Example" "Properties" "Connections") -}}
+{{- $names := partial "wiki/headings.html" (dict "entry" $entry "lang" $lang) -}}
 {{- $ids := slice "intro" "definition" "example" "properties" "connections" -}}
 {{- $lines := slice (print "# " .Title) ""
   (printf "[%s](%s) · [%s](%s)" (cond $zh "网页原文" "Article") $url
-    (index $entry.title $other) (printf "agent/%s/wiki/%s.md" $other $slug | absURL)) -}}
+    (index $entry.title $other) (printf "agent/%s/wiki/%s.md" $other $slug | absURL)) ""
+  (cond $zh "> 目前内容为 AI 生成，正在逐步核对。" "> Content is currently AI-generated and being verified step by step.") -}}
 {{- with $entry.aliases }}{{ $lines = $lines | append "" (delimit . " · ") }}{{ end -}}
 {{- range $entry.other -}}
   {{- $lines = $lines | append "" (printf "%s · [%s](%s)" (cond $zh "另一义项" "Other sense")
     (index (index $lib.terms .).title $lang) (printf "agent/%s/wiki/%s.md" $lang . | absURL)) -}}
 {{- end -}}
 {{- range $i, $part := $entry.body -}}
+  {{- if and (eq $i 0) (not (index $part $lang)) }}{{ continue }}{{ end -}}
   {{- if $i -}}
     {{- $lines = $lines | append "" (printf "## [%s](%s#%s)" (index $names $i) $url (index $ids $i)) -}}
   {{- end -}}
-  {{- $lines = $lines | append "" (partial "agent/text.html" (index $part $lang)) -}}
-  {{- with index $entry.diagrams (string $i) -}}
-    {{- $lines = $lines | append (partial "agent/figures.html" (dict "lang" $lang "items" .)) -}}
+  {{- $lines = $lines | append (partial "agent/wiki-section.html" (dict "html" (index $part $lang) "lang" $lang "diagrams" (index $entry.diagrams (string $i)))) -}}
+  {{- if eq $i 1 -}}
+    {{- with $entry.characterization -}}
+      {{- $lines = $lines | append "" (printf "## [%s](%s#characterization)" (cond $zh "等价刻画" "Equivalent characterization") $url) -}}
+      {{- $lines = $lines | append (partial "agent/wiki-section.html" (dict "html" (index . $lang) "lang" $lang "diagrams" $entry.diagrams.characterization)) -}}
+    {{- end -}}
   {{- end -}}
   {{- if and $entry.diagram (eq $i (int $entry.section)) -}}
     {{- $lines = $lines | append "" (printf "[%s](%s#illustration)" (cond $zh "交互图示" "Interactive diagram") $url) -}}
@@ -36,10 +41,9 @@
     {{- range $j, $extra := $entry.extra -}}
       {{- $n := add 1 $j -}}
       {{- $lines = $lines | append "" (printf "### [%s](%s#more-%d)" (partial "agent/text.html" (index .title $lang)) $url $n) -}}
-      {{- range .body }}{{ $lines = $lines | append "" (partial "agent/text.html" (index . $lang)) }}{{ end -}}
-      {{- with index $entry.diagrams (printf "extra-%d" $n) -}}
-        {{- $lines = $lines | append (partial "agent/figures.html" (dict "lang" $lang "items" .)) -}}
-      {{- end -}}
+      {{- $parts := slice -}}
+      {{- range .body }}{{ $parts = $parts | append (index . $lang) }}{{ end -}}
+      {{- $lines = $lines | append (partial "agent/wiki-section.html" (dict "html" (delimit $parts "\n\n") "lang" $lang "diagrams" (index $entry.diagrams (printf "extra-%d" $n)))) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
@@ -53,8 +57,8 @@
 {{- range $entry.sources -}}
   {{- $lines = $lines | append (printf "- [%s](%s)" (index .label $lang) (index .url $lang | absURL)) -}}
 {{- end -}}
-{{- range $work := where $lib.references (printf "entries.%s" $slug) "ne" nil -}}
-  {{- range index .entries $slug -}}
+{{- range $work := $entry.references -}}
+  {{- range .locators -}}
     {{- $source := $work.url -}}
     {{- with .page }}{{ $source = printf "%s#page=%v" $source . }}{{ end -}}
     {{- $lines = $lines | append (printf "- [%s, %s · %s](%s)" $work.author $work.title .locator ($source | absURL)) -}}

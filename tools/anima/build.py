@@ -154,7 +154,9 @@ if __name__=="__main__":
     import library
     cli=argparse.ArgumentParser()
     cli.add_argument("--preview",action="store_true",help="Allow unfinished dictionary entries in a local build.")
-    entries=library.build(cli.parse_args().preview)
+    cli.add_argument("--include-drafts",action="store_true",help="Include all manuscripts for an isolated editorial build.")
+    args=cli.parse_args()
+    entries=library.build(args.preview,include_drafts=args.include_drafts)
     for lang in ("zh","en"):
         target = repo/"assets"/"anima"/(lang+".html")
         target.parent.mkdir(parents=True,exist_ok=True)

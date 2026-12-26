@@ -21,12 +21,12 @@
     {{- with .Params.sense -}}
       {{- $term := index site.Data.anima.terms . -}}
       {{- $refs := index site.Data.anima.crosslinks.filters . -}}
-      {{- $row = merge $row (dict "aliases" (uniq $term.aliases) "translation" (index $term.title $other) "codes" (index $refs 1)) -}}
+      {{- $row = merge $row (dict "aliases" (uniq $term.aliases) "keywords" $term.keywords "translation" (index $term.title $other) "codes" (index $refs 1)) -}}
       {{- with index $codes . -}}
         {{- $row = merge $row (dict "glossary" .) -}}
       {{- end -}}
       {{- if eq $lang "zh" -}}
-        {{- $titles = $titles | append (dict "slug" . "zh" $term.title.zh "en" $term.title.en "aliases" (uniq $term.aliases) "glossary" (index $codes .)) -}}
+        {{- $titles = $titles | append (dict "slug" . "zh" $term.title.zh "en" $term.title.en "aliases" (uniq $term.aliases) "keywords" $term.keywords "glossary" (index $codes .)) -}}
       {{- end -}}
     {{- end -}}
     {{- $pages = $pages | append $row -}}

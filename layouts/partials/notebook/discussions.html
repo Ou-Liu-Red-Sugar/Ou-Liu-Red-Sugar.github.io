@@ -8,6 +8,15 @@
 {{- $url := printf "%s%s" (strings.TrimSuffix "/" ($settings.publicBaseURL | default $page.Site.BaseURL)) $entry.url -}}
 {{- $config := dict "repo" $settings.repo "repoId" $settings.repoId "category" $settings.category "categoryId" $settings.categoryId "ready" (not (not $ready)) "nodeId" $identity "lang" $page.Lang "title" $entry.title "version" ($entry.content_version | default $entry.revised) "url" $url "anchors" ($entry.anchors | default slice) -}}
 <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/discussions.css" }}">
+{{ if .wiki }}
+  {{- $config = merge $config (dict "wikiModule" (partial "notebook/asset.html" "/notebook/wiki-discussions.js")) -}}
+  <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/wiki-discussions.css" }}">
+  <div id="w-note-bar" hidden>
+    <span role="status"></span>
+    <button type="button" data-note-selection aria-haspopup="dialog" aria-controls="discussion-dialog" hidden>{{ if $zh }}批注{{ else }}Annotate{{ end }}</button>
+    <button type="button" data-note-cancel>{{ if $zh }}取消{{ else }}Cancel{{ end }}</button>
+  </div>
+{{ else }}
 <section class="entry-discussion" id="entry-discussion" aria-labelledby="entry-discussion-title">
   <p class="eyebrow">DISCUSSION</p>
   <h2 id="entry-discussion-title">{{ if $zh }}评论与章说{{ else }}Comments{{ end }}</h2>
@@ -15,13 +24,26 @@
   <div class="discussion-entry-actions"><button type="button" class="primary-button" data-discuss-entry aria-haspopup="dialog" aria-controls="discussion-dialog">{{ if $zh }}查看评论{{ else }}View comments{{ end }} <span aria-hidden="true">↗</span></button><span>{{ if $zh }}使用 GitHub 账号参与{{ else }}Join with your GitHub account{{ end }}</span></div>
   <noscript><p><a href="https://github.com/{{ $settings.repo }}/discussions">{{ if $zh }}到 GitHub 查看讨论{{ else }}View discussions on GitHub{{ end }} ↗</a></p></noscript>
 </section>
-<dialog id="discussion-dialog" class="discussion-dialog" closedby="any" aria-labelledby="discussion-title">
+{{ end }}
+<dialog id="discussion-dialog" class="discussion-dialog{{ if .wiki }} w-talk{{ end }}" closedby="any" aria-labelledby="discussion-title"{{ if .wiki }} aria-describedby="w-public-note"{{ end }}>
   <div class="discussion-panel-header"><p class="eyebrow" id="discussion-scope">{{ if $zh }}本篇讨论{{ else }}Entry discussion{{ end }}</p><button type="button" data-close-discussion autofocus aria-label="{{ if $zh }}关闭讨论，继续阅读{{ else }}Close discussion and resume reading{{ end }}">×</button></div>
   <div class="discussion-panel-body">
     <h2 id="discussion-title"></h2>
-    <p class="discussion-context" id="discussion-context"></p>
-    <div class="discussion-context-actions"><button type="button" data-copy-discussion-link>{{ if $zh }}复制原文链接{{ else }}Copy passage link{{ end }}</button><button type="button" data-discuss-entry>{{ if $zh }}整篇讨论{{ else }}Whole entry{{ end }}</button><a id="discussion-on-github" hidden target="_blank" rel="noopener">GitHub ↗</a></div>
+    {{ if .wiki }}
+      <blockquote id="discussion-context" hidden></blockquote>
+      <p id="w-public-note">{{ if $zh }}留言和引文会在 GitHub 上公开。{{ else }}Comments and quoted text are public on GitHub.{{ end }}</p>
+    {{ else }}
+      <p class="discussion-context" id="discussion-context"></p>
+    {{ end }}
+    <div class="discussion-context-actions">
+      {{ if .wiki }}<button type="button" data-note-here hidden>{{ if $zh }}选段批注{{ else }}Pick a passage{{ end }}</button>{{ end }}
+      <button type="button" data-copy-discussion-link>{{ if $zh }}复制原文链接{{ else }}Copy passage link{{ end }}</button>
+      <button type="button" data-discuss-entry>{{ if $zh }}整篇讨论{{ else }}Whole entry{{ end }}</button>
+      {{ if .wiki }}<a data-all-discussions target="_blank" rel="noopener noreferrer">{{ if $zh }}全部章说{{ else }}All discussions{{ end }} ↗</a>{{ end }}
+      <a id="discussion-on-github" hidden target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
     <p class="discussion-status" id="discussion-status" role="status"></p>
+    {{ if .wiki }}<button type="button" data-discussion-retry hidden>{{ if $zh }}重新载入{{ else }}Retry{{ end }}</button>{{ end }}
     <div class="giscus" id="discussion-thread"></div>
   </div>
 </dialog>

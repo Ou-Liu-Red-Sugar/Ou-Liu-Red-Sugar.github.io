@@ -18,6 +18,14 @@
 {{- end -}}
 <link rel="alternate" type="application/json" title="Agent directory" href="{{ "agent/index.json" | absURL }}">
 {{- if and (eq .Section "wiki") .Params.sense -}}
-  {{- $text := resources.FromString (printf "agent/%s/wiki/%s.md" .Lang .Params.sense) (partial "agent/wiki.html" .) -}}
+  {{- $article := partial "agent/wiki.html" . -}}
+  {{- $text := resources.FromString (printf "agent/%s/wiki/%s.md" .Lang .Params.sense) $article -}}
+  {{- range (index site.Data.anima.terms .Params.sense).formerSlugs -}}
+    {{- /* Keep old Markdown bookmarks useful without adding a second entry to the directory. */ -}}
+    {{- $old := resources.FromString (printf "agent/%s/wiki/%s.md" $.Lang .) $article -}}
+    {{- $published := $old.RelPermalink -}}
+    {{- $html := resources.FromString (printf "%s/wiki/%s/index.html" $.Lang .) (partial "wiki/redirect.html" $) -}}
+    {{- $redirect := $html.RelPermalink -}}
+  {{- end -}}
   <link rel="alternate" type="text/markdown" title="Wiki Markdown" href="{{ $text.Permalink }}">
 {{- end -}}

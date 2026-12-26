@@ -24,7 +24,7 @@
 
 - [为什么 β 为零，组合仍可能随大盘下跌而亏损？](https://ou-liu-redsugar.com/agent/zh/notes/from-beta-to-conditional-expectation.md)
 - [G7QF 的证明用到了什么？](https://ou-liu-redsugar.com/agent/zh/geometry/read/G7QF.md)
-- [已知公平骰子的点数超过 3，掷出偶数的概率是多少？](https://ou-liu-redsugar.com/agent/zh/wiki/conditional-expectation.md)
+- [两个函数在哪些点取值相同？](https://ou-liu-redsugar.com/agent/zh/wiki/equalizer.md)
 - [矩阵的迹为什么画成一个圈？](https://ou-liu-redsugar.com/zh/notes/from-trace-to-thh/#duality-and-categorical-trace)
 - [COST 在田野笔记里有哪些线索？](https://ou-liu-redsugar.com/zh/fieldnotes/register/#COST)
 - [收款后何时才能确认收入？](https://ou-liu-redsugar.com/agent/zh/wiki/deferred-revenue.md)

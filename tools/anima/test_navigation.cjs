@@ -39,7 +39,7 @@ async function search(page,lang) {
   const input=page.locator("#search-query");
   const hit=page.locator("#search-dialog .search-result");
   const tests=[
-    ["Nisnevich", "/"+lang+"/wiki/"],
+    [terms["nisnevich-cover"] && terms["distinguished-square"] ? "Nisnevich" : "ROIC", "/"+lang+"/wiki/"],
     ["G7QF",path+"#G7QF"],
     ["Brown–Gersten",path+"#GB2H"],
     ["1.4.6",path+"#G7QF"],

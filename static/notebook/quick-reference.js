@@ -71,9 +71,8 @@ function add(parent, tag, cls, text) {
 
 function entryURL(slug) {
   const url = new URL(sheet.dataset.base + slug + '/', location.origin);
-  // The article has already validated the return path and reader state.
-  if (article?.dataset.onward) url.search = article.dataset.onward;
-  else if (reading) {
+  // On a reading page, attach the entry's return anchor; within Wiki entries, keep clean URLs.
+  if (reading && !article) {
     const link = document.querySelector('a[data-lookup-slug="' + CSS.escape(slug) + '"]');
     if (link) url.search = link.search;
   }

@@ -1,0 +1,93 @@
+/* The small reading controls stay outside the headings and the copied prose. */
+.m-entry .w-status-row {
+  display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;
+  gap:2px 20px;margin-top:10px
+}
+.m-entry .w-status-row .w-status-note {margin:0}
+.m-entry .w-talk-tools {display:flex;align-items:center;gap:14px}
+.m-entry .w-talk-tools button,.m-entry .section-discuss {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:0 4px;min-height:40px;font:530 .86rem/1.35 var(--sans);
+  background:none;color:var(--accent);letter-spacing:normal
+}
+.m-entry .w-talk-tools .ui-icon {width:17px;height:17px}
+.m-entry .w-talk-tools button[aria-pressed=true] {text-decoration:underline;text-underline-offset:.24em}
+.m-entry .section-discuss {
+  float:inline-end;margin:-10px 0 -4px 10px;min-width:46px;
+  color:var(--muted);font-size:.81rem
+}
+.m-entry .section-discuss:hover {color:var(--accent)}
+.m-entry .section-discuss::before {content:none}
+.m-entry .section-discuss svg {width:14px;height:14px}
+.m-entry .w-part>.section-discuss+h2+div {clear:both}
+.w-reading.w-picking :is([data-note-tab],summary,.w-see) {
+  scroll-margin-block:122px;cursor:pointer;outline-offset:4px
+}
+.w-reading.w-picking :is([data-note-tab],summary,.w-see):is(:focus-visible,:hover):not(:has(:hover:is([data-note-tab],summary,.w-see))),
+.w-reading .w-noted {
+  outline:2px solid var(--accent);outline-offset:4px;border-radius:4px;
+  background:var(--accent-soft)
+}
+#w-note-bar:not([hidden]) {
+  position:fixed;inset:auto auto calc(18px + env(safe-area-inset-bottom)) 50%;
+  transform:translateX(-50%);z-index:52;display:flex;align-items:center;gap:4px;
+  width:max-content;max-width:calc(100vw - 24px);padding:5px;
+  color:var(--ink);background:var(--surface);font:500 .9rem/1.45 var(--sans);
+  border:1px solid var(--rule-strong);border-radius:16px;box-shadow:0 6px 28px #112e282e
+}
+#w-note-bar span:not(:empty) {padding:2px 6px 2px 10px}
+#w-note-bar.near-top:not([hidden]) {inset-block:calc(106px + env(safe-area-inset-top)) auto}
+#w-note-bar span:empty,.w-talk [hidden],#w-note-bar [hidden] {display:none!important}
+#w-note-bar button,.notebook-app .w-talk .discussion-context-actions :is(a,button),
+.notebook-app .w-talk [data-discussion-retry] {
+  display:inline-flex;flex:none;align-items:center;justify-content:center;cursor:pointer;
+  background:transparent;color:var(--accent);min-height:44px;padding:0 12px;
+  border:0;border-radius:11px;font:550 .9rem/1.35 var(--sans)
+}
+#w-note-bar [data-note-selection] {background:var(--accent);color:var(--paper);padding-inline:20px}
+#w-note-bar button:focus-visible,.w-talk :is(a,button):focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.notebook-app .w-talk .discussion-panel-header {padding-block:10px}
+.notebook-app .w-talk .discussion-panel-header button {
+  width:44px;height:44px;display:grid;place-items:center;color:var(--ink);background:transparent
+}
+.notebook-app .w-talk .discussion-panel-header .eyebrow {color:var(--accent);font:600 .93rem/1.45 var(--sans)}
+.notebook-app .w-talk .discussion-panel-body {padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.notebook-app .w-talk .discussion-panel-body h2 {font:600 1.3rem/1.45 var(--serif);margin:0 0 10px}
+.notebook-app .w-talk blockquote {
+  border:0;border-left:3px solid var(--accent);background:var(--accent-soft);
+  color:var(--ink);padding:8px 12px;margin:0 0 12px;overflow:auto;overflow-wrap:anywhere;
+  font:400 1rem/1.7 var(--serif);max-height:19dvh;border-radius:0 6px 6px 0
+}
+.notebook-app .w-talk blockquote math {
+  font-family:var(--equations,"Anima Math","STIX Two Math","Cambria Math",math);
+  font-size:1.06em
+}
+.notebook-app .w-talk blockquote math[display=block] {width:max-content;margin:auto}
+.notebook-app .w-talk :is(#w-public-note,.discussion-status) {
+  font:450 .875rem/1.6 var(--sans);color:var(--muted);overflow-wrap:anywhere;margin:0
+}
+.notebook-app .w-talk .discussion-context-actions {
+  display:flex;flex-wrap:wrap;gap:0 16px;margin:0 0 10px;border-bottom:1px solid var(--rule)
+}
+.notebook-app .w-talk .discussion-context-actions :is(a,button) {font-size:.85rem;padding:0}
+.notebook-app .w-talk .discussion-context-actions :is(a,button):hover {text-decoration:underline;text-underline-offset:4px}
+.notebook-app .w-talk .giscus-frame {width:100%;border:none;display:block}
+@media(max-width:760px) {
+  .m-entry .m-title:has(.w-talk-tools:not([hidden])) {padding-bottom:0;margin-bottom:6px}
+  .m-entry .w-talk-tools {gap:18px}
+  .m-entry .w-talk-tools button {min-height:44px}
+  .m-entry .w-talk-tools button:first-child {padding-left:0}
+  .notebook-app .w-talk.discussion-dialog {height:min(90dvh,var(--w-vh,90dvh));bottom:var(--w-keyboard,0px)}
+  .notebook-app .w-talk .discussion-panel-header {padding:6px 10px 6px 16px}
+  .notebook-app .w-talk .discussion-panel-body {padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
+  .notebook-app .w-talk .discussion-panel-body h2 {font-size:1.15rem}
+  .notebook-app .w-talk .discussion-context-actions {gap:0 13px}
+}
+@media (forced-colors:active) {
+  .w-reading.w-picking :focus-visible,.w-reading .w-noted {outline:2px solid Highlight}
+  #w-note-bar button {border:1px solid ButtonText}
+}
+@media print {
+  #w-note-bar,.w-talk-tools {display:none!important}
+  .w-reading .w-noted {outline:none;background:none}
+}

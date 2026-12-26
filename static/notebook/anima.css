@@ -179,6 +179,9 @@ html[lang^=en] .anima :is(.heading h1,.heading h2,.a-series) {letter-spacing:-.0
 #reference-panel .a-ref .a-cited { margin-block:12px; padding:6px 0 0; border:0; border-top:1px solid var(--rule); background:none; }
 #reference-panel .a-cited summary { font-size:13px; color:var(--accent); font-weight:500; cursor:pointer; }
 #reference-panel .a-ref p { line-height:1.85; margin:8px 0 12px; }
+#reference-panel .a-wiki-art img {margin-inline:auto;max-width:100%;height:auto}
+#reference-panel .a-wiki-art figcaption {text-align:center;text-wrap:balance}
+[data-theme=dark] #reference-panel .a-wiki-art img {filter:invert(.915) hue-rotate(180deg)}
 #reference-panel .a-ref .a-jump { color:var(--seal-deep); }
 #reference-panel:has(.a-ref) .reference-label{letter-spacing:.025em;line-height:1.55}
 #reference-panel:has(.a-ref) .reference-heading h2{font:600 19px/1.45 var(--serif)}

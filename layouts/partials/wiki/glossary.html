@@ -6,6 +6,10 @@
   {{- $part | safeHTML -}}
   {{- if lt $i (len $.items) -}}
     {{- $slug := index $.items $i -}}
+    {{- if not $slug -}}
+      </a></li>
+      {{- continue -}}
+    {{- end -}}
     {{- $seen.Add $slug 1 -}}
     {{- $anchor := print "wiki-" $slug -}}
     {{- if gt ($seen.Get $slug) 1 }}{{ $anchor = printf "%s-%d" $anchor ($seen.Get $slug) }}{{ end -}}

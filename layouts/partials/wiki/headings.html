@@ -1,0 +1,5 @@
+{{- /* Keep the reader, jump links and Markdown export on the same headings. */ -}}
+{{- $zh := eq .lang "zh" -}}
+{{- $primary := cond $zh "定义" "Definition" -}}
+{{- with .entry.primaryHeading }}{{ $primary = index . $.lang }}{{ end -}}
+{{- return (cond $zh (slice "引言" $primary "例子" "性质" "关联") (slice "Introduction" $primary "Examples" "Properties" "Connections")) -}}

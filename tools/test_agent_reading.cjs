@@ -94,7 +94,7 @@ async function run(browser, width, height) {
       await page.goto(origin+"/"+lang+"/wiki/conditional-expectation/");
       await $(".m-title [data-copy]").click();
       const text = $(".m-manual textarea"), value=await text.inputValue();
-      assert(value.includes(origin+"/agent/"+lang+"/wiki/conditional-expectation.md"));
+      assert(value.includes(origin+"/agent/"+lang+"/wiki/equalizer.md"));
       assert(value.includes(".svg)") && !value.includes("```latex") && value.includes("stochastic.pdf#page=63"));
       await checkLayout(".m-manual");
       await checkLayout("#copy-confirm");

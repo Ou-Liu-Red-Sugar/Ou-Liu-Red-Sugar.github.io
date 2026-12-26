@@ -1,0 +1,19 @@
+{{- /* A single marker keeps adjacent diagrams together. With several markers,
+       interleave one figure at each marker in source order. */ -}}
+{{- $blocks := split .html "<!--wiki-diagram-->" -}}
+{{- $markers := sub (len $blocks) 1 -}}
+{{- $figures := .diagrams | default (slice) -}}
+{{- if and (gt $markers 1) (ne $markers (len $figures)) -}}
+  {{- errorf "Wiki section has %d diagram positions and %d figures" $markers (len $figures) -}}
+{{- end -}}
+{{- $parts := slice -}}
+{{- range $i, $block := $blocks -}}
+  {{- $images := slice -}}
+  {{- if and (gt $markers 1) (lt $i $markers) -}}
+    {{- $images = slice (index $figures $i) -}}
+  {{- else if and (eq $i 0) (or (eq $markers 1) (not $.preview)) -}}
+    {{- $images = $figures -}}
+  {{- end -}}
+  {{- $parts = $parts | append (dict "html" $block "diagrams" $images) -}}
+{{- end -}}
+{{- return $parts -}}

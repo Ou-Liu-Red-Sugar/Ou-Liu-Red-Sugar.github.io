@@ -4,7 +4,7 @@ const {open,origin,chrome}=require("./test_reader.cjs");
 const {chromium,webkit}=require("playwright-core");
 const terms=require("../../data/anima/terms.json");
 const wk=process.argv.includes("--webkit"),errors=[];
-const focus=["filtration-and-stopping-time","invested-capital","free-cash-flow",
+const focus=["filtration-and-stopping-time","credit-spread-and-repo-funding","invested-capital","free-cash-flow",
   "enterprise-value-bridge","three-statement-linkage","working-capital",
   "valuation-multiples-and-implied-expectations","double-entry-bookkeeping","unit-economics"];
 const cases=process.argv.includes("--all-finance")?
@@ -47,17 +47,18 @@ async function check(page,slug,lang){
             m.querySelector("semantics")?.firstElementChild.textContent.replace(/\s/g,"")!==expected[i]?.[1])
           problems.push("math or TeX changed: "+i);
       }
-      if(slug==="filtration-and-stopping-time"){
-        const formula=nodes.find(m=>m.querySelector("annotation").textContent.startsWith("s\\le t\\implies"));
+      if(slug==="credit-spread-and-repo-funding"){
+        const formula=nodes.find(m=>m.querySelector("annotation").textContent==="0<h<1");
         const span=formula?.closest(".m-atom");
         if(!span||!/[（(]$/.test(span.firstChild.textContent)||!/^([）)])/.test(span.lastChild.textContent)
             ||span.getClientRects().length!==1)problems.push("stranded parentheses");
       }
       if(slug==="free-cash-flow"&&innerWidth===1150&&root.querySelector(".formula mtable"))
         problems.push("did not restore one line");
-      if(slug==="invested-capital"&&innerWidth===390){
-        const rows=[...root.querySelectorAll(".formula mtable.a-identity>mtr")];
-        if(rows.length<3||!rows[0].textContent.includes("NWC")||
+      if(slug==="working-capital"&&innerWidth===390){
+        const nwc=root.querySelector("#definition .formula");
+        const rows=[...nwc.querySelectorAll("mtable.a-identity>mtr")];
+        if(rows.length<2||!rows[0].textContent.includes("NWC")||
             !rows.slice(1).every(tr=>/^[+=−]/.test(tr.textContent)))problems.push("split between terms");
       }
       if(slug==="three-statement-linkage"&&[...root.querySelectorAll("munder>mo")].some(

@@ -3,7 +3,6 @@ import argparse
 import hashlib
 import os
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -13,21 +12,15 @@ import fitz
 here = Path(__file__).resolve().parent
 repo = here.parents[1]
 sys.path.insert(0, str(here / "books"))
-import catalog
+import wiki_source
 from diagrams import prepare
 
 out_dir = repo / "static/notebook/anima/wiki-figures"
-src_dir = here / "diagrams"
 cache_root = Path(os.environ.get("ANIMA_BUILD", str(repo / "tmp" / "anima-wiki-art")))
 
 
 def safeid(tex: str) -> str:
     return hashlib.sha256(tex.encode("utf-8")).hexdigest()[:14]
-
-
-def select_lang(tex: str, lang: str) -> str:
-    zh = lang == "zh"
-    return re.sub(r"«([^«»¦]*)¦([^«»¦]*)»", lambda m: m[1] if zh else m[2], tex, flags=re.S).strip()
 
 
 def wrap_snippet(tex: str) -> str:
@@ -40,49 +33,23 @@ def wrap_snippet(tex: str) -> str:
     return re.sub(r"\n\s*\n", "\n", t)
 
 
-def parse_diagram_files():
-    """Yield (slug, slot, localized metadata, raw_tex, source_file)."""
-    if not src_dir.exists():
-        return
-    for path in sorted(src_dir.glob("*.txt")):
-        raw = catalog.text(path).strip()
-        if not raw:
-            continue
-        parts = re.split(r"^@ ", raw, flags=re.M)
-        assert not parts[0].strip(), f"Unexpected header text in {path}"
-        for block in parts[1:]:
-            lines = block.strip().splitlines()
-            head = lines[0].split()
-            assert len(head) == 2, f"Expected '@ <slug> <slot>' in {path}: {lines[0]}"
-            slug, slot = head
-            assert slot in ("1", "2", "3", "4") or re.fullmatch(r"extra-[1-9]\d*", slot), (path, slug, slot)
-            idx = 1
-            labels = {}
-            while idx < len(lines) and lines[idx].startswith(("caption:", "alt:")):
-                key, value = lines[idx].split(":", 1)
-                zh, en = [x.strip() for x in value.split("¦")]
-                assert key not in labels and zh and en and not re.search("[一-鿿]", en), (path, slug, value)
-                labels[key] = {"zh": zh, "en": en}
-                idx += 1
-            tex = "\n".join(lines[idx:]).strip()
-            assert tex, f"Empty diagram TeX for {slug} in {path}"
-            for lang in ("zh", "en"):
-                lt = select_lang(tex, lang)
-                assert not re.search(r"[«¦»]", lt), f"Malformed «zh¦en» label in {path} {slug} ({lang})"
-                # Ensure balanced single-$ inside TikZ node math so Copy for Agent never breaks $ parity
-                stripped = re.sub(r"\\\$", "", lt)
-                assert stripped.count("$") % 2 == 0, f"Unbalanced $ in {path} {slug} ({lang})"
-            yield slug, slot, labels, tex, path.name
+def parse_diagram_files(articles=None):
+    """Yield pictures in the order in which the author placed them in the text."""
+    if articles is None:
+        articles = wiki_source.load()
+    for doc in articles:
+        for slot, labels, tex in doc.figures:
+            for lang, localized in tex.items():
+                stripped = re.sub(r"\\\\|\\\$", "", localized)
+                assert stripped.count("$") % 2 == 0, f"Unbalanced $ in {doc.path} {slot} ({lang})"
+            yield doc.slug, slot, labels, tex, doc.path.name
 
 
-def compile_all(again: bool = False):
-    records = list(parse_diagram_files())
+def compile_all(again: bool = False, articles=None):
+    records = list(parse_diagram_files(articles))
     work = {}
     for slug, slot, _labels, tex, fname in records:
-        bilingual = "«" in tex
-        langs = ("zh", "en") if bilingual else ("zh",)
-        for lang in langs:
-            lt = select_lang(tex, lang)
+        for lang, lt in tex.items():
             snip = wrap_snippet(lt)
             kid = safeid(snip)
             svg_path = out_dir / f"w-{kid}.svg"
@@ -146,25 +113,23 @@ def compile_all(again: bool = False):
     return records
 
 
-def load_for_library(entries: dict, preview: bool = False):
+def load_for_library(entries: dict, records):
     """Attach compiled diagram metadata to entries dict and return caption pairs for math typesetting."""
     captions = []
     for entry in entries.values():
         entry["diagrams"] = {}
-    if not src_dir.exists():
-        return captions
-    for slug, slot, labels, tex, fname in parse_diagram_files():
-        if slug not in entries:
-            if preview:
-                continue
-            raise KeyError(f"Diagram references unknown wiki entry '{slug}' in {fname}")
+    for slug, slot, labels, tex, fname in records:
         entry = entries[slug]
+        if slot == "0":
+            assert all(entry["body"][0].values()), f"{slug} has no introduction for this diagram"
+        if slot == "characterization":
+            assert slot in entry, f"{slug} has no characterization for this diagram"
         if slot.startswith("extra-"):
             idx = int(slot.split("-")[1])
             assert idx <= len(entry["extra"]), f"{slug} has {len(entry['extra'])} supplements, got {slot}"
         urls, widths, heights, texes = {}, {}, {}, {}
         for lang in ("zh", "en"):
-            lt = select_lang(tex, lang)
+            lt = tex[lang]
             snip = wrap_snippet(lt)
             kid = safeid(snip)
             svg_file = out_dir / f"w-{kid}.svg"

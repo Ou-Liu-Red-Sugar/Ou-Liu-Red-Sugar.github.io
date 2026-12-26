@@ -6,8 +6,8 @@
     <div class="reference-label">Wiki · <span lang="{{ $other }}">{{ index $term.title $other }}</span></div>
     <h2 data-reference-title tabindex="-1">{{ index $term.title $lang }}</h2>
   </header>
-  <div class="prose m-preview">{{ partial "wiki/prose.html" (index (index $term.body 1) $lang) }}
-    {{ if and .example (gt (len $term.body) 2) }}{{ partial "wiki/prose.html" (index (index $term.body 2) $lang) }}{{ end }}
+  <div class="prose m-preview">{{ partial "wiki/section-body.html" (dict "html" (index (index $term.body 1) $lang) "lang" $lang "preview" true "diagrams" (index $term.diagrams "1")) }}
+    {{ if and .example (gt (len $term.body) 2) }}{{ partial "wiki/section-body.html" (dict "html" (index (index $term.body 2) $lang) "lang" $lang "preview" true "diagrams" (index $term.diagrams "2")) }}{{ end }}
   </div>
   <a href="/{{ $lang }}/wiki/{{ .slug }}/" class="reference-open">{{ if eq $lang "zh" }}读完整词条{{ else }}Read entry{{ end }}</a>
 </template>

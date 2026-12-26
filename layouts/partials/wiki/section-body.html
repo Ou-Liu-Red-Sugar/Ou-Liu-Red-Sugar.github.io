@@ -1,0 +1,21 @@
+{{- $lang := .lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $slug := .slug | default "" -}}
+{{- range partial "wiki/section-parts.html" . -}}
+{{- with .html }}{{ partial "wiki/prose.html" . }}{{ end -}}
+{{ with .diagrams }}
+  <div class="w-diagrams{{ if gt (len .) 1 }} w-diagrams-pair{{ end }}">
+  {{ range . }}
+    {{- $w := index .w $lang -}}
+    {{- $h := index .h $lang -}}
+    <div class="w-diagram"{{ if eq $slug "accounting-standards" }} id="standards-map"{{ else if eq $slug "risk-reward-ratio" }} id="risk-reward-map"{{ end }} data-tex="{{ index .tex $lang }}">
+      <div class="w-art"><img src="{{ index .svg $lang }}" width="{{ math.Ceil $w }}" height="{{ math.Ceil $h }}" style="--cd-size:{{ div (math.Round (mul (div $w 9.4) 100)) 100 }}em" alt="{{ with .alt }}{{ index . $lang }}{{ else }}{{ cond $zh "图表与示意图" "Diagram" }}{{ end }}" decoding="async"></div>
+      {{ with .caption }}<div class="w-caption">{{ index . $lang | safeHTML }}</div>{{ end }}
+      {{ if and (eq $slug "accounting-standards") (where site.Data.anima.glossary "id" "std-rev-606") }}
+        <button type="button" class="w-lookup-revenue" data-glossary-open data-lookup-code="ASC 606">{{ if $zh }}查收入确认准则{{ else }}Look up revenue recognition{{ end }} {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</button>
+      {{ end }}
+    </div>
+  {{ end }}
+  </div>
+{{ end }}
+{{- end -}}

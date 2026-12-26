@@ -4,7 +4,7 @@
 {{- $path := printf "%s/updates.xml" $lang -}}
 {{- $title := cond $zh "刘欧 · 最近更新" "Ou Liu · Recent changes" -}}
 {{- $items := slice -}}
-{{- range sort site.Data.home.updates "date" "desc" -}}
+{{- range partial "home/visible-links.html" (sort site.Data.home.updates "date" "desc") -}}
   {{- $url := printf "%s/%s" $lang .path | absURL | htmlEscape -}}
   {{- /* Preserve published item identities when the website moves. */ -}}
   {{- $guid := $url -}}

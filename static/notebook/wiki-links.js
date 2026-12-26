@@ -1,5 +1,6 @@
 // A Wiki entry can take the reader back to a specific passage or company.
 // Keep only reading controls. An external address is never a return target.
+const WIKI_RETURN_KEY = "wiki.return";
 const controls = {
   fieldnotes: ["status", "topic", "q", "sort", "rank", "fy", "mark", "mode"],
   notes: ["route", "stop", "proof", "view", "node", "test", "diagram", "break", "term"],
@@ -17,6 +18,33 @@ export function readingURL(value) {
     if (v && v.length <= 300) url.searchParams.set(key, v);
   }
   return url;
+}
+
+export function clearReadingReturn() {
+  try { sessionStorage.removeItem(WIKI_RETURN_KEY); } catch {}
+}
+
+export function saveReadingReturn(state) {
+  try {
+    if (state) sessionStorage.setItem(WIKI_RETURN_KEY, JSON.stringify(state));
+    else sessionStorage.removeItem(WIKI_RETURN_KEY);
+  } catch {}
+}
+
+export function loadReadingReturn() {
+  try {
+    const raw = sessionStorage.getItem(WIKI_RETURN_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed?.kind === "from") {
+      const url = readingURL(parsed.url);
+      return url ? { kind: "from", url: url.pathname + url.search + url.hash } : null;
+    }
+    if (parsed?.kind === "read" && /^G[A-Z0-9]{3}$/.test(parsed.tag || "")) {
+      return { kind: "read", tag: parsed.tag, params: String(parsed.params || "") };
+    }
+  } catch {}
+  return null;
 }
 
 // The register, the tree and the book can change state without a page load.

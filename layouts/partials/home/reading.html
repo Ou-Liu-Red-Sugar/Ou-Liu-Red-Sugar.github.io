@@ -1,6 +1,6 @@
 {{- $lang := .Lang -}}
 {{- $zh := eq $lang "zh" -}}
-{{- $updates := sort site.Data.home.updates "date" "desc" -}}
+{{- $updates := partial "home/visible-links.html" (sort site.Data.home.updates "date" "desc") -}}
 {{- $chevron := partial "notebook/icon.html" (dict "name" "chevron-down") -}}
 {{- $feed := partialCached "home/feed.html" . $lang -}}
 <div class="home-section home-reading">
@@ -12,7 +12,7 @@
         <summary>{{ $copy.ask }}{{ $chevron }}</summary>
         <p>{{ $copy.answer }}</p>
         <div class="question-links">
-          {{ range .links }}
+          {{ range partial "home/visible-links.html" .links }}
             {{ if .external }}
               <a href="{{ .external }}" rel="noopener" hreflang="en">{{ index . $lang }}{{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
             {{ else }}

@@ -1,0 +1,8 @@
+{{- $lines := slice -}}
+{{- range partial "wiki/section-parts.html" . -}}
+  {{- with .html }}{{ $lines = $lines | append "" (partial "agent/text.html" .) }}{{ end -}}
+  {{- with .diagrams -}}
+    {{- $lines = $lines | append (partial "agent/figures.html" (dict "lang" $.lang "items" .)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $lines -}}

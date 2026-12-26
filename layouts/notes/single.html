@@ -42,7 +42,7 @@
         {{ if .Params.math }}{{ with .Description }}<p id="mn-summary">{{ . }}</p>{{ end }}{{ end }}
       </header>
       {{ if .Params.math }}{{ partial "wiki/lookup.html" (dict "page" .) }}{{ end }}
-      <div class="post-content">{{ .Content }}</div>
+      <div class="post-content">{{ partial "wiki/filter-links.html" .Content | safeHTML }}</div>
       {{ if not .Params.math }}{{ partial "wiki/lookup.html" (dict "page" .) }}{{ end }}
       {{ with .GetTerms "tags" }}<footer class="mn-tags">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</footer>{{ end }}
       {{ range where $catalog.groups "id" $subject }}

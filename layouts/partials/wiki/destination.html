@@ -15,7 +15,11 @@
   "notebook" (cond $zh "投资学笔记" "Investment notebook")
   "accounting" (cond $zh "会计学原理" "Accounting principles")
   "fieldnotes" (cond $zh "田野笔记" "Fieldnotes")) $col -}}
-{{- $targetLang := cond $pdf (cond (hasPrefix $base "/learning/") "zh" "en") (index (split $base "/") 1) -}}
+{{- $targetLang := index (split $base "/") 1 -}}
+{{- if $pdf -}}
+  {{- $edition := index (where site.Data.notes_pdfs "pdf" $base) 0 -}}
+  {{- $targetLang = $edition.lang -}}
+{{- end -}}
 {{- $label := "" -}}
 {{- if eq $col "fieldnotes" -}}
   {{- $label = $anchor -}}
@@ -24,7 +28,8 @@
   {{- end -}}
 {{- else -}}
   {{- range .term.sources -}}
-    {{- if eq $base (index (split (index .url $lang) "#") 0) -}}
+    {{- $url := index .url $lang -}}
+    {{- if or (eq $path $url) (and (not $label) (eq $base (index (split $url "#") 0))) -}}
       {{- $label = index .label $lang -}}
     {{- end -}}
   {{- end -}}

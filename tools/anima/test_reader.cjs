@@ -51,6 +51,36 @@ async function checkReader(page, lang, errors) {
   const book = origin + "/" + lang + "/notes/anima-of-geometry/";
   await page.goto(book + "read/#G7QF");
   await page.waitForSelector(".anima[data-ready]");
+  const terms = require("../../data/anima/terms.json");
+  const checks = Object.entries(terms).flatMap(([slug,entry]) => entry.uses.map(use => ({
+    id: "term-"+use.tag+"-"+slug,
+    label: lang==="zh" ? "定义和例子" : "Definition and examples",
+    note: use.note[lang],
+    figures: [1,2].flatMap(slot => entry.body[slot][lang].includes("<!--wiki-diagram-->")
+      ? entry.diagrams[slot].map(fig=>fig.svg[lang]) : [])
+  })));
+  const problems = await page.evaluate(checks => {
+    const issues = [];
+    const plain = node => node.textContent.replace(/\s+/g,"");
+    for (const {id,note,label,figures} of checks) {
+      const tpl=document.querySelector('template[data-ref="'+id+'"]');
+      const excerpt=tpl?.content.querySelector(".a-ref")?.cloneNode(true);
+      if (!excerpt) {issues.push("missing application "+id); continue;}
+      if (excerpt.querySelector(".a-cited > summary")?.textContent.trim()!==label)
+        issues.push("wrong examples label in "+id);
+      const actual=Array.from(excerpt.querySelectorAll(".a-cited img"), img=>img.getAttribute("src"));
+      if (actual.join()!==figures.join()) issues.push("different diagrams in "+id);
+      if (excerpt.querySelector("a[data-reference]")) issues.push("nested dialog in "+id);
+      excerpt.querySelector(".a-cited")?.remove();
+      const expected=document.createElement("template");
+      expected.innerHTML=note;
+      if (plain(excerpt)!==plain(expected.content) || excerpt.querySelector("p:empty") ||
+          excerpt.querySelectorAll(".formula").length!==expected.content.querySelectorAll(".formula").length)
+        issues.push("different book and Wiki application "+id);
+    }
+    return issues;
+  }, checks);
+  errors.push(...problems);
   const result = await page.evaluate(async (tags) => {
     const bad = [], count = {full:0,step:0};
     const q = (s,root=document) => root.querySelector(s);
@@ -233,6 +263,8 @@ async function checkReader(page, lang, errors) {
   assert.equal(await page.locator(".a-share[open] textarea").inputValue(),book+"read/#G7QF");
   await page.keyboard.press("Escape");
   for (const [start, owner, term,expected] of [
+    ["#GRNN","GRNN","residue-field","#GRNN"],
+    ["?view=graph&step=3&node=4#G7TH","G7TH","cofiber","?view=graph&step=3&node=4#G7TH"],
     ["?step=2#G7QF","G7QF","compatible-basepoints","?step=2#G7QF"],
     ["?step=3#G7TH","G9RK","thom-space","#G9RK"],
     ["#G7QF","G2BE","betti-realization","#G2BE"],
@@ -242,6 +274,11 @@ async function checkReader(page, lang, errors) {
   ]) {
     await read(start);
     const chip = page.locator('[data-terms="'+owner+'"] a[data-wiki="'+term+'"]');
+    if (!terms[term]) {
+      assert.equal(await chip.count(),0,"unreviewed Wiki menu item "+term);
+      assert.equal(await page.locator('template[data-ref="term-'+owner+'-'+term+'"]').count(),0);
+      continue;
+    }
     const pick = async target => mobile?target.tap():target.click();
     if(!mobile)await chip.hover();
     await pick(chip);
@@ -249,7 +286,8 @@ async function checkReader(page, lang, errors) {
     const dest=await go.evaluate(a=>a.href);
     assert.ok(dest.includes("/wiki/"+term+"/") && dest.includes("read="+owner),dest);
     await pick(go);
-    await page.waitForURL(dest);
+    await page.locator(".m-return:visible").waitFor();
+    assert.equal(page.url(),origin+"/"+lang+"/wiki/"+term+"/");
     const back=page.locator(".m-return");
     assert.equal(await back.evaluate(a=>a.href),book+"read/"+expected);
     const end = page.locator(".w-end a");
@@ -258,30 +296,37 @@ async function checkReader(page, lang, errors) {
     await page.waitForURL(book+"read/"+expected);
     await page.locator(".anima[data-ready]").waitFor();
     assert.equal(page.url(),book+"read/"+expected);
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem("wiki.return")),null);
     if (["G2BE","G9RK"].includes(owner)) {
       const sticky = page.locator("[data-page]:visible .a-switch");
       assert.equal(await sticky.evaluate(e=>getComputedStyle(e).position),"static");
     }
   }
-  await page.goto(origin+"/"+lang+"/wiki/tate-object/");
+  const [subject,tag,formula]=terms["tate-object"] ? ["tate-object","G7QF","\\infty"] : ["residue-field","GRNN","\\kappa"];
+  await page.goto(origin+"/"+lang+"/wiki/"+subject+"/");
   await page.locator(".m-library [data-copy]").click();
   assert.ok(await page.evaluate(()=>!window.packet),"preview before copying");
   await page.locator("#copy-confirm").click();
   const wiki = await page.evaluate(()=>window.packet);
-  assert.ok(wiki.includes("/wiki/tate-object/") && wiki.includes("G7QF") && wiki.includes("\\infty"), "wiki content");
+  assert.ok(wiki.includes("/wiki/"+subject+"/") && wiki.includes(tag) && wiki.includes(formula), "wiki content");
   assert.doesNotMatch(wiki,/\)\[|localhost|127\.0\./);
   await page.evaluate(()=>window.refuse=true);
   await page.locator("#copy-confirm").click();
   assert.ok(await page.locator(".m-manual textarea").evaluate(t =>
     document.activeElement===t && !t.selectionStart && t.selectionEnd===t.value.length), "manual wiki selection");
   await page.keyboard.press("Escape");
-  await page.goto(origin+"/"+lang+"/wiki/affine-scheme/");
+  const solutions = !!terms["affine-scheme"];
+  await page.goto(origin+"/"+lang+"/wiki/"+(solutions?"affine-scheme":"faithfully-flat")+"/");
   await page.locator(".w-try > summary").click();
   await page.locator(".geo [data-geo-case='1']").first().click();
   await page.locator(".m-library [data-copy]").click();
   const example=await page.locator(".m-manual textarea").inputValue();
-  assert.match(example,/diagram=solutions\.1\..*#illustration/);
-  assert.match(example,/r²/);
+  if (solutions) {
+    assert.match(example,/diagram=solutions\.1\..*#illustration/);
+    assert.match(example,/r²/);
+  } else {
+    assert.match(example,/diagram=residues\.1\..*#illustration/);
+  }
   await page.goto(book+"tags/#G7QF");
   const a = page.locator('a.m-id[href="#G7QF"]');
   await a.click();

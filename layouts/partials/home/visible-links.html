@@ -1,0 +1,11 @@
+{{- /* Shared by question links and the two versions of the updates feed. */ -}}
+{{- $items := slice -}}
+{{- range . -}}
+  {{- $path := .path | default "" -}}
+  {{- if hasPrefix $path "wiki/" -}}
+    {{- $slug := index (split $path "/") 1 -}}
+    {{- if and $slug (not (index site.Data.anima.terms $slug)) }}{{ continue }}{{ end -}}
+  {{- end -}}
+  {{- $items = $items | append . -}}
+{{- end -}}
+{{- return $items -}}

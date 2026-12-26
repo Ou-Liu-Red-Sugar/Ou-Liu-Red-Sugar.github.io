@@ -6,6 +6,14 @@ const t=(a,b)=>zh?a:b;
 const searchShortcut=q('[data-search-shortcut]');
 if(searchShortcut)searchShortcut.textContent=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K';
 
+const clearWikiReturnIfOutside=()=>{
+  if(!q('article.m-entry[data-entry]')){
+    try{sessionStorage.removeItem('wiki.return');}catch{}
+  }
+};
+clearWikiReturnIfOutside();
+window.addEventListener('pageshow',clearWikiReturnIfOutside);
+
 // Global scroll-reactive frosted masthead + native-first reading progress hairline + native-first TOC scroll-spy.
 {
   const masthead=q('.masthead');

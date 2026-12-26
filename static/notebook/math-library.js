@@ -1,6 +1,6 @@
 /* Permanent links work without scripting. Enhance lookups and copying in place. */
 import {bindCopyDialog} from "./math-copy.js";
-import {readingURL} from "./wiki-links.js";
+import {readingURL, saveReadingReturn, loadReadingReturn, clearReadingReturn} from "./wiki-links.js";
 const book = document.querySelector(".m-library");
 const q = (selector, root = book) => root.querySelector(selector);
 const all = (selector, root = book) => Array.from(root.querySelectorAll(selector));
@@ -17,8 +17,17 @@ function published(href) {
 
 function syncLanguage() {
   if (!language) return;
-  language.search = location.search;
-  language.hash = location.hash;
+  if (book?.hasAttribute("data-entry")) {
+    const clean = new URLSearchParams();
+    const diagram = new URLSearchParams(location.search).get("diagram");
+    if (diagram && q("[data-geometry]")) clean.set("diagram", diagram);
+    language.search = clean.toString();
+  } else {
+    language.search = location.search;
+  }
+  // The paired edition shares section IDs, not the selected text offsets.
+  const note = location.hash.match(/^#note-([a-z-]+)\./);
+  language.hash = note ? (document.getElementById(note[1]) ? note[1] : "") : location.hash;
   const trans=q("[data-translate]");
   if(trans)trans.href=language.href;
 }
@@ -47,7 +56,7 @@ function passage(node) {
   for (const b of all("strong",temp)) {
     b.replaceWith("**" + b.textContent + "**");
   }
-  const group = q(".w-src-group",temp);
+  const group = q(".w-src-group",temp) || q(".m-cite > span > cite",temp)?.parentElement;
   if (group) group.append(" · ");
   for (const a of all("a",temp)) {
     const gap=a.closest(".m-cite") && a.nextElementSibling ? " · " : "";
@@ -68,7 +77,7 @@ function linkTerms() {
   const walk = document.createTreeWalker(q(".m-text"), NodeFilter.SHOW_TEXT);
   const nodes = [];
   while (walk.nextNode()) {
-    if (!walk.currentNode.parentElement.closest("math,code,a,summary,.w-caption")) nodes.push(walk.currentNode);
+    if (!walk.currentNode.parentElement.closest("math,code,a,button,summary,.w-caption")) nodes.push(walk.currentNode);
   }
   const linked = new Set();
   for (const text of nodes) {
@@ -119,7 +128,54 @@ function readingLabel(url) {
   return tr("↩ 回到","↩ Back to ") + label + (code ? " · " + code : "");
 }
 
+const READER_KEYS = ["solution","hint","view","step","node","test","theta","lat","flip","degree","egg","scene"];
+
+function resolveReturnSession() {
+  const current = new URL(location.href);
+  const input = current.searchParams;
+  const hasRead = input.has("read");
+  const hasFrom = input.has("from");
+  let saved = null;
+  if (hasRead || hasFrom) {
+    const read = input.get("read");
+    const from = readingURL(input.get("from"));
+    if (/^G[A-Z0-9]{3}$/.test(read || "")) {
+      const params = new URLSearchParams();
+      for (const key of READER_KEYS) {
+        if (input.has(key)) params.set(key, input.get(key));
+      }
+      if (input.has("proofDiagram")) params.set("diagram", input.get("proofDiagram"));
+      saved = { kind: "read", tag: read, params: params.toString() };
+    } else if (from) {
+      saved = { kind: "from", url: from.pathname + from.search + from.hash };
+    }
+    saveReadingReturn(saved);
+    input.delete("from");
+    if (hasRead) {
+      input.delete("read");
+      input.delete("proofDiagram");
+      for (const key of READER_KEYS) input.delete(key);
+    }
+    history.replaceState(history.state, "", current);
+    return saved;
+  }
+  const navType = performance.getEntriesByType?.("navigation")?.[0]?.type || "";
+  let fromWikiEntry = false;
+  if (document.referrer) {
+    try {
+      const ref = new URL(document.referrer);
+      fromWikiEntry = ref.origin === location.origin && /^\/(zh|en)\/wiki\/[^/]+\/$/.test(ref.pathname);
+    } catch {}
+  }
+  if (fromWikiEntry || navType === "reload" || navType === "back_forward") {
+    return loadReadingReturn();
+  }
+  clearReadingReturn();
+  return null;
+}
+
 async function wikiEntry() {
+  const savedReturn = resolveReturnSession();
   const back = q("[data-back]");
   if (document.referrer) {
     const ref = new URL(document.referrer);
@@ -141,7 +197,7 @@ async function wikiEntry() {
     const heading = q("h1");
     const intro = [heading.getAttribute("aria-label") || heading.textContent,q(".m-trans").textContent];
     const parts = ["# " + intro.join(" · ")];
-    for (const el of all(".m-text :is(h2,p,li,div.formula,div.w-diagram,summary,figure[data-caption]),.m-uses :is(h2,p),.m-loc :is(h2,.m-cite),.m-sources :is(h2,.m-cite)")) {
+    for (const el of all(".m-text :is(h2,p,li,div.formula,div.w-diagram,summary,figure[data-caption]),.m-uses :is(h2,p,li,div.formula),.m-loc :is(h2,.m-cite),.m-sources :is(h2,.m-cite)")) {
       // Supplements are part of the article. A live experiment only has
       // a state worth reporting if the reader can see it.
       if(el.matches("figure")){
@@ -167,8 +223,14 @@ async function wikiEntry() {
         parts.push(prefix + passage(el));
       }
     }
+    const citations = all(".w-references .m-cite");
+    if (citations.length) {
+      parts.push("## " + passage(q(".w-references summary")) + "\n" +
+        citations.map(el => "- " + passage(el)).join("\n"));
+    }
     for(const a of all("[data-illustration-link]"))parts.push("["+passage(a)+"]("+published(a.href)+")");
-    parts.push("## "+tr("相关词条", "Related entries") + "\n" + all("[data-next]").map(a => "- [" + passage(a) + "](" + published(a.href) + ")").join("\n"));
+    const related = all("[data-next]");
+    if (related.length) parts.push("## "+tr("相关词条", "Related entries") + "\n" + related.map(a => "- [" + passage(a) + "](" + published(a.href) + ")").join("\n"));
     parts.push("["+tr("网页原文","Article")+"]("+published(location.pathname)+") · "+
       "[Markdown]("+published(q(".w-copy-options a").href)+")");
     preview.preview(parts.join("\n\n"));
@@ -196,42 +258,35 @@ async function wikiEntry() {
     history.replaceState(history.state,"",url);
     syncLanguage();
   });
-  const input = new URLSearchParams(location.search);
-  const read = input.get("read");
-  const from = readingURL(input.get("from"));
-  const onward = new URLSearchParams();
-  if (/^G[A-Z0-9]{3}$/.test(read || "")) {
-    const back = q(".m-return");
-    const dest = new URL(back.href);
-    for (const key of ["solution","hint","view","step","node","test","theta","lat","flip","degree","egg","scene"]) {
-      if (input.has(key)) dest.searchParams.set(key,input.get(key));
-    }
-    dest.hash = read;
-    if (input.has("proofDiagram")) dest.searchParams.set("diagram",input.get("proofDiagram"));
-    back.href = dest;
-    back.textContent = tr("↩ 回到正文", "↩ Back to the text") + " · " + read;
-    back.hidden = false;
-    for (const [key,value] of input) {
-      if (key !== "diagram" && key !== "from") onward.set(key,value);
-    }
-  } else if (from) {
-    const link = q(".m-return");
-    link.href = from.href;
-    link.textContent = readingLabel(from);
-    link.hidden = false;
-    onward.set("from",from.pathname+from.search+from.hash);
-  }
-  if (onward.size) {
-    book.dataset.onward = onward.toString();
-    for(const a of all("[data-next],.m-text a[data-reference],[data-illustration-link]")){
-      const url=new URL(a.href);
-      for(const [k,v] of onward)url.searchParams.set(k,v);
-      a.href=url.href;
+  const returnLink = q(".m-return");
+  if (savedReturn?.kind === "read") {
+    const dest = new URL(returnLink.href);
+    dest.search = savedReturn.params;
+    dest.hash = savedReturn.tag;
+    returnLink.href = dest;
+    returnLink.textContent = tr("↩ 回到正文", "↩ Back to the text") + " · " + savedReturn.tag;
+    returnLink.hidden = false;
+  } else if (savedReturn?.kind === "from") {
+    const from = readingURL(savedReturn.url);
+    if (from) {
+      returnLink.href = from.href;
+      returnLink.textContent = readingLabel(from);
+      returnLink.hidden = false;
     }
   }
-  const home=q(".m-return:not([hidden])")||back;
-  q("a",end).href=home.href;
-  q("a",end).textContent=home.textContent.trim();
+  const home = q(".m-return:not([hidden])") || back;
+  const endLink = q("a", end);
+  endLink.href = home.href;
+  endLink.textContent = home.textContent.trim();
+  if (!returnLink.hidden) {
+    const onReturn = event => {
+      if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        clearReadingReturn();
+      }
+    };
+    returnLink.addEventListener("click", onReturn);
+    endLink.addEventListener("click", onReturn);
+  }
   const openPart = () => {
     const part = document.getElementById(location.hash.slice(1));
     if (part?.matches("details.m-aside,figure#illustration")) {
@@ -258,6 +313,7 @@ async function wikiEntry() {
 const norm = s => s.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase()
   .replace(/[°_^⁻\s\\\-‐‑‒–—−·'’$()（）]/g,"");
 function index() {
+  clearReadingReturn();
   const tags = book.dataset.index === "tags";
   const filters = q(".m-filter");
   const controls = all("input,select",filters);
@@ -288,11 +344,19 @@ function index() {
     terms.sort((a,b)=>collator.compare(titleOf(a),titleOf(b)));
     ul.append(...terms);
   }
+  // Preserve short names such as Lᵖ as tokens. After normalization the same
+  // letters also occur inside unrelated words such as "nilpotent".
+  const powers = new Set();
   const items = all("[data-search]").map(el => {
     const titles = tags ? [] : all("span",el).map(s=>s.textContent);
+    const tokens = tags ? [] : (el.dataset.search + " " + titles.join(" ")).split(/\s+/);
+    for (const token of tokens) {
+      if (/^[A-Za-zℓ](?:\^[a-z0-9∞]|[ᵖ⁰¹²³⁴⁵⁶⁷⁸⁹])$/u.test(token)) powers.add(norm(token));
+    }
     return {
       el, attrs:el.dataset, groups:(el.dataset.collection || "").split(" "),
       codes:(el.dataset.codes || "").split(" ").map(norm).filter(Boolean),
+      tokens:tokens.map(norm),
       titles:titles.map(norm),
       key:norm(el.dataset.search + " " +
         (tags ? el.id + " " + q("small",el).textContent : titles.join(" ")))
@@ -331,7 +395,8 @@ function index() {
     for (const item of items) {
       const {el,attrs,key,codes} = item;
       const hit = target ? el.id === target : inCollection(item) &&
-        words.every(w=>identifiers.has(w) ? codes.includes(w) : key.includes(w)) &&
+        words.every(w=>identifiers.has(w) ? codes.includes(w) :
+          powers.has(w) ? item.tokens.includes(w) : key.includes(w)) &&
         filter.every(c=>c.value === "html" ? el.hasAttribute("data-html") :
           c === subject ? inSubject(item,c.value) : attrs[c.name] === c.value);
       if (hit) {
