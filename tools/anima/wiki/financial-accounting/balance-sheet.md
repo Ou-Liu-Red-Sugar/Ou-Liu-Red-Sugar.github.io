@@ -82,17 +82,53 @@ title = "IAS 38 Intangible Assets"
 url = "https://www.ifrs.org/issued-standards/list-of-standards/ias-38-intangible-assets/"
 lang = "en"
 locators = [{ locator = "About the standard, internally generated intangible assets. See paragraphs 54, 57, 63 and 65." }]
+[[references]]
+author = "财政部"
+title = "企业会计准则第 31 号——现金流量表"
+url = "https://kjs.mof.gov.cn/zt/kjzzss/kuaijizhunzeshishi/200806/t20080618_46250.htm"
+lang = "zh"
+locators = [
+  { locator = "第十四、十五条，取得借款和偿还债务的现金流量" },
+]
+
+[[references]]
+author = "HKICPA"
+title = "HKAS 1, Presentation of Financial Statements"
+url = "https://www.hkicpa.org.hk/ebook/HKSA_Members_Handbook_Master/volumeII/hkas01revdec07.pdf"
+lang = "en"
+locators = [{ locator = "para. 72, p. 22, refinancing after the reporting period" }]
+
+[[references]]
+author = "HKICPA"
+title = "Classification of liabilities as current or non-current: what’s new?"
+url = "https://aplus.hkicpa.org.hk/apr-23-classification-of-liabilities-as-current-or-non-current-whats-new/"
+lang = "en"
+locators = [{ locator = "2020 and 2022 amendments to HKAS 1, paras. 69 and 72A–73" }]
+
+[[references]]
+author = "KPMG"
+title = "Handbook: Debt and equity financing"
+url = "https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2025/debt-and-equity.pdf"
+lang = "en"
+locators = [{ locator = "ASC 470-10-45-14 to 45-16, pp. 76–81, refinancing after the reporting date" }]
+
+[[references]]
+author = "IFRS Foundation"
+title = "IAS 1 Presentation of Financial Statements"
+url = "https://www.ifrs.org/issued-standards/list-of-standards/ias-1-presentation-of-financial-statements/"
+lang = "en"
+locators = [{ locator = "paras. 69, 72–73 and 76, classification of liabilities and refinancing" }]
 +++
 
 # 资产负债表
 
-一家工厂在年末用银行存款偿还了一笔借款本金。假如在还款前后各编一张**资产负债表**，就会看到现金和借款减少了相同的金额。工厂的资产总额下降了，股东享有的账面净资产却没有变。
+12 月 31 日，一家工厂从银行账户里划出 50 M 美元，偿还了部分借款本金。把还款前后的两张资产负债表放在一起看，工厂的资产少了 50 M 美元。钱已经付出去了，股东权益怎么没变？
 
 ## 定义
 
-**资产负债表**（balance sheet），也称**财务状况表**（statement of financial position），列示企业在某一特定日期确认的资产、负债和所有者权益。
+**还本对资产和负债的影响.**
 
-按中国企业会计准则，资产是过去的交易或事项形成、由企业拥有或控制、预期能带来经济利益的资源。负债是过去的交易或事项形成、预期将导致经济利益流出企业的现时义务。资产扣除负债后的剩余权益归所有者。
+**资产负债表**（balance sheet），也称**财务状况表**（statement of financial position），列示企业在某一特定日期的资产、负债和所有者权益。股东权益是从资产中扣除全部负债后归股东享有的部分。
 
 记同一报表日的资产总额为 $A$，负债总额为 $L$，所有者权益为 $E$。三者满足[[double-entry-bookkeeping|会计恒等式]]
 
@@ -100,18 +136,39 @@ $$
 A=L+E.
 $$
 
-股本、留存收益等都计入所有者权益。公司回购后仍持有的本公司股份列作库存股，抵减所有者权益。
+工厂付出现金后，欠银行的本金也少了同样多。假设这次只还本金，不付利息和手续费，把还款前后的金额代入等式，就能看出股东权益为什么仍是 500 M 美元。下文金额均以 M 美元计。
+
+$$
+\begin{aligned}
+\text{还款前}&\quad 1{,}000=500+500,\\
+\text{还款后}&\quad 950=450+500.
+\end{aligned}
+$$
 
 ## 例子
 
-**工厂的资产负债表.** 图左是工厂还款前的简表。左栏列着工厂持有的现金、尚未收回的货款、存货和固定资产。右栏先列欠供应商的货款和欠银行的借款，再列股东权益。
+**年末借款的列报.**
 
-**从报表到投入资本.** 要算工厂的经营占用了多少资金，就要区分供应商给的账期和银行提供的贷款。假设应付账款不计息，全部现金都可用于还债，工厂也没有其他资产和负债。和现购相比，赊购让工厂少垫一笔货款。所以计算[[working-capital|经营净营运资本]]时，要从应收账款和存货中扣除应付账款。图右从资金用途和资金来源两方面核算[[invested-capital|投入资本]]。
+还款后，工厂共欠 450。其中 180 是下个月要付给供应商的[[accounts-payable|应付账款]]，属于流动负债。剩下的 270 是银行借款，次年 3 月到期。工厂打算发长期债券来还这笔贷款，这 270 也要列作流动负债吗？
+
+假设工厂的正常营业周期是 12 个月。2025 年末，工厂已经有了发债计划，但无权将这笔借款展期。次年 1 月，工厂发行三年期债券，到期一次还本。发债净得的 270 全部用于归还这笔借款。年度报表于 2 月获批并对外报出。
+
+工厂年末的流动资产共 350，包括现金 100、[[accounts-receivable|应收账款]] 120 和[[inventory|存货]] 130。拿这个数和流动负债相比，就能看出借款分类对流动比率的影响。
+
+## 性质
+
+**经营占用的资金.**
+
+借款列在哪一栏，会影响流动负债合计，却不改变工厂欠银行的本金。如果想知道工厂有多少资金用于经营，光看借款余额还不够。
+
+图左列的是还款前的余额。工厂赊购原料无须付息，供应商就替工厂垫了一部分资金。所以算[[working-capital|经营净营运资本]]时，要从应收账款和存货的合计数中扣掉应付账款。把剩下的金额加上固定资产净额，就得到经营占用的[[invested-capital|投入资本]]。
+
+从资金来源看，工厂的股东权益和银行借款中还有一部分以现金形式留在账上。假设现金全部可以用来还债，那么银行借款扣除现金就是[[net-debt|净负债]]。图右用净负债和股东权益的合计数核对投入资本。
 
 ![单位为 M 美元。资产包括现金 150、应收账款 120、存货 130、固定资产净额 600。应付账款 180、借款 320、权益 500。经营净营运资本 70 加固定资产净额 600，与净负债 170 加权益 500 相等，投入资本为 670。](#fig-1)
 *色块的高度与账面金额成正比，单位为 M 美元。灰色两项分别是可用于偿债的现金和供应商提供的无息信用。*
 
-假设工厂用 50 M 美元现金还本，忽略利息和手续费。还款后，资产总额降至 950 M 美元，权益仍为 500 M 美元。再用还款前后的借款和现金计算[[net-debt|净负债]]，单位为 M 美元。
+再看年末还款前后，工厂的净负债有什么变化？
 
 $$
 \begin{aligned}
@@ -120,37 +177,90 @@ $$
 \end{aligned}
 $$
 
-这笔还款不影响净负债。不过，能用来还债的现金有多少，会影响净负债和投入资本的计算结果。假如还款前的 150 M 美元现金中有 30 M 美元必须留作日常周转，可用于偿债的现金就只有 120 M 美元。按这个假设，净负债为 200 M 美元，投入资本为 700 M 美元。
-
-## 性质
-
-**流动与非流动.** 按中国企业会计准则，工厂在正常营业周期内出售的存货，即使预计要过一年多才能卖出，也属于流动资产。借款则要看合同。假设一笔借款三个月后到期，工厂在年末没有将清偿推迟至一年以后的实质性权利。即使次年一月谈妥了展期，年末这笔借款仍列为流动负债。
-
-**账面价值.** 图中的固定资产按成本扣除累计折旧和累计减值准备后的金额列示。工厂如果还持有债券，则要看管理这笔投资的业务模式和债券约定的现金流量，才能判断该按摊余成本还是公允价值计量。
-
-**无形资产的确认.** 工厂多年经营形成的品牌可能影响售价。按国际会计准则第 38 号（`IAS 38`），企业不能把内部形成的品牌确认为无形资产。对于自行研发的技术，研究支出在发生时计入费用，开发支出从满足全部确认条件之日起[[capitalization-expensing|资本化]]。计量基础各有不同，有些资源又没有入账，股权的市场价值因而可能与账面净资产相差很大。
+工厂还款时，借款和现金等额减少，应收账款、存货、应付账款和固定资产都没动。因此净负债和投入资本都没变。
 
 ## 关联
 
-如果工厂在季末还款，下一季初又借回同一笔钱，季末余额就看不出平时用了多少贷款。要估计平时的借款规模，可以比较各月余额，结合利率和[[income-statement|利润表]]中的利息费用核对。要查这一年实际借了多少、还了多少，则应看[[cash-flow-statement|现金流量表]]和借款附注。
+**年末余额与平时的借款规模.**
+
+假如工厂刚在年末还了 50 M 美元，次年初又借回同样一笔钱，光看年末的资产负债表就会低估平时的借款规模。如果利息全部计入当期损益，可以根据各月借款余额和合同利率估算全年利息，再与[[income-statement|利润表]]和附注中相应的利息费用核对。
+
+要查这一年实际收到多少借款、偿还多少本金，可以看[[cash-flow-statement|现金流量表]]中[[financing-cash-flow|筹资活动]]的收付金额。做[[three-statement-linkage|三表勾稽]]时，还要借助附注，看看这些收付能否解释借款余额从期初到期末的变化。
 
 ## 补充
 
-### 中国内地的借款分类与准则施行日期
+### 内地的借款契约和准则施行日期
 
-判断展期权是否存在，要看企业应当在哪一天满足合同条件。例如，银行次年二月才检查企业在年末的负债率，这项条件已经影响年末分类。如果银行要求的是次年六月末才要达到的负债率，就不影响上年末的分类。依据见《企业会计准则解释第 17 号》第一项和修订后《企业会计准则第 30 号——财务报表列报》第 22 条。
+**契约条件.** 另有一份借款合同约定，企业只有在资产负债率达标时才能展期。该看哪天的资产负债率？如果合同要求企业在年末达标，即使银行要到次年 2 月才检查，判断年末是否有权展期时仍要考虑这项条件。如果合同只要求次年 6 月末达标，这项条件就不影响上年末的分类。依据见《企业会计准则解释第 17 号》第一项和修订后《企业会计准则第 30 号——财务报表列报》第 22 条。
 
 财政部于 2026 年修订第 30 号准则，允许提前执行。境内外同时上市的企业，以及在境外上市并采用国际财务报告会计准则或企业会计准则编报的企业，自 2027 年 1 月 1 日起执行。其他境内上市企业自 2029 年 1 月 1 日起执行。采用企业会计准则的非上市企业自 2030 年 1 月 1 日起执行。
 
+### 资产、负债与所有者权益
+
+按中国企业会计准则，**资产**是过去的交易或事项形成、由企业拥有或控制、预期能给企业带来经济利益的资源。**负债**是过去的交易或事项形成、预期会导致经济利益流出企业的现时义务。企业扣除全部负债后，资产中归所有者享有的部分就是**所有者权益**。
+
+股本、留存收益等都属于所有者权益。公司回购后仍持有的本公司股份列作库存股，抵减所有者权益。
+
+### 股东权益与股票市值
+
+资产负债表上各项资产的计量基础有所不同。按中国企业会计准则，工厂的固定资产按成本扣除累计[[depreciation-amortization|折旧]]和累计减值准备列示。工厂如果还持有债券，一般要看管理这笔投资的业务模式和合同现金流量特征，才能判断该按摊余成本还是公允价值计量。
+
+有些能给工厂带来收益的资源并不列在表上。例如，工厂多年经营形成的品牌可能使产品卖出更高的价钱，但按《国际会计准则第 38 号——无形资产》（IAS 38），内部形成的品牌不能确认为无形资产。至于自行研发的技术，研究支出在发生时计入费用，开发支出从满足全部确认条件之日起[[capitalization-expensing|资本化]]。
+
+由于各项资产的计量基础不同，有些资源又没有入账，上市公司的[[market-capitalization|股票市值]]可能与账面净资产相差很大。
+
+### 中国内地 · 270 列作流动负债
+
+按《企业会计准则第 30 号》和《企业会计准则解释第 17 号》，要看工厂在资产负债表日有没有推迟清偿的实质性权利。按年末的合同，三个月后工厂就得还款，次年发债成功不改变这项判断。两笔负债都计入流动负债，合计 450。
+
+$$\text{流动比率}=\frac{350}{180+270}\approx 0.78.$$
+
+### 香港 · 270 列作流动负债
+
+按《香港会计准则第 1 号》（HKAS 1）第 69、72 至 73 段，要看工厂在报告期末能否凭已有的权利将清偿推迟到至少 12 个月后。工厂没有这项权利。即使报表获批前已办妥再融资，这笔借款仍和应付账款一同列作流动负债，合计 450。
+
+$$\text{流动比率}=\frac{350}{180+270}\approx 0.78.$$
+
+### 美国 · 270 列作非流动负债
+
+工厂在年末已经打算用长期资金偿还这笔借款。报表发出前，工厂先发债筹足了钱，再用这笔钱还贷，证明它有能力按计划完成再融资。按 ASC 470-10-45-14 至 16，年末这笔借款全部列作非流动负债。流动负债只剩应付账款 180。
+
+$$\text{流动比率}=\frac{350}{180}\approx 1.94.$$
+
+若工厂先用原有流动资产还款，事后再发债补回这笔钱，就不能据此把年末借款列为非流动负债。
+
+### 国际准则 · 270 列作流动负债
+
+按《国际会计准则第 1 号》（IAS 1）第 69、72 至 73 段，要看报告期末已经存在的权利。工厂当时无权将清偿推迟到 2026 年底或更晚。次年 1 月发债还款不改变年末分类，借款和应付账款一同列作流动负债，合计 450。
+
+$$\text{流动比率}=\frac{350}{180+270}\approx 0.78.$$
+
+### 营业周期超过一年的存货
+
+另一家工厂生产大型设备，从采购原料到收回货款通常要 18 个月。按中国企业会计准则，这家工厂预计能在正常营业周期内出售的存货，即使一年之后才卖得掉，仍属于流动资产。
+
+### 留出周转现金后的净负债
+
+回到还款前，假如工厂的 150 M 美元现金中有 30 M 美元要留作日常周转，就只有 120 M 美元可用于偿债。按这个假设，净负债和投入资本都比图中多了 30 M 美元。
+
+$$
+\begin{aligned}
+\text{净负债}&=320-120=200,\\
+\text{投入资本}&=200+500=700.
+\end{aligned}
+$$
+
+两次计算用的是同一张资产负债表，差别在于有多少现金要留给经营。
+
 # balance sheet
 
-A manufacturer repays part of a bank loan at year-end. Compare the **balance sheets** just before and just after the principal payment. Cash and borrowings have fallen by the same amount. Total assets have fallen, but the book value of shareholders' equity is unchanged.
+On December 31, a manufacturer uses USD 50 million of cash to repay part of a bank loan. Its balance sheets immediately before and after the payment show a USD 50 million drop in assets. Why hasn’t shareholders’ equity fallen as well?
 
 ## Definition
 
-A **balance sheet**, also called a **statement of financial position**, reports an entity's recognized assets, liabilities and equity at a particular date.
+**Repaying principal.**
 
-Under China's Accounting Standards for Business Enterprises, assets are resources arising from past events that the entity owns or controls and expects to bring it economic benefits. Liabilities are present obligations arising from past events that are expected to result in outflows of economic benefits. Equity is the residual interest in the assets after deducting liabilities.
+A **balance sheet**, also called a **statement of financial position**, reports an entity’s assets, liabilities and equity at a particular date. Shareholders’ equity is what remains of the company’s recognized assets after deducting its liabilities.
 
 For total assets $A$, liabilities $L$ and equity $E$ at the same date, the [[double-entry-bookkeeping|accounting equation]] is
 
@@ -158,18 +268,39 @@ $$
 A=L+E.
 $$
 
-Equity includes share capital and retained earnings. Shares repurchased and held in treasury reduce equity.
+The amount owed to the bank falls by exactly as much as the company’s cash balance. Assume the payment covers principal alone, with no interest or fees. Substituting the balances into the equation shows why equity remains at 500. All amounts below are in millions of US dollars.
+
+$$
+\begin{aligned}
+\text{Before}&\quad 1{,}000=500+500,\\
+\text{After}&\quad 950=450+500.
+\end{aligned}
+$$
 
 ## Examples
 
-**A manufacturer's balance sheet.** The left panel shows a simplified balance sheet before the repayment. The first column lists cash, trade accounts receivable (A/R), inventory and the carrying amount of property, plant and equipment (PP&E). The next column shows amounts owed to suppliers and the bank, followed by shareholders' equity.
+**Classification of the remaining loan.**
 
-**From the balance sheet to invested capital.** To measure the funding tied up in operations, distinguish supplier credit from bank financing. Assume suppliers charge no interest, all cash is available to repay debt and there are no other assets or liabilities. Buying on credit reduces the amount the manufacturer has to advance. We therefore deduct trade payables from the sum of receivables and inventory when calculating [[working-capital|operating working capital]]. The right panel reconciles the funds tied up in operations with the financing provided by lenders and shareholders to arrive at [[invested-capital|invested capital]].
+The company’s liabilities now total 450. Of this amount, 180 is due to suppliers next month. These [[accounts-payable|trade payables]] are current liabilities. The remaining 270 is a bank loan due in March. Is that loan also current if the manufacturer plans to repay it by issuing long-term bonds?
+
+Assume a 12-month operating cycle. At December 31, 2025, the manufacturer intends to refinance the loan but has no right to extend it. In January it issues three-year bonds with the entire principal due at maturity and uses all 270 of the net proceeds to repay the loan. The annual financial statements are approved and issued in February.
+
+At year-end, cash of 100, [[accounts-receivable|trade accounts receivable]] (A/R) of 120 and [[inventory|inventory]] of 130 make up the 350 in current assets. How do those assets compare with current liabilities? The answer depends on how the company classifies the loan.
+
+## Properties
+
+**Capital tied up in operations.**
+
+The amount owed to the bank is the same under either classification. To see how much capital the manufacturer has tied up in operations, we need more than the loan balance.
+
+The left panel shows the balances before the payment. Suppliers allow the company to pay for materials later without charging interest. That credit reduces the amount of capital the manufacturer has to supply. We deduct payables from the sum of receivables and inventory to find [[working-capital|operating working capital]]. Adding net property, plant and equipment (PP&E) gives [[invested-capital|invested capital]].
+
+We can check the result by looking at how the business is financed. Part of the funding from shareholders and the bank sits in cash. Assume all of it is available to pay down the loan. Deducting this cash from bank debt gives [[net-debt|net debt]]. The right panel compares the sum of net debt and equity with invested capital.
 
 ![In USD millions, cash of 150, receivables of 120, inventory of 130 and net PP&E of 600 are financed by trade payables of 180, debt of 320 and equity of 500. Operating working capital of 70 plus net PP&E of 600 equals net debt of 170 plus equity of 500. Both give invested capital of 670.](#fig-1)
 *Block heights are proportional to carrying amounts in USD millions. The gray blocks represent cash available for debt repayment and interest-free supplier credit.*
 
-Suppose the company repays USD 50 million of principal. Ignore interest and fees. Total assets fall to USD 950 million, and equity remains at USD 500 million. Compare [[net-debt|net debt]] before and after the repayment, in USD millions.
+What happens to net debt when the company pays down 50 of principal?
 
 $$
 \begin{aligned}
@@ -178,27 +309,80 @@ $$
 \end{aligned}
 $$
 
-The payment itself leaves net debt unchanged. The amount of cash available for repayment, however, affects both net debt and invested capital. Suppose that before the payment the business needs to keep USD 30 million of its USD 150 million in cash for operations. Only USD 120 million is available to repay debt. On that basis, net debt is USD 200 million and invested capital is USD 700 million.
-
-## Properties
-
-**Current and noncurrent items.** Under Chinese Accounting Standards for Business Enterprises, inventory expected to sell within the normal operating cycle is current even if the sale is more than a year away. For borrowings, examine the contract. Suppose a loan matures in three months and the company has no substantive right at year-end to defer settlement for more than twelve months after the reporting date. An extension negotiated in January does not change the loan's classification as current at year-end.
-
-**Carrying amounts.** PP&E in the illustration is carried at cost less accumulated depreciation and impairment. For a bond investment, the choice between amortized cost and fair value generally depends on the business model for managing the asset and the characteristics of its contractual cash flows.
-
-**Recognition of intangible assets.** A brand built up over many years may affect the prices the manufacturer can charge. Under `IAS 38` (Intangible Assets), an internally generated brand is not recognized as an intangible asset. Research expenditure is expensed as incurred. Development costs are [[capitalization-expensing|capitalized]] from the date all recognition criteria are met. These differences in recognition and measurement help explain why the market value of equity can differ from its book value.
+Cash and borrowings fall by the same amount. Receivables, inventory, payables and PP&E are unchanged, so the business has the same net debt and the same amount of capital tied up in operations.
 
 ## Connections
 
-If the company repays a loan just before quarter-end and draws it down again early in the next quarter, the closing balance may understate typical borrowing. Compare monthly balances with interest rates and interest expense in the [[income-statement|income statement]] to assess typical borrowing. For actual proceeds and repayments during the year, consult the [[cash-flow-statement|statement of cash flows]] and the debt notes.
+**Borrowing during the year.**
+
+Suppose the manufacturer borrows back the 50 in early January. The year-end balance alone would understate its usual level of borrowing. If all the interest is expensed, use monthly balances and contractual rates to estimate annual interest. Compare that estimate with the corresponding interest expense in the [[income-statement|income statement]] and notes.
+
+For actual loan proceeds and principal repayments during the year, check the [[financing-cash-flow|financing activities]] section of the [[cash-flow-statement|statement of cash flows]]. To [[three-statement-linkage|link the three financial statements]], use the debt notes to check how much of the change in borrowings these cash flows explain.
 
 ## Supplements
 
-### Loan classification and effective dates in mainland China
+### Loan covenants and effective dates in mainland China
 
-What matters is when the borrower must comply with a covenant. A lender might test a year-end leverage ratio in February. That covenant still matters for year-end classification. A test based only on the borrower's financial position at the end of the following June does not affect the previous year-end classification. See Interpretation No. 17, Part I, and Article 22 of revised Chinese Accounting Standard for Business Enterprises No. 30.
+**Loan covenants.** Suppose another loan agreement makes an extension conditional on the borrower’s debt-to-assets ratio. What matters is the date the borrower must meet the requirement. A lender may check the year-end ratio in February. The covenant still affects the assessment of the borrower’s rights at year-end. A requirement that applies only at the end of the following June does not affect classification at the previous year-end. See Interpretation No. 17, Part I, and Article 22 of the revised Chinese Accounting Standard for Business Enterprises No. 30.
 
 Early adoption of the 2026 revision of Standard No. 30 is permitted. Companies listed both domestically and overseas, and those listed overseas that report under IFRS Accounting Standards or Chinese Accounting Standards for Business Enterprises, apply it from January 1, 2027. Other domestically listed companies apply it from January 1, 2029. Unlisted companies using Chinese Accounting Standards for Business Enterprises apply it from January 1, 2030.
+
+### Assets, liabilities and equity
+
+Under China’s Accounting Standards for Business Enterprises, **assets** are resources the entity owns or controls as a result of past transactions or events and from which it expects economic benefits. **Liabilities** are present obligations arising from past transactions or events that the entity expects to settle by giving up economic benefits. **Equity** is the residual interest in the assets after deducting liabilities.
+
+Equity includes share capital and retained earnings. Shares repurchased and held in treasury reduce equity.
+
+### Book equity and market capitalization
+
+Different assets can have different measurement bases. Under China’s Accounting Standards for Business Enterprises, the manufacturer carries property, plant and equipment (PP&E) at cost less accumulated [[depreciation-amortization|depreciation]] and impairment losses. For a bond investment, the choice between amortized cost and fair value generally depends on the business model for managing the investment and the characteristics of its contractual cash flows.
+
+Some resources that generate income for the manufacturer do not appear on its balance sheet. A brand built up over many years may allow the manufacturer to charge higher prices, yet IAS 38 (Intangible Assets) precludes recognition of an internally generated brand. For technology developed in-house, research costs are expensed as incurred. Development costs are [[capitalization-expensing|capitalized]] from the date all recognition criteria are met.
+
+These differences in recognition and measurement help explain why a listed company’s [[market-capitalization|market capitalization]] can differ substantially from the book value of its equity.
+
+### Mainland China · Current liabilities of 450
+
+Under Chinese Accounting Standard for Business Enterprises No. 30 and Interpretation No. 17, the test is whether the company had a substantive right to defer settlement for more than a year from the reporting date. It had to repay the loan within three months. Issuing bonds in January does not change the year-end classification. Current liabilities total 450.
+
+$$\text{Current ratio}=\frac{350}{180+270}\approx 0.78.$$
+
+### Hong Kong · Current liabilities of 450
+
+Under HKAS 1, paragraphs 69 and 72–73, the manufacturer would need the right at year-end to defer repayment for at least another 12 months. It had no such right. Even though it refinanced before the financial statements were authorized for issue, the loan and trade payables are both current. They total 450.
+
+$$\text{Current ratio}=\frac{350}{180+270}\approx 0.78.$$
+
+### United States · Current liabilities of 180
+
+At year-end, the manufacturer intended to replace the loan with long-term debt. Before issuing its financial statements, it obtained enough long-term financing to repay the entire loan and used those proceeds to do so. This demonstrates its ability to refinance under ASC 470-10-45-14 through 45-16. Only the 180 in trade payables is current.
+
+$$\text{Current ratio}=\frac{350}{180}\approx 1.94.$$
+
+Had the company first repaid the loan from existing current assets and then issued bonds to replenish them, the bond issue would not support noncurrent classification.
+
+### IFRS · Current liabilities of 450
+
+Under paragraphs 69 and 72–73 of IAS 1, classification depends on the rights in place at the end of the reporting period. The manufacturer had no right at that date to defer settlement for at least 12 months. The January refinancing does not change the classification. The loan and trade payables together give current liabilities of 450.
+
+$$\text{Current ratio}=\frac{350}{180+270}\approx 0.78.$$
+
+### Inventory in a longer operating cycle
+
+Suppose a heavy equipment manufacturer normally takes 18 months to turn raw materials into cash receipts from customers. Under China’s Accounting Standards for Business Enterprises, inventory the company expects to sell within that cycle is current even if the sale is more than a year away.
+
+### Cash needed for operations
+
+Suppose the manufacturer needs USD 30 million of its original USD 150 million for day-to-day operations. Only USD 120 million is available for repayment. This increases both net debt and invested capital by USD 30 million relative to the figures in the diagram.
+
+$$
+\begin{aligned}
+\text{Net debt}&=320-120=200,\\
+\text{Invested capital}&=200+500=700.
+\end{aligned}
+$$
+
+The balance sheet is the same in both calculations. What differs is how much cash the business needs to operate.
 
 # 图源 / Figure sources
 

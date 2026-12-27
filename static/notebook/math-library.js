@@ -21,9 +21,11 @@ function syncLanguage() {
     const clean = new URLSearchParams();
     const diagram = new URLSearchParams(location.search).get("diagram");
     if (diagram && q("[data-geometry]")) clean.set("diagram", diagram);
-    language.search = clean.toString();
+    language.search = q("[data-edition]")?.dataset.edition || clean.toString();
   } else {
-    language.search = location.search;
+    const params = new URLSearchParams(location.search);
+    params.delete("giscus");
+    language.search = params.toString();
   }
   // The paired edition shares section IDs, not the selected text offsets.
   const note = location.hash.match(/^#note-([a-z-]+)\./);
@@ -70,40 +72,74 @@ function linkTerms() {
   const peers = all("[data-next]:not([data-disambiguate])").map(a => {
     const name = a.textContent.trim().split(/（| \(/)[0].split(" / ")[0];
     return {name, url:a.href, slug:a.pathname.split("/").filter(Boolean).at(-1)};
-  }).sort((a,b) => b.name.length - a.name.length);
+  });
   const linkedSlugs = new Set(
     all(".m-text a[data-reference]").map(a => (a.dataset.reference || "").replace(/^wiki-/, ""))
   );
+  // Match whole names before shorter ones, including titles we must never
+  // link. In 非零化轨迹, 零化轨迹 is a different term. It may occur on its
+  // own later in the same paragraph, where it should still be linked.
+  const own = all(".w-title h1,.w-title .m-trans,.w-named h3").map(e => e.textContent.trim());
+  for (const el of all(".w-meta .m-alias:not(.w-senses)")) {
+    own.push(...Array.from(el.childNodes).filter(n => n.nodeType === Node.TEXT_NODE)
+      .flatMap(n => n.textContent.split(" · ")));
+  }
+  const names = new Set();
+  const targets = new Map();
+  for (const peer of peers) {
+    const key = peer.name.toLowerCase();
+    if (key.length < 2) continue;
+    // Keep ambiguous names out of the map even if a third sense is added.
+    if (names.has(key) || linkedSlugs.has(peer.slug)) targets.delete(key);
+    else targets.set(key,peer);
+    names.add(key);
+  }
+  for (const title of own) {
+    const key = title.split(/（| \(/)[0].trim().toLowerCase();
+    if (!key) continue;
+    names.add(key);
+    targets.delete(key);
+    // Also protect shorter compounds such as 子范畴 in a 满子范畴
+    // article and 拉回态射 when the leading p is a MathML node.
+    if (zh) for (const term of targets.keys()) {
+      const start = key.indexOf(term);
+      if (start < 0) continue;
+      if (start > 0) names.add(key.slice(start-1));
+      if (start+term.length < key.length) names.add(key.slice(start));
+    }
+  }
+  if (!targets.size) return;
+  // E.g. the words "indexing category" on Diagram refer to the entire
+  // phrase. A separate mention of "category" can still receive a link.
+  for (const term of JSON.parse(q(".m-text").dataset.wholeTerms || "[]")) names.add(term);
+  const alternatives = [...names].sort((a,b)=>b.length-a.length)
+    .map(name=>name.replace(/[.*+?^$(){}|[\]\\]/g,"\\$&")).join("|");
+  const pattern = new RegExp(zh ? "(" + alternatives + ")" : "\\b(" + alternatives + ")s?\\b","gi");
   const walk = document.createTreeWalker(q(".m-text"), NodeFilter.SHOW_TEXT);
   const nodes = [];
   while (walk.nextNode()) {
-    if (!walk.currentNode.parentElement.closest("math,code,a,button,summary,.w-caption")) nodes.push(walk.currentNode);
+    // Bold run-in headings and defined terms may themselves contain a
+    // related term. Leave links there to the author.
+    if (!walk.currentNode.parentElement.closest("math,code,a,button,summary,h2,h3,strong,.w-caption")) nodes.push(walk.currentNode);
   }
-  const linked = new Set();
-  for (const text of nodes) {
-    let tail = text;
-    while (tail.length) {
-      const hits = [];
-      for (const peer of peers) {
-        if (linked.has(peer.name) || linkedSlugs.has(peer.slug) || peer.name.length < 2) continue;
-        if (peers.filter(p => p.name === peer.name).length > 1) continue;
-        const escaped = peer.name.replace(/[.*+?^$(){}|[\]\\]/g,"\\$&");
-        const match = new RegExp(zh ? escaped : "\\b" + escaped + "s?\\b","i").exec(tail.data);
-        if (match) hits.push({peer,match});
-      }
-      if (!hits.length) break;
-      hits.sort((a,b)=>a.match.index-b.match.index);
-      const {peer,match} = hits[0];
-      const word = tail.splitText(match.index);
+  for (const node of nodes) {
+    let tail = node, offset = 0;
+    for (const match of node.data.matchAll(pattern)) {
+      // A preceding formula may be the qualifier in e.g. (∞,2)-category.
+      if (match.index && /[-‑]/.test(match.input[match.index-1])) continue;
+      const peer = targets.get(match[1].toLowerCase());
+      if (!peer || linkedSlugs.has(peer.slug)) continue;
+      const word = tail.splitText(match.index-offset);
       tail = word.splitText(match[0].length);
+      offset = match.index+match[0].length;
       const a = document.createElement("a");
       a.href = peer.url;
       a.textContent = word.data;
       a.dataset.reference = "wiki-" + peer.slug;
+      a.dataset.autoLink = "";
       a.dataset.noPreview = "";
       a.setAttribute("aria-haspopup","dialog");
       word.replaceWith(a);
-      linked.add(peer.name);
       linkedSlugs.add(peer.slug);
     }
   }
@@ -187,7 +223,10 @@ async function wikiEntry() {
   const button = q("[data-copy]");
   const end=q(".w-end");
   q("button",end).addEventListener("click",()=>button.click());
-  if(q('details[id^="more-"]')){
+  const edition = q("[data-edition]");
+  if(edition){
+    q("#manual-info").textContent=tr("以下内容按本页所选准则和会计政策整理，包含可展开的说明。","This includes the selected reporting framework, policy and supporting explanations.");
+  }else if(q('details[id^="more-"]')){
     q("#manual-info").textContent=tr("已包含补充推导。可以先核对下文，再复制。","This includes the supplementary calculations. Review the text before copying.");
   }
   const includeTex=q("[data-include-tex]");
@@ -197,10 +236,20 @@ async function wikiEntry() {
     const heading = q("h1");
     const intro = [heading.getAttribute("aria-label") || heading.textContent,q(".m-trans").textContent];
     const parts = ["# " + intro.join(" · ")];
-    for (const el of all(".m-text :is(h2,p,li,div.formula,div.w-diagram,summary,figure[data-caption]),.m-uses :is(h2,p,li,div.formula),.m-loc :is(h2,.m-cite),.m-sources :is(h2,.m-cite)")) {
+    const authorNote = q("[data-agent-note]")?.dataset.agentNote;
+    if (authorNote) parts.push("> " + authorNote);
+    for (const el of all(".m-text :is(h2,h3,.w-definition-links,p,li,div.formula,div.w-diagram,summary,figure[data-caption]),.m-uses :is(h2,p,li,div.formula),.m-loc :is(h2,.m-cite),.m-sources :is(h2,.m-cite)")) {
       // Supplements are part of the article. A live experiment only has
       // a state worth reporting if the reader can see it.
-      if(el.matches("figure")){
+      if(edition && el.closest("[data-edition] [hidden],[data-edition] [data-copy-skip]"))continue;
+      if(edition && el.matches("[data-edition-title]")){
+        parts.push("## "+passage(el)+" · "+edition.dataset.version);
+        if(edition.dataset.amounts)parts.push(edition.dataset.amounts);
+        continue;
+      }
+      if(el.matches(".w-definition-links")){
+        parts.push(all("a",el).map(a=>"["+a.textContent+"]("+published(a.pathname+a.hash)+")").join(" · "));
+      }else if(el.matches("figure")){
         if(el.closest("details:not([open]),[hidden]"))continue;
         const active=new URL(location.pathname,location.origin);
         const diagram=new URL(location.href).searchParams.get("diagram");
@@ -217,7 +266,7 @@ async function wikiEntry() {
       }else if(el.matches("div.formula")){
         if(!el.closest("li,.w-try,figure,.w-diagram"))parts.push(passage(el));
       }else if(!el.closest(".w-try,figure,.w-diagram")){
-        const prefix = el.matches("h2") ? "## " : el.matches("summary") ? "### " :
+        const prefix = el.matches("h2") ? "## " : el.matches("h3,summary") ? "### " :
           el.matches("ol > li") ? (Array.from(el.parentElement.children).indexOf(el) + 1) + ". " :
           el.matches("li") ? "- " : "";
         parts.push(prefix + passage(el));
@@ -231,7 +280,9 @@ async function wikiEntry() {
     for(const a of all("[data-illustration-link]"))parts.push("["+passage(a)+"]("+published(a.href)+")");
     const related = all("[data-next]");
     if (related.length) parts.push("## "+tr("相关词条", "Related entries") + "\n" + related.map(a => "- [" + passage(a) + "](" + published(a.href) + ")").join("\n"));
-    parts.push("["+tr("网页原文","Article")+"]("+published(location.pathname)+") · "+
+    const source = new URL(location.pathname,location.origin);
+    if(edition?.dataset.edition)source.search=edition.dataset.edition;
+    parts.push("["+tr("网页原文","Article")+"]("+published(source.href)+") · "+
       "[Markdown]("+published(q(".w-copy-options a").href)+")");
     preview.preview(parts.join("\n\n"));
   });
@@ -299,10 +350,20 @@ async function wikiEntry() {
   openPart();
   function translatedPosition(event){
     syncLanguage();
+    // Explicit supplement and reporting-basis links are more precise
+    // than the enclosing section selected from its screen position.
+    const target=document.getElementById(location.hash.slice(1));
+    if(edition && target?.matches("details[open],[data-standard]:not([hidden])"))return;
+    // Near the end of an entry the preceding section may still fill the
+    // top of the screen. Prefer the selected heading while it is in view.
+    if(target?.matches(".w-part,.w-named,#sources")){
+      const top=target.getBoundingClientRect().top;
+      if(top>=0 && top<innerHeight*.6)return;
+    }
     const figure=q("[data-geometry]");
     const within=el=>el.getBoundingClientRect().top<innerHeight*.6&&el.getBoundingClientRect().bottom>innerHeight*.25;
     const expanded=all("details[open]").find(within);
-    const section=all(".w-part").find(within);
+    const section=all(".w-named[id],[data-edition] [data-standard][id]:not([hidden])").find(within) || all(".w-part").find(within);
     const anchor=expanded?.id||(figure&&within(figure)&&location.search.includes("diagram=")?"":section?.id);
     if(anchor!=null)event.currentTarget.hash=anchor==="intro"?"":anchor;
   }
@@ -349,12 +410,16 @@ function index() {
   const powers = new Set();
   const items = all("[data-search]").map(el => {
     const titles = tags ? [] : all("span",el).map(s=>s.textContent);
+    const group = q("[data-definitions]",el);
+    const definitions = group && JSON.parse(group.dataset.definitions).map(d=>({
+      id:d.id, names:[norm(d.zh),norm(d.en)]
+    }));
     const tokens = tags ? [] : (el.dataset.search + " " + titles.join(" ")).split(/\s+/);
     for (const token of tokens) {
       if (/^[A-Za-zℓ](?:\^[a-z0-9∞]|[ᵖ⁰¹²³⁴⁵⁶⁷⁸⁹])$/u.test(token)) powers.add(norm(token));
     }
     return {
-      el, attrs:el.dataset, groups:(el.dataset.collection || "").split(" "),
+      el, definitions, attrs:el.dataset, groups:(el.dataset.collection || "").split(" "),
       codes:(el.dataset.codes || "").split(" ").map(norm).filter(Boolean),
       tokens:tokens.map(norm),
       titles:titles.map(norm),
@@ -402,6 +467,14 @@ function index() {
       if (hit) {
         n++;
         if (title && !exact && item.titles.includes(title)) exact = el;
+        // An exact subheading query can open its definition directly. The
+        // article title, partial queries and a cleared filter open the lead.
+        if(item.definitions){
+          const match = !item.titles.includes(title) && item.definitions.find(d=>d.names.includes(title));
+          const link=q("a",el);
+          const href=link.getAttribute("href").split("#")[0];
+          link.setAttribute("href",match ? href+"#"+match.id : href);
+        }
       }
       el.hidden = !hit || (tags && n > limit);
     }

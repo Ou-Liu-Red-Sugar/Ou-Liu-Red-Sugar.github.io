@@ -2,6 +2,7 @@
 order = 8
 catalog_order = 363
 related = ["tensor-product", "exact-sequence", "faithfully-flat", "derived-tensor-product", "tor-independence"]
+keywords = ["平坦模", "平坦同态", "平坦态射", "flat module", "flat ring map", "flat morphism"]
 tags = ["GMVX", "GCP8"]
 
 [[references]]
@@ -14,7 +15,7 @@ locators = [{ locator = "Lemma 30.5.2 (Tag 02KH)" }]
 
 # 平坦性
 
-与固定的模作[[tensor-product|张量积]]，原来的单射还会是单射吗？在整数上，乘以 $2$ 是单射。与 $\mathbb F_2$ 作张量积后，乘以 $2$ 就成了零映射。
+与固定的模作[[tensor-product|张量积]]，原来的单射还会是单射吗？在 $\mathbb Z$ 上，乘以 $2$ 是单射。但在 $\mathbb F_2$ 中，$2$ 等于零。因而与 $\mathbb F_2$ 作张量积后，原来的映射变成了零映射。
 $$
 \mathbb Z\xrightarrow{\cdot2}\mathbb Z
 \qquad\longmapsto\qquad
@@ -44,13 +45,17 @@ $$
 $$
 \operatorname{Spec} k\hookrightarrow\mathbb A^1_k.
 $$
-即使在原点处先作局部化，乘以 $t$ 仍是单射，取商后仍变成零映射。所以这个闭浸入不平坦。
+这个闭浸入在原点处给出局部环同态 $k[t]_{(t)}\to k$。在 $k[t]_{(t)}$ 上，乘以 $t$ 仍是单射，与 $k$ 作张量积后却变成零映射。因此原点的闭浸入不平坦。
 
-**局部化.** 与 $S^{-1}R$ 作张量积相当于对乘性子集 $S$ 作[[ring-localization|局部化]]。局部化保持单射，所以 $S^{-1}R$ 平坦。例如 $\mathbb Q$ 是平坦 $\mathbb Z$-模。这个例子还说明平坦模未必投射。
+**自由模与投射模.** 与自由模作张量积，相当于把原来的映射取若干份作直和，因而保持单射。若自由模分解为两个模的直和，张量积后的映射也随之分解。直和映射是单射，每个分量也就都是单射。因此自由模的直和项，即投射模，也平坦。
 
-事实上，每个有理数都能除以任意正整数，所以它在群同态 $\mathbb Q\to\mathbb Z$ 下的像也应能被任意正整数整除。这样的整数只有零。逐坐标来看，从 $\mathbb Q$ 到自由交换群的同态也只能是零。若 $\mathbb Q$ 是投射模，它就能嵌入某个自由交换群，与此矛盾。
+**局部化.** 反过来，平坦模是否一定投射？设 $S$ 是 $R$ 的乘性子集。与 $S^{-1}R$ 作张量积相当于对 $S$ 作[[ring-localization|局部化]]，而局部化保持单射，所以 $S^{-1}R$ 是平坦 $R$-模。例如 $\mathbb Q$ 是平坦 $\mathbb Z$-模，却不投射。
 
-**自由模与投射模.** 与自由模作张量积相当于取若干份直和，因而保持单射。取直和项仍保持单射，所以自由模的直和项，即投射模，也平坦。
+事实上，给定群同态 $\varphi\colon\mathbb Q\to\mathbb Z$ 和 $q\in\mathbb Q$，对每个正整数 $n$ 都有
+$$
+\varphi(q)=n\varphi(q/n).
+$$
+因此 $\varphi(q)$ 能被每个正整数整除，只能是零。逐坐标来看，从 $\mathbb Q$ 到自由交换群的同态也只能是零。若 $\mathbb Q$ 是投射模，它就能嵌入某个自由交换群，与此矛盾。
 
 ## 性质
 
@@ -60,27 +65,29 @@ $$
 $$
 仍映为短正合列，只需它保持左端的单射。每个单射都能这样补成短正合列，所以 $M$ 平坦当且仅当这个函子正合。
 
-若想知道张量积后左端的核从哪里来，可以把 $\operatorname{Tor}$ 长正合列向左多写一项。
+与 $M$ 作张量积后，$\iota$ 诱导的映射可能有非零的核。要找出这个核，可以看 $\operatorname{Tor}$ 长正合列的这一段。
 
-![连接同态从 Tor 一次项到 N' 与 M 的张量积，随后是由 iota 诱导的映射。](#fig-1)
-*由正合性，$\ker(\iota\otimes\operatorname{id}_M)=\operatorname{im}\delta$。*
+![Tor 一次项之间由商映射诱导的箭头后接连接同态 δ，再接由包含映射 ι 诱导的张量积映射。](#fig-1)
+*由正合性，$\ker(\iota\otimes\operatorname{id}_M)=\operatorname{im}\delta$。若最左边一项为零，则 $\delta$ 还是单射。*
 
-若对所有 $N''$ 都有 $\operatorname{Tor}_1^R(N'',M)=0$，这个核便总是零。反过来，给定 $N''$，可选自由模 $N$ 满射到 $N''$。此时 $\operatorname{Tor}_1^R(N,M)=0$，所以 $\delta$ 是单射。若 $M$ 平坦，$\delta$ 的像又为零，故 $\operatorname{Tor}_1^R(N'',M)=0$。事实上，用平坦模作张量积保持自由消解的正合性，所以所有正次数的 $\operatorname{Tor}$ 都为零。
+若对所有 $N''$ 都有 $\operatorname{Tor}_1^R(N'',M)=0$，这个核便总是零，所以 $M$ 平坦。
 
-**有限生成理想判据.** 检验平坦性时，只需检验有限生成理想 $I\subseteq R$ 的包含映射，即检验下列乘法映射是否为单射。
+反过来，设 $M$ 平坦。给定 $N''$，选自由模 $N$ 满射到 $N''$，取 $N'$ 为核。图中最左边一项因 $N$ 自由而为零，故 $\delta$ 是单射。平坦性又保证 $\delta$ 的像为零，因而 $\operatorname{Tor}_1^R(N'',M)=0$。事实上，与平坦模作张量积保持自由消解的正合性，所以所有正次数的 $\operatorname{Tor}$ 都为零。
+
+**有限生成理想判据.** 要检验 $M$ 是否平坦，只需看有限生成理想 $I\subseteq R$ 的包含映射与 $M$ 作张量积后是否仍为单射。把 $R\otimes_R M$ 认作 $M$，要检验的就是乘法映射
 $$
 \mu_I\colon I\otimes_R M\longrightarrow M,\qquad a\otimes m\longmapsto am.
 $$
-每个理想都是其有限生成子理想的滤过并。张量积与滤过余极限交换，而模的滤过余极限保持正合，故上述条件给出任意理想 $I$ 的单射。取 $N=R$、$N'=I$，上图便给出
+假设对每个有限生成理想，$\mu_I$ 都是单射。每个理想都是其有限生成子理想的滤过并。张量积与滤过余极限交换，而模的滤过余极限保持正合，故 $\mu_I$ 对任意理想 $I$ 都是单射。取 $N=R$、$N'=I$，上图便给出
 $$
 \operatorname{Tor}_1^R(R/I,M)\cong\ker\mu_I=0.
 $$
 
-若 $P$ 由 $x_1,\ldots,x_r$ 生成，令 $P_j=Rx_1+\cdots+Rx_j$，$P_0=0$。每一步只添入一个生成元，所以 $P_j/P_{j-1}$ 由 $x_j$ 的像生成，同构于某个 $R/I$。由正合列
+这样就验证了所有循环模的 $\operatorname{Tor}_1$ 都为零，因为每个循环模都同构于某个 $R/I$。再设 $P$ 由 $x_1,\ldots,x_r$ 生成，令 $P_0=0$，$P_j=Rx_1+\cdots+Rx_j$。商模 $Q_j=P_j/P_{j-1}$ 由 $x_j$ 的像生成，所以是循环模。考察正合列
 $$
-\operatorname{Tor}_1^R(P_{j-1},M)\to\operatorname{Tor}_1^R(P_j,M)\to\operatorname{Tor}_1^R(P_j/P_{j-1},M)
+\operatorname{Tor}_1^R(P_{j-1},M)\to\operatorname{Tor}_1^R(P_j,M)\to\operatorname{Tor}_1^R(Q_j,M).
 $$
-归纳可知 $\operatorname{Tor}_1^R(P,M)=0$。任意模都是有限生成子模的滤过并，而 $\operatorname{Tor}_1$ 与滤过余极限交换，所以结论对任意模成立。
+右端为零。若左端也为零，中间一项就为零。从 $P_0=0$ 开始归纳，得到 $\operatorname{Tor}_1^R(P,M)=0$。任意模都是有限生成子模的滤过并，而 $\operatorname{Tor}_1$ 与滤过余极限交换，所以结论对任意模成立。这就证明了 $M$ 平坦。
 
 **无挠与平坦.** 设 $R$ 是主理想整环。对 $0\ne a\in R$，通过同构 $R\xrightarrow{\cdot a}(a)$ 把理想 $(a)$ 看作 $R$ 本身，$\mu_{(a)}$ 就是 $M$ 上乘以 $a$ 的映射。所以此时平坦等价于无挠。
 
@@ -88,13 +95,13 @@ $$
 $$
 x\otimes y-y\otimes x\in\ker\mu_{\mathfrak m}
 $$
-是非零元。它在 $(\mathfrak m/\mathfrak m^2)\otimes_k(\mathfrak m/\mathfrak m^2)$ 中的像是两个不同基向量之差。因此 $\mathfrak m$ 不平坦。
+是非零元。事实上，$x,y$ 的像构成 $\mathfrak m/\mathfrak m^2$ 的一组基，上式中的元素在 $(\mathfrak m/\mathfrak m^2)\otimes_k(\mathfrak m/\mathfrak m^2)$ 中的像是两个不同基向量之差。因此 $\mathfrak m$ 不平坦。
 
-**纯量扩张与局部性.** 对任意交换 $R$-代数 $B$ 和 $B$-模 $P$，有自然同构
+**纯量扩张与局部性.** 设 $B$ 是交换 $R$-代数。对任意 $B$-模 $P$，有自然同构
 $$
 P\otimes_B(B\otimes_R M)\cong P\otimes_R M.
 $$
-故 $M$ 在 $R$ 上平坦时，$B\otimes_R M$ 在 $B$ 上平坦。两次纯量扩张若都保持单射，复合也保持单射，所以平坦同态的复合平坦。
+若 $M$ 在 $R$ 上平坦，右边的函子保持 $B$-模之间的单射。因此经[[extension-of-scalars|纯量扩张]]得到的 $B\otimes_R M$ 在 $B$ 上平坦。两次纯量扩张若都保持单射，复合也保持单射，所以平坦同态的复合平坦。
 
 特别地，平坦模的局部化仍然平坦。反过来，若对每个极大理想 $\mathfrak m$，$M_{\mathfrak m}$ 在 $R_{\mathfrak m}$ 上都平坦，则定义中映射的核在每个极大理想处的局部化都是零，故核本身也是零。
 
@@ -110,7 +117,7 @@ $$
 g^*R^if_*\mathcal F\xrightarrow{\sim} R^if'_*(g')^*\mathcal F.
 $$
 
-**[[tor-independence|Tor-无关性]].** 在仿射情形 $X=\operatorname{Spec}A$、$S=\operatorname{Spec}R$、$S'=\operatorname{Spec}B$ 下，导出纤维积的坐标环为 $A\otimes_R^{\mathbf L}B$。导出纤维积与经典纤维积一致，恰好要求所有 $i>0$ 都有 $\operatorname{Tor}_i^R(A,B)=0$。要使这些 $\operatorname{Tor}$ 群消失，只需 $f,g$ 中有一个平坦。
+**[[tor-independence|Tor-无关性]].** 在同一个方块中，暂不要求 $g$ 平坦，设 $X=\operatorname{Spec}A$、$S=\operatorname{Spec}R$、$S'=\operatorname{Spec}B$。经典纤维积的坐标环为 $A\otimes_R B$，导出纤维积的坐标环为 $A\otimes_R^{\mathbf L}B$。后者的第 $i$ 个同伦群是 $\operatorname{Tor}_i^R(A,B)$。因而两个纤维积一致，当且仅当所有正次数的 $\operatorname{Tor}$ 都为零。由前面的平坦性判据，$f,g$ 中只要有一个平坦，这个条件就成立。
 
 ## 补充
 
@@ -132,20 +139,20 @@ $$
 $$
 N\otimes_R M\ \hookleftarrow\ M/IM\ \twoheadrightarrow\ M/\mathfrak mM.
 $$
-右端非零，中间和左端就都非零。反向只需取 $N=R/\mathfrak m$。
+左边的箭头仍是单射，因为 $M$ 平坦。右边的箭头仍是满射，因为张量积右正合。右端非零，中间和左端就都非零。反向只需取 $N=R/\mathfrak m$。
 
 **整数上的例子.** $\mathbb Q$ 虽然平坦，对每个素数 $p$ 却都有 $\mathbb Q/p\mathbb Q=0$。改取
 $$
 M=\mathbb Z[1/2]\oplus\mathbb Z[1/3].
 $$
-没有素数能同时整除 $2$ 和 $3$，所以至少有一个直和项模 $p$ 后仍非零，故 $M$ 忠实平坦。
+对素数 $p$，若 $p\mid a$，则 $\mathbb Z[1/a]$ 中的 $p$ 可逆，模 $p$ 后得到零环。若 $p\nmid a$，则模 $p$ 后仍得到 $\mathbb F_p$。没有素数同时整除 $2$ 和 $3$，所以 $M$ 至少有一个直和项在模 $p$ 后非零，故 $M$ 忠实平坦。图中每行的实心点正是相应局部化的纤维非零的地方。
 
 ![整数环的素谱上，D(2) 和 D(3) 各遗漏一个不同的闭点，有理数域的谱只映到泛点。](#fig-3)
 *末列的 $p$ 代表任意大于 $5$ 的素数，空圈表示不在像里的点。$D(2)$ 与 $D(3)$ 合起来覆盖整个素谱，而 $\operatorname{Spec}\mathbb Q$ 的像只有泛点。*
 
 # flatness
 
-Does tensoring with a fixed module preserve injections? Multiplication by $2$ on the integers is injective, but after tensoring with $\mathbb F_2$ it becomes zero.
+Does taking the [[tensor-product|tensor product]] with a fixed module preserve injections? Multiplication by $2$ on $\mathbb Z$ is injective. Since $2$ is zero in $\mathbb F_2$, tensoring with $\mathbb F_2$ turns this injection into the zero map.
 $$
 \mathbb Z\xrightarrow{\cdot2}\mathbb Z
 \qquad\longmapsto\qquad
@@ -175,13 +182,17 @@ is flat.
 $$
 \operatorname{Spec} k\hookrightarrow\mathbb A^1_k.
 $$
-Even after localizing at the origin, multiplication by $t$ is injective and becomes zero upon reduction modulo $t$. Thus this immersion is not flat.
+At the origin the induced map of local rings is $k[t]_{(t)}\to k$. Multiplication by $t$ is still injective on $k[t]_{(t)}$ but becomes zero after tensoring with $k$. Thus the closed immersion is not flat.
 
-**Localizations.** Tensoring with $S^{-1}R$ amounts to [[ring-localization|localization]] at the multiplicative subset $S$. Localization preserves injections, so $S^{-1}R$ is flat. For instance, $\mathbb Q$ is flat over $\mathbb Z$. This example also shows that a flat module need not be projective.
+**Free and projective modules.** Tensoring with a free module takes a direct sum of copies of the original map and thus preserves injections. If the free module splits as a direct sum, the induced map splits accordingly. A direct sum of maps is injective only if each summand is injective. Thus direct summands of free modules, that is, projective modules, are flat.
 
-Indeed, every rational number is divisible by every positive integer. Its image under a homomorphism $\mathbb Q\to\mathbb Z$ must have the same property, so the image is zero. Applying this to each coordinate shows that every map from $\mathbb Q$ to a free abelian group vanishes. If $\mathbb Q$ were projective, it would embed in such a group.
+**Localizations.** Must every flat module be projective? Let $S$ be a multiplicative subset of $R$. Tensoring with $S^{-1}R$ amounts to [[ring-localization|localization]] at $S$, which preserves injections. Thus $S^{-1}R$ is flat over $R$. In particular, $\mathbb Q$ is flat over $\mathbb Z$, yet it is not projective.
 
-**Free and projective modules.** Tensoring with a free module takes a direct sum of copies of the given map and thus preserves injections. The same holds for any direct summand of a free module, so projective modules are flat.
+Indeed, for a group homomorphism $\varphi\colon\mathbb Q\to\mathbb Z$ and $q\in\mathbb Q$, we have
+$$
+\varphi(q)=n\varphi(q/n)
+$$
+for every positive integer $n$. Thus $\varphi(q)$ is divisible by every positive integer, so it must be zero. Applying this to each coordinate shows that every map from $\mathbb Q$ to a free abelian group vanishes. If $\mathbb Q$ were projective, it would embed in such a group.
 
 ## Properties
 
@@ -191,27 +202,29 @@ $$
 $$
 remains exact after tensoring, it therefore suffices to check that the map on the left stays injective. Every injection fits into such a sequence, so $M$ is flat precisely when this functor is exact.
 
-To see where a kernel could arise on the left, look one term further back in the long exact sequence of $\operatorname{Tor}$.
+To identify the kernel of the map induced by $\iota$ after tensoring with $M$, consider this part of the long exact sequence of $\operatorname{Tor}$.
 
-![The connecting map goes from the first Tor group to N' tensored with M, followed by the map induced by iota.](#fig-1)
-*Exactness gives $\ker(\iota\otimes\operatorname{id}_M)=\operatorname{im}\delta$.*
+![The map of first Tor groups induced by the quotient is followed by the connecting map delta, then by the map induced by iota on tensor products.](#fig-1)
+*Exactness gives $\ker(\iota\otimes\operatorname{id}_M)=\operatorname{im}\delta$. If the leftmost term vanishes, $\delta$ is also injective.*
 
-If $\operatorname{Tor}_1^R(N'',M)=0$ for every $N''$, this kernel always vanishes. Conversely, given $N''$, choose a free module $N$ surjecting onto it. Then $\operatorname{Tor}_1^R(N,M)=0$, so $\delta$ is injective. If $M$ is flat, the image of $\delta$ is also zero, giving $\operatorname{Tor}_1^R(N'',M)=0$. In fact, tensoring with a flat module preserves exactness of free resolutions, so all positive $\operatorname{Tor}$ groups vanish.
+If $\operatorname{Tor}_1^R(N'',M)=0$ for every $N''$, this kernel always vanishes, so $M$ is flat.
+
+Conversely, suppose $M$ is flat. Given $N''$, choose a surjection from a free module $N$ onto $N''$ and let $N'$ be its kernel. The leftmost group vanishes because $N$ is free, so $\delta$ is injective. Flatness of $M$ also forces the image of $\delta$ to vanish. Thus $\operatorname{Tor}_1^R(N'',M)=0$. In fact, tensoring with a flat module preserves exactness of free resolutions, so all positive $\operatorname{Tor}$ groups vanish.
 
 **The finitely generated ideal criterion.** To test flatness, it suffices to consider inclusions of finitely generated ideals $I\subseteq R$. The map to test for injectivity is multiplication
 $$
 \mu_I\colon I\otimes_R M\longrightarrow M,\qquad a\otimes m\longmapsto am.
 $$
-Every ideal is a filtered union of finitely generated ideals. Tensor products commute with filtered colimits and filtered colimits of modules are exact, so the condition gives injectivity for every ideal $I$. Setting $N=R$ and $N'=I$ in the diagram gives
+Suppose $\mu_I$ is injective for each finitely generated ideal. Every ideal is a filtered union of finitely generated ideals. Tensor products commute with filtered colimits and filtered colimits of modules are exact, so $\mu_I$ is injective for every ideal $I$. Setting $N=R$ and $N'=I$ in the diagram gives
 $$
 \operatorname{Tor}_1^R(R/I,M)\cong\ker\mu_I=0.
 $$
 
-If $P$ is generated by $x_1,\ldots,x_r$, put $P_j=Rx_1+\cdots+Rx_j$ and $P_0=0$. Each step adds one generator, so the image of $x_j$ generates $P_j/P_{j-1}$, which is therefore isomorphic to some $R/I$. The exact sequence
+This proves vanishing for all cyclic modules, since each is isomorphic to some $R/I$. Now let $P$ be generated by $x_1,\ldots,x_r$. Set $P_0=0$ and $P_j=Rx_1+\cdots+Rx_j$. The image of $x_j$ generates $Q_j=P_j/P_{j-1}$, so $Q_j$ is cyclic. Consider the exact sequence
 $$
-\operatorname{Tor}_1^R(P_{j-1},M)\to\operatorname{Tor}_1^R(P_j,M)\to\operatorname{Tor}_1^R(P_j/P_{j-1},M)
+\operatorname{Tor}_1^R(P_{j-1},M)\to\operatorname{Tor}_1^R(P_j,M)\to\operatorname{Tor}_1^R(Q_j,M).
 $$
-gives $\operatorname{Tor}_1^R(P,M)=0$ by induction. Every module is a filtered union of finitely generated submodules, and $\operatorname{Tor}_1$ commutes with filtered colimits, so the conclusion holds for all modules.
+The term on the right vanishes. If the term on the left vanishes too, so does the middle term. Starting with $P_0=0$, induction gives $\operatorname{Tor}_1^R(P,M)=0$. Every module is a filtered union of finitely generated submodules, and $\operatorname{Tor}_1$ commutes with filtered colimits, so this proves flatness of $M$.
 
 **Torsion-freeness and flatness.** Over a principal ideal domain, identify a nonzero ideal $(a)$ with $R$ via $R\xrightarrow{\cdot a}(a)$. Then $\mu_{(a)}$ is multiplication by $a$ on $M$. Thus flatness is equivalent to torsion-freeness in this case.
 
@@ -219,13 +232,13 @@ For a field $k$ and $R=k[x,y]$, the ideal $\mathfrak m=(x,y)$ is torsion-free as
 $$
 x\otimes y-y\otimes x\in\ker\mu_{\mathfrak m}
 $$
-is nonzero. Its image in $(\mathfrak m/\mathfrak m^2)\otimes_k(\mathfrak m/\mathfrak m^2)$ is the difference of two distinct basis vectors. Hence $\mathfrak m$ is not flat.
+is nonzero. Indeed, the classes of $x$ and $y$ form a basis of $\mathfrak m/\mathfrak m^2$, so the image of this element in $(\mathfrak m/\mathfrak m^2)\otimes_k(\mathfrak m/\mathfrak m^2)$ is the difference of two distinct basis vectors. Hence $\mathfrak m$ is not flat.
 
 **Extension of scalars and locality.** For any commutative $R$-algebra $B$ and any $B$-module $P$ there is a natural isomorphism
 $$
 P\otimes_B(B\otimes_R M)\cong P\otimes_R M.
 $$
-Hence if $M$ is flat over $R$, then $B\otimes_R M$ is flat over $B$. If two successive extensions of scalars preserve injections, so does their composite. Thus composites of flat ring maps are flat.
+If $M$ is flat over $R$, the functor on the right preserves injections of $B$-modules. Thus [[extension-of-scalars|extension of scalars]] gives a flat $B$-module $B\otimes_R M$. If two successive extensions of scalars preserve injections, so does their composite. Thus composites of flat ring maps are flat.
 
 In particular, localizations of flat modules are flat. Conversely, suppose $M_{\mathfrak m}$ is flat over $R_{\mathfrak m}$ for every maximal ideal $\mathfrak m$. Then the kernel of the map in the definition vanishes after localization at every maximal ideal, so it vanishes.
 
@@ -241,7 +254,7 @@ $$
 g^*R^if_*\mathcal F\xrightarrow{\sim} R^if'_*(g')^*\mathcal F.
 $$
 
-**[[tor-independence|Tor-independence]].** In the affine case $X=\operatorname{Spec}A$, $S=\operatorname{Spec}R$, $S'=\operatorname{Spec}B$, the derived fiber product has coordinate ring $A\otimes_R^{\mathbf L}B$. It agrees with the classical fiber product precisely when $\operatorname{Tor}_i^R(A,B)=0$ for every $i>0$. For this vanishing, it suffices that either $f$ or $g$ be flat.
+**[[tor-independence|Tor-independence]].** In the same square, drop the flatness assumption on $g$ and suppose $X=\operatorname{Spec}A$, $S=\operatorname{Spec}R$ and $S'=\operatorname{Spec}B$. The classical fiber product has coordinate ring $A\otimes_R B$. The derived fiber product has coordinate ring $A\otimes_R^{\mathbf L}B$, whose $i$th homotopy group is $\operatorname{Tor}_i^R(A,B)$. Thus the two fiber products agree precisely when all positive $\operatorname{Tor}$ groups vanish. By the flatness criterion above, it suffices that either $f$ or $g$ be flat.
 
 ## Supplements
 
@@ -263,13 +276,13 @@ Hence $H=0$, so the original sequence is exact at the middle term.
 $$
 N\otimes_R M\ \hookleftarrow\ M/IM\ \twoheadrightarrow\ M/\mathfrak mM.
 $$
-If the right term is nonzero, so are the middle and left terms. The converse follows by taking $N=R/\mathfrak m$.
+The left arrow is injective by flatness of $M$, and the right arrow is surjective by right exactness of tensor products. If the term on the right is nonzero, so are the middle and left terms. The converse follows by taking $N=R/\mathfrak m$.
 
 **Examples over the integers.** Although $\mathbb Q$ is flat, $\mathbb Q/p\mathbb Q=0$ for every prime $p$. Consider instead
 $$
 M=\mathbb Z[1/2]\oplus\mathbb Z[1/3].
 $$
-No prime divides both $2$ and $3$, so at least one summand survives reduction modulo $p$. Thus $M$ is faithfully flat.
+For a prime $p$, reduction of $\mathbb Z[1/a]$ modulo $p$ gives the zero ring if $p\mid a$, since $p$ is then a unit. If $p\nmid a$, the result is $\mathbb F_p$. No prime divides both $2$ and $3$, so at least one summand survives reduction modulo $p$. Thus $M$ is faithfully flat. The filled dots in each row mark the points where the corresponding localization has nonzero fiber.
 
 ![On the prime spectrum of the integers, D(2) and D(3) omit different closed points. The spectrum of the rationals maps only to the generic point.](#fig-3)
 *In the last column $p$ is any prime greater than $5$. Open circles mark the missing points. Together $D(2)$ and $D(3)$ cover the whole spectrum, whereas the image of $\operatorname{Spec}\mathbb Q$ consists only of the generic point.*
@@ -277,8 +290,9 @@ No prime divides both $2$ and $3$, so at least one summand survives reduction mo
 # 图源 / Figure sources
 
 ```tikz fig-1
-\begin{tikzcd}[column sep=3em]
-\operatorname{Tor}_1^R(N'',M)\arrow[r,"\delta",draw=red!70!black] & N'\otimes_R M \arrow[r,"{\iota\otimes\mathrm{id}_M}"] & N\otimes_R M
+\begin{tikzcd}[column sep=2.8em, row sep=2.1em]
+\operatorname{Tor}_1^R(N,M) \arrow[r] & \operatorname{Tor}_1^R(N'',M) \arrow[d,"\delta",draw=red!70!black] & \\
+& N'\otimes_R M \arrow[r,"{\iota\otimes\mathrm{id}_M}"] & N\otimes_R M
 \end{tikzcd}
 ```
 

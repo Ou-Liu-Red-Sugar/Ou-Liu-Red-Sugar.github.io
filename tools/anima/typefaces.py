@@ -27,6 +27,8 @@ def used():
     globs = (
         'assets/anima/zh.html', 'assets/anima/books/*.html', 'layouts/anima/*.html', 'data/anima/*.json',
         'tools/anima/wiki/*/*.md', 'content-zh/wiki/_index.md',
+        'layouts/partials/wiki/**/*.html', 'data/wiki_notice.json',
+        'assets/js/wiki-*.js', 'static/notebook/wiki-discussions.js',
         'layouts/wiki/*.html', 'layouts/notes/anima*.html', 'layouts/notes/series.html', 'layouts/partials/home/math-shelf.html',
         'layouts/partials/notebook/*.html', 'content-zh/notes/jihe-shengxiang.md',
         'static/notebook/anima*.js', 'static/notebook/geometry*.js', 'static/notebook/math-library.js',

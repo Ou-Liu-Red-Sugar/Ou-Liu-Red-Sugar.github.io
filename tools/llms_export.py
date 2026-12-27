@@ -295,6 +295,8 @@ def search_instructions(base, lang):
 def site_sections(base, lang):
     """Keep the two language indexes and llms.txt on the same public routes."""
     zh = lang == "zh"
+    notice = json.loads((Path(__file__).resolve().parents[1] / "data/wiki_notice.json").read_text(encoding="utf-8"))[lang]
+    wiki_note = ("" if zh else " ").join((notice["review"], notice["reuse"]))
 
     def link(path, cn, en):
         return f"[{cn if zh else en}]({urljoin(base, '/agent/' + path)})"
@@ -311,6 +313,7 @@ def site_sections(base, lang):
         row(link(f"{lang}/wiki/index.md", "按学科查 Wiki", "Wiki by subject"),
             link("wiki.json", "双语词目与别名", "Bilingual terms and aliases"),
             link(f"{lang}/glossary.json", "缩写与准则", "Abbreviations and standards")),
+        "  " + wiki_note,
         row(link("zh/accounting/index.md", "基础会计学原理", "Accounting (Chinese)"),
             link("zh/blog/index.md", "随笔", "Blog (Chinese)"),
             link("en/invest/index.md", "Investing Lab（英文独立专栏）", "Investing Lab (separate English series)")),

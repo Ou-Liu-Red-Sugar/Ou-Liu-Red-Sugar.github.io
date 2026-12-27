@@ -12,7 +12,7 @@
   <header class="w-front">
     <div class="w-hero-text">
       <h1><i>Wiki</i> <span>{{ if $zh }}双语词典{{ else }}Bilingual dictionary{{ end }}</span></h1>
-      <p class="w-status-note">{{ partial "wiki/status.html" $lang }}</p>
+      {{ partial "wiki/reader-note.html" (dict "lang" $lang "directory" true) }}
       <nav aria-label="{{ if $zh }}站内栏目入口{{ else }}Site collections{{ end }}">
         <a href="{{ $series }}">{{ if $zh }}几何生象{{ else }}Anima of Geometry{{ end }}</a>
         <a href="/{{ $lang }}/notes/">{{ if $zh }}数学讲义{{ else }}Math notes{{ end }}</a>
@@ -51,7 +51,7 @@
     {{ end }}
   </header>
 
-  <div class="w-search-row">
+  <div class="w-search-row" data-lookup-labels="{{ delimit (apply $lib.glossary "index" "." "code") " · " }}">
     <div class="m-filter">
       <label class="m-query">{{ partial "notebook/icon.html" (dict "name" "search") }}
         <input type="search" autocomplete="off" spellcheck="false" name="q" aria-label="{{ if $zh }}查词、缩写、准则号、篇号或股票代码{{ else }}Search terms, codes, standards, article IDs or tickers{{ end }}" placeholder="{{ if $zh }}查词、缩写或编号{{ else }}Term or code{{ end }}">
@@ -77,11 +77,6 @@
       <span class="m-count" role="status"><span data-count>{{ len $lib.terms }}</span> {{ if $zh }}个义项{{ else }}<span data-unit>entries</span>{{ end }}</span>
       <button type="button" data-reset hidden>{{ if $zh }}重置{{ else }}Reset{{ end }}</button>
     </div>
-    <button type="button" class="w-lookup" data-glossary-open="query" aria-controls="w-glossary-dialog" aria-haspopup="dialog">
-      {{ partial "notebook/icon.html" (dict "name" "book-open") }}
-      <span>{{ if $zh }}缩写与准则{{ else }}Codes<span class="w-label-wide"> &amp; standards</span>{{ end }}</span>
-      <kbd>Shift G</kbd>
-    </button>
   </div>
   <nav class="w-domains" aria-label="{{ if $zh }}按领域筛选{{ else }}Filter by domain{{ end }}">
     <a href="/{{ $lang }}/wiki/" data-domain-tab="" aria-current="true">{{ if $zh }}全部{{ else }}All{{ end }} <small>{{ len $lib.terms }}</small></a>
@@ -116,7 +111,7 @@
           {{ $refs := index $lib.crosslinks.filters . }}
           <li id="term-{{ . }}" data-domain="{{ $entry.domain }}" data-topic="{{ $entry.cat }}" data-collection="{{ index $refs 0 }}" data-codes="{{ index $refs 1 }}" data-search="{{ . }} {{ delimit $entry.aliases " " }}{{ with $entry.keywords }} {{ delimit . " " }}{{ end }}{{ with index $codes . }} {{ . }}{{ end }}"{{ if $entry.extra }} data-extra{{ end }}{{ if $hasFig }} data-fig{{ end }}{{ if $entry.stub }} data-stub{{ end }}>
             <a href="/{{ $lang }}/wiki/{{ . }}/">
-              <span>{{ index $entry.title $lang }}</span>
+              <span{{ with $entry.definitions }} data-definitions="{{ jsonify . }}"{{ end }}>{{ index $entry.title $lang }}</span>
               <span lang="{{ $other }}">{{ index $entry.title $other }}</span>
               {{ if or $entry.extra $hasFig $entry.stub }}
                 <small>{{ if $hasFig }}<i>{{ if $zh }}图{{ else }}Fig{{ end }}</i>{{ end }}{{ if $entry.extra }}<b>{{ if $zh }}推导{{ else }}Note{{ end }}</b>{{ end }}{{ if $entry.stub }}<u>{{ if $zh }}占位{{ else }}Stub{{ end }}</u>{{ end }}</small>
@@ -132,4 +127,5 @@
     </div>
   </div>
 </article>
+{{ partial "notebook/discussions.html" (dict "page" . "wiki" true "directory" true "entry" (dict "id" "index" "title" (cond $zh "Wiki 反馈与许愿" "Wiki feedback and requests") "url" (printf "/%s/wiki/#wiki-feedback" $lang))) }}
 {{ end }}

@@ -3,6 +3,7 @@ order = 12
 catalog_order = 10
 related = ["associated-graded-object", "filtration", "rees-algebra", "normal-cone", "deformation-to-the-normal-cone", "regular-closed-immersion"]
 glossary = ["I:associated graded algebra"]
+tags = ["GYBP"]
 
 [[references]]
 author = "The Stacks Project Authors"
@@ -17,13 +18,25 @@ title = "Regular local rings"
 url = "https://stacks.math.columbia.edu/tag/00NN"
 lang = "en"
 locators = [{ locator = "Lemmas 10.106.1–2 (Tag 00NN)" }]
+
+[[references]]
+author = "The Stacks Project Authors"
+title = "Koszul regular sequences"
+url = "https://stacks.math.columbia.edu/tag/062D"
+lang = "en"
+locators = [{ locator = "§15.31 (Tag 062D)" }]
 +++
 
 # 相伴分次代数
 
-怎样取出多项式 $x^2+xy+y^3$ 的最低次齐次部分？设 $k$ 是域，在 $k[x,y]$ 中令 $I=(x,y)$。这个多项式属于 $I^2$，模去 $I^3$ 就只留下 $x^2+xy$。对任意 $f\in I^n$，它在 $I^n/I^{n+1}$ 中的类只由 $n$ 次齐次部分决定。把这些商按次数放在一起，再让不同次数的元素相乘，就得到 $I$-进滤链的**相伴分次代数**。
+非零多项式在原点消失到几阶，看它的最低次项就知道了。例如，设 $k$ 是域，在 $k[x,y]$ 中取 $I=(x,y)$。多项式 $f=x^2+xy+y^3$ 在原点消失到二阶。用 $I$ 的幂也能看出这一点。
+$$
+f\in I^2,\qquad f\equiv x^2+xy\not\equiv0\pmod{I^3}.
+$$
 
-在多项式环里，直接看单项式的次数就够了。若环中有关系，例如 $y^2=x^3$，同一个元素就有了不同次数的写法。这时怎样判断它在原点消失到几阶？只需看它属于 $I$ 的哪些幂。
+但在尖点 $y^2=x^3$ 上，同一个函数既可以写成 $y^2$，又可以写成 $x^3$。它在原点消失到几阶？在尖点的坐标环中仍取 $I=(x,y)$。由 $y^2=x^3\in I^3$ 可知，$y^2$ 在 $I^2/I^3$ 中的类为零。要判断它是否恰好消失到三阶，还得看它在 $I^3/I^4$ 中的类。
+
+把这些相邻两次幂的商按次数作直和，再用原环的乘法定义齐次元的乘法，就得到 $I$-进滤链的**相伴分次代数**。
 
 ## 定义
 
@@ -43,31 +56,33 @@ $$
 $$
 \operatorname{gr}_I k[x,y]\cong k[U,V].
 $$
-再看尖点的坐标环 $A=k[x,y]/(y^2-x^3)$。仍取 $I=(x,y)$。由于 $y^2=x^3\in I^3$，有 $V^2=[y^2]_2=0$。要知道 $y^2$ 恰好消失到几阶，还得看它是否属于 $I^4$。
+现在取尖点的坐标环 $A=k[x,y]/(y^2-x^3)$，仍记 $I=(x,y)$，$U=[x]_1$，$V=[y]_1$。我们已经知道 $V^2=[y^2]_2=0$。要判断 $[y^2]_3$ 是否为零，只需看 $x^3$ 是否属于 $I^4$。为此，我们把各次幂 $I^n$ 一并算出。
 
-把每个 $y^2$ 换成 $x^3$，总次数只会增加。每个元素都能唯一地写成 $a(x)+b(x)y$，所以对 $n\ge1$ 有
+由于 $y^2-x^3$ 关于 $y$ 首一，$A$ 中的元素能唯一地写成 $a(x)+b(x)y$。对 $n\ge1$，考虑总次数至少为 $n$ 的单项式。每把一个 $y^2$ 换成 $x^3$，总次数就增加一。因此，化简后得到的单项式形如 $x^i$（$i\ge n$）或 $x^jy$（$j\ge n-1$）。反过来，这些单项式都在 $I^n$ 中，故
 $$
 I^n=x^nk[x]\oplus x^{n-1}k[x]y.
 $$
-因此 $x^3\notin I^4$。同一个 $y^2$ 在二次分量中的类为零，初始形式却是三次的 $U^3$。对每个 $n\ge1$，$I^n/I^{n+1}$ 以 $U^n,U^{n-1}V$ 为基，所以除了 $V^2=0$ 没有别的独立关系。
+取 $n=4$ 可知 $x^3\notin I^4$。所以，虽然 $y$ 的初始形式 $V$ 的平方为零，$y^2$ 的初始形式却是 $[x^3]_3=U^3$。
+
+将 $I^n$ 的分解与 $I^{n+1}$ 的分解相比较，可见对每个 $n\ge1$，$U^n,U^{n-1}V$ 构成 $I^n/I^{n+1}$ 的一组基。它们恰好是模去 $V^2$ 后剩下的 $n$ 次单项式。因此
 $$
 \operatorname{gr}_I A\cong k[U,V]/(V^2).
 $$
 
 ![尖点只有一支。横轴上画出的两道红线表示切锥的重数为二。](#fig-1)
-*图示实尖点。它在原点的切锥是二重直线。两道红线表示重数，支撑集只有一条直线。*
+*尖点在原点的切锥由 $V^2=0$ 给出。图中画的是实点，两道红线表示重数为二，切锥的支撑集只有一条直线。*
 
-由 $x=s^2$，$y=s^3$ 可把 $A$ 认作 $k[s^2,s^3]\subset k[s]$。原环是整环，相伴分次代数中却有非零[[nilpotent|幂零元]] $V$。
+令 $x=s^2$，$y=s^3$，上面的 $a(x)$ 和 $b(x)y$ 就分别只含 $s$ 的偶次幂和奇次幂，彼此不会抵消。于是 $A\cong k[s^2,s^3]\subseteq k[s]$ 是整环，它的相伴分次代数中却有非零[[nilpotent|幂零元]] $V$。
 
-**整数环.** 对素数 $p$，每个 $(p^n)/(p^{n+1})$ 都以 $p^n$ 的类为 $\mathbb F_p$-基。因此 $\operatorname{gr}_{(p)}\mathbb Z\cong\mathbb F_p[T]$，其中 $T=[p]_1$。
+**整数环.** 设 $p$ 是素数。记 $T=[p]_1$，则 $(p^n)/(p^{n+1})$ 是一维 $\mathbb F_p$-向量空间，基向量 $[p^n]_n$ 恰好是 $T^n$。因此 $\operatorname{gr}_{(p)}\mathbb Z\cong\mathbb F_p[T]$。
 
 ## 性质
 
-**乘法与消失阶.** 若 $a\in I^m$，$b\in I^n$，改变代表元时乘积之差满足
+**乘法与消失阶.** 设 $a\in I^m$，$b\in I^n$。将代表元换成 $a+u$ 和 $b+v$，其中 $u\in I^{m+1}$，$v\in I^{n+1}$。两个乘积之差满足
 $$
-(a+u)(b+v)-ab=av+ub+uv\in I^{m+n+1}
+(a+u)(b+v)-ab=av+ub+uv\in I^{m+n+1}.
 $$
-其中 $u\in I^{m+1}$，$v\in I^{n+1}$。这就说明乘法与代表元的选取无关。若 $a,b$ 的消失阶为 $m,n$，它们的初始形式之积为零，当且仅当 $ab\in I^{m+n+1}$。尖点上的 $y\cdot y$ 就是这样的例子。
+这就说明乘法与代表元的选取无关。若 $a,b$ 的消失阶分别为 $m,n$，它们的初始形式之积为零，当且仅当 $ab\in I^{m+n+1}$。尖点上的 $y\cdot y$ 就是这样的例子。
 
 **一次分量与关系.** $I^n$ 由 $I$ 中 $n$ 个元素的乘积生成，所以一次分量 $I/I^2$ 生成整个 $(A/I)$-代数。于是有典范满射
 $$
@@ -77,7 +92,12 @@ $$
 
 **有限生成与完备化.** 若 $I$ 有限生成，上面的满射说明 $\operatorname{gr}_I A$ 是有限生成的 $(A/I)$-代数。特别地，若 $A$ 是 Noether 环，则由 Hilbert 基定理，$\operatorname{gr}_I A$ 也是 Noether 环。
 
-仍设 $I$ 有限生成。记 $\widehat A=\lim_n A/I^n$，$\widehat I=I\widehat A$。由 $\widehat A/\widehat I^n\cong A/I^n$，比较相邻两个商环之间的映射的核，得到
+仍设 $I$ 有限生成。记 $\widehat A=\lim_n A/I^n$，$\widehat I=I\widehat A$。完备化映射 $A\to\widehat A$ 在模去 $I$ 的各次幂后诱导同构。比较相邻两次幂对应的商映射，得到交换图。
+
+![上行为完备化前的商映射及其核，下行为完备化后的商映射及其核。左侧虚线表示核之间的映射。](#fig-completion)
+*中列和右列的竖箭头是同构，因此左列两个核之间的映射也是同构。*
+
+各次分量之间的同构都由环同态 $A\to\widehat A$ 诱导，因而保持乘法，合起来给出
 $$
 \operatorname{gr}_I A\xrightarrow{\sim}\operatorname{gr}_{\widehat I}\widehat A.
 $$
@@ -91,13 +111,22 @@ $$
 C_{Z/X}=\operatorname{Spec}(\operatorname{gr}_I A)
 \hookrightarrow\operatorname{Spec}(\operatorname{Sym}_{A/I}(I/I^2)).
 $$
-固定 $Z$ 的一个 $R$-点，即环同态 $A/I\to R$。右边在这个点上方的 $R$-点就是 $(A/I)$-线性映射 $I/I^2\to R$。要落在法锥里，相应的代数同态还得把 $\ker\Phi_I$ 送到零。在尖点例中，这要求 $V$ 的像平方为零。若 $Z\hookrightarrow X$ 是[[regular-closed-immersion|正则闭浸入]]，则 $\Phi_I$ 是同构，法锥就是[[normal-bundle|法丛]] $N_{Z/X}$。
+给定 $Z$ 的一个 $R$-点 $A/I\to R$，右边在这个点上方的 $R$-点对应于 $(A/I)$-线性映射 $I/I^2\to R$。这样的点落在法锥里，当且仅当相应的代数同态把 $\ker\Phi_I$ 送到零。若 $Z\hookrightarrow X$ 是[[regular-closed-immersion|正则闭浸入]]，则 $\Phi_I$ 是同构，法锥就是[[normal-bundle|法丛]] $N_{Z/X}$。
 
-**形变到法锥.** 怎样把尖点形变到二重直线？引入参数 $t$，在 $t$ 可逆处令 $x=tu$，$y=tv$。代入原方程，约去 $t^2$，得到
+尖点在原点的法锥就是前面算出的切锥。它在 $k$-代数 $R$ 上的点为
+$$
+\{(u,v)\in R^2\mid v^2=0\}.
+$$
+当 $R=k$ 时只能取 $v=0$。若取[[dual-numbers|对偶数环]] $R=k[\varepsilon]/(\varepsilon^2)$，则 $(0,\varepsilon)$ 也在切锥上。这就把二重直线和直线 $V=0$ 区分开了。
+
+**[[deformation-to-the-normal-cone|形变到法锥]].** 怎样把尖点形变到这条二重直线？引入参数 $t$，在 $t$ 可逆处令 $x=tu$，$y=tv$。代入原方程，约去 $t^2$，得到
 $$
 v^2=tu^3.
 $$
-多项式 $v^2-tu^3$ 关于 $v$ 首一，所以商环是自由 $k[t,u]$-模，乘以 $t$ 是单射。于是这个方程给出的正是 $D(t)$ 上这族曲线的概形论闭包。令 $t=0$ 就得到二重直线。
+多项式 $v^2-tu^3$ 关于 $v$ 首一，所以商环是自由 $k[t,u]$-模，乘以 $t$ 是单射。商环因而嵌入其在 $t$ 处的局部化。这说明该方程给出的正是 $D(t)$ 上这族曲线的概形论闭包。令 $t=0$ 就得到二重直线。
+
+![实尖点的形变在 t = 0 处是二重直线，在 t = 1/4 和 t = 1 处是尖点。虚线连接原点。](#fig-2)
+*每条曲线的纵坐标为 $u$，横坐标为 $v$。虚线连接各纤维的原点。图中参数轴不按比例绘制。*
 
 刚才引入的新坐标正是 $u=x/t$ 和 $v=y/t$。一般地，把 $a/t$（$a\in I$）当作新函数添到 $A[t]$ 中，得到[[rees-algebra|扩展 Rees 代数]]
 $$
@@ -107,14 +136,13 @@ $$
 $$
 0\to D\xrightarrow{\cdot t}D\to\operatorname{gr}_I A\to0.
 $$
-于是 $\operatorname{Def}_Z(X)=\operatorname{Spec}D$ 在 $t=0$ 处的纤维是法锥。另一方面，$D[t^{-1}]=A[t,t^{-1}]$。
+于是 $\operatorname{Def}_Z(X)=\operatorname{Spec}D$ 在 $t=0$ 处的纤维是法锥。又因 $D[t^{-1}]=A[t,t^{-1}]$，在 $D(t)$ 上得到 $X\times\mathbb G_m$。
 
-![实尖点的形变在 t = 0 处是二重直线，在 t = 1/4 和 t = 1 处是尖点。虚线连接原点。](#fig-2)
-*图示实尖点的形变，参数轴不按比例绘制。纵坐标为 $u$，每条曲线的横坐标为 $v$。在 $D(t)$ 上，这个族是 $X\times\mathbb G_m$。虚线所示的 $Z\times\mathbb A^1$ 由把所有 $a/t$ 送到零的商映射 $D\to(A/I)[t]$ 给出。*
+图中的虚线也有一般的构造。把每个 $a/t$ 送到零，保留 $t$，就得到满射 $D\to(A/I)[t]$。它给出形变空间中的闭子概形 $Z\times\mathbb A^1$。
 
-若 $A$ 是域 $k$ 上的代数，则 $A[t,t^{-1}]$ 在 $k[t]$ 上无挠，它的 $k[t]$-子模 $D$ 也无挠。由于 $k[t]$ 是主理想整环，$D$ 在 $k[t]$ 上平坦。一般不能断言 $D$ 在 $\mathbb Z[t]$ 上平坦。例如取 $A=\mathbb F_p$ 和 $I=0$，就有 $D=\mathbb F_p[t]$，其上乘以 $p$ 为零。
+若 $A$ 是域 $k$ 上的代数，则 $A[t,t^{-1}]$ 在 $k[t]$ 上无挠，它的 $k[t]$-子模 $D$ 也无挠。由于 $k[t]$ 是主理想整环，$D$ 在 $k[t]$ 上[[flatness|平坦]]。一般不能断言 $D$ 在 $\mathbb Z[t]$ 上平坦。例如取 $A=\mathbb F_p$ 和 $I=0$，就有 $D=\mathbb F_p[t]$，其上乘以 $p$ 为零。
 
-**同伦纯性.** 为应用[[homotopy-purity|同伦纯性定理]]，现在设 $S$ 是拟紧拟分离概形，$Z\hookrightarrow X$ 是两个有限表现光滑 $S$-概形之间的闭浸入。仿射开集上的形变空间粘合成 $W=\operatorname{Def}_Z(X)$。记 $T=Z\times\mathbb A^1$，则 $T$ 在 $t=1$ 处给出 $Z\subset X$，在 $t=0$ 处给出法丛的零截面。两端的包含诱导下图中的态射。
+**同伦纯性.** 尖点在原点不光滑。要应用[[homotopy-purity|同伦纯性定理]]，改取两个有限表现的光滑 $S$-概形之间的闭浸入 $Z\hookrightarrow X$，其中 $S$ 是拟紧拟分离概形。仿射开集上的形变空间粘合成 $W=\operatorname{Def}_Z(X)$。记 $T=Z\times\mathbb A^1$。在 $t=1$ 处，$T$ 与纤维相交得到 $Z\subset X$，在 $t=0$ 处则得到法丛的零截面。这两个纤维的包含映射在带支撑的商之间诱导下图中的态射。
 
 ![原空间与法丛的带支撑商分别沿 t = 1 和 t = 0 处的纤维映到形变空间的带支撑商。](#fig-3)
 *由 Morel–Voevodsky 同伦纯性定理（此处用 Hoyois 的推广），$i_1$ 和 $i_0$ 在 $\mathsf H_*(S)$ 中都是等价。*
@@ -150,9 +178,14 @@ $$
 
 # associated graded algebra
 
-How can we extract the lowest-degree part of $x^2+xy+y^3$? Let $k$ be a field and take $I=(x,y)$ in $k[x,y]$. The polynomial lies in $I^2$, and reducing it modulo $I^3$ leaves just $x^2+xy$. For any $f\in I^n$, its class in $I^n/I^{n+1}$ depends only on its homogeneous part of degree $n$. Putting these quotients together and multiplying classes across degrees gives the **associated graded algebra** of the $I$-adic filtration.
+The lowest-degree terms of a nonzero polynomial determine its order of vanishing at the origin. For example, let $k$ be a field and take $I=(x,y)$ in $k[x,y]$. The polynomial $f=x^2+xy+y^3$ vanishes to order two. We can read off the same order from the powers of $I$.
+$$
+f\in I^2,\qquad f\equiv x^2+xy\not\equiv0\pmod{I^3}.
+$$
 
-In a polynomial ring we could simply read off the degrees of the monomials. With a relation such as $y^2=x^3$, two monomials of different degrees can represent the same element. How do we decide its order of vanishing at the origin? We can still ask which powers of $I$ contain it.
+On the cusp $y^2=x^3$, however, $y^2$ and $x^3$ represent the same function. What is its order of vanishing at the origin? Again take $I=(x,y)$, now in the coordinate ring of the cusp. Since $y^2=x^3\in I^3$, the class of $y^2$ in $I^2/I^3$ vanishes. To decide whether the order is exactly three, we need to look at its class in $I^3/I^4$.
+
+The direct sum of these successive quotients, with multiplication induced by the original ring, is the **associated graded algebra** of the $I$-adic filtration.
 
 ## Definition
 
@@ -172,13 +205,15 @@ If $a\in I^m\setminus I^{m+1}$, then $m$ is its **order of vanishing** along $I$
 $$
 \operatorname{gr}_I k[x,y]\cong k[U,V].
 $$
-Now take the coordinate ring $A=k[x,y]/(y^2-x^3)$ of the cusp, again with $I=(x,y)$. Since $y^2=x^3\in I^3$, we have $V^2=[y^2]_2=0$. To find the exact order of $y^2$ we still need to test membership in $I^4$.
+Now take the coordinate ring $A=k[x,y]/(y^2-x^3)$ of the cusp, again writing $I=(x,y)$, $U=[x]_1$ and $V=[y]_1$. We saw that $V^2=[y^2]_2=0$. To decide whether $[y^2]_3$ vanishes, we need only check whether $x^3$ belongs to $I^4$. We can compute all the powers $I^n$ at once.
 
-Replacing $y^2$ by $x^3$ increases total degree. Every element has a unique expression $a(x)+b(x)y$, so for $n\ge1$ we get
+Since $y^2-x^3$ is monic in $y$, each element of $A$ has a unique expression $a(x)+b(x)y$. For $n\ge1$, consider a monomial of total degree at least $n$. Each replacement of $y^2$ by $x^3$ increases the degree by one. The result is either $x^i$ with $i\ge n$ or $x^jy$ with $j\ge n-1$. Conversely, all such monomials belong to $I^n$. Hence
 $$
 I^n=x^nk[x]\oplus x^{n-1}k[x]y.
 $$
-Thus $x^3\notin I^4$. The class of $y^2$ in degree two vanishes, but its initial form is $U^3$ in degree three. For each $n\ge1$, $U^n,U^{n-1}V$ form a basis of $I^n/I^{n+1}$, so $V^2=0$ generates all relations.
+Taking $n=4$ shows that $x^3\notin I^4$. So the initial form $V$ of $y$ has square zero, whereas the initial form of $y^2$ is $[x^3]_3=U^3$.
+
+For each $n\ge1$, the formula for $I^n$ gives a basis $U^n,U^{n-1}V$ of $I^n/I^{n+1}$. These are precisely the monomials of degree $n$ that survive modulo $V^2$. It follows that
 $$
 \operatorname{gr}_I A\cong k[U,V]/(V^2).
 $$
@@ -186,9 +221,9 @@ $$
 ![The cusp has one branch. Two red strokes along the horizontal axis mark the multiplicity of its tangent cone.](#fig-1)
 *The real cusp has a double line as its tangent cone at the origin. The red strokes indicate multiplicity. The support is a single line.*
 
-Substituting $x=s^2$, $y=s^3$ identifies $A$ with $k[s^2,s^3]\subset k[s]$. Although $A$ is a domain, the associated graded algebra contains the nonzero [[nilpotent|nilpotent element]] $V$.
+Under the substitution $x=s^2$, $y=s^3$, the terms of $a(x)$ involve only even powers of $s$ and those of $b(x)y$ only odd powers, so no cancellation is possible between them. Thus $A\cong k[s^2,s^3]\subseteq k[s]$ is a domain, yet its associated graded algebra contains the nonzero [[nilpotent|nilpotent element]] $V$.
 
-**The integers.** For a prime $p$, each $(p^n)/(p^{n+1})$ has the class of $p^n$ as an $\mathbb F_p$-basis. Thus $\operatorname{gr}_{(p)}\mathbb Z\cong\mathbb F_p[T]$ with $T=[p]_1$.
+**The integers.** Let $p$ be prime and put $T=[p]_1$. Each $(p^n)/(p^{n+1})$ is a one-dimensional $\mathbb F_p$-vector space with basis element $[p^n]_n=T^n$. Thus $\operatorname{gr}_{(p)}\mathbb Z\cong\mathbb F_p[T]$.
 
 ## Properties
 
@@ -206,7 +241,12 @@ If a [[regular-sequence|regular sequence]] $f_1,\ldots,f_r$ generates $I$, their
 
 **Finite generation and completion.** If $I$ is finitely generated, the surjection above makes $\operatorname{gr}_I A$ a finitely generated algebra over $A/I$. In particular, if $A$ is Noetherian, so is $\operatorname{gr}_I A$ by the Hilbert basis theorem.
 
-Still assuming that $I$ is finitely generated, put $\widehat A=\lim_n A/I^n$ and $\widehat I=I\widehat A$. Since $\widehat A/\widehat I^n\cong A/I^n$, comparing kernels of the maps between consecutive quotients gives
+Still assuming that $I$ is finitely generated, put $\widehat A=\lim_n A/I^n$ and $\widehat I=I\widehat A$. The completion map $A\to\widehat A$ induces isomorphisms modulo every power of $I$. For two consecutive powers we obtain the commutative diagram below.
+
+![The rows show a quotient map and its kernel before and after completion. The dashed arrow connects the kernels.](#fig-completion)
+*The vertical maps in the middle and on the right are isomorphisms, so the induced map on kernels is an isomorphism as well.*
+
+The isomorphisms in each degree respect multiplication since they all come from the ring map $A\to\widehat A$. Together they give
 $$
 \operatorname{gr}_I A\xrightarrow{\sim}\operatorname{gr}_{\widehat I}\widehat A.
 $$
@@ -220,13 +260,22 @@ $$
 C_{Z/X}=\operatorname{Spec}(\operatorname{gr}_I A)
 \hookrightarrow\operatorname{Spec}(\operatorname{Sym}_{A/I}(I/I^2)).
 $$
-Fix an $R$-point of $Z$, that is, a map $A/I\to R$. The $R$-points on the right above this point are the $(A/I)$-linear maps $I/I^2\to R$. Such a point lies in the cone if the induced algebra map annihilates $\ker\Phi_I$. On the cusp this says that the image of $V$ squares to zero. For a [[regular-closed-immersion|regular closed immersion]], $\Phi_I$ is an isomorphism and the cone is the [[normal-bundle|normal bundle]] $N_{Z/X}$.
+Fix an $R$-point $A/I\to R$ of $Z$. The $R$-points of the scheme on the right lying over this point correspond to $(A/I)$-linear maps $I/I^2\to R$. Such a point lies on the normal cone precisely when the corresponding algebra map kills $\ker\Phi_I$. For a [[regular-closed-immersion|regular closed immersion]], $\Phi_I$ is an isomorphism and the cone is the [[normal-bundle|normal bundle]] $N_{Z/X}$.
 
-**Deformation to the normal cone.** How can we deform the cusp to the double line? Introduce a parameter $t$. Where $t$ is invertible, substitute $x=tu$, $y=tv$ and cancel $t^2$ to obtain
+The normal cone at the origin of the cusp is its tangent cone, computed above. For any $k$-algebra $R$, its $R$-points are
+$$
+\{(u,v)\in R^2\mid v^2=0\}.
+$$
+Over $k$ we must have $v=0$. Over the [[dual-numbers|dual numbers]] $R=k[\varepsilon]/(\varepsilon^2)$, the cone also contains $(0,\varepsilon)$. This point distinguishes the double line from the line $V=0$.
+
+**[[deformation-to-the-normal-cone|Deformation to the normal cone]].** How can we deform the cusp to the double line? Introduce a parameter $t$. Where $t$ is invertible, substitute $x=tu$, $y=tv$ and cancel $t^2$ to obtain
 $$
 v^2=tu^3.
 $$
-The polynomial $v^2-tu^3$ is monic in $v$, so the quotient ring is free over $k[t,u]$ and has no $t$-torsion. The equation therefore defines the scheme-theoretic closure of the family over $D(t)$. Its fiber at $t=0$ is the double line.
+The polynomial $v^2-tu^3$ is monic in $v$, so the quotient ring is free over $k[t,u]$ and has no $t$-torsion. It therefore embeds in its localization at $t$. Hence the equation defines the scheme-theoretic closure of the family over $D(t)$. Its fiber at $t=0$ is the double line.
+
+![In the deformation of the real cusp the fibers at t = 1/4 and t = 1 are cusps and the fiber at zero is a double line. The dashed line joins the origins.](#fig-2)
+*In each fiber, $u$ is plotted vertically and $v$ horizontally. The dashed line joins the origins of the fibers. The parameter axis is not to scale.*
 
 The new coordinates were $u=x/t$ and $v=y/t$. In general we adjoin the functions $a/t$ for $a\in I$ to $A[t]$, obtaining the [[rees-algebra|extended Rees algebra]]
 $$
@@ -236,14 +285,13 @@ where $I^n=A$ for $n\le0$. The coefficients of $t^{-n}$ in $tD$ form $I^{n+1}$. 
 $$
 0\to D\xrightarrow{\cdot t}D\to\operatorname{gr}_I A\to0.
 $$
-Hence the special fiber of $\operatorname{Def}_Z(X)=\operatorname{Spec}D$ at $t=0$ is the normal cone. On the other hand, $D[t^{-1}]=A[t,t^{-1}]$.
+Hence the fiber of $\operatorname{Def}_Z(X)=\operatorname{Spec}D$ at $t=0$ is the normal cone. Since $D[t^{-1}]=A[t,t^{-1}]$, the family over $D(t)$ is $X\times\mathbb G_m$.
 
-![In the deformation of the real cusp the fibers at t = 1/4 and t = 1 are cusps and the fiber at zero is a double line. The dashed line joins the origins.](#fig-2)
-*The parameter axis is schematic. The real cusp is shown with $u$ vertical and $v$ horizontal in each fiber. Over $D(t)$ this family is $X\times\mathbb G_m$. The dashed line represents $Z\times\mathbb A^1$, defined by the quotient $D\to(A/I)[t]$ sending every $a/t$ to zero.*
+The dashed line in the picture also has a general counterpart. Sending each $a/t$ to zero and fixing $t$ gives a surjection $D\to(A/I)[t]$. It defines a closed subscheme $Z\times\mathbb A^1$ of the deformation space.
 
-For an algebra $A$ over a field $k$, the inclusion into $A[t,t^{-1}]$ makes $D$ torsion-free over the principal ideal domain $k[t]$, hence flat. Flatness over $\mathbb Z[t]$ can fail. For $A=\mathbb F_p$ and $I=0$, multiplication by $p$ on $D=\mathbb F_p[t]$ is zero.
+For an algebra $A$ over a field $k$, the inclusion into $A[t,t^{-1}]$ makes $D$ torsion-free over the principal ideal domain $k[t]$, hence [[flatness|flat]]. Flatness over $\mathbb Z[t]$ can fail. For $A=\mathbb F_p$ and $I=0$, multiplication by $p$ on $D=\mathbb F_p[t]$ is zero.
 
-**Homotopy purity.** To apply the [[homotopy-purity|homotopy purity theorem]], let $S$ be quasi-compact and quasi-separated and $Z\hookrightarrow X$ a closed immersion of smooth, finitely presented $S$-schemes. The affine constructions glue to $W=\operatorname{Def}_Z(X)$. Put $T=Z\times\mathbb A^1$. At $t=1$, $T$ gives $Z\subset X$. At $t=0$, it gives the zero section of the normal bundle. The two fiber inclusions induce the following maps.
+**Homotopy purity.** The cusp is singular at the origin. To apply the [[homotopy-purity|homotopy purity theorem]], let $S$ be a quasi-compact, quasi-separated scheme and let $Z\hookrightarrow X$ be a closed immersion of smooth, finitely presented $S$-schemes. The affine constructions glue to $W=\operatorname{Def}_Z(X)$. Put $T=Z\times\mathbb A^1$. At $t=1$, $T$ gives $Z\subset X$. At $t=0$, it gives the zero section of the normal bundle. The two fiber inclusions induce the following maps.
 
 ![The quotients for X and the normal bundle both map into the deformation quotient via the fibers at one and zero.](#fig-3)
 *Hoyois's generalization of the Morel–Voevodsky homotopy purity theorem implies that $i_1$ and $i_0$ are equivalences in $\mathsf H_*(S)$.*
@@ -311,6 +359,13 @@ By Hilbert–Samuel theory, the ring on the right also has Krull dimension $d$. 
 \end{tikzpicture}
 ```
 
+
+```tikz fig-completion
+\begin{tikzcd}[column sep=1.5em, row sep=2em]
+ I^n/I^{n+1} \arrow[r,hook]\arrow[d,dashed] & A/I^{n+1}\arrow[r,two heads]\arrow[d,"\sim"] & A/I^n\arrow[d,"\sim"] \\
+ \widehat I^n/\widehat I^{n+1} \arrow[r,hook] & \widehat A/\widehat I^{n+1}\arrow[r,two heads] & \widehat A/\widehat I^n
+\end{tikzcd}
+```
 
 ```tikz fig-2
 \begin{tikzpicture}[scale=0.92,>=Latex]

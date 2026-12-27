@@ -33,6 +33,13 @@ SLUG = re.compile(r"[a-z0-9-]+")
 PDF_PAGE = re.compile(r"/[\w./-]+\.pdf#page=[1-9][0-9]*")
 IMAGE = re.compile(r'!\[(.*)\]\(#(fig-[\w-]+)( "preview")?\)(?:\n\*(.+)\*)?')
 SOURCE = re.compile(r"^```tikz (fig-[\w-]+)(?: (zh|en))?\n(.+?)\n```[ \t]*$", re.M | re.S)
+# Named definitions share the primary section, but have language-independent
+# anchors. Keep their labels plain so they can also be used in links and search.
+DEFINITION = re.compile(r"::: definition \[([^\[\]\n$*<>]+)\] \{#(def-[a-z0-9]+(?:-[a-z0-9]+)*)\}")
+# The first paragraph may name a section. Never consume inline emphasis,
+# links, or a subheading followed by prose in the same paragraph.
+CUSTOM_TOPICS = {"valuation", "markets", "business-analysis"}
+SECTION_LABEL = re.compile(r"\*\*([^*<$>\x60\[\]\n]+)\.\*\*")
 DEFAULT_ORDER = 1_000_000_000
 
 
@@ -47,6 +54,8 @@ class Article:
     figures: list
     digest: str
     primary_heading: tuple[str, str]
+    definitions: list
+    section_headings: dict
 
     @property
     def slug(self):
@@ -190,11 +199,28 @@ def prose(text):
     return wrapped.replace("\n", " ")
 
 
-def body_text(raw, images, slot):
+def body_text(raw, images, slot, definitions=None):
     blocks = []
+    opened = None
+    if ":::" in raw:
+        raw = re.sub(r"(?m)^:::[^\n]*$", r"\n\n\g<0>\n\n", raw)
     for p in re.split(r"\n[ \t]*\n+", raw.strip()):
         p = p.strip()
         if not p:
+            continue
+        if p.startswith(":::"):
+            require(definitions is not None, "Named definitions belong under ## 定义 / ## Definition")
+            if p == ":::":
+                require(opened is not None and len(blocks) > opened, "Unmatched or empty definition")
+                opened = None
+            else:
+                marker = DEFINITION.fullmatch(p)
+                require(marker and opened is None, f"Invalid or nested definition: {p}")
+                title, anchor = marker.groups()
+                require(title == title.strip() and anchor not in definitions, f"Invalid or duplicate definition: {p}")
+                definitions[anchor] = title
+                opened = len(blocks) + 1
+            blocks.append(p)
             continue
         img = IMAGE.fullmatch(p)
         if img:
@@ -210,6 +236,7 @@ def body_text(raw, images, slot):
         for line in re.split(r"\n(?=(?:-|\d+\.)[ \t]+)", p):
             value = prose(line)
             blocks.append("• " + value[2:] if value.startswith("- ") else value)
+    require(opened is None, "Unclosed definition")
     require(blocks, f"Empty section {slot}")
     return "¶".join(blocks)
 
@@ -235,6 +262,7 @@ def edition(raw, lang):
     names.update({pair[column]: "1" for pair in PRIMARY_HEADINGS})
     keys = []
     main, extra, uses = {}, [], {}
+    definitions = {}
     images = defaultdict(list)
     if first:
         main["0"] = body_text(first, images, "0")
@@ -256,14 +284,15 @@ def edition(raw, lang):
                     uses[title] = body_text(text, images, "uses")
                     require("uses" not in images, "Proof references cannot contain diagrams")
         else:
-            main[key] = body_text(body, images, key)
+            named = definitions if name == SECTIONS["1"][column] else None
+            main[key] = body_text(body, images, key, named)
     require(keys == [k for k in SECTIONS if k in keys], f"Check sequence and duplicates in {lang} sections: {keys}")
     valid = {"1", "2", "3", "4"}
     require(set(main) == {"0", "1"} or (set(main) - {"0", "characterization"} == valid),
             f"Incomplete {lang} edition: {list(main)}")
     for slot, text in main.items():
         main[slot] = place_images([text], images.get(slot))[0]
-    return main, extra, uses, images, sections[0][0]
+    return main, extra, uses, images, sections[0][0], definitions
 
 
 def combine_figures(zh, en, sources):
@@ -284,6 +313,27 @@ def combine_figures(zh, en, sources):
     return figures
 
 
+def take_section_headings(path, sections):
+    """Keep display labels separate from the definition shown in quick reference."""
+    labels = {}
+    if path.parent.name not in CUSTOM_TOPICS:
+        return labels
+    for slot, pair in sections.items():
+        if slot not in {"1", "2", "3", "4"}:
+            continue
+        for lang, text in pair.items():
+            first, _, body = text.partition("¶")
+            match = SECTION_LABEL.fullmatch(first)
+            if not match:
+                continue
+            title = match[1].strip()
+            require(title and body, f"Empty heading or body in {lang} section {slot}")
+            require(lang != "en" or not re.search("[一-鿿]", title), f"Expected an English heading: {title}")
+            labels.setdefault(lang, {})[slot] = title
+            pair[lang] = body
+    return labels
+
+
 def parse(path, raw):
     require("¶" not in raw and "¦" not in raw, "Use Markdown paragraphs and separate language sections")
     meta, body = read_meta(raw)
@@ -300,14 +350,17 @@ def parse(path, raw):
     keywords = set(meta.get("keywords", []))
     require(not aliases & keywords and not {zh, en} & (aliases | keywords),
             "Duplicate title, alias or search term")
-    z, ze, zu, zi, zh_heading = edition(left, "zh")
-    e, ee, eu, ei, en_heading = edition(right, "en")
+    z, ze, zu, zi, zh_heading, zd = edition(left, "zh")
+    e, ee, eu, ei, en_heading, ed = edition(right, "en")
+    require(list(zd) == list(ed), "Match definition anchors and their order in the two editions")
+    definitions = [dict(id=k, zh=zd[k], en=ed[k]) for k in zd]
     primary_heading = (zh_heading, en_heading)
     require(primary_heading in PRIMARY_HEADINGS, f"Unmatched section headings: {zh_heading} / {en_heading}")
     require(z.keys() == e.keys(), "Match sections in the two editions")
     require(len(ze) == len(ee), "Unequal numbers of supplements")
     require(zu.keys() == eu.keys(), "Unequal proof references")
     sections = {key: dict(zh=value, en=e[key]) for key, value in z.items()}
+    section_headings = take_section_headings(path, sections)
     extras = []
     for (zt, zb), (et, eb) in zip(ze, ee):
         require(len(zb) == len(eb), f"Match --- breaks in {zt!r} and {et!r}")
@@ -320,7 +373,7 @@ def parse(path, raw):
     require(set(order) <= {u[1] for u in uses}, "Unknown tag in use_order")
     figures = combine_figures(zi, ei, parse_tex(source))
     return Article(path, meta, dict(zh=zh, en=en), sections, extras, uses, figures,
-                   sha256(raw.encode()).hexdigest(), primary_heading)
+                   sha256(raw.encode()).hexdigest(), primary_heading, definitions, section_headings)
 
 
 def read_article(path):
@@ -423,6 +476,8 @@ def find(articles, query):
         names = [doc.slug, *doc.title.values(), *doc.meta.get("aliases", []), *doc.meta.get("redirect_from", [])]
         names = list(map(key, names))
         terms = list(map(key, doc.meta.get("keywords", [])))
+        terms.extend(key(d[lang]) for d in doc.definitions for lang in LANGUAGES)
+        terms.extend(key(labels["1"]) for labels in doc.section_headings.values() if "1" in labels)
         if needle in names:
             rank = 0
         elif needle in terms:

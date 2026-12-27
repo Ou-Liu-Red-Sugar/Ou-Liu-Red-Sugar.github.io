@@ -123,6 +123,59 @@ class TestManuscripts(unittest.TestCase):
     def parse(self, body=SAMPLE):
         return wiki.parse(Path("category/sample.md"), body)
 
+    def test_custom_section_headings(self):
+        source = SAMPLE.replace("两项的乘积为", "**成交价与数量.**\n\n两项的乘积为")
+        source = source.replace("Use the projections.", "**Price & quantity.**\n\nUse the projections.")
+        source = source.replace("## 性质\n", "## 性质\n\n**成交后的结算.**\n")
+        source = source.replace("One property.", "**A subheading.** More text.\n\n**Later label.**\n\nOne property.")
+        for topic in ("valuation", "markets", "business-analysis"):
+            doc = wiki.parse(Path(topic) / "sample.md", source)
+            self.assertEqual(doc.section_headings, {
+                "zh": {"1": "成交价与数量", "3": "成交后的结算"}, "en": {"1": "Price & quantity"}})
+            self.assertEqual(wiki.find([doc], "Price & quantity"), [doc])
+            self.assertEqual(doc.sections["1"], self.parse().sections["1"])
+            self.assertEqual(doc.figures, self.parse().figures)
+            self.assertTrue(doc.sections["3"]["en"].startswith("**A subheading.** More text.¶**Later label.**"))
+        for topic in ("category", "financial-accounting"):
+            doc = wiki.parse(Path(topic) / "sample.md", source)
+            self.assertFalse(doc.section_headings)
+            self.assertTrue(doc.sections["1"]["zh"].startswith("**成交价与数量.**¶"))
+
+    def test_custom_labels_preserve_definition_links(self):
+        path = Path("valuation/growth.md")
+        source = SAMPLE.replace("两项的乘积为", "**增长率.**\n\n::: definition [年增长率] {#def-annual}\n两项的乘积为")
+        source = source.replace("从这里继续。", ":::\n从这里继续。")
+        source = source.replace("Use the projections.", "**Growth.**\n\n::: definition [Annual growth] {#def-annual}\nUse the projections.\n:::")
+        doc = wiki.parse(path, source)
+        self.assertEqual(doc.definitions[0]["id"], "def-annual")
+        self.assertEqual(wiki.find([doc], "年增长率"), [doc])
+        self.assertTrue(doc.sections["1"]["en"].startswith("::: definition"))
+        with self.assertRaisesRegex(ValueError, "Empty heading or body"):
+            wiki.parse(path, source.replace("One property.", "**Only a label.**"))
+
+    def test_named_definitions(self):
+        source = SAMPLE.replace("两项的乘积为", "::: definition [二元积] {#def-pair}\n两项的乘积为")
+        source = source.replace("从这里继续。", ":::\n从这里继续。")
+        source = source.replace("Use the projections.", "::: definition [Binary product] {#def-pair}\nUse the projections.")
+        source = source.replace("*Product and projections.*", "*Product and projections.*\n:::\nExplanation.")
+        doc = self.parse(source)
+        self.assertEqual(doc.definitions, [dict(id="def-pair", zh="二元积", en="Binary product")])
+        self.assertEqual(wiki.find([doc], "二元积"), [doc])
+        self.assertIn("[diagram]¶:::¶从这里继续。", doc.sections["1"]["zh"])
+        first = "::: definition [二元积] {#def-pair}"
+        for invalid in (
+            source.replace("def-pair", "def-other", 1),
+            source.replace("def-pair", "definition"),
+            source.replace(":::\n从这里继续。", "从这里继续。"),
+            source.replace(first, first + "\n:::"),
+            source.replace(first, first + "\n" + first),
+            source.replace("## 定义", "## 陈述"),
+            source.replace("## 例子", "## 例子\n" + first + "\nX\n:::"),
+            source.replace("从这里继续。", first + "\n第二个定义。\n:::"),
+        ):
+            with self.subTest(invalid=invalid[:130]), self.assertRaises(ValueError):
+                self.parse(invalid)
+
     def test_reader_edition_is_opt_in(self):
         with TemporaryDirectory() as tmp:
             register = Path(tmp) / "wiki-reviewed.txt"

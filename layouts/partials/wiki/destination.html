@@ -8,6 +8,8 @@
 {{- if or (hasPrefix $base "/notes/") (hasPrefix $base "/fieldnotes/") -}}
   {{- $base = print "/" $lang $base -}}
 {{- end -}}
+{{- $target := $base -}}
+{{- with $anchor }}{{ $target = print $base "#" . }}{{ end -}}
 {{- $pdf := hasSuffix $base ".pdf" -}}
 {{- $col := cond $pdf "notes" (index (split $base "/") 2) -}}
 {{- $group := index (dict
@@ -29,7 +31,8 @@
 {{- else -}}
   {{- range .term.sources -}}
     {{- $url := index .url $lang -}}
-    {{- if or (eq $path $url) (and (not $label) (eq $base (index (split $url "#") 0))) -}}
+    {{- /* A source for a different section or PDF page is not a document label. */ -}}
+    {{- if or (eq $target $url) (eq $path $url) (and (not $label) (eq $base $url)) -}}
       {{- $label = index .label $lang -}}
     {{- end -}}
   {{- end -}}
@@ -39,11 +42,10 @@
     {{- $label = printf "%s · %s" $label (printf (cond $zh "第 %s 页" "p. %s") $page) -}}
   {{- else if not $label -}}
     {{- $titles := partialCached "wiki/reading-titles.html" site -}}
-    {{- $label = index $titles $base -}}
+    {{- $label = index $titles $target | default (index $titles $base) -}}
     {{- if not $label }}{{ errorf "Missing Wiki reading target %s" $base }}{{ end -}}
     {{- $id := findRE "^(nb-[a-z][0-9]+|ac-[0-9]+)" $anchor 1 -}}
     {{- with $id }}{{ $label = printf "%s · %s" (upper (index . 0)) $label }}{{ end -}}
   {{- end -}}
 {{- end -}}
-{{- with $anchor }}{{ $base = print $base "#" . }}{{ end -}}
-{{- return (dict "url" $base "col" $col "group" $group "label" $label "lang" $targetLang "pdf" $pdf) -}}
+{{- return (dict "url" $target "col" $col "group" $group "label" $label "lang" $targetLang "pdf" $pdf) -}}

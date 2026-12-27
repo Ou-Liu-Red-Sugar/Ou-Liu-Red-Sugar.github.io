@@ -72,11 +72,14 @@ locators = [
 
 # 总市值
 
-同一天收盘时，甲公司每股 400 美元，乙公司每股 50 美元。甲的股价是乙的 8 倍，哪家公司的普通股合起来更值钱？要比较两家公司的**总市值**，还得知道各有多少股发行在外。
+同一天，甲公司的收盘价为每股 400 美元，乙公司为每股 50 美元。甲的股价是乙的 8 倍。按各自的收盘价算，哪家公司的普通股合起来更值钱？要比较两家公司的**总市值**，还得知道各有多少股发行在外。
 
 ## 定义
 
-一家公司的**总市值**是某一时点该公司全部发行在外的[[common-stock|普通股]]的市场价值。若公司只有一类普通股，记每股市价为 $P$，发行在外的股数为 $N$，则总市值为 $M=PN$。
+**总市值**是指在某一时点，公司发行在外的全部[[common-stock|普通股]]的市场价值。若公司只有一类普通股，记每股市价为 $P$，发行在外的股数为 $N$，则总市值为
+$$
+M=PN.
+$$
 
 若有 $m$ 类普通股，记同一时点第 $k$ 类普通股的每股市价为 $P_k$，发行在外的股数为 $N_k$。将各类股价折成同一货币后，总市值为
 $$
@@ -87,7 +90,7 @@ $$
 
 ## 例子
 
-假设甲、乙都只发行了一类普通股。收盘时，甲有 2,500 万股发行在外，乙有 40 亿股。股数以亿股计，算出的总市值以亿美元计。
+假设甲、乙都只有一类普通股。当天收盘时，甲有 2,500 万股（0.25 亿股）发行在外，乙有 40 亿股。下式中股数以亿股计，总市值以亿美元计。
 $$
 \begin{aligned}
 M_\text{甲}&=400\times 0.25=100,\\
@@ -96,12 +99,12 @@ M_\text{乙}&=50\times40=2{,}000.
 $$
 乙的股价只有甲的八分之一，股数却是甲的 160 倍，所以乙的总市值是甲的 20 倍，达到 2,000 亿美元。
 
-**多类普通股.** Berkshire Hathaway 的 A 类股（`BRK.A`）和 B 类股（`BRK.B`）各有报价。按两类股各自当天的收盘价计算，公司的总市值为
+**多类普通股.** 计算总市值时，能把同一家公司的两类普通股折成一类吗？Berkshire Hathaway 的 A 类股（`BRK.A`）和 B 类股（`BRK.B`）各有报价。按两类股票各自当天的收盘价计算，总市值为
 $$
 M=P_A N_A+P_B N_B.
 $$
 
-每股 A 类股都可以换成 1,500 股 B 类股。如果把全部 A 类股折算成 B 类股，再统一按 B 类股当天的收盘价计价，估算出的总市值为
+一股 A 类股可以换成 1,500 股 B 类股。把全部 A 类股按这个比例折算成 B 类股，再统一按 B 类股当天的收盘价估算总市值，得到
 $$
 \widehat M=P_B(1{,}500N_A+N_B).
 $$
@@ -109,39 +112,48 @@ $$
 $$
 M-\widehat M=N_A(P_A-1{,}500P_B).
 $$
-有 A 类股发行在外时，两种算法得出相同结果的条件是 $P_A=1{,}500P_B$。由于 B 类股不能反过来换成 A 类股，1,500 股 B 类股的合计市价可能低于一股 A 类股的市价。这时，按 B 类股的价格折算就会低估总市值。
+只要还有 A 类股发行在外，两种算法得出相同结果的条件就是 $P_A=1{,}500P_B$。换股比例固定，为什么两边的市价还可能不同？
 
-如果另一家公司有一类普通股没有单独报价，但能按固定比例换成上市普通股，就可以用上市普通股的市价来估算这一类的价值。估算时要注明转换比例，并说明所用的定价假设，即两类股按该比例折算后等值。
+Berkshire 只允许把 A 类股换成 B 类股。即使一股 A 类股比 1,500 股 B 类股合起来更贵，投资者也不能买入这 1,500 股 B 类股再换回一股 A 类股。因此，B 类股相对于 A 类股的折价可能持续存在。这时统一按 B 类股的收盘价估算，就会低估总市值。
+
+如果另一家公司有一类普通股没有单独报价，却能按固定比例换成上市普通股，就可以借用上市普通股的市价估算这类股份的价值。这种估算假定转换前后的股份等值。给出估算值时，要注明转换比例和这项假设。
 
 ## 性质
 
-**股数的日期.** 今天能查到的最新股数，可能来自上个季度的报告。若此后公司增发或回购过股份，就要按截至报价日已知的变动调整股数。若仍无法确定报价日的股数，可用调整后的股数估算，并分别注明股数和报价的日期。
+**股数的日期.** 公司今天披露的股数可能是上季度末的余额。要算今天的总市值，就得根据上季度末以来实际增发或回购的股数调整这个余额。仅获批准、尚未执行的回购不影响股数。如果期间发生拆股，拆股后的股价要配上拆股后的股数。若仍无法确定报价日的股数，就要注明总市值是估算值，并列明原股数对应的日期、报价日和所作的调整。
 
-**自由流通市值.** 假设甲公司的一位战略股东持有 1,000 万股。这些股份计入甲的总市值，计算甲在指数中的权重时也都要算进去吗？
+**自由流通市值.** 回到甲公司。假设一位战略股东持有甲的 1,000 万股。这些股份计入总市值，计算甲在指数中的权重时也都要算进去吗？
 
-S&P 500 按自由流通市值加权。假设按标普的规则，甲的 2,500 万股中只有这 1,000 万股不计入自由流通股。这里的可投资权重因子（IWF）表示自由流通股占发行在外股数的比例。下式中股数以万股计，甲的 IWF 为
+S&P 500 按自由流通市值加权。假设按标普的规则，甲的 2,500 万股中只有这 1,000 万股不计入自由流通股。这里的可投资权重因子（IWF）表示自由流通股占发行在外股数的比例。下式中股数以万股计，市值以亿美元计。
 $$
-\mathrm{IWF}=\frac{2{,}500-1{,}000}{2{,}500}=0.60.
+\begin{aligned}
+\mathrm{IWF}&=\frac{2{,}500-1{,}000}{2{,}500}=0.60,\\
+M_{\text{自由流通}}&=100\times0.60=60.
+\end{aligned}
 $$
-甲的总市值仍是 100 亿美元，自由流通市值为 $100\times0.60=60$ 亿美元。
 
-**实际成交价.** 计算甲的总市值时，全部股票都按每股 400 美元的收盘价计价。若这位战略股东想立即卖出手里的 1,000 万股，这个价位未必有足够的买单，成交均价就可能低于 400 美元。
+**实际成交价.** 甲的总市值仍是 100 亿美元。总市值比自由流通市值多出的 40 亿美元，正是这位战略股东按收盘价计算的持股市值。如果他想立即卖出全部 1,000 万股，每股 400 美元的价位未必有足够的买单，实际成交均价就可能低于 400 美元。
 
-收购整家公司时，收购协议会约定普通股股东能拿到多少对价，以及如何处理股票期权。2023 年 Microsoft（`MSFT`）收购 Activision Blizzard（原代码 `ATVI`）时，股东每持有一股符合协议条件的普通股，就获得 95 美元。已归属的期权按每股 95 美元超出行权价的部分结算，尚未归属的期权则原则上由 Microsoft 承接。
+如果买方收购整家公司，普通股股东每股能拿到多少钱，要看收购协议。2023 年 Microsoft（`MSFT`）收购 Activision Blizzard（原代码 `ATVI`）时，股东每持有一股符合协议条件的普通股，就可获得 95 美元现金。
+
+协议还规定了股票期权的处理办法。已归属的期权在合并生效时注销。设每股行权价为 $K$ 美元，则每股标的股票对应的税前现金对价为 $\max(95-K,0)$ 美元。除协议另有约定外，尚未归属的期权由 `MSFT` 承接，转换为以 `MSFT` 普通股为标的的相应奖励。
 
 ## 关联
 
-从总市值推算合并经营业务的[[enterprise-value|企业价值]]，要加上有息债务、优先股和非控股权益等，再扣除超额现金等非经营资产。各项如何加减，见[[enterprise-value-bridge|企业价值与权益桥接]]。
+总市值只计普通股。用它计算[[price-earnings-ratio|市盈率]]和[[price-book-ratio|市净率]]时，分母分别取归属于母公司普通股股东的净利润和账面权益。
 
-用总市值计算[[price-earnings-ratio|市盈率]]和[[price-book-ratio|市净率]]时，分母分别取归属于母公司普通股股东的净利润和账面权益。
+若要从总市值推算合并经营业务的[[enterprise-value|企业价值]]，还要加上有息债务、优先股和非控股权益等，再扣除超额现金等非经营资产。各项如何加减，见[[enterprise-value-bridge|企业价值与权益桥接]]。
 
 # market capitalization
 
-At the close of trading, Company A's shares are priced at USD 400 each and Company B's at USD 50. A's share price is eight times B's. Which company's common shares are worth more in total? To compare their **market capitalizations**, we also need to know how many shares each has outstanding.
+Company A's shares close at USD 400 and Company B's at USD 50 on the same day. A's share price is eight times B's, but which company's common shares are worth more in total? To compare their **market capitalizations**, we also need to know how many shares each company has outstanding.
 
 ## Definition
 
-**Market capitalization** is the market value of all outstanding shares of a company's [[common-stock|common stock]] at a given time. For a single class of common stock, market cap is $M=PN$, where $P$ is the price per share and $N$ the number of shares outstanding.
+**Market capitalization** (market cap) is the market value of a company's outstanding [[common-stock|common stock]] at a given time. If the company has a single class of common stock, let $P$ be its price per share and $N$ the number of shares outstanding. Its market cap is
+$$
+M=PN.
+$$
 
 For $m$ classes, let $P_k$ and $N_k$ be the price per share and number of shares outstanding for class $k$ at that same time. With all prices expressed in the same currency, market cap is
 $$
@@ -152,7 +164,7 @@ Shares held by founders, parent companies or governments count as outstanding, e
 
 ## Examples
 
-Suppose A and B each have one class of common stock. At the close, A has 25 million shares outstanding and B has 4 billion. With share counts in millions, the market capitalizations in millions of US dollars are
+Suppose A and B each have one class of common stock. At the close, A has 25 million shares outstanding and B has 4 billion. With both share counts in millions, the market caps in millions of US dollars are
 $$
 \begin{aligned}
 M_A&=400\times25=10{,}000,\\
@@ -161,7 +173,7 @@ M_B&=50\times4{,}000=200{,}000.
 $$
 B has 160 times as many shares as A. Even at one-eighth the price per share, B has a market cap of USD 200 billion, 20 times A's.
 
-**Multiple share classes.** Berkshire Hathaway's Class A (`BRK.A`) and Class B (`BRK.B`) shares trade separately. Using each class's closing price on the same day gives a market cap of
+**Multiple share classes.** Can we value two classes of stock using just one of their prices? Berkshire Hathaway's Class A (`BRK.A`) and Class B (`BRK.B`) shares trade separately. Using the closing prices of both classes on the same day gives a market cap of
 $$
 M=P_A N_A+P_B N_B.
 $$
@@ -174,28 +186,34 @@ The difference is
 $$
 M-\widehat M=N_A(P_A-1{,}500P_B).
 $$
-As long as some Class A shares are outstanding, the two figures agree only if $P_A=1{,}500P_B$. Holders cannot convert Class B shares back into Class A shares, so 1,500 Class B shares can be worth less on the market than one Class A share. In that case, using the Class B price throughout understates market cap.
+As long as Class A shares are outstanding, the two figures agree exactly when $P_A=1{,}500P_B$. Why might the prices differ despite the fixed conversion ratio?
+
+Berkshire allows conversion only from Class A to Class B. Even if one Class A share costs more than 1,500 Class B shares combined, investors cannot buy those 1,500 shares and convert them into a Class A share. The discount on Class B shares can therefore persist. When it does, the estimate based on the Class B price understates market cap.
 
 This approach is useful when one class has no quoted price but converts into a listed class at a fixed ratio. An estimate based on the listed share price should state the conversion ratio and the assumption that each unquoted share is worth as much as the listed shares into which it can be converted.
 
 ## Properties
 
-**Share count dates.** The latest available share count may come from last quarter's report. Adjust it for any known share issues and repurchases between the date of that count and the pricing date. If the exact count on the pricing date is still unavailable, use the adjusted count, give both dates and label the result as an estimate.
+**Date of the share count.** A company reporting today may give the number of shares outstanding at the end of last quarter. For today's market cap, adjust that count for shares actually issued or repurchased since quarter-end. A buyback authorization alone leaves the share count unchanged. If the stock has split, pair the post-split price with the post-split share count. If the exact count on the pricing date is still unavailable, label the result as an estimate and give the date of the original count, the pricing date and the adjustments made.
 
 **Float-adjusted market capitalization.** Suppose a strategic shareholder owns 10 million shares of Company A. Those shares count toward its market cap. Would an index count them too?
 
-The S&P 500 weights stocks by float-adjusted market capitalization. Assume S&P's rules exclude only this block from A's float. The investable weight factor (IWF) gives the fraction of outstanding shares counted as float. With share counts in millions, A's IWF is
+The S&P 500 weights stocks by float-adjusted market capitalization. Suppose that under S&P's rules only this block is excluded from A's float. Here, the investable weight factor (IWF) is the fraction of outstanding shares counted as float. Share counts below are in millions and market caps in billions of US dollars.
 $$
-\mathrm{IWF}=\frac{25-10}{25}=0.60.
+\begin{aligned}
+\mathrm{IWF}&=\frac{25-10}{25}=0.60,\\
+M_{\text{float}}&=10\times0.60=6.
+\end{aligned}
 $$
-A's full market cap is still USD 10 billion. Applying the IWF gives a float-adjusted market cap of USD 6 billion ($10\times0.60=6$).
 
-**Transaction prices.** A's market cap values every share at the closing price of USD 400. If the strategic shareholder tried to sell all 10 million shares immediately, there might be too few buy orders at that price. The average sale price could fall below USD 400.
+**Transaction prices.** Company A's full market cap is still USD 10 billion. The USD 4 billion difference between its full and float-adjusted market caps is the value of the strategic shareholder's stake at the closing price. If the shareholder tried to sell all 10 million shares immediately, buyers might not be willing to take the entire block at USD 400 per share. The average sale price could be lower.
 
-In a takeover, the acquisition agreement specifies what common shareholders receive and how stock options are treated. When Microsoft (`MSFT`) acquired Activision Blizzard (formerly `ATVI`) in 2023, shareholders received USD 95 for each eligible common share. Holders of vested options received the excess, if any, of USD 95 over the strike price per share. Microsoft generally assumed unvested options.
+In a merger, the agreement sets out what common shareholders receive. When Microsoft (`MSFT`) acquired Activision Blizzard (formerly `ATVI`) in 2023, shareholders received USD 95 in cash for each eligible common share.
+
+The agreement also specified how to treat stock options. Vested options were canceled when the merger took effect. For a strike price of $K$ US dollars per share, the pretax payout was $\max(95-K,0)$ US dollars per underlying share. With certain exceptions, `MSFT` assumed unvested options and converted them into corresponding awards tied to its own common stock.
 
 ## Connections
 
-To estimate [[enterprise-value|enterprise value]] for consolidated operations from market cap, add interest-bearing debt, preferred stock and noncontrolling interests, then subtract excess cash and other nonoperating assets. See the [[enterprise-value-bridge|enterprise-to-equity value bridge]] for further adjustments.
+Market cap covers only common equity. When we use it as the numerator of the [[price-earnings-ratio|price-to-earnings ratio]] (P/E), the denominator is net income attributable to the parent company's common shareholders. For the [[price-book-ratio|price-to-book ratio]] (P/B), the denominator is the book value of their equity.
 
-When calculating [[price-earnings-ratio|P/E]] or [[price-book-ratio|P/B]] from market cap, use earnings or book equity attributable to the parent's common shareholders, respectively.
+To estimate [[enterprise-value|enterprise value]] for consolidated operations from market cap, add interest-bearing debt, preferred stock and noncontrolling interests, then subtract excess cash and other nonoperating assets. See the [[enterprise-value-bridge|enterprise-to-equity value bridge]] for further adjustments.

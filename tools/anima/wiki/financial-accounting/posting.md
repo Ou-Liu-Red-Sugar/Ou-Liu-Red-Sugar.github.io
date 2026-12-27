@@ -51,81 +51,149 @@ locators = [{ locator = "材料采购业务的账务处理，已入库未收到�
 
 # 过账
 
-客户甲汇来一笔钱，偿还先前的欠款。翻开日记账，能在同一笔分录里看到银行存款增加、应收账款减少。要从周初余额算出周末还剩多少钱，还得把本周付出去的材料款和工资也算进去。
-
-把这三笔分录中涉及银行收付的金额分别记入银行存款账户的借方或贷方，就是**过账**。
+周一，客户甲汇来 30 M 美元货款。财务人员在第 07 号分录里记下了这笔收款。到了周末，银行存款的账面余额是多少？甲还欠公司多少钱？
 
 ## 定义
 
-**过账**（posting）是把[[journal-entry|会计分录]]中各行的金额，按科目和借贷方向登记到相应分类账户的过程。过账记录通常载有日期和凭证号。汇总登记时，可以通过批次号查回明细。
+**收款分录与分类账.**
+
+查银行存款，要把一周里通过银行收付的款项归在一起。查甲的欠款，则要把公司和甲的往来单独列出来。把[[journal-entry|会计分录]]中各行的金额按科目和借贷方向登记到相应账户，就叫**过账**（posting）。
+
+第 07 号分录涉及[[general-ledger|总账]]里的银行存款和[[accounts-receivable|应收账款]]两个账户。要看这笔收款冲减了谁的欠款，还得看应收账款[[subsidiary-ledger|明细账]]。
+
+![第 07 号分录过账后，银行存款总账借方登记 30，应收账款总账贷方登记 30。客户甲明细账贷方的 30 是同一笔收款。金额单位为 M 美元。](#fig-1)
+*实线表示分录过入总账。虚线连接同一笔收款在应收账款总账和客户明细账上的记录。金额单位为 M 美元。*
 
 ## 例子
 
-**一笔收款.** 假设甲在周一汇来 30 M 美元。财务人员编制第 07 号收款分录。过账后，在[[general-ledger|总账]]里能查到哪两个账户发生了变动？在应收账款[[subsidiary-ledger|明细账]]里又能查到谁还了款？
+**一周的收付与余额.**
 
-![第 07 号分录过账后，银行存款总账借方增加 30，应收账款总账贷方增加 30。客户甲明细账贷方的 30 是同一笔收款。金额单位为 M 美元。](#fig-1)
-*实线表示分录过入总账，虚线连接总账和对应明细。右边两处的金额只代表一笔收款。金额单位为 M 美元。*
+假设周初公司有银行存款 50 M 美元，甲还欠公司 45 M 美元。除甲的还款外，公司本周只有两笔业务，分别是通过银行支付 18 M 美元材料款和 7 M 美元工资。
 
-**一周的银行存款.** 假设周初银行存款有 50 M 美元。除了甲的汇款，本周只有两笔付款，材料款 18 M 美元，工资 7 M 美元。三笔收付款过账后，银行存款账户的周末借方余额为
+这两笔付款都记在银行存款账户的贷方，甲的明细账户里则只有周一的还款。过账后，两个账户的周末借方余额如下，金额以 M 美元计。
 
 $$
-50+30-(18+7)=55\ \text{M 美元}.
+\begin{aligned}
+\text{银行存款}&=50+30-18-7=55,\\
+\text{客户甲欠款}&=45-30=15.
+\end{aligned}
 $$
-
-要查甲还欠多少，则应翻到甲的明细账户。两笔付款都不会出现在那里。
 
 ## 性质
 
-**传送与过账.** 核对总账和明细账之前，要先弄清两边记到了哪一笔。例如，Microsoft Dynamics 365 Finance 可以在指定时间成批传送明细分录。Oracle Fusion Cloud Financials 还可以把分录传入总账系统，留待稍后过账。这时，即使已经查到分录，总账余额也可能尚未更新。
+**过账延迟与漏记.**
 
-**整笔漏记.** 假设甲的明细账户已经登记了这笔还款。周末最后一批分录过账时，第 07 号分录的借贷两行都漏了。银行存款总账只剩 25 M 美元，比实际少 30 M 美元。应收账款总账则比各客户明细合计多 30 M 美元。借贷各少记同一笔金额，试算依然平衡。
+甲的明细账已经登记了收款，应收账款总账的余额怎么还没变？第 07 号分录可能还在等候传送，也可能已经传到了总账系统，等着过账。只有过了账，总账余额才会更新。
 
-**记错客户.** 假设另一名客户乙也欠货款。若分录已正确过入总账，却把甲的还款记在乙的名下，应收账款总额仍与明细合计相符。查出这个差错要看汇款人、付款附言和结清的发票。若多笔收款汇总过账，核对笔数时要把汇总记录展开，查这一批包括了哪些收款，再核对合计金额和对应科目。
+等到本周各批分录都处理完了，如果总账和明细账还对不上，就得查第 07 号有没有漏传。少了这笔收款，银行存款总账只记了两笔付款，周末余额就只有 25 M 美元，比实际少了 30 M 美元。应收账款总账也漏记了这次还款，余额反倒比各客户明细合计多出 30 M 美元。
 
-**会计期间.** 财务系统通常会限制向已结账的月份过账。如果材料在上月已经验收入库，发票本月才到，就要核对合同约定的控制权转移时间和上月的暂估记录。系统允许本月录入分录，不能据此断定这批材料是本月购入的。
+总账里借贷双方各少记了 30 M 美元，[[trial-balance|试算平衡表]]上的两方合计仍然相等。拿银行对账单和银行存款账户逐笔[[reconciliation|对账]]，就能找出银行已经入账、公司总账却没记的收款。
 
 ## 关联
 
-按总账各账户在同一时点的余额可以编制余额[[trial-balance|试算平衡表]]。要核实银行存款，还得把银行存款账户同银行对账单逐笔核对。
+**记错客户.**
+
+即使应收账款总账与明细合计相符，也可能记错了客户。假设乙原本欠公司 35 M 美元。第 07 号分录在总账里记对了，明细账却把甲的还款记在了乙的名下。
+
+把两种记法下的周末余额放在一起，就能看出为什么只核对合计数查不出这笔错账。金额以 M 美元计。
+
+$$
+\begin{array}{lrrr}
+&\text{甲}&\text{乙}&\text{合计}\\
+\hline
+\text{冲减甲的欠款}&15&35&50\\
+\text{误冲乙的欠款}&45&5&50
+\end{array}
+$$
+
+要查这笔收款该冲减谁的欠款，得核对汇款人、付款附言和相应的发票。
+
+## 补充
+
+### 定时传送和异步传送
+
+Microsoft Dynamics 365 Finance 可以在指定时间成批传送明细分录。即使选择异步传送，系统也要等到有可用的服务器资源才会处理。Oracle Fusion Cloud Financials 可以先把分录传入总账系统，留待稍后过账。在这段时间里，分录已经查得到，账户余额却还没更新。
+
+### 汇总过账的批次号
+
+过账记录通常载有日期和凭证号。多笔收款汇总过账时，总账上的记录条数可能少于明细账。要查第 07 号分录有没有算在其中，可以按批次号调出这批收款的明细，再核对合计金额和对应科目。
+
+### 过账日期与会计期间
+
+财务系统可以限制向已结账的月份过账，但一笔业务应归入哪个[[accounting-period|会计期间]]，还得看业务本身。比如工厂上月验收材料时就取得了控制权，本月才收到发票。此时应按合同和[[source-document|收货单]]核实验收日期，再看上月是否已经暂估入账。
 
 # posting to the ledger
 
-Customer A sends money to pay down an outstanding balance. The journal shows both sides of the transaction in one entry. The bank balance increases and trade receivables decrease. To work out the closing balance, the accountant also needs the opening balance and the amounts paid for materials and wages that week.
-
-Recording the receipt as a debit and the two payments as credits in the bank account is an example of **posting**.
+On Monday Customer A pays the company USD 30 million toward an outstanding balance. The accountant records the receipt in entry 07. At the end of the week, what bank balance will the company’s books show? How much will A still owe?
 
 ## Definition
 
-**Posting** transfers each debit and credit in a [[journal-entry|journal entry]] to the corresponding ledger account. Posting records typically include a date and a document reference. A batch identifier can link a summary posting to its underlying transactions.
+**From the journal to the ledger.**
+
+The bank balance reflects all the week’s bank transactions. The amount due from A depends only on transactions with that customer. **Posting** is the process of recording the debits and credits from a [[journal-entry|journal entry]] in the corresponding ledger accounts.
+
+Entry 07 affects two accounts in the [[general-ledger|general ledger]], the bank account and [[accounts-receivable|trade receivables]]. The receivables [[subsidiary-ledger|subledger]] shows whose balance the payment reduces.
+
+![Entry 07 debits the bank account and credits trade receivables for USD 30 million. The credit of USD 30 million to A's subledger account represents the same receipt.](#fig-1)
+*Solid arrows show postings to the general ledger. The dashed line links two records of the same receipt, one in the receivables account and one in A's account. Amounts in USD millions.*
 
 ## Examples
 
-**One receipt.** On Monday A transfers USD 30 million to the company. The accountant records the receipt in entry 07. Which two accounts in the [[general-ledger|general ledger]] change when it is posted? Where in the receivables [[subsidiary-ledger|subledger]] can we see who paid?
+**Balances at the end of the week.**
 
-![Entry 07 debits the bank account and credits trade receivables for USD 30 million. The credit of USD 30 million to A's subledger account represents the same receipt.](#fig-1)
-*Solid arrows show postings to the general ledger. The dashed line links the receivables account to the customer detail for the same receipt. Amounts in USD millions.*
+The company starts the week with USD 50 million in the bank, and A owes the company USD 45 million. The company makes two payments from its bank account, USD 18 million for materials and USD 7 million for wages. There are no other transactions that week.
 
-**One week's bank activity.** The bank account opens the week with USD 50 million. Apart from A's payment, the only movements are payments of USD 18 million for materials and USD 7 million for wages. The lines posted to the bank account give a closing debit balance, in USD millions, of
+Both payments are credits to the bank account. Neither affects A’s balance. The closing debit balances, in USD millions, are
 
 $$
-50+30-(18+7)=55.
+\begin{aligned}
+\text{Bank}&=50+30-18-7=55,\\
+\text{Due from A}&=45-30=15.
+\end{aligned}
 $$
-
-To find out how much A still owes, look at A's subledger account. Neither outgoing payment appears there.
 
 ## Properties
 
-**Transfer and posting.** Before reconciling a subledger and the general ledger, check how far each has been updated. Microsoft Dynamics 365 Finance, for example, can transfer subledger entries in scheduled batches. Oracle Fusion Cloud Financials can transfer entries to the general ledger for posting later. An entry can be visible there before it affects balances.
+**A delay or a missing entry.**
 
-**An omitted entry.** Suppose the company credits A's subledger account but the final batch of the week omits both sides of entry 07 from the general ledger. The bank account in the ledger shows only USD 25 million, understating cash by USD 30 million. Trade receivables exceed the sum of customer balances by USD 30 million. Total debits and credits still agree because the missing amounts are equal.
+Suppose A’s payment already appears in the subledger but the general ledger still shows the old receivables balance. Entry 07 may be waiting for transfer to the general ledger, or it may have arrived and be awaiting posting. Only posting updates the general ledger balance.
 
-**A credit to the wrong customer.** Suppose B also owes the company money. If the company posts the receipt correctly to the general ledger but credits B instead of A in the subledger, the two totals still agree. To detect this error, check the payer, remittance advice and invoices marked as paid. For a summary posting, expand the batch to check which receipts it includes, then reconcile the total and the accounts used.
+If the difference persists after all the week’s batches have been posted, check for missing entries. Suppose entry 07 was left out of the transfer. The bank account in the general ledger shows just the two outgoing payments and a closing balance of USD 25 million. The missing credit leaves trade receivables USD 30 million higher than the sum of the customer balances.
 
-**Posting periods.** Accounting systems generally restrict postings to closed periods. Suppose the company accepted materials into stock last month and the invoice arrived this month. Check when control passed under the contract and whether the company accrued the purchase last month. The period open for posting does not determine when the purchase took place.
+Both debits and credits are short by USD 30 million, so the totals on the [[trial-balance|trial balance]] still agree. When the accountant [[reconciliation|reconciles]] the bank account to the bank statement, the deposit appears on the statement with no corresponding entry in the ledger.
 
 ## Connections
 
-Balances from the general ledger at a common date form a [[trial-balance|trial balance]]. To verify the bank balance, compare the entries in the bank account with the transactions on the bank statement.
+**A credit to the wrong customer.**
+
+The general ledger can agree with the subledger total even when the payment has been credited to the wrong customer. Suppose Customer B originally owed the company USD 35 million. The accountant posts entry 07 correctly to the general ledger but credits B instead of A in the subledger.
+
+Compare the closing balances under the two postings, in USD millions.
+
+$$
+\begin{array}{lrrr}
+&\text{A}&\text{B}&\text{Total}\\
+\hline
+\text{Credit A}&15&35&50\\
+\text{Credit B}&45&5&50
+\end{array}
+$$
+
+To identify the account to credit, check the payer’s name and the remittance advice against the invoices.
+
+## Supplements
+
+### Scheduled and asynchronous transfers
+
+Microsoft Dynamics 365 Finance can transfer subledger entries in scheduled batches. With asynchronous transfer, the system schedules the transfer immediately but may have to wait for server resources. Oracle Fusion Cloud Financials can transfer entries to the general ledger for posting later. An entry can be visible there before it affects balances.
+
+### Tracing a summary posting to a batch
+
+Posting records typically include a date and a document reference. If several receipts are posted in summary, the general ledger may have fewer lines than the subledger. To see whether entry 07 was included, call up the receipts by batch identifier and check the amounts and accounts against the posting.
+
+### Posting dates and accounting periods
+
+The system may restrict postings to a closed month. To determine which [[accounting-period|accounting period]] a purchase belongs to, consider when the buyer gained control of the goods. If a factory accepted delivery and gained control last month but received the invoice this month, check the contract and the [[source-document|receiving report]] for the acceptance date and look for an accrual last month.
 
 # 图源 / Figure sources
 

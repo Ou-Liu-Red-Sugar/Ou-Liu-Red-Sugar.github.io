@@ -149,9 +149,21 @@ async function check(page, lang, width) {
   assert.equal(new URL(page.url()).searchParams.get("q"), lookup);
   assert.equal(await filter.inputValue(), lookup);
   assert(await page.locator(rev ? "#term-revenue-recognition" : "#term-lease-accounting").isVisible());
-  await page.locator(".w-lookup").click();
+  const bar = page.locator(".w-search-row");
+  assert.equal(await bar.locator("[data-glossary-open]").count(), 0);
+  if (width <= 820) {
+    const row = await bar.boundingBox();
+    const box = await bar.locator(".m-query").boundingBox();
+    assert(Math.abs(row.x - box.x) < 1 && Math.abs(row.width - box.width) < 1 && box.height >= 44);
+  }
+  const reference = page.locator(".masthead-reference");
+  await reference.click();
   assert.equal(await query.inputValue(), lookup);
   await first(rev ? "std-rev-606" : "std-lease-842");
+  await close();
+  await filter.fill(lang === "zh" ? "滤链" : "filtration");
+  await reference.click();
+  assert.equal(await query.inputValue(), lookup, "Keep the last lookup for an unrelated Wiki query");
   await close();
   await page.locator(".m-filter [data-reset]").click();
   await page.locator('[data-domain-tab="accounting"]').click();
@@ -203,6 +215,10 @@ async function check(page, lang, width) {
   assert(await sheet.isHidden());
   const label = intang ? "IAS 38" : "IAS";
   const code = page.locator('code[data-lookup-code="' + label + '"]').last();
+  // On the short version the example lives in a reader-selected supplement.
+  const supplement = await code.evaluate(el => el.closest("details:not([open])")?.id);
+  if (supplement) await page.locator('.rc-prompts button[aria-controls="' + supplement + '"]').click();
+  await code.waitFor({state:"visible"});
   await code.evaluate(el => scrollBy(0, el.getBoundingClientRect().top - innerHeight * .8));
   const before = await page.evaluate(() => scrollY);
   await code.click();
@@ -223,6 +239,15 @@ async function check(page, lang, width) {
   }
   assert.equal(requests, 3);
   await layout();
+  const region = page.locator("#rc-version");
+  if (await region.count()) {
+    await region.selectOption("us");
+    await reference.click();
+    await sheet.locator(".w-gl-guide").click();
+    await page.waitForURL(url => url.hash === "#standards-map" && url.searchParams.get("basis") === "us");
+    assert.equal(await region.inputValue(), "us");
+    assert(await sheet.isHidden());
+  }
 
   if (terms["risk-reward-ratio"]) {
     await page.goto(base + "wiki/risk-reward-ratio/#risk-reward-map");

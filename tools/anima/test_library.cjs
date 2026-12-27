@@ -47,27 +47,121 @@ async function check(page,lang,slug,width) {
       check(q("h1").innerText.trim().replace(/\s+/g," ") === entry.title.en,"missing space before qualifier");
     }
     check(all("a[data-reference]").every(a=>!/^s\b/.test(a.nextSibling?.data||"") || lang!=="en"),"plural suffix outside link");
+    // A related term can occur inside this article's own name. In particular
+    // a browser must not turn 非零化轨迹 into 非[零化轨迹].
+    const protectedPhrases = {
+      "non-vanishing-locus": {zh:"非零化轨迹", en:"non-vanishing locus"},
+      "cartesian-arrow": {zh:"拉回态射"},
+      "full-subcategory": {zh:"满子范畴"},
+      "higher-category": {zh:"高阶范畴", en:"higher category"}
+    };
+    const whole = entry.wholeTerms?.[lang] || [];
+    check(JSON.stringify(JSON.parse(q(".m-text").dataset.wholeTerms || "[]")) === JSON.stringify(whole),
+      "missing whole terms");
+    const phrases = new Set(whole);
+    if (protectedPhrases[slug]?.[lang]) phrases.add(protectedPhrases[slug][lang]);
+    if (slug === "diagram") phrases.add(lang === "zh" ? "指标范畴" : "indexing category");
+    if (slug === "full-subcategory") phrases.add(lang === "zh" ? "经典范畴" : "ordinary category");
+    // Keep bold paragraph titles intact, even when the same related
+    // term can be linked later in the body.
+    for (const link of all(".m-text strong a[data-reference]")) {
+      const label = link.closest("strong").textContent.trim();
+      const plain = "<strong>" + label + "</strong>";
+      check(!entry.body.some(part => part[lang]?.includes(plain)), "auto link in bold label " + label);
+    }
+    for (const phrase of phrases) for (const a of all(".m-text a[data-auto-link]")) {
+      const label = a.textContent.toLowerCase();
+      const start = phrase.indexOf(label);
+      if (start < 0 || phrase===label) continue;
+      const before = a.previousSibling?.textContent || "";
+      const after = a.nextSibling?.textContent || "";
+      check(!(before.toLowerCase().endsWith(phrase.slice(0,start)) &&
+        after.toLowerCase().startsWith(phrase.slice(start+label.length))),"link inside "+phrase);
+    }
     const path = new URL(q("[data-translate]").href).pathname;
     check(path === "/" + (lang==="zh"?"en":"zh") + "/wiki/" + slug + "/", "paired language " + path);
     check(q('link[rel="canonical"]')?.getAttribute("href") === url, "canonical URL " + q('link[rel="canonical"]')?.getAttribute("href"));
     const parts = all(".m-text .w-part");
+    // Check for missing headings as well as the appearance of those
+    // that were detected. The period can be inside the last math atom.
+    for (const bold of all(".m-text p > strong:first-child")) {
+      const remaining = bold.parentElement.textContent.trimStart().slice(bold.textContent.length).trim();
+      check(!bold.textContent.endsWith(".") || !remaining, "unmarked paragraph heading " + bold.textContent);
+    }
+    for (const head of all(".m-text .w-subhead")) {
+      check(head.matches('p > [role=heading]:first-child') && head.textContent.endsWith("."),
+        "invalid paragraph heading");
+      const style = getComputedStyle(head), paragraph = head.parentElement;
+      const bodyStyle = getComputedStyle(paragraph), em = parseFloat(bodyStyle.fontSize);
+      check(style.display === "block" && parseFloat(style.fontSize) > em,
+        "paragraph heading should stand on its own line");
+      const previous = paragraph.previousElementSibling;
+      const gap = parseFloat(bodyStyle.marginBlockStart);
+      if (previous?.matches("p,.formula,.w-diagrams,.w-list,.w-def")) {
+        check(gap > em && gap > parseFloat(style.marginBlockEnd),
+          "not enough space before " + head.textContent);
+      } else if (!previous || previous.matches("summary")) {
+        check(gap < em, "extra space before the first heading " + head.textContent);
+      }
+    }
+    const revenue = slug === "revenue-recognition" && entry.extra.length === 15;
+    const labels = entry.cat === "financial-accounting" && entry.body.slice(1).map(item=>item[lang].match(/^<p><strong>([^<>]+)[.]<\/strong><\/p>/)?.[1]);
+    const business = labels && labels.length===4 && labels.every(Boolean);
+    const inEdition = el => !el.closest("[data-edition] [hidden]");
+    const selection = q("#rc-version");
     const hasIntro = !!entry.body[0][lang];
     check(hasIntro || (entry.domain === "math" && !entry.stub), "missing introduction");
     check(!!q("#intro") === hasIntro, "unexpected introduction layout");
-    const expectedParts = (hasIntro ? "intro/" : "") +
+    const expectedParts = revenue ? "intro/definition/properties/connections/further" : (hasIntro ? "intro/" : "") +
       "definition" + (entry.characterization ? "/characterization" : "") +
       (entry.stub ? "" : "/example/properties/connections");
-    const primary = entry.primaryHeading?.[lang] || (lang==="zh" ? "定义" : "Definition");
-    check(q('#definition > h2')?.textContent.trim() === primary, "primary section heading");
-    check(q('.w-jumps a[href="#definition"]')?.textContent.trim() === primary, "primary section link");
-    const examples = lang==="zh" ? "例子" : "Examples";
-    if(!entry.stub){
+    const custom = entry.sectionHeadings?.[lang] || {};
+    const primary = revenue ? (lang==="zh" ? "年末收入" : "Year-end revenue") : custom[1] || entry.primaryHeading?.[lang] || (lang==="zh" ? "定义" : "Definition");
+    if(business){
+      check(q(".m-text>[data-statements]") && !q(".w-jumps"),"accounting sections");
+      for(const [i,id] of ["definition","example","properties","connections"].entries()){
+        const name=document.createElement("div");
+        name.innerHTML=labels[i];
+        check(q("#"+id+" > h2")?.textContent.trim()===name.textContent,"accounting heading "+id);
+      }
+      for(const control of all(".rc-prompts button")){
+        const el = document.getElementById(control.getAttribute("aria-controls"));
+        check(el?.matches("details") && el.parentElement===control.closest(".w-part"),"misplaced supplement control");
+      }
+    }else if(revenue){
+      check(q("#definition [data-edition-title]")?.textContent.trim() === primary,"year-end heading");
+      check(q(".w-nav-tools #rc-version")?.options.length===4 && !q(".w-jumps"),"jurisdiction toolbar");
+      check(q("#example [data-dec]") && q("#example [data-owed]"),"year-end statements");
+      check(all("[data-ask]").length===10 && all("[data-ask]").every(b=>document.getElementById(b.getAttribute("aria-controls"))?.matches("details")),"follow-up controls");
+    }else{
+      check(q('#definition > h2')?.textContent.trim() === primary, "primary section heading");
+      check(q('.w-jumps a[href="#definition"]')?.textContent.trim() === primary, "primary section link");
+    }
+    const definitions = entry.definitions || [];
+    const cards = all("#definition .w-named");
+    const jumps = all("#definition .w-definition-links a");
+    check(cards.length === definitions.length && jumps.length === cards.length, "definition count");
+    for (const [i,d] of definitions.entries()) {
+      check(cards[i]?.id === d.id && cards[i]?.querySelector(":scope > h3")?.textContent === d[lang] &&
+        cards[i].querySelector(":scope > div")?.textContent.trim(), "definition block "+d.id);
+      check(jumps[i]?.hash === "#"+d.id && jumps[i]?.textContent === d[lang] &&
+        all("#"+d.id).length === 1, "definition jump "+d.id);
+    }
+    const examples = custom[2] || (lang==="zh" ? "例子" : "Examples");
+    for(const [slot,label] of Object.entries(custom)){
+      const id = ["intro","definition","example","properties","connections"][slot];
+      check(q("#"+id+" > h2")?.textContent.trim() === label, "custom heading "+id);
+      const link = q('.w-jumps a[href="#'+id+'"]');
+      check(link?.textContent.trim() === label, "custom jump "+id);
+      check(link && link.getBoundingClientRect().right <= innerWidth+1, "offscreen jump "+id);
+    }
+    if(!entry.stub&&!revenue&&!business){
       check(q("#example > h2")?.textContent.trim() === examples, "examples heading");
       check(q('.w-jumps a[href="#example"]')?.textContent.trim() === examples, "examples link");
     }
     check(!!q('.w-jumps a[href="#characterization"]') === !!entry.characterization, "characterization link");
     check(all("#characterization .w-diagram").length === (entry.diagrams?.characterization?.length || 0), "characterization diagrams");
-    check(q(".m-text > :first-child")?.id === (hasIntro ? "intro" : "definition"), "first block");
+    check(q((revenue||business)?".m-text > .w-accounting > :first-child":".m-text > :first-child")?.id === (hasIntro ? "intro" : "definition"), "first block");
     check(all("#intro .w-diagram").length === (entry.diagrams?.["0"]?.length || 0), "introduction diagrams");
     check(parts.map(p=>p.id).join("/") === expectedParts,"reading order");
     for (const [id,slot] of [["intro","0"],["definition","1"],["characterization","characterization"],["example","2"],["properties","3"],["connections","4"]]) {
@@ -75,7 +169,7 @@ async function check(page,lang,slug,width) {
       const segments = section?.[lang].split("<!--wiki-diagram-->") || [];
       if (segments.length<3) continue;
       const expected = entry.diagrams[slot].map(item=>item.svg[lang]);
-      const groups = all("#"+id+" > div > .w-diagrams");
+      const groups = all("#"+id+" > div > .w-diagrams, #"+id+" > div > .w-named > div > .w-diagrams");
       check(groups.length===expected.length && groups.every((g,i)=>g.querySelectorAll("img").length===1 &&
         new URL(g.querySelector("img").src).pathname===expected[i]),"diagram placement in "+id);
       for (let i=1;i<groups.length;i++) {
@@ -86,10 +180,62 @@ async function check(page,lang,slug,width) {
         check(!!between.toString().trim(),"missing text between figures in "+id);
       }
     }
-    const codes = all(".w-part code");
+    // Expand each accessible version before measuring its typography. The
+    // clipboard must contain only the version that is currently selected.
+    if(revenue){
+      const hiddenSymbols = new Set(all(".m-text code.w-symbol"));
+      for(const basis of ["us","hk","ifrs","cn"]){
+        selection.value=basis;
+        selection.dispatchEvent(new Event("change",{bubbles:true}));
+        for(const d of all("details.m-aside").filter(inEdition))d.open=true;
+        const us=basis==="us";
+        check(q("[data-dec]").textContent===(us?"800":"750") && q("[data-owed]").textContent===(us?"200":"250"),"year-end amounts "+basis);
+        check(q(".rc-rule:not([hidden])")?.dataset.standard===basis,"policy "+basis);
+        check(q("#properties [data-mode]:not([hidden]) img")?.alt.includes(us?"800":"750"),"chart "+basis);
+        check(q("#more-3").hidden===(basis!=="hk"),"Hong Kong eligibility "+basis);
+        for (const ticker of all(".m-text code.w-symbol").filter(inEdition)){
+          check(ticker.getClientRects().length===1,"split symbol "+ticker.textContent);
+          hiddenSymbols.delete(ticker);
+        }
+        overflow();
+        if(us){
+          q('input[value="separate"]').click();
+          check(q("[data-dec]").textContent==="750" && q("[data-owed]").textContent==="250","separate service");
+          check(q("#properties [data-mode]:not([hidden]) img")?.alt.includes("750"),"separate chart");
+          q('input[value="fulfill"]').click();
+        }
+        for(const d of all("details.m-aside"))d.open=false;
+      }
+      check(!hiddenSymbols.size,"unreachable codes");
+    }
+    if(business){
+      const basis=selection?.value;
+      const seen=new Set();
+      for(const value of selection?[...selection.options].map(o=>o.value):[""]){
+        if(selection){
+          selection.value=value;
+          selection.dispatchEvent(new Event("change",{bubbles:true}));
+          check(q(".rc-variant:not([hidden])")?.dataset.standard===value,"regional guidance "+value);
+        }
+        for(const d of all("details.m-aside").filter(inEdition))d.open=true;
+        for(const c of all(".m-text code.w-symbol").filter(inEdition)){
+          check(c.getClientRects().length===1,"split symbol "+c.textContent);
+          seen.add(c);
+        }
+        overflow();
+        for(const d of all("details.m-aside"))d.open=false;
+      }
+      check(seen.size===all(".m-text code.w-symbol").length,"inaccessible symbols");
+      if(selection){
+        selection.value=basis;
+        selection.dispatchEvent(new Event("change",{bubbles:true}));
+      }
+    }
+    const codes = all(".m-text code").filter(inEdition);
     check(!/`[^`\n]+`/.test(q(".m-text").innerText),"unrendered inline code");
     check(codes.every(el=>!el.children.length && el.textContent.trim()),"nonliteral code span");
     for (const ticker of all(".w-part code.w-symbol")) {
+      if((revenue||business) && (!inEdition(ticker)||ticker.closest("details:not([open])")))continue;
       check(ticker.getClientRects().length===1,"split symbol "+ticker.textContent);
       const left=ticker.previousSibling, right=ticker.nextSibling;
       if (!/[(（]$/.test(left?.data) || !/^[)）]/.test(right?.data)) continue;
@@ -141,20 +287,44 @@ async function check(page,lang,slug,width) {
       check(relatedURLs.filter(href=>href===url).length===1, "missing or duplicate PDF page "+url);
     }
     check(hrefs(".m-sources .m-cite a") === readings.join(" "),"related reading targets");
+    // Distinct fragments of the same note must be distinguishable before clicking.
+    const noteLabels = new Map();
+    for (const link of all('.m-sources .m-cite a[href*="/notes/"]')) {
+      const href = link.getAttribute("href");
+      if (!href.includes("#")) continue;
+      const [base] = href.split("#");
+      const label = link.textContent.trim().replace(/\s+/g, " ");
+      check(!label.includes("$"), "unrendered math in note label "+href);
+      const authored = (entry.sources || []).find(s=>s.url[lang]===href);
+      if (authored) check(label===authored.label[lang], "wrong section label "+href);
+      if (!noteLabels.has(base)) noteLabels.set(base,new Set());
+      const labels = noteLabels.get(base);
+      check(label && !labels.has(label), "missing or repeated note label "+href);
+      labels.add(label);
+    }
     check(hrefs("[data-book-passage]") === passages.join(" "),"book passage targets");
     const linkSlugs = all("[data-next]").map(a=>a.pathname.split("/").at(-2));
     check([...entry.related,...entry.other].every(key=>linkSlugs.includes(key)),"related or other sense missing");
     check(new Set(linkSlugs).size === linkSlugs.length,"duplicate links");
     for(const a of all(".m-text [data-reference]")){
-      check(all("template[data-ref='"+a.dataset.reference+"']").length===1,
-            "expected one in-place preview for "+a.dataset.reference);
+      const matches=all("template[data-ref='"+a.dataset.reference+"']");
+      check(matches.length===1,"expected one in-place preview for "+a.dataset.reference);
+      if(matches.length && a.dataset.reference.startsWith("wiki-")){
+        const preview=matches[0].content, label=a.textContent.trim().toLowerCase();
+        const title=preview.querySelector("[data-reference-title]")?.textContent.trim().toLowerCase();
+        const target=Array.from(preview.querySelectorAll("[data-definition]")).find(block=>
+          block.querySelector("h3")?.textContent.trim().toLowerCase()===label);
+        const expected=target && label!==title ? "#"+target.dataset.definition : "";
+        check(a.hash===expected,"inline definition link "+label+" expected "+expected);
+      }
     }
     const figures=all(".w-part figure");
     check(figures.length === Number(!!entry.diagram) && figures.every(f=>!f.hidden), "missing figure");
     const expectedDiagrams = Object.values(entry.diagrams || {}).reduce((n, arr) => n + arr.length, 0);
     const staticDiagrams = all(".w-part .w-diagram");
+    const visibleDiagrams = staticDiagrams.filter(inEdition);
     check(staticDiagrams.length === expectedDiagrams && staticDiagrams.every(d => d.querySelector("img")?.getAttribute("src")?.endsWith(".svg")), "missing static diagram");
-    const extra=all("details[id^=more-]");
+    const extra=all(revenue ? ".m-text [id^=more-]:not(#more-10),.m-text #on-arrival" : business ? ".m-text [id^=more-]" : "details[id^=more-]");
     check(extra.length === entry.extra.length,"missing follow-up");
     check(q(".w-end a").href===q("[data-back]").href,"end link lost return address");
     const uses=all(".m-uses > .m-use");
@@ -181,9 +351,9 @@ async function check(page,lang,slug,width) {
       check(!window.packet,"copied on preview from end of article");
     }
     overflow();
-    for(const el of all("details.m-aside")) el.querySelector("summary").click();
+    for(const el of all("details.m-aside").filter(inEdition)) el.querySelector("summary").click();
     if(extra.length || figures.length) {await settle(); overflow();}
-    const formulas = all(".w-part p math, .w-part li math, .w-part .formula math, .w-part .w-caption math, .m-use math");
+    const formulas = all(".m-text p math, .m-text li math, .m-text .formula math, .m-text .w-caption math, .m-use math").filter(inEdition);
     check(formulas.every(m=>m.querySelector('annotation[encoding="application/x-tex"]')?.textContent),"missing formula annotations");
     q(".m-library [data-copy]").click();
     check(!window.packet,"copied before confirmation");
@@ -191,9 +361,23 @@ async function check(page,lang,slug,width) {
     q("#copy-confirm").click();
     await Promise.resolve();
     const text=window.packet || "";
+    const notice = q("[data-agent-note]")?.dataset.agentNote;
+    check(notice && text.split("\n")[2] === "> " + notice,"author note missing from copy");
     check(text && preview===text, "copy differs from preview");
-    check(text.split("\n").includes("## "+primary), "primary heading in copy");
-    if(!entry.stub)check(text.split("\n").includes("## "+examples), "examples heading in copy");
+    for(const label of Object.values(custom))check(text.split("\n").includes("## "+label),"custom heading in copy");
+    if(business){
+      for(const h of all(".m-text .w-part>h2"))check(text.includes("## "+h.textContent.trim()),"missing accounting section in copy");
+      for(const el of all(".rc-variant")){
+        const name=el.querySelector("h3").textContent;
+        check(text.includes("### "+name)===inEdition(el),"incorrect regional copy "+name);
+      }
+    }else if(revenue){
+      check(text.split("\n").includes("## "+primary+" · "+selection.selectedOptions[0].textContent),"jurisdiction in copy");
+      check(text.includes("basis=cn") && !text.includes(entry.extra[2].title[lang]),"extraneous version");
+    }else{
+      check(text.split("\n").includes("## "+primary), "primary heading in copy");
+      if(!entry.stub)check(text.split("\n").includes("## "+examples), "examples heading in copy");
+    }
     for (const display of all(".m-use .formula")) {
       const tex=display.querySelector("annotation").textContent.trim().replace(/\s+/g," ");
       const block="$$"+tex+"$$";
@@ -212,6 +396,8 @@ async function check(page,lang,slug,width) {
     if(slug==="network-effect")check(text.includes(visa),"ticker punctuation in copy");
     if(folded&&!q(".w-try"))check(folded===text,"supplement missing from default copy");
     check(!/^#{2,3} [^\n]+\n\s*#/m.test(text),"empty Markdown section");
+    for(const d of definitions)check(text.includes("### "+d[lang]) && text.includes(url+"#"+d.id),
+      "definition missing in copy "+d.id);
     if(q(".w-try[open]"))check(text.includes("#illustration") && text.includes(q(".geo").dataset.caption),"incomplete live example");
     const expectedTitle = "# "+entry.title[lang]+" · "+entry.title[lang==="zh"?"en":"zh"];
     check(text.split("\n")[0]===expectedTitle && text.includes(url),"wrong title or page link");
@@ -223,10 +409,10 @@ async function check(page,lang,slug,width) {
     const includeTex = q("[data-include-tex]");
     check(!!includeTex === !!staticDiagrams.length, "diagram source option");
     if(includeTex){
-      const code = staticDiagrams.map(d=>d.dataset.tex);
+      const code = visibleDiagrams.map(d=>d.dataset.tex);
       const payload = q(".m-manual textarea");
       check(!includeTex.checked && code.every(t=>t && !text.includes(t)), "unexpected drawing code");
-      check(staticDiagrams.every(d=>text.includes(d.querySelector("img").src)), "missing diagram link");
+      check(staticDiagrams.every(d=>text.includes(d.querySelector("img").src)===inEdition(d)), "wrong diagram link");
       includeTex.click();
       check(code.every(t=>payload.value.includes(t)), "missing drawing code");
       check(countUndefined(payload.value) === countUndefined(authored+" "+code.join(" ")), "stray undefined with drawing code");
@@ -327,6 +513,7 @@ async function indices(page,lang) {
   await page.locator("[name=kind]").selectOption("html");
   assert.equal(await count(),Object.values(tags).filter(t=>t.reader).length);
   const indexOnly = index.order.find(code=>!tags[code].reader);
+  const segalTarget = terms["segal-condition"] ? "wiki/segal-condition/" : "wiki/complete-segal-anima/#def-segal";
   for (const [search,kind,dest] of [
     ["G7QF","all","notes/anima-of-geometry/read/#G7QF"],
     ["#g1pt","all","notes/anima-of-geometry/read/#G1PT"],
@@ -335,6 +522,13 @@ async function indices(page,lang) {
     ["DCF","all","wiki/discounted-cash-flow/"],
     ["MSFT","wiki","wiki/lease-accounting/"],
     ["equalizer","wiki","wiki/equalizer/"],
+    ["Abel 范畴","wiki","wiki/abelian-category/"],
+    ["Abel 群-范畴","wiki","wiki/abelian-category/#def-preadditive"],
+    ["additive category","wiki","wiki/abelian-category/#def-additive"],
+    ["充实预范畴","wiki","wiki/enriched-category/#def-enriched-precategory"],
+    ["Segal condition","wiki",segalTarget],
+    ["Segal 条件","wiki",segalTarget],
+    ["Rezk 完备条件","wiki","wiki/complete-segal-anima/#def-rezk"],
     ["剩余域","wiki","wiki/residue-field/"],
     ["G6PV","wiki","wiki/affine-scheme/"],
     ["smash product","wiki","wiki/smash-product/"],
@@ -355,6 +549,8 @@ async function indices(page,lang) {
     ["(∞,1)-category","wiki","wiki/category/"],
     ["代数模式","wiki","wiki/algebraic-pattern/"],
     ["Itô 公式","wiki","wiki/ito-lemma/"],
+    ["局部鞅","wiki","wiki/martingale/#def-local-martingale"],
+    ["local martingale","wiki","wiki/martingale/#def-local-martingale"],
     ["带跳随机过程","wiki","wiki/levy-process/"],
     ["bracket process","wiki","wiki/quadratic-variation/"],
     ["smash product","all","wiki/smash-product/"]

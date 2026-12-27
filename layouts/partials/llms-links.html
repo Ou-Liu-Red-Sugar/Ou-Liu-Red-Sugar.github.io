@@ -17,6 +17,9 @@
   <link rel="alternate" type="text/markdown" title="Agent reading index" href="{{ printf "agent/%s/index.md" .Lang | absURL }}">
 {{- end -}}
 <link rel="alternate" type="application/json" title="Agent directory" href="{{ "agent/index.json" | absURL }}">
+{{- if and (eq .Section "wiki") .IsSection -}}
+  <link rel="alternate" type="text/markdown" title="Wiki by subject" href="{{ printf "agent/%s/wiki/index.md" .Lang | absURL }}">
+{{- end -}}
 {{- if and (eq .Section "wiki") .Params.sense -}}
   {{- $article := partial "agent/wiki.html" . -}}
   {{- $text := resources.FromString (printf "agent/%s/wiki/%s.md" .Lang .Params.sense) $article -}}

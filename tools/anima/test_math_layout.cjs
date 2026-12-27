@@ -53,10 +53,14 @@ async function glyphs(page){
   await checkGlyph(page,"article mn.a-blackboard","\\mathbb{1}");
   assert((await copyText(page)).includes("\\mathbb{1}_Y"));
   for(const lang of ["zh","en"]){
-    await visit(page,"/"+lang+"/wiki/sifted-category/");
+    await visit(page,"/"+lang+"/wiki/complete-segal-anima/");
     await checkGlyph(page,".m-library mi.a-blackboard","\\mathbb{\\Delta}");
-    await visit(page,"/"+lang+"/wiki/dualizable-object/");
+    await visit(page,"/"+lang+"/wiki/terminal-object/");
     await checkGlyph(page,".m-library mn.a-blackboard","\\mathbb{1}");
+    await visit(page,"/"+lang+"/wiki/ring-localization/");
+    const criterion=page.locator(".m-text math").filter({hasText:"\\not\\sim_0"});
+    const ops=await criterion.locator("msub > mo").allTextContents();
+    assert.deepEqual(ops,["∼","∼","≁"]);
   }
 }
 async function comparison(page){
@@ -81,6 +85,40 @@ async function comparison(page){
     if(width>=695)assert(r.lines===1&&!r.scale&&r.gaps.length===2,msg);
     if(width===390)assert.equal(r.lines,2,msg);
     assert.equal(await formula.locator("annotation").textContent(),tex);
+  }
+}
+async function wikiAligned(page){
+  for(const lang of ["zh","en"])for(const [slug,tex] of [
+    ["cosimplicial-object",["Q(\\delta^i)&\\colon","N^nQ&=\\bigcap","d^j d^i&\\simeq"]],
+    ["filtered-category",["\\mathbb Z_p\\simeq\\lim\\bigl("]],
+    ["filtered-colimit",["\\Phi\\colon{}&\\operatorname{colim}"]]
+  ]){
+    await page.setViewportSize({width:1150,height:844});
+    await visit(page,"/"+lang+"/wiki/"+slug+"/");
+    const displays=tex.map(s=>page.locator(".m-text .formula").filter({hasText:s}));
+    for(const box of displays){
+      await box.evaluate(n=>{for(let e=n.parentElement;e;e=e.parentElement)if(e.localName==="details")e.open=true});
+    }
+    await settle(page);
+    const read=box=>box.evaluate(n=>({
+      tex:n.querySelector("annotation").textContent,
+      text:n.querySelector("semantics").firstElementChild.textContent.replace(/\s/g,""),
+      layout:n.querySelector("semantics").firstElementChild.outerHTML,
+      width:n.clientWidth,scroll:n.scrollWidth
+    }));
+    const wide=await Promise.all(displays.map(read));
+    for(const width of [320,360,390,1150]){
+      await page.setViewportSize({width,height:844});
+      await settle(page);
+      for(const [i,box] of displays.entries()){
+        const result=await read(box);
+        const msg=[lang,slug,width,i,result.width,result.scroll].join(" ");
+        assert(result.width>0&&result.scroll<=result.width+2,msg);
+        assert.equal(result.tex,wide[i].tex,msg);
+        assert.equal(result.text,wide[i].text,msg);
+        if(width===1150)assert.equal(result.layout,wide[i].layout,msg);
+      }
+    }
   }
 }
 async function aligned(page){
@@ -145,6 +183,7 @@ async function aligned(page){
     await glyphs(p);
     await aligned(p);
     await comparison(p);
+    await wikiAligned(p);
     assert.deepEqual(errors,[]);
     console.log(wk?"WebKit":"Chromium","blackboard, nearby plain symbols, paragraph copy, accents and TeX alignment",widths);
   }finally{await b.close();}

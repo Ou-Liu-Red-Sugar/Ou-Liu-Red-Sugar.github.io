@@ -85,6 +85,40 @@
     "urlLabel": null
   },
   {
+    "id": "ar",
+    "code": "AR",
+    "kind": "abbr",
+    "full": "Accounts Receivable",
+    "title": {
+      "zh": "应收账款",
+      "en": "Accounts Receivable"
+    },
+    "desc": {
+      "zh": "已向客户交付商品或服务但尚未收现的短期商业债权，资产负债表按扣除坏账准备（ACL）后的可变现净额列报。",
+      "en": "Amounts owed by customers for delivered goods or services on credit, carried on the balance sheet net of the allowance for credit losses."
+    },
+    "slug": "accounts-receivable",
+    "url": "",
+    "urlLabel": null
+  },
+  {
+    "id": "cogs",
+    "code": "COGS",
+    "kind": "abbr",
+    "full": "Cost of Goods Sold",
+    "title": {
+      "zh": "销售成本（主营业务成本）",
+      "en": "Cost of Goods Sold"
+    },
+    "desc": {
+      "zh": "与当期已确认营业收入直接配比的产成品料工费或采购成本及履约直接开支，扣除后即得毛利。",
+      "en": "Direct material, labor, manufacturing overhead, or merchandise purchase costs matched to goods and services delivered during the period."
+    },
+    "slug": "cost-of-goods-sold",
+    "url": "",
+    "urlLabel": null
+  },
+  {
     "id": "opex",
     "code": "OPEX / SG&A",
     "kind": "abbr",

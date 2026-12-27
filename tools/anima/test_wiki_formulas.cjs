@@ -6,7 +6,7 @@ const terms=require("../../data/anima/terms.json");
 const wk=process.argv.includes("--webkit"),errors=[];
 const focus=["filtration-and-stopping-time","credit-spread-and-repo-funding","invested-capital","free-cash-flow",
   "enterprise-value-bridge","three-statement-linkage","working-capital",
-  "valuation-multiples-and-implied-expectations","double-entry-bookkeeping","unit-economics"];
+  "valuation-multiples-and-implied-expectations","double-entry-bookkeeping","unit-economics"].filter(slug=>Object.hasOwn(terms,slug));
 const cases=process.argv.includes("--all-finance")?
   [...new Set([...focus,...Object.keys(terms).filter(k=>terms[k].domain!=="math"&&!terms[k].stub)])]:focus;
 
@@ -18,15 +18,28 @@ async function settle(page){
 }
 async function check(page,slug,lang){
   await page.goto(origin+"/"+lang+"/wiki/"+slug+"/");
-  const source=terms[slug].body.map(b=>b[lang]).join("");
-  const expected=await page.evaluate(html=>{
-    const fragment=document.createElement("template");
-    fragment.innerHTML=html;
-    return [...fragment.content.querySelectorAll("math")].map(m=>[
-      m.querySelector("annotation").textContent,
-      m.querySelector("semantics").firstElementChild.textContent.replace(/\s/g,"")
-    ]);
-  },source);
+  const {body,characterization,extra}=terms[slug];
+  const sections=body.slice();
+  if(characterization)sections.splice(2,0,characterization);
+  const html=parts=>parts.map(b=>b[lang]).join("");
+  // Regional accounting examples are rendered in place. Check them against
+  // the corresponding supplements, separately from the main article.
+  const expected=await page.evaluate(({main,variants})=>{
+    const parse=source=>{
+      const fragment=document.createElement("template");
+      fragment.innerHTML=source;
+      return [...fragment.content.querySelectorAll("math")].map(m=>[
+        m.querySelector("annotation").textContent,
+        m.querySelector("semantics").firstElementChild.textContent.replace(/\s/g,""),
+        !!m.querySelector("mtable")
+      ]);
+    };
+    const groups={"":parse(main)};
+    for(const node of document.querySelectorAll('.w-part .rc-variant[id^="more-"]')){
+      groups[node.id]=parse(variants[Number(node.id.slice(5))-1]);
+    }
+    return groups;
+  },{main:html(sections),variants:extra.map(part=>html(part.body))});
   for(const width of [1150,320,390,1150]){
     await page.setViewportSize({width,height:844});
     await settle(page);
@@ -40,26 +53,30 @@ async function check(page,slug,lang){
           problems.push("line overflows: "+el.querySelector("annotation")?.textContent);
       }
       const nodes=[...root.querySelectorAll(".w-part math")].filter(m=>!m.closest("figure,.w-caption,details"));
-      if(nodes.length!==expected.length)problems.push("formula count");
-      for(const [i,m] of nodes.entries()){
+      const seen=new Map(Object.keys(expected).map(key=>[key,0]));
+      for(const m of nodes){
+        const id=m.closest('.rc-variant[id^="more-"]')?.id || "";
+        const i=seen.get(id),original=expected[id]?.[i];
+        seen.set(id,i+1);
         if(m.querySelectorAll("annotation").length!==1||
-            m.querySelector("annotation")?.textContent!==expected[i]?.[0]||
-            m.querySelector("semantics")?.firstElementChild.textContent.replace(/\s/g,"")!==expected[i]?.[1])
-          problems.push("math or TeX changed: "+i);
+            m.querySelector("annotation")?.textContent!==original?.[0]||
+            m.querySelector("semantics")?.firstElementChild.textContent.replace(/\s/g,"")!==original?.[1])
+          problems.push("math or TeX changed: "+id+" "+i);
+        if(slug==="free-cash-flow"&&innerWidth===1150&&!!m.querySelector("mtable")!==original?.[2])
+          problems.push("did not restore original layout: "+i);
       }
+      for(const [id,total] of seen)if(total!==expected[id]?.length)problems.push("formula count "+id);
       if(slug==="credit-spread-and-repo-funding"){
         const formula=nodes.find(m=>m.querySelector("annotation").textContent==="0<h<1");
         const span=formula?.closest(".m-atom");
         if(!span||!/[（(]$/.test(span.firstChild.textContent)||!/^([）)])/.test(span.lastChild.textContent)
             ||span.getClientRects().length!==1)problems.push("stranded parentheses");
       }
-      if(slug==="free-cash-flow"&&innerWidth===1150&&root.querySelector(".formula mtable"))
-        problems.push("did not restore one line");
       if(slug==="working-capital"&&innerWidth===390){
         const nwc=root.querySelector("#definition .formula");
-        const rows=[...nwc.querySelectorAll("mtable.a-identity>mtr")];
-        if(rows.length<2||!rows[0].textContent.includes("NWC")||
-            !rows.slice(1).every(tr=>/^[+=−]/.test(tr.textContent)))problems.push("split between terms");
+        const formula=nwc?.querySelector("annotation")?.textContent;
+        if(formula!=="\\mathrm{NWC}_{\\mathrm{op}}=A-L."||nwc.querySelector("mtable"))
+          problems.push("short operating NWC identity should fit on one line");
       }
       if(slug==="three-statement-linkage"&&[...root.querySelectorAll("munder>mo")].some(
         m=>m.textContent==="⏟"&&m.parentElement.getAttribute("accentunder")!=="true"))problems.push("short brace");

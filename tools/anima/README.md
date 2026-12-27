@@ -230,9 +230,55 @@ supplement, ordinary paragraphs can break independently. A standalone
 `---` separates groups of paragraphs paired across languages. Use it only
 when those groups need to stay distinct.
 
+For `valuation`, `markets` and `business-analysis`, keep the section names
+above in the source. To give a section a more specific title, begin it
+with a separate bold paragraph ending in a period, as in accounting articles.
+
+```md
+## 定义
+
+**EV 与 EBITDA 的口径.**
+
+正文从这里开始。
+```
+
+Use the same convention in English, for example `**Matching EV and EBITDA.**`
+under `## Definition`. Each edition can rename any of the four sections
+independently. Sections without a label keep their usual titles. The reader,
+mobile navigation and Agent exports use the displayed titles while links
+still target `#definition`, `#example`, `#properties` and `#connections`.
+Use plain text for labels. Keep the definition self-contained so quick
+reference can show it without the heading. The definition heading is
+searchable alongside the entry name and any named definitions.
+
+If a page defines several concepts, put each definition in its own block
+under `## 定义` or `## Definition`. Follow it with the explanation or proof
+outside the block. See [Abelian category](wiki/category/abelian-category.md).
+
+```markdown
+::: definition [加性范畴] {#def-additive}
+具有有限直和的 Abel 群-范畴称为**加性范畴**。
+:::
+```
+
+Use a plain-text name and a unique `def-` anchor in lowercase letters, digits
+and hyphens. Use the same anchors in the same order in both languages.
+The page links to each definition and keeps the original `#definition` link.
+When the label in `[[slug|label]]` matches the name of a definition in that
+language, the link opens that definition. A label matching the main title
+keeps the article introduction as its destination.
+Single definitions can continue to use the section without a block.
+
 The reader supports `**emphasis**`, inline code, `- ` and numbered lists,
 `[[slug]]`, `[[slug|label]]`, inline `$...$` and display `$$...$$` mathematics.
-The site compiles math to MathML. A diagram reference occupies its own
+The site compiles math to MathML.
+
+For a short heading such as `**Décalage.**`, include the period inside
+the bold text and start the explanation in the same paragraph. The article
+page sets the heading on its own line and keeps the paragraph intact for
+annotations. Bold terms and labels in lists stay inline.
+
+A diagram reference occupies its own
 paragraph at the exact place where the reader needs it. Write the caption on
 the next line in the same paragraph. Supply alt text, a caption or both.
 
@@ -268,7 +314,15 @@ A generic Markdown viewer cannot compile these drawings or expand Wiki links.
 ### Header and reading links
 
 * `related` lists the other slugs to display. An explicit Wiki link in
-  the text adds its target to this list automatically. `aliases` lists
+  the text adds its target to this list automatically. A browser may also
+  link the first mention of a related term. It skips names already linked
+  by the author and matches longer names first to keep article titles,
+  aliases and named definitions intact. When a longer Wiki title or a
+  search term from this article occurs in the text, the browser skips any
+  shorter name inside it, as in 范畴 within 指标范畴. Headings, bold labels and figure
+  captions use only links chosen by the author. For example, an occurrence
+  of 零化轨迹 inside 非零化轨迹 is skipped. Use an explicit link to choose
+  the precise passage or wording. `aliases` lists
   alternate names. Use `keywords` for related search terms and special
   cases without calling them synonyms.
 * After merging entries, add the former slugs to `redirect_from` in the

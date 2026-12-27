@@ -1,0 +1,47 @@
+{{- /* Supplement numbers in the order in which they follow each section. */ -}}
+{{- $layout := dict
+  "double-entry-bookkeeping" (dict "order" (slice (slice) (slice 0 1) (slice 2 3) (slice) (slice 4)))
+  "accrual-accounting" (dict "order" (slice (slice) (slice) (slice 0) (slice 1) (slice 2)))
+  "three-statement-linkage" (dict "order" (slice (slice) (slice 0 1) (slice 2) (slice 3 4) (slice)))
+  "working-capital" (dict "order" (slice (slice) (slice 0) (slice 1) (slice 2) (slice 3 4)))
+  "deferred-revenue" (dict "order" (slice (slice) (slice 0) (slice 1) (slice 2 3) (slice 4 5)))
+  "stock-based-compensation" (dict "order" (slice (slice) (slice 0 1 2 3 4) (slice) (slice 5 6) (slice 7)) "basis" (slice "cn" "hk" "us" "ifrs") "regional" (dict "1" "cn" "2" "hk" "3" "us" "4" "ifrs"))
+  "goodwill-and-impairment" (dict "order" (slice (slice) (slice 0) (slice 1 2 3 4) (slice 5) (slice 6 7 8 9 10)) "basis" (slice "cn" "hk" "us" "ifrs") "regional" (dict "2" "cn" "3" "hk" "4" "us" "5" "ifrs" "7" "cn" "8" "hk" "9" "us" "10" "ifrs"))
+  "lease-accounting" (dict "order" (slice (slice) (slice 0 1) (slice 2 3 4 5 6 7) (slice 8 9 10 11 12 13) (slice 14 15)) "basis" (slice "cn" "hk" "us" "ifrs") "regional" (dict "3" "cn" "4" "hk" "5" "us" "6" "ifrs" "9" "cn" "10" "hk" "11" "us" "12" "ifrs"))
+  "capex-maintenance-vs-growth" (dict "order" (slice (slice) (slice 0 1) (slice 2 3) (slice 4) (slice 5)))
+  "earnings-quality" (dict "order" (slice (slice) (slice 0 1) (slice 2 3) (slice 4 5 6 7) (slice 8 9)))
+  "accounting-standards" (dict "order" (slice (slice) (slice 0 1) (slice 2 3 4 5 6) (slice 7 8 9 10 11 12) (slice 13 14)) "basis" (slice "cn" "hk" "us" "ifrs") "regional" (dict "3" "cn" "4" "hk" "5" "us" "6" "ifrs" "8" "cn" "9" "hk" "10" "us" "11" "ifrs"))
+  "accounting-entity" (dict "order" (slice (slice) (slice 0 1 2) (slice 3 4 5 6 7) (slice 8 9) (slice 10)) "basis" (slice "cn" "hk" "us" "ifrs") "regional" (dict "4" "cn" "5" "hk" "6" "us" "7" "ifrs"))
+  "going-concern" (dict "order" (slice (slice) (slice 0 1) (slice 2 3 4 5) (slice 6 7) (slice 8 9 10)) "basis" (slice "cn" "hk" "us" "ifrs") "regional" (dict "3" "cn" "4" "hk" "5" "us" "6" "ifrs"))
+  "accounting-period" (dict "order" (slice (slice) (slice) (slice 0 1) (slice 2) (slice 3 4 5)))
+  "cash-basis" (dict "order" (slice (slice) (slice) (slice 0) (slice 1 2 3 4 5) (slice 6 7 8)) "basis" (slice "cn" "hk" "us" "ifrs") "regional" (dict "2" "cn" "3" "hk" "4" "us" "5" "ifrs"))
+  "chart-of-accounts" (dict "order" (slice (slice) (slice 0 1 2) (slice 3 4) (slice 5) (slice 6 7 8)))
+  "contra-account" (dict "order" (slice (slice) (slice 0 1) (slice 2 3 4) (slice) (slice 5)))
+  "journal-entry" (dict "order" (slice (slice) (slice 0) (slice 1 2) (slice 3 4 5) (slice 6 7 8)))
+  "source-document" (dict "order" (slice (slice) (slice) (slice 0) (slice 1 2) (slice 3 4 5)))
+  "posting" (dict "order" (slice (slice) (slice) (slice) (slice 0 1 2) (slice)))
+  "general-ledger" (dict "order" (slice (slice) (slice 0) (slice 1) (slice 2 3) (slice)))
+  "subsidiary-ledger" (dict "order" (slice (slice) (slice 0) (slice 1 2) (slice) (slice 3)))
+  "trial-balance" (dict "order" (slice (slice) (slice 0) (slice 1) (slice 2 3) (slice 4)))
+  "reconciliation" (dict "order" (slice (slice) (slice 0) (slice 1) (slice 2 3) (slice 4)))
+  "balance-sheet" (dict "order" (slice (slice) (slice 1 2) (slice 3 4 5 6 0 7) (slice 8) (slice)) "basis" (slice "cn" "hk" "us" "ifrs") "regional" (dict "4" "cn" "5" "hk" "6" "us" "7" "ifrs"))
+  "income-statement" (dict "order" (slice (slice) (slice 2) (slice 4 3 1) (slice 5 6 7 8 0 9 10 11) (slice 12 13)) "basis" (slice "cn" "hk" "us" "ifrs") "regional" (dict "6" "cn" "7" "hk" "8" "us" "9" "ifrs"))
+  "cash-flow-statement" (dict "order" (slice (slice) (slice 1 2 3 4 5 6 7) (slice 8 9 10 11 0 12) (slice 13) (slice 14)) "basis" (slice "cn" "hk" "us" "ifrs") "regional" (dict "2" "cn" "3" "hk" "4" "us" "5" "ifrs" "9" "cn" "10" "hk" "11" "us" "12" "ifrs"))
+  "operating-cash-flow" (dict "order" (slice (slice) (slice) (slice 2 3 0) (slice 8) (slice 4 5 6 7 1)) "basis" (slice "cn" "hk" "us" "ifrs") "regional" (dict "5" "cn" "6" "hk" "7" "us" "8" "ifrs"))
+  "investing-cash-flow" (dict "order" (slice (slice) (slice 1 2) (slice 3) (slice 4 5 6 7) (slice 8 0)) "basis" (slice "cn" "hk" "us" "ifrs") "regional" (dict "5" "cn" "6" "hk" "7" "us" "8" "ifrs"))
+  "financing-cash-flow" (dict "order" (slice (slice) (slice) (slice 2 3 4 5 6 7 0) (slice 8 9 10) (slice 11 1)) "basis" (slice "cn" "hk" "us" "ifrs") "regional" (dict "3" "cn" "4" "hk" "5" "us" "6" "ifrs"))
+  "accounts-receivable" (dict "order" (slice (slice) (slice 3) (slice 4) (slice 5 6 7 8 1 0) (slice 9 2)) "basis" (slice "cn" "hk" "us" "ifrs") "regional" (dict "6" "cn" "7" "hk" "8" "us" "9" "ifrs"))
+  "cost-of-goods-sold" (dict "order" (slice (slice) (slice 0 1) (slice 2 3 4 5 6) (slice 7) (slice 8 9 10)) "basis" (slice "cn" "hk" "us" "ifrs") "regional" (dict "3" "cn" "4" "hk" "5" "us" "6" "ifrs"))
+-}}
+{{- $plan := index $layout .slug | default dict -}}
+{{- if not $plan -}}
+  {{- $rest := slice -}}
+  {{- range $i,$entry := .entry.extra }}{{ $rest = $rest | append $i }}{{ end -}}
+  {{- $plan = dict "order" (slice (slice) (slice) (slice) $rest (slice)) -}}
+{{- end -}}
+{{- $total := 0 -}}
+{{- range $plan.order }}{{ $total = add $total (len .) }}{{ end -}}
+{{- if ne $total (len (.entry.extra | default slice)) -}}
+  {{- errorf "Accounting supplement placement needs updating on %s" .slug -}}
+{{- end -}}
+{{- return $plan -}}

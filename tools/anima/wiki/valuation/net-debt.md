@@ -3,7 +3,7 @@ order = 23
 catalog_order = 537
 related = ["enterprise-value", "interest-coverage", "lease-accounting", "working-capital"]
 aliases = ["净债务", "净有息负债"]
-keywords = ["净现金", "净债务/EBITDA", "net debt to EBITDA", "net cash"]
+keywords = ["净现金", "净负债/EBITDA", "净债务/EBITDA", "net debt to EBITDA", "net cash", "net debt/EBITDA", "ND/EBITDA"]
 passages = [
   { url = "/zh/notebook/debt-financing-cash-troughs/#nb-e05-solvency-ratios", order = 202 },
 ]
@@ -54,15 +54,15 @@ locators = [
 
 # 净负债
 
-一家旅行预订平台账上有 40 亿美元现金，借款只有 35 亿美元。看起来，平台还清借款后还能剩下 5 亿美元。不过，账上有 30 亿美元是平台向住客代收、尚未付给酒店的房款。算**净负债**时，能把这笔钱也扣掉吗？
+一家旅行预订平台账上有 40 亿美元现金，借款为 35 亿美元。看起来，平台还清借款后还能剩下 5 亿美元。可是，账上有 30 亿美元是平台向住客收取、尚未转付给酒店的房款。算**净负债**时，这笔钱也能从借款中扣掉吗？
 
 ## 定义
 
-**净负债**是某一时点的债务减去可抵扣资金后的余额。哪些项目可以相抵，取决于计算目的。
+**净负债**是某一时点的债务总额扣除当时可用于偿债的资金后的余额。计入哪些债务、可以扣除哪些资金，取决于计算目的。
 
-本文从偿债能力出发，按账面金额计算有息借款。流动部分记为 $D_s$，非流动部分记为 $D_l$。一年内到期的长期借款计入 $D_s$。[[lease-accounting|租赁负债]]另记作 $L$，不重复计入这两项借款。
+本文从偿债能力出发，按账面金额计入有息借款和[[lease-accounting|租赁负债]]。记有息借款的流动部分为 $D_s$，非流动部分为 $D_l$。一年内到期的长期借款计入 $D_s$。租赁负债单列为 $L$，不重复计入这两项借款。
 
-留足经营所需的资金后，能用于偿还上述债务的现金与高流动性短期证券合计为 $C$。因冻结、质押或代客户保管而不能用于偿债的资金不计入 $C$。净负债为
+债务和资金应取自同一报表范围。留足经营所需的资金后，记可用于偿债的现金和高流动性短期证券的合计金额为 $C$。因冻结、质押或代客户保管而不能用于偿债的资金不计入 $C$。净负债为
 $$
 \mathrm{ND}=D_s+D_l+L-C.
 $$
@@ -70,55 +70,70 @@ $$
 
 ## 例子
 
-假设开头的数字来自这家平台的合并资产负债表。集团除 35 亿美元借款外没有其他融资负债，借款的账面金额等于应还本金。若把账上的现金全部扣掉，按亿美元计，算出的净负债是 $35-40=-5$，相当于净现金 5 亿美元。
+假设开头的数字来自平台的合并资产负债表。集团的融资负债只有这 35 亿美元借款，账面金额等于到期应还的本金。以下两式以亿美元计。若从借款中扣掉全部现金，得到
+$$
+35-40=-5.
+$$
+这样算来，集团有 5 亿美元净现金。
 
-但平台要先留出应付酒店的 30 亿美元。假设余下的 10 亿美元都能用来偿债，平台也没有其他可抵扣的资金。按本文的口径，净负债为
+可是，平台要留出 30 亿美元付给酒店。假设余下的 10 亿美元都能用于偿债，集团也没有其他可用资金。按本文的口径，集团的净负债为
 $$
 \mathrm{ND}=35-(40-30)=25.
 $$
-两次计算相差的 30 亿美元，正是平台代收的房款。计算[[working-capital|营运资本]]时，这笔款项仍列作经营性应付款。既然已经从可用现金中扣除了这笔钱，就不能再把同一笔应付款加进借款。
+两次计算相差的 30 亿美元，恰好是平台代收的房款。计算[[working-capital|营运资本]]时，这笔款项仍列作经营性应付款。如果既把这笔钱从可用现金中扣除，又把应付酒店的钱计入借款，就把同一笔付款义务算了两次。
 
-**母公司的还款缺口.** 再看这 10 亿美元分别在哪家公司手里。假设母公司月底有 8 亿美元本金到期，在此之前没有其他现金流入，也借不到新钱。集团可用的 10 亿美元中有 4 亿美元在子公司账上。子公司的借款余额不低于 4 亿美元。这笔现金可以用来还子公司的借款，却来不及转给母公司用于月底还款。
+**母公司的还款缺口.** 留足房款后，集团还有 10 亿美元可以用来还债。假设母公司月底要还 8 亿美元本金，在此之前没有其他现金流入，也借不到新钱。到还款时，母公司能动用这 10 亿美元中的多少？
+
+其中 4 亿美元在子公司账上。子公司自己借了至少 4 亿美元，可以用这笔钱还债，却来不及在月底前把钱转给母公司。
 
 ![集团可用于还债的 10 亿美元中，母公司持有 6 亿，子公司持有 4 亿。母公司月底要还 8 亿美元本金，缺口为 2 亿美元。](#fig-1)
-*上排是整个集团可用于还债的现金，下排是母公司月底要还的本金。到还款时，母公司只能动用虚线左边的现金。*
+*虚线标出母公司在还款日能动用的 6 亿美元。下排横条的右端对应到期本金 8 亿美元，两者之间的红色部分就是还款缺口。*
 
-计算集团净负债时，这 4 亿美元仍可扣除，所以集团净负债还是 25 亿美元。但只看这个数字，无法判断母公司能否在还款日拿到足够的现金。
+母公司月底还差 2 亿美元。子公司的 4 亿美元能用来偿还自身借款，计算集团净负债时仍可扣除，所以集团净负债还是 25 亿美元。要判断一笔借款能否按期偿还，还得看哪家公司持有现金、能否及时调拨。
 
 ## 性质
 
-**净负债与 EBITDA.** 假设这家平台过去十二个月的息税折旧摊销前利润（EBITDA）为 10 亿美元。用期末净负债和这十二个月的 EBITDA 计算，得到的杠杆倍数为
+**净负债与 EBITDA.** 除了看哪天要还多少钱，还可以把集团的净负债和经营收益作比较。假设截至报表日的十二个月内，集团的息税折旧摊销前利润（EBITDA）为 10 亿美元。用期末净负债计算，杠杆倍数为
 $$
 \frac{\mathrm{ND}}{\mathrm{EBITDA}}=\frac{25}{10}=2.5.
 $$
-这表示净负债相当于一年 EBITDA 的 2.5 倍。税款、资本开支和新增营运资本还会占用现金，因此不能据此推断平台能在两年半内还清借款。
+集团还要缴税、购置设备，有时还得增加营运资本。这些支出会占用现金。因此，杠杆倍数为 2.5，并不表示集团能在两年半内还清借款。
 
-**贷款契约.** 要用这个倍数判断企业是否符合贷款契约的要求，得先查协议怎样定义净负债和 EBITDA。AT&T（`T`）在 2025 年 11 月 3 日签订的循环信贷协议就规定，每个财季末，按协议计算的净借款与最近四个季度合并 EBITDA 之比不得超过 3.75 倍。
+**贷款契约.** 贷款协议可以给这个倍数设上限。要判断借款人是否达标，得按协议的约定重算分子和分母。AT&T（`T`）于 2025 年 11 月 3 日签订的循环信贷协议规定，每个财季末，净借款与最近四个季度合并 EBITDA 之比不得超过 3.75 倍。
 
-可以抵扣多少资金，也要按协议计算。以亿美元计，记符合协议条件的美国境内资金为 $U$，符合条件的美国境外非受限现金和现金等价物为 $F$。可从债务中扣除的金额为
+以协议允许从债务中扣除的资金为例。在美国境内，符合协议条件的非受限现金、现金等价物和可随时支取的资金合计记为 $U$。在美国境外，符合协议条件的非受限现金和现金等价物合计记为 $F$。以下金额以亿美元计，可扣除的金额为
 $$
 C_T=\max\{0,U+0.65F-20\}.
 $$
 
-重大收购和资产处置等事项对 EBITDA 的影响，也要按协议调整。据 T 的年报，公司在 2025 年末符合契约要求。仅凭报表中的借款、现金和营业利润等项目算出的倍数，无法判断公司距离契约上限还有多少余地。
+假设符合协议条件的资金中，有 15 亿美元在美国境内，20 亿美元在境外。按协议折算后合计 28 亿美元，其中只有超过 20 亿美元的部分可以扣除。
+$$
+C_T=15+0.65\times20-20=8.
+$$
 
-**反向保理.** 做信用分析时，除了要看哪些资金能扣除，还要判断哪些应付款要计入债务。假设买方原应在第 30 天向供应商付货款，后来改由银行先付给供应商，买方到第 120 天才向银行还本付息。判断这笔应付款的性质时，要比较付款期限等条款与正常商业信用有何不同，还要看买方是否另行提供了担保。若实质上属于借款，分析时就把这笔应付款从经营性应付款中转出，计入债务。
+分母也要按协议调整。例如，最近四个季度内若发生了协议所指的重大收购或资产处置，计算合并 EBITDA 时就要假定交易在这四个季度之初已经完成。
+
+`T` 在年报中披露，公司在 2025 年末符合契约要求。仅凭财报列示的借款、现金和营业利润等项目，无法判断当时离 3.75 倍的上限还有多少余地。
+
+**反向保理.** 开头那家平台欠酒店的房款属于经营性应付款。如果买方借助银行推迟付款，欠款的性质会变吗？
+
+假设一家商店原应在收货后第 30 天向供应商付款。采用反向保理后，银行在第 30 天向供应商付清货款，商店到第 120 天才向银行还本付息。做信用分析时，要比较这种安排与商店平常赊购的付款条件，还要看商店是否另外提供了担保。若实质上属于借款，就把这笔余额从经营性应付款中转出，计入债务。
 
 ## 关联
 
-一张到期偿还 100 美元本金的债券，今天可能只值 80 美元。从[[enterprise-value|企业价值]]推算[[enterprise-value-bridge|普通股价值]]时，可以用债务市值减去超额现金，得到估值口径的净负债。评估还本压力时，仍要按合同约定，在到期日备足 100 美元本金。付息能力可另看[[interest-coverage|利息保障倍数]]。
+同一笔债务，估值和安排还本时用的金额也可能不同。一张到期偿还 100 美元本金的债券，今天可能只值 80 美元。从[[enterprise-value|企业价值]]推算[[enterprise-value-bridge|普通股价值]]时，可以用债务市值减去超额现金，得到估值口径的净负债。安排还本时，发行人仍要在到期日备足 100 美元本金。付息能力可另看[[interest-coverage|利息保障倍数]]。
 
 # net debt
 
-A travel booking platform reports USD 4 billion in cash against USD 3.5 billion in borrowings. That looks like enough cash to pay off the debt with USD 0.5 billion to spare. But USD 3 billion of that cash came from guests and is owed to hotels. Can we deduct that money too when calculating **net debt**?
+A travel booking platform has USD 4 billion in cash and USD 3.5 billion in borrowings. At first glance, the platform could repay its borrowings and still have USD 0.5 billion left. But the platform collected USD 3 billion of that cash from guests on behalf of hotels and has yet to pay the hotels. Can we deduct the money owed to hotels from borrowings when calculating **net debt**?
 
 ## Definition
 
-**Net debt** is debt less the liquid assets eligible to offset it on the same date. What qualifies depends on the purpose of the calculation.
+**Net debt** is the amount of debt outstanding on a given date less the liquid assets available to repay it on that date. The purpose of the calculation determines which debts and assets to include.
 
-For the credit analysis here, $D_s$ and $D_l$ denote the carrying amounts of current and noncurrent interest-bearing borrowings. The current portion of long-term borrowings goes into $D_s$. Count [[lease-accounting|lease liabilities]] separately as $L$, excluding them from both borrowing balances.
+For the credit analysis here, $D_s$ and $D_l$ denote the carrying amounts of current and noncurrent interest-bearing borrowings. The current portion of long-term borrowings goes into $D_s$. We count the carrying amount of [[lease-accounting|lease liabilities]] separately as $L$, excluding it from both borrowing balances.
 
-Let $C$ be the cash and liquid short-term securities available to repay these debts after allowing for operating needs. Exclude amounts frozen, pledged or held for customers to the extent that they are unavailable for repayment. Then
+Use the same reporting entity for debt and liquid assets. Let $C$ be the cash and liquid short-term securities available to repay these debts after allowing for operating needs. Exclude funds that cannot be used for repayment because they are frozen, pledged or held on behalf of customers. Then
 $$
 \mathrm{ND}=D_s+D_l+L-C.
 $$
@@ -126,7 +141,11 @@ If $\mathrm{ND}<0$, the company has net cash of $-\mathrm{ND}$.
 
 ## Examples
 
-Assume the figures above come from the platform's consolidated balance sheet. The group's only financing liabilities are the USD 3.5 billion in borrowings, carried at the principal amount due. Deducting the entire cash balance gives $3.5-4=-0.5$ billion dollars, or USD 0.5 billion in net cash.
+Assume the figures above come from the platform's consolidated balance sheet. The group's only financing liabilities are USD 3.5 billion in borrowings, carried at the principal amount due. In billions of US dollars, deducting the entire cash balance gives
+$$
+3.5-4=-0.5.
+$$
+On that basis, the group has USD 0.5 billion in net cash.
 
 The platform has to set aside USD 3 billion to pay the hotels. Assume all of the remaining USD 1 billion is available for debt repayment and no other funds qualify. In billions of US dollars, net debt on this basis is
 $$
@@ -134,35 +153,46 @@ $$
 $$
 The USD 3 billion difference is the amount owed to hotels. These payables remain part of operating [[working-capital|working capital]]. Once the cash set aside for hotels has been excluded, adding the payables to borrowings would count the same obligation twice.
 
-**A shortfall at the parent company.** Suppose the parent owes USD 0.8 billion in principal at the end of the month. No other cash will come in before the payment falls due, and the parent cannot obtain new financing in time. Of the USD 1 billion available to the group, a subsidiary holds USD 0.4 billion. The subsidiary has at least that much debt of its own. It can pay down that debt with the cash but cannot transfer the funds to the parent in time for the payment.
+**A shortfall at the parent company.** Suppose the parent owes USD 0.8 billion in principal at the end of the month. No other cash will come in before the payment falls due, and the parent cannot obtain new financing in time. How much of the group's remaining USD 1 billion can the parent use?
+
+A subsidiary holds USD 0.4 billion. It has at least that much debt of its own and can use the cash to repay it, but it cannot transfer the money to the parent in time.
 
 ![The group has USD 1 billion available. The parent holds USD 0.6 billion, the subsidiary USD 0.4 billion. The parent owes USD 0.8 billion by month-end and is short USD 0.2 billion.](#fig-1)
-*The upper bar shows the group's available cash. The lower bar shows the principal the parent must repay at month-end. Only the cash to the left of the dashed line is available to the parent in time.*
+*The dashed line marks the USD 0.6 billion the parent can use by month-end. The lower bar ends at USD 0.8 billion, the principal due. The red segment between them shows the shortfall.*
 
-The subsidiary's cash still counts toward the group's available funds, leaving group net debt at USD 2.5 billion. That figure alone cannot tell us whether the parent will have enough cash on the payment date.
+The parent is USD 0.2 billion short. The subsidiary's cash is still available to repay its own debt, so the group's net debt remains USD 2.5 billion. To assess whether a payment can be made on time, we need to know who holds the cash and when it can be transferred.
 
 ## Properties
 
-**Net debt to EBITDA.** Assume the group's earnings before interest, taxes, depreciation and amortization (EBITDA) were USD 1 billion over the past twelve months. Using net debt at the end of that period gives a leverage ratio of
+**Net debt to EBITDA.** We can also compare the group's net debt with its operating earnings. Suppose its earnings before interest, taxes, depreciation and amortization (EBITDA) were USD 1 billion over the past twelve months. Using net debt at the end of that period gives a leverage ratio of
 $$
 \frac{\mathrm{ND}}{\mathrm{EBITDA}}=\frac{2.5}{1}=2.5.
 $$
-Net debt is 2.5 times the past year's EBITDA. Taxes, capital spending and additional working capital can all absorb cash, so the ratio does not tell us whether the platform could repay its borrowings in two and a half years.
+Taxes, capital spending and additional working capital can all absorb cash, so the ratio does not tell us whether the platform could repay its borrowings in two and a half years.
 
-**Loan covenants.** To test compliance with a leverage covenant, use the agreement's definitions of net debt and EBITDA. Under the revolving credit agreement AT&T (`T`) signed on November 3, 2025, the ratio of Net Debt for Borrowed Money to Consolidated EBITDA for the most recent four quarters must not exceed 3.75 at any fiscal quarter-end.
+**Loan covenants.** A loan agreement may set a ceiling on this ratio. To test compliance, calculate both the numerator and the denominator as the agreement specifies. Under the revolving credit agreement AT&T (`T`) signed on November 3, 2025, the ratio of Net Debt for Borrowed Money to Consolidated EBITDA for the most recent four quarters must not exceed 3.75 at any fiscal quarter-end.
 
-The agreement limits the amount that can be deducted from debt. In billions of US dollars, let $U$ denote eligible funds held in the US and $F$ eligible unrestricted cash and cash equivalents held outside the US, both as defined by the agreement. The permitted deduction is
+Consider the cash deduction in the numerator. Let $U$ be the total of qualifying unrestricted cash, cash equivalents and funds available on demand in the United States. Let $F$ be the total of qualifying unrestricted cash and cash equivalents held outside the United States. In billions of US dollars, the permitted deduction is
 $$
 C_T=\max\{0,U+0.65F-2\}.
 $$
 
-The agreement also specifies how to adjust EBITDA for material acquisitions, disposals and other items. AT&T reported that it was in compliance as of December 31, 2025. A ratio calculated directly from reported borrowings, cash and operating earnings does not show how much headroom AT&T had under the covenant.
+For illustration, suppose the qualifying balances are USD 1.5 billion in the US and USD 2 billion elsewhere. After applying the agreement's weights, only the amount above USD 2 billion can be deducted. In billions of US dollars,
+$$
+C_T=1.5+0.65\times2-2=0.8.
+$$
 
-**Reverse factoring.** A credit analyst also has to decide which payables to treat as debt. Suppose a buyer would normally pay a supplier on day 30. Instead, a bank pays the supplier, and the buyer repays the bank with interest on day 120. Compare the terms with ordinary trade credit and check whether the buyer has pledged additional collateral. If the arrangement amounts to borrowing, reclassify the balance from operating payables to debt for the analysis.
+The agreement also specifies how to adjust Consolidated EBITDA. For example, AT&T must treat any material acquisition or disposition during the four quarters as if it had taken place on the first day of that period.
+
+AT&T reported that it was in compliance as of December 31, 2025. A ratio calculated directly from reported borrowings, cash and operating earnings does not show how much headroom AT&T had under the covenant.
+
+**Reverse factoring.** The booking platform's obligations to hotels were operating payables. Does an amount owed to a supplier still qualify as a trade payable if a buyer uses a bank to extend its payment terms?
+
+Suppose a retailer normally pays its supplier 30 days after delivery. Under a reverse factoring arrangement, a bank pays the supplier on day 30 and the retailer repays the bank with interest on day 120. A credit analyst would compare these terms with the retailer's usual trade credit terms and check for any additional collateral. If the arrangement amounts to borrowing, the analyst would reclassify the balance from operating payables to debt.
 
 ## Connections
 
-A bond with a face value of USD 100 might trade at USD 80 today. When [[enterprise-value-bridge|estimating common equity value]] from [[enterprise-value|enterprise value]], a valuation analyst can use the market value of debt less excess cash as net debt. To assess repayment needs, allow for the full USD 100 of principal on the contractual maturity date. The [[interest-coverage|interest coverage ratio]] helps assess the borrower's ability to pay interest.
+A valuation and a repayment schedule may use different amounts for the same debt. A bond with a face value of USD 100 might trade at USD 80 today. When [[enterprise-value-bridge|estimating common equity value]] from [[enterprise-value|enterprise value]], a valuation analyst can use the market value of debt less excess cash as net debt. For repayment, the issuer still needs the full USD 100 of principal on the contractual maturity date. The [[interest-coverage|interest coverage ratio]] helps assess the borrower's ability to pay interest.
 
 # 图源 / Figure sources
 

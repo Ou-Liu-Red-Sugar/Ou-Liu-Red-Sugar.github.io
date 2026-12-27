@@ -6,6 +6,7 @@ keywords = [
   "单调收敛定理", "Fatou 引理", "控制收敛定理", "支配收敛定理", "MCT", "DCT",
   "monotone convergence theorem", "Fatou's lemma", "dominated convergence theorem",
   "逐项积分", "积分号下求导", "termwise integration", "differentiation under the integral sign",
+  "一致可积性", "一致可积", "uniform integrability", "Vitali 收敛定理", "Vitali's convergence theorem",
   "convergence theorems of integration",
 ]
 passages = [
@@ -87,9 +88,9 @@ v_n(x)&=n\mathbf 1_{(0,1/n)}(x).
 $$
 
 ![每行左、右两个矩形的底相同。从上到下，底长依次为 1、1/2、1/4。左列的高始终为 1，右列的高依次为 1、2、4。](#fig-1)
-*沿左列往下看，高度不变。沿右列往下看，底长每减半一次，高就翻一倍。*
+*图中取 $n=1,2,4$。底长每减半一次，左列矩形的面积也减半。右列矩形的高同时翻了一倍，面积不变。*
 
-固定 $x\in(0,1)$。当 $n>1/x$ 时，两个矩形都已缩到 $x$ 的左边，所以 $u_n(x)$ 和 $v_n(x)$ 都等于零。可是右列矩形高度的增加恰好抵消了底边的缩短。按 Lebesgue 测度积分，得到
+固定 $x\in(0,1)$。当 $n>1/x$ 时，两个矩形都已缩到 $x$ 的左边，所以 $u_n(x)$ 和 $v_n(x)$ 都等于零。再看这两个矩形的面积。按 Lebesgue 测度积分，得到
 
 $$
 \int_0^1 u_n\,\mathrm dx=\frac1n,\qquad
@@ -98,9 +99,7 @@ $$
 
 先取逐点极限再积分，两列得到的都是零。先积分再取极限，第一列仍然得到零，第二列却得到 $1$。
 
-在 $(0,1)$ 上，常函数 $1$ 可积，又是所有 $u_n$ 的共同上界。能否也给整列 $v_n$ 找到一个可积的共同上界？按控制收敛定理，若有这样的上界，第二列的积分也应趋于零。
-
-对第一列还可以换个角度看。随着矩形的底边缩短，底边在 $(0,1)$ 中的补集逐渐扩大，并集为整个 $(0,1)$。这些补集的指示函数 $1-u_n$ 单调递增到 $1$，可以用单调收敛定理求出相应的积分极限。
+能否给每一列找一个可积的上界，使它对这一列的所有项都适用？在 $(0,1)$ 上，常函数 $1$ 就是所有 $u_n$ 的一个可积上界。若所有 $v_n$ 也有共同的可积上界，按控制收敛定理，第二列的积分也应趋于零。这与上面的计算矛盾。
 
 ## 陈述
 
@@ -135,7 +134,9 @@ $$
 
 ## 例子
 
-**窄矩形的共同上界.** 开头的 $u_n$ 逐点趋于零，又都受常函数 $1$ 控制，所以由控制收敛定理可知，积分趋于零。也可以对补集的指示函数 $1-u_n$ 用单调收敛定理，得到
+**窄矩形的共同上界.** 开头的 $u_n$ 逐点趋于零，又都受常函数 $1$ 控制，所以由控制收敛定理可知，积分趋于零。
+
+还可以从补集来看。随着 $n$ 增大，$u_n$ 取值为 $1$ 的区间 $(0,1/n)$ 越来越小，它在 $(0,1)$ 中的补集 $[1/n,1)$ 则递增到整个 $(0,1)$。因此补集的指示函数 $1-u_n$ 单调递增到 $1$。由单调收敛定理得
 
 $$
 \int_0^1(1-u_n)\,\mathrm dx\longrightarrow1.
@@ -143,7 +144,7 @@ $$
 
 由于 $u_n$ 和 $1-u_n$ 的积分之和为 $1$，同样可知 $u_n$ 的积分趋于零。
 
-再看第二列。要看出为什么不存在可积的共同上界，只需选出 $v_1,v_2,v_4,\ldots$。在这列矩形中，底长每次减半。对 $k\ge0$，从 $v_{2^k}$ 的底边中去掉 $v_{2^{k+1}}$ 的底边，剩下的区间为
+再看右列的 $v_n$。要直接看出它们为什么没有共同的可积上界，只需考察子列 $v_1,v_2,v_4,\ldots$。图中每往下一行，底长就减半。对 $k\ge0$，从 $v_{2^k}$ 对应的矩形底边中去掉 $v_{2^{k+1}}$ 对应的底边，剩下的区间为
 
 $$
 I_k=[2^{-k-1},2^{-k}).
@@ -156,7 +157,11 @@ $$
 \ge 2^k\cdot 2^{-k-1}=\frac12.
 $$
 
-这些区间互不相交，并集为 $(0,1)$，所以 $g$ 的积分为无穷。对 $v_n$ 用 Fatou 引理，左端是零函数的积分，右端是常数列 $1$ 的下极限，故不等式严格成立。
+这些区间互不相交，并集为 $(0,1)$，所以 $g$ 的积分为无穷。不过，$v_n$ 都非负，仍可用 Fatou 引理。这里的不等式严格成立。
+
+$$
+\int\liminf_n\,v_n=0<1=\liminf_n\int v_n.
+$$
 
 **平移与一致收敛.** 在 $(0,1)$ 上，一列可测函数若逐点趋于零，绝对值又都不超过 $1$，积分就趋于零。换到整条实轴上，常函数 $1$ 不再可积。例如，取
 
@@ -166,7 +171,7 @@ $$
 
 对每个固定的 $x$，矩形最终都会移到它的右边，因而 $w_n(x)$ 趋于零。矩形的面积却一直是 $1$。这列函数并不一致收敛到零，因为每个 $w_n$ 都在某些点上取值 $1$。
 
-如果要求函数列一致收敛到零，积分能否也趋于零？当 $\mu(X)<\infty$ 时，由
+如果一列可积函数一致收敛到零，积分是否也趋于零？当 $\mu(X)<\infty$ 时，由
 
 $$
 \int |f_n|\le\mu(X)\sup_{x\in X}|f_n(x)|
@@ -178,9 +183,15 @@ $$
 h_n=\frac1n\mathbf 1_{[0,n]}.
 $$
 
-这样 $h_n$ 一致收敛到零，积分仍为 $1$。对 $k\ge1$ 和 $x\in(k-1,k]$，最先覆盖 $x$ 的是第 $k$ 个矩形。以后的矩形都比它矮，故 $\sup_n h_n(x)=1/k$。
+这样 $h_n$ 一致收敛到零，积分仍为 $1$。常函数 $1$ 虽然不可积，能否找到一个更小的可积上界？
 
-这些区间的长度都是 $1$，所以 $\sup_n h_n$ 在正半轴上的积分就是调和级数 $\sum_{k\ge1}1/k$。这个级数发散，因而任何可测的共同上界都不可积。
+对 $k\ge1$ 和 $x\in(k-1,k]$，最先覆盖 $x$ 的是第 $k$ 个矩形。以后的矩形都比它矮，故
+
+$$
+\sup_{n\ge1}h_n(x)=\frac1k\qquad(k-1<x\le k).
+$$
+
+这些区间的长度都是 $1$，所以 $\sup_n h_n$ 在正半轴上的积分就是发散的调和级数 $\sum_{k\ge1}1/k$。设对每个 $n$ 都有 $g\ge h_n$ 几乎处处成立。去掉这可数个例外零集的并，就有 $g\ge\sup_n h_n$，因此 $g$ 不可能可积。
 
 **逐项积分.** 对非负可测函数 $a_k$，部分和 $S_n=\sum_{k=1}^n a_k$ 单调递增。对每个有限和先用积分的可加性，再由单调收敛定理取极限，得到
 
@@ -191,17 +202,17 @@ $$
 
 ## 性质
 
-下面的每个证明只涉及可数个可测的例外零集。它们的并仍是零集，把有关函数在这个并集上都改为零，各项假设就处处成立，积分也不变。
+在下面三个证明中，把各项假设的例外零集合并起来。可数个可测零集的并仍是可测零集。在这个并集上把有关函数都改为零，各项假设就处处成立，积分也不变。
 
 **单调收敛定理的证明.** 由积分的单调性，$\int f_n$ 递增，极限 $L$ 不超过 $\int f$。要证反向不等式，只需按积分的定义，对每个满足 $0\le s\le f$ 的简单函数 $s$ 证明 $L\ge\int s$。
 
-即使 $f_n\uparrow f$，也未必有某个 $n$ 使 $f_n\ge s$ 处处成立。例如 $f_n=1-1/n$ 就始终小于 $s=f=1$。把比较的高度稍微降低，取 $0<c<1$，令
+即使 $f_n\uparrow f$，也未必能找到某个 $n$，使 $f_n$ 在整个 $X$ 上都不小于 $s$。例如 $f_n=1-1/n$ 就始终小于 $s=f=1$。把比较的高度稍微降低，取 $0<c<1$，令
 
 $$
 E_n=\{x:f_n(x)\ge c\,s(x)\}.
 $$
 
-在 $s(x)>0$ 处，$c\,s(x)<f(x)$，所以 $x$ 迟早会落入 $E_n$。在 $s(x)=0$ 处，不等式从一开始就成立。于是 $E_n\uparrow X$，并且
+若 $s(x)>0$，则 $c\,s(x)<f(x)$，所以当 $n$ 充分大时就有 $x\in E_n$。若 $s(x)=0$，则从一开始就有 $x\in E_n$。所需的下标可以随 $x$ 而变。由于 $f_n$ 单调不减，一旦 $x$ 落入 $E_n$，它就属于以后所有的 $E_m$。于是 $E_n\uparrow X$，并且
 
 $$
 \int f_n\ge c\int_{E_n}s\,\mathrm d\mu.
@@ -249,30 +260,9 @@ $$
 
 可知积分也收敛。
 
-## 关联
+**[[lp-spaces|$L^p$ 空间]]的完备性.** 控制收敛定理也可以用来证明 Riesz–Fischer 定理。设 $1\le p<\infty$。给定 $L^p$ 中的 Cauchy 列，怎样找出它在 $L^p$ 中的极限？
 
-**积分号下求导.** 设 $I$ 是含 $t_0$ 的开区间。对每个 $t\in I$，设实值函数 $f(t,x)$ 关于 $x$ 可积，记
-
-$$
-F(t)=\int_X f(t,x)\,\mathrm d\mu(x).
-$$
-
-由积分的线性性，$F$ 在 $t_0$ 处的差商等于 $f$ 关于 $t$ 的差商的积分。要用控制收敛定理把极限移入积分号内，得先给这些差商的绝对值找一个可积的共同上界。
-
-设在同一个可测零集以外，对每个 $x$，函数 $t\mapsto f(t,x)$ 在整个 $I$ 上可微。又设有可积函数 $g$，使得对这些 $x$ 和所有 $t\in I$ 都有 $|\partial_t f(t,x)|\le g(x)$。由中值定理，当 $h\ne0$ 且 $t_0+h\in I$ 时，
-
-$$
-\left|\frac{f(t_0+h,x)-f(t_0,x)}h\right|
-\le g(x).
-$$
-
-取任意非零步长序列 $h_j\to0$，使 $t_0+h_j\in I$。在上述零集上把各差商和导数都取为零。这样 $\partial_t f(t_0,\cdot)$ 就是可测差商列的逐点极限，因而可测。由控制收敛定理得到
-
-$$
-F'(t_0)=\int_X\partial_t f(t_0,x)\,\mathrm d\mu(x).
-$$
-
-**[[lp-spaces|$L^p$ 空间]]的完备性.** 设 $1\le p<\infty$。从 $L^p$ 中的 Cauchy 列可以选出一个子列，使相邻两项之差的范数之和有限。把这些差的绝对值相加，得到函数 $G$。用单调收敛定理可证 $G^p$ 可积。因此 $G$ 几乎处处有限。在这些点上，子列收敛，且每一项与极限之差的绝对值都不超过 $G$。对绝对误差的 $p$ 次方用控制收敛定理，就得到子列在 $L^p$ 中收敛。
+先选取一个子列，使相邻两项之差的 $L^p$ 范数之和有限。把这些差的绝对值逐点相加，得到函数 $G$。对部分和用三角不等式，再用单调收敛定理，可知 $G^p$ 可积。因此 $G$ 几乎处处有限。在这些点上，子列收敛，且每一项与极限之差的绝对值都不超过 $G$。对绝对误差的 $p$ 次方用控制收敛定理，就得到子列在 $L^p$ 中收敛。原列满足 Cauchy 条件，因而也收敛到这个极限。
 
 **一致可积性.** 把 $(0,1)$ 上的 Lebesgue 测度看作概率测度，开头的 $v_n$ 就是随机变量。任取 $M>0$，只要 $n>M$，事件 $\{v_n>M\}$ 的概率就是 $1/n$，而 $v_n$ 在这个事件上取值 $n$。因此
 
@@ -280,7 +270,7 @@ $$
 \mathbb E[v_n\mathbf 1_{\{v_n>M\}}]=1.
 $$
 
-随着 $n$ 增大，出现大值的概率趋于零，它们对期望的贡献却始终为 $1$。
+随着 $n$ 增大，出现大值的概率趋于零，它们对期望的贡献却始终为 $1$。无论把 $M$ 取得多大，都能在这列随机变量中找到这样的 $v_n$。
 
 一般地，设 $(X_n)$ 是同一概率空间上的一列可积随机变量。给定 $\varepsilon>0$，能否选定一个 $M$，使得对所有 $n$，事件 $\{|X_n|>M\}$ 对 $\mathbb E|X_n|$ 的贡献都小于 $\varepsilon$？若对每个 $\varepsilon>0$ 都能做到，就称 $(X_n)$ **一致可积**，即
 
@@ -289,9 +279,76 @@ $$
 \mathbb E[|X_n|\mathbf 1_{\{|X_n|>M\}}]=0.
 $$
 
-[[modes-of-convergence-and-limit-theorems|Vitali 收敛定理]]指出，若可积随机变量 $X_n$ 依概率收敛到 $X$，则 $X_n$ 在 $L^1$ 中收敛到 $X$ 当且仅当 $(X_n)$ 一致可积。
+若所有 $|X_n|$ 几乎必然都不超过同一个可积随机变量 $Y$，就有
 
-对几乎必然收敛的一致可积[[martingale|鞅]]，这种 $L^1$ 收敛使我们可以在条件期望中取极限。
+$$
+|X_n|\mathbf 1_{\{|X_n|>M\}}
+\le Y\mathbf 1_{\{Y>M\}}.
+$$
+
+右边随 $M\to\infty$ 几乎必然趋于零，又受 $Y$ 控制。由控制收敛定理，它的期望趋于零。这个估计对所有 $n$ 同时有效，因而 $(X_n)$ 一致可积。
+
+在概率空间上，[[modes-of-convergence-and-limit-theorems|Vitali 收敛定理]]给出了 $L^1$ 收敛的判据。若可积随机变量 $X_n$ 依概率收敛到 $X$，则 $X_n$ 在 $L^1$ 中收敛到 $X$ 当且仅当 $(X_n)$ 一致可积。
+
+若 $(X_n)$ 一致可积，各 $|X_n|$ 是否一定有共同的可积上界？回到开头右列的矩形。只取下标为 $n=2^k$ 的各项，其中 $k\ge1$。保持每个矩形的底边不变，把高度除以 $k$，得到
+
+$$
+z_k=\frac{v_{2^k}}k\qquad(k\ge1).
+$$
+
+由于 $\mathbb E|z_k|=1/k$，$z_k$ 在 $L^1$ 中收敛到零，因而也依概率收敛到零。由 Vitali 收敛定理，$(z_k)$ 一致可积。然而在前面的区间 $I_k$ 上，$z_k$ 恒等于 $2^k/k$，因而
+
+$$
+\int_{I_k}z_k\,\mathrm dx=\frac1{2k}.
+$$
+
+这些区间互不相交，而 $\sum_{k\ge1}1/(2k)$ 发散，所以这列非负随机变量没有可积的共同上界。
+
+对几乎必然收敛的一致可积[[martingale|鞅]]，Vitali 收敛定理给出的 $L^1$ 收敛使我们可以在条件期望中取极限。
+
+## 关联
+
+**积分号下求导.** 设 $I$ 是含 $t_0$ 的开区间。对每个 $t\in I$，设实值函数 $f(t,x)$ 关于 $x$ 可积，记
+
+$$
+F(t)=\int_X f(t,x)\,\mathrm d\mu(x).
+$$
+
+当 $h\ne0$ 且 $t_0+h\in I$ 时，记
+
+$$
+q_h(x)=\frac{f(t_0+h,x)-f(t_0,x)}{h}.
+$$
+
+由积分的线性性，
+
+$$
+\frac{F(t_0+h)-F(t_0)}{h}=\int_X q_h\,\mathrm d\mu.
+$$
+
+要用控制收敛定理把极限移入积分号内，得给 $|q_h|$ 找一个与 $h$ 无关的可积上界。
+
+取闭区间 $J\subset I$，使 $t_0$ 是 $J$ 的内点。设有可测零集 $N$ 和非负可积函数 $g$，使得对每个 $x\notin N$，函数 $t\mapsto f(t,x)$ 在 $I$ 上可微，并且对所有 $t\in J$ 都有
+
+$$
+|\partial_t f(t,x)|\le g(x).
+$$
+
+固定 $x\notin N$。当 $h\ne0$ 且 $t_0+h\in J$ 时，由中值定理，$t_0$ 和 $t_0+h$ 之间有一点 $\xi$，使得
+
+$$
+q_h(x)=\partial_t f(\xi,x).
+$$
+
+中值点 $\xi$ 可以随 $x$ 和 $h$ 而变，但始终在 $J$ 中。对同一零集 $N$ 外的每个 $x$，导数估计在整个 $J$ 上都成立，所以 $|q_h(x)|\le g(x)$。
+
+取任意非零步长序列 $h_j\to0$。当 $j$ 充分大时，$t_0+h_j\in J$。把各差商 $q_{h_j}$ 在 $N$ 上的值改为零，不影响它们的积分。在 $N$ 上也把导数 $\partial_t f(t_0,\cdot)$ 补为零，它就是这列可测差商的逐点极限，因而可测。
+
+由控制收敛定理，沿每个这样的序列，$F$ 的差商都趋于同一个极限。因此 $F$ 在 $t_0$ 处可微，且
+
+$$
+F'(t_0)=\int_X\partial_t f(t_0,x)\,\mathrm d\mu(x).
+$$
 
 ## 补充
 
@@ -316,9 +373,21 @@ $$
 \int G^p=\lim_{m\to\infty}\int G_m^p\le1.
 $$
 
-于是 $G$ 几乎处处有限。在这些点上，相邻项之差构成绝对收敛的级数，故 $f_{n_k}$ 有极限 $f$。在其余点上取 $f=0$。由 $|f|\le |f_{n_1}|+G$ 几乎处处成立可知 $f\in L^p$。
+于是 $G$ 几乎处处有限。在这些点上，子列的相邻两项之差构成绝对收敛的级数。由
 
-记 $G_0=0$。在 $G$ 有限的点上，从第 $k$ 项起，相邻项之差的绝对值之和为 $G-G_{k-1}$，因而 $|f_{n_k}-f|\le G-G_{k-1}\le G$。于是 $|f_{n_k}-f|^p\le G^p$ 几乎处处成立。由控制收敛定理，$\|f_{n_k}-f\|_p\to0$。再对原列用三角不等式，得
+$$
+f_{n_{m+1}}=f_{n_1}+\sum_{k=1}^m(f_{n_{k+1}}-f_{n_k})
+$$
+
+可知子列有逐点极限 $f$。在可测零集 $\{G=\infty\}$ 上令 $f=0$，就得到可测函数。由 $|f|\le |f_{n_1}|+G$ 几乎处处成立可知 $f\in L^p$。
+
+记 $G_0=0$。在 $G$ 有限的点上，从子列的第 $k$ 项起，相邻项之差的绝对值之和为 $G-G_{k-1}$，因而
+
+$$
+|f_{n_k}-f|\le G-G_{k-1}\le G.
+$$
+
+因此 $|f_{n_k}-f|^p\le G^p$ 几乎处处成立。由控制收敛定理，$\|f_{n_k}-f\|_p\to0$。再对原列用三角不等式，得
 
 $$
 \|f_n-f\|_p\le
@@ -331,11 +400,12 @@ $$
 
 设 $(X_n)_{n\ge0}$ 是关于滤流（也称滤过）$(\mathcal F_n)$ 的一致可积鞅，且几乎必然收敛到 $X_\infty$。几乎必然收敛蕴含依概率收敛，故由 [[modes-of-convergence-and-limit-theorems|Vitali 收敛定理]]，$X_n$ 也在 $L^1$ 中收敛到 $X_\infty$。
 
-固定 $n$。当 $m\ge n$ 时，由鞅的性质，$X_n=\mathbb E[X_m\mid\mathcal F_n]$ 几乎必然成立。要让 $m\to\infty$，可以对 $X_m-X_\infty$ 取[[conditional-expectation|条件期望]]，利用条件期望不增大 $L^1$ 范数的性质，得到
+固定 $n$。当 $m\ge n$ 时，由鞅的性质，$X_n=\mathbb E[X_m\mid\mathcal F_n]$ 几乎必然成立。要让 $m\to\infty$，可以对差 $X_m-X_\infty$ 取[[conditional-expectation|条件期望]]。由线性性和条件期望不增大 $L^1$ 范数的性质，得到
 
 $$
 \begin{aligned}
 &\|X_n-\mathbb E[X_\infty\mid\mathcal F_n]\|_1\\
+&\quad=\|\mathbb E[X_m-X_\infty\mid\mathcal F_n]\|_1\\
 &\quad\le\|X_m-X_\infty\|_1\to0.
 \end{aligned}
 $$
@@ -348,7 +418,7 @@ $$
 
 # convergence theorems for integrals
 
-If a sequence of integrable functions tends to zero at every point of $(0,1)$, must the integrals tend to zero as well? Compare two sequences of rectangles. At step $n$ both rectangles have base $(0,1/n)$. The height stays at $1$ on the left and grows to $n$ on the right. The corresponding functions are
+If a sequence of integrable functions tends to zero at every point of $(0,1)$, must the integrals tend to zero as well? Compare two sequences of rectangles. At step $n$ both rectangles have base $(0,1/n)$. The rectangle on the left has height $1$, and the one on the right has height $n$. The corresponding functions are
 
 $$
 \begin{aligned}
@@ -358,9 +428,9 @@ v_n(x)&=n\mathbf 1_{(0,1/n)}(x).
 $$
 
 ![The two rectangles in each row have the same base. From top to bottom, the bases have lengths 1, 1/2, and 1/4. The heights stay at 1 on the left and increase from 1 to 2 to 4 on the right.](#fig-1)
-*Each row compares the two heights for a fixed base. Down the right column, the height doubles each time the base shrinks by half.*
+*The rows show $n=1,2,4$. Each time the base shrinks by half, the area on the left also shrinks by half. On the right the height doubles, so the area stays the same.*
 
-Fix $x\in(0,1)$. Once $n>1/x$, both rectangles lie to the left of $x$, so $u_n(x)$ and $v_n(x)$ are both zero. On the right, however, the increasing height exactly offsets the shrinking base. Integrating with respect to Lebesgue measure gives
+Fix $x\in(0,1)$. Once $n>1/x$, both rectangles lie to the left of $x$, so $u_n(x)$ and $v_n(x)$ are both zero. Now compare their areas. Integrating with respect to Lebesgue measure gives
 
 $$
 \int_0^1 u_n\,\mathrm dx=\frac1n,\qquad
@@ -369,9 +439,7 @@ $$
 
 Taking the pointwise limit first and then integrating gives zero for both sequences. Integrating first and then taking the limit gives zero for the first sequence but $1$ for the second.
 
-The constant function $1$ is integrable on $(0,1)$ and bounds every $u_n$. Is there a single integrable function that bounds every $v_n$? If there were, the dominated convergence theorem would force the integrals of the $v_n$ to tend to zero as well.
-
-There is another way to handle the first sequence. As the bases shrink, their complements increase to the whole interval $(0,1)$. The corresponding indicators $1-u_n$ increase to $1$, so we can use the monotone convergence theorem to find the limit of their integrals.
+For each sequence, can we find a single integrable upper bound for all its terms? On $(0,1)$ the constant function $1$ provides such a bound for the $u_n$. If an integrable function bounded all the $v_n$, the dominated convergence theorem would force their integrals to tend to zero as well, contradicting the calculation above.
 
 ## Statement
 
@@ -406,7 +474,9 @@ $$
 
 ## Examples
 
-**A common bound for the narrow rectangles.** In the opening example, $u_n$ tends pointwise to zero and is dominated by the constant function $1$. Hence its integral tends to zero by dominated convergence. Alternatively, applying monotone convergence to the indicators of the complements gives
+**A common bound for the narrow rectangles.** In the opening example, $u_n$ tends pointwise to zero and is dominated by the constant function $1$. Hence its integral tends to zero by dominated convergence.
+
+We can also use the complements. As $n$ increases, the interval $(0,1/n)$ on which $u_n=1$ shrinks, and its complement $[1/n,1)$ in $(0,1)$ increases to the whole interval $(0,1)$. The indicators $1-u_n$ therefore increase to $1$, so monotone convergence gives
 
 $$
 \int_0^1(1-u_n)\,\mathrm dx\longrightarrow1.
@@ -414,7 +484,7 @@ $$
 
 Since the integrals of $u_n$ and $1-u_n$ add up to $1$, this gives the same conclusion.
 
-To see directly why no integrable function can bound every $v_n$, consider $v_1,v_2,v_4,\ldots$. The length of the base halves at each step. For $k\ge0$, removing the base of $v_{2^{k+1}}$ from that of $v_{2^k}$ leaves the interval
+To see directly why no integrable function can bound all the $v_n$, continue down the right column of the figure, taking $v_1,v_2,v_4,\ldots$. At each step the base shrinks by half. For $k\ge0$, removing the base of $v_{2^{k+1}}$ from that of $v_{2^k}$ leaves the interval
 
 $$
 I_k=[2^{-k-1},2^{-k}).
@@ -427,7 +497,11 @@ $$
 \ge 2^k\cdot 2^{-k-1}=\frac12.
 $$
 
-These intervals are disjoint and cover $(0,1)$, so the integral of $g$ is infinite. For $v_n$, the inequality in Fatou's lemma is strict. On the left we integrate the zero function, while on the right the sequence of integrals is constantly $1$.
+These intervals are disjoint and cover $(0,1)$, so the integral of $g$ is infinite. Since the $v_n$ are nonnegative, Fatou's lemma still applies. Its inequality is strict in this case,
+
+$$
+\int\liminf_n\,v_n=0<1=\liminf_n\int v_n.
+$$
 
 **Translation and uniform convergence.** On $(0,1)$, if measurable functions converge pointwise to zero and are bounded in absolute value by $1$, their integrals tend to zero. On the whole real line the constant function $1$ is no longer integrable. For example, take
 
@@ -437,7 +511,7 @@ $$
 
 For each fixed $x$, the rectangle eventually moves to the right of $x$, so $w_n(x)$ tends to zero. Yet the area stays at $1$. Convergence is not uniform since each function still takes the value $1$ somewhere.
 
-Would uniform convergence to zero suffice? On a space of finite measure it would, since
+Would uniform convergence of a sequence of integrable functions to zero suffice? On a space of finite measure it would, since
 
 $$
 \int |f_n|\le\mu(X)\sup_{x\in X}|f_n(x)|.
@@ -449,9 +523,15 @@ $$
 h_n=\frac1n\mathbf 1_{[0,n]}.
 $$
 
-Now $h_n$ tends to zero uniformly, yet each integral is still $1$. For $k\ge1$ and $x\in(k-1,k]$, the first rectangle to cover $x$ is the $k$th one. All later rectangles have smaller heights, so $\sup_n h_n(x)=1/k$.
+Now $h_n$ tends to zero uniformly, yet each integral is still $1$. The constant function $1$ is not integrable on $\mathbb R$. Could a smaller upper bound be integrable?
 
-Each interval has length $1$, so integrating $\sup_n h_n$ over the positive half-line gives the harmonic series $\sum_{k\ge1}1/k$. The series diverges, so no measurable common upper bound is integrable.
+For $k\ge1$ and $x\in(k-1,k]$, the first rectangle to cover $x$ is the $k$th one. All later rectangles have smaller heights, so
+
+$$
+\sup_{n\ge1}h_n(x)=\frac1k\qquad(k-1<x\le k).
+$$
+
+Each interval has length $1$, so integrating $\sup_n h_n$ over the positive half-line gives the divergent harmonic series $\sum_{k\ge1}1/k$. Suppose $g\ge h_n$ almost everywhere for each $n$. Outside the union of the countably many exceptional null sets, $g\ge\sup_n h_n$. Thus $g$ cannot be integrable.
 
 **Termwise integration.** For nonnegative measurable functions $a_k$, the partial sums $S_n=\sum_{k=1}^n a_k$ are nondecreasing. Apply additivity to each finite sum and pass to the limit by monotone convergence to obtain
 
@@ -462,7 +542,7 @@ $$
 
 ## Properties
 
-In each proof, take the union of the countably many measurable exceptional null sets and set all the functions involved to zero there. The hypotheses then hold everywhere and the integrals are unchanged.
+In each of the next three proofs, take the union of the countably many measurable exceptional null sets. This union is still a measurable null set. Setting all the functions involved to zero there makes the hypotheses hold everywhere without changing the integrals.
 
 **Proof of monotone convergence.** By monotonicity of the integral, $\int f_n$ increases to a limit $L\le\int f$. For the reverse inequality, the definition of the integral reduces the problem to proving $L\ge\int s$ for each simple function $0\le s\le f$.
 
@@ -472,7 +552,7 @@ $$
 E_n=\{x:f_n(x)\ge c\,s(x)\}.
 $$
 
-Where $s(x)>0$, we have $c\,s(x)<f(x)$, so $x$ eventually belongs to $E_n$. Where $s(x)=0$, the inequality holds from the start. Thus $E_n\uparrow X$ and
+Where $s(x)>0$, we have $c\,s(x)<f(x)$, so $x$ belongs to $E_n$ for all sufficiently large $n$. Where $s(x)=0$, it belongs to $E_n$ from the start. The first such index may depend on $x$. Once $x$ belongs to $E_n$, however, it belongs to every subsequent $E_m$ because the $f_n$ are nondecreasing. Thus $E_n\uparrow X$ and
 
 $$
 \int f_n\ge c\int_{E_n}s\,\mathrm d\mu.
@@ -518,30 +598,9 @@ $$
 \left|\int f_n-\int f\right|\le\int e_n.
 $$
 
-## Connections
+**Completeness of [[lp-spaces|$L^p$ spaces]].** Dominated convergence also enters the proof of the Riesz–Fischer theorem. For $1\le p<\infty$, how can we find the limit of a Cauchy sequence in $L^p$?
 
-**Differentiation under the integral sign.** Let $I$ be an open interval containing $t_0$. Suppose the real-valued function $f(t,x)$ is integrable in $x$ for each $t\in I$. Set
-
-$$
-F(t)=\int_X f(t,x)\,\mathrm d\mu(x).
-$$
-
-By linearity, the difference quotient of $F$ at $t_0$ is the integral of the corresponding difference quotient of $f$ in $t$. To pass to the limit under the integral by dominated convergence, we need one integrable function that bounds all these quotients in absolute value.
-
-Suppose that for every $x$ outside a single measurable null set, $t\mapsto f(t,x)$ is differentiable throughout $I$. Assume there is an integrable function $g$ such that $|\partial_t f(t,x)|\le g(x)$ for all such $x$ and all $t\in I$. For $h\ne0$ with $t_0+h\in I$, the mean value theorem gives
-
-$$
-\left|\frac{f(t_0+h,x)-f(t_0,x)}h\right|
-\le g(x).
-$$
-
-Take any sequence of nonzero steps $h_j\to0$ with $t_0+h_j\in I$. Set the difference quotients and the derivative to zero on the exceptional set. Then $\partial_t f(t_0,\cdot)$ is the pointwise limit of the measurable difference quotients and is therefore measurable. Dominated convergence gives
-
-$$
-F'(t_0)=\int_X\partial_t f(t_0,x)\,\mathrm d\mu(x).
-$$
-
-**Completeness of [[lp-spaces|$L^p$ spaces]].** For $1\le p<\infty$, every Cauchy sequence in $L^p$ has a subsequence whose successive differences have summable norms. Let $G$ be the sum of the absolute values of these differences. By monotone convergence, $G^p$ is integrable. Thus $G$ is finite almost everywhere. Wherever $G$ is finite, the subsequence converges and the absolute error of each term is at most $G$. Applying dominated convergence to the $p$th power of the absolute error gives convergence of the subsequence in $L^p$.
+Choose a subsequence whose successive differences have summable $L^p$ norms. Let $G$ be the pointwise sum of the absolute values of these differences. Applying the triangle inequality to the partial sums and then using monotone convergence shows that $G^p$ is integrable. Thus $G$ is finite almost everywhere. Wherever $G$ is finite, the subsequence converges and the absolute error of each term is at most $G$. Dominated convergence applied to the $p$th power of the absolute error gives convergence of the subsequence in $L^p$. Since the original sequence is Cauchy, it converges to the same limit.
 
 **Uniform integrability.** With Lebesgue measure on $(0,1)$ viewed as a probability measure, the functions $v_n$ in the opening example are random variables. Fix $M>0$. For $n>M$, the event $\{v_n>M\}$ has probability $1/n$ and $v_n$ takes the value $n$ on this event. Thus
 
@@ -549,7 +608,7 @@ $$
 \mathbb E[v_n\mathbf 1_{\{v_n>M\}}]=1.
 $$
 
-As $n$ grows, these large values become rare, yet their contribution to the expectation stays at $1$.
+As $n$ grows, these large values become rare, yet their contribution to the expectation stays at $1$. No matter how high we set the threshold $M$, the sequence contains such a $v_n$.
 
 Now let $(X_n)$ be a sequence of integrable random variables on a probability space. Given $\varepsilon>0$, can we choose a single threshold $M$ so that the event $\{|X_n|>M\}$ contributes less than $\varepsilon$ to $\mathbb E|X_n|$ for every $n$? If this is possible for every $\varepsilon>0$, we call $(X_n)$ **uniformly integrable**. Equivalently,
 
@@ -558,9 +617,76 @@ $$
 \mathbb E[|X_n|\mathbf 1_{\{|X_n|>M\}}]=0.
 $$
 
-Suppose the integrable random variables $X_n$ converge in probability to $X$. By [[modes-of-convergence-and-limit-theorems|Vitali's convergence theorem]], $X_n$ converges to $X$ in $L^1$ if and only if the sequence is uniformly integrable.
+If there is an integrable random variable $Y$ such that $|X_n|\le Y$ almost surely for every $n$, then
 
-For a uniformly integrable [[martingale]] that converges almost surely, this $L^1$ convergence lets us pass to the limit inside a conditional expectation.
+$$
+|X_n|\mathbf 1_{\{|X_n|>M\}}
+\le Y\mathbf 1_{\{Y>M\}}.
+$$
+
+The right side tends to zero almost surely as $M\to\infty$ and is dominated by $Y$. By dominated convergence its expectation tends to zero. Since the bound holds for every $n$, the sequence is uniformly integrable.
+
+On a probability space, [[modes-of-convergence-and-limit-theorems|Vitali's convergence theorem]] characterizes convergence in $L^1$. Suppose the integrable random variables $X_n$ converge in probability to $X$. Then $X_n$ converges to $X$ in $L^1$ if and only if the sequence is uniformly integrable.
+
+Must the absolute values of a uniformly integrable sequence have a common integrable bound? Return to the sequence of rectangles on the right. Keep only those with indices $n=2^k$ for $k\ge1$. Leave each base unchanged and divide the corresponding height by $k$ to obtain
+
+$$
+z_k=\frac{v_{2^k}}k\qquad(k\ge1).
+$$
+
+Since $\mathbb E|z_k|=1/k$, the sequence converges to zero in $L^1$ and hence in probability. By Vitali's theorem it is uniformly integrable. Yet $z_k$ has constant value $2^k/k$ on the interval $I_k$ introduced above, so
+
+$$
+\int_{I_k}z_k\,\mathrm dx=\frac1{2k}.
+$$
+
+These intervals are disjoint and $\sum_{k\ge1}1/(2k)$ diverges, ruling out an integrable common upper bound.
+
+For a uniformly integrable [[martingale]] that converges almost surely, the $L^1$ convergence given by Vitali's theorem lets us pass to the limit inside a conditional expectation.
+
+## Connections
+
+**Differentiation under the integral sign.** Let $I$ be an open interval containing $t_0$. Suppose the real-valued function $f(t,x)$ is integrable in $x$ for each $t\in I$. Set
+
+$$
+F(t)=\int_X f(t,x)\,\mathrm d\mu(x).
+$$
+
+For $h\ne0$ with $t_0+h\in I$, set
+
+$$
+q_h(x)=\frac{f(t_0+h,x)-f(t_0,x)}{h}.
+$$
+
+By linearity of the integral,
+
+$$
+\frac{F(t_0+h)-F(t_0)}{h}=\int_X q_h\,\mathrm d\mu.
+$$
+
+To pass to the limit under the integral by dominated convergence, we seek an integrable bound for $|q_h|$ independent of $h$.
+
+Choose a compact interval $J\subset I$ with $t_0$ in its interior. Suppose there are a measurable null set $N$ and a nonnegative integrable function $g$ such that for every $x\notin N$, the function $t\mapsto f(t,x)$ is differentiable throughout $I$ and satisfies
+
+$$
+|\partial_t f(t,x)|\le g(x)\qquad(t\in J).
+$$
+
+Fix $x\notin N$. For $h\ne0$ with $t_0+h\in J$, the mean value theorem gives a point $\xi$ between $t_0$ and $t_0+h$ such that
+
+$$
+q_h(x)=\partial_t f(\xi,x).
+$$
+
+The point $\xi$ may depend on $x$ and $h$, but it lies in $J$. For every $x$ outside the same null set $N$, the derivative bound holds throughout $J$, so $|q_h(x)|\le g(x)$.
+
+Take any sequence of nonzero increments $h_j\to0$. Then $t_0+h_j\in J$ for all sufficiently large $j$. Setting the difference quotients $q_{h_j}$ to zero on $N$ leaves their integrals unchanged. Extend $\partial_t f(t_0,\cdot)$ by zero on $N$. It is now the pointwise limit of the measurable difference quotients and is therefore measurable.
+
+By dominated convergence, the difference quotients of $F$ have the same limit along every such sequence. Thus $F$ is differentiable at $t_0$ and
+
+$$
+F'(t_0)=\int_X\partial_t f(t_0,x)\,\mathrm d\mu(x).
+$$
 
 ## Supplements
 
@@ -585,9 +711,21 @@ $$
 \int G^p=\lim_{m\to\infty}\int G_m^p\le1.
 $$
 
-Thus $G$ is finite almost everywhere. At each such point the successive differences form an absolutely convergent series, so $f_{n_k}$ has a limit $f$. Set $f=0$ elsewhere. The bound $|f|\le|f_{n_1}|+G$ almost everywhere gives $f\in L^p$.
+Thus $G$ is finite almost everywhere. At each such point the successive differences of the subsequence form an absolutely convergent series. Since
 
-Set $G_0=0$. Where $G$ is finite, the absolute differences from the $k$th term onward sum to $G-G_{k-1}$, so $|f_{n_k}-f|\le G-G_{k-1}\le G$. Thus $|f_{n_k}-f|^p\le G^p$ almost everywhere. Dominated convergence gives $\|f_{n_k}-f\|_p\to0$. For the full sequence, the triangle inequality gives
+$$
+f_{n_{m+1}}=f_{n_1}+\sum_{k=1}^m(f_{n_{k+1}}-f_{n_k}),
+$$
+
+the subsequence has a pointwise limit $f$ wherever $G$ is finite. Setting $f=0$ on the measurable null set $\{G=\infty\}$ gives a measurable function. The bound $|f|\le|f_{n_1}|+G$ almost everywhere gives $f\in L^p$.
+
+Set $G_0=0$. Where $G$ is finite, the absolute differences from the $k$th term of the subsequence onward sum to $G-G_{k-1}$, so
+
+$$
+|f_{n_k}-f|\le G-G_{k-1}\le G.
+$$
+
+Thus $|f_{n_k}-f|^p\le G^p$ almost everywhere. Dominated convergence gives $\|f_{n_k}-f\|_p\to0$. For the full sequence, the triangle inequality gives
 
 $$
 \|f_n-f\|_p\le
@@ -600,11 +738,12 @@ Given $\varepsilon>0$, the Cauchy property makes the first term on the right les
 
 Let $(X_n)_{n\ge0}$ be a uniformly integrable martingale with respect to a filtration $(\mathcal F_n)$, and suppose it converges almost surely to $X_\infty$. Almost sure convergence implies convergence in probability, so [[modes-of-convergence-and-limit-theorems|Vitali's convergence theorem]] gives convergence to $X_\infty$ in $L^1$.
 
-Fix $n$. For $m\ge n$, the martingale property gives $X_n=\mathbb E[X_m\mid\mathcal F_n]$ almost surely. To pass to the limit as $m\to\infty$, apply the $L^1$ contraction property of [[conditional-expectation|conditional expectation]] to $X_m-X_\infty$. This gives
+Fix $n$. For $m\ge n$, the martingale property gives $X_n=\mathbb E[X_m\mid\mathcal F_n]$ almost surely. To pass to the limit as $m\to\infty$, apply linearity and the $L^1$ contraction property of [[conditional-expectation|conditional expectation]] to the difference $X_m-X_\infty$. This gives
 
 $$
 \begin{aligned}
 &\|X_n-\mathbb E[X_\infty\mid\mathcal F_n]\|_1\\
+&\quad=\|\mathbb E[X_m-X_\infty\mid\mathcal F_n]\|_1\\
 &\quad\le\|X_m-X_\infty\|_1\to0.
 \end{aligned}
 $$

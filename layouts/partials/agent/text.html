@@ -5,6 +5,7 @@
 {{- $s = replaceRE `<a href="/([^"]*)"[^>]*>` (printf `<a href="%s$1">` site.BaseURL) $s -}}
 {{- $s = replaceRE `(?s)<a href="([^"]+)"[^>]*>(.*?)</a>` `[$2]($1)` $s -}}
 {{- $s = replaceRE `<li\b[^>]*>` "\n- " $s -}}
+{{- $s = replaceRE `<h3>([^<]*)</h3>` "\n\n### $1\n\n" $s -}}
 {{- $s = replaceRE `</(p|ul|ol|div)>` "\n\n" $s -}}
 {{- $s = replaceRE `</?strong>` "**" $s -}}
 {{- $s = replaceRE `</?code\b[^>]*>` "`" $s -}}

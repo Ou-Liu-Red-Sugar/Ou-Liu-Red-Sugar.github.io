@@ -1,5 +1,6 @@
 +++
 order = 3
+keywords = ["幂零根", "nilradical", "幂零指数", "nilpotency index", "幂零理想", "nilpotent ideal"]
 catalog_order = 345
 related = ["dual-numbers", "reduced-scheme", "reduction", "square-zero-thickening", "affine-scheme", "tangent-space"]
 tags = ["G6UH", "G9JJ"]
@@ -8,26 +9,24 @@ use_order = { GP44 = 42, G9JJ = 45 }
 
 # 幂零元
 
-在域 $k$ 中，方程 $y^2=0$ 只有零解。若想让它有非零解，可以在多项式环 $k[t]$ 中只模去 $t^2$ 生成的理想。这样得到[[dual-numbers|对偶数环]]
+在域 $k$ 中，方程 $y^2=0$ 只有零解。要让它有一个非零解，可以在多项式环 $k[t]$ 中模去 $t^2$ 生成的理想，得到[[dual-numbers|对偶数环]]
 $$
 D=k[t]/(t^2),\qquad \varepsilon=t\bmod (t^2).
 $$
-由于 $t\notin(t^2)$，$\varepsilon$ 非零，但它的平方等于零。像 $\varepsilon$ 这样，某个正整数次幂等于零的元素，称为**幂零元**。
+由于 $t\notin(t^2)$，$\varepsilon$ 本身非零，平方却等于零。像 $\varepsilon$ 这样，某个正整数次幂等于零的元素称为**幂零元**。
 
 再添一个不受方程约束的坐标 $x$，$y^2=0$ 就在平面上定义了二重直线 $X$。对任意交换 $k$-代数 $R$，有
 $$
 X(R)=\{(a,b)\in R^2\mid b^2=0\}.
 $$
-取 $R=k$ 时，所有的点都在直线 $y=0$ 上。取 $R=D$ 时，还可以取 $(0,\varepsilon)$。
+单看域值点，分不出二重直线和直线 $y=0$，因为在任何域中，$b^2=0$ 都蕴含 $b=0$。但取 $R=D$ 时，$(0,\varepsilon)$ 是二重直线上的点，却不在直线 $y=0$ 上。令 $\varepsilon=0$，这个点就回到原点。
 
 ![同一条水平线上标出域值点和原点。原点处画出竖直的红色切向量，标作 (0, ε)。](#fig-1)
-*红箭头表示 $(0,\varepsilon)$ 给出的切向量。沿 $y$ 轴的这个方向在二重直线上可取，在直线 $y=0$ 上不可取。*
-
-若把方程 $y^2=0$ 改成 $y=0$，域值点仍旧一样，$(0,\varepsilon)$ 却不再是解。
+*在 $D$-点 $(0,\varepsilon)$ 的两个坐标中，只有 $y$ 坐标含有非零的 $\varepsilon$ 项。红箭头表示这个点在原点给出的切向量。*
 
 ## 定义
 
-设 $A$ 是交换环。若 $a\in A$ 满足 $a^n=0$，其中 $n$ 是某个正整数，则称 $a$ 为**幂零元**，使等式成立的最小正整数称为 $a$ 的**幂零指数**。全体幂零元构成 $A$ 的**幂零根**
+设 $A$ 是交换环，$a\in A$。若存在正整数 $n$ 使 $a^n=0$，则称 $a$ 为**幂零元**。满足这个等式的最小正整数称为 $a$ 的**幂零指数**。全体幂零元构成 $A$ 的**幂零根**
 $$
 \operatorname{Nil}(A)=\sqrt{(0)}=\{a\in A\mid \exists n\ge 1,\ a^n=0\}.
 $$
@@ -37,20 +36,20 @@ $$
 
 ## 例子
 
-**平方为零的元素.** 设 $k$ 是域。在 $R=k[t]/(t^3)$ 中，$t$ 的幂零指数是 $3$，$t^2$ 的幂零指数是 $2$。还有哪些元素的平方为零？由
+**平方为零的元素.** 设 $k$ 是域。在 $R=k[t]/(t^3)$ 中，$t$ 的幂零指数是 $3$，$t^2$ 的幂零指数是 $2$。从对偶数环 $D=k[\varepsilon]/(\varepsilon^2)$ 到 $R$ 的 $k$-代数同态可以把 $\varepsilon$ 映到哪些元素？唯一的限制是像的平方为零。设像为 $a+bt+ct^2$，其中 $a,b,c\in k$，则
 $$
-0=(a+bt+ct^2)^2=a^2+2abt+(b^2+2ac)t^2
+0=(a+bt+ct^2)^2=a^2+2abt+(b^2+2ac)t^2.
 $$
-先得 $a=0$，继而 $b=0$。反过来，每个 $ct^2$ 的平方都为零。给出从对偶数环 $D=k[\varepsilon]/(\varepsilon^2)$ 到 $R$ 的 $k$-代数同态，只需指定 $\varepsilon$ 的像为这样的元素。因此
+比较常数项得 $a^2=0$，故 $a=0$。再看二次项就有 $b^2=0$，故 $b=0$。反过来，每个 $ct^2$ 的平方都为零。因此
 $$
-\operatorname{Hom}_{\mathsf{CAlg}_k}(D,R)\cong k,\qquad (\varepsilon\mapsto ct^2)\longleftrightarrow c.
+\begin{aligned}\operatorname{Hom}_{\mathsf{CAlg}_k}(D,R)&\simeq k,\\ (\varepsilon\mapsto ct^2)&\longleftrightarrow c.\end{aligned}
 $$
 
 **元素的幂与理想的幂.** 若理想 $I$ 的每个元素都幂零，能否找到一个 $m$ 使 $I^m=0$？考虑
 $$
 \begin{aligned}B&=k[x_1,x_2,\ldots]/(x_1^2,x_2^3,\ldots),\\ I&=(x_1,x_2,\ldots)\subset B.\end{aligned}
 $$
-每个 $f\in I$ 都属于由其中有限个变元生成的理想。下文将证明，这样的理想是幂零理想，因而 $f$ 幂零。但 $x_m$ 的幂零指数是 $m+1$，故对每个 $m\ge 1$ 都有 $0\ne x_m^m\in I^m$。
+每个 $f\in I$ 只涉及有限个变元，且常数项为零，因而属于这几个变元生成的理想。由下面的有限生成情形可知，这个理想幂零，故 $f$ 也幂零。然而对每个 $m\ge1$，$x_1^2,x_2^3,\ldots$ 中没有一项整除 $x_m^m$，所以 $0\ne x_m^m\in I^m$。
 
 ## 性质
 
@@ -58,22 +57,28 @@ $$
 $$
 I^N=0,\qquad N=1+\sum_{i=1}^r(n_i-1).
 $$
-因为任取 $N$ 个生成元相乘，总有一个 $a_i$ 至少出现 $n_i$ 次。特别地，幂零元的任意有限线性组合仍是幂零元，故幂零根是理想。
+事实上，$I^N$ 由 $N$ 个生成元的乘积生成。若每个 $a_i$ 至多出现 $n_i-1$ 次，乘积中就至多有 $N-1$ 个因子。所以在 $N$ 个因子中，总有某个 $a_i$ 至少出现 $n_i$ 次，乘积便为零。特别地，幂零元的任意有限线性组合仍是幂零元，故幂零根是理想。
 
-**幂零根与素理想的交.** 模去[[prime-ideal|素理想]]所得的整环中只有零元幂零，故每个素理想都包含幂零根。若 $b$ 不幂零，则 $A[1/b]\ne0$，取它的一个极大理想，在 $A$ 中的原像就是一个不含 $b$ 的素理想。因此
+**幂零根与素理想的交.** 模去[[prime-ideal|素理想]]得到整环，其中只有零元幂零，故每个素理想都包含幂零根。反过来，若 $b$ 不幂零，则[[ring-localization|局部化]] $A[1/b]$ 非零，可以取其中的一个极大理想。由于 $b/1$ 可逆，这个极大理想在 $A$ 中的原像是一个不含 $b$ 的素理想。因此
 $$
 \operatorname{Nil}(A)=\bigcap_{\mathfrak p\in\operatorname{Prim}(A)}\mathfrak p.
 $$
 
-**既约化与幂等元.** 商环 $A_{\mathrm{red}}=A/\operatorname{Nil}(A)$ 是既约环。由上式，闭浸入 $\operatorname{Spec}A_{\mathrm{red}}\hookrightarrow\operatorname{Spec}A$ 在底空间上是同胚。幂等元与素谱的开闭子集一一对应。若 $I$ 是幂零理想，则模去 $I$ 同样不改变素谱，故 $A/I$ 中的幂等元在 $A$ 中有唯一的幂等提升。
+**既约化与幂等元.** 商环 $A_{\mathrm{red}}=A/\operatorname{Nil}(A)$ 是既约环。由上式，$A$ 的每个素理想都含有 $\operatorname{Nil}(A)$，故闭浸入 $\operatorname{Spec}A_{\mathrm{red}}\hookrightarrow\operatorname{Spec}A$ 在底空间上是同胚。
+
+若 $I$ 是幂零理想，则 $I\subseteq\operatorname{Nil}(A)$，所以模去 $I$ 也不改变素谱。幂等元 $e$ 与素谱的开闭子集 $D(e)$ 一一对应，因而 $A/I$ 中的每个幂等元都能唯一地提升为 $A$ 中的幂等元。
 
 **可逆元.** 若 $a^n=0$，则
 $$
 (1-a)^{-1}=1+a+\cdots+a^{n-1}.
 $$
-因此对任一单位 $u$，$u+a=u(1+u^{-1}a)$ 也可逆。这还给出一个判别法。多项式 $\sum_{i=0}^d c_it^i$ 在 $A[t]$ 中可逆，当且仅当 $c_0\in A^\times$ 且 $c_1,\ldots,c_d$ 都幂零。
+若 $u$ 可逆，$-u^{-1}a$ 也幂零，所以上式表明 $u+a=u(1+u^{-1}a)$ 可逆。
 
-事实上，令 $t=0$ 可知常数项可逆。再模去任一素理想，所得多项式仍可逆，而整环上的可逆多项式只能是常数。因此其余系数都属于幂零根。反过来，若这些系数都幂零，它们生成的理想也幂零，故非常数项之和幂零，给可逆的常数项加上它仍得可逆元。
+**可逆多项式.** 多项式 $\sum_{i=0}^d c_it^i$ 在 $A[t]$ 中可逆，当且仅当 $c_0\in A^\times$ 且 $c_1,\ldots,c_d$ 都幂零。
+
+设多项式可逆。令 $t=0$ 可知常数项可逆。再模去 $A$ 的任一素理想，所得多项式仍可逆，而整环上的可逆多项式只能是常数。因此其余系数都属于幂零根。
+
+反过来，若这些系数都幂零，它们在 $A[t]$ 中生成的理想也幂零，因而属于这个理想的 $\sum_{i=1}^d c_it^i$ 幂零。加上可逆的常数项，所得多项式就可逆。
 
 **连接两个可逆元的多项式路径.** 设 $u,v\in A^\times$。若有 $H(t)\in A[t]^\times$ 满足 $H(0)=u$ 和 $H(1)=v$，则 $v-u$ 是 $H$ 的所有正次项系数之和，因而幂零。反过来，若 $v-u$ 幂零，取 $H(t)=u+t(v-u)$ 即可。
 
@@ -85,9 +90,15 @@ $$
 
 ## 关联
 
-**既约化与切空间.** 在概形 $X$ 的各个仿射开集上模去幂零根，就得到[[reduction|既约化]] $i\colon X_{\mathrm{red}}\hookrightarrow X$。当 $X$ 是 Noether 概形时，其幂零根理想层 $\mathcal N$ 有限生成，故存在正整数 $m$ 使 $\mathcal N^m=0$。依次模去 $\mathcal N,\mathcal N^2,\ldots,\mathcal N^m$，就把 $i$ 分解成有限次[[square-zero-thickening|平方为零加厚]]，因为 $(\mathcal N^j)^2\subseteq\mathcal N^{j+1}$ 对 $j\ge 1$ 成立。
+**既约化与切空间.** 在概形 $X$ 的各个仿射开集上模去幂零根，就得到[[reduction|既约化]] $i\colon X_{\mathrm{red}}\hookrightarrow X$。设 $\mathcal N$ 为 $X$ 的幂零根理想层。若 $X$ 是 Noether 概形，可取有限仿射开覆盖。在覆盖中的每个仿射开集上，幂零根都是有限生成的，因而幂零。取这些指数的最大值 $m$，就有 $\mathcal N^m=0$。
 
-设 $X$ 是域 $k$ 上的概形。每个 $x\in X(k)$ 都唯一地写成 $i\circ x_0$，因为域中没有非零幂零元。如果把 $k$ 换成对偶数环 $D=k[\varepsilon]/(\varepsilon^2)$，会多出哪些点？固定 $x$，考察模去 $\varepsilon$ 后得到 $x$ 的那些 $D$-点 $v$。
+记 $X_j=V(\mathcal N^j)$，则 $X_1=X_{\mathrm{red}}$，$X_m=X$。对 $1\le j<m$，商映射
+$$
+\mathcal O_X/\mathcal N^{j+1}\longrightarrow\mathcal O_X/\mathcal N^j
+$$
+的核为 $\mathcal N^j/\mathcal N^{j+1}$。由于 $2j\ge j+1$，核的平方为零。因此从 $X_{\mathrm{red}}$ 到 $X$ 的每一步 $X_j\hookrightarrow X_{j+1}$ 都是[[square-zero-thickening|平方为零加厚]]。
+
+这些加厚会改变哪些点？设 $X$ 是域 $k$ 上的概形。由于域中没有非零幂零元，每个 $x\in X(k)$ 都唯一地写成 $i\circ x_0$。再取对偶数环 $D=k[\varepsilon]/(\varepsilon^2)$。固定 $x$，考察模去 $\varepsilon$ 后得到 $x$ 的那些 $D$-点 $v$。
 
 ![从 k 的谱到 X 的点 x 经由既约化分解，又是对偶数环的谱上的点 v 沿 η₀ 的限制。](#fig-2)
 *图中 $\eta_0$ 由 $\varepsilon\mapsto0$ 诱导。方块交换只要求 $v\circ\eta_0=i\circ x_0=x$，并不要求 $v$ 本身经由 $X_{\mathrm{red}}$ 分解。*
@@ -128,12 +139,10 @@ With a second, unrestricted coordinate $x$, the equation $y^2=0$ defines the dou
 $$
 X(R)=\{(a,b)\in R^2\mid b^2=0\}.
 $$
-Over $k$, all points lie on the line $y=0$. Over $D$, we also have the point $(0,\varepsilon)$.
+Over any field extension of $k$, the equations $y^2=0$ and $y=0$ have the same solutions. Thus field-valued points cannot distinguish the double line from the line $y=0$. Over $D$, the point $(0,\varepsilon)$ satisfies only the first equation. Setting $\varepsilon=0$ gives the origin.
 
 ![A horizontal line carries a field-valued point and the origin. A red tangent vector at the origin points vertically and is labelled (0, epsilon).](#fig-1)
-*The red arrow represents the tangent vector given by $(0,\varepsilon)$. This direction along the $y$-axis is tangent to the double line but not to the line $y=0$.*
-
-Replacing $y^2=0$ by $y=0$ leaves all field-valued points unchanged but excludes $(0,\varepsilon)$.
+*Only the $y$-coordinate of $(0,\varepsilon)$ has a nonzero $\varepsilon$-term. The red arrow shows the tangent vector at the origin determined by this $D$-point.*
 
 ## Definition
 
@@ -147,20 +156,20 @@ An ideal $I\subseteq A$ is **nilpotent** if $I^m=0$ for some positive integer $m
 
 ## Examples
 
-**Square-zero elements.** Over a field $k$, the elements $t$ and $t^2$ of $R=k[t]/(t^3)$ have nilpotency indices $3$ and $2$. Which elements square to zero? Comparing coefficients in
+**Square-zero elements.** Let $k$ be a field. In $R=k[t]/(t^3)$ the elements $t$ and $t^2$ have nilpotency indices $3$ and $2$, respectively. Where can a $k$-algebra map from the dual numbers $D=k[\varepsilon]/(\varepsilon^2)$ to $R$ send $\varepsilon$? Its image need only square to zero. Writing the image as $a+bt+ct^2$ with $a,b,c\in k$ gives
 $$
-0=(a+bt+ct^2)^2=a^2+2abt+(b^2+2ac)t^2
+0=(a+bt+ct^2)^2=a^2+2abt+(b^2+2ac)t^2.
 $$
-gives first $a=0$ and then $b=0$. Conversely, every $ct^2$ squares to zero. A $k$-algebra map from the dual numbers $D=k[\varepsilon]/(\varepsilon^2)$ to $R$ amounts to choosing such an element as the image of $\varepsilon$. Hence
+The constant term gives $a^2=0$, so $a=0$. The quadratic term then gives $b^2=0$, so $b=0$. Conversely, every $ct^2$ squares to zero. Thus
 $$
-\operatorname{Hom}_{\mathsf{CAlg}_k}(D,R)\cong k,\qquad (\varepsilon\mapsto ct^2)\longleftrightarrow c.
+\begin{aligned}\operatorname{Hom}_{\mathsf{CAlg}_k}(D,R)&\simeq k,\\ (\varepsilon\mapsto ct^2)&\longleftrightarrow c.\end{aligned}
 $$
 
 **A nil ideal need not be nilpotent.** If every element of an ideal $I$ is nilpotent, must $I^m$ vanish for some $m$? Consider
 $$
 \begin{aligned}B&=k[x_1,x_2,\ldots]/(x_1^2,x_2^3,\ldots),\\ I&=(x_1,x_2,\ldots)\subset B.\end{aligned}
 $$
-Each $f\in I$ belongs to an ideal generated by finitely many of the $x_i$. As we show below, such an ideal is nilpotent, so $f$ is nilpotent. Yet $x_m$ has nilpotency index $m+1$, so $0\ne x_m^m\in I^m$ for every $m\ge 1$.
+Each $f\in I$ involves finitely many variables and has zero constant term, so it belongs to the ideal generated by those variables. As we show below, this ideal is nilpotent, hence so is $f$. Yet for every $m\ge1$, none of the monomials defining $B$ divides $x_m^m$. Thus $0\ne x_m^m\in I^m$.
 
 ## Properties
 
@@ -168,22 +177,28 @@ Each $f\in I$ belongs to an ideal generated by finitely many of the $x_i$. As we
 $$
 I^N=0,\qquad N=1+\sum_{i=1}^r(n_i-1).
 $$
-In any product of $N$ generators some $a_i$ must occur at least $n_i$ times. Thus every finite linear combination of nilpotent elements is nilpotent, so the nilradical is an ideal.
+The ideal $I^N$ is generated by products of $N$ generators of $I$. If each $a_i$ occurred at most $n_i-1$ times, there would be at most $N-1$ factors. In a product of $N$ generators some $a_i$ must therefore occur at least $n_i$ times, making the product zero. In particular, every finite linear combination of nilpotent elements is nilpotent, so the nilradical is an ideal.
 
-**Intersection of the prime ideals.** The quotient by a [[prime-ideal|prime ideal]] is a domain, so every nilpotent element maps to zero. If $b$ is not nilpotent, then $A[1/b]\ne0$. The preimage of a maximal ideal of this localization is a prime of $A$ avoiding $b$. Thus
+**Intersection of the prime ideals.** The quotient by a [[prime-ideal|prime ideal]] is a domain, so every nilpotent element maps to zero. Conversely, if $b$ is not nilpotent, the [[ring-localization|localization]] $A[1/b]$ is nonzero and has a maximal ideal. Since $b/1$ is a unit, the preimage of this ideal in $A$ is a prime ideal that does not contain $b$. Thus
 $$
 \operatorname{Nil}(A)=\bigcap_{\mathfrak p\in\operatorname{Prim}(A)}\mathfrak p.
 $$
 
-**Reduction and idempotents.** The quotient $A_{\mathrm{red}}=A/\operatorname{Nil}(A)$ is reduced. By the intersection formula the closed immersion $\operatorname{Spec}A_{\mathrm{red}}\hookrightarrow\operatorname{Spec}A$ induces a homeomorphism. Idempotents correspond to clopen subsets of the prime spectrum. Quotienting by a nilpotent ideal $I$ likewise leaves this space unchanged, so every idempotent of $A/I$ lifts uniquely to an idempotent of $A$.
+**Reduction and idempotents.** The quotient $A_{\mathrm{red}}=A/\operatorname{Nil}(A)$ is reduced. By the intersection formula every prime ideal contains $\operatorname{Nil}(A)$, so the closed immersion $\operatorname{Spec}A_{\mathrm{red}}\hookrightarrow\operatorname{Spec}A$ induces a homeomorphism on underlying spaces.
+
+If $I$ is a nilpotent ideal, then $I\subseteq\operatorname{Nil}(A)$, so passing to $A/I$ also leaves the prime spectrum unchanged. Idempotents $e$ correspond bijectively to clopen subsets $D(e)$ of the prime spectrum. Thus each idempotent of $A/I$ lifts uniquely to an idempotent of $A$.
 
 **Units.** If $a^n=0$, then
 $$
 (1-a)^{-1}=1+a+\cdots+a^{n-1}.
 $$
-For any unit $u$, the element $u+a=u(1+u^{-1}a)$ is therefore invertible. A polynomial $\sum_{i=0}^d c_it^i$ is a unit in $A[t]$ precisely when $c_0\in A^\times$ and $c_1,\ldots,c_d$ are nilpotent.
+If $u$ is a unit, then $-u^{-1}a$ is nilpotent. The formula therefore shows that $u+a=u(1+u^{-1}a)$ is a unit.
 
-Indeed, evaluation at $t=0$ gives a unit. Reducing modulo any prime ideal gives a unit over a domain, hence a constant polynomial. All higher coefficients therefore lie in the nilradical. Conversely, if the higher coefficients are nilpotent, they generate a nilpotent ideal. Thus the sum of the terms of positive degree is nilpotent, and adding it to a unit gives another unit.
+**Units in a polynomial ring.** A polynomial $\sum_{i=0}^d c_it^i$ is a unit in $A[t]$ precisely when $c_0\in A^\times$ and $c_1,\ldots,c_d$ are nilpotent.
+
+Suppose the polynomial is a unit. Evaluating at $t=0$ gives a unit. Reducing modulo any prime ideal of $A$ gives a unit over a domain, hence a constant polynomial. All higher coefficients therefore lie in the nilradical.
+
+Conversely, if the higher coefficients are nilpotent, they generate a nilpotent ideal in $A[t]$. The sum $\sum_{i=1}^d c_it^i$ lies in this ideal and is therefore nilpotent. Adding it to the invertible constant term gives a unit.
 
 **Polynomial paths between units.** Suppose $u,v\in A^\times$ and $H(t)\in A[t]^\times$ satisfy $H(0)=u$ and $H(1)=v$. Then $v-u$ is the sum of the coefficients of the positive powers of $t$, hence nilpotent. Conversely, if $v-u$ is nilpotent, take $H(t)=u+t(v-u)$.
 
@@ -195,9 +210,15 @@ Then $u^2=1$ and $a^2=0$, but $u+a$ has zero first row and is singular.
 
 ## Connections
 
-**Reduction and tangent spaces.** Dividing out the nilradical on each affine open of a scheme $X$ gives its [[reduction|reduction]] $i\colon X_{\mathrm{red}}\hookrightarrow X$. For Noetherian $X$, the nilradical sheaf $\mathcal N$ satisfies $\mathcal N^m=0$ for some $m$. The quotients by $\mathcal N,\mathcal N^2,\ldots,\mathcal N^m$ factor $i$ into [[square-zero-thickening|square-zero thickenings]] since $(\mathcal N^j)^2\subseteq\mathcal N^{j+1}$ for $j\ge 1$.
+**Reduction and tangent spaces.** Dividing out the nilradical on each affine open of a scheme $X$ gives its [[reduction|reduction]] $i\colon X_{\mathrm{red}}\hookrightarrow X$. Write $\mathcal N$ for the nilradical sheaf of $X$. If $X$ is Noetherian, choose a finite affine open cover. On each affine open in the cover the nilradical is finitely generated, hence nilpotent. Taking the largest of the resulting exponents gives $\mathcal N^m=0$ for some $m$.
 
-Let $X$ be a scheme over a field $k$. Since $k$ has no nonzero nilpotents, each $x\in X(k)$ factors uniquely as $i\circ x_0$. What extra points can appear over the dual numbers $D=k[\varepsilon]/(\varepsilon^2)$? Fix $x$ and consider the $D$-points $v$ that reduce to $x$ modulo $\varepsilon$.
+Put $X_j=V(\mathcal N^j)$, so that $X_1=X_{\mathrm{red}}$ and $X_m=X$. For $1\le j<m$, the quotient map
+$$
+\mathcal O_X/\mathcal N^{j+1}\longrightarrow\mathcal O_X/\mathcal N^j
+$$
+has kernel $\mathcal N^j/\mathcal N^{j+1}$. Since $2j\ge j+1$, the kernel has square zero. Thus each step $X_j\hookrightarrow X_{j+1}$ from $X_{\mathrm{red}}$ to $X$ is a [[square-zero-thickening|square-zero thickening]].
+
+Which points can a thickening add? Let $X$ be a scheme over a field $k$. Since $k$ has no nonzero nilpotents, each $x\in X(k)$ factors uniquely as $i\circ x_0$. Fix $x$ and consider the points $v$ over the dual numbers $D=k[\varepsilon]/(\varepsilon^2)$ that reduce to $x$ modulo $\varepsilon$.
 
 ![The point x factors through the reduction of X and is the restriction of the dual-number point v along eta zero.](#fig-2)
 *The map $\eta_0$ is induced by $\varepsilon\mapsto0$. Commutativity only requires $v\circ\eta_0=i\circ x_0=x$. The map $v$ itself need not factor through $X_{\mathrm{red}}$.*

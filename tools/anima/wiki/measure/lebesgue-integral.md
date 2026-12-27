@@ -4,6 +4,7 @@ catalog_order = 467
 related = ["lp-spaces", "convergence-theorems-of-integration", "conditional-expectation", "lebesgue-measure", "measurable-function", "measure-and-caratheodory-extension"]
 keywords = [
   "可积函数", "按值域切片积分", "Riemann 与 Lebesgue 积分比较", "勒贝格积分", "Lebesgue 可积", "绝对可积",
+  "广义 Riemann 积分", "反常积分",
   "Lebesgue integrable", "absolute integrability", "integrable function", "improper Riemann integral", "均方收敛", "mean-square convergence",
 ]
 passages = [
@@ -62,30 +63,42 @@ locators = [{ locator = "Theorem 11.61", page = 36 }]
 
 # Lebesgue 积分
 
-用 Riemann 和估计曲线下的面积时，我们把区间分成几段，在每段选一点，用这一点的函数值作矩形的高。计算非负函数的 **Lebesgue 积分**时，可以先把函数值分档，再看哪些点的函数值落在同一档。把每一档的左端点作为近似高度，就能从下方估计面积。
+设 $f$ 是有界闭区间上的可测函数，且 $0\le f\le M$，其中 $M>0$。要从下方估计 $f$ 的 **Lebesgue 积分**，可以把 $[0,M]$ 分成有限档。每个内部分点归入右边一档，最后一档包含右端点 $M$。
 
-例如，在 $[0,8]$ 上取函数
+若 $f(x)$ 落在某一档，就用这一档的左端点作 $x$ 处的近似高度。由于 $f$ 可测，各档的原像都是可测集。把每档的近似高度乘以相应原像的总长度，再把所得乘积相加，就得到曲线下面积的一个下界。
+
+用 Riemann 和估计面积时，先分割的是横轴上的区间。我们用同一条抛物线来比较这两种方法。在 $[0,8]$ 上取函数
 
 $$
 f(x)=x(8-x)=16-(x-4)^2.
 $$
 
-它在 $x=4$ 处取得最大值 $16$。把函数值分成三档
+它在 $x=4$ 处取得最大值 $16$。上半幅图画的是 Riemann 和。我们把 $[0,8]$ 八等分，在每段的中点取函数值作矩形的高。下半幅图则把 $[0,16]$ 分成三档
 
 $$
 [0,7),\qquad [7,12),\qquad [12,16].
 $$
 
 ![上图每个矩形的高度取自对应小区间的中点。下图用虚线标出高度 7 和 12，横轴上标出的两段分别从 1 到 2 和从 6 到 7。](#fig-1)
-*上图在每个小区间的中点取函数值。下图横轴上加粗的两段组成中间一档的原像，实心点表示包含相应端点，空心点表示不包含。*
+*上半幅图的矩形有一部分伸到了曲线上方。下半幅图的矩形都在曲线下方。横轴上加粗的两段对应中间一档，实心点表示包含该端点，空心点表示不包含。*
 
-由抛物线的方程，$f(x)\ge7$ 的点组成区间 $[1,7]$，其中 $f(x)\ge12$ 的点组成区间 $[2,6]$。从前者中去掉后者，就得到中间一档的原像
+为什么中间一档在横轴上对应两段？利用 $f(x)=16-(x-4)^2$，可得
+
+$$
+\begin{aligned}
+7\le f(x)<12
+&\iff 4<(x-4)^2\le9\\
+&\iff 2<|x-4|\le3.
+\end{aligned}
+$$
+
+这样的点在 $4$ 的两侧各占一段，合起来就是中间一档的原像
 
 $$
 E=[1,2)\cup(6,7].
 $$
 
-在这两段上，近似高度都是 $7$，所以可以把两段的长度合起来算。最高一档的原像是 $[2,6]$，长为 $4$。最低一档的近似高度是零，对面积没有贡献。这样得到的[[measurable-function|简单函数]] $s$ 的积分为
+这两段的近似高度都是 $7$，可以把它们的长度合起来算，共长 $2$。最高一档的原像是 $[2,6]$，长为 $4$。最低一档的近似高度是零，对面积没有贡献。这样得到的[[measurable-function|简单函数]] $s$ 的积分为
 
 $$
 \int_0^8 s(x)\,dx=7\cdot2+12\cdot4=62.
@@ -93,7 +106,7 @@ $$
 
 因为 $s\le f$，这个和是抛物线下面积的一个下界。把各档分得更细，能把下界提高到多少？
 
-Lebesgue 积分的定义把所有不超过 $f$ 的非负简单函数都考虑在内，对它们的积分取上确界。计算每个简单函数的积分，只需知道它取哪些值，以及取各个值的点组成的集合有多长。把长度换成测度，同样的做法就适用于一般的测度空间。
+每一种这样的分档都给出一个不超过 $f$ 的非负简单函数。定义 Lebesgue 积分时，我们对所有满足 $0\le s\le f$ 的简单函数 $s$ 分别求积分，再取这些积分的上确界。计算每个 $s$ 的积分，只需知道它取哪些值，以及每个值所对应的点集有多长。把长度换成测度，同样的做法就适用于一般的测度空间。
 
 ## 定义
 
@@ -135,7 +148,7 @@ $$
 
 ## 等价刻画
 
-对于实值可测函数 $f$，由 $|f|=f^++f^-$ 和非负函数积分的可加性，
+对于实值可测函数 $f$，由 $|f|=f^++f^-$ 和非负函数积分的可加性可得
 
 $$
 \int_X |f|\,d\mu=\int_X f^+\,d\mu+\int_X f^-\,d\mu.
@@ -155,7 +168,7 @@ $$
 
 一般地，有界闭区间上的有界实值函数 Riemann 可积，当且仅当它的间断点集是零测集。这时它也 Lebesgue 可积，两种积分相等。
 
-**广义积分.** 在每个有限区间 $[1,R]$ 上，$f(x)=\sin x/x$ 连续，因而两种积分相等。让 $R$ 趋于无穷，若积分有有限极限，能否断定 $f$ 在 $[1,\infty)$ 上 Lebesgue 可积？
+**广义积分.** 在每个有限区间 $[1,R]$ 上，$f(x)=\sin x/x$ 连续，因而两种积分相等。令 $R\to\infty$，若广义 Riemann 积分收敛，能否断定 $f$ 在 $[1,\infty)$ 上 Lebesgue 可积？
 
 分部积分得
 
@@ -167,9 +180,9 @@ $$
 \end{aligned}
 $$
 
-当 $R\to\infty$ 时，$\cos R/R$ 趋于零。末项的被积函数满足 $|\cos x|/x^2\le1/x^2$，所以末项的积分绝对收敛。由此可知，原来的广义 Riemann 积分收敛。
+当 $R\to\infty$ 时，$\cos R/R$ 趋于零。由于 $|\cos x|/x^2\le1/x^2$，右边最后一个积分绝对收敛。因此原来的广义 Riemann 积分收敛。
 
-要判断 Lebesgue 可积性，还得分别考察正部和负部。由于 $\sin x$ 每隔半个周期变号，我们可以按半周期估计积分。对每个整数 $k\ge1$，有
+相邻两个半周期内，$\sin x$ 的符号相反，积分可以部分抵消。要判断 Lebesgue 可积性，还得把正部和负部分开来看。对每个整数 $k\ge1$，有
 
 $$
 \int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\,dx
@@ -178,11 +191,11 @@ $$
 
 这一段上 $1/x$ 的最小值是 $1/((k+1)\pi)$，而 $|\sin x|$ 的积分是 $2$。当 $k$ 为偶数时，左边是 $f$ 的正部在这一段上的积分。当 $k$ 为奇数时，左边是负部的积分。
 
-按奇偶分组后，两组下界各自求和都发散。相邻两段上的积分可以部分抵消，但正部和负部的积分各为 $+\infty$，无法相减。因此 $f$ 在 $[1,\infty)$ 上并不 Lebesgue 可积。
+对奇数 $k=2j-1$，右边就是 $1/(j\pi)$。这些下界的和是调和级数的 $1/\pi$ 倍，因而发散。每个偶数 $k$ 对应的下界又大于紧随其后的奇数 $k+1$ 对应的下界，所以偶数项的和也发散。于是正部和负部的积分都是 $+\infty$，不能相减。广义积分虽收敛，按 Lebesgue 积分的定义，$f$ 在 $[1,\infty)$ 上仍不可积。
 
 ## 性质
 
-**两种定义的一致性.** 若 $f$ 本身是非负简单函数，按水平集求和与取上确界会得到相同的结果。任取 $s\in\mathcal S_f$，将 $s$ 的每个水平集与 $f$ 的每个水平集相交。所得的每一块上，两个函数都取常值。由测度的有限可加性，按照这个更细的划分求和，两者的积分都不变。逐项比较得 $\int s\,d\mu\le\int f\,d\mu$，而取 $s=f$ 就能达到这个上界。
+**简单函数的积分与上确界.** 若 $f$ 本身是非负简单函数，按水平集求和与取上确界会得到相同的结果。任取 $s\in\mathcal S_f$，将 $s$ 的每个水平集与 $f$ 的每个水平集相交。在所得的每一块上，两个函数都取常值。由测度的有限可加性，按照这个更细的划分求和，两者的积分都不变。逐项比较得 $\int s\,d\mu\le\int f\,d\mu$，而取 $s=f$ 就能达到这个上界。
 
 **单调逼近.** 对一般的非负可测函数 $f$，计算积分时也不必逐一比较所有简单函数。取一列逐点递增到 $f$ 的非负简单函数 $s_n$，由[[convergence-theorems-of-integration|单调收敛定理]]可得
 
@@ -190,7 +203,9 @@ $$
 \int_X f\,d\mu=\lim_{n\to\infty}\int_X s_n\,d\mu.
 $$
 
-回到开头的抛物线。从原来的三档出发，每次都把各档二等分，仍用各档的左端点作近似高度。记经过 $n$ 次二等分后得到的简单函数为 $s_n$。每次细分都保留原来的分点，所以近似高度不会降低。最宽的一档宽 $7/2^n$，因此每一点的高度误差都不超过 $7/2^n$。整个区间长 $8$，故
+回到开头的抛物线。把图中的简单函数记作 $s_0$。从原来的三档出发，每次把各档二等分，仍用左端点作近似高度。这样做 $n$ 次，得到简单函数 $s_n$。
+
+每次细分都保留原来的分点，所以近似高度不会降低。原来三档的宽度分别是 $7,5,4$，细分 $n$ 次后，最宽的一档宽 $7/2^n$。由于每档都用左端点作近似高度，各点的高度误差都不超过 $7/2^n$。整个区间长 $8$，故
 
 $$
 0\le\int_0^8(f-s_n)\,dx\le\frac{56}{2^n}.
@@ -199,8 +214,20 @@ $$
 右边趋于零，所以从 $62$ 开始的这些面积下界逐步逼近抛物线下的面积。由于 $f$ 连续，可以用 Riemann 积分算出这个极限
 
 $$
-\int_0^8 x(8-x)\,dx=\frac{256}{3}.
+\begin{aligned}
+\int_0^8 x(8-x)\,dx
+&=\left[4x^2-\frac{x^3}{3}\right]_0^8\\
+&=\frac{256}{3}.
+\end{aligned}
 $$
+
+上半幅图里每个矩形的底长都是 $1$，相应的中点和为
+
+$$
+\sum_{k=0}^7 f\left(k+\frac12\right)=86.
+$$
+
+这个中点和比实际面积大 $2/3$。
 
 **线性与估计.** 对实值可积函数 $f,g$ 和实数 $a,b$，函数 $af+bg$ 也可积，且
 
@@ -222,11 +249,11 @@ $$
 
 若积分为零，则每个 $A_n$ 都是零测集，因而 $\{f>0\}=\bigcup_{n\ge1}A_n$ 也是零测集。反过来，若 $f$ 几乎处处为零，则每个满足 $0\le s\le f$ 的简单函数也几乎处处为零。它们的积分都为零，上确界也为零。
 
-允许变号后，$f(x)=x$ 在 $[-1,1]$ 上的积分是零，函数却只在原点取零。要由积分判断两个实值可测函数 $f,g$ 是否几乎处处相等，可以对非负函数 $|f-g|^2$ 用上述判据。
+对于变号函数，积分为零就未必能推出函数几乎处处为零。例如，$f(x)=x$ 在 $[-1,1]$ 上的积分是零，函数却只在原点取零。要由积分判断两个实值可测函数 $f,g$ 是否几乎处处相等，可以对非负函数 $|f-g|^2$ 用上述判据。
 
 ## 关联
 
-**积分所用的测度.** 改动一点的函数值会改变积分吗？在 $[0,1]$ 上，把零函数在原点的值改为 $1$，得到 $h=\mathbf1_{\{0\}}$。用 Lebesgue 测度 $\lambda$ 和集中在原点的 Dirac 测度 $\delta_0$ 分别积分，得到
+**积分所用的测度.** 只在一个点上改变函数值，积分会变吗？在 $[0,1]$ 上，把零函数在原点的值改为 $1$，得到 $h=\mathbf1_{\{0\}}$。用 Lebesgue 测度 $\lambda$ 和集中在原点的 Dirac 测度 $\delta_0$ 分别积分，得到
 
 $$
 \int h\,d\lambda=0,\qquad \int h\,d\delta_0=1.
@@ -234,7 +261,7 @@ $$
 
 单点集 $\{0\}$ 对 $\lambda$ 是零测集，对 $\delta_0$ 却有测度 $1$。一般地，给定测度后，若实值可测函数与某个实值可积函数几乎处处相等，它也可积，且两者的积分相同。
 
-在正整数集上取计数测度 $\nu$，每个点的测度都是 $1$。对非负函数 $f$，积分就给出级数
+在正整数集上取计数测度 $\nu$，每个点的测度都是 $1$。于是对非负实值函数 $f$，在 $\{1,\ldots,n\}$ 上积分就得到前 $n$ 项的和。令 $n\to\infty$，由单调收敛定理得
 
 $$
 \int_{\mathbb N_{>0}}f\,d\nu=\sum_{k=1}^{\infty}f(k).
@@ -246,7 +273,7 @@ $$
 \mathbb E[Y]=\int_\Omega Y\,dP.
 $$
 
-再设 $Y$ 平方可积，给定子 $\sigma$-代数 $\mathcal G\subseteq\mathcal F$。若只能利用 $\mathcal G$ 中的信息来估计 $Y$，可以在所有 $\mathcal G$-可测的实值平方可积随机变量 $Z$ 中，寻找使下列均方误差最小的一个
+再设 $Y$ 平方可积。若只能利用子 $\sigma$-代数 $\mathcal G\subseteq\mathcal F$ 中的信息来估计 $Y$，就要把估计量 $Z$ 限定为 $\mathcal G$-可测的随机变量。在所有这样的实值平方可积随机变量中，哪一个能使下列均方误差最小？
 
 $$
 \mathbb E[(Y-Z)^2]=\|Y-Z\|_2^2.
@@ -266,7 +293,7 @@ $$
 
 若一列连续函数在均方意义下收敛，能否把极限选成连续函数？
 
-取 $f(0)=0$，在 $0<x\le1$ 上令 $f(x)=x^{-1/3}$。对每个正整数 $n$，把曲线超过高度 $n$ 的部分截平，并在原点也取值 $n$，得到连续函数
+取 $f(0)=0$，在 $0<x\le1$ 上令 $f(x)=x^{-1/3}$。对每个正整数 $n$，把曲线超过高度 $n$ 的部分截平。解 $x^{-1/3}=n$ 得到截断点 $x=n^{-3}$。令近似函数在 $x=0$ 处也取值 $n$，就得到连续函数
 
 $$
 f_n(x)=
@@ -276,10 +303,10 @@ x^{-1/3},&n^{-3}<x\le1.
 \end{cases}
 $$
 
-![原函数在原点取零，但从右侧趋近原点时无界。近似函数在原点取 2，保持这个高度直到横坐标 1/8，随后与原曲线重合。](#fig-2)
+![当 x 从右侧趋于 0 时，f(x) 趋于正无穷，但 f(0)=0。近似函数从 x=0 到 x=1/8 恒为 2，随后与 f 的图像重合。](#fig-2)
 *取 $n=2$。纵轴上的两个实心点表示 $f(0)$ 和 $f_2(0)$。从 $x=1/8$ 起两条曲线重合。*
 
-由 $\int_0^1 x^{-2/3}\,dx=3$ 知 $f\in L^2$。一般地，解 $x^{-1/3}=n$ 得到截断点 $x=n^{-3}$。在它右侧，$f_n$ 与 $f$ 相同，而单点集 $\{0\}$ 的测度为零，所以误差积分只需计算 $(0,n^{-3})$ 上的部分。展开平方得
+由 $\int_0^1 x^{-2/3}\,dx=3$ 知 $f\in L^2$。在 $[n^{-3},1]$ 上，$f_n$ 与 $f$ 相同，而单点集 $\{0\}$ 的测度为零，所以计算均方误差时只需考虑 $(0,n^{-3})$。展开平方并逐项积分得
 
 $$
 \begin{aligned}
@@ -302,30 +329,42 @@ $$
 
 # Lebesgue integral
 
-To form a Riemann sum, we divide the interval into pieces and choose a point in each piece. The function value at that point gives the height of the corresponding rectangle. To estimate the **Lebesgue integral** of a nonnegative function from below, we can group the function values into intervals and round each value down to the left endpoint of its interval.
+Let $f$ be a measurable function on a compact interval and suppose $0\le f\le M$ for some $M>0$. To estimate the **Lebesgue integral** of $f$ from below, partition $[0,M]$ into finitely many intervals. Assign each interior division point to the interval on its right and include $M$ in the last interval.
 
-On $[0,8]$ take the function
+At each point $x$, use the left endpoint of the interval containing $f(x)$ as the approximate height. Since $f$ is measurable, each interval has a measurable preimage. Multiply the height for each interval by the total length of its preimage and add the products to get a lower bound for the area under the graph.
+
+A Riemann sum starts with a partition of the domain. To compare the two methods, consider the parabola given on $[0,8]$ by
 
 $$
 f(x)=x(8-x)=16-(x-4)^2.
 $$
 
-It attains its maximum of $16$ at $x=4$. Divide the range into three intervals,
+It attains its maximum of $16$ at $x=4$. To form the Riemann sum in the upper plot, divide $[0,8]$ into eight equal subintervals and take the value of $f$ at each midpoint as the height of the corresponding rectangle. In the lower plot we divide the range $[0,16]$ into three intervals,
 
 $$
 [0,7),\qquad [7,12),\qquad [12,16].
 $$
 
 ![The upper plot uses the function value at the midpoint of each subinterval. In the lower plot dashed lines mark heights 7 and 12. Two segments on the horizontal axis run from 1 to 2 and from 6 to 7.](#fig-1)
-*The upper plot uses the midpoint of each subinterval. In the lower plot, the two highlighted segments on the horizontal axis form the preimage of the middle interval. Filled dots mark included endpoints and open circles mark excluded endpoints.*
+*Parts of the rectangles in the upper plot extend above the curve. In the lower plot all the rectangles lie below it. The two highlighted segments correspond to the middle interval in the range. Filled dots mark included endpoints and open circles mark excluded endpoints.*
 
-From the equation of the parabola, $f(x)\ge7$ precisely on $[1,7]$ and $f(x)\ge12$ precisely on $[2,6]$. Removing the second interval from the first gives the preimage of the middle interval,
+Why does the middle interval give two segments? Since $f(x)=16-(x-4)^2$, we have
+
+$$
+\begin{aligned}
+7\le f(x)<12
+&\iff 4<(x-4)^2\le9\\
+&\iff 2<|x-4|\le3.
+\end{aligned}
+$$
+
+The preimage of the middle interval therefore has one piece on each side of $4$,
 
 $$
 E=[1,2)\cup(6,7].
 $$
 
-Both pieces have the same approximate height $7$, so we can add their lengths. The top interval has preimage $[2,6]$, of length $4$. The lowest interval contributes nothing because its left endpoint is zero. The resulting [[measurable-function|simple function]] $s$ has integral
+Both pieces contribute at height $7$, so we can use their combined length of $2$. The top interval has preimage $[2,6]$, of length $4$. The lowest interval contributes nothing because its left endpoint is zero. The resulting [[measurable-function|simple function]] $s$ has integral
 
 $$
 \int_0^8 s(x)\,dx=7\cdot2+12\cdot4=62.
@@ -333,7 +372,7 @@ $$
 
 Since $s\le f$, this sum is a lower bound for the area under the parabola. How far can we raise that bound by using finer subdivisions?
 
-The Lebesgue integral is the supremum of the integrals of all nonnegative simple functions bounded above by $f$. To integrate each simple function, we need only its distinct values and the lengths of the corresponding level sets. Replacing length by a measure gives an integral on any measure space.
+Each such partition gives a nonnegative simple function below $f$. To define the Lebesgue integral, we consider all simple functions $s$ with $0\le s\le f$ and take the supremum of their integrals. To integrate any one of them, we need only its distinct values and the lengths of the corresponding level sets. Replacing length by a measure gives an integral on any measure space.
 
 ## Definition
 
@@ -395,7 +434,7 @@ Every nontrivial subinterval contains both rational and irrational points, so th
 
 In general, a bounded real-valued function on a compact interval is Riemann integrable if and only if its set of discontinuities has measure zero. In that case it is also Lebesgue integrable, and the two integrals agree.
 
-**An improper integral.** The function $f(x)=\sin x/x$ is continuous on each finite interval $[1,R]$, so its two integrals there agree. If the integrals have a finite limit as $R$ tends to infinity, must $f$ be Lebesgue integrable on $[1,\infty)$?
+**An improper integral.** The function $f(x)=\sin x/x$ is continuous on each finite interval $[1,R]$, so its Riemann and Lebesgue integrals there agree. If the improper Riemann integral converges as $R\to\infty$, must $f$ be Lebesgue integrable on $[1,\infty)$?
 
 Integration by parts gives
 
@@ -409,7 +448,7 @@ $$
 
 As $R$ tends to infinity, $\cos R/R$ tends to zero and the last integral converges absolutely because $|\cos x|/x^2\le 1/x^2$. Hence the original improper Riemann integral converges.
 
-To test Lebesgue integrability, consider the positive and negative parts separately. Since $\sin x$ changes sign every half-period, we estimate the integral over each half-period. For every integer $k\ge1$,
+Since $\sin x$ changes sign every half-period, the contributions from successive half-periods can partially cancel. To test Lebesgue integrability, we need to consider the positive and negative parts separately. For every integer $k\ge1$,
 
 $$
 \int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\,dx
@@ -418,11 +457,11 @@ $$
 
 Indeed, $1/x$ has minimum $1/((k+1)\pi)$ on this interval and $|\sin x|$ has integral $2$ there. For even $k$ the left side is the integral of the positive part of $f$ over this interval. For odd $k$ it is the integral of the negative part.
 
-The lower bounds for even and odd $k$ each have a divergent sum. Successive half-periods allow some cancellation, but both parts have infinite integral and we cannot subtract them. Thus $f$ is not Lebesgue integrable on $[1,\infty)$.
+For odd $k=2j-1$, the lower bound is $1/(j\pi)$. Summing these bounds gives $1/\pi$ times the harmonic series, which diverges. For each even $k$, the bound is larger than the one for the next odd integer $k+1$, so the sum over even $k$ also diverges. Both parts have infinite integral, and their difference is undefined. Thus the improper integral converges even though $f$ is not Lebesgue integrable on $[1,\infty)$.
 
 ## Properties
 
-**Consistency of the definitions.** When $f$ is a nonnegative simple function, summing over its level sets gives the same result as taking the supremum. To see this, take $s\in\mathcal S_f$ and intersect the level sets of $s$ with those of $f$. Both functions are constant on each piece of the resulting partition. Finite additivity of the measure leaves each integral unchanged under this refinement. Comparing the terms gives $\int s\,d\mu\le\int f\,d\mu$, and the supremum is attained at $s=f$.
+**Level sets and the supremum.** When $f$ is a nonnegative simple function, summing over its level sets gives the same result as taking the supremum. To see this, take $s\in\mathcal S_f$ and intersect the level sets of $s$ with those of $f$. Both functions are constant on each piece of the resulting partition. Finite additivity of the measure leaves each integral unchanged under this refinement. Comparing the terms gives $\int s\,d\mu\le\int f\,d\mu$, and the supremum is attained at $s=f$.
 
 **Approximation from below.** For a general nonnegative measurable function $f$, the definition considers every nonnegative simple function bounded above by $f$, but one sequence suffices for computation. If nonnegative simple functions $s_n$ increase pointwise to $f$, the [[convergence-theorems-of-integration|monotone convergence theorem]] gives
 
@@ -430,7 +469,9 @@ $$
 \int_X f\,d\mu=\lim_{n\to\infty}\int_X s_n\,d\mu.
 $$
 
-For instance, bisect each of the three intervals in the range of the opening example and continue bisecting. After $n$ rounds, use the left endpoints as before to obtain $s_n$. Each old endpoint remains available, so the approximation never decreases. The widest interval has width $7/2^n$, so the error in height is at most $7/2^n$ at every point. The domain has length $8$, hence
+Return to the parabola and write $s_0$ for the simple function in the lower plot. Starting with the original three intervals in the range, bisect each interval at every step. After $n$ steps, use the left endpoints of the resulting intervals as the heights of $s_n$.
+
+Each subdivision retains all previous endpoints, so the approximation never decreases. The original widths were $7,5,4$. After $n$ rounds the widest interval has width $7/2^n$, which bounds the error in height at every point. Since the domain has length $8$,
 
 $$
 0\le\int_0^8(f-s_n)\,dx\le\frac{56}{2^n}.
@@ -439,8 +480,20 @@ $$
 The error tends to zero, so the lower bounds, starting at $62$, converge to the area under the parabola. Since $f$ is continuous, we can evaluate this limit using the Riemann integral,
 
 $$
-\int_0^8 x(8-x)\,dx=\frac{256}{3}.
+\begin{aligned}
+\int_0^8 x(8-x)\,dx
+&=\left[4x^2-\frac{x^3}{3}\right]_0^8\\
+&=\frac{256}{3}.
+\end{aligned}
 $$
+
+The rectangles in the upper plot all have width $1$. Their midpoint sum is
+
+$$
+\sum_{k=0}^7 f\left(k+\frac12\right)=86,
+$$
+
+an overestimate of $2/3$.
 
 **Linearity and bounds.** If $f,g$ are integrable real-valued functions and $a,b$ are real, then $af+bg$ is integrable and
 
@@ -466,7 +519,7 @@ The conclusion can fail for functions of both signs. On $[-1,1]$ the function $f
 
 ## Connections
 
-**Changing the measure.** Does changing one value of a function affect its integral? Start with the zero function on $[0,1]$ and change its value at the origin to $1$. This gives $h=\mathbf1_{\{0\}}$. Integrating with respect to Lebesgue measure $\lambda$ and the Dirac measure $\delta_0$ at the origin gives
+**Changing the measure.** Does changing the value of a function at a single point affect its integral? Start with the zero function on $[0,1]$ and change its value at the origin to $1$. This gives $h=\mathbf1_{\{0\}}$. Integrating with respect to Lebesgue measure $\lambda$ and the Dirac measure $\delta_0$ at the origin gives
 
 $$
 \int h\,d\lambda=0,\qquad \int h\,d\delta_0=1.
@@ -474,7 +527,7 @@ $$
 
 The singleton $\{0\}$ is null for $\lambda$ but has measure $1$ for $\delta_0$. More generally, for a fixed measure, a measurable real-valued function that agrees almost everywhere with an integrable real-valued function is itself integrable and has the same integral.
 
-Counting measure $\nu$ on the positive integers gives every point measure $1$. For a nonnegative function $f$ the integral is the series
+Counting measure $\nu$ assigns mass $1$ to each positive integer. Integrating a nonnegative real-valued function $f$ over $\{1,\ldots,n\}$ therefore gives the sum of its first $n$ values. Letting $n\to\infty$ and applying the monotone convergence theorem gives
 
 $$
 \int_{\mathbb N_{>0}} f\,d\nu=\sum_{k=1}^{\infty}f(k).
@@ -506,7 +559,7 @@ $$
 
 If a sequence of continuous functions converges in mean square, must the limit have a continuous representative?
 
-Let $f(0)=0$ and $f(x)=x^{-1/3}$ for $0<x\le1$. For each positive integer $n$, cap the curve at height $n$ and assign the value $n$ at the origin to obtain a continuous function
+Let $f(0)=0$ and $f(x)=x^{-1/3}$ for $0<x\le1$. For each positive integer $n$, cap the curve at height $n$. Solving $x^{-1/3}=n$ gives the cutoff point $x=n^{-3}$. Setting the value at zero to $n$ as well gives the continuous function
 
 $$
 f_n(x)=
@@ -516,10 +569,10 @@ x^{-1/3},&n^{-3}<x\le1.
 \end{cases}
 $$
 
-![The original function is zero at the origin but unbounded to its right. The approximation starts at height 2, stays there up to x equal to 1/8, and then follows the original curve.](#fig-2)
+![As x approaches 0 from the right, f(x) tends to positive infinity, although f(0)=0. The approximation is constant at 2 from x=0 to x=1/8 and agrees with f thereafter.](#fig-2)
 *For $n=2$, the two filled dots on the vertical axis show $f(0)$ and $f_2(0)$. The curves agree from $x=1/8$ onwards.*
 
-Since $\int_0^1 x^{-2/3}\,dx=3$, we have $f\in L^2$. For general $n$, solving $x^{-1/3}=n$ gives the cutoff point $x=n^{-3}$. The two functions agree to the right of this point. The singleton $\{0\}$ has measure zero, so only $(0,n^{-3})$ contributes to the error. Expanding the square gives
+Since $\int_0^1 x^{-2/3}\,dx=3$, we have $f\in L^2$. The two functions agree on $[n^{-3},1]$. The singleton $\{0\}$ has measure zero, so only $(0,n^{-3})$ contributes to the mean-square error. Expanding the square and integrating term by term gives
 
 $$
 \begin{aligned}
@@ -543,10 +596,10 @@ Since $f_n$ converges in $L^2$, it is a Cauchy sequence in the norm $\|\cdot\|_2
 # 图源 / Figure sources
 
 ```tikz fig-1
-\begin{tikzpicture}[x=.76cm,y=.152cm,>=Stealth,font=\small,line join=round]
+\begin{tikzpicture}[x=.76cm,y=.16cm,>=Stealth,font=\large,line join=round]
   \definecolor{sea}{HTML}{176455}
   \definecolor{rust}{HTML}{92351D}
-  \foreach \ii/\offset in {1/0,2/-3.67} {
+  \foreach \ii/\offset in {1/0,2/-4.15} {
     \begin{scope}[yshift=\offset cm]
       \ifnum\ii=1
         \foreach \k in {0,...,7}{

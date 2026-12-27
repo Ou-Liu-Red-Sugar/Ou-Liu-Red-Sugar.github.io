@@ -1,0 +1,32 @@
+{{- $n := .n -}}
+{{- $zh := eq .lang "zh" -}}
+{{- $entry := .entry -}}
+{{- $codes := slice "cn" "hk" "us" "ifrs" -}}
+{{- $loc := dict
+  "7" (slice (slice 0 0 "CAS 14 · 9–10, 20, 23") (slice 2 23 "HKFRS 15 · 27, 73–76, 81–83") (slice 13 46 "ASC 606-10-32-36 to 32-38") (slice 1 0 "IFRS 15 · 27, 73–76, 81–83"))
+  "8" (slice (slice 0 0 "CAS 14 · 4, 14, 41") (slice 2 27 "HKFRS 15 · 31, 105–106") (slice 13 48 "ASC 606-10-45-2") (slice 1 0 "IFRS 15 · 31, 105–106"))
+  "9" (slice (slice 0 0 "CAS 14 · 41") (slice 2 27 "HKFRS 15 · 105–108") (slice 13 48 "ASC 606-10-45-3 to 45-4") (slice 1 0 "IFRS 15 · 105–108"))
+  "4" (slice (slice 0 0 "CAS 14 · 4–5, 9–17, 20–24") (slice 2 13 "HKFRS 15 · 9, 22–45, 47–86") (slice 3 2 "FASB · Topic 606, Steps 1–5") (slice 1 0 "IFRS 15 · 9, 22–45, 47–86"))
+  "5" (slice (slice 0 0 "CAS 14 · 32") (slice 2 38 "HKFRS 15 · B21–B25") (slice 13 60 "ASC 606-10-55-22 to 55-27") (slice 1 0 "IFRS 15 · B21–B25"))
+  "6" (slice (slice 0 0 "CAS 14 · 42") (slice 2 30 "HKFRS 15 · 120–122") (slice 13 52 "ASC 606-10-50-13 to 50-15") (slice 1 0 "IFRS 15 · 120–122"))
+  "10" (slice (slice 10 2 (cond $zh "财政部 · 运至指定地点" "Ministry of Finance · Delivery to destination")) (slice 2 87 "HKFRS 15 · BC116S") (slice 11 15 "ASC 606-10-25-18A") (slice 2 87 "IFRS 15 · BC116S (HKICPA)"))
+  "2" (slice (slice 0 0 "CAS 14 · 34") (slice 2 40 "HKFRS 15 · B34–B38") (slice 4 11 "ASC 606-10-55-36 to 55-40") (slice 1 0 "IFRS 15 · B34–B38"))
+-}}
+{{- with index $loc (string $n) -}}
+  {{- range $i, $slot := . -}}
+    {{- $work := index $entry.references (index $slot 0) -}}
+    {{- $pg := index $slot 1 -}}
+    <a class="rc-source" href="{{ $work.url }}{{ if $pg }}#page={{ $pg }}{{ end }}" data-standard="{{ index $codes $i }}"{{ if $i }} hidden{{ end }} rel="noopener" target="_blank">{{ index $slot 2 }} {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
+  {{- end -}}
+{{- end -}}
+{{- if eq $n 1 -}}
+  <a class="rc-source" target="_blank" rel="noopener" href="{{ (index $entry.references 0).url }}">CAS 14 · 11–12 {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
+{{- else if eq $n 3 -}}
+  <a class="rc-source" target="_blank" rel="noopener" href="{{ (index $entry.references 9).url }}">{{ if $zh }}HKICPA · 适用范围{{ else }}HKICPA · Eligibility{{ end }} {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
+  <a class="rc-source" target="_blank" rel="noopener" href="{{ (index $entry.references 8).url }}#page=43">SME-FRS (2005) · 11.2 {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
+{{- else if eq $n 8 -}}
+  <a class="rc-source" target="_blank" rel="noopener" href="{{ (index $entry.references 11).url }}#page=15" data-mode="fulfill" hidden>ASC 606-10-25-18B {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
+{{- else if eq $n 2 -}}
+  <a class="rc-source" target="_blank" rel="noopener" href="{{ (index $entry.references 5).url }}">AMZN · 2025 10-K {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
+  <a class="rc-source" target="_blank" rel="noopener" href="{{ (index $entry.references 6).url }}">BKNG · 2025 10-K {{ partial "notebook/icon.html" (dict "name" "arrow-up-right") }}</a>
+{{- end -}}

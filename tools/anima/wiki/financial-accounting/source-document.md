@@ -3,6 +3,7 @@ order = 19
 catalog_order = 578
 related = ["journal-entry", "reconciliation", "accounts-payable", "audit-opinion", "accounting-standards"]
 aliases = ["业务凭证", "原始单据"]
+keywords = ["三单匹配", "three-way match", "顺查", "逆查", "tracing", "vouching", "收货单"]
 passages = [
   { url = "/zh/accounting/source-documents-ledgers-trial-balance/#ac-03-posting-chain", order = 334 },
 ]
@@ -74,7 +75,7 @@ author = "国务院"
 title = "中华人民共和国增值税法实施条例"
 url = "https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html"
 lang = "zh"
-locators = [{ locator = "第十一、十二条，增值税扣税凭证和可抵扣的进项税额" }]
+locators = [{ locator = "第十一、十二、五十四条，扣税凭证、进项税额和施行日期" }]
 
 [[references]]
 author = "财政部、国家档案局"
@@ -123,32 +124,61 @@ author = "Internal Revenue Service"
 title = "Form W-9, Request for Taxpayer Identification Number and Certification"
 url = "https://www.irs.gov/pub/irs-pdf/fw9.pdf"
 lang = "en"
-locators = [{ locator = "Purpose of Form and Backup Withholding", page = 2 }]
+locators = [{ locator = "Purpose of Form and Backup Withholding", page = 2 }, { locator = "Exempt payees and payments", page = 3 }]
 +++
 
 # 原始凭证
 
-工厂在 2 月付清了一笔货款。财务人员从银行回单上能查到付给了谁、付了多少。可要查清这批货有多少是在去年年底前收到的，还得翻开仓库的收货单。
-
-回单和收货单都是这笔采购的**原始凭证**。一张记付款，一张记收货。如果工厂收货时就欠了供应商货款，这笔负债应该记在哪一年？
+一家内地工厂在 2 月付清了两批材料的货款。银行回单上列着收款人和两批货款的合计数 5,000 元。要查上年末工厂已经欠了供应商多少钱，还得看仓库的收货单。
 
 ## 定义
 
-**原始凭证**（source document）是在经济业务发生或完成时取得或填制的凭证，记录业务的内容、日期、数量或金额等。供应商开来的发票是外来原始凭证，仓库填写的收货单是自制原始凭证。
+**收货单和银行回单.**
 
-按中国《会计法》第十四条，会计人员须审核原始凭证，再据此和有关资料编制记账凭证。记账凭证列明这笔业务应记入哪些账户、各记多少。
+**原始凭证**（source document）是在经济业务发生或完成时取得或填制的单据，记录业务的内容、日期、数量或金额等。仓库填制的收货单是自制原始凭证，上面记着每批材料的验收日期和数量。银行出具的付款回单和供应商开来的发票则属于外来原始凭证。
+
+按中国《会计法》第十四条，会计人员须先审核原始凭证，再据此和有关资料编制记账凭证。记账凭证上的[[journal-entry|会计分录]]列明应借、应贷的科目和金额。
 
 ## 例子
 
-**分批收货.** 去年 12 月，这家内地工厂向供应商订购 100 件原材料，每件 50 元。合同约定，工厂每验收一批就取得这批材料的控制权，并承担相应的付款义务，货款在次年 2 月一次付清。以下金额不计增值税。
+**年末已验收的材料.**
 
-12 月 30 日，仓库验收 80 件，填了收货单 `R18`。到 12 月 31 日，工厂还没收到发票，也没付款。财务人员按实际验收数量和合同单价暂估第一批材料的成本，金额以元计。
+这家工厂在 2026 年 12 月订购了 100 件原材料，每件 50 元，不计增值税。合同约定，每验收一批材料，工厂就取得这批材料的控制权，也就欠下了这批货款。两批货款到次年 2 月才一起付。
+
+12 月 30 日，仓库在收货单 `R18` 上记下了当天验收的 80 件。到 12 月 31 日，供应商还没开发票。按[[accrual-accounting|权责发生制]]，工厂应在 12 月确认这批[[inventory|存货]]和相应的[[accounts-payable|应付账款]]。财务人员按验收数量和合同单价暂估入账，年末欠款为
 
 $$
-80\times50=4{,}000.
+80\times50=4{,}000\ \text{元}.
 $$
 
-财务人员据此填制第 56 号记账凭证，把收货单附在凭证后面。
+财务人员把这张收货单附在第 56 号记账凭证后，日后查账时就能对照验收日和入账日，核实这笔欠款是否记入了正确的[[accounting-period|会计期间]]。
+
+## 性质
+
+**发票上多出的 20 件.**
+
+次年 1 月 3 日，供应商按整张订单开来了发票。工厂在审批付款前，把发票上的单价同采购订单核对，再把发票上的数量同收货单核对。这种做法叫**三单匹配**（three-way match）。
+
+单价相符，可发票上有 100 件，收货单上只有 80 件。直到 1 月 5 日仓库验收了余下的 20 件，两张收货单的合计数量才与发票相符。第一批的货款已经记在了上年账上，1 月新增的应付账款就只有第二批的 1,000 元。到 2 月，工厂才把两批货款一起付清。
+
+## 关联
+
+**从收货单查到账簿.**
+
+如果一笔采购根本没入账，审计师从账上抽样就查不到它。要查有无漏记，可以从仓库抽取收货单，看看每张单据能否在[[subsidiary-ledger|应付账款明细账]]里找到相应的记录。
+
+![审计师从 12 月 30 日验收 80 件材料的收货单 R18 顺查到应付账款明细账，核对第 56 号凭证对应的 4,000 元采购有无漏记。逆查时从这笔记录追到收货单，检查采购是否确实发生。](#fig-1)
+*顺查（tracing）检验采购记录是否完整。逆查（vouching）检验账上所记的采购是否确实发生。*
+
+从收货单查起，还要看单据本身是否齐全。比如仓库交来的单据从 `R17` 跳到 `R19`，就要查明 `R18` 是作废了，还是收了货却没把单据送到财务部门。
+
+再回到那张 5,000 元的银行回单。要核实这笔钱是否结清了两批货款，可以向供应商索取对账单，逐笔与应付账款明细账[[reconciliation|核对]]，看双方把这笔付款冲抵了哪张发票。
+
+## 补充
+
+### 第 56 号记账凭证
+
+12 月末，工厂按暂估成本记录已验收的 80 件原材料。下列分录的金额以元计。
 
 $$
 \begin{array}{lrr}
@@ -159,112 +189,139 @@ $$
 \end{array}
 $$
 
-**三单匹配.** 今年 1 月 3 日，供应商按整批 100 件开来发票。工厂审批付款时，把发票上的单价同采购订单核对，再把发票上的数量同收货单核对，称为三单匹配（three-way match）。
+### 暂估冲回与发票入账
 
-单价相符，数量还差 20 件。等到 1 月 5 日仓库验收余货，工厂才收齐整批材料。假设工厂采用月初冲回暂估、收齐后按发票入账的做法，1 月份原材料和[[accounts-payable|应付账款]]因这笔采购各净增
+假设工厂在 1 月初冲回上月的暂估分录，收齐材料后再按发票全额入账。这笔采购使 1 月原材料和应付账款各净增加
 
 $$
-5{,}000-4{,}000=1{,}000\ \text{元}.
+100\times50-4{,}000=1{,}000\ \text{元}.
 $$
 
-若不冲回原来的暂估额，又按发票全额入账，第一批货就记了两遍。
+如果漏了冲回这一步，第一批货就记了两遍。2 月付清 5,000 元时，工厂借记应付账款，贷记银行存款。要是原来多记了 4,000 元，付款后账上就还挂着这笔并不存在的欠款。
 
-## 性质
+### 内地的增值税扣税凭证
 
-**顺查与逆查.** 如果审计师只从账上挑选交易，就选不到根本没有入账的采购。把第 56 号记账凭证和收货单放在一起看，两个方向的查法各能发现什么差错？
+工厂凭合同和收货单可以暂估材料成本。要抵扣进项税额，还得取得规定的增值税扣税凭证。自 2026 年 1 月 1 日起施行的《增值税法》第十六条及其实施条例第十一条列明了相关要求，扣税凭证包括增值税专用发票、海关进口增值税专用缴款书等。
 
-![从收货单 R18 顺查至应付账款明细账上的第 56 号凭证，检验采购记录的完整性。逆向从账上的第 56 号凭证追查收货单，检验已记录的采购是否发生。](#fig-1)
-*顺查（tracing）以实际收货为起点，逆查（vouching）以账上已有的采购记录为起点。*
+实务中常说的“四流合一”，指核对合同约定、货物交付、发票和款项收付是否相符。上述条文并未要求所有交易都备齐同样的四份单据。
 
-顺查时还要看收货单本身是否齐全。例如，仓库交来的单据从 `R17` 跳到 `R19`，就要查明 `R18` 是作废了，还是收了货却没把单据送到财务部门。
+### 单据来源与 Luckin Coffee 案
 
-**单据的来源.** 几张单据若来自同一套虚假记录，数字吻合也不足以证明交易发生。美国证券交易委员会（SEC）在 2020 年起诉 Luckin Coffee（美国存托股原代码 `LK`）时指称，至少从 2019 年 4 月到 2020 年 1 月，公司虚构了逾 3 亿美元的零售额，相关员工还虚增了逾 1.9 亿美元的费用、伪造运营数据库，并篡改会计记录和银行记录。
+几张单据即使金额相符，也可能都出自同一套虚假记录。核查销售时也会遇到这个问题。
 
-公司同意和解，对指控既未承认，也未否认。2021 年的法院判决列明 1.8 亿美元民事罚款，允许公司以重组方案下向证券持有人支付的符合条件的现金抵减。2022 年 2 月，SEC 向法院确认，这些付款已足额抵减罚款。
+2020 年，美国证券交易委员会（SEC）起诉 Luckin Coffee（美国存托股原 Nasdaq 代码 `LK`），指称公司至少从 2019 年 4 月至 2020 年 1 月虚构了逾 3 亿美元的零售额。SEC 还指称，部分员工为掩盖造假行为，虚增了逾 1.9 亿美元的费用，伪造了运营数据库，篡改了会计记录和银行记录。
 
-**凭证与进项税额.** 回到工厂的采购。工厂可以凭合同和收货单暂估购料成本。要抵扣进项税额，光有这两份资料还不够。自 2026 年 1 月 1 日起施行的《增值税法》第十六条和实施条例第十一条规定了抵扣所需的凭证，包括增值税专用发票、海关进口增值税专用缴款书等。实务中常说的“四流合一”，是核对合同、货物、发票和资金往来的一种说法。上述条文没有规定所有交易都要有同样的四份单据。
+公司同意和解，对指控既未承认，也未否认。2021 年的法院判决列明了 1.8 亿美元的民事罚款。公司按重组方案向证券持有人支付的现金，符合判决规定的条件就可以抵减罚款。2022 年 2 月，SEC 向法院确认，这些付款已足额抵减罚款。
 
-**付款申报.** 美国企业向供应商付款时，还可能需要对方的税务资料。美国收款人通常用 `Form W-9` 提供纳税人识别号。对于须申报且收款人不享受豁免的特定付款，未按要求提供号码可能触发 24% 的备用预扣税。
+### 美国的付款申报与预扣税
 
-**凭证保管.** 同一份资料可能兼有会计和税务用途。比较保管期限时，还要看从哪一天起算。
+美国企业为申报某些付款，还要向供应商索取税务资料。美国收款人通常用 `Form W-9` 提供纳税人识别号。如果收款人不享受豁免，又未按要求提供号码，付款方就可能需要从某些应申报款项中预扣 24%（backup withholding）。
 
-- **中国内地.** 企业的原始凭证、记账凭证和总账从会计年度终了后的第一天起至少保管 30 年。单独归档的银行对账单至少保管 10 年。以电子会计凭证的打印件报销、入账、归档，还要同时保存相应的电子凭证。涉及未结清债权债务的凭证即使期满也须保留到相关事项完结。
-- **中国香港.** 《公司条例》第 377 条要求公司将有关会计记录保存七年，从最后一笔记录或事项所属财政年度结束后起算。《税务条例》第 51C 条下，一般业务记录要从有关交易完成后至少保存七年。
+### 内地、香港和美国的保管期限
+
+同一份资料可能兼有会计和税务用途。比较保管期限时，还要看从哪一天起算。
+
+- **中国内地.** 企业的原始凭证、记账凭证和[[general-ledger|总账]]从会计年度终了后的第一天起至少保管 30 年。单独归档的银行对账单至少保管 10 年。以电子会计凭证的打印件报销、入账、归档，还要同时保存相应的电子凭证。涉及未结清债权债务或其他未了事项的凭证即使期满也须保留到相关事项完结。
+- **中国香港.** 《公司条例》第 377 条要求公司保存有关会计记录七年，从最后一笔记录或事项所属财政年度结束后起算。《税务条例》第 51C 条要求一般业务记录从有关交易完成后至少保存七年。
 - **美国.** 联邦所得税申报资料通常从提交申报表之日起保留三年，提前申报的按到期日算。就坏账申请扣除的相关资料须保留七年。
-
-## 关联
-
-按记账凭证编号可以查回[[journal-entry|会计分录]]及所附原始凭证。要核对付款后还欠多少，可以向供应商取得往来对账单，与本企业的应付账款明细账[[reconciliation|对账]]。
 
 # source document
 
-A factory pays a supplier in full in February. The bank's payment receipt shows the payee and the amount. To find out how many units arrived before year-end, the accountant needs the warehouse receiving report.
-
-Both are **source documents** for the purchase. One records payment and the other records receipt of the goods. If the factory incurred a liability when the goods arrived, which year should the accountant record it in?
+In February a factory in mainland China pays RMB 5,000 for two deliveries of materials. The bank’s payment confirmation shows the total for both. To find out how much the factory already owed at the end of December, the accountant turns to the warehouse receiving reports.
 
 ## Definition
 
-A **source document** is a record obtained or prepared when a transaction takes place. It documents details such as the date, items, quantities or amounts involved. Supplier invoices come from outside the business. A receiving report is prepared internally.
+**Receiving reports and payment records.**
 
-Under Article 14 of China's Accounting Law, accountants review the source documents and use them with other relevant material to prepare an accounting voucher. The voucher identifies the accounts and amounts to record.
+A **source document** is a record prepared or obtained when a transaction takes place. It shows details such as the date, items, quantities or amounts involved. The warehouse prepares a receiving report for each delivery, recording the date and quantity accepted. The bank’s payment confirmation and the supplier’s invoice come from outside the business.
+
+Article 14 of China's Accounting Law requires the accounting department and its staff to review source documents. The accountant uses the reviewed documents and other relevant information to prepare a journal voucher. It sets out the [[journal-entry|journal entry]], including the accounts to debit and credit and the amounts.
 
 ## Examples
 
-**A delivery in two batches.** The factory, based in mainland China, orders 100 components at RMB 50 each in December. Under the contract, acceptance of each batch gives the factory control of the components and obliges it to pay for them. The full amount falls due in February. The figures exclude value added tax (VAT).
+**Materials accepted by year-end.**
 
-On 30 December the warehouse accepts 80 units and issues receiving report `R18`. By 31 December the factory has neither received an invoice nor paid for the goods. It estimates the cost of the first batch from the quantity accepted and the contract price, in yuan.
+In December 2026 the factory orders 100 units of raw material at RMB 50 each, excluding value added tax (VAT). Under the contract, the factory gains control of each batch and incurs a liability as soon as it accepts the goods. Payment for both deliveries is due in February.
+
+On 30 December the warehouse accepts 80 units and issues receiving report `R18`. By 31 December the supplier has yet to issue an invoice. Under [[accrual-accounting|accrual accounting]], the factory recognizes the [[inventory|inventory]] and the corresponding [[accounts-payable|payable]] in December. The accountant uses the quantity accepted and the contract price to estimate the amount owed at year-end.
 
 $$
-80\times50=4{,}000.
+80\times50=4{,}000\ \text{yuan}.
 $$
 
-The accountant prepares voucher 56 for the following entry and attaches the receiving report.
+The accountant attaches the receiving report to journal voucher 56. Comparing the acceptance date on the report with the entry date on the voucher shows whether the factory recorded the purchase in the correct [[accounting-period|accounting period]].
+
+## Properties
+
+**The 20-unit discrepancy.**
+
+On 3 January the supplier sends an invoice for the entire order. Before approving payment, the factory checks the invoice price against the purchase order and the invoiced quantity against the receiving reports. This is a **three-way match**.
+
+The price agrees, but the invoice covers 100 units and the receiving report shows only 80. On 5 January the warehouse accepts the remaining 20 units. The two reports together now account for the full quantity invoiced. The factory has already recorded the first delivery in December, so the payable grows by just RMB 1,000 in January. The factory pays for both deliveries in February.
+
+## Connections
+
+**From the warehouse to the ledger.**
+
+A sample drawn from the ledger cannot include a purchase that was never recorded. To look for omissions, the auditor can start with a sample of receiving reports and trace them to the accounts payable [[subsidiary-ledger|subsidiary ledger]].
+
+![The auditor traces receiving report R18 for the 80 units accepted on 30 December to the RMB 4,000 entry under voucher 56 in the payables ledger to test completeness. To test occurrence, the auditor works back from that entry to the receiving report.](#fig-1)
+*Tracing tests the completeness of purchase records. Vouching tests whether recorded purchases actually occurred.*
+
+Tracing also depends on the completeness of the receiving records. If the sequence jumps from `R17` to `R19`, was `R18` voided, or did the warehouse accept goods without sending the report to accounting?
+
+What about the RMB 5,000 payment in February? To check that it settled the bill for both deliveries, obtain a statement from the supplier and [[reconciliation|reconcile]] it to the supplier’s account in the payables ledger. Did both parties apply the payment to the same invoice?
+
+## Supplements
+
+### Journal voucher 56
+
+At the end of December the factory accrues the cost of the 80 units it has accepted. Amounts are in yuan.
 
 $$
 \small\begin{array}{lrr}
 \text{Account}&\text{Debit}&\text{Credit}\\
 \hline
 \text{Raw materials}&4{,}000&\\
-\text{Accrued payable}&&4{,}000
+\text{Accounts payable}&&4{,}000
 \end{array}
 $$
 
-**Three-way match.** On 3 January the supplier sends an invoice for all 100 units. Before approving payment the factory checks the invoice price against the purchase order and the invoiced quantity against the receiving reports.
+### Reversing the accrual and recording the invoice
 
-The price agrees but 20 units are still missing. The warehouse accepts them on 5 January. Suppose the factory reverses the accrual at the start of the month and books the full invoice once the order is complete. The net increase in January in both raw materials and [[accounts-payable|accounts payable]] from this purchase is
+Suppose the factory reverses the December accrual on 1 January and records the full invoice on 5 January. The net increase in both raw materials and accounts payable for this purchase in January is
 
 $$
-5{,}000-4{,}000=1{,}000\ \text{yuan}.
+100\times50-4{,}000=1{,}000\ \text{yuan}.
 $$
 
-Posting the full invoice without reversing the accrual would count the first batch twice.
+Skipping the reversal would count the first delivery twice. In February the factory debits accounts payable and credits its bank account for RMB 5,000. Without the reversal, the ledger would still show RMB 4,000 due even though the supplier had been paid in full.
 
-## Properties
+### Input VAT documentation in mainland China
 
-**Tracing and vouching.** A sample drawn from the ledger will never include a purchase missing from it. To test for omissions, the auditor needs a starting point outside the ledger.
+The factory's contract and receiving report support the accrual for materials. To claim an input VAT credit, the factory needs additional documentation. Under Article 16 of China's VAT Law and Article 11 of its implementing regulations, both effective 1 January 2026, qualifying documents include special VAT invoices and customs certificates of import VAT payment.
 
-![Tracing receiving report R18 to voucher 56 in the payables ledger tests completeness. Vouching the purchase recorded under voucher 56 back to the receiving report tests occurrence.](#fig-1)
-*Tracing starts with evidence that the goods arrived. Vouching starts with a purchase already recorded.*
+Businesses may check whether deliveries, invoices and payments agree with the contract. The two provisions do not prescribe an identical set of four documents for every purchase.
 
-Tracing also depends on the completeness of the receiving records. If the sequence jumps from `R17` to `R19`, was `R18` voided, or did the warehouse accept goods without sending the report to accounting?
+### Sources of evidence in the Luckin Coffee case
 
-**Sources of evidence.** Documents drawn from the same set of falsified records may agree even when there was no sale. In 2020 the US Securities and Exchange Commission (SEC) alleged that Luckin Coffee, whose American depositary shares formerly traded as `LK`, had fabricated more than USD 300 million in retail sales from at least April 2019 through January 2020. The SEC alleged that employees also inflated expenses by more than USD 190 million, created a false operations database and altered accounting and bank records.
+Documents drawn from the same set of falsified records may agree even when no transaction took place. The same risk arises when an auditor checks sales.
+
+In 2020 the US Securities and Exchange Commission (SEC) alleged that Luckin Coffee, whose American depositary shares formerly traded on Nasdaq as `LK`, had fabricated more than USD 300 million in retail sales from at least April 2019 through January 2020. The SEC alleged that employees had tried to conceal the fraud by inflating expenses by more than USD 190 million, creating a false operations database and altering accounting and bank records.
 
 The company settled without admitting or denying the allegations. The 2021 judgment allowed qualifying cash distributions to security holders under a restructuring plan to offset a USD 180 million civil penalty. In February 2022 the SEC notified the court that those distributions had fully satisfied the penalty.
 
-**Input VAT.** The factory's contract and receiving report support its accrual. They do not by themselves support an input VAT credit. Under Article 16 of China's VAT Law and Article 11 of its implementing regulations, effective 1 January 2026, prescribed evidence includes special VAT invoices and customs certificates of import VAT payment. Businesses may cross-check contracts, goods movements, invoices and payments. Those provisions do not prescribe an identical set of four documents for every purchase.
+### US reporting and backup withholding
 
-**Payment reporting.** A US business may need a supplier’s tax details to report payments. US payees generally furnish a taxpayer identification number on `Form W-9`. Failure to provide it when required can trigger 24% backup withholding on certain reportable payments to nonexempt payees.
+A business may need a supplier’s tax details to report payments. US payees generally furnish a taxpayer identification number on `Form W-9`. If a nonexempt payee fails to supply the number when required, the payer may have to withhold 24% of certain reportable payments. This is known as backup withholding.
 
-**Retention.** Accounting and tax rules may apply to the same records. Both the length of the period and its starting date matter.
+### Record retention in mainland China, Hong Kong and the US
 
-- **Mainland China.** Enterprises keep source documents, accounting vouchers and general ledgers for at least 30 years starting the day after the accounting year ends. The minimum for separately filed bank statements is 10 years. When using printouts of electronic accounting documents for reimbursement, recording and filing, retain the electronic originals too. Keep vouchers for outstanding debts or claims until the matter is resolved even if the minimum period has expired.
+Accounting and tax rules may apply to the same records. Both the length of the period and its starting date matter.
+
+- **Mainland China.** Enterprises keep source documents, journal vouchers and [[general-ledger|general ledgers]] for at least 30 years starting the day after the accounting year ends. The minimum for separately filed bank statements is 10 years. When using printouts of electronic accounting documents for reimbursement, recording and filing, retain the electronic originals too. Keep vouchers for outstanding debts, claims or other unresolved matters until they are resolved, even if the minimum period has expired.
 - **Hong Kong.** Section 377 of the Companies Ordinance requires a company to preserve the relevant accounting records for seven years after the end of the financial year to which the last entry or matter relates. Under section 51C of the Inland Revenue Ordinance, business records generally have to be kept for at least seven years after completion of the transaction.
 - **United States.** For federal income tax purposes, the usual period is three years from filing the return. Early returns count as filed on the due date. Records supporting a bad debt deduction claim must be kept for seven years.
-
-## Connections
-
-The voucher number links a [[journal-entry|journal entry]] to its supporting documents. To check the outstanding balance after payment, obtain a statement from the supplier and [[reconciliation|reconcile]] it to the supplier's account in the payables ledger.
 
 # 图源 / Figure sources
 

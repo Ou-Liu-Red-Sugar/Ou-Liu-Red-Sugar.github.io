@@ -1,0 +1,31 @@
+{{- /* Return the ordinary reader for earlier revisions and all other topics. */ -}}
+{{- $plan := dict -}}
+{{- if and (eq .slug "revenue-recognition") (eq (len (.entry.extra | default slice)) 15) -}}
+  {{- $headings := cond (eq .lang "zh")
+    (slice "引言" "运费归属" "年末的两张报表" "送货与云存储" "收入与收款")
+    (slice "Introduction" "The shipping charge" "Year-end balances" "Delivery and cloud storage" "Revenue and cash") -}}
+  {{- $plan = dict "view" "revenue" "basis" true "headings" $headings
+    "order" (slice (slice) (slice) (slice 10 11 12 13 7 9 6) (slice 14) (slice 3 8 4 5 1 0 2))
+    "anchors" (dict "10" "on-arrival") -}}
+{{- end -}}
+{{- if and (not $plan) (eq .entry.cat "financial-accounting") (not .entry.stub) -}}
+  {{- /* Four standalone bold labels opt an article in. Unconverted manuscripts
+         keep the ordinary reader. The labels belong to the bilingual source. */ -}}
+  {{- $marker := `^<p><strong>([^<>]+)\.</strong></p>` -}}
+  {{- $headings := slice "" -}}
+  {{- $body := slice (index (index .entry.body 0) .lang) -}}
+  {{- range $i, $part := .entry.body -}}
+    {{- if $i -}}
+      {{- $text := index $part $.lang -}}
+      {{- with findRESubmatch $marker $text 1 -}}
+        {{- $headings = $headings | append (index (index . 0) 1 | htmlUnescape) -}}
+        {{- $body = $body | append (replaceRE $marker "" $text) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if eq (len $headings) 5 -}}
+    {{- $details := partial "wiki/accounting/sections.html" . -}}
+    {{- $plan = merge $details (dict "view" "article" "headings" $headings "body" $body) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $plan -}}

@@ -181,7 +181,9 @@ function setup(config, wiki) {
   dialog.querySelector('[data-copy-discussion-link]').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(selected.url);
-      status.textContent = t('已复制原文链接。', 'Passage link copied.');
+      status.textContent = config.wikiIndex
+        ? t('已复制反馈入口链接。', 'Feedback link copied.')
+        : t('已复制原文链接。', 'Passage link copied.');
     } catch {
       status.textContent = selected.url;
     }

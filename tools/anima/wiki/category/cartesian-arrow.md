@@ -3,6 +3,7 @@ order = 19
 catalog_order = 15
 related = ["cartesian-fibration", "cartesian-square", "pullback-category", "cocartesian-arrow", "total-category"]
 glossary = ["I:cartesian arrow"]
+tags = ["G5CF"]
 keywords = ["p-cartesian morphism", "拉回提升"]
 
 [[references]]
@@ -10,32 +11,42 @@ author = "Rune Haugseng"
 title = "Yet another introduction to ∞-categories"
 url = "https://runegha.folk.ntnu.no/naivecat_web.pdf"
 lang = "en"
-locators = [{page = 64, locator = "Definition 3.5.1, Remark 3.5.2"}]
+locators = [{page = 64, locator = "Definition 3.5.1, Remark 3.5.2 (dual)"}, {page = 65, locator = "Lemma 3.5.3 (dual)"}]
 +++
 
 # p-拉回态射
 
-设函子 $p\colon\mathcal E\to\mathcal B$ 把 $\alpha\colon x\to y$ 送到 $f\colon a\to b$。另有一条态射 $\beta\colon z\to y$。假设我们已经把 $p(\beta)$ 经由 $f$ 分解了，能否把这个分解提升到 $\mathcal E$ 中？
+设 $p\colon\mathcal E\to\mathcal B$ 是函子。固定态射 $\alpha\colon x\to y$，记 $f=p(\alpha)\colon a\to b$。现在任取一条也以 $y$ 为终点的态射 $\beta\colon z\to y$。若 $p(\beta)$ 经由 $f$ 分解，能否把这个分解提升到 $\mathcal E$ 中，使 $\beta$ 经由 $\alpha$ 分解？
 
-记 $c=p(z)$。下图中已给定 $g\colon c\to a$ 和同伦 $\eta\colon p(\beta)\simeq fg$，要找的是上方的虚线。
+记 $c=p(z)$。下图中，已知的分解由态射 $g\colon c\to a$ 和同伦 $\eta\colon p(\beta)\simeq fg$ 给出。我们要补出上方的虚线和使三角形交换的同伦。
 
 ![下方三角形由 g、f 和 p(β) 以及同伦 η 给出。上方三角形缺少从 z 到 x 的一边。](#fig-1)
 *虚线应位于 $g$ 上方。上方三角形的交换同伦还须与 $\eta$ 相容。*
 
-若对每个这样的分解，相容的提升都组成可缩生象，就称 $\alpha$ 为 **$p$-拉回态射**。
+若对每条 $\beta$ 和每个这样的分解，相容的提升都组成可缩生象，就称 $\alpha$ 为 **$p$-拉回态射**。
 
 ## 定义
 
-设 $p\colon\mathcal E\to\mathcal B$ 是函子，$\alpha\colon x\to y$ 是 $\mathcal E$ 中的态射，记 $f=p(\alpha)\colon a\to b$。给定 $z\in\mathcal E$，记 $c=p(z)$。若对每个 $z$，下图都是生象的[[cartesian-square|拉回方块]]，则称 $\alpha$ 为 **$p$-拉回态射**。
+设 $p\colon\mathcal E\to\mathcal B$ 是函子，$\alpha\colon x\to y$ 是 $\mathcal E$ 中的态射，记 $f=p(\alpha)\colon a\to b$。若对每个 $z\in\mathcal E$，下图都是生象的[[cartesian-square|拉回方块]]，则称 $\alpha$ 为 **$p$-拉回态射**。图中 $c=p(z)$。
 
 ![两条横向映射分别与 α 和 f 后复合，竖向映射由 p 诱导。](#fig-def)
 *函子 $p$ 与复合相容，给出方块的交换同伦。*
 
 ## 等价刻画
 
-右上角和左下角在右下角上的拉回有怎样的点？恰好是开头给定的三项数据 $(\beta,g,\eta)$。因此，定义要求从左上角到这个拉回的典范映射在每个 $(\beta,g,\eta)$ 处的[[fiber|纤维]]都可缩。
+要看出这个方块与开头的分解有什么关系，先考虑拉回
+$$
+P_z=\operatorname{Map}_{\mathcal E}(z,y)
+\times_{\operatorname{Map}_{\mathcal B}(c,b)}
+\operatorname{Map}_{\mathcal B}(c,a).
+$$
+$P_z$ 的一点恰好给出开头的三项数据 $(\beta,g,\eta)$。方块是拉回方块，当且仅当典范映射
+$$
+\operatorname{Map}_{\mathcal E}(z,x)\longrightarrow P_z
+$$
+是等价，也就是说，它在每个 $(\beta,g,\eta)$ 处的[[fiber|纤维]]都可缩。
 
-纤维中的一点给出 $\tilde g\colon z\to x$ 以及同伦
+这个纤维正是所有相容提升组成的生象。其中一点给出 $\tilde g\colon z\to x$ 以及同伦
 $$
 \lambda\colon\alpha\tilde g\simeq\beta,\qquad
 \mu\colon p(\tilde g)\simeq g.
@@ -54,30 +65,39 @@ $$
 p(\tilde g)=g,\qquad \alpha\tilde g=\beta.
 $$
 
-**取箭头的终点.** 取 $p=\operatorname{ev}_1\colon\operatorname{Fun}([1],\mathcal B)\to\mathcal B$。从 $r\colon X\to a$ 到 $s\colon Y\to b$ 的态射 $\alpha$ 是一个交换方块。
+**取箭头的终点.** 为什么称这种态射为拉回态射？考虑箭头范畴 $\mathcal E=\operatorname{Fun}([1],\mathcal B)$ 和取终点的函子 $p=\operatorname{ev}_1\colon\mathcal E\to\mathcal B$。从 $r\colon X\to a$ 到 $s\colon Y\to b$ 的态射 $\alpha$ 是一个交换方块。
 
 ![从 X 到 Y 的 u 和从 a 到 b 的 f 分别是上边和下边，竖向是 r 和 s。](#fig-square)
 *投影 $p$ 取出下边 $f$。态射 $\alpha$ 是 $p$-拉回态射当且仅当这个方块是拉回方块。*
 
-先设方块是拉回。给定 $t\colon Z\to c$ 和 $g\colon c\to a$，要把下边为 $fg$ 的外框经由 $\alpha$ 分解，需补出虚线 $w$。
+先设图中的方块是拉回方块。给定从 $t\colon Z\to c$ 到 $s$ 的交换方块，记其上边为 $v$，下边为 $h$。再给定 $g\colon c\to a$ 和同伦 $h\simeq fg$。现在要把外框经由 $\alpha$ 分解。
 
-![已知外框从 t 到 s，右方块是拉回，虚线 w 从 Z 指向 X。](#fig-test)
-*给定 $v$、$g$ 和同伦 $sv\simeq fgt$，由右方块的泛性质，$w$ 连同相容同伦的选法组成可缩生象。*
+![外框从 t 到 s，上边为 v，下边为 h。右方块是拉回，虚线 w 从 Z 指向 X。](#fig-test)
+*外框给出 $sv\simeq ht$。将 $h\simeq fg$ 与 $t$ 预复合，又有 $ht\simeq fgt$。因此 $v$ 和 $gt$ 给出右方块所需的锥。*
 
-反过来，若 $\alpha$ 是 $p$-拉回态射，在定义中取 $z=\operatorname{id}_Z$。从 $\operatorname{id}_Z$ 到 $r$ 作方块，一旦给出上边 $Z\to X$，下边连同交换同伦的选法就组成可缩生象。因此
+由右方块的泛性质，满足 $uw\simeq v$、$rw\simeq gt$ 的 $w\colon Z\to X$ 连同与外框相容的同伦组成可缩生象。这就补出了所需的左方块。
+
+反过来，设 $\alpha$ 是 $p$-拉回态射。要检验原方块是否为拉回，只需对每个 $Z$ 应用 $\operatorname{Map}_{\mathcal B}(Z,-)$。在箭头范畴中，这相当于取 $z=\operatorname{id}_Z$。事实上，在从 $\operatorname{id}_Z$ 到 $r$ 的方块中，一旦给定上边 $Z\to X$，下边连同交换同伦的选法就组成可缩生象。因此
 $$
 \operatorname{Map}_{\mathcal E}(\operatorname{id}_Z,r)
 \simeq\operatorname{Map}_{\mathcal B}(Z,X).
 $$
-对 $s$ 也一样。于是定义中的方块就是从 $Z$ 映入原方块所得的拉回方块。由于 $Z$ 任意，原方块也是拉回。
+对 $s$ 也一样。于是对 $z=\operatorname{id}_Z$，定义中的拉回方块恰好是对原方块应用 $\operatorname{Map}_{\mathcal B}(Z,-)$ 所得的方块。由于 $Z$ 任意，原方块也是拉回。
 
-**两种失败.** 在经典概形范畴中取 $a=b=Y=\operatorname{Spec}k$，其中 $k$ 是域，$f,s$ 都取恒等态射。要把恒等方块经由 $\alpha$ 分解，就要选 $X$ 的一个 $k$-点。若 $X=\varnothing$，无从选择。若 $X=\mathbb A^1_k$，则 $0$ 和 $1$ 就是两种不同的选择。
+**提升不存在或不唯一.** 设 $k$ 是域，$S=\operatorname{Spec}k$，$X$ 是 $k$-概形。在经典概形范畴中，取下图的外框为恒等方块。
+
+![外框的边都是 S 上的恒等态射。要经由右方块分解这个外框，须从 S 到 X 补出虚线 w。](#fig-fail)
+*从 $X$ 到 $S$ 的两条态射都是结构态射 $\pi$。左方块交换当且仅当 $w$ 是 $\pi$ 的截面。*
+
+这样的截面正是 $X$ 的 $k$-点。若 $X=\varnothing$，就没有这样的点。若 $X=\mathbb A^1_k$，则 $0$ 和 $1$ 就是两种不同的选择。
 
 ## 性质
 
-**拉回提升的唯一性.** 固定 $f\colon a\to b$ 和 $b$ 上方的 $y$。若 $x\to y$ 和 $x'\to y$ 都是 $f$ 上方的 $p$-拉回态射，就可以沿 $\operatorname{id}_a$ 把它们相互分解。再把分解复合起来，由于每条态射经自身分解的方式组成可缩生象，两个复合都同伦于恒等态射。故所得的比较是纤维 $\mathcal E_a$ 中的等价，连同相容同伦在内，所有这样的比较组成可缩生象。
+**拉回提升的唯一性.** 固定 $f\colon a\to b$ 和 $b$ 上方的 $y$。设 $\alpha\colon x\to y$ 和 $\alpha'\colon x'\to y$ 都是 $f$ 上方的 $p$-拉回态射。将 $\alpha$ 经由 $\alpha'$ 分解，得到纤维 $\mathcal E_a$ 中的态射 $u\colon x\to x'$ 及相容同伦 $\alpha'u\simeq\alpha$。交换两者的角色，得到 $v\colon x'\to x$ 及相容同伦 $\alpha v\simeq\alpha'$。
 
-**复合与消去.** 在 $\mathcal E$ 中取 $w\xrightarrow{\alpha}x\xrightarrow{\beta}y$。若 $\beta$ 是 $p$-拉回态射，把定义中的方块拼起来就得到下图。
+于是 $vu$ 和 $\mathrm{id}_x$ 都给出 $\alpha$ 经自身的分解。这样的分解组成可缩生象，故 $vu\simeq\mathrm{id}_x$。同理 $uv\simeq\mathrm{id}_{x'}$。因此 $u$ 是等价，所有这样的比较等价连同相容同伦组成可缩生象。
+
+**复合与消去.** 在 $\mathcal E$ 中取 $w\xrightarrow{\alpha}x\xrightarrow{\beta}y$。设 $\beta$ 是 $p$-拉回态射。对任意 $z\in\mathcal E$，记 $c=p(z)$，把定义中的两个方块拼起来。
 
 ![两个后复合方块沿中间的 p 拼在一起，右方块标为拉回。](#fig-2)
 *记 $p(w)=a'$、$p(x)=a$、$p(y)=b$。右方块是拉回，故左方块是拉回当且仅当外矩形是拉回。*
@@ -92,14 +112,14 @@ $$
 
 # cartesian arrow
 
-Let $p\colon\mathcal E\to\mathcal B$ take $\alpha\colon x\to y$ to $f\colon a\to b$. Given another morphism $\beta\colon z\to y$, suppose we have factored $p(\beta)$ through $f$. Can we lift this factorization to $\mathcal E$?
+Let $p\colon\mathcal E\to\mathcal B$ be a functor. Fix a morphism $\alpha\colon x\to y$ and write $f=p(\alpha)\colon a\to b$. Given another morphism $\beta\colon z\to y$, suppose we have factored $p(\beta)$ through $f$. Can we lift this factorization to one of $\beta$ through $\alpha$ in $\mathcal E$?
 
-Write $c=p(z)$. We are given $g\colon c\to a$ and a homotopy $\eta\colon p(\beta)\simeq fg$ in the lower triangle. We seek the dashed arrow above it.
+Write $c=p(z)$. The given factorization consists of a map $g\colon c\to a$ and a homotopy $\eta\colon p(\beta)\simeq fg$. We seek the dashed arrow and a homotopy making the upper triangle commute.
 
 ![The lower triangle consists of g, f and p(β) with a homotopy η. The side from z to x is missing in the upper triangle.](#fig-1)
 *The dashed arrow must lie over $g$. The homotopy making the upper triangle commute must agree with $\eta$ downstairs.*
 
-We call $\alpha$ **$p$-cartesian** if the anima of compatible lifts is contractible for every such factorization.
+We call $\alpha$ **$p$-cartesian** if the anima of compatible lifts is contractible for every $\beta$ and every such factorization.
 
 ## Definition
 
@@ -110,9 +130,19 @@ Let $p\colon\mathcal E\to\mathcal B$ be a functor and $\alpha\colon x\to y$ a mo
 
 ## Equivalent characterizations
 
-A point of the pullback of the upper right and lower left corners over the lower right corner is exactly a triple $(\beta,g,\eta)$ as in the introduction. Thus the canonical map from the upper left corner to that pullback must have contractible [[fiber|fiber]] over every such triple.
+To relate the square to the factorization problem, consider the pullback
+$$
+P_z=\operatorname{Map}_{\mathcal E}(z,y)
+\times_{\operatorname{Map}_{\mathcal B}(c,b)}
+\operatorname{Map}_{\mathcal B}(c,a).
+$$
+A point of $P_z$ is precisely a triple $(\beta,g,\eta)$ as in the introduction. The square is a pullback if and only if the canonical map
+$$
+\operatorname{Map}_{\mathcal E}(z,x)\longrightarrow P_z
+$$
+is an equivalence, or equivalently, has a contractible [[fiber|fiber]] over each such triple.
 
-A point of this fiber gives a map $\tilde g\colon z\to x$ and homotopies
+This fiber is the anima of compatible lifts. A point of it gives a map $\tilde g\colon z\to x$ and homotopies
 $$
 \lambda\colon\alpha\tilde g\simeq\beta,\qquad
 \mu\colon p(\tilde g)\simeq g.
@@ -131,30 +161,39 @@ $$
 p(\tilde g)=g,\qquad \alpha\tilde g=\beta.
 $$
 
-**Evaluation at the endpoint.** Take $p=\operatorname{ev}_1\colon\operatorname{Fun}([1],\mathcal B)\to\mathcal B$. A morphism $\alpha$ from $r\colon X\to a$ to $s\colon Y\to b$ is a commutative square.
+**Evaluation at the endpoint.** What do cartesian arrows have to do with pullbacks? Consider the arrow category $\mathcal E=\operatorname{Fun}([1],\mathcal B)$ and the functor $p=\operatorname{ev}_1\colon\mathcal E\to\mathcal B$ that evaluates an arrow at its endpoint. A morphism $\alpha$ from $r\colon X\to a$ to $s\colon Y\to b$ is a commutative square.
 
 ![The top and bottom maps are u and f, respectively. The vertical maps are r and s.](#fig-square)
 *The projection $p$ picks out the bottom map $f$. The morphism $\alpha$ is $p$-cartesian exactly when this square is a pullback.*
 
-First suppose the square is a pullback. Fix $t\colon Z\to c$ and $g\colon c\to a$. To factor the outer square with bottom edge $fg$ through $\alpha$, we seek the dashed map $w$.
+First suppose the square is a pullback. Given a commutative square from $t\colon Z\to c$ to $s$, write $v$ for its top edge and $h$ for its bottom edge. Given $g\colon c\to a$ and a homotopy $h\simeq fg$, we want to factor the outer square through $\alpha$.
 
-![The outer square goes from t to s. The right square is a pullback. The dashed map w goes from Z to X.](#fig-test)
-*Given $v$, $g$ and a homotopy $sv\simeq fgt$, the right pullback makes the anima of choices of $w$ with its compatibility data contractible.*
+![The outer square from t to s has top edge v and bottom edge h. The right square is a pullback. The dashed map w goes from Z to X.](#fig-test)
+*The outer square gives $sv\simeq ht$. Precomposing $h\simeq fg$ with $t$ gives $ht\simeq fgt$. Thus $v$ and $gt$ form a cone over the cospan on the right.*
 
-Conversely, suppose $\alpha$ is $p$-cartesian. Test the definition on $z=\operatorname{id}_Z$. In a square from $\operatorname{id}_Z$ to $r$, fixing the top edge $Z\to X$ leaves a contractible choice of bottom edge and homotopy. Thus
+By the universal property of this pullback we get a map $w\colon Z\to X$ with $uw\simeq v$ and $rw\simeq gt$. The choices of $w$ together with homotopies compatible with the outer square form a contractible anima. This supplies the square on the left.
+
+Conversely, suppose $\alpha$ is $p$-cartesian. To test whether the original square is a pullback, it suffices to apply $\operatorname{Map}_{\mathcal B}(Z,-)$ for each $Z$. In the arrow category this amounts to taking $z=\operatorname{id}_Z$. Indeed, in a square from $\operatorname{id}_Z$ to $r$, fixing the top edge $Z\to X$ leaves a contractible choice of bottom edge and homotopy. Thus
 $$
 \operatorname{Map}_{\mathcal E}(\operatorname{id}_Z,r)
 \simeq\operatorname{Map}_{\mathcal B}(Z,X).
 $$
 The same holds for $s$. The defining pullback square is therefore the result of mapping $Z$ into the original square. Since $Z$ was arbitrary, the original square is a pullback.
 
-**Two ways to fail.** In the ordinary category of schemes let $a=b=Y=\operatorname{Spec}k$ for a field $k$, and let $f,s$ be identities. Factoring the identity square through $\alpha$ amounts to choosing a $k$-point of $X$. For $X=\varnothing$ none exists. For $X=\mathbb A^1_k$, the points $0$ and $1$ already give two distinct choices.
+**Failure of existence or uniqueness.** Let $k$ be a field, $S=\operatorname{Spec}k$ and $X$ a $k$-scheme. In the ordinary category of schemes take the outer square below to be an identity square.
+
+![Every edge of the outer square is the identity of S. Factoring it through the right square requires a dashed arrow w from S to X.](#fig-fail)
+*Both maps from $X$ to $S$ are the structure map $\pi$. The left square commutes precisely when $w$ is a section of $\pi$.*
+
+Such sections are exactly the $k$-points of $X$. For $X=\varnothing$ no such point exists. For $X=\mathbb A^1_k$, the points $0$ and $1$ already give two distinct choices.
 
 ## Properties
 
-**Uniqueness of cartesian lifts.** Fix $f\colon a\to b$ and $y$ over $b$. Two $p$-cartesian arrows $x\to y$ and $x'\to y$ over $f$ factor through one another over $\operatorname{id}_a$. The composites are homotopic to the identities since each arrow has a contractible anima of factorizations through itself over $\operatorname{id}_a$. The resulting comparisons are equivalences in the fiber $\mathcal E_a$ and form a contractible anima when taken together with the compatibility data.
+**Uniqueness of cartesian lifts.** Fix $f\colon a\to b$ and $y$ over $b$. Let $\alpha\colon x\to y$ and $\alpha'\colon x'\to y$ be $p$-cartesian arrows over $f$. Factoring $\alpha$ through $\alpha'$ gives a map $u\colon x\to x'$ in the fiber $\mathcal E_a$ and a compatible homotopy $\alpha'u\simeq\alpha$. Interchanging the two arrows gives $v\colon x'\to x$ and a compatible homotopy $\alpha v\simeq\alpha'$.
 
-**Composition and cancellation.** Consider $w\xrightarrow{\alpha}x\xrightarrow{\beta}y$ in $\mathcal E$ with $\beta$ $p$-cartesian. Paste the two squares in the definition.
+Now $vu$ and $\mathrm{id}_x$ both give factorizations of $\alpha$ through itself. Such factorizations form a contractible anima, so $vu\simeq\mathrm{id}_x$. Similarly $uv\simeq\mathrm{id}_{x'}$. Hence $u$ is an equivalence, and all such comparison equivalences together with their compatibility data form a contractible anima.
+
+**Composition and cancellation.** Consider $w\xrightarrow{\alpha}x\xrightarrow{\beta}y$ in $\mathcal E$ with $\beta$ $p$-cartesian. For any $z\in\mathcal E$ write $c=p(z)$ and paste the two squares in the definition.
 
 ![Two postcomposition squares share the middle vertical map p. Only the right square is marked as a pullback.](#fig-2)
 *Write $p(w)=a'$, $p(x)=a$, $p(y)=b$. Since the right square is a pullback, the left square is a pullback exactly when the outer rectangle is.*
@@ -172,7 +211,7 @@ If every $f\colon a\to b$ and every $y$ over $b$ admit a $p$-cartesian lift endi
 ```tikz fig-test
 \begin{tikzcd}[column sep=2.7em, row sep=1.9em]
 Z \arrow[r,dashed,"w"] \arrow[d,"t"'] \arrow[rr,bend left=32,"v"] & X \arrow[r,"u"] \arrow[d,"r"] \arrow[dr,phantom,"\lrcorner",very near start] & Y \arrow[d,"s"]\\
-c \arrow[r,"g"'] & a \arrow[r,"f"'] & b
+c \arrow[r,"g"'] \arrow[rr,bend right=32,"h"'] & a \arrow[r,"f"'] & b
 \end{tikzcd}
 ```
 
@@ -188,7 +227,7 @@ c \arrow[r,"g"'] & a \arrow[r,"f"'] & b
   \node (x) at (2.8,1.95) {$x$};
   \node (y) at (5.6,1.95) {$y$};
   \draw[->, thick] (z) to[bend left=20] node[above=1pt, pos=0.26] {$\beta$} (y);
-  \draw[->, very thick, teal!65!black] (x) -- node[below] {$\alpha$} node[above, font=\scriptsize] {$\text{拉回}$} (y);
+  \draw[->, very thick, teal!65!black] (x) -- node[below] {$\alpha$} (y);
   \draw[->, very thick, dashed, red!62!black] (z) -- node[below left=-1pt] {$\tilde{g}$} (x);
   \draw[|->, gray!75!black] (-1.05,2.28) -- node[left] {$p$} (-1.05,0.25);
   \node at (-1.05,2.65) {$\mathcal{E}$};
@@ -217,7 +256,7 @@ c \arrow[r,"g"'] & a \arrow[r,"f"'] & b
   \node (x) at (2.8,1.95) {$x$};
   \node (y) at (5.6,1.95) {$y$};
   \draw[->, thick] (z) to[bend left=20] node[above=1pt, pos=0.26] {$\beta$} (y);
-  \draw[->, very thick, teal!65!black] (x) -- node[below] {$\alpha$} node[above, font=\scriptsize] {$\text{cart}$} (y);
+  \draw[->, very thick, teal!65!black] (x) -- node[below] {$\alpha$} (y);
   \draw[->, very thick, dashed, red!62!black] (z) -- node[below left=-1pt] {$\tilde{g}$} (x);
   \draw[|->, gray!75!black] (-1.05,2.28) -- node[left] {$p$} (-1.05,0.25);
   \node at (-1.05,2.65) {$\mathcal{E}$};
@@ -252,5 +291,12 @@ c \arrow[r,"g"'] & a \arrow[r,"f"'] & b
 \begin{tikzcd}
 X \arrow[r,"u"] \arrow[d,"r"'] & Y \arrow[d,"s"]\\
 a \arrow[r,"f"'] & b
+\end{tikzcd}
+```
+
+```tikz fig-fail
+\begin{tikzcd}[column sep=2.8em,row sep=2em]
+S\arrow[r,dashed,"w"]\arrow[rr,bend left=32,"\mathrm{id}_S"]\arrow[d,"\mathrm{id}_S"'] & X\arrow[r,"\pi"]\arrow[d,"\pi"] & S\arrow[d,"\mathrm{id}_S"]\\
+S\arrow[r,"\mathrm{id}_S"']& S\arrow[r,"\mathrm{id}_S"']&S
 \end{tikzcd}
 ```

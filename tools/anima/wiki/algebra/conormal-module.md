@@ -28,14 +28,21 @@ locators = [{ locator = "Lemma 92.14.2 (Tag 08SH)" }]
 
 # 余法模
 
-设 $k$ 是域，$f=y-x^2$。在抛物线 $y=x^2$ 上，$f$ 和 $f^2$ 都为零。但它们在抛物线附近的一阶变化不同。把点 $(a,a^2)$ 的第二个坐标加上平方为零的 $\varepsilon$，在[[dual-numbers|对偶数环]] $k[\varepsilon]/(\varepsilon^2)$ 中计算，得到
+设 $k$ 是域，令 $f=y-x^2$。在抛物线 $y=x^2$ 上，$f$ 和 $f^2$ 都为零。要看出它们的一阶变化有什么不同，可以在[[dual-numbers|对偶数环]] $k[\varepsilon]/(\varepsilon^2)$ 中，把点 $(a,a^2)$ 的第二个坐标改为 $a^2+\varepsilon$。这时
 $$
 f(a,a^2+\varepsilon)=\varepsilon,\qquad
 f^2(a,a^2+\varepsilon)=0.
 $$
 新点仍满足方程 $f^2=0$，却不再满足 $f=0$。
 
-一般地，设理想 $J$ 由一组方程生成， $(a_1,\ldots,a_n)$ 是方程组的一个解。把各坐标 $a_i$ 换成 $a_i+\varepsilon v_i$，则 $J$ 中每个多项式的值都是 $\varepsilon$ 的倍数，因而 $J^2$ 中的元素仍取值为零。两条相差 $J^2$ 中元素的方程，作这样的一阶试验就分不出区别。将 $J$ 模去 $J^2$，得到的就是**余法模**。
+现在把同样的计算用在一组多项式方程上。设这些多项式在 $k[x_1,\ldots,x_n]$ 中生成理想 $J$，并设 $a=(a_1,\ldots,a_n)$ 是方程组的一个解。对任意 $v\in k^n$，有
+$$
+\begin{aligned}
+g\in J&\implies g(a+\varepsilon v)\in(\varepsilon),\\
+h\in J^2&\implies h(a+\varepsilon v)=0.
+\end{aligned}
+$$
+第一行用到了 $g(a)=0$。第二行则是因为两个 $\varepsilon$ 的倍数相乘就得到零。因此，$g\in J$ 在扰动后的点上取什么值，只取决于它在 $J/J^2$ 中的类。这个商模称为**余法模**。
 
 ## 定义
 
@@ -49,18 +56,24 @@ $$
 
 ## 例子
 
-**抛物线.** 在 $P=k[x,y]$ 中取 $J=(f)$，其中 $f=y-x^2$。令 $B=P/J$。由于 $f$ 是非零因子，$af\in(f^2)$ 当且仅当 $a\in(f)$。所以
+**抛物线.** 在 $P=k[x,y]$ 中取 $J=(f)$，其中 $f=y-x^2$，令 $B=P/J$。由于 $f$ 是非零因子，$cf\in(f^2)$ 当且仅当 $c\in(f)$。所以
 $$
-B\longrightarrow J/J^2,\qquad \bar a\longmapsto [af]
+B\longrightarrow J/J^2,\qquad \bar c\longmapsto [cf]
 $$
-是同构，即 $[f]$ 是余法模的一组基。方程的微分 $df=dy-2x\,dx$ 在点 $(a,a^2)$ 处作用于向量 $(u,v)$，得到 $v-2au$。它恰好在切向量上取值为零。
+是同构，即 $[f]$ 构成余法模的一组基。
+
+在引言中我们只改变了第二个坐标。若同时改变两个坐标，就得到
+$$
+f(a+\varepsilon u,a^2+\varepsilon v)=\varepsilon(v-2au).
+$$
+因此，扰动后的点仍在抛物线上，当且仅当 $v-2au=0$。这里 $v-2au$ 正是微分 $\mathrm{d}f=\mathrm{d}y-2x\,\mathrm{d}x$ 在点 $(a,a^2)$ 处作用于 $(u,v)$ 的值。也就是说，切向量恰好构成这个线性形式的核。
 
 ![抛物线上标出一点及该点的切线，红色箭头与切线垂直。](#fig-1)
-*取 $k=\mathbb R$。在点 $(a,a^2)$ 处，切向量 $(u,v)$ 满足 $v-2au=0$。在标准内积下，$df$ 对应于梯度 $\nabla f=(-2a,1)$，红色箭头标出它的方向。*
+*取 $k=\mathbb R$。虚线是抛物线在 $(a,a^2)$ 处的切线。在标准内积下，线性形式 $\mathrm{d}f$ 对应于梯度 $\nabla f=(-2a,1)$，红色箭头标出它的方向。*
 
-**正特征下的微分.** 能从微分恢复方程在余法模里的类吗？设 $k$ 的特征为 $p>0$，取 $P=k[x]$，$J=(x^p)$。同样消去非零因子 $x^p$ 可知 $[x^p]$ 是余法模的自由基，但
+**正特征下的微分.** 反过来，能从方程的微分恢复它在余法模中的类吗？设 $k$ 的特征为 $p>0$，取 $P=k[x]$，$J=(x^p)$。由于 $x^p$ 是非零因子，和前例一样，$[x^p]$ 构成余法模的一组基。然而
 $$
-d(x^p)=px^{p-1}dx=0.
+\mathrm{d}(x^p)=px^{p-1}\mathrm{d}x=0.
 $$
 
 **原点的一阶加厚.** 回到平面 $P=k[x,y]$。令 $\mathfrak m=(x,y)$，这次取 $J=\mathfrak m^2$ 来定义原点的一阶加厚。此时 $B=P/J$ 有 $k$-基 $1,x,y$。余法模与它在原点的纤维分别为
@@ -74,21 +87,31 @@ $$
 
 ## 性质
 
-**余法正合列.** 设 $P\to B=P/J$ 是 $A$-代数满射，记 $d\colon P\to\Omega_{P/A}$ 为相对微分。若 $g,h\in J$，则 $d(gh)=g\,dh+h\,dg$ 在 $\Omega_{P/A}\otimes_P B$ 中为零。于是方程的微分只依赖于它在余法模中的类，诱导下图的 $B$-线性映射 $\delta$。
+**余法正合列.** 设 $P\twoheadrightarrow B=P/J$ 是 $A$-代数满射，记 $\mathrm{d}\colon P\to\Omega_{P/A}$ 为万有导子。若 $g,h\in J$，则 $\mathrm{d}(gh)=g\,\mathrm{d}h+h\,\mathrm{d}g$ 在 $\Omega_{P/A}\otimes_P B$ 中为零。可见，先取微分再把系数映入 $B$，结果只依赖于方程在 $J/J^2$ 中的类。这就给出了下图中的 $B$-线性映射 $\delta$。
 
 ![先将方程模去理想的平方，再沿余法映射取微分，等于先微分再将系数映入商环。下排是右正合列。](#fig-2)
-*下排正合。正特征的例子说明 $\delta$ 未必单射。虚线是给定截面后才构造的左逆。*
+*下排正合，$\pi(\mathrm{d}g\otimes 1)=\mathrm{d}\bar g$，其中 $\bar g$ 是 $g$ 在 $B$ 中的像。若 $P/J^2\to B$ 有 $A$-代数截面 $s$，就能构造虚线所示的左逆 $\lambda_s$。*
 
-事实上，对任何 $B$-模 $M$，从 $P$ 到 $M$ 的 $A$-导子恰在 $J$ 上为零时才经由 $B$ 分解。由 [[kahler-differentials|Kähler 微分]]的泛性质，这就是说 $\Omega_{B/A}$ 是 $\delta$ 的余核。
+要看出下排为何正合，取任意 $B$-模 $M$。由 [[kahler-differentials|Kähler 微分]]的泛性质，给出 $B$-线性映射 $\varphi\colon\Omega_{P/A}\otimes_P B\to M$，相当于给出 $A$-导子 $D\colon P\to M$。此时
+$$
+(\varphi\delta)([g])=D(g)\qquad (g\in J).
+$$
+所以 $\varphi\delta=0$ 当且仅当 $D$ 在 $J$ 上为零，也就是 $D$ 经由 $B$ 分解。这样的导子恰好对应于从 $\Omega_{B/A}$ 到 $M$ 的 $B$-线性映射，故 $\pi$ 是 $\delta$ 的余核。
 
-**分裂.** 若 $P/J^2\to B$ 有 $A$-代数截面 $s$，记 $\bar g$ 为 $g\in P$ 在 $B$ 中的像。定义
+**分裂.** 正特征的例子说明 $\delta$ 未必是单射。那么，在什么条件下能构造图中的左逆？设 $P/J^2\to B$ 有 $A$-代数截面 $s$。定义
 $$
 D_s\colon P\longrightarrow J/J^2,\qquad
 g\longmapsto (g\bmod J^2)-s(\bar g).
 $$
-由于 $D_s(g)$ 和 $D_s(h)$ 都属于 $P/J^2$ 中平方为零的理想 $J/J^2$，它们的乘积为零。展开 $D_s(gh)$ 就得到 Leibniz 法则。这个[[derivation|导子]]诱导图中的虚线 $\lambda_s$。当 $g\in J$ 时，$D_s(g)=[g]$，故 $\lambda_s\delta=\mathrm{id}$。若 $P\to B$ 本身有 $A$-代数截面，或 $B$ 在 $A$ 上光滑，这样的 $s$ 都存在。
+把 $g\bmod J^2$ 写成 $s(\bar g)+D_s(g)$，对 $h$ 也这样写。两式相乘时，$D_s(g)D_s(h)=0$，因为 $J/J^2$ 是 $P/J^2$ 中平方为零的理想。减去 $s(\bar g\bar h)$，就得到
+$$
+D_s(gh)=\bar gD_s(h)+\bar hD_s(g).
+$$
+这个[[derivation|导子]]诱导图中的 $\lambda_s$。当 $g\in J$ 时，$D_s(g)=[g]$，所以 $\lambda_s\delta=\mathrm{id}$。
 
-**自由性.** 若 $J$ 由[[regular-sequence|正则序列]] $f_1,\ldots,f_r$ 生成，它们的类构成 $J/J^2$ 的一组 $B$-基。正特征例中的 $x^p$ 就构成长为一的正则序列，因而余法模自由也不能保证 $\delta$ 是单射。
+若 $P\to B$ 本身有 $A$-代数截面，与 $P\to P/J^2$ 复合就得到 $s$。若 $B$ 在 $A$ 上光滑，由无穷小提升性质，也能将 $\mathrm{id}_B$ 沿 $P/J^2\to B$ 提升为这样的截面。
+
+**自由性.** 若 $J$ 由[[regular-sequence|正则序列]] $f_1,\ldots,f_r$ 生成，则它们的类构成 $J/J^2$ 的一组 $B$-基。正特征例中的 $x^p$ 就构成长为一的正则序列。可见即使余法模自由，$\delta$ 也未必是单射。
 
 **局部化与基变换.** 由于 $J/J^2\cong J\otimes_P B$，仿射情形的余法层正对应于余法模。对 $f\in P$，有
 $$
@@ -96,16 +119,23 @@ $$
 $$
 因此各张卡上的余法模粘合成 $\mathcal C_{Z/X}$，且 $i_*\mathcal C_{Z/X}\cong\mathcal J/\mathcal J^2$。
 
-若将局部化换成一般的环同态 $P\to P'$，记 $J'=JP'$ 和 $B'=P'/J'$。令 $X=\operatorname{Spec}P$，$Z=\operatorname{Spec}B$，加撇号的环与概形也这样对应。
+现在沿一般的环同态 $P\to P'$ 作基变换。令 $J'=JP'$，$B'=P'/J'$。下图中 $X=\operatorname{Spec}P$，$Z=\operatorname{Spec}B$，$X'$ 和 $Z'$ 则分别为 $P'$ 和 $B'$ 的谱。
 
 ![上方的闭浸入是下方的闭浸入沿右侧竖箭头的拉回。左侧竖箭头给出两个闭子概形之间的态射。](#fig-3)
 *沿 $g$ 拉回闭浸入，沿 $h$ 拉回余法层。*
 
-$J'$ 由 $J$ 的像生成，所以有满射
+要比较两个闭浸入的余法层，先把它们放在同一个概形 $Z'$ 上。自然映射
 $$
-(J/J^2)\otimes_B B'\twoheadrightarrow J'/J'^2.
+h^*\mathcal C_{Z/X}\longrightarrow \mathcal C_{Z'/X'}
 $$
-若 $P'$ 在 $P$ 上平坦，则 $J\otimes_P P'\cong J'$，上式为同构。若取 $P=k[t]$，$J=(t)$，$P'=k$，令 $t$ 映到零，则原点沿自身拉回得到恒等态射。此时左边是 $k$，右边却是零。
+是满射。事实上，它对应于以下模同态，其中 $j'$ 表示 $j\in J$ 在 $J'$ 中的像。
+$$
+(J/J^2)\otimes_B B'\longrightarrow J'/J'^2,\quad
+[j]\otimes b'\longmapsto b'[j'].
+$$
+由于 $J$ 的像生成 $J'$，这个映射是满射。若 $P'$ 在 $P$ 上平坦，则 $J\otimes_P P'\cong J'$。两边在 $P'$ 上与 $B'$ 作张量积，就得到余法模的同构。
+
+平坦性在这里起什么作用？取 $P=k[t]$，$J=(t)$，$P'=k$，令 $t$ 映到零。将原点的闭浸入沿自身拉回，得到原点上的恒等态射。此时 $J'=0$，上述比较映射为 $k\to0$。
 
 ## 关联
 
@@ -122,7 +152,7 @@ $$
 \longrightarrow\mathbb L_{B/A}
 \longrightarrow\mathbb L_{B/P}.
 $$
-其中 $\pi_1\mathbb L_{B/P}\cong J/J^2$。若 $P$ 是多项式 $A$-代数，且 $J$ 由正则序列生成，则 $\mathbb L_{B/A}$ 由以下同调次数 $1,0$ 上的两项复形表示。
+其中 $\pi_1\mathbb L_{B/P}\cong J/J^2$。若 $P$ 是多项式 $A$-代数，则 $\mathbb L_{P/A}\simeq\Omega_{P/A}[0]$。若 $J$ 还由正则序列生成，则 $\mathbb L_{B/P}\simeq(J/J^2)[1]$。此时连接映射由 $\delta$ 给出，因而 $\mathbb L_{B/A}$ 可用同调次数为 $1,0$ 的两项复形表示。
 $$
 [J/J^2\xrightarrow{\delta}\Omega_{P/A}\otimes_P B].
 $$
@@ -137,7 +167,14 @@ f^2(a,a^2+\varepsilon)=0.
 $$
 The new point still satisfies $f^2=0$ but no longer lies on the parabola.
 
-More generally, suppose a system of equations generates an ideal $J$. If we replace each coordinate $a_i$ of a solution by $a_i+\varepsilon v_i$, each element of $J$ takes a value divisible by $\varepsilon$, so every element of $J^2$ still vanishes. Such first-order tests cannot distinguish equations that differ by an element of $J^2$. The quotient of $J$ by $J^2$ is the **conormal module**.
+Now let a system of polynomial equations generate an ideal $J$ in $k[x_1,\ldots,x_n]$, and let $a=(a_1,\ldots,a_n)$ be a solution. For any $v\in k^n$ we have
+$$
+\begin{aligned}
+g\in J&\implies g(a+\varepsilon v)\in(\varepsilon),\\
+h\in J^2&\implies h(a+\varepsilon v)=0.
+\end{aligned}
+$$
+The first assertion follows from $g(a)=0$. The second follows because the product of two multiples of $\varepsilon$ vanishes. Thus the value of $g\in J$ at the perturbed point depends only on its class in $J/J^2$. This quotient is the **conormal module**.
 
 ## Definition
 
@@ -151,18 +188,24 @@ For a [[closed-immersion|closed immersion]] $i\colon Z\hookrightarrow X$ with id
 
 ## Examples
 
-**A parabola.** Take $P=k[x,y]$, $J=(f)$ with $f=y-x^2$, and $B=P/J$. Since $f$ is a nonzerodivisor, $af\in(f^2)$ if and only if $a\in(f)$. Thus the map
+**A parabola.** Take $P=k[x,y]$, $J=(f)$ with $f=y-x^2$, and $B=P/J$. Since $f$ is a nonzerodivisor, $cf\in(f^2)$ if and only if $c\in(f)$. Thus the map
 $$
-B\longrightarrow J/J^2,\qquad \bar a\longmapsto [af]
+B\longrightarrow J/J^2,\qquad \bar c\longmapsto [cf]
 $$
-is an isomorphism, so $[f]$ is a basis of the conormal module. At $(a,a^2)$ the differential $df=dy-2x\,dx$ sends a vector $(u,v)$ to $v-2au$. It vanishes precisely on tangent vectors.
+is an isomorphism, so $[f]$ is a basis of the conormal module.
+
+We started by varying just the second coordinate. Varying both coordinates gives
+$$
+f(a+\varepsilon u,a^2+\varepsilon v)=\varepsilon(v-2au).
+$$
+The perturbed point lies on the parabola precisely when $v-2au=0$. In other words, the differential $\mathrm{d}f=\mathrm{d}y-2x\,\mathrm{d}x$ at $(a,a^2)$ vanishes on $(u,v)$ exactly when $(u,v)$ is tangent to the parabola.
 
 ![A point on the parabola and its tangent line. The red arrow is perpendicular to the tangent.](#fig-1)
-*Over $\mathbb R$, the standard inner product identifies the covector $df$ at $(a,a^2)$ with the gradient $\nabla f=(-2a,1)$, whose direction is shown in red.*
+*Over $\mathbb R$, the dashed line is tangent to the parabola at $(a,a^2)$. The standard inner product identifies the covector $\mathrm{d}f$ at this point with the gradient $\nabla f=(-2a,1)$, whose direction is shown in red.*
 
 **Differentiation in positive characteristic.** Can we recover the class of an equation in the conormal module from its differential? Let $k$ have characteristic $p>0$, and take $P=k[x]$, $J=(x^p)$. Cancelling the nonzerodivisor $x^p$ as above shows that $[x^p]$ is a basis of the conormal module, yet
 $$
-d(x^p)=px^{p-1}dx=0.
+\mathrm{d}(x^p)=px^{p-1}\mathrm{d}x=0.
 $$
 
 **The first-order thickening of the origin.** Return to the plane $P=k[x,y]$. With $\mathfrak m=(x,y)$, take $J=\mathfrak m^2$ to define the first-order thickening of the origin. Now $B=P/J$ has $k$-basis $1,x,y$. The conormal module and its fiber at the origin are
@@ -176,19 +219,29 @@ The classes of the three quadratic and four cubic monomials form a $k$-basis of 
 
 ## Properties
 
-**The conormal sequence.** Let $P\to B=P/J$ be a surjection of $A$-algebras and $d$ the universal derivation of $P$ over $A$. If $g,h\in J$, the differential $d(gh)=g\,dh+h\,dg$ vanishes in $\Omega_{P/A}\otimes_P B$. The differential therefore depends only on the class of an equation in the conormal module, giving the $B$-linear map $\delta$ below.
+**The conormal sequence.** Let $P\to B=P/J$ be a surjection of $A$-algebras and $\mathrm{d}$ the universal derivation of $P$ over $A$. If $g,h\in J$, the differential $\mathrm{d}(gh)=g\,\mathrm{d}h+h\,\mathrm{d}g$ vanishes in $\Omega_{P/A}\otimes_P B$. After reducing coefficients modulo $J$, the differential of $g\in J$ depends only on its class in $J/J^2$. This gives the $B$-linear map $\delta$ below.
 
-![Differentiating a representative and reducing coefficients factors through the conormal module. The bottom row is right exact.](#fig-2)
-*The bottom row is exact. The positive characteristic example shows that $\delta$ need not be injective. The dashed left inverse uses a choice of section.*
+![Differentiating a representative and reducing the coefficients factors through the conormal module. The bottom row is right exact.](#fig-2)
+*The bottom row is exact, with $\pi(\mathrm{d}g\otimes 1)=\mathrm{d}\bar g$, where $\bar g$ denotes the image of $g$ in $B$. If $P/J^2\to B$ admits an $A$-algebra section $s$, we can construct the dashed left inverse $\lambda_s$.*
 
-Indeed, for any $B$-module $M$, an $A$-derivation from $P$ to $M$ factors through $B$ exactly when it vanishes on $J$. By the universal property of [[kahler-differentials|Kähler differentials]], this identifies $\Omega_{B/A}$ with the cokernel of $\delta$.
+To see why the bottom row is exact, let $M$ be any $B$-module. By the universal property of [[kahler-differentials|Kähler differentials]], a $B$-linear map $\varphi\colon\Omega_{P/A}\otimes_P B\to M$ corresponds to an $A$-derivation $D\colon P\to M$, with
+$$
+(\varphi\delta)([g])=D(g)\qquad(g\in J).
+$$
+Thus $\varphi\delta=0$ if and only if $D$ vanishes on $J$, or equivalently, factors through $B$. Such derivations correspond to $B$-linear maps from $\Omega_{B/A}$ to $M$, so $\pi$ is the cokernel of $\delta$.
 
-**Splitting.** Suppose $P/J^2\to B$ has an $A$-algebra section $s$. Write $\bar g$ for the image of $g\in P$ in $B$. Define
+**Splitting.** The example in positive characteristic shows that $\delta$ need not be injective. When can we construct the dashed left inverse? Suppose $P/J^2\to B$ has an $A$-algebra section $s$. Define
 $$
 D_s\colon P\longrightarrow J/J^2,\qquad
 g\longmapsto (g\bmod J^2)-s(\bar g).
 $$
-Both differences $D_s(g)$ and $D_s(h)$ lie in the square-zero ideal $J/J^2$ of $P/J^2$, so their product vanishes. Expanding $D_s(gh)$ gives the Leibniz rule. This [[derivation|derivation]] induces the dashed map $\lambda_s$. For $g\in J$ we have $D_s(g)=[g]$, hence $\lambda_s\delta=\mathrm{id}$. Such a section exists if $P\to B$ itself has an $A$-algebra section or if $B$ is smooth over $A$.
+Write $g\bmod J^2=s(\bar g)+D_s(g)$ and do the same for $h$. When we multiply the two expressions, $D_s(g)D_s(h)$ vanishes since the ideal $J/J^2$ of $P/J^2$ has square zero. Subtracting $s(\bar g\bar h)$ gives
+$$
+D_s(gh)=\bar gD_s(h)+\bar hD_s(g).
+$$
+This [[derivation|derivation]] induces $\lambda_s$ in the diagram. For $g\in J$ we have $D_s(g)=[g]$, hence $\lambda_s\delta=\mathrm{id}$.
+
+Composing an $A$-algebra section of $P\to B$ with $P\to P/J^2$ gives such a section $s$. If $B$ is smooth over $A$, the infinitesimal lifting property gives $s$ by lifting $\mathrm{id}_B$ through $P/J^2\to B$.
 
 **Freeness.** If a [[regular-sequence|regular sequence]] $f_1,\ldots,f_r$ generates $J$, its classes form a $B$-basis of $J/J^2$. In the positive characteristic example, $x^p$ is itself a regular sequence of length one. Thus freeness of the conormal module does not guarantee injectivity of $\delta$.
 
@@ -203,11 +256,18 @@ Now replace localization by an arbitrary ring map $P\to P'$ and put $J'=JP'$ and
 ![The upper closed immersion is the pullback of the lower one. To compare conormal sheaves, first pull the sheaf on Z back along the left vertical map.](#fig-3)
 *The immersion is pulled back along $g$ and its conormal sheaf along $h$.*
 
-Since the image of $J$ generates $J'$, there is a surjection
+To compare the conormal sheaves, pull the one on $Z$ back to $Z'$. The natural map
 $$
-(J/J^2)\otimes_B B'\twoheadrightarrow J'/J'^2.
+h^*\mathcal C_{Z/X}\longrightarrow \mathcal C_{Z'/X'}
 $$
-If $P'$ is flat over $P$, then $J\otimes_P P'\cong J'$ and the surjection is an isomorphism. For $P=k[t]$, $J=(t)$ and $P'=k$ with $t\mapsto0$, pulling the origin back along itself gives the identity. The left side is then $k$ and the right side is zero.
+is surjective. Indeed, it corresponds to the following map of modules, where $j'$ denotes the image of $j\in J$ in $J'$.
+$$
+(J/J^2)\otimes_B B'\longrightarrow J'/J'^2,\quad
+[j]\otimes b'\longmapsto b'[j'].
+$$
+This map is surjective because the image of $J$ generates $J'$. If $P'$ is flat over $P$, we have $J\otimes_P P'\cong J'$. Tensoring with $B'$ over $P'$ shows that the comparison map is then an isomorphism.
+
+Without flatness, the map need not be an isomorphism. Take $P=k[t]$, $J=(t)$ and $P'=k$ with $t\mapsto0$. Pulling the closed immersion of the origin back along itself gives the identity on the origin. Here $J'=0$, so the comparison map is $k\to0$.
 
 ## Connections
 
@@ -224,7 +284,7 @@ $$
 \longrightarrow\mathbb L_{B/A}
 \longrightarrow\mathbb L_{B/P}.
 $$
-Here $\pi_1\mathbb L_{B/P}\cong J/J^2$. If $P$ is a polynomial $A$-algebra and $J$ is generated by a regular sequence, the following two-term complex in homological degrees $1,0$ represents $\mathbb L_{B/A}$.
+Here $\pi_1\mathbb L_{B/P}\cong J/J^2$. If $P$ is a polynomial $A$-algebra, then $\mathbb L_{P/A}\simeq\Omega_{P/A}[0]$. If in addition a regular sequence generates $J$, then $\mathbb L_{B/P}\simeq(J/J^2)[1]$. The connecting map is given by $\delta$, so the following two-term complex in homological degrees $1,0$ represents $\mathbb L_{B/A}$.
 $$
 [J/J^2\xrightarrow{\delta}\Omega_{P/A}\otimes_P B].
 $$
@@ -243,7 +303,7 @@ Hence $\pi_1\mathbb L_{B/A}\cong\ker\delta$. In the positive characteristic exam
   \node[left, font=\small, text=teal!65!black] at (-1.10,0.48) {$Z = V(y - x^2)$};
   % Tangency at x=0.7, slope 1.4. The red vector gives the normal direction.
   \draw[teal!65!black!85, dashed, thick] (0.20,-0.21) -- (1.44,1.526);
-  \node[right, font=\scriptsize, text=teal!65!black] at (1.34,0.98) {$v-2au=0$};
+  \node[right, font=\scriptsize, text=teal!65!black] at (1.34,0.98) {$y=2ax-a^2$};
   \node[right,font=\scriptsize] at (0.84,0.24) {$(a,a^2)$};
   \draw[->, red!62!black, very thick] (0.70,0.49) -- (-0.14,1.09);
   \node[above, font=\small, text=red!62!black] at (0.0,1.12) {$\nabla f=(-2a,1)$};
@@ -253,8 +313,8 @@ Hence $\pi_1\mathbb L_{B/A}\cong\ker\delta$. In the positive characteristic exam
 
 
 ```tikz fig-2
-\begin{tikzcd}[column sep=2.5em, row sep=2.5em]
-J \arrow[d,two heads,"q"'] \arrow[dr,"{g\mapsto dg\otimes1}"] & & &\\
+\begin{tikzcd}[column sep=1.7em, row sep=2.3em]
+J \arrow[d,two heads,"q"'] \arrow[dr,"{g\mapsto \mathrm{d}g\otimes1}"] & & &\\
 J/J^2\arrow[r,"\delta",teal!65!black] & \Omega_{P/A}\otimes_P B \arrow[r,"\pi"]\arrow[l,bend left=31,dashed,"\lambda_s",red!65!black] & \Omega_{B/A} \arrow[r] & 0
 \end{tikzcd}
 ```

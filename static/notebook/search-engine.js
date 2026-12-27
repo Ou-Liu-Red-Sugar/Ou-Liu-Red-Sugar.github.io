@@ -231,6 +231,18 @@ function fetchJSON(path) {
 // The small directory and full text both use the same glossary codes.
 // Prefer matching case (Dr vs DR), but accept IAS38 in place of IAS 38.
 const titleKey = value => normalize(value).replace(/\s+/g, '');
+
+// The lightweight title directory and the full index must open the same
+// definition. A query for the article itself still opens the introduction.
+function definitionHit(doc, query) {
+  if (!doc.definitions?.length) return null;
+  const key = titleKey(query);
+  if (key === titleKey(doc.title) || key === titleKey(doc.translation)) return null;
+  const match = doc.definitions.find(d => titleKey(d.zh) === key || titleKey(d.en) === key);
+  if (!match) return null;
+  return { matchType: 'heading', matchedHeading: { id: match.id, title: match[doc.lang] } };
+}
+
 const compactCode = value => value.normalize('NFKC').replace(/[\s.‐‑‒–—-]+/g, '');
 const glossaryKeys = codes => (codes || []).flatMap(s => s.split(/\s*·\s*|\s+\/\s+/)).map(compactCode);
 function glossaryScore(keys, query) {
@@ -480,6 +492,8 @@ export function scoreDocument(doc, rawQuery) {
     }
   }
   if (doc.kind === 'wiki') {
+    const definition = definitionHit(doc, cleaned);
+    if (definition) return { ...definition, score: 155 * cleaned.split(/\s+/).length, highlights: [cleaned] };
     const exact = doc._title === cleaned ? 180 : doc.pairedTitle === cleaned ? 170 :
       glossaryScore(doc.glossaryKeys, rawQuery) ||
       (doc.wikiAliases?.includes(cleaned) ? 155 : doc.wikiKeywords?.includes(cleaned) ? 92 : 0);
@@ -1273,13 +1287,17 @@ export function mountSearchUI(root, options = {}) {
         const ref = nearby.get(term.slug);
         const doc = {
           kind: 'wiki', lang: language, title: term[language],
+          translation: language === 'zh' ? term.en : term.zh, definitions: term.definitions,
           summary: code ? term.glossary.join(' · ') : (language === 'zh' ? term.en : term.zh),
           url: '/' + language + '/wiki/' + term.slug + '/' + (ref?.search || ''),
         };
         const title = titleKey(doc.title);
-        const score = title === key ? 180 : code || (term.names.includes(key) ? 155 :
+        const definition = definitionHit(doc, query);
+        // Keep the same title precedence while the full search index is loading.
+        const score = title === key ? 180 : titleKey(doc.translation) === key ? 170 :
+          code || (definition || term.names.includes(key) ? 155 :
           title.startsWith(key) ? 105 : term.queryTerms.includes(key) ? 92 : 62);
-        hits.push({doc, score, highlights: [query]});
+        hits.push({doc, ...definition, score, highlights: [query]});
       }
     }
     if (lang === 'en') hits.sort((a, b) => a.doc.title.localeCompare(b.doc.title, 'en'));

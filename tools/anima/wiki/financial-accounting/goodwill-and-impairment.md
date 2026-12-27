@@ -3,7 +3,7 @@ order = 7
 catalog_order = 516
 related = ["invested-capital", "roic", "capital-allocation", "earnings-quality"]
 aliases = ["并购商誉", "Goodwill"]
-keywords = ["资产减值"]
+keywords = ["资产减值", "商誉减值", "购买价款分摊", "PPA", "goodwill impairment", "purchase price allocation"]
 passages = [
   { url = "/zh/notebook/earnings-quality-comparability/#nb-e06-quality", order = 209 },
 ]
@@ -46,7 +46,7 @@ author = "财政部"
 title = "企业会计准则第 8 号——资产减值"
 url = "https://kjs.mof.gov.cn/zt/kjzzss/kuaijizhunzeshishi/200806/t20080618_46240.htm"
 lang = "zh"
-locators = [{ locator = "第四、六、十七、二十二至二十五条" }]
+locators = [{ locator = "第四、六、十七、十九、二十二至二十五条" }]
 
 [[references]]
 author = "IFRS Foundation"
@@ -60,7 +60,7 @@ author = "FASB"
 title = "ASU 2017-04, Simplifying the Test for Goodwill Impairment"
 url = "https://storage.fasb.org/ASU2017-04.pdf"
 lang = "en"
-locators = [{ locator = "ASC 350-20-35-8 and 35-13", page = 14 }]
+locators = [{ locator = "ASC 350-20-35-8", page = 14 }, { locator = "ASC 350-20-35-13", page = 15 }]
 
 [[references]]
 author = "Teladoc Health, Inc."
@@ -82,109 +82,346 @@ title = "Form 10-K, fiscal 2018"
 url = "https://www.sec.gov/Archives/edgar/data/1637459/000163745919000049/form10-k2018.htm"
 lang = "en"
 locators = [{ locator = "Items 7 and 8 · Goodwill and intangible asset impairment losses" }]
+
+[[references]]
+author = "Hong Kong Institute of Certified Public Accountants"
+title = "HKAS 36 · Impairment of Assets"
+url = "https://www.hkicpa.org.hk/ebook/HKSA_Members_Handbook_Master/volumeII/hkas36.pdf"
+lang = "en"
+locators = [{ locator = "Paragraphs 18, 80, 90, 96, 104–105 and 124" }]
 +++
 
 # 商誉与减值测试
 
-买方出价 10 亿美元收购一家软件公司，这家公司的账面净资产只有 8,000 万美元。两者相差的 9.2 亿美元都是商誉吗？
+买方用 10 亿美元买下一家软件公司的全部股权。这家公司的账面净资产只有 8,000 万美元。两者相差的 9.2 亿美元都是商誉吗？
 
-这家公司靠多年期服务合同取得收入，合同带来的客户关系在原来的账上没有单独列示。本例中，买方还得确认这项无形资产和相应的递延所得税负债。用收购价扣除调整后的可辨认净资产，剩下的才是商誉。
-
-收购后，买方预期的协同效应要通过具体业务才能产生收益。商誉本身不能独立带来现金流，所以要和受益的业务一起做减值测试。
+这家公司靠多年期服务合同取得收入。虽然它没有在自己的[[balance-sheet|资产负债表]]上单列客户关系，买方却能根据合同权利辨认出这项无形资产。买方在购买日确认了这项资产和相关负债，才能算出有多少差额要计入商誉。
 
 ## 定义
 
-设买方一次购入另一家企业的全部股权，交易构成非同一控制下的企业合并。以 $P$ 表示合并成本，以 $A$ 和 $L$ 分别表示按购买日适用准则确认、计量的可辨认资产和承担的负债。若 $P>A-L$，买方在合并报表中将差额确认为**商誉**，即
+**购买价款的分摊.**
+
+设买方一次购入另一家企业的全部股权，交易构成非同一控制下的企业合并。记合并成本为 $P$，购买日按准则确认和计量的可辨认资产为 $A$，承担的负债为 $L$。可辨认净资产为 $A-L$。若 $P>A-L$，买方在[[consolidated-statements|合并报表]]中将差额确认为**商誉**，即
 $$
 G=P-(A-L).
 $$
 
-见《企业会计准则第 20 号——企业合并》第十三、十四条。购买日还要辨认被购买方原先未入账的无形资产，确认条件见《企业会计准则解释第 5 号》第一问。
+回到这笔收购，以下金额以 M 美元计。假设客户关系在购买日的公允价值为 200，计税基础为零，适用税率为 $25\%$。买方要为这笔应纳税暂时性差异确认递延所得税负债，因而可辨认净资产的增加额不到 200。其余资产、负债的计量都不变。
+
+![原账面净资产 80，加客户关系 200，减递延所得税负债 50，得可辨认净资产 230。收购价 1,000，剩余 770 为商誉。金额单位为 M 美元。](#fig-1)
+*购买日的价款分摊（单位为 M 美元）。确认客户关系会增加可辨认净资产，确认相关的递延所得税负债则会减少可辨认净资产。*
+
+扣除相关负债后，可辨认净资产比原账面数增加了 150。开头那笔 920 的差额中，只有 770 计入商誉。
 
 ## 例子
 
-**购买价款分摊（PPA）.** 仍以这笔收购为例，购买日和年末的金额都用 M 美元表示。假设客户关系源于合同权利，购买日公允价值为 200，计税基础为零。按 $25\%$ 的适用税率，买方要就这项差额确认递延所得税负债（第 18 号准则第十一、十七条）。除图中所列项目外，其他资产、负债的计量都不变。
+**商誉的年末减值测试.**
 
-![原账面净资产 80，加客户关系 200，减递延所得税负债 50，得可辨认净资产 230。收购价 1,000，剩余 770 为商誉。金额单位为 M 美元。](#fig-1)
-*购买日的价款分摊（单位为 M 美元）。单独确认客户关系后，还要从可辨认资产中扣除相关的递延所得税负债。*
+年末，这笔商誉有没有减值？假如买方指望通过原有销售渠道多卖些软件，这笔收购能带来多少收益，就要看软件业务的销售和回款。商誉本身不能独立带来现金流入，买方得把它和预期受益的业务放在一起测试。
 
-**年末测试.** 假设收购带来的协同效应都归这项软件业务，买方按《企业会计准则第 8 号——资产减值》把商誉全部分摊给这个资产组。年末，资产组连同商誉的账面价值为 1,040。预计未来现金流量的现值为 840，公允价值减去处置费用后的净额为 790。两者中较高的一项就是可收回金额。
-
-若不含商誉的资产组未发生减值，计算结果为
-$$
-\begin{aligned}\text{资产组减值损失}&=1\,040-\max(840,790)=200,\\\text{剩余商誉}&=770-200=570.\end{aligned}
-$$
-这笔损失计入当期损益，先冲减商誉。这里的损失小于商誉的账面价值，因而无需再冲减其他资产。
+假设买方预期只有软件业务会受益，因而把 770 的商誉全部分摊给它。年末，这项业务连同商誉的账面价值为 1,040，公允价值为 800，预计处置费用为 10。继续经营所能带来的未来现金流量现值为 840。以下假设其他资产没有单独发生减值，不考虑减值的所得税影响。
 
 ## 性质
 
-**减值测试.** 按照中国企业会计准则，企业合并形成的商誉不摊销。即使没有减值迹象，企业也要在每年年末进行减值测试。若受益的资产组或资产组组合出现减值迹象，先测试不含商誉的部分，确认相应损失，再把商誉计入账面价值进行测试。含商誉的测试中，损失超过商誉的部分按规定分摊给其他资产。见第 8 号准则第四、六、十七、二十二至二十五条。
+**年报中的减值损失.**
 
-国际会计准则 `IAS 36` 以受益的现金产生单元或其组合为对象，比较账面价值与可收回金额。发生减值时，也先冲减商誉。
-
-美国上市公司按 `ASC 350-20-35-8` 做定量测试时，则比较报告单位的账面价值和公允价值。忽略相关所得税影响，账面价值超过公允价值的部分确认为商誉减值损失，最多冲减分摊给该报告单位的全部商誉。这三套准则均不允许转回已经确认的商誉减值损失。
-
-**报表列示.** Teladoc Health（`TDOC`）2022 年合并损益表单列了约 134 亿美元商誉减值。Kraft Heinz（`KHC`）2019 年 2 月公布的约 154 亿美元则合计了 2018 年第四季度商誉和其他无形资产减值。其 2018 财年 10-K 列示该季度合计约 155 亿美元，全年合计约 159 亿美元，其中商誉减值约 70 亿美元。
+上例的损失全部冲减商誉，计入当期损益。读一家公司的[[income-statement|利润表]]时，还得看“减值损失”这一行包括哪些资产。Teladoc Health（`TDOC`）在 2022 年合并损益表中单列商誉减值，约为 134 亿美元。Kraft Heinz（`KHC`）在 2018 年第四季度的业绩公告中把商誉和其他无形资产减值合在了一起。要比较两家公司的商誉减值，就得先把 `KHC` 的两项损失分开。
 
 ## 关联
 
-确认商誉减值时没有相应的现金流出。如果按账面价值计算[[invested-capital|投入资本]]并计入商誉，减值会使投入资本减少，却不会改变收购时付出的价款。假设软件公司没有债务和多余现金，除上述减值外，按收购价计算的投入资本没有其他变化。若次年税后经营利润为 60 M 美元，用原始投入和减值后的账面投入分别计算[[roic|投入资本回报率]]，得到
+**收购回报与账面回报.**
+
+确认减值损失时，买方没有支付现金，也没收回当初付出的价款。若[[invested-capital|投入资本]]包括商誉，账面投入资本却会随之减少。想用[[roic|投入资本回报率]]评价买方当初的[[capital-allocation|资本配置]]决策，分母该取哪个数？
+
+前面用的 1,040 是减值测试时的年末账面价值。衡量当初的投入，得回到购买日的交易。下面仍以 M 美元计，另作一项比较，只沿用收购价和刚算出的商誉减值额。假设软件公司没有债务和多余现金，买方的初始投入就是收购价 1,000。此后除了减值，投入资本没有其他变动。次年[[nopat|税后经营利润]]为 60。
+
+## 补充
+
+### 客户关系和递延所得税负债
+
+购买价款分摊（purchase price allocation，`PPA`）中，客户关系的账面价值比计税基础高 200。按本例的税率计算，购买日的递延所得税负债为
+
 $$
-\frac{60}{1\,000}=6\%,\qquad\frac{60}{800}=7.5\%.
+(200-0)\times25\%=50\ \text{M 美元}.
 $$
-两项计算用了同一笔利润。评价管理层当初的[[capital-allocation|资本配置]]决策，要把这笔减值加回投入资本。若已出售部分业务，只加回仍持有业务的累计商誉减值，利润也取同一范围。
+
+中国内地关于企业合并、单独辨认无形资产和递延所得税负债的规定，分别见《企业会计准则第 20 号——企业合并》第十三、十四条，《企业会计准则解释第 5 号》第一问及《企业会计准则第 18 号——所得税》第十一、十七条。
+
+### 中国内地 · 资产组的可收回金额
+
+商誉应分摊给预期受益的资产组或资产组组合。本例假设软件业务有独立的现金流入，单独构成一个资产组。按《企业会计准则第 8 号——资产减值》，买方要比较继续经营和处置两种方式下可收回的金额，取其中较高者。
+
+$$
+\begin{aligned}
+\text{可收回金额}&=\max(840,800-10)=840,\\
+\text{减值损失}&=1\,040-840=200,\\
+\text{剩余商誉}&=770-200=570.
+\end{aligned}
+$$
+
+商誉不摊销，至少每年年末测试一次。有减值迹象时，先测试不含商誉的资产组并确认相应损失，再把商誉计入后测试。后一次测试的损失先冲减商誉，超过商誉的部分按规定分摊给其他资产。已确认的商誉减值损失不得转回。
+
+### 香港 · 现金产生单元的可收回金额
+
+假设这项软件业务构成一个现金产生单元，买方将商誉全部分摊给它。按 `HKAS 36`，要比较该单元的使用价值 840 和公允价值减去处置成本后的净额 790，取较高者作为可收回金额。
+
+$$
+\begin{aligned}
+\text{减值损失}&=1\,040-840=200,\\
+\text{剩余商誉}&=770-200=570.
+\end{aligned}
+$$
+
+该单元每年要做减值测试，出现减值迹象时也要测试。损失先冲减商誉，本例中无需再冲减其他资产。商誉减值损失不得转回。
+
+### 美国 · 报告单位的公允价值
+
+假设买方是执行美国会计准则的上市公司，这项业务构成一个报告单位。按 `ASC 350-20-35-8` 做定量测试时，直接用报告单位的公允价值 800 与账面价值比较，既不用 840 的使用价值，也不扣除处置费用。
+
+$$
+\begin{aligned}
+\text{商誉减值损失}&=1\,040-800=240,\\
+\text{剩余商誉}&=770-240=530.
+\end{aligned}
+$$
+
+这项减值损失以分摊给报告单位的商誉为限，确认后不得转回。
+
+### 国际准则 · 现金产生单元的可收回金额
+
+商誉要分摊给预期受益的现金产生单元或其组合。假设这项业务构成一个现金产生单元。按 `IAS 36`，应当比较该单元的使用价值和公允价值减去处置成本后的净额，取其中较高者作为可收回金额。
+
+$$
+\begin{aligned}
+\text{可收回金额}&=\max(840,800-10)=840,\\
+\text{减值损失}&=1\,040-840=200,\\
+\text{剩余商誉}&=770-200=570.
+\end{aligned}
+$$
+
+分摊了商誉的单元每年要测试，出现减值迹象时也要测试。损失先冲减商誉。本例中损失小于商誉，无需再冲减其他资产。商誉减值损失不得转回。
+
+### Kraft Heinz 的季度公告与全年数字
+
+`KHC` 在 2019 年 2 月的业绩公告中披露，2018 年第四季度商誉和其他无形资产减值合计约 154 亿美元。
+
+`KHC` 后来提交的 2018 财年 `10-K` 将该季度的合计数列为约 155 亿美元。全年两项合计约 159 亿美元，其中商誉减值约 70 亿美元，其他无形资产减值约 89 亿美元。
+
+### 中国内地 · 扣除 200 后的回报率
+
+两项回报率用的是同一笔利润。后一个比率更高，完全是因为分母减少了。下式中金额以 M 美元计。
+
+$$
+\begin{aligned}
+\text{按原始投入}&=\frac{60}{1\,000}=6\%,\\
+\text{按减值后账面额}&=\frac{60}{1\,000-200}=7.5\%.
+\end{aligned}
+$$
+
+### 香港 · 扣除 200 后的回报率
+
+两项回报率用的是同一笔利润。后一个比率更高，完全是因为分母减少了。下式中金额以 M 美元计。
+
+$$
+\begin{aligned}
+\text{按原始投入}&=\frac{60}{1\,000}=6\%,\\
+\text{按减值后账面额}&=\frac{60}{1\,000-200}=7.5\%.
+\end{aligned}
+$$
+
+### 美国 · 扣除 240 后的回报率
+
+两项回报率用的是同一笔利润。后一个比率更高，完全是因为分母减少了。下式中金额以 M 美元计。
+
+$$
+\begin{aligned}
+\text{按原始投入}&=\frac{60}{1\,000}=6\%,\\
+\text{按减值后账面额}&=\frac{60}{1\,000-240}\approx7.89\%.
+\end{aligned}
+$$
+
+### 国际准则 · 扣除 200 后的回报率
+
+两项回报率用的是同一笔利润。后一个比率更高，完全是因为分母减少了。下式中金额以 M 美元计。
+
+$$
+\begin{aligned}
+\text{按原始投入}&=\frac{60}{1\,000}=6\%,\\
+\text{按减值后账面额}&=\frac{60}{1\,000-200}=7.5\%.
+\end{aligned}
+$$
+
+### 只比较仍持有的业务
+
+本例中，把累计商誉减值加回分母，就能还原买方的初始投入。如果买方已经出售部分业务，要还原仍持有业务的投入，就只加回这部分业务累计确认的商誉减值，利润也取同一范围。
 
 如果买方公布的调整后利润还剔除了客户关系摊销，核查[[earnings-quality|盈利质量]]时，可以对照它为留住客户实际花了多少钱。
 
 # goodwill and impairment
 
-A buyer offers USD 1 billion for a software company with net assets of just USD 80 million on its books. Is the whole USD 920 million difference goodwill?
+A buyer pays USD 1 billion for all the shares of a software company with net assets of USD 80 million on its books. Is the entire USD 920 million difference goodwill?
 
-The company earns revenue from multiyear service contracts. Its balance sheet does not show the resulting customer relationships as a separate asset. In this case, the buyer recognizes those relationships and the related deferred tax liability. Goodwill is what remains after subtracting the adjusted identifiable net assets from the price paid.
-
-The expected benefits reflected in goodwill depend on the business that earns the cash flows. That is why the buyer tests goodwill for impairment together with the operations that benefit from the acquisition.
+The company earns revenue from multiyear service contracts. Its [[balance-sheet|balance sheet]] does not show the resulting customer relationships as a separate asset. Their contractual basis allows the buyer to identify them separately from goodwill. Recognizing that asset and the related liability changes how much of the price the buyer assigns to goodwill.
 
 ## Definition
 
-Suppose a buyer acquires all the shares of a business in one transaction outside common control. Let $P$ be the acquisition cost, $A$ the identifiable assets acquired and $L$ the liabilities assumed, each measured under the applicable acquisition-date rules. If $P>A-L$, the buyer recognizes the excess as **goodwill** in its consolidated accounts,
+**Allocating the purchase price.**
+
+Suppose a buyer acquires all the shares of a business in a single transaction and the two parties are not under common control. Let $P$ denote the cost of the acquisition. Identifiable net assets equal the identifiable assets acquired, $A$, less the liabilities assumed, $L$, measured at the acquisition date under the applicable standards. If $P>A-L$, the buyer recognizes the excess as **goodwill** in its [[consolidated-statements|consolidated financial statements]]. Thus
 $$
 G=P-(A-L).
 $$
 
-See Articles 13 and 14 of China’s Accounting Standard for Business Enterprises No. 20. Question 1 of Interpretation No. 5 addresses intangible assets the acquired business previously had not recognized.
+Amounts below are in millions of US dollars. For the software acquisition, assume the customer relationships have a fair value of 200 and a tax base of zero. The tax rate is $25\%$ and there are no other adjustments. The buyer recognizes a deferred tax liability on this difference, so identifying the asset adds less than 200 to net assets.
+
+![In USD millions, book net assets of 80 plus customer relationships of 200 less a deferred tax liability of 50 give identifiable net assets of 230. The remaining 770 of the purchase price of 1,000 is goodwill.](#fig-1)
+*Purchase price allocation at the acquisition date (USD millions). The deferred tax liability offsets part of the increase in identifiable net assets from recognizing the customer relationships.*
+
+Identifiable net assets are now 150 above the original book value. That leaves 770 of the 920 difference as goodwill.
 
 ## Examples
 
-**Purchase price allocation (PPA).** Amounts in this example are in USD millions. For the software acquisition, assume that the customer relationships arise from contractual rights, have a fair value of 200 and a tax base of zero. At a tax rate of $25\%$, the difference gives rise to a deferred tax liability (Chinese Standard No. 18, Articles 11 and 17). Assume no other adjustments to the target’s books.
+**The year-end impairment test.**
 
-![In USD millions, book net assets of 80 plus customer relationships of 200 less a deferred tax liability of 50 give identifiable net assets of 230. The remaining 770 of the purchase price of 1,000 is goodwill.](#fig-1)
-*Purchase price allocation at the acquisition date (USD millions). The deferred tax liability reduces the net increase in identifiable assets from recognizing the customer relationships.*
+Goodwill generates no independent cash inflows. Suppose the buyer plans to sell the acquired software through its own distribution network. Any benefit would show up in sales and collections from the software business. The buyer therefore tests goodwill together with the operations expected to benefit.
 
-**Year-end test.** Suppose the software business is the only asset group expected to benefit from the synergies. Under China’s Standard No. 8, the buyer allocates all the goodwill to this group. At year-end its carrying amount including goodwill is 1,040. The present value of expected cash flows is 840 and fair value less costs of disposal is 790. The higher of the two is the recoverable amount.
-
-Assuming no impairment of the group excluding goodwill, the test gives
-$$
-\begin{aligned}\text{Loss}&=1{,}040-\max(840,790)=200,\\\text{Goodwill remaining}&=770-200=570.\end{aligned}
-$$
-The buyer recognizes the loss in profit or loss and writes down goodwill first. Here, goodwill absorbs the entire loss, leaving the carrying amounts of the other assets unchanged.
+Assume only the software business benefits, so the buyer assigns all 770 of goodwill to it. At year-end the business has a carrying amount of 1,040 including goodwill. Its fair value is 800, and disposal would cost 10. The present value of cash flows from continued use is 840. Assume no other asset is separately impaired and ignore tax effects of the write-down.
 
 ## Properties
 
-**Impairment tests.** Under Chinese standards, acquired goodwill is not amortized. The buyer tests it at each year-end even if there are no signs of impairment. If there are signs of impairment, the buyer first tests the asset group or groups excluding goodwill and recognizes any resulting loss. It then tests the group including goodwill. Any further loss beyond the goodwill balance is allocated to other assets subject to limits (Standard No. 8, Articles 4, 6, 17 and 22–25).
+**Reported impairment losses.**
 
-Under `IAS 36` the buyer tests a cash-generating unit or group of units against its recoverable amount, reducing goodwill first.
-
-For a US public company, the quantitative test under `ASC 350-20-35-8` compares a reporting unit’s carrying amount with its fair value. Ignoring tax effects, the goodwill impairment loss equals any excess of carrying amount over fair value, capped at the goodwill allocated to that reporting unit. All three frameworks prohibit reversing goodwill impairment.
-
-**Reported losses.** Teladoc Health (`TDOC`) reported about USD 13.4 billion of goodwill impairment in its 2022 consolidated statement of operations. The USD 15.4 billion Kraft Heinz (`KHC`) announced in February 2019 combined goodwill and other intangible asset impairments for the fourth quarter of 2018. Its fiscal 2018 Form 10-K put that quarter’s total at about USD 15.5 billion and the annual total at USD 15.9 billion, of which about USD 7 billion was goodwill impairment.
+In the example the entire loss reduces goodwill and is charged to earnings. Which assets does an impairment line cover in an actual filing? Teladoc Health (`TDOC`) reported about USD 13.4 billion of goodwill impairment on a separate line in its 2022 consolidated [[income-statement|statement of operations]]. Kraft Heinz (`KHC`) combined goodwill and other intangible asset impairments in its earnings release for the fourth quarter of 2018. A comparison of goodwill charges alone requires a breakdown of the `KHC` total.
 
 ## Connections
 
-A goodwill impairment is a noncash charge. If the book value of [[invested-capital|invested capital]] includes goodwill, the charge reduces that value without changing what the buyer paid. Suppose the software company had no debt or excess cash and the impairment was the only change to invested capital since the purchase. With after-tax operating profit of USD 60 million the following year, the [[roic|return on invested capital]] based on the original price and on the written-down amount, respectively, is
+**Return on the original investment.**
+
+A goodwill impairment is a noncash charge. If the book value of [[invested-capital|invested capital]] includes goodwill, the charge reduces that value without returning any of the purchase price to the buyer.
+
+What denominator should we use to assess this [[capital-allocation|capital allocation]] decision using [[roic|return on invested capital]]? The 1,040 used in the impairment test is a year-end carrying amount. To judge the acquisition, we need the amount the buyer originally paid.
+
+For a separate comparison, keep the purchase price and the goodwill charge from the example. Suppose the software company had no debt or excess cash. In USD millions, the initial investment equals the purchase price of 1,000. The write-down is the only change to invested capital, and [[nopat|net operating profit after tax]] the following year is 60.
+
+## Supplements
+
+### Customer relationships and deferred tax
+
+In the purchase price allocation (`PPA`), the carrying amount of the customer relationships exceeds their tax base by 200. At the assumed tax rate, the deferred tax liability at acquisition is, in millions of US dollars,
+
 $$
-\frac{60}{1{,}000}=6\%,\qquad\frac{60}{800}=7.5\%.
+(200-0)\times25\%=50.
 $$
-Both calculations use the same profit. To assess the original [[capital-allocation|capital allocation]] decision, add the impairment back to invested capital. After a partial disposal, include only the cumulative impairments and profits attributable to the operations still held.
+
+For the mainland Chinese requirements, see ASBE No. 20, Articles 13 and 14, on business combinations, Interpretation No. 5, Question 1, on identifying intangible assets, and ASBE No. 18, Articles 11 and 17, on deferred tax.
+
+### Mainland China · Recoverable amount of the asset group
+
+Goodwill is allocated to the asset group or groups expected to benefit. Suppose the software business generates independent cash inflows and constitutes one such group. Under China’s Standard No. 8, the recoverable amount is the higher of the present value of expected cash flows and fair value less costs of disposal.
+
+$$
+\begin{aligned}
+\text{Recoverable amount}&=\max(840,800-10)=840,\\
+\text{Impairment loss}&=1{,}040-840=200,\\
+\text{Goodwill left}&=770-200=570.
+\end{aligned}
+$$
+
+The buyer tests goodwill at each year-end and does not amortize it. If there are signs of impairment, the buyer first tests the group excluding goodwill and recognizes any loss. It then tests the group including goodwill. Any resulting impairment reduces goodwill first, with any excess allocated to other assets subject to limits. Goodwill impairment cannot be reversed.
+
+### Hong Kong · Recoverable amount of the cash-generating unit
+
+Suppose the software operation is the cash-generating unit to which the buyer allocated goodwill. Under `HKAS 36` the recoverable amount is the higher of value in use, 840, and fair value less costs of disposal, 790.
+
+$$
+\begin{aligned}
+\text{Impairment loss}&=1{,}040-840=200,\\
+\text{Goodwill left}&=770-200=570.
+\end{aligned}
+$$
+
+The buyer tests the unit annually and whenever there is an indication of impairment. The loss reduces goodwill first. Here it leaves the other assets unchanged. Goodwill impairment cannot be reversed.
+
+### United States · Fair value of the reporting unit
+
+Suppose the buyer is a public company applying US GAAP and the software business is a reporting unit. The quantitative test under `ASC 350-20-35-8` compares the unit’s carrying amount with its fair value of 800. It does not use the value in use of 840 or deduct disposal costs.
+
+$$
+\begin{aligned}
+\text{Impairment loss}&=1{,}040-800=240,\\
+\text{Goodwill left}&=770-240=530.
+\end{aligned}
+$$
+
+The loss cannot exceed the goodwill allocated to the reporting unit. Once recognized, the loss cannot be reversed.
+
+### IFRS · Recoverable amount of the cash-generating unit
+
+Goodwill is allocated to a cash-generating unit or group of units expected to benefit. Suppose this business constitutes one such unit. Under `IAS 36` the buyer takes the higher of the unit’s value in use and its fair value less costs of disposal.
+
+$$
+\begin{aligned}
+\text{Recoverable amount}&=\max(840,800-10)=840,\\
+\text{Impairment loss}&=1{,}040-840=200,\\
+\text{Goodwill left}&=770-200=570.
+\end{aligned}
+$$
+
+The buyer tests a unit containing goodwill annually and whenever there is an indication of impairment. The loss reduces goodwill first. Here it leaves the other assets unchanged. Goodwill impairment cannot be reversed.
+
+### Quarterly and annual figures at Kraft Heinz
+
+In February 2019, `KHC` announced a combined impairment loss of about USD 15.4 billion on goodwill and other intangible assets for the fourth quarter of 2018.
+
+In its subsequent fiscal 2018 Form 10-K, `KHC` put that quarter’s combined loss at about USD 15.5 billion. The full-year loss of USD 15.9 billion comprised roughly USD 7 billion for goodwill and USD 8.9 billion for other intangible assets.
+
+### Mainland China · A write-down of 200
+
+The same profit gives two different returns. Only the denominator changes. Amounts are in millions of US dollars.
+
+$$
+\begin{aligned}
+\text{Return on cost}&=\frac{60}{1{,}000}=6\%,\\
+\text{After impairment}&=\frac{60}{1{,}000-200}=7.5\%.
+\end{aligned}
+$$
+
+### Hong Kong · A write-down of 200
+
+The same profit gives two different returns. Only the denominator changes. Amounts are in millions of US dollars.
+
+$$
+\begin{aligned}
+\text{Return on cost}&=\frac{60}{1{,}000}=6\%,\\
+\text{After impairment}&=\frac{60}{1{,}000-200}=7.5\%.
+\end{aligned}
+$$
+
+### United States · A write-down of 240
+
+The same profit gives two different returns. Only the denominator changes. Amounts are in millions of US dollars.
+
+$$
+\begin{aligned}
+\text{Return on cost}&=\frac{60}{1{,}000}=6\%,\\
+\text{After impairment}&=\frac{60}{1{,}000-240}\approx7.89\%.
+\end{aligned}
+$$
+
+### IFRS · A write-down of 200
+
+The same profit gives two different returns. Only the denominator changes. Amounts are in millions of US dollars.
+
+$$
+\begin{aligned}
+\text{Return on cost}&=\frac{60}{1{,}000}=6\%,\\
+\text{After impairment}&=\frac{60}{1{,}000-200}=7.5\%.
+\end{aligned}
+$$
+
+### Matching profit and capital after a disposal
+
+Adding back cumulative goodwill impairments restores the original investment in this example. After a partial disposal, include only the cumulative impairments and profits attributable to the operations still held.
 
 If the buyer also excludes amortization of customer relationships from adjusted earnings, compare that adjustment with the actual cost of retaining customers when evaluating [[earnings-quality|earnings quality]].
 

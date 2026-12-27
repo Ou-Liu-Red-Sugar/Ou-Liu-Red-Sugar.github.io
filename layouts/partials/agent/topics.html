@@ -3,7 +3,9 @@
 {{- $zh := eq $lang "zh" -}}
 {{- $base := printf "agent/%s/wiki/" $lang -}}
 {{- $lib := .Site.Data.anima -}}
+{{- $notice := printf "> %s" (partial "wiki/agent-note.html" $lang) -}}
 {{- $index := slice (cond $zh "# Wiki · 学科索引" "# Wiki by subject") ""
+  $notice ""
   (printf "[%s](%s) · [%s](%s)" (cond $zh "双语词目与别名" "Bilingual titles and aliases")
   ("agent/wiki.json" | absURL) (cond $zh "缩写与准则" "Abbreviations and standards")
   (printf "agent/%s/glossary.json" $lang | absURL)) -}}
@@ -11,7 +13,7 @@
   {{- $index = $index | append "" (print "## " (index .title $lang)) "" -}}
   {{- range where $lib.index.fields "domain" .key -}}
     {{- $title := index .title $lang -}}
-    {{- $rows := slice (print "# " $title) "" -}}
+    {{- $rows := slice (print "# " $title) "" $notice "" -}}
     {{- range .items -}}
       {{- $term := index $lib.terms . -}}
       {{- $row := printf "- [%s](%s)" (index $term.title $lang) (printf "%s%s.md" $base . | absURL) -}}

@@ -1,0 +1,6 @@
+{{- $note := index site.Data.wiki_notice . -}}
+{{- $review := $note.review -}}
+{{- if site.Data.anima.index.includesDrafts -}}
+  {{- $review = partial "wiki/status.html" . -}}
+{{- end -}}
+{{- return (delimit (slice $review $note.reuse) (cond (eq . "zh") "" " ")) -}}

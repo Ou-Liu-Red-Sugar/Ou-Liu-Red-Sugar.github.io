@@ -14,6 +14,12 @@ url = "/zh/notebook/compounding-inflation-opportunity-cost/"
 zh = "NB-A04 · 复利、通胀与机会成本"
 en = "NB-A04 · Compounding and Opportunity Cost"
 
+[[sources]]
+collection = "notebook"
+url = "/zh/notebook/price-position-risk-reward-alternatives/"
+zh = "NB-F05 · 买入价格、持有回报与替代选择"
+en = "NB-F05 · Purchase Price, Holding-Period Return and Alternatives"
+
 [[references]]
 author = "CFA Institute"
 title = "GIPS Standards Handbook for Firms"
@@ -27,23 +33,23 @@ locators = [
 
 # 复合年增长率
 
-两个投资组合的单位净值起初相同，四年后也一样。其中一个组合每年都涨，另一个却在最后一年跌了四成多。如果每年都按同一个比例增长，要达到第四年末的净值，每年得增长百分之几？
+两个投资组合的单位净值起初都是 100，四年后都涨到了 146.41。甲每年都涨，乙却在最后一年跌了四成多。如果每年的涨幅都一样，每年要涨百分之几，才能在第四年末达到同样的净值？这个固定的年增长率就是**复合年增长率**（CAGR）。
 
 ## 定义
 
-设期初值为 $V_0>0$，经过 $n>0$ 年后为 $V_n>0$。使 $V_0(1+g)^n=V_n$ 成立的年增长率 $g>-1$ 称为**复合年增长率**（CAGR），即
+设期初值为 $V_0>0$，$n>0$ 年后的期末值为 $V_n>0$。满足 $V_0(1+g)^n=V_n$ 的年增长率 $g>-1$ 称为**复合年增长率**（CAGR）。解得
 $$
 g=\left(\frac{V_n}{V_0}\right)^{1/n}-1.
 $$
 
 ## 例子
 
-**组合净值.** 假设两个组合都不分红，单位净值从 100 起步。甲每年增长 $10\%$，乙在第三年末涨到 260，第四年又跌回甲的水平。
+**组合净值.** 假设两个组合都不分红。甲的单位净值每年增长 $10\%$，乙到第三年末已涨至 260，第四年又跌回甲的水平。
 
 ![甲的单位净值由 100 依次增至 110、121、133.1 和 146.41。乙由 100 依次变为 135、180、260 和 146.41，最后一年跌了约 43.69%。](#fig-1)
 *图中只标出期初和各年末的净值。单凭这些点，看不出年内还发生过哪些涨跌。*
 
-从期初一直持有到第四年末，两个组合的复合年增长率相同。
+如果从期初一直持有到第四年末，两个组合的复合年增长率都是
 $$
 g=\left(\frac{146.41}{100}\right)^{1/4}-1=10\%.
 $$
@@ -52,59 +58,93 @@ $$
 \frac{146.41}{260}-1\approx-43.69\%.
 $$
 
-**营业收入.** 图中从期初到第四年末有五个时点，相隔四年。同样，用一家软件公司连续五个财年的营业收入，只能算出四个同比增长率。假设这五年的营业收入依次为 100、135、150、165 和 207.36 M 美元，复合年增长率为
+**营业收入.** 图上有五个观察时点，相邻两点各隔一年，共有四段。看一家公司的营业收入也是一样，连续五个财年的数据只能算出四个同比增长率。假设一家软件公司这五年的营业收入依次为 100、135、150、165 和 207.36 M 美元，收入的复合年增长率为
 $$
 g=\left(\frac{207.36}{100}\right)^{1/4}-1=20\%.
 $$
 
 ## 性质
 
-**几何平均与算术平均.** 把这家公司的四个同比增长率相加再除以四，也能得到 $20\%$ 吗？
+**几何平均与算术平均.** 这家软件公司四个同比增长率的算术平均数也是 $20\%$ 吗？四年的增速依次约为 $35\%$、$11.11\%$、$10\%$ 和 $25.67\%$。它们的算术平均数约为 $20.45\%$，比复合年增长率高了约 0.45 个百分点。
 
-设 $n$ 个完整年度的增长率为 $r_1,\ldots,r_n$，每年的增长因子 $1+r_t$ 都为正。如果期末值完全由逐年增长累积而来，根据[[compound-interest|复利]]公式，
+为什么会有这个差别？以第二个财年为例，收入增长 $35\%$ 后达到 135 M 美元。下一个财年的增速就要以这 135 M 美元为基数。由于每年都在上一年的基础上增长，各年的增长因子要相乘。
+
+设 $n$ 个完整年度的增长率为 $r_1,\ldots,r_n$，且各年的增长因子 $1+r_t$ 都为正。如果期初值到期末值的变化全部来自逐年增长，根据[[compound-interest|复利]]公式就有
+$$
+(1+g)^n=\frac{V_n}{V_0}=\prod_{t=1}^n(1+r_t).
+$$
+两边开 $n$ 次方，得到
 $$
 1+g=\left(\prod_{t=1}^n(1+r_t)\right)^{1/n}.
 $$
-因此，$1+g$ 是各年增长因子的几何平均数。由算术平均与几何平均不等式，
+因此，$1+g$ 是各年增长因子的几何平均数。记各年增长率的算术平均数为 $\bar r$，则增长因子的算术平均数为 $1+\bar r$。由算术平均与几何平均不等式，$1+g\le 1+\bar r$，所以
 $$
 g\le\bar r=\frac1n\sum_{t=1}^n r_t.
 $$
-只有各年增长率完全相等时才取等号。这家软件公司的收入同比增速依次约为 $35\%$、$11.11\%$、$10\%$ 和 $25.67\%$，算术平均数约为 $20.45\%$，高于复合年增长率。
+等号成立当且仅当每年的增长率都相等。图中的甲就满足这一条件。
 
-**小幅波动下的近似.** 各年增长率相差不大时，可以用它们的方差估计算术平均数比复合年增长率高多少。将增长率写成小数，记这 $n$ 年增长率的方差为
+**小幅波动下的近似.** 各年增长率比较接近时，算术平均数比复合年增长率高多少，可以用方差来估计。以下将增长率写成小数，记这 $n$ 年增长率的方差为
 $$
 \sigma^2=\frac1n\sum_{t=1}^n(r_t-\bar r)^2.
 $$
-若各年的增长率与平均数之差 $r_t-\bar r$ 的绝对值相对于 $1+\bar r$ 都很小，就可以把 $\ln(1+r_t)$ 在 $\bar r$ 附近展开到二阶。这些差值之和为零，所以取平均时一次项恰好抵消。
+各年增速是否足够接近，要看每年的增长因子偏离平均增长因子 $1+\bar r$ 的幅度。记第 $t$ 年的相对偏差为
+$$
+\begin{aligned}
+d_t&=\frac{(1+r_t)-(1+\bar r)}{1+\bar r}\\
+&=\frac{r_t-\bar r}{1+\bar r}.
+\end{aligned}
+$$
+对前面的几何平均数取对数，就能把连乘化为求和。再利用 $1+r_t=(1+\bar r)(1+d_t)$，可得
 $$
 \begin{aligned}
 \ln(1+g)&=\frac1n\sum_{t=1}^n\ln(1+r_t)\\
-&\approx\ln(1+\bar r)-\frac{\sigma^2}{2(1+\bar r)^2}.
+&=\ln(1+\bar r)\\
+&\quad+\frac1n\sum_{t=1}^n\ln(1+d_t).
 \end{aligned}
 $$
-取指数并保留到偏差的二次项，得到
+若每个 $|d_t|$ 都很小，对数展开到二次项就给出近似式
+$$
+\ln(1+d_t)\approx d_t-\frac{d_t^2}{2}.
+$$
+各年相对偏差的平均数为零，所以取平均时一次项恰好抵销。将各年相对偏差先平方再取平均，结果为 $\sigma^2/(1+\bar r)^2$，代入二次项后得到
+$$
+\begin{aligned}
+\ln(1+g)&\approx\ln(1+\bar r)\\
+&\quad-\frac{\sigma^2}{2(1+\bar r)^2}.
+\end{aligned}
+$$
+两边取指数，同样只保留到相对偏差的二次项，得到
 $$
 g\approx\bar r-\frac{\sigma^2}{2(1+\bar r)}.
 $$
 若 $|\bar r|$ 也很小，还可以进一步简化为 $g\approx\bar r-\sigma^2/2$。
 
-回到图中的组合乙，最后一年的收益率远低于四年的算术平均数。
+用二阶近似式估算组合乙的复合年增长率，误差有多大？由图中的五个净值可以算出四个年度收益率。它们的算术平均数为 $\bar r\approx0.17272$，方差为 $\sigma^2\approx0.12567$。乙在最后一年下跌约 $43.69\%$，相对偏差的绝对值为
 $$
-\frac{|r_4-\bar r|}{1+\bar r}\approx52\%.
+|d_4|=\frac{|r_4-\bar r|}{1+\bar r}\approx52\%.
 $$
-用未经简化的二阶近似式，算出的复合年增长率约为 $11.91\%$，高于准确值 $10\%$。
+最后一年的偏差已经很大，不满足二阶近似的条件。即使用未简化的近似式，算出的复合年增长率也约为 $11.91\%$，比准确值 $10\%$ 高出约 1.91 个百分点。
 
-**账户资金进出.** 前面比较的是组合的单位净值。若改看个人账户余额，余额翻倍就代表赚了一倍吗？假设年初账户里有 100 元，全年没有盈亏，年末又存入 100 元。余额增至 200 元，投资收益率仍为零。
+**账户资金进出.** 乙最后一年的跌幅可以从单位净值看出来。若手头只有账户余额，余额翻倍是否就意味着赚了一倍？假设投资者年初存入 100 元，全年没有盈亏。年末估值当天，投资者又存入 100 元。按存款刚到账时的余额估值，期末账户价值为 200 元。
 
-要衡量组合本身的表现，可以按资金进出的时点分段。每笔资金进出前的余额是上一段的期末值，进出后的余额是下一段的期初值。记各段收益率为 $q_1,\ldots,q_k$，全程的时间加权收益率为
+要衡量组合本身的表现，可以按外部资金进出的时点分段。每笔资金进出前的余额是上一段的期末值，进出后的余额是下一段的期初值。记各段收益率为 $q_1,\ldots,q_k$，全程的时间加权收益率为
 $$
 R_{\mathrm{TW}}=\prod_{j=1}^k(1+q_j)-1.
 $$
-资金加权收益率还考虑投资者在各个时点投入了多少钱。站在投资者的角度，期初投入和追加投资是现金流出，取款和期末清算所得是现金流入。按实际日期求这组现金流的内部收益率，就得到一种常用的资金加权收益率。
+如果要衡量投资者的资金回报率，还要考虑每笔钱投入和取出的时点及金额。站在投资者的角度，期初投入和追加投资是现金流出，取款是现金流入，期末账户余额也视同当日全部取回。按实际日期求这组现金流的内部收益率，就得到一种常用的资金加权收益率。
 
-上例中，期末余额扣除当天存入的 100 元，恰好等于期初的 100 元，两种收益率都是零。
+上例的持有期在第二笔存款到账时结束。入账前的余额仍是年初的 100 元，所以全年的时间加权收益率为零。计算资金加权收益率时，年初投入 100 元，年末追加的 100 元与同日的期末余额 200 元相抵。记年化内部收益率为 $r$，则
+$$
+\frac{200-100}{1+r}=100,\qquad r=0.
+$$
+能这样相抵，是因为追加存款和期末估值在同一天。若在年中追加，就要按实际存款日期计算。
 
-**起止值.** 定义要求期初值和期末值都为正。若投资本金为正，中途没有资金进出，期末资产归零，累计收益率就是 $-100\%$。若企业从亏损转为盈利，直接比较两期的利润金额即可。
+本例的持有期恰好是一年。若持有期为 $n$ 年，要和年化内部收益率比较，还需把累计时间加权收益率换算为年化收益率
+$$
+g_{\mathrm{TW}}=(1+R_{\mathrm{TW}})^{1/n}-1.
+$$
+
+**起止值.** 这里的复合年增长率要求期初值和期末值都为正。若投资本金为正，中途没有资金进出，期末资产归零，累计收益率就是 $-100\%$。若企业从亏损转为盈利，基期利润为负，也不符合这里的定义，可以直接比较两期的利润金额。
 
 ## 关联
 
@@ -120,7 +160,7 @@ $$
 
 # compound annual growth rate
 
-Two portfolios start with the same net asset value per unit. Four years later their values per unit are again equal. One portfolio gains every year, while the other loses more than $40\%$ in the final year. What constant annual growth rate would take them from their starting value to their common ending value?
+Two portfolios start at a net asset value of 100 per unit and reach 146.41 four years later. Portfolio A gains every year, while B loses more than $40\%$ in the final year. What constant annual rate would take 100 to 146.41 in four years? That rate is the **compound annual growth rate** (CAGR).
 
 ## Definition
 
@@ -131,7 +171,7 @@ $$
 
 ## Examples
 
-**Portfolio returns.** Both portfolios start at 100 per unit and make no distributions. Portfolio A grows by $10\%$ each year. Portfolio B reaches 260 at the end of year three, then falls back to A's level in year four.
+**Portfolio returns.** Suppose neither portfolio makes distributions. Portfolio A grows by $10\%$ each year. Portfolio B reaches 260 at the end of year three, then falls back to A's level in year four.
 
 ![A grows from 100 to 110, 121, 133.1 and 146.41. B goes from 100 to 135, 180, 260 and 146.41, losing about 43.69% in the final year.](#fig-1)
 *The lines connect the initial and year-end values. The chart does not show how either portfolio fluctuated within each year.*
@@ -152,27 +192,52 @@ $$
 
 ## Properties
 
-**Geometric and arithmetic means.** Would the arithmetic average of the company's four year-over-year growth rates also be $20\%$?
+**Geometric and arithmetic means.** Is the arithmetic mean of the software company’s four annual growth rates also $20\%$? The rates were approximately $35\%$, $11.11\%$, $10\%$ and $25.67\%$. Their arithmetic mean was about $20.45\%$, or 0.45 percentage points above the CAGR.
 
-Suppose annual rates $r_1,\ldots,r_n$ over $n$ full years account for the entire change, with $1+r_t>0$ each year. By [[compound-interest|compounding]],
+Why the difference? In the second fiscal year, revenue rose by $35\%$ to USD 135 million. That USD 135 million became the base for the next year’s growth. Since each year’s growth applies to the previous year’s revenue, the growth factors multiply.
+
+Suppose the annual rates $r_1,\ldots,r_n$ over $n$ full years account for the entire change, with $1+r_t>0$ each year. By [[compound-interest|compounding]] we get
+$$
+(1+g)^n=\frac{V_n}{V_0}=\prod_{t=1}^n(1+r_t).
+$$
+Taking the $n$th root gives
 $$
 1+g=\left(\prod_{t=1}^n(1+r_t)\right)^{1/n}.
 $$
-Thus $1+g$ is the geometric mean of the annual growth factors $1+r_t$. The arithmetic–geometric mean inequality gives
+Thus $1+g$ is the geometric mean of the annual growth factors. If $\bar r$ is the arithmetic mean of the growth rates, then $1+\bar r$ is the arithmetic mean of the growth factors. The arithmetic–geometric mean inequality gives $1+g\le 1+\bar r$, so
 $$
 g\le\bar r=\frac1n\sum_{t=1}^n r_t.
 $$
-Equality holds only if all annual growth rates are identical. The software company's annual revenue growth rates were approximately $35\%$, $11.11\%$, $10\%$ and $25.67\%$. Their arithmetic mean was about $20.45\%$, above the CAGR.
+Equality holds if and only if the growth rate is the same every year, as it is for portfolio A.
 
 **An approximation for small deviations.** When the annual growth rates are close together, their variance helps estimate how much the arithmetic mean exceeds the CAGR. Express the rates as decimals and define their variance over the $n$ years as
 $$
 \sigma^2=\frac1n\sum_{t=1}^n(r_t-\bar r)^2.
 $$
-When each $|r_t-\bar r|$ is small relative to $1+\bar r$, expand $\ln(1+r_t)$ to second order around $\bar r$. The deviations sum to zero, so the linear terms cancel when we take the average.
+What matters is how far each growth factor lies from the average growth factor $1+\bar r$, relative to that average. Define the relative deviation in year $t$ as
+$$
+\begin{aligned}
+d_t&=\frac{(1+r_t)-(1+\bar r)}{1+\bar r}\\
+&=\frac{r_t-\bar r}{1+\bar r}.
+\end{aligned}
+$$
+Taking logs of the geometric mean turns the product into a sum. Using $1+r_t=(1+\bar r)(1+d_t)$ gives
 $$
 \begin{aligned}
 \ln(1+g)&=\frac1n\sum_{t=1}^n\ln(1+r_t)\\
-&\approx\ln(1+\bar r)-\frac{\sigma^2}{2(1+\bar r)^2}.
+&=\ln(1+\bar r)\\
+&\quad+\frac1n\sum_{t=1}^n\ln(1+d_t).
+\end{aligned}
+$$
+When every $|d_t|$ is small, the second-order approximation to the logarithm is
+$$
+\ln(1+d_t)\approx d_t-\frac{d_t^2}{2}.
+$$
+The relative deviations average to zero, so the linear terms cancel. The mean of the squared deviations is $\sigma^2/(1+\bar r)^2$. Substituting this into the quadratic term gives
+$$
+\begin{aligned}
+\ln(1+g)&\approx\ln(1+\bar r)\\
+&\quad-\frac{\sigma^2}{2(1+\bar r)^2}.
 \end{aligned}
 $$
 Exponentiating and retaining terms through second order gives
@@ -181,23 +246,32 @@ g\approx\bar r-\frac{\sigma^2}{2(1+\bar r)}.
 $$
 If $|\bar r|$ is also small, this simplifies further to $g\approx\bar r-\sigma^2/2$.
 
-Portfolio B's final-year return was well below the arithmetic mean of its four annual returns.
+How well does the second-order approximation work for portfolio B? The four annual returns calculated from the chart have an arithmetic mean of $\bar r\approx0.17272$ and a variance of $\sigma^2\approx0.12567$. B lost about $43.69\%$ in the final year. Its growth factor that year differed from the mean by
 $$
-\frac{|r_4-\bar r|}{1+\bar r}\approx52\%.
+|d_4|=\frac{|r_4-\bar r|}{1+\bar r}\approx52\%.
 $$
-Even the full second-order approximation gives a CAGR of about $11.91\%$, well above the exact rate of $10\%$.
+The final year alone violates the small-deviation assumption. Even the full second-order approximation gives a CAGR of about $11.91\%$, roughly 1.91 percentage points above the exact rate of $10\%$.
 
-**External cash flows.** The chart tracks the value per unit. If an investor's account balance doubles, has the investment earned a 100% return? An account starts with 100 yuan, earns nothing and receives another 100 yuan at year-end. Its balance doubles to 200 yuan while its investment return is zero.
+**External cash flows.** We measured B’s final-year loss using net asset value per unit. What can an account balance tell us? If it doubles, has the investor earned a $100\%$ return? Suppose the investor deposits 100 yuan at the start of the year and the portfolio records no gain or loss. At year-end the investor deposits another 100 yuan. The account is valued immediately afterward at 200 yuan.
 
 To measure portfolio performance, divide the period at each external cash flow. The balance just before the flow closes one subperiod and the balance immediately after it opens the next. If the subperiod returns are $q_1,\ldots,q_k$, the cumulative time-weighted return is
 $$
 R_{\mathrm{TW}}=\prod_{j=1}^k(1+q_j)-1.
 $$
-A money-weighted return reflects the amounts and timing of the investor's cash flows. One method is to compute the internal rate of return on the dated cash flows from the investor's perspective. The initial investment and later contributions are outflows. Withdrawals and the ending liquidation value are inflows.
+A money-weighted return reflects both the size and timing of the investor’s cash flows. From the investor’s perspective, the initial investment and later contributions are outflows. Withdrawals are inflows, and we treat the ending balance as if the investor withdrew it on the valuation date. One common measure of the money-weighted return is the internal rate of return on these dated cash flows.
 
-In the example, subtracting the final deposit of 100 yuan from the closing balance leaves the original 100 yuan. Both returns are zero.
+In our example the account still holds 100 yuan just before the year-end deposit. Since the holding period ends when the investor makes that deposit, the time-weighted return for the year is zero. For the money-weighted return, the initial outflow is 100 yuan. At year-end we offset the 100 yuan deposit against the ending balance of 200 yuan. The annual internal rate of return $r$ satisfies
+$$
+\frac{200-100}{1+r}=100,\qquad r=0.
+$$
+We can net the deposit against the ending balance because the deposit and the closing valuation fall on the same date. A midyear deposit would have to enter the calculation on its own date.
 
-**Endpoints.** The definition requires positive starting and ending values. If an investment starts with positive capital and falls to zero with no external cash flows, its cumulative return is $-100\%$. For a company that moves from a loss to a profit, compare the two earnings figures directly.
+The holding period here is exactly one year. To compare a cumulative time-weighted return over $n$ years with an annual internal rate of return, first annualize it using
+$$
+g_{\mathrm{TW}}=(1+R_{\mathrm{TW}})^{1/n}-1.
+$$
+
+**Endpoints.** The definition requires positive starting and ending values. If an investment starts with positive capital and falls to zero with no external cash flows, its cumulative return is $-100\%$. When a company moves from a loss to a profit, the starting value is negative. Compare earnings for the two periods directly.
 
 ## Connections
 

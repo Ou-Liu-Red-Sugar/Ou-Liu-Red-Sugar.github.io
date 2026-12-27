@@ -10,7 +10,21 @@ author = "Jacob Lurie"
 title = "Kerodon"
 url = "https://kerodon.net/tag/06KX"
 lang = "en"
-locators = [{ locator = "§9.4.8" }]
+locators = [{ locator = "Definition 9.4.8.1 and Remark 9.4.8.2" }]
+
+[[references]]
+author = "Jacob Lurie"
+title = "Kerodon"
+url = "https://kerodon.net/tag/063N"
+lang = "en"
+locators = [{ locator = "Definition 9.3.1.4" }]
+
+[[references]]
+author = "Jacob Lurie"
+title = "Kerodon"
+url = "https://kerodon.net/tag/0673"
+lang = "en"
+locators = [{ locator = "Corollary 9.4.1.13" }]
 
 [[references]]
 author = "The Stacks Project Authors"
@@ -22,59 +36,90 @@ locators = [{ locator = "Proposition 32.6.1" }]
 
 # 可达函子
 
-在交换环的滤过余极限里，怎样找出所有幂等元？记
+设 $R=\operatorname{colim}_i R_i$ 是交换环的滤过余极限。想找出 $R$ 中的所有幂等元，能不能先在各个 $R_i$ 中求幂等元，再取余极限？记
 $$
 E(R)=\{e\in R\mid e^2=e\}.
 $$
 环同态把幂等元映到幂等元，所以 $E$ 是从交换环到集合的函子。
 
-设 $R=\operatorname{colim}_i R_i$ 是滤过余极限。给定 $e\in E(R)$，在某一项 $R_i$ 中取代表元 $r$。虽然 $r$ 未必幂等，但 $r^2-r$ 在 $R$ 中等于零，因而在某个后续项中已经等于零。这就给出了代表 $e$ 的幂等元。
-
-若两项中的幂等元在 $R$ 中相等，它们也会在某个共同的后续项中相等。可见先在各项中求幂等元，再取滤过余极限，得到的结果一样。确切地说，下列映射是双射。
+记 $\iota_i\colon R_i\to R$ 为结构映射。我们要判断下面的比较映射是否为双射。
 $$
-\operatorname{colim}_i E(R_i)\longrightarrow E(R).
+\begin{aligned}
+\operatorname{colim}_i E(R_i)&\longrightarrow E(R),\\
+{}[i,e_i]&\longmapsto\iota_i(e_i).
+\end{aligned}
 $$
 
-这里一条方程就能判定元素是否幂等。如果要同时检验无穷多条方程，就得问相应的各项还有没有共同的后续项。例如，可数多条方程分别在不同项上成立时，$\aleph_1$-滤过性保证能把这些项送到同一项。若函子对某个固定的正则基数 $\kappa$ 保持小的 $\kappa$-滤过余极限，就称它为**可达函子**。
+先看 $R$ 中的幂等元 $e$ 能否用某一项中的幂等元来表示。交换环的[[filtered-colimit|滤过余极限]]可以在底层集合上计算，因此总能找到 $a\in R_i$ 使 $\iota_i(a)=e$。但这个代表元 $a$ 未必幂等，$a^2-a$ 只需满足
+$$
+\iota_i(a^2-a)=e^2-e=0.
+$$
+
+在滤过余极限中，两个代表元给出同一元素，当且仅当它们在某个共同的后续项中的像相等。因此我们可以选取过渡映射 $u\colon R_i\to R_j$，使 $u(a^2-a)=0$。
+
+![从 Rᵢ 到 R 的结构映射经过 Rⱼ 分解。过渡映射 u 把 a 送到 u(a)，把 a²−a 送到零。](#fig-idem)
+*图中 $a^2-a$ 在 $R_j$ 中的像已经是零。上方的三角形给出 $\iota_j u=\iota_i$，所以 $u(a)$ 仍代表 $e$。*
+
+由于 $u$ 是环同态，
+$$
+u(a)^2-u(a)=u(a^2-a)=0,
+$$
+所以 $u(a)$ 是 $R_j$ 中代表 $e$ 的幂等元。这就证明了满射性。
+
+再看两个幂等元 $e_i\in R_i$ 和 $e_j\in R_j$，其中 $i,j$ 可以相同。若它们在 $R$ 中的像相等，按同一判据，我们就能选取过渡映射 $s\colon R_i\to R_k$ 和 $t\colon R_j\to R_k$，使它们在 $R_k$ 中的像也相等。
+
+![过渡映射 s 和 t 分别把 Rᵢ 中的 eᵢ 和 Rⱼ 中的 eⱼ 送到 Rₖ 中的同一元素，再由结构映射送到 R。](#fig-compare)
+*无论怎样选取过渡映射 $s,t$，两个三角形都交换。这里还要求 $s(e_i)=t(e_j)$。*
+
+这个共同的像仍是幂等元，因而 $e_i$ 和 $e_j$ 在 $\operatorname{colim}_i E(R_i)$ 中也代表同一元素。这就证明了单射性。
+
+因此 $E$ 保持滤过余极限。指定一个幂等元，只需选取一个元素并检验一条方程。
+
+若要同时选取可数多个元素，滤过性就未必能把它们的代表都送到同一项。这时可以加强对指标范畴的要求，例如 $\aleph_1$-滤过性就足以同时处理可数多个元素和可数多条方程。对于**可达函子**，我们总能选定一个基数 $\kappa$，使函子保持所有已有的小 $\kappa$-滤过余极限。这个基数可以随函子而变。
 
 ## 定义
 
-设 $F\colon\mathcal C\to\mathcal D$ 是[[accessible-category|可达范畴]]之间的函子。若存在小的无穷正则基数 $\kappa$，使 $F$ 保持小的 $\kappa$-滤过余极限，就称 $F$ 为**可达函子**。
+设 $F\colon\mathcal C\to\mathcal D$ 是[[accessible-category|可达范畴]]之间的函子，$\kappa$ 是小的无穷正则基数。若 $F$ 保持小的 $\kappa$-滤过余极限，就称 $F$ 为 **$\kappa$-可达函子**。
 
-固定 $\kappa$。具体地说，对每个小的 $\kappa$-[[filtered-category|滤过范畴]] $I$ 和每个有余极限的图表 $X\colon I\to\mathcal C$，图表 $F\circ X$ 也有余极限，且典范映射
+具体地，设 $I$ 是小的 $\kappa$-[[filtered-category|滤过范畴]]，$X\colon I\to\mathcal C$ 是有余极限的图表。上述条件要求对每个这样的 $I$ 和 $X$，图表 $F\circ X$ 都有余极限，且典范映射
 $$
 \operatorname{colim}_{i\in I} F(X_i)
 \longrightarrow F\Bigl(\operatorname{colim}_{i\in I} X_i\Bigr)
 $$
-是等价。满足这一条件的 $F$ 称为 **$\kappa$-可达函子**。当 $\kappa=\aleph_0$ 时，也称 $F$ 为**有限性函子**（finitary functor）。
+是等价。
+
+若对某个这样的 $\kappa$，$F$ 是 $\kappa$-可达的，就称 $F$ 为**可达函子**。$\aleph_0$-可达函子也称为**有限性函子**（finitary functor）。
 
 ## 等价刻画
 
-以下假设 $\mathcal C$ 是 $\kappa$-可达的，$\mathcal D$ 有所有小的 $\kappa$-滤过余极限。设 $j\colon\mathcal C^\kappa\hookrightarrow\mathcal C$ 是由 $\kappa$-紧对象组成的满子范畴的包含函子。每个 $X\in\mathcal C$ 都是这类对象的 $\kappa$-滤过余极限。若 $F$ 保持这样的余极限，就能从它在 $\mathcal C^\kappa$ 上的限制恢复 $F(X)$。
+设 $\mathcal C$ 是 $\kappa$-可达的，$\mathcal D$ 有所有小的 $\kappa$-滤过余极限。记 $j\colon\mathcal C^\kappa\hookrightarrow\mathcal C$ 为 $\kappa$-紧对象组成的满子范畴的包含函子。若只知道 $F$ 在这个满子范畴上的限制，怎样求出 $F(X)$？
 
-![左边是包含函子 j，斜边是 F 在紧对象上的限制，虚线沿 j 作左 Kan 延拓。](#fig-1)
-*若 $F$ 是 $\kappa$-可达的，沿 $j$ 作左 Kan 延拓就能从斜边恢复 $F$。*
+考虑所有从 $\kappa$-紧对象 $K$ 到 $X$ 的态射。它们组成的逗号范畴 $(j\downarrow X)$ 本质小且 $\kappa$-滤过，$X$ 就是相应图表 $(K\to X)\mapsto K$ 的余极限。因此，若 $F$ 是 $\kappa$-可达的，下面的映射便是等价。
+$$
+\operatorname{colim}_{(K\to X)\in(j\downarrow X)}F(K)
+\longrightarrow F(X).
+$$
+左边正是 $F\circ j$ 沿 $j$ 的左 [[kan-extension|Kan 延拓]]在 $X$ 处的值。
 
-具体地，$F$ 是 $\kappa$-可达的，当且仅当沿 $j$ 作左 [[kan-extension|Kan 延拓]]所得的典范态射
-$$
-\operatorname{Lan}_j(F\circ j)\longrightarrow F
-$$
-是等价。由归纳完备化的泛性质，限制函子给出等价
+![左边是包含函子 j，斜边是 F 在 κ-紧对象上的限制，虚线表示沿 j 作左 Kan 延拓。](#fig-1)
+*斜边只记录 $F$ 在 $\kappa$-紧对象上的限制。若 $F$ 是 $\kappa$-可达的，沿 $j$ 作左 Kan 延拓就能恢复 $F$。*
+
+反过来，沿 $j$ 作左 Kan 延拓得到的函子总是 $\kappa$-可达的。这是因为 $\mathcal C$ 是 $\mathcal C^\kappa$ 的归纳完备化，由其泛性质，限制函子给出等价
 $$
 \operatorname{Fun}^{\kappa\text{-}\mathrm{acc}}(\mathcal C,\mathcal D)
 \simeq\operatorname{Fun}(\mathcal C^\kappa,\mathcal D).
 $$
-左边是 $\kappa$-可达函子组成的满子范畴，逆函子就是沿 $j$ 的左 Kan 延拓。
+左边是 $\kappa$-可达函子组成的满子范畴，逆函子是沿 $j$ 的左 Kan 延拓。因此 $F$ 是 $\kappa$-可达的，当且仅当典范自然变换 $\operatorname{Lan}_j(F\circ j)\to F$ 是等价。
 
 ## 例子
 
-**有限多个生成元和关系.** 设 $k$ 是交换环。交换 $k$-代数组成经典范畴，映射生象都是静止的。因此图表和余锥都经由指标范畴的同伦范畴分解，可以用经典的滤过余极限来计算。对取值于集合的函子，比较映射是等价就表示它是双射。
+**有限多个生成元和关系.** 设 $k$ 是交换环。交换 $k$-代数组成经典范畴，映射生象都是静止的。图表和余锥都经指标范畴的同伦范畴分解，所以可按经典滤过余极限计算。对于集合值函子，只需检验比较映射是否为双射。
 
 在 $k$-代数 $R$ 中选定幂等元 $e$，就等于指定一个代数同态
 $$
 k[x]/(x^2-x)\longrightarrow R,\qquad x\longmapsto e.
 $$
-把一个变量换成有限多个变量，把幂等方程换成有限多条关系，仍能用滤过性找到共同的一项，同时选定生成元的像并使关系成立。因此，若 $A$ 是[[finite-presentation|有限表现]]的 $k$-代数，则 $\operatorname{Hom}_{k\text{-alg}}(A,-)$ 是 $\aleph_0$-可达的。
+若 $A$ 是[[finite-presentation|有限表现]]的 $k$-代数，指定同态 $A\to R$ 就要给出有限多个生成元的像，并检验有限多条关系。和幂等元的情形一样，先把这些像的代表送到同一项，再找一个使所有关系都成立的后续项。两个同态是否相等，也只需逐一比较有限多个生成元的像。因此 $\operatorname{Hom}_{k\text{-alg}}(A,-)$ 是有限性函子。
 
 **可数多个变量.** 设 $k\ne 0$，取
 $$
@@ -82,7 +127,7 @@ B_n=k[x_1,\ldots,x_n],\qquad B=\bigcup_{n\geq 1}B_n.
 $$
 从 $B$ 到 $R$ 的 $k$-代数同态由一列元素 $(r_1,r_2,\ldots)$ 决定。在 $R=B$ 时，取 $r_m=x_m$ 就得到恒等态射。它不可能经任何包含映射 $B_n\hookrightarrow B$ 分解，因为 $x_{n+1}\notin B_n$。所以 $\operatorname{Hom}_{k\text{-alg}}(B,-)$ 不保持这个[[filtered-colimit|滤过余极限]]。
 
-若图表是 $\aleph_1$-滤过的，可数多个代表就能移到同一项，也能在同一项上同时检验可数多个等式。因此这个函子是 $\aleph_1$-可达的。
+若 $R=\operatorname{colim}_i R_i$ 是 $\aleph_1$-滤过余极限，就能把各个 $r_m$ 的代表送到同一项。若两个同态 $B\to R_i$ 和 $B\to R_j$ 在 $R$ 中相等，对每个变量 $x_m$，它们的取值就在某个共同的后续项中相等。由 $\aleph_1$-滤过性，给这些对象和过渡映射组成的可数图表取一个余锥，就能使两个同态在同一项中相等。因此这个函子是 $\aleph_1$-可达的。
 
 **幂集.** 协变幂集函子 $\mathcal P$ 沿映射取子集的直接像。给定任意小的无穷正则基数 $\kappa$，取 $|X|=\kappa$。记 $I$ 为 $X$ 的所有基数小于 $\kappa$ 的子集按包含关系组成的偏序集。由正则性，少于 $\kappa$ 个这样的子集的并仍属于 $I$，所以 $I$ 是 $\kappa$-滤过的。
 
@@ -95,7 +140,7 @@ $$
 
 ## 性质
 
-**复合.** 对可达函子 $F\colon\mathcal C\to\mathcal D$ 和 $G\colon\mathcal D\to\mathcal E$，可以选一个共同的正则基数 $\lambda$，使三个范畴都 $\lambda$-可达，且 $F,G$ 都保持小 $\lambda$-滤过余极限。依次应用两个函子就知道 $G\circ F$ 也可达。
+**复合.** 设 $F\colon\mathcal C\to\mathcal D$ 是 $\kappa$-可达的，$G\colon\mathcal D\to\mathcal E$ 是 $\mu$-可达的。取 $\lambda=\max\{\kappa,\mu\}$，则每个 $\lambda$-滤过图表既是 $\kappa$-滤过的，也是 $\mu$-滤过的。因此 $F$ 和 $G$ 都保持小的 $\lambda$-滤过余极限，复合 $G\circ F$ 也保持。
 
 **左伴随.** 可达范畴之间的左伴随保持一切已有的小余极限，因而可达。
 
@@ -107,59 +152,90 @@ $$
 
 # accessible functor
 
-How can we find all idempotents in a filtered colimit of commutative rings? Write
+Let $R=\operatorname{colim}_i R_i$ be a filtered colimit of commutative rings. Can we find all the idempotents of $R$ by first finding those of each $R_i$ and then taking the colimit? Write
 $$
 E(R)=\{e\in R\mid e^2=e\}.
 $$
 Ring homomorphisms send idempotents to idempotents, making $E$ a functor from commutative rings to sets.
 
-Let $R=\operatorname{colim}_i R_i$ be a filtered colimit. Represent $e\in E(R)$ by some $r\in R_i$. Although $r$ need not be idempotent, $r^2-r$ vanishes in $R$ and hence already at some later stage. We have found an idempotent representing $e$.
-
-If idempotents at two stages agree in $R$, they also agree at some common later stage. We can therefore find the idempotents at each stage first and then take the colimit. More precisely, the following map is bijective.
+Let $\iota_i\colon R_i\to R$ be the structure maps. Our question is whether the following comparison map is a bijection.
 $$
-\operatorname{colim}_i E(R_i)\longrightarrow E(R).
+\begin{aligned}
+\operatorname{colim}_i E(R_i)&\longrightarrow E(R),\\
+{}[i,e_i]&\longmapsto\iota_i(e_i).
+\end{aligned}
 $$
 
-One equation suffices to test idempotence. With infinitely many equations we would have to find a common stage where all of them hold. For countably many equations, $\aleph_1$-filteredness gives a common stage. An **accessible functor** preserves small $\kappa$-filtered colimits for some fixed regular cardinal $\kappa$.
+Can every idempotent $e\in R$ be represented by an idempotent at some stage? We can compute [[filtered-colimit|filtered colimits]] of commutative rings on the underlying sets. Hence there is an $a\in R_i$ with $\iota_i(a)=e$, but this representative need not be idempotent. The idempotence of $e$ tells us only that
+$$
+\iota_i(a^2-a)=e^2-e=0.
+$$
+
+In a filtered colimit, two representatives define the same element exactly when there are transition maps taking them to the same element at a common stage. Applying this criterion to $a^2-a$ and $0$, we can choose a transition map $u\colon R_i\to R_j$ with $u(a^2-a)=0$.
+
+![The structure map from Rᵢ to R factors through Rⱼ. The transition map u sends a to u(a) and a²−a to zero.](#fig-idem)
+*The image of $a^2-a$ is already zero in $R_j$. The triangle gives $\iota_j u=\iota_i$, so $u(a)$ still represents $e$.*
+
+Since $u$ is a ring homomorphism,
+$$
+u(a)^2-u(a)=u(a^2-a)=0.
+$$
+Thus $u(a)$ is an idempotent in $R_j$ representing $e$. This proves surjectivity.
+
+Now suppose that idempotents $e_i\in R_i$ and $e_j\in R_j$ have the same image in $R$. The indices may coincide. By the same criterion we can choose transition maps $s\colon R_i\to R_k$ and $t\colon R_j\to R_k$ that send the two idempotents to the same element of $R_k$.
+
+![The transition maps s and t send the two idempotents to a common element of Rₖ. The structure map then takes this element to R.](#fig-compare)
+*The two triangles commute for any choice of transition maps $s$ and $t$. Here we also require $s(e_i)=t(e_j)$.*
+
+Their common image is still idempotent, so $e_i$ and $e_j$ represent the same element of $\operatorname{colim}_i E(R_i)$. This proves injectivity.
+
+Thus $E$ preserves filtered colimits. To specify an idempotent, we choose one element and check one equation.
+
+For countably many elements, filteredness alone need not give a common stage for all their representatives. A stronger hypothesis on the indexing category, such as $\aleph_1$-filteredness, lets us handle countably many elements and equations at once. For an **accessible functor**, there is a cardinal $\kappa$ such that the functor preserves all existing small $\kappa$-filtered colimits. The choice of $\kappa$ may depend on the functor.
 
 ## Definition
 
-A functor $F\colon\mathcal C\to\mathcal D$ between [[accessible-category|accessible categories]] is **accessible** if it preserves small $\kappa$-filtered colimits for some small infinite regular cardinal $\kappa$.
+Let $F\colon\mathcal C\to\mathcal D$ be a functor between [[accessible-category|accessible categories]], and let $\kappa$ be a small infinite regular cardinal. We call $F$ **$\kappa$-accessible** if it preserves small $\kappa$-filtered colimits.
 
-For fixed $\kappa$ we call such a functor **$\kappa$-accessible**. Explicitly, for every small $\kappa$-[[filtered-category|filtered category]] $I$ and every diagram $X\colon I\to\mathcal C$ admitting a colimit, the diagram $F\circ X$ must also admit a colimit and the canonical map
+Explicitly, for every small $\kappa$-[[filtered-category|filtered category]] $I$ and every diagram $X\colon I\to\mathcal C$ admitting a colimit, the diagram $F\circ X$ must also admit a colimit and the canonical map
 $$
 \operatorname{colim}_{i\in I} F(X_i)
 \longrightarrow F\Bigl(\operatorname{colim}_{i\in I} X_i\Bigr)
 $$
-must be an equivalence. For $\kappa=\aleph_0$ we also say that $F$ is **finitary**.
+must be an equivalence.
+
+We call $F$ **accessible** if it is $\kappa$-accessible for some such $\kappa$. An $\aleph_0$-accessible functor is also called **finitary**.
 
 ## Equivalent characterizations
 
-Suppose $\mathcal C$ is $\kappa$-accessible and $\mathcal D$ admits all small $\kappa$-filtered colimits. Let $j\colon\mathcal C^\kappa\hookrightarrow\mathcal C$ be the inclusion of the full subcategory of $\kappa$-compact objects. Every $X\in\mathcal C$ is a $\kappa$-filtered colimit of such objects. If $F$ preserves these colimits, we can recover $F(X)$ from the restriction of $F$ to $\mathcal C^\kappa$.
+Suppose $\mathcal C$ is $\kappa$-accessible and $\mathcal D$ admits all small $\kappa$-filtered colimits. Let $j\colon\mathcal C^\kappa\hookrightarrow\mathcal C$ be the inclusion of the full subcategory of $\kappa$-compact objects. How can we recover $F(X)$ from the restriction of $F$ to this subcategory?
 
-![The vertical arrow is the inclusion j. The diagonal is the restriction of F to the compact objects. The dashed arrow is its left Kan extension along j.](#fig-1)
-*If $F$ is $\kappa$-accessible, left Kan extension along $j$ recovers $F$ from the diagonal.*
+Consider the comma category $(j\downarrow X)$ of maps $K\to X$ with $K$ $\kappa$-compact. It is essentially small and $\kappa$-filtered, and $X$ is the colimit of the diagram $(K\to X)\mapsto K$. If $F$ is $\kappa$-accessible, the following map is therefore an equivalence.
+$$
+\operatorname{colim}_{(K\to X)\in(j\downarrow X)}F(K)
+\longrightarrow F(X).
+$$
+The left side is the value at $X$ of the left [[kan-extension|Kan extension]] of $F\circ j$ along $j$.
 
-Precisely, $F$ is $\kappa$-accessible if and only if the canonical map from the left [[kan-extension|Kan extension]]
-$$
-\operatorname{Lan}_j(F\circ j)\longrightarrow F
-$$
-is an equivalence. By the universal property of the Ind-completion, restriction gives an equivalence
+![The vertical arrow is the inclusion j. The diagonal is the restriction of F to the κ-compact objects. The dashed arrow is its left Kan extension along j.](#fig-1)
+*The diagonal records the restriction of $F$ to the $\kappa$-compact objects. If $F$ is $\kappa$-accessible, left Kan extension along $j$ recovers $F$.*
+
+Conversely, left Kan extension along $j$ always gives a $\kappa$-accessible functor. Indeed, $\mathcal C$ is the Ind-completion of $\mathcal C^\kappa$ with respect to $\kappa$-filtered colimits. By its universal property, restriction induces an equivalence
 $$
 \operatorname{Fun}^{\kappa\text{-}\mathrm{acc}}(\mathcal C,\mathcal D)
 \simeq\operatorname{Fun}(\mathcal C^\kappa,\mathcal D).
 $$
-The left side is the full subcategory of $\kappa$-accessible functors. The inverse is left Kan extension along $j$.
+On the left is the full subcategory of $\kappa$-accessible functors. The inverse is left Kan extension along $j$. Thus $F$ is $\kappa$-accessible if and only if the canonical natural transformation $\operatorname{Lan}_j(F\circ j)\to F$ is an equivalence.
 
 ## Examples
 
-**Finitely many generators and relations.** Fix a commutative ring $k$. Commutative $k$-algebras form an ordinary category, so the mapping animae are static. Diagrams and cocones thus factor through the homotopy category of the indexing category, so we can compute ordinary filtered colimits. For a set-valued functor the comparison map is an equivalence precisely when it is bijective.
+**Finitely many generators and relations.** Fix a commutative ring $k$. Commutative $k$-algebras form an ordinary category with discrete mapping animae. Diagrams and cocones factor through the homotopy category of the indexing category, so we can compute ordinary filtered colimits. For a set-valued functor we need only check that the comparison map is bijective.
 
 Choosing an idempotent $e$ in a $k$-algebra $R$ amounts to specifying an algebra map
 $$
 k[x]/(x^2-x)\longrightarrow R,\qquad x\longmapsto e.
 $$
-With finitely many variables and relations, filteredness still gives a common stage at which we can choose all the images of the generators and impose all the relations. Thus $\operatorname{Hom}_{k\text{-alg}}(A,-)$ is $\aleph_0$-accessible for every [[finite-presentation|finitely presented]] $k$-algebra $A$.
+For a [[finite-presentation|finitely presented]] $k$-algebra $A$, a map $A\to R$ is determined by the images of finitely many generators subject to finitely many relations. As with idempotents, we first move the representatives of all the images to a common stage and then find a later stage where all the relations hold. Equality of two maps can also be checked on these finitely many generators. Thus $\operatorname{Hom}_{k\text{-alg}}(A,-)$ is finitary.
 
 **Countably many variables.** Suppose $k\ne 0$ and take
 $$
@@ -167,7 +243,7 @@ B_n=k[x_1,\ldots,x_n],\qquad B=\bigcup_{n\geq 1}B_n.
 $$
 A $k$-algebra map from $B$ to $R$ amounts to a sequence $(r_1,r_2,\ldots)$ in $R$. For $R=B$, the choice $r_m=x_m$ gives the identity. This map cannot factor through any inclusion $B_n\hookrightarrow B$ since $x_{n+1}\notin B_n$. Thus $\operatorname{Hom}_{k\text{-alg}}(B,-)$ does not preserve this [[filtered-colimit|filtered colimit]].
 
-In an $\aleph_1$-filtered diagram we can move countably many representatives to a common stage and check countably many equalities simultaneously. This makes the functor $\aleph_1$-accessible.
+If $R=\operatorname{colim}_i R_i$ is an $\aleph_1$-filtered colimit, we can move representatives of all the $r_m$ to a common stage. Suppose two maps $B\to R_i$ and $B\to R_j$ agree in $R$. For each variable $x_m$, their values agree at some common later stage. By $\aleph_1$-filteredness, a cocone over this countable diagram of stages and transition maps makes the two maps agree at a single stage. Thus the functor is $\aleph_1$-accessible.
 
 **Power sets.** The covariant power-set functor $\mathcal P$ acts by direct image. For any small infinite regular cardinal $\kappa$, take a set $X$ of size $\kappa$. Let $I$ be the poset of subsets of $X$ of size less than $\kappa$, ordered by inclusion. By regularity, the union of fewer than $\kappa$ members of $I$ still belongs to $I$, so $I$ is $\kappa$-filtered.
 
@@ -180,7 +256,7 @@ misses $X$ itself. There is such a counterexample for every $\kappa$, so $\mathc
 
 ## Properties
 
-**Composition.** Given accessible functors $F\colon\mathcal C\to\mathcal D$ and $G\colon\mathcal D\to\mathcal E$, we can choose a common regular cardinal $\lambda$ for which all three categories are $\lambda$-accessible and both functors preserve small $\lambda$-filtered colimits. Applying the functors in turn shows that $G\circ F$ is accessible.
+**Composition.** Suppose $F\colon\mathcal C\to\mathcal D$ is $\kappa$-accessible and $G\colon\mathcal D\to\mathcal E$ is $\mu$-accessible. Put $\lambda=\max\{\kappa,\mu\}$. Every $\lambda$-filtered diagram is both $\kappa$-filtered and $\mu$-filtered. Hence $F$ and $G$ preserve small $\lambda$-filtered colimits, and so does their composite $G\circ F$.
 
 **Left adjoints.** A left adjoint between accessible categories preserves all existing small colimits and is therefore accessible.
 
@@ -192,9 +268,26 @@ misses $X$ itself. There is such a counterexample for every $\kappa$, so $\mathc
 
 # 图源 / Figure sources
 
+```tikz fig-idem
+\begin{tikzcd}[column sep=2.9em,row sep=0.60em]
+R_i \arrow[r,dashed,draw=teal!70!black,text=teal!70!black,"u"] \arrow[rr,bend left=40,end anchor=north,"\iota_i"] &
+R_j \arrow[r,"\iota_j"'] & R \\
+a \arrow[r,mapsto] & u(a) \arrow[r,mapsto] & e \\
+a^2-a \arrow[r,mapsto,draw=teal!70!black] & \textcolor{teal!70!black}{0} \arrow[r,mapsto] & 0
+\end{tikzcd}
+```
+
+```tikz fig-compare
+\begin{tikzcd}[column sep=2.65em,row sep=1.7em]
+R_i \arrow[dr,dashed,draw=teal!70!black,text=teal!70!black,"s"'] \arrow[drr,bend left=33,"\iota_i"] & & \\
+& R_k \arrow[r,"\iota_k"] & R \\
+R_j \arrow[ur,dashed,draw=teal!70!black,text=teal!70!black,"t"] \arrow[urr,bend right=33,"\iota_j"'] & &
+\end{tikzcd}
+```
+
 ```tikz fig-1
 \begin{tikzcd}[column sep=4.8em, row sep=2.7em]
-\mathcal{C}^\kappa \arrow[d, hook, "j"'] \arrow[dr, "{F|_{\mathcal{C}^\kappa}}"] & \\
-\mathcal{C} \simeq \operatorname{Ind}_\kappa(\mathcal{C}^\kappa) \arrow[r, dashed, draw=teal!65!black, text=teal!65!black, "{\operatorname{Lan}_j(F|_{\mathcal{C}^\kappa}) \simeq F}"'] & \mathcal{D}
+\mathcal{C}^\kappa \arrow[d, hook, "j"'] \arrow[dr, end anchor=north, "{F|_{\mathcal{C}^\kappa}}"] & \\
+\mathcal{C} \simeq \operatorname{Ind}_\kappa(\mathcal{C}^\kappa) \arrow[r, dashed, draw=teal!65!black, text=teal!65!black, "{\operatorname{Lan}_j(F|_{\mathcal{C}^\kappa})}"'] & \mathcal{D}
 \end{tikzcd}
 ```

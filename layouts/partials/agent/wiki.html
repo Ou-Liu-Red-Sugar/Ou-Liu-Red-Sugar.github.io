@@ -4,13 +4,15 @@
 {{- $slug := .Params.sense -}}
 {{- $lib := site.Data.anima -}}
 {{- $entry := index $lib.terms $slug -}}
+{{- $plan := partial "wiki/accounting/plan.html" (dict "slug" $slug "entry" $entry "lang" $lang) -}}
 {{- $url := .Permalink -}}
 {{- $names := partial "wiki/headings.html" (dict "entry" $entry "lang" $lang) -}}
+{{- with $plan.headings }}{{ $names = . }}{{ end -}}
 {{- $ids := slice "intro" "definition" "example" "properties" "connections" -}}
 {{- $lines := slice (print "# " .Title) ""
   (printf "[%s](%s) · [%s](%s)" (cond $zh "网页原文" "Article") $url
     (index $entry.title $other) (printf "agent/%s/wiki/%s.md" $other $slug | absURL)) ""
-  (printf "> %s" (partial "wiki/status.html" $lang)) -}}
+  (printf "> %s" (partial "wiki/agent-note.html" $lang)) -}}
 {{- with $entry.aliases }}{{ $lines = $lines | append "" (delimit . " · ") }}{{ end -}}
 {{- range $entry.other -}}
   {{- $lines = $lines | append "" (printf "%s · [%s](%s)" (cond $zh "另一义项" "Other sense")
@@ -21,7 +23,16 @@
   {{- if $i -}}
     {{- $lines = $lines | append "" (printf "## [%s](%s#%s)" (index $names $i) $url (index $ids $i)) -}}
   {{- end -}}
-  {{- $lines = $lines | append (partial "agent/wiki-section.html" (dict "html" (index $part $lang) "lang" $lang "diagrams" (index $entry.diagrams (string $i)))) -}}
+  {{- if and (eq $i 1) $entry.definitions -}}
+    {{- $links := slice -}}
+    {{- range $entry.definitions -}}
+      {{- $links = $links | append (printf "[%s](%s#%s)" (index . $lang) $url .id) -}}
+    {{- end -}}
+    {{- $lines = $lines | append "" (delimit $links " · ") -}}
+  {{- end -}}
+  {{- $html := index $part $lang -}}
+  {{- if $plan.body }}{{ $html = index $plan.body $i }}{{ end -}}
+  {{- $lines = $lines | append (partial "agent/wiki-section.html" (dict "html" $html "lang" $lang "diagrams" (index $entry.diagrams (string $i)))) -}}
   {{- if eq $i 1 -}}
     {{- with $entry.characterization -}}
       {{- $lines = $lines | append "" (printf "## [%s](%s#characterization)" (cond $zh "等价刻画" "Equivalent characterization") $url) -}}
@@ -37,12 +48,23 @@
         (printf "%s/wiki/%s/?diagram=%v#illustration" $lang .target .state | absURL)) -}}
     {{- end -}}
   {{- end -}}
-  {{- if eq $i 3 -}}
-    {{- range $j, $extra := $entry.extra -}}
+  {{- $items := slice -}}
+  {{- if $plan.order -}}
+    {{- $items = index $plan.order $i -}}
+  {{- else if eq $i 3 -}}
+    {{- range $j, $extra := $entry.extra }}{{ $items = $items | append $j }}{{ end -}}
+  {{- end -}}
+  {{- with $items -}}
+    {{- range $j := . -}}
+      {{- $extra := index $entry.extra $j -}}
       {{- $n := add 1 $j -}}
-      {{- $lines = $lines | append "" (printf "### [%s](%s#more-%d)" (partial "agent/text.html" (index .title $lang)) $url $n) -}}
+      {{- $anchor := index ($plan.anchors | default dict) (string $n) | default (printf "more-%d" $n) -}}
+      {{- $lines = $lines | append "" (printf "### [%s](%s#%s)" (partial "agent/text.html" (index $extra.title $lang)) $url $anchor) -}}
+      {{- if ne $anchor (printf "more-%d" $n) -}}
+        {{- $lines = $lines | append "" (printf "[%s](%s#more-%d)" (cond $zh "对照主例" "Compare with the original transaction") $url $n) -}}
+      {{- end -}}
       {{- $parts := slice -}}
-      {{- range .body }}{{ $parts = $parts | append (index . $lang) }}{{ end -}}
+      {{- range $extra.body }}{{ $parts = $parts | append (index . $lang) }}{{ end -}}
       {{- $lines = $lines | append (partial "agent/wiki-section.html" (dict "html" (delimit $parts "\n\n") "lang" $lang "diagrams" (index $entry.diagrams (printf "extra-%d" $n)))) -}}
     {{- end -}}
   {{- end -}}

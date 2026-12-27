@@ -1,0 +1,3 @@
+{{- $parts := slice -}}
+{{- range .part.body }}{{ $parts = $parts | append (index . $.lang) }}{{ end -}}
+{{ partial "wiki/section-body.html" (dict "html" (delimit $parts "") "lang" .lang "diagrams" (index .entry.diagrams (printf "extra-%d" .n))) }}

@@ -72,21 +72,30 @@ locators = [{ locator = "Theorem 16.4", page = 90 }]
 
 # 符号测度与 Hahn–Jordan 分解
 
-设 $P,Q$ 是同一可测空间 $(X,\mathcal F)$ 上的两个概率测度。对任意事件 $A$，把它们给出的概率之差记为
+设 $P,Q$ 是同一可测空间 $(X,\mathcal F)$ 上的两个概率测度。同一事件 $A$ 在这两个测度下的概率可能不同，记两者之差为
 
 $$
 \nu(A)=P(A)-Q(A).
 $$
 
-如果 $A$ 在 $P$ 下的概率较大，它的补集在 $Q$ 下的概率就较大。事实上，$\nu(A^c)=-\nu(A)$。这两个差恰好抵消，所以只看 $\nu(X)=0$，分不出哪些事件在 $P$ 下更容易发生。
+如果 $A$ 在 $P$ 下更容易发生，它的补集在 $Q$ 下就更容易发生。事实上，$\nu(A^c)=-\nu(A)$。与 $P,Q$ 一样，$\nu$ 也可数可加，但它可以取负值。这就是**符号测度**的一个例子。
 
-由于 $P,Q$ 都可数可加，它们的差 $\nu$ 也可数可加，却可以取负值。这就是**符号测度**的一个例子。能不能把 $X$ 分成两部分，使一边的每个事件 $A$ 都满足 $P(A)\ge Q(A)$，另一边的每个事件都满足 $P(A)\le Q(A)$？
+$\nu(A)$ 和 $\nu(A^c)$ 恰好抵消，因而只看 $\nu(X)=0$，分不出哪些事件在 $P$ 下更容易发生。能不能把 $X$ 分成两个可测集 $H_+,H_-$，使 $H_+$ 中的每个事件 $E$ 都满足 $P(E)\ge Q(E)$，而 $H_-$ 中的每个事件都满足 $P(E)\le Q(E)$？这样的划分总能找到，称为 $\nu$ 的 **Hahn 分解**。
 
-这样的划分称为 $\nu$ 的 **Hahn 分解**。把任意事件分别与这两部分相交，算第一个交集的概率差时用 $P$ 减 $Q$，算第二个时则用 $Q$ 减 $P$。这样得到的两个非负测度分别集中在划分的两边。把 $\nu$ 写成这两个测度之差，就得到了它的 **Jordan 分解**。
+一个事件 $A$ 可能横跨两边。记 $A_+=A\cap H_+$，$A_-=A\cap H_-$，令
+
+$$
+\begin{aligned}
+\nu^+(A)&=P(A_+)-Q(A_+),\\
+\nu^-(A)&=Q(A_-)-P(A_-).
+\end{aligned}
+$$
+
+这样得到的两个非负测度分别集中在 $H_+$ 和 $H_-$ 上。把 $\nu$ 写成它们的差 $\nu^+-\nu^-$，就得到了 $\nu$ 的 **Jordan 分解**。
 
 ## 定义
 
-设 $(X,\mathcal F)$ 是可测空间。**符号测度**是映射 $\nu\colon\mathcal F\to[-\infty,\infty]$，满足 $\nu(\varnothing)=0$，且在所有可测集上至多取 $+\infty$ 和 $-\infty$ 中的一种。对每列两两不交的可测集 $A_n$，要求
+设 $(X,\mathcal F)$ 是可测空间。若映射 $\nu\colon\mathcal F\to[-\infty,\infty]$ 在空集上取值为零，至多取到 $+\infty$ 和 $-\infty$ 中的一个，且满足可数可加性，就称 $\nu$ 为**符号测度**。这里的可数可加性是指，对每列两两不交的可测集 $A_n$，都有
 
 $$
 \nu\left(\bigsqcup_{n=1}^\infty A_n\right)
@@ -103,7 +112,7 @@ $$
 
 称为 $\nu$ 的 **Hahn 分解**。
 
-若存在可测划分 $X=B\sqcup C$，使两个非负测度 $\alpha,\beta$ 满足 $\alpha(C)=\beta(B)=0$，就称它们**互相奇异**，记作 $\alpha\perp\beta$。
+若 $X$ 上的两个非负测度 $\alpha,\beta$ 分别集中在某个可测划分 $X=B\sqcup C$ 的两边，即 $\alpha(C)=\beta(B)=0$，就称它们**互相奇异**，记作 $\alpha\perp\beta$。
 
 若 $\nu^+,\nu^-$ 是互相奇异的非负测度，且至少一个有限，则称表示式
 
@@ -128,14 +137,14 @@ P(A)=\int_A 2x\,\mathrm dx,\qquad
 Q(A)=\int_A 1\,\mathrm dx.
 $$
 
-令 $\nu=P-Q$。在整个区间上，密度之差 $2x-1$ 的积分为零。若先取绝对值再积分，结果会怎样？
+令 $\nu=P-Q$。在整个区间上，密度之差 $2x-1$ 的积分为零，所以 $|\nu([0,1])|=0$。若先取绝对值再积分，结果会怎样？
 
 ![上图中直线 2x−1 在 x 等于二分之一处穿过横轴，左右两半的积分分别为负四分之一和四分之一。下图中左半段沿横轴翻到上方，两半的积分都为四分之一。](#fig-1)
 *上图的两块三角形面积相等，对积分的贡献恰好抵消。下图画的是密度之差的绝对值，两块面积相加。*
 
 在 $H_-=[0,1/2)$ 上，$2x-1$ 非正，对 $H_-$ 的每个 Borel 子集 $E$ 都有 $\nu(E)\le 0$，所以 $H_-$ 是负集。同理，$H_+=[1/2,1]$ 是正集。这就给出一组 Hahn 分解。
 
-把 $A$ 分成落在 $H_+$ 和 $H_-$ 中的两部分，分别对密度之差积分，再把后一项取相反数，就得到 $\nu$ 的正部和负部
+负部 $\nu^-$ 也是非负测度，所以在 $H_-$ 上要把密度之差换成它的相反数。这样，$\nu$ 的正部和负部分别为
 
 $$
 \begin{aligned}
@@ -153,7 +162,18 @@ $$
 \end{aligned}
 $$
 
-整个区间和单点集 $\{1/2\}$ 的 $\nu$ 值都是零。整个区间含有 $\nu$ 值为正的子集，也含有 $\nu$ 值为负的子集，所以它既不是正集，也不是负集。单点集的每个子集的 $\nu$ 值却都为零。因此中点可以划给任一边，所得的 $\nu^+,\nu^-$ 不变。
+一个集合的 $\nu$ 值小于零，就一定是负集吗？取 $A=[0,3/4]$。用 $2x-1$ 的原函数 $x^2-x$ 计算可得
+
+$$
+\begin{aligned}
+\nu([0,3/4])&=-3/16,\\
+\nu([1/2,3/4])&=1/16.
+\end{aligned}
+$$
+
+$A$ 虽然满足 $\nu(A)<0$，却含有一个 $\nu$ 值为正的子集，因而不是负集。
+
+再看整个区间和单点集 $\{1/2\}$。它们的 $\nu$ 值都是零。整个区间上的零来自正负抵消，单点集的每个子集却都取零值。因此中点可以划给任一边，所得的 $\nu^+,\nu^-$ 不变。
 
 **全变差距离.** 选哪个事件，能让 $P$ 和 $Q$ 给出的概率相差最多？对同一可测空间 $(X,\mathcal F)$ 上的任意两个概率测度 $P,Q$，令 $\nu=P-Q$。由于 $\nu(X)=0$，$\nu$ 的正部和负部总量相等。对每个事件 $A$，都有
 
@@ -168,13 +188,13 @@ $$
 d_{\mathrm{TV}}(P,Q)
 &=\sup_{A\in\mathcal F}|P(A)-Q(A)|\\
 &=\nu^+(X)=\nu^-(X)\\
-&=\tfrac12|P-Q|(X).
+&=\frac12|P-Q|(X).
 \end{aligned}
 $$
 
 在上例中，$P([1/2,1])=3/4$，而 $Q([1/2,1])=1/2$。两者相差 $1/4$，正好是全变差测度在整个区间上取值的一半。
 
-**无穷值.** 设 $\lambda$ 是实直线的 Borel $\sigma$-代数上的 Lebesgue 测度，$\delta_0$ 是集中在 $0$ 上的单位点质量。由于 $\lambda(\{0\})=0$，这两个测度互相奇异。因此 $\nu=\lambda-\delta_0$ 就是 Jordan 分解，且
+**无穷值.** 设 $\lambda$ 是实直线的 Borel $\sigma$-代数上的 Lebesgue 测度，$\delta_0$ 是集中在 $0$ 上的单位点质量。由于 $\lambda(\{0\})=0$，这两个测度互相奇异。虽然 $\lambda$ 的总量无穷，$\delta_0$ 的总量却只有 $1$，所以 $\nu=\lambda-\delta_0$ 已是 Jordan 分解，且
 
 $$
 \nu(\mathbb R)=+\infty,\qquad
@@ -194,7 +214,17 @@ $$
 
 ## 性质
 
-**Hahn 分解定理.** 每个符号测度都有 Hahn 分解。若 $\nu$ 不取 $-\infty$，可在所有负集中选取一个使 $\nu$ 值最小的负集 $N$。若其补集不是正集，其中就有 $\nu$ 值为负的可测子集。如补充中所证，从这个子集中还能取出一个负集 $B$，使 $\nu(B)<0$。这样一来，$N\sqcup B$ 仍是负集，$\nu$ 值却更小，与 $N$ 的选取矛盾。因此 $N$ 的补集是正集。若 $\nu$ 取 $-\infty$，对 $-\nu$ 作同样的分解，再交换两边即可。
+**Hahn 分解定理.** 每个符号测度都有 Hahn 分解。
+
+先设 $\nu$ 不取 $-\infty$。我们想找一个负集 $N$，使它的补集是正集。若补集里还有 $\nu$ 值为负的可测集 $A$，就得继续扩大 $N$。但前面区间 $[0,3/4]$ 的例子表明，$A$ 自身未必是负集，不能直接把它并入 $N$。
+
+不过，每个这样的 $A$ 都含有负集 $B$，使 $\nu(B)<0$。把 $B$ 并入 $N$ 会使 $\nu$ 值变小。于是我们在所有负集中选取 $\nu$ 值最小的 $N$。补充中证明了这样的 $B$ 存在，也证明了最小值能取到。若这个 $N$ 的补集中还有这样的 $A$，则 $N\sqcup B$ 仍是负集，且
+
+$$
+\nu(N\sqcup B)=\nu(N)+\nu(B)<\nu(N),
+$$
+
+与最小性矛盾。故 $X\setminus N$ 是正集。若 $\nu$ 取 $-\infty$，对 $-\nu$ 作同样的分解，再交换两边即可。
 
 Hahn 分解可以不唯一。给定两组分解
 
@@ -202,7 +232,7 @@ $$
 X=H_+\sqcup H_-=H'_+\sqcup H'_-,
 $$
 
-改变归属的两块 $H_+\cap H'_-$、$H_-\cap H'_+$ 都既是正集又是负集。因此在这两块上，每个可测子集的 $\nu$ 值都是零。
+改变了归属的部分有两块，分别是 $H_+\cap H'_-$ 和 $H_-\cap H'_+$。每一块既是正集又是负集，因而 $\nu$ 在它的每个可测子集上都取零值。
 
 **Jordan 分解定理.** 每个符号测度都有唯一的 Jordan 分解。任取一组 Hahn 分解，对每个可测集 $A$ 令
 
@@ -223,7 +253,18 @@ $$
 |\nu|(H_+\mathbin{\triangle}H'_+)=0.
 $$
 
-**命题（最小性）.** 在 Jordan 分解的两项上加同一个非零有限测度，差不变，两项却不再互相奇异。在所有把 $\nu$ 写成两个非负测度之差的表示中，Jordan 分解的两项分别最小。事实上，设 $\nu=\mu_1-\mu_2$，其中 $\mu_1,\mu_2$ 是非负测度，至少一个有限。由 Hahn 分解和非负测度的单调性，对任意可测集 $A$ 有
+**命题（最小性）.** 在密度分别为 $2x$ 和 $1$ 的例子中，$P,Q$ 有一个相减时恰好抵消的公共部分 $m$。它的密度是两个密度的逐点最小值。于是
+
+$$
+\begin{aligned}
+m(A)&=\int_A\min\{2x,1\}\,\mathrm dx,\\
+P&=\nu^++m,\qquad Q=\nu^-+m.
+\end{aligned}
+$$
+
+这里 $m([0,1])=3/4$。从 $P,Q$ 中各减去 $m$，差仍然是 $\nu$，剩下的两项才是 $\nu^+,\nu^-$，总量各为 $1/4$。
+
+一般地，设 $\nu=\mu_1-\mu_2$，其中 $\mu_1,\mu_2$ 是非负测度，至少一个有限。Jordan 分解的两项分别是所有这类表示中最小的。事实上，由 Hahn 分解和非负测度的单调性，对任意可测集 $A$ 有
 
 $$
 \begin{aligned}
@@ -232,7 +273,7 @@ $$
 \end{aligned}
 $$
 
-在密度分别为 $2x$ 和 $1$ 的例子中，$P,Q$ 的总量都是 $1$，而 $\nu^+,\nu^-$ 的总量各只有 $1/4$。因此这里的表示式 $\nu=P-Q$ 并非 Jordan 分解。
+若两个概率测度 $P,Q$ 互相奇异，则 $\nu=P-Q$ 已经是 Jordan 分解。由最小性可知，这时不能再从 $P,Q$ 中同时减去一个非零的非负测度，使两项都保持非负。
 
 **等价刻画（全变差测度）.** 让 $\mathcal E$ 遍历 $A$ 的有限可测划分，则
 
@@ -267,7 +308,7 @@ $$
 
 ## 关联
 
-**连续线性泛函的表示.** 在 $C([0,1],\mathbb R)$ 上，泛函 $L(f)=f(1)-f(0)$ 可写成对 $\rho=\delta_1-\delta_0$ 的积分。它在常函数上取零，但在 $\|f\|_\infty\le 1$ 时，$|L(f)|$ 最大能达到 $2$，取 $f(x)=2x-1$ 即可。这个最大值等于 $|\rho|([0,1])$。
+**连续线性泛函的表示.** 在 $C([0,1],\mathbb R)$ 上，泛函 $L(f)=f(1)-f(0)$ 可写成对 $\rho=\delta_1-\delta_0$ 的积分，其中 $\delta_a$ 是点 $a$ 处的单位点质量。$L$ 在常函数上取零。若 $\|f\|_\infty\le 1$，两个端点的函数值都在 $[-1,1]$ 内，故 $|L(f)|\le 2$。取 $f(x)=2x-1$ 时等号成立。这个最大值恰好等于 $|\rho|([0,1])$。
 
 一般地，设 $K$ 是局部紧 Hausdorff 空间，$C_0(K)$ 是在无穷远处趋于零的连续函数组成的空间，配备一致范数。由 **Riesz–Markov–Kakutani 表示定理**，每个连续线性泛函 $L$ 都有唯一的积分表示
 
@@ -276,15 +317,38 @@ L(f)=\int_K f\,\mathrm d\rho,\qquad
 \|L\|=|\rho|(K).
 $$
 
-实值函数的情形取有限正则 Borel 符号测度 $\rho$，复值函数的情形取有限正则 Borel 复测度。这里正则性是对全变差测度 $|\rho|$ 而言。复测度的全变差也用有限划分的公式定义，其中 $|\rho(E)|$ 取复数的模。
+实值函数的情形取有限正则 Borel 符号测度 $\rho$，复值函数的情形取有限正则 Borel 复测度。这里的正则性都指全变差测度 $|\rho|$ 的正则性。对复测度，$|\rho|(A)$ 是 $\sum_{E\in\mathcal E}|\rho(E)|$ 在 $A$ 的所有有限可测划分 $\mathcal E$ 上的上确界，其中 $|\rho(E)|$ 是复数的模。
 
-**Radon–Nikodym 定理.** 设 $\mu,\eta$ 是有限非负测度，$\eta\ll\mu$。要找出 $\eta$ 关于 $\mu$ 的密度，可以从一个非负可测函数 $h$ 出发，要求对每个可测集 $A$ 都有
+**Radon–Nikodym 定理.** 设 $\mu,\eta$ 是 $(X,\mathcal F)$ 上的有限非负测度，$\eta\ll\mu$。要构造 $\eta$ 关于 $\mu$ 的密度，可以先找非负可测函数 $u$，使得对每个可测集 $A$ 都有
 
 $$
-\int_A h\,\mathrm d\mu\le\eta(A).
+\int_A u\,\mathrm d\mu\le\eta(A).
 $$
 
-把剩余的测度记作 $\lambda(A)=\eta(A)-\int_A h\,\mathrm d\mu$。要在某个可测集 $H$ 上把 $h$ 增加同一个常数 $\varepsilon>0$，只核对 $\lambda(H)\ge\varepsilon\mu(H)$ 还不够。对 $H$ 的每个可测子集 $E$，积分的增量 $\varepsilon\mu(E)$ 都不能超过 $\lambda(E)$。这恰好要求 $H$ 是 $\lambda-\varepsilon\mu$ 的正集。[[radon-nikodym-and-lebesgue-decomposition|Radon–Nikodym 定理]]的一种证明正是在这一步用到了 Hahn 分解。
+如果只检查整个空间，会漏掉什么？设 $P,Q$ 是 $[0,1]$ 上的两个概率测度，它们关于 Lebesgue 测度的密度分别为 $2x$ 和 $1$。取 $\eta=P$，$\mu=Q$，试把零函数在整个区间上增加到 $3/4$。分别取全区间和左半段 $H_-=[0,1/2)$ 来检验，得到
+
+$$
+\begin{aligned}
+\frac34 Q([0,1])&=\frac34<1=P([0,1]),\\
+\frac34 Q(H_-)&=\frac38>\frac14=P(H_-).
+\end{aligned}
+$$
+
+在全区间上，不等式成立。可是在左半段，常函数 $3/4$ 关于 $Q$ 的积分已经超过了 $P(H_-)$。
+
+一般地，设 $h$ 是非负可测函数，对每个可测集 $A$ 都有 $\int_A h\,\mathrm d\mu\le\eta(A)$。令 $\lambda(A)=\eta(A)-\int_A h\,\mathrm d\mu$，就得到非负测度 $\lambda$。若要在可测集 $H$ 上把 $h$ 增加 $\varepsilon>0$，又不破坏原来的不等式，就要对每个可测子集 $E\subseteq H$ 都有
+
+$$
+\lambda(E)-\varepsilon\mu(E)\ge 0.
+$$
+
+这正是 $H$ 为 $\lambda-\varepsilon\mu$ 的正集的条件。反过来，若 $H$ 是这样的正集，对任意可测集 $A$，把这个条件用在 $A\cap H$ 上，再用 $\lambda$ 的单调性，就有
+
+$$
+\varepsilon\mu(A\cap H)\le\lambda(A\cap H)\le\lambda(A).
+$$
+
+把 $h$ 换成 $h+\varepsilon\mathbf1_H$ 后，左端正是 $A$ 上积分的增量，右端是 $\eta(A)$ 与原积分之差。因此新函数在每个可测集上仍满足不等式。这就说明了 [[radon-nikodym-and-lebesgue-decomposition|Radon–Nikodym 定理]]的一种证明为什么用到 Hahn 分解。
 
 ## 补充
 
@@ -292,7 +356,9 @@ $$
 
 设 $\nu$ 是 $(X,\mathcal F)$ 上不取 $-\infty$ 的符号测度。
 
-**从负值集合中取出负集.** 设 $\nu(A)<0$。要从 $A$ 中取出一个负集 $B$，使 $\nu(B)<0$，可以逐次去掉 $\nu$ 值为正的可测子集。为了使最后剩下的集合成为负集，我们要让每次去掉的子集 $E_n$ 的 $\nu$ 值足够大。
+**从取负值的集合中取出负集.** 设 $A$ 可测，$\nu(A)<0$。我们要在 $A$ 中找一个负集 $B$，使 $\nu(B)<0$。先看 $A$ 的可测子集 $E$。若 $\nu(E)=+\infty$，由于 $\nu(A\setminus E)>-\infty$，就有 $\nu(A)=+\infty$。因此 $\nu$ 在 $A$ 的每个可测子集上取有限值。
+
+我们逐次去掉 $\nu$ 值为正的可测子集。为使最后不留下这样的子集，每一步都先看剩余部分中的可测子集能取到多大的 $\nu$ 值。
 
 令 $A_0=A$。在第 $n$ 步取
 
@@ -300,7 +366,7 @@ $$
 s_n=\sup_{\substack{E\subseteq A_{n-1}\\ E\in\mathcal F}}\nu(E).
 $$
 
-若 $s_n=0$，则 $A_{n-1}$ 已是负集，取 $B=A_{n-1}$ 即可。否则取可测集 $E_n\subseteq A_{n-1}$，使
+因为空集也在其中，$s_n\ge 0$。若 $s_n=0$，则 $A_{n-1}$ 已是负集，取 $B=A_{n-1}$ 即可。否则取可测集 $E_n\subseteq A_{n-1}$，使
 
 $$
 \nu(E_n)>\min\{1,s_n/2\},
@@ -308,16 +374,27 @@ $$
 
 并令 $A_n=A_{n-1}\setminus E_n$。即使 $s_n=+\infty$，也只需选取 $\nu(E_n)>1$ 的集合。
 
-若 $A$ 有可测子集 $E$ 满足 $\nu(E)=+\infty$，由于 $\nu(A\setminus E)>-\infty$，就会有 $\nu(A)=+\infty$，与 $\nu(A)<0$ 矛盾。因此 $\nu$ 在 $A$ 的每个可测子集上都取有限值。若上述过程没有停下，去掉的集合两两不交，故
+若上述过程没有停下，去掉的集合两两不交，并集仍是 $A$ 的可测子集，故
 
 $$
 \sum_{n=1}^\infty\nu(E_n)
 =\nu\left(\bigcup_{n=1}^\infty E_n\right)<\infty.
 $$
 
-因而 $\nu(E_n)\to 0$。若剩下的集合 $B=A\setminus\bigcup_n E_n$ 还有可测子集 $D$ 满足 $\nu(D)>0$，那么每一步都有 $s_n\ge\nu(D)$。这会使每个 $\nu(E_n)$ 都大于同一个正数，与上面的极限矛盾。因此 $B$ 是负集。无论是否经过无穷多步，剩下的负集都满足 $\nu(B)\le\nu(A)<0$。
+因而 $\nu(E_n)\to 0$。若剩下的集合 $B=A\setminus\bigcup_n E_n$ 还有可测子集 $D$ 满足 $\nu(D)>0$，那么每一步都有 $s_n\ge\nu(D)$。按选取规则，每个 $\nu(E_n)$ 都大于同一个正数 $\min\{1,\nu(D)/2\}$，与上面的极限矛盾。因此 $B$ 是负集。无论经过有限步还是无穷多步，都有
 
-**取得最小值.** 可数个负集的并仍是负集。事实上，将并集的任一可测子集按每个点首次出现的下标分成可数个不交的部分，每一部分都包含在相应的负集中，故其 $\nu$ 值非正。
+$$
+\nu(B)=\nu(A)-\sum_n\nu(E_n)\le\nu(A)<0.
+$$
+
+**取得最小值.** 先证明可数个负集的并仍是负集。设 $N_n$ 都是负集，$E$ 是 $\bigcup_nN_n$ 的可测子集。按每个点首次出现的下标把 $E$ 分成互不相交的可测集。由于第 $n$ 块包含在 $N_n$ 中，有
+
+$$
+\begin{aligned}
+E_n&=(E\cap N_n)\setminus\bigcup_{k<n}N_k,\\
+\nu(E)&=\sum_{n=1}^{\infty}\nu(E_n)\le 0.
+\end{aligned}
+$$
 
 令 $\beta$ 为所有负集的 $\nu$ 值的下确界。空集是负集，所以 $\beta\le 0$。取负集 $N_n$ 使 $\nu(N_n)\to\beta$，令 $N=\bigcup_n N_n$。由于 $N$ 是负集，$N\setminus N_n$ 的 $\nu$ 值非正，因而
 
@@ -325,7 +402,7 @@ $$
 \beta\le\nu(N)\le\nu(N_n).
 $$
 
-故 $\beta=\nu(N)>-\infty$。若 $X\setminus N$ 不是正集，其中就有 $\nu$ 值小于零的可测子集。由第一步，这个子集又含有负集 $B$，且 $\nu(B)<0$。于是 $N\sqcup B$ 是负集，却有
+令 $n\to\infty$，得 $\beta=\nu(N)>-\infty$。若 $X\setminus N$ 不是正集，其中就有 $\nu$ 值小于零的可测子集。由第一步，这个子集又含有负集 $B$，且 $\nu(B)<0$。于是 $N\sqcup B$ 是负集，却有
 
 $$
 \nu(N\sqcup B)=\beta+\nu(B)<\beta,
@@ -335,18 +412,27 @@ $$
 
 ### 全变差范数的完备性
 
-对有限符号测度，按有限可测划分求上确界的公式给出范数的三角不等式。设 $(\nu_n)$ 是这个范数下的 Cauchy 列。由于 $|\nu_n(A)-\nu_m(A)|\le\|\nu_n-\nu_m\|_{\mathrm{TV}}$，这列集合函数在 $\mathcal F$ 上一致收敛到某个实值集合函数 $\nu$。取极限可知 $\nu$ 有限可加。
+对有限符号测度，按有限可测划分求上确界的公式给出范数的三角不等式。设 $(\nu_n)$ 是全变差范数下的 Cauchy 列。由
 
-设 $A_j\downarrow\varnothing$。先取 $n$ 使 $\nu_n$ 在所有集合上都与 $\nu$ 充分接近。固定这个 $n$，$\nu_n$ 是两个有限测度之差，所以 $\nu_n(A_j)\to 0$。由
+$$
+\sup_{A\in\mathcal F}|\nu_n(A)-\nu_m(A)|
+\le\|\nu_n-\nu_m\|_{\mathrm{TV}}
+$$
+
+可知这列集合函数在 $\mathcal F$ 上一致收敛到某个实值集合函数 $\nu$。有限可加性可以直接取极限得到。还需证明 $\nu$ 有可数可加性。
+
+设 $A_j\downarrow\varnothing$。对任意 $n$ 都有
 
 $$
 \begin{aligned}
 |\nu(A_j)|&\le|\nu_n(A_j)|\\
-&\quad+\sup_{A\in\mathcal F}|\nu(A)-\nu_n(A)|
+&\quad+\sup_{A\in\mathcal F}|\nu(A)-\nu_n(A)|.
 \end{aligned}
 $$
 
-可得 $\nu(A_j)\to 0$。为了由此推出可数可加性，设 $E_k$ 是两两不交的可测集，令 $E=\bigcup_{k\ge 1}E_k$，$A_j=\bigcup_{k>j}E_k$，则 $A_j\downarrow\varnothing$。由有限可加性可得
+给定 $\varepsilon>0$，由一致收敛可先取 $n$ 使右端第二项小于 $\varepsilon/2$。固定这个 $n$，由于 $\nu_n$ 是两个有限测度之差，$\nu_n(A_j)\to 0$。当 $j$ 充分大时，第一项也小于 $\varepsilon/2$，因而 $\nu(A_j)\to 0$。
+
+现在设 $E_k$ 是两两不交的可测集，令 $E=\bigcup_{k\ge 1}E_k$，$A_j=\bigcup_{k>j}E_k$，则 $A_j\downarrow\varnothing$。由有限可加性可得
 
 $$
 \nu(E)=\sum_{k=1}^j\nu(E_k)+\nu(A_j).
@@ -354,7 +440,7 @@ $$
 
 令 $j\to\infty$，便得到可数可加性。
 
-最后，对任意有限符号测度 $\sigma$，取其 Hahn 分解 $X=H_+\sqcup H_-$。于是
+最后要从可测集上的一致收敛回到全变差范数收敛。对任意有限符号测度 $\sigma$，取其 Hahn 分解 $X=H_+\sqcup H_-$，就有
 
 $$
 \begin{aligned}
@@ -374,7 +460,7 @@ $$
 (u\mu)(A)=\int_A u\,\mathrm d\mu.
 $$
 
-在所有满足 $u\mu\le\eta$ 的非负可测函数中，求 $\int_X u\,\mathrm d\mu$ 的上确界 $M$。零函数满足条件，且 $M\le\eta(X)<\infty$。
+我们要找 $h$ 使 $h\mu=\eta$。先把等式放宽为不等式，在所有满足 $u\mu\le\eta$ 的非负可测函数中求 $\int_X u\,\mathrm d\mu$ 的上确界 $M$。这里要求每个可测集 $A$ 都有 $(u\mu)(A)\le\eta(A)$。零函数满足条件，且 $M\le\eta(X)<\infty$。
 
 若 $u,v$ 都满足条件，把任意可测集 $A$ 按 $u\ge v$ 和 $u<v$ 分成两部分，分别计算积分，就知道 $\max(u,v)$ 仍满足条件。取一列满足条件的 $u_n$，使其积分趋于 $M$。为了得到递增的函数列，令
 
@@ -385,7 +471,9 @@ $$
 
 每个 $h_n$ 都满足条件，且 $h_n\ge u_n$，所以 $h_n$ 的积分也趋于 $M$。由[[convergence-theorems-of-integration|单调收敛定理]]，$h\mu\le\eta$ 且 $\int_X h\,\mathrm d\mu=M$。
 
-若 $\lambda=\eta-h\mu$ 非零，取 $\varepsilon>0$ 使 $\lambda(X)>\varepsilon\mu(X)$。令 $H$ 为 $\lambda-\varepsilon\mu$ 的 Hahn 分解中的正集。由于补集上的值非正，
+现在只需证明剩余测度 $\lambda=\eta-h\mu$ 为零。假如它非零，能否找到一个可测集，在上面增大 $h$，同时保留每个可测集上的不等式？
+
+由于 $\lambda(X)>0$ 且 $\mu(X)<\infty$，可取 $\varepsilon>0$ 使 $\lambda(X)>\varepsilon\mu(X)$。令 $H$ 为 $\lambda-\varepsilon\mu$ 的 Hahn 分解中的正集。由于这个符号测度在补集上取非正值，
 
 $$
 \lambda(H)-\varepsilon\mu(H)>0.
@@ -398,7 +486,7 @@ $$
 &\int_A(h+\varepsilon\mathbf1_H)\,\mathrm d\mu\\
 &=\int_A h\,\mathrm d\mu+\varepsilon\mu(A\cap H)\\
 &\le\int_A h\,\mathrm d\mu+\lambda(A\cap H)\\
-&\le\eta(A).
+&\le\int_A h\,\mathrm d\mu+\lambda(A)=\eta(A).
 \end{aligned}
 $$
 
@@ -412,15 +500,24 @@ $$
 \nu(A)=P(A)-Q(A).
 $$
 
-If $A$ is more likely under $P$, its complement is more likely under $Q$. In fact, $\nu(A^c)=-\nu(A)$. The two differences cancel, so $\nu(X)=0$ tells us nothing about which events are more likely under $P$.
+If $A$ is more likely under $P$, its complement is more likely under $Q$. In fact, $\nu(A^c)=-\nu(A)$. Like $P$ and $Q$, their difference $\nu$ is countably additive, but it can take negative values. It is an example of a **signed measure**.
 
-Like $P$ and $Q$, their difference $\nu$ is countably additive, but it can take negative values. It is an example of a **signed measure**. Can we split $X$ into two parts so that $P(A)\ge Q(A)$ for every event $A$ contained in the first part and $P(A)\le Q(A)$ for every event contained in the second?
+The differences for an event and its complement cancel, so $\nu(X)=0$ tells us nothing about which events are more likely under $P$. Can we partition $X$ into two measurable sets $H_+$ and $H_-$ so that $P(E)\ge Q(E)$ for every event $E$ contained in $H_+$ and $P(E)\le Q(E)$ for every event contained in $H_-$? Such a partition always exists and is called a **Hahn decomposition** of $\nu$.
 
-Such a partition is a **Hahn decomposition**. Now intersect an arbitrary event with each part. On the first intersection subtract $Q$ from $P$, and on the second subtract $P$ from $Q$. This gives two nonnegative measures, each concentrated on its own part of the partition. Writing $\nu$ as their difference gives its **Jordan decomposition**.
+An event $A$ may meet both parts. Write $A_+=A\cap H_+$ and $A_-=A\cap H_-$. Set
+
+$$
+\begin{aligned}
+\nu^+(A)&=P(A_+)-Q(A_+),\\
+\nu^-(A)&=Q(A_-)-P(A_-).
+\end{aligned}
+$$
+
+This gives two nonnegative measures concentrated on $H_+$ and $H_-$, respectively. Writing $\nu$ as their difference $\nu^+-\nu^-$ gives the **Jordan decomposition** of $\nu$.
 
 ## Definition
 
-A **signed measure** on a measurable space $(X,\mathcal F)$ is a map $\nu\colon\mathcal F\to[-\infty,\infty]$ that vanishes on the empty set and takes at most one of the values $+\infty$ and $-\infty$. For each sequence of pairwise disjoint measurable sets $A_n$ we require
+A **signed measure** on a measurable space $(X,\mathcal F)$ is a countably additive map $\nu\colon\mathcal F\to[-\infty,\infty]$ that vanishes on the empty set and takes at most one of the values $+\infty$ and $-\infty$. Countable additivity means that for every sequence of pairwise disjoint measurable sets $A_n$,
 
 $$
 \nu\left(\bigsqcup_{n=1}^\infty A_n\right)
@@ -462,14 +559,14 @@ P(A)=\int_A 2x\,\mathrm dx,\qquad
 Q(A)=\int_A 1\,\mathrm dx.
 $$
 
-Let $\nu=P-Q$. The difference of the densities, $2x-1$, integrates to zero over the whole interval. What happens if we take its absolute value before integrating?
+Let $\nu=P-Q$. The difference of the densities, $2x-1$, integrates to zero over the whole interval, so $|\nu([0,1])|=0$. What happens if we take the absolute value before integrating?
 
 ![In the upper plot the line 2x−1 crosses the axis at one half. The integrals on the left and right halves are minus one quarter and one quarter. In the lower plot the left segment is reflected across the axis, and both integrals are one quarter.](#fig-1)
 *In the upper plot the two triangles have equal areas, so their contributions to the integral cancel. Taking the absolute value reflects the left triangle across the horizontal axis. The two areas now add up.*
 
 On $H_-=[0,1/2)$ the difference $2x-1$ is nonpositive. Thus $\nu(E)\le 0$ for every Borel subset $E$ of $H_-$, making $H_-$ a negative set. Similarly, $H_+=[1/2,1]$ is a positive set. This gives a Hahn decomposition.
 
-To obtain the positive and negative parts of $\nu$, split $A$ along the partition and reverse the sign of the integrand on $H_-$. This gives
+The negative part of $\nu$ is itself a nonnegative measure, so we reverse the sign of the integrand on $H_-$. This gives
 
 $$
 \begin{aligned}
@@ -487,7 +584,18 @@ $$
 \end{aligned}
 $$
 
-Both the whole interval and the singleton $\{1/2\}$ have signed measure zero. The interval contains subsets of strictly positive and strictly negative measure, so it is neither a positive nor a negative set. Every subset of the singleton has signed measure zero. Moving the midpoint to the other part of the partition therefore leaves $\nu^+$ and $\nu^-$ unchanged.
+Does a set of strictly negative measure have to be a negative set? Take $A=[0,3/4]$. Using the antiderivative $x^2-x$ of $2x-1$ gives
+
+$$
+\begin{aligned}
+\nu([0,3/4])&=-3/16,\\
+\nu([1/2,3/4])&=1/16.
+\end{aligned}
+$$
+
+Although $\nu(A)<0$, the set $A$ contains a subset of strictly positive measure, so $A$ is not a negative set.
+
+Both the whole interval and the singleton $\{1/2\}$ have signed measure zero. On the interval this is due to cancellation. Every subset of the singleton, by contrast, has signed measure zero. Moving the midpoint to the other part of the partition therefore leaves $\nu^+$ and $\nu^-$ unchanged.
 
 **Total variation distance.** Which event makes the probabilities differ most? For any two probability measures $P,Q$ on the same measurable space $(X,\mathcal F)$, let $\nu=P-Q$. Since $\nu(X)=0$, the two parts have equal total mass. For every event $A$,
 
@@ -502,13 +610,13 @@ $$
 d_{\mathrm{TV}}(P,Q)
 &=\sup_{A\in\mathcal F}|P(A)-Q(A)|\\
 &=\nu^+(X)=\nu^-(X)\\
-&=\tfrac12|P-Q|(X).
+&=\frac12|P-Q|(X).
 \end{aligned}
 $$
 
 In the example, $P([1/2,1])=3/4$ and $Q([1/2,1])=1/2$. The difference is $1/4$, exactly half the total variation on the interval.
 
-**Infinite values.** Let $\lambda$ be Lebesgue measure on the Borel sets of the line and $\delta_0$ the unit point mass at $0$. Since $\lambda(\{0\})=0$, the two measures are mutually singular. The representation $\nu=\lambda-\delta_0$ is already a Jordan decomposition, with
+**Infinite values.** Let $\lambda$ be Lebesgue measure on the Borel sets of the real line and $\delta_0$ the unit point mass at $0$. Since $\lambda(\{0\})=0$, the two measures are mutually singular. Although $\lambda$ has infinite mass, $\delta_0$ has mass $1$. Thus $\nu=\lambda-\delta_0$ is a Jordan decomposition, with
 
 $$
 \nu(\mathbb R)=+\infty,\qquad
@@ -528,7 +636,17 @@ These are again mutually singular, but $\alpha(\mathbb R)-\beta(\mathbb R)$ woul
 
 ## Properties
 
-**Hahn decomposition theorem.** Every signed measure admits a Hahn decomposition. If $\nu$ does not take the value $-\infty$, we can choose a set $N$ minimizing $\nu$ among all negative sets. If its complement were not positive, it would contain a measurable set of strictly negative measure. As the proof in the supplement shows, we could extract a negative set $B$ with $\nu(B)<0$ from that set. But $N\sqcup B$ would be a negative set of smaller measure, contradicting the choice of $N$. Thus the complement of $N$ is positive. If $\nu$ takes the value $-\infty$, apply the argument to $-\nu$ and interchange the two parts.
+**Hahn decomposition theorem.** Every signed measure admits a Hahn decomposition.
+
+First suppose that $\nu$ never takes the value $-\infty$. We seek a negative set $N$ whose complement is positive. If the complement contains a measurable set $A$ with $\nu(A)<0$, we need to enlarge $N$. But as the example of $[0,3/4]$ shows, $A$ need not itself be a negative set, so we cannot simply add all of $A$ to $N$.
+
+Yet every such $A$ contains a negative set $B$ with $\nu(B)<0$. Adjoining $B$ to $N$ decreases its signed measure. This suggests choosing $N$ to minimize $\nu$ among all negative sets. The supplement on existence proves that we can find $B$ and that the minimum is attained. If the complement of a minimizing $N$ contained such an $A$, then $N\sqcup B$ would be a negative set with
+
+$$
+\nu(N\sqcup B)=\nu(N)+\nu(B)<\nu(N),
+$$
+
+contradicting minimality. Thus $X\setminus N$ is positive. If $\nu$ takes the value $-\infty$, apply the argument to $-\nu$ and interchange the two parts.
 
 A Hahn decomposition need not be unique. Given two decompositions
 
@@ -557,7 +675,18 @@ $$
 |\nu|(H_+\mathbin{\triangle}H'_+)=0.
 $$
 
-**Proposition (minimality).** Adding the same nonzero finite measure to both parts of the Jordan decomposition preserves their difference but destroys mutual singularity. Among all representations of $\nu$ as a difference of nonnegative measures, the Jordan decomposition minimizes each term. Indeed, suppose $\nu=\mu_1-\mu_2$ for nonnegative measures $\mu_1,\mu_2$ with at least one finite. The Hahn decomposition and monotonicity give, for every measurable set $A$,
+**Proposition (minimality).** In the example with densities $2x$ and $1$, the measures $P$ and $Q$ have a common part that cancels on subtraction. The pointwise minimum of the densities gives this common part $m$.
+
+$$
+\begin{aligned}
+m(A)&=\int_A\min\{2x,1\}\,\mathrm dx,\\
+P&=\nu^++m,\qquad Q=\nu^-+m.
+\end{aligned}
+$$
+
+Here $m([0,1])=3/4$. Subtracting $m$ from both $P$ and $Q$ leaves their difference unchanged and gives the Jordan components $\nu^+$ and $\nu^-$, each of mass $1/4$.
+
+More generally, suppose $\nu=\mu_1-\mu_2$ for nonnegative measures $\mu_1,\mu_2$ with at least one finite. Among all such representations, the Jordan decomposition minimizes each term. Indeed, the Hahn decomposition and monotonicity give, for every measurable set $A$,
 
 $$
 \begin{aligned}
@@ -566,7 +695,7 @@ $$
 \end{aligned}
 $$
 
-In the example with densities $2x$ and $1$, each probability measure has mass $1$, but each part of the Jordan decomposition has mass only $1/4$. The original representation as a difference of probabilities is therefore not the Jordan decomposition.
+When $P$ and $Q$ are mutually singular, $\nu=P-Q$ is already the Jordan decomposition. By minimality, no nonzero nonnegative measure can be subtracted from both while leaving both nonnegative.
 
 **Equivalent characterization of total variation.** As $\mathcal E$ ranges over all finite measurable partitions of $A$,
 
@@ -601,7 +730,7 @@ In this convention, $\|P-Q\|_{\mathrm{TV}}=2d_{\mathrm{TV}}(P,Q)$.
 
 ## Connections
 
-**Representation of linear functionals.** On $C([0,1],\mathbb R)$, the functional $L(f)=f(1)-f(0)$ is integration against $\rho=\delta_1-\delta_0$. It vanishes on constants, but for $\|f\|_\infty\le1$, the largest possible value of $|L(f)|$ is $2$, attained by $f(x)=2x-1$. This maximum is $|\rho|([0,1])$.
+**Representation of continuous linear functionals.** On $C([0,1],\mathbb R)$, the functional $L(f)=f(1)-f(0)$ is integration against $\rho=\delta_1-\delta_0$, where $\delta_a$ is the unit point mass at $a$. The functional vanishes on constants. If $\|f\|_\infty\le1$, both endpoint values lie in $[-1,1]$, so $|L(f)|\le2$. The function $f(x)=2x-1$ attains this bound, which equals $|\rho|([0,1])$.
 
 More generally, let $K$ be locally compact Hausdorff and give the space $C_0(K)$ of continuous functions vanishing at infinity the uniform norm. By the **Riesz–Markov–Kakutani representation theorem**, every continuous linear functional $L$ has a unique integral representation
 
@@ -610,15 +739,38 @@ L(f)=\int_K f\,\mathrm d\rho,\qquad
 \|L\|=|\rho|(K).
 $$
 
-The representing measure $\rho$ is a finite regular signed Borel measure in the real case and a finite regular complex Borel measure in the complex case. Regularity here refers to $|\rho|$. For a complex measure the same formula over finite partitions defines total variation, with $|\rho(E)|$ denoting the complex modulus.
+The representing measure $\rho$ is a finite regular signed Borel measure in the real case and a finite regular complex Borel measure in the complex case. Regularity here refers to $|\rho|$. For a complex measure, $|\rho|(A)$ is the supremum of $\sum_{E\in\mathcal E}|\rho(E)|$ over all finite measurable partitions $\mathcal E$ of $A$, where $|\rho(E)|$ denotes the complex modulus.
 
-**The Radon–Nikodym theorem.** Let $\mu,\eta$ be finite nonnegative measures with $\eta\ll\mu$. To find a density of $\eta$ with respect to $\mu$, start with a nonnegative measurable function $h$ satisfying, for every measurable set $A$,
+**The Radon–Nikodym theorem.** Let $\mu,\eta$ be finite nonnegative measures on $(X,\mathcal F)$ with $\eta\ll\mu$. To construct a density of $\eta$ with respect to $\mu$, first consider nonnegative measurable functions $u$ satisfying, for every measurable set $A$,
 
 $$
-\int_A h\,\mathrm d\mu\le\eta(A).
+\int_A u\,\mathrm d\mu\le\eta(A).
 $$
 
-Write $\lambda(A)=\eta(A)-\int_A h\,\mathrm d\mu$ for the residual measure. To increase $h$ by a fixed $\varepsilon>0$ on a measurable set $H$, checking $\lambda(H)\ge\varepsilon\mu(H)$ alone does not suffice. For every measurable $E\subseteq H$, the increase $\varepsilon\mu(E)$ in the integral over $E$ must be at most $\lambda(E)$. This says precisely that $H$ must be a positive set for $\lambda-\varepsilon\mu$. This is where a Hahn decomposition enters one proof of the [[radon-nikodym-and-lebesgue-decomposition|Radon–Nikodym theorem]].
+What goes wrong if we check only the whole space? Take two probability measures $P$ and $Q$ on $[0,1]$. Their densities with respect to Lebesgue measure are $2x$ and $1$, respectively. Set $\eta=P$ and $\mu=Q$. Try replacing the zero function by the constant $3/4$. Compare the whole interval with its left half $H_-=[0,1/2)$.
+
+$$
+\begin{aligned}
+\frac34 Q([0,1])&=\frac34<1=P([0,1]),\\
+\frac34 Q(H_-)&=\frac38>\frac14=P(H_-).
+\end{aligned}
+$$
+
+The inequality holds on the whole interval, but on the left half the integral of $3/4$ with respect to $Q$ exceeds $P(H_-)$.
+
+In general, suppose a nonnegative measurable function $h$ satisfies $\int_A h\,\mathrm d\mu\le\eta(A)$ for every measurable set $A$. Then $\lambda(A)=\eta(A)-\int_A h\,\mathrm d\mu$ defines a nonnegative measure. To increase $h$ by $\varepsilon>0$ on a measurable set $H$ while preserving all the inequalities, we need
+
+$$
+\lambda(E)-\varepsilon\mu(E)\ge 0
+$$
+
+for every measurable $E\subseteq H$. This says exactly that $H$ is a positive set for $\lambda-\varepsilon\mu$. Conversely, suppose $H$ is such a set and $A$ is any measurable set. Applying the condition to $A\cap H$ and using monotonicity of $\lambda$ gives
+
+$$
+\varepsilon\mu(A\cap H)\le\lambda(A\cap H)\le\lambda(A).
+$$
+
+Replacing $h$ by $h+\varepsilon\mathbf1_H$ increases the integral over $A$ by the amount on the left. The right side is the gap between $\eta(A)$ and the original integral. Thus the new function still satisfies all the inequalities. This is where a Hahn decomposition enters one proof of the [[radon-nikodym-and-lebesgue-decomposition|Radon–Nikodym theorem]].
 
 ## Supplements
 
@@ -626,7 +778,9 @@ Write $\lambda(A)=\eta(A)-\int_A h\,\mathrm d\mu$ for the residual measure. To i
 
 Suppose the signed measure $\nu$ on $(X,\mathcal F)$ does not take the value $-\infty$.
 
-**Extracting a negative set.** Suppose $\nu(A)<0$. We seek a negative set $B\subseteq A$ with $\nu(B)<0$. We can remove measurable subsets of strictly positive measure one at a time. To ensure that no such subset remains, we use the supremum of the measures of the subsets still available at each step.
+**Extracting a negative set.** Suppose $A$ is measurable and $\nu(A)<0$. We seek a negative set $B\subseteq A$ with $\nu(B)<0$. First observe that every measurable subset of $A$ has finite measure. If one had measure $+\infty$, so would $A$, since $\nu$ cannot take the value $-\infty$.
+
+We remove measurable subsets of strictly positive measure one at a time. To ensure that no such subset remains, we use the supremum of the measures of the subsets still available at each step.
 
 Start with $A_0=A$. At step $n$ let
 
@@ -634,7 +788,7 @@ $$
 s_n=\sup_{\substack{E\subseteq A_{n-1}\\ E\in\mathcal F}}\nu(E).
 $$
 
-If $s_n=0$, then $A_{n-1}$ is already a negative set and we take $B=A_{n-1}$. Otherwise choose a measurable $E_n\subseteq A_{n-1}$ such that
+Since the empty set is among these subsets, $s_n\ge0$. If $s_n=0$, then $A_{n-1}$ is already a negative set and we take $B=A_{n-1}$. Otherwise choose a measurable $E_n\subseteq A_{n-1}$ such that
 
 $$
 \nu(E_n)>\min\{1,s_n/2\},
@@ -642,16 +796,27 @@ $$
 
 and put $A_n=A_{n-1}\setminus E_n$. If $s_n=+\infty$, it is enough to choose a set of measure greater than $1$.
 
-Every measurable subset of $A$ has finite measure. Indeed, if one had measure $+\infty$, so would $A$, since $\nu$ cannot take the value $-\infty$. If the procedure never stops, the sets removed are disjoint, so
+If the procedure never stops, the sets removed are disjoint and their union is still a measurable subset of $A$, so
 
 $$
 \sum_{n=1}^\infty\nu(E_n)
 =\nu\left(\bigcup_{n=1}^\infty E_n\right)<\infty.
 $$
 
-Thus $\nu(E_n)\to0$. If the remainder $B=A\setminus\bigcup_n E_n$ contained a measurable subset $D$ with $\nu(D)>0$, we would have $s_n\ge\nu(D)$ at every step. This would keep all the $\nu(E_n)$ above the same positive constant, a contradiction. So $B$ is a negative set. Whether the procedure stops or continues indefinitely, the remaining negative set satisfies $\nu(B)\le\nu(A)<0$.
+Thus $\nu(E_n)\to0$. If the remainder $B=A\setminus\bigcup_n E_n$ contained a measurable subset $D$ with $\nu(D)>0$, we would have $s_n\ge\nu(D)$ at every step. This would keep all the $\nu(E_n)$ above the same positive constant $\min\{1,\nu(D)/2\}$, a contradiction. So $B$ is a negative set. Whether the procedure stops or continues indefinitely, we have
 
-**Attaining the minimum.** A countable union of negative sets is negative. Indeed, partition any measurable subset of the union according to the first set containing each point. Each piece lies in a negative set and hence has nonpositive measure.
+$$
+\nu(B)=\nu(A)-\sum_n\nu(E_n)\le\nu(A)<0.
+$$
+
+**Attaining the minimum.** First we show that a countable union of negative sets is negative. Let $N_n$ be negative sets and $E$ a measurable subset of their union. Partition $E$ according to the first set containing each point. The pieces are disjoint, and since the $n$th piece lies in $N_n$, we have
+
+$$
+\begin{aligned}
+E_n&=(E\cap N_n)\setminus\bigcup_{k<n}N_k,\\
+\nu(E)&=\sum_{n=1}^{\infty}\nu(E_n)\le 0.
+\end{aligned}
+$$
 
 Let $\beta$ be the infimum of $\nu$ over all negative sets. Since the empty set is negative, $\beta\le0$. Take negative sets $N_n$ with $\nu(N_n)\to\beta$ and put $N=\bigcup_n N_n$. The set $N$ is negative, so $\nu(N\setminus N_n)\le0$. Hence
 
@@ -659,7 +824,7 @@ $$
 \beta\le\nu(N)\le\nu(N_n).
 $$
 
-It follows that $\beta=\nu(N)>-\infty$. If $X\setminus N$ were not positive, it would contain a measurable subset of strictly negative measure. By the first step, this subset would contain a negative set $B$ with $\nu(B)<0$. The union $N\sqcup B$ would then be negative with
+Letting $n\to\infty$ gives $\beta=\nu(N)>-\infty$. If $X\setminus N$ were not positive, it would contain a measurable subset of strictly negative measure. By the first step, this subset would contain a negative set $B$ with $\nu(B)<0$. The union $N\sqcup B$ would then be negative with
 
 $$
 \nu(N\sqcup B)=\beta+\nu(B)<\beta,
@@ -669,18 +834,27 @@ contradicting minimality. Thus $N$ and its complement form a Hahn decomposition.
 
 ### Completeness in total variation
 
-For finite signed measures the formula in terms of finite partitions gives the triangle inequality for the norm. Let $(\nu_n)$ be a Cauchy sequence in that norm. Since $|\nu_n(A)-\nu_m(A)|\le\|\nu_n-\nu_m\|_{\mathrm{TV}}$, the sequence converges uniformly on $\mathcal F$ to a real-valued set function $\nu$. Finite additivity passes to the limit.
+For finite signed measures the formula in terms of finite partitions gives the triangle inequality for the norm. Let $(\nu_n)$ be a Cauchy sequence in that norm. Since
 
-Let $A_j\downarrow\varnothing$. First choose $n$ so that $\nu_n$ is uniformly close to $\nu$. For this fixed $n$, the measure $\nu_n$ is a difference of finite measures, so $\nu_n(A_j)\to0$. The estimate
+$$
+\sup_{A\in\mathcal F}|\nu_n(A)-\nu_m(A)|
+\le\|\nu_n-\nu_m\|_{\mathrm{TV}},
+$$
+
+the sequence converges uniformly on $\mathcal F$ to a real-valued set function $\nu$. Finite additivity passes to the limit. We still have to prove countable additivity.
+
+Let $A_j\downarrow\varnothing$. For every $n$ we have
 
 $$
 \begin{aligned}
 |\nu(A_j)|&\le|\nu_n(A_j)|\\
-&\quad+\sup_{A\in\mathcal F}|\nu(A)-\nu_n(A)|
+&\quad+\sup_{A\in\mathcal F}|\nu(A)-\nu_n(A)|.
 \end{aligned}
 $$
 
-then gives $\nu(A_j)\to0$. For a disjoint sequence $E_k$, take $E=\bigcup_{k\ge1} E_k$ and $A_j=\bigcup_{k>j}E_k$. Then $A_j\downarrow\varnothing$ and finite additivity gives
+Given $\varepsilon>0$, use uniform convergence to choose $n$ so that the second term on the right is less than $\varepsilon/2$. For this fixed $n$, $\nu_n$ is a difference of finite measures, so $\nu_n(A_j)\to0$. The first term is therefore less than $\varepsilon/2$ for all sufficiently large $j$. This proves that $\nu(A_j)\to0$.
+
+For a disjoint sequence of measurable sets $E_k$, take $E=\bigcup_{k\ge1} E_k$ and $A_j=\bigcup_{k>j}E_k$. Then $A_j\downarrow\varnothing$ and finite additivity gives
 
 $$
 \nu(E)=\sum_{k=1}^j\nu(E_k)+\nu(A_j).
@@ -688,7 +862,7 @@ $$
 
 Letting $j\to\infty$ proves countable additivity.
 
-Finally, take a Hahn decomposition $X=H_+\sqcup H_-$ of any finite signed measure $\sigma$. Then
+It remains to pass from uniform convergence on measurable sets to convergence in total variation. Take a Hahn decomposition $X=H_+\sqcup H_-$ of any finite signed measure $\sigma$. Then
 
 $$
 \begin{aligned}
@@ -708,7 +882,7 @@ $$
 (u\mu)(A)=\int_A u\,\mathrm d\mu.
 $$
 
-Let $M$ be the supremum of $\int_X u\,\mathrm d\mu$ over all nonnegative measurable functions $u$ with $u\mu\le\eta$. The zero function is admissible and $M\le\eta(X)<\infty$.
+We seek $h$ such that $h\mu=\eta$. First relax equality to $u\mu\le\eta$, meaning that $(u\mu)(A)\le\eta(A)$ for every measurable set $A$. Let $M$ be the supremum of $\int_X u\,\mathrm d\mu$ over all such nonnegative measurable functions. The zero function is admissible and $M\le\eta(X)<\infty$.
 
 If $u,v$ are admissible, split any measurable set $A$ into the parts where $u\ge v$ and where $u<v$. Integrating separately on these parts shows that $\max(u,v)$ is also admissible. Choose admissible functions $u_n$ whose integrals approach $M$. To obtain an increasing sequence, set
 
@@ -719,7 +893,9 @@ $$
 
 Each $h_n$ is admissible and dominates $u_n$, so its integral also tends to $M$. By the [[convergence-theorems-of-integration|monotone convergence theorem]], $h\mu\le\eta$ and $\int_X h\,\mathrm d\mu=M$.
 
-If $\lambda=\eta-h\mu$ is nonzero, choose $\varepsilon>0$ with $\lambda(X)>\varepsilon\mu(X)$. Let $H$ be the positive set in a Hahn decomposition of $\lambda-\varepsilon\mu$. Since the difference on the complement is nonpositive,
+It remains to show that the residual measure $\lambda=\eta-h\mu$ vanishes. If some mass remains, where can we increase $h$ without violating any of the inequalities?
+
+Since $\lambda(X)>0$ and $\mu(X)<\infty$, we can choose $\varepsilon>0$ with $\lambda(X)>\varepsilon\mu(X)$. Let $H$ be the positive set in a Hahn decomposition of $\lambda-\varepsilon\mu$. Since this signed measure is nonpositive on the complement,
 
 $$
 \lambda(H)-\varepsilon\mu(H)>0.
@@ -732,7 +908,7 @@ $$
 &\int_A(h+\varepsilon\mathbf1_H)\,\mathrm d\mu\\
 &=\int_A h\,\mathrm d\mu+\varepsilon\mu(A\cap H)\\
 &\le\int_A h\,\mathrm d\mu+\lambda(A\cap H)\\
-&\le\eta(A).
+&\le\int_A h\,\mathrm d\mu+\lambda(A)=\eta(A).
 \end{aligned}
 $$
 

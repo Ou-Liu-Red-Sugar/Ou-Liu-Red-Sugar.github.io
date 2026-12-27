@@ -1,0 +1,44 @@
+{{- $entry := .entry -}}
+{{- $plan := .plan -}}
+{{- $lang := .lang -}}
+{{- $ids := slice "intro" "definition" "example" "properties" "connections" -}}
+<div class="w-accounting" data-statements="{{ .slug }}"{{ if $plan.basis }} data-edition{{ end }}>
+  {{- range $i, $html := $plan.body }}
+    <section class="w-part rc-main" id="{{ index $ids $i }}">
+      {{ if $i }}<h2{{ if and $plan.basis (eq $i 1) }} data-edition-title{{ end }}>{{ index $plan.headings $i }}</h2>{{ end }}
+      <div>{{ partial "wiki/section-body.html" (dict "html" $html "lang" $lang "slug" $.slug "diagrams" (index $entry.diagrams (string $i))) }}</div>
+      {{- with $plan.order }}
+        {{- $list := index . $i -}}
+        {{- range $list -}}
+          {{- $n := add . 1 -}}
+          {{- with index ($plan.regional | default dict) (string $n) -}}
+            {{- $basis := . -}}
+            {{- $part := index $entry.extra (sub $n 1) -}}
+            <div class="rc-variant" id="more-{{ $n }}" data-standard="{{ $basis }}"{{ if ne $basis (index $plan.basis 0) }} hidden{{ end }}>
+              <h3>{{ index $part.title $lang | safeHTML }}</h3>
+              {{ partial "wiki/accounting/supplement.html" (dict "lang" $lang "part" $part "n" $n "entry" $entry) }}
+            </div>
+          {{- end -}}
+        {{- end -}}
+        {{- $choices := slice -}}
+        {{- range $list }}{{ if not (index ($plan.regional | default dict) (string (add 1 .))) }}{{ $choices = $choices | append . }}{{ end }}{{ end -}}
+        {{- with $choices -}}
+          <div class="rc-prompts" data-note-skip>
+            {{ range . -}}
+              {{- $n := add . 1 -}}
+              <button type="button" aria-controls="more-{{ $n }}" aria-expanded="false" data-ask="{{ $n }}">{{ index (index $entry.extra .).title $lang | safeHTML }}<span aria-hidden="true"></span></button>
+            {{ end }}
+          </div>
+          {{- range . -}}
+            {{- $n := add . 1 -}}
+            {{- $part := index $entry.extra . -}}
+            <details class="m-aside rc-article" id="more-{{ $n }}">
+              <summary>{{ index $part.title $lang | safeHTML }}{{ partial "notebook/icon.html" (dict "name" "chevron-down") }}</summary>
+              {{ partial "wiki/accounting/supplement.html" (dict "lang" $lang "part" $part "n" $n "entry" $entry) }}
+            </details>
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    </section>
+  {{ end -}}
+</div>

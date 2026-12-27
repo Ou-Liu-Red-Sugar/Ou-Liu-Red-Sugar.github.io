@@ -2,9 +2,11 @@
 # Limit this list to entries with a completed editorial review.
 
 # category
+-n-k-category
 abelian-category
 accessible-category
 accessible-functor
+adjoint-functor-theorem
 adjunction
 anima
 cartesian-arrow
@@ -34,13 +36,31 @@ geometric-realization-simplicial
 grothendieck-construction
 higher-category
 homotopy-coherent
+infinity-topos
 initial-object
+kan-extension
+left-fibration
+limit
+natural-transformation
+nerve-category
+ordinary-category
+overcategory
+presentable-category
+pro-constant-cosimplicial-object
+product
+pseudolimit
 pullback-category
 pushout
+retract
+right-fibration
+segal-condition
+sifted-cocompletion
+sifted-colimit
 terminal-object
 zero-object
 
 # motivic
+grouplike
 thom-space
 
 # algebra
@@ -76,6 +96,7 @@ nilpotent
 noetherian
 prime-ideal
 rees-algebra
+regular-sequence
 residue-field
 restriction-of-scalars
 ring-action
@@ -105,7 +126,19 @@ signed-measure-and-hahn-jordan-decomposition
 
 # probability
 brownian-motion
+conditional-expectation
+feynman-kac-formula
+filtration-and-stopping-time
+girsanov-theorem
+independence-and-borel-cantelli
+ito-integral
 ito-lemma
+levy-process
+markov-process
+martingale
+modes-of-convergence-and-limit-theorems
+quadratic-variation
+stochastic-differential-equation
 
 # valuation
 capital-allocation
@@ -117,12 +150,15 @@ dupont-analysis
 economic-moat
 enterprise-value
 enterprise-value-bridge
+ev-to-ebitda
 free-cash-flow
+hurdle-rate
 invested-capital
 market-capitalization
 net-debt
 nopat
 operating-leverage
+price-book-ratio
 price-earnings-ratio
 real-return
 reinvestment-rate
@@ -140,6 +176,7 @@ wacc-and-discount-rate
 accounting-entity
 accounting-period
 accounting-standards
+accounts-receivable
 accrual-accounting
 balance-sheet
 capex-maintenance-vs-growth
@@ -147,6 +184,7 @@ cash-basis
 cash-flow-statement
 chart-of-accounts
 contra-account
+cost-of-goods-sold
 deferred-revenue
 double-entry-bookkeeping
 earnings-quality
@@ -168,3 +206,17 @@ subsidiary-ledger
 three-statement-linkage
 trial-balance
 working-capital
+
+# k-theory
+algebraic-pattern
+monad-and-barr-beck
+operad
+
+# scheme
+invertible-sheaf
+saturation
+
+# stable
+bott-periodicity-topology
+connective-k-theory
+topological-k-theory

@@ -1,0 +1,25 @@
+{{- $note := index site.Data.wiki_notice .lang -}}
+{{- $zh := eq .lang "zh" -}}
+{{- $talk := site.Params.discussions -}}
+{{- $ready := and $talk.enabled $talk.repo $talk.repoId $talk.categoryId -}}
+<div class="w-reader-note">
+  <p>{{ $note.lead }}</p>
+  {{ if .directory }}
+  <div class="w-letter-actions">
+    <details class="w-reader-letter">
+      <summary><span class="w-letter-title">{{ if $zh }}给读者的话{{ else }}About{{ end }} {{ partial "notebook/icon.html" (dict "name" "chevron-down") }}</span></summary>
+  {{ end }}
+  <p>{{ if site.Data.anima.index.includesDrafts }}{{ partial "wiki/status.html" .lang }}{{ else }}{{ $note.review }}{{ end }}</p>
+  <p>{{ $note.feedback }}</p>
+  <p>{{ $note.revision }}</p>
+  {{- if .directory }}
+    </details>
+    {{- if $ready }}
+      <button id="wiki-feedback" type="button" data-discuss-entry hidden aria-haspopup="dialog" aria-controls="discussion-dialog">{{ if $zh }}反馈与许愿{{ else }}Feedback &amp; requests{{ end }}</button>
+      <noscript><a href="https://github.com/{{ $talk.repo }}/discussions">{{ if $zh }}在 GitHub 上查看公开讨论{{ else }}View discussions on GitHub{{ end }} ↗</a></noscript>
+    {{- end }}
+  </div>
+  {{- else if $ready }}
+    <a href="/{{ .lang }}/wiki/#wiki-feedback">{{ if $zh }}给 Wiki 提建议或许愿{{ else }}Suggest a change or request an entry{{ end }}</a>
+  {{- end }}
+</div>

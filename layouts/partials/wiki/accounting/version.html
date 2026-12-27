@@ -1,0 +1,12 @@
+{{- $zh := eq .lang "zh" -}}
+<label class="rc-picker" for="rc-version" data-note-skip>
+  <span class="rc-mini" aria-hidden="true">{{ if $zh }}中国内地 · CAS{{ else }}China · CAS{{ end }}</span>
+  <span class="rc-current" aria-hidden="true">{{ if $zh }}中国内地 · CAS{{ else }}Mainland China · CAS{{ end }}</span>
+  {{- partial "notebook/icon.html" (dict "name" "chevron-down") -}}
+  <select id="rc-version" aria-label="{{ if $zh }}选择地区或适用准则{{ else }}Reporting jurisdiction or standards{{ end }}">
+    {{ if or (eq $.plan.view "revenue") (in $.plan.basis "cn") }}<option value="cn" data-short="{{ if $zh }}中国内地 · CAS{{ else }}China · CAS{{ end }}">{{ if $zh }}中国内地 · CAS{{ else }}Mainland China · CAS{{ end }}</option>{{ end }}
+    {{ if or (eq $.plan.view "revenue") (in $.plan.basis "hk") }}<option value="hk" data-short="{{ if $zh }}香港 · HKFRS{{ else }}HK · HKFRS{{ end }}">{{ if $zh }}香港 · HKFRS{{ else }}Hong Kong · HKFRS{{ end }}</option>{{ end }}
+    {{ if or (eq $.plan.view "revenue") (in $.plan.basis "us") }}<option value="us" data-short="{{ if $zh }}美国 · US GAAP{{ else }}US GAAP{{ end }}">{{ if $zh }}美国 · US GAAP{{ else }}United States · US GAAP{{ end }}</option>{{ end }}
+    {{ if or (eq $.plan.view "revenue") (in $.plan.basis "ifrs") }}<option value="ifrs" data-short="{{ if $zh }}国际准则 · IFRS{{ else }}IFRS{{ end }}">{{ if $zh }}国际准则 · IFRS{{ else }}International · IFRS{{ end }}</option>{{ end }}
+  </select>
+</label>

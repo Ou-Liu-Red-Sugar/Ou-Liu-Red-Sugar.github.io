@@ -16,7 +16,9 @@ locators = [{ page = 62, locator = "Theorem 3.4.3" }]
 
 # 元素范畴
 
-设 $r$ 是交换环 $R$ 中平方为零的元素。沿保幺环同态 $f\colon R\to S$ 把 $r$ 映到 $S$ 中，所得的元素仍然满足同一个方程，因为
+设 $R=\mathbb Z/4\mathbb Z$。方程 $t^2=0$ 在 $R$ 中有两个解 $0$ 和 $2$。把所选的解也记下来，就得到两个不同的对象 $(R,0)$ 和 $(R,2)$。恒等同态把每个解送回它自己，却不能把 $2$ 送到 $0$。
+
+一般地，设 $r$ 是交换环 $R$ 中平方为零的元素。沿保幺环同态 $f\colon R\to S$，它的像也是解，因为
 $$
 f(r)^2=f(r^2)=0.
 $$
@@ -24,7 +26,9 @@ $$
 $$
 F(R)=\{r\in R\mid r^2=0\},\qquad F(f)(r)=f(r).
 $$
-给 $R$ 配上一个解，就是在 $F(R)$ 中选一点。把这样的二元组 $(R,r)$ 当作对象，要求态射 $f\colon(R,r)\to(S,s)$ 是满足 $f(r)=s$ 的环同态，就得到 $F$ 的**元素范畴**。忘掉所选的解，就能从这个范畴投影到交换环范畴。
+把 $R$ 和选定的 $r\in F(R)$ 配成一对 $(R,r)$。从 $(R,r)$ 到 $(S,s)$ 的态射是满足 $f(r)=s$ 的环同态 $f\colon R\to S$。这些对象和态射组成 $F$ 的**元素范畴**。忘掉所选的解，就得到投影到交换环范畴的函子。
+
+在这个例子里，选一个解就是在集合 $F(R)$ 中指定一个基点。若 $F$ 取值于生象，仍然可以这样选点。
 
 ## 定义
 
@@ -52,7 +56,7 @@ $$
 \end{aligned}
 $$
 
-**平方为零的元素.** 开头的每个解都能从同一个解得到。取对偶数环 $A=\mathbb Z[\varepsilon]/(\varepsilon^2)$，其中 $\bar\varepsilon$ 是 $\varepsilon$ 的像。要把 $\bar\varepsilon$ 送到 $r$，环同态 $A\to R$ 就只能是
+**平方为零的元素.** 开头的每个解都能从同一个解得到。取[[dual-numbers|对偶数环]] $A=\mathbb Z[\varepsilon]/(\varepsilon^2)$，其中 $\bar\varepsilon$ 是 $\varepsilon$ 的像。要把 $\bar\varepsilon$ 送到 $r$，环同态 $A\to R$ 就只能是
 $$
 a+b\bar\varepsilon\longmapsto a\cdot 1_R+br,\qquad a,b\in\mathbb Z.
 $$
@@ -60,27 +64,27 @@ $$
 
 ## 性质
 
-**万有元.** 一般地，$(d,x)$ 是始对象，当且仅当对每个 $e$，以下求值映射都是等价。
+**万有元.** 刚才从同一个解得到了每个环上的解。一般地，$(d,x)$ 是 $\operatorname{El}(F)$ 的始对象，当且仅当对每个 $e$，下面的求值映射都是等价。
 $$
 \operatorname{Map}_{\mathcal D}(d,e)\longrightarrow F(e),
-\qquad f\longmapsto F(f)(x)
+\qquad f\longmapsto F(f)(x).
 $$
-这就是说，$d$ 协变地表出 $F$，$x$ 是对应的[[universal-element|万有元]]。事实上，始对象的条件正是上图左上角的生象对每个 $(e,y)$ 都可缩。生象之间的映射是等价当且仅当它在每一点处的纤维都可缩。
+事实上，求值映射在 $y\in F(e)$ 处的纤维，就是从 $(d,x)$ 到 $(e,y)$ 的映射生象。始对象的条件恰好说这些纤维都可缩，也就是求值映射为等价。由于求值对 $e$ 自然，这时 $d$ 协变地表出 $F$，$x$ 就是对应的[[universal-element|万有元]]。
 
-**限制到域范畴.** 方程 $t^2=2$ 在交换环上有万有解 $(\mathbb Z[t]/(t^2-2),\bar t)$。若只考虑域，元素范畴中仍有以下两个对象
+**限制到域范畴.** 把交换环限制为域，原先有万有解的方程还一定有万有解吗？以 $t^2=2$ 为例。与平方为零的例子一样，指定一个解就唯一确定从 $\mathbb Z[t]/(t^2-2)$ 出发的环同态，所以 $\bar t$ 是交换环上的万有解。若只考虑域，元素范畴中有以下两个对象
 $$
 (\mathbb Q(\sqrt 2),\sqrt 2),\qquad (\mathbb F_7,3).
 $$
-这里 $3^2\equiv 2\pmod 7$。域同态保持特征，没有一个域能同时映到这两个域。因此这个元素范畴没有始对象，域上的解集函子不可表。
+这里 $3^2\equiv 2\pmod 7$。域同态保持特征，没有一个域能同时映到这两个域。因此这个元素范畴没有始对象，也就没有域能协变地表出这个解集函子。
 
-**提升.** 回到一般的 $F$。给定起点 $(d,x)$ 和 $f\colon d\to e$，若允许终点变化，总能取 $y=F(f)(x)$ 和常值路径。
+**提升.** 考察从 $(d,x)$ 到 $(e,y)$ 的态射时，两个对象都已给定。若只给定 $(d,x)$ 和 $f\colon d\to e$，终点的 $y$ 还能怎样选？最直接的做法是取 $y=F(f)(x)$，让 $\gamma$ 为常值路径。
 
 ![下方从 d 到 e 的态射 f 提升为上方从 x 到 F(f)(x) 的虚线。](#fig-2)
 *虚线给出一种提升。其余提升还可以在 $F(e)$ 中沿路径移动终点。*
 
-所有提升组成的生象可缩，因为从 $F(f)(x)$ 出发的路径都可以向起点收缩。
+一般地，给出提升就是给出一条从 $F(f)(x)$ 出发的路径，终点便是 $y$。允许终点变化时，每条这样的路径都可以向起点收缩，因此所有提升组成的生象可缩。
 
-事实上，定义中的 $U$ 是仰范畴 $\mathsf{An}_{*/}$ 的投影，因而是[[left-fibration|左纤维化]]。沿 $F$ 拉回，$\pi$ 也是左纤维化。若 $F$ 取集合值，它就是[[static-left-fibration|静止左纤维化]]。一般函子未必容许这样的提升，例如沿 $\{0\}\hookrightarrow [1]$ 就无法提升 $0\to 1$。
+事实上，定义中的 $U$ 是仰范畴 $\mathsf{An}_{*/}$ 的投影，因而是[[left-fibration|左纤维化]]。沿 $F$ 拉回，$\pi$ 也是左纤维化。若 $F$ 取集合值，则 $\pi$ 是[[static-left-fibration|静止左纤维化]]。一般函子未必容许这样的提升。例如，沿包含函子 $\{0\}\hookrightarrow [1]$ 无法提升 $0\to 1$，因为 $1$ 上方没有对象。
 
 ## 关联
 
@@ -89,7 +93,7 @@ $$
 \operatorname{Fun}(\mathcal D,\mathsf{An})
 \simeq \mathsf{LFib}(\mathcal D).
 $$
-右边是 $\mathcal D$ 上的左纤维化范畴。投影 $\pi$ 在 $d$ 处的纤维是 $F(d)$，沿 $f$ 的运输是 $F(f)$。对范畴值函子作相应的构造，就得到[[grothendieck-construction|Grothendieck 构造]]。
+右边是 $\mathcal D$ 上的左纤维化范畴。投影 $\pi$ 在 $d$ 处的纤维是 $F(d)$，沿 $f$ 的运输是 $F(f)$。对范畴值函子作相应的构造，就得到 [[grothendieck-construction|Grothendieck 构造]]。
 
 **预层的箭头方向.** 预层 $P\colon\mathcal C^{\mathrm{op}}\to\mathsf{An}$ 的元素范畴投影到 $\mathcal C^{\mathrm{op}}$。要投影到 $\mathcal C$，就取
 $$
@@ -100,29 +104,45 @@ $$
 ![从 U 经 g 到 V，再经 v 到 X 的复合同伦于 u。](#fig-point)
 *指定的路径就是同伦 $vg\simeq u$。因此 $\mathcal C_{/h_X}$ 等价于俯范畴 $\mathcal C_{/X}$。*
 
-**预层的可表分解.** 设 $\mathcal C$ 小。由 [[yoneda-lemma|Yoneda 引理]]，每一点 $u\in P(U)$ 给出自然变换 $h_U\to P$。它们组成余锥，诱导等价
+**预层的可表分解.** 设 $\mathcal C$ 小，记 $h_U=\operatorname{Map}_{\mathcal C}(-,U)$。由 [[yoneda-lemma|Yoneda 引理]]，每个 $u\in P(U)$ 给出自然变换 $\widetilde u\colon h_U\to P$。对上面的态射 $g$，把 $P(g)(v)\simeq u$ 也用 Yoneda 引理写出来，就得到下图。
+
+![从 h_U 到 h_V 的变换由 g 诱导，两边到 P 的变换分别对应 u、v。](#fig-cone)
+*复合 $\widetilde v\circ h_g$ 对应于 $P(g)(v)$，因此同伦于 $\widetilde u$。*
+
+这些三角形连同高阶相容数据给出以 $P$ 为顶点的余锥。它诱导一个比较态射
 $$
-\operatorname{colim}_{(U,u)\in\mathcal C_{/P}}h_U\simeq P.
+L=\operatorname{colim}_{(U,u)\in\mathcal C_{/P}}h_U\longrightarrow P.
 $$
-事实上，从余极限映到预层 $Q$ 时，指标范畴要取反范畴。再用一次 Yoneda 引理，便得到
+由 Yoneda 引理，要证明 $L\to P$ 是等价，只需证明对任意预层 $Q$，沿 $L\to P$ 预复合得到的映射
+$$
+\operatorname{Map}(P,Q)\longrightarrow\operatorname{Map}(L,Q)
+$$
+是等价。我们先用余极限 $L$ 的泛性质计算右边的映射生象。从余极限映出时，指标范畴要取反范畴，而 $\mathcal C_{/P}^{\mathrm{op}}=\operatorname{El}(P)$。于是有
 $$
 \begin{aligned}
-&\operatorname{Map}\Bigl(\operatorname{colim}_{(U,u)\in\mathcal C_{/P}}h_U,Q\Bigr)\\
-&\qquad\simeq\lim_{(U,u)\in\operatorname{El}(P)}Q(U).
+\operatorname{Map}(L,Q)
+&\simeq\lim_{(U,u)\in\operatorname{El}(P)}
+\operatorname{Map}(h_U,Q)\\
+&\simeq\lim_{(U,u)\in\operatorname{El}(P)}Q(U)\\
+&\simeq\operatorname{Map}(P,Q).
 \end{aligned}
 $$
-右边的一点就是为每个 $(U,u)$ 选取 $Q(U)$ 中的一点，并给出沿态射和所有高阶同伦的相容数据。这些选择及其相容数据恰好给出从 $\operatorname{El}(P)$ 到 $\operatorname{El}(Q)$ 的函子，使它与到 $\mathcal C^{\mathrm{op}}$ 的投影相容。由直化，这又等价于给出自然变换 $P\to Q$。
+第二步用到了 Yoneda 引理。最后一步中，极限的一点为每个 $(U,u)$ 选取 $Q(U)$ 中的一点，并给出沿态射和所有高阶同伦的相容数据。这恰好给出从 $\operatorname{El}(P)$ 到 $\operatorname{El}(Q)$ 的函子，与到 $\mathcal C^{\mathrm{op}}$ 的投影相容。由直化，所有这样的函子组成的生象等价于 $\operatorname{Map}(P,Q)$。
+
+从下往上看，给定 $P\to Q$，就是把它接在每个 $\widetilde u\colon h_U\to P$ 后面。因此这串等价的逆正是沿 $L\to P$ 预复合得到的映射。由 Yoneda 引理，$L\to P$ 是等价。
 
 例如，把概形 $X$ 看作仿射概形上的点函子。在足够大的宇宙中，以上公式给出
 $$
 X\simeq\operatorname{colim}_{(\operatorname{Spec}R,u)\in\mathsf{Aff}_{/X}}
 h_{\operatorname{Spec}R}.
 $$
-这里的余极限在预层范畴中取，指标遍及所有[[r-point|仿射点]] $u\colon\operatorname{Spec}R\to X$，其中也包括并非开浸入的态射。
+这里的余极限在预层范畴中取。指标范畴的对象是所有 [[r-point|$R$-点]] $u\colon\operatorname{Spec}R\to X$，其中 $R$ 遍及交换环，不要求 $u$ 是开浸入。
 
 # category of elements
 
-Let $r$ be a square-zero element of a commutative ring $R$. A unital ring homomorphism $f\colon R\to S$ takes $r$ to a solution of the same equation in $S$, since
+The equation $t^2=0$ has two solutions in $R=\mathbb Z/4\mathbb Z$, namely $0$ and $2$. Recording the chosen solution gives two distinct objects, $(R,0)$ and $(R,2)$. The identity homomorphism preserves each solution but does not send $2$ to $0$.
+
+More generally, let $r$ be a square-zero element of a commutative ring $R$. A unital ring homomorphism $f\colon R\to S$ takes $r$ to another solution, since
 $$
 f(r)^2=f(r^2)=0.
 $$
@@ -130,7 +150,9 @@ The solution sets thus form a [[functor|functor]]
 $$
 F(R)=\{r\in R\mid r^2=0\},\qquad F(f)(r)=f(r).
 $$
-Choosing a solution over $R$ means choosing a point of $F(R)$. Take the pairs $(R,r)$ as objects and the ring homomorphisms preserving the chosen solutions as morphisms. This gives the **category of elements** of $F$. Forgetting the solution gives a projection to the category of commutative rings.
+Take as objects pairs $(R,r)$ with $r\in F(R)$. A morphism from $(R,r)$ to $(S,s)$ is a ring homomorphism $f\colon R\to S$ with $f(r)=s$. These objects and morphisms form the **category of elements** of $F$. Forgetting the solution gives a projection to the category of commutative rings.
+
+Here choosing a solution amounts to specifying a basepoint of the set $F(R)$. We can still choose basepoints when $F$ takes values in animae.
 
 ## Definition
 
@@ -158,7 +180,7 @@ $$
 \end{aligned}
 $$
 
-**Square-zero elements.** All the solutions in the introduction come from a single one. In the ring of dual numbers $A=\mathbb Z[\varepsilon]/(\varepsilon^2)$, let $\bar\varepsilon$ be the class of $\varepsilon$. A ring homomorphism $A\to R$ taking $\bar\varepsilon$ to $r$ must have the form
+**Square-zero elements.** All the solutions in the introduction come from a single one. In the [[dual-numbers|ring of dual numbers]] $A=\mathbb Z[\varepsilon]/(\varepsilon^2)$, let $\bar\varepsilon$ be the class of $\varepsilon$. A ring homomorphism $A\to R$ taking $\bar\varepsilon$ to $r$ must have the form
 $$
 a+b\bar\varepsilon\longmapsto a\cdot 1_R+br,\qquad a,b\in\mathbb Z.
 $$
@@ -166,27 +188,27 @@ Since $r^2=0$, this formula respects multiplication. There is exactly one morphi
 
 ## Properties
 
-**Universal elements.** In general, $(d,x)$ is initial if and only if the map
+**Universal elements.** In general, $(d,x)$ is an initial object of $\operatorname{El}(F)$ if and only if the evaluation map
 $$
 \operatorname{Map}_{\mathcal D}(d,e)\longrightarrow F(e),
 \qquad f\longmapsto F(f)(x)
 $$
-is an equivalence for every $e$. In other words, $d$ represents $F$ covariantly and $x$ is its [[universal-element|universal element]]. Indeed, initiality says that the upper left corner in the square is contractible for every $(e,y)$. A map of animae is an equivalence precisely when all its fibers are contractible.
+is an equivalence for every $e$. Indeed, the fiber over $y\in F(e)$ is the anima of maps from $(d,x)$ to $(e,y)$. Initiality says precisely that all these fibers are contractible, hence that evaluation is an equivalence. Since evaluation is natural in $e$, the object $d$ then corepresents $F$ and $x$ is the corresponding [[universal-element|universal element]].
 
-**Restricting to fields.** Over commutative rings the equation $t^2=2$ has a universal solution $(\mathbb Z[t]/(t^2-2),\bar t)$. If we consider only fields, the category of elements still contains
+**Restricting to fields.** If an equation has a universal solution over commutative rings, must it have one over fields? Take $t^2=2$. As in the square-zero example, specifying a solution amounts to specifying a homomorphism from $\mathbb Z[t]/(t^2-2)$, so $\bar t$ is a universal solution over commutative rings. Over fields the category of elements contains the two objects
 $$
 (\mathbb Q(\sqrt 2),\sqrt 2),\qquad (\mathbb F_7,3).
 $$
-Here $3^2\equiv 2\pmod 7$. Field homomorphisms preserve characteristic, so no field can map to both fields. The category of elements has no initial object and the solution functor on fields is not representable.
+Here $3^2\equiv 2\pmod 7$. Field homomorphisms preserve characteristic, so no field can map to both fields. The category of elements has no initial object, so the solution functor on fields is not corepresentable.
 
-**Lifts.** Return to a general $F$. Fix the starting object $(d,x)$ and the map $f\colon d\to e$, but let the endpoint vary. We can always take $y=F(f)(x)$ with the constant path.
+**Lifts.** In describing maps from $(d,x)$ to $(e,y)$ we fixed both objects. What if we fix only $(d,x)$ and $f\colon d\to e$? One choice is to take $y=F(f)(x)$ and let $\gamma$ be the constant path.
 
 ![The dashed arrow lifts f from the point x over d to the point F(f)(x) over e.](#fig-2)
 *The dashed arrow gives one lift. Other lifts allow the endpoint to move along paths in $F(e)$.*
 
-All the lifts form a contractible anima, since paths starting at $F(f)(x)$ contract to the constant path there.
+In general, a lift amounts to a path starting at $F(f)(x)$, with $y$ as its endpoint. When the endpoint is free, such paths contract to the constant path at the starting point. Thus the anima of all lifts is contractible.
 
-In fact $U$ in the definition is the projection from the undercategory $\mathsf{An}_{*/}$, hence a [[left-fibration|left fibration]]. Its pullback $\pi$ along $F$ is therefore a left fibration as well. For set-valued $F$ it is a [[static-left-fibration|static left fibration]]. A general functor need not admit such lifts. For example, $0\to1$ has no lift along $\{0\}\hookrightarrow [1]$.
+In fact $U$ in the definition is the projection from the undercategory $\mathsf{An}_{*/}$, hence a [[left-fibration|left fibration]]. Its pullback $\pi$ along $F$ is therefore a left fibration as well. For set-valued $F$, the projection $\pi$ is a [[static-left-fibration|static left fibration]]. A general functor need not admit such lifts. For example, $0\to1$ has no lift along $\{0\}\hookrightarrow [1]$ because there is no object over $1$.
 
 ## Connections
 
@@ -206,25 +228,39 @@ A morphism from $(U,u)$ to $(V,v)$ now consists of a map $g\colon U\to V$ and a 
 ![The composite of g from U to V with v from V to X is homotopic to u.](#fig-point)
 *The specified path is a homotopy $vg\simeq u$. Thus $\mathcal C_{/h_X}$ is equivalent to the overcategory $\mathcal C_{/X}$.*
 
-**Presheaves as colimits of representables.** Suppose $\mathcal C$ is small. By the [[yoneda-lemma|Yoneda lemma]], each point $u\in P(U)$ gives a natural transformation $h_U\to P$. These form a cocone inducing an equivalence
+**Presheaves as colimits of representables.** Suppose $\mathcal C$ is small and write $h_U=\operatorname{Map}_{\mathcal C}(-,U)$. By the [[yoneda-lemma|Yoneda lemma]], each $u\in P(U)$ gives a natural transformation $\widetilde u\colon h_U\to P$. For the morphism $g$ above, the Yoneda lemma turns the path $P(g)(v)\simeq u$ into a commutative triangle.
+
+![The map from h_U to h_V is induced by g. The maps to P correspond to u and v.](#fig-cone)
+*The composite $\widetilde v\circ h_g$ corresponds to $P(g)(v)$ and is therefore homotopic to $\widetilde u$.*
+
+These triangles and their higher coherences form a cocone with vertex $P$. It induces a comparison map
 $$
-\operatorname{colim}_{(U,u)\in\mathcal C_{/P}}h_U\simeq P.
+L=\operatorname{colim}_{(U,u)\in\mathcal C_{/P}}h_U\longrightarrow P.
 $$
-Indeed, mapping the colimit into a presheaf $Q$ reverses the indexing category. Another application of the Yoneda lemma gives
+By the Yoneda lemma, it suffices to show that precomposition with $L\to P$ induces an equivalence
+$$
+\operatorname{Map}(P,Q)\longrightarrow\operatorname{Map}(L,Q)
+$$
+for every presheaf $Q$. To compute the right-hand side, use the universal property of the colimit $L$. Mapping out of a colimit reverses the indexing category. Here $\mathcal C_{/P}^{\mathrm{op}}=\operatorname{El}(P)$, so we obtain
 $$
 \begin{aligned}
-&\operatorname{Map}\Bigl(\operatorname{colim}_{(U,u)\in\mathcal C_{/P}}h_U,Q\Bigr)\\
-&\qquad\simeq\lim_{(U,u)\in\operatorname{El}(P)}Q(U).
+\operatorname{Map}(L,Q)
+&\simeq\lim_{(U,u)\in\operatorname{El}(P)}
+\operatorname{Map}(h_U,Q)\\
+&\simeq\lim_{(U,u)\in\operatorname{El}(P)}Q(U)\\
+&\simeq\operatorname{Map}(P,Q).
 \end{aligned}
 $$
-A point on the right selects a point of $Q(U)$ for each $(U,u)$, coherently along all arrows and higher homotopies. This is a functor from $\operatorname{El}(P)$ to $\operatorname{El}(Q)$ over $\mathcal C^{\mathrm{op}}$, which by straightening amounts to a natural transformation $P\to Q$.
+The second step uses the Yoneda lemma. For the last step, a point of the limit picks out a point of $Q(U)$ for each $(U,u)$, coherently along all arrows and higher homotopies. These data specify a functor from $\operatorname{El}(P)$ to $\operatorname{El}(Q)$ over $\mathcal C^{\mathrm{op}}$. By straightening, the anima of such functors is equivalent to $\operatorname{Map}(P,Q)$.
+
+Reading the equivalences in reverse, we postcompose each $\widetilde u\colon h_U\to P$ with the given map $P\to Q$. Thus the inverse equivalence is precisely precomposition with $L\to P$. By the Yoneda lemma, $L\to P$ is an equivalence.
 
 For instance, view a scheme $X$ as its functor of points on affine schemes. Working in a sufficiently large universe, we obtain
 $$
 X\simeq\operatorname{colim}_{(\operatorname{Spec}R,u)\in\mathsf{Aff}_{/X}}
 h_{\operatorname{Spec}R}.
 $$
-This colimit is taken in presheaves and ranges over all [[r-point|affine points]] $u\colon\operatorname{Spec}R\to X$, including maps that are not open immersions.
+This colimit is taken in presheaves. The indexing category ranges over all [[r-point|$R$-points]] $u\colon\operatorname{Spec}R\to X$ as $R$ varies over commutative rings. We do not require $u$ to be an open immersion.
 
 # 图源 / Figure sources
 
@@ -288,5 +324,12 @@ This colimit is taken in presheaves and ranges over all [[r-point|affine points]
 \begin{tikzcd}[row sep=1.8em]
 U \arrow[rr,"g"] \arrow[dr,"u"'] && V \arrow[dl,"v"]\\
 & X
+\end{tikzcd}
+```
+
+```tikz fig-cone
+\begin{tikzcd}[column sep=2.4em,row sep=1.8em]
+h_U\arrow[rr,"h_g"]\arrow[dr,"\widetilde u"'] && h_V\arrow[dl,"\widetilde v"]\\
+& P
 \end{tikzcd}
 ```

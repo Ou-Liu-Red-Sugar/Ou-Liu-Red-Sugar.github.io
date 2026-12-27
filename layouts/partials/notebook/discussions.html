@@ -9,13 +9,15 @@
 {{- $config := dict "repo" $settings.repo "repoId" $settings.repoId "category" $settings.category "categoryId" $settings.categoryId "ready" (not (not $ready)) "nodeId" $identity "lang" $page.Lang "title" $entry.title "version" ($entry.content_version | default $entry.revised) "url" $url "anchors" ($entry.anchors | default slice) -}}
 <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/discussions.css" }}">
 {{ if .wiki }}
-  {{- $config = merge $config (dict "wikiModule" (partial "notebook/asset.html" "/notebook/wiki-discussions.js")) -}}
+  {{- $config = merge $config (dict "wikiModule" (partial "notebook/asset.html" "/notebook/wiki-discussions.js") "wikiIndex" (.directory | default false)) -}}
   <link rel="stylesheet" href="{{ partial "notebook/asset.html" "/notebook/wiki-discussions.css" }}">
+  {{ if not .directory }}
   <div id="w-note-bar" hidden>
     <span role="status"></span>
     <button type="button" data-note-selection aria-haspopup="dialog" aria-controls="discussion-dialog" hidden>{{ if $zh }}批注{{ else }}Annotate{{ end }}</button>
     <button type="button" data-note-cancel>{{ if $zh }}取消{{ else }}Cancel{{ end }}</button>
   </div>
+  {{ end }}
 {{ else }}
 <section class="entry-discussion" id="entry-discussion" aria-labelledby="entry-discussion-title">
   <p class="eyebrow">DISCUSSION</p>
@@ -31,13 +33,17 @@
     <h2 id="discussion-title"></h2>
     {{ if .wiki }}
       <blockquote id="discussion-context" hidden></blockquote>
-      <p id="w-public-note">{{ if $zh }}留言和引文会在 GitHub 上公开。{{ else }}Comments and quoted text are public on GitHub.{{ end }}</p>
+      {{ if .directory }}
+        <p id="w-public-note">{{ if $zh }}欢迎提建议，也可以写下想看的词条。留言会在 GitHub 上公开。我会参考大家的意见修订词条，但可能来不及采纳每一条建议。{{ else }}Suggest a change or request an entry. Comments are public on GitHub. I use feedback to revise the Wiki, but may not have time to act on every suggestion.{{ end }}</p>
+      {{ else }}
+        <p id="w-public-note">{{ if $zh }}留言和引文会在 GitHub 上公开。我会参考大家的批注和评价修订词条。{{ else }}Comments and quoted text are public on GitHub. I use your notes and feedback to revise the entries.{{ end }}</p>
+      {{ end }}
     {{ else }}
       <p class="discussion-context" id="discussion-context"></p>
     {{ end }}
     <div class="discussion-context-actions">
-      {{ if .wiki }}<button type="button" data-note-here hidden>{{ if $zh }}选段批注{{ else }}Pick a passage{{ end }}</button>{{ end }}
-      <button type="button" data-copy-discussion-link>{{ if $zh }}复制原文链接{{ else }}Copy passage link{{ end }}</button>
+      {{ if and .wiki (not .directory) }}<button type="button" data-note-here hidden>{{ if $zh }}选段批注{{ else }}Pick a passage{{ end }}</button>{{ end }}
+      <button type="button" data-copy-discussion-link>{{ if .directory }}{{ if $zh }}复制入口链接{{ else }}Copy feedback link{{ end }}{{ else if $zh }}复制原文链接{{ else }}Copy passage link{{ end }}</button>
       <button type="button" data-discuss-entry>{{ if $zh }}整篇讨论{{ else }}Whole entry{{ end }}</button>
       {{ if .wiki }}<a data-all-discussions target="_blank" rel="noopener noreferrer">{{ if $zh }}全部章说{{ else }}All discussions{{ end }} ↗</a>{{ end }}
       <a id="discussion-on-github" hidden target="_blank" rel="noopener noreferrer">GitHub ↗</a>

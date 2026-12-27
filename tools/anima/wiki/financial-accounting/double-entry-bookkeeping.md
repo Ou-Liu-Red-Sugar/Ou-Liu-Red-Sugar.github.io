@@ -21,133 +21,226 @@ collection = "notebook"
 url = "/zh/notebook/three-financial-statements/"
 zh = "NB-E01 · 三张财报与经营活动"
 en = "NB-E01 · Three Statements and Operations"
+[[references]]
+author = "HKICPA"
+title = "HKFRS 15 Revenue from Contracts with Customers"
+url = "https://www.hkicpa.org.hk/ebook/HKSA_Members_Handbook_Master/volumeII/hkfrs15.pdf"
+lang = "en"
+locators = [
+  { locator = "31 · Transfer of control", page = 15 },
+  { locator = "106 · Contract liabilities", page = 27 },
+  { locator = "108 · Receivables", page = 28 },
+]
+
+[[references]]
+author = "HKICPA"
+title = "HKAS 2 Inventories"
+url = "https://www.hkicpa.org.hk/ebook/HKSA_Members_Handbook_Master/volumeII/hkas02.pdf"
+lang = "en"
+locators = [{ locator = "34 · Recognition as an expense", page = 13 }]
 +++
 
 # 复式记账与会计恒等式
 
-公司赊购一批商品，货已验收入库，货款下月才付。入库的商品增加了公司的资产，尚未付清的货款也使负债增加了相同的金额。要把这笔业务记全，就得同时登记库存商品和[[accounts-payable|应付账款]]。
+香港一家公司开业当月赊购了 30 万港元的硬件，准备转售。货一入库，公司就多了 30 万港元的[[inventory|存货]]，也多了一笔等额的[[accounts-payable|应付账款]]。等到下月付清货款，银行存款和应付账款又会同时减少 30 万港元。
 
-到了下月，公司用银行存款付清货款。这次减少的是银行存款和应付账款。同一个应付账款账户，赊购时记在贷方，付款时记在借方。
+两笔业务都要记应付账款。购货时欠款增加，公司记在贷方。付款时欠款减少，公司就记在借方。
 
 ## 定义
 
-采用**复式记账**，每笔经济业务都要同时记入两个或更多相互联系的账户。在**借贷记账法**下，账户左栏为借方（debit，`Dr`），右栏为贷方（credit，`Cr`）。同一笔[[journal-entry|会计分录]]可以涉及多个借方或贷方账户，两方的金额合计满足
+**借方和贷方.**
+
+采用**复式记账**时，每笔业务都要同时记入两个或更多相互联系的账户。在**借贷记账法**下，账户左栏为借方（debit，`Dr`），右栏为贷方（credit，`Cr`）。同一笔[[journal-entry|会计分录]]可以借记或贷记多个账户。无论涉及多少个账户，都要满足
 $$
 \sum\mathrm{Dr}=\sum\mathrm{Cr}.
 $$
 
-**会计恒等式.** 在同一时点 $t$，企业的资产 $A_t$、负债 $L_t$ 和所有者权益 $E_t$ 满足
+资产增加通常记借方，负债和所有者权益增加通常记贷方。减少时方向相反。赊购这批硬件时，公司借记存货、贷记应付账款，**会计恒等式**两边各增加 30 万港元。
 $$
-A_t=L_t+E_t.
+\text{资产}=\text{负债}+\text{所有者权益}.
 $$
-资产增加通常记借方，负债和所有者权益增加通常记贷方。减少时方向相反。
 
 ## 例子
 
-香港一家新公司首月发生下列四笔业务，金额以万港元计。假设公司按香港财务报告准则编报，不计税费。
+**开业当月的四笔业务.**
 
-1. **股东注资.** 股东把认购股份的款项汇入公司账户。公司借记银行存款 $100$，贷记股本 $100$。银行通知上写的 `Account Credited` 指银行自己的账。存款是公司的资产，也是银行欠公司的钱，所以银行贷记相应的存款负债。
+公司开业当月还收到了 100 万港元股款和客户预付的 16 万港元咨询费。咨询服务下月才开始，公司收到的这笔钱暂时列作[[deferred-revenue|合同负债]]。
 
-2. **赊购商品.** 公司购进一批待售的硬件，验收入库，约定下月付款。借记库存商品 $30$，贷记应付账款 $30$。
+月底前，公司又卖出一部分硬件，售价 45 万港元，成本 21 万港元。买方收货时取得了控制权，公司当即确认 45 万港元收入。买方只付了 20 万港元，余款 30 天后到期，收款不附其他条件。公司把这 25 万港元记作[[accounts-receivable|应收账款]]。
 
-3. **预收咨询费.** 客户按合同预付 $16$，咨询服务下月才开始。公司还欠客户这项服务，借记银行存款 $16$，贷记[[deferred-revenue|合同负债]] $16$。
+## 性质
 
-4. **销售商品.** 公司售出部分硬件，交货时客户取得控制权。售价 $45$，当场收到 $20$，余款 30 天后到期，收款不附其他条件。公司借记银行存款 $20$、[[accounts-receivable|应收账款]] $25$，贷记营业收入 $45$。售出的硬件也要从库存中转出，借记销售成本 $21$，贷记库存商品 $21$。
+**月末结账.**
 
-月末还剩下哪些资产？
+到月底，公司已将收到的三笔款项存入银行。它还没向供应商付款，也没开始提供咨询服务。以下金额以万港元计，不考虑税费。
 $$
-\underbrace{136}_{\text{银行存款}}+\underbrace{25}_{\text{应收账款}}+\underbrace{(30-21)}_{\text{库存商品}}=170.
+\begin{aligned}
+\text{银行存款}&=100+16+20=136,\\
+\text{负债}&=30+16=46,\\
+\text{资产}&=136+25+(30-21)=170.
+\end{aligned}
 $$
-假设没有其他收入和费用，月末结账时公司将利润 $45-21=24$ 转入留存收益。
+
+资产合计中的 $30-21$ 是余货的成本。售出部分的成本已转入[[cost-of-goods-sold|销售成本]]。本月只有这笔销售产生利润。结账时，公司将[[net-income|净利润]] $45-21=24$ 转入留存收益。
 
 ![结账前，借方有资产 170 和销售成本 21，贷方有负债 46、股本 100 和收入 45，两边都是 191。结账后，销售成本与收入账户余额为零，净利润 24 转入留存收益。资产 170 等于负债 46 加权益 124。单位为万港元。](#fig-1)
 *结账前后的账户余额合计（万港元）。收入与销售成本结清后，两者的差额计入留存收益。*
 
-结账前，借方余额中还包括本月的销售成本。结账时，销售成本账户的余额归零。库存商品在售出时就已转出，资产不会再减少一次。
+结账后，借方余额合计为什么少了 21？结账前，借方除了资产，还有销售成本。结账时归零的是销售成本账户。那批货在售出时就已转出，资产不会再减少一次。
 
-收入和成本的处理分别见 `HKFRS 15` 第 31、106、108 段及 `HKAS 2` 第 34 段。
+## 关联
 
-## 性质
+**试算平衡的局限.**
 
-**收入和费用的借贷方向.** 收入增加利润，因而增加权益。费用和分配给股东的股利都会减少权益，但只有费用扣减利润。设期初权益为 $E_0$，股东本期净投入为 $I$（不含股利）。如果权益的其余变动只有收入 $R$、费用 $C$ 和股利 $D$，就有
+如果赊购时只登记了存货，[[trial-balance|试算平衡表]]上借方合计就会多出一笔货款。若把两边同时记反，借记应付账款、贷记库存商品，账上看起来就像退了货，借贷却依然平衡。
+
+借贷相等也不能告诉我们，咨询费该算在哪个月。假如公司本月就借记合同负债、贷记收入，借贷仍然平衡。这笔提前确认的收入会使[[income-statement|利润表]]上的利润和[[balance-sheet|资产负债表]]上的权益各多计 16 万港元，负债则少计同样的金额。钱在预收时已经到账，将合同负债转为收入不会改变[[cash-flow-statement|现金流量表]]上的收款额。
+
+## 补充
+
+### 现购与赊购
+
+如果公司当场用银行存款付清货款，就借记存货、贷记银行存款各 30 万港元。两个账户都属于资产，一增一减，资产总额不变。若先赊购，下月偿付时才贷记银行存款，借方则记应付账款，冲销原来的欠款。
+
+### 借贷方向的口诀
+
+销售商品时，为什么收入记贷方，销售成本记借方？收入增加利润，费用减少利润，两者通过利润影响权益。分配股利也会减少权益，但不计入费用。设期初和期末权益分别为 $E_0$ 和 $E_t$，股东本期净投入为 $I$（不含股利）。如果权益的其余变动只有收入 $R$、费用 $C$ 和股利 $D$，就有
 $$
 E_t=E_0+I+R-C-D.
 $$
-代入会计恒等式，把费用和股利移到左边，得到
+记期末资产为 $A_t$、负债为 $L_t$。将上式代入会计恒等式，把费用和股利移到左边，得到
 $$
 D+C+A_t=L_t+(E_0+I)+R.
 $$
 
-借贷方向的口诀 **`DEALER`** 就按这个次序排列。左边的股利（Dividends）、费用（Expenses）和资产（Assets）通常借记增加，右边的负债（Liabilities）、权益（Equity）和收入（Revenue）通常贷记增加。累计折旧等[[contra-account|备抵账户]]的记账方向与所抵减的账户相反。
+按等式中各类账户的英文名称取首字母，就得到借贷方向的口诀 **`DEALER`**。左边的股利（Dividends）、费用（Expenses）和资产（Assets）增加时通常记借方，右边的负债（Liabilities）、权益（Equity）和收入（Revenue）增加时通常记贷方。这里的 Equity 对应 $E_0+I$。本期收入、费用和股利已经单列，不应再把期末权益代入这一项。
 
-**试算平衡的局限.** 如果赊购时只登记了存货，[[trial-balance|试算平衡表]]上借方合计就会多出一笔货款。若把两边同时记反，借记应付账款、贷记库存商品，账上看起来就像退了货，借贷却依然平衡。整笔漏记、重复入账、串户或误将日常费用[[capitalization-expensing|资本化]]也可能通过试算。
+使用口诀时还要留意[[contra-account|备抵账户]]。例如，固定资产增加记借方，抵减固定资产账面价值的累计折旧增加却记贷方。
 
-## 关联
+### 四笔业务的会计分录
 
-核查[[earnings-quality|盈利质量]]时，可以从[[general-ledger|总账]]里查一笔收入对应的借方。假如公司收到咨询费当月就借记合同负债、贷记收入，分录也能平衡。公司还没开始提供服务，这样记账会使[[income-statement|利润表]]上的利润和[[balance-sheet|资产负债表]]上的权益各多计 16 万港元，负债则少计同样的金额。这笔钱只在预收时流入，提前确认收入既不增加资产，也不改变[[cash-flow-statement|现金流量表]]上的收款额。
+这家公司按香港财务报告准则编报。以下金额以万港元计。
+
+1. **股东注资.** 借记银行存款 100，贷记股本 100。
+
+2. **赊购硬件.** 借记库存商品 30，贷记应付账款 30。
+
+3. **预收咨询费.** 借记银行存款 16，贷记合同负债 16。
+
+4. **销售硬件.** 借记银行存款 20、应收账款 25，贷记营业收入 45。同时借记销售成本 21，贷记库存商品 21。
+
+收入和成本的处理分别见 `HKFRS 15` 第 31、106、108 段及 `HKAS 2` 第 34 段。
+
+### 银行的入账通知
+
+股款到账时，公司借记银行存款，为什么银行发来的通知却写着 `Account Credited`？这笔存款是公司的资产，也是银行欠公司的钱。银行在自己的账上贷记相应的存款负债。
+
+### 从总账核查收入
+
+核查[[earnings-quality|盈利质量]]时，可以从[[general-ledger|总账]]里的咨询收入查到合同和服务记录。公司在结账日前提供了哪些服务？如果一项都没提供，当月就不能[[revenue-recognition|确认收入]]。
+
+整笔漏记、重复入账、记错明细账户或误将日常费用[[capitalization-expensing|资本化]]，也都可能不影响借贷平衡。这些差错还得对照凭证和明细账查找。
 
 # double-entry bookkeeping
 
-A company takes delivery of merchandise and agrees to pay the supplier next month. Inventory increases by the purchase price, and the amount owed to the supplier increases by the same amount. Recording the purchase requires an entry in both Inventory and [[accounts-payable|Accounts Payable]].
+In its first month, a Hong Kong company buys HKD 300,000 of hardware on credit for resale. When the goods arrive, [[inventory|inventory]] and [[accounts-payable|accounts payable]] both rise by HKD 300,000. When the company pays next month, its bank balance and the amount it owes will fall by the same amount.
 
-When the company pays by bank transfer the following month, its bank balance and the amount it owes both fall. The company credits Accounts Payable on purchase and debits the same account on payment.
+Both entries affect Accounts Payable. The company credits the account when it incurs the debt and debits it when it pays.
 
 ## Definition
 
-**Double-entry bookkeeping** records each transaction in two or more related accounts. A debit (`Dr`) goes on the left of an account and a credit (`Cr`) on the right. A [[journal-entry|journal entry]] may have several debits or credits, provided that
+**Debits and credits.**
+
+**Double-entry bookkeeping** records each transaction in two or more related accounts. A debit (`Dr`) goes on the left of an account and a credit (`Cr`) on the right. A [[journal-entry|journal entry]] may have several debits or credits. Across all the accounts in the entry,
 $$
 \sum\mathrm{Dr}=\sum\mathrm{Cr}.
 $$
 
-**Accounting equation.** At any date $t$, a company's assets $A_t$, liabilities $L_t$ and equity $E_t$ satisfy
+A debit normally increases an asset account, and a credit normally increases a liability or equity account. Decreases go on the opposite side. By debiting Inventory and crediting Accounts Payable, the company adds HKD 300,000 to each side of the **accounting equation**.
 $$
-A_t=L_t+E_t.
+\text{Assets}=\text{Liabilities}+\text{Equity}.
 $$
-An increase in assets normally takes a debit. Increases in liabilities and equity normally take credits. Decreases go on the opposite side.
 
 ## Examples
 
-A new Hong Kong company applies Hong Kong Financial Reporting Standards. It has four transactions in its first month. Amounts are in units of HKD 10,000. Ignore taxes.
+**Four transactions in the first month.**
 
-1. **Share issue.** A shareholder wires the subscription money. The company debits Bank $100$ and credits Share Capital $100$. Why does the bank's notice say `Account Credited`? The deposit is an asset to the company but a liability to the bank. The bank credits that liability on its own books.
+Besides buying the hardware, the company receives HKD 1 million from shareholders for newly issued shares. A client prepays HKD 160,000 for consulting services that will start next month. Until the company performs the work, it reports the advance as a [[deferred-revenue|contract liability]].
 
-2. **Credit purchase.** The company takes delivery of hardware for resale, payable next month. It debits Inventory $30$ and credits Accounts Payable $30$.
+Finally, the company sells hardware costing HKD 210,000 for HKD 450,000. The buyer takes control on delivery, so the company recognizes the full HKD 450,000 as revenue. The buyer pays HKD 200,000 on delivery. The company has an unconditional right to the balance, due in 30 days, and records HKD 250,000 in [[accounts-receivable|accounts receivable]].
 
-3. **Advance payment.** A client prepays $16$ for consulting services due to start next month. The company still owes the service, so it debits Bank $16$ and credits [[deferred-revenue|Contract Liability]] $16$.
+## Properties
 
-4. **Sale.** A customer takes control of some of the hardware on delivery. Of the price of $45$, the customer pays $20$ immediately. The balance is due in 30 days with no further conditions. The company debits Bank $20$ and [[accounts-receivable|Accounts Receivable]] $25$ and credits Revenue $45$. To remove the goods sold from inventory, it debits Cost of Sales $21$ and credits Inventory $21$.
+**Month-end closing.**
 
-What assets remain at month-end?
+At month-end, the company has yet to pay the supplier or provide the consulting services. It has deposited the share proceeds, the advance and the cash collected on the sale. The figures below are in units of HKD 10,000 and ignore taxes.
 $$
-\underbrace{136}_{\text{Bank}}+\underbrace{25}_{\text{Receivables}}+\underbrace{(30-21)}_{\text{Inventory}}=170.
+\begin{aligned}
+\text{Bank}&=100+16+20=136,\\
+\text{Liabilities}&=30+16=46,\\
+\text{Assets}&=136+25+(30-21)=170.
+\end{aligned}
 $$
-With no other income or expenses, the company closes the accounts and transfers profit of $45-21=24$ to retained earnings.
+
+The last term, $30-21$, is the cost of inventory still on hand. The company has already recorded the $21$ for the goods it sold as [[cost-of-goods-sold|cost of sales]]. Only the sale affects profit this month. At closing, the company transfers [[net-income|net income]] of $45-21=24$ to retained earnings.
 
 ![In tens of thousands of Hong Kong dollars, assets of 170 and cost of sales of 21 balance liabilities of 46, capital of 100 and revenue of 45. Both sides total 191. Closing clears the income and expense accounts and adds 24 to retained earnings. Assets of 170 balance liabilities of 46 and equity of 124.](#fig-1)
 *Account balances before and after closing, in units of HKD 10,000. The difference between revenue and cost of sales goes to retained earnings.*
 
-Before closing, the debit balances include cost of sales. Closing clears that expense account. The goods left inventory at the time of sale, so assets do not fall a second time.
+Why do total debit balances fall by 21 at closing? Before closing, the total includes cost of sales as well as assets. Closing clears the expense account. The goods were removed from inventory at the time of sale, so assets do not fall a second time.
 
-For revenue and the cost of inventory sold, see `HKFRS 15`, paragraphs 31, 106 and 108, and `HKAS 2`, paragraph 34.
+## Connections
 
-## Properties
+**Limits of a trial balance.**
 
-**Debits and credits for income and expenses.** Revenue increases profit and hence equity. Expenses and dividends both reduce equity, but only expenses reduce profit. Let $E_0$ be opening equity and $I$ net owner contributions excluding dividends. If the only other changes in equity are revenue $R$, expenses $C$ and dividends $D$, then
+Posting only the inventory debit for the purchase would leave excess debits on the [[trial-balance|trial balance]]. Reversing both sides would debit Accounts Payable and credit Inventory, much as a purchase return would. The entry still balances.
+
+A balanced entry does not tell us when to recognize the consulting fee. Debiting Contract Liability and crediting Revenue in the month of receipt would balance. Recognizing the fee before any work has been done would overstate profit on the [[income-statement|income statement]] and equity on the [[balance-sheet|balance sheet]] by HKD 160,000 each and understate liabilities by the same amount. The cash came in when the company received the advance. The second entry changes neither assets nor the cash receipts on the [[cash-flow-statement|cash flow statement]].
+
+## Supplements
+
+### Paying on delivery or buying on credit
+
+If the company pays on delivery, it debits Inventory and credits Bank for HKD 300,000. One asset rises and another falls, leaving total assets unchanged. If it buys on credit, it credits Bank only when it pays the following month. The corresponding debit clears the amount owed in Accounts Payable.
+
+### The DEALER mnemonic
+
+Why credit revenue and debit cost of sales? Revenue increases profit and expenses reduce it. Both affect equity through profit. Dividends also reduce equity, but they are distributions to shareholders and do not reduce profit. Let $E_0$ and $E_t$ be opening and closing equity and $I$ net owner contributions excluding dividends. If the only other changes in equity are revenue $R$, expenses $C$ and dividends $D$, then
 $$
 E_t=E_0+I+R-C-D.
 $$
-Substitute into the accounting equation and move expenses and dividends to the left to obtain
+Write $A_t$ for closing assets and $L_t$ for closing liabilities. Substitute for equity in the accounting equation and move expenses and dividends to the left to obtain
 $$
 D+C+A_t=L_t+(E_0+I)+R.
 $$
 
-The mnemonic **`DEALER`** follows this order. Dividends, expenses and assets normally increase with debits. Liabilities, equity and revenue normally increase with credits. A [[contra-account|contra account]] such as accumulated depreciation has the opposite normal balance to the account it offsets.
+The initials of the account categories in this order spell **`DEALER`**. Dividends, expenses and assets normally increase with debits. Liabilities, equity and revenue normally increase with credits. Here Equity stands for $E_0+I$. Using closing equity in that position would count the effects of revenue, expenses and dividends twice.
 
-**Limits of a trial balance.** Posting only the inventory debit for the purchase would leave excess debits on the [[trial-balance|trial balance]]. Reversing both sides would debit Accounts Payable and credit Inventory, much as a purchase return would. The entry still balances. Omissions of entire entries, duplicates, postings to the wrong account and improper [[capitalization-expensing|capitalization]] of routine expenses can also escape detection.
+A [[contra-account|contra account]] normally carries a balance on the opposite side from the account it offsets. For instance, a debit increases the cost recorded for equipment, but a credit increases accumulated depreciation.
 
-## Connections
+### Journal entries for the four transactions
 
-To assess [[earnings-quality|earnings quality]], trace a revenue credit in the [[general-ledger|general ledger]] to its corresponding debit. Suppose the company debits Contract Liability and credits Revenue in the month it receives the consulting fee. The entry balances, yet the work has not begun. Profit on the [[income-statement|income statement]] and equity on the [[balance-sheet|balance sheet]] are each overstated by HKD 160,000, and liabilities are understated by the same amount. Cash came in once, on receipt of the advance. Recognizing revenue early changes neither assets nor the receipts on the [[cash-flow-statement|cash flow statement]].
+The company reports under Hong Kong Financial Reporting Standards. Amounts are in units of HKD 10,000. The sale requires two entries on delivery, one to recognize revenue and one to expense the carrying amount of the goods sold.
+
+1. **Share issue.** Debit Bank 100 and credit Share Capital 100.
+
+2. **Purchase on credit.** Debit Inventory 30 and credit Accounts Payable 30.
+
+3. **Consulting advance.** Debit Bank 16 and credit Contract Liability 16.
+
+4. **Sale.** Debit Bank 20 and Accounts Receivable 25, and credit Revenue 45. Debit Cost of Sales 21 and credit Inventory 21.
+
+For revenue and the cost of inventory sold, see `HKFRS 15`, paragraphs 31, 106 and 108, and `HKAS 2`, paragraph 34.
+
+### A credit on the bank statement
+
+The company debits Bank when the share proceeds arrive. Why does the bank's notice say `Account Credited`? The deposit is an asset to the company but a liability to the bank. The bank credits the deposit liability on its own books.
+
+### Tracing revenue back to the work performed
+
+To assess [[earnings-quality|earnings quality]], trace consulting revenue in the [[general-ledger|general ledger]] to the contract and the records of work performed. What services had the company provided by month-end? If it had provided none, [[revenue-recognition|revenue recognition]] would be premature.
+
+Omitted or duplicate entries, postings to the wrong account and improper [[capitalization-expensing|capitalization]] of routine expenses can also leave debits and credits equal. To find these errors, compare the entries with supporting documents and subsidiary ledgers.
 
 # 图源 / Figure sources
 

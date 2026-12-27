@@ -61,6 +61,18 @@ class WikiReader(unittest.TestCase):
         self.assertEqual(notes[1]["quote"], "Original $X$")
         self.assertEqual(notes[1]["source"], wiki.settings()[1] + "/zh/wiki/cat/#note-example.1b2.0.4.12")
 
+    def test_directory_wishes_have_no_article_or_section(self):
+        def read(query, **args):
+            if query == wiki.DISCUSSIONS:
+                notes = page(thread("wiki:zh:index:entry", 11),
+                             thread("wiki:zh:index:section:example", 14))
+                return {"viewer": {"login": "Editor"}, "repository": {
+                    "hasDiscussionsEnabled": True, "discussions": notes}}
+            return self.read(query, **args)
+
+        note, = wiki.collect(slug="index", read=read)
+        self.assertEqual(note["source"], wiki.settings()[1] + "/zh/wiki/#wiki-feedback")
+
     def test_all_including_deleted_author(self):
         notes = list(wiki.collect(read=self.read))
         self.assertEqual([x["number"] for x in notes], [11, 14, 15, 16, 16, 16, 16])

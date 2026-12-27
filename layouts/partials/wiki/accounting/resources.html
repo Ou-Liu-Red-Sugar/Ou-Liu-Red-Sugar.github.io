@@ -1,0 +1,7 @@
+{{- with resources.Get "css/wiki-accounting.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end -}}
+{{- $script := cond (eq .view "revenue") "js/wiki-accounting.js" "js/wiki-statements.js" -}}
+{{- with resources.Get $script | minify | fingerprint -}}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end -}}

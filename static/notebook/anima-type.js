@@ -245,17 +245,35 @@ function stacked(row,source,width){
 }
 // Two aligned identities can share one printed line. On a phone keep
 // each identity intact, in reading order. Real matrices retain their grid.
-function pairedColumns(row,source){
+function pairedColumns(row,source,wiki){
   if(row.localName!=="mtable")return;
   const rows=Array.from(row.children,tr=>Array.from(tr.children));
   if(!rows.some(c=>c.length===4)||rows.some(c=>c.length!==4&&c.length!==2))return;
   const maps=/\\begin\{array\}\{rcll\}/.test(source)&&rows.every(c=>c.length===4&&/^[⟶→]$/.test(c[1].textContent.trim())&&/[⟼↦]/.test(c[3].textContent));
   const pairs=/\\begin\{aligned\}/.test(source)&&rows.every(c=>c.length===2||/^[=≃≅⟶→⟼↦]/.test(c[3].textContent.trim()));
-  if(!maps&&!pairs)return;
+  // A condition set apart with && belongs under the map it qualifies.
+  const conditions=wiki&&/\\begin\{aligned\}/.test(source)&&rows.every(c=>
+    c.length===2||c.length===4&&!c[2].textContent.trim()&&/^\(.+\)[.,]?$/.test(c[3].textContent.trim()));
+  if(!maps&&!pairs&&!conditions)return;
+  // A wider cases block below a short identity should not push that
+  // identity's condition to the far edge of the display.
+  if(conditions&&rows.some(c=>c.length===2)){
+    const compact=alignedTable();
+    for(const [left,right,,condition] of rows){
+      const tr=mathNode("mtr"),body=right.cloneNode(true);
+      if(condition){
+        const gap=mathNode("mspace");
+        gap.setAttribute("width","1em");
+        body.append(gap,...Array.from(condition.children,c=>c.cloneNode(true)));
+      }
+      tr.append(left.cloneNode(true),body);compact.append(tr);
+    }
+    return compact;
+  }
   const table=pairs?alignedTable():mathNode("mtable");
   if(maps)table.classList.add("a-column-pairs");
   for(const cells of rows){
-    const cut=maps?3:2;
+    const cut=pairs?2:3;
     for(const [i,group] of [cells.slice(0,cut),cells.slice(cut)].entries()){
       if(!group.length)continue;
       const tr=mathNode("mtr");
@@ -276,6 +294,27 @@ function pairedColumns(row,source){
     }
   }
   return table;
+}
+// Preserve the left column of an aligned display. Split a wide right-hand
+// side at the same top-level operators or gaps as an unaligned display.
+function wrapAligned(row,width){
+  const table=alignedTable();
+  let changed=false;
+  for(const tr of row.children){
+    if(tr.childElementCount!==2)return;
+    const [left,right]=tr.children;
+    const expr=right.querySelector(":scope>mstyle>mrow");
+    const room=width-left.getBoundingClientRect().width-6;
+    const lines=expr&&expr.getBoundingClientRect().width>room&&wikiLines(expr,room);
+    if(!lines){table.append(tr.cloneNode(true));continue;}
+    changed=true;
+    for(const [i,line] of Array.from(lines.children).entries()){
+      const part=mathNode("mtr");
+      part.append(i?mathNode("mtd"):left.cloneNode(true),line.firstElementChild);
+      table.append(part);
+    }
+  }
+  if(changed)return table;
 }
 // Wrap a wide set, map argument list or diagram inside its delimiters.
 // Only top-level separators within a matched pair are eligible. The dot
@@ -322,7 +361,9 @@ function grouped(row,width){
         }else if(set&&commas.length>2){
           breaks=[commas[Math.floor(commas.length/2)]];
         }else if(!set&&ops.length>0){
-          breaks=ops;
+          // Break an inverse system near the middle, keeping the
+          // ellipsis at the end of the final map.
+          breaks=ops.length>1&&src[ops[0]].textContent==="⟵"?[ops[Math.floor(ops.length/2)]]:ops;
         }else if(!set&&commas.length===1&&/Map|𝖬𝖺𝗉/.test(part.textContent)){
           breaks=commas;
         }else if(wiki&&!set&&sums.length&&!commas.length){
@@ -371,7 +412,7 @@ function grouped(row,width){
         if(s===":")colons.push(i+1);
         if(/^[+−]$/.test(s)&&i>open+1&&!/^[+\-−=×⋅,]$/.test(src[i-1].textContent))sums.push(i);
         const base=symbol.localName==="mover"?symbol.firstElementChild.textContent:s;
-        if(/^[⇉⇶⟶→]$/.test(base))ops.push(i);
+        if(/^[⇉⇶⟶→]$/.test(base)||wiki&&base==="⟵")ops.push(i);
       }
     }
   }
@@ -527,7 +568,8 @@ function reflow(box,width=box.clientWidth){
     else rec.table=next;
   };
   if(row.localName==="mrow"&&(width-4)/box.scrollWidth<.957){
-    const diagram=descent(row,width);
+    const diagram=descent(row,width)||
+      (box.closest(".m-text,.m-preview")&&source.includes("\\longleftarrow")&&grouped(row,width));
     if(diagram)attempt(diagram);
     else{
       const parts=terms(row,width);
@@ -539,7 +581,10 @@ function reflow(box,width=box.clientWidth){
   }else if(row.localName==="mtable"){
     // A tiny change in measure should not turn two rows into four.
     if((width-4)/box.scrollWidth<.93){
-      attempt(pairedColumns(row,source));
+      const wiki=box.closest(".m-text,.m-preview");
+      attempt(pairedColumns(row,source,wiki));
+      if(!rec.table&&wiki&&(width-4)/box.scrollWidth<.855&&/\\begin\{aligned\}/.test(source))
+        attempt(wrapAligned(row,width));
       if(!rec.table||(width-4)/box.scrollWidth<.90)
         attempt(stacked(rec.table||row,source,width));
     }
@@ -582,6 +627,19 @@ function reflow(box,width=box.clientWidth){
       if((width-4)/box.scrollWidth<.855){
         const next=current.cloneNode(true);
         next.querySelectorAll("mfrac")[wide].setAttribute("displaystyle","false");
+        attempt(next);
+      }
+    }
+  }
+  // Reclaim cell padding only on text-and-number tables that would
+  // otherwise need a horizontal scrollbar. Keep every column intact.
+  if(!rec.table&&(width-2)/box.scrollWidth<.855&&box.closest(".m-entry[data-entry-codes]")){
+    const tab='mtable[columnalign^="left right"]';
+    if(row.matches(tab)||row.querySelector(tab)){
+      const next=row.cloneNode(true);
+      const grid=next.matches(tab)?next:next.querySelector(tab);
+      if(grid.querySelector("mtext")){
+        grid.classList.add("w-tight-columns");
         attempt(next);
       }
     }

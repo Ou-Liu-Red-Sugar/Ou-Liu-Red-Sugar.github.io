@@ -239,7 +239,10 @@ function show(button, term = '', selection) {
   }
   if (!items) load();
   const guide = find('.w-gl-guide');
-  guide.href = entryURL('accounting-standards') + '#standards-map';
+  // On the standards page, keep the selected reporting framework in the URL.
+  guide.href = article?.dataset.entry === 'accounting-standards'
+    ? '#standards-map'
+    : entryURL('accounting-standards') + '#standards-map';
   if (!term && !matchMedia('(pointer:coarse)').matches) {
     input.focus({preventScroll:true});
     input.select();
@@ -252,8 +255,11 @@ for (const opener of openers) {
   opener.setAttribute('aria-haspopup', 'dialog');
   opener.setAttribute('aria-controls', sheet.id);
   opener.addEventListener('click', () => {
-    const query = opener.dataset.glossaryOpen === 'query' && document.querySelector('.m-wiki [name=q]');
-    show(opener, query ? query.value.trim() : opener.dataset.lookupCode);
+    // Carry over an exact code, never an unrelated Wiki search.
+    const row = opener.matches('.masthead-reference') && document.querySelector('.w-search-row[data-lookup-labels]');
+    const term = row && row.querySelector('[name=q]').value.trim();
+    const isCode = term && aliases(row.dataset.lookupLabels).some(code => normalize(code) === normalize(term));
+    show(opener, isCode && sheet.hidden ? term : opener.dataset.lookupCode);
   });
 }
 for (const tab of tabs) tab.addEventListener('click', () => {

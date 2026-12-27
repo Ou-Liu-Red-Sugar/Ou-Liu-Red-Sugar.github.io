@@ -23,6 +23,12 @@ url = "/zh/notebook/profit-capex-cash/"
 zh = "NB-E03 · 利润、资本开支与现金"
 en = "NB-E03 · Profit, CapEx and Cash"
 
+[[sources]]
+collection = "notebook"
+url = "/zh/notebook/capital-allocation-incentives-per-share/"
+zh = "NB-E07 · 资本配置、激励与每股结果"
+en = "NB-E07 · Capital Allocation and Per-Share Outcomes"
+
 [[references]]
 author = "Costco Wholesale Corporation"
 title = "Fiscal 2025 Form 10-K"
@@ -30,6 +36,7 @@ url = "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20
 lang = "en"
 locators = [
   { locator = "Consolidated Balance Sheets · Deferred membership fees" },
+  { locator = "Revenue Recognition · Membership fee revenue, net of refunds" },
 ]
 
 [[references]]
@@ -39,6 +46,7 @@ url = "https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/bkng-2
 lang = "en"
 locators = [
   { locator = "Consolidated Balance Sheets · Deferred merchant bookings" },
+  { locator = "Notes to the Consolidated Financial Statements · Deferred Merchant Bookings" },
 ]
 
 [[references]]
@@ -53,9 +61,9 @@ locators = [
 
 # 投入资本
 
-一家商店购入 100 万元的货物，当场付了 40 万元，另外 60 万元下月再付，供应商不收利息。货还没卖出去，商店账上就有 100 万元的存货和 60 万元的应付账款。扣除供应商提供的信用，这批货暂时只占用 40 万元资金。
+一家商店购入 100 万元的货物，当场付了 40 万元。供应商同意商店下月再付余下的 60 万元，不收利息。假设这批货还没卖出，余款也没付。从存货的账面价值 100 万元中扣除 60 万元应付账款，这批货净占用商店 40 万元资金。
 
-把商店的其他经营资产和无息经营负债也算进来，就能知道整家商店的经营占用了多少资金。这个净额就是**投入资本**（invested capital，IC）。
+整家店的资金占用也增加了 40 万元吗？如果商店用原有的周转现金付款，账上的现金就会减少 40 万元，恰好抵消这批存货净占用的资金。要算整家店的资金占用，就得从全部经营资产中扣除应付账款等无息经营负债。余下的就是**投入资本**（invested capital，IC）。
 
 ## 定义
 
@@ -64,54 +72,75 @@ $$
 \mathrm{IC}=A_o-L_o.
 $$
 
-经营资产包括周转所需的现金、[[accounts-receivable|应收账款]]、[[inventory|存货]]、固定资产净额和商誉等。无息经营负债包括[[accounts-payable|应付账款]]、[[deferred-revenue|递延收入]]和应付职工薪酬等。两者的流动部分相减，得到经营性[[working-capital|净营运资本]]。
+经营资产包括周转所需的现金、[[accounts-receivable|应收账款]]、[[inventory|存货]]、固定资产净额和商誉等。无息经营负债包括[[accounts-payable|应付账款]]、[[deferred-revenue|递延收入]]和应付职工薪酬等。从流动经营资产中扣除无息经营负债的流动部分，得到经营性[[working-capital|净营运资本]]。
 
 本条把租赁视作融资。商店租用店面时，店面的[[lease-accounting|使用权资产]]计入经营资产，相应的租赁负债归入债务，不计入 $L_o$。
 
 ## 例子
 
-假设这家商店到年末还没卖出这批货，60 万元的货款也还没到期。除这批货外，商店还有 85 万元流动经营资产和 155 万元长期经营资产。其他无息经营负债为 35 万元，也都在一年内到期。先看经营占用了多少资金。以下金额以万元计。
+到了年末，商店还没卖出这批货，60 万元的货款也还没到期。除这批货外，商店还有 85 万元流动经营资产和 155 万元长期经营资产。其他无息经营负债共 35 万元，也都在一年内到期。先从经营资产算起。以下金额以万元计。
 $$
-\begin{aligned}A_o&=100+85+155=340,\\ L_o&=60+35=95,\\ \mathrm{IC}&=340-95=245.\end{aligned}
+\begin{aligned}
+A_o&=100+85+155=340,\\
+L_o&=60+35=95,\\
+\mathrm{IC}&=340-95=245.
+\end{aligned}
 $$
 
-换到资金来源一侧，商店有 115 万元债务（含租赁负债）和 195 万元股东权益。它还持有 65 万元与经营无关的证券。债务和权益合起来，有多少用于经营？
+再看商店的资金来源。计入租赁负债后，年末债务合计 115 万元，股东权益为 195 万元。商店还持有 65 万元与经营无关的证券。债务和股东权益合起来，有多少用于经营？
 
-![金额以万元计。左侧经营资产 340，扣除无息经营负债 95，余下经营性净营运资本 90 和长期经营净资产 155。右侧债务 115 和权益 195 合计 310，扣除非经营资产 65。两侧实色部分等高，投入资本均为 245。](#fig-1)
-*在左边，流动经营资产合计 185 万元，无息经营负债都在一年内到期。扣完这 95 万元，经营性净营运资本为 90 万元。两边实色部分等高。图中金额以万元计。*
+![金额以万元计。左侧经营资产 340，扣除无息经营负债 95，余下经营性净营运资本 90 和长期经营资产 155。右侧债务 115 和权益 195 合计 310，扣除非经营资产 65。两侧实色部分等高，投入资本均为 245。](#fig-1)
+*图中金额以万元计。本例中无息经营负债都是流动负债，因此可以全部从流动经营资产中扣除。两边虚线以下的部分表示同一笔投入资本。*
 
-从经营资产算起，要扣除供应商等提供的 95 万元无息信用。有了这笔信用，商店需要另筹的资金就少了 95 万元。从债务和权益算起，则要扣除投在证券上的 65 万元，因为商店经营没有用到这笔钱。
+左边扣掉 95 万元，是因为供应商等已经为商店提供了这部分无息信用。右边扣掉 65 万元，是因为这笔钱投在证券上，没有用于经营。
 
 ## 性质
 
-**两种算法.** 为什么扣除的项目不同，余下的金额却一样？把资产负债表两边的项目分别列出来就能看清。除经营资产和无息经营负债外，假设表上只有非经营资产 $A_n$、债务 $D$ 和权益 $E$。各项都取同一报告日的合并账面值，权益包括少数股东权益。于是
+**两种算法.** 两边扣除的项目不同，为什么余下的金额却一样？除经营资产和无息经营负债外，假设资产负债表上只有非经营资产 $A_n$、债务 $D$ 和权益 $E$。各项都取同一报告日的合并账面值，权益包括并表子公司的[[noncontrolling-interest|非控股权益]]。于是
 $$
-\begin{aligned}A_o+A_n&=L_o+D+E,\\ A_o-L_o&=D+E-A_n.\end{aligned}
+\begin{aligned}
+A_o+A_n&=L_o+D+E,\\
+A_o-L_o&=D+E-A_n.
+\end{aligned}
 $$
-第二行的右边给出了按资金来源计算投入资本的办法。代入商店的账面金额（万元），得到
+据此也可以从资金来源算出投入资本。代入商店年末的账面金额（万元），得
 $$
 \mathrm{IC}=115+195-65=245.
 $$
 
-**经营所需的现金.** 商店要留钱发工资、结货款，旺季前还得提前备货。若把这些钱和闲置现金一起从债务与权益之和中扣掉，就会低估投入资本。超出经营需要且可自由支配的现金，才和上例中的证券一样，列入非经营资产，在[[enterprise-value-bridge|从企业价值推算股权价值]]时加回来。
+**经营所需的现金.** 上例扣除了商店持有的非经营性证券。那留着发工资、付货款的钱也要扣掉吗？
 
-**客户预付款.** 供应商可以让商店晚些付款，顾客也可能在商家提供服务前就先付钱。商店收到了钱，还没有提供约定的服务，账上就多了一笔无息经营负债。投入资本怎样变化，还要看收到的钱用在哪里。若把这笔钱全留作经营所需的现金，经营资产和无息经营负债等额增加，投入资本不变。若用这笔钱偿还银行贷款，经营资产回到收款前的水平，无息经营负债却增加了，投入资本就会减少。
+有些算法会从债务和权益之和中扣掉全部现金和有价证券。本文把日常周转所需的现金留在经营资产里。超出经营需要且能自由支配的现金，才和上例中的证券一样归入非经营资产。[[enterprise-value-bridge|从企业价值推算股权价值]]时，要把这些非经营资产的价值加回来。
 
-不同企业预收款项后，承担的义务也不一样。Costco Wholesale（`COST`）将扣除退款后的会员费在一年会员期内平均确认为收入。2025 年 8 月 31 日，合并资产负债表上尚未确认收入的会员费为 28.54 亿美元。Booking Holdings（`BKNG`）也会预收旅客的房款，但平台还要和酒店等服务商结算。2025 年 12 月 31 日，`BKNG` 账上的 Deferred merchant bookings 为 52.70 亿美元，其中既有预计应付给服务商的款项，也有平台预计能赚取的佣金、价差和手续费。两项余额的构成见各公司 2025 财年 Form 10-K 的相关附注。
+**客户预付款.** 商店可以先拿货、后付款，有时也能先收款、后交货。收到预付款时，商店还欠顾客一批货，账上就多了一笔无息经营负债。投入资本会随之减少吗？
 
-**余额变动与再投资.** 期末投入资本减少，企业就一定收回了现金吗？假设全年只有一笔 10 万元的[[goodwill-and-impairment|商誉减值]]影响投入资本。商誉的账面价值减少了 10 万元，投入资本也就少了 10 万元。这笔减值并没有带来现金流入。用投入资本的变动估计净再投资时，还要查明并购、汇率折算等各自对余额的影响。
+如果商店需要把这笔钱全部留作日常周转，经营资产和无息经营负债就会等额增加，投入资本不变。
+
+如果商店收款后随即用这笔钱偿还等额的银行贷款，经营资产就回到了收款前的水平。商店仍欠顾客一批货，无息经营负债比收款前多了这笔预收款。其他项目不变时，投入资本就减少了同样的金额。
+
+有些企业收款后，还要在一段时间内持续为顾客提供服务。Costco Wholesale（`COST`）将扣除退款后的会员费在一年的会员期内平均确认为收入。2025 年 8 月 31 日，`COST` 尚未确认为收入的会员费为 28.54 亿美元。
+
+平台预收的钱还可能有一部分要转付给其他商家。2025 年 12 月 31 日，Booking Holdings（`BKNG`）列报了 52.70 亿美元的预收款（Deferred merchant bookings）。其中既有预计应付给酒店等服务商的款项，也有平台预期取得的佣金、差价和手续费。
+
+**余额变动与再投资.** 期末投入资本减少，企业就一定收回了现金吗？假设全年只有一笔 10 万元的[[goodwill-and-impairment|商誉减值]]影响投入资本。商誉的账面价值和投入资本都减少了 10 万元，企业却没有因此收到现金。用投入资本的变动估计净再投资时，还要查明并购、汇率折算等各自对余额的影响。
 
 ## 关联
 
-**在建项目.** 看投入资本的回报，还要分清企业什么时候投入资金，什么时候开始取得收益。晶圆厂还在建设时，厂房和设备已经占用了资金，新增产能却要等到投产后才能贡献[[nopat|税后经营利润]]。算整家企业的[[roic|投入资本回报率]]时，分母包括在建工程。若只比较成熟产线的回报，就要同时剔除在建项目对利润和资本的影响。
+**回报率与在建项目.** 商店的 245 万元是年末余额。计算全年[[roic|投入资本回报率]]（ROIC）时，本条用年内平均投入资本 $\overline{\mathrm{IC}}$ 作分母。分子取同一经营范围的全年[[nopat|税后经营利润]] $\mathrm{NOPAT}$。
+$$
+\mathrm{ROIC}=\frac{\mathrm{NOPAT}}{\overline{\mathrm{IC}}}.
+$$
+有些项目还没产生利润，就已经占用了资金。例如，晶圆厂在建设期间就得花钱建厂房、买设备，新增产能却要等到投产后才能贡献利润。
 
-**投入资本很少或为负.** 回到商店的例子。若应付账款和客户预付款等无息经营负债长期接近经营资产的账面价值，全年平均投入资本就接近零。这个分母稍有变动，回报率就可能大幅波动。若全年平均投入资本为负，即使税后经营利润为正，算出的回报率也是负数。这时可以比较经营利润率和[[free-cash-flow|自由现金流]]占收入的比例。
+计算整家企业的回报率时，在建工程已经占用的资金也要计入分母。若只比较成熟产线的回报，就要同时剔除在建项目对利润和资本的影响。
+
+**投入资本很少或为负.** 回到商店的例子。若应付账款和客户预付款等无息经营负债长期接近经营资产的账面价值，全年平均投入资本就接近零。这个分母稍有变动，回报率就可能大幅波动。平均投入资本恰好为零时，比率没有定义。若平均投入资本为负，即使税后经营利润为正，算出的回报率也是负数。这时可以比较经营利润率和[[free-cash-flow|自由现金流]]占收入的比例。
 
 # invested capital
 
-A retailer buys 1 million yuan of goods. It pays 400,000 yuan now and owes the supplier 600,000 yuan next month, interest free. While the goods remain unsold, the retailer carries 1 million yuan of inventory and a 600,000 yuan payable. After allowing for supplier credit, the goods tie up just 400,000 yuan of the retailer’s capital until it pays the balance.
+A retailer buys goods for 1 million yuan. It pays 0.40 million yuan on delivery. The supplier lets it pay the remaining 0.60 million yuan next month without charging interest. While the goods are still in stock and the balance remains unpaid, the retailer has 0.40 million yuan tied up in this inventory, net of supplier credit.
 
-Including the rest of the retailer’s operating assets and non-interest-bearing operating liabilities gives the net amount of capital tied up in the business. This is its **invested capital** (IC).
+Does this purchase tie up another 0.40 million yuan in the business as a whole? If the retailer pays from existing operating cash, the decline in cash exactly offsets the net amount tied up in inventory. To measure the capital tied up in the entire business, subtract non-interest-bearing operating liabilities from total operating assets. The result is **invested capital** (IC).
 
 ## Definition
 
@@ -120,48 +149,69 @@ $$
 \mathrm{IC}=A_o-L_o.
 $$
 
-Operating assets include cash needed for day-to-day operations, [[accounts-receivable|accounts receivable]], [[inventory|inventory]], net property, plant and equipment, and goodwill. Non-interest-bearing operating liabilities include [[accounts-payable|trade payables]], [[deferred-revenue|deferred revenue]] and accrued payroll. The difference between the current portions is [[working-capital|net operating working capital]].
+Operating assets include cash needed for day-to-day operations, [[accounts-receivable|accounts receivable]], [[inventory|inventory]], net property, plant and equipment, and goodwill. Non-interest-bearing operating liabilities include [[accounts-payable|trade payables]], [[deferred-revenue|deferred revenue]] and accrued payroll. [[working-capital|Net operating working capital]] is the difference between current operating assets and current non-interest-bearing operating liabilities.
 
 We treat leases as financing. If a retailer leases its premises, the [[lease-accounting|right-of-use asset]] is an operating asset. The corresponding lease liability counts as debt and is excluded from $L_o$.
 
 ## Examples
 
-Suppose the retailer still holds the goods at year-end and the 600,000 yuan payable is not yet due. It has another 850,000 yuan of current operating assets and 1.55 million yuan of long-term operating assets. Its other non-interest-bearing operating liabilities total 350,000 yuan and are all due within a year. We can now calculate the capital tied up in operations. Amounts in the formulas are in units of 10,000 yuan.
+At year-end, the goods are still in stock and the remaining 0.60 million yuan is not yet due. In addition to the 1 million yuan in inventory, the retailer has 0.85 million yuan in other current operating assets and 1.55 million yuan in long-term operating assets. Other non-interest-bearing operating liabilities total 0.35 million yuan and are all due within a year. In millions of yuan, the calculation is
 $$
-\begin{aligned}A_o&=100+85+155=340,\\ L_o&=60+35=95,\\ \mathrm{IC}&=340-95=245.\end{aligned}
+\begin{aligned}
+A_o&=1.00+0.85+1.55=3.40,\\
+L_o&=0.60+0.35=0.95,\\
+\mathrm{IC}&=3.40-0.95=2.45.
+\end{aligned}
 $$
 
-Now consider the sources of funding. The retailer has 1.15 million yuan of debt, including lease liabilities, and 1.95 million yuan of equity. It also holds 650,000 yuan in securities unrelated to operations. How much of the debt and equity combined is invested in the business?
+Now consider how the retailer finances its business. At year-end, it has 1.15 million yuan in debt, including lease liabilities, and 1.95 million yuan in equity. It also holds 0.65 million yuan in securities unrelated to operations. How much of the retailer’s debt and equity finances its operations?
 
-![In units of 10,000 yuan, operating assets of 340 less operating liabilities of 95 leave 90 in net operating working capital and 155 in net long-term operating assets. Debt of 115 and equity of 195 total 310. Subtracting nonoperating assets of 65 leaves 245. The solid bars show the same amount of invested capital.](#fig-1)
-*On the left, current operating assets total 1.85 million yuan. All the operating liabilities are current, leaving 900,000 yuan of net operating working capital. The solid portions of the bars are equal in height. Amounts are in units of 10,000 yuan.*
+![In millions of yuan, operating assets of 3.40 less operating liabilities of 0.95 leave 0.90 in net operating working capital and 1.55 in long-term operating assets. Debt of 1.15 and equity of 1.95 total 3.10. Subtracting nonoperating assets of 0.65 leaves 2.45.](#fig-1)
+*Amounts in millions of yuan. All non-interest-bearing operating liabilities in this example are current, so we deduct them in full from current operating assets. The shaded portions below the dashed line represent the same 2.45 million yuan of invested capital.*
 
-Starting from operating assets, we deduct the 950,000 yuan of interest-free credit from suppliers and other operating creditors. The retailer does not need to raise that amount from lenders or shareholders. Starting from debt and equity, we deduct the 650,000 yuan invested in securities because it is not used in operations.
+On the left, we deduct 0.95 million yuan because suppliers and other operating creditors already provide that much interest-free credit. On the right, we deduct 0.65 million yuan because the retailer has invested it in securities unrelated to operations.
 
 ## Properties
 
-**Reconciling the two calculations.** Why do different deductions leave the same amount? The answer follows from the balance sheet identity. In addition to operating assets and non-interest-bearing operating liabilities, suppose the balance sheet contains only nonoperating assets $A_n$, debt $D$ and equity $E$. All amounts are consolidated book values at the same date, with noncontrolling interests included in equity. Then
+**Reconciling the two calculations.** Why do different deductions leave the same amount? The answer follows from the balance sheet identity. In addition to operating assets and non-interest-bearing operating liabilities, suppose the balance sheet contains only nonoperating assets $A_n$, debt $D$ and equity $E$. All amounts are consolidated book values at the same date, with [[noncontrolling-interest|noncontrolling interests]] included in equity. Then
 $$
-\begin{aligned}A_o+A_n&=L_o+D+E,\\ A_o-L_o&=D+E-A_n.\end{aligned}
+\begin{aligned}
+A_o+A_n&=L_o+D+E,\\
+A_o-L_o&=D+E-A_n.
+\end{aligned}
 $$
-The second line lets us calculate invested capital from the sources of funding. For the retailer, in units of 10,000 yuan,
+The second line lets us calculate invested capital from the sources of funding. For the retailer, in millions of yuan,
 $$
-\mathrm{IC}=115+195-65=245.
+\mathrm{IC}=1.15+1.95-0.65=2.45.
 $$
 
-**Operating cash needs.** The retailer needs cash to meet payroll, pay suppliers and stock up before peak seasons. Subtracting all cash from debt plus equity would understate invested capital. Only unrestricted cash in excess of operating needs belongs with the securities in the example. We add these nonoperating assets back when [[enterprise-value-bridge|converting enterprise value to equity value]].
+**Operating cash needs.** We subtracted the value of the retailer’s securities. Should we also subtract the cash it needs to pay employees and suppliers?
 
-**Customer advances.** A supplier may let a retailer pay later. Customers, too, can provide operating credit by paying for services in advance. The retailer still owes the customer a service, so it records a non-interest-bearing operating liability. What happens to invested capital depends on how the retailer uses the cash. If it needs the full amount for day-to-day operations, operating cash and the liability increase by the same amount. Invested capital stays the same. If it uses the advance to repay a bank loan, operating assets return to their previous level while the new operating liability remains. Invested capital falls.
+Some measures deduct all cash and marketable securities from debt plus equity. Here we count the cash needed to run the business as an operating asset. We treat only unrestricted cash in excess of those needs as a nonoperating asset, alongside the securities in the example. We add these nonoperating assets back when [[enterprise-value-bridge|converting enterprise value to equity value]].
 
-What the company owes in return for an advance varies by business. Costco Wholesale (`COST`) recognizes membership fees net of refunds evenly over the one-year membership period. At August 31, 2025, the consolidated balance sheet showed USD 2.854 billion of deferred membership fees. Booking Holdings (`BKNG`) also collects some payments up front, but it has to settle with hotels and other providers. At December 31, 2025, its USD 5.270 billion of deferred merchant bookings included both expected payments to providers and estimated future commissions, margins and fees for the platform. See the notes to each company’s consolidated financial statements in its fiscal 2025 Form 10-K.
+**Customer advances.** Suppliers may let the retailer pay later. Customers can also pay before the retailer delivers the goods. Since the retailer still owes the customer the goods, it records a non-interest-bearing operating liability. Does invested capital fall?
 
-**Balance changes and reinvestment.** Does a fall in invested capital mean the firm recovered cash? Suppose the only change during the year was a 100,000 yuan [[goodwill-and-impairment|goodwill impairment]]. The write-down reduced the book value of goodwill and hence invested capital by 100,000 yuan, but it generated no cash inflow. When estimating net reinvestment from changes in invested capital, also check how acquisitions and currency translation affected the balances.
+If the retailer needs the entire advance for day-to-day operations, operating assets and operating liabilities rise by the same amount. Invested capital stays unchanged.
+
+Suppose the retailer uses the entire advance to repay a bank loan instead. Operating assets return to their level before the retailer received the advance, but the retailer still owes the customer the goods. The advance remains an operating liability, so invested capital falls by the amount of the advance, all else equal.
+
+Some companies receive payment in advance for services they provide over time. Costco Wholesale (`COST`) recognizes membership fees net of refunds evenly over the one-year membership period. As of August 31, 2025, `COST` had USD 2.854 billion in deferred membership fees.
+
+A booking platform may also have to pass some of the cash on to other businesses. As of December 31, 2025, Booking Holdings (`BKNG`) reported USD 5.270 billion in deferred merchant bookings. The balance included amounts it expected to pay to hotels and other providers as well as the commissions, margins and fees that `BKNG` expected to earn.
+
+**Changes in invested capital and reinvestment.** Does a fall in invested capital mean the firm recovered cash? Suppose the only change in invested capital during the year came from a [[goodwill-and-impairment|goodwill impairment]] of 0.10 million yuan. The write-down reduced both goodwill and invested capital by 0.10 million yuan without generating any cash. When estimating net reinvestment from changes in invested capital, also check how acquisitions and currency translation affected the balances.
 
 ## Connections
 
-**Construction in progress.** An investment can tie up capital well before it generates earnings. A semiconductor manufacturer, for example, invests in buildings and equipment during construction. Only once production starts can the new plant contribute to [[nopat|net operating profit after tax]]. A company-wide [[roic|return on invested capital]] includes construction in progress in the denominator. To compare only mature production lines, exclude the effects of construction projects from both earnings and capital.
+**ROIC and construction in progress.** The retailer’s 2.45 million yuan is a year-end balance. To calculate annual [[roic|return on invested capital]] (ROIC), we use average invested capital for the year, $\overline{\mathrm{IC}}$, as the denominator. The numerator is the year’s [[nopat|net operating profit after tax]] (NOPAT) from the same operations.
+$$
+\mathrm{ROIC}=\frac{\mathrm{NOPAT}}{\overline{\mathrm{IC}}}.
+$$
+An investment can tie up capital well before it generates earnings. A chipmaker building a wafer fabrication plant, for example, pays for buildings and equipment during construction. The new plant can contribute to operating profit only once production starts.
 
-**Small or negative invested capital.** Consider the retailer again. If trade payables, customer advances and other non-interest-bearing operating liabilities nearly match operating assets throughout the year, average invested capital will be close to zero. Small changes in that denominator can cause large swings in ROIC. If average invested capital is negative, even a positive net operating profit after tax produces a negative ROIC. In such cases, operating margin and [[free-cash-flow|free cash flow]] as a share of revenue are useful comparisons.
+Company-wide ROIC includes construction in progress in the denominator. To compare mature production lines alone, exclude the effects of construction projects from both earnings and capital.
+
+**Small or negative invested capital.** Consider the retailer again. If trade payables, customer advances and other non-interest-bearing operating liabilities nearly match operating assets throughout the year, average invested capital will be close to zero. Small changes in that denominator can cause large swings in ROIC. ROIC is undefined if the denominator is zero. If average invested capital is negative, even a positive net operating profit after tax produces a negative ROIC. In such cases, operating margin and [[free-cash-flow|free cash flow]] as a share of revenue are useful comparisons.
 
 # 图源 / Figure sources
 
@@ -170,7 +220,7 @@ What the company owes in return for an advance varies by business. Costco Wholes
   \definecolor{sea}{HTML}{176455}
   \definecolor{neutral}{HTML}{505858}
   \filldraw[draw=sea, fill=sea!10] (0,0) rectangle (3.5,1.55);
-  \node at (1.75,.775) {长期经营净资产\\$155$};
+  \node at (1.75,.775) {长期经营资产\\$155$};
   \filldraw[draw=sea, fill=sea!22] (0,1.55) rectangle (3.5,2.45);
   \node[text=sea] at (1.75,2) {经营性净营运资本\\$90$};
   \filldraw[draw=black!55,dashed,fill=black!4] (0,2.45) rectangle (3.5,3.4);
@@ -178,7 +228,7 @@ What the company owes in return for an advance varies by business. Costco Wholes
   \node[above] at (1.75,3.45) {经营资产 $340$};
 
   \filldraw[draw=sea,fill=sea!15] (5.5,0) rectangle (9,2.45);
-  \node[text=sea] at (7.25,1.24) {经营所占用的\\债务和权益\\$245$};
+  \node[text=sea] at (7.25,1.24) {债务与权益中\\用于经营的部分\\$245$};
   \node[above] at (7.25,3.16) {债务和权益\\$115+195=310$};
   \filldraw[draw=black!55,dashed,fill=black!4] (5.5,2.45) rectangle (9,3.10);
   \node[text=neutral] at (7.25,2.775) {非经营资产\\[-1pt]$-65$};
@@ -195,22 +245,22 @@ What the company owes in return for an advance varies by business. Costco Wholes
   \definecolor{sea}{HTML}{176455}
   \definecolor{neutral}{HTML}{505858}
   \filldraw[draw=sea, fill=sea!10] (0,0) rectangle (3.5,1.55);
-  \node at (1.75,.775) {Net long-term\\[-1pt]operating assets\\$155$};
+  \node at (1.75,.775) {Long-term\\[-1pt]operating assets\\$1.55$};
   \filldraw[draw=sea, fill=sea!22] (0,1.55) rectangle (3.5,2.45);
-  \node[text=sea] at (1.75,2) {Net operating\\[-1pt]working capital\\$90$};
+  \node[text=sea] at (1.75,2) {Net operating\\[-1pt]working capital\\$0.90$};
   \filldraw[draw=black!55,dashed,fill=black!4] (0,2.45) rectangle (3.5,3.4);
-  \node[text=neutral] at (1.75,2.925) {Operating liabilities\\$-95$};
-  \node[above] at (1.75,3.45) {Operating assets $340$};
+  \node[text=neutral] at (1.75,2.925) {Operating liabilities\\$-0.95$};
+  \node[above] at (1.75,3.45) {Operating assets $3.40$};
 
   \filldraw[draw=sea,fill=sea!15] (5.5,0) rectangle (9,2.45);
-  \node[text=sea] at (7.25,1.24) {Debt and equity\\used in operations\\$245$};
-  \node[above] at (7.25,3.16) {Debt and equity\\$115+195=310$};
+  \node[text=sea] at (7.25,1.24) {Debt and equity\\used in operations\\$2.45$};
+  \node[above] at (7.25,3.16) {Debt and equity\\$1.15+1.95=3.10$};
   \filldraw[draw=black!55,dashed,fill=black!4] (5.5,2.45) rectangle (9,3.10);
-  \node[text=neutral] at (7.25,2.775) {Nonoperating assets\\[-1pt]$-65$};
+  \node[text=neutral] at (7.25,2.775) {Nonoperating assets\\[-1pt]$-0.65$};
   \draw[dotted,black!45] (3.5,0)--(5.5,0);
   \draw[dashed,sea] (3.5,2.45)--(5.5,2.45);
 
   \draw[<->,sea,thick] (4.5,.02) -- (4.5,2.43);
-  \node[fill=white,text=sea] at (4.5,1.225) {$\mathrm{IC}$\\$245$};
+  \node[fill=white,text=sea] at (4.5,1.225) {$\mathrm{IC}$\\$2.45$};
 \end{tikzpicture}
 ```

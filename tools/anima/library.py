@@ -123,7 +123,24 @@ def normalize_display_punct(s):
 INLINE_LINK_RE = re.compile(r"\[\[([a-z0-9][a-z0-9-]{2,})(?:\|([^\]\n]+))?\]\]")
 
 
-def format_inline(html_seg, lang="zh", titles=None, visible=None):
+def whole_terms(prose, titles, keywords, related):
+    """Keep a related term from linking just part of a longer name in this article."""
+    words = set()
+    for title in related:
+        short = re.split(r"（| \(| / ", title, maxsplit=1)[0].strip().lower()
+        if len(short) >= 2:
+            words.add(short)
+    if not words:
+        return []
+    # Use only phrases in the actual prose. Never send the catalog, identifiers,
+    # or links to unpublished pages to the browser.
+    text = prose.lower()
+    return sorted({name for candidate in (*titles, *keywords)
+                   if (name := candidate.lower()) in text and name not in words
+                   and any(word in name for word in words)})
+
+
+def format_inline(html_seg, lang="zh", titles=None, visible=None, subterms=None):
     # Prose has already been escaped. Keep literal code, explicit Wiki links,
     # and MathML (including its TeX annotation) out of the strong-emphasis pass.
     tokens = []
@@ -144,8 +161,14 @@ def format_inline(html_seg, lang="zh", titles=None, visible=None):
         # Preserve the author's label, including any emphasis and inline math.
         if visible is not None and slug not in visible:
             return lbl
+        # A literal subterm takes the reader to its own definition. The main
+        # title, arbitrary labels, and links without a label keep the intro.
+        fragment = ""
+        if subterms and m[2] and slug in subterms:
+            name = unescape(raw_lbl).replace("**", "").casefold()
+            fragment = subterms[slug].get((lang, name), "")
         token = (
-            f'<a href="/{lang}/wiki/{slug}/" data-reference="wiki-{slug}" '
+            f'<a href="/{lang}/wiki/{slug}/{fragment}" data-reference="wiki-{slug}" '
             f'data-no-preview aria-haspopup="dialog">{lbl}</a>'
         )
         tokens.append(token)
@@ -157,7 +180,7 @@ def format_inline(html_seg, lang="zh", titles=None, visible=None):
     return masked
 
 
-def format_blocks(raw_html, lang="zh", titles=None, visible=None):
+def format_blocks(raw_html, lang="zh", titles=None, visible=None, subterms=None):
     out, items, list_kind = [], [], None
     def flush():
         nonlocal list_kind
@@ -169,10 +192,22 @@ def format_blocks(raw_html, lang="zh", titles=None, visible=None):
             list_kind = None
     for seg in raw_html.split("¶"):
         seg = seg.strip()
+        # The parser has paired the fences and checked both editions. Labels
+        # have already been HTML-escaped. Only a full page assigns DOM ids.
+        if seg == ":::":
+            flush()
+            out.append("</div></div>")
+            continue
+        marker = wiki_source.DEFINITION.fullmatch(seg)
+        if marker:
+            flush()
+            label, anchor = marker.groups()
+            out.append(f'<div class="w-def w-named" data-definition="{anchor}"><h3>{label}</h3><div>')
+            continue
         if lang == "zh":
             # A run-in list heading takes a period. Leave sentence endings alone.
             seg = re.sub(r"^((?:•|\d+\.)\s*\*\*[^*¶]+?)(?:\*\*。|。\*\*)\s*(?=\S)", r"\1.** ", seg)
-        seg = format_inline(seg, lang, titles, visible)
+        seg = format_inline(seg, lang, titles, visible, subterms)
         if not seg:
             continue
         # A full-width space after a bold list label can hang outside the
@@ -198,6 +233,15 @@ def format_blocks(raw_html, lang="zh", titles=None, visible=None):
                 ch = ch.strip()
                 if not ch:
                     continue
+                # A run-in title ends with a period inside the initial bold
+                # phrase. Keep the paragraph and its text intact for existing
+                # annotation links. Standalone labels can be accounting titles.
+                if ch.startswith("<strong>"):
+                    head, end, rest = ch.partition("</strong>")
+                    # The inline math wrapper keeps its final period
+                    # inside the span to prevent a break before it.
+                    if end and head.endswith((".", "</math>.</span>")) and rest.strip():
+                        ch = f'<span class="w-subhead" role="heading" aria-level="3">{head}{end}</span>{rest}'
                 out.append(ch if ch.startswith('<div class="formula">') else f"<p>{ch}</p>")
     flush()
     return "".join(out)
@@ -285,11 +329,15 @@ def build(preview=False, *, include_drafts=False):
     catalog_docs = wiki_source.with_pending(manuscripts)
     entries = senses(rows, pages, catalog_docs, preview=preview)
     titles_map = {k: e["title"] for k, e in entries.items()}
+    titles_by_lang = {lang: {t[lang] for t in titles_map.values()} for lang in languages}
     topics = defaultdict(list)
     snippets = []
     raw_blobs = {}
 
     def plain(s, lang="zh"):
+        if ":::" in s:
+            s = wiki_source.DEFINITION.sub(r"\1", s)
+            s = re.sub(r"(^|¶):::(?=¶|$)", r"\1", s)
         s = s.replace("[diagram]", "")
         s = INLINE_LINK_RE.sub(lambda m: (m[2].strip() if m[2] else entries[m[1]]["title"][lang]), s)
         s = re.sub(r"`([^`\n]+)`", r"\1", s).replace("$", "").replace("**", "")
@@ -310,6 +358,17 @@ def build(preview=False, *, include_drafts=False):
         assert not (is_stub and doc.extras), f"Expand {key} before adding supplements"
         if doc.primary_heading != wiki_source.SECTIONS["1"]:
             entry["primaryHeading"] = pack(*doc.primary_heading)
+        if doc.section_headings:
+            entry["sectionHeadings"] = doc.section_headings
+        if doc.definitions:
+            entry["definitions"] = doc.definitions
+        if doc.definitions or doc.section_headings:
+            indexed = {*doc.title.values(), *entry["aliases"]}
+            labels = [d[lang] for d in doc.definitions for lang in languages]
+            labels.extend(h["1"] for h in doc.section_headings.values() if "1" in h)
+            entry["keywords"] = list(dict.fromkeys([
+                *entry.get("keywords", []), *(name for name in labels if name not in indexed)
+            ]))
         if "characterization" in doc.sections:
             entry["characterization"] = doc.sections["characterization"]
         # Slots 0–4 are stable even without an introduction. The characterization
@@ -318,24 +377,41 @@ def build(preview=False, *, include_drafts=False):
         entry.update(cat=cat, domain=dom, stub=is_stub, related=refs, body=sections, extra=doc.extras, uses=[], codes=[])
         check_links(key, content, entries)
         entry["lead"] = {
-            l: plain(content[0][l].split("¶", 1)[0] if dom == "math" else content[0][l], l)
+            l: plain(next((p for p in content[0][l].split("¶") if not p.startswith(":::")), "")
+                     if dom == "math" else content[0][l], l)
             for l in languages
         }
         names = [*entry["title"].values(), *entry["aliases"], *entry.get("keywords", [])]
-        entry["text"] = {l: " ".join([*names, *(plain(p[l], l) for p in content)]) for l in languages}
+        prose = {l: " ".join(plain(p[l], l) for p in content) for l in languages}
         raw_blobs[key] = " ".join([*names, *(p["zh"] + " " + p["en"] for p in content)])
+        for lang, headings in doc.section_headings.items():
+            text = " ".join(headings.values())
+            prose[lang] += " " + text
+            raw_blobs[key] += " " + text
         topics[cat].append(key)
         snippets.extend(content)
         for extra in doc.extras:
             parts = [prepare_pair(pair, key) for pair in [extra["title"], *extra["body"]]]
             check_links(key, extra["body"], entries)
             for lang in languages:
-                entry["text"][lang] += " " + " ".join(plain(p[lang], lang) for p in parts)
+                prose[lang] += " " + " ".join(plain(p[lang], lang) for p in parts)
             raw_blobs[key] += " " + " ".join(p["zh"] + " " + p["en"] for p in parts)
             snippets.extend(parts)
+        entry["text"] = {l: " ".join([*names, prose[l]]) for l in languages}
+        for lang in languages:
+            related = (titles_map[k][lang] for k in refs if k in visible)
+            phrases = whole_terms(prose[lang], titles_by_lang[lang], entry.get("keywords", []), related)
+            if phrases:
+                entry.setdefault("wholeTerms", {})[lang] = phrases
 
     glossary_items, compiled_glossary = load_glossary(entries, visible)
     entries = {key: e for key, e in entries.items() if key in visible}
+    subterms = {
+        slug: {(lang, d[lang].casefold()): "#" + d["id"]
+               for d in e["definitions"] for lang in languages
+               if d[lang].casefold() != e["title"][lang].casefold()}
+        for slug, e in entries.items() if e.get("definitions")
+    }
     for key, entry in entries.items():
         for field in ("related", "other"):
             entry[field] = [slug for slug in entry[field] if slug in visible]
@@ -437,7 +513,7 @@ def build(preview=False, *, include_drafts=False):
         for part in parts:
             for l in languages:
                 part[l] = inline_punct.sub(r'<span class="m-atom">\1\2</span>', part[l])
-                part[l] = format_blocks(part[l], l, titles_map, visible)
+                part[l] = format_blocks(part[l], l, titles_map, visible, subterms)
     # Another author may save a manuscript while TeX is running. Resolve the
     # reading links from the same parsed articles before writing any index.
     if not preview:

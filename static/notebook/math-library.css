@@ -152,6 +152,28 @@ html body.notebook-app:has(.m-wiki) .w-front h1 {font:600 clamp(2.6rem,4.8vw,3.6
 .w-front h1 {display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
 .w-front h1 i {font-weight:500;font-style:italic;letter-spacing:-.045em;color:var(--accent)}
 .w-front h1 span {font:600 1.12rem/1.45 var(--serif);color:var(--ink-soft);letter-spacing:.035em}
+.w-reader-note{max-width:44em;color:var(--ink-soft);font:440 .925rem/1.7 var(--sans);overflow-wrap:anywhere}
+.w-reader-note p{margin:.52em 0 0}
+.w-reader-note :is(button,a){display:inline-flex;align-items:center;min-height:40px;font:580 .9rem/1.45 var(--sans);color:var(--accent);cursor:pointer}
+.w-reader-note button{background:none;border:0;padding:0}
+.w-reader-note [hidden]{display:none}
+.w-letter-actions{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:1.1em}
+.w-letter-actions details[open]{flex-basis:100%}
+.w-letter-actions summary{display:flex;align-items:center;width:fit-content;font:580 .9rem/1.45 var(--sans)}
+.w-letter-actions summary + p{margin-top:0}
+.m-library .w-reader-letter summary:hover{text-decoration:none}
+.w-reader-note :is(button,a):hover,.w-reader-letter summary:hover .w-letter-title{text-decoration:underline;text-underline-offset:.22em}
+.w-reader-letter{min-width:0;max-width:100%}
+.w-reader-letter summary{cursor:pointer;list-style:none;min-height:36px;padding-block:.45em}
+.w-reader-letter summary::-webkit-details-marker{display:none}
+.w-letter-title{display:inline-flex;align-items:center;gap:.2em;color:var(--accent);white-space:nowrap}
+.w-letter-title svg{width:1em;height:1em}
+.w-reader-letter[open] .w-letter-title svg{transform:rotate(180deg)}
+.m-entry .w-status-row:has(.w-reader-letter[open]){align-items:flex-start}
+.w-reader-letter[open] .w-reader-note{border-inline-start:2px solid var(--accent-line);padding-inline-start:1em;margin:.35rem 0 .75rem}
+@media(max-width:760px){
+  .w-reader-note :is(button,a),.w-reader-letter summary{min-height:44px}
+}
 .m-library .w-status-note {
   margin-top:10px;font:450 .84rem/1.55 var(--sans);color:var(--muted);
   display:flex;align-items:baseline;gap:7px;max-width:52em;
@@ -164,16 +186,9 @@ html body.notebook-app:has(.m-wiki) .w-front h1 {font:600 clamp(2.6rem,4.8vw,3.6
 .w-front nav a {display:inline-flex;align-items:center;gap:4px;min-height:30px;color:var(--muted)}
 .w-front nav a:hover {color:var(--accent)}
 .w-search-row {
-  display:flex;gap:12px;padding-block:9px;position:sticky;top:57px;z-index:5;
+  padding-block:9px;position:sticky;top:57px;z-index:5;
   background:var(--paper);margin-block:-9px 10px;
 }
-.m-wiki button.w-lookup {
-  display:inline-flex;flex:none;align-items:center;justify-content:center;gap:9px;
-  border-radius:9px;padding:0 16px;min-height:48px;background:var(--accent);color:var(--surface);
-  font:580 .93rem/1.4 var(--sans);
-}
-.m-wiki button.w-lookup:hover {background:var(--accent-deep);text-decoration:none}
-.w-lookup kbd {font:500 .75rem/1.3 var(--mono);border:1px solid currentColor;border-radius:4px;padding:2px 5px;margin-left:8px}
 .w-domains {
   scroll-margin-top:54px;
   display:flex;align-items:stretch;gap:clamp(16px,3vw,40px);flex-wrap:wrap;
@@ -224,7 +239,7 @@ html body.notebook-app:has(.m-wiki) .w-front h1 {font:600 clamp(2.6rem,4.8vw,3.6
 .w-fields a[aria-current] small {color:var(--fine)}
 
 .m-wiki .m-filter {
-  flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:48px;
+  min-width:0;display:flex;align-items:center;gap:10px;min-height:48px;
   padding:4px 14px;background:var(--surface);border:1px solid var(--rule-strong);
   border-radius:10px;scroll-margin-top:76px;position:relative;
 }
@@ -362,9 +377,13 @@ html[lang^=en] .m-entry .w-part[id=intro] {font-size:1.28rem;line-height:1.58}
 }
 .w-part:not(.w-def) h2::before {content:"";width:3px;height:1em;border-radius:2px;background:var(--fine);opacity:.8}
 html[lang^=en] .w-part h2 {font-size:.94rem;font-weight:620;text-transform:uppercase;letter-spacing:.06em;font-style:normal}
+.m-entry[data-section-headings] .w-part h2 {
+  text-transform:none;letter-spacing:normal;overflow-wrap:anywhere;text-wrap:balance;
+}
+.m-entry[data-section-headings] .w-part h2::before {flex:none}
 
 /* Distinct Definition Callout Card aligned with Banana Space & book theorem blocks */
-.w-part.w-def {
+.w-part.w-def,.w-part .w-named {
   margin-top:0;padding:16px 20px 18px;border-radius:11px;
   background:color-mix(in srgb,var(--accent) 4.2%,var(--surface));
   border:1px solid color-mix(in srgb,var(--accent) 18%,var(--rule-strong));
@@ -373,6 +392,22 @@ html[lang^=en] .w-part h2 {font-size:.94rem;font-weight:620;text-transform:upper
 .w-part.w-def h2 {
   color:var(--accent);font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;
 }
+.w-definition-links {
+  display:flex;flex-wrap:wrap;gap:0 1.1em;clear:both;
+  margin:0 0 .9em;font:530 .94rem/1.4 var(--sans)
+}
+.m-text .w-definition-links a {
+  display:inline-flex;align-items:center;min-height:40px;color:var(--accent);
+  text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--rule-strong)
+}
+.m-text .w-definition-links a:is(:hover,:focus-visible) {text-decoration-color:currentColor}
+.w-part .w-named {margin-block:1.35em .9em}
+/* The root scroll padding already clears the sticky masthead. */
+.m-entry .w-part:has(>.w-definition-links),.w-part .w-named {scroll-margin-top:1rem}
+.w-part .w-named:first-child {margin-top:0}
+.w-part .w-named:target {border-color:var(--accent)}
+.w-named h3 {margin:0 0 .5em;color:var(--accent);font:630 1.03rem/1.5 var(--sans)}
+.w-named>div {min-width:0}
 
 .m-library .w-list,.m-preview .w-list {margin:.72em 0;padding-left:1.38em;list-style:disc}
 .m-library .w-list.w-ol,.m-preview .w-list.w-ol {list-style:decimal;padding-left:1.52em}
@@ -380,6 +415,19 @@ html[lang^=en] .w-part h2 {font-size:.94rem;font-weight:620;text-transform:upper
 .m-library .w-list.w-ol li,.m-preview .w-list.w-ol li {list-style:decimal}
 .m-library .w-list li::marker,.m-preview .w-list li::marker {color:var(--accent);font-weight:600;font-variant-numeric:lining-nums}
 .m-entry .m-text strong,.m-preview strong {font-weight:640;color:var(--ink)}
+.m-entry .m-text p > .w-subhead {
+  display:block;margin-block-end:.24em;font-size:1.1em;line-height:1.46;
+  text-wrap:balance;break-after:avoid;
+}
+/* Start a new topic after prose, a formula or a figure. Section headings
+   and disclosure summaries already provide their own spacing. */
+.m-entry .w-part :is(p,.formula,.w-diagrams,.w-list,.w-def) + p:has(> .w-subhead) {
+  margin-block-start:1.5em;
+}
+
+.m-entry .formula mtable.w-tight-columns>mtr>mtd {padding-inline:.15em}
+.m-entry .formula mtable.w-tight-columns>mtr>mtd:first-child {padding-inline-start:0}
+.m-entry .formula mtable.w-tight-columns>mtr>mtd:last-child {padding-inline-end:0}
 
 .w-diagrams {margin:1em 0}
 .w-diagrams-pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;align-items:stretch}
@@ -470,14 +518,12 @@ html[lang^=en] .w-part h2 {font-size:.94rem;font-weight:620;text-transform:upper
   .w-search-row {position:static;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px 6px;margin:0 0 8px;padding:0}
   .w-search-row .m-filter {display:contents}
   .w-search-row .m-filter .m-query {
-    display:flex;grid-column:1/5;grid-row:1;gap:7px;background:var(--surface);
+    display:flex;grid-column:1/-1;grid-row:1;gap:7px;min-height:44px;background:var(--surface);
     border:1px solid var(--rule-strong);border-radius:8px;padding:1px 10px;min-width:0;
   }
   .w-search-row .m-query:focus-within {outline:2px solid var(--accent-line)}
   .w-search-row .m-query input {min-width:0;font-size:1rem}
   .w-search-row .m-query svg {width:16px;flex:none}
-  .w-search-row button.w-lookup {grid-row:1;grid-column:5/-1;min-height:44px;font-size:.86rem;padding-inline:5px}
-  .w-search-row .w-lookup kbd {display:none}
   .m-wiki .m-filter select[name=topic],.m-wiki .m-filter select[name=collection] {
     grid-column:span 3;position:static;width:100%;max-width:100%;height:auto;min-height:36px;
     padding:4px 6px;clip-path:none;opacity:1;pointer-events:auto;margin:0;
@@ -507,6 +553,11 @@ html[lang^=en] .w-part h2 {font-size:.94rem;font-weight:620;text-transform:upper
     padding:8px 0 10px;margin:0 0 18px;border-block:1px solid var(--rule);
   }
   .w-jumps::-webkit-scrollbar {display:none}
+  [data-section-headings] .w-jumps {flex-wrap:wrap;overflow:visible}
+  [data-section-headings] .w-jumps a {
+    max-width:100%;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;
+    border-radius:1rem;min-height:36px;
+  }
   .w-jumps:has(a[href="#characterization"]) {
     display:grid;grid-template-columns:repeat(3,auto);overflow-x:visible;
   }
@@ -545,8 +596,6 @@ html[lang^=en] .w-part h2 {font-size:.94rem;font-weight:620;text-transform:upper
   .w-feature-body {gap:2px}
   .w-feature button {min-height:28px}
   .w-feature .w-questions {font-size:.96rem;line-height:1.46}
-  .w-lookup .ui-icon {display:none}
-  .w-lookup .w-label-wide {display:none}
   .w-domains {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
   .w-domains a {min-height:44px;justify-content:space-between;font-size:.87rem;line-height:1.25}
   .w-domains a small {font-size:.77rem}
@@ -567,7 +616,8 @@ html[lang^=en] .w-part h2 {font-size:.94rem;font-weight:620;text-transform:upper
   .m-entry .w-title p {font-size:1.08rem}
   .m-entry .m-title .m-return {order:3;flex-basis:100%;min-height:30px}
   .m-entry .w-part[id=intro] {font-size:1.08rem;margin-bottom:18px;padding-bottom:16px}
-  .w-part.w-def {padding:13px 14px 15px;border-radius:10px}
+  .w-part.w-def,.w-part .w-named {padding:13px 14px 15px;border-radius:10px}
+  .w-definition-links {gap:0 1em;font-size:.87rem}
   /* A display below a list label can use the label's gutter. Keep the
      prose and numbering in place, and stay inside the definition card. */
   .m-entry .m-text .formula {padding-inline:.1em;max-inline-size:none}
@@ -605,7 +655,7 @@ html[lang^=en] .w-part h2 {font-size:.94rem;font-weight:620;text-transform:upper
   .notebook-app:has(.m-library) #reference-content .reference-open {min-height:44px}
 }
 @media print {
-  .w-feature,.w-fields,.w-search-row,.w-domains,.m-entry .m-title nav,.m-entry .w-end,.w-jumps {display:none}
+  .w-feature,.w-fields,.w-search-row,.w-domains,.m-entry .m-title nav,.m-entry .w-end,.w-jumps,.w-definition-links {display:none}
   .w-directory,.w-reading {display:block}
   .m-entry .w-margin {margin-top:24px;position:static}
   .m-entry .geo,.w-diagram {break-inside:avoid}

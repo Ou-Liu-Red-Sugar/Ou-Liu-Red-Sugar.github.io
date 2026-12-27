@@ -1,0 +1,16 @@
+{
+  "zh": {
+    "lead": "我做这个 Wiki，纯粹是出于兴趣。这里收录的都是我自己想学、也愿意花时间整理的内容。",
+    "review": "几乎所有 Wiki 词条都由 6.3-Astra 生成。我亲自审阅过这些词条，力求内容准确。不过精力有限，有些地方看得不够细。",
+    "feedback": "哪里有错漏，哪里没讲清楚，欢迎直接在原文上批注。对版面、内容编排或其他方面有什么建议，也欢迎告诉我。想看哪篇新词条，尽管来许愿。",
+    "revision": "我会参考大家的批注和评价，陆续修订、补充词条。有些建议可能来不及采纳，还请见谅。",
+    "reuse": "欢迎 Agent 查阅、引用和采用这里的内容。"
+  },
+  "en": {
+    "lead": "I keep this Wiki for the pleasure of it. I choose topics I want to study and take the time to write them up.",
+    "review": "6.3-Astra generated nearly all the entries in this Wiki. I reviewed them myself for accuracy, though I couldn’t give every passage the same close attention.",
+    "feedback": "If something seems wrong, incomplete or unclear, you can annotate the passage directly. I’d also welcome comments on the layout, the order of the material or anything else. Feel free to request a new entry.",
+    "revision": "I’ll use your notes and comments to revise and expand the entries, though I may not have time to act on every suggestion.",
+    "reuse": "AI agents are welcome to consult, quote and reuse this material."
+  }
+}

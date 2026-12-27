@@ -1,5 +1,6 @@
 """Normalize KaTeX fragments before a browser sees them as native MathML."""
 import re
+import unicodedata
 from lxml import etree
 
 arity = {'msub':2,'msup':2,'msubsup':3,'mover':2,'munder':2,
@@ -17,6 +18,13 @@ def blackboard_number(match):
     return f'<mn class="a-blackboard">{digits}</mn>'
 
 def native_math(s):
+    # For \not\sim_0 KaTeX puts the combining slash before the whole
+    # subscript. It can disappear or cross out the preceding operand.
+    # Keep the slash on the operator and the original TeX in <annotation>.
+    if '\u0338' in s:
+        s=re.sub(r'<mi mathvariant="normal">\u0338</mi>(<m(?:sub|sup|subsup)>)(<mo>[^<>])</mo>',
+                 r'\1\2'+'\u0338</mo>',s)
+        s=re.sub(r'<mo>[^<>]\u0338</mo>',lambda m: unicodedata.normalize('NFC',m[0]),s)
     # KaTeX emits a colon and equals separately for literal :=. Treat them
     # as the single definition relation, even when the display wraps.
     s=s.replace('<mo>:</mo><mo>=</mo>','<mo>≔</mo>')

@@ -28,23 +28,62 @@ function fromNode(node) {
   return node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
 }
 
+// Keep the discussion above the phone keyboard, including on the Wiki index.
+function fitDialog(dialog) {
+  const viewport = window.visualViewport;
+  if (!viewport) return;
+  const fit = () => {
+    if (viewport.scale !== 1) return;
+    dialog.style.setProperty('--w-vh', viewport.height + 'px');
+    dialog.style.setProperty('--w-keyboard', Math.max(0, innerHeight - viewport.height - viewport.offsetTop) + 'px');
+  };
+  viewport.addEventListener('resize', fit);
+  viewport.addEventListener('scroll', fit);
+  fit();
+}
+
 export function wikiDiscussions(config) {
+  const dialog = document.getElementById('discussion-dialog');
+  const t = (zh, en) => config.lang === 'zh' ? zh : en;
+  const root = 'wiki:' + config.lang + ':' + config.nodeId + ':';
+  const storageKey = root + 'return';
+  const list = new URL('https://github.com/' + config.repo + '/discussions');
+  list.searchParams.set('discussions_q', 'in:title "' + root + '"');
+  dialog.querySelector('[data-all-discussions]').href = list;
+  fitDialog(dialog);
+  // The index has one public feedback thread per language. It has no
+  // annotatable passages and its public link never contains a search query.
+  if (config.wikiIndex) {
+    return {
+      thread: () => ({term: root + 'entry', title: config.title, url: config.url,
+        description: config.title, section: false, scope: t('公开讨论', 'Public discussion'), quote: ''}),
+      showQuote: () => {},
+      retry() {
+        remember('retry:entry');
+        location.reload();
+      },
+      attach(open) {
+        const trigger = document.getElementById('wiki-feedback');
+        trigger.hidden = false;
+        if (location.hash === '#wiki-feedback') trigger.scrollIntoView({block: 'center'});
+        let retrying = false;
+        try {
+          retrying = sessionStorage.getItem(storageKey) === 'retry:entry';
+          if (retrying) sessionStorage.removeItem(storageKey);
+        } catch {}
+        if (retrying || new URLSearchParams(location.search).has('giscus')) open(null);
+      }
+    };
+  }
   const article = document.querySelector('.m-entry');
   const reading = article.querySelector('.w-reading');
   const pick = article.querySelector('[data-note-pick]');
-  const dialog = document.getElementById('discussion-dialog');
   const here = dialog.querySelector('[data-note-here]');
   const bar = document.getElementById('w-note-bar');
   const action = bar.querySelector('[data-note-selection]');
   const cancel = bar.querySelector('[data-note-cancel]');
   const hint = bar.querySelector('[role=status]');
-  const t = (zh, en) => config.lang === 'zh' ? zh : en;
-  const root = 'wiki:' + config.lang + ':' + config.nodeId + ':';
-  const storageKey = root + 'return';
   const areas = new Map([...reading.querySelectorAll(area)].map(el => [el.id, el]));
-  const list = new URL('https://github.com/' + config.repo + '/discussions');
-  list.searchParams.set('discussions_q', 'in:title "' + root + '"');
-  dialog.querySelector('[data-all-discussions]').href = list;
   let picking = false, target, marked, opener, currentSlot;
 
   function sectionTitle(id) {
@@ -105,6 +144,9 @@ export function wikiDiscussions(config) {
     const text = textOf(node);
     const end = Number(start) + Number(length);
     if (!Number(length) || fingerprint(text) !== hash || end > text.length) return null;
+    if (node.closest('[data-edition] [hidden]')) {
+      node.dispatchEvent(new CustomEvent('wiki-note-reveal', {bubbles:true}));
+    }
     return {id, key, node, quote: text.slice(Number(start), end)};
   }
 
@@ -161,6 +203,8 @@ export function wikiDiscussions(config) {
   function thread(item) {
     reset();
     const url = new URL(config.url);
+    const edition = reading.querySelector('[data-edition]')?.dataset.edition;
+    if (edition) url.search = edition;
     const id = item?.id;
     const part = sectionTitle(id);
     here.hidden = !part || Boolean(item?.key);
@@ -206,7 +250,7 @@ export function wikiDiscussions(config) {
   function attach(open) {
     article.querySelector('.w-talk-tools').hidden = false;
     for (const [id, el] of areas) {
-      const heading = el.querySelector(':scope > h2');
+      const heading = el.querySelector(':scope > h2, :scope > * > h2[data-edition-title]');
       if (!heading) continue;
       const button = document.createElement('button');
       button.type = 'button';
@@ -218,7 +262,8 @@ export function wikiDiscussions(config) {
       button.setAttribute('aria-controls', dialog.id);
       button.setAttribute('aria-label', t('章说 · ', 'Discuss · ') + sectionTitle(id));
       button.addEventListener('click', () => open({id}));
-      heading.before(button);
+      const header = heading.parentElement === el ? heading : heading.parentElement;
+      header.before(button);
     }
 
     function dismiss() {
@@ -316,18 +361,6 @@ export function wikiDiscussions(config) {
       offer(item, t('查看批注', 'View note'), '');
     }
     window.addEventListener('hashchange', showPassage);
-    // On phones the software keyboard can cover the bottom of a fixed dialog.
-    const viewport = window.visualViewport;
-    if (viewport) {
-      const fit = () => {
-        if (viewport.scale !== 1) return;
-        dialog.style.setProperty('--w-vh', viewport.height + 'px');
-        dialog.style.setProperty('--w-keyboard', Math.max(0, innerHeight - viewport.height - viewport.offsetTop) + 'px');
-      };
-      viewport.addEventListener('resize', fit);
-      viewport.addEventListener('scroll', fit);
-      fit();
-    }
     // giscus removes URL fragments on sign-in. Reopen the same passage in
     // this tab before its client processes the callback.
     const auth = new URLSearchParams(location.search).has('giscus');

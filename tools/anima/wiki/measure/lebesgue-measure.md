@@ -5,6 +5,7 @@ related = ["sigma-algebra-and-measurable-space", "measure-and-caratheodory-exten
 keywords = [
   "Lebesgue 外测度", "Lebesgue outer measure", "勒贝格测度", "零测集", "null set", "平移不变性",
   "Cantor 三分集", "Cantor set", "Vitali 不可测集", "Vitali set", "Haar 测度",
+  "Lebesgue 可测集", "Lebesgue measurable set", "Lebesgue σ-代数", "Lebesgue sigma-algebra",
 ]
 passages = [
   { url = "/learning/stochastic.pdf#page=19", order = 85 },
@@ -13,8 +14,8 @@ passages = [
 [[sources]]
 collection = "notes"
 url = "/learning/stochastic.pdf#page=19"
-zh = "随机过程与金融市场 PDF · 定义 1.24–1.26"
-en = "Stochastic Processes and Financial Markets PDF · Definitions 1.24–1.26"
+zh = "随机过程与金融市场 PDF · 定义 1.24–1.26（Lebesgue 外测度、可测集与测度）"
+en = "Stochastic Processes and Financial Markets PDF · Definitions 1.24–1.26 (Lebesgue outer measure, measurable sets and measure)"
 
 [[references]]
 author = "Terence Tao"
@@ -22,17 +23,26 @@ title = "245A, Notes 1: Lebesgue measure"
 url = "https://terrytao.wordpress.com/2010/09/09/245a-notes-1-lebesgue-measure/"
 lang = "en"
 locators = [{ locator = "Exercises 19–21" }]
+
+[[references]]
+author = "David Marker"
+title = "Descriptive Set Theory"
+url = "https://homepages.math.uic.edu/~marker/math512/dst.pdf"
+lang = "en"
+locators = [{ locator = "Borel codes, Definitions 7.1–7.2", page = 62 }, { locator = "Exercise 7.3", page = 63 }]
 +++
 
 # Lebesgue 测度
 
-Lebesgue 测度把区间的长度推广到更一般的集合。例如，有理数在 $[0,1)$ 中稠密。单看这个区间里的有理数，它们合起来有多长？
+Lebesgue 测度把区间的长度推广到更一般的集合。以 $[0,1)$ 中的有理数为例。每个非空开子区间里都有有理数，这些点合起来有多长？
 
 若用有限个有界区间盖住这些有理数，再给每个区间补上端点，就能盖住整个 $[0,1]$。这是因为有限个闭区间的并仍是闭集，包含这些有理数就得包含它们的闭包。补上端点不改变区间的长度，所以原来那些区间的总长至少是 $1$。
 
-如果允许用可列多个区间，就可以给每个有理数单独分配一小段。只要让各段的长度减小得足够快，总长就能任意小。
+如果允许用可列个区间，结果就不同了。把这些有理数排成一列，每个点用一个区间来盖。我们可以事先把总长定得任意小。第一个区间用去总长的一半，以后每个区间用去剩余长度的一半。
 
-在实直线上，用一列有界区间覆盖给定的集合，把这些区间的长度加起来。对所有这样的覆盖取总长的下确界，就得到这个集合的 **Lebesgue 外测度**。这样算会不会连区间本身的长度也低估了？换到平面上，用矩形的面积代替区间的长度，也会遇到同一个问题。
+给定实直线上的任意集合，用一列有界半开区间来覆盖它。对所有这样的覆盖取总长的下确界，就得到这个集合的 **Lebesgue 外测度**。若要覆盖的集合本身就是半开区间，这个下确界会不会比它的长度还小？
+
+平面上也有同样的问题。用一列矩形覆盖一个矩形，这列矩形的面积之和会不会小于原矩形的面积？在 $\mathbb R^d$ 中，我们用半开矩形和它们的体积来作同样的比较。
 
 ## 定义
 
@@ -80,25 +90,25 @@ $$
 I_n=[q_n,q_n+2^{-n}\varepsilon).
 $$
 
-每个 $q_n$ 都在 $I_n$ 里，且 $\sum_{n\ge1}|I_n|=\varepsilon$。由于 $\varepsilon$ 可以任意小，$\mathbb Q\cap[0,1)$ 的外测度为零。同样的办法适用于实直线上的任意可数集。
+每个 $q_n$ 都在 $I_n$ 里，且 $\sum_{n\ge1}|I_n|=\varepsilon$。无论 $\varepsilon$ 多小，都能这样选取一列区间，因此 $\mathbb Q\cap[0,1)$ 的外测度为零。这里仅用到这些点可以逐个列出，所以实直线上的任意可数集都有零外测度。
 
-外测度为零的集合 $A$ 一定可测。事实上，对任意 $E$，有 $\lambda_d^*(E\cap A)=0$。由单调性和次可加性，
+要说这些集合的测度为零，还须说明它们可测。一般地，若 $A\subseteq\mathbb R^d$ 的外测度为零，则对任意 $E\subseteq\mathbb R^d$ 都有 $\lambda_d^*(E\cap A)=0$。由单调性和次可加性，
 
 $$
 \lambda_d^*(E\setminus A)\le\lambda_d^*(E)
 \le 0+\lambda_d^*(E\setminus A).
 $$
 
-两端相等，所以 $A$ 满足可测性条件。零测集的任意子集也有零外测度，因而都可测。
+两端相等，所以 $A$ 满足可测性条件，且 $\lambda_d(A)=0$。这样的集合称为**零测集**。零测集的任意子集也有零外测度，因而都可测。
 
 实直线上的可数集都是零测集。反过来，零测集一定可数吗？
 
 **Cantor 三分集.** 从 $C_0=[0,1]$ 出发，每步把余下的每个闭区间三等分，去掉中间的开区间。记第 $n$ 步余下的集合为 $C_n$。
 
 ![四行线段分别表示单位区间和前三步留下的区间。各行依次有 1、2、4、8 段，右侧标出的总长依次为 1、2/3、4/9、8/27。](#fig-1)
-*虚线表示这一步去掉的中间三分之一。第 $n$ 步留下 $2^n$ 个闭区间，每个长 $3^{-n}$。*
+*虚线标出这一步去掉的中间三分之一，右侧的数是本行所留区间的总长。第 $n$ 步留下 $2^n$ 个闭区间，每个长 $3^{-n}$。*
 
-图中每一步都保留了上一步总长的 $2/3$。由下文的矩形测度公式，半开区间的测度就是它的长度。单点的测度为零，补上右端点不改变测度，所以图中的闭区间也可以按长度计算。
+图中留下的都是闭区间。由下文的矩形测度公式，半开区间的测度等于它的长度。补上右端点只添了一个零测集，所以闭区间的测度也等于它的长度。同一行的闭区间两两不交，因此 $C_n$ 的测度就是这些区间的总长 $(2/3)^n$。
 
 各步留下的集合递减，它们的交集 $C=\bigcap_{n\ge0}C_n$ 称为 **Cantor 三分集**。因为 $\lambda_1(C_0)=1<\infty$，由测度的从上连续性可得
 
@@ -106,19 +116,29 @@ $$
 \lambda_1(C)=\lim_{n\to\infty}(2/3)^n=0.
 $$
 
-要看 $C$ 有多少点，可以从图中第一行开始，每步选左边或右边的一段，再在选中的区间里继续选。这样得到的闭区间套的长度趋于零，恰好确定 $C$ 中的一点。反过来，左右两段互不相交，所以 $C$ 中的每个点也唯一确定了每步的选择。把左、右分别记成 $0,2$，就得到了该点只用这两个数字的三进制展开，例如 $1=(0.222\ldots)_3$。因此 $C$ 与所有无穷二元序列的集合等势，基数是 $\mathfrak c=2^{\aleph_0}$。
+那么 $C$ 中还剩下多少点？从图中第一行的 $[0,1]$ 开始，每步选左、右两段中的一段，再在选中的区间里继续选。所得闭区间套的长度趋于零，恰好确定 $C$ 中的一点。反过来，由于左右两段互不相交，$C$ 中的每个点也唯一确定了每步的选择。于是 $C$ 与所有无穷二元序列组成的集合等势，基数为 $\mathfrak c=2^{\aleph_0}$。
 
-$C$ 的每个子集都 Lebesgue 可测。它们也都是 Borel 集吗？可以比较这两类集合的基数。
+从所选区间的左端点还能读出这个点的三进制展开。第 $n$ 步若选左段，左端点不变。若选右段，左端点就向右移动 $2\cdot3^{-n}$。记两种选择分别为 $a_n=0$ 和 $a_n=2$。这些左端点的极限就是选出的点
+$$
+x=\sum_{n=1}^{\infty}a_n3^{-n}.
+$$
+例如，一直选右段就得到 $1=(0.222\ldots)_3$。
 
-实直线上，有理端点的开区间构成可数拓扑基。从这些基本开集出发，用一棵可数树记录取补和作可列并的过程。给一列这样的树添一个共同的根，就能记录可列并，取补也只需添一个节点。能这样记录的集合构成包含所有基本开集的 $\sigma$-代数，因而每个 Borel 集都有这样的记录。
+$C$ 是零测集，所以它的每个子集都 Lebesgue 可测。这些子集是否都是 Borel 集？$C$ 有 $2^{\mathfrak c}$ 个子集。要估计实直线上有多少个 Borel 集，可以用树来记录从基本开集出发构造它们的步骤。
 
-给节点编号后，连线可以用自然数对的集合表示，每个节点的标签可以从可数多个基本开集和两种运算中选取。这样的记录至多有 $\mathfrak c$ 种，而 $C$ 有 $2^{\mathfrak c}$ 个子集，所以其中有些子集不是 Borel 集。结合下文证明的 Borel 集的可测性，得到
+在实直线上，端点都是有理数的开区间构成可数基。取一棵至多有可数个节点的有根树，在每片叶子上标一个基本开集。其余节点有两种标记。标着“取补”的节点只有一个子节点，表示对这个子节点所代表的集合取补。标着“取并”的节点表示把各个子节点所代表的集合取并。我们要求从根出发沿子节点往下走，无论怎样选，最终都会到达叶子。各条路径的长度不必有共同的上限。
+
+每棵这样的树都能确定唯一的集合。要看这一点，可以考察以各个节点为根的子树。叶子所表示的集合已经给定。若某个节点的每个直接子节点都确定了唯一的集合，按该节点标明的运算就能确定它所表示的唯一集合。因此，若树根不能确定唯一的集合，就有一个直接子节点也不能。这样一直选下去，就会得到一条无穷分支，与要求矛盾。
+
+只用一个节点就能表示基本开集。要取补，就给原来的树添一个标着“取补”的新根。要取可列并，就把相应的树接在一个标着“取并”的新根下。新树的节点仍至多可数。从新根往下走一步就进入了原来的一棵树，所以新树也没有无穷分支。因此能这样表示的集合构成包含所有基本开集的 $\sigma$-代数，每个 Borel 集都有这样的表示。
+
+用自然数给节点编号，根的编号取 $0$。用父节点和子节点的编号记录一条边。标签也只有可数种，可以用节点编号和标签编号记录每处标记。这样，一棵树可以用两组自然数对来记录。由于自然数对只有可数多个，所有记录至多有 $\mathfrak c$ 种。由 Cantor 定理，$2^{\mathfrak c}>\mathfrak c$，所以 $C$ 的子集中有些不是 Borel 集。结合下文证明的 Borel 集的可测性，得到
 
 $$
 \mathcal B(\mathbb R)\subsetneq\mathcal L(\mathbb R).
 $$
 
-**Vitali 集.** Cantor 三分集的测度为零，所以它的每个子集都可测。换成单位区间，它的每个子集还都 Lebesgue 可测吗？在 $[0,1)$ 上规定
+**Vitali 集.** 刚才从 $C$ 的测度为零推出了它的每个子集都可测。若把 $C$ 换成单位区间，是否每个子集仍然可测？在 $[0,1)$ 上规定
 
 $$
 x\sim y\quad\Longleftrightarrow\quad x-y\in\mathbb Q.
@@ -126,7 +146,7 @@ $$
 
 用选择公理从每个等价类中取一点，组成集合 $V$。这样一来，对不同的有理数 $r$，平移集 $V+r$ 两两不交。若 $v+r=w+s$，其中 $v,w\in V$，$r,s\in\mathbb Q$，则 $v-w=s-r\in\mathbb Q$，于是 $v=w$，从而 $r=s$。
 
-另一方面，$[0,1)$ 中的每个点与它的代表元之差都属于 $D=\mathbb Q\cap(-1,1)$。因此
+令 $D=\mathbb Q\cap(-1,1)$。$[0,1)$ 中的每个点与它的代表元之差都属于 $D$，所以当 $r$ 遍历 $D$ 时，平移集 $V+r$ 就覆盖了 $[0,1)$。又因为 $V\subseteq[0,1)$，这些平移集都包含在 $[-1,2)$ 中。于是
 
 $$
 [0,1)\subseteq\bigsqcup_{r\in D}(V+r)\subseteq[-1,2).
@@ -159,9 +179,11 @@ $$
 
 用 $I$ 自己覆盖 $I$，就有 $\lambda_d(I)\le|I|$。要回答引言中的问题，还得说明所有可列覆盖的总体积都不小于 $|I|$。
 
-先看有限个矩形覆盖一个矩形的情形。沿各坐标轴，按原矩形和覆盖矩形的所有端点分割，得到一个有限网格。只要覆盖矩形与某个小块的内部相交，就包含小块的整个内部。每个小块的体积按边长之积计算。将各个覆盖矩形的体积相加时，原矩形中的每个小块就至少算了一次。这个比较与矩形是否包含各个面无关。
+先看有限个矩形覆盖一个矩形的情形。沿各坐标轴，按原矩形和覆盖矩形的所有端点分割，得到一个有限网格。只要覆盖矩形与某个小块的内部相交，就包含小块的整个内部。把每个矩形的边长写成各段长度之和，再展开边长的乘积，就得到各小块的体积之和。因此，将所有覆盖矩形的体积相加，原矩形中的每个小块就至少算了一次。这个比较与矩形是否包含各个面无关。
 
-为了把可列覆盖化成有限覆盖，取 $(I_n)\in\mathcal C(I)$。给定 $\varepsilon>0$，把 $I$ 缩成闭矩形 $K\subseteq I$，再把每个 $I_n$ 扩成开矩形 $U_n\supseteq I_n$，使
+现在考虑可列覆盖 $(I_n)\in\mathcal C(I)$。要用刚才的网格比较，我们希望先选出有限个矩形来覆盖 $I$。可是半开矩形 $I$ 不一定紧，覆盖它的 $I_n$ 也未必是开集，不能直接用紧性来选取有限子覆盖。
+
+为此，给定 $\varepsilon>0$，把 $I$ 缩成闭矩形 $K\subseteq I$，再把每个 $I_n$ 扩成开矩形 $U_n\supseteq I_n$。矩形体积是边长的乘积，所以只要各个面的移动足够小，就可以使
 
 $$
 \begin{aligned}
@@ -194,7 +216,11 @@ $$
 
 仍得 $\lambda_d(U\setminus E)<\varepsilon$。对 $E$ 的补集也这样做，把所得开集取补，就得到闭集 $F_\varepsilon\subseteq E$，满足 $\lambda_d(E\setminus F_\varepsilon)<\varepsilon$。
 
-取一列趋于零的误差，把相应的开集取交、闭集取并，便得到 $G_\delta$ 集 $G$ 和 $F_\sigma$ 集 $F$，满足
+对每个 $n\ge1$，取 $\varepsilon=1/n$，把从外面逼近 $E$ 的开集记作 $O_n$。令
+$$
+G=\bigcap_{n\ge1}O_n,\qquad F=\bigcup_{n\ge1}F_{1/n}.
+$$
+这样 $G$ 是 $G_\delta$ 集，$F$ 是 $F_\sigma$ 集。对每个 $n$，$G\setminus E$ 和 $E\setminus F$ 的测度都小于 $1/n$，所以
 
 $$
 F\subseteq E\subseteq G,\qquad\lambda_d(G\setminus F)=0.
@@ -219,7 +245,7 @@ $$
 \lambda_d^*(E+v)=\lambda_d^*(E).
 $$
 
-把可测性条件中的测试集也作相同的平移，可见可测集平移后仍可测，而且测度不变。
+若 $E$ 可测，要检验 $E+v$ 是否可测，只需把任意测试集先平移 $-v$，再用 $E$ 的可测性条件。由于平移不改变外测度，$E+v$ 也可测，而且与 $E$ 有相同的测度。
 
 若 $T\colon\mathbb R^d\to\mathbb R^d$ 是可逆线性映射，$E$ 是 Lebesgue 可测集，则 $T(E)$ 可测，且
 
@@ -229,7 +255,9 @@ $$
 
 先看 Borel 集。可逆线性映射是同胚，因而把 Borel 集映到 Borel 集。交换坐标不改变开矩形的体积，沿某一坐标轴伸缩则使体积乘以伸缩系数的绝对值。即使系数为负，开矩形的像也仍是开矩形。对变换及其逆变换各比较一次开矩形覆盖，就知道对 Borel 集也有相同的结论。
 
-再把一个坐标的倍数加到另一个坐标上。固定其余坐标后，沿后一坐标轴的截面只发生平移，长度不变。由 [[product-measure-and-fubini-tonelli|Tonelli 定理]]，把这些截面的长度积分就得到总体积，所以这种变换也保持体积。把 $T$ 分解为上述初等变换的复合，就得到行列式公式。特别地，正交变换保持体积。
+再把一个坐标的倍数加到另一个坐标上。例如在平面上，变换 $(x,y)\mapsto(x,y+cx)$ 在每条竖直线上只作平移，平移量是 $cx$。一般地，固定其余坐标后，沿被改变的坐标轴所取的截面也只发生平移，长度不变。由 [[product-measure-and-fubini-tonelli|Tonelli 定理]]，把这些截面的长度积分就得到总体积，所以这种变换也保持体积。
+
+每个可逆线性映射都是上述初等变换的复合。每做一次变换，集合的体积就乘以相应行列式的绝对值。由于行列式对复合满足乘法公式，就得到了 $T$ 的行列式公式。特别地，正交变换保持体积。
 
 行列式公式还说明，可逆线性映射把 Borel 零测集映到 Borel 零测集。一般的 Lebesgue 可测集 $E$ 可以像上面那样分成 Borel 集 $F$ 和零测集 $E\setminus F$。后一部分包含在 Borel 零测集 $G\setminus F$ 中，所以它的像仍是零测集。因此 $T(E)$ 可测，且行列式公式仍成立。
 
@@ -247,17 +275,19 @@ $$
 P_X(B)=\int_B f\,d\lambda_d.
 $$
 
-称这样的 $f$ 为 $X$ 的联合概率密度。取 $B=\mathbb R^d$ 可知 $f$ 的积分为 $1$。同一分布的任意两个密度几乎处处相等。
+称这样的 $f$ 为 $X$ 的联合概率密度。取 $B=\mathbb R^d$ 可知 $f$ 的积分为 $1$。若 $f$ 和 $g$ 是同一分布的密度，则 $f=g$ 在 Lebesgue 测度下几乎处处成立。
 
 # Lebesgue measure
 
-Lebesgue measure extends the notion of length beyond intervals. For instance, the rationals are dense in $[0,1)$. How much of the interval's length do they occupy?
+Lebesgue measure extends the notion of length beyond intervals. Consider the rationals in $[0,1)$. Every nonempty open subinterval contains some of these points. How much of the unit interval's length do they account for?
 
 Suppose we cover these rationals by finitely many bounded intervals. Adding the endpoints gives a finite union of closed intervals. This union is closed, so it contains the closure of the rationals in question, namely $[0,1]$. Since adding endpoints does not change the lengths, the original intervals must have total length at least $1$.
 
-With countably many intervals available, we can give each rational point its own interval. By making the lengths decrease fast enough, we can make their sum as small as we like.
+What changes if we allow countably many intervals? We can list the rationals in $[0,1)$ and cover each by its own interval. Choose any positive total length, however small. Give the first interval half of this length, the second half of what remains, and so on.
 
-For any set on the line, the infimum of the total lengths of its countable interval covers is its **Lebesgue outer measure**. Could this procedure underestimate the length of an interval itself? The same question arises in the plane when we replace intervals by rectangles and length by area.
+For any set on the line, consider all countable covers by bounded half-open intervals. The infimum of their total lengths is the **Lebesgue outer measure** of the set. If the set itself is a half-open interval, could this infimum be smaller than its length?
+
+The same question arises in the plane. Can a sequence of rectangles cover a rectangle if the sum of their areas is less than its area? In $\mathbb R^d$ we make the same comparison using half-open boxes and their volumes.
 
 ## Definition
 
@@ -305,25 +335,25 @@ $$
 I_n=[q_n,q_n+2^{-n}\varepsilon).
 $$
 
-Each $I_n$ contains $q_n$, and $\sum_{n\ge1}|I_n|=\varepsilon$. Since $\varepsilon$ can be arbitrarily small, these rationals form a set of outer measure zero. The same construction works for any countable set on the line.
+Each $I_n$ contains $q_n$, and $\sum_{n\ge1}|I_n|=\varepsilon$. We can choose such a cover for every $\varepsilon>0$, so the rationals in $[0,1)$ have outer measure zero. The argument uses only the fact that we can list the points. It works for any countable set on the line.
 
-Every set $A$ of outer measure zero is measurable. Indeed, for any $E$ we have $\lambda_d^*(E\cap A)=0$. Monotonicity and subadditivity give
+To conclude that these sets have measure zero, we still need to show that they are measurable. In general, if $A\subseteq\mathbb R^d$ has outer measure zero, then $\lambda_d^*(E\cap A)=0$ for every $E\subseteq\mathbb R^d$. Monotonicity and subadditivity give
 
 $$
 \lambda_d^*(E\setminus A)\le\lambda_d^*(E)
 \le 0+\lambda_d^*(E\setminus A).
 $$
 
-Equality holds throughout, so $A$ satisfies the measurability criterion. Every subset of a null set also has outer measure zero and is therefore measurable.
+Equality holds throughout, so $A$ satisfies the measurability criterion and $\lambda_d(A)=0$. Such a set is called a **null set**. Every subset of a null set also has outer measure zero and is therefore measurable.
 
 Every countable set on the line is a null set. Must every null set be countable?
 
 **The Cantor set.** Start with $C_0=[0,1]$ and remove the open middle third of each remaining interval at every step. Write $C_n$ for the set left after $n$ steps.
 
 ![Four rows show the unit interval and the first three stages of removal. They contain 1, 2, 4 and 8 intervals, respectively. The total lengths on the right are 1, 2/3, 4/9 and 8/27.](#fig-1)
-*Dashes mark the middle third removed at that step. At step $n$ there are $2^n$ closed intervals of length $3^{-n}$.*
+*Dashes mark the middle third removed at that step. The number on the right gives the total length of the remaining intervals. At step $n$ there are $2^n$ closed intervals of length $3^{-n}$.*
 
-At each step we retain two thirds of the previous total length. By the box formula proved below, a half-open interval has measure equal to its length. A singleton has measure zero, so adding the right endpoint leaves the measure unchanged. We can therefore use the lengths of the closed intervals in the figure.
+The intervals that remain after each step are closed. By the formula for boxes proved below, a half-open interval has measure equal to its length. Adding the right endpoint leaves the measure unchanged because a singleton has measure zero. The remaining intervals in each row are disjoint, so the measure of $C_n$ is their total length, $(2/3)^n$.
 
 The remaining sets decrease to their intersection $C=\bigcap_{n\ge0}C_n$, the **Cantor ternary set**. Since $\lambda_1(C_0)=1$, continuity from above gives
 
@@ -331,13 +361,23 @@ $$
 \lambda_1(C)=\lim_{n\to\infty}(2/3)^n=0.
 $$
 
-How many points remain in $C$? Starting in the top row, choose the left or right interval at each step and continue inside it. The resulting nested closed intervals have lengths tending to zero and determine a unique point of $C$. Conversely, the left and right intervals are disjoint, so each point of $C$ determines a unique sequence of choices. Writing $0$ for left and $2$ for right gives a ternary expansion using just these digits, as in $1=(0.222\ldots)_3$. Thus $C$ has as many points as there are infinite binary sequences, namely $\mathfrak c=2^{\aleph_0}$.
+How many points remain in $C$? Starting in the top row, choose the left or right interval at each step and continue inside it. The resulting nested closed intervals have lengths tending to zero and determine a unique point of $C$. Conversely, the two intervals at each step are disjoint, so each point of $C$ determines a unique sequence of choices. Thus $C$ has as many points as there are infinite binary sequences, namely $\mathfrak c=2^{\aleph_0}$.
 
-Every subset of $C$ is Lebesgue measurable. Are they all Borel sets? To answer this, compare the sizes of the two families.
+Tracking the left endpoints gives a ternary expansion of the point. At step $n$, choosing the left interval leaves the left endpoint unchanged. Choosing the right interval moves it to the right by $2\cdot3^{-n}$. Write $a_n=0$ for a left choice and $a_n=2$ for a right choice. The left endpoints converge to the chosen point
+$$
+x=\sum_{n=1}^{\infty}a_n3^{-n}.
+$$
+For example, always choosing the right interval gives $1=(0.222\ldots)_3$.
 
-The open intervals with rational endpoints form a countable base for the real line. Starting with basic open sets, we can record complements and countable unions in a countable tree. To record a countable union, attach the corresponding trees to a common root. A complement needs only one new node. The sets we can describe this way form a $\sigma$-algebra containing the base, so every Borel set has such a description.
+Since $C$ is a null set, all of its $2^{\mathfrak c}$ subsets are Lebesgue measurable. Are they all Borel? To bound the number of Borel sets on the line, we can use trees to record how they are built.
 
-Once we number the nodes, the edges form a set of pairs of natural numbers. Each node is labeled by a basic open set or one of the two operations. There are at most $\mathfrak c$ such records, whereas $C$ has $2^{\mathfrak c}$ subsets. Some subsets of $C$ are therefore not Borel. Since every Borel set is Lebesgue measurable, as shown below, we obtain
+The open intervals with rational endpoints form a countable base for the real line. Take a countable rooted tree and label each leaf with a basic open set. Each internal node carries one of two labels. A complement node takes the complement of the set at its only child. A union node takes the union of the sets at its children. We require that there be no infinite path starting at the root. The lengths of the paths from the root to the leaves need not have a common upper bound.
+
+Each such tree determines a unique set. To see why, consider the subtree rooted at each node. Every leaf specifies a set. If each immediate child of a node determines a unique set, the operation at that node determines a unique set as well. If the root failed to determine a unique set, the same would be true of at least one of its children. Continuing in this way would give an infinite branch, contrary to our assumption.
+
+A single node suffices to represent a basic open set. To take a complement, add a complement node as the new root. To take a countable union, attach the corresponding trees to a new union node. The new tree is still countable. A path from its root enters one of the original trees after a single step, so there is still no infinite branch. Thus the sets we can represent form a $\sigma$-algebra containing the base and hence include every Borel set.
+
+Number the nodes with natural numbers, assigning $0$ to the root. Each edge is determined by the numbers of a parent and a child. The possible labels also form a countable set. We can therefore record the edges and labels as sets of pairs of natural numbers. Since there are only countably many such pairs, there are at most $\mathfrak c$ descriptions. Cantor's theorem gives $2^{\mathfrak c}>\mathfrak c$, so some subsets of $C$ are not Borel. Since every Borel set is Lebesgue measurable, as shown below, we obtain
 
 $$
 \mathcal B(\mathbb R)\subsetneq\mathcal L(\mathbb R).
@@ -351,7 +391,7 @@ $$
 
 Use the axiom of choice to pick one representative from each equivalence class and call the resulting set $V$. Distinct rational translates of $V$ are disjoint. Indeed, if $v+r=w+s$ with $v,w\in V$ and $r,s\in\mathbb Q$, then $v-w=s-r\in\mathbb Q$, so $v=w$ and hence $r=s$.
 
-Every point of $[0,1)$ differs from its representative by an element of $D=\mathbb Q\cap(-1,1)$. Thus
+Let $D=\mathbb Q\cap(-1,1)$. Every point of $[0,1)$ differs from its representative by an element of $D$, so the translates $V+r$ with $r\in D$ cover $[0,1)$. Since $V\subseteq[0,1)$, each of these translates lies in $[-1,2)$. Thus
 
 $$
 [0,1)\subseteq\bigsqcup_{r\in D}(V+r)\subseteq[-1,2).
@@ -384,9 +424,11 @@ Taking the infimum over covers gives $\lambda_d^*(E)$ on the right. Subadditivit
 
 Covering $I$ by itself gives $\lambda_d(I)\le|I|$. To answer the question in the introduction, we must show that no countable cover of $I$ can have total volume less than $|I|$.
 
-First consider a finite cover of a box by boxes. In each coordinate, use all the endpoints of the original and covering boxes to form a finite grid. If a covering box meets the interior of a cell, it contains that entire interior. Each covering box has volume equal to the sum of the volumes of its cells, computed as products of side lengths. Adding over the covering boxes counts every cell of the original box at least once. This works whether or not the boxes include their faces.
+First consider a finite cover of a box by boxes. In each coordinate, use all the endpoints of the original and covering boxes to form a finite grid. If a covering box meets the interior of a cell, it contains that entire interior. Write each side length of a box as a sum of lengths of grid intervals. Expanding the product of these sums gives the sum of the volumes of the cells in the box. Adding over the covering boxes counts every cell of the original box at least once. This works whether or not the boxes include their faces.
 
-To reduce a countable cover to the finite case, take $(I_n)\in\mathcal C(I)$. Given $\varepsilon>0$, shrink $I$ to a closed box $K\subseteq I$ and enlarge each $I_n$ to an open box $U_n\supseteq I_n$ so that
+Now take a countable cover $(I_n)\in\mathcal C(I)$. To use the grid argument, we would like to extract a finite subcover. But $I$ need not be compact, and the covering boxes need not be open.
+
+Given $\varepsilon>0$, shrink $I$ to a closed box $K\subseteq I$ and enlarge each $I_n$ to an open box $U_n\supseteq I_n$. Since volume is a continuous function of the side lengths, we can make these changes small enough that
 
 $$
 \begin{aligned}
@@ -419,7 +461,11 @@ $$
 
 we still have $\lambda_d(U\setminus E)<\varepsilon$. Applying the same argument to the complement of $E$ and taking the complement of the resulting open set gives a closed set $F_\varepsilon\subseteq E$ with $\lambda_d(E\setminus F_\varepsilon)<\varepsilon$.
 
-As the error tends to zero along a sequence, intersect the open sets and take the union of the closed sets. This yields a $G_\delta$ set $G$ and an $F_\sigma$ set $F$ such that
+For each $n\ge1$ take $\varepsilon=1/n$ and write $O_n$ for the corresponding open set containing $E$. Set
+$$
+G=\bigcap_{n\ge1}O_n,\qquad F=\bigcup_{n\ge1}F_{1/n}.
+$$
+Then $G$ is a $G_\delta$ set and $F$ is an $F_\sigma$ set. Each of $G\setminus E$ and $E\setminus F$ has measure less than $1/n$ for every $n$, so
 
 $$
 F\subseteq E\subseteq G,\qquad\lambda_d(G\setminus F)=0.
@@ -444,7 +490,7 @@ $$
 \lambda_d^*(E+v)=\lambda_d^*(E).
 $$
 
-Translating the test sets in the Carathéodory criterion as well shows that translates of measurable sets are measurable and have the same measure.
+Suppose $E$ is measurable. To test $E+v$ for measurability, translate an arbitrary test set by $-v$ and apply the Carathéodory criterion for $E$. Since translation preserves outer measure, $E+v$ is measurable and has the same measure as $E$.
 
 If $T\colon\mathbb R^d\to\mathbb R^d$ is invertible and linear and $E$ is Lebesgue measurable, then $T(E)$ is measurable and
 
@@ -454,7 +500,9 @@ $$
 
 First consider Borel sets. An invertible linear map is a homeomorphism, so it sends Borel sets to Borel sets. Exchanging coordinates preserves the volume of an open box, and scaling one coordinate multiplies it by the absolute value of the scale factor. Even for a negative scale factor, the image of an open box is again an open box. Comparing covers by open boxes under each map and its inverse gives the same volume rules for Borel sets.
 
-Now add a multiple of one coordinate to another. With all other coordinates fixed, each section parallel to the latter axis is simply translated, so its length stays the same. By [[product-measure-and-fubini-tonelli|Tonelli's theorem]], integrating these lengths gives the volume, which is therefore unchanged. Factoring $T$ into these elementary transformations gives the determinant formula. In particular, orthogonal maps preserve volume.
+Now add a multiple of one coordinate to another. In the plane, for example, the shear $(x,y)\mapsto(x,y+cx)$ acts on each vertical line by translation through $cx$. In any dimension, fixing all coordinates except the one that changes gives a section that is merely translated. Its length stays the same. By [[product-measure-and-fubini-tonelli|Tonelli's theorem]], integrating the lengths of the sections gives the volume, so this transformation preserves volume.
+
+Every invertible linear map is a composition of these elementary transformations. At each step the volume is multiplied by the absolute value of the determinant of that step. Multiplicativity of the determinant gives the formula for $T$. In particular, orthogonal maps preserve volume.
 
 The formula also shows that $T$ sends Borel null sets to Borel null sets. By the completion result above, any Lebesgue measurable set $E$ is the union of a Borel set $F$ and a subset of a Borel null set. The image of this subset lies in a Borel null set, so $T(E)$ is measurable and the determinant formula still holds.
 
@@ -472,17 +520,17 @@ $$
 P_X(B)=\int_B f\,d\lambda_d.
 $$
 
-Such an $f$ is a joint probability density of $X$. Taking $B=\mathbb R^d$ shows that $f$ integrates to $1$. Any two densities of the same law agree almost everywhere.
+Such an $f$ is a joint probability density of $X$. Taking $B=\mathbb R^d$ shows that $f$ integrates to $1$. Any two densities of the same law agree $\lambda_d$-almost everywhere.
 
 # 图源 / Figure sources
 
 ```tikz fig-1
-\begin{tikzpicture}[x=0.19cm, y=0.92cm, line cap=butt, font=\small]
+\begin{tikzpicture}[x=0.17cm, y=0.82cm, line cap=butt, font=\large]
   \definecolor{sea}{HTML}{176455}
   \definecolor{rust}{HTML}{92351D}
   \foreach \i/\len in {0/1,1/{2/3},2/{4/9},3/{8/27}} {
     \node[left=4pt] at (0,-\i) {$C_{\i}$};
-    \node[right=5pt, text=sea] at (27,-\i) {$\lambda_1(C_{\i})=\len$};
+    \node[right=5pt, text=sea] at (27,-\i) {$\len$};
   }
   \tikzset{kept/.style={sea,line width=2.6pt},cut/.style={rust!65,densely dashed,line width=.75pt}}
   \draw[kept] (0,0) -- (27,0);

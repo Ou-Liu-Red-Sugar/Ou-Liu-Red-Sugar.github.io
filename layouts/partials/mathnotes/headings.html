@@ -1,6 +1,6 @@
 {{- /* Hugo's default TOC drops passthrough maths. Keep the existing anchors,
        with compact Unicode for headings used outside the typeset article. */ -}}
-{{- $short := dict "$K_0$" "K₀" "$K_1$" "K₁" "$S_\\bullet$" "S•" "$\\mathbb K$" "𝕂" "$K$" "K" "$BG$" "BG" "$\\tau$" "τ" "$\\sqrt{\\Delta t}$" "√Δt" -}}
+{{- $short := dict "$K_0$" "K₀" "$K_1$" "K₁" "$S_\\bullet$" "S•" "$\\mathbb K$" "𝕂" "$K$" "K" "$BG$" "BG" "$\\mathrm{THH}$" "THH" "$\\tau$" "τ" "$\\sqrt{\\Delta t}$" "√Δt" -}}
 {{- $headings := slice -}}
 {{- range findRESubmatch "(?s)<h([23]) id=\"([^\"]+)\"[^>]*>(.*?)</h[23]>" (string .Content) -}}
   {{- $title := index . 3 | plainify | htmlUnescape -}}

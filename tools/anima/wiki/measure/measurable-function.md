@@ -70,21 +70,23 @@ locators = [{ locator = "Theorem 12" }]
 
 # 可测函数与简单函数逼近
 
-设 $f$ 是实直线上的非负实值函数。把它的取值分成以下三档
+设 $f$ 是实直线上的非负实值函数。要用少数几个数来近似 $f$ 的值，可以把 $[0,\infty)$ 分成三档
 
 $$
 [0,1/2),\quad [1/2,1),\quad [1,\infty).
 $$
 
-在哪些点上，$f$ 的值落在中间一档？这些点组成的集合有多长？第一个问题问的是区间 $[1/2,1)$ 的原像
+把 $f(x)$ 换成它所在区间的左端点，得到的近似函数 $s$ 只可能取 $0,1/2,1$ 这三个值。
+
+在哪些点上 $s(x)=1/2$？恰好在 $f(x)$ 落入中间一档的那些点上。这些点组成的集合就是区间 $[1/2,1)$ 在 $f$ 下的原像
 
 $$
 A=f^{-1}([1/2,1)).
 $$
 
-要用 Lebesgue 测度回答第二个问题，$A$ 就得可测。现在假设 $f$ 是 Lebesgue 可测函数。这样，无论怎样用区间分档，各档的原像都可测。
+要用 Lebesgue 测度求 $A$ 的长度，$A$ 就得可测。若 $f$ 是 Lebesgue 可测函数，每个区间的原像都可测。于是 $s$ 的三个可能取值各有可测的原像。像 $s$ 这样只取有限多个值、每个值的原像都可测的函数，称为**简单函数**。
 
-把每个函数值换成所在那一档的左端点，所得函数的取值都在 $\{0,1/2,1\}$ 中。它恰好在 $A$ 上取 $1/2$，另外两档也各对应一个可测集。这样就得到一个**简单函数**。要让它更接近 $f$，可以把前两档分得更细，再把最后一档的起点往上移，给超过 $1$ 的值也分出几档。
+当 $f(x)<1$ 时，把前两档分得更细，可以让 $s(x)$ 更接近 $f(x)$。可是所有大于 $1$ 的函数值仍然只能用 $1$ 来近似。要把这些值也区分开来，还得把最后一档的起点往上移，在 $1$ 以上也分出几档。
 
 ## 定义
 
@@ -96,7 +98,9 @@ $$
 
 则称 $f$ 为**可测函数**或**可测映射**。
 
-当 $T$ 是实直线 $\mathbb R$ 或扩充实直线 $\overline{\mathbb R}=[-\infty,\infty]$ 时，通常取 $\mathcal G$ 为其 Borel $\sigma$-代数，此时也称 $f$ 为 **$\mathcal F$-可测函数**。若 $S=\mathbb R$，取 $\mathcal F=\mathcal B(\mathbb R)$ 或 $\mathcal F=\mathcal L(\mathbb R)$，就分别得到 Borel 可测函数和 Lebesgue 可测函数。
+当 $T$ 是实直线 $\mathbb R$ 或扩充实直线 $\overline{\mathbb R}=[-\infty,\infty]$ 时，通常取 $\mathcal G$ 为其 Borel $\sigma$-代数。此时也称 $f$ 为 **$\mathcal F$-可测函数**。
+
+若定义域也是实直线，取 $\mathcal F=\mathcal B(\mathbb R)$ 时称 $f$ 为 **Borel 可测函数**，取 $\mathcal F=\mathcal L(\mathbb R)$ 时称 $f$ 为 **Lebesgue 可测函数**。这两种说法都用取值空间中的 Borel 集来检验。
 
 只取有限多个值的实值可测函数称为**简单函数**。
 
@@ -108,7 +112,11 @@ $$
 \{f<a\}\in\mathcal F.
 $$
 
-若 $f$ 可测，每个区间 $[-\infty,a)$ 的原像自然都可测。反过来，原像运算与取补和作可列并可交换，所以原像属于 $\mathcal F$ 的那些集合构成 $\overline{\mathbb R}$ 上的 $\sigma$-代数。只要其中包含所有 $[-\infty,a)$，它就包含这些区间生成的整个 Borel $\sigma$-代数。
+若 $f$ 可测，每个区间 $[-\infty,a)$ 的原像自然都可测。反过来，考虑集合族
+$$
+\mathcal H=\{B\subseteq\overline{\mathbb R}:f^{-1}(B)\in\mathcal F\}.
+$$
+整个扩充实直线的原像是 $S$，取原像又与取补、作可列并这两种运算都可交换，所以 $\mathcal H$ 是 $\sigma$-代数。若它包含所有区间 $[-\infty,a)$，就包含这些区间生成的整个 Borel $\sigma$-代数。
 
 判据中的 $<$ 可以换成 $\le$。这是因为
 
@@ -119,7 +127,7 @@ $$
 \end{aligned}
 $$
 
-再取补就得到 $>$ 和 $\ge$ 的判据。例如，开头中间一档的原像就是
+再取补就得到 $>$ 和 $\ge$ 的判据。回到开头的例子，若 $f$ 可测，只用 $<$ 的判据就能看出中间一档的原像可测，因为
 
 $$
 A=\{f<1\}\setminus\{f<1/2\}.
@@ -146,21 +154,25 @@ $$
 
 在 $x=3/4$ 处，第一步只能取 $1/2$，第二步有了更细的刻度，就能取到 $3/4$。在 $x=3/2$ 处，原来的间距已经够细，但第一步的上限是 $1$。第二步提高了上限，才取到 $3/2$。
 
-图中每个台阶的高度都是一个近似值。对一般的 $f$，在哪些点上会取到近似值 $r$？若 $r\in D_n$ 且 $r<n$，就有
+图中每条横线段都标出了哪些点取同一个近似值。对一般的 $f$，在哪些点上会取到近似值 $r$？若 $r\in D_n$ 且 $r<n$，则下一档从 $r+2^{-n}$ 开始，所以
 
 $$
 \{s_n=r\}=f^{-1}([r,r+2^{-n})).
 $$
 
-最高一档对应的集合是 $\{s_n=n\}=\{f\ge n\}$，包括 $f$ 取 $+\infty$ 的点。各档的原像都可测，而任意 Borel 集在 $s_n$ 下的原像是其中有限个集合的并。因此 $s_n$ 是只取有限多个值的可测函数，也就是简单函数。
+最后一档从 $n$ 一直延伸到 $+\infty$，连 $f(x)=+\infty$ 的点也算在内，故
+$$
+\{s_n=n\}=\{f\ge n\}.
+$$
+各档的原像都可测，而任意 Borel 集在 $s_n$ 下的原像是其中有限个集合的并。因此 $s_n$ 是只取有限多个值的可测函数，也就是简单函数。
 
-因为 $D_n\subseteq D_{n+1}$，上一步选中的数在下一步仍可选，所以
+每次间距减半，上限增加 $1$，所以 $D_n\subseteq D_{n+1}$。上一步选中的数在下一步仍可选，取到的最大值就不会减小，即
 
 $$
 0\le s_n\le s_{n+1}\le f.
 $$
 
-若 $f(x)$ 有限，只要 $n>f(x)$ 就有
+若 $f(x)$ 有限，只要 $n>f(x)$，$f(x)$ 就落在宽为 $2^{-n}$ 的某一档里。用这一档的左端点作近似值，就有
 
 $$
 0\le f(x)-s_n(x)<2^{-n}.
@@ -186,7 +198,11 @@ $$
 s=\sum_{i=1}^m c_i\mathbf1_{E_i}.
 $$
 
-**运算与极限.** 实值可测函数 $f,g$ 组成可测映射 $x\mapsto(f(x),g(x))$，因为开矩形的原像是两个可测集的交，而开矩形生成平面的 Borel $\sigma$-代数。再复合连续函数可知，实系数线性组合 $af+bg$ 和乘积 $fg$ 都可测。同理，正部 $f^+=\max(f,0)$、负部 $f^-=\max(-f,0)$ 和绝对值 $|f|=f^++f^-$ 也都可测。
+**运算与极限.** 设 $f,g$ 是 $S$ 上的实值可测函数，记 $H(x)=(f(x),g(x))$。若 $U,V$ 是开区间，则
+$$
+H^{-1}(U\times V)=f^{-1}(U)\cap g^{-1}(V).
+$$
+右边是两个可测集的交。由于开矩形生成平面的 Borel $\sigma$-代数，$H$ 可测。将 $H$ 与连续函数复合，可知实系数线性组合 $af+bg$ 和乘积 $fg$ 都可测。同理，正部 $f^+=\max(f,0)$、负部 $f^-=\max(-f,0)$ 和绝对值 $|f|=f^++f^-$ 也都可测。
 
 对一列扩充实值可测函数 $f_n$，由
 
@@ -197,7 +213,7 @@ $$
 \end{aligned}
 $$
 
-可知逐点上确界和下确界都可测。对每一段尾列再用这个结论，就得到可测函数
+可知逐点上确界和下确界都可测。先对每个 $m$ 考虑从第 $m$ 项起的尾列，再对 $m$ 取下确界或上确界，就得到可测的上极限和下极限
 
 $$
 \begin{aligned}
@@ -220,7 +236,9 @@ $$
 \lambda_d(E\setminus K)<\varepsilon
 $$
 
-且 $f|_K$ 连续。这里说的是限制后的连续性。例如，$[0,1]$ 上有理数集的指示函数处处不连续，限制到无理数集的任意紧子集上却恒为零。
+且 $f|_K$ 连续。检验 $f|_K$ 在 $x\in K$ 处的连续性时，只需让自变量在 $K$ 中趋于 $x$。
+
+例如，$[0,1]$ 上有理数集的指示函数处处不连续。把这些有理数逐个用开区间盖住，使区间的总长小于 $\varepsilon$。从 $[0,1]$ 中删去这些开区间的并，剩下的是闭集，因而是紧集 $K$。删去的部分测度小于 $\varepsilon$，而 $K$ 只含无理数，指示函数在 $K$ 上恒为零。
 
 ## 关联
 
@@ -230,7 +248,13 @@ $$
 \int_U h\,d\nu=\int_S h\circ T\,d\mu.
 $$
 
-取 $h=\mathbf1_B$，其中 $B\in\mathcal G$，上式就是 $\nu(B)=\mu(T^{-1}(B))$。由简单函数的标准表示，对这些等式取系数非负的有限线性组合，就得到非负简单函数的情形。对于一般的非负可测函数 $h$，取非负简单函数 $s_n\uparrow h$，则 $s_n\circ T\uparrow h\circ T$。对等式两边分别用[[convergence-theorems-of-integration|单调收敛定理]]即可。
+先取 $h=\mathbf1_B$，其中 $B\in\mathcal G$。由于
+$$
+\mathbf1_B\circ T=\mathbf1_{T^{-1}(B)},
+$$
+换元公式就归结为 $\nu(B)=\mu(T^{-1}(B))$。对这些等式取系数非负的有限线性组合，由简单函数的标准表示就得到非负简单函数的情形。
+
+对于一般的非负可测函数 $h$，取非负简单函数 $s_n\uparrow h$，则 $s_n\circ T\uparrow h\circ T$。对等式两边分别用[[convergence-theorems-of-integration|单调收敛定理]]即可。
 
 若实值函数 $h$ 关于 $\nu$ 可积，把公式分别用于 $h^+$ 和 $h^-$，所得积分都有限。将两式相减，就得到 $h$ 的换元公式。
 
@@ -261,7 +285,13 @@ $$
 
 对一般的 $\sigma(X)$-可测实值函数 $Y$，用非负简单函数分别从下方逼近 $Y^+$ 和 $Y^-$，再逐项相减，得到一列逐点收敛到 $Y$ 的 $\sigma(X)$-可测简单函数 $s_n$。由刚才的结论，对每个 $n$ 都有 Borel 可测函数 $\varphi_n$ 使 $s_n=\varphi_n\circ X$。
 
-因此，对每个 $t\in X(\Omega)$，$\varphi_n(t)$ 都有有限极限。要在整个实直线上定义 $\varphi$，可以取 $\varphi_n$ 收敛到有限值的所有点组成的集合 $D$。由前面关于收敛点集的结论，$D$ 是 Borel 集。令
+给定 $t\in X(\Omega)$，取 $\omega$ 使 $X(\omega)=t$。于是
+$$
+\varphi_n(t)=s_n(\omega)\longrightarrow Y(\omega).
+$$
+这就给出了 $\varphi_n$ 在 $X(\Omega)$ 上的逐点极限。但这个像集未必是 Borel 集，若直接在像集外补零，所得函数未必 Borel 可测。
+
+记 $D$ 为 $\varphi_n$ 收敛到有限值的点集。刚才的计算表明 $X(\Omega)\subseteq D$，而前面关于收敛点集的结论保证 $D$ 是 Borel 集。令
 
 $$
 \varphi(t)=
@@ -271,7 +301,7 @@ $$
 \end{cases}
 $$
 
-在 $D$ 上，$\varphi$ 是 Borel 可测函数列的逐点极限，在 $D$ 外则恒为零。因此它在整个实直线上 Borel 可测。因为 $X(\Omega)\subseteq D$，对每个 $\omega$ 都有
+在 $D$ 上，$\varphi$ 是 Borel 可测函数列的逐点极限，在 $D$ 外则恒为零。因此它在整条实直线上 Borel 可测，且对每个 $\omega$ 都有
 
 $$
 \varphi(X(\omega))=\lim_n s_n(\omega)=Y(\omega).
@@ -291,7 +321,7 @@ $$
 A_{k,m}=\bigcup_{n\ge m}\{|f_n-f|\ge1/k\},
 $$
 
-这里各集合都取在 $S\setminus N$ 中。对每个 $x\in S\setminus N$，从某一项起误差就一直小于 $1/k$，所以 $A_{k,m}$ 随 $m$ 增大递减到空集。由 $\mu(S)<\infty$ 和测度的从上连续性，可取 $m_k$ 使
+这里各集合都取在 $S\setminus N$ 中。一个点属于 $A_{k,m}$，就表示从第 $m$ 项起至少还有一项的误差不小于 $1/k$。逐点收敛保证对每个点，从某一项起误差就一直小于 $1/k$，所以 $A_{k,m}$ 随 $m$ 增大递减到空集。由 $\mu(S)<\infty$ 和测度的从上连续性，可取 $m_k$ 使
 
 $$
 \mu(A_{k,m_k})<2^{-k}\varepsilon.
@@ -311,25 +341,36 @@ $$
 
 这些紧集互不相交，且每一块在 $K_n$ 中的补集是其余有限块的并，因而每一块在 $K_n$ 中又开又闭。函数 $s_n$ 在每一块上是常数，所以 $s_n|_{K_n}$ 连续。
 
-令 $K=\bigcap_{n\ge1}K_n$。这是紧集，由可列次可加性知 $\lambda_d(E\setminus K)<\varepsilon$。在 $K$ 上，每个 $s_n$ 都连续，又一致收敛到 $f$，因此 $f|_K$ 连续。
+令 $K=\bigcap_{n\ge1}K_n$。这是紧集，由可列次可加性知
+$$
+\begin{aligned}
+\lambda_d(E\setminus K)
+&\le \lambda_d(E\setminus A)\\
+&\quad+\sum_{n\ge1}\lambda_d(A\setminus K_n)\\
+&<\varepsilon.
+\end{aligned}
+$$
+在 $K$ 上，每个 $s_n$ 都连续。又因为 $K\subseteq A$，$s_n$ 在 $K$ 上仍一致收敛到 $f$，因此 $f|_K$ 连续。
 
 # measurable functions and simple-function approximation
 
-Let $f$ be a nonnegative real-valued function on the real line. Group its values into three intervals,
+Let $f$ be a nonnegative real-valued function on the real line. To approximate $f$ using just a few values, we can divide $[0,\infty)$ into three intervals
 
 $$
 [0,1/2),\quad [1/2,1),\quad [1,\infty).
 $$
 
-At which points does $f$ take a value in the middle interval? What is the length of this set of points? The first question asks for the preimage
+Replace $f(x)$ by the left endpoint of the interval containing it. The resulting function $s$ can take only the values $0,1/2,1$.
+
+Where does $s$ take the value $1/2$? Precisely where $f(x)$ lies in the middle interval, that is, on the preimage
 
 $$
 A=f^{-1}([1/2,1)).
 $$
 
-To answer the second question using Lebesgue measure, we need $A$ to be measurable. Suppose now that $f$ is Lebesgue measurable. Then every interval has a measurable preimage.
+To measure the length of $A$, we need $A$ to be Lebesgue measurable. If $f$ is Lebesgue measurable, each of the three intervals has a measurable preimage. Each possible value of $s$ is then taken on a measurable set. A function with this property and only finitely many values is called a **simple function**.
 
-Replace each value of $f$ by the left endpoint of its interval. The resulting function takes values in $\{0,1/2,1\}$. It takes the value $1/2$ precisely on $A$, and the other two intervals also have measurable preimages. This gives a **simple function**. To approximate $f$ more closely, we can subdivide the first two intervals and raise the cutoff, allowing more levels above $1$.
+Subdividing the first two intervals can improve the approximation below $1$, but every value above $1$ still gets replaced by $1$. To distinguish larger values as well, we can raise the cutoff and subdivide the interval between $1$ and the new cutoff.
 
 ## Definition
 
@@ -339,7 +380,9 @@ $$
 f^{-1}(B)\in\mathcal F.
 $$
 
-If $T$ is the real line $\mathbb R$ or the extended real line $\overline{\mathbb R}=[-\infty,\infty]$, we usually give it its Borel $\sigma$-algebra and call $f$ **$\mathcal F$-measurable**. For $S=\mathbb R$, the choices $\mathcal F=\mathcal B(\mathbb R)$ and $\mathcal F=\mathcal L(\mathbb R)$ give Borel and Lebesgue measurability, respectively.
+If $T$ is the real line $\mathbb R$ or the extended real line $\overline{\mathbb R}=[-\infty,\infty]$, we usually equip it with its Borel $\sigma$-algebra and call $f$ **$\mathcal F$-measurable**.
+
+When the domain is also the real line, we call $f$ **Borel measurable** if we take $\mathcal F=\mathcal B(\mathbb R)$ and **Lebesgue measurable** if we take $\mathcal F=\mathcal L(\mathbb R)$. In both cases we test preimages of Borel sets in the codomain.
 
 A **simple function** is a real-valued measurable function taking only finitely many distinct values.
 
@@ -351,7 +394,11 @@ $$
 \{f<a\}\in\mathcal F.
 $$
 
-If $f$ is measurable, every interval $[-\infty,a)$ has a measurable preimage. Conversely, the subsets of $\overline{\mathbb R}$ whose preimages lie in $\mathcal F$ form a $\sigma$-algebra because preimages commute with complements and countable unions. If this $\sigma$-algebra contains all the intervals $[-\infty,a)$, it contains the entire Borel $\sigma$-algebra they generate.
+If $f$ is measurable, every interval $[-\infty,a)$ has a measurable preimage. Conversely, consider
+$$
+\mathcal H=\{B\subseteq\overline{\mathbb R}:f^{-1}(B)\in\mathcal F\}.
+$$
+The preimage of the entire extended line is $S$, and preimages commute with complements and countable unions. Thus $\mathcal H$ is a $\sigma$-algebra. If it contains every interval $[-\infty,a)$, it contains the entire Borel $\sigma$-algebra they generate.
 
 We can replace $<$ by $\le$ because
 
@@ -362,7 +409,7 @@ $$
 \end{aligned}
 $$
 
-Taking complements gives the tests with $>$ and $\ge$. The middle interval in the introduction, for instance, has preimage
+Taking complements gives the tests with $>$ and $\ge$. In the opening example, if $f$ is measurable, the test with $<$ alone shows that the middle interval has a measurable preimage, since
 
 $$
 A=\{f<1\}\setminus\{f<1/2\}.
@@ -389,21 +436,25 @@ Take $f(x)=x$ on $[0,5/2]$. The first two steps show how the finer spacing and t
 
 At $x=3/4$, the first approximation gives $1/2$. The finer grid in the second step allows us to take $3/4$ itself. At $x=3/2$, the original spacing is already fine enough, but the first cutoff is $1$. Only after raising it can we take $3/2$.
 
-In the figure, each horizontal segment shows where the approximation takes a particular value. For a general $f$, which points give the value $r$? If $r\in D_n$ and $r<n$, then
+In the figure, each horizontal segment shows where the approximation takes a particular value. For a general $f$, where does $s_n$ take the value $r$? If $r\in D_n$ and $r<n$, the next level is $r+2^{-n}$, so
 
 $$
 \{s_n=r\}=f^{-1}([r,r+2^{-n})).
 $$
 
-The top level corresponds to $\{s_n=n\}=\{f\ge n\}$, which includes the points where $f=+\infty$. Each level set is measurable, and the preimage of any Borel set under $s_n$ is a union of finitely many of these level sets. Thus $s_n$ is measurable and takes only finitely many values, so it is a simple function.
+At the top level we include every point where $f(x)$ is at least $n$, even those where $f(x)=+\infty$. Thus
+$$
+\{s_n=n\}=\{f\ge n\}.
+$$
+Each level set is measurable, and the preimage of any Borel set under $s_n$ is a union of finitely many of these level sets. Thus $s_n$ is measurable and takes only finitely many values, so it is a simple function.
 
-Since $D_n\subseteq D_{n+1}$, the previous choice is still available at the next step. Thus
+At each step the spacing halves and the cutoff rises by $1$, so $D_n\subseteq D_{n+1}$. The previous choice is still available, so the maximum cannot decrease. Hence
 
 $$
 0\le s_n\le s_{n+1}\le f.
 $$
 
-When $f(x)$ is finite, every $n>f(x)$ gives
+If $f(x)$ is finite and $n>f(x)$, the interval containing $f(x)$ has width $2^{-n}$. Since $s_n(x)$ is its left endpoint,
 
 $$
 0\le f(x)-s_n(x)<2^{-n}.
@@ -429,7 +480,11 @@ $$
 s=\sum_{i=1}^m c_i\mathbf1_{E_i}.
 $$
 
-**Operations and limits.** For real-valued measurable functions $f,g$, the map $x\mapsto(f(x),g(x))$ is measurable. Indeed, the preimage of an open rectangle is the intersection of two measurable sets, and open rectangles generate the Borel $\sigma$-algebra of the plane. Composing with continuous functions shows that real linear combinations $af+bg$ and products $fg$ are measurable. The same holds for the positive part $f^+=\max(f,0)$, the negative part $f^-=\max(-f,0)$ and the absolute value $|f|=f^++f^-$.
+**Operations and limits.** For real-valued measurable functions $f,g$ on $S$, put $H(x)=(f(x),g(x))$. For open intervals $U,V$,
+$$
+H^{-1}(U\times V)=f^{-1}(U)\cap g^{-1}(V).
+$$
+The right-hand side is an intersection of measurable sets. Since open rectangles generate the Borel $\sigma$-algebra of the plane, $H$ is measurable. Composing $H$ with continuous functions shows that real linear combinations $af+bg$ and products $fg$ are measurable. The same holds for the positive part $f^+=\max(f,0)$, the negative part $f^-=\max(-f,0)$ and the absolute value $|f|=f^++f^-$.
 
 For a sequence of extended real-valued measurable functions $f_n$, the identities
 
@@ -463,7 +518,9 @@ $$
 \lambda_d(E\setminus K)<\varepsilon
 $$
 
-such that $f|_K$ is continuous. It is the restriction that matters here. For example, the indicator of the rationals in $[0,1]$ is discontinuous everywhere but is identically zero on every compact subset of the irrationals.
+such that $f|_K$ is continuous. To test continuity of the restriction at $x\in K$, we approach $x$ only through points of $K$.
+
+For example, the indicator of the rationals in $[0,1]$ is discontinuous everywhere. Cover these rationals by open intervals of total length less than $\varepsilon$. Removing their union leaves a closed subset $K$ of $[0,1]$, hence a compact set. We have discarded a set of measure less than $\varepsilon$, and the indicator is identically zero on $K$ because only irrationals remain.
 
 ## Connections
 
@@ -473,7 +530,13 @@ $$
 \int_U h\,d\nu=\int_S h\circ T\,d\mu.
 $$
 
-For $h=\mathbf1_B$ with $B\in\mathcal G$, this is just $\nu(B)=\mu(T^{-1}(B))$. Taking finite linear combinations with nonnegative coefficients gives the identity for nonnegative simple functions in canonical form. For general nonnegative measurable $h$, choose nonnegative simple functions $s_n\uparrow h$. Then $s_n\circ T\uparrow h\circ T$, so we can apply [[convergence-theorems-of-integration|monotone convergence]] on both sides.
+First take $h=\mathbf1_B$ with $B\in\mathcal G$. Since
+$$
+\mathbf1_B\circ T=\mathbf1_{T^{-1}(B)},
+$$
+the formula reduces to $\nu(B)=\mu(T^{-1}(B))$. Taking finite linear combinations with nonnegative coefficients gives the identity for nonnegative simple functions in canonical form.
+
+For general nonnegative measurable $h$, choose nonnegative simple functions $s_n\uparrow h$. Then $s_n\circ T\uparrow h\circ T$, so we can apply [[convergence-theorems-of-integration|monotone convergence]] on both sides.
 
 If $h$ is real-valued and integrable with respect to $\nu$, the formulas for $h^+$ and $h^-$ involve only finite integrals. Subtracting them gives the formula for $h$.
 
@@ -486,7 +549,7 @@ $$
 Then $Y$ is $\sigma(X)$-measurable if and only if there exists a Borel map $\varphi\colon\mathbb R\to\mathbb R$ such that $Y=\varphi\circ X$.
 
 ![The maps X and Y go from the sample space Ω to two copies of the real line. The dashed arrow φ goes from the line of X values to the line of Y values.](#fig-2)
-*The triangle commutes pointwise. This determines $\varphi$ only on $X(\Omega)$, but $\varphi$ must be Borel measurable on the entire line.*
+*Requiring the triangle to commute at every point determines $\varphi$ only on $X(\Omega)$. The lemma requires a Borel function on the entire line.*
 
 If such a $\varphi$ exists, every Borel set $B$ satisfies
 
@@ -504,7 +567,13 @@ This function is Borel measurable and satisfies $\varphi(X(\omega))=Y(\omega)$ f
 
 For a general real-valued, $\sigma(X)$-measurable function $Y$, approximate $Y^+$ and $Y^-$ separately from below by nonnegative simple functions. Subtracting the approximations term by term gives $\sigma(X)$-measurable simple functions $s_n$ converging pointwise to $Y$. By the result for simple functions, each $s_n$ has the form $\varphi_n\circ X$ for some Borel function $\varphi_n$.
 
-Hence $\varphi_n(t)$ converges to a finite limit at every $t\in X(\Omega)$. To define $\varphi$ on the entire real line, let $D$ be the set of all $t\in\mathbb R$ where $\varphi_n(t)$ has a finite limit. Our result on convergence sets shows that $D$ is Borel. Define
+For $t\in X(\Omega)$, choose $\omega$ with $X(\omega)=t$. Then
+$$
+\varphi_n(t)=s_n(\omega)\longrightarrow Y(\omega).
+$$
+This gives us a pointwise limit on $X(\Omega)$. But the range of $X$ need not be Borel, so extending this limit by zero outside the range need not give a Borel function.
+
+Instead, let $D$ be the set of all $t\in\mathbb R$ where $\varphi_n(t)$ has a finite limit. We have just seen that $X(\Omega)\subseteq D$, and our result on convergence sets shows that $D$ is Borel. Define
 
 $$
 \varphi(t)=
@@ -514,7 +583,7 @@ $$
 \end{cases}
 $$
 
-On $D$ the function $\varphi$ is a pointwise limit of Borel functions, and off $D$ it is constant. Thus it is Borel measurable on the entire real line. Since $X(\Omega)\subseteq D$, for every $\omega$ we have
+On $D$ the function $\varphi$ is a pointwise limit of Borel functions, and off $D$ it is constant. Thus it is Borel measurable on the entire real line, and for every $\omega$ we have
 
 $$
 \varphi(X(\omega))=\lim_n s_n(\omega)=Y(\omega).
@@ -534,7 +603,7 @@ $$
 A_{k,m}=\bigcup_{n\ge m}\{|f_n-f|\ge1/k\},
 $$
 
-where all the sets are taken in $S\setminus N$. At each point of $S\setminus N$, the error eventually stays below $1/k$, so $A_{k,m}$ decreases to the empty set as $m$ increases. Since $\mu(S)<\infty$, continuity from above gives an index $m_k$ with
+where all the sets are taken in $S\setminus N$. A point belongs to $A_{k,m}$ if its error is at least $1/k$ for some $n\ge m$. At each point the error eventually stays below $1/k$, so $A_{k,m}$ decreases to the empty set as $m$ increases. Since $\mu(S)<\infty$, continuity from above gives an index $m_k$ with
 
 $$
 \mu(A_{k,m_k})<2^{-k}\varepsilon.
@@ -554,24 +623,33 @@ $$
 
 These compact sets are disjoint. Each is both open and closed in $K_n$, since its relative complement is the union of the other finitely many compact sets. The function $s_n$ is constant on each piece and thus continuous on $K_n$.
 
-The intersection $K=\bigcap_{n\ge1}K_n$ is compact, and countable subadditivity gives $\lambda_d(E\setminus K)<\varepsilon$. On $K$ every $s_n$ is continuous, and uniform convergence implies that $f|_K$ is continuous.
+The intersection $K=\bigcap_{n\ge1}K_n$ is compact. By countable subadditivity,
+$$
+\begin{aligned}
+\lambda_d(E\setminus K)
+&\le \lambda_d(E\setminus A)\\
+&\quad+\sum_{n\ge1}\lambda_d(A\setminus K_n)\\
+&<\varepsilon.
+\end{aligned}
+$$
+Each $s_n$ is continuous on $K$. Since $K\subseteq A$, convergence is still uniform on $K$, so $f|_K$ is continuous.
 
 # 图源 / Figure sources
 
 ```tikz fig-1
-\begin{tikzpicture}[x=2.55cm,y=1.34cm,>=Stealth,font=\small]
+\begin{tikzpicture}[x=2.55cm,y=1.38cm,>=Stealth,font=\large]
   \definecolor{sea}{HTML}{176455}
   \definecolor{rust}{HTML}{92351D}
-  \tikzset{level line/.style={sea,line width=1.1pt,line cap=butt},guide/.style={rust!72,densely dashed,thin}}
-  \foreach \idx/\gap/\num/\pos in {1/0.5/1/0,2/0.25/7/-4.98} {
+  \tikzset{level line/.style={sea,line width=1.3pt,line cap=butt},guide/.style={rust!80,densely dashed,thin}}
+  \foreach \idx/\gap/\num/\pos in {1/0.5/1/0,2/0.25/7/-5.3} {
     \begin{scope}[yshift=\pos cm]
       \draw[->,black!70] (-.09,0) -- (2.77,0) node[right] {$x$};
       \draw[->,black!70] (0,-.06) -- (0,2.86);
-      \foreach \h in {1,2} {
-        \draw[black!16,dotted] (0,\h) -- (2.5,\h);
-        \node[left=2pt] at (0,\h) {$\h$};
-      }
+      \draw[black!16,dotted] (0,2) -- (2.5,2);
+      \node[left=2pt] at (0,2) {$2$};
       \ifnum\idx=1
+        \node[left=2pt] at (0,1) {$1$};
+        \draw[black!16,dotted] (0,1) -- (2.5,1);
         \node[left=2pt] at (0,.5) {$1/2$};
         \draw[black!28,dotted] (0,.5) -- (.5,.5);
       \else
@@ -592,12 +670,12 @@ The intersection $K=\bigcap_{n\ge1}K_n$ is compact, and countable subadditivity 
         \pgfmathsetmacro{\a}{\j*\gap}
         \pgfmathsetmacro{\b}{(\j+1)*\gap}
         \draw[level line] (\a,\a) -- (\b,\a);
-        \fill[sea] (\a,\a) circle[radius=1.45pt];
-        \draw[sea,fill=white,line width=.65pt] (\b,\a) circle[radius=1.4pt];
+        \fill[sea] (\a,\a) circle[radius=1.65pt];
+        \draw[sea,fill=white,line width=.75pt] (\b,\a) circle[radius=1.6pt];
       }
       \draw[level line] (\idx,\idx) -- (2.5,\idx) node[right=2.5pt] {$s_{\idx}$};
-      \fill[sea] (\idx,\idx) circle[radius=1.45pt];
-      \fill[sea] (2.5,\idx) circle[radius=1.45pt];
+      \fill[sea] (\idx,\idx) circle[radius=1.65pt];
+      \fill[sea] (2.5,\idx) circle[radius=1.65pt];
     \end{scope}
   }
 \end{tikzpicture}

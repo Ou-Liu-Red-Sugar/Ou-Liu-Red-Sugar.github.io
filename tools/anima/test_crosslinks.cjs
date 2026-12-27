@@ -93,7 +93,12 @@ async function previewMath(page) {
   const filtration = !!terms["filtration-and-stopping-time"];
   await lookup(page, filtration ? "filtration-and-stopping-time" : "lebesgue-integral");
   await preview.locator(".formula.a-measured").first().waitFor();
-  assert.ok((await preview.locator("annotation").allTextContents()).includes(filtration ? "s\\le t" : "(X,\\mathcal F,\\mu)"));
+  const annotations = await preview.locator(filtration ? '[data-definition="def-filtration"] annotation' : "annotation").allTextContents();
+  if (filtration) {
+    assert.ok(annotations.some(s => s.includes("s\\le t\\implies\\mathcal F_s\\subseteq\\mathcal F_t")));
+  } else {
+    assert.ok(annotations.includes("(X,\\mathcal F,\\mu)"));
+  }
   await page.locator("#reference-close").click();
   if (!terms["credit-spread-and-repo-funding"]) {
     assert.equal(await page.locator('[data-lookup-slug="credit-spread-and-repo-funding"]').count(), 0);
@@ -112,7 +117,13 @@ async function checkReturn(page, target, end = false) {
   }
   await page.locator(end ? ".w-end a" : ".m-return").click();
   await page.waitForURL(origin + target);
-  await page.evaluate(() => document.fonts.ready);
+  // Returning to a long note can start a second font load at the fragment.
+  // Let WebKit lay out that text before measuring the document width.
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    await document.fonts.ready;
+  });
   assert.equal(await page.evaluate(() => sessionStorage.getItem("wiki.return")), null);
   await layout(page);
 }
@@ -285,9 +296,62 @@ async function domainNavigation(page) {
   const firstLine = await page.locator("#intro p").first().evaluate(p => {
     const r = document.createRange();
     r.selectNodeContents(p);
-    return r.getClientRects()[0].width / p.getBoundingClientRect().width;
+    // A bold term or link at the start has its own fragment on this line.
+    const rects = [...r.getClientRects()].filter(box => box.width > 0);
+    const middle = (rects[0].top + rects[0].bottom) / 2;
+    const line = rects.filter(box => box.top <= middle && middle <= box.bottom);
+    const left = Math.min(...line.map(box => box.left));
+    const right = Math.max(...line.map(box => box.right));
+    return (right - left) / p.getBoundingClientRect().width;
   });
-  assert(firstLine > 0.9, "Early line break in Chinese introduction");
+  assert(firstLine > 0.9, "Early line break in Chinese introduction: " + firstLine);
+}
+
+async function sectionLanguage(page) {
+  // Two sections can share the viewport after jumping to a short last section.
+  const slug = terms["limit-order"]?.sectionHeadings ? "limit-order" : "roic";
+  await visit(page, "/zh/wiki/" + slug + "/#connections");
+  await page.locator(".m-library [data-copy]:visible").waitFor();
+  const toggle = page.locator(".masthead-language");
+  for (const lang of ["en", "zh"]) {
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator("#connections").evaluate(el => {
+      scrollBy({top:el.getBoundingClientRect().top - innerHeight*.38, behavior:"instant"});
+    });
+    // A locator click may scroll the sticky header's original box into view
+    // and move the selected section offscreen before the handler runs.
+    const box = await toggle.boundingBox();
+    const x = box.x + box.width / 2, y = box.y + box.height / 2;
+    assert(y > 0 && y < page.viewportSize().height);
+    if (page.viewportSize().width < 700) await page.touchscreen.tap(x, y);
+    else await page.mouse.click(x, y);
+    await page.waitForURL(url => url.pathname === "/" + lang + "/wiki/" + slug + "/");
+    await page.locator(".m-library [data-copy]:visible").waitFor();
+    assert.equal(new URL(page.url()).hash, "#connections", slug);
+  }
+}
+
+async function reportingBasis(page) {
+  // Check navigation itself. The click handler can change the URL
+  // after both language links have received the correct fragment.
+  for (const slug of ["balance-sheet", "income-statement"]) {
+    await visit(page, "/zh/wiki/" + slug + "/?basis=us");
+    const panel = page.locator('[data-statements] [data-standard="us"]');
+    await panel.waitFor();
+    const id = await panel.getAttribute("id");
+    await visit(page, "/zh/wiki/" + slug + "/#" + id);
+    for (const lang of ["en", "zh"]) {
+      const toggle = page.locator(".masthead-language");
+      if (page.viewportSize().width < 700) await toggle.tap();
+      else await toggle.click();
+      await page.waitForURL(url => url.pathname === "/" + lang + "/wiki/" + slug + "/");
+      await panel.waitFor();
+      const current = new URL(page.url());
+      assert.equal(current.hash, "#" + id, slug);
+      assert.equal(current.searchParams.get("basis"), "us", slug);
+      assert.equal(await page.locator("#rc-version").inputValue(), "us", slug);
+    }
+  }
 }
 
 async function directory(page) {
@@ -336,7 +400,7 @@ async function directory(page) {
     for (const width of [390, 1150]) {
       const page = await open(browser, width, errors);
       page.setDefaultNavigationTimeout(25000);
-      for (const test of [domainNavigation, directory, reading, inlineNote, fieldnotes, glossary, previewMath]) {
+      for (const test of [domainNavigation, directory, sectionLanguage, reportingBasis, reading, inlineNote, fieldnotes, glossary, previewMath]) {
         try {
           await test(page);
           console.log(wk ? "WebKit" : "Chromium", width, test.name, "OK");

@@ -83,9 +83,17 @@ async function check(browser, width, lang, errors) {
   const root = 'wiki:'+lang+':going-concern:';
   const feedback = page.locator('.m-title [data-discuss-entry]');
   const section = page.locator('[data-discussion-anchor=definition]');
-  await go('going-concern');
+  const goingConcern = origin+'/'+lang+'/wiki/going-concern/';
+  await page.goto(goingConcern+'?q=private-test');
   await feedback.waitFor();
   await fits(page);
+  const letter = page.locator('.m-title .w-reader-letter');
+  const summary = letter.locator('summary');
+  assert.equal(await letter.evaluate(d => d.open), false);
+  await click(summary);
+  assert.ok(await letter.locator('.w-reader-note').isVisible());
+  assert.match(await letter.innerText(), lang === "zh" ? /许愿/ : /request/i);
+  await click(summary);
   assert.equal(stub.requests, 0);
   const originalMeta = await page.evaluate(()=>document.querySelector('meta[name=description]')?.content);
   if (width < 700) await click(feedback);
@@ -100,7 +108,8 @@ async function check(browser, width, lang, errors) {
   assert.equal(boot.mapping,'specific');
   assert.equal(boot.strict,'1');
   assert.equal(boot.lang,lang==='zh'?'zh-CN':'en');
-  assert.equal(boot.backLink,origin+'/'+lang+'/wiki/going-concern/');
+  // The selected accounting basis belongs in the public URL, search terms do not.
+  assert.equal(boot.backLink,goingConcern+'?basis=cn');
   assert.equal(await page.evaluate(()=>document.querySelector('meta[name=description]')?.content),originalMeta);
   assert.equal(await page.locator(quote).isVisible(),false);
   await page.keyboard.press('Escape');
@@ -138,11 +147,14 @@ async function check(browser, width, lang, errors) {
   const note = await widget.evaluate(()=>window.active);
   assert.ok(note.description.endsWith('> '+selectedText));
   assert.ok(note.backLink.startsWith(boot.backLink+'#note-intro.'));
-  assert.equal(new URL(note.backLink).search,'');
+  assert.equal(new URL(note.backLink).search,'?basis=cn');
   await click(page.locator('[data-copy-discussion-link]'));
   assert.equal(await page.evaluate(()=>window.packet),note.backLink);
   await click(page.locator(close));
-  await page.goto(boot.backLink+'?giscus=FAKE-CALLBACK#discussion-thread');
+  const callback = new URL(boot.backLink);
+  callback.searchParams.set('giscus','FAKE-CALLBACK');
+  callback.hash = 'discussion-thread';
+  await page.goto(callback.href);
   await thread(page,term);
   await page.waitForFunction(()=>!location.search.includes('giscus'));
   assert.equal(await page.locator(quote).innerText(),selectedText);
@@ -182,6 +194,7 @@ async function check(browser, width, lang, errors) {
   await page.waitForFunction(()=>window.initialThread);
   assert.ok((await page.locator('#discussion-context math').count())>0);
   const math = await page.evaluate(()=>window.initialThread);
+  assert.equal(new URL(math.backLink).search,'');
   assert.equal(math.theme,'dark');
   assert.ok(math.description.includes('$'));
   assert.ok(!math.description.includes('<math'));
@@ -216,6 +229,56 @@ async function check(browser, width, lang, errors) {
   await page.goto(more);
   await page.locator('#more-1[open] .w-noted').waitFor();
   assert.ok(await page.locator(selection).isVisible());
+  // A local question and its selected accounting policy belong to the same passage.
+  const revenue = origin+'/'+lang+'/wiki/revenue-recognition/';
+  await page.goto(revenue+'?basis=us&shipping=fulfill#more-8');
+  await page.locator('#more-8[open]').waitFor();
+  await click(page.locator('[data-discussion-anchor=definition]'));
+  await thread(page, 'wiki:'+lang+':revenue-recognition:section:definition');
+  await click(page.locator(close));
+  await click(page.locator(pick));
+  await click(page.locator('#more-8 [data-mode=fulfill] p').first());
+  await page.locator(dialog+'[open]').waitFor();
+  await click(page.locator('[data-copy-discussion-link]'));
+  const usNote = new URL(await page.evaluate(()=>window.packet));
+  assert.equal(usNote.searchParams.get('basis'),'us');
+  assert.equal(usNote.searchParams.get('shipping'),'fulfill');
+  assert.ok(usNote.hash.startsWith('#note-definition.'));
+  // A locator recovered from a thread title has a fragment but no query.
+  for (const link of [usNote.href, revenue+usNote.hash]) {
+    await go('going-concern');
+    await page.goto(link);
+    await page.locator('#more-8[open] [data-mode=fulfill] .w-noted').waitFor();
+    await page.locator('[data-ask="8"][aria-expanded="true"]').waitFor();
+    assert.equal(await page.locator('#rc-version').inputValue(), 'us');
+    assert.equal(await page.locator('input[name=shipping]:checked').inputValue(), 'fulfill');
+  }
+  // Directory wishes have their own thread and a stable public link.
+  const home = origin+'/'+lang+'/wiki/';
+  const count = stub.requests;
+  await page.goto(home+'?domain=math&q=category');
+  const wish = page.locator('#wiki-feedback');
+  await wish.waitFor();
+  const homeLetter = page.locator('.w-front .w-reader-letter');
+  assert.equal(await homeLetter.evaluate(d => d.open),false);
+  await click(homeLetter.locator('summary'));
+  assert.match(await homeLetter.innerText(),lang === 'zh' ? /许愿/ : /request/i);
+  await click(homeLetter.locator('summary'));
+  assert.equal(stub.requests,count);
+  const indexThread='wiki:'+lang+':index:entry';
+  await click(wish);
+  await thread(page,indexThread);
+  assert.equal(await page.locator('[data-note-here]').count(),0);
+  assert.match(await page.locator('#w-public-note').textContent(),/GitHub/);
+  await click(page.locator('[data-copy-discussion-link]'));
+  const publicLink = home+'#wiki-feedback';
+  assert.equal(await page.evaluate(()=>window.packet),publicLink);
+  assert.equal(await page.evaluate(()=>window.initialThread.backLink),publicLink);
+  await click(page.locator(close));
+  assert.equal(await page.locator('.m-query input').inputValue(),'category');
+  await page.goto(home+'?giscus=test-only');
+  await thread(page,indexThread);
+  assert.ok(!(await page.locator('.masthead-language').getAttribute('href')).includes('giscus'));
   await page.context().close();
   console.log(browser.browserType().name(), lang, width, 'feedback, note, formula, diagram, auth, offline, deep link OK');
 }

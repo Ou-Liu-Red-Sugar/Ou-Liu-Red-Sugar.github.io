@@ -2,7 +2,8 @@
 order = 6
 catalog_order = 360
 related = ["kahler-differentials", "tangent-space", "dual-numbers", "square-zero-extension"]
-tags = ["G3VM", "GKSG"]
+keywords = ["万有导子", "泛导子", "universal derivation", "Leibniz 法则", "Leibniz rule"]
+tags = ["G3VM", "GKSG", "GYW6"]
 +++
 
 # 导子
@@ -16,7 +17,7 @@ $$
 (fg)'=fg'+gf'.
 $$
 
-右边只需把 $g'$ 和 $f'$ 分别与 $f$ 和 $g$ 相乘，两个导数不必彼此相乘。因此即使导数取值于模，这条乘积法则仍然有意义。
+右边只用到两种运算，一是把导数与多项式相乘，二是把所得的两项相加。两种运算在 $R[t]$-模里都有。既然不必把两个导数相乘，就可以让导数取值于模。
 
 ## 定义
 
@@ -28,13 +29,15 @@ $$
 
 ## 例子
 
-**多项式环.** 在 $R[t]$ 上给定 $D(t)=m$，反复用乘积法则就得到 $D(t^j)=jt^{j-1}m$，其中 $j\ge 1$。同理，在 $A=R[t_1,\ldots,t_n]$ 上任取 $m_1,\ldots,m_n\in M$，都有唯一的导子满足 $D(t_i)=m_i$，即
+**多项式环.** 在 $R[t]$ 上，若 $D(t)=m$，反复用乘积法则就得到 $D(t^j)=jt^{j-1}m$，其中 $j\ge1$。对几个变元的单项式，逐个因子用同一法则，再由 $R$-线性就能算出任意多项式的导数。
+
+具体来说，设 $A=R[t_1,\ldots,t_n]$，$M$ 是 $A$-模。若 $D(t_i)=m_i$，则
 $$
 D(f)=\sum_{i=1}^n\frac{\partial f}{\partial t_i}\,m_i.
 $$
-这里每一项都满足乘积法则，所以这个公式确实给出导子。
+反过来，任取 $m_1,\ldots,m_n\in M$，右边的每一项都满足乘积法则。因此任意指定各变元的像，就得到唯一的 $R$-导子。
 
-**对偶数环.** 若再加上关系 $t^2=0$，还能任意选择 $D(t)$ 吗？设 $k$ 是域，$A=k[t]/(t^2)$。从 $k[t]$ 到 $A$-模 $M$ 的 $k$-导子要经由 $A$ 分解，就要在理想 $(t^2)$ 上为零。由 $D(ft^2)=fD(t^2)+t^2D(f)$，这恰好要求
+**对偶数环.** 若再加上关系 $t^2=0$，还能任意选择 $D(t)$ 吗？设 $k$ 是域，$A=k[t]/(t^2)$，$M$ 是 $A$-模。从 $k[t]$ 到 $M$ 的 $k$-导子能经由 $A$ 分解，当且仅当它在理想 $(t^2)$ 上为零。由于 $t^2$ 在 $M$ 上作用为零，乘积法则给出 $D(ft^2)=fD(t^2)$。因此只需检验
 $$
 0=D(t^2)=2tm,\qquad m=D(t).
 $$
@@ -51,47 +54,53 @@ $$
 
 **常数与纯量乘法.** 取 $a=b=1$ 得 $D(1)=2D(1)$，故 $D(1)=0$。再由 $R$-线性得 $D(r\cdot1_A)=0$。导子之和仍是导子，对 $c\in A$，$(cD)(a)=cD(a)$ 也满足乘积法则。因而 $\operatorname{Der}_R(A,M)$ 是 $\operatorname{Hom}_R(A,M)$ 的 $A$-子模。
 
-**万有导子.** [[kahler-differentials|Kähler 微分模]] $\Omega_{A/R}$ 配有导子 $d\colon A\to\Omega_{A/R}$，与 $d$ 复合给出自然同构
+**万有导子.** [[kahler-differentials|Kähler 微分模]] $\Omega_{A/R}$ 配有 $R$-导子 $\mathrm{d}\colon A\to\Omega_{A/R}$。每个 $R$-导子 $D\colon A\to M$ 都唯一地写成 $D=u\circ \mathrm{d}$，其中 $u$ 是 $A$-线性映射。这样得到自然同构
 $$
 \operatorname{Hom}_A(\Omega_{A/R},M)\xrightarrow{\sim}\operatorname{Der}_R(A,M).
 $$
 因此 $\operatorname{Der}_R(A,-)$ 保持所有小极限，特别地，它是左正合函子。
 
-**局部化.** 设 $S\subseteq A$ 是乘性子集，$M$ 是 $S^{-1}A$-模。每个 $D\in\operatorname{Der}_R(A,M)$ 都唯一地延拓到 $S^{-1}A$。对 $s\cdot(a/s)=a$ 用乘积法则，就得到延拓的公式
-$$
-\widetilde D(a/s)=\frac{sD(a)-aD(s)}{s^2}.
-$$
+**提升到分裂平方为零扩张.** 引言中，代入 $t+\varepsilon$ 给出了一个环同态。模去 $\varepsilon$ 后，得到的恰是 $R[t]$ 上的恒等映射。若把恒等映射换成任意 $R$-代数同态 $f\colon A\to B$，可以怎样作同样的提升？
 
-**提升到分裂平方为零扩张.** 给定交换 $R$-代数之间的同态 $f\colon A\to B$ 和 $B$-模 $M$，经由 $f$ 把 $M$ 看成 $A$-模。仿照对偶数的乘法，在 $B\oplus M$ 中规定
+设 $M$ 是 $B$-模，经由 $f$ 把它看作 $A$-模。仿照对偶数的乘法，在 $B\oplus M$ 中规定
 $$
 (b,m)(b',m')=(bb',bm'+b'm).
 $$
-两个来自 $M$ 的元素相乘得零。沿 $b\mapsto(b,0)$ 赋予 $B\oplus M$ 以 $B$-代数结构，便得到 $B$ 的[[square-zero-extension|分裂平方为零扩张]]。
+两个来自 $M$ 的元素相乘得零。映射 $b\mapsto(b,0)$ 赋予 $B\oplus M$ 以 $B$-代数结构，投影 $\mathrm{pr}_1$ 就给出 $B$ 的[[square-zero-extension|分裂平方为零扩张]]。哪些 $R$-代数同态与这个投影复合后等于 $f$？
 
 ![虚线同态 (f, D) 与投影的复合等于从 A 到 B 的同态 f。](#fig-1)
 *沿投影 $\mathrm{pr}_1$ 提升 $f$ 时，第一分量已经指定，第二分量 $D$ 待定。*
 
-图中的提升必有形式 $a\mapsto(f(a),D(a))$。它保持乘法恰好要求
+先取 $R$-线性映射 $D\colon A\to M$。映射 $a\mapsto(f(a),D(a))$ 保持乘法恰好要求
 $$
 D(ab)=f(a)D(b)+f(b)D(a).
 $$
-所以 $f$ 的 $R$-代数提升与从 $A$ 到 $M$ 的 $R$-导子一一对应。特别地，取 $M=B$ 就得到引言中的[[dual-numbers|对偶数环]]。
+这正是 $R$-导子的条件。由于它还蕴含 $D(1)=0$，所得映射也保持单位元。因此 $f$ 的提升与从 $A$ 到 $M$ 的 $R$-导子一一对应。
 
-**二阶提升.** 再保留 $\varepsilon^2$ 项，两个一次项的乘积就不能省了。若 $f+\varepsilon D_1+\varepsilon^2D_2$ 是到 $B[\varepsilon]/(\varepsilon^3)$ 的 $R$-代数同态，比较乘积的二次项可得
+**局部化.** 设 $S\subseteq A$ 是乘性子集，$B=S^{-1}A$，$M$ 是 $B$-模。取 $f$ 为[[ring-localization|局部化]]同态。给定 $D\in\operatorname{Der}_R(A,M)$，对应的提升把每个 $s\in S$ 送到可逆元，因为
+$$
+(s/1,D(s))^{-1}=(s^{-1},-s^{-2}D(s)).
+$$
+由局部化的泛性质，这个提升唯一地延拓为 $B\to B\oplus M$。与投影复合后得到 $B$ 的恒等映射，所以第二分量就是 $D$ 到 $B$ 的唯一延拓。用上式中的逆元计算 $a/s$ 的像，得到
+$$
+\widetilde D(a/s)=\frac{sD(a)-aD(s)}{s^2}.
+$$
+
+**二阶提升.** 回到任意 $R$-代数同态 $f\colon A\to B$，这次取 $M=B$。此时 $B\oplus M$ 就是[[dual-numbers|对偶数环]] $B[\varepsilon]/(\varepsilon^2)$。若把它换成 $B[\varepsilon]/(\varepsilon^3)$，两个一次项的乘积就不能再省略。若 $f+\varepsilon D_1+\varepsilon^2D_2$ 是从 $A$ 到这个环的 $R$-代数同态，比较乘积的二次项可得
 $$
 \begin{aligned}D_2(ab)&=f(a)D_2(b)+f(b)D_2(a)\\&\quad+D_1(a)D_1(b).\end{aligned}
 $$
-对 $A=k[t]/(t^2)$，$t\mapsto\varepsilon$ 给出到 $k[\varepsilon]/(\varepsilon^2)$ 的同态，却无法提升到二阶。因为无论 $c\in k$ 怎样取，模 $\varepsilon^3$ 都有
+一阶提升未必能延续到二阶。例如取 $A=k[t]/(t^2)$，其中 $k$ 是域。令 $t\mapsto\varepsilon$ 得到同态 $A\to k[\varepsilon]/(\varepsilon^2)$。若能提升到二阶，$t$ 的像就应当是某个平方为零的 $\varepsilon+c\varepsilon^2$。但无论 $c\in k$ 怎样取，模 $\varepsilon^3$ 都有
 $$
 (\varepsilon+c\varepsilon^2)^2=\varepsilon^2\ne0.
 $$
 
 ## 关联
 
-**相对切空间.** 设 $X=\operatorname{Spec}A$ 是域 $k$ 上的仿射概形，$x$ 是其一点，记 $K=\kappa(x)$。取 $B=M=K$，把 $A\to K$ 提升到 $E=K[\varepsilon]/(\varepsilon^2)$。取谱后得到下图。
+**相对切空间.** 设 $X=\operatorname{Spec}A$ 是域 $k$ 上的仿射概形，$x$ 是其一点，记 $K=\kappa(x)$。在第一个图中取 $R=k$，$B=M=K$，$f\colon A\to K$ 为点 $x$ 对应的同态。它的提升取值于 $E=K[\varepsilon]/(\varepsilon^2)$。取谱后，箭头反向，提升便给出点 $x$ 的延拓 $v$。
 
 ![剩余域的谱嵌入对偶数环的谱，后者到 X 的虚线态射限制到前者等于 x。](#fig-2)
-*取谱使箭头反向。沿 $\varepsilon\mapsto0$ 诱导的闭浸入 $j$ 限制虚线所示的 $k$-态射 $v$，得到给定的点 $x$。*
+*闭浸入 $j$ 由 $\varepsilon\mapsto0$ 诱导。沿 $j$ 限制虚线所示的 $k$-态射 $v$，得到给定的点 $x$。*
 
 这样的延拓构成[[tangent-space|相对切空间]]
 $$
@@ -112,7 +121,7 @@ $$
 (fg)'=fg'+gf'.
 $$
 
-Each derivative on the right is multiplied by a polynomial. We never need to multiply the derivatives together, so the product rule still makes sense for derivatives taking values in a module.
+On the right we multiply each derivative by a polynomial and add the results. Both operations make sense in an $R[t]$-module. Since we never multiply two derivatives together, the product rule makes sense even for module-valued derivatives.
 
 ## Definition
 
@@ -124,13 +133,15 @@ for all $a,b\in A$. Write $\operatorname{Der}_R(A,M)$ for the set of these deriv
 
 ## Examples
 
-**Polynomial rings.** On $R[t]$, once $D(t)=m$ is fixed, repeated use of the product rule gives $D(t^j)=jt^{j-1}m$ for $j\ge 1$. Likewise, for $A=R[t_1,\ldots,t_n]$, any $m_1,\ldots,m_n\in M$ determine a unique derivation with $D(t_i)=m_i$, given by
+**Polynomial rings.** On $R[t]$, once $D(t)=m$ is fixed, repeated use of the product rule gives $D(t^j)=jt^{j-1}m$ for $j\ge 1$. Applying the rule to each factor of a monomial in several variables and using $R$-linearity then determines the derivative of every polynomial.
+
+Explicitly, let $A=R[t_1,\ldots,t_n]$ and let $M$ be an $A$-module. If $D(t_i)=m_i$, then
 $$
 D(f)=\sum_{i=1}^n\frac{\partial f}{\partial t_i}\,m_i.
 $$
-Each summand satisfies the product rule, so this formula does give a derivation.
+Conversely, for any $m_1,\ldots,m_n\in M$, each summand satisfies the product rule. Thus any choice of images for the variables determines a unique $R$-derivation.
 
-**Dual numbers.** Can we still choose $D(t)$ freely after imposing $t^2=0$? Let $k$ be a field and put $A=k[t]/(t^2)$. A $k$-derivation from $k[t]$ to an $A$-module $M$ factors through $A$ exactly when it vanishes on the ideal $(t^2)$. By $D(ft^2)=fD(t^2)+t^2D(f)$ this amounts to
+**Dual numbers.** Can we still choose $D(t)$ freely after imposing $t^2=0$? Let $k$ be a field, $A=k[t]/(t^2)$ and $M$ an $A$-module. A $k$-derivation from $k[t]$ to $M$ factors through $A$ exactly when it vanishes on the ideal $(t^2)$. Since $t^2$ acts by zero on $M$, the product rule gives $D(ft^2)=fD(t^2)$. Thus the only condition is
 $$
 0=D(t^2)=2tm,\qquad m=D(t).
 $$
@@ -147,37 +158,43 @@ Now take $M=k$ with the action induced by the quotient $A\to A/(t)=k$. Since $t$
 
 **Constants and scalar multiplication.** Setting $a=b=1$ gives $D(1)=2D(1)$, hence $D(1)=0$. By $R$-linearity, $D(r\cdot1_A)=0$. Derivations are closed under addition, and for $c\in A$ the map $(cD)(a)=cD(a)$ also satisfies the product rule. Thus $\operatorname{Der}_R(A,M)$ is an $A$-submodule of $\operatorname{Hom}_R(A,M)$.
 
-**Universal derivation.** The [[kahler-differentials|module of Kähler differentials]] $\Omega_{A/R}$ comes with a derivation $d\colon A\to\Omega_{A/R}$. Composition with $d$ gives a natural isomorphism
+**Universal derivation.** The [[kahler-differentials|module of Kähler differentials]] $\Omega_{A/R}$ comes with an $R$-derivation $\mathrm{d}\colon A\to\Omega_{A/R}$. Each $R$-derivation $D\colon A\to M$ factors uniquely as $D=u\circ \mathrm{d}$ with $u$ an $A$-linear map. This gives a natural isomorphism
 $$
 \operatorname{Hom}_A(\Omega_{A/R},M)\xrightarrow{\sim}\operatorname{Der}_R(A,M).
 $$
 Thus $\operatorname{Der}_R(A,-)$ preserves all small limits and in particular is left exact.
 
-**Localization.** Let $S\subseteq A$ be a multiplicative subset and let $M$ be an $S^{-1}A$-module. Each $D\in\operatorname{Der}_R(A,M)$ extends uniquely to $S^{-1}A$. Applying the product rule to $s\cdot(a/s)=a$ gives the formula
-$$
-\widetilde D(a/s)=\frac{sD(a)-aD(s)}{s^2}.
-$$
+**Lifting to a split square-zero extension.** Substituting $t+\varepsilon$ for $t$ in the introduction gave a ring map that reduces to the identity on $R[t]$ modulo $\varepsilon$. How can we lift an arbitrary $R$-algebra map $f\colon A\to B$ in the same way?
 
-**Lifting to a split square-zero extension.** Let $f\colon A\to B$ be a map of commutative $R$-algebras and $M$ a $B$-module, viewed as an $A$-module via $f$. Following the multiplication rule for dual numbers, put
+Let $M$ be a $B$-module, viewed as an $A$-module via $f$. Following the rule for dual numbers, define multiplication on $B\oplus M$ by
 $$
-(b,m)(b',m')=(bb',bm'+b'm)
+(b,m)(b',m')=(bb',bm'+b'm).
 $$
-on $B\oplus M$. Products of two elements of $M$ vanish. Giving $B\oplus M$ its $B$-algebra structure via $b\mapsto(b,0)$ yields a [[square-zero-extension|split square-zero extension]] of $B$.
+Products of two elements of $M$ vanish. The map $b\mapsto(b,0)$ makes $B\oplus M$ a $B$-algebra, and the projection $\mathrm{pr}_1$ gives a [[square-zero-extension|split square-zero extension]] of $B$. Which $R$-algebra maps compose with this projection to give $f$?
 
 ![The dashed map from A to B plus M followed by projection to B must equal f.](#fig-1)
 *In a lift of $f$ along $\mathrm{pr}_1$, the first component is fixed and the second component $D$ remains to be determined.*
 
-A lift in the diagram must take the form $a\mapsto(f(a),D(a))$. It preserves products exactly when
+Take an $R$-linear map $D\colon A\to M$. The map $a\mapsto(f(a),D(a))$ preserves products exactly when
 $$
 D(ab)=f(a)D(b)+f(b)D(a).
 $$
-Thus lifts of $f$ as an $R$-algebra map correspond bijectively to $R$-derivations from $A$ to $M$. For $M=B$ we recover the [[dual-numbers|ring of dual numbers]].
+This is precisely the condition for $D$ to be an $R$-derivation. It also implies $D(1)=0$, so the map preserves the unit. Thus lifts of $f$ correspond bijectively to $R$-derivations from $A$ to $M$.
 
-**Second-order lifts.** Keeping the terms in $\varepsilon^2$ brings in the product of two first-order terms. If $f+\varepsilon D_1+\varepsilon^2D_2$ is an $R$-algebra map into $B[\varepsilon]/(\varepsilon^3)$, comparison of quadratic coefficients gives
+**Localization.** Let $S\subseteq A$ be a multiplicative subset, $B=S^{-1}A$ and $M$ a $B$-module. Take $f$ to be the [[ring-localization|localization]] map. Given $D\in\operatorname{Der}_R(A,M)$, the corresponding lift sends every $s\in S$ to a unit, since
+$$
+(s/1,D(s))^{-1}=(s^{-1},-s^{-2}D(s)).
+$$
+By the universal property of localization, the lift extends uniquely to a map $B\to B\oplus M$. Its composite with the projection is the identity of $B$, so its second component is the unique extension of $D$ to $B$. Using the inverse above to compute the image of $a/s$ gives
+$$
+\widetilde D(a/s)=\frac{sD(a)-aD(s)}{s^2}.
+$$
+
+**Second-order lifts.** Return to an arbitrary $R$-algebra map $f\colon A\to B$ and take $M=B$. Then $B\oplus M$ is the [[dual-numbers|ring of dual numbers]] $B[\varepsilon]/(\varepsilon^2)$. Passing to $B[\varepsilon]/(\varepsilon^3)$ brings in the product of two first-order terms. If $f+\varepsilon D_1+\varepsilon^2D_2$ is an $R$-algebra map from $A$ to this ring, comparison of quadratic coefficients gives
 $$
 \begin{aligned}D_2(ab)&=f(a)D_2(b)+f(b)D_2(a)\\&\quad+D_1(a)D_1(b).\end{aligned}
 $$
-For $A=k[t]/(t^2)$, sending $t$ to $\varepsilon$ gives a map to $k[\varepsilon]/(\varepsilon^2)$ that cannot be lifted to second order. Indeed, for every $c\in k$ we have
+A first-order lift need not extend to second order. For example, let $k$ be a field and take $A=k[t]/(t^2)$. Sending $t$ to $\varepsilon$ gives a map $A\to k[\varepsilon]/(\varepsilon^2)$. A second-order lift would have to send $t$ to a square-zero element of the form $\varepsilon+c\varepsilon^2$. But for every $c\in k$ we have
 $$
 (\varepsilon+c\varepsilon^2)^2=\varepsilon^2\ne0
 $$
@@ -185,10 +202,10 @@ modulo $\varepsilon^3$.
 
 ## Connections
 
-**Relative tangent spaces.** Let $x$ be a point of an affine scheme $X=\operatorname{Spec}A$ over a field $k$ and put $K=\kappa(x)$. Taking $B=M=K$, lift $A\to K$ to $E=K[\varepsilon]/(\varepsilon^2)$. Passing to spectra gives the following diagram.
+**Relative tangent spaces.** Let $x$ be a point of an affine scheme $X=\operatorname{Spec}A$ over a field $k$ and put $K=\kappa(x)$. In the first diagram take $R=k$, $B=M=K$ and let $f\colon A\to K$ be the map corresponding to $x$. A lift of $f$ takes values in $E=K[\varepsilon]/(\varepsilon^2)$. Passing to spectra reverses the arrows and turns the lift into an extension $v$ of the point $x$.
 
 ![The spectrum of the residue field embeds in the spectrum of the dual numbers. The dashed map to X restricts to x.](#fig-2)
-*Taking spectra reverses the arrows. Restricting the dashed $k$-morphism $v$ along the closed immersion $j$ induced by $\varepsilon\mapsto0$ recovers $x$.*
+*The closed immersion $j$ is induced by $\varepsilon\mapsto0$. Restricting the dashed $k$-morphism $v$ along $j$ recovers $x$.*
 
 These extensions of the point form the [[tangent-space|relative tangent space]]
 $$

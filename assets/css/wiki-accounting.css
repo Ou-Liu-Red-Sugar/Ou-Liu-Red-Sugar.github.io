@@ -1,0 +1,210 @@
+.m-entry[data-accounting-basis] .m-title nav .w-nav-tools{align-items:center;flex-wrap:nowrap}
+.rc-picker{position:relative;display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 13px;min-height:36px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--surface);color:var(--accent);font:550 .86rem/1.4 var(--sans);white-space:nowrap;cursor:pointer}
+.rc-picker select{position:absolute;inset:0;margin:0;padding:0;opacity:0;cursor:pointer;width:100%;height:100%;max-width:100%;border-radius:inherit;font:500 16px/1.4 var(--sans);appearance:auto}
+.rc-picker .ui-icon{width:1em;height:1em;flex:none}
+.rc-picker:hover{background:var(--accent-soft);border-color:var(--accent)}
+.rc-picker:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.rc-picker .rc-mini{display:none}
+@media(max-width:790px){
+  .m-entry[data-accounting-basis] .m-title nav .w-gl-lbl-full{display:none}
+  .m-entry[data-accounting-basis] .m-title nav .w-gl-lbl-compact{display:inline}
+  .m-entry[data-accounting-basis] .m-title nav [data-copy]{font-size:0;gap:0;padding:6px;width:36px;justify-content:center}
+  .m-entry[data-accounting-basis] .m-title nav [data-copy] .ui-icon{width:15px;height:15px}
+  .rc-picker{font-size:.8rem;padding:4px 8px;gap:4px}
+}
+@media(max-width:520px){
+  .m-entry[data-accounting-basis] .m-title nav .w-nav-tools{gap:5px}
+  .m-entry[data-accounting-basis] .m-title nav .w-glossary-btn{padding:5px 8px}
+  .m-entry[data-accounting-basis] .m-title nav .w-gl-lbl-compact{display:none}
+  .rc-picker{font-size:.76rem}
+  html[lang^="en"] .rc-picker .rc-mini{display:inline}
+  html[lang^="en"] .rc-picker .rc-current{display:none}
+}
+@media(max-width:359px){
+  .m-entry[data-accounting-basis] .m-title nav .w-glossary-btn{width:36px;justify-content:center}
+  .m-entry[data-accounting-basis] .m-title nav .w-glossary-btn b{display:none}
+  .rc-picker .rc-mini{display:inline}
+  .rc-picker .rc-current{display:none}
+}
+.w-accounting [hidden],.w-accounting[data-basis] .rc-article:not([open]),.w-accounting:not([data-basis]) .rc-prompts,.m-entry:not(:has(.w-accounting[data-basis])) .rc-picker{display:none!important}
+.w-accounting .rc-switch{display:flex;flex-wrap:nowrap;align-items:stretch;gap:3px;padding:3px;border:1px solid var(--rule-strong);background:var(--surface);border-radius:9px;max-width:100%}
+.rc-switch label{position:relative;flex:1 1 auto;display:flex;align-items:stretch;margin:0;cursor:pointer;min-width:0}
+.rc-switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;inset:0;cursor:pointer}
+.rc-switch input+span{flex:1;display:flex;align-items:center;justify-content:center;border-radius:6px;color:var(--ink-soft);font:540 .9rem/1.28 var(--sans);text-align:center;padding:8px 7px;min-height:2.25rem;transition:background .16s ease;color:var(--ink)}
+.rc-switch input:hover+span{background:var(--accent-soft)}
+.rc-switch input:checked+span{background:var(--accent);color:var(--paper);font-weight:650}
+.rc-switch input:focus-visible+span,.w-accounting button:focus-visible{outline:2px solid var(--fine);outline-offset:2px}
+.w-accounting .rc-source{margin-top:.6rem}
+.w-accounting .ui-icon{flex:none;width:1em;height:1em}
+.w-accounting .w-part.rc-run{margin-top:.74em}
+.w-accounting .rc-main#intro{padding-bottom:0;margin-bottom:0;border-bottom:0}
+.w-accounting .rc-main#definition{margin-top:1.22rem}
+.w-accounting .rc-prompts{display:flex;align-items:center;flex-wrap:wrap;margin-top:.6rem;column-gap:1.32rem;row-gap:0}
+.w-accounting .rc-prompts button{display:inline-flex;flex-wrap:nowrap;gap:.36em;align-items:center;justify-content:flex-start;cursor:pointer;color:var(--accent);border:0;box-shadow:none;background:none;padding:5px 0;font:540 .92rem/1.38 var(--sans);min-height:2.36rem;border-radius:0;text-align:left}
+.w-accounting .rc-prompts button span{position:relative;display:inline-flex;align-items:center;justify-content:center;width:.78em;height:.78em;flex:none;order:-1}
+.rc-prompts button span::before,.rc-prompts button span::after{content:"";position:absolute;background:currentColor;width:82%;height:1.35px;border-radius:1px}
+.rc-prompts button span::after{transform:rotate(90deg)}
+.rc-prompts button[aria-expanded=true] span::after{display:none}
+.w-accounting .rc-prompts button[aria-expanded=true]{font-weight:680;color:var(--fine)}
+.w-accounting .rc-prompts button:hover{text-decoration:underline;text-underline-offset:4px}
+.w-accounting .rc-topics{padding-top:1.22rem;border-top:1px solid var(--rule)}
+.w-accounting .rc-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}
+.w-accounting .rc-choices button{border-bottom:1px solid var(--rule);min-height:2.68rem}
+.w-accounting .rc-article{margin-top:.52rem;scroll-margin-top:115px}
+.w-accounting .rc-article summary{font-size:.94rem}
+.w-accounting .rc-article summary .ui-icon{margin-left:auto}
+.rc-amounts{display:grid;grid-template-columns:1fr 1fr;margin-top:.9rem;margin-bottom:.6rem;gap:.6rem;padding:.65rem 0;border-block:1px solid var(--rule-strong);font:500 .82rem/1.6 var(--sans);color:var(--ink-soft)}
+.rc-amounts div{padding-inline-start:.55rem}
+.rc-amounts div:last-child{border-inline-start:1px solid var(--rule-strong)}
+.rc-amounts span{display:block}
+.rc-amounts strong{font:640 1.55rem/1.4 var(--sans);color:var(--accent);font-variant-numeric:tabular-nums}
+.rc-amounts div+div strong{color:var(--fine)}
+.w-accounting :is(#more-11,#more-12,#more-13,#more-14){scroll-margin-top:125px}
+@media(max-width:560px){
+.w-accounting .rc-switch{gap:2px}
+.w-accounting .rc-choices{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.9rem}
+.w-accounting .rc-choices button,.w-accounting .rc-prompts button{font-size:.88rem;min-height:2.7rem}
+.w-accounting .rc-prompts{margin-top:.35rem}
+.rc-amounts div{padding-inline-start:.32rem}
+}
+
+.w-accounting .rc-source{font:520 .81rem/1.46 var(--sans);color:var(--accent);text-decoration:none;border-bottom:0;display:inline-flex;gap:3px;align-items:center;margin-right:.8rem}
+.w-accounting .rc-source:hover{text-decoration:underline;text-underline-offset:3px}
+.w-accounting .rc-amounts{margin-top:.72rem;margin-bottom:.8rem;align-items:start}
+.w-accounting .rc-amounts a{font-size:inherit;line-height:inherit;color:inherit;border-bottom:1px dotted var(--rule-strong)}
+.w-accounting .rc-amounts a:hover{color:var(--accent);border-color:currentColor}
+.w-accounting .rc-amounts span{font-weight:560;color:var(--ink)}
+.w-accounting .rc-amounts strong{font-family:var(--sans);font-size:1.5rem}
+.w-accounting .rc-amounts em{display:block;font-size:.79rem;font-style:normal;line-height:1.48;color:var(--ink-soft)}
+.w-accounting .rc-policy{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.3rem .65rem;margin:.4rem 0 .9rem}
+.w-accounting .rc-policy-label{font:570 .83rem/1.42 var(--sans);color:var(--ink-soft)}
+.w-accounting .rc-switch{flex:1 1 18rem;max-width:25rem}
+.w-accounting .rc-switch input+span{font-size:.8rem;padding:6px;min-height:2.2rem}
+.w-accounting .rc-main#definition h2{margin-bottom:.62rem}
+.w-accounting .rc-main#definition{margin-top:1.05rem}
+.w-accounting .rc-source-group{margin-top:.45rem;font-size:.83rem}
+.w-accounting .rc-source-group .rc-source{margin-top:.12rem}
+.w-accounting .rc-amounts+div:not([hidden]){margin-top:.55rem}
+.w-accounting .rc-main>div>p:first-child{margin-top:0}
+.w-accounting .rc-mode>p:last-child{margin-bottom:0}
+.w-accounting #more-8 .rc-entry{margin-top:.66em}
+.w-accounting #definition>.rc-prompts{margin-top:.36rem}
+.w-accounting [data-standard=us]>p:first-child{margin-bottom:.58rem}
+.w-accounting :is(#example,#definition,#properties){scroll-margin-top:110px}
+.w-accounting .rc-main#properties{margin-top:1.34rem}
+.w-accounting .rc-main#properties .w-diagrams{margin-top:1.15rem}
+@media(max-width:560px){
+.w-accounting .rc-policy-label{font-size:.79rem}
+.w-accounting .rc-switch input+span{font-size:.76rem;min-height:2.25rem;padding:6px 4px}
+.w-accounting .rc-prompts{column-gap:.92rem}
+.w-accounting .rc-amounts{column-gap:.28rem}
+.w-accounting .rc-amounts span{font-size:.8rem}
+.w-accounting .rc-amounts em{font-size:.74rem}
+.w-accounting .rc-source{font-size:.77rem;margin-right:.55rem}
+}
+@media print{
+.w-accounting:not([data-basis=hk]) #more-3{display:none!important}
+.w-accounting[data-basis] .rc-article:not([open]):not([hidden]),.w-accounting[data-basis] .rc-article:not([open]):not([hidden])>*:not(summary){display:block!important}
+.w-accounting .rc-prompts,.w-accounting .rc-switch,.w-accounting .rc-policy-label{display:none!important}
+.w-accounting .rc-amounts{break-inside:avoid}
+}
+
+.w-accounting .rc-section-head{display:flex;align-items:baseline;gap:.15rem 1rem;justify-content:space-between;flex-wrap:wrap;margin-bottom:.66rem}
+.w-accounting .rc-main#definition .rc-section-head h2{margin-block:0}
+.w-accounting .rc-section-head .rc-source{margin:0;font-size:.83rem}
+.w-accounting .rc-rule>p:last-of-type{margin-bottom:.45rem}
+.w-accounting .rc-rule strong{font-weight:670}
+@media(max-width:420px){.w-accounting .rc-section-head{column-gap:.38rem}.w-accounting .rc-section-head .rc-source{font-size:.73rem}}
+
+.w-accounting .rc-amounts{margin-top:0;margin-bottom:.76rem}
+@media(max-width:375px){html[lang^=zh] .w-accounting #intro p{text-wrap:pretty}}
+.w-accounting .rc-common>p{margin-bottom:.62rem}
+.w-accounting .rc-amounts+div:not([hidden]){margin-top:0}
+.w-accounting .rc-policy{margin:0 0 .8rem}
+.w-accounting .rc-policy-label{font-size:.82rem}
+.w-accounting .rc-rule>p{margin-top:0}
+.w-accounting .rc-rule>p+p{margin-top:.62rem}
+.w-accounting .rc-source-group{display:flex;flex-wrap:wrap;align-items:center;gap:4px 13px}
+.w-accounting .rc-source-group .rc-source{margin:0}
+.w-accounting .rc-section-head .rc-source{font-family:var(--sans);color:var(--accent)}
+.w-accounting .rc-section-head{margin-bottom:.5rem}
+.w-accounting .rc-amounts{font-family:var(--sans)}
+.w-accounting .rc-policy-label+div{font-family:var(--sans)}
+.w-accounting .rc-main#definition .rc-rule .rc-mode>p{margin-top:.4rem}
+@media(max-width:560px){
+  .w-accounting .rc-policy{margin-bottom: .65rem}
+  .w-accounting .rc-policy-label{font-size:.79rem}
+  .w-accounting .rc-amounts{padding-block:.48rem;margin-bottom:.64rem}
+  .w-accounting .rc-main#definition{margin-top:.68rem}
+  .w-accounting .rc-section-head{margin-bottom:.3rem}
+  .w-accounting .rc-main#intro p+p{margin-top:.56rem}
+  .w-accounting .rc-main#intro p:first-child{margin-bottom:0}
+  .w-accounting .rc-main#intro p:last-child{margin-bottom:0}
+  html[lang^=en] .w-accounting .rc-amounts span{display:block;min-height:2.9em}
+  html[lang^=en] .w-accounting .rc-main#intro p{line-height:1.56}
+}
+@media(max-width:375px){
+  .w-accounting .rc-amounts div span{font-size:.72rem}
+}
+
+.rc-bars{display:none}
+@media screen and (max-width:600px) {
+  .w-accounting .w-art:has(.rc-bars) img{clip-path:inset(50%);height:1px;width:1px;position:absolute;margin:0;min-height:0}
+  .w-accounting .w-diagrams .w-diagram{padding:.76rem .85rem .6rem}
+  .w-accounting .w-caption{font-size:.8rem}
+  .rc-bars{display:block;width:100%;text-align:left;color:var(--ink);font:510 .82rem/1.44 var(--sans);font-variant-numeric:tabular-nums}
+  .rc-legend{display:flex;justify-content:flex-start;align-items:center;gap:1em;margin-bottom:.9rem;flex-wrap:wrap}
+  .rc-legend span{display:flex;align-items:center;column-gap:.42em}
+  .rc-legend span:before{content:"";width:.78em;height:.78em;display:inline-block;border-radius:2px}
+  .rc-legend .rc-rev:before,.rc-filled{background:#145e50}
+  .rc-legend .rc-liab:before,.rc-track{background:#984326}
+  .rc-legend .rc-unit{margin-left:auto;color:var(--ink-soft);font-size:.76rem}
+  .rc-bars .rc-row{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 5em 3.8em;gap:.2rem .38rem;margin-top:.6rem}
+  .rc-row .rc-period{align-self:center}
+  .rc-row b{white-space:nowrap;justify-self:end;font:620 .89rem/1.35 var(--sans);color:var(--accent);font-variant-numeric:tabular-nums}
+  .rc-row b.rc-liab{color:var(--fine)}
+  .rc-row b:before{display:inline-block;content:"";width:.47em;height:.47em;border-radius:50%;margin-right:.34em;vertical-align:.13em;background:currentColor}
+  .rc-track{grid-column:1/-1;height:.58rem;overflow:hidden;border-radius:2px}
+  .rc-filled{display:block;height:100%}
+  [data-theme=dark] .rc-legend .rc-rev:before,[data-theme=dark] .rc-filled{background:#64bea4}
+  [data-theme=dark] .rc-legend .rc-liab:before,[data-theme=dark] .rc-track{background:#e19577}
+  html[lang^=en] .rc-legend{font-size:.73rem;gap:.6rem}
+}
+@media(max-width:359px) {
+  html[lang^=en] .rc-legend{font-size:.69rem;gap:.45rem}
+  .rc-bars .rc-legend .rc-unit{font-size:.71rem}
+}
+
+.w-accounting #example.w-part{margin:0;padding:0;border:0}
+
+.w-accounting[data-statements] .rc-main:not(#intro){margin-top:1.36rem}
+.w-accounting[data-statements] .rc-main>h2{margin-bottom:.56rem}
+.w-accounting[data-statements] .rc-prompts{margin-top:.3rem}
+.w-accounting[data-statements] .rc-prompts button{font-size:.86rem}
+.w-accounting[data-statements] .rc-variant{scroll-margin-top:105px}
+.w-accounting[data-statements] .rc-variant h3{font-size:1rem;line-height:1.5;color:var(--accent);margin-block:1em .35em}
+.w-accounting[data-statements] .rc-article summary{display:flex;align-items:center;gap:.6em}
+@media(max-width:560px){
+ .w-accounting[data-statements] .rc-main:not(#intro){margin-top:1.1rem}
+ .w-accounting[data-statements] .rc-prompts button{min-height:2.46rem}
+}
+@media(scripting:none){
+ .w-accounting[data-statements] .rc-variant[hidden]{display:block!important}
+}
+
+/* Allow punctuation after an account code to stay with that code. */
+.m-library .m-text .w-accounting[data-statements="chart-of-accounts"] p code{display:inline}
+/* Keep each code, account name and debit or credit indicator on one line. */
+.m-text [data-statements="chart-of-accounts"] .formula mtable[columnalign="left left left"]>mtr>mtd:nth-child(2),
+.m-text [data-statements="chart-of-accounts"] .formula mtable[columnalign="left right right right"]>mtr>mtd:first-child{
+  text-align:left;text-align:-webkit-left
+}
+@media(max-width:359px) {
+  html[lang^=en] .m-text [data-statements="journal-entry"] #properties .formula mtable>mtr>mtd{padding-inline:.22em}
+  html[lang^=en] .m-text :is([data-statements="chart-of-accounts"],[data-statements="contra-account"],[data-statements="general-ledger"],[data-statements="subsidiary-ledger"]) .formula mtable[rowlines^="solid"]>mtr>mtd{padding-inline:.15em;font-size:.93em}
+  html[lang^=en] .m-text :is([data-statements="chart-of-accounts"],[data-statements="contra-account"],[data-statements="general-ledger"],[data-statements="subsidiary-ledger"]) .formula mtable[rowlines^="solid"] mtext{font-family:Arial,sans-serif}
+}
+@media(max-width:420px) {
+  html[lang^=en] .m-text [data-statements="reconciliation"] #more-2 .formula mtable[rowlines^="solid"]>mtr>mtd{padding-inline:.15em;font-size:.88em}
+  html[lang^=en] .m-text [data-statements="reconciliation"] #more-2 .formula mtable[rowlines^="solid"] mtext{font-family:Arial,sans-serif}
+}

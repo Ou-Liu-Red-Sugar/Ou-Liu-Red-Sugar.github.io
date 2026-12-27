@@ -40,7 +40,7 @@ author = "财政部"
 title = "财会〔2019〕6 号附件 2　一般企业财务报表格式"
 url = "https://www.mof.gov.cn/gkml/caizhengwengao/wg201901/wg201905/201909/P020190912379331344319.pdf"
 lang = "zh"
-locators = [{ locator = "资产负债表填列说明第 3 项，第 3–4 页。利润表填列说明第 1 项，第 11 页", page = 3 }]
+locators = [{ locator = "资产负债表项目说明第 3 项，应收账款", page = 3 }, { locator = "利润表项目说明第 1 项，研发费用", page = 11 }]
 
 [[references]]
 author = "财政部"
@@ -89,7 +89,7 @@ author = "财政部"
 title = "《企业会计准则——应用指南》附录 · 会计科目和主要账务处理（转载）"
 url = "https://book.hjyweb.cn/files/%E9%99%84%E5%BD%95%EF%BC%9A%E4%BC%9A%E8%AE%A1%E7%A7%91%E7%9B%AE%E5%92%8C%E4%B8%BB%E8%A6%81%E8%B4%A6%E5%8A%A1%E5%A4%84%E7%90%86.pdf"
 lang = "zh"
-locators = [{ locator = "一、会计科目，第 1–5 页。4001 股本及 5301 研发支出，第 104、116 页", page = 1 }]
+locators = [{ locator = "一、会计科目，第 1–5 页", page = 1 }, { locator = "1901 待处理财产损溢", page = 70 }, { locator = "2702 未确认融资费用", page = 97 }, { locator = "4001 实收资本或股本", page = 104 }, { locator = "5301 研发支出", page = 116 }]
 
 [[references]]
 author = "财政部"
@@ -129,44 +129,44 @@ locators = [{ locator = "Federal income tax, Social Security and Medicare taxes"
 [[references]]
 author = "Financial Accounting Standards Board"
 title = "ASU 2014-09, Revenue from Contracts with Customers"
-url = "https://asc.fasb.org/layoutComponents/getPdf?fileName=GUID-922C9F73-BD0D-42C8-805D-1105C5CF9692.pdf&isSitesBucket=false"
+url = "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf"
 lang = "en"
 locators = [{ locator = "ASC 606-10-45-2, contract liabilities", page = 48 }]
 
 [[references]]
 author = "Odoo"
 title = "Hong Kong chart of accounts, version 19.0"
-url = "https://github.com/odoo/odoo/blob/19.0/addons/l10n_hk/data/template/account.account-hk.csv"
+url = "https://github.com/odoo/odoo/blob/8cbf39884b28b9f362c815fbfba4ff26229cde2f/addons/l10n_hk/data/template/account.account-hk.csv"
 lang = "en"
-locators = [{ locator = "Source codes, including 1240, 2211, 2212, 221001 and 221002" }]
+locators = [{ locator = "Account codes and types, including 1240, 1250, 1260, 2211, 2212, 221001, 221002, 31 and 32" }]
 
 [[references]]
 author = "Odoo"
 title = "Hong Kong localization, version 19.0"
-url = "https://github.com/odoo/odoo/blob/19.0/addons/l10n_hk/models/template_hk.py"
+url = "https://github.com/odoo/odoo/blob/8cbf39884b28b9f362c815fbfba4ff26229cde2f/addons/l10n_hk/models/template_hk.py"
 lang = "en"
 locators = [{ locator = "Six-digit codes and prefixes for bank and cash accounts" }]
 
 [[references]]
 author = "Odoo"
 title = "Chart template loader, version 19.0"
-url = "https://github.com/odoo/odoo/blob/19.0/addons/account/models/chart_template.py#L501-L505"
+url = "https://github.com/odoo/odoo/blob/8cbf39884b28b9f362c815fbfba4ff26229cde2f/addons/account/models/chart_template.py#L547-L551"
 lang = "en"
-locators = [{ locator = "Code length normalization" }]
+locators = [{ locator = "_pre_load_data, lines 547–551. Right-padding account codes" }]
 
 [[references]]
 author = "Hong Kong Institute of Certified Public Accountants"
 title = "HKAS 1, Presentation of Financial Statements"
-url = "https://www.hkicpa.org.hk/-/media/HKICPA-Website/Members-Handbook/volumeII/hkas12024.pdf"
+url = "https://www.hkicpa.org.hk/ebook/HKSA_Members_Handbook_Master/volumeII/hkas01revdec07.pdf"
 lang = "en"
-locators = [{ locator = "Paragraph 108, components of equity", page = 32 }]
+locators = [{ locator = "Paragraph 108, components of equity", page = 30 }]
 
 [[references]]
 author = "Hong Kong Institute of Certified Public Accountants"
 title = "HKFRS 15, Revenue from Contracts with Customers"
 url = "https://www.hkicpa.org.hk/ebook/HKSA_Members_Handbook_Master/volumeII/hkfrs15.pdf"
 lang = "en"
-locators = [{ locator = "Paragraphs 105–108, presentation", page = 27 }]
+locators = [{ locator = "Paragraphs 105–107, contract balances", page = 27 }, { locator = "Paragraph 108, unconditional rights to consideration", page = 28 }]
 
 [[references]]
 author = "Mandatory Provident Fund Schemes Authority"
@@ -192,73 +192,73 @@ locators = [{ locator = "第七条、第十四条，制造费用的分配与存�
 
 # 会计科目表
 
-一家制造企业收到一张云服务账单。行政部门用这项服务处理日常文书，研究小组用它做实验。项目还在研究阶段，两部分支出都要计入当期损益。财务人员已经按用量分摊了月费，怎样记账才能把这两种用途区分开来？
-
-翻开这家企业的**会计科目表**，先查到 `6602`“管理费用”和 `5301`“研发支出”。按照配套的核算说明，行政部门的月费记入“管理费用”下的“办公费”。研究小组的月费先记入“研发支出”下的“费用化支出”，月末再转入“管理费用”下的“研究费用”。
-
-两部分月费最终都记在“管理费用”下，明细科目却不同。编制利润表时，财务人员就能把研究小组的开支单独找出来，列入“研发费用”项目。下文列出中国内地、美国和香港三家企业的科目表，供查对编号和借贷方向。
+一家工厂第一次把货赊销给甲公司。工厂的会计查到“[[accounts-receivable|应收账款]]”的科目编号是 `1122`。记这笔账时，还要为甲公司另编一个总账科目号吗？
 
 ## 定义
 
-**会计科目表**（chart of accounts，CoA）是企业按核算内容编排的会计科目目录，通常列出科目名称、编号和层级。企业按科目设置账户，用账户记录各项业务引起的增减变动和余额。
+**三地会计科目表.**
 
-例如，科目表列有 `1122`“应收账款”。企业在[[general-ledger|总账]]中记录这类款项的总额，在[[subsidiary-ledger|明细账]]中分客户记录每笔欠款和还款。企业通常只需为新客户开设明细账户，无须增设总账科目。
+**会计科目表**（chart of accounts，CoA）是企业用来分类记账的科目目录，通常列出科目名称、编号和层级。企业按科目设置账户，在账户里记录发生额和余额。
+
+这家工厂在中国内地。它用[[general-ledger|总账]]科目 `1122` 汇总客户欠款，在[[subsidiary-ledger|明细账]]里按客户记录赊销和回款。会计通常只需为甲开一个明细账户，仍然沿用 `1122` 这个总账科目。
+
+下面是三家公司的科目表示例。内地公司参照财政部的应用指南，美国公司在 QuickBooks 建议的号段内自行编号，香港公司采用 Odoo 香港模板。表中“借”和“贷”指增加额通常记入的[[double-entry-bookkeeping|借贷方向]]，“双”表示方向视业务而定。
 
 ## 例子
 
-这家制造企业按中国企业会计准则编报，采用财会〔2019〕6 号附件 2 的报表格式。再看它的资产负债表，表上也有一项叫“应收账款”。这项金额和同名总账账户的余额一样吗？
+**从客户欠款到报表金额.**
 
-2025 年末，企业只有甲、乙两名客户尚未付清货款。两名客户都已验收货物，付款日还没到。企业按摊余成本计量这两笔应收账款，已经计提了坏账准备。
+内地工厂的[[balance-sheet|资产负债表]]上也有一项叫“应收账款”。编报时能直接把 `1122` 的余额抄上去吗？
+
+2025 年末，只有甲、乙两家客户还欠工厂货款。两家都已验收，约定的付款日还没到。工厂按摊余成本计量这两笔应收账款，并已计提坏账准备。
 
 ![甲欠 12 万元，乙欠 8 万元，应收账款总账的借方余额为 20 万元。扣除坏账准备 1 万元后，资产负债表列示应收账款 19 万元。](#fig-1)
 *核对总账余额时要查客户明细，核对报表金额时还要查与这两笔欠款有关的坏账准备。*
 
-“坏账准备”是[[contra-account|备抵账户]]。企业预计其中有一部分款项收不回来，所以调低了应收账款的账面价值。甲、乙按合同应付的货款并未减少。
+“坏账准备”是应收账款的[[contra-account|备抵账户]]。企业预计有一部分款项收不回来，因而调低了应收账款的账面价值。甲、乙按合同应付的金额并未减少。
 
-假如第三名客户丙汇来 5 万元，会计以为丙在还款，就把这笔钱记在丙的应收账款明细账贷方。核对往来记录和合同后发现，丙没有旧欠款，这笔钱是另一笔订单的预付款，企业下月才交货。忽略税费，企业应将这 5 万元转入合同负债。
-
-若直接用丙的贷方余额冲减甲、乙的欠款，报表上就只剩 14 万元应收账款，还少列了 5 万元合同负债。丙付款后，企业对甲、乙的收款权和对丙的交货义务同时存在。若查明丙只是误汇款项，企业应把钱退给丙，负债的性质也就不同了。
+要是结账前又收到一笔钱，能直接冲减应收账款吗？这得看是谁付的、为什么付。假如没有欠款的丙预付了下月的货款，工厂新增的是交货义务，应当确认[[deferred-revenue|合同负债]]。甲、乙的欠款和相关坏账准备都没有变化。
 
 ## 性质
 
-**三地常用科目对照.** 假如这家内地制造企业在美国、香港各有一家子公司，三家公司都向客户赊销，也都用 `1122` 记应收账款吗？
+**一张账单分列两项费用.**
 
-下表选出三家公司账上用途相近的科目。美国公司按 QuickBooks 建议的号段自行编号，香港公司采用 Odoo 香港模板并增设部分科目。三套号码都只适用于这里选定的账套。
+工厂填列“应收账款”时，用到了两个总账科目。反过来，同一个总账科目的发生额也可能分到不同的报表项目。
+
+这家工厂收到一张云服务账单。行政部门用云服务处理日常文书，研发部门用它做新产品实验。项目还在研究阶段，两部分费用都计入当期损益。
+
+财务人员按用量分摊月费。月末结转后，两部分都记在 `6602`“管理费用”下，明细科目却分别是“办公费”和“研究费用”。编制[[income-statement|利润表]]时，办公部分列在“管理费用”，实验部分列在“研发费用”。
+
+## 关联
+
+**三家公司的科目对照.**
+
+如果这家工厂在美国和香港各有一家子公司，母公司怎样从三套账里查出同一类业务？先对照各科目的用途。下表中，星号标出内地和香港公司在参考表之外增补的编号。美国一列的编号均由示例公司自定。
 
 $$
 \small\begin{array}{lrrr}
 \text{科目} & \text{内地} & \text{美国} & \text{香港} \\
 \hline
-\text{银行存款}&1002&10100&120001\\
+\text{银行存款}&1002&10100&120001^{\ast}\\
 \text{应收账款}&1122&11000&124000\\
-\text{坏账准备}&1231&11090&124900\\
+\text{坏账准备}&1231&11090&124900^{\ast}\\
 \text{应付账款}&2202&20000&221100\\
-\text{预收货款}&2205&22000&221200\\
+\text{预收货款}&2205^{\ast}&22000&221200\\
 \text{普通股股本}&4001&30000&310000\\
 \text{销售收入}&6001&40000&410000\\
 \text{销售成本}&6401&50000&510100
 \end{array}
 $$
 
-查表时还要分清客户付的是什么钱。假如交易发生在香港子公司，甲付清旧欠款，贷记的是 `124000` 应收贸易账款。丙预付货款，贷记的则是 `221200` 预收客户款项。两笔钱存入同一个银行账户，借方都记 `120001`。
-
-**股本与发行溢价.** 表中的内地和美国公司都发行有面值的普通股，超过面值的出资另记为股本溢价。在香港注册成立且有股本的本地公司自 2014 年 3 月 3 日起实行无面值股份制度，发行新股所得款项全额计入股本。因此看港股公司的股本时要查注册地。
-
-**分地区查账.** 下面三张表列出一般工商企业的设账示例。表中“借”“贷”表示该科目通常在哪一方记增加额。例如，应收账款增加记借方，客户还款时记贷方。“双”表示要看具体业务，如同一科目下的处置收益记贷方，处置损失记借方。
-
-## 关联
-
-集团可用科目对照表把各地的账户归到同一报表项目下。若子公司确认收入的期间与集团会计政策要求的期间不同，母公司还要调整相应期间的报表金额。
-
-对外披露又有一套标识。向美国证券交易委员会（SEC）提交 Form 10-K 年报的美国公司须按 Inline XBRL 格式给财报数据加上标签。以图中的应收账款为例，报表列示的净额来自两个总账科目，标签标识的是对外披露的净额。
-
-企业还可以在财务系统中限制会计人员直接向应收账款总账录入手工[[journal-entry|分录]]。否则，即使借贷平衡，明细账里也可能查不到这笔业务，按客户汇总的余额便与总账对不上。
+假设香港子公司也收到两笔钱，一笔是收回旧欠款，一笔是客户预付的货款。两笔钱都存入同一个银行账户，借方都记 `120001`。收回旧欠款要贷记 `124000`“贸易应收款”，收到预付款则贷记 `221200`“预收客户款项”。
 
 ## 补充
 
 ### 中国内地会计科目表（94 项）
 
-这家制造企业是股份有限公司，按《企业会计准则——应用指南》附录中的参考编号设账。表中带星号的编号由公司在这套表上增补。例如，`2205` 是本例为合同负债选定的编号。`4001` 在股份有限公司称为“股本”，在有限责任公司称为“实收资本”。
+这是一家内地制造企业 2025 年使用的科目表。企业参照财政部《企业会计准则——应用指南》附录设账，在不影响准则规定的确认、计量和报告的前提下，按业务需要增设、分拆或合并科目。带星号的编号是本例增补的，如 `2205`“合同负债”。这家公司是股份有限公司，`4001` 称为“股本”。有限责任公司用“实收资本”这个名称。
+
+表中“借”“贷”指增加额通常记入的一方，“双”指方向视业务而定。
 
 **货币资金与往来款项.**
 
@@ -282,7 +282,7 @@ $$
 \end{array}
 $$
 
-制造商向经销商交了货，能否把货款记入 `1122`，取决于制造商是否已经取得无条件收款权。如果企业已经履行了部分义务，还须完成下一批交付才有权收取这笔款项，已履约部分形成的有条件收款权记入 `1125`。
+这家企业分两批向经销商交货。经销商已验收第一批货，企业也已确认这部分收入。如果收款只需等到约定的付款日，企业就把这笔货款记入 `1122`。若合同约定还须交付第二批货，企业才有权收取第一批的货款，那么已履约部分形成的收款权要先记入 `1125`“合同资产”。
 
 **存货与采购.**
 
@@ -342,6 +342,8 @@ $$
 \end{array}
 $$
 
+企业盘点时发现财产短缺，可先把损失记入 `1901`。等到查明原因、按规定批准处理后，再从这个科目转出。
+
 **借款、应付款项与合同负债.**
 
 $$
@@ -362,7 +364,7 @@ $$
 \end{array}
 $$
 
-甲、乙的货款记入 `1122`。丙先付了钱，企业还要交货。按财政部的收入准则实施问答，这笔预收货款应记入合同负债，在本表用 `2205`，不能因为收款在先就记入 `2203` 预收账款或 `2401` 递延收益。
+假设客户先付了货款，企业下月才交货。按财政部的收入准则实施问答，企业对客户负有交货义务，应确认合同负债。这家公司把预收的货款记入 `2205`“合同负债”。本例不涉及增值税，`2203`“预收账款”和 `2401`“递延收益”都不适用于这笔业务。
 
 **其他负债与共同类科目.**
 
@@ -423,7 +425,7 @@ $$
 \end{array}
 $$
 
-车间归集的制造费用按适当的分配标准转入生产成本。产品完工入库时，企业把相应成本从 `5001` 转入 `1405`。产品售出并确认收入时，再把已售部分的成本转入 `6401`。
+车间先用 `5101` 归集制造费用，再按适当的标准分配给各产品，计入 `5001`“生产成本”。产品完工入库时，企业把相应的成本转入 `1405`“库存商品”。等到产品售出并确认收入时，再把[[cost-of-goods-sold|已售产品的成本]]转入 `6401`“主营业务成本”。
 
 **营业成本、费用与损失.**
 
@@ -447,7 +449,7 @@ $$
 
 ### 美国会计科目表（76 项）
 
-这家美国制造企业按 QuickBooks 美国版建议的五位数号段自编科目。具体号码由公司选定。这里的普通股有面值，库存股按成本法核算。
+这家美国制造企业在 QuickBooks Online 美国版建议的号段内，自行编排五位数的科目编号。公司发行有面值的普通股，库存股按成本法核算。表中“借”“贷”指增加额通常记入的一方，“双”指方向视业务而定。
 
 **现金、应收款与存货.**
 
@@ -492,7 +494,7 @@ $$
 \end{array}
 $$
 
-累计折旧分房屋和设备两户。使用权资产也分开记录，以便分别核算经营租赁和融资租赁。
+公司分别记录房屋和设备的累计折旧。对租入的资产，公司又按[[lease-accounting|租赁]]的分类，把经营租赁和融资租赁的使用权资产分开核算。
 
 **应付及代扣款项.**
 
@@ -515,7 +517,7 @@ $$
 \end{array}
 $$
 
-`21100` 记公司从雇员工资中代扣、尚未缴付的税款。`21200` 记雇主自己承担的应付工资税，对应的当期费用记入 `60100`。
+公司从雇员工资中代扣的税款，在缴付前记入 `21100`。雇主还要自行承担一部分工资税。以行政人员的工资为例，公司借记 `60100` 确认这项费用，贷记 `21200` 确认应付税款。
 
 **长期负债与股东权益.**
 
@@ -549,7 +551,7 @@ $$
 \end{array}
 $$
 
-`30100` 记录股东超过面值的出资。这部分出资不计入销售收入。
+美国公司的报表里常见到 additional paid-in capital（APIC）。这次发行中，记入 `30100` 的股本溢价就属于这一项。两笔贷方发生额都增加股东权益，公司销售收入不变。
 
 **收入与销售成本.**
 
@@ -564,11 +566,11 @@ $$
 41100 & \text{销售折扣} & \text{借} \\
 50000 & \text{已售商品成本} & \text{借} \\
 51000 & \text{服务成本} & \text{借} \\
-52000 & \text{生产间接费用} & \text{借}
+52000 & \text{制造费用} & \text{借}
 \end{array}
 $$
 
-`41000`、`41100` 单列销售收入的抵减额。核对净销售额时，要一并查这两个科目。
+核对净销售额时，要从销售总额中扣除 `41000` 和 `41100` 记录的退回、折让和折扣。核对销售成本时，则要看 `50000` 中包含了多少已经分配给已售产品的制造费用。分配给未售产品的部分仍计入[[inventory|存货]]成本。
 
 **经营费用.**
 
@@ -610,7 +612,9 @@ $$
 
 ### 香港会计科目表（72 项）
 
-这家在香港注册的贸易公司采用 Odoo 19.0 香港模板中的部分科目。模板规定编号为六位，较短的编号在右边补零。例如，原表的 `1240` 在账套中是 `124000`。带星号的编号由本例公司另设，科目名称按用途译写。
+这家贸易公司在香港注册成立，采用 Odoo 19.0 香港模板中的部分科目。模板规定编号为六位，系统在较短的编号右边补零。例如，原表的 `1240` 在账套中是 `124000`。带星号的编号由公司增设，科目名称按用途译写。
+
+表中“借”“贷”指增加额通常记入的一方，“双”指方向视业务而定。
 
 **固定资产、存款与应收款.**
 
@@ -621,11 +625,11 @@ $$
 111000 & \text{家具及装置} & \text{借} \\
 113000 & \text{设备} & \text{借} \\
 113900^{\ast} & \text{设备累计折旧} & \text{贷} \\
-114000 & \text{装修} & \text{借} \\
+114000 & \text{租入物业装修} & \text{借} \\
 116000 & \text{投资} & \text{借} \\
 120001^{\ast} & \text{银行活期账户} & \text{借} \\
 121001^{\ast} & \text{库存现金} & \text{借} \\
-124000 & \text{应收贸易账款} & \text{借} \\
+124000 & \text{贸易应收款} & \text{借} \\
 124100 & \text{水电及租赁按金} & \text{借} \\
 124200 & \text{预付供应商款项} & \text{借} \\
 124500 & \text{其他按金} & \text{借} \\
@@ -651,7 +655,7 @@ $$
 \end{array}
 $$
 
-货物与发票可能先后到达。公司用 `125000` 和 `126000` 分别核对已经收货或发货、相关单据还没到齐的业务。
+收货和收到供应商发票的日期可能不同，发货和向客户开票也可能不在同一天。公司用 `125000` 核对收货记录和进货发票，用 `126000` 核对发货记录和销售发票。
 
 **应付款项、强积金与借款.**
 
@@ -664,7 +668,7 @@ $$
 221000 & \text{应计费用} & \text{贷} \\
 221001 & \text{应付强积金（雇主）} & \text{贷} \\
 221002 & \text{代扣强积金（雇员）} & \text{贷} \\
-221100 & \text{应付贸易账款} & \text{贷} \\
+221100 & \text{贸易应付款} & \text{贷} \\
 221200 & \text{预收客户款项} & \text{贷} \\
 221400 & \text{应付利得税} & \text{贷} \\
 221600 & \text{其他应付款} & \text{贷} \\
@@ -674,7 +678,7 @@ $$
 \end{array}
 $$
 
-强制性公积金（强积金）的两笔应付款来源不同。雇主供款由公司负担，借记 `521700`、贷记 `221001`。从雇员工资里扣下的供款记入 `221002`，汇缴时再把两项应付款结清。
+公司把强制性公积金（强积金）的雇主和雇员供款分开记账。雇主承担的部分借记 `521700`，贷记 `221001`。从雇员工资中代扣的部分贷记 `221002`。公司把供款交给受托人时，一并结清这两笔应付款。
 
 **权益与收入.**
 
@@ -694,7 +698,7 @@ $$
 \end{array}
 $$
 
-本表按《香港会计准则第 1 号》第 108 段把普通股本和留存收益列在权益项下。Odoo 19.0 原表中 `31`、`32` 的账户类型字段为 `liability_current`，据此直接汇总会把两项都算进流动负债。
+按《香港会计准则第 1 号》第 108 段，普通股本和留存收益都列入权益。本例所用的 Odoo 19.0 香港模板把股本（`31`）和留存收益（`32`）的账户类型都标为 `liability_current`。如果直接按这个字段汇总，两项就会误入流动负债。
 
 **销售成本与日常开支.**
 
@@ -718,7 +722,7 @@ $$
 \end{array}
 $$
 
-公司向供货商预付一批货的价款，先记入 `124200`。取得货品控制权后，成本转入 `127000` 存货。公司售出其中一半并确认收入时，只将已售部分的成本结转到 `510100`。
+公司向供货商预付一批货的价款，先记入 `124200`。取得货品控制权后，成本转入 `127000`“存货”。公司售出其中一半并确认收入时，只将已售部分的成本结转到 `510100`。
 
 **人工、专业服务及其他费用.**
 
@@ -746,75 +750,109 @@ $$
 \end{array}
 $$
 
+### 把预收款误记成还款
+
+丙预付了 5 万元，工厂下月才交货。会计误以为丙在还款，贷记了丙的应收账款明细账户。如果把这笔贷方余额也从甲、乙的应收账款净额中扣掉，报表金额就会算错。
+
+$$
+\text{误列净额}=19-5=14\,\text{（万元）}.
+$$
+
+这样一来，应收账款和合同负债就各少列了 5 万元。
+
+核实合同后，会计借记“应收账款”5 万元，冲回丙名下的贷方余额，同时贷记“合同负债”5 万元（不考虑税费）。如果丙只是汇错了钱，工厂有义务退款，贷方就应记一笔应付款。
+
+### 分录平衡，明细为什么没变
+
+如果会计绕过客户明细账，直接把还款记入应收账款总账，这笔[[journal-entry|分录]]可以借贷平衡，明细账上的欠款却没有减少。为了使明细账的合计数与总账相符，企业可以在财务系统中禁止向应收账款总账直接录入手工分录，改由系统按客户明细汇总[[posting|过账]]。
+
+### 研究费用怎样从研发支出转出
+
+办公部分直接记入 `6602` 下的“办公费”。实验部分先借记 `5301`“研发支出”下的“费用化支出”，月末再借记 `6602` 下的“研究费用”，贷记 `5301` 下的“费用化支出”。
+
+本例工厂按中国企业会计准则编制 2025 年报，采用财会〔2019〕6 号附件 2 的报表格式。填列“研发费用”时要查“管理费用”下的“研究费用”明细。
+
+### 股本与发行溢价
+
+表中的内地和美国公司发行的[[common-stock|普通股]]都有面值。两家公司把面值计入股本，发行价超过面值的部分另记为股本溢价。在香港注册成立且有股本的公司自 2014 年 3 月 3 日起实行无面值股份制度。忽略发行费用，发行新股收到的股款全额计入股本。因此，读一家港股公司的报表时，还要看它在哪里注册成立。
+
+### 合并时怎样对照科目
+
+编制[[consolidated-statements|合并财务报表]]时，母公司可按科目对照表，把三家公司编号各异的应收账款归入同一报表项目。如果子公司确认收入的期间与集团会计政策要求的期间不同，母公司还要调整相应期间的报表金额。
+
+### 报表标签和科目编号
+
+美国公司向美国证券交易委员会（SEC）提交 Form 10-K 年报时，须把可扩展商业报告语言（XBRL）标签直接嵌入财报文件，这种格式称为 Inline XBRL。标签标识的是对外报告的项目。例如，企业披露的是应收账款净额，计算这个数时可能要用到应收账款和坏账准备两个科目。
+
 # chart of accounts
 
-A manufacturer gets one cloud services bill for two teams. Its administrative staff use the service for office work and its researchers use it to run experiments. The project is still in the research phase, so the research team's share, like the office costs, is an expense of the current period. Once the accountant has split the bill by usage, how can the books preserve that distinction?
-
-The manufacturer's **chart of accounts** lists administrative expenses (`6602`) and research and development expenditure (`5301`). Under its posting instructions, the administrative team's share goes to office expenses under `6602`. The research team's share goes first to the expense portion of `5301`. At month-end the accountant transfers that amount to research expenses under `6602`.
-
-Both charges end up in the same general ledger account. Separate subaccounts let the manufacturer report the research team's share under research and development expenses on the income statement. The charts below show how firms in mainland China, the United States and Hong Kong can organize their accounts.
+A factory makes its first credit sale to Customer A. The factory already uses `1122` for [[accounts-receivable|trade receivables]]. Does its accountant need a separate general ledger code for A?
 
 ## Definition
 
-A **chart of accounts** (CoA) is an organized list of the accounts a business uses to classify transactions. It usually gives their names, codes and place in the account hierarchy. The accounts themselves record movements and balances.
+**Three sample charts of accounts.**
 
-For instance, the chart may list `1122` for trade receivables. The [[general-ledger|general ledger]] account records the total, while the [[subsidiary-ledger|subledger]] tracks charges and payments by customer. A new customer usually needs only a new subledger account.
+A **chart of accounts** (CoA) lists the accounts a business uses to classify transactions. It usually gives their names, codes and place in the account hierarchy. The accounts themselves record transactions and balances.
+
+This factory in mainland China uses `1122` in its [[general-ledger|general ledger]] for the total owed by customers. Its [[subsidiary-ledger|subledger]] tracks each customer’s credit purchases and payments. The accountant usually needs only a new subledger account for A. The general ledger code stays the same.
+
+The mainland company draws on guidance from China’s Ministry of Finance. The US company chooses codes within ranges recommended by QuickBooks. The Hong Kong company uses Odoo’s local template. In these examples of [[double-entry-bookkeeping|double-entry bookkeeping]], Dr and Cr show the usual side for an increase. “Both” means the side depends on the transaction.
 
 ## Examples
 
-The manufacturer uses China's Accounting Standards for Business Enterprises and the reporting format in Annex 2 of Ministry of Finance Notice No. 6 of 2019. Its balance sheet has a line called trade receivables. Does the amount match the balance of the ledger account with the same name?
+**From customer balances to the balance sheet.**
 
-At the end of 2025 the manufacturer has two trade receivables, both measured at amortized cost. The customers have accepted the goods and payment is not yet due. The company has recognized a loss allowance on the receivables.
+The mainland factory also has a line called trade receivables on its [[balance-sheet|balance sheet]]. Can the accountant copy the balance of `1122` straight onto that line?
+
+At the end of 2025, only A and B owe the factory money for goods. Both customers have accepted delivery and payment is not yet due. The factory measures the receivables at amortized cost and has recognized a loss allowance.
 
 ![Customers A and B owe RMB 120,000 and RMB 80,000. The general ledger shows a debit of RMB 200,000. A loss allowance of RMB 10,000 leaves net receivables of RMB 190,000.](#fig-1)
-*Customer records support the gross balance. Checking the balance sheet figure also requires the allowance attributable to those receivables. Amounts in yuan.*
+*The customer accounts support the gross balance. To check the net amount reported on the balance sheet, use only the allowance for these receivables. Amounts in yuan.*
 
 The allowance is a [[contra-account|contra account]]. It reduces the carrying amount to reflect expected credit losses. A and B still owe the full contract amounts.
 
-Now suppose the company receives RMB 50,000 from C. A clerk credits C's receivables account, assuming that C has settled an old invoice. A check of the ledger and the contract shows that C had no outstanding bill and paid in advance for goods due next month. Ignoring taxes, the company should reclassify the credit as a contract liability.
-
-Netting C's credit against A's and B's balances would leave only RMB 140,000 of reported receivables and omit a liability of RMB 50,000. The company still has a right to collect from A and B and an obligation to deliver to C. If C had sent the money in error, the company would owe C a refund instead.
+Should another payment just before year-end reduce the amount reported? That depends on who paid and why. Suppose C has no outstanding bills and pays in advance for goods due next month. The factory owes C the goods, so it records a [[deferred-revenue|contract liability]]. Neither the receivables from A and B nor the related allowance changes.
 
 ## Properties
 
-**Comparing account codes.** Suppose the mainland manufacturer has subsidiaries in the United States and Hong Kong. All three sell on credit. Would all three post a receivable to `1122`?
+**One bill, two lines on the income statement.**
 
-The table matches accounts that serve similar purposes. The advance is the payment C made before delivery. The US company has chosen numbers within ranges suggested by QuickBooks. The Hong Kong company has extended Odoo's local template. The codes belong to these particular charts.
+The factory uses two ledger accounts to arrive at one figure for net receivables. Sometimes the reverse happens. Amounts recorded in a single account end up on different lines.
+
+The factory gets one bill for cloud services. Administrative staff use the service for office work and the research team uses it to run experiments on a new product. The project is still in the research phase, so both shares of the bill count as expenses for the month.
+
+The accountant splits the bill by usage. After the month-end transfer, the two amounts sit in separate subaccounts of `6602`, administrative expenses. On the [[income-statement|income statement]], the office costs remain in administrative expenses and the experimental work appears in research and development expenses.
+
+## Connections
+
+**Matching accounts across companies.**
+
+Suppose the mainland factory has one subsidiary in the United States and one in Hong Kong. To trace the same kind of transaction through all three ledgers, match the accounts by purpose. Asterisks mark codes the mainland and Hong Kong companies added to their reference charts. The US company chose all its own codes.
 
 $$
 \small\begin{array}{lrrr}
 \text{Account} & \text{Mainland} & \text{US} & \text{HK} \\
 \hline
-\text{Bank}&1002&10100&120001\\
+\text{Bank}&1002&10100&120001^{\ast}\\
 \text{Receivables}&1122&11000&124000\\
-\text{Allowance}&1231&11090&124900\\
+\text{Allowance}&1231&11090&124900^{\ast}\\
 \text{Payables}&2202&20000&221100\\
-\text{Advance (C)}&2205&22000&221200\\
+\text{Advances}&2205^{\ast}&22000&221200\\
 \text{Share capital}&4001&30000&310000\\
 \text{Sales}&6001&40000&410000\\
 \text{Cost of sales}&6401&50000&510100
 \end{array}
 $$
 
-Suppose the Hong Kong subsidiary sells to A and C. When A settles an outstanding bill, the company credits trade receivables (`124000`). When C pays before delivery, the company credits customer advances (`221200`). In both cases it debits the same bank account (`120001`).
-
-**Share capital.** The mainland and US companies in the example issue ordinary shares with a par value. They record any excess over par separately as share premium or additional paid-in capital. Companies incorporated in Hong Kong with share capital have operated under a no-par regime since 3 March 2014. They credit the full proceeds to share capital. Check where a Hong Kong-listed issuer is incorporated before applying that rule.
-
-**Company charts.** The charts below are examples for industrial and trading companies. Debit (Dr) and credit (Cr) show which side normally records an increase. A new receivable is a debit, for example, and collecting it is a credit to receivables. “Both” means the direction depends on the transaction, as with a single account for gains and losses.
-
-## Connections
-
-A parent can map local accounts to group reporting lines. If a subsidiary recognizes revenue in a different period from the one required by group policy, the parent also needs to adjust the amounts for the affected periods.
-
-External reporting has its own identifiers. US domestic companies filing Form 10-K with the Securities and Exchange Commission (SEC) tag financial statement information in Inline XBRL. Net receivables in the figure, for instance, would be a single reported fact drawn from two ledger accounts.
-
-An accounting system can block manual [[journal-entry|journal entries]] directly to the receivables control account. A direct entry may leave debits and credits in balance while bypassing the customer records, causing the subledger total to disagree with the control account.
+Suppose the Hong Kong subsidiary collects an old invoice and receives a customer advance. Both payments go into one bank account, so it debits `120001` for each. The credit depends on what the customer paid for. To settle the invoice, the company credits trade receivables (`124000`). For the order it has yet to fill, it credits customer advances (`221200`).
 
 ## Supplements
 
 ### Mainland China (94 accounts)
 
-This manufacturer is a company limited by shares. It uses the reference numbers in the Ministry of Finance's application guidance. Asterisks mark codes added for this example, such as `2205` for contract liabilities. Account `4001` is share capital here. A mainland limited liability company uses the title paid-in capital instead. In the tables, OCI stands for other comprehensive income and R&D for research and development.
+This example follows the 2025 chart of a mainland manufacturer incorporated as a company limited by shares. The manufacturer draws on the Ministry of Finance’s application guidance and can add, split or combine accounts while following the recognition, measurement and reporting requirements. Asterisks mark additions to the chart, such as `2205` for contract liabilities. Account `4001` is share capital here. A mainland limited liability company uses the title paid-in capital instead.
+
+Dr and Cr indicate the usual entry for an increase. “Both” means the side depends on the transaction. OCI stands for other comprehensive income and R&D for research and development.
 
 **Cash and receivables.**
 
@@ -825,10 +863,10 @@ $$
 1001 & \text{Cash on hand} & \text{Dr} \\
 1002 & \text{Bank deposits} & \text{Dr} \\
 1012 & \text{Other cash funds} & \text{Dr} \\
-1101 & \text{Trading assets} & \text{Dr} \\
+1101 & \text{Financial assets for trading} & \text{Dr} \\
 1121 & \text{Notes receivable} & \text{Dr} \\
 1122 & \text{Trade receivables} & \text{Dr} \\
-1123 & \text{Supplier advances} & \text{Dr} \\
+1123 & \text{Advances to suppliers} & \text{Dr} \\
 1125^{\ast} & \text{Contract assets} & \text{Dr} \\
 1126^{\ast} & \text{Contract asset allowance} & \text{Cr} \\
 1131 & \text{Dividends receivable} & \text{Dr} \\
@@ -838,7 +876,7 @@ $$
 \end{array}
 $$
 
-Suppose a distributor has taken delivery. An unconditional right to collect goes to `1122`. If the manufacturer has performed but must make another delivery before the first payment becomes unconditional, the right arising from performance to date goes to `1125`.
+Suppose a manufacturer delivers goods in two batches. The distributor accepts the first batch and the manufacturer recognizes the corresponding revenue. If all that remains is to wait for the due date, the manufacturer records the receivable in `1122`. If its right to payment for the first batch still depends on delivering the second, it records a contract asset in `1125`.
 
 **Purchases and inventories.**
 
@@ -855,7 +893,7 @@ $$
 1408 & \text{Goods sent for processing} & \text{Dr} \\
 1411 & \text{Reusable materials} & \text{Dr} \\
 1471 & \text{Inventory allowance} & \text{Cr} \\
-1491^{\ast} & \text{Fulfilment costs} & \text{Dr} \\
+1491^{\ast} & \text{Contract fulfillment costs} & \text{Dr} \\
 1493^{\ast} & \text{Contract acquisition costs} & \text{Dr}
 \end{array}
 $$
@@ -867,12 +905,12 @@ $$
 \text{Code} & \text{Account} & \text{Side} \\
 \hline
 1511 & \text{Long-term equity stakes} & \text{Dr} \\
-1512 & \text{Impairment allowance} & \text{Cr} \\
+1512 & \text{Impairment of 1511} & \text{Cr} \\
 1521 & \text{Investment property} & \text{Dr} \\
 1531 & \text{Long-term receivables} & \text{Dr} \\
 1601 & \text{Fixed assets} & \text{Dr} \\
 1602 & \text{Accumulated depreciation} & \text{Cr} \\
-1603 & \text{Fixed asset impairment} & \text{Cr} \\
+1603 & \text{Impairment of 1601} & \text{Cr} \\
 1604 & \text{Construction in progress} & \text{Dr} \\
 1605 & \text{Construction supplies} & \text{Dr} \\
 1606 & \text{Disposal clearing} & \text{Both}
@@ -886,17 +924,19 @@ $$
 \text{Code} & \text{Account} & \text{Side} \\
 \hline
 1641^{\ast} & \text{Right-of-use assets} & \text{Dr} \\
-1642^{\ast} & \text{Accumulated depreciation} & \text{Cr} \\
+1642^{\ast} & \text{Accum. dep. on 1641} & \text{Cr} \\
 1701 & \text{Intangible assets} & \text{Dr} \\
-1702 & \text{Accumulated amortization} & \text{Cr} \\
-1703 & \text{Intangible impairment} & \text{Cr} \\
+1702 & \text{Accum. amortization} & \text{Cr} \\
+1703 & \text{Impairment of 1701} & \text{Cr} \\
 1711 & \text{Goodwill} & \text{Dr} \\
 1712^{\ast} & \text{Goodwill impairment} & \text{Cr} \\
-1801 & \text{Deferred expenses} & \text{Dr} \\
+1801 & \text{Long-term deferrals} & \text{Dr} \\
 1811 & \text{Deferred tax assets} & \text{Dr} \\
-1901 & \text{Asset differences pending} & \text{Both}
+1901 & \text{Asset discrepancies} & \text{Both}
 \end{array}
 $$
+
+Account `1642` tracks accumulated depreciation on right-of-use assets and `1702` tracks accumulated amortization of intangible assets. Accounts `1512`, `1603`, `1703` and `1712` track accumulated impairment on the corresponding assets. The company records discrepancies found during a physical count in `1901` pending investigation and approval.
 
 **Borrowings, payables and contract liabilities.**
 
@@ -908,7 +948,7 @@ $$
 2101 & \text{Trading liabilities} & \text{Cr} \\
 2201 & \text{Notes payable} & \text{Cr} \\
 2202 & \text{Trade payables} & \text{Cr} \\
-2203 & \text{Other advances received} & \text{Cr} \\
+2203 & \text{Advances received} & \text{Cr} \\
 2205^{\ast} & \text{Contract liabilities} & \text{Cr} \\
 2211 & \text{Employee benefits due} & \text{Cr} \\
 2221 & \text{Taxes payable} & \text{Cr} \\
@@ -918,7 +958,7 @@ $$
 \end{array}
 $$
 
-The balances due from A and B go to `1122`. The Ministry of Finance's implementation guidance on revenue puts C's advance for goods in contract liabilities, `2205` here. Accounts `2203` and `2401` do not apply to this advance.
+Suppose a customer pays now for goods due next month. The obligation to deliver the goods is a contract liability under the Ministry of Finance’s revenue guidance. Ignoring value added tax, the company credits the full amount to `2205`. Neither advances received in `2203` nor deferred income in `2401` applies here.
 
 **Other liabilities and dual-purpose accounts.**
 
@@ -930,7 +970,7 @@ $$
 2501 & \text{Long-term loans} & \text{Cr} \\
 2502 & \text{Bonds payable} & \text{Cr} \\
 2701 & \text{Long-term payables} & \text{Cr} \\
-2702 & \text{Deferred finance cost} & \text{Dr} \\
+2702 & \text{Deferred finance costs} & \text{Dr} \\
 2721^{\ast} & \text{Lease liabilities} & \text{Cr} \\
 2801 & \text{Provisions} & \text{Cr} \\
 2901 & \text{Deferred tax liability} & \text{Cr} \\
@@ -940,7 +980,7 @@ $$
 \end{array}
 $$
 
-Account `2702` holds unrecognized finance charges deducted from long-term payables. Accounts `3101`, `3201` and `3202` can have balances on either side. A forward contract not designated as a hedge is an asset when its fair value is positive and a liability when it is negative.
+The debit balance in `2702` represents finance charges yet to be amortized. It reduces the carrying amount of long-term payables. Accounts `3101`, `3201` and `3202` can have balances on either side. A forward contract not designated as a hedging instrument, for example, is an asset when its fair value is positive and a liability when it is negative.
 
 **Equity.**
 
@@ -951,7 +991,7 @@ $$
 4001 & \text{Share capital} & \text{Cr} \\
 4002 & \text{Capital reserve} & \text{Cr} \\
 4101 & \text{Surplus reserve} & \text{Cr} \\
-4103 & \text{Current-year result} & \text{Both} \\
+4103 & \text{Profit or loss for the year} & \text{Both} \\
 4104 & \text{Profit appropriation} & \text{Both} \\
 4201 & \text{Treasury shares} & \text{Dr} \\
 4501^{\ast} & \text{OCI} & \text{Both}
@@ -969,17 +1009,17 @@ $$
 5001 & \text{Production costs} & \text{Dr} \\
 5101 & \text{Factory overhead} & \text{Dr} \\
 5301 & \text{R\&D expenditure} & \text{Dr} \\
-6001 & \text{Main business revenue} & \text{Cr} \\
+6001 & \text{Revenue from core sales} & \text{Cr} \\
 6051 & \text{Other operating revenue} & \text{Cr} \\
 6101 & \text{Fair value gains or losses} & \text{Both} \\
 6111 & \text{Investment income} & \text{Both} \\
-6115^{\ast} & \text{Asset disposal result} & \text{Both} \\
+6115^{\ast} & \text{Gain or loss on disposal} & \text{Both} \\
 6117^{\ast} & \text{Other gains} & \text{Cr} \\
 6301 & \text{Nonoperating income} & \text{Cr}
 \end{array}
 $$
 
-The plant allocates factory overhead to production. As goods are completed and placed in stock, their cost moves from `5001` to `1405`. When the company recognizes sales revenue, it transfers the cost of the units sold to `6401`.
+The plant collects factory overhead in `5101` and allocates it to products in `5001`. As goods are completed, the firm debits `1405` for their cost. When the company recognizes sales revenue, it transfers the [[cost-of-goods-sold|cost of the units sold]] to `6401`.
 
 **Cost of sales, expenses and losses.**
 
@@ -987,7 +1027,7 @@ $$
 \small\begin{array}{lll}
 \text{Code} & \text{Account} & \text{Side} \\
 \hline
-6401 & \text{Main cost of sales} & \text{Dr} \\
+6401 & \text{Cost of core sales} & \text{Dr} \\
 6402 & \text{Other operating costs} & \text{Dr} \\
 6403 & \text{Taxes and surcharges} & \text{Dr} \\
 6601 & \text{Selling expenses} & \text{Dr} \\
@@ -1003,7 +1043,9 @@ $$
 
 ### United States (76 accounts)
 
-The US manufacturer selected its own five-digit codes within the ranges suggested by QuickBooks Online US. It issues par value common stock and uses the cost method for treasury stock. In the tables, OCI stands for other comprehensive income and ROU for right of use.
+The US manufacturer selected its own five-digit codes within the ranges suggested by QuickBooks Online US. It issues par value common stock and uses the cost method for treasury stock.
+
+Dr and Cr indicate the usual entry for an increase. “Both” means the side depends on the transaction. OCI stands for other comprehensive income, ROU for right of use and R&D for research and development.
 
 **Cash, receivables and inventories.**
 
@@ -1048,7 +1090,7 @@ $$
 \end{array}
 $$
 
-The company tracks accumulated depreciation separately for buildings and equipment. It also keeps separate right-of-use (ROU) asset accounts for operating and finance leases.
+The company tracks accumulated depreciation separately for buildings and equipment. It also keeps separate right-of-use asset accounts for operating and finance [[lease-accounting|leases]].
 
 **Payables and withholdings.**
 
@@ -1060,8 +1102,8 @@ $$
 20100 & \text{Credit card payable} & \text{Cr} \\
 20500 & \text{Notes payable} & \text{Cr} \\
 21000 & \text{Wages payable} & \text{Cr} \\
-21100 & \text{Payroll tax withheld} & \text{Cr} \\
-21200 & \text{Employer taxes payable} & \text{Cr} \\
+21100 & \text{Employee tax withheld} & \text{Cr} \\
+21200 & \text{Employer payroll tax due} & \text{Cr} \\
 21300 & \text{Sales tax payable} & \text{Cr} \\
 21400 & \text{Income tax payable} & \text{Cr} \\
 21500 & \text{Interest payable} & \text{Cr} \\
@@ -1071,7 +1113,7 @@ $$
 \end{array}
 $$
 
-Account `21100` holds taxes withheld from employees' pay and awaiting remittance. The employer's own unpaid payroll taxes go to `21200`, with the corresponding expense in `60100`.
+Taxes withheld from employees’ pay go to `21100` until the company remits them. The employer also owes payroll taxes of its own. For administrative staff, the company debits the expense in `60100` and credits the liability in `21200`.
 
 **Long-term obligations and equity.**
 
@@ -1079,13 +1121,13 @@ $$
 \small\begin{array}{lll}
 \text{Code} & \text{Account} & \text{Side} \\
 \hline
-25000 & \text{Long-term debt} & \text{Cr} \\
+25000 & \text{Long-term loans} & \text{Cr} \\
 25100 & \text{Bonds payable} & \text{Cr} \\
 25200 & \text{Operating lease liability} & \text{Cr} \\
 25300 & \text{Finance lease liability} & \text{Cr} \\
 28000 & \text{Deferred tax liabilities} & \text{Cr} \\
 30000 & \text{Common stock} & \text{Cr} \\
-30100 & \text{Additional paid-in capital} & \text{Cr} \\
+30100 & \text{Paid-in capital over par} & \text{Cr} \\
 31000 & \text{Retained earnings} & \text{Cr} \\
 31200 & \text{Treasury stock} & \text{Dr} \\
 32000 & \text{Accumulated OCI} & \text{Both} \\
@@ -1105,7 +1147,7 @@ $$
 \end{array}
 $$
 
-Account `30100` captures the investors' contribution above par. It does not enter sales revenue.
+The premium over par goes to `30100` as additional paid-in capital. Both credits increase stockholders’ equity. Neither affects sales revenue.
 
 **Revenue and cost of sales.**
 
@@ -1124,7 +1166,7 @@ $$
 \end{array}
 $$
 
-Deduct sales returns, allowances and discounts in `41000` and `41100` when reconciling gross to net sales.
+To reconcile gross to net sales, deduct the returns, allowances and discounts in `41000` and `41100`. To check cost of goods sold, trace the share of factory overhead allocated to the units sold. That portion belongs in `50000`. The share allocated to unsold units remains in [[inventory|inventory]].
 
 **Operating expenses.**
 
@@ -1142,7 +1184,7 @@ $$
 61200 & \text{Utilities} & \text{Dr} \\
 62000 & \text{Advertising} & \text{Dr} \\
 62500 & \text{Sales commissions} & \text{Dr} \\
-63000 & \text{Research and development} & \text{Dr} \\
+63000 & \text{R\&D expense} & \text{Dr} \\
 63500 & \text{Credit loss expense} & \text{Dr} \\
 64000 & \text{Office expenses} & \text{Dr}
 \end{array}
@@ -1166,7 +1208,9 @@ $$
 
 ### Hong Kong (72 accounts)
 
-This Hong Kong-incorporated company uses selected accounts from Odoo 19.0's Hong Kong template. The loader pads short codes with zeros on the right to make six digits. For example, `1240` becomes `124000`. Asterisks mark additions made for this example. The account names describe how the company uses each account.
+This trading company is incorporated in Hong Kong. It uses selected accounts from Odoo 19.0’s Hong Kong template. The software pads short codes with zeros on the right to make six digits, so `1240` becomes `124000`. Asterisks mark the company’s additions. Account names describe how the company uses each account.
+
+Dr and Cr indicate the usual entry for an increase. “Both” means the side depends on the transaction.
 
 **Fixed assets, deposits and receivables.**
 
@@ -1176,13 +1220,13 @@ $$
 \hline
 111000 & \text{Furniture and fixtures} & \text{Dr} \\
 113000 & \text{Equipment} & \text{Dr} \\
-113900^{\ast} & \text{Accum. dep., equipment} & \text{Cr} \\
-114000 & \text{Leasehold improvements} & \text{Dr} \\
+113900^{\ast} & \text{Accum. dep. on 113000} & \text{Cr} \\
+114000 & \text{Leasehold fit-out} & \text{Dr} \\
 116000 & \text{Investments} & \text{Dr} \\
-120001^{\ast} & \text{Current account} & \text{Dr} \\
+120001^{\ast} & \text{Bank current account} & \text{Dr} \\
 121001^{\ast} & \text{Cash on hand} & \text{Dr} \\
 124000 & \text{Trade receivables} & \text{Dr} \\
-124100 & \text{Utility and rent deposits} & \text{Dr} \\
+124100 & \text{Rent, utility deposits} & \text{Dr} \\
 124200 & \text{Supplier prepayments} & \text{Dr} \\
 124500 & \text{Other deposits} & \text{Dr} \\
 124600 & \text{Other receivables} & \text{Dr} \\
@@ -1196,26 +1240,26 @@ $$
 \small\begin{array}{lll}
 \text{Code} & \text{Account} & \text{Side} \\
 \hline
-125000 & \text{Receipts clearing} & \text{Both} \\
-126000 & \text{Dispatch clearing} & \text{Both} \\
+125000 & \text{Goods received, clearing} & \text{Both} \\
+126000 & \text{Goods sent, clearing} & \text{Both} \\
 127000 & \text{Inventory} & \text{Dr} \\
 127900^{\ast} & \text{Inventory allowance} & \text{Cr} \\
 140000 & \text{Prepaid expenses} & \text{Dr} \\
 150000^{\ast} & \text{Right-of-use assets} & \text{Dr} \\
-150900^{\ast} & \text{Accum. depreciation} & \text{Cr} \\
+150900^{\ast} & \text{Accum. dep. on 150000} & \text{Cr} \\
 160000^{\ast} & \text{Contract assets} & \text{Dr}
 \end{array}
 $$
 
-The goods receipts and dispatch clearing accounts, `125000` and `126000`, help reconcile inventory movements when goods and invoices arrive at different times.
+Goods and invoices can arrive on different days. The company uses `125000` to match goods received to suppliers’ invoices and `126000` to match goods dispatched to invoices issued to customers.
 
-**Payables, MPF and borrowing.**
+**Payables, pension contributions and borrowings.**
 
 $$
 \small\begin{array}{lll}
 \text{Code} & \text{Account} & \text{Side} \\
 \hline
-210100^{\ast} & \text{Bank term loans} & \text{Cr} \\
+210100^{\ast} & \text{Long-term bank loans} & \text{Cr} \\
 211000^{\ast} & \text{Lease liabilities} & \text{Cr} \\
 221000 & \text{Accrued expenses} & \text{Cr} \\
 221001 & \text{Employer MPF due} & \text{Cr} \\
@@ -1230,7 +1274,7 @@ $$
 \end{array}
 $$
 
-The two Mandatory Provident Fund (MPF) payables come from different sources. The employer debits `521700` and credits `221001` for its own contribution. The amount withheld from employees' pay goes to `221002`. Remittance clears both payables.
+The company records two amounts payable to the Mandatory Provident Fund (MPF) trustee. It debits `521700` and credits `221001` for its own contribution. It credits `221002` for the amount withheld from employees’ pay. Payment to the trustee clears both liabilities.
 
 **Equity and income.**
 
@@ -1240,7 +1284,7 @@ $$
 \hline
 310000 & \text{Share capital} & \text{Cr} \\
 320000 & \text{Retained earnings} & \text{Cr} \\
-330000 & \text{Current-year result} & \text{Both} \\
+330000 & \text{Annual profit or loss} & \text{Both} \\
 410000 & \text{Sales revenue} & \text{Cr} \\
 411000^{\ast} & \text{Service income} & \text{Cr} \\
 421000 & \text{Sundry income} & \text{Cr} \\
@@ -1250,7 +1294,7 @@ $$
 \end{array}
 $$
 
-In line with paragraph 108 of Hong Kong Accounting Standard 1, ordinary share capital and retained earnings appear under equity. The Odoo 19.0 source file assigns `liability_current` to codes `31` and `32`. Grouping by that field alone would put both amounts in current liabilities.
+Ordinary share capital and retained earnings appear under equity in line with paragraph 108 of Hong Kong Accounting Standard 1. The Odoo 19.0 source file assigns `liability_current` to codes `31` and `32`. Grouping accounts by that field alone would put both amounts in current liabilities.
 
 **Trading costs and overheads.**
 
@@ -1274,7 +1318,7 @@ $$
 \end{array}
 $$
 
-A prepayment for a shipment goes to `124200`. On obtaining control of the goods the company records their cost in inventory, `127000`. If it sells half the shipment, it transfers only the cost of the units sold to `510100` when it recognizes the revenue.
+A prepayment for a shipment goes to `124200`. When the company gains control of the goods, it transfers their cost to inventory (`127000`). If it sells half the shipment, it transfers only the cost of the units sold to `510100` when it recognizes the revenue.
 
 **Staff costs, professional fees and other expenses.**
 
@@ -1301,6 +1345,40 @@ $$
 525000 & \text{Discounts allowed} & \text{Dr}
 \end{array}
 $$
+
+### Mistaking an advance for a collection
+
+C pays RMB 50,000 for goods due next month. A clerk mistakes it for payment of an old invoice and credits C’s receivables account. Deducting C’s credit from the net receivables due from A and B would give the following incorrect balance in yuan.
+
+$$
+190{,}000-50{,}000=140{,}000.
+$$
+
+This would understate both receivables and contract liabilities by RMB 50,000.
+
+Once the contract confirms the advance, the accountant debits receivables to reverse the credit to C’s account and credits contract liabilities for RMB 50,000, ignoring taxes. If C had simply sent the money in error, the factory would owe a refund and would credit a payable instead.
+
+### When a payment bypasses the subledger
+
+A clerk who records a collection directly in the receivables control account can enter a balanced [[journal-entry|journal entry]] while leaving the customer’s balance unchanged. To keep the two records in agreement, a company can block manual entries to the control account and let the system [[posting|post]] from the subledger.
+
+### Transferring research costs at month-end
+
+The office costs go straight to the office expenses subaccount of `6602`. The accountant initially debits the expense subaccount of `5301`, research and development expenditure, for the cost of the experiments. At month-end the accountant debits the research expenses subaccount of `6602` and credits the expense subaccount of `5301`.
+
+The factory’s 2025 statements follow China’s Accounting Standards for Business Enterprises and the format in Annex 2 of Ministry of Finance Notice No. 6 of 2019. The research expenses subaccount supplies the amount for the research and development line.
+
+### Share capital and premiums
+
+The mainland and US companies in this example issue [[common-stock|ordinary shares]] with a par value. They record the par value as share capital and any excess separately as share premium or additional paid-in capital. Since 3 March 2014, companies incorporated in Hong Kong with share capital have issued shares without a par value. Ignoring issue costs, they credit the full proceeds to share capital. Check where a Hong Kong-listed issuer is incorporated before applying that rule.
+
+### Mapping accounts on consolidation
+
+When preparing [[consolidated-statements|consolidated financial statements]], a parent can map the three local receivables accounts to the same reporting line. If a subsidiary recognizes revenue in a different period from the one required by group policy, the parent also needs to adjust the amounts for the affected periods.
+
+### Reporting tags and account codes
+
+US domestic companies filing Form 10-K with the Securities and Exchange Commission (SEC) embed eXtensible Business Reporting Language (XBRL) tags directly in the financial statements, a format known as Inline XBRL. A tag identifies a reported item such as net receivables. The figure may come from two or more ledger accounts.
 
 # 图源 / Figure sources
 

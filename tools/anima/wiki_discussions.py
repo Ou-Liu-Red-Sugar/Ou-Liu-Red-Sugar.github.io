@@ -146,7 +146,10 @@ def collect(*, slug=None, lang=None, author=None, since=None, read=graphql):
                 continue
             # Derive the return link from the site's own config, never a URL
             # pasted into a comment. The archived quotation survives rewrites.
-            source = f"{base}/{language}/wiki/{article}/"
+            if article == "index" and slot != "entry":
+                continue
+            suffix = "#wiki-feedback" if article == "index" else f"{article}/"
+            source = f"{base}/{language}/wiki/{suffix}"
             if slot.startswith("note:"):
                 source += "#note-" + slot[5:]
             elif slot.startswith("section:"):

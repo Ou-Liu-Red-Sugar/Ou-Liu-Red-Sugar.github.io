@@ -3,6 +3,12 @@
 {{- range .Sites -}}
   {{- range where .RegularPages "Section" "in" (slice "notes" "notebook" "accounting") -}}
     {{- $titles.Set .RelPermalink .LinkTitle -}}
+    {{- if eq .Section "notes" -}}
+      {{- $note := . -}}
+      {{- range partial "mathnotes/headings.html" . -}}
+        {{- $titles.Set (print $note.RelPermalink "#" .id) (printf "%s · %s" $note.LinkTitle .label) -}}
+      {{- end -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- return $titles.Values -}}

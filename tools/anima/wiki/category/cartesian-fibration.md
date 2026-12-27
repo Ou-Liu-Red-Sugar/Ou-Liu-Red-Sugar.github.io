@@ -15,14 +15,16 @@ locators = [{page = 66, locator = "Definition 3.5.7"}, {page = 67, locator = "Co
 
 # 拉回纤维化
 
-设 $V\subseteq U$ 是空间 $X$ 的两个开集。给定 $U$ 上的向量丛 $E$，就能把它限制到 $V$ 上。包含映射 $V\hookrightarrow U$ 因而有了一个指向 $E$ 的提升 $E|_V\to E$。
+设 $V\subseteq U$ 是空间 $X$ 的两个开集。给定向量丛 $\pi\colon E\to U$，把它限制到 $V$ 上，就是只保留落在 $V$ 上方的向量。这样得到的向量丛 $E|_V=\pi^{-1}(V)$ 自然地包含在 $E$ 中。
 
-这个提升有什么特殊之处？再取开集 $W\subseteq V$ 和 $W$ 上的向量丛 $G$。若丛映射 $h\colon G\to E$ 覆盖 $W\hookrightarrow U$，它的像就落在 $E|_V$ 中。
+考虑 $X$ 的各个开集上的向量丛，只取覆盖开集间包含映射的丛映射。把向量丛送到它的底空间，把丛映射送到它所覆盖的包含映射，就得到一个函子 $p$。在 $p$ 下，$E|_V\hookrightarrow E$ 是 $V\hookrightarrow U$ 的一个提升。
+
+这个提升有什么特殊之处？再取开集 $W\subseteq V$ 和 $W$ 上的向量丛 $G$。若丛映射 $h\colon G\to E$ 覆盖 $W\hookrightarrow U$，它的像就落在 $\pi^{-1}(W)\subseteq E|_V$ 中。
 
 ![下排是开集之间的包含映射，上排从 G 到 E 的丛映射 h 经由 E 在 V 上的限制分解。](#fig-open)
 *虚线唯一地由 $h$ 确定。这就是 $E|_V\to E$ 作为拉回态射的泛性质。*
 
-无论怎样选取开集 $V\subseteq U$ 和 $U$ 上的向量丛，都有这样的提升。我们说，忘掉向量丛只保留开集的函子是**拉回纤维化**。
+无论怎样选取开集 $V\subseteq U$ 和 $U$ 上的向量丛 $E$，都能找到这样的拉回态射。我们称 $p$ 为**拉回纤维化**。
 
 ## 定义
 
@@ -34,26 +36,35 @@ $$
 
 ## 例子
 
-**向量丛的限制.** 在开头的例子中，[[total-category|全范畴]]的对象是 $(U,E)$，态射是覆盖开集间包含映射的丛映射。对 $i\colon V\hookrightarrow U$，有
+**向量丛的限制.** 在开头的例子中，[[total-category|全范畴]]的对象是 $(U,E)$，态射是覆盖开集间包含映射的丛映射。给定 $i\colon V\hookrightarrow U$ 和 $V$ 上的向量丛 $F$，把丛映射的取值范围限制到 $E|_V$ 就得到双射
 $$
 \operatorname{Hom}_{i}((V,F),(U,E))
 \cong \operatorname{Hom}_V(F,E|_V).
 $$
-左边只取位于 $i$ 上方的态射。取 $F=E|_V$，右边的恒等态射给出开头的拉回提升。这里用的是经典范畴，映射生象静止，因而要求相容的分解组成可缩生象，就等于要求分解存在且唯一。
+左边只取位于 $i$ 上方的态射，右边的丛映射则覆盖 $V$ 上的恒等映射。取 $F=E|_V$，右边的恒等态射就对应于开头的拉回提升。这里用的是经典范畴，映射生象都是静止的。因此，要求相容的分解组成可缩生象，就等于要求这样的分解存在且唯一。
 
-**光滑流形.** 在箭头范畴中，取终点的函子把交换方块送到它的下边。由 [[cartesian-arrow|拉回态射的判据]]，拉回提升正是把右边与下边补成拉回方块。因此这个函子是拉回纤维化当且仅当原范畴有拉回。
+**取箭头的终点.** 在箭头范畴中，取终点的函子把交换方块送到它的下边。由 [[cartesian-arrow|$p$-拉回态射的判据]]，求拉回提升就是给定右边和下边，把方块补成拉回方块。因此这个函子是拉回纤维化当且仅当原范畴有拉回。
 
-在无边界光滑流形的经典范畴中，横截足以保证拉回存在，却不是必要条件。例如一条直线到平面的嵌入与自身不横截，但它与自身的拉回仍是这条直线。换成平方映射 $q(t)=t^2$，下图中的拉回就不存在了。
+**光滑流形.** 在无边界光滑流形的经典范畴中，两个映射横截就有拉回。若它们不横截，拉回有时仍然存在。例如，一条直线到平面的嵌入与自身不横截，但沿自身拉回仍得到这条直线。
+
+若把平方映射 $q(t)=t^2$ 沿自身拉回，会怎样？假设有下图的拉回方块。
 
 ![假设两个平方映射有拉回 P，投影为 p₁ 与 p₂。](#fig-test)
-*若 $P$ 存在，从单点映入这个方块可知，$j=(p_1,p_2)$ 将 $P$ 的点一一对应到满足 $x^2=y^2$ 的点。*
+*从单点映入这个方块可知，$j=(p_1,p_2)\colon P\to\mathbb R^2$ 将 $P$ 的点一一对应到满足 $x^2=y^2$ 的点。*
 
-由泛性质，两条曲线 $t\mapsto(t,\pm t)$ 都能光滑地提升到 $P$，在 $t=0$ 时经过同一点 $o$。
+这些点恰好组成两条直线 $y=x$ 和 $y=-x$。对两种符号选择都有 $q(t)=q(\pm t)$，所以由拉回的泛性质，存在光滑曲线 $\gamma_\pm\colon\mathbb R\to P$ 满足
+$$
+j(\gamma_\pm(t))=(t,\pm t).
+$$
+原点在 $P$ 中只有一个原像 $o$，所以 $\gamma_+(0)=\gamma_-(0)=o$。在 $t=0$ 处求导就得到
+$$
+d j_o\bigl(\gamma_\pm'(0)\bigr)=(1,\pm1).
+$$
 
 ![两条斜率为 1 和负 1 的直线交于原点，箭头标出两个速度的方向。](#fig-cross)
-*微分 $d j_o$ 的像含有 $(1,1)$ 和 $(1,-1)$，它们张成 $\mathbb R^2$，故 $d j_o$ 满射。*
+*这两个速度向量张成 $\mathbb R^2$，故 $d j_o$ 满射。*
 
-由浸没定理，$j(P)$ 应含原点的一个开邻域，但这两条直线合起来也不包含这样的邻域。
+由浸没定理，$j(P)$ 应含原点的一个开邻域，但这两条直线合起来也不包含这样的邻域。因此 $q$ 与自身的拉回不存在，取箭头终点的函子在这里也就不是拉回纤维化。
 
 ## 性质
 
@@ -62,25 +73,29 @@ $$
 ![从 x 到 y 的 φ 先经同一纤维内的虚线 v，再经拉回提升到 y。](#fig-1)
 *由 $\alpha_y$ 的泛性质，纤维 $\mathcal E_a$ 中的 $v$ 连同与底下分解相容的同伦 $\alpha_y v\simeq\varphi$ 组成可缩生象。*
 
-**拉回函子.** 若 $u\colon y_1\to y_2$ 是 $\mathcal E_b$ 中的态射，就把上述分解用于 $u\alpha_{y_1}$。
+**拉回函子.** 若 $u\colon y_1\to y_2$ 是 $\mathcal E_b$ 中的态射，则 $u\alpha_{y_1}$ 位于 $f$ 上方，终点为 $y_2$。因此可以将它经由 $\alpha_{y_2}$ 分解。
 
 ![右边的 u 与上边的提升复合，沿下边的提升分解，得到左边的虚线。](#fig-2)
 *虚线给出 $f^*(u)$。固定 $f$ 时，$f^*$ 保持态射方向。*
 
-这样得到函子 $f^*\colon\mathcal E_b\to\mathcal E_a$。反变的是 $b\mapsto\mathcal E_b$。沿 $a\xrightarrow f b\xrightarrow g c$ 逐次拉回时，两条拉回提升的复合仍是拉回提升。与直接沿 $gf$ 的提升比较，就得到自然等价
+这样就得到拉回函子 $f^*\colon\mathcal E_b\to\mathcal E_a$。反变的是底范畴上的对应 $b\mapsto\mathcal E_b$。例如，给定 $a\xrightarrow f b\xrightarrow g c$，要把 $\mathcal E_c$ 中的对象拉回到 $\mathcal E_a$，可以先沿 $g$、再沿 $f$ 拉回。两条拉回提升的复合仍是拉回提升，与直接沿 $gf$ 的提升比较，就得到自然等价
 $$
 f^*g^*\simeq(gf)^*.
 $$
 恒等态射本身就是拉回提升，故 $(\operatorname{id}_b)^*\simeq\operatorname{id}_{\mathcal E_b}$。由于相容比较的选法组成可缩生象，这些比较与更长的复合相容。
 
-**右纤维化.** 若每个纤维都是生象，第一张分解图中的 $v$ 就是等价。因此每条 $\varphi$ 都是拉回态射，$p$ 是[[right-fibration|右纤维化]]。
+**右纤维化.** 设 $p$ 是拉回纤维化。若它的每个纤维都是生象，则分解 $\varphi\simeq\alpha_yv$ 中的 $v$ 是等价。等价是拉回态射，而拉回态射对复合封闭，所以每条 $\varphi$ 都是拉回态射。此时 $p$ 是[[right-fibration|右纤维化]]。
 
-**只检验同一纤维的局限.** 若只检验 $f\colon a\to b$ 上方指向 $y$ 的态射，就漏掉了 $fg$ 上方的态射，其中 $g\colon c\to a$ 可以任取。在经典范畴中，前一种检验只要求每个这样的态射唯一地分解成纤维 $\mathcal E_a$ 中的态射与 $\alpha_y$ 的复合。看下图的偏序集，令 $p$ 把 $x,x'$ 送到 $0$，把 $y,z$ 分别送到 $1,2$。
+**只检验 $f$ 上方的态射.** 上面的分解只涉及 $f$ 上方的态射。反过来，只检验这些态射的分解，能否断定给定的态射 $\alpha_y\colon x\to y$ 是 $p$-拉回态射？
+
+在经典范畴中，这项检验只要求每条位于 $f$ 上方、指向 $y$ 的态射都能唯一地经由 $\alpha_y$ 分解，且第一步位于 $\mathrm{id}_a$ 上方。拉回态射的泛性质则要求，对任意 $g\colon c\to a$，每条位于 $fg$ 上方、指向 $y$ 的态射都能唯一地经由 $\alpha_y$ 分解，且第一步位于 $g$ 上方。
+
+考虑下图的偏序集。令 $p$ 把 $x,x'$ 送到 $0$，把 $y,z$ 分别送到 $1,2$。
 
 ![偏序集有两条从 x 到 z 的链，分别经过 x′ 与 y。x′ 与 y 不可比。](#fig-poset)
-*$u,v$ 都通过了各自的局部检验。对 $0\to2$，通过检验的是 $k$，因为 $vu=ki$。*
+*$u$ 和 $v$ 是各自底态射上方仅有的态射。对 $0\to2$，$k$ 和 $vu$ 都唯一地经由 $k$ 分解，因为 $vu=ki$。*
 
-从 $z$ 先后取局部提升 $v,u$ 得到 $x$，直接提升 $0\to 2$ 却得到 $x'$。比较态射 $i$ 不可逆。
+按这个较弱的条件，从 $z$ 先后取提升 $v,u$ 得到 $x$，直接提升 $0\to 2$ 却得到 $x'$。比较态射 $i$ 不可逆。
 
 事实上，$k$ 不能经由 $v$ 分解，因为没有 $x'\to y$。所以 $v$ 不是拉回态射。它又是 $1\to2$ 上方唯一的态射，因而 $p$ 不是拉回纤维化。
 
@@ -94,14 +109,16 @@ $$
 
 # cartesian fibration
 
-Let $V\subseteq U$ be open subsets of a space $X$. Restrict a vector bundle $E$ on $U$ to $V$. This gives a lift $E|_V\to E$ of the inclusion $V\hookrightarrow U$ ending at $E$.
+Let $V\subseteq U$ be open subsets of a space $X$. Restricting a vector bundle $\pi\colon E\to U$ to $V$ amounts to keeping just the vectors lying over $V$. The resulting bundle $E|_V=\pi^{-1}(V)$ is naturally a subspace of $E$.
 
-What distinguishes this lift? Take a smaller open set $W\subseteq V$ and a vector bundle $G$ on $W$. Any bundle map $h\colon G\to E$ covering $W\hookrightarrow U$ has image in $E|_V$.
+Consider vector bundles on the open subsets of $X$, with bundle maps covering inclusions. Sending each bundle to its base and each bundle map to the inclusion it covers defines a functor $p$. Under $p$, the inclusion $E|_V\hookrightarrow E$ lifts $V\hookrightarrow U$.
+
+What distinguishes this lift? Take a smaller open set $W\subseteq V$ and a vector bundle $G$ on $W$. Any bundle map $h\colon G\to E$ covering $W\hookrightarrow U$ has image in $\pi^{-1}(W)\subseteq E|_V$.
 
 ![The lower row consists of two open inclusions. The bundle map h from G to E factors through the restriction of E to V.](#fig-open)
 *The map $h$ uniquely determines the dashed arrow. This is the universal property of $E|_V\to E$ as a cartesian arrow.*
 
-Every inclusion admits such a lift for every bundle on the larger open set. We say that the functor sending a bundle to its open set is a **cartesian fibration**.
+Every inclusion admits such a cartesian lift for every bundle on the larger open set. We call $p$ a **cartesian fibration**.
 
 ## Definition
 
@@ -113,26 +130,35 @@ We call $p$ a **cartesian fibration** if for each $f\colon a\to b$ and $y\in\mat
 
 ## Examples
 
-**Restriction of vector bundles.** In the opening example the [[total-category|total category]] has pairs $(U,E)$ as objects and bundle maps covering open inclusions as morphisms. For $i\colon V\hookrightarrow U$ we have
+**Restriction of vector bundles.** In the opening example the [[total-category|total category]] has pairs $(U,E)$ as objects and bundle maps covering open inclusions as morphisms. Given $i\colon V\hookrightarrow U$ and a vector bundle $F$ on $V$, restricting the codomain of a bundle map to $E|_V$ gives a bijection
 $$
 \operatorname{Hom}_{i}((V,F),(U,E))
 \cong \operatorname{Hom}_V(F,E|_V).
 $$
-The left side consists of morphisms over $i$. For $F=E|_V$, the identity on the right gives the cartesian lift above. These are ordinary categories, so the mapping animae are static. Contractibility of the anima of compatible factorizations reduces to existence and uniqueness.
+The left side consists of morphisms over $i$. The maps on the right cover the identity of $V$. For $F=E|_V$, the identity on the right gives the cartesian lift above. These are ordinary categories, so the mapping animae are static. Contractibility of the anima of compatible factorizations reduces to existence and uniqueness.
 
-**Smooth manifolds.** On an arrow category, evaluation at the endpoint sends a commutative square to its bottom edge. By the [[cartesian-arrow|criterion for cartesian arrows]], a cartesian lift completes the right and bottom edges to a pullback square. Thus evaluation is a cartesian fibration exactly when the original category has pullbacks.
+**Evaluation at the endpoint.** On an arrow category, evaluation at the endpoint sends a commutative square to its bottom edge. By the [[cartesian-arrow|criterion for cartesian arrows]], a cartesian lift completes the right and bottom edges to a pullback square. Thus evaluation is a cartesian fibration exactly when the original category has pullbacks.
 
-In the ordinary category of smooth manifolds without boundary, transversality suffices for a pullback to exist but is not necessary. The inclusion of a line in the plane is not transverse to itself, yet its pullback along itself is that line. In contrast, for the squaring map $q(t)=t^2$ the following pullback does not exist.
+**Smooth manifolds.** In the ordinary category of smooth manifolds without boundary, transverse maps admit a pullback. A pullback can also exist without transversality. For example, the inclusion of a line in the plane is not transverse to itself, yet its pullback along itself is that line.
+
+What happens if we try to pull the squaring map $q(t)=t^2$ back along itself? Suppose the following square is a pullback.
 
 ![A hypothetical pullback P of the two squaring maps with projections p₁ and p₂.](#fig-test)
-*If $P$ existed, testing on a point would show that $j=(p_1,p_2)$ maps the points of $P$ bijectively to the solutions of $x^2=y^2$.*
+*Mapping a point into the square shows that $j=(p_1,p_2)\colon P\to\mathbb R^2$ maps the points of $P$ bijectively to the solutions of $x^2=y^2$.*
 
-The two curves $t\mapsto(t,\pm t)$ would lift smoothly to $P$ by the universal property and pass through the same point $o$ at $t=0$.
+These solutions form the two lines $y=x$ and $y=-x$. Since $q(t)=q(\pm t)$, the universal property gives smooth curves $\gamma_\pm\colon\mathbb R\to P$ with
+$$
+j(\gamma_\pm(t))=(t,\pm t).
+$$
+The origin has a single preimage $o$ under $j$, so $\gamma_+(0)=\gamma_-(0)=o$. Differentiating at $t=0$ gives
+$$
+d j_o\bigl(\gamma_\pm'(0)\bigr)=(1,\pm1).
+$$
 
 ![The lines of slopes 1 and −1 cross at the origin. The arrows indicate the two velocity vectors.](#fig-cross)
-*The image of the differential $d j_o$ contains both $(1,1)$ and $(1,-1)$, which span $\mathbb R^2$. Hence the differential is surjective.*
+*The two velocity vectors span $\mathbb R^2$, so $d j_o$ is surjective.*
 
-By the submersion theorem, $j(P)$ would contain a neighborhood of the origin. The union of the two lines contains no such neighborhood.
+By the submersion theorem, $j(P)$ would contain a neighborhood of the origin. The union of the two lines contains no such neighborhood. Thus $q$ has no pullback along itself, and evaluation at the endpoint is not a cartesian fibration here.
 
 ## Properties
 
@@ -141,25 +167,29 @@ By the submersion theorem, $j(P)$ would contain a neighborhood of the origin. Th
 ![The arrow φ from x to y factors through the dashed arrow v in the first fiber followed by the cartesian lift.](#fig-1)
 *By the universal property of $\alpha_y$, maps $v$ in $\mathcal E_a$ with homotopies $\alpha_y v\simeq\varphi$ compatible with the given factorization form a contractible anima.*
 
-**Pullback functors.** For a morphism $u\colon y_1\to y_2$ in $\mathcal E_b$, apply the factorization to $u\alpha_{y_1}$.
+**Pullback functors.** For a morphism $u\colon y_1\to y_2$ in $\mathcal E_b$, the composite $u\alpha_{y_1}$ lies over $f$ and ends at $y_2$. We may therefore factor it through $\alpha_{y_2}$.
 
 ![Compose the top lift with u on the right and factor through the bottom lift to obtain the dashed arrow on the left.](#fig-2)
 *The dashed map gives $f^*(u)$. For fixed $f$, the functor $f^*$ preserves the direction of morphisms.*
 
-This gives a functor $f^*\colon\mathcal E_b\to\mathcal E_a$. The assignment $b\mapsto\mathcal E_b$ is contravariant. For $a\xrightarrow f b\xrightarrow g c$, two successive cartesian lifts compose to a cartesian lift. Comparing it with a lift along $gf$ gives the natural equivalence
+This gives a pullback functor $f^*\colon\mathcal E_b\to\mathcal E_a$. It is the assignment $b\mapsto\mathcal E_b$ that is contravariant. For example, given $a\xrightarrow f b\xrightarrow g c$, we can pull an object of $\mathcal E_c$ back to $\mathcal E_a$ by first pulling back along $g$ and then along $f$. The composite of the two cartesian lifts is again cartesian. Comparing it with a lift along $gf$ gives the natural equivalence
 $$
 f^*g^*\simeq(gf)^*.
 $$
 Identity arrows are cartesian lifts, so $(\operatorname{id}_b)^*\simeq\operatorname{id}_{\mathcal E_b}$. Uniqueness up to contractible choice makes these comparisons coherent for longer composites.
 
-**Right fibrations.** If every fiber is an anima, $v$ in the factorization is an equivalence. Thus every $\varphi$ is cartesian and $p$ is a [[right-fibration|right fibration]].
+**Right fibrations.** Suppose $p$ is a cartesian fibration and each of its fibers is an anima. Then $v$ in the factorization $\varphi\simeq\alpha_yv$ is an equivalence. Equivalences are cartesian, and cartesian arrows are closed under composition. Thus every $\varphi$ is cartesian and $p$ is a [[right-fibration|right fibration]].
 
-**Testing a single fiber.** If we only test factorizations through $\alpha_y$ for maps over $f$, we miss maps over composites $fg$ for arbitrary $g\colon c\to a$. In ordinary categories the local test only asks for a unique factorization of each such map to $y$ as a map in the fiber $\mathcal E_a$ followed by $\alpha_y$. In the poset below, let $p$ send $x,x'$ to $0$ and $y,z$ to $1,2$, respectively.
+**Testing only maps over $f$.** The factorization above only involved maps over $f$. Conversely, is it enough to test such maps to conclude that a given arrow $\alpha_y\colon x\to y$ over $f$ is $p$-cartesian?
+
+In ordinary categories this test only asks that each map over $f$ ending at $y$ factor uniquely through $\alpha_y$ by a map in $\mathcal E_a$. The cartesian property also requires a unique factorization of each map over $fg$ ending at $y$ through $\alpha_y$ by a map over $g$, for every $g\colon c\to a$.
+
+In the poset below, let $p$ send $x,x'$ to $0$ and $y,z$ to $1,2$, respectively.
 
 ![Two chains from x to z pass through x′ and y, which are incomparable.](#fig-poset)
-*Both $u$ and $v$ pass the respective local tests. Over $0\to2$, it is $k$ that passes, since $vu=ki$.*
+*The arrows $u$ and $v$ are the only ones over their respective base arrows. Both arrows over $0\to2$ factor uniquely through $k$, since $vu=ki$.*
 
-Following the local lifts $v$ and $u$ back from $z$ gives $x$, whereas lifting $0\to2$ directly gives $x'$. The comparison $i$ is not invertible.
+Under the weaker condition, following the lifts $v$ and $u$ back from $z$ gives $x$, whereas lifting $0\to2$ directly gives $x'$. The comparison $i$ is not invertible.
 
 In fact $k$ cannot factor through $v$, since there is no map $x'\to y$. Hence $v$ is not cartesian. It is the only map over $1\to2$, so $p$ is not a cartesian fibration.
 
@@ -175,7 +205,7 @@ Morphisms on the left are functors over $\mathcal B$ preserving cartesian arrows
 
 ```tikz fig-open
 \begin{tikzcd}[column sep=2.1em]
-G \arrow[r,dashed] \arrow[rr,bend left=34,"h"] \arrow[d] & E|_V \arrow[r,hook] \arrow[d] \arrow[dr,phantom,"\lrcorner",very near start] & E \arrow[d]\\
+G \arrow[r,dashed] \arrow[rr,bend left=34,"h"] \arrow[d] & E|_V \arrow[r,hook] \arrow[d] \arrow[dr,phantom,"\lrcorner",very near start] & E \arrow[d,"\pi"]\\
 W \arrow[r,hook] & V \arrow[r,hook] & U
 \end{tikzcd}
 ```

@@ -100,26 +100,26 @@ locators = [{ locator = "Definition 3.2", page = 32 }, { locator = "Lemma 3.5", 
 
 # 前推测度与概率分布
 
-独立地抛两次公平硬币，正面记为 $1$，反面记为 $0$。现在只记下正面的次数 $S$。如果 $S=1$，还能分清是哪一次抛出了正面吗？
+把一枚公平硬币独立地抛两次，正面记为 $1$，反面记为 $0$。用 $S$ 表示正面出现的次数。如果只知道 $S=1$，还能分清哪一次抛出了正面吗？
 
 ![左边四个等可能的结果中，(0,0) 指向 0，(0,1) 和 (1,0) 都指向 1，(1,1) 指向 2。右边三个次数的概率依次是四分之一、二分之一、四分之一。](#fig-1)
 *若两次抛掷的结果依次是 $i,j$，正面的次数就是 $S(i,j)=i+j$。图中指向 $1$ 的两条箭头对应两种不同的先后次序。*
 
-只看次数就分不清这两种结果了。要算恰好出现一次正面的概率，两种结果却都得算进去。它们组成的事件正是 $\{1\}$ 在 $S$ 下的原像
+只凭次数分不清这两种结果。可是要算恰好出现一次正面的概率，就得把两种结果都算进去。它们组成的事件正是 $\{1\}$ 在 $S$ 下的原像
 
 $$
 S^{-1}(\{1\})=\{(0,1),(1,0)\}.
 $$
 
-这两个样本点的概率各为 $1/4$，所以 $P(S=1)=1/2$。同样，给定 $B\subseteq\{0,1,2\}$，所有使 $S$ 落在 $B$ 中的结果组成一个事件。取这个事件的概率，就得到
+这两个样本点的概率各为 $1/4$，所以 $P(S=1)=1/2$。现在任选 $B\subseteq\{0,1,2\}$。要算 $S$ 落在 $B$ 里的概率，仍然要找出所有使 $S\in B$ 的抛掷结果。把这个事件的概率记为 $\mu_S(B)$，即
 
 $$
-P(S\in B)=P\bigl(S^{-1}(B)\bigr).
+\mu_S(B)=P(S\in B)=P\bigl(S^{-1}(B)\bigr).
 $$
 
-这样，四个样本点上的概率测度就确定了正面次数 $S$ 的**分布**。虽然 $S$ 没有逆映射，但对每个集合 $B$，我们都能找出它在 $S$ 下的原像。
+这样就从四个样本点上的概率测度 $P$ 得到了 $\{0,1,2\}$ 上的概率测度 $\mu_S$，也就是 $S$ 的**分布**。这里 $S^{-1}(B)$ 表示集合的原像。即使 $S$ 没有逆映射，这个原像也有意义。
 
-一般地，设 $X$ 是测度空间，$Y$ 是可测空间。给定可测映射 $f\colon X\to Y$，可以用同样的办法在 $Y$ 上定义测度。对 $Y$ 中的每个可测集，取它的原像在 $X$ 中的测度。映射的可测性保证这些原像都可测。这样得到的测度称为**前推测度**。
+在这个例子里，样本空间的每个子集都是事件。一般的测度只在给定的 $\sigma$-代数上有定义，所以还得看原像是否可测。若映射 $f\colon X\to Y$ 可测，$Y$ 中每个可测集 $B$ 的原像 $f^{-1}(B)$ 就是 $X$ 中的可测集。把这个原像在 $X$ 中的测度赋给 $B$，就得到 $Y$ 上的**前推测度**。
 
 ## 定义
 
@@ -135,7 +135,7 @@ $$
 \mu_Z=Z_*P
 $$
 
-为 $Z$ 的**概率分布**，简称**分布**，记作 $Z\sim\mu_Z$。
+为 $Z$ 的**概率分布**，简称**分布**。若 $\mu_Z=\nu$，就说 $Z$ 服从分布 $\nu$，记作 $Z\sim\nu$。
 
 ## 例子
 
@@ -159,7 +159,7 @@ $$
 \end{aligned}
 $$
 
-**长度的伸缩.** 设 $\lambda$ 是实轴上的 [[lebesgue-measure|Lebesgue 测度]]，$f(x)=2x$。取 $a<b$，记 $I=(a,b]$。映射 $f$ 把 $I$ 的长度放大到原来的两倍，为什么 $f_*\lambda$ 给 $I$ 的测度却只有原来的一半？比较像和原像的长度就能看出区别，
+**长度的伸缩.** 设 $\lambda$ 是实轴上的 [[lebesgue-measure|Lebesgue 测度]]，$f(x)=2x$。固定区间 $I=(a,b]$，其中 $a<b$。映射 $f$ 把 $I$ 的长度放大到原来的两倍，为什么 $f_*\lambda$ 给 $I$ 的测度却只有原来的一半？前者量的是像，后者量的是原像。
 
 $$
 \begin{aligned}
@@ -172,7 +172,7 @@ $$
 \end{aligned}
 $$
 
-作代换 $y=2x$ 时，$\mathrm dy=2\,\mathrm dx$ 中的因子 $2$ 正是像 $f(I)$ 与原区间 $I$ 的长度之比。要用前推测度表示像的长度，就得沿逆映射前推。因为 $I$ 在 $f^{-1}$ 下的原像是 $f(I)$，所以
+在代换 $y=2x$ 中，$\mathrm dy=2\,\mathrm dx$ 的因子 $2$ 正是像 $f(I)$ 与原区间 $I$ 的长度之比。要用前推测度表示像的长度，可以沿逆映射 $f^{-1}$ 前推 $\lambda$。因为 $I$ 在 $f^{-1}$ 下的原像正是 $f(I)$，所以
 
 $$
 \bigl((f^{-1})_*\lambda\bigr)(I)=\lambda(f(I)).
@@ -180,7 +180,9 @@ $$
 
 ## 性质
 
-**命题（前推与复合）.** 空集的原像是空集。若一列集合两两不交，它们的原像也两两不交，且并集的原像是各个原像的并。因此 $\mu$ 的可数可加性保证了 $f_*\mu$ 也是测度。若 $h\colon(Y,\mathcal G)\to(Z,\mathcal H)$ 也可测，则
+**命题（前推与复合）.** 空集的原像是空集。若一列集合两两不交，它们的原像也两两不交，且并集的原像是各个原像的并。因此 $\mu$ 的可数可加性保证了 $f_*\mu$ 也是测度。又因为 $f^{-1}(Y)=X$，前推保持总质量。
+
+若 $h\colon(Y,\mathcal G)\to(Z,\mathcal H)$ 也可测，则
 
 $$
 (h\circ f)_*\mu=h_*(f_*\mu).
@@ -188,7 +190,7 @@ $$
 
 事实上，对每个 $C\in\mathcal H$，两边计算的都是集合 $f^{-1}(h^{-1}(C))$ 的 $\mu$ 测度。
 
-**命题（积分换元）.** 对 $Y$ 上的非负可测函数 $g$，有
+**命题（积分换元）.** 在求 $\mathbb E[S^2]$ 时，按 $S$ 的分布对 $g(s)=s^2$ 求平均，等于在样本空间上对 $g\circ S$ 求平均。一般地，对 $Y$ 上的非负可测函数 $g$，有
 
 $$
 \int_Y g\,\mathrm d(f_*\mu)=\int_X(g\circ f)\,\mathrm d\mu.
@@ -211,13 +213,13 @@ $$
 ![上方的可测映射 f 从 X 到 Y，测度沿 f 前推。下方从 Y 上的可积函数出发，既可直接对前推测度积分，也可先与 f 复合，再在 X 上对 μ 积分。](#fig-2)
 *测度前推和函数拉回的方向相反。三角形的两条路径给出相同的积分值。*
 
-**命题（分布函数）.** 实轴上的 Borel 概率测度 $\nu$ 由它的**分布函数**
+**命题（分布函数）.** 要确定实轴上的 Borel 概率测度 $\nu$，只须知道各条半直线 $(-\infty,x]$ 的概率。这些概率定义了 $\nu$ 的**分布函数**
 
 $$
-F(x)=\nu((-\infty,x])
+F(x)=\nu((-\infty,x]).
 $$
 
-唯一确定。事实上，半直线 $(-\infty,x]$ 构成生成 Borel $\sigma$-代数的 $\pi$-系。若两个概率测度在这些半直线上取值相同，由 $\pi$-$\lambda$ 定理，它们在所有 Borel 集上也取值相同。
+事实上，这些半直线构成生成 Borel $\sigma$-代数的 $\pi$-系。若两个概率测度在这些半直线上取值相同，由 [[sigma-algebra-and-measurable-space|$\pi$-$\lambda$ 定理]]，它们在所有 Borel 集上也取值相同。
 
 半直线随 $x$ 增大而扩大，故 $F$ 单调不减。若 $x_n\downarrow x$，相应半直线的交是 $(-\infty,x]$。由有限测度的从上连续性，$F(x_n)\to F(x)$，即 $F$ 右连续。当 $x$ 趋于 $-\infty$ 或 $+\infty$ 时，半直线分别缩减到空集或扩张到整条实轴，因此
 
@@ -244,7 +246,7 @@ $$
 
 换个问法，$x$ 至少取多大，$F_S(x)$ 才能达到或超过 $u$？这时两种情形都有确定的答案。对 $u=1/4$，最小阈值是 $0$。对 $u=1/2$，最小阈值是 $1$。
 
-一般地，给定单调不减、右连续且在 $-\infty,+\infty$ 处的极限分别为 $0,1$ 的函数 $F\colon\mathbb R\to[0,1]$，对 $0<u<1$ 定义**分位数函数**（也称广义逆分布函数）
+一般地，设 $F\colon\mathbb R\to[0,1]$ 单调不减、右连续，在 $-\infty$ 和 $+\infty$ 处的极限分别为 $0$ 和 $1$。对 $0<u<1$，定义**分位数函数**（也称广义逆分布函数）
 
 $$
 Q_F(u)=\inf\{x\in\mathbb R:F(x)\ge u\}.
@@ -256,13 +258,13 @@ $$
 Q_F(u)\le x\iff u\le F(x).
 $$
 
-这就给出了半直线在 $Q_F$ 下的原像
+现在固定 $x$，看哪些 $u\in(0,1)$ 满足 $Q_F(u)\le x$。由这个等价关系可得
 
 $$
 Q_F^{-1}((-\infty,x])=(0,1)\cap(0,F(x)].
 $$
 
-这些原像都是 Borel 集，因而 $Q_F$ 可测。每个原像的长度恰好是 $F(x)$，由此可以构造分布函数为 $F$ 的随机变量。取在 $(0,1)$ 上均匀分布的随机变量 $U$，则
+这些原像都是 Borel 集，因而 $Q_F$ 可测。每个原像的长度恰好是 $F(x)$。要把这个长度解释成概率，我们取 $\Omega=(0,1)$，在它的 Borel 集上用 Lebesgue 测度定义均匀概率测度 $P=\lambda|_{(0,1)}$。令 $U(\omega)=\omega$，则 $U$ 在 $(0,1)$ 上均匀分布，而且
 
 $$
 \begin{aligned}
@@ -271,29 +273,28 @@ P(Q_F(U)\le x)&=P(U\le F(x))\\
 \end{aligned}
 $$
 
-于是满足上述条件的每个 $F$ 都是分布函数。用 $\lambda|_{(0,1)}$ 表示限制在 $(0,1)$ 的 Borel 集上的 Lebesgue 测度，它就是 $U$ 的分布。沿 $Q_F$ 前推这个测度，就得到相应的 **Lebesgue–Stieltjes 概率测度**
+于是 $Q_F(U)$ 的分布函数正是 $F$，这就证明了满足上述条件的每个 $F$ 都是分布函数。沿 $Q_F$ 前推均匀分布，得到相应的 **Lebesgue–Stieltjes 概率测度**
 
 $$
 \mu_F=(Q_F)_*(\lambda|_{(0,1)}).
 $$
 
-用 $Q_F(U)$ 抽取服从 $\mu_F$ 的样本，称为**逆变换抽样法**。
-
-## 关联
-
-**依分布收敛.** 实值随机变量 $Z_n$ [[modes-of-convergence-and-limit-theorems|依分布收敛]]到 $Z$，是指对每个有界连续函数 $g\colon\mathbb R\to\mathbb R$ 都有
+用 $Q_F(U)$ 抽取服从 $\mu_F$ 的样本，称为**逆变换抽样法**。例如，要抽取与正面次数 $S$ 同分布的样本，根据图中三个跳跃的位置和高度取
 
 $$
-\int g\,\mathrm d\mu_{Z_n}\longrightarrow\int g\,\mathrm d\mu_Z.
+Q_{F_S}(u)=
+\begin{cases}
+0,&0<u\le 1/4,\\
+1,&1/4<u\le 3/4,\\
+2,&3/4<u<1.
+\end{cases}
 $$
 
-由前推测度的换元公式，这就相当于 $\mathbb E[g(Z_n)]\to\mathbb E[g(Z)]$。这里比较的只是分布，随机变量可以定义在不同的概率空间上。
+三个区间的长度分别就是 $S$ 取 $0,1,2$ 的概率。
 
-**路径分布.** 观察一个实值随机过程时，可以只记录某一时刻的值，也可以把整条路径作为一次试验的结果。设 $Z$ 是概率空间 $(\Omega,\mathcal F,P)$ 上的实值过程，时间区间为 $[0,T]$，其中 $0<T<\infty$。
+**路径分布.** 实值随机变量 $X$ 的分布由各个阈值 $x$ 处的概率 $P(X\le x)$ 确定。对于实值随机过程，知道每个时刻的分布，能确定整条路径的分布吗？
 
-假设 $Z$ 有连续修正，选取其中一个，记为 $\widetilde Z$。对每个固定的 $t$，都有 $P(\widetilde Z_t=Z_t)=1$。又因为 $\widetilde Z$ 的样本路径几乎必然连续，可以取事件 $A\in\mathcal F$，使得 $P(A)=1$，且对每个 $\omega\in A$，路径 $t\mapsto\widetilde Z_t(\omega)$ 都连续。
-
-在 $A$ 上保留这些路径，在 $A$ 外统一取零路径。这样得到的过程仍是原过程的修正，而且每条路径都连续。以下仍用 $Z$ 表示这个过程。
+设 $Z=(Z_t)_{0\le t\le T}$ 是概率空间 $(\Omega,\mathcal F,P)$ 上的实值过程，$0<T<\infty$。先假定每条样本路径都连续。
 
 给 $\mathcal C_T=C([0,T],\mathbb R)$ 配备一致范数和相应的 Borel $\sigma$-代数。将每个样本点送到相应的路径，得到映射
 
@@ -311,16 +312,30 @@ $$
 ![从样本空间 Ω 到实轴，可以直接取 Z_t，也可以先用 Γ 记录整条连续路径，再在时刻 t 取值。两条路径都把概率测度前推到 Z_t 的分布。](#fig-4)
 *由前推与复合的关系，时刻 $t$ 的分布满足 $\mu_{Z_t}=(\mathrm{ev}_t)_*(\Gamma_*P)$。*
 
-反过来，知道每个时刻的分布，能确定路径分布吗？设随机变量 $\varepsilon$ 等概率地取 $1$ 或 $-1$。在 $[0,1]$ 上令
+反过来，只知道每个时刻的分布，一般还不能确定不同时刻的取值怎样相互依赖。例如，设 $\varepsilon$ 等概率地取 $1$ 或 $-1$，在 $[0,1]$ 上考虑两个连续过程
 
 $$
-Z_t=\varepsilon(2t-1),\qquad
+X_t=\varepsilon(2t-1),\qquad
 Y_t=\varepsilon|2t-1|.
 $$
 
-对每个固定的 $t$，由于 $\varepsilon$ 与 $-\varepsilon$ 同分布，$Z_t$ 与 $Y_t$ 也同分布。但 $Z_0Z_1=-1$，$Y_0Y_1=1$。只要把两个端点一起记录下来，就能区分这两种路径分布。
+对每个固定的 $t$，由于 $\varepsilon$ 与 $-\varepsilon$ 同分布，$X_t$ 与 $Y_t$ 也同分布。但 $X_0X_1=-1$，$Y_0Y_1=1$，所以只看两个端点的联合分布就能区分这两个过程。
 
-**最优传输.** 现在给定两个概率测度 $\mu,\nu$，分别定义在可测空间 $X,Y$ 上。能否选一个可测映射 $T\colon X\to Y$，使 $T_*\mu=\nu$？若有多个选择，还可以比较它们的代价。
+一般地，任取有限个时刻，把过程在这些时刻的取值一同记录下来，所得随机向量的分布称为**有限维分布**。取 $[0,T]$ 的一个可数稠密子集 $D$。对于连续路径，只要知道 $D$ 上所有的有限维分布，就能确定路径分布。
+
+构造路径映射 $\Gamma$ 时，我们假定了每条路径都连续。如果原过程 $X$ 有几乎必然连续的修正 $\widetilde X$，就可以在一个满概率事件上保留 $\widetilde X$ 的连续路径，在这个事件之外改用零路径。所得过程 $Z$ 的每条路径都连续，而且对每个固定的 $t$，仍有 $P(Z_t=X_t)=1$。这样定义的路径分布与连续修正的选取无关。
+
+## 关联
+
+**依分布收敛.** 实值随机变量 $Z_n$ [[modes-of-convergence-and-limit-theorems|依分布收敛]]到 $Z$，是指对每个有界连续函数 $g\colon\mathbb R\to\mathbb R$ 都有
+
+$$
+\int g\,\mathrm d\mu_{Z_n}\longrightarrow\int g\,\mathrm d\mu_Z.
+$$
+
+由前推测度的换元公式，这就相当于 $\mathbb E[g(Z_n)]\to\mathbb E[g(Z)]$。这里比较的只是分布，随机变量可以定义在不同的概率空间上。
+
+**最优传输.** 沿分位数函数前推均匀分布，可以得到实轴上任意指定的概率分布。如果出发时的分布也已指定呢？给定可测空间 $X,Y$ 上的概率测度 $\mu,\nu$，能否选一个可测映射 $T\colon X\to Y$，使 $T_*\mu=\nu$？若有多个选择，还可以比较它们的代价。
 
 设从 $x$ 到 $y$ 的单位运输代价为 $c(x,y)$，其中 $c\colon X\times Y\to[0,\infty]$ 关于乘积 $\sigma$-代数可测。Monge 问题求的是总代价的下确界
 
@@ -335,9 +350,16 @@ $$
 \int_{X\times Y}c\,\mathrm d\pi.
 $$
 
-每个可行的 $T$ 都给出联合分布 $\pi=(\mathrm{id},T)_*\mu$。它的两个边缘分布分别是 $\mu$ 和 $T_*\mu=\nu$。由换元公式，$T$ 和 $\pi$ 的代价相同，所以 Kantorovich 问题的下确界不超过 Monge 问题的下确界。
+每个可行的 $T$ 都给出联合分布 $\pi=(\mathrm{id},T)_*\mu$。它的两个边缘分布分别是 $\mu$ 和 $T_*\mu=\nu$。由换元公式，$\pi$ 和 $T$ 对应的运输代价相同。
 
-仍以开头正面次数的分布 $\mu_S$ 为目标，但把原来四个等可能的样本点换成集中在 $1$ 上的单位质量 $\delta_1$。任何映射都只能把 $\delta_1$ 前推为 $\delta_{T(1)}$，而 $\mu_S$ 在 $0,1,2$ 三点上都有正的质量。因此 Monge 问题没有可行解。
+$$
+\int_{X\times Y}c\,\mathrm d\pi
+=\int_X c(x,T(x))\,\mathrm d\mu(x).
+$$
+
+因此 Kantorovich 问题的下确界不超过 Monge 问题的下确界。
+
+取 $X=Y=\{0,1,2\}$，所有子集都可测。仍以开头正面次数的分布 $\mu_S$ 为目标，这次把出发时的全部质量集中在 $1$ 上，即取 $\mu=\delta_1$。任何映射 $T$ 都只能把 $\delta_1$ 前推为 $\delta_{T(1)}$，而 $\mu_S$ 在三点上都有正的质量。因此 Monge 问题没有可行解。
 
 在 Kantorovich 问题中，第一个边缘分布 $\delta_1$ 要求全部质量集中在 $x=1$ 上，第二个边缘分布 $\mu_S$ 则规定了这些质量的去向。因此对每个可测集 $B$ 都有
 
@@ -374,7 +396,7 @@ $$
 
 若沿 $\Phi$ 前推 $U$ 上的 Lebesgue 测度，交换 $U,V$ 的角色就得到它在 $V$ 上的密度 $|\det D\Phi^{-1}(y)|$。
 
-### 连续路径的可测性
+### 路径映射的可测性与路径分布的唯一性
 
 设 $Z=(Z_t)_{0\le t\le T}$ 是实值随机过程，$0<T<\infty$，每条样本路径都连续。记 $\mathcal C_T=C([0,T],\mathbb R)$，给它配备一致范数和相应的 Borel $\sigma$-代数。要证明路径映射 $\Gamma(\omega)=(t\mapsto Z_t(\omega))$ 可测，先看开球的原像。
 
@@ -389,38 +411,62 @@ $$
 
 每个 $Z_t$ 都是随机变量，所以右边是可数多个可测函数的上确界，仍然可测。这就说明每个开球在 $\Gamma$ 下的原像都是可测集。
 
-如何把结论推广到任意开集？在 $[0,T]$ 上作等分，在分点上取有理数值并作线性插值。让等分的份数取遍正整数，所得折线只有可数条。闭区间上的连续函数一致连续。只要把区间分得足够细，再用有理数逼近各分点处的函数值，就能用这些折线一致逼近任一连续函数。
+开集是开球的并，但并集里可能用到不可数多个开球。要用 $\sigma$-代数对可数并封闭这一点，我们得先找出可数多个开球，使每个开集都能写成其中一些球的并。
+
+在 $[0,T]$ 上作等分，在分点上取有理数值并作线性插值。让等分的份数取遍正整数，所得折线只有可数条。闭区间上的连续函数一致连续。只要把区间分得足够细，再用有理数逼近各分点处的函数值，就能用这些折线一致逼近任一连续函数。
 
 因此 $\mathcal C_T$ 可分。以这些折线为球心、以正有理数为半径的开球构成可数基。每个开集都是可数个这样的开球的并，因而 $\Gamma$ 可测。
 
-如果选了同一过程的两种连续修正，在 $D$ 中的每个时刻，两者几乎必然相等。由于 $D$ 可数，在同一个满概率事件上，两条连续路径在 $D$ 上处处相等，从而在整个 $[0,T]$ 上相等。路径分布因此不依赖于连续修正的选择。
+若原过程 $X$ 有连续修正 $\widetilde X$，则对每个固定的 $t$ 都有 $P(\widetilde X_t=X_t)=1$，而且存在事件 $A\in\mathcal F$，使得 $P(A)=1$，$\widetilde X$ 的路径在 $A$ 上都连续。令
 
-上面的开球只用到 $D$ 中各时刻的取值映射 $\gamma\mapsto\gamma(t)$。反过来，每个取值映射又都是连续的。因此 $\mathcal C_T$ 的 Borel $\sigma$-代数恰好由这些取值映射生成。
+$$
+Z_t(\omega)=
+\begin{cases}
+\widetilde X_t(\omega),&\omega\in A,\\
+0,&\omega\notin A.
+\end{cases}
+$$
 
-给定 $D$ 中有限个时刻，要求路径在这些时刻的取值组成的向量落在某个 Borel 集中，就得到一个柱集。这些柱集构成生成上述 $\sigma$-代数的 $\pi$-系。因此，只要知道 $D$ 中任意有限个时刻的联合分布，就能由 $\pi$-$\lambda$ 定理唯一确定路径分布。
+这样每条路径都连续，$Z$ 仍是 $X$ 的修正。
+
+对同一过程 $X$ 作两次这样的选择。对每个固定的 $t\in D$，两个过程在时刻 $t$ 的取值几乎必然相等。由于 $D$ 可数，将这些事件取交就得到一个满概率事件。在这个事件上，两条路径在 $D$ 上处处相等。两条路径都连续，故在整个 $[0,T]$ 上相等，两种选择给出的路径分布也就相同。
+
+为什么 $D$ 上的有限维分布能确定路径分布？由一致距离的上确界公式可知，每个开球都属于 $D$ 中各时刻的取值映射 $\gamma\mapsto\gamma(t)$ 生成的 $\sigma$-代数。每个开集都是上述可数基中一些开球的并，因而也属于这个 $\sigma$-代数。反过来，每个取值映射又都是连续的。因此这些取值映射生成的正是 $\mathcal C_T$ 的 Borel $\sigma$-代数。
+
+给定 $t_1,\ldots,t_n\in D$ 和 Borel 集 $B\subseteq\mathbb R^n$，同时在这些时刻取值就给出映射 $e$。$B$ 在 $e$ 下的原像是柱集 $C$，它的概率由相应的有限维分布给出。
+
+$$
+\begin{aligned}
+e(\gamma)&=(\gamma(t_1),\ldots,\gamma(t_n)),\\
+C&=e^{-1}(B),\\
+(\Gamma_*P)(C)&=P((Z_{t_1},\ldots,Z_{t_n})\in B).
+\end{aligned}
+$$
+
+把两组时刻合并，就能把两个柱集的交也写成柱集。这些柱集因此构成生成上述 $\sigma$-代数的 $\pi$-系。由 $\pi$-$\lambda$ 定理，$D$ 上所有有限维分布唯一确定路径分布。
 
 # pushforward measure and probability law
 
-Toss a fair coin twice independently, recording heads as $1$ and tails as $0$. Now keep only the number $S$ of heads. If $S=1$, can we tell which toss came up heads?
+Toss a fair coin twice independently, recording heads as $1$ and tails as $0$. Let $S$ be the number of heads. If all we know is that $S=1$, can we tell which toss came up heads?
 
 ![The four equally likely outcomes are mapped to head counts. The pair (0,0) maps to 0, both (0,1) and (1,0) map to 1, and (1,1) maps to 2. The counts have probabilities one quarter, one half and one quarter, respectively.](#fig-1)
 *If the two tosses give $i$ and $j$ in that order, then $S(i,j)=i+j$. The two arrows pointing to $1$ correspond to the two possible orders of heads and tails.*
 
-The count alone cannot distinguish these outcomes. To find the probability of exactly one head, however, we need both. Together they form the preimage of $\{1\}$ under $S$,
+The count alone cannot distinguish these outcomes. To find the probability of exactly one head, however, we need both. Together they form the preimage of $\{1\}$ under $S$.
 
 $$
 S^{-1}(\{1\})=\{(0,1),(1,0)\}.
 $$
 
-Each outcome has probability $1/4$, so $P(S=1)=1/2$. More generally, for $B\subseteq\{0,1,2\}$, collect all the outcomes for which $S$ lies in $B$ and take the probability of that event. This gives
+Each of these outcomes has probability $1/4$, so $P(S=1)=1/2$. More generally, for $B\subseteq\{0,1,2\}$, collect all the outcomes for which $S$ lies in $B$ and take the probability of that event. Write
 
 $$
-P(S\in B)=P\bigl(S^{-1}(B)\bigr).
+\mu_S(B)=P(S\in B)=P\bigl(S^{-1}(B)\bigr).
 $$
 
-The probability measure on the four outcomes thus determines the **law** of the number of heads. Although $S$ has no inverse map, we can still find the preimage of any set $B$.
+The probability measure $P$ on the four outcomes thus gives a probability measure $\mu_S$ on $\{0,1,2\}$, the **law** of $S$. Here $S^{-1}(B)$ denotes a preimage, which makes sense even though $S$ has no inverse map.
 
-The same construction works for a general measure on $X$ and a measurable map $f\colon X\to Y$. To measure a set in $Y$, we measure its preimage in $X$. Measurability of $f$ ensures that we can do this for every measurable set in $Y$. The resulting measure on $Y$ is the **pushforward measure**.
+In the coin experiment every subset of the sample space is an event. A general measure on $X$ is defined on a specified $\sigma$-algebra. To repeat the construction with a map $f\colon X\to Y$, we need the preimage of every measurable set in $Y$ to be measurable in $X$. This is precisely what measurability of $f$ guarantees. Assigning each measurable set in $Y$ the measure of its preimage gives the **pushforward measure**.
 
 ## Definition
 
@@ -436,7 +482,7 @@ $$
 \mu_Z=Z_*P.
 $$
 
-We write $Z\sim\mu_Z$.
+If $\mu_Z=\nu$, we say that $Z$ has law $\nu$ and write $Z\sim\nu$.
 
 ## Examples
 
@@ -460,7 +506,7 @@ $$
 \end{aligned}
 $$
 
-**Scaling.** Let $\lambda$ denote [[lebesgue-measure|Lebesgue measure]] on the line and set $f(x)=2x$. For $I=(a,b]$ with $a<b$, why does $f$ double the length of $I$ while $f_*\lambda$ assigns $I$ only half its length? Compare the lengths of the image and the preimage of $I$,
+**Scaling.** Let $\lambda$ denote [[lebesgue-measure|Lebesgue measure]] on the line and set $f(x)=2x$. Fix an interval $I=(a,b]$ with $a<b$. The image $f(I)$ is twice as long as $I$. Why, then, is $(f_*\lambda)(I)$ only half the length of $I$? To compute $(f_*\lambda)(I)$, we use $\lambda$ to measure the preimage of $I$.
 
 $$
 \begin{aligned}
@@ -481,7 +527,9 @@ $$
 
 ## Properties
 
-**Proposition (composition).** The preimage of the empty set is empty, and the preimage of a countable disjoint union is the disjoint union of the preimages. Countable additivity of $\mu$ therefore makes $f_*\mu$ a measure. If $h\colon(Y,\mathcal G)\to(Z,\mathcal H)$ is also measurable, then
+**Proposition (composition of pushforwards).** The preimage of the empty set is empty, and the preimage of a countable disjoint union is the disjoint union of the preimages. Countable additivity of $\mu$ therefore makes $f_*\mu$ a measure. Since $f^{-1}(Y)=X$, taking the pushforward preserves total mass.
+
+If $h\colon(Y,\mathcal G)\to(Z,\mathcal H)$ is also measurable, then
 
 $$
 (h\circ f)_*\mu=h_*(f_*\mu).
@@ -489,7 +537,7 @@ $$
 
 Indeed, both measures assign to each $C\in\mathcal H$ the $\mu$-measure of $f^{-1}(h^{-1}(C))$.
 
-**Proposition (change of variables).** For a nonnegative measurable function $g$ on $Y$,
+**Proposition (change of variables).** In our two calculations of $\mathbb E[S^2]$, averaging $g(s)=s^2$ with respect to the law of $S$ gave the same result as averaging $g\circ S$ over the sample space. More generally, for any nonnegative measurable function $g$ on $Y$,
 
 $$
 \int_Y g\,\mathrm d(f_*\mu)=\int_X(g\circ f)\,\mathrm d\mu.
@@ -518,7 +566,7 @@ $$
 F(x)=\nu((-\infty,x]).
 $$
 
-Indeed, the half-lines $(-\infty,x]$ form a $\pi$-system generating the Borel $\sigma$-algebra. By the $\pi$-$\lambda$ theorem, two probability measures that agree on these half-lines agree on all Borel sets.
+Indeed, the half-lines $(-\infty,x]$ form a $\pi$-system generating the Borel $\sigma$-algebra. By the [[sigma-algebra-and-measurable-space|$\pi$-$\lambda$ theorem]], two probability measures that agree on these half-lines agree on all Borel sets.
 
 The half-lines grow as $x$ increases, so $F$ is nondecreasing. If $x_n\downarrow x$, the half-lines $(-\infty,x_n]$ decrease to $(-\infty,x]$. Continuity from above gives $F(x_n)\to F(x)$, so $F$ is right-continuous. As $x$ tends to $-\infty$ or $+\infty$, the half-lines shrink to the empty set or expand to the whole line, respectively. Hence
 
@@ -557,13 +605,13 @@ $$
 Q_F(u)\le x\iff u\le F(x).
 $$
 
-This equivalence identifies the preimage of each half-line,
+Now fix $x$. Which $u\in(0,1)$ satisfy $Q_F(u)\le x$? The equivalence gives
 
 $$
 Q_F^{-1}((-\infty,x])=(0,1)\cap(0,F(x)].
 $$
 
-These preimages are Borel sets, so $Q_F$ is measurable. Each has length $F(x)$, which gives us a way to construct a random variable with CDF $F$. If $U$ is uniform on $(0,1)$, then
+These preimages are Borel sets, so $Q_F$ is measurable. Each has length $F(x)$. To interpret this length as a probability, take $\Omega=(0,1)$ with Lebesgue measure $P=\lambda|_{(0,1)}$ on its Borel sets. Then $U(\omega)=\omega$ is uniform on $(0,1)$ and
 
 $$
 \begin{aligned}
@@ -572,29 +620,28 @@ P(Q_F(U)\le x)&=P(U\le F(x))\\
 \end{aligned}
 $$
 
-Thus every such $F$ is a CDF. The law of $U$ is Lebesgue measure $\lambda|_{(0,1)}$ on the Borel sets of $(0,1)$. Pushing this measure forward along $Q_F$ gives the corresponding **Lebesgue–Stieltjes probability measure**
+Thus $Q_F(U)$ has CDF $F$, proving that every such $F$ is a CDF. Pushing the uniform law forward along $Q_F$ gives the corresponding **Lebesgue–Stieltjes probability measure**
 
 $$
 \mu_F=(Q_F)_*(\lambda|_{(0,1)}).
 $$
 
-To sample from $\mu_F$, draw $U$ uniformly from $(0,1)$ and return $Q_F(U)$. This is called **inverse transform sampling**.
-
-## Connections
-
-**Convergence in distribution.** Real random variables $Z_n$ [[modes-of-convergence-and-limit-theorems|converge in distribution]] to $Z$ if, for every bounded continuous function $g\colon\mathbb R\to\mathbb R$,
+To sample from $\mu_F$, draw $U$ uniformly from $(0,1)$ and return $Q_F(U)$. This is called **inverse transform sampling**. For instance, the jumps in the graph of $F_S$ give the following rule for sampling from the law of the number of heads.
 
 $$
-\int g\,\mathrm d\mu_{Z_n}\longrightarrow\int g\,\mathrm d\mu_Z.
+Q_{F_S}(u)=
+\begin{cases}
+0,&0<u\le 1/4,\\
+1,&1/4<u\le 3/4,\\
+2,&3/4<u<1.
+\end{cases}
 $$
 
-By change of variables this is equivalent to $\mathbb E[g(Z_n)]\to\mathbb E[g(Z)]$ for all such $g$. Only the laws enter the comparison. The variables may live on different probability spaces.
+The lengths of the three intervals are precisely the probabilities that $S$ takes the values $0,1,2$, respectively.
 
-**Path laws.** When observing a real-valued stochastic process, we can record a value at one time or the entire path. Let $Z$ be such a process on a probability space $(\Omega,\mathcal F,P)$ with time interval $[0,T]$, where $0<T<\infty$.
+**Path laws.** For a real random variable $X$, the probabilities $P(X\le x)$ for all $x$ determine its law. For a real-valued stochastic process, do the laws at individual times determine the law of the entire path?
 
-Assume that $Z$ admits a continuous modification and choose one, denoted by $\widetilde Z$. For each fixed $t$ we have $P(\widetilde Z_t=Z_t)=1$. Since $\widetilde Z$ has continuous paths almost surely, we can choose $A\in\mathcal F$ with $P(A)=1$ such that $t\mapsto\widetilde Z_t(\omega)$ is continuous for every $\omega\in A$.
-
-Keep these paths on $A$ and use the zero path on its complement. The resulting process is still a modification of the original one, and now every path is continuous. We continue to write $Z$ for this process.
+Let $Z=(Z_t)_{0\le t\le T}$ be a real-valued process on $(\Omega,\mathcal F,P)$, where $0<T<\infty$. First suppose that every sample path is continuous.
 
 Equip $\mathcal C_T=C([0,T],\mathbb R)$ with the uniform norm and its Borel $\sigma$-algebra. The map sending each outcome to its path is
 
@@ -612,18 +659,32 @@ For $t\in[0,T]$, evaluation at time $t$ is the continuous map $\mathrm{ev}_t(\ga
 ![From the sample space to the line, take Z_t directly or use Γ to record the entire continuous path and then evaluate it at t. Both routes push the probability measure forward to the law of Z_t.](#fig-4)
 *By composition of pushforwards, the law at time $t$ is $\mu_{Z_t}=(\mathrm{ev}_t)_*(\Gamma_*P)$.*
 
-Conversely, do all the one-time laws together determine the path law? Let $\varepsilon$ take the values $1,-1$ with equal probability. On $[0,1]$ set
+Conversely, the laws at individual times do not in general tell us how values at different times depend on one another. For example, let $\varepsilon$ take the values $1,-1$ with equal probability. On $[0,1]$ consider the continuous processes
 
 $$
-Z_t=\varepsilon(2t-1),\qquad
+X_t=\varepsilon(2t-1),\qquad
 Y_t=\varepsilon|2t-1|.
 $$
 
-For each fixed $t$, the variables $Z_t$ and $Y_t$ have the same law because $\varepsilon$ and $-\varepsilon$ do. But $Z_0Z_1=-1$ and $Y_0Y_1=1$. Recording the two endpoint values together distinguishes the path laws.
+For each fixed $t$, the variables $X_t$ and $Y_t$ have the same law because $\varepsilon$ and $-\varepsilon$ do. But $X_0X_1=-1$ and $Y_0Y_1=1$. The joint law of the two endpoint values already distinguishes these processes.
 
-**Optimal transport.** Given probability measures $\mu$ on $X$ and $\nu$ on $Y$, can we find a measurable map $T\colon X\to Y$ such that $T_*\mu=\nu$? If several maps work, we can compare their costs.
+More generally, the joint law of the values of a process at finitely many times is a **finite-dimensional distribution**. For a process with continuous paths, fix a countable dense subset $D$ of $[0,T]$. The finite-dimensional distributions at all finite collections of times in $D$ determine the path law.
 
-Let $c(x,y)$ be the cost of moving one unit of mass from $x$ to $y$, where $c\colon X\times Y\to[0,\infty]$ is measurable with respect to the product $\sigma$-algebra. The Monge problem asks for the infimum of the total cost over all admissible maps,
+In defining $\Gamma$ we assumed that every path was continuous. Now suppose that $X$ has a modification $\widetilde X$ with almost surely continuous paths. Keep the continuous paths of $\widetilde X$ on an event of probability one and use the zero path elsewhere. Every path of the resulting process $Z$ is continuous, and for each fixed $t$ we have $Z_t=X_t$ almost surely. The path law of $Z$ does not depend on the choice of continuous modification.
+
+## Connections
+
+**Convergence in distribution.** Real random variables $Z_n$ [[modes-of-convergence-and-limit-theorems|converge in distribution]] to $Z$ if, for every bounded continuous function $g\colon\mathbb R\to\mathbb R$,
+
+$$
+\int g\,\mathrm d\mu_{Z_n}\longrightarrow\int g\,\mathrm d\mu_Z.
+$$
+
+By change of variables this is equivalent to $\mathbb E[g(Z_n)]\to\mathbb E[g(Z)]$ for all such $g$. Only the laws enter the comparison. The variables may live on different probability spaces.
+
+**Optimal transport.** A quantile function pushes the uniform law forward to any prescribed probability law on the line. What if the initial law is prescribed as well? Given probability measures $\mu$ on $X$ and $\nu$ on $Y$, can we find a measurable map $T\colon X\to Y$ such that $T_*\mu=\nu$? If several maps work, we can compare their costs.
+
+Let $c(x,y)$ be the cost of moving one unit of mass from $x$ to $y$, where $c\colon X\times Y\to[0,\infty]$ is measurable with respect to the product $\sigma$-algebra. The Monge problem asks for the infimum of the total cost over all admissible maps.
 
 $$
 \inf_{T_*\mu=\nu}\int_X c(x,T(x))\,\mathrm d\mu(x).
@@ -636,9 +697,16 @@ $$
 \int_{X\times Y}c\,\mathrm d\pi.
 $$
 
-Each admissible $T$ induces the joint law $\pi=(\mathrm{id},T)_*\mu$ with marginals $\mu$ and $T_*\mu=\nu$. By change of variables, $\pi$ has the same cost as $T$. The Kantorovich infimum therefore cannot exceed the Monge infimum.
+Each admissible $T$ induces the joint law $\pi=(\mathrm{id},T)_*\mu$ with marginals $\mu$ and $T_*\mu=\nu$. By change of variables, $\pi$ has the same cost as $T$.
 
-Keep the law $\mu_S$ of the number of heads as the target. Replace the original four equally likely outcomes by a unit mass $\delta_1$ at $1$. Every map $T$ pushes $\delta_1$ forward to $\delta_{T(1)}$, whereas $\mu_S$ assigns positive mass to each of $0,1,2$. Thus the Monge problem has no admissible map.
+$$
+\int_{X\times Y}c\,\mathrm d\pi
+=\int_X c(x,T(x))\,\mathrm d\mu(x).
+$$
+
+The Kantorovich infimum therefore cannot exceed the Monge infimum.
+
+Take $X=Y=\{0,1,2\}$ with all subsets measurable. Keep the law $\mu_S$ of the number of heads as the target. This time take $\mu=\delta_1$ as the initial law, so all the mass starts at $1$. Every map $T$ pushes $\delta_1$ forward to $\delta_{T(1)}$, whereas $\mu_S$ assigns positive mass to all three points. Thus the Monge problem has no admissible map.
 
 In the Kantorovich problem the first marginal $\delta_1$ concentrates all the mass on $x=1$. The second marginal determines where it goes. For every measurable set $B$,
 
@@ -675,11 +743,11 @@ $$
 
 Interchanging $U$ and $V$ gives the density $|\det D\Phi^{-1}(y)|$ on $V$ for the pushforward of Lebesgue measure on $U$ along $\Phi$.
 
-### Measurability of continuous paths
+### Measurability of the path map and uniqueness of the path law
 
 Let $Z=(Z_t)_{0\le t\le T}$ be a real-valued stochastic process with all paths continuous, where $0<T<\infty$. Equip $\mathcal C_T=C([0,T],\mathbb R)$ with the uniform norm and its Borel $\sigma$-algebra. To show that the path map $\Gamma(\omega)=(t\mapsto Z_t(\omega))$ is measurable, first consider preimages of open balls.
 
-Fix a countable dense subset $D$ of $[0,T]$. For any $\eta\in\mathcal C_T$, the function $t\mapsto|Z_t(\omega)-\eta(t)|$ is continuous, so the supremum over $D$ gives the distance between the two paths,
+Fix a countable dense subset $D$ of $[0,T]$. For any $\eta\in\mathcal C_T$, the function $t\mapsto|Z_t(\omega)-\eta(t)|$ is continuous, so the supremum over $D$ gives the distance between the two paths.
 
 $$
 \begin{aligned}
@@ -690,15 +758,39 @@ $$
 
 Each $Z_t$ is a random variable, so the right side is a countable supremum of measurable functions and hence measurable. It follows that the preimage of every open ball under $\Gamma$ is measurable.
 
-To pass from balls to arbitrary open sets, divide $[0,T]$ into equal intervals, prescribe rational values at the grid points and interpolate linearly. Letting the number of intervals range over the positive integers gives a countable family of paths. By uniform continuity, we can approximate any continuous function uniformly by choosing a sufficiently fine grid and approximating its values at the grid points by rational numbers.
+An open set can be a union of uncountably many balls. To use closure under countable unions, we need a countable family of balls from which to form every open set.
+
+Divide $[0,T]$ into equal intervals, prescribe rational values at the grid points and interpolate linearly. Letting the number of intervals range over the positive integers gives a countable family of paths. By uniform continuity, we can approximate any continuous function uniformly by choosing a sufficiently fine grid and approximating its values at the grid points by rational numbers.
 
 Thus $\mathcal C_T$ is separable. Open balls centered at these piecewise linear paths with positive rational radii form a countable base. Every open set is a countable union of such balls, so $\Gamma$ is measurable.
 
-Two continuous modifications of the same process agree almost surely at each time in $D$. Since $D$ is countable, there is a single event of probability one on which their continuous paths agree throughout $D$ and hence on all of $[0,T]$. The path law is therefore independent of the choice of continuous modification.
+Suppose a process $X$ admits a continuous modification $\widetilde X$. For each fixed $t$ we have $P(\widetilde X_t=X_t)=1$, and there is an event $A\in\mathcal F$ of probability one on which the paths of $\widetilde X$ are continuous. Set
 
-The open balls above are determined by the evaluation maps $\gamma\mapsto\gamma(t)$ at times in $D$. Conversely, every evaluation map is continuous. Thus these maps generate the Borel $\sigma$-algebra of $\mathcal C_T$.
+$$
+Z_t(\omega)=
+\begin{cases}
+\widetilde X_t(\omega),&\omega\in A,\\
+0,&\omega\notin A.
+\end{cases}
+$$
 
-Fix finitely many times in $D$. Requiring the vector of values at those times to lie in a given Borel set defines a cylinder set. These cylinder sets form a $\pi$-system generating the same $\sigma$-algebra. By the $\pi$-$\lambda$ theorem, the joint laws at all finite collections of times in $D$ determine the path law uniquely.
+Every path of $Z$ is now continuous, and $Z$ is still a modification of $X$.
+
+Any two processes obtained in this way from the same $X$ agree almost surely at each fixed time in $D$. Since $D$ is countable, we can intersect these events to obtain a single event of probability one on which the paths agree throughout $D$ and hence, by continuity, on all of $[0,T]$. The path law is therefore independent of these choices.
+
+To see why the finite-dimensional distributions on $D$ determine the path law, recall the formula for the uniform distance. It shows that the open balls belong to the $\sigma$-algebra generated by the evaluation maps $\gamma\mapsto\gamma(t)$ for $t\in D$. Every open set belongs to this $\sigma$-algebra as well, since it is a countable union of balls from the base. Conversely, every evaluation map is continuous. Thus these maps generate the Borel $\sigma$-algebra of $\mathcal C_T$.
+
+Fix $t_1,\ldots,t_n\in D$ and a Borel set $B\subseteq\mathbb R^n$. Evaluating a path at these times gives a map $e$. The preimage of $B$ is a cylinder set $C$ whose probability is given by the corresponding finite-dimensional distribution.
+
+$$
+\begin{aligned}
+e(\gamma)&=(\gamma(t_1),\ldots,\gamma(t_n)),\\
+C&=e^{-1}(B),\\
+(\Gamma_*P)(C)&=P((Z_{t_1},\ldots,Z_{t_n})\in B).
+\end{aligned}
+$$
+
+The intersection of two such cylinders is again a cylinder, as we see by combining the two lists of times. The cylinders thus form a generating $\pi$-system. By the $\pi$-$\lambda$ theorem, the finite-dimensional distributions on $D$ determine the path law uniquely.
 
 # 图源 / Figure sources
 
