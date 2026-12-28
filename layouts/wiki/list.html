@@ -109,7 +109,7 @@
           {{ $entry := index $lib.terms . }}
           {{ $hasFig := or $entry.diagrams $entry.diagram $entry.exampleLink }}
           {{ $refs := index $lib.crosslinks.filters . }}
-          <li id="term-{{ . }}" data-domain="{{ $entry.domain }}" data-topic="{{ $entry.cat }}" data-collection="{{ index $refs 0 }}" data-codes="{{ index $refs 1 }}" data-search="{{ . }} {{ delimit $entry.aliases " " }}{{ with $entry.keywords }} {{ delimit . " " }}{{ end }}{{ with index $codes . }} {{ . }}{{ end }}"{{ if $entry.extra }} data-extra{{ end }}{{ if $hasFig }} data-fig{{ end }}{{ if $entry.stub }} data-stub{{ end }}>
+          <li id="term-{{ . }}" data-domain="{{ $entry.domain }}" data-topic="{{ $entry.cat }}" data-collection="{{ index $refs 0 }}" data-codes="{{ index $refs 1 }}"{{ with $entry.cases }} data-cases="{{ jsonify . }}"{{ end }} data-search="{{ . }} {{ delimit $entry.aliases " " }}{{ with $entry.keywords }} {{ delimit . " " }}{{ end }}{{ with index $codes . }} {{ . }}{{ end }}"{{ if $entry.extra }} data-extra{{ end }}{{ if $hasFig }} data-fig{{ end }}{{ if $entry.stub }} data-stub{{ end }}>
             <a href="/{{ $lang }}/wiki/{{ . }}/">
               <span{{ with $entry.definitions }} data-definitions="{{ jsonify . }}"{{ end }}>{{ index $entry.title $lang }}</span>
               <span lang="{{ $other }}">{{ index $entry.title $other }}</span>

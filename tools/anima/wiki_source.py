@@ -464,6 +464,55 @@ def by_topic(docs):
     return sorted(docs, key=lambda a: (a.topic, a.meta.get("order", DEFAULT_ORDER), a.slug))
 
 
+# In a case, “Fastenal（`FAST`）” explicitly pairs a name with a short
+# label. Index both for lookup, without making either an alias or a link.
+CASE_LABEL = re.compile(
+    # Permit a final legal suffix (Amazon.com, Inc.), never an arbitrary
+    # comma-joined prefix from the preceding company or clause.
+    r"(?<![A-Za-z0-9])([a-z]?[A-Z][A-Za-z0-9.&’' -]{1,63}?"
+    r"(?:, *(?:Inc(?:orporated)?|Corp(?:oration)?|Ltd|Limited|LLC|LLP|PLC|plc|L\.P|L\.L\.C)\.?)?)"
+    r"（(`?)([A-Z][A-Z0-9.-]{1,6})\2）"
+)
+
+
+def numeric_case_labels(pair, references):
+    """Confirm a six-digit ticker in both languages against the cited issuers."""
+    for match in re.finditer(r"（`([0-9]{6})`）", pair["zh"]):
+        code = match[1]
+        marker = f"(`{code}`)"
+        if marker not in pair["en"]:
+            continue
+        # The author supplies the boundary in running Chinese. Bare account
+        # numbers, dates and unlabeled passages do not identify an issuer.
+        authors = {ref["author"] for ref in references}
+        names = authors | {name.removesuffix("股份有限公司") for name in authors}
+        zh = pair["zh"][:match.start()].rstrip()
+        en = pair["en"].split(marker, 1)[0].rstrip()
+        short = max((s for s in names if s and zh.endswith(s)), key=len, default="")
+        full = max((s for s in authors if en.endswith(s)), key=len, default="")
+        if short and full:
+            yield short, code
+            yield full, code
+
+
+def example_locations(doc):
+    """Use the first explicit mention. Prefer open prose to a folded supplement."""
+    if doc.topic not in {"valuation", "markets", "financial-accounting"}:
+        return {}
+    anchors = {"1": "definition", "2": "example", "3": "properties", "4": "connections",
+               "characterization": "characterization"}
+    parts = [(anchors.get(key, ""), pair) for key, pair in doc.sections.items()]
+    for i, extra in enumerate(doc.extras, 1):
+        parts.extend((f"more-{i}", pair) for pair in extra["body"])
+    locations = {}
+    for anchor, pair in parts:
+        for m in CASE_LABEL.finditer(pair["zh"]):
+            locations.setdefault((m[1].strip(), m[3]), anchor)
+        for label in numeric_case_labels(pair, doc.meta.get("references", [])):
+            locations.setdefault(label, anchor)
+    return locations
+
+
 def find(articles, query):
     """Look up an editable file by slug, title, alias or related search term."""
     def key(value):
@@ -472,10 +521,15 @@ def find(articles, query):
     needle = key(query)
     require(needle, "Enter a title, slug, alias or search term")
     matches = []
+    code_query = False
     for doc in articles:
         names = [doc.slug, *doc.title.values(), *doc.meta.get("aliases", []), *doc.meta.get("redirect_from", [])]
         names = list(map(key, names))
         terms = list(map(key, doc.meta.get("keywords", [])))
+        examples = example_locations(doc)
+        terms.extend(key(item) for pair in examples for item in pair)
+        if any(code == query.strip() for _, code in examples):
+            code_query = True
         terms.extend(key(d[lang]) for d in doc.definitions for lang in LANGUAGES)
         terms.extend(key(labels["1"]) for labels in doc.section_headings.values() if "1" in labels)
         if needle in names:
@@ -487,7 +541,8 @@ def find(articles, query):
         else:
             continue
         matches.append((rank, doc.slug, doc))
-    return [item[2] for item in sorted(matches, key=lambda item: item[:2])]
+    return [doc for rank, _, doc in sorted(matches, key=lambda item: item[:2])
+            if not code_query or rank < 2]
 
 
 def main():

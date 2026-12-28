@@ -123,6 +123,24 @@ class TestManuscripts(unittest.TestCase):
     def parse(self, body=SAMPLE):
         return wiki.parse(Path("category/sample.md"), body)
 
+    def test_company_example_lookup(self):
+        body = SAMPLE.replace("前一段。", "Advanced Micro Devices（AMD）与 Fastenal（`FAST`）。")
+        body = body.replace("再算一步。", "Fastenal（`FAST`）与 O’Reilly Automotive（ORLY）。")
+        for topic in ("valuation", "financial-accounting", "markets"):
+            doc = wiki.parse(Path(topic) / "sample.md", body)
+            self.assertEqual(wiki.example_locations(doc), {
+                ("Advanced Micro Devices", "AMD"): "", ("Fastenal", "FAST"): "",
+                ("O’Reilly Automotive", "ORLY"): "more-1"})
+            for term in ("fast", "orly", "Advanced Micro Devices"):
+                self.assertEqual(wiki.find([doc], term), [doc])
+            self.assertEqual(doc.meta["aliases"], ["乘积"])
+            self.assertEqual(doc.meta["keywords"], ["投影"])
+        self.assertFalse(wiki.example_locations(self.parse(body)))
+        category = wiki.parse(Path("category/category.md"), SAMPLE)
+        machine = wiki.parse(Path("valuation/tool.md"), SAMPLE.replace("前一段。", "Caterpillar（CAT）。"))
+        self.assertEqual(wiki.find([category, machine], "CAT"), [machine])
+        self.assertIn(category, wiki.find([category, machine], "cat"))
+
     def test_custom_section_headings(self):
         source = SAMPLE.replace("两项的乘积为", "**成交价与数量.**\n\n两项的乘积为")
         source = source.replace("Use the projections.", "**Price & quantity.**\n\nUse the projections.")
@@ -233,6 +251,30 @@ class TestManuscripts(unittest.TestCase):
         self.assertEqual(doc.uses[0][1:3], ("GABC", 2))
         self.assertTrue(doc.meta["passages"][0]["example"])
         self.assertNotEqual(doc.meta["aliases"], doc.meta["keywords"])
+
+    def test_company_suffix_is_part_of_the_name(self):
+        prose = "Generac Holdings Inc.（GNRC）与 Amazon.com, Inc.（`AMZN`）。"
+        prose += "示例，Apple, NVIDIA（NVDA）与 Taiwan Semiconductor Manufacturing Co., Ltd.（TSM）。"
+        doc = wiki.parse(Path("valuation/tool.md"), SAMPLE.replace("再算一步。", prose))
+        self.assertEqual(wiki.example_locations(doc), {
+            ("Generac Holdings Inc.", "GNRC"): "more-1", ("Amazon.com, Inc.", "AMZN"): "more-1",
+            ("NVIDIA", "NVDA"): "more-1", ("Taiwan Semiconductor Manufacturing Co., Ltd.", "TSM"): "more-1"})
+        self.assertEqual(wiki.find([doc], "Amazon.com"), [doc])
+
+    def test_confirmed_numeric_company_code(self):
+        body = SAMPLE.replace("再算一步。", "例如重庆啤酒（`600132`）与应收账款（`124000`）。")
+        body = body.replace("One step.", "Chongqing Brewery Co., Ltd. (`600132`) and trade receivables (`124000`).")
+        doc = wiki.parse(Path("valuation/tool.md"), body)
+        self.assertFalse(wiki.example_locations(doc))
+        doc.meta["references"] = [{"author": "重庆啤酒股份有限公司"}, {"author": "Chongqing Brewery Co., Ltd."}]
+        self.assertEqual(wiki.example_locations(doc), {
+            ("重庆啤酒", "600132"): "more-1", ("Chongqing Brewery Co., Ltd.", "600132"): "more-1"})
+        for label in ("重庆啤酒", "Chongqing Brewery", "600132"):
+            self.assertEqual(wiki.find([doc], label), [doc])
+        for token in ("（600132）", "（`600133`）"):
+            pair = {"zh": "重庆啤酒" + token, "en": "Chongqing Brewery Co., Ltd. (`600132`)"}
+            self.assertFalse(list(wiki.numeric_case_labels(pair, doc.meta["references"])))
+
 
     def test_figures_follow_each_edition(self):
         doc = self.parse()

@@ -381,6 +381,11 @@ def build(preview=False, *, include_drafts=False):
                      if dom == "math" else content[0][l], l)
             for l in languages
         }
+        if examples := wiki_source.example_locations(doc):
+            entry["cases"] = [[name, code, anchor] for (name, code), anchor in examples.items()]
+            entry["keywords"] = list(dict.fromkeys([
+                *entry.get("keywords", []), *(label for pair in examples for label in pair)
+            ]))
         names = [*entry["title"].values(), *entry["aliases"], *entry.get("keywords", [])]
         prose = {l: " ".join(plain(p[l], l) for p in content) for l in languages}
         raw_blobs[key] = " ".join([*names, *(p["zh"] + " " + p["en"] for p in content)])

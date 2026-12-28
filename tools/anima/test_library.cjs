@@ -486,6 +486,45 @@ async function indices(page,lang) {
   }
   await page.locator("[data-reset]").click();
   const input = page.locator(".m-filter input");
+  if(terms.inventory?.cases?.some(([,code])=>code==="CAT")){
+    for (const [query,slug,shown] of [
+      ["CAT","inventory",true],["CAT","category",false],["cat","category",true],
+      ["FAST","inventory",true],["FAST","working-capital",true],
+      ["FAST","switching-cost",true],
+      ["AMD","free-cash-flow",true],["COKE","net-debt",true],["COKE","cokernel",false]
+    ]){
+      if(!terms[slug]) continue;
+      await input.fill(query);
+      assert.equal(await page.locator("#term-"+slug).isVisible(),shown,query+" "+slug);
+    }
+    const target = page.locator("#term-inventory a");
+    for(const query of ["FAST","Fastenal","Fast",""]){
+      await input.fill(query);
+      const fragment=(query==="FAST" || query==="Fastenal") ? "#more-1" : "";
+      assert.equal(await target.getAttribute("href"),"/"+lang+"/wiki/inventory/"+fragment);
+    }
+  }
+  const grant = terms["share-dilution"]?.cases?.find(([,code])=>code==="AMZN");
+  if(grant){
+    assert.equal(grant[0],"Amazon.com, Inc.");
+    const link=page.locator("#term-share-dilution a");
+    for(const q of ["Amazon.com",grant[0],"AMZN"]){
+      await input.fill(q);
+      assert(await link.isVisible());
+      assert.equal(await link.getAttribute("href"),"/"+lang+"/wiki/share-dilution/#"+grant[2]);
+    }
+    await input.fill("");
+  }
+  const brewer = terms["operating-leverage"]?.cases?.find(([,code])=>code==="600132");
+  if (brewer) {
+    const link=page.locator("#term-operating-leverage a");
+    for (const query of ["重庆啤酒","Chongqing Brewery","600132"]) {
+      await input.fill(query);
+      assert(await link.isVisible(),query);
+      assert.equal(await link.getAttribute("href"),"/"+lang+"/wiki/operating-leverage/#"+brewer[2]);
+    }
+    await input.fill("");
+  }
   const measure = page.locator("#measure li");
   const ids = () => measure.evaluateAll(rows=>rows.map(el=>el.id));
   const order = await ids();
@@ -513,6 +552,33 @@ async function indices(page,lang) {
   await page.locator("[name=kind]").selectOption("html");
   assert.equal(await count(),Object.values(tags).filter(t=>t.reader).length);
   const indexOnly = index.order.find(code=>!tags[code].reader);
+  const lease = terms["lease-accounting"]?.cases?.find(([,code])=>code==="MSFT");
+  if (lease) {
+    // Hold back full text to check the fast directory, then its replacement.
+    const rows = page.locator("[data-search-page] .search-result");
+    const links = () => rows.evaluateAll(list=>list.map(a=>new URL(a.href).pathname + new URL(a.href).hash));
+    const expected = Object.entries(terms).flatMap(([slug,term])=>
+      (term.cases||[]).filter(([,code])=>code==="MSFT").map(([,code,part])=>
+        "/"+lang+"/wiki/"+slug+"/"+(part?"#"+part:"")));
+    let release;
+    const waiting = new Promise(resolve=>{release=resolve;});
+    const pattern="**/notebook/search.json";
+    const hold=async route=>{await waiting;await route.fallback();};
+    await page.route(pattern,hold);
+    let initial;
+    try {
+      const params = new URLSearchParams({q:"MSFT",lang,kind:"wiki"});
+      await page.goto(origin+"/"+lang+"/search/?"+params,{waitUntil:"domcontentloaded"});
+      await rows.first().waitFor();
+      initial=await links();
+      for (const link of expected) assert(initial.includes(link),"title search lost "+link);
+    } finally {
+      release();
+    }
+    await page.waitForFunction(()=>/找到|[0-9]+ results?/.test(document.querySelector("[data-search-status]")?.textContent));
+    await page.unroute(pattern,hold);
+    assert.deepEqual((await links()).sort(),initial.sort(),"company results changed on full index load");
+  }
   const segalTarget = terms["segal-condition"] ? "wiki/segal-condition/" : "wiki/complete-segal-anima/#def-segal";
   for (const [search,kind,dest] of [
     ["G7QF","all","notes/anima-of-geometry/read/#G7QF"],
@@ -520,7 +586,9 @@ async function indices(page,lang) {
     ["Tag "+indexOnly,"all","notes/anima-of-geometry/tags/#"+indexOnly],
     ["ROIC","all","wiki/roic/"],
     ["DCF","all","wiki/discounted-cash-flow/"],
-    ["MSFT","wiki","wiki/lease-accounting/"],
+    ["MSFT","wiki","wiki/lease-accounting/"+(lease?.[2]?"#"+lease[2]:"")],
+    ...(brewer?["重庆啤酒","Chongqing Brewery","600132"].map(q=>
+      [q,"wiki","wiki/operating-leverage/#"+brewer[2]]):[]),
     ["equalizer","wiki","wiki/equalizer/"],
     ["Abel 范畴","wiki","wiki/abelian-category/"],
     ["Abel 群-范畴","wiki","wiki/abelian-category/#def-preadditive"],

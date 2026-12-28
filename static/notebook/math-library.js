@@ -421,6 +421,8 @@ function index() {
     return {
       el, definitions, attrs:el.dataset, groups:(el.dataset.collection || "").split(" "),
       codes:(el.dataset.codes || "").split(" ").map(norm).filter(Boolean),
+      cases:el.dataset.cases ? JSON.parse(el.dataset.cases) : [],
+      capitalized:tokens.filter(t=>/^[A-Z][A-Z0-9.-]+$/.test(t)),
       tokens:tokens.map(norm),
       titles:titles.map(norm),
       key:norm(el.dataset.search + " " +
@@ -437,6 +439,9 @@ function index() {
     if (pinned) el.parentNode.prepend(el);
   }
   const identifiers = new Set(items.flatMap(it=>it.codes));
+  // For a case label such as CAT or COST the original case is meaningful.
+  // Lowercase prefixes (cat, cost) remain ordinary text queries.
+  const caseCodes = new Set(items.flatMap(it=>it.cases.map(([,code])=>code)));
   const inCollection = item => !collection?.value || item.groups.includes(collection.value);
   const inSubject = (item, field) => !field || (field === "more" ?
     item.el.hasAttribute("data-extra") : item.attrs.topic === field);
@@ -453,27 +458,39 @@ function index() {
     syncChapters();
     const filter = controls.filter(c=>c.value && c !== query && c !== collection);
     const phrase = query.value.trim().replace(/^(?:tag\s*[:：]?\s*|#)(?=g[a-z0-9]{3}$)/i, "");
-    const words = phrase.split(/\s+/).map(norm).filter(Boolean);
+    const raw = phrase.split(/\s+/);
+    const words = raw.filter(w=>!caseCodes.has(w)).map(norm).filter(Boolean);
+    const codesInQuery = raw.filter(w=>caseCodes.has(w));
     const title = norm(phrase);
     let exact = null;
     let n = 0;
     for (const item of items) {
       const {el,attrs,key,codes} = item;
       const hit = target ? el.id === target : inCollection(item) &&
-        words.every(w=>identifiers.has(w) ? codes.includes(w) :
-          powers.has(w) ? item.tokens.includes(w) : key.includes(w)) &&
+        // A ticker can be both a source identifier and an explicit keyword.
+        // Keep exact tokens so a short code like UI cannot match "equity".
+        codesInQuery.every(c=>item.capitalized.includes(c) || codes.includes(norm(c)) ||
+          item.cases.some(([,code])=>code===c)) &&
+        words.every(w=>identifiers.has(w) || powers.has(w) ?
+          codes.includes(w) || item.tokens.includes(w) : key.includes(w)) &&
         filter.every(c=>c.value === "html" ? el.hasAttribute("data-html") :
           c === subject ? inSubject(item,c.value) : attrs[c.name] === c.value);
       if (hit) {
         n++;
         if (title && !exact && item.titles.includes(title)) exact = el;
-        // An exact subheading query can open its definition directly. The
-        // article title, partial queries and a cleared filter open the lead.
-        if(item.definitions){
-          const match = !item.titles.includes(title) && item.definitions.find(d=>d.names.includes(title));
+        // Deep-link only an exact definition or case. Titles, partial
+        // queries and clearing the search always restore the article link.
+        if(item.definitions || item.cases.length){
           const link=q("a",el);
           const href=link.getAttribute("href").split("#")[0];
-          link.setAttribute("href",match ? href+"#"+match.id : href);
+          let anchor;
+          if(title && !item.titles.includes(title)){
+            const definition=item.definitions?.find(d=>d.names.includes(title));
+            const example=item.cases.find(([name,code])=>
+              code===phrase || norm(name)===title || norm(name.replace(/(?: Co\.)?,.*$/, ""))===title);
+            anchor=definition?.id || example?.[2];
+          }
+          link.setAttribute("href",anchor ? href+"#"+anchor : href);
         }
       }
       el.hidden = !hit || (tags && n > limit);
@@ -492,7 +509,7 @@ function index() {
     q(".m-empty").hidden = n !== 0;
     if (tags) q(".m-trails").hidden = !!(words.length || filter.length || target);
     else {
-      reset.hidden = !(words.length || filter.length || collection.value);
+      reset.hidden = !(words.length || codesInQuery.length || filter.length || collection.value);
       const activeDom = domainSelect ? domainSelect.value : "";
       const pool = items.filter(inCollection);
       const inDomain = key => pool.filter(it=>!key || it.attrs.domain === key);

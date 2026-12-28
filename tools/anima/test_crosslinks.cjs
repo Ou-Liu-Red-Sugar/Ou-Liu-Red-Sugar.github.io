@@ -377,9 +377,27 @@ async function directory(page) {
   const codes = new Set(Object.values(filters).flatMap(item=>item[1].split(" ")));
   for (const code of ["NB-E07", "AC-02", "G6PV", "GRNN", "UI", "MSFT"].filter(c=>codes.has(c))) {
     await page.locator("input[name=q]").fill(code.toLowerCase());
-    const expected = Object.keys(filters).filter(slug => filters[slug][1].split(" ").includes(code));
+    // A company can identify both a cited source and a named example.
+    const expected = Object.keys(filters).filter(slug =>
+      filters[slug][1].split(" ").includes(code) ||
+      terms[slug].cases?.some(([,ticker]) => ticker === code) ||
+      terms[slug].keywords?.includes(code));
     const actual = await page.locator(".m-terms li:visible").evaluateAll(items => items.map(li => li.id.slice(5)));
     assert.deepEqual(actual.sort(), expected.sort());
+  }
+  // The same symbol is a keyword for common stock and a source for earnings quality.
+  if (terms["common-stock"] && terms["earnings-quality"]) {
+    for (const lang of ["zh", "en"]) {
+      await visit(page, "/"+lang+"/wiki/");
+      const query = page.locator("input[name=q]");
+      const results = page.locator(".m-terms li:visible");
+      await query.fill("googl");
+      assert(await results.locator("a[href$='/wiki/common-stock/']").count());
+      assert(await results.locator("a[href$='/wiki/earnings-quality/']").count());
+      await select.selectOption("fieldnotes");
+      assert.equal(await page.locator("#term-common-stock").isVisible(), false);
+      assert(await page.locator("#term-earnings-quality").isVisible());
+    }
   }
   await visit(page, "/zh/notes/?q=ROIC");
   await page.locator("[data-try-wiki]").click();

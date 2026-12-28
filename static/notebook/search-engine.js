@@ -252,9 +252,30 @@ function glossaryScore(keys, query) {
   return keys.some(key => key.toLowerCase() === code.toLowerCase()) ? 155 : 0;
 }
 
+const sourceCodes = text => normalize(text).split(' ').filter(Boolean);
+
+// Source links and cited examples answer different parts of a ticker
+// lookup. Use the same destinations before and after the full index loads.
+function wikiReference(doc, query, code, restricted) {
+  const source = doc.wikiCodes?.includes(code);
+  const key = titleKey(query);
+  const example = doc.cases?.find(([name, ticker]) =>
+    ticker === query || titleKey(name) === key || titleKey(name.replace(/(?: Co\.)?,.*$/, '')) === key);
+  if (example) {
+    const [name, ticker, id] = example;
+    return {score: (source ? 100 : 96) * query.split(/\s+/).length,
+      matchType: 'case', matchedHeading: {id, title: name + ' (' + ticker + ')'}, highlights: [query]};
+  }
+  if (source) return {score: 100, matchType: 'exact', highlights: [code]};
+  if (restricted && (doc.keywords?.includes(query) || doc.aliases?.includes(query)))
+    return {score: 92, matchType: 'exact', highlights: [query]};
+  return null;
+}
+
 function indexTitles(rows) {
   return rows.map(term => ({
     ...term,
+    wikiCodes: sourceCodes(term.codes),
     names: [term.zh, term.en, ...term.aliases].map(titleKey),
     queryTerms: (term.keywords || []).map(titleKey),
     glossaryKeys: glossaryKeys(term.glossary),
@@ -270,7 +291,7 @@ async function sitePagesFor(lang) {
     const wiki = row.url.includes('/wiki/');
     return {
       ...row, lang, summary:plain.trim().slice(0, 220), kind:wiki ? 'wiki' : 'page',
-      ...(wiki && {wikiCodes:normalize(codes).split(' ').filter(Boolean), glossaryKeys:glossaryKeys(row.glossary)}),
+      ...(wiki && {wikiCodes:sourceCodes(codes), glossaryKeys:glossaryKeys(row.glossary)}),
     };
   });
 }
@@ -453,6 +474,7 @@ export async function loadSearchWorkspace(language = 'all') {
       language,
       docs,
       wikiCodes: new Set(docs.flatMap(doc => doc.wikiCodes || [])),
+      caseCodes: new Set(docs.flatMap(doc => doc.cases?.map(([,ticker]) => ticker) || [])),
       nodesById,
       graphEntriesById,
       entriesByNode,
@@ -975,7 +997,8 @@ export function mountSearchUI(root, options = {}) {
 
     head.append(el('h3', 'search-ins-title', doc.title));
     if (doc.phaseTitle) head.append(el('p', 'search-ins-phase', doc.phaseTitle));
-    if (doc.summary) head.append(el('p', 'search-ins-summary', doc.summary));
+    const summary = item.matchType === 'case' ? matchedHeading.title : doc.summary;
+    if (summary) head.append(el('p', 'search-ins-summary', summary));
 
     const actions = el('div', 'search-ins-actions');
     const primary = el('a', 'search-ins-primary');
@@ -1134,10 +1157,11 @@ export function mountSearchUI(root, options = {}) {
 
     if (matchType === 'fuzzy') top.append(el('span', 'search-match-tag', t('模糊匹配', 'Fuzzy')));
     else if (matchType === 'synonym') top.append(el('span', 'search-match-tag', t('关联词', 'Related')));
+    else if (matchType === 'case') top.append(el('span', 'search-match-tag is-sec', t('案例', 'Case')));
     else if (matchType === 'heading' && matchedHeading) top.append(el('span', 'search-match-tag is-sec', t('小节命中', 'Section')));
 
     const title = el('strong', 'search-hit-title', doc.title);
-    const snippetText = matchedHeading
+    const snippetText = matchType === 'case' ? matchedHeading.title : matchedHeading
       ? `${t('匹配小节', 'Section')}：${matchedHeading.title}`
       : buildSnippet(doc, highlights);
     const snippet = el('p', 'search-hit-snippet', snippetText);
@@ -1273,7 +1297,9 @@ export function mountSearchUI(root, options = {}) {
     }
   }
 
-  function titleHits(query, lang) {
+  function titleHits(query, lang, lookup, restricted) {
+    // A book tag may also identify a Wiki source. Wait for the actual passage when searching across collections.
+    if (activeKind !== 'wiki' && restricted && /^g[a-z0-9]{3}$/.test(lookup)) return [];
     const key = titleKey(query);
     const langs = (lang === 'all' ? ['zh', 'en'] : [lang]).filter(language =>
       !workspace?.docs.some(d => d.kind === 'wiki' && d.lang === language));
@@ -1281,8 +1307,9 @@ export function mountSearchUI(root, options = {}) {
     if (!langs.length) return hits;
     for (const term of titles) {
       const code = glossaryScore(term.glossaryKeys, query);
-      if (!code && !term.names.some(name => name.includes(key)) &&
-          !term.queryTerms.some(word => word.includes(key))) continue;
+      const reference = wikiReference(term, query, lookup, restricted);
+      if (!reference && (restricted || (!code && !term.names.some(name => name.includes(key)) &&
+          !term.queryTerms.some(word => word.includes(key))))) continue;
       for (const language of langs) {
         const ref = nearby.get(term.slug);
         const doc = {
@@ -1291,6 +1318,10 @@ export function mountSearchUI(root, options = {}) {
           summary: code ? term.glossary.join(' · ') : (language === 'zh' ? term.en : term.zh),
           url: '/' + language + '/wiki/' + term.slug + '/' + (ref?.search || ''),
         };
+        if (reference) {
+          hits.push({doc, ...reference});
+          continue;
+        }
         const title = titleKey(doc.title);
         const definition = definitionHit(doc, query);
         // Keep the same title precedence while the full search index is loading.
@@ -1324,18 +1355,18 @@ export function mountSearchUI(root, options = {}) {
       return;
     }
 
-    const scoredAll = qText && (!workspace || workspace.incomplete) ? titleHits(qText, lang) : [];
+    const partial = !workspace || workspace.incomplete;
     const code = normalize(qText).replace(/^(?:tag\s*[:：]?\s*|#)(?=g[a-z0-9]{3}$)/, '');
-    const byCode = workspace?.wikiCodes.has(code);
+    const byCode = workspace?.wikiCodes.has(code) || workspace?.caseCodes.has(qText) ||
+      (partial && titles.some(term => term.wikiCodes.includes(code) ||
+        term.cases?.some(([,ticker]) => ticker === qText)));
+    const scoredAll = qText && partial ? titleHits(qText, lang, code, byCode) : [];
     const query = qText.replace(/^(ASC|ASU|IFRS|IAS|HKFRS|HKAS|CAS)(?=\d)/i, '$1 ');
     for (const doc of langDocs) {
-      // Keep exact company and notebook results first. A known identifier
-      // should retrieve only its linked entries in the Wiki tab.
-      if (byCode && doc.kind === 'wiki') {
-        if (doc.wikiCodes.includes(code)) {
-          scoredAll.push({ doc, score: 100, matchType: 'exact', highlights: [code] });
-        }
-        continue;
+      if (doc.kind === 'wiki') {
+        const reference = wikiReference(doc, qText, code, byCode);
+        if (reference) scoredAll.push({doc, ...reference});
+        if (reference || byCode) continue;
       }
       const res = scoreDocument(doc, query);
       if (res) scoredAll.push({ doc, ...res });
