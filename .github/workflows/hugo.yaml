@@ -6,57 +6,104 @@ on:
   pull_request:
     branches: ["main"]
   workflow_dispatch:
+    inputs:
+      fresh:
+        description: "Ignore the link index and reparse every page"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# A PR should not queue behind a publication or replace a pending push.
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: pages-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: read
+    outputs:
+      publish: ${{ steps.plan.outputs.publish }}
     env:
       HUGO_VERSION: 0.152.2
     steps:
-      - name: Install Hugo CLI
-        run: |
-          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
-          && sudo dpkg -i ${{ runner.temp }}/hugo.deb
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          fetch-depth: 2
           submodules: recursive
+          persist-credentials: false
+      - name: Check for changes to site inputs
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Keep the required build status even for editorial-only commits.
+          # If a previous deployment failed or was superseded, rebuild.
+          build=true
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]] &&
+             git rev-parse --verify -q HEAD^ >/dev/null &&
+             git diff --quiet --no-renames HEAD^ HEAD -- . \
+               ':(exclude,top,glob)docs/*.md' ':(exclude,top,glob)*.md' &&
+             latest=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=1" --jq '.[0] | [.sha, .id] | @tsv') &&
+             read -r deployed id <<< "$latest" && [[ "$deployed" == "$(git rev-parse HEAD^)" ]] &&
+             [[ "$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses?per_page=1" --jq '.[0].state')" == success ]]; then
+            build=false
+            echo "Only editorial Markdown changed since the successful Pages deployment." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          publish=false
+          if [[ $build == true && $GITHUB_EVENT_NAME == push ]]; then
+            publish=true
+          fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+      - name: Install Hugo CLI
+        if: steps.plan.outputs.build == 'true'
+        run: |
+          wget -q -O "$RUNNER_TEMP/hugo.deb" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
       - name: Compile notebook content and Agent exports
+        if: steps.plan.outputs.build == 'true'
         run: python3 tools/build_notebook.py
       - name: Check interactive calculations
+        if: steps.plan.outputs.build == 'true'
         run: node --test tools/notebook-math.test.mjs tools/notebook-number-format.test.cjs tools/notebook-labs-regression.test.mjs tools/site-edge/index.test.mjs
-      - name: Check Markdown export preservation
+      - name: Check exports and link validation
+        if: steps.plan.outputs.build == 'true'
         run: |
           python3 -m unittest discover -s tools -p test_llms_export.py
           python3 -m unittest discover -s tools -p test_agent_reading.py
+          python3 -m unittest discover -s tools -p test_site_checks.py
       - name: Build with Hugo
-        run: hugo --minify --destination "${{ runner.temp }}/site"
-      - name: Check Wiki passages and return links
-        run: python3 tools/anima/crosslinks.py --check --build-dir "${{ runner.temp }}/site"
-      - name: Check site links and Agent exports
-        run: python3 tools/check_notebook.py --build-dir "${{ runner.temp }}/site"
-      - name: Check LLMS text and URLs
-        run: python3 tools/check_llms.py --build-dir "${{ runner.temp }}/site"
-
-      - name: Check passage citations and bilingual reading indexes
-        run: python3 tools/check_agent_reading.py --build-dir "${{ runner.temp }}/site"
-
+        if: steps.plan.outputs.build == 'true'
+        run: hugo --minify --destination "$RUNNER_TEMP/site"
+      - name: Reuse link indexes from unchanged HTML
+        if: steps.plan.outputs.build == 'true' && !inputs.fresh
+        continue-on-error: true
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/page-links.json
+          key: page-links-${{ runner.os }}-${{ hashFiles('tools/check_notebook.py') }}-${{ github.sha }}
+          restore-keys: |
+            page-links-${{ runner.os }}-${{ hashFiles('tools/check_notebook.py') }}-
+      - name: Validate site, Wiki, LLMS and Agent exports in parallel
+        if: steps.plan.outputs.build == 'true'
+        run: python3 tools/check_site.py --build-dir "$RUNNER_TEMP/site" --link-cache "$RUNNER_TEMP/page-links.json"
       - name: Upload artifact
+        if: steps.plan.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/site
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -120,6 +120,7 @@ def check(build_dir, generated_root=ROOT):
         if len(definitions) != len(set(definitions)) or not references <= set(definitions):
             errors.append("Duplicate or unresolved footnotes: " + target)
     index, full = documents.get("llms.txt", ""), documents.get("llms-full.txt", "")
+    full_compact = compact(full)
     if "尚未转换全文" not in index or "历史归档" not in index:
         errors.append("Index does not state its bounded scope")
     for target, entry in expected.items():
@@ -128,6 +129,7 @@ def check(build_dir, generated_root=ROOT):
         if entry is None or target not in documents:
             continue
         body = documents[target]
+        body_compact = compact(body)
         if entry["title"] not in full:
             errors.append("Article absent from full bundle: " + entry["id"])
         if entry.get("draft") or entry.get("status") in {"draft", "planned", "archived"}:
@@ -137,9 +139,9 @@ def check(build_dir, generated_root=ROOT):
         stats["table_cells"] += evidence.cell_count
         for value in evidence.texts:
             # Markdown emphasis and links may surround the original visible text.
-            for label, text in ((entry["id"], body), ("llms-full", full)):
+            for label, text in ((entry["id"], body_compact), ("llms-full", full_compact)):
                 expected_value = namespace_footnotes(value, entry["id"]) if label == "llms-full" else value
-                if compact(expected_value) not in compact(text):
+                if compact(expected_value) not in text:
                     errors.append(f"Missing authored diagram/table text in {label}: {value[:90]}")
         source_notes = re.findall(r"(?m)^\[\^([^\]]+)\]:", entry["body_markdown"])
         for note in source_notes:

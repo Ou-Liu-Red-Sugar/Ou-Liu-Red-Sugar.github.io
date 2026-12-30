@@ -4,11 +4,13 @@ This reads actual canonical inputs, compiled data, Agent exports and Hugo output
 It does not rebuild the site or import the generator under test.
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
 from collections import Counter
 from dataclasses import dataclass, field
+from functools import lru_cache
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -54,9 +56,10 @@ class Element:
 
 class Page(HTMLParser):
     """Parse the actual document, excluding inert reference template contents."""
-    def __init__(self, text):
+    def __init__(self, text, *, collect_text=True):
         super().__init__(convert_charrefs=True)
         self.raw = text
+        self.collect_text = collect_text
         self.elements = []
         self.ids = {}
         self.duplicate_ids = []
@@ -74,7 +77,8 @@ class Page(HTMLParser):
             return
         attributes = dict(attrs)
         element = Element(tag, attributes, self.stack[-1] if self.stack else None)
-        self.elements.append(element)
+        if self.collect_text:
+            self.elements.append(element)
         if attributes.get("id"):
             identity = attributes["id"]
             if identity in self.ids:
@@ -107,7 +111,7 @@ class Page(HTMLParser):
                 break
 
     def handle_data(self, data):
-        if not self.template_depth:
+        if self.collect_text and not self.template_depth:
             for element in self.stack:
                 element.text_parts.append(data)
 
@@ -132,9 +136,85 @@ def outside_fences(text):
     return "".join(lines)
 
 
+@dataclass
+class LinkFacts:
+    """Only facts about one document. Destinations are checked on each run."""
+    ids: set
+    duplicates: set
+    links: list
+
+    @classmethod
+    def from_page(cls, page):
+        return cls(set(page.ids), set(page.duplicate_ids),
+                   [(href, element.in_class("subject-branch")) for href, element, _ in page.links])
+
+
+class LinkIndex:
+    """Reuse the HTML parser's output when the rendered bytes match exactly."""
+    def __init__(self, path):
+        self.path = path
+        self.pages = {}
+        self.current = {}
+        self.saved = {}
+        self.hits = 0
+        if path:
+            self.version = [sys.version, hashlib.sha256(Path(__file__).read_bytes()).hexdigest()]
+            try:
+                cache = load_json(path)
+                if isinstance(cache, dict) and cache.get("version") == self.version and isinstance(cache.get("pages"), dict):
+                    self.saved = cache["pages"]
+            except (OSError, ValueError):
+                pass  # Missing or interrupted cache: rebuild from the site.
+
+    def read(self, target, parsed=None):
+        if target in self.pages:
+            return self.pages[target]
+        # Notebook pages also need their full DOM for the editorial checks.
+        if parsed is not None:
+            facts = LinkFacts.from_page(parsed)
+        else:
+            raw = target.read_bytes()
+            key = hashlib.sha256(raw).hexdigest()
+            facts = self.current.get(key)
+            if facts is None and key in self.saved:
+                try:
+                    ids, duplicates, links = self.saved[key]
+                    if (isinstance(ids, list) and isinstance(duplicates, list) and isinstance(links, list)
+                            and all(isinstance(x, str) for x in ids + duplicates)
+                            and all(isinstance(h, str) and isinstance(branch, bool) for h, branch in links)):
+                        facts = LinkFacts(set(ids), set(duplicates), links)
+                        self.hits += 1
+                except (TypeError, ValueError):
+                    pass
+            if facts is None:
+                facts = LinkFacts.from_page(Page(raw.decode("utf-8-sig"), collect_text=False))
+            self.current[key] = facts
+        self.pages[target] = facts
+        return facts
+
+    def save(self):
+        if self.path:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            pages = {k: (sorted(v.ids), sorted(v.duplicates), v.links) for k, v in self.current.items()}
+            tmp = self.path.with_suffix(self.path.suffix + ".tmp")
+            tmp.write_text(json.dumps({"version": self.version, "pages": pages}, ensure_ascii=False,
+                                      separators=(",", ":")), encoding="utf-8")
+            tmp.replace(self.path)
+
+
+def destination_for(origin, href):
+    return urlsplit(urljoin(ORIGIN + origin, href))
+
+
 class Validator:
-    def __init__(self, build_dir):
+    def __init__(self, build_dir, link_cache=None):
         self.build = build_dir.resolve()
+        self.index = LinkIndex(link_cache)
+        # Each validator sees one immutable build. Keep filesystem and URL
+        # memoization local to this run, even when using a previous link index.
+        self.file_for = lru_cache(maxsize=None)(self.file_for)
+        self.is_file = lru_cache(maxsize=None)(Path.is_file)
+        self.destination = lru_cache(maxsize=32768)(destination_for)
         self.book = load_json(ROOT / "data/notebook.json")
         self.catalogue = load_json(ROOT / "notebook/catalogue.json")
         self.canonical = {}
@@ -192,23 +272,22 @@ class Validator:
         href = unescape(href).strip()
         if not href or href.startswith(("mailto:", "tel:", "javascript:", "data:", "blob:")):
             return
-        destination = urlsplit(urljoin(ORIGIN + origin, href))
+        destination = self.destination("/" if href.startswith("/") else origin, href)
         if destination.scheme not in ("http", "https") or destination.netloc.lower() != urlsplit(ORIGIN).netloc:
             return
         self.stats["local_links"] += 1
         context = context or origin
         target = self.file_for(destination.path)
-        if not self.require(target is not None and target.is_file(), "BROKEN_LOCAL_LINK", context, href + " -> " + destination.path):
+        if not self.require(target is not None and self.is_file(target), "BROKEN_LOCAL_LINK", context, href + " -> " + destination.path):
             return
         if destination.fragment and target.suffix.lower() in (".html", ".svg"):
             self.stats["fragment_links"] += 1
-            if target not in self.pages:
-                self.pages[target] = Page(target.read_text(encoding="utf-8-sig"))
             fragment = unquote(destination.fragment)
             # Browser text fragments do not name a DOM id. An id before the text selector still must exist.
             fragment = fragment.split(":~:text=", 1)[0]
             if fragment:
-                self.require(fragment in self.pages[target].ids, "MISSING_FRAGMENT", context, href + " -> missing #" + fragment)
+                ids = self.index.read(target, self.pages.get(target)).ids
+                self.require(fragment in ids, "MISSING_FRAGMENT", context, href + " -> missing #" + fragment)
 
     def resolve_identity(self, identity, lang):
         if identity in self.refs:
@@ -524,15 +603,13 @@ class Validator:
     def check_site(self):
         for target in sorted(self.build.rglob("*.html")):
             origin = self.url_for_file(target)
-            if target not in self.pages:
-                self.pages[target] = Page(target.read_text(encoding="utf-8-sig"))
-            page = self.pages[target]
+            page = self.index.read(target, self.pages.get(target))
             self.stats["html_pages"] += 1
-            for identity in set(page.duplicate_ids):
+            for identity in page.duplicates:
                 self.issue("DUPLICATE_DOM_ID", origin, identity)
-            for href, element, attr in page.links:
+            for href, subject_branch in page.links:
                 self.internal_link(origin, href)
-                if element.in_class("subject-branch"):
+                if subject_branch:
                     company = next((e for e in self.entries.values() if e["url"] == href and e["kind"] in COMPANY_KINDS), None)
                     self.require(company is None, "COMPANY_IN_CONCEPT_NAV", origin, href)
         for url in load_json(ROOT / "docs/legacy-urls.json"):
@@ -553,6 +630,8 @@ class Validator:
         self.check_entries()
         self.check_routes_and_graph()
         self.check_site()
+        if not self.errors:
+            self.index.save()
         return dict(build_dir=str(self.build), passed=not self.errors, stats=dict(self.stats), errors=self.errors, warnings=self.warnings,
                     scope="Structural and export validation against actual built files; public external documents are not fetched and browser interaction is not simulated.")
 
@@ -563,10 +642,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build-dir", type=Path, default=ROOT / ".git/notebook-build", help="Hugo destination to validate; does not modify or rebuild it.")
     parser.add_argument("--report", type=Path, help="Optionally write the actual validation findings as JSON.")
+    parser.add_argument("--link-cache", type=Path, help="Reuse parsed link and ID data outside the published directory.")
     args = parser.parse_args()
     if not args.build_dir.is_dir():
         parser.error("Build directory does not exist: " + str(args.build_dir))
-    report = Validator(args.build_dir).run()
+    if args.link_cache and args.link_cache.resolve().is_relative_to(args.build_dir.resolve()):
+        parser.error("--link-cache must be outside --build-dir")
+    validator = Validator(args.build_dir, args.link_cache)
+    report = validator.run()
+    if args.link_cache:
+        print(f"Reused {validator.index.hits} of {len(validator.index.current)} distinct link indexes.")
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
