@@ -1,0 +1,91 @@
++++
+title = "领料单"
+part = "entry"
+weight = 10
+english = "Material requisition slip"
+description = "师傅领走 16 张，退回 1 张，今天裁了几张？"
+summary = "师傅领走 16 张，退回 1 张，今天裁了几张？"
+lookup = ["领料", "领用单", "领料出库单"]
+tool = "查板的去向"
+form = true
+subject = "purchasing-operations"
++++
+<article class="chapter-issue"><div class="topic"><span class="n">09</span> 工具词条</div><h1>领料单</h1><p class="deck" lang="en">Material requisition slip</p><div class="text"><p>假设你在一家料车厂管一号仓。上午供货商送来的 20 张板，你已经验收入库了。下午两点，底板组的师傅递来一张领料单。“我那边料架还没腾空，先给我 16 张。”</p>
+<figure class="episode issue-ticket" aria-label="底板组拿到仓库的领料单">
+      <figcaption><span>领料单 L-81</span><small>5 月 15 日 · 设例</small></figcaption>
+      <div class="taking"><div><span>工单</span><b>C-26</b></div><div><span>领料班组</span><b>底板组</b></div>
+      <div><span>用途</span><b>裁底板</b></div><div><span>发料仓库</span><b>一号仓</b></div></div>
+      <div class="stock-kind">板材　P7 第 2 版</div>
+      <div class="sign-quantity">
+        <div>请领<b>20 张</b></div>
+        <div>主管批准<b>20 张</b></div>
+        <div>实发<b><i></i> 张</b></div></div>
+      <div class="issue-who"><span>发料人 <i></i></span><span>领料人 <i></i></span></div>
+    </figure>
+<p>单上请领 20 张，主管也批了 20 张。要是你照这个数扣库存，等师傅拿走 16 张，上午入库的这摞板还剩 4 张，账上却一张也不剩了。</p>
+<p id="def" class="def"><strong>领料单</strong>是用料的人向仓库领取材料的凭据。交接完了，从单上可以查到谁为哪件活领了什么料，领走了多少。<strong>请领</strong>是用料的人在单上申请领取的数量，<strong>实发</strong>是仓库实际交出去的数量。&#8288;<sup id="hit-甲-1"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup></p>
+<p>这种板既能裁料车的底板，也能裁两边的侧板。底板组和侧板组都来领，怎么知道这 16 张该记在哪一组、哪一批车上？</p>
+<p>生产主管给车间开了张工单，安排他们做这批料车，工单号是 <span style="white-space:nowrap">C-26</span>。你再看师傅递来的领料单，上面也写着 <span style="white-space:nowrap">C-26</span>，领料的是底板组，用途是裁底板。</p>
+<p>你和师傅照着单上的规格核对板上的记号，一起点清 16 张。你在“实发”栏填上 16 张，两人分别在“发料人”和“领料人”栏签字，仓库就按实发数扣库存。</p>
+<p>这家厂领料，一趟填一张单。这一趟办完，你在领料单 <span style="white-space:nowrap">L-81</span> 上注明“还有 4 张未发”。要是明早接着领，师傅另填一张，注明原单号 <span style="white-space:nowrap">L-81</span>。<span id="detail-1" class="more">往后不管分几趟领，每张单上都要写明原单号。想知道这回批的 20 张已经发了多少，就找出 <span style="white-space:nowrap">L-81</span> 和凭它续领的几张单，把实发数加起来。先前另批的料分开算。</span><button type="button" class="extra" data-word="再来领料" aria-expanded="false" aria-controls="detail-1" hidden>再来领料</button></p>
+<aside class="formcard noprint" id="blank" aria-label="领料单样张">
+    <h2>领料单样张</h2><p>开单时填请领，交接时填实发。接着 <span class="slip-number" style="white-space:nowrap">L-81</span> 领，用新单号，原批准领料单号仍填 <span class="slip-number" style="white-space:nowrap">L-81</span>。退料另开单，把单号记回来。</p>
+    <div class="formactions">
+    <a class="out" href="/zh/operations/issue-paper/" target="_blank" rel="noopener">看空白样张</a><a class="worked" href="/operations/examples.pdf#page=5" target="_blank" rel="noopener">看填单示例（第 5、6 页）</a>
+    <button type="button" data-copy hidden>复制空白文本</button>
+    <button type="button" data-file="领料单" hidden>存为文本</button>
+    </div>
+    <textarea hidden aria-label="领料单空白样张" readonly rows="8">领料单
+领料单号 _________　开单时间 __________
+领料班组 _________　生产工单号 __________
+产品或订单 _________　用途或工序 __________
+发料仓库 ________　库位 _______　收货编号 _______
+
+申请与批准
+品名 ________　料号、规格和图纸版本 ___________
+单位 ____　本次请领 ________　申请人 ________
+原批准领料单号（首次填本单号） _________　批准数量 _______
+批准人及日期 _____________
+
+实际交接
+批号或实物标记 _______________
+本次实发 _________　单位 _____　实际交接时间 _________
+发料人 _________　领料人 __________
+实发和请领不同的原因 _______________
+登记人及时间 __________　账页或凭证号 _________
+
+分次领取或退料时再填
+续领时，按原批准领料单号合计各次实发数。
+按例中料车厂的约定，退回的料再领要另批，退料数不从累计实发数里扣。
+此前累计实发 _________　截至本次累计实发 ________
+仍未发 _______　下一趟怎么安排 _____________
+退料单号 ________　退回数量 _______　经办人 _______</textarea>
+    <span role="status"></span></aside>
+<h2>收工</h2>
+<p>傍晚，师傅把下午领走的一张板原样送了回来。“今天来不及裁了。机边留一张明早接着裁，这张先退给你。”</p>
+<p>你和师傅核对过板上的记号，确认板完好，办了张退料单，写明退的是凭 <span style="white-space:nowrap">L-81</span> 领走的板。<span style="white-space:nowrap">L-81</span> 上的实发数仍是 16 张，你另凭退料单把 1 张记回库存。<span id="detail-2" class="more">有家做自动化设备的厂规定，生产部门先开退料单，退回的材料经过检验，再按检验结果送到相应的仓位。&#8288;<sup id="hit-乙-1"><a href="#ref-乙" aria-label="出处乙">[乙]</a></sup></span><button type="button" class="extra" data-word="怎么退" aria-expanded="false" aria-controls="detail-2" hidden>怎么退</button></p>
+<p>上午送来的那 20 张板，现在有 5 张在仓里。按这家料车厂的约定，退回的 1 张要再领，得另行报批。<span style="white-space:nowrap">L-81</span> 上批了还没发的，仍是 4 张。<span id="detail-3" class="more">另一家公司的制度里还有一种“假退料”。月底盘点后，剩下的材料留在车间，仓库先办退料入库手续，下月初再开出库单。&#8288;<sup id="hit-丙-1"><a href="#ref-丙" aria-label="出处丙">[丙]</a></sup>遇到这样的退料单，还得翻盘点记录，才知道料放在哪儿。</span><button type="button" class="extra" data-word="实物在哪里" aria-expanded="false" aria-controls="detail-3" hidden>实物在哪里</button></p>
+<p>老板拿着今天的领料单和退料单来找你。“领了 16 张，退回 1 张。那今天裁了 15 张？”</p>
+<p>从这两张单上能算出，底板组今天为这批车<strong>净领</strong>了 15 张板。可师傅刚才说，机边还留着一张没裁。你跟他去车间点了一遍，收工时底板组留给 <span style="white-space:nowrap">C-26</span> 的整板，没动过刀的就这一张。</p>
+<p>那今天上班时呢？当时组里给 <span style="white-space:nowrap">C-26</span> 留了几张没裁的整板，还得问问师傅。</p>
+<p>我们只算底板组今天为 <span style="white-space:nowrap">C-26</span> 开裁了几张整板。哪怕只切下来一块底板，也算开裁了 1 张。假设除了这次领退，组里这种板没有别的进出，也没有整张遗失或报废。</p>
+<figure class="bench" data-tool="issue" id="tool" aria-label="底板组 · 工单 C-26">
+      <figcaption><span>底板组 · 工单 C-26<span class="ink-title">　今天开裁了几张整板？</span></span><small>设例</small><button disabled class="reset" type="button" title="回到本页原始设例">复原</button></figcaption>
+      <div class="drawn-net"><span>领回 16 张，退库 1 张</span><b>净领 15 张</b></div><div class="switch " role="group" aria-label="车间上班时还有几张整板" data-set="prior"><button disabled type="button" data-pick="start" aria-pressed="true">还没问</button><button disabled type="button" data-pick="none" aria-pressed="false">班前没有</button><button disabled type="button" data-pick="two" aria-pressed="false">班前有 2 张</button></div><div class="cut-flow" data-result aria-live="polite">
+          <div class="feed"><span>上班时没裁的</span><b data-out="carry">待问</b></div>
+          <div class="feed"><span>今天净领</span><b>＋ 15 张</b></div>
+          <div class="holdback"><span>收工还没裁的</span><b>－ 1 张</b></div>
+          <div class="cut-number"><span>今天裁过的整板</span><strong data-out="cut">还算不出</strong></div>
+          <div class="board-strip" aria-hidden="true" hidden></div>
+          <div class="readout" data-out="useNote">去查上班时的交接记录，跟师傅核对。</div>
+        </div>
+      <div class="on-paper"><div class="ink-heading"><span>今天净领 15 张，收工时还有 1 张没裁。上班时有几张没裁？</span></div><div class="ink-pair"><div><div class="ink-heading"><span>班前没有</span><strong>开裁 14 张</strong></div><div class="ink-count" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="ink-left"></i></div><div>0 ＋ 15 － 1 ＝ 14 张</div></div><div><div class="ink-heading"><span>班前有 2 张</span><strong>开裁 16 张</strong></div><div class="ink-count" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="ink-left"></i></div><div>2 ＋ 15 － 1 ＝ 16 张</div></div></div><div class="ink-caption">每格代表一张整板。实心格是今天开裁的，虚线格是收工时留在机边的。</div></div>
+      <noscript><div class="bench-note">当前显示原始设例。启用 JavaScript 后可试算。</div></noscript>
+      <p class="fault" role="alert" hidden></p>
+      <div class="carried noprint" hidden>本图已带入上页的数量。点“复原”可和正文对照。</div>
+      <div class="bench-note">只数第一次下刀的整板。退回仓库和留在机边的各有一张。</div>
+      </figure>
+<p><span class="when-live">选“班前没有”。</span><span class="when-static"></span>要是师傅说早上没有剩板，今天领的 16 张，除去退回仓库的 1 张和留在机边的 1 张，开裁的就有 14 张。</p>
+<p><span class="when-live">换成“班前有 2 张”。</span><span class="when-static"></span>要是上班时组里还留着 2 张没裁的整板呢？这 2 张是上回为 <span style="white-space:nowrap">C-26</span> 另批的。算上今天领的，组里先后有 18 张整板可用。仍旧退回 1 张，机边留 1 张，今天就开裁了 16 张。</p>
+<p>两种情形下，今天的领料单和退料单一模一样。就算翻出上回的领料单，你也还得问，领走的板到今天上班时还剩几张没裁。至于已经动过刀的板还能用多少，得去裁床边看余料。</p>
+<p>收工前，你请师傅在交班本上记一行“<span style="white-space:nowrap">C-26</span> 底板组，机边留有未裁的整板 1 张”。明早要是还得为这批车开裁 4 张整板，接班的师傅一查 <span style="white-space:nowrap">L-81</span>，正好还有 4 张没发。要不要都领走？先去机边看看。留下的那张要是能用，这次在新单上请领 3 张就够了。</p></div><section class="ref" id="sources"><h2>出处</h2><ol><li id="ref-甲"><a class="back" href="#hit-甲-1" aria-label="返回正文甲">[甲]</a><span><a target="_blank" rel="noreferrer noopener" href="https://upload.wikimedia.org/wikipedia/commons/3/37/SSID-12464518_%E5%85%AC%E7%87%9F%E6%A9%9F%E5%99%A8%E8%A3%BD%E9%80%A0%E6%A5%AD%E6%88%90%E6%9C%AC%E6%9C%83%E8%A8%88%E5%88%B6%E5%BA%A6.pdf#page=84">《公營機器製造業成本會計制度》原书第 78 页</a>的旧式领料单，按工作号分别填领，请领和实发分两栏。料车厂的领退、单号与单据格式都是设例。</span></li><li id="ref-乙"><a class="back" href="#hit-乙-1" aria-label="返回正文乙">[乙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://static.sse.com.cn/stock/disclosure/announcement/c/202009/000421_20200930_OC1S.pdf#page=10">大华会计师事务所，设备厂第二轮审核问询回复，PDF 第 10 页</a>，见“材料生产领用”及前一项的 f 段。厂里按工单开领料单，双方核对后签字。退料用另一张单。</span></li><li id="ref-丙"><a class="back" href="#hit-丙-1" aria-label="返回正文丙">[丙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://static.cninfo.com.cn/finalpage/2025-08-15/1224485633.PDF#page=23">一家上市公司 2025 年公布的《财务管理制度》，第 23 页</a>，见第十七条。</span></li></ol></section></article>

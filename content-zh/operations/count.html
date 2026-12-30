@@ -1,0 +1,73 @@
++++
+title = "盘点与盘点差异"
+part = "entry"
+weight = 14
+english = "Physical inventory count and variance"
+description = "账上 100 张，货架上 93 张，真少了 7 张吗？"
+summary = "账上 100 张，货架上 93 张，真少了 7 张吗？"
+lookup = ["盘点表", "盘盈", "盘亏", "实地盘点", "库存盘点"]
+tool = "核对账面和实点"
+form = true
+subject = "inventory-control"
++++
+<article class="chapter-count"><div class="topic"><span class="n">13</span> 工具词条</div><h1>盘点与盘点差异</h1><p class="deck" lang="en">Physical inventory count and variance</p><div class="text"><p>假设你在料车厂帮忙盘点。早上九点，你把一号仓的<a href="/zh/operations/ledger/">库存台账</a>印了一份，账上记着 B041 板材 100 张。九点二十，同事点完三号架，报给你 93 张。少了 7 张？</p>
+<p id="def" class="def"><strong>盘点</strong>是到现场清点实物，再跟账上的记录核对。核对同一种料，要看同一时刻、同一范围，数量也得用同一个单位。实点数与账面数的差额叫<strong>盘点差异</strong>。这里用实点数减账面数，少了记负数，多了记正数。&#8288;<sup id="hit-甲-1"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup></p>
+<h2>先领走的四张</h2>
+<p>你问仓管员，印完账页后，有人来领过板吗？仓管员拿出一张<a href="/zh/operations/issue/">领料单</a>。底板组的师傅一早就等着要用板。等他领完，仓管员才通知同事去点三号架。</p>
+<figure class="in-fig clock-seq"><figcaption>一号仓的二十分钟</figcaption>
+     <ol><li><b>9:00</b><div><strong>印出账页</strong><span>一号仓 B041 共 100 张</span></div></li><li><b>9:05</b><div><strong>师傅把板领走</strong><span>从三号架领 4 张，单号 L-93</span></div></li><li><b>9:08</b><div><strong>仓管员记账</strong><span>凭 L-93 扣了 4 张，结存 96 张</span></div></li><li><b>9:10</b><div><strong>开始点三号架</strong><span>暂停收发和搬动 B041</span></div></li><li><b>9:20</b><div><strong>点完三号架</strong><span>这个架上有 93 张</span></div></li></ol><div class="in-caption">从 9:05 交接完到复点结束，B041 没有再动过。</div></figure>
+<p>四张板从三号架搬走的时候，同事还没开始点。那 93 张里当然没有这 4 张。可九点印的账上还算着它们。拿九点印的那张纸来算，100 减 4，九点二十全仓应有 96 张。<span id="detail-1" class="more">美国审计署（GAO）调查过一家配送中心。系统每天选出要盘的货，给这些货加上暂停收发的标记。除特许情形外，相关货位要等清点结束，必要的复点和差异调查也都做完，才恢复收发。&#8288;<sup id="hit-乙-1"><a href="#ref-乙" aria-label="出处乙">[乙]</a></sup></span><button type="button" class="extra" data-word="停发" aria-expanded="false" aria-controls="detail-1" hidden>停发</button></p>
+<p>拿这 96 张跟三号架上的 93 张一比，还少 3 张吗？</p>
+<h2>临时存放的板</h2>
+<p>我想先看看一号仓还有什么地方放过这种板。仓管员说，昨天腾地方，从三号架上挪了 2 张，放在靠墙的临时料架上。两张板上都挂着 B041 的料签。仓管员和搬板的师傅核过移架记录，这两张一直没动过。点三号架的人也确认，这 2 张他还没点。</p>
+<p>你们把一号仓里能放板的地方都查了一遍。自九点零五分师傅领走那 4 张板，直到大家点完，B041 都没有再收发，也没挪过地方。按九点二十这个时刻核对，全仓实点数是三号架的 93 张加上临时架的 2 张，共 95 张。</p>
+<figure class="in-fig count-match" id="tool" data-inventory="count">
+      <figcaption>核对上午 9:20 的库存</figcaption>
+      <div class="in-instruct">一号仓　B041 板材　单位　张</div>
+      <div class="in-live"><div class="in-picks" role="group" aria-label="用哪一份账来核对"><button type="button" data-option="early" aria-pressed="true" aria-controls="count-view">九点印的账</button><button type="button" data-option="latest" aria-pressed="false" aria-controls="count-view">九点二十的账</button></div></div>
+      <div id="count-view" aria-live="polite" aria-atomic="true">
+       <div class="count-pair">
+        <div class="in-live"><span>按账应有</span><strong data-iv="eq">100 − 4 ＝ 96</strong>
+         <small data-iv="why">用九点印的数，减去后来发的 4 张。</small></div>
+        <div class="in-static"><span>按账应有</span><strong>100 − 4 ＝ 96</strong>
+          <small>九点印的数减 4，和九点二十的账一致。</small></div>
+        <div><span>全仓实点</span><strong>93 ＋ 2 ＝ 95</strong>
+         <small>三号架 93 张，临时架 2 张。</small></div>
+       </div>
+       <div class="count-gap"><span>实点数减账面数</span><b>95 − 96 ＝ −1</b></div></div></figure>
+<p><span class="when-live">换成“九点二十的账”。</span><span class="when-static">如果直接查九点二十的账，</span>仓管员已经把那 4 张登过了。再扣一遍，账上就成了 92 张，反倒会以为仓里多出 3 张。</p>
+<h2>还差的一张</h2>
+<p>全仓实点 95 张，比账上少 1 张。这一张去哪儿了？</p>
+<p>可以请另一位同事来复点。把盘点表沿虚线裁开，上半页交给他，下半页留给核对的人。初点、复点各用一份。先填好料号、规格、单位和要点的地方，请他自己逐处数一遍。账面数和初点数都先不告诉他。<span id="detail-2" class="more">点货人事先不知道账面数量，点数时也查不到，这种办法叫盲盘。&#8288;<sup id="hit-丙-1"><a href="#ref-丙" aria-label="出处丙">[丙]</a></sup></span><button type="button" class="extra" data-word="盲盘" aria-expanded="false" aria-controls="detail-2" hidden>盲盘</button><span id="detail-3" class="more">换个情形。三号架刚点完，师傅在九点二十一分又从架上领走 2 张。九点二十的初点数和账面数都保留。点货人在上半页的“期间收发或搬动”一栏记下时间、领料单号、发出 2 张、三号架、已点。仓管员照常记这笔发料。要是此后没有别的收发或搬动，复点时仍照实填数。核对人把领料单号记在下半页，注明“复点数加回 2 张，折回九点二十核对”。</span><button type="button" class="extra" data-word="点完又领料" aria-expanded="false" aria-controls="detail-3" hidden>点完又领料</button></p>
+<aside class="formcard noprint" id="blank" aria-label="盘点表样张">
+    <h2>盘点表样张</h2><p>沿虚线裁开。把上半页交给点货人，初点和复点各用一份，下半页留给核对的人。</p>
+    <div class="formactions">
+    <a class="out" href="/zh/operations/count-paper/" target="_blank" rel="noopener">看空白样张</a>
+    <button type="button" data-copy hidden>复制空白文本</button>
+    <button type="button" data-file="盘点表" hidden>存为文本</button>
+    </div>
+    <textarea hidden aria-label="盘点表空白样张" readonly rows="8">盘点表
+编号 _________　日期 _________　□ 初点　□ 复点
+仓库 _________　料号 _________　单位 _____
+品名与规格 _______________　核对时刻 ________
+点数开始 _____　结束 _____　点货人 _________
+逐处点清后填数。空架点过填 0，没查过的地方留空。
+货位 __________　点数时间 _______　实点数 ______　标记 _______
+货位 __________　点数时间 _______　实点数 ______　标记 _______
+临时位置 __________　点数时间 _______　实点数 ______　标记 _______
+其余位置或附页号 _____________　实点合计 ________
+期间收发或搬动的时间、单号、数量、位置及是否已点 __________________
+
+差异核对记录
+初点表号 _______　复点表号 _______　核对人 _______
+仓库 ______　料号 _______　单位 ____　核对日期及时刻 ________
+账页截至 _______　账面数 ______　移动单号 _________
+需补计或扣回的收发及依据 _____________________
+核对时刻应有 ______　初点 _____　复点 _____　差异 _____
+原因或待查事项 _______________________
+处理办法与依据 _______________________
+批准人及日期 ___________　经办人及凭证号 ____________</textarea>
+    <span role="status"></span></aside>
+<p>回到原先暂停收发的情形。假定复点仍是 95 张。你从上一次账实相符的那天查起，把收发单同台账逐笔核对。假如这时翻出昨天的一张领料单，仓库和车间双方都确认，昨天确实交接了 1 张 B041，这笔发料却一直没入账。按厂里的手续补记以后，账面数就从 96 张减到 95 张。要是再按盘亏扣 1 张，就重复扣了。</p>
+<p>要是仍查不清这一张的去向，就在下半页写下“少 1 张，原因待查”，连同两次实点记录和查过的单据一起交给主管。按这家厂的规矩，主管批准后，仓管员才按核准的差额调整库存，记下凭证号。&#8288;<sup id="hit-丁-1"><a href="#ref-丁" aria-label="出处丁">[丁]</a></sup><span id="detail-4" class="more">假定复点后仓库恢复收发，主管批下来以前又收了 10 张，已经入账，再没别的变化。账面数已经从 96 张增到 106 张。主管核准调减 1 张，就从 106 张减到 105 张。早上点出来的 95 张，已经是进这批货以前的数了。</span><button type="button" class="extra" data-word="何时调账" aria-expanded="false" aria-controls="detail-4" hidden>何时调账</button></p>
+<p>那两张临时挪开的板倒是给了我一个提醒。下回再印盘点表，我会把靠墙的临时料架也印上去。要是架上空着，点过的人就在那一栏填 0。留着空白，接班的人可不知道那里有没有人去过。</p></div><section class="ref" id="sources"><h2>出处</h2><ol><li id="ref-甲"><a class="back" href="#hit-甲-1" aria-label="返回正文甲">[甲]</a><span><a target="_blank" rel="noreferrer noopener" href="https://www.gao.gov/assets/gao-02-447g.pdf#page=49">GAO《Best Practices in Achieving Consistent, Accurate Physical Counts of Inventory and Related Property》</a>，第 10 项，核对实物和账面记录。料车厂的数字、时间、符号和审批办法均为教学设例。</span></li><li id="ref-乙"><a class="back" href="#hit-乙-1" aria-label="返回正文乙">[乙]</a><span>同一份<a target="_blank" rel="noreferrer noopener" href="https://www.gao.gov/assets/gao-02-447g.pdf#page=44">调查，第 9 项</a>，Cutoff Procedures 后的配送中心案例。</span></li><li id="ref-丙"><a class="back" href="#hit-丙-1" aria-label="返回正文丙">[丙]</a><span>同一份<a target="_blank" rel="noreferrer noopener" href="https://www.gao.gov/assets/gao-02-447g.pdf#page=40">调查，第 8 项</a>，Perform Blind Counts。</span></li><li id="ref-丁"><a class="back" href="#hit-丁-1" aria-label="返回正文丁">[丁]</a><span>同一份<a target="_blank" rel="noreferrer noopener" href="https://www.gao.gov/assets/gao-02-447g.pdf#page=54">调查，第 11 项</a>，有关复查差异和核准处理的做法。</span></li></ol></section></article>

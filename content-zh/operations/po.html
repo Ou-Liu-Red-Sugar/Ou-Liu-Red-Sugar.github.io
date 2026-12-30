@@ -1,0 +1,89 @@
++++
+title = "采购订单"
+part = "entry"
+weight = 7
+english = "Purchase order (PO)"
+description = "订了 30 张板，改成两次送，仓库怎么会等着收 60 张？"
+summary = "订了 30 张板，改成两次送，仓库怎么会等着收 60 张？"
+lookup = ["PO", "采购单", "订购单"]
+tool = "查看送货安排"
+form = true
+subject = "purchasing-operations"
++++
+<article class="chapter-po"><div class="topic"><span class="n">06</span> 工具词条</div><h1>采购订单 <span class="abbr">PO</span></h1><p class="deck" lang="en">Purchase order</p><div class="text"><p>假设你替一家料车厂买板。价钱已经问过了，老板也同意向供货商甲订 30 张。5 月 14 日，你把采购订单发给甲，没一会儿就收到了回信。</p>
+<figure class="episode letters" aria-label="5 月 14 日的采购订单和甲的回话">
+      <figcaption><span>PO-58</span><small>5 月 14 日 · 设例</small></figcaption>
+      <div class="post"><strong>料车厂发给甲</strong><div>按 P7 第 2 版订 30 张板，含税到厂共 2,850 元，货到付款。<b><span>5 月 16 日</span><span>下午 4 点前</span>一次送齐</b>到一号仓。请确认数量和到厂时间。</div></div>
+      <div class="post reply"><strong>甲的回信</strong><div>单子收到了。分两趟行吗？15 日先送 <span>20 张</span>，剩下 <span>10 张</span> <b>16 日发。</b></div></div>
+    </figure>
+<p>车间的师傅正好过来问，“怎么样？明天下午能先用上几张？后天下午四点以前，三十张能到齐吗？”</p>
+<p id="def" class="def"><strong>采购订单</strong>（Purchase Order，简称 PO）是买方向供货商订购货物或服务时发出的单据，通常写明买什么、买多少、价钱怎么算、怎么交付和付款。&#8288;<sup id="hit-甲-1"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup>发询价单时，买方还在问照这些条件买要多少钱。等到发采购订单时，买方已经决定照单上写的条件买了。供货商答应了哪些条件，还得看他的回话。&#8288;<sup id="hit-乙-1"><a href="#ref-乙" aria-label="出处乙">[乙]</a></sup></p>
+<p>甲说“单子收到了”，接着就问能不能改成分两趟送。两趟加起来正好 30 张，可最后 10 张，他只说了哪天<strong>发</strong>。就算 16 日一早发车，路上还要走多久？我会打电话问他，“这 10 张，16 日下午四点以前能送到我们一号仓吗？”<span id="detail-1" class="more">有的订货系统把买方要求的日期和供货商答应的日期分开记，发货日和到货日也各有一栏。&#8288;<sup id="hit-丙-1"><a href="#ref-丙" aria-label="出处丙">[丙]</a></sup></span><button type="button" class="extra" data-word="两种日期" aria-expanded="false" aria-controls="detail-1" hidden>两种日期</button></p>
+<h2>两趟车</h2>
+<p>假设甲说，“照你单上写的，一趟送齐也行。明天恰好有辆车顺路，能捎 20 张。我查过车次了，剩下的 10 张能在 16 日下午三点以前送到。”</p>
+<p>明天仓库有人接货吗？分两次送，运费收几回？原单上写着“货到付款”，现在又该哪天付？</p>
+<p>仓管员说，15 日上午他在，下午要出去。车间的师傅说，“上午送来，验过了我下午就能先裁一批。剩下的 10 张，照原来要求的时间到就赶得上。”</p>
+<p>甲当初报的价是每张含税 90 元，运费每趟 150 元。要是两趟都照这个价收运费，连货款就得付 3,000 元，超过了老板同意的 2,850 元。</p>
+<p>假设甲愿意两趟合收 150 元，也同意等 30 张送齐了再一起收货款和运费。这样，厂里不用多付运费，车间还有望早些开料。我会接着问甲，“明天那辆顺路车，上午能到吗？”等甲排好车，我把两趟车到厂的时间都写回原来的订单，请他核对。</p>
+<p class="sample-mail"><span style="white-space:nowrap">PO-58</span> 第一次修改。P7 第 2 版的板，共 30 张，仍送一号仓。原定一次送齐，现改为 5 月 15 日上午送到 20 张，5 月 16 日当天 15 点前送到 10 张。含税单价 90 元，两趟运费共 150 元，送齐付 2,850 元。请确认。</p>
+<h2>仓库的待收单</h2>
+<p>甲回信同意了。这会儿就能告诉师傅，“明天上午约好送 20 张，验过了下午就能先用。另 10 张约在后天下午三点前到。”</p>
+<p>仓库早已按原单登记，16 日等着收 30 张。现在给仓管员发去两行新安排，他要是照抄在原来那行下面，单看 16 日这一天，得准备收多少张？</p>
+<figure class="bench" data-tool="po" id="tool" aria-label="仓库待收 · PO-58">
+      <figcaption><span>仓库待收 · PO-58</span><small>设例</small><button disabled class="reset" type="button" title="回到本页原始设例">复原</button></figcaption>
+      <div class="order-face"><span>订单总量</span><b>30 张</b></div><div class="switch " role="group" aria-label="送货安排" data-set="plan"><button disabled type="button" data-pick="initial" aria-pressed="true">原安排</button><button disabled type="button" data-pick="append" aria-pressed="false">只添两行</button><button disabled type="button" data-pick="replace" aria-pressed="false">替换原安排</button></div><div data-result class="plan-rows" aria-live="polite">
+        <div class="day-names"><span>送到一号仓</span><span>5 月 15 日</span><span>5 月 16 日</span></div>
+        <div class="old-trip"><span data-out="orderMark">原定一趟</span><span>—</span><span class="once">30 张</span></div>
+        <div class="new-trip" hidden><span>新约第一趟</span><span>20 张</span><span>—</span></div>
+        <div class="new-trip" hidden><span>新约第二趟</span><span>—</span><span>10 张</span></div>
+        <div class="day-count"><b>当天待收</b><b data-out="day15">0 张</b><b data-out="day16">30 张</b></div>
+        <div class="full-count"><span data-out="planResult">两天合计待收</span><strong data-out="waiting">30 张</strong></div>
+      </div>
+      <div class="on-paper"><div class="ink-heading"><span>5 月 14 日，两趟车都还没发。</span><b>订单总量 30 张</b></div>
+        <table class="ink-table"><thead><tr><th scope="col">仓库的记法</th><th scope="col">15 日待收</th><th scope="col">16 日待收</th><th scope="col">两天合计</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">原安排</th><td>0 张</td><td>30 张</td><td>30 张</td></tr>
+        <tr class="ink-extra"><th scope="row">只添两行，旧的也留着</th><td>20 张</td><td>30 ＋ 10 ＝ 40 张</td><td><strong>60 张</strong></td></tr>
+        <tr><th scope="row">划掉旧的，换成两趟</th><td>20 张</td><td>10 张</td><td><strong>30 张</strong></td></tr>
+        </tbody></table></div>
+      <noscript><div class="bench-note">当前显示原始设例。启用 JavaScript 后可试算。</div></noscript>
+      <p class="fault" role="alert" hidden></p>
+      <div class="carried noprint" hidden>本图已带入上页的数量。点“复原”可和正文对照。</div>
+      <div class="bench-note">现在是 5 月 14 日，两趟货都还没发。</div>
+      </figure>
+<p><span class="when-live">选“只添两行”。</span><span class="when-static"></span>原来那一趟还算在内，16 日就既要等原来的 30 张，又要等新写的 10 张。<span class="when-live">再选“替换原安排”。</span><span class="when-static"></span>划掉原来那一趟，16 日就只等 10 张了。图上另列的“订单总量 30 张”倒得留着。等两趟货都送完了，仓管员还要把两次实收的张数加起来，跟订单总量对一对。</p>
+<p>在系统里把一行拆成两行，也得回头看看第一行。比如 Diebold Nixdorf 的供货商点一下“拆分”，系统就会把原来那行复制一份。手册特意提醒，填完第二行，记得回去改第一行的数量。<span id="detail-2" class="more">按这家公司的操作说明，供货商提交改动，经买方批准，页面才显示新的分批安排。</span><button type="button" class="extra" data-word="改动何时生效" aria-expanded="false" aria-controls="detail-2" hidden>改动何时生效</button>&#8288;<sup id="hit-丁-1"><a href="#ref-丁" aria-label="出处丁">[丁]</a></sup></p>
+<aside class="formcard noprint" id="blank" aria-label="采购订单样张">
+    <h2>采购订单样张</h2><p>每种货填一页。分批送货，把每趟的数量写在同一张订单下面。</p>
+    <div class="formactions">
+    <a class="out" href="/zh/operations/po-paper/" target="_blank" rel="noopener">看空白样张</a><a class="worked" href="/operations/examples.pdf#page=1" target="_blank" rel="noopener">看填单示例（第 1 页）</a>
+    <button type="button" data-copy hidden>复制空白文本</button>
+    <button type="button" data-file="采购订单" hidden>存为文本</button>
+    </div>
+    <textarea hidden aria-label="采购订单空白样张" readonly rows="8">采购订单
+订单号 ______　行号 _____　第 ____ 次修改　日期 _______
+买方 __________　经办人及电话 ___________
+供货商 __________　联系人及电话 ___________
+
+订货明细
+品名 ________　料号与规格 ____________
+图纸及版本 ________　验收要求或附件 ____________
+订货总量 _____　单位 ____　单价 ______　币种 ____
+货款 ______　含税情况 ______　运费及其他费用 _______
+到厂总价 ________　付款条件 _____________
+收货地点 __________　收货人及电话 ___________
+
+买方要求与供货商回复
+买方要求的到货时间和数量 ________________
+供货商回复及日期 _______________
+上次安排中撤换的部分 ________________
+
+双方确认的送货安排
+第一趟　发货时间 _______　到厂时段 _______　数量 _____
+第二趟　发货时间 _______　到厂时段 _______　数量 _____
+合计 _______　单位 _____　另附明细 _______
+买方确认人及日期 _________　供货商确认人及日期 _________
+回信或附件存放处 ___________　已通知仓库 ______</textarea>
+    <span role="status"></span></aside>
+<p>小厂用一张纸也能办这件事。仓管员可以在待收单上划掉原定一次送 30 张的那行，旁边写上改动日期和经办人，再把两次到货的安排抄上去。采购员留好甲的回信，还得看一眼，明早接车的人手里拿的是哪一张。</p>
+<p>15 日一早，仓管员把单子摊开，今天应到 20 张。至于实收多少，那一栏先空着。</p></div><section class="ref" id="sources"><h2>出处</h2><ol><li id="ref-甲"><a class="back" href="#hit-甲-1" aria-label="返回正文甲">[甲]</a><span><a target="_blank" rel="noreferrer noopener" href="https://help.sap.com/docs/buying-invoicing/approvables-reference-guide/purchase-order-po">SAP，采购订单</a>。采购订单也可用于订购服务。另见 <a target="_blank" rel="noreferrer noopener" href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/754a46a305c642559f21625ca2744170/818faa900e1a4f40aadd632b34d8c8a9.html">SAP 的订单字段说明</a>。文中这家料车厂和往来消息都是设例。</span></li><li id="ref-乙"><a class="back" href="#hit-乙-1" aria-label="返回正文乙">[乙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/zh-cn/dynamics365/supply-chain/procurement/vendor-collaboration-work-external-vendors">Microsoft，供货商如何回复采购订单</a>。供货商可以接受、拒绝或建议改动。</span></li><li id="ref-丙"><a class="back" href="#hit-丙-1" aria-label="返回正文丙">[丙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/faupc/how-purchase-orders-are-scheduled.html">Oracle，采购订单的交货日期</a>。买卖双方由谁安排运输，影响系统按哪一天排期。</span></li><li id="ref-丁"><a class="back" href="#hit-丁-1" aria-label="返回正文丁">[丁]</a><span><a target="_blank" rel="noreferrer noopener" href="https://www.dieboldnixdorf.com/-/media/diebold/files/support/dn-supplier-portal-user-manual_v121-0624.pdf#page=60">Diebold Nixdorf，供货商手册第 60–61 页</a>。这里演示怎样拆分送货安排，表上要求供货商填的是预计发货日。</span></li></ol></section></article>

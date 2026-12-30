@@ -1,0 +1,58 @@
++++
+title = "库存台账"
+part = "entry"
+weight = 13
+english = "Stock ledger"
+description = "收工时剩 13 张板，下午三点交班时有几张？"
+summary = "收工时剩 13 张板，下午三点交班时有几张？"
+lookup = ["库存台帐", "库存明细账", "库存卡", "存货台账"]
+tool = "翻库存台账"
+form = true
+subject = "inventory-control"
++++
+<article class="chapter-ledger"><div class="topic"><span class="n">12</span> 工具词条</div><h1>库存台账</h1><p class="deck" lang="en">Stock ledger</p><div class="text"><p>假设你在一家料车厂管仓库。5 月 15 日收工时，你刚点过一号仓的板材，按图纸 P7 第 2 版做的整板还剩 13 张。接班的同事想查的是下午三点交班时的数。那时也有 13 张吗？</p>
+<p id="def" class="def"><strong>库存台账</strong>是按物料记录库存变动的明细账。逐笔记账时，每收进或发出一笔料，就记下这笔的数量和账上还剩多少。账上剩下的数量叫<strong>结存</strong>。&#8288;<sup id="hit-甲-1"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup><span id="detail-1" class="more">下面看的是仓库的数量账。有些台账还记金额。&#8288;<sup id="hit-乙-1"><a href="#ref-乙" aria-label="出处乙">[乙]</a></sup></span><button type="button" class="extra" data-word="数量和金额" aria-expanded="false" aria-controls="detail-1" hidden>数量和金额</button></p>
+<h2>第 12 页</h2>
+<p>一号仓的库存台账按<a href="/zh/operations/item/">料号</a>分开记。这种板的料号是 B041，库存单位是张，记在第 12 页。昨天收工时剩下 8 张，今天从这 8 张接着记。</p>
+<p>上午送来一车板，收货编号 <span class="slip-number" style="white-space:nowrap">R-15</span>。一车 20 张，先有 18 张验收合格。这页账上的时间按实际入库或交接的时刻填。上午十点，这 18 张板入了库。你在账上写下 10:00 和<a href="/zh/operations/putaway/">入库单</a>号 <span class="slip-number" style="white-space:nowrap">K-31</span>，在“收”栏填 18。加上昨天结转的 8 张，“存”栏就填 26。</p>
+<p>剩下的 2 张下午复查合格，另开一张入库单 <span class="slip-number" style="white-space:nowrap">K-32</span>。两点，底板组的师傅领走 16 张。傍晚，他把其中一张完好地退回仓库。这天一号仓这种板就这四笔进出。</p>
+<figure class="in-fig page12" id="tool" data-inventory="ledger">
+      <figcaption>5 月 15 日　<span>库存台账 · 第 12 页</span></figcaption>
+      <div class="in-instruct">一号仓　B041 板材　P7 第 2 版　单位　张</div>
+      <div class="in-live"><div class="in-picks" role="group" aria-label="领料与退料的记法"><button type="button" data-option="lines" aria-pressed="true" aria-controls="ledger-view">逐笔记</button><button type="button" data-option="sum" aria-pressed="false" aria-controls="ledger-view">领退合记</button></div></div>
+      <div id="ledger-view" aria-live="polite" aria-atomic="true">
+        <table class="daybook"><thead><tr><th scope="col">时间</th><th scope="col">单号</th><th scope="col">收</th><th scope="col">发</th><th scope="col">存</th></tr></thead><tbody><tr class=""><td>上日</td><td>结转</td><td>—</td><td>—</td><td><b>8</b></td></tr><tr class=""><td>10:00</td><td><a class="example-slip" aria-label="查K-31示例，第3页" href="/operations/examples.pdf#page=3" target="_blank" rel="noopener">K-31</a></td><td>18</td><td>—</td><td><b>26</b></td></tr><tr class=""><td>13:40</td><td><a class="example-slip" aria-label="查K-32示例，第4页" href="/operations/examples.pdf#page=4" target="_blank" rel="noopener">K-32</a></td><td>2</td><td>—</td><td><b>28</b></td></tr></tbody><tbody class="by-slip"><tr class="daymarked"><td>14:00</td><td><a class="example-slip" aria-label="查L-81示例，第5页" href="/operations/examples.pdf#page=5" target="_blank" rel="noopener">L-81</a></td><td>—</td><td>16</td><td><b>12</b></td></tr><tr class="timecut"><td colspan="5"><span>15:00　交班</span></td></tr><tr class=""><td>傍晚</td><td>T-01</td><td>1</td><td>—</td><td><b>13</b></td></tr></tbody><tbody class="by-day"><tr><th colspan="5">领退合记的一行</th></tr><tr class="daymarked"><td>全天</td><td>净发</td><td>—</td><td>15</td><td><b>13</b></td></tr></tbody></table>
+        <div class="in-legend"><span class="by-slip">时间按实际入库或交接填写。</span><span class="by-day">“全天”这一行只记净发数，看不出几点领、几点退。</span></div>
+      </div>
+      <div class="in-caption noprint">点单号查填单示例。第 5 页　L-81，附退料单号 T-01。</div>
+    </figure>
+<p>到下午三点交班，最后一笔收发是两点凭<a href="/zh/operations/issue/">领料单</a> <span class="slip-number" style="white-space:nowrap">L-81</span> 发出去的 16 张。顺着这一行看“存”栏，按账上的记录，那时仓里应有 12 张。师傅傍晚才送回 1 张。你凭退料单 <span class="slip-number" style="white-space:nowrap">T-01</span> 把它记进“收”栏，结存变成 13 张，和收工时点到的数正好相符。</p>
+<p><span class="when-live">把记法换成“领退合记”。</span><span class="when-static">假如把领料和退料合起来记，</span>底板组全天净领了 15 张，收工结存还是 13 张。可光看这行全天的数，连有没有退过料都看不出来。要查下午三点的结存，又得翻出当天的领料单和退料单，核对实际领、退的时间和数量。<span id="detail-2" class="more">有些系统可以点台账里的凭证号，直接翻到那张单据。&#8288;<sup id="hit-乙-2"><a href="#ref-乙" aria-label="出处乙">[乙]</a></sup></span><button type="button" class="extra" data-word="凭单号查" aria-expanded="false" aria-controls="detail-2" hidden>凭单号查</button></p>
+<h2>这一车还剩的板</h2>
+<p>收工时，仓管员说还有 13 张，师傅却说“这车只剩 5 张”。谁说得对？</p>
+<p>看 <span class="slip-number" style="white-space:nowrap">L-81</span> 的“收货编号”，师傅领走的 16 张都取自 <span class="slip-number" style="white-space:nowrap">R-15</span>。退回来的那张也有 <span class="slip-number" style="white-space:nowrap">R-15</span> 的记号。这样一来，今天送来的 20 张里，仓库还剩 5 张。加上昨天的 8 张，一号仓这种板一共还剩 13 张。</p>
+<p>要是师傅领的 16 张里，有 2 张是昨天的板，退回来的仍是今天的板呢？这样从 <span class="slip-number" style="white-space:nowrap">R-15</span> 取走的只有 14 张，退回来 1 张，这车就还剩 7 张。收工时一号仓照样有 13 张。想知道某一车还剩多少，领料时也要记清从哪一车取了几张。<span id="detail-3" class="more">这家厂可以给领料单附一张明细。正单的“收货编号”栏填“见附页”，“本次实发”仍填 16 张。附页写上领料单号，分两行记，一行填旧板的收货编号和 2 张，另一行填 <span class="slip-number" style="white-space:nowrap">R-15</span> 和 14 张。台账也分两行，都写同一个领料单号。第一行填查到的旧板收货编号，在“发”栏记 2 张。第二行填 <span class="slip-number" style="white-space:nowrap">R-15</span>，在“发”栏记 14 张。合计的 16 张就不用再扣了。</span><button type="button" class="extra" data-word="两车合领" aria-expanded="false" aria-controls="detail-3" hidden>两车合领</button></p>
+<aside class="formcard noprint" id="blank" aria-label="库存台账样张">
+    <h2>库存台账样张</h2><p>一间仓库，一种料，数量按同一单位填。换页时把上一页最后一笔结存抄到新页的上页结存栏。复制文本后，可粘贴到电子表格里分栏填写。</p>
+    <div class="formactions">
+    <a class="out" href="/zh/operations/ledger-paper/" target="_blank" rel="noopener">看空白样张</a>
+    <button type="button" data-copy hidden>复制空白文本</button>
+    <button type="button" data-file="库存台账" hidden>存为文本</button>
+    </div>
+    <textarea hidden aria-label="库存台账空白样张" readonly rows="8">库存台账
+仓库		年份		页码
+料号		品名		库存单位
+规格及图纸版次		上页结存
+一行记一笔收发，收进的填“收”，发出的填“发”。
+月日	时间	单号	来源或去向	收货编号或批号	收	发	存	经手人</textarea>
+    <span role="status"></span></aside>
+<p>还是照 <span class="slip-number" style="white-space:nowrap">L-81</span> 上的记录，16 张全从 <span class="slip-number" style="white-space:nowrap">R-15</span> 取。15 日收工时，这车剩 5 张，一号仓这种板结存 13 张。直到第二天早上师傅来续领，中间都没有别的收发。这回他又从这 5 张里领走 3 张。新领料单上有两个号码，一个是原来批准他领 20 张的 <span class="slip-number" style="white-space:nowrap">L-81</span>，一个是这回续领的 <span class="slip-number" style="white-space:nowrap">L-82</span>。第 12 页上接着记哪一个？</p>
+<figure class="in-fig page12">
+    <figcaption>5 月 16 日　<span>第 12 页续记</span></figcaption>
+    <div class="in-instruct">一号仓　B041 板材　P7 第 2 版　单位　张</div>
+    <table class="daybook"><thead><tr><th scope="col">时间</th><th scope="col">单号</th><th scope="col">收</th><th scope="col">发</th><th scope="col">存</th></tr></thead><tbody><tr class=""><td>上日</td><td>结转</td><td>—</td><td>—</td><td><b>13</b></td></tr><tr class="daymarked"><td>早上</td><td><a class="example-slip" aria-label="查L-82示例，第6页" href="/operations/examples.pdf#page=6" target="_blank" rel="noopener">L-82</a></td><td>—</td><td>3</td><td><b>10</b></td></tr></tbody></table>
+    <div class="balances"><div><span>全仓这种板</span><b>10 张</b></div>
+      <div><span>其中 R-15</span><b>2 张</b></div></div>
+    <div class="in-caption">L-81 原有 4 张未发，这次续领 3 张，还可领 1 张。</div>
+    </figure>
+<p>这次凭 <span class="slip-number" style="white-space:nowrap">L-82</span> 发料，就把 <span class="slip-number" style="white-space:nowrap">L-82</span> 记进单号栏。交接时，请领料的师傅在 <span class="slip-number" style="white-space:nowrap">L-82</span> 的“领料人”栏签名。<span id="detail-4" class="more">《料车厂填单示例》第 6 页上，<span class="slip-number" style="white-space:nowrap">L-82</span> 的“领料人”一栏空着。要查这 3 张板是谁领走的，得看当时双方签过字的原单。</span><button type="button" class="extra" data-word="查签名" aria-expanded="false" aria-controls="detail-4" hidden>查签名</button>要看当初批了多少，再顺着“原批准领料单号”去找 <span class="slip-number" style="white-space:nowrap">L-81</span>。</p></div><section class="ref" id="sources"><h2>出处</h2><ol><li id="ref-甲"><a class="back" href="#hit-甲-1" aria-label="返回正文甲">[甲]</a><span><a target="_blank" rel="noreferrer noopener" href="https://log.logcluster.org/en/systematic-recording-and-support-documentation">Logistics Cluster《Systematic Recording and Support Documentation》</a> 和 <a target="_blank" rel="noreferrer noopener" href="https://log.logcluster.org/en/warehousing-documentation">Warehousing Documentation</a>，见 Inventory Ledger，库存变动、结存与凭据之间的关系。料车厂的单据均为教学设例。本篇另设板材料号 B041、上日结存 8 张和下午三点交班。</span></li><li id="ref-乙"><a class="back" href="#hit-乙-1" aria-label="返回正文乙">[乙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://docs.frappe.io/erpnext/stock-ledger">ERPNext《Stock Ledger Report》</a>，见库存数量、价值及凭证号 Voucher #。</span></li></ol></section></article>

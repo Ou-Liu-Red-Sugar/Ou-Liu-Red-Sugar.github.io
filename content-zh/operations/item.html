@@ -1,0 +1,118 @@
++++
+title = "料号与物料编码"
+part = "entry"
+weight = 11
+english = "Item numbers and coding"
+description = "两盒都写着“角码”，师傅要领的是哪一种？"
+summary = "两盒都写着“角码”，师傅要领的是哪一种？"
+lookup = ["物料对照卡", "物料编号", "物料代码", "物料号"]
+tool = "拿箱签查料号"
+form = true
+subject = "inventory-control"
++++
+<article class="chapter-item"><div class="topic"><span class="n">10</span> 工具词条</div><h1>料号与物料编码</h1><p class="deck" lang="en">Item numbers and coding</p><div class="text"><p>假设你在一家做料车的厂里管仓库。装配师傅递来一张<a href="/zh/operations/issue/">领料单</a>。“给我拿八只小铁角。”单上写着“角码”，料号那一栏空着。你转头一看，架上两盒都写着“角码”，一盒标着 K207，另一盒标着 K318。该拿哪一盒？</p>
+<p id="def" class="def"><strong>料号</strong>是厂里用来认出一种物料的编号。表格上写的<strong>物料编码</strong>，也常指这个号。给物料编码，先得分清哪些料可以用同一个号，哪些要分开记。&#8288;<sup id="hit-甲-1"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup></p>
+<p>师傅要用角码把侧板固定在车架上。你们照着领料单上的工单号，找出这批车用的<a href="/zh/operations/bom/">物料清单</a>。清单上“侧板角码”这一行写着 K207。为什么另一盒用不了？咱们把两只角码分别往这批车的侧板上一比。</p>
+<figure class="in-fig holes">
+     <figcaption>把角码贴在同一块侧板上</figcaption>
+     <div class="in-instruct">只画贴着侧板的这一面，先对准左孔。</div>
+     <div class="brackets">
+       <div class="in-stamps"><div>侧板</div><b>K207</b><b>K318</b></div>
+       <svg viewBox="0 0 240 188" role="img" aria-label="侧板与 K207 的孔距都是 32 毫米。左孔对齐时，K318 的右孔偏右 8 毫米，孔距为 40 毫米。">
+
+        <g transform="translate(0 6)">
+          <rect x="9" y="0" width="222" height="44" rx="2" fill="#e6d5ae" stroke="#87693b"/>
+
+          <circle cx="44" cy="22" r="8" fill="#fffefa" stroke="#87693b" stroke-width="1.6"/>
+          <circle cx="172" cy="22" r="8" fill="#fffefa" stroke="#87693b" stroke-width="1.6"/>
+          <path d="M56 22 H160" fill="none" stroke="#87693b"/>
+          <path d="M54 22l8 -3v6z M162 22l-8 -3v6z" fill="#87693b"/>
+          <rect x="92" y="12" width="32" height="20" fill="#e6d5ae"/>
+          <text x="108" y="27" fill="#15342e" font-size="15" text-anchor="middle">32</text>
+        </g>
+        <g transform="translate(0 72)">
+          <rect x="9" y="0" width="222" height="44" rx="5" fill="#d3e7db" stroke="#126453"/>
+          <path d="M9 37H231v7H9z" fill="#126453" fill-opacity=".32"/>
+          <circle cx="44" cy="22" r="8" fill="#fffefa" stroke="#126453" stroke-width="1.6"/>
+          <circle cx="172" cy="22" r="8" fill="#fffefa" stroke="#126453" stroke-width="1.6"/>
+          <path d="M56 22 H160" fill="none" stroke="#126453"/>
+          <path d="M54 22l8 -3v6z M162 22l-8 -3v6z" fill="#126453"/>
+          <rect x="92" y="12" width="32" height="20" fill="#d3e7db"/>
+          <text x="108" y="27" fill="#15342e" font-size="15" text-anchor="middle">32</text>
+        </g>
+        <g transform="translate(0 138)">
+          <rect x="9" y="0" width="222" height="44" rx="5" fill="#d6e0e1" stroke="#49636b"/>
+          <path d="M9 37H231v7H9z" fill="#49636b" fill-opacity=".32"/>
+          <circle cx="44" cy="22" r="8" fill="#fffefa" stroke="#49636b" stroke-width="1.6"/>
+          <circle cx="204" cy="22" r="8" fill="#fffefa" stroke="#49636b" stroke-width="1.6"/>
+          <path d="M56 22 H192" fill="none" stroke="#49636b"/>
+          <path d="M54 22l8 -3v6z M194 22l-8 -3v6z" fill="#49636b"/>
+          <rect x="108" y="12" width="32" height="20" fill="#d6e0e1"/>
+          <text x="124" y="27" fill="#15342e" font-size="15" text-anchor="middle">40</text>
+        </g>
+       <g stroke="#126453" stroke-width="1.25" fill="none">
+         <path d="M44 17 V172 M172 17 V174" stroke-dasharray="3 3"/>
+         <circle cx="172" cy="160" r="8" stroke-dasharray="2 2"/>
+       </g>
+       <g stroke="#984324" fill="none" stroke-width="1.7"><circle cx="204" cy="160" r="8"/>
+       <path d="M175 147h26m-5 -3 5 3-5 3"/></g>
+       </svg>
+     </div>
+     <div class="in-caption">孔距是两个孔的中心之间的距离。图中尺寸的单位是毫米。</div>
+    </figure>
+<p>左孔对齐，K207 的右孔也正好对上。K318 的右孔却往右偏了 8 毫米，它是给另一款车用的。师傅在领料单上补好 K207，你核对料盒上的号和规格，从验收合格的料里点出八只交给他。<span id="detail-1" class="more">这家厂给两种规格各编了一个号。有些系统把尺码、颜色等另列，查料时还得把这些条件选齐。&#8288;<sup id="hit-乙-1"><a href="#ref-乙" aria-label="出处乙">[乙]</a></sup></span><button type="button" class="extra" data-word="查规格" aria-expanded="false" aria-controls="detail-1" hidden>查规格</button></p>
+<h2>供货商的货号</h2>
+<p>过了几天，采购员改向乙厂买 K207。过去甲厂送来的纸箱上印着 J6，这回箱上印的是 L9。库里要不要给它另开一项？</p>
+<p>采购员拿来一张对照表。厂里的工程师已经对过图纸、验过样品，确认甲厂的 J6 和乙厂的 L9 都符合 K207 对孔位、材质、厚度等的要求。凡是用 K207 的地方，厂里都准用这两种角码。采购员就把两家各自的货号记在 K207 名下。&#8288;<sup id="hit-丙-1"><a href="#ref-丙" aria-label="出处丙">[丙]</a></sup></p>
+<figure class="in-fig lookup" id="tool" data-inventory="item">
+      <figcaption>拿箱签查厂里的对照表</figcaption>
+      <div class="in-live"><div class="in-picks" role="group" aria-label="按箱签上的供货商和货号查找"><button type="button" data-option="a" aria-pressed="false" aria-controls="item-view">甲厂 · J6</button><button type="button" data-option="b" aria-pressed="true" aria-controls="item-view">乙厂 · L9</button><button type="button" data-option="c" aria-pressed="false" aria-controls="item-view">丙厂 · L9</button></div>
+      <div id="item-view" aria-live="polite" aria-atomic="true">
+      <div class="cross-line"><div class="tagprint"><small>箱签</small><strong data-iv="vendor">乙厂</strong><b data-iv="ref">L9</b></div>
+      <svg class="in-connector" viewBox="0 0 44 20" aria-hidden="true"><path d="M0 10h40m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+      <div class="part-file"><small>厂内料号</small><strong data-iv="code">K207</strong><span data-iv="spec">侧板角码 · 孔距 32 毫米</span></div></div>
+      <div class="in-caption" data-iv="why">工程师已核准这种角码。这批来货还要验收。</div>
+      </div></div>
+      <div class="in-static">
+       <table><thead><tr><th>供货商</th><th>箱上货号</th><th>厂内料号</th></tr></thead>
+       <tbody><tr><td>甲厂</td><td>J6</td><td>K207</td></tr><tr><td>乙厂</td><td>L9</td><td>K207</td></tr>
+       <tr><td>丙厂</td><td>L9</td><td>查不到</td></tr></tbody></table>
+       <div class="in-caption">K207　侧板角码，孔距 32 毫米。每批来货还要验收。</div>
+      </div>
+    </figure>
+<p>乙厂这批货<a href="/zh/operations/receive/">验收</a>合格，你就按 K207 入库。要是给乙厂的货另编一个号，下回采购员只查 K207 名下的库存，就看不到乙厂送来的这一批。<span id="detail-2" class="more">以后想查哪批货是乙厂送的，可以在入库时另记供货商、批号和数量。要是想查某次发出去的八只来自哪一批，实物上就得保留能认出批次的标记，发料时也要记下批号。&#8288;<sup id="hit-丁-1"><a href="#ref-丁" aria-label="出处丁">[丁]</a></sup></span><button type="button" class="extra" data-word="批次" aria-expanded="false" aria-controls="detail-2" hidden>批次</button></p>
+<p><span class="when-live">再点一下“丙厂”。</span><span class="when-static">再看丙厂的箱签。</span>假如丙厂送来一箱样品，箱上也印着 L9。你量了量，孔距和 K207 一样，能当 K207 发给车间吗？</p>
+<p>光量孔距，看不出用的是哪种钢。丙厂的 L9 还没核准，先把样品留在原箱里，标明来处，另放一边。等工程师核准了用途，采购员才好把丙厂的货号添到相应的记录里。</p>
+<h2>新料号</h2>
+<p>另有一款新车，图纸上要求侧板的两个安装孔相距 48 毫米。原来两盒角码都装不上，这就得编新料号了吗？</p>
+<p>管物料资料的同事可以先按品名和规格查一遍，看看别的车上有没有用过合适的角码。查不到，工程师也确认得添一种，才给它编个没用过的号。把品名、规格、材质、库存单位、图纸号和版次记在物料对照卡上。新车的物料清单和新料盒的标签也都用这个号。<span id="detail-3" class="more">这家厂可以约定，角码都用 K 开头，后面按顺序编号。K207 里的 207 只管区别于别的角码，孔距、厚度另填在规格栏。&#8288;<sup id="hit-甲-2"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup></span><button type="button" class="extra" data-word="编法" aria-expanded="false" aria-controls="detail-3" hidden>编法</button></p>
+<p>“小铁角”这个名字，不妨给三种角码都留着，填在各自的别名栏里。下回换个人值班，听师傅说要小铁角，一搜就能找到这三种。要是领料单上漏填了料号，就请师傅一起照着工单号，查一查这批车的物料清单。</p>
+<aside class="formcard noprint" id="blank" aria-label="物料对照卡样张">
+    <h2>物料对照卡样张</h2><p>一个厂内料号一张卡。已经核准的供货商和货号填在一起，待核的样品另记。</p>
+    <div class="formactions">
+    <a class="out" href="/zh/operations/item-paper/" target="_blank" rel="noopener">看空白样张</a>
+    <button type="button" data-copy hidden>复制空白文本</button>
+    <button type="button" data-file="物料对照卡" hidden>存为文本</button>
+    </div>
+    <textarea hidden aria-label="物料对照卡空白样张" readonly rows="8">物料对照卡
+厂内料号 _________　建卡日期 _________　建卡人 ________
+
+物料资料
+品名 ____________　别名 ____________　库存单位 ______
+规格和材质 __________________________
+图纸号及版次 _____________　适用范围 ____________
+查过的相近物料及区别 ____________________
+核准人及日期 ____________　核准依据 ____________
+
+供货商与货号
+供货商 __________　该厂货号 __________　供货单位 _______
+每个供货单位合多少库存单位 __________________
+核准范围 ____________　依据及日期 ____________
+供货商 __________　该厂货号 __________　供货单位 _______
+每个供货单位合多少库存单位 __________________
+核准范围 ____________　依据及日期 ____________
+
+变更记录
+日期 _______　变更内容和依据 _______________　经手人 _______
+日期 _______　变更内容和依据 _______________　经手人 _______</textarea>
+    <span role="status"></span></aside></div><section class="ref" id="sources"><h2>出处</h2><ol><li id="ref-甲"><a class="back" href="#hit-甲-1" aria-label="返回正文甲">[甲]</a><span>ERPNext 的 <a target="_blank" rel="noreferrer noopener" href="https://docs.frappe.io/erpnext/item">Item</a> 和 <a target="_blank" rel="noreferrer noopener" href="https://docs.frappe.io/erpnext/item-codification">Item Codification</a>，见 Item Code 的含义、编号办法及同一物料重复登记的例子。料车厂、编号和核准经过为教学假设。</span></li><li id="ref-乙"><a class="back" href="#hit-乙-1" aria-label="返回正文乙">[乙]</a><span>Microsoft Learn <a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-identifiers">Product identifiers</a>，见物料编号与规格、检索用名，以及产品标识和批号的区别。</span></li><li id="ref-丙"><a class="back" href="#hit-丙-1" aria-label="返回正文丙">[丙]</a><span>Microsoft Learn <a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-use-item-cross-refs">Use item references</a>，见按供货商建立物料对照的做法。</span></li><li id="ref-丁"><a class="back" href="#hit-丁-1" aria-label="返回正文丁">[丁]</a><span>ERPNext 的 <a target="_blank" rel="noreferrer noopener" href="https://docs.frappe.io/erpnext/batch">Batch</a>，见按批次管理的物料如何在库存收发时指定批号。</span></li></ol></section></article>

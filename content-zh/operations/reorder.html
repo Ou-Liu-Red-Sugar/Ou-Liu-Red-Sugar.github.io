@@ -1,0 +1,77 @@
++++
+title = "安全库存与再订货点"
+part = "entry"
+weight = 16
+english = "Safety stock and reorder point (ROP)"
+description = "店主说多备一只，最后这只轴承能卖吗？"
+summary = "店主说多备一只，最后这只轴承能卖吗？"
+lookup = ["ROP", "订货点", "补货记录", "补货点"]
+tool = "试着多备一只"
+form = true
+subject = "inventory-control"
++++
+<article class="chapter-reorder"><div class="topic"><span class="n">15</span> 工具词条</div><h1>安全库存与再订货点 <span class="abbr">ROP</span></h1><p class="deck" lang="en">Safety stock and reorder point</p><div class="text"><p>五金店里，<span class="slip-number" style="white-space:nowrap">B-17</span> 轴承只剩一只。师傅赶着回去修机器，掏出钱就要拿走。柜台上的店员记得店主交代过，这种轴承要多备一只。最后这一只还能卖吗？</p>
+<p id="def" class="def">等下一批货的时候，顾客可能比预计买得多，货也可能来得迟。为了应付这些情形，额外备下的货叫<strong>安全库存</strong>。店主估计从下单到新货上架，顾客一共要买几只，再加上安全库存，就定出了<strong>再订货点</strong>（reorder point，简称 ROP）。店里没欠顾客货时，架上能卖的和已订待上架的合起来，降到这个数或更少，就该下单补货了。&#8288;<sup id="hit-甲-1"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup>&#8288;<sup id="hit-乙-1"><a href="#ref-乙" aria-label="出处乙">[乙]</a></sup></p>
+<h2>五趟货</h2>
+<p>先回到月初，看看店主为什么想多备一只。</p>
+<p>店主把前五趟补货的单子摊在柜台上。每一趟，都从店里发出订单算起，直到新货点清、可以拿给顾客为止。这段时间叫<strong>补货提前期</strong>。&#8288;<sup id="hit-甲-2"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup></p>
+<p>这五趟都是向同一家批发商订 <span class="slip-number" style="white-space:nowrap">B-17</span>，走的是同一条送货线路。店里每回都等上一趟货上了架，才再订货。我们拿售货单和<a href="/zh/operations/loss/">缺货便条</a>对一对。第一趟等货时卖了两只。还有位师傅也要一只，店里当时没货，他去别处买了。这一趟得照三只算。<span id="detail-1" class="more">按顾客来要货的时间算。同一只轴承，缺货便条上记过，下午补给他又开了售货单，只算一次。</span><button type="button" class="extra" data-word="后来补交的呢" aria-expanded="false" aria-controls="detail-1" hidden>后来补交的呢</button></p>
+<p>五趟合起来，顾客要买 20 只。店主先按每趟 4 只估计。假如下单时架上有 4 只可以卖，等这趟货送来以前都没有别的货进店，哪几回不够卖？</p>
+<figure id="tool" class="in-fig shelves" data-inventory="reorder">
+     <figcaption>照前五趟的需求，试试备几只</figcaption>
+     <div class="in-live"><div class="in-picks" role="group" aria-label="安全库存试取几只"><button type="button" data-option="0" aria-pressed="true" aria-controls="reorder-view">不多备</button><button type="button" data-option="1" aria-pressed="false" aria-controls="reorder-view">多备 1 只</button><button type="button" data-option="2" aria-pressed="false" aria-controls="reorder-view">多备 2 只</button></div></div>
+     <div id="reorder-view" aria-live="polite" aria-atomic="true">
+      <div class="shelf-live"><div class="in-live">下单时有 <b data-iv="ready">4 只</b>，多备的货值 <b data-iv="cash">0 元</b></div>
+      <div class="in-static">假设下单时备 4 只，等货期间没有别的进货。</div></div>
+      <div class="shelf-head"><span>趟次</span><span>要买</span><span>一圈一只</span><span>够不够</span></div>
+      <div class="shelf-row" data-demand="3">
+          <span>第1趟</span><strong>3 只</strong><span class="shelf-line" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div><b class="in-static">够</b><b class="in-live" data-iv="case1">够</b></div></div><div class="shelf-row" data-demand="4">
+          <span>第2趟</span><strong>4 只</strong><span class="shelf-line" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <div><b class="in-static">够</b><b class="in-live" data-iv="case2">够</b></div></div><div class="shelf-row" data-demand="2">
+          <span>第3趟</span><strong>2 只</strong><span class="shelf-line" aria-hidden="true"><i></i><i></i></span>
+          <div><b class="in-static">够</b><b class="in-live" data-iv="case3">够</b></div></div><div class="shelf-row" data-demand="6">
+          <span>第4趟</span><strong>6 只</strong><span class="shelf-line" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <div><b class="in-static">少 2 只</b><b class="in-live" data-iv="case4">少 2 只</b></div></div><div class="shelf-row" data-demand="5">
+          <span>第5趟</span><strong>5 只</strong><span class="shelf-line" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <div><b class="in-static">少 1 只</b><b class="in-live" data-iv="case5">少 1 只</b></div></div></div>
+     <div class="in-caption">空心圈是当场拿不到的轴承。每只进价 50 元。</div>
+     <div class="in-static">多备 1 只，第四趟少 1 只，第五趟够卖。多备 2 只，五趟都够。</div></figure>
+<p><span class="when-live">试试“多备 1 只”。</span><span class="when-static">要是多备 1 只，</span>第五趟的顾客都能当场拿到货，第四趟还是少一只。再多备一只，照这五趟的记录就都够了。<span id="detail-2" class="more">这只是拿前五趟的需求，试一试不同的备货数。第四趟刚好够卖，不代表下一趟最多也就卖六只。</span><button type="button" class="extra" data-word="再看第四趟" aria-expanded="false" aria-controls="detail-2" hidden>再看第四趟</button></p>
+<p>每只进价 50 元。店主愿意先多备一只，试一个月。这样一来，<strong>安全库存是 1 只，再订货点是 4 加 1，共 5 只</strong>。</p>
+<aside class="formcard noprint" id="blank" aria-label="补货记录样张">
+    <h2>补货记录样张</h2><p>同一种货填一张。按发出订单到新货能用的时间记，每趟一行。表头的数在回看记录时再填。</p>
+    <div class="formactions">
+    <a class="out" href="/zh/operations/reorder-paper/" target="_blank" rel="noopener">看空白样张</a>
+    <button type="button" data-copy hidden>复制空白文本</button>
+    <button type="button" data-file="补货记录" hidden>存为文本</button>
+    </div>
+    <textarea hidden aria-label="补货记录空白样张" readonly rows="8">补货记录
+店铺或仓库		品名规格		料号
+供货商		送货办法		单位
+每次订货量		单价		记录人
+回看记录
+选用哪些趟次		共几趟
+等货期间平均需求		这次预计需求
+试用安全库存		再订货点		复查日
+等货期间的需求按顾客来要货的时间记。已补交的货不要算两次。重叠的几趟不可直接相加当作全月需求。
+每次订货的记录
+单号	发单时刻	到货能用时刻	当场给了	当时缺了	合计要买	缺货便条号、临时调货或迟到</textarea>
+    <span role="status"></span></aside>
+<h2>交班前后</h2>
+<p>今天你当早班，刚卖出一只，架上还剩 5 只。你查了订货本，“已订待上架”一栏是 0，就给批发商下了一单。批发商按盒卖，一盒 4 只，店里每回订一盒。</p>
+<p>接班的同事一数，架上还是 5 只。他也该订一盒吗？</p>
+<p>这家店每卖出一只就查一次。没有欠顾客的货时，把架上能卖的和已经订了、还没上架的加起来，合计数降到 5 只或更少，就再订一盒。&#8288;<sup id="hit-乙-2"><a href="#ref-乙" aria-label="出处乙">[乙]</a></sup><span id="detail-3" class="more">假如缺货时店里接下顾客的订单，就得当时重算一遍，从合计数里扣掉还欠顾客的数量。顾客已经去别处买、不再等店里补交的那只，就不用扣。补货时拿来和再订货点比较的这个数，叫库存位置（inventory position）。&#8288;<sup id="hit-乙-3"><a href="#ref-乙" aria-label="出处乙">[乙]</a></sup></span><button type="button" class="extra" data-word="有货欠着" aria-expanded="false" aria-controls="detail-3" hidden>有货欠着</button></p>
+<figure class="in-fig checking-stock">
+      <figcaption>两次订货</figcaption><div class="in-instruct">B-17 轴承　再订货点 5 只　每盒 4 只</div>
+      <table aria-label="架上加已订待上架，单位为只"><thead><tr><th scope="col">时刻</th><th scope="col">架上</th><th scope="col">已订<br>待上架</th><th scope="col">合计</th><th scope="col">补货</th></tr></thead>
+      <tbody><tr class="reached"><th scope="row">你下单前</th>
+     <td>5</td><td>0</td><td><b>5</b></td><td>订一盒</td></tr><tr class=""><th scope="row">交班时</th>
+     <td>5</td><td>4</td><td><b>9</b></td><td>不订</td></tr><tr class="reached"><th scope="row">又卖出 4 只</th>
+     <td>1</td><td>4</td><td><b>5</b></td><td>再订一盒</td></tr><tr class=""><th scope="row">第二盒订妥</th>
+     <td>1</td><td>8</td><td><b>9</b></td><td>不订</td></tr></tbody></table><div class="in-caption">架上和已订待上架的都按只数算。两盒都还没送到。</div></figure>
+<p>接班时合起来还有 9 只，不用再订。后来他一只一只又卖出 4 只。你订的那盒还在路上，怎么这次就该再订了？</p>
+<p>架上还剩 1 只，加上你订的 4 只，又回到了 5 只。照店里的办法，他也订一盒，接在你那盒后面送来。<span id="detail-4" class="more">假如批发商只在星期一接单，星期二才发现该补货，就还得等到下星期一才能下单。备多少货要把这段等待也考虑进去。&#8288;<sup id="hit-丙-1"><a href="#ref-丙" aria-label="出处丙">[丙]</a></sup></span><button type="button" class="extra" data-word="只能每周下单" aria-expanded="false" aria-controls="detail-4" hidden>只能每周下单</button></p>
+<p>这时，开头那位师傅来了。最后一只没有留给别人，当然可以卖给他。店里特意多备的那一只，正好在等货的时候用上了。</p>
+<p>卖完，订货本上有两盒，一共 8 只，架上却空了。再来一位师傅，要是等不及，店员还得问问隔壁能不能调一只。<span id="detail-5" class="more">假定中间没有别的买卖。货送到还没点清，仍记在“已订待上架”一栏。第一盒点清上架后，架上有 4 只，已订待上架的还剩 4 只，合起来仍是 8 只。</span><button type="button" class="extra" data-word="收到一盒" aria-expanded="false" aria-controls="detail-5" hidden>收到一盒</button></p>
+<p>换我当店主，试满一个月，会和店员一起翻翻新写的缺货便条。假如偶尔少的那一只能从隔壁顺路带过来，我愿意照旧多备一只。要是店员常得专程跑一趟，或是师傅等得误了工，我想试试把再订货点从 5 只提到 6 只。拿交班时的 9 只来算，接班的同事卖出第 3 只，合计还剩 6 只，就该订下一盒了。照原先的办法，得等到卖出第 4 只。每回订的还是一盒 4 只，货款 200 元。</p></div><section class="ref" id="sources"><h2>出处</h2><ol><li id="ref-甲"><a class="back" href="#hit-甲-1" aria-label="返回正文甲">[甲]</a><span><a target="_blank" rel="noreferrer noopener" href="https://docs.oracle.com/cd/A60725_05/html/comnls/us/inv/roplan.htm">Oracle Inventory《Reorder Point Planning》</a>，见再订货点的计算和提前期的组成。五金店的批量、价钱、补货记录和决定均为教学设例。</span></li><li id="ref-乙"><a class="back" href="#hit-乙-1" aria-label="返回正文乙">[乙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://www.columbia.edu/~gmg2/4000/pdfold/lect10.pdf#page=10">Columbia University，Guillermo Gallego 的生产管理讲义，第 10 页</a>，见 inventory position 和 (Q, r) policy。本例顾客每次要一只，店员随时能下单，前一盒先到，订货时没有预留或欠交。这里用“到点就订”，Oracle 帮助页写的是“低于”才建议补货。</span></li><li id="ref-丙"><a class="back" href="#hit-丙-1" aria-label="返回正文丙">[丙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://www2.isye.gatech.edu/~jvandeva/Classes/6203/Understand&amp;Remember.htm">Georgia Tech 的库存课笔记</a>，对照 Continuous Review 与 Periodic Review。</span></li></ol></section></article>

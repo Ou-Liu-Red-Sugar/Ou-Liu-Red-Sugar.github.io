@@ -1,0 +1,11 @@
+{{- $page := .page -}}
+<nav aria-label="本册目录">
+  {{ if .mobile }}<a href="/zh/operations/">研究室首页</a>{{ end }}
+  {{ range $i, $part := .chapters }}
+    {{ if not $.mobile }}
+      {{ if not $i }}<h2>经营笔记</h2>{{ else if ne $part.Params.subject (index $.chapters (sub $i 1)).Params.subject }}<h2>{{ if eq $part.Params.subject "inventory-control" }}库存管理{{ else }}工具词条{{ end }}</h2>{{ end }}
+    {{ end }}
+    <a href="{{ $part.RelPermalink }}"{{ if eq $page.RelPermalink $part.RelPermalink }} aria-current="page"{{ end }}><span class="n">{{ if and (not $i) $.mobile }}笔记{{ else }}{{ printf "%02d" (or $i 1) }}{{ end }}</span>{{ $part.Title }}</a>
+  {{ end }}
+  {{ if .mobile }}<a href="/zh/wiki/?domain=business">Wiki · 企业经营与管理</a>{{ end }}
+</nav>

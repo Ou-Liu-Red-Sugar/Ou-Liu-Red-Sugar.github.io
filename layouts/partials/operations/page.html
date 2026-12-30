@@ -1,0 +1,108 @@
+{{- $zh := eq .Lang "zh" -}}
+{{- $index := eq .Params.part "index" -}}
+{{- $paper := eq .Params.part "form" -}}
+{{- $reading := not (or $index $paper) -}}
+{{- $chapters := (partialCached "operations/catalog.html" .).chapters -}}
+{{- $styles := slice "base" -}}
+{{- $scripts := slice -}}
+{{- if $reading -}}
+  {{- $styles = $styles | append "reader" -}}
+  {{- $scripts = $scripts | append "purchasing" -}}
+  {{- if eq .Params.subject "inventory-control" -}}
+    {{- $styles = $styles | append "inventory" -}}
+    {{- $scripts = $scripts | append "inventory" -}}
+  {{- end -}}
+{{- else -}}
+  {{- $styles = $styles | append (cond $index "index" "paper") -}}
+{{- end -}}
+<!doctype html>
+<html lang="{{ if $zh }}zh-CN{{ else }}en{{ end }}"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  {{ with .Params.robots }}<meta name="robots" content="{{ . }}">{{ end }}
+  {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
+  <title>{{ .Title }}{{ if $index }} · Ou Liu{{ else }} · 企业经营研究室{{ end }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">{{ end }}
+  <link rel="icon" href="/favicon/favicon.svg">
+  {{ range $styles }}
+    {{ $sheet := resources.Get (printf "operations/%s.css" .) | fingerprint }}
+    <link rel="stylesheet" href="{{ $sheet.RelPermalink }}">
+  {{ end }}
+  {{ range $scripts | append "reader" }}
+    {{ $script := resources.Get (printf "operations/%s.js" .) | fingerprint }}
+    <script defer src="{{ $script.RelPermalink }}"></script>
+  {{ end }}
+</head><body>
+<a class="skip" tabindex="0" href="#article">{{ if $zh }}跳到正文{{ else }}Skip to content{{ end }}</a>
+<div class="wrap" id="top">
+{{ if not $paper }}
+  <header class="top">
+    <a class="brand" href="/zh/operations/" lang="zh-CN"><svg viewBox="0 0 36 36" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M18 1 33 9.5V26.5L18 35 3 26.5V9.5Z" fill="#105349"/><path d="M9 13.5 18 8 27 13.5V23L18 28 9 23Z" fill="none" stroke="#fbfaf5" stroke-width="1.7"/><circle cx="18" cy="18" r="5" fill="#fbfaf5"/></svg>企业经营研究室</a>
+    <div class="top-extra">
+    {{ if $index }}
+      <a href="/{{ .Lang }}/wiki/?domain=business">Wiki</a>
+      {{ if $zh }}<a href="/en/operations/" lang="en">EN Index</a>{{ else }}<a href="/zh/operations/" lang="zh-CN">中文目录</a>{{ end }}
+    {{ else }}
+      <details class="mobile-list"><summary>目录</summary>{{ partial "operations/contents.html" (dict "mobile" true "chapters" $chapters "page" .) }}</details>
+      <button data-all hidden aria-pressed="false">读详版</button>
+      <button class="print" data-print hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 9V3h12v6m0 8h4V9H2v8h4"/><rect x="6" y="14" width="12" height="7"/><path d="M17 11.5h2"/></g></svg>打印</button>
+    {{ end }}
+    </div>
+  </header>
+{{ end }}
+{{ if $reading }}
+  <div class="page">
+    <aside class="rail">
+      {{ partial "operations/contents.html" (dict "mobile" false "chapters" $chapters "page" .) }}
+      <nav class="guide" aria-label="本文定位">
+        <a href="#def">查定义</a><a href="#tool">{{ .Params.tool }}</a>
+        {{ if .Params.form }}<a href="#blank">取空白样张</a>{{ end }}
+        <a href="#sources">核对出处</a>
+      </nav>
+    </aside>
+    <main class="reading" id="article" tabindex="-1">
+      {{ .Content }}
+      <nav class="walk" aria-label="前后篇">
+        {{ $current := sub .Weight 1 }}
+        {{ if $current }}
+          {{ with index $chapters (sub $current 1) }}<a href="{{ .RelPermalink }}"><small>上一篇</small>{{ .Title }}</a>{{ end }}
+        {{ else }}<a href="/zh/operations/"><small>返回</small>研究室目录</a>{{ end }}
+        {{ if lt .Weight (len $chapters) }}
+          {{ with index $chapters .Weight }}<a href="{{ .RelPermalink }}"><small>接着读</small>{{ .Title }}</a>{{ end }}
+        {{ else }}<a href="/zh/operations/"><small>返回</small>研究室目录</a>{{ end }}
+      </nav>
+    </main>
+  </div>
+{{ else }}
+  {{ .Content }}
+{{ end }}
+{{ if $index }}
+  <section id="downloads" class="downloads noprint" aria-labelledby="download-heading">
+    <h2 id="download-heading">{{ if $zh }}读本下载{{ else }}Downloads in Chinese{{ end }}</h2>
+    <p>{{ if $zh }}合印本共 60 页，含填单示例和空白单据。想离线试算，解压后打开「企业经营研究室.html」。{{ else }}The 60-page PDF includes examples and blank forms. To use the calculators offline, unzip the folder and open <span lang="zh-CN">企业经营研究室.html</span>.{{ end }}</p>
+    <div class="worked-list">
+      <a href="/operations/reader.pdf">{{ if $zh }}全册 PDF{{ else }}Reader (PDF){{ end }}</a>
+      <a href="/operations/reader.zip" download="企业经营研究室·初读.zip">{{ if $zh }}离线读本 ZIP{{ else }}Offline reader (ZIP){{ end }}</a>
+      {{ if not $zh }}
+        <a href="/operations/forms.pdf">12 blank forms (PDF)</a>
+        <a href="/operations/examples.pdf">Six worked examples (PDF)</a>
+      {{ end }}
+    </div>
+    <p>{{ if $zh }}本册由 AI 协助编写，仍在校订。欢迎<a href="/zh/wiki/#wiki-feedback">反馈</a>，请注明篇名和段落。{{ else }}This reader was prepared with AI assistance and is still under review. Please include the title and passage in your <a href="/en/wiki/#wiki-feedback">feedback</a>.{{ end }}</p>
+  </section>
+{{ end }}
+{{ if not $paper }}
+  <footer class="end">
+    <nav aria-label="{{ if $zh }}站内导航{{ else }}Site links{{ end }}">
+      <a href="/{{ .Lang }}/">{{ if $zh }}刘欧主页{{ else }}Ou Liu{{ end }}</a>
+      <a href="/{{ .Lang }}/wiki/?domain=business">Wiki</a>
+      {{ if $reading }}<a href="/zh/operations/#downloads">下载全册</a>{{ end }}
+      <a href="/{{ .Lang }}/wiki/#wiki-feedback">{{ if $zh }}反馈与许愿{{ else }}Feedback{{ end }}</a>
+    </nav>
+    <a href="#top">{{ if $zh }}回到页首{{ else }}Back to top{{ end }}</a>
+  </footer>
+{{ end }}
+</div>
+</body></html>

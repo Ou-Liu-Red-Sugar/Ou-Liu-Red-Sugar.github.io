@@ -288,7 +288,7 @@ async function sitePagesFor(lang) {
   const parser = new DOMParser();
   return pages.map(({summary = '', codes, ...row}) => {
     const plain = /[<&]/.test(summary) ? parser.parseFromString(summary, 'text/html').body.textContent : summary;
-    const wiki = row.url.includes('/wiki/');
+    const wiki = row.readerTerm || row.url.includes('/wiki/');
     return {
       ...row, lang, summary:plain.trim().slice(0, 220), kind:wiki ? 'wiki' : 'page',
       ...(wiki && {wikiCodes:sourceCodes(codes), glossaryKeys:glossaryKeys(row.glossary)}),
@@ -1316,7 +1316,8 @@ export function mountSearchUI(root, options = {}) {
           kind: 'wiki', lang: language, title: term[language],
           translation: language === 'zh' ? term.en : term.zh, definitions: term.definitions,
           summary: code ? term.glossary.join(' · ') : (language === 'zh' ? term.en : term.zh),
-          url: '/' + language + '/wiki/' + term.slug + '/' + (ref?.search || ''),
+          url: term.readerURL ? term.readerURL + (language === 'en' ? '#def' : '') :
+            '/' + language + '/wiki/' + term.slug + '/' + (ref?.search || ''),
         };
         if (reference) {
           hits.push({doc, ...reference});

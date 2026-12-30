@@ -36,7 +36,7 @@
   <div class="home-entry hld-wiki">
     <a class="home-entry-title" href="/{{ $lang }}/wiki/">
       {{ partial "home/emblem.html" "wiki" }}
-      Wiki <span class="home-wiki-count">{{ len site.Data.anima.terms }}</span>{{ $arrow }}
+      Wiki <span class="home-wiki-count">{{ (partialCached "operations/catalog.html" .).total }}</span>{{ $arrow }}
     </a>
     <button type="button" class="home-entry-sub" data-glossary-open aria-controls="w-glossary-dialog" aria-haspopup="dialog">
       {{ if $zh }}缩写与准则速查{{ else }}Codes &amp; standards{{ end }}

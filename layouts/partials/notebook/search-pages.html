@@ -18,6 +18,9 @@
     {{- if not (in (slice "notes" "accounting" "blog") .Section) -}}
       {{- $row = merge $row (dict "summary" .Summary "text" .Plain) -}}
     {{- end -}}
+    {{- if eq .Section "operations" -}}
+      {{- $row = merge $row (dict "translation" .Params.english "aliases" .Params.lookup "readerTerm" (eq .Params.part "entry")) -}}
+    {{- end -}}
     {{- with .Params.sense -}}
       {{- $term := index site.Data.anima.terms . -}}
       {{- $refs := index site.Data.anima.crosslinks.filters . -}}
@@ -43,6 +46,15 @@
       {{- end -}}
     {{- end -}}
     {{- $pages = $pages | append $row -}}
+  {{- end -}}
+  {{- /* English term lookups go to the corresponding Chinese definition. */ -}}
+  {{- $catalog := partialCached "operations/catalog.html" . -}}
+  {{- range $slug, $term := $catalog.terms -}}
+    {{- if eq $lang "zh" -}}
+      {{- $titles = $titles | append (dict "slug" $slug "zh" .title.zh "en" .title.en "aliases" .aliases "readerURL" .url) -}}
+    {{- else -}}
+      {{- $pages = $pages | append (dict "title" .title.en "url" (print .url "#def") "summary" "Definition and examples in Chinese" "translation" .title.zh "aliases" .aliases "readerTerm" true) -}}
+    {{- end -}}
   {{- end -}}
   {{- $file := resources.FromString (printf "notebook/site-search-%s.json" $lang) ($pages | jsonify) | fingerprint -}}
   <meta id="site-search-{{ $lang }}" name="site-search-{{ $lang }}" content="{{ $file.RelPermalink }}">

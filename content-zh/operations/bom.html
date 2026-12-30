@@ -1,0 +1,109 @@
++++
+title = "物料清单"
+part = "entry"
+weight = 3
+english = "Bill of materials (BOM)"
+description = "改买装好的侧挡，车间可以少备哪些料？"
+summary = "改买装好的侧挡，车间可以少备哪些料？"
+lookup = ["BOM", "用料清单", "物料表"]
+tool = "打开试算图"
+form = false
+subject = "purchasing-operations"
++++
+<article class="chapter-bom"><div class="topic"><span class="n">02</span> 工具词条</div><h1>物料清单 <span class="abbr">BOM</span></h1><p class="deck" lang="en">Bill of materials</p><div class="text"><p>假设你刚到一家做料车的小厂。车间里停着一辆运零件的样车，左右各有一件侧挡。师傅指着侧挡上的小铁角告诉你，固定侧板用的这个零件叫角码。</p>
+<p>你绕着车数了一圈，一共四只。可师傅递过来一张物料清单，角码那一行写着两只。漏了两只吗？</p>
+<p>再看清单的抬头，写的是“每做 1 件侧挡”。一辆车用几件侧挡，得看另一张单子。</p>
+<p id="def" class="def"><strong>物料清单</strong>（Bill of Materials，简称 BOM）列明做一件或一批产品需要哪些零件和材料，各用多少，按什么单位计量。装在产品上的部件也可以有自己的物料清单。&#8288;<sup id="hit-甲-1"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup>&#8288;<sup id="hit-丙-1"><a href="#ref-丙" aria-label="出处丙">[丙]</a></sup></p>
+<figure class="episode bill" aria-label="料车车厢两张用料清单节选">
+      <figcaption><span>料车用料摘录 · B 版</span><small>设例</small></figcaption>
+      <div class="cutaway">
+        <div class="picture"><svg class="cart" viewBox="0 0 252 222" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g stroke-linejoin="round" stroke-linecap="round"><polygon fill="#e0e7db" stroke="none" stroke-width="0" points="11.21,163.21 159.21,209.09 238.72,185.79 95.89,125.53"/><g transform="translate(88.3 125.77) rotate(15)">
+        <ellipse cx="4" cy="-3" rx="10" ry="13" fill="#16493f"/>
+        <ellipse rx="10.2" ry="13.6" fill="#16493f" stroke="#fbfaf3" stroke-width=".7"/>
+        <ellipse rx="6.9" ry="9.6" fill="#d7e4d9" stroke="#16493f"/>
+        <ellipse rx="4.5" ry="6.2" fill="#fbfaf3" stroke="#a7bcae"/>
+        <path d="M-9-18H4L2-1Q-1 5-5 0Z" fill="#a7bcae" stroke="#16493f"/><circle r="1.9" cx="-1.5" cy="-1.5" fill="#16493f"/>
+        </g><g transform="translate(209.3 163.28) rotate(15)">
+        <ellipse cx="4" cy="-3" rx="10" ry="13" fill="#16493f"/>
+        <ellipse rx="10.2" ry="13.6" fill="#16493f" stroke="#fbfaf3" stroke-width=".7"/>
+        <ellipse rx="6.9" ry="9.6" fill="#d7e4d9" stroke="#16493f"/>
+        <ellipse rx="4.5" ry="6.2" fill="#fbfaf3" stroke="#a7bcae"/>
+        <path d="M-9-18H4L2-1Q-1 5-5 0Z" fill="#a7bcae" stroke="#16493f"/><circle r="1.9" cx="-1.5" cy="-1.5" fill="#16493f"/>
+        </g><g transform="translate(41.69 152.32) rotate(15)">
+        <ellipse cx="4" cy="-3" rx="10" ry="13" fill="#16493f"/>
+        <ellipse rx="10.2" ry="13.6" fill="#16493f" stroke="#fbfaf3" stroke-width=".7"/>
+        <ellipse rx="6.9" ry="9.6" fill="#d7e4d9" stroke="#16493f"/>
+        <ellipse rx="4.5" ry="6.2" fill="#fbfaf3" stroke="#a7bcae"/>
+        <path d="M-9-18H4L2-1Q-1 5-5 0Z" fill="#a7bcae" stroke="#16493f"/><circle r="1.9" cx="-1.5" cy="-1.5" fill="#16493f"/>
+        </g><g transform="translate(162.69 189.83) rotate(15)">
+        <ellipse cx="4" cy="-3" rx="10" ry="13" fill="#16493f"/>
+        <ellipse rx="10.2" ry="13.6" fill="#16493f" stroke="#fbfaf3" stroke-width=".7"/>
+        <ellipse rx="6.9" ry="9.6" fill="#d7e4d9" stroke="#16493f"/>
+        <ellipse rx="4.5" ry="6.2" fill="#fbfaf3" stroke="#a7bcae"/>
+        <path d="M-9-18H4L2-1Q-1 5-5 0Z" fill="#a7bcae" stroke="#16493f"/><circle r="1.9" cx="-1.5" cy="-1.5" fill="#16493f"/>
+        </g><polygon fill="#fbfaf3" stroke="#16493f" stroke-width="1.38" points="16.0,127.0 174.0,175.98 238.78,139.08 80.78,90.1"/><polygon fill="#a7bcae" stroke="#16493f" stroke-width="1.38" points="16.0,127.0 174.0,175.98 174.0,182.98 16.0,134.0"/><polygon fill="#407e6f" stroke="#16493f" stroke-width="1.38" points="174.0,175.98 238.78,139.08 238.78,146.08 174.0,182.98"/><g class="railpart"><polygon fill="#d7e4d9" stroke="#16493f" stroke-width="1.38" points="90.62,93.93 228.62,136.71 228.62,98.71 90.62,55.93"/><polygon fill="#fbfaf3" stroke="#16493f" stroke-width="1.38" points="90.62,55.93 228.62,98.71 230.99,97.36 92.99,54.58"/><polygon fill="#a7bcae" stroke="#16493f" stroke-width="1.38" points="228.62,136.71 230.99,135.36 230.99,97.36 228.62,98.71"/><polyline stroke="#fbfaf3" stroke-width="0.95" fill="none" points="94.62,62.17 225.62,102.78"/><polygon fill="#dd9663" stroke="#16493f" stroke-width="1.38" points="98.62,98.41 105.62,100.58 105.62,76.58 98.62,74.41"/><circle cx="102.12" cy="81.5" r="1.2" fill="#fbfaf3" stroke="#16493f" stroke-width=".8"/><circle cx="102.12" cy="93.5" r="1.2" fill="#fbfaf3" stroke="#16493f" stroke-width=".8"/><polygon fill="#dd9663" stroke="#16493f" stroke-width="1.38" points="213.62,134.06 220.62,136.23 220.62,112.23 213.62,110.06"/><circle cx="217.12" cy="117.15" r="1.2" fill="#fbfaf3" stroke="#16493f" stroke-width=".8"/><circle cx="217.12" cy="129.15" r="1.2" fill="#fbfaf3" stroke="#16493f" stroke-width=".8"/></g><polyline stroke="#a7bcae" stroke-width="0.82" fill="none" points="40.22,121.6 183.22,165.93"/><polyline stroke="#a7bcae" stroke-width="0.82" fill="none" points="50.49,115.75 193.49,160.08"/><polyline stroke="#a7bcae" stroke-width="0.82" fill="none" points="60.76,109.9 203.76,154.23"/><polyline stroke="#a7bcae" stroke-width="0.82" fill="none" points="71.03,104.05 214.03,148.38"/><polyline stroke="#a7bcae" stroke-width="0.82" fill="none" points="81.3,98.2 224.3,142.53"/><polyline stroke="#16493f" stroke-width="6.7" fill="none" points="80.25,93.8 80.25,17.8 78.67,14.7 74.72,14.95 31.27,39.7 27.32,44.95 26.53,49.4 26.53,124.4"/><polyline stroke="#fbfaf3" stroke-width="3.8" fill="none" points="80.25,93.8 80.25,17.8 78.67,14.7 74.72,14.95 31.27,39.7 27.32,44.95 26.53,49.4 26.53,124.4"/><polyline stroke="#16493f" stroke-width="8" fill="none" points="35.22,37.45 70.77,17.2"/><polyline stroke="#a7bcae" stroke-width="1" fill="none" points="36.01,35.0 69.98,15.65"/><g class="railpart"><polygon fill="#407e6f" stroke="#16493f" stroke-width="1.38" points="30.58,128.13 168.58,170.91 168.58,132.91 30.58,90.13"/><polygon fill="#fbfaf3" stroke="#16493f" stroke-width="1.38" points="30.58,90.13 168.58,132.91 170.95,131.56 32.95,88.78"/><polygon fill="#a7bcae" stroke="#16493f" stroke-width="1.38" points="168.58,170.91 170.95,169.56 170.95,131.56 168.58,132.91"/><polyline stroke="#fbfaf3" stroke-width="0.95" fill="none" points="34.58,96.37 165.58,136.98"/><polygon fill="#dd9663" stroke="#16493f" stroke-width="1.38" points="38.58,132.61 45.58,134.78 45.58,110.78 38.58,108.61"/><circle cx="42.08" cy="115.69" r="1.2" fill="#fbfaf3" stroke="#16493f" stroke-width=".8"/><circle cx="42.08" cy="127.69" r="1.2" fill="#fbfaf3" stroke="#16493f" stroke-width=".8"/><polygon fill="#dd9663" stroke="#16493f" stroke-width="1.38" points="153.58,168.26 160.58,170.43 160.58,146.43 153.58,144.26"/><circle cx="157.08" cy="151.34" r="1.2" fill="#fbfaf3" stroke="#16493f" stroke-width=".8"/><circle cx="157.08" cy="163.34" r="1.2" fill="#fbfaf3" stroke="#16493f" stroke-width=".8"/></g></g></svg></div>
+        <div class="lists">
+          <div class="sublist">
+            <strong>每做 1 辆料车</strong>
+            <div><span>底板</span><b>1 块</b></div>
+            <div class="child-link"><span>侧挡</span><b>2 件</b></div>
+          </div>
+          <div class="sublist">
+            <strong>每做 1 件侧挡</strong>
+            <div><span>侧板</span><b>1 块</b></div>
+            <div class="child-part"><span>角码</span><b>2 只</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="bench-note">只摘出车厢的几行。图中橙色的是角码露在侧面的一边。</div>
+    </figure>
+<p>在料车的清单上找到“侧挡”，一辆车要装两件。侧挡清单上的两只角码，装一边就用完了。另一边还得再来两只。</p>
+<h2>这一批的角码</h2>
+<p>现在厂里接了 250 辆料车的订单。这家厂给配套的图纸和物料清单编同一个版号。手里的两张清单都是 B 版，师傅拿来的料车图纸却是 A 版。能照着这两张清单发料吗？</p>
+<p>我会先翻开订单，看客户确认的是哪一版，再请管图纸的同事找出配套的图纸和清单。有时 B 版早就发下来了，可要从下一批车才开始用。<span id="detail-1" class="more">有的生产系统允许工厂按日期、数量或生产地点指定适用的清单。&#8288;<sup id="hit-丙-2"><a href="#ref-丙" aria-label="出处丙">[丙]</a></sup></span><button type="button" class="extra" data-word="版本" aria-expanded="false" aria-controls="detail-1" hidden>版本</button></p>
+<p>确定了用哪一版，还得让采购和车间都拿到这一版。上海有一家做发电机组的厂，过去用邮件和纸单通知设计变更。工程师改了图，车间有时拿到的还是旧图。后来厂里把物料清单和图纸放在一起管。设计变更批下来，系统就发出新版，冻结旧版，同时通知采购和车间。&#8288;<sup id="hit-乙-1"><a href="#ref-乙" aria-label="出处乙">[乙]</a></sup></p>
+<p>假定这批车按 B 版做，仓库里也没有上回做好的零件可用。一辆车装两件侧挡，250 辆车就要装 500 件。如果侧挡全由本厂做，得备 500 块侧板和 1,000 只角码。</p>
+<p>还是这批车。要是请外厂把侧挡装好了送来，今天材料员要不要把这 1,000 只角码发过去？</p>
+<p>得看两家当初约定由谁备料。要是整件买入，500 件侧挡的价钱里连工带料全包了。材料员再把角码发过去，就备重了。要是约好由我们备料，外厂只收组装费，那就得把 500 块侧板切好，配齐 1,000 只角码，一起送去组装。</p>
+<h2>整张的板材</h2>
+<p>料车的底板和侧挡上的侧板，用的是同一种板材。我们已经知道一辆车用一块底板、两块侧板。可到了仓库，仓管员问的是这批车要领几张板。</p>
+<p>我们跟师傅去看排料图。图上画着各块零件在一张板上怎么摆。这家厂的底板组和侧板组各自领整张板，分开切。一张板专切底板能出 10 块，专切侧板能出 20 块。</p>
+<figure class="bench" data-tool="bom" id="tool" aria-label="一批料车的车厢">
+      <figcaption><span>一批料车的车厢</span><small>设例</small><button disabled class="reset" type="button" title="回到本页原始设例">复原</button></figcaption>
+      <div class="row pickrow"><label class="quantity"><span>料车数量</span><span class="count">
+      <input disabled name="units" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" data-min="1" data-max="9999" value="250" autocomplete="off" aria-label="料车数量，单位辆"><span>辆</span></span></label>
+          <div class="switch " role="group" aria-label="侧挡的来源" data-set="method"><button disabled type="button" data-pick="make" aria-pressed="true">自制侧挡</button><button disabled type="button" data-pick="buy" aria-pressed="false">整件买入</button><button disabled type="button" data-pick="send" aria-pressed="false">送去组装</button></div></div>
+        <div class="prep-role" data-out="role" data-result>本厂备料，自己组装侧挡。</div>
+        <div class="exploded" data-result aria-live="polite">
+          <div class="picture"><div class="boards">
+             <div class="sheet-lot" data-out="bottom">底板末张切 10 块</div><div class="stockpiece" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+             <div class="sheet-lot" data-out="method">侧板末张切 20 块</div><div class="stockpiece sides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+           </div></div>
+          <div class="parts">
+            <div><span>底板</span><span><b data-out="floors">250</b> 块</span></div>
+            <div><span>侧挡</span><span><b data-out="allSides">500</b> 件</span></div>
+            <div class="child"><span>侧板</span><span data-out="sides">500 块</span></div>
+            <div class="child"><span>角码</span><span data-out="corners">1,000 只</span></div>
+          </div>
+        </div>
+        <div class="total" data-result aria-live="polite"><span data-out="cut">底板用 25 张，侧板用 25 张</span>
+        <span><small>本厂领板</small> <b data-out="sheets">50</b> 张</span></div>
+        <div class="paper-cut">
+          <div class="paper-note">250 辆 · 整件买入，本厂只领 25 张板。送去组装和自制都领 50 张。</div>
+          <div><b>251 辆 · 自制侧挡</b>　两组各领 26 张</div>
+          <div class="paper-ends">
+            <div>底板组，末张切 1 块<div class="stockpiece" aria-hidden="true"><i></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i></div></div>
+            <div>侧板组，末张切 2 块<div class="stockpiece side-end" aria-hidden="true"><i></i><i></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i><i class="rest"></i></div></div>
+          </div>
+        </div>
+
+      <noscript><div class="bench-note">当前显示原始设例。启用 JavaScript 后可试算。</div></noscript>
+      <p class="fault" role="alert" hidden></p>
+      <div class="carried noprint" hidden>本图已带入上页的数量。点“复原”可和正文对照。</div>
+      <div class="bench-note">两组分开切，各领整张。格子只表示件数，着色的是每组最后一张上这批要切的零件。</div>
+      <div class="outbound noprint"><a data-pass="stock" href="/zh/operations/stock/">带 50 张去查库存</a></div></figure>
+<p><span class="when-live">先选“整件买入”，再换成“送去组装”。</span><span class="when-static">对照“整件买入”和“送去组装”这两种做法。</span>两种做法下，外厂都送来 500 件装好的侧挡。改由本厂备料，除了要发角码，还得多领 25 张板去切侧板。</p>
+<p><span class="when-live">选“自制侧挡”，把料车数量从 250 改成 251。</span><span class="when-static">再看本厂自制侧挡的情形。假如把数量从 250 辆增加到 251 辆，</span>只多做一辆，怎么要多领两张板？</p>
+<p>原先两组各领 25 张，刚好够做 250 辆。再看两组最后一张板上的格子。为了多做这一辆，底板组只要切一块，侧板组只要切两块。可两组各得再领一整张，合起来就要领 52 张。</p>
+<p>我想请两组的师傅商量一下。底板组多领的那张板，切完一块底板，余下的地方还够不够再切两块侧板？要是试排下来，三块都能切得合用，底板组也答应把那两块侧板一并切好，侧板组就能少领一张。这样，做 251 辆车领 51 张板就够了。<span id="detail-2" class="more">一家生产钣焊件的企业在招股书里写过，厂里会把不同零件排在一起切，也会用余料加工小零件。&#8288;<sup id="hit-丁-1"><a href="#ref-丁" aria-label="出处丁">[丁]</a></sup> 料车上这三块能不能排在一起，还得另试。</span><button type="button" class="extra" data-word="余料" aria-expanded="false" aria-controls="detail-2" hidden>余料</button></p>
+<p>试算图按两组各自领板来算。<span class="when-live">点“复原”，回到原来的 250 辆车，侧挡自制。</span><span class="when-static">再看原来的 250 辆车，侧挡自制。</span>车间要用 50 张板。采购员要买多少张，还得去查<a href="/zh/operations/stock/">可用库存</a>。</p></div><section class="ref" id="sources"><h2>出处</h2><ol><li id="ref-甲"><a class="back" href="#hit-甲-1" aria-label="返回正文甲">[甲]</a><span><a target="_blank" rel="noreferrer noopener" href="https://docs.oracle.com/cd/E16582_01/doc.91/e15128/set_up_boms.htm">Oracle《Setting Up Bills of Material》</a>，第 4.1 节的零件和用量、第 4.2.2 节的批量清单和第 4.4 节的计量单位。</span></li><li id="ref-乙"><a class="back" href="#hit-乙-1" aria-label="返回正文乙">[乙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://www.songjiang.gov.cn/xwzx/001001/20261217/f7b1a513-5065-4c39-aced-fb53176cc89f.html">上海市松江区政府刊载的行业报道</a>，在“定制机组”一段查设计变更的通知办法。</span></li><li id="ref-丙"><a class="back" href="#hit-丙-1" aria-label="返回正文丙">[丙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/zh-cn/dynamics365/supply-chain/production-control/bill-of-material-bom">Microsoft《物料清单和公式》</a>，见“物料清单和配方版本”，以及正文中组件另有物料清单的说明。</span></li><li id="ref-丁"><a class="back" href="#hit-丁-1" aria-label="返回正文丁">[丁]</a><span><a target="_blank" rel="noreferrer noopener" href="https://static.sse.com.cn/stock/disclosure/announcement/c/202005/000290_20200528_ZII8.pdf#page=118">上海证券交易所披露的招股说明书注册稿</a>，第 1-1-117 页“套裁”和“余料”。</span></li></ol></section></article>

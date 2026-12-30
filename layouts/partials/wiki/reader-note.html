@@ -10,6 +10,9 @@
       <summary><span class="w-letter-title">{{ if $zh }}给读者的话{{ else }}About{{ end }} {{ partial "notebook/icon.html" (dict "name" "chevron-down") }}</span></summary>
   {{ end }}
   <p>{{ if site.Data.anima.index.includesDrafts }}{{ partial "wiki/status.html" .lang }}{{ else }}{{ $note.review }}{{ end }}</p>
+  {{ if .directory }}
+    <p>{{ if $zh }}企业经营研究室的首册由 AI 协助编写，仍在校订。读到有疑问的地方，欢迎在反馈里注明篇名和段落。{{ else }}The first business operations reader was prepared with AI assistance. It is still under review. Please include the entry title and passage when sending feedback.{{ end }}</p>
+  {{ end }}
   <p>{{ $note.feedback }}</p>
   <p>{{ $note.revision }}</p>
   {{- if .directory }}

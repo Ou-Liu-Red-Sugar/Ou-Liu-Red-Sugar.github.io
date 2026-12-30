@@ -3,6 +3,7 @@
 {{- $zh := eq $lang "zh" -}}
 {{- $other := cond $zh "en" "zh" -}}
 {{- $lib := site.Data.anima -}}
+{{- $catalog := partialCached "operations/catalog.html" . -}}
 {{- $series := printf "/%s/notes/anima-of-geometry/" $lang -}}
 {{- $codes := dict -}}
 {{- range $lib.glossary -}}
@@ -18,6 +19,7 @@
         <a href="/{{ $lang }}/notes/">{{ if $zh }}数学讲义{{ else }}Math notes{{ end }}</a>
         <a href="/{{ $lang }}/notebook/">{{ if $zh }}投资学笔记{{ else }}Investment notebook{{ end }}</a>
         <a href="/zh/accounting/">{{ if $zh }}会计学原理{{ else }}Accounting{{ end }}</a>
+        <a href="/{{ $lang }}/operations/">{{ if $zh }}企业经营研究室{{ else }}Operations reader{{ end }}</a>
         <a href="/{{ $lang }}/fieldnotes/">{{ if $zh }}田野笔记{{ else }}Fieldnotes{{ end }} {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}</a>
       </nav>
     </div>
@@ -59,11 +61,11 @@
       </label>
       <select name="domain" tabindex="-1" aria-hidden="true" aria-label="{{ if $zh }}按领域查看{{ else }}Select domain{{ end }}">
         <option value="">{{ if $zh }}全部领域{{ else }}All domains{{ end }}</option>
-        {{ range $lib.index.domains }}<option value="{{ .key }}">{{ index .title $lang }} ({{ .count }})</option>{{ end }}
+        {{ range $catalog.domains }}<option value="{{ .key }}">{{ index .title $lang }} ({{ .count }})</option>{{ end }}
       </select>
       <select name="topic" aria-label="{{ if $zh }}按学科查看{{ else }}Select subject{{ end }}">
         <option value="">{{ if $zh }}全部学科{{ else }}All subjects{{ end }}</option>
-        {{ range $lib.index.fields }}<option value="{{ .key }}" data-domain="{{ .domain }}">{{ index .title $lang }} ({{ len .items }})</option>{{ end }}
+        {{ range $catalog.fields }}<option value="{{ .key }}" data-domain="{{ .domain }}">{{ index .title $lang }} ({{ len .items }})</option>{{ end }}
         <option value="more">{{ if $zh }}有补充推导{{ else }}With extra notes{{ end }}</option>
       </select>
       <select name="collection" aria-label="{{ if $zh }}按相关栏目筛选{{ else }}Filter by related collection{{ end }}">
@@ -72,40 +74,53 @@
         <option value="notes">{{ if $zh }}数学讲义{{ else }}Math notes{{ end }}</option>
         <option value="notebook">{{ if $zh }}投资学笔记{{ else }}Investment notebook{{ end }}</option>
         <option value="accounting">{{ if $zh }}会计学原理{{ else }}Accounting{{ end }}</option>
+        <option value="operations">{{ if $zh }}企业经营研究室{{ else }}Operations reader{{ end }}</option>
         <option value="fieldnotes">{{ if $zh }}田野笔记{{ else }}Fieldnotes{{ end }}</option>
       </select>
-      <span class="m-count" role="status"><span data-count>{{ len $lib.terms }}</span> {{ if $zh }}个义项{{ else }}<span data-unit>entries</span>{{ end }}</span>
+      <span class="m-count" role="status"><span data-count>{{ $catalog.total }}</span> {{ if $zh }}个义项{{ else }}<span data-unit>entries</span>{{ end }}</span>
       <button type="button" data-reset hidden>{{ if $zh }}重置{{ else }}Reset{{ end }}</button>
     </div>
   </div>
   <nav class="w-domains" aria-label="{{ if $zh }}按领域筛选{{ else }}Filter by domain{{ end }}">
-    <a href="/{{ $lang }}/wiki/" data-domain-tab="" aria-current="true">{{ if $zh }}全部{{ else }}All{{ end }} <small>{{ len $lib.terms }}</small></a>
-    {{ range $lib.index.domains }}
+    <a href="/{{ $lang }}/wiki/" data-domain-tab="" aria-current="true">{{ if $zh }}全部{{ else }}All{{ end }} <small>{{ $catalog.total }}</small></a>
+    {{ range $catalog.domains }}
       <a href="/{{ $lang }}/wiki/?domain={{ .key }}" data-domain-tab="{{ .key }}">{{ index .title $lang }} <small>{{ .count }}</small></a>
     {{ end }}
   </nav>
   <div class="w-directory">
     <nav class="w-fields" aria-label="{{ if $zh }}按学科查看{{ else }}Browse by subject{{ end }}">
-      <a href="/{{ $lang }}/wiki/" aria-current="true" data-field="">{{ if $zh }}全部学科{{ else }}All subjects{{ end }}<small>{{ len $lib.terms }}</small></a>
-      {{ range $dom := $lib.index.domains }}
+      <a href="/{{ $lang }}/wiki/" aria-current="true" data-field="">{{ if $zh }}全部学科{{ else }}All subjects{{ end }}<small>{{ $catalog.total }}</small></a>
+      {{ range $dom := $catalog.domains }}
         <span class="w-domain-head" data-domain-head="{{ $dom.key }}">{{ index $dom.title $lang }}</span>
-        {{ range where $lib.index.fields "domain" $dom.key }}
+        {{ range where $catalog.fields "domain" $dom.key }}
           <a href="#{{ .key }}" data-field="{{ .key }}" data-field-domain="{{ .domain }}">{{ index .title $lang }}<small>{{ len .items }}</small></a>
         {{ end }}
       {{ end }}
       <a href="/{{ $lang }}/wiki/?topic=more" data-field="more">{{ if $zh }}有补充推导{{ else }}With extra notes{{ end }}<small>{{ len $lib.index.expanded }}</small></a>
     </nav>
     <div class="m-groups">
-      {{ range $lib.index.fields }}
-      {{- $dom := index (where $lib.index.domains "key" .domain) 0 -}}
+      {{ range $catalog.fields }}
+      {{- $dom := index (where $catalog.domains "key" .domain) 0 -}}
       <section class="m-group" id="{{ .key }}" data-group-domain="{{ .domain }}">
         <h2>
           <span class="w-group-dom">{{ index $dom.title $lang }}</span>
           <span>{{ index .title $lang }}</span>
           <small lang="{{ $other }}">{{ index .title $other }}</small>
+          {{ with .readerAnchor }}<a class="w-reader-link" href="/{{ $lang }}/operations/{{ if $zh }}#{{ . }}{{ end }}">{{ if $zh }}读本与单据{{ else }}Index · Chinese text{{ end }}</a>{{ end }}
         </h2>
         <ul class="m-terms">
-        {{ range .items }}
+        {{ range $id := .items }}
+          {{ with index $catalog.terms $id }}
+            <li id="term-{{ $id }}" data-domain="{{ .domain }}" data-topic="{{ .cat }}" data-collection="operations" data-search="{{ delimit .aliases " " }}" data-fig>
+              <a href="{{ .url }}{{ if not $zh }}#def{{ end }}" hreflang="zh">
+                <span>{{ index .title $lang }}</span>
+                <span lang="{{ $other }}">{{ index .title $other }}</span>
+                <small><i>{{ if $zh }}图{{ else }}ZH{{ end }}</i></small>
+                {{ partial "notebook/icon.html" (dict "name" "arrow-right") }}
+              </a>
+            </li>
+            {{ continue }}
+          {{ end }}
           {{ $entry := index $lib.terms . }}
           {{ $hasFig := or $entry.diagrams $entry.diagram $entry.exampleLink }}
           {{ $refs := index $lib.crosslinks.filters . }}

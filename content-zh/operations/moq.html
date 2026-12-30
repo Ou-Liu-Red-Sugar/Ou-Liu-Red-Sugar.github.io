@@ -1,0 +1,69 @@
++++
+title = "起订量"
+part = "entry"
+weight = 5
+english = "Minimum order quantity (MOQ)"
+description = "50 张起订，能不能只买 51 张？"
+summary = "50 张起订，能不能只买 51 张？"
+lookup = ["MOQ", "最低起订量", "最小起订量", "最小订购量"]
+tool = "打开试算图"
+form = false
+subject = "purchasing-operations"
++++
+<article class="chapter-moq"><div class="topic"><span class="n">04</span> 工具词条</div><h1>起订量 <span class="abbr">MOQ</span></h1><p class="deck" lang="en">Minimum order quantity</p><div class="text"><p>假设你在一家做料车的厂里管采购。车间催着要一批板材，得在 5 月 16 日下午 4 点前送到厂里。仓库算过，光是这批料车就还缺 30 张。你打电话问一家供货商，对方说，“这种板，五十张起订。一包十张，五包就能发货。”</p>
+<p>你给他写了张询价单，请他报 50 张送到厂里的总价。你还想问问另一家，便照着刚才的单子另写一份。写到数量这一栏，填 50 张，还是 30 张？</p>
+<p id="def" class="def"><strong>起订量</strong>（Minimum Order Quantity，简称 MOQ）是供货商对一次订货规定的最低数量。&#8288;<sup id="hit-甲-1"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup></p>
+<p>向第一家买，缺 30 张也得订 50 张，多买 20 张。要是恰巧缺 51 张呢？</p>
+<p>同样是 50 张起订，有的供货商按张卖，订够 50 张就可以一张一张往上加。有的只卖整包，每包 10 张，整笔订货的张数就得是 10 的倍数。这里的 10 张叫<strong>订货倍数</strong>。&#8288;<sup id="hit-甲-2"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup></p>
+<figure class="bench" data-tool="moq" id="tool" aria-label="供应商接受的订货量">
+      <figcaption><span>供应商接受的订货量</span><small>设例</small><button disabled class="reset" type="button" title="回到本页原始设例">复原</button></figcaption>
+      <div class="fields"><label class="quantity"><span>缺口</span><span class="count">
+      <input disabled name="need" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" data-min="0" data-max="9999" value="30" autocomplete="off" aria-label="缺口，单位张"><span>张</span></span></label><label class="quantity"><span>起订量</span><span class="count">
+      <input disabled name="min" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" data-min="1" data-max="9999" value="50" autocomplete="off" aria-label="起订量，单位张"><span>张</span></span></label><label class="quantity"><span>订货倍数</span><span class="count">
+      <input disabled name="mult" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" data-min="1" data-max="9999" value="10" autocomplete="off" aria-label="订货倍数，单位张"><span>张</span></span></label></div>
+        <div class="presets" role="group" aria-label="同样缺五十一张，试试两种卖法">
+          <button disabled type="button" data-qty="51/50/1">缺 51 张，按张卖</button>
+          <button disabled type="button" data-qty="51/50/10">缺 51 张，只卖整包</button></div>
+        <div class="scale" data-result aria-live="polite">
+          <div class="gauge"><div class="g-info"><span>还缺</span><b data-out="need">30 张</b></div>
+            <div class="line"><i data-bar="need" style="width:60%"></i></div></div>
+          <div class="gauge"><div class="g-info"><span>最少要订</span><b data-out="buy">50 张</b></div>
+            <div class="line"><i data-bar="buy" style="width:60%"></i><i data-bar="over" style="width:40%"></i></div></div>
+          <div class="total"><span data-out="lots">5 × 10 张</span>
+            <span><small>多订</small> <b data-out="over">20</b> 张</span></div>
+        </div>
+
+      <noscript><div class="bench-note">当前显示原始设例。启用 JavaScript 后可试算。</div></noscript>
+      <p class="fault" role="alert" hidden></p>
+      <div class="carried noprint" hidden>本图已带入上页的数量。点“复原”可和正文对照。</div>
+      <div class="bench-note">订货倍数按整笔数量算。能一张一张加，订货倍数就是 1 张。</div>
+      <div class="outbound noprint"><a data-pass="rfq" href="/zh/operations/rfq/">试填询价单</a></div></figure>
+<p><span class="when-live">先点“缺 51 张，按张卖”，再点“缺 51 张，只卖整包”。</span><span class="when-static"></span>要用 51 张，按张卖就能照数买。只卖整包，得买 60 张。等车间拆开第六包取出一张，仓库里还得放着另外 9 张。<span id="detail-1" class="more">还是缺 51 张。假如供货商说“从 50 张起，每次加 12 张”，买 50 张差一张，再加就得买到 62 张。若他说“至少买 50 张，整笔按 12 张的倍数订”，买 60 张就够了。图里的倍数按整笔订货量算。</span><button type="button" class="extra" data-word="每次加几张" aria-expanded="false" aria-controls="detail-1" hidden>每次加几张</button></p>
+<h2>每百只的价钱</h2>
+<p>再去买垫圈。英国一家紧固件商店有款平垫圈，标价旁边写着“每百只”。只买 100 只，店家肯卖吗？</p>
+<p>往下翻到填购买数量的地方，才知道这款垫圈 1,000 只起订，还得按 1,000 只的倍数买。&#8288;<sup id="hit-乙-1"><a href="#ref-乙" aria-label="出处乙">[乙]</a></sup> 另一家店有款垫圈，也按每百只标价，买一只都行。&#8288;<sup id="hit-丙-1"><a href="#ref-丙" aria-label="出处丙">[丙]</a></sup></p>
+<p>“每百只”是报价单位。假如我们正好要用 24 只，在第二家店买，多买一只要多花多少钱？</p>
+<figure class="episode cheaper" aria-label="一家商店两档垫圈货价试算">
+      <figcaption><span>同一款垫圈的货款</span><small>按网页标价试算</small></figcaption>
+      <div class="deal">
+          <div class="buy-count"><b>24 只</b><span>每百只 8.64 英镑</span></div>
+          <div class="price-line"><i aria-hidden="true" style="width:100%"></i><strong>约 2.07 英镑</strong></div></div>
+      <div class="deal">
+          <div class="buy-count"><b>25 只</b><span>每百只 5.18 英镑</span></div>
+          <div class="price-line"><i aria-hidden="true" style="width:62.4518%"></i><strong>约 1.30 英镑</strong></div></div>
+      <div class="bench-note">到 25 只，整笔改用下一档价格。长条表示货款，不含运费。</div>
+    </figure>
+<p>多买一只，货款反倒少了。原来买到第 25 只，连前面 24 只也都按便宜的价钱算了。<span id="detail-2" class="more">按店里的含税标价算货款，运费另计。买 24 只，货款是 24 × 8.64 ÷ 100 ≈ 2.07 英镑。买 25 只，整笔改按较低的单价算，货款是 25 × 5.18 ÷ 100 ≈ 1.30 英镑。&#8288;<sup id="hit-丙-2"><a href="#ref-丙" aria-label="出处丙">[丙]</a></sup></span><button type="button" class="extra" data-word="复算" aria-expanded="false" aria-controls="detail-2" hidden>复算</button>反过来，店主看见一张卖出 25 只的单子，能知道这位顾客到底要装几只吗？</p>
+<h2>订做与现货</h2>
+<p>要是你开了一家螺丝厂，顾客明说只要一支螺丝，这笔生意接不接？</p>
+<p>日本有家螺丝厂，2001 年办网站，原想从大厂和商社那里招徕大宗生意。等了一年多，找上门来的尽是订做特殊螺丝的小单。厂主想，要是价钱定得合适，接小单说不定也能赚钱。他就在网站上写明，一支也能做。当时，只要用手头的工具和材料就能做出来，订一支和订一千支，货款一样，都是 5,000 日元。&#8288;<sup id="hit-戊-1"><a href="#ref-戊" aria-label="出处戊">[戊]</a></sup></p>
+<p>还真有人来订。有位顾客仿制老式渔线轮，连螺丝头上的槽都讲究，得用过去那种一字槽。&#8288;<sup id="hit-戊-2"><a href="#ref-戊" aria-label="出处戊">[戊]</a></sup></p>
+<p>这类订单渐渐多了。机器调好以后，照着订单做和顺手多做一些，花的工夫差不多。厂主想，老顾客也许还会来，别人说不定也用得上。他就把多做出来的螺丝列成清单，配上照片，放到网上卖。后来有家电影公司要拍明治时期的戏，也来买一字槽螺丝搭布景。&#8288;<sup id="hit-戊-3"><a href="#ref-戊" aria-label="出处戊">[戊]</a></sup></p>
+<p>专门订做，一支就接。买现货，倒要 200 支起。照 2015 年报道里的价钱算，假如你只用一支，现货里又恰好有你要的规格，每支 4 日元，买 200 支只要 800 日元，比专门订做一支还便宜。&#8288;<sup id="hit-戊-4"><a href="#ref-戊" aria-label="出处戊">[戊]</a></sup><span id="detail-3" class="more">按厂方现在的零售说明，一般是同一规格 200 支起，再按 100 支往上加。想买 201 支，照这条规矩就得买 300 支。部分品种例外。&#8288;<sup id="hit-丁-1"><a href="#ref-丁" aria-label="出处丁">[丁]</a></sup></span><button type="button" class="extra" data-word="再加一支" aria-expanded="false" aria-controls="detail-3" hidden>再加一支</button></p>
+<h2>第二份询价单</h2>
+<p>回到料车厂。要是买 50 张板，多出来的 20 张给谁用？车间说，下周还有一批货架要做，切搁板用的也是这个料号，正好要用 20 张。</p>
+<p>我会先查一查，做货架的料订了没有。要是还没订，两笔一起买就凑够了 50 张，可以请另一家把 30 张和 50 张的价都报来。可要是已经订了呢？</p>
+<p>翻开采购记录才发现，货架的那 20 张板昨天就发出来了，已经退不了。这回要是买 50 张，等货架和料车都做完，仓库里还是会多出 20 张。</p>
+<p>我会在第二份<a href="/zh/operations/rfq/">询价单</a>的数量栏里填 30 张，打电话问对方，“5 月 16 日下午 4 点前，能送 30 张到厂吗？连运费一共多少钱？”要是 30 张不够起订，就改问最少得买几张，能不能按时送齐，送到厂里一共多少钱。</p>
+<p>想到那 25 只垫圈，临挂电话我还会多问一句，“要是多订几张，算上运费，总价能比您刚才报的还低吗？有的话，麻烦把张数和总价也报给我。”</p>
+<p>要是我照抄了头一张单子，对方就算肯卖 30 张，回给我的也可能只有 50 张的价钱。</p></div><section class="ref" id="sources"><h2>出处</h2><ol><li id="ref-甲"><a class="back" href="#hit-甲-1" aria-label="返回正文甲">[甲]</a><span><a target="_blank" rel="noreferrer noopener" href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/faspf/item-attributes-and-order-modifiers-for-supply-planning.html">Oracle《供应计划中的物料属性与订货条件》</a>，见 Order Modifiers。最低数量与批量倍数分列。图中按设例的供货条件试算。</span></li><li id="ref-乙"><a class="back" href="#hit-乙-1" aria-label="返回正文乙">[乙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://www.pts-uk.com/products/washers/flat-washers-3d/metric-a2/A902106">英国商店的 A902106 号垫圈</a>，每百只价格不含增值税，数量框下方有最低量和倍数。</span></li><li id="ref-丙"><a class="back" href="#hit-丙-1" aria-label="返回正文丙">[丙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://www.tcfixings.co.uk/product/m6-a2-form-g-large-od-flat-washers-din-9021/7507">英国另一家商店的 A2WFG6 号垫圈</a>，见 Pricing Help 的起价、25 只价和合计示例。两页于 2026 年 12 月 30 日查阅。</span></li><li id="ref-丁"><a class="back" href="#hit-丁-1" aria-label="返回正文丁">[丁]</a><span><a target="_blank" rel="noreferrer noopener" href="https://nejikouba.com/kouri.htm">螺丝厂的零售说明</a>，看开头的起订数量和加订办法。如今的价格可查<a target="_blank" rel="noreferrer noopener" href="https://nejikouba.com/torihiki.htm">交易说明</a>，页末“製品価格ならびに数量”一段。</span></li><li id="ref-戊"><a class="back" href="#hit-戊-1" aria-label="返回正文戊">[戊]</a><span><a target="_blank" rel="noreferrer noopener" href="https://www.jfc.go.jp/n/findings/pdf/tyousa_gttupou_1510.pdf#page=45">日本政策金融公库《调查月报》2015 年 10 月号</a>，印刷页 44–45 的小批量转向、备货和标价。订做和现货的比较只算货款。800 日元是按报道中的价钱试算的。</span></li></ol></section></article>

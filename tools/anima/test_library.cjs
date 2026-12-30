@@ -8,6 +8,11 @@ const terms = require("../../data/anima/terms.json");
 const navigation = require("../../data/anima/crosslinks.json");
 const index = require("../../data/anima/index.json");
 const tags = require("../../data/anima/tags.json");
+const fs = require("node:fs");
+const readerDir = require("node:path").join(__dirname, "../../content-zh/operations");
+const readerTerms = fs.readdirSync(readerDir)
+  .filter(name => name.endsWith(".html") && /^part = "entry"$/m.test(fs.readFileSync(readerDir+"/"+name,"utf8")))
+  .map(name => "operations-"+name.slice(0,-5));
 const sample = process.argv.includes("--sample");
 const errors = [];
 const stats = {entries:0, copies:0, links:0, parts:0, diagrams:0, staticFigures:0, followups:0, formulas:0};
@@ -472,12 +477,23 @@ async function indices(page,lang) {
   }
   await checkKeys();
   const count=()=>page.locator("[data-count]").innerText().then(Number);
-  assert.equal(await count(),Object.keys(terms).length);
+  const keys = [...Object.keys(terms),...readerTerms];
+  assert.equal(await count(),keys.length);
   const listed = await page.locator(".m-terms li").evaluateAll(rows=>rows.map(li=>li.id).sort());
-  assert.deepEqual(listed,Object.keys(terms).map(id=>"term-"+id).sort());
-  for (const dom of (index.domains || [])) {
-    await page.locator("[name=domain]").selectOption(dom.key);
-    assert.equal(await count(),dom.count,dom.key);
+  assert.deepEqual(listed,keys.map(id=>"term-"+id).sort());
+  const domains = new Map(index.domains.map(dom => [dom.key,dom.count]));
+  domains.set("business",(domains.get("business")||0)+readerTerms.length);
+  for (const [domain,expected] of domains) {
+    await page.locator("[name=domain]").selectOption(domain);
+    assert.equal(await count(),expected,domain);
+  }
+  await page.locator("[name=collection]").selectOption("operations");
+  assert.equal(await count(),readerTerms.length,"operations reader");
+  for (const [abbr,slug] of [["MRP","mrp"],["MOQ","moq"],["RFQ","rfq"],["BOM","bom"]]) {
+    await page.locator(".m-filter input").fill(abbr);
+    const link=page.locator("#term-operations-"+slug+" a");
+    assert(await link.isVisible(),abbr);
+    assert.equal(await link.getAttribute("href"),"/zh/operations/"+slug+"/" + (lang==="en"?"#def":""));
   }
   await page.locator("[data-reset]").click();
   for (const field of index.fields) {

@@ -1,0 +1,84 @@
++++
+title = "入库单"
+part = "entry"
+weight = 9
+english = "Stock receipt form"
+description = "板已放行 20 张，仓库该给这批板再记几张？"
+summary = "板已放行 20 张，仓库该给这批板再记几张？"
+lookup = ["入库", "入库凭证"]
+tool = "核对库存记录"
+form = true
+subject = "purchasing-operations"
++++
+<article class="chapter-putaway"><div class="topic"><span class="n">08</span> 工具词条</div><h1>入库单</h1><p class="deck" lang="en">Stock receipt form</p><div class="text"><p>下午一点四十分，离车间师傅来领板还有二十分钟。假设你在料车厂的一号仓接班，刚把两张复查合格的板从待检架搬到三号架。回来准备开单，桌上已经有了两张纸。</p>
+<figure class="episode warehouse-copies" aria-label="5 月 15 日，同一车板的两份记录">
+      <figcaption><span>同一车板</span><small>5 月 15 日 · 设例</small></figcaption>
+      <div class="face-pair">
+        <div><strong>收货记录</strong><span>收货编号 <b>R-15</b></span>
+          <span>本车实收 20 张</span>
+          <span>截至下午 1 点 40 分</span><div>累计放行 <strong>20 张</strong></div></div>
+        <div><strong>入库单 K-31</strong><span>收货编号 <b>R-15</b></span>
+          <span>一号仓三号架</span>
+          <span>上午 10 点</span><div>本次入库 <strong>18 张</strong></div></div>
+      </div></figure>
+<p>两张纸上都有“收货编号 <span style="white-space:nowrap">R-15</span>”。这车明明送来了 20 张板，怎么入库单上只写了 18 张？</p>
+<p id="def" class="def"><strong>入库单</strong>是仓库记录一次入库的凭据，写明哪间仓库收进了什么货、收了多少。仓管员凭它登记库存。要是单上还记了货位，回头就能照着找货。&#8288;<sup id="hit-甲-1"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup></p>
+<p>一号仓收板时有个规矩。车一到，仓管员点清数量，先把实收的张数写在收货记录上。等检验员放行，仓管员把合格的板放上架，才开入库单。今天上午，检验员先放行了 18 张板。仓管员把这 18 张单独码在三号架上，挂了张写着 <span style="white-space:nowrap">R-15</span> 的卡片，开了入库单 <span style="white-space:nowrap">K-31</span>。</p>
+<p>剩下的两张板上各有一道印子。检验员下午才看清，划伤的只是保护膜，板面都好好的。他把复查结果补在收货记录上，累计放行的数量就从 18 张变成了 20 张。</p>
+<p>现在轮到你开单了。你刚搬上架的两张板，卡片上分别写着 <span style="white-space:nowrap">R-15</span> A 和 <span style="white-space:nowrap">R-15</span> B。它们跟上午那一摞是同一车送来的，收货编号照填 <span style="white-space:nowrap">R-15</span>，入库单号得另编一个。</p>
+<p class="sample-mail">入库单 <span style="white-space:nowrap">K-32</span>　5 月 15 日下午 1 点 40 分。一号仓三号架，P7 第 2 版板材，本次入库 2 张。收货编号 <span style="white-space:nowrap">R-15</span>，复查放行 A、B。</p>
+<aside class="formcard noprint" id="blank" aria-label="入库单样张">
+    <h2>入库单样张</h2><p>一张记一笔入库。收货编号可以相同，入库单号分别编。登账后，在入库单上记下库存账的页码。</p>
+    <div class="formactions">
+    <a class="out" href="/zh/operations/putaway-paper/" target="_blank" rel="noopener">看空白样张</a><a class="worked" href="/operations/examples.pdf#page=3" target="_blank" rel="noopener">看填单示例（第 3、4 页）</a>
+    <button type="button" data-copy hidden>复制空白文本</button>
+    <button type="button" data-file="入库单" hidden>存为文本</button>
+    </div>
+    <textarea hidden aria-label="入库单空白样张" readonly rows="8">入库单
+入库单号 ________　入库日期及时间 _________
+
+货从哪里来
+供货商或交料部门 __________　送货单或交接单号 __________
+收货编号 ________　订单号及行号 __________
+验收或放行记录 ___________　放行人 ________
+
+这次入库的货
+品名 __________　料号 _________
+规格或图号及版本 ___________　批号 _________
+本次入库数量 ________　单位 _____　包装及换算 ________
+实物标记或卡号 _________________
+仓库 ________　库区 ______　货架或库位 _________
+交料人 _________　仓管员 _________
+其他说明 ________________
+
+库存登记
+账本及页码或系统凭证号 ________________
+登记人 _________　登记时间 _________
+同次收货已开的其他入库单号 _______________
+核对结果 ________________</textarea>
+    <span role="status"></span></aside>
+<h2>库存账</h2>
+<p><span style="white-space:nowrap">K-32</span> 上只填 2 张。这会儿要往库存账上加的，也是 2 张吗？</p>
+<p>一号仓有本库存账，仓管员按料号记下每次收进多少、发出多少。在这本账上，入库日期、货位、收货编号和入库单号各有一栏。你打电话给上午的同事，他说，“单子我开过了，搁在桌上呢。”单子在，可 <span style="white-space:nowrap">K-31</span> 这笔，账上已经记了吗？</p>
+<p>翻到这款板的账页，先找入库单号 <span style="white-space:nowrap">K-31</span>。这车板还没人来领，图里只算这一车，仓里原有的板先不算。</p>
+<figure class="bench" data-tool="putaway" id="tool" aria-label="库存账 · 只看 R-15">
+      <figcaption><span>库存账 · 只看 R-15</span><small>设例</small><button disabled class="reset" type="button" title="回到本页原始设例">复原</button></figcaption>
+      <div class="order-face"><span>下午新开的 K-32</span><b>2 张</b></div><div class="switch " role="group" aria-label="上午那笔" data-set="ledger"><button disabled type="button" data-pick="posted" aria-pressed="true">账上有 K-31</button><button disabled type="button" data-pick="missed" aria-pressed="false">上午只填了单</button></div><div class="posted-sheet" data-result aria-live="polite">
+        <div class="book-at"><span>已登记</span><span data-out="row">K-31</span><b data-out="before">18 张</b></div>
+        <div class="book-missed" hidden><span>补登上午</span><span>K-31</span><b>18 张</b></div>
+        <div class="book-new"><span>登记下午</span><span>K-32</span><b>2 张</b></div>
+        <div class="book-turn"><span>现在还要登</span><strong data-out="amount">2 张</strong></div>
+        <div class="total-bricks" aria-hidden="true"><span class="book-earlier"></span><span class="new"></span></div>
+        <div class="book-total"><span>两笔都入账后</span><strong>20 张</strong></div></div>
+      <div class="on-paper"><div class="ink-heading"><span>新开的 K-32 只记下午入库的 2 张。</span><b>两笔合计 20 张</b></div><div class="ink-item"><div class="ink-heading"><b>上午已登账</b><span>账上已有 18 张</span></div><div class="ink-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="ink-add"></i><i class="ink-add"></i></div><div class="ink-heading"><span>按 K-32 登 2 张</span><strong>还要登 2 张</strong></div></div><div class="ink-item"><div class="ink-heading"><b>核实过，上午只开了单</b><span>账上已有 0 张</span></div><div class="ink-bar" aria-hidden="true"><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i><i class="ink-add"></i></div><div class="ink-heading"><span>按 K-31 补登 18 张，再按 K-32 登 2 张</span><strong>还要登 20 张</strong></div></div><div class="ink-caption">每格 1 张，斜线标出这次还要登账的数量。</div></div>
+      <noscript><div class="bench-note">当前显示原始设例。启用 JavaScript 后可试算。</div></noscript>
+      <p class="fault" role="alert" hidden></p>
+      <div class="carried noprint" hidden>本图已带入上页的数量。点“复原”可和正文对照。</div>
+      <div class="bench-note">灰绿是账上已有的数，
+橙色是接班人还要登的数。</div>
+      </figure>
+<p><span class="when-live">选“账上有 <span style="white-space:nowrap">K-31</span>”。</span><span class="when-static"></span>上午的同事已经把那 18 张记进去了。你再按 <span style="white-space:nowrap">K-32</span> 登上 2 张，这次送来的 20 张便都在账上了。</p>
+<p>翻不到 <span style="white-space:nowrap">K-31</span> 呢？我会按日期、货位和收货编号 <span style="white-space:nowrap">R-15</span> 再找一遍。要是还分不清哪一笔是这车的，就拿收货记录和上午的入库单，找经手的同事逐笔核对。要是那 18 张已经登了账，只是漏写了入库单号，补上单号，再登记 <span style="white-space:nowrap">K-32</span> 就行。</p>
+<p><span class="when-live">换成“上午只填了单”。</span><span class="when-static"></span>要是核实下来，上午确实只开了单，还没登账，这会儿就得把两笔都记进去。先按 <span style="white-space:nowrap">K-31</span> 补登上午的 18 张，再按 <span style="white-space:nowrap">K-32</span> 记下午的 2 张。<span id="detail-1" class="more">有的库存系统可以把还在等检验的货也记入库存。&#8288;<sup id="hit-乙-1"><a href="#ref-乙" aria-label="出处乙">[乙]</a></sup>假如账上已经记了合格的 18 张和待检的 2 张，等那两张复查合格，就从待检一栏减去 2 张，给合格一栏加上 2 张。两栏合计还是 20 张。</span><button type="button" class="extra" data-word="另一种记法" aria-expanded="false" aria-controls="detail-1" hidden>另一种记法</button></p>
+<p>快两点了。你拿着收货记录到三号架，找到挂着 <span style="white-space:nowrap">R-15</span> 卡片的那一摞。点一点，上午收的 18 张，加上你刚搬来的 A、B 两张，一共 20 张，跟账上两笔合起来正好相符。</p>
+<p>我会在 <span style="white-space:nowrap">K-31</span> 和 <span style="white-space:nowrap">K-32</span> 上分别记下哪天登的账、谁登的、登在第几页。下次有人再拿其中一张单子来登记，照着页码一翻，就能找到原来那一笔。</p></div><section class="ref" id="sources"><h2>出处</h2><ol><li id="ref-甲"><a class="back" href="#hit-甲-1" aria-label="返回正文甲">[甲]</a><span><a target="_blank" rel="noreferrer noopener" href="https://static.cninfo.com.cn/finalpage/2013-04-23/62407723.PDF#page=164">一家上市公司的《内部控制应用手册》，PDF 第 164 页 §4.1</a>。MM-CA-101 讲仓管员拿到检验记录后办理入库、开入库单，MM-CA-202 讲仓管员依据入库单建立存货台账。料车厂的单号、货位和做法都是设例。</span></li><li id="ref-乙"><a class="back" href="#hit-乙-1" aria-label="返回正文乙">[乙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/performing-transfer-postings">SAP，库存类别之间的转记</a>。见“Stock-to-Stock Transfer Postings”下关于收货时记入待检库存的例子。</span></li></ol></section></article>

@@ -1,0 +1,75 @@
++++
+title = "物料需求计划"
+part = "entry"
+weight = 17
+english = "Material requirements planning (MRP)"
+description = "这批车总共差 10 张板，怎么头一天就差 20 张？"
+summary = "这批车总共差 10 张板，怎么头一天就差 20 张？"
+lookup = ["MRP", "物料需求计划表", "物料需求规划"]
+tool = "换一次交期"
+form = true
+subject = "inventory-control"
++++
+<article class="chapter-mrp"><div class="topic"><span class="n">16</span> 工具词条</div><h1>物料需求计划 <span class="abbr">MRP</span></h1><p class="deck" lang="en">Material requirements planning</p><div class="text"><p>假设你在一家料车厂管采购。今天是 6 月 7 日。厂里接了 250 辆料车的订单，约好 6 月 18 日交车。车间算过，这批车要用 50 张板。仓库能拨给你 10 张，供货商甲已经接了你 30 张的订单。还差 10 张。</p>
+<p>你正准备向乙补订这 10 张，生产主管过来问你。“甲那车板要是晚来两天，光是头一批就缺 20 张。乙来得及送吗？”</p>
+<p id="def" class="def"><strong>物料需求计划</strong>（Material Requirements Planning，简称 MRP）从生产安排和<a href="/zh/operations/bom/">物料清单</a>算出哪天要用哪些料、各用多少。逐期扣掉可用的存货和能赶上的来货，就知道还缺多少，可以据此安排采购、生产，或调整原有的订单。&#8288;<sup id="hit-甲-1"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup></p>
+<h2>两批开料</h2>
+<p>你和主管翻开车间的排班表。这 250 辆车分两批做，第一批 150 辆，6 月 10 日开料，第二批 100 辆，12 日开料。两天都是早上九点领板。</p>
+<p>一辆车要一块底板和两块侧板。底板组和侧板组用同一种板材，各领整板，分开裁。一张整板能出 10 块底板，或是 20 块侧板。<span id="detail-1" class="more">假设仓里没有做好的底板和侧板，也没有合适的余料。每批开工时一次把板领齐。车间已经核过人手、机器和装配时间，按这两天开料来得及交车。&#8288;<sup id="hit-甲-2"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup></span><button type="button" class="extra" data-word="开料安排" aria-expanded="false" aria-controls="detail-1" hidden>开料安排</button></p>
+<figure class="in-fig cut-list">
+      <figcaption>两批车的开料日</figcaption>
+      <div class="cut-dates"><div class="cutting-day">
+        <div class="cut-day"><span>6 月 10 日</span><strong>150 辆</strong></div>
+        <div class="cut-fork"><div>底板 150 块<span>150 ÷ 10</span><b>15 张</b></div>
+          <div>侧板 300 块<span>300 ÷ 20</span><b>15 张</b></div></div>
+        <div class="cut-sum">两组合领 <b>30 张</b></div></div><div class="cutting-day">
+        <div class="cut-day"><span>6 月 12 日</span><strong>100 辆</strong></div>
+        <div class="cut-fork"><div>底板 100 块<span>100 ÷ 10</span><b>10 张</b></div>
+          <div>侧板 200 块<span>200 ÷ 20</span><b>10 张</b></div></div>
+        <div class="cut-sum">两组合领 <b>20 张</b></div></div></div>
+      <div class="in-caption">同一种板，两组分开裁。上面按整张算。</div></figure>
+<p>合起来确实是 50 张。可要答复主管，得先查清 10 日早上九点以前，仓库有多少张能交给车间。</p>
+<h2>甲的 30 张板</h2>
+<p>先看甲原来答应的交期。按厂里安排，甲这 30 张板在 10 日早上九点前能验完，赶得上头一批。加上仓里的 10 张，就有 40 张。头一批领走 30 张，留下的 10 张可以接着给第二批用。第二批要领 20 张，我们少的那 10 张到 12 日早上才用得着。</p>
+<p>乙按张卖。从下单到厂里验完能发料，得提前两天安排。比如要赶上 12 日早上领料，得让乙在 10 日中午前接下订单。<span id="detail-2" class="more">这几天双方都上班。乙中午前接单，第二天送到，厂里当天验完，第三天早上九点能领。此例按缺口补货，不另留<a href="/zh/operations/reorder/">安全库存</a>。</span><button type="button" class="extra" data-word="提前两天" aria-expanded="false" aria-controls="detail-2" hidden>提前两天</button></p>
+<p>甲要是晚两天，30 张板到 12 日早上才能领，这回要向乙订几张，最迟得让他哪天接单？</p>
+<figure id="tool" class="in-fig mrp" data-inventory="mrp">
+      <figcaption>甲的 30 张板什么时候可领</figcaption>
+      <div class="in-instruct">6 月　单位　张</div>
+      <div class="in-live"><div class="in-picks" role="group" aria-label="甲的三十张什么时候可领"><button type="button" data-option="asplanned" aria-pressed="true" aria-controls="mrp-view">10 日可领</button><button type="button" data-option="late" aria-pressed="false" aria-controls="mrp-view">12 日可领</button><button type="button" data-option="twice" aria-pressed="false" aria-controls="mrp-view">分两趟送</button></div></div>
+      <div class="in-live" id="mrp-view" aria-live="polite" aria-atomic="true">
+        <table aria-label="补货计划，先看十日，再看十二日"><thead><tr><th scope="col">板材</th><th scope="col">10 日</th><th scope="col">12 日</th></tr></thead><tbody><tr class="plan-carry"><th scope="row">期初可用</th><td data-iv="carry1">10</td><td data-iv="carry2">10</td></tr><tr class="plan-old"><th scope="row">已向甲订购</th><td data-iv="old1">30</td><td data-iv="old2">0</td></tr><tr class="plan-need"><th scope="row">车间要领</th><td data-iv="need1">30</td><td data-iv="need2">20</td></tr><tr class="plan-new"><th scope="row">拟向乙补订</th><td data-iv="new1">0</td><td data-iv="new2">10</td></tr><tr class="plan-rest"><th scope="row">领完预计剩</th><td data-iv="rest1">10</td><td data-iv="rest2">0</td></tr></tbody></table>
+        <div class="eta"><b data-iv="piece">补 10 张供 12 日领</b><span data-iv="by">乙要在 10 日中午前接单。</span></div>
+      </div>
+      <div class="in-static">
+        <table aria-label="甲的三种送法和拟向乙补订的数量"><thead><tr><th>甲可领</th><th>领料日</th><th>期初</th><th>已向甲订</th><th>要领</th><th>拟向乙订</th><th>余量</th></tr></thead>
+        <tbody><tr><th rowspan="2" scope="rowgroup">10 日</th><td>10 日</td><td>10</td><td>30</td><td>30</td><td>0</td><td>10</td></tr><tr><td>12 日</td><td>10</td><td>0</td><td>20</td><td>10</td><td>0</td></tr></tbody><tbody><tr><th rowspan="2" scope="rowgroup">12 日</th><td>10 日</td><td>10</td><td>0</td><td>30</td><td>20</td><td>0</td></tr><tr><td>12 日</td><td>0</td><td>30</td><td>20</td><td>0</td><td>10</td></tr></tbody><tbody><tr><th rowspan="2" scope="rowgroup">分两趟</th><td>10 日</td><td>10</td><td>10</td><td>30</td><td>10</td><td>0</td></tr><tr><td>12 日</td><td>0</td><td>20</td><td>20</td><td>0</td><td>0</td></tr></tbody></table>
+        <div>乙要提前两天在中午前接单。10 日领，8 日接单。12 日领，10 日接单。</div>
+      </div>
+      <div class="in-caption">表中的日期按早上九点能领料算。给乙的订单还没发，预计结余按乙能如期交货计算。</div>
+      </figure>
+<p><span class="when-live">选“12 日可领”。</span><span class="when-static">假如甲的板到 12 日才能领，</span>10 日早上车间要领 30 张，你能指望的只有仓里的 10 张。缺的 20 张都要找乙买，得让乙在 8 日中午前接单。</p>
+<p>等到 12 日，甲的 30 张全到了，第二批只用 20 张，仓里就多了 10 张。<span id="detail-3" class="more">每批要领的张数叫毛需求。用上批留下的板和这一批赶得上的来货抵过以后，仍缺的数量叫净需求。这里甲已经接单，算预计到货。乙那一栏是打算新订的数量，乙还没接到单。&#8288;<sup id="hit-乙-1"><a href="#ref-乙" aria-label="出处乙">[乙]</a></sup></span><button type="button" class="extra" data-word="计划表上的名称" aria-expanded="false" aria-controls="detail-3" hidden>计划表上的名称</button></p>
+<aside class="formcard noprint" id="blank" aria-label="物料需求计划表样张">
+    <h2>物料需求计划表样张</h2><p>一张表只排一种料。每行一个领料日，先记原单来货，再填计划新补的数量和供货商接单的最迟时间。</p>
+    <div class="formactions">
+    <a class="out" href="/zh/operations/mrp-paper/" target="_blank" rel="noopener">看空白样张</a>
+    <button type="button" data-copy hidden>复制空白文本</button>
+    <button type="button" data-file="物料需求计划表" hidden>存为文本</button>
+    </div>
+    <textarea hidden aria-label="物料需求计划表空白样张" readonly rows="8">物料需求计划表
+计划日期		编制人
+料号及版本		品名与规格		单位
+工单或批次		用量依据
+起初可用		供货与验收要几天
+起订量或订货倍数		留作安全库存
+按能领到料的日期排
+领料时间按仓库能发料的时刻记。上行的预计余量接到下行的期初，别在来货里再算一次。
+供货商接单并确认交期后，下一次排计划改填已订来货，原计划新补数一并撤下。
+领料时间	期初	已订来货	要领	净需求	计划新补	预计余量	最迟接单时间	单号与备注</textarea>
+    <span role="status"></span></aside>
+<h2>拆一车货</h2>
+<p>今天还是 7 日，给乙的<a href="/zh/operations/po/">采购订单</a>还没发出去。你可以先问问甲。“要是三十张一起送赶不上，能不能先匀十张给我，照原来的时间送？”</p>
+<p><span class="when-live">选“分两趟送”。</span><span class="when-static"></span>假如甲答应，10 日早上，仓里的 10 张加上甲先送的 10 张，还缺 10 张。这回只要让乙在 8 日中午前接下 10 张的订单。12 日，甲余下的 20 张刚好够第二批用。</p>
+<p>这么一拆，跟原来甲能按时交齐时比，向乙买的还是 10 张，乙接单的期限却从 10 日中午提到了 8 日中午。<span id="detail-4" class="more">有的系统会建议把原订单提前、推后或改量。&#8288;<sup id="hit-丙-1"><a href="#ref-丙" aria-label="出处丙">[丙]</a></sup>甲同意分送，就在原单上写清两趟各送多少、什么时候送到，请甲确认。乙接下这 10 张以后，下次排计划时就把它们转到已订的来货里，原先打算新补的 10 张同时划掉。</span><button type="button" class="extra" data-word="改哪一张单" aria-expanded="false" aria-controls="detail-4" hidden>改哪一张单</button></p>
+<p>分两趟送，甲会不会多收运费？要收多少？要是甲整车推迟到 12 日才可领，你就得先向乙补订 20 张。到 12 日领完第二批的料，仓里多出的 10 张，下批车用得上吗？</p></div><section class="ref" id="sources"><h2>出处</h2><ol><li id="ref-甲"><a class="back" href="#hit-甲-1" aria-label="返回正文甲">[甲]</a><span><a target="_blank" rel="noreferrer noopener" href="https://docs.oracle.com/cd/E18727_01/doc.121/e15188/T478564T478850.htm">Oracle《MRP User’s Guide》</a>，见 Overview of Material Requirements Planning 和能力校核。料车厂 6 月的订单、生产安排和交期是另设的教学例子。</span></li><li id="ref-乙"><a class="back" href="#hit-乙-1" aria-label="返回正文乙">[乙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://docs.oracle.com/cd/A60725_05/html/comnls/us/mrp/explex.htm">Oracle《Gross to Net Explosion Example》</a>，见按期把现存、预计到货与用量相抵，倒排提前期的例子。</span></li><li id="ref-丙"><a class="back" href="#hit-丙-1" aria-label="返回正文丙">[丙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/zh-cn/dynamics365/supply-chain/master-planning/action-messages">Microsoft《行动消息》</a>，见建议更改订单日期与数量。</span></li></ol></section></article>

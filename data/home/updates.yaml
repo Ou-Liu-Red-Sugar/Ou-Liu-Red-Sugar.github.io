@@ -1,5 +1,9 @@
 # Public changes, dated by publication on this site (UTC+8). Keep personal
 # details, tooling, styling changes and private drafts out of the digest.
+- date: "2026-12-30"
+  path: operations/
+  zh: 企业经营研究室首册 · 从需求到库存管理
+  en: Business operations · From demand to inventory
 - date: "2026-12-25"
   path: notes/from-the-trace/
   zh: 从线性代数的迹出发

@@ -1,0 +1,84 @@
++++
+title = "可用库存"
+part = "entry"
+weight = 4
+english = "Available physical inventory"
+description = "仓里有 100 张板材，新来的订单能用几张？"
+summary = "仓里有 100 张板材，新来的订单能用几张？"
+lookup = ["现有可用量", "库存可用量", "available inventory"]
+tool = "打开试算图"
+form = false
+subject = "purchasing-operations"
++++
+<article class="chapter-stock"><div class="topic"><span class="n">03</span> 工具词条</div><h1>可用库存</h1><p class="deck" lang="en">Available physical inventory</p><div class="text"><p>假设厂里接了笔订单，要做一批料车。车间明早九点要领 50 张板。今天上午，你拿着料号去问仓管员，“这种板仓里还有多少？”</p>
+<p>“一百张。现在能给你这单留二十张。”</p>
+<p>你到货架前一看，整整一百张，料号都对。师傅指着头两摞说，“这三十张给甲单留着，那五十张给乙单留着。”车间还没来领，那 80 张板就已经有了去处。仓库管这叫<strong>预留</strong>。</p>
+<p id="def" class="def">这里说的<strong>可用库存</strong>，是这间仓库现有的货里，按眼下的安排还能分给新订单的数量。<span id="detail-1" class="more">例如，在 Microsoft 的库存表上，从实物库存里扣掉实物预留，剩下的就是“实际可用”。“可用合计”还要算进订货和出货的安排。货还在路上也可以先留给某一单，没到就领不了。&#8288;<sup id="hit-甲-1"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup></span><button type="button" class="extra" data-word="库存表里的名称" aria-expanded="false" aria-controls="detail-1" hidden>库存表里的名称</button></p>
+<h2>甲单的板</h2>
+<p>这 100 张板都验过了。除去甲、乙两单的预留，就剩 20 张。师傅这会儿只是在报数。要是真把这 20 张全留给了你，下一位再来问，他就一张也分不出来了。</p>
+<p>图里是今天上午的情形。假如下午车间领走了甲单的 30 张板，我们这批料车还能用几张？</p>
+<figure class="bench" data-tool="stock" id="tool" aria-label="仓里的同一种板材">
+      <figcaption><span>仓里的同一种板材</span><small>设例</small><button disabled class="reset" type="button" title="回到本页原始设例">复原</button></figcaption>
+      <div class="row inputrow"><label class="quantity"><span>新单要用</span><span class="count">
+      <input disabled name="need" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" data-min="0" data-max="9999" value="50" autocomplete="off" aria-label="新单要用，单位张"><span>张</span></span></label><label class="quantity"><span>库内待验</span><span class="count">
+      <input disabled name="held" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]*" data-min="0" data-max="20" value="0" autocomplete="off" aria-label="库内待验，单位张"><span>张</span></span></label></div>
+      <div class="switch " role="group" aria-label="选择甲单的一种情况" data-set="state"><button disabled type="button" data-pick="hold" aria-pressed="true">甲还没领</button><button disabled type="button" data-pick="issued" aria-pressed="false">甲已领走</button><button disabled type="button" data-pick="pending" aria-pressed="false">撤单待核</button><button disabled type="button" data-pick="cancel" aria-pressed="false">解除预留</button></div>
+      <div class="inventory" data-result aria-live="polite">
+        <div class="row caption"><span>仓内实有 <b data-out="physical">100</b> 张</span><span>每小格 5 张</span></div>
+        <div class="shelf" aria-hidden="true">
+          <span class="issued" hidden>甲领走 30</span><i class="released" hidden></i><i class="a" style="width:30%"></i><i class="b" style="width:50%"></i><i class="q" style="width:0%"></i><i class="c" style="width:20%"></i>
+        </div>
+        <div class="keys">
+          <div><i class="a"></i>甲单留料 <b data-out="heldA">30</b></div>
+          <div><i class="b"></i>乙单留料 <b>50</b></div>
+          <div><i class="q"></i>待验 <b data-out="quarantine">0</b></div>
+          <div><i class="c"></i>现在可用 <b data-out="free">20</b></div>
+        </div>
+      </div>
+      <div class="arrival"><div class="inputrow row"><label class="quantity"><span>明早能用（待验）</span><span class="count">
+      <input disabled name="cleared" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]*" data-min="0" data-max="20" value="0" autocomplete="off" aria-label="明早能用（待验），单位张"><span>张</span></span></label><label class="quantity"><span>明早能用（在途）</span><span class="count">
+      <input disabled name="incoming" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" data-min="0" data-max="9999" value="0" autocomplete="off" aria-label="明早能用（在途），单位张"><span>张</span></span></label></div></div>
+      <div data-result aria-live="polite">
+        <div class="total"><span data-out="math">明早预计可用 20 张</span>
+          <span><small data-out="lackLabel">还缺</small> <span class="diff-size"> <b data-out="diff">30</b> 张</span></span></div>
+      </div>
+
+      <noscript><div class="bench-note">当前显示原始设例。启用 JavaScript 后可试算。</div></noscript>
+      <p class="fault" role="alert" hidden></p>
+      <div class="carried noprint" hidden>本图已带入上页的数量。点“复原”可和正文对照。</div>
+      <div class="bench-note">库内待验只填原先没预留、现在要等检验的板。下排只填明早九点前能放行、能给新单的数量。</div>
+      <div class="outbound noprint"><a data-pass="moq" href="/zh/operations/moq/">带缺口 30 张去问起订量</a></div></figure>
+<p><span class="when-live">“新单要用”填 50，“库内待验”和下排两栏都先填 0，选“甲已领走”。</span><span class="when-static"></span>师傅发出 30 张，同时把甲单的 30 张预留划掉。剩下的 70 张里，乙单还占 50 张。早上能给你的 20 张，下午一张也没少。</p>
+<p>要是车间还没来领，销售员就打来电话，说客户把甲单撤了呢？</p>
+<p>这家厂有个约定，客户撤了单，还得由生产主管确认车间停不停做。<span class="when-live">选“撤单待核”。</span><span class="when-static"></span>在等主管回话的这段工夫里，那 30 张板还给甲单留着。等主管确认停做，通知仓库解除预留，师傅才把甲单的预留划掉。<span class="when-live">再选“解除预留”。</span><span class="when-static"></span>这回仓库里没添一张板，我们要的 50 张却齐了。</p>
+<h2>换班</h2>
+<p>接到主管通知的是白班的师傅。等他下班了，接夜班的人怎么知道这 30 张板能不能动？</p>
+<p>有时，光是查个数就得费一番工夫。日本一家冲压厂原来主要靠家里人管，后来生意做大了，许多事交给员工办。厂里有约 200 种零件，早就用 Access 记订单和库存了。可那套程序在几台电脑上同时用起来不方便。车间里有人要查库存，还得停下手里的活儿，跑一趟办公室。&#8288;<sup id="hit-丙-1"><a href="#ref-丙" aria-label="出处丙">[丙]</a></sup></p>
+<p>厂里请了几家软件商来谈，把眼下的难处和想办的事讲给他们听，选了一家定做生产管理系统。据负责人回忆，后来客户问起库存，当场就能答复了。&#8288;<sup id="hit-丙-2"><a href="#ref-丙" aria-label="出处丙">[丙]</a></sup></p>
+<p>换作这家料车厂，我会请今晚接班的师傅照手头的记录查一查，甲单那 30 张板能发给别人了吗？他要是说还得打个电话，我想听听他会打给谁，问什么。</p>
+<p>“单子上还写着给甲单留 30 张。今天下午谁说能发给别人的？”要是主管已经点了头，夜班还得打电话问白班，我想先试试在留料单上补一行，记下谁同意放出多少张，几点办的。等下次换班，再请接班的师傅自己查一回，也问问白班忙起来顾不顾得上记。</p>
+<p>可要是生产主管还没拿定主意，夜班打电话问他“甲单那批货到底还做不做”，留料单上多添一行也帮不上这个忙。</p>
+<h2>明早领料</h2>
+<p>再从今天上午的 100 张板算起。假设到了下午，甲、乙两单都没撤，车间也还没来领料。余下的 20 张板还没分给谁。这时质检员通知仓库，先把这 20 张里的 5 张扣下来复检。采购员也来报信，有 30 张同样的板正在路上。</p>
+<p>眼下能给新单留的就剩 15 张。<span id="detail-2" class="more">假如要复检的 5 张全从乙单的 50 张里挑，算预留时就已经扣过了，剩下的 20 张仍然能用。要是乙单急用，得从这 20 张里另拨 5 张合格板补上，留给新单的才会少 5 张。&#8288;<sup id="hit-乙-1"><a href="#ref-乙" aria-label="出处乙">[乙]</a></sup></span><button type="button" class="extra" data-word="预留的板也要复检" aria-expanded="false" aria-controls="detail-2" hidden>预留的板也要复检</button></p>
+<p>质检员估计，从那 20 张里扣下来的 5 张板，明早九点前能验完放行。路上的 30 张呢？一问才知道，其中 10 张已留给别人。余下 20 张预计能赶在领料前到厂并通过验收，给这批料车用。</p>
+<p>我会请仓管员先把眼下能发的 15 张给这单留好，再跟他约好，另外两批板一放行就接着给这单留料。这样算下来，明早九点还缺几张？</p>
+<figure class="episode due-note" aria-label="料车新单明早九点领板，哪些板能按时用" id="morning">
+      <figcaption><span>明早九点要领 50 张板</span></figcaption>
+      <div class="band-tip">一格 5 张</div>
+      <div class="capacity" aria-hidden="true">
+        <span class="ready"></span><span class="inspected"></span><span class="truck"></span><span class="shortage"></span>
+      </div>
+      <div class="deadlines">
+        <div><i class="ready"></i>现在能发 15 张</div>
+        <div class="due-ask" id="due-time"><span class="when-live">勾选明早九点前能放行的板</span><span class="when-static">预计明早九点前能放行</span></div>
+        <label><i class="inspected"></i>待验的 5 张<input disabled type="checkbox" aria-describedby="due-time" checked data-clock="inspected"></label>
+        <label><i class="truck"></i>在途的 20 张<input disabled type="checkbox" aria-describedby="due-time" checked data-clock="truck"></label>
+      </div>
+      <div class="due-sum" aria-live="polite"><span>预计能发 <b data-estimate>40</b> 张</span><span>还缺 <b data-shortage>10</b> 张</span></div>
+      <a class="late-ask noprint" data-due-next href="/zh/operations/moq/?need=10#tool">带缺口 10 张去问起订量</a>
+    </figure>
+<p>两批板都按时放行，明早就能凑到 40 张，还得另找 10 张。<span class="when-live">再试试每次只勾一项，看还缺几张。</span><span class="when-static"></span></p>
+<p>要是只有复检拖到明天下午，明早得另找 15 张。要是复检赶得上，运板的车却赶不上，就得另找 30 张。</p>
+<p>我今天就会先问仓库，明早九点领料，板最迟几点得送到才来得及验收？再拿着这个时间问供应商，“这种板的<a href="/zh/operations/moq/">起订量</a>是多少？十张的单子您接吗？能按时送到吗？要是还得加五张，能一起送来吗？最晚什么时候得告诉您？”</p>
+<p>要是今晚就得定下数量，复检却要等到明早才有结果，等验完再加那 5 张就来不及了。</p></div><section class="ref" id="sources"><h2>出处</h2><ol><li id="ref-甲"><a class="back" href="#hit-甲-1" aria-label="返回正文甲">[甲]</a><span><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/zh-cn/dynamics365/supply-chain/inventory/inventory-on-hand-list">Microsoft《现有库存列表》</a>，对照“实际可用”“订单预留”和“可用合计”。另见<a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/zh-cn/dynamics365/supply-chain/inventory/reserve-inventory-quantities">《预留库存数量》</a>，预留的对象也可能是尚未收到的货。</span></li><li id="ref-乙"><a class="back" href="#hit-乙-1" aria-label="返回正文乙">[乙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/zh-cn/dynamics365/supply-chain/inventory/inventory-blocking">Microsoft《库存锁定》</a>，见“通过创建质检订单锁定物料”。抽多少张送检和暂时扣住多少张，数目可能不同。第一幅图的“库内待验”只填仓库里原先没预留、现在因待验不能发的张数。“明早能用（待验）”从这些板里算，“明早能用（在途）”从路上的板里算。两栏都只填预计能在明早九点前放行、能给新单用的张数。拿乙单的板复检是另设的情形。</span></li><li id="ref-丙"><a class="back" href="#hit-丙-1" aria-label="返回正文丙">[丙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://digiwith.smrj.go.jp/cocoapp/case/c0jrhq00000005yf.html">日本中小企业基盘整备机构的冲压厂访谈</a>，搜“Microsoft Access”“家族中心”“即答”。夜班交接的办法是给料车厂的设想。</span></li></ol></section></article>

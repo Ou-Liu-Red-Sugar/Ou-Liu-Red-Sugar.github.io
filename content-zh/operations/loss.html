@@ -1,0 +1,86 @@
++++
+title = "缺货登记"
+part = "entry"
+weight = 2
+english = "Stockout log"
+description = "顾客下午回来买，上午的缺货还算不算？"
+summary = "顾客下午回来买，上午的缺货还算不算？"
+lookup = ["缺货便条", "缺货记录", "缺货登记表", "缺货日志", "stockout"]
+tool = "试记一笔"
+form = true
+subject = "purchasing-operations"
++++
+<article class="chapter-loss"><div class="topic"><span class="n">01</span> 工具词条</div><h1>缺货登记</h1><p class="deck" lang="en">Stockout log</p><div class="text"><p>假设你在一家五金店看柜台。上午九点，一位师傅买走了店里最后一只 B-17 轴承。十点，又来一位师傅，也要买一只 B-17。你会把几点写在缺货便条上？</p>
+<p>我会写十点。九点那位师傅拿到了他要的轴承。架子空了，可以提醒我补货。到了十点，第二位师傅要的那一只，我就拿不出来了。</p>
+<p id="def" class="def"><strong>缺货登记</strong>记的是顾客来买时，店里因现货不足没能当场交给他的那部分货。后来有没有买到，在哪儿买的，知道了就补在原来那一笔上。</p>
+<p>比如有人要买五只，店里只有三只，三只都给了他。便条上“要买”填五，“当场交了”填三，“当时缺”填二。假如顾客只问了一句“这个多少钱”，还不知道他要不要买、要买几只，我会先记作问价。<span id="detail-1" class="more">一家经销商软件公司还举过一个例子。顾客把轮胎拿到柜台，问能不能照别家网上的价钱卖。店员无权答应，顾客走了。店里丢了这笔生意，轮胎倒是有货。&#8288;<sup id="hit-乙-1"><a href="#ref-乙" aria-label="出处乙">[乙]</a></sup></span><button type="button" class="extra" data-word="问价和丢单" aria-expanded="false" aria-controls="detail-1" hidden>问价和丢单</button></p>
+<h2>下午来取</h2>
+<p>十点那位师傅还在柜台前。我会先问问他最迟什么时候要用这只轴承，下午到货还来不来得及。</p>
+<p>假定他下午五点收工，收工前拿到就行。我们约好下午给他留一只。我把写好的缺货便条留在柜台，另拿张纸写上便条的编号 <span style="white-space:nowrap">Q-08</span>，交给师傅，请他回来时给店员看一眼。</p>
+<p>下午货到了，柜台上也换了人。师傅拿出纸条，接班的店员按 <span style="white-space:nowrap">Q-08</span> 找到上午那张便条，和他核对了型号、数量。店员把轴承交给师傅，开好售货单，又在便条上添了几笔。</p>
+<figure class="episode counter-slip" aria-label="轴承缺货便条，上午登记与下午补记">
+       <figcaption><span>缺货便条</span><small>设例</small></figcaption>
+       <div class="paper-facts">
+         <div class="slip-top"><b>编号　Q-08</b><span>轴承　B-17</span></div>
+         <div class="slip-row"><b>上午十点</b><span>要买 1 只，当场交了 0 只，<strong>当时缺 1 只</strong>。<br>下午五点前要用，约好下午<span style="white-space:nowrap">回来取。</span></span></div>
+         <div class="slip-row"><b>下午补记</b><span>本店下午两点交了 1 只。<br>售货单号　<strong>S-32</strong></span></div>
+       </div>
+    </figure>
+<p>师傅已经拿到轴承了，“当时缺”那一栏要不要改成零？我会留着原来的“1 只”。月底想知道有几只 B-17 没能当场交给顾客，我就找出这个月 B-17 的缺货便条，把这一栏的数加起来。要是改成零，这一只就漏算了。</p>
+<p>不过，打烊时要算今天两位师傅一共要买几只，便条上这一只可不能再往销量里加了。照着 <span style="white-space:nowrap">S-32</span> 找一找，下午的售货单上已经有它了。两位师傅一共要买两只，店里也卖了两只。&#8288;<sup id="hit-甲-1"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup></p>
+<p>如果只查到下午卖过一只 B-17，拿不准这只是不是补给十点那位师傅的呢？那就先在便条上勾“还不清楚”。“没买”留给师傅自己说不买了的情形。</p>
+<h2>取货的工夫</h2>
+<p>我们回到上午十点。第二位师傅还在柜台前，这回他上午就得拿到轴承，好回去开工。假如隔壁店恰好有货，师傅可以自己去买。店里要是有人替我看柜台，我也可以跟隔壁商量，调一只来卖给他。</p>
+<figure class="bench" data-tool="loss" id="tool" aria-label="两位师傅来买轴承">
+      <figcaption><span>两位师傅来买轴承</span><small>设例</small><button disabled class="reset" type="button" title="回到本页原始设例">复原</button></figcaption>
+
+        <div class="slip">
+          <div><svg class="bearing" viewBox="0 0 118 118" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(59 59)"><circle r="53" fill="#d5e0d4" stroke="#114e41" stroke-width="1.3"/><circle r="47" fill="#faf8ee" stroke="#114e41" stroke-width="1.3"/><circle r="44" fill="#144c41" stroke="#114e41" stroke-width="1.3"/><circle r="28" fill="#f6f4e7" stroke="#114e41" stroke-width="1.3"/><circle r="24" fill="#abbdac" stroke="#114e41" stroke-width="1.3"/><circle r="18" fill="#faf8ee" stroke="#114e41" stroke-width="1.3"/><circle cx="36.0" cy="0.0" r="7.6" fill="#f2edd9" stroke="#092f2a"/><path d="M31.7 0.0a4.3 4.3 0 0 1 4.3-4.3" stroke="white" stroke-width="1.9" fill="none"/><circle cx="31.18" cy="18.0" r="7.6" fill="#f2edd9" stroke="#092f2a"/><path d="M26.88 18.0a4.3 4.3 0 0 1 4.3-4.3" stroke="white" stroke-width="1.9" fill="none"/><circle cx="18.0" cy="31.18" r="7.6" fill="#f2edd9" stroke="#092f2a"/><path d="M13.7 31.18a4.3 4.3 0 0 1 4.3-4.3" stroke="white" stroke-width="1.9" fill="none"/><circle cx="0.0" cy="36.0" r="7.6" fill="#f2edd9" stroke="#092f2a"/><path d="M-4.3 36.0a4.3 4.3 0 0 1 4.3-4.3" stroke="white" stroke-width="1.9" fill="none"/><circle cx="-18.0" cy="31.18" r="7.6" fill="#f2edd9" stroke="#092f2a"/><path d="M-22.3 31.18a4.3 4.3 0 0 1 4.3-4.3" stroke="white" stroke-width="1.9" fill="none"/><circle cx="-31.18" cy="18.0" r="7.6" fill="#f2edd9" stroke="#092f2a"/><path d="M-35.48 18.0a4.3 4.3 0 0 1 4.3-4.3" stroke="white" stroke-width="1.9" fill="none"/><circle cx="-36.0" cy="0.0" r="7.6" fill="#f2edd9" stroke="#092f2a"/><path d="M-40.3 0.0a4.3 4.3 0 0 1 4.3-4.3" stroke="white" stroke-width="1.9" fill="none"/><circle cx="-31.18" cy="-18.0" r="7.6" fill="#f2edd9" stroke="#092f2a"/><path d="M-35.48 -18.0a4.3 4.3 0 0 1 4.3-4.3" stroke="white" stroke-width="1.9" fill="none"/><circle cx="-18.0" cy="-31.18" r="7.6" fill="#f2edd9" stroke="#092f2a"/><path d="M-22.3 -31.18a4.3 4.3 0 0 1 4.3-4.3" stroke="white" stroke-width="1.9" fill="none"/><circle cx="-0.0" cy="-36.0" r="7.6" fill="#f2edd9" stroke="#092f2a"/><path d="M-4.3 -36.0a4.3 4.3 0 0 1 4.3-4.3" stroke="white" stroke-width="1.9" fill="none"/><circle cx="18.0" cy="-31.18" r="7.6" fill="#f2edd9" stroke="#092f2a"/><path d="M13.7 -31.18a4.3 4.3 0 0 1 4.3-4.3" stroke="white" stroke-width="1.9" fill="none"/><circle cx="31.18" cy="-18.0" r="7.6" fill="#f2edd9" stroke="#092f2a"/><path d="M26.88 -18.0a4.3 4.3 0 0 1 4.3-4.3" stroke="white" stroke-width="1.9" fill="none"/></g></svg></div>
+          <div class="counter">
+            <div><span>9 点</span><span>第一位买走最后一只。</span></div>
+            <div><span>10 点</span><span>第二位也要一只，没现货。</span></div>
+          </div>
+        </div>
+        <div class="switch multi" role="group" aria-label="第二位师傅后来怎样了" data-set="ending"><button disabled type="button" data-pick="open" aria-pressed="true">还没决定</button><button disabled type="button" data-pick="return" aria-pressed="false">下午回来买</button><button disabled type="button" data-pick="bring" aria-pressed="false">本店调来卖</button><button disabled type="button" data-pick="refer" aria-pressed="false">去邻店买</button><button disabled type="button" data-pick="pass" aria-pressed="false">没买</button></div>
+        <div class="slip-status" data-result aria-live="polite">
+          <div class="ticket-state"><strong>第二位</strong><span data-out="outcome">上午十点，师傅还在柜台前。</span></div>
+          <div class="ticket-sums">
+            <div>两人共要<b>2 只</b></div><div>十点缺货<b>1 只</b></div><div><span data-out="salesLabel">本店已卖</span><b data-out="sold">1 只</b></div>
+          </div>
+        </div>
+        <div class="print-loss"><div>两人共要 2 只，十点缺 1 只。</div>
+        <div>下午回来买，或本店调来卖　<strong>本店共卖 2 只</strong></div>
+        <div>去邻店买，或不买了　<strong>本店共卖 1 只</strong></div>
+        <div>还没决定　<strong>本店已卖 1 只，第二笔待定</strong></div></div>
+
+      <noscript><div class="bench-note">当前显示原始设例。启用 JavaScript 后可试算。</div></noscript>
+      <p class="fault" role="alert" hidden></p>
+      <div class="carried noprint" hidden>本图已带入上页的数量。点“复原”可和正文对照。</div>
+      <div class="bench-note">选择第二位师傅后来的去向，看看哪些数变了。</div>
+      </figure>
+<p>选“去邻店买”，我们这一天只卖出九点那一只。再把先前的“下午回来买”和这回的“本店调来卖”比一比。光看本店当天的销量，分不出哪回是师傅多跑了一趟，哪回是我搁下柜台的活儿去取了货。</p>
+<p>美国汽车经销商协会有份白皮书提到，有的店为了少记一笔“丢单”，把车留在修理间，等订的配件送来。&#8288;<sup id="hit-甲-2"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup> 假如我按缺货便条的张数考评店员，谁交得少就夸谁。店员也许会想，反正轴承下午已经卖出去了，上午那张 <span style="white-space:nowrap">Q-08</span> 还留着干什么？这么一来，我手上少了一张便条，师傅可没少跑那一趟。</p>
+<p>月底我会把这个月缺过 B-17 的便条挑出来，对照着看两个时间。顾客说最迟几点要用？我们几点把货交给了他？同样是下午来取，一位说收工前拿到就行，另一位却可能告诉我们，他的机器已经停了半天。</p>
+<p>要是大伙儿都等得及，隔壁还有车顺路送来，我就乐得照旧调货。要是顾客常常等到误工，或是店员老得跑出去取货，我愿意试着多备一只。下个月再翻翻便条，问问店员，还有几回没能按时交货？为这款轴承，专程出门跑了几趟？</p>
+<aside class="formcard noprint" id="blank" aria-label="缺货便条样张">
+    <h2>缺货便条样张</h2><p>忙时先记时间、型号和当时缺多少。顾客后来买到了，补在“后来”一栏。</p>
+    <div class="formactions">
+    <a class="out" href="/zh/operations/loss-paper/" target="_blank" rel="noopener">看空白样张</a>
+    <button type="button" data-copy hidden>复制空白文本</button>
+    <button type="button" data-file="缺货便条" hidden>存为文本</button>
+    </div>
+    <textarea hidden aria-label="缺货便条空白样张" readonly rows="8">缺货便条
+编号 ______　日期 ________　经手人 ______
+
+第一次来问
+时间 ______　品名、规格或料号 _______________
+要买 ____　当场交了 ____　当时缺 ____　单位 ____
+顾客最晚何时要用 _________　□ 没问到　本店报价 _______
+本店能交货的时间 _______　顾客的答复 _____________
+
+后来
+补记时间 ______　补记人 _____　后来本店交了 ______
+售货单号 ______　本店交货时间 _______　货从哪里来 ________
+顾客后来在哪儿买到 _______________　□ 没买　□ 还不清楚
+去取货的人 _______　来回 _____ 分钟　另付费用 _____ 元</textarea>
+    <span role="status"></span></aside></div><section class="ref" id="sources"><h2>出处</h2><ol><li id="ref-甲"><a class="back" href="#hit-甲-1" aria-label="返回正文甲">[甲]</a><span><a target="_blank" rel="noreferrer noopener" href="https://www.nada.org/media/2403/download?inline=#page=8">美国汽车经销商协会配件库存白皮书</a>，印刷页 6。左栏列出临时购件的工夫和费用，右栏谈重复计算与留车等件。</span></li><li id="ref-乙"><a class="back" href="#hit-乙-1" aria-label="返回正文乙">[乙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://help.dx1app.com/support/solutions/articles/35000209882-lost-parts-sales">经销商软件的配件登记示例</a>，2022 年 11 月。电话问价和轮胎比价见文首的举例。</span></li></ol></section></article>

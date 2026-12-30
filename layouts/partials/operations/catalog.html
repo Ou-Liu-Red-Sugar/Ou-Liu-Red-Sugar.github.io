@@ -1,0 +1,26 @@
+{{- /* The reader has one Chinese text and an English index. It shares the
+       Wiki directory, but examples, blank forms and the essay are not terms. */ -}}
+{{- $book := (index .Sites 0).GetPage "/operations" -}}
+{{- $chapters := where $book.RegularPages.ByWeight "Params.part" "in" (slice "note" "entry") -}}
+{{- $terms := dict -}}
+{{- $fields := site.Data.anima.index.fields -}}
+{{- range slice (dict "key" "purchasing-operations" "anchor" "tools" "zh" "需求与采购" "en" "Demand and purchasing") (dict "key" "inventory-control" "anchor" "inventory" "zh" "库存管理" "en" "Inventory management") -}}
+  {{- $subject := . -}}
+  {{- $items := slice -}}
+  {{- range where $chapters "Params.subject" .key -}}
+    {{- $key := print "operations-" .File.ContentBaseName -}}
+    {{- $items = $items | append $key -}}
+    {{- $names := dict "zh" .Title "en" .Params.english -}}
+    {{- $term := dict "title" $names "aliases" .Params.lookup "url" .RelPermalink "cat" $subject.key "domain" "business" -}}
+    {{- $terms = merge $terms (dict $key $term) -}}
+  {{- end -}}
+  {{- $fields = $fields | append (dict "key" .key "title" . "readerAnchor" .anchor "domain" "business" "items" $items) -}}
+{{- end -}}
+{{- $all := site.Data.anima.index -}}
+{{- /* Include any independently edited Wiki entries in the same domain. */ -}}
+{{- $domains := where $all.domains "key" "ne" "business" -}}
+{{- $count := len $terms -}}
+{{- range where $all.domains "key" "business" }}{{ $count = add $count .count }}{{ end -}}
+{{- $label := dict "zh" "企业经营与管理" "en" "Business and management" -}}
+{{- $domains = $domains | append (dict "key" "business" "title" $label "count" $count) -}}
+{{- return (dict "chapters" $chapters "terms" $terms "domains" $domains "fields" $fields "total" (add (len site.Data.anima.terms) (len $terms))) -}}

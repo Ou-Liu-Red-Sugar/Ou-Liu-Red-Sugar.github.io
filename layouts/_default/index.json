@@ -4,6 +4,9 @@
 {{- range site.RegularPages -}}
   {{- if and (not .Params.searchHidden) (ne .Layout "archives") (ne .Layout "search") -}}
     {{- $record := dict "title" .Title "content" .Plain "permalink" .Permalink "summary" .Summary -}}
+    {{- if eq .Section "operations" -}}
+      {{- $record = merge $record (dict "wikiAliases" (.Params.lookup | append .Params.english)) -}}
+    {{- end -}}
     {{- with .Params.sense -}}
       {{- $term := index site.Data.anima.terms . -}}
       {{- $refs := index site.Data.anima.crosslinks.filters . -}}

@@ -26,6 +26,7 @@
           </a>
         </div>
       </details>
+      {{ $directory := partialCached "operations/catalog.html" . }}
       <div class="masthead-wiki">
         <a href="/{{ .Lang }}/wiki/"{{ if eq .Section "wiki" }} aria-current="page"{{ end }}>Wiki</a>
         <details class="masthead-dropdown wiki-dropdown" data-masthead-dropdown>
@@ -33,8 +34,8 @@
             {{ partial "notebook/icon.html" (dict "name" "chevron-down") }}
           </summary>
           <div class="masthead-dropdown-menu">
-            <a href="/{{ .Lang }}/wiki/"><span class="md-item-title">{{ if $zh }}全部词条{{ else }}All entries{{ end }}</span><span class="md-item-meta">{{ len site.Data.anima.terms }}</span></a>
-            {{ range site.Data.anima.index.domains }}
+            <a href="/{{ .Lang }}/wiki/"><span class="md-item-title">{{ if $zh }}全部词条{{ else }}All entries{{ end }}</span><span class="md-item-meta">{{ $directory.total }}</span></a>
+            {{ range $directory.domains }}
               <a href="/{{ $.Lang }}/wiki/?domain={{ .key }}"><span class="md-item-title">{{ index .title $.Lang }}</span><span class="md-item-meta">{{ .count }}</span></a>
             {{ end }}
             <button type="button" data-glossary-open aria-controls="w-glossary-dialog" aria-haspopup="dialog">

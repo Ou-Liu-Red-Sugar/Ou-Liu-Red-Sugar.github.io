@@ -1,0 +1,104 @@
++++
+title = "询价单"
+part = "entry"
+weight = 6
+english = "Request for quotation (RFQ)"
+description = "单价低的那家，这回要多付多少钱？"
+summary = "单价低的那家，这回要多付多少钱？"
+lookup = ["RFQ", "询价", "询价函"]
+tool = "打开试算图"
+form = true
+subject = "purchasing-operations"
++++
+<article class="chapter-rfq"><div class="topic"><span class="n">05</span> 工具词条</div><h1>询价单 <span class="abbr">RFQ</span></h1><p class="deck" lang="en">Request for quotation</p><div class="text"><p>“做料车的板还缺 30 张，5 月 16 日下午 4 点以前要送到一号仓。上回那张图改过了，这次照 P7 第 2 版买。”</p>
+<p>假设你接到车间这个电话，赶紧去问两家供货商，“这种板多少钱一张？”甲报 90 元，乙报 70 元。你把两个价钱写给老板看，他问，“让甲送到厂里，一共得付多少钱？换乙呢？”</p>
+<p>拿 30 乘单价就行吗？你还不知道乙肯不肯只卖 30 张，也没问运费怎么算。还有件事，刚才两家报的价，照的是哪一版图？</p>
+<p id="def" class="def"><strong>询价单</strong>（Request for Quotation，简称 RFQ）是买方发给供货商、请对方报价的单子。买方在上面写清要买什么、买多少、按什么条件交货和付款。供货商回给你的价钱、交货时间和其他条件，合在一起就是他的<strong>报价</strong>。&#8288;<sup id="hit-甲-1"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup></p>
+<p>我会把新图发给两家，各附一条这样的消息。</p>
+<p class="sample-mail">您好，按附件 P7 第 2 版的规格和验收要求，我们要买 30 张板。能在 5 月 16 日下午 4 点前一次送齐到我厂一号仓吗？希望到货付款。请报含税单价、运费和含税到厂总价。要是 30 张不够起订，请报最少得买几张、能否按期送齐、总共多少钱。要是多买几张总价反倒更低，也请列出来。改规格请另报。请于 5 月 10 日中午前回价，注明报价有效期。要按时送到，最迟什么时候得下单？下单另行确认。</p>
+<aside class="formcard noprint" id="blank" aria-label="询价单样张">
+    <h2>询价单样张</h2><p>一份样张问一种货。样件和量产件条件不同，可以分开询价。</p>
+    <div class="formactions">
+    <a class="out" href="/zh/operations/rfq-paper/" target="_blank" rel="noopener">看空白样张</a>
+    <button type="button" data-copy hidden>复制空白文本</button>
+    <button type="button" data-file="询价单" hidden>存为文本</button>
+    </div>
+    <textarea hidden aria-label="询价单空白样张" readonly rows="8">询价单
+编号 ______　日期 ________　请于 __________ 前回价
+
+这次要买的货
+询价方 __________　供货方 __________
+联系人 ______　回信方式 _______________
+品名及料号 ____________　图纸号及版次 _________
+材质、规格和包装 _______________　谁供料 ______
+验收要求及附件 ____________________
+这次需要 _________　单位 _____　用途　□ 打样　□ 量产
+希望到厂时间 __________　送达地点 ______________
+希望的付款条件 ___________　后续预计用量及期间 __________
+
+请供货方回复
+请报按期送齐的含税到厂总价。不够起订时，请报能供足的最少数量和总价。多买反而总价更低，或另有规格及付款条件，请另列。预计用量仅供估价，下单另行确认。
+可供规格 _________________　单位 _____
+起订量 ______　整单订货倍数 ______　品种或批次能否合计 _______
+每包数量 ______　能否拆包 ______　本次供货量 ______
+单价 ______　计价单位 ______　币种 _____　含税情况 ______
+包装费 _____　运费 _____　另收费项目及金额 _________
+本批到厂总价 __________　付款条件 ____________
+发货时间 ______　预计到厂时间 ______　报价有效至 ______
+要按期到厂，最迟何时下单 __________　需先确认的事项 _________
+样品最早到厂时间 _________　图纸、样品最迟确认时间 __________
+工装费、交期、归属及费用是否计入本批到厂总价 ____________
+与询价要求的差别 __________________
+报价人及联系方式 _______________　日期 ______</textarea>
+    <div class="quick" hidden>
+      <div class="formactions"><button type="button" data-draft aria-expanded="false" aria-controls="rfq-text">按缺口写一条短信</button>
+      <button type="button" data-short hidden>复制这条短信</button></div>
+      <div class="message" id="rfq-text" tabindex="-1" hidden></div></div><span role="status"></span></aside>
+<h2>两家的回价</h2>
+<p>假设两家看过 P7 第 2 版，都确认单价跟电话里说的一样，甲每张 90 元，乙每张 70 元。两家都肯照图供货，按时一次送齐，到货付款。报的都是含税价，除了运费，没有别的费用。</p>
+<p>甲按张卖，送一趟收 150 元。乙要 50 张才起订，每包 10 张，只卖整包，送一趟收 100 元。&#8288;<sup id="hit-乙-1"><a href="#ref-乙" aria-label="出处乙">[乙]</a></sup></p>
+<figure class="bench" data-tool="rfq" id="tool" aria-label="两家回价，送到同一处">
+      <figcaption><span>两家回价，送到同一处</span><small>设例</small><button disabled class="reset" type="button" title="回到本页原始设例">复原</button></figcaption>
+      <div class="row pickrow"><label class="quantity"><span>缺口</span><span class="count">
+      <input disabled name="need" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" data-min="0" data-max="9999" value="30" autocomplete="off" aria-label="缺口，单位张"><span>张</span></span></label>
+          <button disabled type="button" data-qty="50">试试缺 50 张</button></div>
+       <div class="offers" data-result aria-live="polite">
+          <div class="offer loose">
+          <div class="row"><span>甲 · 按张卖</span><strong><span data-out="looseTotal">2,850</span> 元</strong></div>
+          <div class="gauge"><div class="line"><i data-bar="loose" style="width:79.17%"></i></div></div>
+          <div class="row quote-info"><span data-out="looseDetail">30 张 × 90 元 ＋ 运费 150 元</span></div>
+        </div>
+          <div class="offer bundle">
+          <div class="row"><span>乙 · 50 张起</span><strong><span data-out="bundleTotal">3,600</span> 元</strong></div>
+          <div class="gauge"><div class="line"><i data-bar="bundle" style="width:100%"></i></div></div>
+          <div class="row quote-info"><span data-out="bundleDetail">50 张 × 70 元 ＋ 运费 100 元</span></div>
+        </div>
+          <div class="total"><span data-out="delta">乙多交 20 张</span>
+             <span><small data-out="diffLabel">选乙多付</small> <b data-out="difference">750</b> 元</span></div>
+       </div>
+
+      <noscript><div class="bench-note">当前显示原始设例。启用 JavaScript 后可试算。</div></noscript>
+      <p class="fault" role="alert" hidden></p>
+      <div class="carried noprint" hidden>本图已带入上页的数量。点“复原”可和正文对照。</div>
+      <div class="bench-note">乙每包 10 张，只卖整包。两家都按同一版图报价，含税，一次送齐，到货付款。</div>
+      </figure>
+<p><span class="when-live">跟着这笔买卖算，可以先点“复原”。</span><span class="when-static"></span>缺 30 张板，甲就送 30 张，乙最少得送 50 张。乙每张便宜 20 元，运费也便宜，这一趟若让乙送货，我们却得多付 750 元。仓库里也会多出 20 张板。多付了这笔钱，就算买亏了吗？</p>
+<p>假如这 30 张板还没订，厂里就接到一笔下个月交车的订单，正好还要 20 张同样的板。那 20 张也没订，仓库放得下。我会再问两家，能不能在 5 月 16 日下午 4 点前把 50 张板一次送齐，总共多少钱？</p>
+<p><span class="when-live">点“试试缺 50 张”。</span><span class="when-static"></span>假设单价和一趟的运费都不变，甲送 50 张，一共要付 4,650 元。乙还是送原来那 50 张，收 3,600 元。现在选乙，倒能少付 1,050 元。<span id="detail-1" class="more">要是向甲分两次买，这次先付 2,850 元，下个月再买 20 张，照原价付 1,950 元。两次合计 4,800 元，比向甲一次买齐多付了一趟运费。好处是第二笔钱能晚付一个月，板也不用提前存。</span><button type="button" class="extra" data-word="分两次买" aria-expanded="false" aria-controls="detail-1" hidden>分两次买</button></p>
+<p>可要是下个月的单子还在谈呢？我会把这 20 张写在询价单的“后续预计用量”里，“这次需要”那一栏仍旧填 30 张。问价时也说清楚，“下个月可能还要 20 张。单买眼下这 30 张，价钱还能便宜些吗？”</p>
+<h2>改图后的报价</h2>
+<p>采购员问价，供货商有时会反过来问，图纸上这儿能改吗？</p>
+<p>一家日本供货商讲过一笔调节螺钉的生意。机床厂拿这种螺钉来调机脚的高度。试做样机时，设计人员从网上买了几支。等到准备量产，采购员照网店的价格一算，买 700 支就超了预算。&#8288;<sup id="hit-丙-1"><a href="#ref-丙" aria-label="出处丙">[丙]</a></sup></p>
+<p>供货商拿到图纸，比了三种做法。单说螺钉头，先趁热锻成圆头，再把六个面切出来，外观好看些。这回 700 支可以凑成一批，供货商建议直接锻出六角头。这样就省了切出六个面的工夫。端面等部位照样加工，六个侧面则保留喷丸后的样子，能看出小丸粒打过的痕迹。&#8288;<sup id="hit-丙-2"><a href="#ref-丙" aria-label="出处丙">[丙]</a></sup></p>
+<p>机床厂的设计人员说，装上去不显眼，这样可以。采用这个办法，规格和图纸都得改。供货商先交了样件，机床厂拿来试做新机，没发现问题，才通知对方批量生产。&#8288;<sup id="hit-丙-3"><a href="#ref-丙" aria-label="出处丙">[丙]</a></sup><span id="detail-2" class="more">700 支是机床厂这次打算买的数量。试做一批要花多少钱，可以看看另一家厂怎么问。这家厂请供货商分别报试制和量产的单价。两次各要准备哪些模具等工装、花多少钱、用多长时间，也分开问。&#8288;<sup id="hit-丁-1"><a href="#ref-丁" aria-label="出处丁">[丁]</a></sup></span><button type="button" class="extra" data-word="试制和量产" aria-expanded="false" aria-controls="detail-2" hidden>试制和量产</button></p>
+<p>这家日本供货商还提到，后来机床厂告诉了他们预计一年的用量。他们把这个数转告生产厂，定价时也有了参考。&#8288;<sup id="hit-丙-4"><a href="#ref-丙" aria-label="出处丙">[丙]</a></sup></p>
+<h2>试样的时间</h2>
+<p>回到料车厂。下个月的单子还没定。假设甲除了照图报价，还说有另一种板便宜些，可以送块样板来试。我请他把按 P7 第 2 版报的价留着，新板另报一份。</p>
+<p>甲的报价到 5 月 20 日还有效。那我们就能等到试完再选吗？我先不请甲打样，问问时间来不来得及。“要是现在打样，样板最早哪天能到厂？我们要在 16 日下午 4 点前收齐这批板。要是换新板，最晚什么时候得把改好的图和订单给您？要是照 P7 第 2 版买，最晚什么时候得下单？”<span id="detail-3" class="more">有家做板材的供货商在条款里写明，报价一般有效六个月，另列日期的按所列日期办。至于报的生产周期，从报价那天算起，只在 14 天内有效。&#8288;<sup id="hit-戊-1"><a href="#ref-戊" aria-label="出处戊">[戊]</a></sup></span><button type="button" class="extra" data-word="两种期限" aria-expanded="false" aria-controls="detail-3" hidden>两种期限</button></p>
+<p>甲回了话。我又问车间，师傅说，上午收到样板，最快也得等到第二天中午才知道能不能换。</p>
+<figure class="episode trial" aria-label="五月的板材试样和下单时间">
+      <figcaption><span>两种板的下单期限</span><small>5 月 · 设例</small></figcaption>
+      <ol class="date-list"><li class="date-sample"><b>12 日上午</b><span>样板最早能送到厂里</span></li><li class="date-new"><b>12 日下午 4 点</b><span>换新板，甲最迟得收到新图和订单</span></li><li class="date-check"><b>13 日中午</b><span>车间最快能试出结果</span></li><li class="date-old"><b>14 日下午 4 点</b><span>用原板，甲最迟得收到订单</span></li><li class="date-due"><b>16 日下午 4 点</b><span>30 张板要在这以前送到一号仓</span></li></ol>
+    </figure>
+<p>就算 12 日上午拿到样板，最快也得等到 13 日中午才知道结果。可甲最迟 12 日下午 4 点就得收到新图和订单。我会告诉他，这批赶不上换板了，先不用打样。</p>
+<p>按 P7 第 2 版买，最迟 14 日下午 4 点下单还来得及。假设老板同意，我会赶在这以前给甲发订单。“这次按 P7 第 2 版订 30 张板，含税到厂共 2,850 元，货到付款。5 月 16 日下午 4 点前一次送齐到一号仓。请确认数量和到厂时间。”</p></div><section class="ref" id="sources"><h2>出处</h2><ol><li id="ref-甲"><a class="back" href="#hit-甲-1" aria-label="返回正文甲">[甲]</a><span><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/request-quotations">Microsoft《询价流程概览》</a>，开头介绍询价、回价、运费与后续采购单据。</span></li><li id="ref-乙"><a class="back" href="#hit-乙-1" aria-label="返回正文乙">[乙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://floridaprocurementhub.com/wp-content/uploads/2025/05/Cost-Comparison-Form.pdf">比价单样张</a>，表底单列送货费，再算合计。两家卖板的条件与往来全是设例。</span></li><li id="ref-丙"><a class="back" href="#hit-丙-1" aria-label="返回正文丙">[丙]</a><span><a target="_blank" rel="noreferrer noopener" href="https://www.ikekin.co.jp/case/5016/">一家日本供应商的调节螺钉案例</a>，搜“700本”“頭部側面”“サンプル”。经过来自供方，未见买方报价底单。</span></li><li id="ref-丁"><a class="back" href="#hit-丁-1" aria-label="返回正文丁">[丁]</a><span><a target="_blank" rel="noreferrer noopener" href="https://www.summitpolymers.com/wp-content/uploads/2023/08/Summit-Polymers-SRM-8-5-2023-Chinese.pdf#page=34">一家制造企业的供应商手册中文版</a>，PDF 第 34 页，表 6.8 下方的 Quotation Requirements 第 1 至 4 项。</span></li><li id="ref-戊"><a class="back" href="#hit-戊-1" aria-label="返回正文戊">[戊]</a><span><a target="_blank" rel="noreferrer noopener" href="https://conwed.com/wp-content/uploads/2023/03/Terms_Conditions_CD-IR-04_Rev_3.0.pdf">一家板材供应商的报价条款</a>，第 1–2 页的制造周期与报价期限。料车厂试样的日期和答复都是设例。</span></li></ol></section></article>

@@ -1,0 +1,54 @@
++++
+title = "共用料与专用料"
+part = "entry"
+weight = 12
+english = "Common and dedicated components"
+description = "两盒角码刚好够，上午发哪一盒，下午才有料用？"
+summary = "两盒角码刚好够，上午发哪一盒，下午才有料用？"
+lookup = ["通用料", "共用件", "专用件"]
+tool = "给两班分料"
+form = false
+subject = "inventory-control"
++++
+<article class="chapter-shared"><div class="topic"><span class="n">11</span> 工具词条</div><h1>共用料与专用料</h1><p class="deck" lang="en">Common and dedicated components</p><div class="text"><p>假设料车厂今天要装两批车，上午装 10 辆普通车，下午装 10 辆重载车。每辆车要用 4 只角码固定侧板。仓库里两种角码各有一盒，每盒 40 只。上午先发哪一盒，下午才有料用？</p>
+<h2>两盒角码</h2>
+<p>今天要装的两款车原来都用 K207。后来丙厂送来一款便宜些的角码，孔距和 K207 一样。假定工程师试过以后，只准普通车用它替换 K207，一只换一只。厂里就给它另编了个<a href="/zh/operations/item/">料号</a> K356，分盒存放。</p>
+<p>两批车各有一张工单。你翻开随单附的<a href="/zh/operations/bom/">物料清单</a>，找到“侧板角码”这一行。普通车那张清单上，K207 旁边还注明了可以换用哪种角码。</p>
+<figure class="in-fig samejob">
+    <figcaption>两张工单上的侧板角码</figcaption>
+    <div class="work-pair">
+      <div><header>普通车</header><strong>K207</strong><span>每辆 4 只</span>
+      <div class="permit">可换 K356<br>每辆 4 只</div></div>
+      <div><header>重载车</header><strong>K207</strong><span>每辆 4 只</span>
+      <div class="permit strict">只准用 K207</div></div>
+    </div></figure>
+<p id="def" class="def">在所比较的几种产品中，能用于两种或更多产品的料叫<strong>共用料</strong>，只能用于其中一种产品的料叫<strong>专用料</strong>。就今天要装的普通车和重载车来说，K207 是两款车的共用料，K356 是普通车的专用料。&#8288;<sup id="hit-甲-1"><a href="#ref-甲" aria-label="出处甲">[甲]</a></sup></p>
+<h2>上午发料</h2>
+<p>两盒角码都已验收合格，还没给哪张工单预留。今天也没有别的角码送来。单看普通车的用料清单，两种料都准用。师傅要 40 只，正好领一盒。咱们替下午来领的师傅也看一眼。</p>
+<figure class="in-fig job-count" data-inventory="shared" id="tool">
+    <figcaption>上午给普通车发哪一盒？</figcaption>
+    <div class="in-live">
+      <div class="in-picks" role="group" aria-label="上午给普通车发哪一盒"><button type="button" data-option="both" aria-pressed="true" aria-controls="shared-view">发 K207</button><button type="button" data-option="one" aria-pressed="false" aria-controls="shared-view">发 K356</button></div>
+      <div id="shared-view" aria-live="polite" aria-atomic="true">
+      <div class="flow-box"><div><b>上午</b><span>普通车</span></div>
+       <div class="lot-item"><strong data-iv="am">K207</strong><span>40 只</span></div></div>
+      <div class="running">发完还剩 <b data-iv="left">K356</b> 一盒</div>
+      <div class="flow-box pm"><div><b>下午</b><span>重载车</span></div>
+       <div class="lot-item"><strong data-iv="pm">缺 40 只</strong><span data-iv="take">领不到 K207</span></div></div>
+      <div class="in-caption">当天收工时，<span data-iv="spare">仓里还剩一盒 K356。</span></div>
+      </div>
+    </div>
+    <div class="in-static">
+      <table><thead><tr><th>上午发出</th><th>下午发出</th><th>最后结余</th></tr></thead>
+      <tbody><tr><td>K207</td><td>缺 40 只</td><td>K356 一盒</td></tr>
+      <tr><td>K356</td><td>K207</td><td>无</td></tr></tbody></table>
+      <div class="in-caption">两班各需一盒，每盒 40 只。下午只准用 K207。</div>
+    </div></figure>
+<p><span class="when-live">先选“发 K207”。</span><span class="when-static">如果上午发了 K207，</span>下午仓里还剩 40 只，重载车却一只也用不上。<span class="when-live">再选“发 K356”。</span><span class="when-static">要是上午发 K356，</span>留给下午的就是整盒 K207，两班都能照常开工。</p>
+<p>照第二种发法，师傅先查普通车的工单，确认这批车准用 K356，每辆 4 只，再在<a href="/zh/operations/issue/">领料单</a>上填 K356，申请领 40 只。仓管员核对后实发 40 只 K356，就从 K356 的库存里扣 40 只。要是拿走的是 K356，单上却照抄了清单上的 K207，仓管员又照单扣了库存，账上就会多出一盒 K356，少掉一盒 K207。<span id="detail-1" class="more">有的生产系统能在物料清单上注明允许替代，也能单独为一张工单取消这项许可。替代时要看核准的用量，不一定都是一只换一只。&#8288;<sup id="hit-乙-1"><a href="#ref-乙" aria-label="出处乙">[乙]</a></sup>&#8288;<sup id="hit-丙-1"><a href="#ref-丙" aria-label="出处丙">[丙]</a></sup></span><button type="button" class="extra" data-word="代用" aria-expanded="false" aria-controls="detail-1" hidden>代用</button></p>
+<p>要是昨晚排班时就把 K207 留给重载车，普通车一早来领，仓管员查<a href="/zh/operations/stock/">可用库存</a>就知道只剩 K356 可以发了。按这家厂的规矩，要改预留得请生产主管同意。即使主管同意把 K207 挪给普通车，重载车的工单仍只准用 K207。想改用 K356，得由工程师另行核准。</p>
+<h2>订料那天</h2>
+<p>把日子往回拨到订料那天。工程师已经准许普通车用 K356。一位客户订了 10 辆重载车，采购员给这批车订了一盒 K207。另一位客户也订了 10 辆，车型还没选定。按平常的交期，等他选好了再买角码，就赶不上装车。</p>
+<p>假定两种角码都得整盒买，K356 一盒 80 元，K207 一盒 120 元。第二盒是不是就该挑便宜的 K356？</p>
+<p>后来，第二位客户选了普通车，厂里提前买的那盒 K356 正好用上了。可订料那天，采购员哪知道他会挑哪款？要是他选了重载车，第二盒也得是 K207。<strong>要是当时多花 40 元，第二盒也买 K207，不管他选哪款，这 10 辆车都有角码可用。</strong></p>
+<p>采购员还可以在订料那天问问供货商，等客户选定车型再下单，两种角码都能加急送到吗？要是两种都能保证按时到厂，第二盒就可以等客户选好了再买。<span id="detail-2" class="more">假定每盒价格照旧，加急另付 10 元。只算第二盒，跟提前花 120 元买 K207 比，客户选普通车，加急买 K356 要 80 ＋ 10 ＝ 90 元，省 30 元。客户选重载车，加急买 K207 要 120 ＋ 10 ＝ 130 元，多付 10 元。碰上几笔条件相同的订单，一次省下的 30 元，正好抵三次多付的 10 元。</span><button type="button" class="extra" data-word="加急费" aria-expanded="false" aria-controls="detail-2" hidden>加急费</button></p></div><section class="ref" id="sources"><h2>出处</h2><ol><li id="ref-甲"><a class="back" href="#hit-甲-1" aria-label="返回正文甲">[甲]</a><span>Jan A. Van Mieghem，<a target="_blank" rel="noreferrer noopener" href="https://www.kellogg.northwestern.edu/faculty/vanmieghem/htm/pubs/VanMieghem2004_MS_Commonality.pdf#page=2">Commonality Strategies</a>，第 419 至 420 页，共用件与专用件及图 1。两款车的用料、批准范围、交期和报价均为教学假设。</span></li><li id="ref-乙"><a class="back" href="#hit-乙-1" aria-label="返回正文乙">[乙]</a><span>ERPNext 的 <a target="_blank" rel="noreferrer noopener" href="https://docs.frappe.io/erpnext/item-alternative">Item Alternative</a>，第 3 节分别说明物料清单与工单怎样允许代用。</span></li><li id="ref-丙"><a class="back" href="#hit-丙-1" aria-label="返回正文丙">[丙]</a><span>Oracle 的 <a target="_blank" rel="noreferrer noopener" href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/fapim/what-s-a-substitute-component.html">What's a substitute component?</a>，替代料与原组件的用量可能不同。</span></li></ol></section></article>
